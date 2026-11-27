@@ -22,6 +22,14 @@
         "dev:check"
       ],
       "port": 5274
+    },
+    {
+      "name": "shortsmeta",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "E:/mechanical-elements-3d-main/shorts/_work/studio-upload/metasrv/serve.mjs"
+      ],
+      "port": 5299
     }
   ]
 }
