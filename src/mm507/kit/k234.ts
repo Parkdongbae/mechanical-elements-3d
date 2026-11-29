@@ -20,8 +20,8 @@ export const K234 = {
   R_IN: 0.465,
   R_OUT: 0.495,
   TOOTH_H: 0.12,
-  Y_PLATE0: 1.0,
-  Y_PLATE1: 1.05,
+  Y_PLATE0: 0.88,
+  Y_PLATE1: 0.93,
   Y_RIM1: 1.1,
   Y_TIP: 1.22,
   /** 스핀들 */
@@ -45,6 +45,8 @@ export const K234 = {
   PHI0: 13.9,
   F: F234,
   DROP_DIFF: 3,
+  /** 놓인 뒤 크라운 휠 각가속도(도/초²) — 10.35° 를 약 0.05 초에 */
+  DROP_ACC: 8000,
   /** 막는 팔레트가 바뀌는 τ */
   SWAP_A: 0.03,
   SWAP_B: 1.03
@@ -53,8 +55,8 @@ const K = K234;
 
 const TAU = Math.PI * 2;
 
-/** 크라운 휠 각 f(τ) — 이웃 차가 3° 넘는 칸은 보간하지 않고 칸 가운데에서 뒷값으로, 나머지는 선형 */
-function fOf(tau: number): number {
+/** 표 그대로의 '닿을 수 있는 가장 먼 각'(도) — 이웃 차가 3° 넘는 칸은 칸 가운데에서 뒷값으로, 나머지는 선형 */
+function fLimit(tau: number): number {
   const f = K.F;
   const n = f.length;
   const u = tau / 0.02;
@@ -65,6 +67,23 @@ function fOf(tau: number): number {
   const b = i + 1 < n ? f[i + 1]! : K.P_STEP;
   if (Math.abs(b - a) > K.DROP_DIFF) return frac < 0.5 ? a : b;
   return a + (b - a) * frac;
+}
+
+/** 툭 떨어지는 칸(놓는 순간 τ_r, 놓기 전 각) */
+const DROPS: { tr: number; a: number }[] = K.F.flatMap((a, i) => {
+  const b = i + 1 < K.F.length ? K.F[i + 1]! : K.P_STEP;
+  return Math.abs(b - a) > K.DROP_DIFF ? [{ tr: (i + 0.5) * 0.02, a }] : [];
+});
+
+/** 크라운 휠 각 f(τ) — 놓인 뒤에는 순간 이동하지 않고 태엽 힘으로 가속하며(DROP_ACC) 돌다가
+ *  맞은편 팔레트에 닿으면(표의 한계각) 그 뒤로는 한계각을 따른다. 한계각을 넘지 않으므로 이가 팔레트를 파고들지 않는다 */
+function fOf(tau: number): number {
+  let v = fLimit(tau);
+  for (const d of DROPS) {
+    const dt = tau - d.tr;
+    if (dt >= 0 && dt < 0.2) v = Math.min(v, d.a + 0.5 * K.DROP_ACC * dt * dt);
+  }
+  return v;
 }
 
 export interface State234 {
@@ -157,10 +176,10 @@ export function crown234(): THREE.Group {
   (teeth.material as THREE.Material).side = THREE.DoubleSide;
   g.add(teeth);
   // 축(태엽 상자 윗면에서 판 위 너트까지)과 너트
-  const axle = mesh(lathe(rodProfile(0.03, 0.42, 1.08), 32), steel());
+  const axle = mesh(lathe(rodProfile(0.03, 0.42, K.Y_PLATE1 + 0.03), 32), steel());
   g.add(axle);
   const nut = mesh(hexPrism(0.09, 0.03, true, true, 0), steel());
-  nut.position.y = 1.065;
+  nut.position.y = K.Y_PLATE1 + 0.015;
   g.add(nut);
   g.userData.mat = mat;
   return g;
