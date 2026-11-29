@@ -19,7 +19,9 @@ export default function buildM234(): MovementModel {
 
   const crown = crown234();
   const spindle = spindle234();
-  verge.add(frame234(), crown, spindle);
+  const frame = frame234();
+  verge.add(frame, crown, spindle);
+  const spring = frame.getObjectByName('barrel')!;
 
   const arrow = rotArrow(0.35, false);
   arrow.rotation.x = -Math.PI / 2;
@@ -32,7 +34,7 @@ export default function buildM234(): MovementModel {
     leaderTo(tag('A 팔레트(뒤)', v(-0.55, 1.92, -0.1)), 'pallet2'),
     leaderTo(tag('크라운 휠(13이)', v(0.95, 0.95, 0.6)), 'crown'),
     leaderTo(tag('흔들이 막대(폴리오트)', v(-1.45, 1.15, 0.0)), 'foliot'),
-    leaderTo(tag('태엽 상자(바퀴를 돌림)', v(0.8, 0.4, 0.5)), 'barrel')
+    leaderTo(tag('태엽(바퀴를 돌림)', v(0.8, 0.4, 0.5)), 'barrel')
   );
 
   const crownMat = crown.userData.mat as THREE.MeshStandardMaterial;
@@ -45,6 +47,7 @@ export default function buildM234(): MovementModel {
     st = state234(t);
     spindle.rotation.x = -st.sigma * D2R;
     crown.rotation.y = -st.phi * D2R;
+    (spring.userData.setPhi as (p: number) => void)(st.phi * D2R);
     pm1.emissive.setHex(st.holder === 'pallet1' ? 0xb36b00 : 0x000000);
     pm2.emissive.setHex(st.holder === 'pallet2' ? 0xb36b00 : 0x000000);
     crownMat.emissive.setHex(st.justDropped ? 0x553300 : 0x000000);
