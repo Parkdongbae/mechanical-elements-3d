@@ -69,7 +69,8 @@ export default function buildM201(): MovementModel {
   // 벨트(팔과 같은 변환의 별도 그룹)
   const beltG = new THREE.Group();
   beltG.position.set(K.Q[0], K.Q[1], 0);
-  const belt = new Belt(planar(openBeltPath([0, K.LA], K.RS, [0, 0], K.RB), 0.1), { style: 'flat', width: 0.06, thickness: 0.012, marks: 6 });
+  const beltPath = planar(openBeltPath([0, K.LA], K.RS, [0, 0], K.RB), 0.1);
+  const belt = new Belt(beltPath, { style: 'flat', width: 0.06, thickness: 0.012, marks: 6, widthDirs: beltPath.map(() => new THREE.Vector3(0, 0, 1)) });
   belt.group.name = 'belt';
   beltG.add(belt.group);
   g.add(beltG);
