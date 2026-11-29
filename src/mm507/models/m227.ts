@@ -55,7 +55,7 @@ export default function buildM227(): MovementModel {
   star.position.set(CX, CY, Z0);
   g.add(star);
 
-  // 체인: 판 고리 9(칸 짝수) + 철사 고리 8(칸 홀수)
+  // 체인(요즘 체인 블록 체인처럼 둥근 강철 타원 고리): 누운 고리 9(칸 짝수) + 선 고리 8(칸 홀수)
   const plates: Record<number, THREE.Mesh> = {};
   const loops: Record<number, THREE.Mesh> = {};
   for (let i = -8; i <= 8; i++) {
@@ -85,8 +85,8 @@ export default function buildM227(): MovementModel {
 
   g.add(
     leaderTo(tag('별 모양 풀리', v(-1.45, 3.0, 0.3)), 'star'),
-    leaderTo(tag('판 고리', v(1.35, 3.05, 0.3)), 'plate0'),
-    leaderTo(tag('철사 고리', v(1.45, 2.25, 0.3)), 'loop0'),
+    leaderTo(tag('누운 고리', v(1.35, 3.05, 0.3)), 'plate0'),
+    leaderTo(tag('선 고리', v(1.45, 2.25, 0.3)), 'loop0'),
     leaderTo(tag('짐 추', v(-1.25, 0.6, 0.3)), 'loadW'),
     leaderTo(tag('반대쪽 추', v(1.35, 0.75, 0.3)), 'counterW')
   );
@@ -117,8 +117,8 @@ export default function buildM227(): MovementModel {
     notes: () => [
       { label: '바퀴 각', value: ((st.theta * 180) / Math.PI).toFixed(0) + '° (±60°)' },
       { label: '짐 높이', value: (CY + st.J[0]![1]).toFixed(3) },
-      { label: '고리', value: '판 고리 9(구멍 사이 0.221) · 철사 고리 8(0.276) 번갈아' },
-      { label: '원리', value: '판 고리는 골에 눕고, 별의 이는 직각으로 선 철사 고리 구멍에 들어가 체인을 끈다' }
+      { label: '고리', value: '누운 고리 9(마디 사이 0.221) · 선 고리 8(0.276), 둥근 강철 타원 고리를 90°씩 번갈아' },
+      { label: '원리', value: '누운 고리는 골에 눕고, 별의 이는 직각으로 선 고리 구멍에 들어가 체인을 끈다' }
     ],
     update(dt: number, speed: number): void {
       t += dt * speed;
