@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
 import { displayStand, leaderTo, rotArrow, tag } from '../kit';
-import { K248, PROFILE_A_LOW248, PROFILE_A_UP248, PROFILE_B248, PROFILE_C248, halfLathe248, state248, threadHalf248 } from '../kit/k248';
+import { K248, PROFILE_A_LOW248, PROFILE_A_UP248, PROFILE_B248, PROFILE_C248, halfLathe248, nutHexHalf248, state248, threadHalf248 } from '../kit/k248';
 import { lathe, mesh } from '../../models/parts/geom';
 import { aluminum, brass, glow, paint, steel } from '../../models/materials';
 
@@ -38,7 +38,8 @@ export default function buildM248(): MovementModel {
   // 너트 B(단면): 몸은 돌리지 않고 오르내리기만
   const nut = new THREE.Group();
   nut.name = 'nut';
-  nut.add(halfLathe248(PROFILE_B248, 48, brass(), paint(0xe8a33d)));
+  const nutBody = brass();
+  nut.add(halfLathe248(PROFILE_B248, 48, nutBody, paint(0xe8a33d)), nutHexHalf248(nutBody)); // 머리는 6각
   const marks = new THREE.Group();
   marks.name = 'nutMarks';
   const markMat = paint(0xf2b619);

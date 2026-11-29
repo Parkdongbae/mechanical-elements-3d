@@ -8,7 +8,7 @@ export const PROFILE_C248: [number, number][] = [
   [0.348, 0], [0.448, 0], [0.448, -0.408], [0.356, -0.408], [0.356, -1.28], [0.5, -1.28], [0.5, -1.32], [0.23, -1.32], [0.23, -0.248], [0.348, -0.248]
 ];
 export const PROFILE_B248: [number, number][] = [
-  [0.34, 0.248], [0.61, 0.248], [0.62, 0.238], [0.62, -0.24], [0.7, -0.24], [0.7, -0.38], [0.491, -0.38], [0.491, 0], [0.496, 0], [0.496, 0.12], [0.34, 0.12]
+  [0.34, 0.248], [0.59, 0.248], [0.6, 0.238], [0.6, -0.24], [0.7, -0.24], [0.7, -0.38], [0.491, -0.38], [0.491, 0], [0.496, 0], [0.496, 0.12], [0.34, 0.12]
 ];
 /** 관 A 전체 윤곽 */
 export const PROFILE_A248: [number, number][] = (() => {
@@ -147,4 +147,32 @@ export function threadHalf248(o: { r0: number; depth: number; pitch: number; y0:
   egeo.computeVertexNormals();
   g.add(mesh(egeo, body));
   return g;
+}
+
+/** 너트 B 머리(몸) 6각 반쪽: 맞변 반지름(아포템) 0.60, 꼭짓점 0.693(바깥 턱 0.70 안), y −0.24~0.248.
+ *  꼭짓점을 30°·90°·150° 에 두어 단면 평면(φ 0·π)은 평평한 면 가운데 — 잘린 면 모양은 둥근 윤곽 그대로.
+ *  안쪽은 둥근 몸 바깥(0.60)에 맞닿아 뒤 반쪽(φ 0~π)만 채운다 */
+export function nutHexHalf248(mat: THREE.Material): THREE.Mesh {
+  const AP = 0.6;
+  const RV = AP / Math.cos(Math.PI / 6);
+  const y0 = -0.24;
+  const y1 = 0.248;
+  const sh = new THREE.Shape();
+  sh.moveTo(AP, 0);
+  for (const deg of [30, 90, 150]) {
+    const a = (deg * Math.PI) / 180;
+    sh.lineTo(RV * Math.cos(a), RV * Math.sin(a));
+  }
+  sh.lineTo(-AP, 0);
+  const n = 32;
+  for (let i = 1; i < n; i++) {
+    const a = Math.PI - (i * Math.PI) / n;
+    sh.lineTo(AP * Math.cos(a), AP * Math.sin(a));
+  }
+  sh.lineTo(AP, 0);
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false, curveSegments: 1 });
+  geo.rotateX(-Math.PI / 2); // (u, v, w) → (u, w, −v): v = r sinφ ≥ 0 → z ≤ 0(뒤 반쪽)
+  geo.translate(0, y0, 0);
+  geo.computeVertexNormals();
+  return mesh(geo, mat);
 }
