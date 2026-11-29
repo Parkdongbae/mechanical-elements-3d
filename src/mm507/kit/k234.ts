@@ -1,8 +1,7 @@
 // 234번 버지 탈진기 전용 키트 — 크라운 휠(곡면 톱날 13개), 스핀들·팔레트 둘·흔들이 막대, 기둥 둘·태엽 상자, 한 주기 표. 설계표 docs/mm507-sheets/234.md
 import * as THREE from 'three';
-import { brass, paint, steel } from '../../models/materials';
+import { brass, castIron, darkSteel, steel } from '../../models/materials';
 import { extrude, hexPrism, lathe, mesh, rodProfile, roundedRect, tubeProfile } from '../../models/parts/geom';
-import { annularSector } from '../../models/parts/geom';
 
 export const D2R = Math.PI / 180;
 
@@ -176,8 +175,12 @@ export function crown234(): THREE.Group {
   (teeth.material as THREE.Material).side = THREE.DoubleSide;
   g.add(teeth);
   // 축(태엽 상자 윗면에서 판 위 너트까지)과 너트
-  const axle = mesh(lathe(rodProfile(0.03, 0.42, K.Y_PLATE1 + 0.03), 32), steel());
+  const axle = mesh(lathe(rodProfile(0.03, 0.2, K.Y_PLATE1 + 0.03), 32), steel());
   g.add(axle);
+  // 태엽 굴대(축에 박혀 함께 돎) — 태엽 안쪽 끝이 걸린다
+  const arbor = mesh(lathe(rodProfile(SPR.ARBOR_R, SPR.Y0 - 0.01, SPR.Y1 + 0.01, 0.003, 0.003), 32), steel());
+  arbor.name = 'arbor';
+  g.add(arbor);
   const nut = mesh(hexPrism(0.09, 0.03, true, true, 0), steel());
   nut.position.y = K.Y_PLATE1 + 0.015;
   g.add(nut);
@@ -240,22 +243,8 @@ export function spindle234(): THREE.Group {
 /** 고정 부품 묶음: 기둥 둘(눈 포함)·태엽 상자. 원점 = 휠 축과 받침대 윗면 아래 연장선 */
 export function frame234(): THREE.Group {
   const g = new THREE.Group();
-  // 태엽 상자
-  const barrel = new THREE.Group();
-  barrel.name = 'barrel';
-  barrel.add(mesh(lathe(rodProfile(0.18, 0.18, 0.42, 0.006, 0.006), 64), steel()));
-  const spiralMat = paint(0x8a6d1e);
-  for (const [r0, r1] of [
-    [0.085, 0.1],
-    [0.13, 0.145]
-  ] as const) {
-    const geo = extrude(annularSector(r0, r1, 0, 1.5 * Math.PI), 0.004, 0, 24);
-    geo.rotateX(Math.PI / 2);
-    const m = mesh(geo, spiralMat);
-    m.position.y = 0.42 + 0.002;
-    barrel.add(m);
-  }
-  g.add(barrel);
+  // 태엽(덮개 없이 보이는 나선 강철 띠) — 안쪽 끝은 크라운 휠 축(굴대)에, 바깥쪽 끝은 고정 기둥에
+  g.add(mainspring234());
   // 기둥 둘
   for (const [name, sx] of [
     ['postL', -1],
@@ -272,5 +261,102 @@ export function frame234(): THREE.Group {
     post.children[0]!.position.x = sx * K.POST_X;
     g.add(post);
   }
+  return g;
+}
+
+// ───────────────────────── 태엽 ─────────────────────────
+
+/** 태엽 치수: 띠 높이 y Y0~Y1, 안쪽 반지름(굴대 위) R0 → 바깥 R1, 감긴 수 TURNS, 띠 두께 T. 바깥 끝 각 TH_O(고정 기둥 쪽) */
+const SPR = {
+  Y0: 0.235,
+  Y1: 0.335,
+  ARBOR_R: 0.045,
+  R0: 0.05,
+  R1: 0.165,
+  TURNS: 7,
+  T: 0.006,
+  TH_O: -0.5 * Math.PI,
+  STUD_R: 0.183,
+  /** 감아 주기: 바퀴가 이만큼(라디안) 풀면 1.5 초 동안 부드럽게 다시 감아 처음 감김으로 */
+  REWIND: 4 * Math.PI,
+  N: 360
+} as const;
+
+/** 태엽 띠 꼭짓점 쓰기 — 안쪽 끝이 굴대와 함께 −φ 돌고, 바깥 끝은 고정: θ(s) = TH_O + (1 − s)(2π·TURNS − φrel) */
+function writeSpring(geo: THREE.BufferGeometry, phiRel: number): void {
+  const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+  const n = SPR.N;
+  const span = 2 * Math.PI * SPR.TURNS - phiRel;
+  for (let i = 0; i <= n; i++) {
+    const s = i / n;
+    const th = SPR.TH_O + (1 - s) * span;
+    const r = SPR.R0 + (SPR.R1 - SPR.R0) * s;
+    const c = Math.cos(th);
+    const sn = -Math.sin(th); // 점 = Y 축 둘레 θ 회전 → (r cos θ, ·, −r sin θ)
+    const ri = r - SPR.T / 2;
+    const ro = r + SPR.T / 2;
+    const k = i * 4;
+    pos.setXYZ(k, ri * c, SPR.Y0, ri * sn);
+    pos.setXYZ(k + 1, ro * c, SPR.Y0, ro * sn);
+    pos.setXYZ(k + 2, ro * c, SPR.Y1, ro * sn);
+    pos.setXYZ(k + 3, ri * c, SPR.Y1, ri * sn);
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  geo.computeBoundingSphere();
+}
+
+/** 태엽 묶음(name `barrel`, 고정): 받침 원판 + 굴대 받침 + 바깥 끝 기둥 + 나선 강철 띠(푸른 담금 강철).
+ *  userData.setPhi(φ 라디안) 로 띠를 다시 쓴다 */
+export function mainspring234(): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'barrel';
+  g.add(mesh(lathe(rodProfile(0.2, 0.18, 0.21, 0.004, 0.006), 64), castIron()));
+  g.add(mesh(lathe(rodProfile(0.055, 0.21, 0.225, 0, 0.003), 32), darkSteel()));
+  const studX = SPR.STUD_R * Math.cos(SPR.TH_O);
+  const studZ = -SPR.STUD_R * Math.sin(SPR.TH_O);
+  const stud = mesh(lathe(rodProfile(0.013, 0.21, SPR.Y1 + 0.02, 0, 0.003), 20), darkSteel());
+  stud.position.set(studX, 0, studZ);
+  g.add(stud);
+  // 바깥 끝 고리: 띠 끝(R1)에서 기둥까지 꺾인 짧은 판
+  const hook = mesh(new THREE.BoxGeometry(SPR.STUD_R - SPR.R1, SPR.Y1 - SPR.Y0, SPR.T), darkSteel({ color: 0x6f8fc8, roughness: 0.32 }));
+  hook.position.set(((SPR.R1 + SPR.STUD_R) / 2) * Math.cos(SPR.TH_O), (SPR.Y0 + SPR.Y1) / 2, (-(SPR.R1 + SPR.STUD_R) / 2) * Math.sin(SPR.TH_O));
+  hook.rotation.y = SPR.TH_O;
+  g.add(hook);
+  // 띠
+  const n = SPR.N;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((n + 1) * 4 * 3), 3));
+  const idx: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = i * 4;
+    const b = a + 4;
+    for (let f = 0; f < 4; f++) {
+      const f1 = (f + 1) % 4;
+      idx.push(a + f, b + f, b + f1, a + f, b + f1, a + f1);
+    }
+  }
+  // 두 끝 막음
+  idx.push(0, 2, 1, 0, 3, 2);
+  const e = n * 4;
+  idx.push(e, e + 1, e + 2, e, e + 2, e + 3);
+  geo.setIndex(idx);
+  writeSpring(geo, 0);
+  const strip = mesh(geo, darkSteel({ color: 0x6f8fc8, roughness: 0.32 }));
+  (strip.material as THREE.Material).side = THREE.DoubleSide;
+  strip.name = 'mainspring';
+  g.add(strip);
+  let phi0: number | null = null;
+  g.userData.setPhi = (phi: number): void => {
+    if (phi0 === null) phi0 = phi;
+    // 풀린 각 — REWIND 만큼 풀리면 마지막 1.5 초(이 약 0.75개 분량) 동안 부드럽게 다시 감는다
+    const per = SPR.REWIND;
+    const u = (phi - phi0) / per;
+    const k = Math.floor(u);
+    const f = u - k;
+    const w = (27.6923 * D2R * 0.75) / per; // 감는 구간 비율
+    const sm = f > 1 - w ? ((f - (1 - w)) / w) ** 2 * (3 - 2 * ((f - (1 - w)) / w)) : 0;
+    writeSpring(geo, per * (f - sm));
+  };
   return g;
 }

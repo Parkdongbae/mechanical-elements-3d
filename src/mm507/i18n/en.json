@@ -1172,7 +1172,8 @@
   "뒤 바퀴": "Rear wheel",
   "팔레트": "Pallet",
   "팔레트 축": "Pallet axle",
-  "겉판 고리": "Side-plate link"
+  "겉판 고리": "Side-plate link",
+  "태엽(바퀴를 돌림)": "Mainspring (turns the wheel)"
  },
  "notes": {
   "회전 방향": "Direction of rotation",
