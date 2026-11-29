@@ -1,6 +1,6 @@
 // 238번 탈진기 전용 키트 — 6각 별 바퀴 D, 팔레트 틀(B·C·진자), 한 주기 표. 설계표 docs/mm507-sheets/238.md
 import * as THREE from 'three';
-import { brass, darkSteel, paint, steel } from '../../models/materials';
+import { brass, darkSteel, steel } from '../../models/materials';
 import { extrude, lathe, mesh, rodProfile, tubeProfile, circlePath, shapeFrom } from '../../models/parts/geom';
 import type { V2 } from './belt';
 
@@ -31,6 +31,8 @@ export const K238 = {
   PERIOD: 2,
   F: F238,
   DROP_DIFF: 3,
+  /** 놓인 뒤 별의 각가속도(도/초²) — 반 칸(약 25~29°)을 약 0.09 초에 */
+  DROP_ACC: 6000,
   /** B 놓음 / C 놓음 (τ) */
   SWAP_A: 0.0575,
   SWAP_B: 1.0475,
@@ -41,7 +43,16 @@ export const K238 = {
 } as const;
 const K = K238;
 
-function fOf(tau: number): number {
+/** 떨어지는 칸(첨자 i, 놓는 순간 τ_r = 실제 놓음 SWAP_A·SWAP_B) */
+const DROPS: { i: number; tr: number }[] = K.F.flatMap((a, i) => {
+  const b = i + 1 < K.F.length ? K.F[i + 1]! : K.F[0]! + 60;
+  if (Math.abs(b - a) <= K.DROP_DIFF) return [];
+  const tr = Math.abs(K.SWAP_A - (i + 0.5) * 0.02) < 0.02 ? K.SWAP_A : K.SWAP_B;
+  return [{ i, tr }];
+});
+
+/** 표의 '닿을 수 있는 가장 먼 각' — 떨어지는 칸은 놓는 순간까지 앞 칸 기울기로 이어 가다가 뒷값으로 */
+function fLimit(tau: number): number {
   const f = K.F;
   const n = f.length;
   const u = tau / 0.02;
@@ -50,8 +61,24 @@ function fOf(tau: number): number {
   const frac = u - i;
   const a = f[i]!;
   const b = i + 1 < n ? f[i + 1]! : f[0]! + 60;
-  if (Math.abs(b - a) > K.DROP_DIFF) return frac < 0.5 ? a : b;
+  if (Math.abs(b - a) > K.DROP_DIFF) {
+    const d = DROPS.find((x) => x.i === i);
+    const tr = d ? d.tr : (i + 0.5) * 0.02;
+    if (tau < tr) return a + (a - f[i - 1]!) * frac;
+    return b;
+  }
   return a + (b - a) * frac;
+}
+
+/** 바퀴 각 — 놓인 뒤에는 순간 이동하지 않고 태엽 힘으로 가속하며(DROP_ACC) 돌다가 다른 팔레트에 닿으면 한계각을 따른다.
+ *  한계각을 넘지 않으므로 별이 팔레트를 파고들지 않는다 */
+function fOf(tau: number): number {
+  let v = fLimit(tau);
+  for (const d of DROPS) {
+    const dt = tau - d.tr;
+    if (dt >= 0 && dt < 0.3) v = Math.min(v, fLimit(d.tr - 1e-6) + 0.5 * K.DROP_ACC * dt * dt);
+  }
+  return v;
 }
 
 export interface State238 {
@@ -133,14 +160,11 @@ export function star238(): THREE.Group {
   // 태엽통(D 뒤 같은 축)
   const barrel = new THREE.Group();
   barrel.name = 'barrel';
-  const bGeo = lathe(rodProfile(0.5, 0, 0.12, 0.008, 0.008), 64);
+  const bGeo = lathe(rodProfile(0.24, 0, 0.12, 0.008, 0.008), 64);
   bGeo.rotateX(Math.PI / 2);
   const b = mesh(bGeo, steel());
   b.position.z = -0.24;
   barrel.add(b);
-  const mark = mesh(new THREE.BoxGeometry(0.16, 0.035, 0.006), paint(0xf2b619));
-  mark.position.set(0.40, 0, -0.12 + 0.003);
-  barrel.add(mark);
   g.add(barrel);
   g.userData.outline = outline;
   g.userData.mat = starMat;
@@ -187,7 +211,7 @@ export function frame238(): THREE.Group {
   ] as const) {
     const pg = new THREE.Group();
     pg.name = name;
-    const m = brass();
+    const m = steel(); // 판화처럼 틀과 한 몸으로 보이게 같은 쇠
     mats.push(m);
     pg.add(slab(pts, -0.04, 0.08, m));
     pg.userData.outline = pts;

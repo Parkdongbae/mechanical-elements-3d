@@ -32,19 +32,12 @@ export default function buildM238(): MovementModel {
     leaderTo(tag('태엽통(바퀴를 돌림)', v(-1.5, 2.4, 0.3)), 'barrel')
   );
 
-  const starMat = star.userData.mat as THREE.MeshStandardMaterial;
-  const mB = frame.userData.matB as THREE.MeshStandardMaterial;
-  const mC = frame.userData.matC as THREE.MeshStandardMaterial;
-
   let t = 0;
   let st = state238(0);
   const place = (): void => {
     st = state238(t);
     star.rotation.z = st.phi * D2R;
     frame.rotation.z = st.psi * D2R;
-    mB.emissive.setHex(st.holder === 'B' ? 0xb36b00 : 0x000000);
-    mC.emissive.setHex(st.holder === 'C' ? 0xb36b00 : 0x000000);
-    starMat.emissive.setHex(st.justDropped ? 0x553300 : 0x000000);
   };
   place();
 
