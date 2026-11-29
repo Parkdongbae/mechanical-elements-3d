@@ -322,7 +322,7 @@ export function fixedPinQ201(): THREE.Group {
   const g = new THREE.Group();
   g.position.set(K.Q[0], K.Q[1], 0);
   const back = STAGE.backZ;
-  const pin = lathe(rodProfile(0.04, 0, 0.26 - back, 0.004, 0.004), 28);
+  const pin = lathe(rodProfile(0.04, 0, 0.275 - back, 0.004, 0.004), 28);
   pin.rotateX(Math.PI / 2);
   const pm = mesh(pin, steel());
   pm.position.z = back;
