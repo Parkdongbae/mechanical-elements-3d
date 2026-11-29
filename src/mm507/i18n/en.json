@@ -1173,7 +1173,9 @@
   "팔레트": "Pallet",
   "팔레트 축": "Pallet axle",
   "겉판 고리": "Side-plate link",
-  "태엽(바퀴를 돌림)": "Mainspring (turns the wheel)"
+  "태엽(바퀴를 돌림)": "Mainspring (turns the wheel)",
+  "단면 — 속 모습": "Section — inside",
+  "실제 모습 — 겉모습": "Real look — outside"
  },
  "notes": {
   "회전 방향": "Direction of rotation",

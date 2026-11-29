@@ -275,3 +275,45 @@ export const catchPinGeo247 = (): THREE.BufferGeometry => {
 };
 
 export const pinMat247 = darkSteel;
+
+// ───────────────────────── 실제 모습(자르지 않은 겉모습) ─────────────────────────
+
+/** 실제 모습 막대 아래 몸(y 0~1.25): 통째 원기둥 + 오른쪽 옆의 세로 창(걸쇠가 드나드는 틈, 짙게) */
+export function rodLowerReal247(): THREE.Group {
+  const g = new THREE.Group();
+  const R = K247.ROD_R;
+  g.add(mesh(lathe(rodProfile(R, 0, 1.25), 32), steel()));
+  const slot = mesh(new THREE.BoxGeometry(0.012, 1.055 - 0.19, 0.05), paint(0x2a2d33));
+  slot.position.set(R - 0.004, (0.19 + 1.055) / 2, 0);
+  g.add(slot);
+  return g;
+}
+
+/** 실제 모습 공: 통째 구(막대 구멍 뚫림). 위치 = 공 중심, 재질 투명 가능 */
+export function ballReal247(): THREE.Group {
+  const R = K247.BALL_R;
+  const yl = Math.sqrt(R * R - K247.HOLE_R * K247.HOLE_R);
+  const prof: V2[] = [];
+  const n = 24;
+  for (let i = 0; i < n; i++) {
+    const y = yl - (2 * yl * i) / (n - 1);
+    prof.push([Math.sqrt(Math.max(0, R * R - y * y)), y]);
+  }
+  prof.push([K247.HOLE_R, -yl], [K247.HOLE_R, yl]);
+  const m = paint(0x8a94a3);
+  m.transparent = true;
+  const g = new THREE.Group();
+  g.add(mesh(lathe(area(prof) < 0 ? [...prof].reverse() : prof, 48), m));
+  return g;
+}
+
+/** 실제 모습 밀대(원점 = 막대 속 중심선, s 일 때 위로 s): 막대 밖으로 보이는 대 + 아래가 트인 컵 발 */
+export function plungerReal247(): THREE.Group {
+  const g = new THREE.Group();
+  const stem = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.705, 20), steel());
+  stem.position.y = 0.1825;
+  g.add(stem);
+  const prof: V2[] = [[0.0, -0.16], [0.09, -0.16], [0.09, -0.26], [0.07, -0.26], [0.07, -0.18], [0.0, -0.18]];
+  g.add(mesh(lathe(area(prof) < 0 ? [...prof].reverse() : prof, 32), steel()));
+  return g;
+}

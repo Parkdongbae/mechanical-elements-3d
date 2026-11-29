@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
 import { displayStand, leaderTo, setMM, tag } from '../kit';
-import { K247, ball247, catch247, catchPinGeo247, plunger247, rodLower247, spring247, state247 } from '../kit/k247';
+import { K247, ball247, ballReal247, catch247, catchPinGeo247, plunger247, plungerReal247, rodLower247, rodLowerReal247, spring247, state247 } from '../kit/k247';
 import { extrude, lathe, mesh, rodProfile, shapeFrom } from '../../models/parts/geom';
 import { darkSteel, glow, paint, steel, wood } from '../../models/materials';
 
@@ -11,6 +11,9 @@ const v = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(
 const K = K247;
 const EYE_TOP = 1.87; // 막대 아래 몸 밑면 기준 고리 위 끝
 const BOAT_BOTTOM = 3.17;
+/** 왼쪽 = 단면(속 모습), 오른쪽 = 자르지 않은 실제 모습 — 둘이 같은 상태로 함께 움직인다 */
+const CX = -0.55;
+const RX = 0.8;
 
 export default function buildM247(): MovementModel {
   const g = new THREE.Group();
@@ -47,9 +50,13 @@ export default function buildM247(): MovementModel {
   const boatShape: [number, number][] = [[-0.45, 3.29], [0.45, 3.29], [0.35, 3.17], [-0.35, 3.17]];
   const boat = mesh(extrude(shapeFrom(boatShape), 0.44, 0.01), wood(0x7b5a3a));
   boat.name = 'boat';
-  boat.position.z = K.ZC;
+  boat.position.set(CX, 0, K.ZC);
   boat.userData.outline = boatShape;
   g.add(boat);
+  const boatR = boat.clone();
+  boatR.name = 'boatReal';
+  boatR.position.x = RX;
+  g.add(boatR);
 
   // 막대 그룹(위치 (0, Yr, 0.17))
   const rod = new THREE.Group();
@@ -81,8 +88,36 @@ export default function buildM247(): MovementModel {
   plunger.name = 'plunger';
   const sample = plunger.getObjectByName('sample') as THREE.Group;
   rod.add(catchM, catchPin, spring, plunger);
-  rod.position.set(0, K.Y_TOP, K.ZC);
+  rod.position.set(CX, K.Y_TOP, K.ZC);
   g.add(rod);
+
+  // ── 실제 모습(오른쪽): 자르지 않은 막대·공·컵 발 ──
+  const rodR = new THREE.Group();
+  rodR.name = 'rodReal';
+  const rodUpperR = rodUpper.clone();
+  rodUpperR.name = 'rodUpperReal';
+  const eyeR = eye.clone();
+  eyeR.name = 'rodEyeReal';
+  const eyeStemR = eyeStem.clone();
+  const rodEyeTopR = new THREE.Object3D();
+  rodEyeTopR.name = 'rodEyeTopReal';
+  rodEyeTopR.position.set(0, EYE_TOP, 0);
+  const catchR = catch247();
+  catchR.name = 'catchReal';
+  catchR.position.set(K.PIVOT[0], K.PIVOT[1], 0);
+  const plungerR = plungerReal247();
+  plungerR.name = 'plungerReal';
+  rodR.add(rodLowerReal247(), rodUpperR, eyeR, eyeStemR, rodEyeTopR, catchR, plungerR);
+  rodR.position.set(RX, K.Y_TOP, K.ZC);
+  g.add(rodR);
+  const weightR = ballReal247();
+  weightR.name = 'weightReal';
+  g.add(weightR);
+  const weightRMats: THREE.Material[] = [];
+  weightR.traverse((o) => {
+    const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+    if (m) weightRMats.push(m);
+  });
 
   // 측연추 공(막대와 따로 움직임)
   const weight = ball247();
@@ -105,6 +140,11 @@ export default function buildM247(): MovementModel {
   const lineEnd = new THREE.Object3D();
   lineEnd.name = 'lineEnd';
   g.add(line, lineEnd);
+  const lineR = line.clone();
+  lineR.name = 'lineReal';
+  const lineEndR = new THREE.Object3D();
+  lineEndR.name = 'lineEndReal';
+  g.add(lineR, lineEndR);
 
   // 위·아래 화살표(막대 옆)
   const makeArrow = (down: boolean): THREE.Group => {
@@ -129,22 +169,25 @@ export default function buildM247(): MovementModel {
   arrowUp.name = 'arrowUp';
   g.add(arrowDown, arrowUp);
 
-  // 이름표 8개(z 0.6): 줄·추는 고정, 막대에 붙은 것은 Yr 를 따라간다
+  // 이름표(z 0.6): 단면 쪽 부품은 왼쪽 열(막대를 따라감), 줄·추는 실제 모습 오른쪽, 아래에 두 그림 제목
   const Z = 0.6;
-  const tFoot = leaderTo(tag('발·시료 컵', v(-1.15, 0, Z)), 'foot');
-  const tRod = leaderTo(tag('측심 막대', v(1.1, 0, Z)), 'rodUpper');
-  const tSpring = leaderTo(tag('판 스프링', v(1.15, 0, Z)), 'spring');
-  const tCatch = leaderTo(tag('걸쇠', v(1.0, 0, Z)), 'catch');
-  const tPlunger = leaderTo(tag('밀대', v(1.0, 0, Z)), 'plunger');
+  const LX = -1.45;
+  const tFoot = leaderTo(tag('발·시료 컵', v(LX, 0, Z)), 'foot');
+  const tRod = leaderTo(tag('측심 막대', v(LX, 0, Z)), 'rodUpper');
+  const tSpring = leaderTo(tag('판 스프링', v(LX, 0, Z)), 'spring');
+  const tCatch = leaderTo(tag('걸쇠', v(LX, 0, Z)), 'catch');
+  const tPlunger = leaderTo(tag('밀대', v(LX, 0, Z)), 'plunger');
   g.add(
-    leaderTo(tag('측심 줄(배로)', v(-1.05, 2.95, Z)), 'line'),
-    leaderTo(tag('측연추(공)', v(-1.25, 2.35, Z)), 'weight'),
+    leaderTo(tag('측심 줄(배로)', v(1.75, 2.95, Z)), 'lineReal'),
+    leaderTo(tag('측연추(공)', v(1.75, 2.35, Z)), 'weightReal'),
     tFoot,
     tRod,
     tSpring,
     tCatch,
     tPlunger,
-    leaderTo(tag('바다 밑바닥', v(1.2, 0.24, Z)), 'seabed')
+    leaderTo(tag('바다 밑바닥', v(1.75, 0.45, Z)), 'seabed'),
+    tag('단면 — 속 모습', v(CX, 0.04, Z)),
+    tag('실제 모습 — 겉모습', v(RX, 0.04, Z))
   );
 
   let st = state247(0);
@@ -161,6 +204,9 @@ export default function buildM247(): MovementModel {
     st = state247(t);
     const { Yr, s, delta } = st;
     rod.position.y = Yr;
+    rodR.position.y = Yr;
+    catchR.rotation.z = (-delta * Math.PI) / 180;
+    plungerR.position.set(-0.025, s, 0);
     catchM.rotation.z = (-delta * Math.PI) / 180;
     plunger.position.set(-0.025, s, 0);
     if (Math.abs(delta - lastDelta) > 1e-4) {
@@ -169,28 +215,34 @@ export default function buildM247(): MovementModel {
       lastDelta = delta;
     }
     // 공
-    weight.position.set(0, st.ballY, K.ZC);
+    weight.position.set(CX, st.ballY, K.ZC);
     for (const m of weightMats) m.opacity = st.ballOpacity;
     weight.visible = st.ballOpacity > 0.003;
+    weightR.position.set(RX, st.ballY, K.ZC);
+    for (const m of weightRMats) m.opacity = st.ballOpacity;
+    weightR.visible = st.ballOpacity > 0.003;
     // 진흙
     sample.visible = st.mud > 0.0005;
     sample.scale.y = Math.max(st.mud, 1e-4);
     for (const m of sampleMats) m.opacity = st.mudOpacity;
     // 줄: 고리 위 끝 ~ 배 밑
     const yEye = Yr + EYE_TOP;
-    lineEnd.position.set(0, yEye, K.ZC);
-    line.position.set(0, (yEye + BOAT_BOTTOM) / 2, K.ZC);
+    lineEnd.position.set(CX, yEye, K.ZC);
+    line.position.set(CX, (yEye + BOAT_BOTTOM) / 2, K.ZC);
     line.scale.y = BOAT_BOTTOM - yEye;
+    lineEndR.position.set(RX, yEye, K.ZC);
+    lineR.position.set(RX, (yEye + BOAT_BOTTOM) / 2, K.ZC);
+    lineR.scale.y = BOAT_BOTTOM - yEye;
     // 화살표: 내려갈 때 아래, 올라갈 때 위
     const tc = st.tc;
     const down = tc < 5.2;
     const up = tc >= 7 && tc < 11;
     arrowDown.visible = down;
     arrowUp.visible = up;
-    arrowDown.position.set(0.3, Yr + 1.6, 0.4);
-    arrowUp.position.set(0.3, Yr + 1.6, 0.4);
+    arrowDown.position.set(CX + 0.3, Yr + 1.6, 0.4);
+    arrowUp.position.set(CX + 0.3, Yr + 1.6, 0.4);
     // 이름표(막대 따라감)
-    tFoot.position.y = Yr + 0.03;
+    tFoot.position.y = Yr - 0.15;
     tRod.position.y = Yr + 1.45;
     tSpring.position.y = Yr + 1.0;
     tCatch.position.y = Yr + 0.55;
