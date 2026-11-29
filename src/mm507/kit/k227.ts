@@ -1,8 +1,8 @@
 // 227번 체인과 체인 풀리 전용 키트 — 별 모양 바퀴(윤곽 extrude), 판 고리, 직각 평면의 철사 고리, 굳은 사슬 마디 식.
 // 설계표 docs/mm507-sheets/227.md
 import * as THREE from 'three';
-import { brass, paint, steel } from '../../models/materials';
-import { circlePath, extrude, lathe, mesh, shapeFrom, tubeProfile, type V2 } from '../../models/parts/geom';
+import { brass, darkSteel, paint, steel } from '../../models/materials';
+import { circlePath, extrude, lathe, mesh, rodProfile, shapeFrom, tubeProfile, type V2 } from '../../models/parts/geom';
 
 /** 별 바퀴 한 칸(60°)의 점 17개: 골 가운데 = 로컬 +y, 오른쪽 이끝 → 왼쪽 이끝(반시계) */
 const STAR_SECTOR: V2[] = [
@@ -58,42 +58,66 @@ export function starWheel227(): THREE.Group {
   return g;
 }
 
-/** 요즘 체인 고리 철사 반지름(둥근 강철 타원 고리, 체인 블록 체인처럼 고리가 90°씩 번갈아 끼워진다) */
-export const LINK_R = 0.011;
-
-/** 둥근 강철 타원 고리. 중심선 = 경기장 모양(끝 반원 반지름 halfW), 로컬 x = 마디1 → 마디2.
- *  끝 반원 중심선이 마디에서 철사 반지름만큼 바깥까지 나가, 이웃 고리 철사가 마디 자리에서 안쪽 끝에 걸린다.
- *  upright = false: (x, y) 평면(바퀴와 같은 평면에 눕는 고리) · true: (x, z) 평면(선 고리) */
-function ovalLink227(pitch: number, halfW: number, upright: boolean): THREE.Mesh {
-  const ex = pitch / 2 + LINK_R; // 끝 반원 꼭짓점(중심선)
-  const sx = ex - halfW; // 곧은 변 끝
-  const P = (x: number, w: number): THREE.Vector3 => (upright ? new THREE.Vector3(x, 0, w) : new THREE.Vector3(x, w, 0));
-  // 중심선 점(곧은 변은 양 끝만, 반원은 잘게) → 꺾임 없는 닫힌 곡선
-  const pts: THREE.Vector3[] = [];
-  const nArc = 16;
-  pts.push(P(-sx, halfW), P(sx, halfW));
-  for (let i = 1; i < nArc; i++) {
-    const a = Math.PI / 2 - (i * Math.PI) / nArc;
-    pts.push(P(sx + halfW * Math.cos(a), halfW * Math.sin(a)));
+/** 둥근 끝 판 윤곽(로컬 xy 32점): 구멍 사이 pitch, 끝 반지름 0.04 */
+function plateOutline(pitch: number): V2[] {
+  const h = pitch / 2;
+  const r = 0.04;
+  const pts: V2[] = [];
+  for (let i = 0; i < 16; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 16;
+    pts.push([h + r * Math.cos(a), r * Math.sin(a)]);
   }
-  pts.push(P(sx, -halfW), P(-sx, -halfW));
-  for (let i = 1; i < nArc; i++) {
-    const a = -Math.PI / 2 - (i * Math.PI) / nArc;
-    pts.push(P(-sx + halfW * Math.cos(a), halfW * Math.sin(a)));
+  for (let i = 0; i < 16; i++) {
+    const a = Math.PI / 2 + (i * Math.PI) / 16;
+    pts.push([-h + r * Math.cos(a), r * Math.sin(a)]);
   }
-  const path = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
-  const geo = new THREE.TubeGeometry(path, 120, LINK_R, 12, true);
-  return mesh(geo, steel({ roughness: 0.38 }));
+  return pts;
 }
 
-/** 누운 고리(판 고리 자리): 바퀴와 같은 평면, 마디 사이 A_PLATE. 바깥 반폭 0.039 — 골 바닥(0.4241)에 닿지 않는다 */
+/** 구멍 둘 난 둥근 끝 판(두께 t, 가운데 z = zc). 로컬 x = 구멍1 → 구멍2 */
+function roundPlate(pitch: number, t: number, zc: number, holeR: number): THREE.Mesh {
+  const outline = plateOutline(pitch);
+  const shape = shapeFrom(outline);
+  const h = pitch / 2;
+  shape.holes.push(circlePath(-h, 0, holeR), circlePath(h, 0, holeR));
+  const m = mesh(extrude(shape, t, 0.003), steel());
+  m.position.z = zc;
+  if (zc === 0) m.userData.outline = outline; // 겉판(바퀴 앞뒤, 다른 층)은 평면 겹침 검사에서 뺀다
+  return m;
+}
+
+/** 겉판 한 쌍의 안쪽 면 z(±) — 별의 이(z ±0.035)가 이 틈으로 들어간다 */
+export const SIDE_IN = 0.044;
+const SIDE_T = 0.012;
+const PIN_R = 0.014;
+
+/** 판 고리(판화의 골에 누운 판): 바퀴와 같은 평면, 구멍 사이 A_PLATE, 폭 0.08, 두께 0.03, 핀 구멍 0.016 */
 export function chainPlate227(): THREE.Mesh {
-  return ovalLink227(K.A_PLATE, 0.028, false);
+  return roundPlate(K.A_PLATE, 0.03, 0, 0.016);
 }
 
-/** 선 고리(철사 고리 자리): (x, z) 평면, 마디 사이 B_LOOP. 안쪽 열린 폭 z ±0.044 안으로 별의 이(z ±0.035)가 들어간다 */
-export function chainLoop227(): THREE.Mesh {
-  return ovalLink227(K.B_LOOP, 0.055, true);
+/** 겉판 고리: 같은 둥근 끝 판 두 장(바퀴 앞뒤, 안쪽 면 z ±0.044, 두께 0.012)을 양 끝 핀(반지름 0.014, 머리 0.022)으로 잇는다.
+ *  핀이 이웃 판 고리의 구멍을 지나 마디가 된다. 두 겉판 사이 틈으로 별의 이가 들어간다. 로컬 x = 마디1 → 마디2 */
+export function chainLoop227(): THREE.Group {
+  const g = new THREE.Group();
+  const zc = SIDE_IN + SIDE_T / 2;
+  g.add(roundPlate(K.B_LOOP, SIDE_T, zc, PIN_R), roundPlate(K.B_LOOP, SIDE_T, -zc, PIN_R));
+  const zEnd = SIDE_IN + SIDE_T;
+  for (const sx of [-1, 1]) {
+    const pinGeo = lathe(rodProfile(PIN_R, -zEnd - 0.006, zEnd + 0.006, 0.002, 0.002), 16);
+    pinGeo.rotateX(Math.PI / 2);
+    const pin = mesh(pinGeo, darkSteel());
+    pin.position.x = (sx * K.B_LOOP) / 2;
+    g.add(pin);
+    for (const sz of [-1, 1]) {
+      const headGeo = lathe(rodProfile(0.022, 0, 0.006, 0.002, 0.002), 16);
+      headGeo.rotateX(sz > 0 ? Math.PI / 2 : -Math.PI / 2);
+      const head = mesh(headGeo, darkSteel());
+      head.position.set((sx * K.B_LOOP) / 2, 0, sz * zEnd);
+      g.add(head);
+    }
+  }
+  return g;
 }
 
 /** 굳은 사슬 마디(C 기준). 배열 첨자 = i − I_MIN, i = −8 … 9 */
