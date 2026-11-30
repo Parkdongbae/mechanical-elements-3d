@@ -9,6 +9,7 @@ import './styles/lab-car.css';
 import './styles/lab-power.css';
 import './styles/lab-wind.css';
 import './styles/lab-cycle.css';
+import './styles/lab-clock.css';
 import './styles/lab-engines.css';
 import './styles/lab-steam.css';
 import './styles/lab-pump.css';
@@ -33,6 +34,7 @@ import { CarShift } from './labs/CarShift';
 import { PowerFlow } from './labs/PowerFlow';
 import { WindTunnel } from './labs/WindTunnel';
 import { EngineCycle } from './labs/EngineCycle';
+import { EscapementClock } from './labs/EscapementClock';
 import { EngineTypes } from './labs/EngineTypes';
 import { SteamEngines } from './labs/SteamEngines';
 import { HandPump } from './labs/HandPump';
@@ -594,7 +596,7 @@ function tick(): void {
 
 // ── 화면 전환 (해시 라우팅: #/ 홈, #/m/<id> 미션, #/enc 도감, #/quiz 퀴즈) ──
 
-type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'mm';
+type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'mm';
 type Screen = 'home' | 'mission' | ModeId;
 let screen: Screen = 'home';
 let activeMode: AppMode | null = null;
@@ -611,6 +613,7 @@ const modes: Record<ModeId, { name: string; mode: AppMode }> = {
   'lab/pump': { name: '우물 손펌프', mode: new HandPump() },
   'lab/link': { name: '링크 장치', mode: new Linkage() },
   'lab/mill': { name: '물레방아', mode: new WaterMill() },
+  'lab/clock': { name: '탈진기 시계', mode: new EscapementClock() },
   mm: { name: '507 기계 운동', mode: new Gallery() }
 };
 
