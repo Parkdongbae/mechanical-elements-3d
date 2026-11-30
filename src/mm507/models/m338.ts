@@ -118,7 +118,7 @@ export default function buildM338(): MovementModel {
   // ── 이름표 일곱 ──
   g.add(
     leaderTo(tag('빔', v(-0.3, 1.5, 0.4)), 'beam'),
-    leaderTo(tag('반지름 막대', v(-0.4, 3.15, 0.4)), 'radiusRod'),
+    leaderTo(tag('반지름 막대', v(0.55, 3.15, 0.4)), 'radiusRod'),
     leaderTo(tag('진동 막대', v(1.88, 2.45, 0.4)), 'vibRod'),
     leaderTo(tag('피스톤 막대', v(1.8, 1.15, 0.4)), 'pistonRod'),
     leaderTo(tag('실린더', v(0.35, 0.4, 0.4)), 'cylinder'),
