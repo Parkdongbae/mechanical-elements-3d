@@ -14,13 +14,15 @@ export const K377 = {
   N_TREAD: 30,
   PITCH_DEG: 12,
   OMEGA: 0.20944, // rad/s (12°/s)
-  HIP: [1.6, 1.65] as [number, number],
+  HIP: [1.3, 2.075] as [number, number], // 엉덩이: 몸통을 거의 곧게 세우고 다리가 디딤판으로 내려옴
+  TILT: 6, // 몸통 기울기(도, 통 쪽으로)
   THIGH: 0.42,
   SHIN: 0.42,
   RF: 1.06,
   LIFT: 0.16,
-  RAIL: [0.95, 2.35] as [number, number],
-  PLANK_SLOPE: -0.39171
+  RAIL: [0.82, 2.4] as [number, number],
+  PLANK_TOP: [0.788, 2.473] as [number, number],
+  PLANK_SLOPE: -0.4414
 };
 
 const DEG = Math.PI / 180;
@@ -72,7 +74,7 @@ function foot(thetaDeg: number, shift: number): Foot377 {
   const uy = Math.sin(f.alpha);
   const nx = -uy;
   const ny = ux;
-  const ankle = new THREE.Vector2(K377.O[0] + (f.r + 0.03) * ux + 0.08 * nx, K377.O[1] + (f.r + 0.03) * uy + 0.08 * ny);
+  const ankle = new THREE.Vector2(K377.O[0] + (f.r + 0.08) * ux + 0.08 * nx, K377.O[1] + (f.r + 0.08) * uy + 0.08 * ny);
   return { ...f, ankle, knee: legIK377(ankle).knee };
 }
 
@@ -193,15 +195,18 @@ export function person377(): Person377 {
   g.name = 'person';
   const jacket = paint(0xece4d4);
   const skin = paint(0xd8b08a);
+  const tr = K377.TILT * DEG;
+  const dir = new THREE.Vector2(-Math.sin(tr), Math.cos(tr));
+  const [hx, hy] = K377.HIP;
   const body = mesh(new THREE.BoxGeometry(0.18, 0.58, 0.2), jacket);
   body.name = 'personBody';
-  body.position.set(1.48, 1.885, 0.12);
-  body.rotation.z = 27.05 * DEG;
+  body.position.set(hx + 0.264 * dir.x, hy + 0.264 * dir.y, 0.12);
+  body.rotation.z = tr;
   const head = mesh(new THREE.SphereGeometry(0.1, 28, 20), skin);
   head.name = 'personHead';
-  head.position.set(1.293, 2.25, 0.12);
+  head.position.set(hx + 0.645 * dir.x, hy + 0.645 * dir.y, 0.12);
   g.add(body, head);
-  const sh = (z: number): THREE.Vector3 => new THREE.Vector3(1.36, 2.12, z);
+  const sh = (z: number): THREE.Vector3 => new THREE.Vector3(hx + 0.53 * dir.x, hy + 0.53 * dir.y, z);
   const hd = (z: number): THREE.Vector3 => new THREE.Vector3(K377.RAIL[0], K377.RAIL[1], z);
   for (const [nm, z] of [['armL', 0.04], ['armR', 0.2]] as const) {
     const arm = cylBetween(sh(z), hd(z), 0.035, jacket);
@@ -287,8 +292,8 @@ export function pedestalGeo377(): THREE.BufferGeometry {
 export function plankGeo377(): THREE.BufferGeometry {
   const x0 = 1.8;
   const y0 = 0.18;
-  const x1 = 0.8442;
-  const y1 = 2.62;
+  const x1 = K377.PLANK_TOP[0];
+  const y1 = K377.PLANK_TOP[1];
   const dx = x1 - x0;
   const dy = y1 - y0;
   const L = Math.hypot(dx, dy);

@@ -107,21 +107,61 @@ export default function buildM380(): MovementModel {
     [0.6, 0.47],
     [0, 0.47]
   ]);
-  wpShape.holes.push(circlePath(0.3, 0.27, 0.03));
+  wpShape.holes.push(circlePath(0.3, 0.27, 0.024)); // 뚫린 자리(안은 아래 짙은 벽·바닥·마개가 채움)
   const wpGeo = extrude(wpShape, 0.1, 0.004, 32); // (x, z평면) 모양, 두께 0.1
   wpGeo.rotateX(Math.PI / 2); // y 0.56~0.66 로 눕힘
   wpGeo.translate(0, 0.61, 0);
   const workpiece = named(mesh(wpGeo, wood(0xc9a46a)), 'workpiece');
-  const holeBottom = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.005, 24), darkSteel()); // 구멍 바닥 y 0.57
-  holeBottom.position.set(0.3, 0.57, 0.27);
-  workpiece.add(holeBottom);
-  g.add(screwG, spindleG, workpiece);
+  // 구멍 표현(359 처럼): 마개(남은 나무) + 짙은 바닥 원판 + 짙은 벽(깊이만큼 늘어남) + 둘레 톱밥 — 세계 좌표(공작물은 고정)
+  const holeCol = paint(0x2a1d12);
+  const HX = 0.3;
+  const plug = named(mesh(new THREE.CylinderGeometry(0.0245, 0.0245, 1, 32).translate(0, 0.5, 0), wood(0xc9a46a)), 'holePlug');
+  plug.position.set(HX, 0, ZC);
+  const holeFloor = named(mesh(new THREE.CylinderGeometry(0.0222, 0.0222, 0.002, 32).translate(0, 0.001, 0), holeCol), 'holeFloor');
+  holeFloor.position.set(HX, 0, ZC);
+  const wallGeo = lathe(
+    [
+      [0.0225, 0],
+      [0.0255, 0],
+      [0.0255, 1],
+      [0.0225, 1],
+      [0.0225, 0]
+    ],
+    40,
+    0,
+    2 * Math.PI,
+    60
+  );
+  const holeWall = named(mesh(wallGeo, holeCol), 'holeWall');
+  holeWall.position.set(HX, 0, ZC);
+  const sawdust = named(mesh(new THREE.BufferGeometry(), wood(0xe0c590)), 'sawdust');
+  sawdust.position.set(HX, 0.66, ZC);
+  let sawK = -1;
+  const buildSawdust = (k: number): void => {
+    const r0 = 0.0255;
+    const r1 = r0 + 0.006 + 0.02 * k;
+    const yt = 0.006 + 0.007 * k;
+    const prof: [number, number][] = [
+      [r0, -0.003],
+      [r1, -0.003],
+      [r1 - 0.002, 0.002],
+      [r0 + (r1 - r0) * 0.4, yt],
+      [r0, yt - 0.002],
+      [r0, -0.003]
+    ];
+    sawdust.geometry.dispose();
+    sawdust.geometry = lathe(prof, 36, 0, 2 * Math.PI, 60);
+  };
+  g.add(screwG, spindleG, workpiece, plug, holeFloor, holeWall, sawdust);
 
   // ── 표시: 회전 화살표(위에서 보아 시계, 수평) · 이송 화살표(노란 아래 화살표) ──
-  const arrow = rotArrow(0.2, false);
+  const arrow = rotArrow(0.2, false); // 크랭크(뚫는 중)
   arrow.rotation.x = -Math.PI / 2;
-  arrow.position.set(XA, 2.66, ZC);
-  g.add(arrow);
+  const handleArrowIn = rotArrow(0.2, false); // 날개 손잡이(다가감 — 위에서 보아 시계)
+  handleArrowIn.rotation.x = -Math.PI / 2;
+  const handleArrowOut = rotArrow(0.2, true); // 날개 손잡이(물러남 — 반시계)
+  handleArrowOut.rotation.x = -Math.PI / 2;
+  g.add(arrow, handleArrowIn, handleArrowOut);
   const feedArrow = named(new THREE.Group(), 'feedArrow');
   const faShaft = mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.11, 12), paint(0xf2b619));
   faShaft.position.y = -0.055;
@@ -159,9 +199,33 @@ export default function buildM380(): MovementModel {
     screwG.rotation.y = -st.psi;
     spindleG.position.y = st.dy;
     spindleG.rotation.y = -st.theta;
-    arrow.position.y = 2.66 + st.dy;
+    arrow.position.set(XA, 2.66 + st.dy, ZC);
     feedArrow.position.y = 1.1 + st.dy;
-    feedArrow.visible = st.drilling;
+    feedArrow.visible = st.phase < 2;
+    arrow.visible = st.phase === 1;
+    handleArrowIn.visible = st.phase === 0;
+    handleArrowOut.visible = st.phase === 2;
+    handleArrowIn.position.set(XA, 2.11 + st.dy, ZC);
+    handleArrowOut.position.set(XA, 2.11 + st.dy, ZC);
+    // 구멍: 마개 윗면 P = 공작물 윗면 − 구멍 깊이 − 0.0025, 바닥 원판은 그 위 0.002(날 끝은 원판 위 0.0005)
+    const top = K380.WORK_TOP;
+    const has = st.hole > 0.0005;
+    const P = has ? top - st.hole - 0.0025 : top;
+    const bottom = top - 0.0995;
+    plug.position.y = bottom;
+    plug.scale.y = P - bottom;
+    holeFloor.visible = has;
+    holeFloor.position.y = P;
+    const wallH = top - 0.001 - (P + 0.0005);
+    holeWall.visible = has && wallH > 0.001;
+    holeWall.position.y = P + 0.0005;
+    holeWall.scale.y = Math.max(wallH, 0.0001);
+    sawdust.visible = has;
+    const k = Math.min(1, st.hole / 0.08);
+    if (Math.abs(k - sawK) > 0.004) {
+      buildSawdust(k);
+      sawK = k;
+    }
   };
   apply();
 
@@ -169,10 +233,11 @@ export default function buildM380(): MovementModel {
     group: g,
     view: { pos: [1.7, 2.35, 4.75], target: [0, 1.42, 0.27] },
     notes: () => [
-      { label: '크랭크', value: '4 초에 한 바퀴' },
-      { label: '이송', value: '크랭크 한 바퀴에 0.04(나사 반 바퀴, 피치 0.08)' },
-      { label: '날 들어감', value: st.depth.toFixed(3) },
-      { label: '메모', value: '380 은 드릴 축이 속 빈 이송 나사 가운데를 지난다. 날개 손잡이로 나사를 조금씩 돌리면 나사가 내려가며 물림쇠를 눌러 드릴을 내려 보내고, 드릴 축은 나사 속에서 크랭크로 따로 돈다' },
+      { label: '단계', value: ['이송 나사로 다가감', '크랭크로 뚫는 중', '이송 나사로 물러남'][st.phase]! },
+      { label: '크랭크', value: '뚫는 동안 세 바퀴' },
+      { label: '이송', value: '나사 한 바퀴에 0.08(피치)' },
+      { label: '구멍 깊이', value: st.hole.toFixed(3) },
+      { label: '메모', value: '380 은 드릴 축이 속 빈 이송 나사 가운데를 지난다. 먼저 날개 손잡이로 나사를 돌려 드릴을 공작물 위까지 내려 보낸 뒤, 크랭크를 돌려 드릴로 뚫으며 나사를 조금씩 더 돌리고, 끝나면 나사를 거꾸로 돌려 올린다. 드릴 축은 나사 속에서 크랭크로 따로 돈다' },
       { label: '메모', value: '379 와 비교: 379 는 나사가 드릴 맞은편에서 공작물을 밀어 올리고, 380 은 공작물이 가만히 있고 드릴이 나사와 함께 내려온다. 판화보다 크랭크와 날개 손잡이를 짧게 해 전시 깊이 안에 넣었다' }
     ],
     update(dt: number, speed: number): void {
