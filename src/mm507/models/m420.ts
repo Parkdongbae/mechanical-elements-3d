@@ -1,10 +1,10 @@
-// 420 종 치는 망치 — 지레를 당기면 당김 막대가 망치 꼬리를 끌어 내려치고, 밑의 판 용수철이 곧바로 되올려 종에서 떼어 둔다(종 울림 방해 방지).
+// 420 종 치는 망치 — 종 줄(손잡이)을 아래로 당기면 줄이 도르래를 지나 망치의 줄 팔을 끌어올려 망치가 종을 치고, 밑의 판 용수철이 곧바로 되올려 종에서 떼어 둔다(종 울림 방해 방지).
 // 설계표 docs/mm507-sheets/420.md · 상수·시간표·종은 kit/k420
 import * as THREE from 'three';
 import type { MovementModel } from '../types';
-import { displayStand, leaderTo, tag } from '../kit';
+import { Rope, displayStand, leaderTo, pulley, ropeAround, tag } from '../kit';
 import { K420, bell420, leafPoints420, state420 } from '../kit/k420';
-import { castIron, chrome, glow, paint, steel, wood } from '../../models/materials';
+import { castIron, glow, paint, rubber, steel, wood } from '../../models/materials';
 import { lathe, mesh, rodProfile, sweepPlanar, tubeProfile, type V2 } from '../../models/parts/geom';
 
 const DEG = Math.PI / 180;
@@ -23,13 +23,6 @@ function pinZ(mat: THREE.Material, x: number, y: number, z0: number, z1: number,
   const m = mesh(geo, mat);
   m.position.set(x, y, 0);
   return m;
-}
-
-/** Z축 눈(링): 구멍 rIn, 바깥 rOut, 두께 z0~z1 */
-function eyeZ(mat: THREE.Material, rIn: number, rOut: number, half: number): THREE.Mesh {
-  const geo = lathe(tubeProfile(rIn, rOut, -half, half, 0.002));
-  geo.rotateX(Math.PI / 2);
-  return mesh(geo, mat);
 }
 
 export default function buildM420(): MovementModel {
@@ -83,73 +76,53 @@ export default function buildM420(): MovementModel {
   const head = mesh(headGeo, paint(0x40464d)); // Opus 판정: 놋쇠는 청동 종과 색이 비슷해 짙은 쇠색
   head.name = 'hammerHead';
   hammer.add(head);
-  // 꼬리 팔: 망치 좌표 각 233.53°, 길이 0.20(반폭 0.018), z −0.02~0
-  const tail = mesh(new THREE.BoxGeometry(K420.TAIL.len, 0.036, 0.02), steel());
-  tail.name = 'hammerTail';
-  tail.position.set(
-    (K420.TAIL.len / 2) * Math.cos(K420.TAIL.rel),
-    (K420.TAIL.len / 2) * Math.sin(K420.TAIL.rel),
-    -0.01
-  );
-  tail.rotation.z = K420.TAIL.rel;
-  hammer.add(tail);
-  // 꼬리 끝 눈: 반지름 0.025(구멍 0.011), 중심 0.20∠233.53° — 꼬리 핀 Pt 와 같은 변수
-  const tailEye = eyeZ(steel(), 0.011, 0.025, 0.01);
-  tailEye.name = 'hammerTailEye';
-  tailEye.position.set(K420.TAIL.len * Math.cos(K420.TAIL.rel), K420.TAIL.len * Math.sin(K420.TAIL.rel), -0.01);
-  hammer.add(tailEye);
+  // 줄 팔(파랑, 망치와 한 몸): 머리 반대쪽으로 뻗음, 망치 좌표 각 140.13°, 허브 속 0.04 ~ 끝 눈 0.525
+  const ropeArm = mesh(new THREE.BoxGeometry(K420.ARM.len + 0.025 - 0.04, 0.036, 0.024), paint(0x2f6db5));
+  ropeArm.name = 'ropeArm';
+  const armMid = (0.04 + K420.ARM.len + 0.025) / 2;
+  ropeArm.position.set(armMid * Math.cos(K420.ARM.rel), armMid * Math.sin(K420.ARM.rel), 0);
+  ropeArm.rotation.z = K420.ARM.rel;
+  hammer.add(ropeArm);
+  // 줄 묶는 핀: 팔 끝 눈을 꿰고 세계 z 0.26 ~ 0.33, 머리 r 0.018(세계 z 0.322 ~ 0.33). 줄은 팔 앞 z 0.306 에서 핀 가운데에 묶임
+  const tailPin = new THREE.Group();
+  tailPin.name = 'tailPin';
+  tailPin.position.set(K420.ARM.len * Math.cos(K420.ARM.rel), K420.ARM.len * Math.sin(K420.ARM.rel), 0);
+  tailPin.add(pinZ(steel(), 0, 0, -0.02, 0.044, 0.01));
+  const tailPinHeadGeo = lathe(rodProfile(0.018, 0.042, 0.05, 0.002, 0.002));
+  tailPinHeadGeo.rotateX(Math.PI / 2);
+  tailPin.add(mesh(tailPinHeadGeo, steel()));
+  hammer.add(tailPin);
   g.add(hammer);
 
-  // ── 당김 막대(그룹, 위치 = 꼬리 핀 Pt, rotation.z = atan2(Pk − Pt)) ──
-  const pullRod = new THREE.Group();
-  pullRod.name = 'pullRod';
-  const strap = boxAt(chrome(), 0, K420.ROD, -0.015, 0.015, 0.005, 0.025); // 세계 z 0.285~0.305
-  strap.name = 'pullRodStrap';
-  pullRod.add(strap);
-  const rodEyeT = eyeZ(chrome(), 0.011, 0.025, 0.01);
-  rodEyeT.name = 'rodEyeT';
-  rodEyeT.position.set(0, 0, 0.015);
-  const rodEyeK = eyeZ(chrome(), 0.011, 0.025, 0.01);
-  rodEyeK.name = 'rodEyeK';
-  rodEyeK.position.set(K420.ROD, 0, 0.015);
-  // 핀 둘(steel r 0.01, 축 z): Pt 세계 z 0.26~0.31, Pk 세계 z 0.255~0.31
-  const pinPt = pinZ(steel(), 0, 0, -0.02, 0.03, 0.01);
-  pinPt.name = 'pinPt';
-  const pinPk = pinZ(steel(), K420.ROD, 0, -0.025, 0.03, 0.01);
-  pinPk.name = 'pinPk';
-  pullRod.add(rodEyeT, rodEyeK, pinPt, pinPk);
-  g.add(pullRod);
+  // ── 도르래 받침(고정): 뒤판 앞면(z −0.30)에서 앞으로 뻗은 쇠 막대 + 축(막대 끝에서 앞으로) ──
+  const [CX, CY] = K420.PU;
+  const ZR = K420.ZR;
+  const pulleyFrame = new THREE.Group();
+  pulleyFrame.name = 'pulleyFrame';
+  pulleyFrame.add(boxAt(iron, CX - 0.06, CX + 0.06, CY - 0.07, CY + 0.07, -0.3, ZR - 0.051)); // 앞 끝 z 0.255
+  const pulleyAxle = pinZ(steel(), CX, CY, ZR - 0.066, ZR + 0.07, 0.025); // z 0.24 ~ 0.376
+  pulleyAxle.name = 'pulleyAxle';
+  pulleyFrame.add(pulleyAxle);
+  g.add(pulleyFrame);
 
-  // ── 지레 받침(고정): 판 둘(들보 왼쪽 끝면에 붙음) + 핀 ──
-  const leverBracket = new THREE.Group();
-  leverBracket.name = 'leverBracket';
-  leverBracket.add(boxAt(iron, -1.14, -1.008, 0.24, 0.36, 0.21, 0.25));
-  leverBracket.add(boxAt(iron, -1.14, -1.008, 0.24, 0.36, 0.28, 0.32));
-  const leverPin = pinZ(steel(), K420.PL[0], K420.PL[1], 0.2, 0.33, 0.012);
-  leverPin.name = 'leverPin';
-  leverBracket.add(leverPin);
-  g.add(leverBracket);
+  // ── 도르래(회전, 축 = 틀에 고정) ──
+  const wheel = pulley(K420.PUR, { width: 0.05, spokes: 0 });
+  wheel.name = 'pulley';
+  wheel.position.set(CX, CY, ZR);
+  g.add(wheel);
 
-  // ── 손잡이 지레(그룹, 위치 PL, rotation.z = λ): 세계 z 0.255~0.275 ──
-  const pullLever = new THREE.Group();
-  pullLever.name = 'pullLever';
-  pullLever.position.set(K420.PL[0], K420.PL[1], K420.ZP);
-  const blue = paint(0x2f6db5);
-  const leverBar = boxAt(blue, -0.03, 0.4, -0.018, 0.018, -0.025, -0.005);
-  leverBar.name = 'pullLeverBar';
-  pullLever.add(leverBar);
-  // 아래 보스: 구멍 0.013 ↔ 지레 핀 0.012, 로컬 z −0.03~0
-  const bossGeo = lathe(tubeProfile(0.013, 0.03, -0.03, 0, 0.002));
-  bossGeo.rotateX(Math.PI / 2);
-  const boss = mesh(bossGeo, blue);
-  boss.name = 'pullLeverBoss';
-  pullLever.add(boss);
-  // 끝 손잡이 구(나무), 지레 좌표 (0.42, 0)
-  const knob = mesh(new THREE.SphereGeometry(0.035, 24, 16), wood(0xc8a060));
-  knob.name = 'pullLeverKnob';
-  knob.position.set(0.42, 0, -0.015);
-  pullLever.add(knob);
-  g.add(pullLever);
+  // ── 줄(크림색, 도르래 홈 안) + 줄 손잡이(나무) ──
+  const rope = new Rope(K420.ROPE_RAD);
+  rope.group.name = 'pullRope';
+  g.add(rope.group);
+  const handle = new THREE.Group();
+  handle.name = 'ropeHandle';
+  const gripGeo = lathe(rodProfile(0.03, -0.16, 0.02, 0.005, 0.005));
+  const grip = mesh(gripGeo, wood(0xc8a060));
+  grip.name = 'ropeHandleGrip';
+  handle.add(grip);
+  handle.position.set(CX - K420.RR, 0, ZR);
+  g.add(handle);
 
   // ── 판 용수철: 납작 띠 두께 0.012, 폭 z 0.06 — 베지어 K0→K1→S 를 사각 단면 스윕 ──
   const SPRING_PROF: V2[] = [
@@ -218,14 +191,15 @@ export default function buildM420(): MovementModel {
   waves.add(restDot);
   g.add(waves);
 
-  // ── 이름표 8(이름표 표 그대로, leaderTo 로 지시선 대상 지정) ──
+  // ── 이름표 9(이름표 표 그대로, leaderTo 로 지시선 대상 지정) ──
   g.add(
-    leaderTo(tag('망치', new THREE.Vector3(-0.35, 1.65, 0.6)), 'hammerHead'),
+    leaderTo(tag('망치', new THREE.Vector3(-0.1, 1.65, 0.6)), 'hammerHead'),
     leaderTo(tag('종', new THREE.Vector3(1.1, 2.05, 0.6)), 'bell'),
     leaderTo(tag('용수철', new THREE.Vector3(0.4, 0.8, 0.6)), 'leafSpring'),
-    leaderTo(tag('받침', new THREE.Vector3(-1.05, 1.15, 0.6)), 'bracket'),
-    leaderTo(tag('당김 막대', new THREE.Vector3(-0.4, 0.28, 0.8)), 'pullRod'),
-    leaderTo(tag('지레', new THREE.Vector3(-1.4, 0.75, 0.6)), 'pullLever'),
+    leaderTo(tag('받침', new THREE.Vector3(0.35, 0.3, 0.8)), 'bracket'),
+    leaderTo(tag('당기는 줄', new THREE.Vector3(-0.62, 1.4, 0.6)), 'pullRope'),
+    leaderTo(tag('줄 손잡이', new THREE.Vector3(-1.5, 0.62, 0.6)), 'ropeHandleGrip'),
+    leaderTo(tag('도르래', new THREE.Vector3(-0.95, 2.2, 0.6)), 'pulley'),
     leaderTo(tag('걸이', new THREE.Vector3(0.2, 2.35, 0.6)), 'hangerFrame'),
     leaderTo(tag('울림', new THREE.Vector3(1.55, 1.5, 0.6)), 'ringWaves')
   );
@@ -236,9 +210,15 @@ export default function buildM420(): MovementModel {
   const pose = (): void => {
     const st = state420(t);
     hammer.rotation.z = st.phi;
-    pullRod.position.set(st.Pt[0], st.Pt[1], K420.ZP);
-    pullRod.rotation.z = Math.atan2(st.Pk[1] - st.Pt[1], st.Pk[0] - st.Pt[0]);
-    pullLever.rotation.z = st.lambda;
+    wheel.rotation.z = st.wheelRot;
+    handle.position.y = st.handleY;
+    rope.setPath(
+      ropeAround(
+        { p: st.Pt, w: ZR },
+        [{ c: [CX, CY], r: K420.RR, ccw: true, w: ZR }],
+        { p: [CX - K420.RR, st.handleY], w: ZR }
+      )
+    );
     // 용수철: 끝 S 가 바뀌면 베지어를 다시 굽혀 지오메트리만 갈아끼운다
     if (Math.abs(st.S[0] - lastS[0]) > 1e-7 || Math.abs(st.S[1] - lastS[1]) > 1e-7) {
       lastS = [st.S[0], st.S[1]];
@@ -267,31 +247,34 @@ export default function buildM420(): MovementModel {
     }
   };
   pose();
+  // 줄 재질(첫 setPath 뒤에 줄 메시가 생긴다) — 크림색
+  (rope.group.children[0] as THREE.Mesh).material = rubber({ color: 0xf4e3b0, roughness: 0.6 });
 
   return {
     group: g,
     notes: () => {
       const phiDeg = (state420(t).phi * 180) / Math.PI;
-      const gap = (0.0908 * (phiDeg - 28.1667)) / 8.3033; // 어림 — tc 1.5 에 0, 쉼 0.0908
+      const gap = (0.2656 * (phiDeg - 28.1667)) / 23.3995; // 어림 — tc 1.5 에 0, 쉼 0.2656
       const tc = t - K420.T * Math.floor(t / K420.T);
       return [
         { label: '망치 각', value: phiDeg.toFixed(1) + '°' },
         { label: '망치 ↔ 종 틈', value: gap.toFixed(3) },
+        { label: '줄 손잡이 당김', value: state420(t).pull.toFixed(3) },
         {
           label: '단계',
           value:
-            tc < 1.2 || tc >= 2.0
+            tc < 0.8 || tc >= 2.0
               ? '쉼 — 용수철이 망치를 종에서 떼어 둠'
               : tc < 1.5
-                ? '지레를 당겨 내려침'
+                ? '줄 손잡이를 당겨 내려침'
                 : '친 뒤 — 용수철이 들어 올림, 종이 울림'
         },
         {
           label: '메모',
           value:
-            '망치가 종을 친 순간 틈은 0 이고, 곧바로 밑의 판 용수철이 망치를 들어 올려 0.09 떨어뜨린다. 망치가 종에 붙어 있으면 종의 떨림(울림)을 막기 때문이다'
+            '망치가 종을 친 순간 틈은 0 이고, 곧바로 밑의 판 용수철이 망치를 들어 올려 0.27 떨어뜨린다. 망치가 종에 붙어 있으면 종의 떨림(울림)을 막기 때문이다'
         },
-        { label: '메모', value: '종 걸이 틀과 손잡이 지레는 판화에 없거나 분명하지 않아 보충했다' }
+        { label: '메모', value: '종 걸이 틀과 도르래·줄 손잡이는 판화에 없거나 분명하지 않아 보충했다' }
       ];
     },
     view: { pos: [0.15, 1.35, 5.0], target: [0.1, 1.2, 0.28] },
