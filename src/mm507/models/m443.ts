@@ -1,5 +1,6 @@
 // 443 아르키메데스 나사 수차 — 강물이 아래쪽 노란 날개 바퀴를 앞으로 밀어 비스듬한 통이 돌고,
 // 통 속 구리 나선의 낮은 곳에 고인 물이 한 바퀴에 한 칸씩 위로 올라가 꼭대기 입이 아래로 올 때 물통에 쏟아진다.
+// 사용자 지적: 위쪽을 판화처럼 — 가는 축이 굽은 쇠 받침(upperBlock)을 지나 굵은 홈 손잡이(handle)로 끝난다.
 // 설계표 docs/mm507-sheets/443.md · 키트 kit/k443.ts. 통 각 ρ = (π/2)·t 하나만 시간표, 물 점은 t 만의 식.
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
@@ -49,6 +50,56 @@ function blockGeo(): THREE.BufferGeometry {
   s.holes.push(circlePath(0, 0, 0.042));
   const g = extrude(s, 0.14, 0, 48); // z −0.07 ~ 0.07
   g.rotateY(Math.PI / 2); // 깊이(z) → 축(x)
+  return g;
+}
+
+/**
+ * 판화의 굽은 쇠 받침(세계 xy 평면, 원점 = 축이 지나는 구멍 가운데, z 는 구멍 가운데가 0).
+ * 위쪽은 축에 수직인 둥근 귀(구멍 r 0.032), 아래쪽은 왼쪽으로 휘어 눕는 띠.
+ */
+function hookGeo(): THREE.BufferGeometry {
+  const TH = 0.04; // 띠 반두께
+  const WZ = 0.07; // 띠 반폭
+  // 둥근 귀: shape 의 x = 축에 수직(n), y = z 방향
+  const ear = new THREE.Shape();
+  ear.moveTo(-0.124, -WZ);
+  ear.lineTo(0.06, -WZ);
+  ear.absarc(0.06, 0, WZ, -Math.PI / 2, Math.PI / 2, false);
+  ear.lineTo(-0.124, WZ);
+  ear.closePath();
+  ear.holes.push(circlePath(0, 0, 0.032));
+  const earG = extrude(ear, TH * 2, 0, 32);
+  const nx = Math.sin(40 * DEG);
+  const ny = Math.cos(40 * DEG);
+  // shape x → n, shape y → +z, 두께 → n × z
+  earG.applyMatrix4(new THREE.Matrix4().makeBasis(v(nx, ny, 0), v(0, 0, 1), v(ny, -nx, 0)));
+  // 휘는 띠: 귀 아래 끝(−0.12 n)에서 반지름 0.16 으로 50° 돌아 수평이 되고 왼쪽으로 곧게
+  const RB = 0.16;
+  const cx = -0.12 * nx - RB * ny;
+  const cy = -0.12 * ny + RB * nx;
+  const strip = new THREE.Shape();
+  strip.absarc(cx, cy, RB + TH, -40 * DEG, -90 * DEG, true);
+  strip.lineTo(-0.5, cy - RB - TH);
+  strip.lineTo(-0.5, cy - RB + TH);
+  strip.absarc(cx, cy, RB - TH, -90 * DEG, -40 * DEG, false);
+  strip.closePath();
+  return merge([earG, extrude(strip, WZ * 2, 0, 32)]);
+}
+
+/** 길이 방향 홈이 여덟 줄 팬 손잡이(축 X, a0 ~ a1) — 도는 것이 보인다 */
+function gripGeo(a0: number, a1: number): THREE.BufferGeometry {
+  const s = new THREE.Shape();
+  const N = 96;
+  for (let i = 0; i < N; i++) {
+    const f = (i / N) * Math.PI * 2;
+    const r = 0.052 + 0.007 * Math.cos(8 * f);
+    if (i === 0) s.moveTo(r, 0);
+    else s.lineTo(r * Math.cos(f), r * Math.sin(f));
+  }
+  s.closePath();
+  const g = extrude(s, a1 - a0, 0.006);
+  g.rotateY(Math.PI / 2);
+  g.translate((a0 + a1) / 2, 0, 0);
   return g;
 }
 
@@ -150,23 +201,32 @@ export default function buildM443(): MovementModel {
   }
   rotor.add(named(mesh(merge(boardGeos), paint(0xe0a526)), 'boards'));
 
-  // 축 핀 둘 — 끝 원판에 0.005 묻힘, 아래 핀은 받침 면(a −0.57)에서 끝
-  rotor.add(named(mesh(merge([cylX(0.04, 2.335, 2.58, 32), cylX(0.04, -0.57, -0.395, 32)]), steel()), 'journals'));
+  // 위쪽 가는 축(받침 구멍을 지나 손잡이 속까지)과 아래 축 핀 — 끝 원판에 0.005 묻힘
+  rotor.add(named(mesh(merge([cylX(0.028, 2.335, 2.69, 32), cylX(0.04, -0.57, -0.395, 32)]), steel()), 'journals'));
+  // 판화의 굵은 끝 = 손잡이(통과 함께 돈다)
+  rotor.add(named(mesh(gripGeo(2.662, 2.96), paint(0xd8432e)), 'handle'));
 
   // ───────── 받침과 기둥 ─────────
   const woodDark = (): THREE.Material => wood(0x5b3f26);
   const bGeo = blockGeo();
-  const upper = named(mesh(bGeo, castIron()), 'upperBlock');
-  upper.position.set(-0.8951, 2.387, 0.25);
-  upper.rotation.z = 140 * DEG;
+  // 위 받침: 판화의 굽은 쇠(축 위 a 2.60 에 구멍)
+  const upper = named(mesh(hookGeo(), paint(0x55677c)), 'upperBlock');
+  upper.position.set(W[0] - 2.6 * Math.cos(40 * DEG), W[1] + 2.6 * Math.sin(40 * DEG), W[2]);
   g.add(upper);
   const lower = named(mesh(bGeo, castIron()), 'lowerBlock');
   lower.position.set(1.403, 0.4586, 0.25);
   lower.rotation.z = 140 * DEG;
   g.add(lower);
 
-  g.add(named(mesh(boxGeo(-1.36, -0.895, 2.36, 2.46, -0.12, 0.185), woodDark()), 'upperArm'));
-  g.add(named(mesh(boxGeo(-1.356, -1.284, 0.18, 2.44, -0.116, -0.044), woodDark()), 'upperPost'));
+  g.add(named(mesh(boxGeo(-1.5, -1.36, 2.165, 2.265, -0.12, 0.34), woodDark()), 'upperArm'));
+  g.add(named(mesh(boxGeo(-1.466, -1.394, 0.18, 2.17, -0.116, -0.044), woodDark()), 'upperPost'));
+  // 굽은 쇠를 나무 팔에 죄는 볼트 둘
+  const bolts = [0.212, 0.288].map((z) => {
+    const b = new THREE.CylinderGeometry(0.018, 0.018, 0.026, 6);
+    b.translate(-1.43, 2.352, z);
+    return b;
+  });
+  g.add(named(mesh(merge(bolts), steel()), 'hookBolts'));
   g.add(named(mesh(boxGeo(1.36, 1.44, 0.18, 0.366, 0.21, 0.29), woodDark()), 'lowerPost'));
 
   // ───────── 받는 물통 · 넘침 홈통 ─────────
@@ -254,15 +314,16 @@ export default function buildM443(): MovementModel {
 
   crispInWater(g, ['helixWater']);
 
-  // ───────── 이름표 9 (이름표 표 그대로) ─────────
+  // ───────── 이름표 10 ─────────
   g.add(
     leaderTo(tag('나선 통로', v(0.6, 1.95, 0.85)), 'passage'),
-    leaderTo(tag('비스듬한 통', v(0.2, 2.35, 0.85)), 'tube'),
-    leaderTo(tag('쏟아지는 물', v(-1.3, 2.6, 0.85)), 'mouthRing'),
+    leaderTo(tag('비스듬한 통', v(0.4, 2.25, 0.85)), 'tube'),
+    leaderTo(tag('쏟아지는 물', v(0.1, 2.62, 0.85)), 'mouthRing'),
     leaderTo(tag('날개 판', v(1.65, 0.25, 0.85)), 'boards'),
     leaderTo(tag('원판', v(1.45, 1.5, 0.85)), 'disc'),
     leaderTo(tag('받는 통', v(-1.35, 1.4, 0.85)), 'tray'),
-    leaderTo(tag('위 받침', v(0.0, 2.7, 0.85)), 'upperBlock'),
+    leaderTo(tag('위 받침', v(-0.5, 2.88, 0.85)), 'upperBlock'),
+    leaderTo(tag('손잡이', v(-1.75, 2.8, 0.85)), 'handle'),
     leaderTo(tag('아래 받침', v(0.25, 0.3, 0.85)), 'lowerBlock'),
     leaderTo(tag('강물', v(-0.15, 0.9, 0.85)), 'waterLine')
   );
@@ -284,12 +345,13 @@ export default function buildM443(): MovementModel {
 
   return {
     group: g,
-    view: { pos: [-1.5, 2.5, 4.9], target: [0.02, 1.35, 0.25] },
+    view: { pos: [-1.55, 2.6, 5.4], target: [-0.02, 1.5, 0.25] },
     notes: () => [
       { label: '통 각', value: ((((rho / DEG) % 360) + 360) % 360).toFixed(0) + '°' },
       { label: '나선 속 물', value: '한 바퀴에 한 칸씩 위로' },
       { label: '꼭대기', value: pouring ? '물이 쏟아지는 중' : '다음 물을 기다리는 중' },
       { label: '동력', value: '강물의 흐름' },
+      { label: '손잡이', value: '통과 한 몸이라 함께 돈다. 평소에는 강물이 통을 돌린다' },
       { label: '메모', value: '물은 나선의 낮은 곳에 고인 채 있다. 통이 돌면 그 낮은 곳이 위로 옮겨 가므로 물이 흘러내리지 않고 한 바퀴에 한 칸씩 올라간다.' }
     ],
     update(dt: number, speed: number): void {

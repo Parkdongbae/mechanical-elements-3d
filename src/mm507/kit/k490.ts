@@ -1,21 +1,22 @@
 // 490 배의 조타 장치(평면) 전용 키트 — 상수 · 줄 가닥 길이(접선 + 감긴 호) · 키 각 이분법 · 밧줄 경로 · 시간 t 만의 상태
 // 설계표 docs/mm507-sheets/490.md 의 식 그대로.
+// 좌표는 '평면 묶음' 로컬: (x, 판화의 위쪽 y − 드럼 축 높이, 갑판 위 높이 z). 모델이 이 묶음을 x 축으로 −90° 돌려 갑판 위에 눕힌다.
 import * as THREE from 'three';
 import { ropeAround } from './rope';
 
 export const K490 = {
-  YC: 1.72, // 축 높이
-  AX_Z: 0.28, // 드럼 축 z
+  YC: 0, // 드럼 축의 평면 y (판화 y 기준점)
+  AX_Z: 0.92, // 드럼 축의 갑판 위 높이
   RB: 0.175, // 감긴 밧줄 중심 반지름
   ROPE: 0.025, // 밧줄 반지름
-  PLANE_Z: 0.455, // 밧줄 평면 z (= AX_Z + RB)
+  PLANE_Z: 1.095, // 밧줄 평면 높이 (= AX_Z + RB)
   TURNS: 4, // 감긴 바퀴 수
   PITCH: 0.08, // 한 바퀴에 옆으로 가는 간격
   XU0: -0.715, // ψ 0 에서 위 가닥이 드럼을 떠나는 x
-  A: [-0.35, 2.82] as [number, number], // 위 도르래 중심
-  B: [-0.35, 0.62] as [number, number], // 아래 도르래 중심
+  A: [-0.35, 1.1] as [number, number], // 위 도르래 중심
+  B: [-0.35, -1.1] as [number, number], // 아래 도르래 중심
   RS: 0.1947, // 홈에 앉은 밧줄 중심 반지름
-  H: [1.44, 1.72] as [number, number], // 키 축 자리
+  H: [1.44, 0] as [number, number], // 키 축 자리
   KNOT: [-1.29, 0.08] as [number, number], // 매듭(키 묶음 좌표, 위쪽)
   PSI_MAX: (100 * Math.PI) / 180
 } as const;

@@ -1,11 +1,14 @@
-// 434 푸르네이롱 터빈 키트 — 고정 안내 날개(초록)·도는 바퀴 날개(주황)의 굽은 윤곽, 물 입자 네 조각 길, 화살표.
+// 434 푸르네이롱 터빈 키트 — 고정 안내 날개(초록)·도는 바퀴 날개(주황)의 굽은 윤곽, 물 입자 길(터빈 속·낙하·수면·물길), 관 길, 화살표.
 // 설계표 docs/mm507-sheets/434.md. 바퀴 각 θ 하나만 시간표, 입자·바퀴 모두 시간 t 만의 닫힌 식.
+// 터빈 평면 좌표(옛 정면 좌표 x, y−OY, z)는 세계 (x, H + z, TZ − y) 로 눕혀 놓는다(그룹을 x 축으로 −90°).
 import * as THREE from 'three';
 import { glow } from '../../models/materials';
 import { annularSector, mesh } from '../../models/parts/geom';
 
 export const K434 = {
-  O: [0, 1.74] as [number, number],
+  /** 바퀴 평면 높이(축 위 가운데 y)와 터빈 가운데의 z */
+  H: 0.85,
+  TZ: 0.15,
   OMEGA: 0.628319,
   PERIOD: 10,
   TB: 0.555556,
@@ -17,11 +20,29 @@ export const K434 = {
   C_I: [0.007778, 0.146667, 0.285556, 0.424444],
   LANES_Z: [-0.04, 0.02],
   ENDS: [0.58, 1.805, 2.745, 2.985],
-  SUPPLY: [
-    [1.75, 0.25, 0.3],
-    [1.75, 1.74, 0.3],
-    [0.1, 1.74, 0.3]
-  ] as [number, number, number][]
+  /** 물받이(둥근 수조): 안쪽·바깥 반지름, 바닥 틀 윗면(묻힘 포함), 수면 높이, 점이 떠 있는 높이 */
+  R_IN: 1.65,
+  R_OUT: 1.71,
+  FLOOR: 0.178,
+  WATER_Y: 0.45,
+  SURF: 0.47,
+  /** 물길(+x 쪽): 반폭, 끝 x, 끝 수면 높이 */
+  CH_HALF: 0.165,
+  CH_END: 2.2,
+  CH_WATER_END: 0.26,
+  /** 떨어지는 물의 보이기용 중력, 수면에서 흐르는 빠르기 */
+  GRAV: 5,
+  VS: 0.9,
+  /** 물탱크 가운데 z */
+  TQ: -1.765,
+  /** 관 길(세계): 탱크 속 → 탱크 바닥 아래 수직 → 내리막 비탈 → 터빈 가운데 위 수직 → 축 머리 위 */
+  PIPE: [
+    [0, 2.35, -1.765],
+    [0, 1.9, -1.765],
+    [0, 1.55, 0.15],
+    [0, 0.925, 0.15]
+  ] as [number, number, number][],
+  PIPE_SPEED: 0.9
 };
 
 const D2R = Math.PI / 180;
@@ -81,7 +102,7 @@ export function vane434(kind: 'guide' | 'bucket', idx: number): THREE.Shape {
   return s;
 }
 
-/** 물 입자 하나(통로 i, 나이 age) — 극좌표 r, phi(도) */
+/** 터빈 속 물 입자 하나(통로 i, 나이 age) — 극좌표 r, phi(도), 터빈 평면 안의 운동 */
 export function dropPos434(i: number, age: number): { r: number; phi: number; visible: boolean } {
   const [e1, e2, e3, e4] = K434.ENDS as [number, number, number, number];
   const base = 65.5 + 45 * i;
@@ -102,12 +123,95 @@ export function dropPos434(i: number, age: number): { r: number; phi: number; vi
   return { r, phi: phiE - 36 * (e3 - e2) + 12 * uE + 74 * uE * uE, visible: true };
 }
 
-/** 관 속 물 입자 — 길 위 거리 s (0~3.14) */
+/** 관 길 전체 길이 */
+export function pipeLen434(): number {
+  const P = K434.PIPE;
+  let L = 0;
+  for (let k = 1; k < P.length; k++) L += Math.hypot(P[k]![0] - P[k - 1]![0], P[k]![1] - P[k - 1]![1], P[k]![2] - P[k - 1]![2]);
+  return L;
+}
+
+/** 관 속 물 입자 — 길 위 거리 s (0 ~ pipeLen434), 세계 좌표. 길은 어디서도 위로 오르지 않는다 */
 export function supplyPos434(s: number): [number, number, number] {
-  const [a, b, c] = K434.SUPPLY as [[number, number, number], [number, number, number], [number, number, number]];
-  const L1 = b[1] - a[1];
-  if (s <= L1) return [a[0], a[1] + s, a[2]];
-  return [b[0] + (c[0] - b[0]) * ((s - L1) / (b[0] - c[0])), b[1], b[2]];
+  const P = K434.PIPE;
+  let rest = s;
+  for (let k = 1; k < P.length; k++) {
+    const a = P[k - 1]!;
+    const b = P[k]!;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (rest <= L || k === P.length - 1) {
+      const u = Math.min(1, rest / L);
+      return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+    }
+    rest -= L;
+  }
+  return [P[0]![0], P[0]![1], P[0]![2]];
+}
+
+export interface Drop434 {
+  /** 떨어짐 시간, 수면 반지름, 수면 위 방향(+1: 각 증가, -1: 감소), 낙하 시작 각(도), 물길 들어가는 각(도), 낙하 수평 속도 */
+  tf: number;
+  rT: number;
+  dir: 1 | -1;
+  phiX: number;
+  phiEnd: number;
+  vr: number;
+  /** 수면 호 길이, 물길 길이, 목숨(초), 칸 수 */
+  arc: number;
+  chLen: number;
+  life: number;
+  slots: number;
+}
+
+/** 통로 i·z 갈래 k 의 낙하·수면·물길 인자(상수 식) */
+export function drop434(i: number, k: number): Drop434 {
+  const e3 = K434.ENDS[2]!;
+  const x = dropPos434(i, e3);
+  let phiX = ((((x.phi + 180) % 360) + 360) % 360) - 180;
+  if (phiX === -180) phiX = 180;
+  const yExit = K434.H + K434.LANES_Z[k]!;
+  const tf = Math.sqrt((2 * (yExit - K434.SURF)) / K434.GRAV);
+  const dir: 1 | -1 = phiX > 0 ? -1 : 1;
+  const rT = dir === -1 ? 1.53 : 1.58;
+  const phiEnd = ((dir === -1 ? 1 : -1) * Math.asin(0.07 / rT)) / D2R;
+  const arc = rT * Math.abs(phiX - phiEnd) * D2R;
+  const chLen = K434.CH_END - 0.02 - rT * Math.cos(phiEnd * D2R);
+  const life = e3 + tf + (arc + chLen) / K434.VS;
+  const slots = Math.ceil(life / K434.TB);
+  return { tf, rT, dir, phiX, phiEnd, vr: (rT - 1.4) / tf, arc, chLen, life, slots };
+}
+
+/** 수면·물길 위 점 중심 높이(수면 + 0.02) */
+export function surfaceY434(x: number): number {
+  if (x <= 1.645) return K434.SURF;
+  const slope = (K434.WATER_Y - K434.CH_WATER_END) / (K434.CH_END - 1.645);
+  return K434.SURF - slope * (x - 1.645);
+}
+
+/** 물 점 하나(통로 i, 갈래 k, 나이 age)의 세계 좌표. 터빈 속은 dropPos434 평면 운동 그대로 */
+export function dotWorld434(i: number, k: number, age: number, d: Drop434): { p: [number, number, number]; visible: boolean } {
+  const { H, TZ, LANES_Z } = K434;
+  const e3 = K434.ENDS[2]!;
+  if (age < 0 || age >= d.life) return { p: [0, 0, 0], visible: false };
+  if (age < e3) {
+    const q = dropPos434(i, age);
+    const a = q.phi * D2R;
+    return { p: [q.r * Math.cos(a), H + LANES_Z[k]!, TZ - q.r * Math.sin(a)], visible: true };
+  }
+  if (age < e3 + d.tf) {
+    const tau = age - e3;
+    const r = 1.4 + d.vr * tau;
+    const a = d.phiX * D2R;
+    return { p: [r * Math.cos(a), H + LANES_Z[k]! - 0.5 * K434.GRAV * tau * tau, TZ - r * Math.sin(a)], visible: true };
+  }
+  const s = K434.VS * (age - e3 - d.tf);
+  if (s < d.arc) {
+    const a = (d.phiX + (d.dir * s) / d.rT / D2R) * D2R;
+    return { p: [d.rT * Math.cos(a), K434.SURF, TZ - d.rT * Math.sin(a)], visible: true };
+  }
+  const aE = d.phiEnd * D2R;
+  const x = d.rT * Math.cos(aE) + (s - d.arc);
+  return { p: [x, surfaceY434(x), TZ - d.rT * Math.sin(aE)], visible: true };
 }
 
 /** +x 곧은 화살표(원점 = 꼬리). 지시선 대상이 될 수 있게 레이어 0 */
