@@ -1,7 +1,7 @@
 // 357 자이로스코프 조속기 전용 키트 — 상수·닫힌 식 운동 state357·틀 H·바퀴 A·만능 이음·굽은 막대 C·레버 N·고정 받침·장식 틀·스프링 끝.
 // 설계표 docs/mm507-sheets/357.md 의 치수·식을 그대로 옮겼다. "H 좌표" = 틀 H 와 함께 도는 좌표(원점 = 세로축, y 는 세계 위, x 는 B 바깥 끝 쪽).
 import * as THREE from 'three';
-import { brass, bronze, castIron, paint, steel } from '../../models/materials';
+import { brass, bronze, castIron, glass, paint, steel } from '../../models/materials';
 import { circlePath, extrude, lathe, merge, mesh, rodProfile, shapeFrom, sweepPlanar, tubeProfile, type V2 } from '../../models/parts/geom';
 import { circleIntersect } from './misc';
 
@@ -85,6 +85,50 @@ export function state357(t: number): State357 {
   const rot = (p: V2): V2 => [K357.Q[0] + cn * p[0] - sn * p[1], K357.Q[1] + sn * p[0] + cn * p[1]];
   return { theta, omega, thetaP, psiH, beta, delta, U, E, yF, yD, nu, phiA: 3 * theta + K357.PHI0, n1: rot(K357.N1), n2: rot(K357.N2) };
 }
+
+/** 밸브 막대 높이 y_F 의 한 주기 최저·최고(실제 시간표) */
+export const VALVE357 = (() => {
+  let lo = 9;
+  let hi = -9;
+  for (let i = 0; i <= 1000; i++) {
+    const y = state357(i * 0.01).yF;
+    lo = Math.min(lo, y);
+    hi = Math.max(hi, y);
+  }
+  return { lo, hi };
+})();
+
+/** 조절 밸브·증기 관·눈금 상수(모두 세계 좌표, 밸브 막대 로컬 y 는 y_F 기준) */
+export const V357 = {
+  /** 밸브 막대 윗끝(미끄럼 마개 밑에 박힘), y_F 기준이 아니라 D 핀(y_D) 기준 */
+  STEM_TOP: 0.145,
+  /** 마개: D 핀 위 PL_B ~ PL_B + PL_H, 반지름 PL_R */
+  PL_B: 0.125,
+  PL_H: 0.08,
+  PL_R: 0.105,
+  /** 증기 통로 가운데 높이·관 안/바깥 반지름 */
+  PORT_Y: 3.06,
+  PIPE_RI: 0.045,
+  PIPE_RO: 0.055,
+  /** 밸브 통 안/바깥 반지름, 아래(받침)·위 끝 */
+  CH_RI: 0.115,
+  CH_RO: 0.125,
+  CH_Y0: 2.925,
+  CH_Y1: 3.14,
+  /** 관 x 범위: 왼쪽 끝(보일러 쪽) ~ 오른쪽 끝(기관 안) */
+  PIPE_XL: -0.78,
+  PIPE_XR: 0.95,
+  ENG_X0: 0.95,
+  ENG_X1: 1.3,
+  ENG_R: 0.08,
+  /** 눈금 판: 바늘이 막대에 붙는 높이(y_F 위) */
+  NEEDLE_DY: 0.58,
+  GAUGE_X0: 0.14,
+  GAUGE_X1: 0.5
+};
+
+/** 마개 윗면 높이(세계) = y_D + PL_B + PL_H */
+export const plugTop357 = (yD: number): number => yD + V357.PL_B + V357.PL_H;
 
 // ───────────────────────── 도우미 ─────────────────────────
 
@@ -327,13 +371,13 @@ export function valveCollar357(): THREE.Group {
 /** 밸브 막대 그룹(원점 = (0, y_F, ZC), 돌지 않음): 막대 + 어깨 둘(steel, name valveRod), 꼭대기 D 핀(steel, name pinD) */
 export function valveRod357(): THREE.Group {
   const g = new THREE.Group();
-  const top = K357.DY + 0.025;
+  const top = K357.DY + V357.STEM_TOP;
   const rod = merge([
     cyl357('y', 0.025, -0.08, top, 0.003, 0, 32),
     tube357('y', 0.024, 0.045, 0.042, 0.06, 0.002, 32),
     tube357('y', 0.024, 0.045, -0.06, -0.042, 0.002, 32)
   ]);
-  const body = mesh(rod, steel());
+  const body = mesh(rod, paint(0xd8362f));
   body.name = 'valveRod';
   const pin = merge([cyl357('z', 0.015, 0, 0.1, 0, 0.002, 20), box357(-0.03, 0.03, -0.03, 0.03, -0.03, 0.03)]);
   const pinD = mesh(pin, steel());
@@ -355,7 +399,7 @@ export function rodP357(): THREE.Mesh {
     e.translate(x, 0, 0);
     parts.push(e);
   }
-  const m = mesh(merge(parts), steel());
+  const m = mesh(merge(parts), paint(0x2f6fd8));
   m.name = 'rodP';
   return m;
 }
@@ -480,5 +524,168 @@ export function casing357(): THREE.Mesh {
   const m = mesh(sweepPlanar(path, prof, true), (() => { const mt = castIron(); mt.transparent = true; mt.opacity = 0.35; mt.depthWrite = false; return mt; })()); // 반투명 — 가운데 기구가 묻히지 않게
   m.name = 'casing';
   m.castShadow = false;
+  return m;
+}
+
+// ───────────────────────── 조절 밸브·증기 관·기관·눈금 ─────────────────────────
+
+/** 밸브 막대 끝 미끄럼 마개(brass, name valvePlug). 원점 = 밸브 막대 그룹(y_F) 좌표 */
+export function valvePlug357(): THREE.Mesh {
+  const y0 = K357.DY + V357.PL_B;
+  const m = mesh(cyl357('y', V357.PL_R, y0, y0 + V357.PL_H, 0.006, 0.006, 48), brass());
+  m.name = 'valvePlug';
+  return m;
+}
+
+/** 밸브 통(반투명 유리, name steamChest, 세계 좌표) + 받침·뚜껑·팔(slate, name chestBase) 쌍 */
+export function steamChest357(): THREE.Object3D[] {
+  const ZC = K357.ZC;
+  const V = V357;
+  const glassMesh = mesh(tube357('y', V.CH_RI, V.CH_RO, V.CH_Y0 + 0.01, V.CH_Y1 - 0.01, 0, 48), glass(0xcfe8ff, 0.2));
+  glassMesh.position.set(0, 0, ZC);
+  glassMesh.name = 'steamChest';
+  glassMesh.castShadow = false;
+  const parts: THREE.BufferGeometry[] = [];
+  const cap = (y0: number, y1: number, hole: number): void => {
+    const g = hole > 0 ? tube357('y', hole, V.CH_RO + 0.012, y0, y1, 0.003, 48) : cyl357('y', V.CH_RO + 0.012, y0, y1, 0.003, 0.003, 48);
+    g.translate(0, 0, ZC);
+    parts.push(g);
+  };
+  cap(V.CH_Y0, V.CH_Y0 + 0.02, 0.027);
+  cap(V.CH_Y1 - 0.02, V.CH_Y1, 0);
+  // 통을 뒤판에 잇는 팔(아래 뚜껑 높이), 관 받침 팔 둘(왼쪽 관 · 오른쪽 기관 앞)
+  parts.push(box357(-0.04, 0.04, V.CH_Y0, V.CH_Y0 + 0.02, -0.3, ZC - 0.1));
+  const armY0 = V.PORT_Y - V.PIPE_RO;
+  const armY1 = V.PORT_Y + V.PIPE_RO;
+  for (const [x0, x1] of [
+    [-0.58, -0.5],
+    [0.62, 0.7]
+  ] as V2[]) parts.push(box357(x0, x1, armY0, armY1, -0.3, ZC - V.PIPE_RO + 0.006));
+  // 왼쪽 관 끝 플랜지(보일러 쪽)
+  const fl = tube357('x', V.PIPE_RI, V.PIPE_RO + 0.025, V.PIPE_XL, V.PIPE_XL + 0.03, 0.003, 40);
+  fl.translate(0, V.PORT_Y, ZC);
+  parts.push(fl);
+  // 기관 상자 받침 팔
+  parts.push(box357(V.ENG_X0 + 0.1, V.ENG_X1 - 0.1, V.PORT_Y - V.ENG_R, V.PORT_Y + V.ENG_R, -0.3, ZC - V.ENG_R + 0.006));
+  const base = mesh(merge(parts), paint(0x55606b));
+  base.name = 'chestBase';
+  return [glassMesh, base];
+}
+
+/** 증기 관 둘(반투명, name steamPipe = 기관 쪽 오른쪽 관, steamPipeIn = 왼쪽 들어오는 관) */
+export function steamPipes357(): THREE.Mesh[] {
+  const V = V357;
+  const mat = (): THREE.Material => glass(0xdfeaf5, 0.28);
+  const right = mesh(tube357('x', V.PIPE_RI, V.PIPE_RO, V.CH_RO - 0.006, V.PIPE_XR, 0, 40), mat());
+  right.name = 'steamPipe';
+  right.position.set(0, V.PORT_Y, K357.ZC);
+  const left = mesh(tube357('x', V.PIPE_RI, V.PIPE_RO, V.PIPE_XL + 0.02, -(V.CH_RO - 0.006), 0, 40), mat());
+  left.name = 'steamPipeIn';
+  left.position.set(0, V.PORT_Y, K357.ZC);
+  for (const m of [left, right]) m.castShadow = false;
+  return [left, right];
+}
+
+/** 기관(작은 실린더 상자): 반투명 통(name engine) + 철 마개 둘(name engineCap) + 안 피스톤(name enginePiston) */
+export function engineBox357(): THREE.Mesh[] {
+  const V = V357;
+  const ZC = K357.ZC;
+  const body = mesh(tube357('x', V.ENG_R - 0.012, V.ENG_R, V.ENG_X0 + 0.01, V.ENG_X1 - 0.01, 0, 40), glass(0xcfe8ff, 0.22));
+  body.name = 'engine';
+  body.position.set(0, V.PORT_Y, ZC);
+  body.castShadow = false;
+  const caps = mesh(
+    merge([
+      cyl357('x', V.ENG_R + 0.01, V.ENG_X0, V.ENG_X0 + 0.02, 0.003, 0.003, 40),
+      cyl357('x', V.ENG_R + 0.01, V.ENG_X1 - 0.02, V.ENG_X1, 0.003, 0.003, 40)
+    ]),
+    steel()
+  );
+  caps.name = 'engineCap';
+  caps.position.set(0, V.PORT_Y, ZC);
+  const piston = mesh(cyl357('x', V.ENG_R - 0.02, 0, 0.04, 0.004, 0.004, 40), brass());
+  piston.name = 'enginePiston';
+  piston.position.set(V.ENG_X0 + 0.1, V.PORT_Y, ZC);
+  return [body, caps, piston];
+}
+
+/** 확대 지시기 상수: 받침 축 P(x −0.12), 짧은 팔(막대 핀까지) 0.12, 긴 팔 0.84 → 확대 비 7 */
+export const M357 = { PX: -0.12, A: 0.12, B: 0.84, R0: 0.62, R1: 0.92, SPAN: (16 * Math.PI) / 180, MID: (4.45 * Math.PI) / 180 };
+/** 지시기 받침 축 높이(세계) = 막대 핀 높이 범위의 가운데 */
+export const mY357 = (): number => (VALVE357.hi + VALVE357.lo) / 2 + V357.NEEDLE_DY;
+/** 막대 높이 y_F → 긴 팔 각(닫힌 식): 핀(0, y_F + NEEDLE_DY)이 받침 축에서 (A, 높이차) 에 있다 */
+export const leverAngle357 = (yF: number): number => Math.atan2(yF + V357.NEEDLE_DY - mY357(), M357.A);
+
+/** 확대 지시기: 부채꼴 눈금 셋(fanFast 빨강·fanMid 회색·fanSlow 파랑) + 받침(pivotPost) + 지시 막대(lever, 노랑). 세계 좌표, 받침 축 = (PX, mY, ZC) */
+export function magnifier357(): { lever: THREE.Mesh; fixed: THREE.Mesh[] } {
+  const ZC = K357.ZC;
+  const my = mY357();
+  const sector = (a0: number, a1: number): V2[] => {
+    const pts: V2[] = [];
+    const n = 14;
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + ((a1 - a0) * i) / n;
+      pts.push([M357.R1 * Math.cos(a), M357.R1 * Math.sin(a)]);
+    }
+    for (let i = n; i >= 0; i--) {
+      const a = a0 + ((a1 - a0) * i) / n;
+      pts.push([M357.R0 * Math.cos(a), M357.R0 * Math.sin(a)]);
+    }
+    return pts;
+  };
+  const zone = (name: string, a0: number, a1: number, color: number): THREE.Mesh => {
+    const g = extrude(shapeFrom(sector(a0, a1)), 0.014, 0.001, 4);
+    const m = mesh(g, paint(color));
+    m.name = name;
+    m.position.set(M357.PX, my, ZC - 0.003);
+    return m;
+  };
+  const zones = [
+    zone('fanFast', M357.MID, M357.SPAN, 0xe5484d),
+    zone('fanMid', -M357.MID, M357.MID, 0xb9c0c8),
+    zone('fanSlow', -M357.SPAN, -M357.MID, 0x2f6fd8)
+  ];
+  // 받침: 뒤판에서 나온 기둥 + 받침 축(머리 달림) + 부채꼴 뒤 팔
+  const post = [
+    box357(M357.PX - 0.025, M357.PX + 0.025, my - 0.03, my + 0.03, -0.3, ZC),
+    cyl357('z', 0.012, ZC - 0.02, ZC + 0.05, 0, 0.002, 24),
+    cyl357('z', 0.02, ZC + 0.042, ZC + 0.05, 0.002, 0.002, 28),
+    box357(0.55, 0.62, my - 0.12, my + 0.12, -0.3, ZC - 0.006)
+  ];
+  post[1]!.translate(M357.PX, my, 0);
+  post[2]!.translate(M357.PX, my, 0);
+  const base = mesh(merge(post), paint(0x55606b));
+  base.name = 'pivotPost';
+  // 지시 막대: 받침 축 구멍 + 막대 핀이 끼는 긴 구멍(홈)
+  const sh = shapeFrom([
+    [-0.035, -0.014],
+    [0.8, -0.011],
+    [0.8, -0.022],
+    [M357.B + 0.03, 0],
+    [0.8, 0.022],
+    [0.8, 0.011],
+    [-0.035, 0.014]
+  ]);
+  sh.holes.push(circlePath(0, 0, 0.0135));
+  const slot = new THREE.Path();
+  slot.moveTo(0.098, -0.0085);
+  slot.lineTo(0.148, -0.0085);
+  slot.lineTo(0.148, 0.0085);
+  slot.lineTo(0.098, 0.0085);
+  slot.lineTo(0.098, -0.0085);
+  sh.holes.push(slot);
+  const lg = extrude(sh, 0.01, 0.001, 8);
+  lg.translate(0, 0, 0.035);
+  const lever = mesh(lg, paint(0xffd23f));
+  lever.name = 'lever';
+  lever.position.set(M357.PX, my, ZC);
+  return { lever, fixed: [...zones, base] };
+}
+
+/** 밸브 막대에 박힌 핀(steel, name needle): 막대 그룹 좌표. 지시 막대 홈을 지나 머리로 걸림 */
+export function needle357(): THREE.Mesh {
+  const m = mesh(merge([cyl357('z', 0.006, 0, 0.046, 0, 0.001, 16), cyl357('z', 0.013, 0.042, 0.048, 0.001, 0.001, 20)]), steel());
+  m.name = 'needle';
+  m.position.y = V357.NEEDLE_DY;
   return m;
 }

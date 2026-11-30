@@ -21,7 +21,7 @@ export const K367 = {
   ARC_A0: -70.351 * D2R, // 위 끝 각
   ARC_A1: -20.594 * D2R, // 뿌리(E) 각
   E: [0.425, 0.55] as [number, number], // 호 받침 기둥 자리
-  PERIOD: 12,
+  PERIOD: 13,
   // 눈금 자리 s(g), g = 0.09 ~ 0.34 (0.01 마다 26 개 — scaleS367 과 같은 식의 값)
   TICKS: [
     0.4196, 0.4056, 0.3911, 0.3762, 0.3607, 0.3448, 0.3282, 0.3112, 0.2935, 0.2752,
@@ -56,12 +56,12 @@ export function scaleS367(g: number): number {
 export function state367(t: number): State367 {
   const u = ((t % K367.PERIOD) + K367.PERIOD) % K367.PERIOD;
   let g: number;
-  if (u < 1) g = 0.1;
-  else if (u < 2.5) g = 0.1 + 0.1 * ss((u - 1) / 1.5);
-  else if (u < 4) g = 0.2;
-  else if (u < 5.5) g = 0.2 + 0.1 * ss((u - 4) / 1.5);
-  else if (u < 7) g = 0.3;
-  else if (u < 10) g = 0.3 - 0.2 * ss((u - 7) / 3);
+  if (u < 2.7) g = 0.1;
+  else if (u < 3.9) g = 0.1 + 0.1 * ss((u - 2.7) / 1.2);
+  else if (u < 6.3) g = 0.2;
+  else if (u < 7.5) g = 0.2 + 0.1 * ss((u - 6.3) / 1.2);
+  else if (u < 10.9) g = 0.3;
+  else if (u < 12.4) g = 0.3 - 0.2 * ss((u - 10.9) / 1.5);
   else g = 0.1;
   const h = g + K367.W;
   const theta = Math.asin(h / K367.L);
@@ -70,7 +70,7 @@ export function state367(t: number): State367 {
   const zf = zA + 0.14;
   const dz = K367.CA[1] - zf;
   const xi = K367.CA[0] + Math.sqrt(K367.RO * K367.RO - dz * dz);
-  const moving = (u >= 1 && u < 2.5) || (u >= 4 && u < 5.5) || (u >= 7 && u < 10);
+  const moving = (u >= 2.7 && u < 3.9) || (u >= 6.3 && u < 7.5) || (u >= 10.9 && u < 12.4);
   return { g, h, theta, xA, zA, zf, xi, s: xi - xA, moving };
 }
 
@@ -156,4 +156,64 @@ export function pin367(name: string): THREE.Group {
   g.add(body);
   g.add(mesh(lathe(rodProfile(0.03, 0.287 - o, 0.295 - o, 0.001, 0.001), 24), steel()));
   return g;
+}
+
+/** 연필·그은 선 상수 — 줄 k 는 간격 G[k] 일 때 위 날 앞 가장자리(z = 0.41 − g) 바로 앞(+0.008)에 그어진다 */
+export const PEN367 = {
+  G: [0.1, 0.2, 0.3] as number[],
+  X0: -0.48, // 줄 시작 x
+  X1: 0.0, // 줄 끝 x (황동 호 앞에서 멈춤)
+  DRAW0: [0.9, 4.5, 8.1] as number[], // 긋기 시작 시각
+  DRAW_T: 1.5, // 한 줄 긋는 시간
+  LOWER_T: 0.3, // 내리고 드는 시간
+  LINE_Z: 0.008, // 줄 가운데 = 앞 가장자리 + 0.008
+  TIP_Z: 0.006, // 심 끝 = 앞 가장자리 + 0.006
+  Y: 0.2254, // 줄 가운데 높이(종이 윗면 0.223 위 0.002 띄움, 두께 0.0008)
+  TIP_Y: 0.2258, // 심 끝 높이(줄 윗면)
+  LIFT: 0.09, // 들어 올린 높이
+  FADE0: 12.4, // 줄이 옅어지기 시작
+  DIR: [-0.45, 0.85, 0.28] as [number, number, number] // 심 끝에서 몸통 쪽(위·왼쪽·앞으로 기움)
+} as const;
+
+export interface Pen367 {
+  x: number; // 심 끝 x
+  lift: number; // 0 종이에 닿음 ~ 1 들어 올림
+  p: [number, number, number]; // 줄별 그어진 정도 0~1
+  drawing: number; // 지금 긋는 줄 번호(0~2), 없으면 −1
+  fade: number; // 줄 불투명도
+}
+
+/** t 에서의 연필 — 시간 t 만의 함수 */
+export function pen367(t: number): Pen367 {
+  const u = ((t % K367.PERIOD) + K367.PERIOD) % K367.PERIOD;
+  const { X0, X1, DRAW0, DRAW_T, LOWER_T } = PEN367;
+  const LEN = X1 - X0;
+  let x: number = X0;
+  let down = 0;
+  const p: [number, number, number] = [0, 0, 0];
+  let drawing = -1;
+  for (let k = 0; k < 3; k++) {
+    const d0 = DRAW0[k]!;
+    const d1 = d0 + DRAW_T;
+    down += ss((u - (d0 - LOWER_T)) / LOWER_T) - ss((u - d1) / LOWER_T);
+    p[k] = Math.min(1, Math.max(0, (u - d0) / DRAW_T));
+    if (u >= d0 && u < d1) drawing = k;
+  }
+  // 연필 x: 긋는 동안 X0→X1, 그 뒤 들린 채 X1, 다음 간격으로 벌리는 동안 되돌아옴
+  const back = (a: number, b: number): number => X1 - LEN * ss((u - a) / (b - a));
+  if (u < 0.9) x = X0;
+  else if (u < 2.4) x = X0 + (LEN * (u - 0.9)) / DRAW_T;
+  else if (u < 2.7) x = X1;
+  else if (u < 3.9) x = back(2.7, 3.9);
+  else if (u < 4.5) x = X0;
+  else if (u < 6.0) x = X0 + (LEN * (u - 4.5)) / DRAW_T;
+  else if (u < 6.3) x = X1;
+  else if (u < 7.5) x = back(6.3, 7.5);
+  else if (u < 8.1) x = X0;
+  else if (u < 9.6) x = X0 + (LEN * (u - 8.1)) / DRAW_T;
+  else if (u < 10.9) x = X1;
+  else if (u < 12.4) x = back(10.9, 12.4);
+  else x = X0;
+  const fade = 1 - Math.min(1, Math.max(0, (u - PEN367.FADE0) / 0.6));
+  return { x, lift: Math.min(1, Math.max(0, 1 - down)), p, drawing, fade };
 }
