@@ -9,7 +9,7 @@ import { ICON } from './icons';
 
 export interface HomeCallbacks {
   onOpenMission: (id: string) => void;
-  onOpenMode: (mode: 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'mm') => void;
+  onOpenMode: (mode: 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'mm') => void;
   onOpenSettings: () => void;
   onToggleTheme: () => void;
 }
@@ -190,6 +190,10 @@ export class HomeScreen {
             <button type="button" class="mode-card lab-card" data-mode="lab/link">
               <span class="mode-icon" style="background:color-mix(in srgb, var(--cat-power) 16%, transparent);color:var(--cat-power)">${ICON.link}</span>
               <span class="mode-text"><strong>링크 장치</strong><small>와이퍼·피스톤·걷는 다리까지, 막대와 핀으로 만드는 여러 가지 움직임</small></span>
+            </button>
+            <button type="button" class="mode-card lab-card" data-mode="lab/clock">
+              <span class="mode-icon" style="background:color-mix(in srgb, var(--cat-control) 16%, transparent);color:var(--cat-control)">${ICON.clock}</span>
+              <span class="mode-text"><strong>탈진기 시계</strong><small>진자 벽시계와 회중시계를 태엽 감기부터 바늘까지 한 단계씩 살펴보기</small></span>
             </button>
           </div>
         </section>
