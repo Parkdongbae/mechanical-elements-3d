@@ -10,6 +10,7 @@ import { meshAngle } from '../../mm507/kit/gear';
 import { D2R, K289, anchorFrameOutline, palletOutlines, state289, wheelOutline } from '../../mm507/kit/k289';
 import {
   Flipper,
+  MOTION_WORK,
   PartRegistry,
   acrylic,
   acrylicRim,
@@ -31,7 +32,7 @@ import {
   type Link,
   type V2
 } from './common';
-import type { ClockModel, ClockSide, ClockState, ClockTag, PartKey, RestMode, WallPart, WheelRow } from './types';
+import type { ClockModel, ClockSide, ClockState, ClockTag, HandSel, PartKey, RestMode, WallPart, WheelRow } from './types';
 
 // ─────────────────────────── 치수·좌표(키트 좌표) ───────────────────────────
 
@@ -139,6 +140,7 @@ export class WallClock implements ClockModel {
   readonly root = new THREE.Group();
   readonly realPeriod = REAL_PERIOD;
   readonly wheels = WHEELS;
+  readonly hasSecondHand = false;
 
   private readonly flip = new Flipper();
   private layout!: ReturnType<typeof clickLayout>;
@@ -341,6 +343,7 @@ export class WallClock implements ClockModel {
     );
     g.add(wheel, collar, mark, pinion, arbor);
     this.reg.add('escWheel', wheel, collar, mark, pinion, arbor);
+    this.reg.route(['sec', 'min', 'hour'], null, wheel, collar, mark, pinion, arbor);
     this.kit.add(g);
 
     // ── 닻 묶음(원점 A) ──
@@ -385,6 +388,7 @@ export class WallClock implements ClockModel {
       const arbor = arborZ(0.03, -0.64, 0.11);
       g.add(wheel, pinion, arbor);
       this.reg.add('third', wheel, pinion, arbor);
+      this.reg.route(['min', 'hour'], null, wheel, pinion, arbor);
       this.kit.add(g);
     }
     // ── 2번(C): 바퀴 64 m0.03 @Q2, 피니언 8 m0.0275 @Q3, 축 0.035(분침 끝까지) ──
@@ -396,6 +400,7 @@ export class WallClock implements ClockModel {
       const arbor = arborZ(0.035, -0.995, 0.11);
       g.add(wheel, pinion, arbor);
       this.reg.add('centre', wheel, pinion, arbor);
+      this.reg.route(['min', 'hour'], 'min', wheel, pinion, arbor);
       this.kit.add(g);
     }
     // ── 대륜(G): 96 m0.0275 @Q3, webR 0.70, 구멍 = 통 축 0.045 — 통 축 위에서 헛돈다 ──
@@ -424,33 +429,36 @@ export class WallClock implements ClockModel {
       // 분침 통(피니언 10 m0.035 @R1 + 관 0.035~0.06, z −0.695~−0.995) — 2번 축 위에서 미끄럼
       const g = this.grpCanon;
       g.position.set(C[0], C[1], 0);
-      this.canonPinion = clockPinion(10, 0.035, -0.745, -0.695, 0.035);
+      this.canonPinion = clockPinion(MOTION_WORK.canon, 0.035, -0.745, -0.695, 0.035);
       const tube = tubeZ(0.035, 0.06, -0.995, -0.693, steel(), 0.002);
       g.add(this.canonPinion, tube);
-      this.reg.add('motion', this.canonPinion, tube);
+      this.reg.add('canon', this.canonPinion, tube);
+      this.reg.route(['min', 'hour'], 'min', this.canonPinion, tube);
       this.kit.add(g);
     }
     {
       // 분침 바퀴: 바퀴 30 @R1 + 피니언 8 @R2 + 사이 허브, 앞판에 박힌 스터드 축 0.03
       const g = this.grpM;
       g.position.set(M[0], M[1], 0);
-      const wheel = clockWheel(30, 0.035, { z0: -0.745, z1: -0.695, bore: 0.03 });
-      const pin = clockPinion(8, 0.035, -0.825, -0.775, 0.03);
+      const wheel = clockWheel(MOTION_WORK.minWheel, 0.035, { z0: -0.745, z1: -0.695, bore: 0.03 });
+      const pin = clockPinion(MOTION_WORK.minPinion, 0.035, -0.825, -0.775, 0.03);
       const hub = tubeZ(0.03, 0.05, -0.777, -0.743, brass(), 0.002);
       g.add(wheel, pin, hub);
       const stud = arborZ(0.03, -0.833, -0.64, steel());
       stud.position.set(M[0], M[1], 0);
-      this.reg.add('motion', wheel, pin, hub, stud);
+      this.reg.add('minWheel', wheel, pin, hub, stud);
+      this.reg.route(['hour'], 'hour', wheel, pin, hub, stud);
       this.kit.add(g, stud);
     }
     {
       // 시침 바퀴: 32 @R2 + 관 0.06~0.085(z −0.777~−0.955)
       const g = this.grpHour;
       g.position.set(C[0], C[1], 0);
-      const wheel = clockWheel(32, 0.035, { z0: -0.825, z1: -0.775, bore: 0.06 });
+      const wheel = clockWheel(MOTION_WORK.hourWheel, 0.035, { z0: -0.825, z1: -0.775, bore: 0.06 });
       const tube = tubeZ(0.06, 0.085, -0.955, -0.777, brass(), 0.002);
       g.add(wheel, tube);
-      this.reg.add('motion', wheel, tube);
+      this.reg.add('hourWheel', wheel, tube);
+      this.reg.route(['hour'], 'hour', wheel, tube);
       this.kit.add(g);
     }
   }
@@ -518,7 +526,10 @@ export class WallClock implements ClockModel {
     this.handMin = clockHand(1.5, 0.3, 0.09, -0.995, -0.98, 0.06, 'plain');
     at(this.handHour, C);
     at(this.handMin, C);
-    this.add('hands', this.kit, this.handHour, this.handMin);
+    this.add('handHour', this.kit, this.handHour);
+    this.add('handMin', this.kit, this.handMin);
+    this.reg.route(['hour'], 'hour', this.handHour);
+    this.reg.route(['min'], 'min', this.handMin);
   }
 
   // ───────────────────────── 계산 ─────────────────────────
@@ -529,8 +540,8 @@ export class WallClock implements ClockModel {
     const th2 = meshAngle(T, 8, th3, C, 64);
     const thG = meshAngle(C, 8, th2, G, 96);
     const thCanon = th2 + this.setOffset;
-    const thMin = meshAngle(C, 10, thCanon, M, 30);
-    const thHour = meshAngle(M, 8, thMin, C, 32);
+    const thMin = meshAngle(C, MOTION_WORK.canon, thCanon, M, MOTION_WORK.minWheel);
+    const thHour = meshAngle(M, MOTION_WORK.minPinion, thMin, C, MOTION_WORK.hourWheel);
     return { th3, th2, thG, thCanon, thMin, thHour };
   }
 
@@ -743,7 +754,7 @@ export class WallClock implements ClockModel {
   }
 
   setHandsTurn(rate: number): void {
-    this.handsRate = Math.max(-1, Math.min(1, rate));
+    this.handsRate = Math.max(-4, Math.min(4, rate));
   }
 
   setSide(side: ClockSide, immediate = false): void {
@@ -753,6 +764,10 @@ export class WallClock implements ClockModel {
 
   setFocus(focus: readonly PartKey[] | null, rest: RestMode): void {
     this.reg.setFocus(focus as readonly WallPart[] | null, rest);
+  }
+
+  setHandView(sel: HandSel): void {
+    this.reg.setHand(sel === 'all' ? null : sel);
   }
 
   partVisible(part: PartKey): boolean {
@@ -852,11 +867,11 @@ export class WallClock implements ClockModel {
       tag('palK', '오른쪽 팔레트', 'anchor', 'movement', 'right', 2, this.on(this.grpA, pk[0], pk[1], 0.08)),
       tag('palH', '왼쪽 팔레트', 'anchor', 'movement', 'left', 2, this.on(this.grpA, ph[0], ph[1], 0.08)),
       tag('pend', '진자', 'pendulum', 'both', 'left', 1, this.on(this.grpA, 0, -4.4, 0.195)),
-      tag('canon', '분침 통', 'motion', 'dial', 'left', 2, this.on(this.grpCanon, 0.15, 0, -0.745)),
-      tag('minW', '분침 바퀴', 'motion', 'dial', 'right', 2, this.on(this.grpM, bp[0] - M[0], bp[1] - M[1], -0.745)),
-      tag('hourW', '시침 바퀴', 'motion', 'dial', 'below', 2, this.on(this.grpHour, hp[0] - C[0], hp[1] - C[1], -0.825)),
-      tag('hourH', '시침', 'hands', 'dial', 'above', 2, this.on(this.handHour, 0, 0.7, -0.955)),
-      tag('minH', '분침', 'hands', 'dial', 'right', 2, this.on(this.handMin, 0, 1.15, -0.995)),
+      tag('canon', '분침 통', 'canon', 'dial', 'left', 2, this.on(this.grpCanon, 0.15, 0, -0.745)),
+      tag('minW', '분침 바퀴', 'minWheel', 'dial', 'right', 2, this.on(this.grpM, bp[0] - M[0], bp[1] - M[1], -0.745)),
+      tag('hourW', '시침 바퀴', 'hourWheel', 'dial', 'below', 2, this.on(this.grpHour, hp[0] - C[0], hp[1] - C[1], -0.825)),
+      tag('hourH', '시침', 'handHour', 'dial', 'above', 2, this.on(this.handHour, 0, 0.7, -0.955)),
+      tag('minH', '분침', 'handMin', 'dial', 'right', 2, this.on(this.handMin, 0, 1.15, -0.995)),
       tag('dial', '문자판', 'dial', 'dial', 'below', 2, this.kp(dp[0], dp[1], -0.91)),
       tag('front', '앞판(투명)', 'frontPlate', 'dial', 'left', 3, this.kp(-1.6, 2.55, -0.66)),
       tag('back', '뒷판(투명)', 'backPlate', 'movement', 'left', 3, this.kp(-1.6, 2.5, 0.125))

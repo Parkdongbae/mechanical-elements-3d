@@ -1697,7 +1697,9 @@
   "비례 눈금": "Proportion scale",
   "긴 끝": "Long ends",
   "다리 A": "Leg A",
-  "다리 B": "Leg B"
+  "다리 B": "Leg B",
+  "현 c": "Chord c",
+  "화살 h": "Sagitta h"
  },
  "notes": {
   "회전 방향": "Direction of rotation",

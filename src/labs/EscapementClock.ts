@@ -4,10 +4,10 @@
 import type { AppMode, ModeContext } from '../modes/types';
 import { el, button } from '../modes/dom';
 import { LabLabels, type LabelSpec } from './common/labels';
-import type { ClockKind, ClockModel, ClockSide, ClockState, RestMode } from './clock/types';
+import type { ClockKind, ClockModel, ClockSide, ClockState, HandSel, RestMode } from './clock/types';
 import { WallClock } from './clock/wall';
 import { PocketWatch } from './clock/pocket';
-import { CLOCK_NAME, ESCAPE_LABEL, KEY_LINE, SIDE_NOTES, SPEEDS, STAGES, TXT, fmtTurn, holderName } from './clock/data';
+import { CLOCK_NAME, ESCAPE_LABEL, HAND_SELS, HAND_STAGES, KEY_LINE, LAPSE_RATE, SIDE_NOTES, SPEEDS, STAGES, TXT, fmtTurn, handInfo, holderName } from './clock/data';
 
 const KINDS: ClockKind[] = ['wall', 'pocket'];
 const RESTS: RestMode[] = ['solid', 'ghost', 'hide'];
@@ -21,6 +21,10 @@ export class EscapementClock implements AppMode {
   private speed = 1;
   private rest: RestMode = 'ghost';
   private st: ClockState | null = null;
+  /** 바늘 보기(전체·시침·분침·초침), 시간 빨리 보기, 누르고 있는 '분침 돌리기' 빠르기 */
+  private handSel: HandSel = 'all';
+  private lapse = false;
+  private holdRate = 0;
 
   private wrap: HTMLElement | null = null;
   private dock!: HTMLElement;
@@ -37,6 +41,10 @@ export class EscapementClock implements AppMode {
   private stageBtns: HTMLButtonElement[] = [];
   private speedBtns: HTMLButtonElement[] = [];
   private restBtns: HTMLButtonElement[] = [];
+  private handBtns: HTMLButtonElement[] = [];
+  private lapseBtn!: HTMLButtonElement;
+  private handRow!: HTMLElement;
+  private handInfoEl: HTMLElement | null = null;
   private playBtn!: HTMLButtonElement;
   private flipBtn!: HTMLButtonElement;
   private prevBtn: HTMLButtonElement | null = null;
@@ -83,11 +91,13 @@ export class EscapementClock implements AppMode {
       stage: (i: number) => this.setStage(i),
       kind: (k: ClockKind) => this.setKind(k),
       rest: (m: RestMode) => this.setRest(m),
+      hand: (h: HandSel) => this.setHand(h),
+      lapse: (b: boolean) => this.setLapse(b),
       side: (s: ClockSide) => this.model?.setSide(s, true),
       play: (b: boolean) => this.setPlaying(b),
       wind: () => this.model?.startWinding(),
       engaged: (b: boolean) => this.model?.setEngaged(b),
-      info: () => ({ kind: this.kind, stage: this.stage, rest: this.rest, playing: this.playing, speed: this.speed })
+      info: () => ({ kind: this.kind, stage: this.stage, rest: this.rest, playing: this.playing, speed: this.speed, hand: this.handSel, lapse: this.lapse })
     };
   }
 
@@ -113,6 +123,11 @@ export class EscapementClock implements AppMode {
     this.stageBtns = [];
     this.speedBtns = [];
     this.restBtns = [];
+    this.handBtns = [];
+    this.handInfoEl = null;
+    this.handSel = 'all';
+    this.lapse = false;
+    this.holdRate = 0;
     this.live.clear();
     this.prevBtn = this.nextBtn = this.windBtn = this.escBtn = null;
     this.viewKey = '';
@@ -128,6 +143,9 @@ export class EscapementClock implements AppMode {
     if (!ctx) return;
     if (!first && kind === this.kind && this.model) return;
     this.kind = kind;
+    this.handSel = 'all';
+    this.lapse = false;
+    this.holdRate = 0;
     if (this.model) {
       this.model.setHandsTurn(0);
       ctx.sceneMgr.remove(this.model.root);
@@ -167,16 +185,23 @@ export class EscapementClock implements AppMode {
     if (!m) return;
     const def = STAGES[this.kind][this.stage]!;
     m.setSide(def.side);
+    if (!HAND_STAGES.includes(this.stage) && (this.handSel !== 'all' || this.lapse)) {
+      this.handSel = 'all';
+      this.lapse = false;
+    }
     m.setFocus(def.focus, def.focus ? this.rest : 'solid');
+    m.setHandView(this.handSel);
     if (this.stage >= 1) {
       const s = m.state();
       if (s.wind <= 0 && !s.winding) m.windFull();
     }
     if (def.action !== 'escape') m.setEngaged(true);
-    if (def.action !== 'hands') m.setHandsTurn(0);
+    if (def.action !== 'hands') this.holdRate = 0;
+    this.pushHands();
     this.st = m.state();
     this.paintStages();
     this.renderGuide();
+    this.paintHand();
     this.setLabels();
     this.fly(immediate);
   }
@@ -200,6 +225,58 @@ export class EscapementClock implements AppMode {
     });
     const def = STAGES[this.kind][this.stage];
     if (this.model && def) this.model.setFocus(def.focus, def.focus ? mode : 'solid');
+  }
+
+  // ───────────────────────── 바늘 보기 ─────────────────────────
+
+  private setHand(sel: HandSel): void {
+    if (!HAND_STAGES.includes(this.stage)) return;
+    this.handSel = sel;
+    // 시침·분침은 너무 느려서 처음부터 시간 빨리 보기를 켠다(끄는 것도 자유)
+    this.lapse = sel === 'hour' || sel === 'min';
+    this.model?.setHandView(sel);
+    this.pushHands();
+    this.paintHand();
+    this.setLabels();
+  }
+
+  private setLapse(on: boolean): void {
+    this.lapse = on && (this.handSel === 'hour' || this.handSel === 'min');
+    this.pushHands();
+    this.paintHand();
+  }
+
+  /** 누르고 있는 분침 돌리기가 먼저, 없으면 시간 빨리 보기 */
+  private pushHands(): void {
+    const rate = this.holdRate !== 0 ? this.holdRate : this.lapse ? LAPSE_RATE[this.kind] : 0;
+    this.model?.setHandsTurn(rate);
+  }
+
+  private paintHand(): void {
+    if (!this.handRow) return;
+    this.handRow.hidden = !HAND_STAGES.includes(this.stage);
+    this.handBtns.forEach((b, i) => {
+      const on = HAND_SELS[i] === this.handSel;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    const canLapse = this.handSel === 'hour' || this.handSel === 'min';
+    this.lapseBtn.disabled = !canLapse;
+    this.lapseBtn.classList.toggle('is-on', this.lapse);
+    this.lapseBtn.setAttribute('aria-pressed', String(this.lapse));
+    this.paintHandInfo();
+  }
+
+  private paintHandInfo(): void {
+    const box = this.handInfoEl;
+    if (!box) return;
+    const info = this.model ? handInfo(this.kind, this.handSel, this.model.wheels) : null;
+    box.replaceChildren();
+    box.hidden = !info || !HAND_STAGES.includes(this.stage);
+    if (!info || box.hidden) return;
+    box.dataset.hand = this.handSel;
+    box.append(el('span', 'clk-hi-l', info.line), el('span', 'clk-hi-r', info.ratio));
+    if (this.handSel === 'hour' || this.handSel === 'min') box.append(el('span', 'clk-hi-r', TXT.lapseHint));
   }
 
   private setPlaying(on: boolean): void {
@@ -297,6 +374,32 @@ export class EscapementClock implements AppMode {
     row.append(this.playBtn, sp, rs, this.flipBtn);
     this.ctrlRow = row;
     p.append(row);
+
+    // 바늘 보기 — 단계 ③·⑥·⑦ 에서만 나온다
+    const hr = el('div', 'clk-row clk-hand-row');
+    hr.hidden = true;
+    hr.setAttribute('role', 'group');
+    hr.setAttribute('aria-label', TXT.handGroup);
+    const hf = el('div', 'clk-field');
+    hf.append(el('span', 'clk-field-l', TXT.handLabel));
+    const hg = el('div', 'clk-mini clk-hand-seg');
+    this.handBtns = HAND_SELS.map((h) => {
+      const b = el('button', 'clk-mini-b clk-hand-b', TXT.hand[h]);
+      b.type = 'button';
+      b.dataset.hand = h;
+      b.setAttribute('aria-pressed', String(h === this.handSel));
+      b.classList.toggle('is-on', h === this.handSel);
+      b.addEventListener('click', () => this.setHand(h));
+      hg.append(b);
+      return b;
+    });
+    hf.append(hg);
+    this.lapseBtn = button('clk-btn clk-lapse', TXT.lapse, () => this.setLapse(!this.lapse));
+    this.lapseBtn.setAttribute('aria-pressed', 'false');
+    this.lapseBtn.disabled = true;
+    hr.append(hf, this.lapseBtn);
+    this.handRow = hr;
+    p.append(hr);
     return p;
   }
 
@@ -392,6 +495,11 @@ export class EscapementClock implements AppMode {
     const look = el('p', 'clk-look');
     look.append(el('strong', 'clk-look-l', TXT.look), el('span', undefined, def.look));
     g.append(look);
+    const hi = el('p', 'clk-handinfo');
+    hi.setAttribute('aria-live', 'polite');
+    hi.hidden = true;
+    this.handInfoEl = hi;
+    g.append(hi);
     if (def.action) g.append(this.buildAction(def.action));
 
     const grid = el('dl', 'clk-status');
@@ -448,11 +556,13 @@ export class EscapementClock implements AppMode {
     b.type = 'button';
     b.setAttribute('aria-label', rate > 0 ? '분침 돌리기, 누르고 있는 동안' : '분침 거꾸로 돌리기, 누르고 있는 동안');
     const on = (): void => {
-      this.model?.setHandsTurn(rate);
+      this.holdRate = rate;
+      this.pushHands();
       b.classList.add('is-held');
     };
     const off = (): void => {
-      this.model?.setHandsTurn(0);
+      if (this.holdRate === rate) this.holdRate = 0;
+      this.pushHands();
       b.classList.remove('is-held');
     };
     b.addEventListener('pointerdown', (e) => {
@@ -575,7 +685,7 @@ export class EscapementClock implements AppMode {
       priority: tag.priority ?? 1,
       at: (out) => {
         const focus = STAGES[this.kind][this.stage]?.focus;
-        if (focus && !focus.includes(tag.part)) return false;
+        if (focus && this.handSel === 'all' && !focus.includes(tag.part)) return false;
         if (!m.partVisible(tag.part)) return false;
         if (tag.face !== 'both' && tag.face !== this.st?.side) return false;
         return tag.at(out);

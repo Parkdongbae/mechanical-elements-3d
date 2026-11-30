@@ -13,6 +13,7 @@ import type { CameraView } from '../../scene/SceneSetup';
 import {
   D2R,
   Flipper,
+  MOTION_WORK,
   PartRegistry,
   acrylic,
   acrylicRim,
@@ -37,7 +38,7 @@ import {
   type SpiralRibbon,
   type V2
 } from './common';
-import type { ClockModel, ClockSide, ClockState, ClockTag, PartKey, PocketPart, RestMode, WheelRow } from './types';
+import type { ClockModel, ClockSide, ClockState, ClockTag, HandSel, PartKey, PocketPart, RestMode, WheelRow } from './types';
 
 const TAU = Math.PI * 2;
 
@@ -118,6 +119,7 @@ export class PocketWatch implements ClockModel {
   readonly kind = 'pocket' as const;
   readonly root = new THREE.Group();
   readonly realPeriod = 0.4;
+  readonly hasSecondHand = true;
   readonly wheels: WheelRow[] = [
     { name: '태엽통(대륜)', teeth: 80, pinion: 0, secPerTurn: 28800 },
     { name: '2번 바퀴', teeth: 64, pinion: 10, secPerTurn: 3600 },
@@ -403,21 +405,21 @@ export class PocketWatch implements ClockModel {
     this.minTubeG = new THREE.Group();
     addAll(
       this.minTubeG,
-      clockPinion(10, 0.03, -0.955, -0.905, 0.06),
+      clockPinion(MOTION_WORK.canon, 0.03, -0.955, -0.905, 0.06),
       tubeZ(0.036, 0.06, -1.16, -0.905, brass(), 0.002)
     );
     this.minWheelG = axisGroup(M0);
     addAll(
       this.minWheelG,
-      clockWheel(30, 0.03, { z0: -0.955, z1: -0.905, bore: 0.03 }),
-      clockPinion(8, 0.03, -1.025, -0.975, 0.03)
+      clockWheel(MOTION_WORK.minWheel, 0.03, { z0: -0.955, z1: -0.905, bore: 0.03 }),
+      clockPinion(MOTION_WORK.minPinion, 0.03, -1.025, -0.975, 0.03)
     );
     const minStud = at(arborZ(0.03, -1.034, -0.878, steel()), M0[0], M0[1]);
     const minStudHead = at(discZ(0.045, -1.04, -1.03, steel(), 24), M0[0], M0[1]);
     this.hourWheelG = new THREE.Group();
     addAll(
       this.hourWheelG,
-      clockWheel(32, 0.03, { z0: -1.025, z1: -0.975, bore: 0.085 }),
+      clockWheel(MOTION_WORK.hourWheel, 0.03, { z0: -1.025, z1: -0.975, bore: 0.085 }),
       tubeZ(0.065, 0.085, -1.125, -0.975, brass(), 0.002)
     );
     kit.add(this.minTubeG, this.minWheelG, minStud, minStudHead, this.hourWheelG);
@@ -477,12 +479,26 @@ export class PocketWatch implements ClockModel {
     reg.add('third', this.threeG);
     reg.add('fourth', this.fourG);
     reg.add('escWheel', this.escG);
+    reg.route(['min', 'hour'], 'min', this.twoG);
+    reg.route(['min', 'hour'], null, this.threeG);
+    reg.route(['sec', 'min', 'hour'], 'sec', this.fourG);
+    reg.route(['sec', 'min', 'hour'], null, this.escG);
     reg.add('lever', this.leverG, leverBoss);
     reg.add('bankPins', bank);
     reg.add('balance', this.balG, balBoss);
     reg.add('hairspring', hairG, hairStud);
-    reg.add('motion', this.minTubeG, this.minWheelG, minStud, minStudHead, this.hourWheelG);
-    reg.add('hands', this.secHand, this.hourHand, this.minHand);
+    reg.add('canon', this.minTubeG);
+    reg.add('minWheel', this.minWheelG, minStud, minStudHead);
+    reg.add('hourWheel', this.hourWheelG);
+    reg.add('handHour', this.hourHand);
+    reg.add('handMin', this.minHand);
+    reg.add('handSec', this.secHand);
+    reg.route(['min', 'hour'], 'min', this.minTubeG);
+    reg.route(['hour'], 'hour', this.minWheelG, minStud, minStudHead);
+    reg.route(['hour'], 'hour', this.hourWheelG);
+    reg.route(['hour'], 'hour', this.hourHand);
+    reg.route(['min'], 'min', this.minHand);
+    reg.route(['sec'], 'sec', this.secHand);
     reg.add('dial', dialG, dialPosts);
     reg.add('mainPlate', mainPlate);
     reg.add('topPlate', topPlate, topRim);
@@ -506,8 +522,8 @@ export class PocketWatch implements ClockModel {
     const th2k = ch.th2 + ALPHA;
     this.setOffset = (8 * 6 * Math.PI) / 180 + 1e-5 - th2k; // 1e-5: 부동소수점 때문에 7분 59초로 읽히지 않게
     const thm = (8 * 6 * Math.PI) / 180;
-    const thM = meshAngle(C0, 10, thm, M0, 30);
-    const thH = meshAngle(M0, 8, thM, C0, 32);
+    const thM = meshAngle(C0, MOTION_WORK.canon, thm, M0, MOTION_WORK.minWheel);
+    const thH = meshAngle(M0, MOTION_WORK.minPinion, thM, C0, MOTION_WORK.hourWheel);
     this.hourOff = (((10 + 8 / 60) / 12) * TAU) - thH;
     this.th4k0 = ch.th4 + ALPHA;
   }
@@ -588,8 +604,8 @@ export class PocketWatch implements ClockModel {
     this.th4k = th4 + ALPHA;
     const th2k = th2 + ALPHA;
     this.thMin = th2k + this.setOffset;
-    const thM = meshAngle(C0, 10, this.thMin, M0, 30);
-    const thH = meshAngle(M0, 8, thM, C0, 32);
+    const thM = meshAngle(C0, MOTION_WORK.canon, this.thMin, M0, MOTION_WORK.minWheel);
+    const thH = meshAngle(M0, MOTION_WORK.minPinion, thM, C0, MOTION_WORK.hourWheel);
     this.thHour = thH + this.hourOff;
     this.minTubeG.rotation.z = this.thMin;
     this.minWheelG.rotation.z = thM;
@@ -721,7 +737,7 @@ export class PocketWatch implements ClockModel {
   }
 
   setHandsTurn(rate: number): void {
-    this.handsRate = Math.max(-1, Math.min(1, rate));
+    this.handsRate = Math.max(-4, Math.min(4, rate));
   }
 
   setSide(side: ClockSide, immediate = false): void {
@@ -730,6 +746,10 @@ export class PocketWatch implements ClockModel {
 
   setFocus(focus: readonly PartKey[] | null, rest: RestMode): void {
     this.reg.setFocus(focus as readonly PocketPart[] | null, rest);
+  }
+
+  setHandView(sel: HandSel): void {
+    this.reg.setHand(sel === 'all' ? null : sel);
   }
 
   partVisible(part: PartKey): boolean {
@@ -836,12 +856,12 @@ export class PocketWatch implements ClockModel {
     tag('balance', '밸런스 바퀴', 'balance', 'movement', 1, rim(D, 0.38, 235, -0.13), 'left');
     tag('impulse', '충격 핀', 'balance', 'movement', 2, on(this.balG, pinLocal[0], pinLocal[1], 0.06), 'right');
     tag('hair', '헤어스프링', 'hairspring', 'movement', 1, kPoint(hairPt, -0.19), 'above');
-    tag('mintube', '분침 통', 'motion', 'dial', 2, kp(0.15 * Math.cos(200 * D2R), 0.15 * Math.sin(200 * D2R), -0.955), 'left');
-    tag('minwheel', '분침 바퀴', 'motion', 'dial', 2, kp(M0[0] + 0.42 * Math.cos(20 * D2R), M0[1] + 0.42 * Math.sin(20 * D2R), -0.955), 'right');
-    tag('hourwheel', '시침 바퀴', 'motion', 'dial', 2, kp(0.46 * Math.cos(-50 * D2R), 0.46 * Math.sin(-50 * D2R), -1.025), 'right');
-    tag('hour', '시침', 'hands', 'dial', 2, on(this.hourHand, 0, 1.15, -1.125), 'left');
-    tag('minute', '분침', 'hands', 'dial', 2, on(this.minHand, 0, 1.9, -1.16), 'right');
-    tag('second', '초침', 'hands', 'dial', 2, on(this.secHand, 0, 0.3, -1.1), 'below');
+    tag('mintube', '분침 통', 'canon', 'dial', 2, kp(0.15 * Math.cos(200 * D2R), 0.15 * Math.sin(200 * D2R), -0.955), 'left');
+    tag('minwheel', '분침 바퀴', 'minWheel', 'dial', 2, kp(M0[0] + 0.42 * Math.cos(20 * D2R), M0[1] + 0.42 * Math.sin(20 * D2R), -0.955), 'right');
+    tag('hourwheel', '시침 바퀴', 'hourWheel', 'dial', 2, kp(0.46 * Math.cos(-50 * D2R), 0.46 * Math.sin(-50 * D2R), -1.025), 'right');
+    tag('hour', '시침', 'handHour', 'dial', 2, on(this.hourHand, 0, 1.15, -1.125), 'left');
+    tag('minute', '분침', 'handMin', 'dial', 2, on(this.minHand, 0, 1.9, -1.16), 'right');
+    tag('second', '초침', 'handSec', 'dial', 2, on(this.secHand, 0, 0.3, -1.1), 'below');
     // 문자판: 숫자 바깥 가장자리(−z 에서 볼 때 VII~VIII 사이, 키트 각 −45°) — 분침과 떨어진 곳
     tag('dial', '문자판', 'dial', 'dial', 2, rim(C, 2.37, -45, -1.08), 'below');
     tag('main', '지판', 'mainPlate', 'dial', 3, rim(C, 1.25, -35, -0.88), 'right');
