@@ -201,7 +201,7 @@ export function cradle419(): THREE.Group {
     arc.push([RE * Math.cos(a), RE * Math.sin(a)]);
   }
   const rockerGeo = extrude(shapeFrom(arc), 0.44);
-  rockerGeo.translate(0, 0, -0.02);
+  rockerGeo.translate(0, 0, 0.2); // 가운데 정렬 extrude → z −0.02~0.42(바닥 널과 맞춤)
   const rocker = mesh(rockerGeo, wood(0xa0522d));
   rocker.name = 'rocker';
 
@@ -221,7 +221,10 @@ export function cradle419(): THREE.Group {
     pts.push([x0, yT]);
     return extrude(shapeFrom(pts), 0.42);
   };
-  const ends = mesh(merge([endShape(-1.16, -1.08), endShape(1.08, 1.16)]), wood(0xc8a060));
+  // extrude 는 z 가운데 정렬(−0.21~0.21)이라 바닥 널(0~0.42)과 맞게 옮김 — 앞 옆 막대(z 0.40)가 널에 꽂히게(사용자 지적: 앞 막대가 떠 있음)
+  const endsGeo = merge([endShape(-1.16, -1.08), endShape(1.08, 1.16)]);
+  endsGeo.translate(0, 0, 0.21);
+  const ends = mesh(endsGeo, wood(0xc8a060));
   ends.name = 'cradleEnds';
 
   // ── 옆 막대 넷(판화의 요람 옆선): 끝은 머리·발 널 속에 0.02 묻음 ──
