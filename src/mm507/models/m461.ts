@@ -253,7 +253,7 @@ export default function buildM461(): MovementModel {
     leaderTo(tag('열린 관 끝', v(-1.8, 2.75, 0.5)), 'openEndRimL'),
     leaderTo(tag('흔들림 축', v(-1.62, 1.42, 0.6)), 'pinCap'),
     leaderTo(tag('물', v(1.0, 0.36, 0.75)), 'waterLine'),
-    leaderTo(tag('물받이', v(1.78, 2.25, 0.6)), 'troughR')
+    leaderTo(tag('물받이 통', v(1.78, 2.25, 0.6)), 'troughR')
   );
 
   // ── 관 좌표 → 세계 ──

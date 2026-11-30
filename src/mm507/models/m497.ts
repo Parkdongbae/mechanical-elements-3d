@@ -90,7 +90,7 @@ export default function buildM497(): MovementModel {
 
   // ── 이름표 7 (이름표 표의 자리·leaderTo 대상) ──
   g.add(
-    leaderTo(tag('날개', v(1.15, 2.7, 0.3)), 'blades'),
+    leaderTo(tag('송풍기 날개', v(1.15, 2.7, 0.3)), 'blades'),
     leaderTo(tag('날개 팔', v(1.52, 2.1, 0.3)), 'arms'),
     leaderTo(tag('축', v(1.25, 1.62, 0.3)), 'shaftMark'),
     leaderTo(tag('공기 들어오는 구멍', v(-0.1, 3.28, 0.3)), 'inletFront'),
