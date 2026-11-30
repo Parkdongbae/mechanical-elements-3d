@@ -819,6 +819,7 @@ async function pageAnalyze({ decl, times: T0 }) {
 
   // ── 전시 영역 ──
   const zMax = decl.depth?.zMax ?? 0.8;
+  const zMin = decl.depth?.zMin ?? -0.37; // 바닥 틀(floorStand) 번호는 설계표에서 더 깊게 잡는다
   const envelope = (label) => {
     const bad = [];
     for (const c of g.children) {
@@ -828,7 +829,7 @@ async function pageAnalyze({ decl, times: T0 }) {
       const b = new THREE.Box3();
       for (const v of vs) b.expandByPoint(v);
       const E = 0.01; // 메시 두께·모따기 몫 허용(37번 z 0.808 같은 것)
-      const lim = [b.min.x < -2.2 - E, b.max.x > 2.2 + E, b.min.y < -0.02 - E, b.max.y > 3.3 + E, b.min.z < -0.37 - E, b.max.z > zMax + E];
+      const lim = [b.min.x < -2.2 - E, b.max.x > 2.2 + E, b.min.y < -0.02 - E, b.max.y > 3.3 + E, b.min.z < zMin - E, b.max.z > zMax + E];
       if (lim.some(Boolean)) {
         bad.push({ label, obj: pathName(c), box: [b.min.toArray().map(r3), b.max.toArray().map(r3)] });
       }
@@ -1607,7 +1608,7 @@ async function pageAnalyze({ decl, times: T0 }) {
     }
     const st = envAll.length ? 'fail' : nearO.length ? 'warn' : 'pass';
     for (const e of envAll.slice(0, 2)) spot(V(...e.box[1]), 0.5, 'fail', '전시 영역 밖');
-    add('envelope', '전시 영역', st, [...envAll.slice(0, 4).map((e) => `[${e.label}] ${e.obj} 상자 ${JSON.stringify(e.box)} (x ±2.2, y −0.02~3.3, z −0.37~${zMax})`), ...nearO.map((n) => `${n}: 원점 근처(배치 안 됨?)`)].join(' / ') || `x ±2.2, y −0.02~3.3, z −0.37~${zMax} 안 (${times.join(', ')}s)`);
+    add('envelope', '전시 영역', st, [...envAll.slice(0, 4).map((e) => `[${e.label}] ${e.obj} 상자 ${JSON.stringify(e.box)} (x ±2.2, y −0.02~3.3, z ${zMin ?? -0.37}~${zMax})`), ...nearO.map((n) => `${n}: 원점 근처(배치 안 됨?)`)].join(' / ') || `x ±2.2, y −0.02~3.3, z −0.37~${zMax} 안 (${times.join(', ')}s)`);
   }
 
   // 13) 역회전·긴 시간 — 전시 영역·묻힘·연결만

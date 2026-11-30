@@ -2180,7 +2180,9 @@
   "고정쇠 막대": "Latch bar",
   "A 구동축": "Drive shaft A",
   "짧은 대롱": "Short sleeve",
-  "긴 대롱": "Long sleeve"
+  "긴 대롱": "Long sleeve",
+  "분배 밸브": "Distribution valve",
+  "새 증기 관": "Fresh steam pipe"
  },
  "notes": {
   "회전 방향": "Direction of rotation",
@@ -3381,7 +3383,9 @@
   "까닭": "Reason",
   "이 속도로 C 가 한 바퀴 도는 시간": "Time for C to turn once at this speed",
   "회전각": "Rotation angle",
-  "빠르기": "Speed"
+  "빠르기": "Speed",
+  "분배 밸브": "Distribution valve",
+  "용수철 1": "Spring 1"
  },
  "phrases": {
   "바퀴": "turn(s)",
@@ -5557,6 +5561,14 @@
   "팔 × 2.353": "arm × 2.353",
   "E 는 17.1°, F 는 0°, G 는 −18.9°": "E: 17.1°, F: 0°, G: −18.9°",
   "(E 와 반대)": "(opposite to E)",
-  "돌 무게": "stone weight"
+  "돌 무게": "stone weight",
+  "흰 점(새 증기)은 들어오는 관에서 구리 관, 분배 밸브, 포트를 지나 방으로 간다. 검은 점(다 쓴 증기)은 방에서 포트, 분배 밸브, 파란 관을 지나 배기로 나간다": "White dots (fresh steam) go from the inlet pipe through the copper pipe, the distribution valve and the port into the chamber. Dark dots (used steam) go from the chamber through the port, the distribution valve and the blue pipe to the exhaust",
+  "노란 판의 틈이 구리 관에 맞으면 새 증기가 들어가고, 파란 관에 맞으면 다 쓴 증기가 빠진다. 사점에서는 두 관을 모두 막는다": "When the gap in the yellow plate lines up with the copper pipe, fresh steam enters; when it lines up with the blue pipe, used steam leaves. At the dead point it closes both pipes",
+  "관과 분배 밸브는 판화에 없어 증기 길을 알 수 있게 보충했다(밸브를 움직이는 장치는 생략). 실린더 벽 위의 띠는 뒤 덮개 속 통로를 비쳐 보인 것이다. 앞 덮개를 떼어 낸 모습이다": "The pipes and distribution valves are not in the engraving; they were added to show the path of the steam (the gear that moves the valves is left out). The strips over the cylinder wall show the passages inside the rear cover. The front cover is removed",
+  "펴져서 피스톤을 벽까지 밀어냄": "stretched out, pushing the piston to the wall",
+  "칸막이에 눌려 짧아짐": "compressed short at the abutment",
+  "벽을 따라 길이가 바뀌는 중": "changing length as the piston follows the wall",
+  "홈 속 용수철이 피스톤을 늘 바깥으로 민다. 방이 넓은 곳에서는 용수철이 펴지며 피스톤이 벽까지 나오고, 칸막이에서는 벽이 피스톤을 밀어 넣어 용수철이 눌린다": "The spring in the groove always pushes the piston outward. Where the chamber is wide, the spring stretches and the piston comes out to the wall; at an abutment, the wall pushes the piston in and compresses the spring",
+  "원문과 판화에는 피스톤을 미는 장치가 없어, 이런 기관에 흔히 쓰는 용수철을 보충했다(피스톤도 용수철이 들어가게 두껍게 했다)": "The text and the engraving show nothing that pushes the pistons, so springs, commonly used in engines of this kind, were added (the pistons were also made thicker to hold the springs)"
  }
 }
