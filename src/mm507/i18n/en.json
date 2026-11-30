@@ -1699,7 +1699,8 @@
   "다리 A": "Leg A",
   "다리 B": "Leg B",
   "현 c": "Chord c",
-  "화살 h": "Sagitta h"
+  "화살 h": "Sagitta h",
+  "줄 손잡이": "Rope handle"
  },
  "notes": {
   "회전 방향": "Direction of rotation",
@@ -2668,7 +2669,8 @@
   "눈금 비": "Scale ratio",
   "짧은 끝 벌림": "Short-end opening",
   "긴 끝 벌림": "Long-end opening",
-  "축→짧은 끝 / 축→긴 끝": "Pivot to short end / pivot to long end"
+  "축→짧은 끝 / 축→긴 끝": "Pivot to short end / pivot to long end",
+  "줄 손잡이 당김": "Handle pull"
  },
  "phrases": {
   "바퀴": "turn(s)",
@@ -4293,9 +4295,11 @@
   "쉼 — 용수철이 망치를 종에서 떼어 둠": "rest — the spring holds the hammer away from the bell",
   "지레를 당겨 내려침": "the lever is pulled and the hammer strikes down",
   "친 뒤 — 용수철이 들어 올림, 종이 울림": "after the strike — the spring lifts it, the bell rings",
-  "망치가 종을 친 순간 틈은 0 이고, 곧바로 밑의 판 용수철이 망치를 들어 올려 0.09 떨어뜨린다. 망치가 종에 붙어 있으면 종의 떨림(울림)을 막기 때문이다": "At the instant the hammer strikes the bell the gap is 0, and right after, the leaf spring below lifts the hammer 0.09 away. This is because a hammer that stays on the bell would damp the bell's vibration (ringing).",
+  "망치가 종을 친 순간 틈은 0 이고, 곧바로 밑의 판 용수철이 망치를 들어 올려 0.27 떨어뜨린다. 망치가 종에 붙어 있으면 종의 떨림(울림)을 막기 때문이다": "At the instant the hammer strikes the bell the gap is 0, and right after, the leaf spring below lifts the hammer 0.27 away. This is because a hammer that stays on the bell would damp the bell's vibration (ringing).",
   "종 걸이 틀과 손잡이 지레는 판화에 없거나 분명하지 않아 보충했다": "The bell's hanging frame and the handle lever are not in the print or are unclear, so they were added.",
   "두 다리는 곧아서 축을 꼭짓점으로 닮은 삼각형 둘이 생긴다. 긴 끝 벌림 ÷ 짧은 끝 벌림 = 축에서 긴 끝까지 ÷ 축에서 짧은 끝까지": "The two legs are straight, so with the pivot as apex two similar triangles form. Long-end opening ÷ short-end opening = pivot-to-long-end distance ÷ pivot-to-short-end distance",
-  "축을 홈에서 옮겨 비를 정하고 멈춤 나사로 잡는다. 눈금이 그 비를 가리킨다": "Slide the pivot along the slots to set the ratio and lock it with the set screw. The scale points to that ratio"
+  "축을 홈에서 옮겨 비를 정하고 멈춤 나사로 잡는다. 눈금이 그 비를 가리킨다": "Slide the pivot along the slots to set the ratio and lock it with the set screw. The scale points to that ratio",
+  "줄 손잡이를 당겨 내려침": "the rope handle is pulled and the hammer strikes down",
+  "종 걸이 틀과 도르래·줄 손잡이는 판화에 없거나 분명하지 않아 보충했다": "The bell's hanging frame, the pulley and the rope handle are not in the print or are unclear, so they were added."
  }
 }
