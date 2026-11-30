@@ -314,13 +314,13 @@ export function pendulum312(): THREE.Group {
   const spring = mesh(box(-0.02, 0.02, -0.05, 0, 0.07, 0.09), steel());
   spring.name = 'pendulumSpring';
   g.add(spring);
-  const rodGeo = lathe(rodProfile(0.02, 0, 2.75, 0, 0), 24);
+  const rodGeo = lathe(rodProfile(0.02, 0, 2.67, 0, 0), 24);
   rodGeo.rotateX(Math.PI); // y 0~2.75 → 0~−2.75
   rodGeo.translate(0, -0.05, 0.08);
   const rod = mesh(rodGeo, steel());
   rod.name = 'pendulumRod';
   g.add(rod);
-  const bob = mesh(cylZ(0, -2.86, 0.1, 0.05, 0.11, 0.004), brass());
+  const bob = mesh(cylZ(0, -2.78, 0.1, 0.05, 0.11, 0.004), brass());
   bob.name = 'pendulumBob';
   g.add(bob);
   return g;

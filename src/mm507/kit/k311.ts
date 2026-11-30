@@ -394,14 +394,15 @@ export function pendulum311(): THREE.Group {
   const spring = box(-0.02, 0.02, -0.06, 0, -0.24, -0.22, steel());
   spring.name = 'pendulumSpring';
   g.add(spring);
-  const rodGeo = lathe(rodProfile(RROD, -2.82, -0.06), 24);
+  const rodGeo = lathe(rodProfile(RROD, -2.75, -0.06), 24);
   rodGeo.translate(0, 0, -0.23);
   const rod = mesh(rodGeo, steel());
   rod.name = 'pendulumRod';
   g.add(rod);
-  const bobGeo = lathe(rodProfile(0.1, 0, 0.06, 0.004, 0.004), 48);
+  const bobGeo = lathe(rodProfile(0.08, 0, 0.06, 0.004, 0.004), 48);
   bobGeo.rotateX(Math.PI / 2);
-  bobGeo.translate(0, -2.89, -0.25);
+  // 전시대 받침 윗면이 y 0.18 이라 추 밑이 0.22(틈 0.04) — 사용자 지적으로 설계표(0.21·반지름 0.10)보다 올리고 줄임
+  bobGeo.translate(0, -2.8, -0.25);
   const bob = mesh(bobGeo, brass());
   bob.name = 'pendulumBob';
   g.add(bob);
