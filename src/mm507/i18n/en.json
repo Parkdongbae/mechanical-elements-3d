@@ -1352,7 +1352,8 @@
   "레버 축": "Lever pivot",
   "안내 a": "Guide a",
   "아래 핀": "Lower pin",
-  "리볼버 실린더": "Revolver cylinder"
+  "리볼버 실린더": "Revolver cylinder",
+  "a 닻 축": "a anchor axle"
  },
  "notes": {
   "회전 방향": "Direction of rotation",
@@ -2130,7 +2131,8 @@
   "바늘대 왕복": "Needle bar strokes",
   "마디 기울기": "Link tilt",
   "아래 핀 위치": "Lower pin position",
-  "이동 비": "Travel ratio"
+  "이동 비": "Travel ratio",
+  "진자·닻 각": "pendulum and anchor angle"
  },
  "phrases": {
   "바퀴": "turn(s)",
@@ -3442,6 +3444,7 @@
   "B 를 미는 중 — 두 마디가 같은 각으로 접힘": "Pushing B — the two links fold at the same angle",
   "위·아래 마디가 각각 평행사변형이라 세 막대가 늘 평행하고, 두 마디가 같은 각이면 B 가 옆으로 밀리지 않아 자 끝까지 나란하다. 가운데 막대만 옆으로 미끄러진다": "The upper and lower links are each parallelograms, so the three bars always stay parallel, and when both links are at the same angle B is not pushed sideways and stays parallel all the way to the end of the ruler. Only the middle bar slides sideways",
   "막대 / 아래 핀 = 0.345 (닮은 삼각형)": "Bar / lower pin = 0.345 (similar triangles)",
-  "위 핀은 고정, 아래 핀이 수평으로 움직이면 레버가 위 핀을 받침 삼아 기울고, 레버 축에 달린 막대가 안내 a 속에서 가로로 왕복한다": "The upper pin is fixed; when the lower pin moves horizontally the lever tilts using the upper pin as its fulcrum, and the bar attached to the lever pivot reciprocates sideways inside guide a"
+  "위 핀은 고정, 아래 핀이 수평으로 움직이면 레버가 위 핀을 받침 삼아 기울고, 레버 축에 달린 막대가 안내 a 속에서 가로로 왕복한다": "The upper pin is fixed; when the lower pin moves horizontally the lever tilts using the upper pin as its fulcrum, and the bar attached to the lever pivot reciprocates sideways inside guide a",
+  "진자와 닻이 같은 축 a 에 끼워져 한 몸으로 흔들린다": "The pendulum and the anchor are mounted on the same axle a and swing together as one body"
  }
 }
