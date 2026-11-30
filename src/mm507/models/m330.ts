@@ -33,8 +33,8 @@ export default function buildM330(): MovementModel {
   const crank = new THREE.Group();
   crank.name = 'crankShaft';
   crank.position.set(K330.C[0], K330.C[1], 0);
-  const axle = mesh(zRod(0.05, -0.30, -0.155, 0, 0.006, 40), steel());
-  axle.name = 'crankAxle'; // z -0.30~-0.155
+  const axle = mesh(zRod(0.05, -0.30, -0.165, 0, 0.006, 40), steel());
+  axle.name = 'crankAxle'; // z -0.30~-0.165 — 원판 앞면(-0.155)과 같은 자리면 면이 겹쳐 지글거려 안쪽으로 묻음(사용자 지적)
   const disc = mesh(zExt(shapeFrom(circlePts(0.30, 48)), -0.195, -0.155), brass());
   disc.name = 'crankDisc'; // 크랭크 원판 반지름 0.30
   const rim = mesh(zTube(0.87, 0.95, -0.195, -0.155, 0.01, 64), castIron());

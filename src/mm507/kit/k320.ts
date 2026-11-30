@@ -1,7 +1,7 @@
 // 320번 끝없는 사슬 보조 동력 전용 키트 — 시간표·줄 길이 보존·걸쇠 따라가기·부품
 // 설계표 docs/mm507-sheets/320.md 의 수치·식 그대로(허브가 림보다 0.02 더 나오는 것만 z 자리 보정).
 import * as THREE from 'three';
-import { brass, darkSteel, paint, steel } from '../../models/materials';
+import { darkSteel, paint, steel } from '../../models/materials';
 import { circlePath, extrude, lathe, mesh, roundedRect, rodProfile, tubeProfile, type V2 } from '../../models/parts/geom';
 import { pulley } from './pulley';
 import { tagArc } from './mm';
@@ -346,7 +346,7 @@ export function ratchetPulley320(): THREE.Group {
   outline.forEach(([x, y], i) => (i === 0 ? shape.moveTo(x, y) : shape.lineTo(x, y)));
   shape.closePath();
   shape.holes.push(circlePath(0, 0, 0.036));
-  const rw = mesh(extrude(shape, 0.03, 0, 4), brass());
+  const rw = mesh(extrude(shape, 0.03, 0, 4), paint(0xc0392b)); // 빨강 — 황동 도르래와 구분(사용자 지적)
   rw.name = 'ratchetWheel';
   rw.position.z = 0.065;
   rw.userData.outline = outline;
