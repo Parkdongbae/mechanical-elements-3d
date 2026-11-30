@@ -68,17 +68,36 @@ function clearGlass(color: number, opacity: number): THREE.MeshPhysicalMaterial 
   return m;
 }
 
-/** 물속 부품·물 점을 물보다 나중에 그려(불투명 그대로) 밸브·피스톤 색이 물빛에 묻히지 않게 — 깊이 비교는 그대로 */
+/**
+ * 물속 부품·물 점을 물보다 나중에 그려 색이 물빛에 묻히지 않게 — 깊이 비교는 그대로.
+ * 부품은 본 메시를 불투명으로 남기고(그늘 계산에서 빠지면 뒤쪽 구멍·모서리 그늘이 비쳐 보인다)
+ * 같은 모양의 겹쳐 그리기만 더한다. 점·화살표는 본 메시를 나중에 그린다.
+ */
 function crispInWater(root: THREE.Object3D, names: string[]): void {
+  const found = new Map<THREE.Mesh, string>();
   root.traverse((o) => {
     if (!names.includes(o.name)) return;
     o.traverse((c) => {
       const m = c as THREE.Mesh;
-      if (m.isMesh !== true) return;
-      (m.material as THREE.Material).transparent = true;
-      m.renderOrder = 3;
+      if (m.isMesh === true) found.set(m, o.name);
     });
   });
+  for (const [m, name] of found) {
+    const mat = m.material as THREE.Material;
+    if (/dots|arrow/i.test(name)) {
+      mat.transparent = true;
+      m.renderOrder = 3;
+      continue;
+    }
+    const over = mat.clone();
+    over.transparent = true;
+    const twin = new THREE.Mesh(m.geometry, over);
+    twin.name = `${m.name}Over`;
+    twin.receiveShadow = true;
+    twin.renderOrder = 3;
+    setMM(twin, { kind: 'flow' }); // 겹쳐 그리기 — 검사·지시선에서 뺀다
+    m.add(twin);
+  }
 }
 
 export default function buildM448(): MovementModel {

@@ -3,7 +3,7 @@
 // 설계표 docs/mm507-sheets/446.md · 키트 kit/k446.ts. 물 모양·입자는 모두 시간 t 만의 함수.
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
-import { displayStand, leaderTo, tag } from '../kit';
+import { displayStand, leaderTo, setMM, tag } from '../kit';
 import {
   JET_Y,
   K446,
@@ -213,9 +213,16 @@ function crispInWater(root: THREE.Object3D, names: string[]): void {
     if (!names.includes(o.name)) return;
     o.traverse((c) => {
       const m = c as THREE.Mesh;
-      if (m.isMesh !== true) return;
-      (m.material as THREE.Material).transparent = true;
-      m.renderOrder = 3;
+      if (m.isMesh !== true || m.name.endsWith('Over') || m.children.some((k) => k.name === `${m.name}Over`)) return;
+      // 부품: 본 메시는 불투명으로 남기고(그늘 계산에서 빠지면 뒤쪽 그늘이 비쳐 보인다) 같은 모양만 나중에 겹쳐 그린다
+      const over = (m.material as THREE.Material).clone();
+      over.transparent = true;
+      const twin = new THREE.Mesh(m.geometry, over);
+      twin.name = `${m.name}Over`;
+      twin.receiveShadow = true;
+      twin.renderOrder = 3;
+      setMM(twin, { kind: 'flow' }); // 검사·지시선에서 뺀다
+      m.add(twin);
     });
   });
 }

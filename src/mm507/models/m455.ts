@@ -125,7 +125,25 @@ function clearMat(color: number, opacity: number): THREE.Material {
   return m;
 }
 
-/** 물·유리보다 나중에 그려 제 색 그대로 보이게 한다(깊이 검사는 그대로라 벽 뒤에서는 가려진다) */
+/** 물속 부품: 본 메시는 불투명으로 남기고(그늘 계산에서 빠지면 뒤쪽 그늘이 비쳐 보인다) 같은 모양만 물보다 나중에 겹쳐 그린다 */
+function overWaterPart(root: THREE.Object3D): void {
+  const parts: THREE.Mesh[] = [];
+  root.traverse((o) => {
+    if (o instanceof THREE.Mesh) parts.push(o);
+  });
+  for (const m of parts) {
+    const over = (m.material as THREE.Material).clone();
+    over.transparent = true;
+    const twin = new THREE.Mesh(m.geometry, over);
+    twin.name = `${m.name}Over`;
+    twin.receiveShadow = true;
+    twin.renderOrder = 6;
+    setMM(twin, { kind: 'flow' }); // 검사·지시선에서 뺀다
+    m.add(twin);
+  }
+}
+
+/** 물 점: 물·유리보다 나중에 그려 제 색 그대로 보이게 한다(깊이 검사는 그대로라 벽 뒤에서는 가려진다) */
 function overWater(root: THREE.Object3D): void {
   root.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
@@ -299,7 +317,8 @@ export default function buildM455(): MovementModel {
   );
 
   // 축·축통·크랭크는 불투명 순서에 둔다(뒤판 축 구멍의 그늘이 비쳐 보이지 않게)
-  for (const o of [drum, vaneA, vaneB, hingePins, hingeEars, ringDots.group, inletDots.group, outletDots.group]) overWater(o);
+  for (const o of [drum, vaneA, vaneB, hingePins, hingeEars]) overWaterPart(o);
+  for (const o of [ringDots.group,inletDots.group, outletDots.group]) overWater(o);
 
   // ── 자세: 시간 t 만의 결정적 함수 ──
   let cur = state455(0);

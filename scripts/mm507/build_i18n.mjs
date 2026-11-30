@@ -11,14 +11,14 @@ const tags = new Set(), notes = new Set(), skipped = new Set(), phr = new Map();
 const strRe = (q) => q === "'" ? /'((?:[^'\\n]|\.)*)'/g : /"((?:[^"\\n]|\.)*)"/g;
 for (const f of files) {
   const s = fs.readFileSync(f, 'utf8');
-  for (const m of s.matchAll(/\btag\(\s*(['"`])((?:(?!\1)[^\\n]|\.)*)\1/g)) {
+  for (const m of s.matchAll(/\btag\(\s*(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)) {
     if (m[1] === '`' && m[2].includes('${')) { if (KO.test(m[2])) skipped.add(m[2]); continue; }
     if (KO.test(m[2])) tags.add(m[2]);
   }
   for (const m of s.matchAll(/\btag\(\s*[^'"`\s)]/g)) skipped.add(path.basename(f) + ': ' + s.slice(m.index, m.index + 40).replace(/\n/g, ' '));
-  for (const m of s.matchAll(/label:\s*(['"`])((?:(?!\1)[^\\n]|\.)*)\1/g)) if (KO.test(m[2])) notes.add(m[2]);
+  for (const m of s.matchAll(/label:\s*(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)) if (KO.test(m[2])) notes.add(m[2]);
   for (const m of s.matchAll(/value:\s*([^\n]*)/g)) {
-    for (const k of m[1].matchAll(/(['"`])((?:(?!\1)[^\\n]|\.)*)\1/g)) for (const w of k[2].match(/[가-힣]+(?: [가-힣]+)*/g) || []) phr.set(w.trim(), (phr.get(w.trim()) || 0) + 1);
+    for (const k of m[1].matchAll(/(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)) for (const w of k[2].match(/[가-힣]+(?: [가-힣]+)*/g) || []) phr.set(w.trim(), (phr.get(w.trim()) || 0) + 1);
   }
 }
 const phrases = [...phr.entries()].sort((a, b) => b[1] - a[1]).slice(0, 300).map((e) => e[0]);
