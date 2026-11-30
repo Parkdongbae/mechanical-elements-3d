@@ -139,7 +139,7 @@ export default function buildM433(): MovementModel {
   // ── 이름표 7 ──
   g.add(
     leaderTo(tag('수직 축', v(-0.62, 1.9, 0.7)), 'shaft'),
-    leaderTo(tag('날개', v(-0.95, 1.3, 0.7)), 'blade_8'),
+    leaderTo(tag('수차 날개', v(-0.95, 1.3, 0.7)), 'blade_8'),
     leaderTo(tag('물 홈통', v(1.1, 1.3, 0.7)), 'chute'),
     leaderTo(tag('물통', v(1.5, 2.05, 0.7)), 'tank'),
     leaderTo(tag('위 받침', v(-0.8, 2.62, 0.7)), 'topStep'),

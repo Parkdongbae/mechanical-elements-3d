@@ -2189,7 +2189,9 @@
   "느려진 물": "Slowed water",
   "바람 받는 날개": "Sail blade",
   "네모 머리": "Square head",
-  "갑판": "Deck"
+  "갑판": "Deck",
+  "수차 날개": "Waterwheel blade",
+  "송풍기 날개": "Fan blade"
  },
  "notes": {
   "회전 방향": "Direction of rotation",
@@ -5605,6 +5607,7 @@
   "날개가 느끼는 바람은 바람에서 날개의 움직임을 뺀 것이라, 맨 위에 오기 조금 전(약 73°)에 날개가 홱 넘어간다. 위에서 내려다보면 원문의 평면도와 같다": "The wind a vane feels is the wind minus the vane's own motion, so shortly before reaching the very top (about 73°) the vane flips over suddenly. Seen from above, it is the same as the plan view in the original text",
   "아래 받침(탑)과 위·아래 축받이는 판화에 없어 보충했다": "The lower base (tower) and the upper and lower bearings are not in the engraving, so they were added",
   "손잡이 바퀴를 돌리면 드럼이 밧줄의 한쪽을 감고 다른 쪽을 같은 길이만큼 푼다. 감기는 쪽이 키 손잡이를 당겨 키 손잡이가 움직이고, 그 축 아래 물속의 키가 함께 돌아 배의 방향이 바뀐다. 바퀴를 거꾸로 돌리면 모두 거꾸로 된다": "When the handwheel is turned, the drum winds up one side of the rope and lets out the other side by the same length. The side being wound pulls the rudder handle, so the rudder handle moves, and the rudder in the water below its shaft turns with it, changing the ship's direction. If the wheel is turned backward, everything goes backward",
-  "이 모형은 위에서 내려다본 평면도를 갑판 위에 눕혀 놓은 것이다. 갑판, 바닷물, 물속의 키 판, 도르래 기둥은 판화에 없어 보충했다. 키 손잡이 끝이 원을 그려서 밧줄이 1 퍼센트 안쪽으로 늘어난다": "This model lays the plan view seen from above flat on the deck. The deck, seawater, the rudder blade in the water and the pulley post are not in the engraving, so they were added. The end of the rudder handle draws a circle, so the rope stretches by up to 1 percent"
+  "이 모형은 위에서 내려다본 평면도를 갑판 위에 눕혀 놓은 것이다. 갑판, 바닷물, 물속의 키 판, 도르래 기둥은 판화에 없어 보충했다. 키 손잡이 끝이 원을 그려서 밧줄이 1 퍼센트 안쪽으로 늘어난다": "This model lays the plan view seen from above flat on the deck. The deck, seawater, the rudder blade in the water and the pulley post are not in the engraving, so they were added. The end of the rudder handle draws a circle, so the rope stretches by up to 1 percent",
+  "원뿔이 자람": "cone growing"
  }
 }
