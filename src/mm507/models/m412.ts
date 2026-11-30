@@ -102,11 +102,19 @@ export default function buildM412(): MovementModel {
   // ── 캡스턴 막대(드럼머리와 함께) ──
   const bar = new THREE.Group();
   bar.name = 'capstanBar';
-  const barBox = new THREE.BoxGeometry(0.8, 0.07, 0.06);
-  barBox.translate(0.6, 0, 0.19);
+  // 막대를 세 토막으로 — 이름표 지시선이 늘 가운데 토막을 가리키게(사용자 지적: 막대 끝을 가리켜 헷갈림)
+  const barMat = wood(0xc9a46a);
+  const barIn = new THREE.BoxGeometry(0.25, 0.07, 0.06);
+  barIn.translate(0.325, 0, 0.19);
+  const barMid = new THREE.BoxGeometry(0.3, 0.07, 0.06);
+  barMid.translate(0.6, 0, 0.19);
+  const barOut = new THREE.BoxGeometry(0.25, 0.07, 0.06);
+  barOut.translate(0.875, 0, 0.19);
   const barHead = new THREE.SphereGeometry(0.045, 24, 16);
   barHead.translate(1.0, 0, 0.19);
-  bar.add(mesh(merge([barBox, barHead]), wood(0xc9a46a)));
+  const barMidMesh = mesh(barMid, barMat);
+  barMidMesh.name = 'capstanBarMid';
+  bar.add(mesh(merge([barIn, barOut, barHead]), barMat), barMidMesh);
   bar.position.set(CX, CY, 0);
   g.add(bar);
 
@@ -159,7 +167,7 @@ export default function buildM412(): MovementModel {
     leaderTo(tag('고정 받침판', v(1.75, 1.2, 0.3)), 'carrier'),
     leaderTo(tag('멈춤쇠', v(1.75, 2.65, 0.3)), 'pawlTop'),
     leaderTo(tag('래칫 테', v(1.75, 1.85, 0.3)), 'ratchetRing'),
-    leaderTo(tag('캡스턴 막대', v(-1.35, 1.5, 0.3)), 'capstanBar'),
+    leaderTo(tag('캡스턴 막대', v(-1.35, 1.5, 0.3)), 'capstanBarMid'),
     leaderTo(tag('스프링', v(0.25, 3.2, 0.3)), 'springTop'),
     leaderTo(tag('드럼머리', v(1.7, 0.6, 0.3)), 'drumhead')
   );
