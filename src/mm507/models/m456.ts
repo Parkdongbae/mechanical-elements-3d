@@ -235,7 +235,7 @@ export default function buildM456(): MovementModel {
   const sumpWater = mesh(boxGeo(-1.118, -0.402, 0.212, 0.44, -0.048, 0.308), clearMat(0x2f8fe8, 0.6));
   sumpWater.name = 'sumpWater';
   sumpWater.castShadow = false;
-  setMM(sumpWater, { kind: 'arrow' }); // 관 끝이 잠기는 물(표시용)
+  setMM(sumpWater, { kind: 'flow' }); // 관 끝이 잠기는 물(표시용)
   g.add(sumpWater);
 
   const out = new THREE.Group();
@@ -270,7 +270,7 @@ export default function buildM456(): MovementModel {
   dotsMesh.castShadow = false;
   dotsMesh.receiveShadow = false;
   dotsMesh.frustumCulled = false;
-  setMM(dotsMesh, { kind: 'arrow' });
+  setMM(dotsMesh, { kind: 'flow' });
   body.add(dotsMesh);
   const dm = new THREE.Matrix4();
   const dzero = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -281,7 +281,7 @@ export default function buildM456(): MovementModel {
   fallMesh.name = 'fallDots';
   fallMesh.castShadow = false;
   fallMesh.frustumCulled = false;
-  setMM(fallMesh, { kind: 'arrow' });
+  setMM(fallMesh, { kind: 'flow' });
   body.add(fallMesh);
 
   // ── 흐름 화살표 넷 ──

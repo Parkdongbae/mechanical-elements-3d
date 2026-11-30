@@ -65,7 +65,7 @@ function dotSet(n: number, name: string): { group: THREE.Group; place: (d: Dot45
   const mat = glow(0xf4fbff, 0.8);
   const group = new THREE.Group();
   group.name = name;
-  setMM(group, { kind: 'arrow' });
+  setMM(group, { kind: 'flow' });
   const ms: THREE.Mesh[] = [];
   for (let i = 0; i < n; i++) {
     const m = mesh(geo, mat);
@@ -115,7 +115,7 @@ export default function buildM451(): MovementModel {
   const iron = castIron();
   const waterMat = (op: number): THREE.Material => clearMat(0x0878e8, op * 0.8);
   /** 물·점·화살표는 흐름 표시(겹침 검사·지시선 대상에서 빠짐) */
-  const flow = <T extends THREE.Object3D>(o: T): T => setMM(o, { kind: 'arrow' });
+  const flow = <T extends THREE.Object3D>(o: T): T => setMM(o, { kind: 'flow' });
   const Z0 = 0.003;
   const Z1 = 0.277;
   const [FX, FY] = K451.F;

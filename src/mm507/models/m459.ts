@@ -140,7 +140,7 @@ function buildBucket(side: -1 | 1): BucketParts {
   rise.name = `riseDots${sfx}`;
   rise.frustumCulled = false;
   rise.castShadow = false;
-  setMM(rise, { kind: 'arrow' });
+  setMM(rise, { kind: 'flow' });
   grp.add(body, hoops, bail, ear, striker, water, rise);
   return { grp, water, rise };
 }
@@ -160,7 +160,7 @@ export default function buildM459(): MovementModel {
   // 우물 물: 부피(표시용 — 두레박·기둥이 잠김)와 위 물 면(얇은 판, 이름표 대상)
   const wellBody = named(mesh(boxGeo(-0.838, 0.838, 0.182, K459.WELL_WATER - 0.004, -0.188, 0.54), clearMat(0x1478e0, 0.28)), 'wellWaterBody');
   wellBody.castShadow = false;
-  setMM(wellBody, { kind: 'arrow' });
+  setMM(wellBody, { kind: 'flow' });
   const wellWater = named(mesh(boxGeo(-0.838, 0.838, K459.WELL_WATER - 0.004, K459.WELL_WATER, -0.188, 0.54), clearMat(0x3a9cf0, 0.62)), 'wellWater');
   wellWater.castShadow = false;
   g.add(wellBody, wellWater);
@@ -371,7 +371,7 @@ export default function buildM459(): MovementModel {
   pourDots.name = 'waterDots';
   pourDots.frustumCulled = false;
   pourDots.castShadow = false;
-  setMM(pourDots, { kind: 'arrow' });
+  setMM(pourDots, { kind: 'flow' });
   g.add(pourDots);
 
   // ── 흐름 화살표 ──

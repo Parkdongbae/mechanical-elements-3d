@@ -193,8 +193,8 @@ export default function buildM443(): MovementModel {
   g.add(named(mesh(spout, trayWood()), 'spout'));
   g.add(named(mesh(boxGeo(-1.88, -1.8, 0.18, 1.714, 0.23, 0.31), woodDark()), 'spoutPost'));
 
-  // ───────── 물(투명) — 흐름 표시용 덧그림(kind arrow)이라 부품 박힘 검사에서 빠진다 ─────────
-  const water = <T extends THREE.Object3D>(o: T): T => setMM(o, { kind: 'arrow' });
+  // ───────── 물(투명) — 흐름 표시용 덧그림(kind flow)이라 부품 박힘 검사에서 빠진다 ─────────
+  const water = <T extends THREE.Object3D>(o: T): T => setMM(o, { kind: 'flow' });
   // 강물: 양옆 돌 둑이 물을 가두고 이름표 지시선이 닿는다(투명 물은 지시선 대상에서 빠짐). 둑은 물에 0.002 묻음
   const river = named(new THREE.Group(), 'river');
   river.add(water(named(mesh(boxGeo(0.35, 1.98, 0.182, 0.74, -0.248, 0.79), clearGlass(0x2f9fe8, 0.13)), 'riverWater')));
@@ -235,8 +235,8 @@ export default function buildM443(): MovementModel {
   const helixGrp = named(new THREE.Group(), 'helixWater');
   const fallGrp = named(new THREE.Group(), 'fallDots');
   const dotGrp = named(new THREE.Group(), 'waterDots');
-  setMM(helixGrp, { kind: 'arrow' });
-  setMM(dotGrp, { kind: 'arrow' });
+  setMM(helixGrp, { kind: 'flow' });
+  setMM(dotGrp, { kind: 'flow' });
   g.add(helixGrp, fallGrp, dotGrp);
   const helixDots = mkDots(45, 0.027, helixGrp, 'helixDot');
   const helixMat = glow(0x1f86f0, 0.5); // 통로 속 물은 진한 파랑

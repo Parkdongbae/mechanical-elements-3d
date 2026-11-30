@@ -215,7 +215,7 @@ export default function buildM452(): MovementModel {
   waterAbove.name = 'waterAbove';
   for (const w of [waterA, waterB, waterPorts, waterBelow, waterAbove]) {
     w.castShadow = false;
-    setMM(w, { kind: 'arrow' }); // 표시용 물
+    setMM(w, { kind: 'flow' }); // 표시용 물
     g.add(w);
   }
   waterBelow.scale.set(0.556, 0.25, 0.274);
@@ -266,7 +266,7 @@ export default function buildM452(): MovementModel {
     d.frustumCulled = false;
     d.castShadow = false;
     d.position.set(0, 0, z);
-    setMM(d, { kind: 'arrow' }); // 흐름 표시용 점
+    setMM(d, { kind: 'flow' }); // 흐름 표시용 점
     g.add(d);
     return d;
   };
