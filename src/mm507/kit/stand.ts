@@ -26,3 +26,19 @@ export function displayStand(): THREE.Group {
   setMM(g, { kind: 'stand' });
   return g;
 }
+
+/**
+ * 바닥 틀 — 뒤판 없이 넓은 나무 바닥만. 위에서 본 그림(평면도)의 기구를 눕혀 놓는 무대.
+ * 윗면 y 0.18, x ±w/2, z ±d/2 (원점이 가운데). 이름표 지시선 대상에서 빠진다
+ */
+export function floorStand(w = 4.6, d = 3.6): THREE.Group {
+  const g = new THREE.Group();
+  const geo = extrude(roundedRect(-w / 2, -d / 2, w / 2, d / 2, 0.08), 0.18, 0.012);
+  geo.rotateX(Math.PI / 2);
+  const base = mesh(geo, wood());
+  base.position.y = 0.09;
+  base.userData.mmStandPart = true;
+  g.add(base);
+  setMM(g, { kind: 'stand' });
+  return g;
+}

@@ -139,3 +139,171 @@ export function placeDots424(dots: THREE.Mesh[], a: P3, b: P3, t: number, f: num
     else d.position.set(off ?? u, w, a[2]);
   });
 }
+
+// ───────────── 분배 밸브·증기 길(사용자 지적으로 추가 — 판화에 없는 보충) ─────────────
+
+export type PortKey = 'L' | 'R' | 'T' | 'B';
+
+/** 밸브 상자 자리: 원점(실린더 바깥 면), 바깥쪽이 로컬 +x 가 되게 돌린 각, 새 증기 구멍의 로컬 y 부호(배기는 반대) */
+export const VALVES424: Record<PortKey, { at: V2; rot: number; fresh: 1 | -1 }> = {
+  L: { at: [-1.15, 1.25], rot: Math.PI, fresh: -1 },
+  R: { at: [1.15, 1.25], rot: 0, fresh: 1 },
+  T: { at: [0, 2.1], rot: Math.PI / 2, fresh: -1 },
+  B: { at: [0, 0.4], rot: -Math.PI / 2, fresh: 1 }
+};
+
+/** 밸브 구멍이 가운데에서 벗어난 거리 = 미끄럼판 행정 */
+export const TAP424 = 0.09;
+/** 새 증기 관 z(앞층) · 배기 관 z(뒤층) */
+export const ZF424 = 0.1;
+export const ZE424 = 0;
+
+/** 밸브 상자의 로컬 점(바깥 u, 옆 w) → 기관 좌표 */
+export function valvePoint424(k: PortKey, u: number, w: number, z: number): P3 {
+  const V = VALVES424[k];
+  const c = Math.cos(V.rot);
+  const s = Math.sin(V.rot);
+  return [V.at[0] + u * c - w * s, V.at[1] + u * s + w * c, z];
+}
+
+/** 포트 가운데 */
+export function portCenter424(k: PortKey): V2 {
+  const [x0, x1, y0, y1] = K424.PORTS[k];
+  return [(x0 + x1) / 2, (y0 + y1) / 2];
+}
+
+/** 새 증기 길(관 입구 → 밸브 앞) — 겹치는 구간은 모두 같은 점을 지난다 */
+const FRESH_PIPE: Record<PortKey, V2[]> = {
+  L: [[0.75, 2.95], [0.75, 2.37], [-1.42, 2.37], [-1.42, 1.34]],
+  R: [[0.75, 2.95], [0.75, 2.37], [1.42, 2.37], [1.42, 1.34]],
+  T: [[0.75, 2.95], [0.75, 2.37], [0.09, 2.37]],
+  B: [[0.75, 2.95], [0.75, 2.37], [1.42, 2.37], [1.42, 0.13], [0.09, 0.13]]
+};
+/** 배기 길(밸브 바로 밖 → 배기관 끝) */
+const EXHAUST_PIPE: Record<PortKey, V2[]> = {
+  L: [[-1.56, 1.16], [-1.56, 0.8], [-1.85, 0.8], [-1.85, 0]],
+  R: [[1.56, 1.16], [1.56, -0.01], [-1.56, -0.01], [-1.56, 0.8], [-1.85, 0.8], [-1.85, 0]],
+  T: [[-0.09, 2.51], [-1.56, 2.51], [-1.56, 0.8], [-1.85, 0.8], [-1.85, 0]],
+  B: [[-0.09, -0.01], [-1.56, -0.01], [-1.56, 0.8], [-1.85, 0.8], [-1.85, 0]]
+};
+
+/** 밸브 구멍 → 밸브 속 → 통로 → 포트. 통로는 앞에 비쳐 보이는 띠(z 0.158) 위로 지난다 */
+function inside424(k: PortKey, sign: number, z: number): P3[] {
+  const p = portCenter424(k);
+  return [
+    valvePoint424(k, 0.2, sign * TAP424, z),
+    valvePoint424(k, 0.07, sign * TAP424, z),
+    valvePoint424(k, 0.07, 0, 0.185),
+    [p[0], p[1], 0.185]
+  ];
+}
+
+export function freshRoute424(k: PortKey): P3[] {
+  return [...FRESH_PIPE[k].map(([x, y]): P3 => [x, y, ZF424]), ...inside424(k, VALVES424[k].fresh, ZF424)];
+}
+
+export function exhaustRoute424(k: PortKey): P3[] {
+  return [...inside424(k, -VALVES424[k].fresh, ZE424).reverse(), ...EXHAUST_PIPE[k].map(([x, y]): P3 => [x, y, ZE424])];
+}
+
+/** 분배 밸브 하나: 앞이 트인 상자(바깥벽에 구멍 둘) + 구멍 하나가 난 노란 미끄럼판 + 속 증기 색판.
+ *  미끄럼판은 로컬 y 로 ±TAP 움직인다 — 가운데(0)에서는 두 구멍을 모두 막는다 */
+export function valve424(k: PortKey): { group: THREE.Group; slide: THREE.Group; steam: THREE.Mesh } {
+  type Box6 = [number, number, number, number, number, number];
+  const box = (b: Box6): THREE.BufferGeometry =>
+    new THREE.BoxGeometry(b[1] - b[0], b[3] - b[2], b[5] - b[4]).translate((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2);
+  const V = VALVES424[k];
+  const group = new THREE.Group();
+  group.name = `valve${k}`;
+  group.position.set(V.at[0], V.at[1], 0);
+  group.rotation.z = V.rot;
+  const caseMat = paint(0x4b535d);
+  const walls: Box6[] = [
+    [-0.002, 0.18, -0.36, 0.36, -0.06, -0.045],
+    [-0.002, 0.18, 0.345, 0.36, -0.045, 0.15],
+    [-0.002, 0.18, -0.36, -0.345, -0.045, 0.15],
+    [0.16, 0.18, -0.345, -0.125, -0.045, 0.15],
+    [0.16, 0.18, -0.055, 0.055, -0.045, 0.15],
+    [0.16, 0.18, 0.125, 0.345, -0.045, 0.15]
+  ];
+  for (const w of walls) {
+    const m = mesh(box(w), caseMat);
+    m.name = `valveCase${k}`;
+    group.add(m);
+  }
+  const steam = mesh(new THREE.PlaneGeometry(0.12, 0.68), paint(0xffffff));
+  steam.name = `valveSteam${k}`;
+  steam.position.set(0.063, 0, -0.0425);
+  steam.castShadow = false;
+  group.add(steam);
+  const slide = new THREE.Group();
+  slide.name = `slide${k}`;
+  const yellow = paint(0xf2b619);
+  const bars: Box6[] = [
+    [0.128, 0.1585, 0.042, 0.22, -0.03, 0.14],
+    [0.128, 0.1585, -0.22, -0.042, -0.03, 0.14],
+    [0.128, 0.1585, -0.22, 0.22, -0.0435, -0.03]
+  ];
+  for (const b of bars) {
+    const m = mesh(box(b), yellow);
+    m.name = `slideBar${k}`;
+    slide.add(m);
+  }
+  group.add(slide);
+  return { group, slide, steam };
+}
+
+interface Route424 {
+  pts: THREE.Vector3[];
+  cum: number[];
+  len: number;
+}
+
+function route424(pts: P3[]): Route424 {
+  const v = pts.map((p) => new THREE.Vector3(...p));
+  const cum = [0];
+  for (let i = 1; i < v.length; i++) cum.push(cum[i - 1]! + v[i]!.distanceTo(v[i - 1]!));
+  return { pts: v, cum, len: cum[cum.length - 1]! };
+}
+
+/** 길을 따라 고르게 흐르는 점. 새 증기는 입구에서, 배기는 출구에서 잰 거리를 쓰므로 여러 길이 겹치는 구간에서 점이 정확히 겹친다 */
+export function flow424(routes: P3[][], color: number, fromEnd: boolean): { mesh: THREE.InstancedMesh; set: (t: number, f: number[]) => void } {
+  const SP = 0.16;
+  const SPEED = 0.6;
+  const rs = routes.map(route424);
+  const cap = rs.reduce((a, r) => a + Math.ceil(r.len / SP) + 1, 0);
+  const mat = color === 0xffffff ? glow(0xffffff, 0.9) : paint(color, { roughness: 0.9 });
+  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.027, 12, 8), mat, cap);
+  im.frustumCulled = false;
+  im.castShadow = false;
+  im.receiveShadow = false;
+  const M = new THREE.Matrix4();
+  const P = new THREE.Vector3();
+  const Q = new THREE.Quaternion();
+  const S = new THREE.Vector3();
+  return {
+    mesh: im,
+    set: (t, f) => {
+      const u = frac((SPEED * t) / SP);
+      let n = 0;
+      rs.forEach((r, i) => {
+        const open = f[i] ?? 0;
+        if (open < 0.03) return;
+        for (let k = 0; ; k++) {
+          const d = fromEnd ? r.len - (k + 1 - u) * SP : (k + u) * SP;
+          if (d < 0 || d > r.len) break;
+          const size = open * Math.min(1, d / 0.1, (r.len - d) / 0.1);
+          if (size < 0.03) continue;
+          let j = 1;
+          while (j < r.cum.length - 1 && d > r.cum[j]!) j++;
+          const a = r.cum[j - 1]!;
+          const b = r.cum[j]!;
+          P.lerpVectors(r.pts[j - 1]!, r.pts[j]!, b > a ? (d - a) / (b - a) : 0);
+          im.setMatrixAt(n++, M.compose(P, Q, S.setScalar(size)));
+        }
+      });
+      im.count = n;
+      im.instanceMatrix.needsUpdate = true;
+    }
+  };
+}

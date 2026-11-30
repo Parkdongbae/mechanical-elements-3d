@@ -1,16 +1,36 @@
 // 424 사각 피스톤 기관 — 네모 실린더 A 속에서 가로 피스톤 B 는 좌우로, 그 속의 세로 피스톤 C 는 위아래로 미끄러진다.
 // C 가 원을 그리며 평행 이동하고 C 가운데 손목 a 가 주축 b 의 크랭크를 사점 없이 돌린다(반시계).
 // 검은 구멍 넷이 번갈아 새 증기(흰빛)·배기(회색)로 바뀌고, 흰 방이 늘 넓어지는 쪽이다. 앞 덮개를 뗀 정면.
+// 사용자 지적: 관 입구 → 구리 관 → 분배 밸브 → 통로 → 포트, 포트 → 밸브 → 파란 관 → 출구까지 증기가 끊기지 않고 흐른다.
 // 설계표 docs/mm507-sheets/424.md · 키트 kit/k424.ts. 크랭크 각 θ(t) 하나만 시간표.
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
 import { displayStand, leaderTo, rotArrow, setMM, tag } from '../kit';
-import { K424, dots424, frame424, placeDots424, state424, type P3 } from '../kit/k424';
-import { brass, castIron, chrome, copper, darkSteel, ghost, glow, paint, steel } from '../../models/materials';
+import {
+  K424,
+  TAP424,
+  VALVES424,
+  ZE424,
+  ZF424,
+  dots424,
+  exhaustRoute424,
+  flow424,
+  frame424,
+  freshRoute424,
+  placeDots424,
+  portCenter424,
+  state424,
+  valve424,
+  type P3,
+  type PortKey
+} from '../kit/k424';
+import { brass, castIron, chrome, copper, ghost, glow, paint, steel } from '../../models/materials';
 import { circlePath, extrude, merge, mesh, pathFrom, shapeFrom, type V2 } from '../../models/parts/geom';
 
 const v = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
 const PI = Math.PI;
+/** 아래쪽 관이 지나갈 자리를 내려고 기관 전체를 올린 높이 */
+const DY = 0.3;
 
 function boxG(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): THREE.BufferGeometry {
   return new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
@@ -100,12 +120,28 @@ function pipe(pts: P3[], r: number, bendR: number, mat: THREE.MeshStandardMateri
 }
 
 export default function buildM424(): MovementModel {
+  const root = new THREE.Group();
+  root.add(displayStand());
+  // 기관(설계표 좌표) — 통째로 DY 만큼 위
   const g = new THREE.Group();
+  g.name = 'engine';
+  g.position.y = DY;
+  root.add(g);
   let tm = 0;
-  g.add(displayStand());
 
-  // ── 받침 띠(고정) ──
-  g.add(named(mesh(boxG(-1.25, 1.25, 0.18, 0.4, -0.215, 0.15), castIron()), 'plinth'));
+  // ── 받침 다리 둘(고정) — 아래 관은 다리 앞(z ≥ −0.04)을 지난다 ──
+  g.add(
+    named(
+      mesh(
+        merge([
+          boxG(-1.12, -0.76, 0.18 - DY - 0.002, 0.402, -0.213, -0.07),
+          boxG(0.76, 1.12, 0.18 - DY - 0.002, 0.402, -0.213, -0.07)
+        ]),
+        castIron()
+      ),
+      'plinth'
+    )
+  );
 
   // ── 실린더 A 벽 + 앞면 단면색(주홍) ──
   const cylA = new THREE.Group();
@@ -208,15 +244,60 @@ export default function buildM424(): MovementModel {
   const chBt = chamber('chamberBt');
   g.add(chL, chR, chT, chBt);
 
-  // ── 증기 들어오는 관(구리) · 배기 관(짙은 강재) — 반투명 0.5 ──
-  g.add(pipe([[0.75, 2.75, -0.185], [0.75, 2.1, -0.185]], 0.03, 0.08, copper(), 'steamInlet'));
-  g.add(pipe([[-1.15, 0.8, -0.185], [-1.45, 0.8, -0.185], [-1.45, 0.42, -0.185]], 0.03, 0.08, darkSteel(), 'exhaustPipe'));
+  // ── 분배 밸브 넷 + 통로(뒤 덮개 속 통로를 앞에 비쳐 보인 띠) ──
+  const KEYS: PortKey[] = ['L', 'R', 'T', 'B'];
+  const valves = { L: valve424('L'), R: valve424('R'), T: valve424('T'), B: valve424('B') };
+  const makePassage = (k: PortKey): THREE.Mesh => {
+    const [px, py] = portCenter424(k);
+    const [ax, ay] = VALVES424[k].at;
+    const side = k === 'L' || k === 'R';
+    const len = (side ? Math.abs(px - ax) : Math.abs(py - ay)) + 0.03;
+    const m = mesh(new THREE.PlaneGeometry(side ? len : 0.12, side ? 0.12 : len), ghost(0xffffff, 0.5));
+    m.position.set(side ? (px + ax) / 2 : 0, side ? py : (py + ay) / 2, 0.158);
+    m.castShadow = false;
+    m.receiveShadow = false;
+    setMM(m, { kind: 'flow' });
+    return named(m, `passage${k}`);
+  };
+  const passages = { L: makePassage('L'), R: makePassage('R'), T: makePassage('T'), B: makePassage('B') };
+  for (const k of KEYS) {
+    setMM(valves[k].steam, { kind: 'flow' });
+    g.add(valves[k].group, passages[k]);
+  }
 
-  // ── 증기 점: 방 넷(흰/회색 쌍, 4 점씩 한 줄) + 들어옴·배기(늘 보임) ──
+  // ── 새 증기 관(구리, 앞층) · 배기 관(파랑, 뒤층) — 속이 비치는 관이라 흐르는 증기 점이 보인다 ──
+  const freshPipes: V2[][] = [
+    [[0.75, 2.95], [0.75, 2.37]],
+    [[0.75, 2.37], [-1.42, 2.37], [-1.42, 1.34], [-1.32, 1.34]],
+    [[0.09, 2.37], [0.09, 2.27]],
+    [[0.75, 2.37], [1.42, 2.37], [1.42, 1.34]],
+    [[1.42, 1.34], [1.32, 1.34]],
+    [[1.42, 1.34], [1.42, 0.13], [0.09, 0.13], [0.09, 0.23]]
+  ];
+  const exhaustPipes: V2[][] = [
+    [[-0.09, 2.27], [-0.09, 2.51], [-1.56, 2.51], [-1.56, 0.8], [-1.85, 0.8], [-1.85, 0]],
+    [[-1.32, 1.16], [-1.56, 1.16]],
+    [[1.32, 1.16], [1.56, 1.16], [1.56, -0.01], [-1.56, -0.01], [-1.56, 0.8]],
+    [[-0.09, 0.23], [-0.09, -0.01]]
+  ];
+  freshPipes.forEach((p, i) => g.add(pipe(p.map(([x, y]): P3 => [x, y, ZF424]), 0.037, 0.04, copper(), i === 0 ? 'steamInlet' : 'freshPipe')));
+  exhaustPipes.forEach((p, i) =>
+    g.add(pipe(p.map(([x, y]): P3 => [x, y, ZE424]), 0.037, 0.04, paint(0x8cc8f2), i === 0 ? 'exhaustPipe' : 'exhaustBranch'))
+  );
+  // 관 테(불투명 — 이름표 지시선이 닿는 곳)
+  const collar = (x: number, y: number, z: number, color: number, name: string): void => {
+    g.add(named(mesh(new THREE.TorusGeometry(0.044, 0.012, 12, 32).rotateX(PI / 2).translate(x, y, z), paint(color)), name));
+  };
+  collar(0.75, 2.94, ZF424, 0xd2552e, 'inletRim');
+  collar(-1.42, 2.1, ZF424, 0xd2552e, 'freshCollar');
+  collar(-1.56, 1.78, ZE424, 0x1f4d8c, 'exhaustCollar');
+  collar(-1.85, 0.01, ZE424, 0x1f4d8c, 'exhaustRim');
+
+  // ── 증기 점: 방 넷(흰/회색 쌍, 4 점씩 한 줄) + 관을 따라 끊기지 않고 흐르는 점 ──
   const ROWS = [1.1, 1.2, 1.3, 1.4];
   const COLS = [-0.18, -0.06, 0.06, 0.18];
   const line = (white: boolean, offs: number[]): { group: THREE.Group; dots: THREE.Mesh[] } =>
-    dots424(white ? 0xffffff : 0xb8bcc2, 4, offs);
+    dots424(white ? 0xffffff : 0x39424e, 4, offs);
   const dLw = line(true, ROWS);
   const dLg = line(false, ROWS);
   const dRw = line(true, ROWS);
@@ -225,15 +306,18 @@ export default function buildM424(): MovementModel {
   const dTg = line(false, COLS);
   const dBw = line(true, COLS);
   const dBg = line(false, COLS);
-  const dIn = dots424(0xffffff, 4);
-  const dOut = dots424(0xb8bcc2, 4);
-  g.add(dLw.group, dLg.group, dRw.group, dRg.group, dTw.group, dTg.group, dBw.group, dBg.group, dIn.group, dOut.group);
+  const flowIn = flow424(KEYS.map(freshRoute424), 0xffffff, false);
+  const flowOut = flow424(KEYS.map(exhaustRoute424), 0x39424e, true);
+  setMM(named(flowIn.mesh, 'freshFlow'), { kind: 'flow' });
+  setMM(named(flowOut.mesh, 'exhaustFlow'), { kind: 'flow' });
+  for (const l of [dLw, dLg, dRw, dRg, dTw, dTg, dBw, dBg]) setMM(l.group, { kind: 'flow' });
+  g.add(dLw.group, dLg.group, dRw.group, dRg.group, dTw.group, dTg.group, dBw.group, dBg.group, flowIn.mesh, flowOut.mesh);
 
   // ── 피스톤 방향 화살표 둘(노랑, +x 자세로 만들고 rotation 으로 돌린다) ──
-  const mkArrow = (name: string): THREE.Group => {
+  const mkArrow = (name: string, color = 0xf2b619): THREE.Group => {
     const a = new THREE.Group();
     a.name = name;
-    const mat = paint(0xf2b619);
+    const mat = paint(color);
     a.add(mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.22, 12).rotateZ(-PI / 2), mat));
     a.add(mesh(new THREE.ConeGeometry(0.05, 0.1, 16).rotateZ(-PI / 2).translate(0.16, 0, 0), mat));
     a.traverse((o) => {
@@ -246,22 +330,32 @@ export default function buildM424(): MovementModel {
   };
   const arrowB = mkArrow('arrowB');
   const arrowC = mkArrow('arrowC');
-  g.add(arrowB, arrowC);
+  // 들어옴(빨강)·배기(파랑) 화살표 — 관 옆에서 아래로
+  const arrowIn = mkArrow('arrowIn', 0xd8362f);
+  arrowIn.position.set(0.92, 2.76, ZF424);
+  arrowIn.rotation.z = -PI / 2;
+  const arrowOut = mkArrow('arrowOut', 0x2f66b0);
+  arrowOut.position.set(-1.7, 0.4, ZE424);
+  arrowOut.rotation.z = -PI / 2;
+  g.add(arrowB, arrowC, arrowIn, arrowOut);
   const rot = rotArrow(0.12, true);
   rot.position.set(K424.B[0], K424.B[1], 0.17);
   g.add(rot);
 
-  // ── 이름표 9(설계표 이름표 표 그대로) ──
-  g.add(
-    leaderTo(tag('A 실린더', v(0.2, 2.4, 0.4)), 'cylinderA'),
-    leaderTo(tag('B 가로 피스톤', v(-1.1, 2.42, 0.4)), 'pistonB'),
-    leaderTo(tag('C 세로 피스톤', v(1.2, 0.25, 0.4)), 'pistonC'),
-    leaderTo(tag('a 크랭크 손목', v(1.3, 1.62, 0.4)), 'wristA'),
-    leaderTo(tag('b 주축', v(-1.45, 0.95, 0.4)), 'shaftB'),
-    leaderTo(tag('증기 포트', v(1.4, 2.3, 0.4)), 'portR'),
-    leaderTo(tag('증기 들어옴', v(1.2, 2.8, 0.4)), 'steamInlet'),
-    leaderTo(tag('배기', v(-1.45, 0.25, 0.4)), 'exhaustPipe'),
-    leaderTo(tag('크랭크 팔', v(-1.45, 1.55, 0.4)), 'crankArm')
+  // ── 이름표 12(세계 좌표) ──
+  root.add(
+    leaderTo(tag('A 실린더', v(-0.55, 3.5, 0.4)), 'cylinderA'),
+    leaderTo(tag('B 가로 피스톤', v(-1.75, 3.12, 0.4)), 'pistonB'),
+    leaderTo(tag('C 세로 피스톤', v(1.2, 0.02, 0.8)), 'pistonC'),
+    leaderTo(tag('a 크랭크 손목', v(1.9, 2.98, 0.4)), 'wristA'),
+    leaderTo(tag('b 주축', v(-2.2, 1.5, 0.4)), 'shaftB'),
+    leaderTo(tag('증기 포트', v(2.15, 2.25, 0.4)), 'portR'),
+    leaderTo(tag('분배 밸브', v(2.15, 1.45, 0.4)), 'slideR'),
+    leaderTo(tag('증기 들어옴', v(1.6, 3.4, 0.4)), 'inletRim'),
+    leaderTo(tag('새 증기 관', v(-2.08, 2.62, 0.4)), 'freshCollar'),
+    leaderTo(tag('배기 관', v(-2.2, 2.08, 0.4)), 'exhaustCollar'),
+    leaderTo(tag('배기', v(-2.32, 0.5, 0.4)), 'exhaustRim'),
+    leaderTo(tag('크랭크 팔', v(-0.6, 0.02, 0.8)), 'crankArm')
   );
 
   // ── 자세·상태: 시간 t 만의 닫힌 식(누적 오차 없음) ──
@@ -273,11 +367,13 @@ export default function buildM424(): MovementModel {
     if (fresh) {
       m.color.setHex(0xffffff);
       m.emissive.setHex(0xffffff);
-      m.emissiveIntensity = 0.4;
+      m.emissiveIntensity = 0.35;
+      m.opacity = 0.62;
     } else {
       m.color.setHex(0x2f3e55);
       m.emissive.setHex(0x000000);
       m.emissiveIntensity = 0;
+      m.opacity = 0.35;
     }
   };
   const setGlow = (plate: THREE.Mesh, fresh: boolean, f: number): void => {
@@ -297,6 +393,14 @@ export default function buildM424(): MovementModel {
       m.emissiveIntensity = 0;
     }
     m.opacity = f;
+  };
+  /** 밸브 속·통로 색: 새 증기 흰빛 / 다 쓴 증기 회색 */
+  const setFlow = (m: THREE.Mesh, fresh: boolean, opacity: number): void => {
+    const mt = m.material as THREE.MeshStandardMaterial;
+    mt.color.setHex(fresh ? 0xffffff : 0x7a8696);
+    mt.emissive.setHex(fresh ? 0xffffff : 0x000000);
+    mt.emissiveIntensity = fresh ? 0.35 : 0;
+    if (mt.transparent) mt.opacity = opacity;
   };
   const apply = (): void => {
     st = state424(tm);
@@ -335,8 +439,17 @@ export default function buildM424(): MovementModel {
     dBg.group.visible = st.topFresh;
     placeDots424(dBw.dots, [0, 0.615, Z], [0, 0.615 + lamB, Z], tm, st.fv, false);
     placeDots424(dBg.dots, [0, 0.615, Z], [0, 0.615 + lamB, Z], tm, st.fv, true);
-    placeDots424(dIn.dots, [0.75, 2.7, -0.185], [0.75, 2.16, -0.185], tm, 1, false);
-    placeDots424(dOut.dots, [-1.45, 0.76, -0.185], [-1.45, 0.46, -0.185], tm, 1, false);
+    // 분배 밸브: 새 증기 차례면 판의 구멍이 구리 관에, 배기 차례면 파란 관에 맞는다(사점에서는 둘 다 막힘)
+    const isFresh: Record<PortKey, boolean> = { L: st.leftFresh, R: !st.leftFresh, T: st.topFresh, B: !st.topFresh };
+    const open: Record<PortKey, number> = { L: st.fh, R: st.fh, T: st.fv, B: st.fv };
+    for (const k of KEYS) {
+      const fr = isFresh[k];
+      valves[k].slide.position.y = (fr ? 1 : -1) * VALVES424[k].fresh * TAP424 * open[k];
+      setFlow(valves[k].steam, fr, 1);
+      setFlow(passages[k], fr, 0.35 + 0.45 * open[k]);
+    }
+    flowIn.set(tm, KEYS.map((k) => (isFresh[k] ? open[k] : 0)));
+    flowOut.set(tm, KEYS.map((k) => (isFresh[k] ? 0 : open[k])));
     // 방향 화살표: 가로는 B 위, 세로는 C 오른쪽 — 끝에서 멈출 때(±0.05 안) 숨김
     arrowB.position.set(st.xa, 1.957, 0.2);
     arrowB.rotation.z = st.vx > 0 ? 0 : PI;
@@ -348,7 +461,7 @@ export default function buildM424(): MovementModel {
   apply();
 
   return {
-    group: g,
+    group: root,
     notes: () => {
       const deg = ((((st.theta * 180) / Math.PI) % 360) + 360) % 360;
       return [
@@ -356,14 +469,15 @@ export default function buildM424(): MovementModel {
         { label: 'B (가로)', value: st.vx > 0.05 ? '오른쪽으로 → (왼쪽 방에 새 증기)' : st.vx < -0.05 ? '← 왼쪽으로 (오른쪽 방에 새 증기)' : '끝에서 멈춤 — 가로 사점' },
         { label: 'C (세로)', value: st.vy < -0.05 ? '아래로 ↓ (위 방에 새 증기)' : st.vy > 0.05 ? '위로 ↑ (아래 방에 새 증기)' : '끝에서 멈춤 — 세로 사점' },
         { label: '원리', value: 'C 는 B 와 함께 좌우로, B 속에서 위아래로 움직여 원을 그리며 손목 a 로 크랭크를 돌린다. 한쪽이 사점일 때 다른 쪽이 가장 세게 민다' },
-        { label: '증기', value: '흰 점은 검은 구멍으로 들어가는 새 증기, 회색 점은 다 쓰고 빠지는 증기다' },
-        { label: '메모', value: '판화에 없는 분배 밸브는 뒤 덮개 뒤에 있다고 보고 그리지 않았다. 앞 덮개를 떼어 낸 모습이다' }
+        { label: '증기', value: '흰 점(새 증기)은 들어오는 관에서 구리 관, 분배 밸브, 포트를 지나 방으로 간다. 검은 점(다 쓴 증기)은 방에서 포트, 분배 밸브, 파란 관을 지나 배기로 나간다' },
+        { label: '분배 밸브', value: '노란 판의 틈이 구리 관에 맞으면 새 증기가 들어가고, 파란 관에 맞으면 다 쓴 증기가 빠진다. 사점에서는 두 관을 모두 막는다' },
+        { label: '메모', value: '관과 분배 밸브는 판화에 없어 증기 길을 알 수 있게 보충했다(밸브를 움직이는 장치는 생략). 실린더 벽 위의 띠는 뒤 덮개 속 통로를 비쳐 보인 것이다. 앞 덮개를 떼어 낸 모습이다' }
       ];
     },
     update(dt: number, speed: number): void {
       tm += dt * speed;
       apply();
     },
-    view: { pos: [0, 1.35, 5.3], target: [0, 1.3, 0] }
+    view: { pos: [0, 1.8, 6.1], target: [0, 1.75, 0] }
   };
 }

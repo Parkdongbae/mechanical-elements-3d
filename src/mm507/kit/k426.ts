@@ -15,9 +15,14 @@ export const K426 = {
   RA: 0.553,
   RAMP: 50,
   RC: 1.05,
-  RT: 0.035,
-  LP: 0.47,
-  SLOT: 0.037,
+  /** 피스톤 반두께 = 끝 원 반지름(용수철이 들어가게 0.035 → 0.055, 사용자 지적) */
+  RT: 0.055,
+  LP: 0.49,
+  SLOT: 0.057,
+  /** 피스톤 안쪽 끝에 판 용수철 홈: 깊이 · 반폭 */
+  POCKET: [0.27, 0.036] as V2,
+  /** 용수철: 감은 수 · 코일 반지름 · 철사 반지름 · 축의 z(앞쪽이라 잘 보임) */
+  SPRING: { turns: 11, r: 0.025, wire: 0.007, z: 0.074 },
   SLOT_IN: 0.075,
   CH_Y: [0.08, 0.16] as V2,
   PIPE_X: [1.02, 1.7] as V2,
@@ -182,7 +187,13 @@ export function casingPieces426(): THREE.Group {
 
 /** 앞 덮개(반투명 유리) z 0.14 ~ 0.155 */
 export function cover426(): THREE.Mesh {
-  const m = mesh(new THREE.CylinderGeometry(K426.RC, K426.RC, 0.015, 96).rotateX(PI / 2), glass(0xffffff, 0.07));
+  // 맑은 유리: 겉 반사를 끄고 앞면만 그려 피스톤·용수철 색이 뿌옇지 않게
+  const gm = glass(0xffffff, 0.04) as THREE.MeshPhysicalMaterial;
+  gm.clearcoat = 0;
+  gm.roughness = 0.9;
+  gm.side = THREE.FrontSide;
+  gm.depthWrite = false;
+  const m = mesh(new THREE.CylinderGeometry(K426.RC, K426.RC, 0.015, 96).rotateX(PI / 2), gm);
   m.castShadow = false;
   m.position.set(0, BY, 0.1475);
   return named(m, 'cover');
@@ -224,7 +235,13 @@ export function shaft426(): THREE.Group {
 }
 
 /** 허브 그룹(허브 + 노란 표시 + 축 끝 덮개 + 피스톤 둘). 위치 B, rotation.z = φ1 */
-export function hub426(): { group: THREE.Group; piston1: THREE.Mesh; piston2: THREE.Mesh } {
+export function hub426(): {
+  group: THREE.Group;
+  piston1: THREE.Mesh;
+  piston2: THREE.Mesh;
+  spring1: Spring426;
+  spring2: Spring426;
+} {
   const g = new THREE.Group();
   g.name = 'hubGroup';
   g.position.set(0, BY, 0);
@@ -260,18 +277,107 @@ export function hub426(): { group: THREE.Group; piston1: THREE.Mesh; piston2: TH
   // 피스톤: 로컬(원점 = 끝 원 중심, +x 바깥)
   const RT = K426.RT;
   const L = K426.LP - RT;
-  const pp: V2[] = [[-L, -RT], [0, -RT]];
+  const [pd, ph] = K426.POCKET;
+  const pp: V2[] = [[-L + pd, -ph], [-L, -ph], [-L, -RT], [0, -RT]];
   for (let k = 1; k <= 12; k++) {
     const a = (-90 + (180 * k) / 13) * D2R;
     pp.push([RT * Math.cos(a), RT * Math.sin(a)]);
   }
-  pp.push([0, RT], [-L, RT]);
+  pp.push([0, RT], [-L, RT], [-L, ph], [-L + pd, ph]);
   const pistonGeo = extrude(shapeFrom(pp), 0.224, 0);
   const p1 = named(mesh(pistonGeo, paint(0xd8432f)), 'pistonA1');
   const p2 = named(mesh(pistonGeo.clone(), paint(0xd8432f)), 'pistonA2');
   p2.rotation.z = PI;
   g.add(p1, p2);
-  return { group: g, piston1: p1, piston2: p2 };
+
+  // 용수철 둘: 홈 바닥(축 쪽)과 피스톤 속 홈 바닥 사이. 길이는 set 으로 피스톤 자리에 맞춘다
+  const spring1 = spring426('spring1');
+  const spring2 = spring426('spring2');
+  spring2.group.rotation.z = PI;
+  g.add(spring1.group, spring2.group);
+  return { group: g, piston1: p1, piston2: p2, spring1, spring2 };
+}
+
+// ───────────── 용수철(판화·원문에 없는 보충) ─────────────
+
+export interface Spring426 {
+  group: THREE.Group;
+  /** s = 피스톤 끝 원 중심의 축에서 거리. 용수철 길이를 돌려준다 */
+  set: (s: number) => number;
+}
+
+/** 용수철 길이 = 피스톤 속 홈 바닥 − 허브 홈 바닥 */
+export function springLen426(s: number): number {
+  return s - (K426.LP - K426.RT) + K426.POCKET[0] - K426.SLOT_IN;
+}
+
+/** 로컬 +x 로 뻗는 코일 용수철. 철사 굵기는 그대로 두고 간격만 바꾼다(꼭짓점을 다시 계산) */
+export function spring426(name: string): Spring426 {
+  const { turns, r, wire, z } = K426.SPRING;
+  const PER = 20;
+  const RAD = 8;
+  const N = turns * PER;
+  const pos = new Float32Array((N + 1) * (RAD + 1) * 3);
+  const nor = new Float32Array(pos.length);
+  const idx: number[] = [];
+  for (let i = 0; i < N; i++)
+    for (let j = 0; j < RAD; j++) {
+      const a = i * (RAD + 1) + j;
+      const b = a + RAD + 1;
+      idx.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  geo.setIndex(idx);
+  const coil = mesh(geo, paint(0x18c8d8));
+  coil.frustumCulled = false;
+  const group = new THREE.Group();
+  group.name = `${name}Group`;
+  group.add(named(coil, name));
+  const T = new THREE.Vector3();
+  const A = new THREE.Vector3();
+  const B2 = new THREE.Vector3();
+  let last = -1;
+  const set = (s: number): number => {
+    const len = springLen426(s);
+    if (Math.abs(len - last) < 1e-6) return len;
+    last = len;
+    // 양 끝 철사가 홈 바닥에 닿게 중심선은 철사 반지름만큼 안쪽에서 시작해 끝난다
+    const x0 = K426.SLOT_IN + wire;
+    const run = len - 2 * wire;
+    const dx = run / (turns * 2 * PI);
+    for (let i = 0; i <= N; i++) {
+      const u = (i / N) * turns * 2 * PI;
+      const cy = Math.cos(u);
+      const cz = Math.sin(u);
+      T.set(dx, -r * cz, r * cy).normalize();
+      A.set(0, cy, cz);
+      B2.crossVectors(T, A);
+      for (let j = 0; j <= RAD; j++) {
+        const v = (j / RAD) * 2 * PI;
+        const ca = Math.cos(v);
+        const sa = Math.sin(v);
+        const o = (i * (RAD + 1) + j) * 3;
+        const nx = ca * A.x + sa * B2.x;
+        const ny = ca * A.y + sa * B2.y;
+        const nz = ca * A.z + sa * B2.z;
+        nor[o] = nx;
+        nor[o + 1] = ny;
+        nor[o + 2] = nz;
+        pos[o] = x0 + dx * u + wire * nx;
+        pos[o + 1] = r * cy + wire * ny;
+        pos[o + 2] = z + r * cz + wire * nz;
+      }
+    }
+    (geo.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true;
+    (geo.getAttribute('normal') as THREE.BufferAttribute).needsUpdate = true;
+    geo.computeBoundingBox();
+    geo.computeBoundingSphere();
+    return len;
+  };
+  set(K426.RO - K426.RT);
+  return { group, set };
 }
 
 // ───────────── 방 채움 ─────────────
@@ -397,7 +503,7 @@ export function roomDots426(name: string): {
     const r = rho426(a);
     const op = Math.min(1, Math.max(0, (r - 0.55 - 0.04) / 0.1));
     const dd = Math.abs(mod(a - pDeg + 180, 360) - 180);
-    if (op <= 0.001 || dd < 6) {
+    if (op <= 0.001 || dd < 8) {
       d.visible = false;
       return;
     }
