@@ -1,7 +1,7 @@
 // 347 원판 기관(단면) 전용 키트 — 상수, 닫힌 상태식, 통 반쪽(+주홍 단면판), 원판 묶음, 크랭크 묶음, 받침 기둥·안장.
 // 설계표 docs/mm507-sheets/347.md. 축 = 세계 x(높이 1.25, 깊이 0.275). 단면 평면 = 깊이 0.275(그 앞 반쪽 통은 잘라 냄).
 import * as THREE from 'three';
-import { brass, castIron, chrome, darkSteel, paint, steel } from '../../models/materials';
+import { brass, castIron, chrome, copper, darkSteel, ghost, glow, paint, steel } from '../../models/materials';
 import {
   circlePath,
   extrude,
@@ -89,6 +89,9 @@ export function casing347(): THREE.Group {
   g.name = 'casingGroup';
   const mat = castIron();
   mat.side = THREE.DoubleSide;
+  mat.transparent = true; // 증기 방이 가려지지 않게 반투명(증기 추가)
+  mat.opacity = 0.35;
+  mat.depthWrite = false;
   // 통 반쪽 + 잘린 자리 뚜껑(위·아래 단면 모양)을 한 메시로 닫는다 — 열린 껍데기면 겹침 검사의 안팎 판정이 틀린다
   const shell = lathe(CASE347.map(([dx, r]): V2 => [r, dx]), 72, PI / 2, PI).rotateZ(-PI / 2).translate(CX, CY, CZ);
   const cap = (sign: number): THREE.BufferGeometry => polygonFace(CASE347.map(([dx, r]): V2 => [dx + CX, CY + sign * r])).translate(0, 0, CZ);
@@ -190,4 +193,117 @@ export function rodGroup347(): THREE.Group {
   bow.name = 'bow';
   g.add(ball, disk, dmark, rod, crankBall, sleeveL, tail, bow);
   return g;
+}
+
+// ── 증기(이해를 돕는 단순화) ──
+// 칸막이 판은 두지 않고(원판이 지나는 자리라 박힘), 칸막이 위치(각 PSI_P)만 정한다. 증기 들어가는 관은 칸막이 바로 앞쪽(ψ 큰 쪽), 나가는 관은 뒤쪽.
+// 접촉선의 투영 각 = φ(앞면, 원판 법선쪽) / φ+π(뒷면). 증기 쐐기 = 칸막이 각에서 접촉선 각까지(들어온 증기, 흰색), 그 나머지(밀려 나가는 증기, 옅은 회색).
+export const STEAM347 = { PSI_P: -0.5, PIPE_D: 0.2, R_IN: 0.11, R_OUT: 0.34, OFF: 0.0215, SEG: 40 };
+
+/** 증기 관(들어가는 구리, 나가는 어두운 강철) — 통 위 원 둘레 칸막이 양옆, 반투명(안의 점이 보이게) */
+export function steamPipe347(inlet: boolean): THREE.Mesh {
+  const psi = STEAM347.PSI_P + (inlet ? STEAM347.PIPE_D : -STEAM347.PIPE_D);
+  const mat = inlet ? copper() : darkSteel();
+  mat.transparent = true;
+  mat.opacity = 0.5;
+  mat.depthWrite = false;
+  const m = mesh(lathe(tubeProfile(0.034, 0.052, 0.446, 0.72), 28).rotateX(psi), mat);
+  m.position.set(CX, CY, CZ);
+  m.name = inlet ? 'steamIn' : 'steamOut';
+  return m;
+}
+
+/** 관 속 점 — 구멍 자리(r 0.45)에서 끝(0.66)까지. inlet 이면 안쪽으로, 아니면 바깥으로 움직인다 */
+export function steamDots347(inlet: boolean, n = 4): THREE.Mesh[] {
+  const psi = STEAM347.PSI_P + (inlet ? STEAM347.PIPE_D : -STEAM347.PIPE_D);
+  const out: THREE.Mesh[] = [];
+  for (let k = 0; k < n; k++) {
+    const d = mesh(new THREE.SphereGeometry(0.019, 14, 10), inlet ? glow(0xffffff, 0.9) : paint(0xb8bcc2, { roughness: 0.9 }));
+    d.name = inlet ? 'steamDotIn' : 'steamDotOut';
+    d.userData.dirYZ = [Math.cos(psi), Math.sin(psi)];
+    out.push(d);
+  }
+  return out;
+}
+
+export function moveSteamDots347(dots: THREE.Mesh[], inlet: boolean, t: number): void {
+  const n = dots.length;
+  dots.forEach((d, k) => {
+    const f = (((t * 0.5 + k / n) % 1) + 1) % 1;
+    const r = inlet ? 0.72 - f * 0.26 : 0.47 + f * 0.25;
+    const [dy, dz] = d.userData.dirYZ as [number, number];
+    d.position.set(CX, CY + r * dy, CZ + r * dz);
+    const e = inlet ? Math.min(1, (1 - f) * 5) : Math.min(1, f * 5);
+    d.scale.setScalar(Math.max(0.05, e));
+  });
+}
+
+/** 증기 방 쐐기 한 장(원판 면에 붙은 얇은 부채꼴) — 꼭짓점은 매 프레임 갱신 */
+export function steamFan347(name: string, white: boolean): THREE.Mesh {
+  const M = STEAM347.SEG;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((M + 1) * 2 * 3), 3));
+  const idx: number[] = [];
+  for (let i = 0; i < M; i++) {
+    const a = i * 2;
+    idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+  }
+  geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array((M + 1) * 2 * 3), 3));
+  geo.setIndex(idx);
+  const mat = ghost(white ? 0xffffff : 0x2f3e55, white ? 0.45 : 0.6);
+  mat.depthWrite = false;
+  mat.side = THREE.DoubleSide;
+  mat.emissive.set(white ? 0xffffff : 0x1c2a40);
+  mat.emissiveIntensity = white ? 0.6 : 0.5;
+  const m = new THREE.Mesh(geo, mat);
+  m.name = name;
+  m.frustumCulled = false;
+  return m;
+}
+
+/** 쐐기 꼭짓점 — 투영 각 ψ 가 [pa, pb](라디안)인 구간, side +1 = 원판 앞면(법선쪽), −1 = 뒷면 */
+export function setFan347(fan: THREE.Mesh, pa: number, pb: number, side: number, phi: number): void {
+  const M = STEAM347.SEG;
+  const cg = Math.cos(K347.GAMMA);
+  const sg = Math.sin(K347.GAMMA);
+  const pos = (fan.geometry as THREE.BufferGeometry).getAttribute('position') as THREE.BufferAttribute;
+  const cp = Math.cos(phi);
+  const sp = Math.sin(phi);
+  const nor = (fan.geometry as THREE.BufferGeometry).getAttribute('normal') as THREE.BufferAttribute;
+  // e' = (sg, cg·cosφ, cg·sinφ), u = (0, sinφ, −cosφ), n = (cg, −sg·cosφ, −sg·sinφ)
+  for (let i = 0; i <= M; i++) {
+    const psi = pa + ((pb - pa) * i) / M;
+    const th = Math.atan2(cg * Math.sin(phi - psi), Math.cos(phi - psi));
+    const c = Math.cos(th);
+    const s = Math.sin(th);
+    for (let j = 0; j < 2; j++) {
+      const r = j === 0 ? STEAM347.R_IN : STEAM347.R_OUT;
+      const o = STEAM347.OFF * side;
+      pos.setXYZ(
+        i * 2 + j,
+        CX + r * c * sg + o * cg,
+        CY + r * c * cg * cp + r * s * sp - o * sg * cp,
+        CZ + r * c * cg * sp - r * s * cp - o * sg * sp
+      );
+      nor.setXYZ(i * 2 + j, side * cg, -side * sg * cp, -side * sg * sp);
+    }
+  }
+  pos.needsUpdate = true;
+  nor.needsUpdate = true;
+  fan.geometry.computeBoundingSphere();
+  fan.geometry.computeBoundingBox();
+}
+
+/** 앞·뒤 면 증기 쐐기 넷을 φ 에 맞춰 갱신하고, 각 면에서 증기가 찬 비율(0~1)을 돌려준다 */
+export function updateSteam347(fans: { sf: THREE.Mesh; ef: THREE.Mesh; sb: THREE.Mesh; eb: THREE.Mesh }, phi: number): { front: number; back: number } {
+  const T = 2 * PI;
+  const mod = (a: number): number => ((a % T) + T) % T;
+  const pp = STEAM347.PSI_P;
+  const spanF = mod(phi - pp);
+  const spanB = mod(phi + PI - pp);
+  setFan347(fans.sf, pp, pp + spanF, 1, phi);
+  setFan347(fans.ef, pp + spanF, pp + T, 1, phi);
+  setFan347(fans.sb, pp, pp + spanB, -1, phi);
+  setFan347(fans.eb, pp + spanB, pp + T, -1, phi);
+  return { front: spanF / T, back: spanB / T };
 }
