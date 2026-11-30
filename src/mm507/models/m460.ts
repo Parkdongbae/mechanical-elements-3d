@@ -2,7 +2,7 @@
 // 지렛대 각 λ(t) 하나만 시간표, 물푸개 각 β·연결봉·덮개 밸브·속 물은 모두 기하와 t 의 식(설계표 460 · 키트 k460).
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
-import { circleIntersect, displayStand, leaderTo, tag } from '../kit';
+import { circleIntersect, displayStand, leaderTo, setMM, tag } from '../kit';
 import { clipRect460, flowArrow460 } from '../kit/k460';
 import { zExt, zRod } from '../kit/k336';
 import { circlePath, merge, mesh, shapeFrom, stadiumShape, type V2 } from '../../models/parts/geom';
@@ -97,7 +97,25 @@ function clearMat(color: number, opacity: number): THREE.Material {
   return m;
 }
 
-/** 물·유리보다 나중에 그려 제 색 그대로 보이게 한다(깊이 검사는 그대로라 벽 뒤에서는 가려진다) */
+/** 물속 부품: 본 메시는 불투명으로 남기고(그늘 계산에서 빠지면 뒤쪽 그늘이 비쳐 보인다) 같은 모양만 물보다 나중에 겹쳐 그린다 */
+function overWaterPart(root: THREE.Object3D): void {
+  const parts: THREE.Mesh[] = [];
+  root.traverse((o) => {
+    if (o instanceof THREE.Mesh) parts.push(o);
+  });
+  for (const m of parts) {
+    const over = (m.material as THREE.Material).clone();
+    over.transparent = true;
+    const twin = new THREE.Mesh(m.geometry, over);
+    twin.name = `${m.name}Over`;
+    twin.receiveShadow = true;
+    twin.renderOrder = 6;
+    setMM(twin, { kind: 'flow' }); // 검사·지시선에서 뺀다
+    m.add(twin);
+  }
+}
+
+/** 물 점: 물·유리보다 나중에 그려 제 색 그대로 보이게 한다(깊이 검사는 그대로라 벽 뒤에서는 가려진다) */
 function overWater(root: THREE.Object3D): void {
   root.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
@@ -351,7 +369,7 @@ export default function buildM460(): MovementModel {
     leaderTo(tag('받침대', v(1.62, 1.75, 0.6)), 'pedestal')
   );
 
-  overWater(valveGroup);
+  overWaterPart(valveGroup);
   for (const m of [...inDots, ...runDots]) overWater(m);
 
   // ── 자세: 시간 t 만의 결정적 함수 ──
