@@ -125,7 +125,7 @@ export function retextTags(root: THREE.Object3D, dict: Record<string, string> | 
 
 /**
  * root 아래 회전·움직임 화살표(검사 표식 kind 'arrow' 인 객체)의 메시 visible 을 바꾼다.
- * 화살표 그룹 자체의 visible 은 모델이 방향 전환에 쓰므로 건드리지 않는다 — 그룹을 다시 켜도 꺼진 메시는 꺼진 채로 남는다.
+ * 화살표 그룹 자체의 visible 은 모델이 방향 전환에 쓰므로 건드리지 않는다(물·증기 흐름은 kind 'flow' 로 달아 화살표를 꺼도 남긴다) — 그룹을 다시 켜도 꺼진 메시는 꺼진 채로 남는다.
  */
 export function setArrowsVisible(root: THREE.Object3D, visible: boolean): void {
   root.traverse((o) => {

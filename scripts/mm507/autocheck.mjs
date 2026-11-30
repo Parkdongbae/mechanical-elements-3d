@@ -98,7 +98,7 @@ async function pageAnalyze({ decl, times: T0 }) {
     for (let c = o; c && c !== g.parent; c = c.parent) if (kinds.includes(kindOf(c))) return c;
     return null;
   };
-  const isOverlay = (o) => o.isSprite || o.userData?.mmTag === true || (o.layers && o.layers.mask === 2) || under(o, ['arrow', 'tag']);
+  const isOverlay = (o) => o.isSprite || o.userData?.mmTag === true || (o.layers && o.layers.mask === 2) || under(o, ['arrow', 'flow', 'tag']);
   const stand = (() => {
     let s = null;
     g.traverse((o) => {
@@ -1646,7 +1646,7 @@ async function pageAnalyze({ decl, times: T0 }) {
     for (let c = m; c && c !== g; c = c.parent) {
       top = c;
       const k = c.userData?.mm?.kind;
-      if (k && k !== 'tag' && k !== 'arrow') kit = c;
+      if (k && k !== 'tag' && k !== 'arrow' && k !== 'flow') kit = c;
     }
     return kit ?? top;
   };

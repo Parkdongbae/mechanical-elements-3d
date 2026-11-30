@@ -25,11 +25,11 @@ function isMesh(o: THREE.Object3D): o is THREE.Mesh {
   return (o as THREE.Mesh).isMesh === true;
 }
 
-/** 대상 후보에서 빼는 것: 전시대 받침·뒤판, 이름표, 화살표, 투명 ghost, 레이어 1(덧그림) */
+/** 대상 후보에서 빼는 것: 전시대 받침·뒤판, 이름표, 화살표, 흐름 표시(물·증기), 투명 ghost, 레이어 1(덧그림) */
 function excludedSubtree(o: THREE.Object3D): boolean {
   if (o.userData.mmTag === true || o.userData.mmLeader === true || o.userData.mmStandPart === true) return true;
   const mm = o.userData.mm as { kind?: unknown } | undefined;
-  return mm?.kind === 'arrow';
+  return mm?.kind === 'arrow' || mm?.kind === 'flow';
 }
 
 function isGhost(m: THREE.Mesh): boolean {
