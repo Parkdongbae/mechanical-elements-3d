@@ -70,9 +70,10 @@ export default function buildM320(): MovementModel {
 
   // ── 줄 ──
   const st0 = state320(0);
-  const rope = new Belt(loop320(st0.Yw, st0.YW), { style: 'rope', closed: true, marks: 0 });
+  const rope = new Belt(loop320(st0.Yw, st0.YW), { style: 'rope', closed: true, marks: 0, ropeR: 0.028 });
   rope.group.name = 'endlessRope';
   rope.group.children[0]!.name = 'ropeStrand';
+  ((rope.group.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).color.set(0xf4ecd8); // 밝은 크림색 — 나무 판·황동과 구분(사용자 지적)
 
   // ── 화살표 ──
   const arrowGo = rotArrow(0.26, false);
