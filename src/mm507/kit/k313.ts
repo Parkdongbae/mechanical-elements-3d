@@ -297,7 +297,7 @@ export function rollers313(): THREE.Group {
   disc.name = 'dischargeRoller';
   g.add(disc);
   const vOut = toothOutline313();
-  const tooth = slab(vOut, 0.112, 0.138, steel());
+  const tooth = slab(vOut, 0.112, 0.146, paint(0xd8362f)); // 빨강·앞으로 0.006 내밀어 롤러와 구분(사용자 지적)
   tooth.name = 'dischargeTooth';
   tooth.userData.outline = vOut;
   g.add(tooth);
