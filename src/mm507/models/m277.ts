@@ -236,7 +236,7 @@ export default function buildM277(): MovementModel {
 
   // ── 이름표 6(이름표 표 그대로) ──
   g.add(
-    leaderTo(tag('실린더', v(-1.75, 2.85, 0.6)), 'cylinderBody'),
+    leaderTo(tag('리볼버 실린더', v(-1.75, 2.85, 0.6)), 'cylinderBody'),
     leaderTo(tag('래칫 b', v(-1.75, 1.05, 0.9)), 'ratchetBody'),
     leaderTo(tag('도그 a', v(-0.85, 0.45, 0.9)), 'dog'),
     leaderTo(tag('스프링 c', v(0.15, 3.0, 0.7)), 'springC'),
