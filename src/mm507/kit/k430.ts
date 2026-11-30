@@ -222,7 +222,7 @@ export function scenery430(): THREE.Group {
   const flumeWater = mesh(zExt(shapeFrom([[-1.93, 2.90], [0.20, 2.74], [0.20, 2.80], [-1.93, 2.96]]), -0.20, 0.20), waterMat430(0x2f7fd8, 0.85));
   flumeWater.name = 'flumeWater';
   flumeWater.castShadow = false;
-  setMM(flumeWater, { kind: 'arrow' }); // 흐름 표시용
+  setMM(flumeWater, { kind: 'flow' }); // 흐름 표시용
 
   // 쏟아지는 물막(바퀴 바깥 원 오른쪽 아래에서 아래 물까지, 고정)
   const spillSheet = mesh(
@@ -263,7 +263,7 @@ export function dots430(
     group.add(d);
     dots.push(d);
   }
-  setMM(group, { kind: 'arrow' }); // 흐름 표시용 덧그림
+  setMM(group, { kind: 'flow' }); // 흐름 표시용 덧그림
   return {
     group,
     place(t: number): void {

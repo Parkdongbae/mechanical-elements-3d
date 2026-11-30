@@ -50,7 +50,7 @@ const unitBox = (): THREE.BufferGeometry => {
 function waterBox(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, name: string): THREE.Mesh {
   const m = mesh(unitBox(), clearGlass(0x2f8fe0, 0.6));
   m.name = name;
-  setMM(m, { kind: 'arrow' }); // 표시용 물 몸체(움직이는 덮개·막대와 겹쳐 보이는 것이 정상)
+  setMM(m, { kind: 'flow' }); // 표시용 물 몸체(움직이는 덮개·막대와 겹쳐 보이는 것이 정상)
   m.position.set(x0, y0, z0);
   m.scale.set(x1 - x0, y1 - y0, z1 - z0);
   m.castShadow = false;
@@ -237,7 +237,7 @@ export default function buildM449(): MovementModel {
   const pipeWater = mesh(pwGeo, clearGlass(0x2f8fe0, 0.6));
   pipeWater.name = 'pipeWater';
   pipeWater.renderOrder = 2; // 흡입관 겉보다 나중에 그려 속의 물이 또렷하게
-  setMM(pipeWater, { kind: 'arrow' });
+  setMM(pipeWater, { kind: 'flow' });
   pipeWater.position.set(XC, 0.6, ZC);
   pipeWater.castShadow = false;
   const waterBelow = waterBox(-0.698, -0.402, 0.898, 1.082, 0.003, 0.277, 'waterBelow');
@@ -246,14 +246,14 @@ export default function buildM449(): MovementModel {
   const waterAboveC = waterBox(-0.058, 0.098, 2.05, 2.358, 0.003, 0.277, 'waterAbovePipe');
   const holeWater = mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.04, 32), clearGlass(0x2f8fe0, 0.6));
   holeWater.name = 'waterAboveHole';
-  setMM(holeWater, { kind: 'arrow' });
+  setMM(holeWater, { kind: 'flow' });
   holeWater.position.set(0.02, 2.38, ZC);
   holeWater.castShadow = false;
   const waterHighChamber = waterBox(-0.118, 0.158, 2.402, 2.618, 0.003, 0.277, 'waterHigh');
   const waterHighPipe = waterBox(-0.058, 0.098, 2.62, 2.97, 0.003, 0.277, 'waterHighPipe');
   const spoutWater = mesh(new THREE.BufferGeometry(), clearGlass(0x2f8fe0, 0.6));
   spoutWater.name = 'spoutWater';
-  setMM(spoutWater, { kind: 'arrow' });
+  setMM(spoutWater, { kind: 'flow' });
   spoutWater.castShadow = false;
   g.add(wellWater, tankWater, pipeWater, waterBelow, waterAboveA, waterAboveB, waterAboveC, holeWater, waterHighChamber, waterHighPipe, spoutWater);
   let spoutH = -1;
@@ -276,7 +276,7 @@ export default function buildM449(): MovementModel {
   for (let i = 0; i < 28; i++) {
     const m = mesh(dotGeo, dotMat);
     m.name = 'waterDots';
-    setMM(m, { kind: 'arrow' }); // 흐름 표시용 점
+    setMM(m, { kind: 'flow' }); // 흐름 표시용 점
     m.castShadow = false;
     dots.push(m);
     g.add(m);
@@ -285,7 +285,7 @@ export default function buildM449(): MovementModel {
   for (let j = 0; j < 10; j++) {
     const m = mesh(dotGeo, dotMat);
     m.name = 'fallDots';
-    setMM(m, { kind: 'arrow' });
+    setMM(m, { kind: 'flow' });
     m.castShadow = false;
     falls.push(m);
     g.add(m);

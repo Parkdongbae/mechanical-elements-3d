@@ -51,7 +51,7 @@ function clean(pts: V2[]): V2[] {
 }
 
 /** 물·점·화살표는 흐름 표시(겹침 검사·지시선 대상에서 빠짐) */
-const flow = <T extends THREE.Object3D>(o: T): T => setMM(o, { kind: 'arrow' });
+const flow = <T extends THREE.Object3D>(o: T): T => setMM(o, { kind: 'flow' });
 
 /** 물 점 묶음 */
 function dotSet(n: number, name: string): { group: THREE.Group; place: (d: Dot455[]) => void } {
@@ -59,7 +59,7 @@ function dotSet(n: number, name: string): { group: THREE.Group; place: (d: Dot45
   const mat = glow(0xd8f2ff, 0.6);
   const group = new THREE.Group();
   group.name = name;
-  setMM(group, { kind: 'arrow' });
+  setMM(group, { kind: 'flow' });
   const ms: THREE.Mesh[] = [];
   for (let i = 0; i < n; i++) {
     const m = mesh(geo, mat);

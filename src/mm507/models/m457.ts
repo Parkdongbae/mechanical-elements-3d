@@ -63,7 +63,7 @@ export default function buildM457(): MovementModel {
     const m = mesh(dotGeo, dotMat);
     m.name = 'waterDots';
     m.castShadow = false;
-    setMM(m, { kind: 'arrow' }); // 표시용 점(검사에서 뺌)
+    setMM(m, { kind: 'flow' }); // 표시용 점(검사에서 뺌)
     g.add(m);
     pourDots.push(m);
   }

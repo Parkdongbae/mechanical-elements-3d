@@ -370,7 +370,7 @@ export function bucket457(): Bucket457 {
     m.name = 'waterDots';
     m.castShadow = false;
     m.visible = false;
-    setMM(m, { kind: 'arrow' }); // 표시용 점(검사에서 뺌)
+    setMM(m, { kind: 'flow' }); // 표시용 점(검사에서 뺌)
     g.add(m);
     riseDots.push(m);
   }

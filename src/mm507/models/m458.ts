@@ -86,7 +86,7 @@ export default function buildM458(): MovementModel {
   const wellBody = mesh(boxGeo(-0.548, 0.548, 0.182, 0.556, -0.148, 0.54), clearMat(0x1478e0, 0.28));
   wellBody.name = 'wellWaterBody';
   wellBody.castShadow = false;
-  setMM(wellBody, { kind: 'arrow' });
+  setMM(wellBody, { kind: 'flow' });
   g.add(wellBody);
   const wellWater = mesh(boxGeo(-0.548, 0.548, 0.556, 0.56, -0.148, 0.54), clearMat(0x3a9cf0, 0.62));
   wellWater.name = 'wellWater';

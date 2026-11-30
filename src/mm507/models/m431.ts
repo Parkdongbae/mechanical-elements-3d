@@ -131,7 +131,7 @@ export default function buildM431(): MovementModel {
   const water = mesh(zExt(shapeFrom(waterPts), -0.09, 0.47), ghost(0x3a8fd8, 0.3));
   water.name = 'water';
   water.castShadow = false;
-  setMM(water, { kind: 'arrow' }); // 표시용 물 몸체(바퀴와 겹쳐 보이는 것이 정상)
+  setMM(water, { kind: 'flow' }); // 표시용 물 몸체(바퀴와 겹쳐 보이는 것이 정상)
   g.add(water);
 
   // ── 물 알갱이 64 ──
@@ -139,7 +139,7 @@ export default function buildM431(): MovementModel {
   const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 10, 8), glow(0x8fdcff, 0.6), N);
   dots.name = 'waterDots';
   dots.frustumCulled = false;
-  setMM(dots, { kind: 'arrow' }); // 흐름 표시용 점
+  setMM(dots, { kind: 'flow' }); // 흐름 표시용 점
   g.add(dots);
   const mtx = new THREE.Matrix4();
   const sc = new THREE.Vector3();

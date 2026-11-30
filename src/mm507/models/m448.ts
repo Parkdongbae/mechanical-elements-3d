@@ -363,7 +363,7 @@ export default function buildM448(): MovementModel {
   pailWater.name = 'pailWater';
   for (const m of [wellWater, pipeWater, pailWater]) {
     m.castShadow = false;
-    setMM(m, { kind: 'arrow' }); // 흐름 표시용 덧그림(430 과 같은 방식) — 물은 부품 검사에서 뺀다
+    setMM(m, { kind: 'flow' }); // 흐름 표시용 덧그림(430 과 같은 방식) — 물은 부품 검사에서 뺀다
   }
   g.add(wellWater, pipeWater, pailWater);
 
@@ -378,13 +378,13 @@ export default function buildM448(): MovementModel {
   waterHead.name = 'waterHead';
   for (const m of [waterBelow, waterAbove, waterHead]) {
     m.castShadow = false;
-    setMM(m, { kind: 'arrow' });
+    setMM(m, { kind: 'flow' });
     g.add(m);
   }
   const spoutWater = mesh(new THREE.BufferGeometry(), waterMat());
   spoutWater.name = 'spoutWater';
   spoutWater.castShadow = false;
-  setMM(spoutWater, { kind: 'arrow' });
+  setMM(spoutWater, { kind: 'flow' });
   spoutWater.visible = false;
   g.add(spoutWater);
   let lastH = -1;
@@ -397,7 +397,7 @@ export default function buildM448(): MovementModel {
     const m = mesh(dotGeo, dotMat);
     m.name = 'waterDots';
     m.castShadow = false;
-    setMM(m, { kind: 'arrow' });
+    setMM(m, { kind: 'flow' });
     dotMeshes.push(m);
     g.add(m);
   }
@@ -406,7 +406,7 @@ export default function buildM448(): MovementModel {
     const m = mesh(dotGeo, dotMat);
     m.name = 'fallDots';
     m.castShadow = false;
-    setMM(m, { kind: 'arrow' });
+    setMM(m, { kind: 'flow' });
     fallMeshes.push(m);
     g.add(m);
   }
