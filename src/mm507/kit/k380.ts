@@ -12,39 +12,55 @@ export const K380 = {
   FEED_K: 0.0063662, // 크랭크 1 rad 당 이송(한 바퀴에 0.04)
   TIP_Y0: 0.705, // 날 끝 로컬 y
   WORK_TOP: 0.66, // 공작물 윗면
-  PERIOD: 16,
+  PERIOD: 15,
   TURNS: 3
 } as const;
 
-/** 구동 표의 크랭크 각 θ(t): 0~1 쉼 · 1~13 세 바퀴 정회전 · 13~16 거꾸로 세 바퀴 */
+const ss = (x: number): number => {
+  const c = Math.min(1, Math.max(0, x));
+  return c * c * (3 - 2 * c);
+};
+
+/** 날 끝이 공작물 윗면에 닿기까지 나사가 돌 각: 틈 0.045 = 피치·ψ/2π */
+export const PSI_APPROACH380 = (2 * Math.PI * (K380.TIP_Y0 - K380.WORK_TOP)) / K380.PITCH;
+
+/** 시간표(주기 15 초): 0~3 크랭크 멈춤, 날개 손잡이(나사)만 돌아 드릴이 내려와 날 끝이 윗면에 닿음 ·
+ *  3~12 크랭크 세 바퀴 + 나사 두 바퀴 더(ψ = ψ닿음 + θ/3, 날이 0.08 파고듦) · 12~15 크랭크 멈춤, 나사 거꾸로 */
 export function theta380(t: number): number {
   const u = ((t % K380.PERIOD) + K380.PERIOD) % K380.PERIOD;
-  if (u < 1) return 0;
-  if (u < 13) return (6 * Math.PI * (u - 1)) / 12;
-  const x = (u - 13) / 3;
-  const s = x * x * (3 - 2 * x);
-  return 6 * Math.PI * (1 - s);
+  if (u < 3) return 0;
+  if (u < 12) return 6 * Math.PI * ss((u - 3) / 9);
+  return 6 * Math.PI;
 }
 
 export interface State380 {
-  theta: number; // 크랭크 강
-  psi: number; // 나사·날개 각 = θ/2
-  dy: number; // 나사·드릴 함께 내려오는 양
-  depth: number; // 날이 공작물 구멍에 들어간 깊이
-  drilling: boolean; // 1~13 초(이송 구간)
+  theta: number; // 크랭크 각
+  psi: number; // 나사·날개 각(위에서 보아 시계 +)
+  dy: number; // 나사·드릴 함께 내려오는 양(−) = −PITCH·ψ/2π
+  depth: number; // 날 끝이 공작물 윗면 아래로 들어간 깊이
+  hole: number; // 공작물에 남은 구멍 깊이(뚫기 끝나면 유지)
+  phase: 0 | 1 | 2; // 0 이송 나사로 다가감 · 1 크랭크로 뚫는 중 · 2 이송 나사로 물러남
+  drilling: boolean; // 3~12 초(크랭크 구간)
 }
 
-/** t(초) → 자세. ψ = θ/2, Δy = −FEED_K·θ */
+/** t(초) → 자세. Δy = −PITCH·ψ/2π */
 export function state380(t: number): State380 {
-  const theta = theta380(t);
   const u = ((t % K380.PERIOD) + K380.PERIOD) % K380.PERIOD;
-  const dy = -K380.FEED_K * theta;
+  const theta = theta380(t);
+  let psi: number;
+  if (u < 3) psi = PSI_APPROACH380 * ss(u / 3);
+  else if (u < 12) psi = PSI_APPROACH380 + theta / 3;
+  else psi = (PSI_APPROACH380 + 2 * Math.PI) * (1 - ss((u - 12) / 3));
+  const dy = -(K380.PITCH * psi) / (2 * Math.PI);
+  const depth = Math.max(0, -dy - (K380.TIP_Y0 - K380.WORK_TOP));
   return {
     theta,
-    psi: theta / 2,
+    psi,
     dy,
-    depth: Math.max(0, -dy - (K380.TIP_Y0 - K380.WORK_TOP)),
-    drilling: u >= 1 && u < 13
+    depth,
+    hole: u < 12 ? depth : 0.08,
+    phase: u < 3 ? 0 : u < 12 ? 1 : 2,
+    drilling: u >= 3 && u < 12
   };
 }
 

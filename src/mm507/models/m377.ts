@@ -59,9 +59,9 @@ export default function buildM377(): MovementModel {
   g.add(
     leaderTo(tag('디딤판', v(-1.62, 2.5, 0.5)), 'treads'),
     leaderTo(tag('밟개 바퀴', v(-0.55, 3.05, 0.4)), 'drum'),
-    leaderTo(tag('사람', v(2.05, 1.15, 0.3)), 'personBody'),
+    leaderTo(tag('사람', v(1.75, 2.95, 0.3)), 'personBody'),
     leaderTo(tag('톱니바퀴', v(-1.5, 0.4, 0.75)), 'gear'),
-    leaderTo(tag('손잡이 막대', v(0.85, 3.0, 0.5)), 'handRail'),
+    leaderTo(tag('손잡이 막대', v(0.55, 3.0, 0.5)), 'handRail'),
     leaderTo(tag('받침대', v(-0.35, 0.05, 0.85)), 'pedestal')
   );
 
