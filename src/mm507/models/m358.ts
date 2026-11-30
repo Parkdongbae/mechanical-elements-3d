@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
 import { displayStand, leaderTo, pulley, Rope, ropeAround, rotArrow, tag, weight } from '../kit';
-import { K358, bandPoints358, fuseeCone358, state358 } from '../kit/k358';
-import { castIron, rubber, steel, wood, brass } from '../../models/materials';
+import { K358, ZONES358, ZONE_LABEL358, bandPoints358, fuseeCone358, railMarks358, state358, zone358, zoneShells358 } from '../kit/k358';
+import { castIron, paint, rubber, steel, wood, brass } from '../../models/materials';
 import { lathe, merge, mesh, tubeProfile } from '../../models/parts/geom';
 import { markAnchor } from '../kit/mm';
 
@@ -39,6 +39,7 @@ export default function buildM358(): MovementModel {
   shaft.position.set(CX, CY, 0);
   const cone = fuseeCone358();
   cone.position.set(CX, CY, 0);
+  for (const zs of zoneShells358()) cone.add(zs);
 
   const crankGeo = merge([
     box(-0.025, 0.025, 0, 0.28, 0.62, 0.66),
@@ -85,6 +86,23 @@ export default function buildM358(): MovementModel {
   rail.name = 'rail';
   const grooves = mesh(merge([box(-0.5, 1.895, 2.299, 2.304, 0.135, 0.165), box(-0.5, 1.895, 2.299, 2.304, 0.385, 0.415)]), steel());
   grooves.name = 'railGrooves';
+
+  // ── 레일 눈금판(레일 앞면에 붙임) — 같은 색 세 구간 + 반 초마다 수레 고리 자리(미리 계산) ──
+  const scale = mesh(box(-0.5, 1.895, 2.14, 2.3, 0.448, 0.47), castIron());
+  scale.name = 'railScale';
+  const marks = railMarks358();
+  const zoneStripes: THREE.Mesh[] = ZONES358.map((zn, i) => {
+    const xa = marks.edges[i]!;
+    const xb = marks.edges[i + 1]!;
+    const m = mesh(box(Math.min(xa, xb) + 0.004, Math.max(xa, xb) - 0.004, 2.205, 2.285, 0.468, 0.472), paint(zn.color, { roughness: 0.5 }));
+    m.name = 'railStripe' + zn.name.slice(4);
+    return m;
+  });
+  const ticks = mesh(
+    merge(marks.ticks.map((tk) => box(tk.x - 0.004, tk.x + 0.004, tk.major ? 2.148 : 2.162, 2.198, 0.468, 0.472))),
+    paint(0xfff6d8, { roughness: 0.5 })
+  );
+  ticks.name = 'railTicks';
 
   // ── 수레(원점 x = 고리 H, y = 2.58, z 는 세계 그대로) ──
   const carriage = new THREE.Group();
@@ -143,7 +161,7 @@ export default function buildM358(): MovementModel {
   bandRope.group.name = 'band';
   const cordRope = new Rope(0.012);
   cordRope.group.name = 'returnCord';
-  const bandMat = rubber({ color: 0x3b2a1a, roughness: 0.78 });
+  const bandMat = rubber({ color: 0xf4ecd8, roughness: 0.6 });
   const cordMat = steel();
 
   // ── 되돌림 추 ──
@@ -156,7 +174,7 @@ export default function buildM358(): MovementModel {
   const arrowBack = rotArrow(0.16, false);
   for (const a of [arrowWind, arrowBack]) a.position.set(CX, CY, 0.69);
 
-  g.add(shaft, cone, crank, bearings, rail, grooves, carriage, returnPulley, bracket, pAxle, bandRope.group, cordRope.group, wt, arrowWind, arrowBack);
+  g.add(shaft, cone, crank, bearings, rail, scale, ...zoneStripes, ticks, grooves, carriage, returnPulley, bracket, pAxle, bandRope.group, cordRope.group, wt, arrowWind, arrowBack);
 
   // ── 이름표 8개(이름표 표대로) ──
   g.add(
@@ -167,7 +185,10 @@ export default function buildM358(): MovementModel {
     leaderTo(tag('크랭크', v(-0.7, 1.7, 0.3)), 'crank'),
     leaderTo(tag('되돌림 추', v(1.35, 0.9, 0.3)), 'returnWeight'),
     leaderTo(tag('도르래', v(1.5, 3.05, 0.3)), 'returnPulley'),
-    leaderTo(tag('받침 기둥', v(-0.75, 0.8, 0.3)), 'shaftBearings')
+    leaderTo(tag('받침 기둥', v(-0.75, 0.8, 0.3)), 'shaftBearings'),
+    leaderTo(tag(ZONE_LABEL358[0], v(-1.5, 3.55, 0.3)), 'zoneFast'),
+    leaderTo(tag(ZONE_LABEL358[1], v(0.15, 3.55, 0.3)), 'zoneMid'),
+    leaderTo(tag(ZONE_LABEL358[2], v(-1.25, 1.2, 0.3)), 'zoneSlow')
   );
 
   let t = 0;
@@ -207,8 +228,10 @@ export default function buildM358(): MovementModel {
       { label: '크랭크 각속도', value: st.omega.toFixed(2) + ' rad/s' },
       { label: '띠 감김 반지름', value: st.r.toFixed(3) },
       { label: '수레 빠르기', value: st.v.toFixed(3) },
+      { label: '지금 감기는 곳', value: ZONE_LABEL358[zone358(st.phiL)] },
       { label: '빠르기 ÷ 각속도', value: st.omega > 0.05 ? (st.v / st.omega).toFixed(3) : '—' },
-      { label: '메모', value: '같은 빠르기로 돌려도 띠가 큰 쪽(반지름 0.26)에 감길 때는 수레가 빠르고, 작은 쪽(0.10)으로 갈수록 느려진다 — 수레 빠르기 ≈ 각속도 × 감기는 반지름' },
+      { label: '메모', value: '같은 빠르기로 돌려도 지름이 큰 곳은 한 바퀴에 띠를 많이 감아 수레가 빠르고, 지름이 작은 곳은 적게 감아 느리다 — 수레 빠르기 ≈ 각속도 × 감기는 반지름' },
+      { label: '메모', value: '레일 앞 눈금은 같은 시간 간격마다 수레가 있던 자리 — 간격이 넓은 곳이 빠르고 좁은 곳이 느리다(색은 원뿔 구역과 같음)' },
       { label: '메모', value: '띠는 당기기만 하므로 되돌림 줄·도르래·추를 더했다(판화에는 없음)' }
     ],
     update(dt: number, speed: number): void {

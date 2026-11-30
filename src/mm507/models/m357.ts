@@ -4,12 +4,22 @@
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
 import { coilSpring, crownGear, displayStand, leaderTo, pulley, rotArrow, spurGear, tag } from '../kit';
-import { steel } from '../../models/materials';
+import { glow, steel } from '../../models/materials';
 import { lathe, merge, mesh } from '../../models/parts/geom';
 import {
   K357,
   SPRING_E0,
+  V357,
+  VALVE357,
   casing357,
+  engineBox357,
+  leverAngle357,
+  magnifier357,
+  needle357,
+  plugTop357,
+  steamChest357,
+  steamPipes357,
+  valvePlug357,
   cyl357,
   endCollar357,
   frame357,
@@ -151,6 +161,32 @@ export default function buildM357(): MovementModel {
   const valveG = valveRod357();
   valveG.position.set(0, 0, ZC);
   g.add(valveG);
+  valveG.add(valvePlug357(), needle357());
+
+  // ── 조절 밸브(증기 통·관·기관·눈금) ──
+  g.add(...steamChest357(), ...steamPipes357());
+  const mag = magnifier357();
+  g.add(mag.lever, ...mag.fixed);
+  const [engBody, engCaps, engPiston] = engineBox357() as [THREE.Mesh, THREE.Mesh, THREE.Mesh];
+  g.add(engBody, engCaps, engPiston);
+  // 증기 점: 통로 5줄 × 줄마다 6개, 시간 t 만의 함수로 흐름
+  const NL = 5;
+  const NJ = 6;
+  const laneY = (k: number): number => V357.PORT_Y + (k - (NL - 1) / 2) * 0.016;
+  const dotGeo = new THREE.SphereGeometry(0.011, 10, 8);
+  const dots: THREE.Mesh[] = [];
+  const dotGroup = new THREE.Group();
+  dotGroup.name = 'steamDots';
+  g.add(dotGroup);
+  for (let i = 0; i < NL * NJ; i++) {
+    const d = mesh(dotGeo, glow(0xffffff, 0.9));
+    d.name = `steamDot_${i}`;
+    d.castShadow = false;
+    dots.push(d);
+    dotGroup.add(d);
+  }
+  const DOT_X0 = V357.PIPE_XL + 0.05;
+  const DOT_X1 = V357.ENG_X0 - 0.03;
 
   // ── 막대 P · 레버 N · 스프링 L ──
   const rodP = rodP357();
@@ -177,18 +213,24 @@ export default function buildM357(): MovementModel {
 
   // ── 이름표 12 ──
   g.add(
-    leaderTo(tag('바퀴 A', v(1.1, 2.1, 0.3)), 'wheelA'),
-    leaderTo(tag('축 B', v(1.2, 1.75, 0.3)), 'shaftB'),
+    leaderTo(tag('바퀴 A', v(1.1, 1.6, 0.3)), 'wheelA'),
+    leaderTo(tag('축 B', v(1.2, 1.25, 0.3)), 'shaftB'),
     leaderTo(tag('축 B′', v(-0.85, 1.05, 0.3)), 'shaftB1'),
     leaderTo(tag('피니언 I', v(-0.95, 0.7, 0.3)), 'pinionI'),
-    leaderTo(tag('톱니 원 G', v(1.25, 1.4, 0.3)), 'gearG'),
-    leaderTo(tag('틀 H', v(1.2, 1.05, 0.3)), 'frameH'),
-    leaderTo(tag('막대 C', v(1.1, 2.45, 0.3)), 'rodC'),
-    leaderTo(tag('밸브 막대 D', v(1.05, 2.85, 0.3)), 'valveRod'),
-    leaderTo(tag('레버 N', v(-1.2, 3.05, 0.3)), 'leverN'),
-    leaderTo(tag('막대 P', v(0.05, 3.2, 0.3)), 'rodP'),
+    leaderTo(tag('톱니 원 G', v(1.25, 0.9, 0.3)), 'gearG'),
+    leaderTo(tag('틀 H', v(1.2, 0.55, 0.3)), 'frameH'),
+    leaderTo(tag('막대 C', v(1.1, 1.95, 0.3)), 'rodC'),
+    leaderTo(tag('밸브 막대 D', v(-1.15, 3.45, 0.3)), 'valveRod'),
+    leaderTo(tag('레버 N', v(-1.35, 3.0, 0.3)), 'leverN'),
+    leaderTo(tag('막대 P', v(-0.95, 2.0, 0.3)), 'rodP'),
     leaderTo(tag('스프링 L', v(-1.7, 1.5, 0.3)), 'springL'),
-    leaderTo(tag('구동 풀리', v(1.35, 0.35, 0.3)), 'drivePulley')
+    leaderTo(tag('구동 풀리', v(1.45, 0.2, 0.3)), 'drivePulley'),
+    leaderTo(tag('조절 밸브', v(0.3, 3.45, 0.3)), 'valvePlug'),
+    leaderTo(tag('증기 관', v(1.55, 3.45, 0.3)), 'steamPipe'),
+    leaderTo(tag('기관', v(2.45, 3.2, 0.3)), 'engine'),
+    leaderTo(tag('빨라질 때', v(2.3, 2.8, 0.3)), 'fanFast'),
+    leaderTo(tag('보통', v(2.3, 2.43, 0.3)), 'fanMid'),
+    leaderTo(tag('느려질 때', v(2.3, 2.06, 0.3)), 'fanSlow')
   );
 
   let st = state357(0);
@@ -226,20 +268,40 @@ export default function buildM357(): MovementModel {
     springG.rotation.z = Math.atan2(dy, dx);
     coil.scale.x = len - 2 * SPRING_E0;
     endB.position.x = len;
+    mag.lever.rotation.z = leverAngle357(st.yF);
+    // 증기 점 흐름 — 마개 윗면보다 높은 줄만 밸브를 지난다(열린 정도 = 지나는 줄 수)
+    const top = plugTop357(st.yD);
+    for (let i = 0; i < NL * NJ; i++) {
+      const k = i % NL;
+      const j = Math.floor(i / NL);
+      const f = (j / NJ + 0.17 * t + k * 0.11) % 1;
+      const x = DOT_X0 + f * (DOT_X1 - DOT_X0);
+      const y = laneY(k);
+      const free = y > top;
+      dots[i]!.position.set(x, y, ZC);
+      dots[i]!.visible = x < -(V357.CH_RO - 0.012) || free;
+    }
+    engPiston.position.x = V357.ENG_X0 + 0.1 + 0.07 * Math.sin(3 * t);
   };
   apply();
 
   return {
     group: g,
-    view: { pos: [0.3, 2.0, 5.5], target: [-0.15, 1.7, 0.1] },
-    notes: () => [
+    view: { pos: [0.25, 2.2, 6.0], target: [0.2, 1.95, 0.1] },
+    notes: () => {
+      const pr = (st.yF - VALVE357.lo) / (VALVE357.hi - VALVE357.lo);
+      return [
       { label: '틀 빠르기', value: st.omega.toFixed(2) + ' rad/s' },
       { label: '바퀴 A 회전', value: (3 * st.omega).toFixed(2) + ' rad/s' },
       { label: 'B 기울기', value: ((st.beta * 180) / Math.PI).toFixed(1) + '°' },
+      { label: '기관 빠르기', value: pr > 0.75 ? '빨라짐' : pr < 0.25 ? '느려짐' : '보통' },
+      { label: '밸브', value: pr > 0.75 ? '조금 열림 — 증기 줄어듦' : pr < 0.25 ? '많이 열림 — 증기 늘어남' : '반쯤 열림 — 증기 보통' },
       { label: '밸브 막대 높이', value: st.yF.toFixed(3) },
+      { label: '역할', value: '조속기가 밸브로 증기의 양을 조절해 기관의 빠르기를 늘 일정하게 지킨다' },
       { label: '원리', value: '빠를수록 바퀴가 수직으로 서려는 힘(자이로)이 세져 B 바깥 끝이 올라가고, 막대 C 가 밸브 막대를 밀어 올리며 막대 P·레버 N 이 스프링 L 을 누른다' },
       { label: '참고', value: 'B 기울기 3° ~ 15° 는 크게 과장한 값이다(실제 조속기는 아주 조금 움직임). 기울기는 빠르기 제곱에 비례하게 단순화했다' }
-    ],
+      ];
+    },
     update(dt: number, speed: number): void {
       t += dt * speed;
       apply();

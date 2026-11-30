@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
 import { Rope, displayStand, leaderTo, tag } from '../kit';
-import { K369, bobPath369, cheek369, cordPoints369, cycT369, state369, type State369 } from '../kit/k369';
+import { K369, bobPath369, cheek369, cordPoints369, cycT369, startMarks369, state369, stopwatch369, type State369 } from '../kit/k369';
 import { paint, steel, wood } from '../../models/materials';
 import { merge, mesh } from '../../models/parts/geom';
 
@@ -62,18 +62,25 @@ export default function buildM369(): MovementModel {
   bob.add(ring);
   g.add(bob);
 
-  // ── 이름표 5개 ──
+  // ── 스톱워치 · 출발 끝 표시 ──
+  const sw = stopwatch369();
+  g.add(sw.group, startMarks369());
+
+  // ── 이름표 7개 ──
   g.add(
     leaderTo(tag('사이클로이드 면', v(1.45, 2.75, 0.3)), 'cheekR'),
     leaderTo(tag('진자 줄', v(0.6, 3.38, 0.3)), 'cord'),
     leaderTo(tag('진자 추', v(0.8, 0.32, 0.3)), 'bob'),
     leaderTo(tag('추의 길', v(-1.45, 0.72, 0.3)), 'bobPath'),
-    leaderTo(tag('틀', v(-0.7, 3.38, 0.3)), 'frame')
+    leaderTo(tag('틀', v(-0.7, 3.38, 0.3)), 'frame'),
+    leaderTo(tag('스톱워치', v(-1.75, 3.38, 0.3)), 'stopwatch'),
+    leaderTo(tag('출발', v(2.05, 1.55, 0.3)), 'startFlag')
   );
 
   let st: State369 = state369(0);
   const apply = (): void => {
     st = state369(t);
+    sw.set(t);
     rope.setPath(cordPoints369(st.tau));
     const strand = rope.group.children[0];
     if (strand) strand.name = 'cord';
@@ -93,6 +100,8 @@ export default function buildM369(): MovementModel {
     notes: () => [
       { label: '흔들림', value: st.big ? '크게(±90°)' : '작게(±40°)' },
       { label: '한 번 오가는 시간', value: '3.00 s' },
+      { label: '지금 경과', value: `${(Math.floor((((t % 3) + 3) % 3) * 100 + 1e-6) / 100).toFixed(2)} s` },
+      { label: '지난 진동', value: t >= 3 ? `3.00 s (${state369(Math.floor(t / 3) * 3).big ? '큰 흔들림' : '작은 흔들림'})` : '아직 없음' },
       { label: '볼에 감긴 줄', value: st.wrapLen.toFixed(3) },
       { label: '메모', value: '줄이 양쪽 사이클로이드 볼에 감기며 흔들리는 길이가 줄어, 추가 원 대신 사이클로이드를 그린다. 사이클로이드에서는 크게 흔들리든 작게 흔들리든 한 번 오가는 시간이 같다(등시성)' },
       { label: '메모', value: '볼은 굴림원 반지름 0.60 의 사이클로이드, 줄 길이는 그 네 배 2.40 이다. 큰 흔들림과 작은 흔들림을 번갈아 보여 주며, 맨 아래를 지나는 시각은 늘 1.5 초 간격이다' }
