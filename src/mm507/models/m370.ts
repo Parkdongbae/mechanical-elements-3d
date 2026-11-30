@@ -55,7 +55,7 @@ export default function buildM370(): MovementModel {
   ratchet.add(mirror, mark);
   barG.add(ratchet);
 
-  // 걸쇠 묶음(토막·팔·소매·꼭지·용수철) + 안내 띠
+  // 걸쇠 묶음(토막·팔·돌쩌귀 걸쇠·코일 스프링) + 안내 띠
   const clk = click370();
   barG.add(clk.strips, clk.group);
   g.add(barG);
@@ -98,7 +98,7 @@ export default function buildM370(): MovementModel {
     barG.rotation.z = st.gamma;
     ratchet.rotation.z = st.psi;
     clk.group.position.set(0, -st.uc, 0);
-    clk.setLift(st.lift);
+    clk.setPhi(st.phi);
     eccRod.position.set(st.E[0], st.E[1], 0);
     eccRod.rotation.z = Math.atan2(st.Pc[1] - st.E[1], st.Pc[0] - st.E[0]);
     trace.set(t);
@@ -113,9 +113,9 @@ export default function buildM370(): MovementModel {
       { label: '크랭크', value: '2 초에 한 바퀴' },
       { label: '막대 기울기', value: deg(st.gamma).toFixed(1) + '°' },
       { label: '거울 돈 각', value: deg(st.psi - K370.PSI0).toFixed(1) + '°' },
-      { label: '걸쇠', value: st.pushing ? '래칫을 밂' : '물러남' },
+      { label: '걸쇠', value: st.phase === 'push' ? '래칫을 밂' : st.phase === 'ride' ? '물러나며 비탈을 타고 들림' : '딸깍 — 다음 이 앞에 앉음' },
       { label: '메모', value: '크랭크가 긴 막대 위 끝을 원으로 끌고, 막대는 아래 레일의 두 핀 사이로 미끄러지며 흔들린다. 크랭크 축의 편심이 막대 위 걸쇠를 밀어 한 바퀴마다 래칫 이 하나(15°)씩 거울을 돌려, 연마판 위를 문지르는 자리가 늘 바뀐다' },
-      { label: '메모', value: '편심의 크기와 걸쇠가 이를 넘는 법(옆으로 밀려나는 용수철 꼭지)은 판화에 없어 정했다. 크랭크는 판화보다 작게(0.25) 해 판 안에 넣었다. 거울은 래칫 바퀴에 고정되어 함께 움직이고 연마판이 고정이다' }
+      { label: '메모', value: '편심의 크기는 판화에 없어 정했다. 걸쇠는 판화처럼 휜 갈고리를 토막 팔 끝 핀에 매달고, 코일 스프링이 코를 래칫 쪽으로 늘 눌러 되돌아올 때 비탈을 타고 들렸다가 이 끝을 넘으면 딸깍 떨어진다. 크랭크는 판화보다 작게(0.25) 해 판 안에 넣었다. 거울은 래칫 바퀴에 고정되어 함께 움직이고 연마판이 고정이다' }
     ],
     update(dt: number, speed: number): void {
       t += dt * speed;

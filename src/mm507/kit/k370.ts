@@ -1,9 +1,9 @@
-// 370 거울 연마 운동 전용 키트 — 상수 K370, 닫힌 식 자세(state370), 걸쇠 밂 각 식(gFace370)과 꼭지 들림 이분법(tipLift370),
-// 긴 막대·걸쇠 묶음·편심·편심 막대·크랭크 부품·틀·연마판·문지른 자취 형상.
-// 설계표 docs/mm507-sheets/370.md 의 치수·식 그대로. 크랭크 각만 시간표, 나머지는 닫힌 식 + 들림 찾기(이분법).
+// 370 거울 연마 운동 전용 키트 — 상수 K370, 닫힌 식 자세(state370), 돌쩌귀 걸쇠(핀에 매단 폴)의 밂 각 식(alpha370)과
+// 접촉 각 찾기(pawlContact370 — 바퀴 윤곽에 코가 닿는 각, 이분법), 긴 막대·걸쇠 묶음·편심·편심 막대·크랭크 부품·틀·연마판·문지른 자취 형상.
+// 설계표 docs/mm507-sheets/370.md 의 치수·식 그대로. 크랭크 각만 시간표, 걸쇠 각은 팔 위치·바퀴 각·래칫 윤곽의 접촉으로 정한다.
 import * as THREE from 'three';
 import { brass, castIron, darkSteel, paint, steel, wood } from '../../models/materials';
-import { circlePath, lathe, merge, mesh, shapeFrom, tubeProfile, type V2 } from '../../models/parts/geom';
+import { circlePath, merge, mesh, shapeFrom, type V2 } from '../../models/parts/geom';
 import { coilSpring } from './gear2';
 import { zExt, zRod, zTube } from './k336';
 
@@ -25,30 +25,24 @@ export const K370 = {
     [0.3997, 0.9835]
   ] as V2[],
   F_TIP: 0.195,
-  X_TIP: 0.375,
+  /** 걸쇠 돌쩌귀 핀 — 미끄럼 토막 중심 기준 자리 */
+  PIVOT: [-0.43, -0.03] as V2,
+  /** 돌쩌귀 핀 → 걸쇠 코(코 핀 중심) 길이 */
+  ELL: 0.17,
   R_TIP: 0.015,
   TEETH: 24,
   R_OUT: 0.4,
   R_ROOT: 0.34,
   Q: 15 * DEG,
-  V_ENG: -0.043819,
-  G_ENG: 175.612 * DEG,
-  PSI0: -4.388 * DEG,
+  V_ENG: -0.039617,
+  A_ENG: 172.145 * DEG,
+  PSI0: -5.49 * DEG,
   TH0: 4.857176,
   PERIOD: 48,
   HANDLE_R: 0.45
 };
 
 // ───────────── 닫힌 식 ─────────────
-
-/** 막대 좌표(바퀴 중심 기준)에서 꼭지가 곧은 면에 닿는 면의 각(rad) */
-export function gFace370(v: number): number {
-  const X = K370.X_TIP;
-  return Math.PI + Math.atan(v / X) + Math.asin(K370.R_TIP / Math.hypot(X, v));
-}
-
-const G_ENG = gFace370(K370.V_ENG);
-const PSI0 = G_ENG - 12 * K370.Q;
 
 /** 바퀴 윤곽 선분 — 곧은 면(뿌리→끝, 각 k·Q) 과 비탈(끝 k·Q → 뿌리 (k+1)·Q) */
 const SEGS: [V2, V2][] = (() => {
@@ -81,7 +75,6 @@ function insideWheel(px: number, py: number): boolean {
   const by = R_ROOT * Math.sin((k + 1) * Q);
   const dx = Math.cos(ang);
   const dy = Math.sin(ang);
-  // s·d = A + w·(B − A)
   const ex = bx - ax;
   const ey = by - ay;
   const det = -dx * ey + dy * ex;
@@ -90,32 +83,160 @@ function insideWheel(px: number, py: number): boolean {
   return Math.hypot(px, py) < s;
 }
 
-/** 꼭지 원(바퀴 로컬 점 (px,py))과 바퀴 윤곽의 틈 — 겹치면 음수 */
-function tipClear(px: number, py: number): number {
+/** 걸쇠 코 원(바퀴 로컬 점 (px,py), 반지름 R_TIP)과 바퀴 윤곽의 틈 — 겹치면 음수 */
+export function tipClear370(px: number, py: number): number {
   let dmin = Infinity;
   for (const [a, b] of SEGS) dmin = Math.min(dmin, segDist(px, py, a, b));
   return (insideWheel(px, py) ? -dmin : dmin) - K370.R_TIP;
 }
 
-/** 꼭지 들림(옆으로 밀려난 거리) — 막대 좌표에서 꼭지 중심 (−X, −v), 바퀴는 ψ 만큼 돌아 있다. 바퀴 윤곽과 겹치지 않는 가장 작은 X ≥ 0.375 */
-export function tipLift370(v: number, psi: number): number {
+/** 앉은 자리 — 코가 V 홈(곧은 면 각 0 + 앞 이 비탈)에 두 면 다 닿아 앉았을 때 코 중심(바퀴 로컬) */
+export const SEAT370: V2 = (() => {
+  const { Q, R_OUT, R_ROOT, R_TIP } = K370;
+  const A: V2 = [R_OUT * Math.cos(-Q), R_OUT * Math.sin(-Q)];
+  const B: V2 = [R_ROOT, 0];
+  const ex = B[0] - A[0];
+  const ey = B[1] - A[1];
+  const l = Math.hypot(ex, ey);
+  let nx = -ey / l;
+  let ny = ex / l;
+  if (nx * A[0] + ny * A[1] < 0) {
+    nx = -nx;
+    ny = -ny;
+  }
+  // 중심 (x, −R_TIP): 곧은 면(y = 0)에서 R_TIP, 비탈 선에서 R_TIP
+  const x = (R_TIP + A[0] * nx + A[1] * ny + R_TIP * ny) / nx;
+  return [x, -R_TIP];
+})();
+const RHO_S = Math.hypot(SEAT370[0], SEAT370[1]);
+const SIG_S = Math.atan2(SEAT370[1], SEAT370[0]);
+
+/** 돌쩌귀 핀 자리(바퀴 중심 기준 막대 좌표) — 미끄럼 토막 중심 (0, 0.195 − v) + PIVOT */
+export function pivot370(v: number): V2 {
+  return [K370.PIVOT[0], K370.F_TIP - v + K370.PIVOT[1]];
+}
+
+/** 밂 각 — 코가 V 홈에 앉은 채 핀이 v 에 있을 때 앉은 자리의 막대 좌표 각 α(rad, π 근처). |핀 − ρ_s∠α| = ℓ 의 닫힌 해 */
+export function alpha370(v: number): number {
+  const P = pivot370(v);
+  const pr = Math.hypot(P[0], P[1]);
+  const pa = Math.atan2(P[1], P[0]);
+  const c = (pr * pr + RHO_S * RHO_S - K370.ELL * K370.ELL) / (2 * pr * RHO_S);
+  const d = Math.acos(Math.max(-1, Math.min(1, c)));
+  const a1 = pa + d;
+  const a2 = pa - d;
+  const off = (a: number): number => Math.abs((((a - Math.PI) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
+  return off(a1) < off(a2) ? a1 : a2;
+}
+
+/** 걸쇠 코 각 β(핀 → 코 방향, 막대 좌표) — 바퀴가 ψ 에 멈춰 있고 스프링이 코를 바퀴 쪽(β 증가)으로 누를 때의 접촉 각.
+ *  직전 각 b0 에서 시작: 겹쳐 있으면 양쪽으로 1e−7 rad 부터 1.3 배씩 넓혀 가장 가까운 빈자리를 찾고, 떠 있으면 안쪽으로 1e−7 부터 1.5 배씩
+ *  (0.002 rad 까지) 늘리며 가 경계를 찾고 이분법 44 번(겹침 0). 비탈과 앞 면 사이 창이 아주 좁아도 건너뛰지 않는다. 안쪽으로 가다 이 끝을 넘으면
+ *  그대로 다음 비탈까지 떨어진다(딸깍). */
+export function pawlContact370(v: number, psi: number, b0: number): number {
+  const P = pivot370(v);
   const c = Math.cos(-psi);
   const s = Math.sin(-psi);
-  const clear = (X: number): number => {
-    const bx = -X;
-    const by = -v;
-    return tipClear(c * bx - s * by, s * bx + c * by);
+  const L = K370.ELL;
+  const cl = (b: number): number => {
+    const x = P[0] + L * Math.cos(b);
+    const y = P[1] + L * Math.sin(b);
+    return tipClear370(c * x - s * y, s * x + c * y);
   };
-  if (clear(K370.X_TIP) >= -1e-9) return 0;
-  let lo = K370.X_TIP;
-  let hi = K370.X_TIP + 0.2;
-  for (let i = 0; i < 45; i++) {
-    const mid = (lo + hi) / 2;
-    if (clear(mid) >= -1e-9) hi = mid;
-    else lo = mid;
+  let lo: number; // 떠 있는 쪽(바깥)
+  let hi: number; // 겹친 쪽(안쪽)
+  let start = b0;
+  if (cl(b0) < 0) {
+    // 겹침: 양쪽으로 1e−7 rad 부터 1.3 배씩 넓히며 가장 가까운 빈자리를 찾는다
+    let d = 1e-7;
+    let side = 0;
+    while (d < 0.6) {
+      if (cl(b0 - d) >= 0) {
+        side = -1;
+        break;
+      }
+      if (cl(b0 + d) >= 0) {
+        side = 1;
+        break;
+      }
+      d *= 1.3;
+    }
+    if (side === 0 || d > 0.02) {
+      // 창이 너무 좁아 건너뛰었을 수 있다(밂 시작·끝 바로 곁, 창이 V 홈 앉은 자리로 줄어듦) — 먼저 가장 가까운 V 홈 앉은 자리 쪽 각,
+      // 안 되면 b0 ± 0.003 을 1e−6 rad 씩 훑어 가장 가까운 빈자리
+      const x0 = P[0] + L * Math.cos(b0);
+      const y0 = P[1] + L * Math.sin(b0);
+      const aw = Math.atan2(s * x0 + c * y0, c * x0 - s * y0);
+      const kq = Math.round((aw - SIG_S) / K370.Q);
+      const sw = SIG_S + kq * K370.Q + psi; // 앉은 자리의 막대 좌표 각
+      const bf = Math.atan2(RHO_S * Math.sin(sw) - P[1], RHO_S * Math.cos(sw) - P[0]);
+      if (Math.abs(bf - b0) < 0.02 && cl(bf) >= -1e-10) return bf;
+      let found = 0;
+      for (let k = 1; k <= 3000 && !found; k++) {
+        if (cl(b0 - k * 1e-6) >= 0) found = -k;
+        else if (cl(b0 + k * 1e-6) >= 0) found = k;
+      }
+      if (!found) return Math.abs(bf - b0) < 0.02 ? bf : b0;
+      if (found < 0) {
+        lo = b0 + found * 1e-6;
+        hi = lo + 1e-6;
+        for (let i = 0; i < 30; i++) {
+          const m = (lo + hi) / 2;
+          if (cl(m) >= 0) lo = m;
+          else hi = m;
+        }
+        return lo;
+      }
+      side = 1;
+      d = found * 1e-6;
+    }
+    if (side < 0) {
+      // 바깥 쪽 빈자리 — 그 안쪽 끝(b0 쪽 경계)이 닿는 자리
+      lo = b0 - d;
+      hi = b0 - d / 1.3;
+      for (let i = 0; i < 44; i++) {
+        const m = (lo + hi) / 2;
+        if (cl(m) >= 0) lo = m;
+        else hi = m;
+      }
+      return lo;
+    }
+    start = b0 + d; // 안쪽 빈자리 — 거기서 스프링 쪽으로 더 들어가 닿는 자리
   }
-  return hi - K370.X_TIP;
+  {
+    let d = 1e-7;
+    lo = start;
+    hi = start + d;
+    let n = 0;
+    while (cl(hi) >= 0 && n++ < 800) {
+      lo = hi;
+      d = Math.min(d * 1.5, 0.002);
+      hi = lo + d;
+    }
+  }
+  for (let i = 0; i < 44; i++) {
+    const m = (lo + hi) / 2;
+    if (cl(m) >= 0) lo = m;
+    else hi = m;
+  }
+  return lo;
 }
+
+const A_MAX = alpha370(0.055);
+const A_ENG = A_MAX - K370.Q;
+const PSI0 = A_ENG - SIG_S - 12 * K370.Q;
+
+/** 앉은 걸쇠 각 — 코가 V 홈에 앉았을 때(밂) 핀 v 에서의 β(닫힌 식) */
+function seatBeta370(v: number): number {
+  const P = pivot370(v);
+  const a = alpha370(v);
+  return Math.atan2(RHO_S * Math.sin(a) - P[1], RHO_S * Math.cos(a) - P[0]);
+}
+
+/** 되돌아오는 반 바퀴 ~ 다음 밂 시작까지 걸쇠 각 표 — 밂 끝(t = 1, 앉은 자리)에서 0.0005 초씩 접촉을 이어 간다.
+ *  바퀴·이가 2 초마다 15° 씩 되풀이되므로 tc 만의 함수. BETA_TAB[i] = β(t = 1 + i·H) */
+const H_TAB = 0.0005;
+const BETA_TAB: number[] = [];
 
 export interface State370 {
   theta: number;
@@ -129,13 +250,20 @@ export interface State370 {
   v: number;
   tc: number;
   psi: number;
-  lift: number;
+  /** 걸쇠 코 각 β(핀 → 코, 막대 좌표) */
+  beta: number;
+  /** 걸쇠 회전(= β + 90°, 0 이면 코가 핀 바로 아래) */
+  phi: number;
+  /** 걸쇠 코 중심(바퀴 중심 기준 막대 좌표) */
+  nose: V2;
   pushing: boolean;
+  /** 걸쇠 단계 — 'push' 밂, 'ride' 물러나며 비탈을 타고 들림, 'drop' 딸깍 떨어져 다음 이 앞에 있음 */
+  phase: 'push' | 'ride' | 'drop';
   W: V2;
 }
 
-/** 들림을 뺀 자세(자취 계산용 — 가볍다) */
-function pose370(t: number): Omit<State370, 'lift' | 'pushing'> & { pushing: boolean } {
+/** 걸쇠 각을 뺀 자세(자취 계산용 — 가볍다) */
+function pose370(t: number): Omit<State370, 'beta' | 'phi' | 'nose' | 'phase'> {
   const { C, R_CRANK, E_ECC, RHO, G, D_M, Q } = K370;
   const theta = K370.TH0 + Math.PI * t;
   const ct = Math.cos(theta);
@@ -158,10 +286,10 @@ function pose370(t: number): Omit<State370, 'lift' | 'pushing'> & { pushing: boo
   const v = uc + K370.F_TIP - D_M;
   const n = Math.floor(t / 2);
   const tc = t - 2 * n;
-  const g = gFace370(v);
-  const pushing = tc <= 1 && g > G_ENG;
+  const g = alpha370(v);
+  const pushing = tc <= 1 && g > A_ENG;
   let psi: number;
-  if (tc <= 1) psi = PSI0 + Q * n + Math.min(Math.max(g - G_ENG, 0), Q);
+  if (tc <= 1) psi = PSI0 + Q * n + Math.min(Math.max(g - A_ENG, 0), Q);
   else psi = PSI0 + Q * (n + 1);
   const ca = Math.cos(gamma + psi);
   const sa = Math.sin(gamma + psi);
@@ -169,11 +297,47 @@ function pose370(t: number): Omit<State370, 'lift' | 'pushing'> & { pushing: boo
   return { theta, K, u, gamma, M, E, uc, Pc, v, tc, psi, pushing, W };
 }
 
-/** t(초) → 자세. 크랭크 각 θ = 4.857176 + π·t 만 시간표 */
+(() => {
+  let b = seatBeta370(pose370(1).v);
+  BETA_TAB.push(b);
+  for (let i = 1; ; i++) {
+    const t = 1 + i * H_TAB;
+    const p = pose370(t);
+    if (t > 2 && p.pushing) break;
+    b = pawlContact370(p.v, p.psi, b);
+    BETA_TAB.push(b);
+  }
+})();
+
+/** 딸깍 시각(tc) — 표에서 걸쇠 각이 가장 크게 뛰는 칸(이 끝을 넘어 다음 비탈로 떨어짐, 약 1.838 초 = 크랭크 249°) */
+export const T_CLICK370 = (() => {
+  let best = 0;
+  let at = 0;
+  for (let i = 1; i < BETA_TAB.length; i++) {
+    const d = BETA_TAB[i]! - BETA_TAB[i - 1]!;
+    if (d > best) {
+      best = d;
+      at = i;
+    }
+  }
+  return 1 + at * H_TAB;
+})();
+
+/** t(초) → 자세. 크랭크 각 θ = 4.857176 + π·t 만 시간표, 걸쇠 각은 접촉으로 */
 export function state370(t: number): State370 {
   const p = pose370(t);
-  const lift = p.pushing ? 0 : tipLift370(p.v, p.psi);
-  return { ...p, lift };
+  const P = pivot370(p.v);
+  let beta: number;
+  if (p.pushing) beta = seatBeta370(p.v); // 밂: 코가 V 홈에 앉아 있다
+  else {
+    // 표의 바로 앞 칸 각에서 접촉을 이어 찾는다(딸깍이 그 사이에 있으면 여기서 떨어진다)
+    const tr = p.tc >= 1 ? p.tc - 1 : p.tc + 1;
+    const i = Math.min(BETA_TAB.length - 1, Math.max(0, Math.floor(tr / H_TAB)));
+    beta = pawlContact370(p.v, p.psi, BETA_TAB[i]!);
+  }
+  const nose: V2 = [P[0] + K370.ELL * Math.cos(beta), P[1] + K370.ELL * Math.sin(beta)];
+  const phase = p.pushing ? 'push' : p.tc > 1 && p.tc < T_CLICK370 ? 'ride' : 'drop';
+  return { ...p, beta, phi: beta + Math.PI / 2, nose, phase };
 }
 
 // ───────────── 형상 ─────────────
@@ -219,73 +383,158 @@ export function longBar370(): { bar: THREE.Mesh; axle: THREE.Mesh; spacer: THREE
   return { bar, axle, spacer };
 }
 
-/** 걸쇠 팔 윤곽(토막 로컬): 토막 왼쪽 면 x −0.06 에서 시작해 소매 x −0.30 에서 세로로 끝 */
-function clickArmShape(): THREE.Shape {
-  const A: V2 = [-0.03, -0.02];
-  const B: V2 = [-0.3, -K370.F_TIP];
-  const dx = B[0] - A[0];
-  const dy = B[1] - A[1];
-  const L = Math.hypot(dx, dy);
-  const d: V2 = [dx / L, dy / L];
-  const n: V2 = [-d[1], d[0]];
-  const w = 0.02;
-  const at = (sg: number, x: number): V2 => {
-    const p0: V2 = [A[0] + sg * w * n[0], A[1] + sg * w * n[1]];
-    const t = (x - p0[0]) / d[0];
-    return [x, p0[1] + t * d[1]];
+/** 띠 윤곽 — 중심 꺾은선 pts 를 반폭 hw 로 두른 다각형(모서리 맞댐, 끝은 네모) */
+function stripShape(pts: V2[], hw: number): THREE.Shape {
+  const L: V2[] = [];
+  const R: V2[] = [];
+  const nrm = (a: V2, b: V2): V2 => {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const l = Math.hypot(dx, dy);
+    return [-dy / l, dx / l];
   };
-  return shapeFrom([at(1, -0.06), at(1, -0.3), at(-1, -0.3), at(-1, -0.06)]);
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i]!;
+    let n: V2;
+    if (i === 0) n = nrm(p, pts[1]!);
+    else if (i === pts.length - 1) n = nrm(pts[i - 1]!, p);
+    else {
+      const n0 = nrm(pts[i - 1]!, p);
+      const n1 = nrm(p, pts[i + 1]!);
+      const mx = n0[0] + n1[0];
+      const my = n0[1] + n1[1];
+      const k = 1 / Math.max(0.3, (mx * n0[0] + my * n0[1]) / Math.hypot(mx, my)) / Math.hypot(mx, my);
+      n = [mx * k, my * k];
+    }
+    L.push([p[0] + hw * n[0], p[1] + hw * n[1]]);
+    R.push([p[0] - hw * n[0], p[1] - hw * n[1]]);
+  }
+  return shapeFrom([...L, ...R.reverse()]);
 }
+
+/** 걸쇠(돌쩌귀 폴) 중심선 — 핀(원점)에서 바깥(−x)으로 휘어 나갔다가 코 (0, −ℓ) 로 돌아오는 갈고리(판화의 휜 걸쇠) */
+const PAWL_CTRL: V2 = [-0.08, -0.085];
+const PAWL_HW = 0.017;
+function pawlCurve(u: number): { c: V2; t: V2 } {
+  const L = K370.ELL;
+  const P1 = PAWL_CTRL;
+  const P2: V2 = [0, -L];
+  const a = (1 - u) * (1 - u);
+  const b = 2 * u * (1 - u);
+  const d = u * u;
+  const c: V2 = [b * P1[0] + d * P2[0], b * P1[1] + d * P2[1]];
+  const tx = 2 * (1 - u) * P1[0] + 2 * u * (P2[0] - P1[0]);
+  const ty = 2 * (1 - u) * P1[1] + 2 * u * (P2[1] - P1[1]);
+  const l = Math.hypot(tx, ty);
+  void a;
+  return { c, t: [tx / l, ty / l] };
+}
+
+/** 걸쇠 윤곽(걸쇠 로컬, 원점 = 돌쩌귀 핀) — 휜 띠 + 양 끝 반원, 핀 구멍 */
+function pawlShape(): THREE.Shape {
+  const N = 28;
+  const hw = PAWL_HW;
+  const side1: V2[] = [];
+  const side2: V2[] = [];
+  for (let i = 0; i <= N; i++) {
+    const { c, t } = pawlCurve(i / N);
+    const n: V2 = [-t[1], t[0]];
+    side1.push([c[0] + hw * n[0], c[1] + hw * n[1]]);
+    side2.push([c[0] - hw * n[0], c[1] - hw * n[1]]);
+  }
+  const s = new THREE.Shape();
+  s.moveTo(...side1[0]!);
+  for (let i = 1; i <= N; i++) s.lineTo(...side1[i]!);
+  const tE = pawlCurve(1).t;
+  const aE = Math.atan2(tE[0], -tE[1]); // n 방향 각
+  s.absarc(0, -K370.ELL, hw, aE, aE - Math.PI, true);
+  for (let i = N; i >= 0; i--) s.lineTo(...side2[i]!);
+  const t0 = pawlCurve(0).t;
+  const a0 = Math.atan2(-t0[0], t0[1]); // −n 방향 각
+  s.absarc(0, 0, hw, a0, a0 - Math.PI, true);
+  s.closePath();
+  s.holes.push(circlePath(0, 0, 0.0085));
+  return s;
+}
+
+/** 스프링이 미는 걸쇠 등 점(걸쇠 로컬) — 휜 등 바깥 가장자리 */
+const PAWL_B: V2 = (() => {
+  const { c, t } = pawlCurve(0.45);
+  return [c[0] + (PAWL_HW + 0.003) * t[1], c[1] - (PAWL_HW + 0.003) * t[0]];
+})();
+const PHI_REF = 14 * DEG;
+/** 스프링 받침 기둥(토막 로컬) — 기준 걸쇠 각에서 등 점을 바퀴 쪽으로 미는 방향 뒤로 0.075 */
+const SPRING_A: V2 = (() => {
+  const c = Math.cos(PHI_REF);
+  const s = Math.sin(PHI_REF);
+  const B: V2 = [K370.PIVOT[0] + c * PAWL_B[0] - s * PAWL_B[1], K370.PIVOT[1] + s * PAWL_B[0] + c * PAWL_B[1]];
+  const r: V2 = [B[0] - K370.PIVOT[0], B[1] - K370.PIVOT[1]];
+  const l = Math.hypot(r[0], r[1]);
+  const d: V2 = [-r[1] / l, r[0] / l]; // 반시계(코가 바퀴 쪽) 방향
+  return [B[0] - 0.075 * d[0], B[1] - 0.075 * d[1]];
+})();
 
 export interface Click370 {
   /** 막대 자식 — 위치 y = −u_c 로 움직인다(걸쇠 토막 중심 = 편심 막대 핀) */
   group: THREE.Group;
   /** 막대에 고정된 안내 띠 둘 */
   strips: THREE.Mesh;
-  tip: THREE.Mesh;
+  /** 돌쩌귀 걸쇠 묶음(원점 = 돌쩌귀 핀, rotation.z = φ) */
+  pawl: THREE.Group;
   spring: THREE.Mesh;
-  /** 들림에 맞춰 꼭지·용수철을 놓는다 */
-  setLift(lift: number): void;
+  /** 걸쇠 회전 φ 에 맞춰 걸쇠·스프링을 놓는다 */
+  setPhi(phi: number): void;
 }
 
-const ZA = -0.055; // 걸쇠 팔·소매·꼭지 막대 중심 z
+const ZP0 = -0.039; // 걸쇠 판 뒤
+const ZP1 = -0.022; // 걸쇠 판 앞
 
-/** 걸쇠 미끄럼 토막·안내 띠·걸쇠 팔·소매·꼭지·용수철 */
+/** 걸쇠 미끄럼 토막·안내 띠·팔(+스프링 받침)·돌쩌귀 핀·돌쩌귀 걸쇠(코 핀)·코일 스프링 */
 export function click370(): Click370 {
   const group = new THREE.Group();
   group.name = 'clickAssembly';
   const slide = named(mesh(new THREE.BoxGeometry(0.12, 0.1, 0.04), brass()), 'clickSlide');
   slide.position.set(0, 0, -0.06);
   const pin = named(mesh(zRod(0.015, -0.04, -0.01), steel()), 'clickSlidePin');
-  const arm = named(mesh(zExt(clickArmShape(), -0.065, -0.045, 0.002), paint(0xc8553d)), 'click');
-  // 소매: 축 x, x −0.36 ~ −0.28
-  const sleeveGeo = lathe(tubeProfile(0.017, 0.022, 0, 0.08, 0.002), 32);
-  sleeveGeo.rotateZ(-Math.PI / 2); // y 축 관 → x 축
-  const sleeve = named(mesh(sleeveGeo, steel()), 'clickSleeve');
-  sleeve.position.set(-0.36, -K370.F_TIP, ZA);
-  // 꼭지: 원점 = 꼭지 핀 중심. 핀(z −0.20 ~ −0.045) + 막대(반지름 0.009, 원점에서 +x 로 0.075) + 안쪽 칼라
-  const rodG = new THREE.CylinderGeometry(0.009, 0.009, 0.075, 16);
-  rodG.rotateZ(-Math.PI / 2);
-  rodG.translate(0.0375, 0, ZA);
-  const collar = new THREE.CylinderGeometry(0.0155, 0.0155, 0.006, 20);
-  collar.rotateZ(-Math.PI / 2);
-  collar.translate(0.072, 0, ZA);
-  const tip = named(mesh(merge([zRod(0.015, -0.2, -0.045, 0.002, 0.002, 24), rodG, collar]), steel()), 'clickTip');
-  const spring = coilSpring(0.012, 0.003, 5);
+  // 팔: 토막 → 돌쩌귀 핀 → 스프링 받침(놋쇠, 토막과 한 몸), z −0.065 ~ −0.045
+  const PV = K370.PIVOT;
+  const arm = named(mesh(zExt(stripShape([[-0.04, 0], [PV[0], PV[1]], SPRING_A], 0.018), -0.065, -0.045, 0.002), brass()), 'clickArm');
+  const hinge = named(mesh(merge([zRod(0.008, -0.065, -0.0215, 0, 0, 20), zRod(0.014, -0.0215, -0.017, 0, 0.002, 24)]), steel()), 'clickHinge');
+  hinge.position.set(PV[0], PV[1], 0);
+  const post = named(mesh(merge([zRod(0.008, -0.065, -0.019, 0, 0.002, 20)]), steel()), 'springPost');
+  post.position.set(SPRING_A[0], SPRING_A[1], 0);
+  // 돌쩌귀 걸쇠(빨강) + 코 핀(강철, 바퀴 층까지 뒤로)
+  const pawl = new THREE.Group();
+  pawl.name = 'pawlGroup';
+  pawl.position.set(PV[0], PV[1], 0);
+  const body = named(mesh(zExt(pawlShape(), ZP0, ZP1, 0.002, 24), paint(0xc8553d)), 'click');
+  const tip = named(mesh(zRod(K370.R_TIP, -0.2, ZP1 + 0.001, 0.002, 0.002, 24), steel()), 'clickTip');
+  tip.position.set(0, -K370.ELL, 0);
+  pawl.add(body, tip);
+  // 코일 스프링(밝은 강철) — 받침 기둥에서 걸쇠 등까지, 걸쇠를 바퀴 쪽으로 늘 민다
+  const spring = coilSpring(0.013, 0.003, 6);
   spring.name = 'clickSpring';
-  spring.position.set(-0.36, -K370.F_TIP, ZA);
-  group.add(slide, pin, arm, sleeve, tip, spring);
+  spring.material = steel({ color: 0xf4f7fa });
+  spring.position.set(SPRING_A[0], SPRING_A[1], (ZP0 + ZP1) / 2);
+  group.add(slide, pin, arm, hinge, post, pawl, spring);
   // 안내 띠(막대에 고정)
   const strips = named(
     mesh(merge([box(-0.09, -0.062, -1.36, -1.08, -0.08, -0.07), box(0.062, 0.09, -1.36, -1.08, -0.08, -0.07)]), brass()),
     'guideStrips'
   );
-  const setLift = (lift: number): void => {
-    tip.position.set(-(K370.X_TIP + lift), -K370.F_TIP, 0);
-    spring.scale.x = Math.max(0.004, 0.06 - lift);
+  const setPhi = (phi: number): void => {
+    pawl.rotation.z = phi;
+    const c = Math.cos(phi);
+    const s = Math.sin(phi);
+    const bx = PV[0] + c * PAWL_B[0] - s * PAWL_B[1];
+    const by = PV[1] + s * PAWL_B[0] + c * PAWL_B[1];
+    const dx = bx - SPRING_A[0];
+    const dy = by - SPRING_A[1];
+    spring.rotation.z = Math.atan2(dy, dx);
+    spring.scale.x = Math.hypot(dx, dy);
   };
-  setLift(0);
-  return { group, strips, tip, spring, setLift };
+  setPhi(PHI_REF);
+  return { group, strips, pawl, spring, setPhi };
 }
 
 /** 편심 판(원점 = 크랭크 축 C, 로컬 +x = 크랭크 핀 쪽) · 크랭크 핀(원점 = 핀 중심 K) */
