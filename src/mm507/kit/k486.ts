@@ -80,6 +80,8 @@ export interface Dot486 {
 export const DOT_ROWS = 11;
 export const DOT_PER_ROW = 8;
 export const DOT_Z = 0.34;
+/** 눕힌 배치: 바람 점이 흐르는 높이 세 층(바퀴 묶음 좌표의 z = 세계 높이 − 축 기준 높이) */
+export const DOT_ZS = [0.34, 0.54, 0.74] as const;
 
 /** 시간 t 만의 상태: 바퀴 각 · 팔·날개 각 · 바람 점 위치와 보임 */
 export function state486(t: number): { theta: number; arms: Arm486[]; dots: Dot486[] } {

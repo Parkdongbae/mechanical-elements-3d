@@ -1,9 +1,10 @@
 // 440 물 계량 시소통 — 두 칸 홈통이 받침 축 위에서 ±15° 고무 멈춤에 번갈아 얹히며 기운다.
 // 위쪽 칸이 물줄기를 받아 채워지고(물 면 수평 직각삼각형), 가득 차면 기울며 넘친 물이 열린 끝으로 쏟아져 물받이 통으로 떨어진다.
+// 사용자 지적: 홈통과 물이 모두 파래서 차오르는 물이 안 보였다 → 홈통은 크림색, 앞벽은 맑은 유리(테만 불투명), 물은 진한 파랑 + 밝은 수면 판.
 // 설계표 docs/mm507-sheets/440.md · 새 키트 함수 없음(상자·extrude·원기둥·lathe 만)
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
-import { displayStand, leaderTo, tag } from '../kit';
+import { displayStand, leaderTo, setMM, tag } from '../kit';
 import { zExt, zRod } from '../kit/k336';
 import { circlePath, lathe, merge, mesh, shapeFrom, tubeProfile, type V2 } from '../../models/parts/geom';
 import { castIron, copper, glass, glow, paint, rubber, steel, wood } from '../../models/materials';
@@ -145,7 +146,7 @@ export default function buildM440(): MovementModel {
   hangShape.holes.push(circlePath(0, 0, 0.037));
   const hangers = mesh(merge([zExt(hangShape, -0.1, -0.04), zExt(hangShape.clone(), 0.34, 0.4)]), castIron());
   hangers.name = 'hangers';
-  const troughFloor = mesh(boxGeo(-1.3, 1.3, 0.2, 0.24, -0.08, 0.38), paint(0x2f6db5));
+  const troughFloor = mesh(boxGeo(-1.3, 1.3, 0.2, 0.24, -0.08, 0.38), paint(0xefe9da));
   troughFloor.name = 'troughFloor';
   const wallShape = (): THREE.Shape =>
     shapeFrom([
@@ -155,13 +156,26 @@ export default function buildM440(): MovementModel {
       [0, 0.64],
       [-1.3, 0.42]
     ]);
-  // 옆벽은 안의 물이 보이도록 살짝 비치게(0.6 이상이라 지시선 대상은 유지)
-  const wallMat = paint(0x2f6db5);
-  wallMat.transparent = true;
-  wallMat.opacity = 0.62;
-  const troughWalls = mesh(merge([zExt(wallShape(), -0.1, -0.08), zExt(wallShape(), 0.38, 0.4)]), wallMat);
+  // 뒤벽은 크림색(물의 배경), 앞벽은 크림색 테 + 맑은 유리라 차오르는 물이 그대로 보인다
+  const winPts: V2[] = [
+    [-1.27, 0.245],
+    [1.27, 0.245],
+    [1.27, 0.39],
+    [0, 0.605],
+    [-1.27, 0.39]
+  ];
+  const frameShape = wallShape();
+  frameShape.holes.push(shapeFrom(winPts));
+  const troughWalls = mesh(merge([zExt(wallShape(), -0.1, -0.08), zExt(frameShape, 0.38, 0.4)]), paint(0xefe9da));
   troughWalls.name = 'troughWalls';
-  const partition = mesh(boxGeo(-0.02, 0.02, 0.24, 0.74, -0.08, 0.38), paint(0xf2b619));
+  // 반사가 없는 재질이라 뒤의 물빛이 뿌옇게 바래지 않는다
+  const gm = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.03, depthWrite: false });
+  const frontGlass = mesh(zExt(shapeFrom(winPts), 0.386, 0.394), gm);
+  frontGlass.name = 'frontGlass';
+  frontGlass.castShadow = false;
+  frontGlass.renderOrder = 4;
+  troughGroup.add(frontGlass);
+  const partition = mesh(boxGeo(-0.02, 0.02, 0.24, 0.74, -0.08, 0.38), paint(0xd8432e));
   partition.name = 'partition';
   const ridge = mesh(
     zExt(
@@ -176,7 +190,7 @@ export default function buildM440(): MovementModel {
       -0.102,
       0.402
     ),
-    paint(0xf2b619)
+    paint(0xd8432e)
   );
   ridge.name = 'ridge';
   troughGroup.add(hangers, troughFloor, troughWalls, partition, ridge);
@@ -191,15 +205,35 @@ export default function buildM440(): MovementModel {
     -0.078,
     0.378
   );
-  const waterR = mesh(unitTri, glass(0x3a8fd8, 0.7));
+  const waterMat = (): THREE.Material => {
+    const m = glass(0x0f62d0, 0.86);
+    m.clearcoat = 0;
+    m.roughness = 0.8;
+    m.emissive.setHex(0x0a55c8);
+    m.emissiveIntensity = 0.5;
+    return m;
+  };
+  const waterR = mesh(unitTri, waterMat());
   waterR.name = 'waterR';
   waterR.position.set(0.019, 0.239, 0);
-  const waterL = mesh(unitTri.clone(), glass(0x3a8fd8, 0.7));
+  const waterL = mesh(unitTri.clone(), waterMat());
   waterL.name = 'waterL';
   waterL.position.set(-0.019, 0.239, 0);
   troughGroup.add(waterR, waterL);
   waterR.visible = false;
   waterL.visible = false;
+  // 밝은 수면 판(늘 수평): 빗변을 따라 놓고 길이만 늘린다
+  const surfGeo = boxGeo(-0.5, 0.5, -0.013, 0.001, -0.077, 0.379);
+  const surfR = mesh(surfGeo, glow(0x6fd0ff, 0.15));
+  surfR.name = 'surfR';
+  const surfL = mesh(surfGeo, glow(0x6fd0ff, 0.15));
+  surfL.name = 'surfL';
+  surfR.castShadow = false;
+  surfL.castShadow = false;
+  for (const m of [waterR, waterL, surfR, surfL]) setMM(m, { kind: 'flow' });
+  surfR.visible = false;
+  surfL.visible = false;
+  troughGroup.add(surfR, surfL);
 
   // ── 물받이 통 둘 + 통 물 ──
   const tankGeo = (s: 1 | -1): THREE.BufferGeometry => {
@@ -254,7 +288,7 @@ export default function buildM440(): MovementModel {
 
   // ── 물 입자: 물줄기 14 + 쏟는 물 48(표시용) ──
   const dotGeo = new THREE.SphereGeometry(0.02, 10, 8);
-  const dotMat = glow(0xd8f2ff, 0.6);
+  const dotMat = glow(0x58b8ff, 0.6);
   const streamDots: THREE.Mesh[] = [];
   for (let j = 0; j < 14; j++) {
     const m = mesh(dotGeo, dotMat);
@@ -299,17 +333,24 @@ export default function buildM440(): MovementModel {
     const sb = Math.sin(ab);
 
     // 칸 물(직각삼각형, 빗변 = 수평 물 면)
-    const triSet = (m: THREE.Mesh, area: number, on: boolean, sx: 1 | -1): void => {
+    const triSet = (m: THREE.Mesh, surf: THREE.Mesh, area: number, on: boolean, sx: 1 | -1): void => {
       if (!on || area < 1e-5 || tb < 1e-4) {
         m.visible = false;
+        surf.visible = false;
         return;
       }
       const a = Math.sqrt((2 * area) / tb);
       m.visible = true;
       m.scale.set(sx * a, a * tb, 1);
+      // 수면 = 빗변 (a, 0)-(0, a·tan): 가운데에 놓고 세계에서 수평이 되게 홈통 각만큼 되돌린다
+      surf.visible = a > 0.12;
+      const len = a / cb - 0.055; // 얕은 끝에서는 판 두께가 바닥에 닿지 않게 짧게
+      surf.position.set(sx * (0.019 + (cb * len) / 2), 0.239 + a * tb - (sb * len) / 2, 0);
+      surf.rotation.z = -b;
+      surf.scale.x = len;
     };
-    triSet(waterR, aR, b > 0, 1);
-    triSet(waterL, aL, b < 0, -1);
+    triSet(waterR, surfR, aR, b > 0, 1);
+    triSet(waterL, surfL, aL, b < 0, -1);
 
     // 물줄기: 대롱 입 아래 x 0 에서 포물선, 받는 칸 물 면(없으면 바닥 윗면) 아래는 숨김
     let yHit = YP + 0.24 / cb;
@@ -362,6 +403,7 @@ export default function buildM440(): MovementModel {
       { label: '기운 횟수', value: String(n) },
       { label: '흘러간 물', value: n * 50 + ' 리터' },
       { label: '지금 받는 칸', value: beta > 0 ? '오른쪽 칸' : '왼쪽 칸' },
+      { label: '칸에 찬 물', value: Math.round((100 * (beta > 0 ? areas440(t).aR : areas440(t).aL)) / AF) + '%' },
       {
         label: '메모',
         value: '한 칸이 가득 차면 그쪽이 무거워져 통이 기울고, 열린 끝으로 물을 쏟는 사이 반대 칸이 물줄기 밑으로 온다. 한 번 기울 때마다 한 칸(50 리터)이 흘러가므로 횟수를 세면 물의 양을 안다'

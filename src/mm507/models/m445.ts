@@ -1,4 +1,5 @@
 // 445 데콜의 진동 물기둥 — 움직이는 고체 부품이 하나도 없고 물만 된다(설계표 docs/mm507-sheets/445.md).
+// 사용자 지적: 물원뿔이 굳은 덩어리처럼 보였다 → 짙은 파랑(판에 부딪혀 느려진 물)과 그 둘레로 계속 흘러내리는 물을 나눠 보인다.
 // 위쪽 물길 → 가는 통 바닥 구멍 → 둥근 판: 나팔 물줄기(445)가 판 위에서 원뿔로 자라(446) 위쪽 구멍을 막았다가 무너지는 한 주기 5초.
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
@@ -85,6 +86,13 @@ function rt(y: number): number {
 }
 const rc = (y: number): number => Math.max(0, 0.27 * (1 - (y - 1.19) / 1.3)); // 물 원뿔 반지름
 const rCol = (y: number, q: number): number => (1 - q) * rt(y) + q * rc(y);
+/** 판 가운데에서 느려진 물의 반지름 — 바깥 흐름보다 늘 안쪽(q 0 에서도 낮은 언덕이 있다) */
+const rCore = (y: number, q: number): number => {
+  const top = 1.19 + 0.12 + 1.02 * q;
+  if (y >= top) return 0;
+  const w = (0.14 + 0.07 * q) * (1 - (y - 1.19) / (top - 1.19));
+  return Math.min(w, 0.72 * rCol(y, q));
+};
 const qAt = (tt: number): number => state445(tt).q;
 
 /** 흐림 없는 아주 옅은 유리·물 — 반사(광택막)를 꺼서 뒤의 부품이 뿌옇게 보이지 않게 */
@@ -213,19 +221,29 @@ export default function buildM445(): MovementModel {
   const upperWater = mesh(new THREE.BufferGeometry(), clearGlass(0x2f8fe0, 0.72));
   upperWater.name = 'upperWater';
   upperWater.castShadow = false;
-  const waterBody = mesh(new THREE.BufferGeometry(), glass(0x8fdcff, 0.85));
+  const waterBody = mesh(new THREE.BufferGeometry(), clearGlass(0x8fdcff, 0.42));
   waterBody.name = 'waterBody';
+  (waterBody.material as THREE.Material).depthWrite = false; // 속의 짙은 물이 가려지지 않게
   waterBody.renderOrder = 2; // 위쪽 물속에 솟은 원뿔 끝이 물에 묻히지 않고 보이게
   waterBody.position.set(XC, 0, ZC);
   waterBody.castShadow = false;
+  const coreMat = clearGlass(0x1257c4, 0.9);
+  coreMat.emissive.setHex(0x0a4fc0);
+  coreMat.emissiveIntensity = 0.45;
+  const slowWater = mesh(new THREE.BufferGeometry(), coreMat);
+  slowWater.name = 'slowWater';
+  slowWater.renderOrder = 3; // 바깥 흐름보다 나중에 그려 짙은 색이 묻히지 않게
+  slowWater.position.set(XC, 0, ZC);
+  slowWater.castShadow = false;
   const poolWater = mesh(new THREE.BufferGeometry(), clearGlass(0x2f8fe0, 0.65));
   poolWater.name = 'poolWater';
   poolWater.castShadow = false;
-  water.add(upperWater, waterBody, poolWater);
+  water.add(upperWater, slowWater, waterBody, poolWater);
 
   // ── 물 입자(구 r 0.015) ──
   const dotGeo = new THREE.SphereGeometry(0.015, 10, 8);
   const dotMat = glow(0xffffff, 0.75);
+  dotMat.transparent = true;
   const mkDot = (name: string, parent: THREE.Object3D): THREE.Mesh => {
     const m = mesh(dotGeo, dotMat);
     m.name = name;
@@ -236,7 +254,11 @@ export default function buildM445(): MovementModel {
   const inDots: THREE.Mesh[] = [];
   for (let j = 0; j < 18; j++) inDots.push(mkDot('waterDots', upperWater));
   const colDots: THREE.Mesh[] = [];
-  for (let j = 0; j < 24; j++) colDots.push(mkDot('waterDots', waterBody));
+  for (let j = 0; j < 60; j++) {
+    const d = mkDot('waterDots', waterBody);
+    d.renderOrder = 4; // 바깥 흐름에 묻히지 않게
+    colDots.push(d);
+  }
   const outDots: THREE.Mesh[] = [];
   for (let j = 0; j < 8; j++) outDots.push(mkDot('waterDots', poolWater));
   const curtainGrp = new THREE.Group();
@@ -277,6 +299,17 @@ export default function buildM445(): MovementModel {
     if (tip[0] > 1e-9) prof.push([0, y1]);
     return lathe(prof, 48);
   };
+  const buildCore = (q: number): THREE.BufferGeometry => {
+    const y0 = 1.193;
+    const y1 = 1.19 + 0.12 + 1.02 * q;
+    const prof: V2[] = [[0, y0]];
+    for (let k = 0; k < 40; k++) {
+      const y = y0 + ((y1 - y0) * k) / 40;
+      prof.push([rCore(y, q), y]);
+    }
+    prof.push([0, y1]);
+    return lathe(prof, 48);
+  };
   const buildPool = (yp: number): THREE.BufferGeometry =>
     merge([boxGeo(0.097, 1.208, 0.252, yp, -0.218, 0.618), boxGeo(1.208, 1.95, 0.252, yp, 0.052, 0.348)]);
 
@@ -296,6 +329,7 @@ export default function buildM445(): MovementModel {
     if (qq !== colQ) {
       colQ = qq;
       setGeo(waterBody, buildColumn(qq));
+      setGeo(slowWater, buildCore(qq));
     }
     const yq = Math.round(cur.yp * 2000) / 2000;
     if (yq !== poolYp) {
@@ -306,11 +340,12 @@ export default function buildM445(): MovementModel {
     for (let j = 0; j < 18; j++) {
       inDots[j]!.position.set(-1.9 + 2.3 * frac(j / 18 + t / 4), 2.5 + 0.08 * (j % 3), 0.02 + 0.18 * (j % 3));
     }
-    // 물기둥 속 24(원뿔이 자라면 아래로 가는 빠르기가 15% 까지 느려짐 — F 사용)
-    for (let j = 0; j < 24; j++) {
-      const y = 2.4 - 1.2 * frac(j / 24 + 0.9 * cur.F);
+    // 흐르는 물 60: 느려진 물의 둘레를 타고 판 가장자리까지 간다(원뿔이 자라면 15% 까지 느려짐 — F 사용)
+    for (let j = 0; j < 60; j++) {
+      const y = 2.4 - 1.2 * frac(j / 60 + 0.9 * cur.F);
       const a = 137.5 * DEG * j;
-      const R = 0.6 * rCol(y, cur.q);
+      const out = rCol(y, cur.q);
+      const R = Math.max(0.6 * out, (rCore(y, cur.q) + 2 * out) / 3);
       colDots[j]!.position.set(R * Math.cos(a), y, R * Math.sin(a)); // waterBody 원점 (0.65, 0, 0.20)
     }
     // 판에서 떨어지는 물 16방향 × 6(원뿔일 때는 15% 정도만)
@@ -338,6 +373,7 @@ export default function buildM445(): MovementModel {
     leaderTo(tag('물 들어오는 길', v(-1.5, 3.15, 0.85)), 'channel'),
     leaderTo(tag('위쪽 가는 통', v(0.15, 3.15, 0.85)), 'upperBox'),
     leaderTo(tag('아래쪽 굵은 통', v(-0.8, 1.0, 0.85)), 'lowerTank'),
+    leaderTo(tag('느려진 물', v(1.75, 1.35, 0.85)), 'slowWater'),
     leaderTo(tag('둥근 판', v(-0.55, 1.4, 0.85)), 'plate'),
     leaderTo(tag('떨어지는 물', v(1.6, 1.7, 0.85)), 'curtainRim'),
     leaderTo(tag('나가는 길', v(0.85, 0.05, 0.85)), 'outlet'),
@@ -364,8 +400,10 @@ export default function buildM445(): MovementModel {
       {
         label: '메모',
         value:
-          '떨어진 물이 둥근 판 위에서 원뿔로 쌓여 위쪽 구멍을 막으면, 물은 계속 들어오므로 위쪽 물이 기준선보다 높아진다. 원뿔이 무너지면 다시 쏟아져 내려 처음으로 돌아간다. 물 높이의 변화는 잘 보이도록 크게 그렸다.'
-      }
+          '원뿔이 위쪽 구멍을 막아도 물은 계속 들어오므로 위쪽 물이 기준선보다 높아진다. 원뿔이 무너지면 다시 쏟아져 내려 처음으로 돌아간다. 물 높이의 변화는 잘 보이도록 크게 그렸다.'
+      },
+      { label: '물 원뿔', value: '원뿔을 만드는 부품은 없다. 원문에는 물이 판 위에서 저절로 점점 원뿔이 된다고 나온다. 물은 모래처럼 가만히 쌓이지 않으므로, 위에서 물이 계속 떨어져야 원뿔이 유지된다' },
+      { label: '까닭(추론)', value: '원문에는 까닭이 없어 물의 성질로 추론했다. 물줄기가 판 가운데에 부딪히면 느려지고 압력이 높아진다(짙은 파랑). 뒤따라오는 물은 그 둘레로 비켜 흐른다(흰 점). 원뿔이 위쪽 통까지 솟는 까닭은 이것만으로 다 설명할 수 없다' }
     ],
     update(dt: number, speed: number): void {
       t += dt * speed;
