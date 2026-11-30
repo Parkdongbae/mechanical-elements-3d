@@ -107,7 +107,7 @@ export function wheel376(): THREE.Group {
   plate.rotation.z = 75 * DEG;
   g.add(plate);
   // 굴대 통
-  g.add(named(mesh(zRod(0.18, -0.2, -0.02, 0.008, 0.008, 48), paint(0x8c8c8c)), 'hub'));
+  g.add(named(mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.18, 48).rotateX(Math.PI / 2).translate(0, 0, -0.11), paint(0x8c8c8c)), 'hub')); // 원기둥(평면 뚜껑) — 회전체 끝면의 방사 무늬·굴대 끝면과 겹침을 없앰(사용자 지적)
   // 격자 막대 넷 — 반 길이 √(1.34² − 0.32²) = 1.3012, 끝이 테 벽(1.32~1.42) 속에 묻힘. 쌍 A 뒤, 쌍 B 앞 층
   const half = Math.sqrt(1.34 ** 2 - 0.32 ** 2);
   const mkSpoke = (name: string, off: number, z: number, rot: number): THREE.Mesh => {
@@ -120,7 +120,7 @@ export function wheel376(): THREE.Group {
   g.add(mkSpoke('spokeA1', 0.32, -0.14, 75 * DEG), mkSpoke('spokeA2', -0.32, -0.14, 75 * DEG));
   g.add(mkSpoke('spokeB1', 0.32, -0.1, -15 * DEG), mkSpoke('spokeB2', -0.32, -0.1, -15 * DEG));
   // 굴대(바퀴와 함께 돎) — 보스 구멍(0.062)을 지나 뒤판까지
-  g.add(named(mesh(zRod(0.06, -0.3, -0.02, 0.004, 0.004, 32), steel()), 'axle'));
+  g.add(named(mesh(zRod(0.06, -0.3, -0.035, 0.004, 0.004, 32), steel()), 'axle'));
   return g;
 }
 

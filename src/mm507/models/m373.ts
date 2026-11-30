@@ -113,7 +113,9 @@ export default function buildM373(): MovementModel {
   g.add(driverPulley, driverShaft, crank);
 
   // ── 벨트(평벨트, 두 풀리 앞 층 z 0.22 — 큰 바퀴 테와 다른 층) ──
-  const belt = new Belt(planar(openBeltPath(DRIVER, 0.226, C, RB), ZB), { style: 'flat', width: 0.07, thickness: 0.012, closed: true });
+  const beltPts = planar(openBeltPath(DRIVER, 0.226, C, RB), ZB);
+  const beltDirs = beltPts.map(() => v(0, 0, 1)); // 띠 폭 방향 = 풀리 축(z) — 넓은 면이 풀리 테 바깥 면에 닿는다
+  const belt = new Belt(beltPts, { style: 'flat', width: 0.06, thickness: 0.012, closed: true, widthDirs: beltDirs }); // 폭 0.06 < 테 폭 0.08, 테 가운데(z 0.22)
   belt.group.name = 'belt';
   (belt.group.children[0] as THREE.Mesh).material = paint(0xe8d9a8, { roughness: 0.65 }); // 밝은 베이지(설계표 지정)
   g.add(belt.group);
@@ -158,6 +160,15 @@ export default function buildM373(): MovementModel {
   load.add(box(0.22, 0.37, 0.2, -0.23, 2.535, 0, paint(0xc0703a)));
   load.add(box(0.18, 0.23, 0.24, -0.01, 2.465, 0, paint(0x8fae5a)));
   g.add(wagonBody, load);
+
+  // ── 추가 짐: 수레 왼쪽 위 선반(기둥이 들보에서 받침)에서 미끄러져 노란 상자 위로 올라탄다 ──
+  const BOX_Y = 2.72; // 상자 가운데 높이(밑면 2.62 = 선반 윗면 = 노란 상자 윗면)
+  const BOX_X0 = -1.0; // 선반 위 자리
+  const BOX_X1 = -0.47; // 노란 상자 위 자리
+  g.add(box(0.815, 0.04, 0.42, -0.9925, 2.6, -0.09, woodB, 'shelf'));
+  g.add(box(0.1, 1.6, 0.12, -1.23, 1.78, -0.24, woodF, 'shelfPost'));
+  const extraBox = box(0.2, 0.2, 0.2, BOX_X0, BOX_Y, 0, paint(0x6a4fb0), 'extraBox');
+  g.add(extraBox);
 
   // ── 수레 고리 → 연결 막대 → 줄 → 감개(멈춰 있음) ──
   const ring = mesh(new THREE.TorusGeometry(0.02, 0.006, 12, 24), steel());
@@ -204,6 +215,14 @@ export default function buildM373(): MovementModel {
     tick.position.set(Math.cos(a) * 0.2, Math.sin(a) * 0.2, -0.038);
     tick.rotation.z = a;
     dial.add(tick);
+  }
+  // 짐 눈금: 짐 1(초록, 50°)·짐 2(주황, 100°) 자리 — 바늘이 어느 쪽에 서는지 비교
+  for (const [ang, col] of [[50, 0x2f9d6a], [100, 0xe08a1e]] as [number, number][]) {
+    const a = (90 + ang) * DEG;
+    const mk = mesh(new THREE.BoxGeometry(0.05, 0.022, 0.004), paint(col));
+    mk.position.set(Math.cos(a) * 0.2, Math.sin(a) * 0.2, -0.037);
+    mk.rotation.z = a;
+    dial.add(mk);
   }
   g.add(dial);
 
@@ -258,10 +277,23 @@ export default function buildM373(): MovementModel {
     leaderTo(tag('큰 바퀴', v(0.4, 0.6, 0.3)), 'bigWheel'),
     leaderTo(tag('작은 풀리', v(-0.7, 0.6, 0.3)), 'smallPulley'),
     leaderTo(tag('벨트', v(-1.75, 1.75, 0.3)), 'belt'),
-    leaderTo(tag('받침 틀', v(1.45, 0.95, 0.3)), 'frame')
+    leaderTo(tag('받침 틀', v(1.45, 0.95, 0.3)), 'frame'),
+    leaderTo(tag('추가 짐', v(-1.45, 3.45, 0.3)), 'extraBox')
   );
 
-  // ── 자세: θ(t) 닫힌 식 하나로 모두 재계산 ──
+  // ── 자세: θ(t)·짐 w(t) 모두 t 만의 닫힌 식(짐은 16 초 주기) ──
+  const sm = (a: number, b: number, x: number): number => {
+    const u = Math.min(1, Math.max(0, (x - a) / (b - a)));
+    return u * u * (3 - 2 * u);
+  };
+  const loadW = (): number => {
+    const u = ((t % 16) + 16) % 16;
+    return sm(8.9, 9.4, u) - sm(15.4, 15.9, u); // 0 = 짐 1, 1 = 짐 2(두 배)
+  };
+  const slideS = (): number => {
+    const u = ((t % 16) + 16) % 16;
+    return sm(8, 9, u) - sm(15, 16, u); // 상자 위치 0 = 선반, 1 = 수레 위
+  };
   const apply = (): void => {
     const th = (Math.PI / 2) * t - Math.sin((Math.PI * t) / 4); // 큰 바퀴 각(반시계 +), 8 초 주기로 45↔135°/s
     bigWheelG.rotation.z = th;
@@ -274,19 +306,24 @@ export default function buildM373(): MovementModel {
     const thW = K_WGN * th;
     for (const w of wagonWheels) w.rotation.z = thW;
     belt.setOffset(RB * th); // 벨트 표시가 작은 풀리 둘레 속도대로 흐른다
+    extraBox.position.x = BOX_X0 + (BOX_X1 - BOX_X0) * slideS();
+    needle.rotation.z = (90 + 50 * (1 + loadW())) * DEG; // 바늘 각 = F·r/κ ∝ 짐(F = μW)
   };
   apply();
 
   return {
     group: g,
     view: { pos: [0.0, 1.9, 6.4], target: [-0.15, 1.65, 0.0] },
-    notes: () => [
-      { label: '큰 바퀴 빠르기', value: (90 - 45 * Math.cos((Math.PI * t) / 4)).toFixed(0) + ' °/s' },
-      { label: '지시 바늘', value: '50° — 빠르기가 바뀌어도 그대로' },
-      { label: '마찰력', value: 'F = μ·W (짐 무게 W 에 비례)' },
-      { label: '메모', value: '큰 바퀴가 돌면 테가 수레를 끌어가려 하고, 연결 막대와 줄이 수레를 붙들어 그 힘만큼 나선 용수철이 감겨 바늘이 선다' },
-      { label: '메모(학생)', value: '바퀴를 빨리 돌려도(45 → 135 °/s) 바늘은 50° 그대로 — 굴림 마찰은 빠르기와 상관없다. 짐을 두 배로 실으면 F 가 두 배라 바늘도 두 배(100°)로 간다(이 장면에서는 짐을 바꾸지 않음)' }
-    ],
+    notes: () => {
+      const w = loadW();
+      return [
+        { label: '짐', value: w < 0.05 ? '가벼움' : w > 0.95 ? '두 배' : '바뀌는 중' },
+        { label: '바퀴 빠르기', value: (90 - 45 * Math.cos((Math.PI * t) / 4)).toFixed(0) + ' °/s' },
+        { label: '바늘', value: (50 * (1 + w)).toFixed(0) + '°' },
+        { label: '마찰력', value: 'F = μ·W (짐 무게 W 에 비례, 빠르기와 무관)' },
+        { label: '메모', value: '빠르기를 바꿔도 바늘은 그대로, 짐을 두 배로 하면 바늘도 두 배 — 마찰은 짐에 비례. 문자판의 초록 눈금이 짐 1, 주황 눈금이 짐 2 자리' }
+      ];
+    },
     update(dt: number, speed: number): void {
       t += dt * speed;
       apply();
