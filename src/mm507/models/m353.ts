@@ -80,7 +80,7 @@ export default function buildM353(): MovementModel {
     st = state353(t);
     helve.rotation.z = st.phi;
     wheel.rotation.z = st.theta;
-    // 쿵 직후 0.15 s(바퀴 상대각 53.04° ~ 59.79°) 모루 윗판이 달아오름
+    // 쿵 직후 0.15 s(바퀴 상대각 57.17° ~ 63.92°) 모루 윗판이 달아오름
     topMat.emissive.setHex(st.u >= K353.U_LAND && st.u < K353.U_FLASH ? 0x663300 : 0x000000);
   };
   apply();
