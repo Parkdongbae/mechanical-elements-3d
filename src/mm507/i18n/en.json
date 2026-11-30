@@ -1435,7 +1435,15 @@
   "거울": "mirror",
   "안내 핀": "guide pin",
   "연마판": "polishing bed",
-  "문지른 자취": "rubbed trace"
+  "문지른 자취": "rubbed trace",
+  "증기 관": "Steam pipe",
+  "증기 밸브": "Steam valve",
+  "증기": "Steam",
+  "물 분사": "Water injection",
+  "찬물 분사 관": "Cold-water injection pipe",
+  "증기 들어감": "Steam in",
+  "증기 나감": "Steam out",
+  "증기 방": "Steam chamber"
  },
  "notes": {
   "회전 방향": "Direction of rotation",
@@ -2258,7 +2266,9 @@
   "한 번 오가는 시간": "time for one round trip",
   "볼에 감긴 줄": "cord wound on the cheek",
   "거울 돈 각": "mirror turn angle",
-  "걸쇠": "pawl"
+  "걸쇠": "pawl",
+  "증기 밸브": "Steam valve",
+  "분사 밸브": "Injection valve"
  },
  "phrases": {
   "바퀴": "turn(s)",
@@ -3633,6 +3643,17 @@
   "크랭크가 긴 막대 위 끝을 원으로 끌고, 막대는 아래 레일의 두 핀 사이로 미끄러지며 흔들린다. 크랭크 축의 편심이 막대 위 걸쇠를 밀어 한 바퀴마다 래칫 이 하나(15°)씩 거울을 돌려, 연마판 위를 문지르는 자리가 늘 바뀐다": "The crank drags the upper end of the long bar in a circle, and the bar slides and swings between the two pins of the lower rail. The eccentric on the crank shaft pushes the pawl on the bar, turning the mirror by one ratchet tooth (15°) per revolution, so the spot rubbing on the polishing bed keeps changing",
   "편심의 크기와 걸쇠가 이를 넘는 법(옆으로 밀려나는 용수철 꼭지)은 판화에 없어 정했다. 크랭크는 판화보다 작게(0.25) 해 판 안에 넣었다. 거울은 래칫 바퀴에 고정되어 함께 움직이고 연마판이 고정이다": "The size of the eccentric and how the pawl gets over a tooth (a spring tip that is pushed aside) are not in the engraving, so they were decided here. The crank was made smaller than in the engraving (0.25) to fit within the plate. The mirror is fixed to the ratchet wheel and moves with it, and the polishing bed is fixed",
   "등시성": "isochronism",
-  "초에 한 바퀴": "s per turn"
+  "초에 한 바퀴": "s per turn",
+  "증기 들어감 — 펌프 쪽 무게가 피스톤을 올림": "Steam admitted — weight on the pump side raises the piston",
+  "찬물 분사 — 증기가 식어 진공": "Cold-water injection — steam condenses, leaving a vacuum",
+  "대기압이 피스톤을 누름 — 펌프 막대가 들림": "Atmospheric pressure pushes the piston down — the pump rod is lifted",
+  "막 들어와 좁게 찬다": "just entering, filling a narrow wedge",
+  "반쯤 펼쳐진다": "half opened out",
+  "거의 한 바퀴 찬다": "filling nearly a full turn",
+  "앞쪽 방": "Front chamber",
+  "원판을 밀어 기운 방향이 돎": "pushes the disc so its tilt direction rotates",
+  "뒤쪽 방": "rear chamber",
+  "반 바퀴 어긋나게 번갈아": "alternating, half a turn out of phase",
+  "판화처럼 통의 앞 반쪽을 잘라 냈다(주홍 면). 원판은 제 축 둘레로 돌지 않는다. 증기 방·칸막이 생략은 이해를 돕는 단순화(흰색 = 들어온 증기, 회색 = 밀려 나가는 증기)": "Like the engraving, the front half of the drum is cut away (vermilion face). The disc does not spin about its own axis. Omitting the steam chambers and partitions is a simplification to aid understanding (white = incoming steam, grey = steam being pushed out)"
  }
 }
