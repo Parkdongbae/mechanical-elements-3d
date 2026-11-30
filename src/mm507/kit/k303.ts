@@ -141,7 +141,7 @@ function slab(outline: V2[], z0: number, z1: number, mat: THREE.Material, holeR 
   return mesh(geo, mat);
 }
 
-/** 닻(틀·앞 보스·팔레트 D·E·목발·포크). 원점 = 닻 축 a, 회전축 = 로컬 Z. 몸통 name `anchorFrame`·`palletD`·`palletE`·`crutch`·`fork` */
+/** 닻(틀·앞 보스·팔레트 D·E). 원점 = 닻 축 a, 회전축 = 로컬 Z. 몸통 name `anchorFrame`·`palletD`·`palletE` */
 export function anchor303(): THREE.Group {
   const g = new THREE.Group();
   g.name = 'anchorGroup';
@@ -161,27 +161,6 @@ export function anchor303(): THREE.Group {
   pE.name = 'palletE';
   pE.userData.outline = mirrorX(po.H);
   g.add(pD, pE);
-  // 목발: 폭 0.03, y +0.03 → −1.91(포크 요크 속), z 0.14~0.168(보스 앞면 0.17 과 같은 높이 면을 피함)
-  const crutch = mesh(new THREE.BoxGeometry(0.03, 1.94, 0.028), steel());
-  crutch.position.set(0, (0.03 - 1.91) / 2, 0.154);
-  crutch.name = 'crutch';
-  g.add(crutch);
-  // 포크: 요크(y′ −1.90~−1.93)가 목발 끝을 물고 두 갈래(안쪽 면 ±0.022)가 아래로 열림(끝 −2.01). z 0.138~0.17
-  const yk = 0.042;
-  const gi = 0.022;
-  const forkPts: V2[] = [
-    [-yk, -1.9],
-    [yk, -1.9],
-    [yk, -2.01],
-    [gi, -2.01],
-    [gi, -1.93],
-    [-gi, -1.93],
-    [-gi, -2.01],
-    [-yk, -2.01]
-  ];
-  const fork = slab(forkPts, 0.138, 0.17, steel());
-  fork.name = 'fork';
-  g.add(fork);
   g.userData.matD = mD;
   g.userData.matE = mE;
   return g;
@@ -189,29 +168,24 @@ export function anchor303(): THREE.Group {
 
 // ───────────────────────── 진자 ─────────────────────────
 
-/** 진자(고리·막대·포크 핀·추). 원점 = 매단 축 P, 회전축 = 로컬 Z. 몸통 name `pendulumRod`·`forkPin`·`pendulumBob` */
+/** 진자(고리·막대·추) — 닻과 같은 축 a 에 앞쪽으로 끼워져 한 몸으로 돈다. 원점 = 닻 축 a, 회전축 = 로컬 Z. 몸통 name `pendulumRod`·`pendulumBob` */
 export function pendulum303(): THREE.Group {
   const g = new THREE.Group();
   g.name = 'pendulumGroup';
-  const ringGeo = lathe(tubeProfile(0.032, 0.06, 0.205, 0.255, 0.002), 40);
+  // 고리 z 0.168(닻 보스 속에 0.002 박음)~0.22, 반지름 0.06 < 보스 0.065
+  const ringGeo = lathe(tubeProfile(0.042, 0.06, 0.168, 0.22, 0.002), 40);
   ringGeo.rotateX(Math.PI / 2);
   g.add(mesh(ringGeo, darkSteel()));
-  const rod = mesh(new THREE.BoxGeometry(0.03, 2.492, 0.03), steel());
-  rod.position.set(0, (0.03 - K.LBOB) / 2, 0.23);
+  // 막대: 폭 0.03, z 0.185~0.215(고리 속), y +0.03 → 추 중심
+  const lb = K.LBOB - K.H;
+  const rod = mesh(new THREE.BoxGeometry(0.03, lb + 0.03, 0.03), steel());
+  rod.position.set(0, (0.03 - lb) / 2, 0.2);
   rod.name = 'pendulumRod';
   g.add(rod);
-  // 포크 핀: z 0.135~0.217(앞 끝이 막대 뒷면 0.215 속으로 0.002)
-  const pinGeo = lathe(rodProfile(0.02, 0, 0.082, 0.003, 0), 24);
-  pinGeo.rotateX(Math.PI / 2);
-  pinGeo.translate(0, 0, 0.135);
-  const pin = mesh(pinGeo, steel());
-  pin.position.set(0, -K.LPIN, 0);
-  pin.name = 'forkPin';
-  g.add(pin);
-  const bobGeo = lathe(rodProfile(0.15, 0.2, 0.26, 0.004, 0.004), 48);
+  const bobGeo = lathe(rodProfile(0.15, 0.17, 0.23, 0.004, 0.004), 48);
   bobGeo.rotateX(Math.PI / 2);
   const bob = mesh(bobGeo, brass());
-  bob.position.set(0, -K.LBOB, 0);
+  bob.position.set(0, -lb, 0);
   bob.name = 'pendulumBob';
   g.add(bob);
   return g;
