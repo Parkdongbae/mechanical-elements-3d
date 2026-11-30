@@ -184,7 +184,14 @@ export default function buildM340(): MovementModel {
     leaderTo(tag('실린더', v(2.2, 0.75, 0.4)), 'cylinder'),
     leaderTo(tag('펌프 막대', v(-2.45, 1.8, 0.4)), 'pumpRod'),
     leaderTo(tag('받침 E', v(2.3, 2.65, 0.4)), 'wallBracket'),
-    leaderTo(tag('펌프', v(-2.45, 0.7, 0.4)), 'pumpBarrel')
+    leaderTo(tag('펌프', v(-2.45, 0.7, 0.4)), 'pumpBarrel'),
+    // 판화 글자 — 점마다 따로 가리킴(사용자 지적: F·A·C 자리가 헷갈림)
+    leaderTo(tag('D', v(-1.85, 2.75, 0.4)), 'pinD'),
+    leaderTo(tag('B', v(-0.05, 2.8, 0.4)), 'pinB'),
+    leaderTo(tag('F', v(-0.75, 0.62, 0.4)), 'pinF'),
+    leaderTo(tag('A', v(0.3, 2.85, 0.4)), 'pinA'),
+    leaderTo(tag('C', v(0.62, 1.95, 0.4)), 'crossPin'),
+    leaderTo(tag('E', v(1.55, 2.0, 0.4)), 'pinE')
   );
 
   // ── 자세 ──
