@@ -10,6 +10,9 @@ export type ClockKind = 'wall' | 'pocket';
 export type ClockSide = 'movement' | 'dial';
 /** 강조 부품이 아닌 나머지 부품을 어떻게 그릴지 — solid 그대로 / ghost 반투명 / hide 숨김 */
 export type RestMode = 'solid' | 'ghost' | 'hide';
+/** 바늘 보기 — all 전체 / hour 시침 / min 분침 / sec 초침(벽시계는 초 바퀴 = 탈진 바퀴) */
+export type HandSel = 'all' | 'hour' | 'min' | 'sec';
+export type HandId = Exclude<HandSel, 'all'>;
 
 /** 벽시계 부품 키 */
 export type WallPart =
@@ -24,8 +27,11 @@ export type WallPart =
   | 'escWheel' // 탈진 바퀴 + 피니언 + 축
   | 'anchor' // 닻 + 팔레트 + 닻 축
   | 'pendulum' // 진자 막대 + 추
-  | 'motion' // 분침 통(캐논 피니언)·분침 바퀴·시침 바퀴
-  | 'hands' // 시침·분침
+  | 'canon' // 분침 통(캐논 피니언 + 관) — 2번 축 위에서 분침을 실어 돎
+  | 'minWheel' // 분침 바퀴(미뉴트 휠) + 피니언
+  | 'hourWheel' // 시침 바퀴(아워 휠) + 관
+  | 'handHour' // 시침
+  | 'handMin' // 분침
   | 'dial' // 문자판 고리
   | 'frontPlate' // 앞판(문자판 쪽, 은빛)
   | 'backPlate' // 뒷판(투명)
@@ -47,8 +53,12 @@ export type PocketPart =
   | 'bankPins' // 멈춤 핀
   | 'balance' // 밸런스 바퀴 + 원판 + 충격 핀
   | 'hairspring' // 헤어스프링
-  | 'motion'
-  | 'hands' // 시침·분침·초침
+  | 'canon' // 분침 통(캐논 피니언 + 관)
+  | 'minWheel' // 분침 바퀴(미뉴트 휠) + 피니언 + 축
+  | 'hourWheel' // 시침 바퀴(아워 휠) + 관
+  | 'handHour' // 시침
+  | 'handMin' // 분침
+  | 'handSec' // 초침
   | 'dial'
   | 'mainPlate' // 지판(문자판 쪽, 은빛)
   | 'topPlate' // 윗판(투명)
@@ -114,6 +124,8 @@ export interface ClockModel {
   readonly realPeriod: number;
   /** 바퀴열 표(동력 쪽 → 탈진 바퀴 순서) */
   readonly wheels: WheelRow[];
+  /** 문자판에 초침이 있는가(벽시계 없음) */
+  readonly hasSecondHand: boolean;
 
   /** dt = 실제 프레임 시간(초), speed = 실제 속도의 배수, playing = false 면 시계는 멈추고 감기·뒤집기 같은 조작 움직임만 진행 */
   update(dt: number, speed: number, playing: boolean): void;
@@ -134,6 +146,8 @@ export interface ClockModel {
 
   /** 강조 부품 목록과 나머지 부품 처리. focus = null 이면 모두 원래 재질 */
   setFocus(focus: readonly PartKey[] | null, rest: RestMode): void;
+  /** 바늘 보기: 고른 바늘과 그 바늘을 돌리는 바퀴열(탈진 바퀴 → 바늘)만 강조하고 빛낸다. 'all' = 해제(단계 강조로 돌아감) */
+  setHandView(sel: HandSel): void;
   /** 부품이 지금 보이는가(숨김이 아닌가) — 이름표 판정용 */
   partVisible(part: PartKey): boolean;
 

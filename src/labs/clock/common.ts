@@ -6,11 +6,16 @@ import * as THREE from 'three';
 import { brushedMap, brass, microNoiseMap, paint, steel } from '../../models/materials';
 import { involuteOutline } from '../../models/parts/gears';
 import { circlePath, extrude, lathe, mesh, pathFrom, rodProfile, shapeFrom, tubeProfile } from '../../models/parts/geom';
-import type { ClockSide, RestMode } from './types';
+import type { ClockSide, HandId, RestMode } from './types';
 
 export const D2R = Math.PI / 180;
 const TAU = Math.PI * 2;
 export type V2 = [number, number];
+
+/** 바늘 계열 색 — 시침 파랑 · 분침 초록 · 초침 주황빨강 */
+export const HAND_COLORS: Record<HandId, number> = { hour: 0x2f6fe0, min: 0x2fa84f, sec: 0xea5a1f };
+/** 분침 → 시침 감속 기어(분침 통 10 → 분침 바퀴 30, 같은 축 피니언 8 → 시침 바퀴 32 = 12 : 1). 벽시계·회중시계 공통 */
+export const MOTION_WORK = { canon: 10, minWheel: 30, minPinion: 8, hourWheel: 32 } as const;
 
 // ─────────────────────────── 기본 도형 ───────────────────────────
 
@@ -754,6 +759,12 @@ export class PartRegistry<K extends string> {
   private readonly forced = new Set<K>();
   private focus: Set<K> | null = null;
   private rest: RestMode = 'solid';
+  // 바늘 보기: 메시마다 어느 바늘의 경로에 드는지, 어느 바늘 색으로 칠했는지
+  private readonly path = new Map<THREE.Mesh, Set<HandId>>();
+  private readonly tintOf = new Map<THREE.Mesh, HandId>();
+  private readonly tintCache = new Map<string, THREE.Material>();
+  private readonly glowCache = new Map<string, THREE.Material>();
+  private hand: HandId | null = null;
 
   /** obj(메시나 그룹)의 모든 Mesh 자손을 key 에 등록. 이미 다른 키에 등록된 메시는 건너뛴다 */
   add(key: K, ...objs: THREE.Object3D[]): void {
@@ -776,6 +787,37 @@ export class PartRegistry<K extends string> {
       });
     }
     for (const m of added) this.applyMesh(m);
+  }
+
+  /**
+   * (이미 add 로 등록한) objs 의 메시를 바늘 경로에 넣는다. ids = 이 부품이 도는 데 쓰이는 바늘들,
+   * tint = 그 바늘 계열 색으로 칠할 때만(맞물려 도는 부품의 색 구분). null 이면 색은 그대로
+   */
+  route(ids: readonly HandId[], tint: HandId | null, ...objs: THREE.Object3D[]): void {
+    for (const o of objs) {
+      o.traverse((c) => {
+        const m = c as THREE.Mesh;
+        if (!m.isMesh || !this.owner.has(m)) return;
+        let set = this.path.get(m);
+        if (!set) {
+          set = new Set();
+          this.path.set(m, set);
+        }
+        for (const id of ids) set.add(id);
+        if (tint && !this.tintOf.has(m)) {
+          this.tintOf.set(m, tint);
+          const orig = this.origMat.get(m)!;
+          this.origMat.set(m, Array.isArray(orig) ? orig.map((x) => this.tinted(x, tint, m)) : this.tinted(orig, tint, m));
+          this.applyMesh(m);
+        }
+      });
+    }
+  }
+
+  /** 바늘 보기(null = 해제). 해제하면 단계 강조(setFocus)가 다시 적용된다 */
+  setHand(sel: HandId | null): void {
+    this.hand = sel;
+    this.applyAll();
   }
 
   /** 강조 부품 목록과 나머지 처리. focus = null 이면 모두 원래 재질 */
@@ -811,6 +853,13 @@ export class PartRegistry<K extends string> {
     }
     for (const g of this.ghostCache.values()) g.dispose();
     this.ghostCache.clear();
+    for (const g of this.tintCache.values()) g.dispose();
+    this.tintCache.clear();
+    for (const g of this.glowCache.values()) g.dispose();
+    this.glowCache.clear();
+    this.path.clear();
+    this.tintOf.clear();
+    this.hand = null;
     this.meshes.clear();
     this.owner.clear();
     this.origMat.clear();
@@ -822,8 +871,17 @@ export class PartRegistry<K extends string> {
     return this.focus !== null && !this.focus.has(key);
   }
 
+  /** 바늘 보기 중이면 그 바늘 경로 밖, 아니면 단계 강조 밖 */
+  private isOutMesh(m: THREE.Mesh, key: K): boolean {
+    if (this.hand) return !this.path.get(m)?.has(this.hand);
+    return this.isOut(key);
+  }
+
   private restHidden(key: K): boolean {
-    return this.isOut(key) && this.rest === 'hide';
+    if (this.rest !== 'hide') return false;
+    if (!this.hand) return this.isOut(key);
+    // 바늘 보기: 그 키의 메시가 하나도 경로에 없으면 숨김
+    return !(this.meshes.get(key) ?? []).some((m) => this.path.get(m)?.has(this.hand!));
   }
 
   private applyAll(): void {
@@ -842,11 +900,51 @@ export class PartRegistry<K extends string> {
       m.material = orig;
       return;
     }
-    const ghosted = this.isOut(key) && this.rest === 'ghost';
-    m.visible = !forced && !this.restHidden(key);
-    m.material = ghosted ? (Array.isArray(orig) ? orig.map((x) => this.ghostOf(x)) : this.ghostOf(orig)) : orig;
+    const out = this.isOutMesh(m, key);
+    const ghosted = out && this.rest === 'ghost';
+    m.visible = !forced && !(out && this.rest === 'hide');
+    const glow = this.hand !== null && !out ? (this.tintOf.get(m) ?? this.hand) : null;
+    if (ghosted) m.material = Array.isArray(orig) ? orig.map((x) => this.ghostOf(x)) : this.ghostOf(orig);
+    else if (glow) m.material = Array.isArray(orig) ? orig.map((x) => this.glowOf(x, glow)) : this.glowOf(orig, glow);
+    else m.material = orig;
     m.castShadow = ghosted ? false : (m.userData.clkCast as boolean);
     m.renderOrder = ghosted ? 2 : (m.userData.clkOrder as number);
+  }
+
+  /** 바늘 계열 색으로 칠한 복제(바퀴 몸통은 선명하게, 피니언·축은 조금 어둡게, 빨간 표시는 흰색) */
+  private tinted(mat: THREE.Material, id: HandId, m: THREE.Mesh): THREE.Material {
+    const key = `${mat.uuid}:${id}:${m.name}`;
+    let t = this.tintCache.get(key);
+    if (!t) {
+      t = mat.clone();
+      const s = t as THREE.MeshStandardMaterial;
+      if (s.color) {
+        s.color.setHex(m.name === 'mark' ? 0xffffff : HAND_COLORS[id]);
+        if (m.name !== 'wheel' && m.name !== 'hand' && m.name !== 'mark') s.color.multiplyScalar(0.78);
+      }
+      if (m.name === 'hand' && 'metalness' in s) {
+        s.metalness = 0.4;
+        s.roughness = 0.4;
+      }
+      this.tintCache.set(key, t);
+    }
+    return t;
+  }
+
+  /** '지금 도는 중' 은은한 빛 — 재질마다 바늘 색 emissive 를 얹은 복제 */
+  private glowOf(mat: THREE.Material, id: HandId): THREE.Material {
+    const key = `${mat.uuid}:${id}`;
+    let g = this.glowCache.get(key);
+    if (!g) {
+      g = mat.clone();
+      const s = g as THREE.MeshStandardMaterial;
+      if (s.emissive) {
+        s.emissive.setHex(HAND_COLORS[id]);
+        s.emissiveIntensity = 0.5;
+      }
+      this.glowCache.set(key, g);
+    }
+    return g;
   }
 
   /** 원래 재질 하나당 하나만 만들어 캐시한 반투명 복제 */
@@ -858,6 +956,7 @@ export class PartRegistry<K extends string> {
       g.opacity = 0.14;
       g.depthWrite = false;
       const s = g as THREE.MeshStandardMaterial;
+      if (s.emissive) s.emissiveIntensity = 0;
       if ('metalness' in s) {
         s.metalness = 0.25;
         s.roughness = 0.6;

@@ -1,7 +1,8 @@
 // 탐구 실험 — 탈진기 시계(진자 벽시계·회중시계) 화면 문구. 계획서 docs/clock-lab-plan.md 5·6절.
 // 화면에 보이는 글자는 모두 여기에 모은다(EscapementClock.ts 는 이 값을 가져다 쓴다).
 
-import type { ClockKind, ClockSide, PartKey, RestMode } from './types';
+import { MOTION_WORK } from './common';
+import type { ClockKind, ClockSide, HandSel, PartKey, RestMode, WheelRow } from './types';
 
 export interface StageDef {
   /** 단계 버튼 글자(6자 이내) */
@@ -45,7 +46,7 @@ export const STAGES: Record<ClockKind, StageDef[]> = {
       short: '바퀴열',
       title: '③ 바퀴열',
       body: '큰 바퀴가 작은 피니언을 돌릴 때마다 점점 빨라져요. 대륜은 12시간에 한 바퀴, 2번 바퀴는 1시간, 3번 바퀴는 7.5분, 탈진 바퀴는 1분에 한 바퀴 돌아요.',
-      look: '큰 바퀴에서 작은 피니언으로 갈수록 빨라져요: 12시간, 1시간, 7.5분, 1분.',
+      look: '큰 바퀴에서 작은 피니언으로 갈수록 빨라져요: 12시간, 1시간, 7.5분, 1분. 아래 ‘바늘 보기’로 시침·분침·초침을 따라가 보세요.',
       focus: ['great', 'centre', 'third', 'escWheel'],
       side: 'dial'
     },
@@ -70,8 +71,8 @@ export const STAGES: Record<ClockKind, StageDef[]> = {
       short: '분침·시침',
       title: '⑥ 분침과 시침',
       body: '2번 바퀴 축에 분침이 달려 1시간에 한 바퀴 돌아요. 분침 통과 두 바퀴가 속도를 12분의 1로 줄여 시침을 돌려요. 분침 돌리기를 누르고 있으면 시각을 맞출 수 있어요.',
-      look: '분침이 한 바퀴 돌 때 시침은 12분의 1 바퀴만 돌아요.',
-      focus: ['motion', 'hands', 'dial', 'centre'],
+      look: '분침이 한 바퀴 돌 때 시침은 12분의 1 바퀴만 돌아요. ‘바늘 보기’로 바늘마다 도는 바퀴를 가려 보세요.',
+      focus: ['canon', 'minWheel', 'hourWheel', 'handHour', 'handMin', 'dial', 'centre'],
       side: 'dial',
       action: 'hands'
     },
@@ -79,7 +80,7 @@ export const STAGES: Record<ClockKind, StageDef[]> = {
       short: '전체 보기',
       title: '⑦ 전체 보기',
       body: '추에서 바늘까지 힘이 흐르는 길을 한눈에 볼 수 있어요. 추가 통과 대륜을 돌리고, 바퀴열을 지나 탈진 바퀴와 닻, 진자로 이어져요. 앞면·뒷면 버튼으로 시계를 돌려 보세요.',
-      look: '추에서 바늘까지 힘이 이어지는 길을 한눈에 봐요.',
+      look: '추에서 바늘까지 힘이 이어지는 길을 한눈에 봐요. ‘바늘 보기’로 바늘 하나의 길만 따라가 볼 수도 있어요.',
       focus: null,
       side: 'movement'
     }
@@ -106,7 +107,7 @@ export const STAGES: Record<ClockKind, StageDef[]> = {
       short: '바퀴열',
       title: '③ 바퀴열',
       body: '통에서 탈진 바퀴로 갈수록 바퀴가 점점 빨라져요. 태엽통은 8시간, 2번 바퀴는 1시간, 3번 바퀴는 7.5분에 한 바퀴 돌아요. 4번 바퀴는 1분, 탈진 바퀴는 8초에 한 바퀴예요.',
-      look: '8시간, 1시간, 7.5분, 1분, 8초로 점점 빨라져요.',
+      look: '8시간, 1시간, 7.5분, 1분, 8초로 점점 빨라져요. 아래 ‘바늘 보기’로 시침·분침·초침을 따라가 보세요.',
       focus: ['barrel', 'centre', 'third', 'fourth', 'escWheel'],
       side: 'movement'
     },
@@ -131,8 +132,8 @@ export const STAGES: Record<ClockKind, StageDef[]> = {
       short: '바늘',
       title: '⑥ 바늘',
       body: '4번 바퀴 축에 작은 초침이 달려 1분에 한 바퀴 돌아요. 2번 바퀴 축의 분침은 1시간에 한 바퀴 돌고, 시침은 그 12분의 1 빠르기로 돌아요. 분침 돌리기를 누르고 있으면 시각을 맞출 수 있어요.',
-      look: '4번 바퀴가 초침, 2번 바퀴가 분침이고, 12분의 1로 줄여 시침을 돌려요.',
-      focus: ['motion', 'hands', 'dial', 'centre', 'fourth'],
+      look: '4번 바퀴가 초침, 2번 바퀴가 분침이고, 12분의 1로 줄여 시침을 돌려요. ‘바늘 보기’로 바늘마다 도는 바퀴를 가려 보세요.',
+      focus: ['canon', 'minWheel', 'hourWheel', 'handHour', 'handMin', 'handSec', 'dial', 'centre', 'fourth'],
       side: 'dial',
       action: 'hands'
     },
@@ -140,7 +141,7 @@ export const STAGES: Record<ClockKind, StageDef[]> = {
       short: '전체 보기',
       title: '⑦ 전체 보기',
       body: '태엽에서 바늘까지 힘이 흐르는 길을 한눈에 볼 수 있어요. 태엽통이 바퀴열을 돌려 탈진 바퀴에 힘을 보내고, 레버와 밸런스가 그 힘을 이 하나씩 끊어서 내보내요. 앞면·뒷면 버튼으로 시계를 돌려 보세요.',
-      look: '태엽에서 바늘까지 힘이 이어지는 길을 한눈에 봐요.',
+      look: '태엽에서 바늘까지 힘이 이어지는 길을 한눈에 봐요. ‘바늘 보기’로 바늘 하나의 길만 따라가 볼 수도 있어요.',
       focus: null,
       side: 'movement'
     }
@@ -218,6 +219,12 @@ export const TXT = {
   handsFwd: '분침 돌리기 ▶',
   handsBack: '◀ 거꾸로',
   handsHint: '누르고 있는 동안 분침이 돌아가요.',
+  handLabel: '바늘 보기',
+  handGroup: '바늘 보기: 어느 바늘을 돌리는 바퀴를 밝힐지 고르기',
+  hand: { all: '전체', hour: '시침', min: '분침', sec: '초침' } as Record<HandSel, string>,
+  lapse: '시간 빨리 보기',
+  lapseHint: '분침을 손으로 돌리듯 시각을 빨리 보내요. 바퀴열은 그대로 가요.',
+  handColor: { hour: '파랑', min: '초록', sec: '주황' } as Record<string, string>,
   stWind: '감긴 양',
   stState: '상태',
   stHolder: '잡은 팔레트',
@@ -247,4 +254,79 @@ export function fmtTurn(sec: number): string {
   if (sec >= 3600) return `${num(sec / 3600)}시간`;
   if (sec >= 60) return `${num(sec / 60)}분`;
   return `${num(sec)}초`;
+}
+
+// ───────────────────────── 바늘 보기 ─────────────────────────
+
+/** 바늘 보기가 켜지는 단계(0부터) — 바퀴열이 보이는 ③ 바퀴열·⑥ 바늘·⑦ 전체 보기 */
+export const HAND_STAGES: readonly number[] = [2, 5, 6];
+export const HAND_SELS: HandSel[] = ['all', 'hour', 'min', 'sec'];
+/** 시간 빨리 보기에서 분침을 돌리는 빠르기(setHandsTurn rate) — 시침이 한 바퀴 15초 안팎으로 돈다 */
+export const LAPSE_RATE: Record<ClockKind, number> = { wall: 4, pocket: 1 };
+
+const nf = (v: number): string => {
+  return String(Math.round(v * 100) / 100);
+};
+
+/** 탈진 바퀴에서 rows[target] 바퀴까지 맞물림 잇수 비 — 맞물림마다 (큰 바퀴 잇수 ÷ 그 앞 피니언 잇수) */
+function gearPath(rows: WheelRow[], target: number): { text: string; total: number; names: string[] } {
+  const names: string[] = [];
+  const parts: string[] = [];
+  let total = 1;
+  for (let j = rows.length - 1; j > target; j--) {
+    const big = rows[j - 1]!;
+    const pin = rows[j]!.pinion;
+    if (pin <= 0) break;
+    parts.push(`${big.teeth}÷${pin}`);
+    total *= big.teeth / pin;
+    names.push(big.name);
+  }
+  return { text: parts.join(' × '), total, names };
+}
+
+export interface HandInfo {
+  /** 한 줄 설명 */
+  line: string;
+  /** 실제 잇수 비(경로와 계산) */
+  ratio: string;
+}
+
+/** 고른 바늘의 설명 — 잇수는 모형의 바퀴열 표(wheels)와 분침 → 시침 기어(MOTION_WORK)에서 계산 */
+export function handInfo(kind: ClockKind, sel: HandSel, rows: WheelRow[]): HandInfo | null {
+  if (sel === 'all') return null;
+  const esc = rows.length - 1;
+  const name = (i: number): string => rows[i]!.name;
+  const find = (n: string): number => rows.findIndex((r) => r.name === n);
+  const c2 = find('2번 바퀴');
+  const mw = MOTION_WORK;
+  if (sel === 'sec') {
+    if (kind === 'wall') {
+      const e = rows[esc]!;
+      const per = e.secPerTurn / e.teeth;
+      return {
+        line: `초침: 이 시계에는 초침이 없어서 탈진 바퀴(이 ${e.teeth})가 초 바퀴예요. ${fmtTurn(e.secPerTurn)}에 한 바퀴 돌아요.`,
+        ratio: `닻이 이를 ${nf(per)}초에 하나씩 보내서 ${e.teeth} × ${nf(per)}초 = ${fmtTurn(e.secPerTurn)}`
+      };
+    }
+    const f = find('4번 바퀴');
+    const g = gearPath(rows, f);
+    return {
+      line: `초침: 4번 바퀴(이 ${rows[f]!.teeth})가 ${fmtTurn(rows[f]!.secPerTurn)}에 한 바퀴 — 초침이 같은 축에서 함께 돌아요.`,
+      ratio: `${name(esc)} ${fmtTurn(rows[esc]!.secPerTurn)} → ${g.text} = ${nf(g.total)} : 1 → 4번 바퀴 ${fmtTurn(rows[f]!.secPerTurn)}`
+    };
+  }
+  const g = gearPath(rows, c2);
+  const base = rows.slice(c2).reverse().map((r) => r.name).join(' → ');
+  if (sel === 'min') {
+    return {
+      line: `분침: 2번 바퀴(이 ${rows[c2]!.teeth})가 ${fmtTurn(rows[c2]!.secPerTurn)}에 한 바퀴 — 분침 통에 꽂힌 분침이 함께 돌아요.`,
+      ratio: `${base}, ${g.text} = ${nf(g.total)} : 1`
+    };
+  }
+  const a = mw.minWheel / mw.canon;
+  const b = mw.hourWheel / mw.minPinion;
+  return {
+    line: `시침: 분침 바퀴(미뉴트 휠) → 시침 바퀴(아워 휠) ${nf(a * b)} : 1 로 줄여 12시간에 한 바퀴 돌아요.`,
+    ratio: `${base}에 이어서 분침 통 ${mw.canon} → 분침 바퀴 ${mw.minWheel}(${nf(a)} : 1), 같은 축 피니언 ${mw.minPinion} → 시침 바퀴 ${mw.hourWheel}(${nf(b)} : 1) = ${nf(a * b)} : 1`
+  };
 }

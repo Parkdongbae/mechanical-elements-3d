@@ -54,10 +54,16 @@ export default function buildM403(): MovementModel {
   // ── 밑그림 선: 현 · 화살 · 비스듬한 선 둘 — 한 메시 ──
   const apexY = K.P1[1] + K.H; // 꼭대기 2.39
   const LX0 = K.C / 2 - 0.03; // 현은 양 끝 0.03 비움
-  const segs = [
-    bar(-LX0, K.P1[1], LX0, K.P1[1], 0.006, K.PAPER_TOP, K.LINE_TOP),
-    bar(0, K.P1[1], 0, apexY - 0.03, 0.006, K.PAPER_TOP, K.LINE_TOP)
-  ];
+  // 현·화살은 따로 메시로 — 이름표가 각각을 가리키게(사용자 지적)
+  const chordOnly = mesh(bar(-LX0, K.P1[1], LX0, K.P1[1], 0.006, K.PAPER_TOP, K.LINE_TOP), paint(0x8a8a8a));
+  chordOnly.name = 'chordOnly';
+  chordOnly.castShadow = false;
+  g.add(chordOnly);
+  const sagitta = mesh(bar(0, K.P1[1] + 0.008, 0, apexY - 0.03, 0.006, K.PAPER_TOP, K.LINE_TOP), paint(0x8a8a8a));
+  sagitta.name = 'sagitta';
+  sagitta.castShadow = false;
+  g.add(sagitta);
+  const segs: THREE.BufferGeometry[] = [];
   for (const sx of [-1, 1] as const) {
     // P1/P2 → 꼭대기 선을 양 끝에서 0.03 씩 줄인 선분
     const ax = sx * (K.C / 2) - 0.03 * sx * K.SB;
@@ -131,7 +137,8 @@ export default function buildM403(): MovementModel {
     leaderTo(tag('비스듬한 자', v(-1.45, 2.95, 0.1)), 'rule1'),
     leaderTo(tag('연필', v(0.0, 3.05, 0.1)), 'pencilBody'),
     leaderTo(tag('그려진 원호', v(1.45, 2.95, 0.1)), 'trace'),
-    leaderTo(tag('현과 화살', v(-1.45, 0.45, 0.1)), 'chordLine'),
+    leaderTo(tag('현 c', v(-0.5, 1.62, 0.1)), 'chordOnly'),
+    leaderTo(tag('화살 h', v(0.42, 2.22, 0.1)), 'sagitta'),
     leaderTo(tag('버팀 자', v(0.0, 0.4, 0.1)), 'brace'),
     leaderTo(tag('현 끝 핀', v(1.45, 0.45, 0.1)), 'pin2')
   );
