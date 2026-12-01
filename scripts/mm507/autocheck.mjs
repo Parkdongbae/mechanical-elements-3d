@@ -2083,6 +2083,31 @@ async function checkOne(browser, page, n) {
     const analyzeArg = { decl: process.env.AUTOCHECK_DEBUG ? { ...decl, __debug: true } : decl, times };
     await openPage(baseUrl);
     res = await page.evaluate(pageAnalyze, analyzeArg);
+    // 요즘 기계 100: 0단계 밖의 단계도 하나씩 열어 박힘·뜬 부품·로드를 본다(단계마다 보이는 부품이 다르다)
+    if (MD) {
+      try {
+        const stages = await page.evaluate(() => (window.__mm.model.stages ?? []).length);
+        const bad = [];
+        for (let i = 1; i < stages; i++) {
+          await openPage(`${baseUrl}&stage=${i}`);
+          const r = await page.evaluate(pageAnalyze, analyzeArg);
+          // 0단계가 닫힌 겉모습이면 움직이는 부품이 안 보일 수 있다 — 다른 단계에서 움직이면 통과로 본다
+          const m0 = res.checks.find((c) => c.id === 'motion' && c.status === 'fail');
+          const mi = r.checks.find((c) => c.id === 'motion' && c.status === 'pass');
+          if (m0 && mi) Object.assign(m0, { status: 'pass', detail: `0단계에는 움직이는 부품이 안 보이고 ${i}단계에서 움직임 — ${mi.detail}` });
+          for (const c of r.checks) {
+            if (!['load', 'overlap', 'float'].includes(c.id) || (c.status !== 'fail' && c.status !== 'warn')) continue;
+            bad.push(c.status);
+            res.checks.push({ ...c, id: `st${i}:${c.id}`, name: `[단계 ${i}] ${c.name}` });
+          }
+        }
+        const st = bad.includes('fail') ? 'fail' : bad.length ? 'warn' : 'pass';
+        res.checks.push({ id: 'stages', name: '단계별 박힘·뜬 부품', status: st, detail: `1~${stages - 1}단계를 검사함 — ${bad.length ? `이상 ${bad.length}건(위 st 항목)` : '이상 없음'}` });
+      } catch (e) {
+        res.checks.push({ id: 'stages', name: '단계별 박힘·뜬 부품', status: 'fail', detail: `단계별 검사 실패: ${String(e.message ?? e).slice(0, 300)}` });
+      }
+      await openPage(baseUrl);
+    }
     // 요즘 기계 100: 조작 표본마다 controlStage 단계에서 &stage=&ctl= 로 다시 돌린다
     if (MD && Array.isArray(decl.controls) && decl.controls.length) {
       try {
@@ -2095,6 +2120,8 @@ async function checkOne(browser, page, n) {
           await openPage(`${baseUrl}&stage=${cs}&ctl=${encodeURIComponent(ctl)}`);
           const r = await page.evaluate(pageAnalyze, analyzeArg);
           for (const c of r.checks) {
+            // 값을 고정한 자세에서는 부품이 멈춰 있는 것이 맞는 모델이 있다(수도꼭지 등) — 움직임은 자동 상태에서만 본다
+            if (c.id === 'motion') continue;
             if (c.status === 'fail' || c.status === 'warn') {
               bad.push(c.status);
               res.checks.push({ ...c, id: `ctl${k}:${c.id}`, name: `[조작 ${ctl.replace(/:/g, '=')}] ${c.name}` });

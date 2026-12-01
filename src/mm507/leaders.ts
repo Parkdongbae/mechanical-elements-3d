@@ -15,6 +15,8 @@ interface Leader {
   tag: THREE.Sprite;
   target: THREE.Mesh;
   local: THREE.Vector3;
+  /** 제자리에서 도는 둥근 부품: 처음 고른 자리(root 로컬)에 선 끝을 고정한다(tag.userData.leaderStill = true). 없으면 null */
+  still: THREE.Vector3 | null;
   line: THREE.Line;
   dot: THREE.Points;
   pos: THREE.BufferAttribute;
@@ -201,12 +203,13 @@ export class TagLeaders {
       }
       if (!target) continue;
       const local = target.worldToLocal(bestHit.clone());
-      this.items.push(this.makeLeader(tag, target, local));
+      const still = tag.userData.leaderStill === true ? root.worldToLocal(bestHit.clone()) : null;
+      this.items.push(this.makeLeader(tag, target, local, still));
     }
     this.update();
   }
 
-  private makeLeader(tag: THREE.Sprite, target: THREE.Mesh, local: THREE.Vector3): Leader {
+  private makeLeader(tag: THREE.Sprite, target: THREE.Mesh, local: THREE.Vector3, still: THREE.Vector3 | null): Leader {
     const geo = new THREE.BufferGeometry();
     const pos = new THREE.BufferAttribute(new Float32Array(6), 3);
     geo.setAttribute('position', pos);
@@ -231,7 +234,7 @@ export class TagLeaders {
       o.userData.noAO = true;
       this.group.add(o);
     }
-    return { tag, target, local, line, dot, pos, dotPos };
+    return { tag, target, local, still, line, dot, pos, dotPos };
   }
 
   setVisible(on: boolean): void {
@@ -251,7 +254,8 @@ export class TagLeaders {
     for (const it of this.items) {
       const show = shownInWorld(it.tag) && shownInWorld(it.target);
       it.tag.getWorldPosition(_a);
-      _b.copy(it.local).applyMatrix4(it.target.matrixWorld);
+      if (it.still) _b.copy(it.still).applyMatrix4(this.root.matrixWorld);
+      else _b.copy(it.local).applyMatrix4(it.target.matrixWorld);
       const ok = show && _a.distanceTo(_b) > MIN_LEN;
       it.line.visible = ok;
       it.dot.visible = ok;

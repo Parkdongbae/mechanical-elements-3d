@@ -243,7 +243,7 @@ if (modeArg && MODE_CTORS[modeArg]) {
   load
     .then((m) => {
       mmModel = m;
-      shadow(m.group);
+      if (!isMd) shadow(m.group); // 요즘 기계 100 은 앱처럼 모델이 정한 그림자를 그대로 쓴다
       sceneMgr.add(m.group);
       // 이름표: 레이어 1(화살표)은 켠 채 두고 이름표만 토글. 이름표 없는 모델은 경고(지시서 18 5-2)
       sceneMgr.setLabelsVisible(true);
