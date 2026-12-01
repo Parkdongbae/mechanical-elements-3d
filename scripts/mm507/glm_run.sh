@@ -82,6 +82,26 @@ If a part is missing from the kit, implement it ONLY in a new file src/mm507/kit
 VERIFY: node scripts/mm507/sheetlint.mjs $NUM  must show fail 0 ; npx tsc --noEmit must show no error in k$N.ts. Do not write the model file.
 $COMMON"
     ;;
+  md[0-9]*)
+    NUM=$((10#${TASK#md})); N=$(printf "%03d" "$NUM")
+    EXTRA=""
+    [ -f "shots/mm/log/mdreq$NUM.txt" ] && EXTRA="EXTRA NOTES FROM THE DIRECTOR (must follow):
+$(cat "shots/mm/log/mdreq$NUM.txt")"
+    PROMPT="TASK: implement ONE 3D model of the 'Modern Machines 100' (요즘 기계 100) part: number $NUM. All on-screen text and comments are Korean.
+READ, in this order:
+ 1. docs/modern100-guide.md — the production rules. Follow all of them.
+ 2. docs/modern100-sheets/$N.md — the design sheet; its numbers are the ground truth. Implement it exactly.
+ 3. src/modern100/types.ts, then two finished examples: src/modern100/models/d010.ts and src/modern100/models/d006.ts (structure, stages, labels, notes), and the kit files the sheet mentions (src/modern100/kit/, src/mm507/kit/, src/models/parts/geom.ts, src/models/materials.ts). Those shared files are READ-ONLY.
+WRITE src/modern100/models/d$N.ts (default export ModernBuilder; registry.ts registers it automatically) and, only if needed, src/modern100/kit/k$N.ts. At the end of docs/modern100-sheets/$N.md add a section '## 제작 결과 (GLM)'. Touch nothing else (never catalog.json). Put test scripts and pictures only in shots/md/d$N/.
+Do not add fake parts or markers to silence a checker warning; explain the warning instead.
+VERIFY:
+ - npx tsc --noEmit (no error in your files).
+ - node scripts/mm507/autocheck.mjs $NUM --set md --base http://localhost:5273/ --out shots/md/auto   must end with fail 0.
+ - take screenshots (node scripts/shot.mjs \"preview.html?md=$NUM&stage=S&t=T&ui=0&leaders=1\" shots/md/d$N/sS-T.png 6000 960 720) for every stage S at 3 or more times including the loop end, look at them if you can view images, and fix problems. No CONSOLE ERRORS.
+Report the final autocheck line and what you could not check.
+$EXTRA
+$COMMON"
+    ;;
   x[0-9]*)
     NUM=$((10#${TASK#x})); N=$(printf "%03d" "$NUM")
     REQ="$(cat "shots/mm/log/x$NUM.txt")"
