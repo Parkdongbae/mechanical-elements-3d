@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
 import { Rope, displayStand, leaderTo, pulley, ropeAround, shaftZ, tag } from '../kit';
-import { flowArrow479 } from '../kit/k479';
+import { VX479 as VX, flowArrow479, gasValve479, valveOpen479 } from '../kit/k479';
 import { copper, darkSteel, glass, glow, paint, steel } from '../../models/materials';
 import { extrude, lathe, merge, mesh, shapeFrom, tubeProfile, type V2 } from '../../models/parts/geom';
 import { setMM } from '../kit/mm';
@@ -40,16 +40,6 @@ function plane(x0: number, x1: number, y0: number, y1: number, z: number): THREE
 /** 닫힌 식 운동: tc = t mod 10, g(s) = s − sin(2πs)/(2π) */
 const g01 = (s: number): number => s - (Math.sin(2 * Math.PI * s)) / (2 * Math.PI);
 
-/** 밸브 가운데 |x| · 여닫는 데 걸리는 시간 */
-const VX = 1.32;
-const TV = 0.5;
-const ease = (x: number): number => {
-  const c = Math.min(1, Math.max(0, x));
-  return c * c * (3 - 2 * c);
-};
-/** 시작 시각 t0 부터 4 초 동안 일하는 밸브의 열린 정도(0 닫힘 ~ 1 열림) */
-const valveOpen = (tc: number, t0: number): number => ease((tc - t0) / TV) * (1 - ease((tc - t0 - 4 + TV) / TV));
-
 interface S479 {
   tc: number;
   U: number;
@@ -74,8 +64,8 @@ function state479(t: number): S479 {
     ys,
     yc: 4.21 - ys,
     th: (ys - Y_LOW) / RC,
-    vIn: valveOpen(tc, 0),
-    vOut: valveOpen(tc, 5),
+    vIn: valveOpen479(tc, 0),
+    vOut: valveOpen479(tc, 5),
     qIn: n + (tc < 4 ? g01(tc / 4) : 1),
     qOut: n + (tc < 5 ? 0 : tc < 9 ? g01((tc - 5) / 4) : 1)
   };
@@ -252,74 +242,12 @@ export default function buildM479(): MovementModel {
   pipeFlanges.name = 'pipeFlanges';
   g.add(pipeFlanges);
 
-  // ── 밸브 둘(보충): 앞을 잘라 속이 보이는 몸통 + 홈 뚫린 마개 + 손잡이 ──
-  // 마개의 홈이 관과 나란하면 열림, 90° 돌면 마개가 관을 막는다. 손잡이는 홈과 나란하다
-  const arcShape = (a0: number, a1: number, r0: number, r1: number): THREE.Shape => {
-    const sh = new THREE.Shape();
-    sh.absarc(0, 0, r1, a0, a1, false);
-    sh.absarc(0, 0, r0, a1, a0, true);
-    sh.closePath();
-    return sh;
-  };
-  const discZ = (r: number, z0: number, z1: number): THREE.BufferGeometry => {
-    const c = new THREE.CylinderGeometry(r, r, z1 - z0, 48);
-    c.rotateX(Math.PI / 2);
-    c.translate(0, 0, (z0 + z1) / 2);
-    return c;
-  };
-  const exZ = (sh: THREE.Shape, z0: number, z1: number): THREE.BufferGeometry => {
-    const e = extrude(sh, z1 - z0, 0, 32);
-    e.translate(0, 0, (z0 + z1) / 2);
-    return e;
-  };
-  const mkValve = (side: 1 | -1): THREE.Group => {
-    const tagName = side < 0 ? 'In' : 'Out';
-    const grp = new THREE.Group();
-    grp.name = `valve${tagName}`;
-    grp.position.set(side * VX, 0.27, 0);
-    const gap = (42 * Math.PI) / 180; // 관이 드나드는 틈
-    const body = mesh(
-      merge([
-        exZ(arcShape(gap, Math.PI - gap, 0.082, 0.108), 0.3, 0.42),
-        exZ(arcShape(Math.PI + gap, 2 * Math.PI - gap, 0.082, 0.108), 0.3, 0.42),
-        discZ(0.108, 0.288, 0.302),
-        box(-0.06, 0.06, -0.092, -0.075, 0.3, 0.418).translate(0, -0.012, 0)
-      ]),
-      darkSteel()
-    );
-    body.name = `valveBody${tagName}`;
-    const plug = new THREE.Group();
-    plug.name = `valvePlug${tagName}`;
-    const cut = Math.asin(0.036 / 0.077);
-    const seg = (up: 1 | -1): THREE.Shape => {
-      const sh = new THREE.Shape();
-      const a0 = up > 0 ? cut : Math.PI + cut;
-      sh.absarc(0, 0, 0.077, a0, a0 + Math.PI - 2 * cut, false);
-      sh.closePath();
-      return sh;
-    };
-    const plugMesh = mesh(merge([exZ(seg(1), 0.31, 0.414), exZ(seg(-1), 0.31, 0.414)]), paint(0xf2d23c));
-    plugMesh.name = `valveCock${tagName}`;
-    // 홈 뒤판은 짙은 색이라 홈이 또렷하다
-    const plugBack = mesh(discZ(0.077, 0.304, 0.313), paint(0x5a3a20));
-    plugBack.name = `valveBack${tagName}`;
-    // 열렸을 때 손잡이는 탱크 쪽으로 눕는다
-    const d = -side;
-    const lever = mesh(
-      merge([
-        box(-0.014, 0.014, 0.042, 0.07, 0.41, 0.462),
-        box(Math.min(-0.016 * d, 0.26 * d), Math.max(-0.016 * d, 0.26 * d), 0.036, 0.076, 0.458, 0.486)
-      ]),
-      paint(side < 0 ? 0x2fae5a : 0xd8432f)
-    );
-    lever.name = `valveLever${tagName}`;
-    plug.add(plugMesh, plugBack, lever);
-    grp.add(body, plug);
-    g.add(grp);
-    return plug;
-  };
-  const plugIn = mkValve(-1);
-  const plugOut = mkValve(1);
+  // 밸브 둘(보충): 속이 보이는 손잡이 밸브(키트)
+  const valveIn = gasValve479(-1, 'In');
+  const valveOut = gasValve479(1, 'Out');
+  g.add(valveIn.group, valveOut.group);
+  const plugIn = valveIn.plug;
+  const plugOut = valveOut.plug;
 
   // 도르래 축 둘(뒤판에서 나옴) + 도르래 둘
   const axleL = shaftZ(-0.84, PULLEY_Y, 0.56, 0.026);

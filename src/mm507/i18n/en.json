@@ -5619,6 +5619,7 @@
   "홈을 닫는 장치는 없어서 늘 열려 있다. 평소에는 물이 이 홈으로 넘쳐 흐른다. 홈으로 나가는 물보다 들어오는 물이 많아지면, 홈이 열려 있어도 물이 차오른다": "Nothing closes the notch, so it is always open. Normally the water flows out over this notch. When more water comes in than goes out through the notch, the water rises even though the notch is open",
   "힘의 비는 홈이 없는 판으로 셈했다. 넘치는 물의 두께와 빠르기는 보기 쉽게 어림한 값이다": "The force ratio was calculated for a gate without the notch. The thickness and speed of the overflowing water are rough values chosen to be easy to see",
   "밸브는 가스의 흐름을 여닫고, 추는 가스의 압력을 정한다. 들어오는 가스가 나가는 가스보다 많으면 통이 올라가고, 적으면 내려간다": "The valves open and close the flow of gas, and the weights set the gas pressure. When more gas comes in than goes out, the drum rises; when less comes in, it falls",
-  "원문과 판화에는 밸브가 없다. 가스를 넣고 빼는 것을 조절하는 모습을 보이려고 보충했고, 알아보기 쉽게 두 밸브를 번갈아 연다": "The text and the engraving show no valves. They were added to show how the gas going in and out can be controlled, and the two valves are opened in turn to make this easy to see"
+  "원문과 판화에는 밸브가 없다. 가스를 넣고 빼는 것을 조절하는 모습을 보이려고 보충했고, 알아보기 쉽게 두 밸브를 번갈아 연다": "The text and the engraving show no valves. They were added to show how the gas going in and out can be controlled, and the two valves are opened in turn to make this easy to see",
+  "밸브는 가스의 흐름을 여닫는다. 들어오는 가스가 나가는 가스보다 많으면 통이 올라가고, 적으면 내려간다": "The valves open and close the flow of gas. When more gas comes in than goes out, the drum rises; when less comes in, it falls"
  }
 }
