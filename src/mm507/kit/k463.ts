@@ -154,6 +154,69 @@ export function waterDown463(psi: number): V2[] {
   return dedupe([[b1[0], 0.422], [1.93, 0.422], [1.93, 0.62], f1, b2, b1]);
 }
 
+/** 홈 바닥(놋쇠 턱 위)·문짝 꼭대기의 로컬 높이 */
+export const SILL463 = 0.404;
+export const TOP463 = 1.042;
+
+/**
+ * 시간 t 에 턱(로컬 높이 u0)을 넘는 물: 턱 위 깊이 h(0 이면 안 넘침), 나오는 곳의 아래 점 B·위 점 T, 빠르기 v.
+ * 깊을수록 두껍고 빠르게(두께 0.8h, 빠르기 0.7 + h — 보기 쉽게 어림한 값)
+ */
+export function spill463(t: number, u0: number): { h: number; B: V2; T: V2; v: number } {
+  const phi = phi463(t);
+  const x = HW + 0.005;
+  const B = rotU463(x, u0, phi);
+  const crest = rotU463(-HW, u0, phi)[1]; // 기울면 왼쪽 모서리가 더 높다
+  const h = Math.max(0, level463(t) - crest);
+  const yT = Math.max(B[1], crest + 0.8 * h);
+  const uT = (yT - PU[1] + x * Math.sin(phi)) / Math.cos(phi);
+  return { h, B, T: rotU463(x, uT, phi), v: 0.7 + h };
+}
+
+/** 턱을 넘어 포물선으로 떨어지는 물줄기의 옆모습(세계). 나온 때의 자세로 떨어지므로 문짝이 돌 때도 이어진다. 없으면 빈 배열 */
+export function nappe463(t: number, u0: number): V2[] {
+  const END = 0.618; // 아래쪽 수면 0.62 에 0.002 묻음
+  const trace = (key: 'B' | 'T'): V2[] => {
+    const out: V2[] = [];
+    for (let k = 0; k <= 52; k++) {
+      const tau = k * 0.0125;
+      const q = spill463(t - tau, u0);
+      if (q.h < 0.004) {
+        if (out.length > 0) break;
+        continue;
+      }
+      const p: V2 = [q[key][0] + q.v * tau, q[key][1] - 4.9 * tau * tau];
+      const last = out[out.length - 1];
+      if (p[1] <= END) {
+        if (last !== undefined) {
+          const f = (last[1] - END) / (last[1] - p[1]);
+          out.push([last[0] + (p[0] - last[0]) * f, END]);
+        }
+        break;
+      }
+      out.push(p);
+    }
+    return out;
+  };
+  const low = trace('B');
+  const up = trace('T');
+  if (low.length < 2 || up.length < 2) return [];
+  const pts: V2[] = [...low, ...up.reverse()];
+  const now = spill463(t, u0);
+  if (now.h >= 0.004) {
+    // 턱 위를 지나는 부분 — 물 위쪽 물과 이어진다
+    const phi = phi463(t);
+    const H = level463(t);
+    const xl = -HW + K463.BURY;
+    const ue = Math.min(TU - K463.BURY, (H - PU[1] - HW * Math.sin(phi)) / Math.cos(phi));
+    const e1 = rotU463(xl, ue, phi);
+    pts.push([e1[0], H]);
+    if (ue > u0) pts.push(e1);
+    pts.push(rotU463(xl, u0, phi));
+  }
+  return dedupe(pts);
+}
+
 /** 흐름 화살표: 관 r 0.015 + 끝 원뿔(r 0.04, 길이 0.10). 지시선 대상에서 빠지게 kind 'arrow' */
 export function flowArrow463(points: THREE.Vector3[], color: number, r = 0.015): THREE.Group {
   const g = new THREE.Group();

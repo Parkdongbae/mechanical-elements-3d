@@ -1,6 +1,7 @@
 // 463 자동 둑과 배수문 — 두 문짝이 가운데보다 아래의 축에서 돌고, 물이 높아지면 위 문짝이 스스로 넘어가
 // 닿은 채 아래 문짝을 반대로 밀어 바닥에 흙 씻는 길을 연다. 물이 줄면 저절로 닫힌다.
 // 수위 H(t) 하나만 시간표, 문짝 각 φ·ψ·물 다각형·물줄기·흙 모두 t 만의 식(키트 kit/k463.ts).
+// 사용자 지적: 열린 홈이 물을 막는 것처럼 보였다 → 물이 깊을수록 홈으로 두껍고 빠르게, 꼭대기를 넘으면 꼭대기로도 물줄기가 이어져 쏟아진다.
 // 설계표 docs/mm507-sheets/463.md
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
@@ -8,14 +9,15 @@ import { displayStand, leaderTo, setMM, tag } from '../kit';
 import {
   DEG463,
   K463,
+  SILL463,
+  TOP463,
   flowArrow463,
   inLower463,
   inUpper463,
   leaf463,
-  level463,
-  phi463,
-  rotU463,
+  nappe463,
   silt463,
+  spill463,
   waterDown463,
   waterUp463
 } from '../kit/k463';
@@ -178,8 +180,27 @@ export default function buildM463(): MovementModel {
   const backMat = paint(0x7cc0f2);
   const upBack = named(mesh(new THREE.BufferGeometry(), backMat), 'upBack');
   const downBack = named(mesh(new THREE.BufferGeometry(), backMat), 'downBack');
-  for (const w of [upWater, downWater, upBack, downBack]) setMM(w, { kind: 'flow' });
-  g.add(upWater, downWater, upBack, downBack);
+  // 홈으로 넘치는 물줄기와 문짝 꼭대기(홈 양옆)로 넘치는 물줄기
+  const sheetMat = clearGlass(0x3fa4f2, 0.72);
+  const notchSheet = named(mesh(new THREE.BufferGeometry(), sheetMat), 'notchSheet');
+  const topSheets = [0, 1].map((i) => named(mesh(new THREE.BufferGeometry(), sheetMat), `topSheet${i}`));
+  const TOP_Z: V2[] = [
+    [K463.Z0, 0.048],
+    [0.352, K463.Z1]
+  ];
+  for (const w of [notchSheet, ...topSheets]) {
+    w.castShadow = false;
+    w.renderOrder = 2;
+  }
+  for (const w of [upWater, downWater, upBack, downBack, notchSheet, ...topSheets]) setMM(w, { kind: 'flow' });
+  g.add(upWater, downWater, upBack, downBack, notchSheet, ...topSheets);
+  const setSheet = (m: THREE.Mesh, pts: V2[], z0: number, z1: number): void => {
+    m.visible = pts.length >= 3;
+    if (!m.visible) return;
+    const old = m.geometry;
+    m.geometry = zExt(shapeFrom(pts), z0, z1);
+    old.dispose();
+  };
 
   // ── 수위 표시 · 눈금 기둥 · 눈금 둘 ──
   const levelMark = named(mesh(boxGeo(-1.93, -1.45, -0.006, 0.006, 0.563, 0.575), paint(0xf2b619)), 'levelMark');
@@ -223,7 +244,7 @@ export default function buildM463(): MovementModel {
     }
     return a;
   };
-  const notchDots = mk(30, 'waterDots', waterDotMat);
+  const notchDots = mk(60, 'waterDots', waterDotMat);
   const topDots = mk(20, 'waterDots', waterDotMat);
   const bedWater = mk(16, 'waterDots', waterDotMat);
   const inDots = mk(12, 'waterDots', waterDotMat);
@@ -238,9 +259,9 @@ export default function buildM463(): MovementModel {
   g.add(
     leaderTo(tag('위 문짝', v(0.25, 3.12, 0.6)), 'upperLeaf'),
     leaderTo(tag('아래 문짝', v(-0.85, 1.55, 0.75)), 'lowerLeaf'),
-    leaderTo(tag('위 축', v(1.2, 1.55, 0.75)), 'pivotU'),
-    leaderTo(tag('아래 축', v(1.2, 0.95, 0.75)), 'pivotL'),
-    leaderTo(tag('홈', v(1.2, 1.97, 0.75)), 'notchSill'),
+    leaderTo(tag('위 축', v(1.62, 1.55, 0.75)), 'pivotU'),
+    leaderTo(tag('아래 축', v(1.62, 0.95, 0.75)), 'pivotL'),
+    leaderTo(tag('물 넘는 홈', v(1.62, 1.97, 0.75)), 'notchSill'),
     leaderTo(tag('수위', v(-0.85, 2.74, 0.6)), 'levelMark'),
     leaderTo(tag('넘어가는 수위', v(-1.45, 3.18, 0.6)), 'tripMarks'),
     leaderTo(tag('쌓인 흙', v(-0.75, 0.25, 0.8)), 'silt'),
@@ -312,6 +333,11 @@ export default function buildM463(): MovementModel {
     downBack.geometry.dispose();
     downBack.geometry = zExt(shD, -0.169, -0.1645);
 
+    // 홈·꼭대기로 넘치는 물줄기
+    setSheet(notchSheet, nappe463(t, SILL463), 0.052, 0.348);
+    const topPts = nappe463(t, TOP463);
+    topSheets.forEach((m, i) => setSheet(m, topPts, TOP_Z[i]![0], TOP_Z[i]![1]));
+
     // 흙
     silt.scale.y = q;
     siltDown.scale.y = 0.012 + 0.06 * (1 - q);
@@ -319,15 +345,14 @@ export default function buildM463(): MovementModel {
     /** 점이 어느 문짝 몸 안에 들면 숨긴다(문짝이 도는 사이 지나가는 점) */
     const inLeaf = (x: number, y: number, z: number): boolean => inUpper463(x, y, z, phi, 0.02) || inLower463(x, y, psi, 0.02);
 
-    // 홈으로 넘는 물 30
+    // 홈으로 넘는 물 60: 물줄기 두께 안의 여러 높이에서 나온다
     notchDots.forEach((m, idx) => {
-      const qz = Math.floor(idx / 10);
-      const j = idx % 10;
-      const tau = 0.512 * frac(j / 10 + qz / 30 + t / 0.512);
-      const pe = rotU463(0.05, 0.42, phi463(t - tau));
-      const x = pe[0] + 0.8 * tau;
-      const y = pe[1] - 4.9 * tau * tau;
-      const z = 0.1 + 0.1 * qz;
+      const tau = 0.62 * frac(idx / 60 + t / 0.62);
+      const sp = spill463(t - tau, SILL463);
+      const w = 0.1 + 0.8 * frac(idx * 0.618034);
+      const x = sp.B[0] + (sp.T[0] - sp.B[0]) * w + sp.v * tau;
+      const y = sp.B[1] + (sp.T[1] - sp.B[1]) * w - 4.9 * tau * tau;
+      const z = 0.1 + 0.1 * (idx % 3);
       m.position.set(x, y, z);
       m.visible = y > 0.62 && !inLeaf(x, y, z);
     });
@@ -337,14 +362,12 @@ export default function buildM463(): MovementModel {
       const zi = Math.floor(idx / 10);
       const j = idx % 10;
       const tau = 0.6 * frac(j / 10 + t / 0.6 + (zi === 1 ? 0.05 : 0));
-      const te = t - tau;
-      const fe = phi463(te);
-      const pe = rotU463(0.05, 1.06, fe);
-      const x = pe[0] + 0.9 * tau;
-      const y = pe[1] - 4.9 * tau * tau;
+      const sp = spill463(t - tau, TOP463);
+      const x = (sp.B[0] + sp.T[0]) / 2 + sp.v * tau;
+      const y = (sp.B[1] + sp.T[1]) / 2 - 4.9 * tau * tau;
       const z = zi === 0 ? 0 : 0.45;
       m.position.set(x, y, z);
-      m.visible = level463(te) > PU[1] + 1.04 * Math.cos(fe) + 0.05 * Math.sin(fe) && y > 0.62 && !inLeaf(x, y, z);
+      m.visible = sp.h > 0.004 && y > 0.62 && !inLeaf(x, y, z);
     });
 
     // 바닥으로 빠지는 물 16 · 흙 12 (φ > 5° 일 때만)
@@ -392,8 +415,14 @@ export default function buildM463(): MovementModel {
       return [
         { label: '수위(바닥에서)', value: (H - 0.42).toFixed(2) + ' 미터' },
         { label: '넘어뜨리는 힘 ÷ 버티는 힘', value: (Mo / Mr).toFixed(2) + ' 곱절' },
+        { label: '홈으로 넘는 물 깊이', value: spill463(t, SILL463).h.toFixed(2) + ' 미터' },
         { label: '위 문짝', value: deg(phi) < 0.5 ? '세로로 닫힘' : deg(phi).toFixed(0) + '° 넘어감' },
         { label: '아래 문짝', value: deg(psi) < 0.5 ? '닫힘' : deg(psi).toFixed(0) + '° 뒤로 밀림 — 바닥 길 열림' },
+        {
+          label: '물 넘는 홈',
+          value:
+            '홈을 닫는 장치는 없어서 늘 열려 있다. 평소에는 물이 이 홈으로 넘쳐 흐른다. 홈으로 나가는 물보다 들어오는 물이 많아지면, 홈이 열려 있어도 물이 차오른다'
+        },
         {
           label: '메모',
           value:
@@ -402,6 +431,10 @@ export default function buildM463(): MovementModel {
         {
           label: '메모',
           value: '힘의 비는 위 문짝만 두고 셈한 값이다. 아래 문짝이 위 문짝을 미는 힘과 문짝 무게는 뺐다. 문턱과 멈춤쇠는 보충한 부품이다'
+        },
+        {
+          label: '메모',
+          value: '힘의 비는 홈이 없는 판으로 셈했다. 넘치는 물의 두께와 빠르기는 보기 쉽게 어림한 값이다'
         }
       ];
     },
