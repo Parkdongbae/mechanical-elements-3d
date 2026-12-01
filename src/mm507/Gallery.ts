@@ -101,6 +101,11 @@ export function mmSeenCount(): number {
   return loadSeen().size;
 }
 
+/** 「본 것」 기록을 모두 지운다(설정의 모든 진행도 초기화) */
+export function clearMmSeen(): void {
+  writeJson(SEEN_KEY, []);
+}
+
 type TabId = 'easy' | 'ko' | 'en';
 /** 영어: 쉬운 설명·원문 / 그 밖의 언어: 쉬운 풀이·책의 설명(번역)·영어 원문 — 탭 id 'ko' 는 「책의 설명 번역」 */
 function tabsFor(lang: MmLang, t: UiText): { id: TabId; label: string }[] {

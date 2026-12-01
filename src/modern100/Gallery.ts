@@ -162,6 +162,11 @@ export function mdSeenCount(): number {
   return loadSeen().size;
 }
 
+/** 「본 것」 기록을 모두 지운다(설정의 모든 진행도 초기화) */
+export function clearMdSeen(): void {
+  writeJson(SEEN_KEY, []);
+}
+
 type TabId = 'easy' | 'where' | 'why' | 'ask';
 type PlaceFilter = 'all' | '생활' | '산업';
 
