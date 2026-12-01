@@ -41,8 +41,8 @@ import { SteamEngines } from './labs/SteamEngines';
 import { HandPump } from './labs/HandPump';
 import { Linkage } from './labs/Linkage';
 import { WaterMill } from './labs/WaterMill';
-import { Gallery } from './mm507/Gallery';
-import { ModernGallery } from './modern100/Gallery';
+import { clearMmSeen, Gallery } from './mm507/Gallery';
+import { clearMdSeen, ModernGallery } from './modern100/Gallery';
 import { loadProgress, saveProgress, clearMachineProgress, clearAllProgress, allMachinesCompleted, type ProgressData } from './state/progress';
 import { guessQuality, loadSettings, saveSettings, type AppSettings } from './state/settings';
 import { playCorrectSound, playWrongSound } from './ui/sound';
@@ -99,7 +99,7 @@ applyTheme();
 
 let allCompleteShown = false;
 
-/** 모든 기계의 진행도를 지우고 현재 화면을 초기 상태로 되돌린다 */
+/** 모든 기계의 진행도와 507·요즘 기계 100의 「본 것」 기록을 지우고 현재 화면을 초기 상태로 되돌린다 */
 function resetAllProgress(): void {
   if (flyTask) {
     sceneMgr.scene.remove(flyTask.model);
@@ -111,6 +111,8 @@ function resetAllProgress(): void {
   hud.setDisplay(null);
   hud.setSpeedControl(false, () => {});
   clearAllProgress(progress);
+  clearMmSeen();
+  clearMdSeen();
   allCompleteShown = false;
   if (screen === 'mission' && current) syncMission();
   if (screen === 'home') showHome();
