@@ -288,7 +288,7 @@ export default function buildD043(): ModernModel {
   const TAGS: TagDef[] = [
     { stage: 0, text: '먼지 막는 뚜껑', target: 'tipCap', k: 0.65, px: 0.8, py: 1.66, pz: 0, follow: 'c' },
     { stage: 0, text: '꼭지 몸통', target: 'tipStem0', k: 0.65, px: -0.75, py: 1.45, pz: 0.1 },
-    { stage: 0, text: '타이어', target: 'tipTire', k: 0.65, px: -1.15, py: 1.5, pz: 0.1 },
+    { stage: 0, text: '타이어', target: 'tipTire', k: 0.65, px: -1.4, py: 1.28, pz: 0.1 },
     { stage: 0, text: '바퀴 테', target: 'tipRim', k: 0.65, px: 1.15, py: 1.5, pz: 0.1 },
     { stage: 1, text: '펌프 머리', target: 'tipPump', k: 0.6, px: 1.15, py: 0.55, pz: 0, follow: 'yh' },
     { stage: 1, text: '가운데 핀', target: 'tipPin', k: 0.6, px: -1.05, py: 2.3, pz: 0 },
