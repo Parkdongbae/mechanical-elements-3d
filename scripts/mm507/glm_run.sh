@@ -94,6 +94,8 @@ READ, in this order:
  3. src/modern100/types.ts, then two finished examples: src/modern100/models/d010.ts and src/modern100/models/d006.ts (structure, stages, labels, notes), and the kit files the sheet mentions (src/modern100/kit/, src/mm507/kit/, src/models/parts/geom.ts, src/models/materials.ts). Those shared files are READ-ONLY.
 WRITE src/modern100/models/d$N.ts (default export ModernBuilder; registry.ts registers it automatically) and, only if needed, src/modern100/kit/k$N.ts. At the end of docs/modern100-sheets/$N.md add a section '## 제작 결과 (GLM)'. Touch nothing else (never catalog.json). Put test scripts and pictures only in shots/md/d$N/.
 Do not add fake parts or markers to silence a checker warning; explain the warning instead.
+Write in SMALL PARTS (at most about 150 lines per write or edit; a watchdog stops a job whose log is silent for 5 minutes). Do not read scripts/mm507/autocheck.mjs, just run it.
+Label leader lines go to the target surface point nearest to the label and ignore occlusion: use a hidden tiny triangle mesh on an always visible face (see 'drivePostTip' in src/modern100/models/d019.ts). Close the profile of hollow lathes yourself.
 VERIFY:
  - npx tsc --noEmit (no error in your files).
  - node scripts/mm507/autocheck.mjs $NUM --set md --base http://localhost:5273/ --out shots/md/auto   must end with fail 0.
