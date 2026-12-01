@@ -16,6 +16,7 @@ import './styles/lab-pump.css';
 import './styles/lab-link.css';
 import './styles/lab-mill.css';
 import './styles/mm507.css';
+import './styles/modern100.css';
 import { SceneManager, DEFAULT_VIEW } from './scene/SceneSetup';
 import { buildPart, normalizePart, disposeObject } from './models/factory';
 import { ThumbnailFactory } from './models/thumbnails';
@@ -41,6 +42,7 @@ import { HandPump } from './labs/HandPump';
 import { Linkage } from './labs/Linkage';
 import { WaterMill } from './labs/WaterMill';
 import { Gallery } from './mm507/Gallery';
+import { ModernGallery } from './modern100/Gallery';
 import { loadProgress, saveProgress, clearMachineProgress, clearAllProgress, allMachinesCompleted, type ProgressData } from './state/progress';
 import { guessQuality, loadSettings, saveSettings, type AppSettings } from './state/settings';
 import { playCorrectSound, playWrongSound } from './ui/sound';
@@ -596,7 +598,7 @@ function tick(): void {
 
 // ── 화면 전환 (해시 라우팅: #/ 홈, #/m/<id> 미션, #/enc 도감, #/quiz 퀴즈) ──
 
-type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'mm';
+type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'mm' | 'md';
 type Screen = 'home' | 'mission' | ModeId;
 let screen: Screen = 'home';
 let activeMode: AppMode | null = null;
@@ -614,7 +616,8 @@ const modes: Record<ModeId, { name: string; mode: AppMode }> = {
   'lab/link': { name: '링크 장치', mode: new Linkage() },
   'lab/mill': { name: '물레방아', mode: new WaterMill() },
   'lab/clock': { name: '탈진기 시계', mode: new EscapementClock() },
-  mm: { name: '507 기계 운동', mode: new Gallery() }
+  mm: { name: '507 기계 운동', mode: new Gallery() },
+  md: { name: '요즘 기계 100', mode: new ModernGallery() }
 };
 
 const home = new HomeScreen({
@@ -698,7 +701,7 @@ function route(): void {
       thumbs,
       root: modeRoot,
       settings,
-      param: head === 'mm' ? arg : undefined,
+      param: head === 'mm' || head === 'md' ? arg : undefined,
       navigate: (p) => navigate(p),
       toast: (m, kind, duration) => hud.toast(m, kind, duration),
       goHome: () => navigate(''),

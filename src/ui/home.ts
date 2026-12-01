@@ -5,11 +5,12 @@ import { getCategory, getPart, PARTS } from '../data/elements';
 import type { ProgressData } from '../state/progress';
 import { listModels } from '../mm507/registry';
 import { mmSeenCount } from '../mm507/Gallery';
+import { modernHomeSection, bindModernHomeCard } from '../modern100/homeCard';
 import { ICON } from './icons';
 
 export interface HomeCallbacks {
   onOpenMission: (id: string) => void;
-  onOpenMode: (mode: 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'mm') => void;
+  onOpenMode: (mode: 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'mm' | 'md') => void;
   onOpenSettings: () => void;
   onToggleTheme: () => void;
 }
@@ -221,6 +222,7 @@ export class HomeScreen {
             <span class="home-mm-go">${ICON.play}<span>열람하기</span></span>
           </button>
         </section>
+${modernHomeSection()}
 
         ${groups}
 
@@ -242,6 +244,7 @@ export class HomeScreen {
     this.el.querySelectorAll<HTMLImageElement>('.home-mm-figs img').forEach((img) => {
       img.addEventListener('error', () => img.closest('.home-mm-figs')?.remove());
     });
+    bindModernHomeCard(this.el);
   }
 
   private missionCard(def: MachineDef, progress: ProgressData): string {
