@@ -1,5 +1,6 @@
 // 479 가스 저장 탱크 — 바닥 열린 통 A가 물탱크 B의 물에 엎어져 뜨고, 가스가 들어오면 추 C·C를 눌러 올라가고
 // 나가면 내려온다. 줄 둘이 도르래를 넘어 통 어깨 귀와 추 고리를 잇는다(판화 479번, 설계표 docs/mm507-sheets/479.md).
+// 사용자 질문: 가스가 드나드는 것을 무엇이 조절하는지 안 보였다 → 두 관에 손잡이 밸브를 보충(원문·판화에 없음). 열린 만큼만 가스가 흐르고 닫히면 멈춘다.
 import * as THREE from 'three';
 import { type MovementModel } from '../types';
 import { Rope, displayStand, leaderTo, pulley, ropeAround, shaftZ, tag } from '../kit';
@@ -39,13 +40,45 @@ function plane(x0: number, x1: number, y0: number, y1: number, z: number): THREE
 /** 닫힌 식 운동: tc = t mod 10, g(s) = s − sin(2πs)/(2π) */
 const g01 = (s: number): number => s - (Math.sin(2 * Math.PI * s)) / (2 * Math.PI);
 
-interface S479 { tc: number; U: number; ys: number; yc: number; th: number }
+/** 밸브 가운데 |x| · 여닫는 데 걸리는 시간 */
+const VX = 1.32;
+const TV = 0.5;
+const ease = (x: number): number => {
+  const c = Math.min(1, Math.max(0, x));
+  return c * c * (3 - 2 * c);
+};
+/** 시작 시각 t0 부터 4 초 동안 일하는 밸브의 열린 정도(0 닫힘 ~ 1 열림) */
+const valveOpen = (tc: number, t0: number): number => ease((tc - t0) / TV) * (1 - ease((tc - t0 - 4 + TV) / TV));
+
+interface S479 {
+  tc: number;
+  U: number;
+  ys: number;
+  yc: number;
+  th: number;
+  /** 밸브가 열린 정도 · 지금까지 들어온/나간 양(통 한 번 채우는 양 = 1) */
+  vIn: number;
+  vOut: number;
+  qIn: number;
+  qOut: number;
+}
 
 function state479(t: number): S479 {
   const tc = ((t % 10) + 10) % 10;
   const U = tc < 4 ? g01(tc / 4) : tc < 5 ? 1 : tc < 9 ? 1 - g01((tc - 5) / 4) : 0;
   const ys = Y_LOW + LIFT * U;
-  return { tc, U, ys, yc: 4.21 - ys, th: (ys - Y_LOW) / RC };
+  const n = Math.floor(t / 10);
+  return {
+    tc,
+    U,
+    ys,
+    yc: 4.21 - ys,
+    th: (ys - Y_LOW) / RC,
+    vIn: valveOpen(tc, 0),
+    vOut: valveOpen(tc, 5),
+    qIn: n + (tc < 4 ? g01(tc / 4) : 1),
+    qOut: n + (tc < 5 ? 0 : tc < 9 ? g01((tc - 5) / 4) : 1)
+  };
 }
 
 export default function buildM479(): MovementModel {
@@ -56,11 +89,13 @@ export default function buildM479(): MovementModel {
   // 바닥(돌빛, 한 메시): 뒤 덩이 + 앞 아래 턱 + 앞 위 조각 셋(가스관 틈)
   const floorSlab = mesh(
     merge([
-      box(-1.50, 1.50, 0.18, 0.36, -0.25, 0.30),
-      box(-1.50, 1.50, 0.18, 0.22, 0.30, 0.45),
-      box(-1.50, -0.182, 0.32, 0.36, 0.30, 0.45),
+      box(-1.10, 1.10, 0.18, 0.36, -0.25, 0.30),
+      box(-1.50, -1.10, 0.18, 0.36, -0.25, 0.25), // 양 끝은 밸브 자리만큼 앞을 비운다
+      box(1.10, 1.50, 0.18, 0.36, -0.25, 0.25),
+      box(-1.10, 1.10, 0.18, 0.22, 0.30, 0.45),
+      box(-1.10, -0.182, 0.32, 0.36, 0.30, 0.45),
       box(-0.078, 0.078, 0.32, 0.36, 0.30, 0.45),
-      box(0.182, 1.50, 0.32, 0.36, 0.30, 0.45)
+      box(0.182, 1.10, 0.32, 0.36, 0.30, 0.45)
     ]),
     paint(0x8d8170)
   );
@@ -189,14 +224,18 @@ export default function buildM479(): MovementModel {
   pipeMat.opacity = 0.62;
   pipeMat.depthWrite = false;
   const gasPipe = (side: 1 | -1): THREE.Mesh => {
-    const horiz = new THREE.CylinderGeometry(0.05, 0.05, 1.49, 24, 1, true);
-    horiz.rotateZ(Math.PI / 2);
-    horiz.translate(side * 0.875, 0.27, 0.36);
+    // 가로 관은 밸브 자리(|x| 1.24 ~ 1.40)에서 끊긴다
+    const horizPart = (x0: number, x1: number): THREE.BufferGeometry => {
+      const h = new THREE.CylinderGeometry(0.05, 0.05, x1 - x0, 24, 1, true);
+      h.rotateZ(Math.PI / 2);
+      h.translate((side * (x0 + x1)) / 2, 0.27, 0.36);
+      return h;
+    };
     const bend = new THREE.SphereGeometry(0.05, 16, 12);
     bend.translate(side * 0.13, 0.27, 0.36);
     const vert = new THREE.CylinderGeometry(0.05, 0.05, 1.11, 24, 1, true);
     vert.translate(side * 0.13, 0.825, 0.36);
-    const p = mesh(merge([horiz, bend, vert]), pipeMat);
+    const p = mesh(merge([horizPart(0.13, VX - 0.08), horizPart(VX + 0.08, 1.62), bend, vert]), pipeMat);
     p.name = side < 0 ? 'pipeIn' : 'pipeOut';
     return p;
   };
@@ -212,6 +251,75 @@ export default function buildM479(): MovementModel {
   const pipeFlanges = mesh(merge([flangeRing(1), flangeRing(-1)]), darkSteel());
   pipeFlanges.name = 'pipeFlanges';
   g.add(pipeFlanges);
+
+  // ── 밸브 둘(보충): 앞을 잘라 속이 보이는 몸통 + 홈 뚫린 마개 + 손잡이 ──
+  // 마개의 홈이 관과 나란하면 열림, 90° 돌면 마개가 관을 막는다. 손잡이는 홈과 나란하다
+  const arcShape = (a0: number, a1: number, r0: number, r1: number): THREE.Shape => {
+    const sh = new THREE.Shape();
+    sh.absarc(0, 0, r1, a0, a1, false);
+    sh.absarc(0, 0, r0, a1, a0, true);
+    sh.closePath();
+    return sh;
+  };
+  const discZ = (r: number, z0: number, z1: number): THREE.BufferGeometry => {
+    const c = new THREE.CylinderGeometry(r, r, z1 - z0, 48);
+    c.rotateX(Math.PI / 2);
+    c.translate(0, 0, (z0 + z1) / 2);
+    return c;
+  };
+  const exZ = (sh: THREE.Shape, z0: number, z1: number): THREE.BufferGeometry => {
+    const e = extrude(sh, z1 - z0, 0, 32);
+    e.translate(0, 0, (z0 + z1) / 2);
+    return e;
+  };
+  const mkValve = (side: 1 | -1): THREE.Group => {
+    const tagName = side < 0 ? 'In' : 'Out';
+    const grp = new THREE.Group();
+    grp.name = `valve${tagName}`;
+    grp.position.set(side * VX, 0.27, 0);
+    const gap = (42 * Math.PI) / 180; // 관이 드나드는 틈
+    const body = mesh(
+      merge([
+        exZ(arcShape(gap, Math.PI - gap, 0.082, 0.108), 0.3, 0.42),
+        exZ(arcShape(Math.PI + gap, 2 * Math.PI - gap, 0.082, 0.108), 0.3, 0.42),
+        discZ(0.108, 0.288, 0.302),
+        box(-0.06, 0.06, -0.092, -0.075, 0.3, 0.418).translate(0, -0.012, 0)
+      ]),
+      darkSteel()
+    );
+    body.name = `valveBody${tagName}`;
+    const plug = new THREE.Group();
+    plug.name = `valvePlug${tagName}`;
+    const cut = Math.asin(0.036 / 0.077);
+    const seg = (up: 1 | -1): THREE.Shape => {
+      const sh = new THREE.Shape();
+      const a0 = up > 0 ? cut : Math.PI + cut;
+      sh.absarc(0, 0, 0.077, a0, a0 + Math.PI - 2 * cut, false);
+      sh.closePath();
+      return sh;
+    };
+    const plugMesh = mesh(merge([exZ(seg(1), 0.31, 0.414), exZ(seg(-1), 0.31, 0.414)]), paint(0xf2d23c));
+    plugMesh.name = `valveCock${tagName}`;
+    // 홈 뒤판은 짙은 색이라 홈이 또렷하다
+    const plugBack = mesh(discZ(0.077, 0.304, 0.313), paint(0x5a3a20));
+    plugBack.name = `valveBack${tagName}`;
+    // 열렸을 때 손잡이는 탱크 쪽으로 눕는다
+    const d = -side;
+    const lever = mesh(
+      merge([
+        box(-0.014, 0.014, 0.042, 0.07, 0.41, 0.462),
+        box(Math.min(-0.016 * d, 0.26 * d), Math.max(-0.016 * d, 0.26 * d), 0.036, 0.076, 0.458, 0.486)
+      ]),
+      paint(side < 0 ? 0x2fae5a : 0xd8432f)
+    );
+    lever.name = `valveLever${tagName}`;
+    plug.add(plugMesh, plugBack, lever);
+    grp.add(body, plug);
+    g.add(grp);
+    return plug;
+  };
+  const plugIn = mkValve(-1);
+  const plugOut = mkValve(1);
 
   // 도르래 축 둘(뒤판에서 나옴) + 도르래 둘
   const axleL = shaftZ(-0.84, PULLEY_Y, 0.56, 0.026);
@@ -297,17 +405,19 @@ export default function buildM479(): MovementModel {
   arrowOutTop.name = 'arrowOutTop';
   g.add(arrowIn, arrowInTop, arrowOut, arrowOutTop);
 
-  // 이름표 9(이름표 표대로)
+  // 이름표 11
   g.add(
     leaderTo(tag('A 통', v3(0.0, 2.92, 0.6)), 'vesselCut'),
-    leaderTo(tag('B 물탱크', v3(-1.80, 1.10, 0.6)), 'tankB'),
+    leaderTo(tag('B 물탱크', v3(-1.80, 1.2, 0.6)), 'tankB'),
     leaderTo(tag('C 왼쪽 추', v3(-1.94, 2.15, 0.6)), 'ballL'),
     leaderTo(tag('C 오른쪽 추', v3(1.91, 2.15, 0.6)), 'ballR'),
     leaderTo(tag('도르래', v3(1.70, 2.98, 0.6)), 'pulleyR'),
     leaderTo(tag('줄', v3(-1.65, 2.75, 0.6)), 'ropeL'),
-    leaderTo(tag('가스 들어오는 관', v3(-1.65, 0.66, 0.7)), 'pipeIn'),
-    leaderTo(tag('가스 나가는 관', v3(1.65, 0.66, 0.7)), 'pipeOut'),
-    leaderTo(tag('탱크 물', v3(1.80, 1.10, 0.6)), 'waterOuterR')
+    leaderTo(tag('가스 들어오는 관', v3(-1.8, 0.82, 0.7)), 'pipeIn'),
+    leaderTo(tag('가스 나가는 관', v3(1.8, 0.82, 0.7)), 'pipeOut'),
+    leaderTo(tag('탱크 물', v3(1.80, 1.2, 0.6)), 'waterOuterR'),
+    leaderTo(tag('들어오는 밸브', v3(-1.15, 0.03, 0.9)), 'valveLeverIn'),
+    leaderTo(tag('나가는 밸브', v3(1.15, 0.03, 0.9)), 'valveLeverOut')
   );
 
   /** 모든 자세를 t의 닫힌 식으로 다시 계산 */
@@ -323,15 +433,22 @@ export default function buildM479(): MovementModel {
     const gasH = st.ys - 0.0098 - 1.24;
     gasBody.scale.y = gasH;
     gasBody.position.y = 1.24 + gasH / 2;
-    const inPhase = st.tc < 4;
-    const outPhase = st.tc >= 5 && st.tc < 9;
+    // 밸브: 닫히면 손잡이가 위로 선다
+    plugIn.rotation.z = (1 - st.vIn) * (Math.PI / 2);
+    plugOut.rotation.z = -(1 - st.vOut) * (Math.PI / 2);
+    const inPhase = st.vIn > 0.3;
+    const outPhase = st.vOut > 0.3;
     arrowIn.visible = arrowInTop.visible = inPhase;
     arrowOut.visible = arrowOutTop.visible = outPhase;
-    dotsIn.visible = inPhase;
-    dotsOut.visible = outPhase;
-    const drift = 0.5 * t;
-    dotsIn.children.forEach((d, j) => d.position.copy(walk(inPath, (PATH_LEN * j) / 18 + drift)));
-    dotsOut.children.forEach((d, j) => d.position.copy(walk(outPath, (PATH_LEN * j) / 18 + drift)));
+    // 관 속 가스 점: 흘러간 양만큼만 나아가므로 밸브가 닫히면 멈춰 있다. 마개에 막힌 자리의 점은 숨긴다
+    const pipeDots = (grp: THREE.Group, path: THREE.Vector3[], q: number, side: 1 | -1, vOpen: number): void => {
+      grp.children.forEach((d, j) => {
+        d.position.copy(walk(path, (PATH_LEN * j) / 18 + 2 * q));
+        d.visible = !(vOpen < 0.75 && d.position.y < 0.4 && Math.abs(d.position.x - side * VX) < 0.1);
+      });
+    };
+    pipeDots(dotsIn, inPath, st.qIn, -1, st.vIn);
+    pipeDots(dotsOut, outPath, st.qOut, 1, st.vOut);
     dotsGas.children.forEach((d, i) => {
       d.position.set(-0.55 + 1.10 * frac(0.618034 * i) + 0.02 * Math.sin(1.3 * t + i), 1.28 + (1.04 * (i + 0.5)) / 40, 0.442);
       d.visible = d.position.y < st.ys - 0.03;
@@ -354,10 +471,14 @@ export default function buildM479(): MovementModel {
       const st = state479(t);
       return [
         { label: '지금', value: st.tc < 4 ? '가스가 들어와 통이 올라감' : st.tc < 5 ? '가득 참' : st.tc < 9 ? '가스가 나가 통이 내려감' : '가스가 적음' },
+        { label: '들어오는 밸브', value: st.vIn > 0.99 ? '열림' : st.vIn < 0.01 ? '닫힘' : '돌리는 중' },
+        { label: '나가는 밸브', value: st.vOut > 0.99 ? '열림' : st.vOut < 0.01 ? '닫힘' : '돌리는 중' },
         { label: '저장한 가스', value: ((100 * (st.ys - 1.24)) / 1.08).toFixed(0) + ' 퍼센트' },
         { label: '가스를 누르는 무게', value: '30 킬로그램(통 100 빼기 추 두 개 70)' },
         { label: '메모', value: '추를 더하면 누르는 무게가 줄어 압력이 낮아지고, 추를 줄이면 압력이 높아진다' },
-        { label: '메모', value: '통 아래 끝이 늘 물에 잠겨 있어서 가스가 새지 않는다. 가스가 물을 눌러 통 안쪽 물 면이 바깥보다 낮다' }
+        { label: '메모', value: '통 아래 끝이 늘 물에 잠겨 있어서 가스가 새지 않는다. 가스가 물을 눌러 통 안쪽 물 면이 바깥보다 낮다' },
+        { label: '메모', value: '밸브는 가스의 흐름을 여닫고, 추는 가스의 압력을 정한다. 들어오는 가스가 나가는 가스보다 많으면 통이 올라가고, 적으면 내려간다' },
+        { label: '메모', value: '원문과 판화에는 밸브가 없다. 가스를 넣고 빼는 것을 조절하는 모습을 보이려고 보충했고, 알아보기 쉽게 두 밸브를 번갈아 연다' }
       ];
     },
     update(dt: number, speed: number): void {
