@@ -6,6 +6,9 @@
 //   → shots/mm/auto/NNN.json (판정), NNN-cmp.png (판화 | t1 정면 | t2 정면 | 비스듬), NNN-close.png (근접 격자)
 //     표준 출력에 번호별 한 줄 요약. 종료 코드 0 = 전부 fail 없음.
 //   --sheet: shots/mm/auto/sheet-AAA-BBB.html (번호마다 cmp 한 줄 + 판정) — 사용자 확인용 1쪽
+//   --set md: 「요즘 기계 100」 검사(계획서 6-4). 설계표 = docs/modern100-sheets, 주소 = preview.html?md=<n>,
+//             판화 칸 대신 단계별 캡처, 출력 기본값 shots/md/auto. 검사 선언의 controls 표본(예: [{"vl":1,"vr":1}])은
+//             model.controlStage 단계에서 &stage=&ctl= 로 다시 돌려 박힘·뜬 부품을 본다. 기본값(--set mm)은 507 검사 그대로.
 //
 // 검사 서버: npm run dev:check (포트 5274, HMR 끔). 5273 은 사용자·수동 확인용이라 쓰지 않는다.
 // 검사 기준은 모델이 아니라 설계표(docs/mm507-sheets/NNN.md)의 「검사 선언」 JSON 에서 읽는다(없는 항목은 자동/건너뜀).
@@ -20,7 +23,7 @@ import { dirname, join, relative } from 'node:path';
 
 // ───────────────────────── 인자 ─────────────────────────
 const argv = process.argv.slice(2);
-const opt = { jobs: 4, shots: true, sheet: false, base: process.env.BASE_URL ?? 'http://localhost:5274/', file: null, times: null, out: 'shots/mm/auto' };
+const opt = { jobs: 4, shots: true, sheet: false, base: process.env.BASE_URL ?? 'http://localhost:5274/', file: null, times: null, out: null, set: 'mm' };
 const nums = [];
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
@@ -31,6 +34,13 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--file') opt.file = argv[++i];
   else if (a === '--times') opt.times = argv[++i].split(',').map(Number);
   else if (a === '--out') opt.out = argv[++i];
+  else if (a === '--set') {
+    opt.set = argv[++i];
+    if (opt.set !== 'mm' && opt.set !== 'md') {
+      console.error(`--set 은 mm 또는 md: ${opt.set}`);
+      process.exit(2);
+    }
+  }
   else if (/^[\d,\-]+$/.test(a)) {
     for (const part of a.split(',')) {
       const m = /^(\d+)-(\d+)$/.exec(part);
@@ -51,12 +61,14 @@ if (opt.file && nums.length !== 1) {
   process.exit(2);
 }
 const id3 = (n) => String(n).padStart(3, '0');
+const MD = opt.set === 'md';
+opt.out ??= MD ? 'shots/md/auto' : 'shots/mm/auto';
 mkdirSync(opt.out, { recursive: true });
 
 // ───────────────────────── 설계표 「검사 선언」 ─────────────────────────
 /** docs/mm507-sheets/NNN.md 에서 「검사 선언」 제목 뒤 첫 ```json 블록 */
 function readDecl(n) {
-  const p = `docs/mm507-sheets/${id3(n)}.md`;
+  const p = `${MD ? 'docs/modern100-sheets' : 'docs/mm507-sheets'}/${id3(n)}.md`;
   if (!existsSync(p)) return { decl: {}, src: null, err: null };
   const md = readFileSync(p, 'utf8');
   const h = md.search(/^(?:#+[^\n]*|[★*\s]*)검사\s*선언/m);
@@ -2061,11 +2073,44 @@ async function checkOne(browser, page, n) {
   const q = opt.file ? `&mmsrc=${encodeURIComponent('/' + opt.file.replace(/\\/g, '/').replace(/^\//, ''))}` : '';
   let res;
   try {
-    await page.goto(`${opt.base}preview.html?mm=${n}&t=0&ui=0${q}`, { waitUntil: 'load', timeout: 60000 });
-    await page.waitForFunction(() => window.__mmReady === true, null, { timeout: 60000 });
-    const loaded = await page.evaluate(() => !!window.__mm?.model);
-    if (!loaded) throw new Error('모델을 만들지 못함: ' + (await page.evaluate(() => (window.__mm?.errors ?? []).join(' | '))));
-    res = await page.evaluate(pageAnalyze, { decl: process.env.AUTOCHECK_DEBUG ? { ...decl, __debug: true } : decl, times });
+    const baseUrl = `${opt.base}preview.html?${MD ? 'md' : 'mm'}=${n}&t=0&ui=0${q}`;
+    const openPage = async (url) => {
+      await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+      await page.waitForFunction(() => window.__mmReady === true, null, { timeout: 60000 });
+      const loaded = await page.evaluate(() => !!window.__mm?.model);
+      if (!loaded) throw new Error('모델을 만들지 못함: ' + (await page.evaluate(() => (window.__mm?.errors ?? []).join(' | '))));
+    };
+    const analyzeArg = { decl: process.env.AUTOCHECK_DEBUG ? { ...decl, __debug: true } : decl, times };
+    await openPage(baseUrl);
+    res = await page.evaluate(pageAnalyze, analyzeArg);
+    // 요즘 기계 100: 조작 표본마다 controlStage 단계에서 &stage=&ctl= 로 다시 돌린다
+    if (MD && Array.isArray(decl.controls) && decl.controls.length) {
+      try {
+        const cs = await page.evaluate(() => window.__mm.model.controlStage ?? 0);
+        const bad = [];
+        let k = 0;
+        for (const sample of decl.controls) {
+          k++;
+          const ctl = Object.entries(sample).map(([cid, v]) => `${cid}:${v}`).join(',');
+          await openPage(`${baseUrl}&stage=${cs}&ctl=${encodeURIComponent(ctl)}`);
+          const r = await page.evaluate(pageAnalyze, analyzeArg);
+          for (const c of r.checks) {
+            if (c.status === 'fail' || c.status === 'warn') {
+              bad.push(c.status);
+              res.checks.push({ ...c, id: `ctl${k}:${c.id}`, name: `[조작 ${ctl.replace(/:/g, '=')}] ${c.name}` });
+            }
+          }
+        }
+        const st = bad.includes('fail') ? 'fail' : bad.length ? 'warn' : 'pass';
+        res.checks.push({ id: 'controls', name: '조작 표본', status: st, detail: `${decl.controls.length}개 표본을 ${cs}단계에서 돌림 — ${bad.length ? `이상 ${bad.length}건(위 ctl 항목)` : '이상 없음'}` });
+      } catch (e) {
+        res.checks.push({ id: 'controls', name: '조작 표본', status: 'fail', detail: `조작 표본 검사 실패: ${String(e.message ?? e).slice(0, 300)}` });
+      }
+      // 이어지는 캡처는 처음 상태(자동 움직임·0단계)로
+      await openPage(baseUrl);
+    } else if (MD && Array.isArray(decl.controls) === false) {
+      res.checks.push({ id: 'controls', name: '조작 표본', status: 'skip', detail: '검사 선언에 controls 표본 없음' });
+    }
   } catch (e) {
     res = { checks: [{ id: 'load', name: '로드·콘솔', status: 'fail', detail: String(e.message ?? e).slice(0, 400) }], spots: [], view: null, times };
   }
@@ -2088,12 +2133,29 @@ async function checkOne(browser, page, n) {
       const s1 = await snap(page, { t: ta, cam: front, labels: true });
       const s2 = await snap(page, { t: tb, cam: front, labels: false });
       const s3 = await snap(page, { t: ta, cam: rotY(v, 45), labels: false });
-      const fig = `public/mm507/fig/${id}.png`;
-      const figImg = existsSync(fig) ? `<img src="${b64(readFileSync(fig))}" style="height:600px;width:auto">` : `<div style="width:300px;height:600px;display:flex;align-items:center;justify-content:center;border:1px solid #ccc">판화 없음</div>`;
       const cap = (txt) => `<div style="font:14px sans-serif;padding:2px 4px">${txt}</div>`;
       const cell = (img, txt) => `<div>${cap(txt)}<img src="${b64(img)}" style="height:600px;width:auto;display:block"></div>`;
+      let figCell;
+      let cmpW = 3600;
+      if (MD) {
+        // 판화 칸 대신 단계별 캡처(각 단계의 카메라, 이름표 켬). 끝나면 0단계로 되돌린다
+        const sts = await page.evaluate(() => (window.__mm.model.stages ?? []).map((s) => ({ label: s.label, view: s.view ?? null })));
+        const parts = [];
+        for (let i = 0; i < sts.length; i++) {
+          await page.evaluate((k) => window.__mm.stage(k), i);
+          const sv = sts[i].view ?? v;
+          parts.push(cell(await snap(page, { t: ta, cam: [...sv.pos, ...sv.target], labels: true }), `${id} 단계 ${i + 1} · ${sts[i].label}`));
+        }
+        await page.evaluate(() => window.__mm.stage(0));
+        figCell = parts.join('');
+        cmpW = 800 * (3 + sts.length) + 80;
+      } else {
+        const fig = `public/mm507/fig/${id}.png`;
+        const figImg = existsSync(fig) ? `<img src="${b64(readFileSync(fig))}" style="height:600px;width:auto">` : `<div style="width:300px;height:600px;display:flex;align-items:center;justify-content:center;border:1px solid #ccc">판화 없음</div>`;
+        figCell = `<div>${cap(`${id} 판화`)}${figImg}</div>`;
+      }
       files.cmp = join(opt.out, `${id}-cmp.png`);
-      await compose(browser, `<body style="margin:0;background:#fff"><div id="root" style="display:inline-flex;gap:6px;align-items:flex-end;padding:4px;background:#fff"><div>${cap(`${id} 판화`)}${figImg}</div>${cell(s1, `t=${ta} 정면(이름표)`)}${cell(s2, `t=${tb} 정면`)}${cell(s3, `t=${ta} 비스듬 45°`)}</div></body>`, 3600, 700, files.cmp);
+      await compose(browser, `<body style="margin:0;background:#fff"><div id="root" style="display:inline-flex;gap:6px;align-items:flex-end;padding:4px;background:#fff">${figCell}${cell(s1, `t=${ta} 정면(이름표)`)}${cell(s2, `t=${tb} 정면`)}${cell(s3, `t=${ta} 비스듬 45°`)}</div></body>`, cmpW, 700, files.cmp);
       // 근접 격자: 자리(최대 10, fail·warn 먼저) + 옆(+X)·위(+Y)
       const lvlRank = { fail: 0, warn: 1, info: 2 };
       const sp = [...res.spots].sort((a, b) => lvlRank[a.level] - lvlRank[b.level]);
@@ -2177,7 +2239,7 @@ if (opt.sheet && results.length) {
       return `<section style="margin:0 0 24px"><h2 style="margin:4px 0;color:${color[r.verdict]}">${r.id} — ${r.verdict}</h2>${img}<ul style="margin:4px 0;font-size:13px">${lines || '<li>이상 없음</li>'}</ul></section>`;
     })
     .join('\n');
-  writeFileSync(file, `<!doctype html><meta charset="utf-8"><title>507 대조판 ${a}–${b}</title><body style="font-family:sans-serif;margin:16px"><h1>507 대조판 ${a}–${b}</h1><p>pass ${results.filter((r) => r.verdict === 'pass').length} · warn ${results.filter((r) => r.verdict === 'warn').length} · fail ${results.filter((r) => r.verdict === 'fail').length}</p>${rows}</body>`);
+  writeFileSync(file, `<!doctype html><meta charset="utf-8"><title>${MD ? '요즘 기계 100 단계판' : '507 대조판'} ${a}–${b}</title><body style="font-family:sans-serif;margin:16px"><h1>${MD ? '요즘 기계 100 단계판' : '507 대조판'} ${a}–${b}</h1><p>pass ${results.filter((r) => r.verdict === 'pass').length} · warn ${results.filter((r) => r.verdict === 'warn').length} · fail ${results.filter((r) => r.verdict === 'fail').length}</p>${rows}</body>`);
   console.log(`대조판: ${file}`);
 }
 await browser.close();

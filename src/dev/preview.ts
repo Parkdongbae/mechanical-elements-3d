@@ -6,6 +6,7 @@
 //   /preview.html?machine=gearhunt&hunt=spur_gear1,bevel_gear1,...  드래그 조립형의 조립 상태 복원
 //   /preview.html?machine=bicycle&steps=6  기계 + n단계 조립(steps=all 가능, 완료 시 시뮬레이션 가동)
 //   /preview.html?mm=<n> | mm=kit          「507 기계 운동」 모델(레지스트리 지연 로딩)·키트 부품 시연
+//   /preview.html?md=<n>                   「요즘 기계 100」 모델 — mm 과 같은 옵션 + &stage=<i>(단계) &ctl=id:값,id:값(조작 값, &t 건너뛰기 전에 적용)
 // 공통 옵션: &theme=dark  &q=low  &cam=x,y,z,tx,ty,tz  &t=3 (시뮬레이션을 t초 진행 후 정지)  &speed=배율(mm 전용, 기본 1)
 //           &labels=0|1 (이름표 끔/켬 — 실험은 설정을 덮어쓰고, mm 은 화살표는 두고 이름표만)
 //           &mmsrc=/src/경로.ts (mm 전용: 레지스트리 대신 그 모듈을 불러옴 — 옛 판·임시 모델 검사)
@@ -48,9 +49,14 @@ import { WaterMill } from '../labs/WaterMill';
 import '../styles/lab-mill.css';
 import { Gallery } from '../mm507/Gallery';
 import '../styles/mm507.css';
+import { ModernGallery } from '../modern100/Gallery';
+import '../styles/modern100.css';
 import { ThumbnailFactory } from '../models/thumbnails';
 import { loadSettings } from '../state/settings';
 import { loadModel } from '../mm507/registry';
+import { loadModel as loadMdModel } from '../modern100/registry';
+import { loadMdDict, modelDict } from '../modern100/lang';
+import type { ModernModel } from '../modern100/types';
 import { countTags, setTagsVisible } from '../mm507/kit';
 import { retextTags, setArrowsVisible } from '../mm507/kit/misc';
 import { TagLeaders } from '../mm507/leaders';
@@ -96,6 +102,22 @@ let machine: Machine | null = null;
 let sim: MachineSim | null = null;
 let view: CameraView | null = null;
 let mmModel: MovementModel | null = null;
+/** md(요즘 기계 100) 모델 — mmModel 과 같은 객체. 단계·조작을 아는 모델일 때만 */
+let mdModel: ModernModel | null = null;
+let mdStage = 0;
+let mdLabelsOn = true;
+let mdArrowsOn = true;
+/** &cam 을 주지 않은 md 미리 보기: 그 시각의 followPoint 를 더한 위치에서 본다(Gallery 와 같은 약속: 단계 view 는 점이 원점일 때의 구도) */
+let mdFollowBase: CameraView | null = null;
+function mdFollowApply(): void {
+  const p = mdModel?.followPoint?.();
+  const b = mdFollowBase;
+  if (!p || !b) return;
+  sceneMgr.flyTo(
+    { pos: [b.pos[0] + p[0], b.pos[1] + p[1], b.pos[2] + p[2]], target: [b.target[0] + p[0], b.target[1] + p[1], b.target[2] + p[2]] },
+    true
+  );
+}
 let mmSpeed = 1;
 /** 이름표 지시선(&leaders=1) — 모델이 처음 자세를 잡은 뒤 만든다 */
 let mmLeaders: TagLeaders | null = null;
@@ -118,6 +140,17 @@ function mmStepTo(target: number): void {
   }
   mmPhase = target;
   mmModel.group.updateMatrixWorld(true);
+}
+
+/** md 모델에 이름표·화살표·단계를 입힌다 — Gallery.applyDisplay 와 같은 순서(먼저 켜고 → setStage → 끈 것만 끈다) */
+function mdApplyDisplay(): void {
+  const m = mdModel;
+  if (!m) return;
+  setTagsVisible(m.group, true);
+  setArrowsVisible(m.group, true);
+  m.setStage(mdStage);
+  if (!mdLabelsOn) setTagsVisible(m.group, false);
+  if (!mdArrowsOn) setArrowsVisible(m.group, false);
 }
 
 const shadow = (o: THREE.Object3D): void => {
@@ -148,7 +181,8 @@ const MODE_CTORS: Record<string, () => AppMode> = {
   pump: () => new HandPump(),
   link: () => new Linkage(),
   mill: () => new WaterMill(),
-  mm: () => new Gallery()
+  mm: () => new Gallery(),
+  md: () => new ModernGallery()
 };
 if (modeArg && MODE_CTORS[modeArg]) {
   const root = document.createElement('div');
@@ -188,20 +222,24 @@ if (modeArg && MODE_CTORS[modeArg]) {
   });
   view = { pos: [0, 10.5, 9.5], target: [0, 0.4, 0.3] };
   if (info) info.textContent = PARTS.map((p, i) => `${i + 1}.${p.name}`).join('  ');
-} else if (q.get('mm')) {
+} else if (q.get('mm') || q.get('md')) {
   // 「507 기계 운동」: mm=kit → 키트 시연, mm=<n> → 레지스트리로 지연 로딩
-  const arg = q.get('mm')!;
+  // 「요즘 기계 100」: md=<n> → modern100 레지스트리(같은 window.__mm·__mmReady 를 채운다)
+  const isMd = !q.get('mm');
+  const arg = (isMd ? q.get('md') : q.get('mm'))!;
   const spArg = q.get('speed');
   const sp = spArg === null ? 1 : Number(spArg); // 없으면 1 (Number(null) = 0 이라 멈추던 문제)
   mmSpeed = Number.isFinite(sp) ? sp : 1;
   // &mmsrc=/src/....ts : 레지스트리 대신 그 모듈의 default 빌더로(autocheck --file, 옛 판 비교용)
   const src = q.get('mmsrc');
-  const load =
+  const load: Promise<MovementModel> =
     arg === 'kit'
       ? Promise.resolve().then(() => buildKitDemo())
       : src
         ? import(/* @vite-ignore */ src).then((mod: { default: () => MovementModel }) => mod.default())
-        : loadModel(Number(arg));
+        : isMd
+          ? loadMdModel(Number(arg))
+          : loadModel(Number(arg));
   load
     .then((m) => {
       mmModel = m;
@@ -209,13 +247,30 @@ if (modeArg && MODE_CTORS[modeArg]) {
       sceneMgr.add(m.group);
       // 이름표: 레이어 1(화살표)은 켠 채 두고 이름표만 토글. 이름표 없는 모델은 경고(지시서 18 5-2)
       sceneMgr.setLabelsVisible(true);
-      setTagsVisible(m.group, labelsArg !== '0');
-      if (arg !== 'kit' && countTags(m.group) === 0) console.warn(`[mm507] ${arg}번: 이름표 없음`);
-      const arrowsArg = q.get('arrows');
-      if (arrowsArg !== null) setArrowsVisible(m.group, arrowsArg !== '0');
-      view = m.view ?? { pos: [0, 2.1, 6.2], target: [0, 1.75, 0] };
-      if (info) info.textContent = arg === 'kit' ? '507 키트 부품 일람' : `507 운동 ${arg}번`;
+      if (isMd && typeof (m as Partial<ModernModel>).setStage === 'function') {
+        const md = m as ModernModel;
+        mdModel = md;
+        mdLabelsOn = labelsArg !== '0';
+        mdArrowsOn = q.get('arrows') !== '0';
+        const st = Number(q.get('stage') ?? 0);
+        mdStage = Number.isInteger(st) && st >= 0 && st < md.stages.length ? st : 0;
+        // 조작 값은 시간 건너뛰기보다 먼저 적용한다(건너뛰는 동안 그 값으로 움직이게)
+        for (const kv of (q.get('ctl') ?? '').split(',').filter(Boolean)) {
+          const [cid, cval] = kv.split(':');
+          const v = Number(cval);
+          if (cid && Number.isFinite(v)) md.setControl?.(cid, v);
+        }
+        mdApplyDisplay();
+      } else {
+        setTagsVisible(m.group, labelsArg !== '0');
+        const arrowsArg = q.get('arrows');
+        if (arrowsArg !== null) setArrowsVisible(m.group, arrowsArg !== '0');
+      }
+      if (arg !== 'kit' && countTags(m.group) === 0) console.warn(`[${isMd ? 'modern100' : 'mm507'}] ${arg}번: 이름표 없음`);
+      view = mdModel?.stages[mdStage]?.view ?? m.view ?? { pos: [0, 2.1, 6.2], target: [0, 1.75, 0] };
+      if (info) info.textContent = arg === 'kit' ? '507 키트 부품 일람' : isMd ? `요즘 기계 ${arg}번` : `507 운동 ${arg}번`;
       if (!q.get('cam') && view) sceneMgr.flyTo(view, true);
+      mdFollowBase = mdModel && !q.get('cam') && view ? view : null;
       if (mmJump) {
         // 바로 점프: update(0.02, speed) 를 T 까지 한꺼번에 — 실시간 프레임을 기다리지 않는다
         const T = Number(q.get('t'));
@@ -228,9 +283,14 @@ if (modeArg && MODE_CTORS[modeArg]) {
         }
         m.group.updateMatrixWorld(true);
       }
+      mdFollowApply();
       // 영어 이름표는 사전을 받은 뒤에 바꾼다 → 지시선·준비 신호는 그 뒤(이름표 폭이 바뀌므로)
       const langReady: Promise<unknown> =
-        isMmLang(q.get('lang')) && q.get('lang') !== 'ko' ? loadDict(q.get('lang') as MmLang).then((d) => retextTags(m.group, d.tags)) : Promise.resolve();
+        isMmLang(q.get('lang')) && q.get('lang') !== 'ko'
+          ? isMd
+            ? loadMdDict(q.get('lang') as MmLang).then((d) => retextTags(m.group, modelDict(d, Number(arg)).tags))
+            : loadDict(q.get('lang') as MmLang).then((d) => retextTags(m.group, d.tags))
+          : Promise.resolve();
       return langReady.then(() => {
         m.group.updateMatrixWorld(true);
         if (q.get('leaders') === '1') {
@@ -285,8 +345,10 @@ w.__mm = {
   /** 0 에서 t 까지 고정 dt 로(누적 위상 t·speed 로) 옮긴다. 음수 speed = 역회전 */
   seek(t: number, speed = 1): void {
     mmStepTo(t * speed);
+    mdFollowApply();
   },
   cam(x: number, y: number, z: number, tx: number, ty: number, tz: number): void {
+    mdFollowBase = null; // 카메라를 직접 주면 따라가기를 더하지 않는다
     // 검사 캡처는 근접·위·아래 시점도 쓴다 — 궤도 컨트롤의 거리·각 제한을 푼다
     sceneMgr.controls.minDistance = 0.05;
     sceneMgr.controls.maxPolarAngle = Math.PI;
@@ -294,8 +356,30 @@ w.__mm = {
     sceneMgr.render();
   },
   labels(on: boolean): void {
-    if (mmModel) setTagsVisible(mmModel.group, on);
+    if (mdModel) {
+      mdLabelsOn = on;
+      mdApplyDisplay();
+    } else if (mmModel) setTagsVisible(mmModel.group, on);
     sceneMgr.render();
+  },
+  /** md 전용: 단계를 바꾼다(이름표 지시선은 새로 만든다). 움직임 위상은 그대로 */
+  stage(i: number): void {
+    if (!mdModel || !mdModel.stages[i]) return;
+    mdStage = i;
+    if (mdFollowBase) mdFollowBase = mdModel.stages[i]?.view ?? mdModel.view ?? mdFollowBase;
+    mdApplyDisplay();
+    mdFollowApply();
+    mdModel.group.updateMatrixWorld(true);
+    if (mmLeaders) {
+      mmLeaders.dispose();
+      mmLeaders = new TagLeaders(mdModel.group);
+      mmLeaders.setVisible(mdLabelsOn);
+    }
+    sceneMgr.render();
+  },
+  /** md 전용: 조작 값을 정한다(없는 id 는 무시) */
+  ctl(id: string, v: number): void {
+    mdModel?.setControl?.(id, v);
   },
   theme(name: string): void {
     const th = name === 'dark' ? 'dark' : 'light';
@@ -368,6 +452,7 @@ function tick(): void {
     mmModel.update(dt, mmSpeed);
     mmPhase += dt * mmSpeed;
   }
+  if (!mmJump) mdFollowApply();
   mmLeaders?.update();
   sceneMgr.render();
   requestAnimationFrame(tick);
