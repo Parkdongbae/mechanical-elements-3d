@@ -581,6 +581,10 @@ input:focus-visible {
     flex-wrap: wrap;
     gap: 12px;
   }
+  /* 그림 줄 → 글 줄 → 단추 줄로 쌓는다(글 칸이 한 글자 폭으로 찌그러지지 않게) */
+  .home-mm-body {
+    flex: 1 1 100%;
+  }
   .home-mm-figs img {
     width: 72px;
   }
