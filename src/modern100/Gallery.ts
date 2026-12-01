@@ -9,7 +9,7 @@ import { disposeObject } from '../models/factory';
 import { hasModel, listModels, loadModel } from './registry';
 import type { ModernModel, ModernControl, ModernStage } from './types';
 import { createLabelsToggle } from '../labs/common/labels';
-import { retextTags, setArrowsVisible, setTagsVisible } from '../mm507/kit/misc';
+import { retextTags, setArrowsVisible, setTagsVisible, tagWidth } from '../mm507/kit/misc';
 import { TagLeaders } from '../mm507/leaders';
 import { guessQuality, saveSettings } from '../state/settings';
 import { ICON } from '../ui/icons';
@@ -32,6 +32,11 @@ import {
 } from './lang';
 
 const SEEN_KEY = 'mech3d-md100-seen-v1';
+/** tag() 이름표의 기본 높이(mm507 kit 과 같은 값) */
+const TAG_H = 0.34;
+/** 이름표가 이 높이(px)보다 작게 보이면 키운다. 겹치지 않게 TAG_SCALE_MAX 배까지만 */
+const TAG_MIN_PX = 16;
+const TAG_SCALE_MAX = 1.6;
 const DEFAULT_VIEW: CameraView = { pos: [0, 2.1, 6.2], target: [0, 1.75, 0] };
 const CIRCLED = ['①', '②', '③', '④', '⑤'];
 /** 로봇 청소기(조작 id vl·vr)의 막대 색 — 왼쪽 파랑, 오른쪽 주황 */
@@ -204,6 +209,9 @@ export class ModernGallery implements AppMode {
   /** 사용자가 시점을 돌린 뒤에는 거리를 바꾸지 않고 화면 밀기(setViewOffset)만 다시 한다 */
   private userMoved = false;
   private fitKey = '';
+  /** 지금 단계 구도에서 세계 길이 1 이 차지하는 화면 픽셀(relayout 이 정함, 0 = 아직 모름) */
+  private pxPerUnit = 0;
+  private readonly tmpScale = new Vector3();
   private fitTimer = 0;
   private savedDist: { min: number; max: number } | null = null;
   private memoOpen = false;
@@ -552,12 +560,37 @@ export class ModernGallery implements AppMode {
     const m = this.model;
     if (!ctx || !m) return;
     const { showLabels, showArrows } = ctx.settings;
+    this.recordTags(); // 글자를 바꾸면 크기가 처음 값으로 돌아가므로 먼저 기억한다
     setTagsVisible(m.group, true);
     setArrowsVisible(m.group, true);
     m.setStage(this.stage);
     if (!showLabels) setTagsVisible(m.group, false);
     if (!showArrows) setArrowsVisible(m.group, false);
     retextTags(m.group, this.mdict?.tags ?? null);
+    this.scaleTags();
+  }
+
+  /** 모델이 정한 이름표 배율을 처음 한 번 기억한다(userData.mdTagK) */
+  private recordTags(): void {
+    this.model?.group.traverse((o) => {
+      if (o.userData.mmTag === true && typeof o.userData.mdTagK !== 'number') o.userData.mdTagK = o.scale.y / TAG_H;
+    });
+  }
+
+  /** 이름표 크기 = 모델이 정한 배율. 화면에서 너무 작게 보이는 것만 키운다 */
+  private scaleTags(): void {
+    this.recordTags();
+    this.model?.group.traverse((o) => {
+      if (o.userData.mmTag !== true) return;
+      const shown = String(o.userData.mmTagShown ?? o.userData.mmTagText ?? '');
+      const k0 = Number(o.userData.mdTagK);
+      // 모델이 이름표를 줄인 묶음에 넣었으면 그 배율까지 곱한 크기로 본다
+      const ps = o.parent ? o.parent.getWorldScale(this.tmpScale).y : 1;
+      const px = TAG_H * k0 * ps * this.pxPerUnit;
+      const k = k0 * (px > 0 ? Math.min(TAG_SCALE_MAX, Math.max(1, TAG_MIN_PX / px)) : 1);
+      o.scale.x = tagWidth(shown) * k;
+      o.scale.y = TAG_H * k;
+    });
   }
 
   private paintArrows(b: HTMLButtonElement, on: boolean): void {
@@ -736,8 +769,6 @@ export class ModernGallery implements AppMode {
     const cx = (r.x0 + r.x1) / 2;
     const cy = (r.y0 + r.y1) / 2;
     cam.setViewOffset(w, h, w / 2 - cx, h / 2 - cy, w, h);
-    if (!(refly || (changed && !this.userMoved))) return;
-    if (this.userMoved && !refly) return;
     const v = this.stageView();
     const rw = r.x1 - r.x0;
     const rh = r.y1 - r.y0;
@@ -745,6 +776,10 @@ export class ModernGallery implements AppMode {
     const tanA = Math.tan((cam.fov * Math.PI) / 360);
     // 1.06 = 테두리 여유(구도 가장자리의 이름표·바닥 모서리가 빈 자리 밖으로 삐져나오지 않게)
     const k = Math.min(6, Math.max(0.3, (1.06 * Math.tan((20 * Math.PI) / 180) * h) / (tanA * fitH)));
+    this.pxPerUnit = h / (2 * tanA * k * Math.hypot(v.pos[0] - v.target[0], v.pos[1] - v.target[1], v.pos[2] - v.target[2]));
+    this.scaleTags();
+    if (!(refly || (changed && !this.userMoved))) return;
+    if (this.userMoved && !refly) return;
     const pos: [number, number, number] = [
       v.target[0] + (v.pos[0] - v.target[0]) * k,
       v.target[1] + (v.pos[1] - v.target[1]) * k,
