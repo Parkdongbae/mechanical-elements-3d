@@ -1,6 +1,6 @@
 // 064 옆으로도 가는 바퀴 — 바퀴 둘레에 45° 로 기운 롤러 열 개가 달려 있다. 바닥에 닿은 롤러는 축에 수직인 쪽으로 저절로 구르고,
 // 바닥은 바퀴를 주로 롤러 축 방향으로 민다. 네 바퀴의 회전 방향과 빠르기를 바꿔 차를 앞·옆·비스듬히 보내거나 제자리에서 돌린다.
-// 설계표 docs/modern100-sheets/064.md · 식은 kit/k064.ts. 모든 움직임은 시각 t 만의 닫힌 식(T = 14.4 초, 조작 없음).
+// 설계표 docs/modern100-sheets/064.md · 식은 kit/k064.ts. 자동 움직임은 시각 t 만의 닫힌 식(T = 14.4 초). 조종기 막대 셋(앞뒤·옆·돌기)으로 직접 움직일 수도 있다(조작 추가, 2026-12-02).
 // 좌표: 차의 앞 +x, 위 +y, 오른쪽 +z. 그룹 차례 car(위치 (X, 0, Z), rotation.y = ψ) → wheelStill(바퀴 중심) → spin(rotation.z = −φ) → rollerHolder(rotation.z = β_j) → rollerTilt → 롤러.
 // 크기: 길이 약 90cm 의 작은 운반차로 보면 1단위 ≈ 50cm(특정 제품이 아님). 움직임은 천천히 한 동작씩 보이게 했다.
 import * as THREE from 'three';
@@ -234,7 +234,7 @@ export default function buildD064(): ModernModel {
   g.add(noLeader);
 
   // ───────────── 바닥 타일(한 메시) ─────────────
-  {
+  const tilesMesh = ((): THREE.Mesh => {
     const matTiles = plastic(0xffffff, { grain: false, roughness: 0.9 });
     matTiles.vertexColors = true;
     const cells: THREE.BufferGeometry[] = [];
@@ -245,8 +245,45 @@ export default function buildD064(): ModernModel {
         );
       }
     }
-    g.add(named(mesh(merge(cells), matTiles), 'floorTiles'));
-  }
+    const tm0 = named(mesh(merge(cells), matTiles), 'floorTiles');
+    g.add(tm0);
+    return tm0;
+  })();
+  // 조종기로 직접 움직일 때는 차가 가운데 있고 바닥이 흐른다: 같은 체크무늬(0.4 칸, 두 색)를 입힌 한 장의 판(018 과 같은 방식). 자동 움직임에서는 숨긴다
+  const TILE_PERIOD = 0.8;
+  const floorTex = ((): THREE.CanvasTexture => {
+    const cv = document.createElement('canvas');
+    cv.width = 128;
+    cv.height = 128;
+    const cx = cv.getContext('2d')!;
+    for (let j = 0; j < 2; j++) {
+      for (let i = 0; i < 2; i++) {
+        cx.fillStyle = (i + j) % 2 === 0 ? '#c7d3db' : '#aebfca';
+        cx.fillRect(i * 64, j * 64, 64, 64);
+      }
+    }
+    const t = new THREE.CanvasTexture(cv);
+    t.wrapS = THREE.RepeatWrapping;
+    t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(5, 4.5);
+    t.offset.set(0, 0.5);
+    t.anisotropy = 4;
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const floorScroll = (() => {
+    const fg = new THREE.PlaneGeometry(4.0, 3.6);
+    fg.rotateX(-PI / 2);
+    fg.translate(0, K.YF, 0);
+    const fm = plastic(0xffffff, { grain: false, roughness: 0.9 });
+    fm.map = floorTex;
+    fm.needsUpdate = true;
+    const m = named(mesh(fg, fm), 'floorScroll');
+    m.castShadow = false;
+    m.visible = false;
+    g.add(m);
+    return m;
+  })();
 
   // ───────────── 차 몸통 ─────────────
   const car = named(new THREE.Group(), 'car');
@@ -402,6 +439,81 @@ export default function buildD064(): ModernModel {
   const w3: [number, number, number] = [0, 0, 0];
   const hp = [0, 0, 0];
 
+  // ───────────── 조작: 조종기의 막대 셋(앞뒤·옆·돌기, −100~100%) ─────────────
+  // 직접 움직일 때는 같은 식(K.uOf 의 u_i = vx + σvz + (Z − σX)w)으로 네 바퀴의 빠르기를 정한다. 차는 목표 속도를 K.TAU_M 초의 시간 상수로 따라가고
+  // (힘 = 속도가 바뀌는 비율), 바퀴 각·닿은 롤러의 회전은 그 속도를 적분한다. 차는 가운데 있고 바닥이 흐른다.
+  let manual = false;
+  const cmd = [0, 0, 0]; // 막대 −1~1: 앞뒤 · 옆(오른쪽 +) · 돌기(시계 반대 +)
+  const tgt: K.Target = { vx: 0, vz: 0, w: 0, scale: 1 };
+  let mX = 0; // 바닥 기준의 진짜 자리(세계), 자세, 몸통 속도
+  let mZ = 0;
+  let mPsi = 0;
+  let mvx = 0;
+  let mvz = 0;
+  let mw = 0;
+  let mAx = 0; // 가속도 = (목표 − 지금)/τ
+  let mAz = 0;
+  let mAp = 0;
+  const mphi = new Float64Array(4);
+  const mq = new Float64Array(4 * K.NR);
+  const qDisp = new Float64Array(4 * K.NR); // 지금 화면의 롤러 각
+  const ENTER = 0.8; // 자동 → 직접: 차가 가운데로 가고 바닥이 흐르기 시작하는 시간
+  const RESUME = 0.8; // 직접 → 자동: 차가 자동 자리로 돌아오는 시간
+  let ageE = 0; // 직접 움직이기 시작한 뒤 흐른 시간(시간이 거꾸로 가도 늘어난다)
+  let ceX = 0; // 들어올 때의 화면 자리와 진짜 자리
+  let ceZ = 0;
+  let peX = 0;
+  let peZ = 0;
+  let ageR = -1; // 자동으로 돌아오는 중이면 그 뒤 흐른 시간, 아니면 −1
+  const rs = { cx: 0, cz: 0, sx: 0, sz: 0, psi: 0, vx: 0, vz: 0, w: 0 };
+  const rsPhi = new Float64Array(4);
+  const rsQ = new Float64Array(4 * K.NR);
+  const ctMan = K.newContact();
+  let floorSx = 0; // 바닥이 흐른 만큼(진짜 자리 − 화면 자리)
+  let floorSz = 0;
+  const sstep = (x: number): number => {
+    const u = Math.max(0, Math.min(1, x));
+    return u * u * (3 - 2 * u);
+  };
+  const wrapPi = (a: number): number => a - 2 * PI * Math.round(a / (2 * PI));
+  const wrapHalf = (a: number): number => a - PI * Math.round(a / PI);
+  const fold1 = (v: number): number => v - Math.floor(v);
+  const retarget = (): void => {
+    K.manualTarget(cmd[0]!, cmd[1]!, cmd[2]!, tgt);
+  };
+  /** 직접 움직이는 동안 dt(초)만큼 적분 */
+  const simulate = (h: number): void => {
+    if (h <= 0) return;
+    const n = Math.max(1, Math.ceil(h / 0.01));
+    const ds = h / n;
+    const kk = 1 - Math.exp(-ds / K.TAU_M);
+    for (let k = 0; k < n; k++) {
+      mvx += (tgt.vx - mvx) * kk;
+      mvz += (tgt.vz - mvz) * kk;
+      mw += (tgt.w - mw) * kk;
+      // 목표에 아주 가까우면 붙인다(멈춘 뒤 바닥이 끝없이 조금씩 흐르지 않게)
+      if (Math.abs(tgt.vx - mvx) < 1e-3) mvx = tgt.vx;
+      if (Math.abs(tgt.vz - mvz) < 1e-3) mvz = tgt.vz;
+      if (Math.abs(tgt.w - mw) < 1e-3) mw = tgt.w;
+      const c = Math.cos(mPsi);
+      const s = Math.sin(mPsi);
+      mX += (mvx * c + mvz * s) * ds;
+      mZ += (-mvx * s + mvz * c) * ds;
+      mPsi = wrapPi(mPsi + mw * ds);
+      for (let i = 0; i < 4; i++) {
+        mphi[i] = mphi[i]! + (K.uOf(i, mvx, mvz, mw) / K.R) * ds;
+        mphi[i] = mphi[i]! - 2 * PI * Math.round(mphi[i]! / (2 * PI)); // 10개 롤러가 같은 모양이라 2π 마다 같은 그림
+        K.contactOf(i, mphi[i]!, ctMan);
+        const idx = i * K.NR + ctMan.j;
+        mq[idx] = mq[idx]! + K.rollerRate(i, ctMan, mvx, mvz, mw) * ds;
+        mq[idx] = mq[idx]! - 2 * PI * Math.round(mq[idx]! / (2 * PI));
+      }
+    }
+    mAx = (tgt.vx - mvx) / K.TAU_M;
+    mAz = (tgt.vz - mvz) / K.TAU_M;
+    mAp = (tgt.w - mw) / K.TAU_M;
+  };
+
   /** 차 로컬 점 → 세계 */
   const toW = (x: number, y: number, z: number): number[] => {
     hp[0] = ps.X + x * c3 + z * s3;
@@ -438,7 +550,12 @@ export default function buildD064(): ModernModel {
   const cTip: [number, number, number] = [0, 0, 0];
   let contactOn = false;
   const fTip: [number, number, number] = [0, 0, 0];
-  let forceOn = false; // 1·2단계에서 |uA3| > 0.8
+  let forceOn = false; // 1단계에서 어느 바퀴든 |uA| > 0.8
+  let sumShown = false;
+  let turnShown = false;
+  let kw = 3; // 힘 이름표가 붙는 바퀴(자동에서는 뒤 오른쪽 하나, 직접 움직일 때는 힘이 가장 큰 바퀴)
+  const gDir: [number, number] = [1, 0]; // 그 바퀴 빨간 화살표의 세계 방향
+  const sDir: [number, number] = [1, 0]; // 힘의 합의 세계 방향
 
   // 0단계
   addLab(0, '차 몸통', 0.65, 'tipDeck', (l) => l.position.set(ps.X, 1.2, ps.Z - 0.05));
@@ -470,6 +587,10 @@ export default function buildD064(): ModernModel {
     0.45,
     null,
     (l) => {
+      if (manual) {
+        l.position.set(gTip[0] + gDir[0] * 0.26, gTip[1] + 0.05, gTip[2] + gDir[1] * 0.26);
+        return;
+      }
       const o = OFF_GRD[ps.L]![eNow()]!;
       l.position.set(gTip[0] + o[0]!, gTip[1] + 0.05, gTip[2] + o[1]!);
     },
@@ -481,10 +602,14 @@ export default function buildD064(): ModernModel {
     0.45,
     null,
     (l) => {
+      if (manual) {
+        l.position.set(sTip[0] + sDir[0] * 0.2, sTip[1] + 0.05, sTip[2] + sDir[1] * 0.2);
+        return;
+      }
       const o = OFF_SUM[ps.L]![eNow()]!;
       l.position.set(sTip[0] + o[0]!, sTip[1] + 0.05, sTip[2] + o[1]!);
     },
-    () => forceOn && ps.L < 3
+    () => forceOn && sumShown
   );
   addLab(
     1,
@@ -492,10 +617,10 @@ export default function buildD064(): ModernModel {
     0.45,
     null,
     (l) => {
-      const o = OFF_SUM[3]![eNow()]!;
+      const o = manual ? (sumShown ? [-0.05, 0.42] : [0.03, 0.08]) : OFF_SUM[3]![eNow()]!;
       l.position.set(ps.X + o[0]!, 0.65, ps.Z + o[1]!);
     },
-    () => forceOn && ps.L === 3
+    () => forceOn && turnShown
   );
   // 2단계
   const wc = (): number[] => {
@@ -533,21 +658,87 @@ export default function buildD064(): ModernModel {
   const rollerOnTime = (): void => {
     for (let i = 0; i < 4; i++) {
       const row = rollers[i]!;
-      for (let j = 0; j < K.NR; j++) row[j]!.rotation.y = K.rollerAngle(i, j, ps.hm);
+      for (let j = 0; j < K.NR; j++) row[j]!.rotation.y = qDisp[i * K.NR + j]!;
+    }
+  };
+
+  /** 화면에 그릴 자세·바퀴 각·롤러 각을 ps(자세·속도·가속도), phi, qDisp, floorSx/Sz 에 채운다: 자동(시각만의 식) · 직접 움직임 · 직접에서 자동으로 돌아오는 동안 */
+  const evalDisplay = (): void => {
+    if (manual) {
+      const sm = sstep(ageE / ENTER);
+      const cx = (1 - sm) * (ceX + (mX - peX));
+      const cz = (1 - sm) * (ceZ + (mZ - peZ));
+      ps.X = cx;
+      ps.Z = cz;
+      ps.psi = mPsi;
+      ps.vx = mvx;
+      ps.vz = mvz;
+      ps.w = mw;
+      ps.ax = mAx;
+      ps.az = mAz;
+      ps.aps = mAp;
+      ps.hm = 0;
+      ps.L = 0;
+      ps.g = 1;
+      ps.x = 0;
+      ps.c = 0;
+      ps.p = 0;
+      floorSx = mX - cx;
+      floorSz = mZ - cz;
+      for (let i = 0; i < 4; i++) phi[i] = mphi[i]!;
+      qDisp.set(mq);
+      return;
+    }
+    K.pose(tm, ps);
+    const wr = ageR >= 0 ? ageR / RESUME : 1;
+    if (wr >= 1) ageR = -1;
+    if (ageR < 0) {
+      for (let i = 0; i < 4; i++) {
+        phi[i] = K.wheelPhi(i, ps.hm);
+        for (let j = 0; j < K.NR; j++) qDisp[i * K.NR + j] = K.rollerAngle(i, j, ps.hm);
+      }
+      floorSx = 0;
+      floorSz = 0;
+      return;
+    }
+    // 돌아오는 동안: 직접 움직이던 끝 상태에서 자동 상태로 부드럽게 섞는다
+    const w = sstep(wr);
+    ps.X = rs.cx * (1 - w) + ps.X * w;
+    ps.Z = rs.cz * (1 - w) + ps.Z * w;
+    ps.psi = ps.psi + (1 - w) * rs.psi; // rs.psi · rsPhi · rsQ 는 돌아오기 시작할 때 정한 「자동 상태와의 차(2π 나 π 의 배수는 뺀 값)」: 이어지고 w = 0 에서 직접 움직이던 모습과 같다
+    ps.vx = rs.vx * (1 - w) + ps.vx * w;
+    ps.vz = rs.vz * (1 - w) + ps.vz * w;
+    ps.w = rs.w * (1 - w) + ps.w * w;
+    ps.ax *= w;
+    ps.az *= w;
+    ps.aps *= w;
+    floorSx = rs.sx * (1 - w);
+    floorSz = rs.sz * (1 - w);
+    for (let i = 0; i < 4; i++) {
+      const pa = K.wheelPhi(i, ps.hm);
+      phi[i] = pa + (1 - w) * rsPhi[i]!;
+      for (let j = 0; j < K.NR; j++) {
+        const qa = K.rollerAngle(i, j, ps.hm);
+        qDisp[i * K.NR + j] = qa + (1 - w) * rsQ[i * K.NR + j]!; // 롤러의 흰 무늬는 π 마다 같은 모양
+      }
     }
   };
 
   const apply = (): void => {
-    K.pose(tm, ps);
+    evalDisplay();
     c3 = Math.cos(ps.psi);
     s3 = Math.sin(ps.psi);
     car.position.set(ps.X, 0, ps.Z);
     car.rotation.y = ps.psi;
+    const scrolling = manual || ageR >= 0;
+    floorScroll.visible = scrolling;
+    tilesMesh.visible = !scrolling;
+    floorTex.offset.set(fold1(floorSx / TILE_PERIOD), 0.5 + fold1(-floorSz / TILE_PERIOD));
     for (let i = 0; i < 4; i++) {
-      phi[i] = K.wheelPhi(i, ps.hm);
       spins[i]!.rotation.z = -phi[i]!;
       K.contactOf(i, phi[i]!, cts[i]!);
-      uArr[i] = K.uOf(i, ps.vx, ps.vz, ps.w);
+      // 바퀴 빠르기: 직접 움직일 때는 막대가 정한 값(모터가 받은 명령), 자동에서는 그 시각의 속도의 식
+      uArr[i] = manual ? K.uOf(i, tgt.vx, tgt.vz, tgt.w) : K.uOf(i, ps.vx, ps.vz, ps.w);
       uA[i] = K.uOf(i, ps.ax, ps.az, ps.aps);
     }
     rollerOnTime();
@@ -570,8 +761,23 @@ export default function buildD064(): ModernModel {
     // 힘 화살표
     const c0 = cts[3]!;
     const fOn = Math.abs(uA[3]!) > 0.8;
-    forceOn = (s1 || s2) && fOn;
+    let anyOn = false;
+    for (let i = 0; i < 4; i++) if (Math.abs(uA[i]!) > 0.8) anyOn = true;
+    // 힘 이름표가 붙는 바퀴: 자동은 뒤 오른쪽(3번). 직접 움직일 때는 |uA| 가 가장 큰 바퀴(같으면 3번 먼저)
+    kw = 3;
+    if (manual) {
+      let best = -1;
+      for (const i of [3, 0, 1, 2]) {
+        const a = Math.abs(uA[i]!);
+        if (a > best + 1e-6) {
+          best = a;
+          kw = i;
+        }
+      }
+    }
+    forceOn = s1 && anyOn;
     const dirS = Math.sign(uA[3]!);
+    const dirK = Math.sign(uA[kw]!);
     for (let i = 0; i < 4; i++) {
       const sg = K.SG[i]!;
       const on1 = s1 && Math.abs(uA[i]!) > 0.8;
@@ -587,26 +793,33 @@ export default function buildD064(): ModernModel {
     }
     // 힘의 합(앞·옆·비스듬히)과 차를 돌리는 힘
     const sumLen = 0.1 * Math.hypot(ps.ax, ps.az);
-    const sumOn = s1 && fOn && ps.L < 3;
     const sl = Math.hypot(ps.ax, ps.az);
+    const sumOn = s1 && anyOn && (manual ? sl > 0.5 : ps.L < 3);
     aimFlat(sumA, 0, 0.6, 0, sl > 1e-9 ? ps.ax / sl : 1, sl > 1e-9 ? ps.az / sl : 0);
     setFlat(sumA, sumLen, sumOn);
-    const turnOn = s1 && fOn && ps.L === 3;
+    const turnOn = s1 && anyOn && (manual ? Math.abs(ps.aps) > 0.3 : ps.L === 3);
     turnCCW.visible = turnOn && ps.aps > 0;
     turnCW.visible = turnOn && ps.aps < 0;
+    sumShown = sumOn;
+    turnShown = turnOn;
     // 이름표가 쓰는 화살표 끝의 세계 자리
     {
-      const gl = 0.075 * Math.abs(uA[3]!);
-      const sgn3 = K.SG[3]!;
-      let p = toW(K.WX[3]! + (dirS * gl) / SQ2, 0.215, K.WZ[3]! + (dirS * sgn3 * gl) / SQ2);
+      const gl = 0.075 * Math.abs(uA[kw]!);
+      const sgnK = K.SG[kw]!;
+      let p = toW(K.WX[kw]! + (dirK * gl) / SQ2, 0.215, K.WZ[kw]! + (dirK * sgnK * gl) / SQ2);
       gTip[0] = p[0]!;
       gTip[1] = 0.215;
       gTip[2] = p[2]!;
+      // 화살표의 세계 방향(차 로컬 (dirK, dirK σ)/√2 를 ψ 만큼 돌림)
+      gDir[0] = (dirK * c3 + dirK * sgnK * s3) / SQ2;
+      gDir[1] = (-dirK * s3 + dirK * sgnK * c3) / SQ2;
       if (sl > 1e-9) {
         p = toW((ps.ax / sl) * sumLen, 0.6, (ps.az / sl) * sumLen);
         sTip[0] = p[0]!;
         sTip[1] = 0.6;
         sTip[2] = p[2]!;
+        sDir[0] = (ps.ax * c3 + ps.az * s3) / sl;
+        sDir[1] = (-ps.ax * s3 + ps.az * c3) / sl;
       }
     }
     // 2단계: 닿은 점의 힘(빨강)과 저절로 구르는 쪽(하늘색)
@@ -671,16 +884,35 @@ export default function buildD064(): ModernModel {
   ];
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    out.push({ label: '가는 쪽', value: ps.x > 0 && ps.x < 1.4 ? DIRS[ps.L]![ps.g > 0 ? 0 : 1]! : '멈춤' });
+    if (manual) {
+      const parts: string[] = [];
+      if (cmd[0]! !== 0) parts.push(cmd[0]! > 0 ? '앞으로' : '뒤로');
+      if (cmd[1]! !== 0) parts.push(cmd[1]! > 0 ? '오른쪽으로' : '왼쪽으로');
+      if (cmd[2]! !== 0) parts.push(cmd[2]! > 0 ? '시계 반대 방향 돌기' : '시계 방향 돌기');
+      const moving = Math.hypot(mvx, mvz, mw) > 0.02;
+      out.push({ label: '가는 쪽', value: parts.length > 0 ? parts.join(' + ') : moving ? '멈추는 중' : '멈춤' });
+      out.push({
+        label: '조종기 막대',
+        value: `앞뒤 ${Math.round(cmd[0]! * 100)}% · 옆 ${Math.round(cmd[1]! * 100)}% · 돌기 ${Math.round(cmd[2]! * 100)}%${tgt.scale < 0.999 ? ` (바퀴가 너무 빨라져 네 바퀴를 같은 비율로 ${Math.round(tgt.scale * 100)}%로 줄였어요)` : ''}`
+      });
+    } else {
+      out.push({ label: '가는 쪽', value: ps.x > 0 && ps.x < 1.4 ? DIRS[ps.L]![ps.g > 0 ? 0 : 1]! : '멈춤' });
+    }
     if (stage >= 1) {
       out.push({ label: '앞 왼쪽 / 앞 오른쪽 바퀴', value: `${word(uArr[0]!)} / ${word(uArr[1]!)}` });
       out.push({ label: '뒤 왼쪽 / 뒤 오른쪽 바퀴', value: `${word(uArr[2]!)} / ${word(uArr[3]!)}` });
       const c = ps.c;
-      out.push({
-        label: '힘을 보이는 때',
-        value: Math.abs(uA[3]!) <= 0.8 ? '빠르기를 거의 바꾸지 않음' : c - 1.8 * Math.floor(c / 1.8) < 0.9 ? '출발할 때' : '멈출 때'
-      });
+      let when: string;
+      if (manual) {
+        const anyF = Math.max(Math.abs(uA[0]!), Math.abs(uA[1]!), Math.abs(uA[2]!), Math.abs(uA[3]!)) > 0.8;
+        const speeding = ps.ax * ps.vx + ps.az * ps.vz + ps.aps * ps.w >= -1e-9;
+        when = !anyF ? '빠르기를 거의 바꾸지 않음' : speeding ? '출발할 때(빠르게 만들 때)' : '멈출 때(느리게 만들 때)';
+      } else {
+        when = Math.abs(uA[3]!) <= 0.8 ? '빠르기를 거의 바꾸지 않음' : c - 1.8 * Math.floor(c / 1.8) < 0.9 ? '출발할 때' : '멈출 때';
+      }
+      out.push({ label: '힘을 보이는 때', value: when });
     }
+    if (manual) out.push({ label: '조작', value: '조종기의 막대로 가고 싶은 쪽과 도는 쪽을 정해요. 막대를 바꾸면 차가 지금 속도에서 새 속도로 이어서 바뀌어요. 차는 가운데 있고 바닥이 흘러요.' });
     out.push({
       label: '원리',
       value:
@@ -719,12 +951,87 @@ export default function buildD064(): ModernModel {
       { id: 'roller', label: '닿은 롤러', hint: '하늘색은 롤러가 저절로 구르는 쪽이에요. 출발하고 멈출 때 바닥은 롤러 축 쪽으로 밀어요.', view: views[2]! }
     ],
     setStage,
+    controls: [
+      { id: 'fwd', label: '앞뒤 막대', min: -100, max: 100, step: 5, value: 0, unit: '%' },
+      { id: 'side', label: '옆 막대', min: -100, max: 100, step: 5, value: 0, unit: '%' },
+      { id: 'turn', label: '돌기 막대', min: -100, max: 100, step: 5, value: 0, unit: '%' }
+    ],
+    presets: [
+      { label: '앞으로', values: { fwd: 100, side: 0, turn: 0 } },
+      { label: '옆으로', values: { fwd: 0, side: 100, turn: 0 } },
+      { label: '비스듬히', values: { fwd: 100, side: 100, turn: 0 } },
+      { label: '제자리 돌기', values: { fwd: 0, side: 0, turn: 100 } },
+      { label: '멈춤', values: { fwd: 0, side: 0, turn: 0 } }
+    ],
+    setControl(id: string, v: number): void {
+      const f = Math.max(-1, Math.min(1, v / 100));
+      if (id === 'fwd') cmd[0] = f;
+      else if (id === 'side') cmd[1] = f;
+      else if (id === 'turn') cmd[2] = f;
+      else return;
+      if (!manual) {
+        // 지금 화면(자동이든 돌아오는 중이든)의 상태를 시작으로 잡아 튀지 않게 잇는다
+        evalDisplay();
+        mPsi = ps.psi;
+        mvx = ps.vx;
+        mvz = ps.vz;
+        mw = ps.w;
+        mphi.set(phi);
+        mq.set(qDisp);
+        ceX = ps.X;
+        ceZ = ps.Z;
+        peX = ps.X + floorSx;
+        peZ = ps.Z + floorSz;
+        mX = peX;
+        mZ = peZ;
+        ageE = 0;
+        ageR = -1;
+        manual = true;
+      }
+      retarget();
+      mAx = (tgt.vx - mvx) / K.TAU_M;
+      mAz = (tgt.vz - mvz) / K.TAU_M;
+      mAp = (tgt.w - mw) / K.TAU_M;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      evalDisplay();
+      rs.cx = ps.X;
+      rs.cz = ps.Z;
+      rs.sx = floorSx - TILE_PERIOD * Math.round(floorSx / TILE_PERIOD); // 바닥 무늬는 0.8 마다 같은 그림
+      rs.sz = floorSz - TILE_PERIOD * Math.round(floorSz / TILE_PERIOD);
+      rs.vx = ps.vx;
+      rs.vz = ps.vz;
+      rs.w = ps.w;
+      // 지금 시각의 자동 상태와의 차(바퀴·롤러는 같은 모양이 되풀이되는 간격으로 줄인다)
+      const p0 = K.pose(tm, K.newPose());
+      rs.psi = wrapPi(ps.psi - p0.psi);
+      for (let i = 0; i < 4; i++) {
+        rsPhi[i] = wrapPi(phi[i]! - K.wheelPhi(i, p0.hm));
+        for (let j = 0; j < K.NR; j++) rsQ[i * K.NR + j] = wrapHalf(qDisp[i * K.NR + j]! - K.rollerAngle(i, j, p0.hm));
+      }
+      manual = false;
+      ageR = 0;
+      cmd[0] = 0;
+      cmd[1] = 0;
+      cmd[2] = 0;
+      retarget();
+      apply();
+    },
+    isManual: () => manual,
     notes,
     followPoint(): readonly [number, number, number] | null {
       return stage >= 1 ? follow : null;
     },
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const h = dt * speed;
+      const ha = Math.abs(h); // 시간이 거꾸로 가도(검사·되감기) 직접 움직임은 앞으로만 흐른다
+      if (manual) {
+        simulate(ha);
+        ageE += ha;
+      } else if (ageR >= 0) ageR += ha;
+      tm += h;
       apply();
     },
     view: views[0]!,

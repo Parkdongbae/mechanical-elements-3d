@@ -513,9 +513,40 @@ export default function buildD014(): ModernModel {
     for (const im of inkInst) im.instanceMatrix.needsUpdate = true;
   };
 
+  // 조작: 끈 거리(%). 0단계는 공구가 끈 거리 = 2.1 × 비율, 1~3단계는 띠가 지나간 길이 = 한 주기 길이 × 비율(p = 15 × 비율)
+  // 이력: cum = 앞으로 끈 거리의 누적(한 주기 길이 단위, 절대 줄지 않음), last = 지금 값, start = 마지막으로 줄인 뒤의 시작 값.
+  // 값이 줄면 공구를 들어 뒤로 옮긴 것으로 보고 종이를 새것으로 바꾼다(릴·글자는 그대로, 흰 막 0). 릴은 앞으로만 돈다.
+  let manual = false;
+  let lifted = false;
+  const CTL0 = { pull: 0 };
+  const ctl = { pull: CTL0.pull };
+  const hist = { cum: 0, last: 0, start: 0 };
+  const invS = (q: number): number => {
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 30; i++) {
+      const mid = (lo + hi) / 2;
+      if (K.S(mid) < q) lo = mid;
+      else hi = mid;
+    }
+    return (lo + hi) / 2;
+  };
+
   const apply = (): void => {
+    const tDrive = manual ? (hist.cum > 0 ? hist.cum * K.T - 1e-6 : 0) : tm;
     if (stage === 0) {
-      K.look(tm, L);
+      if (manual) {
+        // 종이에 대고 끄는 동안(c 0.7~4.2 구간과 같은 보임): 새 종이에서 아직 안 끌었으면 누름만 보인다
+        const film = hist.last - hist.start;
+        L.c = film > 1e-6 ? 2 : 0.5;
+        L.d = K.LOOK_LEN * hist.last;
+        L.lift = 0;
+        L.op = 1;
+        L.tape = K.LOOK_LEN * film;
+      } else {
+        K.look(tm, L);
+      }
+      whiteLook.position.x = -1.85 + (manual ? K.LOOK_LEN * hist.start : 0);
       toolLook.position.set(-1.1 + L.d, 0.108 + L.lift, 0);
       setFade(L.op);
       whiteLook.scale.x = Math.max(0.001, L.tape);
@@ -531,11 +562,11 @@ export default function buildD014(): ModernModel {
       lbLetter.visible = stage === 0 && L.d < 0.1;
       lbWhite.visible = stage === 0 && L.tape > 0.1 && c < 5.3;
     } else if (stage === 2) {
-      K.drive(tm, K.NEW, DR);
+      K.drive(tDrive, K.NEW, DR);
       placeReels(rc, DR);
     } else {
       const so = stage === 3 ? stU : stN;
-      K.drive(tm, stage === 3 ? K.USED : K.NEW, DR);
+      K.drive(tDrive, stage === 3 ? K.USED : K.NEW, DR);
       placeReels(so.reels, DR);
       placeDots(so, DR.p);
       placeInk(DR.p);
@@ -558,6 +589,8 @@ export default function buildD014(): ModernModel {
   const f1 = (v: number): string => v.toFixed(1);
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
+    if (manual) out.push({ label: '끈 정도', value: `${Math.round(ctl.pull)}%${ctl.pull <= 0 ? ' (새 종이)' : ''}` });
+    if (manual && lifted) out.push({ label: '공구', value: '들어서 옮겼어요(테이프는 되감기지 않아요)' });
     if (stage === 0) {
       const c = L.c;
       out.push({ label: '지금', value: c < 0.7 ? '종이에 대는 중' : c < 4.2 ? '흰 막을 붙이는 중' : c < 4.8 ? '떼어 내는 중' : c < 6.4 ? '새 종이로 바꾸는 중' : '다시 대고 기다림' });
@@ -599,6 +632,48 @@ export default function buildD014(): ModernModel {
       { id: 'used', label: '거의 다 썼을 때', hint: '새 테이프가 줄고 감은 띠가 굵어졌어요. 주황 바퀴와 파란 기어의 차이가 더 커요.', view: { pos: [0.15, 1.75, 4.75], target: [0.05, 1.12, 0] } }
     ],
     setStage,
+    controls: [{ id: 'pull', label: '끌기 거리', min: 0, max: 100, step: 5, value: CTL0.pull, unit: '%' }],
+    presets: [
+      { label: '처음으로', values: { pull: 0 } },
+      { label: '조금', values: { pull: 20 } },
+      { label: '반쯤', values: { pull: 50 } },
+      { label: '끝까지', values: { pull: 100 } }
+    ],
+    // 테이프는 거꾸로 밀어 넣을 수 없다: 값을 줄이면 「새 종이에 처음부터 다시 그만큼 끈 것」으로 본다(흰 막이 빨려 들어가는 동작은 없다)
+    setControl(id: string, value: number): void {
+      if (id !== 'pull') return;
+      if (!manual) {
+        manual = true;
+        ctl.pull = CTL0.pull;
+        // 릴·글자는 자동 움직임의 지금 자리에서 이어 간다(1~3단계). 0단계의 종이는 새것에서 시작한다
+        hist.cum = K.mod(tm, K.T) / K.T;
+        hist.last = 0;
+        hist.start = 0;
+        lifted = false;
+      }
+      ctl.pull = value;
+      const v = K.clamp01(value / 100);
+      if (v > hist.last + 1e-9) {
+        hist.cum += v - hist.last;
+        lifted = false;
+      } else if (v < hist.last - 1e-9) {
+        hist.start = v;
+        lifted = true;
+      }
+      hist.last = v;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      manual = false;
+      // 자동 시각을 지금 자리에 맞춰 이어 붙인다(튀지 않게)
+      if (stage === 0) tm = hist.last <= 1e-9 ? 0.3 : 0.7 + 3.5 * invS(hist.last);
+      else tm = hist.cum * K.T;
+      ctl.pull = CTL0.pull;
+      lifted = false;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;

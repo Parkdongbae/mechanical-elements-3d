@@ -333,8 +333,28 @@ export default function buildD012(): ModernModel {
     }
   };
 
+  // 조작: 손잡이 자리(0 = 다 엶, 100 = 다 닫음). 몸통 자리 σ = −0.95 + 1.40·pos/100 로 같은 식·같은 부품을 움직인다.
+  const POS0 = 0;
+  let manual = false;
+  let ctlPos = POS0;
+  const PSI0 = K.newDrive().psi;
+  let mPsi = PSI0;
+  let mDir = 0;
+  let mDirTimer = 0;
+  let offS = 0;
+  let offP = 0;
+  const sigmaOfPos = (v: number): number => K.SIGMA_LO + (K.SIGMA_HI - K.SIGMA_LO) * (Math.max(0, Math.min(100, v)) / 100);
+  const DTMP = K.newDrive();
   const apply = (): void => {
     K.drive(tm, D);
+    if (manual) {
+      D.sigma = sigmaOfPos(ctlPos);
+      D.psi = mPsi;
+      D.dir = mDir;
+    } else if (offS !== 0 || offP !== 0) {
+      D.sigma += offS;
+      D.psi += offP;
+    }
     const sg = D.sigma;
     if (sg !== lastSigma) {
       lastSigma = sg;
@@ -400,7 +420,8 @@ export default function buildD012(): ModernModel {
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     const sg = D.sigma;
-    const now = D.dir > 0 ? '잠그는 중' : D.dir < 0 ? '여는 중' : sg > 0 ? '잠긴 뒤 잠깐 멈춤' : '열린 뒤 잠깐 멈춤';
+    if (manual) out.push({ label: '손잡이 자리', value: `${Math.round(ctlPos)}% (아래 끝 0%, 위 끝 100%)` });
+    const now = D.dir > 0 ? '잠그는 중' : D.dir < 0 ? '여는 중' : manual ? '손잡이를 멈춰 둠' : sg > 0 ? '잠긴 뒤 잠깐 멈춤' : '열린 뒤 잠깐 멈춤';
     out.push({ label: '지금', value: now });
     out.push({ label: '손잡이가 간 칸', value: `${((sg + 0.95) / K.PITCH).toFixed(1)}칸` });
     out.push({ label: '두 줄이 어긋난 거리', value: '이 반 칸' });
@@ -424,12 +445,59 @@ export default function buildD012(): ModernModel {
       { id: 'mesh', label: '이가 맞물리는 곳', hint: '볼록한 머리가 맞은편의 오목한 곳으로 하나씩 들어가고, 하나씩 빠지는 것을 보세요.', view: { pos: [0, 2.62, 0.42], target: [0, 0.45, -0.3] } }
     ],
     setStage,
+    controls: [{ id: 'pos', label: '손잡이 자리', min: 0, max: 100, step: 1, value: POS0, unit: '%' }],
+    presets: [
+      { label: '다 엶', values: { pos: 0 } },
+      { label: '반쯤', values: { pos: 50 } },
+      { label: '다 닫음', values: { pos: 100 } }
+    ],
+    setControl(id: string, value: number): void {
+      if (id !== 'pos') return;
+      const v = Math.max(0, Math.min(100, value));
+      if (!manual) {
+        K.drive(tm, DTMP);
+        // 처음 잡는 순간의 방향은 지금 자리에서 새 자리로 가는 쪽
+        mDir = Math.sign(sigmaOfPos(v) - (DTMP.sigma + offS));
+        mPsi = DTMP.psi + offP;
+        manual = true;
+        offS = 0;
+        offP = 0;
+        ctlPos = v;
+      } else {
+        mDir = Math.sign(v - ctlPos) || mDir;
+        ctlPos = v;
+      }
+      mDirTimer = 0.5;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      K.drive(tm, DTMP);
+      offS = sigmaOfPos(ctlPos) - DTMP.sigma;
+      offP = mPsi - DTMP.psi;
+      manual = false;
+      ctlPos = POS0;
+      mDir = 0;
+      apply();
+    },
+    isManual: () => manual,
     followPoint(): readonly [number, number, number] | null {
       return stage === 2 ? followPt : null;
     },
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      if (manual) {
+        mPsi += (PSI0 - mPsi) * (1 - Math.exp(-dt * 8));
+        mDirTimer -= dt;
+        if (mDirTimer <= 0) mDir = 0;
+      } else if (offS !== 0 || offP !== 0) {
+        const k = Math.exp(-dt * 6);
+        offS *= k;
+        offP *= k;
+        if (Math.abs(offS) < 1e-4) offS = 0;
+        if (Math.abs(offP) < 1e-4) offP = 0;
+      }
       apply();
     },
     view: { pos: [0, 4.25, 2.3], target: [0, 0.2, -0.1] },

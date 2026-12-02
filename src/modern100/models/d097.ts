@@ -728,6 +728,140 @@ export default function buildD097(): ModernModel {
   const XAXIS = v3(1, 0, 0);
   let curPhi = 0;
 
+  // ───────────── 조작(기울기)을 모든 단계에서: 자동↔조작 전환을 0.45초로 잇는다 ─────────────
+  // wb: 0 = 자동, 1 = 조작(현재 시계로 0.45초에 걸쳐 움직임). 기울기 φ 와 0단계의 길을 같은 비율 ws 로 섞는다.
+  // 0단계의 조작 길은 같은 식(U, δ, xA)을 기울기 이력으로 이어 센다(1/60초 걸음, 지난 4초의 이력을 지나온 길에 쓴다).
+  const BLEND = 0.45;
+  const HD = 1 / 60;
+  const NH = 250;
+  const MF_PER = 6 * 2 * Math.PI * K.WR;
+  const hPsi = new Float64Array(NH);
+  const hX = new Float64Array(NH);
+  const hZ = new Float64Array(NH);
+  const hMF = new Float64Array(NH);
+  const hMR = new Float64Array(NH);
+  let hHead = 0;
+  let simAlive = false;
+  let rem = HD;
+  let simT = 0;
+  let prevPhi = 0;
+  let wb = 0;
+  let dead = false;
+  let pumping = false;
+  const nowS = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
+  let wbT = nowS();
+  const smooth = (x: number): number => x * x * (3 - 2 * x);
+  const stepWb = (): void => {
+    const t = nowS();
+    const d = Math.min(0.1, Math.max(0, t - wbT));
+    wbT = t;
+    const tg = manual ? 1 : 0;
+    if (wb < tg) wb = Math.min(tg, wb + d / BLEND);
+    else if (wb > tg) wb = Math.max(tg, wb - d / BLEND);
+  };
+  const phiD = (t: number, w: number): number => {
+    const pa = K.phiAuto(K.mod(t, K.T));
+    return w >= 1 ? lean * DEG : pa + w * (lean * DEG - pa);
+  };
+  const pushH = (psi: number, x: number, z: number, mf: number, mr: number): void => {
+    hHead = (hHead + 1) % NH;
+    hPsi[hHead] = psi;
+    hX[hHead] = x;
+    hZ[hHead] = z;
+    hMF[hHead] = mf;
+    hMR[hHead] = mr;
+  };
+  /** 이력의 idx 번째(0 = 가장 새것, 클수록 옛날)를 이웃한 둘의 직선으로 읽는다 */
+  const hv = (arr: Float64Array, idx: number): number => {
+    const i0 = Math.floor(idx);
+    const f = idx - i0;
+    const a = arr[(hHead - i0 + NH * 2) % NH]!;
+    const b = arr[(hHead - i0 - 1 + NH * 2) % NH]!;
+    return a + (b - a) * f;
+  };
+  const initSim = (): void => {
+    simAlive = true;
+    for (let j = NH - 1; j >= 0; j--) {
+      const t = tm - j * HD;
+      const k = Math.floor(t / K.T);
+      K.readRide(t - k * K.T, rtmp);
+      pushH(rtmp.psi, rtmp.X + k * K.X_PERIOD, rtmp.Z, rtmp.MF + k * MF_PER, rtmp.MR + k * MF_PER);
+    }
+    rem = HD;
+    simT = tm;
+    prevPhi = phiD(tm, smooth(wb));
+  };
+  const stepSim = (w: number): void => {
+    const t1 = simT + HD;
+    const p0 = prevPhi;
+    const p1 = phiD(t1, w);
+    const pm = (p0 + p1) / 2;
+    const dl0 = K.deltaOf(pm);
+    const xA0 = K.xAOf(pm);
+    const tn = Math.tan(dl0);
+    const cd = Math.cos(dl0);
+    const hh = 1e-6;
+    const xd = (((K.xAOf(pm + hh) - K.xAOf(pm - hh)) / (2 * hh)) * (p1 - p0)) / HD;
+    const W = xd * tn;
+    const psi0 = hPsi[hHead]!;
+    const x0 = hX[hHead]!;
+    const z0 = hZ[hHead]!;
+    const mf0 = hMF[hHead]!;
+    const mr0 = hMR[hHead]!;
+    const psiD = (K.U_SPEED * tn) / xA0;
+    const psiM = psi0 + (psiD * HD) / 2;
+    pushH(
+      psi0 + psiD * HD,
+      x0 + (K.U_SPEED * Math.cos(psiM) - W * Math.sin(psiM)) * HD,
+      z0 + (K.U_SPEED * Math.sin(psiM) + W * Math.cos(psiM)) * HD,
+      mf0 + ((K.U_SPEED + xd) / cd) * HD,
+      mr0 + ((K.U_SPEED - xd) / cd) * HD
+    );
+    simT = t1;
+    prevPhi = p1;
+  };
+  const ensureSim = (): void => {
+    const need = stage === 0 && (manual || wb > 0);
+    if (need && !simAlive) initSim();
+    else if (!need && simAlive) simAlive = false;
+  };
+  // 지나온 길의 한 점(나이 s): 자동 길과 조작 길을 ws 로 섞은 「지금 자리에 대한 상대」 + 보드 Z
+  let tpx = 0;
+  let tpz = 0;
+  let tNx = 0;
+  let tNz = 0;
+  let tMx = 0;
+  let tMz = 0;
+  let tIi = 0;
+  let tWs = 0;
+  let tZb = 0;
+  let tOn = false;
+  const trailPt = (s: number): void => {
+    K.readXZ(tm - s, xzB, rtmp);
+    let px = xzB.X - tNx;
+    let pz = xzB.Z - tNz;
+    if (tOn) {
+      const jj = tIi + s / HD;
+      px += tWs * (hv(hX, jj) - tMx - px);
+      pz += tWs * (hv(hZ, jj) - tMz - pz);
+    }
+    tpx = px;
+    tpz = pz + tZb;
+  };
+  const NTP = 60;
+  const trX = new Float64Array(NTP + 1);
+  const trZ = new Float64Array(NTP + 1);
+  const kick = (): void => {
+    if (pumping || dead || typeof requestAnimationFrame !== 'function') return;
+    pumping = true;
+    requestAnimationFrame(() => {
+      pumping = false;
+      if (dead) return;
+      apply();
+      if (wb !== (manual ? 1 : 0)) kick();
+    });
+  };
+
   const setStageVis = (): void => {
     const s = stage;
     fullDeck.visible = s === 0;
@@ -766,8 +900,11 @@ export default function buildD097(): ModernModel {
   };
 
   const apply = (): void => {
+    stepWb();
+    const ws = smooth(wb);
+    ensureSim();
     const c = K.mod(tm, K.T);
-    const phi = stage === 1 && manual ? lean * DEG : K.phiAuto(c);
+    const phi = phiD(tm, ws);
     K.pose(phi, ps);
     curPhi = phi;
     const dl = ps.delta;
@@ -775,11 +912,28 @@ export default function buildD097(): ModernModel {
     let X = 0;
     let Z = 0;
     let E = 0;
+    let MFd = 0;
+    let MRd = 0;
     if (stage === 0) {
       K.readRide(c, rd);
       psi = rd.psi;
       X = rd.X;
       Z = rd.Z;
+      MFd = rd.MF;
+      MRd = rd.MR;
+      tOn = ws > 0 && simAlive;
+      tIi = 1 - rem / HD;
+      if (tOn) {
+        const kk = Math.floor(tm / K.T);
+        psi = rd.psi + ws * (hv(hPsi, tIi) - rd.psi);
+        const xa = rd.X + kk * K.X_PERIOD;
+        X = xa + ws * (hv(hX, tIi) - xa);
+        const fa = rd.MF + kk * MF_PER;
+        MFd = fa + ws * (hv(hMF, tIi) - fa);
+        const ra = rd.MR + kk * MF_PER;
+        MRd = ra + ws * (hv(hMR, tIi) - ra);
+        Z = (1 - ws) * rd.Z; // 조작 중에는 카메라가 보드를 따라가 보드는 가운데에 있다
+      }
     } else {
       Z = K.slipZ(phi);
       E = K.slipE(phi);
@@ -793,10 +947,10 @@ export default function buildD097(): ModernModel {
     // 네 바퀴의 구름: 앞은 −길/r, 뒤는 +길/r. 로컬의 오른쪽 바퀴는 앞 +h, 뒤 −h
     [1, -1].forEach((s, i) => {
       const sigF = s;
-      const pathF = stage === 0 ? rd.MF - sigF * K.WH * (psi + dl) : E - sigF * K.WH * dl;
+      const pathF = stage === 0 ? MFd - sigF * K.WH * (psi + dl) : E - sigF * K.WH * dl;
       truckF.wheels[i]!.rotation.z = -pathF / K.WR;
       const sigR = -s;
-      const pathR = stage === 0 ? rd.MR - sigR * K.WH * (psi - dl) : -E + sigR * K.WH * dl;
+      const pathR = stage === 0 ? MRd - sigR * K.WH * (psi - dl) : -E + sigR * K.WH * dl;
       truckR.wheels[i]!.rotation.z = pathR / K.WR;
     });
     updateBush(truckF.bushU, ps.theta);
@@ -841,30 +995,35 @@ export default function buildD097(): ModernModel {
       }
       // 지나온 길
       K.readXZ(tm, xzA, rtmp);
-      const xNow = xzA.X;
+      tNx = xzA.X;
+      tNz = xzA.Z;
+      tWs = ws;
+      tZb = Z;
+      if (tOn) {
+        tMx = hv(hX, tIi);
+        tMz = hv(hZ, tIi);
+      }
       for (let i = 0; i <= NT; i++) {
-        const s = (3.7 * i) / NT;
-        K.readXZ(tm - s, xzB, rtmp);
-        let x = xzB.X - xNow;
-        const z = xzB.Z;
-        const a = x < -1.95 ? 0 : 1;
-        if (x < -1.95) x = -1.95;
-        const sk = (3.7 * Math.min(i + 1, NT)) / NT;
-        const sj = (3.7 * Math.max(i - 1, 0)) / NT;
-        K.readXZ(tm - sk, xzB, rtmp);
-        const xn = Math.max(xzB.X - xNow, -1.95);
-        const zn = xzB.Z;
-        K.readXZ(tm - sj, xzB, rtmp);
-        const xp = Math.max(xzB.X - xNow, -1.95);
-        const zp = xzB.Z;
-        setStrip(trail, i, x, z, xn - xp, zn - zp, 0.204, 0.0175);
+        trailPt((3.7 * i) / NT);
+        trX[i] = tpx;
+        trZ[i] = tpz;
+      }
+      for (let i = 0; i <= NT; i++) {
+        const a = trX[i]! < -1.95 || Math.abs(trZ[i]!) > 1.47 ? 0 : 1;
+        const x = Math.max(trX[i]!, -1.95);
+        const z = Math.max(-1.47, Math.min(1.47, trZ[i]!));
+        const n = Math.min(i + 1, NT);
+        const p = Math.max(i - 1, 0);
+        const xn = Math.max(trX[n]!, -1.95);
+        const xp = Math.max(trX[p]!, -1.95);
+        setStrip(trail, i, x, z, xn - xp, trZ[n]! - trZ[p]!, 0.204, 0.0175);
         const co = trail.col!;
         for (let k = 0; k < 2; k++) co.setXYZW(i * 2 + k, 0.086, 0.663, 0.835, a);
       }
       trail.pos.needsUpdate = true;
       trail.col!.needsUpdate = true;
-      K.readXZ(tm - 3.2, xzB, rtmp);
-      tipTrail.position.set(Math.max(xzB.X - xNow, -1.95), 0.204, xzB.Z);
+      trailPt(3.2);
+      tipTrail.position.set(Math.max(tpx, -1.95), 0.204, Math.max(-1.47, Math.min(1.47, tpz)));
     } else if (stage === 1) {
       const sd = Math.sin(dl);
       const cd = Math.cos(dl);
@@ -932,6 +1091,10 @@ export default function buildD097(): ModernModel {
     const pd = curPhi / DEG;
     out.push({ label: '판을 기울인 쪽', value: Math.abs(pd) < 0.5 ? '곧음' : pd > 0 ? '오른쪽' : '왼쪽' });
     out.push({ label: '판을 기울인 각', value: `${Math.round(Math.abs(pd))}°` });
+    if (manual) {
+      out.push({ label: '조작', value: lean === 0 ? '기울기를 곧게 둠' : `기울기를 ${lean > 0 ? '오른쪽' : '왼쪽'} ${Math.abs(lean)}°로 둠` });
+      if (stage === 0) out.push({ label: '메모', value: '기울기를 그대로 두고 달리는 모습이에요. 오래 두면 계속 한쪽으로 돌아요. 카메라가 보드를 따라가요.' });
+    }
     if (stage === 0) {
       out.push({ label: '지금', value: Math.abs(pd) < 0.5 ? '곧게 가는 순간' : '기울인 쪽으로 도는 중' });
     } else if (stage === 1) {
@@ -982,26 +1145,45 @@ export default function buildD097(): ModernModel {
       { label: '곧게', values: { lean: 0 } },
       { label: '오른쪽', values: { lean: 20 } }
     ],
-    controlStage: 1,
     setControl(id: string, v: number): void {
       if (id !== 'lean') return;
+      if (!manual) {
+        wbT = nowS();
+        if (tm === 0) wb = 1; // 시각 0 에서 정한 값(주소의 ctl 등 처음 상태)은 전환이 아니므로 바로 쓴다
+      }
       manual = true;
       lean = Math.max(-20, Math.min(20, v));
       apply();
+      kick();
     },
     resetControls(): void {
+      if (manual) wbT = nowS();
       manual = false;
-      lean = 10;
       apply();
+      kick(); // lean 은 되돌아가는 0.45초 동안 그대로 두어 자세가 튀지 않게 한다
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const ds = dt * speed;
+      tm += ds;
+      stepWb();
+      ensureSim();
+      if (simAlive && ds < 0) {
+        initSim(); // 시간을 거꾸로 돌릴 때는 이력을 되감을 수 없어 그 시각의 자동 길에서 다시 시작한다
+      } else if (simAlive) {
+        rem = Math.min(rem + ds, HD * 16);
+        const w = smooth(wb);
+        while (rem >= HD) {
+          rem -= HD;
+          stepSim(w);
+        }
+      }
       apply();
     },
     view: views[0]!,
     dispose(): void {
+      dead = true;
       tagRoot.traverse((o) => {
         const s = o as THREE.Sprite;
         if (s.isSprite === true) s.material.map?.dispose();

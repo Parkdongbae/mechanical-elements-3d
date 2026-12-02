@@ -271,6 +271,40 @@ function arrowMesh(name: string, len: number, color: number, flat = false): THRE
   return a;
 }
 
+/** 길이를 바꿀 수 있는 납작 화살표(로컬 +x 로 뻗음). 길이가 짧으면 화살촉도 함께 줄여 막대가 0 에서 시작하게 한다 */
+const VA_HL = 0.24;
+function varArrow(name: string, color: number): { grp: THREE.Group; set: (len: number) => void } {
+  const m = glow(color, 0.9);
+  m.depthTest = false;
+  m.depthWrite = false;
+  const shaft = mesh(cylGeo('x', 0.02, 0, 1, 0, 0, 14), m);
+  const hg = new THREE.ConeGeometry(0.1, VA_HL, 24);
+  hg.rotateZ(-PI / 2);
+  hg.scale(1, 1, 0.08);
+  hg.translate(VA_HL / 2, 0, 0);
+  const head = mesh(hg, m);
+  const grp = named(new THREE.Group(), name);
+  for (const x of [shaft, head]) {
+    x.castShadow = false;
+    x.receiveShadow = false;
+    x.renderOrder = 8;
+  }
+  grp.add(shaft, head);
+  grp.traverse((o) => {
+    o.layers.set(1);
+    o.userData.noAO = true;
+  });
+  setMM(grp, { kind: 'arrow' });
+  const set = (len: number): void => {
+    const k = Math.min(1, (len * 0.55) / VA_HL);
+    head.scale.setScalar(k);
+    head.position.x = len - k * VA_HL;
+    shaft.scale.x = Math.max(1e-4, len - k * VA_HL);
+  };
+  set(0.9);
+  return { grp, set };
+}
+
 // ───────────── 본체 ─────────────
 export default function buildD049(): ModernModel {
   const g = new THREE.Group();
@@ -448,12 +482,13 @@ export default function buildD049(): ModernModel {
   // 0단계 두 힘: 같은 길이 0.90, 방향은 반대
   const arrows0 = named(new THREE.Group(), 'forceArrows');
   g.add(arrows0);
-  const pushAir = arrowMesh('pushAirBack', 0.9, 0x2fae5a, true);
-  pushAir.position.set(0.65, CY, 0.9);
-  const pushEngine = arrowMesh('pushEngineFront', 0.9, 0xe03a2e, true);
-  pushEngine.position.set(-0.15, CY, 1.38);
-  pushEngine.rotation.y = PI;
-  arrows0.add(pushAir, pushEngine);
+  // 길이는 0.9·rate²(자동 움직임은 rate = 1 이라 0.90): 공기를 뒤로 미는 힘과 엔진을 앞으로 미는 힘은 늘 같은 길이
+  const pushAirA = varArrow('pushAirBack', 0x2fae5a);
+  pushAirA.grp.position.set(0.65, CY, 0.9);
+  const pushEngineA = varArrow('pushEngineFront', 0xe03a2e);
+  pushEngineA.grp.position.set(-0.15, CY, 1.38);
+  pushEngineA.grp.rotation.y = PI;
+  arrows0.add(pushAirA.grp, pushEngineA.grp);
 
   // ═════════════ 2단계: 꺼낸 두 축의 고정 받침(돌지 않는다) ═════════════
   const s2 = named(new THREE.Group(), 'spoolSupports');
@@ -645,8 +680,8 @@ export default function buildD049(): ModernModel {
   // 0단계
   addTag(0, '앞 큰 날개 바퀴', [-1.5, 0.42, 1.0], tip(0, 'fan', [-1.28, CY - 0.1, 0.173]), 0.85, true);
   addTag(0, '바깥 통', [-0.35, 3.28, 0], tip(0, 'nacelle', [-0.35, CY + 0.866, 0.936]), 0.85);
-  addTag(0, '공기가 엔진을 앞으로 미는 힘', [-0.85, 1.48, 1.45], null, 0.7);
-  addTag(0, '엔진이 공기를 뒤로 미는 힘', [1.35, 1.4, 0.95], null, 0.7);
+  const labEngine = addTag(0, '공기가 엔진을 앞으로 미는 힘', [-0.85, 1.48, 1.45], null, 0.7);
+  const labAir = addTag(0, '엔진이 공기를 뒤로 미는 힘', [1.35, 1.4, 0.95], null, 0.7);
   // 1단계
   addTag(1, '앞 큰 날개 바퀴', [-1.15, 0.22, 0.6], tip(1, 'fan', [-1.28, CY - 0.1, 0.173]), 0.72, true);
   addTag(1, '저압 압축 날개', [-0.72, 2.92, 0.3], tip(1, 'lpc', [-0.6, CY + 0.125, 0.371]), 0.72, true);
@@ -676,14 +711,47 @@ export default function buildD049(): ModernModel {
   // ═════════════ 단계·그리기 ═════════════
   let tm = 0;
   let stage = 0;
+
+  // ───────────── 조작: 조종석의 추력 레버 ─────────────
+  // 레버(0~100%) → 연료(불꽃 밝기) → 두 축의 빠르기 rate(자동 움직임은 1). 두 축은 같은 비(고압 = 저압의 2배)로 rate 배 빠르게 돌고 공기 점도 같은 비로 흐른다.
+  // 모든 움직임이 시각 t 만의 닫힌 식이라 시계 tm 을 rate 의 적분으로 이어 가면 날개·점·화살표가 모두 같은 식으로 이어진다(순간이동·거꾸로 없음).
+  // rate 는 관성으로 목표를 천천히 따라간다(시간 상수 RATE_T). 조작을 끝내면 목표가 1 이 되어 앞쪽으로만 이어지고, 1 에 닿으면 자동 움직임으로 넘어간다.
+  const RATE_T = 1.4;
+  const rateOf = (L: number): number => (L <= 50 ? 0.45 + (0.55 * L) / 50 : 1 + (0.2 * (L - 50)) / 50);
+  let rate = 1;
+  let tgtRate = 1;
+  let simOn = false;
+  let manual = false;
+  let lever = 50;
+  let lastSpeed = 1;
+  const advance = (span: number): void => {
+    if (!(span > 0)) return;
+    const e = Math.exp(-span / RATE_T);
+    tm = K.mod(tm + tgtRate * span + (rate - tgtRate) * RATE_T * (1 - e), K.PERIOD);
+    rate = tgtRate + (rate - tgtRate) * e;
+    if (!manual && Math.abs(rate - 1) < 1e-3) {
+      rate = 1;
+      tgtRate = 1;
+      simOn = false;
+    }
+  };
+  const arrowLen = (): number => 0.9 * rate * rate;
+
   const apply = (): void => {
     const t = K.mod(tm, K.PERIOD);
     lpGroup.rotation.x = K.OL * t;
     hpGroup.rotation.x = K.OH * t;
+    const len = arrowLen();
+    pushAirA.set(len);
+    pushEngineA.set(len);
+    // 이름표는 화살표 끝 옆에 두되 서로 가까워지지 않게 처음 자리보다 안쪽으로는 오지 않는다
+    labEngine.position.x = Math.min(-0.85, -0.15 - len + 0.2);
+    labAir.position.x = Math.max(1.35, 0.65 + len - 0.2);
     if (stage <= 1) {
       dotsIn.update(t, stage === 1);
       dotsOut.update(t, stage === 1);
-      flameMat.color.copy(flameBase).multiplyScalar(0.8 + 0.15 * Math.sin((2 * PI * t) / 2));
+      flameMat.color.copy(flameBase).multiplyScalar((0.8 + 0.15 * Math.sin((2 * PI * t) / 2)) * (0.45 + 0.55 * rate));
+      flameMat.opacity = 0.75 * (0.55 + 0.45 * rate);
     } else if (stage === 3) upd3(t);
   };
   const setStage = (i: number): void => {
@@ -718,9 +786,20 @@ export default function buildD049(): ModernModel {
       out.push({ label: '연소실의 기체', value: '온도와 부피가 커짐' });
     }
     if (stage === 2) {
-      out.push({ label: '저압 축(파랑)', value: '8초에 1바퀴' });
-      out.push({ label: '고압 축(주황)', value: '8초에 2바퀴' });
+      out.push({ label: '저압 축(파랑)', value: simOn ? `${(8 / rate).toFixed(1)}초에 1바퀴` : '8초에 1바퀴' });
+      out.push({ label: '고압 축(주황)', value: simOn ? `${(4 / rate).toFixed(1)}초에 1바퀴` : '8초에 2바퀴' });
       out.push({ label: '겹친 두 축', value: '서로 닿지 않음' });
+    }
+    if (manual) {
+      out.push({ label: '추력 레버', value: `${Math.round(lever)}%` });
+      out.push({ label: '축의 빠르기(순항 = 100%)', value: `${Math.round(100 * rate)}%` });
+      out.push({
+        label: '조작',
+        value:
+          '레버를 민 만큼 연료가 늘고, 두 축은 무거워서 천천히 빨라지거나 느려져요. 두 축의 빠르기 비는 모형에서 늘 2배예요. 공기가 빨라질수록 엔진이 공기를 뒤로 미는 힘이 커지고, 같은 크기의 반작용이 엔진을 앞으로 밀어요. 화살표 길이는 공기 빠르기의 제곱에 비례하게 그렸어요(모형).'
+      });
+    } else if (simOn) {
+      out.push({ label: '조작', value: '레버를 놓았어요. 순항 빠르기까지 천천히 돌아간 뒤 자동 움직임으로 이어져요.' });
     }
     if (stage === 3) {
       out.push({ label: '압축기', value: '날개가 공기에 일을 함' });
@@ -759,9 +838,43 @@ export default function buildD049(): ModernModel {
       { id: 'blades', label: '날개 사이의 공기', hint: '왼쪽에서는 날개가 공기를 밀고, 오른쪽에서는 가스가 도는 날개를 밀어요.', view: views[3]! }
     ],
     setStage,
+    controls: [{ id: 'thr', label: '추력', min: 0, max: 100, step: 1, value: 50, unit: '%' }],
+    presets: [
+      { label: '공회전', values: { thr: 0 } },
+      { label: '순항', values: { thr: 50 } },
+      { label: '이륙', values: { thr: 100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'thr') return;
+      if (!simOn) {
+        simOn = true;
+        rate = 1;
+      }
+      manual = true;
+      lever = Math.max(0, Math.min(100, v));
+      tgtRate = rateOf(lever);
+      // 멈춘 동안에는 레버가 바로 듣게 빠르기를 목표로 둔다(각은 그대로, 빠르기만 바뀜)
+      if (lastSpeed <= 0) rate = tgtRate;
+      apply();
+    },
+    resetControls(): void {
+      if (!simOn) return;
+      manual = false;
+      lever = 50;
+      tgtRate = 1;
+      if (lastSpeed <= 0 || Math.abs(rate - 1) < 1e-3) {
+        rate = 1;
+        simOn = false;
+      }
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      lastSpeed = speed;
+      const span = dt * speed;
+      if (simOn) advance(span);
+      else tm += span;
       apply();
     },
     view: views[0]!,

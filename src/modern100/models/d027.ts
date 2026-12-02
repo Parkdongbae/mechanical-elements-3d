@@ -412,9 +412,29 @@ export default function buildD027(): ModernModel {
   // ───────────── 단계와 그리기 ─────────────
   const EX = v3(1, 0, 0);
   const DIR = v3(0, 0, 0);
+  // 조작: 줌 고리를 돌린 각 0~90°(u = 각/90°). 자동 움직임과 같은 lensAt·drum 을 쓴다. 홈 끝(0°·90°)에서 멈춘다
+  let manual = false;
+  let uM = 0;
+  let resumeT = -1;
+  let resumeFrom = 0;
+  let chT = -1;
+  let chDir = 0;
+  const RESUME = 0.6;
+  const SHOW_HAND = 0.5;
   const apply = (): void => {
-    uNow = K.uOf(tm);
-    duNow = K.duOf(tm);
+    if (manual) {
+      uNow = uM;
+      duNow = tm - chT < SHOW_HAND && chDir !== 0 ? chDir * 0.5 : 0;
+    } else if (resumeT >= 0) {
+      const w = Math.max(0, Math.min(1, (tm - resumeT) / RESUME));
+      const sm = w * w * (3 - 2 * w);
+      uNow = resumeFrom * (1 - sm) + K.uOf(tm) * sm;
+      duNow = K.duOf(tm) * sm;
+      if (w >= 1) resumeT = -1;
+    } else {
+      uNow = K.uOf(tm);
+      duNow = K.duOf(tm);
+    }
     K.lensAt(uNow, L);
     drum.rotation.x = (-uNow * PI) / 2;
     front.root.position.x = X1();
@@ -484,6 +504,7 @@ export default function buildD027(): ModernModel {
     const out: MovementNote[] = [];
     const deg = K.fovDeg(L.F);
     if (stage < 2) out.push({ label: '줌 고리를 돌린 각도', value: `${(90 * uNow).toFixed(0)}°` });
+    if (manual) out.push({ label: '조작', value: `줌 고리를 ${(90 * uNow).toFixed(0)}°로 직접 돌렸어요` });
     out.push({ label: '초점 거리', value: `${(35 * 2 ** uNow).toFixed(0)}mm` });
     out.push({ label: '가로로 보이는 각도', value: `${deg.toFixed(0)}°` });
     if (stage >= 1) {
@@ -523,6 +544,37 @@ export default function buildD027(): ModernModel {
       { id: 'light', label: '렌즈와 빛', hint: '파란 묶음과 주황 묶음은 서로 다른 거리를 가요. 상이 커져도 빛은 늘 센서의 한 점에 모여요.', view: views[2]! }
     ],
     setStage,
+    controls: [{ id: 'zoom', label: '줌 각도', min: 0, max: 90, step: 5, value: 0, unit: '°' }],
+    presets: [
+      { label: '넓게', values: { zoom: 0 } },
+      { label: '가운데', values: { zoom: 45 } },
+      { label: '크게', values: { zoom: 90 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'zoom') return;
+      const next = Math.max(0, Math.min(90, v)) / 90;
+      if (manual) {
+        if (Math.abs(next - uM) > 1e-9) {
+          chDir = next > uM ? 1 : -1;
+          chT = tm;
+        }
+      } else {
+        chDir = next > uNow ? 1 : -1;
+        chT = tm;
+      }
+      manual = true;
+      resumeT = -1;
+      uM = next;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      manual = false;
+      resumeFrom = uM;
+      resumeT = tm;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;

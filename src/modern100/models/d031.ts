@@ -1,5 +1,5 @@
 // 031 마우스 휠 — 휠과 함께 도는 살이 달린 원판이 빛을 막았다 통과시키고, 살 간격의 1/4 만큼 어긋난 두 센서로 굴린 방향을 안다.
-// 설계표 docs/modern100-sheets/031.md · 식은 kit/k031.ts. 모든 움직임은 시각 t 만의 닫힌 식(T = 12 초, 조작 없음).
+// 설계표 docs/modern100-sheets/031.md · 식은 kit/k031.ts. 모든 움직임은 시각 t 만의 닫힌 식(T = 12 초). 조작: 「휠 굴린 칸」(−10~+10 칸)을 만지면 같은 θ 식에 θ = 45·칸 을 넣는다.
 // 마우스 앞은 −x. θ = 앞에서(+z) 본 시계 반대 방향(앞으로 굴리면 윗부분이 −x 로). 원판은 x-y 평면에서 만들고 z 로만 옮긴다.
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
@@ -350,12 +350,44 @@ export default function buildD031(): ModernModel {
   const waveAv = new Uint8Array(K.WAVE_N);
   const waveBv = new Uint8Array(K.WAVE_N);
 
+  // ───────────── 조작: 휠을 굴린 칸 수(한 칸 = 45°, 앞으로 + / 몸 쪽으로 −) ─────────────
+  // 자동 움직임과 같은 θ 를 쓰므로 원판·센서·구슬·점선·파형·화살표가 모두 같은 식으로 바뀐다.
+  const BLEND = 0.5;
+  const CELL_MAX = 10;
+  let manual = false;
+  // 실제 휠은 걸림 때문에 칸 사이에 멈추지 않는다: 조작 값은 정수 칸(목표)이고, θ 는 한 칸 0.15 초의 빠르기로 목표까지 돈다
+  const SPIN = 300; // 도/초 (한 칸 45° = 0.15 초)
+  const M = { target: 0, th: 0, lastDir: 0, age: 99 };
+  let fromTh = 0;
+  let blendT = BLEND;
+  let acc = 0;
+  const hist = new Float64Array(K.WAVE_N); // 수동 중 과거 θ: hist[i] 는 0.025·i 초 전
+  const tail = new Float64Array(K.WAVE_N); // 자동으로 돌아온 직후, 돌아오기 전 기록(tail[j] 는 돌아오기 j·0.025 초 전)
+  let tailOn = false;
+
+  /** 자동 상태에서 0.025·i 초 전의 θ. 돌아온 직후에는 그 이전 부분을 수동 때의 기록으로 잇는다 */
+  const autoWaveTh = (i: number): number => {
+    const ago = K.WAVE_DT * i;
+    if (tailOn && ago > tm) return tail[Math.min(K.WAVE_N - 1, Math.round((ago - tm) / K.WAVE_DT))]!;
+    return K.thetaOf(K.mod(K.mod(tm, K.T) - ago, K.T));
+  };
+
   const apply = (): void => {
     const p = K.mod(tm, K.T);
-    const th = K.thetaOf(p);
+    let th: number;
+    let dir: number;
+    if (manual) {
+      th = M.th;
+      const gap = 45 * M.target - M.th;
+      dir = Math.abs(gap) > 1e-6 ? (gap > 0 ? 1 : -1) : M.age < 0.6 ? M.lastDir : 0;
+      hist[0] = th;
+    } else {
+      th = K.thetaOf(p);
+      if (blendT < BLEND) th = fromTh + (th - fromTh) * K.S(blendT / BLEND);
+      dir = K.rollDir(p);
+    }
     const onA = K.sensorOn(K.A_ANGLE, th);
     const onB = K.sensorOn(K.B_ANGLE, th);
-    const dir = K.rollDir(p);
     cur.p = p;
     cur.th = th;
     cur.onA = onA;
@@ -400,7 +432,7 @@ export default function buildD031(): ModernModel {
 
     // 파형: 오른쪽이 지금, 왼쪽이 과거
     for (let i = 0; i < K.WAVE_N; i++) {
-      const tth = K.thetaOf(K.mod(p - K.WAVE_DT * i, K.T));
+      const tth = manual ? hist[i]! : autoWaveTh(i);
       waveAv[i] = K.sensorOn(K.A_ANGLE, tth) ? 1 : 0;
       waveBv[i] = K.sensorOn(K.B_ANGLE, tth) ? 1 : 0;
     }
@@ -452,7 +484,11 @@ export default function buildD031(): ModernModel {
       label: '신호 순서',
       value: cur.dir === 1 ? '00 → 10 → 11 → 01(가가 먼저 켜짐)' : cur.dir === -1 ? '00 → 01 → 11 → 10(나가 먼저 켜짐)' : '그대로'
     });
-    out.push({ label: '굴린 칸', value: K.cellsNote(cur.p) });
+    out.push({
+      label: '굴린 칸',
+      value: manual ? `${M.th >= 0 ? '앞으로' : '몸 쪽으로'} ${Math.abs(M.th / 45).toFixed(1)}칸(목표 ${M.target}칸)` : K.cellsNote(cur.p)
+    });
+    if (manual) out.push({ label: '휠이 돈 각', value: `${M.th.toFixed(1)}°` });
     out.push({
       label: '원리',
       value:
@@ -477,9 +513,67 @@ export default function buildD031(): ModernModel {
       { id: 'light', label: '빛과 두 센서', hint: '굴리는 방향을 바꾸면 파랑과 주황 중 먼저 켜지는 센서가 바뀌어요. 붉은 점선은 눈에 안 보이는 적외선이에요.', view: { pos: [2.33, 2.57, 3.74], target: [-0.22, 1.54, 1.19] } }
     ],
     setStage,
+    controls: [{ id: 'wheel', label: '휠 굴린 칸', min: -CELL_MAX, max: CELL_MAX, step: 1, value: 0, unit: '칸' }],
+    presets: [
+      { label: '한 칸 앞', values: { wheel: 1 } },
+      { label: '한 칸 뒤', values: { wheel: -1 } },
+      { label: '세 칸 앞', values: { wheel: 3 } },
+      { label: '처음', values: { wheel: 0 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'wheel') return;
+      const nv = Math.round(Math.max(-CELL_MAX, Math.min(CELL_MAX, v)));
+      if (!manual) {
+        // 지금 보이는 θ 에서 이어서 시작(과거 파형은 지금까지의 기록을 그대로 쓴다)
+        let th0 = K.thetaOf(K.mod(tm, K.T));
+        if (blendT < BLEND) th0 = fromTh + (th0 - fromTh) * K.S(blendT / BLEND);
+        for (let i = 0; i < K.WAVE_N; i++) hist[i] = autoWaveTh(i);
+        M.th = th0;
+        M.lastDir = 0;
+        M.age = 99;
+        tailOn = false;
+        manual = true;
+        acc = 0;
+      }
+      const d = 45 * nv - M.th;
+      if (Math.abs(d) > 1e-6) {
+        M.lastDir = d > 0 ? 1 : -1;
+        M.age = 0;
+      }
+      M.target = nv;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      // 한 바퀴(360°) 단위로 줄여 가장 가까운 자세에서 자동 움직임(θ = 0)으로 부드럽게 돌아간다. 파형은 기록을 그대로 흘려보낸다
+      fromTh = M.th - 360 * Math.round(M.th / 360);
+      tail.set(hist);
+      tailOn = true;
+      blendT = 0;
+      manual = false;
+      tm = 0;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      if (blendT < BLEND) blendT = Math.min(BLEND, blendT + dt);
+      if (tailOn && tm >= K.WAVE_N * K.WAVE_DT) tailOn = false;
+      if (manual) {
+        M.age += dt;
+        const gap = 45 * M.target - M.th;
+        const stepD = SPIN * dt;
+        M.th = Math.abs(gap) <= stepD ? 45 * M.target : M.th + Math.sign(gap) * stepD;
+        acc += dt;
+        let n = 0;
+        while (acc >= K.WAVE_DT && n < K.WAVE_N) {
+          acc -= K.WAVE_DT;
+          hist.copyWithin(1, 0, K.WAVE_N - 1);
+          n++;
+        }
+        if (acc > K.WAVE_DT) acc = 0;
+      }
       apply();
     },
     view: { pos: [2.72, 4.85, 5.73], target: [0.05, 1.2, 0] },

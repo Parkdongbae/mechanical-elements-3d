@@ -104,6 +104,74 @@ export function state(t: number, o: State = newState()): State {
   return o;
 }
 
+// ───────────── 0~2단계에서 조작 값 p 를 쓰는 경우(p = 100 이면 위의 state 와 같다) ─────────────
+// 전류 i = f·sin(w·(c − 묶음 시작)), w = (p/100)·W0. 묶음 시작은 켜기·제동이 한 묶음(1초, 8초)이다. 제동은 같은 신호를 뒤집은 것이다.
+// 운동식의 한 구간 해: x = f·A·sin(w·u + θ − φ) + e^(−ζ·W0·u)·(P·cos(WD·u) + Q·sin(WD·u)), θ = w·(구간 시작 − 묶음 시작)
+interface SegP extends Seg {
+  w: number;
+  th: number;
+}
+const GROUP_START = [0, 1, 1, 5, 8, 11];
+const CHAINS = new Map<number, { segs: SegP[]; A: number; ph: number }>();
+
+function evalSegP(s: SegP, A: number, ph: number, u: number): { x: number; v: number } {
+  const e = Math.exp(-ZW * u);
+  const cd = Math.cos(WD * u);
+  const sd = Math.sin(WD * u);
+  const a = s.w * u + s.th - ph;
+  return {
+    x: s.f * A * Math.sin(a) + e * (s.P * cd + s.Q * sd),
+    v: s.f * A * s.w * Math.cos(a) + e * ((s.Q * WD - ZW * s.P) * cd - (s.P * WD + ZW * s.Q) * sd)
+  };
+}
+
+function chainFor(p: number): { segs: SegP[]; A: number; ph: number } {
+  const hit = CHAINS.get(p);
+  if (hit !== undefined) return hit;
+  const w = (p / 100) * W0;
+  const A = tuneA(p);
+  const ph = tunePhi(p);
+  let x = 0;
+  let v = 0;
+  let segs: SegP[] = [];
+  for (let k = 0; k < 12; k++) {
+    segs = RAW.map(([t0, t1, f], idx) => {
+      const th = w * (t0 - GROUP_START[idx]!);
+      const xp0 = f * A * Math.sin(th - ph);
+      const vp0 = f * A * w * Math.cos(th - ph);
+      const P = x - xp0;
+      const Q = (v - vp0 + ZW * P) / WD;
+      const s: SegP = { t0, t1, f, P, Q, w, th };
+      const e = evalSegP(s, A, ph, t1 - t0);
+      x = e.x;
+      v = e.v;
+      return s;
+    });
+  }
+  const out = { segs, A, ph };
+  CHAINS.set(p, out);
+  return out;
+}
+
+/** 0~2단계 시각 t 의 상태, 전류를 바꾸는 빠르기 p(%). p = 100 이면 state(t) 와 같다 */
+export function stateP(p: number, t: number, o: State = newState()): State {
+  if (p === 100) return state(t, o);
+  const { segs, A, ph } = chainFor(p);
+  const c = ((t % PERIOD) + PERIOD) % PERIOD;
+  let k = 0;
+  while (k < segs.length - 1 && c >= segs[k + 1]!.t0) k++;
+  const s = segs[k]!;
+  const u = c - s.t0;
+  const e = evalSegP(s, A, ph, u);
+  o.x = e.x;
+  o.v = e.v;
+  o.i = s.f * Math.sin(s.w * u + s.th);
+  o.seg = k;
+  o.f = s.f;
+  o.c = c;
+  return o;
+}
+
 /** 0~2단계 「지금 하는 일」 글 */
 export function doing(c: number): string {
   if (c < 1) return '쉬는 중';

@@ -1246,23 +1246,49 @@ export default function buildD069(): ModernModel {
   let tm = 0;
   let stage = 0;
   let manual = false;
-  const CTL0 = { elbow: 50, bucket: 50 };
-  const ctl = { elbow: CTL0.elbow, bucket: CTL0.bucket };
+  // 조작: 큰 팔(어깨)·팔꿈치·바가지 실린더의 길이. 0·1단계에서 같은 식(길이 → 자세)으로 쓴다
+  const CTL0 = { boom: 75, elbow: 50, bucket: 50 };
+  const ctl = { boom: CTL0.boom, elbow: CTL0.elbow, bucket: CTL0.bucket };
+  /** 자세에 쓰는 조작 값(자동으로 돌아가는 동안에도 마지막 조작 값에서 부드럽게 이어 가려고 따로 둔다) */
+  const man = { boom: CTL0.boom, elbow: CTL0.elbow, bucket: CTL0.bucket };
+  /** 자동(0) ↔ 조작(1)의 섞임. 0.5초에 걸쳐 움직인다(멈춘 채 조작하면 바로) */
+  let wMan = 0;
+  let wGoal = 0;
+  let lastUpd = -1e9;
   const pct: [number, number, number] = [0, 0, 0];
   const pa = K.newPose();
   const pb = K.newPose();
+  const bA = K.newPose();
+  const bM = K.newPose();
   const dl = [0, 0, 0];
   let curC = 0;
   let dRod = 0;
 
-  /** 지금 시각(또는 조작 값)의 자세를 o 에 */
-  const poseAt = (t: number, o: K.Pose): void => {
+  /** 자동 움직임의 자세 */
+  const autoPoseAt = (t: number, o: K.Pose): void => {
     if (stage === 0) K.digPose(K.mod(t, K.PERIOD), o);
-    else if (stage === 1 && manual) K.linkPose(75, ctl.elbow, ctl.bucket, o);
     else {
       K.linkPercent(K.mod(t, K.PERIOD), pct);
       K.linkPose(pct[0], pct[1], pct[2], o);
     }
+  };
+  /** 지금 시각(또는 조작 값)의 자세를 o 에. 조작이 섞이는 동안은 세 각을 섞어 닫힌 식으로 다시 구한다 */
+  const poseAt = (t: number, o: K.Pose): void => {
+    const wp = K.S(wMan);
+    if (wp <= 0) {
+      autoPoseAt(t, o);
+      return;
+    }
+    K.linkPose(man.boom, man.elbow, man.bucket, bM);
+    if (wp >= 1) {
+      K.linkPose(man.boom, man.elbow, man.bucket, o);
+      return;
+    }
+    autoPoseAt(t, bA);
+    // 큰 팔이 먼저(앞 절반), 팔꿈치·바가지는 나중(뒤 절반)에 옮겨 가야 긁던 날 끝이 땅 아래로 들어가지 않는다(0단계)
+    const wa = Math.min(1, wp * 2);
+    const wr = Math.max(0, wp * 2 - 1);
+    K.poseFromAngles(bA.alpha + (bM.alpha - bA.alpha) * wa, bA.rel + (bM.rel - bA.rel) * wr, bA.rho + (bM.rho - bA.rho) * wr, o);
   };
 
   const setCyl = (c: Cyl, px: number, py: number, qx: number, qy: number, len: number): void => {
@@ -1310,25 +1336,35 @@ export default function buildD069(): ModernModel {
 
       if (s === 0) {
         // 땅의 흙
-        const nCell = K.groundCells(c);
+        // 조작 중(섞임 sw)에는 흙을 퍼내지 않은 처음 그대로 둔다(팔이 자동 움직임의 자리에 있지 않으므로)
+        const sw = K.S(wMan);
+        const nAuto = K.groundCells(c);
+        const nCell = Math.round(nAuto + (K.NC - nAuto) * sw);
         dugSoil.visible = nCell > 0;
         dugSoil.geometry.setDrawRange(0, nCell * SOIL_VERTS);
         // 바가지 흙: 중심 (.28,.29) 에서 √f 배
-        const f = K.bucketSoilFrac(c);
+        const f = K.bucketSoilFrac(c) * (1 - sw);
         bucketSoil.visible = f > 1e-4;
         const sf = Math.sqrt(Math.max(f, 1e-6));
         bucketSoil.scale.set(sf, sf, 1);
         // 통 흙
-        const bf = K.boxSoilFrac(c);
+        const bf = K.boxSoilFrac(c) * (1 - sw);
         boxSoil.visible = bf > 1e-4;
         boxSoil.scale.y = Math.max(1e-4, 0.0928 * bf);
         // 알
         for (let i = 0; i < K.NG; i++) {
           const y = K.grainY(i, c);
-          if (y === null) grains.setMatrixAt(i, mZero);
+          if (y === null || sw >= 1) grains.setMatrixAt(i, mZero);
           else {
             const gr = K.GRAINS[i]!;
             mG.makeTranslation(gr.x, y - GRAIN_LIFT, gr.z);
+            if (sw > 0) {
+              // 섞이는 0.5초 동안은 알이 작아지며 사라진다(매 프레임 새 객체 없이)
+              const k = 1 - sw;
+              mG.elements[0] = k;
+              mG.elements[5] = k;
+              mG.elements[10] = k;
+            }
             grains.setMatrixAt(i, mG);
           }
         }
@@ -1437,15 +1473,15 @@ export default function buildD069(): ModernModel {
   const chg = (d: number): string => (d > 1e-5 ? '늘어나는 중' : d < -1e-5 ? '줄어드는 중' : '멈춤');
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    if (stage === 0) out.push({ label: '지금 하는 일', value: STEPS[K.stepOf(curC)]! });
+    if (stage === 0) out.push({ label: '지금 하는 일', value: manual ? '직접 조작 중(땅과 통의 흙은 처음 그대로)' : STEPS[K.stepOf(curC)]! });
     if (stage === 1) {
       out.push({ label: '큰 팔의 각', value: `${Math.round(ps.alpha / DEG)}°` });
       out.push({ label: '작은 팔의 각', value: `${Math.round(ps.psi / DEG)}°` });
       out.push({ label: '바가지의 각', value: `${Math.round(ps.beta / DEG)}°` });
     }
     if (stage < 2) {
-      if (stage === 1 && manual) {
-        out.push({ label: '큰 팔 실린더', value: '75%' });
+      if (manual) {
+        out.push({ label: '큰 팔 실린더', value: `${Math.round(ctl.boom)}%` });
         out.push({ label: '팔꿈치 실린더', value: `${Math.round(ctl.elbow)}%` });
         out.push({ label: '바가지 실린더', value: `${Math.round(ctl.bucket)}%` });
       } else {
@@ -1459,6 +1495,7 @@ export default function buildD069(): ModernModel {
       out.push({ label: '기름통으로 나가는 방', value: dRod > 1e-6 ? '오른쪽 방' : dRod < -1e-6 ? '왼쪽 방' : '없음' });
       out.push({ label: '밀 때의 힘(모형)', value: '78.5kN' });
       out.push({ label: '당길 때의 힘(모형)', value: '58.9kN(75%)' });
+      out.push({ label: '조작 칸', value: '큰 팔·팔꿈치·바가지 실린더의 조작은 팔이 보이는 그림에서만 써요. 이 그림은 실린더 하나만 크게 그려서 밸브 막대가 알아서 움직여요.' });
     }
     out.push({
       label: '원리',
@@ -1479,7 +1516,7 @@ export default function buildD069(): ModernModel {
         stage === 0
           ? '속이 보이게 땅의 앞뒤와 바가지의 앞 옆판을 떼어 내고, 긁는 깊이를 줄였어요. 흙은 뭉쳐 있다가 바가지를 벌릴 때 떨어진다고 단순하게 정했어요. 다시 보여 주려고 통의 흙을 없애고 땅을 되돌려요. 실제로 저절로 돌아오지 않아요.'
           : stage === 1
-            ? '큰 팔 실린더는 앞뒤로 한 쌍이에요. 작은 굴착기에는 하나인 것도 있어요. 조작할 때 큰 팔은 같은 자리에 두고 다른 두 실린더만 바꿔요. 움직이는 통은 주황색으로 빛나요.'
+            ? '큰 팔 실린더는 앞뒤로 한 쌍이에요. 작은 굴착기에는 하나인 것도 있어요. 조작하면 세 실린더의 길이가 바로 팔의 각을 정해요. 움직이는 통은 주황색으로 빛나요.'
             : '실린더 하나와 관을 크게 펼친 그림이에요. 펌프를 기름통에 넣고 안전 밸브와 조종 신호는 생략했어요. 다른 장치에서는 밸브가 가운데일 때도 기름이 기름통으로 돌 수 있어요. 힘을 셈할 때 마찰과 되돌아가는 기름의 압력은 뺐어요.'
     });
     return out;
@@ -1500,34 +1537,51 @@ export default function buildD069(): ModernModel {
     ],
     setStage,
     controls: [
+      // 큰 팔은 75~100% 만 쓴다: 이보다 짧으면 0단계의 흙 받는 통 벽에 바가지가 박힌다(자동 움직임도 75~100%)
+      { id: 'boom', label: '어깨 큰 팔 실린더의 길이(짧음 75, 긺 100)', min: 75, max: 100, step: 5, value: CTL0.boom, unit: '%' },
       { id: 'elbow', label: '팔꿈치 실린더의 길이(짧음 0, 긺 100)', min: 0, max: 100, step: 5, value: CTL0.elbow, unit: '%' },
       { id: 'bucket', label: '바가지 실린더의 길이(짧음 0, 긺 100)', min: 0, max: 100, step: 5, value: CTL0.bucket, unit: '%' }
     ],
     presets: [
-      { label: '처음', values: { elbow: 50, bucket: 50 } },
-      { label: '당겨 긁기', values: { elbow: 80, bucket: 45 } },
-      { label: '펴서 쏟기', values: { elbow: 5, bucket: 5 } },
-      { label: '오므리기', values: { elbow: 75, bucket: 100 } }
+      { label: '처음', values: { boom: 75, elbow: 50, bucket: 50 } },
+      { label: '당겨 긁기', values: { boom: 75, elbow: 80, bucket: 45 } },
+      { label: '펴서 쏟기', values: { boom: 75, elbow: 5, bucket: 5 } },
+      { label: '오므리기', values: { boom: 75, elbow: 75, bucket: 100 } },
+      { label: '높이 들기', values: { boom: 100, elbow: 50, bucket: 50 } }
     ],
-    controlStage: 1,
     setControl(id: string, value: number): void {
-      if (id === 'elbow') ctl.elbow = K.clamp(value, 0, 100);
+      if (id === 'boom') ctl.boom = K.clamp(value, 75, 100);
+      else if (id === 'elbow') ctl.elbow = K.clamp(value, 0, 100);
       else if (id === 'bucket') ctl.bucket = K.clamp(value, 0, 100);
       else return;
       manual = true;
+      man.boom = ctl.boom;
+      man.elbow = ctl.elbow;
+      man.bucket = ctl.bucket;
+      wGoal = 1;
+      // 멈춰 있으면(update 가 오지 않으면) 섞지 않고 바로 값대로
+      if (performance.now() - lastUpd > 250) wMan = 1;
       apply();
     },
     resetControls(): void {
       if (!manual) return;
       manual = false;
+      ctl.boom = CTL0.boom;
       ctl.elbow = CTL0.elbow;
       ctl.bucket = CTL0.bucket;
+      wGoal = 0;
+      if (performance.now() - lastUpd > 250) wMan = 0;
       apply();
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
+      lastUpd = performance.now();
       tm += dt * speed;
+      if (wMan !== wGoal) {
+        const st = dt / 0.5;
+        wMan = wGoal > wMan ? Math.min(wGoal, wMan + st) : Math.max(wGoal, wMan - st);
+      }
       apply();
     },
     view: views[0]!,

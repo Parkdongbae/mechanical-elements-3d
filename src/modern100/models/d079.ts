@@ -379,7 +379,123 @@ export default function buildD079(): ModernModel {
   // ───────────── 상태(시각만의 닫힌 식, 어느 시각으로 건너뛰어도 같은 그림) ─────────────
   let tm = 0;
   let stage = 0;
-  const cur = { c: 0, d: 0, z: 1.5, seen: false };
+  const cur = { c: 0, d: 0, z: 1.5, seen: false, txt: '' };
+
+  // ───────────── 조작(학생): 사람의 자리 z 와 「사이」. 자동 장면과 같은 문 식(d, 띠·바퀴·굴림 바퀴)을 쓰고, 문은 센서 규칙으로 시간에 따라 움직인다 ─────────────
+  // 센서: |z| < 1.0 이면 알아챔(알아채는 동안 문은 열림). 알아채지 못한 채 0.8초 지나면 닫힘. 닫히다 알아채면 멈추고(감속) 다시 열림.
+  // 사람은 걸어서 움직이고(최대 1.2/초), 문이 덜 열렸으면 문 앞(z 0.30 / −0.24)에서 기다린다. 문 사이에 사람이 있으면 문이 0.28 아래로 닫히지 않는다.
+  const WALK = 1.2;
+  const ACC_P = 3.0;
+  const V_OPEN = 0.75;
+  const V_CLOSE = 0.5;
+  const ACC_D = 1.5;
+  const HOLD = 0.8;
+  const Z_FRONT = 0.3;
+  const Z_BACK = -0.24;
+  const Z_IN_F = 0.29;
+  const Z_IN_B = -0.23;
+  const D_ENTER = 0.3;
+  const D_MIN = 0.28;
+  const Z_DOORWAY = 0.02;
+  const Z_START = 1.5;
+  let manual = false;
+  let ret = false; // 자동으로 돌아가는 중(사람은 출발 자리로, 문은 닫힌 채로 — 그 뒤 시각 0 에서 이어 붙임)
+  let zA = Z_START;
+  let vP = 0;
+  let dA = 0;
+  let vD = 0;
+  let unseenT = 0;
+  let zReq = Z_START;
+  let gapReq = 0;
+  let enterLatch = false;
+  let wasClosing = false;
+  let blockedP = false;
+  let lastD = 0; // 가장 최근 update 에서 흐른 시간
+  const tow = (v: number, vt: number, a: number, h: number): number => (Math.abs(vt - v) <= a * h ? vt : v + Math.sign(vt - v) * a * h);
+
+  const stepOnce = (h: number): void => {
+    // 사람
+    let zt = zReq;
+    if (gapReq >= 0.5) {
+      if (Math.abs(zReq) < 1 || enterLatch) zt = Z_DOORWAY;
+      else if (Math.abs(zA - zReq) < 0.05 && dA < 0.45) {
+        enterLatch = true; // 문이 닫히기 시작했으면(또는 닫혔으면) 들어선다
+        zt = Z_DOORWAY;
+      }
+    } else enterLatch = false;
+    const inZ0 = zA < Z_IN_F && zA > Z_IN_B;
+    const gate = dA < D_ENTER && !inZ0; // 문이 덜 열려 사람이 들어설 수 없음
+    blockedP = false;
+    if (gate) {
+      if (zA >= Z_IN_F && zt < Z_FRONT) {
+        zt = Z_FRONT;
+        blockedP = zA - Z_FRONT < 0.15;
+      } else if (zA <= Z_IN_B && zt > Z_BACK) {
+        zt = Z_BACK;
+        blockedP = Z_BACK - zA < 0.15;
+      }
+    }
+    const dz = zt - zA;
+    const vt = Math.sign(dz) * Math.min(WALK, Math.sqrt(2 * ACC_P * 0.9 * Math.abs(dz)));
+    vP = tow(vP, vt, ACC_P, h);
+    const zOld = zA;
+    zA += vP * h;
+    if (Math.abs(zt - zA) < 1e-4 && Math.abs(vP) < 0.02) {
+      zA = zt;
+      vP = 0;
+    }
+    if (gate) {
+      if (zOld >= Z_IN_F && zA < Z_FRONT) {
+        zA = Z_FRONT;
+        vP = Math.max(vP, 0);
+      } else if (zOld <= Z_IN_B && zA > Z_BACK) {
+        zA = Z_BACK;
+        vP = Math.min(vP, 0);
+      }
+    }
+    // 문(센서 규칙)
+    const seen = Math.abs(zA) < 1;
+    const inZ = zA < Z_IN_F && zA > Z_IN_B;
+    unseenT = seen ? 0 : unseenT + h;
+    const target = seen || unseenT < HOLD ? 0.7 : 0;
+    const dist = target - dA;
+    const vtd = Math.abs(dist) > 1e-9 ? Math.sign(dist) * Math.min(dist > 0 ? V_OPEN : V_CLOSE, Math.sqrt(2 * ACC_D * 0.9 * Math.abs(dist))) : 0;
+    vD = tow(vD, vtd, ACC_D, h);
+    dA += vD * h;
+    if (Math.abs(target - dA) < 1e-4 && Math.abs(vD) < 0.02) {
+      dA = target;
+      vD = 0;
+    }
+    if (dA > 0.7) {
+      dA = 0.7;
+      vD = Math.min(vD, 0);
+    }
+    const dMin = inZ ? D_MIN : 0;
+    if (dA < dMin) {
+      dA = dMin;
+      vD = Math.max(vD, 0);
+    }
+    if (dA < 0) {
+      dA = 0;
+      vD = Math.max(vD, 0);
+    }
+    if (vD < -0.02) wasClosing = true;
+    else if (dA >= 0.7 - 1e-6 || dA <= 1e-6) wasClosing = false;
+  };
+  const stepMan = (dt: number): void => {
+    if (!(dt > 0)) return;
+    const n = Math.max(1, Math.ceil(dt / 0.01));
+    for (let i = 0; i < n; i++) stepOnce(dt / n);
+  };
+  const nowText = (c: number): string =>
+    c < 1.6 ? '닫혀 있음' : c < 3 ? '열리는 중' : c < 7.3 ? '열려 있음' : c < 8.57 ? '닫히는 중' : c < 8.9 ? '사람을 알아채고 멈춤' : c < 10.1 ? '다시 열리는 중' : c < 12.5 ? '열려 있음' : c < 14.6 ? '닫히는 중' : '닫혀 있음';
+  const manualText = (): string => {
+    if (vD > 0.02) return wasClosing ? '다시 열리는 중' : '열리는 중';
+    if (vD < -0.02) return '닫히는 중';
+    if (dA >= 0.699) return '열려 있음';
+    if (dA <= 0.001) return '닫혀 있음';
+    return '사람을 알아채고 멈춤';
+  };
 
   const setSlot = (slot: { out: THREE.Group; inn: THREE.Group }, show: boolean, showOut: boolean, x: number, y: number, z: number): void => {
     slot.out.visible = show && showOut;
@@ -389,14 +505,16 @@ export default function buildD079(): ModernModel {
   };
 
   const apply = (): void => {
+    const auto = !manual && !ret;
     const c = ((tm % 15) + 15) % 15;
-    const d = K.poseD(c);
-    const z = K.personZ(c);
+    const d = auto ? K.poseD(c) : dA;
+    const z = auto ? K.personZ(c) : zA;
     const seen = K.seenOf(z);
     cur.c = c;
     cur.d = d;
     cur.z = z;
     cur.seen = seen;
+    cur.txt = auto ? nowText(c) : manualText();
     // 두 문은 반대로, 두 띠 바퀴는 함께 −d/rp, 굴림 바퀴는 문마다 부호가 다르다
     doorR.grp.position.x = d;
     doorL.grp.position.x = -d;
@@ -408,10 +526,11 @@ export default function buildD079(): ModernModel {
     placeBelt(teeth, (i) => K.PITCH * i, d);
     placeBelt(marks, (i) => K.PITCH * K.MARK_K[i]!, d);
     person.position.z = z;
-    zoneFront.material = seen && z > 0 ? matZoneHot : matZoneOk;
-    zoneBack.material = seen && z < 0 ? matZoneHot : matZoneOk;
-    const opening = K.inWindows(c, K.ARROW_WINDOWS.open);
-    const closing = K.inWindows(c, K.ARROW_WINDOWS.close);
+    const between = !auto && Math.abs(z) < 0.18; // 문 사이에 선 사람은 앞뒤 구역 모두에 걸친다
+    zoneFront.material = seen && (z > 0 || between) ? matZoneHot : matZoneOk;
+    zoneBack.material = seen && (z < 0 || between) ? matZoneHot : matZoneOk;
+    const opening = auto ? K.inWindows(c, K.ARROW_WINDOWS.open) : vD > 0.02;
+    const closing = auto ? K.inWindows(c, K.ARROW_WINDOWS.close) : vD < -0.02;
     const moving = opening || closing;
     if (stage === 1) {
       setSlot(arrDoorR, moving, opening, 0.39 + d, 2.96, 0.08);
@@ -446,13 +565,16 @@ export default function buildD079(): ModernModel {
     '하나의 띠라도 위와 아래 가닥은 반대로 가요. 각 가닥에 문을 한 짝씩 묶으면 모터 하나로 두 문을 움직일 수 있어요. 무게는 레일 위의 굴림 바퀴가 받쳐요.',
     '띠의 이가 바퀴의 홈에 맞물려서 잘 미끄러지지 않아요. 바퀴가 한 칸 돌면 두 가닥도 한 칸씩 서로 반대로 가요.'
   ];
-  const nowText = (c: number): string =>
-    c < 1.6 ? '닫혀 있음' : c < 3 ? '열리는 중' : c < 7.3 ? '열려 있음' : c < 8.57 ? '닫히는 중' : c < 8.9 ? '사람을 알아채고 멈춤' : c < 10.1 ? '다시 열리는 중' : c < 12.5 ? '열려 있음' : c < 14.6 ? '닫히는 중' : '닫혀 있음';
-
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     out.push({ label: '문 한 짝이 열린 정도', value: `${Math.round((100 * cur.d) / 0.7)}%` });
-    out.push({ label: '지금', value: nowText(cur.c) });
+    out.push({ label: '지금', value: cur.txt });
+    if (manual || ret) {
+      const inDoor = cur.z < Z_IN_F && cur.z > Z_IN_B;
+      out.push({ label: '사람의 자리', value: inDoor ? '문 사이' : `문의 ${cur.z > 0 ? '앞쪽' : '뒤쪽'} ${Math.abs(cur.z).toFixed(2)} m` });
+      if (blockedP) out.push({ label: '사람 멈춤', value: '문이 아직 덜 열려서 문 앞에서 기다려요. 문이 열린 뒤에 들어서요.' });
+      out.push({ label: '조작', value: '센서가 알아채는 동안 문은 열려 있고, 사람이 멀어지면 잠깐 기다렸다가 닫혀요. 닫히는 중에 알아채면 멈춘 뒤 다시 열려요.' });
+    }
     if (stage === 0) out.push({ label: '센서', value: cur.seen ? '사람을 알아챘음' : '구역에 사람이 없음' });
     if (stage === 1) out.push({ label: '위 가닥이 움직인 거리 : 아래 가닥이 움직인 거리', value: '1 : 1, 방향은 반대' });
     if (stage === 2) out.push({ label: '띠 바퀴가 돈 각', value: `${Math.round(((cur.d / K.RP) * 180) / Math.PI)}°` });
@@ -476,9 +598,69 @@ export default function buildD079(): ModernModel {
       { id: 'teeth', label: '맞물린 이', hint: '띠의 이가 바퀴의 홈에 들어가요. 위 가닥과 아래 가닥이 반대로 가는 것을 보세요.', view: { pos: [1.28, 2.82, 1.95], target: [1.22, 2.66, 0] } }
     ],
     setStage,
+    controls: [
+      { id: 'dist', label: '거리 문에서 사람까지(앞쪽 +, 뒤쪽 −)', min: -1.5, max: 1.5, step: 0.05, value: Z_START, unit: 'm' },
+      { id: 'gap', label: '사이 문 사이에 서기(0 아니오, 1 예)', min: 0, max: 1, step: 1, value: 0 }
+    ],
+    presets: [
+      { label: '다가가기', values: { dist: 0.6, gap: 0 } },
+      { label: '지나가기', values: { dist: -1.5, gap: 0 } },
+      { label: '멀어지기', values: { dist: Z_START, gap: 0 } },
+      { label: '닫힐 때 들어서기', values: { dist: Z_START, gap: 1 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'dist' && id !== 'gap') return;
+      if (!manual && !ret) {
+        // 자동 장면의 지금 자세(문 d·사람 z 와 그 빠르기)에서 이어 받는다
+        const c = ((tm % 15) + 15) % 15;
+        const e = 1e-3;
+        dA = K.poseD(c);
+        vD = (K.poseD(c + e) - K.poseD(c - e)) / (2 * e);
+        zA = K.personZ(c);
+        vP = (K.personZ(c + e) - K.personZ(c - e)) / (2 * e);
+        unseenT = K.seenOf(zA) ? 0 : HOLD;
+        zReq = Z_START;
+        gapReq = 0;
+        enterLatch = false;
+        wasClosing = vD < -0.02;
+      }
+      manual = true;
+      ret = false;
+      if (id === 'dist') {
+        zReq = Math.max(-1.5, Math.min(1.5, v));
+        enterLatch = false;
+      } else gapReq = v;
+      // 시간이 멈춰 있을 때(update 의 dt 가 0)만 한 걸음 보여 준다. 흐르는 중에는 시간이 그대로 이어 준다(막대를 끌 때 시간이 빨라지지 않게)
+      if (lastD <= 0) stepMan(1 / 30);
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      manual = false;
+      ret = true;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const d = dt * speed;
+      lastD = d;
+      tm += d;
+      if (ret) {
+        // 자동으로 돌아가기: 사람이 출발 자리로 걸어가고 문이 닫히면, 그 자세에서 이어지는 시각 0 으로 간다
+        zReq = Z_START;
+        gapReq = 0;
+        enterLatch = false;
+        stepMan(d);
+        if (Math.abs(zA - Z_START) < 1e-3 && Math.abs(vP) < 0.02 && dA <= 1e-3 && Math.abs(vD) < 0.02) {
+          ret = false;
+          zA = Z_START;
+          vP = 0;
+          dA = 0;
+          vD = 0;
+          tm = 0;
+        }
+      } else if (manual) stepMan(d);
       apply();
     },
     view: { pos: [1.15, 2.55, 5.75], target: [0.02, 1.48, 0] },

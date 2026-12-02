@@ -496,12 +496,28 @@ export default function buildD078(): ModernModel {
     { U: K.U12, H: K.H12, g: K.G12 }
   ];
   const cur = { F: 0, C: 0, A: 0, c: 0 };
+  // 조작: 머리를 돌린 각(turn, 0~90°)과 틀의 높이(height, 0~100 %). 자동 움직임과 같은 부품·같은 g 를 쓴다(식은 kit/k078.ts).
+  let manual = false;
+  let ret = false; // 자동으로 돌아가는 중: 내려놓고 → 풀고 → 틀을 올려 c = 0 의 자세에서 이어 붙인다
+  const man: K.Man = { F: 0, C: 0, A: 0 };
+  const req = { turn: 0, height: 0 };
+  let turnDir = 0;
+  let turnT = 0;
+  let blk: K.ManBlock = { turn: 0, frame: false };
+  const hand = (): boolean => manual || ret;
   const apply = (): void => {
     const p = PRM[stage]!;
-    cur.c = K.mod15(tm);
-    cur.F = K.frameY(cur.c, p.U, p.H, p.g);
-    cur.C = K.contY(cur.c, p.H);
-    cur.A = K.headDeg(cur.c);
+    if (hand()) {
+      cur.c = -1;
+      cur.F = man.F;
+      cur.C = man.C;
+      cur.A = man.A;
+    } else {
+      cur.c = K.mod15(tm);
+      cur.F = K.frameY(cur.c, p.U, p.H, p.g);
+      cur.C = K.contY(cur.c, p.H);
+      cur.A = K.headDeg(cur.c);
+    }
     containerCorner.position.y = cur.C;
     spreader.position.y = cur.F;
     lockSpin.rotation.y = cur.A * K.DEG;
@@ -521,16 +537,16 @@ export default function buildD078(): ModernModel {
     lampOff.visible = !locked;
     smallLampOn.visible = locked;
     smallLampOff.visible = !locked;
-    const pushOn = stage === 1 && cur.c >= 5.6 && cur.c <= 10.0;
+    const pushOn = hand() ? stage === 1 && cur.C > 1e-4 : stage === 1 && cur.c >= 5.6 && cur.c <= 10.0;
     for (const [f, sx] of [[forceL, -1], [forceR, 1]] as [typeof forceL, number][]) {
       f.grp.visible = pushOn;
       f.grp.position.set(0.47 * sx, 1.31 + cur.C, 0.02);
       f.shaft.scale.y = 0.18;
       f.head.position.y = 0.23;
     }
-    const turning = stage === 1 && cur.A > 1 && cur.A < 89;
-    turnLock.visible = turning && cur.c < 6;
-    turnUnlock.visible = turning && cur.c > 6;
+    const turning = stage === 1 && cur.A > 1 && cur.A < 89 && (!hand() || turnT > 0);
+    turnLock.visible = turning && (hand() ? turnDir > 0 : cur.c < 6);
+    turnUnlock.visible = turning && (hand() ? turnDir < 0 : cur.c > 6);
     for (const { w, td } of wraps) {
       const mine = td.st === stage;
       let vis = mine;
@@ -543,7 +559,9 @@ export default function buildD078(): ModernModel {
   apply();
 
   const setStage = (i: number): void => {
+    const prevCfg = K.manCfg(stage);
     stage = Math.max(0, Math.min(2, Math.round(i)));
+    if (hand()) K.manRescale(man, prevCfg, K.manCfg(stage));
     lookScene.visible = stage === 0;
     containerCorner.visible = stage >= 1;
     spreader.visible = stage >= 1;
@@ -553,6 +571,59 @@ export default function buildD078(): ModernModel {
     apply();
   };
   setStage(0);
+
+  /** 조작 한 걸음. slack 은 막대를 끄는 한 칸만큼은 바로 따라가게 하는 여유(정지 중에도 그림이 바뀐다) */
+  const stepMan = (dt: number, slack: boolean): void => {
+    const cfg = K.manCfg(stage);
+    const tF = (req.height / 100) * cfg.Fmax;
+    const oldA = man.A;
+    K.manMove(man, cfg, tF, req.turn, cfg.Fmax * 0.55 * dt + (slack ? cfg.Fmax * 0.2 : 0), 100 * dt + (slack ? 30 : 0));
+    if (Math.abs(man.A - oldA) > 1e-6) {
+      turnDir = man.A > oldA ? 1 : -1;
+      turnT = 0.35;
+    } else turnT = Math.max(0, turnT - dt);
+    blk = K.manBlocks(man, cfg, tF, req.turn);
+  };
+
+  /** 자동으로 돌아가는 한 걸음: 엇갈린 머리가 속에 있거나 컨테이너가 들렸으면 틀을 내려 힘을 빼고, 구멍 위에서는 머리를 먼저 나란히 한 뒤, 나란하면 틀을 올린다 */
+  const stepRet = (dt: number): void => {
+    const cfg = K.manCfg(stage);
+    const carry = man.C > 1e-7;
+    const above = !carry && man.F >= cfg.Rf - 1e-7;
+    const turned = man.A > K.ALIGN;
+    const tF = turned ? (above ? man.F : 0) : cfg.U;
+    const oldA = man.A;
+    K.manMove(man, cfg, tF, 0, cfg.Fmax * 0.55 * dt, 100 * dt);
+    if (Math.abs(man.A - oldA) > 1e-6) {
+      turnDir = man.A > oldA ? 1 : -1;
+      turnT = 0.35;
+    } else turnT = Math.max(0, turnT - dt);
+    blk = { turn: 0, frame: false };
+    if (Math.abs(man.F - cfg.U) < 1e-4 && man.A < 1e-3) {
+      ret = false;
+      tm = 0; // c = 0 의 자세: 틀 U, 컨테이너 0, 머리 0°
+    }
+  };
+
+  const 지금M = (): string => {
+    const cfg = K.manCfg(stage);
+    const e = 1e-6;
+    if (man.C > e) return '컨테이너를 들고 있음: 풀지 않음';
+    const above = man.F >= cfg.Rf - e;
+    if (man.A > K.ALIGN && above) return blk.frame ? '엇갈린 머리가 구멍 위에서 멈춤' : '엇갈린 머리가 구멍 위에 있음';
+    if (above) return '나란한 머리가 구멍 위에 있음';
+    if (man.F >= cfg.g - e) return man.A > K.ALIGN ? '어깨가 윗판에 닿음: 아직 들지 않음' : '머리가 구멍을 지나는 중';
+    if (man.A < 0.1) return '머리를 넣어 앉힘: 나란함';
+    if (man.A > 89.9) return '네 귀가 잠김: 아직 들지 않음';
+    return turnT > 0 ? '머리가 도는 중' : '머리가 중간 각도에 멈춤';
+  };
+
+  const 어깨M = (): string => {
+    const cfg = K.manCfg(stage);
+    if (man.C > 1e-6) return '닿아 무게를 받음';
+    if (man.A > K.ALIGN) return man.F >= cfg.g - 1e-6 ? '닿았지만 아직 무게를 받지 않음' : '틈이 있어 무게를 받지 않음';
+    return '걸려 있지 않음';
+  };
 
   const 지금 = (c: number): string =>
     c < 0.8
@@ -604,13 +675,26 @@ export default function buildD078(): ModernModel {
 
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    out.push({ label: '지금', value: 지금(cur.c) });
+    out.push({ label: '지금', value: hand() ? 지금M() : 지금(cur.c) });
     if (stage === 0) out.push({ label: '잠긴 곳', value: `${cur.A >= 89.9 ? 4 : 0}곳 / 4곳` });
     if (stage === 1) {
       out.push({ label: '머리가 돈 각', value: `${Math.round(cur.A)}°` });
-      out.push({ label: '어깨와 윗판의 안쪽 면', value: 어깨(cur.c) });
+      out.push({ label: '어깨와 윗판의 안쪽 면', value: hand() ? 어깨M() : 어깨(cur.c) });
     }
     if (stage === 2) out.push({ label: '머리와 구멍', value: 맞춤(cur.A) });
+    if (manual) {
+      if (blk.turn === 1)
+        out.push({ label: '머리 잠김', value: '컨테이너가 들려 무게가 걸려 있어요. 바닥에 내려놓고 틀을 더 내려 힘이 빠진 뒤에만 머리를 돌려요.' });
+      if (blk.turn === 2)
+        out.push({
+          label: '머리 잠김',
+          value: '머리가 구멍 속에 있거나 어깨가 윗판에 닿아 있어요. 틀을 끝까지 내려 틈이 생긴 뒤에만 머리를 돌려요.'
+        });
+      if (man.C > 1e-6 && man.A < 89.9)
+        out.push({ label: '잠금 부족', value: '머리가 끝까지 돌지 않아 표시가 초록이 아니에요. 이렇게 들면 안 돼요. 네 귀가 모두 잠긴 뒤에 들어요.' });
+      if (blk.frame) out.push({ label: '틀 멈춤', value: '머리가 엇갈려 있어 구멍에 들어가지 못해요. 머리를 나란히 돌린 뒤에 내려요.' });
+      out.push({ label: '순서', value: '머리를 나란히 넣고, 틀을 내려 앉히고, 90° 돌려 잠근 뒤에 올려요. 내려놓아 힘이 빠진 뒤에만 풀어요.' });
+    }
     out.push({ label: '원리', value: 원리[stage]! });
     out.push({
       label: '메모',
@@ -647,9 +731,52 @@ export default function buildD078(): ModernModel {
       }
     ],
     setStage,
+    controls: [
+      { id: 'turn', label: '돌림 머리의 각', min: 0, max: 90, step: 1, value: 0, unit: '°' },
+      { id: 'height', label: '높이 틀의 높이', min: 0, max: 100, step: 1, value: 0, unit: '%' }
+    ],
+    presets: [
+      { label: '넣기', values: { height: 0, turn: 0 } },
+      { label: '잠그기', values: { height: 0, turn: 90 } },
+      { label: '들기', values: { height: 60, turn: 90 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'turn' && id !== 'height') return;
+      if (!hand()) {
+        // 자동 움직임의 지금 자세에서 이어 받는다. 막대는 처음 값(돌림 0, 높이 0)에서 시작한다
+        const p = PRM[stage]!;
+        const c = K.mod15(tm);
+        man.F = K.frameY(c, p.U, p.H, p.g);
+        man.C = K.contY(c, p.H);
+        man.A = K.headDeg(c);
+        req.turn = 0;
+        req.height = 0;
+        turnDir = 0;
+        turnT = 0;
+      }
+      manual = true;
+      ret = false;
+      if (id === 'turn') req.turn = Math.max(0, Math.min(90, v));
+      else req.height = Math.max(0, Math.min(100, v));
+      stepMan(0, true);
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      manual = false;
+      ret = true;
+      req.turn = 0;
+      req.height = 0;
+      blk = { turn: 0, frame: false };
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const d = dt * speed;
+      if (ret) stepRet(d);
+      else if (manual) stepMan(d, false);
+      else tm += d;
       apply();
     },
     view: { pos: [1.15, 2.35, 5.65], target: [0, 1.66, 0] },

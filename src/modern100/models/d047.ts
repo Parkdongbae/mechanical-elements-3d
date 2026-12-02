@@ -666,6 +666,21 @@ export default function buildD047(): ModernModel {
   let manual = false;
   const CTL0 = { height: 50 };
   const ctl = { height: CTL0.height };
+  // 자동↔조작 이음(실제 시계 0.5초, smoothstep)
+  const nowS = (): number => performance.now() / 1000;
+  let bFrom = 0;
+  let bTo = 0;
+  let bT0 = -10;
+  const blendNow = (): number => {
+    const u = Math.min(1, Math.max(0, (nowS() - bT0) / 0.5));
+    return bFrom + (bTo - bFrom) * u * u * (3 - 2 * u);
+  };
+  const blendTo = (x: number): void => {
+    if (x === bTo) return;
+    bFrom = blendNow();
+    bTo = x;
+    bT0 = nowS();
+  };
   const ps = K.newPose();
   const ct = K.newContact();
   let fixedH: number | null = null;
@@ -745,7 +760,12 @@ export default function buildD047(): ModernModel {
     roofPart.visible = !ride;
     wire0.m.visible = ride;
     wire1.m.visible = !ride;
-    fixedH = s === 2 ? K.H_MID : s === 1 && manual ? K.heightOf(ctl.height) : null;
+    // 자동 ↔ 조작은 0.5초 동안 부드럽게 잇는다(전선 높이가 섞여 넘어가고 팔·용수철은 그 높이를 따라간다)
+    const wm = blendNow();
+    const active = manual || wm > 0.0001;
+    fixedH = active ? K.heightOf(ctl.height) : s === 2 ? K.H_MID : null;
+    K.wireBlend.w = active ? wm : 1;
+    K.wireBlend.base = s === 2 ? K.H_MID : null;
 
     K.contact(vt, fixedH, ps, ct);
     const th = ct.theta;
@@ -865,7 +885,7 @@ export default function buildD047(): ModernModel {
   // ───────────── 화면 글 ─────────────
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    if (stage !== 2) {
+    if (stage !== 2 || manual) {
       const pct = Math.round(K.clamp(((ct.f - K.H_LOW) / K.H_SPAN) * 100, 0, 100));
       out.push({ label: '전선의 높이(모형)', value: `${pct}%` });
     }
@@ -923,17 +943,17 @@ export default function buildD047(): ModernModel {
       { label: '가운데', values: { height: 50 } },
       { label: '높게', values: { height: 100 } }
     ],
-    controlStage: 1,
     setControl(id: string, value: number): void {
       if (id !== 'height') return;
       manual = true;
+      blendTo(1);
       ctl.height = K.clamp(value, 0, 100);
       apply();
     },
     resetControls(): void {
       if (!manual) return;
       manual = false;
-      ctl.height = CTL0.height;
+      blendTo(0); // 돌아오는 동안은 마지막 조작 높이에서 자동으로 섞여 간다
       apply();
     },
     isManual: () => manual,

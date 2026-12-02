@@ -353,8 +353,50 @@ export default function buildD010(): ModernModel {
     a.rotation.z = dir > 0 ? Math.PI : 0; // 마찰은 움직임의 반대
   };
 
+  // ───────────── 조작: 서랍을 당긴 거리 ─────────────
+  // 상태는 (r, m): r = 서랍 레일이 가운데 레일에서 나온 거리(0~1), m = 가운데 레일이 나온 거리(0~1), d = r + m.
+  // 당길 때도 밀 때도 r 이 먼저 변하고, r 이 끝(당길 때 1, 밀 때 0)에 닿은 뒤에야 m 이 변한다(턱이 닿으면 이어받음).
+  // 이 규칙은 자동 움직임의 두 식(여는 반·닫는 반)과 같다.
+  let manual = false;
+  let mr = 0;
+  let mm = 0;
+  let mdir = 0;
+  let moveTm = -1e9;
+  let blendOn = false;
+  let blendR = 0;
+  let blendM = 0;
+  let blendT0 = 0;
+  const BLEND_T = 0.6;
+  const MOVE_SHOW = 0.5;
+
+  /** 지금 보일 상태를 D 에 채운다 */
+  const solve = (): void => {
+    if (manual) {
+      D.r = mr;
+      D.m = mm;
+      D.d = mr + mm;
+      D.e = D.d / 2;
+      D.dir = tm - moveTm < MOVE_SHOW ? mdir : 0;
+      return;
+    }
+    K.drive(tm, D);
+    if (blendOn) {
+      const u = K.clamp01((tm - blendT0) / BLEND_T);
+      if (u >= 1) blendOn = false;
+      else {
+        const w = 1 - K.S(u);
+        D.r += (blendR - D.r) * w;
+        D.m += (blendM - D.m) * w;
+        D.d = D.r + D.m;
+        D.e = D.d / 2;
+        D.dir = 0;
+      }
+    }
+  };
+
   const apply = (): void => {
-    const { d, r, m, e, dir } = K.drive(tm, D);
+    solve();
+    const { d, r, m, e, dir } = D;
     if (stage === 1) {
       midG.position.x = m;
       drawerG.position.x = d;
@@ -458,6 +500,51 @@ export default function buildD010(): ModernModel {
       { id: 'roll', label: '구르는 구슬', hint: '노란 표시 둘을 따라가 보세요. 초록 레일이 두 칸 갈 때 주황색 구슬 틀은 한 칸만 가요.', view: { pos: [0, 1.5, 5.75], target: [0, 1.12, 0] } }
     ],
     setStage,
+    controls: [{ id: 'pull', label: '서랍 당긴 거리', min: 0, max: 40, step: 1, value: 0, unit: 'cm' }],
+    presets: [
+      { label: '닫힘', values: { pull: 0 } },
+      { label: '조금', values: { pull: 10 } },
+      { label: '턱이 닿을 때', values: { pull: 20 } },
+      { label: '끝까지', values: { pull: 40 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'pull') return;
+      if (!manual) {
+        solve();
+        mr = D.r;
+        mm = D.m;
+        manual = true;
+        blendOn = false;
+        mdir = 0;
+        moveTm = -1e9;
+      }
+      const target = Math.max(0, Math.min(2, v / 20));
+      const delta = target - (mr + mm);
+      if (Math.abs(delta) > 1e-9) {
+        if (delta > 0) {
+          const dr = Math.min(delta, 1 - mr);
+          mr = Math.min(1, mr + dr);
+          mm = Math.min(1, mm + (delta - dr));
+        } else {
+          const dr = Math.min(-delta, mr);
+          mr = Math.max(0, mr - dr);
+          mm = Math.max(0, mm - (-delta - dr));
+        }
+        mdir = delta > 0 ? 1 : -1;
+        moveTm = tm;
+      }
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      manual = false;
+      blendOn = true;
+      blendR = mr;
+      blendM = mm;
+      blendT0 = tm;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;

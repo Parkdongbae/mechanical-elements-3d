@@ -520,6 +520,36 @@ export default function buildD080(): ModernModel {
   const pv = new THREE.Vector3();
   const sv = new THREE.Vector3();
   const cur = { c: 0, h: 0, dir: 0, n: 2, mCar: 1040, diff: -210, mode: 0 as 0 | 1 | 2 | 3, oCar: 0 };
+  // 자동↔조작·사람 수가 바뀔 때는 실제 시계로 부드럽게 잇는다(사람이 갑자기 나타나거나 막대가 건너뛰지 않게). 첫 움직임 전에는 바로 쓴다.
+  const nowS = (): number => performance.now() / 1000;
+  let started = false;
+  let lastS = nowS();
+  let raf = 0;
+  let bl = 0; // 0 자동 ~ 1 조작(0.5초)
+  let blT = 0;
+  let effT = PEOPLE0; // 마지막으로 조작한 사람 수(자동으로 돌아가는 동안도 이 값에서 섞어 간다)
+  let eff = PEOPLE0; // 조작 사람 수의 화면 값(초당 20명까지)
+  const seatSc = new Array<number>(10).fill(0);
+  const stepTo = (v: number, to: number, d: number): number => (to > v ? Math.min(to, v + d) : Math.max(to, v - d));
+  const seatTarget = (k: number): number => (manual && k < ctlPeople ? 1 : 0);
+  const animStep = (): void => {
+    const now = nowS();
+    const dtR = Math.min(0.1, Math.max(0, now - lastS));
+    lastS = now;
+    bl = stepTo(bl, blT, dtR / 0.5);
+    eff = stepTo(eff, effT, 20 * dtR);
+    for (let k = 0; k < 10; k++) seatSc[k] = stepTo(seatSc[k]!, seatTarget(k), dtR / 0.4);
+  };
+  const animSettled = (): boolean => {
+    if (bl !== blT || eff !== effT) return false;
+    for (let k = 0; k < 10; k++) if (seatSc[k] !== seatTarget(k)) return false;
+    return true;
+  };
+  const snapAnim = (): void => {
+    bl = blT;
+    eff = effT;
+    for (let k = 0; k < 10; k++) seatSc[k] = seatTarget(k);
+  };
 
   const setPerson = (i: number, x: number, y: number, z: number, s: number): void => {
     mtx.compose(pv.set(x - PX0, y - PY0, z), q0, sv.setScalar(s <= 0.001 ? 0.0001 : s));
@@ -531,8 +561,13 @@ export default function buildD080(): ModernModel {
     const c = K.mod(tm, K.T);
     const h = K.hOf(tm);
     const dir = K.dirOf(tm);
-    const useManual = manual && stage === 1;
-    const n = useManual ? ctlPeople : K.nAuto(c);
+    animStep();
+    // 글(notes)은 정한 사람 수로, 그림(막대·화살표·사람)은 부드럽게 이어진 값(nV)으로. 자동일 때는 둘이 같다.
+    const n = manual ? ctlPeople : K.nAuto(c);
+    const nV = K.nAuto(c) * (1 - bl) + eff * bl;
+    const mCarV = K.M_EMPTY + K.M_PERSON * nV;
+    const diffV = mCarV - K.M_COUNTER;
+    const modeV = K.motorMode(diffV, dir);
     cur.c = c;
     cur.h = h;
     cur.dir = dir;
@@ -578,31 +613,31 @@ export default function buildD080(): ModernModel {
     brakeGroup.position.y = -K.SHOE_TRAVEL * K.brakeOf(c);
 
     // 사람
-    const seats = useManual;
+    // 자동 사람은 조작으로 섞이는 만큼 작아지고(조작 중에는 숨김), 조작 사람은 탈것 안의 자리에서 커진다
     for (let i = 0; i < 4; i++) {
       K.personPose(i, c, h, pose);
-      setPerson(i, pose.x, pose.y, K.PERSON_Z[i]!, seats ? 0 : pose.s);
+      setPerson(i, pose.x, pose.y, K.PERSON_Z[i]!, pose.s * (1 - bl));
     }
     for (let k = 0; k < 10; k++) {
       const j = k % 5;
-      setPerson(4 + k, -0.8 + 0.16 * j, 0.26 + h, k < 5 ? 0.12 : -0.14, seats && k < n ? 1 : 0);
+      setPerson(4 + k, -0.8 + 0.16 * j, 0.26 + h, k < 5 ? 0.12 : -0.14, seatSc[k]!);
     }
     peopleBody.instanceMatrix.needsUpdate = true;
     peopleHead.instanceMatrix.needsUpdate = true;
 
     // 승강장 바깥쪽은 조작 중 1단계에서만 숨긴다
-    landingOuter.visible = !useManual;
+    landingOuter.visible = !(manual && stage === 1);
 
     // 무게 판
     if (stage === 1) {
-      carBar.scale.x = Math.max(0.001, cur.mCar * K.BAR_PER_KG);
+      carBar.scale.x = Math.max(0.001, mCarV * K.BAR_PER_KG);
       cwBar.scale.x = Math.max(0.001, K.M_COUNTER * K.BAR_PER_KG);
-      const ad = Math.abs(cur.diff);
+      const ad = Math.abs(diffV);
       diffBar.visible = ad >= 0.1;
       diffBar.scale.x = Math.max(0.001, ad * K.BAR_PER_KG);
-      diffMat.color.set(cur.mode === 0 ? 0x9aa3ab : cur.mode === 2 ? RED : cur.mode === 3 ? GREEN : 0x9aa3ab);
+      diffMat.color.set(modeV === 0 ? 0x9aa3ab : modeV === 2 ? RED : modeV === 3 ? GREEN : 0x9aa3ab);
       // 모터가 돌리려는 쪽(diff 의 부호)과 실제로 도는 쪽(dir)을 따로 보인다
-      const ts = K.torqueSign(cur.diff);
+      const ts = K.torqueSign(diffV);
       torqueArrow.grp.visible = dir !== 0 && ts !== 0;
       torqueArrow.cw.visible = ts > 0;
       torqueArrow.ccw.visible = ts < 0;
@@ -615,7 +650,7 @@ export default function buildD080(): ModernModel {
     }
     // 줄의 힘(2단계, 자동의 현재 사람 수)
     if (stage === 2) {
-      setStraight(tensCar, K.mCarOf(K.nAuto(c)) * K.ARROW_PER_KG);
+      setStraight(tensCar, mCarV * K.ARROW_PER_KG);
       setStraight(tensCw, K.M_COUNTER * K.ARROW_PER_KG);
     }
 
@@ -624,6 +659,22 @@ export default function buildD080(): ModernModel {
       const d = TAGS[i]!;
       if (d.follow === undefined) continue;
       tagWraps[i]!.position.y = d.pos[1] + (d.follow === 'car' ? h : -h);
+    }
+  };
+
+  /** 첫 움직임 전이면 바로, 아니면 이음이 끝날 때까지 장면을 다시 그린다(정지 중에도 이어지도록) */
+  const settle = (): void => {
+    if (!started) {
+      snapAnim();
+      return;
+    }
+    if (raf === 0 && typeof requestAnimationFrame === 'function') {
+      const step = (): void => {
+        raf = 0;
+        apply();
+        if (!animSettled()) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
     }
   };
 
@@ -652,14 +703,16 @@ export default function buildD080(): ModernModel {
       });
       out.push({ label: '탈것이 움직인 거리', value: pct });
       out.push({ label: '균형추가 반대로 움직인 거리', value: pct });
+      if (manual) out.push({ label: '탄 사람(조작)', value: `${cur.n}명, ${cur.mCar} kg · 타고 내리는 장면은 뺐어요` });
     } else if (stage === 1) {
       out.push({ label: '탈것과 사람', value: `${cur.mCar} kg (사람 ${cur.n}명)` });
       out.push({ label: '균형추', value: `${K.M_COUNTER} kg` });
       out.push({ label: '무게의 차이', value: `${Math.abs(cur.diff)} kg` });
       out.push({ label: '모터가 하는 일', value: MODE_TEXT[cur.mode]! });
     } else {
-      const r = K.ratioOf(K.mCarOf(K.nAuto(cur.c)));
+      const r = K.ratioOf(cur.mCar);
       out.push({ label: '양쪽 줄의 힘의 비', value: `${r.toFixed(2)} : 1` });
+      if (manual) out.push({ label: '탄 사람(조작)', value: `${cur.n}명, ${cur.mCar} kg` });
       out.push({ label: '이 모형에서 미끄러지기 시작하는 한계', value: '1.59 : 1' });
     }
     const principle = [
@@ -705,26 +758,35 @@ export default function buildD080(): ModernModel {
       { label: '같은 무게', values: { people: 5 } },
       { label: '정원', values: { people: 10 } }
     ],
-    controlStage: 1,
     setControl(id: string, value: number): void {
       if (id !== 'people') return;
+      const v = Math.max(0, Math.min(10, Math.round(value)));
+      if (!manual && bl === 0) eff = v;
       manual = true;
-      ctlPeople = Math.max(0, Math.min(10, Math.round(value)));
+      ctlPeople = v;
+      effT = v;
+      blT = 1;
+      settle();
       apply();
     },
     resetControls(): void {
       manual = false;
       ctlPeople = PEOPLE0;
+      blT = 0;
+      settle();
       apply();
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
+      started = true;
       tm += dt * speed;
       apply();
     },
     view: views[0]!,
     dispose(): void {
+      if (raf !== 0 && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+      raf = 0;
       tagRoot.traverse((o) => {
         const s = o as THREE.Sprite;
         if (s.isSprite === true) s.material.map?.dispose();

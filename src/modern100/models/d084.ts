@@ -625,6 +625,157 @@ export default function buildD084(): ModernModel {
   const cM = new THREE.Color(0xb62569);
   const frac = (x: number): number => x - Math.floor(x);
 
+  // ───────────── 조작(안전핀·손잡이). 자동 움직임과 같은 식·같은 부품을 쓰고, 값만 학생이 정한다 ─────────────
+  // mode: auto = 설계표의 시각 식 / manual = 학생 조작 / swap = 다 쓴 소화기를 같은 종류의 다른 것으로 바꾸는 장면
+  let mode: 'auto' | 'manual' | 'swap' = 'auto';
+  let manual = false;
+  let pU = 0; // 학생이 정한 안전핀(0 꽂음 ~ 1 뽑음)
+  let gU = 0; // 학생이 정한 손잡이 쥔 정도
+  let ps = 0; // 실제 핀 위치(0~1). 0.6 이상이어야 손잡이가 풀림(핀 끝이 손잡이 밖으로 나옴)
+  let ge = 0; // 실제 열린 정도 w
+  let pinSm = 1;
+  let Wm = 0; // 쓴 양(최대 4.8)
+  let qM = 0; // 흐른 거리
+  let Am = -80 * K.DEG;
+  let qOff = 0; // 자동으로 돌아올 때 점의 자리를 이어 주는 값(.42 의 배수만큼 같은 모양)
+  let ff = 1; // 약제가 거의 없을 때 흐름이 잦아드는 정도
+  let lastAdv = -1e9;
+  let sw = 0;
+  let swAfter: 'auto' | 'manual' = 'auto';
+  let swW = 0;
+  let swPz = 0;
+  let swPinS0 = 0;
+  let swA0 = 0;
+  let swKeep = false;
+  let swReal = true;
+  const PIN_FREE = 0.6; // 핀이 .36 만큼 나오면 끝이 손잡이(앞면 .09)에서 .05 벗어난다
+  const wall = (): number => (typeof performance !== 'undefined' ? performance.now() / 1000 : 0);
+  const move = (x: number, t: number, step: number): number => (Math.abs(t - x) <= step ? t : x + Math.sign(t - x) * step);
+
+  const stepManual = (ds: number, snap: boolean): void => {
+    const k = snap ? 1e9 : ds;
+    ge = move(ge, ps >= PIN_FREE ? gU : 0, 4 * k);
+    ps = move(ps, ge > 0.002 ? Math.max(pU, PIN_FREE) : pU, 2.5 * k);
+    pinSm = move(pinSm, 1, 2.5 * k);
+    Am = move(Am, -36 * K.DEG, 1.2 * k);
+  };
+  const settle = (): void => {
+    for (let i = 0; i < 3; i++) stepManual(0, true);
+  };
+
+  const fillD = (): void => {
+    if (mode === 'auto') return;
+    if (mode === 'manual') {
+      K.usedState(D, ge, Wm, 0, 0);
+      D.q = qM;
+      D.A = Am;
+      D.pz = 0.6 * ps;
+      D.pinS = pinSm;
+      ff = K.S((4.8 - Wm) / 0.25);
+      D.c = -1;
+    } else {
+      const r = K.S(sw / 2);
+      K.usedState(D, ge, swW, r, sw);
+      D.q = qM;
+      D.A = swA0 + (-80 * K.DEG - swA0) * K.S(sw / 0.8);
+      if (swKeep) {
+        D.pz = swPz;
+        D.pinS = pinSm;
+      } else {
+        D.pinS = swPinS0 * (1 - K.S(sw / 0.4)) + K.S((sw - 1.4) / 0.4);
+        D.pz = sw < 1.4 ? swPz : 0.6 * (1 - K.S((sw - 1.9) / 0.7));
+      }
+      ff = 1;
+      D.c = 12 + sw;
+    }
+    D.Y = stage === 0 ? 12 * K.DEG * ge * Math.sin((2 * Math.PI * tm) / 1.2) : 0;
+  };
+
+  const startSwap = (after: 'auto' | 'manual', real: boolean): void => {
+    mode = 'swap';
+    swAfter = after;
+    sw = 0;
+    swW = Wm;
+    swPz = 0.6 * ps;
+    swKeep = swPz < 0.03;
+    swPinS0 = pinSm;
+    swA0 = Am;
+    swReal = real;
+  };
+
+  const takeOver = (): void => {
+    K.drive(tm, D, stage === 0);
+    qM = D.q + qOff;
+    if (D.c >= 12) {
+      // 바꾸는 장면 중에 잡으면 그 장면을 끝까지 보여 주고, 새 소화기에서 조작이 이어진다
+      mode = 'swap';
+      swAfter = 'manual';
+      sw = Math.min(2.6, D.c - 12);
+      swW = D.W;
+      swPz = 0.6;
+      swKeep = false;
+      swPinS0 = 0;
+      swA0 = -36 * K.DEG;
+      swReal = true;
+      ge = 0;
+      ps = 0;
+      pinSm = 1;
+      Wm = 0;
+      Am = -36 * K.DEG;
+    } else {
+      mode = 'manual';
+      ge = D.w;
+      ps = D.pz / 0.6;
+      pinSm = D.pinS;
+      Wm = D.W;
+      Am = D.A;
+    }
+    manual = true;
+  };
+
+  const finishSwap = (): void => {
+    if (swAfter === 'auto') {
+      mode = 'auto';
+      manual = false;
+      tm += K.mod(14.6 - tm, K.T);
+      qOff = K.mod(qM - 3.36, 0.42);
+      ge = 0;
+      ps = 0;
+      pinSm = 1;
+      Wm = 0;
+      Am = -80 * K.DEG;
+      K.drive(tm, D, stage === 0);
+      ff = 1;
+    } else {
+      mode = 'manual';
+      Wm = 0;
+      ps = 0;
+      ge = 0;
+      pinSm = 1;
+      Am = -80 * K.DEG;
+      fillD();
+    }
+  };
+
+  const advance = (ds: number): void => {
+    if (mode === 'manual') {
+      stepManual(ds, false);
+      const dW = Math.min(ge * ds, 4.8 - Wm);
+      Wm += dW;
+      qM += 0.7 * dW;
+      if (Wm >= 4.8 - 1e-9 && ge < 0.002) startSwap('auto', true);
+    }
+    if (mode === 'swap') {
+      ge = move(ge, 0, 4 * ds);
+      if (ge < 0.002) {
+        ge = 0;
+        sw += ds;
+      }
+      if (sw >= 2.6) finishSwap();
+    }
+    fillD();
+  };
+
   const tailLen = K.pathLen(tailAll);
   const upLen = K.pathLen(K.upRPoints(0));
   const rightPts: K.P3[] = [...K.upRPoints(0), ...tailAll.slice(1)];
@@ -647,8 +798,9 @@ export default function buildD084(): ModernModel {
   const endFade = (dist: number, len: number): number => Math.max(0, Math.min(1, dist / 0.08, (len - dist) / 0.08));
 
   const placeDots = (): void => {
-    const n = Math.floor(D.q / 0.14);
-    const f = D.q - 0.14 * n;
+    const qd = D.q + (mode === 'auto' ? qOff : 0);
+    const n = Math.floor(qd / 0.14);
+    const f = qd - 0.14 * n;
     const up = K.upRPoints(D.d);
     for (let i = 0; i < 9; i++) {
       const p = up[i]!;
@@ -675,7 +827,7 @@ export default function buildD084(): ModernModel {
       }
       let sR = endFade(dist, rightLen);
       if (tmpP[1] >= 2.2 && tmpP[1] <= 2.31 && Math.abs(tmpP[0]) <= 0.2) sR *= Math.min(1, D.d / 0.045);
-      if (dist > upLen || tmpP[1] > 2.31) sR *= D.w; // 밸브가 닫히면 나가는 길에 점을 남기지 않는다
+      if (dist > upLen || tmpP[1] > 2.31) sR *= D.w * ff; // 밸브가 닫히면 나가는 길에 점을 남기지 않는다
       if (stage === 2 && !(tmpP[0] <= 0.42 && tmpP[1] >= 1.87)) sR = 0;
       putDot(dotsR, i, tmpP[0], tmpP[1], tmpP[2], sR);
       // 왼쪽 점
@@ -684,7 +836,7 @@ export default function buildD084(): ModernModel {
       if (dist > upLen) sL *= Math.max(0, (leftLen - dist) / 0.14);
       K.pathAt(leftPts, Math.min(dist, leftLen), tmpP);
       if (tmpP[1] >= 2.2 && tmpP[1] <= 2.31 && Math.abs(tmpP[0]) <= 0.2) sL *= Math.min(1, D.d / 0.045);
-      if (tmpP[1] > 2.31) sL *= D.w;
+      if (tmpP[1] > 2.31) sL *= D.w * ff;
       putDot(dotsL, i, tmpP[0], tmpP[1], tmpP[2], sL);
     }
     dotsR.instanceMatrix.needsUpdate = true;
@@ -700,7 +852,7 @@ export default function buildD084(): ModernModel {
       const side = 0.16 * u * Math.sin(137.5 * K.DEG * k);
       const fb = 0.16 * u * Math.cos(137.5 * K.DEG * k);
       const yw = 1.5 + len * Math.sin(D.A) + side * Math.cos(D.A);
-      const s = D.w * Math.min(1, u / 0.15) * (1 - K.S((u - 0.82) / 0.18)) * (yw < 0.2 ? 0 : 1);
+      const s = D.w * ff * Math.min(1, u / 0.15) * (1 - K.S((u - 0.82) / 0.18)) * (yw < 0.2 ? 0 : 1);
       putDot(sprayDots, k, len, side, fb, s);
     }
     sprayDots.instanceMatrix.needsUpdate = true;
@@ -709,6 +861,10 @@ export default function buildD084(): ModernModel {
   const handOn = (c: number): boolean => (c >= 4 && c <= 6.4) || (c >= 7.4 && c <= 9.8);
 
   const apply = (): void => {
+    const isAuto = mode === 'auto';
+    const pullNow = isAuto ? D.c >= 1 && D.c <= 1.8 : mode === 'manual' && pU > ps + 0.005 && ps < 0.98;
+    const handNow = isAuto ? handOn(D.c) : mode === 'manual' && (gU > 0.03 || ge > 0.02);
+    const pinTag = isAuto ? D.c < 2.3 || D.c > 13.4 : D.pinS > 0.05;
     upperHandle.rotation.z = D.phi;
     valveMover.position.y = -D.d;
     closeSpring.set(0.27 - D.d);
@@ -717,7 +873,7 @@ export default function buildD084(): ModernModel {
     safetyPin.position.z = D.pz;
     safetyPin.scale.setScalar(Math.max(0.001, D.pinS));
     safetyPin.visible = D.pinS > 0.01;
-    pinPull.visible = (stage === 0 || stage === 2) && D.c >= 1 && D.c <= 1.8;
+    pinPull.visible = (stage === 0 || stage === 2) && pullNow;
     pinPull.scale.setScalar(stage === 2 ? 0.65 : 1);
     nozzleOuter.rotation.y = D.Y;
     nozzleInner.rotation.z = D.A;
@@ -743,7 +899,7 @@ export default function buildD084(): ModernModel {
     tipFire.position.set(0, 0.02 + 0.08 * D.F, 0.1 * D.F);
     // 화살표(2단계는 .65배)
     const s2 = stage === 2 ? 0.65 : 1;
-    const hand = handOn(D.c);
+    const hand = handNow;
     arrHandT.grp.visible = hand;
     arrHandB.grp.visible = hand;
     if (hand === true) {
@@ -782,18 +938,21 @@ export default function buildD084(): ModernModel {
     for (let i = 0; i < TAGS.length; i++) {
       const td = TAGS[i]!;
       let vis = td.st === stage;
-      if (vis === true && td.gate === 'pin') vis = D.c < 2.3 || D.c > 13.4;
-      else if (vis === true && td.gate === 'pull') vis = D.c >= 1 && D.c <= 1.8;
+      if (vis === true && td.gate === 'pin') vis = pinTag;
+      else if (vis === true && td.gate === 'pull') vis = pullNow;
       else if (vis === true && td.gate === 'hand') vis = hand;
       else if (vis === true && td.gate === 'fire') vis = D.F > 0.1;
       else if (vis === true && td.gate === 'press') vis = D.w < 0.0001;
       wraps[i]!.visible = vis;
+      // 조작 중 핀이 보이는 채로 손의 힘을 보일 때 2단계의 두 이름표가 겹치지 않게 안전핀 이름표를 위로 옮긴다
+      if (td.gate === 'pin' && td.st === 2) wraps[i]!.position.set(hand ? -1.1 : td.x, hand ? 3.36 : td.y, td.z);
     }
   };
 
   const setStage = (i: number): void => {
     stage = Math.max(0, Math.min(2, Math.round(i)));
     for (const b of byStage) b.o.visible = b.st.includes(stage);
+    fillD();
     apply();
   };
 
@@ -812,9 +971,28 @@ export default function buildD084(): ModernModel {
 
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    out.push({ label: '안전핀', value: pinState(D.c) });
-    out.push({ label: '밸브', value: valveState(D.c, D.w) });
-    out.push({ label: '흐름', value: D.w > 0.0001 ? '나가는 중' : '멈춤' });
+    if (mode === 'auto') {
+      out.push({ label: '안전핀', value: pinState(D.c) });
+      out.push({ label: '밸브', value: valveState(D.c, D.w) });
+      out.push({ label: '흐름', value: D.w > 0.0001 ? '나가는 중' : '멈춤' });
+    } else {
+      const pz = D.pz / 0.6;
+      out.push({ label: '안전핀', value: pz < 0.02 ? '꽂힘' : pz > 0.98 ? '빠짐' : '일부 뽑힘' });
+      out.push({ label: '밸브', value: D.w < 0.0001 ? '닫힘' : D.w > 0.9999 ? '열림' : `일부 열림(${Math.round(100 * D.w)}%)` });
+      out.push({ label: '흐름', value: D.w * ff > 0.0001 ? '나가는 중' : '멈춤' });
+      if (mode === 'manual' && gU > 0.02 && ps < PIN_FREE) {
+        out.push({ label: '손잡이', value: '안전핀이 손잡이의 구멍을 지나고 있어 돌지 못해요. 핀을 먼저 뽑아야 해요.' });
+      }
+      if (mode === 'manual' && pU < ps - 0.01 && ge > 0.002) {
+        out.push({ label: '핀', value: '손잡이를 쥔 채로는 핀을 다시 꽂을 수 없어요. 먼저 손잡이를 놓아야 해요.' });
+      }
+      if (mode === 'manual' && Wm >= 4.8 - 1e-9) {
+        out.push({ label: '약제', value: '이 모형의 약제를 다 썼어요. 손잡이를 놓으면 같은 종류의 다른 소화기로 바뀌어요.' });
+      }
+      if (mode === 'manual' && Wm < 4.8 - 1e-9) {
+        out.push({ label: '쓴 약제(이 모형이 보여 주는 양을 다 쓰면 100%)', value: `${Math.round((100 * Wm) / 4.8)}%` });
+      }
+    }
     if (stage === 1) {
       out.push({ label: '가루의 높이(처음 = 100%)', value: `${Math.round((100 * D.a) / 1.1)}%` });
       out.push({ label: '압력계가 가리키는 정도(처음 = 100%)', value: `${Math.round(100 * D.G)}%` });
@@ -823,7 +1001,12 @@ export default function buildD084(): ModernModel {
       out.push({ label: '마개가 아래로 간 정도', value: `${Math.round(100 * D.w)}%` });
       out.push({ label: '손잡이 쪽이 길어서 밸브 막대보다 더 움직이는 정도(모형)', value: '약 3.4배' });
     }
-    if (D.c >= 12 && D.c <= 14.6) out.push({ label: '장면', value: '같은 종류의 다른 소화기로 바꾸는 중' });
+    if (D.c >= 12 && D.c <= 14.6) {
+      out.push({ label: '장면', value: mode === 'swap' && !swReal ? '처음 자세로 돌아가는 중' : '같은 종류의 다른 소화기로 바꾸는 중' });
+    }
+    if (mode !== 'auto') {
+      out.push({ label: '메모', value: '여기서 움직이는 것은 모형이에요. 진짜 소화기는 불이 났을 때 쓰는 방법으로만 쓰고, 장난으로 만지지 마세요.' });
+    }
     out.push({ label: '원리', value: 원리[stage]! });
     out.push({
       label: '메모',
@@ -877,9 +1060,51 @@ export default function buildD084(): ModernModel {
     ],
     setStage,
     notes,
+    controls: [
+      { id: 'pin', label: '안전핀 뽑은 정도', min: 0, max: 100, step: 5, value: 0, unit: '%' },
+      { id: 'grip', label: '손잡이 쥔 정도', min: 0, max: 100, step: 5, value: 0, unit: '%' }
+    ],
+    presets: [
+      { label: '핀 꽂힘', values: { pin: 0, grip: 0 } },
+      { label: '꽂힌 채 쥠', values: { pin: 0, grip: 100 } },
+      { label: '핀 뽑음', values: { pin: 100, grip: 0 } },
+      { label: '반쯤 쥠', values: { pin: 100, grip: 50 } },
+      { label: '끝까지 쥠', values: { pin: 100, grip: 100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'pin' && id !== 'grip') return;
+      if (mode === 'auto') takeOver();
+      else if (mode === 'swap') swAfter = 'manual';
+      manual = true;
+      const x = Math.max(0, Math.min(100, v)) / 100;
+      if (id === 'pin') pU = x;
+      else gU = x;
+      // 시간이 흐르는 중에는 update 가 부드럽게 따라가고, 멈춘 중에는 바로 그 자세로 간다
+      if (mode === 'manual' && wall() - lastAdv > 0.3) settle();
+      if (mode === 'manual' && wall() - lastAdv > 0.3) {
+        pinSm = 1;
+        Am = -36 * K.DEG;
+      }
+      fillD();
+      apply();
+    },
+    resetControls(): void {
+      pU = 0;
+      gU = 0;
+      if (mode === 'auto') return;
+      manual = false;
+      if (mode === 'manual') startSwap('auto', Wm > 0.05);
+      else swAfter = 'auto';
+      fillD();
+      apply();
+    },
+    isManual: () => manual,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
-      K.drive(tm, D, stage === 0);
+      const ds = dt * speed;
+      tm += ds;
+      if (ds > 1e-6) lastAdv = wall();
+      if (mode === 'auto') K.drive(tm, D, stage === 0);
+      else advance(ds);
       apply();
     },
     view: { pos: [0.25, 2.1, 5.45], target: [0.05, 1.52, 0] },

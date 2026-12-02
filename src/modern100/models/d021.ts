@@ -416,9 +416,13 @@ export default function buildD021(): ModernModel {
   l3Best.position.set(0, 2.72, -1.05);
 
   // ───────────── 장면 ─────────────
+  // 0~2단계에서 조작 값을 바꾸면 추의 자리가 건너뛰므로, 이전 자리에서 새 자리로 짧게(약 0.15초) 이어 준다
+  let offX = 0;
   const apply = (): void => {
-    if (stage <= 2) K.state(tm, cur);
-    else K.tune(ctl.p, tm, cur);
+    if (stage <= 2) {
+      K.stateP(ctl.p, tm, cur);
+      cur.x += offX;
+    } else K.tune(ctl.p, tm, cur);
     const x = cur.x;
     const i = cur.i;
     const ai = Math.abs(i);
@@ -504,12 +508,23 @@ export default function buildD021(): ModernModel {
     for (const l of labs) l.lg.visible = l.st === stage && (l.vis ? l.vis() : true);
   };
 
+  /** 조작 값을 바꾼다. 0~2단계에서는 지금 보이는 추의 자리에서 새 자리로 이어지게 차이를 남긴다 */
+  const changeP = (p: number): void => {
+    if (p === ctl.p) {
+      apply();
+      return;
+    }
+    if (stage <= 2) {
+      const shown = K.stateP(ctl.p, tm, cur).x + offX;
+      ctl.p = p;
+      offX = shown - K.stateP(p, tm, cur).x;
+    } else ctl.p = p;
+    apply();
+  };
+
   const setStage = (n: number): void => {
     stage = Math.max(0, Math.min(3, Math.round(n)));
-    if (stage !== 3) {
-      manual = false;
-      ctl.p = 100;
-    }
+    offX = 0; // 단계를 바꾸면 그 단계의 식으로 바로 간다(조작 값은 이어진다)
     lookG.visible = stage === 0;
     commonG.visible = stage >= 1;
     wholeG.visible = stage === 1 || stage === 3;
@@ -534,6 +549,10 @@ export default function buildD021(): ModernModel {
       out.push({ label: '지금 하는 일', value: K.doing(cur.c) });
       out.push({ label: '떨림의 크기(일정해졌을 때의 크기 = 100%)', value: `${r(100 * K.ampRatio(cur.x, cur.v))}%` });
       if (stage >= 1) out.push({ label: '전류 방향(위에서 볼 때)', value: Math.abs(cur.i) < K.ARROW_MIN ? '흐르지 않음' : cur.i > 0 ? '시계 방향' : '시계 반대 방향' });
+      if (manual) {
+        out.push({ label: '전류 방향을 바꾸는 빠르기', value: `${ctl.p}%` });
+        if (ctl.p !== 100) out.push({ label: '조작', value: '가장 크게 떨리는 빠르기(100%)에서 벗어나면 켜도 덜 커지고, 제동도 덜 잘 들어요.' });
+      }
     } else {
       const p = ctl.p;
       out.push({ label: '전류 방향을 바꾸는 빠르기', value: `${p}%` });
@@ -577,22 +596,24 @@ export default function buildD021(): ModernModel {
       { label: '딱 맞게', values: { drive: 100 } },
       { label: '빠르게', values: { drive: 140 } }
     ],
-    controlStage: 3,
+    // controlStage 없음: 전류 방향을 바꾸는 빠르기는 4단계 모두에서 쓰인다(0~2단계는 켜기·제동·끄기 차례에, 3단계는 일정해진 떨림에)
     setControl(id: string, value: number): void {
-      if (id !== 'drive') return;
+      if (id !== 'drive' || !Number.isFinite(value)) return;
       manual = true;
-      ctl.p = Math.max(60, Math.min(140, value));
-      apply();
+      changeP(Math.max(60, Math.min(140, value)));
     },
     resetControls(): void {
       manual = false;
-      ctl.p = 100;
-      apply();
+      changeP(100);
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      if (offX !== 0) {
+        offX *= Math.exp(-dt * 20);
+        if (Math.abs(offX) < 1e-4) offX = 0;
+      }
       apply();
     },
     view: views[0]!,

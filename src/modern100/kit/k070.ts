@@ -195,6 +195,46 @@ export function vel2(t: number, o: Vel): void {
   o.w = (pb.psi - pa.psi) / (2 * e);
 }
 
+// ───────────── 조작: 두 띠의 빠르기(0·1·2단계) ─────────────
+/** 조작 100% 일 때 띠의 빠르기(축척 전 길이/초) */
+export const VMAX = 1.0;
+/** 사실상 막지 않는다: 화면의 차는 CENTER 안에 두고 넘는 만큼은 바닥을 흘린다 */
+export const BOUND = 1e6;
+/** 화면에서 차의 가운데가 머무는 범위(±). 네 모서리가 늘 바닥 타일(±2.0) 위에 있고 자동 자세(|x| .69, |z| .86)는 그대로 들어간다 */
+export const CENTER = 0.9;
+/** 1단계 차가 간 거리 s 의 한계(차의 앞뒤가 바닥 판 ±2.1 안에 있도록) */
+export const S1_MIN = -0.28;
+export const S1_MAX = 1.4;
+export interface Drive {
+  x: number;
+  z: number;
+  psi: number;
+  sL: number;
+  sR: number;
+}
+export const newDrive = (): Drive => ({ x: 0, z: 0, psi: 0, sL: 0, sR: 0 });
+/** 왼쪽·오른쪽 띠가 축척 전 길이로 vl·vr 만큼 앞으로 갈 때 dt 초 뒤의 자리. pose2 와 같은 규칙(ψ = (sR − sL)/(2b), 가운데 빠르기 = 0.6(vl+vr)/2). 바닥 끝이라 못 가면 true(그대로 둔다) */
+export function driveStep(d: Drive, vl: number, vr: number, dt: number): boolean {
+  const w = (vr - vl) / (2 * TRACK_B);
+  const v = (KS * (vl + vr)) / 2;
+  const pm = d.psi + (w * dt) / 2;
+  const nx = d.x + v * Math.cos(pm) * dt;
+  const nz = d.z - v * Math.sin(pm) * dt;
+  if (Math.abs(nx) > BOUND || Math.abs(nz) > BOUND) return true;
+  d.x = nx;
+  d.z = nz;
+  d.psi += w * dt;
+  d.sL += vl * dt;
+  d.sR += vr * dt;
+  return false;
+}
+/** 1단계: 차의 거리 s 를 v(축척 전 길이/초)로 dt 초 옮긴다. 한계에 닿으면 true */
+export function driveStep1(s: number, v: number, dt: number, out: { s: number }): boolean {
+  const n = s + v * dt;
+  out.s = Math.max(S1_MIN, Math.min(S1_MAX, n));
+  return n !== out.s;
+}
+
 // ───────────── 1단계 ─────────────
 /** 차가 간 거리(0~1.08). 앞으로 간 뒤 그대로 뒤로 온다 */
 export const s1 = (t: number): number => {

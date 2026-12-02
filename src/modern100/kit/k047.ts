@@ -96,8 +96,20 @@ export function zig(X: number): number {
 /** 조작 값 p(0~100%) 의 전선 높이 */
 export const heightOf = (p: number): number => 0.934 + 0.0068 * p;
 /** 전선의 높이: fixedH 가 null 이면 자동 */
-export const wireF = (X: number, fixedH: number | null): number => (fixedH === null ? wireAuto(X) : fixedH);
-export const wireDF = (X: number, fixedH: number | null): number => (fixedH === null ? wireSlope(X) : 0);
+/** 정한 높이로 넘어가는 중의 비율(1 이면 정한 높이 그대로)과 넘어오기 전의 바탕(null 이면 자동) */
+export const wireBlend: { w: number; base: number | null } = { w: 1, base: null };
+export const wireF = (X: number, fixedH: number | null): number => {
+  if (fixedH === null) return wireAuto(X);
+  const w = wireBlend.w;
+  if (w >= 1) return fixedH;
+  const b = wireBlend.base === null ? wireAuto(X) : wireBlend.base;
+  return b + (fixedH - b) * w;
+};
+export const wireDF = (X: number, fixedH: number | null): number => {
+  if (fixedH === null) return wireSlope(X);
+  const w = wireBlend.w;
+  return w >= 1 || wireBlend.base !== null ? 0 : (1 - w) * wireSlope(X);
+};
 
 export interface Contact {
   theta: number;

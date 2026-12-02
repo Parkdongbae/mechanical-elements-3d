@@ -385,6 +385,8 @@ interface Rig {
   /** 바깥쪽 틀(1단계에서는 숨긴다) */
   frameOut: THREE.Mesh;
   set(s: number): void;
+  /** 판의 폭 배율(조작): 판의 z 두께 ±0.24 에 곱한다. 이음판·핀·틀은 그대로 */
+  setWidth(k: number): void;
   paintPlates(mode: number): void;
   plateMid(id: number, out: number[]): void;
 }
@@ -392,6 +394,10 @@ const TMP_M = new THREE.Matrix4();
 const TMP_P = new THREE.Vector3();
 const TMP_Q = new THREE.Quaternion();
 const ONE = new THREE.Vector3(1, 1, 1);
+const SCW = new THREE.Vector3(1, 1, 1);
+/** 판 폭 배율의 위쪽 끝: 윗몸통 돌림대(반지름 0.3)와 판의 안쪽 면(z 0.62 − 0.24k)이 닿지 않게 반 너비를 0.318 까지만 */
+const PLATE_HALF = 0.24;
+const PLATE_HALF_MAX = 0.318;
 const COL_GRAY = new THREE.Color(GRAY_PLATE);
 const COL_BLUE = new THREE.Color(BLUE);
 const COL_ORANGE = new THREE.Color(ORANGE);
@@ -513,11 +519,15 @@ export default function buildD070(): ModernModel {
       out[2] = ang;
     };
     const tmp3 = [0, 0, 0];
+    let kw = 1;
     return {
       g: rg,
       sol,
       plates,
       frameOut,
+      setWidth(k: number): void {
+        kw = Math.min(k, PLATE_HALF_MAX / PLATE_HALF);
+      },
       set(s: number): void {
         K.solveTrack(s, sol);
         const px = sol.px;
@@ -530,8 +540,10 @@ export default function buildD070(): ModernModel {
           const ang = Math.atan2(py[i1]! - y, px[i1]! - x);
           TMP_Q.set(0, 0, Math.sin(ang / 2), Math.cos(ang / 2));
           TMP_P.set(x, y, 0);
-          TMP_M.compose(TMP_P, TMP_Q, ONE);
+          SCW.set(1, 1, kw);
+          TMP_M.compose(TMP_P, TMP_Q, SCW);
           plates.setMatrixAt(id, TMP_M);
+          TMP_M.compose(TMP_P, TMP_Q, ONE);
           if (id % 2 === 0) linkE.setMatrixAt(id >> 1, TMP_M);
           else linkO.setMatrixAt(id >> 1, TMP_M);
           TMP_M.makeTranslation(x, y, 0);
@@ -548,7 +560,7 @@ export default function buildD070(): ModernModel {
         up.rotation.z = -s / 0.07;
         if (tipPlate) {
           plateXY(6, 0.09, -0.105, tmp3);
-          tipPlate.position.set(tmp3[0]!, tmp3[1]!, 0.241);
+          tipPlate.position.set(tmp3[0]!, tmp3[1]!, PLATE_HALF * kw + 0.001);
           tipPlate.rotation.z = tmp3[2]!;
         }
       },
@@ -571,6 +583,9 @@ export default function buildD070(): ModernModel {
   const C2 = K.C / 2;
 
   // ───────────── 0·2단계: 바닥과 차 ─────────────
+  let floorTilesMesh!: THREE.Object3D;
+  let floorScroll!: THREE.Mesh;
+  let floorTex!: THREE.CanvasTexture;
   {
     const matTiles = plastic(0xffffff, { grain: false, roughness: 0.9 });
     matTiles.vertexColors = true;
@@ -580,7 +595,33 @@ export default function buildD070(): ModernModel {
         cells.push(tint(boxGeo(-2 + 0.4 * i, -2 + 0.4 * (i + 1), 0.18, 0.2, -2 + 0.4 * j, -2 + 0.4 * (j + 1)), (i + j) % 2 === 0 ? 0xc7d3db : 0xaebfca));
       }
     }
-    put(named(mesh(merge(cells), matTiles), 'floorTiles'), [0, 2]);
+    floorTilesMesh = put(named(mesh(merge(cells), matTiles), 'floorTiles'), [0, 2]);
+    // 직접 몰 때 차가 가운데 근처를 넘어서면 차는 그 자리에 두고 바닥이 반대로 흐른다: 같은 체크무늬(0.4 칸, 두 색)를 입힌 한 장의 판(064 와 같은 방식)
+    const cv = document.createElement('canvas');
+    cv.width = 128;
+    cv.height = 128;
+    const cx2 = cv.getContext('2d')!;
+    for (let j = 0; j < 2; j++) {
+      for (let i = 0; i < 2; i++) {
+        cx2.fillStyle = (i + j) % 2 === 0 ? '#c7d3db' : '#aebfca';
+        cx2.fillRect(i * 64, j * 64, 64, 64);
+      }
+    }
+    floorTex = new THREE.CanvasTexture(cv);
+    floorTex.wrapS = THREE.RepeatWrapping;
+    floorTex.wrapT = THREE.RepeatWrapping;
+    floorTex.repeat.set(5, 5);
+    floorTex.anisotropy = 4;
+    floorTex.colorSpace = THREE.SRGBColorSpace;
+    const fg = new THREE.PlaneGeometry(4.0, 4.0);
+    fg.rotateX(-PI / 2);
+    fg.translate(0, 0.2, 0);
+    const fm = plastic(0xffffff, { grain: false, roughness: 0.9 });
+    fm.map = floorTex;
+    fm.needsUpdate = true;
+    floorScroll = put(named(new THREE.Mesh(fg, fm), 'floorScroll'), [0, 2]);
+    floorScroll.receiveShadow = true;
+    floorScroll.visible = false;
   }
   const carFrame = put(named(new THREE.Group(), 'carFrame'), [0, 2]);
   const crawler = named(new THREE.Group(), 'crawler');
@@ -848,8 +889,45 @@ export default function buildD070(): ModernModel {
   // ───────────── 상태 ─────────────
   let tm = 0;
   let stage = 0;
-  let manual = false;
+  // 조작: 판의 너비(manW, 모든 단계), 왼쪽·오른쪽 띠의 빠르기(manD, 0·1·2단계)
+  let manW = false;
+  let manD = false;
   let widthPct = 100;
+  /** 그림에 쓰는 너비(조작을 풀 때 100 으로 0.5초 걸려 돌아간다) */
+  let widthShown = 100;
+  /** 3단계의 c=7 로 멈추는 섞임(0 자동 ~ 1 멈춤). 0.5초에 움직인다 */
+  let wFreeze = 0;
+  /** 두 띠 조작의 섞임(1 조작 ~ 0 자동). 풀 때만 0.6초에 걸쳐 자동 자세로 간다 */
+  let wDrive = 0;
+  let wFreezeGoal = 0;
+  let wDriveGoal = 0;
+  let lastUpd = -1e9;
+  const drv = { l: 0, r: 0 };
+  const dm = K.newDrive();
+  const dmv = { vL: 0, vR: 0, w: 0 };
+  const d1 = { s: 0 };
+  let d1v = 0;
+  let blocked = false;
+  const tmpS = { s: 0 };
+  /** 조작값 → 차 빠르기(화살표·이름표용, 막혔으면 0). 세계 빠르기 = 0.6 × 축척 전 띠의 빠르기 */
+  const setDriveSpeeds = (stop = false): void => {
+    const vl = stop ? 0 : (drv.l / 100) * K.VMAX;
+    const vr = stop ? 0 : (drv.r / 100) * K.VMAX;
+    dmv.vL = K.KS * vl;
+    dmv.vR = K.KS * vr;
+    dmv.w = (vr - vl) / (2 * K.TRACK_B);
+    d1v = (vl + vr) / 2;
+  };
+  const fold1 = (v: number): number => v - Math.floor(v);
+  let floorFlow = false;
+  const wrapPi = (a: number): number => {
+    const x = (a + PI) % (2 * PI);
+    return (x < 0 ? x + 2 * PI : x) - PI;
+  };
+  const sm = (u: number): number => {
+    const v = Math.max(0, Math.min(1, u));
+    return v * v * (3 - 2 * v);
+  };
   const ps = K.newPose();
   const vv = { vL: 0, vR: 0, w: 0 };
   let sCar = 0;
@@ -858,7 +936,6 @@ export default function buildD070(): ModernModel {
   let xBlue = -1.08;
   const follow: [number, number, number] = [0, 0, 0];
   // 3단계
-  let c3 = 0;
   let hB = K.bandDepth(0.2);
   let wBand = 0.2;
   let bodyA = 0.22;
@@ -907,10 +984,11 @@ export default function buildD070(): ModernModel {
   const tq = new THREE.Quaternion();
   const tp = new THREE.Vector3();
   const ts = new THREE.Vector3();
-  const applyScuff = (): void => {
+  /** 긁힌 자리: 자동 움직임이 남긴 표본이라 조작 중(k=0)에는 보이지 않는다 */
+  const applyScuff = (k: number): void => {
     for (let i = 0; i < scuffT.length; i++) {
       const age = K.mod(tm - scuffT[i]!, K.T_CYCLE);
-      const sc = scuffOn[i] && age < 5 ? 1 - age / 5 : 0;
+      const sc = scuffOn[i] && age < 5 ? (1 - age / 5) * k : 0;
       tp.set(scuffX[i]!, 0, scuffZ[i]!);
       ts.set(sc, 1, sc);
       tm4.compose(tp, tq, ts);
@@ -928,9 +1006,38 @@ export default function buildD070(): ModernModel {
       setFlat(carSpeedA, 0, false);
       setFlat(topSpeedA, 0, false);
     }
+    const kw = widthShown / 100;
+    rigL.setWidth(kw);
+    rigR.setWidth(kw);
+    rigS.setWidth(kw);
+    const wd = sm(wDrive);
     if (stage === 0 || stage === 2) {
       K.pose2(tm, ps);
       K.vel2(tm, vv);
+      let shX = 0;
+      let shZ = 0;
+      if (wd > 0) {
+        // 조작한 자세(dm)와 자동 자세 사이: 풀 때 0.6초에 걸쳐 이어진다.
+        // 진짜 자리가 CENTER 를 넘으면 차는 그 자리에 두고 넘은 만큼(sh)은 바닥이 흐른다
+        const dx = Math.max(-K.CENTER, Math.min(K.CENTER, dm.x));
+        const dz = Math.max(-K.CENTER, Math.min(K.CENTER, dm.z));
+        shX = (dm.x - dx) * wd;
+        shZ = (dm.z - dz) * wd;
+        ps.x += (dx - ps.x) * wd;
+        ps.z += (dz - ps.z) * wd;
+        ps.psi += wrapPi(dm.psi - ps.psi) * wd;
+        ps.sL += (dm.sL - ps.sL) * wd;
+        ps.sR += (dm.sR - ps.sR) * wd;
+        vv.vL += (dmv.vL - vv.vL) * wd;
+        vv.vR += (dmv.vR - vv.vR) * wd;
+        vv.w += (dmv.w - vv.w) * wd;
+      }
+      const scroll = wd > 0;
+      floorFlow = Math.abs(shX) > 1e-6 || Math.abs(shZ) > 1e-6;
+      floorTilesMesh.visible = !scroll;
+      floorScroll.visible = scroll;
+      // 바닥 무늬는 차가 간 방향의 반대로 흐른다(offset 0 은 고정 타일과 같은 무늬). 판의 v 는 −z 쪽으로 커진다
+      floorTex.offset.set(fold1(shX / 0.8), fold1(-shZ / 0.8));
       carFrame.position.set(ps.x, 0, ps.z);
       carFrame.rotation.y = ps.psi;
       rigL.set(ps.sL);
@@ -960,13 +1067,17 @@ export default function buildD070(): ModernModel {
           k++;
         }
       }
-      if (s2) applyScuff();
+      if (s2) applyScuff(1 - wd);
       follow[0] = ps.x;
       follow[1] = 0;
       follow[2] = ps.z;
     } else if (stage === 1) {
       sCar = K.s1(tm);
       vCar = K.vel1(tm);
+      if (wd > 0) {
+        sCar += (d1.s - sCar) * wd;
+        vCar += (d1v - vCar) * wd;
+      }
       const X = -0.54 + sCar;
       sideCar.position.x = X;
       rigS.set(sCar);
@@ -978,21 +1089,38 @@ export default function buildD070(): ModernModel {
       setFlat(carSpeedA, 2 * Math.abs(vCar), on);
       aimFlat(topSpeedA, xBlue, 1.19, 0.3, dirv, 0);
       setFlat(topSpeedA, 4 * Math.abs(vCar), on);
-      carTravelBar.scale.x = Math.max(1e-4, sCar);
-      carTravelBar.visible = sCar > 0.002;
-      topTravelBar.scale.x = Math.max(1e-4, xBlue + 1.08);
-      topTravelBar.visible = xBlue + 1.08 > 0.002;
+      // 뒤로 간 거리(음수)도 시작 표시에서 왼쪽으로 늘어나게(앞으로만 갈 때는 전과 같다)
+      carTravelBar.position.x = -0.54 + Math.min(0, sCar);
+      carTravelBar.scale.x = Math.max(1e-4, Math.abs(sCar));
+      carTravelBar.visible = Math.abs(sCar) > 0.002;
+      topTravelBar.position.x = -1.08 + Math.min(0, xBlue + 1.08);
+      topTravelBar.scale.x = Math.max(1e-4, Math.abs(xBlue + 1.08));
+      topTravelBar.visible = Math.abs(xBlue + 1.08) > 0.002;
     } else {
-      c3 = manual ? 7 : K.mod(tm, K.T_CYCLE);
-      wBand = (0.2 * widthPct) / 100;
+      const wf = sm(wFreeze);
+      wBand = (0.2 * widthShown) / 100;
       hB = K.bandDepth(wBand);
-      const d = K.descent(c3);
-      bodyA = Math.max(d, -K.WHEEL_H);
-      bodyB = Math.max(d, -hB);
+      const cAuto = K.mod(tm, K.T_CYCLE);
+      const cx = wf > 0 && wf < 1 ? cAuto : wf >= 1 ? 7 : cAuto;
+      // 멈춤(c=7)과 자동 사이는 값(내린 깊이·눌린 깊이)을 섞는다: 시각을 되감지 않는다
+      const dA = K.descent(cx);
+      let bA = Math.max(dA, -K.WHEEL_H);
+      let bB = Math.max(dA, -hB);
+      let nA = K.dentOf(cx, bA, K.WHEEL_H);
+      let nB = K.dentOf(cx, bB, hB);
+      if (wf > 0 && wf < 1) {
+        const d7 = K.descent(7);
+        const a7 = Math.max(d7, -K.WHEEL_H);
+        const b7 = Math.max(d7, -hB);
+        bA += (a7 - bA) * wf;
+        bB += (b7 - bB) * wf;
+        nA += (K.dentOf(7, a7, K.WHEEL_H) - nA) * wf;
+        nB += (K.dentOf(7, b7, hB) - nB) * wf;
+      }
+      bodyA = bA;
+      bodyB = bB;
       carA.position.y = K.YS + bodyA;
       carB.position.y = K.YS + bodyB;
-      const nA = K.dentOf(c3, bodyA, K.WHEEL_H);
-      const nB = K.dentOf(c3, bodyB, hB);
       if (Math.abs(nA - dentA) > 1e-9) {
         dentA = nA;
         setSoilDent(soilD[0]!, wheelDent(CAR_X[0]!, nA));
@@ -1043,6 +1171,15 @@ export default function buildD070(): ModernModel {
   // ───────────── 화면 글 ─────────────
   const word = (v: number): string => (v > 0.01 ? '앞으로' : v < -0.01 ? '뒤로' : '멈춤');
   const nowText = (): string => {
+    if (manD) {
+      const l = drv.l;
+      const r = drv.r;
+      if (blocked) return '바닥 끝에서 멈춤';
+      if (Math.abs(l) < 1 && Math.abs(r) < 1) return '멈춤';
+      if (Math.abs(l - r) < 1) return l > 0 ? '곧게 앞으로 감' : '곧게 뒤로 감';
+      if (Math.abs(l + r) < 1) return r > l ? '제자리에서 왼쪽으로 돎' : '제자리에서 오른쪽으로 돎';
+      return r > l ? '왼쪽으로 휘어 감' : '오른쪽으로 휘어 감';
+    }
     const h = ps.h;
     const left = ps.half === 0;
     if (h < 0.2 || h >= 7.3 || (h >= 4.8 && h < 5.0)) return '멈춤';
@@ -1058,19 +1195,25 @@ export default function buildD070(): ModernModel {
         out.push({ label: '왼쪽 띠', value: word(vv.vL) });
         out.push({ label: '오른쪽 띠', value: word(vv.vR) });
       }
+      if (manW) out.push({ label: '띠의 판 너비', value: `${widthPct}%` });
+      if (manD && floorFlow) out.push({ label: '바닥', value: '차가 가운데 있고 바닥이 뒤로 흘러요' });
+      if (stage === 2 && manD) out.push({ label: '긁힌 자리', value: '직접 조종하는 동안에는 그리지 않아요(차가 도는 모습과 미끄러지는 화살표를 봐요).' });
     } else if (stage === 1) {
       out.push({ label: '차가 간 거리', value: `${(sCar / 0.18).toFixed(1)}칸` });
       out.push({ label: '땅에 닿은 주황 판이 간 거리', value: '0칸' });
       out.push({ label: '위쪽 파란 판이 간 거리', value: `${((2 * sCar) / 0.18).toFixed(1)}칸` });
+      if (manW) out.push({ label: '띠의 판 너비', value: `${widthPct}%` });
+      if (manD) out.push({ label: '조작 중', value: blocked ? '바닥 끝에서 멈춤' : `두 띠 빠르기의 평균(${Math.round((drv.l + drv.r) / 2)}%)으로 곧게 가요. 휘는 것은 「돌 때」 그림에서 봐요.` });
     } else {
       out.push({ label: '띠의 판 너비', value: `${widthPct}%` });
       out.push({ label: '바퀴가 들어간 깊이', value: '기준 100%' });
       out.push({ label: '띠가 들어간 깊이', value: `${Math.round((hB / K.WHEEL_H) * 100)}%` });
-      const c = manual ? 7 : K.mod(tm, K.T_CYCLE);
+      const c = manW ? 7 : K.mod(tm, K.T_CYCLE);
       out.push({
         label: '지금',
-        value: manual ? '판의 너비를 비교하는 중' : c >= 1 && c < 5.5 ? '천천히 내리는 중' : c >= 5.5 && c < 9.2 ? '흙이 무게를 받침' : c >= 9.2 && c < 11.4 ? '들어 올리는 중' : '다음 비교를 준비하는 중'
+        value: manW ? '판의 너비를 비교하는 중' : c >= 1 && c < 5.5 ? '천천히 내리는 중' : c >= 5.5 && c < 9.2 ? '흙이 무게를 받침' : c >= 9.2 && c < 11.4 ? '들어 올리는 중' : '다음 비교를 준비하는 중'
       });
+      out.push({ label: '조작 칸', value: '왼쪽·오른쪽 띠의 빠르기는 차가 달리는 그림에서만 써요. 이 그림은 차를 줄로 내려서 땅의 무르기를 비교해요.' });
     }
     out.push({
       label: '원리',
@@ -1117,31 +1260,119 @@ export default function buildD070(): ModernModel {
       { id: 'pressure', label: '누르는 압력', hint: '같은 무게를 내려요. 바퀴와 띠가 무른 땅에 얼마나 깊이 들어가는지 비교하세요.', view: views[3]! }
     ],
     setStage,
-    controls: [{ id: 'width', label: '너비 바꾸기(띠의 판, 기준 = 100)', min: 60, max: 140, step: 10, value: 100, unit: '%' }],
+    controls: [
+      { id: 'width', label: '너비 바꾸기(띠의 판, 기준 = 100)', min: 60, max: 140, step: 10, value: 100, unit: '%' },
+      { id: 'left', label: '왼쪽 띠의 빠르기(뒤 −100, 앞 100)', min: -100, max: 100, step: 10, value: 0, unit: '%' },
+      { id: 'right', label: '오른쪽 띠의 빠르기(뒤 −100, 앞 100)', min: -100, max: 100, step: 10, value: 0, unit: '%' }
+    ],
     presets: [
       { label: '좁은 판', values: { width: 60 } },
       { label: '보통 판', values: { width: 100 } },
-      { label: '넓은 판', values: { width: 140 } }
+      { label: '넓은 판', values: { width: 140 } },
+      { label: '곧게 가기', values: { left: 100, right: 100 } },
+      { label: '제자리 돌기', values: { left: -100, right: 100 } }
     ],
-    controlStage: 3,
     setControl(id: string, v: number): void {
-      if (id !== 'width') return;
-      manual = true;
-      widthPct = Math.max(60, Math.min(140, v));
+      const paused = performance.now() - lastUpd > 250;
+      if (id === 'width') {
+        manW = true;
+        widthPct = Math.max(60, Math.min(140, v));
+        widthShown = widthPct;
+        if (paused) wFreeze = 1;
+        else wFreezeGoal = 1;
+      } else if (id === 'left' || id === 'right') {
+        if (!manD) {
+          if (wDrive > 0) {
+            // 자동 자세로 돌아가는 중에 다시 조작하면 지금 보이는 자세에서 이어서
+            if (stage === 1) d1.s = sCar;
+            else if (stage === 0 || stage === 2) {
+              dm.x = ps.x;
+              dm.z = ps.z;
+              dm.psi = ps.psi;
+              dm.sL = ps.sL;
+              dm.sR = ps.sR;
+            }
+          } else {
+            // 지금 보이는 자동 자세에서 이어서 시작한다(순간이동 없이)
+            K.pose2(tm, ps);
+            dm.x = ps.x;
+            dm.z = ps.z;
+            dm.psi = ps.psi;
+            dm.sL = ps.sL;
+            dm.sR = ps.sR;
+            d1.s = K.s1(tm);
+          }
+          manD = true;
+        }
+        wDrive = 1;
+        wDriveGoal = 1;
+        if (id === 'left') drv.l = Math.max(-100, Math.min(100, v));
+        else drv.r = Math.max(-100, Math.min(100, v));
+        blocked = false;
+        setDriveSpeeds();
+      } else return;
       apply();
     },
     resetControls(): void {
-      manual = false;
+      const paused = performance.now() - lastUpd > 250;
+      manW = false;
       widthPct = 100;
+      if (paused) {
+        widthShown = 100;
+        wFreeze = 0;
+      }
+      wFreezeGoal = 0;
+      if (manD) {
+        manD = false;
+        drv.l = 0;
+        drv.r = 0;
+        blocked = false;
+        dmv.vL = 0;
+        dmv.vR = 0;
+        dmv.w = 0;
+        d1v = 0;
+        wDriveGoal = 0;
+        if (paused) wDrive = 0;
+      }
       apply();
     },
-    isManual: () => manual,
+    isManual: () => manW || manD,
     notes,
     followPoint(): readonly [number, number, number] | null {
       return stage === 2 ? follow : null;
     },
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      lastUpd = performance.now();
+      const ds = dt * speed;
+      tm += ds;
+      // 너비는 풀 때만 0.5초에 걸쳐 100 으로, 3단계의 멈춤(c=7)은 0.5초에 걸쳐 섞는다
+      if (!manW && widthShown !== 100) {
+        const st = 80 * dt;
+        widthShown = widthShown > 100 ? Math.max(100, widthShown - st) : Math.min(100, widthShown + st);
+      }
+      if (wFreeze !== wFreezeGoal) wFreeze = wFreezeGoal > wFreeze ? Math.min(wFreezeGoal, wFreeze + dt / 0.5) : Math.max(wFreezeGoal, wFreeze - dt / 0.5);
+      if (wDrive !== wDriveGoal) wDrive = wDriveGoal > wDrive ? Math.min(wDriveGoal, wDrive + dt / 0.6) : Math.max(wDriveGoal, wDrive - dt / 0.6);
+      if (manD && ds > 0) {
+        const vl = (drv.l / 100) * K.VMAX;
+        const vr = (drv.r / 100) * K.VMAX;
+        const n = Math.max(1, Math.ceil(ds / 0.02));
+        const h = ds / n;
+        if (stage === 1) {
+          const v = (vl + vr) / 2;
+          let hit = false;
+          for (let i = 0; i < n; i++) {
+            hit = K.driveStep1(d1.s, v, h, tmpS) || hit;
+            d1.s = tmpS.s;
+          }
+          blocked = hit;
+          d1v = hit ? 0 : v;
+        } else if (stage === 0 || stage === 2) {
+          let hit = false;
+          for (let i = 0; i < n; i++) hit = K.driveStep(dm, vl, vr, h) || hit;
+          blocked = hit;
+          setDriveSpeeds(hit);
+        }
+      }
       apply();
     },
     view: views[0]!,

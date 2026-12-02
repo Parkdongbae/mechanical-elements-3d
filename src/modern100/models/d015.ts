@@ -478,12 +478,116 @@ export default function buildD015(): ModernModel {
   // ───────────── 상태와 한 장면 그리기 ─────────────
   let tm = 0;
   let stage = 0;
-  const cur = { c: 0, xh: K.X0, k: 0, alpha: 0, phi: 6 * PI, w: TH };
+  const cur = { c: 0, xh: K.X0, k: 0, alpha: 0, phi: 6 * PI, w: TH, capped: false };
   let tapeDirty = true;
   let springDirty = true;
   let lastXh = Number.NaN;
   let lastAlpha = Number.NaN;
   const tmpPt = new Float64Array(2);
+
+  // ───────────── 조작 상태 ─────────────
+  // 「당김」= 손으로 잡고 있는 자의 길이, 「잠금」= 버튼을 누른 정도. 조작 중에도 바뀌는 것은 자의 길이 xh 와 잠금 값 k 뿐이고,
+  // 바퀴·태엽·자는 자동 움직임과 같은 식(solveTape)으로 그린다. 값 사이 시간은 시각 tm 만으로 정한다.
+  const LOCK_MIN_XH = -0.3; // 이보다 짧게 나오면 끝 고리의 날개가 쐐기 자리에 있어 쐐기가 자를 누르지 못한다
+  const CAP_K = 0.55; // 날개 위에서 쐐기가 내려올 수 있는 한계(쐐기 바닥 0.5 > 날개 윗면 0.487·대갈못 머리 0.495)
+  const ctl = { pull: 0, lock: 0 };
+  let manual = false;
+  let hTgt = K.X0; // 손이 잡은 길이(자 끝의 x)
+  let frozen = false; // 잠금이 자를 붙잡는 중
+  let xFrozen = K.X0;
+  let xOff = 0; // 길이가 목표로 가는 중의 남은 차이
+  let xT0 = 0;
+  let xD = 1;
+  let kOff = 0; // 자동 ↔ 조작을 이을 때 잠금 값의 남은 차이
+  let kT0 = 0;
+  let kD = 0.4;
+  let lastKDir = 1;
+  const rem = (t: number, t0: number, d: number): number => (d <= 1e-9 ? (t >= t0 ? 0 : 1) : 1 - K.S((t - t0) / d));
+  const xhFree = (t: number): number => (manual ? hTgt : K.xhAt(K.mod(t, K.T))) + xOff * rem(t, xT0, xD);
+  const xhNow = (t: number): number => (frozen ? xFrozen : xhFree(t));
+  /** 끝 고리 날개가 쐐기 밑을 지나는 동안(xh −0.32 ~ −0.30)은 날개가 쐐기를 받쳐 올린다 */
+  const kCap = (x: number): number => CAP_K + (1 - CAP_K) * K.S((x + 0.32) / 0.02);
+  const kNow = (t: number): number => {
+    const base = manual ? Math.min(ctl.lock / 100, kCap(xhNow(t))) : K.lockK(K.mod(t, K.T));
+    return Math.max(0, Math.min(1, base + kOff * rem(t, kT0, kD)));
+  };
+  const moveDur = (mv: number, perFull: number): number => Math.max(0.15, Math.min(2.3, (perFull * Math.abs(mv)) / K.DX));
+  /** 버튼을 끝까지 눌렀고 자가 쐐기 밑에 있으면 그 자리에서 자를 붙잡는다 */
+  const settle = (): void => {
+    if (frozen || ctl.lock < 100) return;
+    const x = xhFree(tm);
+    if (x >= LOCK_MIN_XH) {
+      frozen = true;
+      xFrozen = x;
+    }
+  };
+  const startManual = (): void => {
+    const x = xhNow(tm);
+    const kc = kNow(tm);
+    manual = true;
+    frozen = false;
+    ctl.pull = 0;
+    ctl.lock = 0;
+    hTgt = K.X0;
+    xOff = x - K.X0;
+    xT0 = tm;
+    xD = moveDur(xOff, 2.3);
+    kOff = kc;
+    kT0 = tm;
+    kD = 0.4;
+  };
+  const pullTo = (v: number): void => {
+    ctl.pull = v;
+    const nt = K.X0 + (K.DX * v) / 100;
+    if (frozen) {
+      hTgt = nt;
+      return;
+    }
+    const x = xhFree(tm);
+    const mv = nt - x;
+    hTgt = nt;
+    if (mv >= -0.1 * K.DX) xOff = 0; // 손이 따라가는 작은 움직임과 뽑는 쪽은 바로
+    else {
+      // 손을 많이 놓으면 태엽이 자를 감아 들인다(자동 되감기와 같은 빠르기)
+      xOff = x - nt;
+      xT0 = tm;
+      xD = moveDur(mv, 2.3);
+    }
+    settle();
+  };
+  const lockTo = (v: number): void => {
+    const prev = ctl.lock;
+    ctl.lock = v;
+    if (v !== prev) lastKDir = v > prev ? 1 : -1;
+    if (v >= 100) settle();
+    else if (frozen) {
+      frozen = false;
+      const mv = hTgt - xFrozen;
+      if (Math.abs(mv) < 1e-9) xOff = 0;
+      else {
+        xOff = xFrozen - hTgt;
+        xT0 = tm;
+        xD = moveDur(mv, mv < 0 ? 2.3 : 1.0);
+      }
+    }
+  };
+  const backToAuto = (): void => {
+    if (!manual) return;
+    const x = xhNow(tm);
+    const kc = kNow(tm);
+    const c = K.mod(tm, K.T);
+    manual = false;
+    frozen = false;
+    ctl.pull = 0;
+    ctl.lock = 0;
+    hTgt = K.X0;
+    xOff = x - K.xhAt(c);
+    xT0 = tm;
+    xD = Math.max(0.3, Math.min(1.5, (1.2 * Math.abs(xOff)) / K.DX));
+    kOff = kc - K.lockK(c);
+    kT0 = tm;
+    kD = 0.4;
+  };
 
   const setStageVis = (): void => {
     const s = stage;
@@ -517,10 +621,11 @@ export default function buildD015(): ModernModel {
       }
       return;
     }
-    const xh = K.xhAt(c);
-    const k = K.lockK(c);
+    const xh = xhNow(tm);
+    const k = kNow(tm);
     cur.xh = xh;
     cur.k = k;
+    cur.capped = manual && !frozen && ctl.lock / 100 > k + 0.03;
     K.solveTape(xh, tapeState);
     const alpha = tapeState.alpha;
     cur.alpha = alpha;
@@ -571,17 +676,19 @@ export default function buildD015(): ModernModel {
     }
 
     // 화살표
-    pullArrow.visible = stage <= 1 && c > 0.4 && c < 4.9;
+    // 조작 중에는 손이 잡고 있는 동안(잠금이 붙잡지 않을 때)만 당기는 화살표, 버튼이 움직이는 동안만 미는 화살표
+    const pullOn = manual ? stage <= 1 && !frozen && hTgt > K.X0 + 0.012 : stage <= 1 && c > 0.4 && c < 4.9;
+    pullArrow.visible = pullOn;
     pullArrow.position.set(xh, 0.36, 0.17);
-    const lockOn = (c > 4.0 && c < 4.7) || (c > 6.9 && c < 7.5);
+    const lockOn = manual ? k > 0.02 && k < 0.98 : (c > 4.0 && c < 4.7) || (c > 6.9 && c < 7.5);
     lockArrow.visible = lockOn;
     if (lockOn) {
       // 잠글 때(−e1): 버튼 위쪽 끝에서 아래로, 풀 때(+e1): 아래쪽 끝에서 위로
-      const down = c < 5.5;
+      const down = manual ? lastKDir > 0 : c < 5.5;
       lockArrow.position.set(0.05, down ? 0.65 : 0.4, 0.16);
       lockArrow.rotation.z = down ? -PI / 2 : PI / 2;
     }
-    const holding = stage === 2 && c > 4.9 && c < 7.0;
+    const holding = stage === 2 && (manual ? frozen : c > 4.9 && c < 7.0);
     coilPull.visible = holding;
     gripForce.visible = holding;
     wedgePress.visible = stage === 2 && k > 0.98;
@@ -611,8 +718,22 @@ export default function buildD015(): ModernModel {
       out.push({ label: '나온 길이', value: `${((cur.xh - K.X0) / 0.1).toFixed(1)}칸` });
       out.push({ label: '바퀴가 돈 각', value: `${((cur.alpha * 180) / PI).toFixed(0)}°` });
       out.push({ label: '태엽이 감긴 수', value: `${(cur.phi / K.TWO_PI).toFixed(2)}바퀴` });
-      out.push({ label: '잠금', value: cur.k < 0.02 ? '풀림' : cur.k > 0.98 ? '잠김' : '버튼을 움직이는 중' });
-      const now = c < 0.6 ? '다 감김' : c < 3.8 ? '자를 뽑는 중' : c < 4.9 ? '손으로 잡고 잠그는 중' : c < 7.1 ? '잠겨서 멈춤' : c < 9.4 ? '태엽이 감는 중' : '다 감김';
+      out.push({ label: '잠금', value: cur.capped ? '끝 고리가 쐐기를 받쳐 눌리지 않음(자를 조금 더 뽑으세요)' : cur.k < 0.02 ? '풀림' : cur.k > 0.98 ? '잠김' : '버튼을 움직이는 중' });
+      let now: string;
+      if (manual) {
+        now = frozen
+          ? '잠겨서 멈춤'
+          : cur.k > 0.02 && cur.k < 0.98
+            ? '버튼을 움직이는 중'
+            : cur.xh > hTgt + 0.002
+              ? '태엽이 감는 중'
+              : cur.xh <= K.X0 + 0.002
+                ? '다 감김'
+                : '손으로 잡고 있음';
+        out.push({ label: '손으로 잡은 곳', value: frozen ? `${Math.round(ctl.pull)}% (잠금이 자를 붙잡고 있어요)` : `${Math.round(ctl.pull)}%` });
+      } else {
+        now = c < 0.6 ? '다 감김' : c < 3.8 ? '자를 뽑는 중' : c < 4.9 ? '손으로 잡고 잠그는 중' : c < 7.1 ? '잠겨서 멈춤' : c < 9.4 ? '태엽이 감는 중' : '다 감김';
+      }
       out.push({ label: '지금', value: now });
     } else {
       const pct = `고리 두께의 ${((100 * cur.w) / K.TH).toFixed(0)}%`;
@@ -620,6 +741,7 @@ export default function buildD015(): ModernModel {
       out.push({ label: '아래: 고리와 눈금 0의 어긋남', value: pct });
       const now = c < 1 ? '헐거운 자세' : c < 2.5 ? '당기고 미는 중' : c < 8 ? '0이 맞음' : c < 9.5 ? '되돌리는 중' : '헐거운 자세';
       out.push({ label: '지금', value: now });
+      out.push({ label: '조작', value: '이 단계의 시범은 조작 칸과 따로 움직여요. 당김과 잠금은 겉모습·태엽·잠금 단계에서 써 보세요.' });
     }
     const principle = [
       '자를 뽑으면 바퀴가 돌아 태엽이 조여지고 에너지를 저장해요. 잠금을 풀면 태엽이 바퀴를 반대로 돌려 자를 감아요.',
@@ -643,6 +765,29 @@ export default function buildD015(): ModernModel {
       { id: 'hook', label: '끝 고리', hint: '위는 판에 걸고 당길 때, 아래는 벽에 밀어 댈 때예요. 눈금 0의 자리를 비교해 보세요.', view: { pos: [0.5, 2.7, 4.6], target: [-0.05, 1.45, 0] } }
     ],
     setStage,
+    controls: [
+      { id: 'pull', label: '당김 (손으로 잡은 길이)', min: 0, max: 100, step: 1, value: 0, unit: '%' },
+      { id: 'lock', label: '잠금 (끝까지 눌러야 잠겨요)', min: 0, max: 100, step: 5, value: 0, unit: '%' }
+    ],
+    presets: [
+      { label: '반쯤 뽑기', values: { pull: 50 } },
+      { label: '끝까지 뽑기', values: { pull: 100 } },
+      { label: '뽑고 잠그기', values: { pull: 100, lock: 100 } },
+      { label: '손 놓기', values: { pull: 0 } },
+      { label: '잠금 풀기', values: { lock: 0 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'pull' && id !== 'lock') return;
+      if (!manual) startManual();
+      if (id === 'pull') pullTo(v);
+      else lockTo(v);
+      apply();
+    },
+    resetControls(): void {
+      backToAuto();
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;

@@ -468,3 +468,142 @@ export function ratchClear(th: number, m: number): number {
   const py = RP_AY + RP_L * Math.sin(a);
   return getRatchPoly().signed(px * ct - py * st, px * st + py * ct) - RP_TIP_R;
 }
+
+// ───────────── 조작(2026-12-02): 손잡이의 각 θ 와 사건이 일어난 뒤의 시간 u 로 정하는 식 ─────────────
+// 자동 움직임의 식(exitBall·waitY·coinState)과 같은 숫자를 쓰되, 시각 c 대신 「손잡이가 이 한 바퀴에서 돈 각 θ(도)」와
+// 「사건(공이 떨어지기 시작, 기다리던 공이 떨어지기 시작, 동전이 떨어지기 시작)이 일어난 뒤 흐른 시간」으로 정한다.
+/** 동전이 없을 때 손잡이가 막히는 각 */
+export const TH_BLOCK = 26;
+/** 톱니바퀴가 매끈해 거꾸로 돌릴 수 있는 각(이보다 더 돌린 뒤에는 거꾸로 못 돌림) */
+export const TH_FREE = 43;
+/** 동전이 걸림 턱 자리의 열린 쪽에 와서 떨어지기 시작하는 각 */
+export const TH_COIN_OUT = 225.5;
+/** 캡슐이 출구 모서리를 넘어 떨어지기 시작하는 각 */
+export const TH_E = theta(TE);
+/** 기다리던 캡슐이 빈 구멍으로 떨어지기 시작하는 각 */
+export const TH_W = theta(TW);
+/** 공의 가로 자리가 구멍에서 출구로 옮겨 가는 각의 처음과 끝 */
+export const TH_A = theta(9.56);
+export const TH_B = theta(9.73);
+/** E 의 떨어짐이 시작된 뒤 미끄럼길에 닿기까지, W 의 떨어짐이 구멍 바닥에 닿기까지 걸리는 시간 */
+export const U_G = TG - TE;
+export const U_ARR = TARR - TW;
+/** 동전이 떨어지는 데 걸리는 시간(자동: 6.8 → 7.204) */
+export const U_COIN_FALL = 0.404;
+/** 동전이 통에 누운 채로 있다가 비워지기 시작하는 때(자동: 6.8 → 13) */
+export const U_COIN_EMPTY = 6.2;
+
+/** S 의 역함수(0~1) */
+export function invS(y: number): number {
+  const t = clamp01(y);
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 50; i++) {
+    const m = (lo + hi) / 2;
+    if (S(m) < t) lo = m;
+    else hi = m;
+  }
+  return (lo + hi) / 2;
+}
+
+const gapTh = (th: number): number => 2 * RD * Math.sin((Math.abs(-72 + th / 5) * DEG) / 2);
+export function exitEdgeYTh(th: number): number {
+  const d = RE - gapTh(th);
+  return d <= 0 ? 1.82 : YF + Math.sqrt(Math.max(0, RC * RC - d * d));
+}
+export function waitEdgeYTh(th: number): number {
+  const d = RH - gapTh(th);
+  return d <= 0 ? 2.22 : 2.02 + Math.sqrt(Math.max(0, RC * RC - d * d));
+}
+
+/** 이 한 바퀴의 캡슐: th = 손잡이가 돈 각, uE = 모서리를 넘은 뒤 흐른 시간(아직이면 음수) */
+export function exitBallM(th: number, uE: number, o: Ball): Ball {
+  o.size = 1;
+  o.rx = 0;
+  o.show = true;
+  const cB = uE >= 0 ? TE + uE : 0;
+  if (uE >= 0 && cB >= 12.3) {
+    o.show = false;
+    o.size = 0;
+    o.x = EXIT_X;
+    o.y = 1.1;
+    o.z = 1.7;
+    return o;
+  }
+  const A = (-112 + th / 5) * DEG;
+  const hx = RD * Math.cos(A);
+  const hz = -RD * Math.sin(A);
+  // 구멍에서 출구로 옮겨 가는 비율: 손잡이의 각으로(자동 움직임과 거의 같음), 그리고 떨어지기 시작한 뒤 .25초 안에 출구 중심으로
+  // (손잡이를 모서리 직전에 멈춰도 공이 출구 바닥판의 가장자리에 박히지 않고 구멍 가운데로 내려오게)
+  const w = Math.min(1 - S((th - TH_A) / (TH_B - TH_A)), uE < 0 ? 1 : 1 - S(uE / 0.25));
+  const ox = (hx - EXIT_X) * w;
+  const oz = (hz - EXIT_Z) * w;
+  if (uE < U_G) {
+    o.y = uE < 0 ? exitEdgeYTh(th) : Y1 + V1 * uE - 3 * uE * uE;
+    o.x = EXIT_X + ox;
+    o.z = EXIT_Z + oz;
+  } else {
+    const u = uE - U_G;
+    o.x = EXIT_X + ox;
+    if (u <= TR) {
+      const s = (AS * u * u) / 2;
+      o.z = EXIT_Z + s * Math.cos(SL) + oz;
+      o.y = YL - s * Math.sin(SL);
+      o.rx = s / RC;
+    } else {
+      const b = Math.min(TT, u - TR);
+      o.z = Z1 + VS * b - (VS * VS * b * b) / (4 * LT) + oz;
+      o.y = 0.75;
+      o.rx = (LR + (o.z - oz - Z1)) / RC;
+    }
+  }
+  if (uE >= 0) {
+    o.y += 0.35 * S((cB - 11.5) / 0.5);
+    o.size = 1 - S((cB - 12) / 0.3);
+  }
+  return o;
+}
+
+/** 이 한 바퀴의 맨 아래 기다리는 캡슐 중심 높이(uW = 떨어지기 시작한 뒤 흐른 시간, 아직이면 음수) */
+export function waitYM(th: number, uW: number): number {
+  if (uW < 0) return waitEdgeYTh(th);
+  if (uW >= U_ARR) return 1.82;
+  return YW + VW * uW - 3 * uW * uW;
+}
+
+export function holeXZTh(th: number, k: number, out: { x: number; z: number }): void {
+  const a = (HOLE_DEG[k + 1]! + th / 5) * DEG;
+  out.x = RD * Math.cos(a);
+  out.z = -RD * Math.sin(a);
+}
+
+/** 동전 자리에 들어앉은 동전이 손잡이와 함께 th 만큼 돈 모습 */
+export function coinTurnM(th: number, o: Coin): Coin {
+  const b = (COIN_ANG - th) * DEG;
+  o.show = true;
+  o.size = 1;
+  o.x = COIN_RAD * Math.cos(b);
+  o.y = COIN_RAD * Math.sin(b);
+  o.rotZ = -th * DEG;
+  return o;
+}
+/** 동전이 떨어지기 시작한 뒤 u 초(통에 누워 있다가 비워짐) */
+export function coinFallM(u: number, o: Coin): Coin {
+  o.x = 0;
+  o.y = Math.max(COIN_FALL_END, -COIN_RAD - 3 * u * u);
+  o.rotZ = -TH_COIN_OUT * DEG;
+  o.size = u >= U_COIN_EMPTY ? 1 - S((u - U_COIN_EMPTY) / 0.6) : 1;
+  o.show = o.size > 1e-4;
+  return o;
+}
+
+/** θ 로 읽는 걸쇠 값(동전이 걸림 턱 자리에 있으면 coin = true) */
+export const lambdaAtTh = (th: number, coin: boolean, tabs: Tables): number => lookup(coin ? tabs.lamCoin : tabs.lamNone, th);
+export function ratchetAtTh(th: number, tabs: Tables): number {
+  const f = clamp01(th / 360) * (NCELL - 1);
+  const i = Math.min(NCELL - 2, Math.floor(f));
+  const a = tabs.m[i]!;
+  const b = tabs.m[i + 1]!;
+  if (Math.abs(b - a) > 0.03) return Math.max(a, b);
+  return a + (b - a) * (f - i);
+}

@@ -263,9 +263,11 @@ export function pose2(t: number, q: number[]): number[] {
   return q;
 }
 /** 조작: 관절 각을 바로 정한다(역계산을 쓰지 않는다). 앞의 세 관절과 6번은 H */
-export function poseManual(twistDeg: number, bendDeg: number, q: number[]): number[] {
+export const ROLL_RANGE: readonly [number, number] = [-90, 90];
+export function poseManual(twistDeg: number, bendDeg: number, q: number[], rollDeg = 0): number[] {
   for (let i = 0; i < 6; i++) q[i] = H_DEG[i]! * DEG;
   q[3] = twistDeg * DEG;
   q[4] = bendDeg * DEG;
+  q[5] = rollDeg * DEG;
   return q;
 }

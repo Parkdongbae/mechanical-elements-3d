@@ -1,6 +1,6 @@
 // 061 로봇의 나란한 집게 — 가운데 기어가 위·아래 톱니 막대를 서로 반대로 움직여 두 손가락이 나란히 모인다.
 // 설계표 docs/modern100-sheets/061.md · 식은 kit/k061.ts. grip 그룹의 세계 위치 = (0, 1.88 + h, 0), grip 로컬 (0,0,0) = 기어 중심.
-// 좌표: 앞 +z, 오른쪽 +x, 위 +y. 조작 칸 없음(자동 장면, T = 14 초).
+// 좌표: 앞 +z, 오른쪽 +x, 위 +y. 자동 장면(T = 14 초)에 더해 조작 칸 「집게」(오므린 정도)·「높이」(팔 높이)가 모든 단계에서 쓰인다.
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
 import { floorStand, leaderTo, setMM, spurGear, tag } from '../../mm507/kit';
@@ -224,7 +224,8 @@ export default function buildD061(): ModernModel {
       'leftFinger'
     )
   );
-  leftMover.add(named(mesh(boxGeo(-0.78, -0.74, -1.56, -1.15, -0.14, 0.14), matRubber), 'leftPad'));
+  const leftPad = named(mesh(boxGeo(-0.78, -0.74, -1.56, -1.15, -0.14, 0.14), matRubber), 'leftPad');
+  leftMover.add(leftPad);
   const fingerLTip = makeTip('fingerLTip', -0.84, -1.28, 0.121);
   const rackUpTip = makeTip('rackUpTip', -0.9, 0.54, 0.101);
   const padLTip = makeTip('padLTip', -0.76, -1.5, 0.141);
@@ -257,7 +258,8 @@ export default function buildD061(): ModernModel {
       'rightFinger'
     )
   );
-  rightMover.add(named(mesh(boxGeo(0.74, 0.78, -1.56, -1.15, -0.14, 0.14), matRubber), 'rightPad'));
+  const rightPad = named(mesh(boxGeo(0.74, 0.78, -1.56, -1.15, -0.14, 0.14), matRubber), 'rightPad');
+  rightMover.add(rightPad);
   const fingerRTip = makeTip('fingerRTip', 0.84, -1.28, 0.121);
   const rackDnTip = makeTip('rackDnTip', 0.75, -0.48, 0.101);
   rightMover.add(fingerRTip, rackDnTip);
@@ -355,15 +357,57 @@ export default function buildD061(): ModernModel {
   const st = K.stateAt(0, { c: 0, q: 0, phi: 0, h: 0, g: 0, bx: 0.14, by: 0 });
   const fp: [number, number, number] = [0, 0, 0];
 
+  // 조작 상태: 학생이 「집게」·「높이」를 만지면 수동. 같은 식(기어 φ = −q/RP, 두 막대 ±q, 팔 높이 h)을 q·h 만 바꿔 쓴다
+  const RATE_Q = 0.35; // 만지지 않은 쪽이 처음 값으로 가는 빠르기(q/초)
+  const RATE_H = 0.3; // (h/초)
+  const mm = K.newMan();
+  let manual = false;
+  let blendT: number = K.BLEND; // < BLEND 면 조작에서 자동으로 이어 붙이는 중
+  const snap = { q: 0, h: 0, bx: 0, by: 0 };
+  const cT = { grip: 0, height: 100 };
+  let dirSign = 0;
+  let dirT = 0;
+  let prevQ = 0;
+  const cur = { q: 0, h: 0, bx: 0, by: 0 }; // 지금 그리는 값(자동이든 조작이든) — notes 가 읽는다
+  let mode = 0; // 0 자동, 1 이어 붙이는 중, 2 조작
+  const approach = (v: number, t: number, step: number): number => (Math.abs(t - v) <= step ? t : v + Math.sign(t - v) * step);
+
   const apply = (): void => {
     K.stateAt(tm, st);
-    const Y = 1.88 + st.h;
-    const yc = 0.45 + st.by;
+    mode = manual ? 2 : blendT < K.BLEND ? 1 : 0;
+    let q = st.q;
+    let h = st.h;
+    let bx = st.bx;
+    let by = st.by;
+    if (mode === 2) {
+      q = mm.q;
+      h = mm.h;
+      bx = mm.bx;
+      by = mm.by;
+    } else if (mode === 1) {
+      const w = K.sm(blendT / K.BLEND);
+      q = snap.q + (st.q - snap.q) * w;
+      h = snap.h + (st.h - snap.h) * w;
+      bx = snap.bx + (st.bx - snap.bx) * w;
+      by = snap.by + (st.by - snap.by) * w;
+    }
+    cur.q = q;
+    cur.h = h;
+    cur.bx = bx;
+    cur.by = by;
+    const Y = 1.88 + h;
+    const yc = 0.45 + by;
     grip.position.set(0, Y, 0);
-    gearSpin.rotation.z = st.phi;
-    leftMover.position.x = st.q;
-    rightMover.position.x = -st.q;
-    carton.position.set(st.bx, st.by, 0);
+    gearSpin.rotation.z = -q / K.RP;
+    leftMover.position.x = q;
+    rightMover.position.x = -q;
+    carton.position.set(bx, by, 0);
+    // 꾹 누르면 고무판이 바깥 면을 두고 얇아진다(안쪽 면 = 상자 면)
+    const sq = mode === 2 ? 1 - mm.comp / 0.04 : 1;
+    leftPad.scale.x = sq;
+    leftPad.position.x = -0.78 * (1 - sq);
+    rightPad.scale.x = sq;
+    rightPad.position.x = 0.78 * (1 - sq);
     // 화살표 길이(set 이 visible 을 정하므로 먼저 부른다)
     rackDirUp.set(0.26);
     rackDirDn.set(0.26);
@@ -382,9 +426,39 @@ export default function buildD061(): ModernModel {
     gearShaftCut.visible = !outer;
     rackGuides.visible = !outer;
     cutFilms.visible = !outer;
-    // 모터가 돌리는 쪽: 모일 때 +40°→−40°, 벌어질 때 −40°→+40°
-    const closing = st.c > 1.8 && st.c < 4.0;
-    const opening = st.c > 9.8 && st.c < 11.4;
+    // 모터가 돌리는 쪽: 모일 때 +40°→−40°, 벌어질 때 −40°→+40°. 조작 중에는 손가락이 움직인 쪽(멈추고 0.5 초까지)
+    let closing: boolean;
+    let opening: boolean;
+    let pressRWin: boolean;
+    let pressLWin: boolean;
+    let fricVis: boolean;
+    let handWin: boolean;
+    let ym = yc - 0.13; // 누르는 힘 화살표의 높이
+    if (mode === 0) {
+      closing = st.c > 1.8 && st.c < 4.0;
+      opening = st.c > 9.8 && st.c < 11.4;
+      pressRWin = st.c > 3.07 && st.c < 9.4;
+      pressLWin = st.c > 4.0 && st.c < 9.4;
+      fricVis = by > 0.001;
+      handWin = st.c > 12.8 && st.c < 13.7;
+    } else if (mode === 2) {
+      closing = dirT > 0 && dirSign > 0;
+      opening = dirT > 0 && dirSign < 0;
+      pressRWin = mm.eng && mm.cr;
+      pressLWin = mm.eng && mm.cl;
+      fricVis = mm.held && by > 0.001;
+      handWin = false;
+      const lo = Math.max(0.32 + h, 0.18 + by);
+      const hi = Math.min(0.73 + h, 0.72 + by);
+      if (hi > lo) ym = (lo + hi) / 2;
+    } else {
+      closing = false;
+      opening = false;
+      pressRWin = false;
+      pressLWin = false;
+      fricVis = false;
+      handWin = false;
+    }
     motorCw.visible = !outer && closing;
     motorCcw.visible = !outer && opening;
     lbMotorTurn.visible = closing || opening; // 화살표가 있을 때만
@@ -394,47 +468,80 @@ export default function buildD061(): ModernModel {
     rackDirUp.grp.rotation.z = closing ? 0 : Math.PI;
     rackDirDn.grp.rotation.z = closing ? Math.PI : 0;
     // 누르는 힘(끝이 고무판·상자 경계), 마찰, 무게
-    const pressRWin = st.c > 3.07 && st.c < 9.4;
-    const pressLWin = st.c > 4.0 && st.c < 9.4;
-    pressR.grp.position.set(st.bx + 0.64, yc - 0.13, 0.3);
-    pressL.grp.position.set(-st.bx - 0.64, yc - 0.13, 0.3);
+    pressR.grp.position.set(bx + 0.64, ym, 0.3);
+    pressL.grp.position.set(-bx - 0.64, ym, 0.3);
     pressR.grp.visible = stage === 2 && pressRWin;
     pressL.grp.visible = stage === 2 && pressLWin;
-    const lifted = st.by > 0.001;
     fricR.grp.position.set(0.31, yc - 0.02, 0.3);
     fricL.grp.position.set(-0.31, yc - 0.02, 0.3);
     weight.grp.position.set(0, yc + 0.1, 0.3);
-    fricR.grp.visible = stage === 2 && lifted;
+    fricR.grp.visible = stage === 2 && fricVis;
     fricL.grp.visible = fricR.grp.visible;
     weight.grp.visible = fricR.grp.visible;
-    const handWin = st.c > 12.8 && st.c < 13.7;
-    handPush.grp.position.set(st.bx - 0.74, 0.42, 0);
+    handPush.grp.position.set(bx - 0.74, 0.42, 0);
     handPush.grp.visible = (stage === 0 || stage === 2) && handWin;
     // 이름표 자리(설계표의 세계 좌표 = grip 자리 + 로컬)
     lbMotor.position.set(-0.95, Y + 0.9, 0.3);
     lbBody.position.set(0.95, Y + 0.9, 0.1);
-    lbFingerL0.position.set(-1.45 + 0.5 * st.q, Y - 1.28, 0.2);
-    lbFingerR0.position.set(1.5 - 0.5 * st.q, Y - 1.28, 0.2);
-    lbHand0.position.set(st.bx - 1.05, 0.42, 0.1);
+    lbFingerL0.position.set(-1.45 + 0.5 * q, Y - 1.28, 0.2);
+    lbFingerR0.position.set(1.5 - 0.5 * q, Y - 1.28, 0.2);
+    lbHand0.position.set(bx - 1.05, 0.42, 0.1);
     lbHand0.visible = stage === 0 && handWin;
-    lbRackUp.position.set(-0.95 + st.q, Y + 0.93, 0.15);
-    lbRackDn.position.set(0.95 - 0.3 * st.q, Y - 0.24, 0.2);
+    lbRackUp.position.set(-0.95 + q, Y + 0.93, 0.15);
+    lbRackDn.position.set(0.95 - 0.3 * q, Y - 0.24, 0.2);
     lbGear.position.set(0.98, Y + 0.21, 0.2);
     lbRail.position.set(0, Y - 1.13, 0.2);
-    lbFingerL1.position.set(-1.3 + st.q, Y - 1.22, 0.25);
-    lbFingerR1.position.set(1.3 - st.q, Y - 1.22, 0.25);
+    lbFingerL1.position.set(-1.3 + q, Y - 1.22, 0.25);
+    lbFingerR1.position.set(1.3 - q, Y - 1.22, 0.25);
     lbMotorTurn.position.set(0.57, Y, 0.14);
-    lbFingerL2.position.set(-1.02 + 0.6 * st.q, Y - 1.18, 0.2);
-    lbFingerR2.position.set(1.02 - 0.6 * st.q, Y - 1.18, 0.2);
-    lbPad.position.set(-0.8 + st.q, Y - 1.66, 0.35);
-    lbPress.position.set(0.88, yc - 0.13, 0.32);
+    lbFingerL2.position.set(-1.02 + 0.6 * q, Y - 1.18, 0.2);
+    lbFingerR2.position.set(1.02 - 0.6 * q, Y - 1.18, 0.2);
+    lbPad.position.set(-0.8 + q, Y - 1.66, 0.35);
+    lbPress.position.set(0.88, ym, 0.32);
     lbPress.visible = stage === 2 && pressRWin;
     lbFric.position.set(0, yc + 0.21, 0.32);
-    lbFric.visible = stage === 2 && lifted;
+    lbFric.visible = stage === 2 && fricVis;
     lbWeight.position.set(0, yc - 0.31, 0.32);
-    lbWeight.visible = stage === 2 && lifted;
-    lbHand2.position.set(st.bx - 0.92, 0.42, 0.1);
+    lbWeight.visible = stage === 2 && fricVis;
+    lbHand2.position.set(bx - 0.92, 0.42, 0.1);
     lbHand2.visible = stage === 2 && handWin;
+  };
+
+  /** 조작 한 걸음(d 초). 만지지 않은 쪽은 처음 값으로 천천히 가고, 놓친 상자는 시간에 따라 떨어진다 */
+  const stepManual = (d: number): void => {
+    if (d > 0) {
+      mm.qr = approach(mm.qr, K.qOfPct(cT.grip), RATE_Q * d);
+      mm.hq = approach(mm.hq, K.hOfPct(cT.height), RATE_H * d);
+      K.fall(mm, d);
+    }
+    K.settle(mm);
+    if (Math.abs(mm.q - prevQ) > 1e-6) {
+      dirSign = mm.q > prevQ ? 1 : -1;
+      dirT = 0.5;
+    } else dirT = Math.max(0, dirT - d);
+    prevQ = mm.q;
+  };
+
+  /** 자동 움직임의 지금 자세에서 이어 받는다(들려 있으면 꾹 누른 채) */
+  const enterManual = (): void => {
+    K.stateAt(tm, st);
+    const lifted = st.by > 0.001;
+    mm.qr = st.q + (lifted ? K.SQ_MAX : 0);
+    mm.q = mm.qr;
+    mm.hq = st.h;
+    mm.h = st.h;
+    mm.bx = st.bx;
+    mm.by = st.by;
+    mm.vy = 0;
+    mm.held = lifted;
+    mm.off = st.by - st.h;
+    cT.grip = 0;
+    cT.height = 100;
+    prevQ = mm.q;
+    dirT = 0;
+    dirSign = 0;
+    manual = true;
+    blendT = K.BLEND;
   };
 
   const setStage = (n: number): void => {
@@ -451,22 +558,48 @@ export default function buildD061(): ModernModel {
 
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    out.push({ label: '손가락 하나가 움직인 거리(가장 많이 움직였을 때 = 100%)', value: `${Math.round((100 * st.q) / K.Q_MAX)}%` });
-    out.push({ label: '기어가 돈 각', value: `${Math.round((st.q / K.RP) * (180 / Math.PI))}°` });
+    out.push({ label: '손가락 하나가 움직인 거리(가장 많이 움직였을 때 = 100%)', value: `${Math.min(100, Math.round((100 * cur.q) / K.Q_MAX))}%` });
+    out.push({ label: '기어가 돈 각', value: `${Math.round((cur.q / K.RP) * (180 / Math.PI))}°` });
     const c = st.c;
-    out.push({
-      label: '상자',
-      value:
-        c < 3.07 ? '오른쪽에 치우쳐 있음'
-        : c < 4 ? '가운데로 밀리는 중'
-        : c < 4.6 ? '양쪽에서 잡힘'
-        : c < 9 ? '들려 있음'
-        : c < 9.8 ? '바닥에 놓임'
-        : c < 12.8 ? '가운데에 있음'
-        : c < 13.7 ? '손으로 옮기는 중'
-        : '오른쪽에 치우쳐 있음'
-    });
-    if (stage === 2) out.push({ label: '떠받치는 힘', value: st.by > 0.001 ? '양쪽의 마찰' : '바닥이 떠받침' });
+    if (mode === 2) {
+      const onFloor = mm.by <= 0.001;
+      out.push({
+        label: '상자',
+        value: !onFloor && !mm.held ? '떨어지는 중'
+          : mm.held && !onFloor ? '들려 있음'
+          : mm.eng && mm.cr && mm.cl ? '양쪽에서 잡힘'
+          : mm.eng && (mm.cr || mm.cl) ? '손가락이 밀어 옮기는 중'
+          : Math.abs(mm.bx) < 0.005 ? '가운데에 있음'
+          : mm.bx > 0 ? '오른쪽에 치우쳐 있음'
+          : '왼쪽에 치우쳐 있음'
+      });
+      out.push({ label: '팔의 높이(가장 높을 때 = 100%)', value: `${Math.round((100 * cur.h) / K.H_MAX)}%` });
+      if (mm.eng && mm.cr && mm.cl) {
+        out.push({ label: '누르는 정도(고무판이 눌린 정도)', value: `${Math.round(100 * mm.u)}%` });
+        out.push({
+          label: '마찰이 낼 수 있는 힘(상자의 무게 = 100%)',
+          value: `${Math.round((100 * mm.u) / K.U_HOLD)}%${mm.u >= K.U_HOLD - 1e-9 ? ' — 무게 이상이라 들 수 있어요' : ' — 무게보다 작아 상자가 미끄러져요'}`
+        });
+      }
+      if (mm.hBlock) out.push({ label: '막힘', value: '손가락이 상자 윗면에 걸려 더 내려가지 않아요. 집게를 먼저 벌리세요.' });
+      if (mm.qBlock) out.push({ label: '막힘', value: '손가락 끝이 상자 옆면에 걸려 더 오므려지지 않아요. 먼저 팔을 내려 상자 옆에 놓으세요.' });
+      if (mm.eng && mm.cr && mm.cl && !mm.held && onFloor && mm.u < K.U_HOLD - 1e-9 && mm.h > 0.001)
+        out.push({ label: '들기', value: '누르는 힘이 모자라 마찰이 무게보다 작아요. 팔을 올려도 상자가 따라오지 않고 바닥에 남아요.' });
+    } else {
+      out.push({
+        label: '상자',
+        value:
+          c < 3.07 ? '오른쪽에 치우쳐 있음'
+          : c < 4 ? '가운데로 밀리는 중'
+          : c < 4.6 ? '양쪽에서 잡힘'
+          : c < 9 ? '들려 있음'
+          : c < 9.8 ? '바닥에 놓임'
+          : c < 12.8 ? '가운데에 있음'
+          : c < 13.7 ? '손으로 옮기는 중'
+          : '오른쪽에 치우쳐 있음'
+      });
+    }
+    if (stage === 2) out.push({ label: '떠받치는 힘', value: cur.by > 0.001 && (mode !== 2 || mm.held) ? '양쪽의 마찰' : cur.by > 0.001 ? '받쳐 주는 것이 없음(떨어지는 중)' : '바닥이 떠받침' });
     out.push({
       label: '원리',
       value:
@@ -509,12 +642,50 @@ export default function buildD061(): ModernModel {
     followPoint(): readonly [number, number, number] | null {
       if (stage !== 1) return null;
       fp[0] = 0;
-      fp[1] = st.h;
+      fp[1] = cur.h;
       fp[2] = 0;
       return fp;
     },
+    controls: [
+      { id: 'grip', label: '집게 오므린 정도', min: 0, max: 100, step: 1, value: 0, unit: '%' },
+      { id: 'height', label: '높이 올린 정도', min: 0, max: 100, step: 1, value: 100, unit: '%' }
+    ],
+    presets: [
+      { label: '벌리기', values: { grip: 0 } },
+      { label: '잡기', values: { height: 0, grip: 100 } },
+      { label: '들기', values: { height: 100 } },
+      { label: '내려놓기', values: { height: 0, grip: 0 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'grip' && id !== 'height') return;
+      if (!manual) enterManual();
+      const val = Math.max(0, Math.min(100, v));
+      if (id === 'grip') {
+        cT.grip = val;
+        mm.qr = K.qOfPct(val);
+      } else {
+        cT.height = val;
+        mm.hq = K.hOfPct(val);
+      }
+      stepManual(0);
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      snap.q = mm.q;
+      snap.h = mm.h;
+      snap.bx = mm.bx;
+      snap.by = mm.by;
+      manual = false;
+      blendT = 0;
+      apply();
+    },
+    isManual: () => manual,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const d = dt * speed;
+      tm += d;
+      if (manual) stepManual(d);
+      else if (blendT < K.BLEND) blendT += d;
       apply();
     },
     view: views[0]!,

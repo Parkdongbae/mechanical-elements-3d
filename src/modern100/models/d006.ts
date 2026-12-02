@@ -1,5 +1,5 @@
 // 006 토스터의 튀어 오르는 받침 — 손잡이를 누르면 용수철이 눌리고, 전자석이 쇠판을 붙잡는 동안 빵이 구워지며, 전류가 끊기면 용수철이 받침을 밀어 올린다.
-// 설계표 docs/modern100-sheets/006.md · 식은 kit/k006.ts. 모든 움직임은 시각 t 만의 닫힌 식(T = 14 초, 조작 없음).
+// 설계표 docs/modern100-sheets/006.md · 식은 kit/k006.ts. 모든 움직임은 시각 t 만의 닫힌 식(T = 14 초). 조작: 레버를 누른 깊이(걸림 이후는 같은 식을 시각으로).
 // 세계 좌표를 그대로 쓴다(x 오른쪽, y 위, z 앞). 받침 묶음은 position.y = c(미끄럼 통 아랫면의 높이).
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
@@ -299,9 +299,60 @@ export default function buildD006(): ModernModel {
   const dotOut: [number, number, number] = [0, 0, 0];
   const tmpMat = new THREE.Matrix4();
 
+  // ───────────── 조작: 레버를 누른 깊이(%) ─────────────
+  // 같은 식(c·δ·굽기·전류·튀어 오름)을 쓰되, 레버를 끝까지 누르는 순간(걸림)부터의 시간만 학생 조작이 정한다.
+  // ph 0 = 손으로 누르는 중(걸리지 않음: 용수철이 미는 만큼 손이 버팀), 1 = 걸쇠(전자석)가 붙잡고 굽는 중,
+  // 2 = 시간이 다 되어 놓고 튀어 오른 뒤 빵을 바꾸는 중. 자동 움직임의 p = tm − t0 와 같은 시각을 쓴다.
+  const CTL0 = { lever: 0 };
+  let manual = false;
+  let ph = 0;
+  let t0 = 0;
+  let q = CTL0.lever;
+  let wasBelow = true; // 걸리려면 한 번은 끝까지 안 누른 상태에서 눌러야 한다
+  let dir = 0;
+  // 손을 떼면(값이 지금 자세보다 작아지면) 용수철이 레버를 올린다: 실제 시계 rt 로 S 곡선을 따라 올라간다(정지 중에도 보임)
+  let rt = 0;
+  let retOn = false;
+  let retFrom = 0;
+  let retTo = 0;
+  let retT0 = 0;
+  const stepReturn = (): void => {
+    if (!retOn) return;
+    const dur = 0.15 + 0.6 * ((retFrom - retTo) / 100);
+    const x = K.S((rt - retT0) / dur);
+    q = retFrom + (retTo - retFrom) * x;
+    if (x >= 1) retOn = false;
+  };
+  const cHand = (v: number): number => K.C_TOP - (K.C_TOP - K.C_LOW) * (v / 100);
+  const stepManual = (): void => {
+    if (ph === 2 && tm - t0 >= 13.3) ph = 0;
+    if (ph === 0 && q >= 100 - 1e-9 && wasBelow) {
+      ph = 1;
+      t0 = tm - 1.8;
+      wasBelow = false;
+    }
+    if (ph === 1 && tm - t0 >= 9) {
+      // 전자석이 놓으면 용수철이 레버를 밀어 올린다(손은 걸린 뒤에 이미 떠났다고 본다). 다시 누르려면 한 번 더 누른다
+      ph = 2;
+      q = 0;
+      wasBelow = true;
+      dir = -1;
+      retOn = false;
+    }
+  };
+
   const apply = (): void => {
-    const p = K.mod(tm, K.T);
-    const c = K.cOf(p);
+    let p: number;
+    let c: number;
+    if (manual) {
+      stepReturn();
+      stepManual();
+      p = ph === 0 ? 0 : tm - t0;
+      c = ph === 0 ? cHand(q) : ph === 1 ? K.cOf(p) : Math.min(K.cOf(p), cHand(q));
+    } else {
+      p = K.mod(tm, K.T);
+      c = K.cOf(p);
+    }
     cur.p = p;
     cur.c = c;
     cur.spring = Math.max(0, Math.round(((K.C_TOP - c) / 0.6) * 100));
@@ -343,7 +394,7 @@ export default function buildD006(): ModernModel {
     }
 
     // 화살표
-    pressArrow.visible = p >= 0.4 && p <= 1.95;
+    pressArrow.visible = manual ? ph === 0 && dir > 0 && q > 0.5 : p >= 0.4 && p <= 1.95;
     pressArrow.position.set(1.74, c + 0.14, 0.16);
     liftArrow.visible = stage <= 1 && p >= 11.1 && p <= 11.9;
     liftArrow.position.set(-0.41, breadTop, 0.1);
@@ -351,7 +402,7 @@ export default function buildD006(): ModernModel {
     putArrow.position.set(-0.41, breadTop, 0.1);
     holdArrow.visible = stage === 2 && p >= 1.8 && p < 9;
     holdArrow.position.set(1.36, 0.69, 0.12);
-    springArrow.visible = stage === 2 && p >= 0.9 && p <= 9.3;
+    springArrow.visible = stage === 2 && (manual ? (ph === 0 ? c < 1.2 : p <= 9.3) : p >= 0.9 && p <= 9.3);
     springArrow.position.set(0.92, c + 0.03, 0.15);
 
     // 이름표
@@ -377,12 +428,39 @@ export default function buildD006(): ModernModel {
   // ───────────── 화면 문구 ─────────────
   const notes = (): MovementNote[] => {
     const p = cur.p;
-    const now = p < 0.6 ? '빵을 넣은 채 기다림' : p < 1.8 ? '손잡이를 누르는 중' : p < 9 ? '빵을 굽는 중' : p < 9.4 ? '전자석이 놓아 받침이 튀어 오름' : p < 11.2 ? '다 구워짐' : p < 12.3 ? '빵을 꺼내는 중' : p < 13.3 ? '새 빵을 넣는 중' : '기다림';
+    const now = manual && ph === 0
+      ? q < 0.5
+        ? '빵을 넣은 채 기다림'
+        : q >= 100 - 1e-9
+          ? '손으로 끝까지 누르는 중(전자석은 꺼져 있음)'
+          : retOn
+            ? '손을 떼어 용수철이 받침을 올리는 중'
+            : dir < 0
+              ? '레버를 반쯤 눌러 둠(아직 걸리지 않음)'
+              : '손잡이를 누르는 중(아직 걸리지 않음)'
+      : p < 0.6 ? '빵을 넣은 채 기다림' : p < 1.8 ? '손잡이를 누르는 중' : p < 9 ? '빵을 굽는 중' : p < 9.4 ? '전자석이 놓아 받침이 튀어 오름' : p < 11.2 ? '다 구워짐' : p < 12.3 ? '빵을 꺼내는 중' : p < 13.3 ? '새 빵을 넣는 중' : '기다림';
     const out: MovementNote[] = [];
     out.push({ label: '지금', value: now });
     out.push({ label: '전자석', value: K.magnetOn(p) ? '쇠판을 붙잡음' : '꺼짐' });
     out.push({ label: '열선', value: K.heaterOn(p) ? '켜짐' : '꺼짐' });
     out.push({ label: '용수철', value: `${cur.spring}% 눌림` });
+    if (manual) {
+      out.push({
+        label: '누른 깊이',
+        value:
+          ph === 1
+            ? q < 100 - 1e-9
+              ? '손은 떼어도 받침은 전자석에 걸려 있어요'
+              : '전자석에 걸려 있어요(굽는 중)'
+            : ph === 2
+              ? q < 0.5
+                ? '튀어 올랐어요. 다시 누르려면 「끝까지(걸림)」를 다시 눌러요'
+                : q >= 100 - 1e-9
+                  ? '손으로 눌러 두는 중(빵을 바꾸는 동안이라 끝나면 곧 걸려요)'
+                  : `레버 ${Math.round(q)}%(손으로 누르는 중)`
+              : `레버 ${Math.round(q)}%(끝까지 누르면 전자석에 걸려요)`
+      });
+    }
     out.push({
       label: '원리',
       value: stage <= 1 ? '손이 용수철을 누르고 전자석이 받침을 붙잡아요. 전류가 끊기면 용수철이 받침을 밀어 올려요' : '전류가 흐르는 동안에만 전자석이 쇠판을 붙잡아요. 전자석은 용수철이 미는 힘을 이길 만큼 세요'
@@ -401,8 +479,68 @@ export default function buildD006(): ModernModel {
       { id: 'hold', label: '전자석과 용수철', hint: '전자석이 쇠판을 붙잡고 있어요. 전류가 끊기면 눌린 용수철이 받침을 밀어 올려요.', view: { pos: [1.23, 1.3, 2.25], target: [1.16, 0.94, 0] } }
     ],
     setStage,
+    controls: [{ id: 'lever', label: '레버', min: 0, max: 100, step: 1, value: CTL0.lever, unit: '%' }],
+    presets: [
+      { label: '반쯤', values: { lever: 50 } },
+      { label: '끝까지(걸림)', values: { lever: 100 } },
+      { label: '손 떼기', values: { lever: 0 } }
+    ],
+    setControl(id: string, value: number): void {
+      if (id !== 'lever') return;
+      const v = Math.max(0, Math.min(100, value));
+      if (!manual) {
+        // 자동 움직임에서 넘어오는 순간: 지금의 자세와 시간을 이어받는다
+        const p0 = K.mod(tm, K.T);
+        const c0 = K.cOf(p0);
+        if (p0 >= 1.8 && p0 < 13.3) {
+          ph = p0 < 9 ? 1 : 2;
+          t0 = tm - p0;
+          q = ph === 1 ? 100 : 0;
+          wasBelow = false;
+        } else {
+          ph = 0;
+          q = ((K.C_TOP - c0) / (K.C_TOP - K.C_LOW)) * 100;
+          wasBelow = q < 100 - 1e-9;
+        }
+        dir = 0;
+        retOn = false;
+        manual = true;
+      }
+      if (v > q || ph === 1) {
+        // 누르는 쪽은 손을 따라 바로 간다(걸려 있는 동안은 손이 어디에 있든 받침은 그대로)
+        dir = v > q ? 1 : -1;
+        retOn = false;
+        q = v;
+      } else if (v < q) {
+        // 손을 뗀 쪽은 용수철이 시간에 따라 올린다
+        dir = -1;
+        retOn = true;
+        retFrom = q;
+        retTo = v;
+        retT0 = rt;
+      }
+      if (v < 100) wasBelow = true;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      // 지금 자세와 같은 자동 움직임의 시각으로 이어 붙인다(튀지 않게)
+      let p: number;
+      if (ph === 0) {
+        const c = cHand(q);
+        p = c >= K.C_TOP - 1e-9 ? 0 : 0.6 + 1.2 * K.sInv((K.C_TOP - c) / 0.6);
+      } else p = tm - t0;
+      manual = false;
+      retOn = false;
+      q = CTL0.lever;
+      ph = 0;
+      tm = Math.floor(tm / K.T) * K.T + p;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
+      rt += dt;
       tm += dt * speed;
       apply();
     },

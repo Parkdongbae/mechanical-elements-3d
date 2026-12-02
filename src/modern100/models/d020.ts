@@ -406,13 +406,18 @@ export default function buildD020(): ModernModel {
   let tm = 0;
   let stage = 0;
   let manual = false;
-  let rpm = N_AUTO;
+  let rpm = N_AUTO; // 목표(조작 값) — notes 에 보인다
+  let rpmS = N_AUTO; // 지금 화면의 빠르기(목표로 0.3초쯤에 부드럽게 따라감)
+  // 각 a = 자동 식(2π·(8000/12000)·t) + extra. extra 는 (빠르기 − 8000) 만큼의 각을 시간으로 쌓은 것이라
+  // 어느 때나 각이 이어지고(건너뜀 없음), 빠르기가 양수라 거꾸로 돌지 않으며, 자동(8000)에서는 extra 가 멈춰 6초에 4바퀴로 되풀이한다.
+  let extra = 0;
+  let lastUpd = -1e9;
 
   const apply = (): void => {
-    const a = TAU * (rpm / 12000) * tm;
+    const a = TAU * (N_AUTO / 12000) * tm + extra;
     const ca = Math.cos(a);
     const sa = Math.sin(a);
-    const len = 0.6 * (rpm / 12000) ** 2;
+    const len = 0.6 * (rpmS / 12000) ** 2;
     // 0·1단계: 휴대폰(δ 0.02) — 몸통의 자리는 추의 반대쪽(−δ)
     phone.position.set(-0.02 * ca, -0.02 * sa, 0);
     spongePad.matrix.set(1, (-0.02 * ca) / 0.3, 0, 0, 0, 1 + (-0.02 * sa) / 0.3, 0, 0.18, 0, 0, 1, 0, 0, 0, 0, 1);
@@ -549,23 +554,31 @@ export default function buildD020(): ModernModel {
       { label: '6,000번', values: { rpm: 6000 } },
       { label: '6,000번의 두 배', values: { rpm: 12000 } }
     ],
-    controlStage: 2,
+    // controlStage 없음: 도는 빠르기는 4단계 모두에서 같은 식(a = 2π·(n/12000)·t)으로 반영된다
     setControl(id: string, value: number): void {
       if (id !== 'rpm' || !Number.isFinite(value)) return;
       manual = true;
       rpm = Math.min(12000, Math.max(4000, value));
-      apply(); // 정지 중에도 화면과 수치가 바로 바뀐다
+      // 멈춰 있을 때(update 가 안 불림)는 각이 쌓이지 않으니 화살표·수치가 바로 바뀌게 빠르기를 바로 맞춘다
+      if (performance.now() - lastUpd > 150) rpmS = rpm;
+      apply();
     },
     resetControls(): void {
       if (!manual) return;
       manual = false;
       rpm = N_AUTO;
+      if (performance.now() - lastUpd > 150) rpmS = rpm;
       apply();
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
+      lastUpd = performance.now();
       tm += dt * speed;
+      const r0 = rpmS;
+      rpmS += (rpm - rpmS) * (1 - Math.exp(-dt / 0.1));
+      if (Math.abs(rpm - rpmS) < 1) rpmS = rpm;
+      extra += TAU * (((r0 + rpmS) / 2 - N_AUTO) / 12000) * dt * speed;
       apply();
     },
     view: { pos: [1.5, 2.9, 3.7], target: [0, 0.42, 0.02] },

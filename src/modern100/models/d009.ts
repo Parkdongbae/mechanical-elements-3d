@@ -727,6 +727,97 @@ export default function buildD009(): ModernModel {
   const ball0 = [K.PIN.x - Math.cos(K.floatPhi(K.HFULL)), K.PIN.h + Math.sin(K.floatPhi(K.HFULL))];
   const bulbNow = [0, 0];
 
+  // ───────────── 조작: 물 내림 손잡이를 누른 정도(%) ─────────────
+  // 손잡이 → 사슬 → 마개의 같은 식(chainGamma)을 쓰되 손잡이 각 δ = 17.5°·누름을 학생이 정한다. 사슬이 팽팽해지는 깊이(PRESS_TRIG)를 넘기는 순간
+  // 마개가 들려 물이 빠지기 시작한다(그 시각 tf 부터 새 수면 표를 읽는다). 그 아래로 살짝 누르면 마개는 그대로. 물의 양·마개·점 수는
+  // (시각 − tf)와 조작 값(누른 깊이 pk, 뗀 때 tr)만으로 정해진다. 손을 떼도 마개는 물이 거의 빠질 때까지 떠 있다가 닫히고, 누른 채면 사슬이 닫히지 못하게 잡는다.
+  interface Seg {
+    kind: 'idle' | 'man';
+    /** 자동에서 넘어올 때의 처음 마개 각(없으면 −1)과 처음 상태(0 보통, 1 닫혀 있음, 2 닫히는 중) */
+    g0: number;
+    mode: number;
+    tab: K.WaterTable;
+    /** 이 표의 시각 0 이 놓인 시각 */
+    tf: number;
+    /** 이 표가 시작할 때까지 마개·밸브를 지난 점의 수 */
+    nO: number;
+    nV: number;
+    prev: Seg | null;
+    /** 앞 점이 자동 움직임의 점인가(자동에서 넘어온 경우) */
+    base: boolean;
+    h0: number;
+    pk: number;
+    tr: number;
+  }
+  const CTL0 = { press: 0 };
+  const ctl = { press: CTL0.press };
+  const tabIdle = K.buildIdle();
+  let manual = false;
+  let armed = true; // 손을 뗀 상태(다음에 누르면 새로 누른 것)
+  let resetting = false; // 「자동으로 보기」를 누른 뒤 지금 흐름이 끝나 자동에 이어 붙을 때까지
+  let resetT = 0;
+  let resetP0 = 0;
+  let resetEnd = 0; // 이 시각(tm)이 지나 가득 찬 뒤 자동으로 넘어간다
+  const rebuild = (s: Seg): void => {
+    s.tab = K.buildManual(s.h0, s.pk, s.tr, s.g0, s.mode);
+  };
+  let seg: Seg = { kind: 'idle', g0: -1, mode: 0, tab: tabIdle, tf: 0, nO: 0, nV: 0, prev: null, base: true, h0: K.HFULL, pk: 0, tr: Infinity };
+  const W3 = K.newWater();
+  const sampleW = (t: number, out: K.Water): K.Water => (manual ? K.atTab(seg.tab, t - seg.tf, out) : K.at(t, out));
+  const cntO = (t: number): number => (manual ? seg.nO + K.cumTab(seg.tab, seg.tab.cumO, t - seg.tf) : K.countO(t));
+  const cntV = (t: number): number => (manual ? seg.nV + K.cumTab(seg.tab, seg.tab.cumV, t - seg.tf) : K.countV(t));
+  const crossSeg = (k: number, isO: boolean): number => {
+    let s: Seg | null = seg;
+    while (s) {
+      const n0 = isO ? s.nO : s.nV;
+      if (k > n0) return s.tf + K.crossTab(s.tab, isO ? s.tab.cumO : s.tab.cumV, k - n0);
+      if (s.base && !s.prev) return isO ? K.crossO(k) : K.crossV(k);
+      s = s.prev;
+    }
+    return -1e9;
+  };
+  const xO = (k: number): number => (manual ? crossSeg(k, true) : K.crossO(k));
+  const xV = (j: number): number => (manual ? crossSeg(j, false) : K.crossV(j));
+  /** 마개가 완전히 닫혀 다시 누를 수 있는가 */
+  const canTrigger = (): boolean => {
+    if (seg.kind === 'idle') return true;
+    return seg.tab.tc > -0.5 && tm - seg.tf >= seg.tab.tc + 0.25;
+  };
+  const startFlush = (): void => {
+    const h0 = K.atTab(seg.tab, tm - seg.tf, W3).h;
+    const pk = ctl.press / 100;
+    const ns: Seg = { kind: 'man', g0: -1, mode: 0, tab: K.buildManual(h0, pk, Infinity), tf: tm, nO: cntO(tm), nV: cntV(tm), prev: seg, base: false, h0, pk, tr: Infinity };
+    let c: Seg | null = ns;
+    for (let i = 0; i < 3 && c; i++) c = c.prev;
+    if (c) c.prev = null;
+    seg = ns;
+  };
+  /** 누른 정도가 바뀔 때마다: 팽팽해지면 새로 시작, 놓으면 뗀 때를 적고, 처음 0.5 초는 더 깊이 누른 값을 따라간다 */
+  const reactPress = (): void => {
+    const p = ctl.press / 100;
+    const on = p > K.PRESS_TRIG;
+    if (!on) {
+      armed = true;
+      if (seg.kind === 'man' && !Number.isFinite(seg.tr)) {
+        seg.tr = tm - seg.tf;
+        rebuild(seg);
+      }
+      return;
+    }
+    if (armed) {
+      armed = false;
+      if (canTrigger()) startFlush();
+      else if (seg.kind === 'man' && Number.isFinite(seg.tr) && (seg.tab.tc < -0.5 || tm - seg.tf < seg.tab.tc)) {
+        seg.tr = Infinity; // 마개가 닫히기 전에 다시 누르면 다시 잡는다
+        rebuild(seg);
+      }
+    }
+    if (seg.kind === 'man' && tm - seg.tf < 0.5 && p > seg.pk + 1e-9) {
+      seg.pk = p;
+      rebuild(seg);
+    }
+  };
+
   const setStageVis = (): void => {
     const s = stage;
     lidGroup.visible = s === 0;
@@ -758,14 +849,15 @@ export default function buildD009(): ModernModel {
 
   const apply = (): void => {
     const t = K.mod(tm, K.T);
-    K.at(tm, W);
+    sampleW(tm, W);
     const h = W.h;
-    const gm = W.g;
+    // 조작 중에는 손잡이가 사슬로 마개를 끌어올린 각도 함께(사슬이 느슨하면 0)
+    const gm = manual ? Math.max(W.g, K.gammaChain(ctl.press / 100)) : W.g;
     // 물
     waterBack.scale.y = waterBody.scale.y = Math.max(h, 1e-4);
     surfaceSheet.position.y = surfaceLine.position.y = WY + h;
     // 손잡이 · 마개 · 부레 · 밸브
-    const delta = K.handleDelta(t);
+    const delta = manual ? (K.HANDLE.max * ctl.press) / 100 : K.handleDelta(t);
     handleGroup.rotation.z = delta;
     flapGroup.rotation.z = gm;
     const phi = K.floatPhi(h);
@@ -840,7 +932,7 @@ export default function buildD009(): ModernModel {
 
     // 나가는 물의 점
     {
-      const No = K.countO(tm);
+      const No = cntO(tm);
       let n = 0;
       let k = Math.floor(No) + 1;
       for (;; k++) {
@@ -859,7 +951,7 @@ export default function buildD009(): ModernModel {
         outDots.setMatrixAt(n++, dummy.matrix);
       }
       for (k = Math.floor(No); k > No - 120; k--) {
-        const dist = K.OUT_SPEED * (tm - K.crossO(k));
+        const dist = K.OUT_SPEED * (tm - xO(k));
         if (dist > K.OUT_PATH.total) break;
         K.polyAt(K.OUT_PATH, dist, tmpP);
         const sc = 0.015 * Math.min(1, (K.OUT_PATH.total - dist) / 0.1);
@@ -877,7 +969,7 @@ export default function buildD009(): ModernModel {
     {
       K.fillTub(tubL, -1, lift);
       K.fillTub(tubR, 1, lift);
-      const Nv = K.countV(tm);
+      const Nv = cntV(tm);
       let n = 0;
       const jTop = Math.floor(Nv);
       const jMin = Math.floor(Nv - LEND / K.IN_STEP) - 1;
@@ -919,7 +1011,7 @@ export default function buildD009(): ModernModel {
       const m0 = Math.floor((Nv - LEND / K.IN_STEP) / 4);
       for (let m = m0; m > m0 - 40; m--) {
         const j = m * 4;
-        const dist = K.OUT_SPEED * (tm - K.crossV(j + LEND / K.IN_STEP));
+        const dist = K.OUT_SPEED * (tm - xV(j + LEND / K.IN_STEP));
         if (dist > K.REFILL_AFTER.total) break;
         K.polyAt(K.REFILL_AFTER, dist, tmpP);
         place(tmpP[0]!, tmpP[1]!, tmpP[2]!, 0.012 * Math.min(1, (K.REFILL_AFTER.total - dist) / 0.1));
@@ -935,7 +1027,7 @@ export default function buildD009(): ModernModel {
       const NB = RIB_N - NA;
       const seg = (s0: number, s1: number, i: number): void => {
         const sm = (s0 + s1) / 2;
-        const qo = K.at(tm - sm / K.OUT_SPEED, W2).qo;
+        const qo = sampleW(tm - sm / K.OUT_SPEED, W2).qo;
         const th = (0.035 * qo) / 0.333;
         // 표를 한 번 더 읽으면 W 가 바뀌므로 W2 를 따로 쓴다
         if (th < 0.002) {
@@ -970,7 +1062,7 @@ export default function buildD009(): ModernModel {
     // 화살표(매 장면에서 모두 끄고, 그 힘이 작용하는 동안만 켠다)
     for (const a of [arrHand, arrBulb, arrPress, arrBall, arrSupply, arrArm]) a.grp.visible = false;
     if (stage === 0 || stage === 1) {
-      if (t >= 0.8 && t <= 1.7) {
+      if (manual ? ctl.press > 2 : t >= 0.8 && t <= 1.7) {
         const c = Math.cos(delta);
         const s = Math.sin(delta);
         const tx = K.HANDLE.x + (-0.3 * c - 0.03 * s);
@@ -1050,15 +1142,27 @@ export default function buildD009(): ModernModel {
   // ───────────── 화면 문구 ─────────────
   const notes = (): MovementNote[] => {
     const t = K.mod(tm, K.T);
-    K.at(tm, W);
+    sampleW(tm, W);
     const out: MovementNote[] = [];
+    if (manual) out.push({ label: '누름', value: `${Math.round(ctl.press)}%(마개가 들리기 시작하는 깊이는 약 ${Math.round(K.PRESS_TRIG * 100)}%)` });
     const pct = Math.round((W.h / K.HFULL) * 100);
     out.push({ label: '수면', value: `${pct}%` });
-    const deg = (W.g * 180) / Math.PI;
+    const deg = (Math.max(W.g, manual ? K.gammaChain(ctl.press / 100) : 0) * 180) / Math.PI;
     out.push({ label: '고무 마개', value: deg >= 44.5 ? '열림 45°' : deg < 0.5 ? '닫힘' : `열림 ${Math.round(deg)}°` });
     const lift = K.valveLift(W.h);
     out.push({ label: '급수 밸브', value: lift >= 0.0175 ? '열림' : lift > 1e-4 ? '거의 닫힘' : '닫힘' });
-    const now = t < 0.8 || t >= 13.1 ? '가득 참 — 멈춤' : t < 1.7 ? '손잡이가 마개를 들어 올림' : t < 3.9 ? '마개가 떠 있고 물이 빠짐' : t < 4.85 ? '마개가 수면을 따라 내려와 닫힘' : '물이 채워짐';
+    let now = t < 0.8 || t >= 13.1 ? '가득 참 — 멈춤' : t < 1.7 ? '손잡이가 마개를 들어 올림' : t < 3.9 ? '마개가 떠 있고 물이 빠짐' : t < 4.85 ? '마개가 수면을 따라 내려와 닫힘' : '물이 채워짐';
+    if (manual) {
+      const ts = tm - seg.tf;
+      const tcEnd = seg.tab.tc > -0.5 ? seg.tab.tc + 0.25 : Infinity;
+      const tcStart = seg.tab.tc;
+      const pressed = ctl.press / 100 > K.PRESS_TRIG;
+      if (seg.kind === 'idle' || (W.g < 1e-3 && ts >= tcEnd && W.h >= K.HFULL - 1e-4)) now = pressed && !canTrigger() ? '손잡이를 눌렀지만 마개가 아직 닫히는 중' : pressed ? '손잡이가 마개를 들어 올림' : '가득 참 — 멈춤';
+      else if (ts >= tcEnd) now = '물이 채워짐';
+      else if (tcStart >= 0 && ts >= tcStart) now = '마개가 수면을 따라 내려와 닫힘';
+      else if (pressed && seg.kind === 'man' && !Number.isFinite(seg.tr)) now = ts < 0.9 ? '손잡이가 마개를 들어 올림' : W.g <= K.gammaChain(ctl.press / 100) + 1e-3 ? '손잡이를 누른 채라 사슬이 마개를 잡고 있음' : '마개가 떠 있고 물이 빠짐';
+      else now = ts < 0.9 && seg.kind === 'man' ? '손잡이가 마개를 들어 올림' : '마개가 떠 있고 물이 빠짐';
+    }
     out.push({ label: '지금', value: now });
     if (stage === 2) out.push({ label: '원리', value: '부레가 오르면 받침 반대쪽의 짧은 팔이 내려가 누름대를 눌러요. 긴 팔이 짧은 팔보다 8배쯤 길어서 부레가 미는 작은 힘이 크게 커져요' });
     else if (stage === 3) out.push({ label: '원리', value: '급수관의 물은 수압에 밀려 위로 올라가고, 마개를 지난 물은 무게 때문에 아래로 흘러요' });
@@ -1078,9 +1182,112 @@ export default function buildD009(): ModernModel {
       { id: 'path', label: '물의 길', hint: '급수관에서 물탱크로, 마개에서 변기를 지나 하수관으로 가는 물을 따라가 보세요.', view: { pos: [3.75, 2.5, 4.0], target: [0.06, 1.56, 0.45] } }
     ],
     setStage,
+    controls: [{ id: 'press', label: '누름', min: 0, max: 100, step: 1, value: CTL0.press, unit: '%' }],
+    presets: [
+      { label: '뗌', values: { press: 0 } },
+      { label: '살짝', values: { press: 6 } },
+      { label: '반쯤', values: { press: 50 } },
+      { label: '끝까지', values: { press: 100 } }
+    ],
+    setControl(id: string, value: number): void {
+      if (id !== 'press') return;
+      const v = Math.max(0, Math.min(100, value));
+      if (resetting) {
+        // 자동으로 이어 붙는 중에 다시 만지면 지금 상태에서 계속 조작한다
+        resetting = false;
+        ctl.press = resetP0 * (1 - Math.min(1, Math.max(0, (tm - resetT) / 0.2)));
+        armed = ctl.press / 100 <= K.PRESS_TRIG;
+      }
+      if (!manual) {
+        // 자동 움직임에서 넘어오는 순간: 지금의 수면·마개 각·점 수에서 수동 식(buildManual)을 새로 시작한다 — 마개와 수면이 늘 같은 식을 따른다
+        const p = Math.floor(tm / K.T);
+        const tau = tm - p * K.T;
+        const base: Seg = { kind: 'idle', g0: -1, mode: 0, tab: tabIdle, tf: tm, nO: K.countO(tm), nV: K.countV(tm), prev: null, base: true, h0: K.HFULL, pk: 0, tr: Infinity };
+        if (tau < 0.8 || tau >= 13.1) {
+          seg = base; // 가득 차 멈춘 때
+          ctl.press = 0;
+          armed = true;
+        } else {
+          const w = K.at(tm, W3);
+          const press = (K.handleDelta(tau) / K.HANDLE.max) * 100;
+          const closed = tau >= K.TAB.tc + 0.25;
+          const closing = !closed && tau >= K.TAB.tc;
+          const pk = press / 100;
+          const on = pk > K.PRESS_TRIG;
+          const ns: Seg = {
+            kind: 'man',
+            g0: closed ? -1 : w.g,
+            mode: closed ? 1 : closing ? 2 : 0,
+            tab: tabIdle,
+            tf: tm,
+            nO: base.nO,
+            nV: base.nV,
+            prev: base,
+            base: false,
+            h0: w.h,
+            pk,
+            tr: on ? Infinity : 0
+          };
+          rebuild(ns);
+          seg = ns;
+          ctl.press = press;
+          armed = !on; // 자동 중에 이미 누르고 있던 것은 새로 누른 것이 아니다
+        }
+        manual = true;
+      }
+      ctl.press = v;
+      reactPress();
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      // 튀지 않게: 손을 떼고(손잡이는 0.3 초에 부드럽게 돌아옴) 지금 수면에서 수동 식으로 끝까지 흘러 가득 찬 뒤 자동의 가득 찬 때에 이어 붙인다
+      if (resetting) return;
+      if (seg.kind === 'idle') {
+        manual = false;
+        armed = true;
+        ctl.press = CTL0.press;
+        tm = Math.floor(tm / K.T) * K.T; // 가득 찬 채 멈춘 때는 주기의 처음(0 초)과 같다
+        apply();
+        return;
+      }
+      const ts = tm - seg.tf;
+      if (!Number.isFinite(seg.tr)) {
+        seg.tr = ts;
+        rebuild(seg);
+      }
+      resetting = true;
+      resetT = tm;
+      resetP0 = ctl.press;
+      armed = true;
+      // 수면이 가득 차는 때(표에서 찾는다) + 마지막 물 점이 지나가는 시간
+      let iFull = seg.tab.n;
+      const tcEnd = seg.tab.tc + 0.25;
+      for (let i = Math.max(0, Math.floor(Math.max(tcEnd, 0) / seg.tab.dt)); i <= seg.tab.n; i++) {
+        if (seg.tab.h[i]! >= K.HFULL - 1e-6) {
+          iFull = i;
+          break;
+        }
+      }
+      resetEnd = seg.tf + iFull * seg.tab.dt + 4;
+      apply();
+    },
+    isManual: () => manual && !resetting,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      if (resetting) {
+        ctl.press = resetP0 * (1 - Math.min(1, Math.max(0, (tm - resetT) / 0.2)));
+        if (tm >= resetEnd) {
+          // 가득 차 멈춘 자동의 처음(0 초)에 이어 붙인다
+          resetting = false;
+          manual = false;
+          armed = true;
+          ctl.press = CTL0.press;
+          seg = { kind: 'idle', g0: -1, mode: 0, tab: tabIdle, tf: 0, nO: 0, nV: 0, prev: null, base: true, h0: K.HFULL, pk: 0, tr: Infinity };
+          tm = Math.floor(tm / K.T) * K.T;
+        }
+      }
       apply();
     },
     view: { pos: [1.9, 5.0, 3.7], target: [0.05, 1.65, 0.2] },

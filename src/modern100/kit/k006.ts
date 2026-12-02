@@ -11,6 +11,19 @@ export const S = (x: number): number => {
   return u * u * (3 - 2 * u);
 };
 
+/** S 의 거꾸로(0~1 → 0~1). 손으로 눌러 둔 자세를 자동 움직임의 시각으로 이을 때 쓴다 */
+export function sInv(y: number): number {
+  let lo = 0;
+  let hi = 1;
+  const t = clamp(y, 0, 1);
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2;
+    if (S(m) < t) lo = m;
+    else hi = m;
+  }
+  return (lo + hi) / 2;
+}
+
 /** 미끄럼 통 아랫면의 y */
 export function cOf(p: number): number {
   if (p < 0.6) return C_TOP;

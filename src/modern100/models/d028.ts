@@ -447,9 +447,36 @@ export default function buildD028(): ModernModel {
     P.mark['bendMark']!.position.set(0, bp.Y + P.d.T * Math.cos(bp.th), P.big ? 0.2 : 0);
   };
 
+  // 조작: 두 몸통 사이의 펼친 각도 v(0° 닫힘 ~ 180° 다 펼침) → φ = (180° − v)/2. 자동 움직임과 같은 pose·버퍼를 쓴다
+  const OPEN_MAX = 180;
+  let manual = false;
+  let phiM = 0;
+  /** 자동으로 돌아올 때 이어 주기: 돌아온 시각과 그때의 φ(없으면 −1) */
+  let resumeT = -1;
+  let resumeFrom = 0;
+  /** 마지막으로 값을 바꾼 시각과 방향(+1 접는 쪽, −1 펴는 쪽): 짧게 손·기어 화살표를 보인다 */
+  let chT = -1;
+  let chDir = 0;
+  const RESUME = 0.6;
+  const SHOW_ARROW = 0.5;
+  const phiOfOpen = (v: number): number => ((OPEN_MAX - Math.max(0, Math.min(OPEN_MAX, v))) / 2) * DEG;
+
   const apply = (): void => {
-    const phi = K.drive(tm);
-    const vel = K.dphi(tm);
+    let phi: number;
+    let vel: number;
+    if (manual) {
+      phi = phiM;
+      vel = tm - chT < SHOW_ARROW && chDir !== 0 ? chDir * 10 * DEG : 0;
+    } else if (resumeT >= 0) {
+      const w = Math.max(0, Math.min(1, (tm - resumeT) / RESUME));
+      const sm = w * w * (3 - 2 * w);
+      phi = resumeFrom * (1 - sm) + K.drive(tm) * sm;
+      vel = K.dphi(tm) * sm;
+      if (w >= 1) resumeT = -1;
+    } else {
+      phi = K.drive(tm);
+      vel = K.dphi(tm);
+    }
     phiNow = phi;
     dNow = vel / DEG;
     const c = Math.cos(phi);
@@ -471,8 +498,7 @@ export default function buildD028(): ModernModel {
       lbR0.position.set(0.55 + 0.75 * c, 0.12 + 0.35 * s, 0.95);
       lbL0.position.set(-0.55 - 0.75 * c, 0.12 + 0.35 * s, 0.95);
       // 설계표는 65° 였으나 이 시점에서는 59° 부터 화면 가운데가 오른쪽 몸통에 가려진다(레이로 확인) → 57° 에서 숨김
-      lbBend0.visible = phi <= 57 * DEG;
-    } else {
+      lbBend0.visible = phi <= 57 * DEG;    } else {
       // 확대한 몸통의 앞면의 점(몸통을 따라간다)
       const bx = 0.5 + 0.95 * c + 0.29 * s;
       const by = 0.76 + 0.95 * s - 0.29 * c;
@@ -529,6 +555,7 @@ export default function buildD028(): ModernModel {
       const r = (a + K.sOf(phiNow, a)) / Math.max(phiNow, 1e-9);
       out.push({ label: '휜 호의 반지름', value: deg < 5 ? '거의 평평함' : `닫았을 때의 ${(r / a).toFixed(1)}배` });
     }
+    if (manual) out.push({ label: '조작', value: `두 몸통 사이를 ${(180 - 2 * deg).toFixed(0)}°로 직접 정했어요` });
     const principle = [
       '두 몸통은 경첩 속의 기어로 이어져 있어요. 그래서 한쪽만 밀어도 다른 쪽이 같은 각도로 따라와요.',
       '맞물린 두 기어는 서로 반대로 돌아요. 잇수가 같으니 도는 각도도 같고, 기어에 붙은 두 몸통도 같은 각도로 접혀요.',
@@ -549,6 +576,37 @@ export default function buildD028(): ModernModel {
       { id: 'bend', label: '휘는 화면', hint: '접으면 두 받침 판이 비켜나 빈 곳이 생겨요. 하늘색 부분은 길이가 그대로인 채 둥글게 휘어요.', view: { pos: [0.2, 1.6, 4.95], target: [0, 1.05, 0.2] } }
     ],
     setStage,
+    controls: [{ id: 'open', label: '펼친 각도', min: 0, max: OPEN_MAX, step: 5, value: OPEN_MAX, unit: '°' }],
+    presets: [
+      { label: '닫음', values: { open: 0 } },
+      { label: '반쯤', values: { open: 90 } },
+      { label: '다 펼침', values: { open: OPEN_MAX } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'open') return;
+      const next = phiOfOpen(v);
+      if (manual) {
+        if (Math.abs(next - phiM) > 1e-9) {
+          chDir = next > phiM ? 1 : -1;
+          chT = tm;
+        }
+      } else {
+        chDir = next > phiNow ? 1 : -1;
+        chT = tm;
+      }
+      manual = true;
+      resumeT = -1;
+      phiM = next;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      manual = false;
+      resumeFrom = phiM;
+      resumeT = tm;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;

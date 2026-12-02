@@ -91,6 +91,10 @@ export interface WaterTable {
   totIn: number;
   totOut: number;
   totV: number;
+  /** 표의 간격(초)·전체 길이(초)·칸 수 */
+  dt: number;
+  len: number;
+  n: number;
 }
 
 function buildTable(): WaterTable {
@@ -143,7 +147,7 @@ function buildTable(): WaterTable {
     cumO[i] = 60 * (cumO[i]! / sO);
     cumV[i] = 72 * (cumV[i]! / totV);
   }
-  return { h: H, g: G, qo: QO, qi: QI, cumO, cumV, tc, gtc, totIn: sI, totOut: sO, totV };
+  return { h: H, g: G, qo: QO, qi: QI, cumO, cumV, tc, gtc, totIn: sI, totOut: sO, totV, dt: DT, len: T, n: NSTEP };
 }
 export const TAB = buildTable();
 
@@ -385,3 +389,124 @@ export const floatPhi = (h: number): number => Math.asin(Math.max(-1, Math.min(1
 export const valveLift = (h: number): number => Math.max(0, 0.12 * (HFULL - h));
 /** 부레 팔 핀 P (x, h) */
 export const PIN = { x: 0.66, h: 1.02, z: -0.62 };
+
+// ───────────── 조작(손잡이를 누른 정도) ─────────────
+// 같은 식(qOut·qIn·gammaFloat·chainGamma·ease)을 쓰되 손잡이를 학생이 누른다. 누르는 순간 tf 에서 새 수면 표를 만들고,
+// 그 뒤의 수면·마개·점 수는 모두 (시각 − tf)와 조작 값(누른 깊이 pk, 뗀 때 tr)만으로 정해진다.
+/** 수동으로 물이 빠질 때 수면의 아래 끝(부레 바닥이 탱크 바닥에 닿지 않는 높이) */
+export const HMIN = 0.15;
+/** 사슬이 팽팽해져 마개가 들리기 시작하는 누름(0~1). 이보다 덜 누르면 마개는 그대로 */
+export const PRESS_TRIG = (() => {
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 50; i++) {
+    const mid = (lo + hi) / 2;
+    if (chainDist(HANDLE.max * mid, 0) > LC) hi = mid;
+    else lo = mid;
+  }
+  return hi;
+})();
+/** 마개가 사슬에 잡혀 있는 각(누름 0~1) — 사슬이 느슨하면 0 */
+export const gammaChain = (press: number): number => chainGamma(HANDLE.max * press);
+
+/** 누른 깊이 pk(0~1)·h0(처음 수면)·뗀 시각 tr(안 뗐으면 Infinity)로 만드는 수면 표. 시각은 누른 때부터 잰 값 */
+export function buildManual(h0: number, pk: number, tr: number, g0 = -1, mode = 0): WaterTable {
+  // g0 ≥ 0: 이미 마개가 g0 로 열려 있는 채 시작(자동에서 넘어올 때). mode 1: 마개가 닫혀 있어 물만 참, mode 2: 마개가 닫히는 중
+  const dt = 1 / 200;
+  const len = 60;
+  const n = Math.round(len / dt);
+  const gh = gammaChain(pk);
+  const H = new Float64Array(n + 1);
+  const G = new Float64Array(n + 1);
+  const QO = new Float64Array(n + 1);
+  const QI = new Float64Array(n + 1);
+  let h = h0;
+  let tc = mode === 1 ? -0.25 : mode === 2 ? 0 : -1;
+  let gtc = mode === 2 ? g0 : 0;
+  const tMin = g0 >= 0 ? 0 : 1.2;
+  // 사슬이 잡아 주는 각: 누르는 동안 gh, 뗀 뒤 0.2 초 동안 줄어듦
+  const hold = (s: number): number => (s < tr ? gh : gh * (1 - ease((s - tr) / 0.2)));
+  const gFree = (s: number, hh: number): number =>
+    g0 >= 0
+      ? Math.max(Math.min(g0 + (45 * DEG - g0) * ease(s / 0.4), gammaFloat(hh)), hold(s))
+      : s < 0.5
+        ? gh * ease(s / 0.5)
+        : Math.max(Math.min(gh + (45 * DEG - gh) * ease((s - 0.5) / 0.4), gammaFloat(hh)), hold(s));
+  const gammaAt = (s: number, hh: number): number => (tc > -0.5 && s >= tc ? gtc * (1 - ease((s - tc) / 0.25)) : gFree(s, hh));
+  const slope = (s: number, hh: number): number => qIn(hh) - qOut(hh, gammaAt(s, hh));
+  for (let i = 0; i <= n; i++) {
+    const s = i * dt;
+    if (tc < -0.5 && s > tMin && s >= tr && h <= 0.22) {
+      tc = s;
+      gtc = gFree(s, h);
+    }
+    const g = gammaAt(s, h);
+    const qi = qIn(h);
+    let qo = qOut(h, g);
+    if (h <= HMIN + 1e-12 && qo > qi) qo = qi; // 바닥까지 빠지면 들어오는 만큼만 계속 나간다
+    H[i] = h;
+    G[i] = g;
+    QO[i] = qo;
+    QI[i] = qi;
+    if (i === n) break;
+    const k1 = slope(s, h);
+    const k2 = slope(s + dt / 2, h + (dt / 2) * k1);
+    const k3 = slope(s + dt / 2, h + (dt / 2) * k2);
+    const k4 = slope(s + dt, h + dt * k3);
+    h += (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+    if (h < HMIN) h = HMIN;
+    if (tc > -0.5 && h > HFULL - 1e-5) h = HFULL;
+    if (h > HFULL) h = HFULL;
+  }
+  const cumO = new Float64Array(n + 1);
+  const cumV = new Float64Array(n + 1);
+  const kO = 60 / TAB.totOut;
+  const kV = 72 / TAB.totIn;
+  let sO = 0;
+  let sI = 0;
+  for (let i = 1; i <= n; i++) {
+    sO += 0.5 * (QO[i - 1]! + QO[i]!) * dt;
+    sI += 0.5 * (QI[i - 1]! + QI[i]!) * dt;
+    cumO[i] = sO * kO;
+    cumV[i] = sI * kV;
+  }
+  return { h: H, g: G, qo: QO, qi: QI, cumO, cumV, tc, gtc, totIn: sI, totOut: sO, totV: sI / 0.75, dt, len, n };
+}
+/** 아무 일도 없는 표(가득 찬 채 멈춤) */
+export function buildIdle(): WaterTable {
+  const mk = (v: number): Float64Array => new Float64Array([v, v]);
+  return { h: mk(HFULL), g: mk(0), qo: mk(0), qi: mk(0), cumO: mk(0), cumV: mk(0), tc: -1, gtc: 0, totIn: 0, totOut: 0, totV: 0, dt: 1, len: 1, n: 1 };
+}
+/** 표 tab 의 시각 s(범위 밖은 양 끝)의 수면·마개 각·나가는 양·들어오는 양 */
+export function atTab(tab: WaterTable, s: number, out: Water): Water {
+  const c = s < 0 ? 0 : s > tab.len ? tab.len : s;
+  const u = c / tab.dt;
+  const i = Math.min(tab.n - 1, Math.floor(u));
+  const f = u - i;
+  out.h = tab.h[i]! + (tab.h[i + 1]! - tab.h[i]!) * f;
+  out.g = tab.g[i]! + (tab.g[i + 1]! - tab.g[i]!) * f;
+  out.qo = tab.qo[i]! + (tab.qo[i + 1]! - tab.qo[i]!) * f;
+  out.qi = tab.qi[i]! + (tab.qi[i + 1]! - tab.qi[i]!) * f;
+  return out;
+}
+/** 표의 누적(cumO 또는 cumV)을 시각 s 에서 읽는다 */
+export function cumTab(tab: WaterTable, cum: Float64Array, s: number): number {
+  const c = s < 0 ? 0 : s > tab.len ? tab.len : s;
+  const u = c / tab.dt;
+  const i = Math.min(tab.n - 1, Math.floor(u));
+  return cum[i]! + (cum[i + 1]! - cum[i]!) * (u - i);
+}
+/** 누적이 처음으로 m(0 초과)에 닿는 시각(표의 시각) */
+export function crossTab(tab: WaterTable, cum: Float64Array, m: number): number {
+  let lo = 0;
+  let hi = tab.n;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (cum[mid]! >= m) hi = mid;
+    else lo = mid + 1;
+  }
+  if (lo === 0) return 0;
+  const a = cum[lo - 1]!;
+  const b = cum[lo]!;
+  return b > a ? (lo - 1) * tab.dt + (tab.dt * (m - a)) / (b - a) : lo * tab.dt;
+}

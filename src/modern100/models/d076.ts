@@ -348,10 +348,22 @@ export default function buildD076(): ModernModel {
   let ctlV = CTL0;
   let dNow = K.D_AUTO;
   let thNow = 0;
+  // 조작 값(mm)이 바뀔 때 실제 시계 0.5초 동안 smoothstep 으로 잇는다(바뀌는 순간 부품이 건너뛰지 않게). 첫 움직임 전에는 바로 쓴다.
+  const nowS = (): number => performance.now() / 1000;
+  let vFrom = CTL0;
+  let vTo = CTL0;
+  let vT0 = -10;
+  let started = false;
+  let raf = 0;
+  const vNow = (): number => {
+    const u = Math.min(1, Math.max(0, (nowS() - vT0) / 0.5));
+    return vFrom + (vTo - vFrom) * u * u * (3 - 2 * u);
+  };
 
   const apply = (): void => {
     const th = K.thetaOf(tm);
-    const d = K.dFor(stage, ctlV);
+    const vShow = vNow();
+    const d = K.dFor(stage, vShow);
     thNow = th;
     dNow = d;
     const zi = stage === 1 ? K.SPLIT : 0;
@@ -372,7 +384,7 @@ export default function buildD076(): ModernModel {
     for (let s = 0; s < 3; s++) {
       const list = probes[s]!;
       for (let k = 0; k < list.length; k++) {
-        K.probe(s, k, th, K.dFor(s, ctlV), pTmp);
+        K.probe(s, k, th, d, pTmp);
         list[k]!.position.set(pTmp[0], pTmp[1], pTmp[2]);
       }
     }
@@ -403,6 +415,27 @@ export default function buildD076(): ModernModel {
     }
   };
 
+  const rampTo = (x: number): void => {
+    if (!started) {
+      vFrom = x;
+      vTo = x;
+      vT0 = -10;
+      return;
+    }
+    vFrom = vNow();
+    vTo = x;
+    vT0 = nowS();
+    if (raf === 0 && typeof requestAnimationFrame === 'function') {
+      // 정지 중에도 이어지도록 이음이 끝날 때까지 장면을 다시 그린다
+      const step = (): void => {
+        raf = 0;
+        apply();
+        if (nowS() - vT0 < 0.55) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }
+  };
+
   const setStageVis = (): void => {
     for (const b of byStage) b.o.visible = b.st.includes(stage);
     for (let s = 0; s < 3; s++) probeGroups[s]!.visible = s === stage;
@@ -430,7 +463,8 @@ export default function buildD076(): ModernModel {
     if (stage < 2) {
       out.push({ label: '두 축이 돈 각', value: `${a}°` });
       out.push({ label: '가운데 원판이 돈 각', value: `${a}°` });
-      out.push({ label: '가운데 원판의 중심이 작은 원을 돈 각', value: `${2 * a}°` });
+      out.push({ label: '가운데 원판의 중심이 작은 원을 돈 각', value: manual && ctlV === 0 ? '움직이지 않아요' : `${2 * a}°` });
+      if (manual) out.push({ label: '어긋난 거리(모형)', value: `${ctlV}mm` });
     } else {
       out.push({ label: '어긋난 거리(모형)', value: `${ctlV}mm` });
       out.push({ label: '입력축과 출력축이 돈 각', value: `${a}° / ${a}°` });
@@ -477,26 +511,30 @@ export default function buildD076(): ModernModel {
       { label: '2 mm', values: { offset: 2 } },
       { label: '5 mm', values: { offset: 5 } }
     ],
-    controlStage: 2,
     setControl(id: string, value: number): void {
       if (id !== 'offset') return;
       ctlV = Math.max(0, Math.min(5, Math.round(value)));
       manual = true;
+      rampTo(ctlV);
       apply();
     },
     resetControls(): void {
       ctlV = CTL0;
       manual = false;
+      rampTo(CTL0);
       apply();
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
+      started = true;
       tm += dt * speed;
       apply();
     },
     view: views[0]!,
     dispose(): void {
+      if (raf !== 0 && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+      raf = 0;
       tagRoot.traverse((o) => {
         const s = o as THREE.Sprite;
         if (s.isSprite === true) s.material.map?.dispose();

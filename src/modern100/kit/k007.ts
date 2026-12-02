@@ -57,6 +57,34 @@ export function rOf(p: number, s: number, d: number): number {
   return Math.max(rLeg, rBack);
 }
 
+// ───────────── 조작(2026-12-02): 단추를 누른 깊이를 학생이 정한다 ─────────────
+/** 걸쇠가 풀리는 단추 깊이(s = 0.30, 자동 움직임의 tR 과 같은 자세) */
+export const S_FIRE = 0.3;
+
+/** S 의 거꾸로: S(x) = y 가 되는 x (0~1) */
+export function sInv(y: number): number {
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2;
+    if (S(m) < y) lo = m;
+    else hi = m;
+  }
+  return (lo + hi) / 2;
+}
+
+/**
+ * 망치가 한 번 풀린 뒤(걸쇠가 안 걸려 있는 동안) 망치의 내려간 양 d 만으로 정해지는 걸쇠의 빠진 양.
+ * 자동 움직임의 rBack 과 같은 식을 시간 대신 d 로 쓴 것: d > 0.16 → 0 / 0.10 < d ≤ 0.16 → 0.16 − d /
+ * 0.01 < d ≤ 0.10 → 0.06 / d ≤ 0.01 → 0.06·(1 − S((0.01 − d)/0.01)) (망치 턱이 걸쇠 위로 올라서면 걸쇠가 다시 들어옴)
+ */
+export function rBackOfD(d: number): number {
+  if (d > 0.16) return 0;
+  if (d > 0.1) return 0.16 - d;
+  if (d > 0.01) return 0.06;
+  return 0.06 * (1 - S((0.01 - d) / 0.01));
+}
+
 export type P3 = [number, number, number];
 
 export const WIRE_A: P3[] = [

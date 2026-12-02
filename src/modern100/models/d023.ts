@@ -616,7 +616,9 @@ export default function buildD023(): ModernModel {
     labs.push({ w, stage, vis, place: place ? () => place(w) : undefined });
     return w;
   };
-  const nearOn = (): boolean => st.kN > 0.5 && st.q < 0.02;
+  // 조작 중(simOn)이면 꽃은 바닥 안(ox ≥ FLOWER_MIN_OX)에 있을 때만 보인다
+  let simOn = false;
+  const nearOn = (): boolean => st.kN > 0.5 && st.q < 0.02 && (!simOn || st.ox >= K.FLOWER_MIN_OX);
   const farOn = (): boolean => st.kF > 0.5;
   const focusOn = (): boolean => (st.kN > 0.5 && st.xIN <= 1.903) || (st.kF > 0.5 && st.xIF <= 1.903);
   const focusX = (): number => Math.max(1.55, Math.min(1.75, st.kN > 0.5 ? st.xIN : st.xIF));
@@ -647,6 +649,31 @@ export default function buildD023(): ModernModel {
   // ───────────── 상태와 그리기 ─────────────
   let tm = 0;
   let stage = 0;
+  // ───────────── 조작 상태 ─────────────
+  // 「거리」: 물체까지의 거리(0 꽃 ~ 100% 아주 먼 산). 물체가 움직이면 빛이 모이는 자리가 바뀌어 사진이 흐려지고, 제어가 잠시 뒤 코일의 전류를 바꾼다.
+  // 렌즈는 코일의 힘과 판 용수철의 힘이 같은 자리(s = sN·u, 렌즈의 무게는 아주 작다고 봄)에 있으니, 전류가 시간에 따라 이어져 바뀌면 렌즈도 이어서 움직인다.
+  // 조작을 끝내면 물체를 꽃(거리 가까움) 또는 먼 산으로 돌려 놓고 전류까지 맞춘 뒤, 자동 움직임의 같은 모습(c = 0 또는 6.8)으로 잇는다.
+  const man = K.newMan();
+  let manual = false;
+  let lastSpeed = 1;
+  const SUB = 1 / 60;
+  const handover = (): void => {
+    simOn = false;
+    manual = false;
+    tm = man.v >= 50 ? 6.8 : 0; // c 6.8: 먼 산이 또렷하고 꽃은 치워짐 / c 0: 꽃이 또렷함
+  };
+  const advance = (span: number): void => {
+    if (!(span > 0)) return;
+    const n = Math.min(900, Math.max(1, Math.ceil(span / SUB)));
+    const h = span / n;
+    for (let i = 0; i < n; i++) {
+      K.stepMan(man, h);
+      if (!manual && K.manSettled(man)) {
+        handover();
+        return;
+      }
+    }
+  };
   const M4 = new THREE.Matrix4();
   const Q0 = new THREE.Quaternion();
   const V = new THREE.Vector3();
@@ -670,7 +697,8 @@ export default function buildD023(): ModernModel {
   };
 
   const apply = (): void => {
-    K.state(tm, st);
+    if (simOn) K.manFill(man, st);
+    else K.state(tm, st);
     const { u, s, xL, kN, kF } = st;
     const set = stage === 0 ? whole : half;
     whole.mover.position.x = xL;
@@ -683,10 +711,11 @@ export default function buildD023(): ModernModel {
     wholeG.visible = stage === 0;
     halfG.visible = stage >= 1;
     screenG.visible = stage <= 1;
-    flower.visible = stage <= 1 && st.q < 0.999; // 다 치운 꽃은 숨긴다(먼 산의 빛이 꽃에서 나온 것처럼 보이지 않게)
+    flower.visible = stage <= 1 && (simOn ? st.ox >= K.FLOWER_MIN_OX : st.q < 0.999); // 다 치운 꽃은 숨긴다(먼 산의 빛이 꽃에서 나온 것처럼 보이지 않게)
     rayG.visible = stage <= 1;
     picG.visible = stage <= 1;
     flower.position.z = st.fz;
+    flower.position.x = simOn ? Math.min(0, Math.max(K.FLOWER_MIN_OX - K.X_FLOWER, st.ox - K.X_FLOWER)) : 0; // 조작: 물체가 멀어지면 꽃도 같이 뒤로(−x)
 
     // 빛
     if (stage <= 1) {
@@ -712,13 +741,23 @@ export default function buildD023(): ModernModel {
         nb.visible = onN && stage === 1;
         fa.visible = onF;
         fb.visible = onF && stage === 1;
+        // 물체의 한 점 (ox, A) 에서 렌즈 위 높이 h 로 가는 빛: 화면 왼쪽 끝(−2.1)보다 먼 물체는 −2.1 에서 시작한다(자동 움직임의 꽃은 ox −2.0 이라 같다)
+        const ox = st.ox;
+        const xs0 = Math.max(ox, K.X_FAR);
+        const ys0 = A + (h * (xs0 - ox)) / (xL - ox);
         if (onN) {
-          putSeg(na, K.X_FLOWER, A, Math.min(xL, clip), clipY(K.X_FLOWER, A, xL, y), 0.014);
+          putSeg(na, xs0, ys0, Math.min(xL, clip), clipY(xs0, ys0, xL, y), 0.014);
           if (stage === 1) putSeg(nb, xL, y, xe, K.rayY(h, xL, st.bN, xe), 0.014);
         }
         if (onF) {
-          putSeg(fa, K.X_FAR, y, Math.min(xL, clip), y, 0.014);
-          if (stage === 1) putSeg(fb, xL, y, xe, K.rayY(h, xL, K.F, xe), 0.014);
+          if (simOn) {
+            // 조작 중 먼 쪽(파랑) 빛도 같은 물체의 빛이다(거리 90~100% 에서 주황과 겹쳐 바뀐다)
+            putSeg(fa, xs0, ys0, Math.min(xL, clip), clipY(xs0, ys0, xL, y), 0.014);
+            if (stage === 1) putSeg(fb, xL, y, xe, K.rayY(h, xL, st.bN, xe), 0.014);
+          } else {
+            putSeg(fa, K.X_FAR, y, Math.min(xL, clip), y, 0.014);
+            if (stage === 1) putSeg(fb, xL, y, xe, K.rayY(h, xL, K.F, xe), 0.014);
+          }
         }
       }
       // 빛이 모이는 점: 센서 앞이면 공, 센서 뒤면 점선과 속이 빈 고리
@@ -765,7 +804,7 @@ export default function buildD023(): ModernModel {
 
     // 꽃을 옮기는 손(보라): 1.5~3.0 은 −z 로, 8.0~9.5 는 +z 로 민다. 촉의 끝이 화분의 면(z ± 0.14)에 닿는다
     let push = 0;
-    if (stage <= 1) {
+    if (stage <= 1 && !simOn) {
       if (st.c > 1.5 && st.c < 3.0) push = -1;
       else if (st.c > 8.0 && st.c < 9.5) push = 1;
     }
@@ -807,10 +846,26 @@ export default function buildD023(): ModernModel {
     const out: MovementNote[] = [];
     const changing = !(st.kN > 0.5 || st.kF > 0.5);
     const rb = st.kN > 0.5 ? st.rbN : st.rbF;
-    out.push({ label: '찍는 물체', value: st.kN > 0.5 ? '가까운 꽃' : st.kF > 0.5 ? '아주 먼 산' : '물체를 바꾸는 중' });
-    out.push({ label: '사진', value: changing ? '기다림' : rb < 0.003 ? '또렷함' : '흐림' });
+    if (simOn) {
+      const dd = K.distOf(man.v);
+      out.push({ label: '찍는 물체', value: st.kF > 0.5 ? '아주 먼 산' : st.ox >= K.FLOWER_MIN_OX ? '가까운 꽃' : '꽃보다 멀리 있는 물체' });
+      out.push({ label: '물체까지 거리', value: man.v >= 99.5 ? '아주 멀리(끝없이 멀리)' : `가장 가까운 꽃의 ${(dd / K.D_MIN).toFixed(1)}배` });
+      out.push({ label: '사진', value: rb < 0.003 ? '또렷함' : '흐림' });
+    } else {
+      out.push({ label: '찍는 물체', value: st.kN > 0.5 ? '가까운 꽃' : st.kF > 0.5 ? '아주 먼 산' : '물체를 바꾸는 중' });
+      out.push({ label: '사진', value: changing ? '기다림' : rb < 0.003 ? '또렷함' : '흐림' });
+    }
     out.push({ label: '코일의 전류', value: `${Math.round(100 * st.u)}%` });
     out.push({ label: '렌즈가 앞으로 나온 거리', value: `${Math.round(100 * st.u)}%` });
+    if (manual) {
+      out.push({
+        label: '조작',
+        value:
+          '물체까지 거리를 바꾸면 빛이 모이는 자리가 달라져 사진이 먼저 흐려져요. 그러면 제어가 코일의 전류를 바꾸고, 코일의 힘과 판 용수철의 힘이 같아지는 자리에서 렌즈가 멈춰요. 이 모형에서는 물체가 가까울수록 전류를 크게 해요. 꽃은 바닥 밖으로 멀어지면 숨기고 빛만 그렸어요.'
+      });
+    } else if (simOn) {
+      out.push({ label: '조작', value: '조작을 끝냈어요. 렌즈가 자리를 찾으면 자동 움직임으로 돌아가요.' });
+    }
     if (stage === 2) out.push({ label: '두 힘', value: st.u < 0.01 ? '둘 다 0' : '크기가 같고 방향은 반대' });
     out.push({
       label: '원리',
@@ -839,9 +894,40 @@ export default function buildD023(): ModernModel {
       { id: 'force', label: '힘의 균형', hint: '멈춘 자리에서는 코일의 힘과 판 용수철의 힘이 같아요. 두 화살표의 길이를 비교하세요.', view: views[2]! }
     ],
     setStage,
+    controls: [{ id: 'dist', label: '거리', min: 0, max: 100, step: 1, value: 0, unit: '%' }],
+    presets: [
+      { label: '가까이', values: { dist: 0 } },
+      { label: '가운데', values: { dist: 50 } },
+      { label: '멀리', values: { dist: 100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'dist') return;
+      if (!simOn) {
+        K.state(tm, st);
+        K.startMan(man, st);
+        simOn = true;
+      }
+      manual = true;
+      man.vT = Math.max(0, Math.min(100, v));
+      // 멈춰 있을 때는 값이 바로 듣게, 물체와 전류가 목표에 닿을 때까지 같은 식으로 이어서 푼다
+      if (lastSpeed <= 0) advance(8);
+      apply();
+    },
+    resetControls(): void {
+      if (!simOn) return;
+      manual = false;
+      man.vT = man.v >= 50 ? 100 : 0;
+      if (lastSpeed <= 0) advance(8);
+      else if (K.manSettled(man)) handover();
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      lastSpeed = speed;
+      const span = dt * speed;
+      if (simOn) advance(span);
+      else tm += span;
       apply();
     },
     view: views[0]!,

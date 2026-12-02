@@ -512,6 +512,104 @@ export default function buildD011(): ModernModel {
   const Y_AXIS = new THREE.Vector3(0, 1, 0);
   const dOut = [0, 0, 0, 0, 0];
 
+  // ───────────── 조작 상태 ─────────────
+  // 「자루」 누른 깊이 D(0~100%) = 손이 잡은 자루의 높이. 막대의 각 ψ = 2π·D(= 2π × 누른 거리 ÷ 피치)로 자동 움직임과 같은 부품을 돌린다.
+  // 걸레의 각 Θ·빠르기 ω 는 시간에 이어지는 값이라 조작 중에도 걸음마다 이어서 센다(막대가 걸레를 앞지르려 할 때만 톱니가 밀고, 아니면 관성으로 느려짐).
+  const VMAX = 5.5; // 손이 막대를 돌리는 가장 빠른 빠르기(rad/초) — 자동 움직임의 누르는 빠르기(4~6)와 비슷하게
+  const SUB = 1 / 120;
+  const man = { psi: 0, theta: 0, omega: 0, engaged: false, vel: 0, f: 0 };
+  const pose = { psi: 0, theta: 0, f: 0 }; // 방금 그린 장면(자동 ↔ 조작을 이을 때 쓴다)
+  const blend = { on: false, t0: 0, psi: 0, th: 0, f: 0 };
+  const BLEND_D = 0.8;
+  let manual = false;
+  let rodCtl = 0;
+  let lastSpeed = 1;
+  // 조작 중의 물방울: 미리 만든 150개를 돌려 쓴다(새 객체 없음)
+  const mdrops: K.Drop[] = [];
+  for (let i = 0; i < K.DROPS; i++) mdrops.push({ tau: 1e9, omega: 0, a: 0, y: 0.77, sx: 0, sz: 0, dx: 0, dz: 0, speed: 1, dw: 1, wx: 0, wz: 0, yHit: 0 });
+  let mdi = 0;
+  let mdj = 0;
+  let spawnAcc = 0;
+
+  /** 걸레가 관성으로 도는 한 걸음: 일정하게 느려지고, 그만큼 모인 물도 는다 */
+  const coastStep = (h: number): void => {
+    const om = man.omega;
+    if (om <= 0) return;
+    const nom = Math.max(0, om - K.ALPHA * h);
+    const dth = nom > 0 ? ((om + nom) / 2) * h : (om * om) / (2 * K.ALPHA);
+    man.theta += dth;
+    man.omega = nom;
+    man.f = Math.min(1, man.f + dth / (12 * Math.PI));
+  };
+  /** 손이 막대를 목표 각 쪽으로 돌린 한 걸음(maxD 이내). 올리는 쪽은 걸레와 이어지지 않는다 */
+  const rodStep = (tgt: number, h: number, maxD: number): void => {
+    const d = Math.max(-maxD, Math.min(maxD, tgt - man.psi));
+    const psiOld = man.psi;
+    man.psi = psiOld + d;
+    man.vel = d / h;
+    man.engaged = false;
+    if (d > 1e-12) {
+      // 멈춤쇠가 기대고 있는 톱니(Φ = Θ − ψ 가 톱니 간격의 정수배): 막대가 걸레를 앞지르면 그 톱니가 걸레를 밀어 올린다
+      const lock = Math.floor((man.theta - psiOld) / K.DELTA + 1e-9) * K.DELTA;
+      const need = man.psi + lock;
+      if (man.theta < need) {
+        man.theta = need;
+        man.omega = Math.max(man.omega, d / h);
+        man.engaged = true;
+      }
+    }
+  };
+  const spawnDrop = (): void => {
+    const d = mdrops[mdi]!;
+    mdi = (mdi + 1) % K.DROPS;
+    const om = man.omega;
+    const speed = K.R0 * om;
+    const db = K.SB / speed;
+    const thB = K.coast(man.theta, om, db); // 바구니 살에 닿을 때의 걸레 각(관성으로 가정)
+    const a = thB + 7.5 * DEG + 15 * DEG * ((7 * mdj) % 24) - K.AB;
+    const y = mdj % 2 === 0 ? 0.77 : 0.84;
+    mdj++;
+    const dw = K.SW / speed;
+    d.tau = tm;
+    d.omega = om;
+    d.a = a;
+    d.y = y;
+    d.sx = K.R0 * Math.cos(a);
+    d.sz = -K.R0 * Math.sin(a);
+    d.dx = -Math.sin(a);
+    d.dz = -Math.cos(a);
+    d.speed = speed;
+    d.dw = dw;
+    d.wx = d.sx + d.dx * K.SW;
+    d.wz = d.sz + d.dz * K.SW;
+    d.yHit = y - 0.25 * dw * dw;
+  };
+  const startManual = (): void => {
+    manual = true;
+    blend.on = false;
+    man.psi = pose.psi;
+    man.theta = pose.theta;
+    man.omega = W.omega;
+    man.engaged = false;
+    man.vel = 0;
+    man.f = pose.f;
+    rodCtl = 0;
+    spawnAcc = 0;
+    for (const d of mdrops) d.tau = 1e9;
+  };
+  const backToAuto = (): void => {
+    if (!manual) return;
+    manual = false;
+    tm = 0; // 한 주기의 처음(막대·걸레·물이 모두 처음 자세)으로 부드럽게 잇는다
+    blend.on = true;
+    blend.t0 = 0;
+    blend.psi = man.psi;
+    // 걸레는 앞(원래 도는 쪽)으로만 가서 처음 자세에 닿는다: 지금 각과 같은 모양에서 e(0 이상, 2π 미만)만큼만 더 돈다
+    blend.th = -K.mod(-man.theta, K.TWO_PI);
+    blend.f = man.f;
+    rodCtl = 0;
+  };
+
   const setStageVis = (): void => {
     const s = stage;
     handleG.visible = s <= 1;
@@ -537,20 +635,49 @@ export default function buildD011(): ModernModel {
   const apply = (): void => {
     const c = K.mod(tm, K.T);
     cNow = c;
-    const psi = K.psi(c);
+    let psi: number;
+    let u: number;
+    let dp: number;
+    let f: number;
+    if (manual) {
+      psi = man.psi;
+      W.theta = man.theta;
+      W.omega = man.omega;
+      W.engaged = man.engaged;
+      const xx = (man.theta - psi) / K.DELTA;
+      const fr = xx - Math.floor(xx + 1e-9);
+      u = man.engaged || fr < 0 ? 0 : fr;
+      dp = man.vel;
+      f = man.f;
+    } else {
+      psi = K.psi(c);
+      K.wheel(c, W);
+      u = K.pawlU(c, W);
+      dp = K.dpsi(c);
+      f = K.waterF(c);
+      if (blend.on) {
+        const r = 1 - K.sm(blend.t0, blend.t0 + BLEND_D, tm);
+        if (r <= 0) blend.on = false;
+        else {
+          psi = Math.max(0, Math.min(K.TWO_PI, psi + blend.psi * r));
+          W.theta += blend.th * r;
+          f += blend.f * r;
+        }
+      }
+    }
     const x = (K.P * psi) / K.TWO_PI;
-    K.wheel(c, W);
-    const u = K.pawlU(c, W);
+    pose.psi = psi;
+    pose.theta = W.theta;
+    pose.f = f;
     cur.x = x;
     cur.psi = psi;
-    cur.dpsi = K.dpsi(c);
+    cur.dpsi = dp;
     cur.omega = W.omega;
     cur.engaged = W.engaged;
 
     handleG.position.y = -x;
     rodG.rotation.y = wrap2pi(psi);
     mopG.rotation.y = wrap2pi(W.theta);
-    const dp = cur.dpsi;
     pressArrow.visible = dp > 1e-9;
     liftArrow.visible = dp < -1e-9;
 
@@ -587,7 +714,6 @@ export default function buildD011(): ModernModel {
     }
 
     // 물과 수면의 가장자리
-    const f = K.waterF(c);
     const h = K.waterH(f);
     waterFull.scale.y = h;
     waterHalf.scale.y = h;
@@ -597,9 +723,11 @@ export default function buildD011(): ModernModel {
     // 물방울(3단계)
     if (stage === 3) {
       const top = K.WATER_Y0 + h;
+      const dl = manual ? mdrops : drops;
+      const tt = manual ? tm : c;
       for (let i = 0; i < K.DROPS; i++) {
-        const d = drops[i]!;
-        K.dropAt(d, c, top, dOut);
+        const d = dl[i]!;
+        K.dropAt(d, tt, top, dOut);
         const k = dOut[3]!;
         tmpP.set(dOut[0]!, dOut[1]!, dOut[2]!);
         tmpQ.identity();
@@ -654,6 +782,7 @@ export default function buildD011(): ModernModel {
     } else {
       out.push({ label: '원리', value: '물방울은 걸레를 떠나는 순간의 방향으로 곧게 가려고 해요. 그래서 바구니 틈을 지나 통 벽에 닿아요' });
     }
+    if (manual) out.push({ label: '조작', value: '자루를 누른 깊이만큼 막대가 돌아요. 누를 때만 클러치가 걸레를 밀고, 올릴 때는 막대만 거꾸로 돌고 멈춤쇠가 톱니를 타 넘어요. 여러 번 누르면 걸레가 같은 쪽으로 쌓여 돌고, 손을 떼면 관성으로 조금 더 돌다 멈춰요' });
     out.push({ label: '메모', value: '두 번째와 세 번째에는 더 빠르게 눌러서 걸레가 점점 빨라져요. 회전은 느리게, 물방울은 크게 그렸어요. 물방울이 날 때 아래로 떨어지는 정도도 줄였어요' });
     out.push({ label: '메모', value: '클러치의 모양과 자리는 제품마다 달라요. 멈춤쇠와 톱니를 쓰고 걸레 판 위에 둔 모양을 골랐고, 톱니와 멈춤쇠의 수를 줄였어요' });
     out.push({ label: '메모', value: '자루는 짧게 그렸어요. 클러치와 물의 길에서는 자루를 잘라 냈고, 되풀이할 때마다 통을 비우고 걸레를 다시 적셔요' });
@@ -670,9 +799,52 @@ export default function buildD011(): ModernModel {
       { id: 'water', label: '물의 길', hint: '물방울은 걸레를 떠난 뒤 곧게 가요. 바구니 틈을 지나 통 벽에 닿고, 흘러내려 모이는 길을 따라가 보세요.', view: { pos: [0, 3.45, 1.85], target: [0, 0.8, 0.05] } }
     ],
     setStage,
+    controls: [{ id: 'rod', label: '자루 누른 깊이', min: 0, max: 100, step: 1, value: 0, unit: '%' }],
+    presets: [
+      { label: '반쯤 누르기', values: { rod: 50 } },
+      { label: '끝까지 누르기', values: { rod: 100 } },
+      { label: '올리기', values: { rod: 0 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'rod') return;
+      if (!manual) startManual();
+      rodCtl = Math.max(0, Math.min(100, v));
+      // 멈춰 있을 때는 목표까지 바로, 움직이는 중에는 한 번에 0.6 rad 까지만 돌리고 나머지는 update 가 이어서 돌린다
+      const gap = Math.abs((K.TWO_PI * rodCtl) / 100 - man.psi);
+      const maxD = lastSpeed > 0 ? 0.6 : 1e9;
+      const d = Math.min(gap, maxD);
+      rodStep((K.TWO_PI * rodCtl) / 100, Math.max(0.02, d / VMAX), maxD);
+      apply();
+    },
+    resetControls(): void {
+      backToAuto();
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      lastSpeed = speed;
+      const span = dt * speed;
+      tm += span;
+      if (manual && span > 0) {
+        const n = Math.min(60, Math.max(1, Math.ceil(span / SUB)));
+        const h = span / n;
+        const tgt = (K.TWO_PI * rodCtl) / 100;
+        for (let i = 0; i < n; i++) {
+          coastStep(h);
+          rodStep(tgt, h, VMAX * h);
+          if (stage === 3) {
+            if (man.omega > 0.5) {
+              spawnAcc += man.omega * h;
+              for (let k = 0; k < 2 && spawnAcc >= 1 / 3; k++) {
+                spawnDrop();
+                spawnAcc -= 1 / 3;
+              }
+              if (spawnAcc > 1 / 3) spawnAcc = 1 / 3;
+            } else spawnAcc = 0;
+          }
+        }
+      }
       apply();
     },
     view: { pos: [1.6, 3.5, 4.7], target: [0, 1.5, 0] },

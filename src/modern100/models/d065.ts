@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
 import { floorStand, leaderTo, setMM, tag } from '../../mm507/kit';
-import { glow, paint } from '../../models/materials';
+import { glow, paint, plastic } from '../../models/materials';
 import { lathe, merge, mesh, tubeProfile } from '../../models/parts/geom';
 import { boxGeo, cylGeo, named } from '../kit/k001b';
 import type { ModernModel } from '../types';
@@ -169,6 +169,37 @@ export default function buildD065(): ModernModel {
     setMM(ln, { kind: 'flow' });
     g.add(ln);
   }
+
+  // 직접 조종할 때는 로봇이 가운데 머물고 바닥이 흐른다: 같은 색의 판에 0.8 마다 밝은 가로줄을 그린 무늬를 입힌다(자동 움직임에서는 숨긴다)
+  const PERIOD = 0.8;
+  const floorTex = ((): THREE.CanvasTexture => {
+    const cv = document.createElement('canvas');
+    cv.width = 128;
+    cv.height = 16;
+    const cx = cv.getContext('2d')!;
+    cx.fillStyle = '#7f9cae';
+    cx.fillRect(0, 0, 128, 16);
+    cx.fillStyle = '#a7bfcd';
+    cx.fillRect(0, 0, 10, 16);
+    const t = new THREE.CanvasTexture(cv);
+    t.wrapS = THREE.RepeatWrapping;
+    t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(4 / PERIOD, 1);
+    t.anisotropy = 4;
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const floorGeo = new THREE.PlaneGeometry(4, 2.3);
+  floorGeo.rotateX(-Math.PI / 2);
+  floorGeo.translate(0, 0.2008, 0);
+  const floorMat = plastic(0xffffff, { grain: false, roughness: 0.92 });
+  floorMat.map = floorTex;
+  floorMat.transparent = true;
+  floorMat.needsUpdate = true;
+  const floorScroll = named(mesh(floorGeo, floorMat), 'floorScroll');
+  floorScroll.castShadow = false;
+  floorScroll.visible = false;
+  g.add(floorScroll);
 
   // 출발선(2 단계): 두 절반의 실제 출발 자리
   const startG = named(new THREE.Group(), 'startLines');
@@ -379,6 +410,10 @@ export default function buildD065(): ModernModel {
   const arcTorque = makeArc('wheelTorque', GREEN);
   const arcReact = makeArc('bodyReaction', RED);
   g.add(arcTorque.grp, arcReact.grp);
+  // 손가락으로 몸을 미는 힘(조작, 어느 단계에서나): 짐의 뒷면에서 앞(+x)으로
+  const pushArrow = makeArrowX('pushHand', HAND);
+  pushArrow.grp.visible = false;
+  g.add(pushArrow.grp);
 
   // ───────────── 이름표 ─────────────
   interface TagDef {
@@ -403,7 +438,8 @@ export default function buildD065(): ModernModel {
     { id: 'torque', stage: 2, text: '바퀴를 돌리는 힘', tip: null, k: 0.6 },
     { id: 'react', stage: 2, text: '몸이 받는 반작용', tip: null, k: 0.6 },
     { id: 'start0', stage: 2, text: '출발선', tip: 'tipStart0', k: 0.7 },
-    { id: 'start1', stage: 2, text: '출발선', tip: 'tipStart1', k: 0.7 }
+    { id: 'start1', stage: 2, text: '출발선', tip: 'tipStart1', k: 0.7 },
+    { id: 'push', stage: -1, text: '손으로 미는 힘', tip: null, k: 0.6 }
   ];
   const noLeader = named(new THREE.Group(), 'noLeader');
   g.add(noLeader);
@@ -420,27 +456,111 @@ export default function buildD065(): ModernModel {
   let tm = 0;
   let stage = 0;
   const P = K.newPose();
+  const Pa = K.newPose();
+  const Pb = K.newPose();
   const wp: [number, number, number] = [0, 0, 0];
+  /** 지금 그리는 로봇의 가로 자리(자동 움직임은 P.x, 직접 조종하면 가운데) */
+  let rx = 0;
+  /** 지금 그린 몸의 기울기·바퀴의 빠르기·모터의 돌림힘(notes 가 같은 값을 쓴다) */
+  let dTh = 0;
+  let dV = 0;
+  let dTau = 0;
   /** 몸통 로컬 점 → 세계 */
   const B = (lx: number, ly: number, lz: number, ct: number, st: number): [number, number, number] => {
-    wp[0] = P.x + lx * ct + ly * st;
+    wp[0] = rx + lx * ct + ly * st;
     wp[1] = AXLE_Y - lx * st + ly * ct;
     wp[2] = lz;
     return wp;
   };
 
+  // ───────────── 조작: 가고 싶은 빠르기와 몸 밀기 ─────────────
+  // 직접 조종하면 로봇은 가운데에 머물고 바닥이 흐른다. 같은 두 운동식과 같은 되먹임(k065 의 stepMan)이 시간에 따라 몸과 바퀴를 움직인다.
+  // 조작을 시작하는 순간은 자동 움직임의 지금 자세(θ, θ′, x, v)에서 이어 받고, 끝낼 때는 0.8 초 동안 자동 자세로 부드럽게 잇는다.
+  const man = K.newMan();
+  const BLEND = 0.8;
+  const WRAP = 2 * Math.PI * K.R;
+  let manual = false;
+  let lastSpeed = 0;
+  let vcPct = 0;
+  let dx0 = 0; // 조작을 시작할 때 로봇이 있던 가로 자리(이후 0 으로 옮겨 감)
+  let resumeT = -1;
+  const from = { th: 0, v: 0, tau: 0, x: 0, wa: 0, sx: 0 };
+  const smooth = (w: number): number => w * w * (3 - 2 * w);
+  const wrapPi = (a: number): number => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+  const autoPose = (c: number, o: K.Pose): void => {
+    if (stage === 1) K.balPose(c, o);
+    else K.runPose(c, o);
+  };
+  /** 지금 단계의 자동 자세에서 조작을 시작한다 */
+  const startManual = (): void => {
+    const c = K.mod15(tm);
+    autoPose(c, Pa);
+    autoPose(K.mod15(tm + 0.005), Pb);
+    const thP = Pb.th;
+    autoPose(K.mod15(tm - 0.005), Pb);
+    const om = (thP - Pb.th) / 0.01;
+    K.startMan(man, Pa.th, om, Pa.x, Pa.v);
+    man.vc = (vcPct / 100) * K.VMAX;
+    dx0 = Pa.x;
+    manual = true;
+    resumeT = -1;
+  };
+  /** 조작이 정한 시간만큼 나아간다 */
+  const advance = (span: number): void => {
+    if (!(span > 0)) return;
+    const n = Math.min(900, Math.max(1, Math.ceil(span / (1 / 120))));
+    const h = span / n;
+    for (let i = 0; i < n; i++) K.stepMan(man, h);
+  };
+
   const apply = (): void => {
     const c = K.mod15(tm);
-    if (stage === 1) K.balPose(c, P);
-    else K.runPose(c, P);
-    const th = P.th;
-    const x = P.x;
+    autoPose(c, P);
+    // 그릴 값: 자동이면 표 그대로, 직접 조종이면 조작의 걸음, 자동으로 돌아오는 중이면 둘을 잇는다
+    let th = P.th;
+    let x = P.x;
+    let tauV = P.tau;
+    let wa = -P.x / K.R;
+    let fade = 0; // 흐르는 바닥 무늬의 짙기
+    let sx = 0; // 바닥 무늬가 로봇에 대해 흐른 거리
+    let pushF = 0;
+    let free = false;
+    if (manual) {
+      const sm = smooth(Math.min(1, man.t / BLEND));
+      th = man.th;
+      x = dx0 * (1 - sm);
+      tauV = man.tau;
+      wa = -(man.x % WRAP) / K.R;
+      sx = man.x - x;
+      fade = sm;
+      pushF = man.F;
+      free = true;
+    } else if (resumeT >= 0) {
+      const w = Math.max(0, Math.min(1, (tm - resumeT) / BLEND));
+      if (w >= 1) resumeT = -1;
+      else {
+        const sm = smooth(w);
+        th = from.th + (P.th - from.th) * sm;
+        x = from.x + (P.x - from.x) * sm;
+        tauV = from.tau + (P.tau - from.tau) * sm;
+        wa = from.wa + wrapPi(-P.x / K.R - from.wa) * sm;
+        sx = from.sx;
+        fade = 1 - sm;
+        free = true;
+      }
+    }
+    rx = x;
+    floorScroll.visible = free;
+    if (free) {
+      floorMat.opacity = fade;
+      floorTex.offset.x = (((sx / PERIOD) % 1) + 1) % 1;
+    }
     const ct = Math.cos(th);
     const st = Math.sin(th);
     robot.position.x = x;
     body.rotation.z = -th;
-    wheelF.rotation.z = -x / K.R;
-    wheelB.rotation.z = -x / K.R;
+    wheelF.rotation.z = wa;
+    wheelB.rotation.z = wa;
 
     // 단계별 보이기
     shellG.visible = stage === 0;
@@ -448,7 +568,7 @@ export default function buildD065(): ModernModel {
     massMark.visible = stage === 2;
     massLine.visible = stage === 2;
     supportRoot.visible = stage === 2;
-    startG.visible = stage === 2;
+    startG.visible = stage === 2 && !free;
     dotsSense.visible = stage === 1;
     dotsMotor.visible = stage === 1;
 
@@ -466,7 +586,10 @@ export default function buildD065(): ModernModel {
     }
 
     // 손으로 받치는 힘: 몸통 로컬 (sign(θ)·0.26, 1.35, 0.30) 이 끝, 방향은 기운 쪽의 반대
-    const handOn = stage === 1 && P.hand;
+    dTh = th;
+    dTau = tauV;
+    dV = free ? (manual ? man.v : from.v + (P.v - from.v) * smooth(Math.max(0, Math.min(1, (tm - resumeT) / BLEND)))) : P.v;
+    const handOn = stage === 1 && P.hand && !free;
     hand.grp.visible = handOn;
     let hx = 0;
     let hy = 0;
@@ -483,22 +606,41 @@ export default function buildD065(): ModernModel {
     }
 
     // 모터가 바퀴를 돌리는 힘(초록)과 몸이 받는 반작용(빨강): 세계에 두고 몸통의 기울기를 넣지 않는다
-    const tauOn = stage === 2 && Math.abs(P.tau) > 0.06;
+    const tauOn = stage === 2 && Math.abs(tauV) > 0.06;
     arcTorque.grp.visible = tauOn;
     arcReact.grp.visible = tauOn;
     const k = x < 0 ? 1 : -1;
     if (tauOn) {
-      const span = (40 + 80 * Math.min(1, Math.abs(P.tau))) * K.DEG;
-      const sgn = P.tau > 0 ? 1 : -1;
+      const span = (40 + 80 * Math.min(1, Math.abs(tauV))) * K.DEG;
+      const sgn = tauV > 0 ? 1 : -1;
       arcTorque.set(x, AXLE_Y, 0.62, 0.46, k > 0 ? -0.25 : Math.PI + 0.25, span, -sgn);
       arcReact.set(x, AXLE_Y, 0.62, 0.62, k > 0 ? 0.75 : Math.PI - 0.75, span, sgn);
+    }
+
+    // 손가락이 몸을 미는 힘(조작): 짐의 뒷면(몸통 로컬 x −0.285, 높이 PUSH_H, z 0.30)에서 앞으로. 길이 = 0.65·힘/최대(0에서 시작)
+    const pf = pushF / K.PUSH_F;
+    const pushOn = pf > 0.15;
+    pushArrow.grp.visible = pushOn;
+    let pux = 0;
+    let puy = 0;
+    if (pushOn) {
+      const plen = 0.65 * pf;
+      const tipW = B(-0.285, K.PUSH_H, 0.3, ct, st);
+      setArrowX(pushArrow, plen);
+      pushArrow.grp.position.set(tipW[0] - plen, tipW[1], tipW[2]);
+      pux = tipW[0] - plen * 0.5;
+      puy = tipW[1];
     }
 
     // 이름표(모든 이름표의 자리를 매번 정한다)
     const put = (id: string, px: number, py: number, pz: number, vis: boolean): void => {
       const w = tw[id]!;
-      w.position.set(px, py, pz);
-      w.visible = vis && TAGS.find((t) => t.id === id)!.stage === stage;
+      const ts = TAGS.find((t) => t.id === id)!.stage;
+      const on = vis && (ts < 0 || ts === stage);
+      w.visible = on;
+      // 안 보이는 이름표는 로봇 상자 밖(바닥 아래)에 둔다
+      if (on) w.position.set(px, py, pz);
+      else w.position.set(px, -3, pz);
     };
     let q = B(-0.72, 1.35, 0.1, ct, st);
     put('shell', q[0], q[1], q[2], true);
@@ -516,8 +658,9 @@ export default function buildD065(): ModernModel {
     put('support', x + 0.3 * k, 0.04, 0.7, true);
     put('torque', x + 0.8 * k, 0.4, 0.62, tauOn);
     put('react', x + 0.9 * k, 0.98, 0.62, tauOn);
-    put('start0', -SX - 0.55, 0.1, 1.0, P.half === 0);
-    put('start1', SX + 0.55, 0.1, 1.0, P.half === 1);
+    put('start0', -SX - 0.55, 0.1, 1.0, P.half === 0 && !free);
+    put('start1', SX + 0.55, 0.1, 1.0, P.half === 1 && !free);
+    put('push', pux - 0.2, puy + 0.28, 0.3, pushOn);
   };
 
   const setStage = (i: number): void => {
@@ -535,10 +678,32 @@ export default function buildD065(): ModernModel {
 
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    const deg = (P.th * 180) / Math.PI;
-    out.push({ label: '몸의 기울기', value: Math.abs(deg) < 0.5 ? '거의 곧음' : `${P.th > 0 ? '앞쪽 ' : '뒤쪽 '}${Math.abs(deg).toFixed(0)}°` });
+    const deg = (dTh * 180) / Math.PI;
+    out.push({ label: '몸의 기울기', value: Math.abs(deg) < 0.5 ? '거의 곧음' : `${dTh > 0 ? '앞쪽 ' : '뒤쪽 '}${Math.abs(deg).toFixed(0)}°` });
     const s = P.s;
-    if (stage === 1) {
+    if (manual) {
+      const vp = (dV / K.VMAX) * 100;
+      const near = Math.abs(man.vc - dV) < 0.03 && Math.abs(deg) < 1;
+      out.push({
+        label: '지금',
+        value:
+          man.F > 0.05 * K.PUSH_F
+            ? '손가락이 몸을 앞으로 밀고 있음'
+            : near
+              ? Math.abs(man.vc) < 0.03
+                ? '서 있음'
+                : '곧게 서서 일정하게 감'
+              : deg > 1
+                ? '몸이 앞쪽으로 기울어 있음'
+                : deg < -1
+                  ? '몸이 뒤쪽으로 기울어 있음'
+                  : '바퀴로 빠르기를 맞추는 중'
+      });
+      out.push({ label: '바퀴의 움직임', value: Math.abs(dV) < 0.01 ? '멈춤' : dV > 0 ? '앞으로' : '뒤로' });
+      out.push({ label: '지금 빠르기', value: `${vp.toFixed(0)}% (가고 싶은 빠르기 ${((man.vc / K.VMAX) * 100).toFixed(0)}%)` });
+    } else if (resumeT >= 0) {
+      out.push({ label: '지금', value: '자동 움직임으로 돌아가는 중' });
+    } else if (stage === 1) {
       out.push({
         label: '지금',
         value: s < 0.5 ? '서 있음' : s < 1.5 ? '손으로 천천히 기울임' : s < 2.0 ? '손으로 받침' : s < 6.3 ? '바퀴를 움직여 다시 세움' : '서 있음'
@@ -553,8 +718,14 @@ export default function buildD065(): ModernModel {
       out.push({ label: '바퀴의 움직임', value: Math.abs(P.v) < 0.01 ? '멈춤' : P.v > 0 ? '앞으로' : '뒤로' });
     }
     if (stage === 2) {
-      out.push({ label: '모터가 바퀴를 돌리려는 쪽', value: Math.abs(P.tau) < 0.06 ? '거의 없음' : P.tau > 0 ? '앞쪽' : '뒤쪽' });
-      out.push({ label: '몸이 받는 반작용', value: Math.abs(P.tau) < 0.06 ? '거의 없음' : P.tau > 0 ? '반시계 방향(몸을 뒤로)' : '시계 방향(몸을 앞으로)' });
+      out.push({ label: '모터가 바퀴를 돌리려는 쪽', value: Math.abs(dTau) < 0.06 ? '거의 없음' : dTau > 0 ? '앞쪽' : '뒤쪽' });
+      out.push({ label: '몸이 받는 반작용', value: Math.abs(dTau) < 0.06 ? '거의 없음' : dTau > 0 ? '반시계 방향(몸을 뒤로)' : '시계 방향(몸을 앞으로)' });
+    }
+    if (manual) {
+      out.push({
+        label: '조작',
+        value: `가고 싶은 빠르기를 ${((man.vc / K.VMAX) * 100).toFixed(0)}%로 정했어요. 빠르기를 바꾸면 바퀴가 먼저 반대쪽으로 조금 굴러 몸을 기울이고, 그다음 바퀴가 따라가요. 일정한 빠르기에 이르면 곧게 서요. 로봇은 가운데에 있고 바닥이 흘러요.`
+      });
     }
     out.push({ label: '원리', value: principle[stage]! });
     out.push({ label: '메모', value: '저항을 빼고 약 3배 느리게 했어요. 실제로 달릴 때는 공기와 바퀴의 저항 때문에 조금 기울 수 있어요. 기울기와 조절 값은 설명용이에요.' });
@@ -563,7 +734,9 @@ export default function buildD065(): ModernModel {
       value:
         stage === 0
           ? '실제 로봇은 앞뒤뿐 아니라 좌우 바퀴의 빠르기를 다르게 해 돌 수도 있어요. 여기서는 앞뒤로만 움직여요.'
-          : stage === 1
+          : stage === 1 && manual
+            ? '직접 조종할 때는 손으로 기울이는 장면 없이 지금 자세에서 바로 조절해요. 툭 밀기는 손가락으로 몸을 잠깐 미는 것이고, 모터가 바퀴를 세워 두는 힘과 몸통 속의 전선은 그리지 않았어요. 이 로봇을 손으로 억지로 기울이는 실험을 실제 제품에서 따라 하지 마세요.'
+            : stage === 1
             ? '손으로 천천히 기울여 잠시 받치고, 손을 놓은 뒤부터 조절하는 모형이에요. 모터가 바퀴를 세워 두는 힘과 몸통 속의 전선은 그리지 않았어요. 실제 센서는 일정한 간격으로 재며, 한 실험 로봇은 1초에 200번이에요. 이 로봇을 손으로 억지로 기울이는 실험을 실제 제품에서 따라 하지 마세요.'
             : '파란 선은 두 바퀴 사이 받침점의 세로선이고, 자주색 선은 무게 중심의 세로선이에요. 움직이는 중에는 두 선이 다를 수 있어요. 둥근 화살표의 길이는 실제 힘의 크기가 아니에요.'
     });
@@ -579,9 +752,49 @@ export default function buildD065(): ModernModel {
       { id: 'move', label: '출발과 멈춤', hint: '출발할 때 두 힘의 방향을 비교하세요. 무게 중심은 움직이는 동안 받침점의 앞이나 뒤에 있을 수 있어요.', view: { pos: [0.35, 1.6, 4.95], target: [0, 1.13, 0] } }
     ],
     setStage,
+    controls: [{ id: 'speed', label: '빠르기', min: -100, max: 100, step: 5, value: 0, unit: '%' }],
+    presets: [
+      { label: '멈춤', values: { speed: 0 } },
+      { label: '앞으로', values: { speed: 80 } },
+      { label: '뒤로', values: { speed: -80 } },
+      { label: '툭 밀기', values: { push: 1 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'speed' && id !== 'push') return;
+      const wasAuto = !manual;
+      if (wasAuto) startManual();
+      if (id === 'speed') {
+        const nv = Math.max(-100, Math.min(100, v));
+        const d = Math.abs(nv - vcPct) / 100;
+        vcPct = nv;
+        man.vc = (nv / 100) * K.VMAX;
+        // 멈춰 있어도 결과가 바로 보이게: 바뀐 만큼 같은 식으로 미리 나아간다(바퀴가 먼저 반대로 구르고 몸이 기우는 과정)
+        if (lastSpeed <= 0) advance(Math.max(2.4 * d, wasAuto ? 0.4 : 0));
+      } else if (K.tryPush(man) && lastSpeed <= 0) {
+        advance(K.PUSH_T + 0.6);
+      }
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      from.th = man.th;
+      from.v = man.v;
+      from.tau = man.tau;
+      from.x = rx;
+      from.wa = wheelF.rotation.z;
+      from.sx = man.x - rx;
+      manual = false;
+      vcPct = 0;
+      resumeT = lastSpeed > 0 ? tm : -1;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      lastSpeed = speed;
+      const span = dt * speed;
+      tm += span;
+      if (manual) advance(span);
       apply();
     },
     view: { pos: [1.15, 1.95, 5.2], target: [0, 1.22, 0] },

@@ -389,7 +389,7 @@ export default function buildD045(): ModernModel {
   const updRibbon = (S: number): void => {
     for (let k = 0; k <= RIB_N; k++) {
       const z = (1.9 * k) / RIB_N;
-      const x = K.uAtTravel(S - z);
+      const x = bl > 0 ? (1 - bl) * K.uAtTravel(S - z) + bl * pathU : K.uAtTravel(S - z);
       ribPos.setXYZ(2 * k, x - 0.017, 0.306, z);
       ribPos.setXYZ(2 * k + 1, x + 0.017, 0.306, z);
     }
@@ -437,7 +437,7 @@ export default function buildD045(): ModernModel {
   }
   const updCurveSleepers = (tm: number, omega: number): void => {
     for (let i = 0; i < NCS; i++) {
-      const a = -0.25 + K.mod(i * K.SLEEPER_STEP - omega * tm, NCS * K.SLEEPER_STEP);
+      const a = -0.25 + K.mod(i * K.SLEEPER_STEP - (omega * tm + sleeperOff), NCS * K.SLEEPER_STEP);
       const e = cSleepers[i]!;
       e.pv.rotation.y = a;
       e.m.visible = fillPrism(e.m.geometry, a);
@@ -554,6 +554,26 @@ export default function buildD045(): ModernModel {
   let manual = false;
   const st = K.newStraight();
   const cv = K.solveCurve(K.SHIFT_AUTO, K.newCurve());
+  /** 조작과 자동 사이를 0.45초에 걸쳐 잇는 상태: bl = 곧은 길의 조작 자세 섞임(0~1), cv 는 지금 보이는 쏠린 거리(pTgt 로 다가감) */
+  const TRANS = 0.45;
+  let bl = 0;
+  let pTgt = K.SHIFT_AUTO;
+  let sleeperOff = 0;
+  let pathU = 0;
+  const cb = K.newContact();
+  const setP = (p: number): void => {
+    const oldOmega = cv.omega;
+    K.solveCurve(p, cv);
+    sleeperOff += (oldOmega - cv.omega) * tm; // 굽은 길 침목의 각 = Ω·t + off 가 Ω 가 바뀌어도 이어지게
+    refreshCurve();
+  };
+  const stepTransition = (dt: number): void => {
+    const d = Math.min(Math.max(dt, 0), 0.1) / TRANS;
+    const bt = manual ? 1 : 0;
+    bl = bl < bt ? Math.min(bt, bl + d) : Math.max(bt, bl - d);
+    const dp = 100 * d;
+    if (Math.abs(cv.p - pTgt) > 1e-9) setP(cv.p < pTgt ? Math.min(pTgt, cv.p + dp) : Math.max(pTgt, cv.p - dp));
+  };
 
   /** 굽은 길의 값이 바뀔 때만 다시 그리는 것(미리 만든 버퍼를 고쳐 쓴다) */
   const refreshCurve = (): void => {
@@ -582,15 +602,28 @@ export default function buildD045(): ModernModel {
     let spinX: number;
     let wR: K.Side;
     let wL: K.Side;
+    pathU = cv.u;
     if (stage < 2) {
       K.straightAt(tm, st);
-      u = st.c.u;
-      h = st.c.h;
-      phi = st.phi;
-      psi = st.psi;
+      if (bl > 0) {
+        // 조작 중: 바퀴 쌍을 조작 값의 쏠린 거리(굽은 길과 같은 접촉식의 φ, ψ = 0)에 붙잡고 곧은 길을 구른다.
+        // 자동 자세(φ, ψ)에서 조작 자세로 bl(0~1)만큼 잇고, 접촉식은 섞은 φ, ψ 로 다시 풀어 늘 레일에 닿는다
+        phi = (1 - bl) * st.phi + bl * cv.phi;
+        psi = (1 - bl) * st.psi;
+        K.solve(phi, psi, cb);
+        u = cb.u;
+        h = cb.h;
+        wR = cb.R;
+        wL = cb.L;
+      } else {
+        u = st.c.u;
+        h = st.c.h;
+        phi = st.phi;
+        psi = st.psi;
+        wR = st.c.R;
+        wL = st.c.L;
+      }
       spinX = st.spin;
-      wR = st.c.R;
-      wL = st.c.L;
       // 곧은 길에서는 고리 색을 원래대로
       ringMatR.color.set(ORANGE);
       ringMatR.emissive.set(ORANGE);
@@ -632,7 +665,8 @@ export default function buildD045(): ModernModel {
       pushArrow.grp.position.set(u, 1.19, -0.08);
       pushArrow.set(0.72);
       lbPush.position.set(u, 1.19, -1.02);
-      tipPath.position.set(K.uAtTravel(st.S - 0.85), 0.308, 0.85);
+      const ua = K.uAtTravel(st.S - 0.85);
+      tipPath.position.set(bl > 0 ? (1 - bl) * ua + bl * pathU : ua, 0.308, 0.85);
     } else if (stage === 1) {
       updSleepers(str1, st.S);
       barR.position.set(wR.wc, 0, 0);
@@ -667,10 +701,13 @@ export default function buildD045(): ModernModel {
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     if (stage < 2) {
-      out.push({ label: '쏠린 방향', value: Math.abs(st.c.u) < 0.005 ? '가운데' : st.c.u > 0 ? '오른쪽' : '왼쪽' });
-      out.push({ label: '왼쪽의 닿는 반지름(가운데일 때 = 100%)', value: `${r((100 * st.c.L.rc) / K.R0)}%` });
-      out.push({ label: '오른쪽의 닿는 반지름(가운데일 때 = 100%)', value: `${r((100 * st.c.R.rc) / K.R0)}%` });
-      out.push({ label: '축이 도는 방향', value: Math.abs(st.dpsi) < 0.001 ? '그대로' : st.dpsi > 0 ? '왼쪽으로 돎' : '오른쪽으로 돎' });
+      const cc = bl > 0 ? cb : st.c;
+      const dpsi = bl > 0 ? 0 : st.dpsi;
+      out.push({ label: '쏠린 방향', value: Math.abs(cc.u) < 0.005 ? '가운데' : cc.u > 0 ? '오른쪽' : '왼쪽' });
+      out.push({ label: '왼쪽의 닿는 반지름(가운데일 때 = 100%)', value: `${r((100 * cc.L.rc) / K.R0)}%` });
+      out.push({ label: '오른쪽의 닿는 반지름(가운데일 때 = 100%)', value: `${r((100 * cc.R.rc) / K.R0)}%` });
+      out.push({ label: '축이 도는 방향', value: Math.abs(dpsi) < 0.001 ? '그대로' : dpsi > 0 ? '왼쪽으로 돎' : '오른쪽으로 돎' });
+      if (manual) out.push({ label: '조작 중', value: `쏠린 거리 ${r(pTgt)}%에 붙잡아 두었어요. 곧은 길에서는 두 바퀴가 구르는 거리가 달라 미끄러져요.` });
     } else {
       const dDeg = (cv.thO - cv.thI) / DEG;
       out.push({ label: '쏠린 거리(턱이 닿기 조금 전 = 100%)', value: `${r(cv.p)}%` });
@@ -723,19 +760,16 @@ export default function buildD045(): ModernModel {
       { label: '딱 맞게', values: { shift: 70 } },
       { label: '너무 많이', values: { shift: 100 } }
     ],
-    controlStage: 2,
     setControl(id: string, value: number): void {
       if (id !== 'shift') return;
       manual = true;
-      K.solveCurve(value, cv);
-      refreshCurve();
+      pTgt = Math.min(100, Math.max(0, value));
       apply();
     },
     resetControls(): void {
       if (!manual) return;
       manual = false;
-      K.solveCurve(K.SHIFT_AUTO, cv);
-      refreshCurve();
+      pTgt = K.SHIFT_AUTO;
       apply();
     },
     isManual: () => manual,
@@ -743,6 +777,7 @@ export default function buildD045(): ModernModel {
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      stepTransition(dt);
       apply();
     },
     view: views[0]!,

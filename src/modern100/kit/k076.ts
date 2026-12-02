@@ -37,8 +37,8 @@ export const cxOf = (th: number, d: number): number => (d / 2) * -Math.sin(2 * t
 export const cyOf = (th: number, d: number): number => (d / 2) * (Math.cos(2 * th) - 1);
 /** 조작 값(mm 눈금) → d */
 export const dOfValue = (v: number): number => v * D_PER_MM;
-/** 단계별 d: 0·1단계는 늘 0.20, 2단계만 조작 값 */
-export const dFor = (stage: number, value: number): number => (stage === 2 ? dOfValue(value) : D_AUTO);
+/** 모든 단계 같은 d: 조작 값(처음 값 4 mm 는 D_AUTO 0.20 과 같다). stage 는 쓰지 않는다 */
+export const dFor = (_stage: number, value: number): number => dOfValue(value);
 
 /** 방향 a 의 양 끝(a, a + 180°) 가운데 방향 b 에 가까운 끝의 각 */
 export const pickAngle = (a: number, b: number): number => (Math.cos(a - b) >= 0 ? a : a + Math.PI);

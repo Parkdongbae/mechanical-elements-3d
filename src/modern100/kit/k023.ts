@@ -50,8 +50,10 @@ export interface State {
   /** 먼 빛: 모이는 x, 번진 원의 반지름 */
   xIF: number;
   rbF: number;
+  /** 찍는 물체의 한 점의 x(자동 움직임에서는 꽃의 −2.0) */
+  ox: number;
 }
-export const newState = (): State => ({ c: 0, u: 1, s: 0, xL: 0, q: 0, fz: 0, kN: 1, kF: 0, bN: 0, xIN: 0, rbN: 0, xIF: 0, rbF: 0 });
+export const newState = (): State => ({ c: 0, u: 1, s: 0, xL: 0, q: 0, fz: 0, kN: 1, kF: 0, bN: 0, xIN: 0, rbN: 0, xIF: 0, rbF: 0, ox: X_FLOWER });
 
 export function state(t: number, o: State): State {
   const c = mod(t, T);
@@ -74,6 +76,93 @@ export function state(t: number, o: State): State {
   o.rbN = (0.4 * Math.abs(bN - (X_SENSOR - xL))) / bN;
   o.xIF = xL + F;
   o.rbF = (0.4 * Math.abs(F - (X_SENSOR - xL))) / F;
+  o.ox = X_FLOWER;
+  return o;
+}
+
+// ── 조작(2026-12-02): 물체까지 거리 ──
+// 「거리」 v(0~100%): 카메라 앞면(x 0.22)에서 물체까지 d = 2.22 / (1 − v/100). v = 0 이 꽃(d 2.22), v = 100 이 아주 먼 산(d = ∞, 평행한 빛).
+// 초점이 맞는 렌즈 자리: 물체-센서 거리 K = 1.9 − ox = 1.68 + d, 렌즈 뒤 거리 b 는 b² − K·b + f·K = 0 의 작은 뿌리, 렌즈가 나온 거리 s = b − f, 전류 u* = s / sN.
+export const X_FRONT = 0.22;
+export const D_MIN = X_FRONT - X_FLOWER; // 2.22
+export const D_INF = 1e6;
+export const FLOWER_MIN_OX = -2.12; // 이보다 멀면 바닥 밖이라 꽃을 숨긴다
+export const distOf = (v: number): number => (v >= 100 ? D_INF : D_MIN / (1 - v / 100));
+/** 거리 v 의 물체에 초점이 맞는 전류 u* (0~1) */
+export function uFor(v: number): number {
+  if (v >= 100) return 0;
+  const K = X_SENSOR - X_FRONT + distOf(v);
+  const b = (2 * F * K) / (K + Math.sqrt(K * K - 4 * F * K));
+  return clamp01((b - F) / S_N);
+}
+export const kNOf = (v: number): number => 1 - S((v - 90) / 10);
+export const kFOf = (v: number): number => S((v - 90) / 10);
+
+const V_RATE = 70; // 물체가 멀어지거나 가까워지는 빠르기(%/초)
+const TAU_SENSE = 0.3; // 흐린 정도를 읽고 판단하는 데 걸리는 시간(초)
+const TAU_I = 0.15; // 전류가 따라가는 시간(초)
+const I_RATE = 0.5; // 전류가 바뀌는 가장 빠른 빠르기(1/초)
+const Z_RATE = 1.25; // 비켰던 꽃이 돌아오는 빠르기(1/초)
+const K_RATE = 3.5; // 빛의 진하기가 바뀌는 빠르기(1/초)
+
+export interface Man {
+  /** 물체의 지금 거리(%), 학생이 정한 거리(%) */
+  v: number;
+  vT: number;
+  /** 제어가 읽은 목표 전류, 지금 전류 */
+  sens: number;
+  u: number;
+  fz: number;
+  kN: number;
+  kF: number;
+}
+export const newMan = (): Man => ({ v: 0, vT: 0, sens: 1, u: 1, fz: 0, kN: 1, kF: 0 });
+/** 자동 움직임의 지금 값 o 에서 이어 시작한다 */
+export function startMan(m: Man, o: State): void {
+  m.v = o.kF > o.kN || o.q >= 0.999 ? 100 : 0;
+  m.vT = m.v;
+  m.u = o.u;
+  m.sens = o.u;
+  m.fz = o.fz;
+  m.kN = o.kN;
+  m.kF = o.kF;
+}
+const toward = (x: number, t: number, step: number): number => (Math.abs(t - x) <= step ? t : x + Math.sign(t - x) * step);
+export function stepMan(m: Man, h: number): void {
+  m.v = toward(m.v, m.vT, V_RATE * h);
+  const us = uFor(m.v);
+  m.sens += (us - m.sens) * (1 - Math.exp(-h / TAU_SENSE));
+  if (Math.abs(us - m.sens) < 2e-4) m.sens = us;
+  const du = Math.max(-I_RATE * h, Math.min(I_RATE * h, (m.sens - m.u) * (1 - Math.exp(-h / TAU_I))));
+  m.u = clamp01(m.u + du);
+  if (Math.abs(m.sens - m.u) < 2e-4) m.u = m.sens;
+  m.fz = toward(m.fz, 0, Z_RATE * h);
+  m.kN = toward(m.kN, kNOf(m.v), K_RATE * h);
+  m.kF = toward(m.kF, kFOf(m.v), K_RATE * h);
+}
+/** 모든 값이 목표에 닿았는가(자동 움직임으로 돌아갈 수 있다) */
+export const manSettled = (m: Man): boolean =>
+  m.v === m.vT && m.sens === uFor(m.v) && m.u === m.sens && m.fz === 0 && m.kN === kNOf(m.v) && m.kF === kFOf(m.v);
+/** 조작 상태 m 의 모든 값을 o 에 채운다(자동 움직임의 state 와 같은 식) */
+export function manFill(m: Man, o: State): State {
+  o.c = 0;
+  o.u = m.u;
+  const s = S_N * m.u;
+  o.s = s;
+  const xL = X_LENS0 - s;
+  o.xL = xL;
+  o.fz = m.fz;
+  o.q = -m.fz / 1.25;
+  o.kN = m.kN;
+  o.kF = m.kF;
+  const ox = X_FRONT - distOf(m.v);
+  o.ox = ox;
+  const bN = 1 / (1 / F - 1 / (xL - ox));
+  o.bN = bN;
+  o.xIN = xL + bN;
+  o.rbN = (0.4 * Math.abs(bN - (X_SENSOR - xL))) / bN;
+  o.xIF = o.xIN;
+  o.rbF = o.rbN;
   return o;
 }
 

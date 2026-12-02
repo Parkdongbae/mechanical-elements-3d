@@ -223,12 +223,67 @@ export default function buildD007(): ModernModel {
   const tmpQ = new THREE.Quaternion();
   const tmpSc = new THREE.Vector3();
 
+  // ───────────── 조작: 단추를 누른 깊이(%) ─────────────
+  // 같은 부품·같은 식(s·d·r·e)을 쓰되 s 를 학생이 정한다. 망치는 걸쇠가 풀리는 순간(s ≥ 0.30)에 한 번 떨어지고,
+  // 다시 걸리려면 손을 완전히 떼어야 한다(s = 0). 불꽃은 망치가 결정을 때린 그 순간부터 0.28초만.
+  const CTL0 = { press: 0 };
+  const ctl = { press: CTL0.press };
+  let manual = false;
+  let fired = false; // 걸쇠가 풀려 망치가 내려간 뒤(아직 완전히 떼지 않음)
+  let tf = -10; // 걸쇠가 풀린 시각
+  let pending = false; // 때리는 순간(tf + 0.1)을 아직 판정하지 않음
+  let hitT = -1; // 망치가 결정을 때린 시각(때리지 못했으면 −1). 불꽃·전류 점·결정 눌림의 기준
+  let dir = 0; // 마지막으로 누른(+1) 또는 뗀(−1) 방향
+  let lifted = false; // 풀린 뒤에 단추를 한 번이라도 올렸는가
+  let lastSpeed = 1;
+
+  const stepManual = (s: number): void => {
+    if (!fired) {
+      if (s >= K.S_FIRE - 1e-9) {
+        fired = true;
+        // 재생이 멈춰 있으면 시간이 흐르지 않으므로 망치가 이미 결정 위에 닿은 자세로 둔다
+        tf = lastSpeed > 0 ? tm : tm - 0.1;
+        pending = true;
+        hitT = -1;
+        lifted = false;
+      }
+    } else if (s <= 1e-9) fired = false;
+    if (fired && pending && tm >= tf + 0.1 - 1e-9) {
+      pending = false;
+      if (s >= 0.27 - 1e-9) hitT = tf + 0.1;
+    }
+  };
+
   const apply = (): void => {
-    const p = K.mod(tm, K.T);
-    const s = K.sOf(p);
-    const d = K.dOf(p, s);
-    const e = K.eOf(p);
-    const r = K.rOf(p, s, d);
+    let p = 0;
+    let s: number;
+    let d: number;
+    let e: number;
+    let r: number;
+    let sparkU: number; // 때린 뒤 흐른 시간(때리지 않았으면 음수)
+    if (manual) {
+      s = (ctl.press / 100) * K.S_MAX;
+      stepManual(s);
+      if (!fired) {
+        d = Math.min(s, 0.01);
+        e = 0;
+      } else {
+        const u = Math.max(0, tm - tf);
+        e = hitT >= 0 ? K.eOf(tm - hitT + K.TH) : 0; // eOf(p) 는 p − TH 가 0 ~ 0.16 일 때만 눌림
+        const dF = u < 0.1 ? 0.01 + 0.26 * (u / 0.1) * (u / 0.1) : 0.27 + e;
+        // 용수철이 다 눌린 길이(0.21)보다 더 눌리지 않게(한 번에 끝까지 누를 때): d ≥ s − 0.29
+        d = Math.min(Math.max(dF, s - 0.29), s);
+      }
+      r = Math.max(Math.max(0, s - 0.24), fired ? K.rBackOfD(d) : 0);
+      sparkU = hitT >= 0 ? tm - hitT : -1;
+    } else {
+      p = K.mod(tm, K.T);
+      s = K.sOf(p);
+      d = K.dOf(p, s);
+      e = K.eOf(p);
+      r = K.rOf(p, s, d);
+      sparkU = p - K.TH;
+    }
     cur.p = p;
     cur.s = s;
     cur.e = e;
@@ -248,7 +303,7 @@ export default function buildD007(): ModernModel {
     lsp.set(0.22 - r);
 
     // 불꽃
-    const u = p - K.TH;
+    const u = sparkU;
     const sparkOn = u >= 0 && u <= 0.28;
     spark.visible = sparkOn;
     if (sparkOn) {
@@ -274,13 +329,15 @@ export default function buildD007(): ModernModel {
     }
 
     // 화살표
-    pressArrow.visible = stage <= 1 && p >= 0.6 && p < 4.6;
+    const pressing = manual ? dir > 0 && s > 0.001 : p >= 0.6 && p < 4.6;
+    const returning = manual ? dir < 0 && s > 0.001 : p >= 4.6 && p < 5.6;
+    pressArrow.visible = stage <= 1 && pressing;
     pressArrow.position.set(CX, 2.86 - s, 0.27);
-    pressArrow2.visible = stage === 2 && p >= 0.6 && p < 4.6;
+    pressArrow2.visible = stage === 2 && pressing;
     pressArrow2.position.set(-0.95, 2.06 - s, 0.18);
-    returnArrow.visible = stage <= 1 && p >= 4.6 && p < 5.6;
+    returnArrow.visible = stage <= 1 && returning;
     returnArrow.position.set(CX, 2.7 - s, 0.27);
-    releaseArrow.visible = stage === 2 && s - 0.24 > 0 && p < 4.6;
+    releaseArrow.visible = stage === 2 && s - 0.24 > 0 && (manual ? dir > 0 : p < 4.6);
     releaseArrow.position.set(-0.3, 1.79 - s, 0.1);
 
     // 움직이는 부품을 따라가는 이름표
@@ -315,8 +372,19 @@ export default function buildD007(): ModernModel {
   const notes = (): MovementNote[] => {
     const { p, s, d, r } = cur;
     const out: MovementNote[] = [];
-    const now =
-      p < 1
+    const hitNow = hitT >= 0 && tm - hitT >= 0 && tm - hitT <= 0.28;
+    const nowManual = (): string => {
+      if (!fired) return s < 0.001 ? '처음 자세' : '단추를 누르는 중(망치는 걸쇠에 걸림)';
+      if (tm - tf < 0.1) return '걸쇠가 풀려 망치가 튀어 나감';
+      if (hitNow) return '결정을 때려 불꽃이 튐';
+      if (s < 0.001) return '처음 자세';
+      if (dir < 0) return '손을 떼어 되돌아가는 중';
+      if (lifted) return '다시 누르는 중(걸쇠가 안 걸려 있어 딸깍하지 않음)';
+      return '누른 채 머묾(새 불꽃은 없음)';
+    };
+    const now = manual
+      ? nowManual()
+      : p < 1
         ? '처음 자세'
         : p < K.TR
           ? '단추를 누르는 중(망치는 걸쇠에 걸림)'
@@ -330,10 +398,12 @@ export default function buildD007(): ModernModel {
                   ? '손을 떼어 되돌아가는 중'
                   : '처음 자세';
     out.push({ label: '지금', value: now });
-    out.push({ label: '걸쇠', value: p >= 1 && p < K.TR ? '망치를 붙잡음' : r >= 0.06 ? '빠짐' : '기다림' });
+    const holding = manual ? !fired && s >= 0.001 : p >= 1 && p < K.TR;
+    out.push({ label: '걸쇠', value: holding ? '망치를 붙잡음' : r >= 0.06 ? '빠짐' : '기다림' });
     const pct = Math.max(0, Math.min(100, Math.round(((s - d) / 0.29) * 100)));
     out.push({ label: '때리는 용수철', value: `${pct}% 눌림` });
-    out.push({ label: '높은 전압', value: p >= K.TH && p < K.TH + 0.28 ? '생김' : '없음' });
+    out.push({ label: '높은 전압', value: manual ? (hitNow ? '생김' : '없음') : p >= K.TH && p < K.TH + 0.28 ? '생김' : '없음' });
+    if (manual) out.push({ label: '누른 깊이', value: `${Math.round(ctl.press)}%(걸쇠가 풀리는 깊이는 약 94%)` });
     out.push({
       label: '원리',
       value:
@@ -355,8 +425,56 @@ export default function buildD007(): ModernModel {
       { id: 'strike', label: '망치와 걸쇠', hint: '단추는 천천히 내려가지만 망치는 순식간에 내려가요. 주황 걸쇠를 무엇이 미는지 보세요.', view: { pos: [-0.5, 1.5, 2.7], target: [-0.5, 1.3, 0] } }
     ],
     setStage,
+    controls: [{ id: 'press', label: '누름 깊이', min: 0, max: 100, step: 1, value: CTL0.press, unit: '%' }],
+    presets: [
+      { label: '뗌', values: { press: 0 } },
+      { label: '반쯤', values: { press: 50 } },
+      { label: '풀리기 직전', values: { press: 93 } },
+      { label: '끝까지(딸깍)', values: { press: 100 } }
+    ],
+    setControl(id: string, value: number): void {
+      if (id !== 'press') return;
+      const v = Math.max(0, Math.min(100, value));
+      if (!manual) {
+        // 자동 움직임에서 넘어오는 순간: 지금의 망치 자리(걸쇠 아래에 내려가 있나)를 이어받는다
+        const p0 = K.mod(tm, K.T);
+        const s0 = K.sOf(p0);
+        fired = K.dOf(p0, s0) > 0.011;
+        tf = tm - 10;
+        pending = false;
+        hitT = -1;
+        lifted = false;
+        dir = 0;
+        ctl.press = (s0 / K.S_MAX) * 100;
+        manual = true;
+      }
+      if (v > ctl.press) dir = 1;
+      else if (v < ctl.press) {
+        dir = -1;
+        if (fired) lifted = true;
+      }
+      ctl.press = v;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      // 지금 자세와 같은 자동 움직임의 시각으로 이어 붙인다(튀지 않게)
+      const s = (ctl.press / 100) * K.S_MAX;
+      let p: number;
+      if (!fired) p = s < 1e-9 ? 0 : 1 + 2.2 * K.sInv(s / K.S_MAX);
+      else if (s >= K.S_MAX - 1e-9) p = 3.5;
+      else p = K.T_UP + K.sInv(1 - s / K.S_MAX);
+      if (fired && s >= K.S_FIRE - 1e-9 && tm - tf >= 0 && tm - tf < 0.5) p = K.TR + (tm - tf); // 망치가 떨어지는 중이면 그대로 이어서
+      manual = false;
+      fired = false;
+      ctl.press = CTL0.press;
+      tm = Math.floor(tm / K.T) * K.T + p;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
+      lastSpeed = speed;
       tm += dt * speed;
       apply();
     },

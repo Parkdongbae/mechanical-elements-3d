@@ -320,6 +320,38 @@ export default function buildD041(): ModernModel {
   const D = K.newDrive();
   const ear: [number, number] = [0, 0];
 
+  // ───────────── 조작 상태 ─────────────
+  // 「가속」 레버를 당긴 정도 0~100% → 엔진 쪽 판의 목표 빠르기. 판의 빠르기·통의 빠르기·조각의 벌어짐·마찰·열은 자동 움직임과 같은 식을 시간 걸음으로 이어서 푼다.
+  // 조작을 끝내면 레버를 놓은 것으로 보고 통이 멈출 때까지 같은 식으로 이어 간 뒤 자동 움직임(p = 0, 공회전)으로 잇는다. 도는 각은 이어서 세고, 잇는 자리의 각은 변하지 않는 상수로 더한다.
+  const man = K.newMan();
+  let simOn = false; // 조작 걸음이 그림을 정함(조작 중이거나 자동으로 돌아가는 중)
+  let manual = false;
+  let lever = 0;
+  let lastSpeed = 1;
+  let offT = 0;
+  let offV = 0;
+  const SUB = 1 / 60;
+  const handover = (): void => {
+    simOn = false;
+    manual = false;
+    offT = man.theta;
+    offV = man.vartheta;
+    tm = 0;
+  };
+  const atRest = (): boolean => man.om <= K.OM_IDLE + 1e-9 && man.w <= 0;
+  const advance = (span: number): void => {
+    if (!(span > 0)) return;
+    const n = Math.min(900, Math.max(1, Math.ceil(span / SUB)));
+    const h = span / n;
+    for (let i = 0; i < n; i++) {
+      K.stepMan(man, h);
+      if (!manual && atRest()) {
+        handover();
+        return;
+      }
+    }
+  };
+
   // ───────────── 이름표 ─────────────
   const tagRoot = named(new THREE.Group(), 'tags');
   g.add(tagRoot);
@@ -362,7 +394,12 @@ export default function buildD041(): ModernModel {
 
   // ───────────── 그리기 ─────────────
   const apply = (): void => {
-    K.drive(tm, D);
+    if (simOn) K.fillMan(man, tm, D);
+    else {
+      K.drive(tm, D);
+      D.theta += offT;
+      D.vartheta += offV;
+    }
     const s1 = stage === 1;
     const s2 = stage === 2;
     // 0·1단계: 두 쪽 모두 실제 각. 2단계: 엔진 쪽 판과 함께 돌며 보므로 판은 멈추고 통은 ϑ − θ
@@ -426,6 +463,16 @@ export default function buildD041(): ModernModel {
     out.push({ label: '엔진 쪽 판의 빠르기', value: `${Math.round(100 * D.om)}%` });
     out.push({ label: '바깥 통의 빠르기', value: `${Math.round(100 * D.w)}%` });
     out.push({ label: '상태', value: K.doing(D.phase) });
+    if (manual) {
+      out.push({ label: '가속 레버', value: `${Math.round(lever)}%` });
+      out.push({
+        label: '조작',
+        value:
+          '레버를 당긴 만큼 엔진 쪽 판이 빨라져요(바뀌는 데 시간이 걸려요). 약 29%를 넘게 당기면 조각이 통에 닿지만, 마찰이 통의 저항보다 커지는 약 57%를 넘어야 통이 돌기 시작해요. 레버를 놓으면 조각이 떨어지고 통은 서서히 멈춰요.'
+      });
+    } else if (simOn) {
+      out.push({ label: '조작', value: '레버를 놓았어요. 통이 멈추면 자동 움직임으로 돌아가요.' });
+    }
     out.push({
       label: '원리',
       value:
@@ -461,9 +508,40 @@ export default function buildD041(): ModernModel {
       { id: 'force', label: '닿는 힘', hint: '엔진 쪽 판과 함께 돌며 본 그림이에요. 닿은 통이 뒤로 미끄러지다 멈춰 보이면 함께 도는 거예요.', view: views[2]! }
     ],
     setStage,
+    controls: [{ id: 'thr', label: '가속 레버', min: 0, max: 100, step: 1, value: 0, unit: '%' }],
+    presets: [
+      { label: '놓음 공회전', values: { thr: 0 } },
+      { label: '반쯤', values: { thr: 50 } },
+      { label: '끝까지', values: { thr: 100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'thr') return;
+      if (!simOn) {
+        K.startMan(D, man);
+        simOn = true;
+      }
+      manual = true;
+      lever = Math.max(0, Math.min(100, v));
+      man.tgt = K.leverOm(lever);
+      // 멈춰 있을 때는 레버가 바로 듣게, 목표 빠르기에 닿을 때까지 같은 식으로 이어서 푼다(빠르기가 바뀌는 빠르기는 그대로)
+      if (lastSpeed <= 0) advance(Math.abs(man.tgt - man.om) / 0.14 + 1e-6);
+      apply();
+    },
+    resetControls(): void {
+      if (!simOn) return;
+      manual = false;
+      lever = 0;
+      man.tgt = K.OM_IDLE;
+      if (atRest()) handover();
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      lastSpeed = speed;
+      const span = dt * speed;
+      if (simOn) advance(span);
+      else tm += span;
       apply();
     },
     view: views[0]!,

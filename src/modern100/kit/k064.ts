@@ -122,6 +122,35 @@ export function wheelPhi(i: number, hm: number): number {
   return s / R;
 }
 
+// ───────────── 조작(조종기 막대) ─────────────
+/** 막대 100% 일 때의 몸통 속도: 앞뒤·옆 V_MAX, 돌기 W_MAX. 바퀴 하나의 둘레 빠르기는 U_MAX(자동 움직임의 가장 빠른 값)를 넘지 않는다 */
+export const V_MAX = 1;
+export const W_MAX = 1.4;
+export const U_MAX = 1.885;
+/** 조작 때 차가 목표 속도를 따라가는 시간 상수(초). 가속도 = (목표 − 지금)/TAU_M */
+export const TAU_M = 0.4;
+export interface Target {
+  vx: number;
+  vz: number;
+  w: number;
+  /** 바퀴 빠르기가 한계를 넘어 모두 같은 비율로 줄인 배율(1 이면 줄이지 않음) */
+  scale: number;
+}
+/** 막대(−1~1)의 앞뒤 fx · 옆 fz(오른쪽 +) · 돌기 fw(시계 반대 +) → 표준 메카넘 식 u_i = vx + σvz + (Z − σX)w 로 한계를 넘으면 모두 같은 비율로 줄인 목표 속도 */
+export function manualTarget(fx: number, fz: number, fw: number, o: Target): Target {
+  const vx = V_MAX * fx;
+  const vz = V_MAX * fz;
+  const w = W_MAX * fw;
+  let m = 0;
+  for (let i = 0; i < 4; i++) m = Math.max(m, Math.abs(uOf(i, vx, vz, w)));
+  const s = m > U_MAX ? U_MAX / m : 1;
+  o.vx = vx * s;
+  o.vz = vz * s;
+  o.w = w * s;
+  o.scale = s;
+  return o;
+}
+
 // ───────────── 닿은 롤러 ─────────────
 export interface Contact {
   /** 지금 닿은 롤러 번호 */
