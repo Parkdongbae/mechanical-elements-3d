@@ -56,7 +56,8 @@ const mod = (a: number, b: number): number => ((a % b) + b) % b;
 
 export default function buildD001(): ModernModel {
   const g = new THREE.Group();
-  g.add(floorStand(4.6, 4.2));
+  const stand = floorStand(4.6, 4.2);
+  g.add(stand);
 
   // ───────────── 재질 ─────────────
   const matPlate = plastic(0xb9c2cb);
@@ -860,7 +861,38 @@ export default function buildD001(): ModernModel {
   }
   const cur: Cur = { vL: 0, vR: 0, v: 0, w: 0, phase: '멈춤', press: 0 };
 
-  const manualOn = (): boolean => manual && stage === 2;
+  // 조작 중(모든 단계)에만 쓰는 쌓이는 상태: 조작 시계, 줄눈 자리, 바닥 먼지(0단계)·3단계 먼지·먼지통 높이
+  let mclock = 0; // 조작을 시작한 뒤 흐른 시뮬레이션 시간
+  let lineT0: number | null = null; // 따라가는 화면에서 조작을 시작했을 때의 시각(줄눈 자리를 그대로 이어 받는다)
+  let linesKey: number | null = null;
+  const fdSw: boolean[] = fdust.map(() => false); // 0단계 바닥 먼지: 쓸려 담겼는가
+  const fdT = fdust.map(() => 0); // 쓸려 담긴 때(mclock)
+  const fdLzM = fdust.map(() => 0); // 쓸려 담길 때 몸통 옆 자리
+  const FD_WAIT = 4; // 쓸려 담긴 먼지가 제자리에 다시 놓이기까지(초)
+  const FD_GROW = 1;
+  /** 3단계 먼지: 0 = 바닥에서 로봇 쪽으로 다가오는 중(몸통 로컬 자리 lx, lz), 1 = 로봇 속 길 */
+  interface D3 {
+    phase: 0 | 1;
+    lx: number;
+    lz: number;
+    age: number;
+    tau: number;
+    zoff: number;
+    cnt: number;
+  }
+  const d3s: D3[] = dust3.map(() => ({ phase: 0, lx: 1.05, lz: 0, age: 1, tau: 0, zoff: 0, cnt: 0 }));
+  const d3Ia = dust3.map((d) => (d.pre.p[2]! < -0.28 ? 1 : 2)); // 바닥 구간이 끝나는 꼭짓점(옆 솔 쪽 1, 가운데 2)
+  const d3Entry = dust3.map((d, i) => d.pre.p[d3Ia[i]! * 3]!);
+  const d3tA = dust3.map((d, i) => d.pre.t[d3Ia[i]!]!);
+  const d3zA = dust3.map((d, i) => d.pre.p[d3Ia[i]! * 3 + 2]!);
+  const D3_UNIT = 0.078 / ((K.DUST_BACK / K.DUST3_CYC) * K.DUST3_N); // 먼지 한 알이 쌓일 때 오르는 높이
+  let pileM = 0.012;
+  let pileEmpty = false;
+  let dustFade = 1; // 조작에서 자동으로 돌아온 뒤 먼지가 0 → 1 로 커지는 정도(자동 자리로 튀지 않게)
+  let pileFrom = 0.012;
+  const pa: number[] = [0, 0, 0];
+
+  const manualOn = (): boolean => manual;
   const followOn = (): boolean => stage === 1 || stage === 3;
 
   const shellMeshes: THREE.Mesh[] = [];
@@ -950,18 +982,20 @@ export default function buildD001(): ModernModel {
   const tmpP = new THREE.Vector3();
   const tmpS = new THREE.Vector3();
   const arr4 = [0, 0, 0, 0];
-  let linesFollow: boolean | null = null;
 
   const wrapAng = (a: number): number => a - Math.round(a / (Math.PI * 2)) * Math.PI * 2;
 
-  const applyLines = (follow: boolean): void => {
-    if (!follow && linesFollow === false) return;
+  /** 줄눈: 자동 따라가기는 줄눈이 흐르고, 조작 중에는 줄눈이 바닥에 고정된다(조작을 따라가는 화면에서 시작했으면 그때 자리 그대로) */
+  const applyLines = (follow: boolean, man: boolean): void => {
+    const key = man ? (lineT0 === null ? 0 : 1 + lineT0) : follow ? -1 : 0;
+    if (key !== -1 && key === linesKey) return;
     for (let i = 0; i < K.LINE_N; i++) {
-      tmpMat.makeTranslation(K.lineX(i, follow, tm), 0.2, 0);
+      const lx = man ? (lineT0 === null ? K.lineX(i, false, 0) : K.lineX(i, true, lineT0)) : K.lineX(i, follow, tm);
+      tmpMat.makeTranslation(lx, 0.2, 0);
       zLines.setMatrixAt(i, tmpMat);
     }
     zLines.instanceMatrix.needsUpdate = true;
-    linesFollow = follow;
+    linesKey = key;
   };
 
   type Pt = { x: number; z: number; th: number };
@@ -1059,18 +1093,13 @@ export default function buildD001(): ModernModel {
     let ca = 0;
     let csc = 0;
     let press = 0;
-    if (follow) {
-      sL = sR = K.FOLLOW_V * tm;
-      ca = followCaster.a;
-      csc = K.FOLLOW_V * tm;
-      cur.vL = cur.vR = K.FOLLOW_V;
-      cur.v = K.FOLLOW_V;
-      cur.w = 0;
-      cur.phase = '곧게 가는 중';
-    } else if (man) {
-      x = ms.x;
-      z = ms.z;
-      th = ms.th;
+    if (man) {
+      // 따라가는 단계(속 보기·먼지의 길)에서는 카메라가 로봇에 붙어 있으니 로봇은 원점에 두고 바닥이 반대로 움직인다
+      if (!follow) {
+        x = ms.x;
+        z = ms.z;
+        th = ms.th;
+      }
       sL = ms.sL;
       sR = ms.sR;
       ca = ms.caster.a;
@@ -1081,6 +1110,14 @@ export default function buildD001(): ModernModel {
       cur.w = (cur.vR - cur.vL) / K.L;
       const still = Math.abs(cur.vL) < 1e-6 && Math.abs(cur.vR) < 1e-6;
       cur.phase = still ? '멈춤' : Math.abs(cur.v) < 0.004 ? '제자리에서 도는 중' : Math.abs(cur.w) < 1e-4 ? (cur.v > 0 ? '곧게 가는 중' : '뒤로 물러나는 중') : '크게 도는 중';
+    } else if (follow) {
+      sL = sR = K.FOLLOW_V * tm;
+      ca = followCaster.a;
+      csc = K.FOLLOW_V * tm;
+      cur.vL = cur.vR = K.FOLLOW_V;
+      cur.v = K.FOLLOW_V;
+      cur.w = 0;
+      cur.phase = '곧게 가는 중';
     } else {
       const p = K.autoPose(tm);
       x = p.x;
@@ -1113,8 +1150,22 @@ export default function buildD001(): ModernModel {
     sideBrushes[1]!.rotation.y = 7 * tm; // 오른쪽(+z)
     mainBrush.rotation.z = -9 * tm;
     fan.rotation.x = 14 * tm;
-    applyLines(follow);
+    applyLines(follow, man);
     wall.visible = (stage === 0 || stage === 2) && !man; // 조작 중에는 벽이 없는 넓은 바닥
+    // 따라가는 단계에서 조작 중이면 바닥(방 · 받침)을 로봇 자세의 거꾸로 옮겨 로봇이 가는 것처럼 보인다(식: 로컬 = A·세계 − A·자리, 회전 −θ)
+    if (follow && man) {
+      const c = Math.cos(ms.th);
+      const s = Math.sin(ms.th);
+      const bx = -(c * ms.x - s * ms.z);
+      const bz = -(s * ms.x + c * ms.z);
+      world.rotation.y = stand.rotation.y = -wrapAng(ms.th);
+      world.position.set(bx, 0, bz);
+      stand.position.set(bx, 0, bz);
+    } else {
+      world.rotation.y = stand.rotation.y = 0;
+      world.position.set(0, 0, 0);
+      stand.position.set(0, 0, 0);
+    }
     tagRoot.position.set(x, Y0, z);
     if (stage === 0) {
       // 로봇이 바닥 가장자리에 있어도 이름표가 4:3 화면 안에 들어오게, z 자리를 화면 가운데 쪽으로 뒤집는다
@@ -1142,14 +1193,27 @@ export default function buildD001(): ModernModel {
     // 0 단계 바닥 먼지
     if (stage === 0) {
       const m = mod(tm, K.T);
-      const pose = K.autoPose(m);
+      const pose = man ? ms : K.autoPose(m);
       for (let i = 0; i < fdust.length; i++) {
         const d = fdust[i]!;
         let s = 1;
         let px = d.x;
         let pz = d.z;
         let py = Y0 + d.size * d.sy * 0.6;
-        if (m >= d.tau) {
+        if (man) {
+          // 조작 중: 몸통이 앞선을 지나간 먼지만 빨려 들어가고, 얼마 뒤 제자리에 다시 놓인다
+          if (fdSw[i]) {
+            const u = (mclock - fdT[i]!) / K.DUST_PULL;
+            if (u < 1) {
+              const e = u * u * (3 - 2 * u);
+              const pk = K.localToWorld(pose, 0.22, Math.max(-0.2, Math.min(0.2, fdLzM[i]! * 0.5)));
+              px = d.x + (pk.x - d.x) * e;
+              pz = d.z + (pk.z - d.z) * e;
+              py = py + (Y0 + 0.03 - py) * e;
+              s = 1 - e;
+            } else s = Math.max(0, Math.min(1, (mclock - fdT[i]! - K.DUST_PULL - FD_WAIT) / FD_GROW));
+          }
+        } else if (m >= d.tau) {
           const u = (m - d.tau) / K.DUST_PULL;
           if (u < 1) {
             const e = u * u * (3 - 2 * u);
@@ -1164,7 +1228,7 @@ export default function buildD001(): ModernModel {
         tmpE.set(d.rx, d.ry, d.rz);
         tmpQ.setFromEuler(tmpE);
         tmpP.set(px, py, pz);
-        const k = d.size * s;
+        const k = d.size * s * (man ? 1 : dustFade);
         tmpS.set(k * d.sx, k * d.sy, k * d.sz);
         tmpMat.compose(tmpP, tmpQ, tmpS);
         floorDustMesh.setMatrixAt(i, tmpMat);
@@ -1174,7 +1238,7 @@ export default function buildD001(): ModernModel {
 
     // 쌓인 먼지 높이
     {
-      const h = K.pileHeight(tm);
+      const h = man ? pileM : pileFrom + (K.pileHeight(tm) - pileFrom) * dustFade;
       pileN.scale.y = pileF.scale.y = h;
     }
 
@@ -1195,9 +1259,21 @@ export default function buildD001(): ModernModel {
     if (stage === 3) {
       for (let i = 0; i < dust3.length; i++) {
         const d = dust3[i]!;
-        K.dust3At(d, tm, arr4);
+        if (man) {
+          // 조작 중: 바닥의 먼지는 몸통이 간 만큼 다가오고(멈추면 오지 않고), 안쪽 길은 시간대로
+          const st = d3s[i]!;
+          if (st.phase === 0) {
+            arr4[0] = st.lx;
+            arr4[1] = 0.012;
+            arr4[2] = st.lz;
+            arr4[3] = Math.min(1, st.age / 0.2);
+          } else {
+            K.dust3AtS(d, d3tA[i]! + st.tau, pileM, arr4);
+            arr4[2] = arr4[2]! + st.zoff * Math.max(0, 1 - st.tau);
+          }
+        } else K.dust3At(d, tm, arr4);
         tmpP.set(arr4[0]!, arr4[1]!, arr4[2]!);
-        const k = d.size * arr4[3]!;
+        const k = d.size * arr4[3]! * (man ? 1 : dustFade);
         tmpQ.setFromEuler(tmpE.set(i, i * 1.7, i * 0.6));
         tmpS.set(k * 1.2, k * 0.8, k);
         tmpMat.compose(tmpP, tmpQ, tmpS);
@@ -1218,6 +1294,20 @@ export default function buildD001(): ModernModel {
 
     // 2 단계 화살표
     if (stage === 2) updateOverlay(x, z, th);
+
+    // 3 단계 「가는 쪽」 화살표: 몸통 빠르기·방향대로(멈추거나 제자리에서 돌면 숨김, 뒤로 가면 뒤쪽을 가리킴). 자동은 곧게 가는 그대로
+    if (stage === 3) {
+      const v = cur.v;
+      const fwd = man ? Math.abs(v) >= 0.004 : true;
+      frontArrow.visible = fwd;
+      if (fwd) {
+        const k = man ? Math.max(0.35, Math.min(1.3, Math.abs(v) / K.FOLLOW_V)) : 1;
+        frontArrow.rotation.y = v < 0 ? Math.PI : 0;
+        frontArrow.position.x = v < 0 ? -0.28 : 0.28;
+        (frontArrow.children[0] as THREE.Mesh).scale.x = 0.4 * k;
+        (frontArrow.children[1] as THREE.Mesh).position.x = 0.4 * k;
+      }
+    }
   };
 
   const placeArrow = (a: { grp: THREE.Group; shaft: THREE.Mesh; head: THREE.Mesh }, px: number, pz: number, th: number, speed: number): void => {
@@ -1270,26 +1360,166 @@ export default function buildD001(): ModernModel {
   };
 
   // ───────────── 조작 상태 쌓기 ─────────────
+  /** 가장자리를 넘어 가운데로 되돌릴 때(원래 규칙): 2단계는 처음과 같이, 따라가는 단계는 앞이 +x 인 자세로 */
   const resetManualPose = (): void => {
     ms = K.newManual();
+    if (followOn()) ms.th = 0;
     trailHist = [];
     trailAcc = 0;
   };
 
+  const respawnDust3 = (i: number): void => {
+    const st = d3s[i]!;
+    st.cnt++;
+    st.phase = 0;
+    st.lx = 1.05 + 0.5 * K.hash(i, 31 + (st.cnt % 13));
+    st.lz = dust3[i]!.pre.p[2]!;
+    st.age = 0;
+    st.tau = 0;
+    st.zoff = 0;
+  };
+
+  /** 조작을 시작할 때: 그때 보이던 자동 장면에서 끊김 없이 이어 받는다(2단계만 원래대로 가운데·90° 에서 시작) */
+  const startManual = (): void => {
+    manual = true;
+    ms = K.newManual();
+    trailHist = [];
+    trailAcc = 0;
+    mclock = 0;
+    lineT0 = null;
+    if (stage === 0) {
+      const p = K.autoPose(tm);
+      ms.x = p.x;
+      ms.z = p.z;
+      ms.th = p.th;
+      const wr = K.wheelRoll(p.S, p.th);
+      ms.sL = wr.sL;
+      ms.sR = wr.sR;
+      const c = K.autoCaster(tm);
+      ms.caster = { a: c.a, sc: c.sc };
+      for (let k = 1; k < TN; k++) {
+        const q = K.autoPose(tm - k * 0.05);
+        trailHist.push(q.x, q.z, q.th);
+      }
+    } else if (stage === 1 || stage === 3) {
+      ms.th = 0;
+      ms.sL = ms.sR = K.FOLLOW_V * tm;
+      ms.caster = { a: followCaster.a, sc: K.FOLLOW_V * tm };
+      lineT0 = tm;
+    }
+    // 0단계 바닥 먼지: 자동에서 이미 쓸려 담긴 것은 겹치지 않게 시차를 두고 다시 놓인다
+    const m = mod(tm, K.T);
+    for (let i = 0; i < fdust.length; i++) {
+      const d = fdust[i]!;
+      const gone = m >= d.tau && m < K.DUST_BACK;
+      fdSw[i] = gone;
+      const el = m - d.tau;
+      fdT[i] = !gone ? 0 : el < K.DUST_PULL ? -el : -K.DUST_PULL - Math.min(el - K.DUST_PULL, (FD_WAIT - 0.1) * K.hash(i, 41));
+      fdLzM[i] = fdustLz[i]!;
+    }
+    // 3단계 먼지: 자동 장면의 자리에서 시작한다
+    for (let i = 0; i < dust3.length; i++) {
+      const d = dust3[i]!;
+      const st = d3s[i]!;
+      const s = mod(tm + d.off, K.DUST3_CYC);
+      st.zoff = 0;
+      st.cnt = 0;
+      if (s < d3tA[i]!) {
+        K.polyAt(d.pre, s, pa);
+        st.phase = 0;
+        st.lx = pa[0]!;
+        st.lz = pa[2]!;
+        st.age = s;
+        st.tau = 0;
+      } else {
+        st.phase = 1;
+        st.tau = s - d3tA[i]!;
+      }
+    }
+    pileM = K.pileHeight(tm);
+    pileEmpty = m >= K.DUST_BACK;
+  };
+
+  const pPrev = { x: 0, z: 0, th: 0 };
   const stepManual = (dtSim: number, dtReal: number): void => {
     if (edgeNote > 0) edgeNote = Math.max(0, edgeNote - dtReal);
     if (!manualOn()) return;
     const vL = ctl.vl / K.SCALE;
     const vR = ctl.vr / K.SCALE;
+    const v = (vL + vR) / 2;
+    const w = (vR - vL) / K.L;
     const n = Math.max(1, Math.ceil(dtSim / (1 / 120)));
     const h = dtSim / n;
     for (let i = 0; i < n; i++) {
+      pPrev.x = ms.x;
+      pPrev.z = ms.z;
+      pPrev.th = ms.th;
       K.manualStep(ms, vL, vR, h);
+      mclock += h;
       trailAcc += h;
       if (trailAcc >= 0.05) {
         trailAcc -= 0.05;
         trailHist.unshift(ms.x, ms.z, ms.th);
         if (trailHist.length > (TN - 1) * 3) trailHist.length = (TN - 1) * 3;
+      }
+      // 0단계 바닥 먼지: 몸통이 앞선(로컬 x = 0.3)을 옆 폭 안에서 지나가면 쓸려 담긴다
+      {
+        const c0 = Math.cos(pPrev.th);
+        const s0 = Math.sin(pPrev.th);
+        const c1 = Math.cos(ms.th);
+        const s1 = Math.sin(ms.th);
+        for (let k = 0; k < fdust.length; k++) {
+          if (fdSw[k]) {
+            if (mclock - fdT[k]! > K.DUST_PULL + FD_WAIT + FD_GROW) fdSw[k] = false;
+            continue;
+          }
+          const d = fdust[k]!;
+          const lx0 = c0 * (d.x - pPrev.x) - s0 * (d.z - pPrev.z);
+          const lx1 = c1 * (d.x - ms.x) - s1 * (d.z - ms.z);
+          if (lx0 > K.SWEEP_X && lx1 <= K.SWEEP_X) {
+            const lz1 = s1 * (d.x - ms.x) + c1 * (d.z - ms.z);
+            if (Math.abs(lz1) < K.SWEEP_HALF) {
+              fdSw[k] = true;
+              fdT[k] = mclock;
+              fdLzM[k] = lz1;
+            }
+          }
+        }
+      }
+      // 3단계 먼지: 바닥의 먼지는 몸통 좌표에서 (−v − ω·lz, ω·lx) 로 움직인다(바닥이 로봇 반대로 흐름)
+      for (let k = 0; k < dust3.length; k++) {
+        const st = d3s[k]!;
+        const d = dust3[k]!;
+        if (st.phase === 0) {
+          const lx0 = st.lx;
+          st.lx += (-v - w * st.lz) * h;
+          st.lz += w * lx0 * h;
+          st.age += h;
+          if (lx0 > d3Entry[k]! && st.lx <= d3Entry[k]! && Math.abs(st.lz) < K.SWEEP_HALF) {
+            st.phase = 1;
+            st.tau = 0;
+            st.zoff = st.lz - d3zA[k]!;
+          } else if (st.lx < -1.2 || st.lx > 1.9 || Math.abs(st.lz) > 1.5) respawnDust3(k);
+        } else {
+          const s0 = d3tA[k]! + st.tau;
+          st.tau += h;
+          const land = d.tl + d.tf;
+          if (s0 < land && s0 + h >= land && !pileEmpty) {
+            pileM += D3_UNIT;
+            if (pileM >= 0.09) {
+              pileM = 0.09;
+              pileEmpty = true;
+            }
+          }
+          if (d3tA[k]! + st.tau >= land + K.DUST3_REST) respawnDust3(k);
+        }
+      }
+      if (pileEmpty) {
+        pileM -= 0.78 * h;
+        if (pileM <= 0.012) {
+          pileM = 0.012;
+          pileEmpty = false;
+        }
       }
       if (K.manualOut(ms)) {
         resetManualPose();
@@ -1300,9 +1530,8 @@ export default function buildD001(): ModernModel {
 
   const setStage = (i: number): void => {
     const next = Math.max(0, Math.min(3, Math.round(i)));
-    if (next !== 2) manual = false;
-    stage = next;
-    linesFollow = null;
+    stage = next; // 조작 값과 자세는 단계를 바꿔도 이어진다
+    linesKey = null;
     setStageVis();
     apply();
   };
@@ -1332,14 +1561,21 @@ export default function buildD001(): ModernModel {
         label: '도는 반지름',
         value: still || R === null ? (still ? '멈춰 있음' : '곧게 감') : Math.abs(cur.v) < 0.004 ? '제자리에서 돎' : `약 ${Math.round(Math.abs(R) * K.SCALE)} cm`
       });
-      out.push({ label: '지금', value: edgeNote > 0 && stage === 2 ? '가장자리에 닿아 가운데로 옮겼어요' : cur.phase });
+      out.push({ label: '지금', value: edgeNote > 0 ? '가장자리에 닿아 가운데로 옮겼어요' : cur.phase });
       out.push({ label: '원리', value: '두 바퀴의 빠르기가 같으면 곧게 가고, 다르면 느린 쪽으로 휘고, 서로 반대면 제자리에서 돌아요' });
     } else {
-      out.push({ label: '지금', value: '카메라가 로봇을 따라가는 중(바닥이 뒤로 흘러요)' });
+      if (manual) {
+        // 조작 중: 두 바퀴의 빠르기와 그에 따른 움직임(카메라는 로봇에 붙어 있고 바닥이 로봇의 반대로 움직여요)
+        out.push({ label: '왼쪽 바퀴', value: `${cm(cur.vL)} cm/초` });
+        out.push({ label: '오른쪽 바퀴', value: `${cm(cur.vR)} cm/초` });
+        out.push({ label: '몸통 빠르기', value: `${cm(cur.v)} cm/초` });
+        out.push({ label: '지금', value: edgeNote > 0 ? '가장자리에 닿아 가운데로 옮겼어요' : `${cur.phase}(카메라가 로봇을 따라가요)` });
+      } else out.push({ label: '지금', value: '카메라가 로봇을 따라가는 중(바닥이 뒤로 흘러요)' });
       if (stage === 1) out.push({ label: '원리', value: '전지가 모터 여섯 개에 전기를 보내요. 왼쪽·오른쪽 바퀴의 모터가 따로 있어서 두 바퀴를 서로 다른 빠르기로 돌릴 수 있어요' });
       if (stage === 3) {
-        const pct = Math.round(((K.pileHeight(tm) - 0.012) / 0.078) * 100);
+        const pct = Math.round((((manual ? pileM : K.pileHeight(tm)) - 0.012) / 0.078) * 100);
         out.push({ label: '먼지통', value: `${Math.max(0, Math.min(100, pct))}% 참` });
+        if (manual) out.push({ label: '바닥 먼지', value: '로봇이 가는 만큼 바닥의 먼지가 다가와요. 멈추면 새 먼지가 오지 않고, 뒤로 가면 멀어져요' });
         out.push({ label: '원리', value: '팬이 안쪽 공기를 밖으로 밀어내면 안쪽 압력이 낮아져요. 그러면 바깥 공기가 흡입구로 밀려 들어오면서 먼지를 싣고 가요' });
       }
     }
@@ -1369,18 +1605,18 @@ export default function buildD001(): ModernModel {
       { label: '제자리 돌기', values: { vl: -10, vr: 10 } },
       { label: '뒤로', values: { vl: -10, vr: -10 } }
     ],
-    controlStage: 2,
     setControl(id: string, value: number): void {
       if (id !== 'vl' && id !== 'vr') return;
-      if (!manual) {
-        manual = true;
-        resetManualPose();
-      }
+      if (!manual) startManual();
       if (id === 'vl') ctl.vl = value;
       else ctl.vr = value;
       apply();
     },
     resetControls(): void {
+      if (manual) {
+        dustFade = 0;
+        pileFrom = pileM;
+      }
       manual = false;
       edgeNote = 0;
       ctl.vl = 12;
@@ -1398,6 +1634,7 @@ export default function buildD001(): ModernModel {
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      if (dustFade < 1) dustFade = Math.min(1, dustFade + dt / 0.5);
       stepManual(dt * Math.abs(speed), dt);
       apply();
     },

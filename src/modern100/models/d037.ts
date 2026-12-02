@@ -1,6 +1,6 @@
 // 037 드럼 브레이크 — 바퀴와 함께 도는 통 안에서 반달 마찰 조각 둘이 아래쪽 받침 핀을 축으로 벌어져 통 안쪽 면을 누르고,
 // 마찰력이 통의 회전을 막는다. 브레이크액은 주 실린더에서 관을 지나 바퀴 실린더의 두 피스톤을 민다(밀려난 부피가 양쪽에서 같다).
-// 설계표 docs/modern100-sheets/037.md · 식은 kit/k037.ts. 모든 움직임은 시각 t 만의 닫힌 식(T = 12 초), 조작 없음.
+// 설계표 docs/modern100-sheets/037.md · 식은 kit/k037.ts. 자동 움직임은 시각 t 만의 닫힌 식(T = 12 초). 조작(페달 0~100%, 2026-12-02): 0~60% 는 조각이 통에 다가오고 60% 에 닿으며, 그 위는 누르는 세기 f 가 커져 통이 ω̇ = −a0·f 로 느려진다. 떼면 엔진이 통을 ω0 로 되돌린다.
 // brake 그룹: 위치 (0.42, 1.55, 0), scale 1.2, 원점은 통의 축(z 가 앞). 통은 시계 방향이라 drum.rotation.z = −θ.
 // 오른쪽 조각이 앞쪽(주황), 왼쪽이 뒤쪽(파랑). 조각 그룹의 원점은 통의 중심이 아니라 받침 핀이다(오른쪽 +β, 왼쪽 −β 가 푸는 쪽).
 import * as THREE from 'three';
@@ -489,6 +489,17 @@ export default function buildD037(): ModernModel {
   let tm = 0;
   let stage = 0;
   const D = K.newDrive();
+  // ── 조작(페달): 자동 움직임은 시각만의 식 그대로, 조작 중에는 페달 값과 흐른 시간으로 통의 ω·θ 를 이어 간다 ──
+  let manual = false;
+  const M: K.Manual = { ped: 0, omega: K.OMEGA0, theta: 0 };
+  // 화면에 지금 쓰이는 값(자동이든 조작이든) — 화살표 길이 배율·엔진 화살표
+  let footK = 1;
+  let engineOn = false;
+  // 조작 → 자동으로 돌아갈 때 0.4 초 동안 조작 때의 값에서 자동 값으로 부드럽게 잇는다
+  const BLEND_T = 0.4;
+  let blend = 1;
+  const SNAP = { beta: 0, omega: 0, f: 0, heat: 0, footK: 1, pressing: false, engine: false, thetaOff: 0 };
+  const wrapPi = (a: number): number => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
 
   // ───────────── 이름표 ─────────────
   const tagRoot = named(new THREE.Group(), 'tags');
@@ -551,6 +562,37 @@ export default function buildD037(): ModernModel {
 
   const apply = (): void => {
     K.drive(tm, D);
+    if (manual) {
+      // 조작: 조각의 벌어진 정도·누르는 세기는 페달에서, 통의 빠르기·각은 M 에서(자동 움직임과 같은 식의 부품이 움직인다)
+      D.g = K.pedalG(M.ped);
+      D.beta = 5 * DEG * D.g;
+      D.f = K.pedalF(M.ped);
+      D.omega = M.omega;
+      D.theta = M.theta;
+      D.heat = (D.f * M.omega) / K.OMEGA0;
+      D.pressing = M.ped >= 2;
+      footK = K.pedalArrowK(M.ped);
+      engineOn = D.f === 0 && M.omega < K.OMEGA0 - 1e-6;
+    } else {
+      footK = 1;
+      engineOn = D.c >= 8.6 && D.c < 11.4;
+      // 통의 각은 조작을 끝낸 자리에서 그대로 이어 가고(빠르기는 자동 식 그대로), 한 바퀴 안의 위치만 처음과 다를 수 있다
+      D.theta += SNAP.thetaOff;
+      if (blend < 1) {
+        const s = K.S(blend);
+        const mix = (a: number, b: number): number => a + (b - a) * s;
+        D.beta = mix(SNAP.beta, D.beta);
+        D.g = D.beta / (5 * DEG);
+        D.omega = mix(SNAP.omega, D.omega);
+        D.f = mix(SNAP.f, D.f);
+        D.heat = mix(SNAP.heat, D.heat);
+        footK = mix(SNAP.footK, 1);
+        if (s < 0.5) {
+          D.pressing = SNAP.pressing;
+          engineOn = SNAP.engine;
+        }
+      }
+    }
     const beta = D.beta;
     const s0 = stage === 0;
     const sIn = stage !== 0;
@@ -609,7 +651,8 @@ export default function buildD037(): ModernModel {
     place(footArrow, !s2 && D.pressing);
     footArrow.grp.position.set(-1.72, ym + 0.38, 0.1);
     place(turnArrow, D.omega > 0.05);
-    place(engineArrow, D.c >= 8.6 && D.c < 11.4);
+    place(engineArrow, engineOn);
+    footArrow.set(0.34 * footK);
     // 1단계: 통이 받는 마찰력(앞쪽은 +y, 뒤쪽은 −y). 길이 0.54f / 0.18f, 0.10 보다 짧으면 숨김
     const lenFront = 0.54 * D.f;
     const lenRear = 0.18 * D.f;
@@ -626,6 +669,8 @@ export default function buildD037(): ModernModel {
     // 2단계: 피스톤이 미는 힘
     place(pushR, s2 && D.pressing);
     place(pushL, s2 && D.pressing);
+    pushR.set(0.24 * footK);
+    pushL.set(0.24 * footK);
     pushR.grp.position.set(xf, 0.66, 0.4);
     pushL.grp.position.set(-xf, 0.66, 0.4);
 
@@ -651,10 +696,17 @@ export default function buildD037(): ModernModel {
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     const r = D.omega / K.OMEGA0;
-    out.push({ label: '하는 일', value: K.doing(D.c) });
+    if (manual) {
+      out.push({ label: '페달을 밟은 정도', value: `${Math.round(M.ped)}%` });
+      out.push({ label: '하는 일', value: K.doingManual(M) });
+      out.push({
+        label: '조각',
+        value: D.f > 0 ? `통에 닿아 누르는 세기 ${Math.round(100 * D.f)}%` : D.beta > 1e-9 ? `통에서 떨어져 있음(${(D.beta / DEG).toFixed(1)}도 풀림)` : '통에 막 닿음'
+      });
+    } else out.push({ label: '하는 일', value: K.doing(D.c) });
     out.push({ label: '통의 빠르기', value: `${Math.round(100 * r)}%` });
     out.push({ label: '움직임의 에너지', value: `${Math.round(100 * r * r)}%` });
-    if (D.c >= 2.5 && D.c < 8.6) out.push({ label: '열로 바뀐 에너지', value: `${Math.round(100 - 100 * r * r)}%` });
+    if (!manual && D.c >= 2.5 && D.c < 8.6) out.push({ label: '열로 바뀐 에너지', value: `${Math.round(100 - 100 * r * r)}%` });
     out.push({
       label: '원리',
       value:
@@ -665,6 +717,12 @@ export default function buildD037(): ModernModel {
     out.push({ label: '메모', value: '조각과 통 사이의 틈을 크게 그렸어요. 통의 앞판과 두 실린더의 앞쪽을 잘라 보여 줘요. 통 뒤의 브레이크액 점은 비쳐 보이게 했어요.' });
     out.push({ label: '메모', value: '화살표는 어느 쪽이 더 큰지만 보여 줘요. 실제 힘의 차이는 제품마다 달라요. 조각의 빛은 지금 열로 바뀌는 빠르기예요.' });
     out.push({ label: '메모', value: '평평한 길의 그림이에요. 멈춘 뒤에는 엔진이 다시 돌려 다음 장면을 시작해요. 틈 조절 장치와 손 브레이크는 뺐어요. 두 조각이 모두 끌려 들어가는 제품도 있어요.' });
+    if (manual) {
+      out.push({
+        label: '조작',
+        value: '페달을 60%쯤 밟으면 조각이 통에 닿아요. 닿은 뒤에는 더 세게 밟을수록 더 세게 눌러 통이 빨리 느려져요. 발을 떼면 용수철이 조각을 되돌리고, 엔진이 바퀴를 다시 돌려 처음 빠르기로 돌아가요(평평한 길의 그림이에요).'
+      });
+    }
     return out;
   };
 
@@ -683,8 +741,51 @@ export default function buildD037(): ModernModel {
     ],
     setStage,
     notes,
+    controls: [{ id: 'pedal', label: '페달 밟은 정도', min: 0, max: 100, step: 5, value: 0, unit: '%' }],
+    presets: [
+      { label: '떼기', values: { pedal: 0 } },
+      { label: '살짝', values: { pedal: 70 } },
+      { label: '보통', values: { pedal: 85 } },
+      { label: '끝까지', values: { pedal: 100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'pedal' || !Number.isFinite(v)) return;
+      if (!manual) {
+        // 지금 화면의 통(자동 움직임 또는 잇는 중의 값)에서 이어 간다
+        M.omega = D.omega;
+        M.theta = D.theta % (2 * Math.PI);
+        manual = true;
+        blend = 1;
+      }
+      M.ped = Math.max(0, Math.min(100, v));
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      SNAP.beta = D.beta;
+      SNAP.omega = D.omega;
+      SNAP.f = D.f;
+      SNAP.heat = D.heat;
+      SNAP.footK = footK;
+      SNAP.pressing = D.pressing;
+      SNAP.engine = engineOn;
+      manual = false;
+      blend = 0;
+      K.drive(tm, D);
+      SNAP.thetaOff = wrapPi(M.theta - D.theta);
+      apply();
+    },
+    isManual: () => manual,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const d = dt * speed;
+      tm += d;
+      if (manual) K.stepManual(M, d);
+      else if (blend < 1 && d > 0) {
+        // 잇는 동안 통의 빠르기가 조작 때의 값에서 자동 값으로 부드럽게 바뀌도록 각의 어긋남을 그만큼 더한다
+        const cc = ((tm % K.PERIOD) + K.PERIOD) % K.PERIOD;
+        SNAP.thetaOff = wrapPi(SNAP.thetaOff + (1 - K.S(blend)) * (SNAP.omega - K.omegaOf(cc)) * d);
+        blend = Math.min(1, blend + d / BLEND_T);
+      }
       apply();
     },
     view: views[0]!,

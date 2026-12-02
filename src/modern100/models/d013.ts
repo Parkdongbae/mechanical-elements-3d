@@ -404,8 +404,82 @@ export default function buildD013(): ModernModel {
     if (on) a.position.set(x, y, z);
   };
 
-  const apply = (): void => {
+  // ───────────── 조작: 꼭지를 누른 깊이 q ─────────────
+  // 자동 움직임과 같은 부품(q·r·λ·c)을 쓰고, 고리 r 과 심 λ 는 q 의 움직임 이력으로 정한다.
+  //  · 닫힌 채(c = 0)는 고리와 심이 집게를 따라 앞뒤로 간다(고리는 앞턱 A 에서 멈춤).
+  //  · c > 0 인 동안 앞으로 가면 고리는 가만히(c 가 커짐, 최대 C), 뒤로 가면 고리가 같은 만큼 끌려옴(c 일정, 뒤턱에서 멈춘 뒤 c 가 줄어듦).
+  //  · c > 0 이면 심은 끝 고무가 붙잡아 제자리. 심은 모형에서 가장 길게 나온 LMAX 에서 더 나오지 않는다.
+  const LMAX = 4 * K.A;
+  const EPS = 1e-9;
+  const BLEND = 0.5;
+  let manual = false;
+  const M = { q: 0, r: 0, lam: 0, dir: 0, cnt: 0 };
+  const from = { q: 0, r: 0, lam: 0 };
+  let blendT = BLEND;
+
+  const autoState = (): void => {
     K.drive(tm, D);
+    if (blendT < BLEND) {
+      const k = K.S(blendT / BLEND);
+      D.q = from.q + (D.q - from.q) * k;
+      D.r = from.r + (D.r - from.r) * k;
+      D.lam = from.lam + (D.lam - from.lam) * k;
+      D.c = D.q - D.r;
+    }
+  };
+  const manualState = (): void => {
+    D.q = M.q;
+    D.r = M.r;
+    D.lam = Math.min(LMAX, M.lam);
+    D.c = M.q - M.r;
+    D.p = 0;
+    D.n = 0;
+    D.x = 0;
+    D.fin = false;
+    const pressed = M.q > 0.001;
+    D.capForce = pressed && M.dir > 0;
+    D.springPush = pressed && M.dir < 0;
+    D.rubberHold = D.springPush;
+    D.leadForce = false;
+    D.spread = M.dir > 0 && D.c > 1e-4;
+  };
+  const startManual = (): void => {
+    if (manual) return;
+    autoState();
+    M.q = D.q;
+    M.r = D.r;
+    M.lam = D.lam;
+    M.dir = D.capForce ? 1 : D.springPush ? -1 : 0;
+    M.cnt = K.pressCount(D);
+    manual = true;
+    blendT = BLEND;
+  };
+  const pressTo = (qn: number): void => {
+    const dq = qn - M.q;
+    if (Math.abs(dq) < 1e-12) return;
+    const c0 = M.q - M.r;
+    const locked = c0 <= EPS;
+    let r = M.r;
+    if (dq > 0) r = locked ? Math.min(K.A, M.r + dq) : Math.min(K.A, Math.max(M.r, qn - K.C));
+    else r = Math.max(0, M.r + dq);
+    // M.lam 은 집게가 심을 데려간 거리. LMAX 를 넘는 만큼은 집게가 미끄러진 거리(되돌아올 때 그만큼은 심이 그대로)
+    if (locked) M.lam = Math.max(0, Math.min(LMAX + K.A, M.lam + (r - M.r)));
+    if (!locked && qn - r <= EPS) M.cnt += 1;
+    M.q = qn;
+    M.r = r;
+    M.dir = dq > 0 ? 1 : -1;
+  };
+  const manualText = (): string => {
+    const c = M.q - M.r;
+    if (M.q < 0.001) return M.cnt > 0 ? '꼭지를 놓았음' : '준비';
+    if (c <= EPS) return M.dir > 0 ? '심과 함께 앞으로' : '심과 함께 뒤로';
+    if (c >= K.C - 1e-4) return '집게가 다 벌어져 심을 놓음';
+    return M.dir > 0 ? '집게가 벌어지는 중' : '집게를 다시 조이는 중';
+  };
+
+  const apply = (): void => {
+    if (manual) manualState();
+    else autoState();
     const { q, r, lam, c } = D;
     carrier.position.x = q;
     ringG.position.x = -1.02 + r;
@@ -475,10 +549,14 @@ export default function buildD013(): ModernModel {
   // ───────────── 화면 문구 ─────────────
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    out.push({ label: '지금', value: K.nowText(D) });
+    out.push({ label: '지금', value: manual ? manualText() : K.nowText(D) });
     out.push({ label: '집게', value: D.c < 0.0001 ? '심을 물고 있음' : '벌어져 심을 놓음' });
     out.push({ label: '심이 나온 거리(모형)', value: `${(D.lam / 0.2).toFixed(1)}칸` });
-    out.push({ label: '꼭지를 누른 횟수', value: `${K.pressCount(D)}번` });
+    out.push({ label: '꼭지를 누른 횟수', value: `${manual ? M.cnt : K.pressCount(D)}번` });
+    if (manual) {
+      out.push({ label: '꼭지를 누른 깊이', value: `${Math.round((D.q / K.OPEN) * 100)}%` });
+      if (D.lam >= LMAX - 1e-6) out.push({ label: '심', value: '모형에서 가장 길게 나왔어요. 더 눌러도 더 나오지 않아요.' });
+    }
     const principle = [
       '집게가 심을 물고 앞으로 간 다음, 벌어져 심을 놓고 혼자 물러나요. 이렇게 할 때마다 한 칸씩 나와요.',
       '앞턱이 고리를 막으면 조이던 힘이 풀려 집게가 제 탄성으로 벌어져요. 끝 고무는 물러나는 집게에 심이 끌려오지 않게 붙잡아요.',
@@ -499,9 +577,34 @@ export default function buildD013(): ModernModel {
       { id: 'grip', label: '집게와 고리', hint: '앞의 집게 한 갈래를 빼고 봐요. 고리가 뒤턱에 닿은 뒤에야 집게가 심을 다시 물어요.', view: { pos: [-0.12, 1.8, 3.85], target: [-0.12, 1.35, 0] } }
     ],
     setStage,
+    controls: [{ id: 'press', label: '꼭지 누른 깊이', min: 0, max: 100, step: 1, value: 0, unit: '%' }],
+    presets: [
+      { label: '뗌', values: { press: 0 } },
+      { label: '반쯤', values: { press: 50 } },
+      { label: '턱까지', values: { press: 55 } },
+      { label: '끝까지', values: { press: 100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'press') return;
+      startManual();
+      pressTo((K.OPEN * Math.max(0, Math.min(100, v))) / 100);
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      from.q = M.q;
+      from.r = M.r;
+      from.lam = M.lam;
+      blendT = 0;
+      manual = false;
+      tm = 0;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      if (blendT < BLEND) blendT = Math.min(BLEND, blendT + dt);
       apply();
     },
     view: { pos: [0.2, 1.85, 4.75], target: [0, 0.82, 0] },

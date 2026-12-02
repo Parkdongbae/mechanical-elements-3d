@@ -515,11 +515,13 @@ export interface DustDot {
 
 export const DUST3_N = 40;
 export const DUST3_CYC = 5.4;
+/** 던져진 먼지가 쌓인 먼지 위에서 작아져 사라지는 데 걸리는 시간 */
+export const DUST3_REST = 0.7;
 const SMOOTH = (f: number): number => f * f * (3 - 2 * f);
 /** 포물선 중력(보기용) */
 const GV = 4.5;
 /** 떨어져 쌓인 먼지 위에서 작아지는 시간 */
-const REST = 0.7;
+const REST = DUST3_REST;
 
 export function makeDust3(): DustDot[] {
   const out: DustDot[] = [];
@@ -575,13 +577,18 @@ export function makeDust3(): DustDot[] {
 /** 먼지 점 i 가 때 tm 에 있는 자리 [x, y, z] 와 크기 비를 out[0..3] 에 */
 export function dust3At(d: DustDot, tm: number, out: number[]): void {
   const s = (((tm + d.off) % DUST3_CYC) + DUST3_CYC) % DUST3_CYC;
+  dust3AtS(d, s, pileHeight(tm), out);
+}
+
+/** 한 번 도는 안의 때 s(0 ~ 먼지가 사라질 때)의 자리 — 조작 중에는 s 를 따로 쌓아 쓴다 */
+export function dust3AtS(d: DustDot, s: number, pileH: number, out: number[]): void {
   if (s < d.tl) {
     polyAt(d.pre, s, out);
     out[3] = Math.min(1, s / 0.2);
     return;
   }
   const tau = s - d.tl;
-  const yTop = BIN.floorTop + heapShape(d.xL, d.zL) * pileHeight(tm) + 0.01;
+  const yTop = BIN.floorTop + heapShape(d.xL, d.zL) * pileH + 0.01;
   if (tau < d.tf) {
     const f = tau / d.tf;
     // 던지는 세기: 떨어지는 자리의 높이를 맞춘다

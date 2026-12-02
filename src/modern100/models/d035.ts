@@ -544,6 +544,41 @@ export default function buildD035(): ModernModel {
   const fwd = (): boolean => D.fDir > 0;
   const back = (): boolean => D.fDir < 0;
 
+  // ───────────── 조작 상태 ─────────────
+  // 「가속」「브레이크」 페달 0~100% → 힘(가속도)을 정하고 빠르기·거리·에너지는 자동 움직임과 같은 식(K = 68v², 85%·75%)을 시간 걸음으로 이어서 푼다.
+  // 「자동으로 보기」는 발을 뗀 것으로 보고 같은 브레이크 식으로 멈춘 뒤 막대를 접었다 되돌려(자동의 13~14초와 같게) 주기의 처음(c = 0)으로 잇는다.
+  // 각·길 표시·에너지 점은 지나온 거리 s 와 점 거리 dist 에서만 나오므로 이어서 세면 거꾸로 돌지 않고, 잇는 자리의 s·dist 는 모양이 같은 주기로 더한다.
+  const man = K.newMan();
+  let simOn = false; // 조작 걸음이 그림을 정함(조작 중이거나 자동으로 돌아가는 중)
+  let manual = false;
+  let accVal = 0;
+  let brkVal = 0;
+  let sOff = 0;
+  let distOff = 0;
+  let c2Off = 0;
+  let lastSpeed = 1;
+  const SUB = 1 / 60;
+  const handover = (): void => {
+    simOn = false;
+    manual = false;
+    sOff = K.modPos(man.s, K.S_PERIOD);
+    distOff = K.modPos(man.dist, K.DIST_WRAP);
+    c2Off = K.modPos(man.c2, K.PERIOD);
+    tm = 0;
+  };
+  const advance = (span: number): void => {
+    if (!(span > 0)) return;
+    const n = Math.min(900, Math.max(1, Math.ceil(span / SUB)));
+    const h = span / n;
+    for (let i = 0; i < n; i++) {
+      K.stepMan(man, h);
+      if (!manual && man.ret && man.fold >= 1) {
+        handover();
+        return;
+      }
+    }
+  };
+
   // 0단계
   addLab(0, '앞바퀴', 0.9, [1.85, 1.2, 0.7], 'frontWheel', { still: true });
   addLab(0, '전지', 0.9, [-0.2, 0.12, 0.85], 'carBatteryTip');
@@ -657,7 +692,7 @@ export default function buildD035(): ModernModel {
   };
 
   const updateTorque = (): void => {
-    const th = K.rotorAngle(D.c);
+    const th = K.rotorAngle(simOn ? man.c2 : D.c + c2Off);
     const WL = K.fieldL(th);
     const WR = K.fieldR(th);
     K.phaseCurrents(WL, curL);
@@ -691,7 +726,12 @@ export default function buildD035(): ModernModel {
   };
 
   const apply = (): void => {
-    K.drive(tm, D);
+    if (simOn) K.fillMan(man, D);
+    else {
+      K.drive(tm, D);
+      D.s += sOff;
+      D.dist += distOff;
+    }
     if (stage === 0) updateLook();
     else if (stage === 1) updateEnergy();
     else updateTorque();
@@ -720,12 +760,13 @@ export default function buildD035(): ModernModel {
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     const wait = D.c >= 13;
+    const mixed = simOn && D.ph === K.PH.regen && man.af > 0.003;
     if (stage === 0 || stage === 1) {
       if (wait) {
         out.push({ label: '지금 하는 일', value: '다음 되풀이를 준비 중' });
       } else {
         out.push({ label: '차의 빠르기', value: `${r(60 * D.v)}km/h` });
-        out.push({ label: '지금 하는 일', value: doing[D.ph]! });
+        out.push({ label: '지금 하는 일', value: mixed ? '되찾기와 마찰 브레이크를 함께 씀' : doing[D.ph]! });
         if (stage === 1) {
           out.push({ label: '전지에 있는 에너지', value: `${r(D.B)}칸` });
           out.push({ label: '차의 운동 에너지', value: `${r(D.K)}칸` });
@@ -741,9 +782,23 @@ export default function buildD035(): ModernModel {
     if (stage === 0) principle = '달릴 때는 길이 앞바퀴를 앞으로 밀고, 느려질 때는 뒤로 밀어요. 바퀴가 도는 방향은 그대로예요.';
     else if (stage === 2) principle = '왼쪽에서는 자기장이 자석보다 도는 쪽으로 앞서 회전을 도와요. 오른쪽에서는 전류가 반대라 자기장이 자석 뒤에 있고 회전을 막아요. 전류를 흘려보내지 않으면 두 힘 모두 0이에요.';
     else if (D.ph === K.PH.coast) principle = '모터가 돌고 있어도 전류가 흐르지 않으면 회전을 막는 힘이 생기지 않아요. 이 모형은 공기와 길의 저항도 빼서 속력이 그대로예요.';
+    else if (mixed) principle = '바퀴가 모터를 돌려 만든 전류를 전지로 보내 회전을 막고, 그것만으로 모자란 몫은 마찰 브레이크가 맡아요. 운동 에너지가 줄어든 만큼 전지의 에너지와 열이 늘어요.';
     else if (D.ph === K.PH.regen) principle = '바퀴가 모터를 돌려 전기를 만들고, 그 전류를 전지로 보내면 회전을 막는 힘이 생겨요. 운동 에너지가 줄어든 만큼 전지의 에너지와 열이 늘어요.';
     else if (D.ph === K.PH.brake) principle = '패드가 도는 원판을 눌러 생긴 마찰로 멈춰요. 남은 운동 에너지는 전지로 가지 않고 열이 돼요.';
     else principle = '달릴 때는 전지의 에너지가 운동 에너지와 열로 바뀌어요. 바뀐 에너지를 모두 더하면 늘 100칸이에요.';
+    if (manual) {
+      out.push({ label: '가속 페달', value: `${r(accVal)}%` });
+      out.push({ label: '브레이크 페달', value: `${r(brkVal)}%` });
+      out.push({
+        label: '조작',
+        value:
+          stage === 2
+            ? '이 단계의 두 모터는 페달과 관계없이 같은 빠르기로 돌려 견줘요.'
+            : '페달을 밟은 만큼 힘이 생기고 빠르기는 그 힘이 쌓여 바뀌어요. 두 페달을 함께 밟으면 브레이크가 먼저라 가속은 무시해요. 세게 밟으면 되찾는 힘이 낼 수 있는 몫(전류로 흘려보내는 만큼)을 넘는 부분과 12km/h보다 느릴 때를 마찰 브레이크가 맡아요. 발을 떼면 저항을 뺀 모형이라 같은 빠르기로 달려요. 쓸 에너지 100칸의 전지 몫이 다 떨어지면 더 빨라지지 않고, 「자동으로 보기」를 누르면 처음의 100칸으로 돌아가요.'
+      });
+    } else if (simOn) {
+      out.push({ label: '조작', value: '발을 뗐어요. 브레이크로 멈춘 뒤 자동 움직임으로 돌아가요.' });
+    }
     out.push({ label: '원리', value: principle });
     if (stage < 2) out.push({ label: '메모', value: '차 대신 길의 표시를 움직였어요. 공기와 길의 저항은 뺐어요. 발을 떼면 바로 전기를 되찾는 차도 있어요. 실제 차는 전기를 되찾는 제동과 마찰 브레이크를 함께 쓰기도 해요.' });
     if (stage === 1) out.push({ label: '메모', value: '100칸은 이번에 쓸 에너지이고 전지 전체의 양이 아니에요. 85%와 75%는 계산을 보여 주려고 정한 값이에요. 가속과 되찾기의 전류 화살표 길이는 저마다의 최댓값에 맞춰서 둘의 크기를 바로 비교할 수 없어요. 바퀴와 모터는 실제보다 천천히 돌고, 부품마다 크기 배율이 달라요. 4배 감속은 보기이고 브레이크는 잘 보이게 기어 앞에 그렸어요. 되풀이 끝에는 막대를 접었다가 처음으로 되돌려요.' });
@@ -766,9 +821,53 @@ export default function buildD035(): ModernModel {
       { id: 'torque', label: '막는 힘의 비밀', hint: '두 모터는 같은 쪽으로 돌아요. 전류와 자기장이 반대가 되면 힘이 회전을 막아요.', view: views[2]! }
     ],
     setStage,
+    controls: [
+      { id: 'acc', label: '가속 페달', min: 0, max: 100, step: 1, value: 0, unit: '%' },
+      { id: 'brk', label: '브레이크 페달', min: 0, max: 100, step: 1, value: 0, unit: '%' }
+    ],
+    presets: [
+      { label: '달리기', values: { acc: 70, brk: 0 } },
+      { label: '살살 멈추기', values: { acc: 0, brk: 30 } },
+      { label: '세게 멈추기', values: { acc: 0, brk: 100 } },
+      { label: '발 떼기', values: { acc: 0, brk: 0 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'acc' && id !== 'brk') return;
+      if (!simOn) {
+        K.startMan(D, man, D.c + c2Off);
+        simOn = true;
+      }
+      manual = true;
+      man.ret = false;
+      const val = Math.max(0, Math.min(100, v));
+      if (id === 'acc') {
+        accVal = val;
+        man.acc = val / 100;
+      } else {
+        brkVal = val;
+        man.brk = val / 100;
+      }
+      // 멈춘 채로 페달을 바꿔도 힘·패드가 바로 그림에 나타나게 한다
+      if (lastSpeed <= 0) K.settlePad(man);
+      apply();
+    },
+    resetControls(): void {
+      if (!simOn) return;
+      manual = false;
+      accVal = 0;
+      brkVal = 0;
+      man.acc = 0;
+      man.brk = 0;
+      man.ret = true;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      lastSpeed = speed;
+      const span = dt * speed;
+      if (simOn) advance(span);
+      else tm += span;
       apply();
     },
     view: views[0]!,

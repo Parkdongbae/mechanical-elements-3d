@@ -327,6 +327,69 @@ export default function buildD043(): ModernModel {
   const tmpM = new THREE.Matrix4();
   const pt: [number, number] = [0, 0];
 
+  // ───────────── 조작(2026-12-02): 펌프의 공기 압력 · 핀을 누르는 깊이 ─────────────
+  // 압력은 비교용 눈금(바깥 공기 = 0). 마개 밑에서 열리는 힘: 바깥(펌프) 압력 + 손의 핀 누름, 닫는 힘: 타이어 압력 + 용수철.
+  const TIRE0 = 40; // 처음 타이어 압력(눈금)
+  const SPRING_P = 8; // 용수철이 닫는 힘을 압력으로 바꾼 값
+  const FULL_P = 20; // 이만큼 더 이기면 마개가 다 열림
+  const G_FLOW = 0.35; // 다 열렸을 때 타이어 압력이 따라가는 빠르기(1/초)
+  const ctl = { pump: 0, pin: 0 };
+  let manual = false;
+  let pT = TIRE0; // 타이어 압력(조작 이력으로 이어지는 값)
+  let qIn = 0; // 타이어로 들어간 공기의 누적 길이(점의 자리)
+  let qShift = 0; // 자동 ↔ 수동 사이에 점의 자리가 튀지 않게 하는 이음(자리만 바꾼다)
+  let tB = -1;
+  let blendDur = 0.25;
+  let offD = 0;
+  let offY = 0;
+  let offS = 0;
+  const drvA = K.newDrive();
+  const P = { d: 0, yh: 2.22, q: 0, sc: 1 };
+  const handU = (): number => (0.26 * ctl.pin) / 100; // 손이 내려간 거리(처음 0.12 는 핀에 닿기까지, 나머지 0.14 가 핀)
+  const extP = (): number => (stage === 1 ? ctl.pump : 0);
+  const dPress = (): number => 0.14 * cl01((extP() - pT - SPRING_P) / FULL_P);
+  const dPin = (): number => Math.max(0, handU() - 0.12);
+  const dMan = (): number => Math.max(dPin(), dPress());
+  const scM = (): number => Math.max(0.4, Math.min(1.5, pT / TIRE0));
+  const wBlend = (): number => (tm - tB < blendDur ? 1 - K.S((tm - tB) / blendDur) : 0);
+  /** 지금 보이는 자세 P(자동이거나 수동 + 바꾸는 순간의 이음) */
+  const pose = (): void => {
+    K.drive(tm, drvA);
+    const w = wBlend();
+    let d: number;
+    let y: number;
+    let q: number;
+    let s: number;
+    if (manual) {
+      d = dMan();
+      y = 2.22 - handU();
+      q = stage === 1 ? qIn : -qIn;
+      s = scM();
+    } else {
+      d = drvA.d;
+      y = drvA.yh;
+      q = drvA.q;
+      s = 1;
+    }
+    // 바꾼 순간의 자세(offD·offY·offS = 그때 보이던 값)에서 지금 식의 값으로 w 가 1 → 0 으로 가며 이어진다
+    P.d = d + (offD - d) * w;
+    P.yh = y + (offY - y) * w;
+    P.q = q + qShift;
+    P.sc = s + (offS - s) * w;
+  };
+  /** 한 걸음: 열린 정도와 두 압력의 차이로 타이어 압력과 점의 자리를 이어 간다(조작 값이 그대로면 정확한 지수식) */
+  const stepPhys = (dt: number): void => {
+    const n = Math.min(900, Math.max(1, Math.ceil(dt / (1 / 30))));
+    const h = dt / n;
+    for (let i = 0; i < n; i++) {
+      const open = dMan() / 0.14;
+      const pe = extP();
+      const dP = pe - pT;
+      qIn += 0.4 * open * cl01(Math.abs(dP) / FULL_P) * Math.sign(dP) * h;
+      pT = pe + (pT - pe) * Math.exp(-G_FLOW * open * h);
+    }
+  };
+
   /** 공기 점(두 줄). 닫히면 틈 사이의 점만 작아지고 나머지는 그 자리에 멈춘다 */
   const placeDots = (): void => {
     const { d, yh, q } = drv;
@@ -357,7 +420,11 @@ export default function buildD043(): ModernModel {
   };
 
   const apply = (): void => {
+    pose();
     K.drive(tm, drv);
+    drv.d = P.d;
+    drv.yh = P.yh;
+    drv.q = P.q;
     const { p, d, yh, c, spin } = drv;
     // 0단계 뚜껑(0단계 외에도 값만 계산해 둔다 — notes 용)
     capG.position.y = c;
@@ -378,8 +445,12 @@ export default function buildD043(): ModernModel {
       const shut = d < 0.0005;
       airPushA.visible = shut;
       airPushB.visible = shut;
-      const hand = p > 1 && p < 5.95;
-      const lifting = p > 6 && p < 6.8;
+      airPushA.scale.y = P.sc;
+      airPushB.scale.y = P.sc;
+      airPushA.position.set(-0.15, 1.06 - 0.24 * P.sc, 0.05);
+      airPushB.position.set(0.15, 1.06 - 0.24 * P.sc, 0.05);
+      const hand = manual ? ctl.pin > 3 : p > 1 && p < 5.95;
+      const lifting = manual ? false : p > 6 && p < 6.8;
       if (stage === 1) {
         pumpG.position.y = yh;
         hand1A.visible = hand;
@@ -405,9 +476,9 @@ export default function buildD043(): ModernModel {
       const td = TAGS[i]!;
       const w = wraps[i]!;
       let v = td.stage === stage;
-      if (v && td.vis === 'open') v = d > 0.0005;
+      if (v && td.vis === 'open') v = d > 0.0005 && (!manual || extP() - pT > 0.5); // 수동: 펌프가 더 높을 때만 「펌프 높음·타이어 낮음」
       else if (v && td.vis === 'shut') v = d < 0.0005;
-      else if (v && td.vis === 'hand') v = p > 1 && p < 5.95;
+      else if (v && td.vis === 'hand') v = manual ? ctl.pin > 3 : p > 1 && p < 5.95;
       w.visible = v;
       const dy = td.follow === 'yh' ? yh : td.follow === 'c' ? c : td.follow === 'd' ? -d : 0;
       w.position.set(td.px, td.py + dy, td.pz);
@@ -445,6 +516,25 @@ export default function buildD043(): ModernModel {
       out.push({ label: '원리', value: 원리[0]! });
       out.push({ label: '메모', value: '꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. 0단계와 다른 단계는 크기가 달라요.' });
       out.push({ label: '메모', value: '나사 피치와 꼭지를 크게 그렸어요. 꼭지와 뚜껑의 모양은 제품마다 달라요.' });
+    } else if (manual) {
+      const dd = P.d;
+      const open = dd > 0.0005;
+      const pe = extP();
+      out.push({ label: '마개', value: !open ? '닫힘(자리와 맞닿음)' : dd > 0.1395 ? '다 열림' : '열림' });
+      out.push({ label: '핀이 내려간 거리(가장 많이 내려갔을 때 = 100%)', value: `${Math.round((100 * dd) / 0.14)}%` });
+      if (stage === 1) out.push({ label: '펌프 압력', value: `${Math.round(ctl.pump)} 눈금` });
+      out.push({ label: '타이어 압력', value: `${Math.round(pT)} 눈금` });
+      let flow: string;
+      if (!open) flow = '멈춤';
+      else if (Math.abs(pe - pT) < 0.5) flow = '멈춤(양쪽 압력이 같음)';
+      else if (stage === 1) flow = pe > pT ? '펌프 → 타이어' : '타이어 → 펌프 쪽 바깥';
+      else flow = '타이어 → 바깥';
+      out.push({ label: '공기', value: flow });
+      out.push({ label: '여는 힘', value: dPin() > dPress() + 1e-9 ? '손으로 누른 핀' : dPress() > 0 ? '펌프의 압력이 타이어의 압력과 용수철의 힘을 이김' : '없음 — 용수철과 타이어 속 공기가 닫고 있어요' });
+      out.push({ label: '원리', value: 원리[stage]! });
+      if (stage === 2 && ctl.pump > 0) out.push({ label: '메모', value: '2단계에는 펌프가 없어서 펌프 압력은 쓰지 않아요. 1단계에서 써 보세요.' });
+      out.push({ label: '메모', value: '눈금은 압력을 견주려고 쓴 상대 값이에요. 실제 타이어에는 표시된 적정 압력까지만 넣어요.' });
+      out.push({ label: '메모', value: '꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. 0단계와 다른 단계는 크기가 달라요.' });
     } else {
       out.push({ label: '마개', value: d < 0.0005 ? '닫힘(자리와 맞닿음)' : d > 0.1395 ? '다 열림' : p < 3.5 ? '열리는 중' : '닫히는 중' });
       out.push({ label: '핀이 내려간 거리(가장 많이 내려갔을 때 = 100%)', value: `${Math.round((100 * d) / 0.14)}%` });
@@ -465,9 +555,65 @@ export default function buildD043(): ModernModel {
       { id: 'release', label: '공기 빼기', hint: '이번에는 핀만 눌러요. 초록 용수철과 하늘색 공기의 힘이 마개를 어느 쪽으로 미는지 보세요.', view: { pos: [0.25, 2.0, 4.75], target: [0, 1.7, 0] } }
     ],
     setStage,
+    controls: [
+      { id: 'pump', label: '펌프 압력', min: 0, max: 100, step: 1, value: 0, unit: '눈금' },
+      { id: 'pin', label: '핀 누름', min: 0, max: 100, step: 1, value: 0, unit: '%' }
+    ],
+    presets: [
+      { label: '놓음', values: { pump: 0, pin: 0 } },
+      { label: '핀만', values: { pump: 0, pin: 100 } },
+      { label: '펌프만', values: { pump: 80, pin: 0 } },
+      { label: '둘 다', values: { pump: 80, pin: 100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'pump' && id !== 'pin') return;
+      const val = Math.max(0, Math.min(100, v));
+      if (!manual) {
+        // 자동에서 넘어오는 순간: 지금 보이는 자세에서 시작해 짧게 새 값으로 잇는다
+        pose();
+        const cd = P.d;
+        const cy = P.yh;
+        const cq = P.q;
+        const cs = P.sc;
+        ctl[id] = val;
+        manual = true;
+        offD = cd;
+        offY = cy;
+        offS = cs;
+        qShift = cq - (stage === 1 ? qIn : -qIn);
+        tB = tm;
+        blendDur = 0.25;
+      } else {
+        ctl[id] = val;
+      }
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      pose();
+      const cd = P.d;
+      const cy = P.yh;
+      const cq = P.q;
+      const cs = P.sc;
+      manual = false;
+      ctl.pump = 0;
+      ctl.pin = 0;
+      pT = TIRE0;
+      qIn = 0;
+      offD = cd;
+      offY = cy;
+      offS = cs;
+      qShift = cq - drvA.q;
+      tB = tm;
+      blendDur = 0.4;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const h = dt * speed;
+      tm += h;
+      if (manual && stage !== 0 && h > 0) stepPhys(h);
       apply();
     },
     view: { pos: [0.85, 2.35, 4.15], target: [0.02, 1.16, 0] },

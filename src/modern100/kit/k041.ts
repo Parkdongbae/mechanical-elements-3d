@@ -268,6 +268,117 @@ export function drive(t: number, o: Drive): Drive {
   return o;
 }
 
+// ───────────── 조작(가속 레버): 같은 식을 시간 걸음으로 이어서 푼다 ─────────────
+// 레버를 당긴 정도 0~100% → 엔진 쪽 판의 목표 빠르기 Ω 0.3(공회전) ~ 1. Ω 는 자동 움직임과 같은 빠르기(1 초에 0.14)로만 바뀐다.
+// 통의 빠르기 ω 는 자동 움직임과 같은 식(미끄러질 때 I·dω/dt = τ(Ω) − τL, 함께 돌 때는 필요한 마찰 τs = τL + I·dΩ/dt 가 최대 마찰 τ(Ω) 이하)을 그대로 쓴다.
+export const OM_IDLE = 0.3;
+export const leverOm = (pct: number): number => OM_IDLE + ((1 - OM_IDLE) * Math.max(0, Math.min(100, pct))) / 100;
+export interface Man {
+  /** 엔진 쪽 판의 빠르기, 목표 */
+  om: number;
+  tgt: number;
+  /** 통의 빠르기 */
+  w: number;
+  /** 지금 Ω 가 바뀌는 빠르기(1/초) */
+  rate: number;
+  /** 통이 판과 함께 도는 중 */
+  locked: boolean;
+  /** 함께 돌다가 미끄러지기 시작했는가(「다시 미끄러지는 중」 구별) */
+  was: boolean;
+  theta: number;
+  vartheta: number;
+}
+export const newMan = (): Man => ({ om: OM_IDLE, tgt: OM_IDLE, w: 0, rate: 0, locked: false, was: false, theta: 0, vartheta: 0 });
+const wrapTau = (a: number): number => a - TAU * Math.floor(a / TAU);
+/** 지금 자동 상태에서 이어서 시작 */
+export function startMan(d: Drive, m: Man): Man {
+  m.om = d.om;
+  m.tgt = d.om;
+  m.w = d.w;
+  m.rate = 0;
+  m.locked = d.phase === 4;
+  m.was = d.phase === 4 || d.phase === 5;
+  m.theta = wrapTau(d.theta);
+  m.vartheta = wrapTau(d.vartheta);
+  return m;
+}
+/** h 초(작게)만큼 한 걸음 */
+export function stepMan(m: Man, h: number): void {
+  if (h <= 0) return;
+  const om0 = m.om;
+  const lim = S * h;
+  const om1 = Math.abs(m.tgt - om0) <= lim ? m.tgt : om0 + Math.sign(m.tgt - om0) * lim;
+  m.rate = (om1 - om0) / h;
+  m.om = om1;
+  const w0 = m.w;
+  let w = w0;
+  if (om1 < OM_TOUCH) {
+    // 조각이 통에서 떨어져 있다: 통은 저항 때문에 일정하게 느려진다
+    m.locked = false;
+    m.was = false;
+    w = Math.max(0, w0 - (TAU_L * h) / I_DRUM);
+  } else {
+    const tmax = tauOf(om1);
+    const ts = TAU_L + I_DRUM * m.rate;
+    if (m.locked && !(ts <= tmax + 1e-12)) m.locked = false;
+    if (m.locked) {
+      w = om1;
+      m.was = true;
+    } else {
+      let nw: number;
+      if (w0 <= 0 && tmax <= TAU_L) nw = 0;
+      else nw = w0 + (h * (tauOf((om0 + om1) / 2) - TAU_L)) / I_DRUM;
+      if (nw < 0) nw = 0;
+      if (nw >= om1) {
+        nw = om1;
+        if (ts <= tmax + 1e-12) m.locked = true;
+      }
+      w = nw;
+      if (w <= 0) m.was = false;
+    }
+  }
+  m.w = w;
+  m.theta = wrapTau(m.theta + TAU * F_REV * ((om0 + om1) / 2) * h);
+  m.vartheta = wrapTau(m.vartheta + TAU * F_REV * ((w0 + w) / 2) * h);
+}
+/** 조작 중의 상태를 Drive 로 옮긴다(힘·열은 자동 움직임과 같은 식) */
+export function fillMan(m: Man, t: number, o: Drive): Drive {
+  o.t = t;
+  o.p = ((t % PERIOD) + PERIOD) % PERIOD;
+  o.om = m.om;
+  o.w = m.w;
+  o.psi = psiOf(m.om);
+  o.len = springLen(o.psi);
+  o.theta = m.theta;
+  o.vartheta = m.vartheta;
+  const contact = m.om >= OM_TOUCH;
+  let phase = 0;
+  if (!contact) phase = m.w < 0.001 ? 0 : 1;
+  else if (m.locked) phase = 4;
+  else if (m.w < 0.001) phase = 2;
+  else phase = m.was ? 5 : 3;
+  o.phase = phase;
+  o.contact = contact;
+  o.slipping = contact && !m.locked;
+  o.N = 0;
+  o.F = 0;
+  o.heat = 0;
+  o.glow = 0;
+  if (contact) {
+    const M = J_C * (m.om * m.om - 0.25);
+    if (o.slipping) {
+      o.N = M / MU_AN_AF;
+      o.F = MU * o.N;
+      o.heat = tauOf(m.om) * (m.om - m.w);
+    } else {
+      o.F = (TAU_L + I_DRUM * m.rate) * F_MAX;
+      o.N = (M - AF * o.F) / AN;
+    }
+    o.glow = o.heat < 0.01 ? 0 : Math.min(1, o.heat / 0.5);
+  }
+  return o;
+}
+
 /** notes 의 「상태」 */
 export function doing(phase: number): string {
   switch (phase) {

@@ -414,6 +414,45 @@ export default function buildD026(): ModernModel {
   // ───────────── 상태와 그리기 ─────────────
   let tm = 0;
   let stage = 0;
+
+  // ───────────── 조작: 셔터 빠르기(단계)와 셔터 단추 ─────────────
+  // 같은 부품·같은 식(w·b·S·exposure)을 쓰되, 한 번 찍는 일을 단추를 누른 시각 t0 와 그때의 빠르기 D(둘째 막의 늦음)가 정한다.
+  // 찍는 도중(장전·사진 확인까지)에는 다시 눌러도 받지 않고, 빠르기를 바꾸면 다음 찍기부터 쓴다.
+  const CTL0 = { speed: 1, button: 0 };
+  let manual = false;
+  let finishing = false; // 자동으로 돌아가기로 했지만 찍는 중이던 한 번은 끝까지 마치는 중
+  let level = CTL0.speed;
+  let btn = CTL0.button;
+  let shotOn = false;
+  let shotD = K.shutterD(CTL0.speed);
+  let shotLv = CTL0.speed;
+  let t0 = 0;
+  let lastSpeed = 1;
+  const uNow = (): number => (shotOn ? tm - t0 : -1);
+  /** 자동 움직임에서 넘어오는 순간: 같은 자세의 한 번 찍기 시각으로 이어받는다(튀지 않게) */
+  const enterManual = (): void => {
+    const c = K.mod(tm, K.T);
+    manual = true;
+    finishing = false;
+    shotOn = true;
+    if (c < 1.0 || c >= 15.8) shotOn = false;
+    else if (c < 9.0) {
+      shotD = K.EXP_SLOW;
+      shotLv = 1;
+      t0 = tm - (c - 1.0);
+    } else {
+      // 빠른 사진: 찍는 부분은 같고, 닫힌 채 기다리는 시간과 장전 시각만 다르니 같은 자세의 시각으로 옮긴다
+      shotD = K.EXP_FAST;
+      shotLv = K.SHUTTER_LEVELS.length;
+      let u: number;
+      if (c < 10.35) u = c - 9.0;
+      else if (c < 13.2) u = K.shotE(shotD);
+      else if (c < 15.4) u = K.shotL0(shotD) + (c - 13.2);
+      else u = K.shotEx(shotD) + (c - 15.4);
+      t0 = tm - u;
+    }
+  };
+
   const M4 = new THREE.Matrix4();
   const Q0 = new THREE.Quaternion();
   const P3 = new THREE.Vector3();
@@ -424,7 +463,17 @@ export default function buildD026(): ModernModel {
   const asin = (v: number): number => Math.asin(Math.max(-1, Math.min(1, v)));
 
   const apply = (): void => {
-    K.state(tm, st);
+    if (manual && shotOn && tm - t0 >= K.shotDone(shotD)) {
+      shotOn = false; // 사진을 다 지우고 다시 준비했다
+      if (finishing) {
+        manual = false;
+        finishing = false;
+        tm = Math.floor(tm / K.T) * K.T; // 자동 움직임의 「찍을 준비」(c = 0)로 이어 붙인다: 두 막 위·막대 0·센서 어두움으로 같은 자세
+      }
+    }
+    const u = uNow();
+    if (manual) K.stateShot(u, shotD, st);
+    else K.state(tm, st);
     const { F, R, b } = st;
     const cF = K.cosOf(F);
     const cR = K.cosOf(R);
@@ -464,7 +513,7 @@ export default function buildD026(): ModernModel {
 
     // 센서의 줄과 쌓인 빛 막대(같은 줄은 늘 같은 색)
     for (let j = 0; j < K.ROWS; j++) {
-      const k = K.brightness(K.exposure(st.c, K.rowY(j)));
+      const k = K.brightness(manual ? K.exposureShot(u, shotD, K.rowY(j)) : K.exposure(st.c, K.rowY(j)));
       col.lerpColors(cDark, cLight, k);
       sensorRows.setColorAt(j, col);
       exposureBars.setColorAt(j, col);
@@ -497,7 +546,7 @@ export default function buildD026(): ModernModel {
       rearTip.x = trx + 0.35 * Math.cos(ang);
       rearTip.y = tfr + 0.35 * Math.sin(ang);
     }
-    loadA.grp.visible = s1 && K.loadingOn(st.c);
+    loadA.grp.visible = s1 && (manual ? K.loadingOnShot(u, shotD) : K.loadingOn(st.c));
     if (loadA.grp.visible) putArrow(loadA, -2.135, 0.4 + b, 0.43, PI / 2, 0.35);
 
     for (const l of labs) {
@@ -522,9 +571,24 @@ export default function buildD026(): ModernModel {
   // ───────────── 화면 글 ─────────────
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    out.push({ label: '지금', value: K.nowText(st.c) });
-    out.push({ label: '한 줄이 빛을 받는 시간', value: st.c < 8.6 ? '2.40초(느린 그림)' : '0.35초(느린 그림)' });
+    if (manual) {
+      out.push({ label: '지금', value: K.nowTextShot(uNow(), shotD) });
+      out.push({
+        label: '한 줄이 빛을 받는 시간',
+        value: shotOn ? `${shotD.toFixed(2)}초(느린 그림)` : `다음에 찍으면 ${K.shutterD(level).toFixed(2)}초(느린 그림)`
+      });
+    } else {
+      out.push({ label: '지금', value: K.nowText(st.c) });
+      out.push({ label: '한 줄이 빛을 받는 시간', value: st.c < 8.6 ? '2.40초(느린 그림)' : '0.35초(느린 그림)' });
+    }
     out.push({ label: '붙잡는 전자석', value: st.onF && st.onR ? '둘 다 켬' : st.onR ? '둘째 막만 켬' : '둘 다 끔' });
+    if (manual && !finishing) {
+      out.push({
+        label: '셔터 빠르기',
+        value: `${K.shutterLabel(level)}${shotOn && shotLv !== level ? `(지금 찍는 것은 ${K.shutterLabel(shotLv)}, 바꾼 빠르기는 다음 찍기부터)` : '(빠를수록 둘째 막이 일찍 출발해 틈이 좁아져요)'}`
+      });
+      out.push({ label: '셔터 단추', value: shotOn ? `${Math.round(btn)}%(찍는 동안에는 다시 눌러도 받지 않아요)` : `${Math.round(btn)}%(끝까지 누르면 찍혀요)` });
+    }
     const principle = [
       '느린 셔터는 첫째 막이 다 연 뒤 둘째 막이 닫아요. 빠른 셔터는 둘째 막이 일찍 출발해 틈이 센서를 훑어요.',
       '찍을 때는 용수철이 막을 내려요. 모터가 두 막을 겹쳐 되돌리고, 용수철에 에너지를 저장해요.',
@@ -551,8 +615,50 @@ export default function buildD026(): ModernModel {
       { id: 'light', label: '빛이 지나는 틈', hint: '노란 빛이 두 막 사이로만 들어가요. 빠른 셔터도 모든 줄이 빛을 받는 시간은 같아요.', view: views[2]! }
     ],
     setStage,
+    controls: [
+      { id: 'speed', label: '빠르기', min: 1, max: K.SHUTTER_LEVELS.length, step: 1, value: CTL0.speed, unit: '단' },
+      { id: 'button', label: '단추 누름', min: 0, max: 100, step: 1, value: CTL0.button, unit: '%' }
+    ],
+    presets: [
+      { label: '찍기', values: { button: 100 } },
+      { label: '느리게', values: { speed: 1 } },
+      { label: '빠르게', values: { speed: K.SHUTTER_LEVELS.length } },
+      { label: '떼기', values: { button: 0 } }
+    ],
+    setControl(id: string, value: number): void {
+      if (id !== 'speed' && id !== 'button') return;
+      if (!manual) enterManual();
+      finishing = false;
+      if (id === 'speed') {
+        level = Math.max(1, Math.min(K.SHUTTER_LEVELS.length, Math.round(value)));
+      } else {
+        const v = Math.max(0, Math.min(100, value));
+        btn = v;
+        if (v >= 100 - 1e-9 && !shotOn) {
+          // 찍는다: 이때의 빠르기로. 재생이 멈춰 있으면 시간이 흐르지 않으므로 첫째 막이 내려가기 시작한 자세로 둔다
+          shotOn = true;
+          shotD = K.shutterD(level);
+          shotLv = level;
+          t0 = lastSpeed > 0 ? tm : tm - 0.35;
+        }
+      }
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      level = CTL0.speed;
+      btn = CTL0.button;
+      if (!shotOn) {
+        manual = false;
+        finishing = false;
+        tm = Math.floor(tm / K.T) * K.T;
+      } else finishing = true; // 찍는 중이던 한 번은 끝까지 마친 뒤 자동으로(튀지 않게)
+      apply();
+    },
+    isManual: () => manual && !finishing,
     notes,
     update(dt: number, speed: number): void {
+      lastSpeed = speed;
       tm += dt * speed;
       apply();
     },

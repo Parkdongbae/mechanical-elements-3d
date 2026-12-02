@@ -477,8 +477,72 @@ export default function buildD029(): ModernModel {
   const D = K.newDrive();
   const followPt: [number, number, number] = [0, 0, 0];
 
-  const apply = (): void => {
+  // ───────────── 조작: 카드를 손으로 밀어 넣은 깊이 h ─────────────
+  // 자동 움직임과 같은 길 P 위의 거리 Q 하나로 핀을 정한다(Q → (u, w) → s·ψ → tip 순서도 그대로).
+  //  · 손이 s 를 h 까지 밀면 핀은 길을 따라 s = h 인 곳으로 간다. 막다른 곳(B·D 의 모퉁이)에서는 더 못 간다.
+  //  · h 가 s 보다 낮으면 되밀림 용수철이 s 를 줄이는 쪽으로 핀을 민다(시각 tm 만의 식). 손이 받치는 곳(s = h)에서 멈춘다.
+  //  · 핀은 앞으로는 얼마든지 가고, 뒤로는 마지막으로 내려선 턱의 벽까지만 간다. 오목한 자리 C 에서는 어느 쪽으로 가도 s 가 늘어 걸린다.
+  const SPRING_V = 0.8; // 용수철이 핀을 미는 빠르기(길 위, 단위/초)
+  const SPRING_T = 0.25; // 출발할 때 빨라지는 시간(초)
+  let manual = false;
+  const M = { Q: 0, h: 0, t0: 0 };
+  let rest: K.Rest = { Q: 0, moving: false, dir: 0 };
+  const uw: [number, number] = [0, 0];
+  const springDist = (tau: number): number => SPRING_V * (tau + SPRING_T * (Math.exp(-tau / SPRING_T) - 1));
+  const settle = (): K.Rest => {
+    if (K.sAtQ(M.Q) <= M.h + 1e-9) return { Q: M.Q, moving: false, dir: 0 };
+    return K.relax(M.Q, M.h, springDist(Math.max(0, tm - M.t0)));
+  };
+  const manualState = (): void => {
+    rest = settle();
+    if (!rest.moving) {
+      M.Q = rest.Q;
+      M.t0 = tm;
+    }
+    K.pinAt(rest.Q, uw);
+    D.p = 0;
+    D.Q = rest.Q;
+    D.u = uw[0];
+    D.w = uw[1];
+    D.s = K.sOf(uw[0], uw[1]);
+    D.psi = K.psiOf(uw[1]);
+    D.tip = K.tipOf(rest.Q);
+    const on = M.h > 0.002 && M.h >= D.s - 1e-6;
+    D.hand = on;
+    D.spring = !on && D.s > 0.002;
+    D.phase = 0;
+    let n = 0;
+    for (const q of K.STEP_Q) if (rest.Q > q) n++;
+    D.steps = n;
+  };
+  const startManual = (): void => {
+    if (manual) return;
     K.drive(tm, D);
+    M.Q = D.Q >= K.L - 1e-9 ? 0 : D.Q;
+    M.h = 0;
+    M.t0 = tm;
+    manual = true;
+  };
+  const manualText = (): string => {
+    const Q = D.Q;
+    if (rest.moving) {
+      if (rest.dir < 0) return '손을 떼어 카드가 되돌아가는 중';
+      return Q < K.QC ? '손을 놓아 조금 되밀려 나옴' : '용수철이 카드를 밀어냄';
+    }
+    if (D.hand) {
+      if (Math.abs(Q - K.QB) < 1e-6) return '끝까지 누름';
+      if (Math.abs(Q - K.QD) < 1e-6) return '다시 끝까지 누름';
+      return '손이 카드를 미는 중';
+    }
+    if (Q <= 1e-6) return '카드가 나와 있음';
+    if (Math.abs(Q - K.QC) < 1e-6) return '오목한 자리에 걸림';
+    if (Q - K.lowQ(Q) <= 1e-6) return '핀이 턱에 막혀 되돌아가지 못함';
+    return '멈춤';
+  };
+
+  const apply = (): void => {
+    if (manual) manualState();
+    else K.drive(tm, D);
     const s = D.s;
     card.position.x = s;
     slider.position.x = s;
@@ -523,7 +587,11 @@ export default function buildD029(): ModernModel {
   // ───────────── 화면 문구 ─────────────
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    out.push({ label: '지금', value: K.PHASE_TEXT[D.phase]! });
+    out.push({ label: '지금', value: manual ? manualText() : K.PHASE_TEXT[D.phase]! });
+    if (manual) {
+      out.push({ label: '핀이 있는 길', value: K.wayOf(D.Q) });
+      out.push({ label: '손으로 민 깊이', value: `${Math.round((M.h / K.S_PUSH) * 100)}%` });
+    }
     out.push({ label: '핀이 내려선 턱', value: `4개 중 ${D.steps}개` });
     out.push({ label: '되밀림 용수철', value: `${Math.round((D.s / K.S_FULL) * 100)}% 눌림` });
     const principle =
@@ -545,6 +613,30 @@ export default function buildD029(): ModernModel {
       { id: 'heart', label: '하트 홈과 턱', hint: '화면이 밀대를 따라가요. 핀이 빨간 턱을 내려선 뒤 되돌아가는지 보세요.', view: { pos: [-0.12, 2.79, 0.91], target: [-0.12, 0.62, 0.53] } }
     ],
     setStage,
+    controls: [{ id: 'press', label: '누름 깊이', min: 0, max: 100, step: 1, value: 0, unit: '%' }],
+    presets: [
+      { label: '반쯤 밀기', values: { press: 50 } },
+      { label: '끝까지 밀기', values: { press: 100 } },
+      { label: '손 떼기', values: { press: 0 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'press') return;
+      startManual();
+      M.Q = settle().Q;
+      M.t0 = tm;
+      const h = (Math.max(0, Math.min(100, v)) / 100) * K.S_PUSH;
+      M.h = h;
+      if (h > K.sAtQ(M.Q) + 1e-9) M.Q = K.pushTo(M.Q, h);
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      const Q = settle().Q;
+      manual = false;
+      tm = K.pOfQ(Q);
+      apply();
+    },
+    isManual: () => manual,
     followPoint(): readonly [number, number, number] | null {
       return stage === 2 ? followPt : null;
     },

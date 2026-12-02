@@ -246,16 +246,48 @@ export default function buildD052(): ModernModel {
     gp.position.y = 0.185;
     g.add(gp);
   }
-  {
-    const ls: THREE.BufferGeometry[] = [];
-    for (let k = 1; k <= 9; k++) ls.push(boxGeo(-2.1, 2.1, 0.19, 0.192, -1.5 + 0.3 * k - 0.005, -1.5 + 0.3 * k + 0.005));
-    for (let k = -6; k <= 6; k++) ls.push(boxGeo(0.3 * k - 0.005, 0.3 * k + 0.005, 0.19, 0.192, -1.5, 1.5));
-    const lm = named(mesh(merge(ls), matLines), 'groundLines');
+  // 0.3 간격의 선: 자동에서는 처음 자리(x 선 13개, z 선 9개)에 서 있고, 조작해서 멀리 가면 바닥이 흘러 선이 판 안에서 이어서 지나간다.
+  // 판 밖으로 나가는 선은 크기 0 으로 감춘다(선의 가운데가 판 끝 0.005 안쪽을 넘으면 숨김)
+  const NLX = 15;
+  const NLZ = 11;
+  const lnX = new THREE.InstancedMesh(new THREE.BoxGeometry(0.01, 0.002, 3.0), matLines, NLX);
+  const lnZ = new THREE.InstancedMesh(new THREE.BoxGeometry(4.2, 0.002, 0.01), matLines, NLZ);
+  lnX.name = 'groundLinesX';
+  lnZ.name = 'groundLinesZ';
+  for (const lm of [lnX, lnZ]) {
+    lm.frustumCulled = false;
     lm.castShadow = false;
+    lm.receiveShadow = true;
     lm.userData.noAO = true;
     setMM(lm, { kind: 'flow' });
     g.add(lm);
   }
+  const lineM = new THREE.Matrix4();
+  let lastGX = NaN;
+  let lastGZ = NaN;
+  /** 바닥이 흐른 거리(gx, gz)만큼 선을 옮긴다. 간격 0.3 으로 되풀이 */
+  const placeLines = (gx: number, gz: number): void => {
+    if (gx === lastGX && gz === lastGZ) return;
+    lastGX = gx;
+    lastGZ = gz;
+    const sx = K.mod(gx, 0.3);
+    const sz = K.mod(gz, 0.3);
+    for (let j = 0; j < NLX; j++) {
+      const x = 0.3 * (j - 7) - sx;
+      if (Math.abs(x) < 2.095) lineM.makeTranslation(x, 0.191, 0);
+      else lineM.makeScale(0, 0, 0);
+      lnX.setMatrixAt(j, lineM);
+    }
+    for (let j = 0; j < NLZ; j++) {
+      const z = -1.5 + 0.3 * j - sz;
+      if (Math.abs(z) < 1.495) lineM.makeTranslation(0, 0.191, z);
+      else lineM.makeScale(0, 0, 0);
+      lnZ.setMatrixAt(j, lineM);
+    }
+    lnX.instanceMatrix.needsUpdate = true;
+    lnZ.instanceMatrix.needsUpdate = true;
+  };
+  placeLines(0, 0);
 
   // ───────────── 드론 ─────────────
   const drone = named(new THREE.Group(), 'drone');
@@ -401,6 +433,16 @@ export default function buildD052(): ModernModel {
   const q = new Float64Array(4);
   const w = new Float64Array(4);
   const hp = [0, 0, 0];
+  // 드론의 높이와 앞뒤(세계 z) 자리. 자동은 (1.35, 0) 이고 조작하면 달라진다
+  const pos = { Y: K.TILT_Y, Z: 0 };
+  // 조작: 조종기의 두 막대. 값은 모두 −100~100(%). 자동으로 돌아올 때 튀지 않게 남긴 차이(back)는 BACK_T 초에 걸쳐 0 으로 간다
+  let manual = false;
+  const sim = K.newSim();
+  const ctl = { alt: 0, pitch: 0, yaw: 0 };
+  const BACK_T = 1.2;
+  const back = { w: 0, X: 0, Z: 0, Y: 0, p: 0, psi: 0, gx: 0, gz: 0, rot: [0, 0, 0, 0] };
+  const ease = (): number => back.w * back.w * (3 - 2 * back.w);
+  const ctlU = (id: 'alt' | 'pitch' | 'yaw'): number => ctl[id] / 100;
 
   // ───────────── 이름표 ─────────────
   const tagRoot = named(new THREE.Group(), 'tags');
@@ -422,9 +464,25 @@ export default function buildD052(): ModernModel {
   /** 날개 i 의 중심(로컬 (모터 x, 0.20, 모터 z))의 세계 좌표 */
   const hub = (i: number): number[] => {
     K.toWorld(K.MX[i]!, 0.2, K.MZ[i]!, ps.X, ps.psi, ps.p, hp);
+    hp[1] = hp[1]! + pos.Y - K.TILT_Y;
+    hp[2] = hp[2]! + pos.Z;
     return hp;
   };
-  const YB = (): number => (stage === 1 ? YB1 : YB2);
+  /** 드론 아래쪽 이름표의 높이: 드론이 내려가면 따라 내려가되 바닥 판(0.19) 위 0.3 밑으로는 가지 않는다 */
+  const low = (y0: number): number => Math.max(0.3, y0 + pos.Y - K.TILT_Y);
+  /** 조작 중(또는 자동으로 돌아오는 중)인가: 이름표·화살표를 드론의 높이와 자리에 맞춘다 */
+  const free = (): boolean => manual || back.w > 0;
+  /** 힘 화살표 중 가장 긴 것의 끝 위(공기가 날개를 미는 힘 이름표 자리) */
+  const liftLabY = (): number => (free() ? pos.Y + (2.07 - K.TILT_Y) + 0.45 * Math.max(0, Math.max(q[0]!, q[1]!, q[2]!, q[3]!) - 1) : 2.07);
+  /** 무게 화살표의 길이: 바닥에 닿으면 짧게(아래 끝이 바닥 판 밑으로 나가지 않게) */
+  const wtLen = (): number => Math.min(0.6, Math.max(0.15, pos.Y - 0.14 - 0.22));
+  /** 빠르기 판의 밑: 자동일 때는 설계표의 값(드론이 떠 있는 높이 위 0.45 / 0.75). 조작해서 드론이 오르내리면 판도 같은 높이만큼 따라 오르내려
+   * (이름표와 막대·화살표가 겹치지 않게) 2단계에서는 힘 화살표가 길어진 만큼 더 올린다 */
+  const YB = (): number => {
+    if (!free()) return stage === 1 ? YB1 : YB2;
+    if (stage === 1) return pos.Y + (YB1 - K.TILT_Y);
+    return pos.Y + (YB2 - K.TILT_Y) + 0.45 * Math.max(0, Math.max(q[0]!, q[1]!, q[2]!, q[3]!) - 1);
+  };
   const dtp = (): number => Math.abs(Math.tan(ps.p));
   const fwdOn = (): boolean => 2 * dtp() > 0.1;
 
@@ -437,8 +495,9 @@ export default function buildD052(): ModernModel {
     const h = hub(3);
     l.position.set(h[0]! - 0.1 * Math.cos(ps.psi), h[1]! + 0.5, h[2]!);
   });
-  addLab(0, '몸통', 0.8, 'tipBody', (l) => l.position.set(ps.X, 2.7, -0.2));
-  addLab(0, '앞쪽 표시', 0.8, 'tipMark', (l) => l.position.set(ps.X + 0.95 * Math.cos(ps.psi), 0.8, 0.75));
+  // 드론이 올라가 날개 이름표(날개 위 0.5)와 겹치지 않게, 높이에 따라 올린다(자동의 높이 1.35 에서는 설계표의 2.7)
+  addLab(0, '몸통', 0.8, 'tipBody', (l) => l.position.set(ps.X, Math.max(2.7, pos.Y + 1.2), -0.2 + pos.Z));
+  addLab(0, '앞쪽 표시', 0.8, 'tipMark', (l) => l.position.set(ps.X + 0.95 * Math.cos(ps.psi), low(0.8), 0.75 + pos.Z));
   // 1단계
   // 설계표는 hub + (0, 0.20, 0.30) 이었지만 그 자리는 카메라의 시선 위라 이름표가 날개 바로 위를 덮고 지시선이 보이지 않았다.
   // 1단계 카메라의 위쪽 방향(CAM1_UP)으로 0.45 만큼 띄워, 날개가 앞에 있든 뒤에 있든 화면에서 늘 같은 높이만큼 위에 오게 했다.
@@ -450,15 +509,19 @@ export default function buildD052(): ModernModel {
   addLab(1, '반시계 방향 날개', 0.75, 'tipRotorCCW', (l) => cup(hub(1), 0.38, 0.3, l));
   addLab(1, '시계 방향 날개', 0.75, 'tipRotorCW', (l) => cup(hub(3), 0.38, 0.3, l));
   addLab(1, '날개마다의 반작용', 0.75, null, (l) => cup(hub(0), 0.4, 0, l));
-  addLab(1, '합친 돌림힘', 0.62, null, (l) => l.position.set(0, 1.8, 0), () => Math.abs(0.062 * ps.psidd) > 0.02); // 설계표는 y 1.64. 날개 이름표와 겹쳐 0.16 올렸다
+  addLab(1, '합친 돌림힘', 0.62, null, (l) => l.position.set(ps.X, pos.Y + 0.45, pos.Z), () => Math.abs(0.062 * ps.psidd) > 0.02); // 설계표는 y 1.64. 날개 이름표와 겹쳐 0.16 올렸다
   // 2단계
-  addLab(2, '공기가 날개를 미는 힘', 0.8, null, (l) => l.position.set(ps.X, 2.07, 0.5));
+  addLab(2, '공기가 날개를 미는 힘', 0.8, null, (l) => l.position.set(ps.X, liftLabY(), 0.5 + pos.Z));
+  // 앞으로(뒤로) 미는 몫: 몸통이 도는 방향(앞쪽 방향 (cos ψ, −sin ψ))을 따라 화살표 끝 옆에 둔다
   addLab(
     2,
     '앞으로 미는 몫',
     0.8,
     null,
-    (l) => l.position.set(ps.X + (2 * dtp() + 0.42), 0.93, 0.7),
+    (l) => {
+      const d = 2 * dtp() + 0.42;
+      l.position.set(ps.X + d * Math.cos(ps.psi), low(0.93), 0.7 + pos.Z - d * Math.sin(ps.psi));
+    },
     () => ps.p > 0 && fwdOn()
   );
   addLab(
@@ -466,11 +529,18 @@ export default function buildD052(): ModernModel {
     '뒤로 미는 몫',
     0.8,
     null,
-    (l) => l.position.set(ps.X - (2 * dtp() + 0.42), 0.93, 0.7),
+    (l) => {
+      const d = 2 * dtp() + 0.42;
+      l.position.set(ps.X - d * Math.cos(ps.psi), low(0.93), 0.7 + pos.Z + d * Math.sin(ps.psi));
+    },
     () => ps.p < 0 && fwdOn()
   );
-  addLab(2, '무게', 0.85, null, (l) => l.position.set(ps.X, 0.35, 0.1));
-  addLab(2, '모터', 0.8, 'tipMotor', (l) => l.position.set(ps.X - 0.85, 0.5, 0.8));
+  addLab(2, '무게', 0.85, null, (l) => {
+    const len = wtLen();
+    // 화살표 아래 끝에서 0.26 아래. 바닥에 닿아 화살표가 짧아지면 바닥 판 위 0.28 에 두고 옆(오른쪽 0.4)으로 비킨다
+    l.position.set(ps.X + (len < 0.59 ? 0.4 : 0), Math.max(0.28, pos.Y - 0.14 - len - 0.26), 0.1 + pos.Z);
+  });
+  addLab(2, '모터', 0.8, 'tipMotor', (l) => l.position.set(ps.X - 0.85, low(0.5), 0.8 + pos.Z));
   // 1·2단계 빠르기 판
   for (const st of [1, 2]) {
     const k = st === 1 ? 0.8 : 0.85;
@@ -483,13 +553,51 @@ export default function buildD052(): ModernModel {
   // ───────────── 그리기 ─────────────
   const apply = (): void => {
     const c = K.mod(tm, K.PERIOD);
-    K.pose(stage, c, ps);
-    K.speeds(ps, q, w);
+    let gx = 0;
+    let gz = 0;
+    if (manual) {
+      // 조작 중: 막대 값과 몸의 상태(시각에 따라 쌓인 값)로 네 빠르기와 가속을 셈한다
+      K.simEval(sim, ctlU('alt'), ctlU('pitch'), ctlU('yaw'));
+      ps.X = sim.X;
+      ps.p = sim.p;
+      ps.pdd = sim.pdd;
+      ps.psi = sim.psi;
+      ps.psidd = sim.psdd;
+      ps.half = 0;
+      ps.x = 0;
+      pos.Y = sim.Y;
+      pos.Z = sim.Z;
+      gx = sim.gx;
+      gz = sim.gz;
+      for (let i = 0; i < 4; i++) {
+        q[i] = sim.q[i]!;
+        w[i] = sim.w[i]!;
+        rotors[i]!.rotation.y = sim.ang[i]!;
+      }
+    } else {
+      K.pose(stage, c, ps);
+      K.speeds(ps, q, w);
+      pos.Y = K.TILT_Y;
+      pos.Z = 0;
+      for (let i = 0; i < 4; i++) rotors[i]!.rotation.y = K.rotorAngle(stage, i, c);
+      if (back.w > 0) {
+        // 조작에서 자동으로 돌아오는 동안: 남은 차이를 부드럽게 0 으로(날개는 한 방향으로만 돌고, 두 장짜리라 π 마다 같은 모양)
+        const e = ease();
+        ps.X += back.X * e;
+        ps.p += back.p * e;
+        ps.psi += back.psi * e;
+        pos.Y += back.Y * e;
+        pos.Z += back.Z * e;
+        gx = back.gx * e;
+        gz = back.gz * e;
+        for (let i = 0; i < 4; i++) rotors[i]!.rotation.y += K.SG[i]! * back.rot[i]! * e;
+      }
+    }
+    placeLines(gx, gz);
 
-    drone.position.set(ps.X, K.TILT_Y, 0);
+    drone.position.set(ps.X, pos.Y, pos.Z);
     drone.rotation.y = ps.psi;
     tiltG.rotation.z = -ps.p;
-    for (let i = 0; i < 4; i++) rotors[i]!.rotation.y = K.rotorAngle(stage, i, c);
 
     const s12 = stage >= 1;
     boardG.visible = s12;
@@ -497,7 +605,7 @@ export default function buildD052(): ModernModel {
     legR.visible = s12;
     dots.visible = s12;
     if (s12) {
-      const yb = stage === 1 ? YB1 : YB2;
+      const yb = YB();
       boardG.position.y = yb;
       legL.scale.y = yb - 0.18;
       legR.scale.y = yb - 0.18;
@@ -546,12 +654,16 @@ export default function buildD052(): ModernModel {
     const fOn = stage === 2 && fwdOn();
     fwdA.grp.visible = fOn;
     if (fOn) {
-      fwdA.grp.position.set(ps.X, 1.3, 0.35);
-      fwdA.grp.rotation.y = ps.p > 0 ? 0 : PI;
+      // 몸통의 앞쪽 방향(cos ψ, −sin ψ)으로. 위에서 0.35 옆(몸통 로컬 +z)으로 비켜 그린다
+      fwdA.grp.position.set(ps.X + 0.35 * Math.sin(ps.psi), pos.Y - 0.05, pos.Z + 0.35 * Math.cos(ps.psi));
+      fwdA.grp.rotation.y = ps.psi + (ps.p > 0 ? 0 : PI);
       setArrowLen(fwdA, 2 * dtp());
     }
     wtA.grp.visible = stage === 2;
-    if (stage === 2) wtA.grp.position.set(ps.X, 1.21, 0);
+    if (stage === 2) {
+      wtA.grp.position.set(ps.X, pos.Y - 0.14, pos.Z);
+      setArrowLen(wtA, wtLen());
+    }
 
     for (const l of labs) {
       const on = l.stage === stage && l.show();
@@ -573,7 +685,20 @@ export default function buildD052(): ModernModel {
   setStage(0);
 
   // ───────────── 화면 글 ─────────────
+  /** 조작 중 지금 하는 일: 땅에 있기 / 오르기·내리기 / 앞뒤로 가기 / 돌기를 모아서 */
+  const manualPhase = (): string => {
+    const onGround = sim.Y <= K.floorY(sim.p) + 1e-3 && sim.vy <= 1e-6;
+    if (onGround) return '땅에 내려앉아 있기';
+    const parts: string[] = [];
+    if (sim.vy > 0.08) parts.push('오르기');
+    else if (sim.vy < -0.08) parts.push('내리기');
+    const tp = Math.abs(sim.p) / DEG;
+    if (tp > 2) parts.push(sim.p > 0 ? '앞으로 기울어 가기' : '뒤로 기울어 가기');
+    if (Math.abs(sim.r) > 0.15) parts.push(sim.r > 0 ? '반시계 방향으로 돌기' : '시계 방향으로 돌기');
+    return parts.length > 0 ? parts.join(', ') : '떠 있기';
+  };
   const phase = (): string => {
+    if (manual) return manualPhase();
     if (stage === 1) {
       const t = ps.x;
       const r = t >= 8.8 ? t - 8.8 : t - 2.2;
@@ -604,9 +729,13 @@ export default function buildD052(): ModernModel {
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     out.push({ label: '하는 일', value: phase() });
-    if (stage !== 1) {
+    if (stage !== 1 || manual) {
       const n = Math.round(Math.abs(ps.p) / DEG);
       out.push({ label: '기운 각', value: n === 0 ? '0°' : `${n}° (${ps.p > 0 ? '앞쪽' : '뒤쪽'}이 내려감)` });
+    }
+    if (manual) {
+      const lo = K.floorY(0);
+      out.push({ label: '높이', value: `${Math.round((100 * (pos.Y - lo)) / (K.YMAX - lo))}% (0% 바닥, 100% 맨 위)` });
     }
     out.push({ label: '앞 왼쪽 / 앞 오른쪽(떠 있을 때 = 100%)', value: `${pc(0)} / ${pc(1)}%` });
     out.push({ label: '뒤 왼쪽 / 뒤 오른쪽', value: `${pc(2)} / ${pc(3)}%` });
@@ -624,6 +753,18 @@ export default function buildD052(): ModernModel {
             ? '빨라진 쌍의 반작용이 더 커서 몸은 그 쌍과 반대로 돌아요. 다른 쌍을 느리게 해 힘의 합을 지켜요. 그대로 도는 동안에는 네 빠르기를 같게 하고, 멈출 때는 빠른 쌍과 느린 쌍을 바꿔요.'
             : '뒤쪽의 힘이 더 크면 앞이 내려가요. 기우는 것을 멈추려고 앞 날개를 잠깐 빠르게 한 뒤 네 빠르기를 같게 해요. 기울어 있을 때는 위로 미는 몫이 무게와 같도록 전체 힘을 조금 키워요. 반대로 기울이면 느려지고 멈춰요.'
     });
+    if (manual) {
+      out.push({
+        label: '조종 중',
+        value:
+          '높이 막대는 네 날개를 함께 빠르게(느리게) 해요. 앞뒤 막대는 뒤(앞) 날개를 잠깐 빠르게 해 원하는 각까지 기울이고, 그 각에서는 네 빠르기가 거의 같아져요. 돌기 막대는 대각선 한 쌍을 빠르게, 다른 쌍을 느리게 해 몸을 돌려요.'
+      });
+      out.push({
+        label: '한계',
+        value:
+          '높이는 바닥과 맨 위 사이만 가고, 바닥 가까이에서는 수평으로 돌아와 내려앉아요. 땅에서는 먼저 높이를 올려야 기울이거나 돌 수 있어요. 앞으로 계속 가면 드론은 화면 가운데 근처에 머물고 바닥이 흘러가요. 빠르기 판은 드론의 높이를 따라 움직여요. 날개 빠르기는 모터가 낼 수 있는 범위로 제한했어요.'
+      });
+    }
     out.push({ label: '메모', value: '날개는 실제보다 아주 느리게 돌아요. 빠르기의 차이, 기울기, 제자리 돌기는 잘 보이게 바꿨어요.' });
     out.push({
       label: '메모',
@@ -655,9 +796,69 @@ export default function buildD052(): ModernModel {
       { id: 'forward', label: '앞으로 가기', hint: '뒤 날개가 빨라져 앞이 내려간 뒤에는 네 빠르기가 같아져요. 드론은 기운 채 앞으로 가요.', view: views[2]! }
     ],
     setStage,
+    controls: [
+      { id: 'alt', label: '높이 막대 아래 − 위 +', min: -100, max: 100, step: 25, value: 0, unit: '%' },
+      { id: 'pitch', label: '앞뒤 막대 뒤 − 앞 +', min: -100, max: 100, step: 25, value: 0, unit: '%' },
+      { id: 'yaw', label: '돌기 막대 좌 − 우 +', min: -100, max: 100, step: 25, value: 0, unit: '%' }
+    ],
+    // controlStage 를 두지 않는다: 조종기는 세 단계 모두에서 쓴다(드론이 보이는 모든 단계)
+    presets: [
+      { label: '떠 있기', values: { alt: 0, pitch: 0, yaw: 0 } },
+      { label: '오르기', values: { alt: 100, pitch: 0, yaw: 0 } },
+      { label: '내리기', values: { alt: -100, pitch: 0, yaw: 0 } },
+      { label: '앞으로', values: { alt: 0, pitch: 100, yaw: 0 } },
+      { label: '제자리 돌기', values: { alt: 0, pitch: 0, yaw: -100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'alt' && id !== 'pitch' && id !== 'yaw') return;
+      if (!Number.isFinite(v)) return;
+      if (!manual) {
+        // 자동 움직임의 지금 상태에서 이어서 시작한다(자리·각·돌기·날개의 각이 튀지 않게). 막대는 모두 0 에서 시작
+        K.simStart(sim, stage, K.mod(tm, K.PERIOD));
+        back.w = 0;
+        ctl.alt = 0;
+        ctl.pitch = 0;
+        ctl.yaw = 0;
+        manual = true;
+      }
+      ctl[id] = Math.min(100, Math.max(-100, v));
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      // 자동 움직임의 지금 자세와 조작 중인 자세의 차이를 남겨 1.2초에 걸쳐 0 으로 보낸다
+      const c = K.mod(tm, K.PERIOD);
+      const a = K.newPose();
+      K.pose(stage, c, a);
+      back.X = sim.X - a.X;
+      back.Z = sim.Z;
+      back.Y = sim.Y - K.TILT_Y;
+      back.p = sim.p - a.p;
+      back.psi = K.wrapPi(sim.psi - a.psi);
+      back.gx = K.wrapPi((sim.gx * 2 * PI) / 0.3) * (0.3 / (2 * PI));
+      back.gz = K.wrapPi((sim.gz * 2 * PI) / 0.3) * (0.3 / (2 * PI));
+      for (let i = 0; i < 4; i++) back.rot[i] = K.mod(K.SG[i]! * (sim.ang[i]! - K.rotorAngle(stage, i, c)), PI);
+      back.w = 1;
+      manual = false;
+      ctl.alt = 0;
+      ctl.pitch = 0;
+      ctl.yaw = 0;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      const ds = Math.min(0.25, dt * speed);
+      if (manual) {
+        if (ds > 0) {
+          const n = Math.max(1, Math.ceil(ds / 0.01));
+          const h = ds / n;
+          for (let i = 0; i < n; i++) K.simStep(sim, ctlU('alt'), ctlU('pitch'), ctlU('yaw'), h);
+        }
+      } else if (back.w > 0 && ds > 0) {
+        back.w = Math.max(0, back.w - ds / BACK_T);
+      }
       apply();
     },
     view: views[0]!,

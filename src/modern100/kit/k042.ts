@@ -310,3 +310,204 @@ export function dishCutPts(): V2[] {
     [cx - 0.41, 0.7]
   ];
 }
+
+// ───────────── 조작(2026-12-02): 걸쇠·톱니바퀴·멈춤쇠의 접촉 계산 ─────────────
+// 자동 움직임의 식은 그대로 두고, 학생이 벨트를 당기고 급정거를 정할 때 실제 윤곽(톱니바퀴의 톱니 · 걸쇠 · 고정 톱니)이
+// 서로 박히지 않게 한다. 모든 윤곽은 위의 같은 식(wheelPts 와 같은 톱니 모양, leverPts, frameHolePts, pawlPts)이다.
+export const AXIS_Y = 1.65;
+export const TAN_TILT = Math.tan(TILT);
+/** 급정거 100% 의 느려짐(중력의 배수, 설명을 위한 예) */
+export const BRAKE_G = 0.7;
+/** 구슬이 비탈을 오르기 시작하는 급정거 정도(0~1): 느려짐이 중력의 tan25° 배(0.466)보다 커야 한다 */
+export const BRAKE_START = TAN_TILT / BRAKE_G;
+const mod15 = (x: number): number => ((x % 15) + 15) % 15;
+
+/** 화면용 차 빠르기 V(p)(자동 움직임). roadX 의 미분과 같다 */
+export function speedV(t: number): number {
+  const p = wrap(t);
+  if (p < 6.5) return 1;
+  if (p < 8) return 1 - (p - 6.5) / 1.5;
+  if (p < 10.5) return 0;
+  return (p - 10.5) / 4.5;
+}
+
+/** 걸쇠가 λ(rad) 일 때 밑면이 구슬에 닿는 비탈 길이 d(lamOfD 의 거꾸로) */
+export function dOfLam(lam: number): number {
+  if (lam <= 0) return 0;
+  if (lam >= LAMBDA_E) return DM;
+  let lo = 0;
+  let hi = DM;
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2;
+    if (lamOfD(m) < lam) lo = m;
+    else hi = m;
+  }
+  return (lo + hi) / 2;
+}
+
+let leverNearCache: V2[] | null = null;
+/** 걸쇠 윤곽(P 기준)을 0.004 간격으로 나눈 점 중 톱니바퀴 가까이(걸린 자세에서 O 로부터 0.8 안)에 오는 것 */
+function leverNear(): V2[] {
+  if (leverNearCache === null) {
+    const poly = leverPts();
+    const out: V2[] = [];
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i]!;
+      const b = poly[(i + 1) % poly.length]!;
+      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.004));
+      for (let j = 0; j < n; j++) {
+        const x = a[0] + ((b[0] - a[0]) * j) / n;
+        const y = a[1] + ((b[1] - a[1]) * j) / n;
+        if (Math.hypot(PIVOT[0] + x, PIVOT[1] + y - AXIS_Y) < 0.8) out.push([x, y]);
+      }
+    }
+    leverNearCache = out;
+  }
+  return leverNearCache;
+}
+
+/** 걸쇠(λ)와 톱니바퀴(w°)의 윤곽이 겹치는가. 걸쇠 윤곽의 점이 톱니(바깥 반지름 0.52 + 0.10·y/15, y 는 걸리는 면에서 반시계로 잰 각) 속에 들어가는지 본다 */
+export function leverOverlap(wDeg: number, lam: number): boolean {
+  const pts = leverNear();
+  const a = LAMBDA_E - lam;
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i]!;
+    const X = PIVOT[0] + p[0] * c - p[1] * s;
+    const Y = PIVOT[1] + p[0] * s + p[1] * c - AXIS_Y;
+    const r = Math.hypot(X, Y);
+    if (r >= WT_R_OUT || r <= 0.44) continue;
+    const y = mod15((Math.atan2(Y, X) / DEG) - wDeg + 96);
+    if (r < WT_R_IN + (0.1 * y) / 15 - 1e-9) return true;
+  }
+  return false;
+}
+
+/** 걸쇠를 λ 에서 target 쪽으로 최대 maxMove(rad) 움직인다. 톱니에 닿으면 거기서 멈춘다(톱니 위에 얹히거나 걸려 남는다) */
+export function moveLever(w: number, lam: number, target: number, maxMove: number): number {
+  const dir = target > lam ? 1 : -1;
+  let rem = Math.min(Math.abs(target - lam), maxMove);
+  const st = 0.05 * DEG;
+  let l = lam;
+  while (rem > 1e-12) {
+    const s = Math.min(rem, st);
+    const cand = l + dir * s;
+    if (leverOverlap(w, cand)) break;
+    l = cand;
+    rem -= s;
+  }
+  return l;
+}
+
+const WL = { w: 0, lam: 0 };
+function pushLeverDown(w: number, lam: number): number {
+  let l = lam;
+  while (l > 0 && leverOverlap(w, l)) l = Math.max(0, l - 0.05 * DEG);
+  return l;
+}
+/**
+ * 톱니바퀴를 w 에서 target(°) 쪽으로 돌린다. 반시계(늘어남)로 돌 때 걸쇠가 걸리는 면에 닿으면 거기서 서고,
+ * 시계(감김) 방향은 톱니의 비탈이 걸쇠를 밀어 내리며 넘어간다. 결과는 공용 객체 WL 에 담아 돌려준다.
+ */
+export function moveWheel(w: number, lam: number, target: number): { w: number; lam: number } {
+  let ww = w;
+  let ll = lam;
+  if (target >= ww) {
+    while (ww < target - 1e-12) {
+      const cand = Math.min(target, ww + 0.2);
+      if (leverOverlap(cand, ll)) {
+        let lo = ww;
+        let hi = cand;
+        for (let i = 0; i < 16; i++) {
+          const mid = (lo + hi) / 2;
+          if (leverOverlap(mid, ll)) hi = mid;
+          else lo = mid;
+        }
+        ww = lo;
+        break;
+      }
+      ww = cand;
+    }
+  } else {
+    while (ww > target + 1e-12) {
+      const cand = Math.max(target, ww - 0.2);
+      if (leverOverlap(cand, ll)) ll = pushLeverDown(cand, ll);
+      ww = cand;
+    }
+  }
+  WL.w = ww;
+  WL.lam = ll;
+  return WL;
+}
+
+// 멈춤쇠와 고정 톱니
+let holeCache: V2[] | null = null;
+function pip(poly: V2[], x: number, y: number): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i]!;
+    const b = poly[j]!;
+    if (a[1] > y !== b[1] > y && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) inside = !inside;
+  }
+  return inside;
+}
+let pawlSampleCache: V2[] | null = null;
+/** 멈춤쇠 윗부분 윤곽의 점([옆, 바깥]). 맞닿는 것은 겹침으로 세지 않게 2e-5 안쪽으로 들인다 */
+function pawlSamples(): V2[] {
+  if (pawlSampleCache === null) {
+    const IN = 2e-5;
+    const h = PAWL_HALF - IN;
+    const out: V2[] = [];
+    for (let u = 0.7; u <= 0.79 - IN; u += 0.005) out.push([h, u]);
+    for (let i = 0; i <= 32; i++) {
+      const s = h - (2 * h * i) / 32;
+      out.push([s, 0.79 - (0.06 / 0.16) * (PAWL_HALF - s) - IN]);
+    }
+    for (let u = 0.7; u <= 0.73 - IN; u += 0.005) out.push([-h, u]);
+    pawlSampleCache = out;
+  }
+  return pawlSampleCache;
+}
+/** 통이 q°, 톱니바퀴보다 Δ° 더 돌았을 때 멈춤쇠(e = 0.17Δ/20 나옴)가 고정 톱니의 구멍 밖(톱니 속)으로 들어가는가 */
+export function pawlCollide(qDeg0: number, delta: number): boolean {
+  if (holeCache === null) holeCache = frameHolePts();
+  const e = (E_MAX * delta) / D_MAX;
+  const pts = pawlSamples();
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i]!;
+    if (Math.hypot(p[0], p[1] + e) < FT_R_IN - 1e-6) continue;
+    const [x, y] = sideOut(PAWL_PHI + qDeg0, p[0], p[1] + e);
+    if (!pip(holeCache, x, y)) return true;
+  }
+  return false;
+}
+const stopCache = new Map<number, number>();
+/** 톱니바퀴가 w° 에서 걸쇠에 막혀 있을 때 통이 더 돌 수 있는 끝(°): 멈춤쇠가 고정 톱니에 걸리는 자리(Δ 는 20° 를 넘지 않는다) */
+export function qStopFor(w: number): number {
+  const key = Math.round(w * 1000);
+  const hit = stopCache.get(key);
+  if (hit !== undefined) return hit;
+  let lo = w;
+  let hi = -1;
+  for (let d = 0.25; d <= D_MAX + 1e-9; d += 0.25) {
+    if (pawlCollide(w + d, d)) {
+      hi = d;
+      break;
+    }
+    lo = w + d;
+  }
+  let res = w + D_MAX;
+  if (hi >= 0) {
+    let a = lo - w;
+    let b = hi;
+    for (let i = 0; i < 16; i++) {
+      const m = (a + b) / 2;
+      if (pawlCollide(w + m, m)) b = m;
+      else a = m;
+    }
+    res = w + a;
+  }
+  stopCache.set(key, res);
+  return res;
+}

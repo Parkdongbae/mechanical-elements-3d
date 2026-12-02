@@ -196,6 +196,37 @@ export default function buildD018(): ModernModel {
     tilesG.add(named(mesh(merge(cells), matTiles), 'floorTiles'));
   }
   g.add(tilesG);
+  // 직접 밀 때 카트가 바닥 안쪽에 머물면 바닥 무늬가 흐른다: 같은 체크무늬(0.4 칸, 두 색)를 입힌 한 장의 판. 자동 움직임에서는 숨긴다
+  const floorTex = ((): THREE.CanvasTexture => {
+    const cv = document.createElement('canvas');
+    cv.width = 128;
+    cv.height = 128;
+    const cx = cv.getContext('2d')!;
+    for (let j = 0; j < 2; j++) {
+      for (let i = 0; i < 2; i++) {
+        cx.fillStyle = (i + j) % 2 === 0 ? '#c7d3db' : '#aebfca';
+        cx.fillRect(i * 64, j * 64, 64, 64);
+      }
+    }
+    const t = new THREE.CanvasTexture(cv);
+    t.wrapS = THREE.RepeatWrapping;
+    t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(5, 4.5);
+    t.offset.set(0, 0.5);
+    t.anisotropy = 4;
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const floorGeo = new THREE.PlaneGeometry(4.0, 3.6);
+  floorGeo.rotateX(-Math.PI / 2);
+  floorGeo.translate(0, YF, 0);
+  const floorMat = plastic(0xffffff, { grain: false, roughness: 0.9 });
+  floorMat.map = floorTex;
+  floorMat.needsUpdate = true;
+  const floorScroll = named(mesh(floorGeo, floorMat), 'floorScroll');
+  floorScroll.castShadow = false;
+  floorScroll.visible = false;
+  g.add(floorScroll);
 
   // ───────────── 단계 그룹 ─────────────
   const lookG = named(new THREE.Group(), 'look');
@@ -576,11 +607,68 @@ export default function buildD018(): ModernModel {
     lb.position.set(d.px + ox, oy, -d.py + oz);
   };
 
+  // 조작: 미는 방향 ψ(−180~180°). 자동 움직임과 같은 식(K.manDrive)으로 그 방향으로 밀어, 바퀴가 시간에 따라 새 방향의 뒤로 돌아 선다
+  const CFGS = [CFG0, CFG1, CFG2] as const;
+  const DRVS = [drv0, drv1, drv2] as const;
+  let manual = false;
+  let psiM = 0;
+  const bases: K.ManBase[] = CFGS.map(() => ({ px: 0, py: 0, alpha: 0, w: 0, rb: 0, t0: 0 }));
+  const RESUME = 0.8;
+  let resumeT = -1;
+  const resumeFrom = CFGS.map(() => ({ px: 0, py: 0, alpha: 0, w: 0, rb: 0 }));
+  // 직접 밀 때 카트는 상자 K.BOUND 안에서만 움직이고, 넘어선 만큼(exX, exY: 평면 X, Y)은 바닥 무늬가 반대로 흐른다. raw 는 자르기 전의 자리
+  const rawX = [0, 0, 0];
+  const rawY = [0, 0, 0];
+  const exX = [0, 0, 0];
+  const exY = [0, 0, 0];
+  const resumeEx = [
+    [0, 0],
+    [0, 0],
+    [0, 0]
+  ];
+  const PERIOD_TILE = 0.8; // 체크무늬는 0.8 마다 같은 그림
+  const foldTile = (v: number): number => v - PERIOD_TILE * Math.round(v / PERIOD_TILE);
+  /** 단계 i 의 지금 움직임(직접 밀기 · 자동 · 자동으로 돌아오는 중) */
+  const evalDrive = (i: number): K.Drive => {
+    const cfg = CFGS[i]!;
+    const out = DRVS[i]!;
+    if (manual) {
+      K.manDrive(tm, cfg, bases[i]!, psiM, out);
+      rawX[i] = out.px;
+      rawY[i] = out.py;
+      const [bx, by] = K.BOUND[i]!;
+      out.px = Math.max(-bx, Math.min(bx, out.px));
+      out.py = Math.max(-by, Math.min(by, out.py));
+      exX[i] = rawX[i]! - out.px;
+      exY[i] = rawY[i]! - out.py;
+      return out;
+    }
+    K.drive(tm, cfg, out);
+    exX[i] = 0;
+    exY[i] = 0;
+    if (resumeT >= 0) {
+      const w = Math.max(0, Math.min(1, (tm - resumeT) / RESUME));
+      if (w >= 1) resumeT = -1;
+      else {
+        const sm = w * w * (3 - 2 * w);
+        K.blendDrive(out, resumeFrom[i]!, cfg, sm);
+        exX[i] = foldTile(resumeEx[i]![0]!) * (1 - sm);
+        exY[i] = foldTile(resumeEx[i]![1]!) * (1 - sm);
+      }
+    }
+    return out;
+  };
+
   const apply = (): void => {
-    const d0 = K.drive(tm, CFG0, drv0);
-    const d1 = K.drive(tm, CFG1, drv1);
-    const d2 = K.drive(tm, CFG2, drv2);
+    const d0 = evalDrive(0);
+    const d1 = evalDrive(1);
+    const d2 = evalDrive(2);
     const D = stage === 0 ? d0 : stage === 1 ? d1 : d2;
+    // 바닥: 직접 밀 때(와 자동으로 돌아오는 동안)는 흐르는 무늬 판, 아니면 고정 타일. 판 무늬는 카트가 간 방향의 반대로 흐른다
+    const scrolling = manual || resumeT >= 0;
+    floorScroll.visible = scrolling;
+    tilesG.visible = !scrolling;
+    floorTex.offset.set(exX[stage]! / PERIOD_TILE, 0.5 + exY[stage]! / PERIOD_TILE);
     follow[0] = D.px;
     follow[1] = 0;
     follow[2] = -D.py;
@@ -595,7 +683,9 @@ export default function buildD018(): ModernModel {
     arrowPush0.grp.rotation.y = d0.psi;
     arrowPush0.set(d0.mv ? PUSH0 : 0);
 
-    // 1단계: 바퀴 묶음 하나가 P 를 따라간다
+    // 1단계: 바퀴 묶음 하나가 P 를 따라간다. 바닥에 그려 둔 길은 자동 움직임의 길이라 직접 밀 때는 숨긴다
+    pivotPath.visible = !manual;
+    contactPath.visible = !manual;
     pivotG.position.set(d1.px, 0, -d1.py);
     caster1.swivel.rotation.y = d1.alpha;
     caster1.wheel.rotation.z = d1.w / CFG1.R;
@@ -603,19 +693,26 @@ export default function buildD018(): ModernModel {
     arrowPush1.grp.rotation.y = d1.psi;
     arrowPush1.set(d1.mv ? PUSH1 : 0);
     arrowFric1.set(d1.mv && Math.abs(d1.theta) > 8 * DEG ? 0.55 * Math.abs(Math.sin(d1.theta)) : 0);
+    arrowFric1.grp.rotation.y = d1.theta < 0 ? Math.PI / 2 : -Math.PI / 2; // 마찰은 늘 바퀴가 돌아갈 쪽(θ 가 0 에 가까워지는 쪽): θ < 0 이면 로컬 −z, θ > 0 이면 +z
+    const sg1 = d1.theta < 0 ? 1 : -1;
 
     // 2단계: 파란 바퀴는 α 로 돌고, 주황 바퀴는 방향 그대로 x 성분만 구른다
     frameG.position.set(d2.px, 0, -d2.py);
     casterA.swivel.rotation.y = d2.alpha;
     casterA.wheel.rotation.z = d2.w / CFG2.R;
-    casterB.wheel.rotation.z = -(d2.px + CFG2.L / 2) / CFG2.R;
+    casterB.wheel.rotation.z = d2.rb;
     arrowPush2.grp.position.set(d2.px, 1.06, -d2.py);
     arrowPush2.grp.rotation.y = d2.psi;
     arrowPush2.set(d2.mv ? PUSH2 : 0);
     arrowFric2.set(d2.mv && Math.abs(d2.theta) > 8 * DEG ? 0.55 * Math.abs(Math.sin(d2.theta)) : 0);
-    arrowDrag.set(d2.k >= 1 && d2.mv ? 0.45 : 0);
-    arrowDrag.grp.rotation.y = d2.k === 1 ? -Math.PI / 2 : Math.PI / 2; // 120°: 세계 +z, 240°: −z
-    rubMark.visible = d2.k >= 1 && d2.mv;
+    arrowFric2.grp.rotation.y = d2.theta < 0 ? Math.PI / 2 : -Math.PI / 2;
+    const sg2 = d2.theta < 0 ? 1 : -1;
+    // 주황 바퀴가 옆으로 끌리는 쪽: 미는 방향의 y 성분(sin ψ)이 있으면 세계 z 쪽이 sin ψ 의 부호(120°: +z, 240°: −z)
+    const sinP = Math.sin(d2.psi);
+    const dragZ = Math.abs(sinP) > 0.1 ? (sinP > 0 ? 1 : -1) : 0;
+    arrowDrag.set(dragZ !== 0 && d2.mv ? 0.45 : 0);
+    arrowDrag.grp.rotation.y = dragZ > 0 ? -Math.PI / 2 : Math.PI / 2;
+    rubMark.visible = dragZ !== 0 && d2.mv;
 
     // 이름표(움직이는 부품을 따라간다). 힘 이름표는 화살표의 실제 끝(월드 좌표)에서 화살표가 가는 쪽 바로 옆에 놓고,
     // 다른 화살표·바퀴·이름표와 겹치면 끝을 중심으로 돌려 가며 비는 자리를 찾는다(시각 t 만으로 정해진다).
@@ -640,6 +737,8 @@ export default function buildD018(): ModernModel {
       const cx = px + CFG1.e * ca;
       const cz = pz - CFG1.e * sa;
       const fl = 0.55 * Math.abs(Math.sin(d1.theta));
+      const fx = -sg1 * sa; // 마찰 화살표가 가는 쪽(월드)
+      const fz = -sg1 * ca;
       const o = newObs(CAM1, px, pz);
       addDisc(o, CAM1, cx, YF + CFG1.R, cz, ca, -sa, CFG1.R);
       addSeg(o, CAM1, [px, YF, pz], [cx, YF, cz], 3, 0.05);
@@ -647,13 +746,13 @@ export default function buildD018(): ModernModel {
       addPt(o, CAM1, px, YF + 2.3 * CFG1.R, pz, 0.2); // 갈래 윗부분
       addPt(o, CAM1, px, YF + 3.5 * CFG1.R, pz, 0.28); // 카트 바닥 조각(회색 판)
       if (arrowPush1.grp.visible) addSeg(o, CAM1, [px, 1.235, pz], [px + PUSH1 * c1, 1.235, pz - PUSH1 * s1], 6, 0.04);
-      if (arrowFric1.grp.visible) addSeg(o, CAM1, [cx, 0.22, cz], [cx - fl * sa, 0.22, cz - fl * ca], 4, 0.04);
+      if (arrowFric1.grp.visible) addSeg(o, CAM1, [cx, 0.22, cz], [cx + fl * fx, 0.22, cz + fl * fz], 4, 0.04);
       const pin: V3 = [px + LB.pin[0], LB.pin[1], pz + LB.pin[2]];
       lbPin.position.set(pin[0], pin[1], pin[2]);
       o.rects.push(rectAt(lbPin, CAM1, pin));
       if (arrowPush1.grp.visible) choose(lbPush1, CAM1, tipCands(lbPush1, CAM1, px + PUSH1 * c1, 1.235, pz - PUSH1 * s1, c1, -s1, 0.04), o);
       lbPush1.visible = arrowPush1.grp.visible;
-      if (arrowFric1.grp.visible) choose(lbFric1, CAM1, tipCands(lbFric1, CAM1, cx - fl * sa, 0.24, cz - fl * ca, -sa, -ca, 0.04), o);
+      if (arrowFric1.grp.visible) choose(lbFric1, CAM1, tipCands(lbFric1, CAM1, cx + fl * fx, 0.24, cz + fl * fz, fx, fz, 0.04), o);
       lbFric1.visible = arrowFric1.grp.visible;
       // 틀 안의 자리(a: u 쪽, b: f 쪽, y)
       const inFrame = (a: number, b: number, y: number): V3 => [px + ca * a - sa * b, y, pz - sa * a - ca * b];
@@ -673,12 +772,14 @@ export default function buildD018(): ModernModel {
       const cx = px - 0.8 + CFG2.e * ca; // 파란 바퀴의 닿는 점
       const cz = pz - CFG2.e * sa;
       const fl = 0.55 * Math.abs(Math.sin(d2.theta));
-      const dz = d2.k === 1 ? 1 : -1; // 끌릴 때의 마찰: 세계 +z(k = 1) 또는 −z(k = 2)로 0.45
+      const fx = -sg2 * sa;
+      const fz = -sg2 * ca;
+      const dz = dragZ !== 0 ? dragZ : 1; // 끌릴 때의 마찰: 세계 +z(120°쪽) 또는 −z(240°쪽)로 0.45
       const o = newObs(CAM2, px, pz);
       addDisc(o, CAM2, cx, YF + CFG2.R, cz, ca, -sa, CFG2.R);
       addDisc(o, CAM2, px + 0.8, YF + CFG2.R, pz, 1, 0, CFG2.R);
       if (arrowPush2.grp.visible) addSeg(o, CAM2, [px, 1.06, pz], [px + PUSH2 * c2, 1.06, pz - PUSH2 * s2], 5, 0.04);
-      if (arrowFric2.grp.visible) addSeg(o, CAM2, [cx, 0.22, cz], [cx - fl * sa, 0.22, cz - fl * ca], 4, 0.04);
+      if (arrowFric2.grp.visible) addSeg(o, CAM2, [cx, 0.22, cz], [cx + fl * fx, 0.22, cz + fl * fz], 4, 0.04);
       if (arrowDrag.grp.visible) addSeg(o, CAM2, [px + 0.8, 0.22, pz], [px + 0.8, 0.22, pz + dz * 0.45], 4, 0.04);
       choose(lbA, CAM2, LB.a.map((t) => [px + t[0], t[1], pz + t[2]] as V3), o);
       choose(lbB, CAM2, LB.b.map((t) => [px + t[0], t[1], pz + t[2]] as V3), o);
@@ -687,7 +788,7 @@ export default function buildD018(): ModernModel {
       addSeg(o, CAM2, [lbB.position.x, lbB.position.y, lbB.position.z], [px + 0.8, 0.98, pz], 6, 0.03);
       if (arrowPush2.grp.visible) choose(lbPush2, CAM2, tipCands(lbPush2, CAM2, px + PUSH2 * c2, 1.06, pz - PUSH2 * s2, c2, -s2, 0.04), o);
       lbPush2.visible = arrowPush2.grp.visible;
-      if (arrowFric2.grp.visible) choose(lbFric2, CAM2, tipCands(lbFric2, CAM2, cx - fl * sa, 0.24, cz - fl * ca, -sa, -ca, 0.04), o);
+      if (arrowFric2.grp.visible) choose(lbFric2, CAM2, tipCands(lbFric2, CAM2, cx + fl * fx, 0.24, cz + fl * fz, fx, fz, 0.04), o);
       lbFric2.visible = arrowFric2.grp.visible;
       if (arrowDrag.grp.visible) choose(lbDrag2, CAM2, tipCands(lbDrag2, CAM2, px + 0.8, 0.24, pz + dz * 0.45, 0, dz, 0.04), o);
       lbDrag2.visible = arrowDrag.grp.visible;
@@ -705,17 +806,30 @@ export default function buildD018(): ModernModel {
 
   // ───────────── 화면 문구 ─────────────
   const DIR_NAMES = ['오른쪽', '왼쪽 뒤', '왼쪽 앞'];
+  /** 화면에 쓰는 방향 각(−180 은 슬라이더와 같게 180) */
+  const degOf = (psi: number): number => {
+    const d = Math.round(K.wrapPi(psi) / DEG);
+    return d === -180 ? 180 : d;
+  };
   const notes = (): MovementNote[] => {
     const D = stage === 0 ? drv0 : stage === 1 ? drv1 : drv2;
     const out: MovementNote[] = [];
     const offDeg = Math.abs(D.theta / DEG);
+    const sideSlip = Math.abs(Math.sin(D.psi)) > 0.1;
     if (stage <= 1) {
-      out.push({ label: '지금 미는 방향', value: DIR_NAMES[D.k]! });
+      out.push({
+        label: '지금 미는 방향',
+        value: manual ? `${degOf(D.psi)}° (0°는 카트 앞쪽, 위에서 볼 때 반시계가 +)` : DIR_NAMES[D.k]!
+      });
       out.push({ label: '축 바로 뒤에서 벗어난 각', value: `${Math.round(offDeg)}°` });
       if (stage === 1) out.push({ label: '이 방향으로 민 거리', value: `비껴난 거리의 ${(D.s / CFG1.e).toFixed(1)}배` });
     } else {
       out.push({ label: '파란 바퀴가 벗어난 각', value: `${Math.round(offDeg)}°` });
-      out.push({ label: '주황 바퀴', value: D.mv ? (D.k === 0 ? '구르는 중' : '옆으로 끌리는 중') : '멈춤' });
+      out.push({ label: '주황 바퀴', value: D.mv ? (sideSlip ? '옆으로 끌리는 중' : '구르는 중') : '멈춤' });
+    }
+    if (manual) {
+      out.push({ label: '조작', value: `미는 방향을 ${degOf(psiM)}°로 직접 정했어요. 방향을 바꾸면 지금 자세에서 그 쪽으로 계속 밀어요.` });
+      out.push({ label: '메모', value: '카트가 가운데 있고 바닥이 뒤로 흘러요.' });
     }
     out.push({
       label: '원리',
@@ -729,6 +843,8 @@ export default function buildD018(): ModernModel {
       value:
         stage === 0
           ? '네 바퀴가 모두 도는 카트예요. 뒷바퀴의 방향이 고정된 카트도 있어요.'
+          : stage === 1 && manual
+            ? '직접 밀 때는 바닥의 길 표시를 숨겼어요. 비껴난 거리를 조금 길게 그리고, 바퀴는 0단계보다 약 4배 크게 그렸어요. 축 속의 구슬과 나사는 생략했어요.'
           : stage === 1
             ? '바닥의 회색 삼각형은 회전축이 지나간 길이고, 파란 곡선은 바퀴가 바닥에 닿은 점이 지나간 길이에요. 비껴난 거리를 조금 길게 그리고, 바퀴는 0단계보다 약 4배 크게 그렸어요. 축 속의 구슬과 나사는 생략했어요.'
             : '비껴난 거리를 조금 길게 그리고, 바퀴는 0단계보다 약 4배 크게 그렸어요. 축 속의 구슬과 나사는 생략했어요.'
@@ -752,8 +868,43 @@ export default function buildD018(): ModernModel {
       { id: 'pair', label: '비교하기', hint: '파란 바퀴는 뒤로 돌아가 굴러요. 주황 바퀴는 마찰의 선이 축을 지나서 돌지 못하고 끌려요.', view: { pos: [...VIEW2.pos], target: [...VIEW2.target] } }
     ],
     setStage,
+    controls: [{ id: 'dir', label: '방향', min: -180, max: 180, step: 15, value: 0, unit: '°' }],
+    presets: [
+      { label: '앞으로', values: { dir: 0 } },
+      { label: '비스듬히', values: { dir: 45 } },
+      { label: '옆으로', values: { dir: 90 } },
+      { label: '뒤로', values: { dir: 180 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'dir') return;
+      const psi = (Math.max(-180, Math.min(180, v)) * Math.PI) / 180;
+      // 지금 상태(자동이든 직접이든)를 새 시작 상태로 잡아 튀지 않게 잇는다
+      const wasManual = manual;
+      const nb = CFGS.map((_cfg, i): K.ManBase => {
+        const d = evalDrive(i);
+        // 직접 밀던 중이면 자르기 전의 자리를 이어 받는다(바닥 무늬의 흐름도 이어진다)
+        return { px: wasManual ? rawX[i]! : d.px, py: wasManual ? rawY[i]! : d.py, alpha: d.alpha, w: d.w, rb: d.rb, t0: tm };
+      });
+      for (let i = 0; i < 3; i++) bases[i] = nb[i]!;
+      manual = true;
+      resumeT = -1;
+      psiM = psi;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      for (let i = 0; i < 3; i++) {
+        const d = DRVS[i]!;
+        resumeFrom[i] = { px: d.px, py: d.py, alpha: d.alpha, w: d.w, rb: d.rb };
+        resumeEx[i] = [exX[i]!, exY[i]!];
+      }
+      manual = false;
+      resumeT = tm;
+      apply();
+    },
+    isManual: () => manual,
     notes,
-    followPoint(): readonly [number, number, number] | null {
+    followPoint():readonly [number, number, number] | null {
       return stage >= 1 ? follow : null; // 1·2단계는 카메라가 축(두 바퀴의 가운데)을 따라간다
     },
     update(dt: number, speed: number): void {

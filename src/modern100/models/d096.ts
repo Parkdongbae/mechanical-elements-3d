@@ -853,6 +853,20 @@ export default function buildD096(): ModernModel {
   let stage = 0;
   let manual = false;
   let area = 100;
+  // 날개넓이를 모든 단계에서 쓴다: 날개가 보이는 단계(0·3)는 넓이와 돌기, 나머지 단계는 원통의 빠르기(시간이 sf 배로 흐름).
+  // 자동 ↔ 조작을 바꿀 때 넓이를 0.45초 부드럽게 잇는다(update 의 dt 로 센다)
+  const BLEND = 0.45;
+  let blendT = BLEND;
+  let aFrom = 100;
+  let aLast = 100;
+  // 3단계 조작: 원통의 돈 양을 「빠르기 × 시각」으로 정하지 않고 이어서 센다(빠르기를 바꿔도 건너뛰지 않는다)
+  let phM = 0;
+  let phValid = false;
+  const areaNow = (): number => {
+    const tgt = manual ? area : 100;
+    if (blendT >= BLEND) return tgt;
+    return aFrom + (tgt - aFrom) * K.smooth(blendT / BLEND);
+  };
   const toothOut: K.ToothOut[] = [];
   for (let i = 0; i < 8; i++) toothOut.push(K.newTooth());
   const plOut = K.newTooth();
@@ -869,7 +883,13 @@ export default function buildD096(): ModernModel {
   const apply = (): void => {
     const phA = K.phiOf(tm);
     const manualNow = manual && stage === 3;
-    const ph = manualNow ? K.omegaManual(area) * tm : phA;
+    if (manualNow && !phValid) {
+      phM = phA;
+      phValid = true;
+    }
+    const aNow = areaNow();
+    aLast = aNow;
+    const ph = manualNow ? phM : phA;
     // ── 원통과 오른쪽 기어 ──
     drumRot.rotation.x = -K.mod(ph, TAU);
     const th1 = -ph;
@@ -882,9 +902,8 @@ export default function buildD096(): ModernModel {
     wheel.rotation.z = -3 * ph + Math.PI / 2 - Math.PI / 24;
     screw.rotation.x = K.mod(72 * ph, TAU);
     spinG.rotation.y = -K.mod(72 * ph, TAU);
-    const aShow = stage === 3 ? area : 100;
-    wingScale.scale.y = (0.24 * aShow) / 100;
-    airArrow.position.y = 1.46 + (0.24 * aShow) / 100 + 0.06;
+    wingScale.scale.y = (0.24 * aNow) / 100;
+    airArrow.position.y = 1.46 + (0.24 * aNow) / 100 + 0.06;
     // ── 태엽통·태엽·손잡이(0단계) ──
     if (stage === 0) {
       const psiB = K.meshAngle(O1, 36, -phA, [0.95, BCZ], 36);
@@ -1001,6 +1020,7 @@ export default function buildD096(): ModernModel {
 
   const setStage = (i: number): void => {
     stage = Math.max(0, Math.min(3, Math.round(i)));
+    phValid = false;
     setStageVis();
     apply();
   };
@@ -1011,8 +1031,13 @@ export default function buildD096(): ModernModel {
     const out: MovementNote[] = [];
     const p = K.mod(tm, K.T);
     const manualNow = manual && stage === 3;
-    const spd = manualNow ? `${Math.round(100 * Math.sqrt(100 / area))}%` : `${Math.round((100 * K.omegaOf(tm)) / K.WM)}%`;
+    const sf = Math.sqrt(100 / aLast);
+    const spd = manualNow ? `${Math.round(100 * sf)}%` : `${Math.round((100 * K.omegaOf(tm) * sf) / K.WM)}%`;
     out.push({ label: '원통의 빠르기(한 바퀴 평균 = 100%)', value: spd });
+    if (manual && stage < 3) {
+      out.push({ label: '날개넓이(처음 값 = 100%)', value: `${Math.round(aLast)}%` });
+      if (stage > 0) out.push({ label: '날개', value: '이 단계에서는 날개가 보이지 않지만, 날개가 넓을수록 원통이 느리게 돌아요.' });
+    }
     if (stage === 0) {
       out.push({ label: '태엽에 남은 감김(모형)', value: `${(K.windE(tm) / TAU).toFixed(2)}바퀴` });
       out.push({ label: '손잡이', value: p < 3 ? '태엽을 감는 중' : '멈춤' });
@@ -1027,7 +1052,7 @@ export default function buildD096(): ModernModel {
       out.push({ label: '떨림의 크기(놓을 때 = 100%)', value: o.contact ? '들어 올리는 중' : `${Math.round(Math.max(0, Math.min(100, 100 * o.amp)))}%` });
     } else {
       out.push({ label: '원통이 1바퀴 돌 때', value: '공기 날개는 72바퀴' });
-      out.push({ label: '날개 넓이(처음 값 = 100%)', value: `${area}%` });
+      out.push({ label: '날개 넓이(처음 값 = 100%)', value: `${Math.round(aLast)}%` });
       if (manual) out.push({ label: '태엽의 힘', value: '평균값으로 같다고 봄' });
     }
     const principle = [
@@ -1043,7 +1068,7 @@ export default function buildD096(): ModernModel {
       '태엽통의 왼쪽 덮개를 빼서 속의 태엽을 보여요. 태엽의 힘은 남은 감김에 비례한다고 보았어요. 태엽이 풀릴수록 조금씩 느려져요. 실제로는 여러 바퀴를 감아 오래 연주해요. 여기서는 되풀이할 때 이어지도록 손잡이를 한 바퀴 감아요.',
       '가장 왼쪽의 도 살은 레 살과 길이가 같고 작은 추를 달았어요. 추는 실제 제품의 모양을 그대로 그린 것이 아니에요. 소리를 멈추는 얇은 조각도 쓰이지만 생략했어요. 다음 핀이 닿기 전에 살의 떨림을 부드럽게 줄였어요.',
       '핀 여섯 개의 설명용 원판과 미 살 하나를 1.9배 크게 그렸어요. 실제 악보의 핀은 핀의 자리마다 다른 살에 닿아요. 초록 화살표 길이는 힘의 크기가 아니에요.',
-      '실제 날개는 이보다 빨리 돌 수 있어요. 움직임을 볼 수 있게 설명용 배율 72배로 줄였어요. 벌레 바퀴가 벌레 기어를 돌릴 만큼 나사줄이 비스듬하고 마찰이 작다고 보았어요. 모든 벌레 기어를 거꾸로 돌릴 수 있는 것은 아니에요. 값을 바꿀 때는 손으로 감지 않고 태엽의 힘이 같다고 보고 비교해요. 값을 바꾸는 순간 회전 위치가 달라질 수 있어요. 빨간 화살표의 길이는 힘의 크기가 아니에요.'
+      '실제 날개는 이보다 빨리 돌 수 있어요. 움직임을 볼 수 있게 설명용 배율 72배로 줄였어요. 벌레 바퀴가 벌레 기어를 돌릴 만큼 나사줄이 비스듬하고 마찰이 작다고 보았어요. 모든 벌레 기어를 거꾸로 돌릴 수 있는 것은 아니에요. 값을 바꿀 때는 손으로 감지 않고 태엽의 힘이 같다고 보고 비교해요. 값을 바꿔도 원통의 자리는 그대로 이어져요. 빨간 화살표의 길이는 힘의 크기가 아니에요.'
     ];
     out.push({ label: '메모', value: memo[stage]! });
     return out;
@@ -1071,22 +1096,35 @@ export default function buildD096(): ModernModel {
       { label: '처음 값', values: { area: 100 } },
       { label: '두 배', values: { area: 200 } }
     ],
-    controlStage: 3,
     setControl(id: string, v: number): void {
       if (id !== 'area') return;
-      manual = true;
+      if (!manual) {
+        aFrom = aLast;
+        blendT = 0.03;
+        manual = true;
+      }
       area = Math.max(50, Math.min(200, Math.round(v / 10) * 10));
       apply();
     },
     resetControls(): void {
+      if (manual) {
+        aFrom = aLast;
+        blendT = 0;
+        // 3단계 조작 중이면 지금의 원통 자리에서 자동이 이어지게 시각을 맞춘다
+        if (stage === 3 && phValid) tm = K.tOfPhi(phM);
+      }
       manual = false;
+      phValid = false;
       area = 100;
       apply();
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const sf = Math.sqrt(100 / areaNow());
+      tm += dt * speed * sf;
+      if (manual && stage === 3 && phValid) phM += K.omegaManual(100) * sf * dt * speed;
+      if (blendT < BLEND) blendT = Math.min(BLEND, blendT + dt);
       apply();
     },
     view: views[0]!,

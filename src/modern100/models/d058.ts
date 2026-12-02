@@ -428,6 +428,15 @@ export default function buildD058(): ModernModel {
   let tiltR = 0;
   let curAlpha = 0;
   let curBeta = 0;
+  // 수동 ↔ 자동이 바뀔 때 0.45초 동안 두 팔이 건너뛰지 않게 잇는다(바뀌기 전 보이던 각과 목표 각의 차이가 줄어듦)
+  const BLEND = 0.45;
+  const nowS = (): number => performance.now() / 1000;
+  let shownA = 90 * DEG;
+  let shownB = -10 * DEG;
+  let blT0 = -1;
+  let blA = 0;
+  let blB = 0;
+  let raf = 0;
 
   // ───────────── 이름표 ─────────────
   const tagRoot = named(new THREE.Group(), 'tags');
@@ -483,11 +492,13 @@ export default function buildD058(): ModernModel {
     const s = stage;
     let phi = 0;
     if (s === 0) {
+      // 0단계는 상자 받침의 높이에 맞춰 정해진 순서로 움직이는 시범이라 조작 각을 쓰지 않는다
       K.cycleAt(tm, cyc);
       curAlpha = cyc.alpha;
       curBeta = cyc.beta;
       phi = cyc.phi;
-    } else if (s === 1 && manual) {
+      blT0 = -1;
+    } else if (manual) {
       curAlpha = ctl.lower * DEG;
       curBeta = ctl.upper * DEG;
     } else {
@@ -495,6 +506,17 @@ export default function buildD058(): ModernModel {
       curAlpha = ab.alpha;
       curBeta = ab.beta;
     }
+    if (blT0 >= 0) {
+      const u = (nowS() - blT0) / BLEND;
+      if (u >= 1) blT0 = -1;
+      else {
+        const e = 1 - u * u * (3 - 2 * u);
+        curAlpha += blA * e;
+        curBeta += blB * e;
+      }
+    }
+    shownA = curAlpha;
+    shownB = curBeta;
     K.poseOf(curAlpha, curBeta, ps);
 
     // 로봇의 세계 자리
@@ -559,6 +581,34 @@ export default function buildD058(): ModernModel {
     }
   };
 
+  /** 막 바뀐 모드의 목표 각과 바뀌기 전에 보이던 각의 차이를 구해 0.45초 동안 줄인다 */
+  const tmpAb = { alpha: 0, beta: 0 };
+  const startBlend = (pA: number, pB: number): void => {
+    if (stage === 0) return; // 0단계는 조작과 관계없이 자동이라 이을 것이 없다
+    let a: number;
+    let b: number;
+    if (manual) {
+      a = ctl.lower * DEG;
+      b = ctl.upper * DEG;
+    } else {
+      K.autoAngles(tm, tmpAb);
+      a = tmpAb.alpha;
+      b = tmpAb.beta;
+    }
+    blA = pA - a;
+    blB = pB - b;
+    blT0 = nowS();
+    // 멈춰 있어도(update 가 없어도) 잇는 동안은 직접 다시 그린다
+    if (raf === 0 && typeof requestAnimationFrame === 'function') {
+      const kick = (): void => {
+        raf = 0;
+        apply();
+        if (blT0 >= 0) raf = requestAnimationFrame(kick);
+      };
+      raf = requestAnimationFrame(kick);
+    }
+  };
+
   const setStage = (i: number): void => {
     stage = Math.max(0, Math.min(2, Math.round(i)));
     apply();
@@ -576,8 +626,9 @@ export default function buildD058(): ModernModel {
     if (stage === 0) {
       const label = cyc.step === 4 && cyc.h === 1 ? '받침에 놓으러 내려감' : STEPS_A[cyc.step]!;
       out.push({ label: '지금 하는 일', value: label });
+      if (manual) out.push({ label: '팔의 각 조작', value: '이 단계는 상자 받침의 높이에 맞춰 정해진 순서로 움직이는 시범이라 쓰지 않아요(2·3단계에 반영돼요)' });
     }
-    if (stage === 1) {
+    if (stage === 1 || (stage === 2 && manual)) {
       out.push({ label: '아래 팔의 각', value: `${Math.round(curAlpha / DEG)}°` });
       out.push({ label: '위 팔의 각', value: `${Math.round(curBeta / DEG)}°` });
     }
@@ -635,19 +686,25 @@ export default function buildD058(): ModernModel {
       { label: '팔 펴기', values: { lower: 70, upper: 15 } },
       { label: '팔 접기', values: { lower: 110, upper: -35 } }
     ],
-    controlStage: 1,
     setControl(id: string, value: number): void {
+      const was = manual;
+      const pA = shownA;
+      const pB = shownB;
       if (id === 'lower') ctl.lower = K.clamp(value, K.LOWER_MIN, K.LOWER_MAX);
       else if (id === 'upper') ctl.upper = K.clamp(value, K.UPPER_MIN, K.UPPER_MAX);
       else return;
       manual = true;
+      if (!was) startBlend(pA, pB);
       apply();
     },
     resetControls(): void {
       if (!manual) return;
+      const pA = shownA;
+      const pB = shownB;
       manual = false;
       ctl.lower = CTL0.lower;
       ctl.upper = CTL0.upper;
+      startBlend(pA, pB);
       apply();
     },
     isManual: () => manual,
@@ -658,6 +715,8 @@ export default function buildD058(): ModernModel {
     },
     view: views[0]!,
     dispose(): void {
+      if (raf !== 0 && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+      raf = 0;
       tagRoot.traverse((o) => {
         const sp = o as THREE.Sprite;
         if (sp.isSprite === true) sp.material.map?.dispose();

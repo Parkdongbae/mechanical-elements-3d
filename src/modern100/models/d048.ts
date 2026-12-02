@@ -1,6 +1,6 @@
 // 048 비행기의 움직이는 날개 면 — 날개와 꼬리의 판(보조 날개·승강타·방향타·내림 판)을 꺾으면 공기의 방향이 바뀌고,
 // 공기는 판에 반대 방향으로 힘을 준다. 0단계는 받침의 공을 중심으로 기체가 옆으로 기울고, 코를 들고, 코를 왼쪽으로 돈다(판의 각을 시간으로 쌓은 값).
-// 1·2단계는 꼬리와 날개의 단면, 3단계는 기체를 수평으로 고정한 채 조종간만 움직여 힘과 돌리려는 방향을 본다. 설계표 docs/modern100-sheets/048.md · 식은 kit/k048.ts.
+// 1·2단계는 꼬리와 날개의 단면, 3단계는 조종간과 페달로 힘과 돌리려는 방향을 본다(자동은 수평, 조작하면 0단계와 같은 자세로 움직임). 설계표 docs/modern100-sheets/048.md · 식은 kit/k048.ts.
 // 좌표: 오른쪽 +x, 위 +y, 코는 −z(뒤에서 본 화면). 기체 그룹의 순서는 airframe(yaw) → airframePitch(pitch) → airframeRoll(roll) → 기체 부품. 중심 PV = (0, 1.30, 0).
 // 크기: 특정 기종이 아닌 설명 모형. 동체와 판을 굵게 하고 판이 꺾이는 각과 기체의 움직임을 크게 했다. 1·2단계의 단면은 다른 크기다.
 import * as THREE from 'three';
@@ -360,8 +360,27 @@ export default function buildD048(): ModernModel {
   const arcTiltR = makeArcArrow(YELLOW, 'arrowTiltRight', arcPts(0, 1.72, 0.2, 0.62, 120, 60));
   const arcNoseUp = makeArcArrow(YELLOW, 'arrowNoseUp', nosePts(-6, 24));
   const arcNoseDown = makeArcArrow(YELLOW, 'arrowNoseDown', nosePts(6, -24));
-  for (const a of [aPush, aAirTail, aLift, aDrag, aFAilL, aFAilR, aFElevL, aFElevR]) g.add(a.grp);
-  g.add(arcTiltL, arcTiltR, arcNoseUp, arcNoseDown);
+  // 3단계 방향타: 공기가 방향타(꼬리)에 주는 힘과 코를 좌우로 돌리려는 방향(위에서 본 활 모양)
+  const aFRud = makeArrow(FORCE, 'arrowForceRudder');
+  const noseYawPts = (a0: number, a1: number): THREE.Vector3[] => {
+    const out: THREE.Vector3[] = [];
+    for (let i = 0; i <= 24; i++) {
+      const a = (a0 + ((a1 - a0) * i) / 24) * DEG;
+      out.push(v3(-1.45 * Math.sin(a), 2.05, -1.45 * Math.cos(a)));
+    }
+    return out;
+  };
+  const arcNoseLeft = makeArcArrow(YELLOW, 'arrowNoseLeft', noseYawPts(-6, 24));
+  const arcNoseRight = makeArcArrow(YELLOW, 'arrowNoseRight', noseYawPts(6, -24));
+  for (const a of [aPush, aAirTail, aLift, aDrag]) g.add(a.grp);
+  // 3단계의 힘·돌리려는 방향 화살표는 기체와 함께 기울고 돈다: 기체가 수평일 때의 세계 좌표로 적은 화살표를 이 그룹에 넣고,
+  // 이 그룹을 기체의 자세(chain)와 같게 움직인다(기체 원점 PV 만큼 옮겨서)
+  const bodyG = named(new THREE.Group(), 'bodyArrows');
+  for (const a of [aFAilL, aFAilR, aFElevL, aFElevR, aFRud]) bodyG.add(a.grp);
+  bodyG.add(arcTiltL, arcTiltR, arcNoseUp, arcNoseDown, arcNoseLeft, arcNoseRight);
+  g.add(bodyG);
+  const bodyM = new THREE.Matrix4();
+  const bodyShift = new THREE.Matrix4().makeTranslation(0, -PV_Y, 0);
 
   // ═════════════ 지시선이 닿는 자리(눈에 보이는 그 부품의 면 위의 보이지 않는 작은 삼각형) ═════════════
   const topOf = (s: K.PanelSpec, z: number): number => K.panelTopY(s, z) + 0.001;
@@ -376,16 +395,34 @@ export default function buildD048(): ModernModel {
   tip(movingSection, 'tip1Moving', 0.4, 0, 0.0605);
   tip(fixedSection, 'tip2Fixed', -0.45, -0.03, 0.0605);
   tip(movingSection, 'tip2Moving', 0.4, 0, 0.0605);
-  tip(ailLPanel, 'tip3AilL', 0, topOf(K.AILERON, 0.07), 0.07);
-  tip(ailRPanel, 'tip3AilR', 0, topOf(K.AILERON, 0.07), 0.07);
   tip(elevRight, 'tip3Elev', 0, topOf(K.ELEVATOR, 0.07), 0.07);
-  tip(handle, 'tip3Stick', 0, 0.451, 0.01);
 
   // ═════════════ 상태 ═════════════
   let tm = 0;
   let stage = 0;
   let manual = false;
-  const ctl = { side: 0, pull: 0 };
+  // 조작 값: side(왼쪽 −), pull(당기기 +), pedal(왼쪽 페달을 밟으면 −). 식의 lat·ped 는 왼쪽이 + 라서 부호를 한곳에서만 바꾼다
+  const ctl = { side: 0, pull: 0, pedal: 0 };
+  /** 조작 중인 0 단계 자세(°)와 코 좌우의 빠르기. 자동 식과 같은 법칙(기울기·코의 위아래는 판의 값을 쌓고, 코의 좌우는 τ 0.45 로 되돌아옴)으로 시간에 따라 쌓는다 */
+  const att = { roll: 0, pitch: 0, yaw: 0, yawv: 0 };
+  /** 조작을 끝내고 자동으로 돌아올 때 자세가 튀지 않도록 남긴 차이(시간에 따라 0 으로) */
+  const back = { roll: 0, pitch: 0, yaw: 0, w: 0 };
+  const BACK_T = 0.6;
+  /** 「수평으로」: 학생이 반대로 조종해 수평으로 되돌리는 동작을 대신 보인다(판·조종간이 반대쪽으로 움직이고, 수평이 되면 멈춘다) */
+  let leveling = false;
+  /** 조작 중인 판·조종간의 값(식의 부호: lat·ped 는 왼쪽이 +). 수평으로 되돌리는 동안은 자세로 정한다 */
+  const mv = { lat: 0, pull: 0, ped: 0 };
+  const manualVals = (): void => {
+    if (leveling) {
+      mv.lat = Math.max(-1, Math.min(1, -att.roll / 6));
+      mv.pull = Math.max(-1, Math.min(1, -att.pitch / 4));
+      mv.ped = Math.max(-1, Math.min(1, -att.yaw / 12));
+    } else {
+      mv.lat = -ctl.side / 100;
+      mv.pull = ctl.pull / 100;
+      mv.ped = -ctl.pedal / 100;
+    }
+  };
   /** 지금 값 */
   const cur = { lat: 0, pull: 0, ped: 0, roll: 0, pitch: 0, yaw: 0, d: 0, fl: 0 };
   const chain = new THREE.Matrix4();
@@ -398,17 +435,40 @@ export default function buildD048(): ModernModel {
   g.add(tagRoot);
   interface Lab {
     w: THREE.Group;
-    stage: number;
+    stages: number[];
     place: (w: THREE.Group) => void;
     show: () => boolean;
   }
   const labs: Lab[] = [];
-  const addLab = (st: number, text: string, k: number, target: string | null, place: (w: THREE.Group) => void, show: () => boolean = () => true): void => {
-    const w = named(new THREE.Group(), `label${st}_${text}`);
+  const addLab = (st: number | number[], text: string, k: number, target: string | null, place: (w: THREE.Group) => void, show: () => boolean = () => true): void => {
+    const stages = Array.isArray(st) ? st : [st];
+    const w = named(new THREE.Group(), `label${stages.join('')}_${text}`);
     w.add(leaderTo(tag(text, v3(0, 0, 0)), target === null ? w : target));
     w.scale.setScalar(k);
     tagRoot.add(w);
-    labs.push({ w, stage: st, place, show });
+    labs.push({ w, stages, place, show });
+  };
+  /** 0단계와 3단계에 같은 부품·같은 지시점으로 쓰는 이름표: 단계마다 자리와 크기만 다르다(이름표 수를 늘리지 않는다) */
+  const addLab03 = (text: string, target: string, place0: (w: THREE.Group) => void, place3: (w: THREE.Group) => void, show: () => boolean = () => true): void => {
+    addLab(
+      [0, 3],
+      text,
+      0.68,
+      target,
+      (w) => {
+        w.scale.setScalar(stage === 0 ? 0.68 : 0.72);
+        (stage === 0 ? place0 : place3)(w);
+      },
+      show
+    );
+  };
+  /** 4단계에서 조작해 기체가 기운 동안은 부품 이름표를 숨긴다(힘·돌리려는 방향 이름표가 겹치지 않도록) */
+  const tilted = (): boolean => manual && (Math.abs(cur.roll) > 2 || Math.abs(cur.pitch) > 2 || Math.abs(cur.yaw) > 2);
+  const partShow = (): boolean => stage === 0 || !tilted();
+  /** 4단계 화살표 끝의 세계 자리(기체를 따라 간 자리)에서 세계 좌표의 위·바깥쪽으로 일정하게 띄운 자리 */
+  const tipOff = (x: number, y: number, z: number, ox: number, oy: number, oz: number) => (w: THREE.Group): void => {
+    const p = T(x, y - PV_Y, z);
+    w.position.set(p.x + ox, p.y + oy, p.z + oz);
   };
   const at = (x: number, y: number, z: number) => (w: THREE.Group): void => {
     w.position.set(x, y, z);
@@ -417,18 +477,27 @@ export default function buildD048(): ModernModel {
     const p = T(x, y, z);
     w.position.set(p.x + ox, p.y + oy, p.z + oz);
   };
+  /** 기체가 수평일 때의 세계 좌표로 적은 자리가, 기체의 자세를 따라 간 세계 자리(3단계 이름표가 기체와 함께 움직이게) */
+  const bt = (x: number, y: number, z: number) => (w: THREE.Group): void => {
+    w.position.copy(T(x, y - PV_Y, z));
+  };
   const absD = (): number => Math.abs(cur.d);
   const sd = (): number => (cur.d >= 0 ? 1 : -1);
   const tailEase = (): number => K.S(-cur.d / 0.25); // d 가 0 에서 음수로 가는 동안 이름표를 천천히 반대쪽으로
 
   // 0단계
-  addLab(0, '왼쪽 보조 날개', 0.68, 'tip0AilL', near(-1.42, 0.36, 0.33, -0.1, 0.42, 0));
-  addLab(0, '오른쪽 보조 날개', 0.68, 'tip0AilR', near(1.42, 0.36, 0.33, -0.05, -0.32, 0.2));
-  addLab(0, '내림 판', 0.68, 'tip0Flap', near(0.65, 0.36, 0.35, 0, -0.35, 0.2));
-  addLab(0, '승강타', 0.68, 'tip0Elev', near(0.5, 0.46, 1.5, 0.32, -0.16, 0.1));
-  addLab(0, '방향타', 0.68, 'tip0Rudder', near(0, 1.0, 1.5, -0.05, 0.36, 0));
-  addLab(0, '조종간', 0.68, 'tip0Stick', at(-1.28, 1.08, 1.45));
-  addLab(0, '페달', 0.68, 'tip0Pedal', at(-1.65, 0.34, 1.95));
+  addLab03('왼쪽 보조 날개', 'tip0AilL', near(-1.42, 0.36, 0.33, -0.1, 0.42, 0), bt(-0.62, 1.3, 1.0), partShow);
+  addLab03('오른쪽 보조 날개', 'tip0AilR', near(1.42, 0.36, 0.33, -0.05, -0.32, 0.2), bt(1.52, 1.3, 0.55), partShow);
+  // 조작해 기체가 기운 동안은 가운데에서 움직이지 않는 내림 판 이름표를 숨긴다(승강타 이름표와 겹침)
+  addLab(0, '내림 판', 0.68, 'tip0Flap', near(0.65, 0.36, 0.35, 0, -0.35, 0.2), () => !tilted());
+  // 오른쪽으로 크게 기운 자세에서는 오른쪽 보조 날개 이름표와 겹치므로 승강타 이름표를 왼쪽 아래로 옮긴다(자동 움직임에는 이 자세가 없다)
+  addLab(0, '승강타', 0.68, 'tip0Elev', (w) => {
+    const s = K.S(-(cur.roll + 6) / 8);
+    near(0.5, 0.46, 1.5, 0.32 - 0.8 * s, -0.16 - 0.25 * s, 0.1)(w);
+  });
+  addLab03('방향타', 'tip0Rudder', near(0, 1.0, 1.5, -0.05, 0.36, 0), bt(0, 3.1, 1.65), partShow);
+  addLab03('조종간', 'tip0Stick', at(-1.28, 1.08, 1.45), at(-1.05, 0.55, 1.75));
+  addLab03('페달', 'tip0Pedal', at(-1.65, 0.34, 1.95), at(-1.5, 0.3, 2.05));
   // 1단계
   addLab(1, '고정된 꼬리 날개', 0.68, 'tip1Fixed', (w) => w.position.set(-0.75, 2.22 - 1.04 * tailEase(), 0.1));
   addLab(1, '승강타', 0.68, 'tip1Moving', (w) => w.position.set(1.02, 1.28 + 0.84 * tailEase(), 0.1));
@@ -463,16 +532,25 @@ export default function buildD048(): ModernModel {
   // 설계표는 화살표 끝의 오른쪽 0.34·위 0.02. 그 자리는 날개 끝과 내림 판의 축을 가려, 날개 윗면 위(끝에서 오른쪽 0.60, 위 0.26)로 옮겼다
   addLab(2, '공기의 저항', 0.62, null, (w) => w.position.set(-0.15 + 0.14 + 0.22 * cur.fl + 0.6, SEC_Y + 0.26, 0.15));
   // 3단계
-  addLab(3, '왼쪽 보조 날개', 0.72, 'tip3AilL', at(-0.62, 1.3, 1.0));
-  addLab(3, '오른쪽 보조 날개', 0.72, 'tip3AilR', at(1.52, 1.3, 0.55));
-  addLab(3, '승강타', 0.72, 'tip3Elev', at(0.5, 0.95, 1.72));
-  addLab(3, '조종간', 0.72, 'tip3Stick', at(-1.05, 0.55, 1.75));
+  addLab(3, '승강타', 0.72, 'tip3Elev', bt(0.5, 0.95, 1.72), partShow);
+  addLab(
+    3,
+    '방향타가 받는 힘',
+    0.68,
+    null,
+    // 화살표 끝(기체를 따라 감)에서 세계 좌표의 바깥쪽(힘의 쪽)·위로 일정하게 띄운다
+    (w) => tipOff(K.sgn(cur.ped) * (0.04 + 0.45 * Math.abs(cur.ped)), 2.175, 1.55, 0.45, 0.45, 0)(w),
+    () => Math.abs(cur.ped) >= 0.2
+  );
+  // 돌리려는 방향 이름표는 기체와 함께 기울지 않는 자리(세계 좌표)에 둔다
+  addLab(3, '코를 왼쪽으로 돌리려는 방향', 0.74, null, at(-1.9, 3.2, 0), () => cur.ped >= 0.2);
+  addLab(3, '코를 오른쪽으로 돌리려는 방향', 0.74, null, at(-1.9, 3.2, 0), () => cur.ped <= -0.2);
   addLab(
     3,
     '보조 날개가 받는 힘',
     0.68,
     null,
-    (w) => w.position.set(-1.42 + 0.05, 1.66 - 0.45 * cur.lat - K.sgn(cur.lat) * 0.16, 0.33),
+    (w) => tipOff(-1.42, 1.66 - 0.45 * cur.lat, 0.33, -0.35, -K.sgn(cur.lat) * 0.2, 0)(w),
     () => Math.abs(cur.lat) >= 0.2
   );
   addLab(
@@ -480,13 +558,13 @@ export default function buildD048(): ModernModel {
     '승강타가 받는 힘',
     0.68,
     null,
-    (w) => w.position.set(0.4 + 0.02, 1.76 - 0.45 * cur.pull - K.sgn(cur.pull) * 0.15, 1.48),
+    (w) => tipOff(0.4, 1.76 - 0.45 * cur.pull, 1.48, 0.3, -K.sgn(cur.pull) * 0.2, 0.1)(w),
     () => Math.abs(cur.pull) >= 0.2
   );
-  addLab(3, '왼쪽으로 기울이려는 방향', 0.72, null, at(-0.5, 2.52, 0.2), () => cur.lat >= 0.2);
-  addLab(3, '오른쪽으로 기울이려는 방향', 0.72, null, at(0.25, 2.52, 0.2), () => cur.lat <= -0.2);
-  addLab(3, '코를 들려는 방향', 0.74, null, at(1.1, 2.36, -1.32), () => cur.pull >= 0.2);
-  addLab(3, '코를 숙이려는 방향', 0.74, null, at(1.3, 1.22, -1.32), () => cur.pull <= -0.2);
+  addLab(3, '왼쪽으로 기울이려는 방향', 0.72, null, at(0, 3.2, 0), () => cur.lat >= 0.2);
+  addLab(3, '오른쪽으로 기울이려는 방향', 0.72, null, at(0, 3.2, 0), () => cur.lat <= -0.2);
+  addLab(3, '코를 들려는 방향', 0.74, null, at(1.9, 3.2, 0), () => cur.pull >= 0.2);
+  addLab(3, '코를 숙이려는 방향', 0.74, null, at(1.9, 3.2, 0), () => cur.pull <= -0.2);
 
   // ───────────── 그리기 ─────────────
   const apply = (): void => {
@@ -495,19 +573,36 @@ export default function buildD048(): ModernModel {
     cur.d = K.dTail(p);
     cur.fl = K.flapFrac(p);
     if (stage === 0) {
-      cur.lat = K.lat0(p);
-      cur.pull = K.pull0(p);
-      cur.ped = K.ped0(p);
-      cur.roll = K.rollDeg(p);
-      cur.pitch = K.pitchDeg(p);
-      cur.yaw = K.yawDeg(p);
+      manualVals();
+      cur.lat = manual ? mv.lat : K.lat0(p);
+      cur.pull = manual ? mv.pull : K.pull0(p);
+      cur.ped = manual ? mv.ped : K.ped0(p);
+      if (manual) {
+        cur.roll = att.roll;
+        cur.pitch = att.pitch;
+        cur.yaw = att.yaw;
+      } else {
+        const w = back.w * back.w * (3 - 2 * back.w);
+        cur.roll = K.rollDeg(p) + back.roll * w;
+        cur.pitch = K.pitchDeg(p) + back.pitch * w;
+        cur.yaw = K.yawDeg(p) + back.yaw * w;
+      }
     } else if (stage === 3) {
-      cur.lat = manual ? -ctl.side / 100 : K.lat3(p);
-      cur.pull = manual ? ctl.pull / 100 : K.pull3(p);
-      cur.ped = 0;
-      cur.roll = 0;
-      cur.pitch = 0;
-      cur.yaw = 0;
+      // 자동으로 볼 때는 힘을 비교하려고 기체를 수평으로 두고, 조작하면 0단계와 같은 자세(att)로 움직인다
+      manualVals();
+      cur.lat = manual ? mv.lat : K.lat3(p);
+      cur.pull = manual ? mv.pull : K.pull3(p);
+      cur.ped = manual ? mv.ped : 0;
+      if (manual) {
+        cur.roll = att.roll;
+        cur.pitch = att.pitch;
+        cur.yaw = att.yaw;
+      } else {
+        const w = back.w * back.w * (3 - 2 * back.w);
+        cur.roll = back.roll * w;
+        cur.pitch = back.pitch * w;
+        cur.yaw = back.yaw * w;
+      }
     }
 
     const s03 = stage === 0 || stage === 3;
@@ -529,6 +624,8 @@ export default function buildD048(): ModernModel {
       pitchG.updateMatrix();
       rollG.updateMatrix();
       chain.copy(airframe.matrix).multiply(pitchG.matrix).multiply(rollG.matrix);
+      bodyM.copy(chain).multiply(bodyShift);
+      bodyM.decompose(bodyG.position, bodyG.quaternion, bodyG.scale);
     }
 
     if (stage === 1 || stage === 2) {
@@ -582,13 +679,18 @@ export default function buildD048(): ModernModel {
       setArrow(aFElevL, -0.4, 1.76, 1.48, -K.sgn(cur.pull) * 90, len);
       setArrow(aFElevR, 0.4, 1.76, 1.48, -K.sgn(cur.pull) * 90, len);
     }
+    const onPed = stage === 3 && Math.abs(cur.ped) >= 0.2;
+    aFRud.grp.visible = onPed;
+    if (onPed) setArrow(aFRud, 0.04 * K.sgn(cur.ped), PV_Y + 0.875, 1.55, cur.ped > 0 ? 0 : 180, 0.45 * Math.abs(cur.ped));
+    arcNoseLeft.visible = stage === 3 && cur.ped >= 0.2;
+    arcNoseRight.visible = stage === 3 && cur.ped <= -0.2;
     arcTiltL.visible = stage === 3 && cur.lat >= 0.2;
     arcTiltR.visible = stage === 3 && cur.lat <= -0.2;
     arcNoseUp.visible = stage === 3 && cur.pull >= 0.2;
     arcNoseDown.visible = stage === 3 && cur.pull <= -0.2;
 
     for (const l of labs) {
-      const on = l.stage === stage && l.show();
+      const on = l.stages.includes(stage) && l.show();
       l.w.visible = on;
       if (on) l.place(l.w);
     }
@@ -616,9 +718,15 @@ export default function buildD048(): ModernModel {
       if (Math.abs(cur.pull) > 0.01) moving.push('승강타');
       if (Math.abs(cur.ped) > 0.01) moving.push('방향타');
       out.push({ label: '지금 움직이는 부품', value: moving.length > 0 ? moving.join(', ') : '모두 가운데' });
-      out.push({ label: '왼쪽으로 기운 각', value: `${Math.round(Math.abs(cur.roll))}°` });
-      out.push({ label: '코를 든 각', value: `${Math.round(Math.abs(cur.pitch))}°` });
-      out.push({ label: '코가 왼쪽으로 돈 각', value: `${Math.round(Math.abs(cur.yaw))}°` });
+      // 자동 움직임은 0 이상이고, 조작하면 반대쪽(오른쪽·코 숙임·코가 오른쪽)도 된다. 그때는 방향을 글로 밝힌다
+      const ang = (v: number, neg: string): string => {
+        const n = Math.round(Math.abs(v));
+        return v < -0.5 ? `${neg} ${n}°` : `${n}°`;
+      };
+      out.push({ label: '왼쪽으로 기운 각', value: ang(cur.roll, '오른쪽으로') });
+      out.push({ label: '코를 든 각', value: ang(cur.pitch, '숙임') });
+      out.push({ label: '코가 왼쪽으로 돈 각', value: ang(cur.yaw, '오른쪽으로') });
+      if (manual) out.push({ label: '조종 중', value: '조종간과 페달을 가운데로 해도 기운 자세는 남아요. 반대로 조종해 되돌려요.' });
     } else if (stage === 1) {
       const c = Math.abs(cur.d) < 0.05;
       out.push({ label: '승강타의 뒤끝', value: c ? '가운데' : cur.d > 0 ? '위' : '아래' });
@@ -630,7 +738,15 @@ export default function buildD048(): ModernModel {
       out.push({ label: '왼쪽 보조 날개의 뒤끝', value: endWord(cur.lat, 0.01) });
       out.push({ label: '오른쪽 보조 날개의 뒤끝', value: endWord(-cur.lat, 0.01) });
       out.push({ label: '승강타의 뒤끝', value: endWord(cur.pull, 0.01) });
-      out.push({ label: '자세', value: '비교를 위해 수평으로 고정' });
+      out.push({ label: '방향타의 뒤끝', value: Math.abs(cur.ped) < 0.01 ? '가운데' : cur.ped > 0 ? '왼쪽' : '오른쪽' });
+      const ang = (v: number, neg: string): string => {
+        const n = Math.round(Math.abs(v));
+        return v < -0.5 ? `${neg} ${n}°` : `${n}°`;
+      };
+      out.push({ label: '왼쪽으로 기운 각', value: ang(cur.roll, '오른쪽으로') });
+      out.push({ label: '코를 든 각', value: ang(cur.pitch, '숙임') });
+      out.push({ label: '코가 왼쪽으로 돈 각', value: ang(cur.yaw, '오른쪽으로') });
+      if (!manual) out.push({ label: '자세', value: '자동으로 볼 때는 힘을 비교하려고 수평으로 둠' });
     }
     out.push({
       label: '원리',
@@ -654,9 +770,9 @@ export default function buildD048(): ModernModel {
       out.push({ label: '메모', value: '같은 빠르기로 공기가 지나갈 때의 모습이에요. 이륙에는 중간쯤, 착륙에는 더 크게 펴기도 해요. 정확한 각도는 비행기마다 달라요.' });
       out.push({ label: '메모', value: '넓어지는 날개와 생략한 좁은 틈은 그리지 않았어요. 화살표는 힘이 커지는지만 비교하며 길이로 실제 값을 알 수 없어요.' });
     } else {
-      out.push({ label: '메모', value: '지금 생기는 힘과 돌리려는 방향만 보려고 비행기를 수평으로 고정했어요. 실제로 기울거나 코를 든 자세는 판의 움직임이 이어진 시간에도 영향을 받아요.' });
+      out.push({ label: '메모', value: '조종간과 페달을 움직이면 판이 힘을 받고, 그 힘이 비행기를 기울이거나 코를 돌려요. 기운 자세는 가운데로 해도 남으니 반대로 조종해 되돌려요. 자동으로 볼 때는 힘을 비교하려고 수평으로 두었어요.' });
       out.push({ label: '메모', value: '화살표는 판 때문에 더해지거나 줄어든 힘이에요. 날개 전체의 뜨는 힘이 아래로 바뀌었다는 뜻은 아니에요.' });
-      out.push({ label: '메모', value: '비행기는 주로 기울여서 돌고, 방향타도 함께 써요. 여객기의 스포일러도 보조 날개를 도울 수 있어요. 이 단계에서는 페달과 내림 판을 가운데에 두었어요.' });
+      out.push({ label: '메모', value: '비행기는 주로 기울여서 돌고, 방향타도 함께 써요. 여객기의 스포일러도 보조 날개를 도울 수 있어요. 이 단계에서는 내림 판을 가운데에 두었어요.' });
     }
     return out;
   };
@@ -674,39 +790,95 @@ export default function buildD048(): ModernModel {
       { id: 'flight', label: '세 방향', hint: '판이 가운데로 가도 기운 자세가 남아 있어요. 반대로 조종해야 자세를 되돌려요.', view: views[0]! },
       { id: 'air', label: '공기와 힘', hint: '승강타가 공기를 위로 밀면 꼬리는 어느 쪽으로 밀릴까요? 두 화살표를 비교하세요.', view: views[1]! },
       { id: 'flap', label: '내림 판', hint: '내림 판을 펴면 초록색 힘과 빨간색 힘이 어떻게 바뀌는지 함께 보세요.', view: views[2]! },
-      { id: 'control', label: '조종해 보기', hint: '조종간을 움직여 힘과 돌리려는 방향을 보세요. 비행기의 자세는 고정해 두었어요.', view: views[3]! }
+      { id: 'control', label: '조종해 보기', hint: '조종간과 페달을 움직여 힘과 돌리려는 방향을 보세요. 비행기가 힘을 받아 기울거나 코가 돌아요.', view: views[3]! }
     ],
     setStage,
     controls: [
       { id: 'side', label: '옆으로 움직인 조종간(왼쪽 −, 오른쪽 +)', min: -100, max: 100, step: 25, value: 0, unit: '%' },
-      { id: 'pull', label: '앞뒤로 움직인 조종간(밀기 −, 당기기 +)', min: -100, max: 100, step: 25, value: 0, unit: '%' }
+      { id: 'pull', label: '앞뒤로 움직인 조종간(밀기 −, 당기기 +)', min: -100, max: 100, step: 25, value: 0, unit: '%' },
+      { id: 'pedal', label: '페달을 밟은 쪽(왼쪽 −, 오른쪽 +)', min: -100, max: 100, step: 25, value: 0, unit: '%' }
     ],
-    controlStage: 3,
+    // controlStage 를 두지 않는다: 조종간과 페달은 모든 단계에서 보인다(1·2단계는 꼬리·주날개 단면이라 값을 쓰지 않는다)
     presets: [
-      { label: '가운데', values: { side: 0, pull: 0 } },
-      { label: '왼쪽으로', values: { side: -100, pull: 0 } },
-      { label: '오른쪽으로', values: { side: 100, pull: 0 } },
-      { label: '당기기', values: { side: 0, pull: 100 } },
-      { label: '밀기', values: { side: 0, pull: -100 } }
+      { label: '가운데', values: { side: 0, pull: 0, pedal: 0 } },
+      { label: '왼쪽', values: { side: -100, pull: 0, pedal: 0 } },
+      { label: '당기기', values: { side: 0, pull: 100, pedal: 0 } },
+      { label: '왼쪽 페달', values: { side: 0, pull: 0, pedal: -100 } },
+      // 「수평으로」: 기운 자세는 가운데로 해도 남으므로, 반대로 조종해 되돌리는 모습을 보인다(level 은 칸이 아니라 이 단추만 쓰는 값, 맨 뒤에 둔다)
+      { label: '수평', values: { side: 0, pull: 0, pedal: 0, level: 1 } }
     ],
     setControl(id: string, v: number): void {
-      if (id !== 'side' && id !== 'pull') return;
+      if (id !== 'side' && id !== 'pull' && id !== 'pedal' && id !== 'level') return;
       if (!Number.isFinite(v)) return;
-      manual = true;
-      ctl[id] = Math.min(100, Math.max(-100, v));
+      if (!manual) {
+        // 자동 자세에서 이어서 시작(자세가 튀지 않게). 조작 값은 모두 0 에서 시작한다.
+        // 3단계의 자동은 수평이므로 거기서 시작하면 수평에서 시작한다
+        const p = K.wrapT(tm);
+        const e = 0.02;
+        const a3 = stage === 3;
+        att.roll = a3 ? 0 : K.rollDeg(p);
+        att.pitch = a3 ? 0 : K.pitchDeg(p);
+        att.yaw = a3 ? 0 : K.yawDeg(p);
+        att.yawv = a3 ? 0 : (K.yawDeg(K.wrapT(tm + e)) - K.yawDeg(K.wrapT(tm - e))) / (2 * e);
+        back.w = 0;
+        manual = true;
+      }
+      if (id === 'level') {
+        // 「수평으로」: 반대로 조종해 수평이 되면 멈춘다(값 0 은 칸에 표시된 값 그대로)
+        leveling = v > 0;
+      } else {
+        leveling = false;
+        ctl[id] = Math.min(100, Math.max(-100, v));
+      }
       apply();
     },
     resetControls(): void {
       if (!manual) return;
+      const p = K.wrapT(tm);
+      const a3 = stage === 3;
+      back.roll = att.roll - (a3 ? 0 : K.rollDeg(p));
+      back.pitch = att.pitch - (a3 ? 0 : K.pitchDeg(p));
+      back.yaw = att.yaw - (a3 ? 0 : K.yawDeg(p));
+      back.w = 1;
+      leveling = false;
       manual = false;
       ctl.side = 0;
       ctl.pull = 0;
+      ctl.pedal = 0;
       apply();
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const ds = dt * speed;
+      tm += ds;
+      if (manual && (stage === 0 || stage === 3) && ds > 0) {
+        // 0·3 단계 자세 쌓기(두 단계가 같은 자세 att 를 쓴다): 식과 같은 법칙. 기울기 25/0.9 °/초·lat, 코의 위아래 12/0.9 °/초·pull,
+        // 코의 좌우는 τ 0.45 의 2차 반응(목표 12°·ped)으로 가운데로 해도 천천히 되돌아온다.
+        const n = Math.max(1, Math.ceil(ds / 0.016));
+        const h = ds / n;
+        for (let i = 0; i < n; i++) {
+          manualVals();
+          const lat = mv.lat;
+          const pl = mv.pull;
+          const pd = mv.ped;
+          att.roll = Math.min(K.ROLL_MAX, Math.max(-K.ROLL_MAX, att.roll + ((K.ROLL_MAX / 0.9) * lat * h)));
+          att.pitch = Math.min(K.PITCH_MAX, Math.max(-K.PITCH_MAX, att.pitch + ((K.PITCH_MAX / 0.9) * pl * h)));
+          const tau = 0.45;
+          const acc = (K.YAW_MAX * pd - att.yaw) / (tau * tau) - (2 * att.yawv) / tau;
+          att.yawv += acc * h;
+          att.yaw += att.yawv * h;
+          if (leveling && Math.abs(att.roll) < 0.05 && Math.abs(att.pitch) < 0.05 && Math.abs(att.yaw) < 0.1) {
+            att.roll = 0;
+            att.pitch = 0;
+            att.yaw = 0;
+            att.yawv = 0;
+            leveling = false;
+          }
+        }
+      } else if (!manual && back.w > 0) {
+        back.w = Math.max(0, back.w - ds / BACK_T);
+      }
       apply();
     },
     view: views[0]!,

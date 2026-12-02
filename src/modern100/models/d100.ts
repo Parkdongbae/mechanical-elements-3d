@@ -390,6 +390,7 @@ export default function buildD100(): ModernModel {
     { stage: 1, text: '모서리 조각의 발', pos: [1.3, 2.88, 0], scale: 0.6, target: tipEdgeFoot },
     { stage: 1, text: '귀퉁이 조각의 발', pos: [-1.35, 0.78, 1.0], scale: 0.6, target: tipCornerFoot },
     { stage: 1, text: '손으로 돌리는 힘', pos: [0, 0, 0], scale: 0.5 },
+    { stage: 1, text: '오른쪽 층의 경계', pos: [0.9, 3.22, -0.2], scale: 0.55, target: tipBoundary },
     { stage: 2, text: '면 가운데 조각', pos: [-1.4, 1.75, 0], scale: 0.68, target: tip2Face },
     { stage: 2, text: '모서리 조각', pos: [0, 2.22, 0], scale: 0.68, target: tip2Edge },
     { stage: 2, text: '귀퉁이 조각', pos: [1.4, 2.62, 0], scale: 0.68, target: tip2Corner },
@@ -436,6 +437,7 @@ export default function buildD100(): ModernModel {
   };
   const tgForce0 = tagIdx(0, '손으로 돌리는 힘');
   const tgBoundary = tagIdx(0, '오른쪽 층의 경계');
+  const tgBoundary1 = tagIdx(1, '오른쪽 층의 경계');
   const tgStem = tagIdx(1, '가운데 조각의 기둥');
   const tgEdgeFoot1 = tagIdx(1, '모서리 조각의 발');
   const tgForce1 = tagIdx(1, '손으로 돌리는 힘');
@@ -454,6 +456,77 @@ export default function buildD100(): ModernModel {
   let bz: K.V2 = [0, 0];
   let bzTop = -1;
   const SQ = Math.SQRT1_2;
+
+  // 자동↔조작 전환: 현재 시계로 0.45초에 걸쳐 두 자세(조각마다 사원수)를 섞는다(wb 0 = 자동, 1 = 조작)
+  const BLEND = 0.6;
+  let wb = 0;
+  let dead = false;
+  let pumping = false;
+  const nowS = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
+  let wbT = nowS();
+  const smooth = (x: number): number => x * x * (3 - 2 * x);
+  const stepWb = (): void => {
+    const t = nowS();
+    const d = Math.min(0.1, Math.max(0, t - wbT));
+    wbT = t;
+    const tg = manual ? 1 : 0;
+    if (wb < tg) wb = Math.min(tg, wb + d / BLEND);
+    else if (wb > tg) wb = Math.max(tg, wb - d / BLEND);
+  };
+  const qAuto = new Float64Array(K.NP * 4);
+  const qMan = new Float64Array(K.NP * 4);
+  const qTr = new Float64Array(K.NP * 4);
+  const CAND0 = [0, 1, 5, 6];
+  const CAND1 = [0, 1, 3, 4];
+  /** 전환 자세: ① 자동 차례를 가장 가까운 「윗층만 돈 쉬는 상태」까지 되감거나 감고 ② 윗층을 조작 각으로 한 층째 돌리고 ③ 오른쪽 층의 β 를 올린다.
+   *  모두 실제 층의 회전이라 조각이 서로 파고들지 않는다. wb 구간: ① 0~0.4 ② 0.4~0.75 ③ 0.75~1(조작 자세 쪽에서 β) */
+  const transPose = (): void => {
+    const Q = stage === 0 ? quats0 : quats1;
+    const S = stage === 0 ? seq0 : seq1;
+    const n = stage === 0 ? 6 : 4;
+    const cand = stage === 0 ? CAND0 : CAND1;
+    const chi = ma.base + (ma.m >= 0 ? ma.u : 0);
+    let chiT = cand[0]!;
+    for (const cc of cand) if (Math.abs(cc - chi) < Math.abs(chiT - chi)) chiT = cc;
+    if (wb < 0.4) {
+      const x = chi + (chiT - chi) * smooth(wb / 0.4);
+      const i0 = Math.min(n, Math.max(0, Math.floor(x + 1e-9)));
+      const u = x - i0;
+      const base = Q[i0]!;
+      if (i0 >= n || u < 1e-9) for (let k = 0; k < K.NP * 4; k++) qTr[k] = base[k]!;
+      else {
+        const mv = S.moves[i0]!;
+        const mask = S.masks[i0]!;
+        for (let i = 0; i < K.NP; i++) {
+          if (mask[i] === 1) {
+            K.rotLeft(mv.axis, mv.sign * (Math.PI / 2) * u, base, i * 4, tmpQ, 0);
+            for (let k = 0; k < 4; k++) qTr[i * 4 + k] = tmpQ[k]!;
+          } else for (let k = 0; k < 4; k++) qTr[i * 4 + k] = base[i * 4 + k]!;
+        }
+      }
+    } else {
+      const base = Q[chiT]!;
+      const up = stage === 0 ? chiT === 1 || chiT === 5 : chiT === 1 || chiT === 3;
+      const a = (top - (up ? 90 : 0)) * smooth(Math.min(1, (wb - 0.4) / 0.35));
+      const maskU = seq0.masks[0]!;
+      for (let i = 0; i < K.NP; i++) {
+        if (maskU[i] === 1) {
+          K.rotLeft(1, a * DEG, base, i * 4, tmpQ, 0);
+          for (let k = 0; k < 4; k++) qTr[i * 4 + k] = tmpQ[k]!;
+        } else for (let k = 0; k < 4; k++) qTr[i * 4 + k] = base[i * 4 + k]!;
+      }
+    }
+  };
+  const kick = (): void => {
+    if (pumping || dead || typeof requestAnimationFrame !== 'function') return;
+    pumping = true;
+    requestAnimationFrame(() => {
+      pumping = false;
+      if (dead) return;
+      apply();
+      if (wb !== (manual ? 1 : 0)) kick();
+    });
+  };
 
   const setStageVis = (): void => {
     const s = stage;
@@ -474,12 +547,18 @@ export default function buildD100(): ModernModel {
   const apply = (): void => {
     const c = K.mod(tm, K.T);
     cNow = c;
-    const useManual = manual && stage === 0;
+    stepWb();
+    const ws = smooth(wb);
+    // 0·1단계는 같은 조작 자세를 쓴다(1단계는 다섯 조각만 숨김). 2·3단계에는 윗층이 없어 값을 쓰지 않는다
+    const useManual = ws >= 0.5 && stage <= 1;
     if (stage <= 1) {
       // 모든 조각의 방향: 쉬는 동안은 미리 저장한 상태, 움직이는 층은 축 회전 × 시작 상태
       let activeArrow = -1;
       let forceAxis = 0;
-      if (useManual) {
+      let aArrow = -1;
+      let aAxis = 0;
+      let mArrow = -1;
+      if (ws > 0) {
         const w = K.mod(tm, 5);
         const aligned = K.isAligned(top);
         const th = top * DEG;
@@ -487,32 +566,32 @@ export default function buildD100(): ModernModel {
         if (aligned) {
           const base = top === 90 ? quats0[1]! : q0;
           const maskR = top === 90 ? seq0.masks[1]! : maskR0;
-          const beta = K.betaOf(top, w);
+          // 전환의 마지막 구간에서 β 를 0 → 1 로 올린다(윗층이 맞춰진 뒤에 오른쪽 층이 돈다)
+          const beta = K.betaOf(top, w) * (wb >= 1 ? 1 : smooth(Math.max(0, (wb - 0.75) / 0.25)));
           for (let i = 0; i < K.NP; i++) {
             if (maskR[i] === 1 && Math.abs(beta) > 1e-12) {
               K.rotLeft(0, beta, base, i * 4, tmpQ, 0);
-              setQ(i, tmpQ, 0);
-            } else setQ(i, base, i * 4);
+              for (let k = 0; k < 4; k++) qMan[i * 4 + k] = tmpQ[k]!;
+            } else for (let k = 0; k < 4; k++) qMan[i * 4 + k] = base[i * 4 + k]!;
           }
         } else {
           const maskU = seq0.masks[0]!;
           for (let i = 0; i < K.NP; i++) {
             if (maskU[i] === 1) {
               K.rotLeft(1, th, q0, i * 4, tmpQ, 0);
-              setQ(i, tmpQ, 0);
-            } else setQ(i, q0, i * 4);
+              for (let k = 0; k < 4; k++) qMan[i * 4 + k] = tmpQ[k]!;
+            } else for (let k = 0; k < 4; k++) qMan[i * 4 + k] = q0[i * 4 + k]!;
           }
         }
         // 힘: R 의 화살표를 w .8~2.2 에, 맞춰진 조합에서는 w 3.0~4.4 에 거꾸로
         if (w >= 0.8 && w <= 2.2) {
           // 어긋난 각이 45°보다 작으면 앞쪽을 위로 밀 때(R−), 그 밖에는 아래로 밀 때(R+) 바로 걸린다
-          activeArrow = !aligned && top < 45 ? 3 : 2;
-          forceAxis = 0;
+          mArrow = !aligned && top < 45 ? 3 : 2;
         } else if (aligned && w >= 3.0 && w <= 4.4) {
-          activeArrow = 3;
-          forceAxis = 0;
+          mArrow = 3;
         }
-      } else {
+      }
+      if (ws < 1) {
         const Q = stage === 0 ? quats0 : quats1;
         const S = stage === 0 ? seq0 : seq1;
         K.moveAt(stage, c, ma);
@@ -522,13 +601,27 @@ export default function buildD100(): ModernModel {
         for (let i = 0; i < K.NP; i++) {
           if (mv !== null && mask![i] === 1) {
             K.rotLeft(mv.axis, mv.sign * (Math.PI / 2) * ma.u, base, i * 4, tmpQ, 0);
-            setQ(i, tmpQ, 0);
-          } else setQ(i, base, i * 4);
+            for (let k = 0; k < 4; k++) qAuto[i * 4 + k] = tmpQ[k]!;
+          } else for (let k = 0; k < 4; k++) qAuto[i * 4 + k] = base[i * 4 + k]!;
         }
         if (mv !== null) {
-          activeArrow = arrowOfMove(stage, ma.m);
-          forceAxis = mv.axis;
+          aArrow = arrowOfMove(stage, ma.m);
+          aAxis = mv.axis;
         }
+      }
+      if (ws <= 0) for (let i = 0; i < K.NP; i++) setQ(i, qAuto, i * 4);
+      else if (ws >= 1) for (let i = 0; i < K.NP; i++) setQ(i, qMan, i * 4);
+      else if (wb >= 0.75) for (let i = 0; i < K.NP; i++) setQ(i, qMan, i * 4);
+      else {
+        transPose();
+        for (let i = 0; i < K.NP; i++) setQ(i, qTr, i * 4);
+      }
+      if (useManual) {
+        activeArrow = mArrow;
+        forceAxis = 0;
+      } else {
+        activeArrow = aArrow;
+        forceAxis = aAxis;
       }
       for (let i = 0; i < turnArrows.length; i++) turnArrows[i]!.visible = i === activeArrow;
       const slotTab = stage === 0 ? FORCE_TAG0 : FORCE_TAG1;
@@ -540,6 +633,7 @@ export default function buildD100(): ModernModel {
       const showB = useManual;
       boundary.visible = showB;
       tgBoundary.visible = showB && stage === 0;
+      tgBoundary1.visible = showB && stage === 1;
       // 경계 선의 길이와 중심은 조작 값(5° 간격)이 바뀔 때만 다시 구한다. 이름표 점은 처음부터 선 위에 둔다
       if (bzTop !== top) {
         bz = K.boundaryZ(top);
@@ -593,21 +687,23 @@ export default function buildD100(): ModernModel {
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     const c = cNow;
-    const useManual = manual && stage === 0;
-    if (stage === 0) {
-      if (useManual) {
-        const aligned = K.isAligned(top);
-        const w = K.mod(tm, 5);
-        const moving = (w > 0.8 && w < 2.2) || (w > 3.0 && w < 4.4);
-        out.push({ label: '윗층의 각', value: `${top}°` });
-        out.push({ label: '오른쪽 층의 경계', value: aligned ? '맞음' : '윗층 조각이 가로막음' });
-        out.push({ label: '오른쪽 층', value: aligned ? (moving ? '돌아가는 중' : '돌 수 있음') : '막혀서 멈춤' });
-      } else {
-        K.moveAt(0, c, ma);
-        out.push({ label: '겉에 보이는 조각', value: '26개(자리가 바뀌는 조각은 20개)' });
-        out.push({ label: '지금 도는 층', value: ma.m >= 0 ? (['오른쪽 층', '윗층', '앞쪽 층'] as const)[K.SEQ0[ma.m]!.axis]! : '멈춤' });
-        out.push({ label: '돌린 각', value: `${Math.round(90 * ma.u)}°` });
-      }
+    const useManual = manual && stage <= 1;
+    if (manual && stage >= 2) {
+      out.push({ label: '조작', value: '이 단계에는 윗층이 없어서 윗층의 각은 쓰이지 않아요. 0·1단계에서 쓰여요' });
+    }
+    if (useManual) {
+      const aligned = K.isAligned(top);
+      const w = K.mod(tm, 5);
+      const moving = (w > 0.8 && w < 2.2) || (w > 3.0 && w < 4.4);
+      if (stage === 1) out.push({ label: '보이지 않게 한 조각', value: '5개' });
+      out.push({ label: '윗층의 각', value: `${top}°` });
+      out.push({ label: '오른쪽 층의 경계', value: aligned ? '맞음' : '윗층 조각이 가로막음' });
+      out.push({ label: '오른쪽 층', value: aligned ? (moving ? '돌아가는 중' : '돌 수 있음') : '막혀서 멈춤' });
+    } else if (stage === 0) {
+      K.moveAt(0, c, ma);
+      out.push({ label: '겉에 보이는 조각', value: '26개(자리가 바뀌는 조각은 20개)' });
+      out.push({ label: '지금 도는 층', value: ma.m >= 0 ? (['오른쪽 층', '윗층', '앞쪽 층'] as const)[K.SEQ0[ma.m]!.axis]! : '멈춤' });
+      out.push({ label: '돌린 각', value: `${Math.round(90 * ma.u)}°` });
     } else if (stage === 1) {
       K.moveAt(1, c, ma);
       out.push({ label: '보이지 않게 한 조각', value: '5개' });
@@ -656,17 +752,22 @@ export default function buildD100(): ModernModel {
       { label: '중간', values: { top: 45 } },
       { label: '다음 자리', values: { top: 90 } }
     ],
-    controlStage: 0,
     setControl(id: string, v: number): void {
       if (id !== 'top') return;
       top = Math.max(0, Math.min(90, Math.round(v / 5) * 5));
+      if (!manual) {
+        wbT = nowS();
+        if (tm === 0) wb = 1; // 시각 0 에서 정한 값(주소의 ctl 등 처음 상태)은 전환이 아니므로 바로 쓴다
+      }
       manual = true;
       apply();
+      kick();
     },
     resetControls(): void {
+      if (manual) wbT = nowS();
       manual = false;
-      top = K.TOP_INIT;
       apply();
+      kick(); // top 은 되돌아가는 0.45초 동안 그대로 두어 자세가 튀지 않게 한다
     },
     isManual: () => manual,
     notes,
@@ -676,6 +777,7 @@ export default function buildD100(): ModernModel {
     },
     view: { pos: [2.75, 3.35, 4.45], target: [0, 1.58, 0] },
     dispose(): void {
+      dead = true;
       tagRoot.traverse((o) => {
         const s = o as THREE.Sprite;
         if (s.isSprite === true) s.material.map?.dispose();

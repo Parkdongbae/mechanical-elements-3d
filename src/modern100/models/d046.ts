@@ -1,5 +1,5 @@
 // 046 철길 갈림 장치 — 두 뾰족 레일이 막대로 이어져 함께 움직이고, 바퀴 턱은 레일을 넘지 않고 틈으로 지난다.
-// 설계표 docs/modern100-sheets/046.md · 식은 kit/k046.ts. 자동 움직임은 시각만의 닫힌 식(T = 15 초), 조작 칸 없음.
+// 설계표 docs/modern100-sheets/046.md · 식은 kit/k046.ts. 자동 움직임은 시각만의 닫힌 식(T = 15 초). 조작 칸: 레버(뾰족 레일 둘)·열차(바퀴 쌍), 모든 단계.
 // 좌표: 앞 +x, 오른쪽 +z, 위 +y. 철길 전부를 track 그룹(position (0, 0, −0.35)) 안에 넣고, 바닥만 바깥에 둔다.
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
@@ -414,44 +414,126 @@ export default function buildD046(): ModernModel {
   const po = { x: 0, z: 0, a: 0 };
   const rp = { phi: 0, x: 0, z: 0 };
 
+  // 조작: 레버(뾰족 레일 둘을 함께 옮김)와 열차(바퀴 쌍의 간 거리). 모두 자동 움직임과 같은 식(rodPose·at·lockX)을 쓴다.
+  // 레버 L(0~100 %) → q = (L − 2)/96(양 끝 2 % 는 끝까지 붙은 자리). 끝에서만 잠금 쐐기가 들어가고(k = 1), 잠겨야 열차가 갈림 장치로 들어간다.
+  // 열차가 갈림 장치(s > S_FREE) 위에 있는 동안은 레버가 움직이지 않고(잠김), 잠기지 않았으면 열차는 S_FREE 앞에서 멈춘다.
+  const S_FREE = 0.45; // x = XT = −1.45: 바퀴 턱의 앞 끝(+0.195)이 뾰족 레일 앞 끝(−1.2355)에 닿기 전
+  const RATE_Q = 1.6; // 레버가 움직이는 빠르기(1/초)
+  const RATE_S = 2.2; // 열차 빠르기(m/초, 자동 움직임의 최대 1.56 보다 조금 빠름)
+  const leverToQ = (L: number): number => Math.max(0, Math.min(1, (L - 2) / 96));
+  const kOfQ = (q: number): number => 1 - K.S(Math.min(q, 1 - q) / 0.05);
+  const approach = (v: number, t: number, step: number): number => (Math.abs(t - v) <= step ? t : v + Math.sign(t - v) * step);
+  let manual = false;
+  let ret = false; // 자동으로 돌아가는 중(열차를 출발선으로, 레버를 가까운 끝으로 옮긴 뒤 자동 시각으로 이어 붙임)
+  let qA = 0;
+  let kA = 1;
+  let sA = 0;
+  let leverReq = 0;
+  let trainReq = 0;
+  let trainDir = 0;
+  let trainT = 0;
+  let leverDir = 0;
+  let leverT = 0;
+  let blockedLever = false;
+  let blockedTrain = false;
+  // 지금 그리는 값(자동이든 조작이든) — notes 가 읽는다
+  const cv = { q: 0, k: 1, s: 0, h: 0, trainMv: 0 };
+
+  /** 조작 한 걸음. drag 는 막대를 끄는 한 칸만큼은 바로 따라가게 하는 여유 */
+  const stepManual = (dt: number, drag: boolean, snapK: boolean): void => {
+    const qOld = qA;
+    const sOld = sA;
+    const lockedNow = kA >= K.LOCK_MIN && (qA <= 0 || qA >= 1);
+    const allowed = lockedNow ? K.S_MAX : S_FREE;
+    const sTgt = Math.min((trainReq / 100) * K.S_MAX, allowed);
+    blockedTrain = (trainReq / 100) * K.S_MAX > allowed + 1e-9;
+    sA = approach(sA, sTgt, RATE_S * dt + (drag ? 0.06 * K.S_MAX : 0));
+    const qT = leverToQ(leverReq);
+    if (sA <= S_FREE + 1e-9) {
+      qA = approach(qA, qT, RATE_Q * dt + (drag ? 8 / 96 : 0));
+      blockedLever = false;
+    } else {
+      blockedLever = Math.abs(qT - qA) > 1e-9;
+    }
+    const kT = kOfQ(qA);
+    kA = snapK ? kT : approach(kA, kT, 6 * dt);
+    if (Math.abs(sA - sOld) > 1e-9) {
+      trainDir = sA > sOld ? 1 : -1;
+      trainT = 0.5;
+    } else trainT = Math.max(0, trainT - dt);
+    if (Math.abs(qA - qOld) > 1e-9) {
+      leverDir = qA > qOld ? 1 : -1;
+      leverT = 0.5;
+    } else leverT = Math.max(0, leverT - dt);
+  };
+
   const apply = (): void => {
-    K.timeAt(tm, st);
-    K.at(st.h, st.s, po);
+    const auto = !manual && !ret;
+    let q: number;
+    let k: number;
+    let s: number;
+    let h: number;
+    let trainMv: number;
+    let swOn: boolean;
+    let swUp: boolean;
+    if (auto) {
+      K.timeAt(tm, st);
+      q = st.q;
+      k = st.k;
+      s = st.s;
+      h = st.h;
+      const u = st.u;
+      trainMv = u > 0.2 && u < 3.0 ? 1 : u > 3.2 && u < 6.0 ? -1 : 0;
+      swOn = u >= 6.35 && u <= 7;
+      swUp = st.h === 0;
+    } else {
+      q = qA;
+      k = kA;
+      s = sA;
+      h = qA >= 0.5 ? 1 : 0;
+      trainMv = trainT > 0 ? trainDir : 0;
+      swOn = leverT > 0;
+      swUp = leverDir > 0;
+    }
+    cv.q = q;
+    cv.k = k;
+    cv.s = s;
+    cv.h = h;
+    cv.trainMv = trainMv;
+    K.at(h, s, po);
     wheelYaw.position.set(po.x, 0.6, po.z);
     wheelYaw.rotation.y = -po.a;
-    wheelSpin.rotation.z = -st.s / 0.16;
-    K.rodPose(st.q, rp);
+    wheelSpin.rotation.z = -s / 0.16;
+    K.rodPose(q, rp);
     tieRod.position.set(rp.x, 0, rp.z);
-    bladeL.rotation.y = K.BETA * (1 - st.q);
-    bladeR.rotation.y = -K.BETA * st.q;
-    lockPin.position.x = K.lockX(st.k);
-    matLock.color.set(st.k >= K.LOCK_MIN ? GREEN : RED_LOCK);
-    const locked = st.k >= K.LOCK_MIN;
-    pathStraight.visible = locked && st.q < 0.5;
-    pathCurve.visible = locked && st.q >= 0.5;
+    bladeL.rotation.y = K.BETA * (1 - q);
+    bladeR.rotation.y = -K.BETA * q;
+    lockPin.position.x = K.lockX(k);
+    matLock.color.set(k >= K.LOCK_MIN ? GREEN : RED_LOCK);
+    const locked = k >= K.LOCK_MIN;
+    pathStraight.visible = locked && q < 0.5;
+    pathCurve.visible = locked && q >= 0.5;
     // 화살표: 열차가 미는 힘(0단계), 전환기가 미는 힘(1단계)
-    const u = st.u;
     trainArrow.set(0.38);
-    trainArrow.grp.visible = stage === 0 && ((u > 0.2 && u < 3.0) || (u > 3.2 && u < 6.0));
-    trainArrow.grp.rotation.y = u < 3.1 ? 0 : PI;
+    trainArrow.grp.visible = stage === 0 && trainMv !== 0;
+    trainArrow.grp.rotation.y = trainMv >= 0 ? 0 : PI;
     switchArrow.set(0.28);
-    const switchWin = u >= 6.35 && u <= 7;
-    if (st.h === 0) {
+    if (swUp) {
       switchArrow.grp.position.set(-1.25, 0.31, 0.74);
       switchArrow.grp.rotation.y = PI / 2;
     } else {
       switchArrow.grp.position.set(-1.25, 0.31, 0.46);
       switchArrow.grp.rotation.y = -PI / 2;
     }
-    switchArrow.grp.visible = switchWin;
+    switchArrow.grp.visible = swOn;
     // 이름표: 틈은 잠겼을 때만, 자리는 q·h 를 따른다
-    const qStraight = st.q < 0.5;
+    const qStraight = q < 0.5;
     tipGap1.position.set(-1.1, 0.44, qStraight ? -0.231 : 0.242);
     lbGap1.position.set(qStraight ? -1.3 : -1.6, 0.6, qStraight ? -0.44 : 0.02);
-    tipGap2.position.set(0.86, 0.44, st.h < 0.5 ? 0.231 : 0.255);
+    tipGap2.position.set(0.86, 0.44, h < 0.5 ? 0.231 : 0.255);
     lbGap1.visible = locked;
     lbGap2.visible = locked;
-    lbPush1.visible = switchWin;
+    lbPush1.visible = swOn;
     lbWheel.position.set(po.x, 0.9, po.z);
   };
 
@@ -469,19 +551,34 @@ export default function buildD046(): ModernModel {
 
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    const locked = st.k >= K.LOCK_MIN;
+    const locked = cv.k >= K.LOCK_MIN;
     out.push({
       label: '갈림 장치',
-      value: !locked ? '바꾸는 중 — 지나가면 안 돼요' : st.q < 0.5 ? '곧은 길로 잠김' : '갈림길로 잠김'
+      value: !locked ? '바꾸는 중 — 지나가면 안 돼요' : cv.q < 0.5 ? '곧은 길로 잠김' : '갈림길로 잠김'
     });
     out.push({
       label: '바깥 레일에 붙은 쪽',
-      value: st.q < 0.001 ? '오른쪽 뾰족 레일' : st.q > 0.999 ? '왼쪽 뾰족 레일' : '둘 다 떨어져 있음'
+      value: cv.q < 0.001 ? '오른쪽 뾰족 레일' : cv.q > 0.999 ? '왼쪽 뾰족 레일' : '둘 다 떨어져 있음'
     });
     out.push({
       label: '바퀴 쌍',
-      value: st.u > 0.2 && st.u < 3 ? '갈림 장치를 지나는 중' : st.u > 3.2 && st.u < 6 ? '같은 길로 돌아오는 중' : '멈춤'
+      value:
+        cv.trainMv > 0
+          ? '갈림 장치를 지나는 중'
+          : cv.trainMv < 0
+            ? '같은 길로 돌아오는 중'
+            : manual || ret
+              ? cv.s > S_FREE
+                ? '갈림 장치 위에서 멈춤'
+                : '갈림 장치 앞에서 멈춤'
+              : '멈춤'
     });
+    if (manual) {
+      if (blockedLever)
+        out.push({ label: '레버 잠김', value: '바퀴 쌍이 갈림 장치 위에 있어 레버를 옮길 수 없어요. 바퀴 쌍이 돌아오면 옮겨져요.' });
+      if (blockedTrain)
+        out.push({ label: '바퀴 쌍 멈춤', value: '레버가 끝까지 가서 잠기지 않았어요. 바퀴 쌍은 갈림 장치 앞에서 멈춰서 기다려요.' });
+    }
     out.push({
       label: '원리',
       value:
@@ -522,9 +619,61 @@ export default function buildD046(): ModernModel {
       { id: 'crossing', label: '갈림 모서리', hint: '바퀴 턱은 레일을 넘지 않고 틈으로 지나가요. 맞은편의 분홍색 안전 레일도 보세요.', view: views[2]! }
     ],
     setStage,
+    controls: [
+      { id: 'lever', label: '레버 위치', min: 0, max: 100, step: 1, value: 0, unit: '%' },
+      { id: 'train', label: '열차 위치', min: 0, max: 100, step: 1, value: 0, unit: '%' }
+    ],
+    presets: [
+      { label: '곧은 길', values: { lever: 0 } },
+      { label: '갈림 길', values: { lever: 100 } },
+      { label: '열차 보내기', values: { train: 100 } },
+      { label: '열차 돌리기', values: { train: 0 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'lever' && id !== 'train') return;
+      const wasManual = manual || ret;
+      if (!wasManual) {
+        // 자동 움직임의 지금 자세에서 이어 받는다(막대 값은 처음 값 0 에서 시작: 열차는 출발선으로, 레버는 곧은 길로 천천히 옮겨 간다)
+        K.timeAt(tm, st);
+        qA = st.q;
+        kA = st.k;
+        sA = st.s;
+        leverReq = 0;
+        trainReq = 0;
+        trainDir = 0;
+        trainT = 0;
+        leverDir = 0;
+        leverT = 0;
+      }
+      manual = true;
+      ret = false;
+      const val = Math.max(0, Math.min(100, v));
+      if (id === 'lever') leverReq = val;
+      else trainReq = val;
+      stepManual(0, true, wasManual);
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      manual = false;
+      ret = true;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const d = dt * speed;
+      tm += d;
+      if (ret) {
+        // 자동으로 돌아가기: 열차를 출발선으로 보내고, 레버를 가까운 끝으로 옮겨 잠근 뒤 그 자세에서 이어지는 시각으로 간다
+        trainReq = 0;
+        leverReq = qA < 0.5 ? 0 : 100;
+        stepManual(d, false, false);
+        if (sA <= 1e-9 && (qA <= 0 || qA >= 1) && kA >= K.LOCK_MIN) {
+          ret = false;
+          tm = qA <= 0 ? 0 : 7.5;
+        }
+      } else if (manual) stepManual(d, false, false);
       apply();
     },
     view: views[0]!,

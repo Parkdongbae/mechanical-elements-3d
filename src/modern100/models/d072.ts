@@ -521,6 +521,26 @@ export default function buildD072(): ModernModel {
   let manual = false;
   const CTL0 = { lift: 35 };
   const ctl = { lift: CTL0.lift };
+  // 조작을 놓고 자동으로 돌아가는 동안 마지막 조작 값(0.5초 동안 자동 자세로 섞인다)
+  const hold = { lift: CTL0.lift };
+  // 자동↔조작 이음(실제 시계 0.5초, smoothstep). 정지 중(update 가 안 불림)이면 바로 바꾼다
+  const nowS = (): number => performance.now() / 1000;
+  let lastUpd = -10;
+  let bFrom = 0;
+  let bTo = 0;
+  let bT0 = -10;
+  const blendNow = (): number => {
+    const u = Math.min(1, Math.max(0, (nowS() - bT0) / 0.5));
+    return bFrom + (bTo - bFrom) * u * u * (3 - 2 * u);
+  };
+  const blendTo = (x: number): void => {
+    if (x === bTo) return;
+    bFrom = blendNow();
+    bTo = x;
+    bT0 = nowS() - lastUpd > 0.15 ? -10 : nowS();
+  };
+  /** 2단계: 조작으로 올림 거리를 정하면 밸브를 닫고 펌프를 세운다. 펌프가 멈추는 각 */
+  let pumpHeld = 0;
   let hNow = 0;
   let hv = 0;
   let cNow = 0;
@@ -555,9 +575,11 @@ export default function buildD072(): ModernModel {
   const apply = (): void => {
     const c = K.mod(tm, K.PERIOD);
     cNow = c;
-    const manHere = stage === 1 && manual;
-    const h = manHere ? ctl.lift / 100 : K.hAt(tm);
-    hv = manHere ? 0 : K.hvAt(tm);
+    // 조작 값은 보이는 모든 단계에서 같은 식(h = 올림 거리/100)으로 쓴다. 자동과는 0.5초 동안 섞어 잇는다
+    const bm = blendNow();
+    const hAuto = K.hAt(tm);
+    const h = bm > 1e-6 ? hAuto + ((manual ? ctl.lift : hold.lift) / 100 - hAuto) * bm : hAuto;
+    hv = (1 - bm) * K.hvAt(tm);
     hNow = h;
     innerG.position.y = h;
     forkG.position.y = 2 * h;
@@ -598,9 +620,10 @@ export default function buildD072(): ModernModel {
 
     if (stage === 2) {
       tankOil.scale.y = K.tankTop(h) - 0.21;
-      pumpDisc.rotation.z = K.pumpRot(c);
-      raiseBar.rotation.z = K.raiseBarRot(c);
-      lowerBar.rotation.z = K.lowerBarRot(c);
+      // 조작 중에는 올림 밸브·내림 밸브를 닫고(막대가 세로) 펌프를 세워 정한 높이에서 받친다
+      pumpDisc.rotation.z = K.pumpRot(c) + (pumpHeld - K.pumpRot(c)) * bm;
+      raiseBar.rotation.z = K.raiseBarRot(c) + (PI / 2 - K.raiseBarRot(c)) * bm;
+      lowerBar.rotation.z = K.lowerBarRot(c) + (PI / 2 - K.lowerBarRot(c)) * bm;
       // 기름 점: 올림 길 · 공통 길 · 내림 길. 닫힌 길의 점은 숨긴다
       const eR = K.openRaise(c);
       const eL = K.openLower(c);
@@ -613,7 +636,7 @@ export default function buildD072(): ModernModel {
           const d = K.DOT_STEP * (kmin + j) + base;
           let sc = 0;
           if (on && d >= lo && d <= p.len - hi) {
-            sc = 1;
+            sc = 1 - bm;
             if (fadeStart) sc *= K.clamp01(d / 0.03);
             if (fadeEnd) sc *= K.clamp01((p.len - d) / 0.03);
             if (sc > 0) {
@@ -680,7 +703,7 @@ export default function buildD072(): ModernModel {
       out.push({ label: '안 기둥에서 본 포크의 이동', value: `${Math.round(100 * h)} cm` });
       if (h > 0.0005) out.push({ label: '포크 : 실린더', value: '2 : 1' });
     } else {
-      const ph = K.phase2(c);
+      const ph = manual ? 1 : K.phase2(c);
       out.push({ label: '지금', value: ['펌프가 기름을 넣는 중', '무게를 받치며 멈춤', '무게가 기름을 밀어내는 중', '다음 동작을 기다리는 중'][ph]! });
       out.push({ label: '하늘색 사슬 힘의 합 : 빨간 실린더 힘', value: '1 : 1' });
       out.push({ label: '빨간 실린더 힘 : 짐과 포크의 무게', value: '2 : 1(안 기둥·사슬의 무게와 마찰을 뺌)' });
@@ -727,22 +750,26 @@ export default function buildD072(): ModernModel {
       { label: '가운데', values: { lift: 35 } },
       { label: '끝까지', values: { lift: 70 } }
     ],
-    controlStage: 1,
     setControl(id: string, value: number): void {
       if (id !== 'lift') return;
+      if (!manual && blendNow() < 1e-3) pumpHeld = K.pumpRot(K.mod(tm, K.PERIOD));
       ctl.lift = K.clamp(value, 0, 70);
       manual = true;
+      blendTo(1);
       apply();
     },
     resetControls(): void {
       if (!manual) return;
       manual = false;
+      hold.lift = ctl.lift;
       ctl.lift = CTL0.lift;
+      blendTo(0);
       apply();
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
+      lastUpd = nowS();
       tm += dt * speed;
       apply();
     },

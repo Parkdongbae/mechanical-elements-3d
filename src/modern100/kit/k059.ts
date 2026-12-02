@@ -204,9 +204,10 @@ export function pos12(t: number, o: { x: number; y: number; z: number }): { x: n
 // ───────────── 조작 ─────────────
 export const SIDE_RANGE: readonly [number, number] = [-100, 100];
 export const HEIGHT_RANGE: readonly [number, number] = [0, 100];
-export function posManual(side: number, height: number, o: { x: number; y: number; z: number }): { x: number; y: number; z: number } {
+export const DEPTH_RANGE: readonly [number, number] = [-100, 100];
+export function posManual(side: number, height: number, o: { x: number; y: number; z: number }, depth = 0): { x: number; y: number; z: number } {
   o.x = 0.0042 * side;
   o.y = 1.0 + 0.0044 * height;
-  o.z = 0;
+  o.z = 0.0036 * depth;
   return o;
 }

@@ -182,6 +182,57 @@ export function gapAt(beta: number, aDeg: number): number {
   return DRUM_IN - Math.hypot(x, y);
 }
 
+// ───────────── 조작: 브레이크 페달(주 실린더를 미는 정도 0~100%) ─────────────
+/** 이 값에서 조각이 통에 닿는다. 0 ~ 이 값은 조각이 통 쪽으로 다가오는 구간(통은 안 느려짐), 그 위는 닿은 채 누르는 세기가 커지는 구간 */
+export const PEDAL_TOUCH = 60;
+const clamp01 = (x: number): number => Math.min(1, Math.max(0, x));
+/** 풀린 정도 g(1 풀림 ~ 0 닿음) — 자동 움직임과 같은 β = 5°·g */
+export const pedalG = (p: number): number => 1 - clamp01(p / PEDAL_TOUCH);
+/** 막는 정도 f(0~1): 닿은 뒤에만 생기고 더 세게 밟을수록 커진다(자동 움직임의 f 와 같은 뜻, 100% 에서 1) */
+export const pedalF = (p: number): number => clamp01((p - PEDAL_TOUCH) / (100 - PEDAL_TOUCH));
+/** 엔진이 통을 다시 돌리는 가속(rad/초²): 멈춘 통이 2.8 초 만에 처음 빠르기로 */
+export const ENGINE_ACC = OMEGA0 / 2.8;
+/** 화살표 길이 배율: 페달을 더 세게 밟을수록 길다(100% 에서 1 = 자동 움직임의 길이) */
+export const pedalArrowK = (p: number): number => 0.35 + 0.65 * clamp01(p / 100);
+
+export interface Manual {
+  /** 페달을 밟은 정도(%) */
+  ped: number;
+  /** 통의 빠르기 ω(rad/초) */
+  omega: number;
+  /** 통이 돈 각 θ(rad, 0 ~ 2π 로 접음) */
+  theta: number;
+}
+
+/** 조작 중 dt 초가 흐른 뒤의 통(닫힌 식으로 한 걸음). 누르는 중에는 ω̇ = −a0·f, 떼면 엔진이 ω0 까지 되돌린다(떼는 동안 f = 0) */
+export function stepManual(m: Manual, dt: number): void {
+  if (!(dt > 0)) return;
+  const f = pedalF(m.ped);
+  if (f > 0) {
+    const a = A0 * f;
+    const tau = Math.min(dt, m.omega / a);
+    m.theta += m.omega * tau - 0.5 * a * tau * tau;
+    m.omega = Math.max(0, m.omega - a * dt);
+  } else if (m.omega < OMEGA0) {
+    const tau = Math.min(dt, (OMEGA0 - m.omega) / ENGINE_ACC);
+    m.theta += m.omega * tau + 0.5 * ENGINE_ACC * tau * tau + OMEGA0 * (dt - tau);
+    m.omega = Math.min(OMEGA0, m.omega + ENGINE_ACC * dt);
+  } else {
+    m.theta += m.omega * dt;
+  }
+  m.theta %= 2 * Math.PI;
+}
+
+/** 조작 중 notes 의 「하는 일」 */
+export function doingManual(m: Manual): string {
+  const f = pedalF(m.ped);
+  if (f > 0) return m.omega > 1e-6 ? '통이 느려지는 중' : '멈춤';
+  if (m.omega < OMEGA0 - 1e-6) return '엔진이 다시 돌림';
+  if (m.ped >= PEDAL_TOUCH) return '조각이 통에 닿음';
+  if (m.ped > 0) return '조각이 벌어지는 중';
+  return '통이 돌고 있음';
+}
+
 /** notes 의 「하는 일」 */
 export function doing(c: number): string {
   if (c < 1.5) return '통이 돌고 있음';

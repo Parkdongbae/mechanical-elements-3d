@@ -82,6 +82,53 @@ export function manualPose(r: number, Wsel: number, o: Pose): void {
   o.yh = lifted ? 0.94 : 0.82;
 }
 
+/** 0 단계 짐 놓는 판 둘의 중심(세계 x, z)·반지름·윗면 y */
+export const PADS: readonly (readonly [number, number])[] = [[-0.13989, 0.602255], [0.556389, -1.089795]];
+export const PAD_R = 0.3;
+export const PAD_TOP = 0.24;
+export const FLOOR_TOP = 0.18;
+export const FOUND_HALF = 0.42;
+export const FOUND_TOP = 0.34;
+export const LOAD_HALF = 0.18;
+/** 짐 상자 밑면과 갈고리 바퀴 높이의 차(loadBox 밑면 −0.64) */
+export const LOAD_DROP = 0.64;
+const sstep = (u: number): number => {
+  const v = cl(u);
+  return v * v * (3 - 2 * v);
+};
+/**
+ * 0 단계 조작: 수레가 기둥에서 xt, 머리가 ph 일 때 짐 상자를 땅(또는 판·기초 위)에 둘 때의 갈고리 바퀴 높이.
+ * 상자(±0.18, 팔 방향으로 돌아 있음)가 놓는 판 위면 0.24, 기초 위면 0.34 + 0.005, 맨 바닥이면 0.18 위에 놓고,
+ * 겹치기 직전 0.04 사이에서는 이어서 오른다(겹치는 자리에서 낮게 두지 않는다).
+ */
+export function groundYh(xt: number, ph: number): number {
+  const co = Math.cos(ph);
+  const si = Math.sin(ph);
+  const cx = xt * co;
+  const cz = -xt * si;
+  // 상자의 축: u = (co, −si), v = (si, co)
+  let gapF = -1e9;
+  const axes: [number, number][] = [[1, 0], [0, 1], [co, -si], [si, co]];
+  for (const [ax, az] of axes) {
+    const rb = LOAD_HALF * (Math.abs(ax * co - az * si) + Math.abs(ax * si + az * co));
+    const rf = FOUND_HALF * (Math.abs(ax) + Math.abs(az));
+    gapF = Math.max(gapF, Math.abs(cx * ax + cz * az) - rb - rf);
+  }
+  let bottom = FLOOR_TOP;
+  bottom = Math.max(bottom, FLOOR_TOP + (FOUND_TOP + 0.005 - FLOOR_TOP) * sstep((0.04 - gapF) / 0.04));
+  for (const p of PADS) {
+    const dx = p[0] - (AXIS_X + cx);
+    const dz = p[1] - cz;
+    const lu = dx * co - dz * si;
+    const lv = dx * si + dz * co;
+    const qu = Math.max(-LOAD_HALF, Math.min(LOAD_HALF, lu));
+    const qv = Math.max(-LOAD_HALF, Math.min(LOAD_HALF, lv));
+    const gapP = Math.hypot(lu - qu, lv - qv) - PAD_R;
+    bottom = Math.max(bottom, FLOOR_TOP + (PAD_TOP + 0.002 - FLOOR_TOP) * sstep((0.04 - gapP) / 0.04));
+  }
+  return bottom + LOAD_DROP;
+}
+
 /** 앞쪽 − 뒤쪽 돌림힘(톤·m). 음수 = 뒤로, 양수 = 앞으로 남는다 */
 export const frontMoment = (W: number, r: number): number => FRONT0_M + W * r;
 export const diffMoment = (W: number, r: number): number => frontMoment(W, r) - BACK_M;

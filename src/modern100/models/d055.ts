@@ -362,6 +362,16 @@ export default function buildD055(): ModernModel {
   let curTheta = 0;
   let curTau = 0;
   const dRef = { v: 0 };
+  // 수동 ↔ 자동이 바뀔 때 0.45초 동안 바늘·회전자가 건너뛰지 않게 잇는다(바뀌기 전 보이던 값과의 차이가 줄어듦)
+  const BLEND = 0.45;
+  const wrap360 = (x: number): number => ((((x + 180) % 360) + 360) % 360) - 180;
+  const nowS = (): number => performance.now() / 1000;
+  let shownTheta = 0;
+  let shownTau = 0;
+  let blT0 = -1;
+  let blTh = 0;
+  let blTau = 0;
+  let raf = 0;
 
   // 0단계
   addLab(0, '신호 장치', 0.85, 'driverTip').position.set(-1.55, 1.48, 0.1);
@@ -396,7 +406,7 @@ export default function buildD055(): ModernModel {
   };
 
   const apply = (): void => {
-    if (stage === 2 && manual) {
+    if (manual) {
       curN = ctl.step;
       curTheta = K.STEP_DEG * ctl.step;
       curTau = 0;
@@ -409,6 +419,17 @@ export default function buildD055(): ModernModel {
       curTheta = A.theta;
       curTau = A.tau;
     }
+    if (blT0 >= 0) {
+      const u = (nowS() - blT0) / BLEND;
+      if (u >= 1) blT0 = -1;
+      else {
+        const e = 1 - u * u * (3 - 2 * u);
+        curTheta += blTh * e;
+        curTau += blTau * e;
+      }
+    }
+    shownTheta = curTheta;
+    shownTau = curTau;
     const n = curN;
     const grp = K.groupOn(n);
     const rotorTh = stage === 1 ? 0 : curTheta;
@@ -472,12 +493,34 @@ export default function buildD055(): ModernModel {
     for (const l of labs) l.lg.visible = l.st === stage && (l.vis ? l.vis() : true);
   };
 
+  /** 막 바뀐 모드의 목표 값과 바뀌기 전에 보이던 값의 차이를 구해 0.45초 동안 줄인다(각은 가까운 쪽으로) */
+  const startBlend = (pTh: number, pTau: number): void => {
+    let th: number;
+    let tau: number;
+    if (manual) {
+      th = K.STEP_DEG * ctl.step;
+      tau = 0;
+    } else {
+      K.autoAt(tm, A);
+      th = A.theta;
+      tau = A.tau;
+    }
+    blTh = wrap360(pTh - th);
+    blTau = pTau - tau;
+    blT0 = nowS();
+    // 멈춰 있어도(update 가 없어도) 잇는 동안은 직접 다시 그린다
+    if (raf === 0 && typeof requestAnimationFrame === 'function') {
+      const kick = (): void => {
+        raf = 0;
+        apply();
+        if (blT0 >= 0) raf = requestAnimationFrame(kick);
+      };
+      raf = requestAnimationFrame(kick);
+    }
+  };
+
   const setStage = (i: number): void => {
     stage = Math.max(0, Math.min(2, Math.round(i)));
-    if (stage !== 2) {
-      manual = false;
-      ctl.step = 0;
-    }
     lookG.visible = stage === 0;
     rotorG.visible = stage === 1;
     stepG.visible = stage === 2;
@@ -498,16 +541,17 @@ export default function buildD055(): ModernModel {
     const n = curN;
     if (stage === 1) {
       out.push({ label: '두 컵의 톱니 차이', value: '10°(반 칸)' });
+      out.push({ label: '걸음 수', value: manual ? `${ctl.step}번(이 단계의 컵은 벌려 보는 그림이라 쓰지 않아요)` : '조작하면 겉모습과 한 걸음씩 단계에서 반영돼요' });
     } else {
       out.push({ label: '지금 켠 코일', value: K.groupOn(n) === 0 ? '코일 A' : '코일 B' });
       out.push({ label: '전류 방향', value: K.qOf(n) > 0 ? '처음 방향' : '반대 방향' });
       out.push({ label: '한 걸음', value: '5°(톱니 한 칸 20°의 4분의 1)' });
-      out.push({ label: '보낸 신호', value: stage === 2 && manual ? `${ctl.step}번` : `앞으로 ${A.nF}번, 반대로 ${A.nB}번` });
+      out.push({ label: '보낸 신호', value: manual ? `${ctl.step}번` : `앞으로 ${A.nF}번, 반대로 ${A.nB}번` });
       out.push({ label: '지금 멈출 자리', value: `${K.STEP_DEG * n}°` });
-      if (!(stage === 2 && manual)) {
+      if (!manual) {
         const dir = A.forward ? 1 : -1;
         const diff = Math.abs(K.STEP_DEG * n - curTheta);
-        const mv = diff <= 0.2 ? '멈출 자리에 있음' : curTau * dir > 0 ? '다음 자리로 끌려가는 중' : '지나친 만큼 되돌아오는 중';
+        const mv = blT0 >= 0 ? '조작한 자리에서 자동으로 이어지는 중' : diff <= 0.2 ? '멈출 자리에 있음' : curTau * dir > 0 ? '다음 자리로 끌려가는 중' : '지나친 만큼 되돌아오는 중';
         out.push({ label: '회전자의 움직임', value: mv });
       }
     }
@@ -546,16 +590,23 @@ export default function buildD055(): ModernModel {
       { label: '반 바퀴', values: { step: 36 } },
       { label: '한 바퀴', values: { step: 72 } }
     ],
-    controlStage: 2,
     setControl(id: string, value: number): void {
       if (id !== 'step') return;
+      const was = manual;
+      const pTh = shownTheta;
+      const pTau = shownTau;
       manual = true;
       ctl.step = Math.max(0, Math.min(K.MAX_STEP, Math.round(value)));
+      if (!was) startBlend(pTh, pTau);
       apply();
     },
     resetControls(): void {
+      if (!manual) return;
+      const pTh = shownTheta;
+      const pTau = shownTau;
       manual = false;
       ctl.step = 0;
+      startBlend(pTh, pTau);
       apply();
     },
     isManual: () => manual,
@@ -566,6 +617,8 @@ export default function buildD055(): ModernModel {
     },
     view: views[0]!,
     dispose(): void {
+      if (raf !== 0 && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+      raf = 0;
       labRoot.traverse((o) => {
         const s = o as THREE.Sprite;
         if (s.isSprite === true) s.material.map?.dispose();

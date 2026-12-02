@@ -446,8 +446,23 @@ export default function buildD075(): ModernModel {
   let stage = 0;
   let manual = false;
   let ctlU = 8;
-  const A = { c: 0, U: 8, p: 0, nr: 0, power: 0, chi: 0, psi: 0, theta: 0, iu: 0, f: 0 };
+  const A = { c: 0, U: 8, p: 0, nr: 0, power: 0, chi: 0, psi: 0, theta: 0, iu: 0, f: 0, uAuto: 8, nrAuto: 0 };
   const s1 = K.newS1();
+  // 바람 세기 조작은 모든 단계에서 쓴다. 조작 값(또는 자동 시각)이 바뀌는 순간 「이전에 보이던 값 − 새 값」을 차이로 두고 0.45초에 걸쳐 0 으로 줄여 부드럽게 잇는다.
+  // 날개 회전각과 바람 점의 흐름은 자동 표의 값에 「조작 때문에 더 돈 몫」을 이어서 더한다(빠르기를 바꿔도 각이 건너뛰지 않게).
+  const AK = ['U', 'p', 'nr', 'power'] as const;
+  const SK = ['U', 'p', 'beta', 'phi', 'alpha', 'Wx', 'Wz', 'cl', 'cn', 'ct', 'fTurn', 'fBack', 'lift', 'spin', 'power', 'lam'] as const;
+  const BLEND_S = 0.45;
+  const offA = new Float64Array(AK.length);
+  const offS = new Float64Array(SK.length);
+  const shownA = new Float64Array(AK.length);
+  const shownS = new Float64Array(SK.length);
+  let bAge = 99;
+  let bWall = Number.NaN;
+  let bRaf = 0;
+  let disposed = false;
+  let dTheta = 0;
+  let dIu = 0;
   const gear = { g1: 0, g2: 0, g3: 0, g4: 0 };
   const updaters: (() => void)[][] = [[], [], [], []];
 
@@ -707,8 +722,6 @@ export default function buildD075(): ModernModel {
   addTag(1, '만드는 전기', [0.22, 2.9, 0.1], 0.5, null);
 
   updaters[1]!.push(() => {
-    if (manual) K.s1Manual(ctlU, s1);
-    else K.s1Auto(A.c, s1);
     bladeSec.rotation.z = -s1.beta * DEG;
     const cb = Math.cos(s1.beta * DEG);
     const sb = Math.sin(s1.beta * DEG);
@@ -781,7 +794,7 @@ export default function buildD075(): ModernModel {
     secDots.instanceMatrix.needsUpdate = true;
 
     // 그래프의 점
-    const P = manual ? s1.power : A.power;
+    const P = s1.power;
     graphDot.position.set(gX(s1.U), gY(P), -0.12);
   });
 
@@ -1098,22 +1111,84 @@ export default function buildD075(): ModernModel {
   });
 
   // ───────────── 한 장면 그리기 ─────────────
-  const calc = (): void => {
+  /** 자동 시각 또는 조작 값만으로 정한 값(차이를 더하기 전) */
+  const calcTargets = (): void => {
     const c = K.mod(tm, K.T);
     A.c = c;
-    A.U = K.uAt(c);
-    A.p = K.pAt(c);
-    A.nr = K.nrAt(c);
-    A.power = K.powerAt(c);
+    A.uAuto = K.uAt(c);
+    A.nrAuto = K.nrAt(c);
+    if (manual) {
+      const stopped = ctlU > K.U_CUT;
+      A.U = ctlU;
+      A.p = stopped ? 90 : K.pnOf(ctlU);
+      A.nr = stopped ? 0 : Math.min(1, ctlU / K.U_RATED);
+      A.power = stopped ? 0 : K.powerOfU(ctlU);
+      K.s1Manual(ctlU, s1);
+    } else {
+      A.U = A.uAuto;
+      A.p = K.pAt(c);
+      A.nr = A.nrAuto;
+      A.power = K.powerAt(c);
+      K.s1Auto(c, s1);
+    }
     A.chi = K.chiAt(c);
     A.psi = K.psiAt(c);
-    A.theta = K.thetaAt(c);
-    A.iu = K.iuAt(c);
     A.f = K.fAt(c);
   };
+  const blendW = (): number => {
+    if (bAge >= BLEND_S) return 0;
+    const u = bAge / BLEND_S;
+    return 1 - u * u * (3 - 2 * u);
+  };
+  const calc = (): void => {
+    calcTargets();
+    const w = blendW();
+    for (let i = 0; i < AK.length; i++) {
+      const k = AK[i]!;
+      A[k] += offA[i]! * w;
+      shownA[i] = A[k];
+    }
+    for (let i = 0; i < SK.length; i++) {
+      const k = SK[i]!;
+      s1[k] += offS[i]! * w;
+      shownS[i] = s1[k];
+    }
+    A.theta = K.thetaAt(A.c) + dTheta;
+    A.iu = K.iuAt(A.c) + dIu;
+  };
   const apply = (): void => {
-    calc();
-    for (const u of updaters[stage]!) u();
+    calc();    for (const u of updaters[stage]!) u();
+  };
+  const blendAdvance = (): void => {
+    const now = typeof performance !== 'undefined' ? performance.now() : 0;
+    const dt = Number.isNaN(bWall) ? 0 : Math.min(0.1, Math.max(0, (now - bWall) / 1000));
+    bWall = now;
+    if (bAge < BLEND_S) bAge += dt;
+  };
+  /** 정지 중에도 차이가 끝까지 줄도록 자체 시계로 다시 그린다 */
+  const blendKick = (): void => {
+    if (bRaf !== 0 || disposed || typeof requestAnimationFrame === 'undefined') return;
+    bWall = performance.now();
+    const loop = (): void => {
+      bRaf = 0;
+      if (disposed) return;
+      blendAdvance();
+      apply();
+      if (bAge < BLEND_S) bRaf = requestAnimationFrame(loop);
+    };
+    bRaf = requestAnimationFrame(loop);
+  };
+  /** 조작 상태를 바꾸고(mutate) 바뀌기 직전에 보이던 값과의 차이를 0.45초에 걸쳐 줄인다 */
+  const startBlend = (mutate: () => void): void => {
+    const pa = Array.from(shownA);
+    const ps = Array.from(shownS);
+    mutate();
+    calcTargets();
+    for (let i = 0; i < AK.length; i++) offA[i] = pa[i]! - A[AK[i]!];
+    for (let i = 0; i < SK.length; i++) offS[i] = ps[i]! - s1[SK[i]!];
+    bAge = 0;
+    apply();
+    blendKick();
   };
   const setStage = (i: number): void => {
     stage = Math.max(0, Math.min(3, Math.round(i)));
@@ -1132,15 +1207,32 @@ export default function buildD075(): ModernModel {
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     const c = A.c;
-    const useMan = manual && stage === 1;
-    const U = useMan ? ctlU : A.U;
+    const U = stage === 1 ? s1.U : A.U;
     const pp = stage === 1 ? s1.p : A.p;
-    const pw = useMan ? s1.power : A.power;
+    const pw = stage === 1 ? s1.power : A.power;
     out.push({ label: '바람 세기', value: `${Math.round(U)} m/s` });
     out.push({ label: '피치 각(모형)', value: `${Math.round(pp)}°` });
     out.push({ label: '만드는 전기(최대 = 100%)', value: `${Math.round(100 * pw)}%` });
     if (stage === 0) {
-      const now = c < 4.2 ? '에너지를 잘 얻는 각' : c < 8.5 ? (A.U <= 12 ? '바람이 세지는 중' : '날개 각을 바꿔 전력을 지킴') : c < 10.8 ? '날개를 나란히 해 멈추는 중' : c < 12.4 ? '센 바람에서 멈춤' : c < 14.8 ? '다시 도는 중' : '에너지를 잘 얻는 각';
+      const now = manual
+        ? ctlU > 25
+          ? '센 바람에서 멈춤'
+          : ctlU > 12
+            ? '날개 각을 바꿔 전력을 지킴'
+            : '에너지를 잘 얻는 각'
+        : c < 4.2
+          ? '에너지를 잘 얻는 각'
+          : c < 8.5
+            ? A.U <= 12
+              ? '바람이 세지는 중'
+              : '날개 각을 바꿔 전력을 지킴'
+            : c < 10.8
+              ? '날개를 나란히 해 멈추는 중'
+              : c < 12.4
+                ? '센 바람에서 멈춤'
+                : c < 14.8
+                  ? '다시 도는 중'
+                  : '에너지를 잘 얻는 각';
       out.push({ label: '지금', value: now });
       out.push({ label: '바람과 머리 통의 각 차이', value: `${Math.round(Math.abs(A.chi - A.psi))}°` });
     } else if (stage === 1) {
@@ -1206,26 +1298,35 @@ export default function buildD075(): ModernModel {
       { label: '센 바람', values: { wind: 18 } },
       { label: '아주 센 바람', values: { wind: 28 } }
     ],
-    controlStage: 1,
     setControl(id: string, value: number): void {
       if (id !== 'wind') return;
-      manual = true;
-      ctlU = Math.max(4, Math.min(28, value));
-      apply();
+      startBlend(() => {
+        manual = true;
+        ctlU = Math.max(4, Math.min(28, value));
+      });
     },
     resetControls(): void {
-      manual = false;
-      ctlU = 8;
-      apply();
+      startBlend(() => {
+        manual = false;
+        ctlU = 8;
+      });
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const ds = dt * speed;
+      tm += ds;
+      blendAdvance();
+      calc();
+      // 조작 때문에 자동 표보다 더 돈 몫을 이어서 센다(회전 빠르기 nr, 바람 U)
+      dTheta += ((K.TAU * 2) / K.I_NR_TOTAL) * (A.nr - A.nrAuto) * ds;
+      dIu += (A.U - A.uAuto) * ds;
       apply();
     },
     view: views[0]!,
     dispose(): void {
+      disposed = true;
+      if (bRaf !== 0 && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(bRaf);
       for (const t of tags) {
         t.w.traverse((o) => {
           const s = o as THREE.Sprite;

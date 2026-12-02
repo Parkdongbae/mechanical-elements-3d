@@ -785,13 +785,48 @@ export default function buildD073(): ModernModel {
     sidePart.put(-0.18 + lf, 1.09, 0, 0, 1, Math.max(ls, 0.05));
   };
 
+  // 자동 ↔ 조작 전환은 0.45초 동안 부드럽게 잇는다(blend 0 = 자동 각, 1 = 조작 각). 정지 중에도 끝까지 가도록 자체 시계로 센다.
+  // 조작 각은 2단계에서만 쓴다(0·1단계는 상자가 닿기 전에 틀고 지나간 뒤 되돌리는 시각표를 지켜야 한다).
+  const BLEND_S = 0.45;
+  let blend = 0;
+  let blendWall = Number.NaN;
+  let blendRaf = 0;
+  let angS = ctl.angle;
+  let disposed = false;
+  const blendTarget = (): number => (manual && stage === 2 ? 1 : 0);
+  const blendAdvance = (): void => {
+    const now = typeof performance !== 'undefined' ? performance.now() : 0;
+    const dt = Number.isNaN(blendWall) ? 0 : Math.min(0.1, Math.max(0, (now - blendWall) / 1000));
+    blendWall = now;
+    const tg = blendTarget();
+    if (blend < tg) blend = Math.min(tg, blend + dt / BLEND_S);
+    else if (blend > tg) blend = Math.max(tg, blend - dt / BLEND_S);
+    // 조작 값을 바꿀 때(단추)도 한 번에 옮겨 가지 않게 30°를 0.45초에 가는 빠르기로 따라간다. 자동일 때는 조작 값에 맞춰 둔다
+    if (blend === 0 && tg === 0) angS = ctl.angle;
+    else if (angS < ctl.angle) angS = Math.min(ctl.angle, angS + (30 * dt) / BLEND_S);
+    else if (angS > ctl.angle) angS = Math.max(ctl.angle, angS - (30 * dt) / BLEND_S);
+  };
+  const blendBusy = (): boolean => blend !== blendTarget() || (blendTarget() === 1 && angS !== ctl.angle);
+  const blendKick = (): void => {
+    if (blendRaf !== 0 || disposed || typeof requestAnimationFrame === 'undefined') return;
+    blendWall = performance.now();
+    const loop = (): void => {
+      blendRaf = 0;
+      if (disposed) return;
+      blendAdvance();
+      apply();
+      if (blendBusy()) blendRaf = requestAnimationFrame(loop);
+    };
+    blendRaf = requestAnimationFrame(loop);
+  };
+
   const apply = (): void => {
     const c = K.mod(tm, K.T);
     cNow = c;
     const dAuto = K.deltaDeg(c);
-    const dUse = manual && stage === 2 ? ctl.angle : dAuto;
-    deltaNow = dUse;
-    setDelta(dUse);
+    const bw = blend * blend * (3 - 2 * blend);
+    const dUse = dAuto + (angS - dAuto) * bw;
+    deltaNow = dUse;    setDelta(dUse);
     const dr = dUse * DEG;
 
     // 바퀴와 롤러는 제 축으로 돈다(무늬가 90° 마다 되풀이되므로 접어서 돌린다)
@@ -912,6 +947,7 @@ export default function buildD073(): ModernModel {
     }
     lastDelta = Number.NaN;
     apply();
+    if (blendBusy()) blendKick();
   };
   setStage(0);
 
@@ -928,6 +964,7 @@ export default function buildD073(): ModernModel {
     if (stage < 2) {
       out.push({ label: '바퀴 각도', value: `${Math.round(dd)}°` });
       out.push({ label: '지금', value: K.nowText(cNow) });
+      out.push({ label: '각도 조작', value: '이 단계에서는 쓰이지 않아요. 상자가 닿기 전에 바퀴를 틀고 지나간 뒤 되돌리는 시각을 지켜야 상자가 안전하게 가요. 각도는 「함께 트는 바퀴」 단계에서 바꿔 보세요.' });
     }
     if (stage === 1) {
       const p = pst[1]!;
@@ -969,26 +1006,30 @@ export default function buildD073(): ModernModel {
       { label: '반만', values: { angle: 15 } },
       { label: '옆길로', values: { angle: 30 } }
     ],
-    controlStage: 2,
     setControl(id: string, v: number): void {
       if (id !== 'angle') return;
       manual = true;
       ctl.angle = Math.max(0, Math.min(30, v));
       apply();
+      blendKick();
     },
     resetControls(): void {
       manual = false;
       ctl.angle = 15;
       apply();
+      blendKick();
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      blendAdvance();
       apply();
     },
     view: { pos: [0.28, 4.25, 5.6], target: [0, 0.85, 0.28] },
     dispose(): void {
+      disposed = true;
+      if (blendRaf !== 0 && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(blendRaf);
       g.traverse((o) => {
         const s = o as THREE.Sprite;
         if (s.isSprite === true) s.material.map?.dispose();

@@ -667,17 +667,91 @@ export default function buildD092(): ModernModel {
 
   const sizeOf = (d: K.Doll): number => Math.max(0.001, d.size);
 
+  // ───────────── 조작(쇠막대 높이)을 모든 단계에서 쓰기 위한 것 ─────────────
+  // 자동 ↔ 조작을 바꿀 때 막대가 한 번에 옮겨 가지 않도록 0.45초 동안 부드럽게 잇는다(update 의 dt 로 센다)
+  const BLEND = 0.45;
+  let blendT = BLEND;
+  let uFrom = 0;
+  let uLast = 0;
+  let onShown = false;
+  let rodCapped = false;
+  let holdForced = false;
+  const capPose = K.newPose();
+  const capTip: [number, number] = [0, 0];
+  /** 인형이 세 발끝을 막는 한계: 열린 자세에서 닫아 가며 처음 닿는 u(인형이 없거나 닿지 않으면 U_MAX) */
+  const holdCap = (k: number, cx: number, cy0: number, cz: number, d: K.Doll, R: number): number => {
+    if (!d.show || d.size < 0.5) return K.U_MAX;
+    const rad = R * d.size + K.TIP_R * k - 2e-4;
+    const clear = (u: number): boolean => {
+      K.pose(u, capPose);
+      K.tipAt(capPose, capTip);
+      const r = k * capTip[0];
+      const ty = cy0 + k * capTip[1] - d.y;
+      for (let i = 0; i < 3; i++) {
+        const a = K.ALPHA[i]!;
+        const dx = cx + r * Math.cos(a) - d.x;
+        const dz = cz - r * Math.sin(a) - d.z;
+        if (dx * dx + ty * ty + dz * dz < rad * rad) return false;
+      }
+      return true;
+    };
+    if (!clear(0)) return K.U_MAX;
+    let prev = 0;
+    const N = 40;
+    for (let s = 1; s <= N; s++) {
+      const u = (K.U_MAX * s) / N;
+      if (!clear(u)) {
+        let lo = prev;
+        let hi = u;
+        for (let it = 0; it < 8; it++) {
+          const mid = (lo + hi) / 2;
+          if (clear(mid)) lo = mid;
+          else hi = mid;
+        }
+        return lo;
+      }
+      prev = u;
+    }
+    return K.U_MAX;
+  };
+  /** 0·1단계의 막대 높이: 자동이면 시간표의 u. 조작이면 막대 높이(인형이 막으면 거기서 멈춤)와 시간표(인형을 들고 있는 동안은 잡은 자세)를 잇는다 */
+  const ctlU = (uAuto: number, coil: boolean, k: number, cx: number, cy0: number, cz: number, d: K.Doll, R: number): number => {
+    onShown = manual ? uAuto >= K.U_HOLD - 1e-4 : coil;
+    if (!manual && blendT >= BLEND) {
+      rodCapped = false;
+      holdForced = false;
+      return uAuto;
+    }
+    const w = Math.min(1, uAuto / K.U_HOLD);
+    const cap = holdCap(k, cx, cy0, cz, d, R);
+    let target = uAuto;
+    if (manual) {
+      const rodU = (K.U_MAX * rod) / 100;
+      target = Math.min(rodU, cap) * (1 - w) + K.U_HOLD * w;
+      rodCapped = rodU > cap + 1e-4;
+      holdForced = w > 0.999 && rodU < K.U_HOLD - 1e-4;
+    } else {
+      rodCapped = false;
+      holdForced = false;
+    }
+    let u = target;
+    if (blendT < BLEND) u = uFrom + (target - uFrom) * K.S(blendT / BLEND);
+    return Math.min(u, cap);
+  };
+
   const apply = (): void => {
     if (stage === 0) {
       K.run0(tm, r0);
-      const { x, z, y0, lower, u, coil, doll, c } = r0;
+      const { x, z, y0, lower, u: uAuto, coil, doll, c } = r0;
+      const u = ctlU(uAuto, coil, 0.5, x, y0, z, doll, K.DOLL0_R);
+      uLast = u;
       gantry.position.z = z;
       trolley.position.x = x;
       for (const w of gWheels) w.rotation.x = K.gantryWheelRot(z);
       for (const w of cWheels) w.rotation.z = K.cartWheelRot(x);
       reelSmall.rotation.z = K.reel0Rot(lower);
       claw0.root.position.set(x, y0, z);
-      claw0.setPose(u, coil);
+      claw0.setPose(u, onShown);
       smallRope.position.set(x, 2.9, z);
       smallRope.scale.y = K.rope0(y0);
       smallCord.group.position.set(x, 2.74, z);
@@ -697,10 +771,12 @@ export default function buildD092(): ModernModel {
       lb.hole.position.set(-1.72, 1.15, 0.6);
     } else if (stage === 1) {
       K.run1(tm, r1);
-      const { y0, lower, u, coil, doll, c } = r1;
+      const { y0, lower, u: uAuto, coil, doll, c } = r1;
+      const u = ctlU(uAuto, coil, 0.85, 0, y0, 0, doll, K.DOLL1_R);
+      uLast = u;
       bigReel.rotation.z = K.reel1Rot(lower);
       claw1.root.position.set(0, y0, 0);
-      claw1.setPose(u, coil);
+      claw1.setPose(u, onShown);
       bigRope.position.set(0.006, 2.92, 0);
       bigRope.scale.y = K.rope1(y0);
       bigCord.group.position.set(0, 2.6, 0);
@@ -708,14 +784,33 @@ export default function buildD092(): ModernModel {
       toyBig.position.set(0, doll.y, 0);
       // 발이 인형을 미는 힘: 끝이 닿는 점, 인형의 중심을 향한다(각 발의 평면에서 (−cos35°, +sin35°))
       const push = c >= 2.8 && c < 10.1;
+      const ctlish = manual || blendT < BLEND;
       K.tipAt(claw1.pz, tipTmp);
       const tipY = tipTmp[1];
+      let anyPush = push;
+      if (ctlish) anyPush = false;
       for (let i = 0; i < 3; i++) {
         const a = tipArrows[i]!;
-        a.grp.visible = push;
-        if (!push) continue;
         const ca = Math.cos(K.ALPHA[i]!);
         const sa = -Math.sin(K.ALPHA[i]!);
+        if (ctlish) {
+          // 조작 중에는 발끝이 인형에 실제로 닿았을 때만, 닿은 점에서 인형의 중심 쪽으로
+          const tx = 0.85 * tipTmp[0] * ca;
+          const ty = y0 + 0.85 * tipY - doll.y;
+          const tz = 0.85 * tipTmp[0] * sa;
+          const dist = Math.hypot(tx, ty, tz);
+          const touch = dist <= K.DOLL1_R + K.TIP_R * 0.85 + 0.004;
+          a.grp.visible = touch;
+          if (!touch) continue;
+          anyPush = true;
+          tmpD.set(-tx / dist, -ty / dist, -tz / dist);
+          tmpA.set(0, doll.y, 0).addScaledVector(tmpD, -K.DOLL1_R);
+          tmpA.addScaledVector(tmpD, -0.26);
+          putArrow(a, tmpA, tmpD, 0.26, camPos[1]!);
+          continue;
+        }
+        a.grp.visible = push;
+        if (!push) continue;
         const c35 = Math.cos(35 * DEG);
         const s35 = Math.sin(35 * DEG);
         tmpD.set(-c35 * ca, s35, -c35 * sa);
@@ -730,12 +825,14 @@ export default function buildD092(): ModernModel {
       lb.foot1.position.set(1.12, y0 - 0.55, 0.1);
       lb.doll1.position.set(-1.05, doll.y, 0.3);
       lb.push1.position.set(0.7, y0 + 0.85 * tipY - 0.12, 0.1);
-      lb.push1.visible = push;
+      lb.push1.visible = anyPush;
       lb.reel1.position.set(-0.95, 2.98, 0.1);
       lb.rope1.position.set(0.72, 2.8, 0.1);
       lb.cord1.position.set(-0.85, 2.48, 0.1);
     } else {
-      u2now = manual ? (K.U_MAX * rod) / 100 : K.u2(tm);
+      const u2t = manual ? (K.U_MAX * rod) / 100 : K.u2(tm);
+      u2now = blendT < BLEND ? uFrom + (u2t - uFrom) * K.S(blendT / BLEND) : u2t;
+      uLast = u2now;
       on2 = !manual && K.coil2(tm);
       claw2.setPose(u2now, on2);
       const showMag = !manual && on2 && u2now > 0;
@@ -766,6 +863,7 @@ export default function buildD092(): ModernModel {
 
   const setStage = (i: number): void => {
     stage = Math.max(0, Math.min(2, Math.round(i)));
+    blendT = BLEND;
     for (const r of reg) r.o.visible = r.st === stage;
     if (stage === 0) stand.scale.set(1, 1, 1);
     else stand.scale.set(4.2 / 4.5, 1, 2.4 / 2.6);
@@ -775,12 +873,15 @@ export default function buildD092(): ModernModel {
 
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    if (stage === 0) {
-      out.push({ label: '지금', value: K.PHASE0[K.phase0(r0.c)]! });
-      out.push({ label: '코일', value: r0.coil ? '켜짐' : '꺼짐' });
-    } else if (stage === 1) {
-      out.push({ label: '지금', value: K.PHASE1[K.phase1(r1.c)]! });
-      out.push({ label: '코일', value: r1.coil ? '켜짐' : '꺼짐' });
+    if (stage <= 1) {
+      out.push({ label: '지금', value: stage === 0 ? K.PHASE0[K.phase0(r0.c)]! : K.PHASE1[K.phase1(r1.c)]! });
+      const cl = stage === 0 ? r0.coil : r1.coil;
+      out.push({ label: '코일', value: manual ? (onShown ? '켜짐' : '힘을 뺀 설명용 자세') : cl ? '켜짐' : '꺼짐' });
+      if (manual) {
+        out.push({ label: '쇠막대 높이(끝까지 올라감 = 100%)', value: `${Math.round((100 * uLast) / K.U_MAX)}%` });
+        if (rodCapped) out.push({ label: '막힘', value: '인형이 발끝을 막아서 발이 더 오므라들지 않아요.' });
+        if (holdForced) out.push({ label: '고정', value: '인형을 옮기는 동안은 발이 인형을 잡은 자세로 두어요.' });
+      }
     } else {
       const ps = claw2.pz.psi / DEG;
       out.push({ label: '쇠막대 높이(끝까지 올라감 = 100%)', value: `${Math.round((100 * u2now) / K.U_MAX)}%` });
@@ -834,14 +935,21 @@ export default function buildD092(): ModernModel {
       { label: '중간', values: { rod: 50 } },
       { label: '오므린 발', values: { rod: 100 } }
     ],
-    controlStage: 2,
     setControl(id: string, v: number): void {
       if (id !== 'rod') return;
-      manual = true;
+      if (!manual) {
+        uFrom = uLast;
+        blendT = 0.03;
+        manual = true;
+      }
       rod = Math.max(0, Math.min(100, v));
       apply();
     },
     resetControls(): void {
+      if (manual) {
+        uFrom = uLast;
+        blendT = 0;
+      }
       manual = false;
       rod = CTL0;
       apply();
@@ -850,6 +958,7 @@ export default function buildD092(): ModernModel {
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      if (blendT < BLEND) blendT = Math.min(BLEND, blendT + dt);
       apply();
     },
     view: views[0]!,

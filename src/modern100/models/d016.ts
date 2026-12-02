@@ -306,8 +306,123 @@ export default function buildD016(): ModernModel {
     arm.mesh.geometry.computeVertexNormals();
   };
 
+  // ───────────── 조작 상태 ─────────────
+  // 「밀기」= 손이 끼우는 쪽을 민 깊이(s = −1.48 ~ 0), 「집기」= 양옆을 누른 정도(δ = 0 ~ DELTA_PRESS).
+  // 팔의 휨은 자동과 같은 식 max(누름, contactDelta(s))이고, 벽이 요구하는 휨(contactDelta)은 늘 지킨다.
+  // 걸림면이 입구 벽 끝(s ≥ −0.02)을 지나 걸린 뒤에는, 누름이 DELTA_MAX 이상(걸림면 바깥이 벽 0.66 안쪽)이어야만 −0.02 보다 뒤로 빠진다.
+  const SNAP_S = -0.02;
+  const S_OUT = -1.48;
+  const ctl = { push: 0, pinch: 0 };
+  let manual = false;
+  let latched = false; // 걸림면이 창으로 나와 걸린 상태
+  let blocked = false; // 손은 빼려는데 걸림면이 벽에 걸려 멈춘 상태
+  let lastDir = 1; // 밀기를 마지막으로 바꾼 방향(1 = 넣는 쪽)
+  let firstStep = false;
+  let qOff = 0; // 누름이 목표로 가는 중의 남은 차이(%)
+  let qT0 = 0;
+  let qDur = 0.3;
+  let qNow = 0;
+  let sOff = 0; // 끼우는 쪽 자리의 남은 차이
+  let sT0 = 0;
+  let sDur = 1;
+  let lastST = S_OUT;
+  let dOff = 0; // 팔 휨의 남은 차이(걸림면이 창에서 펴질 때, 자동과 조작을 이을 때)
+  let dT0 = 0;
+  let dDur = 0.12;
+  let lastDT = 0;
+  let snapped = false; // 창에서 팔이 펴지는 중
+  const tmpB: K.Buckle = { p: 0, s: S_OUT, delta: 0 };
+  const rem = (t: number, t0: number, d: number): number => (d <= 1e-9 ? (t >= t0 ? 0 : 1) : 1 - K.S((t - t0) / d));
+  const clampN = (x: number, a: number, b: number): number => Math.max(a, Math.min(b, x));
+  /** 벽이 요구하는 휨. 걸림면이 x 0.95 에 닿은 s = −0.02 부터는 창이라 0 */
+  const contactAt = (s: number): number => (s < SNAP_S - 1e-9 ? K.contactDelta(s) : 0);
+
+  const manualStep = (): void => {
+    const qd = clampN(ctl.pinch + qOff * rem(tm, qT0, qDur), 0, 100);
+    qNow = qd;
+    const pd = (K.DELTA_PRESS * qd) / 100;
+    const sH = S_OUT + (-S_OUT * ctl.push) / 100;
+    const sPrev = lastST + sOff * rem(tm, sT0, sDur);
+    if (sPrev >= SNAP_S - 1e-9) latched = true;
+    let sT = sH;
+    blocked = false;
+    if (latched && sH < SNAP_S - 1e-9) {
+      if (pd < K.DELTA_MAX * (1 - 1e-9)) {
+        sT = SNAP_S;
+        blocked = true;
+      } else latched = false;
+    }
+    if (firstStep || Math.abs(sT - lastST) > 0.12) {
+      sOff = sPrev - sT;
+      sT0 = tm;
+      sDur = firstStep ? 0.5 : clampN((2.0 * Math.abs(sOff)) / -S_OUT, 0.3, 2.0);
+    }
+    lastST = sT;
+    const s = sT + sOff * rem(tm, sT0, sDur);
+    const dT = Math.max(pd, contactAt(s));
+    if (firstStep || Math.abs(dT - lastDT) > 0.03) {
+      const dPrev = lastDT + dOff * rem(tm, dT0, dDur);
+      dOff = dPrev - dT;
+      dT0 = tm;
+      dDur = firstStep ? 0.4 : 0.12;
+    }
+    lastDT = dT;
+    firstStep = false;
+    const rd = rem(tm, dT0, dDur);
+    snapped = s >= SNAP_S - 1e-9 && dOff * rd > 0.02;
+    cur.p = 0;
+    cur.s = s;
+    cur.delta = Math.min(K.DELTA_PRESS, Math.max(dT + dOff * rd, contactAt(s), 0));
+  };
+
+  const startManual = (): void => {
+    manual = true;
+    latched = cur.s >= SNAP_S - 1e-9;
+    blocked = false;
+    lastDir = 1;
+    ctl.push = 0;
+    ctl.pinch = 0;
+    qOff = cur.p >= 7.2 ? (100 * K.pressOf(cur.p)) / K.DELTA_PRESS : 0;
+    qT0 = tm;
+    qDur = 0.4;
+    sOff = 0;
+    dOff = 0;
+    lastST = cur.s;
+    lastDT = cur.delta;
+    firstStep = true;
+  };
+
+  const backToAuto = (): void => {
+    if (!manual) return;
+    const sd = cur.s;
+    const dd = cur.delta;
+    manual = false;
+    blocked = false;
+    snapped = false;
+    K.stateAt(tm, tmpB);
+    sOff = sd - tmpB.s;
+    sT0 = tm;
+    sDur = clampN((2.0 * Math.abs(sOff)) / -S_OUT, 0.3, 2.0);
+    dOff = dd - tmpB.delta;
+    dT0 = tm;
+    dDur = 0.5;
+  };
+
   const apply = (): void => {
-    K.stateAt(tm, cur);
+    if (manual) manualStep();
+    else {
+      K.stateAt(tm, cur);
+      const rs = sOff !== 0 ? rem(tm, sT0, sDur) : 0;
+      const rd = dOff !== 0 ? rem(tm, dT0, dDur) : 0;
+      if (rs > 0 || rd > 0) {
+        cur.s += sOff * rs;
+        // 자동 값이 바뀌는 동안 남은 차이가 겹쳐도 손이 누르는 가장 큰 휨을 넘지 않게 한다
+        cur.delta = Math.min(K.DELTA_PRESS, Math.max(0, cur.delta + dOff * rd, contactAt(cur.s)));
+      } else {
+        sOff = 0;
+        dOff = 0;
+      }
+    }
     maleG.position.x = cur.s;
     if (Math.abs(cur.delta - curDelta) > 1e-6) {
       curDelta = cur.delta;
@@ -321,16 +436,29 @@ export default function buildD016(): ModernModel {
       latchTip.position.z = 0.7 - cur.delta * HL;
     }
     const p = cur.p;
-    pushIn.visible = p >= 0.4 && p <= 3.2;
-    pullTestM.visible = p >= 4.4 && p <= 6.5;
-    pullTestF.visible = pullTestM.visible; // 당겨 볼 때만: 받는 쪽을 붙잡는 손
-    pullOut.visible = p >= 8.5 && p <= 11.6;
-    const pressOn = p >= 7.1 && p <= K.tR;
-    pressP.visible = pressOn;
-    pressN.visible = pressOn;
-    const holdOn = stage === 2 && p >= 4.7 && p <= 6.5;
-    holdP.visible = holdOn;
-    holdN.visible = holdOn;
+    if (manual) {
+      // 조작 중: 손이 미는 방향과 걸림 여부로 화살표를 정한다
+      pushIn.visible = lastDir > 0 && ctl.push > 0 && cur.s < -0.005 && !blocked;
+      pullOut.visible = lastDir < 0 && !blocked && cur.s > S_OUT + 0.005;
+      pullTestM.visible = blocked;
+      pullTestF.visible = blocked;
+      const pressOnM = qNow > 2;
+      pressP.visible = pressOnM;
+      pressN.visible = pressOnM;
+      holdP.visible = stage === 2 && blocked;
+      holdN.visible = stage === 2 && blocked;
+    } else {
+      pushIn.visible = p >= 0.4 && p <= 3.2;
+      pullTestM.visible = p >= 4.4 && p <= 6.5;
+      pullTestF.visible = pullTestM.visible; // 당겨 볼 때만: 받는 쪽을 붙잡는 손
+      pullOut.visible = p >= 8.5 && p <= 11.6;
+      const pressOn = p >= 7.1 && p <= K.tR;
+      pressP.visible = pressOn;
+      pressN.visible = pressOn;
+      const holdOn = stage === 2 && p >= 4.7 && p <= 6.5;
+      holdP.visible = holdOn;
+      holdN.visible = holdOn;
+    }
     // 움직이는 이름표는 부품을 따라간다
     lbMale0.position.x = cur.s - 0.3;
     lbMale1.position.x = cur.s - 0.3;
@@ -343,7 +471,7 @@ export default function buildD016(): ModernModel {
     lbArm2.visible = lbArm2.position.x >= 0.35 && lbArm2.position.x <= 1.6;
     // 곧은 걸림면은 창에 걸려 벽 끝에 마주한 동안(당겨 보는 장면 포함)만 가리킨다
     lbLatch.position.x = cur.s + 0.7;
-    lbLatch.visible = p >= K.tS + 0.12 && p < 8.6;
+    lbLatch.visible = manual ? cur.s >= SNAP_S - 0.01 && !snapped : p >= K.tS + 0.12 && p < 8.6;
   };
 
   const setStage = (i: number): void => {
@@ -358,7 +486,28 @@ export default function buildD016(): ModernModel {
   // ───────────── 화면 문구 ─────────────
   const notes = (): MovementNote[] => {
     const p = cur.p;
+    const depth = Math.round((100 * (cur.s - S_OUT)) / -S_OUT);
+    const nowManual = blocked
+      ? '걸려서 더 빠지지 않음'
+      : qNow > 5 && cur.s > S_OUT + 0.005
+        ? '양옆을 누르는 중'
+        : cur.s <= S_OUT + 0.005
+          ? qNow > 5
+            ? '떨어져서 양옆만 누름'
+            : '떨어져 있음'
+          : snapped
+            ? '창에서 팔이 펴지는 중'
+            : latched && cur.s >= SNAP_S - 1e-9
+              ? '걸렸음'
+              : cur.delta > 1e-9
+                ? lastDir > 0
+                  ? '벽에 밀려 팔이 안으로 휘는 중'
+                  : '벽에 눌린 채 빼는 중'
+                : lastDir > 0
+                  ? '밀어 넣는 중'
+                  : '빼는 중';
     const now =
+      manual ? nowManual :
       p < 0.6
         ? '떨어져 있음'
         : p < K.tS
@@ -379,7 +528,7 @@ export default function buildD016(): ModernModel {
                       ? '누르거나 벽에 눌린 채 빼는 중'
                       : '빠졌음';
     const latch =
-      p >= K.tS + 0.12 && p < 7.2
+      (manual ? latched && cur.s >= SNAP_S - 1e-9 && !snapped && qNow < 5 : p >= K.tS + 0.12 && p < 7.2)
         ? '옆 창에 걸려 있음'
         : cur.delta > 1e-9
           ? '벽 안쪽을 지나거나 누르는 중'
@@ -389,8 +538,16 @@ export default function buildD016(): ModernModel {
       '비스듬한 앞면은 안쪽으로 미끄러질 수 있어요. 가운데 막대는 끼우는 쪽이 옆으로 비뚤어지지 않게 안내해요.',
       '곧은 걸림면과 벽 끝이 마주 걸리면 당기는 힘을 버텨요. 누르면 걸림면이 벽 안쪽으로 들어가 서로 비켜요.'
     ];
+    const handNotes: MovementNote[] = manual
+      ? [
+          { label: '밀어 넣은 깊이', value: `${depth}%` },
+          { label: '양옆을 누른 정도', value: `${Math.round(qNow)}%` },
+          { label: '조작', value: '걸린 뒤에는 양옆을 95% 이상 눌러야 걸림면이 벽 안쪽으로 들어가 빠져요. 덜 누르면 당겨도 걸림면이 벽 끝에서 멈춰요.' }
+        ]
+      : [];
     return [
       { label: '지금', value: now },
+      ...handNotes,
       { label: '팔의 휨', value: `${Math.round((100 * cur.delta) / K.DELTA_PRESS)}% (가장 많이 누를 때를 100%로 함)` },
       { label: '걸림면', value: latch },
       { label: '원리', value: principle[stage]! },
@@ -408,6 +565,38 @@ export default function buildD016(): ModernModel {
       { id: 'latch', label: '걸림면', hint: '곧은 걸림면이 입구 벽에 걸려요. 양옆을 누르면 이 면이 벽 안쪽으로 들어가요.', view: { pos: [1.0, 1.85, 1.5], target: [1.0, 0.45, 0.4] } }
     ],
     setStage,
+    controls: [
+      { id: 'push', label: '밀기 (끼우는 쪽을 민 깊이)', min: 0, max: 100, step: 1, value: 0, unit: '%' },
+      { id: 'pinch', label: '집기 (양옆을 누른 정도)', min: 0, max: 100, step: 5, value: 0, unit: '%' }
+    ],
+    presets: [
+      { label: '반쯤 넣기', values: { push: 50, pinch: 0 } },
+      { label: '끝까지 넣기', values: { push: 100, pinch: 0 } },
+      { label: '집어서 빼기', values: { push: 0, pinch: 100 } },
+      { label: '손 놓기', values: { pinch: 0 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'push' && id !== 'pinch') return;
+      if (!manual) startManual();
+      if (id === 'push') {
+        if (v !== ctl.push) lastDir = v > ctl.push ? 1 : -1;
+        ctl.push = v;
+      } else {
+        const shown = ctl.pinch + qOff * rem(tm, qT0, qDur);
+        ctl.pinch = v;
+        if (Math.abs(v - shown) > 8) {
+          qOff = shown - v;
+          qT0 = tm;
+          qDur = clampN((0.6 * Math.abs(qOff)) / 100, 0.2, 0.6);
+        }
+      }
+      apply();
+    },
+    resetControls(): void {
+      backToAuto();
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;

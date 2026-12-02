@@ -317,13 +317,22 @@ export default function buildD030(): ModernModel {
   let tm = 0;
   let stage = 0;
   const cur = { p: 0, d: 0, th: 0, on: false };
+  // 조작(누름 깊이, mm). 값은 같은 d·θ 식과 같은 부품을 움직인다(d = mm × 0.14).
+  let manual = false;
+  const MM_PER_D = 0.14;
+  let ctlMm = 0;
+  let dirMan = 0; // 마지막 조작 방향(+1 누름, −1 놓음)
+  let tauMan = 0; // 조작 중 흐른 시간(전류 점)
+  let offTau = 0; // 자동으로 돌아올 때 점이 튀지 않게 하는 어긋남
+  const TAU_PERIOD = K.DOT_SP / K.DOT_V; // 이만큼 어긋나도 점의 무늬는 같다
   const tmpM = new THREE.Matrix4();
+  const zeroM = new THREE.Matrix4().makeScale(0, 0, 0);
   const tmpP: [number, number] = [0, 0];
   const tmpQ3: [number, number, number] = [0, 0, 0];
 
   const apply = (): void => {
     const p = K.mod(tm, K.T);
-    const d = K.dOf(p);
+    const d = manual ? Math.min(K.D_MAX, Math.max(0, ctlMm * MM_PER_D)) : K.dOf(p);
     const th = K.thetaOf(d);
     const on = K.onOf(d);
     cur.p = p;
@@ -342,9 +351,14 @@ export default function buildD030(): ModernModel {
 
     // 전류 점(판을 따라가는 구간 포함)
     if (stage >= 1) {
-      const tau = K.flowTau(p);
+      const tau = manual ? tauMan : K.flowTau(p) + offTau;
       for (let i = 0; i < K.DOTS_N; i++) {
         const q = K.dotArc(i, tau);
+        // 접점이 떨어져 있으면 틈 안에 점이 있을 수 없다(조작으로 멈춘 점이 틈에 걸릴 때)
+        if (!on && q >= K.GAP_A && q <= K.GAP_B) {
+          dots.setMatrixAt(i, zeroM);
+          continue;
+        }
         let x = 0;
         let y = 0;
         let z = 0.13;
@@ -374,15 +388,16 @@ export default function buildD030(): ModernModel {
     }
 
     // 화살표
-    pressArrow.visible = stage <= 1 && p >= 0.7 && p <= 4.2;
+    const pressing = manual ? d > 0.0005 : p >= 0.7 && p <= 4.2;
+    pressArrow.visible = stage <= 1 && pressing;
     pressArrow.position.set(0, 3.08 - d, 0.46);
-    pressArrow2.visible = stage === 2 && p >= 0.7 && p <= 4.2;
+    pressArrow2.visible = stage === 2 && pressing;
     pressArrow2.position.set(-0.1, 2.02 - d, 0.18);
-    springArrow.visible = stage === 1 && p >= 1.0 && p <= 6.2;
+    springArrow.visible = stage === 1 && (manual ? d > 0.0005 : p >= 1.0 && p <= 6.2);
     springArrow.position.set(0, 1.72 - d, 0.2);
     padArrow.visible = stage === 2 && d < 0.19;
     padArrow.position.set(0.45, 1.52, 0.12);
-    leafArrow.visible = stage === 2 && p < 3 && d >= 0.19 && !on;
+    leafArrow.visible = stage === 2 && (manual ? dirMan >= 0 : p < 3) && d >= 0.19 && !on;
     if (leafArrow.visible) {
       K.lowerAt(0.015, -0.7, th, tmpP);
       leafArrow.position.set(tmpP[0], tmpP[1], 0.12);
@@ -413,8 +428,17 @@ export default function buildD030(): ModernModel {
   const f1 = (v: number): string => v.toFixed(1);
   const notes = (): MovementNote[] => {
     const p = cur.p;
-    const now =
-      p < 1
+    const now = manual
+      ? cur.d <= 0.0005
+        ? '안 누름(턱이 판을 밀고 있음)'
+        : cur.d < 0.19
+          ? '누름대 이동 중(턱이 판을 밀고 있어 접점은 떨어져 있음)'
+          : !cur.on
+            ? '턱이 비켜나는 중(판이 움직이는 중, 접점은 아직 떨어져 있음)'
+            : cur.d < K.D_MAX - 0.0005
+              ? '접점이 닿아 신호가 켜져 있음'
+              : '끝까지 누름(신호는 켜져 있음)'
+      : p < 1
         ? '안 누름(턱이 판을 밀고 있음)'
         : p < 1.78
           ? '누르는 중(접점은 아직 떨어져 있음)'
@@ -457,9 +481,39 @@ export default function buildD030(): ModernModel {
       { id: 'contact', label: '턱과 접점', hint: '턱이 비켜나면 판이 돌아와 노란 두 접점이 닿아요. 전류가 흐르기 시작하는 순간을 보세요.', view: { pos: [0.8, 1.36, 2.75], target: [0.8, 1.26, 0] } }
     ],
     setStage,
+    controls: [{ id: 'press', label: '누름 깊이', min: 0, max: 4, step: 0.1, value: 0, unit: 'mm' }],
+    presets: [
+      { label: '떼기', values: { press: 0 } },
+      { label: '살짝', values: { press: 1.5 } },
+      { label: '신호까지', values: { press: 2 } },
+      { label: '끝까지', values: { press: 4 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'press') return;
+      const nv = Math.min(4, Math.max(0, v));
+      if (!manual) {
+        // 자동 움직임의 지금 전류 점 자리를 이어받는다
+        tauMan = K.flowTau(K.mod(tm, K.T)) + offTau;
+        manual = true;
+        dirMan = 0;
+      } else if (nv !== ctlMm) dirMan = nv > ctlMm ? 1 : -1;
+      ctlMm = nv;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      // 자동으로 돌아올 때 전류 점이 튀지 않게 어긋남을 저장한다
+      offTau = K.mod(tauMan - K.flowTau(K.mod(tm, K.T)), TAU_PERIOD);
+      manual = false;
+      ctlMm = 0;
+      dirMan = 0;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      if (manual && cur.on) tauMan = K.mod(tauMan + dt * speed, TAU_PERIOD);
       apply();
     },
     view: { pos: [1.15, 2.35, 4.95], target: [0.4, 1.66, 0] },

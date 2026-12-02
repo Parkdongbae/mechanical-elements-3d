@@ -92,6 +92,34 @@ export function drive(t: number, out: Drive, sway: boolean): Drive {
   return out;
 }
 
+/** 손잡이의 각 φ(d) — drive 의 식과 같다(막대 윗면과 늘 닿는 각) */
+export function phiOfD(d: number): number {
+  return Math.acos(0.1 / Math.sqrt((0.1 + d) ** 2 + 0.24 ** 2)) - Math.atan2(0.24, 0.1 + d);
+}
+
+/**
+ * 조작(수동)일 때 약제·압력·불을 정한다. drive 와 같은 식이다.
+ * w: 열린 정도, W: 쓴 양(0~4.8), r: 새것으로 바뀐 정도, sw: 바꾸는 장면의 시각(바꾸지 않을 때 0)
+ */
+export function usedState(out: Drive, w: number, W: number, r: number, sw: number): void {
+  const d = 0.07 * w;
+  const B = (W / 4.8) * (1 - r);
+  const a = 1.1 - 0.5 * B;
+  const g = 1.54 - a;
+  const P = (9 * 0.44) / g;
+  out.w = w;
+  out.d = d;
+  out.phi = phiOfD(d);
+  out.W = W;
+  out.r = r;
+  out.B = B;
+  out.a = a;
+  out.g = g;
+  out.P = P;
+  out.G = (P - 1) / 8;
+  out.F = 1 - (W / 4.8) * (1 - S((sw - 0.6) / 1.2));
+}
+
 // ───────────── 점의 길(ext 로컬 x,y 와 z). z: 약제 .03 → 속 관 0 → 밸브 방 .03 → 막대 옆 .07 → 나가는 관·노즐 0 ─────────────
 export type P3 = [number, number, number];
 

@@ -464,29 +464,55 @@ export default function buildD051(): ModernModel {
   let stage = 0;
   let manual = false;
   const ctl = { water: 70 };
+  // 자동↔조작 이음(실제 시계 0.5초, smoothstep)
+  const nowS = (): number => performance.now() / 1000;
+  let bFrom = 0;
+  let bTo = 0;
+  let bT0 = -10;
+  const blendNow = (): number => {
+    const u = Math.min(1, Math.max(0, (nowS() - bT0) / 0.5));
+    return bFrom + (bTo - bFrom) * u * u * (3 - 2 * u);
+  };
+  const blendTo = (x: number): void => {
+    if (x === bTo) return;
+    bFrom = blendNow();
+    bTo = x;
+    bT0 = nowS();
+  };
   const pose = { y: 2.361, v: 0, f: 0 };
   const cur = { y: pose.y, v: 0, f: 0, B: K.DRY, W: K.DRY, drag: 0, vent: 0, gate: 0 };
 
   const apply = (): void => {
-    const held = manual && stage === 2;
-    if (held) {
-      cur.f = ctl.water / 100;
-      cur.y = 1.6;
-      cur.v = 0;
-      cur.vent = 0;
-      cur.gate = 0;
-      cur.B = K.AREA;
-      cur.drag = 0;
+    const held = manual;
+    // 자동 ↔ 조작은 0.5초 동안 부드럽게 잇는다(자리·물 높이·마개·밸브·힘을 같은 비율로 섞는다)
+    const wm = blendNow();
+    const mixing = held || wm > 0.0001;
+    K.poseAt(tm, pose);
+    const c = K.mod15(tm);
+    const aF = pose.f;
+    const aY = pose.y;
+    const aV = pose.v;
+    const aVent = K.ventOpen(c);
+    const aGate = K.gateOpen(c);
+    const aB = K.below(K.YS - aY);
+    const aDrag = K.dragF(aY, aV);
+    if (mixing) {
+      const mx = (a: number, h: number): number => a + (h - a) * wm;
+      cur.f = mx(aF, ctl.water / 100);
+      cur.y = mx(aY, 1.6);
+      cur.v = mx(aV, 0);
+      cur.vent = mx(aVent, 0);
+      cur.gate = mx(aGate, 0);
+      cur.B = mx(aB, K.AREA);
+      cur.drag = mx(aDrag, 0);
     } else {
-      K.poseAt(tm, pose);
-      const c = K.mod15(tm);
-      cur.f = pose.f;
-      cur.y = pose.y;
-      cur.v = pose.v;
-      cur.vent = K.ventOpen(c);
-      cur.gate = K.gateOpen(c);
-      cur.B = K.below(K.YS - cur.y);
-      cur.drag = K.dragF(cur.y, cur.v);
+      cur.f = aF;
+      cur.y = aY;
+      cur.v = aV;
+      cur.vent = aVent;
+      cur.gate = aGate;
+      cur.B = aB;
+      cur.drag = aDrag;
     }
     cur.W = K.weightOf(cur.f);
     sub.position.y = cur.y;
@@ -497,7 +523,7 @@ export default function buildD051(): ModernModel {
     tankWater.visible = stage >= 1 && cur.f >= 0.003;
     tankWater.scale.y = Math.max(0.0005, 0.72 * cur.f);
     // 흐름의 점(1단계만)
-    const showDots = stage === 1;
+    const showDots = stage === 1 && wm < 0.5; // 조작 중에는 마개·밸브가 닫혀 물길이 흐르지 않는다
     dotsWater.visible = showDots;
     dotsAir.visible = showDots;
     dotsComp.visible = showDots;
@@ -550,7 +576,7 @@ export default function buildD051(): ModernModel {
 
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    const held = manual && stage === 2;
+    const held = manual;
     out.push({ label: '탱크의 물', value: `${Math.round(100 * cur.f)}%` });
     out.push({ label: '무게(완전히 잠겼을 때 뜨는 힘 = 100%)', value: `${Math.round((100 * cur.W) / K.AREA)}%` });
     out.push({ label: '뜨는 힘(완전히 잠겼을 때 = 100%)', value: `${Math.round((100 * cur.B) / K.AREA)}%` });
@@ -571,6 +597,12 @@ export default function buildD051(): ModernModel {
             ? '실제로는 올라오며 커진 공기가 물을 더 밀어낼 수 있어요. 마개와 관의 모양은 단순하게 바꿨어요.'
             : '조작할 때는 잠수정을 완전히 잠긴 곳에 붙잡아요. 자동에서 분홍과 청록 화살표의 길이가 같으면 일정한 빠르기로 움직여요. 이 둘은 다른 두 힘보다 약 3배 크게 그렸어요.'
     });
+    if (held && stage !== 2) {
+      out.push({
+        label: '메모',
+        value: '조작하는 동안은 잠수정을 완전히 잠긴 곳에 붙잡고 마개와 밸브를 닫아 두어요. 물의 양만 바뀌어 무게가 달라져요. 물이 드나드는 흐름은 자동 움직임에서 볼 수 있어요.'
+      });
+    }
     return out;
   };
 
@@ -583,7 +615,6 @@ export default function buildD051(): ModernModel {
     ],
     setStage,
     controls: [{ id: 'water', label: '물탱크 속 물의 양', min: 0, max: 100, step: 5, value: 70, unit: '%' }],
-    controlStage: 2,
     presets: [
       { label: '비우기', values: { water: 0 } },
       { label: '두 힘이 같게', values: { water: 70 } },
@@ -592,12 +623,13 @@ export default function buildD051(): ModernModel {
     setControl(id: string, value: number): void {
       if (id !== 'water') return;
       manual = true;
+      blendTo(1);
       ctl.water = Math.max(0, Math.min(100, value));
       apply();
     },
     resetControls(): void {
       manual = false;
-      ctl.water = 70;
+      blendTo(0); // 돌아오는 동안은 마지막 조작 값에서 자동으로 섞여 간다
       apply();
     },
     isManual: () => manual,

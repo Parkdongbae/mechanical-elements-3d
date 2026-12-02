@@ -319,12 +319,12 @@ export default function buildD062(): ModernModel {
   };
 
   /** 컵 속 공기 20개(1·2단계). P 에 따라 점이 작아진다 */
-  const placeCup = (c: number, dSquash: number): void => {
+  const placeCup = (pr: number, dSquash: number): void => {
     for (let i = 0; i < 20; i++) {
       const row = Math.floor(i / 5);
       const x = -0.36 + 0.18 * (i % 5) + 0.03 * (row % 2);
       const y = dSquash + (0.06 + 0.11 * row) * (0.46 - dSquash) / 0.46;
-      put(dotsCup, i, x, y, Math.max(0, Math.min(1, (20 * K.pressP(c)) / 100 - ((7 * i) % 20))));
+      put(dotsCup, i, x, y, Math.max(0, Math.min(1, (20 * pr) / 100 - ((7 * i) % 20))));
     }
     dotsCup.instanceMatrix.needsUpdate = true;
   };
@@ -405,8 +405,171 @@ export default function buildD062(): ModernModel {
       }
     }
     hideRest(dotsGreen, slot);
-    placeCup(c, dSquash);
+    placeCup(K.pressP(c), dSquash);
     for (const d of [dotsBlue, dotsPre, dotsPost, dotsOut, dotsGreen]) d.instanceMatrix.needsUpdate = true;
+  };
+
+  // ───────────── 조작: 사람이 두 밸브를 여닫는다 ─────────────
+  // 컵 속 압력 P 는 시각과 조작 이력으로 이어지는 값이다(식은 아래 stepM). 점은 같은 길·같은 점 간격을 쓴다.
+  const KE = 1.7; // 빨림 세기(1/초)
+  const KV = 3; // 공기 넣는 밸브(1/초)
+  const KL = 0.04; // 압축 공기가 닫혔을 때 새는 공기(1/초)
+  const KA = 8; // 컵이 판에서 떨어져 있을 때 컵 속이 바깥과 같아지는 빠르기(1/초)
+  const GR = 3; // 밸브 문이 따라가는 빠르기(/초)
+  const VG = 0.7; // 초록 점이 가는 빠르기
+  /** 판의 무게 20N 을 겨우 이기는 컵 속 압력(%) */
+  const P_HOLD = 100 - 20 / (Math.PI * 0.02 * 0.02 * 1000);
+  const cl = (x: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, x));
+  /** 밸브가 조금만 열려도 점이 보이고 열린 정도에 따라 커진다 */
+  const gS = (x: number): number => cl(x / 0.1, 0, 1) * (0.45 + 0.55 * cl(x, 0, 1));
+  const ctl = { valve: 0, vent: 0 };
+  const M = { sA: 0, rA: 0, P: 100, Ah: 0.35, L: 0, vL: 0, a: 0, b: 0, V: 0, jn: 0, ring: new Float64Array(64) };
+  let manual = false;
+  let resetting = false;
+
+  /** 자동 움직임의 지금 상태에서 수동 상태를 이어 시작한다 */
+  const seedManual = (): void => {
+    const c = K.modT(tm);
+    const n = Math.floor(tm / K.T);
+    const L = K.liftL(c);
+    M.sA = K.gateW(c);
+    M.rA = K.gateV(c);
+    M.P = K.pressP(c);
+    M.L = L;
+    M.Ah = K.hhOf(c) + L;
+    M.vL = 0;
+    M.a = K.distA(c, n);
+    M.b = K.distB(c, n);
+    M.V = K.N_GREEN * K.DT_S * (n + (c >= 8.8 ? K.S(K.xrOf(c)) : 0));
+    M.jn = Math.floor(M.b / K.DT_S + 0.5);
+    M.ring.fill(-1e9);
+    for (let i = 0; i < 40; i++) {
+      const J = M.jn - 1 - i;
+      if (J < 0) break;
+      const m = Math.floor(J / K.N_ORANGE);
+      const k = J - K.N_ORANGE * m;
+      M.ring[J & 63] = K.N_BLUE * K.DT_S * m + K.VA * K.accA(K.M_C[k]!);
+    }
+    ctl.valve = 0;
+    ctl.vent = 0;
+  };
+
+  /** 수동 상태를 h 초 나아가게 한다(h ≤ 0.02) */
+  const stepM = (h: number): void => {
+    if (resetting) {
+      ctl.valve = 0;
+      ctl.vent = M.P < 99.9 ? 100 : 0;
+    }
+    const hh0 = M.Ah - M.L;
+    const sealed = hh0 <= 1e-6;
+    const Pt = 100 - 60 * M.sA; // 밸브를 연 만큼 낮출 수 있는 컵 속 압력
+    const q = (M.sA * Math.max(0, M.P - Pt)) / 60; // 컵 속 공기가 빨려 나가는 세기(0~1)
+    const dP = sealed ? -KE * M.sA * (M.P - Pt) + KV * M.rA * (100 - M.P) + KL * (1 - M.sA) * (100 - M.P) : KA * (100 - M.P);
+    M.sA += cl(ctl.valve / 100 - M.sA, -GR * h, GR * h);
+    M.rA += cl(ctl.vent / 100 - M.rA, -GR * h, GR * h);
+    M.P = cl(M.P + dP * h, 40, 100);
+    // 팔과 판: 판 무게보다 큰 힘으로 붙잡으면 컵을 끝까지 누른 뒤 팔이 올라가고 판이 따라간다. 못 붙잡으면 판은 받침에 있다
+    const held = sealed && M.P <= P_HOLD;
+    const full = hh0 <= -0.1 + 1e-3;
+    let ahT = M.sA > 0.02 ? M.L - 0.1 : 0.35;
+    if (held) ahT = full ? 0.3 : M.L - 0.1;
+    M.Ah += cl(4 * (ahT - M.Ah), -0.35, 0.35) * h;
+    if (held && full) {
+      M.L = cl(M.Ah + 0.1, 0, 0.4);
+      M.vL = 0;
+    } else if (held) {
+      M.vL = 0;
+    } else {
+      M.vL -= 2 * h;
+      M.L += M.vL * h;
+      if (M.L <= 0) {
+        M.L = 0;
+        M.vL = 0;
+      }
+    }
+    if (M.Ah < M.L - 0.1) M.Ah = M.L - 0.1;
+    // 점이 가는 거리
+    const a0 = M.a;
+    const b0 = M.b;
+    M.a += K.VA * M.sA * h;
+    M.b += K.VB * q * h;
+    M.V += VG * M.rA * h;
+    while ((M.jn + 0.5) * K.DT_S <= M.b && M.b > b0) {
+      const f = ((M.jn + 0.5) * K.DT_S - b0) / (M.b - b0);
+      M.ring[M.jn & 63] = a0 + (M.a - a0) * f;
+      M.jn++;
+    }
+    if (resetting && M.sA < 1e-3) {
+      // 문 앞에서 기다리는 파란 점이 자동의 처음(점 간격의 배수)과 같은 자리에 오도록 천천히 맞춘다
+      const aT = Math.floor(M.a / K.DT_S + 1e-9) * K.DT_S;
+      M.a = Math.max(aT, M.a - 0.5 * h);
+    }
+  };
+
+  const placeDotsM = (hh: number, dSquash: number): void => {
+    const gA = gS(M.sA);
+    // 파란 압축 공기
+    let slot = 0;
+    for (let j = Math.floor(M.a / K.DT_S); slot < dotsBlue.count; j--) {
+      const u = M.a - j * K.DT_S;
+      if (u >= K.U_BLUE) break;
+      K.pathAt(j % 2 === 0 ? K.BLUE_L : K.BLUE_R, u, pp);
+      put(dotsBlue, slot++, pp.x, 1.54 + pp.y, pp.x < -1.68 ? 1 : gA);
+    }
+    hideRest(dotsBlue, slot);
+    // M 앞의 주황
+    slot = 0;
+    for (let j = Math.ceil(M.b / K.DT_S - 0.5); j <= Math.floor((M.b + 1.5) / K.DT_S - 0.5) && slot < dotsPre.count; j++) {
+      const lam = j % 2 === 0 ? 1 : -1;
+      const Lb = K.lenPre(lam);
+      const p = Lb - ((j + 0.5) * K.DT_S - M.b);
+      if (p < 0) continue;
+      if (p > Lb) break;
+      K.preAt(p, lam, pp);
+      put(dotsPre, slot++, pp.x, pp.y, gA);
+    }
+    hideRest(dotsPre, slot);
+    // M 뒤의 주황: 그 점이 M 을 지난 때의 파란 거리를 기억해 둔다
+    slot = 0;
+    for (let i = 0; i < 40 && slot < dotsPost.count; i++) {
+      const J = M.jn - 1 - i;
+      if (J < 0) break;
+      const u = M.a - M.ring[J & 63]!;
+      if (u < 0) continue;
+      if (u >= K.U_POST) break;
+      const segs = (J % 2 === 0 ? K.BLUE_L : K.BLUE_R).slice(4);
+      K.pathAt(segs, u, pp);
+      put(dotsPost, slot++, pp.x, 1.54 + pp.y, gA);
+    }
+    hideRest(dotsPost, slot);
+    // 닿기 전의 바깥 공기
+    slot = 0;
+    if (hh > 0) {
+      const fade = gA * cl(hh / 0.1, 0, 1);
+      const L0 = K.polyLen(K.outsidePts(hh, 1));
+      for (let j = Math.ceil((M.b - L0) / K.DT_S - 0.5); j <= Math.floor(M.b / K.DT_S - 0.5) && slot < dotsOut.count; j++) {
+        const p = M.b - (j + 0.5) * K.DT_S;
+        if (p < 0) continue;
+        if (p > L0) break;
+        K.polyAt(K.outsidePts(hh, j % 2 === 0 ? 1 : -1), p, pp);
+        put(dotsOut, slot++, pp.x, pp.y, fade);
+      }
+    }
+    hideRest(dotsOut, slot);
+    // 공기 넣기(초록)
+    slot = 0;
+    const gR = gS(M.rA);
+    if (gR > 0) {
+      for (let j = Math.floor(M.V / K.DT_S); slot < dotsGreen.count; j--) {
+        const dg = M.V - j * K.DT_S;
+        if (dg > K.LEN_GREEN) break;
+        K.greenAt(dg, pp);
+        put(dotsGreen, slot++, pp.x, pp.y, gR);
+      }
+    }
+    hideRest(dotsGreen, slot);
+    placeCup(M.P, dSquash);
+    for (const dm of [dotsBlue, dotsPre, dotsPost, dotsOut, dotsGreen]) dm.instanceMatrix.needsUpdate = true;
   };
 
   // ───────────── 압력 화살표(2단계, plateGroup 에 붙는다) ─────────────
@@ -477,21 +640,22 @@ export default function buildD062(): ModernModel {
   // ───────────── 상태와 자세 ─────────────
   let tm = 0;
   let stage = 0;
-  const cur = { c: 0, d: 0, w: 0, v: 0, P: 100, F: 0 };
+  const cur = { c: 0, d: 0, w: 0, v: 0, P: 100, F: 0, L: 0 };
   const apply = (): void => {
-    const c = K.modT(tm);
+    const c = manual ? cur.c : K.modT(tm);
     const n = Math.floor(tm / K.T);
-    const hh = K.hhOf(c);
-    const d = K.dOf(c);
-    const L = K.liftL(c);
-    const w = K.gateW(c);
-    const v = K.gateV(c);
-    const P = K.pressP(c);
+    const hh = manual ? M.Ah - M.L : K.hhOf(c);
+    const d = manual ? cl(-hh, 0, 0.1) : K.dOf(c);
+    const L = manual ? M.L : K.liftL(c);
+    const w = manual ? M.sA : K.gateW(c);
+    const v = manual ? M.rA : K.gateV(c);
+    const P = manual ? M.P : K.pressP(c);
     cur.c = c;
     cur.d = d;
     cur.w = w;
     cur.v = v;
     cur.P = P;
+    cur.L = L;
     cur.F = K.forceF(P);
     head.position.y = 0.5 + hh + L;
     plateGroup.position.y = L;
@@ -501,8 +665,10 @@ export default function buildD062(): ModernModel {
     const showFlow = stage === 1;
     dotsBlue.visible = dotsPre.visible = dotsPost.visible = dotsOut.visible = dotsGreen.visible = showFlow;
     dotsCup.visible = stage >= 1;
-    if (showFlow) placeDots(c, n, d, w);
-    else if (stage === 2) placeCup(c, d);
+    if (showFlow) {
+      if (manual) placeDotsM(hh, d);
+      else placeDots(c, n, d, w);
+    } else if (stage === 2) placeCup(P, d);
     const s2 = stage === 2;
     for (const a of Object.values(arrows)) a.grp.visible = s2;
     if (s2) {
@@ -546,13 +712,35 @@ export default function buildD062(): ModernModel {
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     const c = cur.c;
+    if (manual) {
+      out.push({ label: '밸브', value: `${Math.round(M.sA * 100)}%(압축 공기를 연 정도)` });
+      out.push({ label: '되넣기', value: `${Math.round(M.rA * 100)}%(컵 속에 바깥 공기를 넣는 밸브)` });
+    }
     out.push({ label: '컵 속 공기의 압력(바깥 = 100%)', value: `${Math.round(cur.P)}%` });
-    if (stage === 0 || stage === 2) out.push({ label: '컵이 붙잡는 힘(모형)', value: cur.d > 0 ? `${cur.F.toFixed(1)}N` : '0N' });
-    if (stage === 2) out.push({ label: '판의 무게(모형)', value: '20N' });
+    if (stage === 0 || stage === 2 || manual) out.push({ label: '컵이 붙잡는 힘(모형)', value: cur.d > 0 ? `${cur.F.toFixed(1)}N` : '0N' });
+    if (stage === 2 || manual) out.push({ label: '판의 무게(모형)', value: '20N' });
+    const sealedM = M.Ah - M.L <= 1e-6;
     out.push({
       label: '지금',
-      value:
-        c < 2.051
+      value: manual
+        ? !sealedM
+          ? M.sA > 0.02
+            ? '컵이 판으로 내려감'
+            : M.L > 0.001
+              ? '판이 받침으로 떨어짐'
+              : '컵이 판 위에서 기다림'
+          : M.P <= P_HOLD
+            ? M.L > 0.001
+              ? '판을 들고 있음'
+              : '컵 속 압력이 낮아 판을 붙잡음'
+            : M.sA > 0.02
+              ? '압력 차이가 판의 무게보다 작아 들지 못함'
+              : M.rA > 0.02 && M.P < 99
+                ? '컵 속에 바깥 공기를 넣는 중'
+                : M.P > 99
+                ? '컵 속에 공기가 들어옴'
+                : '밸브를 닫음 — 컵 속에 공기가 조금씩 들어옴'
+        : c < 2.051
           ? '컵이 판으로 내려감'
           : c < 3.9
             ? '컵 속 공기를 빼는 중'
@@ -601,9 +789,75 @@ export default function buildD062(): ModernModel {
       { id: 'force', label: '공기가 미는 힘', hint: '판 아래의 파란 화살표와 컵 속의 주황 화살표는 길이가 어떻게 다른지 비교하세요.', view: { pos: [0.1, 1.12, 3.6], target: [0, 0.82, -0.1] } }
     ],
     setStage,
+    controls: [
+      { id: 'valve', label: '밸브', min: 0, max: 100, step: 1, value: 0, unit: '%' },
+      { id: 'vent', label: '되넣기', min: 0, max: 100, step: 1, value: 0, unit: '%' }
+    ],
+    presets: [
+      { label: '닫음', values: { valve: 0, vent: 0 } },
+      { label: '반쯤', values: { valve: 50, vent: 0 } },
+      { label: '활짝', values: { valve: 100, vent: 0 } },
+      { label: '놓기', values: { valve: 0, vent: 100 } }
+    ],
+    setControl(id: string, value: number): void {
+      if (id !== 'valve' && id !== 'vent') return;
+      const v = cl(value, 0, 100);
+      if (resetting) {
+        // 자동으로 돌아가는 중에 다시 만지면 지금 상태에서 계속 조작한다
+        resetting = false;
+        ctl.valve = 0;
+        ctl.vent = 0;
+      }
+      if (!manual) {
+        seedManual();
+        manual = true;
+      }
+      // 밸브는 사람이 직접 돌리므로 만진 밸브의 문은 바로 그 열림이 된다
+      if (id === 'valve') {
+        ctl.valve = v;
+        M.sA = v / 100;
+      } else {
+        ctl.vent = v;
+        M.rA = v / 100;
+      }
+      apply();
+    },
+    resetControls(): void {
+      if (!manual || resetting) return;
+      // 튀지 않게: 두 밸브를 닫고, 컵 속에 공기를 넣고, 판을 받침에 내려놓은 뒤 자동의 처음(0 초)에 잇는다
+      resetting = true;
+      ctl.valve = 0;
+      ctl.vent = 0;
+    },
+    isManual: () => manual && !resetting,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      if (!manual) {
+        tm += dt * speed;
+        apply();
+        return;
+      }
+      let rest = Math.max(0, dt * speed);
+      while (rest > 1e-9) {
+        const h = Math.min(0.02, rest);
+        stepM(h);
+        rest -= h;
+      }
+      if (
+        resetting &&
+        M.L === 0 &&
+        Math.abs(M.Ah - 0.35) < 2e-3 &&
+        M.P > 99.9 &&
+        M.sA < 1e-3 &&
+        M.rA < 1e-3 &&
+        M.a - Math.floor(M.a / K.DT_S + 1e-9) * K.DT_S < 1e-6
+      ) {
+        resetting = false;
+        manual = false;
+        ctl.valve = 0;
+        ctl.vent = 0;
+        tm = Math.floor(tm / K.T) * K.T;
+      }
       apply();
     },
     view: { pos: [1.0, 2.15, 5.6], target: [0, 1.5, -0.1] },

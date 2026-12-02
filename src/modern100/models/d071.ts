@@ -606,11 +606,43 @@ export default function buildD071(): ModernModel {
   let manual = false;
   const CTL0 = { trolley: 15, load: 4 };
   const ctl = { trolley: CTL0.trolley, load: CTL0.load };
+  // 조작을 놓고 자동으로 돌아가는 동안 쓰는 마지막 조작 값
+  const hold = { trolley: CTL0.trolley, load: CTL0.load };
   const P = K.newPose();
+  const PA = K.newPose();
+  const PM = K.newPose();
+  // 자동↔조작 이음(실제 시계 0.5초, smoothstep). 정지 중(update 가 안 불림)이면 바로 바꾼다
+  const nowS = (): number => performance.now() / 1000;
+  let lastUpd = -10;
+  interface Ease {
+    now: () => number;
+    to: (x: number) => void;
+  }
+  const mkEase = (): Ease => {
+    let f = 0;
+    let t = 0;
+    let t0 = -10;
+    const now = (): number => {
+      const u = Math.min(1, Math.max(0, (nowS() - t0) / 0.5));
+      return f + (t - f) * u * u * (3 - 2 * u);
+    };
+    return {
+      now,
+      to(x: number): void {
+        if (x === t) return;
+        f = now();
+        t = x;
+        t0 = nowS() - lastUpd > 0.15 ? -10 : nowS();
+      }
+    };
+  };
+  const eMix = mkEase();
+  const eOver = mkEase();
+  let loadVis = true;
   const ang = { ha: 0, hb: 0, wa: 0, wb: 0, hook: 0, winch: 0, roll: 0, drive: 0 };
   const lens: number[] = new Array<number>(11).fill(0);
   const pt = [0, 0];
-  const cur = { r: 20, Wsel: 0, Wlift: 0, diff: 0, cap: 8, u: 0, over: false, lamp: false };
+  const cur = { r: 20, Wsel: 0, Wlift: 0, diff: 0, cap: 8, u: 0, over: false, over0: false, lamp: false };
   const mtx = new THREE.Matrix4();
   const mq = new THREE.Quaternion();
   const mp = new THREE.Vector3();
@@ -654,7 +686,7 @@ export default function buildD071(): ModernModel {
   addLab(0, '기둥', 0.8, T.mast0, fixed(-1.45, 0.95, 0.2));
   addLab(0, '기초', 0.8, T.found0, fixed(-1.35, 0.1, 0.75));
   addLab(0, '움직이는 수레', 0.7, T.trolley, H(xtp(0.28), cst(1.98), 0));
-  addLab(0, '짐', 0.8, T.load, H(xtp(0.42), () => P.yh - 0.45, 0));
+  addLab(0, '짐', 0.8, T.load, H(xtp(0.42), () => P.yh - 0.45, 0), () => loadVis);
   // 1 단계
   addLab(1, '줄 감는 통', 0.6, T.winch, fixed(-1.5, 2.82, 0.1));
   addLab(1, '줄의 고정 끝', 0.6, T.anchor, fixed(1.72, 1.98, 0.2));
@@ -686,27 +718,73 @@ export default function buildD071(): ModernModel {
   const apply = (): void => {
     const s = stage;
     cur.u = 0;
+    // 자동 자세(시각만의 식)
+    let autoR = 0;
+    let autoWsel = 0;
     if (s === 0) {
-      cur.u = K.pose0(tm, P);
-      cur.r = 20 * P.xt;
-      cur.Wsel = P.W;
+      cur.u = K.pose0(tm, PA);
+      autoR = 20 * PA.xt;
+      autoWsel = PA.W;
     } else if (s === 1) {
-      K.pose1(tm, P);
-      cur.r = 20 * P.xt;
-      cur.Wsel = 0;
-    } else if (manual) {
-      K.manualPose(ctl.trolley, ctl.load, P);
-      cur.r = ctl.trolley;
-      cur.Wsel = ctl.load;
+      K.pose1(tm, PA);
+      autoR = 20 * PA.xt;
+      autoWsel = 0;
     } else {
-      cur.r = K.pose2(tm, P);
-      cur.Wsel = P.W;
+      autoR = K.pose2(tm, PA);
+      autoWsel = PA.W;
+    }
+    // 조작 값은 세 단계 모두에서 쓴다. 자동과는 0.5초 동안 섞어 잇는다(bm 0 = 자동, 1 = 조작)
+    const bm = eMix.now();
+    if (bm > 1e-6) {
+      const cc = manual ? ctl : hold;
+      let manR = cc.trolley;
+      let manWsel = cc.load;
+      if (s === 2) {
+        K.manualPose(cc.trolley, cc.load, PM);
+      } else {
+        // 0·1 단계: 수레 자리는 조작 값, 돌림과 갈고리 높이는 자동과 같은 시각의 식으로 이어서 쓴다
+        PM.ph = PA.ph;
+        PM.xt = cc.trolley / 20;
+        PM.yh = PA.yh;
+        PM.W = PA.W;
+        if (s === 1) {
+          manWsel = 0;
+        } else {
+          // 0 단계: 고른 무게가 이 거리의 허용 무게보다 크면 들지 못하고 처음 짐 자리에 둔다(돌리지도 않음)
+          const over = cc.load > K.cap(cc.trolley) + 1e-9;
+          eOver.to(over ? 1 : 0);
+          const k = eOver.now();
+          const lift = (PA.yh - 0.88) / 0.62;
+          const le = lift * (1 - k);
+          PM.ph = PA.ph + (-35 * DEG - PA.ph) * k;
+          // 짐을 땅에 둘 때의 높이(판 위 0.24, 기초 위 0.345, 맨 바닥 0.18 — 겹치기 직전에 이어서 오름)에서 들어 올린 높이 1.5 로
+          const yg = K.groundYh(PM.xt, PM.ph);
+          PM.yh = yg + (1.5 - yg) * le;
+          PM.W = cc.load > 0 && !over ? cc.load : 0;
+        }
+      }
+      P.ph = PA.ph + (PM.ph - PA.ph) * bm;
+      P.xt = PA.xt + (PM.xt - PA.xt) * bm;
+      P.yh = PA.yh + (PM.yh - PA.yh) * bm;
+      P.W = PA.W + (PM.W - PA.W) * bm;
+      cur.r = autoR + (manR - autoR) * bm;
+      cur.Wsel = autoWsel + (manWsel - autoWsel) * bm;
+    } else {
+      P.ph = PA.ph;
+      P.xt = PA.xt;
+      P.yh = PA.yh;
+      P.W = PA.W;
+      cur.r = autoR;
+      cur.Wsel = autoWsel;
     }
     cur.Wlift = s === 2 ? P.W : s === 0 ? 3 : 0;
     cur.cap = K.cap(cur.r);
     cur.diff = K.diffMoment(s === 2 ? P.W : 0, cur.r);
-    cur.over = s === 2 && manual && cur.Wsel > cur.cap + 1e-9;
+    const ovl = manual && ctl.load > K.cap(ctl.trolley) + 1e-9;
+    cur.over = s === 2 && ovl;
+    cur.over0 = s === 0 && ovl;
     cur.lamp = cur.over || K.nearLimit(cur.Wsel, cur.r);
+    loadVis = !manual || ctl.load > 0;
 
     const xt = P.xt;
     const yh = P.yh;
@@ -740,7 +818,7 @@ export default function buildD071(): ModernModel {
     hookLine.visible = s === 1;
     marks.visible = s === 1;
     stage2G.visible = s === 2;
-    loadG.visible = s === 0 || (s === 2 && (!manual || cur.Wsel > 0));
+    loadG.visible = (s === 0 || s === 2) && loadVis;
     if (s === 1) {
       for (let i = 0; i < NMARK; i++) {
         const on = K.ropeAt((i + 1) * 0.18, xt, yh, lens, pt);
@@ -807,13 +885,17 @@ export default function buildD071(): ModernModel {
     if (stage === 0) {
       const u = cur.u;
       const st = u < 0.6 ? '들 준비' : u < 2.1 ? '들어 올림' : u < 5.25 ? '돌리면서 옮김' : u < 6.7 ? '내림' : '놓은 자리';
-      out.push({ label: '지금', value: st });
-      out.push({ label: '매단 짐', value: '3톤(정한 값)' });
+      out.push({ label: '지금', value: cur.over0 ? '과부하: 짐을 들지 않음' : st });
+      out.push({
+        label: '매단 짐',
+        value: !manual ? '3톤(정한 값)' : ctl.load <= 0 ? '없음(빈 갈고리)' : cur.over0 ? `${ctl.load}톤(이 거리에서는 들지 못함)` : `${ctl.load}톤(조작)`
+      });
       out.push({ label: '수레가 기둥에서 떨어진 거리', value: `${Math.round(20 * P.xt)} m` });
     } else if (stage === 1) {
       out.push({ label: '감는 통', value: '갈고리가 오르내릴 때만 돎' });
       out.push({ label: '갈고리 높이', value: `${Math.round(P.yh * 20)} m(정한 크기)` });
       out.push({ label: '수레가 기둥에서 떨어진 거리', value: `${Math.round(P.xt * 20)} m` });
+      if (manual) out.push({ label: '짐 무게', value: '이 단계는 빈 갈고리라 쓰지 않아요' });
     } else {
       if (manual && cur.over) out.push({ label: '지금', value: '과부하: 짐을 들지 않음' });
       else if (!manual && cur.r > 39.9) out.push({ label: '지금', value: '한계에 닿아 바깥으로 가는 수레를 멈춤' });
@@ -878,24 +960,28 @@ export default function buildD071(): ModernModel {
       { label: '먼 짐', values: { trolley: 40, load: 4 } },
       { label: '과부하', values: { trolley: 50, load: 4 } }
     ],
-    controlStage: 2,
     setControl(id: string, value: number): void {
       if (id === 'trolley') ctl.trolley = Math.max(K.R_MIN, Math.min(K.R_MAX, value));
       else if (id === 'load') ctl.load = Math.max(0, Math.min(8, value));
       else return;
       manual = true;
+      eMix.to(1);
       apply();
     },
     resetControls(): void {
       if (!manual) return;
       manual = false;
+      hold.trolley = ctl.trolley;
+      hold.load = ctl.load;
       ctl.trolley = CTL0.trolley;
       ctl.load = CTL0.load;
+      eMix.to(0);
       apply();
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
+      lastUpd = nowS();
       tm += dt * speed;
       apply();
     },

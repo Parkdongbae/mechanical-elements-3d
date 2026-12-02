@@ -445,9 +445,44 @@ export default function buildD067(): ModernModel {
   const follow: [number, number, number] = [0, 0, 0];
   const cur = { q: 0, d: -0.3, qdir: 0 };
 
+  // ───────────── 조작: 모터의 방향과 빠르기 ─────────────
+  // 모터 빠르기 m(−1~1, + = 너트가 오른쪽(+x)으로 가는 쪽)이 q 를 dq/dt = m·VMAX 로 적분한다(자동 움직임의 최대 dq/dt 는 0.25).
+  // 축 각 θ 와 너트 자리 xn 과 구슬의 자리는 모두 q 의 같은 식(thetaOf·nutX·ballS)이라 이어서 세면 튀지 않는다.
+  // 너트가 끝(q 0 또는 1: 이동 판이 끝 멈춤쇠에 닿는 자리)에 닿으면 모터가 막혀(m = 0) 더 가지 못하고, 거꾸로 돌리면 돌아온다.
+  const VMAX = 0.25;
+  const MOT_T = 0.3;
+  const RET_T = 0.9;
+  let manual = false;
+  let mq = 0;
+  let mot = 0;
+  let tgt = 0;
+  let off = 0;
+  let lastSpeed = 1;
+  let stalled = false;
+  const clamp01 = (x: number): number => Math.max(0, Math.min(1, x));
+  const autoQ = (): number => clamp01(K.qOf(tm) + off);
+  const autoV = (): number => K.dqOf(tm) - off / RET_T;
+  const curQ = (): number => (manual ? mq : autoQ());
+  const curV = (): number => (manual ? mot * VMAX : autoV());
+  const advanceManual = (span: number): void => {
+    if (!(span > 0)) return;
+    const e = Math.exp(-span / MOT_T);
+    let q = mq + VMAX * (tgt * span + (mot - tgt) * MOT_T * (1 - e));
+    mot = tgt + (mot - tgt) * e;
+    if (q >= 1 || q <= 0) {
+      q = q >= 1 ? 1 : 0;
+      mot = 0;
+    }
+    mq = q;
+  };
+  const updateStall = (): void => {
+    stalled = manual && ((mq >= 1 && tgt > 0.001) || (mq <= 0 && tgt < -0.001));
+  };
+
   const apply = (): void => {
-    const q = K.qOf(tm);
-    const dq = K.dqOf(tm);
+    updateStall();
+    const q = curQ();
+    const dq = curV();
     const qdir = Math.abs(dq) > DQ_MIN ? Math.sign(dq) : 0;
     const xn = K.nutX(q);
     const d = K.FLAT_D(q);
@@ -539,6 +574,12 @@ export default function buildD067(): ModernModel {
       out.push({ label: '너트가 간 거리', value: `${(3 * q).toFixed(2)}리드` });
     }
     if (stage === 1) out.push({ label: '홈에서 구슬이 돈 바퀴 수', value: `${(1.302 * q).toFixed(2)}바퀴` });
+    if (manual) {
+      const pct = Math.round(Math.abs(mot) * 100);
+      out.push({ label: '모터', value: pct < 1 ? '멈춤' : `${pct}% ${mot > 0 ? '앞으로(너트가 오른쪽으로)' : '뒤로(너트가 왼쪽으로)'}` });
+      if (stalled) out.push({ label: '끝', value: '이동 판이 끝 멈춤쇠에 닿아 더 가지 못해요. 모터를 반대로 돌리면 돌아와요.' });
+      out.push({ label: '조작', value: '모터가 돌면 축이 제자리에서 돌고, 레일이 너트의 회전을 막아 너트가 곧게 가요. 축이 거꾸로 돌면 너트도 거꾸로 가고 구슬도 반대로 돌아요. 빠르기는 짧게 부드럽게 바뀌어요.' });
+    }
     if (stage === 2) {
       out.push({ label: '너트 쪽이 간 거리', value: `${(cur.d + 0.3).toFixed(2)}칸` });
       out.push({ label: '구슬 중심이 간 거리', value: `${((cur.d + 0.3) / 2).toFixed(2)}칸` });
@@ -573,9 +614,45 @@ export default function buildD067(): ModernModel {
     followPoint(): readonly [number, number, number] | null {
       return stage === 1 ? follow : null;
     },
+    controls: [{ id: 'mot', label: '모터', min: -100, max: 100, step: 1, value: 0, unit: '%' }],
+    presets: [
+      { label: '앞으로', values: { mot: 100 } },
+      { label: '멈춤', values: { mot: 0 } },
+      { label: '뒤로', values: { mot: -100 } },
+      { label: '천천히', values: { mot: 25 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'mot') return;
+      if (!manual) {
+        mq = autoQ();
+        mot = Math.max(-1, Math.min(1, autoV() / VMAX));
+        off = 0;
+        manual = true;
+      }
+      tgt = Math.max(-1, Math.min(1, v / 100));
+      if (lastSpeed <= 0) mot = tgt;
+      if ((mq >= 1 && mot > 0) || (mq <= 0 && mot < 0)) mot = 0;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      off = mq - K.qOf(tm);
+      manual = false;
+      tgt = 0;
+      mot = 0;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      lastSpeed = speed;
+      const span = dt * speed;
+      tm += span;
+      if (manual) advanceManual(span);
+      else if (off !== 0) {
+        off *= Math.exp(-span / RET_T);
+        if (Math.abs(off) < 1e-4) off = 0;
+      }
       apply();
     },
     view: views[0]!,

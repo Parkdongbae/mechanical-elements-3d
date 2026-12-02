@@ -268,3 +268,102 @@ export function nowText(c: number): string {
   if (c < 15.4) return '전자석이 두 막을 붙잡음';
   return '센서를 지우고 다시 준비';
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 조작(2026-12-02): 학생이 셔터 빠르기를 고르고 단추를 눌러 한 번 찍는다.
+// 한 번 찍는 동안의 시각 u(단추를 누른 순간이 0)와 둘째 막의 늦음 D 만으로 정하는 식. 위 자동 식과 같은 w·b·S·exposure 의 모양이다.
+// D = 2.40 이면 자동 움직임의 첫 사진(c = 1.0 + u), D = 0.35 이면 둘째 사진(c = 9.0 + u)의 찍는 부분과 같다.
+// ─────────────────────────────────────────────────────────────────────────────
+/** 셔터 빠르기 단계: 1/n 초. D = 한 줄이 빛을 받는 시간(느린 그림의 초) = 2.40·30/n (맨 위 단계는 자동의 빠른 사진 0.35 에 맞춤) */
+export const SHUTTER_LEVELS: readonly { n: number; D: number }[] = [
+  { n: 30, D: 2.4 },
+  { n: 60, D: 1.2 },
+  { n: 125, D: 0.576 },
+  { n: 200, D: 0.35 }
+];
+export const shutterLabel = (lv: number): string => `1/${SHUTTER_LEVELS[Math.max(0, Math.min(SHUTTER_LEVELS.length - 1, lv - 1))]!.n}초`;
+export const shutterD = (lv: number): number => SHUTTER_LEVELS[Math.max(0, Math.min(SHUTTER_LEVELS.length - 1, lv - 1))]!.D;
+
+/** 한 번 찍는 일의 시각 표: 둘째 막이 다 닫힌 E, 장전 시작 L0, 장전 끝 L1, 사진을 지우기 시작 EX, 끝 DONE */
+export const shotE = (D: number): number => D + 1;
+export const shotL0 = (D: number): number => D + 1 + 0.8;
+export const shotL1 = (D: number): number => D + 1 + 0.8 + 1.2;
+export const shotEx = (D: number): number => shotL1(D) + 1.8;
+export const shotDone = (D: number): number => shotL1(D) + 2.6;
+
+/** 장전 막대가 올라간 거리(찍은 뒤 u 의 식) */
+export const barShot = (u: number, D: number): number => {
+  const L0 = shotL0(D);
+  return 0.6 * (ramp(u, L0, L0 + 1.2) - ramp(u, L0 + 1.4, L0 + 2.2));
+};
+
+/** 한 번 찍는 동안의 값. u < 0 이나 다 끝난 뒤는 찍을 준비 자세(두 막이 위, 전자석 둘 다 켬). o.c 에는 u 를 둔다 */
+export function stateShot(u: number, D: number, o: State): State {
+  const L0 = shotL0(D);
+  const L1 = shotL1(D);
+  const idle = u < 0 || u >= shotDone(D);
+  o.c = idle ? -1 : u;
+  const b = idle ? 0 : barShot(u, D);
+  o.b = b;
+  let F = 0.5;
+  let R = 0.5;
+  if (!idle) {
+    if (u < L0) {
+      F = 0.5 - w(u);
+      R = u < D ? 0.5 : 0.5 - w(u - D);
+    } else if (u < L1) {
+      F = -0.5 + b / 0.6;
+      R = -0.5 + Math.max(0, b - 0.2) / 0.4;
+    }
+  }
+  o.F = F;
+  o.R = R;
+  o.yF = yFOf(F);
+  o.yR = yROf(R);
+  const on1 = L1 - 0.1;
+  o.onF = idle || u >= on1;
+  o.onR = idle || u < D || u >= on1;
+  const fade = 0.12;
+  if (idle) {
+    o.mF = 1;
+    o.mR = 1;
+  } else {
+    o.mF = 1 - S(u / fade) + S((u - on1) / fade);
+    o.mR = 1 - S((u - D) / fade) + S((u - on1) / fade);
+  }
+  return o;
+}
+
+/** 한 번 찍은 뒤 한 줄(y)이 받은 시간. 사진을 지우는 때(EX~EX+0.4)에는 막이 닫혀 있다 */
+export function exposureShot(u: number, D: number, y: number): number {
+  if (u < 0) return 0;
+  const tau = winv((Y_TOP - y) / TRAVEL);
+  let e = Math.max(0, Math.min(D, u - tau));
+  const e0 = shotEx(D);
+  if (u >= e0 + 0.4) e = 0;
+  else if (u >= e0) e *= 1 - S((u - e0) / 0.4);
+  return e;
+}
+
+export const loadingOnShot = (u: number, D: number): boolean => u >= shotL0(D) + 0.05 && u < shotL1(D) - 0.05;
+
+/** 조작 중 「지금」 글(u < 0 이면 단추를 기다림) */
+export function nowTextShot(u: number, D: number): string {
+  if (u < 0) return '찍을 준비: 셔터 단추를 눌러요';
+  const E = shotE(D);
+  const L1 = shotL1(D);
+  if (D > 1.0) {
+    if (u < 1.0) return '느린 셔터: 첫째 막이 여는 중';
+    if (u < D) return '센서가 활짝 열림';
+    if (u < E) return '둘째 막이 닫는 중';
+  } else {
+    if (u < D) return '첫째 막이 여는 중';
+    if (u < E) return '빠른 셔터: 좁은 틈이 훑는 중';
+  }
+  if (u < shotL0(D)) return '창이 닫힘: 쌓인 빛을 보세요';
+  if (u < L1) return '두 막을 겹쳐 장전하는 중';
+  if (u < L1 + 1.0) return '전자석이 두 막을 붙잡음';
+  if (u < L1 + 1.8) return '사진 확인';
+  if (u < L1 + 2.2) return '센서를 지우는 중';
+  return '다시 준비';
+}

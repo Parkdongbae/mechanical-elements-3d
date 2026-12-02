@@ -662,8 +662,31 @@ export default function buildD089(): ModernModel {
     dots.instanceMatrix.needsUpdate = true;
   };
 
+  // ───────────── 조작: 수도꼭지(연 정도 0~100% → 흐르는 양 0~1) ─────────────
+  // 자동에서도 dW/dt = 2f 이다(f 의 오르내림과 S 의 기울기가 같은 모양). 조작에서는 같은 W 를 f 로 이어서 쌓아 거꾸로 돌지 않는다.
+  let manual = false;
+  let tap = 0;
+  let lastSpeed = 0;
+  const man = { W: 0, W0: 0, f: 0 };
+  const ret = { on: false, f0: 0, t0: 0 };
+  const TAU_F = 0.25;
+  const RET_D = 0.5;
+
   const apply = (): void => {
-    K.drive(tm, d);
+    if (manual) {
+      K.fill(man.W, man.f, d);
+      d.Wc = man.W - man.W0;
+    } else {
+      K.drive(tm, d);
+      if (ret.on) {
+        const x = (tm - ret.t0) / RET_D;
+        if (x >= 1) ret.on = false;
+        else {
+          const r = (1 - x) * (1 - x);
+          d.f += (ret.f0 - d.f) * r;
+        }
+      }
+    }
     impG.rotation.y = d.theta;
     aSpin.rotation.y = d.thA;
     bSpin.rotation.y = d.thB;
@@ -726,13 +749,14 @@ export default function buildD089(): ModernModel {
     const out: MovementNote[] = [];
     out.push({ label: '물 흐름(최대 = 100%)', value: `${Math.round(100 * d.f)}%` });
     out.push({ label: '숫자판(모형의 값)', value: String(Math.floor(d.u) % 1000).padStart(3, '0') });
-    out.push({ label: '지금까지 이 주기에 넘어간 숫자', value: `${((10 * d.Wc) / K.PER).toFixed(1)}칸` });
-    if (stage === 1) out.push({ label: '날개가 이번 주기에 돈 수', value: `${((12 * d.Wc) / K.PER).toFixed(1)}바퀴` });
+    out.push({ label: manual ? '꼭지를 연 뒤 넘어간 숫자' : '지금까지 이 주기에 넘어간 숫자', value: `${((10 * d.Wc) / K.PER).toFixed(1)}칸` });
+    if (stage === 1) out.push({ label: manual ? '꼭지를 연 뒤 날개가 돈 수' : '날개가 이번 주기에 돈 수', value: `${((12 * d.Wc) / K.PER).toFixed(1)}바퀴` });
     if (stage === 2) out.push({ label: '날개와 숫자 쪽 축의 회전', value: '12 : 1' });
     if (stage === 3) {
       out.push({ label: '십의 자리', value: K.mod(d.u, 10) > 9 ? '넘어가는 중' : '기다림' });
       out.push({ label: '백의 자리', value: K.mod(d.z, 10) > 9 ? '넘어가는 중' : '기다림' });
     }
+    if (manual) out.push({ label: '조작', value: '수도꼭지를 연 만큼 물이 흘러요. 많이 열수록 날개와 숫자가 빨리 돌고, 잠그면 물 점·날개·숫자가 모두 서요. 숫자는 늘기만 해요.' });
     out.push({ label: '원리', value: 원리[stage]! });
     out.push({ label: '메모', value: memo[0]! });
     if (stage > 0) out.push({ label: '메모', value: memo[stage]! });
@@ -759,9 +783,52 @@ export default function buildD089(): ModernModel {
       { id: 'carry', label: '자리 올림', hint: '일의 자리가 9에서 0으로 넘어갈 때 주황색 두 이와 파란 기어, 다음 숫자를 차례로 보세요.', view: { pos: [...views[3].pos], target: [...views[3].target] } }
     ],
     setStage,
+    controls: [{ id: 'tap', label: '수도꼭지 연 정도', min: 0, max: 100, step: 1, value: 0, unit: '%' }],
+    presets: [
+      { label: '잠금', values: { tap: 0 } },
+      { label: '조금', values: { tap: 30 } },
+      { label: '활짝', values: { tap: 100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'tap') return;
+      if (!manual) {
+        // 지금 자세에서 이어 간다(W 와 f 를 그대로 물려받는다)
+        K.drive(tm, d);
+        manual = true;
+        ret.on = false;
+        man.W = d.W;
+        man.W0 = d.W;
+        man.f = d.f;
+      }
+      tap = Math.max(0, Math.min(100, v));
+      // 멈춰 있을 때는 바로, 움직이는 중에는 update 가 부드럽게 따라간다
+      if (lastSpeed <= 0) man.f = tap / 100;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      manual = false;
+      // 지금 숫자·각에 닿는 자동 시각으로 옮겨 앞으로만 이어 간다. 흐름 세기만 짧게 부드럽게 맞춘다
+      tm = K.timeOfW(man.W);
+      ret.on = true;
+      ret.f0 = man.f;
+      ret.t0 = tm;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      lastSpeed = speed;
+      const span = dt * speed;
+      if (manual) {
+        if (span > 0) {
+          const q = tap / 100;
+          const e = Math.exp(-span / TAU_F);
+          // ∫f dt (f 는 q 로 지수로 다가간다), 그리고 W' = 2f
+          man.W += 2 * (q * span + (man.f - q) * TAU_F * (1 - e));
+          man.f = q + (man.f - q) * e;
+        }
+      } else tm += span;
       apply();
     },
     view: { pos: [...views[0].pos], target: [...views[0].target] },

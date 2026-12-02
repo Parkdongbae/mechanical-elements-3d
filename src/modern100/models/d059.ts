@@ -251,11 +251,45 @@ export default function buildD059(): ModernModel {
   let tm = 0;
   let stage = 0;
   let manual = false;
-  const CTL0 = { side: 0, height: 50 };
-  const ctl = { side: CTL0.side, height: CTL0.height };
+  const CTL0 = { side: 0, height: 50, depth: 0 };
+  const ctl = { side: CTL0.side, height: CTL0.height, depth: CTL0.depth };
+  /** 지금 판에 쓰는 조작 값(자동으로 돌아가는 동안에는 마지막 조작 값을 붙들어 두고 섞임만 줄인다) */
+  const cur = { side: CTL0.side, height: CTL0.height, depth: CTL0.depth };
   const mv = K.newMove0();
   const pose = K.newPose();
   const pp = { x: 0, y: 1.22, z: 0 };
+  const pm = { x: 0, y: 1.22, z: 0 };
+  /** 조작과 자동 사이를 0.4초에 걸쳐 잇는 섞임(0 = 자동, 1 = 조작). 벽시계로 세어 정지 중에도 이어진다 */
+  const TRANS = 0.4;
+  let bl = 0;
+  let blLast = 0;
+  let everUpdated = false;
+  let raf = 0;
+  const nowMs = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  /** 섞임을 한 걸음 옮기고, 더 옮길 것이 남았으면 true */
+  const stepBlend = (): boolean => {
+    const t = nowMs();
+    const d = Math.min(Math.max((t - blLast) / 1000, 0), 0.1) / TRANS;
+    blLast = t;
+    const bt = manual ? 1 : 0;
+    bl = bl < bt ? Math.min(bt, bl + d) : Math.max(bt, bl - d);
+    if (!manual && bl === 0) {
+      cur.side = ctl.side;
+      cur.height = ctl.height;
+      cur.depth = ctl.depth;
+    }
+    return bl !== bt;
+  };
+  const drive = (): void => {
+    if (raf !== 0 || typeof requestAnimationFrame !== 'function') return;
+    const f = (): void => {
+      raf = 0;
+      const more = stepBlend();
+      apply();
+      if (more) raf = requestAnimationFrame(f);
+    };
+    raf = requestAnimationFrame(f);
+  };
 
   const views = [
     { pos: [0.95, 1.95, 4.6] as [number, number, number], target: [0.06, 1.62, -0.15] as [number, number, number] },
@@ -335,8 +369,16 @@ export default function buildD059(): ModernModel {
       pp.x = mv.x;
       pp.y = mv.y;
       pp.z = 0;
-    } else if (stage === 1 && manual) K.posManual(ctl.side, ctl.height, pp);
-    else K.pos12(tm, pp);
+    } else {
+      K.pos12(tm, pp);
+      if (bl > 0) {
+        // 1·2단계: 같은 조작 값이 같은 식으로 판의 자리를 정한다(0단계는 과자를 옮기는 시범이라 쓰지 않는다)
+        K.posManual(cur.side, cur.height, pm, cur.depth);
+        pp.x += (pm.x - pp.x) * bl;
+        pp.y += (pm.y - pp.y) * bl;
+        pp.z += (pm.z - pp.z) * bl;
+      }
+    }
     K.solve(pp.x, pp.y, pp.z, pose);
 
     for (let i = 0; i < 3; i++) upperArm[i]!.rotation.z = -pose.th[i]!;
@@ -382,6 +424,7 @@ export default function buildD059(): ModernModel {
     const out: MovementNote[] = [];
     if (stage === 0) {
       out.push({ label: '지금 하는 일', value: DOING[mv.phase]! });
+      out.push({ label: '조작 칸', value: '이 단계는 과자를 옮기는 시범이라 조작 값을 쓰지 않아요. 두 번째·세 번째 단계에서 아래 판을 직접 옮겨 보세요.' });
     } else if (stage === 1) {
       out.push({ label: '뒤쪽 윗팔', value: deg(pose.th[0]!) });
       out.push({ label: '오른쪽 윗팔', value: deg(pose.th[1]!) });
@@ -389,6 +432,9 @@ export default function buildD059(): ModernModel {
       out.push({ label: '판의 높이(조작 범위)', value: `${Math.round(((pose.py - 1) / 0.44) * 100)}%` });
     } else {
       out.push({ label: '막은 회전의 방향', value: '쌍마다 다른 방향, 세 쌍이 함께 세 방향' });
+    }
+    if (stage !== 0 && manual) {
+      out.push({ label: '조작 중', value: `좌우 ${Math.round(ctl.side)}% · 높이 ${Math.round(ctl.height)}% · 앞뒤 ${Math.round(ctl.depth)}%` });
     }
     out.push({ label: '아래 판의 기울기', value: '0°' });
     out.push({
@@ -427,39 +473,57 @@ export default function buildD059(): ModernModel {
     setStage,
     controls: [
       { id: 'side', label: '좌우로 옮긴 아래 판(오른쪽 +)', min: -100, max: 100, step: 10, value: CTL0.side, unit: '%' },
-      { id: 'height', label: '높이 올린 아래 판(가장 낮은 곳 = 0)', min: 0, max: 100, step: 10, value: CTL0.height, unit: '%' }
+      { id: 'height', label: '높이 올린 아래 판(가장 낮은 곳 = 0)', min: 0, max: 100, step: 10, value: CTL0.height, unit: '%' },
+      { id: 'depth', label: '앞뒤로 옮긴 아래 판(앞 +)', min: K.DEPTH_RANGE[0], max: K.DEPTH_RANGE[1], step: 10, value: CTL0.depth, unit: '%' }
     ],
     presets: [
-      { label: '가운데', values: { side: 0, height: 50 } },
-      { label: '오른쪽', values: { side: 100, height: 50 } },
-      { label: '왼쪽', values: { side: -100, height: 50 } },
-      { label: '아래로', values: { side: 0, height: 0 } },
-      { label: '위로', values: { side: 0, height: 100 } }
+      { label: '가운데', values: { side: 0, height: 50, depth: 0 } },
+      { label: '오른쪽', values: { side: 100, height: 50, depth: 0 } },
+      { label: '왼쪽', values: { side: -100, height: 50, depth: 0 } },
+      { label: '아래로', values: { side: 0, height: 0, depth: 0 } },
+      { label: '위로', values: { side: 0, height: 100, depth: 0 } }
     ],
-    controlStage: 1,
     setControl(id: string, v: number): void {
-      if (id !== 'side' && id !== 'height') return;
+      if (id !== 'side' && id !== 'height' && id !== 'depth') return;
       if (!Number.isFinite(v)) return;
-      manual = true;
-      const r = id === 'side' ? K.SIDE_RANGE : K.HEIGHT_RANGE;
+      if (!manual) {
+        // 자동에서 조작으로: 처음 보이는 자세에서 0.4초에 걸쳐 잇는다(아직 한 번도 움직인 적 없으면 바로)
+        manual = true;
+        blLast = nowMs();
+        if (!everUpdated) bl = 1;
+        cur.side = ctl.side;
+        cur.height = ctl.height;
+        cur.depth = ctl.depth;
+      }
+      const r = id === 'side' ? K.SIDE_RANGE : id === 'height' ? K.HEIGHT_RANGE : K.DEPTH_RANGE;
       ctl[id] = Math.min(r[1], Math.max(r[0], v));
+      cur[id] = ctl[id];
+      drive();
       apply();
     },
     resetControls(): void {
       if (!manual) return;
       manual = false;
+      blLast = nowMs();
       ctl.side = CTL0.side;
       ctl.height = CTL0.height;
+      ctl.depth = CTL0.depth;
+      drive();
       apply();
     },
-    isManual: () => manual,
+    // 0단계는 조작 값을 쓰지 않으므로 그 단계에서는 자동으로 본다
+    isManual: () => manual && stage !== 0,
     notes,
     update(dt: number, speed: number): void {
+      everUpdated = true;
       tm += dt * speed;
+      stepBlend();
       apply();
     },
     view: views[0]!,
     dispose(): void {
+      if (raf !== 0 && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+      raf = 0;
       tagRoot.traverse((o) => {
         const s = o as THREE.Sprite;
         if (s.isSprite === true) s.material.map?.dispose();

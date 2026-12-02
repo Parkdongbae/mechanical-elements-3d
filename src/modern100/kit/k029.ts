@@ -292,6 +292,136 @@ export const PHASE_TEXT = [
   '카드가 나와 있음'
 ];
 
+// ───────────── 조작: 손으로 밀어 넣고 떼기 ─────────────
+// 상태는 핀이 길 P 위에서 간 거리 Q 하나. 손이 미는 깊이 h 는 밀대가 들어간 양 s 의 아래 한계(s ≥ h),
+// 되밀림 용수철은 s 를 줄이는 쪽으로 핀을 민다. 핀은 한 길 위를 앞으로는 얼마든지, 뒤로는 마지막으로 내려선 턱의 벽까지만 간다.
+/** 길 위 거리 Q 에서 밀대가 들어간 양 */
+export function sAtQ(Q: number): number {
+  pinAt(Q, _pt);
+  return sOf(_pt[0], _pt[1]);
+}
+/** 손이 밀 수 있는 가장 깊은 곳(= B 에서의 s). 조작 100% */
+export const S_PUSH = sAtQ(QB);
+/** 턱의 벽에 공이 닿는 Q(턱을 내려선 공은 이보다 뒤로 못 간다) */
+export const WALL_Q: number[] = STEP_Q.map((q) => q + RP);
+/** Q 에서 뒤로 갈 수 있는 가장 먼 곳 */
+export function lowQ(Q: number): number {
+  let lo = 0;
+  for (const w of WALL_Q) if (Q >= w - 1e-9) lo = w;
+  return lo;
+}
+function nextVertex(Q: number): number {
+  for (let k = 1; k <= NV; k++) if (PC[k]! > Q + 1e-9) return PC[k]!;
+  return L;
+}
+function prevVertex(Q: number): number {
+  for (let k = NV - 1; k >= 0; k--) if (PC[k]! < Q - 1e-9) return PC[k]!;
+  return 0;
+}
+const E_DIR = 1e-5;
+const DQ_STEP = 0.002;
+/** s 를 줄이는 방향(+1 앞, −1 뒤, 0 없음). 앞이 줄이면 앞을 먼저 */
+function downDir(Q: number, s0: number): number {
+  if (Q < L - 1e-9 && sAtQ(Q + E_DIR) < s0 - 1e-12) return 1;
+  if (Q - lowQ(Q) > 1e-9 && sAtQ(Q - E_DIR) < s0 - 1e-12) return -1;
+  return 0;
+}
+/** s 를 늘리는 방향 */
+function upDir(Q: number, s0: number): number {
+  if (Q < L - 1e-9 && sAtQ(Q + E_DIR) > s0 + 1e-12) return 1;
+  if (Q - lowQ(Q) > 1e-9 && sAtQ(Q - E_DIR) > s0 + 1e-12) return -1;
+  return 0;
+}
+/** 한 걸음 뒤(또는 앞)의 Q. 꼭짓점과 벽에는 정확히 멈춘다 */
+function stepQ(Q: number, dir: number, maxd: number): number {
+  const d = Math.min(maxd, DQ_STEP);
+  let Q2 = Q + dir * d;
+  if (dir > 0) {
+    const v = nextVertex(Q);
+    if (v - Q <= d + 1e-12) Q2 = v;
+  } else {
+    const v = prevVertex(Q);
+    if (Q - v <= d + 1e-12) Q2 = v;
+    const lo = lowQ(Q);
+    if (Q2 < lo) Q2 = lo;
+  }
+  return Q2;
+}
+function bisectS(Qa: number, Qb: number, h: number): number {
+  let a = Qa;
+  let b = Qb;
+  for (let i = 0; i < 50; i++) {
+    const m = (a + b) / 2;
+    if ((sAtQ(m) - h) * (sAtQ(a) - h) > 0) a = m;
+    else b = m;
+  }
+  return (a + b) / 2;
+}
+export interface Rest {
+  Q: number;
+  /** 아직 가는 중(거리가 모자라 멈추지 못함) */
+  moving: boolean;
+  /** 마지막으로 간 방향 */
+  dir: number;
+}
+/** 손이 h 에서 받치고 있을 때, 용수철이 핀을 dist 만큼 밀어 갔을 때의 자리 */
+export function relax(Q0: number, h: number, dist: number): Rest {
+  let Q = Q0;
+  let rem = dist;
+  let last = 0;
+  for (let g = 0; g < 30000; g++) {
+    const s0 = sAtQ(Q);
+    if (s0 <= h + 1e-9) return { Q, moving: false, dir: last };
+    const dir = downDir(Q, s0);
+    if (dir === 0) return { Q, moving: false, dir: last };
+    if (rem <= 1e-12) return { Q, moving: true, dir };
+    const Q2 = stepQ(Q, dir, rem);
+    rem -= Math.abs(Q2 - Q);
+    last = dir;
+    if (sAtQ(Q2) < h - 1e-9) return { Q: bisectS(Q, Q2, h), moving: false, dir };
+    Q = Q2;
+    if (Q >= L - 1e-9) return { Q: 0, moving: false, dir };
+  }
+  return { Q, moving: false, dir: last };
+}
+/** 손이 깊이 h 까지 밀었을 때 핀의 자리(막히면 막힌 곳에서 멈춤) */
+export function pushTo(Q0: number, h: number): number {
+  let Q = Q0;
+  for (let g = 0; g < 30000; g++) {
+    const s0 = sAtQ(Q);
+    if (s0 >= h - 1e-9) return Q;
+    const dir = upDir(Q, s0);
+    if (dir === 0) return Q;
+    const Q2 = stepQ(Q, dir, DQ_STEP);
+    if (sAtQ(Q2) >= h) return bisectS(Q, Q2, h);
+    Q = Q2;
+  }
+  return Q;
+}
+/** 자동 움직임에서 Q 에 처음 닿는 시각 p(손을 놓고 자동으로 돌아갈 때 이어 받는 자리) */
+export function pOfQ(Q: number): number {
+  if (Q <= 1e-9) return 0;
+  let lo = 1;
+  let hi = 8.7;
+  for (let i = 0; i < 60; i++) {
+    const m = (lo + hi) / 2;
+    if (qOf(m) >= Q - 1e-12) hi = m;
+    else lo = m;
+  }
+  return hi;
+}
+/** 핀이 있는 길의 이름 */
+export function wayOf(Q: number): string {
+  if (Q <= 1e-6) return '출발 자리(들어가는 길의 시작)';
+  if (Math.abs(Q - QC) < 1e-6) return '오목한 자리(걸림 자리)';
+  if (Q < QB - 1e-6) return '들어가는 길';
+  if (Math.abs(Q - QB) < 1e-6) return '가장 깊은 모퉁이(B)';
+  if (Q < QC) return '오목한 자리로 가는 길';
+  if (Q < QD - 1e-6) return '두 번째로 미는 길';
+  if (Math.abs(Q - QD) < 1e-6) return '두 번째로 가장 깊은 모퉁이(D)';
+  return '나오는 길';
+}
+
 // ───────────── 누름 판 용수철 ─────────────
 export const LEAF_X0 = 1.89;
 export const LEAF_Y0 = 1.15;

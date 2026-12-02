@@ -1,5 +1,5 @@
 // 068 공기 실린더와 방향 밸브 — 전자석이 밸브 막대를 왼쪽으로 당기면 압축 공기가 왼쪽 방으로 들어가 피스톤이 수레를 밀고, 전기를 끊으면 용수철이 막대를 되돌려 피스톤이 수레를 당긴다. 반대쪽 방의 공기는 배기구로 나간다.
-// 설계표 docs/modern100-sheets/068.md · 식·점의 길·회전체·관은 kit/k068.ts. 모든 움직임은 시각 t 만의 닫힌 식(T = 12 초, 조작 없음).
+// 설계표 docs/modern100-sheets/068.md · 식·점의 길·회전체·관은 kit/k068.ts. 모든 움직임은 시각 t 만의 닫힌 식(T = 12 초). 조작(2026-12-02): 밸브 자리·조임 칸과 빠른 선택(내밀기·당기기·멈춤·천천히).
 // 0단계는 닫힌 겉모습, 1단계는 앞(z = 0)을 자른 전체와 공기의 점, 2단계는 밸브와 짧은 관만 크게. 확대·단순화한 설명 모형이다.
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
@@ -315,8 +315,10 @@ export default function buildD068(): ModernModel {
   needleR.translate(0, 0.8, -0.14);
   const needleL = K.revX([[-0.635, 0], [-0.75, 0.035], [-1.22, 0.035], [-1.22, 0.065], [-1.28, 0.065], [-1.28, 0]], 0, 2 * PI, 24);
   needleL.translate(0, 0.8, -0.14);
-  cutG.add(named(mesh(needleR, matNeedle), 'needleR'), named(mesh(needleL, matNeedle), 'needleL'));
-  addTip('tipNeedleHead', cutG, -1.25, 0.8, -0.075);
+  const needleRM = named(mesh(needleR, matNeedle), 'needleR');
+  const needleLM = named(mesh(needleL, matNeedle), 'needleL');
+  cutG.add(needleRM, needleLM);
+  addTip('tipNeedleHead', needleLM, -1.25, 0.8, -0.075);
 
   // ── 밸브 쪽 지시선 끝 ──
   addTip('tipValve', cutG, 1.0, 1.4, 0.005);
@@ -501,6 +503,7 @@ export default function buildD068(): ModernModel {
     pz: number;
     vis?: (d: K.Drive) => boolean;
   }
+  let coilOn = false; // 전자석이 당기는 중인가(자동은 0.8~6.4초, 조작은 밸브 막대가 전자석 쪽으로 가 있을 때)
   const TAGS: TagDef[] = [
     { stage: 0, text: '공기 실린더', target: 'tipBarrelLook', k: 0.85, px: -1.15, py: 3.0, pz: 0.2 },
     { stage: 0, text: '피스톤 막대', target: 'tipRodLook', k: 0.85, px: (d) => 0.12 + 0.25 * d.x, py: 2.98, pz: 0.2 },
@@ -530,7 +533,7 @@ export default function buildD068(): ModernModel {
     { stage: 2, text: '왼쪽 배기', target: 'tipExL', k: 0.5, px: -0.36, py: 0.56, pz: 0 },
     { stage: 2, text: '오른쪽 배기', target: 'tipExR', k: 0.5, px: 1.02, py: 0.6, pz: 0 },
     { stage: 2, text: '배기 조절 나사', target: 'tipNeedleHead', k: 0.5, px: -1.0, py: 0.6, pz: 0 },
-    { stage: 2, text: '전자석이 당기는 힘', target: null, k: 0.45, px: -1.72, py: 0.78, pz: 0.05, vis: (d) => d.c >= 0.8 && d.c < 6.4 },
+    { stage: 2, text: '전자석이 당기는 힘', target: null, k: 0.45, px: -1.72, py: 0.78, pz: 0.05, vis: () => coilOn },
     { stage: 2, text: '용수철이 미는 힘', target: null, k: 0.42, px: (d) => -1.02 + d.sigma, py: 1.36, pz: 0.05 }
   ];
   const noLeader = named(new THREE.Group(), 'noLeader');
@@ -548,7 +551,112 @@ export default function buildD068(): ModernModel {
   let tm = 0;
   let stage = 0;
   const drv = K.newDrive();
+  const drvA = K.newDrive();
   const tmpM = new THREE.Matrix4();
+
+  // ───────────── 조작(2026-12-02): 밸브 막대의 자리 · 배기 조임 ─────────────
+  // 자동 움직임의 식은 그대로 두고, 조작 중에는 같은 부품(밸브 막대 σ·피스톤 x·두 방의 압력과 공기의 양)을 아래 식으로 이어 간다.
+  //  · 열린 폭 wL·wR 은 자동과 같은 식, 공기의 양 mA=pA·LA, mB=pB·LB(압력은 바깥 공기 = 1, 6 = 공급 압력)
+  //  · 들어옴 쪽 방: dm/dt = KIN·o·(6−p), 배기 쪽 방: dm/dt = −KEX·o·thr·max(0, p−1)  (o = 열린 폭/.12)
+  //  · 피스톤: 알짜힘 F = pA − κpB − (1−κ)(막대 끝 바깥 공기), 속도 v = clamp(GP·F, ±VMAX), 끝(0~1.10)에서 멈춤
+  //  · 조임 u: 나사 끝이 안쪽 벽으로 .055u 다가가 틈이 .095 → .095−.055u, 배기 통로 thr = (1 − .58u)²(정한 값, 틈의 비율의 제곱)
+  const KIN = 1.2;
+  const KEX = 1.5;
+  const GP = 0.6;
+  const VMAX = 0.65;
+  const KAPPA = 5 / 6;
+  const KMA = (12 * K.DS) / 7.2;
+  const KMB = (10 * K.DS) / 7.2;
+  const X_MAX = 1.1;
+  const ctl = { valve: 0, tight: 0 };
+  let manual = false;
+  const st = { sigma: 0.15, x: 0, mA: 0.12, mB: 7.32, cumIN: 0, cumEA: 0, cumEB: 0, u: 0, fl: 0, v: 0 };
+  const off = { sigma: 0.15, x: 0, pA: 1, pB: 6, u: 0 };
+  const shift = { inn: 0, ea: 0, eb: 0 };
+  let tB = -1;
+  const BLEND = 0.6;
+  let uShow = 0; // 보이는 조임(0~1)
+  const sigT = (): number => 0.15 - (0.3 * ctl.valve) / 100;
+  const wBlend = (): number => (tm - tB < BLEND ? 1 - K.sm((tm - tB) / BLEND) : 0);
+  const fillDerived = (D: K.Drive, sigma: number, x: number, pA: number, pB: number): void => {
+    D.sigma = sigma;
+    D.x = x;
+    D.pA = pA;
+    D.pB = pB;
+    D.LA = 0.12 + x;
+    D.LB = 1.22 - x;
+    D.MA = KMA * (pA * D.LA - 0.12);
+    D.MB = KMB * (pB * D.LB - 7.32);
+    D.wL = Math.max(0, Math.min(0.12, -sigma - 0.03));
+    D.wR = Math.max(0, Math.min(0.12, sigma - 0.03));
+    D.eOn = (0.15 - sigma) / 0.3;
+  };
+  /** 지금 보이는 모든 값 drv(자동이거나 조작, 조작에서 돌아오는 순간의 이음) */
+  const pose = (): void => {
+    K.drive(tm, drvA);
+    const D = drv;
+    if (manual) {
+      fillDerived(D, st.sigma, st.x, st.mA / (0.12 + st.x), st.mB / (1.22 - st.x));
+      D.cumIN = st.cumIN;
+      D.cumEA = st.cumEA;
+      D.cumEB = st.cumEB;
+      D.flow = st.fl > 0.01;
+      D.mv = st.v > 0.01 ? 1 : st.v < -0.01 ? -1 : 0;
+      uShow = st.u;
+      coilOn = st.sigma < 0.149 && sigT() <= st.sigma + 1e-9;
+    } else {
+      const w = wBlend();
+      fillDerived(D, drvA.sigma + (off.sigma - drvA.sigma) * w, drvA.x + (off.x - drvA.x) * w, drvA.pA + (off.pA - drvA.pA) * w, drvA.pB + (off.pB - drvA.pB) * w);
+      D.cumIN = drvA.cumIN + shift.inn;
+      D.cumEA = drvA.cumEA + shift.ea;
+      D.cumEB = drvA.cumEB + shift.eb;
+      D.flow = drvA.flow;
+      D.mv = drvA.mv;
+      uShow = off.u * w;
+      coilOn = drvA.c >= 0.8 && drvA.c < 6.4;
+    }
+    D.c = drvA.c;
+    D.n = drvA.n;
+  };
+  /** 조작 중 한 걸음(조작 값이 그대로면 시각과 조작 값만으로 이어진다) */
+  const stepPhys = (dt: number): void => {
+    const n = Math.min(2000, Math.max(1, Math.ceil(dt * 240)));
+    const h = dt / n;
+    let moved = 0;
+    for (let i = 0; i < n; i++) {
+      const wL = Math.max(0, Math.min(0.12, -st.sigma - 0.03));
+      const wR = Math.max(0, Math.min(0.12, st.sigma - 0.03));
+      const oL = wL / 0.12;
+      const oR = wR / 0.12;
+      const gf = 1 - 0.58 * st.u;
+      const thr = gf * gf;
+      const LA = 0.12 + st.x;
+      const LB = 1.22 - st.x;
+      const pA = st.mA / LA;
+      const pB = st.mB / LB;
+      const dmA = oL * KIN * Math.max(0, 6 - pA) - oR * KEX * thr * Math.max(0, pA - 1);
+      const dmB = oR * KIN * Math.max(0, 6 - pB) - oL * KEX * thr * Math.max(0, pB - 1);
+      const F = pA - KAPPA * pB - (1 - KAPPA);
+      const v0 = Math.max(-VMAX, Math.min(VMAX, GP * F));
+      const nx = Math.max(0, Math.min(X_MAX, st.x + v0 * h));
+      st.v = (nx - st.x) / h;
+      st.x = nx;
+      st.mA += dmA * h;
+      st.mB += dmB * h;
+      const dMA = KMA * dmA * h;
+      const dMB = KMB * dmB * h;
+      if (oL > 0) {
+        st.cumIN += dMA;
+        st.cumEB -= dMB;
+      }
+      if (oR > 0) {
+        st.cumIN += dMB;
+        st.cumEA -= dMA;
+      }
+      moved += Math.abs(dMA) + Math.abs(dMB);
+    }
+    st.fl = moved / dt;
+  };
   const pt: [number, number] = [0, 0];
   const cBlue = new THREE.Color(BLUE);
   const cOrange = new THREE.Color(ORANGE);
@@ -617,7 +725,9 @@ export default function buildD068(): ModernModel {
           put(dots, i++, sgn * (0.6 + e), VY, Z, e >= -K.JOIN ? w / 0.12 : 0, cOrange);
         } else if (e <= path.len) {
           path.at(e, pt);
-          put(dots, i++, pt[0], pt[1], Z, K.cl01((path.len - e) / 0.1) * K.cl01(w / 0.12), cOrange); // 닫힌 배기 길에는 멈춘 점을 남기지 않는다
+          // 닫힌 배기 길에는 멈춘 점을 남기지 않는다. 조임이 클수록 나사 끝(y .80)을 지나는 점이 작아진다
+          const squeeze = 1 - 0.9 * uShow * K.sm(1 - Math.abs(pt[1] - 0.8) / 0.07);
+          put(dots, i++, pt[0], pt[1], Z, K.cl01((path.len - e) / 0.1) * K.cl01(w / 0.12) * squeeze, cOrange);
         } else put(dots, i++, 0, 0, Z, 0, cOrange);
       }
     };
@@ -658,8 +768,10 @@ export default function buildD068(): ModernModel {
   };
 
   const apply = (): void => {
-    K.drive(tm, drv);
+    pose();
     const D = drv;
+    needleRM.position.x = -0.055 * uShow;
+    needleLM.position.x = 0.055 * uShow;
     cart.position.x = D.x;
     rodLook.position.x = D.x;
     pistonRoot.position.x = D.x;
@@ -683,7 +795,7 @@ export default function buildD068(): ModernModel {
     rightAir.set(lenR);
     rightAir.grp.position.set(-1.6 + D.x + lenR, AX + 0.17, 0.05);
     const f2 = stage === 2;
-    coilF.grp.visible = f2 && D.c >= 0.8 && D.c < 6.4;
+    coilF.grp.visible = f2 && coilOn;
     coilF.set(0.22);
     coilF.grp.position.set(-1.68 + D.sigma, VY, 0.05);
     springF.grp.visible = f2;
@@ -724,6 +836,10 @@ export default function buildD068(): ModernModel {
     const out: MovementNote[] = [];
     out.push({ label: '밸브 막대', value: D.sigma < -0.03 ? '전자석 쪽' : D.sigma > 0.03 ? '용수철이 민 쪽' : '가운데: 닫힘' });
     out.push({ label: '피스톤', value: D.mv > 0 ? '나오는 중' : D.mv < 0 ? '들어가는 중' : '멈춤' });
+    if (manual) {
+      out.push({ label: '피스톤이 나온 정도', value: `${Math.round((100 * D.x) / X_MAX)}%` });
+      out.push({ label: '배기 조임', value: `${Math.round(100 * uShow)}%(조일수록 배기가 느려 피스톤이 천천히 움직여요)` });
+    }
     if (stage === 1) {
       out.push({ label: '왼쪽 방 압력', value: `${(D.pA - 1).toFixed(1)}기압(바깥보다)` });
       out.push({ label: '오른쪽 방 압력', value: `${(D.pB - 1).toFixed(1)}기압(바깥보다)` });
@@ -740,7 +856,10 @@ export default function buildD068(): ModernModel {
     out.push({ label: '메모', value: '움직이는 실린더에 손이 끼이거나 세게 맞을 수 있어요. 전기를 꺼도 압력이 남아 갑자기 움직일 수 있어요. 움직이는 곳에 손을 넣지 마세요. 고치는 사람은 공기 공급을 끊고 남은 압력도 빼요.' });
     out.push({ label: '메모', value: '절대 압력과 바깥보다 높은 압력은 달라요. 모형의 6은 바깥보다 5기압 높은 값이에요. 온도와 작은 누출은 빼고, 압력에 부피를 곱해 공기의 양을 비교했어요. 힘은 지름 4cm의 실린더와 1기압을 100kPa로 정해 계산했어요.' });
     if (stage === 1) {
-      out.push({ label: '메모', value: '초록은 왼쪽 공기, 짙은 초록은 오른쪽 공기가 피스톤을 미는 힘이에요. 마찰과 수레를 움직이는 힘, 막대를 미는 바깥 공기는 화살표로 그리지 않았어요. 관 속 공기는 생략하고 배기 나사를 고정했어요.' });
+      out.push({ label: '메모', value: `초록은 왼쪽 공기, 짙은 초록은 오른쪽 공기가 피스톤을 미는 힘이에요. 마찰과 수레를 움직이는 힘, 막대를 미는 바깥 공기는 화살표로 그리지 않았어요. 관 속 공기는 생략하고 ${manual ? '배기 나사는 조임 칸으로만 움직여요.' : '배기 나사를 고정했어요.'}` });
+    }
+    if (manual) {
+      out.push({ label: '메모', value: '밸브 칸으로 막대를 직접 옮겼어요. 전자석 쪽 끝은 전기를 넣은 자리와 같고, 가운데는 두 길이 모두 닫혀 두 방의 공기가 갇혀요. 갇힌 공기가 눌리거나 늘어 피스톤이 조금 더 가다 멈출 수 있어요. 공기가 드나드는 빠르기와 조임의 효과는 정한 값이에요.' });
     }
     if (stage === 2) {
       out.push({ label: '메모', value: '가운데의 닫힌 폭과 구멍의 모양은 제품마다 달라요. 다른 밸브는 바뀌는 순간에 길이 잠시 겹칠 수도 있어요.' });
@@ -756,9 +875,66 @@ export default function buildD068(): ModernModel {
       { id: 'valve', label: '밸브 막대', hint: '전자석과 용수철이 밸브 막대를 옮겨요. 가운데에서는 두 방으로 가는 길이 모두 닫혀요.', view: { pos: [-0.45, 1.35, 3.85], target: [-0.45, 1.1, -0.1] } }
     ],
     setStage,
+    controls: [
+      { id: 'valve', label: '밸브 자리', min: 0, max: 100, step: 1, value: 0, unit: '%' },
+      { id: 'tight', label: '조임 정도', min: 0, max: 100, step: 1, value: 0, unit: '%' }
+    ],
+    presets: [
+      { label: '내밀기', values: { valve: 100, tight: 0 } },
+      { label: '당기기', values: { valve: 0, tight: 0 } },
+      { label: '멈춤', values: { valve: 50, tight: 0 } },
+      { label: '천천히', values: { valve: 100, tight: 80 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'valve' && id !== 'tight') return;
+      const val = Math.max(0, Math.min(100, v));
+      if (!manual) {
+        // 자동에서 넘어오는 순간: 피스톤·압력·점은 지금 보이는 값에서 이어 간다
+        pose();
+        st.sigma = drv.sigma;
+        st.x = drv.x;
+        st.mA = drv.pA * drv.LA;
+        st.mB = drv.pB * drv.LB;
+        st.cumIN = drv.cumIN;
+        st.cumEA = drv.cumEA;
+        st.cumEB = drv.cumEB;
+        // 건드리지 않은 칸도 화면에 보이는 처음 값(밸브 자리 0 = 용수철 쪽, 조임 0)으로 맞춘다. 피스톤·압력·점은 그대로 이어진다
+        ctl.valve = 0;
+        ctl.tight = 0;
+        st.sigma = sigT();
+        st.u = 0;
+        st.fl = 0;
+        st.v = 0;
+        manual = true;
+      }
+      ctl[id] = val;
+      if (id === 'valve') st.sigma = sigT();
+      else st.u = val / 100;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      pose();
+      off.sigma = drv.sigma;
+      off.x = drv.x;
+      off.pA = drv.pA;
+      off.pB = drv.pB;
+      off.u = uShow;
+      shift.inn = drv.cumIN - drvA.cumIN;
+      shift.ea = drv.cumEA - drvA.cumEA;
+      shift.eb = drv.cumEB - drvA.cumEB;
+      manual = false;
+      ctl.valve = 0;
+      ctl.tight = 0;
+      tB = tm;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      const h = dt * speed;
+      tm += h;
+      if (manual && h > 0) stepPhys(h);
       apply();
     },
     view: { pos: [0.45, 2.0, 5.95], target: [0, 1.55, -0.1] },

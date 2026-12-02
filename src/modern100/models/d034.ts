@@ -1,6 +1,6 @@
 // 034 전기차 모터의 도는 자기장 — 세 묶음 코일의 전류를 1/3 주기씩 늦춰 가며 바꾸면 합친 자기장은 크기가 같은 채 돌고,
 // 가운데 자석 회전자가 그 자기장을 30° 뒤에서 같은 빠르기로 따라 돈다. 설계표 docs/modern100-sheets/034.md · 식과 코일·회전자는 kit/k034.ts.
-// 모든 움직임은 W = ω·t (ω = 2π·f/200) 하나만의 닫힌 식. 0·2단계는 f = 50(12초에 3바퀴), 1단계만 조작 값 f 를 쓴다.
+// 모든 움직임은 W = ω·t (ω = 2π·f/200) 하나만의 닫힌 식. 자동은 f = 50(12초에 3바퀴), 조작 값 f 는 모든 단계에서 같은 식으로 쓴다.
 // 좌표: 오른쪽 +x, 위 +y, 보는 사람 쪽 +z. 각은 +x 가 0°, 시계 반대 방향이 +. 코일 축 A 0°·B 120°·C 240°(C 의 짝은 60°).
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
@@ -377,7 +377,7 @@ export default function buildD034(): ModernModel {
   let tm = 0;
   let stage = 0;
   let manual = false;
-  const curW = (): number => K.omega(stage === 1 ? ctl.f : F_AUTO) * tm;
+  const curW = (): number => K.omega(ctl.f) * tm;
   let curNow: [number, number, number] = [1, -0.5, -0.5];
   function curI(k: number): number {
     return curNow[K.PHASE_OF_TOOTH[k]!]!;
@@ -390,10 +390,10 @@ export default function buildD034(): ModernModel {
     curNow = cur;
     const [iA, iB, iC] = cur;
     shaft0G.visible = true;
-    shaft0G.rotation.z = K.rotorAngle(K.omega(F_AUTO) * tm);
+    shaft0G.rotation.z = th;
 
     if (stage === 0) {
-      dotsAt(K.omega(F_AUTO) * tm, tm);
+      dotsAt(W, tm);
     }
     if (stage === 1) {
       K.setStatorCurrents(stator1, iA, iB, iC);
@@ -454,10 +454,6 @@ export default function buildD034(): ModernModel {
 
   const setStage = (n: number): void => {
     stage = Math.max(0, Math.min(2, Math.round(n)));
-    if (stage !== 1) {
-      manual = false;
-      ctl.f = F_AUTO;
-    }
     lookG.visible = stage === 0;
     insideG.visible = stage === 1;
     sumG.visible = stage === 2;
@@ -480,7 +476,7 @@ export default function buildD034(): ModernModel {
   };
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
-    const f = stage === 1 ? ctl.f : F_AUTO;
+    const f = ctl.f;
     out.push({ label: '전류가 되풀이되는 빠르기', value: `1초에 ${f}번` });
     out.push({ label: '자석이 도는 빠르기(2극 모형)', value: `1초에 ${f}바퀴` });
     if (stage === 1) {
@@ -528,7 +524,6 @@ export default function buildD034(): ModernModel {
       { label: '보통', values: { freq: 50 } },
       { label: '빠르게', values: { freq: 100 } }
     ],
-    controlStage: 1,
     setControl(id: string, value: number): void {
       if (id !== 'freq') return;
       manual = true;

@@ -500,11 +500,136 @@ export default function buildD022(): ModernModel {
   const cur = { i: 0, d: 0 };
   const M4 = new THREE.Matrix4();
 
+  // ── 조작(음량·높이) ──
+  // 조작 중에는 전류 i = 음량 A · iOf(위상 ph) 로, 위상 ph 는 (높이 r)배의 빠르기로 쌓아 간다(바꿀 때 위상이 이어져 튀지 않는다).
+  // 소리가 나가는 공기는 떨림판의 지난 값을 그대로 지연해서 쓴다(ξ = AMP·i(t − 거리/0.55)): 기록 ring 에 1/60 초마다 i 를 적는다.
+  // 자동 상태로 돌아갈 때도 A = r = 1 로 부드럽게 간 뒤 기록이 모두 자동 값으로 바뀐 5 초 뒤에 닫힌 식(tm = ph)으로 돌아간다.
+  const SH = 1 / 60;
+  const NH = 300;
+  const TAU = 0.3; // 음량·높이가 바뀌는 데 걸리는 시간 상수(초, 실제 시간)
+  let manual = false;
+  let useHist = false;
+  let settleT = 0;
+  let ph = 0;
+  let acur = 1;
+  let rcur = 1;
+  let aTgt = 1;
+  let rTgt = 1;
+  let acc = 0;
+  let tmg = 0;
+  let nIdx = 0;
+  let phC = 0;
+  let srcC = 0;
+  const ring = new Float32Array(NH);
+  const evT: number[] = [];
+  const evD: boolean[] = [];
+  const evA: number[] = [];
+  const rIdx = (k: number): number => ((k % NH) + NH) % NH;
+  const isEven = (k: number): boolean => ((k % 2) + 2) % 2 === 0;
+  const computeCur = (): void => {
+    phC = ph + rcur * acc;
+    srcC = acur * K.iOf(phC);
+  };
+  const seedHist = (): void => {
+    ph = tm;
+    tmg = tm;
+    acc = 0;
+    acur = 1;
+    rcur = 1;
+    aTgt = 1;
+    rTgt = 1;
+    nIdx = NH;
+    for (let j = 0; j < NH; j++) ring[rIdx(nIdx - j)] = K.iOf(tm - j * SH);
+    evT.length = 0;
+    evD.length = 0;
+    evA.length = 0;
+    // 자동 식의 빽빽한 곳은 위상 0, 성긴 곳은 위상 1 (mod 2) 에서 나온 물결이다
+    for (let te = Math.floor(tm - 4.8); te <= tm; te++) {
+      evT.push(te);
+      evD.push(isEven(te));
+      evA.push(1);
+    }
+    settleT = 0;
+    useHist = true;
+    computeCur();
+  };
+  const stepHist = (dt: number, speed: number): void => {
+    const kk = 1 - Math.exp(-Math.min(dt, 0.5) / TAU);
+    acur += (aTgt - acur) * kk;
+    rcur += (rTgt - rcur) * kk;
+    const sim = dt * speed;
+    if (sim > 0) {
+      acc += sim;
+      let guard = 0;
+      while (acc >= SH && guard++ < 900) {
+        acc -= SH;
+        const p0 = ph;
+        ph += rcur * SH;
+        tmg += SH;
+        nIdx++;
+        ring[rIdx(nIdx)] = acur * K.iOf(ph);
+        for (let k = Math.floor(p0) + 1; k <= Math.floor(ph); k++) {
+          const fr = (k - p0) / (ph - p0);
+          evT.push(tmg - SH + fr * SH);
+          evD.push(isEven(k));
+          evA.push(acur);
+        }
+      }
+      if (guard >= 900) acc = 0;
+    }
+    while (evT.length > 0 && tmg + acc - evT[0]! > 4.8) {
+      evT.shift();
+      evD.shift();
+      evA.shift();
+    }
+    computeCur();
+    if (!manual) {
+      if (Math.abs(rcur - 1) < 1e-3 && Math.abs(acur - 1) < 1e-3) {
+        acur = 1;
+        rcur = 1;
+        settleT += Math.max(0, sim);
+      } else settleT = 0;
+      if (settleT >= 5) {
+        useHist = false;
+        tm = phC;
+        settleT = 0;
+      }
+    }
+  };
+  /** 지금보다 tau 초 전에 떨림판이 낸 전류 */
+  const valueAt = (tau: number): number => {
+    if (tau <= 0) return srcC;
+    const af = acc / SH;
+    const pos = nIdx + af - tau / SH;
+    if (pos >= nIdx) {
+      const w = af > 1e-9 ? Math.min(1, (pos - nIdx) / af) : 0;
+      return ring[rIdx(nIdx)]! * (1 - w) + srcC * w;
+    }
+    const lo = Math.max(pos, nIdx - NH + 2);
+    const k = Math.floor(lo);
+    const w = lo - k;
+    return ring[rIdx(k)]! * (1 - w) + ring[rIdx(k + 1)]! * w;
+  };
+  /** 조작 중 빽빽한(성긴) 물결의 x: 떨림판을 떠난 때에서 0.55 의 빠르기로 나아간 자리. 창(0.45~1.45) 안에서 가장 앞선 것 */
+  const waveX = (dense: boolean): number => {
+    const now = tmg + acc;
+    let best = NaN;
+    if (acur < 0.1) return best; // 거의 끔: 빽빽·성긴 곳이 없다
+    for (let e = 0; e < evT.length; e++) {
+      if (evD[e] !== dense || evA[e]! < 0.03) continue;
+      const x = -0.42 + K.WAVE_V * (now - evT[e]!);
+      if (x > 0.45 && x < 1.45 && (Number.isNaN(best) || x > best)) best = x;
+    }
+    return best;
+  };
+
   const applyAir = (t: number): void => {
     let mi = 0;
+    const gate = Math.min(1, acur / 0.1);
     for (let k = 0; k < N_AIR; k++) {
       const h = homes[k]!;
-      const x = h.x + K.xi(h.x, t);
+      // 음량이 거의 0 이면(끔) 이미 나간 물결의 남은 떨림도 부드럽게 0 으로 줄여 공기 알갱이가 제자리에 서게 한다(전체에 같은 비율이라 순서는 안 바뀐다)
+      const x = h.x + (useHist ? gate * K.AMP * valueAt(Math.max(0, h.x + 0.42) / K.WAVE_V) : K.xi(h.x, t));
       if (h.mark) {
         M4.makeScale(0, 0, 0); // 파란 자리는 표시 알갱이로 바뀐다(개수는 그대로)
         airDots.setMatrixAt(k, M4);
@@ -521,17 +646,17 @@ export default function buildD022(): ModernModel {
 
   const applyStrip = (t: number): void => {
     for (let i = 0; i < STRIP_N; i++) {
-      const yc = K.stripY(stripXs[i]!, t);
+      const yc = useHist ? 0.34 + 0.14 * acur * K.iOf(phC + (rcur * (stripXs[i]! - 1.05)) / 0.45) : K.stripY(stripXs[i]!, t);
       stripPos[(i * 2) * 3 + 1] = yc - 0.008;
       stripPos[(i * 2 + 1) * 3 + 1] = yc + 0.008;
     }
     (stripGeo.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true;
-    waveDot.position.set(1.05, K.stripY(1.05, t), -0.05);
+    waveDot.position.set(1.05, useHist ? 0.34 + 0.14 * srcC : K.stripY(1.05, t), -0.05);
   };
 
   const apply = (): void => {
-    const i = K.iOf(tm);
-    const d = K.dOf(tm);
+    const i = useHist ? srcC : K.iOf(tm);
+    const d = useHist ? K.AMP * srcC : K.dOf(tm);
     cur.i = i;
     cur.d = d;
     moverW.position.x = d;
@@ -577,13 +702,13 @@ export default function buildD022(): ModernModel {
         w.position.set(tipX + (i > 0 ? 0.16 : -0.16), AXIS + 0.32 + 0.11, 0.1);
         vis = vis && fShow;
       } else if (vis && def.dense === true) {
-        const x = K.denseX(tm);
-        w.position.x = x;
-        vis = vis && !K.edgeHide(x);
+        const x = useHist ? waveX(true) : K.denseX(tm);
+        if (!Number.isNaN(x)) w.position.x = x;
+        vis = vis && !Number.isNaN(x) && !K.edgeHide(x);
       } else if (vis && def.sparse === true) {
-        const x = K.sparseX(tm);
-        w.position.x = x;
-        vis = vis && !K.edgeHide(x);
+        const x = useHist ? waveX(false) : K.sparseX(tm);
+        if (!Number.isNaN(x)) w.position.x = x;
+        vis = vis && !Number.isNaN(x) && !K.edgeHide(x);
       } else if (def.followD === true) {
         w.position.x = def.x + d;
       }
@@ -610,6 +735,15 @@ export default function buildD022(): ModernModel {
     const out: MovementNote[] = [];
     out.push({ label: '전류', value: ai < 0.03 ? '거의 0' : i > 0 ? `앞으로 미는 방향 ${pc}%` : `뒤로 미는 방향 ${pc}%` });
     out.push({ label: '떨림판', value: ai < 0.03 ? '가운데' : i > 0 ? `가운데에서 앞으로 ${pc}%` : `뒤로 ${pc}%` });
+    if (manual) {
+      const vp = Math.round(100 * aTgt);
+      const rp = Math.round(100 * rTgt);
+      out.push({
+        label: '음량',
+        value: vp === 0 ? '끔 — 전류가 0이라 떨림판이 멈추고, 공기 알갱이도 제자리에 서요' : `${vp}% — 전류가 클수록 코일이 받는 힘과 떨림 폭이 커요`
+      });
+      out.push({ label: '높이', value: `전류 방향이 바뀌는 빠르기 ${rp}% — 빠를수록 높은 소리, 물결 사이가 가까워요` });
+    }
     if (stage === 2) out.push({ label: '위쪽 단면의 전류', value: i > 0.03 ? '⊙ 나오는 방향' : i < -0.03 ? '⊗ 들어가는 방향' : '거의 0' });
     out.push({
       label: '원리',
@@ -632,9 +766,39 @@ export default function buildD022(): ModernModel {
       { id: 'force', label: '코일이 받는 힘', hint: '전류 표시 ⊙와 ⊗가 바뀌면 코일이 받는 빨간 힘도 반대로 바뀌는지 보세요.', view: { pos: [-1.3, 1.72, 2.45], target: [-1.49, 1.55, 0] } }
     ],
     setStage,
+    controls: [
+      { id: 'vol', label: '음량', min: 0, max: 100, step: 5, value: 100, unit: '%' },
+      { id: 'pitch', label: '높이', min: 40, max: 120, step: 10, value: 100, unit: '%' }
+    ],
+    presets: [
+      { label: '조용히', values: { vol: 25, pitch: 100 } },
+      { label: '크게', values: { vol: 100, pitch: 100 } },
+      { label: '낮은 소리', values: { vol: 80, pitch: 50 } },
+      { label: '높은 소리', values: { vol: 80, pitch: 120 } },
+      { label: '끔', values: { vol: 0, pitch: 100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'vol' && id !== 'pitch') return;
+      if (!useHist) seedHist();
+      manual = true;
+      settleT = 0;
+      if (id === 'vol') aTgt = Math.max(0, Math.min(100, v)) / 100;
+      else rTgt = Math.max(40, Math.min(120, v)) / 100;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      manual = false;
+      aTgt = 1;
+      rTgt = 1;
+      settleT = 0;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      if (useHist) stepHist(dt, speed);
+      else tm += dt * speed;
       apply();
     },
     view: { pos: [3.15, 2.55, 4.75], target: [-0.02, 1.52, 0] },

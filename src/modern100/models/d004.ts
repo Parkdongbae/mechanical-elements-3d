@@ -255,7 +255,7 @@ export default function buildD004(): ModernModel {
   const steamVent = dots('steamVent', NV, unitSphere, glow(0xffffff, 1.4));
   const outMat = new THREE.MeshStandardMaterial({ color: 0x8fb4d0, roughness: 0.9, metalness: 0, transparent: true, opacity: 0.8, depthWrite: false });
   const outCount = 5 * 14;
-  const steamOut = dots('steamOut', outCount, unitSphere, outMat);
+  const steamOut = dots('steamOut', outCount * 2, unitSphere, outMat); // 앞 70 = 자동 식, 뒤 70 = 조작 중 나온 김
   for (const m of [bubbles, steamIn, steamVent, steamOut]) g.add(m);
   const outT: number[] = [];
   const outPsi: number[] = [];
@@ -358,6 +358,89 @@ export default function buildD004(): ModernModel {
   let tm = 0;
   let stage = 0;
   const S = K.newState();
+  const A = K.newState(); // 자동 식의 값
+
+  // ───────────── 조작(2026-12-02): 불 세기 ─────────────
+  // 불(fl = 조작값/100)이 증기가 생기는 빠르기를 정한다: 압력비 f 는 (1.6·fl) 쪽으로 오르내리고(올라갈 때 τ 3 초, 내려갈 때 5 초),
+  // f ≥ 1(증기가 미는 힘 ≥ 추의 무게)이면 추가 들려 증기가 나가고 f 가 줄어든다. 추는 f ≤ 0.95 가 되어야 다시 내려앉는다.
+  const F_TOP = 1.6;
+  const TAU_UP = 3;
+  const TAU_DN = 5;
+  const K_VENT = 1.2;
+  const T_LIFT = 0.08;
+  const ctl = { fire: 100 };
+  let manual = false;
+  let fM = 0.62;
+  let hM = 0;
+  let openM = false;
+  let phT = 0;
+  let EM = 0;
+  let eShift = 0;
+  let emitAcc = 0;
+  let emitCnt = 0;
+  let bc = 0; // 이음용 시계(재생 속도와 상관없이 흐름)
+  let bT0 = -1e9;
+  let bDur = 0.4;
+  const off = { f: 0, h: 0, tilt: 0, fl: 1 };
+  const born = new Float64Array(outCount).fill(-1e9);
+  const psiM = new Float64Array(outCount);
+  type NowPhase = K.Phase | 'off';
+  let nowPhase: NowPhase = 'seal';
+  const wBlend = (): number => (bc - bT0 < bDur ? 1 - K.C(K.clamp((bc - bT0) / bDur)) : 0);
+  const manPhase = (): NowPhase => {
+    const fl = ctl.fire / 100;
+    if (hM > 0.0005) return fM >= 1 ? 'rise' : 'fall';
+    if (fM < F_TOP * fl - 0.003) return fM > 0.9 ? 'gapBefore' : 'seal';
+    return fl <= 0.001 ? 'off' : 'low';
+  };
+  /** 지금 보이는 값 S(자동 또는 조작 + 되돌아올 때의 이음) */
+  const pose = (): void => {
+    K.state(tm, A);
+    S.x = A.x;
+    if (manual) {
+      S.f = fM;
+      S.h = hM;
+      S.tilt = ((3 * (hM / K.H_MAX) * Math.sin(phT)) * PI) / 180;
+      S.fl = ctl.fire / 100;
+      S.E = EM + eShift;
+      nowPhase = manPhase();
+    } else {
+      const w = wBlend();
+      S.f = A.f + (off.f - A.f) * w;
+      S.h = A.h + (off.h - A.h) * w;
+      S.tilt = A.tilt + (off.tilt - A.tilt) * w;
+      S.fl = A.fl + (off.fl - A.fl) * w;
+      S.E = A.E + eShift;
+      nowPhase = A.phase;
+    }
+  };
+  /** 한 걸음: 위의 식으로 압력·추·나간 김을 이어 간다(시각과 조작 이력만으로 정해짐) */
+  const stepPhys = (t0: number, dt: number): void => {
+    const n = Math.min(600, Math.max(1, Math.ceil(dt * 240)));
+    const hs = dt / n;
+    const feq = F_TOP * (ctl.fire / 100);
+    for (let i = 0; i < n; i++) {
+      const ts = t0 + (i + 1) * hs;
+      if (fM >= 1) openM = true;
+      else if (fM <= 0.95) openM = false;
+      const ht = openM ? K.H_MAX : 0;
+      hM += (ht - hM) * (1 - Math.exp(-hs / T_LIFT));
+      if (!openM && hM < 1e-4) hM = 0;
+      const hn = hM / K.H_MAX;
+      fM += ((feq - fM) / (feq > fM ? TAU_UP : TAU_DN) - K_VENT * hn * fM) * hs;
+      fM = K.clamp(fM, 0, 1.08);
+      EM += 3 * hn * hs;
+      if (hn > 0.01) phT += (hs * 4 * PI) / 0.745;
+      emitAcc += 30 * hn * hs;
+      while (emitAcc >= 1) {
+        emitAcc -= 1;
+        const idx = emitCnt % outCount;
+        born[idx] = ts;
+        psiM[idx] = 137.5 * DEG * emitCnt;
+        emitCnt++;
+      }
+    }
+  };
 
   const setStage = (i: number): void => {
     const s = Math.max(0, Math.min(2, Math.round(i)));
@@ -381,8 +464,20 @@ export default function buildD004(): ModernModel {
     apply();
   };
 
+  /** 나간 김 한 점(나이 Ag 초, 방향 psi, 크기 배율 wt) */
+  const placeOut = (idx: number, Ag: number, psi: number, wt: number): void => {
+    if (Ag < 0 || Ag > 1.3 || wt <= 0.001) {
+      setDot(steamOut, idx, 0, 0, 0, 0);
+      return;
+    }
+    const dist = 0.3 + 0.45 * (Ag / 1.3);
+    const sz = (0.026 + 0.04 * (Ag / 1.3)) * Math.min(1, Ag / 0.1, (1.3 - Ag) / 0.5) * wt;
+    const zz = -dist * Math.sin(psi);
+    setDot(steamOut, idx, dist * Math.cos(psi), 2.085 + 0.55 * Math.pow(Ag, 1.3), stage === 0 ? zz : -Math.abs(zz), sz);
+  };
+
   const apply = (): void => {
-    K.state(tm, S);
+    pose();
     const { x, f, h, fl } = S;
     weightG.position.set(0, 2.3 + h, 0);
     weightG.rotation.z = S.tilt;
@@ -390,8 +485,8 @@ export default function buildD004(): ModernModel {
     forceG.position.y = 2.3 + h;
     knob.rotation.z = ((PI / 2) * (1 - fl)) / 0.65;
     flames.scale.y = Math.max(0.001, fl);
-    arrDown.visible = stage < 2 && x >= 7.5 && x < 8.1;
-    arrUp.visible = stage < 2 && x >= 10.8 && x < 11.4;
+    arrDown.visible = stage < 2 && !manual && x >= 7.5 && x < 8.1;
+    arrUp.visible = stage < 2 && !manual && x >= 10.8 && x < 11.4;
 
     // 힘 화살표: 길이 = 0.42 × 힘 비(위로 주황), 파랑은 늘 0.42
     const L = F_LEN * f;
@@ -399,17 +494,14 @@ export default function buildD004(): ModernModel {
     fSteam.head.position.y = L - HEAD;
 
     // 나간 김(모든 단계)
+    // 앞 70 = 자동 식(조작 중에는 줄어 사라지고, 돌아오면 다시 커짐), 뒤 70 = 조작 중 추가 들릴 때 나온 김(나이 = tm − 나온 때)
+    const wb = wBlend();
+    const wAuto = manual ? wb : 1 - wb;
+    const wMan = manual ? 1 : wb;
     for (let i = 0; i < outCount; i++) {
-      const A = (((tm - outT[i]!) % K.T) + K.T) % K.T;
-      if (A > 1.3) {
-        setDot(steamOut, i, 0, 0, 0, 0);
-        continue;
-      }
-      const dist = 0.3 + 0.45 * (A / 1.3);
-      const psi = outPsi[i]!;
-      const sz = (0.026 + 0.04 * (A / 1.3)) * Math.min(1, A / 0.1, (1.3 - A) / 0.5);
-      const zz = -dist * Math.sin(psi);
-      setDot(steamOut, i, dist * Math.cos(psi), 2.085 + 0.55 * Math.pow(A, 1.3), stage === 0 ? zz : -Math.abs(zz), sz);
+      const Ag = (((tm - outT[i]!) % K.T) + K.T) % K.T;
+      placeOut(i, Ag, outPsi[i]!, wAuto);
+      placeOut(outCount + i, tm - born[i]!, psiM[i]!, wMan);
     }
     steamOut.instanceMatrix.needsUpdate = true;
     if (stage === 0) return;
@@ -465,14 +557,17 @@ export default function buildD004(): ModernModel {
       out.push({ label: '추의 무게', value: '약 0.98N(추 100g)' });
     }
     let now: string;
-    if (S.phase === 'rise') now = '증기가 미는 힘이 추의 무게보다 커요: 추가 들려요';
-    else if (S.phase === 'fall') now = '증기가 나가 압력이 낮아졌어요: 추가 내려앉아요';
-    else if (S.phase === 'gapBefore') now = '추가 닫혀 압력이 다시 올라가요';
-    else if (S.phase === 'gapAfter') now = '추가 구멍을 막았어요';
-    else if (S.phase === 'low') now = '약불이라 압력이 내려가요';
+    if (nowPhase === 'rise') now = '증기가 미는 힘이 추의 무게보다 커요: 추가 들려요';
+    else if (nowPhase === 'fall') now = '증기가 나가 압력이 낮아졌어요: 추가 내려앉아요';
+    else if (nowPhase === 'gapBefore') now = '추가 닫혀 압력이 다시 올라가요';
+    else if (nowPhase === 'gapAfter') now = '추가 구멍을 막았어요';
+    else if (nowPhase === 'off') now = '불이 꺼져 압력이 천천히 내려가요';
+    else if (nowPhase === 'low') now = '불이 약해 압력이 내려가요';
     else now = '추가 막고 있어 압력이 올라가요';
     out.push({ label: '지금', value: now });
-    if (stage < 2) {
+    if (manual) {
+      out.push({ label: '불', value: ctl.fire <= 0 ? '꺼짐' : `${Math.round(ctl.fire)}%` });
+    } else if (stage < 2) {
       const x = S.x;
       const fire = x >= 7.5 && x < 8.1 ? '센불에서 약불로 줄이는 중' : x >= 8.1 && x < 10.8 ? '약불' : x >= 10.8 && x < 11.4 ? '약불에서 센불로 키우는 중' : '센불';
       out.push({ label: '불', value: fire });
@@ -485,6 +580,7 @@ export default function buildD004(): ModernModel {
           : '증기가 미는 힘은 (바깥보다 높은 압력) × (구멍의 넓이)예요. 이 힘이 추의 무게보다 커지면 추가 들려 증기가 나가고, 압력이 낮아지면 추가 다시 막아요'
     });
     out.push({ label: '메모', value: '안전: 요리할 때 추를 건드리지 마세요. 압력이 다 빠지기 전에는 뚜껑을 열면 안 돼요. 증기에 크게 델 수 있으니 실제 압력솥은 어른이 설명서대로 쓰세요' });
+    if (manual) out.push({ label: '메모', value: '불이 세면 증기가 빨리 생겨 추가 더 자주 들썩이고, 불이 약하면 압력이 낮아 추가 들리지 않아요. 불은 가스레인지 손잡이로 조절해요.' });
     out.push({ label: '메모', value: '증기 구멍이 막힐 때를 대비해 압력솥에는 비상 안전 밸브 같은 장치가 따로 있어요. 종류는 제품마다 달라요' });
     out.push({
       label: '메모',
@@ -503,9 +599,58 @@ export default function buildD004(): ModernModel {
       { id: 'force', label: '두 힘', hint: '주황 화살표는 증기가 미는 힘, 파란 화살표는 추의 무게예요. 어느 쪽이 더 길 때 추가 들리나요?', view: { pos: [0.02, 2.5, 1.55], target: [0.02, 2.39, 0] } }
     ],
     setStage,
+    controls: [{ id: 'fire', label: '불', min: 0, max: 100, step: 1, value: 100, unit: '%' }],
+    presets: [
+      { label: '끔', values: { fire: 0 } },
+      { label: '약불', values: { fire: 35 } },
+      { label: '센불', values: { fire: 100 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id !== 'fire') return;
+      const val = Math.max(0, Math.min(100, v));
+      if (!manual) {
+        // 자동에서 넘어오는 순간: 지금 보이는 압력·추·나간 김에서 그대로 이어 간다
+        pose();
+        fM = S.f;
+        hM = S.h;
+        openM = (S.h > 0.001 && S.f > 0.95) || S.f >= 1;
+        phT = Math.asin(K.clamp(S.h > 1e-4 ? S.tilt / (((3 * (S.h / K.H_MAX)) * PI) / 180) : 0, -1, 1));
+        EM = 0;
+        eShift = S.E;
+        emitAcc = 0;
+        emitCnt = 0;
+        born.fill(-1e9);
+        manual = true;
+        bT0 = bc;
+        bDur = 0.4;
+      }
+      ctl.fire = val;
+      apply();
+    },
+    resetControls(): void {
+      if (!manual) return;
+      pose();
+      off.f = S.f;
+      off.h = S.h;
+      off.tilt = S.tilt;
+      off.fl = S.fl;
+      const eNow = S.E;
+      manual = false;
+      ctl.fire = 100;
+      K.state(tm, A);
+      eShift = eNow - A.E;
+      bT0 = bc;
+      bDur = 0.5;
+      apply();
+    },
+    isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      bc += dt;
+      const h = dt * speed;
+      const t0 = tm;
+      tm += h;
+      if (manual && h > 0) stepPhys(t0, h);
       apply();
     },
     view: { pos: [1.2, 2.5, 5.0], target: [0, 1.3, 0] },

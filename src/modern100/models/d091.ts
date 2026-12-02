@@ -1,5 +1,6 @@
 // 091 캡슐 뽑기 기계 — 동전이 걸쇠를 들어 걸림 턱을 지나가게 하고, 손잡이의 작은 기어가 구멍 난 원판을 한 칸 돌려 캡슐 하나를 출구로 옮긴다.
-// 설계표 docs/modern100-sheets/091.md · 식은 kit/k091.ts. 모든 움직임은 시각 t 만의 닫힌 식(T = 15 초, 조작 없음).
+// 설계표 docs/modern100-sheets/091.md · 식은 kit/k091.ts. 자동 움직임은 시각 t 만의 닫힌 식(T = 15 초).
+// 조작(2026-12-02): 「동전 넣기」와 「손잡이 돌린 각」. 동전 없이는 26°에서 막히고, 동전이 있어야 한 바퀴에 캡슐 하나가 나온다.
 // 좌표: 원판 중심 (0, 0), 위에서 본 각 a 의 점은 (r cos a, −r sin a)(x, z). 동전 장치는 손잡이 중심 M = (0, 1.38875) 에서 잰 (x, y) 와 세계 z.
 // 동전은 실제 동전의 무늬가 없는 장난감 동전이다. 동전 없이 작동시키거나 다른 물건을 쓰는 방법은 어디에도 없다.
 import * as THREE from 'three';
@@ -520,6 +521,9 @@ export default function buildD091(): ModernModel {
     return m;
   };
   const capX = mkCap('capExit');
+  // 조작: 앞 바퀴에서 나온 캡슐이 아직 가는 중에 다음 바퀴의 캡슐이 구멍에서 나올 수 있어 둘을 번갈아 쓴다(자동 움직임에서는 늘 숨김)
+  const capX2 = mkCap('capExit2');
+  capX2.visible = false;
   const capH = [mkCap('capHole1'), mkCap('capHole2'), mkCap('capHole3')];
   const capW = [mkCap('capWait1'), mkCap('capWait2'), mkCap('capWait3')];
   const capNew = mkCap('capNew');
@@ -985,7 +989,351 @@ export default function buildD091(): ModernModel {
     m.visible = size > 1e-4;
   };
 
+  // ───────────── 조작: 동전 넣기 · 손잡이 돌리기 (2026-12-02) ─────────────
+  // 자동 움직임과 같은 부품·같은 식(손잡이 −θ, 원판 +θ/5, 두 걸쇠의 표, 공의 두 접촉과 중력 6의 떨어짐)을 쓰되,
+  // 시각 c 대신 「이 한 바퀴에서 손잡이가 돈 각 φ」와 「사건이 일어난 뒤의 시간」으로 정한다.
+  //  · 동전이 없으면 φ 는 26°에서 막힌다(걸림 턱의 벽이 주황 걸쇠에 막힘). 동전이 있으면 225.5°까지 가서 동전이 통으로 떨어지고 360°까지 돈다.
+  //  · 거꾸로는 처음 43°(톱니바퀴가 매끈한 구간) 안에서만 돌아온다. 그 뒤에는 톱니와 걸쇠가 막아 앞으로만 돈다.
+  //  · 한 바퀴를 마치면(φ = 360°, 모습은 0°와 같다) 원판이 한 칸 돌아 캡슐 하나가 나온다. 다음 바퀴에는 다시 동전이 있어야 한다.
+  const RATE = 270; // 손잡이가 돌아가는 가장 빠른 속도(도/초)
+  const JUMP = 12; // 막대를 끌 때 한 번에 바로 따라가는 각(도)
+  const REFILL_DELAY = 0.3;
+  const REFILL_T = 0.8;
+  const SEAT_T = 1.3; // 동전이 자리에 들어앉기까지(자동: c 2.5 → 3.8)
+  let manual = false;
+  let mt = 0;
+  let blendT = 0.35;
+  const BLEND = 0.35;
+  const M = {
+    phi: 0,
+    hi: 0,
+    tgt: 0,
+    again: false,
+    pendingCoin: false,
+    coinRefused: false,
+    turns: 0,
+    done: false,
+    tEnd: 0,
+    /** 0 동전 없음, 1 들어가는 중, 2 들어앉음 */
+    seat: 0,
+    insT0: 0,
+    /** 동전이 통에 누워 있는 시작 시각(없으면 null) */
+    fallT0: null as number | null,
+    /** 이 바퀴에서 동전이 떨어지기 시작한 시각 */
+    outT0: null as number | null,
+    tW0: null as number | null,
+    tR0: null as number | null,
+    dropped: 0
+  };
+  const balls: { mesh: THREE.Mesh; tE0: number | null }[] = [
+    { mesh: capX, tE0: null },
+    { mesh: capX2, tE0: null }
+  ];
+  const mf = { handOn: false, back: false, push: false, take: false, blocked: false, coinSeat: false, coinLie: false };
+  const seatReady = (): boolean => M.seat === 2 || (M.seat === 1 && mt - M.insT0 >= SEAT_T);
+  const limitNow = (): number => {
+    if (M.outT0 !== null) return mt - M.outT0 >= K.U_COIN_FALL + 0.05 ? 360 : K.TH_COIN_OUT;
+    return seatReady() ? K.TH_COIN_OUT : K.TH_BLOCK;
+  };
+  const floorNow = (): number => (M.hi <= K.TH_FREE ? 0 : M.hi);
+  const wrapOk = (): boolean => M.tW0 !== null && mt - M.tW0 >= K.U_ARR && M.tR0 !== null && mt - M.tR0 >= REFILL_T;
+  const insertCoin = (): void => {
+    M.seat = 1;
+    M.insT0 = mt;
+    M.fallT0 = null; // 통에 누운 동전은 비워진다
+    M.coinRefused = false;
+  };
+  const tryWrap = (): void => {
+    if (!M.done) return;
+    if (!(M.tgt < 360 || M.again || M.pendingCoin)) return;
+    if (!wrapOk()) return;
+    M.turns += 1;
+    M.phi = 0;
+    M.hi = 0;
+    M.done = false;
+    M.tW0 = null;
+    M.tR0 = null;
+    M.outT0 = null;
+    // 앞 바퀴를 마치려던 목표(360°)는 새 바퀴로 넘기지 않는다(동전만 넣으려고 기다렸다면 손잡이는 처음 자리에서 기다림)
+    if (!M.again && M.tgt >= 360) M.tgt = 0;
+    M.again = false;
+    balls[M.turns % 2]!.tE0 = null;
+    if (M.pendingCoin) {
+      M.pendingCoin = false;
+      insertCoin();
+    }
+  };
+  const advance = (maxStep: number): void => {
+    tryWrap();
+    if (M.done) return;
+    const lim = Math.max(M.phi, limitNow());
+    const fl = Math.min(M.phi, floorNow());
+    const want = Math.max(fl, Math.min(M.tgt, lim));
+    const d = want - M.phi;
+    M.phi += Math.max(-maxStep, Math.min(maxStep, d));
+    if (M.phi > M.hi) M.hi = M.phi;
+    if (M.seat >= 1 && M.outT0 === null && M.phi >= K.TH_COIN_OUT - 1e-9) {
+      M.seat = 0;
+      M.fallT0 = mt;
+      M.outT0 = mt;
+    }
+    const cb = balls[M.turns % 2]!;
+    if (cb.tE0 === null && M.phi >= K.TH_E) {
+      cb.tE0 = mt;
+      M.dropped += 1;
+    }
+    if (M.tW0 === null && M.phi >= K.TH_W) M.tW0 = mt;
+    // 「동전 넣기」를 눌렀을 때 손잡이가 처음 구간 안에 있었다면 손잡이가 처음 자리로 돌아온 뒤 동전이 들어간다
+    if (M.pendingCoin && M.seat === 0 && M.phi <= 2) {
+      M.pendingCoin = false;
+      insertCoin();
+    }
+    if (M.phi >= 360 - 1e-9) {
+      M.phi = 360;
+      M.hi = 360;
+      M.done = true;
+      M.tEnd = mt;
+      M.tR0 = mt + REFILL_DELAY;
+    }
+  };
+  /** 자동 움직임의 지금 장면에서 이어서 시작한다(캡슐·동전·손잡이가 튀지 않게) */
+  const enterManual = (): void => {
+    const c = K.mod(tm, K.T);
+    mt = 0;
+    M.turns = 0;
+    M.done = c >= 10;
+    M.phi = M.done ? 360 : K.theta(c);
+    M.hi = M.phi;
+    M.tgt = M.phi;
+    M.again = false;
+    M.pendingCoin = false;
+    M.coinRefused = false;
+    M.seat = c < 2.5 ? 0 : c < 4.2 ? 1 : c < 6.8 ? 2 : 0;
+    M.insT0 = mt - (c - 2.5);
+    M.fallT0 = c >= 6.8 && c < 13.6 ? mt - (c - 6.8) : null;
+    M.outT0 = c >= 6.8 ? mt - (c - 6.8) : null;
+    balls[0]!.tE0 = c >= K.TE ? mt - (c - K.TE) : null;
+    balls[1]!.tE0 = null;
+    M.dropped = c >= K.TE ? 1 : 0;
+    M.tW0 = c >= K.TW ? mt - (c - K.TW) : null;
+    M.tEnd = mt - (c - 10);
+    if (M.done) {
+      const f = K.refillSize(c);
+      M.tR0 = c >= 12.6 ? mt - REFILL_T * K.invS(f) : mt + (12.6 - c);
+    } else M.tR0 = null;
+    manual = true;
+  };
+  /** 지금 상태와 가장 가까운 자동 시각 c */
+  const autoTimeNow = (): number => {
+    if (M.done) {
+      const cb = balls[M.turns % 2]!;
+      const cc = cb.tE0 === null ? 10 + (mt - M.tEnd) : K.TE + (mt - cb.tE0);
+      return Math.max(10, Math.min(14.99, cc));
+    }
+    if (M.seat === 1 && mt - M.insT0 < SEAT_T) return 2.5 + (mt - M.insT0);
+    if (M.seat >= 1) return 4.2 + 2.6 * K.invS(M.phi / K.TH_COIN_OUT);
+    if (M.outT0 !== null) {
+      if (M.phi <= K.TH_COIN_OUT + 1e-6) return 6.8 + Math.min(1, mt - M.outT0);
+      return 7.8 + 2.2 * K.invS((M.phi - K.TH_COIN_OUT) / (360 - K.TH_COIN_OUT));
+    }
+    if (M.phi > 0.01) return 0.5 + 0.7 * K.invS(M.phi / K.TH_BLOCK);
+    return 0;
+  };
+  // 자동으로 돌아갈 때 캡슐·동전이 짧게(0.35초) 부드럽게 이어지게 하려고 그 순간의 모습을 적어 둔다
+  const blendMeshes: THREE.Object3D[] = [capX, capX2, ...capH, ...capW, capNew, coinG];
+  const snap: { p: THREE.Vector3; s: number; v: boolean }[] = blendMeshes.map(() => ({ p: v3(0, 0, 0), s: 0, v: false }));
+  let snapCoinRot = 0;
+  const tmpP = v3(0, 0, 0);
+  const leaveManual = (): void => {
+    if (!manual) return;
+    blendMeshes.forEach((m, i) => {
+      const sn = snap[i]!;
+      sn.p.copy(m.position);
+      sn.s = m.visible ? m.scale.x : 0;
+      sn.v = m.visible && sn.s > 1e-4;
+    });
+    snapCoinRot = coinG.rotation.z;
+    tm = autoTimeNow();
+    manual = false;
+    blendT = 0;
+  };
+  const blendOne = (m: THREE.Object3D, sn: { p: THREE.Vector3; s: number; v: boolean }, k: number): void => {
+    const tv = m.visible && m.scale.x > 1e-4;
+    const s1 = tv ? m.scale.x : 0;
+    const s0 = sn.v ? sn.s : 0;
+    if (sn.v && tv) tmpP.lerpVectors(sn.p, m.position, k);
+    else if (sn.v) tmpP.copy(sn.p);
+    else tmpP.copy(m.position);
+    const s = s0 + (s1 - s0) * k;
+    m.position.copy(tmpP);
+    m.scale.setScalar(Math.max(s, 1e-4));
+    m.visible = s > 1e-4;
+  };
+  const ctlSetPhiNote = (): string => {
+    // 학생에게 보이는 「손잡이」 줄(막힘·거꾸로·동전 순서의 까닭)
+    if (M.coinRefused) return '손잡이를 이미 많이 돌렸어요. 이 바퀴를 끝낸 다음에 새 동전을 넣어요.';
+    if (!M.done && M.tgt > M.phi + 0.5 && M.phi >= K.TH_BLOCK - 0.05 && !seatReady() && M.outT0 === null) {
+      return '동전이 없어요. 걸림 턱의 벽이 주황 걸쇠에 막혀 26°보다 더 돌지 않아요.';
+    }
+    if (!M.done && M.tgt < M.phi - 0.5 && M.hi > K.TH_FREE) return '거꾸로는 돌지 않아요. 톱니바퀴와 청록색 걸쇠가 막아요.';
+    if (!M.done && M.tgt > M.phi + 0.5 && M.outT0 !== null && M.phi <= K.TH_COIN_OUT + 1e-6) return '동전이 통으로 떨어진 다음에 손잡이가 계속 돌아요.';
+    if (M.done && M.tgt < 360 && !wrapOk()) return '캡슐이 나오고 기다리던 캡슐이 내려앉은 다음에 다시 돌려요.';
+    return '';
+  };
+  const nowTextM = (): string => {
+    const moving = M.tgt > M.phi + 0.01;
+    if (M.done) {
+      const cb = balls[M.turns % 2]!;
+      const cB = cb.tE0 === null ? 0 : K.TE + (mt - cb.tE0);
+      if (cB >= 11.5 && cB < 12.3) return '손이 캡슐을 꺼냄';
+      if (cB >= K.TG && cB < 11.5) return '캡슐이 미끄럼길을 지나감';
+      if (cB < K.TG) return '캡슐이 떨어짐';
+      return '한 바퀴를 마침. 다시 동전을 넣어요';
+    }
+    if (M.seat === 1 && mt - M.insT0 < SEAT_T) return '동전이 동전 자리로 들어감';
+    if (M.outT0 !== null && M.phi <= K.TH_COIN_OUT + 1e-6 && mt - M.outT0 < K.U_COIN_FALL + 0.05) return '동전이 통으로 떨어짐';
+    if (moving && M.phi >= K.TH_BLOCK - 0.05 && !seatReady() && M.outT0 === null) return '동전 없이 손잡이가 막힘';
+    if (moving) return M.outT0 !== null ? '원판이 돌아 캡슐이 출구로 감' : '손잡이를 돌려 동전이 걸쇠를 듦';
+    if (M.seat >= 1 && M.phi < 0.01) return '동전이 들어 있어요. 손잡이를 돌려요';
+    if (M.phi > 0.01) return '손잡이가 멈춰 있음';
+    return M.seat === 0 ? '쉬고 있음. 동전이 필요해요' : '쉬고 있음';
+  };
+  const placeBall = (b: { mesh: THREE.Mesh; tE0: number | null }, th: number): void => {
+    if (b.tE0 === null && th >= 360) return;
+    const uE = b.tE0 === null ? -1 : mt - b.tE0;
+    K.exitBallM(th, uE, ball);
+    let esz = ball.show ? ball.size : 0;
+    if (stage === 1 && uE >= K.U_G) {
+      if (ball.z > 0.7) esz = 0;
+      else if (ball.z > 0.5) esz *= 1 - S((ball.z - 0.5) / 0.2);
+    }
+    setCap(b.mesh, ball.x, ball.y, ball.z, esz);
+    b.mesh.rotation.set(ball.rx, 0, 0);
+    const cB = uE >= 0 ? K.TE + uE : 0;
+    if (stage === 0 && uE >= 0 && cB >= 11.5 && cB < 12.2) {
+      mf.take = true;
+      takeCap.position.set(ball.x, ball.y + K.RC + 0.03, ball.z);
+    }
+  };
+  const applyManual = (): void => {
+    const th = M.phi;
+    cNow = th;
+    thNow = th;
+    spin.rotation.z = -th * DEG;
+    diskG.rotation.y = (th / 5) * DEG;
+    mf.take = false;
+    // 이 바퀴의 캡슐과 앞 바퀴의 캡슐
+    const cur = balls[M.turns % 2]!;
+    const prev = balls[(M.turns + 1) % 2]!;
+    cur.mesh.visible = false;
+    prev.mesh.visible = false;
+    placeBall(cur, th);
+    if (prev.tE0 !== null) placeBall(prev, 360);
+    for (let k = 0; k < 3; k++) {
+      K.holeXZTh(th, k, hxz);
+      setCap(capH[k]!, hxz.x, 1.82, hxz.z, 1);
+    }
+    const uW = M.tW0 === null ? -1 : mt - M.tW0;
+    const wy = K.waitYM(th, uW);
+    setCap(capW[0]!, K.W_X, wy, K.W_Z, 1);
+    setCap(capW[1]!, K.W_X, wy + 0.4, K.W_Z, 1);
+    setCap(capW[2]!, K.W_X, wy + 0.8, K.W_Z, 1);
+    const f = M.tR0 === null ? 0 : K.S((mt - M.tR0) / REFILL_T);
+    setCap(capNew, K.W_X, 2.82 + 0.2 * f, K.W_Z, f);
+
+    // 두 걸쇠
+    const lam = K.lambdaAtTh(th, seatReady(), tabs);
+    lamNow = lam;
+    coinPawlG.rotation.z = -lam;
+    spring.set(K.springLen(lam));
+    plateMesh.position.y = K.springTop(lam) + 0.006;
+    rPawlRot.rotation.z = K.ratchetAtTh(th, tabs);
+
+    // 동전
+    if (M.seat >= 1) {
+      if (M.seat === 1 && mt - M.insT0 < SEAT_T) K.coinState(2.5 + (mt - M.insT0), coin);
+      else K.coinTurnM(th, coin);
+    } else if (M.fallT0 !== null) K.coinFallM(mt - M.fallT0, coin);
+    else {
+      coin.show = false;
+      coin.size = 0;
+      coin.x = 0;
+      coin.y = 0;
+      coin.rotZ = 0;
+    }
+    coinG.visible = coin.show && (stage === 0 || stage === 3);
+    coinG.position.set(coin.x, coin.y, 1.455);
+    coinG.rotation.z = coin.rotZ;
+    coinG.scale.setScalar(Math.max(coin.size, 1e-4));
+    mf.coinSeat = M.seat >= 1;
+    mf.coinLie = M.seat === 0 && M.fallT0 !== null && coin.show;
+
+    // 화살표: 손이 앞으로 돌리려는 힘(막혀 있어도 힘은 든다)과 돌려놓는 힘
+    const pulling = M.tgt > M.phi + 0.01 && !M.done;
+    mf.blocked = pulling && M.phi >= K.TH_BLOCK - 0.05 && !seatReady() && M.outT0 === null;
+    mf.handOn = pulling;
+    mf.back = !M.done && M.tgt < M.phi - 0.01 && M.hi <= K.TH_FREE;
+    mf.push = stage === 1 && pulling && !mf.blocked && cur.tE0 === null;
+    handTurn.visible = mf.handOn && (stage === 0 || stage === 2);
+    handBack.visible = mf.back && (stage === 0 || stage === 2);
+    handSmall.visible = mf.handOn && stage === 3;
+    handSmallBack.visible = mf.back && stage === 3;
+    blocked.visible = stage === 3 && mf.blocked;
+    const A = (K.E_DEG + (-72 + th / 5)) * DEG;
+    diskPush.visible = mf.push;
+    {
+      const a0 = A - 20.6 * DEG;
+      diskPush.position.set(0.62 * Math.cos(a0), 1.84, -0.62 * Math.sin(a0));
+      diskPush.rotation.set(0, A + Math.PI / 2, 0);
+    }
+    takeCap.visible = stage === 0 && mf.take;
+
+    // 지시점: 맨 아래 기다리는 캡슐(내려앉은 뒤에는 그 위의 캡슐)
+    const wb = uW >= K.U_ARR ? wy + 0.4 : wy;
+    tipWait.position.set(K.W_X + 0.146, wb + 0.06, K.W_Z + 0.127);
+
+    // 이름표
+    for (let i = 0; i < TAGS.length; i++) {
+      const d = TAGS[i]!;
+      const w = tagWraps[i]!;
+      if (d.text === '원판이 미는 힘' && d.stage === 1) w.position.set(diskPush.position.x - 0.11 * Math.sin(A), 1.84 + 0.3, diskPush.position.z - 0.11 * Math.cos(A));
+      let on = true;
+      switch (d.text) {
+        case '손으로 돌리는 힘':
+        case '손으로 돌리는 쪽':
+          on = mf.handOn;
+          break;
+        case '손으로 꺼냄':
+          on = mf.take;
+          break;
+        case '구멍 난 원판':
+          on = d.stage === 1 ? !mf.push : true;
+          break;
+        case '원판이 미는 힘':
+          on = mf.push;
+          break;
+        case '장난감 동전':
+          on = d.pos[1] > 1 ? mf.coinSeat : mf.coinLie;
+          break;
+        case '동전 자리':
+          on = M.done || M.phi < 0.5;
+          break;
+        case '턱이 걸쇠에 막힘':
+          on = mf.blocked;
+          break;
+        default:
+          on = true;
+      }
+      w.visible = d.stage === stage && on;
+    }
+  };
+
   const apply = (): void => {
+    if (manual) {
+      applyManual();
+      return;
+    }
+    capX2.visible = false;
     const c = K.mod(tm, K.T);
     cNow = c;
     const th = K.theta(c);
@@ -1068,6 +1416,13 @@ export default function buildD091(): ModernModel {
       }
       w.visible = d.stage === stage && (d.when === undefined || d.when(c));
     }
+
+    // 조작에서 자동으로 돌아온 직후 0.35초 동안 캡슐·동전을 직전의 모습에서 부드럽게 잇는다
+    if (blendT < BLEND) {
+      const k = K.S(blendT / BLEND);
+      blendMeshes.forEach((m, i) => blendOne(m, snap[i]!, k));
+      coinG.rotation.z = snapCoinRot + (coinG.rotation.z - snapCoinRot) * k;
+    }
   };
 
   const setStage = (i: number): void => {
@@ -1104,6 +1459,23 @@ export default function buildD091(): ModernModel {
     const c = cNow;
     out.push({ label: '손잡이를 돌린 각', value: `${Math.round(thNow)}°` });
     out.push({ label: '원판이 돈 각', value: `${(thNow / 5).toFixed(1)}°` });
+    if (manual) {
+      // 조작 중: 같은 줄에 조작 값으로 정해진 값을 보인다
+      const msg = ctlSetPhiNote();
+      out.push({ label: '돌린 바퀴', value: `${M.turns + (M.done ? 1 : 0)}번(한 바퀴에 캡슐 1개)` });
+      if (stage === 2) out.push({ label: '기어의 잇수', value: '작은 기어 10개, 원판 50개' });
+      if (stage === 1) {
+        out.push({ label: '떨어진 캡슐', value: `${M.dropped}개` });
+        out.push({ label: '빈 구멍', value: M.tW0 === null ? '다음 캡슐을 기다림' : '새 캡슐이 들어감' });
+      }
+      if (stage === 3) {
+        out.push({ label: '동전 걸쇠를 든 각', value: `${((lamNow * 180) / Math.PI).toFixed(1)}°` });
+        out.push({ label: '동전', value: M.seat === 1 && mt - M.insT0 < SEAT_T ? '들어가는 중' : M.seat >= 1 ? '걸쇠를 지나게 하는 중' : M.fallT0 !== null ? '동전 통으로 떨어졌어요' : '없음. 동전을 넣어야 해요' });
+        out.push({ label: '거꾸로 막기', value: M.hi <= K.TH_FREE ? '처음 구간이라 풀림' : '톱니와 걸쇠가 막음' });
+      }
+      if (msg !== '') out.push({ label: '손잡이', value: msg });
+      out.push({ label: '지금', value: nowTextM() });
+    } else {
     if (stage === 2) out.push({ label: '기어의 잇수', value: '작은 기어 10개, 원판 50개' });
     if (stage === 1) {
       out.push({ label: '떨어진 캡슐', value: c < K.TE ? '0개' : '1개' });
@@ -1115,6 +1487,7 @@ export default function buildD091(): ModernModel {
       out.push({ label: '거꾸로 막기', value: c >= 1.8 && c < 2.4 ? '처음 자리로 돌리는 중' : thNow < 43 ? '처음 구간이라 풀림' : '톱니와 걸쇠가 막음' });
     }
     out.push({ label: '지금', value: nowText(c) });
+    }
     const principle = [
       '손잡이를 한 바퀴 돌리면 원판은 한 칸 돌아요. 원판의 다음 캡슐만 출구로 가요. 막는 판은 쌓인 캡슐을 남겨요.',
       '원판의 벽이 캡슐을 밀어요. 공의 중심이 출구 모서리를 넘어야 떨어지기 시작해요. 출구에 조금 닿았다고 갑자기 빠지는 것이 아니에요. 빈 구멍은 막는 판을 지나 기다리던 캡슐을 하나 받아요.',
@@ -1145,8 +1518,57 @@ export default function buildD091(): ModernModel {
     ],
     setStage,
     notes,
+    // 조작: 사람이 하는 두 동작 — 동전을 동전 자리에 넣는 것, 손잡이를 돌리는 것. 모든 단계에서 쓴다(그림이 보이지 않는 부품은 그 단계에서 그대로 숨는다).
+    controls: [
+      { id: 'handle', label: '손잡이 돌린 각', min: 0, max: 360, step: 1, value: 0, unit: '°' },
+      { id: 'coin', label: '동전 넣기', min: 0, max: 1, step: 1, value: 0, unit: '개' }
+    ],
+    presets: [
+      { label: '동전 넣기', values: { coin: 1 } },
+      { label: '한 바퀴 돌리기', values: { handle: 360 } },
+      { label: '조금 돌려 보기', values: { handle: 60 } }
+    ],
+    setControl(id: string, v: number): void {
+      if (id === 'handle') {
+        if (!manual) enterManual();
+        const nv = Math.max(0, Math.min(360, v));
+        if (M.done) {
+          if (nv >= 360) M.again = true;
+          M.tgt = nv;
+        } else {
+          M.tgt = nv;
+          M.pendingCoin = false;
+        }
+        M.coinRefused = false;
+        advance(JUMP);
+        apply();
+      } else if (id === 'coin' && v >= 0.5) {
+        if (!manual) enterManual();
+        if (M.seat === 0) {
+          if (M.done) M.pendingCoin = true;
+          else if (M.phi <= 2) insertCoin();
+          else if (M.hi <= K.TH_FREE) {
+            M.pendingCoin = true;
+            M.tgt = 0;
+          } else M.coinRefused = true;
+        }
+        advance(JUMP);
+        apply();
+      }
+    },
+    resetControls(): void {
+      leaveManual();
+      apply();
+    },
+    isManual: () => manual,
     update(dt: number, speed: number): void {
-      tm += dt * speed;
+      if (manual) {
+        mt += dt * speed;
+        advance(RATE * dt * speed);
+      } else {
+        tm += dt * speed;
+        if (blendT < BLEND) blendT = Math.min(BLEND, blendT + dt);
+      }
       apply();
     },
     view: { pos: [1.55, 2.75, 5.95], target: [0.02, 1.64, 0.2] },

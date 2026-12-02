@@ -212,9 +212,42 @@ export default function buildD060(): ModernModel {
   let tm = 0;
   let stage = 0;
   let manual = false;
-  const CTL0 = { twist: 0, bend: -60 };
-  const ctl = { twist: CTL0.twist, bend: CTL0.bend };
+  const CTL0 = { twist: 0, bend: -60, roll: 0 };
+  const ctl = { twist: CTL0.twist, bend: CTL0.bend, roll: CTL0.roll };
+  /** 지금 손목에 쓰는 조작 값(자동으로 돌아가는 동안에는 마지막 조작 값을 붙들어 두고 섞임만 줄인다) */
+  const cur = { twist: CTL0.twist, bend: CTL0.bend, roll: CTL0.roll };
   const q = [0, 0, 0, 0, 0, 0];
+  const qm = [0, 0, 0, 0, 0, 0];
+  /** 조작과 자동 사이를 0.4초에 걸쳐 잇는 섞임(0 = 자동, 1 = 조작). 벽시계로 세어 정지 중에도 이어진다 */
+  const TRANS = 0.4;
+  let bl = 0;
+  let blLast = 0;
+  let everUpdated = false;
+  let raf = 0;
+  const nowMs = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const stepBlend = (): boolean => {
+    const t = nowMs();
+    const d = Math.min(Math.max((t - blLast) / 1000, 0), 0.1) / TRANS;
+    blLast = t;
+    const bt = manual ? 1 : 0;
+    bl = bl < bt ? Math.min(bt, bl + d) : Math.max(bt, bl - d);
+    if (!manual && bl === 0) {
+      cur.twist = ctl.twist;
+      cur.bend = ctl.bend;
+      cur.roll = ctl.roll;
+    }
+    return bl !== bt;
+  };
+  const drive = (): void => {
+    if (raf !== 0 || typeof requestAnimationFrame !== 'function') return;
+    const f = (): void => {
+      raf = 0;
+      const more = stepBlend();
+      apply();
+      if (more) raf = requestAnimationFrame(f);
+    };
+    raf = requestAnimationFrame(f);
+  };
   const fkNow = K.newFk();
   const fkRef = K.newFk();
   const pathNow = K.newPath();
@@ -222,6 +255,9 @@ export default function buildD060(): ModernModel {
   K.fk(qRef, K.BASE1, fkRef);
   let dev = 0;
   let oMoved = 0;
+  let tMoved = 0;
+  let dirDiff = 0;
+  let dirFromR0 = 0;
   let active = -1;
 
   const views = [
@@ -290,8 +326,12 @@ export default function buildD060(): ModernModel {
     const base = stage === 0 ? K.BASE0 : K.BASE1;
     if (stage === 0) K.pose0(tm, q, pathNow);
     else if (stage === 1) K.pose1(tm, q);
-    else if (manual) K.poseManual(ctl.twist, ctl.bend, q);
     else K.pose2(tm, q);
+    if (bl > 0) {
+      // 조작: 손목 세 관절(4·5·6번)의 각을 직접 정한다. 앞의 세 관절은 그 단계의 자동 움직임을 그대로 따른다
+      K.poseManual(cur.twist, cur.bend, qm, cur.roll);
+      for (let i = 3; i < 6; i++) q[i] = q[i]! + (qm[i]! - q[i]!) * bl;
+    }
     root.position.set(base[0], 0, base[1]);
     f1.rotation.y = q[0]!;
     f2.rotation.z = q[1]!;
@@ -315,7 +355,12 @@ export default function buildD060(): ModernModel {
     // 선에서 벗어난 거리(모형): 선을 따르는 동안 도구 끝과 선의 거리
     dev = Math.hypot(fkNow.py - K.TOOL_Y, fkNow.pz - K.LINE_A[2]);
     oMoved = Math.hypot(fkNow.ox - fkRef.ox, fkNow.oy - fkRef.oy, fkNow.oz - fkRef.oz);
+    tMoved = Math.hypot(fkNow.px - fkRef.px, fkNow.py - fkRef.py, fkNow.pz - fkRef.pz);
+    dirDiff = Math.hypot(fkNow.R[0]! - fkRef.R[0]!, fkNow.R[3]! - fkRef.R[3]!, fkNow.R[6]! - fkRef.R[6]!);
+    dirFromR0 = Math.acos(K.clamp(fkNow.R[0]! * K.R0[0]! + fkNow.R[3]! * K.R0[3]! + fkNow.R[6]! * K.R0[6]!, -1, 1));
     active = stage === 1 ? K.activeJoint(tm) : -1;
+    // 손목 세 관절은 조작한 값이면 그 관절이 「움직이는 중」이 아니다
+    if (manual && active >= 3) active = -1;
     for (let i = 0; i < 6; i++) mats[i]!.emissive.setHex(i === active ? 0x444444 : 0x000000);
 
     g.updateMatrixWorld(true);
@@ -346,18 +391,29 @@ export default function buildD060(): ModernModel {
     const c = K.mod(tm, K.PERIOD);
     if (stage === 0) {
       out.push({ label: '지금 하는 일', value: c < 1.5 ? '선 위로 다가감' : c < 6 ? '선을 따라감' : c < 7.6 ? '도구를 올림' : '위로 돌아옴' });
-      out.push({ label: '도구 방향의 변화', value: '0°' });
+      out.push({ label: '도구 방향의 변화', value: manual ? deg(dirFromR0) : '0°' });
       if (c >= 1.5 && c < 6) out.push({ label: '선에서 벗어난 거리(모형)', value: dev < 1e-4 ? '0' : dev.toFixed(4) });
     } else if (stage === 1) {
-      out.push({ label: '지금 움직이는 관절', value: active < 0 ? '잠깐 멈춤' : JOINT[active]! });
-      out.push({ label: '손목 중심', value: active >= 0 && active <= 2 ? '움직임' : '그대로' });
-      out.push({ label: '도구 끝의 자리', value: active >= 0 && active <= 4 ? '움직임' : '그대로' });
-      out.push({ label: '도구의 방향', value: active < 0 ? '그대로' : active <= 4 ? '바뀜' : '제 축 둘레로 돎' });
+      if (manual) {
+        // 손목 세 관절(4~6번)은 조작한 값이고, 앞의 세 관절만 자동으로 움직인다. 말은 실제 자세의 수치로 정한다
+        out.push({ label: '지금 움직이는 관절', value: active < 0 ? '손목 셋은 조작한 값' : JOINT[active]! });
+        out.push({ label: '손목 중심', value: oMoved > 1e-4 ? '움직임' : '그대로' });
+        out.push({ label: '도구 끝의 자리', value: tMoved > 1e-4 ? '움직임' : '그대로' });
+        out.push({ label: '도구의 방향', value: dirDiff > 1e-3 ? '바뀜' : Math.abs(q[5]!) > 1e-3 ? '제 축 둘레로 돎' : '그대로' });
+      } else {
+        out.push({ label: '지금 움직이는 관절', value: active < 0 ? '잠깐 멈춤' : JOINT[active]! });
+        out.push({ label: '손목 중심', value: active >= 0 && active <= 2 ? '움직임' : '그대로' });
+        out.push({ label: '도구 끝의 자리', value: active >= 0 && active <= 4 ? '움직임' : '그대로' });
+        out.push({ label: '도구의 방향', value: active < 0 ? '그대로' : active <= 4 ? '바뀜' : '제 축 둘레로 돎' });
+      }
     } else {
       out.push({ label: '4번 관절의 각', value: deg(q[3]!) });
       out.push({ label: '5번 관절의 각', value: deg(q[4]!) });
       out.push({ label: '손목 중심이 움직인 거리', value: oMoved < 1e-4 ? '0' : oMoved.toFixed(3) });
       out.push({ label: '4번 축과 6번 축', value: Math.abs(q[4]!) < DEG ? '한 줄(특이 자세)' : '한 줄이 아님' });
+    }
+    if (manual) {
+      out.push({ label: '조작 중', value: `손목 셋의 각: 4번 ${Math.round(ctl.twist)}° · 5번 ${Math.round(ctl.bend)}° · 6번 ${Math.round(ctl.roll)}°. 앞의 세 관절은 자동으로 움직여요.` });
     }
     out.push({
       label: '원리',
@@ -395,37 +451,55 @@ export default function buildD060(): ModernModel {
     setStage,
     controls: [
       { id: 'twist', label: '4번 관절로 앞쪽 팔 둘레에서 돌리기', min: K.TWIST_RANGE[0], max: K.TWIST_RANGE[1], step: 10, value: CTL0.twist, unit: '°' },
-      { id: 'bend', label: '5번 관절로 도구 굽히기', min: K.BEND_RANGE[0], max: K.BEND_RANGE[1], step: 5, value: CTL0.bend, unit: '°' }
+      { id: 'bend', label: '5번 관절로 도구 굽히기', min: K.BEND_RANGE[0], max: K.BEND_RANGE[1], step: 5, value: CTL0.bend, unit: '°' },
+      { id: 'roll', label: '6번 관절로 도구 돌리기', min: K.ROLL_RANGE[0], max: K.ROLL_RANGE[1], step: 10, value: CTL0.roll, unit: '°' }
     ],
     presets: [
-      { label: '처음', values: { twist: 0, bend: -60 } },
-      { label: '비틀기', values: { twist: 60, bend: -60 } },
-      { label: '한 줄로 펴기', values: { twist: 0, bend: 0 } }
+      { label: '처음', values: { twist: 0, bend: -60, roll: 0 } },
+      { label: '비틀기', values: { twist: 60, bend: -60, roll: 0 } },
+      { label: '한 줄로 펴기', values: { twist: 0, bend: 0, roll: 0 } },
+      { label: '도구 돌리기', values: { twist: 0, bend: -60, roll: 90 } }
     ],
-    controlStage: 2,
     setControl(id: string, v: number): void {
-      if (id !== 'twist' && id !== 'bend') return;
+      if (id !== 'twist' && id !== 'bend' && id !== 'roll') return;
       if (!Number.isFinite(v)) return;
-      manual = true;
-      const r = id === 'twist' ? K.TWIST_RANGE : K.BEND_RANGE;
+      if (!manual) {
+        // 자동에서 조작으로: 처음 보이는 자세에서 0.4초에 걸쳐 잇는다(아직 한 번도 움직인 적 없으면 바로)
+        manual = true;
+        blLast = nowMs();
+        if (!everUpdated) bl = 1;
+        cur.twist = ctl.twist;
+        cur.bend = ctl.bend;
+        cur.roll = ctl.roll;
+      }
+      const r = id === 'twist' ? K.TWIST_RANGE : id === 'bend' ? K.BEND_RANGE : K.ROLL_RANGE;
       ctl[id] = Math.min(r[1], Math.max(r[0], v));
+      cur[id] = ctl[id];
+      drive();
       apply();
     },
     resetControls(): void {
       if (!manual) return;
       manual = false;
+      blLast = nowMs();
       ctl.twist = CTL0.twist;
       ctl.bend = CTL0.bend;
+      ctl.roll = CTL0.roll;
+      drive();
       apply();
     },
     isManual: () => manual,
     notes,
     update(dt: number, speed: number): void {
+      everUpdated = true;
       tm += dt * speed;
+      stepBlend();
       apply();
     },
     view: views[0]!,
     dispose(): void {
+      if (raf !== 0 && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+      raf = 0;
       tagRoot.traverse((o) => {
         const s = o as THREE.Sprite;
         if (s.isSprite === true) s.material.map?.dispose();

@@ -88,9 +88,36 @@ export function drive(t: number, o: Drive): void {
   const W = PER * n + Wc;
   o.n = n;
   o.c = c;
-  o.W = W;
   o.Wc = Wc;
-  o.f = (cl01((c - 1) / 0.6) - cl01((c - 5.4) / 0.6)) / 2 + cl01((c - 7) / 0.6) - cl01((c - 12.4) / 0.6);
+  fill(W, autoF(c), o);
+}
+
+/** 자동 움직임의 흐름 세기(0~1) */
+export function autoF(c: number): number {
+  return (cl01((c - 1) / 0.6) - cl01((c - 5.4) / 0.6)) / 2 + cl01((c - 7) / 0.6) - cl01((c - 12.4) / 0.6);
+}
+
+/** 한 주기 안의 시각 c 에서 늘어난 W */
+export const wCycle = (c: number): number => E(c, 1, 5.4) + 2 * E(c, 7, 12.4);
+
+/** 조작에서 자동으로 돌아갈 때: 지금의 전체 W 에 닿는 시각 t(앞으로만 가도록 같은 W 를 가진 가장 이른 시각) */
+export function timeOfW(W: number): number {
+  const n = Math.floor(W / PER + 1e-12);
+  const target = W - PER * n;
+  let lo = 0;
+  let hi = T;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (wCycle(mid) >= target - 1e-12) hi = mid;
+    else lo = mid;
+  }
+  return T * n + hi;
+}
+
+/** 전체 W 와 흐름 세기 f 에서 모든 각과 값을 정한다(자동·조작이 같은 식) */
+export function fill(W: number, f: number, o: Drive): void {
+  o.W = W;
+  o.f = f;
   const theta = (24 * PI * W) / PER;
   o.theta = theta;
   const u = 98 + (10 * W) / PER;
