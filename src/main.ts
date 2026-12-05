@@ -1,6 +1,7 @@
 // 진입점: 머신 전환, 미션 진행, 조립 애니메이션, 정답/오답 판정, 메인 루프
 
 import * as THREE from 'three';
+import { inject } from '@vercel/analytics';
 import './styles/tokens.css';
 import './styles/app.css';
 import './styles/modes.css';
@@ -723,3 +724,6 @@ function route(): void {
 window.addEventListener('hashchange', route);
 route();
 tick();
+
+// Initialize Vercel Web Analytics
+inject();
