@@ -1,0 +1,79 @@
+{
+  "n": 4,
+  "text": {
+    "title": "Pressure cooker weight",
+    "where": "The weight on the lid of a pressure cooker or pressure rice cooker that makes a hissing sound",
+    "principle": "When the push of the steam inside the pot becomes larger than the weight, the weight lifts and steam escapes. So the pressure inside does not go much above a set value.",
+    "easy": "The weight sits on a small hole and blocks it with its own weight. When the push of the steam beats the weight, the weight lifts a little and steam leaks out. When the pressure drops, the weight sits back down. This keeps the pressure in the pot from getting too high. At high pressure, water boils at a temperature above 100 degrees, so food cooks faster.",
+    "parts": ["Pot and lid", "Steam vent pipe", "Pressure weight", "Rubber gasket", "Steam"],
+    "aka": "Pressure regulator weight (steam release weight of a pressure cooker)",
+    "why": "In an ordinary pot, steam escapes through the gap under the lid, so the water stays at about 100℃ no matter how strongly you heat it. A pressure cooker traps the steam and cooks food at a higher temperature. With a weight, the pressure can be controlled by the weight alone, without electricity or sensors.",
+    "ask": [
+      {
+        "q": "If a pot were made to use a heavier weight, at what pressure would the weight lift? (The hole is the same size.)",
+        "a": "It would lift at a higher pressure. But with a real pot this is dangerous, so you must never change the weight or put anything on top of it."
+      },
+      {
+        "q": "Why does the weight keep rattling up and down instead of staying lifted?",
+        "a": "When the weight lifts, steam escapes and the pressure drops, so the weight sits back down. Once the hole is closed, the pressure rises again and the weight lifts again."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "추가 언제 들썩이고 언제 가만히 있는지 보세요. 들썩일 때마다 김이 나와요.": "Watch when the weight rattles and when it stays still. Each time it rattles, steam comes out.",
+    "속 보기": "Look inside",
+    "솥 속 증기 방울이 많아질수록 압력이 높아요. 불을 줄이면 추가 어떻게 되나요?": "The more steam dots there are in the pot, the higher the pressure. What happens to the weight when you turn down the heat?",
+    "두 힘": "Two forces",
+    "주황 화살표는 증기가 미는 힘, 파란 화살표는 추의 무게예요. 어느 쪽이 더 길 때 추가 들리나요?": "The orange arrow is the push of the steam, and the blue arrow is gravity pulling the weight down. Which one must be longer for the weight to lift?"
+  },
+  "controls": {
+    "불": "Heat",
+    "끔": "Off",
+    "약불": "Low heat",
+    "센불": "High heat"
+  },
+  "tags": {
+    "가스 불": "Gas flame",
+    "고무 패킹": "Rubber gasket",
+    "비상 안전 밸브": "Emergency safety valve",
+    "솥": "Pot",
+    "압력 추": "Pressure weight",
+    "잠긴 뚜껑": "Locked lid",
+    "증기 구멍": "Steam hole",
+    "증기 구멍 관": "Steam vent pipe",
+    "증기가 미는 힘": "Push of the steam",
+    "추의 무게": "Gravity on the weight"
+  },
+  "notes": {
+    "솥 안 압력": "Pressure in the pot",
+    "물이 끓는 온도": "Boiling point of water",
+    "불": "Heat",
+    "증기가 미는 힘": "Push of the steam",
+    "추의 무게": "Gravity on the weight"
+  },
+  "phrases": {
+    "바깥보다 ≈": "Higher than outside by ≈",
+    "kPa 높음": "kPa",
+    "추가 막고 있어 압력이 올라가요": "The weight blocks the hole, so the pressure rises",
+    "센불": "High heat",
+    "증기가 미는 힘은 (바깥보다 높은 압력) × (구멍의 넓이)예요. 이 힘이 추의 무게보다 커지면 추가 들려 증기가 나가고, 압력이 낮아지면 추가 다시 막아요": "The push of the steam = (pressure above the outside) × (area of the hole). When this push becomes larger than the weight, the weight lifts and steam escapes. When the pressure drops, the weight blocks the hole again.",
+    "안전: 요리할 때 추를 건드리지 마세요. 압력이 다 빠지기 전에는 뚜껑을 열면 안 돼요. 증기에 크게 델 수 있으니 실제 압력솥은 어른이 설명서대로 쓰세요": "Safety: do not touch the weight while cooking. Never open the lid before all the pressure is gone. Steam can cause bad burns, so a real pressure cooker should be used by an adult, following the manual.",
+    "증기 구멍이 막힐 때를 대비해 압력솥에는 비상 안전 밸브 같은 장치가 따로 있어요. 종류는 제품마다 달라요": "In case the steam hole gets blocked, a pressure cooker has extra devices such as an emergency safety valve. The type differs from product to product.",
+    "추와 구멍, 추가 들리는 높이, 압력의 변화를 실제보다 크게, 시간은 빠르게 그렸어요. 추 100g과 구멍 지름 4mm는 계산하려고 고른 값이에요. 나간 김은 잘 보이게 푸른색으로 칠했고, 실제 흰 김은 증기가 식어서 생긴 작은 물방울이에요": "The weight, the hole, how high the weight lifts and the pressure changes are drawn bigger than in real life, and time runs faster. The 100 g weight and 4 mm hole are values chosen for the calculation. The escaping steam is colored blue so that you can see it. The real white puff is made of tiny water droplets formed when the steam cools.",
+    "추가 닫혀 압력이 다시 올라가요": "The weight has closed the hole, so the pressure rises again",
+    "증기가 미는 힘이 추의 무게보다 커요: 추가 들려요": "The push of the steam is larger than the weight: the weight lifts",
+    "증기가 나가 압력이 낮아졌어요: 추가 내려앉아요": "Steam escaped and the pressure dropped: the weight sits back down",
+    "추가 구멍을 막았어요": "The weight has blocked the hole",
+    "불이 약해 압력이 내려가요": "The heat is low, so the pressure drops",
+    "센불에서 약불로 줄이는 중": "Turning down from high to low heat",
+    "약불": "Low heat",
+    "약불에서 센불로 키우는 중": "Turning up from low to high heat",
+    "불이 꺼져 압력이 천천히 내려가요": "The heat is off, so the pressure slowly drops",
+    "꺼짐": "Off",
+    "불이 세면 증기가 빨리 생겨 추가 더 자주 들썩이고, 불이 약하면 압력이 낮아 추가 들리지 않아요. 불은 가스레인지 손잡이로 조절해요.": "With high heat, steam forms quickly, so the weight rattles more often. With low heat, the pressure stays low, so the weight does not lift. The heat is set with the knob on the gas stove.",
+    "솥 속의 압력이 높으면 물은 100℃보다 높은 온도에서 끓어요. 더 뜨거운 물과 증기로 익혀서 음식이 빨리 익어요": "When the pressure in the pot is high, water boils at a temperature above 100℃. The hotter water and steam cook the food faster.",
+    "≈0.98N(추 100g)": "≈0.98N (a 100 g weight)",
+    "파란 화살표는 겹치지 않게 옆으로 옮겨 그렸어요. 추와 구멍, 추가 들리는 높이, 압력의 변화를 실제보다 크게, 시간은 빠르게 그렸어요. 추 100g과 구멍 지름 4mm는 계산하려고 고른 값이에요. 나간 김은 잘 보이게 푸른색으로 칠했고, 실제 흰 김은 증기가 식어서 생긴 작은 물방울이에요": "The blue arrow is moved to the side so that the arrows do not overlap. The weight, the hole, how high the weight lifts and the pressure changes are drawn bigger than in real life, and time runs faster. The 100 g weight and 4 mm hole are values chosen for the calculation. The escaping steam is colored blue so that you can see it. The real white puff is made of tiny water droplets formed when the steam cools."
+  }
+}

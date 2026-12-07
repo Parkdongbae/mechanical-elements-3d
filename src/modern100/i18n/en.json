@@ -18,9 +18,16 @@
         "where": "A round vacuum cleaner that moves around the living room floor by itself",
         "principle": "The robot changes direction by turning its left and right wheels at different speeds. Its brushes gather the dust, and the airflow made by a fan carries the dust in.",
         "easy": "A robot vacuum has no steering wheel. When its two wheels turn at the same speed, it goes straight. When they turn in opposite directions at the same speed, it spins on the spot. The side brushes sweep dust toward the middle, and the main brush lifts it up. Then the airflow made by the fan carries the dust to the dust bin.",
-        "parts": ["Two drive wheels", "Caster wheel", "Side brushes", "Main brush", "Dust bin and filter", "Suction fan"],
         "aka": "Differential drive (changing direction by turning two wheels at different speeds)",
         "why": "A car steers by turning its front wheels, so it needs room to move forward or backward to change direction. With two wheels driven separately, the robot can turn on the spot. This helps it get out of narrow spaces between furniture. Because its body is round, it has no corners to catch on a wall as it turns.",
+        "parts": [
+          "Two drive wheels",
+          "Caster wheel",
+          "Side brushes",
+          "Main brush",
+          "Dust bin and filter",
+          "Suction fan"
+        ],
         "ask": [
           {
             "q": "If the right wheel turns faster than the left wheel, which way does the robot curve?",
@@ -74,7 +81,8 @@
         "몸통 빠르기": "Robot speed",
         "도는 빠르기": "Turning speed",
         "도는 반지름": "Turning radius",
-        "먼지통": "Dust bin"
+        "먼지통": "Dust bin",
+        "바닥 먼지": "Dust on the floor"
       },
       "phrases": {
         "% 참": "% full",
@@ -90,14 +98,248 @@
         "뒤로 물러나는 중": "Backing up",
         "크게 도는 중": "Making a wide turn",
         "벽에 닿음": "Touching the wall",
+        "(카메라가 로봇을 따라가요)": "(the camera follows the robot)",
         "가장자리에 닿아 가운데로 옮겼어요": "The robot reached the edge, so it was moved back to the center",
         "카메라가 로봇을 따라가는 중(바닥이 뒤로 흘러요)": "The camera is following the robot (the floor slides backward)",
+        "로봇이 가는 만큼 바닥의 먼지가 다가와요. 멈추면 새 먼지가 오지 않고, 뒤로 가면 멀어져요": "As the robot moves forward, the dust on the floor comes toward it. When it stops, no new dust comes, and when it backs up, the dust moves away.",
         "두 바퀴의 빠르기가 같으면 곧게 가고, 다르면 느린 쪽으로 휘고, 서로 반대면 제자리에서 돌아요": "With equal wheel speeds, the robot goes straight. With different speeds, it curves toward the slower side. With equal speeds in opposite directions, it spins on the spot.",
         "전지가 모터 여섯 개에 전기를 보내요. 왼쪽·오른쪽 바퀴의 모터가 따로 있어서 두 바퀴를 서로 다른 빠르기로 돌릴 수 있어요": "The battery powers six motors. The left and right wheels have separate motors, so they can turn at different speeds.",
         "팬이 안쪽 공기를 밖으로 밀어내면 안쪽 압력이 낮아져요. 그러면 바깥 공기가 흡입구로 밀려 들어오면서 먼지를 싣고 가요": "When the fan pushes air out, the pressure inside drops. Outside air is then pushed in through the suction inlet and carries the dust with it.",
         "거리 센서, 낭떠러지 센서, 지도를 만드는 장치, 회로는 그리지 않았어요. 실제 로봇은 이것으로 방을 빠짐없이 다니지만, 여기서는 방향을 바꾸는 원리만 보여 줘요": "The distance sensors, cliff sensors, mapping device and circuits are not shown. A real robot uses them to cover the whole room. This model shows only how the robot changes direction.",
         "먼지와 공기 점은 보기 쉽게 실제보다 훨씬 크게 그렸어요(공기는 원래 보이지 않아요). 솔과 팬은 눈으로 볼 수 있게 실제보다 느리게 돌아요": "The dust and air dots are much larger than in real life so that you can see them (real air is invisible). The brushes and fan turn more slowly than in real life so that you can follow them.",
         "되풀이할 때마다 바닥의 먼지를 다시 놓고 먼지통을 비워요. 속 보기와 먼지의 길에서는 카메라가 로봇을 따라가서 바닥이 뒤로 흐르는 것처럼 보여요": "Each time the animation repeats, the dust is put back on the floor and the dust bin is emptied. In “Look inside” and “Path of the dust”, the camera follows the robot, so the floor seems to slide backward."
+      }
+    },
+    "2": {
+      "text": {
+        "title": "Cyclone vacuum cleaner",
+        "where": "The clear dust bin of a bagless vacuum cleaner",
+        "principle": "When air spins around, the dust tries to keep going straight, so it hits the outer wall and falls. The air leaves through the middle.",
+        "easy": "When a bus turns sharply, your body tries to keep going straight. Dust does the same thing. It cannot follow the spinning air all the way, so it keeps going straight and hits the wall of the bin. The dust that hits the wall falls down and collects at the bottom, and the air rises up through the tube in the middle. A filter catches the very fine dust.",
+        "aka": "Cyclonic vacuum cleaner (cyclone dust separator)",
+        "why": "In a vacuum cleaner with a bag, the air passes through the tiny holes in the bag. As the bag fills with dust, the holes get blocked and less air comes in. A cyclone bin removes the large dust first, so the filter clogs more slowly. Fine dust still remains, so the filter must be cleaned or replaced.",
+        "parts": [
+          "Side inlet",
+          "Cone-shaped bin",
+          "Center outlet tube",
+          "Dust bin",
+          "Suction fan"
+        ],
+        "ask": [
+          {
+            "q": "Does the air rising in the middle spin in the opposite direction to the air going down along the outside?",
+            "a": "No, it spins in the same direction. Only the up-and-down direction changes. The spinning direction stays the same."
+          },
+          {
+            "q": "Why is a filter still needed when there is a cyclone bin?",
+            "a": "Very fine dust is light, so it follows the spinning air up to the middle. The filter catches this dust."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "바닥 머리에서 들어온 공기와 먼지가 어디로 가는지 따라가 보세요. 통 안에서 빙글빙글 돌아요.": "Follow the air and dust that come in through the floor nozzle. They spin around inside the bin.",
+        "속 보기": "Look inside",
+        "공기가 바깥쪽에서 돌며 내려갔다가 가운데로 올라와요. 밤색 먼지는 어디로 떨어지나요?": "The air spins down along the outside, then rises up the middle. Where does the brown dust fall?",
+        "위에서 보기": "View from above",
+        "먼지의 노란 화살표는 먼지가 곧게 가려는 방향이에요. 휘어 도는 공기를 다 따라가지 못하고 벽에 닿아요.": "The yellow arrow shows where the dust tries to go straight. The dust cannot follow the curving air, so it hits the wall."
+      },
+      "controls": {},
+      "tags": {
+        "가운데 배출관": "Center outlet tube",
+        "고운 먼지 필터": "Fine dust filter",
+        "먼지통": "Dust bin",
+        "바닥 흡입 머리": "Floor nozzle",
+        "배기구": "Air outlet",
+        "옆으로 들어가는 입구": "Side inlet",
+        "원뿔 모양 회오리 통": "Cone-shaped cyclone",
+        "통의 벽": "Cyclone wall",
+        "투명한 회오리 통": "Clear cyclone bin",
+        "팬 모터": "Fan motor",
+        "호스": "Hose",
+        "흡입 팬": "Suction fan"
+      },
+      "notes": {
+        "바깥쪽 소용돌이": "Outer vortex",
+        "안쪽 소용돌이": "Inner vortex",
+        "팬의 자리": "Fan position",
+        "도는 방향": "Spin direction",
+        "먼지의 길": "Path of the dust"
+      },
+      "phrases": {
+        "빙글빙글 돌며 아래로": "Spins around and goes down",
+        "같은 방향으로 돌며 위로": "Spins the same way and goes up",
+        "필터 뒤(깨끗한 공기 쪽)": "Behind the filter (on the clean-air side)",
+        "팬이 속 공기를 밖으로 내보내면 속의 압력이 낮아져, 바깥 공기가 먼지를 싣고 밀려 들어와요. 도는 동안 굵은 먼지는 벽을 따라 떨어지고, 남은 고운 먼지는 필터가 걸러요": "When the fan pushes the air inside out, the pressure inside drops, so outside air is pushed in and carries the dust with it. While the air spins, large dust falls along the wall, and the filter catches the fine dust that is left.",
+        "공기와 먼지는 보기 쉽게 크고 느리게 그렸어요": "The air and dust are drawn bigger and slower than in real life so that you can see them.",
+        "작은 원뿔을 여러 개 쓰는 제품도 많아요. 여기서는 하나만 그렸고 솔과 손잡이는 뺐어요. 호스는 통보다 작게, 쌓인 먼지 높이는 그대로 그렸어요": "Many products use several small cones. Only one is drawn here, and the brushes and handle are left out. The hose is drawn smaller than the bin, and the height of the collected dust is drawn as it is.",
+        "위에서 보아 시계 방향": "Clockwise, seen from above",
+        "공기보다 덜 휘어 벽에 닿아요": "Curves less than the air and hits the wall",
+        "움직이는 것은 곧게 가려고 해요. 먼지는 도는 공기를 다 따라가지 못해 벽 쪽으로 가고, 벽에 부딪혀 느려지며 아래로 떨어져요": "Moving things try to keep going straight. The dust cannot follow the spinning air, so it moves toward the wall. It hits the wall, slows down and falls."
+      }
+    },
+    "3": {
+      "text": {
+        "title": "Scroll compressor in an air conditioner",
+        "where": "Inside the outdoor unit of an air conditioner",
+        "principle": "One spiral plate moves in a small circle. The gas trapped in the gaps between the two spirals is pushed toward the middle and squeezed.",
+        "easy": "Two identical spiral plates are stacked together. One plate stays still. The other plate does not spin. Instead, it moves around in a small circle. This makes the crescent-shaped gaps move from the outside toward the middle and get smaller and smaller, so the gas inside is squeezed hard.",
+        "aka": "Scroll compressor (the moving plate is called the orbiting scroll, and the ring is also called an Oldham ring)",
+        "why": "In a piston compressor, the piston moves back and forth and sends out the gas one batch at a time. In a scroll compressor, taking in, squeezing and sending out the gas all happen at once without a break. So the force changes less, and there is less shaking and noise. However, the two plates must be made very precisely so that they fit together without leaks.",
+        "parts": [
+          "Fixed spiral plate",
+          "Moving spiral plate",
+          "Eccentric shaft",
+          "Anti-spin ring",
+          "Center outlet hole"
+        ],
+        "ask": [
+          {
+            "q": "Is the moving plate spinning on the spot like a wheel?",
+            "a": "No. The white line on the plate always points the same way. The plate keeps the same direction and moves around in a small circle."
+          },
+          {
+            "q": "Why does the pressure rise when the trapped gas moves from the outside to the middle?",
+            "a": "The space holding the gas gets smaller toward the middle. The same amount of gas is packed into a smaller space, so the pressure rises."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "에어컨 실외기에 들어 있는 압축기예요. 낮은 압력의 기체가 옆으로 들어가고, 눌린 기체가 위로 나와요.": "This compressor is inside an air conditioner's outdoor unit. Low-pressure gas comes in from the side, and squeezed gas comes out at the top.",
+        "속 보기": "Look inside",
+        "모터가 축을 돌리면, 중심에서 비켜난 노란 편심 핀이 주황색 판을 움직여요. 파란 판은 고정되어 있어요.": "When the motor turns the shaft, the yellow eccentric pin, which is off the center, moves the orange plate. The blue plate stays fixed.",
+        "기체 주머니": "Gas pockets",
+        "하늘색 기체가 갇혀 가운데로 가면서 빨간색으로 바뀌어요. 갇힌 자리가 얼마나 작아지나요?": "The light blue gas gets trapped and turns red as it moves to the middle. How small does the trapped space get?",
+        "안 도는 까닭": "Why it doesn't spin",
+        "핀의 검은 줄은 돌지만 판의 흰 줄은 늘 같은 쪽을 가리켜요. 초록 고리는 어느 쪽으로 움직이나요?": "The black line on the pin turns, but the white line on the plate always points the same way. Which way does the green ring move?"
+      },
+      "controls": {},
+      "tags": {
+        "가운데 배출 구멍": "Center outlet hole",
+        "고정 소용돌이 판": "Fixed spiral plate",
+        "고정된 안내 홈": "Fixed guide slot",
+        "기체가 들어오는 관": "Gas inlet pipe",
+        "눌린 기체가 나가는 관": "Squeezed-gas outlet pipe",
+        "모터": "Motor",
+        "모터가 돌리는 축": "Motor shaft",
+        "배출 구멍": "Outlet hole",
+        "압축기 통": "Compressor shell",
+        "움직이는 소용돌이 판": "Moving spiral plate",
+        "움직이는 판의 아랫부분": "Bottom of the moving plate",
+        "제자리 돌기 막이 고리": "Anti-spin ring",
+        "편심 핀": "Eccentric pin"
+      },
+      "notes": {
+        "축의 회전": "Shaft rotation",
+        "축의 각": "Shaft angle",
+        "갇힌 기체의 부피": "Trapped gas volume",
+        "편심 핀": "Eccentric pin",
+        "움직이는 판": "Moving plate",
+        "고리": "Ring"
+      },
+      "phrases": {
+        "한 바퀴에 6초(실제는 1초에 수십 번)": "6 s per turn (a real one turns dozens of times per second)",
+        "축의 중심에서 비켜난 핀이 판을 밀어요. 그래서 판이 작은 원을 그리며 움직여요": "A pin that is off the center of the shaft pushes the plate. So the plate moves around in a small circle.",
+        "통은 실제보다 납작하게, 움직임은 훨씬 느리게 그렸어요. 기체의 색은 압력을 나타내요": "The shell is drawn flatter than in real life, and the motion is much slower. The color of the gas shows its pressure.",
+        "균형추, 기름, 배출 밸브, 전선은 그리지 않았어요. 고리의 자리와 소용돌이 바퀴 수는 제품마다 달라요": "The counterweight, oil, outlet valve and wires are not shown. The ring's position and the number of spiral turns differ from product to product.",
+        "작은 에어컨에는 로터리 압축기처럼 다른 방식도 많이 써요": "Small air conditioners often use other types too, such as rotary compressors.",
+        "소용돌이 속에서 기체가 가는 길은 기체 주머니 단계에서 볼 수 있어요. 통은 실제보다 납작하게, 움직임은 훨씬 느리게 그렸어요. 기체의 색은 압력을 나타내요": "You can see the path of the gas inside the spirals in the “Gas pockets” step. The shell is drawn flatter than in real life, and the motion is much slower. The color of the gas shows its pressure.",
+        "처음의": "Compared with the start:",
+        "곧 가운데 구멍으로 나가요": "About to leave through the center hole",
+        "두 판이 닿은 곳 사이에 기체가 갇혀요. 닿은 곳이 안쪽으로 옮겨 가면 갇힌 자리가 좁아져 기체의 압력과 온도가 높아져요": "Gas is trapped between the places where the two plates touch. As these touching points move inward, the trapped space gets smaller, so the pressure and temperature of the gas rise.",
+        "위의 고정 판을 떼어 낸 모습이에요. 노란 테가 배출 구멍이에요": "The fixed plate on top is removed in this view. The yellow rim is the outlet hole.",
+        "갇힌 바로 뒤": "Just trapped",
+        "가운데로 가며 눌리는 중": "Being squeezed on the way to the middle",
+        "° 돎": "° turned",
+        "제자리에서 0° 돎(작은 원만 그려요)": "Spins 0° on the spot (it only moves in a small circle)",
+        "화면에서 위아래로만 왕복": "Moves only up and down on the screen",
+        "고리는 틀의 홈을 따라 한 방향으로만, 판은 고리의 돌기를 따라 직각 방향으로만 미끄러져요. 두 움직임을 더하면 원을 그릴 수 있지만 제자리에서 돌 수는 없어요": "The ring slides in only one direction along the slots in the frame. The plate slides only at a right angle to that, along the ring's ridges. Together, these two motions can make a circle, but the plate cannot spin on the spot.",
+        "움직이는 판의 윗부분을 잘라 낸 모습이에요": "The top of the moving plate is cut away in this view."
+      }
+    },
+    "4": {
+      "text": {
+        "title": "Pressure cooker weight",
+        "where": "The weight on the lid of a pressure cooker or pressure rice cooker that makes a hissing sound",
+        "principle": "When the push of the steam inside the pot becomes larger than the weight, the weight lifts and steam escapes. So the pressure inside does not go much above a set value.",
+        "easy": "The weight sits on a small hole and blocks it with its own weight. When the push of the steam beats the weight, the weight lifts a little and steam leaks out. When the pressure drops, the weight sits back down. This keeps the pressure in the pot from getting too high. At high pressure, water boils at a temperature above 100 degrees, so food cooks faster.",
+        "aka": "Pressure regulator weight (steam release weight of a pressure cooker)",
+        "why": "In an ordinary pot, steam escapes through the gap under the lid, so the water stays at about 100℃ no matter how strongly you heat it. A pressure cooker traps the steam and cooks food at a higher temperature. With a weight, the pressure can be controlled by the weight alone, without electricity or sensors.",
+        "parts": [
+          "Pot and lid",
+          "Steam vent pipe",
+          "Pressure weight",
+          "Rubber gasket",
+          "Steam"
+        ],
+        "ask": [
+          {
+            "q": "If a pot were made to use a heavier weight, at what pressure would the weight lift? (The hole is the same size.)",
+            "a": "It would lift at a higher pressure. But with a real pot this is dangerous, so you must never change the weight or put anything on top of it."
+          },
+          {
+            "q": "Why does the weight keep rattling up and down instead of staying lifted?",
+            "a": "When the weight lifts, steam escapes and the pressure drops, so the weight sits back down. Once the hole is closed, the pressure rises again and the weight lifts again."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "추가 언제 들썩이고 언제 가만히 있는지 보세요. 들썩일 때마다 김이 나와요.": "Watch when the weight rattles and when it stays still. Each time it rattles, steam comes out.",
+        "속 보기": "Look inside",
+        "솥 속 증기 방울이 많아질수록 압력이 높아요. 불을 줄이면 추가 어떻게 되나요?": "The more steam dots there are in the pot, the higher the pressure. What happens to the weight when you turn down the heat?",
+        "두 힘": "Two forces",
+        "주황 화살표는 증기가 미는 힘, 파란 화살표는 추의 무게예요. 어느 쪽이 더 길 때 추가 들리나요?": "The orange arrow is the push of the steam, and the blue arrow is gravity pulling the weight down. Which one must be longer for the weight to lift?"
+      },
+      "controls": {
+        "불": "Heat",
+        "끔": "Off",
+        "약불": "Low heat",
+        "센불": "High heat"
+      },
+      "tags": {
+        "가스 불": "Gas flame",
+        "고무 패킹": "Rubber gasket",
+        "비상 안전 밸브": "Emergency safety valve",
+        "솥": "Pot",
+        "압력 추": "Pressure weight",
+        "잠긴 뚜껑": "Locked lid",
+        "증기 구멍": "Steam hole",
+        "증기 구멍 관": "Steam vent pipe",
+        "증기가 미는 힘": "Push of the steam",
+        "추의 무게": "Gravity on the weight"
+      },
+      "notes": {
+        "솥 안 압력": "Pressure in the pot",
+        "물이 끓는 온도": "Boiling point of water",
+        "불": "Heat",
+        "증기가 미는 힘": "Push of the steam",
+        "추의 무게": "Gravity on the weight"
+      },
+      "phrases": {
+        "바깥보다 ≈": "Higher than outside by ≈",
+        "kPa 높음": "kPa",
+        "추가 막고 있어 압력이 올라가요": "The weight blocks the hole, so the pressure rises",
+        "센불": "High heat",
+        "증기가 미는 힘은 (바깥보다 높은 압력) × (구멍의 넓이)예요. 이 힘이 추의 무게보다 커지면 추가 들려 증기가 나가고, 압력이 낮아지면 추가 다시 막아요": "The push of the steam = (pressure above the outside) × (area of the hole). When this push becomes larger than the weight, the weight lifts and steam escapes. When the pressure drops, the weight blocks the hole again.",
+        "안전: 요리할 때 추를 건드리지 마세요. 압력이 다 빠지기 전에는 뚜껑을 열면 안 돼요. 증기에 크게 델 수 있으니 실제 압력솥은 어른이 설명서대로 쓰세요": "Safety: do not touch the weight while cooking. Never open the lid before all the pressure is gone. Steam can cause bad burns, so a real pressure cooker should be used by an adult, following the manual.",
+        "증기 구멍이 막힐 때를 대비해 압력솥에는 비상 안전 밸브 같은 장치가 따로 있어요. 종류는 제품마다 달라요": "In case the steam hole gets blocked, a pressure cooker has extra devices such as an emergency safety valve. The type differs from product to product.",
+        "추와 구멍, 추가 들리는 높이, 압력의 변화를 실제보다 크게, 시간은 빠르게 그렸어요. 추 100g과 구멍 지름 4mm는 계산하려고 고른 값이에요. 나간 김은 잘 보이게 푸른색으로 칠했고, 실제 흰 김은 증기가 식어서 생긴 작은 물방울이에요": "The weight, the hole, how high the weight lifts and the pressure changes are drawn bigger than in real life, and time runs faster. The 100 g weight and 4 mm hole are values chosen for the calculation. The escaping steam is colored blue so that you can see it. The real white puff is made of tiny water droplets formed when the steam cools.",
+        "추가 닫혀 압력이 다시 올라가요": "The weight has closed the hole, so the pressure rises again",
+        "증기가 미는 힘이 추의 무게보다 커요: 추가 들려요": "The push of the steam is larger than the weight: the weight lifts",
+        "증기가 나가 압력이 낮아졌어요: 추가 내려앉아요": "Steam escaped and the pressure dropped: the weight sits back down",
+        "추가 구멍을 막았어요": "The weight has blocked the hole",
+        "불이 약해 압력이 내려가요": "The heat is low, so the pressure drops",
+        "센불에서 약불로 줄이는 중": "Turning down from high to low heat",
+        "약불": "Low heat",
+        "약불에서 센불로 키우는 중": "Turning up from low to high heat",
+        "불이 꺼져 압력이 천천히 내려가요": "The heat is off, so the pressure slowly drops",
+        "꺼짐": "Off",
+        "불이 세면 증기가 빨리 생겨 추가 더 자주 들썩이고, 불이 약하면 압력이 낮아 추가 들리지 않아요. 불은 가스레인지 손잡이로 조절해요.": "With high heat, steam forms quickly, so the weight rattles more often. With low heat, the pressure stays low, so the weight does not lift. The heat is set with the knob on the gas stove.",
+        "솥 속의 압력이 높으면 물은 100℃보다 높은 온도에서 끓어요. 더 뜨거운 물과 증기로 익혀서 음식이 빨리 익어요": "When the pressure in the pot is high, water boils at a temperature above 100℃. The hotter water and steam cook the food faster.",
+        "≈0.98N(추 100g)": "≈0.98N (a 100 g weight)",
+        "파란 화살표는 겹치지 않게 옆으로 옮겨 그렸어요. 추와 구멍, 추가 들리는 높이, 압력의 변화를 실제보다 크게, 시간은 빠르게 그렸어요. 추 100g과 구멍 지름 4mm는 계산하려고 고른 값이에요. 나간 김은 잘 보이게 푸른색으로 칠했고, 실제 흰 김은 증기가 식어서 생긴 작은 물방울이에요": "The blue arrow is moved to the side so that the arrows do not overlap. The weight, the hole, how high the weight lifts and the pressure changes are drawn bigger than in real life, and time runs faster. The 100 g weight and 4 mm hole are values chosen for the calculation. The escaping steam is colored blue so that you can see it. The real white puff is made of tiny water droplets formed when the steam cools."
       }
     }
   }

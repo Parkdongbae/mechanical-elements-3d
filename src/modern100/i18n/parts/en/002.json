@@ -1,0 +1,63 @@
+{
+  "n": 2,
+  "text": {
+    "title": "Cyclone vacuum cleaner",
+    "where": "The clear dust bin of a bagless vacuum cleaner",
+    "principle": "When air spins around, the dust tries to keep going straight, so it hits the outer wall and falls. The air leaves through the middle.",
+    "easy": "When a bus turns sharply, your body tries to keep going straight. Dust does the same thing. It cannot follow the spinning air all the way, so it keeps going straight and hits the wall of the bin. The dust that hits the wall falls down and collects at the bottom, and the air rises up through the tube in the middle. A filter catches the very fine dust.",
+    "parts": ["Side inlet", "Cone-shaped bin", "Center outlet tube", "Dust bin", "Suction fan"],
+    "aka": "Cyclonic vacuum cleaner (cyclone dust separator)",
+    "why": "In a vacuum cleaner with a bag, the air passes through the tiny holes in the bag. As the bag fills with dust, the holes get blocked and less air comes in. A cyclone bin removes the large dust first, so the filter clogs more slowly. Fine dust still remains, so the filter must be cleaned or replaced.",
+    "ask": [
+      {
+        "q": "Does the air rising in the middle spin in the opposite direction to the air going down along the outside?",
+        "a": "No, it spins in the same direction. Only the up-and-down direction changes. The spinning direction stays the same."
+      },
+      {
+        "q": "Why is a filter still needed when there is a cyclone bin?",
+        "a": "Very fine dust is light, so it follows the spinning air up to the middle. The filter catches this dust."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "바닥 머리에서 들어온 공기와 먼지가 어디로 가는지 따라가 보세요. 통 안에서 빙글빙글 돌아요.": "Follow the air and dust that come in through the floor nozzle. They spin around inside the bin.",
+    "속 보기": "Look inside",
+    "공기가 바깥쪽에서 돌며 내려갔다가 가운데로 올라와요. 밤색 먼지는 어디로 떨어지나요?": "The air spins down along the outside, then rises up the middle. Where does the brown dust fall?",
+    "위에서 보기": "View from above",
+    "먼지의 노란 화살표는 먼지가 곧게 가려는 방향이에요. 휘어 도는 공기를 다 따라가지 못하고 벽에 닿아요.": "The yellow arrow shows where the dust tries to go straight. The dust cannot follow the curving air, so it hits the wall."
+  },
+  "controls": {},
+  "tags": {
+    "가운데 배출관": "Center outlet tube",
+    "고운 먼지 필터": "Fine dust filter",
+    "먼지통": "Dust bin",
+    "바닥 흡입 머리": "Floor nozzle",
+    "배기구": "Air outlet",
+    "옆으로 들어가는 입구": "Side inlet",
+    "원뿔 모양 회오리 통": "Cone-shaped cyclone",
+    "통의 벽": "Cyclone wall",
+    "투명한 회오리 통": "Clear cyclone bin",
+    "팬 모터": "Fan motor",
+    "호스": "Hose",
+    "흡입 팬": "Suction fan"
+  },
+  "notes": {
+    "바깥쪽 소용돌이": "Outer vortex",
+    "안쪽 소용돌이": "Inner vortex",
+    "팬의 자리": "Fan position",
+    "도는 방향": "Spin direction",
+    "먼지의 길": "Path of the dust"
+  },
+  "phrases": {
+    "빙글빙글 돌며 아래로": "Spins around and goes down",
+    "같은 방향으로 돌며 위로": "Spins the same way and goes up",
+    "필터 뒤(깨끗한 공기 쪽)": "Behind the filter (on the clean-air side)",
+    "팬이 속 공기를 밖으로 내보내면 속의 압력이 낮아져, 바깥 공기가 먼지를 싣고 밀려 들어와요. 도는 동안 굵은 먼지는 벽을 따라 떨어지고, 남은 고운 먼지는 필터가 걸러요": "When the fan pushes the air inside out, the pressure inside drops, so outside air is pushed in and carries the dust with it. While the air spins, large dust falls along the wall, and the filter catches the fine dust that is left.",
+    "공기와 먼지는 보기 쉽게 크고 느리게 그렸어요": "The air and dust are drawn bigger and slower than in real life so that you can see them.",
+    "작은 원뿔을 여러 개 쓰는 제품도 많아요. 여기서는 하나만 그렸고 솔과 손잡이는 뺐어요. 호스는 통보다 작게, 쌓인 먼지 높이는 그대로 그렸어요": "Many products use several small cones. Only one is drawn here, and the brushes and handle are left out. The hose is drawn smaller than the bin, and the height of the collected dust is drawn as it is.",
+    "위에서 보아 시계 방향": "Clockwise, seen from above",
+    "공기보다 덜 휘어 벽에 닿아요": "Curves less than the air and hits the wall",
+    "움직이는 것은 곧게 가려고 해요. 먼지는 도는 공기를 다 따라가지 못해 벽 쪽으로 가고, 벽에 부딪혀 느려지며 아래로 떨어져요": "Moving things try to keep going straight. The dust cannot follow the spinning air, so it moves toward the wall. It hits the wall, slows down and falls."
+  }
+}
