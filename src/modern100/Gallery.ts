@@ -14,6 +14,7 @@ import { TagLeaders } from '../mm507/leaders';
 import { guessQuality, saveSettings } from '../state/settings';
 import { ICON } from '../ui/icons';
 import { catIcon } from './icons';
+import { SOUND_ICON, SOUND_TEXT, mdSoundOn, setMdSoundOn } from './sound';
 import {
   MD_CATS,
   MD_TOTAL,
@@ -205,6 +206,7 @@ export class ModernGallery implements AppMode {
   private ctlPanel: HTMLElement | null = null;
   private playBtn: HTMLButtonElement | null = null;
   private speedOut: HTMLElement | null = null;
+  private soundBtn: HTMLButtonElement | null = null;
   private labelsToggle: { button: HTMLButtonElement; sync(): void; dispose(): void } | null = null;
   private observers: ResizeObserver[] = [];
   private leaders: TagLeaders | null = null;
@@ -621,6 +623,7 @@ export class ModernGallery implements AppMode {
     this.ctlPanel = null;
     this.playBtn = null;
     this.speedOut = null;
+    this.soundBtn = null;
     this.ctlSync = null;
     this.memoEl = null;
     this.memoKey = '';
@@ -1081,6 +1084,7 @@ export class ModernGallery implements AppMode {
   /** 모델이 준비된 뒤 한 번: 설정 입히기, 단계 버튼, 조작 칸 */
   private afterModel(wrap: HTMLElement): void {
     if (!this.model) return;
+    if (this.soundBtn) this.soundBtn.hidden = this.model.hasSound !== true;
     this.applyDisplay();
     this.buildStageBar();
     this.buildControls(wrap);
@@ -1540,6 +1544,27 @@ export class ModernGallery implements AppMode {
       });
       parts.push(lb.button, ab);
     }
+    // 소리 켜고 끄기 — 실제 소리를 내는 모델에서만 보인다(afterModel 이 켠다)
+    const st = SOUND_TEXT[this.lang] ?? SOUND_TEXT.ko!;
+    const sb = el('button', 'lab-tag-btn md-sound-btn');
+    sb.type = 'button';
+    sb.dataset.md = 'sound-toggle';
+    sb.innerHTML = `${SOUND_ICON}<span></span>`;
+    const ssp = sb.querySelector('span');
+    if (ssp) ssp.textContent = st.label;
+    const paintSound = (): void => {
+      const v = mdSoundOn();
+      sb.setAttribute('aria-pressed', String(v));
+      sb.title = v ? st.on : st.off;
+    };
+    paintSound();
+    sb.addEventListener('click', () => {
+      setMdSoundOn(!mdSoundOn());
+      paintSound();
+    });
+    sb.hidden = this.model?.hasSound !== true;
+    this.soundBtn = sb;
+    parts.push(sb);
     parts.push(button('md-ctl-btn', t.resetView, () => this.flyDefault()));
     parts.push(this.qualityButton());
     ctl.dataset.open = isNarrow() ? 'false' : 'true';

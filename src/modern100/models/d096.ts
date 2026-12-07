@@ -10,6 +10,7 @@ import { involuteOutline } from '../../models/parts/gears';
 import { circlePath, circlePts, extrude, loft, lathe, merge, mesh, shapeFrom, tubeProfile, annularSector } from '../../models/parts/geom';
 import type { ModernModel } from '../types';
 import * as K from '../kit/k096';
+import { mdPluck } from '../sound';
 import { boxGeo, boxMesh, cylGeo, named, permuteXYZtoYZX, permuteXYZtoZXY } from '../kit/k001b';
 
 const TAU = Math.PI * 2;
@@ -21,6 +22,8 @@ const GREEN = 0x2fae5a;
 const CUT = 0xf2c79b;
 const ORANGE_HI = 0xff9d45;
 const BLUEGRAY = 0x6d8495;
+/** 빗살의 실제 음(도 = 1초에 523.25번 떨림) */
+const NOTE_HZ = K.RATIO.map((r) => 523.25 * r);
 
 // 원통 중심
 const DCY = 0.95;
@@ -1018,9 +1021,28 @@ export default function buildD096(): ModernModel {
     }
   };
 
+  // ── 소리: 핀이 빗살을 놓는 순간(원통의 돈 양이 핀의 설치각 + AR 을 지날 때) 그 살의 음을 낸다 ──
+  const sndK: number[] = [];
+  let sndSync = true;
+  const sndStep = (speed: number): void => {
+    const ph = manual && stage === 3 && phValid ? phM : K.phiOf(tm);
+    const fire = !sndSync && speed > 0;
+    let n = 0;
+    const pin = (aDeg: number, hz: number): void => {
+      const k = Math.floor((ph - aDeg * DEG - K.AR) / TAU);
+      if (fire && k === sndK[n]! + 1) mdPluck(hz);
+      sndK[n++] = k;
+    };
+    // 2단계는 크게 그린 원판의 핀 여섯 개가 미 살 하나를 튕긴다
+    if (stage === 2) for (const a of pluckPins) pin(a, NOTE_HZ[2]!);
+    else for (let i = 0; i < 8; i++) for (const a of K.PINS[i]!) pin(a, NOTE_HZ[i]!);
+    sndSync = false;
+  };
+
   const setStage = (i: number): void => {
     stage = Math.max(0, Math.min(3, Math.round(i)));
     phValid = false;
+    sndSync = true;
     setStageVis();
     apply();
   };
@@ -1062,7 +1084,7 @@ export default function buildD096(): ModernModel {
       '공기의 저항은 날개가 빨라질수록 크게 커져요. 날개가 넓으면 같은 빠르기에서 저항도 커지므로, 같은 태엽의 힘에서는 더 느린 빠르기에서 두 힘이 맞아요.'
     ];
     out.push({ label: '원리', value: principle[stage]! });
-    out.push({ label: '메모', value: '핀, 휨, 떨림을 크게 그리고 1초에 4~8번으로 느리게 나타냈어요. 실제로는 훨씬 빠르게 떨려요. 소리는 내지 않아요. 음의 차례는 이 교재에서 새로 정했어요.' });
+    out.push({ label: '메모', value: '핀, 휨, 떨림을 크게 그리고 1초에 4~8번으로 느리게 나타냈어요. 실제로는 훨씬 빠르게 떨려요. 소리 단추를 켜면 핀이 살을 놓을 때마다 그 살의 음이 실제 높이로 들려요. 음의 차례는 이 교재에서 새로 정했어요.' });
     out.push({ label: '메모', value: '실제 오르골의 기어 배율과 날개 모양은 제품마다 달라요. 실제로 거꾸로 풀리지 않게 하는 걸쇠와 너무 감는 것을 막는 부분은 뺐어요. 살의 두께와 추를 바꾸면 길이만으로 음을 정할 수 없어요.' });
     const memo = [
       '태엽통의 왼쪽 덮개를 빼서 속의 태엽을 보여요. 태엽의 힘은 남은 감김에 비례한다고 보았어요. 태엽이 풀릴수록 조금씩 느려져요. 실제로는 여러 바퀴를 감아 오래 연주해요. 여기서는 되풀이할 때 이어지도록 손잡이를 한 바퀴 감아요.',
@@ -1090,6 +1112,7 @@ export default function buildD096(): ModernModel {
       { id: 'governor', label: '빠르기 조절', hint: '원통 한 바퀴에 날개는 72바퀴 돌아요. 날개의 넓이를 바꾸면 빠르기가 어떻게 달라지나요?', view: views[3]! }
     ],
     setStage,
+    hasSound: true,
     controls: [{ id: 'area', label: '날개넓이 (처음 값 = 100%)', min: 50, max: 200, step: 10, value: 100, unit: '%' }],
     presets: [
       { label: '절반', values: { area: 50 } },
@@ -1115,6 +1138,7 @@ export default function buildD096(): ModernModel {
       }
       manual = false;
       phValid = false;
+      sndSync = true;
       area = 100;
       apply();
     },
@@ -1126,6 +1150,7 @@ export default function buildD096(): ModernModel {
       if (manual && stage === 3 && phValid) phM += K.omegaManual(100) * sf * dt * speed;
       if (blendT < BLEND) blendT = Math.min(BLEND, blendT + dt);
       apply();
+      sndStep(speed);
     },
     view: views[0]!,
     dispose(): void {

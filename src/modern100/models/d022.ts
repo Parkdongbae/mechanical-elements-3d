@@ -9,6 +9,7 @@ import { circlePath, extrude, lathe, merge, mesh, shapeFrom } from '../../models
 import { boxGeo, boxMesh, named } from '../kit/k001b';
 import type { ModernModel } from '../types';
 import * as K from '../kit/k022';
+import { MdTone } from '../sound';
 
 const AXIS = K.AXIS_Y;
 const CUT = 0xf2c79b;
@@ -727,6 +728,14 @@ export default function buildD022(): ModernModel {
   };
   setStage(0);
 
+  // ── 소리: 높이 100% = 라(1초에 440번 떨림), 크기는 음량 × 전류의 큰 흐름 ──
+  const tone = new MdTone('sine');
+  const sndStep = (speed: number): void => {
+    const t = useHist ? ph : tm;
+    const swell = 0.7 - 0.3 * Math.cos((Math.PI * t) / 4);
+    tone.set(440 * (useHist ? rcur : 1), speed > 0 ? (useHist ? acur : 1) * swell : 0);
+  };
+
   // ───────────── 화면 문구 ─────────────
   const notes = (): MovementNote[] => {
     const i = cur.i;
@@ -753,6 +762,7 @@ export default function buildD022(): ModernModel {
           : '자기장은 쇠기둥 쪽을, 전류는 코일 둘레를 향해요. 그래서 코일은 두 방향과 직각인 앞뒤로 힘을 받아요.'
     });
     out.push({ label: '메모', value: '아주 빠른 떨림을 2초에 한 번으로 늦추고, 움직임은 크게, 소리의 빠르기는 느리게 그렸어요. 스피커의 크기는 약 2배예요(모델 1칸을 10cm로 볼 때).' });
+    out.push({ label: '메모', value: '소리 단추를 켜면 음량과 높이에 맞는 실제 소리가 들려요. 높이 100%를 「라」 음(1초에 440번 떨림)으로 정했어요.' });
     out.push({ label: '메모', value: '위치가 전류에 바로 따라간다고 보았어요. 실제로는 소리 높이에 따라 조금 늦거나 반대로 움직이기도 해요.' });
     out.push({ label: '메모', value: '실제 코일은 훨씬 많이 감겨 있어요. 소리는 사방으로 퍼지며 약해지고 뒤쪽에서도 나요. 전선과 틀의 바람구멍은 뺐어요.' });
     return out;
@@ -766,6 +776,7 @@ export default function buildD022(): ModernModel {
       { id: 'force', label: '코일이 받는 힘', hint: '전류 표시 ⊙와 ⊗가 바뀌면 코일이 받는 빨간 힘도 반대로 바뀌는지 보세요.', view: { pos: [-1.3, 1.72, 2.45], target: [-1.49, 1.55, 0] } }
     ],
     setStage,
+    hasSound: true,
     controls: [
       { id: 'vol', label: '음량', min: 0, max: 100, step: 5, value: 100, unit: '%' },
       { id: 'pitch', label: '높이', min: 40, max: 120, step: 10, value: 100, unit: '%' }
@@ -800,9 +811,11 @@ export default function buildD022(): ModernModel {
       if (useHist) stepHist(dt, speed);
       else tm += dt * speed;
       apply();
+      sndStep(speed);
     },
     view: { pos: [3.15, 2.55, 4.75], target: [-0.02, 1.52, 0] },
     dispose(): void {
+      tone.dispose();
       tagRoot.traverse((o) => {
         const s = o as THREE.Sprite;
         if (s.isSprite === true) s.material.map?.dispose();

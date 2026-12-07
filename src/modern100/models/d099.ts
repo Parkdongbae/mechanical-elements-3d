@@ -1,5 +1,5 @@
 // 099 트럼펫의 누름 밸브 — 밸브를 누르면 피스톤의 다른 통로가 본 관과 덧관을 이어, 떨리는 공기의 길이가 길어진다.
-// 설계표 docs/modern100-sheets/099.md · 식과 표는 kit/k099.ts. 소리를 내지 않는다.
+// 설계표 docs/modern100-sheets/099.md · 식과 표는 kit/k099.ts. 소리는 sound.ts 로 낸다(지금 관의 길이와 입술의 떨림에 맞는 높이).
 // 1단계: 밸브 그룹 vG(위치 (0,1.098,0), 크기 .80)의 로컬 좌표를 쓴다. 앞 z 0 에서 잘라 뒤쪽 절반만 남긴다.
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
@@ -10,10 +10,13 @@ import { boxGeo, cylGeo, named } from '../kit/k001b';
 import { coilSpring } from '../kit/spring';
 import type { ModernModel } from '../types';
 import * as K from '../kit/k099';
+import { MdTone } from '../sound';
 
 const CUT = 0xf2c79b;
 const D2R = Math.PI / 180;
 const PI = Math.PI;
+/** 안 누른 관에서 입술이 느리게 떨 때의 실제 음(B♭ 트럼펫의 둘째 떨림, 1초에 233.08번) */
+const F_OPEN = 233.08;
 const v3 = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
 const mat = (c: number, rough = 0.68, metal = 0.05): THREE.MeshStandardMaterial => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal });
 
@@ -865,6 +868,32 @@ export default function buildD099(): ModernModel {
     else applyStage3(c);
   };
 
+  // ── 소리: 관이 길수록 낮고, 입술이 빠르게 떨면 높다. 밸브가 움직이는 동안은 숨을 쉰다 ──
+  const tone = new MdTone('brass');
+  /** 조작으로 누름을 고른 뒤 지난 시간(초) — 고를 때마다 음을 한 번 낸다 */
+  let noteT = 9;
+  /** a 초에 시작해 b 초에 끝나는 한 음의 세기 */
+  const blow = (c: number, a: number, b: number): number => K.S((c - a) / 0.12) - K.S((c - (b - 0.3)) / 0.3);
+  const sndStep = (speed: number): void => {
+    const c = cur.c;
+    const once = K.S(noteT / 0.06) * (1 - K.S((noteT - 1.5) / 0.4));
+    let f = F_OPEN;
+    let a = 0;
+    if (stage === 3) {
+      a = cur.env;
+      f = (F_OPEN * (cur.m / 2) * K.TUBE_L) / cur.len;
+    } else if (stage === 1) {
+      const f0 = K.fOf(cur.h0 / K.HW);
+      const f1 = K.fOf(cur.h1 / K.HW);
+      a = Math.max(f0, f1) * (manual ? once : blow(c, 0.5, 3.7) + blow(c, 5.6, 10.2) + blow(c, 12.1, 14.7));
+      if (f1 > f0) f = F_OPEN / (1 + K.RATIO[0]);
+    } else {
+      f = F_OPEN / K.lenRatio(K.gOf(E[0]!), K.gOf(E[1]!), K.gOf(E[2]!));
+      a = manual ? once : blow(c - 3 * K.seqIndex(c), 0.65, 2.85);
+    }
+    tone.set(f, speed > 0 ? 0.85 * a : 0);
+  };
+
   const setStage = (i: number): void => {
     stage = Math.max(0, Math.min(3, Math.round(i)));
     for (let k = 0; k < 4; k++) stageRoot[k]!.visible = k === stage;
@@ -879,7 +908,7 @@ export default function buildD099(): ModernModel {
     '덧관이 길수록 음이 더 낮아져요. 이미 길어진 관에서는 같은 덧관이 음을 내리는 정도가 작아져요. 그래서 함께 누르면 길이가 조금 모자라 음이 약간 높아져요.',
     '고르게 부는 숨의 에너지로 입술이 떨리고, 관 속 공기에는 서 있는 떨림이 생겨요. 공기 점은 제자리를 중심으로 앞뒤로 떨려요. 긴 관의 떨림은 더 느려요. 입술의 떨림을 바꾸면 같은 길이에서도 다른 음을 낼 수 있어요.'
   ];
-  const 메모공통1 = '소리를 만들지는 않아요. 파란 점의 빠르기는 실제 숨이나 소리의 빠르기가 아니에요. 실제 관의 구멍과 휘어진 통로는 악기마다 달라요.';
+  const 메모공통1 = '소리 단추를 켜면 지금 관의 길이와 입술의 떨림에 맞는 높이의 음이 들려요. 음색은 실제 트럼펫과 달라요. 파란 점의 빠르기는 실제 숨이나 소리의 빠르기가 아니에요. 실제 관의 구멍과 휘어진 통로는 악기마다 달라요.';
   const 메모공통2 = '하나씩 누를 때 정확한 음이 나도록 덧관의 길이를 계산했어요. 실제 악기는 조합의 음에 맞게 길이를 정하거나, 첫째나 셋째 덧관을 조금 빼서 음을 맞추기도 해요.';
   const 메모단계 = [
     '관과 밸브를 단순하게 그리고 손잡이와 물 빼는 장치는 생략했어요. 그림 속 관의 길이에 대한 비율에 맞춰 덧관을 그렸어요.',
@@ -949,11 +978,13 @@ export default function buildD099(): ModernModel {
       { id: 'sound', label: '공기의 떨림', hint: '관이 길면 공기의 떨림이 느려요. 같은 관에서도 입술이 빠르게 떨면 다른 음이 나요.', view: { pos: [0, 1.9, 5.4], target: [0, 1.68, 0] } }
     ],
     setStage,
+    hasSound: true,
     controls: [{ id: 'press', label: '누름 조합 고르기(0 = 안 누름, 7 = 셋 모두)', min: 0, max: 7, step: 1, value: 2 }],
     presets,
     setControl(id: string, value: number): void {
       if (id !== 'press') return;
       manual = true;
+      noteT = 0;
       ctl.press = Math.max(0, Math.min(7, Math.round(value)));
       apply();
     },
@@ -966,10 +997,13 @@ export default function buildD099(): ModernModel {
     notes,
     update(dt: number, speed: number): void {
       tm += dt * speed;
+      noteT += dt;
       apply();
+      sndStep(speed);
     },
     view: { pos: [0.35, 2.05, 5.6], target: [0, 1.28, 0] },
     dispose(): void {
+      tone.dispose();
       g.traverse((o) => {
         const s = o as THREE.Sprite;
         if (s.isSprite === true) s.material.map?.dispose();
