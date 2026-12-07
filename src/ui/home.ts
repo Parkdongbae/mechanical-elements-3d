@@ -221,6 +221,21 @@ export class HomeScreen {
             </span>
             <span class="home-mm-go">${ICON.play}<span>열람하기</span></span>
           </button>
+          <a class="home-mm home-mm-make" href="/mm507/make/index.html">
+            <span class="home-mm-figs" aria-hidden="true">
+              <img src="/mm507/fig/033.png" alt="" loading="lazy" draggable="false" />
+              <img src="/mm507/fig/096.png" alt="" loading="lazy" draggable="false" />
+              <img src="/mm507/fig/068.png" alt="" loading="lazy" draggable="false" />
+            </span>
+            <span class="home-mm-body">
+              <strong>507 직접 만들기</strong>
+              <small>레고 스파이크 프라임과 3D 프린터로 책 속 기계를 손으로 만들어 봐요.</small>
+              <span class="home-mm-meta">
+                <span>스파이크만 <strong>197</strong> · 추가 부품 <strong>107</strong> · 출력 필요 <strong>144</strong></span>
+              </span>
+            </span>
+            <span class="home-mm-go">${ICON.play}<span>만들러 가기</span></span>
+          </a>
         </section>
 ${modernHomeSection()}
 
