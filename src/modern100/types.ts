@@ -36,6 +36,8 @@ export interface ModernModel extends MovementModel {
   stages: ModernStage[];
   /** 보이기·이름표·화살표를 바꾼다. 만든 직후는 0 단계 */
   setStage(i: number): void;
+  /** 실제 소리를 내는 모델(sound.ts 를 쓴다) — 화면에 소리 단추를 보인다 */
+  hasSound?: boolean;
   /** 0~2 개. 없으면 조작 칸을 그리지 않는다 */
   controls?: ModernControl[];
   presets?: ModernPreset[];

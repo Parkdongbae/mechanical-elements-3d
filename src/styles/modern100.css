@@ -944,6 +944,11 @@ select.md-lang {
   white-space: nowrap;
 }
 
+/* 소리 단추는 실제 소리를 내는 모델에서만 보인다 */
+.md-ctl .md-sound-btn[hidden] {
+  display: none;
+}
+
 .md-ctl .lab-tag-btn {
   flex: none;
 }
