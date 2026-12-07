@@ -1,0 +1,75 @@
+{
+  "n": 3,
+  "text": {
+    "title": "Scroll compressor in an air conditioner",
+    "where": "Inside the outdoor unit of an air conditioner",
+    "principle": "One spiral plate moves in a small circle. The gas trapped in the gaps between the two spirals is pushed toward the middle and squeezed.",
+    "easy": "Two identical spiral plates are stacked together. One plate stays still. The other plate does not spin. Instead, it moves around in a small circle. This makes the crescent-shaped gaps move from the outside toward the middle and get smaller and smaller, so the gas inside is squeezed hard.",
+    "parts": ["Fixed spiral plate", "Moving spiral plate", "Eccentric shaft", "Anti-spin ring", "Center outlet hole"],
+    "aka": "Scroll compressor (the moving plate is called the orbiting scroll, and the ring is also called an Oldham ring)",
+    "why": "In a piston compressor, the piston moves back and forth and sends out the gas one batch at a time. In a scroll compressor, taking in, squeezing and sending out the gas all happen at once without a break. So the force changes less, and there is less shaking and noise. However, the two plates must be made very precisely so that they fit together without leaks.",
+    "ask": [
+      {
+        "q": "Is the moving plate spinning on the spot like a wheel?",
+        "a": "No. The white line on the plate always points the same way. The plate keeps the same direction and moves around in a small circle."
+      },
+      {
+        "q": "Why does the pressure rise when the trapped gas moves from the outside to the middle?",
+        "a": "The space holding the gas gets smaller toward the middle. The same amount of gas is packed into a smaller space, so the pressure rises."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "에어컨 실외기에 들어 있는 압축기예요. 낮은 압력의 기체가 옆으로 들어가고, 눌린 기체가 위로 나와요.": "This compressor is inside an air conditioner's outdoor unit. Low-pressure gas comes in from the side, and squeezed gas comes out at the top.",
+    "속 보기": "Look inside",
+    "모터가 축을 돌리면, 중심에서 비켜난 노란 편심 핀이 주황색 판을 움직여요. 파란 판은 고정되어 있어요.": "When the motor turns the shaft, the yellow eccentric pin, which is off the center, moves the orange plate. The blue plate stays fixed.",
+    "기체 주머니": "Gas pockets",
+    "하늘색 기체가 갇혀 가운데로 가면서 빨간색으로 바뀌어요. 갇힌 자리가 얼마나 작아지나요?": "The light blue gas gets trapped and turns red as it moves to the middle. How small does the trapped space get?",
+    "안 도는 까닭": "Why it doesn't spin",
+    "핀의 검은 줄은 돌지만 판의 흰 줄은 늘 같은 쪽을 가리켜요. 초록 고리는 어느 쪽으로 움직이나요?": "The black line on the pin turns, but the white line on the plate always points the same way. Which way does the green ring move?"
+  },
+  "controls": {},
+  "tags": {
+    "가운데 배출 구멍": "Center outlet hole",
+    "고정 소용돌이 판": "Fixed spiral plate",
+    "고정된 안내 홈": "Fixed guide slot",
+    "기체가 들어오는 관": "Gas inlet pipe",
+    "눌린 기체가 나가는 관": "Squeezed-gas outlet pipe",
+    "모터": "Motor",
+    "모터가 돌리는 축": "Motor shaft",
+    "배출 구멍": "Outlet hole",
+    "압축기 통": "Compressor shell",
+    "움직이는 소용돌이 판": "Moving spiral plate",
+    "움직이는 판의 아랫부분": "Bottom of the moving plate",
+    "제자리 돌기 막이 고리": "Anti-spin ring",
+    "편심 핀": "Eccentric pin"
+  },
+  "notes": {
+    "축의 회전": "Shaft rotation",
+    "축의 각": "Shaft angle",
+    "갇힌 기체의 부피": "Trapped gas volume",
+    "편심 핀": "Eccentric pin",
+    "움직이는 판": "Moving plate",
+    "고리": "Ring"
+  },
+  "phrases": {
+    "한 바퀴에 6초(실제는 1초에 수십 번)": "6 s per turn (a real one turns dozens of times per second)",
+    "축의 중심에서 비켜난 핀이 판을 밀어요. 그래서 판이 작은 원을 그리며 움직여요": "A pin that is off the center of the shaft pushes the plate. So the plate moves around in a small circle.",
+    "통은 실제보다 납작하게, 움직임은 훨씬 느리게 그렸어요. 기체의 색은 압력을 나타내요": "The shell is drawn flatter than in real life, and the motion is much slower. The color of the gas shows its pressure.",
+    "균형추, 기름, 배출 밸브, 전선은 그리지 않았어요. 고리의 자리와 소용돌이 바퀴 수는 제품마다 달라요": "The counterweight, oil, outlet valve and wires are not shown. The ring's position and the number of spiral turns differ from product to product.",
+    "작은 에어컨에는 로터리 압축기처럼 다른 방식도 많이 써요": "Small air conditioners often use other types too, such as rotary compressors.",
+    "소용돌이 속에서 기체가 가는 길은 기체 주머니 단계에서 볼 수 있어요. 통은 실제보다 납작하게, 움직임은 훨씬 느리게 그렸어요. 기체의 색은 압력을 나타내요": "You can see the path of the gas inside the spirals in the “Gas pockets” step. The shell is drawn flatter than in real life, and the motion is much slower. The color of the gas shows its pressure.",
+    "처음의": "Compared with the start:",
+    "곧 가운데 구멍으로 나가요": "About to leave through the center hole",
+    "두 판이 닿은 곳 사이에 기체가 갇혀요. 닿은 곳이 안쪽으로 옮겨 가면 갇힌 자리가 좁아져 기체의 압력과 온도가 높아져요": "Gas is trapped between the places where the two plates touch. As these touching points move inward, the trapped space gets smaller, so the pressure and temperature of the gas rise.",
+    "위의 고정 판을 떼어 낸 모습이에요. 노란 테가 배출 구멍이에요": "The fixed plate on top is removed in this view. The yellow rim is the outlet hole.",
+    "갇힌 바로 뒤": "Just trapped",
+    "가운데로 가며 눌리는 중": "Being squeezed on the way to the middle",
+    "° 돎": "° turned",
+    "제자리에서 0° 돎(작은 원만 그려요)": "Spins 0° on the spot (it only moves in a small circle)",
+    "화면에서 위아래로만 왕복": "Moves only up and down on the screen",
+    "고리는 틀의 홈을 따라 한 방향으로만, 판은 고리의 돌기를 따라 직각 방향으로만 미끄러져요. 두 움직임을 더하면 원을 그릴 수 있지만 제자리에서 돌 수는 없어요": "The ring slides in only one direction along the slots in the frame. The plate slides only at a right angle to that, along the ring's ridges. Together, these two motions can make a circle, but the plate cannot spin on the spot.",
+    "움직이는 판의 윗부분을 잘라 낸 모습이에요": "The top of the moving plate is cut away in this view."
+  }
+}

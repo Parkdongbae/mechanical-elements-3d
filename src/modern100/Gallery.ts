@@ -11,6 +11,7 @@ import type { ModernModel, ModernControl, ModernStage } from './types';
 import { createLabelsToggle } from '../labs/common/labels';
 import { retextTags, setArrowsVisible, setTagsVisible, tagWidth } from '../mm507/kit/misc';
 import { TagLeaders } from '../mm507/leaders';
+import { loadDict } from '../mm507/lang';
 import { guessQuality, saveSettings } from '../state/settings';
 import { ICON } from '../ui/icons';
 import { catIcon } from './icons';
@@ -1231,11 +1232,14 @@ export class ModernGallery implements AppMode {
     box.replaceChildren();
     if (!entry || entry.related.length === 0) return;
     const t = this.t;
+    const lang = this.lang;
+    // ja·zh·hi·ar 는 507 사전의 titles(번호 → 제목)를 쓴다 — 없으면 제목 없이 번호만(한국어 제목을 섞지 않는다)
+    let localTitles: Record<string, string> | null = null;
     const mk = (titles: Map<number, { title: string; titleEn?: string }> | null): void => {
       box.replaceChildren();
       for (const n of entry.related) {
         const tt = titles?.get(n);
-        const title = this.lang === 'en' ? tt?.titleEn ?? tt?.title ?? '' : tt?.title ?? '';
+        const title = lang === 'ko' ? tt?.title ?? '' : lang === 'en' ? tt?.titleEn ?? tt?.title ?? '' : localTitles?.[String(n)] ?? '';
         const b = button('md-rel-btn', title ? t.relatedBtn(n, title) : `507 · ${t.numLabel(n)}`, () => this.ctx?.navigate?.(`mm/${n}`));
         b.dataset.md = 'related';
         b.setAttribute('aria-label', t.relatedAria(n, title));
@@ -1243,8 +1247,14 @@ export class ModernGallery implements AppMode {
       }
     };
     mk(mm507Titles);
+    const ep = this.epoch;
+    if (lang !== 'ko' && lang !== 'en') {
+      void loadDict(lang).then((d) => {
+        localTitles = d.titles;
+        if (ep === this.epoch && this.relatedEl === box) mk(mm507Titles);
+      });
+    }
     if (!mm507Titles) {
-      const ep = this.epoch;
       void fetchMm507Titles().then((m) => {
         if (ep === this.epoch && this.relatedEl === box) mk(m);
       });
@@ -1414,6 +1424,7 @@ export class ModernGallery implements AppMode {
       lab.htmlFor = input.id;
       input.setAttribute('aria-label', c.unit ? `${label} (${this.unitOf(c)})` : label);
       const out = el('output', 'md-slider-v', this.fmtVal(c, Number(input.value)));
+      out.dir = 'auto'; // 아랍어 화면에서도 「100 %」가 「% 100」으로 뒤집히지 않게(글자가 아랍어 단위면 오른쪽→왼쪽)
       out.htmlFor = input.id;
       input.setAttribute('aria-valuetext', out.textContent ?? '');
       input.addEventListener('input', () => {
@@ -1649,7 +1660,10 @@ export class ModernGallery implements AppMode {
       }
       const long = nt.value.length > 24;
       const row = el('div', long ? 'md-notes-row is-long' : 'md-notes-row');
-      row.append(el('span', 'md-notes-l', nt.label), el('span', 'md-notes-v', nt.value));
+      // 값은 <bdi> 로 감싼다 — 아랍어(오른쪽→왼쪽) 화면에서 「≈116℃」 같은 숫자 값의 기호 차례가 뒤집히지 않게
+      const v = el('span', 'md-notes-v');
+      v.append(el('bdi', '', nt.value));
+      row.append(el('span', 'md-notes-l', nt.label), v);
       list.append(row);
     });
     box.append(title);
