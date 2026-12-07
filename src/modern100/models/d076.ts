@@ -57,11 +57,13 @@ function layerShapes(groove: 'x' | 'y' | null, win: boolean): THREE.Shape[] {
     addWin(dn, -1);
     out.push(up, dn);
   } else if (groove === 'y') {
+    // 세로 홈(|x| ≤ GW)의 오른쪽·왼쪽 조각: 현이 x = ±GW 에 오도록 각 ±(90° − a0)
+    const b0 = Math.PI / 2 - a0;
     const rt = new THREE.Shape();
-    rt.absarc(0, 0, R, -a0, a0, false);
+    rt.absarc(0, 0, R, -b0, b0, false);
     rt.closePath();
     const lf = new THREE.Shape();
-    lf.absarc(0, 0, R, Math.PI - a0, Math.PI + a0, false);
+    lf.absarc(0, 0, R, Math.PI - b0, Math.PI + b0, false);
     lf.closePath();
     out.push(rt, lf);
   } else {
