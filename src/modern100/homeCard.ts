@@ -1,4 +1,4 @@
-// 첫 화면의 「요즘 기계 100」 묶음(계획서 5-1) — 507 묶음 바로 아래에 같은 크기·모양으로 놓는다.
+// 첫 화면의 「요즘 기계 150」 묶음(계획서 5-1) — 507 묶음 바로 아래에 같은 크기·모양으로 놓는다.
 // 그림은 3D 모델을 찍은 thumb/NNN.webp. 그림이 없거나 모자라면 분류 아이콘 카드로 빈 자리를 채운다.
 // 그림 파일은 3D 모델이 있는 번호만 요청한다(없는 파일을 요청해 콘솔에 404 가 쌓이지 않게).
 
@@ -36,14 +36,14 @@ export function modernHomeSection(): string {
   return `
         <section class="home-group home-md-group">
           <header class="home-group-head">
-            <h2>요즘 기계 100</h2>
-            <p>휴대폰·로봇 청소기·전기차 속 움직임 100가지</p>
+            <h2>요즘 기계 150</h2>
+            <p>휴대폰·로봇 청소기·전기차 속 움직임 150가지</p>
             <span class="home-group-count">3D ${done} / ${MD_TOTAL}</span>
           </header>
           <button type="button" class="home-mm home-md" data-mode="md">
             <span class="home-md-figs" aria-hidden="true">${figs()}</span>
             <span class="home-mm-body">
-              <strong>지금 쓰는 물건 속 기계 100가지</strong>
+              <strong>지금 쓰는 물건 속 기계 150가지</strong>
               <small>로봇 청소기는 어떻게 방향을 바꿀까요? 겉을 떼어 속을 보고, 직접 움직여 보며 원리를 알아봐요.</small>
               <span class="home-mm-meta">
                 <span>3D 완성 <strong>${done}</strong> / ${MD_TOTAL}</span>

@@ -470,7 +470,7 @@ export class ModernGallery implements AppMode {
     const ep = ++this.epoch;
     const lang = this.lang;
     const modeName = document.querySelector<HTMLElement>('#mode-name');
-    if (modeName) modeName.textContent = this.t.appTitle;
+    if (modeName) modeName.textContent = this.kind === 'detail' ? this.t.navTitle : this.t.appTitle;
     const go = (): void => {
       if (ep !== this.epoch) return;
       this.mdict = this.dict && lang !== 'ko' ? modelDict(this.dict, this.cur) : null;
@@ -520,9 +520,14 @@ export class ModernGallery implements AppMode {
     return b;
   }
 
-  /** 번역이 없는 언어를 골랐을 때만 나오는 짧은 알림 */
+  /** 번역이 없는 언어나 번호일 때만 나오는 짧은 알림 */
   private langNote(): HTMLElement | null {
-    const msg = pendingNotice(this.lang);
+    const models = this.dict?.models ?? {};
+    let missing: 'none' | 'page' | 'list' = 'none';
+    if (this.kind === 'detail') {
+      if (!models[String(this.cur)]?.text) missing = 'page';
+    } else if (Object.values(models).filter((m) => m.text).length < MD_TOTAL) missing = 'list';
+    const msg = pendingNotice(this.lang, missing);
     if (!msg) return null;
     const p = el('p', 'md-langnote', msg);
     p.setAttribute('role', 'status');
@@ -556,6 +561,17 @@ export class ModernGallery implements AppMode {
 
   private titleOf(entry: CatalogEntry | null, n: number): string {
     return entry?.title ?? this.t.untitled(n);
+  }
+
+  /** 고른 언어의 제목·설명으로 바꾼 항목(번역이 없는 칸은 한국어 그대로) */
+  private local(e: CatalogEntry): CatalogEntry {
+    const x = this.dict?.models[String(e.n)]?.text;
+    return x ? { ...e, ...x } : e;
+  }
+
+  private curEntry(): CatalogEntry | null {
+    const e = this.catalog.find((x) => x.n === this.cur);
+    return e ? this.local(e) : null;
   }
 
   /**
@@ -933,9 +949,10 @@ export class ModernGallery implements AppMode {
         img.addEventListener('error', () => img.remove());
         media.append(img);
       }
+      const loc = this.local(e);
       const body = el('span', 'md-tile-body');
-      body.append(el('span', 'md-tile-n', String(e.n)), el('span', 'md-tile-name', this.titleOf(e, e.n)));
-      const where = el('span', 'md-tile-where', e.where);
+      body.append(el('span', 'md-tile-n', String(e.n)), el('span', 'md-tile-name', this.titleOf(loc, e.n)));
+      const where = el('span', 'md-tile-where', loc.where);
       const foot = el('span', 'md-tile-foot');
       const lv = e.level === '고' ? 'high' : 'mid';
       const lvb = el('span', `md-lv md-lv-${lv}`, lv === 'high' ? t.levelHigh : t.levelMid);
@@ -960,7 +977,7 @@ export class ModernGallery implements AppMode {
     this.wrap = wrap;
     wrap.lang = this.lang;
     wrap.dir = this.lang === 'ar' ? 'rtl' : 'ltr';
-    const entry = this.catalog.find((e) => e.n === this.cur) ?? null;
+    const entry = this.curEntry();
     const has3d = hasModel(this.cur);
     if (!has3d) wrap.classList.add('is-no3d');
 
@@ -1108,7 +1125,7 @@ export class ModernGallery implements AppMode {
   }
 
   private fillDetail(): void {
-    const entry = this.catalog.find((e) => e.n === this.cur) ?? null;
+    const entry = this.curEntry();
     const ht = this.wrap?.querySelector<HTMLElement>('.md-sheet-t');
     if (ht) this.fillHead(ht, entry);
     const ph = this.wrap?.querySelector<HTMLElement>('.md-ph-ico');
@@ -1132,7 +1149,7 @@ export class ModernGallery implements AppMode {
     const tabsEl = this.tabsEl;
     const body = this.tabBody;
     if (!tabsEl || !body) return;
-    const entry = this.catalog.find((e) => e.n === this.cur) ?? null;
+    const entry = this.curEntry();
     const list = this.availableTabs(entry);
     if (!list.some((x) => x.id === this.tab)) this.tab = 'easy';
     tabsEl.replaceChildren();
@@ -1333,8 +1350,13 @@ export class ModernGallery implements AppMode {
 
   private fmtVal(c: ModernControl, v: number): string {
     const dec = (String(c.step).split('.')[1] ?? '').length;
-    const unit = c.unit ? ` ${c.unit}` : '';
+    const unit = c.unit ? ` ${this.unitOf(c)}` : '';
     return `${v.toFixed(dec)}${unit}`;
+  }
+
+  private unitOf(c: ModernControl): string {
+    const u = c.unit ?? '';
+    return this.mdict?.controls[u] ?? u;
   }
 
   private ctlLabel(c: ModernControl): string {
@@ -1390,7 +1412,7 @@ export class ModernGallery implements AppMode {
       input.value = String(this.ctlVals[c.id] ?? c.value);
       input.id = `md-ctl-${c.id}`;
       lab.htmlFor = input.id;
-      input.setAttribute('aria-label', c.unit ? `${label} (${c.unit})` : label);
+      input.setAttribute('aria-label', c.unit ? `${label} (${this.unitOf(c)})` : label);
       const out = el('output', 'md-slider-v', this.fmtVal(c, Number(input.value)));
       out.htmlFor = input.id;
       input.setAttribute('aria-valuetext', out.textContent ?? '');
@@ -1526,6 +1548,8 @@ export class ModernGallery implements AppMode {
         }
       });
       this.labelsToggle = lb;
+      const lsp = lb.button.querySelector('span');
+      if (lsp) lsp.textContent = t.labels;
       lb.button.title = ctx.settings.showLabels ? t.labelsOn : t.labelsOff;
       // 화살표 켜고 끄기 — 이름표 버튼과 같은 모양, settings.showArrows 에 저장(번호를 옮겨도 유지)
       const ab = el('button', 'lab-tag-btn md-arrows-btn');
