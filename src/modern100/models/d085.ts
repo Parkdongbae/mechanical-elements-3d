@@ -632,6 +632,8 @@ export default function buildD085(): ModernModel {
     out.push({ label: stage === 0 ? '왼쪽 유리관의 온도(모형)' : '유리관의 온도(모형)', value: 온도글(c) });
     if (stage === 0) out.push({ label: '오른쪽 유리관의 온도(모형)', value: `${Math.round(K.temp2(c))}℃` });
     out.push({ label: '여는 온도의 예', value: '68℃(빨간 액체)' });
+    out.push({ label: '빨간 액체', value: '물이 아니에요. 열을 받으면 잘 부푸는 액체(글리세린이나 알코올 같은 것)에 색을 넣은 것이에요. 뜨거워지면 부풀어 유리관을 안에서 밀어 깨뜨려요.' });
+    out.push({ label: '액체의 색', value: '색은 유리관이 깨지는 온도의 표시예요. 주황 57℃, 빨강 68℃, 노랑 79℃, 초록 93℃, 파랑 141℃처럼 정해져 있어요.' });
     if (stage >= 1) out.push({ label: '물', value: c < 6.25 ? '흐르지 않음' : c < 11.25 ? '흐름' : c < 13.1 ? '나머지 물이 떨어짐' : '흐르지 않음' });
     out.push({ label: '원리', value: 원리[stage]! });
     out.push({
