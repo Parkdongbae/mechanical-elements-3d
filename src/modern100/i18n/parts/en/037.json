@@ -1,0 +1,91 @@
+{
+  "n": 37,
+  "text": {
+    "title": "Drum brake",
+    "where": "Rear wheels of trucks, buses, motorcycles, and small cars",
+    "principle": "Inside a drum that turns with the wheel, two half-moon friction shoes spread apart and press on the inner surface of the drum. The friction force resists the drum's turning.",
+    "easy": "A pot-shaped drum turns together with the wheel. When you press the brake, the pressure of the brake fluid pushes two small pistons and spreads the half-moon shoes. When the shoes touch the inside of the drum and rub, the drum slows down, and the motion energy turns into heat. When you lift your foot, the spring pulls the shoes back together.",
+    "parts": [
+      "Turning drum",
+      "Front friction shoe",
+      "Rear friction shoe",
+      "Wheel cylinder",
+      "Return spring",
+      "Shoe pivot",
+      "Fixed plate",
+      "Master cylinder"
+    ],
+    "aka": "Drum brake, brake shoe (a friction piece that presses on the inside of the drum), wheel cylinder",
+    "why": "When the shoes are inside the drum, the rubbing parts are covered by the drum. The turning drum can also drag the front shoe so it presses harder. A weak point is that heat stays inside more easily than with a disc brake.",
+    "ask": [
+      {
+        "q": "When the car moves forward, which shoe is pressed harder?",
+        "a": "In this model, the front shoe. The drum drags this shoe in the direction that spreads it further outward."
+      },
+      {
+        "q": "When you lift your foot, why do the two shoes come back to the middle?",
+        "a": "The stretched spring between the two shoes pulls them. The brake fluid flows back along the pipe."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "발로 누르면 통이 점점 느려져 멈춰요. 노란 표시로 통이 도는 빠르기를 비교하세요.": "When you press with your foot, the drum slows down little by little and stops. Use the yellow mark to compare how fast the drum turns.",
+    "속 보기": "Look inside",
+    "브레이크액이 두 피스톤을 밀어 조각을 벌려요. 통이 받는 빨간 마찰력은 회전을 막아요.": "The brake fluid pushes the two pistons and spreads the shoes. The red friction force on the drum resists the turning.",
+    "더 세게 눌리는 쪽": "The harder-pressed side",
+    "통은 두 조각을 빨간 화살표 쪽으로 끌어요. 앞쪽 조각만 통에 더 세게 눌려요.": "The drum drags both shoes toward the red arrows. Only the front shoe is pressed harder on the drum."
+  },
+  "controls": {
+    "페달 밟은 정도": "Pedal press",
+    "떼기": "Release",
+    "살짝": "Light",
+    "보통": "Medium",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "고정 판": "Fixed plate",
+    "더 세게 눌림": "Pressed harder",
+    "덜 세게 눌림": "Pressed less",
+    "도는 통": "Turning drum",
+    "되돌림 용수철": "Return spring",
+    "뒤쪽 마찰 조각": "Rear friction shoe",
+    "바퀴 실린더": "Wheel cylinder",
+    "바퀴가 도는 방향": "Wheel turning direction",
+    "발로 누르는 힘": "Foot force",
+    "브레이크액 관": "Brake fluid pipe",
+    "앞쪽 마찰 조각": "Front friction shoe",
+    "조각의 받침": "Shoe pivot",
+    "조각이 받는 마찰력": "Friction force on shoe",
+    "주 실린더": "Master cylinder",
+    "통이 받는 마찰력": "Friction force on drum",
+    "피스톤이 미는 힘": "Piston push"
+  },
+  "notes": {
+    "하는 일": "What is happening",
+    "통의 빠르기": "Drum speed",
+    "움직임의 에너지": "Motion energy",
+    "열로 바뀐 에너지": "Energy turned into heat",
+    "페달을 밟은 정도": "Pedal press",
+    "조각": "Shoes",
+    "조작": "Controls"
+  },
+  "phrases": {
+    "통이 돌고 있음": "Drum is turning",
+    "브레이크액의 압력이 두 피스톤을 밀어 조각을 벌려요. 마찰력은 통이 도는 방향의 반대쪽이고, 움직임의 에너지를 열로 바꿔요. 발을 떼면 용수철이 조각을 되돌려요.": "The pressure of the brake fluid pushes the two pistons and spreads the shoes. The friction force points opposite to the drum's turning direction and turns motion energy into heat. When you lift your foot, the spring pulls the shoes back.",
+    "조각과 통 사이의 틈을 크게 그렸어요. 통의 앞판과 두 실린더의 앞쪽을 잘라 보여 줘요. 통 뒤의 브레이크액 점은 비쳐 보이게 했어요.": "The gap between the shoes and the drum is drawn big. The front plate of the drum and the front of the two cylinders are cut away to show the inside. The brake fluid dots behind the drum are drawn see-through.",
+    "화살표는 어느 쪽이 더 큰지만 보여 줘요. 실제 힘의 차이는 제품마다 달라요. 조각의 빛은 지금 열로 바뀌는 빠르기예요.": "The arrows only show which side is bigger. The real difference in force depends on the product. The glow of the shoes shows how fast energy is turning into heat right now.",
+    "평평한 길의 그림이에요. 멈춘 뒤에는 엔진이 다시 돌려 다음 장면을 시작해요. 틈 조절 장치와 손 브레이크는 뺐어요. 두 조각이 모두 끌려 들어가는 제품도 있어요.": "This is a picture of a flat road. After it stops, the engine turns the wheel again and the next scene starts. The gap adjuster and the hand brake are left out. In some products, both shoes are dragged tighter.",
+    "조각이 벌어지는 중": "Shoes are spreading",
+    "통이 느려지는 중": "Drum is slowing down",
+    "멈춤": "Stopped",
+    "조각을 되돌리는 중": "Pulling the shoes back",
+    "조각이 떨어져 있음": "Shoes are apart from the drum",
+    "엔진이 다시 돌림": "Engine turns it again",
+    "통에서 떨어져 있음(": "Away from the drum (",
+    "도 풀림)": "° released)",
+    "페달을 60%쯤 밟으면 조각이 통에 닿아요. 닿은 뒤에는 더 세게 밟을수록 더 세게 눌러 통이 빨리 느려져요. 발을 떼면 용수철이 조각을 되돌리고, 엔진이 바퀴를 다시 돌려 처음 빠르기로 돌아가요(평평한 길의 그림이에요).": "At about 60% pedal press, the shoes touch the drum. After that, the harder you press, the harder the shoes push and the faster the drum slows. When you lift your foot, the spring pulls the shoes back, and the engine turns the wheel again to the starting speed (this is a picture of a flat road).",
+    "통에 닿아 누르는 세기": "Pressing strength on the drum",
+    "통은 앞쪽 조각을 아래로 끌어요. 이 힘은 아래 받침을 축으로 앞쪽 조각을 더 벌려요. 뒤쪽 조각에서는 오므리는 쪽으로 작용해요. 차가 뒤로 가면 두 쪽이 바뀌어요.": "The drum drags the front shoe downward. This force spreads the front shoe further around the lower pivot. On the rear shoe, it works in the closing direction. If the car goes backward, the two sides swap."
+  }
+}

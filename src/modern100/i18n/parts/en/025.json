@@ -1,0 +1,64 @@
+{
+  "n": 25,
+  "text": {
+    "title": "Camera aperture",
+    "where": "The round hole inside a camera lens that changes size",
+    "principle": "When you turn the ring, several blades turn together by the same angle, so the hole in the middle gets bigger or smaller.",
+    "easy": "Several thin blades overlap in a circle. Each blade has two pins. The fixed pin turns in a hole in the base plate, and the moving pin sits in a slot of the turning ring. When you turn the ring, the wall of the slot pushes the moving pins, and all the blades swing inward together. It is similar to how the pupil of your eye gets smaller in bright light.",
+    "parts": ["Aperture blade", "Fixed pin", "Moving pin", "Turning ring", "Slot in the ring", "Base plate"],
+    "aka": "Iris diaphragm (aperture), f-number (F-stop)",
+    "why": "If you swap in plates with holes of different sizes, you can only choose those fixed sizes. If you turn many blades together, you can change the size of the hole smoothly and still keep it almost round. Turning just one ring moves every blade in exactly the same way.",
+    "ask": [
+      {
+        "q": "If you change the f-number from 2 to 4, how much light reaches the sensor?",
+        "a": "About one quarter. When the diameter of the hole becomes half, its area becomes one quarter."
+      },
+      {
+        "q": "If you make the hole narrower, are the edges of the photo cut off?",
+        "a": "No. The light reaching every point of the sensor gets weaker together, so the whole photo just becomes darker."
+      }
+    ]
+  },
+  "stages": {
+    "빛과 조리개": "Light and aperture",
+    "구멍이 작아지면 지나가는 빛이 가늘어져요. 센서의 상은 잘리지 않고 전체가 어두워져요.": "When the hole gets smaller, the beam of light that passes gets thinner. The image on the sensor is not cut off. The whole image just gets darker.",
+    "고리와 핀": "Ring and pins",
+    "파란 고리가 돌면 홈의 벽이 초록 핀을 밀어요. 날개는 빨간 고정 핀 둘레로 돌아요.": "When the blue ring turns, the wall of the slot pushes the green pin. The blade turns around the red fixed pin.",
+    "날개의 겹침": "Overlapping blades",
+    "주황 날개 하나를 따라가 보세요. 여섯 날개가 서로를 덮으면서 가운데 구멍을 좁혀요.": "Follow one orange blade. The six blades cover each other and make the hole in the middle narrower."
+  },
+  "controls": {
+    "조리개 고리를 돌린 각도": "Angle the aperture ring is turned",
+    "f 2 (활짝)": "f 2 (wide open)",
+    "f 8 (좁게)": "f 8 (narrow)"
+  },
+  "tags": {
+    "고리 손잡이": "Ring handle",
+    "고리의 홈": "Slot in the ring",
+    "고정 핀": "Fixed pin",
+    "돌림 고리": "Turning ring",
+    "렌즈 통": "Lens barrel",
+    "받침 판": "Base plate",
+    "센서에 맺힌 상": "Image on the sensor",
+    "앞 렌즈": "Front lens",
+    "움직이는 핀": "Moving pin",
+    "조리개 날개": "Aperture blade",
+    "지나가는 빛": "Light passing through"
+  },
+  "notes": {
+    "고리를 돌린 각도": "Angle the ring is turned",
+    "날개가 돈 각도": "Angle the blades turned",
+    "f 값": "f-number",
+    "구멍의 넓이": "Area of the hole",
+    "센서에 닿는 빛의 세기": "Strength of light on the sensor"
+  },
+  "phrases": {
+    "센서의 각 점에는 구멍 전체를 지난 빛이 모여요. 그래서 구멍을 좁히면 사진이 잘리지 않고 전체가 어두워져요. 구멍의 넓이가 반이면 빛도 반이에요.": "Light that passed through the whole hole gathers at each point of the sensor. So when you make the hole narrower, the photo is not cut off. The whole photo gets darker. If the area of the hole is half, the light is half too.",
+    "조리개를 크게 확대해 그렸어요. 실제 날개는 아주 얇아서 서로 닿은 채 조금 휘며 겹쳐요. 여기서는 겹침이 보이게 조금 띄웠어요.": "The aperture is drawn much larger than real life. Real blades are very thin, and they overlap while touching and bending a little. Here they are drawn slightly apart so that you can see the overlap.",
+    "날개의 수, 홈의 자리와 모양, 손으로 돌리는지 모터로 움직이는지는 제품마다 달라요.": "The number of blades, the position and shape of the slots, and whether the ring is turned by hand or by a motor differ from product to product.",
+    "렌즈를 하나로 줄이고 센서까지 가는 빛만 그렸어요. 조리개와 센서 사이의 통과 셔터는 생략했고, 상이 어두워지는 정도도 보기 쉽게 줄였어요.": "The lens is reduced to one, and only the light going to the sensor is drawn. The barrel and the shutter between the aperture and the sensor are left out, and how much the image gets darker is toned down so that it is easy to see.",
+    "고리의 홈은 비스듬해서, 고리를 돌리면 홈의 벽이 움직이는 핀을 안쪽으로 밀어요. 고정 핀의 자리는 바뀌지 않으니 날개가 그 둘레로 돌아요.": "The slot in the ring is slanted, so when the ring turns, the wall of the slot pushes the moving pin inward. The fixed pin does not change its position, so the blade turns around it.",
+    "통의 앞쪽을 잘라 냈어요. 2단계에서는 날개가 다 보이도록 돌림 고리도 숨겼어요. 실제로는 고리가 계속 핀을 밀고 있어요.": "The front of the barrel is cut away. In step 2, the turning ring is also hidden so that all the blades can be seen. In real life, the ring keeps pushing the pins.",
+    "여섯 날개는 모양과 움직임이 모두 같아요. 저마다 조금씩 기울어 이웃 날개를 돌아가며 덮기 때문에 빛이 샐 틈이 없어요.": "All six blades have the same shape and move in the same way. Each one is tilted a little and covers its neighbor in turn, so there is no gap for light to leak through."
+  }
+}

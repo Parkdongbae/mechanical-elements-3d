@@ -1,0 +1,93 @@
+{
+  "n": 67,
+  "text": {
+    "title": "Ball screw",
+    "where": "Machine tools, precision positioning devices, some electric beds",
+    "principle": "Balls roll between the grooves of the screw shaft and the nut, which cuts sliding friction. A ball that reaches the end of the nut goes through the return path back to its starting place.",
+    "easy": "In an ordinary screw, the threads slide on each other and the friction is large. If steel balls are put between the grooves of the shaft and the nut, the balls roll and everything moves much more easily. A rail stops the nut from turning, so when the shaft turns, the nut moves straight. A ball that reaches the end of the nut's groove goes through a tube and comes back to its starting place. The friction is so small that if you push the nut hard, the shaft can even turn backward.",
+    "parts": [
+      "Screw shaft",
+      "Nut",
+      "Steel balls",
+      "Ball return tube",
+      "Moving plate",
+      "Guide rail",
+      "Motor"
+    ],
+    "aka": "Ball screw, ball-bearing screw, lead (the distance moved in one turn), ball return tube",
+    "why": "An ordinary screw is simple, and because of friction many of them hold their place when they stop. But if it moves often, friction turns energy into heat. A ball screw has small friction, so it is good for moving machines lightly and accurately.",
+    "ask": [
+      {
+        "q": "What happens if the path that takes the balls back to the start is blocked?",
+        "a": "The balls at the end of the groove have nowhere to go, so the line of balls jams. Then the balls cannot roll easily and the shaft does not turn well."
+      },
+      {
+        "q": "Why might a ball screw that moves a heavy load up and down need a brake?",
+        "a": "The friction is small, so the weight of the load can push the nut and turn the screw shaft backward. A brake keeps the load from coming down even when the motor is off."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "나사 축은 제자리에서 돌아요. 레일 위의 너트와 이동 판은 어느 쪽으로 가나요?": "The screw shaft turns in place. Which way do the nut and the moving plate on the rail go?",
+    "구슬의 길": "Path of the balls",
+    "빨간 구슬을 따라가 보세요. 홈 끝에서 관을 지나 처음 자리로 돌아와요.": "Follow the red ball. At the end of the groove it goes through the tube and comes back to its starting place.",
+    "미끄럼과 구름": "Sliding and rolling",
+    "같은 무게를 움직여요. 미끄러지는 면과 구슬이 구르는 면을 비교해 보세요.": "Both move the same weight. Compare the sliding surface with the surface where the balls roll."
+  },
+  "controls": {
+    "모터": "Motor",
+    "앞으로": "Forward",
+    "멈춤": "Stop",
+    "뒤로": "Backward",
+    "천천히": "Slow"
+  },
+  "tags": {
+    "같은 무게": "Same weight",
+    "구슬 돌아오는 관": "Ball return tube",
+    "굴러가는 구슬 나사": "Rolling ball screw",
+    "나사 축": "Screw shaft",
+    "너트": "Nut",
+    "너트 쪽": "Nut side",
+    "너트가 가는 쪽": "Nut goes this way",
+    "마찰력": "Friction force",
+    "모터": "Motor",
+    "미끄러지는 보통 나사": "Sliding ordinary screw",
+    "미는 힘": "Pushing force",
+    "받침 기둥": "Support post",
+    "쇠구슬": "Steel ball",
+    "아래쪽만 남긴 너트": "Nut with only the lower part left",
+    "안내 레일": "Guide rail",
+    "이동 판": "Moving plate",
+    "작은 구름 저항": "Small rolling resistance",
+    "축 앞면이 도는 쪽": "Way the shaft front turns",
+    "축 쪽": "Shaft side"
+  },
+  "notes": {
+    "축이 돈 바퀴 수": "Turns of the shaft",
+    "너트가 간 거리": "Distance the nut moved",
+    "모터": "Motor",
+    "조작": "Control",
+    "끝": "End",
+    "홈에서 구슬이 돈 바퀴 수": "Turns of the ball in the groove",
+    "너트 쪽이 간 거리": "Distance the nut side moved",
+    "구슬 중심이 간 거리": "Distance the ball center moved"
+  },
+  "phrases": {
+    "바퀴": "turns",
+    "리드": "lead",
+    "레일이 너트의 회전을 막아요. 축이 한 바퀴 돌면 너트는 리드만큼 곧게 가요.": "The rail stops the nut from turning. When the shaft turns once, the nut moves straight by one lead.",
+    "마찰이 작아서 뒤에서 밀면 축이 거꾸로 돌 수 있어요. 세로로 쓸 때는 떨어지지 않도록 브레이크가 필요할 수 있어요.": "The friction is small, so if you push from behind, the shaft can turn backward. When it is used upright, a brake may be needed to keep the load from falling.",
+    "크게 키운 설명용 모형이에요. 축을 받치는 베어링과 기름·먼지 막이는 생략했어요. 실제로는 속 되돌림 부품이나 끝마개로 구슬을 돌려보내기도 해요.": "This is an enlarged model for explanation. The bearings that hold the shaft and the oil and dust seals are left out. In real ones, the balls are sometimes sent back by an inside return part or an end cap.",
+    "% 앞으로(너트가 오른쪽으로)": "% forward (nut goes right)",
+    "모터가 돌면 축이 제자리에서 돌고, 레일이 너트의 회전을 막아 너트가 곧게 가요. 축이 거꾸로 돌면 너트도 거꾸로 가고 구슬도 반대로 돌아요. 빠르기는 짧게 부드럽게 바뀌어요.": "When the motor turns, the shaft turns in place, and the rail stops the nut from turning, so the nut moves straight. When the shaft turns backward, the nut goes backward too and the balls go around the other way. The speed changes smoothly over a short time.",
+    "% 뒤로(너트가 왼쪽으로)": "% backward (nut goes left)",
+    "멈춤": "Stopped",
+    "이동 판이 끝 멈춤쇠에 닿아 더 가지 못해요. 모터를 반대로 돌리면 돌아와요.": "The moving plate has touched the end stop and cannot go farther. If you turn the motor the other way, it comes back.",
+    "구슬은 두 홈 사이를 굴러요. 안쪽과 바깥쪽 길의 길이가 달라서, 구슬은 축의 절반보다 조금 느리게 돌아요.": "The balls roll between the two grooves. The inner path and the outer path have different lengths, so a ball goes around a little slower than half the speed of the shaft.",
+    "너트 위쪽과 관의 보는 쪽을 잘랐어요. 구슬은 관 속에서도 굴러요. 축이 같은 쪽으로 계속 돌면 구슬도 계속 같은 길을 돌아요.": "The top of the nut and the viewing side of the tube are cut away. The balls roll inside the tube too. If the shaft keeps turning the same way, the balls keep going around the same path.",
+    "칸": "units",
+    "왼쪽은 면끼리 미끄러져요. 오른쪽은 구슬의 위와 아래가 면에 대해 미끄러지지 않고 굴러서 마찰이 작아요.": "On the left the surfaces slide on each other. On the right the top and bottom of the ball roll on the surfaces without slipping, so the friction is small.",
+    "둥근 홈을 곧게 폈기 때문에 이 그림에서만 구슬이 정확히 절반을 가요. 화살표의 길이 비는 실제 값이 아니에요.": "Because the round groove is straightened out, the ball goes exactly half the distance only in this picture. The length ratio of the arrows is not a real value."
+  }
+}

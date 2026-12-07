@@ -1,0 +1,77 @@
+{
+  "n": 76,
+  "text": {
+    "title": "Offset shaft coupling",
+    "where": "Where a motor is joined to a machine shaft, inside printers and 3D printers",
+    "principle": "The pegs of the two shafts slide in grooves cut at right angles on the two faces of the middle disk. This joins two parallel but offset shafts so they turn at the same speed.",
+    "easy": "If two shafts are parallel but a little out of line, you cannot just join them. A disk is put in the middle, with a groove on one face and a groove on the other face cut at right angles to each other. The pegs of the two shafts slide along the grooves to take up the offset, and push the sides of the grooves to pass on the turning. So both shafts turn the same way.",
+    "parts": [
+      "Input shaft disk",
+      "Middle sliding disk",
+      "Output shaft disk",
+      "Peg of the input shaft",
+      "Peg of the output shaft"
+    ],
+    "aka": "Oldham coupling",
+    "why": "If two offset shafts are tied together rigidly, the shafts bend and the bearings carry a lot of force. This coupling slides in the two grooves to take up a small offset, and passes on the force at the same speed even in a short space. But the sliding places wear out, and it is not suited to shafts that are tilted a lot.",
+    "ask": [
+      {
+        "q": "If the offset distance is set to 0, does the middle disk stop too?",
+        "a": "No. The disk keeps turning with the two shafts. Only the motion of the disk center going around a small circle disappears."
+      },
+      {
+        "q": "While the shaft turns once, how many times does the center of the middle disk go around the small circle?",
+        "a": "Two times. Each time the shaft turns half a turn, the center of the disk comes back to where it started."
+      }
+    ]
+  },
+  "stages": {
+    "이어진 두 축": "Two joined shafts",
+    "흰 표시 세 개는 늘 나란해요. 가운데 노란 원판만 돌면서 조금씩 오르내려요.": "The three white marks always stay in a line. Only the yellow disk in the middle turns and moves up and down a little.",
+    "떼어 보기": "Taken apart",
+    "파란 돌기는 앞면 홈에, 주황 돌기는 뒷면 홈에 끼워져요. 두 홈의 방향을 비교해 보세요.": "The blue peg fits in the front groove and the orange peg fits in the back groove. Compare the directions of the two grooves.",
+    "중심의 움직임": "Motion of the center",
+    "어긋난 거리를 0으로 해 보세요. 검은 점이 작은 원을 도는 움직임이 사라지고, 두 축은 그대로 돌아요.": "Set the offset distance to 0. The black dot stops going around the small circle, and the two shafts keep turning as before."
+  },
+  "controls": {
+    "어긋남 거리(두 축의 중심 사이)": "Offset distance (between the centers of the two shafts)"
+  },
+  "tags": {
+    "가운데 미끄럼 원판": "Middle sliding disk",
+    "높이를 맞추는 판": "Height plate",
+    "뒷면의 홈(자른 창)": "Back groove (cut window)",
+    "모터": "Motor",
+    "앞면의 홈": "Front groove",
+    "원판 중심": "Disk center",
+    "입력축": "Input shaft",
+    "입력축 원판": "Input shaft disk",
+    "입력축 중심": "Input shaft center",
+    "입력축의 돌기": "Input shaft peg",
+    "출력 바퀴": "Output wheel",
+    "출력축 원판": "Output shaft disk",
+    "출력축 중심": "Output shaft center",
+    "출력축의 돌기": "Output shaft peg"
+  },
+  "notes": {
+    "두 축이 돈 각": "Angle the two shafts turned",
+    "가운데 원판이 돈 각": "Angle the middle disk turned",
+    "가운데 원판의 중심이 작은 원을 돈 각": "Angle the middle disk center went around the small circle",
+    "어긋난 거리(모형)": "Offset distance (model)",
+    "입력축과 출력축이 돈 각": "Angle the input and output shafts turned",
+    "원판 중심이 그리는 원의 지름": "Diameter of the circle the disk center draws",
+    "입력 쪽 돌기가 미끄러진 거리": "Distance the input peg slid",
+    "출력 쪽 돌기가 미끄러진 거리": "Distance the output peg slid"
+  },
+  "phrases": {
+    "돌기는 홈의 옆면을 밀어 가운데 원판을 돌려요. 원판도 다른 홈의 옆면으로 출력 쪽 돌기를 밀어요. 그래서 세 원판은 늘 같은 각만큼 돌아요.": "The peg pushes the side of the groove and turns the middle disk. The disk then pushes the output peg with the side of its other groove. So the three disks always turn by the same angle.",
+    "어긋남을 크게 과장하고 아주 느리게 돌렸어요. 홈과 돌기의 자리, 재질과 어긋날 수 있는 한계는 제품마다 달라요. 실제 기계는 두 축을 되도록 잘 맞춘 다음 남은 작은 어긋남만 받아 주게 해요.": "The offset is greatly exaggerated and the turning is very slow. The positions of the grooves and pegs, the material, and the limit of offset it can take differ from product to product. In a real machine the two shafts are lined up as well as possible first, and the coupling only takes up the small offset that is left.",
+    "돌기가 미끄러지면 마찰이 생기고 면이 닳아요. 빨리 돌면 휘도는 원판 때문에 떨림이 생길 수 있어요. 기울어진 축은 조금밖에 받아 주지 못해요. 많이 기울어진 축은 507의 50번 「유니버설 조인트 (1)」 같은 다른 이음을 써요.": "When the pegs slide, there is friction and the surfaces wear. When it turns fast, the swinging disk can cause shaking. It can take up only a little tilt of the shafts. For shafts tilted a lot, use another coupling such as No. 50 of the 507, “Universal Joint (1)”.",
+    "출력축 받침 밑의 판은 두 축의 높이를 일부러 다르게 하려고 넣었어요.": "The plate under the output shaft support is put in on purpose to make the heights of the two shafts different.",
+    "움직이지 않아요": "It does not move",
+    "한 홈은 한 방향의 미끄러짐만 받아 줘요. 직각인 홈이 하나 더 있어서 나란히 어긋난 어느 방향이라도 받아 줄 수 있어요.": "One groove can take up sliding in one direction only. There is another groove at a right angle, so it can take up an offset in any direction.",
+    "세 부품을 축 방향으로 떼고 입력 쪽 둥근 판을 뺐어요. 실제 가운데 원판은 두 돌기 사이에 끼어 있어요. 뒤쪽 홈이 보이게 작은 창을 냈어요.": "The three parts are pulled apart along the shaft, and the round plate on the input side is left out. In real life the middle disk sits between the two pegs. A small window is cut so the back groove can be seen.",
+    "파란 선과 빨간 선은 두 돌기가 원판에서 미끄러진 거리예요. 두 홈이 직각이라 두 선도 늘 직각이에요. 그래서 원판의 중심은 두 축 중심 사이가 지름인 원을 따라가요. 축이 한 바퀴 돌 때 작은 원은 두 번 돌아요.": "The blue line and the red line are the distances the two pegs slid on the disk. The two grooves are at a right angle, so the two lines are always at a right angle too. So the center of the disk follows a circle whose diameter is the distance between the two shaft centers. While the shaft turns once, it goes around the small circle twice.",
+    "입력 쪽 둥근 판을 빼고 원판에 창 두 개를 냈어요. 창 속의 주황색은 뒷면 홈에 끼운 돌기예요. 색 선은 미끄러진 거리이며 힘이 아니에요.": "The round plate on the input side is left out and two windows are cut in the disk. The orange inside the window is the peg in the back groove. The colored lines show the distance slid, not a force.",
+    "지금은 두 축의 중심이 같아요. 세 원판은 같은 각으로 돌지만, 가운데 원판의 중심은 움직이지 않아요. 파란 선과 빨간 선의 길이도 0이에요.": "Right now the centers of the two shafts are the same. The three disks turn by the same angle, but the center of the middle disk does not move. The lengths of the blue line and the red line are 0 too."
+  }
+}

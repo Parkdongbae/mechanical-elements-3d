@@ -1,0 +1,93 @@
+{
+  "n": 46,
+  "text": {
+    "title": "Railway switch",
+    "where": "Where a railway splits into two tracks near a train station",
+    "principle": "Two pointed rails are pushed sideways together. One touches the outer rail and the other leaves a gap. The wheel flange follows the inner face of the touching rail onto a set path.",
+    "easy": "A train does not steer its wheels. It follows the rails. At a switch there are two movable rails with pointed tips, joined by a bar so they move together. When one rail touches its outer rail, a gap opens on the other side for the wheel flange to pass through. The flange does not climb over the rail. It is guided by the inner face of the touching rail onto a set path.",
+    "parts": [
+      "Two switch rails",
+      "Connecting bar",
+      "Switch machine",
+      "Locking wedge",
+      "Two outer rails",
+      "Frog (split point)",
+      "Wing rail",
+      "Guard rail"
+    ],
+    "aka": "Turnout (railway switch), switch blade or point rail (pointed rail), frog or crossing (split point), guard rail (safety rail), wing rail",
+    "why": "If each switch rail moved on its own, the two wheels could take different paths, which is dangerous. When the rails are joined by a bar and move together, one touches and the other leaves a gap. After they move all the way, they are locked so they cannot move while a train passes.",
+    "ask": [
+      {
+        "q": "If the left switch rail touches the left outer rail, which way does this wheelset go?",
+        "a": "It takes the path that splits off to the right. The left wheel flange is guided by the inner face of the touching switch rail, and the right flange passes through the open gap."
+      },
+      {
+        "q": "Why is the guard rail on the opposite side from the frog, and not right beside it?",
+        "a": "The two wheels are fixed on one axle. When the guard rail holds the opposite wheel from the inside, the wheel on the frog side cannot drift sideways either."
+      }
+    ]
+  },
+  "stages": {
+    "두 갈래 길": "Two-way track",
+    "두 뾰족 레일이 함께 움직인 뒤, 바퀴 쌍이 어느 길로 가는지 보세요.": "After the two switch rails move together, see which way the wheelset goes.",
+    "뾰족 레일": "Switch rails",
+    "한쪽이 붙으면 다른 쪽이 벌어져요. 청록색 바퀴 턱이 어느 틈으로 지나는지 보세요.": "When one side touches, the other opens. See which gap the teal wheel flange passes through.",
+    "갈림 모서리": "Frog",
+    "바퀴 턱은 레일을 넘지 않고 틈으로 지나가요. 맞은편의 분홍색 안전 레일도 보세요.": "The wheel flange does not climb the rail. It passes through the gap. Also look at the pink guard rail on the opposite side."
+  },
+  "controls": {
+    "레버 위치": "Lever position",
+    "열차 위치": "Train position",
+    "곧은 길": "Straight track",
+    "갈림 길": "Diverging track",
+    "열차 보내기": "Send train",
+    "열차 돌리기": "Turn train back"
+  },
+  "tags": {
+    "갈림 모서리": "Frog",
+    "갈림길의 안전 레일": "Guard rail, diverging track",
+    "곧은 길의 안전 레일": "Guard rail, straight track",
+    "날개 레일": "Wing rail",
+    "바퀴 쌍": "Wheelset",
+    "바퀴 턱이 지나는 틈": "Gap for wheel flange",
+    "뾰족 레일 둘": "Two switch rails",
+    "안전 레일": "Guard rail",
+    "오른쪽 바깥 레일": "Right outer rail",
+    "오른쪽 뾰족 레일": "Right switch rail",
+    "왼쪽 바깥 레일": "Left outer rail",
+    "왼쪽 뾰족 레일": "Left switch rail",
+    "이음 막대": "Connecting bar",
+    "잠금 쐐기": "Locking wedge",
+    "전환기": "Switch machine",
+    "전환기가 미는 힘": "Push from switch machine"
+  },
+  "notes": {
+    "갈림 장치": "Switch",
+    "바깥 레일에 붙은 쪽": "Side touching outer rail",
+    "바퀴 쌍": "Wheelset",
+    "레버 잠김": "Lever locked",
+    "바퀴 쌍 멈춤": "Wheelset stopped"
+  },
+  "phrases": {
+    "곧은 길로 잠김": "Locked for straight track",
+    "오른쪽 뾰족 레일": "Right switch rail",
+    "멈춤": "Stopped",
+    "붙은 뾰족 레일의 안쪽 면이 바퀴 턱을 이끌어요. 벌어진 쪽에서는 바퀴 턱이 바깥 레일과 뾰족 레일 사이로 지나가요.": "The inner face of the touching switch rail guides the wheel flange. On the open side, the flange passes between the outer rail and the switch rail.",
+    "굽은 길과 뾰족 레일이 벌어지는 거리를 아주 크게 그렸어요. 실제 갈림길은 훨씬 길고 완만해요. 왼쪽으로 갈리거나 모서리가 움직이는 것도 있어요.": "The curve and the opening of the switch rails are drawn very large. A real diverging track is much longer and gentler. Some switches split to the left, and some have a frog that moves.",
+    "실제로는 레일의 자리와 잠김을 확인해요. 움직이거나 잠기지 않은 장치 위로는 지나가면 안 돼요. 여기의 잠금 쐐기는 단순한 모형이에요.": "In real life, the rail position and the lock are checked. A train must not pass over a switch that is moving or not locked. The locking wedge here is a simple model.",
+    "열차와 바퀴 틀을 뺐어요. 초록 화살표는 열차가 바퀴 쌍을 미는 방향이에요. 바퀴의 원뿔 모양은 45번에서 볼 수 있어요. 되풀이하려고 같은 길로 돌아와요.": "The train and the wheel frame are left out. The green arrow shows the direction the train pushes the wheelset. You can see the cone shape of the wheels in No. 45. To repeat, it comes back along the same path.",
+    "철길에는 들어가지 마세요. 갈림 장치는 멀리서 조종해 갑자기 움직일 수 있어 아주 위험해요.": "Never go onto railway tracks. A switch can be controlled from far away and move suddenly, which is very dangerous.",
+    "갈림 장치를 지나는 중": "Passing over the switch",
+    "같은 길로 돌아오는 중": "Coming back along the same path",
+    "바꾸는 중 — 지나가면 안 돼요": "Changing. Do not pass",
+    "둘 다 떨어져 있음": "Both are apart",
+    "왼쪽 뾰족 레일": "Left switch rail",
+    "갈림길로 잠김": "Locked for diverging track",
+    "갈림 장치 앞에서 멈춤": "Stopped before the switch",
+    "갈림 장치 위에서 멈춤": "Stopped on the switch",
+    "바퀴 쌍이 갈림 장치 위에 있어 레버를 옮길 수 없어요. 바퀴 쌍이 돌아오면 옮겨져요.": "The wheelset is on the switch, so the lever cannot be moved. It moves once the wheelset comes back.",
+    "레버가 끝까지 가서 잠기지 않았어요. 바퀴 쌍은 갈림 장치 앞에서 멈춰서 기다려요.": "The lever did not go all the way and is not locked. The wheelset stops before the switch and waits.",
+    "바퀴 턱은 모서리 옆의 틈으로 지나가요. 안전 레일은 반대쪽 바퀴를 안에서 붙잡아, 턱이 모서리에 부딪히거나 틀린 길로 가지 않게 해요.": "The wheel flange passes through the gap beside the frog. The guard rail holds the opposite wheel from the inside, so the flange does not hit the frog or take the wrong path."
+  }
+}

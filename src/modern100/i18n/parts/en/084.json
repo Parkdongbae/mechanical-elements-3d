@@ -1,0 +1,118 @@
+{
+  "n": 84,
+  "text": {
+    "title": "Fire extinguisher",
+    "where": "Red fire extinguishers in classrooms, hallways, and homes",
+    "principle": "Compressed gas presses on the powder. When the handle opens the valve, the powder mixed with the gas comes up from the bottom end of the inner tube and goes out through the nozzle.",
+    "easy": "The tank of a powder extinguisher holds a powder that puts out fire and compressed gas together. The safety pin keeps the handle from moving. When you pull out the pin and squeeze the handle, a rod pushes the plug down. The powder mixed with the gas goes into the bottom end of the inner tube and out through the hose. When you let go, the spring and the pressure close the plug.",
+    "parts": [
+      "Tank",
+      "Powder and compressed gas",
+      "Safety pin",
+      "Upper and lower handles",
+      "Valve rod and plug",
+      "Closing spring",
+      "Inner tube",
+      "Hose and nozzle",
+      "Pressure gauge"
+    ],
+    "aka": "Stored-pressure dry powder extinguisher, siphon tube (inner tube), safety pin, indicator pressure gauge",
+    "why": "If the gas is compressed in advance, the powder can be sent out without electricity or a pump. The inner tube goes down close to the bottom, so the powder at the bottom can be sent out too. The safety pin keeps the powder from coming out when the handle is pressed by mistake.",
+    "ask": [
+      {
+        "q": "Why can't you squeeze the handle while the safety pin is in?",
+        "a": "Because the pin passes through the handle and the hole in the valve body together. The handle cannot turn around its axis."
+      },
+      {
+        "q": "What problem would there be if the inner tube ended at the top?",
+        "a": "The gas above the powder could escape first. Then a lot of powder could be left at the bottom."
+      }
+    ]
+  },
+  "stages": {
+    "쓰는 차례": "How to use it",
+    "안전핀을 뽑고, 노즐을 불의 아래쪽으로 향하고, 손잡이를 쥐어요. 그다음 빗자루로 쓸듯이 움직여요.": "Pull out the safety pin, aim the nozzle at the bottom of the fire, and squeeze the handle. Then sweep from side to side like a broom.",
+    "약제의 길": "Path of the powder",
+    "눌린 기체와 섞인 가루가 속 관의 어느 끝으로 들어가나요? 손을 놓을 때 점들이 멈추는지도 보세요.": "Which end of the inner tube does the powder mixed with compressed gas enter? Also watch whether the dots stop when you let go.",
+    "핀과 밸브": "Pin and valve",
+    "안전핀이 지나는 구멍을 보세요. 핀을 뺀 뒤 손잡이를 쥐면 마개가 아래로, 놓으면 위로 움직여요.": "Look at the hole the safety pin passes through. After the pin is out, squeezing the handle moves the plug down, and letting go moves it up."
+  },
+  "controls": {
+    "안전핀 뽑은 정도": "How far the safety pin is pulled out",
+    "손잡이 쥔 정도": "How hard the handle is squeezed",
+    "핀 꽂힘": "Pin in",
+    "꽂힌 채 쥠": "Squeeze with pin in",
+    "핀 뽑음": "Pin out",
+    "반쯤 쥠": "Half squeeze",
+    "끝까지 쥠": "Full squeeze"
+  },
+  "tags": {
+    "가루 약제": "Powder",
+    "나가는 길": "Way out",
+    "노즐": "Nozzle",
+    "누른 기체": "Compressed gas",
+    "닫는 용수철": "Closing spring",
+    "마개 자리": "Plug seat",
+    "밸브 마개": "Valve plug",
+    "밸브 막대": "Valve rod",
+    "속 관": "Inner tube",
+    "손의 힘": "Force of the hand",
+    "아래 손잡이": "Lower handle",
+    "안전핀": "Safety pin",
+    "안전핀 구멍": "Safety pin hole",
+    "압력계": "Pressure gauge",
+    "압력이 미는 힘": "Push by the pressure",
+    "용수철이 미는 힘": "Push by the spring",
+    "위 손잡이": "Upper handle",
+    "작은 불": "Small fire",
+    "통": "Tank",
+    "핀 구멍": "Pin hole",
+    "핀을 뽑는 힘": "Force pulling the pin",
+    "호스": "Hose"
+  },
+  "notes": {
+    "안전핀": "Safety pin",
+    "밸브": "Valve",
+    "흐름": "Flow",
+    "장면": "Scene",
+    "쓴 약제(이 모형이 보여 주는 양을 다 쓰면 100%)": "Powder used (100% when all the amount this model shows is used)",
+    "손잡이": "Handle",
+    "약제": "Powder",
+    "핀": "Pin",
+    "가루의 높이(처음 = 100%)": "Height of the powder (start = 100%)",
+    "압력계가 가리키는 정도(처음 = 100%)": "Gauge reading (start = 100%)",
+    "마개가 아래로 간 정도": "How far the plug went down",
+    "손잡이 쪽이 길어서 밸브 막대보다 더 움직이는 정도(모형)": "How much farther the long handle side moves than the valve rod (model)"
+  },
+  "phrases": {
+    "꽂힘": "In",
+    "닫힘": "Closed",
+    "멈춤": "Stopped",
+    "안전핀을 뽑아야 손잡이를 쥘 수 있어요. 손잡이를 쥐면 속의 밸브가 열려요. 기체의 압력이 약제를 관과 노즐로 내보내요. 손을 놓으면 멈춰요.": "You can squeeze the handle only after pulling out the safety pin. Squeezing the handle opens the valve inside. The pressure of the gas pushes the powder out through the tube and the nozzle. When you let go, it stops.",
+    "불이 나면 먼저 대피하고 안전한 곳에서 119에 신고해요. 아이는 불을 끄려고 남지 마세요. 어른도 불이 작고 나갈 길이 열려 있을 때만, 나갈 길을 등지고 소화기를 써요. 연기가 많거나 불이 커지면 바로 대피해요.": "If there is a fire, get out first and call 119 (the emergency number in Korea) from a safe place. Children should not stay to put out the fire. Even an adult should use an extinguisher only when the fire is small and the way out is open, with the way out behind them. If there is a lot of smoke or the fire grows, get out right away.",
+    "소화기를 장난으로 쓰거나 사람에게 쏘지 마세요. 시험 삼아 핀을 뽑거나 손잡이를 쥐지 마세요.": "Do not use an extinguisher as a toy or spray it at people. Do not pull the pin or squeeze the handle just to try it.",
+    "압력계는 초록 범위인지 보고, 통이 녹슬거나 망가지지 않았는지 확인해요. 초록 범위를 벗어나거나 이상하면 만지거나 쓰지 말고 어른에게 알려 점검·교체해요. 제조일부터 10년이 지나면 교체하거나 성능 확인을 받아요. 초록이어도 날짜를 확인해요. 쓴 소화기도 다시 걸어 두기만 하지 말고 새것으로 바꾸거나 전문가에게 점검받아요.": "Check that the pressure gauge is in the green range, and check that the tank is not rusty or damaged. If it is outside the green range or looks wrong, do not touch or use it. Tell an adult so it can be checked or replaced. After 10 years from the date of manufacture, replace it or have its performance checked. Check the date even if the gauge is green. Do not just hang a used extinguisher back up. Replace it with a new one or have an expert check it.",
+    "순서는 안전핀 뽑기, 노즐을 불의 아래쪽으로 향하기, 손잡이 쥐기, 빗자루로 쓸듯이 움직이기예요. 바깥에서는 바람도 등져요. 모형에서 불이 작아진다고 실제 불이 꼭 꺼지는 것은 아니에요.": "The order is: pull out the safety pin, aim the nozzle at the bottom of the fire, squeeze the handle, and sweep like a broom. Outside, keep the wind at your back too. A fire getting smaller in the model does not mean a real fire will always go out.",
+    "끝에는 같은 종류의 다른 소화기로 바꾸는 과정을 줄여 보였어요. 쓴 소화기의 가루와 압력이 저절로 돌아오는 것은 아니에요. 생김새와 나가는 시간은 제품마다 달라요.": "At the end, the process of swapping to another extinguisher of the same kind is shown shortened. The powder and pressure of a used extinguisher do not come back by themselves. The look and the discharge time differ from product to product.",
+    "뽑는 중": "Being pulled out",
+    "빠짐": "Out",
+    "열리는 중": "Opening",
+    "나가는 중": "Flowing out",
+    "열림": "Open",
+    "닫히는 중": "Closing",
+    "같은 종류의 다른 소화기로 바꾸는 중": "Swapping to another extinguisher of the same kind",
+    "넣는 중": "Being put in",
+    "여기서 움직이는 것은 모형이에요. 진짜 소화기는 불이 났을 때 쓰는 방법으로만 쓰고, 장난으로 만지지 마세요.": "What moves here is a model. Use a real extinguisher only in the way meant for a fire, and do not play with it.",
+    "안전핀이 손잡이의 구멍을 지나고 있어 돌지 못해요. 핀을 먼저 뽑아야 해요.": "The safety pin passes through the hole in the handle, so it cannot turn. The pin must be pulled out first.",
+    "일부 뽑힘": "Partly out",
+    "이 모형의 약제를 다 썼어요. 손잡이를 놓으면 같은 종류의 다른 소화기로 바뀌어요.": "All the powder in this model is used up. When you let go of the handle, it is swapped to another extinguisher of the same kind.",
+    "일부 열림(50%)": "Partly open (50%)",
+    "일부 열림(": "Partly open (",
+    "손잡이를 쥔 채로는 핀을 다시 꽂을 수 없어요. 먼저 손잡이를 놓아야 해요.": "You cannot put the pin back in while holding the handle. Let go of the handle first.",
+    "눌린 기체는 가루의 윗면을 누르고, 가루 사이에도 들어가 섞여요. 가루가 바로 위로 올라가는 것이 아니라, 속 관의 아래 끝으로 들어간 다음 올라가요. 약제가 나가면 기체가 차지하는 공간이 커져 압력이 내려가요.": "The compressed gas presses on the top of the powder and also gets in between the grains and mixes. The powder does not go straight up. It goes into the bottom end of the inner tube and then goes up. When the powder goes out, the space the gas takes up gets bigger and the pressure drops.",
+    "앞쪽을 잘랐고 파란 점은 기체, 자홍색 점은 가루를 나타내요. 기체는 주로 질소예요. 기체가 나가는 양과 온도를 빼고 압력 × 기체의 부피가 같다고 계산했어요. 압력은 진공을 0으로 잰 값을 썼어요. 실제 압력계는 바깥보다 높은 압력을 보여 줘요. 일부만 뿌렸고 노즐은 가만히 두었어요.": "The front is cut away. Blue dots show gas and magenta dots show powder. The gas is mainly nitrogen. Leaving out the amount of gas that escapes and the temperature, pressure × volume of the gas is calculated as staying the same. The pressure is measured with a vacuum as 0. A real gauge shows the pressure above the outside. Only part of it is sprayed, and the nozzle is kept still.",
+    "≈3.4배": "≈3.4 times",
+    "안전핀은 손잡이의 구멍과 밸브 몸의 구멍을 함께 지나, 손잡이가 축 둘레로 도는 것을 막아요. 손잡이를 쥐면 막대가 마개를 자리 아래로 눌러요. 놓으면 용수철과 통 속의 압력이 마개를 위로 밀어 닫아요.": "The safety pin passes through the hole in the handle and the hole in the valve body together, and stops the handle from turning around its axis. When you squeeze the handle, the rod pushes the plug down from its seat. When you let go, the spring and the pressure in the tank push the plug up and close it.",
+    "밸브와 관의 틈을 크게 그리고 앞쪽 귀와 밸브 몸을 잘랐어요. 핀은 앞쪽으로 뽑아요. 초록은 용수철, 파란색은 닫힌 때 통 속 압력이 마개를 미는 힘이에요.": "The gaps between the valve and the tube are drawn big, and the front lugs and the valve body are cut away. The pin is pulled out toward the front. Green is the spring, and blue is the force of the pressure in the tank pushing the plug when it is closed."
+  }
+}

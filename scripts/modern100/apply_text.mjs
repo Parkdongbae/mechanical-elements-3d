@@ -48,6 +48,16 @@ for (const n of nums) {
     fail('목록에 없는 번호');
     continue;
   }
+  // 101번부터는 목록의 나머지 칸도 임시 글이므로 설계표 것으로 바꾼다(cat·n 은 그대로)
+  if (n > 100) {
+    for (const k of ['title', 'where', 'principle', 'easy', 'motion']) if (text(t[k])) e[k] = t[k];
+    // 설계표가 긴 말로 적은 칸은 목록의 정해진 값으로 맞춘다
+    if (text(t.level)) e.level = t.level === '중' || t.level === '고' ? t.level : /고등|상|고/.test(t.level) ? '고' : '중';
+    if (['하', '중', '상'].includes(t.difficulty)) e.difficulty = t.difficulty;
+    e.place = t.place === '산업' ? '산업' : t.place === '생활' ? '생활' : ['생활', '산업'].includes(e.place) ? e.place : '생활';
+    if (Array.isArray(t.parts) && t.parts.every(text)) e.parts = t.parts;
+    if (Array.isArray(t.related) && t.related.every(Number.isInteger)) e.related = t.related;
+  }
   e.aka = t.aka;
   e.why = t.why;
   e.ask = t.ask.map(({ q, a }) => ({ q, a }));

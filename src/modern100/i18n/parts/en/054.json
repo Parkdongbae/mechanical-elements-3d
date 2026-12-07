@@ -1,0 +1,91 @@
+{
+  "n": 54,
+  "text": {
+    "title": "Servo motor",
+    "where": "Radio-controlled cars and the joints of educational robots",
+    "principle": "It measures the angle of the output shaft and moves the motor so the difference from the target angle gets smaller. If a force pushes it away, it holds back again.",
+    "easy": "A servo motor that sets an angle moves close to that angle when it gets a signal like “go to 60 degrees.” A part inside measures the present angle of the output shaft. If there is a difference from the target, it moves the motor, and a very small difference can be left alone. If you push the arm, the motor holds against it. The force of the small motor is increased by several gears.",
+    "parts": [
+      "Small motor",
+      "Reduction gear train",
+      "Output shaft and arm",
+      "Angle sensor (variable resistor)",
+      "Control circuit",
+      "Signal wire and power wires"
+    ],
+    "aka": "Angle-control servo, feedback (comparing the measured value again), variable resistor (potentiometer), dead band (a range where small differences are ignored)",
+    "why": "If you only set how far the motor turns, you cannot tell how far the arm has been pushed off by a load or by a hand. A servo measures the angle of the output shaft again and compares it with the target. So even if a force pushes it off, it can move the motor to reduce the difference.",
+    "ask": [
+      {
+        "q": "When you keep pushing the arm, why can current still flow in the motor even though the arm is not moving?",
+        "a": "Because the motor needs force to oppose the force of the hand. In this model, a small difference from the target remains, so power is sent to the motor."
+      },
+      {
+        "q": "In this model, if you turn the output shaft by +60°, which way and how far does the small gear of the motor turn?",
+        "a": "It turns 480° the opposite way. This is because each of the three stages slows it down by 2 times, 8 times in all, and the direction flips three times."
+      }
+    ]
+  },
+  "stages": {
+    "목표와 지금": "Target and present",
+    "파란 목표와 주황 팔의 각을 비교하세요. 팔을 밀면 조금 밀린 채 모터가 버텨요.": "Compare the angle of the blue target and the orange arm. If you push the arm, it gets pushed a little while the motor holds against it.",
+    "기어와 부품": "Gears and parts",
+    "세 단의 기어를 모터부터 차례로 보세요. 출력축의 노란 접점도 저항 위에서 함께 움직여요.": "Look at the three stages of gears in order, starting from the motor. The yellow contact on the output shaft also moves along on the resistor.",
+    "다시 비교하기": "Comparing again",
+    "①에서 차이를 알아낸 뒤 ②~⑤를 지나요. 지금 각도가 다시 ①로 돌아오는 것을 보세요.": "After finding the difference at ①, the signal goes through ② to ⑤. See how the present angle comes back to ① again."
+  },
+  "controls": {
+    "목표 각도(왼쪽 −, 오른쪽 +)": "Target angle (left −, right +)",
+    "손으로 팔을 미는 힘(왼쪽 −, 오른쪽 +, 모터의 가장 센 힘 = 100)": "Force of the hand pushing the arm (left −, right +, the motor's strongest force = 100)",
+    "왼쪽 60°": "Left 60°",
+    "가운데": "Center",
+    "오른쪽 60°": "Right 60°",
+    "오른쪽으로 밀기": "Push right"
+  },
+  "tags": {
+    "① 비교하기": "① Compare",
+    "② 모터": "② Motor",
+    "③ 감속 기어": "③ Reduction gears",
+    "④ 출력축": "④ Output shaft",
+    "⑤ 각도 재기": "⑤ Measure angle",
+    "각도 재는 부품": "Angle sensor",
+    "감속 기어": "Reduction gears",
+    "모터에 주는 전기": "Power to the motor",
+    "목표 각도": "Target angle",
+    "목표 신호": "Target signal",
+    "버티는 힘": "Holding force",
+    "서보 모터 통": "Servo case",
+    "손의 힘": "Force of the hand",
+    "신호선과 전기선": "Signal and power wires",
+    "작은 모터": "Small motor",
+    "제어 회로": "Control circuit",
+    "출력축과 팔": "Output shaft and arm"
+  },
+  "notes": {
+    "목표 각도": "Target angle",
+    "지금 각도": "Present angle",
+    "목표까지의 차이": "Difference from the target",
+    "모터에 주는 전기": "Power to the motor",
+    "전체 감속비": "Total reduction ratio",
+    "손의 힘(모터의 가장 센 힘 = 100%)": "Force of the hand (motor's strongest force = 100%)",
+    "지금 움직임": "Present motion"
+  },
+  "phrases": {
+    "주지 않음": "None",
+    "모터 8바퀴에 출력축 1바퀴": "8 motor turns for 1 output shaft turn",
+    "파란 표시는 목표 각도, 주황 팔은 지금 각도예요. 차이가 크면 모터에 더 센 전기를 주고, 아주 작으면 주지 않아요. 손으로 계속 밀면 작은 차이가 남아 모터가 계속 버틸 수 있어요.": "The blue mark is the target angle, and the orange arm shows the present angle. If the difference is large, more power is sent to the motor, and if it is very small, none is sent. If you keep pushing by hand, a small difference remains and the motor can keep holding.",
+    "보기 쉽게 세 단의 감속비를 전체 1/8로 줄이고 속도와 차이를 바꿨어요. 기어와 각도 재는 부품은 실제보다 크게 그렸어요. 실제 서보의 감속비와 센서는 제품마다 달라요.": "To make it easy to see, the total reduction of the three stages is reduced to 1/8, and the speed and differences are changed. The gears and the angle sensor are drawn larger than real. The reduction ratio and the sensor of a real servo differ from product to product.",
+    "1°보다 작은 차이에는 모터를 움직이지 않는 모형이에요. 손으로 계속 밀면 이 모형에서는 차이가 남아요. 차이를 시간에 따라 더해 조절하는 제품은 남는 차이를 더 줄일 수 있어요. 무한히 도는 서보는 각도가 아니라 방향과 빠르기를 신호로 정해요.": "In this model, the motor does not move for a difference smaller than 1°. If you keep pushing by hand, a difference remains in this model. A product that adds up the difference over time can reduce the remaining difference further. A continuous-rotation servo uses the signal to set direction and speed, not angle.",
+    "전기가 켜진 팔을 손으로 억지로 크게 돌리면 기어나 모터가 상할 수 있어요. 정해진 범위를 벗어나거나 끝까지 민 채 두지 마세요. 움직이지 않아도 계속 힘을 내면 뜨거워질 수 있어요.": "If you force a powered arm to turn a lot by hand, the gears or the motor can be damaged. Do not push it outside its set range or leave it pushed to the end. Even when it does not move, if it keeps using force it can get hot.",
+    "오른쪽으로 돌리는 전기": "Power turning right",
+    "왼쪽으로 돌리는 전기": "Power turning left",
+    "거의 멈춤": "Almost still",
+    "모터의 작은 기어가 세 단의 기어를 차례로 돌려요. 기어를 지날 때마다 느려지고 돌리는 힘은 커져요. 출력축과 저항의 노란 접점은 같은 축이라 각도를 함께 바꿔요.": "The small gear of the motor turns the three stages of gears one after another. At each gear it gets slower and the turning force gets larger. The output shaft and the yellow contact on the resistor are on the same shaft, so they change angle together.",
+    "보기 쉽게 세 단의 감속비를 전체 1/8로 줄이고 속도와 차이를 바꿨어요. 기어와 각도 재는 부품은 실제보다 크게 그렸어요. 실제 서보의 감속비와 센서는 제품마다 달라요. 통의 앞과 위, 기어 선반의 앞오른쪽을 잘랐어요. 위쪽 축 받침은 그리지 않았어요.": "To make it easy to see, the total reduction of the three stages is reduced to 1/8, and the speed and differences are changed. The gears and the angle sensor are drawn larger than real. The reduction ratio and the sensor of a real servo differ from product to product. The front and top of the case and the front right of the gear shelf are cut away. The upper shaft support is not drawn.",
+    "1°보다 작은 차이에는 모터를 움직이지 않는 모형이에요. 손으로 계속 밀면 이 모형에서는 차이가 남아요. 차이를 시간에 따라 더해 조절하는 제품은 남는 차이를 더 줄일 수 있어요.": "In this model, the motor does not move for a difference smaller than 1°. If you keep pushing by hand, a difference remains in this model. A product that adds up the difference over time can reduce the remaining difference further.",
+    "왼쪽으로": "To the left",
+    "오른쪽으로": "To the right",
+    "회로는 목표와 지금 각도의 차이로 모터의 전기 방향과 세기를 정해요. 모터·기어·출력축·저항을 지나 각도를 다시 재고, 새 차이로 또 모터를 움직여요.": "The circuit uses the difference between the target and present angle to set the direction and strength of the motor's power. After passing through the motor, gears, output shaft, and resistor, the angle is measured again, and the new difference moves the motor again.",
+    "보기 쉽게 세 단의 감속비를 전체 1/8로 줄이고 속도와 차이를 바꿨어요. 기어와 각도 재는 부품은 실제보다 크게 그렸어요. 실제 서보의 감속비와 센서는 제품마다 달라요. 통의 앞과 위, 기어 선반의 앞오른쪽을 잘랐어요. 위쪽 축 받침은 그리지 않았어요. 선의 점은 신호의 종류와 전기의 방향을 나타내요. 신호의 점은 실제 빠르기가 아니에요.": "To make it easy to see, the total reduction of the three stages is reduced to 1/8, and the speed and differences are changed. The gears and the angle sensor are drawn larger than real. The reduction ratio and the sensor of a real servo differ from product to product. The front and top of the case and the front right of the gear shelf are cut away. The upper shaft support is not drawn. The dots on the wires show the kind of signal and the direction of the power. The dots of the signal are not the real speed."
+  }
+}

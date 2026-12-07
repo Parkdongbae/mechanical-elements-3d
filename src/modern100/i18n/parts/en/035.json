@@ -1,0 +1,107 @@
+{
+  "n": 35,
+  "text": {
+    "title": "Energy-recovering brake",
+    "where": "When an electric car or train slows down",
+    "principle": "The rolling wheel turns the motor and makes electricity. When that current flows, it creates a force that resists the turning, so the car slows down and part of its motion energy is stored in the battery again.",
+    "easy": "A motor spins when you feed it electricity, but if something turns it from outside, it can make electricity. When slowing down, the rolling wheel turns the motor. If the current it makes is sent to the battery, a force that resists the motor's turning appears and the car slows down. Part of the motion energy goes back into the battery and the rest becomes heat.",
+    "parts": [
+      "Wheel",
+      "Reduction gear",
+      "Motor-generator",
+      "Commutator",
+      "Battery"
+    ],
+    "aka": "Regenerative braking (braking that uses the motor as a generator to win back part of the motion energy)",
+    "why": "With friction brakes alone, almost all of the car's motion energy turns into heat, which is hard to use for driving again. If the motor works as a generator, part of that energy can be stored in the battery. The brake pads wear less, but friction brakes are still needed to stop safely.",
+    "ask": [
+      {
+        "q": "The wheel is turning, but no current flows in the motor. Is that energy-recovering braking?",
+        "a": "No. The current must flow out so that the magnetic field resists the magnet's turning. In this model, when the current is 0, the speed stays the same."
+      },
+      {
+        "q": "After stopping, why does the battery's energy not go back to the starting 100 units?",
+        "a": "Part of the energy became heat while speeding up and recovering. The friction brake at the end also turns the leftover motion energy into heat."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "속도를 올릴 때와 줄일 때, 길이 앞바퀴에 주는 힘의 방향을 견주어 보세요.": "Compare the direction of the force the road puts on the front wheel when speeding up and when slowing down.",
+    "에너지의 길": "Energy path",
+    "전류가 0일 때는 막는 힘도 없어요. 속도를 줄이면 에너지 점이 전지로 돌아가고, 막대의 일부는 열이 돼요.": "When the current is 0, there is no resisting force either. When you slow down, energy dots go back to the battery, and part of the bar becomes heat.",
+    "막는 힘의 비밀": "Secret of the resisting force",
+    "두 모터는 같은 쪽으로 돌아요. 전류와 자기장이 반대가 되면 힘이 회전을 막아요.": "Both motors turn the same way. When the current and the magnetic field are opposite, the force resists the turning."
+  },
+  "controls": {
+    "가속 페달": "Accelerator pedal",
+    "브레이크 페달": "Brake pedal",
+    "달리기": "Driving",
+    "살살 멈추기": "Gentle stop",
+    "세게 멈추기": "Hard stop",
+    "발 떼기": "Foot off"
+  },
+  "tags": {
+    "감속 기어": "Reduction gear",
+    "같은 쪽으로 돌리는 힘": "Force turning the same way",
+    "길이 뒤로 미는 힘": "Road pushes back",
+    "길이 앞으로 미는 힘": "Road pushes forward",
+    "달릴 때: 전기를 써요": "Driving: uses electricity",
+    "도는 방향(하늘)": "Turning direction (sky blue)",
+    "마찰 브레이크": "Friction brake",
+    "모터": "Motor",
+    "모터 겸 발전기": "Motor-generator",
+    "바퀴": "Wheel",
+    "반대로 막는 힘": "Opposing force",
+    "앞바퀴": "Front wheel",
+    "열로 나간 에너지": "Energy lost as heat",
+    "자기장(초록)": "Magnetic field (green)",
+    "전류 바꿈 장치": "Commutator",
+    "전류 방향(노랑)": "Current direction (yellow)",
+    "전지": "Battery",
+    "전지에 있는 에너지": "Energy in the battery",
+    "줄일 때: 전기를 만들어요": "Slowing: makes electricity",
+    "차의 빠르기": "Car speed",
+    "차의 운동 에너지": "Car's motion energy"
+  },
+  "notes": {
+    "차의 빠르기": "Car speed",
+    "지금 하는 일": "What is happening",
+    "가속 페달": "Accelerator pedal",
+    "브레이크 페달": "Brake pedal",
+    "조작": "Controls",
+    "전지에 있는 에너지": "Energy in the battery",
+    "차의 운동 에너지": "Car's motion energy",
+    "열로 나간 에너지": "Energy lost as heat",
+    "도는 방향": "Turning direction",
+    "달릴 때와 줄일 때 코일의 전류": "Coil current when driving and slowing",
+    "자기장과 자석의 각": "Angle between field and magnet"
+  },
+  "phrases": {
+    "멈춤": "Stopped",
+    "달릴 때는 길이 앞바퀴를 앞으로 밀고, 느려질 때는 뒤로 밀어요. 바퀴가 도는 방향은 그대로예요.": "When driving, the road pushes the front wheel forward. When slowing, it pushes backward. The wheel's turning direction stays the same.",
+    "차 대신 길의 표시를 움직였어요. 공기와 길의 저항은 뺐어요. 발을 떼면 바로 전기를 되찾는 차도 있어요. 실제 차는 전기를 되찾는 제동과 마찰 브레이크를 함께 쓰기도 해요.": "Instead of the car, the marks on the road move. Air and road resistance are left out. Some cars start recovering electricity as soon as you lift your foot. Real cars may use energy-recovering braking and friction brakes together.",
+    "전지가 거의 가득 찼거나 너무 차갑고 뜨거울 때, 아주 천천히 달리거나 급히 멈출 때는 전기를 되찾는 힘이 줄거나 모자랄 수 있어요. 그래서 마찰 브레이크도 꼭 필요해요.": "When the battery is almost full, or too cold or too hot, or when the car is very slow or stops suddenly, the energy-recovering force can get weaker or fall short. That is why friction brakes are also needed.",
+    "전지의 전기로 빨라짐": "Speeding up with the battery's electricity",
+    "전류 0: 그대로 달림": "Current 0: keeps rolling at the same speed",
+    "전기를 되찾으며 느려짐": "Slowing down while recovering electricity",
+    "마찰 브레이크로 멈춤": "Stopping with the friction brake",
+    "다음 되풀이를 준비 중": "Getting ready for the next repeat",
+    "페달을 밟은 만큼 힘이 생기고 빠르기는 그 힘이 쌓여 바뀌어요. 두 페달을 함께 밟으면 브레이크가 먼저라 가속은 무시해요. 세게 밟으면 되찾는 힘이 낼 수 있는 몫(전류로 흘려보내는 만큼)을 넘는 부분과 12km/h보다 느릴 때를 마찰 브레이크가 맡아요. 발을 떼면 저항을 뺀 모형이라 같은 빠르기로 달려요. 쓸 에너지 100칸의 전지 몫이 다 떨어지면 더 빨라지지 않고, 「자동으로 보기」를 누르면 처음의 100칸으로 돌아가요.": "The harder you press a pedal, the more force you get, and the speed changes as that force adds up. If you press both pedals, the brake comes first and the accelerator is ignored. When you press hard, the friction brake takes the part that goes beyond what energy recovery can give (the amount sent out as current) and any time the car is slower than 12km/h. This model leaves out resistance, so the car keeps the same speed when you lift your foot. When the battery's share of 100 units of usable energy runs out, the car cannot go faster. Press “Auto play” to go back to the starting 100 units.",
+    "되찾기와 마찰 브레이크를 함께 씀": "Using recovery and the friction brake together",
+    "발을 뗐어요. 브레이크로 멈춘 뒤 자동 움직임으로 돌아가요.": "Foot is off. After the brake stops the car, it goes back to the automatic motion.",
+    "칸": "units",
+    "달릴 때는 전지의 에너지가 운동 에너지와 열로 바뀌어요. 바뀐 에너지를 모두 더하면 늘 100칸이에요.": "When driving, the battery's energy changes into motion energy and heat. If you add up all the changed energy, it is always 100 units.",
+    "100칸은 이번에 쓸 에너지이고 전지 전체의 양이 아니에요. 85%와 75%는 계산을 보여 주려고 정한 값이에요. 가속과 되찾기의 전류 화살표 길이는 저마다의 최댓값에 맞춰서 둘의 크기를 바로 비교할 수 없어요. 바퀴와 모터는 실제보다 천천히 돌고, 부품마다 크기 배율이 달라요. 4배 감속은 보기이고 브레이크는 잘 보이게 기어 앞에 그렸어요. 되풀이 끝에는 막대를 접었다가 처음으로 되돌려요.": "100 units is the energy to be used this time, not the whole amount in the battery. 85% and 75% are values chosen to show the calculation. The current arrows for speeding up and recovering are scaled to their own maximums, so you cannot compare their sizes directly. The wheel and motors turn more slowly than in real life, and each part is drawn at a different scale. The 4 times speed reduction is just an example, and the brake is drawn in front of the gear so it is easy to see. At the end of each repeat, the bars are folded away and set back to the start.",
+    "모터가 돌고 있어도 전류가 흐르지 않으면 회전을 막는 힘이 생기지 않아요. 이 모형은 공기와 길의 저항도 빼서 속력이 그대로예요.": "Even if the motor is turning, no force resists the turning unless current flows. This model also leaves out air and road resistance, so the speed stays the same.",
+    "바퀴가 모터를 돌려 전기를 만들고, 그 전류를 전지로 보내면 회전을 막는 힘이 생겨요. 운동 에너지가 줄어든 만큼 전지의 에너지와 열이 늘어요.": "The wheel turns the motor to make electricity. When that current is sent to the battery, a force that resists the turning appears. The battery's energy and the heat grow by as much as the motion energy shrinks.",
+    "패드가 도는 원판을 눌러 생긴 마찰로 멈춰요. 남은 운동 에너지는 전지로 가지 않고 열이 돼요.": "The pad presses on the turning disc, and the friction stops it. The leftover motion energy does not go to the battery but becomes heat.",
+    "바퀴가 모터를 돌려 만든 전류를 전지로 보내 회전을 막고, 그것만으로 모자란 몫은 마찰 브레이크가 맡아요. 운동 에너지가 줄어든 만큼 전지의 에너지와 열이 늘어요.": "The wheel turns the motor, and the current it makes is sent to the battery to resist the turning. The friction brake takes the part that this alone cannot do. The battery's energy and the heat grow by as much as the motion energy shrinks.",
+    "두 모터 모두 시계 방향": "Both motors turn clockwise",
+    "크기는 같고 방향은 반대": "Same size, opposite direction",
+    "90°(왼쪽은 앞, 오른쪽은 뒤)": "90° (left: ahead, right: behind)",
+    "왼쪽에서는 자기장이 자석보다 도는 쪽으로 앞서 회전을 도와요. 오른쪽에서는 전류가 반대라 자기장이 자석 뒤에 있고 회전을 막아요. 전류를 흘려보내지 않으면 두 힘 모두 0이에요.": "On the left, the magnetic field is ahead of the magnet in the turning direction and helps it turn. On the right, the current is reversed, so the field is behind the magnet and resists the turning. If no current flows out, both forces are 0.",
+    "모터는 1단계보다 2배로 크게 그렸어요. 같은 빠르기일 때를 견주려고 일정하게 돌렸지만, 실제로 힘이 생기면 속력이 변해요. 자기장과 자석의 각 90°는 같은 전류로 큰 힘을 내는 보기예요. 이때에도 전류 바꿈 장치가 전류를 조절해요.": "The motor is drawn 2 times bigger than in step 1. It is turned at a steady speed to compare the two cases at the same speed, but in real life the speed changes once a force appears. The 90° angle between the field and the magnet is an example of a large force from the same current. Here too, the commutator controls the current.",
+    "이 단계의 두 모터는 페달과 관계없이 같은 빠르기로 돌려 견줘요.": "In this step, both motors turn at the same speed whatever the pedals do, so you can compare them."
+  }
+}

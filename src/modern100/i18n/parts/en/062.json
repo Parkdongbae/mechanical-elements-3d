@@ -1,0 +1,102 @@
+{
+  "n": 62,
+  "text": {
+    "title": "Air-powered suction cup",
+    "where": "Rubber cups of robots that move boxes and glass plates",
+    "principle": "Air that shoots fast out of a nozzle carries the air in the cup out with it. When the pressure in the cup drops, the outside air presses the object against the cup.",
+    "easy": "When compressed air shoots fast out of a narrow nozzle, it mixes with the air around it and leaves together with it. This reduces the air in the rubber cup, and the outside air below presses the object against the cup. The cup is not pulling. Even if a little air is left in the cup, it can lift the object if the pressure difference from outside is big. If you let air back into the cup, the object drops quickly.",
+    "parts": [
+      "Rubber cup",
+      "Compressed air pipe",
+      "Narrow nozzle",
+      "Suction chamber and suction pipe",
+      "Mixing pipe and widening pipe",
+      "Air-in valve",
+      "Plate being lifted"
+    ],
+    "aka": "Vacuum suction cup, vacuum ejector (a device that removes air using air)",
+    "why": "A wide glass plate or box can be hard to press from the sides with a gripper. If its top is smooth, one or several suction cups can lift it. A device that removes air using air has no turning parts and is small, so it is easy to mount close to the cup.",
+    "ask": [
+      {
+        "q": "Why can the plate be lifted even if not all the air in the cup is removed?",
+        "a": "Even if some air is left in the cup, the pressure of the outside air is still higher. If the force made by that difference is bigger than the weight of the plate, it can lift it."
+      },
+      {
+        "q": "Why is it hard to lift an object with many holes or a rough surface using a suction cup?",
+        "a": "Outside air can come in between the cup and the object, or through holes in the object. Then it is hard to lower the pressure in the cup enough."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "고무 컵이 판에 닿자마자 판이 들리지는 않아요. 컵 속 공기가 줄어든 뒤의 모습을 보세요.": "The plate is not lifted as soon as the rubber cup touches it. Look at what happens after the air in the cup is reduced.",
+    "공기 빼기": "Removing air",
+    "파란 공기가 노즐에서 나온 다음 주황 공기와 어디서 함께 흐르는지 보세요.": "After the blue air comes out of the nozzle, watch where it flows together with the orange air.",
+    "공기가 미는 힘": "Force of the air pushing",
+    "판 아래의 파란 화살표와 컵 속의 주황 화살표는 길이가 어떻게 다른지 비교하세요.": "Compare how the lengths differ between the blue arrow under the plate and the orange arrow inside the cup."
+  },
+  "controls": {
+    "밸브": "Valve",
+    "되넣기": "Let air back in",
+    "닫음": "Closed",
+    "반쯤": "Half open",
+    "활짝": "Wide open",
+    "놓기": "Release"
+  },
+  "tags": {
+    "고무 컵": "Rubber cup",
+    "공기 넣는 밸브": "Air-in valve",
+    "넓어지는 관": "Widening pipe",
+    "들리는 판": "Plate being lifted",
+    "바깥 공기가 누름": "Outside air pressing",
+    "빨림 관": "Suction pipe",
+    "빨림 방": "Suction chamber",
+    "서로 지워지는 힘": "Forces that cancel",
+    "섞이는 관": "Mixing pipe",
+    "섞인 공기가 나가는 곳": "Mixed air exit",
+    "압축 공기 관": "Compressed air pipe",
+    "좁은 노즐": "Narrow nozzle",
+    "진공 만드는 장치": "Vacuum maker",
+    "컵 속 공기가 누름": "Air in cup pressing"
+  },
+  "notes": {
+    "컵 속 공기의 압력(바깥 = 100%)": "Pressure of air in cup (outside = 100%)",
+    "컵이 붙잡는 힘(모형)": "Force holding the plate (model)",
+    "밸브": "Valve",
+    "되넣기": "Letting air back in",
+    "판의 무게(모형)": "Weight of plate (model)",
+    "압축 공기": "Compressed air",
+    "공기 넣는 밸브": "Air-in valve"
+  },
+  "phrases": {
+    "컵이 판으로 내려감": "Cup going down to the plate",
+    "컵 속 압력이 바깥보다 낮아지면 바깥 공기가 판을 컵 쪽으로 밀어요. 이 힘이 판의 무게보다 크면 판을 들 수 있어요.": "When the pressure in the cup gets lower than outside, the outside air pushes the plate toward the cup. If this force is bigger than the weight of the plate, it can lift the plate.",
+    "컵 안쪽 지름을 4cm, 압력 차이를 가장 클 때 60kPa, 판의 무게를 20N으로 정했어요. 실제 힘은 물건의 무게뿐 아니라 흔들림과 새는 공기에도 여유가 있어야 해요.": "The inside diameter of the cup is set to 4 cm, the biggest pressure difference to 60 kPa, and the weight of the plate to 20 N. In real life, the force needs a margin not only for the weight of the object but also for shaking and leaking air.",
+    "압축 공기를 끊어도 컵 속에 공기가 천천히 들어오거나, 역류를 막는 밸브 때문에 붙어 있을 수 있어요. 이 모형은 밸브로 바깥 공기를 넣어 빨리 떼요. 이때 나가는 관으로도 조금 되돌아올 수 있는 공기는 그리지 않았어요. 압축 공기를 불어 넣는 제품도 있어요.": "Even if you cut the compressed air, air may come into the cup slowly, or the object may stay stuck because of a valve that stops backflow. This model lets outside air in through a valve to release quickly. The air that can come back a little through the exit pipe is not drawn. Some products blow in compressed air.",
+    "장치를 실제보다 크게 그렸어요. 컵과 장치는 로봇 팔 기둥을 따라 함께 오르내려요.": "The device is drawn bigger than real. The cup and the device go up and down together along the robot arm column.",
+    "컵 속 공기를 빼는 중": "Removing air from the cup",
+    "컵 속 압력이 낮아짐": "Pressure in the cup gets lower",
+    "판을 들고 옮기는 중": "Lifting and moving the plate",
+    "받침에 내려놓음": "Put down on the stand",
+    "컵 속에 공기를 넣는 중": "Letting air into the cup",
+    "컵이 올라감": "Cup going up",
+    "다음 일을 기다림": "Waiting for the next job",
+    "%(압축 공기를 연 정도)": "% (how far the compressed air is opened)",
+    "%(컵 속에 바깥 공기를 넣는 밸브)": "% (valve that lets outside air into the cup)",
+    "컵 속 압력이 낮아 판을 붙잡음": "Holding the plate because the pressure in the cup is low",
+    "판을 들고 있음": "Holding up the plate",
+    "컵 속에 바깥 공기를 넣는 중": "Letting outside air into the cup",
+    "판이 받침으로 떨어짐": "Plate dropping onto the stand",
+    "컵이 판 위에서 기다림": "Cup waiting above the plate",
+    "압력 차이가 판의 무게보다 작아 들지 못함": "Cannot lift because the pressure difference is smaller than the weight of the plate",
+    "밸브를 닫음 — 컵 속에 공기가 조금씩 들어옴": "Valve closed — air comes into the cup little by little",
+    "흐름": "Flowing",
+    "닫힘": "Closed",
+    "노즐에서 빠르게 나온 공기가 빨림 방의 공기와 섞여 함께 나가요. 넓어지는 관에서는 섞인 공기가 느려지고 압력이 바깥 공기 쪽으로 높아져요. 컵이 닫히면 속 공기가 줄어 압력이 낮아져요.": "Air that shoots fast out of the nozzle mixes with the air in the suction chamber and leaves together with it. In the widening pipe, the mixed air slows down and its pressure rises toward the outside air pressure. When the cup is closed off, the air inside decreases and the pressure gets lower.",
+    "장치의 앞쪽을 잘라 넓게 폈어요. 공기 점의 수와 빠르기는 실제 값이 아니에요. 밸브는 전자석이 움직인다고 단순하게 그렸어요.": "The front of the device is cut away and opened wide. The number and speed of the air dots are not real values. The valve is drawn simply, as if an electromagnet moves it.",
+    "열림": "Open",
+    "멈춤": "Stopped",
+    "컵 아래에서는 바깥 공기가 위로 밀고, 컵 속에서는 남은 공기가 아래로 밀어요. 위로 미는 쪽이 더 커서 판이 붙어요. 무게보다 큰 만큼은 컵 입술이 판을 아래로 눌러 맞서요.": "Below the cup, the outside air pushes up, and inside the cup, the remaining air pushes down. The upward push is bigger, so the plate sticks. The part bigger than the weight is balanced by the cup lip pressing the plate down.",
+    "화살표의 길이는 같은 넓이를 누르는 세기를 나타내요. 판의 회색 화살표는 위와 아래의 힘이 서로 지워져요.": "The length of an arrow shows how strongly it presses on the same area. For the gray arrows on the plate, the forces from above and below cancel each other."
+  }
+}

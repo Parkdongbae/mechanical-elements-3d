@@ -1,0 +1,94 @@
+{
+  "n": 82,
+  "text": {
+    "title": "Key and pin lock",
+    "where": "Keyholes of front doors and lockers",
+    "principle": "The ups and downs of the key push up the lower pins, which have different lengths, just right. The inner cylinder turns only when every place where a lower pin meets an upper pin lines up with the edge of the inner cylinder.",
+    "easy": "Inside the lock there are several pairs of a lower pin and an upper pin, and a spring presses from above. When the right key is put in, the place where the two pins meet in each pair lines up exactly with the edge of the inner cylinder. So the inner cylinder turns. If another key is put in, some pin is too high or too low and straddles the edge.",
+    "parts": [
+      "Outer body",
+      "Turning inner cylinder",
+      "Lower pin",
+      "Upper pin",
+      "Spring",
+      "Key",
+      "Catch arm"
+    ],
+    "aka": "Pin tumbler lock, cylinder lock, plug (the turning inner cylinder), shear line (the edge of the inner cylinder)",
+    "why": "If several pairs of pins are used and the lower pins have different lengths, each key can have a different pattern of ups and downs. When the key is pulled out, the springs push the pins back down so the inner cylinder cannot turn. It works without any electricity.",
+    "ask": [
+      {
+        "q": "If only four of the five pairs line up with the edge, does the inner cylinder turn?",
+        "a": "It does not turn. This is because the pins of the one remaining pair straddle the gap between the inner cylinder and the body."
+      },
+      {
+        "q": "When the inner cylinder turns, why does the upper pin not turn with it?",
+        "a": "The upper pin is in a hole in the body. While the inner cylinder turns, the upper pin rests on its round outer surface."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "맞는 열쇠를 돌리면 걸림 팔도 함께 돌아요. 문틀 뒤에서 벗어나는 것을 보세요.": "When the right key is turned, the catch arm turns with it. Watch it come away from behind the door frame.",
+    "핀의 높이": "Pin heights",
+    "열쇠가 들어갈 때 핀들이 오르내려요. 파란 핀과 주황 핀이 만나는 자리를 분홍 선과 비교해 보세요.": "The pins go up and down as the key goes in. Compare the place where the blue pin and the orange pin meet with the pink line.",
+    "두 핀 비교": "Comparing two pins",
+    "맞는 열쇠면 파란 핀만 속 통과 함께 돌아요. 틀린 열쇠면 왼쪽은 낮고 오른쪽은 높아서 경계에 걸쳐요.": "With the right key, only the blue pin turns with the inner cylinder. With the wrong key, the left one is too low and the right one is too high, so they straddle the edge."
+  },
+  "controls": {
+    "열쇠 고르기(1 = 맞는 열쇠, 2 = 틀린 열쇠)": "Choose a key (1 = right key, 2 = wrong key)",
+    "맞는 열쇠": "Right key",
+    "틀린 열쇠": "Wrong key"
+  },
+  "tags": {
+    "3번째 핀 자리": "3rd pin position",
+    "4번째 핀 자리": "4th pin position",
+    "걸림 팔": "Catch arm",
+    "너무 낮음": "Too low",
+    "너무 높음": "Too high",
+    "문(일부)": "Door (part)",
+    "문틀(일부)": "Door frame (part)",
+    "바깥 몸통": "Outer body",
+    "속 통": "Inner cylinder",
+    "속 통 앞면": "Inner cylinder front",
+    "속 통의 경계": "Edge of inner cylinder",
+    "손의 힘": "Force of the hand",
+    "아래 핀": "Lower pin",
+    "열쇠": "Key",
+    "용수철": "Spring",
+    "위 핀": "Upper pin",
+    "함께 도는 쪽": "Direction it turns with"
+  },
+  "notes": {
+    "열쇠": "Key",
+    "속 통": "Inner cylinder",
+    "걸림 팔": "Catch arm",
+    "경계에 맞은 핀": "Pins lined up with the edge",
+    "3번째 핀이 만나는 자리": "Where the 3rd pins meet",
+    "4번째 핀이 만나는 자리": "Where the 4th pins meet"
+  },
+  "phrases": {
+    "맞는 열쇠": "Right key",
+    "핀에 걸려 있음": "Blocked by pins",
+    "문틀 뒤에 걸림": "Caught behind the door frame",
+    "맞는 열쇠는 속 통을 돌릴 수 있게 하고, 속 통은 뒤쪽의 걸림 팔을 돌려요. 걸림 팔이 문틀에서 벗어나면 잠금이 풀려요.": "The right key lets the inner cylinder turn, and the inner cylinder turns the catch arm at the back. When the catch arm comes away from the door frame, the lock is released.",
+    "핀과 열쇠의 높낮이를 크게 그리고 느리게 보였어요. 실제 자물쇠는 핀의 수와 모양, 돌리는 쪽과 빗장의 모양이 제품마다 달라요.": "The ups and downs of the pins and key are drawn big and shown slowly. In real locks, the number and shape of the pins, the turning direction, and the shape of the bolt differ from product to product.",
+    "틀린 열쇠는 걸린 자리를 보여 줄 뿐, 억지로 돌리지 않아요. 열쇠가 바뀔 때 바꿔 드는 손은 생략했어요.": "With the wrong key, it only shows where it gets stuck and does not force a turn. The hand that swaps the key is left out.",
+    "문과 문틀은 일부만 그렸어요. 문을 여는 장면은 뺐어요.": "Only part of the door and the door frame is drawn. The scene of opening the door is left out.",
+    "돌 수 있음": "Can turn",
+    "도는 중": "Turning",
+    "움직이는 중": "Moving",
+    "90° 돌아감": "Turned 90°",
+    "문틀에서 벗어남": "Clear of the door frame",
+    "틀린 열쇠": "Wrong key",
+    "두 핀에 걸려 돌지 않음": "Blocked by two pins, does not turn",
+    "쌍": "pairs",
+    "열쇠의 비탈은 핀을 밀어 올리고, 용수철은 핀을 눌러 내려요. 아래 핀의 길이가 서로 달라서, 그 길이에 맞는 열쇠만 다섯 자리를 한 줄로 맞춰요.": "The slopes of the key push the pins up, and the springs press the pins down. The lower pins have different lengths, so only the key that matches those lengths lines up all five places in one line.",
+    "앞쪽 절반을 잘랐어요. 속 통이 돌면 남아 있던 뒤쪽 절반이 위로 와요. 실제 속 통은 둥글게 이어져 있어요.": "The front half is cut away. When the inner cylinder turns, the back half that was left comes up. A real inner cylinder is joined all the way around.",
+    "경계보다 낮음": "Lower than the edge",
+    "너무 낮으면 주황 위 핀이 속 통으로 들어가요. 너무 높으면 파란 아래 핀이 몸통으로 들어가요. 한 핀이라도 걸치면 돌 수 없어요. 모두 맞으면 아래 핀은 함께 돌고, 위 핀은 속 통의 둥근 겉면에 얹혀 몸통에 남아요.": "If it is too low, the orange upper pin goes into the inner cylinder. If it is too high, the blue lower pin goes into the body. If even one pin straddles the edge, it cannot turn. When all line up, the lower pins turn with it, and the upper pins rest on the round outer surface of the inner cylinder and stay in the body.",
+    "핀이 있는 자리에서 자른 두 조각을 나란히 놓았어요. 초록 화살표는 용수철이 핀을 누르는 힘이에요. 실제로는 앞뒤로 이어진 한 자물쇠예요.": "Two slices cut at the pin positions are placed side by side. The green arrows show the force of the spring pressing the pin. In real life it is one lock joined front to back.",
+    "경계보다 높음": "Higher than the edge",
+    "경계와 맞음": "Lined up with the edge"
+  }
+}

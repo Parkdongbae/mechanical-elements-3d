@@ -1,0 +1,79 @@
+{
+  "n": 13,
+  "text": {
+    "title": "Mechanical pencil lead grip",
+    "where": "A mechanical pencil in a pencil case",
+    "principle": "A three-prong clamp grips the lead and moves forward. Then it slips out of its ring and opens, lets go of the lead and moves back, and grips a little farther back.",
+    "easy": "When you push the knob, the clamp holding the lead and the ring move forward together. When the ring stops at the front stop, only the clamp goes on forward and springs open by its own elasticity. When you let go, the rubber at the tip holds the lead, and the spring brings the opened clamp back. When the ring touches the rear stop, it squeezes the clamp shut again and grips the lead a little farther back.",
+    "parts": ["Push knob", "Three-prong clamp", "Clamping ring", "Spring", "Tip rubber", "Lead", "Front stop and rear stop"],
+    "aka": "Push-type mechanical pencil, chuck (the clamp that grips the lead), clamping ring, tip rubber that holds the lead",
+    "why": "If the lead were always stuck to the clamp, the lead would be pulled back in when the clamp moves back. In this pencil the clamp moves back while open, and the tip rubber holds the lead in the meantime. So even short pushes on the knob can feed the lead out a little at a time.",
+    "ask": [
+      {
+        "q": "If the tip rubber did not hold the lead, what would happen to the lead when the clamp moves back?",
+        "a": "The lead could rub against the clamp and be pulled back in, or slide out by itself. The tip rubber helps keep the lead in place."
+      },
+      {
+        "q": "Why do you push the lead in while holding the knob down?",
+        "a": "When you press the knob, the clamp opens. You can push the lead in while it is open."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "꼭지를 누르면 심이 조금 나와요. 손을 떼도 심은 그대로 있고, 네 번째에는 다시 넣어요.": "Push the knob and a little lead comes out. Even after you let go, the lead stays where it is. On the fourth push, the lead is pushed back in.",
+    "속 보기": "Look inside",
+    "파란 고리가 앞턱에 멈춘 뒤, 주황색 집게가 더 나가며 벌어져 심을 놓는 것을 보세요.": "Watch the blue ring stop at the front stop, and then the orange clamp go on forward, open up and let go of the lead.",
+    "집게와 고리": "Clamp and ring",
+    "앞의 집게 한 갈래를 빼고 봐요. 고리가 뒤턱에 닿은 뒤에야 집게가 심을 다시 물어요.": "One front prong of the clamp is left out so you can see inside. The clamp grips the lead again only after the ring touches the rear stop."
+  },
+  "controls": {
+    "꼭지 누른 깊이": "Knob push depth",
+    "뗌": "Release",
+    "반쯤": "Halfway",
+    "턱까지": "Up to the stop",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "끝 고무": "Tip rubber",
+    "누름 꼭지": "Push knob",
+    "뒤턱": "Rear stop",
+    "몸통": "Body",
+    "세 갈래 집게": "Three-prong clamp",
+    "심": "Lead",
+    "앞 대롱": "Front tube",
+    "앞턱": "Front stop",
+    "용수철": "Spring",
+    "조임 고리": "Clamping ring"
+  },
+  "notes": {
+    "집게": "Clamp",
+    "심이 나온 거리(모형)": "Lead length out (model)",
+    "꼭지를 누른 횟수": "Number of knob pushes",
+    "꼭지를 누른 깊이": "Knob push depth",
+    "심": "Lead"
+  },
+  "phrases": {
+    "준비": "Ready",
+    "심을 물고 있음": "Gripping the lead",
+    "칸": "steps",
+    "번": "times",
+    "집게가 심을 물고 앞으로 간 다음, 벌어져 심을 놓고 혼자 물러나요. 이렇게 할 때마다 한 칸씩 나와요.": "The clamp grips the lead and goes forward, then opens, lets go of the lead and moves back alone. Each time it does this, the lead comes out by one step.",
+    "1 단위를 ≈5mm로 키웠어요. 심이 나오는 거리와 집게의 벌어짐은 더 크게 그렸어요. 0단계는 다른 크기의 겉모습이에요.": "1 unit is enlarged to ≈5mm. The distance the lead comes out and the opening of the clamp are drawn even bigger. Step 0 is the outside view at a different size.",
+    "몸통 앞쪽과 2단계의 집게 한 갈래·고리 앞쪽을 빼고 봤어요. 실제로는 이어져 있어요.": "The front of the body, and in step 2 one prong of the clamp and the front of the ring, are left out so you can see inside. In a real pencil they are all there.",
+    "세 번 눌러 심을 낸 뒤, 네 번째에는 꼭지를 누른 채 심을 다시 넣어요. 턱과 집게의 모양은 제품마다 달라요.": "After three pushes feed the lead out, on the fourth push the lead is pushed back in while the knob is held down. The shapes of the stops and the clamp differ from product to product.",
+    "심과 함께 앞으로": "Forward together with the lead",
+    "집게가 벌어지는 중": "The clamp is opening",
+    "벌어져 심을 놓음": "Opened and let go of the lead",
+    "심을 놓은 채 기다림": "Waiting, not holding the lead",
+    "집게와 고리가 뒤로": "Clamp and ring going back",
+    "집게를 다시 조이는 중": "The clamp is closing again",
+    "다시 물었음": "Gripped again",
+    "꼭지를 누른 채 심을 넣는 중": "Pushing the lead in while the knob is held down",
+    "꼭지를 놓았음": "The knob was released",
+    "집게가 다 벌어져 심을 놓음": "The clamp is fully open and has let go of the lead",
+    "모형에서 가장 길게 나왔어요. 더 눌러도 더 나오지 않아요.": "It is out as far as it goes in the model. Pushing more does not make it come out more.",
+    "앞턱이 고리를 막으면 조이던 힘이 풀려 집게가 제 탄성으로 벌어져요. 끝 고무는 물러나는 집게에 심이 끌려오지 않게 붙잡아요.": "When the front stop blocks the ring, the squeezing force is released and the clamp opens by its own elasticity. The tip rubber holds the lead so that the clamp moving back does not drag it along.",
+    "용수철은 벌어진 집게와 고리를 함께 되돌려요. 고리가 뒤턱에 멈추면 원뿔꼴 집게가 고리 안으로 더 들어가 심을 다시 물어요.": "The spring brings the opened clamp and the ring back together. When the ring stops at the rear stop, the cone-shaped clamp goes farther into the ring and grips the lead again."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "n": 5,
+  "text": {
+    "title": "Electric kettle auto shut-off",
+    "where": "An electric kettle that clicks off when the water boils",
+    "principle": "When a disc made of two bonded metals is heated by hot steam, its bend suddenly flips to the other side and pushes the switch off.",
+    "easy": "Inside is a small dish made of two metals stuck together. The two metals expand by different amounts when heated. When the water boils and steam touches this dish, it snaps from bulging one way to bulging the other, and it pushes the switch.",
+    "parts": ["Steam passage", "Two-metal disc", "Push rod", "Switch contacts", "Heating plate"],
+    "aka": "Bimetal disc (a disc of two metals that bends when heated), steam-sensing switch",
+    "why": "If you had to watch the kettle and switch it off yourself, you could forget and let it boil on. This disc switches the power off using only the heat of the steam, with no battery or computer. It does not bend slowly. It flips in an instant, so the contacts also separate quickly.",
+    "ask": [
+      {
+        "q": "When the disc cools and flips back, will the kettle switch itself on again?",
+        "a": "No. Only the disc and the push rod go back. The spring keeps pushing the switch lever toward the off side. A person has to press the handle to turn it on again."
+      },
+      {
+        "q": "What happens if the steam passage is blocked?",
+        "a": "The steam does not reach the disc well, so the disc heats up late. Then the kettle may switch off late, or not switch off at all, even though the water is boiling."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "빨간 손잡이를 누르면 켜져요. 물이 끓으면 손잡이가 저절로 톡 올라와요.": "Press the red handle to turn it on. When the water boils, the handle pops up by itself.",
+    "속 보기": "Look inside",
+    "붉은 증기 점을 따라가 보세요. 증기가 원판을 데우면 노란 전류 점이 멈춰요.": "Follow the red steam dots. When the steam heats the disc, the yellow current dots stop.",
+    "원판과 스위치": "Disc and switch",
+    "원판이 왼쪽에서 오른쪽으로 툭 뒤집혀요. 식어서 되돌아와도 스위치는 꺼져 있어요.": "The disc snaps from the left to the right. Even when it cools and flips back, the switch stays off."
+  },
+  "controls": {},
+  "tags": {
+    "가열판": "Heating plate",
+    "고정 접점": "Fixed contact",
+    "김이 나가는 주둥이": "Spout for steam",
+    "끓는 물": "Boiling water",
+    "넘김 용수철": "Snap-over spring",
+    "두 금속 원판": "Two-metal disc",
+    "밀대": "Push rod",
+    "스위치 접점": "Switch contacts",
+    "스위치 지레": "Switch lever",
+    "열선": "Heating wire",
+    "움직이는 접점": "Moving contact",
+    "전원 받침": "Power base",
+    "주전자 몸통": "Kettle body",
+    "증기 통로": "Steam passage",
+    "켜짐 손잡이": "On handle"
+  },
+  "notes": {
+    "전류": "Current",
+    "원판": "Disc",
+    "스위치": "Switch"
+  },
+  "phrases": {
+    "꺼져 있음": "Off",
+    "멈춤": "Stopped",
+    "왼쪽으로 볼록": "Bulging left",
+    "꺼짐": "Off",
+    "물이 끓으면 뜨거운 증기가 통로를 지나 원판을 데워요. 원판이 뒤집히며 스위치를 꺼요": "When the water boils, hot steam goes through the passage and heats the disc. The disc flips and switches the power off",
+    "원판과 스위치를 2~3배쯤 크게, 휨은 더 크게 그렸어요. 시간은 아주 짧게 줄였어요": "The disc and switch are drawn about 2 to 3 times bigger, and the bend is exaggerated even more. Time is cut very short",
+    "물이 없을 때는 가열판의 온도로 전기를 끊는 다른 안전장치가 있어요. 여기에는 그리지 않았어요": "There is another safety device that cuts the power by the temperature of the heating plate when there is no water. It is not drawn here",
+    "수증기는 눈에 보이지 않아요. 전류의 방향과 전선도 단순하게 그렸어요. 되풀이할 때마다 찬물로 바꿔요": "Water vapor cannot be seen. The direction of the current and the wires are also drawn in a simple way. Each time it repeats, the water is changed to cold water",
+    "손으로 켜는 중": "Turning on by hand",
+    "물을 데우는 중": "Heating the water",
+    "흐름": "Flowing",
+    "켜짐": "On",
+    "끓는 중(증기가 원판을 데워요)": "Boiling (steam heats the disc)",
+    "원판이 뒤집혀 스위치가 꺼짐": "The disc flipped and the switch is off",
+    "오른쪽으로 볼록": "Bulging right",
+    "원판이 식는 중": "The disc is cooling",
+    "원판만 되돌아옴(스위치는 꺼진 채)": "Only the disc flipped back (the switch stays off)",
+    "주황 금속이 파란 금속보다 많이 늘어나요. 조금씩 쌓인 힘이 한꺼번에 풀려 원판이 툭 뒤집혀요": "The orange metal expands more than the blue metal. The force that built up bit by bit is released all at once, and the disc snaps over"
+  }
+}

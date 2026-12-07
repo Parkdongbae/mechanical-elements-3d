@@ -1,0 +1,79 @@
+{
+  "n": 53,
+  "text": {
+    "title": "Camera stabilizer (gimbal)",
+    "where": "Drone cameras and phone camera handles",
+    "principle": "Motors are placed on three axes linked one after another. When the sensor on the camera notices a change of direction, the three motors correct it together and keep the camera pointing the same way.",
+    "easy": "When the sensor on the camera notices a small change in direction, the three motors correct it right away. If the handle tilts only one way, one motor turns the opposite way. But if it tilts several ways at once, the angles of all three motors have to be worked out together. The camera keeps its direction, but its position still moves with your hand.",
+    "parts": [
+      "Handle",
+      "Pan motor (turns left and right)",
+      "Roll motor (tilts sideways)",
+      "Tilt motor (tilts up and down)",
+      "Camera and inertial sensor",
+      "Arms linking the axes"
+    ],
+    "aka": "3-axis gimbal, inertial sensor (IMU), pan (turning left and right), roll (tilting sideways), tilt (tilting up and down)",
+    "why": "If the camera were fixed straight to the handle, every small tilt of your hand would show up on the screen. The three motors quickly correct tilts in three directions. If you balance the weight first, the motors do not have to hold up the camera all the time and can use their force to correct the direction.",
+    "ask": [
+      {
+        "q": "When you tilt the handle forward-back and sideways at the same time, why can't only one axis motor do the work?",
+        "a": "Because the first axis also changes the direction of the next axis. In this model, the angles of all three motors have to be worked out together to keep the camera direction the same."
+      },
+      {
+        "q": "The camera direction stays the same, so why can the picture still bounce up and down when you walk?",
+        "a": "The three motors correct the direction of the camera, but they cannot fully stop the camera's position from moving up and down."
+      }
+    ]
+  },
+  "stages": {
+    "전체 모습": "Whole view",
+    "손잡이를 움직여도 하늘색 화살표는 같은 쪽을 향해요. 카메라의 자리가 움직이는 것도 보세요.": "Even when you move the handle, the sky-blue arrow keeps pointing the same way. Also notice that the position of the camera moves.",
+    "세 축": "Three axes",
+    "한 방향으로 기울면 모터 하나가 움직여요. 두 방향으로 함께 기울면 세 모터가 움직일 수 있어요.": "If it tilts one way, one motor moves. If it tilts two ways at once, all three motors may move.",
+    "비교하기": "Comparison",
+    "왼쪽은 세 모터가 카메라의 방향을 지켜요. 오른쪽은 세 축을 잠가 카메라도 손잡이와 함께 기울어요.": "On the left, the three motors keep the camera direction. On the right, the three axes are locked, so the camera tilts together with the handle."
+  },
+  "controls": {
+    "앞뒤로 기울인 손잡이(앞쪽 +)": "Handle tilted forward or back (forward +)",
+    "옆으로 기울인 손잡이(오른쪽 +)": "Handle tilted sideways (right +)",
+    "똑바로": "Upright",
+    "앞으로": "Forward",
+    "옆으로": "Sideways",
+    "둘 다": "Both"
+  },
+  "tags": {
+    "관성 센서": "Inertial sensor",
+    "그대로인 방향": "Direction kept",
+    "세 모터가 움직임": "Three motors move",
+    "세 축을 잠금": "Three axes locked",
+    "손의 힘": "Force of the hand",
+    "손잡이": "Handle",
+    "옆 기울임 축 모터": "Roll motor",
+    "위아래 축 모터": "Tilt motor",
+    "좌우 돌림 축 모터": "Pan motor",
+    "카메라": "Camera",
+    "카메라가 보는 방향": "Direction the camera faces",
+    "함께 바뀌는 방향": "Direction that changes along"
+  },
+  "notes": {
+    "손잡이의 좌우 돌림": "Handle pan (left-right turn)",
+    "손잡이의 옆 기울임": "Handle roll (sideways tilt)",
+    "손잡이의 앞뒤 기울임": "Handle tilt (forward-back)",
+    "좌우 돌림 모터": "Pan motor",
+    "옆 기울임 모터": "Roll motor",
+    "위아래 모터": "Tilt motor",
+    "왼쪽 장치의 카메라 방향의 변화": "Camera direction change, left device",
+    "오른쪽 장치의 카메라 방향의 변화": "Camera direction change, right device"
+  },
+  "phrases": {
+    "센서는 카메라와 함께 움직이며 방향의 작은 변화를 알아내요. 조종 컴퓨터가 세 모터를 계속 고쳐 카메라가 같은 방향을 보게 해요.": "The sensor moves with the camera and notices small changes in direction. The control computer keeps adjusting the three motors so the camera faces the same direction.",
+    "카메라의 방향은 유지되지만 자리는 손잡이를 따라 움직여요. 걸을 때의 위아래 흔들림은 방향을 맞추는 세 모터만으로 다 없앨 수 없어요.": "The direction of the camera is kept, but its position moves with the handle. The up-and-down bounce when walking cannot be removed completely by the three motors that only fix the direction.",
+    "세 축 모두에서 카메라와 움직이는 부품의 무게 균형을 맞춰 두었어요. 균형이 맞지 않으면 모터가 계속 무게를 버티고 뜨거워질 수 있어요.": "On all three axes, the weight of the camera and the moving parts is balanced. If it is not balanced, the motors have to keep holding up the weight and can get hot.",
+    "손목의 중심을 아래 공 받침으로 바꿨어요. 손잡이 속의 전지, 조종 컴퓨터와 전선은 생략했어요. 실제로는 센서가 알아챈 작은 변화를 계속 고쳐요.": "The center of the wrist is replaced by the ball stand below. The battery, the control computer, and the wires inside the handle are left out. In real life, it keeps correcting the small changes the sensor notices.",
+    "손잡이와 카메라 사이에 세 모터가 차례로 있어요. 손잡이가 한 방향으로만 기울면 그 축의 모터만 반대로 돌아요. 여러 방향으로 함께 기울면 앞에 있는 축도 다음 축을 돌리므로, 세 각을 함께 구해야 해요.": "There are three motors one after another between the handle and the camera. If the handle tilts only one way, only the motor on that axis turns the opposite way. If it tilts several ways at once, the first axis also turns the next axis, so the three angles have to be worked out together.",
+    "세 축 모두에서 카메라와 움직이는 부품의 무게 균형을 맞춰 두었어요. 균형이 맞지 않으면 모터가 계속 무게를 버티고 뜨거워질 수 있어요. 각 축의 순서와 팔의 모양은 제품마다 달라요.": "On all three axes, the weight of the camera and the moving parts is balanced. If it is not balanced, the motors have to keep holding up the weight and can get hot. The order of the axes and the shape of the arms differ from product to product.",
+    "두 손잡이는 같은 모양으로 움직여요. 세 모터가 움직이는 왼쪽 카메라만 처음 방향을 유지해요. 오른쪽은 세 축을 잠갔어요.": "The two handles move in the same way. Only the left camera, whose three motors move, keeps its first direction. On the right, the three axes are locked.",
+    "잠근 장치는 모터의 전기를 끈 것과 달라요. 많은 제품은 좌우로 크게 돌면 카메라도 천천히 따라 돌게 할 수 있어요.": "A locked device is not the same as one with the motor power turned off. Many products can let the camera slowly follow when you turn a lot to the left or right."
+  }
+}

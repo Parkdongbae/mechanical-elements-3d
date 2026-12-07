@@ -1,0 +1,80 @@
+{
+  "n": 32,
+  "text": {
+    "title": "Battery clock second-hand motor",
+    "where": "Wall clocks and wrist watches whose second hand ticks once every second",
+    "principle": "Every second, a short pulse of current flows through the coil, with its direction alternating each time. The magnet wheel, which was resting at an angle to the poles, always turns half a turn the same way, and the gears reduce that to one step of the second hand.",
+    "easy": "A quartz crystal and a circuit inside the clock count exactly one second, and every second they send current through the coil for a very short moment. The direction of the current alternates. Because of the notches in the iron frame, the magnet always rests at a place slightly turned away from the poles. So it always turns half a turn in the same direction, and the gears reduce that so that the second hand moves one step.",
+    "parts": ["Coil", "Iron frame", "Magnet wheel", "Gear train", "Second hand"],
+    "aka": "Lavet-type stepping motor (a motor whose two-pole magnet turns half a turn each time it gets a short pulse of current)",
+    "why": "A motor that spins continuously keeps using current all the time. This motor uses only a very short pulse of current to turn half a turn, and while it rests, the magnet and the iron frame hold their place without electricity. So even a small battery can run the clock for a long time.",
+    "ask": [
+      {
+        "q": "If the current always flowed in the same direction, would the magnet wheel keep turning?",
+        "a": "No. A magnet that has flipped over after half a turn cannot make the next half turn with current in the same direction. So the direction of the current must alternate."
+      },
+      {
+        "q": "If the iron frame had no notches and the magnet stopped lined up with the middle of the two poles, why would it not turn well even with current?",
+        "a": "When the magnet and the magnetic field are in one line, there is no force turning it either way. So the notches make the resting position slanted."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "초침은 1초에 한 번씩 한 칸(6°)을 가고, 다음 1초까지 멈춰 있어요.": "The second hand moves one step (6°) once every second and stays still until the next second.",
+    "속 보기": "Look inside",
+    "자석 바퀴가 반 바퀴 돌 때마다 흰색·주황·초록 기어를 거쳐 초침이 한 칸 가요.": "Each time the magnet wheel turns half a turn, the second hand moves one step through the white, orange and green gears.",
+    "반 바퀴의 비밀": "Secret of the half turn",
+    "자석은 초록 표시에서 비스듬히 쉬어요. 전류가 흐르면 늘 시계 방향으로 돌고, 끊기면 홈 때문에 나머지를 더 돌아요.": "The magnet rests at an angle at the green mark. When current flows, it always turns clockwise, and when the current stops, the notches make it turn the rest of the way."
+  },
+  "controls": {},
+  "tags": {
+    "N극": "N pole",
+    "S극": "S pole",
+    "가는 목": "Thin neck",
+    "가운데 기어": "Middle gear",
+    "눈금 고리": "Scale ring",
+    "분침": "Minute hand",
+    "쇠 틀": "Iron frame",
+    "쉬는 자리": "Resting position",
+    "쉬는 자리로 돌리는 힘": "Force toward resting position",
+    "시간을 재는 회로": "Timing circuit",
+    "시계판": "Clock face",
+    "시침": "Hour hand",
+    "안쪽 홈": "Inner notch",
+    "자기장": "Magnetic field",
+    "자석 바퀴": "Magnet wheel",
+    "자석 축 기어": "Magnet shaft gear",
+    "전류 방향": "Current direction",
+    "전지": "Battery",
+    "초침": "Second hand",
+    "초침 기어": "Second-hand gear",
+    "코일": "Coil",
+    "코일이 돌리는 힘": "Turning force from coil"
+  },
+  "notes": {
+    "한 번에 자석 바퀴가 도는 각": "Angle the magnet wheel turns each time",
+    "한 번에 초침이 가는 각": "Angle the second hand moves each time",
+    "기어가 줄이는 비": "Reduction ratio of the gears",
+    "코일의 전류(앞쪽 면)": "Current in the coil (front side)",
+    "지금 하는 일": "What is happening now",
+    "극의 가운데에서 벗어난 쉬는 자리": "Resting position off the middle of the pole"
+  },
+  "phrases": {
+    "180°(반 바퀴)": "180° (half turn)",
+    "6°(한 칸)": "6° (one step)",
+    "1초마다 모터가 반 바퀴만 돌고 멈춰요. 그래서 초침도 톡톡 끊어져 움직여요.": "Every second, the motor turns only half a turn and stops. So the second hand also moves in ticks.",
+    "실제로는 전류가 1초에 ≈0.03초만 흐르고, 나머지 동안은 전지를 아끼려고 끊겨 있어요. 잘 보이게 흐르는 시간을 크게 늘렸어요. 길이는 제품마다 달라요.": "In real clocks, current flows for only ≈0.03 s out of every second, and it is cut off the rest of the time to save the battery. The flowing time is stretched a lot here so that you can see it. The length differs from product to product.",
+    "시침과 분침의 아주 느린 움직임은 생략했어요.": "The very slow movement of the hour hand and the minute hand is left out.",
+    "흐르지 않음": "No current",
+    "기어 두 쌍이 5배와 6배로 줄여요. 자석이 180° 돌면 초침은 180 ÷ 30 = 6° 가요. 서로 반대로 도는 맞물림이 두 번이라 자석과 초침은 같은 쪽으로 돌아요.": "Two pairs of gears reduce the turning by 5 times and 6 times. When the magnet turns 180°, the second hand moves 180 ÷ 30 = 6°. There are two meshes, each turning in the opposite direction, so the magnet and the second hand turn the same way.",
+    "속 기계는 0단계보다 ≈7배로 크게 그렸어요. 시침·분침 기어와 앞뒤 판은 생략했어요. 잇수와 배치는 제품마다 달라요.": "The inner machine is drawn ≈7 times larger than in step 0. The hour and minute gears and the front and back plates are left out. The number of teeth and the layout differ from product to product.",
+    "위로": "Up",
+    "아래로": "Down",
+    "비스듬히 쉬는 중": "Resting at an angle",
+    "자석의 극은 틈이 넓은 홈을 피해서 극의 가운데에서 45° 벗어난 곳에 쉬어요. 거기서 전류가 흐르면 늘 시계 방향으로 돌리는 힘이 생겨요. 다음에는 자석이 뒤집혀 있으므로 전류의 방향도 바꿔야 같은 쪽으로 돌아요.": "The poles of the magnet avoid the notches with the wide gap and rest 45° away from the middle of the pole. When current flows from there, a force that always turns it clockwise appears. Next time, the magnet is flipped, so the direction of the current must also change for it to turn the same way.",
+    "모터를 0단계보다 ≈17배로 키우고 6배 느리게 보여 줘요. 홈과 틈을 크게 그렸어요. 쉬는 각은 모터마다 다르고, 멈출 때의 작은 흔들림과 가는 목을 지나는 자기장은 생략했어요.": "The motor is enlarged ≈17 times compared with step 0 and shown 6 times slower. The notches and gaps are drawn large. The resting angle differs from motor to motor, and the small wobble when it stops and the magnetic field passing through the thin neck are left out.",
+    "코일의 자기장이 자석을 돌림": "Magnetic field of the coil turns the magnet",
+    "전류를 끊자 홈 때문에 나머지를 돎": "Current is cut, and the notches make it turn the rest of the way"
+  }
+}

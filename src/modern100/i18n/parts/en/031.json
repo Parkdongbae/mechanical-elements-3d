@@ -1,0 +1,80 @@
+{
+  "n": 31,
+  "text": {
+    "title": "Mouse wheel",
+    "where": "The wheel in the middle of a computer mouse",
+    "principle": "In a wheel that uses light, the spokes of a disc that turns with the wheel block the light and let it through. The direction of turning is found from the order in which two slightly offset sensors turn on.",
+    "easy": "When you roll the wheel, a small disc with spokes turns with it and blocks and lets through an invisible beam of light. The number of times the light blinks tells how far you rolled. Two sensors are placed slightly offset, and which one turns on first tells which way you rolled. Some wheels use electrical contacts or magnets instead of light.",
+    "parts": ["Wheel", "Spoked disc", "Light source", "Two sensors", "Detent spring"],
+    "aka": "Optical encoder (a device that finds how far and which way something turned using light), scroll wheel",
+    "why": "With only one sensor, you can tell that the wheel moved, but not which way you rolled it. If you place two sensors slightly offset, you can also tell the direction. With light, you can tell how the disc moves without electrical contacts rubbing against each other.",
+    "ask": [
+      {
+        "q": "If the two sensors were placed exactly one spoke spacing apart, could we tell the direction?",
+        "a": "No. The two sensors would always turn on and off at the same time, so we could not tell which one comes first."
+      },
+      {
+        "q": "If you change the direction you roll the wheel, how does the signal chart change?",
+        "a": "After both are off, the sensor that turns on first changes. Rolling forward turns on blue first, and rolling toward you turns on orange first."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "휠을 앞으로 세 칸, 다시 몸 쪽으로 세 칸 굴려요. 보라 화살표는 손가락이 미는 힘이에요.": "The wheel is rolled three notches forward and then three notches back toward you. The purple arrow is the push of the finger.",
+    "속 보기": "Look inside",
+    "휠과 함께 도는 원판을 보세요. 살이 빛을 막으면 센서의 불이 꺼져요.": "Look at the disc that turns with the wheel. When a spoke blocks the light, the sensor's light goes off.",
+    "빛과 두 센서": "Light and two sensors",
+    "굴리는 방향을 바꾸면 파랑과 주황 중 먼저 켜지는 센서가 바뀌어요. 붉은 점선은 눈에 안 보이는 적외선이에요.": "If you change the rolling direction, the sensor that turns on first, blue or orange, changes. The red dotted lines are infrared light that you cannot see."
+  },
+  "controls": {
+    "휠 굴린 칸": "Notches rolled",
+    "칸": "notches",
+    "한 칸 앞": "One notch forward",
+    "한 칸 뒤": "One notch back",
+    "세 칸 앞": "Three notches forward",
+    "처음": "Start"
+  },
+  "tags": {
+    "걸림 용수철": "Detent spring",
+    "누름 단추": "Click button",
+    "마우스 몸통": "Mouse body",
+    "마우스 휠": "Mouse wheel",
+    "빛 내는 곳": "Light source",
+    "빛 센서 둘": "Two light sensors",
+    "살이 달린 원판": "Spoked disc",
+    "센서 가": "Sensor A",
+    "센서 나": "Sensor B",
+    "신호 그림판": "Signal chart",
+    "원판의 살": "Disc spoke",
+    "적외선 내는 곳": "Infrared source"
+  },
+  "notes": {
+    "굴리는 방향": "Rolling direction",
+    "가·나 센서": "Sensors A and B",
+    "두 자리 신호": "Two-digit signal",
+    "신호 순서": "Signal order",
+    "굴린 칸": "Notches rolled",
+    "휠이 돈 각": "Angle the wheel turned"
+  },
+  "phrases": {
+    "멈춤(걸린 자리)": "Stopped (at a notch)",
+    "켜짐 · 켜짐": "On · On",
+    "그대로": "Unchanged",
+    "앞으로": "Forward",
+    "칸": "notches",
+    "휠이 돌면 원판의 살이 빛을 막았다 통과시켜요. 빛이 깜빡인 횟수로 굴린 양을 알아요": "When the wheel turns, the spokes of the disc block the light and let it through. The number of blinks of the light tells how far you rolled.",
+    "적외선은 실제로 눈에 보이지 않아요. 붉은 점선으로 아주 느리게 나타냈어요. 살의 수를 줄이고 센서 사이를 벌려 크게 그렸어요": "Infrared light is really invisible. It is shown as red dotted lines moving very slowly. The number of spokes is reduced and the gap between the sensors is widened, so everything is drawn large.",
+    "골이 있는 바퀴에 용수철이 구슬을 눌러 톡톡 걸리는 느낌을 내요. 이 부품이 없어도 빛으로 방향을 알 수 있어요": "A spring presses a ball into the grooves of a notched wheel, which gives the clicking feel. Even without this part, the light can tell the direction.",
+    "빛 대신 전기 접점이나 자석을 쓰는 휠도 있어요. 걸리는 횟수와 화면이 움직이는 양은 제품과 설정에 따라 달라요": "Some wheels use electrical contacts or magnets instead of light. The number of clicks and how far the screen moves differ with the product and the settings.",
+    "00 → 10 → 11 → 01(가가 먼저 켜짐)": "00 → 10 → 11 → 01 (A turns on first)",
+    "꺼짐 · 켜짐": "Off · On",
+    "꺼짐 · 꺼짐": "Off · Off",
+    "켜짐 · 꺼짐": "On · Off",
+    "몸 쪽으로": "Toward you",
+    "00 → 01 → 11 → 10(나가 먼저 켜짐)": "00 → 01 → 11 → 10 (B turns on first)",
+    "칸(목표": "notches (target",
+    "칸)": "notches)",
+    "두 센서는 살 간격의 1/4만큼 어긋나 있어요. 앞으로 굴리면 센서 「가」가, 몸 쪽으로 굴리면 센서 「나」가 먼저 켜져요": "The two sensors are offset by 1/4 of the spoke spacing. When you roll forward, sensor “A” turns on first, and when you roll toward you, sensor “B” turns on first."
+  }
+}

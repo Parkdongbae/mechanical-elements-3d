@@ -1,0 +1,99 @@
+{
+  "n": 97,
+  "text": {
+    "title": "Skateboard truck",
+    "where": "Skateboards, longboards",
+    "principle": "The axle frame turns around a slanted centerline that joins the ball in the rubber cup and the ring between the rubber cushions. When you tilt the deck, the front and rear axles turn in opposite directions, and the board turns toward the side you tilt.",
+    "easy": "A skateboard has no steering wheel, but it turns when you tilt the deck. The axle frame can turn around a slanted centerline. When the deck tilts while the wheels stay on the ground, the front axle and rear axle turn in opposite directions. The squeezed rubber cushions turn the deck and axle frame back to straight when the tilting force gets smaller.",
+    "parts": [
+      "Deck",
+      "Baseplate",
+      "Bolt",
+      "Axle frame and wheels",
+      "Ball and rubber cup",
+      "Two rubber cushions"
+    ],
+    "aka": "Skateboard truck, hanger (axle frame), kingpin (bolt), pivot cup (rubber cup), bushing (rubber cushion)",
+    "why": "If you add a steering wheel turned by hand, a board you ride with your feet gets complicated. With a slanted centerline, you can change direction just by tilting the deck. When the front and rear axles turn in opposite directions, the board can turn in a tighter circle than when only one axle turns by the same angle.",
+    "ask": [
+      {
+        "q": "If you tilt the deck to the right, which way do the front wheels and the rear wheels face?",
+        "a": "The front wheels face right and the rear wheels face left. The two axles turn in opposite directions, so the board turns to the right."
+      },
+      {
+        "q": "On a curve, do the outer wheels and the inner wheels roll the same distance?",
+        "a": "No. The outer wheels roll along a longer path. Because the wheels can spin separately, they can roll at different speeds."
+      }
+    ]
+  },
+  "stages": {
+    "기울여 돌기": "Turning by leaning",
+    "판의 오른쪽이 내려가면 어느 쪽으로 도나요? 하늘색 길과 앞뒤 바퀴 축을 함께 보세요.": "Which way does it turn when the right side of the deck goes down? Look at the sky-blue path and the front and rear axles together.",
+    "서로 반대로 틀기": "Turning in opposite directions",
+    "판을 기울여 보세요. 앞 화살표와 뒤 화살표는 같은 쪽으로 움직이나요?": "Try tilting the deck. Do the front arrow and the rear arrow move to the same side?",
+    "속의 고무 받침": "Rubber cushions inside",
+    "하늘색 중심선과 볼트를 견줘 보세요. 축 틀이 돌 때 고무의 어느 쪽이 눌리나요?": "Compare the sky-blue centerline with the bolt. When the axle frame turns, which side of the rubber is squeezed?"
+  },
+  "controls": {
+    "기울기 조절(오른쪽 +)": "Tilt control (right is +)",
+    "왼쪽": "Left",
+    "곧게": "Straight",
+    "오른쪽": "Right"
+  },
+  "tags": {
+    "고무가 되미는 힘": "Rubber pushing back",
+    "공과 고무 컵": "Ball and rubber cup",
+    "도는 중심선": "Turning centerline",
+    "뒤 바퀴 축": "Rear axle",
+    "뒷바퀴가 향하는 쪽": "Direction rear wheels face",
+    "바퀴 축 틀": "Axle frame",
+    "받침판": "Baseplate",
+    "볼트": "Bolt",
+    "아래 고무 받침": "Lower rubber cushion",
+    "앞 바퀴 축": "Front axle",
+    "앞바퀴가 향하는 쪽": "Direction front wheels face",
+    "오른쪽 바퀴가 갈 길": "Path of the right wheels",
+    "위 고무 받침": "Upper rubber cushion",
+    "지나온 길": "Path already traveled",
+    "판": "Deck",
+    "판의 테두리": "Deck outline",
+    "한쪽을 더 누르는 힘": "Force pressing one side harder"
+  },
+  "notes": {
+    "판을 기울인 쪽": "Side the deck is tilted to",
+    "판을 기울인 각": "Angle the deck is tilted",
+    "조작": "Control",
+    "앞축이 틀어진 쪽": "Side the front axle turned to",
+    "뒤축이 틀어진 쪽": "Side the rear axle turned to",
+    "축마다 틀어진 각": "Angle each axle turned",
+    "바깥 바퀴와 안쪽 바퀴의 길이 비": "Path length ratio, outer wheel to inner wheel",
+    "더 눌린 곳": "More squeezed spot"
+  },
+  "phrases": {
+    "곧음": "Straight",
+    "곧게 가는 순간": "Moment of going straight",
+    "판을 기울이면 앞바퀴는 기울인 쪽을 향하고, 뒷바퀴는 반대쪽을 향해요. 두 축이 함께 길을 휘게 해요.": "When you tilt the deck, the front wheels face the tilted side and the rear wheels face the opposite side. The two axles together bend the path.",
+    "안전모, 손목·무릎·팔꿈치 보호대를 쓰고 어른과 함께 안전한 곳에서 타요. 찻길에서 타거나 움직이는 차를 잡지 마세요.": "Wear a helmet and wrist, knee, and elbow pads, and ride in a safe place with an adult. Do not ride on the road or hold on to a moving car.",
+    "바퀴와 축 틀, 기울기와 틀어짐을 크게 그렸어요. 부품의 모양과 각은 제품마다 달라요. 볼트가 축의 바깥쪽에 있는 방식도 있어요.": "The wheels, the axle frame, the tilt, and the turning are drawn large. The shapes and angles of the parts differ from product to product. In some designs the bolt is on the outer side of the axle.",
+    "보드의 앞뒤 자리를 화면에 두고 바닥의 흰 줄을 뒤로 움직였어요. 사람은 뺐고, 보라색은 발로 한쪽을 더 누르는 힘이에요. 땅을 미는 장면도 뺐어요.": "The front and back positions of the board are kept fixed on the screen, and the white lines on the ground move backward. The person is left out, and purple is the force of the foot pressing one side harder. The scene of pushing off the ground is left out too.",
+    "딱딱한 바퀴가 폭의 가운데에서 구른다고 계산했어요. 실제 넓은 바퀴는 굽은 길에서 조금 미끄러져요.": "It is worked out as if hard wheels roll at the middle of their width. Real wide wheels slip a little on a curve.",
+    "오른쪽": "Right",
+    "기울인 쪽으로 도는 중": "Turning toward the tilted side",
+    "왼쪽": "Left",
+    "기울기를 왼쪽 20°로 둠": "Tilt set to the left: 20°",
+    "기울기를 그대로 두고 달리는 모습이에요. 오래 두면 계속 한쪽으로 돌아요. 카메라가 보드를 따라가요.": "This shows riding with the tilt held as it is. If it is held for a long time, it keeps turning to one side. The camera follows the board.",
+    "기울기를 오른쪽": "Tilt set to the right:",
+    "°로 둠": "°",
+    "기울기를 곧게 둠": "Tilt set to straight",
+    "배": "times",
+    "기울어진 판에서도 네 바퀴는 바닥에 닿아야 해요. 축 틀이 비스듬한 중심선 둘레로 돌면서 앞뒤 축이 반대로 틀어져요. 바깥 바퀴는 안쪽보다 더 긴 길을 굴러요.": "Even on a tilted deck, all four wheels must touch the ground. As the axle frames turn around the slanted centerline, the front and rear axles turn in opposite directions. The outer wheels roll along a longer path than the inner ones.",
+    "보드를 세워 놓고 기울여 봐요. 판은 가운데만 남기고 테두리를 선으로 그렸어요. 두 띠는 앞바퀴가 같은 각만큼 돌 때 구를 길이에요. 왼쪽은 보라, 오른쪽은 초록이에요. 흰 점선은 처음 축의 방향이에요.": "Stand the board up and tilt it. The deck is left only at the middle, and its outline is drawn with lines. The two bands are the paths the front wheels would roll if they turned by the same angle. The left one is purple and the right one is green. The white dotted line is the direction of the axle at the start.",
+    "그대로": "Unchanged",
+    "같음": "Same",
+    "위 고무의 오른쪽, 아래 고무의 왼쪽": "Right of the upper rubber, left of the lower rubber",
+    "축 틀은 고무 컵 속의 공과 고리의 가운데를 잇는 선 둘레로 돌아요. 볼트의 방향이 아니에요. 더 눌린 고무가 판을 기운 쪽의 반대로 되밀어요.": "The axle frame turns around the line that joins the ball in the rubber cup and the middle of the ring. It is not the direction of the bolt. The more squeezed rubber pushes the deck back toward the side opposite to the tilt.",
+    "오른쪽 바퀴와 판의 대부분을 빼고, 공을 감싼 고무 컵의 앞쪽을 잘랐어요. 고무 받침은 미리 조여 있어요. 빨간색은 더 눌린 곳이에요. 빨간 화살표는 고무가 판에 붙은 부품을 미는 힘이고, 길이는 실제 힘의 크기가 아니에요.": "The right wheels and most of the deck are removed, and the front of the rubber cup around the ball is cut away. The rubber cushions are already tightened beforehand. Red shows the more squeezed spots. The red arrow is the force of the rubber pushing the part attached to the deck, and its length is not the size of the real force.",
+    "양쪽이 같음": "Same on both sides",
+    "위 고무의 왼쪽, 아래 고무의 오른쪽": "Left of the upper rubber, right of the lower rubber"
+  }
+}

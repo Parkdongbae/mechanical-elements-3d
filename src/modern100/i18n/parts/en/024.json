@@ -1,0 +1,75 @@
+{
+  "n": 24,
+  "text": {
+    "title": "Image stabilization",
+    "where": "The shake-reducing feature of phones and cameras",
+    "principle": "A shake sensor measures how much the camera is tilted. Then the lens is moved so that the light lands on the same spot of the image sensor. In this model, the lens moves opposite to the way the front of the camera tilts (as seen from the camera body).",
+    "easy": "If the front of the camera tilts up a little, the lens is moved down, as seen from the camera body. The distance it moves is set by the tilt angle and the focal length. Then the light keeps landing on the same spot on the image sensor, so the picture is less blurred. The lens in this model hangs on thin wires and moves by the force of the coils and magnets.",
+    "parts": ["Shake sensor", "Floating lens", "Horizontal coil", "Vertical coil", "Magnet", "Image sensor"],
+    "aka": "Optical image stabilization (OIS), gyro sensor (a sensor that measures shaking)",
+    "why": "The longer the camera gathers light, the more even a small shake of the hand blurs the picture. If you only crop and shift the whole picture afterward, it is hard to remove blur that has already formed. If you move the lens while the picture is being taken, the light can pile up in the same place.",
+    "ask": [
+      {
+        "q": "In this model, if the front of the camera tilts up, which way should the lens be moved?",
+        "a": "Down, as seen from the camera body. Then the spot of light that was about to move stays at the center of the sensor."
+      },
+      {
+        "q": "If you turn on image stabilization, will a friend who is running also look frozen?",
+        "a": "No. The correction moves the light to match the shaking of the camera. If your friend moves, the picture can be blurred by that much."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "카메라는 계속 흔들려요. 보정이 켜졌을 때와 꺼졌을 때 하트 사진을 비교하세요.": "The camera keeps shaking. Compare the heart picture when the stabilization is on and when it is off.",
+    "빛이 닿는 곳": "Where light lands",
+    "센서의 빛점을 보세요. 보정을 켜면 초록 점이 가운데에 머물고, 끄면 빨간 점이 움직여요.": "Look at the spot of light on the sensor. When stabilization is on, the green dot stays at the center. When it is off, the red dot moves.",
+    "렌즈를 옮기는 힘": "Force that moves the lens",
+    "주황 코일은 위아래로, 파랑 코일은 양옆으로 렌즈를 옮겨요. 초록 화살표는 렌즈가 받는 힘이에요.": "The orange coil moves the lens up and down, and the blue coil moves it side to side. The green arrow is the force on the lens."
+  },
+  "controls": {
+    "손떨림 보정(0 끔, 1 켬)": "Stabilization (0 = off, 1 = on)",
+    "보정 켬": "Stabilization on",
+    "보정 끔": "Stabilization off"
+  },
+  "tags": {
+    "가로 코일": "Horizontal coil",
+    "떠 있는 렌즈": "Floating lens",
+    "렌즈를 매단 가는 줄": "Thin wires holding lens",
+    "먼 곳에서 온 빛": "Light from far away",
+    "세로 코일": "Vertical coil",
+    "손떨림 방향": "Shake direction",
+    "이미지 센서": "Image sensor",
+    "자석": "Magnet",
+    "줄을 붙든 받침": "Wire support",
+    "찍힌 사진": "Captured picture",
+    "찍힌 사진(번짐 3배)": "Captured picture (blur ×3)",
+    "카메라 몸통": "Camera body",
+    "흔들기 시험대": "Shaking test stand",
+    "흔들림 센서": "Shake sensor"
+  },
+  "notes": {
+    "보정": "Stabilization",
+    "카메라 앞쪽": "Front of the camera",
+    "몸통에서 본 렌즈": "Lens as seen from the body",
+    "빛이 닿는 곳": "Where light lands"
+  },
+  "phrases": {
+    "켬": "On",
+    "거의 수평": "Almost level",
+    "위아래로 거의 가운데": "Almost centered up and down",
+    "센서 가운데": "Center of the sensor",
+    "앞쪽이 위로 기울면 렌즈를 몸통에서 보아 아래로 옮겨요. 이 모형에서는 초점 거리 × tan(기울어진 각)만큼 옮겨요.": "If the front tilts up, the lens is moved down, as seen from the body. In this model it is moved by the focal length × tan(tilt angle).",
+    "카메라를 ≈20배로 그리고 흔들림은 크고 느리게 보여 줘요. 사진의 번짐은 센서의 3배예요. 시험대가 손을 대신하고, 시험대 속 모터는 뺐어요.": "The camera is drawn ≈20 times bigger, and the shaking is shown large and slow. The blur in the picture is drawn 3 times that on the sensor. The test stand takes the place of the hand, and the motor inside the stand is left out.",
+    "먼 곳을 찍는 렌즈 한 장의 그림이에요. 큰 카메라의 일부 렌즈만 옮기면 방향과 거리가 다를 수 있어요. 센서를 옮기거나 구슬로 받치는 방식도 있어요.": "This is a picture of a single lens shooting something far away. If only some of the lenses in a bigger camera are moved, the direction and distance can be different. Some designs move the sensor instead, or support the lens on small balls.",
+    "보정할 수 있는 범위를 넘거나 물체가 움직이면 사진이 번질 수 있어요. 초점 맞춤 장치와 전선 일부는 뺐어요.": "If the shaking goes beyond the range that can be corrected, or if the object moves, the picture can still be blurred. The focusing mechanism and some of the wires are left out.",
+    "위로": "Tilted up",
+    "아래로 옮겨짐": "Moved down",
+    "아래로": "Tilted down",
+    "위로 옮겨짐": "Moved up",
+    "바꾸는 중": "Changing",
+    "가운데에서 벗어남": "Off center",
+    "끔": "Off",
+    "코일은 몸통에, 자석은 렌즈 틀에 붙어 있어요. 코일이 받는 힘과 반대쪽으로 렌즈의 자석이 힘을 받아요.": "The coils are fixed to the body, and the magnets are fixed to the lens frame. The magnets on the lens get a force opposite to the force on the coils."
+  }
+}

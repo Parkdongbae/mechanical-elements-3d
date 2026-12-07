@@ -1,0 +1,96 @@
+{
+  "n": 80,
+  "text": {
+    "title": "Elevator counterweight",
+    "where": "Elevators in apartment buildings and schools",
+    "principle": "A car hangs on one side of a rope and a counterweight on the other to cut the difference in weight. The motor moves the two sides through the friction between the grooved wheel and the rope, or holds them back so they do not get too fast.",
+    "easy": "In a common rope elevator, the rope is not wound onto a drum. Instead it passes over a grooved wheel, with the car on one side and the counterweight on the other. At a steady speed, if friction is ignored, the motor only handles the difference between the two weights. When an empty car goes up, the counterweight is heavier, so the motor sometimes has to hold it back. When speeding up or slowing down, the force needed is different.",
+    "parts": [
+      "Car",
+      "Counterweight",
+      "Steel rope",
+      "Motor and grooved wheel",
+      "Rope-spacing wheel",
+      "Guide rail",
+      "Brake"
+    ],
+    "aka": "Rope elevator, traction elevator (the rope is moved by friction), hoisting machine (motor and grooved wheel), car (the part people ride in), counterweight",
+    "why": "Without a counterweight, the motor would have to lift the whole weight of the car and the people. When the counterweight takes weight off from the other side, the difference the motor handles becomes small. Thinking of both an empty car and a car full of people, the counterweight is usually made heavier by part of the maximum load.",
+    "ask": [
+      {
+        "q": "When an empty car goes up, why might the motor hold the car back?",
+        "a": "In this model the counterweight is heavier than the empty car. The motor holds the counterweight so it does not go down too fast."
+      },
+      {
+        "q": "Does the difference in weight the motor handles always get bigger each time a person gets in?",
+        "a": "No. In this model the difference gets smaller up to five people, and gets bigger again with more. Never ride with more people than the set capacity."
+      }
+    ]
+  },
+  "stages": {
+    "오르내리기": "Going up and down",
+    "탈것이 올라가는 만큼 균형추가 내려와요. 멈추면 브레이크가 잡고 나서 문이 열려요.": "The counterweight comes down as much as the car goes up. When it stops, the brake holds and then the door opens.",
+    "모터가 맡는 차이": "Difference the motor handles",
+    "사람 수를 바꿔 보세요. 빨간 화살표와 남색 화살표가 반대이면 모터가 빠르기를 잡아 줘요.": "Change the number of people. When the red arrow and the navy arrow point in opposite directions, the motor is holding back the speed.",
+    "줄과 마찰": "Rope and friction",
+    "줄의 주황 점과 바퀴가 함께 움직여요. 양쪽 줄의 힘이 달라도 마찰이 미끄러지지 않게 해요.": "The orange dot on the rope and the wheel move together. Even when the forces in the two ropes are different, friction keeps the rope from slipping."
+  },
+  "controls": {
+    "사람 수(한 사람을 70 kg으로 정함)": "Number of people (one person is set as 70 kg)",
+    "명": "people",
+    "빈 탈것": "Empty car",
+    "같은 무게": "Equal weight",
+    "정원": "Full capacity"
+  },
+  "tags": {
+    "균형추": "Counterweight",
+    "균형추 쪽 줄의 힘": "Rope force, counterweight side",
+    "균형추의 무게": "Weight of the counterweight",
+    "모터": "Motor",
+    "모터가 돌리려는 쪽": "Direction the motor tries to turn",
+    "모터가 맡는 차이": "Difference the motor handles",
+    "브레이크": "Brake",
+    "쇠줄": "Steel rope",
+    "승강장 문": "Landing door",
+    "줄을 벌리는 바퀴": "Rope-spacing wheel",
+    "탈것": "Car",
+    "탈것 쪽 줄의 힘": "Rope force, car side",
+    "탈것과 사람의 무게": "Weight of the car and people",
+    "홈 바퀴": "Grooved wheel",
+    "홈 바퀴가 도는 쪽": "Direction the grooved wheel turns"
+  },
+  "notes": {
+    "탈것이 움직인 거리": "Distance the car moved",
+    "균형추가 반대로 움직인 거리": "Distance the counterweight moved the opposite way",
+    "탄 사람(조작)": "People riding (control)",
+    "탈것과 사람": "Car and people",
+    "균형추": "Counterweight",
+    "무게의 차이": "Difference in weight",
+    "모터가 하는 일": "What the motor does",
+    "양쪽 줄의 힘의 비": "Ratio of the forces in the two ropes",
+    "이 모형에서 미끄러지기 시작하는 한계": "Limit where slipping starts in this model"
+  },
+  "phrases": {
+    "브레이크가 잡은 채 문이 열려 있음": "Door open with the brake holding",
+    "한 줄의 전체 길이는 거의 일정해요. 탈것 쪽 줄이 짧아지는 만큼 균형추 쪽 줄이 길어져요. 홈 바퀴는 감아 모으지 않고 줄을 마찰로 움직여요.": "The total length of the rope stays almost the same. The rope on the car side gets shorter by as much as the rope on the counterweight side gets longer. The grooved wheel does not wind the rope up. It moves the rope by friction.",
+    "문에 기대지 마세요. 승강기가 멈추거나 문이 끼었을 때 억지로 열거나 빠져나오지 마세요. 비상 통화 단추를 누르고 도움을 기다리세요.": "Do not lean on the doors. If the elevator stops or a door gets stuck, do not force it open or climb out. Press the emergency call button and wait for help.",
+    "줄식 승강기에는 너무 빨리 내려갈 때 알아채는 조속기와, 레일을 잡아 탈것을 멈추는 비상 정지 장치가 따로 있어요. 줄이 끊어졌을 때를 대비한 장치이기도 해요. 이 그림에서는 생략했어요.": "A rope elevator also has a speed governor that notices when it goes down too fast, and a safety gear that grips the rails to stop the car. These are also there in case a rope breaks. They are left out of this picture.",
+    "기계실, 줄을 1:1로 거는 방법, 둥근 쇠줄을 골랐어요. 2:1 걸이나 벨트를 쓰는 승강기도 많아요. 앞벽과 앞쪽 레일을 빼고 부품의 거리를 바꿨어요.": "A machine room, a 1:1 way of hanging the rope, and round steel rope were chosen. Many elevators use a 2:1 hanging or belts. The front wall and front rails are left out, and the distances between parts are changed.",
+    "브레이크가 잡고 있음": "The brake is holding",
+    "탈것은 위로, 균형추는 아래로": "Car up, counterweight down",
+    "탈것은 아래로, 균형추는 위로": "Car down, counterweight up",
+    "명": "people",
+    "타고 내리는 장면은 뺐어요": "Getting on and off is left out",
+    "kg (사람": "kg (people:",
+    "명)": ")",
+    "브레이크가 잡고 있어요": "The brake is holding",
+    "균형추는 최대 짐의 일부까지 맞추므로 빈 탈것보다 무거워요. 빈 탈것이 올라갈 때는 균형추가 내려가려 하고 모터가 잡아요. 반대로 사람이 많으면 탈것을 올릴 때 모터가 힘을 주어 끌어요.": "The counterweight is matched to part of the maximum load, so it is heavier than the empty car. When the empty car goes up, the counterweight tries to go down and the motor holds it. On the other hand, when there are many people, the motor pulls with force to raise the car.",
+    "일정한 빠르기에서 마찰과 줄의 무게를 뺀 차이예요. 빨라지거나 느려질 때는 더 큰 힘이 필요할 수 있어요. 잡아 줄 때 모터가 발전기처럼 일할 수 있지만, 전기를 다시 쓰는 장치가 없는 승강기는 열로 바꿔요.": "This is the difference at a steady speed with friction and the weight of the rope left out. A bigger force may be needed when speeding up or slowing down. When holding back, the motor can work like a generator, but in an elevator with no device to reuse the electricity, it is turned into heat.",
+    "빈 탈것 900 kg, 최대 짐 700 kg, 균형추 1250 kg으로 정했어요. 정원 10명도 이 모형에서 정한 값이에요. 승강기마다 값이 달라요. 조작 중에는 타고 내리는 장면을 뺐어요.": "The empty car is set at 900 kg, the maximum load at 700 kg, and the counterweight at 1250 kg. The capacity of 10 people is also a value set in this model. The values differ from elevator to elevator. While you use the control, getting on and off is left out.",
+    "무거운 쪽이 너무 빨라지지 않게 잡아요": "Holds the heavier side so it does not get too fast",
+    "무거운 쪽을 끌어올려요": "Pulls up the heavier side",
+    "두 무게가 같아요": "The two weights are equal",
+    "줄이 홈 바퀴를 누르면 마찰이 생겨요. 감은 각이 크면 더 큰 힘의 차이를 버틸 수 있어요. 줄을 벌리는 바퀴는 두 줄의 거리를 알맞게 하지만 감은 각을 줄여요.": "When the rope presses on the grooved wheel, friction appears. A bigger wrap angle can hold a bigger difference in force. The rope-spacing wheel sets a good distance between the two ropes, but it makes the wrap angle smaller.",
+    "마찰 한계는 마찰값 0.20과 감은 각 133°로 정한 모형이에요. 실제는 홈의 모양, 줄의 종류와 움직임에 따라 달라요. 파란색과 주황색 화살표의 길이는 양쪽 줄의 힘을 비교해요.": "In this model the friction limit is set with a friction value of 0.20 and a wrap angle of 133°. In real life it depends on the groove shape, the kind of rope, and the motion. The lengths of the blue and orange arrows compare the forces in the two ropes."
+  }
+}

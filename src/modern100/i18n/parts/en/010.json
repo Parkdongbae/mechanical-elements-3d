@@ -1,0 +1,73 @@
+{
+  "n": 10,
+  "text": {
+    "title": "Drawer ball-bearing slide",
+    "where": "A desk or kitchen drawer that slides out smoothly all the way",
+    "principle": "Balls between two rails roll and carry the load. The row of balls moves only half the distance by which the two rails touching it slide apart.",
+    "easy": "A row of steel balls sits between the rails, so the drawer does not slide. It rolls on the balls. Think of a book on top of pencils: when you push the book, the pencils go only half as far as the book. In the same way, the balls move only half the distance by which the two rails touching them slide apart.",
+    "parts": ["Fixed rail", "Middle rail", "Drawer rail", "Steel balls", "Ball cage"],
+    "aka": "Ball slide, three-section ball-bearing slide (a device that carries a drawer with three rails and steel balls)",
+    "why": "A drawer whose wood rubs directly on wood tends to get stiff when you put heavy things in it. When balls roll, there is less rubbing, so it opens smoothly with a small force. When the slide is made of three rails, the overlapping rails still carry the drawer even when it is pulled all the way out.",
+    "ask": [
+      {
+        "q": "If one of two rails stays still and the other moves 20 cm, how many cm does the ball cage between them move?",
+        "a": "It moves 10 cm. This is because one side of each ball rolls on the rail that stays still and the other side rolls on the rail that moves."
+      },
+      {
+        "q": "At what moment does the middle rail start to move, after only the drawer rail has been moving?",
+        "a": "At the moment the stop on the drawer rail touches the front stop on the middle rail. From then on, the drawer rail pulls the middle rail out."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "서랍이 나올 때 초록·파란 레일이 차례로 나와요. 서랍과 물건의 무게는 양쪽 레일이 받쳐요.": "When the drawer comes out, the green and blue rails come out one after the other. The weight of the drawer and its contents is carried by the rails on both sides.",
+    "레일 셋": "Three rails",
+    "서랍 레일이 먼저 나오고, 턱과 턱이 닿으면 가운데 레일도 따라와요. 주황색 구슬 틀을 비교하세요.": "The drawer rail comes out first, and when the stops touch, the middle rail follows. Compare the orange ball cages.",
+    "구르는 구슬": "Rolling balls",
+    "노란 표시 둘을 따라가 보세요. 초록 레일이 두 칸 갈 때 주황색 구슬 틀은 한 칸만 가요.": "Follow the two yellow marks. When the green rail moves two squares, the orange ball cage moves only one square."
+  },
+  "controls": {
+    "서랍 당긴 거리": "Drawer pull distance",
+    "닫힘": "Closed",
+    "조금": "A little",
+    "턱이 닿을 때": "When the stops touch",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "가운데 레일": "Middle rail",
+    "가운데 레일의 턱": "Stop on middle rail",
+    "고정 레일": "Fixed rail",
+    "구슬 틀": "Ball cage",
+    "구슬 틀이 간 거리": "Distance ball cage moved",
+    "미끄러지는 레일(구슬 없음)": "Sliding rail (no balls)",
+    "바깥 구슬 틀": "Outer ball cage",
+    "비벼지는 면": "Rubbing surface",
+    "서랍": "Drawer",
+    "서랍 레일": "Drawer rail",
+    "서랍 레일이 간 거리": "Distance drawer rail moved",
+    "서랍의 무게": "Weight of the drawer",
+    "쇠구슬": "Steel ball",
+    "안쪽 구슬 틀": "Inner ball cage",
+    "장": "Cabinet"
+  },
+  "notes": {
+    "서랍이 나온 거리": "Distance the drawer came out",
+    "가운데 레일이 나온 거리": "Distance the middle rail came out",
+    "바깥 구슬 틀": "Outer ball cage",
+    "안쪽 구슬 틀(가운데 레일에서 보면)": "Inner ball cage (seen from the middle rail)",
+    "서랍 레일이 간 거리": "Distance drawer rail moved",
+    "구슬 틀이 간 거리": "Distance ball cage moved"
+  },
+  "phrases": {
+    "서랍의 무게는 서랍 레일, 구슬, 가운데 레일, 구슬, 고정 레일을 차례로 지나 장으로 전해져요. 서랍을 많이 빼면 앞쪽이 기울려고 해서, 윗줄의 뒤쪽 구슬도 함께 버텨요.": "The weight of the drawer passes through the drawer rail, the balls, the middle rail, the balls and the fixed rail, in that order, to the cabinet. When the drawer is pulled far out, its front tends to tip down, so the rear balls in the upper row also help to hold it.",
+    "레일의 두께와 구슬을 크게 그리고 구슬 수를 줄였어요. 실제 홈은 둥글고 구슬 틀은 구멍 난 얇은 판이에요.": "The thickness of the rails and the balls are drawn big, and the number of balls is reduced. In a real slide the grooves are rounded and the ball cage is a thin plate with holes.",
+    "레일이 나오는 차례와 턱의 모양은 제품마다 달라요. 잠금 장치와 천천히 닫히는 장치는 생략했어요.": "The order in which the rails come out and the shape of the stops differ from product to product. The locking device and the slow-close device are left out.",
+    "cm (가운데 레일의 절반)": "cm (half of the middle rail’s distance)",
+    "cm (서랍 레일이": "cm (the drawer rail is",
+    "cm 앞섰을 때)": "cm ahead)",
+    "여는 동안에는 앞쪽 턱이 가운데 레일을 끌고, 닫는 동안에는 뒤쪽 끝판을 서랍 레일이 밀어요. 구슬 틀은 저마다 자기 양옆 두 레일의 움직임을 평균한 만큼 가요.": "While opening, the front stop pulls the middle rail. While closing, the drawer rail pushes the rear end plate. Each ball cage moves by the average of the movements of the two rails on its sides.",
+    "구슬의 아래쪽은 멈춘 레일에, 위쪽은 움직이는 레일에 미끄러지지 않고 닿아 있어요. 그래서 구슬 가운데는 절반만 가요. 구르면 비벼지는 일이 적어 움직임을 막는 힘도 작아요.": "The bottom of each ball touches the rail that stays still, and the top touches the moving rail, without slipping. So the center of the ball moves only half as far. Rolling causes little rubbing, so the force that resists the motion is small too.",
+    "2단계는 한 쌍의 아랫줄만 크게 그렸어요. 화살표는 어느 쪽이 더 큰지만 보여 줘요.": "In step 2, only the lower row of one pair is drawn big. The arrows show only which side is bigger."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "n": 71,
+  "text": {
+    "title": "Tower crane balance",
+    "where": "A tall crane at an apartment building site",
+    "principle": "The counterweight on the rear arm takes away part of the torque that the long arm and the load make to tip the crane forward, and the tower and the foundation hold the remaining difference. The farther the load is from the tower, the less weight the crane can lift.",
+    "easy": "You compare the size of a torque by multiplying a force by its horizontal distance from the tower. With no load, the counterweight makes a torque to the rear. With a far, heavy load, a torque to tip the crane forward is left over. The tower and the foundation in the ground hold that difference. The farther the load goes, the bigger the torque, so the crane can lift only light loads.",
+    "parts": [
+      "Tower and foundation",
+      "Long arm",
+      "Short arm and counterweight",
+      "Moving trolley",
+      "Hook and rope",
+      "Turntable"
+    ],
+    "aka": "Tower crane, hammerhead crane, trolley, counterweight, slewing bearing (turntable)",
+    "why": "Without a counterweight, the tower would have to hold all of the torque of the long arm and the load. The counterweight takes away part of the front torque and makes the difference left on the tower smaller. The weight and the distance of the load change, so the balance is not always exact.",
+    "ask": [
+      {
+        "q": "Even when there is no load, are the front and rear torques exactly balanced?",
+        "a": "No. In this model the rear is bigger. The tower and the foundation hold the remaining torque."
+      },
+      {
+        "q": "Why does the weight the crane can lift get smaller when the load is sent farther from the tower?",
+        "a": "When the load moves farther away, even the same weight makes a bigger front torque. To stay within the limit, a lighter load must be lifted."
+      }
+    ]
+  },
+  "stages": {
+    "짐 옮기기": "Moving a load",
+    "기둥은 멈춘 채, 돌림 받침 위의 팔과 짐이 함께 돌아요. 수레도 긴 팔을 따라 움직여요.": "The tower stays still, and the arm and the load on the turntable turn together. The trolley also moves along the long arm.",
+    "줄과 수레": "Rope and trolley",
+    "감는 통이 멈춘 동안 수레를 보세요. 줄은 바퀴를 지나가지만 갈고리의 높이는 바뀌지 않아요.": "Watch the trolley while the drum is still. The rope passes over the pulleys, but the height of the hook does not change.",
+    "남는 돌림힘": "Remaining torque",
+    "앞뒤 막대의 차이를 보세요. 빈 때는 뒤로, 먼 짐을 들면 앞으로 돌려는 힘을 기초가 버텨요.": "Look at the difference between the front and rear bars. The foundation holds the torque that tries to turn the crane to the rear when it is empty and to the front when it lifts a far load."
+  },
+  "controls": {
+    "수레 자리(기둥에서)": "Trolley position (from the tower)",
+    "짐 무게": "Load weight",
+    "톤": "tonnes",
+    "빈 갈고리": "Empty hook",
+    "균형이 맞는 때": "Balanced",
+    "먼 짐": "Far load",
+    "과부하": "Overload"
+  },
+  "tags": {
+    "갈고리": "Hook",
+    "갈고리 바퀴": "Hook pulley",
+    "균형추": "Counterweight",
+    "기둥": "Tower",
+    "기초": "Foundation",
+    "기초가 버티는 쪽": "Foundation holds this way",
+    "긴 팔": "Long arm",
+    "넘어뜨리는 쪽": "Tipping side",
+    "돌림 받침": "Turntable",
+    "두 돌림힘의 차이": "Difference of the two torques",
+    "뒤쪽 돌림힘": "Rear torque",
+    "들 수 있는 무게": "Liftable weight",
+    "수레": "Trolley",
+    "수레를 끄는 줄": "Trolley rope",
+    "앞쪽 돌림힘": "Front torque",
+    "움직이는 수레": "Moving trolley",
+    "줄 감는 통": "Rope drum",
+    "줄의 고정 끝": "Fixed end of the rope",
+    "짐": "Load",
+    "짐 무게": "Load weight",
+    "처음 갈고리 높이": "Starting hook height"
+  },
+  "notes": {
+    "매단 짐": "Hanging load",
+    "수레가 기둥에서 떨어진 거리": "Trolley distance from the tower",
+    "감는 통": "Drum",
+    "갈고리 높이": "Hook height",
+    "짐 무게": "Load weight",
+    "현재 거리": "Present distance",
+    "들어 올린 짐 무게": "Weight of the load lifted",
+    "이 거리에서 들 수 있는 무게": "Weight liftable at this distance",
+    "남은 돌림힘": "Remaining torque"
+  },
+  "phrases": {
+    "들 준비": "Ready to lift",
+    "3톤(정한 값)": "3 tonnes (set value)",
+    "균형추는 빈 때도 팔에 있어요. 짐을 들거나 옮기면 앞뒤로 남는 돌림힘이 달라져요. 기둥과 기초가 그 차이를 버텨요.": "The counterweight is on the arm even when the crane is empty. When a load is lifted or moved, the torque left over at the front and the rear changes. The tower and the foundation hold that difference.",
+    "공사장의 짐 아래나 크레인이 움직이는 곳에 들어가지 마세요. 짐이 떨어지거나 흔들릴 수 있어요.": "Do not go under a load at a building site or where a crane moves. The load can fall or swing.",
+    "천천히 움직여 짐의 흔들림을 빼고, 팔의 톱니와 줄을 고르게 감는 장치를 생략했어요. 작은 움직임을 잘 보이게 부품의 굵기를 키웠어요.": "It moves slowly so the swinging of the load is left out, and the gear teeth of the arm and the device that winds the rope evenly are left out. The parts are made thicker so small movements are easy to see.",
+    "되풀이를 위해 옮긴 짐을 다시 처음 자리로 가져와요. 짐을 걸고 푸는 과정은 생략했어요. 작업이 끝나면 바람을 따라 팔이 돌 수 있게 돌림 브레이크를 푸는 절차가 필요해요. 바람이 세면 먼저 작업을 멈춰요.": "To repeat the demo, the moved load is brought back to its first place. Hooking and unhooking the load is left out. When work ends, there is a procedure to release the turning brake so the arm can turn with the wind. If the wind is strong, work is stopped first.",
+    "들어 올림": "Lifting",
+    "돌리면서 옮김": "Swinging and moving",
+    "내림": "Lowering",
+    "놓은 자리": "Where it was put down",
+    "없음(빈 갈고리)": "None (empty hook)",
+    "톤(조작)": "tonnes (control)",
+    "과부하: 짐을 들지 않음": "Overload: no load is lifted",
+    "톤(이 거리에서는 들지 못함)": "tonnes (cannot be lifted at this distance)",
+    "갈고리가 오르내릴 때만 돎": "Turns only when the hook goes up or down",
+    "m(정한 크기)": "m (set size)",
+    "수레가 오른쪽으로 가면 고정 끝까지의 줄은 짧아지고, 감는 통까지의 줄은 같은 길이만큼 길어져요. 갈고리 두 가닥의 길이는 그대로예요. 그래서 감는 통이 멈추면 갈고리 높이가 같아요.": "When the trolley goes to the right, the rope to the fixed end gets shorter, and the rope to the drum gets longer by the same length. The lengths of the two strands at the hook stay the same. So when the drum stops, the hook height stays the same.",
+    "앞쪽의 청록 줄은 수레를 끄는 줄이에요. 노란 짐 줄과 달라요. 주황 점으로 줄이 이동한 길이를 보여요.": "The teal rope at the front is the rope that pulls the trolley. It is different from the yellow load rope. The orange dots show how far the rope has moved.",
+    "이 단계는 빈 갈고리라 쓰지 않아요": "This step uses an empty hook, so this is not used",
+    "한계에 닿아 바깥으로 가는 수레를 멈춤": "The trolley is stopped when it reaches the limit while going outward",
+    "톤": "tonnes",
+    "뒤로": "To the rear",
+    "톤·m": "tonne·m",
+    "뒤쪽 돌림힘은 균형추와 짧은 팔, 앞쪽은 긴 팔과 짐이 만들어요. 짐이 멀어질수록 앞쪽 돌림힘이 커져요. 어느 쪽이 더 커도 기둥과 기초가 남은 차이를 버텨요.": "The rear torque is made by the counterweight and the short arm, and the front torque by the long arm and the load. The farther the load, the bigger the front torque. Whichever side is bigger, the tower and the foundation hold the remaining difference.",
+    "막대와 무게는 정한 값이에요. 실제 허용 무게는 바람, 줄의 수, 설치 방법에 따라 달라요. 수레와 갈고리 자체의 이동 변화와 바람은 뺐어요. 이 그림을 실제 작업에 사용하지 마세요.": "The bars and the weights are set values. The real allowed weight depends on the wind, the number of rope strands and the way it is installed. The changes caused by the movement of the trolley and the hook themselves, and the wind, are left out. Do not use this picture for real work.",
+    "과부하 때는 짐에 걸리는 힘을 0으로 단순하게 그렸어요. 실제 장치는 힘과 거리를 재어 위험해지는 쪽의 움직임을 멈춰요. 멈추는 방법은 제품마다 달라요.": "In an overload, the force on the load is simply drawn as 0. A real device measures the force and the distance and stops the movement that would become dangerous. The way it stops differs from product to product.",
+    "거의 0": "Almost 0",
+    "앞으로": "To the front"
+  }
+}

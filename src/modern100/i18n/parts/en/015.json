@@ -1,0 +1,108 @@
+{
+  "n": 15,
+  "text": {
+    "title": "Tape measure",
+    "where": "A steel tape measure at home or in the classroom",
+    "principle": "When you pull out the tape, the spiral spring inside winds up and stores energy. When you let go, the spring unwinds and pulls the tape back in. The lock button presses a wedge against the tape, and friction stops it.",
+    "easy": "The wheel inside a tape measure holds a spiral spring made of a thin steel strip. When you pull out the tape, the spring is wound tighter and stores energy. When you let go, the spring unwinds, turns the wheel and winds the tape back in. When you push the lock button down, a wedge presses on the tape and friction stops it.",
+    "parts": ["Winding wheel", "Spiral spring", "Steel tape", "Lock button", "End hook"],
+    "aka": "Self-retracting tape measure, spiral spring (coil spring) and wedge lock",
+    "why": "A long straight ruler is hard to carry around. If a thin steel tape is wound around a wheel, a long tape fits into a small case. The tape is curved like a bow across its width, so the part pulled out can stay stiff and straight by itself.",
+    "ask": [
+      {
+        "q": "As you pull the tape out, how does the shape of the spiral spring change?",
+        "a": "The outer end of the spring turns with the wheel, so the number of turns grows. The coils that were spread out on the outside are squeezed tighter toward the inside."
+      },
+      {
+        "q": "If the end hook of a tape measure wobbles a little, is it broken?",
+        "a": "No. It is made to move by a set amount. The hook moves by its own thickness, so zero is correct both when measuring an outside edge and when measuring an inside space."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "자를 뽑았다가 잠가요. 손을 떼도 그대로 있다가, 잠금을 풀면 저절로 감겨요.": "Pull out the tape and lock it. It stays there even when you let go, and when you release the lock it winds back in by itself.",
+    "태엽": "Spiral spring",
+    "자를 뽑으면 바퀴가 돌아요. 그동안 청회색 태엽이 안쪽으로 조여지는 것을 보세요.": "When you pull out the tape, the wheel turns. Watch the blue-gray spiral spring get squeezed tighter toward the inside.",
+    "잠금과 휜 자": "Lock and curved tape",
+    "주황 쐐기가 내려와 자를 눌러요. 입구 밖에서 자가 활처럼 휘는 것도 보세요.": "The orange wedge comes down and presses on the tape. Also look at how the tape is curved like a bow just outside the opening.",
+    "끝 고리": "End hook",
+    "위는 판에 걸고 당길 때, 아래는 벽에 밀어 댈 때예요. 눈금 0의 자리를 비교해 보세요.": "The top shows the hook caught on a plate and pulled. The bottom shows the hook pushed against a wall. Compare where the zero mark is."
+  },
+  "controls": {
+    "당김 (손으로 잡은 길이)": "Pull (length held by hand)",
+    "잠금 (끝까지 눌러야 잠겨요)": "Lock (press all the way to lock)",
+    "반쯤 뽑기": "Pull out halfway",
+    "끝까지 뽑기": "Pull out fully",
+    "뽑고 잠그기": "Pull out and lock",
+    "손 놓기": "Let go",
+    "잠금 풀기": "Release lock"
+  },
+  "tags": {
+    "0의 자리": "Zero position",
+    "감긴 자": "Coiled tape",
+    "감는 바퀴": "Winding wheel",
+    "고정 축": "Fixed shaft",
+    "끝 고리": "End hook",
+    "대갈못": "Rivet",
+    "바깥 재기": "Outside measuring",
+    "받침면": "Bearing surface",
+    "벽": "Wall",
+    "안쪽 재기": "Inside measuring",
+    "잠금 버튼": "Lock button",
+    "잠금 쐐기": "Locking wedge",
+    "줄자 통": "Tape case",
+    "철 자": "Steel tape",
+    "태엽": "Spiral spring",
+    "태엽 바깥쪽 끝": "Outer end of spring",
+    "판": "Plate",
+    "휜 철 자": "Curved steel tape"
+  },
+  "notes": {
+    "나온 길이": "Length pulled out",
+    "바퀴가 돈 각": "Angle the wheel turned",
+    "태엽이 감긴 수": "Turns in the spring",
+    "잠금": "Lock",
+    "손으로 잡은 곳": "Where held by hand",
+    "위: 고리와 눈금 0의 어긋남": "Top: offset of hook and zero mark",
+    "아래: 고리와 눈금 0의 어긋남": "Bottom: offset of hook and zero mark",
+    "조작": "Controls"
+  },
+  "phrases": {
+    ".0칸": ".0 divisions",
+    ".1칸": ".1 divisions",
+    ".2칸": ".2 divisions",
+    ".3칸": ".3 divisions",
+    ".4칸": ".4 divisions",
+    ".5칸": ".5 divisions",
+    ".6칸": ".6 divisions",
+    ".7칸": ".7 divisions",
+    ".8칸": ".8 divisions",
+    ".9칸": ".9 divisions",
+    "바퀴": "turns",
+    "풀림": "Unlocked",
+    "다 감김": "Fully wound",
+    "자를 뽑으면 바퀴가 돌아 태엽이 조여지고 에너지를 저장해요. 잠금을 풀면 태엽이 바퀴를 반대로 돌려 자를 감아요.": "When you pull out the tape, the wheel turns, the spiral spring is wound tighter and stores energy. When you release the lock, the spring turns the wheel the other way and winds the tape in.",
+    "줄자를 크게 확대하고, 태엽과 자를 두껍게 하고, 감긴 수를 줄여 그렸어요. 겹 사이도 벌렸어요. 움직임은 실제보다 느려요.": "The tape measure is drawn much larger, the spring and tape are drawn thicker, and the number of turns is reduced. The gaps between the coils are also widened. The motion is slower than in real life.",
+    "자가 휘는 구간은 입구 바로 밖에 모아 그렸고, 버튼을 붙잡는 작은 턱은 생략했어요. 쐐기 대신 캠으로 누르거나 태엽이 옆에 있는 줄자도 있어요.": "The part where the tape curves is drawn gathered just outside the opening, and the small ledge that holds the button is left out. Some tape measures press with a cam instead of a wedge, or have the spring at the side.",
+    "끝 고리 단계는 고리를 더 크게 그렸고, 되풀이하려고 헐거운 자세로 되돌려요. 줄자를 감을 때는 자에 손이 다치지 않게 천천히 감아요.": "In the end hook step the hook is drawn bigger, and it returns to the loose position to repeat. When you wind in a real tape, do it slowly so the tape does not cut your hand.",
+    "자를 뽑는 중": "Pulling out the tape",
+    "손으로 잡고 잠그는 중": "Holding by hand and locking",
+    "버튼을 움직이는 중": "The button is moving",
+    "잠김": "Locked",
+    "잠겨서 멈춤": "Stopped because it is locked",
+    "태엽이 감는 중": "The spring is winding in the tape",
+    "끝 고리가 쐐기를 받쳐 눌리지 않음(자를 조금 더 뽑으세요)": "The end hook is holding up the wedge, so it cannot press down (pull the tape out a little more)",
+    "손으로 잡고 있음": "Held by hand",
+    "% (잠금이 자를 붙잡고 있어요)": "% (the lock is holding the tape)",
+    "태엽의 안쪽 끝은 통에, 바깥쪽 끝은 바퀴에 붙어 있어요. 바퀴만 돌기 때문에 태엽이 조여져요.": "The inner end of the spring is attached to the case, and the outer end is attached to the wheel. Only the wheel turns, so the spring is wound tighter.",
+    "쐐기가 자를 받침면에 누르면, 마찰력이 태엽이 당기는 힘과 같은 크기로 맞서서 자가 멈춰요. 나온 자는 활처럼 휘어 있어서 꼿꼿하고, 감길 때는 납작해져서 바퀴에 감겨요.": "When the wedge presses the tape against the bearing surface, friction pushes back with the same size as the pull of the spring, so the tape stops. The tape that is out is curved like a bow, so it stays stiff. When it is wound in, it flattens and wraps around the wheel.",
+    "고리 두께의": "Share of hook thickness:",
+    "되돌리는 중": "Returning",
+    "이 단계의 시범은 조작 칸과 따로 움직여요. 당김과 잠금은 겉모습·태엽·잠금 단계에서 써 보세요.": "The demonstration in this step moves on its own, separate from the controls. Try Pull and Lock in the “Outside”, “Spiral spring” and “Lock and curved tape” steps.",
+    "끝 고리는 제 두께만큼 움직여요. 걸고 당기면 고리의 안쪽 면이, 밀어 대면 고리의 바깥 면이 눈금 0에 맞아요.": "The end hook moves by its own thickness. When you hook it and pull, the inner face of the hook lines up with the zero mark. When you push it against something, the outer face lines up with zero.",
+    "헐거운 자세": "Loose position",
+    "당기고 미는 중": "Pulling and pushing",
+    "0이 맞음": "Zero matches"
+  }
+}

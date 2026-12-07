@@ -1,0 +1,121 @@
+{
+  "n": 75,
+  "text": {
+    "title": "Wind turbine",
+    "where": "Wind turbines on ridges and along the coast",
+    "principle": "The force of air passing the blades turns a shaft to make electricity. In strong wind the blade angle is changed to cut the force, and the head is turned to face the wind.",
+    "easy": "Like an airplane wing, a blade gets a force from the air passing it. Part of that force turns the blades. In normal wind the blades use the angle that gets energy best. In strong wind above the maximum power, the angle is changed to cut the force. In very strong wind the blades line up with the wind and stop. The head turns to face the wind, and the shafts and gears turn the generator to make electricity.",
+    "parts": [
+      "Three blades",
+      "Blade angle turning unit",
+      "Head",
+      "Head turning motor and big ring gear",
+      "Slow shaft",
+      "Speed-up gear",
+      "Fast shaft",
+      "Generator",
+      "Wind vane and anemometer",
+      "Tower"
+    ],
+    "aka": "Horizontal-axis wind turbine, nacelle (the head), pitch (adjusting the blade angle), yaw (adjusting the direction of the head), feather (lining the blades up with the wind)",
+    "why": "The strength and direction of the wind keep changing. Adjusting the blade angle keeps the power from going over a set limit even in strong wind, and lets the turbine stop safely in wind that is too strong. Using gears lets the generator spin fast, but some turbines turn a big generator directly without gears.",
+    "ask": [
+      {
+        "q": "If the wind speed is doubled from 6 m/s to 12 m/s, how many times more power does the model make?",
+        "a": "Power is proportional to the cube of the wind speed, so it is 2×2×2=8 times. In the model it grows from about 13% to 100%."
+      },
+      {
+        "q": "The wind is 18 m/s. Why are the blades set at a different angle than in normal wind?",
+        "a": "So that they do not take in more energy than the maximum power. Changing the blade angle cuts the force the air gives."
+      }
+    ]
+  },
+  "stages": {
+    "바람과 전기": "Wind and electricity",
+    "바람의 방향이 먼저 바뀌고 머리 통이 따라가요. 바람이 세질 때 날개 각과 전기를 비교하세요.": "The wind direction changes first and the head follows. When the wind gets stronger, compare the blade angle and the electricity.",
+    "날개의 힘": "Force on the blade",
+    "바람 세기를 바꿔 보세요. 초록과 하늘색 속도를 더하면 파란색이 되고, 주황색 힘이 날개를 돌려요.": "Change the wind speed. Adding the green and sky-blue speeds gives the blue one, and the orange force turns the blade.",
+    "날개 각 돌리기": "Turning the blade angle",
+    "모터마다 날개의 큰 톱니를 돌려요. 실제로는 허브도 돌지만, 여기서는 허브와 함께 보고 있어요.": "Each motor turns the big gear of its blade. In real life the hub turns too, but here we look at it together with the hub.",
+    "머리 통 속": "Inside the head",
+    "느린 축과 빠른 축을 비교하세요. 머리 돌림 모터의 작은 톱니는 기둥의 큰 톱니를 따라 굴러요.": "Compare the slow shaft and the fast shaft. The small gear of the head turning motor rolls along the big gear on the tower."
+  },
+  "controls": {
+    "바람 세기 (날개 앞에 오는 바람)": "Wind speed (wind coming at the blades)",
+    "보통": "Normal",
+    "센 바람": "Strong wind",
+    "아주 센 바람": "Very strong wind"
+  },
+  "tags": {
+    "각도 돌림 모터": "Angle turning motor",
+    "공기가 날개를 미는 힘": "Force of air on the blade",
+    "기둥": "Tower",
+    "날개": "Blade",
+    "날개 단면": "Blade cross-section",
+    "날개 뿌리": "Blade root",
+    "날개 쪽 큰 톱니": "Big gear on the blade",
+    "날개가 가며 생긴 바람": "Wind from blade motion",
+    "날개가 만나는 바람": "Wind the blade meets",
+    "느린 축": "Slow shaft",
+    "도는 쪽의 힘": "Force along the turning direction",
+    "만드는 전기": "Electricity made",
+    "머리 돌림 모터": "Head turning motor",
+    "머리 통": "Head",
+    "바람": "Wind",
+    "바람 세기": "Wind speed",
+    "바람개비와 풍속계": "Wind vane and anemometer",
+    "바람과 전기의 그래프": "Wind and electricity graph",
+    "발전기": "Generator",
+    "빠른 축": "Fast shaft",
+    "작은 톱니": "Small gear",
+    "증속 기어": "Speed-up gear",
+    "큰 고리 톱니": "Big ring gear",
+    "허브": "Hub"
+  },
+  "notes": {
+    "바람 세기": "Wind speed",
+    "피치 각(모형)": "Pitch angle (model)",
+    "만드는 전기(최대 = 100%)": "Electricity made (maximum = 100%)",
+    "바람과 머리 통의 각 차이": "Angle between wind and head",
+    "지금 각(60% 단면)": "Current angle (60% cross-section)",
+    "상태": "State",
+    "힘 화살표": "Force arrows",
+    "받음각": "Angle of attack",
+    "도는 빠르기(최대 = 100%)": "Turning speed (maximum = 100%)",
+    "전력은": "Power is",
+    "도는 빠르기": "Turning speed",
+    "톱니의 회전(작은 톱니 : 날개 쪽 큰 톱니)": "Gear turning (small gear : big gear on the blade)",
+    "증속 비(느린 축 : 빠른 축)": "Speed-up ratio (slow shaft : fast shaft)",
+    "느린 축": "Slow shaft",
+    "머리 통의 방향": "Head direction"
+  },
+  "phrases": {
+    "에너지를 잘 얻는 각": "Angle that gets energy well",
+    "바람의 방향을 재는 장치가 차이를 알려 주면 모터가 머리 통을 돌려요. 바람이 최대 전력을 내는 세기를 넘으면 날개 각을 바꿔 더 커지는 힘을 막아요.": "When the device that measures the wind direction reports a difference, the motor turns the head. When the wind goes above the speed that gives maximum power, the blade angle is changed to stop the force from growing.",
+    "12m/s에서 최대 전력, 25m/s보다 세면 멈추게 정한 모형이에요. 제품마다 이 값은 달라요. 바람과 각의 변화는 실제보다 훨씬 빨리 보여요. 회전은 1분에 최대 ≈13바퀴예요.": "In this model, maximum power is at 12 m/s, and it stops in wind stronger than 25 m/s. These values differ from product to product. Changes in wind and angle are shown much faster than in real life. It turns at most ≈13 turns per minute.",
+    "날개의 폭을 크게 하고 방향 차이를 작게 했어요. 머리 통이 다 돌 때까지 줄어드는 전력은 뺐어요. 기어가 없는 풍력 발전기도 있어요.": "The blades are drawn wider and the direction difference is made smaller. The power lost until the head has finished turning is left out. Some wind turbines have no gears.",
+    "앞바람을 받는 세 날개 방식을 골랐어요. 날개가 뒤쪽에 있는 것도 있어요.": "A three-blade design that faces the wind from the front was chosen. Some have the blades at the back.",
+    "바람이 세지는 중": "The wind is getting stronger",
+    "날개 각을 바꿔 전력을 지킴": "Changing the blade angle to keep the power",
+    "날개를 나란히 해 멈추는 중": "Lining up the blades to stop",
+    "센 바람에서 멈춤": "Stopped in strong wind",
+    "다시 도는 중": "Turning again",
+    "각과 빠르기를 바꾸는 중": "Changing the angle and the speed",
+    "생략": "Left out",
+    "날개는 앞에서 오는 바람과 자기 움직임 때문에 생긴 바람을 함께 만나요. 그 공기가 주는 힘에는 뒤로 미는 몫과 도는 쪽의 몫이 있어요. 주황색 몫이 날개를 돌리고, 바람의 에너지가 발전기로 전해져요.": "The blade meets both the wind coming from the front and the wind made by its own motion. The force from that air has a part that pushes backward and a part along the turning direction. The orange part turns the blade, and the energy of the wind goes to the generator.",
+    "날개 길이의 60% 자리를 바깥쪽 끝에서 허브 쪽으로 본 그림이에요. 날개는 화면 오른쪽으로 가고 바람은 아래에서 올라와요. 초록·하늘·파랑은 속도, 빨강·회색·주황은 힘이에요. 회색은 뒤로 미는 몫이에요. 간단한 공기 힘의 식을 썼고 실제 흐름과 달라요.": "This is a view of the spot at 60% of the blade length, looking from the outer tip toward the hub. The blade moves to the right of the screen and the wind comes up from below. Green, sky blue, and blue are speeds. Red, gray, and orange are forces. Gray is the part that pushes backward. A simple formula for air force was used, and it differs from the real flow.",
+    "안쪽과 바깥쪽 날개의 각은 달라요. 전력은 날개 전체를 더한 값이에요. 시작하고 멈추는 힘은 뺐어요. 26m/s부터는 페더로 바뀌며 이 단면이 완전히 나란하지는 않아요.": "The angles of the inner and outer parts of the blade are different. The power is the total over the whole blade. The forces for starting and stopping are left out. From 26 m/s it changes to feathering, and this cross-section is not fully lined up with the wind.",
+    "바람 세기의 세제곱에 비례": "Proportional to the cube of the wind speed",
+    "최대 100%로 유지": "Kept at the maximum 100%",
+    "페더(바람과 거의 나란함)": "Feathered (almost in line with the wind)",
+    "3 : 1(반대 방향)": "3 : 1 (opposite direction)",
+    "모터는 작은 톱니를 거쳐 날개를 제 축 둘레로 돌려요. 피치가 커지면 받음각이 작아져 힘이 줄어요. 페더에서는 앞 가장자리가 바람이 오는 쪽을 향해요.": "The motor turns the blade around its own axis through the small gear. When the pitch gets bigger, the angle of attack gets smaller and the force drops. When feathered, the front edge points toward where the wind comes from.",
+    "허브와 함께 돌면서 각만 바꾸어 보았어요. 앞 덮개를 빼고 날개를 잘랐어요. 실제로는 날개마다 비상용 전원이나 안전 장치도 있어요. 기름으로 움직이는 장치도 있어요.": "Here the blade angle is changed while turning together with the hub. The front cover is left out and the blades are cut short. In real life each blade may also have an emergency power supply or safety device. Some are moved by oil.",
+    "1 : 6(모형)": "1 : 6 (model)",
+    "바람 쪽": "Toward the wind",
+    "큰 기어가 작은 기어를 돌려 발전기 축의 빠르기를 높여요. 머리 돌림 모터는 작은 톱니를 고정된 큰 고리 톱니에 굴려 머리 통 전체를 돌려요.": "The big gear turns the small gear to raise the speed of the generator shaft. The head turning motor rolls its small gear along the fixed big ring gear to turn the whole head.",
+    "앞쪽과 지붕을 떼고 기둥과 방향 기어를 크게 그렸어요. 실제 증속 기어는 힘을 여러 기어로 나누는 것도 많고 비는 더 커요. 큰 고리와 맞물리는 머리 돌림 모터도 여러 개인 것이 많아요. 발전기 속을 단순하게 그렸어요.": "The front and the roof are left out, and the tower and the direction gear are drawn big. Many real speed-up gears share the force among several gears, and their ratio is bigger. Many turbines also have several head turning motors meshing with the big ring. The inside of the generator is drawn simply.",
+    "바람과 어긋남": "Off from the wind",
+    "도는 중": "Turning"
+  }
+}

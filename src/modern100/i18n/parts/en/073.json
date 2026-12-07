@@ -1,0 +1,88 @@
+{
+  "n": 73,
+  "text": {
+    "title": "Parcel sorting conveyor",
+    "where": "A parcel distribution center",
+    "principle": "Small wheels turned by motors are swiveled together, and the friction between the wheels and the box sends the box straight ahead or onto a side path.",
+    "easy": "Small wheels turned by motors are lined up along the path the boxes travel. When the wheels face forward, the box goes straight. When the sensor reads the address on a box, the wheels swivel by the same angle before the box reaches them. Then the friction between the wheels and the box sends the box onto the side path. After the box has gone past, the wheels face forward again.",
+    "parts": [
+      "Main conveyor",
+      "Row of swivel wheels",
+      "Swivel arms and bar frame",
+      "Swivel motor",
+      "Motor rollers and drive belt",
+      "Side conveyor",
+      "Box",
+      "Reading sensor"
+    ],
+    "aka": "Wheel sorter, swivel wheel sorter, motor roller, link (a bar that joins parts)",
+    "why": "If a bar pushes the side of a box hard, the box can tip over or spin a lot. Small wheels push the box at several places on the floor together, so the box can be sent another way without stopping. In return, a gap is needed between boxes to swivel the wheels and turn them back.",
+    "ask": [
+      {
+        "q": "What happens if the wheels are turned back while the orange box is still on them?",
+        "a": "The wheels under the box push it the other way, so it can leave the path or spin more. The wheels must be turned back after the box has gone out completely."
+      },
+      {
+        "q": "The arms have the same length, but what happens if one pin hole of the bar frame is out of place?",
+        "a": "The parallel structure does not fit and it can jam, or if it is loose, each wheel can turn by a different angle. The spacing of the holes must also match the spacing of the wheel shafts."
+      }
+    ]
+  },
+  "stages": {
+    "상자 나누기": "Sorting boxes",
+    "센서가 주황 상자를 읽은 다음 무엇이 바뀌나요? 앞뒤 상자는 어느 길로 가나요?": "What changes after the sensor reads the orange box? Which way do the boxes in front and behind go?",
+    "옆길로 보내기": "Sending to the side",
+    "초록은 상자가 가는 쪽이에요. 테이프를 보면 상자의 몸은 길보다 적게 돌아요.": "Green is the way the box goes. Look at the tape: the body of the box turns less than the path does.",
+    "함께 트는 바퀴": "Wheels turning together",
+    "각도를 바꿔 보세요. 같은 길이의 팔이 막대 틀에 이어져 모든 바퀴가 나란히 돌아요.": "Change the angle. Arms of the same length are joined to the bar frame, so all the wheels turn side by side."
+  },
+  "controls": {
+    "바퀴 각도 (곧은 길에서 튼 각)": "Wheel angle (angle turned from the straight path)",
+    "곧게": "Straight",
+    "반만": "Halfway",
+    "옆길로": "To the side"
+  },
+  "tags": {
+    "나가는 덮개": "Exit cover",
+    "동력 띠": "Drive belt",
+    "모터 든 롤러": "Motor roller",
+    "바닥의 마찰": "Friction from the base",
+    "바퀴 윗면이 가는 쪽": "Way the wheel top moves",
+    "방향 모터": "Swivel motor",
+    "방향 트는 바퀴": "Swivel wheel",
+    "방향 팔": "Swivel arm",
+    "본 컨베이어": "Main conveyor",
+    "상자가 가는 쪽": "Way the box goes",
+    "옆길 컨베이어": "Side conveyor",
+    "이어 주는 막대 틀": "Linking bar frame",
+    "읽는 센서": "Reading sensor"
+  },
+  "notes": {
+    "바퀴 각도": "Wheel angle",
+    "각도 조작": "Angle control",
+    "주황 상자의 몸이 돈 각": "Angle the orange box's body turned",
+    "주황 상자가 가는 쪽": "Way the orange box goes",
+    "모든 바퀴의 각": "Angle of all the wheels",
+    "앞으로 가는 몫(파랑)": "Forward share (blue)",
+    "옆으로 가는 몫(자주)": "Sideways share (purple)",
+    "막대 틀이 옆으로 간 거리(모형)": "Distance the bar frame moved sideways (model)"
+  },
+  "phrases": {
+    "곧은 길": "Straight path",
+    "이 단계에서는 쓰이지 않아요. 상자가 닿기 전에 바퀴를 틀고 지나간 뒤 되돌리는 시각을 지켜야 상자가 안전하게 가요. 각도는 「함께 트는 바퀴」 단계에서 바꿔 보세요.": "This is not used in this step. The box goes safely only if the wheels are swiveled before it arrives and turned back after it has passed, at the right times. Change the angle in the “Wheels turning together” step.",
+    "바퀴는 늘 모터로 돌아요. 바퀴의 방향을 바꾸면 윗면이 가는 쪽도 바뀌어서, 상자를 다른 길로 보낼 수 있어요.": "The wheels are always turned by motors. When the direction of a wheel changes, the way its top surface moves also changes, so the box can be sent another way.",
+    "도는 바퀴와 띠 사이에 손이나 옷, 머리카락이 끼일 수 있어요. 만지거나 올라가지 마세요. 긴 머리를 묶고 작업하는 사람의 안내를 따라요. 고치거나 청소하는 사람은 먼저 전기를 끊고 켜지 못하게 잠가요.": "Hands, clothes or hair can get caught between the turning wheels and the belt. Do not touch it or climb on it. Tie back long hair and follow the instructions of the worker. A person who repairs or cleans it first cuts the electricity and locks it so it cannot be switched on.",
+    "빠르기는 실제 1.5 m/s로 정하고 ≈3배 느리게 보여요. 상자의 간격은 바퀴를 틀고 되돌릴 수 있게 두었어요. 덮개 속에서 다음 상자가 이어져요.": "The speed is set to a real 1.5 m/s and is shown ≈3 times slower. The gap between boxes is left so the wheels can be swiveled and turned back. The next box follows inside the cover.",
+    "작은 바퀴의 높이는 늘 같아요. 바퀴가 올라왔다 내려가거나, 톱니 막대로 방향을 트는 제품도 있어요. 부품은 크게 그렸어요.": "The height of the small wheels always stays the same. Some products have wheels that rise and sink, or swivel the direction with a toothed bar. The parts are drawn large.",
+    "센서가 주황 상자를 읽음": "The sensor reads the orange box",
+    "상자가 오기 전에 바퀴를 틂": "Swiveling the wheels before the box arrives",
+    "주황 상자를 옆길로": "Orange box to the side path",
+    "상자가 다 나감": "The box has gone out completely",
+    "바퀴를 앞으로 되돌림": "Turning the wheels back to face forward",
+    "상자의 앞쪽이 먼저 바퀴에 닿는 동안 앞과 뒤의 마찰 방향이 달라 몸이 조금 돌아요. 상자 전체가 바퀴와 옆길에 놓이면 모두 같은 빠르기라서 더 돌거나 미끄러지지 않아요.": "While the front of the box touches the wheels first, the friction directions at the front and the back differ, so the body turns a little. When the whole box is on the wheels and the side path, everything has the same speed, so it does not turn more or slip.",
+    "빠르기는 실제 1.5 m/s로 정하고 ≈3배 느리게 보여요. 상자의 간격은 바퀴를 틀고 되돌릴 수 있게 두었어요. 덮개 속에서 다음 상자가 이어져요. 무게가 고르게 걸리고 마찰이 어느 정도 있다고 보아 상자가 ≈11.5° 돌아요. 실제 각은 상자, 바퀴와 트는 때에 따라 달라요.": "The speed is set to a real 1.5 m/s and is shown ≈3 times slower. The gap between boxes is left so the wheels can be swiveled and turned back. The next box follows inside the cover. Assuming the weight is spread evenly and there is some friction, the box turns ≈11.5°. The real angle depends on the box, the wheels and when they are swiveled.",
+    "칸": "units",
+    "팔의 길이와 방향이 모두 같아요. 막대 틀이 돌지 않고 작은 원을 그리며 옮겨져 모든 바퀴가 같은 각으로 돌아요. 앞쪽 몫과 옆쪽 몫은 화살표를 나눈 값이라서, 두 퍼센트를 더하면 100%가 되는 것은 아니에요.": "The arms all have the same length and direction. The bar frame does not rotate but moves in a small circle, so all the wheels turn by the same angle. The forward share and the sideways share are values from splitting the arrow, so the two percentages do not add up to 100%.",
+    "상자와 덮개판, 뒤쪽 안전벽을 떼어 냈어요. 화살표는 힘이 아니라 바퀴 윗면의 빠르기예요.": "The boxes, the cover plate and the safety wall at the back are removed. The arrows show the speed of the wheel tops, not forces."
+  }
+}

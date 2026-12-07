@@ -1,0 +1,95 @@
+{
+  "n": 79,
+  "text": {
+    "title": "Automatic door",
+    "where": "Sliding automatic doors in shops, hospitals, and subway platforms",
+    "principle": "One door is tied to the upper strand of a belt hung on two wheels, and the other door to the lower strand. One motor moves the two doors hanging from the rail the same distance in opposite directions.",
+    "easy": "When the belt turns, the upper strand and the lower strand move in opposite directions. If one door is tied to the upper strand and the other to the lower strand, one motor opens and closes both doors together. The weight of the doors is carried by wheels that roll on the upper rail. If the sensor notices a person while the doors are closing, the doors stop and open again.",
+    "parts": [
+      "Motor and belt wheel",
+      "Toothed belt",
+      "Clamp",
+      "Two doors",
+      "Hanging rolling wheels",
+      "Upper rail",
+      "Lower guide",
+      "Sensor"
+    ],
+    "aka": "Sliding automatic door, toothed belt (timing belt), belt clamp, door-hanging wheels (hanger rollers)",
+    "why": "If each door had its own motor, you would have to make sure both doors move the same distance at the same time. If two doors are tied to one belt, one motor moves them together. The teeth of the belt mesh with the wheel and do not slip easily, so it is also easy to set the position of the doors.",
+    "ask": [
+      {
+        "q": "What happens if both doors are tied to the upper strand?",
+        "a": "Both doors move the same way. They do not open in opposite directions."
+      },
+      {
+        "q": "What carries the weight of the doors, the belt or the rail?",
+        "a": "The rail does. The wheels on the doors roll on the rail, and the belt pulls the doors sideways."
+      }
+    ]
+  },
+  "stages": {
+    "열리고 닫히기": "Opening and closing",
+    "사람이 바닥의 구역에 들어오면 문이 열려요. 두 번째에는 닫히던 문이 멈추고 다시 열려요.": "When a person enters the zone on the floor, the doors open. The second time, the closing doors stop and open again.",
+    "띠와 두 문": "Belt and two doors",
+    "주황 문은 위 가닥에, 파란 문은 아래 가닥에 묶였어요. 두 클램프가 가는 쪽을 비교하세요.": "The orange door is tied to the upper strand and the blue door to the lower strand. Compare the directions the two clamps go.",
+    "맞물린 이": "Meshed teeth",
+    "띠의 이가 바퀴의 홈에 들어가요. 위 가닥과 아래 가닥이 반대로 가는 것을 보세요.": "The teeth of the belt fit into the grooves of the wheel. Watch the upper strand and the lower strand go in opposite directions."
+  },
+  "controls": {
+    "거리 문에서 사람까지(앞쪽 +, 뒤쪽 −)": "Distance from the door to the person (front +, back −)",
+    "사이 문 사이에 서기(0 아니오, 1 예)": "Standing between the doors (0 no, 1 yes)",
+    "다가가기": "Approach",
+    "지나가기": "Pass through",
+    "멀어지기": "Move away",
+    "닫힐 때 들어서기": "Step in while closing"
+  },
+  "tags": {
+    "굴림 바퀴": "Rolling wheel",
+    "모터": "Motor",
+    "모터 쪽 띠 바퀴": "Belt wheel on the motor side",
+    "반대쪽 띠 바퀴": "Belt wheel on the far side",
+    "센서": "Sensor",
+    "아래 가닥": "Lower strand",
+    "아래 안내 부품": "Lower guide",
+    "알아채는 구역": "Detection zone",
+    "오른쪽 문": "Right door",
+    "오른쪽 문의 클램프": "Clamp of the right door",
+    "왼쪽 문": "Left door",
+    "왼쪽 문의 클램프": "Clamp of the left door",
+    "위 가닥": "Upper strand",
+    "위 레일": "Upper rail",
+    "이 달린 띠": "Toothed belt"
+  },
+  "notes": {
+    "문 한 짝이 열린 정도": "How far one door is open",
+    "센서": "Sensor",
+    "사람의 자리": "Person's position",
+    "조작": "Control",
+    "사람 멈춤": "Person stopped",
+    "위 가닥이 움직인 거리 : 아래 가닥이 움직인 거리": "Distance the upper strand moved : distance the lower strand moved",
+    "띠 바퀴가 돈 각": "Angle the belt wheel turned"
+  },
+  "phrases": {
+    "닫혀 있음": "Closed",
+    "구역에 사람이 없음": "No one in the zone",
+    "센서가 사람을 알아채면 모터가 문을 열어요. 닫히는 동안 다시 알아채면 먼저 멈춘 뒤 반대쪽으로 돌아 문을 열어요.": "When the sensor notices a person, the motor opens the doors. If it notices someone again while closing, it first stops, then turns the other way to open the doors.",
+    "문에 기대거나 닫히는 문으로 뛰어들지 마세요. 손을 문틈에 넣지 말고 천천히 지나가세요. 센서가 언제나 사람을 알아채는 것은 아니에요.": "Do not lean on the doors or rush into closing doors. Do not put your hand in the gap of the doors, and walk through slowly. The sensor does not always notice a person.",
+    "알아채는 구역의 모양은 단순하게 그렸어요. 정전 때 열리는 문, 전지로 움직이는 문, 손으로 여는 문처럼 제품마다 동작이 달라요.": "The shape of the detection zone is drawn simply. How it works differs from product to product, such as doors that open in a power cut, doors run by a battery, and doors opened by hand.",
+    "열리는 중": "Opening",
+    "사람을 알아챘음": "Noticed a person",
+    "열려 있음": "Open",
+    "닫히는 중": "Closing",
+    "사람을 알아채고 멈춤": "Noticed a person and stopped",
+    "다시 열리는 중": "Opening again",
+    "문의 앞쪽": "In front of the door",
+    "센서가 알아채는 동안 문은 열려 있고, 사람이 멀어지면 잠깐 기다렸다가 닫혀요. 닫히는 중에 알아채면 멈춘 뒤 다시 열려요.": "While the sensor notices a person, the doors stay open, and when the person moves away they wait a moment and then close. If it notices someone while closing, they stop and open again.",
+    "문이 아직 덜 열려서 문 앞에서 기다려요. 문이 열린 뒤에 들어서요.": "The doors are not open enough yet, so wait in front of them. Step in after they have opened.",
+    "문 사이": "Between the doors",
+    "문의 뒤쪽": "Behind the door",
+    "1 : 1, 방향은 반대": "1 : 1, opposite directions",
+    "하나의 띠라도 위와 아래 가닥은 반대로 가요. 각 가닥에 문을 한 짝씩 묶으면 모터 하나로 두 문을 움직일 수 있어요. 무게는 레일 위의 굴림 바퀴가 받쳐요.": "Even in a single belt, the upper and lower strands go in opposite directions. If one door is tied to each strand, one motor can move both doors. The weight is carried by the rolling wheels on the rail.",
+    "앞 덮개와 전선은 뺐어요. 띠의 이와 바퀴를 크게 그렸어요. 초록 화살표는 움직이는 쪽이에요. 힘의 크기가 아니에요.": "The front cover and the wires are left out. The belt teeth and the wheels are drawn big. The green arrows show the direction of motion, not the size of a force.",
+    "띠의 이가 바퀴의 홈에 맞물려서 잘 미끄러지지 않아요. 바퀴가 한 칸 돌면 두 가닥도 한 칸씩 서로 반대로 가요.": "The teeth of the belt mesh with the grooves of the wheel, so it does not slip easily. When the wheel turns one notch, the two strands each move one notch in opposite directions."
+  }
+}

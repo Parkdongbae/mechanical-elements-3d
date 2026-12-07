@@ -1,0 +1,79 @@
+{
+  "n": 20,
+  "text": {
+    "title": "Phone vibration motor",
+    "where": "The buzzing vibration of a phone or game controller",
+    "principle": "When a weight that sits off to one side is spun fast, the direction in which the weight and the shaft pull on each other keeps changing, so the whole body shakes.",
+    "easy": "A half-moon weight is attached to the shaft of a small motor. The weight is heavier on one side, so when it spins fast it pulls the shaft this way and that way. It is similar to a washing machine shaking hard when the laundry is bunched up on one side.",
+    "parts": ["Small motor", "Half-moon weight", "Motor shaft", "Rubber mount", "Phone body"],
+    "aka": "Eccentric rotating mass motor, ERM vibration motor (a motor that spins a weight that is heavier on one side)",
+    "why": "A weight that is balanced does not shake much, so a weight that is off to one side is used on purpose to make vibration. You only need to attach one weight to a small motor, so the structure is simple. But it takes time to start and stop the weight, so for short, sharp vibrations the motor in No. 21 is sometimes used instead.",
+    "ask": [
+      {
+        "q": "When the weight is on the right, which way does the force pulling the shaft point? And on which side is the body on the soft sponge?",
+        "a": "The force points to the right, but the body is on the left. The body is also moving in a small circle, so the force always points toward the center of the circle."
+      },
+      {
+        "q": "If you change the spin speed from 6,000 to 12,000 turns per minute, how many times larger does the force become?",
+        "a": "It becomes four times larger. The pulling force is proportional to the square of the spin speed."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "휴대폰이 스펀지 위에서 작은 원을 그리며 떨어요. 실제보다 크게, 아주 천천히 보여요.": "The phone shakes in a small circle on the sponge. It is shown bigger than in real life and very slowly.",
+    "속 보기": "Look inside",
+    "모터의 축 끝에 달린 주황색 반달 추를 보세요. 추가 돌면 휴대폰 전체가 함께 떨어요.": "Look at the orange half-moon weight on the end of the motor shaft. When the weight spins, the whole phone shakes with it.",
+    "서로 당기는 힘": "Forces pulling each other",
+    "추와 몸통은 초록 점의 양쪽에서 돌아요. 도는 빠르기를 두 배로 하면 힘은 몇 배가 될까요?": "The weight and the body move around on opposite sides of the green dot. If you double the spin speed, how many times larger does the force become?",
+    "추 비교하기": "Compare weights",
+    "두 추는 같은 빠르기로 돌아요. 빨간 눈금과 몸통을 견주면 어느 쪽이 떨리는지 보여요.": "The two weights spin at the same speed. Compare the red scale marks with the body to see which one shakes."
+  },
+  "controls": {
+    "도는 빠르기(1분에 도는 횟수)": "Spin speed (turns per minute)",
+    "번": "turns",
+    "느리게": "Slow",
+    "6,000번": "6,000 turns",
+    "6,000번의 두 배": "Double 6,000 turns"
+  },
+  "tags": {
+    "고른 추(원판)": "Balanced weight (disc)",
+    "떨리는 몸통": "Shaking body",
+    "떨리지 않는 몸통": "Steady body",
+    "모터 축": "Motor shaft",
+    "반달 추": "Half-moon weight",
+    "받침 고무": "Rubber mount",
+    "작은 모터": "Small motor",
+    "전체 무게 중심": "Overall center of mass",
+    "추를 당기는 힘": "Force pulling the weight",
+    "축을 당기는 힘": "Force pulling the shaft",
+    "치우친 추(반달)": "Off-center weight (half-moon)",
+    "푹신한 스펀지": "Soft sponge",
+    "휴대폰 몸통": "Phone body",
+    "휴대폰 몸통 조각": "Phone body piece",
+    "휴대폰 화면": "Phone screen"
+  },
+  "notes": {
+    "도는 빠르기": "Spin speed",
+    "서로 당기는 힘(12,000번일 때 100%)": "Pulling force on each other (100% at 12,000 turns)",
+    "움직이는 거리": "Distance it moves",
+    "치우친 추": "Off-center weight",
+    "고른 추": "Balanced weight"
+  },
+  "phrases": {
+    "분에": "min:",
+    "번(": "turns (",
+    "초에": "s:",
+    "번)": "turns)",
+    "추가 한쪽으로 치우쳐 있어서, 돌 때 축을 추가 있는 쪽으로 당겨요. 그 방향이 계속 돌아서 휴대폰이 떨려요.": "The weight is off to one side, so when it spins it pulls the shaft toward the side where the weight is. That direction keeps turning, so the phone shakes.",
+    "떨림을 아주 크게, 빠르기는 실제의 200분의 1로 보여 줘요. 실제 움직임은 0.01mm쯤일 때도 있어서 눈으로 보기 어려워요.": "The shaking is shown very large, and the speed is shown at 1/200 of the real speed. The real movement can be only about 0.01 mm, which is hard to see with your eyes.",
+    "모터는 휴대폰보다 ≈2배로 크게 그렸어요. 모터 속과 전선은 생략했어요. 모양은 제품마다 달라요.": "The motor is drawn ≈2 times bigger than the phone. The inside of the motor and the wires are left out. The shape differs from product to product.",
+    "받침 고무가 모터를 휴대폰에 꼭 끼워 잡아요.": "The rubber mount holds the motor tightly in the phone.",
+    "빠르기가 달라도 거의 같음": "Almost the same at any speed",
+    "축은 추를 안쪽으로 당기고, 추는 같은 크기로 축을 반대쪽으로 당겨요. 손을 맞잡고 도는 두 사람처럼, 몸통과 추는 초록 점의 반대편에서 돌아요. 두 배 빠르면 힘은 네 배예요.": "The shaft pulls the weight inward, and the weight pulls the shaft the opposite way with the same size of force. Like two people holding hands and spinning, the body and the weight move around on opposite sides of the green dot. At double the speed, the force is four times larger.",
+    "두 힘은 같은 직선 위에 있지만, 겹쳐 보이지 않게 조금 비켜 그렸어요. 푹신한 스펀지에 놓인 경우예요. 손으로 쥐면 움직임이 조금 달라질 수 있어요.": "The two forces lie on the same straight line, but they are drawn slightly apart so that they do not overlap. This is the case when the phone lies on a soft sponge. If you hold it in your hand, the motion can be a little different.",
+    "축을 한쪽으로 당김": "Pulls the shaft to one side",
+    "양쪽으로 당기는 힘이 서로 지워짐": "The pulls on both sides cancel each other",
+    "고른 추는 양쪽이 축을 똑같은 크기로, 서로 반대쪽으로 당겨요. 힘이 서로 지워져서 몸통이 떨리지 않아요.": "A balanced weight pulls the shaft on both sides with the same size of force, in opposite directions. The forces cancel each other, so the body does not shake."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "n": 7,
+  "text": {
+    "title": "Click-click lighter",
+    "where": "The click of a portable gas burner or a gas lighter",
+    "principle": "A small hammer, thrown by a spring, hits a piezoelectric crystal. This makes a very high voltage for an instant, and a spark jumps.",
+    "easy": "Some crystals make electricity when they are hit hard. When you push the button, a spring is squeezed, then a catch lets go and a small hammer snaps against the crystal. The electricity made then jumps as a spark across a narrow gap at the end of a wire and lights the gas.",
+    "parts": ["Push button", "Spring", "Hammer", "Piezoelectric crystal", "Spark gap"],
+    "aka": "Piezo igniter (a device that makes a spark from the electricity made when a crystal is squeezed)",
+    "why": "A match can be used only once, and many electric lighters need a battery. A piezo igniter turns part of the energy you give with your hand into electricity, so it needs no battery. Because of the catch and the spring, the hammer always hits fast, even if you push the button slowly.",
+    "ask": [
+      {
+        "q": "Why does the hammer hit fast even if you push the button very slowly?",
+        "a": "While the catch holds the hammer, the spring is squeezed and stores energy. The catch always lets go at the same place, so the spring pushes the hammer fast even when you push slowly."
+      },
+      {
+        "q": "If you keep the button pressed down, will sparks keep jumping?",
+        "a": "No. A spark jumps only at the moment the hammer hits the crystal. You have to let go so the hammer goes back, and then press again."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "단추를 끝까지 누르면 딸깍! 하고 오른쪽 틈에서 불꽃이 한 번 튀어요.": "Push the button all the way and it goes click! A spark jumps once at the gap on the right.",
+    "속 보기": "Look inside",
+    "걸쇠가 풀리는 순간을 보세요. 망치가 결정을 때릴 때만 불꽃이 튀어요.": "Watch the moment the catch lets go. A spark jumps only when the hammer hits the crystal.",
+    "망치와 걸쇠": "Hammer and catch",
+    "단추는 천천히 내려가지만 망치는 순식간에 내려가요. 주황 걸쇠를 무엇이 미는지 보세요.": "The button goes down slowly, but the hammer goes down in an instant. See what pushes the orange catch."
+  },
+  "controls": {
+    "누름 깊이": "Push depth",
+    "뗌": "Release",
+    "반쯤": "Halfway",
+    "풀리기 직전": "Just before release",
+    "끝까지(딸깍)": "All the way (click)"
+  },
+  "tags": {
+    "걸쇠": "Catch",
+    "걸쇠 용수철": "Catch spring",
+    "결정 뚜껑": "Crystal cap",
+    "누름 단추": "Push button",
+    "되돌림 용수철": "Return spring",
+    "들어 올리는 다리": "Lifting arm",
+    "때리는 용수철": "Hammer spring",
+    "망치": "Hammer",
+    "불꽃 틈": "Spark gap",
+    "압전 결정": "Piezo crystal",
+    "전선": "Wire",
+    "절연 받침": "Insulating base"
+  },
+  "notes": {
+    "걸쇠": "Catch",
+    "때리는 용수철": "Hammer spring",
+    "높은 전압": "High voltage",
+    "누른 깊이": "Push depth"
+  },
+  "phrases": {
+    "처음 자세": "Starting position",
+    "기다림": "Waiting",
+    "% 눌림": "% squeezed",
+    "없음": "None",
+    "망치가 압전 결정을 세게 누르면 순간적으로 높은 전압이 생겨요. 이 전기가 좁은 틈을 건너며 불꽃이 돼요": "When the hammer hits the piezoelectric crystal hard, a high voltage appears for an instant. This electricity jumps across the narrow gap and becomes a spark",
+    "아주 작은 장치를 크게 그렸어요. 결정이 눌리는 양은 크게 과장했고, 때리는 순간과 불꽃은 훨씬 길게 보여 줘요": "A very small device is drawn big. How much the crystal is squeezed is greatly exaggerated, and the moment of the hit and the spark are shown much longer",
+    "걸쇠와 다리는 단순하게 바꿨어요. 실제 점화기의 결정은 작은 결정들이 모인 압전 세라믹인 것이 많아요": "The catch and the arm are simplified. The crystal in a real lighter is often a piezoelectric ceramic made of many tiny crystals",
+    "이 모델에는 가스가 없어요. 실제 점화기를 뜯거나 전극을 만지지 마세요. 가스가 새면 점화기와 전기 스위치를 만지지 말고 밖으로 나가 어른에게 알려요": "This model has no gas. Do not take a real lighter apart or touch its electrodes. If gas leaks, do not touch the lighter or any electric switch. Go outside and tell an adult",
+    "단추를 누르는 중(망치는 걸쇠에 걸림)": "Pushing the button (the hammer is held by the catch)",
+    "망치를 붙잡음": "Holding the hammer",
+    "결정을 때려 불꽃이 튐": "Hit the crystal and a spark jumps",
+    "빠짐": "Released",
+    "생김": "Present",
+    "누른 채 머묾(새 불꽃은 없음)": "Held down (no new spark)",
+    "손을 떼어 되돌아가는 중": "Hand released, going back",
+    "%(걸쇠가 풀리는 깊이는 ≈": "% (the catch lets go at a depth of ≈",
+    "걸쇠가 풀려 망치가 튀어 나감": "The catch let go and the hammer shot out",
+    "걸쇠가 망치를 붙잡는 동안 눌린 용수철에 에너지가 저장돼요. 걸쇠가 풀리면 용수철이 빠르게 펴지며 망치를 밀어요": "While the catch holds the hammer, energy is stored in the squeezed spring. When the catch lets go, the spring springs open fast and pushes the hammer"
+  }
+}

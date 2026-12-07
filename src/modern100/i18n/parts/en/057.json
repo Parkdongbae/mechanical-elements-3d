@@ -1,0 +1,84 @@
+{
+  "n": 57,
+  "text": {
+    "title": "Cycloidal reducer",
+    "where": "Large joints of industrial robots, conveyor drives",
+    "principle": "An off-center wheel swings a wavy disc around inside a fixed ring of pins. There is one more pin than waves, so for each turn of the input the disc turns backward by one wave, and the output pins pass on only this slow turning.",
+    "easy": "A wheel set off-center swings around a disc with petal-like waves. The ring around it has one more pin than the disc has waves, so when the input shaft turns once, the disc turns backward by one wave. Each hole has a radius bigger than the pin by the off-center distance. So even when the disc swings around, the pins follow inside the holes and pass only the slow turning to the output shaft.",
+    "parts": [
+      "Input shaft",
+      "Eccentric wheel",
+      "Wavy disc",
+      "Pin ring",
+      "Ten fixed pins",
+      "Six output pins",
+      "Output disc",
+      "Output shaft"
+    ],
+    "aka": "Cycloidal gear, cycloidal drive",
+    "why": "To slow down a lot with one pair of gears, you need a big gear. A cycloidal reducer swings a big disc around the shaft, so it can slow down a lot in a short length. The force is shared by the stiff waves and many pins, so it is also used in machines that move heavy loads.",
+    "ask": [
+      {
+        "q": "If there are 10 fixed pins and 9 waves, how many degrees does the disc turn when the input shaft turns once?",
+        "a": "It turns backward by one wave. 360° divided by 9 is 40°, so it turns 40°."
+      },
+      {
+        "q": "Why don't the output pins swing around when the disc swings around?",
+        "a": "The hole radius is bigger than the pin by the eccentric distance, so the holes take up the swinging of the disc. The pins follow only the slow spin of the disc."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "입력축이 아홉 바퀴 돌 때 출력 통은 반대쪽으로 한 바퀴 돌아요. 노란 막대와 노란 줄을 비교하세요.": "When the input shaft turns nine times, the output housing turns once the other way. Compare the yellow bar and the yellow line.",
+    "핀 안에서 휘돌기": "Swinging inside the pins",
+    "주황 바퀴를 따라 원판이 휘돌아요. 노란 점은 반대로 물결 하나만큼씩 천천히 가요.": "The disc swings around following the orange wheel. The yellow dot moves slowly backward, one wave at a time.",
+    "원판과 출력 핀": "Disc and output pins",
+    "파란 원판은 휘돌지만, 여섯 출력 핀은 뒤의 초록 원판에 붙어 느리게 돌아요.": "The blue disc swings around, but the six output pins are attached to the green disc at the back and turn slowly.",
+    "느린 회전만 전하기": "Passing only the slow turning",
+    "노란 선 일곱 개의 길이와 방향을 비교하세요. 구멍 안의 빈 공간이 원판의 휘돎을 받아 줘요.": "Compare the length and direction of the seven yellow lines. The empty space inside the holes takes up the swinging of the disc."
+  },
+  "controls": {},
+  "tags": {
+    "감속기 통": "Reducer housing",
+    "고정 핀": "Fixed pin",
+    "구멍이 핀을 미는 힘": "Hole push on pin",
+    "물결 원판": "Wavy disc",
+    "물결 원판의 구멍": "Hole in wavy disc",
+    "원판이 도는 쪽": "Disc turning direction",
+    "입력축": "Input shaft",
+    "입력축(빠름)": "Input shaft (fast)",
+    "작은 모터": "Small motor",
+    "출력 원판": "Output disc",
+    "출력 통(느림)": "Output housing (slow)",
+    "출력 핀": "Output pin",
+    "출력축": "Output shaft",
+    "편심 바퀴": "Eccentric wheel",
+    "편심량": "Eccentric distance",
+    "핀 고리(고정)": "Pin ring (fixed)"
+  },
+  "notes": {
+    "입력축이 돈 각": "Input shaft angle turned",
+    "원판과 출력축이 돈 각(입력과 반대)": "Disc and output shaft angle turned (opposite to input)",
+    "감속비": "Reduction ratio",
+    "고정 핀과 물결": "Fixed pins and waves",
+    "입력 한 바퀴에 원판이 돈 각": "Disc angle per input turn",
+    "출력 핀": "Output pins",
+    "구멍과 출력 핀의 반지름 차이": "Radius difference between hole and output pin",
+    "지금 편심의 방향": "Eccentric direction now"
+  },
+  "phrases": {
+    "빠른 입력축이 속의 원판을 휘돌려요. 원판은 조금씩 반대로 돌아 출력축을 천천히 돌려요. 손실을 빼고 생각하면 느려진 만큼 돌리는 힘이 커져요.": "The fast input shaft swings the disc inside around. The disc turns backward little by little and turns the output shaft slowly. Leaving out losses, the turning force grows as much as the speed drops.",
+    "편심량과 물결을 아주 크게 그리고, 핀과 물결의 수를 줄였어요. 감속비 1/9는 이 모형의 값이에요. 핀과 롤러의 모양, 힘을 꺼내는 방법은 제품마다 달라요.": "The eccentric distance and the waves are drawn very big, and the numbers of pins and waves are reduced. The reduction ratio of 1/9 is a value of this model. The shapes of the pins and rollers and the way the force is taken out differ from product to product.",
+    "10개와 9개": "10 and 9",
+    "비껴난 바퀴가 원판의 가운데를 휘돌려요. 물결 아홉 개가 고정 핀 열 개를 차례로 지나가서, 한 바퀴가 끝나면 원판은 물결 하나만큼 반대로 돌아요. 56번은 얇은 컵이 휘지만 이 원판은 휘지 않고 단단해요.": "The off-center wheel swings the center of the disc around. The nine waves pass the ten fixed pins one after another, so after one turn the disc has turned backward by one wave. In No. 56 a thin cup bends, but this disc does not bend and is stiff.",
+    "실제로는 180° 어긋난 원판 두 장을 써서 떨림을 줄이는 것이 많아요. 한 장만 보여 주려고 다른 원판을 뺐어요. 편심의 베어링과 핀 둘레의 롤러도 생략했어요.": "In real life many use two discs 180° apart to reduce shaking. To show just one, the other disc is left out. The bearing on the eccentric and the rollers around the pins are also left out.",
+    "앞덮개를 뺐어요. 실제로 모든 핀이 같은 힘을 받지는 않아요.": "The front cover is taken off. In real life not all pins get the same force.",
+    "6개, 원판의 자전만 따라감": "6, follow only the spin of the disc",
+    "편심량과 같음": "Same as the eccentric distance",
+    "휘도는 원판의 구멍에 핀을 넣었어요. 핀은 뒤의 출력 원판에 붙어 있어서, 원판의 자전만 따라가요.": "The pins are put in the holes of the swinging disc. The pins are attached to the output disc at the back, so they follow only the spin of the disc.",
+    "출력 핀이 보이도록 고정 핀 고리를 빼고 출력 원판을 뒤로 떼어 그렸어요. 실제로는 더 가까워요.": "To show the output pins, the fixed pin ring is left out and the output disc is drawn pulled back. In real life it is closer.",
+    "노란 선은 길이와 방향이 모두 같아요. 구멍 반지름이 핀보다 편심량만큼 크므로 닿는 자리는 빙 돌고, 원판의 느린 자전만 핀에 전해져요. 실제로는 핀에 롤러를 끼워 구르게 하기도 해요.": "The yellow lines all have the same length and direction. The hole radius is bigger than the pin by the eccentric distance, so the touching place goes around, and only the slow spin of the disc is passed to the pin. In real life, rollers are sometimes put on the pins so they roll.",
+    "빨간 화살표는 여섯 출력 핀 가운데 회전을 돕는 쪽으로 밀리는 핀만 단순하게 보여 줘요. 길이가 실제 힘의 정확한 크기는 아니에요.": "The red arrows simply show only the pins, among the six output pins, that are pushed in the direction that helps the turning. Their lengths are not the exact size of the real force."
+  }
+}

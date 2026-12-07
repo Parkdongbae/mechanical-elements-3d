@@ -1,0 +1,76 @@
+{
+  "n": 27,
+  "text": {
+    "title": "Zoom lens cam barrel",
+    "where": "A camera zoom lens where you turn a ring to take a big picture of faraway things",
+    "principle": "The slanted slots of the turning barrel and the straight guide slots push the pins together, so the turning becomes front-and-back movement of the lens groups.",
+    "easy": "When you turn the zoom ring, the barrel with slanted slots turns. The pin on each lens group also sits in a straight slot of the barrel that does not move, so the pin cannot turn and can only slide front and back. The slots have a different shape for each lens group, so the two groups move different distances. Even when the field of view changes, the image stays sharp on the sensor.",
+    "parts": ["Zoom ring", "Barrel with slanted slots", "Straight guide barrel", "Two lens groups", "Guide pin"],
+    "aka": "Cam barrel of a zoom lens (cam slot and straight guide slot), two-group zoom lens",
+    "why": "If you turned a separate screw for each lens group, you would have to set the size and the focus again each time. If the shape of the slots is calculated in advance and cut into one barrel, just turning the ring once moves both groups together to the right places. A curved slot can set a different moving distance for each part of the turn.",
+    "ask": [
+      {
+        "q": "What would happen to the pins if the fixed barrel had no straight slots?",
+        "a": "The pins could turn along with the slotted barrel, so their front-and-back positions would not be fixed. The straight slots must stop the pins from turning so that they only move front and back."
+      },
+      {
+        "q": "Why must the two slanted slots not be cut in exactly the same shape?",
+        "a": "If both groups moved the same way, the distance between the groups would stay the same, so there would be no zoom and the image would not be in focus. The groups must move different distances so that the size changes while the image still forms on the sensor."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "줌 고리를 돌리면 노란 부채꼴이 좁아져요. 좁은 범위를 크게 찍는다는 뜻이에요.": "When you turn the zoom ring, the yellow fan gets narrower. That means a narrow area is taken as a big picture.",
+    "두 홈과 핀": "Two slots and a pin",
+    "핀은 비스듬한 홈과 점선의 곧은 홈이 만나는 자리에만 있어요. 두 핀이 어느 쪽으로 가는지 보세요.": "Each pin is only at the place where a slanted slot meets the dotted straight slot. Watch which way the two pins go.",
+    "렌즈와 빛": "Lenses and light",
+    "파란 묶음과 주황 묶음은 서로 다른 거리를 가요. 상이 커져도 빛은 늘 센서의 한 점에 모여요.": "The blue group and the orange group move different distances. Even when the image gets bigger, the light always gathers at one point on the sensor."
+  },
+  "controls": {
+    "줌 각도": "Zoom angle",
+    "넓게": "Wide",
+    "가운데": "Middle",
+    "크게": "Zoomed in"
+  },
+  "tags": {
+    "고정 통": "Fixed barrel",
+    "곧은 홈": "Straight slot",
+    "뒤 렌즈 묶음": "Rear lens group",
+    "뒤 묶음의 핀": "Pin of rear group",
+    "뒤 비스듬한 홈": "Rear slanted slot",
+    "렌즈 통 덮개": "Lens barrel cover",
+    "사진에 담기는 범위": "Area in the photo",
+    "앞 렌즈 묶음": "Front lens group",
+    "앞 묶음의 핀": "Pin of front group",
+    "앞 비스듬한 홈": "Front slanted slot",
+    "이미지 센서": "Image sensor",
+    "줌 고리": "Zoom ring",
+    "카메라 몸통": "Camera body"
+  },
+  "notes": {
+    "줌 고리를 돌린 각도": "Angle the zoom ring is turned",
+    "초점 거리": "Focal length",
+    "가로로 보이는 각도": "Horizontal viewing angle",
+    "조작": "Control",
+    "앞 묶음이 간 거리": "Distance the front group moved",
+    "뒤 묶음이 간 거리": "Distance the rear group moved",
+    "상의 크기": "Size of the image"
+  },
+  "phrases": {
+    "초점 거리가 길어지면 가로로 보이는 범위가 좁아지고, 그 좁은 범위가 센서를 꽉 채워서 크게 찍혀요.": "When the focal length gets longer, the area seen from side to side gets narrower, and that narrow area fills the whole sensor, so it is taken as a big picture.",
+    "한 묶음은 실제로 렌즈 여러 장이지만 한 장으로 줄였어요. 아주 먼 것을 찍을 때로 셈했고, 초점을 맞추는 장치와 조리개는 생략했어요.": "A group is really several lenses, but it is reduced to one lens here. The calculation is for taking a very faraway subject, and the focusing mechanism and the aperture are left out.",
+    "핀과 홈을 크게 그리고 핀을 묶음마다 하나만 두었어요. 실제로는 여러 곳에서 받쳐 줘요. 묶음의 수와 움직이는 방향, 길이가 바뀌는지는 제품마다 달라요.": "The pins and slots are drawn large, and each group has only one pin. In real lenses, the group is supported at several places. The number of groups, the direction they move, and whether the length changes differ from product to product.",
+    "부채꼴은 가로로 보이는 각도예요. 통의 앞 끝에서 시작하게 그렸어요.": "The fan shows the horizontal viewing angle. It is drawn starting from the front end of the barrel.",
+    "줌 고리를": "Zoom ring turned by hand to",
+    "°로 직접 돌렸어요": "°",
+    "뒤로": "Back",
+    "앞으로": "Forward",
+    "비스듬한 홈의 벽은 핀을 밀고, 곧은 홈은 핀이 옆으로 도는 것을 막아요. 그래서 통의 회전이 렌즈의 앞뒤 움직임으로 바뀌어요.": "The wall of the slanted slot pushes the pin, and the straight slot stops the pin from turning sideways. So the turning of the barrel becomes front-and-back movement of the lens.",
+    "점선은 홈 통에 가려진 고정 통의 곧은 홈이에요.": "The dotted line is the straight slot of the fixed barrel, hidden by the slotted barrel.",
+    "처음의": "Compared with the start:",
+    "배": "times",
+    "한 묶음만 움직이면 크기가 바뀔 때 초점도 흐려져요. 그래서 두 홈을 다르게 파서, 어느 각도에서나 상이 센서에 맺히는 자리로 두 묶음을 함께 옮겨요.": "If only one group moved, the focus would also get blurry when the size changes. So the two slots are cut differently, and they move the two groups together to the places where the image forms on the sensor at every angle.",
+    "홈 통과 줌 고리는 숨겼고 고정 통을 잘랐어요. 두 묶음은 앞 단계의 홈이 계속 밀고 있어요.": "The slotted barrel and the zoom ring are hidden, and the fixed barrel is cut away. The slots from the previous step keep pushing the two groups."
+  }
+}

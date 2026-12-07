@@ -1,0 +1,104 @@
+{
+  "n": 95,
+  "text": {
+    "title": "Magnetic brake of a drop ride",
+    "where": "Rides that rise high and then drop suddenly, the end of a roller coaster",
+    "principle": "When a metal plate passes quickly between magnets, swirling currents form inside the plate, and the plate feels a force that resists its motion.",
+    "easy": "The metal plate on the column passes between the magnets on the falling seat. When metal passes quickly beside a magnet, a current forms inside the metal, and this current makes a force that resists the motion. The parts do not touch, so they do not wear out. It works even if the electricity is cut, and it grips harder when the seat moves fast. When the seat slows down, the gripping force gets weaker too, so at the end another device stops it.",
+    "parts": [
+      "Column",
+      "Seat frame",
+      "Permanent magnet pairs",
+      "Metal brake plate",
+      "Lifting rope",
+      "Buffer"
+    ],
+    "aka": "Magnetic brake, eddy current brake, free-fall ride",
+    "why": "A rubbing brake needs its worn parts to be checked. This brake uses permanent magnets, so it still makes a force in a power failure, and the magnets and the plate do not touch. But the slower it goes, the weaker the force gets, so at the end the buffer has to stop the seat.",
+    "ask": [
+      {
+        "q": "If you change the weight from 100 to 200, what happens to the speed at which the force of the magnets equals the weight?",
+        "a": "In this model it becomes twice as much. If the weight is doubled, the force of the magnets must also be doubled, and this force is proportional to the speed."
+      },
+      {
+        "q": "If you make the metal brake plate very long, can the force of the magnets alone stop the seat?",
+        "a": "No. When the seat stops, no new current forms in the plate, so the force of the magnets also becomes 0. Another device that holds up the weight, such as a buffer, is needed."
+      }
+    ]
+  },
+  "stages": {
+    "떨어지고 멈추기": "Falling and stopping",
+    "좌석이 판 근처에서 느려져도 혼자 멈추지는 않아요. 마지막에는 무엇이 멈추는지 보세요.": "Even when the seat slows down near the plate, it does not stop by itself. See what stops it at the end.",
+    "힘의 비교": "Comparing the forces",
+    "초록 힘과 검은 무게의 길이를 비교하세요. 두 힘이 같아지면 어떻게 움직일까요?": "Compare the lengths of the green force and the black weight. How will the seat move when the two forces become equal?",
+    "판 속의 전류": "Current in the plate",
+    "자석을 따라가며 본 그림이에요. 앞쪽과 뒤쪽 전류의 방향을 비교해 보세요.": "This view moves along with the magnet. Compare the directions of the front and back currents."
+  },
+  "controls": {
+    "무게 (빈 좌석 = 100)": "Weight (empty seat = 100)",
+    "빈 좌석": "Empty seat",
+    "처음 값": "Starting value",
+    "두 배": "Double"
+  },
+  "tags": {
+    "금속 브레이크 판": "Metal brake plate",
+    "기둥": "Column",
+    "끌어 올리는 줄": "Lifting rope",
+    "낮은 곳의 뒤쪽 전류": "Back current, lower",
+    "낮은 곳의 앞쪽 전류": "Front current, lower",
+    "높은 곳의 뒤쪽 전류": "Back current, higher",
+    "높은 곳의 앞쪽 전류": "Front current, higher",
+    "뒤 자석의 쇠판": "Iron plate of back magnet",
+    "모터": "Motor",
+    "무게": "Weight",
+    "앞 자석의 자리": "Place of front magnet",
+    "영구 자석 쌍": "Permanent magnet pairs",
+    "완충기": "Buffer",
+    "완충기가 받치는 힘": "Buffer holding up",
+    "자석이 가는 쪽": "Direction the magnet goes",
+    "자석이 막는 힘": "Magnet's braking force",
+    "자석이 받는 힘": "Force on the magnet",
+    "좌석 틀": "Seat frame",
+    "줄이 당기는 힘": "Pull of the rope",
+    "판이 받는 힘": "Force on the plate",
+    "화면 안쪽 자기장": "Magnetic field into the screen"
+  },
+  "notes": {
+    "무게(빈 좌석 = 100)": "Weight (empty seat = 100)",
+    "무게와 자석의 힘이 같아지는 빠르기(100일 때 = 100%)": "Speed at which the magnet's force equals the weight (at 100 = 100%)",
+    "지금 빠르기(떨어지기 시작해 판에 닿을 때 = 100%)": "Speed now (when it reaches the plate after starting to fall = 100%)",
+    "자석이 막는 힘": "Magnet's braking force",
+    "마지막에 좌석을 멈추는 부품": "Part that finally stops the seat",
+    "낮은 고리의 전류": "Current in the lower loop",
+    "높은 고리의 전류": "Current in the higher loop",
+    "움직임의 에너지가 바뀌는 곳": "Where the energy of motion turns into"
+  },
+  "phrases": {
+    "무게의": "Compared with the weight:",
+    "꼭대기에서 기다림": "Waiting at the top",
+    "자석과 금속판이 서로 움직이면 판에 전류가 생겨요. 전류는 움직임을 막는 힘을 내요. 느려지면 이 힘도 약해져 무게와 같아지므로 완충기가 있어야 멈춰요.": "When the magnets and the metal plate move relative to each other, a current forms in the plate. The current makes a force that resists the motion. When the seat slows down, this force gets weaker and becomes equal to the weight, so a buffer is needed to stop it.",
+    "영구 자석은 정전이 되어도 자기장을 잃지 않아요. 그래도 실제 장치는 여러 안전장치와 정기 점검이 필요해요. 직원의 안내를 따르세요. 자석과 판의 자리는 제품마다 달라요.": "Permanent magnets do not lose their magnetic field in a power failure. Still, a real device needs several safety devices and regular checks. Follow the staff's instructions. The positions of the magnets and the plate differ from product to product.",
+    "자석의 힘이 빠르기에 비례하는 것은 느릴 때의 간단한 식이에요. 아주 빠르면 힘이 더 커지지 않고 줄어들 수도 있어요. 모형의 크기, 빠르기와 힘은 실제 값이 아니에요.": "The magnet's force being proportional to the speed is a simple rule for slow speeds. If it is very fast, the force may stop growing or even shrink. The size, speed, and force of the model are not real values.",
+    "떨어지고 완충기에 멈춘 다음 빈 올림 틀이 내려와 좌석을 걸고 천천히 올려요. 올라갈 때도 자석은 움직임을 막아요. 올리는 시간은 줄였어요. 줄의 보라 화살표 길이는 힘의 크기가 아니에요. 사람은 간단한 표시이며 다리는 뺐어요.": "After it falls and stops at the buffer, an empty lifting frame comes down, hooks the seat, and slowly lifts it. The magnets resist the motion on the way up too. The lifting time is shortened. The length of the purple arrow on the rope is not the size of the force. The person is a simple mark, and the legs are left out.",
+    "무게로 점점 빨라짐": "Getting faster because of the weight",
+    "자석의 힘으로 느려지는 중": "Slowing down because of the magnet's force",
+    "거의 일정한 빠르기로 내려가는 중": "Going down at almost a steady speed",
+    "완충기가 멈추는 중": "The buffer is stopping it",
+    "완충기에 멈춤": "Stopped at the buffer",
+    "올림 틀을 거는 중": "Hooking the lifting frame",
+    "모터와 줄이 끌어 올리는 중": "The motor and rope are lifting it",
+    "무게를 바꾸면 같은 시각의 좌석 자리가 바로 달라져요. 실제 좌석의 무게가 움직이는 중에 갑자기 바뀌는 장면은 아니에요. 이 값으로 실제 놀이기구의 안전을 판단하면 안 돼요.": "If you change the weight, the seat's position at the same moment changes right away. This is not a scene of a real seat's weight suddenly changing while it moves. Do not judge the safety of a real ride with these values.",
+    "완충기": "Buffer",
+    "막는 힘이 무게보다 크면 좌석이 느려져요. 두 힘이 같아지면 일정한 빠르기로 내려와요. 좌석이 멈추면 자석의 힘은 0이므로 완충기가 무게를 받쳐야 해요.": "If the braking force is bigger than the weight, the seat slows down. When the two forces become equal, it comes down at a steady speed. When the seat stops, the magnet's force is 0, so the buffer has to hold up the weight.",
+    "무게와 자석, 완충기의 힘은 같은 배율의 화살표예요. 세 힘을 옆으로 벌려 그렸어요. 초록 힘은 네 자석의 힘을, 파란 힘은 완충기 두 개의 힘을 모은 것이에요. 멈출 때는 초록이 사라지고 파란 힘이 무게와 같아져요.": "The forces of the weight, the magnets, and the buffers are arrows at the same scale. The three forces are drawn spread to the side. The green force adds up the forces of the four magnets, and the blue force adds up the forces of the two buffers. When it stops, the green disappears and the blue force becomes equal to the weight.",
+    "보이지 않음": "Not visible",
+    "금속판의 열": "Heat in the metal plate",
+    "자석의 앞쪽에서는 판의 자기장이 커지고 뒤쪽에서는 작아져요. 그래서 두 전류 고리의 방향이 반대예요. 두 고리 모두 좌석의 움직임을 막는 쪽으로 힘을 줘요.": "In front of the magnet, the magnetic field in the plate grows, and behind it, the field gets smaller. So the two current loops go in opposite directions. Both loops give a force that resists the motion of the seat.",
+    "1단계의 오른쪽에서 본 그림이며 오른쪽이 기둥 쪽이에요. 앞 자석을 빼고 테두리만 남겼어요. 자석은 크게 그리고 화면에 멈춰 둔 채 판을 움직여요. 노란 띠는 퍼져 있는 전류의 일부예요. 주황빛은 지금 열이 생기는 정도이며 온도가 아니에요. 흰 화살표는 자석이 가는 쪽이며 힘이 아니에요. 실제 자석은 극을 번갈아 여러 쌍 놓기도 해요.": "This is the view from the right of the “Comparing the forces” step, and the right side is the column side. The front magnet is removed, leaving only its outline. The magnet is drawn large and held still on the screen while the plate moves. The yellow band is a part of the spread-out current. The orange glow shows how much heat is being made now, and it is not the temperature. The white arrow shows the direction the magnet goes, and it is not a force. Real magnets are sometimes placed in several pairs with alternating poles.",
+    "움직임이 없어 바뀌지 않음": "No motion, so nothing changes",
+    "반시계 방향": "Counterclockwise",
+    "시계 방향": "Clockwise",
+    "판의 열과 완충기의 열": "Heat in the plate and heat in the buffer",
+    "흐르지 않음": "Not flowing"
+  }
+}

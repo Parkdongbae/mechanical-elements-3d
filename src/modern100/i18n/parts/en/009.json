@@ -1,0 +1,87 @@
+{
+  "n": 9,
+  "text": {
+    "title": "Toilet tank",
+    "where": "The water tank behind a toilet in a bathroom",
+    "principle": "A float that floats on water works the fill valve through a lever. When water drains out, it refills by itself, and when the tank is full, it stops by itself.",
+    "easy": "When you press the handle, the plug at the bottom lifts and the water rushes down all at once. As the water level drops, the float goes down and opens the fill valve, so new water comes in. As the water rises, the float rises too and pushes the valve closed again.",
+    "parts": ["Handle and chain", "Bottom plug", "Float", "Fill valve", "Overflow pipe"],
+    "aka": "Toilet cistern, ballcock (float valve), flapper (a plug shaped like a flap), overflow tube",
+    "why": "If water ran straight from the pipe, it would be hard to send a lot of water at once. If the tank collects water slowly, it can pour out all at once and wash everything away. Also, the float and lever alone measure the water level and shut the valve, so the water stops at the right height even without electricity.",
+    "ask": [
+      {
+        "q": "Why does the plug not close right away even after you take your hand off the handle?",
+        "a": "Because the air inside the plug makes it float on the water. When almost all the water has drained and the water level comes down, the plug comes down with it and closes."
+      },
+      {
+        "q": "What happens to the tank if the float arm breaks and the float cannot rise?",
+        "a": "The valve cannot be pushed shut, so water keeps coming in. But water that rises above the top of the overflow pipe drains into the toilet bowl, so it does not spill onto the floor."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "손잡이를 누르면 물이 쏟아져요. 잠시 뒤 저절로 멈추는 까닭을 물탱크 속에서 찾아봐요.": "Press the handle and the water pours out. Look inside the tank to find why it stops by itself a moment later.",
+    "물탱크 속": "Inside the tank",
+    "손잡이를 놓아도 빨간 마개는 속의 공기 때문에 떠 있어요. 주황 부레가 수면을 따라 움직이는 것도 보세요.": "Even after you let go of the handle, the red plug keeps floating because of the air inside. Also watch the orange float move with the water level.",
+    "급수 밸브": "Fill valve",
+    "부레가 내려가면 짧은 팔이 올라가 물길이 열려요. 부레가 올라오면 짧은 팔이 누름대를 눌러 닫아요.": "When the float goes down, the short arm goes up and the water path opens. When the float rises, the short arm pushes the plunger and closes it.",
+    "물의 길": "Water path",
+    "급수관에서 물탱크로, 마개에서 변기를 지나 하수관으로 가는 물을 따라가 보세요.": "Follow the water from the supply pipe into the tank, and from the plug through the toilet to the sewer pipe."
+  },
+  "controls": {
+    "누름": "Press",
+    "뗌": "Release",
+    "살짝": "Light touch",
+    "반쯤": "Halfway",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "고무 마개": "Rubber plug",
+    "고무 원판": "Rubber disc",
+    "급수 밸브": "Fill valve",
+    "급수관": "Supply pipe",
+    "내려가는 물": "Draining water",
+    "넘어가는 턱": "Overflow rim",
+    "넘침 관": "Overflow pipe",
+    "누름대": "Plunger",
+    "물 나오는 입": "Water outlet",
+    "물탱크": "Tank",
+    "물탱크 손잡이": "Tank handle",
+    "변기": "Toilet bowl",
+    "변기 물": "Bowl water",
+    "변기로 가는 물길": "Water path to the bowl",
+    "보충 물 관": "Refill tube",
+    "부레": "Float",
+    "부레 팔(지레)": "Float arm (lever)",
+    "사슬": "Chain",
+    "속의 공기": "Air inside",
+    "올라오는 물": "Rising water",
+    "지렛대 받침": "Lever pivot",
+    "하수관": "Sewer pipe"
+  },
+  "notes": {
+    "수면": "Water level",
+    "고무 마개": "Rubber plug",
+    "급수 밸브": "Fill valve",
+    "누름": "Press"
+  },
+  "phrases": {
+    "닫힘": "Closed",
+    "가득 참 — 멈춤": "Full — stopped",
+    "마개 속에는 공기가 들어 있어 물에 떠요. 물이 거의 빠지면 내려와 구멍을 막고, 다시 찬 물이 위에서 눌러 새지 않아요": "There is air inside the plug, so it floats on the water. When almost all the water has drained, it comes down and blocks the hole, and the water that fills the tank again presses on it from above, so it does not leak",
+    "물이 차고 빠지는 시간은 실제보다 짧아요. 밸브 속은 크게 그렸고, 물탱크·밸브·마개는 속이 보이게 잘랐어요": "The time to fill and drain is shorter than in real life. The inside of the valve is drawn big, and the tank, valve and plug are cut open so you can see inside",
+    "넘침 관은 밸브가 고장 나 물이 너무 차도 바닥으로 넘치지 않게 변기로 보내요. 작은 보충 물 관은 이 관을 거쳐 변기에 물을 채워요. 나누는 비율은 보기용이에요": "Even if the valve breaks and too much water comes in, the overflow pipe sends it to the toilet bowl so it does not spill onto the floor. A small refill tube goes through this pipe to fill the bowl with water. The way the water is split is only for show",
+    "부레와 마개의 모양, 변기에서 물이 빠지는 방식은 제품마다 달라요. 굽은 길에 물이 가득 차며 빨리 빠지는 방식과 둘레의 물구멍은 그리지 않았고, 변기의 수면은 늘 같은 높이로 그렸어요": "The shapes of the float and plug, and the way the bowl drains, differ from product to product. The way a bent passage fills with water and drains quickly, and the water holes around the rim, are not drawn, and the water level in the bowl is always drawn at the same height",
+    "손잡이가 마개를 들어 올림": "The handle lifts the plug",
+    "열림": "Open",
+    "거의 닫힘": "Almost closed",
+    "마개가 떠 있고 물이 빠짐": "The plug is floating and water is draining",
+    "마개가 수면을 따라 내려와 닫힘": "The plug follows the water level down and closes",
+    "물이 채워짐": "The tank is refilling",
+    "%(마개가 들리기 시작하는 깊이는 ≈": "% (the plug starts to lift at a depth of ≈",
+    "손잡이를 누른 채라 사슬이 마개를 잡고 있음": "The handle is held down, so the chain is holding the plug up",
+    "부레가 오르면 받침 반대쪽의 짧은 팔이 내려가 누름대를 눌러요. 긴 팔이 짧은 팔보다 8배쯤 길어서 부레가 미는 작은 힘이 크게 커져요": "When the float rises, the short arm on the other side of the pivot goes down and pushes the plunger. The long arm is about 8 times longer than the short arm, so the small push of the float becomes much bigger",
+    "급수관의 물은 수압에 밀려 위로 올라가고, 마개를 지난 물은 무게 때문에 아래로 흘러요": "Water in the supply pipe is pushed up by water pressure, and water that passes the plug flows down because of its weight"
+  }
+}

@@ -69,8 +69,17 @@ export function mergedModel(dict, n) {
   const c = dict?.common ?? {};
   const m = dict?.models?.[String(n)] ?? {};
   const phrases = { ...(c.phrases ?? {}), ...(m.phrases ?? {}) };
-  for (const k of Object.keys(phrases)) if (k.trim().length < 2 || !phrases[k]) delete phrases[k];
+  // 한 글자 조각은 아무 데서나 바꾸면 글이 깨지므로 숫자 바로 뒤의 단위('1.7배'·'0개')로만 쓴다
+  const units = {};
+  for (const k of Object.keys(phrases)) {
+    if (!phrases[k]) delete phrases[k];
+    else if (k.trim().length < 2) {
+      if (/^[가-힣]$/.test(k.trim())) units[k.trim()] = phrases[k];
+      delete phrases[k];
+    }
+  }
   return {
+    units,
     text: m.text ?? null,
     tags: { ...(c.tags ?? {}), ...(m.tags ?? {}) },
     notes: { ...(c.notes ?? {}), ...(m.notes ?? {}) },
@@ -86,6 +95,8 @@ export function translateValue(value, md) {
   if (!hasHangul(value)) return value;
   let v = value;
   for (const k of md.phraseKeys) if (v.includes(k)) v = v.split(k).join(` ${md.phrases[k] ?? k} `);
+  if (md.units?.[v.trim()]) v = md.units[v.trim()];
+  for (const [u, t] of Object.entries(md.units ?? {})) v = v.replace(new RegExp(`(\\d)${u}(?![가-힣])`, 'g'), `$1 ${t} `).replace(new RegExp(`(?<![가-힣])${u}(?= \\d)`, 'g'), t);
   if (hasHangul(v)) return null;
   return v
     .replace(/\s+/g, ' ')

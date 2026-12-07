@@ -1,0 +1,104 @@
+{
+  "n": 42,
+  "text": {
+    "title": "Seat belt lock",
+    "where": "Seat belts in cars and buses",
+    "principle": "When the car slows down suddenly, a steel ball that wants to keep going lifts a catch and stops a toothed wheel. When the belt unwinds a little more, a strong locking pawl locks the spool.",
+    "easy": "A seat belt normally unwinds and rewinds smoothly. When the car slows down suddenly, the steel ball inside tries to keep going forward. The ball climbs the slope of its dish and lifts the catch, and the catch stops the toothed wheel. While the belt unwinds a little more, a strong locking pawl comes out and locks the spool. Some belts also have another lock that works when the belt is suddenly pulled out fast.",
+    "parts": [
+      "Belt spool",
+      "Rewind spring",
+      "Steel ball and dish",
+      "Catch",
+      "Toothed wheel",
+      "Real locking pawl",
+      "Fixed inner teeth"
+    ],
+    "aka": "Emergency locking retractor (ELR), inertia lock, seat belt retractor",
+    "why": "If the belt were always locked, it would be hard to pull it to fit your body or to move. Normally it unwinds and rewinds, and when the car slows down suddenly, it stops the belt from unwinding more. The small catch starts the lock, and the strong locking pawl takes the big force. Always wear your seat belt correctly.",
+    "ask": [
+      {
+        "q": "Why does the steel ball move forward when the car slows down suddenly?",
+        "a": "The ball tries to keep going at its original speed. So it moves forward relative to the car and climbs the slope of the dish."
+      },
+      {
+        "q": "Right when the catch stops the toothed wheel, is the belt fully locked?",
+        "a": "Not yet. The spool must turn a little more so that the strong locking pawl catches the fixed teeth on the outside."
+      }
+    ]
+  },
+  "stages": {
+    "평소와 급정거": "Normal and sudden stop",
+    "먼저 벨트를 천천히 당겼다 놓아요. 그다음 차가 급히 느려질 때, 벨트가 조금 풀린 뒤 멈추는지 보세요.": "First pull the belt slowly and let it go. Then, when the car slows down suddenly, watch whether the belt stops after unwinding a little.",
+    "구슬과 걸쇠": "Ball and catch",
+    "오른쪽이 차의 앞쪽이에요. 차가 급히 느려지면 구슬이 앞으로 올라 파란 걸쇠를 들어요.": "The right side is the front of the car. When the car slows down suddenly, the ball climbs forward and lifts the blue catch.",
+    "진짜 멈춤쇠": "Real locking pawl",
+    "주황 톱니바퀴가 멈춘 뒤 안쪽 판은 더 돌아요. 핀이 비스듬한 홈을 따라가며 빨간 멈춤쇠를 밀어요.": "After the orange toothed wheel stops, the inner plate keeps turning. The pin follows the slanted slot and pushes the red locking pawl."
+  },
+  "controls": {
+    "당김 (벨트를 당긴 길이)": "Pull (length of belt pulled)",
+    "급정거 (브레이크를 밟은 정도)": "Sudden stop (how hard the brake is pressed)",
+    "반쯤 당기기": "Pull halfway",
+    "급정거": "Sudden stop",
+    "살살 멈추기": "Gentle stop",
+    "손 놓기": "Let go"
+  },
+  "tags": {
+    "걸쇠": "Catch",
+    "걸쇠의 회전 핀": "Catch pivot pin",
+    "고정된 안쪽 톱니": "Fixed inner teeth",
+    "구슬이 차보다 앞으로": "Ball moves ahead of car",
+    "되감기 태엽 통": "Rewind spring case",
+    "벨트": "Belt",
+    "벨트 감는 통": "Belt spool",
+    "비스듬한 홈": "Slanted slot",
+    "쇠구슬": "Steel ball",
+    "쇠구슬과 접시": "Steel ball and dish",
+    "안쪽 톱니가 막는 힘": "Inner teeth block force",
+    "접시": "Dish",
+    "진짜 멈춤쇠": "Real locking pawl",
+    "차가 느려지는 쪽": "Car slows this way",
+    "차의 앞쪽": "Front of car",
+    "초록: 비탈이 구슬을 미는 힘": "Green: slope pushes ball",
+    "톱니바퀴": "Toothed wheel",
+    "통에 붙은 판": "Plate fixed to spool"
+  },
+  "notes": {
+    "차가 느려지는 정도(예)": "How much the car slows (example)",
+    "천천히 빨라지는 정도(예)": "How fast the car speeds up slowly (example)",
+    "차가 느려지는 정도(조작)": "How much the car slows (control)",
+    "벨트가 풀린 길이(모형)": "Length of belt unwound (model)",
+    "잠금": "Lock",
+    "조작": "Controls",
+    "통이 톱니바퀴보다 더 돈 각(모형)": "Angle spool turned past toothed wheel (model)"
+  },
+  "phrases": {
+    "평소 상태": "Normal state",
+    "평소에는 손이 벨트를 당기고 태엽이 다시 감아요. 급정거하면 벨트가 조금 풀리는 동안 작은 걸쇠가 톱니바퀴를 세우고, 튼튼한 멈춤쇠가 통을 잠가요.": "Normally the hand pulls the belt and the spring winds it back. In a sudden stop, while the belt unwinds a little, the small catch stops the toothed wheel and the strong locking pawl locks the spool.",
+    "안전벨트는 늘 바르게 매야 해요. 이 모형으로 실제 장치를 고치거나 시험하지 마세요. 차 안의 안전벨트는 점검과 수리를 전문가에게 맡기세요.": "Always wear your seat belt correctly. Do not use this model to repair or test a real device. Leave checking and repairing the seat belts in a car to experts.",
+    "벨트가 갑자기 빠르게 풀리는 것을 느끼고 잠그는 방식을 함께 쓰는 제품도 있어요. 멈춤쇠의 수와 모양, 걸리는 순서는 제품마다 달라요.": "Some products also use a way that senses the belt suddenly unwinding fast and locks it. The number and shape of the locking pawls and the order in which they catch depend on the product.",
+    "작은 장치를 크게 그렸어요. 속도, 벨트가 더 풀리는 각, 구슬이 움직이는 거리도 과장했어요. 중력의 0.70배와 각 25°는 예예요. 실제 장치가 안전 기준을 만족하는지 이 모형으로 판단할 수 없어요. 톱니바퀴를 통과 함께 돌리는 약한 용수철과 멈춤쇠를 되돌리는 용수철은 뺐어요. 차를 따라가며 봐서 길의 선이 뒤로 가요.": "A small device is drawn big. The speed, the angle the belt unwinds further, and the distance the ball moves are also exaggerated. 0.70 times gravity and the angle of 25° are examples. You cannot judge from this model whether a real device meets safety standards. The weak spring that turns the toothed wheel together with the spool and the spring that returns the locking pawl are left out. The view follows the car, so the lines of the road move backward.",
+    "천천히 풀림": "Unwinding slowly",
+    "태엽이 감음": "Spring is rewinding",
+    "차가 급히 느려짐": "Car slows down suddenly",
+    "중력의": "Gravity:",
+    "배": "times",
+    "톱니바퀴가 멈춤": "Toothed wheel stops",
+    "통이 잠김": "Spool is locked",
+    "벨트가 조금 감기며 풀림": "Belt rewinds a little and is released",
+    "일정한 빠르기": "Constant speed",
+    "(모형의 길이)": "(model length)",
+    "잠기지 않았어요": "Not locked",
+    "느려짐이 약하면(중력의 ≈0.47배보다 작으면) 이 구슬 장치는 움직이지 않아요. 실제 안전벨트는 벨트가 빠르게 풀리는 것을 느끼는 장치도 함께 쓰는 것이 있으니, 이 모형으로 천천히 멈출 때는 괜찮다고 생각하지 마세요. 안전벨트는 늘 바르게 매야 해요.": "If the slowing is weak (less than ≈0.47 times gravity), this ball device does not move. Some real seat belts also have a device that senses the belt unwinding fast, so do not think this model shows that slow stops are fine. Always wear your seat belt correctly.",
+    "차가 천천히 느려짐": "Car slows down slowly",
+    "중력의 0.70배(예)": "0.70 times gravity (example)",
+    "느려짐이 약해서 구슬이 걸쇠를 올리지 못해요. 벨트는 풀리고 감겨요": "The slowing is weak, so the ball cannot lift the catch. The belt unwinds and rewinds",
+    "걸쇠가 톱니바퀴를 세웠어요. 통이 조금 더 돌면 멈춤쇠가 걸려요": "The catch stopped the toothed wheel. When the spool turns a little more, the locking pawl catches",
+    "멈춤쇠가 안쪽 톱니에 걸려 벨트가 더 풀리지 않아요": "The locking pawl is caught on the inner teeth, so the belt cannot unwind any more",
+    "차가 멈췄어요": "The car has stopped",
+    "천천히 빨라지는 중": "Speeding up slowly",
+    "걸쇠가 내려옴": "Catch comes down",
+    "차는 급히 느려지지만 구슬은 원래의 빠르기로 계속 가려고 해요. 차에 대해 앞으로 움직이며 비탈을 오르고 걸쇠를 들어요. 구슬은 접시와 걸쇠에서 받은 힘으로 속도가 바뀌어요. 구슬을 앞으로 당기는 새로운 힘이 생긴 것은 아니에요.": "The car slows down suddenly, but the ball tries to keep going at its original speed. It moves forward relative to the car, climbs the slope, and lifts the catch. The ball's speed changes because of the forces from the dish and the catch. No new force pulling the ball forward has appeared.",
+    "걸쇠는 톱니바퀴를 세울 뿐, 통을 바로 잠그지는 않아요. 통에 붙은 판이 더 돌면 핀이 비스듬한 홈을 따라가며 멈춤쇠를 바깥으로 밀어요. 멈춤쇠가 고정된 안쪽 톱니에 걸리면 벨트가 더 풀리지 않아요. 당기는 힘이 줄고 태엽이 조금 감으면 걸린 부품이 풀려요.": "The catch only stops the toothed wheel and does not lock the spool right away. When the plate fixed to the spool turns more, the pin follows the slanted slot and pushes the locking pawl outward. When the locking pawl catches the fixed inner teeth, the belt cannot unwind any more. When the pull gets weaker and the spring winds a little, the caught parts are released."
+  }
+}

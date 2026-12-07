@@ -1,0 +1,95 @@
+{
+  "n": 85,
+  "text": {
+    "title": "Ceiling sprinkler",
+    "where": "The small nozzles on the ceilings of schools, stores, and apartments",
+    "principle": "A glass tube filled with liquid holds up a stopper. When the hot liquid swells and breaks the glass tube, the water pressure pushes the stopper out and water comes out.",
+    "easy": "In a system that always has water in its pipe, a small glass tube holds up the stopper of the water pipe. When the hot liquid swells, the air bubble inside disappears and the pressure grows until the glass tube breaks. Then the water pushes the stopper out, hits the plate, and spreads wide. The tube breaks because of heat, not smoke, so only a head that gets hot enough opens.",
+    "parts": [
+      "Water pipe",
+      "Stopper and rubber ring",
+      "Glass tube and red liquid",
+      "Small air bubble",
+      "Frame",
+      "Tightening screw",
+      "Water spreading plate"
+    ],
+    "aka": "Closed sprinkler head, glass bulb (glass tube), deflector (water spreading plate), wet-pipe sprinkler",
+    "why": "Water comes out when there is heat, even if nobody is there, and opening the head in this model needs no electricity. Only a head that gets hot opens, so water is not sprayed over faraway places too. When a large area needs water all at once, other systems are sometimes used.",
+    "ask": [
+      {
+        "q": "Why does the glass tube break more easily once the air bubble in the red liquid disappears?",
+        "a": "Because there is almost no space left for the liquid to swell into. If the temperature keeps rising, the pressure grows a lot and breaks the glass tube."
+      },
+      {
+        "q": "When water comes out of the left head, why does it not come out of the right head?",
+        "a": "Because the right glass tube has not become hot enough to open. Each head opens on its own when it gets heat."
+      }
+    ]
+  },
+  "stages": {
+    "열리는 머리": "The head that opens",
+    "왼쪽 아래에서 뜨거운 공기가 올라와요. 두 머리 가운데 어느 쪽만 열리는지 보세요.": "Hot air rises from the lower left. Watch which of the two heads is the only one that opens.",
+    "물이 나오는 길": "Path of the water",
+    "유리관이 깨지기 전에는 물이 멈춰 있어요. 유리관, 마개, 물이 움직이는 차례를 보세요.": "Before the glass tube breaks, the water stands still. Watch the order in which the glass tube, the stopper, and the water move.",
+    "유리관 속": "Inside the glass tube",
+    "흰 공기 방울이 먼저 사라져요. 그다음 노란 화살표가 커지고 유리관이 깨지는지 보세요.": "The white air bubble disappears first. Then watch the yellow arrow grow and the glass tube break."
+  },
+  "controls": {},
+  "tags": {
+    "덜 뜨거운 머리": "Less hot head",
+    "뜨거운 공기": "Hot air",
+    "뜨거워진 머리": "Head that got hot",
+    "마개": "Stopper",
+    "물 관": "Water pipe",
+    "물 퍼뜨리는 판": "Water spreading plate",
+    "물이 마개를 미는 힘": "Water pushing the stopper",
+    "빨간 액체": "Red liquid",
+    "액체가 유리를 미는 힘": "Liquid pushing the glass",
+    "열이 나는 곳": "Where the heat is",
+    "유리관": "Glass tube",
+    "유리관이 받치는 힘": "Glass tube holding up",
+    "작은 공기 방울": "Small air bubble",
+    "조임 나사": "Tightening screw",
+    "천장의 물 관": "Water pipe in the ceiling",
+    "틀": "Frame"
+  },
+  "notes": {
+    "왼쪽 유리관의 온도(모형)": "Left glass tube temperature (model)",
+    "오른쪽 유리관의 온도(모형)": "Right glass tube temperature (model)",
+    "여는 온도의 예": "Example opening temperature",
+    "빨간 액체": "Red liquid",
+    "액체의 색": "Color of the liquid",
+    "유리관의 온도(모형)": "Glass tube temperature (model)",
+    "물": "Water"
+  },
+  "phrases": {
+    "유리관이 마개를 받침": "The glass tube holds up the stopper",
+    "68℃(빨간 액체)": "68℃ (red liquid)",
+    "물이 아니에요. 열을 받으면 잘 부푸는 액체(글리세린이나 알코올 같은 것)에 색을 넣은 것이에요. 뜨거워지면 부풀어 유리관을 안에서 밀어 깨뜨려요.": "It is not water. It is a liquid that swells easily when heated (such as glycerin or alcohol), with color added. When it gets hot, it swells and pushes on the glass tube from the inside until it breaks.",
+    "색은 유리관이 깨지는 온도의 표시예요. 주황 57℃, 빨강 68℃, 노랑 79℃, 초록 93℃, 파랑 141℃처럼 정해져 있어요.": "The color shows the temperature at which the glass tube breaks. It is set like this: orange 57℃, red 68℃, yellow 79℃, green 93℃, blue 141℃.",
+    "연기를 알아채는 장치가 아니에요. 자기 유리관이 정한 온도 가까이 뜨거워진 머리만 열려요. 옆의 머리가 열렸다고 함께 열리지는 않아요.": "It is not a device that notices smoke. Only a head that gets close to the temperature set by its own glass tube opens. A head does not open just because the head next to it opened.",
+    "스프링클러 머리에 옷걸이나 장식 등 어떤 물건도 걸거나 건드리지 마세요. 불이 나면 먼저 안전하게 대피한 다음 119에 신고해요. 승강기는 타지 마세요. 물이 나와도 남아서 불을 끄거나 구경하지 마세요.": "Do not hang or touch anything on a sprinkler head, such as a coat hanger or a decoration. If there is a fire, first get out safely, and then call 119. Do not take the elevator. Even if water comes out, do not stay to fight the fire or to watch.",
+    "관에 늘 물이 차 있는 습식의 한 예예요. 머리 쪽 관에 공기나 가스가 든 방식, 모든 머리에서 한꺼번에 물을 내는 방식도 있어요. 여는 온도와 액체의 색은 제품에 표시된 것을 따라요.": "This is one example of a wet-pipe system, where the pipe is always full of water. There are also systems with air or gas in the pipe near the head, and systems that send out water from all heads at once. The opening temperature and the liquid color follow what is marked on the product.",
+    "뜨거운 공기는 주황 점으로 나타냈고 불꽃과 연기는 그리지 않았어요. 오른쪽 머리도 충분히 뜨거워지면 열려요.": "The hot air is shown as orange dots, and flames and smoke are not drawn. The right head also opens if it gets hot enough.",
+    "물을 잠그는 일과 머리를 통째로 바꾸는 일은 짧게 줄였어요. 이런 일은 관리하는 사람에게 맡겨야 해요.": "Shutting off the water and replacing the whole head are shortened. Leave these jobs to the people who look after the building.",
+    "액체가 부풀고 공기 방울이 작아짐": "The liquid swells and the air bubble gets smaller",
+    "방울이 사라지고 압력이 커짐": "The bubble disappears and the pressure grows",
+    "물이 마개를 밀어냄": "Water pushes the stopper out",
+    "깨짐": "Broken",
+    "물이 판에 부딪혀 퍼짐": "Water hits the plate and spreads",
+    "물을 잠금": "Water shut off",
+    "관에 남은 물을 뺌": "Draining the water left in the pipe",
+    "쓴 머리를 새것으로 바꿈": "Replacing the used head with a new one",
+    "교체 중": "Being replaced",
+    "물을 다시 채움": "Refilling with water",
+    "유리관이 깨짐": "The glass tube breaks",
+    "흐르지 않음": "Not flowing",
+    "물은 마개를 아래로 밀고, 유리관은 마개를 받쳐요. 유리관이 깨지면 물이 마개를 밀어내요. 그다음 물이 판에 부딪혀 넓게 퍼져요.": "The water pushes the stopper down, and the glass tube holds the stopper up. When the glass tube breaks, the water pushes the stopper out. Then the water hits the plate and spreads wide.",
+    "유리관과 관의 앞쪽을 잘랐어요. 유리 조각은 작게 줄여 바로 사라지게 했어요. 마개가 나가는 길과 물의 양은 실제와 달라요.": "The front of the glass tube and the pipe are cut away. The glass pieces are made small and vanish right away. The path of the stopper and the amount of water are different from real life.",
+    "흐름": "Flowing",
+    "나머지 물이 떨어짐": "The rest of the water falls",
+    "액체가 부풀면 방울 속 공기가 눌리고 액체에 녹아 방울이 사라져요. 이제 남은 공간이 없어서 더 부푸는 액체의 압력이 크게 높아져요. 그 힘으로 유리관이 깨져요.": "When the liquid swells, the air in the bubble is squeezed and dissolves into the liquid, so the bubble disappears. Now there is no space left, so the pressure of the liquid, which swells even more, rises a lot. That force breaks the glass tube.",
+    "방울이 ≈59℃에서 사라지고 68℃에서 깨지는 것은 화면을 위한 값이에요. 조임 나사도 유리관을 미리 눌러 마개를 막아요. 화살표의 길이는 실제 힘의 크기가 아니에요.": "The bubble disappearing at ≈59℃ and the tube breaking at 68℃ are values chosen for the screen. The tightening screw also presses on the glass tube in advance to block the stopper. The length of an arrow is not the real size of the force."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "n": 81,
+  "text": {
+    "title": "Escalator stairs",
+    "where": "Subway stations and department stores",
+    "principle": "On each stair, a chain wheel and a trailing wheel roll on different rails. By matching the shapes of the two rails, the top face stays level during the ride. On the slope the stairs form steps, and where people get on and off they are flat.",
+    "easy": "One stair has a chain wheel joined to the chain and a trailing wheel behind it. The two wheels roll on different rails. In this model the two rails run side by side on the slope, and at the top and bottom ends the rail of the trailing wheel is set lower. So the top face of the stair stays level during the ride. At the end, the stair flips over and comes back down.",
+    "parts": [
+      "Stair plate and front face",
+      "Chain wheel",
+      "Trailing wheel",
+      "Chain wheel rail",
+      "Trailing wheel rail",
+      "Pulling chain",
+      "Drive gear and motor",
+      "Comb plate",
+      "Handrail belt"
+    ],
+    "aka": "Escalator step, step chain (the chain that pulls the stairs), step roller (chain wheel), trailer roller (trailing wheel), comb (comb plate)",
+    "why": "If only one pair of wheels is used, the stair easily tilts forward or back. If two pairs of wheels ride on different rails, the top face can be kept level even on the slope. At the end, the stair is flipped over along the rails so the same stair can be used again.",
+    "ask": [
+      {
+        "q": "Does the distance between the two wheels change while going up the slope?",
+        "a": "No. The two wheels are on the same stair, so the distance is always the same. In this model the two rails keep the wheels in the same direction, so the top face stays level."
+      },
+      {
+        "q": "In this model, what happens if the two rails at the flat end are set at the same height?",
+        "a": "The chain wheel is higher than the trailing wheel on the stair, so the top face would tilt. That is why the rail of the trailing wheel must be set lower."
+      }
+    ]
+  },
+  "stages": {
+    "타고 올라가기": "Riding up",
+    "평평하게 나온 계단이 비탈에서는 층이 져요. 꼭대기에서는 다시 평평해져 빗살판으로 들어가요.": "Stairs that come out flat form steps on the slope. At the top they become flat again and go into the comb plate.",
+    "속을 한 바퀴": "One loop inside",
+    "초록 계단이 한 바퀴 도는 것을 보세요. 사람이 타지 않는 아래쪽에서는 뒤집혀 돌아와요.": "Watch the green stair go around one loop. On the lower side where nobody rides, it comes back upside down.",
+    "계단 하나 따라가기": "Following one stair",
+    "노란 선은 파란 바퀴와 주황 바퀴를 이어요. 길이는 늘 같고, 레일이 선의 방향을 정해요.": "The yellow line joins the blue wheel and the orange wheel. Its length is always the same, and the rails decide the direction of the line.",
+    "두 레일의 높이": "Heights of the two rails",
+    "왼쪽 평평한 곳에서는 두 레일의 높이가 달라요. 비탈에서는 거의 같은 높이로 나란해져요.": "On the flat part at the left, the two rails are at different heights. On the slope they run side by side at almost the same height."
+  },
+  "controls": {},
+  "tags": {
+    "계단": "Stair",
+    "계단 앞면": "Stair front face",
+    "계단 윗면": "Stair top face",
+    "구동 톱니바퀴": "Drive gear",
+    "끄는 사슬": "Pulling chain",
+    "나란한 두 레일": "Two rails side by side",
+    "따라가는 바퀴": "Trailing wheel",
+    "따라가는 바퀴 레일": "Trailing wheel rail",
+    "레일 사이가 넓음": "Wide gap between rails",
+    "모터": "Motor",
+    "비상 정지 단추": "Emergency stop button",
+    "빗살판": "Comb plate",
+    "사슬 바퀴": "Chain wheel",
+    "사슬 바퀴 레일": "Chain wheel rail",
+    "손잡이 띠": "Handrail belt",
+    "아래쪽 톱니바퀴": "Lower gear"
+  },
+  "notes": {
+    "초록 계단": "Green stair",
+    "계단과 손잡이의 빠르기": "Speed of the stairs and handrail",
+    "두 바퀴 사이의 거리": "Distance between the two wheels",
+    "윗면의 기울기": "Tilt of the top face",
+    "레일의 높이 차": "Height difference of the rails",
+    "타는 동안 계단 윗면": "Stair top face during the ride"
+  },
+  "phrases": {
+    "윗면이 수평인 채 올라감": "Going up with the top face level",
+    "계단의 위쪽에는 사슬에 이어진 바퀴가, 아래쪽에는 따라가는 바퀴가 있어요. 서로 다른 레일을 굴러서 비탈에서도 윗면을 수평으로 유지해요.": "On the upper part of the stair there is the wheel joined to the chain, and on the lower part there is the trailing wheel. They roll on different rails, so the top face stays level even on the slope.",
+    "노란 선 안에 서고 손잡이를 잡으세요. 걷거나 뛰지 마세요. 풀린 신발 끈, 부드러운 신발, 긴 옷자락이 틈에 끼지 않게 조심하세요. 손이나 발을 빗살판에 가까이 대지 마세요.": "Stand inside the yellow line and hold the handrail. Do not walk or run. Be careful that loose shoelaces, soft shoes, and long clothes do not get caught in the gaps. Do not put your hands or feet near the comb plate.",
+    "사람이 다치거나 끼이면 주위에 알리고 비상 정지 단추를 누르세요. 위급하지 않을 때는 누르지 마세요.": "If someone is hurt or caught, tell the people around you and press the emergency stop button. Do not press it when it is not an emergency.",
+    "비탈을 짧게, 계단을 크게 그렸어요. 끝에서 계단이 돌며 솟는 만큼 바닥판을 높게 했어요. 실제로는 빗살판과 계단 높이를 더 잘 맞춰요. 빗살판에 걸린 물건을 알아채는 스위치가 있는 제품도 있지만 이 그림에서는 뺐어요.": "The slope is drawn short and the stairs are drawn big. The floor plate is made higher by as much as the stair rises while turning at the end. In real life the comb plate and the stair height are matched better. Some products have a switch that notices an object caught in the comb plate, but it is left out of this picture.",
+    "손잡이 띠는 계단과 같은 빠르기로 움직이게 만들어요. 실제로는 닳거나 미끄러져 조금 다를 수 있어요. 손잡이를 움직이는 장치는 생략했어요.": "The handrail belt is made to move at the same speed as the stairs. In real life it may be a little different because of wear or slipping. The device that moves the handrail is left out.",
+    "평평한 곳": "Flat part",
+    "레일을 따라 뒤집히는 중": "Flipping over along the rails",
+    "뒤집혀 돌아오는 중": "Coming back upside down",
+    "사슬은 파란 바퀴의 축을 끌고 주황 바퀴는 따라가요. 끝에서는 안내 레일이 계단을 천천히 뒤집어 아래쪽 길로 보내요.": "The chain pulls the axle of the blue wheel and the orange wheel follows. At the end, the guide rail slowly flips the stair over and sends it down the lower path.",
+    "늘 같음": "Always the same",
+    "노란 선의 양 끝에는 두 바퀴의 중심이 있어요. 거리는 바뀌지 않지만 레일이 두 중심의 높이를 바꾸면 계단도 기울어요. 타는 동안에는 선의 방향이 그대로예요.": "At the two ends of the yellow line are the centers of the two wheels. The distance does not change, but if the rails change the heights of the two centers, the stair tilts. During the ride the direction of the line stays the same.",
+    "두 바퀴의 높이와 레일의 간격은 제품마다 달라요. 어떤 구조는 비탈에서 두 레일을 더 벌리고 끝에서 거의 한 줄로 모아요.": "The heights of the two wheels and the gap between the rails differ from product to product. Some designs spread the two rails wider on the slope and bring them almost into one line at the end.",
+    "노란 선과 보라색 표시는 설명하려고 그린 거예요. 바퀴가 스스로 도는 모습은 생략했어요. 바퀴를 누르는 위쪽 레일, 사슬을 당기는 장치와 브레이크도 뺐어요.": "The yellow line and the purple marks are drawn just to explain. The wheels turning on their own is left out. The upper rail that presses on the wheels, the device that tensions the chain, and the brake are also left out.",
+    "180°(뒤집힘)": "180° (upside down)",
+    "평평한 곳에서 크고 비탈에서는 거의 0": "Big on the flat part and almost 0 on the slope",
+    "늘 수평": "Always level",
+    "계단을 기울이지 않으려면 두 바퀴가 늘 같은 방향과 거리만큼 떨어져야 해요. 이 모형에서는 끝에서 주황 레일을 낮추고, 비탈에서는 두 레일을 나란히 놓아요.": "To keep the stair from tilting, the two wheels must always be apart in the same direction and by the same distance. In this model the orange rail is lowered at the ends, and on the slope the two rails are placed side by side."
+  }
+}

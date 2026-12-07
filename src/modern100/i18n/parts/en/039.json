@@ -1,0 +1,82 @@
+{
+  "n": 39,
+  "text": {
+    "title": "Turbocharger",
+    "where": "Engines of cars, trucks, and ships",
+    "principle": "The energy of the exhaust gas turns one blade wheel. Another blade wheel on the same shaft squeezes fresh air so that more of it goes into the engine.",
+    "easy": "The hot exhaust gas from the engine turns a blade wheel. A blade wheel on the other end of the same shaft squeezes fresh air. The squeezed air gets hot, so it is cooled in an intercooler before it enters the engine. With more air, the engine can burn more fuel. But the pressure on the exhaust side goes up, so it is not free.",
+    "parts": [
+      "Exhaust-side blade wheel",
+      "Intake-side blade wheel",
+      "Connecting shaft",
+      "Shaft bearing",
+      "Two snail-shaped housings",
+      "Intercooler",
+      "Engine"
+    ],
+    "aka": "Turbocharger, turbine (the wheel the exhaust gas turns), compressor (the wheel that squeezes air)",
+    "why": "If you squeeze air in, even an engine of the same size can burn more fuel. Cooling the squeezed air lets you fit more air into the same space. Because the wheel is not driven directly by the engine's shaft, it can be harder for the engine to push the exhaust gas out.",
+    "ask": [
+      {
+        "q": "Which part of each blade wheel do the exhaust gas and the fresh air enter?",
+        "a": "The exhaust gas enters around the edge of its wheel, and the fresh air enters at the center. When they leave, they go the opposite ways."
+      },
+      {
+        "q": "Why does the squeezed air pass through a cooler instead of going straight to the engine?",
+        "a": "Squeezing makes air hot. If it is cooled in the intercooler, the engine can take in air that is packed more tightly."
+      }
+    ]
+  },
+  "stages": {
+    "공기의 전체 길": "Whole air path",
+    "새 공기가 눌리고 냉각기를 지나 엔진으로 가요. 빨간 배기가스는 다른 길로 바퀴를 돌려요.": "Fresh air is squeezed, passes the cooler, and goes to the engine. The red exhaust gas takes another path and turns a wheel.",
+    "같은 축의 두 바퀴": "Two wheels on one shaft",
+    "주황 바퀴와 파랑 바퀴는 같은 축에 있어요. 노란 축의 표시를 보며 두 바퀴가 함께 도는지 보세요.": "The orange wheel and the blue wheel are on the same shaft. Watch the yellow mark on the shaft to see that both wheels turn together.",
+    "날개와 흐름": "Blades and flow",
+    "둘 다 같은 쪽에서 본 그림이에요. 배기가스는 가운데로, 새 공기는 둘레로 나가는지 비교하세요.": "Both are seen from the same side. Compare how the exhaust gas leaves toward the center and the fresh air leaves toward the edge."
+  },
+  "controls": {},
+  "tags": {
+    "가운데로 나감": "Leaves at center",
+    "가운데로 들어옴": "Enters at center",
+    "나가는 배기가스": "Exhaust gas going out",
+    "둘레로 나감": "Leaves at edge",
+    "둘레로 들어감": "Enters at edge",
+    "들어오는 새 공기": "Fresh air coming in",
+    "뜨거워진 압축 공기": "Hot compressed air",
+    "배기 쪽 날개 바퀴": "Exhaust-side blade wheel",
+    "배기 쪽 달팽이 통": "Exhaust-side snail housing",
+    "배기가스": "Exhaust gas",
+    "새 공기": "Fresh air",
+    "식은 압축 공기": "Cooled compressed air",
+    "엔진": "Engine",
+    "이음 축": "Connecting shaft",
+    "중간 냉각기": "Intercooler",
+    "축 받침": "Shaft bearing",
+    "흡기 쪽 날개 바퀴": "Intake-side blade wheel",
+    "흡기 쪽 달팽이 통": "Intake-side snail housing"
+  },
+  "notes": {
+    "두 바퀴의 연결": "Link between the two wheels",
+    "도는 방향": "Turning direction",
+    "뜨거워진 압축 공기": "Hot compressed air",
+    "날개 수": "Number of blades",
+    "빨간 화살표": "Red arrow",
+    "초록 화살표": "Green arrow"
+  },
+  "phrases": {
+    "같은 축으로 이어짐": "Joined by the same shaft",
+    "둘 다 같은 방향": "Both turn the same way",
+    "중간 냉각기를 지나 엔진으로 감": "Goes through the intercooler to the engine",
+    "압축된 공기는 뜨거워져요. 중간 냉각기는 바깥 공기로 열을 내보내고 눌린 공기를 더 촘촘하게 해 엔진으로 보내요.": "Compressed air gets hot. The intercooler gives the heat to the outside air, makes the squeezed air denser, and sends it to the engine.",
+    "실제보다 크고 아주 느리게 그렸어요. 날개는 앞뒤로 비틀린 부분을 빼고 여덟 장으로 줄였어요. 두 바퀴를 나란히 놓은 단면도 모두 흡기 쪽에서 본 거예요.": "It is drawn bigger than real and very slowly. The blades are reduced to eight, without the twist from front to back. The cross-section with the two wheels side by side is also seen from the intake side.",
+    "배기가스를 바퀴에 보내는 우회 밸브는 뺐어요. 실제로는 이 밸브로 가스 일부를 다른 길로 보내 바퀴가 너무 빨라지는 것을 막을 수 있어요.": "The bypass valve for the exhaust gas going to the wheel is left out. In real life, this valve can send part of the gas along another path to keep the wheel from spinning too fast.",
+    "배기 쪽의 압력이 높아지면 엔진이 가스를 내보내는 일이 늘 수 있어요. 점의 간격과 빠르기는 실제 압력을 재는 숫자가 아니에요. 축 받침의 기름과 엔진 속은 뺐어요.": "When the pressure on the exhaust side goes up, the engine may have to work more to push the gas out. The spacing and speed of the dots are not numbers that measure real pressure. The oil in the shaft bearing and the inside of the engine are left out.",
+    "배기가스가 한쪽 바퀴를 돌리면 축을 따라 반대쪽 바퀴도 돌아 새 공기를 눌러요. 배기 쪽의 압력도 올라가므로 에너지를 공짜로 얻는 것은 아니에요.": "When the exhaust gas turns one wheel, the wheel on the other end of the shaft turns too and squeezes fresh air. The pressure on the exhaust side also goes up, so the energy is not free.",
+    "실제보다 크고 아주 느리게 그렸어요. 앞쪽을 잘라 낸 그림이라, 통 속을 도는 나머지 흐름은 2단계에서 봐요. 날개는 앞뒤로 비틀린 부분을 빼고 여덟 장으로 줄였어요.": "It is drawn bigger than real and very slowly. The front is cut away in this picture, so you can see the rest of the flow circling inside the housing in step 2. The blades are reduced to eight, without the twist from front to back.",
+    "각 바퀴에 8장(모형)": "8 on each wheel (model)",
+    "배기가스가 날개를 미는 힘": "Force of exhaust gas on the blades",
+    "날개가 공기를 미는 힘": "Force of the blades on the air",
+    "두 바퀴는 같은 방향으로 돌아요. 배기가스는 둘레에서 가운데로, 새 공기는 가운데에서 둘레로 가며, 날개는 흐름에 맞게 휘어 있어요.": "Both wheels turn the same way. The exhaust gas goes from the edge to the center, and the fresh air goes from the center to the edge. The blades are curved to fit the flow."
+  }
+}

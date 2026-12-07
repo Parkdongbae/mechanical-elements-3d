@@ -1,0 +1,117 @@
+{
+  "n": 78,
+  "text": {
+    "title": "Container twist lock",
+    "where": "Shipping containers at ports, container trucks",
+    "principle": "Put the long lock head into the long hole of a container corner fitting and turn it 90 degrees. The shoulders of the head catch on the inside of the plate around the hole, so it cannot come out.",
+    "easy": "At the top of the four corners of a container there are steel fittings with a long hole. Put the lock head attached to the crane frame into the hole, lined up with it, and turn it 90 degrees. The head catches. When all four corners are locked, the container is lifted. When containers are stacked, another lock with heads on the top and bottom is sometimes put between them.",
+    "parts": [
+      "Corner fitting",
+      "Long hole",
+      "Neck and head of the lock",
+      "Turning bar",
+      "Lifting frame of the crane",
+      "Lock indicator"
+    ],
+    "aka": "Twist lock, corner casting (the fitting on a container corner), spreader (the lifting frame of a crane)",
+    "why": "Tying a rope to each container separately takes a long time, and the ways of tying can differ. With corner holes of the same shape, four locks can be put in and turned quickly to lift. But you must always check that all four corners are locked.",
+    "ask": [
+      {
+        "q": "Why does the head not come out of the hole when it is turned 90 degrees?",
+        "a": "Because the long side of the head crosses the narrow side of the hole. Both shoulders catch on the inside surface around the hole."
+      },
+      {
+        "q": "Is it OK to unlock the locks while the container is in the air?",
+        "a": "No. First put the container down on the ground, then lower the frame a little more to remove the force on the locks."
+      }
+    ]
+  },
+  "stages": {
+    "컨테이너 들기": "Lifting the container",
+    "네 표시가 모두 초록이 된 다음에만 컨테이너를 들어요. 바닥에 닿은 뒤에는 순서를 거꾸로 해요.": "Lift the container only after all four indicators turn green. After it touches the ground, do the steps in reverse order.",
+    "구멍 속 잠금쇠": "Lock in the hole",
+    "머리가 돈 다음 어깨가 윗판의 안쪽 면에 닿는 것을 보세요. 그때부터 컨테이너가 올라가요.": "Watch the shoulders touch the inside surface of the top plate after the head has turned. From then on the container goes up.",
+    "나란히와 엇갈림": "Lined up and crossed",
+    "노란 선은 원래 구멍의 테두리예요. 나란한 머리는 선 안에 들어가고, 돌린 머리는 밖으로 나와요.": "The yellow line is the edge of the hole. A lined-up head fits inside the line, and a turned head sticks out past it."
+  },
+  "controls": {
+    "돌림 머리의 각": "Angle of the turning head",
+    "높이 틀의 높이": "Height of the lifting frame",
+    "넣기": "Insert",
+    "잠그기": "Lock",
+    "들기": "Lift"
+  },
+  "tags": {
+    "구멍의 테두리": "Edge of the hole",
+    "길쭉한 구멍": "Long hole",
+    "돌리는 힘": "Turning force",
+    "돌림 막대": "Turning bar",
+    "들어 올리는 틀": "Lifting frame",
+    "머리가 미는 힘": "Push by the head",
+    "모서리 쇠": "Corner fitting",
+    "모서리 쇠의 윗면": "Top plate of the fitting",
+    "쇠줄": "Steel cable",
+    "잠금 표시": "Lock indicator",
+    "잠금쇠 머리": "Lock head",
+    "잠금쇠의 목": "Lock neck",
+    "컨테이너": "Container",
+    "크레인 받침틀": "Crane support frame"
+  },
+  "notes": {
+    "잠긴 곳": "Locked corners",
+    "순서": "Order",
+    "틀 멈춤": "Frame stopped",
+    "머리가 돈 각": "Angle the head turned",
+    "어깨와 윗판의 안쪽 면": "Shoulders and inside of the top plate",
+    "머리 잠김": "Head locked in place",
+    "잠금 부족": "Not fully locked",
+    "머리와 구멍": "Head and hole"
+  },
+  "phrases": {
+    "곳 /": "of",
+    "곳": "corners",
+    "위에서 기다림": "Waiting above",
+    "네 머리가 모두 걸려야 컨테이너를 들 수 있어요. 바닥에 내려놓고 틀을 조금 더 내리면 머리에 걸린 힘이 없어져요. 그다음에만 머리를 풀어요.": "The container can be lifted only when all four heads are caught. When it is put on the ground and the frame is lowered a little more, the force on the heads goes away. Only then are the heads released.",
+    "들어 올린 컨테이너 아래에 들어가지 마세요. 작업하는 곳에도 들어가지 마세요. 컨테이너나 잠금쇠가 떨어지면 크게 다칠 수 있어요.": "Do not go under a lifted container. Do not enter the work area either. If a container or a lock falls, you can be badly hurt.",
+    "무게가 걸려 있을 때는 머리가 돌지 않게 막는 장치가 있는 틀도 있어요. 틀이 컨테이너에 닿고 머리가 다 들어갔는지 핀이나 감지 장치로 확인하기도 해요. 이 모형에서는 이 장치를 빼고 안전한 순서만 보여요. 실제 장치를 손으로 풀지 마세요.": "Some frames have a device that stops the heads from turning while weight is on them. Pins or sensors may also check that the frame is touching the container and the heads are fully in. This model leaves out these devices and shows only the safe order. Do not release a real device by hand.",
+    "쌓을 때는 위아래에 머리가 있는 다른 잠금쇠를 사이에 끼우기도 해요. 이 모형은 크레인 틀에 붙은 잠금쇠만 보여요. 컨테이너와 크레인을 줄이고 모서리 쇠를 크게 그렸어요. 쇠줄을 감는 장치는 뺐어요.": "When stacking, another lock with heads on the top and bottom is sometimes put between containers. This model shows only the locks attached to the crane frame. The container and crane are made smaller and the corner fitting is drawn big. The device that winds the steel cable is left out.",
+    "틀을 내림": "Lowering the frame",
+    "틀이 모서리 쇠에 닿음": "The frame touches the corner fitting",
+    "네 머리를 함께 돌림": "Turning all four heads together",
+    "네 귀가 모두 잠겼는지 확인": "Checking that all four corners are locked",
+    "어깨가 닿을 때까지 틀을 올림": "Raising the frame until the shoulders touch",
+    "컨테이너를 들어 올림": "Lifting the container",
+    "들고 있음: 풀지 않음": "Holding it up: do not unlock",
+    "컨테이너를 내림": "Lowering the container",
+    "틀을 조금 더 내려 힘을 뺌": "Lowering the frame a little more to remove the force",
+    "힘이 빠졌는지 확인": "Checking that the force is gone",
+    "네 머리를 되돌림": "Turning all four heads back",
+    "네 귀가 모두 풀렸는지 확인": "Checking that all four corners are unlocked",
+    "틀을 올림": "Raising the frame",
+    "다음 작업을 기다림": "Waiting for the next job",
+    "머리가 구멍을 지나는 중": "The head is passing through the hole",
+    "머리를 나란히 넣고, 틀을 내려 앉히고, 90° 돌려 잠근 뒤에 올려요. 내려놓아 힘이 빠진 뒤에만 풀어요.": "Put the heads in lined up, lower the frame until it sits, turn 90° to lock, then lift. Unlock only after the container is put down and the force is gone.",
+    "머리를 넣어 앉힘: 나란함": "Heads in and seated: lined up",
+    "나란한 머리가 구멍 위에 있음": "Lined-up heads are above the holes",
+    "엇갈린 머리가 구멍 위에서 멈춤": "Crossed heads stopped above the holes",
+    "머리가 엇갈려 있어 구멍에 들어가지 못해요. 머리를 나란히 돌린 뒤에 내려요.": "The heads are crossed, so they cannot go into the holes. Turn the heads to line up, then lower.",
+    "엇갈린 머리가 구멍 위에 있음": "Crossed heads are above the holes",
+    "머리가 도는 중": "The heads are turning",
+    "네 귀가 잠김: 아직 들지 않음": "All four corners locked: not lifted yet",
+    "컨테이너를 들고 있음: 풀지 않음": "Holding the container up: do not unlock",
+    "걸려 있지 않음": "Not caught",
+    "머리는 들어간 다음에 목을 중심으로 돌아요. 틀을 조금 올리면 머리 양쪽의 어깨가 윗판의 안쪽 면에 닿아요. 어깨가 윗판을 위로 밀어 컨테이너를 들어요.": "After the head goes in, it turns around the neck. When the frame is raised a little, the shoulders on both sides of the head touch the inside surface of the top plate. The shoulders push the plate up and lift the container.",
+    "모서리 쇠와 틀의 앞쪽 절반을 잘랐어요. 모양과 두께를 단순하게 바꾸고 옆 구멍을 뺐어요. 어깨의 틈과 움직인 거리를 크게 했어요. 힘은 걸린 면 전체에 나뉘어 작용해요. 돌림 막대와 청록 화살표는 기름 장치가 머리를 돌리는 것을 나타내요.": "The front half of the corner fitting and the frame is cut away. The shape and thickness are simplified and the side holes are left out. The gap at the shoulders and the distance moved are made bigger. The force is spread over the whole surface that catches. The turning bar and the teal arrow show an oil-powered device turning the head.",
+    "틈이 있어 무게를 받지 않음": "There is a gap, so no weight is carried",
+    "닿아 무게를 받음": "Touching and carrying the weight",
+    "머리가 구멍 속에 있거나 어깨가 윗판에 닿아 있어요. 틀을 끝까지 내려 틈이 생긴 뒤에만 머리를 돌려요.": "The head is in the hole or the shoulders are touching the top plate. Turn the head only after the frame is lowered all the way and a gap appears.",
+    "컨테이너가 들려 무게가 걸려 있어요. 바닥에 내려놓고 틀을 더 내려 힘이 빠진 뒤에만 머리를 돌려요.": "The container is lifted and its weight is on the locks. Turn the head only after the container is put on the ground and the frame is lowered more so the force is gone.",
+    "머리가 중간 각도에 멈춤": "The head stopped at a middle angle",
+    "머리가 끝까지 돌지 않아 표시가 초록이 아니에요. 이렇게 들면 안 돼요. 네 귀가 모두 잠긴 뒤에 들어요.": "The head has not turned all the way, so the indicator is not green. Do not lift like this. Lift only after all four corners are locked.",
+    "나란함: 지나갈 수 있음": "Lined up: can pass through",
+    "나란한 머리는 구멍의 긴 쪽과 좁은 쪽보다 모두 작아서 지나가요. 90° 돌리면 머리의 긴 쪽이 구멍의 좁은 쪽보다 길어서 걸려요. 목은 구멍보다 좁아서 자유롭게 돌 수 있어요.": "A lined-up head is smaller than both the long side and the narrow side of the hole, so it passes through. When turned 90°, the long side of the head is longer than the narrow side of the hole, so it catches. The neck is narrower than the hole, so it can turn freely.",
+    "앞쪽 윗판과 위의 틀을 떼었어요. 노란 선의 앞쪽에는 실제로도 윗판이 있어요. 머리는 틀에 매달려 움직여요.": "The front top plate and the frame above are removed. In real life there is a top plate in front of the yellow line too. The head hangs from the frame and moves with it.",
+    "도는 중: 틀을 올리지 않음": "Turning: do not raise the frame",
+    "엇갈림: 빠지지 않음": "Crossed: will not come out"
+  }
+}

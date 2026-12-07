@@ -1,0 +1,64 @@
+{
+  "n": 17,
+  "text": {
+    "title": "Combination lock",
+    "where": "A lock on a bicycle or a locker that you open by setting numbers",
+    "principle": "Each number wheel has one groove. Only when all the grooves line up in one row can the bumps on the latch bar pass through.",
+    "easy": "The latch bar has several bumps, and each number wheel has exactly one groove on its inside. If a number is wrong, the wall of that wheel blocks the bump. When all the numbers are right, the grooves line up in one row and the bar slides right out.",
+    "parts": ["Number wheel", "Groove inside the wheel", "Latch bar", "Bump on the bar", "Lock body"],
+    "aka": "Dial lock, combination lock (number wheel type)",
+    "why": "With a key lock you have to carry the key, and if you lose it you cannot open the lock. A combination lock can be opened without a key if you remember the numbers. Each extra wheel makes the number of possible combinations 10 times larger.",
+    "ask": [
+      {
+        "q": "The grooves of three wheels are lined up, but the bar still does not come out. Why?",
+        "a": "The wall of the one remaining wheel blocks a bump. All four grooves must line up in one row before all the bumps can pass."
+      },
+      {
+        "q": "Why must you scramble the numbers after putting the bar back in?",
+        "a": "Right after the bar is put in, the grooves are still lined up in one row, so pulling it makes it come out again. The lock only locks when you turn the wheels so that the walls block the bumps."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "빨간 맞춤 선에 온 숫자를 보세요. 번호가 하나라도 틀리면 막대가 빠지지 않아요.": "Look at the numbers on the red alignment line. If even one number is wrong, the bar will not come out.",
+    "속 보기": "Look inside",
+    "주황 돌기 오른쪽에 홈이 오는지 보세요. 네 홈이 모두 위로 오면 막대가 빠져요.": "Check whether a groove is at the right of each orange bump. When all four grooves are at the top, the bar comes out.",
+    "홈과 돌기": "Groove and bump",
+    "바퀴 1의 옆면이에요. 홈이 돌기와 같은 자리에 오면 돌기가 홈을 지나가요.": "This is the side face of wheel 1. When the groove is at the same place as the bump, the bump passes through the groove."
+  },
+  "controls": {},
+  "tags": {
+    "걸쇠 막대": "Latch bar",
+    "막대의 돌기": "Bump on the bar",
+    "맞춤 선": "Alignment line",
+    "바퀴 안쪽 홈": "Groove inside wheel",
+    "숫자 바퀴": "Number wheel",
+    "자물쇠 통": "Lock body"
+  },
+  "notes": {
+    "맞춤 선의 숫자": "Numbers on the alignment line",
+    "한 줄로 선 홈": "Grooves in one row",
+    "막대": "Bar"
+  },
+  "phrases": {
+    "개 /": "of",
+    "4개": "4 grooves",
+    "끼워짐": "Inserted",
+    "잠김": "Locked",
+    "막대의 돌기는 바퀴의 홈으로만 지나갈 수 있어요. 바퀴 하나만 틀려도 그 바퀴의 벽이 돌기를 막아요. 홈이 모두 한 줄로 서야 막대가 빠져요.": "A bump on the bar can only pass through a groove in a wheel. If even one wheel is wrong, the wall of that wheel blocks the bump. The bar comes out only when all the grooves line up in one row.",
+    "바퀴와 돌기, 틈을 크게 그렸어요. 바퀴가 숫자마다 딸깍 멈추게 하는 용수철과 바퀴를 붙드는 턱은 생략했어요.": "The wheels, bumps and gaps are drawn bigger than in real life. The spring that makes each wheel click at every number, and the ledge that holds the wheels, are left out.",
+    "양쪽의 줄은 짧게 잘라 그렸고, 막대가 빠질 때 끝을 조금 남겼어요. 번호 2749는 예로 정한 것이에요.": "The cables on both sides are drawn cut short, and a little of the end is left when the bar comes out. The number 2749 was chosen as an example.",
+    "고리 모양과 속 구조는 제품마다 달라요. 바퀴의 홈과 막대의 돌기가 직접 만나는 자물쇠를 골랐어요.": "The shape of the loop and the inside structure differ from product to product. This one is a lock where the grooves of the wheels and the bumps of the bar meet directly.",
+    "움직이는 중": "Moving",
+    "당겨 보는 중": "Trying to pull it out",
+    "막힘": "Blocked",
+    "바퀴를 맞추는 중": "Lining up the wheels",
+    "막대를 빼는 중": "Pulling the bar out",
+    "빠짐": "Out",
+    "열림": "Open",
+    "막대를 끼우는 중": "Putting the bar in",
+    "번호를 흩뜨리는 중": "Scrambling the numbers",
+    "바퀴마다 홈의 자리가 달라서 정답 숫자도 달라요. 막대를 끼우면 돌기가 바퀴 사이의 빈 곳에 있어서, 바퀴가 자유롭게 돌아요.": "The groove is in a different place on each wheel, so the right number is different too. When the bar is put in, the bumps sit in the empty spaces between the wheels, so the wheels turn freely."
+  }
+}
