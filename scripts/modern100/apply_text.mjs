@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const file = join(root, 'public', 'modern100', 'catalog.json');
 const nums = process.argv.slice(2).map(Number);
-if (nums.length === 0 || nums.some((n) => !Number.isInteger(n) || n < 1 || n > 100)) {
+if (nums.length === 0 || nums.some((n) => !Number.isInteger(n) || n < 1 || n > 150)) {
   console.error('사용: node scripts/modern100/apply_text.mjs <번호 1~100> [번호 ...]');
   process.exit(2);
 }

@@ -198,7 +198,7 @@ export class HUD {
     });
     panel.querySelector('.set-reset')?.addEventListener('click', () => {
       panel.classList.add('hidden');
-      this.confirm('모든 진행도를 지울까요?', '미션의 진행도와 507 기계 운동·요즘 기계 100에서 본 기록이 지워져요. 되돌릴 수 없어요.', '초기화', () => this.callbacks.onResetAll());
+      this.confirm('모든 진행도를 지울까요?', '미션의 진행도와 507 기계 운동·요즘 기계 150에서 본 기록이 지워져요. 되돌릴 수 없어요.', '초기화', () => this.callbacks.onResetAll());
     });
   }
 

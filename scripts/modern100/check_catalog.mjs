@@ -46,7 +46,7 @@ if (!Array.isArray(data)) {
   process.exit(1);
 }
 
-if (data.length !== 100) problems.push(`항목 개수가 100이 아님: ${data.length}개`);
+if (data.length !== 150) problems.push(`항목 개수가 150이 아님: ${data.length}개`);
 
 // 항목별 검사
 const titleSeen = new Map(); // title 중복 확인용
@@ -74,6 +74,8 @@ for (const [i, item] of data.entries()) {
   if (!CATS.includes(cat)) {
     problems.push(`${id} cat이 허용 값이 아님: ${JSON.stringify(cat)}`);
   } else if (cat !== lastCat) {
+    // 101번부터는 같은 분류 차례가 한 번 더 나온다
+    if (item.n === 101) catsSeen.clear();
     if (catsSeen.has(cat)) problems.push(`${id} cat ${cat} 블록이 떨어져 다시 등장`);
     catsSeen.add(cat);
     lastCat = cat;

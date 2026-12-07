@@ -1,8 +1,10 @@
-// 「요즘 기계 100」 화면 언어 — 화면 문구(6개 언어 자리) + 번호별 → 공용 순서로 찾는 3D 이름표·수치 사전(계획서 6-5).
-// 지금은 한국어만 만들어져 있다. 번역이 없는 언어를 고르면 한국어로 보여 주고 「번역 준비 중」을 알린다.
+// 「요즘 기계 150」 화면 언어 — 화면 문구(6개 언어 자리) + 번호별 → 공용 순서로 찾는 3D 이름표·수치 사전(계획서 6-5).
+// 화면 문구는 한국어와 영어가 있다. 번역이 없는 언어나 번호는 한국어로 보여 주고 「번역 준비 중」을 알린다.
 // 사전 파일: src/modern100/i18n/<lang>.json
 //   { "common":  { "tags": {한글: 번역}, "notes": {…}, "phrases": {…} },
-//     "models":  { "1": { "tags": {…}, "notes": {…}, "phrases"?: {…}, "stages": {한글: 번역}, "controls": {한글: 번역} }, … } }
+//     "models":  { "1": { "tags": {…}, "notes": {…}, "phrases"?: {…}, "stages": {한글: 번역}, "controls": {한글: 번역(조작 이름·단추·단위)},
+//                          "text": { "title", "where", "principle", "easy", "parts": [], "aka", "why", "ask": [{ "q", "a" }] } }, … } }
+// text(제목과 설명)가 있는 번호를 번역이 끝난 것으로 본다.
 // 찾는 차례: 그 번호의 사전 → common. 파일이 없거나 비어 있어도 빈 사전으로 동작한다.
 // 507 사전(src/mm507/i18n)과 완전히 따로다. 고른 언어만 settings.mmLang 로 507 과 함께 쓴다.
 
@@ -19,31 +21,36 @@ export interface ModernCat {
   /** 계획서 3절의 번호 범위 */
   from: number;
   to: number;
+  /** 150으로 넓히며 더한 둘째 번호 범위(docs/modern150-plan.md 2절) */
+  from2: number;
+  to2: number;
 }
 
-export const MD_TOTAL = 100;
+export const MD_TOTAL = 150;
 
 export const MD_CATS: ModernCat[] = [
-  { id: 'home', from: 1, to: 11 },
-  { id: 'daily', from: 12, to: 19 },
-  { id: 'device', from: 20, to: 33 },
-  { id: 'car', from: 34, to: 44 },
-  { id: 'transit', from: 45, to: 51 },
-  { id: 'robot', from: 52, to: 65 },
-  { id: 'factory', from: 66, to: 78 },
-  { id: 'building', from: 79, to: 90 },
-  { id: 'play', from: 91, to: 100 }
+  { id: 'home', from: 1, to: 11, from2: 101, to2: 106 },
+  { id: 'daily', from: 12, to: 19, from2: 107, to2: 112 },
+  { id: 'device', from: 20, to: 33, from2: 113, to2: 118 },
+  { id: 'car', from: 34, to: 44, from2: 119, to2: 124 },
+  { id: 'transit', from: 45, to: 51, from2: 125, to2: 129 },
+  { id: 'robot', from: 52, to: 65, from2: 130, to2: 134 },
+  { id: 'factory', from: 66, to: 78, from2: 135, to2: 139 },
+  { id: 'building', from: 79, to: 90, from2: 140, to2: 144 },
+  { id: 'play', from: 91, to: 100, from2: 145, to2: 150 }
 ];
 
 /** 번호 → 분류 id (목록을 불러오기 전에도 아이콘을 고를 수 있게) */
 export function catOfNumber(n: number): string {
-  return MD_CATS.find((c) => n >= c.from && n <= c.to)?.id ?? 'home';
+  return MD_CATS.find((c) => (n >= c.from && n <= c.to) || (n >= c.from2 && n <= c.to2))?.id ?? 'home';
 }
 
 // ───────── 화면 문구 ─────────
 
 export interface MdUiText {
   appTitle: string;
+  /** 상세 화면 왼쪽 위의 짧은 제목 — 폰(360px)에서 오른쪽 단추와 겹치지 않게 100px 안쪽으로 */
+  navTitle: string;
   sub: (total: number, done3d: number, seen: number) => string;
   all: string;
   catsAria: string;
@@ -130,7 +137,8 @@ export interface MdUiText {
 }
 
 const KO: MdUiText = {
-  appTitle: '요즘 기계 100',
+  appTitle: '요즘 기계 150',
+  navTitle: '요즘 기계 150',
   sub: (total, done3d, seen) => `휴대폰·로봇 청소기·전기차 속 움직임 ${total}가지 — 3D 완성 ${done3d} / ${total} · 본 것 ${seen} / ${total}`,
   all: '전체',
   catsAria: '분류 고르기',
@@ -154,8 +162,8 @@ const KO: MdUiText = {
   langTitle: '언어',
   langPending: '번역 준비 중 — 한국어로 보여 드려요',
   toList: ' 목록',
-  toListAria: '요즘 기계 100 목록으로',
-  toListTitle: '요즘 기계 100 목록으로',
+  toListAria: '요즘 기계 150 목록으로',
+  toListTitle: '요즘 기계 150 목록으로',
   fold: '접기',
   unfold: '펼치기',
   ctlMore: '조작 ▾',
@@ -224,6 +232,105 @@ const KO: MdUiText = {
   loading: '불러오는 중…'
 };
 
+const EN: MdUiText = {
+  appTitle: '150 Modern Machines',
+  navTitle: 'Machines',
+  sub: (total, done3d, seen) => `${total} ways things move in phones, robot vacuums and electric cars — 3D ready ${done3d} / ${total} · Viewed ${seen} / ${total}`,
+  all: 'All',
+  catsAria: 'Choose a category',
+  placeAria: 'Filter by where it is used',
+  placeAll: 'All',
+  placeLife: 'Everyday',
+  placeIndustry: 'Industry',
+  only3d: '3D ready only',
+  count: (n) => (n === 1 ? '1 machine' : `${n} machines`),
+  loadingList: 'Loading the list…',
+  listFail: 'The list could not be loaded. Try refreshing the page.',
+  emptyList: 'No machines match your choices.',
+  levelMid: 'Middle',
+  levelHigh: 'High',
+  levelMidTitle: 'Middle school level',
+  levelHighTitle: 'High school level',
+  b3d: '3D',
+  wait: 'Coming soon',
+  seen: 'Viewed',
+  quality: ['Graphics quality', 'Quality: Auto', 'Quality: High', 'Quality: Low'],
+  langTitle: 'Language',
+  langPending: 'This page is not translated yet — shown in Korean',
+  toList: ' List',
+  toListAria: 'Back to the 150 Modern Machines list',
+  toListTitle: 'Back to the 150 Modern Machines list',
+  fold: 'Collapse',
+  unfold: 'Expand',
+  ctlMore: 'Controls ▾',
+  tabsAria: 'Choose an explanation',
+  tabEasy: 'Easy explanation',
+  tabWhere: 'Where is it?',
+  tabWhy: 'Why this design?',
+  tabAsk: 'Think about it',
+  principle: 'Key idea',
+  aka: 'Also called',
+  parts: 'Key parts',
+  whereLabel: 'Where you can find it',
+  showAnswer: 'Show answer',
+  hideAnswer: 'Hide answer',
+  answerLabel: 'Answer',
+  askLabel: (i) => `Question ${i}`,
+  relatedBtn: (n, title) => `Related in the 507 · #${n} ${title}`,
+  relatedAria: (n, title) => `Go to 507 Mechanical Movements #${n} ${title}`,
+  loadingDesc: 'Loading the explanation…',
+  noModelTitle: '3D model coming soon',
+  noModelBody: 'This machine has no 3D model yet. Read the explanation on the right first.',
+  loadingModel: 'Loading the 3D model…',
+  modelFail: 'The 3D model could not be loaded.',
+  stagesAria: 'Viewing steps',
+  stageTitle: 'Step',
+  notesTitle: 'Motion values',
+  prev: '‹ Previous',
+  next: 'Next ›',
+  prevN: (n) => `‹ #${n}`,
+  nextN: (n) => `#${n} ›`,
+  numLabel: (n) => `#${n}`,
+  untitled: (n) => `Machine #${n}`,
+  play: 'Play',
+  pause: 'Pause',
+  speed: 'Speed',
+  speedAria: 'Playback speed (0–3×)',
+  labels: 'Labels',
+  labelsOn: 'Hide part labels',
+  labelsOff: 'Show part labels',
+  arrows: 'Arrows',
+  arrowsOn: 'Hide motion arrows',
+  arrowsOff: 'Show motion arrows',
+  resetView: 'Reset view',
+  ctlTitle: 'Try it yourself',
+  ctlAria: 'Controls',
+  ctlPresets: 'Quick choices',
+  ctlAuto: 'Play automatically',
+  ctlAutoTitle: 'Stop controlling and return to the automatic motion',
+  ctlStateAuto: 'Playing automatically',
+  ctlStateManual: 'You are in control',
+  ctlTip: 'Use a slider or button to take control',
+  ctlFoldAria: 'Collapse the controls',
+  ctlUnfoldAria: 'Expand the controls',
+  memoTitle: 'How this differs from a real machine',
+  cats: {
+    home: 'Home & appliances',
+    daily: 'Everyday items & stationery',
+    device: 'Phones & electronics',
+    car: 'Electric & other cars',
+    transit: 'Trains, aircraft & ships',
+    robot: 'Robots & drones',
+    factory: 'Factories & construction',
+    building: 'Buildings, safety & medicine',
+    play: 'Play, sports & music'
+  },
+  loading: 'Loading…'
+};
+
+/** 화면 문구가 있는 언어 */
+const UI: Partial<Record<MmLang, MdUiText>> = { ko: KO, en: EN };
+
 /** 번역이 없는 언어에서 알릴 말(그 언어로 짧게) */
 const PENDING: Record<MmLang, string> = {
   ko: KO.langPending,
@@ -234,24 +341,48 @@ const PENDING: Record<MmLang, string> = {
   ar: 'الترجمة قيد الإعداد — تُعرض الآن بالكورية'
 };
 
-/** 이 언어의 화면 문구가 번역되어 있는가(지금은 한국어만) */
+/** 목록에서 아직 번역하지 않은 번호가 남아 있을 때 알릴 말 */
+const PENDING_LIST: Partial<Record<MmLang, string>> = {
+  en: 'Some pages are not translated yet — they are shown in Korean'
+};
+
+/** 이 언어의 화면 문구가 번역되어 있는가 */
 export function hasUiTranslation(lang: MmLang): boolean {
-  return lang === 'ko';
+  return UI[lang] !== undefined;
 }
 
 /** 화면 문구 — 번역이 없는 언어는 한국어 */
-export function uiText(_lang: MmLang): MdUiText {
-  return KO;
+export function uiText(lang: MmLang): MdUiText {
+  return UI[lang] ?? KO;
 }
 
-/** 번역이 없는 언어일 때 알릴 말(번역이 있으면 null) */
-export function pendingNotice(lang: MmLang): string | null {
-  return hasUiTranslation(lang) ? null : PENDING[lang];
+/**
+ * 번역이 없을 때 알릴 말(알릴 것이 없으면 null).
+ * missing: 'none' 모두 번역됨 · 'page' 지금 번호가 번역되지 않음 · 'list' 목록에 번역되지 않은 번호가 있음
+ */
+export function pendingNotice(lang: MmLang, missing: 'none' | 'page' | 'list'): string | null {
+  if (lang === 'ko') return null;
+  if (!hasUiTranslation(lang)) return PENDING[lang];
+  if (missing === 'none') return null;
+  return (missing === 'list' ? PENDING_LIST[lang] : undefined) ?? uiText(lang).langPending;
 }
 
 // ───────── 사전 ─────────
 
+/** 목록(catalog.json)의 글을 옮긴 것 — 없는 칸은 한국어로 보인다 */
+export interface MdText {
+  title: string;
+  where?: string;
+  principle?: string;
+  easy?: string;
+  parts?: string[];
+  aka?: string;
+  why?: string;
+  ask?: { q: string; a: string }[];
+}
+
 export interface MdModelEntry {
+  text: MdText | null;
   tags: Record<string, string>;
   notes: Record<string, string>;
   phrases: Record<string, string>;
@@ -281,6 +412,28 @@ function obj(v: unknown): Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
 }
 
+/** 제목이 없으면 번역하지 않은 것으로 본다(null) */
+function parseText(v: unknown): MdText | null {
+  const o = obj(v);
+  const s = strMap(o);
+  if (!s.title) return null;
+  const out: MdText = { title: s.title };
+  for (const k of ['where', 'principle', 'easy', 'aka', 'why'] as const) {
+    const x = s[k];
+    if (x) out[k] = x;
+  }
+  if (Array.isArray(o.parts)) out.parts = o.parts.filter((x): x is string => typeof x === 'string' && x.length > 0);
+  if (Array.isArray(o.ask)) {
+    const ask: { q: string; a: string }[] = [];
+    for (const raw of o.ask) {
+      const { q, a } = strMap(raw);
+      if (q && a) ask.push({ q, a });
+    }
+    out.ask = ask;
+  }
+  return out;
+}
+
 const dictPromises = new Map<MmLang, Promise<MdDict>>();
 
 /** 언어 사전(ko 는 빈 사전) — 없거나 깨지면 빈 사전 */
@@ -300,7 +453,7 @@ export function loadMdDict(lang: MmLang): Promise<MdDict> {
       const models: Record<string, MdModelEntry> = {};
       for (const [k, raw] of Object.entries(obj(d.models))) {
         const m = obj(raw);
-        models[k] = { tags: strMap(m.tags), notes: strMap(m.notes), phrases: strMap(m.phrases), stages: strMap(m.stages), controls: strMap(m.controls) };
+        models[k] = { text: parseText(m.text), tags: strMap(m.tags), notes: strMap(m.notes), phrases: strMap(m.phrases), stages: strMap(m.stages), controls: strMap(m.controls) };
       }
       return { common: { tags: strMap(c.tags), notes: strMap(c.notes), phrases: strMap(c.phrases) }, models };
     })
@@ -340,5 +493,10 @@ export function modelDict(d: MdDict, n: number): MdModelDict {
 
 /** 수치 패널 한 줄 번역(번호별 사전 → 공용) */
 export function translateNotes(notes: MovementNote[], md: MdModelDict | null): MovementNote[] {
-  return md ? notes.map((x) => translateNote(x, md.note)) : notes;
+  if (!md) return notes;
+  return notes.map((x) => {
+    // 한 글자인 「약」은 사전에 둘 수 없어 숫자 앞에서만 ≈ 로 바꾼다. 옮기지 못해 한글이 남으면 원래 값을 쓴다
+    const nt = translateNote({ label: x.label, value: x.value.replace(/약 (?=\d)/g, '≈') }, md.note);
+    return /[가-힣]/.test(nt.value) ? { label: nt.label, value: x.value } : nt;
+  });
 }

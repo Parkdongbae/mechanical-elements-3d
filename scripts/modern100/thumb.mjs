@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 const n = Number(process.argv[2]);
 const stage = Number(process.argv[3] ?? 1);
 const t = Number(process.argv[4] ?? 2);
-if (!Number.isInteger(n) || n < 1 || n > 100 || !Number.isInteger(stage) || !Number.isFinite(t)) {
-  console.error('사용: node scripts/modern100/thumb.mjs <번호 1~100> [단계=1] [시각=2]');
+if (!Number.isInteger(n) || n < 1 || n > 150 || !Number.isInteger(stage) || !Number.isFinite(t)) {
+  console.error('사용: node scripts/modern100/thumb.mjs <번호 1~150> [단계=1] [시각=2]');
   process.exit(2);
 }
 const base = process.env.BASE_URL ?? 'http://localhost:5273/';
