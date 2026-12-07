@@ -1,0 +1,109 @@
+{
+  "n": 21,
+  "text": {
+    "title": "Linear vibration motor",
+    "where": "The short “tap” vibration you feel when you press a phone screen",
+    "principle": "A magnet weight hangs on springs. The current direction in a coil is switched back and forth to push and pull the weight, so it shakes along one straight line.",
+    "easy": "A weight on springs has a speed at which it shakes best. If you switch the coil current direction at that speed, even a small force makes the weight shake a lot. To stop, the force is applied against the way the weight is moving, so the leftover shaking dies down quickly. That is how a short shake like a tap is made.",
+    "parts": ["Magnet weight", "Two springs", "Coil", "Case", "Current direction mark"],
+    "aka": "Linear resonant actuator, LRA (a motor that shakes a weight on springs at the speed where it shakes best)",
+    "why": "Instead of spinning a weight around, you hang it on springs and let it shake left and right. When you match the speed where it shakes best, even a small force makes a big shake. When you push the opposite way to stop it, the leftover shaking dies down quickly. That is why it is good for making a short, tap-like feel when you press the screen.",
+    "ask": [
+      {
+        "q": "If you raise the speed of switching the current direction from 100% to 140%, will the weight shake even more?",
+        "a": "No, the size of the shaking falls to about 20%. The force no longer matches the motion of the weight, so sometimes it works against the motion."
+      },
+      {
+        "q": "To stop the shaking quickly, which way should the force be applied?",
+        "a": "Opposite to the direction the weight is moving. If you only cut the current, the energy left in the springs keeps the weight shaking for a while."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "화면을 누르면 짧게 떨려요. 첫 번째는 반대로 힘을 주어 멈추고, 두 번째는 전류만 끊어요.": "When you press the screen, it shakes briefly. The first time it is stopped by pushing the opposite way. The second time the current is just cut.",
+    "속 보기": "Look inside",
+    "주황과 초록 화살표를 견주어 보세요. 커질 때는 같은 쪽, 제동할 때는 서로 반대쪽이에요.": "Compare the orange and green arrows. While the shaking grows, they point the same way. While braking, they point opposite ways.",
+    "힘의 방향": "Direction of the force",
+    "전류의 방향이 바뀌면 힘도 바뀌어요. 코일과 추는 서로 반대쪽으로 같은 크기의 힘을 받아요.": "When the current direction changes, the force changes too. The coil and the weight get forces of the same size in opposite directions.",
+    "빠르기 맞추기": "Matching the speed",
+    "전류의 방향을 바꾸는 빠르기를 움직여 보세요. 초록 선에서 추가 가장 크게 떨려요.": "Move the speed at which the current direction is switched. The weight shakes the most at the green line."
+  },
+  "controls": {
+    "전류 방향을 바꾸는 빠르기(가장 크게 떨리는 빠르기 = 100)": "Switching speed (speed of biggest shaking = 100)",
+    "느리게": "Slow",
+    "딱 맞게": "Just right",
+    "빠르게": "Fast"
+  },
+  "tags": {
+    "N극": "N pole",
+    "S극": "S pole",
+    "가장 크게 떨리는 빠르기": "Speed of biggest shaking",
+    "누르는 힘": "Pressing force",
+    "떨림의 크기": "Size of shaking",
+    "안내 막대": "Guide bar",
+    "오른쪽 용수철": "Right spring",
+    "왼쪽 용수철": "Left spring",
+    "자석 추": "Magnet weight",
+    "자석의 자기장": "Magnetic field",
+    "전류 방향": "Current direction",
+    "지금 빠르기": "Current speed",
+    "추가 받는 힘": "Force on the weight",
+    "추의 빠르기": "Speed of the weight",
+    "케이스": "Case",
+    "코일": "Coil",
+    "코일 오른쪽 변": "Coil right side",
+    "코일 왼쪽 변": "Coil left side",
+    "코일이 받는 힘": "Force on the coil",
+    "푹신한 스펀지": "Soft sponge",
+    "휴대폰 몸통": "Phone body",
+    "휴대폰 화면": "Phone screen"
+  },
+  "notes": {
+    "지금 하는 일": "What it is doing now",
+    "떨림의 크기(일정해졌을 때의 크기 = 100%)": "Size of shaking (size when steady = 100%)",
+    "전류 방향을 바꾸는 빠르기": "Current switching speed",
+    "조작": "Controls",
+    "전류 방향(위에서 볼 때)": "Current direction (seen from above)",
+    "가장 크게 떨리는 빠르기가 1초에 175번이라면": "If the speed of biggest shaking is 175 times per second",
+    "떨림의 크기": "Size of shaking",
+    "추의 위치가 힘보다 늦은 정도": "How far the weight's position lags behind the force"
+  },
+  "phrases": {
+    "쉬는 중": "Resting",
+    "휴대폰 속의 추가 좌우로 떨면, 휴대폰은 추와 반대쪽으로 조금씩 움직여요. 끄기만 하면 용수철에 남은 에너지 때문에 한동안 더 떨려요.": "When the weight inside the phone shakes left and right, the phone moves a little in the opposite direction from the weight. If you only switch it off, the energy left in the springs makes it keep shaking for a while.",
+    "떨림을 크게 과장하고, 1초에 175번 떠는 것을 1초에 한 번으로 175배 느리게 보여 줘요. 크기와 빠르기는 제품마다 달라요.": "The shaking is greatly exaggerated, and shaking 175 times per second is shown 175 times slower, as once per second. The size and speed differ from product to product.",
+    "휴대폰은 길이보다 두께를 ≈2배로 그렸어요. 누를 때 조금 내려가는 움직임은 생략했어요.": "The phone is drawn ≈2 times thicker than its real proportions. The small downward movement when you press is left out.",
+    "켜기: 움직이는 쪽으로 힘을 줌": "On: pushing in the direction it moves",
+    "제동: 반대쪽으로 힘을 줌": "Braking: pushing the opposite way",
+    "전류를 끊음": "Current cut off",
+    "가장 크게 떨리는 빠르기(100%)에서 벗어나면 켜도 덜 커지고, 제동도 덜 잘 들어요.": "If the speed moves away from the speed of biggest shaking (100%), the shaking grows less when switched on, and braking works less well too.",
+    "흐르지 않음": "No current flowing",
+    "힘이 추가 움직이는 쪽을 향하면 떨림이 커져요. 움직이는 반대쪽으로 힘을 주면 남은 떨림이 빨리 줄어요. 그네를 가는 쪽으로 밀 때와 막을 때를 생각해 보세요.": "When the force points the way the weight is moving, the shaking grows. When the force is applied against the motion, the leftover shaking dies down quickly. Think of pushing a swing the way it is going, and of stopping it.",
+    "모터는 0단계보다 ≈9배로 크게 그렸어요. 실제로는 얇은 판 용수철을 많이 써요. 길이가 바뀌는 것이 보이게 감은 용수철과 안내 막대로 바꾸고, 덮개·앞벽·전선을 생략했어요. 케이스는 멈춰 있다고 보았어요.": "The motor is drawn ≈9 times bigger than in step 0. Real ones often use thin flat leaf springs. Here they are changed to coil springs and guide bars so that you can see the length change, and the cover, front wall and wires are left out. The case is assumed to stay still.",
+    "시계 방향": "Clockwise",
+    "시계 반대 방향": "Counterclockwise",
+    "전류가 흐르는 코일과 자석은 서로 힘을 주고받아요. 코일 양쪽 변은 전류와 자기장이 모두 반대라서 같은 쪽으로 힘을 받아요. 추는 그 반대쪽으로 힘을 받아요.": "A coil carrying current and a magnet push on each other. On the two sides of the coil, both the current and the magnetic field are opposite, so both sides get a force in the same direction. The weight gets a force in the opposite direction.",
+    "초에": "s:",
+    "105번": "105 times",
+    "114번": "114 times",
+    "123번": "123 times",
+    "131번": "131 times",
+    "140번": "140 times",
+    "149번": "149 times",
+    "158번": "158 times",
+    "166번": "166 times",
+    "175번": "175 times",
+    "184번": "184 times",
+    "193번": "193 times",
+    "201번": "201 times",
+    "210번": "210 times",
+    "219번": "219 times",
+    "228번": "228 times",
+    "236번": "236 times",
+    "245번": "245 times",
+    "한 번 떨리는 시간의": "Share of the time of one shake:",
+    "100%에서는 추가 움직이는 쪽과 힘의 방향이 늘 같아요. 힘은 추의 위치보다 한 번 떨리는 시간의 1/4만큼 앞서요. 더 느리거나 빠르면 힘이 움직임을 막는 때도 생겨서 작게 떨려요.": "At 100%, the force always points the same way the weight is moving. The force is ahead of the weight's position by 1/4 of the time of one shake. If it is slower or faster, the force sometimes works against the motion, so the shaking is small.",
+    "오래 켜서 일정해진 떨림이에요. 실제 모터는 가장 잘 떨리는 빠르기에서 조금만 벗어나도 떨림이 더 많이 줄어요.": "This is the steady shaking after being switched on for a long time. In a real motor, even a small move away from the speed where it shakes best reduces the shaking much more."
+  }
+}

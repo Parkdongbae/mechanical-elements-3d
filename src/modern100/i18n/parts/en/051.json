@@ -1,0 +1,81 @@
+{
+  "n": 51,
+  "text": {
+    "title": "Submarine ballast tank",
+    "where": "Submarines and deep-sea exploration robots",
+    "principle": "The outside size of the submarine stays the same. Filling the tank with seawater makes it heavier, and pushing the water out of the bottom hole with compressed air makes it lighter.",
+    "easy": "The outside size of the submarine stays the same, but its weight changes. When you open the air valve at the top of the tank, air goes out and seawater comes in through the hole at the bottom. When the weight becomes greater than the buoyant force, the submarine sinks. To rise, you close the top valve and let compressed air stored in a cylinder into the tank, which pushes the water out through the bottom hole.",
+    "parts": [
+      "Submarine body",
+      "Ballast tank",
+      "Top air valve",
+      "Bottom water hole",
+      "Compressed air cylinder",
+      "Compressed air valve",
+      "Pressure hull"
+    ],
+    "aka": "Ballast tank, main ballast tank, pressure hull (the shell that withstands pressure), trim tank (a small tank for fine weight adjustment)",
+    "why": "Weight that you drop, like an iron block, has to be loaded again on a ship before it can be used again. A ballast tank uses the seawater around it, so the submarine can get heavier and lighter again and again. It is good for controlling the forces both when floating on the surface and when underwater.",
+    "ask": [
+      {
+        "q": "While the tank is being emptied, does the submarine go up right away at the moment its weight becomes less than the buoyant force?",
+        "a": "No. If it was going down, it keeps going down for a little while. The upward force slows it to a stop and then makes it move up."
+      },
+      {
+        "q": "If you set the amount of water in the tank to 70%, will the submarine go to a set depth?",
+        "a": "No. In the model, the weight and the buoyant force become equal. If you let go while it is stopped, it can stay at that depth, but the amount of water does not choose the depth."
+      }
+    ]
+  },
+  "stages": {
+    "가라앉고 떠오르기": "Sinking and rising",
+    "무게와 뜨는 힘을 견주세요. 떠 있을 때는 몸통 일부가 물 밖에 있어요.": "Compare the weight and the buoyant force. When it floats, part of the body is above the water.",
+    "물탱크의 물길": "Water path in the tank",
+    "물이 들어올 때와 나갈 때, 위 마개와 초록 공기의 길이 어떻게 달라지는지 보세요.": "See how the top valve and the path of the green air differ when water comes in and when it goes out.",
+    "힘 견주기": "Comparing the forces",
+    "물의 양을 바꿔 보세요. 70%에서 두 힘이 같아요. 물의 양이 깊이를 정하지는 않아요.": "Change the amount of water. At 70% the two forces are equal. The amount of water does not decide the depth."
+  },
+  "controls": {
+    "물탱크 속 물의 양": "Amount of water in the tank",
+    "비우기": "Empty",
+    "두 힘이 같게": "Equal forces",
+    "가득": "Full"
+  },
+  "tags": {
+    "두 힘의 차이": "Difference of the two forces",
+    "뜨는 힘": "Buoyant force",
+    "무게": "Weight",
+    "물의 저항": "Water drag",
+    "물탱크": "Ballast tank",
+    "수평 날개": "Diving plane",
+    "아래 물 구멍": "Bottom water hole",
+    "압력을 견디는 통": "Pressure hull",
+    "압축 공기 밸브": "Compressed air valve",
+    "압축 공기 통": "Compressed air cylinder",
+    "위쪽 공기 마개": "Top air valve",
+    "잠수정 몸통": "Submarine body",
+    "탱크 속 물": "Water in tank"
+  },
+  "notes": {
+    "탱크의 물": "Water in the tank",
+    "무게(완전히 잠겼을 때 뜨는 힘 = 100%)": "Weight (buoyant force when fully submerged = 100%)",
+    "뜨는 힘(완전히 잠겼을 때 = 100%)": "Buoyant force (fully submerged = 100%)",
+    "움직임": "Motion",
+    "힘의 차이(뜨는 힘 − 무게)": "Force difference (buoyant force − weight)"
+  },
+  "phrases": {
+    "거의 멈춤": "Almost still",
+    "물을 채우면 겉 크기는 그대로인데 무거워져요. 완전히 잠기면 뜨는 힘은 같지만, 떠오르며 몸통이 물 밖으로 나오면 작아져요. 무게와 같아지면 물 위에서 멈춰요.": "When you fill it with water, the outside size stays the same but it gets heavier. Once fully submerged, the buoyant force stays the same, but as it rises and the body comes out of the water, the force gets smaller. When it equals the weight, the submarine stops at the surface.",
+    "물탱크를 크게 만들고 움직임을 느리게 그렸어요. 실제 큰 탱크는 보통 가득 채우고, 작은 탱크로 무게를 맞춰요. 탱크는 앞뒤나 양옆에 있어요.": "The ballast tank is drawn large and the motion is drawn slow. Real big tanks are usually filled completely, and small tanks are used to adjust the weight. The tanks are at the front and back or on both sides.",
+    "두꺼운 안쪽 통은 깊은 물의 압력을 견뎌요. 바깥 껍데기와 물탱크에는 바깥 물의 압력이 전해져요. 공기의 압축과 다시 채우기는 뺐어요.": "The thick inner hull withstands the pressure of deep water. The pressure of the outside water reaches the outer shell and the ballast tank. Compressing the air and refilling the cylinder are left out.",
+    "수평 날개는 앞으로 갈 때 물을 밀어 몸통의 방향을 바꿔요. 그래서 물탱크만으로 깊이를 조절하지 않아요.": "When the submarine moves forward, the diving planes push the water and change the direction of the body. So the depth is not controlled by the ballast tank alone.",
+    "가라앉는 중": "Sinking",
+    "떠오르는 중": "Rising",
+    "붙잡아 두고 견줌": "Held in place for comparison",
+    "조작하는 동안은 잠수정을 완전히 잠긴 곳에 붙잡고 마개와 밸브를 닫아 두어요. 물의 양만 바뀌어 무게가 달라져요. 물이 드나드는 흐름은 자동 움직임에서 볼 수 있어요.": "While you operate it, the submarine is held fully submerged, and the valves are kept closed. Only the amount of water changes, so the weight changes. You can see the water flowing in and out in the automatic motion.",
+    "마개를 열면 바깥의 물이 공기를 밀어내며 들어와요. 마개를 닫고 압축 공기를 넣으면 물이 아래 구멍으로 나가요. 깊은 곳에서는 바깥 물의 압력보다 높은 공기가 필요해요.": "When the valve is open, the outside water comes in, pushing the air out. When the valve is closed and compressed air is let in, the water goes out through the bottom hole. Deep down, you need air at a higher pressure than the outside water.",
+    "실제로는 올라오며 커진 공기가 물을 더 밀어낼 수 있어요. 마개와 관의 모양은 단순하게 바꿨어요.": "In real life, air that expands as the submarine rises can push out more water. The shapes of the valves and pipes are simplified.",
+    "70%에서 두 힘이 같아요. 멈춘 채 놓으면 그대로 있지만, 가라앉거나 떠오르던 중이면 물이 막아 느려질 때까지 더 움직여요. 물의 양은 깊이를 정하지 않아요.": "At 70% the two forces are equal. If you let go while it is stopped, it stays where it is, but if it was sinking or rising, it keeps moving until the water slows it down. The amount of water does not decide the depth.",
+    "조작할 때는 잠수정을 완전히 잠긴 곳에 붙잡아요. 자동에서 분홍과 청록 화살표의 길이가 같으면 일정한 빠르기로 움직여요. 이 둘은 다른 두 힘보다 ≈3배 크게 그렸어요.": "When you operate it, the submarine is held fully submerged. In automatic mode, when the pink and teal arrows have the same length, it moves at a steady speed. These two are drawn ≈3 times larger than the other two forces."
+  }
+}

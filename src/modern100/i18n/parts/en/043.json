@@ -1,0 +1,106 @@
+{
+  "n": 43,
+  "text": {
+    "title": "Tire air valve",
+    "where": "The air-filling stem on car and bicycle wheels",
+    "principle": "A spring and the pressure of the air in the tire push the plug closed from the inside. When the center pin is pressed, the plug comes off its seat, and air flows from the higher pressure to the lower pressure.",
+    "easy": "The plug inside the stem blocks its seat from the tire side. The spring and the air in the tire push the plug outward and keep it tightly shut. When the pump head presses the center pin, the path opens, and if the pump pressure is higher, air goes in. If you press only the pin without a pump, air comes out.",
+    "parts": [
+      "Valve stem body",
+      "Core barrel and plug seat",
+      "Center pin",
+      "Plug and rubber",
+      "Spring",
+      "Outer rubber seal",
+      "Tire",
+      "Dust cap"
+    ],
+    "aka": "Schrader valve, tire valve, valve core",
+    "why": "If a plug closed from the outside, the air in the tire could push it open. This valve closes from the inside, so the air in the tire presses the plug even tighter against its seat. That is why the air hardly leaks when you take the pump off.",
+    "ask": [
+      {
+        "q": "The pin is pressed in the same way, so why does air go in one time and come out the other time?",
+        "a": "Air goes from higher pressure to lower pressure. If the pump pressure is higher, air goes in. If you press without a pump, air goes out of the tire."
+      },
+      {
+        "q": "Does the air in the tire try to open the plug or to close it?",
+        "a": "The plug is on the tire side, so the air pushes it closed. The spring also pushes the same way."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "뚜껑을 돌려서 열면 꼭지 가운데에 핀이 보여요. 뚜껑은 먼지를 막고, 새는 것을 한 번 더 막아요.": "Unscrew the cap and you can see the pin in the middle of the stem. The cap keeps out dust and blocks leaks one more time.",
+    "공기 넣기": "Filling with air",
+    "펌프 머리가 핀을 누를 때만 마개와 자리 사이가 벌어져요. 파란 점이 어디로 가는지 보세요.": "The gap between the plug and its seat opens only while the pump head presses the pin. Watch where the blue dots go.",
+    "공기 빼기": "Letting air out",
+    "이번에는 핀만 눌러요. 초록 용수철과 하늘색 공기의 힘이 마개를 어느 쪽으로 미는지 보세요.": "This time, only the pin is pressed. Watch which way the forces of the green spring and the sky-blue air push the plug."
+  },
+  "controls": {
+    "펌프 압력": "Pump pressure",
+    "눈금": "units",
+    "핀 누름": "Pin press",
+    "놓음": "Released",
+    "핀만": "Pin only",
+    "펌프만": "Pump only",
+    "둘 다": "Both"
+  },
+  "tags": {
+    "가운데 핀": "Center pin",
+    "공기가 미는 힘": "Air push",
+    "꼭지 몸통": "Valve stem body",
+    "누름 막대": "Push rod",
+    "둘레 고무": "Outer rubber seal",
+    "마개 고무": "Plug rubber",
+    "마개 자리": "Plug seat",
+    "먼지 막는 뚜껑": "Dust cap",
+    "바깥 공기(압력 낮음)": "Outside air (low pressure)",
+    "바퀴 테": "Wheel rim",
+    "손으로 누르는 힘": "Hand push",
+    "용수철": "Spring",
+    "용수철이 미는 힘": "Spring push",
+    "타이어": "Tire",
+    "타이어 공기(압력 낮음)": "Tire air (low pressure)",
+    "타이어 공기(압력 높음)": "Tire air (high pressure)",
+    "펌프 공기(압력 높음)": "Pump air (high pressure)",
+    "펌프 머리": "Pump head"
+  },
+  "notes": {
+    "뚜껑": "Cap",
+    "마개": "Plug",
+    "핀이 내려간 거리(가장 많이 내려갔을 때 = 100%)": "Pin travel (fully pressed = 100%)",
+    "공기": "Air",
+    "펌프 압력": "Pump pressure",
+    "타이어 압력": "Tire pressure",
+    "여는 힘": "Opening force"
+  },
+  "phrases": {
+    "닫힘": "Closed",
+    "꼭지 속의 마개가 공기가 새는 것을 막아요. 뚜껑은 먼지를 막고, 속에 고무가 있으면 한 번 더 막아 줘요.": "The plug inside the stem stops air from leaking. The cap keeps out dust, and if it has rubber inside, it blocks leaks one more time.",
+    "꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. 0단계와 다른 단계는 크기가 달라요.": "The inside of the stem is drawn very big, and the distance the pin moves is also enlarged. Step 0 is drawn at a different size from the other steps.",
+    "나사 피치와 꼭지를 크게 그렸어요. 꼭지와 뚜껑의 모양은 제품마다 달라요.": "The thread pitch and the stem are drawn big. The shapes of the stem and the cap depend on the product.",
+    "돌리는 중": "Turning",
+    "꼭지에서 떨어지는 중": "Coming off the stem",
+    "꼭지에서 떨어짐": "Off the stem",
+    "다 열림": "Fully open",
+    "펌프 → 타이어": "Pump → tire",
+    "핀을 누르면 마개가 타이어 안쪽으로 움직여 자리에서 떨어져요. 펌프의 압력이 더 높아서 공기가 타이어로 들어가요.": "When the pin is pressed, the plug moves toward the inside of the tire and comes off its seat. The pump pressure is higher, so air goes into the tire.",
+    "핀을 누르지 않아도, 펌프의 압력이 타이어의 압력과 용수철의 힘을 이길 만큼 높으면 마개가 열릴 수 있어요. 펌프마다 달라요.": "Even without pressing the pin, the plug can open if the pump pressure is high enough to beat the tire pressure and the spring force. It depends on the pump.",
+    "앞쪽 절반을 잘랐고, 바깥 나사산과 펌프를 뺐어요. 타이어는 상자처럼 줄였어요. 마개가 열린 다음 펌프를 켠 것으로 보여 줘요.": "The front half is cut away, and the outer threads and the pump are left out. The tire is simplified into a box. It shows the pump being turned on after the plug has opened.",
+    "닫히는 중": "Closing",
+    "닫힘(자리와 맞닿음)": "Closed (touching the seat)",
+    "멈춤": "Stopped",
+    "열리는 중": "Opening",
+    "눈금": "units",
+    "없음 — 용수철과 타이어 속 공기가 닫고 있어요": "None — the spring and the air in the tire are keeping it closed",
+    "눈금은 압력을 견주려고 쓴 상대 값이에요. 실제 타이어에는 표시된 적정 압력까지만 넣어요.": "The units are relative values used to compare pressure. In a real tire, fill only up to the correct pressure marked on it.",
+    "타이어 → 펌프 쪽 바깥": "Tire → outside, toward the pump side",
+    "손으로 누른 핀": "Pin pressed by hand",
+    "열림": "Open",
+    "펌프의 압력이 타이어의 압력과 용수철의 힘을 이김": "Pump pressure beats the tire pressure and the spring force",
+    "타이어의 압력이 바깥보다 높아서 공기가 나와요. 손을 떼면 용수철이 마개를 닫고, 타이어 속 공기가 마개를 자리에 더 꼭 붙여요.": "The tire pressure is higher than outside, so air comes out. When you take your hand off, the spring closes the plug, and the air in the tire presses the plug even tighter against its seat.",
+    "타이어 → 바깥": "Tire → outside",
+    "2단계에는 펌프가 없어서 펌프 압력은 쓰지 않아요. 1단계에서 써 보세요.": "There is no pump in step 2, so the pump pressure is not used. Try it in step 1.",
+    "멈춤(양쪽 압력이 같음)": "Stopped (pressure is the same on both sides)"
+  }
+}

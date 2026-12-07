@@ -1,0 +1,91 @@
+{
+  "n": 58,
+  "text": {
+    "title": "Parallel arms of a box-stacking robot",
+    "where": "Robots that stack boxes neatly in factories, desk lamps",
+    "principle": "Two parallelograms are joined by a triangle plate at the joint. Even when the lower arm and the upper arm move, the wrist plate keeps the same direction as the turntable, so it always stays level.",
+    "easy": "Even when a parallelogram is squashed, its opposite sides stay parallel. A helper bar is added beside the lower arm and the upper arm, and they are joined by the triangle plate at the joint. The direction of the turntable passes through the triangle plate to the wrist. So even when the two arms move, the wrist does not tilt up or down.",
+    "parts": [
+      "Base and turntable",
+      "Lower arm",
+      "Upper arm",
+      "Two parallel helper bars",
+      "Joint triangle plate",
+      "Level wrist plate and gripper"
+    ],
+    "aka": "Palletizing robot, 4-axis stacking robot, parallel link, parallelogram link",
+    "why": "If the wrist is fixed to the upper arm, the box tilts when the arm angles change. You could add a separate motor to adjust the wrist tilt, but with parallelograms the wrist stays level even without that motor. This makes it simple to set boxes down and stack them facing the same way.",
+    "ask": [
+      {
+        "q": "If the joint triangle plate were fixed to the lower arm, what would happen to the wrist when the lower arm moves?",
+        "a": "The triangle plate would tilt together with the lower arm, and the upper bar would move with it. Then the wrist would tilt too."
+      },
+      {
+        "q": "Why can't just one parallelogram keep the wrist level in a robot that moves two arms?",
+        "a": "With only the lower one, things are parallel only up to the triangle plate. With only the upper one, only the part between the triangle plate and the wrist is parallel. You need both joined so the direction of the turntable reaches the wrist."
+      }
+    ]
+  },
+  "stages": {
+    "상자 옮기기": "Moving the box",
+    "두 팔이 움직이고 돌림대가 돌아도 손목은 수평이에요. 상자가 들리고 놓이는 때도 보세요.": "Even when the two arms move and the turntable turns, the wrist stays level. Also watch when the box is lifted and put down.",
+    "평행사변형 둘": "Two parallelograms",
+    "노란 세모판을 보세요. 자리는 바뀌어도 기울지 않고 위쪽 막대로 손목의 방향을 잡아요.": "Look at the yellow triangle plate. Its position changes, but it does not tilt, and it sets the direction of the wrist through the upper bar.",
+    "비교하기": "Compare",
+    "두 팔은 똑같이 움직여요. 오른쪽만 손목을 위 팔에 고정해서 상자가 함께 기울어요.": "The two arms move the same way. Only on the right is the wrist fixed to the upper arm, so the box tilts along with it."
+  },
+  "controls": {
+    "아래 팔의 각(수평에서)": "Lower arm angle (from horizontal)",
+    "위 팔의 각(수평에서, 위쪽 +)": "Upper arm angle (from horizontal, up is +)",
+    "처음": "Start",
+    "팔 펴기": "Stretch arms",
+    "팔 접기": "Fold arms"
+  },
+  "tags": {
+    "고정 핀": "Fixed pin",
+    "관절 세모판": "Joint triangle plate",
+    "기울어지는 상자": "Tilting box",
+    "나란한 보조 막대": "Parallel helper bar",
+    "받침과 돌림대": "Base and turntable",
+    "보조 막대가 있음": "With helper bars",
+    "손목 판": "Wrist plate",
+    "손목을 위 팔에 고정함": "Wrist fixed to upper arm",
+    "수평인 상자": "Level box",
+    "아래 팔": "Lower arm",
+    "아래 팔 모터": "Lower arm motor",
+    "아래쪽 보조 막대": "Lower helper bar",
+    "옮기는 상자": "Box being moved",
+    "위 팔": "Upper arm",
+    "위 팔 모터": "Upper arm motor",
+    "위쪽 보조 막대": "Upper helper bar",
+    "집게": "Gripper"
+  },
+  "notes": {
+    "지금 하는 일": "What it is doing now",
+    "손목의 기울기": "Wrist tilt",
+    "팔의 각 조작": "Arm angle setting",
+    "아래 팔의 각": "Lower arm angle",
+    "위 팔의 각": "Upper arm angle",
+    "왼쪽 상자의 기울기": "Tilt of left box",
+    "오른쪽 상자의 기울기": "Tilt of right box"
+  },
+  "phrases": {
+    "집으러 내려감": "Going down to pick up",
+    "돌림대와 두 팔이 손목의 자리를 정해요. 손목의 모터는 상자의 방향을 맞춰요. 네 축으로 상자를 나란히 쌓아요.": "The turntable and the two arms set the position of the wrist. The wrist motor sets the direction of the box. With four axes, it stacks boxes side by side.",
+    "작업 중인 로봇 가까이 가면 위험해요. 로봇은 멈춰 있다가 갑자기 움직일 수도 있어요. 안전 울타리 안에 들어가지 마세요.": "It is dangerous to go near a working robot. A robot may be standing still and then suddenly move. Do not go inside the safety fence.",
+    "막대는 수평을 잡고 모터가 팔을 움직여요. 위 팔 모터는 관절 세모판에 있어요. 아래쪽에 모터를 두고 다른 막대로 위 팔을 움직이는 제품도 있어요. 균형 장치와 감속기는 생략했어요.": "The bars keep things level and the motors move the arms. The upper arm motor is at the joint triangle plate. Some products put the motor low and move the upper arm with another bar. The balancing device and the reducer are left out.",
+    "되풀이해 보이려고 쌓은 상자를 다시 내려놓아요. 상자가 놓일 때만 집게가 벌어져요. 안전 울타리는 화면에 그리지 않았어요.": "To show the motion again and again, the stacked box is put down once more. The gripper opens only when the box is put down. The safety fence is not drawn on the screen.",
+    "상자 잡기": "Grabbing the box",
+    "들어 올림": "Lifting",
+    "돌려서 옮김": "Turning and moving",
+    "쌓으러 내려감": "Going down to stack",
+    "상자 놓기": "Putting down the box",
+    "집게 올리기": "Raising the gripper",
+    "받침에 놓으러 내려감": "Going down to set on the stand",
+    "이 단계는 상자 받침의 높이에 맞춰 정해진 순서로 움직이는 시범이라 쓰지 않아요(2·3단계에 반영돼요)": "This step is a demonstration that moves in a set order to match the height of the box stand, so this is not used (it shows in the “Two parallelograms” and “Compare” steps)",
+    "진홍색 두 선은 아래쪽 평행사변형 때문에 나란해요. 남색 두 선은 위쪽 평행사변형 때문에 나란해요. 세모판이 앞의 방향을 다음 막대로 이어 손목이 기울지 않아요.": "The two crimson lines are parallel because of the lower parallelogram. The two navy lines are parallel because of the upper parallelogram. The triangle plate passes the earlier direction on to the next bar, so the wrist does not tilt.",
+    "둥근 화살표는 모터가 팔을 돌리는 방향이에요. 무거운 짐을 들면 보조 막대도 힘을 받아요.": "The round arrows show the direction in which the motors turn the arms. When a heavy load is lifted, the helper bars also take force.",
+    "왼쪽은 보조 막대와 세모판이 손목의 방향을 잡아요. 오른쪽은 손목이 위 팔에 고정되어 위 팔과 같은 각만큼 기울어요.": "On the left, the helper bars and the triangle plate set the direction of the wrist. On the right, the wrist is fixed to the upper arm and tilts by the same angle as the upper arm.",
+    "오른쪽은 막대를 떼어 낸 실제 로봇이 아니에요. 비교하려고 손목을 위 팔에 고정했다고 바꾼 그림이에요.": "The right side is not a real robot with the bars taken off. It is a picture changed to show the wrist fixed to the upper arm, just for comparison."
+  }
+}

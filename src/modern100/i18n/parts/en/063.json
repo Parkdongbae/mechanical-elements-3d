@@ -1,0 +1,80 @@
+{
+  "n": 63,
+  "text": {
+    "title": "Cable-bending robot finger",
+    "where": "Robot hands that look like human hands, artificial hands",
+    "principle": "Pulling one cable on the palm side bends several joints, and letting go lets the springs straighten them. The order in which the joints bend depends on the radius of the joint pulleys and the force of the springs.",
+    "easy": "There are no muscles inside the finger segments to bend the finger. Muscles in the forearm and the palm pull tendons to move the fingers. This robot hand also keeps the motor outside the finger and bends three joints with a cable. A segment that touches an object stops, and the remaining segments keep bending and can wrap around the object. When the cable is let go, the springs straighten the finger.",
+    "parts": [
+      "Palm frame",
+      "Three finger segments",
+      "Joint pins and joint pulleys",
+      "Pulling cable",
+      "Three straightening springs",
+      "Motor wheel that winds the cable"
+    ],
+    "aka": "Tendon (cable)-driven robot finger, finger with more joints than motors",
+    "why": "If you put a motor on every segment, the finger can become heavy and thick. If you put the motor in the palm or arm and pull with a cable, it is easy to make the finger thin and light. Moving several joints with one cable lets the finger bend to fit the shape of an object, but it is hard to set a separate angle for each segment.",
+    "ask": [
+      {
+        "q": "In the “Rope and springs” and “Bending around an object” steps, why is the angle of the root segment different when the cable is pulled with 100% force?",
+        "a": "In the “Rope and springs” step nothing blocks it, so it bends more. In the “Bending around an object” step the root segment touches the object and stops at 22°."
+      },
+      {
+        "q": "Even when the root segment touches the object, why can the tip segment keep bending?",
+        "a": "One cable pulls all three joints. Even if the root joint is blocked, a joint that has not touched yet can beat the spring force and bend."
+      }
+    ]
+  },
+  "stages": {
+    "손가락의 겉모습": "Outside of the finger",
+    "뿌리 마디가 물건에 닿은 뒤에도 가운데 마디와 끝마디가 움직이는 것을 보세요.": "Watch the middle segment and the tip segment keep moving even after the root segment touches the object.",
+    "줄과 용수철": "Cable and springs",
+    "한 줄을 감으면 세 관절이 언제 굽기 시작하나요? 초록 용수철이 늘어나는 것도 보세요.": "When you wind one cable, when does each of the three joints start to bend? Also watch the green springs stretch.",
+    "물건에 맞춰 굽기": "Bending around an object",
+    "닿은 마디는 멈춰요. 남은 마디가 계속 굽어 둥근 통을 감싸는 것을 보세요.": "A segment that touches stops. Watch the remaining segments keep bending and wrap around the round can."
+  },
+  "controls": {
+    "당김힘 크기(가장 셀 때 = 100)": "Pulling force (strongest = 100)",
+    "풀기": "Release",
+    "조금 당기기": "Pull a little",
+    "세게 당기기": "Pull hard"
+  },
+  "tags": {
+    "가운데 마디": "Middle segment",
+    "관절 도르래": "Joint pulley",
+    "끝마디": "Tip segment",
+    "당김 줄": "Pulling cable",
+    "마디가 누르는 힘": "Push of the segment",
+    "뿌리 마디": "Root segment",
+    "손바닥 틀": "Palm frame",
+    "잡을 물건": "Object to hold",
+    "줄 감는 모터 바퀴": "Cable-winding motor wheel",
+    "줄을 당기는 힘": "Cable pulling force",
+    "펴는 용수철": "Straightening spring"
+  },
+  "notes": {
+    "줄을 당기는 힘(가장 셀 때 = 100%)": "Cable pulling force (strongest = 100%)",
+    "굽은 각(뿌리 / 가운데 / 끝)": "Bend angle (root / middle / tip)",
+    "물건에 닿은 마디": "Segments touching the object",
+    "감은 줄(물건 없이 가장 많이 감을 때 = 100%)": "Cable wound (most winding without an object = 100%)",
+    "움직이기 시작한 관절": "Joints that started moving"
+  },
+  "phrases": {
+    "없음": "None",
+    "한 줄이 세 마디를 함께 움직여요. 뿌리 마디가 먼저 닿아 멈춰도 남은 마디는 물건에 닿을 때까지 굽을 수 있어요.": "One cable moves three segments together. Even if the root segment touches first and stops, the remaining segments can keep bending until they touch the object.",
+    "이 모형은 뿌리 관절부터 시작하게 도르래와 용수철을 정했어요. 다른 로봇 손에서는 끝 관절이 먼저 굽거나 여러 관절이 거의 함께 굽을 수도 있어요.": "In this model, the pulleys and springs are chosen so that the root joint starts first. In other robot hands, the tip joint may bend first, or several joints may bend almost together.",
+    "손가락을 굽히는 근육은 팔뚝과 손바닥에도 있어요. 실제 손에는 힘줄과 여러 근육이 더 있어요. 이 그림은 로봇 손가락을 크게 줄여 그린 모형이에요.": "Muscles that bend the fingers are also in the forearm and the palm. A real hand has more tendons and muscles. This picture is a model that greatly simplifies a robot finger.",
+    "물건을 뒤 받침에 고정하고 손가락 하나만 보여 줘요. 이 장면만으로 물건을 들 수 있다는 뜻은 아니에요.": "The object is fixed to a back stand and only one finger is shown. This scene alone does not mean the hand can lift the object.",
+    "뿌리 마디": "Root segment",
+    "뿌리 마디·가운데 마디": "Root segment · middle segment",
+    "세 마디": "Three segments",
+    "뿌리·가운데·끝": "Root · middle · tip",
+    "각 관절을 굽히는 힘은 줄의 힘과 줄에서 관절까지의 거리로 정해져요. 용수철의 처음 힘을 이기는 관절부터 움직여요. 줄을 풀면 용수철이 다시 펴요.": "The force that bends each joint depends on the cable force and the distance from the cable to the joint. The joint that first beats its spring's starting force moves first. When the cable is let go, the springs straighten the finger again.",
+    "앞판을 떼고 줄이 떨어지지 않게 위아래로 번갈아 지나게 했어요. 줄과 바퀴의 마찰, 도르래의 회전은 뺐어요. 세 용수철은 재료와 처음 힘이 달라요. 조작 값을 바꾸면 천천히 움직이는 중간 장면 없이, 그 힘에서 멈춘 자세를 보여 줘요.": "The front plate is taken off, and the cable passes alternately above and below so it does not come off. The friction between the cable and the wheel and the turning of the pulleys are left out. The three springs differ in material and starting force. When you change the control value, it shows the pose stopped at that force, without the slow motion in between.",
+    "뿌리·가운데": "Root · middle",
+    "뿌리": "Root",
+    "물건에 닿은 관절은 막히지만 다른 관절은 움직일 수 있어요. 그래서 줄 하나로도 모양이 다른 물건을 감쌀 수 있어요. 모든 로봇 손가락의 굽는 차례가 같은 것은 아니에요.": "A joint that touches the object is blocked, but the other joints can still move. So even one cable can wrap around objects of different shapes. Not every robot finger bends in the same order.",
+    "앞판을 떼고 물건을 뒤 받침에 고정해 손가락 하나만 보여 줘요. 줄과 바퀴의 마찰, 도르래의 회전은 뺐어요. 세 용수철은 재료와 처음 힘이 달라요. 이 장면만으로 물건을 들 수 있다는 뜻은 아니에요. 조작 값을 바꾸면 천천히 움직이는 중간 장면 없이, 그 힘에서 멈춘 자세를 보여 줘요. 빨간 화살표의 길이는 실제 힘의 크기가 아니에요.": "The front plate is taken off, the object is fixed to a back stand, and only one finger is shown. The friction between the cable and the wheel and the turning of the pulleys are left out. The three springs differ in material and starting force. This scene alone does not mean the hand can lift the object. When you change the control value, it shows the pose stopped at that force, without the slow motion in between. The length of the red arrows is not the size of the real force."
+  }
+}

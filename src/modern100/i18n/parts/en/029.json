@@ -1,0 +1,83 @@
+{
+  "n": 29,
+  "text": {
+    "title": "Push-in push-out card slot",
+    "where": "A memory card slot, and the doors of some cabinets that open and close when you push them",
+    "principle": "Because of the ledges on the bottom of the groove, the pin can only go around the heart-shaped groove in one direction. If you press once and let go, the pin catches in the dent. If you press and let go again, the spring pushes the card out.",
+    "easy": "The plunger has a groove that goes around in a heart shape, and a thin pin follows that groove. The bottom of the groove has ledges like stairs, so once the pin steps down a ledge, it cannot go back. If you press once and let go, the pin catches in the dent of the heart. If you press and let go again, the pin leaves by the other path, and the spring pushes the card out.",
+    "parts": ["Plunger", "Heart-shaped groove", "Ledge on the groove bottom", "Follower pin", "Pressing-plate spring", "Return spring", "Card"],
+    "aka": "Push-push mechanism, heart cam (heart-shaped groove)",
+    "why": "To pull a card out with your fingertips, the card has to stick far out of the slot. With this method, pressing the same spot once more makes the card come out, so you do not need a separate eject button. The catching and releasing are done only by the groove and the springs, without electricity.",
+    "ask": [
+      {
+        "q": "What could happen when you let go if the groove bottom had no ledges?",
+        "a": "The pin could go back along the path it came in on. Then the card would not be caught and could be pushed straight out."
+      },
+      {
+        "q": "Does the card catch while your hand is pressing, or after you let go?",
+        "a": "It catches after you let go. When the spring pushes the plunger out a little, the pin slides into the dent of the heart."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "카드를 한 번 눌렀다 놓으면 안에 머물고, 다시 눌렀다 놓으면 튀어나와요.": "If you press the card once and let go, it stays inside. If you press and let go again, it pops out.",
+    "속 보기": "Look inside",
+    "주황 핀은 제자리에서 조금만 흔들려요. 카드가 미는 밀대와 초록 용수철을 보세요.": "The orange pin only swings a little in place. Look at the plunger that the card pushes and the green spring.",
+    "하트 홈과 턱": "Heart groove and ledges",
+    "화면이 밀대를 따라가요. 핀이 빨간 턱을 내려선 뒤 되돌아가는지 보세요.": "The view follows the plunger. Watch whether the pin goes back after it steps down the red ledge."
+  },
+  "controls": {
+    "누름 깊이": "Push depth",
+    "반쯤 밀기": "Push halfway",
+    "끝까지 밀기": "Push all the way",
+    "손 떼기": "Let go"
+  },
+  "tags": {
+    "나오는 길": "Outward path",
+    "누름 판 용수철": "Pressing-plate spring",
+    "되밀림 용수철": "Return spring",
+    "들어가는 길": "Inward path",
+    "따라가는 핀": "Follower pin",
+    "메모리 카드": "Memory card",
+    "밀대": "Plunger",
+    "밀대의 팔": "Arm of the plunger",
+    "빨간 턱": "Red ledge",
+    "오목한 자리": "Dent in the heart",
+    "카드 넣는 구멍": "Card entry slot",
+    "카드 칸 덮개": "Card slot cover",
+    "하트 모양 홈": "Heart-shaped groove"
+  },
+  "notes": {
+    "핀이 내려선 턱": "Ledges the pin has stepped down",
+    "되밀림 용수철": "Return spring",
+    "핀이 있는 길": "Path the pin is on",
+    "손으로 민 깊이": "Depth pushed by hand"
+  },
+  "phrases": {
+    "카드가 나와 있음": "Card is out",
+    "개 중": "steps in all, stepped down:",
+    "개": "steps",
+    "% 눌림": "% pressed",
+    "손이 밀대를 밀면 홈의 비스듬한 벽이 핀을 옆으로 밀어요. 핀이 하트의 오목한 벽을 막으면 용수철이 밀대를 밀어낼 수 없어요.": "When your hand pushes the plunger, the slanted wall of the groove pushes the pin sideways. When the pin is blocked by the concave wall of the heart, the spring cannot push the plunger out.",
+    "홈과 핀, 턱을 크게 그리고 천천히 움직이게 했어요. 턱의 수와 모양은 제품마다 달라요.": "The groove, the pin and the ledges are drawn large and move slowly. The number and shape of the ledges differ from product to product.",
+    "홈이 본체에 있고 핀이 밀대에 달린 제품도 있어요. 카드의 전기 접점과 카드를 잡는 발톱은 뺐어요.": "In some products, the groove is on the main body and the pin is on the plunger. The electrical contacts of the card and the claws that hold the card are left out.",
+    "핀의 레버는 높이만 바뀌게 단순하게 그렸어요. 실제 철사는 조금 기울거나 휘어요.": "The pin's lever is drawn simply so that only its height changes. A real wire tilts or bends a little.",
+    "첫 번째로 누르는 중": "Pressing for the first time",
+    "끝까지 누름": "Pressed all the way",
+    "손을 놓아 조금 되밀려 나옴": "Let go: pushed back out a little",
+    "오목한 자리에 걸림": "Caught in the dent",
+    "두 번째로 누르는 중": "Pressing for the second time",
+    "다시 끝까지 누름": "Pressed all the way again",
+    "용수철이 카드를 밀어냄": "Spring pushes the card out",
+    "출발 자리(들어가는 길의 시작)": "Start point (beginning of the inward path)",
+    "가장 깊은 모퉁이(B)": "Deepest corner (B)",
+    "오목한 자리로 가는 길": "Path to the dent",
+    "오목한 자리(걸림 자리)": "Dent (catching place)",
+    "두 번째로 가장 깊은 모퉁이(D)": "Second deepest corner (D)",
+    "나오는 길": "Outward path",
+    "손을 떼어 카드가 되돌아가는 중": "Hand released: card is going back",
+    "들어가는 길": "Inward path",
+    "판 용수철이 핀을 바닥에 눌러요. 핀이 턱을 내려서면 턱이 벽처럼 막아서 되돌아가지 못해요.": "The plate spring presses the pin onto the bottom. Once the pin steps down a ledge, the ledge blocks it like a wall, so it cannot go back."
+  }
+}

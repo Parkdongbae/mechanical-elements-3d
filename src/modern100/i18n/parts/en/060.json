@@ -1,0 +1,108 @@
+{
+  "n": 60,
+  "text": {
+    "title": "Six-joint robot arm",
+    "where": "Robots that weld and paint in car factories",
+    "principle": "With a wrist whose three axes meet at one point, the first three joints set the position of the wrist center, and the last three joints set the direction of the tool.",
+    "easy": "The waist, shoulder, and elbow joints set the position of the wrist center. The three wrist joints set the direction of the tool. When the wrist moves, the position of the tool tip can change too, so to move the tip exactly, the six joints are controlled together. The robot cannot go just anywhere, because of the arm length, the limits of the joints, and objects in the way.",
+    "parts": [
+      "Waist joint",
+      "Shoulder joint",
+      "Elbow joint",
+      "Three wrist joints whose axes meet",
+      "Wrist center",
+      "End tool"
+    ],
+    "aka": "6-axis vertical articulated robot, manipulator, spherical wrist (a wrist whose three axes meet at one point)",
+    "why": "To fix the position of a tool in space you must set three things, and to fix its direction you must set three more. Six well-placed joints can set both together. If the last three axes meet at one point, it is easy to work out the wrist center position and the tool direction separately.",
+    "ask": [
+      {
+        "q": "When only joint 4 moves, the wrist center stays put, so why does the tool tip move?",
+        "a": "The tool is away from the wrist center, and joint 5 is bent. If you straighten joint 5 to 0°, the tool tip stays in place even when you turn joint 4."
+      },
+      {
+        "q": "What happens to axes 4 and 6 when joint 5 is at 0°?",
+        "a": "The two axes lie in one line, so they make turning in the same direction. This pose is called a singular pose."
+      }
+    ]
+  },
+  "stages": {
+    "선 따라가기": "Following a line",
+    "도구 끝은 선을 따라가고 하늘색 방향 화살표는 그대로예요. 여섯 관절이 함께 움직여요.": "The tool tip follows the line and the sky-blue direction arrow stays the same. The six joints move together.",
+    "관절 하나씩": "One joint at a time",
+    "밝아진 부품을 보세요. 손목 관절이 움직일 때 노란 손목 중심과 빨간 도구 끝은 어떻게 달라지나요?": "Look at the part that lights up. When a wrist joint moves, how do the yellow wrist center and the red tool tip differ?",
+    "손목의 세 축": "Three wrist axes",
+    "손목의 세 축은 노란 점에서 만나요. 5번을 0°로 하면 4번과 6번 축이 한 줄이 돼요.": "The three wrist axes meet at the yellow dot. If you set joint 5 to 0°, axes 4 and 6 become one line."
+  },
+  "controls": {
+    "4번 관절로 앞쪽 팔 둘레에서 돌리기": "Turn around the forearm with joint 4",
+    "5번 관절로 도구 굽히기": "Bend the tool with joint 5",
+    "6번 관절로 도구 돌리기": "Turn the tool with joint 6",
+    "처음": "Start",
+    "비틀기": "Twist",
+    "한 줄로 펴기": "Straighten to a line",
+    "도구 돌리기": "Turn tool"
+  },
+  "tags": {
+    "1번 허리 관절": "Joint 1 (waist)",
+    "2번 어깨 관절": "Joint 2 (shoulder)",
+    "3번 팔꿈치 관절": "Joint 3 (elbow)",
+    "4번 축": "Axis 4",
+    "5번 축": "Axis 5",
+    "6번 축": "Axis 6",
+    "고정 받침": "Fixed base",
+    "도구 끝": "Tool tip",
+    "도구가 향하는 방향": "Direction the tool points",
+    "따라갈 선": "Line to follow",
+    "손끝 도구": "End tool",
+    "손목 관절 셋": "Three wrist joints",
+    "손목 중심": "Wrist center",
+    "앞쪽 팔": "Forearm",
+    "위 팔": "Upper arm"
+  },
+  "notes": {
+    "지금 하는 일": "What it is doing now",
+    "도구 방향의 변화": "Change in tool direction",
+    "선에서 벗어난 거리(모형)": "Distance off the line (model)",
+    "조작 중": "Being set",
+    "지금 움직이는 관절": "Joint moving now",
+    "손목 중심": "Wrist center",
+    "도구 끝의 자리": "Tool tip position",
+    "도구의 방향": "Tool direction",
+    "4번 관절의 각": "Joint 4 angle",
+    "5번 관절의 각": "Joint 5 angle",
+    "손목 중심이 움직인 거리": "Distance the wrist center moved",
+    "4번 축과 6번 축": "Axes 4 and 6"
+  },
+  "phrases": {
+    "선 위로 다가감": "Approaching above the line",
+    "로봇은 도구 끝과 방향에서 손목 중심의 자리를 먼저 구해요. 앞의 세 관절로 그 자리를 맞추고, 손목의 세 관절로 도구의 방향을 맞춰요. 이 계산을 길의 여러 곳에서 되풀이해요.": "From the tool tip and its direction, the robot first works out the position of the wrist center. The first three joints reach that position, and the three wrist joints set the direction of the tool. It repeats this calculation at many places along the path.",
+    "작업 중인 로봇의 안전 울타리 안에 들어가지 마세요. 멈춘 것처럼 보여도 갑자기 움직여 크게 다칠 수 있어요.": "Do not go inside the safety fence of a working robot. Even if it looks stopped, it can suddenly move and hurt you badly.",
+    "팔의 길이와 관절의 범위를 넘거나, 물체가 막거나, 특이 자세에 가까우면 원하는 곳으로 가기 어려울 수 있어요. 손목의 세 축이 한 점에서 만나지 않는 로봇도 있어요.": "If a place is beyond the arm length or the joint ranges, if an object is in the way, or if the pose is close to a singular pose, it can be hard to go where you want. Some robots have wrists whose three axes do not meet at one point.",
+    "도구는 선 위로 조금 떨어져 지나가요. 용접이나 칠하는 장치는 생략했어요.": "The tool passes a little above the line. The welding or painting device is left out.",
+    "선을 따라감": "Following the line",
+    "도구를 올림": "Raising the tool",
+    "위로 돌아옴": "Returning up",
+    "손목 셋의 각": "Angles of the three wrist joints (joint number: angle)",
+    "번": ":",
+    "°. 앞의 세 관절은 자동으로 움직여요.": "°. The first three joints move by themselves.",
+    "4번 비틀기": "Twisting joint 4",
+    "그대로": "Unchanged",
+    "움직임": "Moves",
+    "바뀜": "Changes",
+    "앞의 세 관절을 움직이면 손목 중심이 움직이고 도구의 방향도 달라질 수 있어요. 뒤의 셋만 움직이면 손목 중심은 그대로예요. 하지만 4번과 5번을 움직이면 도구 끝의 자리도 바뀌어요.": "If you move the first three joints, the wrist center moves and the tool direction can change too. If you move only the last three, the wrist center stays put. But if you move joints 4 and 5, the position of the tool tip changes too.",
+    "밝아진 부품에 이어진 뒤쪽 부품도 함께 움직여요. 6번 관절이 돌면 도구 옆의 손잡이 모양을 보세요.": "The parts after the lit part move with it. When joint 6 turns, look at the handle shape beside the tool.",
+    "잠깐 멈춤": "Pausing briefly",
+    "5번 굽히기": "Bending joint 5",
+    "6번 도구 돌리기": "Turning the tool with joint 6",
+    "제 축 둘레로 돎": "Turning around its own axis",
+    "1번 허리": "Joint 1 (waist)",
+    "2번 어깨": "Joint 2 (shoulder)",
+    "3번 팔꿈치": "Joint 3 (elbow)",
+    "손목 셋은 조작한 값": "The three wrist joints are at the values you set",
+    "한 줄이 아님": "Not in one line",
+    "손목의 세 축이 한 점에서 만나서, 손목만 움직이면 손목 중심은 그대로예요. 5번이 0°가 되면 4번과 6번 축이 같은 선에 놓여 서로 같은 방향의 회전을 만들어요.": "The three wrist axes meet at one point, so if only the wrist moves, the wrist center stays put. When joint 5 is 0°, axes 4 and 6 lie on the same line and make turning in the same direction.",
+    "특이 자세에서도 관절을 하나씩 움직일 수는 있어요. 하지만 도구를 정한 길로 움직이려면 관절이 아주 빨리 돌아야 할 때가 있어요.": "Even in a singular pose, you can move the joints one by one. But to move the tool along a set path, a joint sometimes has to turn very fast.",
+    "한 줄(특이 자세)": "In one line (singular pose)"
+  }
+}

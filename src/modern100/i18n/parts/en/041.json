@@ -1,0 +1,81 @@
+{
+  "n": 41,
+  "text": {
+    "title": "Centrifugal clutch",
+    "where": "Scooters, grass trimmers, and machines with small engines",
+    "principle": "A heavy piece going around in a circle tries to go straight. Above a certain speed, the spring alone cannot hold it inside, so it touches the outer drum and passes force by friction.",
+    "easy": "The spinning shoes try to go straight, and the springs pull them inward. When the engine speeds up, the shoes swing outward and touch the outer drum. At first they slip and make heat, but when the friction becomes big enough, the drum starts to turn, and finally it turns along with them. When the engine slows down, the springs pull the shoes away again.",
+    "parts": [
+      "Engine-side plate",
+      "Three weighted shoes",
+      "Friction pad",
+      "Pulling spring",
+      "Outer drum",
+      "Output shaft"
+    ],
+    "aka": "Centrifugal clutch, weight clutch, clutch shoe (the heavy piece that touches the outer drum)",
+    "why": "If the engine and the wheel were always joined, the engine could stall when the wheel stops. A centrifugal clutch disconnects when slow and connects smoothly by slipping when faster. But if it slips for a long time, it gets very hot and the friction pads can wear out.",
+    "ask": [
+      {
+        "q": "Right when the shoes touch the drum, why does the drum not turn along with them?",
+        "a": "The first friction is smaller than the drum's resistance. So the drum stays still while the shoes slip and make heat."
+      },
+      {
+        "q": "When the drum and the engine-side plate reach the same speed, does the friction disappear too?",
+        "a": "No. The heat made by slipping stops, but the friction needed to keep the drum turning is still there."
+      }
+    ]
+  },
+  "stages": {
+    "두 축의 연결": "Joining the two shafts",
+    "뒤쪽에서 본 모습이에요. 흰 선과 노란 선을 비교하며, 통이 늦게 돌기 시작하는지 보세요.": "This is the view from the back. Compare the white line and the yellow line, and see that the drum starts turning late.",
+    "벌어지는 조각": "Shoes swinging out",
+    "주황 조각이 통에 닿아도 통은 바로 돌지 않아요. 흰 선과 노란 표시가 나중에 함께 도는지 보세요.": "Even when the orange shoes touch the drum, the drum does not turn right away. See that the white line and the yellow mark turn together later.",
+    "닿는 힘": "Contact force",
+    "엔진 쪽 판과 함께 돌며 본 그림이에요. 닿은 통이 뒤로 미끄러지다 멈춰 보이면 함께 도는 거예요.": "This is a picture seen while turning along with the engine-side plate. When the touching drum seems to slide backward and then stop, it is turning together with them."
+  },
+  "controls": {
+    "가속 레버": "Throttle lever",
+    "놓음 공회전": "Released (idling)",
+    "반쯤": "Halfway",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "당김 용수철": "Pulling spring",
+    "마찰이 통을 미는 힘": "Friction push on drum",
+    "마찰판": "Friction pad",
+    "무거운 조각": "Weighted shoe",
+    "바깥 통": "Outer drum",
+    "엔진 쪽 축": "Engine-side shaft",
+    "엔진 쪽 판": "Engine-side plate",
+    "용수철이 당기는 힘": "Spring pull",
+    "조각의 회전 핀": "Shoe pivot pin",
+    "주황빛: 마찰로 열이 나는 곳": "Orange glow: friction heat",
+    "출력축": "Output shaft",
+    "통이 안쪽으로 미는 힘": "Drum push inward"
+  },
+  "notes": {
+    "엔진 쪽 판의 빠르기": "Engine-side plate speed",
+    "바깥 통의 빠르기": "Outer drum speed",
+    "상태": "State",
+    "가속 레버": "Throttle lever",
+    "조작": "Controls"
+  },
+  "phrases": {
+    "떨어져 있음": "Apart",
+    "조각이 통에 닿기 전에는 엔진 쪽 축만 돌아요. 닿은 뒤 마찰이 통의 저항보다 커지면 출력축도 돌아요.": "Before the shoes touch the drum, only the engine-side shaft turns. After they touch, when the friction becomes bigger than the drum's resistance, the output shaft turns too.",
+    "조각의 틈과 움직임을 과장했고, 매우 느리게 돌렸어요. 닿는 빠르기 50%, 통이 돌기 시작하는 빠르기 70%는 모형의 값이에요.": "The gap and movement of the shoes are exaggerated, and it turns very slowly. The touching speed of 50% and the speed of 70% at which the drum starts to turn are values of the model.",
+    "통의 관성과 저항을 일정하다고 보았어요. 실제 저항은 길의 기울기, 브레이크, 공기 저항에 따라 달라요. 마찰판에 빛나는 띠는 열이 나는 정도를 나타내며 온도는 아니에요.": "The drum's inertia and resistance are assumed to be constant. The real resistance depends on the slope of the road, the brake, and air resistance. The glowing band on the friction pad shows how much heat is made, and it is not a temperature.",
+    "엔진과 기어는 빼고, 축 받침은 보기 쉽게 뒤쪽에 모았어요. 조각과 용수철의 수, 연결하는 방법은 제품마다 달라요.": "The engine and the gears are left out, and the shaft bearings are gathered at the back so it is easy to see. The number of shoes and springs and the way they are joined depend on the product.",
+    "닿았지만 통은 멈춤": "Touching, but the drum is still",
+    "미끄러지며 함께 돌기 시작": "Slipping and starting to turn together",
+    "함께 도는 중": "Turning together",
+    "다시 미끄러지는 중": "Slipping again",
+    "떨어진 통이 느려지는 중": "The separated drum is slowing down",
+    "레버를 당긴 만큼 엔진 쪽 판이 빨라져요(바뀌는 데 시간이 걸려요). ≈29%를 넘게 당기면 조각이 통에 닿지만, 마찰이 통의 저항보다 커지는 ≈57%를 넘어야 통이 돌기 시작해요. 레버를 놓으면 조각이 떨어지고 통은 서서히 멈춰요.": "The engine-side plate speeds up as much as you pull the lever (it takes some time to change). Pulling past ≈29% makes the shoes touch the drum, but the drum starts to turn only after ≈57%, where the friction becomes bigger than the drum's resistance. When you let go of the lever, the shoes come off and the drum slowly stops.",
+    "레버를 놓았어요. 통이 멈추면 자동 움직임으로 돌아가요.": "The lever is released. When the drum stops, it goes back to the automatic motion.",
+    "원을 도는 조각은 곧게 가려고 해요. 느릴 때는 용수철이 안쪽으로 당겨 통에서 떨어져 있어요. 더 빨라지면 곧게 가려고 하는데 용수철만으로는 잡아 둘 수 없어서 조각이 통에 닿아요. 처음에는 미끄러지며 열이 나요.": "A shoe going around in a circle tries to go straight. When slow, the spring pulls it inward and it stays away from the drum. When faster, it tries harder to go straight, and the spring alone cannot hold it, so the shoe touches the drum. At first it slips and makes heat.",
+    "조각이 통에 닿기 전에는 통이 미는 힘이 0이에요. 닿으면 용수철과 통 등이 조각에 힘을 줘서 원을 따라 돌게 해요. 마찰이 통을 앞으로 밀어요. 빠르기가 같아진 뒤에는 필요한 만큼만 마찰이 생겨요.": "Before the shoe touches the drum, the drum's push is 0. When it touches, the spring, the drum, and other parts give force to the shoe and make it go around the circle. Friction pushes the drum forward. After the speeds match, only as much friction as needed is made.",
+    "엔진 쪽 판과 함께 돌며 보았다고 생각한 그림이에요. 실제로 조각에는 회전 핀도 힘을 줘요. 핀의 힘과 조각이 반대쪽으로 받는 마찰의 화살표는 생략했어요.": "Think of this picture as seen while turning along with the engine-side plate. In real life, the pivot pin also pushes on the shoe. The arrow for the pin's force and the arrow for the friction the shoe gets in the opposite direction are left out."
+  }
+}

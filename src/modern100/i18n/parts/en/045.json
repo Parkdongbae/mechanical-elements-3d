@@ -1,0 +1,95 @@
+{
+  "n": 45,
+  "text": {
+    "title": "Cone shape of train wheels",
+    "where": "Train and subway wheels",
+    "principle": "Two cone-shaped wheels fixed firmly on one axle roll on a larger diameter on the side they drift toward, so they steer back to the center. On a curve, the outer wheel travels a longer path.",
+    "easy": "Train wheels are cone-shaped: thick on the inside and thin on the outside. The two wheels are fixed firmly on one axle and turn together. When the wheelset drifts outward on a curve, the outer wheel rides on its thick part and the inner wheel rides on its thin part. Even when both turn the same number of times, the outer wheel goes farther, so the wheelset follows the curve easily. The flange on the inside is a part that touches the rail and stops the wheelset when it drifts too far.",
+    "parts": [
+      "Two cone wheels",
+      "Connecting axle",
+      "Two rails",
+      "Wheel flange"
+    ],
+    "aka": "Wheelset (a pair of wheels on one axle), conical tread, flange, hunting motion (Klingel motion)",
+    "why": "Two cylinder wheels on one axle try to roll the same distance. So on a curve, where the two rails have different lengths, they slip easily. Cone wheels touch the rail at different diameters, which cuts the slipping and also reduces how often the flange touches the rail.",
+    "ask": [
+      {
+        "q": "On the curve, what happens to the outer strip if you make the shift smaller than 70%?",
+        "a": "It ends up shorter than the white dotted line. The distance the outer wheel rolled is shorter than the distance it really has to go, so it slips."
+      },
+      {
+        "q": "If you stick two paper cups together and roll them on two parallel sticks, which is more like a train wheel: the wide mouths joined together, or the narrow bottoms joined together?",
+        "a": "The cups joined at the wide mouths. Like a train wheel, the inner sides of the two cups are thicker, so the cups can come back to the center after drifting."
+      }
+    ]
+  },
+  "stages": {
+    "곧은 길": "Straight track",
+    "쏠린 바퀴 쌍이 방향을 바꿔 가운데를 지나요. 반대쪽으로 얼마나 넘어가는지 보세요.": "The drifting wheelset steers back and passes through the center. See how far it goes over to the other side.",
+    "닿는 곳": "Contact points",
+    "오른쪽으로 쏠릴 때 두 반지름을 비교하세요. 바퀴 턱은 레일에 닿지 않아요.": "When it drifts to the right, compare the two radii. The flange does not touch the rail.",
+    "굽은 길": "Curved track",
+    "띠는 반 바퀴 동안 구른 길이에요. 두 띠의 끝을 흰 점선에 맞춰 보세요.": "Each strip is the path rolled during half a turn. Line up the ends of the two strips with the white dotted line."
+  },
+  "controls": {
+    "바깥쪽으로 쏠린 거리(턱이 닿기 조금 전 = 100)": "Shift toward the outside (just before the flange touches = 100)",
+    "가운데": "Center",
+    "딱 맞게": "Just right",
+    "너무 많이": "Too much"
+  },
+  "tags": {
+    "레일": "Rail",
+    "바깥 바퀴": "Outer wheel",
+    "바깥 바퀴가 구른 길": "Path rolled by outer wheel",
+    "바퀴 턱": "Wheel flange",
+    "바퀴 턱(레일에 안 닿음)": "Flange (not touching rail)",
+    "반 바퀴 뒤의 축 자리": "Axle position after half a turn",
+    "쏠린 거리": "Shift",
+    "안쪽 바퀴": "Inner wheel",
+    "안쪽 바퀴가 구른 길": "Path rolled by inner wheel",
+    "열차가 미는 힘": "Push from the train",
+    "오른쪽 레일": "Right rail",
+    "오른쪽의 닿는 반지름": "Right contact radius",
+    "오른쪽이 구르는 거리": "Right rolling distance",
+    "왼쪽 레일": "Left rail",
+    "왼쪽의 닿는 반지름": "Left contact radius",
+    "왼쪽이 구르는 거리": "Left rolling distance",
+    "원뿔 바퀴": "Cone wheel",
+    "이음 축": "Connecting axle",
+    "지나온 길": "Path so far"
+  },
+  "notes": {
+    "쏠린 방향": "Drift direction",
+    "왼쪽의 닿는 반지름(가운데일 때 = 100%)": "Left contact radius (at center = 100%)",
+    "오른쪽의 닿는 반지름(가운데일 때 = 100%)": "Right contact radius (at center = 100%)",
+    "축이 도는 방향": "Axle turning direction",
+    "조작 중": "Adjusting",
+    "쏠린 거리(턱이 닿기 조금 전 = 100%)": "Shift (just before the flange touches = 100%)",
+    "바깥 바퀴와 안쪽 바퀴의 닿는 반지름 비": "Contact radius ratio, outer to inner wheel",
+    "바깥 레일과 안쪽 레일의 길이 비": "Length ratio, outer to inner rail",
+    "미끄럼(모형)": "Slipping (model)"
+  },
+  "phrases": {
+    "오른쪽": "Right",
+    "왼쪽으로 돎": "Turning left",
+    "쏠린 쪽 바퀴는 더 큰 반지름으로 굴러 더 멀리 가요. 그래서 축이 가운데 쪽으로 방향을 바꿔요. 가운데를 지나쳐 다시 흔들려요.": "The wheel on the drifting side rolls on a larger radius and goes farther. So the axle steers toward the center. It overshoots the center and sways again.",
+    "원뿔 기울기를 흔한 예(1/20)의 8배로 과장했어요. 쏠린 거리와 굽은 길, 좌우 기울어짐도 크게 그렸어요. 실제 모양은 차량마다 달라요.": "The cone slope is exaggerated to 8 times a common example (1/20). The shift, the curve, and the side-to-side tilt are also drawn large. Real shapes differ from train to train.",
+    "바퀴 쌍의 앞뒤 자리는 화면에 두고 선로를 뒤로 움직였어요. 열차와 바퀴를 잡는 틀은 뺐어요. 10초에 한 번씩 천천히 흔들려요.": "The wheelset stays in place on the screen and the track moves backward. The train and the frame that holds the wheels are left out. It sways slowly once every 10 s.",
+    "파란 곡선은 축의 가운데가 지나온 길이에요. 실제 빠른 열차의 흔들림은 틀과 레일의 상태에 따라 더 복잡해요.": "The blue curve is the path the middle of the axle has taken. On a real fast train, the swaying is more complex and depends on the frame and the condition of the rails.",
+    "가운데": "Center",
+    "오른쪽으로 돎": "Turning right",
+    "왼쪽": "Left",
+    "쏠린 거리": "Shift",
+    "%에 붙잡아 두었어요. 곧은 길에서는 두 바퀴가 구르는 거리가 달라 미끄러져요.": "% is held in place. On a straight track the two wheels roll different distances, so they slip.",
+    "그대로": "Unchanged",
+    "두 바퀴는 같은 횟수로 돌지만, 레일에 닿는 반지름은 달라요. 안쪽에 있는 바퀴 턱은 많이 쏠렸을 때 레일에 닿아 벗어나지 않게 막아요.": "The two wheels turn the same number of times, but the radii where they touch the rails are different. The flange on the inside touches the rail when the wheelset drifts too far and keeps it from leaving the track.",
+    "닿는 곳을 보려고 바퀴 뒤쪽의 레일을 잘랐어요. 급한 굽은 길에서는 턱이 실제로 닿기도 해요.": "The rail behind the wheel is cut away so you can see the contact points. On a sharp curve, the flange really does touch.",
+    "배": "times",
+    "거의 없음": "Almost none",
+    "바퀴 쌍은 곧게 가려고 해서 굽은 길의 바깥쪽으로 쏠려요. 알맞게 쏠리면 두 바퀴가 같은 횟수로 돌면서도 바깥쪽이 더 긴 길을 가요.": "The wheelset tries to go straight, so it drifts to the outside of the curve. With the right amount of drift, both wheels turn the same number of times, yet the outer one goes a longer path.",
+    "값을 바꾸면 바퀴 쌍을 그 자리에 붙잡고 비교해요. 그래서 70%보다 작거나 크면 미끄러져요. 이 값은 과장한 모형의 값이에요.": "When you change the value, the wheelset is held at that spot for comparison. So below or above 70% it slips. This value comes from the exaggerated model.",
+    "쏠린 거리가 모자라 두 바퀴가 미끄러짐": "Not enough shift, so the two wheels slip",
+    "너무 쏠려 두 바퀴가 미끄러짐": "Too much shift, so the two wheels slip"
+  }
+}

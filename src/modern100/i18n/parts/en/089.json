@@ -1,0 +1,98 @@
+{
+  "n": 89,
+  "text": {
+    "title": "Water meter",
+    "where": "The meter box outside the front door of a house",
+    "principle": "Water from a narrow channel pushes the outer part of a vane at a slant and turns it. The turning, which is almost proportional to the amount of water, is slowed down by gears and shown on the number wheels.",
+    "easy": "When water from a narrow channel pushes the outer part of the vane, the vane turns in one direction. Two magnets with a sealed plate between them turn together and pass the turning upward. The gears slow this turning down and turn the number wheels. When a 9 rolls over to 0, the next digit moves up one step too. When the water stops, the vane and the numbers stop.",
+    "parts": [
+      "Vane wheel",
+      "Water inlet channel",
+      "Sealed plate and two magnets",
+      "Reduction gear train",
+      "Number wheels",
+      "Carry gear",
+      "Glass cover"
+    ],
+    "aka": "Water meter, tangential vane meter",
+    "why": "You can measure the amount of water from the turning of the vane, without catching the water in a bucket one bit at a time. This model uses a sealed plate and magnets to keep the water apart from the gears, so no hole is needed for a shaft to pass through the plate. The gears turn many rotations into slowly moving numbers.",
+    "ask": [
+      {
+        "q": "If the water comes straight toward the center of the vane, why does it not turn well?",
+        "a": "If the line of the force passes through the center, almost no force is made to turn the vane. The vane turns well when the water pushes the outer part of the vane sideways."
+      },
+      {
+        "q": "When the ones digit rolls from 9 to 0, how far does the tens-digit wheel turn?",
+        "a": "It turns one tenth of a turn, which is 36°. At that moment the tens digit also moves up one step."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "물이 흐를 때 빨간 별침과 숫자가 움직여요. 물이 멈추면 둘도 멈추는지 보세요.": "When water flows, the red star pointer and the numbers move. Watch whether both stop when the water stops.",
+    "물과 날개": "Water and vane",
+    "왼쪽의 좁은 길에서 나온 물이 날개의 바깥쪽을 한 방향으로 밀어요. 물이 나가는 곳까지 따라가 보세요.": "Water from the narrow channel on the left pushes the outer part of the vane in one direction. Follow the water all the way to where it goes out.",
+    "자석과 기어": "Magnets and gears",
+    "막힌 판이 물과 기어를 나눠요. 서로 닿지 않는 두 자석이 어떻게 함께 도는지 보세요.": "The sealed plate keeps the water and the gears apart. Watch how the two magnets, which do not touch, turn together.",
+    "자리 올림": "Carry-over",
+    "일의 자리가 9에서 0으로 넘어갈 때 주황색 두 이와 파란 기어, 다음 숫자를 차례로 보세요.": "When the ones digit rolls from 9 to 0, watch the two orange teeth, the blue gear, and the next digit, one after another."
+  },
+  "controls": {
+    "수도꼭지 연 정도": "Faucet opening",
+    "잠금": "Closed",
+    "조금": "A little",
+    "활짝": "Wide open"
+  },
+  "tags": {
+    "감속 기어": "Reduction gear",
+    "나가는 관": "Outlet pipe",
+    "나가는 물": "Water going out",
+    "날개 바퀴": "Vane wheel",
+    "날개방": "Vane chamber",
+    "들어오는 관": "Inlet pipe",
+    "들어오는 물": "Water coming in",
+    "막힌 판": "Sealed plate",
+    "물이 미는 힘": "Water pushing",
+    "백의 자리 바퀴": "Hundreds wheel",
+    "별침": "Star pointer",
+    "숫자 바퀴": "Number wheel",
+    "십의 자리 바퀴": "Tens wheel",
+    "아래 자석": "Lower magnet",
+    "위 자석": "Upper magnet",
+    "유리 덮개": "Glass cover",
+    "이가 20개인 기어": "20-tooth gear",
+    "이가 두 개인 원판": "Disk with two teeth",
+    "일의 자리 바퀴": "Ones wheel",
+    "자리 올림 기어": "Carry gear",
+    "좁은 물길(노즐)": "Narrow channel (nozzle)",
+    "직각으로 바꾸는 기어": "Right-angle gear"
+  },
+  "notes": {
+    "물 흐름(최대 = 100%)": "Water flow (maximum = 100%)",
+    "숫자판(모형의 값)": "Dial (model value)",
+    "지금까지 이 주기에 넘어간 숫자": "Numbers advanced so far in this cycle",
+    "꼭지를 연 뒤 넘어간 숫자": "Numbers advanced since the faucet was opened",
+    "조작": "Control",
+    "날개가 이번 주기에 돈 수": "Turns of the vane in this cycle",
+    "꼭지를 연 뒤 날개가 돈 수": "Turns of the vane since the faucet was opened",
+    "날개와 숫자 쪽 축의 회전": "Turning of the vane and of the shaft on the number side",
+    "십의 자리": "Tens digit",
+    "백의 자리": "Hundreds digit"
+  },
+  "phrases": {
+    "칸": "steps",
+    "지나가는 물의 양에 따라 날개가 돌아요. 기어가 이 회전을 줄여 숫자를 바꿔요. 별침은 작은 흐름도 알아보기 쉽게 도와줘요.": "The vane turns according to the amount of water passing through. The gears slow down this turning and change the numbers. The star pointer helps you notice even a small flow.",
+    "실제보다 숫자가 아주 빨리 넘어가요. 모형은 날개 12바퀴에 숫자 10칸이 넘어가며, 이 값은 실제 물의 양이 아니에요. 물이 한 곳으로 들어오는 건식 계량기를 크게 그렸어요. 여러 곳으로 물이 들어오거나 숫자판까지 물이 닿는 것도 있어요.": "The numbers advance much faster than in real life. In the model, 10 steps of the numbers advance for every 12 turns of the vane, and this value is not a real amount of water. It is drawn as a big dry-dial meter with water coming in at one place. Some meters have water coming in at several places, or have water reaching the dial.",
+    "집에서 물을 모두 잠갔는데 별침이 돌면 어디에선가 물이 샐 수 있어요. 변기 물통이 채워지는 중은 아닌지도 확인하고, 어른에게 알려 수도를 관리하는 곳에 물어봐요. 계량기를 뜯거나 만지지 마세요. 무거운 뚜껑도 혼자 열지 마세요.": "If you have shut off all the water at home and the star pointer still turns, water may be leaking somewhere. Check whether a toilet tank is just filling up, tell an adult, and ask the place that looks after the water supply. Do not take apart or touch the meter. Do not open the heavy lid alone either.",
+    "수도꼭지를 연 만큼 물이 흘러요. 많이 열수록 날개와 숫자가 빨리 돌고, 잠그면 물 점·날개·숫자가 모두 서요. 숫자는 늘기만 해요.": "Water flows as much as the faucet is opened. The more it is opened, the faster the vane and the numbers turn, and when it is closed, the water dots, the vane, and the numbers all stop. The numbers only ever go up.",
+    "바퀴": "turns",
+    "좁은 물길의 방향은 날개의 중심이 아니라 바깥쪽을 향해요. 그래서 물이 한쪽으로만 날개를 밀어요. 이 모형에서는 흐르는 양이 두 배이면 날개도 두 배로 돌아요. 실제로도 거의 비례하지만, 흐름이 아주 적으면 마찰 때문에 정확도가 낮아질 수 있어요.": "The narrow channel points not at the center of the vane but at its outer part. So the water pushes the vane in only one direction. In this model, if the flow is twice as much, the vane also turns twice as fast. In real meters it is also almost proportional, but when the flow is very small, friction can make it less accurate.",
+    "물은 방 전체에 가득해요. 점은 앞쪽 반 바퀴의 흐름만 줄여 보여요. 물과 날개의 실제 빠르기는 서로 조금 달라요.": "Water fills the whole chamber. The dots show only a reduced version of the flow in the front half turn. The real speeds of the water and the vane are a little different from each other.",
+    "막힌 판은 물이 숫자판 쪽으로 가지 못하게 해요. 판을 사이에 둔 두 자석의 반대 극이 서로 당겨 함께 돌아요. 기어는 3배와 4배로 두 번 줄여서, 날개가 12바퀴 돌 때 숫자 쪽 축은 한 바퀴 돌아요.": "The sealed plate keeps the water from going toward the dial. The opposite poles of the two magnets on either side of the plate pull on each other and turn together. The gears slow it down twice, by 3 times and by 4 times, so when the vane turns 12 turns, the shaft on the number side turns once.",
+    "실제로는 웜기어 등을 써서 훨씬 많이 줄여요. 자석의 극 수를 줄였고, 위 자석이 조금 뒤따르는 것은 뺐어요. 판은 실제로 전체가 막혀 있어요.": "In real meters, worm gears and so on are used to slow it down much more. The number of magnet poles is reduced, and the upper magnet lagging a little behind is left out. In real meters the plate is sealed all over.",
+    "기다림": "Waiting",
+    "아래 자리의 두 이는 9에서 0으로 넘어갈 때만 파란 기어를 밀어요. 파란 기어가 90° 돌면 이가 20개인 다음 바퀴는 36°, 곧 10분의 1바퀴 돌아요. 백의 자리도 같은 방법으로 넘어가요.": "The two teeth of the lower digit push the blue gear only when it rolls from 9 to 0. When the blue gear turns 90°, the next wheel, which has 20 teeth, turns 36°, which is one tenth of a turn. The hundreds digit moves up in the same way.",
+    "숫자 세 자리만 보였어요. 쉬는 동안 파란 기어를 붙잡는 둥근 면은 생략했어요. 실제 자리 올림 기어의 이와 모양은 달라요.": "Only three digits are shown. The round surface that holds the blue gear while it rests is left out. The teeth of a real carry gear have a different shape.",
+    "넘어가는 중": "Rolling over"
+  }
+}

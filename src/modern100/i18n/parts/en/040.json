@@ -1,0 +1,75 @@
+{
+  "n": 40,
+  "text": {
+    "title": "Scooter CVT transmission",
+    "where": "Scooters and some cars",
+    "principle": "When the width of a V-groove pulley is made narrower, the belt rides further out. The belt, which keeps the same length, sinks inward on the other pulley, so the speed ratio changes smoothly without steps.",
+    "easy": "Each pulley is made of two cone-shaped plates facing each other. When the engine turns fast, the round weights try to go straight and push on the outer ramp. Then the two plates of the front pulley move closer together and the belt rides further out. The belt length stays almost the same, so on the rear pulley the belt sinks inward, pushes the two plates apart, and squeezes the spring. It is like changing gears on a bicycle.",
+    "parts": [
+      "Front V-groove pulley",
+      "Round weights",
+      "Ramp plate",
+      "V-belt",
+      "Rear V-groove pulley",
+      "Pressing spring"
+    ],
+    "aka": "CVT, belt-type continuously variable transmission, variator (the weights and discs at the front), pulley (a wheel with a groove)",
+    "why": "Unlike a transmission with a few fixed gears, it can change the speed ratio little by little within a set range. It is good for building up force when starting and for turning the wheel fast when going fast. But the belt can slip or wear out, so it must be checked and replaced.",
+    "ask": [
+      {
+        "q": "When the belt rides further out on the front pulley, why does it sink inward on the rear pulley?",
+        "a": "The belt length hardly changes. If it uses more length at the front, it must use less at the back."
+      },
+      {
+        "q": "If you change the engine speed from 65% to 100%, does the rear pulley turn more for each turn of the front pulley?",
+        "a": "Yes. It goes from about 0.90 turns to 1.75 turns. This is because the radius where the belt rides on the rear pulley became smaller."
+      }
+    ]
+  },
+  "stages": {
+    "전체 움직임": "Whole motion",
+    "오른쪽이 앞 바퀴예요. 앞에서 벨트가 커지면 뒤에서 작아져요. 흰 선으로 빠르기를 비교하세요.": "The right side is the front pulley. When the belt circle grows at the front, it shrinks at the back. Use the white lines to compare speeds.",
+    "앞 바퀴와 추": "Front pulley and weights",
+    "초록 추가 바깥쪽으로 가며 회색 비탈을 밀어요. 파란 원판이 벨트 쪽으로 가는지 보세요.": "The green weights move outward and push the gray ramp. Watch whether the blue disc moves toward the belt.",
+    "홈과 벨트": "Groove and belt",
+    "축을 따라 자른 그림이에요. 벨트의 비스듬한 옆면이 두 원판에 늘 닿고, 뒤 용수철은 눌려요.": "This is a picture cut along the shaft. The slanted sides of the belt always touch the two discs, and the rear spring is squeezed."
+  },
+  "controls": {
+    "엔진의 도는 빠르기(가장 빠를 때 = 100)": "Engine speed (fastest = 100)",
+    "느리게": "Slow",
+    "중간": "Medium",
+    "빠르게": "Fast"
+  },
+  "tags": {
+    "V 벨트": "V-belt",
+    "고정 원판": "Fixed disc",
+    "누름 용수철": "Pressing spring",
+    "둥근 추": "Round weight",
+    "뒤 V자 바퀴": "Rear V-groove pulley",
+    "뒤 바퀴의 벨트": "Belt on rear pulley",
+    "비탈 판": "Ramp plate",
+    "앞 V자 바퀴": "Front V-groove pulley",
+    "앞 바퀴의 벨트": "Belt on front pulley",
+    "엔진 쪽 축": "Engine-side shaft",
+    "용수철이 원판을 미는 힘": "Spring push on disc",
+    "움직이는 원판": "Moving disc",
+    "추가 원판을 미는 힘": "Weight push on disc"
+  },
+  "notes": {
+    "엔진의 도는 빠르기": "Engine speed",
+    "앞 바퀴가 한 번 돌 때 뒤 바퀴는": "Rear pulley per turn of front pulley",
+    "앞에서 벨트가 감긴 반지름": "Belt radius at the front",
+    "뒤에서 벨트가 감긴 반지름": "Belt radius at the back"
+  },
+  "phrases": {
+    "바퀴": "turns",
+    "%(가장 클 때 =": "% (largest =",
+    "벨트 길이는 거의 같아요. 앞에서 바깥쪽에 감기면 뒤에서는 안쪽에 감겨요. 벨트의 빠르기는 앞뒤가 같으므로, 뒤쪽의 감긴 반지름이 작을수록 뒤 바퀴가 빨리 돌아요. 같은 일을 할 때 빨라지는 대신 돌리는 힘은 작아져요.": "The belt length is almost the same. If it rides further out at the front, it rides further in at the back. The belt moves at the same speed at the front and back, so the smaller the radius at the back, the faster the rear pulley turns. For the same work, it turns faster but with less turning force.",
+    "크기를 키우고 매우 느리게 돌렸어요. 변속하는 빠르기는 도는 빠르기에 비해 크게 과장해서, 그동안에는 벨트와 원판의 표시가 크게 어긋나 보여요. 벨트의 길이가 변하지 않는다고 보았고, 홈의 전체 각 30°와 속도비는 모형의 값이에요.": "It is drawn bigger and turned very slowly. The speed of shifting is greatly exaggerated compared with the turning speed, so during a shift the marks on the belt and discs look far out of step. The belt length is assumed not to change, and the full groove angle of 30° and the speed ratio are values of the model.",
+    "추는 네 개, 비탈은 곧게 만들고 추의 구름은 생략했어요. 추의 수와 모양은 제품마다 달라요. 엔진과 클러치, 힘에 맞추는 장치는 빼서, 실제로 변속하는 빠르기는 다를 수 있어요.": "There are four weights, the ramps are made straight, and the rolling of the weights is left out. The number and shape of the weights depend on the product. The engine, the clutch, and the device that matches the load are left out, so the real shifting speed can be different.",
+    "엔진 쪽에서 본 모습이에요. 엔진을 빼고 축 받침은 뒤쪽에 모았어요. 같은 축의 두 원판은 함께 돌고, 그중 하나만 축을 따라 움직여요.": "This is the view from the engine side. The engine is left out and the shaft bearings are gathered at the back. The two discs on the same shaft turn together, and only one of them slides along the shaft.",
+    "원을 도는 추는 곧게 가려고 해요. 그래서 바깥쪽의 비탈을 밀어요. 비탈은 추를 안쪽과 원판 쪽으로 되밀고, 추가 원판을 밀어 홈을 좁혀요.": "A weight going around in a circle tries to go straight. So it pushes on the outer ramp. The ramp pushes the weight back inward and toward the disc, and the weight pushes the disc to narrow the groove.",
+    "벨트는 넓은 윗면이 아니라 비스듬한 양쪽 옆면의 마찰로 힘을 전해요. 흰 화살표는 비탈이 추를 미는 힘이에요. 이 힘의 안쪽 부분이 추를 원을 따라 돌게 해요. 추는 원판을 벨트 쪽으로 밀어요. 뒤에서는 벨트가 홈을 벌리며 용수철을 눌러요.": "The belt passes force by the friction on its two slanted sides, not on its wide top. The white arrow is the force of the ramp pushing the weight. The inward part of this force makes the weight go around the circle. The weight pushes the disc toward the belt. At the back, the belt spreads the groove and squeezes the spring.",
+    "두 바퀴를 축을 따라 잘라 나란히 놓은 그림이에요. 추와 함께 돌며 보았다고 생각하고 회전을 뺐어요.": "This is a picture of the two pulleys cut along their shafts and placed side by side. Think of it as seen while turning along with the weights, so the turning is left out."
+  }
+}

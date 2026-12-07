@@ -1,0 +1,96 @@
+{
+  "n": 61,
+  "text": {
+    "title": "Parallel gripper of a robot",
+    "where": "Two-finger grippers at the end of factory robot arms",
+    "principle": "When the center gear turns, the two toothed bars meshed above and below it move the same distance in opposite directions, so the two fingers on the bars close and open while staying parallel.",
+    "easy": "One toothed bar is meshed above and one below a single gear. The left finger is on the upper bar and the right finger is on the lower bar. When the gear turns and the upper bar goes right and the lower bar goes left, the two fingers close by the same distance and hold the object right in the middle. When lifting, the friction between the fingers and the object holds the object up.",
+    "parts": [
+      "Center gear",
+      "Upper toothed bar",
+      "Lower toothed bar",
+      "Left finger and right finger",
+      "Rubber pad",
+      "Guide rail",
+      "Motor"
+    ],
+    "aka": "Parallel gripper, rack and pinion",
+    "why": "With a scissor-like gripper, the angle of the fingers changes as it opens and closes. With a parallel gripper, the finger angle stays the same, so it is easy to hold square objects of different widths flat from both sides. Because the two fingers move the same distance, it also centers the object.",
+    "ask": [
+      {
+        "q": "When the box is off to the right, why does the box end up in the center?",
+        "a": "The two fingers close by the same distance, so the right finger touches first. That finger pushes the box to the left until the left finger touches too."
+      },
+      {
+        "q": "The fingers press from the sides, so why doesn't the lifted box fall down?",
+        "a": "The friction between the rubber pads on both sides and the box holds it up. If the pressing force is too weak or the surface is slippery, it can fall."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "상자가 조금 오른쪽에 놓여 있어요. 두 손가락 가운데 어느 쪽이 먼저 닿는지 보세요.": "The box is placed a little to the right. Watch which of the two fingers touches first.",
+    "기어와 톱니 막대": "Gear and toothed bars",
+    "위 막대와 아래 막대가 가는 쪽을 비교하세요. 막대에 달린 손가락도 함께 움직여요.": "Compare the directions the upper bar and the lower bar go. The fingers on the bars move with them.",
+    "누르는 힘과 마찰": "Pressing force and friction",
+    "빨간 화살표는 누르는 힘, 초록 화살표는 마찰이에요. 상자가 들렸을 때 둘을 비교하세요.": "The red arrows show the pressing force and the green arrows show friction. Compare the two when the box is lifted."
+  },
+  "controls": {
+    "집게 오므린 정도": "How much the gripper is closed",
+    "높이 올린 정도": "How high it is raised",
+    "벌리기": "Open",
+    "잡기": "Grip",
+    "들기": "Lift",
+    "내려놓기": "Put down"
+  },
+  "tags": {
+    "가운데 기어": "Center gear",
+    "고무판": "Rubber pad",
+    "마찰이 떠받치는 힘": "Friction holding up",
+    "모터가 돌리는 쪽": "Motor turning direction",
+    "상자": "Box",
+    "상자의 무게": "Weight of the box",
+    "손가락이 누르는 힘": "Finger pressing force",
+    "손으로 미는 힘": "Push by hand",
+    "아래 톱니 막대": "Lower toothed bar",
+    "안내 레일": "Guide rail",
+    "오른쪽 손가락": "Right finger",
+    "왼쪽 손가락": "Left finger",
+    "위 톱니 막대": "Upper toothed bar",
+    "집게 모터": "Gripper motor",
+    "집게 몸통": "Gripper body"
+  },
+  "notes": {
+    "손가락 하나가 움직인 거리(가장 많이 움직였을 때 = 100%)": "Distance one finger moved (most movement = 100%)",
+    "기어가 돈 각": "Angle the gear turned",
+    "상자": "Box",
+    "팔의 높이(가장 높을 때 = 100%)": "Arm height (highest = 100%)",
+    "누르는 정도(고무판이 눌린 정도)": "Pressing amount (how much the pad is squeezed)",
+    "마찰이 낼 수 있는 힘(상자의 무게 = 100%)": "Force friction can give (weight of the box = 100%)",
+    "떠받치는 힘": "Holding-up force",
+    "막힘": "Blocked"
+  },
+  "phrases": {
+    "오른쪽에 치우쳐 있음": "Off to the right",
+    "두 손가락은 늘 가운데에서 같은 거리만큼 떨어져 있어요. 먼저 닿은 손가락이 상자를 밀고, 다른 손가락도 닿으면 가운데에서 잡혀요.": "The two fingers are always the same distance from the center. The finger that touches first pushes the box, and when the other finger touches too, the box is held in the center.",
+    "모터가 기어를 돌리는 집게예요. 공기로 막대를 밀고, 기어는 두 막대가 같은 거리를 가게 맞추는 제품도 있어요.": "This is a gripper in which a motor turns the gear. Some products push the bars with air, and the gear makes the two bars go the same distance.",
+    "기어와 막대를 크게 그리고 나사·구슬·전선은 뺐어요. 로봇 팔의 움직임을 위아래로 줄였어요. 되풀이하려고 손으로 상자를 조금 옮겨요.": "The gear and bars are drawn big, and the screws, balls, and wires are left out. The motion of the robot arm is reduced to up and down. To repeat the motion, the box is moved a little by hand.",
+    "가운데로 밀리는 중": "Being pushed to the center",
+    "양쪽에서 잡힘": "Held from both sides",
+    "들려 있음": "Lifted",
+    "바닥에 놓임": "Resting on the floor",
+    "가운데에 있음": "In the center",
+    "손으로 옮기는 중": "Being moved by hand",
+    "200% — 무게 이상이라 들 수 있어요": "200% — more than the weight, so it can lift",
+    "떨어지는 중": "Falling",
+    "기어가 시계 방향으로 돌면 위 막대는 오른쪽, 아래 막대는 왼쪽으로 가요. 위 막대에는 왼쪽 손가락, 아래 막대에는 오른쪽 손가락이 달려서 서로 모여요.": "When the gear turns clockwise, the upper bar goes right and the lower bar goes left. The left finger is on the upper bar and the right finger is on the lower bar, so they come together.",
+    "하얀 화살표는 막대가 가는 쪽이에요. 앞덮개와 앞쪽의 모터를 뺐어요.": "The white arrows show the direction the bars go. The front cover and the motor at the front are left out.",
+    "바닥이 떠받침": "The floor holds it up",
+    "손가락은 상자를 옆에서 눌러요. 들린 상자가 미끄러지지 않게 위로 떠받치는 것은 양쪽의 마찰이에요. 세게 누르면 마찰이 커질 수 있지만, 너무 세면 물건이 망가질 수 있어요.": "The fingers press the box from the sides. What holds the lifted box up so it does not slip is the friction on both sides. Pressing harder can increase the friction, but if it is too hard, the object can be damaged.",
+    "들려 있는 동안 초록 화살표 둘을 더한 길이는 무게 화살표와 같아요. 빨간 화살표의 길이는 힘의 크기가 아니에요. 들고 내릴 때의 작은 힘 변화는 뺐어요.": "While the box is lifted, the two green arrows added together are as long as the weight arrow. The length of the red arrows is not the size of the force. Small changes in force when lifting and lowering are left out.",
+    "손가락이 상자 윗면에 걸려 더 내려가지 않아요. 집게를 먼저 벌리세요.": "The fingers are caught on the top of the box and cannot go down any further. Open the gripper first.",
+    "손가락 끝이 상자 옆면에 걸려 더 오므려지지 않아요. 먼저 팔을 내려 상자 옆에 놓으세요.": "The fingertips are caught on the side of the box and cannot close any further. First lower the arm and place the gripper beside the box.",
+    "양쪽의 마찰": "Friction on both sides",
+    "받쳐 주는 것이 없음(떨어지는 중)": "Nothing is holding it up (falling)"
+  }
+}

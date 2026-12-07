@@ -861,6 +861,8 @@ export interface MdModelDict {
   note: ModelDict;
   stages: Record<string, string>;
   controls: Record<string, string>;
+  /** 숫자 바로 뒤에서만 바꾸는 한 글자 단위 */
+  units: Record<string, string>;
 }
 
 export function modelDict(d: MdDict, n: number): MdModelDict {
@@ -868,8 +870,13 @@ export function modelDict(d: MdDict, n: number): MdModelDict {
   const tags = { ...d.common.tags, ...(m?.tags ?? {}) };
   const notes = { ...d.common.notes, ...(m?.notes ?? {}) };
   const phrases = { ...d.common.phrases, ...(m?.phrases ?? {}) };
-  // 한 글자 조각은 치환하면 글이 깨지므로 뺀다(507 과 같은 규칙)
-  for (const k of Object.keys(phrases)) if (k.trim().length < 2) delete phrases[k];
+  // 한 글자 조각은 아무 데서나 바꾸면 글이 깨지므로 숫자 바로 뒤의 단위('1.7배'·'0개')로만 쓴다
+  const units: Record<string, string> = {};
+  for (const k of Object.keys(phrases)) {
+    if (k.trim().length >= 2) continue;
+    if (/^[가-힣]$/.test(k.trim()) && phrases[k]) units[k.trim()] = phrases[k]!;
+    delete phrases[k];
+  }
   const note: ModelDict = {
     tags,
     notes,
@@ -879,7 +886,7 @@ export function modelDict(d: MdDict, n: number): MdModelDict {
     easy: {},
     book: {}
   };
-  return { tags, note, stages: m?.stages ?? {}, controls: m?.controls ?? {} };
+  return { tags, note, units, stages: m?.stages ?? {}, controls: m?.controls ?? {} };
 }
 
 /** 수치 패널 한 줄 번역(번호별 사전 → 공용) */
@@ -887,7 +894,17 @@ export function translateNotes(notes: MovementNote[], md: MdModelDict | null): M
   if (!md) return notes;
   return notes.map((x) => {
     // 한 글자인 「약」은 사전에 둘 수 없어 숫자 앞에서만 ≈ 로 바꾼다. 옮기지 못해 한글이 남으면 원래 값을 쓴다
-    const nt = translateNote({ label: x.label, value: x.value.replace(/약 (?=\d)/g, '≈') }, md.note);
+    let nt = translateNote({ label: x.label, value: x.value.replace(/약 (?=\d)/g, '≈') }, md.note);
+    if (/[가-힣]/.test(nt.value) && Object.keys(md.units).length) {
+      // 긴 조각부터 바꾼 뒤, 숫자 바로 뒤에 남은 한 글자 단위를 바꾼다(translateValue 와 같은 차례·다듬기)
+      let v = x.value.replace(/약 (?=\d)/g, '≈');
+      for (const k of md.note.phraseKeys) if (v.includes(k)) v = v.split(k).join(` ${md.note.phrases[k] ?? k} `);
+      // 값 전체가 한 글자('켬'·'끔')면 그대로 바꾼다
+      if (md.units[v.trim()]) v = md.units[v.trim()]!;
+      for (const [u, t] of Object.entries(md.units)) v = v.replace(new RegExp(`(\\d)${u}(?![가-힣])`, 'g'), `$1 ${t} `).replace(new RegExp(`(?<![가-힣])${u}(?= \\d)`, 'g'), t); // 숫자 뒤 단위, 숫자 앞 한 글자 이름(「위 100」)
+      v = v.replace(/\s+/g, ' ').replace(/\s+([,.:;)%·])/g, '$1').replace(/\(\s+/g, '(').trim();
+      nt = { label: nt.label, value: v };
+    }
     if (/[가-힣]/.test(nt.value)) return { label: nt.label, value: x.value };
     // 조각을 바꿀 때 앞뒤에 둔 빈칸이 숫자와 °·℃ 사이, ≈ 와 숫자 사이에 남지 않게(「12° 돎」 → 「12° turned」, 「by ≈ 54」 → 「by ≈54」)
     return nt.value === x.value ? nt : { label: nt.label, value: nt.value.replace(/(\d) +(?=[°℃])/g, '$1').replace(/≈ +(?=\d)/g, '≈') };

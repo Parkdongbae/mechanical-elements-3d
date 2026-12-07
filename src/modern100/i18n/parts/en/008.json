@@ -1,0 +1,73 @@
+{
+  "n": 8,
+  "text": {
+    "title": "Single-handle faucet",
+    "where": "A faucet on a bathroom or kitchen sink that sets how much water comes out and how hot it is with one handle",
+    "principle": "Two hard plates with holes are stacked. Pushing or turning the top plate changes how much the cold-water and hot-water holes overlap.",
+    "easy": "Inside the faucet, two very smooth plates are pressed tightly together. When you lift the handle, the top plate slides so the holes overlap more and more water comes out. When you turn it left or right, the share of overlap between the cold-water hole and the hot-water hole changes, so the temperature changes.",
+    "parts": ["Handle", "Fixed plate", "Moving plate", "Cold-water pipe", "Hot-water pipe", "Outlet pipe"],
+    "aka": "Single-lever mixer tap, ceramic cartridge (ceramic disc) faucet",
+    "why": "Old faucets pressed a rubber washer by turning a screw many times. Rubber wears out and can start to leak. Two hard, smooth plates hardly wear out, open and close with a small movement, and let one handle set both the amount and the temperature of the water.",
+    "ask": [
+      {
+        "q": "If you lift the handle all the way up and turn it all the way to the cold side, what happens to the hot-water hole?",
+        "a": "The groove moves completely away from the hot-water hole, so the overlap area becomes 0. The hot water waits inside the hole and only cold water comes out."
+      },
+      {
+        "q": "Why does no water come out if you lift the handle only a tiny bit (10%)?",
+        "a": "Because there is a closed strip between the groove and the water hole. The top plate has to slide farther than the width of this strip before the groove overlaps the hole."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "손잡이를 올리면 물줄기가 굵어지고, 좌우로 돌리면 물의 색이 바뀌어요. 왼쪽이 더운물이에요.": "Lift the handle and the stream gets thicker. Turn it left or right and the color of the water changes. The left side is hot water.",
+    "속 보기": "Look inside",
+    "손잡이를 올리면 핀 아래쪽 끝은 앞으로 가며 위판을 밀어요. 물은 늘 판의 구멍까지 올라와 있어요.": "When you lift the handle, the lower end of the lever pin moves forward and pushes the top plate. The water is always pushed up to the holes in the plate.",
+    "판 두 장": "Two plates",
+    "밝게 빛나는 곳이 구멍과 홈이 겹친 자리예요. 올림은 넓이를, 돌림은 파랑과 빨강의 비율을 바꿔요.": "The bright spots are where the holes and the groove overlap. Lifting changes the area, and turning changes the share of blue and red."
+  },
+  "controls": {
+    "손잡이 올림": "Handle lift",
+    "온도 쪽(왼쪽 − 더운물, 오른쪽 + 찬물)": "Temperature side (left − hot, right + cold)",
+    "잠그기": "Shut off",
+    "찬물만": "Cold only",
+    "미지근하게": "Lukewarm",
+    "더운물만": "Hot only",
+    "약하게": "Gentle flow"
+  },
+  "tags": {
+    "고정 판": "Fixed plate",
+    "나가는 구멍": "Outlet hole",
+    "나오는 관": "Outlet pipe",
+    "더운물 관": "Hot-water pipe",
+    "더운물 구멍": "Hot-water hole",
+    "돌림 통": "Rotating housing",
+    "물줄기": "Water stream",
+    "손잡이": "Handle",
+    "움직이는 판": "Moving plate",
+    "이어 주는 홈": "Connecting groove",
+    "지렛대 아래 끝": "Lever lower end",
+    "지렛대 핀": "Lever pin",
+    "찬물 관": "Cold-water pipe",
+    "찬물 구멍": "Cold-water hole"
+  },
+  "notes": {
+    "손잡이 올림": "Handle lift",
+    "온도 쪽": "Temperature side",
+    "찬물 구멍이 겹친 넓이": "Overlap area of cold-water hole",
+    "더운물 구멍이 겹친 넓이": "Overlap area of hot-water hole",
+    "더운물 비율": "Share of hot water"
+  },
+  "phrases": {
+    "가운데": "Middle",
+    "물이 나오지 않음": "No water comes out",
+    "물은 수압에 밀려 늘 판의 구멍까지 올라와 있어요. 손잡이가 위판을 밀어 홈과 구멍이 겹치면 그때 물이 지나가요.": "Water pressure always pushes the water up to the holes in the plate. When the handle pushes the top plate so the groove and the hole overlap, the water passes through.",
+    "두 판은 보기 쉽게 실제보다 훨씬 크게 그렸어요. 100%는 구멍 하나가 가장 넓게 겹쳤을 때예요. 가운데에서는 두 구멍 사이의 벽 때문에 85%까지 겹쳐요.": "The two plates are drawn much bigger than real ones so they are easy to see. 100% is when one hole overlaps the most. In the middle, the wall between the two holes limits the overlap to 85%.",
+    "찬물이 어느 쪽인지, 구멍의 모양과 판이 밀리는 방향은 제품마다 달라요. 손잡이의 파랑·빨강 표시를 꼭 보세요. 더운물은 아주 뜨거울 수 있어요.": "Which side is cold, the shape of the holes, and the direction the plate slides differ from product to product. Always check the blue and red marks on the handle. Hot water can be very hot.",
+    "물의 양은 겹친 넓이에 비례한다고 보았어요. 고무 고리와 거름망은 그리지 않았어요. 판 두 장 단계에서는 위판을 가로로 잘라 보여 줘요. 점선은 위판에 가려진 구멍이에요.": "The amount of water is taken to be proportional to the overlap area. The rubber rings and the strainer are not drawn. In the “Two plates” step, the top plate is shown cut across. The dotted lines are the holes hidden by the top plate.",
+    "찬물 쪽": "Cold side",
+    "더운물 쪽": "Hot side",
+    "위판을 밀면 겹치는 넓이가 커지고, 돌리면 한쪽은 넓어지고 다른 쪽은 좁아져요. 두 판이 딱 붙어 있어서 겹치지 않으면 물이 새지 않아요.": "Sliding the top plate makes the overlap area bigger. Turning it makes one overlap wider and the other narrower. The two plates are pressed tightly together, so no water leaks where they do not overlap."
+  }
+}

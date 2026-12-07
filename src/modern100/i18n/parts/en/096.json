@@ -1,0 +1,122 @@
+{
+  "n": 96,
+  "text": {
+    "title": "Music box",
+    "where": "A small box that plays a song when you wind the spring",
+    "principle": "Pins on a cylinder lift and release steel comb teeth of different lengths to make sounds, and an air vane spun fast by the force of the mainspring keeps the cylinder from going too fast.",
+    "easy": "If the steel comb teeth have the same thickness, a long tooth makes a low sound and a short tooth makes a high sound. If you add a small weight to a tooth, it can make an even lower sound. When the mainspring turns the cylinder, the pins lift and release the right teeth at the right times. The positions of the pins are the music score. The fast-spinning air vane keeps the cylinder from going too fast by using air resistance, but as the mainspring unwinds, it slows down little by little.",
+    "parts": [
+      "Pinned cylinder",
+      "Steel comb",
+      "Mainspring and gears",
+      "Air vane",
+      "Handle"
+    ],
+    "aka": "Music box, pin cylinder, steel comb, air governor (air vane), worm gear",
+    "why": "If only the mainspring turned the cylinder, the spring would unwind quickly and the gaps between notes would soon change. The faster the air vane spins, the more air resistance it feels, so it stops the cylinder from suddenly speeding up. With air resistance, the change in speed can be reduced even without electricity.",
+    "ask": [
+      {
+        "q": "If comb teeth are made of the same material and have the same thickness, which makes a lower sound, a long tooth or a short tooth?",
+        "a": "The long tooth makes a lower sound. A long tooth vibrates more slowly, and adding a small weight can make it vibrate even more slowly."
+      },
+      {
+        "q": "If you double the area of the vane, does the speed of the cylinder become half?",
+        "a": "In this model it becomes about 71%. This is because air resistance is taken to be proportional to both the area of the vane and the square of its speed."
+      }
+    ]
+  },
+  "stages": {
+    "태엽 오르골": "Wind-up music box",
+    "손잡이로 태엽을 감은 뒤, 원통이 풀리면서 어떻게 변하는지 보세요.": "After winding the mainspring with the handle, see how things change as the cylinder unwinds.",
+    "핀의 악보": "Score of the pins",
+    "핀이 어느 빗살을 놓는지 보세요. 같은 두께의 살은 짧을수록 높은 소리를 내요.": "See which comb tooth each pin releases. For teeth of the same thickness, the shorter the tooth, the higher the sound.",
+    "핀과 빗살": "Pins and comb teeth",
+    "핀이 살에 닿아 들어 올려요. 핀이 살의 끝을 벗어난 순간부터 떨림이 어떻게 줄어드나요?": "A pin touches a tooth and lifts it. From the moment the pin slips off the end of the tooth, how does the vibration get smaller?",
+    "빠르기 조절": "Speed control",
+    "원통 한 바퀴에 날개는 72바퀴 돌아요. 날개의 넓이를 바꾸면 빠르기가 어떻게 달라지나요?": "For one turn of the cylinder, the vane turns 72 times. If you change the area of the vane, how does the speed change?"
+  },
+  "controls": {
+    "날개넓이 (처음 값 = 100%)": "Vane area (starting value = 100%)",
+    "절반": "Half",
+    "처음 값": "Starting value",
+    "두 배": "Double"
+  },
+  "tags": {
+    "가운데 큰 기어": "Big middle gear",
+    "공기 날개": "Air vane",
+    "공기가 막는 힘": "Air resistance",
+    "높은 도": "High C",
+    "도": "C",
+    "들어 올리는 힘": "Lifting force",
+    "라": "A",
+    "레": "D",
+    "미": "E",
+    "벌레 기어": "Worm gear",
+    "벌레 바퀴": "Worm",
+    "빗살의 받침": "Comb base",
+    "빠르기를 높이는 기어": "Speed-up gear",
+    "손으로 감는 힘": "Force of the hand winding",
+    "손잡이": "Handle",
+    "솔": "G",
+    "쇠 빗": "Steel comb",
+    "쇠 빗살": "Steel comb tooth",
+    "시": "B",
+    "원통": "Cylinder",
+    "원통의 기어": "Cylinder gear",
+    "작은 기어": "Small gear",
+    "작은 추": "Small weight",
+    "태엽통": "Spring barrel",
+    "파": "F",
+    "핀": "Pin",
+    "핀 박힌 원통": "Pinned cylinder"
+  },
+  "notes": {
+    "원통의 빠르기(한 바퀴 평균 = 100%)": "Cylinder speed (average over one turn = 100%)",
+    "태엽에 남은 감김(모형)": "Winding left in the mainspring (model)",
+    "손잡이": "Handle",
+    "태엽의 상태": "State of the mainspring",
+    "날개넓이(처음 값 = 100%)": "Vane area (starting value = 100%)",
+    "방금 놓은 빗살의 음": "Note of the tooth just released",
+    "핀의 음 차례": "Order of the pins' notes",
+    "보이는 떨림": "Vibration you can see",
+    "날개": "Vane",
+    "핀과 빗살": "Pins and comb teeth",
+    "떨림의 크기(놓을 때 = 100%)": "Size of the vibration (when released = 100%)",
+    "원통이 1바퀴 돌 때": "When the cylinder makes 1 turn",
+    "날개 넓이(처음 값 = 100%)": "Vane area (starting value = 100%)",
+    "태엽의 힘": "Force of the mainspring"
+  },
+  "phrases": {
+    "바퀴": "turns",
+    "태엽을 감는 중": "Winding the mainspring",
+    "감으면서 풀리는 중": "Unwinding while being wound",
+    "손으로 감은 태엽이 풀리며 원통을 돌려요. 속도를 높이는 기어가 공기 날개를 빨리 돌려요. 공기의 저항이 너무 빨라지는 것을 막지만, 태엽이 풀리면 조금씩 느려져요.": "The mainspring wound by hand unwinds and turns the cylinder. The speed-up gears spin the air vane fast. Air resistance keeps it from going too fast, but as the mainspring unwinds, it slows down little by little.",
+    "핀, 휨, 떨림을 크게 그리고 1초에 4~8번으로 느리게 나타냈어요. 실제로는 훨씬 빠르게 떨려요. 소리 단추를 켜면 핀이 살을 놓을 때마다 그 살의 음이 실제 높이로 들려요. 음의 차례는 이 교재에서 새로 정했어요.": "The pins, the bending, and the vibration are drawn large and shown slowly, at 4 to 8 times per second. In real life the teeth vibrate much faster. If you turn on the sound button, each time a pin releases a tooth, you hear that tooth's note at its real pitch. The order of the notes was newly chosen for this material.",
+    "실제 오르골의 기어 배율과 날개 모양은 제품마다 달라요. 실제로 거꾸로 풀리지 않게 하는 걸쇠와 너무 감는 것을 막는 부분은 뺐어요. 살의 두께와 추를 바꾸면 길이만으로 음을 정할 수 없어요.": "The gear ratios and the vane shape of real music boxes differ from product to product. The latch that keeps it from unwinding backward and the part that stops over-winding are left out. If the thickness of the teeth and the weights are changed, the note cannot be decided by length alone.",
+    "태엽통의 왼쪽 덮개를 빼서 속의 태엽을 보여요. 태엽의 힘은 남은 감김에 비례한다고 보았어요. 태엽이 풀릴수록 조금씩 느려져요. 실제로는 여러 바퀴를 감아 오래 연주해요. 여기서는 되풀이할 때 이어지도록 손잡이를 한 바퀴 감아요.": "The left cover of the spring barrel is removed to show the mainspring inside. The force of the mainspring is taken to be proportional to the winding left. The more the mainspring unwinds, the slower it gets, little by little. In real life you wind it several turns and it plays for a long time. Here the handle is wound one turn so that it connects smoothly when repeated.",
+    "멈춤": "Stopped",
+    "풀리는 중": "Unwinding",
+    "레": "D",
+    "도·미·솔·시·높은 도·라·파·레·솔·미·레·쉼": "C·E·G·B·High C·A·F·D·G·E·D·Rest",
+    "실제보다 크고 느리게": "Larger and slower than real",
+    "핀의 자리는 어떤 음을 언제 낼지 정해요. 살의 재질과 두께가 같으면 길이가 짧을수록 더 빨리 떨려 높은 소리를 내요. 낮은 살에는 추를 달아 떨림을 더 느리게 하기도 해요.": "The positions of the pins decide which note is made and when. If the teeth have the same material and thickness, the shorter a tooth is, the faster it vibrates and the higher the sound it makes. Low teeth sometimes have a weight added to make them vibrate even more slowly.",
+    "가장 왼쪽의 도 살은 레 살과 길이가 같고 작은 추를 달았어요. 추는 실제 제품의 모양을 그대로 그린 것이 아니에요. 소리를 멈추는 얇은 조각도 쓰이지만 생략했어요. 다음 핀이 닿기 전에 살의 떨림을 부드럽게 줄였어요.": "The leftmost C tooth has the same length as the D tooth and has a small weight added. The weight is not drawn exactly like the shape of a real product. A thin piece that stops the sound is also used, but it is left out. Before the next pin touches, the vibration of the tooth is smoothly reduced.",
+    "도": "C",
+    "미": "E",
+    "솔": "G",
+    "시": "B",
+    "높은 도": "High C",
+    "라": "A",
+    "파": "F",
+    "이 단계에서는 날개가 보이지 않지만, 날개가 넓을수록 원통이 느리게 돌아요.": "The vane cannot be seen in this step, but the wider the vane is, the slower the cylinder turns.",
+    "핀이 빗살을 들어 올림": "The pin lifts the comb tooth",
+    "들어 올리는 중": "Being lifted",
+    "핀이 끝을 들어 올리면 살이 휘어요. 핀이 벗어나면 살이 제 탄성으로 떨리고, 떨림은 점점 작아져요.": "When a pin lifts the end, the tooth bends. When the pin slips off, the tooth vibrates by its own springiness, and the vibration gets smaller and smaller.",
+    "핀 여섯 개의 설명용 원판과 미 살 하나를 1.9배 크게 그렸어요. 실제 악보의 핀은 핀의 자리마다 다른 살에 닿아요. 초록 화살표 길이는 힘의 크기가 아니에요.": "The explanation disk with six pins and one E tooth are drawn 1.9 times larger. In a real score, the pins at different positions touch different teeth. The length of the green arrow is not the size of the force.",
+    "빗살의 떨림이 줄어듦": "The vibration of the comb tooth gets smaller",
+    "공기 날개는 72바퀴": "The air vane makes 72 turns",
+    "공기의 저항은 날개가 빨라질수록 크게 커져요. 날개가 넓으면 같은 빠르기에서 저항도 커지므로, 같은 태엽의 힘에서는 더 느린 빠르기에서 두 힘이 맞아요.": "Air resistance grows a lot as the vane speeds up. A wide vane has more resistance at the same speed, so with the same mainspring force, the two forces balance at a slower speed.",
+    "실제 날개는 이보다 빨리 돌 수 있어요. 움직임을 볼 수 있게 설명용 배율 72배로 줄였어요. 벌레 바퀴가 벌레 기어를 돌릴 만큼 나사줄이 비스듬하고 마찰이 작다고 보았어요. 모든 벌레 기어를 거꾸로 돌릴 수 있는 것은 아니에요. 값을 바꿀 때는 손으로 감지 않고 태엽의 힘이 같다고 보고 비교해요. 값을 바꿔도 원통의 자리는 그대로 이어져요. 빨간 화살표의 길이는 힘의 크기가 아니에요.": "A real vane can turn faster than this. To let you see the motion, the ratio is reduced to 72 times for explanation. The worm's thread is taken to be slanted enough, and the friction small enough, for the worm to turn the worm gear. Not every worm gear can be turned backward. When the value is changed, it is not wound by hand, and the mainspring force is taken to be the same for comparison. Even when the value is changed, the position of the cylinder carries on as it was. The length of the red arrow is not the size of the force.",
+    "평균값으로 같다고 봄": "Treated as the same at the average value"
+  }
+}

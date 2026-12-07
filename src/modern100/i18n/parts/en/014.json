@@ -1,0 +1,87 @@
+{
+  "n": 14,
+  "text": {
+    "title": "Correction tape",
+    "where": "A correction tape in a pencil case",
+    "principle": "Gears connect the wheel of new tape to the wheel that winds up the used strip. A slipping clutch lets the extra turning slide away, so the strip always stays tight.",
+    "easy": "When you drag it on paper, new tape is pulled off the wheel, and that motion turns the gears so they wind up the used strip. The winding wheel tries to wind a little faster, and the clutch slips by the extra amount, so the strip neither goes slack nor breaks.",
+    "parts": ["New-tape wheel", "Winding wheel", "Two gears", "Slipping clutch", "Pressing tip"],
+    "aka": "Correction tape, tape roll, slip-friction clutch",
+    "why": "The roll of new tape gets smaller and the roll of used strip gets bigger. If the two wheels were joined with no slipping, the length of strip they try to wind would not match the length actually pulled off. When the clutch slips, it keeps the strip on the winding side tight and makes up this difference.",
+    "ask": [
+      {
+        "q": "Why can’t you see the white film on the used strip?",
+        "a": "Because the white film is moved onto the paper at the pressing tip. Only the clear strip goes around the pressing tip and is wound up."
+      },
+      {
+        "q": "Why do the two lines drawn on the new-tape wheel and the large gear drift apart?",
+        "a": "Because the new-tape wheel turns more than the large gear. The black friction ring slips by that difference."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "누르며 끌면 흰 테이프가 글자를 덮어요. 들어 올린 뒤에는 새 종이로 바꿔요.": "Press and drag, and the white tape covers the writing. After you lift it, the paper is changed to a new sheet.",
+    "새것의 속": "Inside, when new",
+    "파란 띠의 점과 글자가 같은 빠르기로 움직여요. 흰 막은 종이에 남고 파란 띠만 감겨요.": "The dots on the blue strip and the writing move at the same speed. The white film stays on the paper and only the blue strip is wound up.",
+    "미끄럼 클러치": "Slipping clutch",
+    "주황 바퀴의 흰 선이 파란 기어의 흰 선을 앞질러요. 사이의 검은 고리에서 미끄러져요.": "The white line on the orange wheel gets ahead of the white line on the blue gear. They slip at the black ring between them.",
+    "거의 다 썼을 때": "When almost used up",
+    "새 테이프가 줄고 감은 띠가 굵어졌어요. 주황 바퀴와 파란 기어의 차이가 더 커요.": "The new tape has shrunk and the wound strip has grown thicker. The difference between the orange wheel and the blue gear is bigger."
+  },
+  "controls": {
+    "끌기 거리": "Drag distance",
+    "처음으로": "Back to start",
+    "조금": "A little",
+    "반쯤": "Halfway",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "감는 바퀴": "Winding wheel",
+    "글자": "Writing",
+    "누름 끝": "Pressing tip",
+    "마찰 고리": "Friction ring",
+    "새 테이프 바퀴": "New-tape wheel",
+    "수정 테이프": "Correction tape",
+    "쓰고 난 투명 띠": "Used clear strip",
+    "작은 기어": "Small gear",
+    "큰 기어": "Large gear",
+    "흰 막이 붙은 띠": "Strip with white film",
+    "흰 테이프": "White tape"
+  },
+  "notes": {
+    "종이에 남는 것": "What stays on the paper",
+    "몸통으로 돌아가는 것": "What goes back into the body",
+    "끈 정도": "How far dragged",
+    "공구": "Tool",
+    "이번 주기에 돈 바퀴": "Wheels turned this cycle",
+    "클러치에서 미끄러진 만큼": "Amount slipped at the clutch",
+    "감으려는 길이": "Length it tries to wind",
+    "감는 바퀴는": "The winding wheel"
+  },
+  "phrases": {
+    "종이에 대는 중": "Placing on the paper",
+    "흰 막": "White film",
+    "투명한 띠": "Clear strip",
+    "흰 막은 종이에 붙고 투명한 띠는 누름 끝을 돌아 다시 몸통으로 들어가요.": "The white film sticks to the paper, and the clear strip goes around the pressing tip and back into the body.",
+    "겉모습은 속 모형의 절반 크기로 그렸고, 종이에 붙은 막의 두께는 과장했어요.": "The outside view is drawn at half the size of the inside model, and the thickness of the film on the paper is exaggerated.",
+    "종이에 붙은 테이프는 남아요. 되풀이를 위해 새 종이로 바꾸며, 떼어 낼 때 흰 막이 끊어져요.": "The tape stuck on the paper stays there. To repeat, the paper is changed to a new sheet, and the white film breaks off when the tool is lifted away.",
+    "흰 막을 붙이는 중": "Laying down the white film",
+    "떼어 내는 중": "Lifting away",
+    "새 종이로 바꾸는 중": "Changing to new paper",
+    "다시 대고 기다림": "Placed again and waiting",
+    "0% (새 종이)": "0% (new paper)",
+    "들어서 옮겼어요(테이프는 되감기지 않아요)": "Lifted and moved (the tape is not rewound)",
+    "새 테이프": "New tape",
+    "바퀴 / 큰 기어": "turns / large gear",
+    "바퀴": "turns",
+    "1.00cm의 띠가 올 때 기어대로라면 1.25cm를 감으려 해요.": "When 1.00cm of strip arrives, the gears would try to wind 1.25cm.",
+    "기어대로라면 감는 바퀴가 온 띠보다 많이 감으려 해요. 실제로는 띠가 더 빨리 갈 수 없으므로, 새 테이프 바퀴와 큰 기어가 미끄러져요. 그래서 감는 쪽으로 가는 띠가 팽팽해요.": "If only the gears decided, the winding wheel would try to wind more than the strip that has arrived. In reality the strip cannot go faster, so the new-tape wheel and the large gear slip. That keeps the strip going to the winding side tight.",
+    "속은 1 단위를 ≈2cm로 키우고 띠의 두께와 종이에 붙은 막을 과장했어요. 투명한 띠는 하늘색으로 칠했어요.": "In the inside view, 1 unit is enlarged to ≈2cm, and the thickness of the strip and the film on the paper are exaggerated. The clear strip is colored light blue.",
+    "한 주기에는 롤의 굵기가 거의 변하지 않는 것으로 보고, 새것과 거의 다 쓴 모습을 따로 비교했어요. 큰 기어와 클러치의 자리는 제품마다 달라요.": "During one cycle the thickness of the rolls is taken to stay almost the same, and the new state and the almost-used-up state are compared separately. The positions of the large gear and the clutch differ from product to product.",
+    "수정 테이프를 따라가며 보는 속 모형에서는 종이가 뒤로 가요. 2단계에서는 띠와 몸통을 뺐어요.": "In the inside model, which follows the correction tape, the paper moves backward. In step 2 the strip and the body are left out.",
+    "당겨진 새 테이프 바퀴가 검은 고리와 닿아 파란 기어를 돌려요. 기어 쪽은 감는 바퀴 때문에 더 느리게 돌아, 닿은 면에서 미끄러져요.": "The new-tape wheel, pulled around, touches the black ring and turns the blue gear. The gear side is turned more slowly by the winding wheel, so they slip at the surface where they touch.",
+    "띠가 온 만큼만 돌아요": "turns only as much as the strip has arrived",
+    "1.00cm가 올 때 2.67cm를 감으려 해요.": "When 1.00cm arrives, it tries to wind 2.67cm."
+  }
+}

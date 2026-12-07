@@ -1,0 +1,82 @@
+{
+  "n": 34,
+  "text": {
+    "title": "Electric car motor rotating field",
+    "where": "The motors of electric cars, electric scooters and drones",
+    "principle": "If the currents in three groups of coils rise and fall, each a little later than the last, and also change direction, the combined magnetic field rotates, and the magnet rotor in the middle follows that field around.",
+    "easy": "If you move a magnet around a compass, the needle turns along with it. Instead of turning a magnet by hand, this motor changes the currents in three groups of coils around it a little later one after another, which makes the magnetic field rotate. When you add the fields of the three coils, the size stays the same and only the direction turns. The faster the current changes, the faster the magnet in the middle turns.",
+    "parts": ["Three groups of fixed coils", "Magnet rotor", "Rotating shaft", "Current switcher", "Battery"],
+    "aka": "Permanent magnet synchronous motor, rotating magnetic field (a turning field made by the currents of three groups of coils)",
+    "why": "A motor that reverses the current by rubbing brushes wears out its brushes and can make sparks. In this motor, the current switcher changes the currents in coils that are fixed around the outside. So it turns the magnet without brushes, and the turning speed and force can be controlled finely.",
+    "ask": [
+      {
+        "q": "If the speed at which the three coil currents repeat is doubled, how fast does the magnet of this 2-pole model turn?",
+        "a": "The magnet also turns twice as fast. In this model, the magnet makes one turn each time the current repeats once."
+      },
+      {
+        "q": "Why does the combined field not get smaller even when one of the three arrows gets shorter?",
+        "a": "Because the fields of the other two coils change by just the right amount. If you join the three arrows end to end, the tip is always on the same circle."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "전류 바꿈 장치가 전지의 한 방향 전류를 세 가닥의 바뀌는 전류로 만들어요.": "The current switcher turns the one-way current of the battery into three changing currents.",
+    "도는 자기장": "Rotating field",
+    "초록 자기장이 앞서 돌고, 빨강·파랑 자석이 조금 뒤에서 따라가요. 전류를 더 빨리 바꿔 보세요.": "The green field turns ahead, and the red and blue magnet follows a little behind. Try changing the current faster.",
+    "세 자기장 더하기": "Adding three fields",
+    "세 화살표를 이어 보세요. 길이와 방향이 바뀌어도, 합친 초록 화살표는 늘 같은 길이로 돌아요.": "Join the three arrows end to end. Even when their lengths and directions change, the combined green arrow always turns with the same length."
+  },
+  "controls": {
+    "전류가 되풀이되는 빠르기": "How fast the current repeats",
+    "번/초": "times/s",
+    "느리게": "Slow",
+    "보통": "Medium",
+    "빠르게": "Fast"
+  },
+  "tags": {
+    "N극": "N pole",
+    "S극": "S pole",
+    "도는 자기장(초록)": "Rotating field (green)",
+    "뒤따르는 각(주황)": "Lag angle (orange)",
+    "모터 통": "Motor housing",
+    "번갈아 바뀌는 전류": "Changing currents",
+    "세 자기장을 더하기": "Adding three fields",
+    "세 코일의 전류": "Currents in three coils",
+    "쇠 틀": "Iron frame",
+    "자석 회전자": "Magnet rotor",
+    "전류 바꿈 장치": "Current switcher",
+    "전류 방향(노랑)": "Current direction (yellow)",
+    "전지": "Battery",
+    "코일 A": "Coil A",
+    "코일 B": "Coil B",
+    "코일 C": "Coil C",
+    "한 방향 전류": "One-way current",
+    "합친 자기장(초록)": "Combined field (green)",
+    "회전축": "Rotating shaft"
+  },
+  "notes": {
+    "전류가 되풀이되는 빠르기": "How fast the current repeats",
+    "자석이 도는 빠르기(2극 모형)": "Speed the magnet turns (2-pole model)",
+    "1분으로 바꾸면": "Per minute",
+    "자석이 자기장을 뒤따르는 각": "Angle the magnet lags the field",
+    "돌리는 힘": "Turning force",
+    "지금 코일의 전류(A / B / C)": "Current in coils now (A / B / C)",
+    "합친 자기장의 크기": "Size of the combined field"
+  },
+  "phrases": {
+    "초에": "s:",
+    "번": "times",
+    "바퀴": "turns",
+    "세 가닥에는 방향과 크기가 서로 다른 때에 바뀌는 전류가 흘러요. 코일이 만든 자기장이 돌아, 속의 자석과 회전축도 돌아요.": "In the three wires, currents flow that change direction and size at different times. The magnetic field made by the coils rotates, so the magnet inside and the rotating shaft turn too.",
+    "200배 느리게 보여 줘요. 실제 모터는 자석의 극과 코일이 더 많은 것이 많아요. 극이 많으면 전류가 한 번 되풀이될 때 자석은 한 바퀴보다 적게 돌아요.": "It is shown 200 times slower. Many real motors have more magnet poles and coils. With more poles, the magnet turns less than one full turn each time the current repeats once.",
+    "전지와 전류 바꿈 장치를 모터보다 작게 그렸어요. 냉각 통로와 구슬 받침은 생략했어요.": "The battery and the current switcher are drawn smaller than the motor. The cooling passages and the ball bearings are left out.",
+    "같은 전류로 낼 수 있는 최대의 50%": "50% of the maximum possible with the same current",
+    "자기장의 앞선 방향을 따라 자석에는 시계 반대 방향의 돌리는 힘이 생겨요. 일정하게 돌 때는 이 힘과 바퀴 쪽의 저항이 맞서며, 자석은 자기장과 같은 빠르기로 돌아요.": "A counterclockwise turning force acts on the magnet, toward the direction in which the field is ahead. When it turns at a steady speed, this force balances the resistance from the wheels, and the magnet turns at the same speed as the field.",
+    "모터는 0단계보다 ≈1.7배로 크게 그렸어요. 앞 뚜껑을 떼고 코일을 이 여섯 개에 나눠 감은 모형이에요. 뒤따르는 30°는 보기예요.": "The motor is drawn ≈1.7 times larger than in step 0. In this model, the front cover is removed and each coil is wound in two parts, six in all. The lag of 30° is just an example.",
+    "실제 전기차는 자석의 자리를 알아내 전류의 때를 맞춰요. 그러지 않고 전류만 갑자기 빨리 바꾸면 자석이 따라가지 못할 수 있어요. 자석이 없는 전기차 모터도 있어요.": "A real electric car finds the position of the magnet and times the current to match. If the current is suddenly changed faster without doing that, the magnet may not be able to keep up. Some electric car motors have no magnets at all.",
+    "한 코일 묶음의 최대 크기의 150%(늘 같음)": "150% of the maximum of one coil group (always the same)",
+    "세 전류의 크기는 1/3 주기씩 늦게 바뀌어요. 음수인 전류는 코일 축의 반대 방향으로 자기장을 만들어요. 세 자기장을 더하면 크기는 언제나 같고 방향만 돌아요.": "The sizes of the three currents change 1/3 of a cycle later one after another. A negative current makes a field in the direction opposite to the coil axis. When you add the three fields, the size is always the same and only the direction turns.",
+    "자석은 잠시 빼고 자기장만 보여 줘요. 자기장의 휘어진 모양은 생략하고 가운데의 방향만 그렸어요. 전류 그래프의 검은 선은 오른쪽 끝에 닿으면 왼쪽에서 다시 시작해요.": "The magnet is left out for a while and only the field is shown. The curved shape of the field is left out, and only its direction at the center is drawn. When the black line of the current graph reaches the right end, it starts again from the left."
+  }
+}

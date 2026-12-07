@@ -1,0 +1,122 @@
+{
+  "n": 70,
+  "text": {
+    "title": "Crawler tracks",
+    "where": "Excavators, bulldozers, vehicles that run on snow",
+    "principle": "A belt of plates joined by pins is driven by a sprocket, so the machine stands on the ground with a wide surface. The vehicle turns by giving the left and right belts different speeds. When it turns, the plates slide sideways on the ground.",
+    "easy": "If a heavy machine stands on narrow wheels, it can sink deep into soft ground. If it rolls over a wide belt that it lays down like a road, the weight is spread out and it sinks less. When it goes straight, the plates touching the ground stay still. If the left and right belts run at different speeds, it turns, and then the plates slide sideways and may scrape the ground.",
+    "parts": [
+      "Track plate belt",
+      "Drive sprocket",
+      "Front guide wheel",
+      "Lower support wheels",
+      "Upper support wheel",
+      "Body and track frame",
+      "Two motors"
+    ],
+    "aka": "Crawler, the endless track also called a caterpillar track, tracked running gear",
+    "why": "Narrow wheels gather the weight of a heavy machine on a small area. A plate belt makes the touching area wide, so the machine sinks less in soft ground and gets a driving force more easily. In return, the structure is complicated, and when it turns it can scrape the ground or wear the belt.",
+    "ask": [
+      {
+        "q": "Why is the top plate twice as fast as the vehicle when it goes straight?",
+        "a": "The vehicle moves forward, and the top plate also moves forward at the same speed relative to the vehicle. The two speeds add up, so seen from the ground it is twice as fast."
+      },
+      {
+        "q": "When the vehicle spins in place, do all the plates touching the ground stay still?",
+        "a": "No. The plates at the front and the back of the vehicle slide in opposite directions. So the ground can get scraped."
+      }
+    ]
+  },
+  "stages": {
+    "굴러가는 차": "Rolling vehicle",
+    "왼쪽과 오른쪽 판 띠를 보세요. 빠르기가 다르면 휘고, 서로 반대로 돌면 제자리에서 돌아요.": "Look at the left and right plate belts. If the speeds differ, it curves, and if they turn opposite ways, it spins in place.",
+    "곧게 갈 때": "Going straight",
+    "차가 가는 동안 주황색 판은 땅에 멈춰 있어요. 파란 위쪽 판은 초록 화살표보다 두 배 빨라요.": "While the vehicle moves, the orange plates stay still on the ground. The blue top plates are twice as fast as the green arrow.",
+    "돌 때": "Turning",
+    "빨간 화살표를 보세요. 차가 돌 때 앞뒤의 판은 땅 위에서 서로 다른 쪽으로 미끄러져요.": "Look at the red arrows. When the vehicle turns, the plates at the front and the back slide on the ground in different directions.",
+    "누르는 압력": "Pressing pressure",
+    "같은 무게를 내려요. 바퀴와 띠가 무른 땅에 얼마나 깊이 들어가는지 비교하세요.": "The same weight is lowered. Compare how deep the wheels and the belts sink into the soft ground."
+  },
+  "controls": {
+    "너비 바꾸기(띠의 판, 기준 = 100)": "Change width (belt plates, standard = 100)",
+    "왼쪽 띠의 빠르기(뒤 −100, 앞 100)": "Left belt speed (backward −100, forward 100)",
+    "오른쪽 띠의 빠르기(뒤 −100, 앞 100)": "Right belt speed (backward −100, forward 100)",
+    "좁은 판": "Narrow plates",
+    "보통 판": "Normal plates",
+    "넓은 판": "Wide plates",
+    "곧게 가기": "Go straight",
+    "제자리 돌기": "Spin in place"
+  },
+  "tags": {
+    "가장 세게 누르는 곳의 압력": "Pressure at the hardest-pressed spot",
+    "구동 톱니바퀴": "Drive sprocket",
+    "궤도 틀": "Track frame",
+    "내리는 줄": "Lowering rope",
+    "땅에 닿은 판": "Plate on the ground",
+    "띠 두 개": "Two belts",
+    "모터": "Motor",
+    "무른 땅": "Soft ground",
+    "바퀴 네 개": "Four wheels",
+    "버킷": "Bucket",
+    "아래 받침 바퀴": "Lower support wheel",
+    "앞 안내 바퀴": "Front guide wheel",
+    "옆으로 미끄러짐": "Sliding sideways",
+    "오른쪽 띠": "Right belt",
+    "왼쪽 띠": "Left belt",
+    "위쪽 받침 바퀴": "Upper support wheel",
+    "위쪽 판의 빠르기": "Speed of the top plate",
+    "윗몸통": "Upper body",
+    "짐(무게가 같음)": "Load (same weight)",
+    "차의 빠르기": "Speed of the vehicle",
+    "판 띠": "Plate belt"
+  },
+  "notes": {
+    "띠의 판 너비": "Width of the belt plates",
+    "바닥": "Floor",
+    "차가 간 거리": "Distance the vehicle moved",
+    "땅에 닿은 주황 판이 간 거리": "Distance the orange plate on the ground moved",
+    "위쪽 파란 판이 간 거리": "Distance the blue top plate moved",
+    "조작 중": "Being controlled",
+    "왼쪽 띠": "Left belt",
+    "오른쪽 띠": "Right belt",
+    "긁힌 자리": "Scraped spots",
+    "바퀴가 들어간 깊이": "Depth the wheels sank",
+    "띠가 들어간 깊이": "Depth the belts sank",
+    "조작 칸": "Controls"
+  },
+  "phrases": {
+    "멈춤": "Stopped",
+    "좌우 띠를 같은 빠르기로 돌리면 곧게 가요. 다르게 돌리면 느린 쪽으로 휘고, 서로 반대로 돌리면 제자리에서 돌아요.": "If the left and right belts turn at the same speed, the vehicle goes straight. If they turn at different speeds, it curves toward the slower side, and if they turn opposite ways, it spins in place.",
+    "판 띠와 핀을 크게 그리고 판의 수를 줄였어요. 판의 돌기, 띠를 팽팽하게 하는 장치, 모터 속은 생략했어요.": "The plate belt and the pins are drawn large and the number of plates is reduced. The ridges on the plates, the device that keeps the belt tight, and the inside of the motors are left out.",
+    "굴착기의 팔은 움직이지 않게 했어요. 판을 톱니의 구멍에 거는 방식처럼 다른 구조도 있어요.": "The arm of the excavator is kept still. Other structures exist too, such as hooking the plates into the holes of the sprocket.",
+    "곧게 감": "Going straight",
+    "왼쪽으로 휘어 감": "Curving to the left",
+    "제자리에서 왼쪽으로 돎": "Spinning left in place",
+    "오른쪽으로 휘어 감": "Curving to the right",
+    "제자리에서 오른쪽으로 돎": "Spinning right in place",
+    "곧게 뒤로 감": "Going straight backward",
+    "차가 가운데 있고 바닥이 뒤로 흘러요": "The vehicle stays in the center and the floor flows backward",
+    "곧게 앞으로 감": "Going straight forward",
+    "칸": "units",
+    "판이 차에 대해 뒤로 가는 빠르기와 차가 앞으로 가는 빠르기가 같아요. 그래서 땅에 닿은 판은 멈춰 있어요. 위쪽에서는 두 빠르기가 같은 쪽으로 더해져 두 배가 돼요.": "The speed of the plates going backward relative to the vehicle equals the speed of the vehicle going forward. So the plates touching the ground stay still. At the top, the two speeds add in the same direction and become twice as large.",
+    "앞으로 갈 때와 거꾸로 올 때 모두, 땅에 닿은 판은 멈춰 있어요. 톱니에 들어가며 꺾이기 때문에 위쪽 판의 빠르기가 두 배에서 아주 조금 변해요. 바깥쪽 틀은 뺐어요.": "Both when it goes forward and when it comes back, the plates touching the ground stay still. Because the belt bends as it goes around the sprocket, the speed of the top plate changes a tiny bit from twice. The outer frame is left out.",
+    "두 띠 빠르기의 평균(": "Going straight at the average of the two belt speeds (",
+    "%)으로 곧게 가요. 휘는 것은 「돌 때」 그림에서 봐요.": "%). You can see curving in the “Turning” picture.",
+    "바닥 끝에서 멈춤": "Stopped at the edge of the floor",
+    "앞으로": "Forward",
+    "뒤로": "Backward",
+    "긴 띠는 돌 때 앞과 뒤가 옆으로 움직여야 해요. 그래서 땅에 닿은 판이 옆으로 미끄러져 땅을 긁을 수 있어요. 마찰은 미끄러지는 쪽의 반대로 작용해요.": "When a long belt turns, its front and back must move sideways. So the plates touching the ground slide sideways and can scrape the ground. Friction acts opposite to the way they slide.",
+    "윗몸통을 뺐어요. 차의 가운데를 중심으로 돌고 앞뒤로는 미끄러지지 않는다고 정했어요. 실제로는 다를 수 있어요. 어두운 점은 긁힌 자리예요.": "The upper body is left out. It is assumed that the vehicle turns about its center and does not slide forward or backward. In real life it can be different. Dark dots are scraped spots.",
+    "직접 조종하는 동안에는 그리지 않아요(차가 도는 모습과 미끄러지는 화살표를 봐요).": "This is not drawn while you control it yourself (look at how the vehicle turns and at the sliding arrows).",
+    "기준 100%": "Standard 100%",
+    "다음 비교를 준비하는 중": "Getting ready for the next comparison",
+    "왼쪽·오른쪽 띠의 빠르기는 차가 달리는 그림에서만 써요. 이 그림은 차를 줄로 내려서 땅의 무르기를 비교해요.": "The left and right belt speeds work only in the pictures where the vehicle runs. This picture lowers the vehicle on a rope to compare how soft the ground is.",
+    "무게가 같아도 닿는 면이 넓으면 한 곳을 누르는 압력이 작아져요. 그래서 무른 땅에 덜 빠져요. 넓은 띠도 땅이 너무 무르면 빠질 수 있어요.": "Even with the same weight, a wider touching surface makes the pressure on any one spot smaller. So the machine sinks less in soft ground. Even a wide belt can sink if the ground is too soft.",
+    "압력 막대는 가장 깊이 눌린 곳을 비교해요. 실제 궤도는 받침 바퀴 아래를 더 세게 눌러요. 땅이 다시 고르게 되는 것은 다음 비교를 위한 그림이에요.": "The pressure bar compares the most deeply pressed spot. A real track presses harder under the support wheels. The ground becoming level again is only a picture for the next comparison.",
+    "두 차의 전체 무게를 같게 했어요. 흙은 눌린 깊이에 비례해 받친다고 정했어요. 실제 깊이나 압력이 아니에요. 낮추는 줄은 차가 땅에 다 놓이면 멈춰요.": "The total weights of the two vehicles are made equal. The soil is assumed to hold up the weight in proportion to the depth it is pressed. These are not real depths or pressures. The lowering rope stops when the vehicle is fully on the ground.",
+    "천천히 내리는 중": "Lowering slowly",
+    "흙이 무게를 받침": "The soil holds up the weight",
+    "들어 올리는 중": "Lifting up",
+    "판의 너비를 비교하는 중": "Comparing the widths of the plates"
+  }
+}

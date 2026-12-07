@@ -1,0 +1,121 @@
+{
+  "n": 99,
+  "text": {
+    "title": "Trumpet piston valves",
+    "where": "Brass instruments such as trumpets and cornets",
+    "principle": "When you press a valve, other passages of the piston join an extra tube to the main tube, so the vibrating air gets longer and the note gets lower.",
+    "easy": "When the lips vibrate, the air in the tube vibrates too, and a sound is made. When you press a valve, the other holes of the piston join the main tube and an extra tube. The vibrating air gets longer, so the note gets lower. The three extra tubes have different lengths, so you can change the note with the combination you press. Even with the same combination, if you change the vibration of the lips, a different note comes out.",
+    "parts": [
+      "Valve casing",
+      "Piston with holes",
+      "Return spring",
+      "Three extra tubes",
+      "Main tube",
+      "Bell"
+    ],
+    "aka": "Piston valve, Perinet valve, valve slide (extra tube)",
+    "why": "If you swapped in a long tube each time, it would be hard to change notes quickly while playing. A valve can join or detach extra tubes of different lengths with a short movement. However, if the lengths of the extra tubes are each tuned one at a time, the note comes out a little too high when they are pressed together, so players sometimes move the extra tubes to tune them.",
+    "ask": [
+      {
+        "q": "Why is the length too short when the first and third valves are pressed together?",
+        "a": "The two extra tubes have the lengths that were set for joining one at a time to the main tube of its original length. To lower a tube that is already longer by exactly the right amount, the extra tube would have to be a little longer too."
+      },
+      {
+        "q": "The valves stay as they are, so why can a different note be played?",
+        "a": "If you change the vibration of the lips, you can choose a different vibration of the air in the same tube. The length of the tube and the vibration of the lips together decide the note."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "첫째 밸브는 부는 사람에게 가장 가까워요. 세 밸브에 이어진 덧관의 길이를 비교해 보세요.": "The first valve is the closest to the player. Compare the lengths of the extra tubes joined to the three valves.",
+    "첫째 밸브": "First valve",
+    "피스톤을 누르면 세 통로 가운데 다른 두 통로가 관과 맞아요. 파란 점은 소리가 아니라 느린 숨의 흐름이에요.": "When you press the piston, the other two of the three passages line up with the tube. The blue dots are not sound, but the slow flow of breath.",
+    "세 밸브의 길": "Paths of the three valves",
+    "밸브를 눌러 보세요. 이어진 길에는 색이 생기고, 빨간 칸은 정확한 음에 모자란 길이예요.": "Try pressing the valves. The joined paths get colored, and the red part is the length missing from the exact note.",
+    "공기의 떨림": "Vibration of the air",
+    "관이 길면 공기의 떨림이 느려요. 같은 관에서도 입술이 빠르게 떨면 다른 음이 나요.": "If the tube is long, the vibration of the air is slow. Even in the same tube, if the lips vibrate fast, a different note comes out."
+  },
+  "controls": {
+    "누름 조합 고르기(0 = 안 누름, 7 = 셋 모두)": "Choose the combination pressed (0 = none pressed, 7 = all three)",
+    "안 누름": "None pressed",
+    "둘째": "Second",
+    "첫째": "First",
+    "첫째+둘째": "First + Second",
+    "셋째": "Third",
+    "둘째+셋째": "Second + Third",
+    "첫째+셋째": "First + Third",
+    "셋 모두": "All three"
+  },
+  "tags": {
+    "구멍 뚫린 피스톤": "Piston with holes",
+    "나팔": "Bell",
+    "나팔 쪽": "Bell side",
+    "나팔 쪽 끝": "Bell-side end",
+    "나팔 쪽 본 관": "Main tube, bell side",
+    "누르는 단추": "Push button",
+    "느린 숨의 흐름": "Slow flow of breath",
+    "되돌림 용수철": "Return spring",
+    "둘째 덧관": "Second extra tube",
+    "모자란 길이": "Missing length",
+    "밸브 셋": "Three valves",
+    "밸브 통": "Valve casing",
+    "밸브(위에서 본 모습)": "Valve (seen from above)",
+    "본 관": "Main tube",
+    "셋째 덧관": "Third extra tube",
+    "손가락으로 누르는 힘": "Push of the finger",
+    "안 누른 관": "Unpressed tube",
+    "압력이 낮은 곳": "Low-pressure spot",
+    "압력이 높은 곳": "High-pressure spot",
+    "용수철이 미는 힘": "Push of the spring",
+    "음이 딱 맞는 길이": "Exact length for the note",
+    "입 대는 곳": "Mouthpiece",
+    "입 쪽": "Mouth side",
+    "입 쪽 본 관": "Main tube, mouth side",
+    "입술의 떨림": "Lip vibration",
+    "지금 관의 길이": "Length of the tube now",
+    "지금 누른 관": "Tubes pressed now",
+    "첫째 덧관": "First extra tube"
+  },
+  "notes": {
+    "누른 밸브": "Valves pressed",
+    "안 누른 관보다 길어진 길이(본 관 148cm일 때)": "Extra length compared with the unpressed tube (when the main tube is 148 cm)",
+    "본 관에서 이어진 길": "Path continued from the main tube",
+    "지금 맞은 구멍의 폭": "Width of the holes lined up now",
+    "누름을 하나씩 정했을 때의 계산: 음이 딱 맞는 길이에 모자란 길이": "Calculation when each valve is tuned one at a time: length missing from the exact length for the note",
+    "누름을 하나씩 정했을 때의 계산: 반음의 몇 %만큼 높을까요": "Calculation when each valve is tuned one at a time: how many % of a semitone too high",
+    "음이 딱 맞는 길이에 모자란 길이": "Length missing from the exact length for the note",
+    "반음의 몇 %만큼 높을까요": "How many % of a semitone too high",
+    "입술의 떨림": "Lip vibration",
+    "공기의 떨림(안 누른 관, 느린 입술 = 100%)": "Vibration of the air (unpressed tube, slow lips = 100%)",
+    "현재 관이 안 누른 관보다 느린 정도": "How much slower the current tube is than the unpressed tube"
+  },
+  "phrases": {
+    "셋 모두": "All three",
+    "밸브마다 길이가 다른 덧관이 있어요. 누르면 해당 덧관의 공기도 본 관의 공기와 함께 떨려요.": "Each valve has an extra tube of a different length. When you press it, the air in that extra tube vibrates together with the air in the main tube.",
+    "소리 단추를 켜면 지금 관의 길이와 입술의 떨림에 맞는 높이의 음이 들려요. 음색은 실제 트럼펫과 달라요. 파란 점의 빠르기는 실제 숨이나 소리의 빠르기가 아니에요. 실제 관의 구멍과 휘어진 통로는 악기마다 달라요.": "If you turn on the sound button, you hear a note whose pitch matches the length of the tube now and the vibration of the lips. The tone is different from a real trumpet. The speed of the blue dots is not the real speed of breath or sound. The holes and curved passages of a real tube differ from instrument to instrument.",
+    "하나씩 누를 때 정확한 음이 나도록 덧관의 길이를 계산했어요. 실제 악기는 조합의 음에 맞게 길이를 정하거나, 첫째나 셋째 덧관을 조금 빼서 음을 맞추기도 해요.": "The lengths of the extra tubes are worked out so that the exact note comes out when each valve is pressed one at a time. A real instrument sets the lengths to fit the notes of the combinations, or players tune the note by pulling the first or third extra tube out a little.",
+    "관과 밸브를 단순하게 그리고 손잡이와 물 빼는 장치는 생략했어요. 그림 속 관의 길이에 대한 비율에 맞춰 덧관을 그렸어요.": "The tube and the valves are drawn simply, and the handles and the water-draining device are left out. The extra tubes are drawn in proportion to the length of the tube in the picture.",
+    "밸브가 움직이는 중": "The valve is moving",
+    "안 누름": "None pressed",
+    "둘째": "Second",
+    "첫째": "First",
+    "셋째": "Third",
+    "첫째+둘째": "First + Second",
+    "둘째+셋째": "Second + Third",
+    "첫째+셋째": "First + Third",
+    "나팔 쪽으로 바로": "Straight to the bell",
+    "피스톤에는 바로 지나가는 통로 하나와, 덧관으로 나갔다가 돌아오는 통로 둘이 있어요. 손이 피스톤을 누르고 용수철이 다시 올려요.": "A piston has one passage that goes straight through and two passages that go out to an extra tube and come back. The hand presses the piston and the spring pushes it back up.",
+    "첫째 밸브를 크게 하고 통로를 한 평면에 폈어요. 세 통로는 실제 피스톤 속에서 서로 다른 높이와 방향으로 휘어 있어요. 이 모형은 중간에 길을 잠깐 닫지만 실제로 열리는 정도는 악기마다 달라요. 피스톤이 돌지 않게 하는 키는 뺐어요. 힘 화살표의 길이는 힘의 크기가 아니에요.": "The first valve is drawn large and the passages are laid out in one plane. In a real piston, the three passages bend at different heights and in different directions. This model briefly closes the path in the middle, but how much it really opens differs from instrument to instrument. The key that keeps the piston from rotating is left out. The length of a force arrow is not the size of the force.",
+    "바뀌는 중": "Changing",
+    "잠깐 닫힘": "Briefly closed",
+    "첫째 덧관을 돌아서": "Going around the first extra tube",
+    "덧관이 길수록 음이 더 낮아져요. 이미 길어진 관에서는 같은 덧관이 음을 내리는 정도가 작아져요. 그래서 함께 누르면 길이가 조금 모자라 음이 약간 높아져요.": "The longer the extra tube is, the lower the note gets. In a tube that is already longer, the same extra tube lowers the note by less. So when pressed together, the length is a little short and the note comes out slightly too high.",
+    "위 그림은 길의 차례를 단순하게 폈고 덧관끼리의 길이만 비교해요. 본 관까지 비교하려면 아래 막대를 보세요. 휜 관의 길이를 막대 하나로 폈어요. 관 끝과 피스톤 통로를 포함한 길이로 계산했어요.": "The picture above lays out the order of the paths simply and only compares the lengths of the extra tubes. To compare with the main tube too, look at the bars below. The length of the bent tube is straightened into one bar. It is worked out as a length that includes the tube ends and the piston passages.",
+    "빠르게 떪": "Vibrating fast",
+    "고르게 부는 숨의 에너지로 입술이 떨리고, 관 속 공기에는 서 있는 떨림이 생겨요. 공기 점은 제자리를 중심으로 앞뒤로 떨려요. 긴 관의 떨림은 더 느려요. 입술의 떨림을 바꾸면 같은 길이에서도 다른 음을 낼 수 있어요.": "The energy of steadily blown breath makes the lips vibrate, and a standing vibration (standing wave) forms in the air in the tube. The air dots vibrate back and forth around their places. A long tube vibrates more slowly. If you change the vibration of the lips, you can make a different note even at the same length.",
+    "관을 곧게 펴고 떨림을 크게, 수백 배 느리게 그렸어요. 이 그림에서는 느린 숨의 흐름을 뺐어요. 실제 파동의 모양은 입 대는 곳과 나팔 때문에 달라요. 색은 바깥 공기보다 압력이 높거나 낮은 곳을 나타내요.": "The tube is straightened and the vibration is drawn large and hundreds of times slower. The slow flow of breath is left out of this picture. The shape of the real wave is different because of the mouthpiece and the bell. The colors show where the pressure is higher or lower than the outside air.",
+    "입술을 바꾸는 중": "Changing the lips",
+    "느리게 떪": "Vibrating slowly"
+  }
+}

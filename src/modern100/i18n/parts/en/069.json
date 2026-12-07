@@ -1,0 +1,116 @@
+{
+  "n": 69,
+  "text": {
+    "title": "Excavator arm",
+    "where": "An excavator at a building site",
+    "principle": "Oil sent by a pump makes three kinds of cylinders longer or shorter, which turn the big arm, the small arm and the bucket like levers. The oil on the other side goes through the valve and back to the oil tank.",
+    "easy": "An excavator arm has three joints, like a person's shoulder, elbow and wrist. Oil pushes or pulls the cylinder rods to turn the big arm, the small arm and the bucket. The bucket cylinder turns the bucket through a lever and a link. Oil shrinks only a tiny bit when you squeeze it. The force is set by the oil pressure and the area of the piston. A wide piston gives a bigger force, but the distance it moves with the same amount of oil gets shorter.",
+    "parts": [
+      "Big arm",
+      "Small arm",
+      "Bucket",
+      "Pair of big arm cylinders",
+      "Elbow cylinder",
+      "Bucket cylinder",
+      "Lever and link",
+      "Oil pump, valves, oil tank and pipes"
+    ],
+    "aka": "Boom (big arm), arm or stick (small arm), bucket, hydraulic cylinder, four-bar linkage (four joined links), spool valve",
+    "why": "An oil cylinder gives a strong straight push with high pressure, and the levers and joints use that force to turn the arm. The pump can be placed in the body away from the cylinders and joined to them by pipes. With a lever and a link on the bucket, a fixed cylinder length can turn the bucket through a wide angle.",
+    "ask": [
+      {
+        "q": "When the bucket cylinder gets longer, does the bucket open out or curl in?",
+        "a": "In this model it curls in. The cylinder pushes the lever and the link, and they turn the bucket toward the body."
+      },
+      {
+        "q": "At the same pressure, what happens to the force and the moving distance when the piston area gets bigger?",
+        "a": "A wide piston gives a bigger force. But when the same amount of oil goes in, the distance it moves gets shorter."
+      }
+    ]
+  },
+  "stages": {
+    "흙 파기": "Digging soil",
+    "작은 팔을 당기며 긁고, 큰 팔을 올린 다음 바가지를 벌려 흙을 쏟아요.": "Pull the small arm to scrape, raise the big arm, and then open the bucket to dump the soil.",
+    "실린더와 지레": "Cylinders and levers",
+    "실린더 길이를 바꿔 보세요. 바가지는 빨간 레버와 청록색 링크를 거쳐 돌아요.": "Change the cylinder lengths. The bucket turns through the red lever and the teal link.",
+    "기름의 길": "Path of the oil",
+    "막대가 나올 때와 들어갈 때, 기름이 들어가는 방과 나가는 방을 따라가 보세요.": "When the rod goes out and when it comes in, follow the chamber the oil goes into and the chamber it goes out of."
+  },
+  "controls": {
+    "어깨 큰 팔 실린더의 길이(짧음 75, 긺 100)": "Shoulder big arm cylinder length (short 75, long 100)",
+    "팔꿈치 실린더의 길이(짧음 0, 긺 100)": "Elbow cylinder length (short 0, long 100)",
+    "바가지 실린더의 길이(짧음 0, 긺 100)": "Bucket cylinder length (short 0, long 100)",
+    "처음": "Start",
+    "당겨 긁기": "Pull and scrape",
+    "펴서 쏟기": "Open and dump",
+    "오므리기": "Curl in",
+    "높이 들기": "Lift high"
+  },
+  "tags": {
+    "기름 펌프": "Oil pump",
+    "기름통": "Oil tank",
+    "돌아오는 관": "Return pipe",
+    "레버": "Lever",
+    "링크": "Link",
+    "몸통": "Body",
+    "바가지": "Bucket",
+    "바가지 실린더": "Bucket cylinder",
+    "밸브 막대": "Valve rod",
+    "오른쪽 방": "Right chamber",
+    "왼쪽 방": "Left chamber",
+    "작은 팔": "Small arm",
+    "조절 밸브": "Control valve",
+    "조종간에서 온 힘": "Force from the control lever",
+    "큰 팔": "Big arm",
+    "큰 팔 실린더(한 쌍)": "Big arm cylinders (a pair)",
+    "팔꿈치 실린더": "Elbow cylinder",
+    "피스톤": "Piston",
+    "피스톤 막대": "Piston rod",
+    "흙": "Soil",
+    "흙 받는 통": "Soil bin"
+  },
+  "notes": {
+    "지금 하는 일": "What it is doing",
+    "큰 팔 실린더": "Big arm cylinder",
+    "팔꿈치 실린더": "Elbow cylinder",
+    "바가지 실린더": "Bucket cylinder",
+    "큰 팔의 각": "Big arm angle",
+    "작은 팔의 각": "Small arm angle",
+    "바가지의 각": "Bucket angle",
+    "움직임": "Movement",
+    "기름이 들어가는 방": "Chamber the oil goes into",
+    "기름통으로 나가는 방": "Chamber the oil leaves to the tank",
+    "밀 때의 힘(모형)": "Pushing force (model)",
+    "당길 때의 힘(모형)": "Pulling force (model)",
+    "조작 칸": "Controls"
+  },
+  "phrases": {
+    "작은 팔을 당김": "Pulling the small arm",
+    "멈춤": "Stopped",
+    "실린더가 길어지고 짧아지면 세 관절이 돌아요. 모형에서는 작은 팔을 당기는 동안 날 끝이 땅을 긁어요.": "When the cylinders get longer and shorter, the three joints turn. In the model, the cutting edge scrapes the ground while the small arm is pulled.",
+    "굴착기 둘레에 가지 마세요. 몸통과 팔이 갑자기 돌 수 있고, 들린 바가지 아래도 아주 위험해요. 작업하는 사람도 운전하는 사람이 자신을 보고 있는지 먼저 확인해야 해요.": "Do not go near an excavator. The body and the arm can swing suddenly, and under a raised bucket is also very dangerous. Even a worker must first check that the driver can see them.",
+    "속이 보이게 땅의 앞뒤와 바가지의 앞 옆판을 떼어 내고, 긁는 깊이를 줄였어요. 흙은 뭉쳐 있다가 바가지를 벌릴 때 떨어진다고 단순하게 정했어요. 다시 보여 주려고 통의 흙을 없애고 땅을 되돌려요. 실제로 저절로 돌아오지 않아요.": "To show the inside, the front and back of the ground and the front side plate of the bucket are removed, and the scraping depth is made smaller. To keep it simple, the soil is assumed to stay in a lump and fall when the bucket opens. To show it again, the soil in the bin is removed and the ground is put back. This does not happen by itself in real life.",
+    "늘어나는 중": "Getting longer",
+    "큰 팔을 내림": "Lowering the big arm",
+    "줄어드는 중": "Getting shorter",
+    "긁을 준비": "Getting ready to scrape",
+    "땅을 긁음": "Scraping the ground",
+    "바가지를 오므림": "Curling the bucket in",
+    "큰 팔을 올림": "Raising the big arm",
+    "작은 팔을 폄": "Extending the small arm",
+    "바가지를 벌림": "Opening the bucket",
+    "흙을 쏟음": "Dumping the soil",
+    "다음 장면 준비": "Getting ready for the next scene",
+    "직접 조작 중(땅과 통의 흙은 처음 그대로)": "Controlled by hand (the ground and the soil in the bin stay as at the start)",
+    "실린더가 관절에서 떨어진 곳을 밀거나 당겨 지레처럼 돌려요. 바가지 실린더는 레버와 링크의 네 마디 연결로 바가지를 돌려요.": "A cylinder pushes or pulls at a point away from the joint and turns the part like a lever. The bucket cylinder turns the bucket through a four-link connection of the lever and the link.",
+    "큰 팔 실린더는 앞뒤로 한 쌍이에요. 작은 굴착기에는 하나인 것도 있어요. 조작하면 세 실린더의 길이가 바로 팔의 각을 정해요. 움직이는 통은 주황색으로 빛나요.": "The big arm cylinders are a pair, one in front and one behind. Some small excavators have only one. When you use the controls, the lengths of the three cylinders directly set the angles of the arm. The cylinder that is moving glows orange.",
+    "막대가 들어가는 중": "Rod coming in",
+    "오른쪽 방": "Right chamber",
+    "왼쪽 방": "Left chamber",
+    "큰 팔·팔꿈치·바가지 실린더의 조작은 팔이 보이는 그림에서만 써요. 이 그림은 실린더 하나만 크게 그려서 밸브 막대가 알아서 움직여요.": "The controls for the big arm, elbow and bucket cylinders work only in the pictures that show the arm. This picture draws just one cylinder large, so the valve rod moves by itself.",
+    "기름은 눌러도 부피가 아주 조금만 줄어 힘을 전하기 좋아요. 힘은 압력과 넓이로 정해져요. 피스톤이 넓으면 힘이 커지지만, 같은 양의 기름으로는 움직이는 거리가 짧아져요.": "Oil shrinks only a tiny bit when squeezed, so it is good at passing on force. The force is set by the pressure and the area. A wide piston gives a bigger force, but with the same amount of oil the distance it moves gets shorter.",
+    "실린더 하나와 관을 크게 펼친 그림이에요. 펌프를 기름통에 넣고 안전 밸브와 조종 신호는 생략했어요. 다른 장치에서는 밸브가 가운데일 때도 기름이 기름통으로 돌 수 있어요. 힘을 셈할 때 마찰과 되돌아가는 기름의 압력은 뺐어요.": "This is a large spread-out picture of one cylinder and its pipes. The pump is put in the oil tank, and the safety valve and the control signals are left out. In other systems, the oil can circulate back to the tank even when the valve is in the center. When calculating the force, friction and the pressure of the returning oil are left out.",
+    "없음": "None",
+    "막대가 나오는 중": "Rod going out"
+  }
+}

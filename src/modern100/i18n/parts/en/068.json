@@ -1,0 +1,110 @@
+{
+  "n": 68,
+  "text": {
+    "title": "Air cylinder and directional valve",
+    "where": "Factory automation machines, the doors of some buses and trains",
+    "principle": "A valve rod connects one chamber to compressed air and the opposite chamber to the exhaust port. The difference in the pushing force of the air on the two sides moves the piston.",
+    "easy": "A bicycle pump uses a piston to push air. An air cylinder works the other way round: compressed air pushes the piston. When you move the valve rod, the side where compressed air goes in changes, and the air in the opposite chamber goes out through the exhaust port. So the piston goes out or comes in. On the rod side, the area the air pushes on is smaller, so at the same pressure the pulling force is a little smaller than the pushing force.",
+    "parts": [
+      "Cylinder and piston",
+      "Piston rod",
+      "Directional valve and rod",
+      "Electromagnet and spring",
+      "Compressed air pipe",
+      "Exhaust hole",
+      "Exhaust adjust screw",
+      "Support cart"
+    ],
+    "aka": "Pneumatic cylinder (air cylinder), double-acting cylinder (a cylinder that moves both ways), 5-port 2-position spool valve, solenoid valve, meter-out (a way of controlling the exhaust)",
+    "why": "An air cylinder has a simple structure, and it makes straight motion by switching where the air goes in. Many devices can also share the air from one compressor. Air changes its volume a lot when it is squeezed, so another device may be needed to stop exactly at a middle position you want.",
+    "ask": [
+      {
+        "q": "Why must the air in the right chamber be let out when compressed air goes into the left chamber?",
+        "a": "The air in the right chamber also pushes the piston the other way. Only when this air is let out can the air on the left push the piston more easily."
+      },
+      {
+        "q": "Why is the force that pulls the rod a little smaller when the pressure is the same?",
+        "a": "On the rod side, the area of the piston that the air pushes on is smaller. A smaller area gives a smaller force at the same pressure."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "막대가 나올 때와 들어갈 때 수레는 어떻게 움직이나요? 밸브가 두 방향을 바꿔요.": "How does the cart move when the rod goes out and when it comes in? The valve switches the two directions.",
+    "공기의 길": "Path of the air",
+    "파란 공기가 들어가는 방과 주황 공기가 나가는 방을 비교해 보세요.": "Compare the chamber that the blue air goes into with the chamber that the orange air goes out of.",
+    "밸브 막대": "Valve rod",
+    "전자석과 용수철이 밸브 막대를 옮겨요. 가운데에서는 두 방으로 가는 길이 모두 닫혀요.": "The electromagnet and the spring move the valve rod. In the center, the paths to both chambers are closed."
+  },
+  "controls": {
+    "밸브 자리": "Valve position",
+    "조임 정도": "Tightness",
+    "내밀기": "Extend",
+    "당기기": "Retract",
+    "멈춤": "Stop",
+    "천천히": "Slow"
+  },
+  "tags": {
+    "공기 빼는 구멍": "Exhaust hole",
+    "공기 실린더": "Air cylinder",
+    "되돌리는 용수철": "Return spring",
+    "막는 굵은 부분": "Thick blocking part",
+    "받침 수레": "Support cart",
+    "방향 밸브": "Directional valve",
+    "배기 조절 나사": "Exhaust adjust screw",
+    "밸브 막대": "Valve rod",
+    "압축 공기 관": "Compressed air pipe",
+    "압축 공기 들어옴": "Compressed air in",
+    "오른쪽 방": "Right chamber",
+    "오른쪽 방으로": "To right chamber",
+    "오른쪽 배기": "Right exhaust",
+    "오른쪽 배기 구멍": "Right exhaust hole",
+    "왼쪽 방": "Left chamber",
+    "왼쪽 방으로": "To left chamber",
+    "왼쪽 배기": "Left exhaust",
+    "왼쪽 배기 구멍": "Left exhaust hole",
+    "용수철이 미는 힘": "Spring pushing force",
+    "전자석": "Electromagnet",
+    "전자석이 당기는 힘": "Electromagnet pulling force",
+    "피스톤": "Piston",
+    "피스톤 막대": "Piston rod"
+  },
+  "notes": {
+    "밸브 막대": "Valve rod",
+    "피스톤": "Piston",
+    "피스톤이 나온 정도": "Piston extension",
+    "배기 조임": "Exhaust tightness",
+    "왼쪽 방 압력": "Left chamber pressure",
+    "오른쪽 방 압력": "Right chamber pressure",
+    "같은 5기압 차이로 미는 힘": "Pushing force at the same 5 atm difference",
+    "같은 5기압 차이로 당기는 힘": "Pulling force at the same 5 atm difference",
+    "압축 공기가 가는 곳": "Where the compressed air goes",
+    "반대쪽 공기": "Air on the other side",
+    "공기의 흐름": "Air flow"
+  },
+  "phrases": {
+    "용수철이 민 쪽": "Side pushed by the spring",
+    "멈춤": "Stopped",
+    "압축 공기와 배기의 길을 바꿔 피스톤이 반대로 움직여요.": "Switching the paths of the compressed air and the exhaust makes the piston move the other way.",
+    "움직이는 실린더에 손이 끼이거나 세게 맞을 수 있어요. 전기를 꺼도 압력이 남아 갑자기 움직일 수 있어요. 움직이는 곳에 손을 넣지 마세요. 고치는 사람은 공기 공급을 끊고 남은 압력도 빼요.": "A hand can get caught in a moving cylinder or be hit hard. Even when the electricity is off, leftover pressure can make it move suddenly. Do not put your hand where it moves. A person who repairs it cuts the air supply and also lets out the leftover pressure.",
+    "절대 압력과 바깥보다 높은 압력은 달라요. 모형의 6은 바깥보다 5기압 높은 값이에요. 온도와 작은 누출은 빼고, 압력에 부피를 곱해 공기의 양을 비교했어요. 힘은 지름 4cm의 실린더와 1기압을 100kPa로 정해 계산했어요.": "Absolute pressure and pressure above the outside are different. The 6 in the model is a value 5 atm above the outside. Temperature and small leaks are left out, and the amount of air is compared by multiplying the pressure by the volume. The force is calculated for a cylinder 4 cm across, taking 1 atm as 100 kPa.",
+    "전자석 쪽": "Electromagnet side",
+    "나오는 중": "Extending",
+    "들어가는 중": "Retracting",
+    "%(조일수록 배기가 느려 피스톤이 천천히 움직여요)": "% (the tighter it is, the slower the exhaust and the slower the piston moves)",
+    "밸브 칸으로 막대를 직접 옮겼어요. 전자석 쪽 끝은 전기를 넣은 자리와 같고, 가운데는 두 길이 모두 닫혀 두 방의 공기가 갇혀요. 갇힌 공기가 눌리거나 늘어 피스톤이 조금 더 가다 멈출 수 있어요. 공기가 드나드는 빠르기와 조임의 효과는 정한 값이에요.": "You moved the rod directly with the valve control. The end on the electromagnet side is the same as the position with electricity on, and in the center both paths are closed, so the air in the two chambers is trapped. The trapped air can be squeezed or stretched, so the piston may go a little farther and then stop. How fast the air goes in and out, and the effect of tightening, are set values.",
+    "가운데: 닫힘": "Center: closed",
+    "기압(바깥보다)": "atm (above outside)",
+    "높은 압력의 공기는 피스톤을 밀고 반대쪽 공기는 배기구로 나가요. 막대 쪽은 공기가 미는 넓이가 작아 힘도 작아요.": "The high-pressure air pushes the piston and the air on the other side goes out through the exhaust port. On the rod side, the area the air pushes on is smaller, so the force is smaller too.",
+    "초록은 왼쪽 공기, 짙은 초록은 오른쪽 공기가 피스톤을 미는 힘이에요. 마찰과 수레를 움직이는 힘, 막대를 미는 바깥 공기는 화살표로 그리지 않았어요. 관 속 공기는 생략하고 배기 나사를 고정했어요.": "Green is the force of the left air and dark green is the force of the right air pushing the piston. Friction, the force that moves the cart, and the outside air pushing on the rod are not drawn as arrows. The air in the pipes is left out and the exhaust screw is fixed.",
+    "초록은 왼쪽 공기, 짙은 초록은 오른쪽 공기가 피스톤을 미는 힘이에요. 마찰과 수레를 움직이는 힘, 막대를 미는 바깥 공기는 화살표로 그리지 않았어요. 관 속 공기는 생략하고 배기 나사는 조임 칸으로만 움직여요.": "Green is the force of the left air and dark green is the force of the right air pushing the piston. Friction, the force that moves the cart, and the outside air pushing on the rod are not drawn as arrows. The air in the pipes is left out and the exhaust screw moves only with the tightness control.",
+    "왼쪽 방": "Left chamber",
+    "배기구": "Exhaust port",
+    "흐름": "Flow",
+    "전자석이 쇠를 당겨 밸브 막대를 옮겨요. 전기가 꺼지면 용수철이 되돌려요. 움직이는 중에는 길을 잠깐 모두 막아 압축 공기가 바로 빠지지 않아요.": "The electromagnet pulls the iron and moves the valve rod. When the electricity goes off, the spring moves it back. While it moves, all paths are blocked for a moment, so the compressed air does not escape straight away.",
+    "가운데의 닫힌 폭과 구멍의 모양은 제품마다 달라요. 다른 밸브는 바뀌는 순간에 길이 잠시 겹칠 수도 있어요.": "The width of the closed part in the center and the shape of the holes differ from product to product. In other valves, the paths can overlap for a moment while they switch.",
+    "오른쪽 방": "Right chamber",
+    "두 길 모두 닫힘": "Both paths closed",
+    "막힘": "Blocked"
+  }
+}

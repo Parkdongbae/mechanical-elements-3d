@@ -1,0 +1,81 @@
+{
+  "n": 11,
+  "text": {
+    "title": "Push-to-spin mop",
+    "where": "A spin mop whose mop head turns round and round to wring out water when you push the handle",
+    "principle": "A twisted rod turns a straight push into a spin, and a clutch that grips in one direction only lets it slip when you lift the handle.",
+    "easy": "Inside the handle is a twisted rod, like a twisted pretzel stick. When you push the handle down, the mop head spins along the twisted groove. When you lift it back up, the one-way clutch, which grips in only one direction, slips, so the mop head keeps spinning the same way. The faster you push, the faster the mop head spins. Water drops try to go straight, so they leave the mop and fly to the wall of the bucket.",
+    "parts": ["Outer handle", "Twisted rod", "Nut", "One-way clutch", "Mop plate", "Spin basket"],
+    "aka": "Spin mop, a wringing device that uses a spiral rod and a one-way clutch",
+    "why": "If you twist a mop by hand, dirty water gets on your hands and you have to bend over. If you push the handle to spin it, you can wring it out while standing. Because of the one-way clutch, lifting the handle does not turn the mop head back, so the next push can drive it the same way again.",
+    "ask": [
+      {
+        "q": "When you lift the handle, the twisted rod turns the other way. So why does the mop head keep spinning the same way?",
+        "a": "Because the pawl rides over the teeth, so the rod and the mop head turn separately. The mop head that was already spinning keeps going by inertia, then slows down because of friction."
+      },
+      {
+        "q": "Even while you are pushing the handle, the clutch sometimes slips. When?",
+        "a": "When the rod turns more slowly than the mop head. When the rod’s speed catches up with the mop head and tries to go faster, the pawl pushes the teeth."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "자루를 누를 때와 올릴 때, 걸레가 어느 쪽으로 도는지 비교해 보세요.": "Compare which way the mop head turns when you push the handle down and when you lift it.",
+    "꼬인 막대": "Twisted rod",
+    "초록 너트는 돌지 않고 내려가요. 너트 구멍을 지나는 파란 막대가 어떻게 도는지 보세요.": "The green nut goes down without turning. Watch how the blue rod passing through the hole in the nut turns.",
+    "한 방향 클러치": "One-way clutch",
+    "빨간 화살표가 보일 때는 노란 멈춤쇠가 주황 고리를 밀어요. 화살표가 사라지면 멈춤쇠가 톱니를 타 넘어요.": "While the red arrow is shown, the yellow pawl pushes the orange ring. When the arrow disappears, the pawl rides over the teeth.",
+    "물의 길": "Water path",
+    "물방울은 걸레를 떠난 뒤 곧게 가요. 바구니 틈을 지나 통 벽에 닿고, 흘러내려 모이는 길을 따라가 보세요.": "After leaving the mop, water drops go straight. Follow them through the gaps in the basket to the bucket wall, and then along the way they run down and collect."
+  },
+  "controls": {
+    "자루 누른 깊이": "Handle push depth",
+    "반쯤 누르기": "Push halfway",
+    "끝까지 누르기": "Push all the way",
+    "올리기": "Lift up"
+  },
+  "tags": {
+    "걸레": "Mop",
+    "걸레 가닥": "Mop strands",
+    "걸레 판": "Mop plate",
+    "꼬인 막대": "Twisted rod",
+    "너트(자루에 붙음)": "Nut (fixed to handle)",
+    "누르는 손잡이": "Push handle",
+    "멈춤쇠": "Pawl",
+    "모인 물": "Collected water",
+    "물통": "Bucket",
+    "물통 벽": "Bucket wall",
+    "밀어 주는 용수철": "Pushing spring",
+    "바구니 축받이": "Basket bearing",
+    "바깥 자루": "Outer handle",
+    "바깥 톱니 고리": "Outer toothed ring",
+    "받침축": "Support shaft",
+    "안쪽 바퀴": "Inner wheel",
+    "탈수 바구니": "Spin basket",
+    "한 방향 클러치": "One-way clutch"
+  },
+  "notes": {
+    "누른 깊이": "Push depth",
+    "꼬인 막대가 돈 각": "Angle the twisted rod turned",
+    "걸레가 도는 빠르기(화면)": "Mop spin speed (on screen)",
+    "클러치": "Clutch",
+    "조작": "Action"
+  },
+  "phrases": {
+    "바퀴/초": "turns/s",
+    "멈췄어요": "Stopped",
+    "손을 멈췄어요": "Hand stopped",
+    "너트는 돌지 않고 곧게 내려가요. 구멍이 비틀린 막대의 옆면을 밀어서 막대가 돌아요. 돈 각은 누른 거리를 피치로 나눈 만큼이에요(피치는 막대가 한 바퀴 꼬인 길이예요)": "The nut goes straight down without turning. The hole pushes on the side of the twisted rod, so the rod turns. The angle it turns equals the distance pushed divided by the pitch (the pitch is the length of one full twist of the rod)",
+    "두 번째와 세 번째에는 더 빠르게 눌러서 걸레가 점점 빨라져요. 회전은 느리게, 물방울은 크게 그렸어요. 물방울이 날 때 아래로 떨어지는 정도도 줄였어요": "On the second and third pushes, the handle is pushed faster, so the mop head spins faster and faster. The spin is drawn slowly and the water drops are drawn big. How much the drops fall downward as they fly is also reduced",
+    "클러치의 모양과 자리는 제품마다 달라요. 멈춤쇠와 톱니를 쓰고 걸레 판 위에 둔 모양을 골랐고, 톱니와 멈춤쇠의 수를 줄였어요": "The shape and position of the clutch differ from product to product. This one uses a pawl and teeth and sits above the mop plate, and the numbers of teeth and pawls are reduced",
+    "자루는 짧게 그렸어요. 클러치와 물의 길에서는 자루를 잘라 냈고, 되풀이할 때마다 통을 비우고 걸레를 다시 적셔요": "The handle is drawn short. It is cut away in the clutch and water path steps. Each time it repeats, the bucket is emptied and the mop is wetted again",
+    "물려서 걸레를 밀어요": "Engaged, pushing the mop head",
+    "누르는 중": "Pushing down",
+    "헛돌아요": "Slipping",
+    "올리는 중": "Lifting up",
+    "자루를 누른 깊이만큼 막대가 돌아요. 누를 때만 클러치가 걸레를 밀고, 올릴 때는 막대만 거꾸로 돌고 멈춤쇠가 톱니를 타 넘어요. 여러 번 누르면 걸레가 같은 쪽으로 쌓여 돌고, 손을 떼면 관성으로 조금 더 돌다 멈춰요": "The rod turns as much as the handle is pushed down. Only when you push does the clutch drive the mop head. When you lift, only the rod turns backward and the pawl rides over the teeth. If you push many times, the spin builds up in the same direction, and when you let go the mop head keeps turning a little by inertia and then stops",
+    "누를 때는 멈춤쇠가 톱니를 밀어요. 올리거나 막대가 걸레보다 느릴 때는 멈춤쇠가 톱니를 타 넘어요. 그래서 걸레는 계속 같은 쪽으로 돌아요": "When you push, the pawl pushes the teeth. When you lift, or when the rod is slower than the mop head, the pawl rides over the teeth. So the mop head keeps turning the same way",
+    "물방울은 걸레를 떠나는 순간의 방향으로 곧게 가려고 해요. 그래서 바구니 틈을 지나 통 벽에 닿아요": "A water drop tries to go straight in the direction it was moving when it left the mop. So it passes through the gaps in the basket and hits the bucket wall"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "n": 98,
+  "text": {
+    "title": "Ball-throwing machine",
+    "where": "Batting practice centers, tennis and table tennis practice machines",
+    "principle": "A ball is squeezed between two wheels turning in opposite directions and shot out, and the difference in speed between the two wheels gives the ball its spin.",
+    "easy": "The two wheels turn in opposite directions, but the surfaces that touch the ball both move forward. They grab the ball in the narrow gap and shoot it forward. Even when the speeds are the same, the ball curves down because of its weight. If the top wheel is faster, the ball spins forward and drops more. If the bottom wheel is faster, it spins backward and drops less.",
+    "parts": [
+      "Top wheel",
+      "Bottom wheel",
+      "Two motors",
+      "Ball chute",
+      "Ball"
+    ],
+    "aka": "Pitching machine, two-wheel launcher, topspin and backspin, Magnus effect",
+    "why": "A ball can be shot with one wheel and a fixed support, but it is hard to set the ball's speed and spin separately. If each of two wheels is turned by its own motor, you can change the speeds of the two wheels to set the speed and spin of the ball. It is also easy to practice by throwing the same ball many times.",
+    "ask": [
+      {
+        "q": "The two wheels turn in opposite directions, so why do both push the ball forward?",
+        "a": "Because the two wheels are above and below the ball. The bottom surface of the top wheel and the top surface of the bottom wheel both move forward."
+      },
+      {
+        "q": "If the two wheels have the same speed and the ball has no spin, does the ball go straight?",
+        "a": "No. It curves down because of its weight. If the top wheel is faster, it drops more than this, and if the bottom wheel is faster, it drops less."
+      }
+    ]
+  },
+  "stages": {
+    "던져 보기": "Try throwing",
+    "두 바퀴의 빠르기를 바꿔 보세요. 같은 빠르기여도 공이 곧게 가나요?": "Change the speeds of the two wheels. Even when the speeds are the same, does the ball go straight?",
+    "바퀴 사이": "Between the wheels",
+    "두 바퀴는 반대로 돌아요. 공에 닿는 두 면은 어느 쪽으로 움직이나요?": "The two wheels turn in opposite directions. Which way do the two surfaces touching the ball move?",
+    "휘어지는 길": "Curving path",
+    "회전이 없는 길도 아래로 휘어요. 위가 빠를 때와 아래가 빠를 때를 비교하세요.": "Even a path with no spin curves down. Compare when the top is faster and when the bottom is faster."
+  },
+  "controls": {
+    "빠르기차이 (위가 빠르면 +)": "Speed difference (top faster is +)",
+    "아래가 빠름": "Bottom faster",
+    "같음": "Same",
+    "위가 빠름": "Top faster"
+  },
+  "tags": {
+    "공 넣는 길": "Ball chute",
+    "공기가 미는 힘": "Push of the air",
+    "공이 도는 방향": "Direction the ball spins",
+    "눌리는 공": "Squeezed ball",
+    "모터": "Motor",
+    "무게": "Weight",
+    "빠르기가 같을 때의 길": "Path when speeds are the same",
+    "손으로 막는 힘": "Force of the hand holding it",
+    "아래 바퀴": "Bottom wheel",
+    "아래가 빠를 때의 길": "Path when bottom is faster",
+    "아래쪽 테두리의 빠르기": "Speed of the bottom rim",
+    "위 바퀴": "Top wheel",
+    "위가 빠를 때의 길": "Path when top is faster",
+    "위쪽 테두리의 빠르기": "Speed of the top rim",
+    "중력이 없을 때의 곧은 길": "Straight path with no gravity",
+    "푹신한 받이 판": "Soft catch plate"
+  },
+  "notes": {
+    "두 바퀴의 빠르기(평균 = 100)": "Speed of the two wheels (average = 100)",
+    "공이 나가는 빠르기(모형)": "Speed the ball leaves at (model)",
+    "공의 회전": "Spin of the ball",
+    "공의 자리": "Position of the ball",
+    "떨어지는 정도": "How much it drops",
+    "공기가 위아래로 미는 힘(무게와 비교한 모형)": "Up-down push of the air (model, compared with the weight)"
+  },
+  "phrases": {
+    "위": "Top",
+    "아래": "Bottom",
+    ", 아래": ", Bottom",
+    "평균 = 100": "average = 100",
+    "없음": "None",
+    "손으로 잡음": "Held by the hand",
+    "두 바퀴는 서로 반대로 돌아요. 공에 닿는 두 면은 모두 앞으로 움직여 공을 쏴요. 빠르기가 같아도 공은 무게 때문에 휘어요.": "The two wheels turn in opposite directions. The two surfaces touching the ball both move forward and shoot the ball. Even when the speeds are the same, the ball curves because of its weight.",
+    "바퀴 근처나 공 넣는 길에 손을 넣지 마세요. 켜져 있는 기계 앞에 서지 마세요. 어른이나 직원의 안내를 따르고, 공을 칠 때는 헬멧을 쓰세요.": "Do not put your hand near the wheels or into the ball chute. Do not stand in front of a machine that is turned on. Follow the instructions of an adult or staff, and wear a helmet when you hit the ball.",
+    "이 그림에는 덮개와 전원 장치를 뺐어요. 실제 기계를 켜거나 고치지 마세요. 거리와 크기, 빠르기, 공기의 힘은 기계와 공마다 달라요.": "The cover and the power unit are left out of this picture. Do not turn on or repair a real machine. The distance, size, speed, and force of the air differ for each machine and ball.",
+    "실제보다 천천히 보여요. 거리를 줄이고 떨어지는 것을 크게 했어요. 다음 공으로 바꿀 때 공이 작아졌다가 커져요. 푹신한 판은 공을 받아 주며, 공이 튀는 것은 뺐어요. 점선은 진한 회색이 빠르기가 같을 때, 파랑과 주황이 차이가 40%일 때의 길이에요. 노란 점들은 조작할 때 지금 값의 길이에요. 노란 화살표는 바퀴가 도는 쪽이에요.": "It is shown more slowly than in real life. The distance is shortened and the drop is made larger. When it changes to the next ball, the ball shrinks and then grows. The soft plate catches the ball, and the bouncing of the ball is left out. The dotted lines are the paths when the speeds are the same (dark gray) and when the difference is 40% (blue and orange). The yellow dots are the path for the current value when you use the controls. The yellow arrows show the direction the wheels turn.",
+    "조작 값을 바꾸면 공은 같은 시각의 새 길 자리로 바로 옮겨가요. 시간은 그대로 이어져요.": "If you change the control value, the ball moves right away to the place on the new path for the same moment. The time carries on as it was.",
+    "공 넣는 길": "Ball chute",
+    "바퀴 사이": "Between the wheels",
+    "날아감": "Flying",
+    "받이 판과 낮은 받침": "Catch plate and low support",
+    "앞회전": "Forward spin (topspin)",
+    "뒷회전": "Backspin",
+    "함께 움직임": "Moving together",
+    "처음에는 공이 미끄러지며 빨라져요. 그다음 미끄러지지 않는다고 보면, 공의 빠르기는 두 테두리의 평균이에요. 두 테두리의 차이를 공의 지름으로 나누면 공이 도는 빠르기를 알 수 있어요.": "At first the ball slips and speeds up. Then, if we take it that it does not slip, the speed of the ball is the average of the two rims. If you divide the difference between the two rims by the diameter of the ball, you get how fast the ball spins.",
+    "0단계보다 14.8배 느려요. 실제로는 공과 바퀴의 테두리가 함께 눌려요. 여기서는 공만 눌러 그렸어요. 초록 화살표의 길이는 두 테두리의 빠르기를 비교해요. 자홍 화살표는 공이 도는 방향이에요. 공을 빠르게 하는 동안에는 미끄러져요. 실제 공의 빠르기와 회전은 계산과 다를 수 있어요.": "This is 14.8 times slower than the “Try throwing” step. In real life the ball and the rims of the wheels are squeezed together. Here only the ball is drawn squeezed. The lengths of the green arrows compare the speeds of the two rims. The magenta arrow is the direction the ball spins. While the ball is being sped up, it slips. The real speed and spin of a ball can differ from the calculation.",
+    "바퀴를 떠남": "Leaving the wheels",
+    "바퀴로 굴러감": "Rolling to the wheels",
+    "물려서 빨라짐": "Gripped and speeding up",
+    "무게 때문에 떨어짐": "Dropping because of its weight",
+    "위가 빠르면 공이 앞으로 돌아요. 공은 공기를 위로 밀고, 공기는 공을 아래로 밀어요. 아래가 빠르면 두 힘의 방향이 반대예요. 무게는 늘 아래로 작용해요.": "If the top is faster, the ball spins forward. The ball pushes the air up, and the air pushes the ball down. If the bottom is faster, the two forces point the opposite way. The weight always pulls down.",
+    "0단계보다 3.7배 느려요. 곧은 점선은 중력이 없고 회전도 없을 때의 길이에요. 진한 회색은 두 바퀴의 빠르기가 같을 때예요. 파랑과 주황은 차이가 40%일 때의 길이에요. 자홍 화살표는 공이 도는 방향이에요. 공기의 앞뒤 저항을 빼고 힘의 크기를 정한 모형이에요. 실제로 공은 흔들리거나 다른 쪽으로 휠 수 있어요.": "This is 3.7 times slower than the “Try throwing” step. The straight dotted line is the path with no gravity and no spin. Dark gray is when the speeds of the two wheels are the same. Blue and orange are the paths when the difference is 40%. The magenta arrow is the direction the ball spins. In this model the front-back air resistance is left out when the sizes of the forces are set. In real life the ball can wobble or curve to another side.",
+    "회전이 없을 때보다 더 떨어짐": "Drops more than with no spin",
+    "0.50배": "0.50 times",
+    "회전이 없을 때보다 덜 떨어짐": "Drops less than with no spin",
+    "배": "times"
+  }
+}

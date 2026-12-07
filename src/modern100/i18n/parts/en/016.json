@@ -1,0 +1,83 @@
+{
+  "n": 16,
+  "text": {
+    "title": "Snap-fit buckle",
+    "where": "The plastic buckle on a backpack or helmet strap that clicks together",
+    "principle": "Two springy arms bend inward as they go in, then spring out in the side windows and catch. When you squeeze the sides, the arms bend inward again and let go.",
+    "easy": "The two arms of the plug side are made of flexible plastic. When you push it in, the arms bend inward and then click open in the openings and catch. When you squeeze the two sides with your fingers, the arms bend inward again and the catch is released.",
+    "parts": ["Plug side", "Two elastic arms", "Center guide bar", "Socket side", "Side window"],
+    "aka": "Side-release buckle, snap fit (a joint where a springy part bends and then catches)",
+    "why": "Tying a strap by hand takes time to undo and tie again. This buckle catches just by pushing, and comes out easily when you squeeze the sides. While it is caught, the straight faces hook on the wall and hold against the pulling force.",
+    "ask": [
+      {
+        "q": "The front face at the tip of the arm is slanted, so why is the catch face at the back straight?",
+        "a": "The slanted front face is pushed by the wall and bends inward. The straight back face hooks on the wall of the entrance and holds against the pulling force."
+      },
+      {
+        "q": "Why do you have to squeeze the sides first when you take the buckle out?",
+        "a": "The catch face must go further in than the inner wall to get past it. Squeezing the sides bends the two arms so the catch faces move out of the way."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "밀어 넣으면 걸리고, 당겨도 빠지지 않아요. 양옆을 누른 다음 당기면 빠져요.": "Push it in and it catches, and pulling does not get it out. Squeeze the sides and then pull, and it comes out.",
+    "휘는 두 팔": "Bending two arms",
+    "비스듬한 앞면이 벽에 닿으면 두 팔이 안으로 휘고, 옆 창에서 다시 펴져요.": "When the slanted front faces touch the wall, the two arms bend inward, and they spring out again in the side windows.",
+    "걸림면": "Catch faces",
+    "곧은 걸림면이 입구 벽에 걸려요. 양옆을 누르면 이 면이 벽 안쪽으로 들어가요.": "The straight catch faces hook on the entrance wall. When you squeeze the sides, these faces move inside the wall."
+  },
+  "controls": {
+    "밀기 (끼우는 쪽을 민 깊이)": "Push (how deep the plug side is pushed)",
+    "집기 (양옆을 누른 정도)": "Pinch (how hard the sides are squeezed)",
+    "반쯤 넣기": "Push in halfway",
+    "끝까지 넣기": "Push in fully",
+    "집어서 빼기": "Pinch and pull out",
+    "손 놓기": "Let go"
+  },
+  "tags": {
+    "가운데 안내 막대": "Center guide bar",
+    "곧은 걸림면": "Straight catch face",
+    "끼우는 쪽": "Plug side",
+    "두 탄성 팔": "Two elastic arms",
+    "받는 쪽": "Socket side",
+    "비스듬한 앞면": "Slanted front face",
+    "옆 창": "Side window",
+    "입구 벽": "Entrance wall",
+    "탄성 팔": "Elastic arm"
+  },
+  "notes": {
+    "팔의 휨": "Bending of the arms",
+    "걸림면": "Catch faces",
+    "밀어 넣은 깊이": "Depth pushed in",
+    "양옆을 누른 정도": "How hard the sides are squeezed",
+    "조작": "Controls"
+  },
+  "phrases": {
+    "떨어져 있음": "Apart",
+    "% (가장 많이 누를 때를": "% (most squeezed =",
+    "%로 함)": "%)",
+    "펴져 있음": "Spread open",
+    "들어갈 때는 벽이, 뺄 때는 손이 두 팔을 안으로 휘게 해요. 팔의 탄성은 창에서 팔을 다시 펴요.": "Going in, the wall bends the two arms inward. Coming out, your hand does. The springiness of the arms spreads them out again in the windows.",
+    "끈의 길이를 줄이고 딱 걸리는 순간을 느리게 했어요. 팔의 휨은 뿌리가 움직이지 않는 곡선으로 단순하게 그렸어요.": "The straps are drawn shorter, and the moment it clicks into place is slowed down. The bending of the arms is drawn simply, as a curve whose root does not move.",
+    "1·2단계에서는 받는 쪽의 윗판을 떼어 냈어요. 손가락은 힘 화살표로 바꿨어요.": "In steps 1 and 2 the top plate of the socket side is removed. The fingers are replaced by force arrows.",
+    "창과 팔, 가운데 막대의 모양은 제품마다 달라요.": "The shapes of the windows, arms and center bar differ from product to product.",
+    "밀어 넣는 중": "Being pushed in",
+    "벽에 밀려 팔이 안으로 휘는 중": "The wall is pushing the arms to bend inward",
+    "벽 안쪽을 지나거나 누르는 중": "Passing the inside of the wall or being pressed",
+    "걸렸음": "Caught",
+    "옆 창에 걸려 있음": "Hooked in the side windows",
+    "당겨도 빠지지 않음": "Does not come out when pulled",
+    "걸린 채 기다림": "Waiting while caught",
+    "양옆을 누르는 중": "Squeezing the sides",
+    "누르거나 벽에 눌린 채 빼는 중": "Being pulled out while squeezed or pressed by the wall",
+    "빠졌음": "Came out",
+    "걸린 뒤에는 양옆을 95% 이상 눌러야 걸림면이 벽 안쪽으로 들어가 빠져요. 덜 누르면 당겨도 걸림면이 벽 끝에서 멈춰요.": "Once it is caught, you must squeeze the sides 95% or more so the catch faces go inside the wall and it comes out. If you squeeze less, the catch faces stop at the end of the wall even when you pull.",
+    "떨어져서 양옆만 누름": "Apart, only squeezing the sides",
+    "걸려서 더 빠지지 않음": "Caught, so it cannot come out further",
+    "벽에 눌린 채 빼는 중": "Being pulled out while pressed by the wall",
+    "창에서 팔이 펴지는 중": "The arms are spreading open in the windows",
+    "비스듬한 앞면은 안쪽으로 미끄러질 수 있어요. 가운데 막대는 끼우는 쪽이 옆으로 비뚤어지지 않게 안내해요.": "The slanted front face can slide inward. The center bar guides the plug side so that it does not go crooked sideways.",
+    "곧은 걸림면과 벽 끝이 마주 걸리면 당기는 힘을 버텨요. 누르면 걸림면이 벽 안쪽으로 들어가 서로 비켜요.": "When the straight catch face and the end of the wall hook against each other, they hold against the pulling force. When you squeeze, the catch faces move inside the wall and get out of each other's way."
+  }
+}

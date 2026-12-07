@@ -1,0 +1,69 @@
+{
+  "n": 12,
+  "text": {
+    "title": "Zipper",
+    "where": "Clothes, bags and pencil cases",
+    "principle": "When you pull the slider up, the teeth from both sides come together along a Y-shaped path inside and lock in a zigzag one by one. When you pull it down, the wedge in the middle pushes the teeth apart again.",
+    "easy": "A zipper tooth has a rounded bump at the front and a hollow behind it. When you pull the tab up, the two rows are squeezed into a narrow path, and each rounded bump fits into the hollow on the other side, one after another. When you pull it down, a wedge inside the slider pushes the rows apart and pulls the teeth out one by one.",
+    "parts": ["Left tooth", "Right tooth", "Slider body", "Middle wedge", "Cloth tape"],
+    "aka": "Slide fastener, element (a zipper tooth), slider (the body with the pull tab)",
+    "why": "Buttons have to be put through their holes one at a time, but with a zipper, one move of the slider locks many teeth in order. The teeth on both sides join with no gaps, so the openings between them are tiny. You can also open or close just part of the length.",
+    "ask": [
+      {
+        "q": "If the left teeth and right teeth faced each other side by side, would they lock well?",
+        "a": "The bumps would hit each other and could hardly get into the hollow on the other side. The rows must be offset by half a step so that a bump on one side goes between two teeth on the other side."
+      },
+      {
+        "q": "Which part pushes the two rows apart when you pull the zipper down?",
+        "a": "The wedge in the middle of the slider body. When you pull the tab down, the wedge pushes the bumps on both sides outward."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "손잡이를 올리면 잠기고 내리면 열려요. 파란 이와 주황 이는 반 칸씩 어긋나 있어요.": "Pull the tab up and it locks. Pull it down and it opens. The blue teeth and the orange teeth are offset by half a step.",
+    "몸통 속": "Inside the slider",
+    "올릴 때는 옆벽이 두 줄을 모으고, 내릴 때는 노란 쐐기가 벌려요. 이는 위로 따라가지 않아요.": "When you pull up, the side walls squeeze the two rows together. When you pull down, the yellow wedge spreads them apart. The teeth do not follow the slider upward.",
+    "이가 맞물리는 곳": "Where the teeth lock",
+    "볼록한 머리가 맞은편의 오목한 곳으로 하나씩 들어가고, 하나씩 빠지는 것을 보세요.": "Watch the rounded bumps go into the hollows on the other side one by one, and come out one by one."
+  },
+  "controls": {
+    "손잡이 자리": "Pull tab position",
+    "다 엶": "Fully open",
+    "반쯤": "Halfway",
+    "다 닫음": "Fully closed"
+  },
+  "tags": {
+    "가운데 쐐기": "Middle wedge",
+    "볼록한 머리": "Rounded bump",
+    "손잡이": "Pull tab",
+    "손잡이 몸통": "Slider body",
+    "옆벽": "Side wall",
+    "오른쪽 이": "Right tooth",
+    "오목한 곳": "Hollow",
+    "왼쪽 이": "Left tooth",
+    "천 테이프": "Cloth tape"
+  },
+  "notes": {
+    "손잡이가 간 칸": "Steps the pull tab moved",
+    "두 줄이 어긋난 거리": "Offset between the two rows",
+    "손잡이 자리": "Pull tab position"
+  },
+  "phrases": {
+    "열린 뒤 잠깐 멈춤": "Paused briefly after opening",
+    "칸": "steps",
+    "이 반 칸": "Half a tooth step",
+    "왼쪽 이와 오른쪽 이가 반 칸씩 어긋나 있어 맞은편 이 사이에 들어갈 수 있어요.": "The left teeth and right teeth are offset by half a step, so each one can go between the teeth on the other side.",
+    "이 한 칸을 2.8mm로 정하고, 1 단위를 ≈1cm로 키웠어요. 이의 수도 줄였어요. 여기서는 볼록한 머리와 오목한 목이 잘 보이는 플라스틱 이를 골랐어요.": "One tooth step is set to 2.8mm, and 1 unit is enlarged to ≈1cm. The number of teeth is also reduced. Here, plastic teeth are chosen because the rounded bump and the hollow neck are easy to see.",
+    "금속 이와 코일로 된 이는 모양이 달라요. 움직임을 막는 잠금 핀은 뺐어요.": "Metal teeth and coil teeth have different shapes. The locking pin that stops the slider from moving is left out.",
+    "휜 곳에 생기는 주름은 매끈하게 줄여 그렸어요. 1·2단계에서는 몸통의 윗판과 손잡이를 떼어 냈어요.": "The wrinkles that form where the tape bends are smoothed out in the drawing. In steps 1 and 2, the top plate of the slider body and the pull tab are removed.",
+    "잠그는 중": "Closing",
+    "두 옆벽이 이의 뒤쪽을 안으로 모아요. 볼록한 머리가 맞은편의 오목한 곳에 차례로 들어가요.": "The two side walls squeeze the backs of the teeth inward. The rounded bumps go into the hollows on the other side one after another.",
+    "잠긴 뒤 잠깐 멈춤": "Paused briefly after closing",
+    "여는 중": "Opening",
+    "가운데 쐐기가 양쪽 머리를 바깥으로 밀어요. 그래서 위에 있는 이부터 차례로 빠져요.": "The middle wedge pushes the bumps on both sides outward. So the teeth come out in order, starting from the top.",
+    "% (아래 끝": "% (bottom end",
+    "%, 위 끝": "%, top end",
+    "손잡이를 멈춰 둠": "Pull tab held still"
+  }
+}

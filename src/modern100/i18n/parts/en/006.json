@@ -1,0 +1,85 @@
+{
+  "n": 6,
+  "text": {
+    "title": "Toaster pop-up carriage",
+    "where": "A toaster that pops the bread up when it is done",
+    "principle": "An electromagnet holds the carriage down. When the time is up and the current is cut, the spring pushes the carriage up.",
+    "easy": "When you push the lever down, the spring is squeezed, and the electromagnet clamps onto the iron plate on the carriage. At the same time, current goes into the heating wires and toasts the bread. When the set time has passed, the current to the electromagnet is cut, so it lets go of the iron plate and the spring pushes the bread up.",
+    "parts": ["Bread carriage", "Lever", "Spring", "Electromagnet and iron plate", "Heating wire"],
+    "aka": "Electromagnet holder (a holder that grips only while current flows), pop-up toaster",
+    "why": "If a latch held the carriage, you would need a separate part to release the latch when the time is up. An electromagnet lets go of the iron plate as soon as the current is cut. Even if the power fails while toasting, the electromagnet lets go and the bread pops up.",
+    "ask": [
+      {
+        "q": "What happens to the bread if the plug is pulled out while it is toasting?",
+        "a": "The current to the electromagnet is cut, so it lets go of the iron plate. The squeezed spring pushes the bread up."
+      },
+      {
+        "q": "Why does the lever not stay down if you push it without plugging the toaster in?",
+        "a": "There is no current, so the electromagnet cannot hold the iron plate. When you let go, the spring pushes the lever back up."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "빨간 손잡이를 누르면 빵이 내려가요. 시간이 되면 빵이 톡 튀어 올라요.": "Push the red handle and the bread goes down. When the time is up, the bread pops up.",
+    "속 보기": "Look inside",
+    "열선이 붉어지고 빵 색이 변하는 것을 보세요. 노란 전류 점은 두 갈래로 흘러요.": "Watch the heating wires turn red and the color of the bread change. The yellow current dots flow along two branches.",
+    "전자석과 용수철": "Electromagnet and spring",
+    "전자석이 쇠판을 붙잡고 있어요. 전류가 끊기면 눌린 용수철이 받침을 밀어 올려요.": "The electromagnet is holding the iron plate. When the current is cut, the squeezed spring pushes the carriage up."
+  },
+  "controls": {
+    "레버": "Lever",
+    "반쯤": "Halfway",
+    "끝까지(걸림)": "All the way (latched)",
+    "손 떼기": "Let go"
+  },
+  "tags": {
+    "누름 손잡이": "Push handle",
+    "밀어 올리는 용수철": "Pop-up spring",
+    "빵 넣는 틈": "Bread slot",
+    "빵 받침": "Bread carriage",
+    "쇠판": "Iron plate",
+    "스위치": "Switch",
+    "식빵": "Bread slice",
+    "열선": "Heating wire",
+    "전자 타이머": "Electronic timer",
+    "전자석": "Electromagnet"
+  },
+  "notes": {
+    "전자석": "Electromagnet",
+    "열선": "Heating wire",
+    "용수철": "Spring",
+    "누른 깊이": "Push depth"
+  },
+  "phrases": {
+    "빵을 넣은 채 기다림": "Waiting with bread inside",
+    "꺼짐": "Off",
+    "% 눌림": "% squeezed",
+    "손이 용수철을 누르고 전자석이 받침을 붙잡아요. 전류가 끊기면 용수철이 받침을 밀어 올려요": "The hand squeezes the spring and the electromagnet holds the carriage. When the current is cut, the spring pushes the carriage up",
+    "몇 분 걸리는 굽기를 ≈7초로 줄였어요. 전자석과 스위치는 조금 크게, 회로는 단순하게 그렸어요": "Toasting that takes a few minutes is shortened to ≈7 s. The electromagnet and switch are drawn a little bigger, and the circuit is drawn in a simple way",
+    "여기서는 전자 타이머가 시간을 재요. 예전에는 열을 받으면 휘는 두 금속판이나 태엽을 쓴 제품도 있었어요": "Here an electronic timer measures the time. In the past, some toasters used a two-metal strip that bends when heated, or a wind-up spring",
+    "당기는 용수철을 쓰는 제품도 있어요. 되풀이할 때마다 새 빵으로 바꿔요": "Some toasters use a pulling spring instead. Each time it repeats, the bread is changed to a new slice",
+    "손잡이를 누르는 중": "Pushing the handle down",
+    "빵을 굽는 중": "Toasting the bread",
+    "쇠판을 붙잡음": "Holding the iron plate",
+    "켜짐": "On",
+    "전자석이 놓아 받침이 튀어 오름": "The electromagnet let go and the carriage popped up",
+    "다 구워짐": "Done toasting",
+    "빵을 꺼내는 중": "Taking out the bread",
+    "새 빵을 넣는 중": "Putting in new bread",
+    "기다림": "Waiting",
+    "손은 떼어도 받침은 전자석에 걸려 있어요": "Even with the hand off, the carriage stays caught by the electromagnet",
+    "튀어 올랐어요. 다시 누르려면 「끝까지(걸림)」를 다시 눌러요": "It popped up. To push it down again, press “All the way (latched)” again",
+    "손으로 눌러 두는 중(빵을 바꾸는 동안이라 끝나면 곧 걸려요)": "Holding it down by hand (while the bread is being changed; it latches soon after)",
+    "전자석에 걸려 있어요(굽는 중)": "Caught by the electromagnet (toasting)",
+    "레버 50%(손으로 누르는 중)": "Lever 50% (pushing by hand)",
+    "%(손으로 누르는 중)": "% (pushing by hand)",
+    "손으로 끝까지 누르는 중(전자석은 꺼져 있음)": "Pushing all the way down by hand (the electromagnet is off)",
+    "손을 떼어 용수철이 받침을 올리는 중": "Hand released, the spring is pushing the carriage up",
+    "레버를 반쯤 눌러 둠(아직 걸리지 않음)":"Lever held halfway down (not latched yet)",
+    "손잡이를 누르는 중(아직 걸리지 않음)": "Pushing the handle down (not latched yet)",
+    "레버": "Lever",
+    "%(끝까지 누르면 전자석에 걸려요)": "% (push all the way and the electromagnet catches it)",
+    "전류가 흐르는 동안에만 전자석이 쇠판을 붙잡아요. 전자석은 용수철이 미는 힘을 이길 만큼 세요": "The electromagnet holds the iron plate only while current flows. The electromagnet is strong enough to beat the push of the spring"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "n": 66,
+  "text": {
+    "title": "3D printer",
+    "where": "A school maker room, making prototypes in a factory",
+    "principle": "Rollers push plastic filament in, the hot nozzle melts it, and the movements of the nozzle and the bed are matched to build the object one layer at a time.",
+    "easy": "The printer squeezes out thin melted plastic and draws one layer on the bed. In this model the nozzle moves left-right and front-back, and when a layer is finished the bed moves down. Motors handle the movements in three directions and the pushing of the filament. When the nozzle moves to another place, the filament is pulled back a little and no plastic comes out.",
+    "parts": [
+      "Plastic filament",
+      "Toothed feed roller",
+      "Pressing wheel",
+      "Cooling tube",
+      "Hot nozzle",
+      "Left-right frame",
+      "Front-back guide rail",
+      "Up-and-down bed"
+    ],
+    "aka": "FDM / FFF method (building with melted plastic filament), extruder (the part that pushes the filament), hot end (the part that melts the plastic)",
+    "why": "Carving a block leaves waste pieces, but this method puts plastic only where it is needed. You can change the shape little by little and test it without making a mold. For making many objects quickly, other methods may suit better.",
+    "ask": [
+      {
+        "q": "Why must the bed go down by exactly one layer height before the next layer is built?",
+        "a": "There must be room between the nozzle tip and the layer below to lay a new line. If it goes down too little, the nozzle may press on lines already built. If it goes down too much, the new line does not stick well."
+      },
+      {
+        "q": "Why does the toothed roller turn backward for a moment when the nozzle moves from the left square to the right square?",
+        "a": "The filament is pulled back a little to reduce plastic dripping from the nozzle. Before drawing on the right, the same amount is pushed in again."
+      }
+    ]
+  },
+  "stages": {
+    "세 방향": "Three directions",
+    "좌우와 앞뒤로 움직이는 것, 위아래로 움직이는 것을 구별하세요. 세 층을 쌓는 것도 보세요.": "Tell apart the parts that move left-right and front-back from the part that moves up and down. Also watch it build three layers.",
+    "한 층씩 쌓기": "One layer at a time",
+    "층이 끝날 때마다 바닥판이 한 줄의 높이만큼 내려가는지 보세요. 옮겨 갈 때 줄은 나오지 않아요.": "Watch whether the bed goes down by the height of one line each time a layer ends. No line comes out while the nozzle moves to another place.",
+    "실 밀어 넣기": "Pushing the filament",
+    "톱니 롤러와 누름 바퀴가 실을 잡아 밀어요. 다른 곳으로 갈 때는 실이 조금 위로 되감겨요.": "The toothed roller and the pressing wheel grip the filament and push it. When the nozzle goes to another place, the filament is pulled back up a little."
+  },
+  "controls": {},
+  "tags": {
+    "가열 덩어리": "Heater block",
+    "높이 나사": "Height screw",
+    "누르는 용수철": "Pressing spring",
+    "누름 바퀴": "Pressing wheel",
+    "뜨거운 노즐": "Hot nozzle",
+    "바닥판이 내려감": "Bed goes down",
+    "식히는 통": "Cooling tube",
+    "쌓인 층": "Built layers",
+    "앞뒤 안내 레일": "Front-back guide rail",
+    "오르내리는 바닥판": "Up-and-down bed",
+    "좌우 이동 틀": "Left-right frame",
+    "톱니 롤러": "Toothed roller",
+    "플라스틱 실": "Plastic filament"
+  },
+  "notes": {
+    "지금 쌓는 층": "Layer being built",
+    "넣은 실의 길이(모형)": "Filament pushed in (model)",
+    "나온 줄의 길이(모형)": "Line squeezed out (model)",
+    "실의 단면 / 줄의 단면": "Filament area / line area"
+  },
+  "phrases": {
+    "준비": "Ready",
+    "노즐은 이동 틀과 안내 레일을 따라 좌우와 앞뒤로 움직여요. 이 모형에서는 바닥판이 높이를 맡아요. 다른 프린터는 움직이는 부분이 다를 수 있어요.": "The nozzle moves left-right and front-back along the moving frame and the guide rail. In this model the bed takes care of the height. Other printers may have different moving parts.",
+    "노즐, 실과 줄은 크게 그렸고 한 층의 시간은 짧게 줄였어요. 주황색은 녹은 곳을 알아보라고 칠한 색이에요. 같은 플라스틱이 식으면 파란 줄이 돼요.": "The nozzle, filament and lines are drawn large, and the time for one layer is shortened. Orange is a color painted to show where the plastic is melted. When the same plastic cools, it becomes a blue line.",
+    "이 모형은 노즐이 좌우·앞뒤로, 바닥판이 위아래로 움직여요. 노즐이 위아래로 움직이거나 바닥판이 앞뒤로 움직이는 구조도 있어요. 완성품이 작아져 사라지고 바닥판이 돌아오는 것은 되풀이를 위한 장면이에요. 실제로는 사람이 식힌 뒤 떼어 내요.": "In this model the nozzle moves left-right and front-back, and the bed moves up and down. Some printers have a nozzle that moves up and down or a bed that moves front and back. The finished object shrinking away and the bed coming back is a scene for repeating the demo. In real life, a person takes the object off after it cools.",
+    "첫 층은 바닥에 잘 붙어야 해요. 아래가 비고 크게 튀어나온 곳은 임시 받침이 필요할 수 있어요. 노즐과 바닥판이 뜨거우니 만지지 말고, 나오는 공기를 밖으로 내보내게 환기하고 안내를 지키세요. 식은 뒤에 물건을 떼세요.": "The first layer must stick well to the bed. Parts that are empty below and stick out a lot may need temporary supports. The nozzle and the bed are hot, so do not touch them. Ventilate so the air that comes out is let outside, and follow the instructions. Take the object off after it has cooled.",
+    "노즐을 첫 자리로 옮기는 중": "Moving the nozzle to the first spot",
+    "번째": "layers",
+    "왼쪽 네모를 짜는 중": "Drawing the left square",
+    "노즐을 옮기는 중": "Moving the nozzle",
+    "실을 다시 미는 중": "Pushing the filament again",
+    "오른쪽 네모를 짜는 중": "Drawing the right square",
+    "실을 되감는 중": "Pulling the filament back",
+    "바닥판을 내리는 중": "Lowering the bed",
+    "완성": "Done",
+    "출력을 마침": "Printing is finished",
+    "노즐을 비켜 놓는 중": "Moving the nozzle out of the way",
+    "완성한 모양 보기": "Looking at the finished shape",
+    "완성한 작품을 치우는 중": "Taking away the finished object",
+    "빈 바닥판을 올리는 중": "Raising the empty bed",
+    "칸": "units",
+    "한 줄은 앞의 줄 위에 놓여요. 층이 끝나면 노즐과 새 줄 사이를 맞추기 위해 바닥판이 층 높이만큼 내려가요. 그래서 이미 쌓은 줄을 뚫지 않아요.": "Each line is laid on top of the line before it. When a layer ends, the bed goes down by one layer height to set the gap between the nozzle and the new line. So the nozzle does not poke into the lines already built.",
+    "2배": "2 times",
+    "누름 바퀴와 톱니 롤러가 실을 붙잡아 밀어요. 실은 식히는 통과 좁은 목을 지나 뜨거운 곳에서 녹아요. 미끄러지지 않는다고 보면 넣은 실의 부피와 나온 줄의 부피가 같아요.": "The pressing wheel and the toothed roller grip the filament and push it. The filament passes the cooling tube and the narrow neck and melts in the hot part. If it does not slip, the volume of filament pushed in equals the volume of line that comes out.",
+    "앞쪽 절반을 잘라 속을 보여 줘요. 실을 감아 둔 바퀴, 안쪽 온도 센서와 전선은 뺐어요. 노즐, 실과 줄은 크게 그렸고 한 층의 시간은 짧게 줄였어요. 주황색은 녹은 곳을 알아보라고 칠한 색이에요. 같은 플라스틱이 식으면 파란 줄이 돼요.": "The front half is cut away to show the inside. The spool, the temperature sensor inside and the wires are left out. The nozzle, filament and lines are drawn large, and the time for one layer is shortened. Orange is a color painted to show where the plastic is melted. When the same plastic cools, it becomes a blue line.",
+    "이 모형은 실의 단면을 줄의 단면의 두 배로 크게 했어요. 롤러가 미끄러지지 않고, 되감으면 바로 나오지 않는다고 보았어요. 실제로는 실이 조금 늦게 나오거나 흘러내릴 수 있어요.": "In this model the area of the filament is made twice the area of the line. It assumes the roller does not slip and that nothing comes out right after the filament is pulled back. In real life, the plastic may come out a little late or drip."
+  }
+}

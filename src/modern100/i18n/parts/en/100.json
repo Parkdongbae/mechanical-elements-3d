@@ -1,0 +1,107 @@
+{
+  "n": 100,
+  "text": {
+    "title": "Cube puzzle",
+    "where": "3×3×3 color-matching puzzles",
+    "principle": "Six center pieces are attached to a cross shaft. The feet of the edge pieces hook under the center pieces, and the feet of the corner pieces hook under the edge pieces, so a whole layer turns together.",
+    "easy": "This puzzle is not made by stacking 27 small cubes. Inside, six center pieces, one for each face, are attached to a cross shaft. On the outside there are also 12 edge pieces and 8 corner pieces. The feet of the edge pieces hook under the center pieces, and the feet of the corner pieces hook under the edge pieces. So the pieces do not fall out even when you turn a layer.",
+    "parts": [
+      "Center cross shaft",
+      "Face center piece",
+      "Edge piece",
+      "Corner piece",
+      "Inner foot of a piece",
+      "Screw and spring"
+    ],
+    "aka": "3×3×3 puzzle, twisty puzzle, core (center cross shaft)",
+    "why": "If every piece were fixed straight to the shaft, pieces could not move to other layers. If only the center pieces are attached to the shaft and the others hold each other with their feet, the pieces can swap places without falling out. If the boundaries of the layers follow a round surface, they do not dig into each other as they turn.",
+    "ask": [
+      {
+        "q": "If you turn the top layer 45 degrees and then try to turn the right layer, why does it get blocked?",
+        "a": "A piece of the top layer crosses the boundary of the right layer. The same piece cannot turn with the right layer and, at the same time, stay in the top layer."
+      },
+      {
+        "q": "Why does an edge piece not come straight out?",
+        "a": "Because its inner foot hooks under the center pieces on both sides. The center pieces are attached to the cross shaft with screws."
+      }
+    ]
+  },
+  "stages": {
+    "층 돌리기": "Turning a layer",
+    "윗층을 중간까지 돌려 보세요. 조각이 오른쪽 층의 경계를 가로지르면 오른쪽 층은 돌 수 없어요.": "Turn the top layer halfway. When a piece crosses the boundary of the right layer, the right layer cannot turn.",
+    "속 보기": "Look inside",
+    "숨긴 조각의 빈 자리도 함께 움직여요. 조각의 발과 멈춰 있는 십자 축을 비교해 보세요.": "The empty places of the hidden pieces move along too. Compare the feet of the pieces with the cross shaft that stays still.",
+    "조각 세 가지": "Three kinds of pieces",
+    "모양이 다른 세 조각의 안쪽을 비교해 보세요. 초록, 파랑, 주황 부분은 어디에 있나요?": "Compare the insides of the three pieces with different shapes. Where are the green, blue, and orange parts?",
+    "걸리는 까닭": "Why it catches",
+    "왼쪽은 모서리 조각, 오른쪽은 귀퉁이 조각이에요. 밖으로 당기면 발의 어디가 걸리는지 보세요.": "On the left is an edge piece, and on the right is a corner piece. When you pull outward, see which part of the foot catches."
+  },
+  "controls": {
+    "윗층 돌린 각(맞춰진 자세 = 0도 또는 90도)": "Angle the top layer is turned (aligned position = 0 or 90 degrees)",
+    "맞춤": "Aligned",
+    "조금 어긋남": "Slightly off",
+    "중간": "Halfway",
+    "다음 자리": "Next position"
+  },
+  "tags": {
+    "가운데 십자 축": "Center cross shaft",
+    "가운데 조각의 기둥": "Post of the center piece",
+    "귀퉁이 조각": "Corner piece",
+    "귀퉁이 조각의 발": "Foot of corner piece",
+    "나사": "Screw",
+    "면 가운데 조각": "Face center piece",
+    "모서리 조각": "Edge piece",
+    "모서리 조각의 발": "Foot of edge piece",
+    "밖으로 당기는 힘": "Force pulling outward",
+    "손으로 돌리는 힘": "Force of the hand turning",
+    "십자 축": "Cross shaft",
+    "안쪽 기둥": "Inner post",
+    "오른쪽 층의 경계": "Boundary of the right layer",
+    "용수철": "Spring"
+  },
+  "notes": {
+    "겉에 보이는 조각": "Pieces visible on the outside",
+    "지금 도는 층": "Layer turning now",
+    "돌린 각": "Angle turned",
+    "윗층의 각": "Angle of the top layer",
+    "오른쪽 층의 경계": "Boundary of the right layer",
+    "오른쪽 층": "Right layer",
+    "보이지 않게 한 조각": "Hidden pieces",
+    "가운데 십자 축": "Center cross shaft",
+    "가운데 조각의 자리": "Positions of the center pieces",
+    "모서리·귀퉁이 조각": "Edge and corner pieces",
+    "조작": "Control",
+    "당기는 조각": "Piece being pulled"
+  },
+  "phrases": {
+    "26개(자리가 바뀌는 조각은 20개)": "26 pieces (20 pieces change places)",
+    "멈춤": "Stopped",
+    "한 층의 여러 조각은 한 축 둘레로 함께 돌아요. 윗층이 어긋나면 한 조각이 오른쪽 층의 안팎에 걸쳐요. 그 조각은 함께 돌면서 동시에 남아 있을 수 없어서 오른쪽 층이 막혀요.": "The pieces of one layer turn together around one shaft. If the top layer is off, one piece lies across the inside and outside of the right layer. That piece cannot turn along and stay at the same time, so the right layer is blocked.",
+    "여섯 색의 자리와 안쪽 모양은 교재를 위해 새로 정했어요. 실제 퍼즐의 모양과 틈, 축의 고정 방법은 제품마다 달라요. 맞추는 풀이법은 보여 주지 않아요.": "The positions of the six colors and the inside shapes were newly chosen for this material. The shapes, the gaps, and the way the shaft is fixed in a real puzzle differ from product to product. It does not show how to solve the puzzle.",
+    "이 모형은 모서리를 날카롭게 만들었어요. 화살표는 바로 걸리는 쪽을 보여요. 조금만 어긋났을 때 반대쪽으로 밀면 작은 틈만큼 움직인 뒤 걸려요. 실제 퍼즐은 작은 틈과 둥근 모서리 때문에 조금 어긋나도 돌 수 있어요. 막힌 층을 억지로 돌리지 않아요. 보라 화살표의 길이는 힘의 크기가 아니에요.": "This model has sharp corners. The arrow shows the side that catches right away. When it is only slightly off and you push the other way, it moves by the small gap and then catches. A real puzzle has small gaps and rounded corners, so it can turn even when slightly off. Never force a blocked layer to turn. The length of the purple arrow is not the size of the force.",
+    "윗층": "Top layer",
+    "오른쪽 층": "Right layer",
+    "앞쪽 층": "Front layer",
+    "맞음": "Aligned",
+    "돌 수 있음": "Can turn",
+    "돌아가는 중": "Turning",
+    "윗층 조각이 가로막음": "A top-layer piece blocks it",
+    "막혀서 멈춤": "Blocked and stopped",
+    "5개": "5 pieces",
+    "개": "pieces",
+    "안쪽의 발은 공 모양 껍질의 일부예요. 축 둘레로 돌 때 중심에서의 거리와 축 방향의 높이가 바뀌지 않아요. 그래서 발이 둥근 홈을 따라 미끄러져요.": "The inner foot is a part of a ball-shaped shell. When it turns around the shaft, its distance from the center and its height along the shaft do not change. So the foot slides along the round groove.",
+    "다섯 조각을 설명하려고 숨겼어요. 실제로 여러 조각을 빼면 다른 조각도 풀릴 수 있어요. 숨긴 조각의 빈 자리도 층과 함께 돌아요. 가운데 조각 속의 나사와 용수철은 가려져 있어요.": "Five pieces are hidden to explain things. In real life, if you take out several pieces, other pieces can come loose too. The empty places of the hidden pieces turn with the layer. The screws and springs inside the center pieces are covered.",
+    "축에서 벗어나지 않음": "Does not leave the shaft",
+    "층과 함께 자리를 바꿈": "Changes place with the layer",
+    "가운데 조각은 축에 달려 있고, 모서리 조각과 귀퉁이 조각은 따로 움직여요. 바깥의 몸보다 안쪽의 발이 옆 조각 밑으로 넓게 들어가 있어요.": "The center pieces are attached to the shaft, and the edge pieces and corner pieces move separately. The inner feet reach wider under the neighboring pieces than the outer bodies do.",
+    "조각을 바깥쪽이 위를 향하게 세웠어요. 실제 퍼즐의 조각은 서로 다른 방향을 향해요. 초록은 가운데, 파랑은 모서리, 주황은 귀퉁이의 안쪽 부분이에요. 받침은 전시하려고 따로 만들었어요.": "The pieces are stood up with their outer sides facing up. In a real puzzle, the pieces face different directions. Green is the inner part of a center piece, blue of an edge piece, and orange of a corner piece. The stand was made separately for display.",
+    "발이 걸려 멈춤": "Stopped as the foot catches",
+    "모서리의 발은 가운데 조각 밑에, 귀퉁이의 발은 모서리 조각 밑에 걸려요. 가운데 조각은 나사가 잡고, 용수철이 안쪽으로 밀어요.": "The feet of the edge pieces hook under the center pieces, and the feet of the corner pieces hook under the edge pieces. A screw holds the center piece, and a spring pushes it inward.",
+    "왼쪽은 퍼즐의 가운데를, 오른쪽은 앞쪽을 잘랐어요. 두 그림은 서로 다른 자리예요. 여기에서는 조각의 종류마다 한 색을 썼어요. 작은 틈과 움직임을 4배로 크게 그렸어요. 가운데 조각은 나사로 단단히 고정됐다고 보았어요. 보라 화살표의 길이는 힘의 크기가 아니에요.": "On the left the middle of the puzzle is cut, and on the right the front is cut. The two pictures show different places. Here one color is used for each kind of piece. The small gaps and the movement are drawn 4 times larger. The center pieces are taken to be firmly fixed by the screws. The length of the purple arrow is not the size of the force.",
+    "다시 들어가는 중": "Going back in",
+    "처음 자리": "Starting position",
+    "아직 당기지 않음": "Not pulled yet",
+    "작은 틈만큼 움직이는 중": "Moving by the small gap",
+    "이 단계에는 윗층이 없어서 윗층의 각은 쓰이지 않아요. 0·1단계에서 쓰여요": "This step has no top layer, so the angle of the top layer is not used. It is used in the “Turning a layer” and “Look inside” steps."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "n": 36,
+  "text": {
+    "title": "Shock absorber",
+    "where": "The spring and cylinder beside the wheel of a car, motorcycle, or bicycle",
+    "principle": "The spring is squeezed so the wheel's movement is not passed to the body all at once. Oil passing through narrow holes makes resistance that turns the shaking energy into heat.",
+    "easy": "A spring is squeezed and then stretches back, giving its energy back. So with only a spring, the car keeps bouncing for a long time after a bump. When a piston with holes moves in the oil, the oil must pass through narrow holes, and that gives resistance. This resistance turns the shaking energy into heat, so the bouncing dies down quickly.",
+    "parts": [
+      "Coil spring",
+      "Oil-filled cylinder",
+      "Piston with holes",
+      "Piston rod",
+      "Moving divider and gas",
+      "Wheel"
+    ],
+    "aka": "Shock absorber, damper (a device that reduces shaking with the resistance of oil)",
+    "why": "With only a spring, the stored energy is given back, so the shaking lasts long. When the shaking lasts long, the force of the wheel pushing on the road keeps changing too. With oil resistance added, the energy turns into heat and the shaking dies down quickly.",
+    "ask": [
+      {
+        "q": "When the rod comes out, which way does the oil's resistance point?",
+        "a": "It pushes the rod inward. Resistance always points opposite to the movement."
+      },
+      {
+        "q": "When the rod goes into the cylinder, what happens to the chamber with the gas?",
+        "a": "It gets smaller. Oil can hardly be squeezed, so the gas shrinks by the volume of the rod that came in."
+      }
+    ]
+  },
+  "stages": {
+    "흔들림 비교": "Compare the shaking",
+    "같은 턱을 넘은 두 차체를 비교하세요. 위쪽 선은 차체가 흔들린 기록이에요.": "Compare two car bodies that went over the same bump. The line on top is a record of how the body shook.",
+    "통 속의 기름": "Oil in the cylinder",
+    "막대가 움직이면 기름이 작은 구멍을 지나요. 빨간 저항 화살표가 막대의 움직임과 반대인지 보세요.": "When the rod moves, the oil passes through small holes. Check that the red resistance arrow points opposite to the rod's movement."
+  },
+  "controls": {},
+  "tags": {
+    "가스": "Gas",
+    "구멍 난 피스톤": "Piston with holes",
+    "기름": "Oil",
+    "기름 없음": "No oil",
+    "기름 없음(공기만)": "No oil (air only)",
+    "기름 있음": "With oil",
+    "기름의 저항": "Oil resistance",
+    "기름이 든 통": "Oil-filled cylinder",
+    "바퀴": "Wheel",
+    "빈 통": "Empty cylinder",
+    "열": "Heat",
+    "움직이는 칸막이": "Moving divider",
+    "차체의 흔들림": "Body shaking",
+    "코일 용수철": "Coil spring",
+    "턱이 있는 길": "Road with a bump",
+    "피스톤 막대": "Piston rod"
+  },
+  "notes": {
+    "차체(기름 없음)": "Body (no oil)",
+    "차체(기름 있음)": "Body (with oil)",
+    "바퀴와 턱": "Wheel and bump",
+    "막대(기름 있음)": "Rod (with oil)",
+    "기름이 가는 쪽": "Where the oil goes",
+    "기름의 저항": "Oil resistance",
+    "가스 방의 크기": "Size of the gas chamber"
+  },
+  "phrases": {
+    "아래로 움직인 자리 (": "Moved down (",
+    "거의 멈춤 (": "Almost still (",
+    "턱이 다가오는 중": "Bump is coming",
+    "용수철은 눌리면서 에너지를 저장했다가 다시 돌려줘요. 기름의 저항은 흔들림의 에너지를 열로 바꿔 출렁임을 줄여요.": "The spring stores energy as it is squeezed and then gives it back. The oil's resistance turns the shaking energy into heat and reduces the bouncing.",
+    "흔들림은 느리게, 통은 크게 그렸어요. 통 속 단계는 바퀴 쪽 통을 기준으로 보고, 두 피스톤의 움직임을 2.5배로 키웠어요. 타이어가 눌리는 것은 뺐어요.": "The shaking is drawn slowly and the cylinder is drawn big. The inside-the-cylinder step is viewed from the cylinder on the wheel side, and the movement of both pistons is enlarged 2.5 times. The squashing of the tire is left out.",
+    "저항은 빠르기에 비례한다고 보았어요. 실제 장치의 밸브는 누를 때와 늘어날 때 저항이 다를 수 있어요. 온도는 계산하지 않았어요.": "The resistance is assumed to be proportional to the speed. In a real device, the valve may give different resistance when squeezing and when stretching. Temperature is not calculated.",
+    "통이 두 겹인 것과 용수철을 통에 끼운 것도 있어요. 기름이 없는 쪽에도 이음매의 마찰은 조금 있다고 보았어요.": "Some have a double-wall cylinder, and some have the spring fitted around the cylinder. The side without oil is assumed to have a little friction in its joints.",
+    "위로 움직인 자리 (": "Moved up (",
+    "바퀴가 턱을 넘는 중": "Wheel is going over the bump",
+    "턱을 넘은 뒤": "After the bump",
+    "거의 멈춤": "Almost still",
+    "거의 없음": "Almost none",
+    "처음의": "Compared with the start:",
+    "피스톤이 움직이면 기름은 작은 구멍으로 반대쪽 방에 가요. 저항은 늘 움직임의 반대쪽이고, 에너지가 열로 바뀌어요. 막대가 들어온 부피만큼 가스가 줄어들어요.": "When the piston moves, the oil goes through small holes into the chamber on the other side. The resistance always points opposite to the movement, and the energy turns into heat. The gas shrinks by the volume of the rod that came in.",
+    "들어가는 중": "Going in",
+    "아래쪽 방 → 위쪽 방": "Lower chamber → upper chamber",
+    "막대를 위로 밂": "Pushes the rod up",
+    "나오는 중": "Coming out",
+    "위쪽 방 → 아래쪽 방": "Upper chamber → lower chamber",
+    "막대를 아래로 밂": "Pushes the rod down"
+  }
+}

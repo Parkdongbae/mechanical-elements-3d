@@ -1,0 +1,72 @@
+{
+  "n": 28,
+  "text": {
+    "title": "Foldable phone hinge",
+    "where": "A phone whose screen folds in half",
+    "principle": "Two parallel shafts are joined by gears so that both sides always fold by the same angle, and the hinge leaves room for the screen, whose length does not change, to bend in a curve.",
+    "easy": "This hinge has two shafts, and two gears with the same number of teeth mesh with each other. So when you fold one body half, the other half folds by the same angle. A screen can break if it is bent into a sharp crease. When you fold the phone, the support plates move sideways out of the way, which leaves an empty space where the screen can bend in a curve. Some products join the two halves with another mechanism instead of gears.",
+    "parts": ["Two shafts", "Meshing gears", "Two body halves", "Support plate", "Bending screen"],
+    "aka": "Foldable phone hinge, synchronizing gears (gears that make both sides move by the same angle)",
+    "why": "With only one shaft, the inner screen is easily bent into a sharp crease. If you use two shafts with an empty space between them, the screen can bend in a larger curve. If you join the two shafts with gears, one side never folds first, and the screen always bends equally on the left and right.",
+    "ask": [
+      {
+        "q": "If one gear has twice as many teeth as the other, will the two body halves fold by the same angle?",
+        "a": "No. The gear with more teeth turns only half as much as the other gear. That is why the two gears have the same number of teeth."
+      },
+      {
+        "q": "What does it mean that the length of the screen between the marks does not change when folded?",
+        "a": "It means the screen does not stretch or shrink. It only bends. The length when it is flat and the length when it is curved are the same."
+      }
+    ]
+  },
+  "stages": {
+    "접었다 펴기": "Fold and unfold",
+    "오른쪽 몸통만 밀어요. 왼쪽 몸통은 어떻게 움직이는지 보세요.": "Push only the right body half. Watch how the left body half moves.",
+    "두 축과 기어": "Two shafts and gears",
+    "두 기어의 노란 표시를 보세요. 서로 반대로, 같은 각도만큼 돌아요.": "Look at the yellow marks on the two gears. They turn in opposite directions by the same angle.",
+    "휘는 화면": "Bending screen",
+    "접으면 두 받침 판이 비켜나 빈 곳이 생겨요. 하늘색 부분은 길이가 그대로인 채 둥글게 휘어요.": "When you fold it, the two support plates move aside and leave an empty space. The light blue part bends into a curve while its length stays the same."
+  },
+  "controls": {
+    "펼친 각도": "Opening angle",
+    "닫음": "Closed",
+    "반쯤": "Half open",
+    "다 펼침": "Fully open"
+  },
+  "tags": {
+    "경첩 덮개": "Hinge cover",
+    "나란한 두 축": "Two parallel shafts",
+    "오른쪽 기어": "Right gear",
+    "오른쪽 몸통": "Right body half",
+    "오른쪽 받침 판": "Right support plate",
+    "왼쪽 기어": "Left gear",
+    "왼쪽 몸통": "Left body half",
+    "왼쪽 받침 판": "Left support plate",
+    "휘는 화면": "Bending screen"
+  },
+  "notes": {
+    "오른쪽 몸통이 돈 각도": "Angle the right body half turned",
+    "왼쪽 몸통이 돈 각도": "Angle the left body half turned",
+    "두 몸통 사이의 각도": "Angle between the two body halves",
+    "조작": "Control",
+    "두 기어의 잇수": "Teeth of the two gears",
+    "휘는 부분의 길이": "Length of the bending part",
+    "휜 호의 반지름": "Radius of the bent arc"
+  },
+  "phrases": {
+    "° (반대쪽)": "° (other side)",
+    "두 몸통은 경첩 속의 기어로 이어져 있어요. 그래서 한쪽만 밀어도 다른 쪽이 같은 각도로 따라와요.": "The two body halves are joined by the gears inside the hinge. So even if you push only one side, the other side follows by the same angle.",
+    "기어와 경첩, 휘는 부분을 아주 크게 그렸어요. 닫았을 때의 틈도 실제보다 커요.": "The gears, the hinge and the bending part are drawn very large. The gap when closed is also larger than in real life.",
+    "기어를 네 개 쓰거나 기어 없이 캠으로 잇는 제품도 있어요. 축의 자리, 받침 판이 비켜나는 방법, 휘는 모양도 제품마다 달라요.": "Some products use four gears, or join the halves with cams and no gears. The positions of the shafts, the way the support plates move aside, and the bending shape also differ from product to product.",
+    "원하는 각도에서 멈춰 있게 하는 장치와 자석은 생략했어요. 경첩 덮개는 바닥에 고정했어요. 확대한 단계에서는 몸통을 자르고, 휘는 화면을 볼 때는 앞쪽의 기어도 숨겼어요.": "The device that holds the phone at any angle you like and the magnets are left out. The hinge cover is fixed to the floor. In the zoomed-in steps the body halves are cut away, and when you look at the bending screen, the gear in front is also hidden.",
+    "두 몸통 사이를": "Angle between the two body halves set by hand to",
+    "°로 직접 정했어요": "°",
+    "18개와 18개": "18 teeth and 18 teeth",
+    "맞물린 두 기어는 서로 반대로 돌아요. 잇수가 같으니 도는 각도도 같고, 기어에 붙은 두 몸통도 같은 각도로 접혀요.": "Two meshing gears turn in opposite directions. They have the same number of teeth, so they turn by the same angle, and the two body halves attached to the gears also fold by the same angle.",
+    "처음과 같음 (100%)": "Same as at the start (100%)",
+    "닫았을 때의": "Compared with closed:",
+    "배": "times",
+    "두 축을 화면과 같은 높이에 두고, 안쪽 화면은 몸통에 붙이지 않았어요. 그래서 화면은 늘어나지 않고 빈 곳 안에서 둥글게 휘어요.": "The two shafts are placed at the same height as the screen, and the inner screen is not glued to the body. So the screen does not stretch. It bends in a curve inside the empty space.",
+    "거의 평평함": "Almost flat"
+  }
+}

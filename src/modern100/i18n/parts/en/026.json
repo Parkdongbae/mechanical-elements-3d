@@ -1,0 +1,96 @@
+{
+  "n": 26,
+  "text": {
+    "title": "Camera shutter",
+    "where": "The click sound of a camera with interchangeable lenses",
+    "principle": "The first curtain opens the sensor and the second curtain follows to close it. For a short exposure, the second curtain starts early, so the gap between the two curtains sweeps across the sensor.",
+    "easy": "The first curtain moves down and opens the sensor. A little later, the second curtain follows down and closes it. For a very short exposure, the second curtain follows right behind, so a narrow gap sweeps over the sensor from top to bottom.",
+    "parts": ["First curtain", "Second curtain", "Spring", "Holding electromagnet", "Cocking bar", "Image sensor"],
+    "aka": "Focal-plane shutter (curtain shutter right in front of the sensor), front and rear curtains",
+    "why": "If one curtain opens quickly and then comes back to close, the part that opened first gets light for longer. If two curtains move in the same direction, every row can get light for the same length of time. For a fast shutter, you only need to make the difference in the start times of the two curtains smaller.",
+    "ask": [
+      {
+        "q": "With a fast shutter, is the whole sensor visible at the same moment?",
+        "a": "No. Light reaches only the rows that the gap between the two curtains is passing. But every row gets light for the same length of time."
+      },
+      {
+        "q": "Why are the two curtains raised stacked together when the camera gets ready again?",
+        "a": "If a gap opened, light would reach the sensor even when no photo is being taken. When the two curtains overlap, they keep blocking the light."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "먼저 창이 활짝 열렸다 닫혀요. 다음에는 좁은 틈만 지나가요. 오른쪽에 쌓인 빛도 보세요.": "First the window opens wide and then closes. Next, only a narrow gap passes. Also look at the light that collects on the right.",
+    "막을 움직이는 힘": "Forces that move the curtains",
+    "전자석이 놓으면 초록 용수철이 막을 내려요. 장전할 때 두 막이 겹쳐 올라가는지도 보세요.": "When the electromagnet lets go, the green spring pulls the curtain down. Also watch whether the two curtains go up stacked together while cocking.",
+    "빛이 지나는 틈": "Gap the light passes through",
+    "노란 빛이 두 막 사이로만 들어가요. 빠른 셔터도 모든 줄이 빛을 받는 시간은 같아요.": "The yellow light enters only between the two curtains. Even with a fast shutter, every row gets light for the same length of time."
+  },
+  "controls": {
+    "빠르기": "Speed",
+    "단": "step",
+    "단추 누름": "Button press",
+    "찍기": "Shoot",
+    "느리게": "Slow",
+    "빠르게": "Fast",
+    "떼기": "Release"
+  },
+  "tags": {
+    "둘째 막": "Second curtain",
+    "둘째 막 용수철": "Second curtain spring",
+    "들어오는 빛": "Incoming light",
+    "붙잡는 전자석": "Holding electromagnet",
+    "빛이 들어오는 창": "Light window",
+    "셔터 덮개": "Shutter cover",
+    "용수철이 당기는 힘": "Pull of the spring",
+    "이미지 센서": "Image sensor",
+    "장전 막대": "Cocking bar",
+    "장전하는 힘": "Cocking force",
+    "줄마다 쌓인 빛": "Light collected per row",
+    "첫째 막": "First curtain",
+    "첫째 막 용수철": "First curtain spring"
+  },
+  "notes": {
+    "한 줄이 빛을 받는 시간": "Time one row gets light",
+    "붙잡는 전자석": "Holding electromagnets",
+    "셔터 빠르기": "Shutter speed",
+    "셔터 단추": "Shutter button"
+  },
+  "phrases": {
+    "찍을 준비": "Ready to shoot",
+    "초(느린 그림)": "s (slow-motion picture)",
+    "둘 다 켬": "Both on",
+    "느린 셔터는 첫째 막이 다 연 뒤 둘째 막이 닫아요. 빠른 셔터는 둘째 막이 일찍 출발해 틈이 센서를 훑어요.": "With a slow shutter, the first curtain opens fully and then the second curtain closes. With a fast shutter, the second curtain starts early, so the gap sweeps across the sensor.",
+    "아주 짧은 셔터를 몇 초로 늘렸어요. 위 초 수는 이 느린 그림의 시간이에요. 크기는 ≈6배예요(모델 1칸을 10cm로 볼 때)": "A very short exposure is stretched to a few seconds. The seconds above are the time in this slow-motion picture. The size is ≈6 times real size (if one square of the model is 10 cm).",
+    "막은 네 조각으로 줄이고 앞뒤 틈을 크게 그렸어요. 조각 수, 장전 방법, 움직이는 방향은 카메라마다 달라요": "Each curtain is reduced to four pieces, and the gaps between the front and back are drawn large. The number of pieces, the way of cocking, and the direction of movement differ from camera to camera.",
+    "창을 지날 때의 빠르기를 일정하게 했어요. 같은 세기의 빛을 썼으므로 두 사진의 밝기가 달라요. 어두운 사진도 보이게 밝기의 차이를 줄여 그렸어요": "The speed while passing the window is kept constant. The same strength of light is used, so the two photos have different brightness. The difference in brightness is toned down so that the darker photo is still visible.",
+    "느린 셔터: 첫째 막이 여는 중": "Slow shutter: first curtain is opening",
+    "둘째 막만 켬": "Second curtain only on",
+    "센서가 활짝 열림": "Sensor is wide open",
+    "둘째 막이 닫는 중": "Second curtain is closing",
+    "둘 다 끔": "Both off",
+    "창이 닫힘": "Window closed",
+    "두 막을 겹쳐 장전하는 중": "Cocking with the two curtains stacked",
+    "전자석이 두 막을 붙잡음": "Electromagnets hold the two curtains",
+    "사진 확인": "Check the photo",
+    "센서를 지우는 중": "Clearing the sensor",
+    "빠른 셔터 준비": "Fast shutter ready",
+    "좁은 틈이 훑는 중": "Narrow gap is sweeping",
+    "창이 닫힘: 쌓인 빛을 비교하세요": "Window closed: compare the collected light",
+    "센서를 지우고 다시 준비": "Clear the sensor and get ready again",
+    "창이 닫힘: 쌓인 빛을 보세요": "Window closed: look at the collected light",
+    "초(지금 찍는 것은": "s (the one being taken now is",
+    "초, 바꾼 빠르기는 다음 찍기부터)": "s; a changed speed applies from the next shot)",
+    "%(찍는 동안에는 다시 눌러도 받지 않아요)": "% (pressing again while shooting is ignored)",
+    "다시 준비": "Getting ready again",
+    "찍을 준비: 셔터 단추를 눌러요": "Ready to shoot: press the shutter button",
+    "다음에 찍으면": "Next shot:",
+    "초(빠를수록 둘째 막이 일찍 출발해 틈이 좁아져요)": "s (the faster it is, the earlier the second curtain starts and the narrower the gap gets)",
+    "%(끝까지 누르면 찍혀요)": "% (press all the way to shoot)",
+    "첫째 막이 여는 중": "First curtain is opening",
+    "빠른 셔터: 좁은 틈이 훑는 중": "Fast shutter: narrow gap is sweeping",
+    "찍을 때는 용수철이 막을 내려요. 모터가 두 막을 겹쳐 되돌리고, 용수철에 에너지를 저장해요.": "When a photo is taken, the springs pull the curtains down. A motor brings the two curtains back stacked together and stores energy in the springs.",
+    "한 줄이 빛을 받는 시간은 틈의 폭을 막의 빠르기로 나눈 값이에요. 두 막이 같은 방법으로 움직여 모든 줄의 시간이 같아요.": "The time one row gets light is the width of the gap divided by the speed of the curtain. The two curtains move in the same way, so every row gets the same time."
+  }
+}

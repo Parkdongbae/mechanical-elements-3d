@@ -1,0 +1,101 @@
+{
+  "n": 55,
+  "text": {
+    "title": "Stepper motor",
+    "where": "3D printers, machine tools, printers",
+    "principle": "Around two toothed cups (N pole and S pole) whose teeth are half a tooth apart, the current in two sets of coils is switched in turn. Opposite poles attract, so the teeth move a quarter tooth at a time and the shaft turns by a set angle.",
+    "easy": "The turning part has two toothed cups, one in front of the other. One is an N pole and one is an S pole, and their teeth are half a tooth apart. When the two electromagnets are switched on in turn and the current direction is also changed, they pull the teeth of the opposite pole and push the teeth of the same pole, so the teeth turn a quarter tooth at a time. With 50 teeth on each cup and two sets of coils, 200 signals make one turn.",
+    "parts": [
+      "N-pole toothed cup",
+      "S-pole toothed cup",
+      "Axial magnet",
+      "Toothed electromagnet pole",
+      "Two sets of coils",
+      "Shaft",
+      "Step pointer"
+    ],
+    "aka": "Stepping motor, step motor (here, a hybrid stepper motor that has a permanent magnet inside)",
+    "why": "With an ordinary motor, you need a part that measures the angle to stop at a set angle. A stepper motor can reach an angle just by counting signals, so the machine can be simple. But if it misses steps because of a heavy load, a machine that does not measure position cannot know it.",
+    "ask": [
+      {
+        "q": "When coil A is on and the teeth line up, why don't the teeth at coil B line up exactly?",
+        "a": "The next pole is in a place that is different by a quarter of the tooth spacing. When B is switched on next, the motor turns one step by that difference."
+      },
+      {
+        "q": "How many signals must be sent in this model for the rotor to turn once?",
+        "a": "It turns 5° each time, so 72 signals. A motor with 50 teeth on each cup turns 1.8° each time, so 200 signals make one turn."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "등이 바뀔 때마다 바늘이 눈금 한 칸(5°)씩 움직여요. 신호의 차례를 거꾸로 하면 반대로 돌아요.": "Each time the light changes, the pointer moves one mark (5°). If you reverse the order of the signals, it turns the other way.",
+    "두 톱니 컵": "Two toothed cups",
+    "빨간 N극 컵과 파란 S극 컵을 떼어 봐요. 노란 선은 톱니에서 시작해 뒤 컵의 홈에 닿아요.": "Pull apart the red N-pole cup and the blue S-pole cup. The yellow line starts at a tooth and reaches the groove of the back cup.",
+    "한 걸음씩": "One step at a time",
+    "켜진 극의 파랑은 빨간 톱니와, 빨강은 파란 톱니와 맞아요. 꺼진 묶음은 4분의 1칸 어긋나 있어요.": "On the pole that is on, blue lines up with red teeth and red lines up with blue teeth. The set that is off is a quarter tooth out of line."
+  },
+  "controls": {
+    "걸음 수(보낸 신호)": "Steps (signals sent)",
+    "걸음": "steps",
+    "처음": "Start",
+    "한 걸음": "One step",
+    "톱니 한 칸": "One tooth",
+    "반 바퀴": "Half turn",
+    "한 바퀴": "One turn"
+  },
+  "tags": {
+    "N극 톱니 컵": "N-pole toothed cup",
+    "S극 톱니 컵": "S-pole toothed cup",
+    "걸음 눈금": "Step scale",
+    "걸음 모터": "Stepper motor",
+    "걸음 표시 바늘": "Step pointer",
+    "빨강 = N극": "Red = N pole",
+    "신호 장치": "Signal unit",
+    "전류 방향": "Current direction",
+    "전선 넷": "Four wires",
+    "전자석 극의 톱니": "Electromagnet pole teeth",
+    "축 방향 자석": "Axial magnet",
+    "코일 A": "Coil A",
+    "코일 B": "Coil B",
+    "톱니 반 칸 차이": "Half-tooth offset",
+    "톱니 회전자": "Toothed rotor",
+    "톱니를 당기는 힘": "Pull on the teeth",
+    "파랑 = S극": "Blue = S pole",
+    "회전축": "Shaft"
+  },
+  "notes": {
+    "지금 켠 코일": "Coil on now",
+    "전류 방향": "Current direction",
+    "한 걸음": "One step",
+    "보낸 신호": "Signals sent",
+    "지금 멈출 자리": "Place to stop now",
+    "회전자의 움직임": "Rotor motion",
+    "두 컵의 톱니 차이": "Tooth offset between cups",
+    "걸음 수": "Steps"
+  },
+  "phrases": {
+    "코일 A": "Coil A",
+    "처음 방향": "Original direction",
+    "5°(톱니 한 칸 20°의 4분의 1)": "5° (a quarter of one tooth, 20°)",
+    "앞으로": "Forward",
+    "번, 반대로": "times, backward",
+    "번": "times",
+    "멈출 자리에 있음": "At the place to stop",
+    "신호를 한 번 보내면 정해진 각도만큼 돌아요. 신호의 수로 얼마나 돌지, 신호의 빠르기로 얼마나 빨리 돌지 정해요.": "One signal turns the shaft by a set angle. The number of signals sets how far it turns, and the speed of the signals sets how fast it turns.",
+    "보통은 자리를 재지 않아요. 신호가 너무 빠르거나 짐이 무거우면 걸음을 놓칠 수 있고, 놓친 것도 몰라요. 자리를 재며 고치는 54번 서보 모터와 달라요. 자리를 재는 부품을 붙인 걸음 모터도 있어요.": "Usually it does not measure position. If the signals are too fast or the load is too heavy, it can miss steps, and it does not know it missed them. This is different from the servo motor in No. 54, which measures position and corrects it. Some stepper motors have a part added that measures position.",
+    "톱니 50개와 1.8° 걸음의 혼합형 모터를 톱니 18개와 5° 걸음으로 줄였어요(실제의 예는 신호 200번에 한 바퀴). 지나쳤다가 떨며 멈추는 것은 크고 느리게 그렸어요. 자석이 없는 것과 여러 걸음을 더 잘게 나누는 것도 있어요.": "A hybrid motor with 50 teeth and 1.8° steps is reduced to 18 teeth and 5° steps (a real example takes 200 signals for one turn). Overshooting and then stopping with a shake is drawn big and slow. Some steppers have no magnet, and some divide each step into smaller steps.",
+    "코일 B": "Coil B",
+    "다음 자리로 끌려가는 중": "Being pulled to the next place",
+    "지나친 만큼 되돌아오는 중": "Coming back from overshooting",
+    "반대 방향": "Opposite direction",
+    "조작한 자리에서 자동으로 이어지는 중": "Continuing by itself from the place you set",
+    "10°(반 칸)": "10° (half a tooth)",
+    "조작하면 겉모습과 한 걸음씩 단계에서 반영돼요": "When you change it, it shows in the “Outside” and “One step at a time” steps",
+    "축 방향 자석 때문에 앞 컵은 N극, 뒤 컵은 S극이에요. 두 컵의 톱니가 반 칸 어긋나서, 둘레에는 N극과 S극 톱니가 번갈아 있어요.": "Because of the axial magnet, the front cup is an N pole and the back cup is an S pole. The teeth of the two cups are half a tooth apart, so N-pole and S-pole teeth alternate around the edge.",
+    "컵은 보기 위해 벌린 것이에요. 실제로는 자석과 함께 축에 붙어 있어요. 크기는 2단계보다 1.25배 크게 그렸어요.": "The cups are pulled apart just to show them. In real life they are fixed on the shaft together with the magnet. They are drawn 1.25 times bigger than in the “One step at a time” step.",
+    "번(이 단계의 컵은 벌려 보는 그림이라 쓰지 않아요)": "times (the cups in this step are pulled apart for viewing, so this is not used)",
+    "다른 극은 끌고 같은 극은 밀어요. 켜진 묶음의 톱니가 맞으면, 꺼진 묶음은 4분의 1칸 어긋나요. 이번에는 그 묶음을 켜서 한 걸음 더 돌려요. 34번처럼 자기장을 매끄럽게 돌리는 것이 아니라, 정해진 자리로 뚝뚝 옮겨요.": "Opposite poles attract and the same poles push apart. When the teeth of the set that is on line up, the set that is off is a quarter tooth out of line. Next, that set is switched on to turn one more step. Unlike No. 34, the magnetic field is not turned smoothly. The rotor jumps from one set place to the next.",
+    "극마다 톱니 둘만 그리고 힘은 화살표 하나로 모았어요. 앞뚜껑을 떼었어요. 값을 바꾸면 다 멈춘 자리를 바로 보여 줘요.": "Each pole is drawn with only two teeth, and the force is shown as one arrow. The front cover is taken off. When you change the value, it shows the place where the rotor has stopped right away."
+  }
+}

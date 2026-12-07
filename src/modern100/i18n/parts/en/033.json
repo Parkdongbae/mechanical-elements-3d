@@ -1,0 +1,75 @@
+{
+  "n": 33,
+  "text": {
+    "title": "Laser printer spinning mirror",
+    "where": "A laser printer at school or in an office",
+    "principle": "A mirror with several faces spins fast and makes the laser light sweep across the drum, one line at a time.",
+    "easy": "The laser stays still, but when the multi-faced mirror spins, the reflected light sweeps sideways across the drum (here the mirror has six faces). One face sweeps one line, and meanwhile the drum turns a little to receive the next line. When the light is switched on and off, the electric charge changes where the light hits, and powder ink sticks there and is moved onto the paper.",
+    "parts": ["Laser", "Six-faced mirror", "Mirror motor", "Photosensitive drum", "Drum motor"],
+    "aka": "Polygon mirror laser scanner (a device that sweeps light one line at a time with a spinning polygon mirror)",
+    "why": "If you moved a heavy laser quickly from side to side, it would easily shake each time its speed changed. A small mirror can keep spinning fast in one direction, and each face sweeps one line. So you can sweep several lines in one turn without moving the laser.",
+    "ask": [
+      {
+        "q": "If the mirror turns 10°, how many degrees does the reflected light turn?",
+        "a": "It turns 20°. When the line perpendicular to the mirror face turns 10°, the reflected light turns twice as much."
+      },
+      {
+        "q": "When the next face of the mirror gets the light, where on the drum does the light start a new line?",
+        "a": "It starts again from the left end. The light is kept off between lines, and the drum keeps turning during that time to make room for the new line."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "프린터 속의 빛이 만든 글자 모양대로 가루 잉크가 종이에 옮겨져요.": "Powder ink is moved onto the paper in the shape of the letters made by the light inside the printer.",
+    "글자 그리기": "Drawing the letters",
+    "거울의 한 면이 한 줄을 훑어요. 빛이 켜진 자리에 점이 생기고, 원통이 돌아 다음 줄을 받아요.": "One face of the mirror sweeps one line. Dots form where the light is on, and the drum turns to receive the next line.",
+    "두 배로 도는 빛": "Light that turns twice as much",
+    "주황은 거울이 돈 각, 파랑은 반사된 빛이 돈 각이에요. 파랑이 늘 주황의 두 배예요.": "Orange is the angle the mirror turned, and blue is the angle the reflected light turned. Blue is always twice orange."
+  },
+  "controls": {},
+  "tags": {
+    "감광 원통": "Photosensitive drum",
+    "거울 면에 수직인 선": "Normal to mirror face",
+    "거울 모터": "Mirror motor",
+    "들어온 빛": "Incoming light",
+    "레이저": "Laser",
+    "반사된 빛": "Reflected light",
+    "빛을 받은 자리": "Lit spot",
+    "여섯 면 거울": "Six-faced mirror",
+    "원통 모터": "Drum motor",
+    "위쪽 통": "Upper housing",
+    "인쇄된 종이": "Printed paper",
+    "종이 상자": "Paper tray",
+    "지금 비추는 점": "Spot lit now",
+    "지금 비추는 줄": "Line lit now"
+  },
+  "notes": {
+    "거울의 면(이 모형)": "Mirror faces (this model)",
+    "거울이 한 바퀴 돌면(빛줄기 하나일 때)": "One mirror turn (with one beam)",
+    "지금 줄": "Current line",
+    "레이저": "Laser",
+    "거울의 한 면이 지나갈 때": "While one mirror face passes",
+    "거울이 기준에서 돈 각": "Angle the mirror turned from the start",
+    "반사된 빛이 돈 각": "Angle the reflected light turned"
+  },
+  "phrases": {
+    "6면": "6 faces",
+    "6줄을 훑음": "6 lines swept",
+    "빛이 원통에 전기의 무늬를 만들면 그 자리에 가루 잉크가 붙어요. 잉크를 종이에 옮긴 뒤 열과 압력으로 눌러 붙여요.": "When the light makes a pattern of electric charge on the drum, powder ink sticks to those places. After the ink is moved onto the paper, heat and pressure press it on so that it stays.",
+    "프린터 속 레이저는 눈을 다치게 할 수 있고, 눈에 보이지 않기도 해요. 프린터를 뜯거나 덮개를 열어 빛을 보려고 하지 마세요.": "The laser inside a printer can hurt your eyes, and it may even be invisible. Do not take the printer apart or open its cover to look at the light.",
+    "프린터는 폭 ≈40cm 로 줄여 그렸어요. 속의 거울과 원통은 이 모습보다 ≈2배로 크게 그렸어요.": "The printer is drawn reduced to a width of ≈40 cm. The mirror and drum inside are drawn ≈2 times larger than they appear here.",
+    "번째 줄": "(row number)",
+    "꺼짐: 다음 면을 기다림": "Off: waiting for the next face",
+    "한 줄": "One line",
+    "레이저와 들어오는 빛은 제자리에 있고, 거울만 돌아도 반사된 빛이 옆으로 훑어요. 다음 면이 빛을 받으면 왼쪽 끝에서 다음 줄을 시작해요.": "The laser and the incoming light stay in place. Only the mirror turns, and the reflected light still sweeps sideways. When the next face gets the light, the next line starts at the left end.",
+    "빛은 원래 옆에서 보이지 않아서 빨간 선으로 그렸어요. 실제 거울은 훨씬 빨리 돌고 점도 아주 작아요. 거울의 면 수와 빛줄기 수는 제품마다 달라요.": "Light cannot normally be seen from the side, so it is drawn as red lines. A real mirror spins much faster, and the dots are very small. The number of mirror faces and the number of beams differ from product to product.",
+    "연한 선은 레이저가 꺼진 동안 거울이 가리키는 방향이에요. 원통의 글자도 실제로는 이렇게 보이지 않고 가루 잉크가 붙어야 나타나요. 종이에서는 좌우가 바뀌므로 좌우가 같은 글자를 골랐어요. 점의 간격을 고르게 하는 렌즈와 줄의 기울기를 바로잡는 장치는 생략했어요.": "The pale lines show the direction the mirror points while the laser is off. The letters on the drum would not really look like this either. They only appear once powder ink sticks. Left and right are swapped on the paper, so letters that look the same left to right were chosen. The lens that evens out the spacing of the dots and the device that corrects the tilt of the lines are left out.",
+    "꺼짐: 점이 없는 곳": "Off: no dot here",
+    "켜짐": "On",
+    "글자 사이의 빈 줄": "Blank line between letters",
+    "들어온 빛과 반사된 빛은 거울 면에 수직인 선과 같은 각을 이뤄요. 거울이 θ 돌면 들어온 빛은 그대로이고 수직선만 θ 돌아요. 그래서 반사된 빛은 2θ 돌아요.": "The incoming light and the reflected light make the same angle with the line perpendicular to the mirror face. When the mirror turns by θ, the incoming light stays the same and only the perpendicular line turns by θ. So the reflected light turns by 2θ.",
+    "레이저를 계속 켜고 3배 더 느리게 보여 줘요. 원통의 글자는 숨겼어요. 각의 +는 오른쪽, −는 왼쪽이에요.": "The laser is kept on, and the motion is shown 3 times slower. The letters on the drum are hidden. For the angles, + means right and − means left.",
+    "다음 면을 기다리는 중": "Waiting for the next face"
+  }
+}

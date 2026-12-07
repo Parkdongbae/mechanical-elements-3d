@@ -1,0 +1,104 @@
+{
+  "n": 49,
+  "text": {
+    "title": "Jet engine",
+    "where": "The big engine under the wing of an airliner",
+    "principle": "The big front fan pushes air backward. The air in the inner path is compressed and burns with fuel. The hot gas turns two sets of rear blades, one set each. As the engine pushes air backward, the reaction pushes the engine forward.",
+    "easy": "The big front fan pushes the incoming air backward. Most of the air leaves through the outer path. The rest is squeezed in the inner path and then keeps burning with fuel. The hot gas turns the rear blades. The high-pressure rear blades turn the high-pressure compressor blades, and the last low-pressure blades turn the big front fan and the low-pressure compressor blades. When the engine pushes air backward, the air pushes the engine forward.",
+    "parts": [
+      "Big front fan",
+      "Low-pressure compressor blades",
+      "High-pressure compressor blades",
+      "Standing blades",
+      "Combustion chamber",
+      "High-pressure rear blades",
+      "Low-pressure rear blades",
+      "Inner shaft",
+      "Hollow outer shaft",
+      "Outer casing"
+    ],
+    "aka": "Turbofan engine, fan (the big front fan), compressor, turbine (the rear blades turned by gas), low-pressure shaft, high-pressure shaft",
+    "why": "Instead of burning all the air and shooting it out fast, the big fan speeds up a lot of air a little. This way the same thrust needs less fuel. Splitting the shaft in two lets the big front fan and the small high-pressure compressor blades turn at different speeds. This is a common design for airliner engines.",
+    "ask": [
+      {
+        "q": "Do the orange high-pressure rear blades turn the big front fan?",
+        "a": "No. The high-pressure rear blades turn the high-pressure compressor blades through the hollow outer shaft. The big front fan is connected to the last low-pressure blades by the inner shaft."
+      },
+      {
+        "q": "Does the gas from the engine have to push the outside air behind it for the airplane to move forward?",
+        "a": "No. While the engine pushes air backward, the air also pushes the engine forward. It does not need to push the outside air."
+      }
+    ]
+  },
+  "stages": {
+    "공기를 뒤로 밀기": "Pushing air backward",
+    "엔진은 공기를 뒤로 밀고, 공기는 엔진을 앞으로 밀어요. 두 화살표의 길이를 비교하세요.": "The engine pushes air backward, and the air pushes the engine forward. Compare the lengths of the two arrows.",
+    "두 길과 엔진 속": "Two paths and inside the engine",
+    "바깥 길과 안쪽 길을 따라가 보세요. 안쪽 공기는 눌린 뒤 연소실을 지나며 빨갛게 바뀌어요.": "Follow the outer path and the inner path. The inner air is squeezed, then turns red as it passes through the combustion chamber.",
+    "서로 다른 두 축": "Two different shafts",
+    "노란 날개를 보며 바퀴 수를 세어 보세요. 주황색 고압 축이 파란 저압 축보다 빨라요.": "Watch the yellow blades and count the turns. The orange high-pressure shaft is faster than the blue low-pressure shaft.",
+    "날개 사이의 공기": "Air between the blades",
+    "왼쪽에서는 날개가 공기를 밀고, 오른쪽에서는 가스가 도는 날개를 밀어요.": "On the left, the blades push the air. On the right, the gas pushes the turning blades."
+  },
+  "controls": {
+    "추력": "Thrust",
+    "공회전": "Idle",
+    "순항": "Cruise",
+    "이륙": "Takeoff"
+  },
+  "tags": {
+    "가스가 날개를 미는 힘": "Gas's push on the blades",
+    "고압 뒤 날개": "High-pressure rear blades",
+    "고압 압축 날개": "High-pressure compressor blades",
+    "공기가 엔진을 앞으로 미는 힘": "Air's forward push on the engine",
+    "날개가 공기를 미는 힘": "Blades' push on the air",
+    "도는 날개": "Turning blades",
+    "바깥 통": "Outer casing",
+    "서 있는 날개": "Standing blades",
+    "속이 빈 바깥 축": "Hollow outer shaft",
+    "안쪽 축": "Inner shaft",
+    "압축기": "Compressor",
+    "앞 큰 날개 바퀴": "Big front fan",
+    "엔진이 공기를 뒤로 미는 힘": "Engine's backward push on the air",
+    "연소실": "Combustion chamber",
+    "저압 뒤 날개": "Low-pressure rear blades",
+    "저압 압축 날개": "Low-pressure compressor blades",
+    "터빈": "Turbine"
+  },
+  "notes": {
+    "바깥 길과 안쪽 길의 앞 넓이(모형)": "Front area of the outer and inner paths (model)",
+    "두 힘의 방향": "Directions of the two forces",
+    "추력 레버": "Thrust lever",
+    "축의 빠르기(순항 = 100%)": "Shaft speed (cruise = 100%)",
+    "조작": "Control",
+    "연소실의 압력": "Pressure in the combustion chamber",
+    "연소실의 기체": "Gas in the combustion chamber",
+    "저압 축(파랑)": "Low-pressure shaft (blue)",
+    "고압 축(주황)": "High-pressure shaft (orange)",
+    "겹친 두 축": "Two nested shafts",
+    "압축기": "Compressor",
+    "터빈": "Turbine"
+  },
+  "phrases": {
+    "공기는 뒤로, 엔진은 앞으로": "Air goes backward, the engine goes forward",
+    "엔진이 공기를 뒤로 밀면 공기는 엔진을 앞으로 밀어요. 엔진에서 나온 공기가 뒤의 바깥 공기를 밀어야 하는 것은 아니에요.": "When the engine pushes air backward, the air pushes the engine forward. The air leaving the engine does not have to push the outside air behind it.",
+    "회전을 아주 느리게 하고, 두 축의 빠르기 비를 2배로 정했어요. 실제 날개 수와 줄 수, 빠르기의 비는 엔진마다 달라요. 점의 속도와 간격은 실제 압력을 나타내지 않아요.": "The turning is made very slow, and the speed ratio of the two shafts is set to 2 times. The real number of blades and rows, and the speed ratio, differ from engine to engine. The speed and spacing of the dots do not show real pressure.",
+    "실제 여객기 엔진은 대개 바깥 길의 비율이 이 모형보다 커요. 화살표는 날개와 통 등 여러 곳의 힘을 각각 하나로 모은 것이며, 작용하는 정확한 한 점을 나타내지 않아요.": "A real airliner engine usually has a larger share of air in the outer path than this model. Each arrow combines the forces on the blades, the casing, and other places into one, and does not show the exact point where it acts.",
+    "처음에는 시동 장치가 압축기를 돌려 공기를 넣어요. 충분히 빨라진 뒤 연료에 불을 붙이고, 엔진이 스스로 돌면 시동 장치를 멈춰요. 시동 방법은 엔진마다 다를 수 있어요. 날개의 냉각 공기 길, 기름·연료 관, 자세한 축받이는 뺐어요.": "At first, a starter turns the compressor to draw in air. Once it is fast enough, the fuel is lit, and when the engine runs on its own, the starter is stopped. Starting methods can differ from engine to engine. The cooling air paths in the blades, the oil and fuel pipes, and the detailed bearings are left out.",
+    "레버를 민 만큼 연료가 늘고, 두 축은 무거워서 천천히 빨라지거나 느려져요. 두 축의 빠르기 비는 모형에서 늘 2배예요. 공기가 빨라질수록 엔진이 공기를 뒤로 미는 힘이 커지고, 같은 크기의 반작용이 엔진을 앞으로 밀어요. 화살표 길이는 공기 빠르기의 제곱에 비례하게 그렸어요(모형).": "The more you push the lever, the more fuel is used, and the two shafts are heavy, so they speed up or slow down slowly. In this model, the speed ratio of the two shafts is always 2 times. The faster the air goes, the greater the engine's backward push on the air, and a reaction of the same size pushes the engine forward. The arrow length is drawn in proportion to the square of the air speed (model).",
+    "레버를 놓았어요. 순항 빠르기까지 천천히 돌아간 뒤 자동 움직임으로 이어져요.": "You let go of the lever. It slowly goes back to cruise speed and then continues with the automatic motion.",
+    "거의 그대로(실제로는 조금 낮아짐)": "Almost the same (a little lower in real life)",
+    "온도와 부피가 커짐": "Temperature and volume increase",
+    "바깥 길의 공기도 엔진이 뒤로 밀어요. 안쪽 길의 공기는 압축된 뒤 연소실을 계속 지나며 타고, 뜨거운 가스가 두 뒤 날개를 차례로 돌려요.": "The engine also pushes the air in the outer path backward. The air in the inner path is compressed, then keeps passing through the combustion chamber and burning, and the hot gas turns the two sets of rear blades one after the other.",
+    "실제 여객기 엔진은 대개 바깥 길의 비율이 이 모형보다 커요. 앞쪽 절반을 잘라 낸 그림이라 잘린 쪽을 지나는 공기 점은 그리지 않아요.": "A real airliner engine usually has a larger share of air in the outer path than this model. The front half is cut away in this picture, so air dots passing through the cut side are not drawn.",
+    "초에": "s for",
+    "바퀴": "turn",
+    "서로 닿지 않음": "Not touching each other",
+    "맨 뒤 저압 날개는 안쪽 축으로 앞 큰 날개와 저압 압축 날개를 돌려요. 고압 뒤 날개는 속이 빈 바깥 축으로 고압 압축 날개를 돌려요. 두 축은 서로 닿지 않아요.": "The last low-pressure blades turn the big front fan and the low-pressure compressor blades through the inner shaft. The high-pressure rear blades turn the high-pressure compressor blades through the hollow outer shaft. The two shafts do not touch each other.",
+    "보기 쉽게 겹친 두 축을 꺼내 위아래로 떼어 놓았어요. 실제 축은 같은 중심선에서 안과 밖으로 겹쳐 있어요.": "To make them easy to see, the two nested shafts are taken out and moved apart, one above the other. The real shafts are nested one inside the other on the same center line.",
+    "날개가 공기에 일을 함": "The blades do work on the air",
+    "가스가 날개에 일을 함": "The gas does work on the blades",
+    "압축기의 도는 날개는 공기를 밀어요. 터빈의 서 있는 날개는 가스의 방향을 바꾸고, 가스는 도는 뒤 날개를 도는 쪽으로 밀어요.": "The turning blades of the compressor push the air. The standing blades of the turbine change the direction of the gas, and the gas pushes the turning rear blades in their turning direction.",
+    "둥글게 놓인 날개를 펼친 그림이에요. 화살표는 여러 힘 가운데 공기를 밀거나 바퀴를 돌리는 부분만 나타내요.": "This picture unrolls the blades that are arranged in a circle. Each arrow shows only the part of the forces that pushes the air or turns the wheel."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "n": 88,
+  "text": {
+    "title": "Squeeze-the-tube pump",
+    "where": "Some IV pumps, blood dialysis machines, and drink machines",
+    "principle": "Rollers turn while pinching a soft tube shut and push the liquid ahead of them. The tube behind springs open by itself, so its pressure drops, and the higher pressure outside pushes in new liquid.",
+    "easy": "A turning roller presses a soft tube against the wall and pinches it shut. When the pinched spot moves, the liquid ahead of it is pushed out. The tube that the roller has passed springs open by itself, so the pressure inside drops. Then the higher pressure outside pushes in new liquid. The liquid stays only inside the tube, so it never touches the rollers.",
+    "parts": [
+      "Soft tube",
+      "Wheel with rollers",
+      "Round backing wall",
+      "Inlet side",
+      "Outlet side",
+      "Liquid tank"
+    ],
+    "aka": "Peristaltic pump, tube pump",
+    "why": "In pumps with blades or pistons, the moving parts sometimes touch the liquid directly. In this pump, the liquid touches only the inside of the tube, so it stays apart from the machine parts. In return, the tube is pressed again and again and wears out, and the flow pulses a little.",
+    "ask": [
+      {
+        "q": "What happens if the next roller does not pinch the tube before the front roller leaves?",
+        "a": "The inlet side and the outlet side become connected, and the liquid can leak backward. So the times of pinching must overlap."
+      },
+      {
+        "q": "In the tube that a roller has passed, what pushes in the new liquid?",
+        "a": "When the tube springs open by itself, the pressure inside drops. The higher outside pressure pressing on the tank pushes the liquid in."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "롤러 셋이 관을 차례로 누르며 돌아요. 롤러가 지나간 관이 다시 펴지는 것을 보세요.": "The three rollers turn, pressing the tube one after another. Watch the tube open up again after a roller has passed.",
+    "액체가 가는 길": "Path of the liquid",
+    "같은 색 점 한 묶음이 롤러 앞에서 나아가요. 지나간 관이 펴질 때 왼쪽의 액체가 들어오는지도 보세요.": "A group of dots of the same color moves ahead of a roller. Also watch whether the liquid on the left comes in when the tube that was passed opens up.",
+    "갇힌 한 칸": "One trapped pocket",
+    "두 롤러 사이에 액체가 갇혔나요? 앞 롤러가 떠나기 전에 다음 롤러가 먼저 막는지 보세요.": "Is liquid trapped between two rollers? Watch whether the next roller pinches the tube before the front roller leaves."
+  },
+  "controls": {},
+  "tags": {
+    "갇힌 액체 한 칸": "One pocket of trapped liquid",
+    "나가는 쪽": "Outlet side",
+    "눌려 막힌 곳": "Pinched shut spot",
+    "되펴지는 관": "Tube springing open",
+    "둥근 받침 벽": "Round backing wall",
+    "들어오는 쪽": "Inlet side",
+    "롤러 달린 바퀴": "Wheel with rollers",
+    "롤러가 관을 누르는 힘": "Roller pressing the tube",
+    "말랑한 관": "Soft tube",
+    "바깥 공기가 누르는 힘": "Outside air pushing",
+    "액체 통": "Liquid tank",
+    "주황 롤러": "Orange roller"
+  },
+  "notes": {
+    "바퀴가 돈 각": "Angle the wheel has turned",
+    "한 바퀴에 보내는 액체": "Liquid sent per turn",
+    "관을 완전히 막은 롤러": "Rollers fully pinching the tube",
+    "지금 나가는 빠르기(평균 = 100%)": "Outflow speed now (average = 100%)",
+    "가장 많이 눌린 곳의 두께": "Thickness at the most squeezed spot",
+    "갇힌 액체": "Trapped liquid"
+  },
+  "phrases": {
+    "한 칸 × 3": "One pocket × 3",
+    "모터가 바퀴를 돌리면 롤러가 관을 차례로 눌러요. 눌린 자리가 움직이며 앞쪽의 액체를 밀어내요. 롤러가 지난 관은 탄성 때문에 다시 펴져요.": "When the motor turns the wheel, the rollers press the tube one after another. The pressed spot moves and pushes out the liquid ahead of it. The tube that a roller has passed opens again because of its springiness.",
+    "관을 굵게 하고 아주 느리게 돌렸어요. 관의 틈은 벽 두께의 두 배예요. 실제로는 새지 않게 조금 더 누르기도 하고, 관은 거듭 눌리면 닳아서 바꿔야 해요.": "The tube is drawn thick and turned very slowly. The gap for the tube is twice the thickness of its wall. In real pumps the tube is sometimes pressed a little harder so it does not leak, and the tube wears out from being pressed again and again, so it must be replaced.",
+    "깨끗한 관 속에서 액체를 옮길 때 쓸 수 있어요. 일부 수액 펌프와 혈액 투석기에도 쓰지만, 수액 펌프에는 주사기를 미는 것 등 다른 방식도 있어요. 의료 기기는 환자가 만지거나 바꾸면 안 돼요. 정해진 의료진만 다뤄요.": "It can be used to move liquid inside a clean tube. It is used in some IV pumps and blood dialysis machines, but IV pumps also have other ways, such as pushing a syringe. Patients must not touch or change medical devices. Only the assigned medical staff handle them.",
+    "개": "rollers",
+    "뒤쪽 관이 스스로 펴지면 속의 공간이 커지고 압력이 낮아져요. 액체 통을 누르는 바깥 공기의 압력이 더 높아서 새 액체를 관 속으로 밀어 넣어요.": "When the tube behind opens by itself, the space inside gets bigger and the pressure drops. The pressure of the outside air pressing on the liquid tank is higher, so it pushes new liquid into the tube.",
+    "양 끝을 같은 통에 담가 액체를 돌려 써요. 그래서 통의 액체 높이가 그대로예요. 점의 색은 한 칸씩 구별하려고 칠한 것이에요.": "Both ends are put in the same tank so the liquid is used again and again. That is why the liquid level in the tank stays the same. The colors of the dots are painted to tell the pockets apart.",
+    "벽 두께의 2배": "2 times the wall thickness",
+    "앞쪽으로 이어져 나감": "Flowing on ahead without a break",
+    "벽은 180°를 감싸고 롤러는 120° 간격이에요. 그래서 앞 롤러가 떠나기 전 60° 동안 두 롤러가 함께 막아요. 늘 한 개 이상이 막고 있어서 이 모형에서는 거꾸로 새지 않아요. 앞 롤러가 떠날 때 눌린 곳이 펴지며 액체의 일부가 그 공간을 채워서 나가는 흐름이 잠깐 느려져요.": "The wall wraps around 180°, and the rollers are 120° apart. So for 60° before the front roller leaves, two rollers pinch the tube together. At least one is always pinching, so in this model nothing leaks backward. When the front roller leaves, the pinched spot opens and some of the liquid fills that space, so the outflow slows down for a moment.",
+    "관의 속둘레와 겉둘레가 같은 납작한 모양으로 줄여 그렸어요. 액체의 부피는 보존되며, 흐름의 빠르기는 이 모양으로 계산한 값이에요.": "The tube is drawn squashed flat, with the same length around the inside and outside. The volume of the liquid is kept the same, and the flow speed is a value calculated from this shape.",
+    "한 칸이 갇혀 있음": "One pocket is trapped"
+  }
+}

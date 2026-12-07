@@ -1,0 +1,90 @@
+{
+  "n": 23,
+  "text": {
+    "title": "Camera autofocus",
+    "where": "A phone camera",
+    "principle": "Current is sent through a coil wound around the lens barrel, and the magnets push it back and forth. The lens stops where the force of the coil and the force of the leaf springs are equal.",
+    "easy": "To take a sharp picture of a close object, the lens has to move farther from the sensor. When current flows through the coil around the lens barrel, the magnets push the lens, just like in a speaker. In this model, the stronger the current, the farther the lens moves from the sensor, and it stops where the force of the leaf springs matches the force of the coil.",
+    "parts": ["Lens barrel", "Coil", "Magnet", "Leaf spring", "Image sensor"],
+    "aka": "Voice coil motor (VCM), autofocus (AF)",
+    "why": "The inside of a phone is cramped, so it is hard to fit a big motor and gears. With a coil and magnets you can push the lens directly. Thin leaf springs hold the lens while still letting it move back and forth.",
+    "ask": [
+      {
+        "q": "If the camera is focused on a faraway mountain and you take a picture of a nearby flower, why is it blurry?",
+        "a": "The place where the light from the flower comes together is behind the sensor. So on the sensor the light is not one point but spreads into a wide circle."
+      },
+      {
+        "q": "In this model, if you reduce the current in the coil, which way does the lens go?",
+        "a": "It goes toward the sensor. When the force of the coil gets smaller, the leaf springs pull the lens back."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "가까운 꽃과 먼 산을 번갈아 찍어요. 화면 속 사진이 흐려졌다 또렷해지는 것을 보세요.": "The camera takes pictures of a nearby flower and a faraway mountain in turn. Watch the picture on the screen go blurry and then sharp.",
+    "빛 모으기": "Gathering light",
+    "빛이 모이는 점과 센서를 비교하세요. 가까운 꽃을 찍을 때 렌즈가 센서에서 멀어져요.": "Compare the point where the light comes together with the sensor. When it shoots the nearby flower, the lens moves away from the sensor.",
+    "힘의 균형": "Balance of forces",
+    "멈춘 자리에서는 코일의 힘과 판 용수철의 힘이 같아요. 두 화살표의 길이를 비교하세요.": "At the place where it stops, the force of the coil and the force of the leaf springs are equal. Compare the lengths of the two arrows."
+  },
+  "controls": {
+    "거리": "Distance",
+    "가까이": "Near",
+    "가운데": "Middle",
+    "멀리": "Far"
+  },
+  "tags": {
+    "가까운 꽃": "Nearby flower",
+    "뒤쪽 판 용수철": "Rear leaf spring",
+    "렌즈": "Lens",
+    "렌즈 통": "Lens barrel",
+    "빛이 모이는 점": "Point where light meets",
+    "아주 먼 산에서 온 빛": "Light from a far mountain",
+    "앞쪽 판 용수철": "Front leaf spring",
+    "이미지 센서": "Image sensor",
+    "자석(안쪽 N)": "Magnet (inner N)",
+    "찍힌 모습": "Captured picture",
+    "카메라 앞 구멍": "Camera front opening",
+    "코일": "Coil",
+    "코일이 받는 힘": "Force on the coil",
+    "판 용수철의 힘": "Force of leaf spring"
+  },
+  "notes": {
+    "찍는 물체": "Object being shot",
+    "사진": "Picture",
+    "코일의 전류": "Current in the coil",
+    "렌즈가 앞으로 나온 거리": "Distance the lens moved forward",
+    "물체까지 거리": "Distance to the object",
+    "조작": "Controls",
+    "두 힘": "The two forces"
+  },
+  "phrases": {
+    "가까운 꽃": "Nearby flower",
+    "또렷함": "Sharp",
+    "가까운 물체의 빛은 더 멀리 가야 모여요. 그래서 렌즈를 센서에서 멀리 옮겨 빛이 센서 위에 모이게 해요.": "Light from a nearby object has to travel farther before it comes together. So the lens is moved away from the sensor so that the light comes together on the sensor.",
+    "카메라를 ≈20배로 그리고, 렌즈의 움직임은 더 크고 느리게 그렸어요. 실제 꽃은 이 비율보다 훨씬 멀리 있어요. 다 치운 꽃은 먼 산에서 온 빛과 헷갈리지 않게 숨겼어요.": "The camera is drawn ≈20 times bigger, and the lens movement is drawn larger and slower. A real flower would be much farther away than this scale shows. A flower that has been moved away completely is hidden so that it is not confused with the light from the far mountain.",
+    "여러 장의 렌즈를 한 장으로 줄였어요. 물체의 한 점에서 온 빛만 그리고, 사진은 바로 세워 보여 줘요.": "Several lenses are reduced to one. Only the light from one point of the object is drawn, and the picture is shown upright.",
+    "전류가 없을 때 렌즈가 가운데에 있는 제품도 있어요. 초점을 찾으며 앞뒤로 움직이는 과정은 뺐어요.": "In some products the lens sits in the middle when there is no current. The process of moving back and forth to search for focus is left out.",
+    "물체를 바꾸는 중": "Changing the object",
+    "기다림": "Waiting",
+    "아주 먼 산": "Very far mountain",
+    "흐림": "Blurry",
+    "아주 멀리(끝없이 멀리)": "Very far (endlessly far)",
+    "물체까지 거리를 바꾸면 빛이 모이는 자리가 달라져 사진이 먼저 흐려져요. 그러면 제어가 코일의 전류를 바꾸고, 코일의 힘과 판 용수철의 힘이 같아지는 자리에서 렌즈가 멈춰요. 이 모형에서는 물체가 가까울수록 전류를 크게 해요. 꽃은 바닥 밖으로 멀어지면 숨기고 빛만 그렸어요.": "When the distance to the object changes, the place where the light comes together changes, so the picture first goes blurry. Then the controller changes the current in the coil, and the lens stops at the place where the force of the coil and the force of the leaf springs become equal. In this model, the closer the object, the larger the current. When the flower moves out beyond the base, it is hidden and only the light is drawn.",
+    "꽃보다 멀리 있는 물체": "An object farther than the flower",
+    "가장 가까운 꽃의": "Equal to",
+    ".0배": ".0 times the distance of the nearest flower",
+    ".1배": ".1 times the distance of the nearest flower",
+    ".2배": ".2 times the distance of the nearest flower",
+    ".3배": ".3 times the distance of the nearest flower",
+    ".4배": ".4 times the distance of the nearest flower",
+    ".5배": ".5 times the distance of the nearest flower",
+    ".6배": ".6 times the distance of the nearest flower",
+    ".7배": ".7 times the distance of the nearest flower",
+    ".8배": ".8 times the distance of the nearest flower",
+    ".9배": ".9 times the distance of the nearest flower",
+    "둘 다 0": "Both 0",
+    "전류를 바꾸면 코일의 힘과 판 용수철의 힘이 맞는 자리도 바뀌어요. 렌즈의 무게는 아주 작다고 보았어요.": "When you change the current, the place where the force of the coil and the force of the leaf springs match changes too. The weight of the lens is assumed to be very small.",
+    "크기가 같고 방향은 반대": "Same size, opposite direction"
+  }
+}

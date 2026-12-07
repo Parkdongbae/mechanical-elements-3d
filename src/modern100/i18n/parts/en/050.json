@@ -1,0 +1,88 @@
+{
+  "n": 50,
+  "text": {
+    "title": "Helicopter swashplate",
+    "where": "Right below the rotor of a helicopter",
+    "principle": "When the plate that does not spin is tilted, the plate that spins with the rotor tilts too. The angle of each blade grows and shrinks once every turn, and the disk the blades sweep tilts the way you want.",
+    "easy": "Under the upper plate that spins with the blades, there is a lower plate that does not spin. When you tilt the lower plate, the upper plate tilts too, and rods change the angle of the blades once every turn. The blade rises fastest where its angle is largest. It reaches its highest point a little later in the turn, so one side of the disk the blades sweep gets lower. The force of the tilted rotor then moves the helicopter in that direction.",
+    "parts": [
+      "Lower plate (does not spin)",
+      "Upper plate (spins along)",
+      "Control rods",
+      "Blade angle rods",
+      "Blade angle horns",
+      "Rotor blades",
+      "Center shaft",
+      "Scissor link",
+      "Anti-spin slot"
+    ],
+    "aka": "Swashplate, cyclic pitch (changing the blade angle once every turn), collective pitch (changing the angle of all blades together)",
+    "why": "Tilting the whole fast-spinning shaft would mean moving a big machine. A swashplate moves a small plate with control rods that do not spin, and this changes the angle of the spinning blades. The control rods do not have to circle around with the blades.",
+    "ask": [
+      {
+        "q": "When the plate is tilted forward, the blade angle is largest on the left. Why is the left side of the disk not the highest?",
+        "a": "The blade rises fastest there, but it has not reached its highest point yet. In this model, it is highest at the back, a quarter turn later."
+      },
+      {
+        "q": "If you raise the whole plate without tilting it, what happens to the angles of the two blades?",
+        "a": "Both blade angles grow by the same amount. The plate is level, so the angle does not change during one turn."
+      }
+    ]
+  },
+  "stages": {
+    "원판과 힘": "Disk and force",
+    "판을 앞으로 기울이면 날개가 지나는 원판도 앞으로 기울어요. 기체는 설명용 받침에 고정했어요.": "When you tilt the plate forward, the disk the blades sweep tilts forward too. The helicopter body is fixed to a stand for the explanation.",
+    "판과 막대": "Plates and rods",
+    "돌지 않는 판과 함께 도는 판을 비교하세요. 막대가 두 날개의 각을 차례로 바꿔요.": "Compare the plate that does not spin with the plate that spins along. The rods change the angles of the two blades in turn.",
+    "1/4바퀴 차이": "Quarter-turn difference",
+    "왼쪽에서 각이 가장 크지만, 1/4바퀴 뒤 뒤쪽에서 가장 높아요. 초록 원판을 보세요.": "The angle is largest on the left, but the blade is highest a quarter turn later, at the back. Look at the green disk."
+  },
+  "controls": {
+    "앞으로 기울인 판의 각": "Angle of the plate tilted forward",
+    "위로 올린 판의 높이": "Height of the plate raised up",
+    "수평": "Level",
+    "앞으로 기울이기": "Tilt forward",
+    "모두 올리기": "Raise all"
+  },
+  "tags": {
+    "1/4바퀴 더 돌기": "Quarter turn more",
+    "가위 연결": "Scissor link",
+    "가장 낮은 자리": "Lowest spot",
+    "가장 높이 올라간 자리": "Highest spot",
+    "각이 가장 큰 자리": "Spot with the largest angle",
+    "공기가 날개를 미는 힘": "Air's push on the blades",
+    "기울임 판": "Swashplate",
+    "꼬리 날개": "Tail rotor",
+    "날개 각도 막대": "Blade angle rod",
+    "날개 각도 뿔": "Blade angle horn",
+    "돌림 막이 홈": "Anti-spin slot",
+    "아래 판(돌지 않음)": "Lower plate (not spinning)",
+    "위 판(함께 돎)": "Upper plate (spinning)",
+    "조종 막대": "Control rod",
+    "회전 날개": "Rotor blade",
+    "회전축": "Rotor shaft"
+  },
+  "notes": {
+    "판의 기울기": "Plate tilt",
+    "판 높이": "Plate height",
+    "파란 날개의 각": "Angle of the blue blade",
+    "주황 날개의 각": "Angle of the orange blade",
+    "파란 날개의 위아래 움직임": "Up-and-down motion of the blue blade",
+    "가장 높은 자리": "Highest spot"
+  },
+  "phrases": {
+    "거의 멈춤": "Almost still",
+    "원판을 앞으로 기울이면 공기가 회전 날개를 미는 힘도 앞으로 기울어요. 그 힘으로 헬리콥터를 앞으로 움직일 수 있어요. 여기서는 원판만 기울였어요.": "When the disk tilts forward, the force of the air pushing on the rotor blades tilts forward too. That force can move the helicopter forward. Here only the disk is tilted.",
+    "판의 기울기와 날개 각을 크게 했어요. 실제로는 훨씬 빨리 돌며, 날개가 휘고 함께 올라가는 움직임도 있어요. 날개 수와 연결 모양은 헬리콥터마다 달라요. 자동으로 판을 기울이는 짧은 순간에도 원판은 새로 자리 잡은 모양으로 보여요.": "The plate tilt and the blade angles are drawn large. In real life the rotor spins much faster, and the blades also bend and flap up together. The number of blades and the shape of the links differ from helicopter to helicopter. Even in the short moment when the plate is tilted automatically, the disk is shown in its new settled shape.",
+    "앞을 +x, 위에서 보아 시계 반대 방향으로 돈다고 정했어요. 시소처럼 움직이는 이 모형은 90°이지만, 다른 헬리콥터는 이보다 작은 것도 있어요. 자이로 세차만으로 모두 설명할 수는 없어요.": "The front is set as +x, and the rotor is set to turn counterclockwise seen from above. This seesaw-type model is 90°, but other helicopters can have a smaller angle. Gyroscopic precession alone cannot explain everything.",
+    "기체는 받침에 고정했어요. 실제로는 원판이 먼저 기운 뒤 기체도 움직이거나 기울 수 있어요. 주축을 엔진으로 돌리면 몸통은 반대쪽으로 돌려는 힘을 받고, 꼬리 날개가 이를 막아요. 작은 판은 막대 둘로 줄여 그렸어요. 노란 둥근 화살표는 엔진이 축을 돌리는 방향이에요.": "The helicopter body is fixed to the stand. In real life, the disk tilts first, and then the body can also move or tilt. When the engine turns the main shaft, the body gets a force trying to turn it the opposite way, and the tail rotor stops this. The small plate is drawn with two rods to keep it simple. The yellow round arrow shows the direction the engine turns the shaft.",
+    "내려가는 중": "Going down",
+    "올라가는 중": "Going up",
+    "아래 판은 돌지 않고, 위 판은 축과 함께 돌아요. 길이가 같은 막대가 판의 높이를 날개 각으로 바꿔요. 판을 기울이면 위치마다 각이 바뀌고, 판 전체를 올리면 두 날개의 각이 함께 커져요.": "The lower plate does not spin, and the upper plate spins with the shaft. Rods of the same length turn the height of the plate into the blade angle. If you tilt the plate, the angle changes with position, and if you raise the whole plate, the angles of both blades grow together.",
+    "위 판은 가위 연결로 돌고, 아래 판은 홈에 끼운 핀 때문에 돌지 않아요. 베어링과 작동 장치의 속은 단순하게 바꿨어요. 노란 둥근 화살표는 축이 도는 방향, 연두 화살표는 조종 막대가 움직이는 방향이에요(힘의 크기가 아니에요).": "The upper plate is turned by the scissor link, and the lower plate does not spin because of a pin in a slot. The bearings and the inside of the actuators are simplified. The yellow round arrow shows the direction the shaft turns, and the light green arrow shows the direction the control rod moves (not the size of a force).",
+    "날개 높이가 모두 같음": "All blades at the same height",
+    "날개 각이 가장 큰 왼쪽에서 날개가 가장 빠르게 올라가요. 시소처럼 움직이는 이 모형에서는 1/4바퀴 뒤 뒤쪽에서 가장 높아요. 그래서 원판은 앞이 낮게 기울어요.": "On the left, where the blade angle is largest, the blade rises fastest. In this seesaw-type model, it is highest at the back, a quarter turn later. So the disk tilts with its front lower.",
+    "노란 호는 1/4바퀴를 나타내고, 날개의 실제 길은 초록 원판이에요. 파랑·주황 세로 화살표는 뜨는 힘이 아니라 날개가 오르내리는 빠르기예요. 위쪽 노란 둥근 화살표는 축이 도는 방향이에요.": "The yellow arc shows a quarter turn, and the real path of the blades is the green disk. The blue and orange vertical arrows are not lift. They show how fast the blades move up and down. The yellow round arrow at the top shows the direction the shaft turns.",
+    "각이 가장 큰 자리보다 90° 뒤": "90° after the spot with the largest angle"
+  }
+}

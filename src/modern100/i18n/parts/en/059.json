@@ -1,0 +1,96 @@
+{
+  "n": 59,
+  "text": {
+    "title": "Three-arm spider robot",
+    "where": "Factory robots that quickly pick up and move snacks and medicine",
+    "principle": "Three motors fixed at the top move light arms to set the position of the lower plate, and three pairs of parallelograms pointing in different directions together stop the plate from turning.",
+    "easy": "The heavy motors are fixed at the top, and only the light arms and the lower plate move. When the moving parts are light, they can move fast and stop easily. If you change the angles of the three upper arms together, the lower plate goes where you want. Three pairs of parallel bars together keep the plate from turning or tilting.",
+    "parts": [
+      "Fixed top plate",
+      "Three fixed motors",
+      "Three upper arms",
+      "Three pairs of parallel lower arms",
+      "Ball joints",
+      "Moving lower plate and suction cup"
+    ],
+    "aka": "Delta robot, parallel robot, parallelogram lower arms",
+    "why": "A robot that carries a motor at every joint must move the weight of the motors too. A three-arm robot fixes the heavy motors at the top, so the moving parts can be light. But it can move only where all three arms can reach.",
+    "ask": [
+      {
+        "q": "How are the angles of the three upper arms different when the lower plate goes straight up and when it goes to the right?",
+        "a": "When it goes straight up from the center, the three angles change by the same amount. When it goes to the right, the three angles become different from each other."
+      },
+      {
+        "q": "Why can't just one pair of parallel lower arms stop all the turning of the lower plate?",
+        "a": "One pair stops turning in only one direction. You need three pairs pointing in different directions to stop all three directions."
+      }
+    ]
+  },
+  "stages": {
+    "집어 옮기기": "Pick and place",
+    "위의 무거운 모터는 고정돼 있어요. 가벼운 팔과 아래 판만 움직여 과자를 옮겨요.": "The heavy motors at the top are fixed. Only the light arms and the lower plate move to carry the snack.",
+    "세 윗팔": "Three upper arms",
+    "아래 판을 옮겨 보세요. 한쪽으로 갈 때 세 윗팔의 각은 서로 어떻게 달라지나요?": "Try moving the lower plate. When it goes to one side, how do the angles of the three upper arms become different from each other?",
+    "나란한 세 쌍": "Three parallel pairs",
+    "같은 색 가로 막대를 비교해 보세요. 세 쌍이 함께 아래 판의 회전을 막아요.": "Compare the crossbars of the same color. The three pairs together stop the lower plate from turning."
+  },
+  "controls": {
+    "좌우로 옮긴 아래 판(오른쪽 +)": "Lower plate moved sideways (right is +)",
+    "높이 올린 아래 판(가장 낮은 곳 = 0)": "Lower plate raised (lowest place = 0)",
+    "앞뒤로 옮긴 아래 판(앞 +)": "Lower plate moved front or back (front is +)",
+    "가운데": "Center",
+    "오른쪽": "Right",
+    "왼쪽": "Left",
+    "아래로": "Down",
+    "위로": "Up"
+  },
+  "tags": {
+    "고정된 모터": "Fixed motor",
+    "공 관절": "Ball joint",
+    "과자": "Snack",
+    "나란한 아랫팔 한 쌍": "Pair of parallel lower arms",
+    "뒤쪽 윗팔": "Back upper arm",
+    "오른쪽 윗팔": "Right upper arm",
+    "왼쪽 윗팔": "Left upper arm",
+    "움직이는 아래 판": "Moving lower plate",
+    "위 고정 판": "Fixed top plate",
+    "윗팔": "Upper arm",
+    "주황 팔꿈치 막대": "Orange elbow bar",
+    "초록 팔꿈치 막대": "Green elbow bar",
+    "파란 팔꿈치 막대": "Blue elbow bar",
+    "흡착 컵": "Suction cup"
+  },
+  "notes": {
+    "지금 하는 일": "What it is doing now",
+    "조작 칸": "Controls",
+    "아래 판의 기울기": "Tilt of lower plate",
+    "뒤쪽 윗팔": "Back upper arm",
+    "오른쪽 윗팔": "Right upper arm",
+    "왼쪽 윗팔": "Left upper arm",
+    "판의 높이(조작 범위)": "Plate height (control range)",
+    "조작 중": "Being set",
+    "막은 회전의 방향": "Directions of turning stopped"
+  },
+  "phrases": {
+    "집으러 내려감": "Going down to pick up",
+    "이 단계는 과자를 옮기는 시범이라 조작 값을 쓰지 않아요. 두 번째·세 번째 단계에서 아래 판을 직접 옮겨 보세요.": "This step is a demonstration of carrying a snack, so it does not use the control values. Move the lower plate yourself in the “Three upper arms” and “Three parallel pairs” steps.",
+    "모터를 위에 고정하면 움직이는 부분의 무게를 줄일 수 있어요. 가벼운 부분은 빠르게 움직이고 멈추기 쉬워요. 모터 셋이 함께 판의 자리를 정해요.": "Fixing the motors at the top reduces the weight of the moving parts. Light parts can move fast and stop easily. The three motors together set the position of the plate.",
+    "실제 로봇은 매우 빠르게 움직일 수 있어서 이 모형보다 빠르게 보여요. 움직이는 로봇 가까이 가면 부딪히거나 낄 수 있어 위험해요. 안전 울타리나 덮개 안에 들어가지 마세요.": "A real robot can move very fast, so it looks faster than this model. It is dangerous to go near a moving robot, because you can be hit or caught. Do not go inside the safety fence or cover.",
+    "공 관절을 크게 그리고 모터의 속과 안전 장치를 생략했어요. 팔의 재료와 이음은 제품마다 달라요.": "The ball joints are drawn big, and the inside of the motors and the safety devices are left out. The arm material and the joints differ from product to product.",
+    "컵 속의 공기를 빼면 바깥 공기가 과자를 눌러 붙여요. 컵이 잡아당기는 것은 아니에요. 공기관은 생략하고, 되풀이하려고 옮긴 과자를 다시 처음 자리로 옮겨요.": "When the air inside the cup is removed, the outside air presses the snack onto it. The cup does not pull. The air tube is left out, and to repeat the motion, the snack that was moved is carried back to its first place.",
+    "컵을 과자에 댐": "Touching the cup to the snack",
+    "들어 올림": "Lifting",
+    "옆으로 옮김": "Moving sideways",
+    "놓으러 내려감": "Going down to put it down",
+    "과자를 놓음": "Putting down the snack",
+    "다시 올라감": "Going up again",
+    "똑바로 위나 아래로 갈 때는 세 윗팔의 각이 같아요. 옆으로 가면 세 각이 달라져요. 로봇은 판이 갈 자리에서 세 각을 계산해요.": "When the plate goes straight up or down, the three upper arm angles are the same. When it goes sideways, the three angles become different. The robot works out the three angles from the place where the plate will go.",
+    "윗팔의 각은 수평보다 아래로 내려간 각이에요. −는 수평보다 위로 올라갔다는 뜻이에요. 세 팔은 120°씩 다른 방향에 있어요.": "The upper arm angle is the angle below horizontal. A − sign means it is above horizontal. The three arms point in directions 120° apart.",
+    "좌우": "Side",
+    "높이": "Height",
+    "앞뒤": "Front-back",
+    "쌍마다 다른 방향, 세 쌍이 함께 세 방향": "A different direction for each pair, three pairs together cover three directions",
+    "한 쌍은 한 방향의 회전만 막아요. 서로 다른 방향의 세 쌍이 함께 세 방향의 회전을 막아요. 그래서 판은 돌거나 기울지 않고 자리만 바뀌어요.": "One pair stops turning in only one direction. Three pairs in different directions together stop turning in three directions. So the plate does not turn or tilt, and only its position changes.",
+    "판의 회전을 막는 것과 판의 자리를 바꾸는 것은 다른 일이에요. 어떤 제품은 물건의 방향을 바꾸려고 네 번째 축을 더 써요.": "Stopping the plate from turning and changing the position of the plate are different jobs. Some products add a fourth axis to change the direction of the object."
+  }
+}

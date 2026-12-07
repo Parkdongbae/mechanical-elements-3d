@@ -1,0 +1,82 @@
+{
+  "n": 47,
+  "text": {
+    "title": "Pantograph of an electric train",
+    "where": "The arm on the roof of a train or high-speed train that touches the overhead wire",
+    "principle": "A folding arm is pushed up by a spring or by air. When the wire height changes, the contact strip follows the wire and keeps touching it with a nearly steady force.",
+    "easy": "An electric train gets power from the wire overhead. When the height of the wire changes, the jointed arm folds or stretches. In this model, a spring turns the lower arm and pushes the contact strip toward the wire. The touching force is not exactly the same, but it does not change much. The current goes through the wire and the arm into the train, and returns through the wheels and the rails.",
+    "parts": [
+      "Lower arm",
+      "Upper arm",
+      "Connecting rod",
+      "Head crossbar",
+      "Contact strip",
+      "Pop-up spring",
+      "Insulating base",
+      "Wire"
+    ],
+    "aka": "Pantograph (current collector), single-arm pantograph, collector strip (contact strip), catenary (the wire above the train), return current path",
+    "why": "A rod of fixed height cannot keep touching a wire whose height changes. A folding arm follows the wire height by the force of a spring. If the touching force is too small, the strip loses contact, and if it is too large, it can wear out fast. So touching with the right force is important.",
+    "ask": [
+      {
+        "q": "If the wire is not hung in a zigzag, how would the contact strip wear?",
+        "a": "On a straight line, the wire keeps touching the same spot on the strip, and that spot can wear out fast. If the wire zigzags, the touching spot moves left and right."
+      },
+      {
+        "q": "Why would it be dangerous to join the arm and the train roof with a metal base instead of an insulating base?",
+        "a": "Because electricity could flow into the roof and the metal body of the train too. The insulating base keeps the current from flowing outside its set path."
+      }
+    ]
+  },
+  "stages": {
+    "전류의 길": "Current path",
+    "노란 점을 따라가 보세요. 전선과 팔을 지난 전류가 어느 부품으로 돌아가나요?": "Follow the yellow dots. After passing through the wire and the arm, which part does the current return through?",
+    "팔과 용수철": "Arms and spring",
+    "전선의 높이를 바꿔 보세요. 두 팔이 함께 접히고 펴져도 판이 계속 닿아요.": "Change the height of the wire. Even as the two arms fold and stretch together, the strip keeps touching.",
+    "닿는 곳": "Contact spot",
+    "빨간 점이 좌우로 움직여요. 전선을 왜 똑바로 매달지 않았을까요?": "The red dot moves left and right. Why is the wire not hung straight?"
+  },
+  "controls": {
+    "전선의 높이(가장 낮은 곳 = 0, 가장 높은 곳 = 100)": "Wire height (lowest = 0, highest = 100)",
+    "낮게": "Low",
+    "가운데": "Middle",
+    "높게": "High"
+  },
+  "tags": {
+    "닿는 판": "Contact strip",
+    "레일": "Rail",
+    "머리 수평 막대": "Head crossbar",
+    "밀어 올리는 용수철": "Pop-up spring",
+    "바퀴": "Wheel",
+    "아래 팔": "Lower arm",
+    "용수철이 당기는 힘": "Pull of the spring",
+    "위 팔": "Upper arm",
+    "이음 막대": "Connecting rod",
+    "전기 장치와 모터": "Electrical gear and motor",
+    "전선": "Wire",
+    "전선이 스치는 구간": "Where the wire slides",
+    "절연 받침": "Insulating base",
+    "지금 닿는 곳": "Touching now",
+    "집전 팔": "Pantograph arm",
+    "판이 전선을 미는 힘": "Strip's push on wire"
+  },
+  "notes": {
+    "전선의 높이(모형)": "Wire height (model)",
+    "용수철의 길이(가장 길 때 = 100%)": "Spring length (longest = 100%)",
+    "판이 위로 미는 힘(가운데 높이 = 100%)": "Upward push of the strip (middle height = 100%)",
+    "지금 닿는 곳": "Touching now"
+  },
+  "phrases": {
+    "노란 점은 전류의 방향이에요. 전류는 전선에서 팔과 차 안을 지나 바퀴와 레일로 이어져요. 지붕과 팔 사이의 절연 받침은 다른 길로 전류가 흐르지 않게 막아요.": "The yellow dots show the direction of the current. The current goes from the wire through the arm and the train to the wheels and the rails. The insulating base between the roof and the arm keeps the current from flowing along other paths.",
+    "높은 전압의 전선은 만지지 않아도 아주 위험해요. 가까이 가기만 해도 전기가 공기를 건너와 크게 다치거나 목숨을 잃을 수 있어요. 열차 지붕과 전선에 가까이 가지 마세요. 떨어진 전선에도 가까이 가지 말고 어른과 관계 기관에 알려요.": "A high-voltage wire is very dangerous even if you do not touch it. If you only get close, electricity can jump through the air and you could be badly hurt or die. Do not go near train roofs or wires. Also stay away from a fallen wire, and tell an adult and the authorities.",
+    "점은 직류의 + 쪽에서 − 쪽으로 가는 방향이에요. 전자는 반대쪽으로 움직여요. 교류에서는 전류의 방향이 계속 바뀌지만 이어진 전기 길은 필요해요. 점의 빠르기와 차 안의 회로는 실제와 달라요.": "The dots show the direction from the + side to the − side of a direct current. Electrons move the opposite way. In alternating current the direction keeps changing, but a connected electric path is still needed. The speed of the dots and the circuit inside the train differ from real life.",
+    "차의 보는 쪽을 자르고, 화면 왼쪽 바퀴로 가는 길만 보였어요. 다른 바퀴와 레일로도 전류가 나뉘어 돌아가요. 변전소와 전선을 매다는 줄은 생략했어요.": "The side of the train facing you is cut away, and only the path to the wheel on the left of the screen is shown. The current also splits and returns through the other wheels and rails. The substation and the cables that hang the wire are left out.",
+    "용수철은 아래 팔을 돌려 판을 위로 밀어요. 두 팔이 펴질 때 용수철의 힘과 지레의 길이가 함께 바뀌어, 판이 미는 힘이 크게 달라지지 않아요.": "The spring turns the lower arm and pushes the strip up. When the two arms stretch, the force of the spring and the length of the lever change together, so the push of the strip does not change much.",
+    "가운데 높이에서 판이 위로 미는 힘을 100%로 정했어요. 모형의 팔 무게는 넣고 흔들림과 마찰은 뺐어요. 실제 힘은 차마다 다르고 달리는 동안 바뀌어요.": "The upward push of the strip at the middle height is set as 100%. The weight of the model's arms is included, but shaking and friction are left out. The real force differs from train to train and changes while it runs.",
+    "뒤쪽": "Rear",
+    "전선은 판 위를 좌우로 지나가요. 여러 곳에 나눠 닿아서 판의 한곳만 빨리 닳는 일을 줄여요.": "The wire slides left and right across the strip. It touches at many spots, so one spot on the strip does not wear out quickly.",
+    "전선이 좌우로 움직이는 거리를 크게 그렸어요. 닿는 판은 바꿔 쓰는 부품이에요. 판과 전선의 재료와 모양은 차와 선로에 따라 달라요.": "The distance the wire moves left and right is drawn large. The contact strip is a part that gets replaced. The material and shape of the strip and the wire depend on the train and the line.",
+    "가운데": "Middle",
+    "앞쪽": "Front"
+  }
+}

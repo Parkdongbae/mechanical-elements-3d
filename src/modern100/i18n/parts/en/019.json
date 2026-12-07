@@ -1,0 +1,68 @@
+{
+  "n": 19,
+  "text": {
+    "title": "Child-resistant cap",
+    "where": "A medicine bottle or detergent bottle cap that opens only when you press down and turn",
+    "principle": "If you just turn it to open, the outer cap rides over the slanted teeth and spins freely. If you press down and turn, the straight catch tabs lock together and the inner cap turns along with it.",
+    "easy": "The cap has two layers, an outer cap and an inner cap. If you just turn it to open, the elastic pawl of the outer cap rides over the slanted teeth with a clicking sound and spins freely. If you press down hard, separate straight catch tabs engage the inner cap, so when you turn, the inner cap is unscrewed together with the outer cap. Pressing and turning at the same time is hard for a small child. But a child can still open it, so keep it out of reach.",
+    "parts": ["Outer cap", "Inner cap", "Elastic pawl", "Slanted teeth", "Straight catch tab", "Bottle thread"],
+    "aka": "Push-down-and-turn safety cap, CR cap (child-resistant packaging)",
+    "why": "An ordinary screw cap opens just by turning, so even a small child can open it easily. This cap needs pressing and turning together, so it is hard for a small child to open. But to close it you just turn it, so an adult can close it quickly after use.",
+    "ask": [
+      {
+        "q": "You have to press to open it, so why don't you have to press to close it?",
+        "a": "When you turn it in the closing direction, the tip of the elastic pawl catches on the straight face of a tooth. In the opening direction the teeth are slanted, so the pawl rides over them."
+      },
+      {
+        "q": "If you turn it one full turn in the opening direction without pressing, how far does the cap rise?",
+        "a": "The outer cap only wobbles up and down. It is not unscrewed from the bottle and does not rise, because the inner cap does not turn, so the thread does not move either."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "흰 줄과 높이를 보세요. 그냥 열려고 돌리면 헛돌고, 누르고 돌려야 위로 풀려요.": "Look at the white line and the height. If you just turn to open, it spins freely. You have to press and turn for it to unscrew upward.",
+    "속 보기": "Look inside",
+    "파란 속 뚜껑이 언제 함께 도는지 보세요. 닫을 때는 누르지 않아도 함께 돌아요.": "Watch when the blue inner cap turns along. When closing, it turns along even without pressing.",
+    "톱니 확대": "Teeth close-up",
+    "초록 받침은 비스듬한 톱니를 타고 넘어요. 누르면 붉은 걸림 돌기가 남색 기둥을 밀어요.": "The green pawl rides over the slanted teeth. When you press, the red catch tab pushes the dark blue post."
+  },
+  "controls": {},
+  "tags": {
+    "걸림 기둥": "Catch post",
+    "겉 뚜껑": "Outer cap",
+    "겉 뚜껑의 흰 줄": "White line on outer cap",
+    "깊은 걸림 돌기": "Deep catch tab",
+    "병": "Bottle",
+    "병 나사": "Bottle thread",
+    "병의 노란 줄": "Yellow line on bottle",
+    "비스듬한 톱니": "Slanted teeth",
+    "빠짐막이 턱": "Retaining ledge",
+    "속 뚜껑": "Inner cap",
+    "탄성 받침": "Elastic pawl"
+  },
+  "notes": {
+    "겉 뚜껑이 돈 각": "Angle the outer cap turned",
+    "속 뚜껑이 닫힌 자리에서 돈 수": "Turns of inner cap from closed position",
+    "올라간 높이": "Height raised",
+    "누름": "Pressing"
+  },
+  "phrases": {
+    "바퀴": "turns",
+    "피치의": "Share of the thread pitch:",
+    "안 누름": "Not pressing",
+    "닫힌 채 쉼": "Resting closed",
+    "그냥 열려고 돌리면 겉 뚜껑만 헛돌아요. 누르고 돌리면 속 뚜껑이 함께 돌면서 나사를 따라 올라가요. 올라간 높이는 피치(나사 한 바퀴의 높이) × 속 뚜껑이 돈 수예요.": "If you just turn to open, only the outer cap spins freely. If you press and turn, the inner cap turns along and rises along the thread. The height raised = pitch (the height of one turn of the thread) × the number of turns of the inner cap.",
+    "어린이 보호 뚜껑도 아이가 열 수 있어요. 약과 세제는 꼭 어린이의 손과 눈이 닿지 않는 곳에 두세요.": "A child can open even a child-resistant cap. Always keep medicine and detergent out of the reach and sight of children.",
+    "크게 확대하고 톱니와 나사 피치를 키웠어요. 톱니 등의 수는 예이고, 움직임은 느려요. 여는 장면은 한 바퀴만 보였어요. 눌러도 돌기가 기둥 위에 걸리면, 조금 돌려 자리를 맞춰야 해요.": "It is greatly enlarged, and the teeth and the thread pitch are drawn bigger. The number of teeth and so on are examples, and the motion is slow. The opening scene shows only one turn. If you press and the tab lands on top of a post, you have to turn a little to line it up.",
+    "누르고 여는 구조는 제품마다 달라요. 여기서는 비스듬한 톱니와 곧은 걸림 돌기의 일을 나눈 뚜껑을 골랐어요. 속 보기는 앞쪽 옆벽을 잘라 그렸어요.": "The press-and-open structure differs from product to product. Here, a cap was chosen that splits the jobs between the slanted teeth and the straight catch tabs. The “Look inside” view is drawn with the front side wall cut away.",
+    "헛도는 중": "Spinning freely",
+    "누르는 중": "Pressing",
+    "꾹 누름": "Pressed hard",
+    "누르고 여는 중": "Pressing and opening",
+    "손을 떼는 중": "Letting go",
+    "누르지 않고 닫는 중": "Closing without pressing",
+    "누르지 않고 닫을 때는 탄성 받침의 끝이 톱니의 곧은 면에 걸려서 속 뚜껑도 함께 돌아요. 나사는 누르고 열 때와 닫을 때만 움직여요.": "When you close it without pressing, the tip of the elastic pawl catches on the straight face of a tooth, so the inner cap turns along too. The thread moves only when you open it while pressing and when you close it.",
+    "그냥 열려고 돌리면 받침이 비스듬한 면을 타고 넘어요. 누르면 비스듬한 톱니가 아니라 곧은 걸림 돌기가 기둥의 곧은 면을 밀어요. 그래서 미끄러지지 않고 힘을 전해요.": "If you just turn to open, the pawl rides over the slanted faces. If you press, it is not the slanted teeth but the straight catch tab that pushes the straight face of the post. So the force is passed on without slipping."
+  }
+}

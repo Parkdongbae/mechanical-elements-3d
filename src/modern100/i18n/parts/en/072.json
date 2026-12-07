@@ -1,0 +1,91 @@
+{
+  "n": 72,
+  "text": {
+    "title": "Forklift lifting mast",
+    "where": "Forklifts in warehouses and behind supermarkets",
+    "principle": "When the cylinder pushes up the chain wheel on the inner mast, the chain, which has one end fixed to the outer mast, lifts the fork twice as far as the cylinder moved, seen from the ground.",
+    "easy": "One side of the chain is tied to the outer mast, which does not move, and the other side is tied to the fork carriage. When the cylinder lifts the inner mast and the chain wheel by 10 cm, the fork rises 20 cm from the ground. It is like a movable pulley used the other way round. Two strands of chain pull the wheel down, so the cylinder needs a force about twice the weight of the load and the fork.",
+    "parts": [
+      "Outer mast",
+      "Inner mast",
+      "Oil cylinder",
+      "Chain and chain wheel",
+      "Fork and carriage",
+      "Pump and control valve"
+    ],
+    "aka": "Mast (lifting column), lift chain, chain wheel, single-acting hydraulic cylinder",
+    "why": "To lift the fork high with a cylinder directly, you would need a very long cylinder. With a moving chain wheel, a short cylinder can lift the fork twice as high. In return, the cylinder must give a force about twice the weight of the fork and the load.",
+    "ask": [
+      {
+        "q": "If the fixed end of the chain were tied to the inner mast too, would the fork rise twice as far when the inner mast goes up?",
+        "a": "No. Both ends of the chain and the wheel would rise together, so the fork would rise only as far as the inner mast."
+      },
+      {
+        "q": "Does the pump have to run when the fork is lowered?",
+        "a": "In this model it does not. The weight of the load, the fork and the inner mast pushes the oil out, and the control valve slows the speed."
+      }
+    ]
+  },
+  "stages": {
+    "짐 올리기": "Lifting a load",
+    "안 기둥이 올라가는 동안 포크를 보세요. 짐은 안 기둥보다 더 빨리 높이 올라가요.": "Watch the fork while the inner mast goes up. The load rises higher and faster than the inner mast.",
+    "두 배 거리": "Twice the distance",
+    "주황은 실린더, 파랑은 포크가 움직인 거리예요. 사슬의 왼쪽 끝은 바깥 기둥에 묶여 있어요.": "Orange is the distance the cylinder moved and blue is the distance the fork moved. The left end of the chain is tied to the outer mast.",
+    "기름과 힘": "Oil and force",
+    "기름이 어느 쪽으로 가는지 보세요. 하늘색 사슬 힘 두 개를 합한 길이는 빨간 힘과 같아요.": "Watch which way the oil goes. The two light blue chain forces added together are as long as the red force."
+  },
+  "controls": {
+    "실린더 올림 거리": "Cylinder lift distance",
+    "처음": "Start",
+    "가운데": "Center",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "균형추": "Counterweight",
+    "기름 실린더": "Oil cylinder",
+    "기름이 미는 힘": "Pushing force of the oil",
+    "기름통": "Oil tank",
+    "내림 조절 밸브": "Lowering control valve",
+    "바깥 기둥": "Outer mast",
+    "사슬 바퀴": "Chain wheel",
+    "사슬을 묶은 곳": "Chain anchor point",
+    "사슬이 당기는 힘": "Chain pulling force",
+    "실린더 이동": "Cylinder movement",
+    "안 기둥": "Inner mast",
+    "올림 밸브": "Lifting valve",
+    "짐": "Load",
+    "짐과 포크의 무게": "Weight of load and fork",
+    "펌프": "Pump",
+    "포크": "Fork",
+    "포크 받침": "Fork carriage",
+    "포크 이동": "Fork movement"
+  },
+  "notes": {
+    "포크가 올라간 거리": "Distance the fork rose",
+    "실린더가 움직인 거리": "Distance the cylinder moved",
+    "포크가 땅에서 움직인 거리": "Distance the fork moved from the ground",
+    "안 기둥에서 본 포크의 이동": "Fork movement seen from the inner mast",
+    "포크 : 실린더": "Fork : cylinder",
+    "하늘색 사슬 힘의 합 : 빨간 실린더 힘": "Sum of light blue chain forces : red cylinder force",
+    "빨간 실린더 힘 : 짐과 포크의 무게": "Red cylinder force : weight of load and fork"
+  },
+  "phrases": {
+    "멈춤": "Stopped",
+    "실린더가 안 기둥과 위의 사슬 바퀴를 올려요. 사슬의 고정된 쪽은 그대로이므로 포크는 두 배로 올라가요. 내려올 때는 무게가 실린더를 눌러요.": "The cylinder lifts the inner mast and the chain wheel on top. The fixed side of the chain stays where it is, so the fork rises twice as far. When it comes down, the weight presses on the cylinder.",
+    "올린 포크나 짐 아래에 들어가지 마세요. 포크 위에 타지 마세요. 떨어지거나 끼일 수 있어요. 작동하는 지게차에 가까이 가지 마세요.": "Do not go under a raised fork or load. Do not ride on the fork. You can fall or get caught. Do not go near a forklift that is working.",
+    "두 실린더를 쓰거나, 사슬을 실린더 몸통에 묶은 지게차도 있어요. 처음에 포크만 올라가고 뒤에 안 기둥이 올라가는 제품도 있어요.": "Some forklifts use two cylinders, or tie the chain to the cylinder body. In some products, only the fork rises at first and the inner mast rises later.",
+    "뒤쪽 균형추는 짐 때문에 앞으로 넘어지려는 돌림힘에 맞서요. 짐의 무게중심이 앞바퀴에서 멀수록 넘어지기 쉬우니 허용 무게를 줄여야 해요. 올리고 기울이는 움직임도 위험해질 수 있어요.": "The counterweight at the rear works against the torque that tries to tip the forklift forward because of the load. The farther the center of mass of the load is from the front wheels, the easier it is to tip over, so the allowed weight must be reduced. Lifting and tilting movements can also become dangerous.",
+    "짐을 올리는 중": "Lifting the load",
+    "무게가 기름을 밀어내는 중": "The weight is pushing the oil out",
+    "사슬의 전체 길이는 일정해요. 바퀴가 10 cm 올라가면 고정된 쪽은 10 cm 길어지고, 포크 쪽은 10 cm 짧아져요. 바퀴가 올라간 10 cm와 짧아진 10 cm를 합해 포크가 20 cm 올라가요.": "The total length of the chain is constant. When the wheel rises 10 cm, the fixed side gets 10 cm longer and the fork side gets 10 cm shorter. The 10 cm the wheel rose and the 10 cm that the chain got shorter add up, so the fork rises 20 cm.",
+    "한쪽 앞부분을 떼어 속을 보였어요. 두 실린더를 쓰거나, 사슬을 실린더 몸통에 묶은 지게차도 있어요. 처음에 포크만 올라가고 뒤에 안 기둥이 올라가는 제품도 있어요.": "A front part on one side is removed to show the inside. Some forklifts use two cylinders, or tie the chain to the cylinder body. In some products, only the fork rises at first and the inner mast rises later.",
+    "크기와 부품의 굵기는 실제와 달라요. 바퀴에 감긴 사슬의 핀 간격이 아주 조금 짧아 보여요. 기름이 들어오고 나가는 관은 2단계에서 이어서 봐요.": "The sizes and the thickness of the parts differ from real ones. The pin spacing of the chain wrapped on the wheel looks a tiny bit shorter. You can see the pipes where the oil comes in and goes out in the “Oil and force” step.",
+    "펌프가 기름을 넣는 중": "The pump is putting in oil",
+    "2 : 1(안 기둥·사슬의 무게와 마찰을 뺌)": "2 : 1 (weight and friction of the inner mast and chain left out)",
+    "양쪽 사슬을 합쳐 보면, 바퀴 앞뒤의 사슬 가닥은 각각 포크의 무게와 같은 힘으로 바퀴를 아래로 당겨요. 그래서 실린더는 그 두 힘의 합을 버텨요. 올릴 때는 펌프가 기름을 밀고, 내릴 때는 무게가 기름을 밀어내요.": "Putting both chains together, the chain strand on each side of the wheel pulls the wheel down with a force equal to the weight on the fork. So the cylinder holds the sum of those two forces. When lifting, the pump pushes the oil, and when lowering, the weight pushes the oil out.",
+    "가까운 쪽과 먼 쪽 사슬의 힘을 합쳐, 바퀴의 앞쪽과 뒤쪽에 하늘색 화살표를 하나씩 그렸어요. 안 기둥과 사슬의 무게, 마찰, 처음에 빨라지는 힘은 뺐어요. 실제로는 실린더가 더 큰 힘을 내야 해요. 기름은 빠르게 움직이는 점과 달리 관 전체에 차 있어요.": "The forces of the near chain and the far chain are added together, and one light blue arrow is drawn at the front and one at the back of the wheel. The weight of the inner mast and the chain, friction, and the force for speeding up at the start are left out. In real life the cylinder must give a larger force. Unlike the fast-moving dots, the oil fills the whole pipe.",
+    "기름의 길과 밸브를 단순하게 그렸어요. 안전 밸브와 빠르기를 맞추는 밸브의 자리는 제품마다 달라요.": "The oil path and the valves are drawn in a simple way. The positions of the safety valve and the valve that sets the speed differ from product to product.",
+    "무게를 받치며 멈춤": "Stopped while holding the weight",
+    "다음 동작을 기다리는 중": "Waiting for the next movement"
+  }
+}

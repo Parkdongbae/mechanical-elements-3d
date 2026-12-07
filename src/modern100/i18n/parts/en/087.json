@@ -1,0 +1,89 @@
+{
+  "n": 87,
+  "text": {
+    "title": "Weight that calms a tall building",
+    "where": "The top floor of a skyscraper, a long bridge",
+    "principle": "A large weight tuned to the same timing as the building swings about a quarter of a cycle late. It mostly pushes against the direction the building is moving, and the damper turns the energy of the swaying into heat.",
+    "easy": "When the wind makes a tall building sway, a heavy weight tuned to its timing also swings, a little late. When the building moves fast to the right, the late weight and the damper pull and push the building to the left. In this way the energy of the building moves to the weight and is turned into heat in the damper, so the swaying gets smaller.",
+    "parts": [
+      "Building",
+      "Large weight",
+      "Hanging ropes",
+      "Damper",
+      "Sideways force of the wind"
+    ],
+    "aka": "Tuned mass damper (TMD), weight damper, damper (shock absorber), resonance (swinging big because the timing matches)",
+    "why": "Making the whole building stiffer can take a lot of material. A weight and damper tuned to the building can turn the swaying energy of the building into heat. In return, you need room for a heavy weight, and the timing must be matched well.",
+    "ask": [
+      {
+        "q": "If you change the timing of the weight from 100% to 120%, how will the building sway?",
+        "a": "In this model it grows from about 18% to 34% of the building with the weight locked. This is because the weight no longer moves with the right timing for the building."
+      },
+      {
+        "q": "At 100%, where is the weight when the building moves right the fastest?",
+        "a": "Seen from the building, the weight is at the far left. The force from the ropes and the damper together pushes the building to the left."
+      }
+    ]
+  },
+  "stages": {
+    "두 건물 비교": "Comparing two buildings",
+    "같은 바람에서 지붕 위의 흔들린 폭을 비교하세요. 추의 박자를 100%에서 바꾸면 어떻게 되나요?": "In the same wind, compare how wide the roofs sway. What happens if you change the timing of the weight from 100%?",
+    "추와 완충기": "Weight and damper",
+    "건물이 가운데를 지날 때 추는 어디에 있나요? 추가 빨리 움직일 때 완충기의 색을 보세요.": "Where is the weight when the building passes the center? Watch the color of the damper when the weight moves fast.",
+    "늦은 추의 힘": "Force of the late weight",
+    "100%에서 빨간 힘과 초록 빠르기의 방향을 비교하세요. 늘 반대인 것은 아니에요.": "At 100%, compare the directions of the red force and the green speed. They are not always opposite."
+  },
+  "controls": {
+    "박자 맞춤(추의 박자, 건물 = 100)": "Timing match (timing of the weight, building = 100)",
+    "느리게": "Slower",
+    "맞추기": "Match",
+    "빠르게": "Faster"
+  },
+  "tags": {
+    "건물 꼭대기의 지붕": "Roof at the top of the building",
+    "건물의 빠르기": "Speed of the building",
+    "매다는 줄": "Hanging rope",
+    "묶어 둔 추": "Locked weight",
+    "바람의 옆 힘": "Sideways force of the wind",
+    "바람이 부는 쪽": "Side the wind blows from",
+    "완충기": "Damper",
+    "주황빛: 열이 나는 곳": "Orange glow: where heat is made",
+    "추 장치가 미는 힘": "Push from the weight device",
+    "추가 움직이는 건물": "Building with the moving weight",
+    "추를 묶은 건물": "Building with the weight locked",
+    "큰 추": "Large weight",
+    "피스톤": "Piston",
+    "흔들린 폭": "Sway width"
+  },
+  "notes": {
+    "추의 박자(묶은 건물 = 100%)": "Timing of the weight (locked building = 100%)",
+    "매단 줄의 길이(100%일 때 = 100%)": "Length of the hanging rope (at 100% = 100%)",
+    "묶은 건물의 흔들림": "Sway of the locked building",
+    "추가 움직이는 건물의 흔들림": "Sway of the building with the moving weight",
+    "모습": "Look",
+    "추가 건물보다 늦은 정도(건물에서 본 위치)": "How late the weight is compared with the building (position seen from the building)",
+    "완충기에서 열이 나는 정도": "Amount of heat made in the damper",
+    "건물의 에너지": "Energy of the building",
+    "한 번 흔들릴 때 줄어든 에너지": "Energy lost in one sway",
+    "바람 에너지 중 완충기의 열": "Part of the wind energy turned into heat in the damper"
+  },
+  "phrases": {
+    "100%(비교 기준)": "100% (for comparison)",
+    "같은 바람이어도 추를 묶은 건물은 크게 흔들려요. 추가 움직이면 건물의 에너지 일부가 추로 옮겨 가고 완충기에서 열로 바뀌어요. 건물을 멈춰 세우는 것이 아니라 흔들림을 작게 만들어요.": "Even in the same wind, the building with the weight locked sways a lot. When the weight moves, part of the energy of the building moves to the weight and is turned into heat in the damper. It does not stop the building. It makes the swaying smaller.",
+    "두 건물의 흔들림과 추의 움직임을 크게 과장했고, 실제보다 빠르거나 느릴 수 있어요. 추의 무게비 5%와 박자는 모형 값이에요. 두 건물의 전체 무게, 건물의 성질과 바람은 같아요.": "The swaying of the two buildings and the motion of the weight are greatly exaggerated, and may be faster or slower than in real life. The weight ratio of 5% and the timing are model values. The two buildings have the same total weight, the same properties, and the same wind.",
+    "소용돌이가 만드는 옆 힘을 일정한 박자로 단순하게 바꿨어요. 바람의 방향이 좌우로 바뀌는 것은 아니에요. 평균 바람에 휘는 부분은 뺐어요.": "The sideways force made by whirling air is simplified into a steady rhythm. The wind direction does not really switch left and right. The part where the building bends in the average wind is left out.",
+    "짧고 갑자기 바뀌는 지진에서는 추가 충분히 움직일 시간이 없어 효과가 작을 수 있어요. 지진의 움직임은 바람의 사인 힘과 달라서 이 숫자를 쓰면 안 돼요.": "In a short earthquake that changes suddenly, the weight may not have enough time to move, so the effect can be small. The motion of an earthquake is different from the sine-wave force of the wind, so you must not use these numbers.",
+    "층의 높이는 그대로 두고 건물 위쪽일수록 더 크게 휘게 했어요. 묶은 추는 건물과 함께 움직여요. 작은 추와 건물의 비율은 실제와 달라요.": "The height of the floors stays the same, and the upper part of the building bends more. The locked weight moves together with the building. The ratio of the small weight to the building is different from real life.",
+    "새 박자로 일정해진 모습": "Settled into the new timing",
+    "% 박자": "% timing",
+    "있음": "Yes",
+    "줄이 길면 추가 천천히, 짧으면 빨리 흔들려요. 100%에서는 건물에서 본 추의 위치가 4분의 1박자 늦어요. 완충기는 추와 건물 사이의 빠른 움직임을 막으며 열을 내요.": "A long rope makes the weight swing slowly, and a short rope makes it swing fast. At 100%, the position of the weight seen from the building is a quarter of a cycle late. The damper holds back fast motion between the weight and the building and makes heat.",
+    "작은 흔들림의 식으로 크게 과장한 모습을 그렸어요. 네 줄이 나란히 기울고, 줄의 길이를 지키려고 추가 조금 올라가요. 완충기의 앞쪽을 잘랐어요.": "The picture is drawn from the formula for small swaying, greatly exaggerated. The four ropes tilt side by side, and the weight rises a little to keep the rope length. The front of the damper is cut away.",
+    "적음": "Low",
+    "추 쪽으로 옮겨 가는 중": "Moving toward the weight",
+    "완충기에서 열로 바뀜(건물도 일부)": "Turned into heat in the damper (some in the building too)",
+    "건물과 힘이 반대로 움직이면 건물의 에너지가 추 쪽으로 가요. 같은 쪽이면 잠깐 돌아올 수도 있어요. 한 번 흔들리는 동안을 모두 더하면 완충기가 에너지를 빼내요.": "When the force and the building move in opposite directions, the energy of the building goes toward the weight. When they go the same way, some may come back for a moment. Adding up one whole sway, the damper takes the energy out.",
+    "빨간 화살표는 매다는 줄과 완충기가 건물에 주는 옆 힘을 더한 것이에요. 남색과 빨간색은 같은 배율이고 초록색은 빠르기라서 배율이 달라요. 이 모형에서 힘은 빠르기와 늘 정확히 반대인 것은 아니에요.": "The red arrow adds up the sideways forces that the hanging ropes and the damper give to the building. Navy and red use the same scale, and green is speed, so its scale is different. In this model, the force is not always exactly opposite to the speed.",
+    "일부 돌아오는 중": "Partly coming back"
+  }
+}

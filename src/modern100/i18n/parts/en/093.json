@@ -1,0 +1,100 @@
+{
+  "n": 93,
+  "text": {
+    "title": "Game controller stick",
+    "where": "The thumb sticks of game controllers, drone remote controls",
+    "principle": "The tilt of the stick is split into the turning of two axes at right angles to each other and measured separately, and a spring presses the round plate under the stick flat against the floor plate to bring the stick back to the center.",
+    "easy": "The stick passes through two slotted frames crossed over each other. If you push only left or right, one frame turns. If you push only forward or back, the other frame turns. If you push it diagonally, both turn. A part on each frame measures the angle it turned. When you let go, the spring presses the tilted plate flat against the floor plate and the stick stands up again.",
+    "parts": [
+      "Control stick",
+      "Left-right slotted frame",
+      "Front-back slotted frame",
+      "Pin joining the stick",
+      "Two angle-measuring parts",
+      "Round plate and floor plate",
+      "Center-return spring"
+    ],
+    "aka": "Analog stick, joystick, gimbal frame, variable resistor (potentiometer), Hall sensor, stick drift",
+    "why": "If you only use switches for four directions, it is hard to show diagonal directions and how far the stick is tilted. If you measure two angles separately, just two parts can tell many directions and sizes. If you use a round plate, one spring can bring the stick back from every direction.",
+    "ask": [
+      {
+        "q": "If you push the stick only forward, why does the blue left-right frame not turn?",
+        "a": "Because the stick moves forward along the long slot of the blue frame. Then it does not push the blue frame sideways."
+      },
+      {
+        "q": "When you let go, how can one spring bring the stick back from many directions?",
+        "a": "No matter which way it tilts, the tilted edge of the round plate is pressed against the floor plate. When the spring pushes the plate flat again, the stick stands up."
+      }
+    ]
+  },
+  "stages": {
+    "막대와 화면": "Stick and screen",
+    "막대를 미는 쪽으로 화면의 점이 움직여요. 손을 떼면 막대와 점이 가운데로 돌아와요.": "The dot on the screen moves the way you push the stick. When you let go, the stick and the dot return to the center.",
+    "두 홈 틀": "Two slotted frames",
+    "오른쪽으로 밀 때와 앞쪽으로 밀 때 어느 틀이 도나요? 비스듬히 밀면 어떻게 되나요?": "Which frame turns when you push right, and which when you push forward? What happens when you push diagonally?",
+    "가운데로 되돌리기": "Returning to the center",
+    "막대가 기울면 접시의 한쪽만 바닥판에 닿아요. 어느 쪽으로 기울어도 용수철이 줄어드나요?": "When the stick tilts, only one side of the plate touches the floor plate. Does the spring get shorter whichever way it tilts?",
+    "각도 재기": "Measuring the angle",
+    "팔의 끝이 검은 저항 띠의 어디에 닿는지 보세요. 두 값이 화면의 점을 움직여요.": "Look at where the end of the arm touches the black resistor strip. The two values move the dot on the screen."
+  },
+  "controls": {
+    "좌우로 민 정도(오른쪽 +)": "Push left-right (right is +)",
+    "앞뒤로 민 정도(앞쪽 +)": "Push front-back (forward is +)",
+    "가운데": "Center",
+    "오른쪽": "Right",
+    "앞쪽": "Forward",
+    "비스듬히": "Diagonal"
+  },
+  "tags": {
+    "가운데 되돌림 용수철": "Center-return spring",
+    "검은 저항 띠": "Black resistor strip",
+    "둥근 구멍": "Round hole",
+    "둥근 접시": "Round plate",
+    "막대를 잇는 핀": "Pin joining the stick",
+    "바닥판": "Floor plate",
+    "바닥판이 미는 힘": "Push of the floor plate",
+    "손이 미는 힘": "Push of the hand",
+    "앞뒤 각도 재는 부품": "Front-back angle sensor",
+    "앞뒤 팔": "Front-back arm",
+    "앞뒤 홈 틀": "Front-back slotted frame",
+    "앞뒤 홈 틀의 축": "Front-back frame shaft",
+    "움직이는 점": "Moving dot",
+    "조종 막대": "Control stick",
+    "조종기": "Controller",
+    "좌우 각도 재는 부품": "Left-right angle sensor",
+    "좌우 팔": "Left-right arm",
+    "좌우 홈 틀": "Left-right slotted frame",
+    "좌우 홈 틀의 축": "Left-right frame shaft",
+    "화면": "Screen"
+  },
+  "notes": {
+    "좌우 틀의 각(오른쪽 +)": "Left-right frame angle (right is +)",
+    "앞뒤 틀의 각(앞쪽 +)": "Front-back frame angle (forward is +)",
+    "막대가 실제로 기운 각": "Angle the stick really tilted",
+    "둘레": "Edge",
+    "용수철이 줄어든 길이(끝까지 = 100%)": "Length the spring is shortened (fully = 100%)",
+    "접시": "Plate",
+    "좌우 신호(가운데 = 50%)": "Left-right signal (center = 50%)",
+    "앞뒤 신호(가운데 = 50%)": "Front-back signal (center = 50%)"
+  },
+  "phrases": {
+    "가운데에서 쉼": "Resting at the center",
+    "막대의 기울기를 좌우 각과 앞뒤 각으로 나누어 재요. 두 값을 합치면 점이 어느 쪽으로 얼마나 움직일지 알 수 있어요.": "The tilt of the stick is split into a left-right angle and a front-back angle and measured. Putting the two values together tells which way and how far the dot will move.",
+    "22도와 저항 띠의 크기는 모형 값이에요. 틀과 틈을 크게 그리고 케이스와 전선을 뺐어요. 실제 모양과 되돌리는 방법은 제품마다 달라요.": "The 22 degrees and the size of the resistor strip are model values. The frames and gaps are drawn large, and the case and wires are left out. The real shape and the way of returning differ from product to product.",
+    "가변 저항 대신 자석과 홀 센서로 각도를 재는 막대도 있어요. 자석과 센서는 서로 닿지 않아요.": "Some sticks measure the angle with a magnet and a Hall sensor instead of a variable resistor. The magnet and the sensor do not touch each other.",
+    "손을 뗀 뒤의 작은 떨림을 뺐어요. 게임마다 점이나 인물이 움직이는 빠르기는 달라요.": "The small wobble after letting go is left out. The speed at which the dot or character moves is different in each game.",
+    "손으로 미는 중": "Being pushed by the hand",
+    "손을 놓아 용수철이 되돌리는 중": "Let go, and the spring is bringing it back",
+    "둥근 구멍에 닿아 더 기울지 않음": "Touching the round hole, so it tilts no more",
+    "고른 자리에서 손으로 붙듦": "Held by the hand at the chosen position",
+    "가운데": "Center",
+    "파란 틀은 좌우로, 주황 틀은 앞뒤로만 돌아요. 앞뒤로만 밀면 막대가 파란 틀의 홈을 따라 지나가서 파란 틀은 돌지 않아요. 좌우로만 밀면 주황 틀의 홈을 따라가요. 비스듬히 밀면 두 틀이 함께 돌아요.": "The blue frame turns only left-right, and the orange frame turns only front-back. If you push only front-back, the stick slides along the slot of the blue frame, so the blue frame does not turn. If you push only left-right, it follows the slot of the orange frame. If you push diagonally, both frames turn together.",
+    "비스듬히 끝까지 밀면 두 틀은 각각 15.9도 돌아요. 22도의 절반씩은 아니에요. 막대의 좌우 자리가 같아도 앞뒤로 더 기울면 좌우 틀은 조금 더 돌아요. 막대는 주황 틀과 핀으로 이어져 있어요. 그래서 이 모형의 막대는 자기 둘레로 빙글 돌지 않아요.": "If you push diagonally all the way, each frame turns 15.9 degrees. It is not half of 22 degrees each. Even when the left-right position of the stick is the same, the left-right frame turns a little more if the stick tilts further front-back. The stick is joined to the orange frame with a pin. So the stick in this model does not spin around itself.",
+    "평평하게 닿음": "Touching flat",
+    "막대가 기울면 접시의 가장자리가 바닥판에 닿아요. 접시가 막대를 따라 올라가며 용수철을 눌러요. 바닥판은 기운 쪽의 가장자리를 위로 밀어 막대를 세우려고 해요. 접시가 둥글어서 모든 방향에서 같아요.": "When the stick tilts, the edge of the plate touches the floor plate. The plate rises along the stick and squeezes the spring. The floor plate pushes the tilted edge up and tries to make the stick stand. Because the plate is round, it is the same in every direction.",
+    "파란 틀과 앞쪽 부품을 빼고 속을 보였어요. 빨간 화살표는 바닥판이 접시를 미는 힘이에요. 길이는 힘의 크기가 아니에요. 어떤 제품은 틀마다 되돌림 용수철을 따로 써요.": "The blue frame and the front parts are removed to show the inside. The red arrow is the force of the floor plate pushing the plate. Its length is not the size of the force. Some products use a separate return spring for each frame.",
+    "기운 쪽 가장자리만 닿음": "Only the tilted edge touches",
+    "팔의 끝이 저항 띠에 닿는 자리가 바뀌면 전압도 바뀌어요. 파란 팔은 좌우 값을, 주황 팔은 앞뒤 값을 정해요.": "When the place where the end of the arm touches the resistor strip changes, the voltage changes too. The blue arm sets the left-right value, and the orange arm sets the front-back value.",
+    "저항 띠가 닳거나 먼지가 끼면 가운데 값이 바뀔 수 있어요. 그러면 손을 떼도 화면의 인물이 움직일 수 있는데, 이것을 쏠림 현상이라고 해요. 닿지 않는 센서를 써도 막대가 가운데로 돌아오지 않으면 쏠림이 생길 수 있어요. 가운데의 아주 작은 움직임을 무시하도록 정한 제품도 있어요.": "If the resistor strip wears out or gets dusty, the center value can change. Then the character on the screen may move even when you let go. This is called stick drift. Even with a sensor that does not touch, drift can happen if the stick does not return to the center. Some products are set to ignore very small movements at the center."
+  }
+}

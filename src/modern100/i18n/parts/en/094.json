@@ -1,0 +1,95 @@
+{
+  "n": 94,
+  "text": {
+    "title": "Roller coaster three-wheel set",
+    "where": "Roller coasters at amusement parks",
+    "principle": "Three kinds of wheels grip the rail from above, from the side, and from below, so the car cannot leave the rail even when it is upside down or shooting up.",
+    "easy": "A roller coaster car does not just sit on top of the rail. The top wheels hold up the car, and the side wheels make it change direction along the rail. When the car goes over a fast hill, the bottom wheels stop the car from lifting off. Upside down, if the car is fast enough, the top wheels take the force. If it is slow, the bottom wheels take the force.",
+    "parts": [
+      "Round rail",
+      "Top wheel",
+      "Side wheel",
+      "Bottom wheel",
+      "Wheel frame",
+      "Car"
+    ],
+    "aka": "Road wheel (top wheel), guide wheel or side wheel (side wheel), upstop wheel (bottom wheel)",
+    "why": "With only top wheels, the car could float up off the rail on a fast hill. With three kinds of wheels, even when the direction of the force changes, the rail can push the car up, down, and sideways to make it follow the track. The wheels roll on the rail while they take the force, so they can cut friction compared with rubbing directly.",
+    "ask": [
+      {
+        "q": "At the top of an upside-down loop, does the bottom wheel always take the force?",
+        "a": "No. If the car is fast enough, the top wheel takes the force. If it is slow and the rail has to hold up the weight, the bottom wheel takes the force."
+      },
+      {
+        "q": "On a track turning left, why does the outer side wheel on the left rail light up?",
+        "a": "The car wants to go straight, but the track curves to the left. The left rail pushes this side wheel to the left and changes the direction of the car."
+      }
+    ]
+  },
+  "stages": {
+    "한 바퀴": "One lap",
+    "주황 길에서는 아래 바퀴가, 초록 길에서는 위 바퀴와 옆 바퀴가 힘을 받아요. 고리에서는 어떨까요?": "On the orange track the bottom wheels take the force, and on the green track the top wheels and side wheels take it. What about in the loop?",
+    "세 바퀴": "Three wheels",
+    "빛나는 바퀴가 힘을 받아요. 빠른 언덕에서 위 바퀴가 떨어진 뒤 아래 바퀴가 닿는지 보세요.": "The glowing wheel takes the force. On the fast hill, see whether the bottom wheel touches after the top wheel lifts off.",
+    "거꾸로 비교": "Upside-down comparison",
+    "두 차 모두 거꾸로 지나가요. 빨간 화살표의 방향과 빛나는 바퀴를 비교해 보세요.": "Both cars go through upside down. Compare the direction of the red arrows with the glowing wheels."
+  },
+  "controls": {},
+  "tags": {
+    "고리": "Loop",
+    "굽은 길": "Curve",
+    "끌어 올리는 길": "Lift hill",
+    "느린 차": "Slow car",
+    "둥근 레일": "Round rail",
+    "레일이 미는 힘": "Push of the rail",
+    "무게": "Weight",
+    "바퀴 틀": "Wheel frame",
+    "빠른 언덕": "Fast hill",
+    "빠른 차": "Fast car",
+    "아래 바퀴": "Bottom wheel",
+    "아래 바퀴를 미는 힘": "Push on the bottom wheel",
+    "아래 바퀴에 힘": "Force on the bottom wheel",
+    "옆 바퀴": "Side wheel",
+    "옆 바퀴를 미는 힘": "Push on the side wheel",
+    "위 바퀴": "Top wheel",
+    "위 바퀴를 미는 힘": "Push on the top wheel",
+    "위 바퀴에 힘": "Force on the top wheel",
+    "주황 길: 아래 바퀴에 힘": "Orange track: force on the bottom wheel",
+    "차": "Car",
+    "차 속도를 줄이는 길": "Track that slows the car",
+    "초록 길: 옆 바퀴에도 힘": "Green track: force on the side wheel too"
+  },
+  "notes": {
+    "지금 있는 길": "Track section now",
+    "힘을 받는 바퀴": "Wheels taking the force",
+    "꼭대기에서의 v²/(g·r)": "v²/(g·r) at the top",
+    "꼭대기에서 레일이 미는 쪽": "Side the rail pushes at the top"
+  },
+  "phrases": {
+    "곧은 길": "Straight track",
+    "위 바퀴": "Top wheel",
+    "차는 곧게 가려 하고 레일은 차의 방향을 바꿔요. 빠른 언덕에서는 무게만으로 부족해, 레일이 아래 바퀴를 거쳐 차를 더 아래로 밀어요. 굽은 길에서는 옆 바퀴를 굽은 길의 안쪽으로 밀어요.": "The car wants to go straight, and the rail changes the direction of the car. On a fast hill the weight alone is not enough, so the rail pushes the car further down through the bottom wheels. On a curve, it pushes the side wheel toward the inside of the curve.",
+    "차의 빠르기는 높이에서 계산했지만 마찰과 공기 저항은 뺐어요. 실제 차는 점점 느려져요. 작은 길에서 힘을 크게 과장했어요.": "The speed of the car is worked out from the height, but friction and air resistance are left out. A real car gradually slows down. The forces are exaggerated on the small track.",
+    "실제 고리는 위가 좁은 물방울 모양이 많아요. 실제 길은 서서히 휘고, 굽은 길은 안쪽으로 기울여 힘을 줄여요. 놀이기구에서는 안전바를 확인하고 직원의 안내를 따르세요.": "Real loops are often teardrop shaped, narrow at the top. Real tracks bend gradually, and curves are tilted inward to reduce the force. On rides, check the safety bar and follow the staff's instructions.",
+    "작은 차의 옆 바퀴와 아래 바퀴는 생략했어요. 노란 장치가 차를 다시 처음 빠르기로 줄인 뒤 사슬이 끌어 올려요. 사슬의 걸쇠와 속도를 줄이는 장치의 속은 뺐어요.": "The side wheels and bottom wheels of the small car are left out. The yellow device slows the car back to its first speed, and then the chain pulls it up. The latch of the chain and the inside of the slowing device are left out.",
+    "빠른 언덕": "Fast hill",
+    "아래 바퀴": "Bottom wheel",
+    "골짜기": "Valley",
+    "고리": "Loop",
+    "굽은 길": "Curve",
+    "위 바퀴와 옆 바퀴": "Top wheel and side wheel",
+    "속도를 줄이는 길": "Slowing track",
+    "끌어 올리는 길": "Lift hill",
+    "내리막": "Downhill",
+    "위·옆·아래 바퀴가 세 방향에서 레일을 감싸요. 필요한 힘의 방향이 바뀌면 힘을 받는 바퀴도 바뀌어요. 이 그림에서는 옆 바퀴가 레일의 바깥쪽에 있어, 왼쪽으로 돌면 왼쪽 레일의 옆 바퀴가 닿아요.": "The top, side, and bottom wheels grip the rail from three directions. When the direction of the needed force changes, the wheel that takes the force changes too. In this picture the side wheels are on the outside of the rails, so when the track turns left, the side wheel of the left rail touches.",
+    "차와 함께 가며 본 그림이라 차는 제자리에 있고 레일의 가로대가 움직여요. 실제 길과 차는 굽거나 기울지만 모두 펴서 바퀴와 레일을 비교해요. 끌어 올리는 길은 건너뛰고 나머지 길을 느리게 봐요. 바퀴 크기에 맞춘 길의 움직임도 실제보다 작아요. 바퀴의 틈은 크게 그렸어요. 화살표 길이는 힘의 크기가 아니에요. 옆 바퀴가 안쪽인 차도 있어요.": "This view moves along with the car, so the car stays in place and the crossbars of the rail move. The real track and car bend and tilt, but here everything is straightened so the wheels and rail can be compared. The lift hill is skipped and the rest of the track is shown slowly. The motion of the track, matched to the wheel size, is also smaller than in real life. The gaps around the wheels are drawn large. The arrow length is not the size of the force. Some cars have the side wheels on the inside.",
+    "위 바퀴, 옆 바퀴는 닿거나 떨어지는 중": "Top wheel; side wheel is touching or lifting off",
+    "위 바퀴에서 아래 바퀴로 바뀌는 중": "Changing from the top wheel to the bottom wheel",
+    "아래 바퀴에서 위 바퀴로 바뀌는 중": "Changing from the bottom wheel to the top wheel",
+    "빠른 차 2.40 / 느린 차 0.25": "Fast car 2.40 / Slow car 0.25",
+    "빠른 차는 위 바퀴 / 느린 차는 아래 바퀴": "Fast car: top wheel / Slow car: bottom wheel",
+    "빠른 차는 아래쪽 / 느린 차는 위쪽": "Fast car: down / Slow car: up",
+    "고리 꼭대기에서 빠른 차는 무게만으로 원을 따라 돌기에 모자라요. 그래서 위 바퀴가 레일을 누르고, 레일은 차를 더 아래로 밀어요. 느린 차는 무게가 남아서 아래 바퀴가 차를 받쳐요.": "At the top of the loop, the weight alone is not enough for the fast car to follow the circle. So the top wheel presses on the rail, and the rail pushes the car further down. For the slow car, some weight is left over, so the bottom wheel holds up the car.",
+    "서로 다른 빠르기의 짧은 부분을 5배 느리게 보여요. 두 차가 이어서 달리는 것은 아니에요. 무게와 레일의 힘은 같은 배율로 그리고, 겹치지 않게 옆으로 벌렸어요. 차는 길의 시작과 끝에서 나타나고 사라져요.": "Short parts of runs at two different speeds are shown 5 times slower. The two cars are not running one after the other. The weight and the rail force are drawn at the same scale and spread to the sides so they do not overlap. The car appears and disappears at the start and end of the track."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "n": 38,
+  "text": {
+    "title": "Anti-lock brake",
+    "where": "The device that makes the pedal shudder when a car stops suddenly",
+    "principle": "When the speed sensor notices a wheel is about to lock, a valve holds or lowers the brake fluid pressure and then raises it again, so the wheel never locks completely.",
+    "easy": "If you press hard and the front wheels lock, the wheels slide, and turning the steering wheel hardly changes the direction. When the speed sensor notices a wheel is about to lock, a valve lowers the pressure so the wheel rolls again. Then it raises the pressure again, and it repeats this several times a second. The stopping distance depends on the road, and on snow or gravel it can even get longer.",
+    "parts": [
+      "Toothed ring",
+      "Speed sensor",
+      "Control unit",
+      "Inlet valve",
+      "Outlet valve",
+      "Return pump",
+      "Brake fluid collecting chamber",
+      "Brake caliper and disc"
+    ],
+    "aka": "ABS (anti-lock braking system), wheel speed sensor",
+    "why": "When the front wheels lock, turning the steering wheel hardly changes the car's direction. The device can check the state of the wheel more often than pumping the brake with your foot. It keeps the wheel rolling, so you can stop quickly and still steer.",
+    "ask": [
+      {
+        "q": "When the pressure is lowered, which valve opens, and where does the fluid that comes out go?",
+        "a": "The outlet valve opens, and the fluid goes to the collecting chamber. The pump sends this fluid back toward the master cylinder."
+      },
+      {
+        "q": "Does preventing wheel lock make the car stop faster on every road?",
+        "a": "No. It depends on the road. On snow or gravel, the stopping distance can even get longer."
+      }
+    ]
+  },
+  "stages": {
+    "방향 바꾸기": "Changing direction",
+    "두 차는 똑같이 브레이크를 밟고 운전대를 돌려요. 어느 차가 공사 구역을 피하는지 비교하세요.": "Both cars press the brake and turn the steering wheel in the same way. Compare which car avoids the construction zone.",
+    "바퀴와 센서": "Wheel and sensor",
+    "회색은 차, 색깔 막대는 바퀴의 빠르기예요. 왼쪽 바퀴는 멈췄는데도 길은 계속 움직여요.": "Gray is the car, and the colored bars show the wheel speed. The left wheel has stopped, but the road keeps moving.",
+    "밸브와 압력": "Valves and pressure",
+    "넣는 밸브와 빼는 밸브가 언제 열리는지 보세요. 빠진 브레이크액은 펌프가 왼쪽 위로 되돌려요.": "Watch when the inlet valve and the outlet valve open. The pump sends the released brake fluid back to the upper left."
+  },
+  "controls": {},
+  "tags": {
+    "공사 구역": "Construction zone",
+    "길이 바퀴를 막는 힘": "Road force on wheel",
+    "넣는 밸브": "Inlet valve",
+    "되돌림 펌프": "Return pump",
+    "바퀴의 빠르기": "Wheel speed",
+    "발로 누르는 힘": "Foot force",
+    "브레이크 집게": "Brake caliper",
+    "브레이크액 모으는 방": "Fluid collecting chamber",
+    "빼는 밸브": "Outlet valve",
+    "속도 센서": "Speed sensor",
+    "운전대를 똑같이 돌림": "Same steering turn",
+    "원판": "Disc",
+    "장치 없음": "Without ABS",
+    "장치 있음": "With ABS",
+    "제어 장치": "Control unit",
+    "주 실린더": "Master cylinder",
+    "집게 압력": "Caliper pressure",
+    "차의 빠르기": "Car speed",
+    "톱니 고리": "Toothed ring"
+  },
+  "notes": {
+    "지금 하는 일": "What is happening",
+    "차의 빠르기": "Car speed",
+    "앞바퀴 조향각(두 차 같음)": "Front wheel steering angle (same for both cars)",
+    "장치 있는 차의 방향": "Direction of the car with ABS",
+    "장치 없는 바퀴": "Wheel without ABS",
+    "장치 있는 바퀴": "Wheel with ABS",
+    "장치 있는 바퀴의 미끄럼": "Slip of the wheel with ABS",
+    "압력 조절": "Pressure control",
+    "넣는 밸브": "Inlet valve",
+    "빼는 밸브": "Outlet valve",
+    "펌프": "Pump",
+    "집게 압력": "Caliper pressure"
+  },
+  "phrases": {
+    "달리는 중": "Driving",
+    "처음의": "Compared with the start:",
+    "잠긴 바퀴는 옆으로 미는 힘을 충분히 내기 어려워요. 장치가 바퀴를 굴리면 급하게 멈추면서도 방향을 바꿀 수 있어요.": "A locked wheel can hardly push sideways. If the device keeps the wheel rolling, the car can stop quickly and still change direction.",
+    "멈추는 거리가 같은 길을 골라 방향만 비교해요. 길에 따라 짧아지거나 길어질 수 있어요. 눈길이나 자갈길에서는 장치가 있으면 더 길어질 수 있어요.": "A road where the stopping distance is the same is chosen, so only the direction is compared. Depending on the road, the distance can get shorter or longer. On snow or gravel, it can get longer with the device.",
+    "차가 작아졌다가 시작 자리에 나타나는 장면은 실제 움직임이 아니에요. 새 차가 다시 시작하는 것으로 봐요.": "The scene where the car shrinks and appears at the starting spot is not real movement. Think of it as a new car starting again.",
+    "브레이크를 밟기 시작": "Starting to press the brake",
+    "느려지며 방향을 바꾸려는 중": "Slowing down and trying to change direction",
+    "멈춤": "Stopped",
+    "새 장면을 준비하는 중": "Getting ready for a new scene",
+    "굴러가거나 조금 미끄러짐": "Rolling or sliding a little",
+    "잘 굴러감": "Rolling well",
+    "속도 센서는 톱니가 지나가는 것을 세어 바퀴의 빠르기를 알아내요. 바퀴가 너무 빨리 느려지면 제어 장치가 압력을 낮춰요. 길은 구르는 바퀴와 미끄러지는 바퀴를 모두 뒤로 밀어요.": "The speed sensor counts the teeth passing by to find the wheel speed. If the wheel slows down too fast, the control unit lowers the pressure. The road pushes both the rolling wheel and the sliding wheel backward.",
+    "차 안쪽에서 본 그림이에요. 바퀴를 제자리에 두고 길을 움직였어요. 바퀴를 붙드는 기둥은 뒤쪽에 단순하게 그렸어요.": "This is a picture seen from the inside of the car. The wheel stays in place and the road moves. The post that holds the wheel is drawn simply at the back.",
+    "잠겨서 미끄러짐": "Locked and sliding",
+    "미끄럼이 커짐": "Slipping more",
+    "밟지 않음": "Not pressed",
+    "열림": "Open",
+    "닫힘": "Closed",
+    "높일 때는 넣는 밸브, 낮출 때는 빼는 밸브가 열려요. 유지할 때는 둘 다 닫혀요. 낮출 때 나온 액은 펌프가 주 실린더 쪽으로 되돌려 발판을 되밀 수 있어요.": "To raise the pressure, the inlet valve opens. To lower it, the outlet valve opens. To hold it, both are closed. The pump sends the fluid that came out back toward the master cylinder, and this can push the pedal back.",
+    "밸브·펌프와 눌리는 마찰재를 크고 단순하게 그렸어요. 펌프 속의 액은 이어져요. 집게의 관은 짧은 미끄럼 이음으로 그리고, 막음 고리는 뺐어요.": "The valves, the pump, and the pressed friction pad are drawn big and simple. The fluid inside the pump is connected. The pipe of the caliper is drawn as a short sliding joint, and the sealing ring is left out.",
+    "높임": "Raising",
+    "낮춤": "Lowering",
+    "브레이크액을 되돌림": "Sending brake fluid back",
+    "낮은 압력 유지": "Holding low pressure",
+    "다시 높임": "Raising again",
+    "유지": "Holding",
+    "발을 떼는 중": "Lifting the foot"
+  }
+}

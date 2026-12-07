@@ -1,0 +1,109 @@
+{
+  "n": 65,
+  "text": {
+    "title": "Two-wheeled balancing robot",
+    "where": "A stand-up two-wheeled scooter, a balancing robot",
+    "principle": "It keeps measuring the tilt and rolls the wheels toward the side it leans to, so the body stays up. When the speed changes, the wheels first tilt the body the right way.",
+    "easy": "When you balance a broom on your palm, you move your hand toward the side it leans. This robot also measures its tilt with a sensor and rolls its wheels to keep its balance. To go forward, the wheels first roll back for a moment so the body tips forward. It leans forward while it speeds up, and it stands almost straight when it moves at a steady speed.",
+    "parts": [
+      "Two wheels",
+      "Two motors",
+      "Upright body",
+      "Tilt sensor",
+      "Control circuit",
+      "Center of mass mark"
+    ],
+    "aka": "Self-balancing robot, two-wheeled inverted pendulum, feedback control",
+    "why": "A four-wheeled vehicle stands easily even when the power is off. A two-wheeled robot must keep measuring its tilt and moving, but it takes up little floor space and turns easily on the spot. If the power goes off, it may not be able to stand by itself.",
+    "ask": [
+      {
+        "q": "Why do the wheels roll backward first before the robot starts to go forward?",
+        "a": "When the wheels move backward, the body can tip forward. Then the wheels turn forward and the robot speeds up."
+      },
+      {
+        "q": "On a road with no resistance, must the body keep leaning forward while it moves at a steady speed?",
+        "a": "No. In this model the body stands straight at a steady speed. It leans forward or backward only while the speed is changing."
+      }
+    ]
+  },
+  "stages": {
+    "달리기": "Driving",
+    "바퀴가 먼저 반대쪽으로 구르는 것을 보세요. 일정하게 갈 때 몸이 얼마나 기우는지도 보세요.": "Watch the wheels roll the other way first. Also see how much the body leans at a steady speed.",
+    "다시 세우기": "Standing back up",
+    "손을 놓은 다음 바퀴와 몸이 어느 쪽으로 가나요? ①~⑤를 보고 다시 ①로 돌아가 보세요.": "After the hand lets go, which way do the wheels and the body go? Follow ① to ⑤ and then go back to ① again.",
+    "출발과 멈춤": "Start and stop",
+    "출발할 때 두 힘의 방향을 비교하세요. 무게 중심은 움직이는 동안 받침점의 앞이나 뒤에 있을 수 있어요.": "Compare the directions of the two forces when it starts. While it moves, the center of mass can be in front of or behind the support point."
+  },
+  "controls": {
+    "빠르기": "Speed",
+    "멈춤": "Stop",
+    "앞으로": "Forward",
+    "뒤로": "Backward",
+    "툭 밀기": "Poke"
+  },
+  "tags": {
+    "① 기울기 센서": "① Tilt sensor",
+    "② 계산하기": "② Calculate",
+    "③ 모터": "③ Motor",
+    "④ 두 바퀴": "④ Two wheels",
+    "⑤ 몸의 기울기": "⑤ Body tilt",
+    "두 바퀴": "Two wheels",
+    "몸이 받는 반작용": "Reaction on the body",
+    "몸통": "Body",
+    "무거운 짐": "Heavy load",
+    "무게 중심": "Center of mass",
+    "바퀴를 돌리는 힘": "Force turning the wheels",
+    "받침점": "Support point",
+    "손으로 미는 힘": "Pushing force of the hand",
+    "손으로 받치는 힘": "Holding force of the hand",
+    "출발선": "Start line"
+  },
+  "notes": {
+    "몸의 기울기": "Body tilt",
+    "바퀴의 움직임": "Wheel movement",
+    "지금 빠르기": "Speed now",
+    "조작": "Control",
+    "기울인 쪽": "Leaning side",
+    "모터가 바퀴를 돌리려는 쪽": "Direction the motor turns the wheels",
+    "몸이 받는 반작용": "Reaction on the body"
+  },
+  "phrases": {
+    "거의 곧음": "Almost straight",
+    "서 있음": "Standing",
+    "멈춤": "Stopped",
+    "앞으로 출발하려면 바퀴가 먼저 조금 뒤로 굴러 몸을 앞으로 기울여요. 빨라진 다음에는 다시 곧게 서서 갈 수 있어요. 멈출 때는 몸을 반대로 기울여요.": "To start forward, the wheels first roll back a little so the body tips forward. After it has speeded up, it can stand straight again and keep going. To stop, it tips the body the other way.",
+    "저항을 빼고 ≈3배 느리게 했어요. 실제로 달릴 때는 공기와 바퀴의 저항 때문에 조금 기울 수 있어요. 기울기와 조절 값은 설명용이에요.": "Resistance is left out and the motion is slowed down ≈3 times. In real driving, air and wheel resistance can make it lean a little. The tilt and control values are for explanation.",
+    "실제 로봇은 앞뒤뿐 아니라 좌우 바퀴의 빠르기를 다르게 해 돌 수도 있어요. 여기서는 앞뒤로만 움직여요.": "A real robot can also turn by giving the left and right wheels different speeds, not only go forward and back. Here it moves only forward and back.",
+    "위쪽이 무거우므로 전원이나 모터가 꺼지면 균형을 잡지 못하고 넘어질 수 있어요. 타는 것은 헬멧 등 설명서에 적힌 보호 장비를 쓰고, 사람이 많은 곳과 거친 길에서 무리하게 타지 마세요.": "The top is heavy, so if the power or the motors go off, it cannot keep its balance and may fall over. If you ride one, wear the protective gear in the manual, such as a helmet, and do not ride recklessly in crowded places or on rough roads.",
+    "앞쪽": "Forward",
+    "바퀴로 몸을 가는 쪽으로 기울임": "Tipping the body toward the way it goes, with the wheels",
+    "뒤로": "Backward",
+    "앞으로": "Forward",
+    "기운 채 빨라짐": "Speeding up while leaning",
+    "바퀴가 나아가 몸을 세움": "The wheels move ahead and raise the body",
+    "곧게 서서 일정하게 감": "Standing straight and going at a steady speed",
+    "바퀴로 몸을 반대로 기울임": "Tipping the body the other way with the wheels",
+    "뒤쪽": "Backward",
+    "반대로 기울어 느려짐": "Leaning the other way and slowing down",
+    "몸을 세우며 멈춤": "Raising the body and stopping",
+    "바퀴로 빠르기를 맞추는 중": "Matching the speed with the wheels",
+    "% (가고 싶은 빠르기": "% (target speed",
+    "가고 싶은 빠르기를": "Target speed:",
+    "%로 정했어요. 빠르기를 바꾸면 바퀴가 먼저 반대쪽으로 조금 굴러 몸을 기울이고, 그다음 바퀴가 따라가요. 일정한 빠르기에 이르면 곧게 서요. 로봇은 가운데에 있고 바닥이 흘러요.": "%. When the speed changes, the wheels first roll a little the other way to tilt the body, and then the wheels follow. At a steady speed the body stands straight. The robot stays in the center and the floor flows past.",
+    "몸이 뒤쪽으로 기울어 있음": "The body is leaning backward",
+    "몸이 앞쪽으로 기울어 있음": "The body is leaning forward",
+    "손가락이 몸을 앞으로 밀고 있음": "A finger is pushing the body forward",
+    "자동 움직임으로 돌아가는 중": "Going back to the automatic motion",
+    "앞으로 기울면 센서가 재고, 회로가 계산해 모터가 바퀴를 앞으로 돌려요. 몸을 다시 세운 결과를 센서가 또 재요. 이런 조절을 되먹임이라고 해요.": "When it tips forward, the sensor measures it, the circuit calculates, and the motor turns the wheels forward. The sensor then measures the result of raising the body again. This kind of control is called feedback.",
+    "손으로 천천히 기울여 잠시 받치고, 손을 놓은 뒤부터 조절하는 모형이에요. 모터가 바퀴를 세워 두는 힘과 몸통 속의 전선은 그리지 않았어요. 실제 센서는 일정한 간격으로 재며, 한 실험 로봇은 1초에 200번이에요. 이 로봇을 손으로 억지로 기울이는 실험을 실제 제품에서 따라 하지 마세요.": "In this model a hand slowly tilts the robot and holds it for a moment, and the control starts after the hand lets go. The force the motor uses to hold the wheels and the wires inside the body are not drawn. A real sensor measures at regular intervals, and one test robot does it 200 times per second. Do not copy this test of forcing the robot to tilt by hand on a real product.",
+    "손으로 천천히 기울임": "Slowly tilting it by hand",
+    "손으로 받침": "Holding it by hand",
+    "바퀴를 움직여 다시 세움": "Moving the wheels to stand it up again",
+    "직접 조종할 때는 손으로 기울이는 장면 없이 지금 자세에서 바로 조절해요. 툭 밀기는 손가락으로 몸을 잠깐 미는 것이고, 모터가 바퀴를 세워 두는 힘과 몸통 속의 전선은 그리지 않았어요. 이 로봇을 손으로 억지로 기울이는 실험을 실제 제품에서 따라 하지 마세요.": "When you control it yourself, there is no scene of tilting by hand, and it is controlled right from the present pose. Poke is a finger pushing the body for a moment. The force the motor uses to hold the wheels and the wires inside the body are not drawn. Do not copy this test of forcing the robot to tilt by hand on a real product.",
+    "반시계 방향(몸을 뒤로)": "Counterclockwise (body goes back)",
+    "모터가 바퀴를 앞으로 돌리면 몸통은 뒤로 도는 반작용을 받아요. 기운 동안 빨라질 때는 무게가 만드는 앞쪽 돌림힘과 맞설 수 있어요. 일정한 빠르기에서 저항이 없으면 두 힘이 모두 사라지고 곧게 서요.": "When the motor turns the wheels forward, the body gets a reaction that turns it backward. While it speeds up leaning forward, this can work against the forward turning force made by the weight. At a steady speed with no resistance, both forces vanish and the body stands straight.",
+    "파란 선은 두 바퀴 사이 받침점의 세로선이고, 자주색 선은 무게 중심의 세로선이에요. 움직이는 중에는 두 선이 다를 수 있어요. 둥근 화살표의 길이는 실제 힘의 크기가 아니에요.": "The blue line is the vertical line through the support point between the two wheels, and the purple line is the vertical line through the center of mass. While it moves, the two lines can differ. The length of the round arrows is not the real size of the force.",
+    "시계 방향(몸을 앞으로)": "Clockwise (body goes forward)",
+    "거의 없음": "Almost none"
+  }
+}
