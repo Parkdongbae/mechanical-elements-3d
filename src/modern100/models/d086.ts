@@ -574,7 +574,7 @@ export default function buildD086(): ModernModel {
   addLab(2, '주황: 벌어지는 마찰 조각', 0.6, null, -0.95, 3.22, 0.5);
   addLab(2, '초록: 회전 틀', 0.6, null, 1.5, 0.42, 0.5);
   addLab(2, '주황빛: 열이 나는 곳', 0.55, null, 1.22, 3.1, 0.5, () => dR.heat > 0.03);
-  addLab(2, '회전 틀이 도는 쪽', 0.5, null, 0.04, 1.03, 0.5, () => dR.v > 0.03 && runR());
+  addLab(2, '회전 틀: 줄과 반대쪽으로 3배 빨리', 0.5, null, 0.04, 1.03, 0.5, () => dR.v > 0.03 && runR());
   // 3단계
   addLab(3, '바깥 통', 0.42, 'tipDrum3', 0.92, 2.9, 0.5);
   addLab(3, '무거운 조각', 0.42, 'tipShoe3', -0.9, 2.12, 0.5);
@@ -812,6 +812,7 @@ export default function buildD086(): ModernModel {
     if (stage >= 2) {
       out.push({ label: '조각', value: dR.e <= 0 ? '오므림' : dR.e < K.EC - 1e-9 ? '벌어지는 중' : dR.F <= 0 ? '막 닿음' : '통에 비벼짐' });
     }
+    if (stage === 2) out.push({ label: '회전 틀이 도는 쪽', value: '줄 바퀴와 반대쪽(가려진 기어가 방향을 바꾸고 3배 빠르게 함)' });
     if (stage === 2) out.push({ label: '마찰로 열이 나는 정도', value: dR.heat < 0.01 ? '없음' : '있음' });
     if (stage === 3) out.push({ label: '회전 틀이 실제로 도는 쪽', value: dR.v < 0.01 ? '멈춤' : rR.sg === 1 ? '반시계 방향' : '시계 방향' });
     out.push({ label: '지금', value: doing() });
@@ -841,7 +842,7 @@ export default function buildD086(): ModernModel {
     stages: [
       { id: 'look', label: '번갈아 내려오기', hint: '두 사람의 빠르기를 비교해 보세요. 한쪽 줄이 내려가면 반대쪽 빈 벨트가 어디로 가나요?', view: views[0]! },
       { id: 'gears', label: '기어로 빨리 돌리기', hint: '파란 줄 바퀴와 초록 태양 기어를 비교하세요. 태양 기어가 세 배 빠르고 반대쪽으로 돌아요.', view: views[1]! },
-      { id: 'brake', label: '비비는 조각', hint: '빨라지면 주황 조각이 바깥 통에 닿아요. 닿아서 비벼질 때만 주황빛이 생기는지 보세요.', view: views[2]! },
+      { id: 'brake', label: '비비는 조각', hint: '초록 회전 틀은 기어 때문에 줄과 반대쪽으로 세 배 빨리 돌아요(앞 단계). 빨라지면 주황 조각이 바깥 통에 닿아요. 닿아서 비벼질 때만 주황빛이 생기는지 보세요.', view: views[2]! },
       { id: 'force', label: '벌어지는 까닭', hint: '회전 틀과 함께 돌며 본 그림이에요. 실제 통은 멈춰 있어요. 조각과 세 힘의 방향을 보세요.', view: views[3]! }
     ],
     setStage,
