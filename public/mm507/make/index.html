@@ -39,7 +39,8 @@ ol.steps{margin:6px 0 0;padding-left:22px}
 ol.steps li{margin:4px 0}
 .figs{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
 .figs a{display:block;overflow-x:auto;border:1px solid var(--line);border-radius:var(--rm);background:#fff}
-.figs img{display:block;width:auto;max-width:100%;height:auto;min-height:60px;margin:0 auto}
+.figs img,.figs object{display:block;width:auto;max-width:100%;height:auto;min-height:60px;margin:0 auto}
+.figs object{pointer-events:none}
 .figs a.gone{display:none}
 .fighint{font-size:13px;color:var(--dim);margin:-4px 0 8px}
 .ask li{margin:4px 0}
@@ -82,7 +83,7 @@ details.guide .body{padding:0 18px 18px}
 .pc.pr img{max-height:70px}
 .links a{display:inline-block;margin:2px 6px 0 0;font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
 .simp li{margin:3px 0}
-@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.figs img{max-width:none}h1{font-size:22px}.hide-m{display:none}.cls{min-width:600px}.cls td:nth-child(2){min-width:120px}.cls td:nth-child(6){min-width:180px}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.figs img,.figs object{max-width:none}h1{font-size:22px}.hide-m{display:none}.cls{min-width:600px}.cls td:nth-child(2){min-width:120px}.cls td:nth-child(6){min-width:180px}}
 </style>
 </head>
 <body>
@@ -130,7 +131,12 @@ var CLS=[['스파이크만','--c-spike'],['추가 부품','--c-extra'],['출력 
 var COLOR={};CLS.forEach(function(c){COLOR[c[0]]='var('+c[1]+')'});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pad(n){return String(n).padStart(3,'0')}
-function fig(f,alt){return '<a href="./fig/'+f+'" target="_blank" rel="noopener"><img loading="lazy" src="./fig/'+f+'" alt="'+esc(alt)+'" onerror="this.parentNode.classList.add(\'gone\')"></a>'}
+/* 조립 그림 안의 부품 사진은 <img> 로 넣으면 보이지 않아서 <object> 로 넣고, 화면에 들어올 때 불러와요 */
+function fig(f,alt){return '<a href="./fig/'+f+'" target="_blank" rel="noopener"><object class="lz" type="image/svg+xml" data-src="./fig/'+f+'" role="img" aria-label="'+esc(alt)+'" onerror="this.parentNode.classList.add(\'gone\')"></object></a>'}
+/* 접힌 카드 안의 그림은 카드를 펼칠 때 불러와요 */
+function loadFigs(){Array.prototype.forEach.call(document.querySelectorAll('object.lz:not([data])'),function(o){var d=o.closest('details');if(!d||d.open)o.setAttribute('data',o.getAttribute('data-src'))})}
+new MutationObserver(loadFigs).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('toggle',loadFigs,true);
 fetch('./data.json').then(function(r){return r.json()}).then(render).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p>자료를 불러오지 못했어요.</p>');console.error(e)});
 
 function render(d){
