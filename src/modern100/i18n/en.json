@@ -1997,7 +1997,8 @@
         ".9배": ".9 times the distance of the nearest flower",
         "둘 다 0": "Both 0",
         "전류를 바꾸면 코일의 힘과 판 용수철의 힘이 맞는 자리도 바뀌어요. 렌즈의 무게는 아주 작다고 보았어요.": "When you change the current, the place where the force of the coil and the force of the leaf springs match changes too. The weight of the lens is assumed to be very small.",
-        "크기가 같고 방향은 반대": "Same size, opposite direction"
+        "크기가 같고 방향은 반대": "Same size, opposite direction",
+        "조작을 끝냈어요. 렌즈가 자리를 찾으면 자동 움직임으로 돌아가요.": "You have finished. Once the lens finds its place, it goes back to moving on its own."
       }
     },
     "24": {
@@ -2498,7 +2499,10 @@
         "나오는 길": "Outward path",
         "손을 떼어 카드가 되돌아가는 중": "Hand released: card is going back",
         "들어가는 길": "Inward path",
-        "판 용수철이 핀을 바닥에 눌러요. 핀이 턱을 내려서면 턱이 벽처럼 막아서 되돌아가지 못해요.": "The plate spring presses the pin onto the bottom. Once the pin steps down a ledge, the ledge blocks it like a wall, so it cannot go back."
+        "판 용수철이 핀을 바닥에 눌러요. 핀이 턱을 내려서면 턱이 벽처럼 막아서 되돌아가지 못해요.": "The plate spring presses the pin onto the bottom. Once the pin steps down a ledge, the ledge blocks it like a wall, so it cannot go back.",
+        "손이 카드를 미는 중": "Hand is pushing the card",
+        "핀이 턱에 막혀 되돌아가지 못함": "Pin is blocked by a ledge and cannot go back",
+        "멈춤": "Stopped"
       }
     },
     "30": {
@@ -2911,7 +2915,7 @@
         "전지와 전류 바꿈 장치를 모터보다 작게 그렸어요. 냉각 통로와 구슬 받침은 생략했어요.": "The battery and the current switcher are drawn smaller than the motor. The cooling passages and the ball bearings are left out.",
         "같은 전류로 낼 수 있는 최대의 50%": "50% of the maximum possible with the same current",
         "자기장의 앞선 방향을 따라 자석에는 시계 반대 방향의 돌리는 힘이 생겨요. 일정하게 돌 때는 이 힘과 바퀴 쪽의 저항이 맞서며, 자석은 자기장과 같은 빠르기로 돌아요.": "A counterclockwise turning force acts on the magnet, toward the direction in which the field is ahead. When it turns at a steady speed, this force balances the resistance from the wheels, and the magnet turns at the same speed as the field.",
-        "모터는 「겉모습」 단계보다 ≈1.7배로 크게 그렸어요. 앞 뚜껑을 떼고 코일을 이 여섯 개에 나눠 감은 모형이에요. 뒤따르는 30°는 보기예요.": "The motor is drawn ≈1.7 times larger than in the “Outside” step. In this model, the front cover is removed and each coil is wound in two parts, six in all. The lag of 30° is just an example.",
+        "모터는 「겉모습」 단계보다 ≈1.7배로 크게 그렸어요. 앞 뚜껑을 떼고 코일을 쇠 틀의 이 여섯 개에 나눠 감은 모형이에요. 뒤따르는 30°는 보기예요.": "The motor is drawn ≈1.7 times larger than in the “Outside” step. In this model, the front cover is removed and the coils are wound around the six teeth of the iron frame. The lag of 30° is just an example.",
         "실제 전기차는 자석의 자리를 알아내 전류의 때를 맞춰요. 그러지 않고 전류만 갑자기 빨리 바꾸면 자석이 따라가지 못할 수 있어요. 자석이 없는 전기차 모터도 있어요.": "A real electric car finds the position of the magnet and times the current to match. If the current is suddenly changed faster without doing that, the magnet may not be able to keep up. Some electric car motors have no magnets at all.",
         "한 코일 묶음의 최대 크기의 150%(늘 같음)": "150% of the maximum of one coil group (always the same)",
         "세 전류의 크기는 1/3 주기씩 늦게 바뀌어요. 음수인 전류는 코일 축의 반대 방향으로 자기장을 만들어요. 세 자기장을 더하면 크기는 언제나 같고 방향만 돌아요.": "The sizes of the three currents change 1/3 of a cycle later one after another. A negative current makes a field in the direction opposite to the coil axis. When you add the three fields, the size is always the same and only the direction turns.",
@@ -4016,7 +4020,7 @@
         "갈림 장치 앞에서 멈춤": "Stopped before the switch",
         "갈림 장치 위에서 멈춤": "Stopped on the switch",
         "바퀴 쌍이 갈림 장치 위에 있어 레버를 옮길 수 없어요. 바퀴 쌍이 돌아오면 옮겨져요.": "The wheelset is on the switch, so the lever cannot be moved. It moves once the wheelset comes back.",
-        "레버가 끝까지 가서 잠기지 않았어요. 바퀴 쌍은 갈림 장치 앞에서 멈춰서 기다려요.": "The lever did not go all the way and is not locked. The wheelset stops before the switch and waits.",
+        "레버가 끝까지 가지 않아 잠기지 않았어요. 바퀴 쌍은 갈림 장치 앞에서 멈춰서 기다려요.": "The lever did not go all the way and is not locked. The wheelset stops before the switch and waits.",
         "바퀴 턱은 모서리 옆의 틈으로 지나가요. 안전 레일은 반대쪽 바퀴를 안에서 붙잡아, 턱이 모서리에 부딪히거나 틀린 길로 가지 않게 해요.": "The wheel flange passes through the gap beside the frog. The guard rail holds the opposite wheel from the inside, so the flange does not hit the frog or take the wrong path."
       }
     },

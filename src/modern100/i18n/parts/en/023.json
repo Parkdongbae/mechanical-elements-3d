@@ -5,7 +5,13 @@
     "where": "A phone camera",
     "principle": "Current is sent through a coil wound around the lens barrel, and the magnets push it back and forth. The lens stops where the force of the coil and the force of the leaf springs are equal.",
     "easy": "To take a sharp picture of a close object, the lens has to move farther from the sensor. When current flows through the coil around the lens barrel, the magnets push the lens, just like in a speaker. In this model, the stronger the current, the farther the lens moves from the sensor, and it stops where the force of the leaf springs matches the force of the coil.",
-    "parts": ["Lens barrel", "Coil", "Magnet", "Leaf spring", "Image sensor"],
+    "parts": [
+      "Lens barrel",
+      "Coil",
+      "Magnet",
+      "Leaf spring",
+      "Image sensor"
+    ],
     "aka": "Voice coil motor (VCM), autofocus (AF)",
     "why": "The inside of a phone is cramped, so it is hard to fit a big motor and gears. With a coil and magnets you can push the lens directly. Thin leaf springs hold the lens while still letting it move back and forth.",
     "ask": [
@@ -85,6 +91,7 @@
     ".9배": ".9 times the distance of the nearest flower",
     "둘 다 0": "Both 0",
     "전류를 바꾸면 코일의 힘과 판 용수철의 힘이 맞는 자리도 바뀌어요. 렌즈의 무게는 아주 작다고 보았어요.": "When you change the current, the place where the force of the coil and the force of the leaf springs match changes too. The weight of the lens is assumed to be very small.",
-    "크기가 같고 방향은 반대": "Same size, opposite direction"
+    "크기가 같고 방향은 반대": "Same size, opposite direction",
+    "조작을 끝냈어요. 렌즈가 자리를 찾으면 자동 움직임으로 돌아가요.": "You have finished. Once the lens finds its place, it goes back to moving on its own."
   }
 }
