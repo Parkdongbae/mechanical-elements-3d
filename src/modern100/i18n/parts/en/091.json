@@ -123,7 +123,7 @@
     "동전 없이 손잡이가 막힘": "The handle is blocked without a coin",
     "개": "pcs",
     "다음 캡슐을 기다림": "Waiting for the next capsule",
-    "원판의 벽이 캡슐을 밀어요. 공의 중심이 출구 모서리를 넘어야 떨어지기 시작해요. 출구에 조금 닿았다고 갑자기 빠지는 것이 아니에요. 빈 구멍은 막는 판을 지나 기다리던 캡슐을 하나 받아요.": "The wall of the disk pushes the capsule. The ball starts to fall only after its center passes the edge of the exit. It does not suddenly drop just because it touches the exit a little. The empty hole passes the blocking plate and receives one waiting capsule.",
+    "원판의 벽이 캡슐을 밀어요. 캡슐의 중심이 출구 모서리를 넘어야 떨어지기 시작해요. 출구에 조금 닿았다고 갑자기 빠지는 것이 아니에요. 빈 구멍은 막는 판을 지나 기다리던 캡슐을 하나 받아요.": "The wall of the disk pushes the capsule. The capsule starts to fall only after its center passes the edge of the exit. It does not suddenly drop just because it touches the exit a little. The empty hole passes the blocking plate and receives one waiting capsule.",
     "원판과 바닥, 막는 판을 같은 원통 모양으로 자르고 캡슐은 자르지 않았어요. 쌓인 캡슐과 먼 길을 뺐어요. 세로 안내 살은 설명용이고, 살을 붙잡는 통은 뺐어요. 자주색 화살표는 원판 벽이 캡슐을 미는 힘이에요. 공의 흔들림과 튐을 뺐어요.": "The disk, the floor, and the blocking plate are cut along the same cylinder shape, and the capsule is not cut. The piled-up capsules and the long path are left out. The vertical guide ribs are for explanation, and the tube that holds the ribs is left out. The magenta arrow is the force of the disk wall pushing the capsule. The wobbling and bouncing of the ball are left out.",
     "새 캡슐이 들어감": "A new capsule goes in",
     "작은 기어 10개, 원판 50개": "Small gear 10 teeth, disk 50 teeth",

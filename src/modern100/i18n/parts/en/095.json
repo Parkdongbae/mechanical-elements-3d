@@ -99,6 +99,7 @@
     "반시계 방향": "Counterclockwise",
     "시계 방향": "Clockwise",
     "판의 열과 완충기의 열": "Heat in the plate and heat in the buffer",
-    "흐르지 않음": "Not flowing"
+    "흐르지 않음": "Not flowing",
+    "자석의 힘이 커지는 중": "The magnet's force is growing"
   }
 }
