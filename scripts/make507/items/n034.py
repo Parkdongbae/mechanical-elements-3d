@@ -1,0 +1,239 @@
+# 034 내접 기어 — 안쪽에 이가 난 고리 기어 속에 작은 기어(피니언)가 물려 있다. 피니언을 돌리면 고리도 「같은 쪽」으로 돈다.
+# 설계표: docs/mm507-sheets/034.md (피니언 20 · 고리 48, 빠르기 0.42, 같은 방향). 여기서는 공용 905 고리 기어(안쪽 이 44)와
+# 상자 12이 기어(피니언)로: 축 사이 (44 − 12)/2 = 16 mm = 2칸, 빠르기 12/44 = 0.27, 같은 방향.
+# 새로 뽑는 부품은 없다(공용 905 하나).
+# 짜임(「고리 묶음」): 905 고리의 귀 구멍 네 개(가운데에서 ±24, ±16)가 5×7 틀의 네 모서리 구멍과 꼭 맞는다 → 핀 4개로 고리 앞에 5×7 틀,
+#   틀 긴 변 가운데 구멍 둘에 5칸 빔을 핀 2개로 건너 대면 빔 가운데 구멍(둥근 구멍)이 고리 한가운데에 온다. 이 둥근 구멍이 가운데 축 위에서 돈다.
+# 뒤판: 7×11 틀을 긴 변이 아래로 가게 세운다. 윗변 구멍 왼쪽부터 1~11번, 6번 = 가운데 축(고리 묶음이 도는 축), 4번 = 피니언 축(왼쪽 16 mm).
+# 좌표: 앞에서 본 모습 x(오른쪽 +), y(위 +), 가운데 축 (0, 0) = 뒤판 윗변 6번. 깊이 z: 뒤판 앞면 0, 앞쪽 +.
+import math
+from functools import lru_cache
+
+import common as CM
+import parts as P
+from draw import *  # noqa: F401,F403
+
+NO = 34
+NAME = "내접 기어"
+
+ZR, ZP = CM.RG_Z, 12                 # 고리 44, 피니언 12
+A = (ZR - ZP) * CM.RG_M / 2          # 축 사이 16
+PIN_X = -A                           # 피니언 축 = 윗변 4번(x −16)
+PLATE_HOLES = [(-40 + 8 * i, 0.0) for i in range(11)]   # 뒤판 윗변 1~11번
+G = 0.4
+TIP = {12: 7.0, 20: 11.0, 28: 15.0, 36: 19.0}
+BUSH_R = 3.6
+
+# 깊이(z) 층
+Z_PLATE = (-T, 0.0)
+Z_PHB = (0.0, 4.0)                   # 피니언 뒤 반 부시
+Z_PIN = (4.0, 4.0 + T)               # 피니언(앞면 11.8)
+Z_RING = (4.6, 4.6 + T)              # 고리(피니언보다 0.6 앞): 피니언 앞면이 틀 뒷면보다 0.6 뒤
+Z_FR = (Z_RING[1], Z_RING[1] + T)    # 고리 묶음의 5×7 틀
+Z_BM = (Z_FR[1], Z_FR[1] + T)        # 고리 묶음의 5칸 빔
+Z_SPACE = [(0.0, 8.0), (8.0, 16.0), (16.0, 20.0)]   # 가운데 축 위 부시 · 부시 · 반 부시(빔 뒤까지 20)
+Z_FB = (Z_BM[1], Z_BM[1] + 8.0)      # 빔 앞 부시
+Z_HANDLE = (-2 * T, -T)              # 뒤판 뒤 손잡이(12이)
+AX_C = (-T - 4.2, Z_FB[1])           # 가운데 축 6칸(48)
+AX_P = (Z_PIN[1] - 32.0, Z_PIN[1])   # 피니언 축 4칸(32): 앞 끝이 피니언 앞면에서 멈춤
+
+
+@lru_cache(None)
+def ring_plan():
+    return CM.ring_gear_plan()
+
+
+def ringset_parts(phi):
+    """앞에서 본 고리 묶음(고리 · 5×7 틀 · 5칸 빔)을 phi(도) 돌린 모양"""
+    fr = frame(7, 5, -24, -16)[0]
+    bm = beam(5, 0, -16, 90)[0]
+    return rot(ring_plan(), phi), rot(fr, phi), rot(bm, phi)
+
+
+def ringset_sweep():
+    _, fr, _ = ringset_parts(0)
+    g = unary_union([ring_plan(), fr])
+    return max(math.hypot(x, y) for p in polys(g) for x, y in p.exterior.coords)
+
+
+def ring_angle(th):
+    """피니언이 th(도) 돌 때 고리 각(같은 쪽, 12/44)"""
+    return th * ZP / ZR
+
+
+@lru_cache(None)
+def mesh_scan(per_tooth=40, teeth=3):
+    pin = CM.pinion(ZP)
+    ring = ring_plan()
+    ov, dmin = 0.0, 9e9
+    for i in range(teeth * per_tooth + 1):
+        th = 360.0 / ZP * i / per_tooth
+        p = affinity.translate(affinity.rotate(pin, th, origin=(0, 0)), PIN_X, 0)
+        r = affinity.rotate(ring, ring_angle(th), origin=(0, 0))
+        ov = max(ov, p.intersection(r).area)
+        dmin = min(dmin, p.distance(r))
+    # 반 이 틀어 놓으면 겹쳐야 한다(검사가 살아 있는지)
+    p = affinity.translate(affinity.rotate(pin, 180.0 / ZP, origin=(0, 0)), PIN_X, 0)
+    mis = p.intersection(ring).area
+    return ov, dmin, mis
+
+
+PARTS = []
+
+GUIDE = dict(
+    principle="고리 기어는 이가 안쪽에 나 있어요. 그 안에 물린 작은 기어(피니언)를 돌리면, 맞닿은 곳에서 두 기어의 이가 같은 쪽으로 밀려서 "
+              f"고리도 피니언과 「같은 쪽」으로 돌아요(바깥끼리 물리면 반대쪽). 빠르기는 이 수에 반비례해서 고리는 피니언의 {ZP}/{ZR} = {ZP / ZR:.2f}배예요. "
+              f"피니언이 {ZR // math.gcd(ZR, ZP)}바퀴 돌면 고리는 {ZP // math.gcd(ZR, ZP)}바퀴 돌아요.",
+    lego=[("frame7x11", 1, "뒤판(긴 변이 아래로 세움)"), ("frame5x7", 1, "고리 앞에 대는 틀"), ("beam5", 1, "고리 한가운데를 받는 빔"),
+          ("pin", 6, "고리 4 · 빔 2"), ("axle6", 1, "가운데 축"), ("axle4", 1, "피니언 축"), ("gear12", 2, "피니언 · 손잡이"),
+          ("bush", 3), ("half_bush", 2)],
+    steps=[
+        "고리 묶음: 공용 905 고리 기어(이가 안쪽) 앞에 5×7 틀(검정)을 대고, 고리 귀 구멍 네 개와 틀 네 모서리 구멍을 핀(검정) 4개로 이어요. "
+        "틀의 긴 변 가운데 구멍(위·아래, 4번) 두 곳에 5칸 빔(자홍)을 세로로 대고 핀 2개로 꽂아요. 빔 가운데 3번 구멍이 고리 한가운데에 와요.",
+        "뒤판: 7×11 틀(자홍)을 긴 변이 아래로 가게 세워요. 윗변 구멍을 왼쪽부터 1~11번이라고 해요. 6번 = 가운데 축, 4번 = 피니언 축(2칸 = 16 mm)이에요.",
+        "6칸 축(빨강)을 뒤에서 윗변 6번에 꽂고, 앞으로 부시 → 부시 → 반 부시를 끼운 뒤 고리 묶음의 빔 3번 구멍을 끼우고(고리가 뒤판 쪽) 앞에 부시로 막아요. 고리 묶음이 축 위에서 헐겁게 돌아야 해요.",
+        "4칸 축(검정) 뒤 끝에 12이 기어(손잡이)를 끼우고 뒤에서 윗변 4번에 꽂아요. 앞으로 반 부시 → 12이 기어(피니언)를 끼워 고리 안쪽 이에 물려요. "
+        "축 앞 끝이 피니언 앞면에서 멈춰야 고리 묶음의 틀에 닿지 않아요.",
+        "고리 앞 틀에 펜으로 표시를 하고, 뒤의 손잡이를 돌리며 고리와 피니언이 어느 쪽으로 도는지, 피니언이 몇 바퀴 돌 때 고리가 한 바퀴 도는지 세어 봐요.",
+    ],
+    ask=["피니언과 고리는 같은 쪽으로 돌아요. 바깥에 이가 난 큰 기어(예: 36이)와 물렸다면 어느 쪽으로 돌까요? 왜 다를까요?",
+         f"피니언을 {ZR // math.gcd(ZR, ZP)}바퀴 돌리면 고리는 몇 바퀴 돌까요? 피니언을 28이 기어로 바꾸면 축 사이는 몇 mm 가 될까요?"],
+    note="새로 뽑을 부품은 없어요. 공용 905 고리 기어(이 44개)를 하나 뽑아요(눕혀서, 지지대 없이).",
+    common=["905"],
+    simplify=[f"책은 피니언 20 · 고리 48(빠르기 0.42)이에요. 상자 12이 기어와 공용 고리(44)를 써서 빠르기가 {ZP / ZR:.2f}배예요. 같은 쪽으로 돈다는 것은 같아요.",
+              "책의 고리는 바깥 롤러 세 개가 받쳐요. 여기서는 고리 앞에 5×7 틀과 5칸 빔을 붙여 한가운데 축 위에서 돌게 했어요(책의 고리 가운데에는 축이 없어요).",
+              "책에는 손잡이가 없어요. 피니언 축 뒤 끝에 12이 기어를 손잡이로 달았어요."],
+)
+
+from shapely import affinity  # noqa: E402
+
+
+# ═════════════ 그림 ═════════════
+def _front(f, phi, th, plate=True, holder=True):
+    if plate:
+        f.lego(frame(11, 7, -40, -48)[0], "frame7x11", 0.25, 0.8, dash="4 2")
+    rg, fr, bm = ringset_parts(phi)
+    f.printed(rg, 0.95)
+    pin = mv(rot(CM.pinion(ZP).difference(P.cross_hole(0, 0, 4.8, 1.8)), th, 0, 0), PIN_X, 0)
+    f.lego(pin, "gear12", 1.0, 0.8)
+    f.axle(PIN_X, 0, th, key="axle4")
+    if not holder:
+        return
+    f.lego(fr, "frame5x7", 0.55, 0.9)
+    f.lego(bm, "beam5", 0.75, 0.9)
+    for x, y in CM.RG_EARS:
+        X, Y = rot(Point(x, y), phi).coords[0]
+        f.pin(X, Y)
+    for y in (-16, 16):
+        X, Y = rot(Point(0, y), phi).coords[0]
+        f.pin(X, Y)
+    f.axle(0, 0, 0, key="axle6")
+
+
+def _top(f):
+    """위에서 내려다본 모습: 가로 x, 세로 z(위가 앞)"""
+    f.lego(box(-43.6, Z_PLATE[0], 43.6, Z_PLATE[1]), "frame7x11", 0.9, 0.8)
+    f.lego(box(-2.4, AX_C[0], 2.4, AX_C[1]), "axle6", 1.0, 0.7)
+    for z0, z1 in Z_SPACE:
+        f.lego(box(-BUSH_R, z0, BUSH_R, z1), "bush" if z1 - z0 > 5 else "half_bush", 1.0, 0.7)
+    f.printed(box(-24 - 5.05, Z_RING[0], 24 + 5.05, Z_RING[1]))
+    f.lego(box(-27.6, Z_FR[0], 27.6, Z_FR[1]), "frame5x7", 0.9, 0.8)
+    f.lego(box(-3.6, Z_BM[0], 3.6, Z_BM[1]), "beam5", 1.0, 0.8)
+    f.lego(box(-BUSH_R, Z_FB[0], BUSH_R, Z_FB[1]), "bush", 1.0, 0.7)
+    x = PIN_X
+    f.lego(box(x - 2.4, AX_P[0], x + 2.4, AX_P[1]), "axle4", 1.0, 0.7)
+    f.lego(box(x - TIP[12], Z_PIN[0], x + TIP[12], Z_PIN[1]), "gear12", 1.0, 0.8)
+    f.lego(box(x - BUSH_R, Z_PHB[0], x + BUSH_R, Z_PHB[1]), "half_bush", 1.0, 0.7)
+    f.lego(box(x - TIP[12], Z_HANDLE[0], x + TIP[12], Z_HANDLE[1]), "gear12", 1.0, 0.8)
+
+
+def draw():
+    out = []
+    ov, dmin, mis = mesh_scan()
+    f = Fig(880, 560)
+    f.text(20, 32, f"034 맞물림 — 공용 905 고리 기어(안쪽 이 {ZR}) 속의 12이 기어. 새로 뽑을 부품 없음", "h", "start", px=True)
+    for k, th in enumerate((0.0, 90.0)):
+        f.at(190 + 330 * k, 250, 3.8)
+        _front(f, ring_angle(th), th, plate=False, holder=False)
+        for a in (90.0, 210.0, 330.0):
+            r0 = CM.RG_M * ZR / 2 + 1.0
+            pt = rot(Point(r0 * math.cos(math.radians(a)), r0 * math.sin(math.radians(a))), ring_angle(th))
+            f.path(pt.buffer(1.3, 16), "#facc15", "#854d0e", 0.8)
+        f.line(PIN_X, 0, PIN_X + 6 * math.cos(math.radians(th)), 6 * math.sin(math.radians(th)), "arr")
+        f.text(0, -46, f"피니언 {th:.0f}° → 고리 {ring_angle(th):.1f}°", "t")
+    f.at(190, 250, 3.8)
+    f.arc_arrow(PIN_X, 0, 10, 200, 320)
+    f.arc_arrow(0, 0, 38, 60, 120)
+    f.label(PIN_X - 4, 4, -44, 30, "피니언(12이, 구동)", "start")
+    f.label(18, 18, 34, 34, "고리 기어(공용 905)", "start")
+    f.dimension(PIN_X, -33, 0, -33, f"{A:.0f} mm = 2칸", (0, 14))
+    f.line(PIN_X, -2, PIN_X, -34, "lead")
+    f.line(0, -2, 0, -34, "lead")
+    f.at(520, 250, 3.8)
+    f.arc_arrow(PIN_X, 0, 10, 200, 320)
+    f.arc_arrow(0, 0, 38, 60, 120)
+    f.text(3, 40, "둘 다 반시계(같은 쪽)", "s", "start")
+    notes(f, 470, [f"축 사이 = (고리 {ZR} − 피니언 {ZP}) ÷ 2 = {A:.0f} mm → 레고 구멍 2칸. (28이 기어면 (44 − 28) ÷ 2 = 8 mm = 1칸)",
+                   f"피니언 1바퀴에 고리 {ZP}/{ZR} = {ZP / ZR:.3f}바퀴, 같은 쪽. 노란 점은 고리의 표시예요.",
+                   f"계산: 피니언 세 이를 도는 동안 두 기어 겹침 최대 {ov:.4f} mm², 가장 가까운 틈 {dmin:.2f} mm."], x=20)
+    out.append(f.save("034-parts.svg", "034 내접 기어 맞물림 그림"))
+
+    f = Fig(900, 760)
+    f.text(20, 32, "034 조립 — 왼쪽: 앞에서 본 모습(뒤판 윗변 구멍 번호), 오른쪽: 위에서 내려다본 모습(아래가 뒤판)", "h", "start", px=True)
+    f.at(270, 300, 4.0)
+    _front(f, 0.0, 0.0)
+    hole_numbers(f, PLATE_HOLES, dy=6.5)
+    hole_tag(f, 0, 0, "6번", dy=-44)
+    hole_tag(f, PIN_X, 0, "4번", dy=-44)
+    f.line(0, -2.6, 0, -40, "lead")
+    f.line(PIN_X, -2.6, PIN_X, -40, "lead")
+    f.label(-24, 16, -22, 48, "고리 귀 + 틀 모서리: 핀 4개", "middle")
+    f.label(0, 16, 14, 44, "5칸 빔 3번 구멍 = 가운데", "start")
+    f.text(0, -59, "뒤판: 7×11 틀(긴 변이 아래로 세움, 점선)", "s")
+    f.at(700, 300, 4.0)
+    _top(f)
+    f.label(PIN_X - 7, (Z_PIN[0] + Z_PIN[1]) / 2, -36, 14, "피니언", "end")
+    f.label(PIN_X - 7, (Z_HANDLE[0] + Z_HANDLE[1]) / 2, -36, -14, "손잡이(12이)", "end")
+    f.label(27, (Z_RING[0] + Z_RING[1]) / 2, 34, 6, "고리(뒤)", "start")
+    f.label(27, (Z_FR[0] + Z_FR[1]) / 2, 34, 18, "5×7 틀", "start")
+    f.label(3.6, (Z_BM[0] + Z_BM[1]) / 2, 34, 30, "5칸 빔", "start")
+    f.label(3.6, (Z_FB[0] + Z_FB[1]) / 2, 34, 42, "부시", "start")
+    f.label(3.6, 10, 18, -18, "부시 · 부시 · 반 부시", "start")
+    f.text(0, -26, "뒤판", "s")
+    f.text(0, 52, "↑ 앞", "s")
+    y = notes(f, 560, ["피니언 앞면(11.8)은 고리 앞 틀 뒷면(12.4)보다 0.6 mm 뒤에 있어서, 피니언 축이 돌아가는 틀에 닿지 않아요.",
+                       "고리 묶음(고리 + 5×7 틀 + 5칸 빔)은 가운데 축 위에서 빔의 둥근 구멍으로 헐겁게 돌아요.",
+                       f"고리 묶음이 도는 가장 큰 반지름 {ringset_sweep():.1f} mm — 뒤판 아래 바닥까지 {51.6 - ringset_sweep():.1f} mm 남아요."])
+    f.table(20, y + 12, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] + [("print", "905 고리 기어(공용)", "1개", ring_plan())])
+    out.append(f.save("034-assembly.svg", "034 내접 기어 조립 그림"))
+    return out
+
+
+# ═════════════ 검사 ═════════════
+def check():
+    ov, dmin, mis = mesh_scan()
+    w_in = ZP / ZR
+    w_out = -ZP / ZR            # 같은 피니언이 바깥 이 44개 기어와 물리면
+    sweep = ringset_sweep()
+    on_grid = all(abs(v / STUD - round(v / STUD)) < 1e-9 for v in (A, PIN_X))
+    ears_ok = sorted(CM.RG_EARS) == sorted([(-24, -16), (24, -16), (-24, 16), (24, 16)])
+    pin_to_spacer = A - TIP[ZP] - BUSH_R
+    pin_front_gap = Z_FR[0] - Z_PIN[1]
+    overlap_z = min(Z_PIN[1], Z_RING[1]) - max(Z_PIN[0], Z_RING[0])
+    spacer_gap = Z_BM[0] - Z_SPACE[-1][1]
+    floor_gap = 48 + 3.6 - sweep
+    return [
+        ("빠르기 비와 도는 쪽(내접)", abs(w_in - 12 / 44) < 1e-12 and w_in > 0, f"고리/피니언 = +{ZP}/{ZR} = +{w_in:.4f}(같은 쪽)"),
+        ("견줌: 바깥끼리 물리면 반대쪽", w_out < 0, f"바깥 이 44개 기어였다면 {w_out:+.4f}(반대쪽) — 내접은 부호만 바뀌어요"),
+        ("축 사이 = (44 − 12)/2 가 구멍 2칸", abs(A - 16) < 1e-9 and on_grid, f"{A:.0f} mm, 피니언 축 x {PIN_X:.0f} = 윗변 4번"),
+        ("905 고리 ↔ 12이 피니언 겹침 0(세 이 동안)", ov < 0.02, f"겹침 최대 {ov:.4f} mm², 가장 가까운 틈 {dmin:.3f} mm"),
+        ("실제로 물림(반 이 틀면 겹침)", mis > 1.0, f"{mis:.2f} mm²"),
+        ("고리 귀 구멍 = 5×7 틀 네 모서리", ears_ok, "(±24, ±16) — 핀 4개"),
+        ("피니언 앞면 ↔ 고리 앞 틀 틈", pin_front_gap >= 0.5, f"{pin_front_gap:.1f} mm (피니언 축도 피니언 앞면에서 멈춤)"),
+        ("피니언과 고리가 물리는 두께", overlap_z >= 6.5, f"{overlap_z:.1f} mm"),
+        ("피니언 ↔ 가운데 축 부시 틈", pin_to_spacer >= 1.5, f"{pin_to_spacer:.1f} mm"),
+        ("부시 3개 ↔ 고리 묶음 빔 틈", 0 <= spacer_gap <= 0.6, f"{spacer_gap:.1f} mm"),
+        ("고리 묶음이 돌 때 바닥에 안 닿음", floor_gap >= 5, f"도는 반지름 {sweep:.1f}, 남는 거리 {floor_gap:.1f} mm"),
+        ("축 길이", AX_C[1] - AX_C[0] <= 48 + 1e-9 and abs(AX_P[1] - AX_P[0] - 32) < 1e-9,
+         f"가운데 {AX_C[1] - AX_C[0]:.1f} ≤ 48, 피니언 축 32(뒤 손잡이 뒤로 {Z_HANDLE[0] - AX_P[0]:.1f} 나옴)"),
+    ]
