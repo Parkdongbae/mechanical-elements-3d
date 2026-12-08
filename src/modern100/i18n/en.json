@@ -3640,7 +3640,8 @@
         "천천히 빨라지는 중": "Speeding up slowly",
         "걸쇠가 내려옴": "Catch comes down",
         "차는 급히 느려지지만 구슬은 원래의 빠르기로 계속 가려고 해요. 차에 대해 앞으로 움직이며 비탈을 오르고 걸쇠를 들어요. 구슬은 접시와 걸쇠에서 받은 힘으로 속도가 바뀌어요. 구슬을 앞으로 당기는 새로운 힘이 생긴 것은 아니에요.": "The car slows down suddenly, but the ball tries to keep going at its original speed. It moves forward relative to the car, climbs the slope, and lifts the catch. The ball's speed changes because of the forces from the dish and the catch. No new force pulling the ball forward has appeared.",
-        "걸쇠는 톱니바퀴를 세울 뿐, 통을 바로 잠그지는 않아요. 통에 붙은 판이 더 돌면 핀이 비스듬한 홈을 따라가며 멈춤쇠를 바깥으로 밀어요. 멈춤쇠가 고정된 안쪽 톱니에 걸리면 벨트가 더 풀리지 않아요. 당기는 힘이 줄고 태엽이 조금 감으면 걸린 부품이 풀려요.": "The catch only stops the toothed wheel and does not lock the spool right away. When the plate fixed to the spool turns more, the pin follows the slanted slot and pushes the locking pawl outward. When the locking pawl catches the fixed inner teeth, the belt cannot unwind any more. When the pull gets weaker and the spring winds a little, the caught parts are released."
+        "걸쇠는 톱니바퀴를 세울 뿐, 통을 바로 잠그지는 않아요. 통에 붙은 판이 더 돌면 핀이 비스듬한 홈을 따라가며 멈춤쇠를 바깥으로 밀어요. 멈춤쇠가 고정된 안쪽 톱니에 걸리면 벨트가 더 풀리지 않아요. 당기는 힘이 줄고 태엽이 조금 감으면 걸린 부품이 풀려요.": "The catch only stops the toothed wheel and does not lock the spool right away. When the plate fixed to the spool turns more, the pin follows the slanted slot and pushes the locking pawl outward. When the locking pawl catches the fixed inner teeth, the belt cannot unwind any more. When the pull gets weaker and the spring winds a little, the caught parts are released.",
+        "배(예)": "times (example)"
       }
     },
     "43": {
@@ -12713,7 +12714,8 @@
         "파란 굽은 화살표는 위팔 1, 주황 굽은 화살표는 위팔 2 가 도는 쪽, 초록 곧은 화살표는 손목이 가는 쪽이에요.": "The blue curved arrow shows the way upper arm 1 turns, the orange curved arrow shows the way upper arm 2 turns, and the green straight arrow shows the way the wrist goes.",
         "공정실 받침 핀 위에 그대로 있어요": "Still resting on the support pins in the process chamber",
         "크기가 같은 두 기어가 맞물려 두 앞팔이 똑같은 각으로 기울어요. 그래서 손목판이 비틀리지 않아요.": "Two gears of the same size mesh, so the two forearms tilt by the same angle. So the wrist plate does not twist.",
-        "카메라가 손목을 따라가요. 웨이퍼는 기어가 보이도록 숨겼어요. 두 기어는 크기가 같고 서로 반 칸 어긋나게 맞물려 있어요.": "The camera follows the wrist. The wafer is hidden so you can see the gears. The two gears are the same size and mesh shifted by half a space."
+        "카메라가 손목을 따라가요. 웨이퍼는 기어가 보이도록 숨겼어요. 두 기어는 크기가 같고 서로 반 칸 어긋나게 맞물려 있어요.": "The camera follows the wrist. The wafer is hidden so you can see the gears. The two gears are the same size and mesh shifted by half a space.",
+        "출입실 받침 핀 위에 그대로 있어요": "Still resting on the support pins in the load lock"
       }
     },
     "139": {
