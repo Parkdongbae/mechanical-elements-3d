@@ -7,17 +7,21 @@ from shapely import affinity
 
 STUD = 8.0          # 레고 구멍 간격
 T = 7.8             # 빔 한 칸 두께
-AX_LEN, AX_W = 5.0, 2.0   # 십자 축 구멍(날개 길이, 날개 폭)
-PIN_D = 5.0         # 둥근 핀 구멍 지름
+# 시험 조각을 실제로 뽑아 보고 정함(2026-12-08): 십자는 1번, 둥근 구멍은 6번이 맞았다.
+AX_LEN, AX_W = 4.9, 1.9   # 십자 축 구멍(날개 길이, 날개 폭)
+PIN_D = 5.1         # 둥근 핀 구멍 지름
 
 
-def cross_hole(x=0.0, y=0.0, ln=AX_LEN, w=AX_W):
+def cross_hole(x=0.0, y=0.0, ln=None, w=None):
+    ln = AX_LEN if ln is None else ln
+    w = AX_W if w is None else w
     a = box(-ln / 2, -w / 2, ln / 2, w / 2)
     b = box(-w / 2, -ln / 2, w / 2, ln / 2)
     return affinity.translate(unary_union([a, b]), x, y)
 
 
-def round_hole(x=0.0, y=0.0, d=PIN_D):
+def round_hole(x=0.0, y=0.0, d=None):
+    d = PIN_D if d is None else d
     return Point(x, y).buffer(d / 2, 48)
 
 
