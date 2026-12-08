@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-label="009 원뿔 풀리 변속 부품 그림">
+<title>009 원뿔 풀리 변속 부품 그림</title>
+<style>
+text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;stroke-linejoin:round}
+.t{font-size:14px} .s{font-size:11px} .h{font-size:17px;font-weight:bold} .n{font-size:9.5px;fill:#334155}
+.hn{font-size:10px;font-weight:bold;fill:#1d4ed8}
+.dim{stroke:#475569;stroke-width:1;fill:none}
+.lead{stroke:#475569;stroke-width:0.9;fill:none}
+.arr{stroke:#dc2626;stroke-width:2;fill:none}
+</style>
+<defs>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#475569"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<pattern id="hp" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c2410c" stroke-width="1.2"/></pattern>
+<pattern id="hp2" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c2410c" stroke-width="1.2"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20.0" y="32.0" class="h" font-size="17" text-anchor="start">009 원뿔 풀리 2개(같은 모양) + 벨트 길잡이 1개</text>
+<path d="M218.10,323.70 L224.40,317.40 L224.40,289.26 L274.80,138.06 L274.80,112.02 L268.50,105.72 L268.50,97.32 L289.71,97.32 L289.71,130.92 L288.45,130.92 L288.45,296.40 L289.71,296.40 L289.71,330.00 L218.10,330.00 L218.10,323.70Z M331.50,97.32 L331.50,105.72 L325.20,112.02 L325.20,138.06 L375.60,289.26 L375.60,317.40 L381.90,323.70 L381.90,330.00 L310.29,330.00 L310.29,296.40 L311.55,296.40 L311.55,130.92 L310.29,130.92 L310.29,97.32 L331.50,97.32Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M218.10,323.70 L224.40,317.40 L224.40,289.26 L274.80,138.06 L274.80,112.02 L268.50,105.72 L268.50,97.32 L289.71,97.32 L289.71,130.92 L288.45,130.92 L288.45,296.40 L289.71,296.40 L289.71,330.00 L218.10,330.00 L218.10,323.70Z M331.50,97.32 L331.50,105.72 L325.20,112.02 L325.20,138.06 L375.60,289.26 L375.60,317.40 L381.90,323.70 L381.90,330.00 L310.29,330.00 L310.29,296.40 L311.55,296.40 L311.55,130.92 L310.29,130.92 L310.29,97.32 L331.50,97.32Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M218.10,323.70 L224.40,317.40 L224.40,289.26 L274.80,138.06 L274.80,112.02 L268.50,105.72 L268.50,97.32 L289.71,97.32 L289.71,130.92 L288.45,130.92 L288.45,296.40 L289.71,296.40 L289.71,330.00 L218.10,330.00 L218.10,323.70Z M331.50,97.32 L331.50,105.72 L325.20,112.02 L325.20,138.06 L375.60,289.26 L375.60,317.40 L381.90,323.70 L381.90,330.00 L310.29,330.00 L310.29,296.40 L311.55,296.40 L311.55,130.92 L310.29,130.92 L310.29,97.32 L331.50,97.32Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="300.0" y="372.0" class="s" font-size="11" text-anchor="middle">축을 지나게 자른 모습(뽑는 자세: 넓은 끝이 바닥)</text>
+<line x1="224.4" y1="289.3" x2="190.8" y2="289.3" class="lead"/>
+<line x1="274.8" y1="138.1" x2="190.8" y2="138.1" class="lead"/>
+<line x1="199.2" y1="289.3" x2="199.2" y2="138.1" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="163.2" y="217.7" class="s" font-size="11" text-anchor="middle">벨트 자리 36</text>
+<circle cx="375.6" cy="289.3" r="2.2" fill="#475569"/>
+<polyline points="375.6,289.3 409.2,280.9" class="lead"/>
+<text x="413.2" y="285.4" class="t" font-size="14" text-anchor="start">벨트 자리 지름 36</text>
+<circle cx="325.2" cy="138.1" r="2.2" fill="#475569"/>
+<polyline points="325.2,138.1 409.2,146.5" class="lead"/>
+<text x="413.2" y="151.0" class="t" font-size="14" text-anchor="start">벨트 자리 지름 12</text>
+<line x1="501.6" y1="330.0" x2="501.6" y2="97.3" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="531.6" y="217.7" class="s" font-size="11" text-anchor="middle">높이 55.4</text>
+<circle cx="350.4" cy="213.7" r="2.2" fill="#475569"/>
+<polyline points="350.4,213.7 409.2,213.7" class="lead"/>
+<text x="413.2" y="218.2" class="t" font-size="14" text-anchor="start">비탈 18°</text>
+<circle cx="331.5" cy="101.5" r="2.2" fill="#475569"/>
+<polyline points="331.5,101.5 409.2,80.5" class="lead"/>
+<text x="413.2" y="85.0" class="t" font-size="14" text-anchor="start">턱(아랫면 45°)</text>
+<circle cx="381.9" cy="326.6" r="2.2" fill="#475569"/>
+<polyline points="381.9,326.6 409.2,351.0" class="lead"/>
+<text x="413.2" y="355.5" class="t" font-size="14" text-anchor="start">테(벨트 빠짐 막음)</text>
+<circle cx="295.8" cy="109.9" r="2.2" fill="#475569"/>
+<polyline points="295.8,109.9 190.8,72.1" class="lead"/>
+<text x="186.8" y="76.6" class="t" font-size="14" text-anchor="end">십자 구멍(양 끝 8 mm)</text>
+<circle cx="293.3" cy="279.6" r="2.2" fill="#475569"/>
+<polyline points="293.3,279.6 190.8,304.8" class="lead"/>
+<text x="186.8" y="309.3" class="t" font-size="14" text-anchor="end">가운데는 둥근 구멍 Ø5.5</text>
+<path d="M720.00,208.00 L680.00,208.00 L680.00,184.00 L537.60,184.00 L537.60,164.00 L684.00,164.00 L684.00,172.00 L720.00,172.00 L720.00,208.00Z M703.80,186.20 L703.80,180.20 L696.20,180.20 L696.20,186.20 L690.20,186.20 L690.20,193.80 L696.20,193.80 L696.20,199.80 L703.80,199.80 L703.80,193.80 L709.80,193.80 L709.80,186.20 L703.80,186.20Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M720.00,208.00 L680.00,208.00 L680.00,184.00 L537.60,184.00 L537.60,164.00 L684.00,164.00 L684.00,172.00 L720.00,172.00 L720.00,208.00Z M703.80,186.20 L703.80,180.20 L696.20,180.20 L696.20,186.20 L690.20,186.20 L690.20,193.80 L696.20,193.80 L696.20,199.80 L703.80,199.80 L703.80,193.80 L709.80,193.80 L709.80,186.20 L703.80,186.20Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M720.00,208.00 L680.00,208.00 L680.00,184.00 L537.60,184.00 L537.60,164.00 L684.00,164.00 L684.00,172.00 L720.00,172.00 L720.00,208.00Z M703.80,186.20 L703.80,180.20 L696.20,180.20 L696.20,186.20 L690.20,186.20 L690.20,193.80 L696.20,193.80 L696.20,199.80 L703.80,199.80 L703.80,193.80 L709.80,193.80 L709.80,186.20 L703.80,186.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M566.40,184.00 L566.40,164.00 L545.60,164.00 L545.60,184.00 L566.40,184.00Z" fill="#ffffff" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M709.80,186.20 L709.80,193.80 L703.80,193.80 L703.80,199.80 L696.20,199.80 L696.20,193.80 L690.20,193.80 L690.20,186.20 L696.20,186.20 L696.20,180.20 L703.80,180.20 L703.80,186.20 L709.80,186.20Z" fill="#ffffff" fill-opacity="1.0" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="620.0" y="246.0" class="s" font-size="11" text-anchor="middle">벨트 길잡이: 위에서 본 모습(뽑는 자세)</text>
+<circle cx="703.2" cy="193.2" r="2.2" fill="#475569"/>
+<polyline points="703.2,193.2 724.0,226.0" class="lead"/>
+<text x="728.0" y="230.5" class="t" font-size="14" text-anchor="start">십자 구멍(길잡이 축)</text>
+<circle cx="556.0" cy="174.0" r="2.2" fill="#475569"/>
+<polyline points="556.0,174.0 556.0,142.0" class="lead"/>
+<text x="560.0" y="146.5" class="t" font-size="14" text-anchor="start">창: 벨트가 지나요</text>
+<path d="M537.60,290.00 L720.00,290.00 L720.00,330.00 L537.60,330.00 L537.60,290.00Z M566.40,322.00 L566.40,308.00 L556.00,297.60 L545.60,308.00 L545.60,322.00 L566.40,322.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M537.60,290.00 L720.00,290.00 L720.00,330.00 L537.60,330.00 L537.60,290.00Z M566.40,322.00 L566.40,308.00 L556.00,297.60 L545.60,308.00 L545.60,322.00 L566.40,322.00Z" fill="url(#hp2)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M537.60,290.00 L720.00,290.00 L720.00,330.00 L537.60,330.00 L537.60,290.00Z M566.40,322.00 L566.40,308.00 L556.00,297.60 L545.60,308.00 L545.60,322.00 L566.40,322.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="620.0" y="354.0" class="s" font-size="11" text-anchor="middle">옆에서 본 모습(높이 10, 창 지붕 45°)</text>
+<line x1="732.0" y1="330.0" x2="732.0" y2="290.0" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="744.0" y="314.0" class="s" font-size="11" text-anchor="middle">10</text>
+<text x="500.0" y="410.0" class="t" font-size="14" text-anchor="start">벨트 자리마다(앞 틀 안쪽 면에서 z mm):</text>
+<text x="500.0" y="430.0" class="s" font-size="11" text-anchor="start">위 반지름 / 아래 반지름 → 아래 축 빠르기(위 = 1), 벨트 길이</text>
+<text x="500.0" y="450.0" class="s" font-size="11" text-anchor="start">z   14:  18.8 /  6.8 → 2.76 배,   164.1 mm</text>
+<text x="500.0" y="467.0" class="s" font-size="11" text-anchor="start">z   20:  16.8 /  8.8 → 1.91 배,   162.0 mm</text>
+<text x="500.0" y="484.0" class="s" font-size="11" text-anchor="start">z   26:  14.8 / 10.8 → 1.37 배,   160.8 mm</text>
+<text x="500.0" y="501.0" class="s" font-size="11" text-anchor="start">z   32:  12.8 / 12.8 → 1.00 배,   160.4 mm</text>
+<text x="500.0" y="518.0" class="s" font-size="11" text-anchor="start">z   38:  10.8 / 14.8 → 0.73 배,   160.8 mm</text>
+<text x="500.0" y="535.0" class="s" font-size="11" text-anchor="start">z   44:   8.8 / 16.8 → 0.52 배,   162.0 mm</text>
+<text x="500.0" y="552.0" class="s" font-size="11" text-anchor="start">z   50:   6.8 / 18.8 → 0.36 배,   164.1 mm</text>
+<text x="40.0" y="470.0" class="s" font-size="11" text-anchor="start">반지름은 고무줄 가운데까지(겉면 + 0.8).</text>
+<text x="40.0" y="488.0" class="s" font-size="11" text-anchor="start">곧은 원뿔: 양 끝에서 벨트가 3.6 mm 길어요.</text>
+<text x="40.0" y="506.0" class="s" font-size="11" text-anchor="start">고무줄이 늘어나 받아 줘요(010 과 견주기).</text>
+</svg>
