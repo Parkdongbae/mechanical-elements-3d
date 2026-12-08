@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" role="img" aria-label="129 중국식 윈들러스 부품과 줄 길">
+<title>129 중국식 윈들러스 부품과 줄 길</title>
+<style>
+text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;stroke-linejoin:round}
+.t{font-size:14px} .s{font-size:11px} .h{font-size:17px;font-weight:bold} .n{font-size:9.5px;fill:#334155}
+.hn{font-size:10px;font-weight:bold;fill:#1d4ed8}
+.dim{stroke:#475569;stroke-width:1;fill:none}
+.lead{stroke:#475569;stroke-width:0.9;fill:none}
+.arr{stroke:#dc2626;stroke-width:2;fill:none}
+</style>
+<defs>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#475569"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<pattern id="hp" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c2410c" stroke-width="1.2"/></pattern>
+<pattern id="hp2" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c2410c" stroke-width="1.2"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20.0" y="32.0" class="h" font-size="17" text-anchor="start">129 중국식 윈들러스 — 출력하는 통(굵은 통 + 가는 통)과 줄이 지나는 길</text>
+<path d="M210.00,300.00 L312.56,300.00 L312.56,288.00 L300.56,288.00 L300.56,247.20 L312.56,235.20 L312.56,223.20 L270.56,223.20 L270.56,182.40 L282.56,170.40 L282.56,158.40 L210.00,158.40 L210.00,300.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M210.00,300.00 L312.56,300.00 L312.56,288.00 L300.56,288.00 L300.56,247.20 L312.56,235.20 L312.56,223.20 L270.56,223.20 L270.56,182.40 L282.56,170.40 L282.56,158.40 L210.00,158.40 L210.00,300.00Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M210.00,300.00 L312.56,300.00 L312.56,288.00 L300.56,288.00 L300.56,247.20 L312.56,235.20 L312.56,223.20 L270.56,223.20 L270.56,182.40 L282.56,170.40 L282.56,158.40 L210.00,158.40 L210.00,300.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M210.00,300.00 L107.44,300.00 L107.44,288.00 L119.44,288.00 L119.44,247.20 L107.44,235.20 L107.44,223.20 L149.44,223.20 L149.44,182.40 L137.44,170.40 L137.44,158.40 L210.00,158.40 L210.00,300.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M210.00,300.00 L107.44,300.00 L107.44,288.00 L119.44,288.00 L119.44,247.20 L107.44,235.20 L107.44,223.20 L149.44,223.20 L149.44,182.40 L137.44,170.40 L137.44,158.40 L210.00,158.40 L210.00,300.00Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M210.00,300.00 L107.44,300.00 L107.44,288.00 L119.44,288.00 L119.44,247.20 L107.44,235.20 L107.44,223.20 L149.44,223.20 L149.44,182.40 L137.44,170.40 L137.44,158.40 L210.00,158.40 L210.00,300.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M224.70,306.00 L224.70,152.40 L195.30,152.40 L195.30,306.00 L224.70,306.00Z" fill="#a7abae" fill-opacity="0.25" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.5" stroke-linejoin="round"/>
+<text x="71.4" y="267.6" class="s" font-size="11" text-anchor="end">굵은 통</text>
+<text x="71.4" y="202.8" class="s" font-size="11" text-anchor="end">가는 통</text>
+<line x1="210.0" y1="324.0" x2="303.6" y2="324.0" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="256.8" y="338.0" class="s" font-size="11" text-anchor="middle">R 15.6</text>
+<line x1="210.0" y1="134.4" x2="273.6" y2="134.4" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="241.8" y="128.4" class="s" font-size="11" text-anchor="middle">r 10.6</text>
+<line x1="336.6" y1="300.0" x2="336.6" y2="158.4" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="358.6" y="233.2" class="s" font-size="11" text-anchor="middle">23.6</text>
+<text x="210.0" y="360.0" class="s" font-size="11" text-anchor="middle">통 단면(줄 가운데 반지름, 바닥 폭 6.8)</text>
+<path d="M795.88,325.74 L795.88,300.00 L508.12,300.00 L508.12,325.74 L795.88,325.74Z" fill="#4fa9d6" fill-opacity="0.35" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 2"/>
+<path d="M795.88,168.00 L795.88,142.26 L508.12,142.26 L508.12,168.00 L795.88,168.00Z" fill="#4fa9d6" fill-opacity="0.35" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 2"/>
+<text x="493.6" y="317.8" class="s" font-size="11" text-anchor="end">앞 틀</text>
+<text x="493.6" y="160.1" class="s" font-size="11" text-anchor="end">뒤 틀</text>
+<path d="M708.41,273.60 L708.41,267.00 L701.81,267.00 L701.81,244.56 L708.41,237.96 L708.41,231.36 L685.31,231.36 L685.31,208.92 L691.91,202.32 L691.91,195.72 L612.09,195.72 L612.09,202.32 L618.69,208.92 L618.69,231.36 L595.59,231.36 L595.59,237.96 L602.19,244.56 L602.19,267.00 L595.59,267.00 L595.59,273.60 L708.41,273.60Z" fill="#fb923c" fill-opacity="0.6" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M708.41,273.60 L708.41,267.00 L701.81,267.00 L701.81,244.56 L708.41,237.96 L708.41,231.36 L685.31,231.36 L685.31,208.92 L691.91,202.32 L691.91,195.72 L612.09,195.72 L612.09,202.32 L618.69,208.92 L618.69,231.36 L595.59,231.36 L595.59,237.96 L602.19,244.56 L602.19,267.00 L595.59,267.00 L595.59,273.60 L708.41,273.60Z" fill="url(#hp)" fill-opacity="0.6" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M708.41,273.60 L708.41,267.00 L701.81,267.00 L701.81,244.56 L708.41,237.96 L708.41,231.36 L685.31,231.36 L685.31,208.92 L691.91,202.32 L691.91,195.72 L612.09,195.72 L612.09,202.32 L618.69,208.92 L618.69,231.36 L595.59,231.36 L595.59,237.96 L602.19,244.56 L602.19,267.00 L595.59,267.00 L595.59,273.60 L708.41,273.60Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M655.96,378.54 L655.96,129.06 L648.04,129.06 L648.04,378.54 L655.96,378.54Z" fill="#a7abae" fill-opacity="0.5" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M603.04,277.59 L696.46,228.36 L684.46,205.59 L591.04,254.82 L603.04,277.59Z" fill="#fb923c" fill-opacity="0.75" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M603.04,277.59 L696.46,228.36 L684.46,205.59 L591.04,254.82 L603.04,277.59Z" fill="url(#hp2)" fill-opacity="0.75" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M603.04,277.59 L696.46,228.36 L684.46,205.59 L591.04,254.82 L603.04,277.59Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="600.5" y1="264.4" x2="687.0" y2="218.8" class="dim"/>
+<path d="M604.83,264.36 L604.81,264.78 L604.75,265.20 L604.65,265.61 L604.51,266.00 L604.33,266.38 L604.11,266.74 L603.86,267.08 L603.58,267.39 L603.26,267.68 L602.93,267.93 L602.56,268.14 L602.18,268.32 L601.79,268.47 L601.38,268.57 L600.96,268.63 L600.54,268.65 L600.12,268.63 L599.71,268.57 L599.30,268.47 L598.90,268.32 L598.52,268.14 L598.16,267.93 L597.82,267.68 L597.51,267.39 L597.23,267.08 L596.98,266.74 L596.76,266.38 L596.58,266.00 L596.44,265.61 L596.34,265.20 L596.27,264.78 L596.25,264.36 L596.27,263.94 L596.34,263.52 L596.44,263.11 L596.58,262.72 L596.76,262.34 L596.98,261.98 L597.23,261.64 L597.51,261.33 L597.82,261.04 L598.16,260.79 L598.52,260.58 L598.90,260.40 L599.30,260.25 L599.71,260.15 L600.12,260.09 L600.54,260.07 L600.96,260.09 L601.38,260.15 L601.79,260.25 L602.18,260.40 L602.56,260.58 L602.93,260.79 L603.26,261.04 L603.58,261.33 L603.86,261.64 L604.11,261.98 L604.33,262.34 L604.51,262.72 L604.65,263.11 L604.75,263.52 L604.81,263.94 L604.83,264.36Z" fill="#6b4f2a" fill-opacity="1.0" fill-rule="evenodd" stroke="#6b4f2a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M691.25,218.82 L691.23,219.24 L691.16,219.66 L691.06,220.07 L690.92,220.46 L690.74,220.84 L690.52,221.20 L690.27,221.54 L689.99,221.85 L689.68,222.14 L689.34,222.39 L688.98,222.60 L688.60,222.78 L688.20,222.93 L687.79,223.03 L687.38,223.09 L686.96,223.11 L686.54,223.09 L686.12,223.03 L685.71,222.93 L685.32,222.78 L684.94,222.60 L684.57,222.39 L684.24,222.14 L683.92,221.85 L683.64,221.54 L683.39,221.20 L683.17,220.84 L682.99,220.46 L682.85,220.07 L682.75,219.66 L682.69,219.24 L682.67,218.82 L682.69,218.40 L682.75,217.98 L682.85,217.57 L682.99,217.18 L683.17,216.80 L683.39,216.44 L683.64,216.10 L683.92,215.79 L684.24,215.50 L684.57,215.25 L684.94,215.04 L685.32,214.86 L685.71,214.71 L686.12,214.61 L686.54,214.55 L686.96,214.53 L687.38,214.55 L687.79,214.61 L688.20,214.71 L688.60,214.86 L688.98,215.04 L689.34,215.25 L689.68,215.50 L689.99,215.79 L690.27,216.10 L690.52,216.44 L690.74,216.80 L690.92,217.18 L691.06,217.57 L691.16,217.98 L691.23,218.40 L691.25,218.82Z" fill="#6b4f2a" fill-opacity="1.0" fill-rule="evenodd" stroke="#6b4f2a" stroke-width="0.5" stroke-linejoin="round"/>
+<circle cx="600.5" cy="264.4" r="2.2" fill="#475569"/>
+<polyline points="600.5,264.4 493.6,280.2" class="lead"/>
+<text x="489.6" y="284.7" class="t" font-size="14" text-anchor="end">굵은 통 가닥(앞)</text>
+<circle cx="687.0" cy="218.8" r="2.2" fill="#475569"/>
+<polyline points="687.0,218.8 757.6,122.5" class="lead"/>
+<text x="761.6" y="127.0" class="t" font-size="14" text-anchor="start">가는 통 가닥(뒤)</text>
+<circle cx="681.1" cy="221.9" r="2.2" fill="#475569"/>
+<polyline points="681.1,221.9 797.2,220.8" class="lead"/>
+<text x="801.2" y="225.3" class="t" font-size="14" text-anchor="start">도르래 28° 비스듬</text>
+<text x="652.0" y="359.7" class="t" font-size="14" text-anchor="middle">위에서: 두 가닥이 앞뒤로 어긋나 도르래가 비스듬히 서요</text>
+<text x="20.0" y="420.0" class="s" font-size="11" text-anchor="start">굵은 통 가닥은 통 왼쪽 앞에서, 가는 통 가닥은 통 오른쪽 뒤에서 곧게 내려와요. 두 가닥 사이 거리 = 좌우 R + r 26.19, 앞뒤 13.80.</text>
+<text x="20.0" y="441.0" class="s" font-size="11" text-anchor="start">손잡이 한 바퀴: (큰 둘레 98.0 − 작은 둘레 66.6) ÷ 2 = 15.71 mm, 줄 길이로 푼 값 처음 15.71·끝 15.71 mm.</text>
+<text x="20.0" y="462.0" class="s" font-size="11" text-anchor="start">두 가닥은 바퀴마다 함께 뒤로 1.1 mm 옮겨 가서 사이가 그대로예요(굵은 통은 감기며, 가는 통은 풀리며).</text>
+<text x="20.0" y="483.0" class="s" font-size="11" text-anchor="start">손 힘: (추 50 + 도르래 걸이 5.7) g × (R − r) 5 ÷ (2 × 손잡이 8) ≈ 17.4 g(마찰 빼고) → 힘은 약 3.2 분의 1.</text>
+</svg>
