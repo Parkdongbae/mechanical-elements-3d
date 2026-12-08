@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 56.5 40.0" width="56" height="40"><defs><pattern id="hp" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c2410c" stroke-width="1.2"/></pattern></defs>
+<path d="M0.0,36.0 L0.0,15.1 L15.3,15.1 L15.3,0.0 L37.2,0.0 L37.2,15.1 L52.5,15.1 L52.5,36.0 L0.0,36.0Z" fill="#fb923c" fill-rule="evenodd" stroke="none"/><path d="M0.0,36.0 L0.0,15.1 L15.3,15.1 L15.3,0.0 L37.2,0.0 L37.2,15.1 L52.5,15.1 L52.5,36.0 L0.0,36.0Z" fill="url(#hp)" fill-rule="evenodd" stroke="none"/><path d="M0.0,36.0 L0.0,15.1 L15.3,15.1 L15.3,0.0 L37.2,0.0 L37.2,15.1 L52.5,15.1 L52.5,36.0 L0.0,36.0Z" fill="none" fill-rule="evenodd" stroke="#9a3412" stroke-width="1"/>
+</svg>
