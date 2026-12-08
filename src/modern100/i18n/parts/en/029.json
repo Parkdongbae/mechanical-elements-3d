@@ -5,7 +5,15 @@
     "where": "A memory card slot, and the doors of some cabinets that open and close when you push them",
     "principle": "Because of the ledges on the bottom of the groove, the pin can only go around the heart-shaped groove in one direction. If you press once and let go, the pin catches in the dent. If you press and let go again, the spring pushes the card out.",
     "easy": "The plunger has a groove that goes around in a heart shape, and a thin pin follows that groove. The bottom of the groove has ledges like stairs, so once the pin steps down a ledge, it cannot go back. If you press once and let go, the pin catches in the dent of the heart. If you press and let go again, the pin leaves by the other path, and the spring pushes the card out.",
-    "parts": ["Plunger", "Heart-shaped groove", "Ledge on the groove bottom", "Follower pin", "Pressing-plate spring", "Return spring", "Card"],
+    "parts": [
+      "Plunger",
+      "Heart-shaped groove",
+      "Ledge on the groove bottom",
+      "Follower pin",
+      "Pressing-plate spring",
+      "Return spring",
+      "Card"
+    ],
     "aka": "Push-push mechanism, heart cam (heart-shaped groove)",
     "why": "To pull a card out with your fingertips, the card has to stick far out of the slot. With this method, pressing the same spot once more makes the card come out, so you do not need a separate eject button. The catching and releasing are done only by the groove and the springs, without electricity.",
     "ask": [
@@ -78,6 +86,9 @@
     "나오는 길": "Outward path",
     "손을 떼어 카드가 되돌아가는 중": "Hand released: card is going back",
     "들어가는 길": "Inward path",
-    "판 용수철이 핀을 바닥에 눌러요. 핀이 턱을 내려서면 턱이 벽처럼 막아서 되돌아가지 못해요.": "The plate spring presses the pin onto the bottom. Once the pin steps down a ledge, the ledge blocks it like a wall, so it cannot go back."
+    "판 용수철이 핀을 바닥에 눌러요. 핀이 턱을 내려서면 턱이 벽처럼 막아서 되돌아가지 못해요.": "The plate spring presses the pin onto the bottom. Once the pin steps down a ledge, the ledge blocks it like a wall, so it cannot go back.",
+    "손이 카드를 미는 중": "Hand is pushing the card",
+    "핀이 턱에 막혀 되돌아가지 못함": "Pin is blocked by a ledge and cannot go back",
+    "멈춤": "Stopped"
   }
 }

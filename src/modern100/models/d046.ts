@@ -577,7 +577,7 @@ export default function buildD046(): ModernModel {
       if (blockedLever)
         out.push({ label: '레버 잠김', value: '바퀴 쌍이 갈림 장치 위에 있어 레버를 옮길 수 없어요. 바퀴 쌍이 돌아오면 옮겨져요.' });
       if (blockedTrain)
-        out.push({ label: '바퀴 쌍 멈춤', value: '레버가 끝까지 가서 잠기지 않았어요. 바퀴 쌍은 갈림 장치 앞에서 멈춰서 기다려요.' });
+        out.push({ label: '바퀴 쌍 멈춤', value: '레버가 끝까지 가지 않아 잠기지 않았어요. 바퀴 쌍은 갈림 장치 앞에서 멈춰서 기다려요.' });
     }
     out.push({
       label: '원리',
