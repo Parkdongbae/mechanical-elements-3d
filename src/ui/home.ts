@@ -231,7 +231,7 @@ export class HomeScreen {
               <strong>507 직접 만들기</strong>
               <small>레고 스파이크 프라임과 3D 프린터로 책 속 기계를 손으로 만들어 봐요.</small>
               <span class="home-mm-meta">
-                <span>스파이크만 <strong>197</strong> · 출력 필요 <strong>207</strong> · 살 것만 <strong>44</strong></span>
+                <span>스파이크만 <strong>197</strong> · 출력 필요 <strong>202</strong> · 살 것만 <strong>44</strong></span>
               </span>
             </span>
             <span class="home-mm-go">${ICON.play}<span>만들러 가기</span></span>
