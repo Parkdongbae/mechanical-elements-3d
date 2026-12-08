@@ -7122,7 +7122,7 @@
       },
       "controls": {
         "돌림 머리의 각": "Angle of the turning head",
-        "높이 틀의 높이": "Height of the lifting frame",
+        "들어 올리는 틀의 높이": "Height of the lifting frame",
         "넣기": "Insert",
         "잠그기": "Lock",
         "들기": "Lift"
@@ -7239,8 +7239,8 @@
         "띠의 이가 바퀴의 홈에 들어가요. 위 가닥과 아래 가닥이 반대로 가는 것을 보세요.": "The teeth of the belt fit into the grooves of the wheel. Watch the upper strand and the lower strand go in opposite directions."
       },
       "controls": {
-        "거리 문에서 사람까지(앞쪽 +, 뒤쪽 −)": "Distance from the door to the person (front +, back −)",
-        "사이 문 사이에 서기(0 아니오, 1 예)": "Standing between the doors (0 no, 1 yes)",
+        "문에서 사람까지의 거리(앞쪽 +, 뒤쪽 −)": "Distance from the door to the person (front +, back −)",
+        "문 사이에 서기(0 아니오, 1 예)": "Standing between the doors (0 no, 1 yes)",
         "다가가기": "Approach",
         "지나가기": "Pass through",
         "멀어지기": "Move away",

@@ -599,8 +599,8 @@ export default function buildD079(): ModernModel {
     ],
     setStage,
     controls: [
-      { id: 'dist', label: '거리 문에서 사람까지(앞쪽 +, 뒤쪽 −)', min: -1.5, max: 1.5, step: 0.05, value: Z_START, unit: 'm' },
-      { id: 'gap', label: '사이 문 사이에 서기(0 아니오, 1 예)', min: 0, max: 1, step: 1, value: 0 }
+      { id: 'dist', label: '문에서 사람까지의 거리(앞쪽 +, 뒤쪽 −)', min: -1.5, max: 1.5, step: 0.05, value: Z_START, unit: 'm' },
+      { id: 'gap', label: '문 사이에 서기(0 아니오, 1 예)', min: 0, max: 1, step: 1, value: 0 }
     ],
     presets: [
       { label: '다가가기', values: { dist: 0.6, gap: 0 } },

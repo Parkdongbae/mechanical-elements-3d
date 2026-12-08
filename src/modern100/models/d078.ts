@@ -733,7 +733,7 @@ export default function buildD078(): ModernModel {
     setStage,
     controls: [
       { id: 'turn', label: '돌림 머리의 각', min: 0, max: 90, step: 1, value: 0, unit: '°' },
-      { id: 'height', label: '높이 틀의 높이', min: 0, max: 100, step: 1, value: 0, unit: '%' }
+      { id: 'height', label: '들어 올리는 틀의 높이', min: 0, max: 100, step: 1, value: 0, unit: '%' }
     ],
     presets: [
       { label: '넣기', values: { height: 0, turn: 0 } },
