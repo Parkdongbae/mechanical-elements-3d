@@ -1,14 +1,20 @@
-# 507 직접 만들기 — STL 과 그림(SVG) 만들기.  python scripts/make507/build.py
-# 결과: public/mm507/make/stl/*.stl, public/mm507/make/fig/*.svg
+# 507 직접 만들기 — STL 과 그림(SVG) 만들기.
+#   python scripts/make507/build.py            모든 번호(items/nNNN.py) + 공용 부품 901~908, STL 과 그림
+#   python scripts/make507/build.py 097        097 번만(STL 과 그림). 번호는 여러 개 써도 된다: 097 117
+#   python scripts/make507/build.py stl        STL 만 / fig 그림만 / common 공용 부품만(stl·fig 와 함께 써도 됨)
+# 결과: public/mm507/make/stl/*.stl, public/mm507/make/fig/*.svg, public/mm507/make/common.json
+# 번호별 모양·그림·검사는 items/nNNN.py 에 있다(규칙: items/README.md). 그림 공통 도구는 draw.py.
+import json
 import math
 import os
 import sys
+import time
 
 import manifold3d as mf
 import numpy as np
 import trimesh
 from shapely import affinity
-from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,627 +22,45 @@ sys.path.insert(0, HERE)
 import parts as P  # noqa: E402
 import common as CM  # noqa: E402
 import lego_colors as LC  # noqa: E402
-from common import cross_section, polys  # noqa: E402,F401
-
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-MAKE_DIR = os.path.join(ROOT, "public", "mm507", "make")
-STL_DIR = os.path.join(MAKE_DIR, "stl")
-FIG_DIR = os.path.join(MAKE_DIR, "fig")
-T = P.T
-STUD = P.STUD
-
-
-def rot(g, deg, cx=0.0, cy=0.0):
-    return affinity.rotate(g, deg, origin=(cx, cy))
-
-
-def mv(g, dx, dy):
-    return affinity.translate(g, dx, dy)
+from draw import (C, FIG_DIR, MAKE_DIR, STL_DIR, STUD, T, Fig, axle_side, beam, cross_mark,  # noqa: E402,F401
+                  man_project, man_slice, mv, notes, rot, write_lego_icons, write_print_icon)
+import items  # noqa: E402
 
 
 # ═════════════════════════════ STL ═════════════════════════════
-def solid(layers):
-    """layers: [(평면 모양, z0, z1)] → 합친 Manifold"""
-    return CM.layers(layers)
-
-
 def write_manifold(name, m):
     # 아주 짧은 모서리(길이 0 에 가까운 것)를 없애야 STL 로 저장했다 읽어도 물 샐 틈 없는 겉면이 된다
     mesh = m.simplify(1e-4).to_mesh()
     tm = trimesh.Trimesh(vertices=np.asarray(mesh.vert_properties)[:, :3].astype(np.float64),
                          faces=np.asarray(mesh.tri_verts), process=False)
+    os.makedirs(STL_DIR, exist_ok=True)
     path = os.path.join(STL_DIR, name)
     tm.export(path)
     return path
 
 
-def write_stl(name, layers):
-    return write_manifold(name, solid(layers))
-
-
-def build_stls():
-    """대표 5종과 시험 조각(구멍 치수: 십자 4.9×1.9, 둥근 5.1)"""
-    os.makedirs(STL_DIR, exist_ok=True)
-    base, top = P.geneva_driver()
-    wheel, hub = P.geneva_wheel()
-    jobs = [
-        ("033-ellipse-gear.stl", [(P.ellipse_gear()[0], 0, T)]),
-        ("068-driver.stl", [(base, 0, 3.0), (top, 3.0, T)]),
-        ("068-wheel.stl", [(hub, 0, 3.4), (wheel, 3.4, T)]),
-        ("091-tri-eccentric.stl", [(P.tri_eccentric()[0], 0, T)]),
-        ("096-heart-cam.stl", [(P.heart_cam()[0], 0, T)]),
-        ("138-three-lobe-cam.stl", [(P.tri_lobe_cam()[0], 0, T)]),
-        ("000-test-bar.stl", [(P.test_bar(), 0, T)]),
-    ]
-    return [(write_stl(n, l), None) for n, l in jobs]
+def build_item_stls(mods):
+    """번호 파일의 PARTS 마다 STL 하나"""
+    out = []
+    for mod in mods:
+        for part in mod.PARTS:
+            m = part["make"]()
+            out.append((write_manifold(part["file"], m), part.get("probe")))
+            write_print_icon(part["file"], man_project(m))   # 페이지 준비물 칸의 주황 빗금 그림
+    return out
 
 
 def build_common_stls():
     """공용 출력 부품 901~908"""
-    os.makedirs(STL_DIR, exist_ok=True)
-    return [(write_manifold(n, fn()), probe) for n, fn, probe in CM.stl_jobs()]
-
-
-# ═════════════════════════════ SVG ═════════════════════════════
-# 출력 부품은 모두 주황 + 빗금(lego_colors.PRINT_*), 레고 부품은 상자 속 실제 색(lego_colors.LEGO)
-C = dict(
-    ink="#1f2937", dim="#475569", part=LC.PRINT_FILL, part_s=LC.PRINT_STROKE,
-    lego="#cbd5e1", lego_s="#475569", hole="#ffffff",
-    axle="#111827", red="#dc2626", green="#15803d", back="#e2e8f0",
-)
-
-STYLE = f"""<style>
-text{{font-family:sans-serif;fill:{C['ink']};paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;stroke-linejoin:round}}
-.t{{font-size:14px}} .s{{font-size:11px}} .h{{font-size:17px;font-weight:bold}} .n{{font-size:9.5px;fill:#334155}}
-.dim{{stroke:{C['dim']};stroke-width:1;fill:none}}
-.lead{{stroke:{C['dim']};stroke-width:0.9;fill:none}}
-.arr{{stroke:{C['red']};stroke-width:2;fill:none}}
-</style>
-<defs>
-<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="{C['dim']}"/></marker>
-<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{C['red']}"/></marker>
-<pattern id="hp" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="{LC.PRINT_HATCH}" stroke-width="1.2"/></pattern>
-<pattern id="hp2" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="{LC.PRINT_HATCH}" stroke-width="1.2"/></pattern>
-</defs>"""
-
-
-class Fig:
-    """mm 좌표(위가 +y)를 SVG 픽셀로 바꿔 그린다."""
-
-    def __init__(self, w, h, s=6.0):
-        self.w, self.h, self.s = w, h, s
-        self.ox, self.oy = 0.0, 0.0
-        self.out = []
-
-    def at(self, ox, oy, s=None):
-        """mm 원점을 픽셀 (ox, oy) 에 둔다"""
-        self.ox, self.oy = ox, oy
-        if s:
-            self.s = s
-
-    def xy(self, x, y):
-        return self.ox + self.s * x, self.oy - self.s * y
-
-    def raw(self, t):
-        self.out.append(t)
-
-    def path(self, geom, fill, stroke, sw=1.2, op=1.0, dash=None):
-        d = []
-        for p in polys(geom):
-            for ring in [p.exterior, *p.interiors]:
-                pts = [self.xy(x, y) for x, y in ring.coords]
-                d.append("M" + " L".join(f"{X:.2f},{Y:.2f}" for X, Y in pts) + "Z")
-        if not d:
-            return
-        da = f' stroke-dasharray="{dash}"' if dash else ""
-        self.out.append(f'<path d="{" ".join(d)}" fill="{fill}" fill-opacity="{op}" fill-rule="evenodd" '
-                        f'stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"{da}/>')
-
-    def line(self, x0, y0, x1, y1, cls="dim", m0=False, m1=False, extra=""):
-        X0, Y0 = self.xy(x0, y0)
-        X1, Y1 = self.xy(x1, y1)
-        mk = "ar" if cls == "arr" else "ad"
-        ms = (f' marker-start="url(#{mk})"' if m0 else "") + (f' marker-end="url(#{mk})"' if m1 else "")
-        self.out.append(f'<line x1="{X0:.1f}" y1="{Y0:.1f}" x2="{X1:.1f}" y2="{Y1:.1f}" class="{cls}"{ms}{extra}/>')
-
-    def text(self, x, y, s, cls="t", anchor="middle", px=False, color=None):
-        X, Y = (x, y) if px else self.xy(x, y)
-        col = f' style="fill:{color}"' if color else ""
-        self.out.append(f'<text x="{X:.1f}" y="{Y:.1f}" class="{cls}" text-anchor="{anchor}"{col}>{s}</text>')
-
-    def label(self, x, y, tx, ty, s, anchor="start", cls="t"):
-        """(x,y) 점에서 (tx,ty) 글자 자리로 끌어낸 이름표(모두 mm)"""
-        X, Y = self.xy(x, y)
-        self.out.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="2.2" fill="{C["dim"]}"/>')
-        TX, TY = self.xy(tx, ty)
-        self.out.append(f'<polyline points="{X:.1f},{Y:.1f} {TX:.1f},{TY:.1f}" class="lead"/>')
-        dx = 4 if anchor == "start" else (-4 if anchor == "end" else 0)
-        self.text(TX + dx, TY + 4.5, s, cls, anchor, px=True)
-
-    def dimension(self, x0, y0, x1, y1, s, off=(0, 0), cls="s"):
-        self.line(x0, y0, x1, y1, "dim", True, True)
-        X, Y = self.xy((x0 + x1) / 2, (y0 + y1) / 2)
-        self.text(X + off[0], Y + off[1], s, cls, px=True)
-
-    def arc_arrow(self, cx, cy, r, a0, a1, cls="arr"):
-        """mm 중심, 각도(도) a0→a1 로 도는 화살표(반시계가 +)"""
-        n = 24
-        pts = [self.xy(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
-                       cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
-        self.out.append(f'<polyline points="{" ".join(f"{X:.1f},{Y:.1f}" for X, Y in pts)}" class="{cls}" marker-end="url(#ar)"/>')
-
-    def axle(self, x, y, deg=0.0, key=None):
-        """축 끝모습(십자). key 를 주면 그 축의 상자 속 색으로"""
-        fill, stroke = (C["axle"], C["axle"]) if key is None else LC.color_of(key)[:2]
-        self.path(rot(P.cross_hole(x, y, 4.8, 1.8), deg, x, y), fill, stroke, 0.8)
-
-    def printed(self, geom, op=1.0, hatch="hp", sw=1.2, dash=None):
-        """출력 부품: 주황 + 빗금"""
-        self.path(geom, LC.PRINT_FILL, "none", 0, op)
-        self.path(geom, f"url(#{hatch})", "none", 0, op)
-        self.path(geom, "none", LC.PRINT_STROKE, sw, 1.0, dash)
-
-    def lego(self, geom, key, op=1.0, sw=1.1, dash=None):
-        """레고 부품: 상자 속 실제 색"""
-        fill, stroke, _ = LC.color_of(key)
-        self.path(geom, fill, stroke, sw, op, dash)
-
-    def table(self, x, y, rows, title="준비물", col_w=None):
-        """준비물 표(픽셀 자리). rows: ("lego", 키, 개수) 또는 ("print", 이름, 개수) 또는 ("buy", 이름, 개수)
-        색 견본과 색 이름 글을 함께 쓴다(색을 못 가려도 찾을 수 있게). 다 그린 높이를 돌려준다"""
-        self.text(x, y, title, "t", "start", px=True)
-        yy = y + 8
-        for kind, k, n in rows:
-            if kind == "lego":
-                fill, stroke, _ = LC.color_of(k)
-                self.raw(f'<rect x="{x:.1f}" y="{yy:.1f}" width="22" height="12" rx="2" fill="{fill}" stroke="{stroke}" stroke-width="1"/>')
-                s = LC.label(k)
-            elif kind == "print":
-                self.raw(f'<rect x="{x:.1f}" y="{yy:.1f}" width="22" height="12" rx="2" fill="{LC.PRINT_FILL}" stroke="{LC.PRINT_STROKE}" stroke-width="1"/>')
-                self.raw(f'<rect x="{x:.1f}" y="{yy:.1f}" width="22" height="12" rx="2" fill="url(#hp)"/>')
-                s = f"{k}(출력, {LC.PRINT_NAME})"
-            else:
-                self.raw(f'<rect x="{x:.1f}" y="{yy:.1f}" width="22" height="12" rx="2" fill="#ffffff" stroke="{C["dim"]}" stroke-width="1" stroke-dasharray="3 2"/>')
-                s = f"{k}(사서 씀)"
-            self.text(x + 28, yy + 10, f"{s} {n}" if n else s, "s", "start", px=True)
-            yy += 18
-        return yy - y
-
-    def save(self, name, title):
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w:.0f} {self.h:.0f}" '
-               f'width="{self.w:.0f}" height="{self.h:.0f}" role="img" aria-label="{title}">\n'
-               f'<title>{title}</title>\n{STYLE}\n<rect width="100%" height="100%" fill="#ffffff"/>\n'
-               + "\n".join(self.out) + "\n</svg>\n")
-        with open(os.path.join(FIG_DIR, name), "w", encoding="utf-8") as f:
-            f.write(svg)
-
-
-# ── 레고 부품 모양 ─────────────────────────────────────────────
-def beam(n, x0=0.0, y0=0.0, deg=0.0):
-    """n 칸 빔: 1번 구멍이 (x0,y0), deg 방향으로 늘어남. (모양, 구멍 중심 목록)"""
-    L = (n - 1) * STUD
-    body = LineString([(0, 0), (L, 0)]).buffer(3.6, 32)
-    holes = [Point(i * STUD, 0).buffer(2.4, 32) for i in range(n)]
-    g = mv(rot(body.difference(unary_union(holes)), deg, 0, 0), x0, y0)
-    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
-    pts = [(x0 + i * STUD * c, y0 + i * STUD * s) for i in range(n)]
-    return g, pts
-
-
-def frame(nx, ny, x0=0.0, y0=0.0):
-    """nx×ny 열린 틀(테두리에만 구멍). 왼쪽 아래 구멍이 (x0,y0). (모양, 아랫변 구멍들, 왼변 구멍들)"""
-    W, H = (nx - 1) * STUD, (ny - 1) * STUD
-    outer = box(0, 0, W, H).buffer(3.6, 32, join_style=1)
-    inner = box(3.6, 3.6, W - 3.6, H - 3.6)
-    holes = []
-    for i in range(nx):
-        holes += [Point(i * STUD, 0).buffer(2.4, 24), Point(i * STUD, H).buffer(2.4, 24)]
-    for j in range(1, ny - 1):
-        holes += [Point(0, j * STUD).buffer(2.4, 24), Point(W, j * STUD).buffer(2.4, 24)]
-    g = mv(outer.difference(inner).difference(unary_union(holes)), x0, y0)
-    bottom = [(x0 + i * STUD, y0) for i in range(nx)]
-    left = [(x0, y0 + j * STUD) for j in range(ny)]
-    right = [(x0 + W, y0 + j * STUD) for j in range(ny)]
-    top = [(x0 + i * STUD, y0 + H) for i in range(nx)]
-    return g, bottom, left, right, top
-
-
-def draw_lego(f, g, key, op=1.0):
-    f.lego(g, key, op)
-
-
-def hole_numbers(f, pts, dx=0.0, dy=-5.6, every=1, start=1):
-    for i, (x, y) in enumerate(pts):
-        if (i + start) % every == 0 or i == 0 or i == len(pts) - 1:
-            X, Y = f.xy(x + dx, y + dy)
-            f.text(X, Y + 3.5, str(i + start), "n", px=True)
-
-
-def cross_mark(f, x, y, ln=P.AX_LEN, w=P.AX_W):
-    f.path(P.cross_hole(x, y, ln, w), "#ffffff", C["red"], 1.6)
-
-
-# ═════════════════════════════ 그림들 ═════════════════════════════
-def fig_000():
-    f = Fig(560, 352)
-    f.at(70, 150, 9.0)
-    f.text(20, 32, "공차 시험 조각 — 먼저 한 개 뽑아 맞는 구멍을 고른다", "h", "start", px=True)
-    f.text(f.xy(8, 0)[0], 66, "1~3: 십자 축 구멍(날개 길이×폭)", "s", px=True)
-    f.text(f.xy(32, 0)[0], 66, "4~6: 둥근 핀 구멍(지름)", "s", px=True)
-    f.printed(P.test_bar(), sw=1.4)
-    for i, (x, k, lab, ln, w) in enumerate(P.TEST_HOLES):
-        if k == "cross":
-            f.path(P.cross_hole(x, 0, ln, w), "none", C["red"], 1.4)
-        f.text(x, 6.6, lab, "s")
-        f.text(x, -8.6, f"{i + 1}", "t")
-    f.dimension(-5, -11.5, 45, -11.5, "전체 50 mm · 폭 10 mm · 두께 7.8 mm · 구멍 간격 8 mm", (0, 17))
-    f.text(20, 305, "축이 손으로 밀어 꼭 끼면서 빠지지 않는 십자 구멍, 핀이 부드럽게 도는 둥근 구멍의 크기를 적어 둔다.", "s", "start", px=True)
-    f.text(20, 322, "윗변의 작은 홈 쪽이 1번이다.", "s", "start", px=True)
-    f.text(20, 340, "우리 교실 프린터에서는 1번(4.9×1.9)·6번(Ø5.1)이 맞았다 → 모든 STL 이 이 크기다.", "s", "start", px=True, color=C["red"])
-    f.save("000-parts.svg", "공차 시험 조각 부품 그림")
-
-
-def fig_033_parts():
-    f = Fig(760, 538)
-    f.at(420, 260, 7.0)
-    f.text(20, 32, "033 타원 기어 — 같은 것 2개 뽑기", "h", "start", px=True)
-    a, b, c = P.ELL_A, P.ELL_B, P.ELL_C
-    g, _ = P.ellipse_gear()
-    f.printed(g)
-    t = np.linspace(0, 2 * math.pi, 300)
-    pitch = Polygon(np.c_[a * np.cos(t) - c, b * np.sin(t)])
-    f.path(pitch, "none", C["part_s"], 0.8, dash="4 3")
-    cross_mark(f, 0, 0)
-    f.label(0, -2.5, 18, -10, "십자 구멍 = 초점(축)", "start")
-    f.label(a - c + 1.2, 0, 18, 6, "뾰족한 쪽", "start")
-    f.label(-a - c - 1.2, 0, -33, 6, "넓은 쪽", "end")
-    f.label(-2 * STUD, -2.5, -33, -12, "둥근 구멍 Ø5.1 2개", "end")
-    f.text(-33, -14.6, "(가볍게, 핀 꽂아 표시)", "s", "end")
-    for x in (-a - c, 0, a - c):
-        f.line(x, 3 if x == 0 else 1, x, 24.5, "lead")
-    f.dimension(0, 23, a - c, 23, "12", (0, -6))
-    f.dimension(-a - c, 23, 0, 23, "28", (0, -6))
-    f.line(-a - c, -1, -a - c, -24.5, "lead")
-    f.line(a - c, -1, a - c, -24.5, "lead")
-    f.dimension(-a - c, -23, a - c, -23, "피치 긴 지름 40", (0, 16))
-    f.text(20, 482, f"이 {P.ELL_N}개 · 피치 곡선(점선): 긴 반지름 20, 짧은 반지름 {b:.1f}, 초점 사이 16(왼쪽 둥근 구멍 자리가 다른 초점) · 두께 7.8 mm", "s", "start", px=True)
-    f.text(20, 500, "두 기어를 초점에 꽂고 축 사이를 40 mm(빔 5칸) 두면 늘 맞닿아 구른다.", "s", "start", px=True)
-    f.text(20, 518, "출력 부품은 주황 빗금으로 그린다. 십자 구멍 4.9×1.9, 둥근 구멍 Ø5.1.", "s", "start", px=True)
-    f.save("033-parts.svg", "033 타원 기어 부품 그림")
-
-
-def fig_033_asm():
-    f = Fig(780, 500)
-    f.at(175, 200, 4.4)
-    f.text(20, 32, "033 타원 기어 조립 — 15칸 빔 3번·8번 구멍", "h", "start", px=True)
-    bm, pts = beam(15)
-    draw_lego(f, bm, "beam15")
-    g, _ = P.ellipse_gear()
-    x1, x2 = pts[2][0], pts[7][0]
-    f.printed(mv(g, x1, 0), 0.8)
-    f.printed(mv(g, x2, 0), 0.8, "hp2")
-    f.axle(x1, 0, key="axle3")
-    f.axle(x2, 0, key="axle3")
-    hole_numbers(f, pts, dy=-6.0)
-    f.dimension(x1, 25, x2, 25, "축 사이 40 mm = 5칸", (0, -6))
-    f.label(x1 + 11, 0, x1 + 4, -30, "왼쪽: 뾰족한 쪽이 오른쪽", "end")
-    f.label(x2 - 26, -6, x2 + 2, -30, "오른쪽: 넓은 쪽이 왼쪽", "start")
-    f.arc_arrow(x1, 0, 31, 150, 210)
-    f.text(x1 - 34, 13, "고르게 돌림", "s", "end")
-    f.arc_arrow(x2, 0, 31, 30, -30)
-    f.text(x2 + 34, 13, "빨라졌다 느려졌다", "s", "start")
-    f.label(pts[14][0] + 3.6, 0, pts[14][0] - 4, -22, "15칸 빔(검정)", "start")
-    f.text(20, 372, "1) 15칸 빔(검정) 3번·8번 구멍에 3칸 축(노랑)을 꽂는다.  2) 두 기어를 십자 구멍(초점)에 끼워 맞대고 부시(연회색)로 막는다.", "s", "start", px=True)
-    f.text(20, 390, "3) 한 축을 고르게 돌리면 다른 축은 한 바퀴 동안 한 번 빨라졌다 느려진다.", "s", "start", px=True)
-    f.table(20, 418, [("lego", "beam15", "1개"), ("lego", "axle3", "2개"), ("lego", "bush", "2개")])
-    f.table(400, 418, [("print", "타원 기어", "2개")], title="뽑을 것")
-    f.save("033-assembly.svg", "033 타원 기어 조립 그림")
-
-
-def fig_068_parts():
-    f = Fig(800, 545)
-    f.text(20, 32, "068 한 톱니 간헐 기어 — 구동 바퀴 1개, 10홈 바퀴 1개", "h", "start", px=True)
-    base, top = P.geneva_driver()
-    wheel, hub = P.geneva_wheel()
-    R = P.GV_A + 3.2
-    # 구동 바퀴 (윗면)
-    f.at(190, 200, 6.0)
-    f.printed(base)
-    f.printed(top, hatch="hp2", sw=1.6)
-    cross_mark(f, 0, 0)
-    f.label(P.GV_A, 1.5, 17, 18, "핀 Ø4", "start")
-    f.label(-4, 3, -14, 18, "잠금 원판", "end")
-    f.label(-9, -8, -14, -18, "바닥판 Ø26", "end")
-    f.text(0, -23.5, "구동 바퀴(윗면)", "t")
-    # 구동 바퀴 옆모습
-    f.at(190, 420, 6.0)
-    f.printed(box(-R, 0, R, 3.0))
-    f.printed(box(-P.GV_Z, 3.0, P.GV_Z, T), hatch="hp2", sw=1.6)
-    f.printed(box(P.GV_A - 2, 3.0, P.GV_A + 2, T), hatch="hp2", sw=1.6)
-    f.dimension(R + 2.5, 0, R + 2.5, 3.0, "3", (10, 4))
-    f.dimension(R + 2.5, 3.0, R + 2.5, T, "4.8", (16, 4))
-    f.text(0, -6, "옆모습: 바닥판 위에 잠금 원판과 핀", "s")
-    # 홈 바퀴
-    f.at(560, 250, 4.4)
-    f.printed(wheel)
-    f.path(Point(0, 0).buffer(6.0, 48), "none", C["part_s"], 1.0, dash="3 2")
-    cross_mark(f, 0, 0)
-    f.dimension(-P.GV_RW, -32, P.GV_RW, -32, f"지름 {2 * P.GV_RW:.1f}", (0, 15))
-    f.line(-P.GV_RW, -2, -P.GV_RW, -33.5, "lead")
-    f.line(P.GV_RW, -2, P.GV_RW, -33.5, "lead")
-    f.label(P.GV_RW - 4, 0, 34, 12, "홈 10개", "start")
-    hx, hy = math.cos(math.radians(-18)) * 24.0, math.sin(math.radians(-18)) * 24.0
-    f.label(hx, hy, 34, -12, "오목한 곳", "start")
-    rx, ry = 16 * math.cos(math.radians(18)), 16 * math.sin(math.radians(18))
-    f.label(rx, ry, 4, 34, "표시 구멍(도는 것이 보이게)", "start")
-    f.label(-4.2, -4.2, -30, -20, "볼록한 가운데(뒷면)", "end")
-    # 홈 바퀴 옆모습
-    f.at(560, 470, 4.4)
-    f.printed(box(-6, 0, 6, 3.4))
-    f.printed(box(-P.GV_RW, 3.4, P.GV_RW, T))
-    f.dimension(P.GV_RW + 3, 0, P.GV_RW + 3, 3.4, "3.4", (16, 4))
-    f.dimension(P.GV_RW + 3, 3.4, P.GV_RW + 3, T, "4.4", (16, 4))
-    f.text(0, -5.5, "옆모습: 볼록한 가운데가 빔 쪽", "s")
-    f.text(20, 532, "두께는 둘 다 7.8 mm. 잠금 원판이 홈 바퀴의 오목한 곳에 들어가 있는 동안 홈 바퀴는 돌지 못한다.", "s", "start", px=True)
-    f.save("068-parts.svg", "068 한 톱니 간헐 기어 부품 그림")
-
-
-def _geneva_scene(f, al_deg, title, note):
-    base, top = P.geneva_driver()
-    wheel, hub = P.geneva_wheel()
-    bm, pts = beam(9)
-    draw_lego(f, bm, "beam9")
-    x1, y1 = pts[2]
-    x2 = pts[6][0]
-    al = math.radians(al_deg)
-    be = -P.geneva_wheel_angle(al) + math.pi
-    f.path(mv(Point(0, 0).buffer(6.0, 48), x2, 0), "none", C["part_s"], 0.9, dash="3 2")
-    f.printed(mv(rot(base, al_deg), x1, 0), sw=1.1)
-    f.printed(mv(rot(wheel, math.degrees(be)), x2, 0), 0.9, "hp2", 1.1)
-    f.printed(mv(rot(top, al_deg), x1, 0), sw=1.6)
-    f.axle(x1, 0, al_deg, key="axle3")
-    f.axle(x2, 0, math.degrees(be), key="axle3")
-    hole_numbers(f, pts, dy=-5.4)
-    f.arc_arrow(x1, 0, 16.5, 95, 165)
-    X, _ = f.xy(x2 - 14, 0)
-    f.text(X, f.oy - f.s * 38, title, "t", px=True)
-    f.text(X, f.oy + f.s * 40, note, "s", px=True)
-
-
-def fig_068_asm():
-    f = Fig(800, 540)
-    f.text(20, 32, "068 조립 — 빔 3번 구멍에 구동 바퀴, 7번 구멍에 홈 바퀴(축 사이 32 mm = 4칸)", "h", "start", px=True)
-    f.at(110, 225, 4.0)
-    _geneva_scene(f, 180, "잠긴 자세", "잠금 원판이 오목한 곳을 막아 홈 바퀴가 못 돈다")
-    f.label(16 - 6, 6, -10, 27, "구동 바퀴", "start")
-    f.label(48 + 10, 20, 62, 30, "홈 바퀴", "start")
-    f.at(470, 225, 4.0)
-    _geneva_scene(f, 0, "넘기는 자세", "핀이 홈에 들어가 홈 바퀴를 한 칸(36°) 넘긴다")
-    f.label(16 + P.GV_A, -1, 6, -28, "핀", "end")
-    f.text(20, 422, "1) 9칸 빔(진회색) 3번·7번 구멍에 3칸 축(노랑)을 꽂는다.  2) 3번에 구동 바퀴(바닥판이 빔 쪽), 7번에 홈 바퀴(볼록한 가운데가 빔 쪽).", "s", "start", px=True)
-    f.text(20, 440, "3) 바깥에 부시(연회색)를 끼워 막는다.  구동 바퀴를 한 바퀴 돌리면 홈 바퀴는 한 칸만 돌고 나머지 동안은 잠겨 있다.", "s", "start", px=True)
-    f.table(20, 468, [("lego", "beam9", "1개"), ("lego", "axle3", "2개"), ("lego", "bush", "2개")])
-    f.table(400, 468, [("print", "구동 바퀴", "1개"), ("print", "10홈 바퀴", "1개")], title="뽑을 것")
-    f.save("068-assembly.svg", "068 한 톱니 간헐 기어 조립 그림")
-
-
-def fig_091_parts():
-    f = Fig(560, 380)
-    f.at(250, 210, 8.0)
-    f.text(20, 32, "091 삼각 편심 — 1개 뽑기", "h", "start", px=True)
-    g, body = P.tri_eccentric()
-    f.printed(g, sw=1.3)
-    cross_mark(f, 0, 0)
-    x0, y0, x1, y1 = body.bounds
-    f.line(x0 - 3, y0, x1 + 3, y0, "lead")
-    f.line(x0 - 3, y1, x1 + 3, y1, "lead")
-    f.dimension(x1 + 2, y0, x1 + 2, y1, f"폭 {y1 - y0:.1f}", (30, 4))
-    f.label(0, -2.5, -14, -9, "십자 구멍(한 모서리)", "end")
-    f.text(20, 330, f"정삼각형 변 {P.TRI_S} mm 의 뢸로 삼각형을 {P.TRI_R:.0f} mm 둥글게 키운 모양: 어느 방향으로 재도 폭이 {P.TRI_S + 2 * P.TRI_R:.1f} mm.", "s", "start", px=True)
-    f.text(20, 348, "그래서 5×7 틀 안(높이 약 24~25 mm)에서 틈 0.4~1.2 mm 를 두고 돌고, 틀은 위아래로만 움직인다.", "s", "start", px=True)
-    f.text(20, 366, "두께 7.8 mm.", "s", "start", px=True)
-    f.save("091-parts.svg", "091 삼각 편심 부품 그림")
-
-
-def _tri_scene(f, deg, title):
-    g, body = P.tri_eccentric()
-    cam = rot(g, deg)
-    cb = rot(body, deg)
-    lo = cb.bounds[1]
-    # 뒤 받침 빔(가로 9칸, 가운데 5번 구멍에 축)
-    bk, bpts = beam(9, -32, 0)
-    f.lego(bk, "beam9", 0.35, 0.9, dash="4 2")
-    # 안내 빔(세로 7칸) 양쪽
-    for xg in (-32, 32):
-        gb, gp = beam(7, xg, -24, 90)
-        draw_lego(f, gb, "beam7")
-    # 틀: 아랫변 안쪽 면이 편심 맨 아래에 얹힘
-    fy = lo - 3.6
-    fr, bot, left, right, top = frame(7, 5, -24, fy)
-    f.lego(fr, "frame5x7", 0.9)
-    f.printed(cam)
-    f.axle(0, 0, deg, key="axle3")
-    X, _ = f.xy(0, 0)
-    f.text(X, f.oy + f.s * 34, title, "t", px=True)
-    return fy
-
-
-def fig_091_asm():
-    f = Fig(800, 560)
-    f.text(20, 32, "091 조립 — 축에 삼각 편심, 그 둘레에 5×7 틀, 틀 양옆에 안내 빔", "h", "start", px=True)
-    f.at(220, 225, 3.6)
-    _tri_scene(f, 60, "올라가 쉼")
-    f.label(-16, 27.4, -30, 44, "5×7 틀(검정)", "start")
-    f.label(-32, -18, -36, -40, "7칸 안내 빔(하늘색)", "middle")
-    f.label(20, 0, 10, -45, "9칸 받침 빔(진회색, 뒤)", "start")
-    f.at(560, 225, 3.6)
-    _tri_scene(f, 240, "내려와 쉼")
-    f.label(4, -8, 22, -40, "삼각 편심", "start")
-    f.line(46, -8, 46, 8, "arr", True, True)
-    f.text(50, 0, "위아래로만", "s", "start")
-    f.text(20, 424, "1) 9칸 받침 빔(진회색) 5번 구멍에 3칸 축(노랑), 양 끝 1번·9번 구멍에 7칸 안내 빔(하늘색) 가운데 4번 구멍을 핀(검정)으로.", "s", "start", px=True)
-    f.text(20, 442, "2) 축에 삼각 편심을 끼우고 5×7 틀(검정)을 씌운다.  3) 축을 고르게 돌리면 틀이 올라가 쉬고, 내려와 쉰다(한 바퀴에 오르내림 13.6 mm).", "s", "start", px=True)
-    f.table(20, 470, [("lego", "beam9", "1개"), ("lego", "beam7", "2개"), ("lego", "frame5x7", "1개"), ("lego", "axle3", "1개")])
-    f.table(400, 470, [("lego", "pin", "2개"), ("print", "삼각 편심", "1개")], title="")
-    f.save("091-assembly.svg", "091 삼각 편심 조립 그림")
-
-
-def fig_cam_parts(name, title, g, body, notes, rmin, rmax, extra=None):
-    f = Fig(640, 430)
-    f.at(330, 210, 6.0)
-    f.text(20, 32, title, "h", "start", px=True)
-    f.printed(g, sw=1.3)
-    cross_mark(f, 0, 0)
-    f.path(Point(0, 0).buffer(rmin, 96), "none", C["dim"], 0.8, dash="3 3")
-    f.label(0, 2.5, 20, 24, "십자 구멍(축)", "start")
-    if extra:
-        extra(f)
-    for i, s in enumerate(notes):
-        f.text(20, 392 + 18 * i, s, "s", "start", px=True)
-    f.save(name, title)
-
-
-def fig_096_parts():
-    g, body = P.heart_cam()
-
-    def extra(f):
-        f.dimension(0, 0, 0, -P.HEART_R0, "10", (12, 0))
-        r = P.HEART_R0 + P.HEART_LIFT
-        f.line(0, 3, 0, 23, "lead")
-        f.line(-r, 1, -r, 23, "lead")
-        f.dimension(0, 21.5, -r, 21.5, "26", (0, -6))
-        f.label(-2 * STUD, -2.5, -22, -24, "둥근 구멍 Ø5.1(표시)", "end")
-        f.label(P.HEART_R0 + 0.3, 0, 20, -10, "가장 낮은 곳", "start")
-        f.label(-r - 0.3, 0, -30, 12, "가장 높은 곳", "end")
-
-    fig_cam_parts("096-parts.svg", "096 하트 캠 — 1개 뽑기", g, body,
-                  ["반지름이 10 mm 에서 26 mm 까지 반 바퀴 동안 고르게 늘고, 나머지 반 바퀴에 고르게 준다(오름 16 mm).",
-                   "점선 원: 가장 작은 반지름. 두께 7.8 mm."], P.HEART_R0, P.HEART_R0 + P.HEART_LIFT, extra)
-
-
-def fig_138_parts():
-    g, body = P.tri_lobe_cam()
-    rf = lambda t: 16.0 + 5.0 * math.cos(3 * t) + 1.5 * math.cos(t)  # noqa: E731
-    rmin = min(rf(t) for t in np.linspace(0, 2 * math.pi, 3600))
-
-    def extra(f):
-        f.dimension(0, 0, rf(0), 0, "22.5", (0, -6))
-        f.label(rf(2 * math.pi / 3) * math.cos(2 * math.pi / 3), rf(2 * math.pi / 3) * math.sin(2 * math.pi / 3), -24, 26, "날(20.3)", "end")
-        f.label(-rmin, 0, -30, -4, f"가장 낮은 곳({rmin:.1f})", "end")
-
-    fig_cam_parts("138-parts.svg", "138 세 날 캠 — 1개 뽑기", g, body,
-                  [f"날이 3개(한 날이 조금 더 크다). 반지름 {rmin:.1f}~22.5 mm. 한 바퀴에 세 번 오르내린다.",
-                   "점선 원: 가장 작은 반지름. 두께 7.8 mm."], rmin, 22.5, extra)
-
-
-def follower_angle(cam_body, px, py, start=-40.0):
-    """(px,py) 에 핀으로 단 9칸 빔이 캠 위에 얹힐 때의 각(도): 빔이 캠에 닿지 않는 가장 낮은 각"""
-    strip = LineString([(0, 0), (64, 0)]).buffer(3.6, 32)
-    lo, hi = start, 40.0
-    for _ in range(40):
-        mid = (lo + hi) / 2
-        if mv(rot(strip, mid, 0, 0), px, py).intersection(cam_body).area > 1e-5:
-            lo = mid
-        else:
-            hi = mid
-    return hi
-
-
-def fig_cam_asm(name, title, cam_fn, steps, note, print_name):
-    f = Fig(680, 720)
-    f.at(130, 417, 3.0)
-    f.text(20, 32, title, "h", "start", px=True)
-    fr, bot, left, right, top = frame(11, 15)
-    draw_lego(f, fr, "frame11x15", 0.95)
-    hole_numbers(f, bot, dy=-6.2)
-    hole_numbers(f, left, dx=-7.0, dy=-1.0)
-    cx, cy = bot[5]
-    px, py = left[4]
-    g, body = cam_fn()
-    angs = [(follower_angle(mv(rot(body, d), cx, cy), px, py), d) for d in range(0, 360, 4)]
-    lo_a, lo_d = min(angs)
-    hi_a, hi_d = max(angs)
-    show_d = (lo_d + hi_d) / 2 if abs(hi_d - lo_d) < 180 else (lo_d + hi_d) / 2 + 180
-    show_a = follower_angle(mv(rot(body, show_d), cx, cy), px, py)
-    bm, _ = beam(9)
-    for a_ in (lo_a, hi_a):
-        f.path(mv(rot(bm, a_, 0, 0), px, py), "none", C["lego_s"], 1.0, dash="4 3")
-    f.printed(mv(rot(g, show_d), cx, cy), 0.95)
-    f.axle(cx, cy, show_d, key="axle3")
-    f.lego(mv(rot(bm, show_a, 0, 0), px, py), "beam9", 0.92, 1.2)
-    f.lego(Point(px, py).buffer(2.4), "pin_free", 1.0, 1.0)
-    tlo = (px + 64 * math.cos(math.radians(lo_a)), py + 64 * math.sin(math.radians(lo_a)))
-    thi = (px + 64 * math.cos(math.radians(hi_a)), py + 64 * math.sin(math.radians(hi_a)))
-    ax = max(tlo[0], thi[0]) + 6
-    f.line(ax, tlo[1], ax, thi[1], "arr", True, True)
-    my = (tlo[1] + thi[1]) / 2
-    f.line(ax + 1, my, 90, my, "lead")
-    f.text(91, my - 1.2, f"빔 끝이 {thi[1] - tlo[1]:.0f} mm 오르내림", "s", "start")
-    f.label(px + 1.5, py + 1.5, 12, 60, "왼변 5번 구멍: 핀(연회색, 마찰 없음)", "start")
-    f.label(cx, cy, 92, -14, "아랫변 6번 구멍: 캠 축", "start")
-    bx = px + 50 * math.cos(math.radians(show_a))
-    by = py + 50 * math.sin(math.radians(show_a))
-    f.label(bx, by + 3.0, 92, 46, "9칸 빔(진회색, 지레)", "start")
-    f.label(83.4, 92, 92, 100, "11×15 틀(하늘색, 세움)", "start")
-    f.arc_arrow(cx, cy, 29, 200, 250)
-    for i, s in enumerate(steps):
-        f.text(20, 528 + 18 * i, s, "s", "start", px=True)
-    f.text(20, 528 + 18 * len(steps), note, "s", "start", px=True, color=C["red"])
-    y0 = 528 + 18 * len(steps) + 30
-    f.table(20, y0, [("lego", "frame11x15", "1개"), ("lego", "beam9", "1개"), ("lego", "beam7", "2개(다리)"), ("lego", "axle3", "1개")])
-    f.table(360, y0, [("lego", "pin_free", "1개"), ("lego", "pin", "4개"), ("lego", "bush", "1개"), ("print", print_name, "1개")], title="")
-    f.save(name, title)
-
-
-def fig_096_asm():
-    fig_cam_asm("096-assembly.svg", "096 조립 — 11×15 틀, 캠 축, 9칸 빔 지레", P.heart_cam,
-                ["1) 11×15 틀(하늘색)을 세우고 아랫변 6번 구멍에 3칸 축(노랑), 왼변 5번 구멍에 마찰 없는 핀(연회색)을 꽂는다.",
-                 "2) 축에 하트 캠을 끼우고 부시로 막는다. 9칸 빔(진회색) 1번 구멍을 핀에 달아 캠 위에 얹는다.",
-                 "3) 캠을 고르게 돌리면 빔 끝이 같은 빠르기로 올라갔다 내려온다(점선: 가장 낮을 때·높을 때)."],
-                "캠이 틀 아래로 22 mm 나오므로 7칸 빔(하늘색) 두 개를 틀 뒤 양옆 1·2번 구멍에 핀(검정)으로 달아 다리로 쓴다.",
-                "하트 캠")
-
-
-def fig_138_asm():
-    fig_cam_asm("138-assembly.svg", "138 조립 — 096 과 같은 받침에 세 날 캠", P.tri_lobe_cam,
-                ["1) 096 받침을 그대로 쓴다: 11×15 틀(하늘색) 아랫변 6번 구멍에 3칸 축(노랑), 왼변 5번 구멍에 마찰 없는 핀(연회색).",
-                 "2) 하트 캠 대신 세 날 캠을 끼우고 9칸 빔(진회색)을 그 위에 얹는다.",
-                 "3) 한 바퀴에 빔이 세 번, 고르지 않은 빠르기로 오르내린다."],
-                "캠이 틀 아래로 19 mm 나오므로 7칸 빔(하늘색) 두 개를 틀 뒤 양옆 1·2번 구멍에 핀(검정)으로 달아 다리로 쓴다.",
-                "세 날 캠")
+    out = []
+    for n, fn, probe in CM.stl_jobs():
+        m = fn()
+        out.append((write_manifold(n, m), probe))
+        write_print_icon(n, man_project(m))
+    return out
 
 
 # ═════════════════════════════ 공용 출력 부품 901~908 그림 ═════════════════════════════
-def evenodd(contours):
-    """윤곽 목록 → 구멍이 있는 평면 모양(짝홀 규칙)"""
-    g = Polygon()
-    for c in contours:
-        if len(c) >= 3:
-            g = g.symmetric_difference(Polygon(c).buffer(0))
-    return g
-
-
-def man_slice(m, z):
-    return evenodd(m.slice(z).to_polygons())
-
-
-def man_project(m):
-    return unary_union([Polygon(c).buffer(0) for c in m.project().to_polygons() if len(c) >= 3])
-
-
-def axle_side(f, x0, y0, n, key, deg=0.0):
-    """축 옆모습: (x0,y0)에서 deg 방향으로 n 칸"""
-    L = n * STUD - 0.2
-    g = rot(box(0, -2.4, L, 2.4), deg, 0, 0)
-    f.lego(mv(g, x0, y0), key, 1.0, 1.0)
-
-
-def notes(f, y, lines, color=None):
-    for i, s in enumerate(lines):
-        f.text(20, y + 18 * i, s, "s", "start", px=True, color=color)
-    return y + 18 * len(lines)
-
-
 def fig_901():
     f = Fig(800, 580)
     f.text(20, 32, "901 도르래(홈 바퀴) — 작은 것(바깥 지름 16)·큰 것(32)", "h", "start", px=True)
@@ -678,10 +102,10 @@ def fig_901():
         "반쪽 둘을 붙이는 방식도 생각했지만, 붙인 자리가 조금만 어긋나도 끈이 걸리고 풀칠이 번거로워 한 조각으로 했다.",
         "홈 양옆 테는 2 mm 로 두껍게 해 끈이 당겨도 깨지지 않게 했다. 홈 바닥 지름: 작은 것 12.6, 큰 것 28.6.",
     ])
-    f.table(20, y + 22, [("lego", "axle3", "도르래마다 1개"), ("lego", "bush", "1~2개"), ("lego", "half_bush", "필요한 만큼")],
-            title="함께 쓰는 레고")
-    h = f.table(420, y + 22, [("print", "작은 도르래", "필요한 만큼"), ("print", "큰 도르래", "필요한 만큼"), ("buy", "끈", "")],
-                title="뽑을 것·살 것")
+    h = f.table(20, y + 22, [("lego", "axle3", "도르래마다 1개"), ("lego", "bush", "1~2개"), ("lego", "half_bush", "필요한 만큼"),
+                             ("print", "작은 도르래", "필요한 만큼", CM.pulley_plan("small")),
+                             ("print", "큰 도르래", "필요한 만큼", CM.pulley_plan("big")), ("buy", "끈", "")],
+                title="함께 쓰는 레고 · 뽑을 것 · 살 것")
     f.h = y + 22 + h + 14
     f.save("901-parts.svg", "901 도르래 부품 그림")
 
@@ -722,10 +146,10 @@ def fig_903():
         "웜 기어는 웜 모양 칼로 깎은 모양이라 이가 웜을 따라 살짝 오목하다. 눕혀서 지지대 없이 뽑는다(가장 처진 면 34°).",
         "웜을 돌려야 웜 기어가 돈다. 웜 기어를 돌려서는 웜이 돌지 않는다(멈춤 장치 노릇).",
     ])
-    f.table(20, y + 20, [("lego", "axle5", "웜 축 1개"), ("lego", "axle3", "웜 기어 축 1개"), ("lego", "bush", "3~4개")],
-            title="함께 쓰는 레고")
-    h = f.table(420, y + 20, [("print", "웜 반쪽 두 조각", "한 벌"), ("print", "웜 기어", "1개"), ("buy", "순간접착제", "")],
-                title="뽑을 것·살 것")
+    h = f.table(20, y + 20, [("lego", "axle5", "웜 축 1개"), ("lego", "axle3", "웜 기어 축 1개"), ("lego", "bush", "3~4개"),
+                             ("print", "웜 반쪽 두 조각", "한 벌", man_project(CM.worm_halves())),
+                             ("print", "웜 기어", "1개", man_slice(wheel, T / 2)), ("buy", "순간접착제", "")],
+                title="함께 쓰는 레고 · 뽑을 것 · 살 것")
     f.h = y + 20 + h + 14
     f.save("903-parts.svg", "903 웜과 웜 기어 부품 그림")
 
@@ -777,7 +201,7 @@ def fig_904():
         "미끄러져 오르내린다(한 바퀴에 4 mm).",
     ])
     h = f.table(20, y + 18, [("lego", "axle8", "1개"), ("lego", "bush", "2개"), ("lego", "pin", "2개"),
-                             ("print", "나사 막대", "1개"), ("print", "너트", "1개")], title="준비물")
+                             ("print", "나사 막대", "1개", sil), ("print", "너트", "1개", nut_g)], title="준비물")
     f.h = y + 18 + h + 14
     f.save("904-parts.svg", "904 나사 막대와 너트 부품 그림")
 
@@ -800,8 +224,6 @@ def fig_905():
     f.text(0, -21.5, "48(= 6칸)", "s")
     f.line(-31, -16, -31, 16, "dim", True, True)
     f.text(-32, 0, "32(= 4칸)", "s", "end")
-    for x, y in CM.CM_EARS if hasattr(CM, "CM_EARS") else []:
-        pass
     x = 560
     f.text(x, 80, "치수", "t", "start", px=True)
     rp = CM.RG_M * CM.RG_Z / 2
@@ -823,8 +245,8 @@ def fig_905():
     ]
     for i, s in enumerate(notes_lines):
         f.text(x, 104 + 18 * i, s, "s", "start", px=True)
-    h = f.table(20, 530, [("lego", "gear12", "1개"), ("lego", "gear28", "1개"), ("lego", "axle3", "1~2개")], title="함께 쓰는 레고")
-    f.table(420, 530, [("lego", "pin", "4개"), ("print", "고리 기어", "1개")], title="")
+    h = f.table(20, 530, [("lego", "gear12", "1개"), ("lego", "gear28", "1개"), ("lego", "axle3", "1~2개"), ("lego", "pin", "4개"),
+                          ("print", "고리 기어", "1개", CM.ring_gear_plan())], title="준비물")
     f.h = 530 + h + 14
     f.save("905-parts.svg", "905 내접 고리 기어 부품 그림")
 
@@ -861,9 +283,10 @@ def fig_906():
         "뽑는 법: 둘 다 턱이 위로 오게 바닥에 눕혀 뽑는다(지지대 없음). 하나를 뒤집어 턱끼리 마주 보게 한다.",
         "빈자리가 70° 라 물릴 때 10° 씩 여유가 있다. 헛도는 쪽은 옆 핀 구멍에 빔·기어를 달아 힘을 꺼낸다.",
     ])
-    f.table(20, y + 20, [("lego", "axle5", "1개"), ("lego", "bush", "2개"), ("lego", "pin", "1~2개")], title="함께 쓰는 레고")
-    h = f.table(420, y + 20, [("print", "클러치 십자 쪽", "1개"), ("print", "클러치 헛도는 쪽", "1개")], title="뽑을 것")
-    f.h = y + 20 + max(h, 62) + 14
+    h = f.table(20, y + 20, [("lego", "axle5", "1개"), ("lego", "bush", "2개"), ("lego", "pin", "1~2개"),
+                             ("print", "클러치 십자 쪽", "1개", CM.clutch_plans("drive")[0]),
+                             ("print", "클러치 헛도는 쪽", "1개", CM.clutch_plans("idle")[0])], title="준비물")
+    f.h = y + 20 + h + 14
     f.save("906-parts.svg", "906 맞물림 클러치 부품 그림")
 
 
@@ -908,7 +331,8 @@ def fig_907():
         "다른 갈래도 90° 돌려 같은 방법으로 끼운다. 갈래 끝 십자 구멍에 3칸 축(노랑)을 끼운다.",
         f"계산으로는 꺾임 약 30° 까지 돌아가는 동안 부딪지 않는다.",
     ])
-    h = f.table(20, y + 16, [("lego", "axle3", "2개"), ("print", "갈래", "2개"), ("print", "가운데 토막", "1개")], title="준비물")
+    h = f.table(20, y + 16, [("lego", "axle3", "2개"), ("print", "갈래", "2개", CM.yoke_hub_plan()),
+                             ("print", "가운데 토막", "1개", sp)], title="준비물")
     f.h = y + 16 + h + 14
     f.save("907-parts.svg", "907 유니버설 조인트 부품 그림")
 
@@ -945,47 +369,47 @@ def fig_908():
         "뽑는 법: 띠가 서도록(뿌리의 핀 구멍이 위아래) 세워서 뽑는다. 띠 결이 길이 방향이라 잘 휘고 덜 부러진다.",
         f"끝을 1 mm 밀 때 힘 약 {k * 1000 / 9.8:.1f} g(PLA 계산). 10 mm 밀면 굽힘 응력 {s10:.0f} N/mm² 로 PLA 가 견디는 값(약 50)의 절반쯤이다.",
     ])
-    h = f.table(20, y + 16, [("lego", "beam7", "1개(받침)"), ("lego", "pin", "2개"), ("print", "판 스프링", "1개")], title="준비물")
+    h = f.table(20, y + 16, [("lego", "beam7", "1개(받침)"), ("lego", "pin", "2개"), ("print", "판 스프링", "1개", g)], title="준비물")
     f.h = y + 16 + h + 14
     f.save("908-parts.svg", "908 판 스프링 부품 그림")
 
 
 COMMON = [
-    dict(id="901", name="도르래(홈 바퀴)", fig="fig/901-parts.svg",
+    dict(id="901", parts=[("axle3", 1), ("bush", 2), ("half_bush", "필요한 만큼")], match=["도르래"], name="도르래(홈 바퀴)", fig="fig/901-parts.svg",
          use="끈을 걸어 힘의 방향을 바꾸거나 움직도르래·감아올리기를 만든다.",
          files=[dict(stl="stl/901-pulley-small.stl", label="작은 것(지름 16)", count="필요한 만큼"),
                 dict(stl="stl/901-pulley-big.stl", label="큰 것(지름 32)", count="필요한 만큼")],
          print="바닥에 눕혀 지지대 없이 뽑는다. 홈 벽이 45° 라 처지지 않는다.",
          lego="가운데 십자 구멍에 3칸 축(노랑)을 끼우고 부시(연회색)로 막는다. 큰 것은 핀 구멍 4개로 빔에 고정할 수 있다."),
-    dict(id="903", name="웜과 웜 기어", fig="fig/903-parts.svg",
+    dict(id="903", parts=[("axle5", 1), ("axle3", 1), ("bush", "3~4")], match=["웜"], name="웜과 웜 기어", fig="fig/903-parts.svg",
          use="웜 한 바퀴에 웜 기어가 한 이(20분의 1 바퀴)만 돌아 크게 느려지고, 거꾸로는 돌지 않는다.",
          files=[dict(stl="stl/903-worm-halves.stl", label="웜(반쪽 두 조각)", count="한 벌"),
                 dict(stl="stl/903-worm-wheel.stl", label="웜 기어(이 20개)", count="1개")],
          print="웜은 두 조각을 자른 면이 바닥에 오게 눕혀 뽑고, 축에 끼워 맞춘 뒤 자른 면만 순간접착제로 붙인다. 웜 기어는 눕혀서.",
          lego="두 축은 직각, 축 사이 16 mm(2칸). 웜 축 5칸 축(연회색), 웜 기어 축 3칸 축(노랑), 부시로 자리를 잡는다."),
-    dict(id="904", name="나사 막대와 너트", fig="fig/904-parts.svg",
+    dict(id="904", parts=[("axle8", 1), ("bush", 2), ("pin", 2)], match=["나사 막대", "나사와 너트"], name="나사 막대와 너트", fig="fig/904-parts.svg",
          use="막대를 돌리면 너트가 곧게 오르내린다(한 바퀴에 4 mm). 들어 올리기·조이기.",
          files=[dict(stl="stl/904-screw-rod.stl", label="나사 막대(길이 48)", count="1개"),
                 dict(stl="stl/904-nut.stl", label="너트", count="1~2개")],
          print="둘 다 세워서(축이 위아래) 뽑는다. 산 비탈이 45° 라 지지대가 필요 없다.",
          lego="막대 가운데 십자 구멍에 8칸 축(검정)을 꿰어 양 끝을 빔 구멍에 받친다. 너트 양옆 핀 구멍(32 mm 사이)에 빔을 달아 돌지 않게 막는다."),
-    dict(id="905", name="내접 고리 기어", fig="fig/905-parts.svg",
+    dict(id="905", parts=[("gear12", 1), ("gear28", 1), ("axle3", "1~2"), ("pin", 4)], match=["고리 기어"], name="내접 고리 기어", fig="fig/905-parts.svg",
          use="안쪽에 이가 난 고리. 유성 기어, 안쪽으로 맞물리는 기어 운동을 만든다.",
          files=[dict(stl="stl/905-ring-gear.stl", label="고리 기어(안쪽 이 44개)", count="1개")],
          print="바닥에 눕혀 지지대 없이 뽑는다.",
          lego="12이 기어(검정)는 가운데에서 16 mm(2칸), 28이 기어(연회색)는 8 mm(1칸) 자리에 둔다. 핀 4개(검정)로 틀이나 빔에 고정."),
-    dict(id="906", name="맞물림 클러치 한 쌍", fig="fig/906-parts.svg",
+    dict(id="906", parts=[("axle5", 1), ("bush", 2), ("pin", "1~2")], match=["클러치"], name="맞물림 클러치 한 쌍", fig="fig/906-parts.svg",
          use="축 방향으로 밀어 턱을 물리면 함께 돌고, 떼면 한쪽이 헛돈다.",
          files=[dict(stl="stl/906-clutch-drive.stl", label="십자 구멍 쪽", count="1개"),
                 dict(stl="stl/906-clutch-idle.stl", label="둥근 구멍 쪽(옆 핀 구멍)", count="1개")],
          print="턱이 위로 오게 눕혀 뽑는다. 하나를 뒤집어 턱끼리 마주 보게 끼운다.",
          lego="한 축에 둘 다 꿴다. 십자 쪽은 축과 함께 돌고, 둥근 쪽은 헛돈다. 둥근 쪽 옆 핀 구멍에 빔·기어를 핀(검정)으로 단다."),
-    dict(id="907", name="유니버설 조인트", fig="fig/907-parts.svg",
+    dict(id="907", parts=[("axle3", 2)], match=["유니버설"], name="유니버설 조인트", fig="fig/907-parts.svg",
          use="꺾인 두 축 사이로 돌림을 전한다(꺾임 약 30° 까지).",
          files=[dict(stl="stl/907-ujoint.stl", label="갈래 2개 + 가운데 토막 1개", count="한 벌")],
          print="한 파일을 그대로 뽑는다. 갈래는 허브가 바닥, 가운데 토막은 눕혀서. 지지대 없음.",
          lego="가운데 토막의 납작한 핀을 갈래 홈에 넣고 90° 돌려 잠근다. 갈래 끝 십자 구멍에 3칸 축(노랑)."),
-    dict(id="908", name="판 스프링", fig="fig/908-parts.svg",
+    dict(id="908", parts=[("beam7", 1), ("pin", 2)], match=["판 스프링"], name="판 스프링", fig="fig/908-parts.svg",
          use="밀면 휘었다가 되돌아오는 힘으로 지레·멈춤쇠를 제자리로 돌린다.",
          files=[dict(stl="stl/908-leaf-spring.stl", label="판 스프링(띠 48 mm)", count="필요한 만큼")],
          print="띠가 서도록 세워서 뽑는다(띠 두께 0.9 mm = 0.4 노즐 두 줄). 채움 100% 로 해도 된다.",
@@ -994,32 +418,36 @@ COMMON = [
 
 
 def write_common_json():
-    import json
+    """공용 부품 카드 자료. parts 는 페이지의 부품 그림 칸에 맞게 펼친다(사진 lego/키.png 가 있으면 사진)"""
+    from draw import lego_shape
+    out = []
+    for c in COMMON:
+        c = dict(c)
+        ps = []
+        for k, n in c.get("parts", []):
+            nm, col, _, _, note = LC.LEGO[k]
+            png = os.path.join(MAKE_DIR, "lego", f"{k}.png")
+            ps.append(dict(key=k, n=n, name=nm, color=col, unsure="확인 필요" in note, len=lego_shape(k)[2], memo="",
+                           img=f"lego/{k}.png" if os.path.exists(png) else f"lego/{k}.svg"))
+        c["parts"] = ps
+        out.append(c)
     path = os.path.join(MAKE_DIR, "common.json")
     with open(path, "w", encoding="utf-8") as fp:
-        json.dump(COMMON, fp, ensure_ascii=False, indent=1)
+        json.dump(out, fp, ensure_ascii=False, indent=1)
     return path
 
 
-def build_figs():
-    os.makedirs(FIG_DIR, exist_ok=True)
-    for fn in (fig_000, fig_033_parts, fig_033_asm, fig_068_parts, fig_068_asm, fig_091_parts, fig_091_asm,
-               fig_096_parts, fig_096_asm, fig_138_parts, fig_138_asm):
-        fn()
-    return sorted(os.listdir(FIG_DIR))
-
-
 def build_common_figs():
-    os.makedirs(FIG_DIR, exist_ok=True)
     for fn in (fig_901, fig_903, fig_904, fig_905, fig_906, fig_907, fig_908):
         fn()
 
 
-def verify_stls(items):
-    """STL 을 다시 읽어 watertight·크기·구멍·조각 수를 본다(scipy 없이 manifold3d 로 자른다)."""
+def verify_stls(items_):
+    """STL 을 다시 읽어 watertight·크기·구멍·조각 수를 본다(scipy 없이 manifold3d 로 자른다).
+    probe: 구멍이 뚫려 있어야 할 점들. None 이면 가운데 십자 구멍(0,0 둘레 5점)만 본다. [] 이면 보지 않는다."""
     print("STL 검사:")
     bad = 0
-    for p, probe in items:
+    for p, probe in items_:
         m = trimesh.load(p)
         ext = m.bounds[1] - m.bounds[0]
         man = mf.Manifold(mf.Mesh(vert_properties=np.asarray(m.vertices, dtype=np.float32),
@@ -1027,12 +455,11 @@ def verify_stls(items):
         name = os.path.basename(p)
         if probe is None and not name[0] == "9":
             probe = [(0, 0), (1.8, 0), (0, 1.8), (-1.8, 0), (0, -1.8)]
-        if name.startswith("000"):
-            probe = [(h[0], 0) for h in P.TEST_HOLES]
         hole = "따로 봄"
         if probe:
             hole_ok = True
-            for z in (0.5, 3.2, 5.0, 7.3):
+            zs = [z for z in (0.5, 3.2, 5.0, 7.3) if z < m.bounds[1][2]]
+            for z in zs:
                 contours = man.slice(z).to_polygons()
                 for x, y in probe:
                     inside = sum(Polygon(c).contains(Point(x, y)) for c in contours if len(c) >= 3) % 2 == 1
@@ -1040,6 +467,7 @@ def verify_stls(items):
             hole = str(hole_ok)
             bad += not hole_ok
         bad += not m.is_watertight
+        bad += abs(m.bounds[0][2]) > 1e-3   # 바닥이 z=0 이어야 눕혀 뽑힌다
         print(f"  {name}: watertight={m.is_watertight} 부피={m.volume:.0f} mm³ "
               f"크기 {ext[0]:.1f}×{ext[1]:.1f}×{ext[2]:.2f} mm, z {m.bounds[0][2]:.2f}~{m.bounds[1][2]:.2f}, "
               f"구멍 뚫림={hole}, 덩어리 수={len(man.decompose())}")
@@ -1047,7 +475,7 @@ def verify_stls(items):
 
 
 def print_walls():
-    print("살 두께 검사(2 mm 이상, 이·나사산·판 스프링 띠 빼고):")
+    print("공용 부품 살 두께 검사(2 mm 이상, 이·나사산·판 스프링 띠 빼고):")
     bad = 0
     for part, what, v in CM.wall_rows():
         if "넓이" in what:
@@ -1060,13 +488,39 @@ def print_walls():
     return bad
 
 
+def parse(argv):
+    """번호들, 할 일(stl/fig), 공용 부품 포함 여부"""
+    nos = [a for a in argv if a.isdigit()]
+    words = {a.lower() for a in argv if not a.isdigit()}
+    unknown = words - {"stl", "fig", "common"}
+    if unknown:
+        raise SystemExit(f"모르는 말: {', '.join(sorted(unknown))}  (번호, stl, fig, common 만 쓴다)")
+    what = words & {"stl", "fig"} or {"stl", "fig"}
+    common = "common" in words or not nos
+    mods = items.load_all(nos) if nos else ([] if words == {"common"} else items.load_all())
+    return mods, what, common
+
+
 if __name__ == "__main__":
-    what = sys.argv[1:] or ["stl", "fig"]
+    t0 = time.time()
+    mods, what, common = parse(sys.argv[1:])
+    bad = 0
     if "stl" in what:
-        bad = verify_stls(build_stls() + build_common_stls())
-        bad += print_walls()
-        print("문제 없음" if bad == 0 else f"문제 {bad}건")
+        jobs = build_item_stls(mods)
+        if common:
+            jobs += build_common_stls()
+        bad += verify_stls(jobs)
+        if common:
+            bad += print_walls()
     if "fig" in what:
-        build_common_figs()
-        print("그림:", ", ".join(build_figs()))
-        print("목록:", write_common_json())
+        write_lego_icons()   # 페이지 준비물 칸의 레고 부품 그림(사진이 없을 때 씀)
+        names = []
+        for mod in mods:
+            names += mod.draw() or []
+        if common:
+            build_common_figs()
+            print("목록:", write_common_json())
+        print("그림:", ", ".join(names) + (" + 공용 901~908" if common else ""))
+    print(f"걸린 시간 {time.time() - t0:.1f}초 · 번호 {', '.join(f'{m.NO:03d}' for m in mods) or '없음'}")
+    print("문제 없음" if bad == 0 else f"문제 {bad}건")
+    sys.exit(1 if bad else 0)

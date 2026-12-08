@@ -1,6 +1,41 @@
 [
  {
   "id": "901",
+  "parts": [
+   {
+    "key": "axle3",
+    "n": 1,
+    "name": "3칸 축",
+    "color": "노랑",
+    "unsure": false,
+    "len": "3",
+    "memo": "",
+    "img": "lego/axle3.png"
+   },
+   {
+    "key": "bush",
+    "n": 2,
+    "name": "부시",
+    "color": "연회색",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/bush.png"
+   },
+   {
+    "key": "half_bush",
+    "n": "필요한 만큼",
+    "name": "반 부시",
+    "color": "노랑",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/half_bush.png"
+   }
+  ],
+  "match": [
+   "도르래"
+  ],
   "name": "도르래(홈 바퀴)",
   "fig": "fig/901-parts.svg",
   "use": "끈을 걸어 힘의 방향을 바꾸거나 움직도르래·감아올리기를 만든다.",
@@ -21,6 +56,41 @@
  },
  {
   "id": "903",
+  "parts": [
+   {
+    "key": "axle5",
+    "n": 1,
+    "name": "5칸 축",
+    "color": "연회색",
+    "unsure": false,
+    "len": "5",
+    "memo": "",
+    "img": "lego/axle5.png"
+   },
+   {
+    "key": "axle3",
+    "n": 1,
+    "name": "3칸 축",
+    "color": "노랑",
+    "unsure": false,
+    "len": "3",
+    "memo": "",
+    "img": "lego/axle3.png"
+   },
+   {
+    "key": "bush",
+    "n": "3~4",
+    "name": "부시",
+    "color": "연회색",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/bush.png"
+   }
+  ],
+  "match": [
+   "웜"
+  ],
   "name": "웜과 웜 기어",
   "fig": "fig/903-parts.svg",
   "use": "웜 한 바퀴에 웜 기어가 한 이(20분의 1 바퀴)만 돌아 크게 느려지고, 거꾸로는 돌지 않는다.",
@@ -41,6 +111,42 @@
  },
  {
   "id": "904",
+  "parts": [
+   {
+    "key": "axle8",
+    "n": 1,
+    "name": "8칸 축",
+    "color": "검정",
+    "unsure": false,
+    "len": "8",
+    "memo": "",
+    "img": "lego/axle8.png"
+   },
+   {
+    "key": "bush",
+    "n": 2,
+    "name": "부시",
+    "color": "연회색",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/bush.png"
+   },
+   {
+    "key": "pin",
+    "n": 2,
+    "name": "핀(마찰 있음)",
+    "color": "검정",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/pin.png"
+   }
+  ],
+  "match": [
+   "나사 막대",
+   "나사와 너트"
+  ],
   "name": "나사 막대와 너트",
   "fig": "fig/904-parts.svg",
   "use": "막대를 돌리면 너트가 곧게 오르내린다(한 바퀴에 4 mm). 들어 올리기·조이기.",
@@ -61,6 +167,51 @@
  },
  {
   "id": "905",
+  "parts": [
+   {
+    "key": "gear12",
+    "n": 1,
+    "name": "12이 기어(양쪽 빗면)",
+    "color": "검정",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/gear12.png"
+   },
+   {
+    "key": "gear28",
+    "n": 1,
+    "name": "28이 기어(양쪽 빗면)",
+    "color": "연회색",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/gear28.png"
+   },
+   {
+    "key": "axle3",
+    "n": "1~2",
+    "name": "3칸 축",
+    "color": "노랑",
+    "unsure": false,
+    "len": "3",
+    "memo": "",
+    "img": "lego/axle3.png"
+   },
+   {
+    "key": "pin",
+    "n": 4,
+    "name": "핀(마찰 있음)",
+    "color": "검정",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/pin.png"
+   }
+  ],
+  "match": [
+   "고리 기어"
+  ],
   "name": "내접 고리 기어",
   "fig": "fig/905-parts.svg",
   "use": "안쪽에 이가 난 고리. 유성 기어, 안쪽으로 맞물리는 기어 운동을 만든다.",
@@ -76,6 +227,41 @@
  },
  {
   "id": "906",
+  "parts": [
+   {
+    "key": "axle5",
+    "n": 1,
+    "name": "5칸 축",
+    "color": "연회색",
+    "unsure": false,
+    "len": "5",
+    "memo": "",
+    "img": "lego/axle5.png"
+   },
+   {
+    "key": "bush",
+    "n": 2,
+    "name": "부시",
+    "color": "연회색",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/bush.png"
+   },
+   {
+    "key": "pin",
+    "n": "1~2",
+    "name": "핀(마찰 있음)",
+    "color": "검정",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/pin.png"
+   }
+  ],
+  "match": [
+   "클러치"
+  ],
   "name": "맞물림 클러치 한 쌍",
   "fig": "fig/906-parts.svg",
   "use": "축 방향으로 밀어 턱을 물리면 함께 돌고, 떼면 한쪽이 헛돈다.",
@@ -96,6 +282,21 @@
  },
  {
   "id": "907",
+  "parts": [
+   {
+    "key": "axle3",
+    "n": 2,
+    "name": "3칸 축",
+    "color": "노랑",
+    "unsure": false,
+    "len": "3",
+    "memo": "",
+    "img": "lego/axle3.png"
+   }
+  ],
+  "match": [
+   "유니버설"
+  ],
   "name": "유니버설 조인트",
   "fig": "fig/907-parts.svg",
   "use": "꺾인 두 축 사이로 돌림을 전한다(꺾임 약 30° 까지).",
@@ -111,6 +312,31 @@
  },
  {
   "id": "908",
+  "parts": [
+   {
+    "key": "beam7",
+    "n": 1,
+    "name": "7칸 빔",
+    "color": "하늘색",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/beam7.png"
+   },
+   {
+    "key": "pin",
+    "n": 2,
+    "name": "핀(마찰 있음)",
+    "color": "검정",
+    "unsure": false,
+    "len": null,
+    "memo": "",
+    "img": "lego/pin.png"
+   }
+  ],
+  "match": [
+   "판 스프링"
+  ],
   "name": "판 스프링",
   "fig": "fig/908-parts.svg",
   "use": "밀면 휘었다가 되돌아오는 힘으로 지레·멈춤쇠를 제자리로 돌린다.",
