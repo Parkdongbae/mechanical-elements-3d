@@ -36,7 +36,7 @@
   },
   "controls": {
     "돌림 머리의 각": "Angle of the turning head",
-    "높이 틀의 높이": "Height of the lifting frame",
+    "들어 올리는 틀의 높이": "Height of the lifting frame",
     "넣기": "Insert",
     "잠그기": "Lock",
     "들기": "Lift"
