@@ -8476,7 +8476,7 @@
         "동전 없이 손잡이가 막힘": "The handle is blocked without a coin",
         "개": "pcs",
         "다음 캡슐을 기다림": "Waiting for the next capsule",
-        "원판의 벽이 캡슐을 밀어요. 공의 중심이 출구 모서리를 넘어야 떨어지기 시작해요. 출구에 조금 닿았다고 갑자기 빠지는 것이 아니에요. 빈 구멍은 막는 판을 지나 기다리던 캡슐을 하나 받아요.": "The wall of the disk pushes the capsule. The ball starts to fall only after its center passes the edge of the exit. It does not suddenly drop just because it touches the exit a little. The empty hole passes the blocking plate and receives one waiting capsule.",
+        "원판의 벽이 캡슐을 밀어요. 캡슐의 중심이 출구 모서리를 넘어야 떨어지기 시작해요. 출구에 조금 닿았다고 갑자기 빠지는 것이 아니에요. 빈 구멍은 막는 판을 지나 기다리던 캡슐을 하나 받아요.": "The wall of the disk pushes the capsule. The capsule starts to fall only after its center passes the edge of the exit. It does not suddenly drop just because it touches the exit a little. The empty hole passes the blocking plate and receives one waiting capsule.",
         "원판과 바닥, 막는 판을 같은 원통 모양으로 자르고 캡슐은 자르지 않았어요. 쌓인 캡슐과 먼 길을 뺐어요. 세로 안내 살은 설명용이고, 살을 붙잡는 통은 뺐어요. 자주색 화살표는 원판 벽이 캡슐을 미는 힘이에요. 공의 흔들림과 튐을 뺐어요.": "The disk, the floor, and the blocking plate are cut along the same cylinder shape, and the capsule is not cut. The piled-up capsules and the long path are left out. The vertical guide ribs are for explanation, and the tube that holds the ribs is left out. The magenta arrow is the force of the disk wall pushing the capsule. The wobbling and bouncing of the ball are left out.",
         "새 캡슐이 들어감": "A new capsule goes in",
         "작은 기어 10개, 원판 50개": "Small gear 10 teeth, disk 50 teeth",
@@ -8898,7 +8898,8 @@
         "반시계 방향": "Counterclockwise",
         "시계 방향": "Clockwise",
         "판의 열과 완충기의 열": "Heat in the plate and heat in the buffer",
-        "흐르지 않음": "Not flowing"
+        "흐르지 않음": "Not flowing",
+        "자석의 힘이 커지는 중": "The magnet's force is growing"
       }
     },
     "96": {
@@ -9627,7 +9628,8 @@
         "핀이 물고 있어서 기울이기만 해서는 내려가지 않아요. 살짝 당겼다 풀어야 해요": "The pin is gripping, so tilting alone will not lower it. You must pull a little and release",
         "처음 자세로 돌아가는 중": "Going back to the start position",
         "줄이 위로 움직이면 줄에 닿은 톱니 핀이 마찰로 끌려 올라가요. 홈의 위쪽은 받침과 가까워서 줄이 그 사이에 물려요.": "When the cord moves up, the toothed pin touching it is dragged up by friction. The top of the groove is close to the seat, so the cord is gripped between them.",
-        "무게가 줄을 세게 당길수록 핀도 세게 끌려 올라가 더 세게 물어요. 줄을 아래로 당기면 핀이 끌려 내려가 풀리고, 가운데 쪽으로 기울이면 줄이 핀에서 떨어져요.": "The harder the weight pulls the cord, the harder the pin is dragged up and the harder it grips. Pull the cord down, and the pin is dragged down and lets go. Tilt the cord toward the center, and it moves away from the pin."
+        "무게가 줄을 세게 당길수록 핀도 세게 끌려 올라가 더 세게 물어요. 줄을 아래로 당기면 핀이 끌려 내려가 풀리고, 가운데 쪽으로 기울이면 줄이 핀에서 떨어져요.": "The harder the weight pulls the cord, the harder the pin is dragged up and the harder it grips. Pull the cord down, and the pin is dragged down and lets go. Tilt the cord toward the center, and it moves away from the pin.",
+        "바깥 쪽": "Outward"
       }
     },
     "103": {
@@ -10262,7 +10264,8 @@
         "몸통 앞쪽(카메라 쪽) 옆판을 숨기고, 실리콘 통을 앞쪽 반만 잘라 냈어요. 안의 마개와 실리콘이 보이고, 잘린 면은 살구색이에요. 주황·파랑 선은 방아쇠의 두 팔 길이를 비교하려고 덧그린 것이에요.": "The side panel at the front of the body (the camera side) is hidden, and the front half of the silicone tube is cut away. You can see the plug and silicone inside, and the cut surface is apricot. The orange and blue lines are added to compare the lengths of the two arms of the trigger.",
         "새 통으로 바꾸는 중(실리콘 줄과 마개가 처음으로 돌아가요)": "Swapping in a new tube (the silicone bead and the plug go back to the start)",
         "판이 비스듬하면 구멍의 한쪽 면 위와 다른 쪽 면 아래가 막대에 걸려 꽉 물어요. 판이 곧게 서면 구멍이 막대보다 조금 커서 미끄러져요.": "When the plate is at a slant, the top of one side of the hole and the bottom of the other side catch on the rod and grip it tightly. When the plate stands straight, the hole is a little bigger than the rod, so the rod slides.",
-        "옆판과 두 판의 앞쪽 반을 숨겨서, 판의 구멍 안에서 막대에 걸린 곳이 보여요. 잘린 면은 살구색이고, 막대는 자르지 않았어요.": "The side panel and the front half of the two plates are hidden, so you can see where they catch the rod inside the holes of the plates. The cut surface is apricot, and the rod is not cut."
+        "옆판과 두 판의 앞쪽 반을 숨겨서, 판의 구멍 안에서 막대에 걸린 곳이 보여요. 잘린 면은 살구색이고, 막대는 자르지 않았어요.": "The side panel and the front half of the two plates are hidden, so you can see where they catch the rod inside the holes of the plates. The cut surface is apricot, and the rod is not cut.",
+        "막대가 끝까지 나가 더 짤 수 없어요(풀림 판을 눌러 되돌려요)": "The rod has gone all the way out and cannot squeeze any more (press the release plate to bring it back)"
       }
     },
     "110": {
