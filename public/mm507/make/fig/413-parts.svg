@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" width="860" height="560" role="img" aria-label="413 하울렛의 조절식 마찰 바퀴 부품 그림">
+<title>413 하울렛의 조절식 마찰 바퀴 부품 그림</title>
+<style>
+text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;stroke-linejoin:round}
+.t{font-size:14px} .s{font-size:11px} .h{font-size:17px;font-weight:bold} .n{font-size:9.5px;fill:#334155}
+.hn{font-size:10px;font-weight:bold;fill:#1d4ed8}
+.dim{stroke:#475569;stroke-width:1;fill:none}
+.lead{stroke:#475569;stroke-width:0.9;fill:none}
+.arr{stroke:#dc2626;stroke-width:2;fill:none}
+</style>
+<defs>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#475569"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<pattern id="hp" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c2410c" stroke-width="1.2"/></pattern>
+<pattern id="hp2" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c2410c" stroke-width="1.2"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20.0" y="32.0" class="h" font-size="17" text-anchor="start">413 뽑을 부품 — 앞 판·뒤 판·아래 V 홈 바퀴 각 1개 (공용 904 나사 막대 + 너트, 상자 타이어와 함께)</text>
+<path d="M69.40,220.00 L69.40,206.20 L78.60,206.20 L78.60,180.90 L96.31,180.90 L96.31,220.00 L69.40,220.00Z M143.69,180.90 L161.40,180.90 L161.40,206.20 L170.60,206.20 L170.60,220.00 L143.69,220.00 L143.69,180.90Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M69.40,220.00 L69.40,206.20 L78.60,206.20 L78.60,180.90 L96.31,180.90 L96.31,220.00 L69.40,220.00Z M143.69,180.90 L161.40,180.90 L161.40,206.20 L170.60,206.20 L170.60,220.00 L143.69,220.00 L143.69,180.90Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M69.40,220.00 L69.40,206.20 L78.60,206.20 L78.60,180.90 L96.31,180.90 L96.31,220.00 L69.40,220.00Z M143.69,180.90 L161.40,180.90 L161.40,206.20 L170.60,206.20 L170.60,220.00 L143.69,220.00 L143.69,180.90Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="69.4" y1="238.4" x2="170.6" y2="238.4" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="120.0" y="253.4" class="s" font-size="11" text-anchor="middle">Ø22</text>
+<text x="120.0" y="162.5" class="s" font-size="11" text-anchor="middle">앞 판 단면(허브 Ø18, 폭 5.5, 904 암나사)</text>
+<path d="M269.40,220.00 L269.40,206.20 L290.56,206.20 L290.56,220.00 L269.40,220.00Z M349.44,206.20 L370.60,206.20 L370.60,220.00 L349.44,220.00 L349.44,206.20Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M269.40,220.00 L269.40,206.20 L290.56,206.20 L290.56,220.00 L269.40,220.00Z M349.44,206.20 L370.60,206.20 L370.60,220.00 L349.44,220.00 L349.44,206.20Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M269.40,220.00 L269.40,206.20 L290.56,206.20 L290.56,220.00 L269.40,220.00Z M349.44,206.20 L370.60,206.20 L370.60,220.00 L349.44,220.00 L349.44,206.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="320.0" y="187.8" class="s" font-size="11" text-anchor="middle">뒤 판 단면(둥근 구멍 Ø12.8)</text>
+<path d="M486.20,220.00 L486.20,212.80 L489.80,209.20 L486.20,205.60 L486.20,198.40 L560.00,198.40 L633.80,198.40 L633.80,205.60 L630.20,209.20 L633.80,212.80 L633.80,220.00 L560.00,220.00 L486.20,220.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M486.20,220.00 L486.20,212.80 L489.80,209.20 L486.20,205.60 L486.20,198.40 L560.00,198.40 L633.80,198.40 L633.80,205.60 L630.20,209.20 L633.80,212.80 L633.80,220.00 L560.00,220.00 L486.20,220.00Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M486.20,220.00 L486.20,212.80 L489.80,209.20 L486.20,205.60 L486.20,198.40 L560.00,198.40 L633.80,198.40 L633.80,205.60 L630.20,209.20 L633.80,212.80 L633.80,220.00 L560.00,220.00 L486.20,220.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="486.2" y1="234.4" x2="633.8" y2="234.4" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="560.0" y="249.4" class="s" font-size="11" text-anchor="middle">Ø41</text>
+<text x="560.0" y="184.0" class="s" font-size="11" text-anchor="middle">아래 V 홈 바퀴 단면(90° 홈 깊이 1)</text>
+<text x="20.0" y="360.0" class="s" font-size="11" text-anchor="start">고무(타이어, 어림 바깥 Ø24·안 Ø18·폭 7)를 판 둘이 옆에서 누르면 부피가 그대로라 바깥으로 부풀어요.</text>
+<text x="20.0" y="378.0" class="s" font-size="11" text-anchor="start">너트 1바퀴 = 뒤 판 4 mm. 허브 폭 5.5 까지(1.5 mm) 누르면 바깥 반지름 12.0 → 12.70 mm(어림).</text>
+<text x="20.0" y="396.0" class="s" font-size="11" text-anchor="start">판 반지름 11 + 아래 바퀴 테 20.5 = 31.5, 축 사이 32보다 작아서 판은 닿지 않고 고무만 홈에 들어가요.</text>
+<text x="20.0" y="414.0" class="s" font-size="11" text-anchor="start">구름 반지름 A 12.0 : 아래 20.0 → A 가 1.67배 빨리 돌아요.</text>
+</svg>

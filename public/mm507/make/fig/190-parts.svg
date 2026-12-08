@@ -39,6 +39,6 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="690.0" y="223.0" class="s" font-size="11" text-anchor="middle">빌려 쓰기 — 1개</text>
 <text x="20.0" y="300.0" class="s" font-size="11" text-anchor="start">손잡이 한 바퀴: 나사 끝 4 mm ↑ → 지레가 받침점 둘레로 돌아 반대쪽 끝 4 mm ↓ (두 팔 16 : 16).</text>
 <text x="20.0" y="318.0" class="s" font-size="11" text-anchor="start">마찰이 없다면 누르는 힘 = 손잡이(20이 기어 둘레) 힘 × 16. 나사산·부시 마찰(계수 0.3 어림)을 넣으면 약 2.6배.</text>
-<text x="20.0" y="336.0" class="s" font-size="11" text-anchor="start">나사 리드각 6.7° < 마찰각 23° → 손을 놓아도 풀리지 않아요.</text>
+<text x="20.0" y="336.0" class="s" font-size="11" text-anchor="start">나사 리드각 6.7°가 마찰각 23°보다 작아서 손을 놓아도 풀리지 않아요.</text>
 <text x="20.0" y="354.0" class="s" font-size="11" text-anchor="start">새로 뽑을 것은 없어요.</text>
 </svg>
