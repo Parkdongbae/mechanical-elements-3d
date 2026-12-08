@@ -232,8 +232,11 @@ def ropes(yb, y2, y3):
 
 
 YB0 = math.ceil((TABLE + 2.0 + WEIGHT_H) * 2) / 2
-Y20 = TOP - math.sqrt(RBO ** 2 - (F_X - M2_X) ** 2) - 1.0 - (EYE2 + AX_R) - 0.5   # M2 눈 축이 F 테 아래
-Y30 = Y20 - math.sqrt(RDO ** 2 - (M2_X - M3_X) ** 2) - 1.0 - (EYE3 + AX_R) - 0.5  # M3 눈 축이 M2 테 아래
+# 눈 축(반지름 2.4)과 위 도르래 테 사이를 두 원의 가운데 거리로 1.5 mm 남긴다(016·017 과 같은 셈법).
+# 앞에서는 테의 「눈 바로 위 높이」에서 세로로만 재서 M2 눈 축이 F 테에 0.55 mm 파고들고, M3 눈 축 ~ M2 테가 0.12 mm 였다.
+EYE_GAP = 1.5
+Y20 = TOP - math.sqrt((RBO + AX_R + EYE_GAP) ** 2 - (F_X - M2_X) ** 2) - EYE2   # M2 눈 축이 F 테에서 1.5 mm
+Y30 = Y20 - math.sqrt((RDO + AX_R + EYE_GAP) ** 2 - (M2_X - M3_X) ** 2) - EYE3  # M3 눈 축이 M2 테에서 1.5 mm
 LA, LB = [r["L"] for r in ropes(YB0, Y20, Y30)[:2]]
 RC0 = ropes(YB0, Y20, Y30)[2]
 HAND0 = Y30 - 10.0
@@ -409,7 +412,7 @@ def check():
     r2 = (ys0[1] - ys1[1]) / du
     r3 = (ys0[2] - ys1[2]) / du
     torque = 4 * TIE["a"] + 2 * TIE["b"] + 1 * TIE["c"]
-    pmin, rmin, amin, sl = 99.0, 99.0, 99.0, 0.0
+    pmin, rmin, amin, sl, wmin = 99.0, 99.0, 99.0, 0.0, 99.0
     for yb in ys_:
         (yb, y2, y3), rs, hy = state(yb)
         cs = {"F": ((F_X, TOP), RBO), "M2": ((M2_X, y2), RDO), "M3": ((M3_X, y3), RBO)}
@@ -418,6 +421,11 @@ def check():
         axles = {"M2 눈": (M2_X, y2 + EYE2), "M3 눈": (M3_X, y3 + EYE3), "들보 축": (FIX_X, TOP)}
         axles.update({f"막대 {k}": (tie(k), yb) for k in "abc"})
         axles["추"] = (H_X, yb)
+        own = {"M2 눈": "M2", "M3 눈": "M3"}
+        for n_, c in axles.items():
+            for k, (w, R) in cs.items():
+                if own.get(n_) != k:
+                    wmin = min(wmin, math.dist(c, w) - R - AX_R)
         for r in rs:
             for p, q, a, b in r["segs"]:
                 qq = (q[0], max(q[1], hy)) if b == "끝" else q
@@ -450,7 +458,8 @@ def check():
         ("막대가 기울지 않음(줄 힘의 가운데 = 추 구멍)", abs(torque) < 1e-9, f"4 × ({TIE['a']:+.0f}) + 2 × ({TIE['b']:+.0f}) + 1 × ({TIE['c']:+.0f}) = {torque:.0f} (추 구멍 기준 mm). 걸이 무게(어림)까지 넣으면 줄 힘 {ta:.1f} : {tb:.1f} : {tc:.1f} g, 가운데가 {off:+.1f} mm 비켜 막대가 조금 기울 수 있음"),
         ("손 힘(50 g 추)", 2 <= force <= 8, f"(추 50 + 막대 {wbar:.1f} − 3 × M3 {w3:.1f} − M2 {w2:.1f}) ÷ 7 ≈ {force:.1f} g — 매달린 M2·M3 무게가 줄 a·b 를 더 당겨 짐 쪽을 거들어요(어림, 마찰 빼고)"),
         ("추가 오르내리는 길이", du >= 20, f"막대 {ys0[0]:.1f} → {ys1[0]:.1f} mm({du:.1f} mm), 끝 {hy0 - hy1:.0f} mm. 아래는 추가 책상 위, 위는 막대가 M3 테 아래 1 mm"),
-        ("M2·M3 처음 자리(위에 닿지 않음)", True, f"M2 {Y20:.1f}(눈 축이 F 테 아래 1.5 mm), M3 {Y30:.1f}(눈 축이 M2 테 아래 1.5 mm)"),
+        ("M2·M3 처음 자리(위에 닿지 않음)", True, f"M2 {Y20:.1f}(눈 축이 F 테에서 {EYE_GAP} mm), M3 {Y30:.1f}(눈 축이 M2 테에서 {EYE_GAP} mm) — 원끼리 거리"),
+        ("축(눈·막대·추·들보 축)이 남의 도르래 테에 닿지 않음(원끼리 거리)", wmin >= 1.0, f"가장 가까운 거리 {wmin:.2f} mm(움직이는 범위 전체)"),
         ("끈 길이", True, f"줄 a {lens[0]:.0f}, 줄 b {lens[1]:.0f}, 줄 c {lens[2]:.0f} mm + 매듭"),
         ("모든 줄·도르래가 한 면(홈에 곧게 들어감)", m2_slot, f"F·M3 홈과 막대·눈 축의 묶는 자리 z {ZR:.0f}. M2 홈 바퀴(두께 {DISC_T})는 반 부시와 나란히 칸({T})을 채우고, M2 걸이는 홈이 z {ZR:.0f} 에 오게 앞뒤로 {T / 2 - DISC_T / 2:.2f} mm 비켜 매달림(매달린 걸이라 저절로)"),
         ("가닥 기울기(앞에서 본 모습)", sl < 4.0, f"가장 기운 가닥 {sl:.1f}°(막대 구멍 8 mm 간격 ↔ 이상 자리, 어긋남 {max(abs(x - (max(_e) + min(_e)) / 2) for x in _e):.1f} mm 이하)"),

@@ -251,8 +251,8 @@ def lift(xa, ya):
 
 
 XA0 = B1_X - RS                         # A 눈 줄이 곧게 서는 x
-YA_MID = 80.0
-L_BELT = belt(XA0, YA_MID, p_c(1))["L"]   # P 가 가운데(6번)일 때 A 가 80 높이가 되게 끈 고리 길이를 정함
+YA_MID = 78.5                           # 80 이면 P 8번에서 A 윗 눈 축이 B1 테에 0.55 mm 까지 붙어(원끼리 거리) 1.5 mm 내림
+L_BELT = belt(XA0, YA_MID, p_c(1))["L"]   # P 가 가운데(6번)일 때 A 가 YA_MID 높이가 되게 끈 고리 길이를 정함
 
 
 def ux(a, b):
@@ -457,7 +457,17 @@ def check():
     wmin = min(min(w["D"], w["P"]) for w in wraps)
     mu = 0.25
     grip = math.exp(mu * math.radians(min(w["P"] for w in wraps)))
-    top_ok = max(ys) + EYE_A + 3.6 <= TOP - 3.6 - 1.0 and max(ys) + EYE_A + AX_R <= TOP - math.sqrt(max(0, RO ** 2 - (B1_X - ss[0]["xa"]) ** 2)) - 1.0
+    # A 윗 눈 축 ~ B1 테: 두 원의 가운데 거리로(016 과 같은 셈법), P 세 자리 모두
+    eye_b1 = [math.dist((s["xa"], s["ya"] + EYE_A), (B1_X, TOP)) - RO - AX_R for s in ss]
+    top_ok = max(ys) + EYE_A + 3.6 <= TOP - 3.6 - 1.0 and min(eye_b1) >= 1.0
+    wax = 99.0
+    for i, s in enumerate(ss):
+        circ = {"D": (D_C, RBO), "A": ((s["xa"], s["ya"]), RDO), "P": (p_c(i), RO), "B1": ((B1_X, TOP), RO), "B2": ((B2_X, TOP), RO)}
+        axles = {"A 눈": ((s["xa"], s["ya"] + EYE_A), "A"), "들보 축": ((FIX_X, TOP), ""), "아래 축 왼": ((0.0, 0.0), ""), "아래 축 오른": ((80.0, 0.0), "")}
+        for n_, (c, own) in axles.items():
+            for k, (w, R) in circ.items():
+                if k != own:
+                    wax = min(wax, math.dist(c, w) - R - AX_R)
     on_grid = all(abs(p_c(i)[1] / STUD - round(p_c(i)[1] / STUD)) < 1e-9 for i in range(3)) and abs(D_C[1] / STUD - round(D_C[1] / STUD)) < 1e-9
     stackD = 7.8 + 7.8 + 16 + T + 16 + 7.8 + 4.0
     return [
@@ -467,7 +477,8 @@ def check():
         ("돌림 빠르기(D 한 바퀴에)", True, f"P {RB / RS:.2f}바퀴, A {RB / RD:.2f}바퀴(벨트가 미끄러지지 않을 때 반지름의 비) — P 자리와 상관없음"),
         ("벨트 힘과 미끄러지지 않을 여유", min(tb) > 15 and wmin >= 90, f"벨트 힘 {min(tb):.0f}~{max(tb):.0f} g(추 50 g 이 정함). 감긴 각 D {min(w['D'] for w in wraps):.0f}°, P {min(w['P'] for w in wraps):.0f}°, A {min(w['A'] for w in wraps):.0f}° — 끈과 홈 마찰 0.25 로 P 쪽 힘 비 e^(μθ) ≈ {grip:.2f}"),
         ("모두 한 면·같은 쪽으로 감음(홈에 곧게 들어감)", True, f"D·P·B1·B2 홈 가운데 z {ZR:.0f}, A 홈 바퀴는 반 부시와 나란히 걸이 칸을 채우고 걸이가 {T / 2 - DISC_T / 2:.2f} mm 비켜 매달려 홈이 z {ZR:.0f}. 벨트가 세 풀리 모두 바깥을 시계로 감음(엇갈림 없음)"),
-        ("A 가 윗 들보·B1 에 닿지 않음", top_ok, f"가장 높은 A {max(ys):.1f}: 걸이 위 끝 {max(ys) + EYE_A + 3.6:.1f} ≤ {TOP - 4.6:.1f}"),
+        ("A 가 윗 들보·B1 에 닿지 않음", top_ok, f"가장 높은 A {max(ys):.1f}: 걸이 위 끝 {max(ys) + EYE_A + 3.6:.1f} ≤ {TOP - 4.6:.1f}, A 윗 눈 축 ~ B1 테(원끼리 거리) P 4·6·8번에서 {' / '.join(f'{g:.2f}' for g in eye_b1)} mm"),
+        ("축(A 눈·들보 축·아래 축)이 남의 풀리 테에 닿지 않음(원끼리 거리)", wax >= 1.0, f"가장 가까운 거리 {wax:.2f} mm(P 세 자리 모두)"),
         ("추 C 가 P·틀 옆을 비켜 내려옴", (B2_X + RS - WEIGHT_D / 2) - (80 + RO) >= 1.0 and min(cs) - WEIGHT_H >= TABLE + 2, f"추 왼쪽 끝 x {B2_X + RS - WEIGHT_D / 2:.1f} > P 테 {80 + RO:.0f}, 가장 낮은 추 바닥 {min(cs) - WEIGHT_H:.1f} > 책상 {TABLE}"),
         ("풀리끼리 겹치지 않음", pmin >= 1.0, f"가장 가까운 테 사이 {pmin:.2f} mm"),
         ("벨트·추 줄이 다른 풀리에 닿지 않음", bmin >= 1.0, f"가장 가까운 거리 {bmin:.2f} mm"),
