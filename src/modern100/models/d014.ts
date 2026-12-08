@@ -590,7 +590,7 @@ export default function buildD014(): ModernModel {
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     if (manual) out.push({ label: '끈 정도', value: `${Math.round(ctl.pull)}%${ctl.pull <= 0 ? ' (새 종이)' : ''}` });
-    if (manual && lifted) out.push({ label: '공구', value: '들어서 옮겼어요(테이프는 되감기지 않아요)' });
+    if (manual && lifted) out.push({ label: '수정 테이프', value: '들어서 옮겼어요(테이프는 되감기지 않아요)' });
     if (stage === 0) {
       const c = L.c;
       out.push({ label: '지금', value: c < 0.7 ? '종이에 대는 중' : c < 4.2 ? '흰 막을 붙이는 중' : c < 4.8 ? '떼어 내는 중' : c < 6.4 ? '새 종이로 바꾸는 중' : '다시 대고 기다림' });
