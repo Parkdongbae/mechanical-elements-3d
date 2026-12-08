@@ -58,6 +58,11 @@ ol.steps li{margin:4px 0}
 .shop a{color:var(--accent);font-weight:700}
 .note{margin-top:28px;padding:14px 16px;border-radius:var(--rm);background:#fff4e5;border:1px solid #f3c98b;color:#7a3d00}
 .small{font-size:13px;color:var(--dim)}
+.shop tr.off td{color:var(--dim);background:var(--sunk)}
+.shop tr.off a{color:var(--dim);font-weight:400}
+.pbox{margin-top:8px}
+.pbox p{margin:4px 0}
+.pbox .btn{font-size:13px}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.figs img{max-width:none}h1{font-size:22px}.hide-m{display:none}.cls{min-width:600px}.cls td:nth-child(2){min-width:120px}.cls td:nth-child(6){min-width:180px}}
 </style>
 </head>
@@ -73,6 +78,12 @@ ol.steps li{margin:4px 0}
 <h2>시작하기 전에</h2>
 <div class="card" id="start"></div>
 
+<section id="commonSec" hidden>
+<h2>공용 출력 부품</h2>
+<p class="small">여러 번호가 함께 쓰는 부품이에요. 한 번 뽑아 두면 여러 기계에 써요.</p>
+<div id="common"></div>
+</section>
+
 <h2>만들어 보기 (5가지)</h2>
 <div id="guides"></div>
 
@@ -81,12 +92,14 @@ ol.steps li{margin:4px 0}
 <input id="q" type="search" placeholder="번호나 이름으로 찾기" aria-label="검색">
 <span id="chips" class="row" style="margin:0"></span>
 </div>
+<p class="small" style="margin:0 0 6px">스파이크만: 상자 부품만으로 · 추가 부품: 꼭 사야 하는 것(끈·추·스프링·레고 체인 등)만 더 사면 돼요 · 출력 필요: 레고에 없는 모양이거나 사던 것을 출력으로 바꾼 부품이 있어요 · 불가: 물·공기·증기가 원리라 어려워요.</p>
 <p class="cnt" id="cnt"></p>
 <div class="tw"><table class="cls"><thead><tr><th>번호</th><th>이름</th><th>분류</th><th class="hide-m">더 살 부품</th><th class="hide-m">출력할 부품</th><th>까닭</th><th>유체</th><th>확신</th></tr></thead><tbody id="tb"></tbody></table></div>
 
-<h2>더 사야 하는 부품</h2>
+<h2>꼭 사야 하는 부품</h2>
+<p class="small" style="margin:0 0 8px"><b>뽑을 수 있는 것은 뽑고, 꼭 사야 하는 것만 산다.</b> 출력으로 바꾼 것은 사지 않아도 돼요.</p>
 <div class="tw"><table class="shop"><thead><tr><th>부품</th><th>값</th><th>권장 수량</th><th class="hide-m">쓰임</th></tr></thead><tbody id="shop"></tbody></table></div>
-<p class="small">품절: 40이 기어, 살구색 홈 풀리, 작은 리니어 액추에이터. 고무줄 벨트는 스파이크 상자에 이미 있어요(노랑 2~4개, 빨강 2개, 흰색 2개). 끈·스프링·추는 실·문구점 스프링·너트로 대신해도 돼요. 값과 재고는 2026-12-08 기준이에요.</p>
+<p class="small">품절: 40이 기어, 살구색 홈 풀리, 작은 리니어 액추에이터. 고무줄 벨트는 스파이크 상자에 이미 있어요(노랑 2~4개, 빨강 2개, 흰색 2개). 끈·스프링은 실·문구점 스프링으로 대신해도 돼요. 추는 과학실 고리 추(50g)를 써요. 값과 재고는 2026-12-08 기준이에요.</p>
 
 <div class="note">이 분류는 책의 설명만 읽고 판정했어요. <b>아직 실제로 뽑아 조립해 보지 않았어요.</b> 만들어 보다가 맞지 않으면 구멍 크기나 간격을 고쳐 가며 써 주세요.</div>
 </div>
@@ -104,8 +117,9 @@ function render(d){
   var s=d.start;
   document.getElementById('start').innerHTML=
    '<table class="kv">'+s.settings.map(function(x){return '<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td></tr>'}).join('')+'</table>'+
-   '<h3 style="margin:16px 0 4px;font-size:16px">공차 시험 조각 쓰는 법</h3><ol class="steps">'+s.test_steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
+   '<h3 style="margin:16px 0 4px;font-size:16px">구멍 치수와 시험 조각</h3><ol class="steps">'+s.test_steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
    '<div class="row"><a class="btn" href="./stl/'+s.test_stl+'" download>시험 조각 내려받기 (STL)</a></div>'+
+   '<p class="small" style="margin:10px 0 0">'+esc(s.color_note||'')+'</p>'+
    '<div class="figs">'+fig('000-parts.svg','공차 시험 조각 그림')+'</div>';
   document.getElementById('guides').innerHTML=d.guides.map(function(g){
     var p=pad(g.no);
@@ -117,8 +131,25 @@ function render(d){
     '<h4 style="margin:6px 0 0">조립 순서</h4><ol class="steps">'+g.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
     '<h4 style="margin:14px 0 0">돌려 보고 생각하기</h4><ol class="steps ask">'+g.ask.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol></section>';
   }).join('');
-  document.getElementById('shop').innerHTML=d.shop.map(function(x){return '<tr><td><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a></td><td>'+esc(x.price)+'</td><td>'+esc(x.qty)+'</td><td class="hide-m">'+esc(x.use)+'</td></tr>'}).join('');
+  var OFF={print:'출력으로 바꿈',no:'사지 않아도 됨'};
+  document.getElementById('shop').innerHTML=d.shop.map(function(x){var off=OFF[x.st];return '<tr'+(off?' class="off"':'')+'><td><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a></td><td>'+esc(x.price)+'</td><td>'+esc(x.qty)+'</td><td class="hide-m">'+esc(x.use)+'</td></tr>'}).join('');
+  loadCommon();
   table(d.rows);
+}
+
+function loadCommon(){
+  fetch('./common.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    if(!Array.isArray(list)||!list.length)return;
+    document.getElementById('common').innerHTML=list.map(function(c){
+      var id=String(c.id);
+      return '<section class="card guide" id="c'+esc(id)+'"><h3><span class="no">'+esc(id)+'</span>'+esc(c.name)+'</h3><p class="principle">'+esc(c.use||'')+'</p>'+
+      (c.fig?'<div class="figs">'+fig(String(c.fig).replace(/^fig\//,''),c.name+' 부품 그림')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요.</p>':'')+
+      '<div class="cols"><div class="box"><h4>뽑을 부품</h4><ul>'+(c.files||[]).map(function(f){return '<li>'+esc(f.label||'')+(f.count?' — '+esc(f.count):'')+'</li>'}).join('')+'</ul><div class="row">'+
+        (c.files||[]).map(function(f){return '<a class="btn" href="./'+esc(f.stl)+'" download>'+esc((f.label||f.stl)+' (STL)')+'</a>'}).join('')+'</div></div>'+
+      '<div class="box"><h4>뽑을 때 주의</h4><p style="margin:0">'+esc(c.print||'')+'</p><h4 style="margin-top:10px">레고에 끼우는 법</h4><p style="margin:0">'+esc(c.lego||'')+'</p></div></div></section>';
+    }).join('');
+    document.getElementById('commonSec').hidden=false;
+  }).catch(function(){});
 }
 
 function table(rows){
