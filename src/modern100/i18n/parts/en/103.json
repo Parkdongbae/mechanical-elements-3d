@@ -1,0 +1,92 @@
+{
+  "n": 103,
+  "text": {
+    "title": "Soft-closing cabinet hinge",
+    "where": "The hidden hinge inside a sink or wardrobe cabinet door",
+    "principle": "Two links pull the door forward as they turn it, and a spring pulls the door toward closing. Just before it closes, the damper rod is pressed in, and oil slowly leaks out, which slows the door.",
+    "easy": "A cabinet door does not turn around a single point. It hangs on two links, so as it opens it moves forward and does not hit the side panel. The spring in the hinge pushes the door toward closing. Just before it shuts, the damper rod is pressed in, and the door closes quietly while oil slowly leaks out through a small hole.",
+    "parts": [
+      "Hinge cup",
+      "Fixed arm",
+      "Outer link",
+      "Inner link",
+      "Pushing spring",
+      "Damper"
+    ],
+    "aka": "Soft-close hinge, concealed hinge, cup hinge, damper hinge",
+    "why": "With only a spring, the door shuts hard with a bang, and the door and the cabinet get damaged. The damper slows the motion only in the last part before closing, so the door still closes all the way but quietly. The two links let the door open even though it covers the side panel.",
+    "ask": [
+      {
+        "q": "Why does the damper not slow the door from the start?",
+        "a": "Because the rod is pressed in only below 25°. Above that, the door moves fast and quickly reaches the place where it nearly closes."
+      },
+      {
+        "q": "Why does the door not close by itself when you leave it wide open?",
+        "a": "Because above 45° the spring pushes the door toward opening."
+      }
+    ]
+  },
+  "stages": {
+    "여닫기": "Opening and closing",
+    "문을 놓으면 저절로 닫히는데, 닫히기 직전부터 천천히 닫혀요.": "When you let go of the door, it closes by itself, and it closes slowly from just before it shuts.",
+    "위에서 본 고리": "Links seen from above",
+    "고리 두 개 때문에 문이 열리며 앞으로 빠져나와요. 옆판에 부딪히지 않아요.": "Because of the two links, the door moves forward as it opens. It does not hit the side panel.",
+    "완충기와 용수철": "Damper and spring",
+    "용수철이 문을 닫는 쪽으로 밀고, 25° 아래에서는 완충기 막대가 눌리며 늦춰요.": "The spring pushes the door toward closing, and below 25° the damper rod is pressed in and slows it."
+  },
+  "controls": {
+    "열림각 (손을 놓는 각)": "Opening angle (where you let go)",
+    "완충기 (0 뺌 · 1 끼움)": "Damper (0 removed · 1 fitted)",
+    "완충기로 닫기": "Close with the damper",
+    "완충기 없이": "Without the damper",
+    "45° 넘게 열기": "Open past 45°"
+  },
+  "tags": {
+    "경첩": "Hinge",
+    "경첩 컵": "Hinge cup",
+    "고정 팔": "Fixed arm",
+    "누름 용수철": "Pushing spring",
+    "돌기": "Lug",
+    "문": "Door",
+    "바깥 고리": "Outer link",
+    "안쪽 고리": "Inner link",
+    "완충기": "Damper",
+    "완충기 막대": "Damper rod",
+    "완충기가 버팀": "Damper holding back",
+    "장 옆판": "Cabinet side panel"
+  },
+  "notes": {
+    "문 각도": "Door angle",
+    "완충기 막대": "Damper rod",
+    "용수철": "Spring"
+  },
+  "phrases": {
+    "% 눌림": "% pressed in",
+    "닫는 쪽으로 밂": "Pushing toward closing",
+    "닫혀 있어요": "It is closed",
+    "문을 놓으면 경첩 속 용수철이 문을 닫아요. 닫히기 직전에는 완충기가 늦춰서 조용히 닫혀요. 45° 넘게 열어 두면 용수철이 여는 쪽으로 밀어 열린 채 있어요.": "When you let go of the door, the spring in the hinge closes it. Just before it shuts, the damper slows it so it closes quietly. If you open it past 45°, the spring pushes toward opening and the door stays open.",
+    "1 단위는 10cm 이고, 문 폭은 줄였어요. 위에서 보이게 문 윗부분을 잘라 냈어요(살구색). 실물 경첩 컵은 둥근 통인데, 속이 보이게 네모난 상자로 그렸어요.": "One unit is 10cm, and the door width is shortened. The top part of the door is cut away so you can see in from above (apricot color). A real hinge cup is a round tub, but it is drawn as a square box so you can see inside.",
+    "고리 길이와 핀 자리, 용수철·완충기 자리는 모형으로 골랐어요. 열린 문이 장 안쪽으로 들어오는 양이 실제보다 커요. 두 고리는 높이를 달리해 겹치지 않게 했어요(파랑이 아래, 주황이 위).": "The link lengths, pin positions, and spring and damper positions are chosen for the model. The open door swings into the cabinet more than a real one does. The two links are at different heights so they do not overlap (blue is below, orange is above).",
+    "손은 보라, 용수철이 미는 힘은 검정, 완충기가 버티는 힘은 빨강 화살표예요. 완충기 속 기름은 그리지 않았어요.": "The hand is a purple arrow, the force pushed by the spring is a black arrow, and the force held back by the damper is a red arrow. The oil inside the damper is not drawn.",
+    "손으로 문을 열어요: 문이 앞으로 빠지며 돌아요": "Opening the door by hand: the door moves forward as it turns",
+    "닿지 않음": "Not touching",
+    "거의 힘 없음": "Almost no force",
+    "여는 쪽으로 밂": "Pushing toward opening",
+    "45° 넘게 열면 용수철이 여는 쪽으로 밀어요": "Open it past 45°, and the spring pushes toward opening",
+    "손으로 40°까지 밀어 닫아요": "Pushing it closed by hand to 40°",
+    "손을 놓았어요: 용수철이 닫고, 25°부터 완충기가 늦춰요": "You let go: the spring closes it, and the damper slows it from 25°",
+    "닫혔어요": "Closed",
+    "뺐어요": "Removed",
+    "손이 문을 옮겨요": "The hand moves the door",
+    "손이 문을 잡고 있어요": "The hand is holding the door",
+    "손을 놓았어요": "You let go",
+    "닫혔어요(": "Closed (",
+    "초, 완충기가 없어 세게 쾅)": "s, no damper, so it slams hard)",
+    "초, 완충기 덕에 조용히)": "s, quiet thanks to the damper)",
+    "열린 채 있어요: 45° 위에서는 용수철이 여는 쪽으로 밀어요": "It stays open: above 45° the spring pushes toward opening",
+    "손을 놓았어요: 45° 위라 용수철이 문을 더 열어요": "You let go: above 45°, so the spring opens the door further",
+    "손이 문을 닫아요(처음으로 돌아가는 중)": "The hand closes the door (going back to the start)",
+    "문은 고리 두 개에 매달려 있어요. 문이 돌면서 앞으로 빠져나오기 때문에 장 옆판 모서리에 부딪히지 않아요.": "The door hangs on two links. The door moves forward as it turns, so it does not hit the edge of the cabinet side panel.",
+    "용수철은 45° 아래에서는 닫는 쪽으로, 그 위에서는 여는 쪽으로 밀어요. 45° 에서는 용수철이 주황 고리가 도는 핀을 똑바로 밀어 고리를 돌리지 못하고, 그보다 더 열면 미는 방향이 핀의 반대편으로 넘어가요. 25° 아래에서는 고리 꼬리의 돌기가 완충기 막대를 눌러, 기름이 작은 구멍으로 천천히 빠지는 동안 문이 늦게 움직여요.": "Below 45° the spring pushes toward closing, and above it, toward opening. At 45° the spring pushes straight at the pin the orange link turns on, so it cannot turn the link, and if you open the door more, the pushing direction moves to the other side of the pin. Below 25° the lug on the tail of the link presses the damper rod, and the door moves slowly while oil leaks out through a small hole."
+  }
+}

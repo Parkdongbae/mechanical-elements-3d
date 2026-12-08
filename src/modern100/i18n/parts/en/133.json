@@ -1,0 +1,85 @@
+{
+  "n": 133,
+  "text": {
+    "title": "Soft air gripper",
+    "where": "Robot hands that pick up fruit, bread, and eggs, and sorting robots in distribution warehouses",
+    "principle": "The ribbed chambers on the outside swell with air and push on each other, so only the outside gets longer. The non-stretching layer on the inside keeps its length, so the finger bends inward and wraps around the object.",
+    "easy": "On the outside of a rubber finger there is a row of small chambers, and on the inside there is a layer that hardly stretches. When air goes in, the chambers swell and the outside gets longer. The inside keeps its length, so the finger bends inward. When it touches an object, it wraps around the shape, so it can pick up even soft fruit without a bruise.",
+    "parts": [
+      "Three rubber fingers",
+      "Ribbed chambers",
+      "Non-stretching layer",
+      "Air tubes and valve",
+      "Lifting unit and motor"
+    ],
+    "aka": "Soft gripper, pneumatic soft actuator, PneuNet (a finger with a row of air chambers), soft robot",
+    "why": "A hard metal gripper squashes soft fruit unless its force is set exactly right. A rubber finger bends along the object it touches, so the force spreads out wide. It can pick up objects of any size and shape without a bruise. It moves with air alone, so it is light and cheap.",
+    "ask": [
+      {
+        "q": "What happens if the inside layer stretches as easily as the outside?",
+        "a": "Both sides get longer by the same amount, so the finger does not bend. It only gets longer in a straight line. One side must not stretch for the finger to bend toward that side."
+      },
+      {
+        "q": "What changes if you put in more air after the fingers touch the fruit?",
+        "a": "The fingers do not bend any more, but the force that wraps around and presses on the fruit gets bigger. So the fruit does not slip when you lift it."
+      }
+    ]
+  },
+  "stages": {
+    "감싸 쥐고 들기": "Wrap, hold, and lift",
+    "공기를 넣으면 고무 손가락 셋이 안쪽으로 굽어 물건을 감싸요. 닿은 뒤에는 더 굽지 않아요.": "When air goes in, the three rubber fingers bend inward and wrap around the object. After they touch it, they do not bend any more.",
+    "공기가 가는 길": "Path of the air",
+    "하늘색 점이 공기예요. 넣을 때는 밸브에서 손가락으로, 뺄 때는 손가락에서 배기구로 가요.": "The light blue dots are the air. When air goes in, it flows from the valve to the fingers. When air goes out, it flows from the fingers to the exhaust port.",
+    "굽는 까닭": "Why it bends",
+    "부푼 방들이 서로 밀어 바깥쪽이 길어져요. 안쪽의 흰 층은 늘지 않아 그쪽으로 굽어요.": "The swollen chambers push on each other, so the outside gets longer. The white layer on the inside does not stretch, so the finger bends toward it."
+  },
+  "controls": {
+    "공기 압력": "Air pressure",
+    "물건 크기": "Object size",
+    "빼기": "Air out",
+    "닿을 만큼": "Just touching",
+    "꽉": "Full",
+    "작게": "Small",
+    "보통": "Medium",
+    "크게": "Large"
+  },
+  "tags": {
+    "고무 손가락": "Rubber finger",
+    "공기 관": "Air tube",
+    "공기 길": "Air path",
+    "공기 빠짐(배기구)": "Air out (exhaust port)",
+    "늘어진 관": "Slack tube",
+    "늘지 않는 층": "Non-stretching layer",
+    "물건(무른 과일)": "Object (soft fruit)",
+    "방끼리 미는 힘": "Chambers pushing each other",
+    "밸브": "Valve",
+    "손가락 속 공기 길": "Air path in the finger",
+    "압축 공기 들어옴": "Compressed air in",
+    "오르내림 모터": "Lifting motor",
+    "오르내림 장치": "Lifting unit",
+    "주름 방(부풂)": "Ribbed chamber (swollen)",
+    "허브": "Hub"
+  },
+  "notes": {
+    "공기 압력(모형)": "Air pressure (model)",
+    "손가락이 굽은 각": "Angle the finger bends",
+    "물건에 닿음": "Touching the object",
+    "밸브": "Valve",
+    "바깥쪽 길이 ÷ 안쪽 길이": "Outside length ÷ inside length"
+  },
+  "phrases": {
+    "아직": "Not yet",
+    "막음": "Closed",
+    "공기를 넣으면 손가락이 굽어 물건을 감싸요. 닿은 뒤에는 모양을 따라 붙어 무른 물건도 상처 없이 들어요.": "When air goes in, the fingers bend and wrap around the object. After they touch it, they follow its shape, so they can lift even a soft object without a bruise.",
+    "색: 하늘색 점과 하늘색 방 속은 눌린 공기, 회청색 점은 빠져나가는 공기예요. 밸브 등은 초록이 넣음, 주황이 뺌이에요.": "Colors: the light blue dots and the light blue inside the chambers are squeezed air, and the gray-blue dots are air flowing out. On the valve and other parts, green means air in and orange means air out.",
+    "손가락이 원 모양으로 굽는다고 단순하게 보았어요. 고무가 눌려 찌그러지는 것은 그리지 않았어요. 압력 %와 각은 모형 값이에요.": "The finger is simplified as bending into a circle shape. The rubber getting pressed and squashed is not drawn. The pressure % and the angle are model values.",
+    "공기 압축기와 밸브의 속, 오르내림 장치 속 나사를 뺐어요. 물건을 들었다가 같은 받침대에 다시 내려놓아요.": "The air compressor, the inside of the valve, and the screw inside the lifting unit are left out. The gripper lifts the object and puts it back down on the same stand.",
+    "넣음": "Air in",
+    "닿음(더 넣은 공기는 쥐는 힘)": "Touching (extra air becomes gripping force)",
+    "뺌": "Air out",
+    "밸브가 눌린 공기를 관으로 보내 손가락의 방에 넣어요. 뺄 때는 방의 공기가 관을 거쳐 배기구로 나가요.": "The valve sends squeezed air through the tube into the chambers of the finger. When air goes out, the air in the chambers leaves through the tube to the exhaust port.",
+    "공기 점은 관보다 크게 그렸어요. 허브 속과 오른쪽 손가락 속을 지나는 점은 겉에 겹쳐 그렸어요. 다른 두 손가락 속의 공기 길은 고무에 가려 그리지 않았어요.": "The air dots are drawn bigger than the tubes. The dots passing through the hub and the right finger are drawn over the outside. The air paths inside the other two fingers are hidden by the rubber, so they are not drawn.",
+    "방이 부풀면 서로 밀어 바깥쪽이 길어져요. 안쪽의 흰 층은 늘지 않아 길이가 그대로라 그쪽으로 굽어요.": "When the chambers swell, they push on each other and the outside gets longer. The white layer on the inside does not stretch and keeps its length, so the finger bends toward it.",
+    "오른쪽 손가락 하나를 반으로 잘라 속을 보여 줘요. 잘린 면은 살구색이고, 늘지 않는 층은 흰색 그대로예요. 방 속 하늘색은 눌린 공기(진할수록 압력이 높아요)이고, 빨간 화살표는 방끼리 미는 힘이에요.": "One finger on the right is cut in half to show the inside. The cut face is apricot, and the non-stretching layer stays white. The light blue inside the chambers is squeezed air (the darker, the higher the pressure), and the red arrows are the force of the chambers pushing on each other."
+  }
+}

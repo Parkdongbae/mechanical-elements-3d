@@ -716,7 +716,7 @@ export default function buildD132(): ModernModel {
     const h = curHit;
     out.push({ label: '머리 방향', value: `${K.mod(curA / DEG, 360).toFixed(0)}°` });
     out.push({ label: '잰 거리', value: h.ok ? `${h.d.toFixed(2)} m` : '돌아온 빛 없음' });
-    out.push({ label: '빛이 다녀온 시간', value: h.ok ? `${K.roundTripNs(h.d).toFixed(1)}ns(10억분의 1초)` : '돌아온 빛 없음' });
+    out.push({ label: '빛이 다녀온 시간', value: h.ok ? `${K.roundTripNs(h.d).toFixed(1)}ns(나노초)` : '돌아온 빛 없음' });
     out.push({ label: '머리', value: '6초에 한 바퀴(실제는 1초에 여러 바퀴)' });
     out.push({ label: '상자 자리', value: `${boxNow().toFixed(1)} m` });
     const principle = [

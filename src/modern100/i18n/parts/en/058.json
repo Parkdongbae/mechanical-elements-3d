@@ -82,7 +82,7 @@
     "상자 놓기": "Putting down the box",
     "집게 올리기": "Raising the gripper",
     "받침에 놓으러 내려감": "Going down to set on the stand",
-    "이 단계는 상자 받침의 높이에 맞춰 정해진 순서로 움직이는 시범이라 쓰지 않아요(2·3단계에 반영돼요)": "This step is a demonstration that moves in a set order to match the height of the box stand, so this is not used (it shows in the “Two parallelograms” and “Compare” steps)",
+    "이 단계는 상자 받침의 높이에 맞춰 정해진 순서로 움직이는 시범이라 쓰지 않아요(“평행사변형 둘”·“비교하기”에 반영돼요)": "This step is a demonstration that moves in a set order to match the height of the box stand, so this is not used (it shows in the “Two parallelograms” and “Compare” steps)",
     "진홍색 두 선은 아래쪽 평행사변형 때문에 나란해요. 남색 두 선은 위쪽 평행사변형 때문에 나란해요. 세모판이 앞의 방향을 다음 막대로 이어 손목이 기울지 않아요.": "The two crimson lines are parallel because of the lower parallelogram. The two navy lines are parallel because of the upper parallelogram. The triangle plate passes the earlier direction on to the next bar, so the wrist does not tilt.",
     "둥근 화살표는 모터가 팔을 돌리는 방향이에요. 무거운 짐을 들면 보조 막대도 힘을 받아요.": "The round arrows show the direction in which the motors turn the arms. When a heavy load is lifted, the helper bars also take force.",
     "왼쪽은 보조 막대와 세모판이 손목의 방향을 잡아요. 오른쪽은 손목이 위 팔에 고정되어 위 팔과 같은 각만큼 기울어요.": "On the left, the helper bars and the triangle plate set the direction of the wrist. On the right, the wrist is fixed to the upper arm and tilts by the same angle as the upper arm.",

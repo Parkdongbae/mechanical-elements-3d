@@ -1,0 +1,90 @@
+{
+  "n": 115,
+  "text": {
+    "title": "Electric shaver’s moving blade",
+    "where": "The head of an electric shaver",
+    "principle": "The off-center pin on the motor shaft pushes the groove of the swing holder and moves the inner blade left and right. Hairs that come into the holes of the outer blade are cut like scissors between the inner blade and the edge of the hole.",
+    "easy": "Under the thin mesh outer blade of the shaver head, there is an inner blade. The off-center pin on the end of the motor shaft goes around in a circle and pushes the groove of the swing holder sideways. Then the inner blade on the holder moves quickly left and right. The tips of hairs that come into the holes of the outer blade are cut like scissors by the edge of the inner blade.",
+    "parts": [
+      "Motor",
+      "Off-center pin",
+      "Swing holder and groove",
+      "Inner blade",
+      "Mesh outer blade",
+      "Spring pressing the inner blade"
+    ],
+    "aka": "Scotch yoke (slotted yoke), eccentric pin, back-and-forth motion, foil shaver",
+    "why": "If a blade touched the skin directly, it could cut you. The thin mesh outer blade shields the skin, and only the hairs that come into the holes are cut inside. If you add a pin and a groove to a motor that turns one way, the inner blade can move back and forth fast without stopping the motor and turning it the other way.",
+    "ask": [
+      {
+        "q": "If the pin is 0.1 away from the motor shaft, how far does the inner blade move?",
+        "a": "It moves 0.1 to each side of the center, 0.2 in all for the back-and-forth trip. That is twice the pin distance."
+      },
+      {
+        "q": "When the pin moves front and back, why does the swing holder not move front and back?",
+        "a": "The groove is long from front to back, so the pin only slides in the groove. The holder takes only the sideways motion."
+      }
+    ]
+  },
+  "stages": {
+    "면도기 머리": "Shaver head",
+    "겉날은 멈춰 있어요. 속에서 무엇이 좌우로 움직이는지 다음 단계에서 보세요.": "The outer blade stays still. In the next step, see what moves left and right inside.",
+    "속 보기": "Look inside",
+    "주황 핀은 원을 그리고, 파란 흔들 받침과 속날은 좌우로만 움직여요.": "The orange pin goes in a circle, and the blue swing holder and inner blade only move left and right.",
+    "자르는 자리": "Where it cuts",
+    "털 끝이 겉날 구멍 밑으로 내려오면, 지나가는 속날이 구멍 가장자리와 함께 가위처럼 잘라 떨어뜨려요.": "When a hair tip comes down below a hole of the outer blade, the passing inner blade and the edge of the hole cut it off like scissors."
+  },
+  "controls": {
+    "각도 (핀이 돈 각)": "Angle (angle the pin turned)",
+    "핀거리 (축에서 핀까지)": "Pin distance (shaft to pin)",
+    "오른쪽 끝": "Right end",
+    "가운데": "Center",
+    "왼쪽 끝": "Left end",
+    "짧은 왕복": "Short stroke",
+    "긴 왕복": "Long stroke"
+  },
+  "tags": {
+    "겉날 구멍": "Outer blade hole",
+    "그물 겉날": "Mesh outer blade",
+    "머리 틀": "Head frame",
+    "모터": "Motor",
+    "몸통": "Body",
+    "받침의 홈": "Groove in the holder",
+    "속날": "Inner blade",
+    "속날 누름 용수철": "Inner blade spring",
+    "속날의 날": "Edge of inner blade",
+    "치우친 핀": "Off-center pin",
+    "털": "Hair",
+    "피부": "Skin",
+    "흔들 받침": "Swing holder"
+  },
+  "notes": {
+    "모터가 핀을 돌린 각": "Angle the motor turned the pin",
+    "속날의 자리": "Position of the inner blade",
+    "왕복 거리": "Back-and-forth distance",
+    "한 번 갈 때 지나가는 날": "Blade plates passing in one stroke",
+    "겉날": "Outer blade",
+    "겉날 밑으로 내려온 털 끝(왼쪽·가운데·오른쪽)": "Hair tips below the outer blade (left · center · right)"
+  },
+  "phrases": {
+    "(가운데가": "(center is",
+    "오른쪽이 +)": "right is +)",
+    "(핀 거리의": "(pin distance ×",
+    "배)": ")",
+    "장": "plates",
+    "멈춤": "Stopped",
+    "겉날은 얼굴에 닿아 피부를 지키고, 속에서 속날이 좌우로 빠르게 움직여요.": "The outer blade touches the face and protects the skin, and inside it the inner blade moves quickly left and right.",
+    "머리를 ≈10배로, 겉날 두께와 구멍을 크게, 모터를 아주 느리게 그렸어요. 실제로는 1초에 수십 번 이상 왕복해요.": "The head is drawn ≈10 times bigger, the thickness and holes of the outer blade are drawn bigger, and the motor is drawn very slow. In real life, it goes back and forth dozens of times or more per second.",
+    "실제 흔들 받침은 휘는 다리로 매다는 경우가 많아요. 이 모형은 곧은 막대 위를 미끄러지게 단순하게 했어요.": "In real life, the swing holder is often hung on bendy legs. This model is simplified so it slides on straight rods.",
+    "털과 피부는 자르는 자리 단계에만 그렸어요.": "The hair and skin are drawn only in the “Where it cuts” step.",
+    "핀은 원을 그리지만 홈이 앞뒤로 길어서 앞뒤 움직임은 그냥 미끄러져요. 옆 움직임만 받침을 밀어 속날이 좌우로 왔다 갔다 해요.": "The pin goes in a circle, but the groove is long from front to back, so the front-and-back motion just slides. Only the sideways motion pushes the holder, and the inner blade goes back and forth, left and right.",
+    "속을 보이려고 몸통과 머리 틀의 앞쪽을 잘라 냈어요(몸통의 잘린 면은 살구색). 겉날도 앞쪽 반을 잘랐고, 흔들 받침도 홈이 보이게 앞쪽을 잘라서 앞쪽 안내 막대는 뺐어요. 핀은 앞쪽으로 가도 홈이 있던 자리에 그대로 있어요.": "The front of the body and the head frame is cut away to show the inside (the cut faces of the body are apricot). The front half of the outer blade is cut too. The front of the swing holder is cut so you can see the groove, and the front guide rod is removed. Even when the pin goes to the front, it stays where the groove was.",
+    "빨간 화살표는 핀이 홈 벽을 밀어 받침이 가는 쪽, 분홍 화살표는 용수철이 속날을 겉날 쪽으로 누르는 힘, 흰 호는 모터가 도는 쪽이에요.": "The red arrow shows the way the holder goes when the pin pushes the groove wall. The pink arrow is the force of the spring pressing the inner blade toward the outer blade. The white arc shows the way the motor turns.",
+    "막 잘림": "Just cut",
+    "용수철이 속날을 겉날 안쪽에 붙여요. 구멍에 들어온 털은 속날의 날과 구멍 가장자리 사이에서 가위처럼 잘려요.": "The spring keeps the inner blade against the inside of the outer blade. A hair that comes into a hole is cut like scissors between the edge of the inner blade and the edge of the hole.",
+    "자르는 자리가 보이게 속날과 피부 띠도 앞쪽 반을 잘랐어요(속날의 잘린 면은 속날 색). 살구색 띠는 피부, 짙은 갈색 막대는 털이에요.": "The front half of the inner blade and the skin strip is also cut away so you can see where it cuts (the cut faces of the inner blade are the same color as the inner blade). The apricot strip is skin, and the dark brown rods are hairs.",
+    "털과 구멍은 아주 크게, 털 끝이 겉날 밑으로 내려오는 길이도 길게 그렸어요. 털이 들어가는 길이 보이게 피부를 겉날에서 조금 띄웠어요(실제로는 피부가 겉날에 닿아요). 속날 판이 털에 닿으면 겉날 안쪽 면에서 잘리고, 잘린 토막은 그 날에 밀려 떨어지다 사라져요. 실제로는 면도기를 움직이면 다른 털이 계속 구멍에 들어오는데, 여기서는 같은 털 끝이 다시 내려오게 그렸어요.": "The hair and holes are drawn very big, and the length of the hair tip that comes down below the outer blade is drawn long. The skin is lifted a little from the outer blade so you can see the path the hair takes in (in real life, the skin touches the outer blade). When the inner blade plate touches the hair, it is cut at the inside face of the outer blade, and the cut piece is pushed off by that blade, falls, and disappears. In real life, other hairs keep coming into the holes as you move the shaver, but here the same hair tip is drawn to come down again.",
+    "작은 빨간 화살표는 속날이 지금 가는 쪽이에요.": "The small red arrow shows the way the inner blade is going now.",
+    "막 잘림 · 막 잘림 · 막 잘림": "Just cut · Just cut · Just cut"
+  }
+}

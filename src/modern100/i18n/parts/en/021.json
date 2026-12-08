@@ -80,7 +80,7 @@
     "가장 크게 떨리는 빠르기(100%)에서 벗어나면 켜도 덜 커지고, 제동도 덜 잘 들어요.": "If the speed moves away from the speed of biggest shaking (100%), the shaking grows less when switched on, and braking works less well too.",
     "흐르지 않음": "No current flowing",
     "힘이 추가 움직이는 쪽을 향하면 떨림이 커져요. 움직이는 반대쪽으로 힘을 주면 남은 떨림이 빨리 줄어요. 그네를 가는 쪽으로 밀 때와 막을 때를 생각해 보세요.": "When the force points the way the weight is moving, the shaking grows. When the force is applied against the motion, the leftover shaking dies down quickly. Think of pushing a swing the way it is going, and of stopping it.",
-    "모터는 0단계보다 ≈9배로 크게 그렸어요. 실제로는 얇은 판 용수철을 많이 써요. 길이가 바뀌는 것이 보이게 감은 용수철과 안내 막대로 바꾸고, 덮개·앞벽·전선을 생략했어요. 케이스는 멈춰 있다고 보았어요.": "The motor is drawn ≈9 times bigger than in step 0. Real ones often use thin flat leaf springs. Here they are changed to coil springs and guide bars so that you can see the length change, and the cover, front wall and wires are left out. The case is assumed to stay still.",
+    "모터는 「겉모습」 단계보다 ≈9배로 크게 그렸어요. 실제로는 얇은 판 용수철을 많이 써요. 길이가 바뀌는 것이 보이게 감은 용수철과 안내 막대로 바꾸고, 덮개·앞벽·전선을 생략했어요. 케이스는 멈춰 있다고 보았어요.": "The motor is drawn ≈9 times bigger than in the “Outside” step. Real ones often use thin flat leaf springs. Here they are changed to coil springs and guide bars so that you can see the length change, and the cover, front wall and wires are left out. The case is assumed to stay still.",
     "시계 방향": "Clockwise",
     "시계 반대 방향": "Counterclockwise",
     "전류가 흐르는 코일과 자석은 서로 힘을 주고받아요. 코일 양쪽 변은 전류와 자기장이 모두 반대라서 같은 쪽으로 힘을 받아요. 추는 그 반대쪽으로 힘을 받아요.": "A coil carrying current and a magnet push on each other. On the two sides of the coil, both the current and the magnetic field are opposite, so both sides get a force in the same direction. The weight gets a force in the opposite direction.",

@@ -1,0 +1,85 @@
+{
+  "n": 117,
+  "text": {
+    "title": "Projector’s tiny mirror chip",
+    "where": "Beam projectors, digital cinema projectors, and the light-curing unit of a 3D printer",
+    "principle": "Each of the many tiny mirrors on the chip is pulled by an electrode and tilts one way or the other. It sends light to the lens to make a bright dot, or throws the light into the absorber plate to make a dark dot.",
+    "easy": "Tiny mirrors are lined up on the chip, and one mirror is one dot of the picture. When a mirror tilts one way, the light goes to the lens and makes a bright dot. When it tilts the other way, the light goes to a black plate and makes a dark dot. The electrodes under the mirror pull the edge of the mirror with electricity and tilt it. The mirror switches on and off very fast, and the time it stays on shows the brightness.",
+    "parts": [
+      "Tiny mirror",
+      "Electrode",
+      "Twisting hinge",
+      "Stop bump",
+      "Projection lens",
+      "Light absorber plate"
+    ],
+    "aka": "DMD (digital mirror device), DLP projector, micromirror, MEMS mirror",
+    "why": "If you make a picture dark by blocking light, the blocked light turns into heat and the picture is also less bright. A mirror only sends the light almost unchanged or throws it away to the other side, so it can make a bright picture. The mirror is very light and moves only as far as the stop bump, so it can tilt to exactly the same angle thousands of times per second.",
+    "ask": [
+      {
+        "q": "Where does the light go when the mirror tilts to −12°?",
+        "a": "It goes to the black absorber plate below. So that dot on the screen looks dark."
+      },
+      {
+        "q": "How can mirrors that only switch on and off make a half-bright dot?",
+        "a": "The mirror switches on and off very fast and stays on for half of the time. The eye feels the blinking as an average and sees a half-bright dot."
+      }
+    ]
+  },
+  "stages": {
+    "빛의 길": "Path of the light",
+    "램프의 빛이 거울 칩에 닿아요. 렌즈로 간 빛만 화면의 밝은 점이 되고, 나머지는 검은 흡수판에서 끝나요.": "The light of the lamp hits the mirror chip. Only the light that goes to the lens becomes a bright dot on the screen, and the rest ends at the black absorber plate.",
+    "거울 칩": "Mirror chip",
+    "거울마다 위나 아래로 기울어요. 위로 기운 거울의 빛은 렌즈로, 아래로 기운 거울의 빛은 흡수판으로 가요.": "Each mirror tilts up or down. The light of a mirror tilted up goes to the lens, and the light of a mirror tilted down goes to the absorber plate.",
+    "거울 하나": "One mirror",
+    "전기를 띤 전극이 거울 끝을 끌어당겨 기울여요. 거울은 멈춤 돌기에 닿아 늘 같은 각에서 멈춰요.": "The charged electrode pulls the edge of the mirror and tilts it. The mirror touches the stop bump and always stops at the same angle."
+  },
+  "controls": {
+    "밝기 (켜 둔 시간)": "Brightness (time kept on)",
+    "꺼짐": "Off",
+    "반 밝기": "Half brightness",
+    "켜짐": "On"
+  },
+  "tags": {
+    "거울": "Mirror",
+    "거울 칩": "Mirror chip",
+    "고른 거울(노란 테)": "Chosen mirror (yellow ring)",
+    "끌어당기는 힘": "Pulling force",
+    "들어오는 빛": "Incoming light",
+    "램프": "Lamp",
+    "렌즈로 가는 빛": "Light to the lens",
+    "렌즈로(밝은 점)": "To lens (bright dot)",
+    "멈춤 돌기": "Stop bump",
+    "비틀림 경첩": "Twisting hinge",
+    "빛 흡수판": "Light absorber plate",
+    "전기를 띤 전극": "Charged electrode",
+    "투사 렌즈": "Projection lens",
+    "화면": "Screen",
+    "흡수판으로 가는 빛": "Light to the absorber",
+    "흡수판으로(어두운 점)": "To absorber (dark dot)"
+  },
+  "notes": {
+    "고른 거울": "Chosen mirror",
+    "켜진 거울": "Mirrors on",
+    "색": "Color",
+    "켜 둔 시간": "Time kept on",
+    "눈에 보이는 밝기(고른 점)": "Brightness the eye sees (chosen dot)"
+  },
+  "phrases": {
+    "기우는 중": "Tilting",
+    "꺼짐(−12°)": "Off (−12°)",
+    "개": "mirrors",
+    "거울 하나가 화면의 점 하나예요. 빛을 렌즈로 보내면 밝은 점, 빛을 흡수판으로 버리면 어두운 점이 돼요.": "One mirror is one dot on the screen. If it sends light to the lens, the dot is bright. If it throws the light into the absorber plate, the dot is dark.",
+    "연노랑 점은 빛이 지나는 길이에요. 노란 테는 고른 거울과 그 거울의 화면 점이고, 빨간 전극은 전기를 띤 쪽, 빨간 화살표는 전극이 거울을 끌어당기는 힘이에요.": "The light yellow dots show the path of the light. The yellow ring marks the chosen mirror and its dot on the screen. The red electrode is the charged one, and the red arrow is the force of the electrode pulling the mirror.",
+    "실제 거울은 머리카락보다 훨씬 작고 한 칩에 수십만 개가 넘어요. 36개만 아주 크게 그렸어요. 「거울 하나」에서는 거울 하나를 그보다 ≈10배 더 크게 그렸어요.": "Real mirrors are much smaller than a hair, and one chip has hundreds of thousands or more. Only 36 are drawn, very big. In the “One mirror” step, one mirror is drawn ≈10 times bigger still.",
+    "실제 거울은 1초에 수천 번 넘게 바뀌고, 눈은 켜진 시간의 비율을 밝기로 느껴요. 화면에서는 아주 느리게 바꿨고, 기우는 짧은 동안(0.12초)에는 나가는 빛을 그리지 않았어요.": "Real mirrors switch thousands of times per second, and the eye feels the share of time on as brightness. On the screen it is switched very slowly, and the outgoing light is not drawn during the short time the mirror is tilting (0.12 s).",
+    "보기 쉽게 거울이 가로 축으로 기울게 그렸어요(실제로는 대각선 축이 흔해요). 색을 만드는 장치·프리즘·유리 창·회로는 뺐어요. 렌즈는 빛을 모아 상을 뒤집어 맺지만, 빛은 곧은 선으로 그렸어요.": "To make it easy to see, the mirrors tilt around a horizontal axis (in real life, a diagonal axis is common). The color-making parts, prisms, glass window, and circuits are left out. A lens gathers light and forms an upside-down image, but the light is drawn as straight lines.",
+    "램프의 빛은 칩 쪽을 향한 밝은 유리 창에서 나와요(앞에서 보면 램프 왼쪽 아래의 밝은 띠). 빛 점은 거울 36개가 만든 빛줄기 36개를 모두 그렸어요.": "The light of the lamp comes out of a bright glass window facing the chip (seen from the front, it is the bright strip at the lower left of the lamp). The light dots show all 36 beams made by the 36 mirrors.",
+    "켜짐(+12°)": "On (+12°)",
+    "조작하는 동안 노란 테의 거울만 1초에 한 번 깜박이고, 나머지 35개는 테두리 그림에 멈춰요. 고른 점은 켜 둔 시간만큼만 밝아요. 실제로는 1초에 수천 번 깜박여 눈에는 그 비율만큼의 밝기(50%면 반쯤 밝은 점)로 보여요.": "While you use the control, only the mirror with the yellow ring blinks once per second, and the other 35 stay still, shown with outlines. The chosen dot is bright only for the time it is kept on. In real life it blinks thousands of times per second, so the eye sees that share as brightness (50% looks like a half-bright dot).",
+    "들어오는 빛은 칩에서 24° 기울어 와요. 거울이 +12° 기울면 빛이 곧게 렌즈로, −12° 기울면 48° 아래의 흡수판으로 가요.": "The incoming light comes at a 24° slant to the chip. When the mirror tilts +12°, the light goes straight to the lens. When it tilts −12°, the light goes to the absorber plate 48° below.",
+    "빛은 거울 36개에 모두 닿지만, 점이 거울을 가리지 않게 노란 테가 있는 세로 한 줄(거울 6개)의 빛만 그렸어요.": "The light hits all 36 mirrors, but so the dots do not hide the mirrors, only the light for the one vertical row with the yellow ring (6 mirrors) is drawn.",
+    "한쪽 전극에 전기를 띠게 하면 거울 끝이 끌려 내려가요. 경첩이 비틀리며 거울이 기울고, 멈춤 돌기에 닿아 늘 같은 각에서 멈춰요.": "When one electrode is charged, the edge of the mirror is pulled down. The hinge twists and the mirror tilts, then touches the stop bump and always stops at the same angle.",
+    "거울 하나의 속을 크게 보이려고 칩·램프·렌즈·화면·흡수판은 숨겼어요. 비틀리는 경첩은 가운데의 거울 기둥만 도는 것으로 간단히 그렸어요. 거울이 닿은 멈춤 돌기는 거울 판 뒤에 가려져서, 이름표는 반대쪽의 보이는 돌기를 가리켜요.": "To show the inside of one mirror big, the chip, lamp, lens, screen, and absorber plate are hidden. The twisting hinge is simply drawn as only the mirror post in the middle turning. The stop bump the mirror touches is hidden behind the mirror plate, so the label points to the visible bump on the other side."
+  }
+}

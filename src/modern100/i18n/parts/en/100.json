@@ -102,6 +102,6 @@
     "처음 자리": "Starting position",
     "아직 당기지 않음": "Not pulled yet",
     "작은 틈만큼 움직이는 중": "Moving by the small gap",
-    "이 단계에는 윗층이 없어서 윗층의 각은 쓰이지 않아요. 0·1단계에서 쓰여요": "This step has no top layer, so the angle of the top layer is not used. It is used in the “Turning a layer” and “Look inside” steps."
+    "이 단계에는 윗층이 없어서 윗층의 각은 쓰이지 않아요. “층 돌리기”·“속 보기”에서 쓰여요": "This step has no top layer, so the angle of the top layer is not used. It is used in the “Turning a layer” and “Look inside” steps."
   }
 }

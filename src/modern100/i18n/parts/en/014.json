@@ -79,7 +79,7 @@
     "기어대로라면 감는 바퀴가 온 띠보다 많이 감으려 해요. 실제로는 띠가 더 빨리 갈 수 없으므로, 새 테이프 바퀴와 큰 기어가 미끄러져요. 그래서 감는 쪽으로 가는 띠가 팽팽해요.": "If only the gears decided, the winding wheel would try to wind more than the strip that has arrived. In reality the strip cannot go faster, so the new-tape wheel and the large gear slip. That keeps the strip going to the winding side tight.",
     "속은 1 단위를 ≈2cm로 키우고 띠의 두께와 종이에 붙은 막을 과장했어요. 투명한 띠는 하늘색으로 칠했어요.": "In the inside view, 1 unit is enlarged to ≈2cm, and the thickness of the strip and the film on the paper are exaggerated. The clear strip is colored light blue.",
     "한 주기에는 롤의 굵기가 거의 변하지 않는 것으로 보고, 새것과 거의 다 쓴 모습을 따로 비교했어요. 큰 기어와 클러치의 자리는 제품마다 달라요.": "During one cycle the thickness of the rolls is taken to stay almost the same, and the new state and the almost-used-up state are compared separately. The positions of the large gear and the clutch differ from product to product.",
-    "수정 테이프를 따라가며 보는 속 모형에서는 종이가 뒤로 가요. 2단계에서는 띠와 몸통을 뺐어요.": "In the inside model, which follows the correction tape, the paper moves backward. In step 2 the strip and the body are left out.",
+    "수정 테이프를 따라가며 보는 속 모형에서는 종이가 뒤로 가요. 「미끄럼 클러치」 단계에서는 띠와 몸통을 뺐어요.": "In the inside model, which follows the correction tape, the paper moves backward. In the “Slipping clutch” step the strip and the body are left out.",
     "당겨진 새 테이프 바퀴가 검은 고리와 닿아 파란 기어를 돌려요. 기어 쪽은 감는 바퀴 때문에 더 느리게 돌아, 닿은 면에서 미끄러져요.": "The new-tape wheel, pulled around, touches the black ring and turns the blue gear. The gear side is turned more slowly by the winding wheel, so they slip at the surface where they touch.",
     "띠가 온 만큼만 돌아요": "turns only as much as the strip has arrived",
     "1.00cm가 올 때 2.67cm를 감으려 해요.": "When 1.00cm arrives, it tries to wind 2.67cm."

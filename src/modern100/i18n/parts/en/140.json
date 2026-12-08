@@ -1,0 +1,100 @@
+{
+  "n": 140,
+  "text": {
+    "title": "Elevator emergency stop",
+    "where": "Under the elevator car and at the top of the elevator shaft in a building",
+    "principle": "A governor rope that moves with the car stops the centrifugal weights from swinging out if it goes too fast, and the rope is stopped. When the car keeps going down while the rope is stopped, the lever pulls the wedges up, and the wedges get stuck in the narrowing gap and bite the guide rail.",
+    "easy": "Beside the elevator car there is a rope that moves along with the car. If the car goes too fast, the governor at the top grips this rope tight. The car goes down but the rope stops, so the lever under the car is lifted. When the lever pulls the wedges up, the wedges bite the rail and the car stops.",
+    "parts": [
+      "Governor",
+      "Governor rope",
+      "Centrifugal weights",
+      "Pull lever",
+      "Wedges",
+      "Guide rail"
+    ],
+    "aka": "Emergency stop device, safety gear, governor (speed limiter), overspeed switch",
+    "why": "A device that works without electricity is added so the car does not fall even if the rope or the brake has a problem. The downward motion of the car pulls the wedges up, and the spring behind the block sets how hard they bite, so the car does not stop too suddenly.",
+    "ask": [
+      {
+        "q": "The governor rope has stopped, so why is the lever under the car lifted?",
+        "a": "The rope has stopped but the car keeps going down, so the end of the lever tied to the rope is pulled up relative to the car."
+      },
+      {
+        "q": "Why do the wedges bite the rail hard when they go up?",
+        "a": "The gap of the block gets narrower toward the top, so the higher the wedges go, the more they are pushed toward the rail and stuck."
+      }
+    ]
+  },
+  "stages": {
+    "너무 빠르면": "If it goes too fast",
+    "칸이 너무 빨라지면 위의 조속기가 줄을 멈춰요. 칸 밑의 빨간 레버가 들리는 것을 보세요.": "If the car goes too fast, the governor at the top stops the rope. Watch the red lever under the car being lifted.",
+    "조속기": "Governor",
+    "바퀴가 빨리 돌면 초록 추가 벌어져요. 먼저 등이 빨개지고, 더 빠르면 갈고리가 톱니에 걸려요.": "When the wheel turns fast, the green weights swing out. First the light turns red, and if it goes faster, the hook catches on the teeth.",
+    "쐐기가 레일을 묾": "Wedges bite the rail",
+    "왼쪽 레일을 옆에서 봐요. 주황 쐐기가 올라가 레일 날과 파란 턱 사이에 끼어요. 위로 갈수록 틈이 좁아요.": "You look at the left rail from the side. The orange wedge goes up and gets stuck between the rail blade and the blue block. The gap gets narrower toward the top."
+  },
+  "controls": {
+    "빠르기 (정해진 빠르기 100%)": "Speed (set speed 100%)",
+    "보통": "Normal",
+    "조금 빠름": "A bit fast",
+    "너무 빠름": "Too fast"
+  },
+  "tags": {
+    "가이드 레일": "Guide rail",
+    "걸림 톱니": "Catch teeth",
+    "긴장 도르래(추)": "Tension pulley (weight)",
+    "넘침 스위치 등": "Overspeed switch light",
+    "당김 레버": "Pull lever",
+    "당김 막대": "Pull rod",
+    "레일 날": "Rail blade",
+    "매다는 줄(위 권상기로)": "Hoist rope (up to hoist)",
+    "비상 멈춤 장치": "Emergency stop device",
+    "승강기 칸": "Elevator car",
+    "쐐기": "Wedge",
+    "원심 추": "Centrifugal weight",
+    "조속기": "Governor",
+    "조속기 바퀴": "Governor wheel",
+    "조속기 줄": "Governor rope",
+    "턱 뒤 용수철": "Spring behind block",
+    "턱(경사면)": "Block (sloped face)"
+  },
+  "notes": {
+    "칸 빠르기": "Car speed",
+    "빠르기(자동)": "Speed (automatic)",
+    "한계": "Limits",
+    "조속기": "Governor",
+    "쐐기 오른 양": "Amount the wedge rose",
+    "색": "Colors",
+    "고른 빠르기": "Chosen speed"
+  },
+  "phrases": {
+    "정해진 빠르기의": "Share of the set speed:",
+    "%를 넘어 조속기가 줄을 붙잡고 쐐기가 레일을 물어요": "% limit is passed, so the governor grips the rope and the wedges bite the rail",
+    "스위치 115% · 줄 붙잡음 125%": "Switch 115% · rope gripped 125%",
+    "살펴봄": "Watching",
+    "멈춤": "Stopped",
+    "칸이 너무 빨라지면 조속기가 줄을 멈춰요. 칸은 내려가고 줄은 멈추니 레버가 들려 쐐기를 끌어 올려요.": "If the car goes too fast, the governor stops the rope. The car goes down and the rope stops, so the lever is lifted and pulls the wedges up.",
+    "권상기와 평형추, 승강로 벽은 뺐어요. 매다는 줄은 승강로 천장 구멍을 지나 위 기계실의 권상기로 가요. 자동으로 볼 때는 브레이크가 듣지 않아 칸이 150%까지 빨라지려는 고장을 가정했어요.": "The hoist machine, the counterweight, and the shaft walls are left out. The hoist rope goes through a hole in the shaft ceiling to the hoist machine in the machine room above. In automatic play, a failure is assumed where the brake does not work and the car tries to speed up to 150%.",
+    "한계 빠르기(115%·125%)와 쐐기 틈(.01), 쐐기가 오르는 양(.10), 멈추는 거리는 모형 값이고 아주 크게 그렸어요. 스위치는 등 색(초록 → 빨강)으로만 보여요. 쐐기는 오르며 턱의 경사면을 따라 날 쪽으로 밀리다가, 날에 닿은 뒤에는 턱을 바깥으로 밀어요.": "The limit speeds (115% and 125%), the wedge gap (.01), the distance the wedge rises (.10), and the stopping distance are model values and are drawn very big. The switch is shown only by the color of the light (green → red). As the wedge rises, it is pushed toward the blade along the sloped face of the block, and after it touches the blade, it pushes the block outward.",
+    "물린 쐐기는 칸을 위로 올려야 빠져요. 실제로는 사람이 점검한 뒤 올리지만, 되풀이해 보이려고 8초 뒤 저절로 올려요. 줄이 붙잡힌 동안은 조속기 바퀴도 멈춰요(고장이 아니에요).": "Wedges that have bitten come out only when the car is raised. In real life a person raises it after an inspection, but to show it again and again, it is raised by itself after 8 s. While the rope is gripped, the governor wheel stops too (this is not a failure).",
+    "주황 화살표는 칸의 무게, 파랑 화살표(쐐기 단계)는 쐐기가 레일 날을 무는 힘, 흰 점은 줄이 움직이는 것을 보이는 표시, 걸림 톱니 위의 빨간 띠는 줄이 붙잡혔다는 표시예요.": "The orange arrow is the weight of the car, the blue arrow (in the “Wedges bite the rail” step) is the force of the wedge biting the rail blade, the white dots show that the rope is moving, and the red band over the catch teeth shows that the rope is gripped.",
+    "내려감": "Going down",
+    "빨라짐": "Speeding up",
+    "스위치 끊음": "Switch cuts power",
+    "스위치가 전기를 끊음(브레이크 고장으로 계속 빨라짐)": "Switch cuts the power (the brake has failed, so it keeps speeding up)",
+    "줄을 붙잡음": "Gripping the rope",
+    "쐐기가 틈을 메움": "Wedge fills the gap",
+    "쐐기가 레일을 묾": "Wedges bite the rail",
+    "레일을 문 채 멈춤": "Stopped, biting the rail",
+    "다시 풀기: 칸을 위로 올려 쐐기를 뺌": "Releasing: raise the car to pull the wedges out",
+    "% — 한계보다 느려 평소처럼 층에 서요": "% — slower than the limit, so it stops at the floor as usual",
+    "조속기가 줄을 붙잡음": "Governor grips the rope",
+    "층에 서는 중": "Stopping at the floor",
+    "120% — 115%를 넘어 스위치가 전기를 끊고 브레이크로 서요(쐐기는 물지 않음)": "120% — over 115%, so the switch cuts the power and the car stops with the brake (the wedges do not bite)",
+    "스위치가 전기를 끊어 브레이크로 서는 중": "Switch cuts the power and the car stops with the brake",
+    "바퀴가 빨리 돌수록 원심 추가 바깥으로 벌어져요. 먼저 전기를 끊고, 더 빠르면 갈고리가 톱니에 걸려요.": "The faster the wheel turns, the farther the centrifugal weights swing outward. First the power is cut, and if it goes faster, the hook catches on the teeth.",
+    "쐐기가 위로 좁아지는 틈에 끼어 레일을 물어요. 더 오르면 턱을 밀어 턱 뒤 용수철을 누르고, 그 용수철 힘으로 레일을 꽉 잡아 칸을 세워요.": "The wedge gets stuck in the gap that narrows toward the top and bites the rail. As it rises more, it pushes the block and squeezes the spring behind the block, and the force of that spring grips the rail tight and stops the car.",
+    "왼쪽 멈춤 장치를 왼쪽 옆에서 본 그림이에요(오른쪽이 칸 앞쪽). x −.88 에서 잘라 상자와 레일 날의 잘린 면은 살구색이고, 쐐기·턱·막대는 자기 색 그대로 잘려요. 턱 뒤 용수철은 자르지 않았어요.": "This is the left stopping device seen from the left side (the right side is the front of the car). It is cut at x −.88. The cut faces of the box and the rail blade are apricot, and the wedge, block, and rod are cut in their own colors. The spring behind the block is not cut."
+  }
+}

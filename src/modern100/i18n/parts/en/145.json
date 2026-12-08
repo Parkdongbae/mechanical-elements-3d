@@ -1,0 +1,93 @@
+{
+  "n": 145,
+  "text": {
+    "title": "Pinball flipper",
+    "where": "Under the playfield of a pinball machine",
+    "principle": "When you press the button, a coil (electromagnet) pulls an iron plunger in an instant, and a connecting rod and crank turn that straight motion into the turning of the flipper, which hits the ball. When the end switch opens, a weak current holds the flipper.",
+    "easy": "When you press the side button, current flows in the coil under the playfield and makes it an electromagnet. The electromagnet pulls the iron rod (plunger) in an instant, and the connecting rod and crank turn the flipper above the playfield to hit the ball. When the flipper reaches the top, the end switch opens and a weak current holds the flipper. When you let go of the button, a spring brings the flipper down.",
+    "parts": [
+      "Flipper",
+      "Coil (electromagnet)",
+      "Plunger",
+      "Connecting rod and crank",
+      "Return spring",
+      "End switch"
+    ],
+    "aka": "Flipper, solenoid, plunger, EOS switch (end-of-stroke switch), dual-wound coil",
+    "why": "Hitting the ball hard needs a big force for a short moment, so an electromagnet is used, because current can be switched on and off right away. But if a strong current kept flowing, the coil would get hot. So when the flipper reaches the top, the end switch changes to a weak current that only holds it.",
+    "ask": [
+      {
+        "q": "Even while you keep the button pressed, why does the current get weaker after the flipper is all the way up?",
+        "a": "The tail of the crank opens the end switch, so the current passes through the thin winding too. A weak force is enough to hold the flipper."
+      },
+      {
+        "q": "When you let go of the button, what brings the flipper down?",
+        "a": "The return spring. When the current in the coil stops, the spring pulls the crank and lowers the flipper."
+      }
+    ]
+  },
+  "stages": {
+    "공 치기": "Hitting the ball",
+    "버튼을 누르면 채가 순식간에 올라가 공을 쳐요. 누르고 있으면 채가 올라간 채로 공을 받아요.": "When you press the button, the flipper goes up in an instant and hits the ball. If you keep pressing, the flipper stays up and catches the ball.",
+    "판 아래": "Under the playfield",
+    "코일이 플런저를 끌어당기면 연결 막대가 크랭크를 돌려 판 위의 채가 돌아요. 판 아래를 앞에서 올려다본 모습이에요.": "When the coil pulls the plunger, the connecting rod turns the crank and the flipper above the playfield turns. This is the view looking up under the playfield from the front.",
+    "코일과 끝 스위치": "Coil and end switch",
+    "채가 거의 끝까지 오르면 크랭크 꼬리가 끝 스위치 칼날을 밀어 열어요. 전류가 가는 감은 선까지 지나 약한 전류로 붙잡아요.": "When the flipper is almost all the way up, the crank tail pushes the blade of the end switch open. The current passes through the thin winding too, and a weak current holds the flipper."
+  },
+  "controls": {
+    "버튼 누르기(0 뗌 · 1 누름)": "Button press (0 released · 1 pressed)",
+    "누름": "Pressed",
+    "뗌": "Released"
+  },
+  "tags": {
+    "가는 감은 선": "Thin winding",
+    "공": "Ball",
+    "공 멈춤 기둥": "Ball stop post",
+    "굵은 감은 선": "Thick winding",
+    "끝 스위치": "End switch",
+    "되돌림 용수철": "Return spring",
+    "버튼": "Button",
+    "붙잡는 전류": "Holding current",
+    "센 전류": "Strong current",
+    "연결 막대": "Connecting rod",
+    "용수철이 당기는 힘": "Spring pulling",
+    "채": "Flipper",
+    "코일(전자석)": "Coil (electromagnet)",
+    "코일이 당기는 힘": "Coil pulling",
+    "크랭크": "Crank",
+    "크랭크 꼬리": "Crank tail",
+    "판(약 6.5° 기욺)": "Playfield (tilted ≈6.5°)",
+    "플런저": "Plunger"
+  },
+  "notes": {
+    "채 각도": "Flipper angle",
+    "버튼": "Button",
+    "끝 스위치": "End switch",
+    "코일 전류": "Coil current",
+    "플런저가 들어간 길이": "Length plunger went in",
+    "색과 화살표": "Colors and arrows"
+  },
+  "phrases": {
+    "°(쉼": "° (rest",
+    "°, 올림": "°, raised",
+    "누름": "Pressed",
+    "열림": "Open",
+    "붙잡는 전류(두 감은 선)": "Holding current (both windings)",
+    "버튼을 누르면 판 아래 전자석이 채를 순식간에 돌려 공을 쳐요. 판이 기울어 있어 공은 다시 채 쪽으로 굴러와요.": "When you press the button, the electromagnet under the playfield turns the flipper in an instant and hits the ball. The playfield is tilted, so the ball rolls back toward the flipper.",
+    "보라 화살표 = 손가락이 버튼을 누르는 힘. 빨간 둥근 단추가 누르는 곳이에요.": "Purple arrow = force of the finger pressing the button. The round red button is where you press.",
+    "공과 채를 ≈10배로, 채와 공의 움직임을 아주 느리게 그렸어요. 채는 한 개, 판은 작은 조각만 그렸어요.": "The ball and flipper are drawn ≈10 times bigger, and the motion of the flipper and ball is drawn very slowly. Only one flipper is drawn, and only a small piece of the playfield.",
+    "공은 곧게 쳐 올렸다가 그대로 내려오는 길로 단순하게 했어요. 전원·되돌아가는 선 끝·버튼 스위치 속은 뺐어요(점은 선 끝에서 사라지고 처음 자리에서 다시 나타나요).": "To keep it simple, the ball is hit straight up and comes straight back down. The power source, the end of the return wire, and the inside of the button switch are left out (the dots vanish at the end of the wire and appear again at the start).",
+    "전자 회로가 전류를 줄여 붙잡는 기계도 있어요. 이 모형은 끝 스위치와 두 감은 선으로 했어요.": "Some machines use an electronic circuit to cut the current and hold the flipper. This model uses an end switch and two windings.",
+    "뗌": "Released",
+    "닫힘": "Closed",
+    "센 전류(굵은 감은 선)": "Strong current (thick winding)",
+    "조작하는 동안 공은 채의 뿌리 쪽에 기대 두었어요(실제로는 채가 내려가 있으면 채를 따라 굴러가요). 「자동으로 보기」를 누르면 채가 올라간 자세에서 다시 시작해요.": "While you operate it, the ball is left resting near the base of the flipper (in real life, when the flipper is down, the ball rolls along it). When you press “Watch automatically”, it starts again from the flipper-up position.",
+    "코일이 쇠 플런저를 끌어당기는 곧은 움직임을 연결 막대와 크랭크가 채의 회전으로 바꿔요. 용수철은 버튼을 떼면 채를 내려요.": "The connecting rod and crank turn the straight motion of the coil pulling the iron plunger into the turning of the flipper. When you let go of the button, the spring lowers the flipper.",
+    "노란 점 = 전류(밝고 빠르면 센 전류, 어둡고 느리면 붙잡는 전류). 전류를 끊으면 점은 그 자리에 멈춰요. 초록 용수철이 크랭크 핀을 당겨요.": "Yellow dots = current (bright and fast means strong current, dim and slow means holding current). When the current is cut, the dots stop where they are. The green spring pulls the crank pin.",
+    "판 아래가 보이도록 상자 앞판을 떼었어요. 판은 위에서 본 공·채를 가려요.": "The front panel of the box is removed to show the underside of the playfield. The playfield hides the ball and flipper seen from above.",
+    "센 전류는 채를 빨리 치게 하지만 오래 흐르면 코일이 뜨거워져요. 끝 스위치가 열리면 가는 감은 선까지 지나는 길이 되어 약한 전류로 붙잡아요.": "A strong current makes the flipper swing fast, but if it flows for a long time, the coil gets hot. When the end switch opens, the current has to go through the thin winding too, and a weak current holds the flipper.",
+    "빨간 화살표 = 코일이 플런저를 끌어당기는 힘, 초록 화살표 = 용수철이 크랭크를 당기는 힘, 밝은 구리색 = 굵은 감은 선, 짙은 구리색 = 가는 감은 선. 노란 점 = 전류.": "Red arrow = force of the coil pulling the plunger, green arrow = force of the spring pulling the crank, light copper color = thick winding, dark copper color = thin winding. Yellow dots = current.",
+    "코일 앞쪽 절반을 잘라 냈어요. 잘린 면에 두 감은 선이 보여요. 전류 점은 감은 선 속을 지날 때는 보이지 않아요.": "The front half of the coil is cut away. The two windings can be seen on the cut face. The current dots cannot be seen while they pass inside a winding.",
+    "끝 스위치는 크게, 조금 일찍(채가 ≈12°일 때) 열리게 그려 긴 칼날이 기울며 접점이 떨어지는 것이 보이게 했어요.": "The end switch is drawn large and made to open a little early (when the flipper is at ≈12°), so you can see the long blade tilt and the contacts separate."
+  }
+}

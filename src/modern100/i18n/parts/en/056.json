@@ -63,7 +63,7 @@
   "phrases": {
     "잇수의 차이를 이용해 빠른 회전을 아주 느린 회전으로 바꿔요. 손실을 빼고 생각하면 느려진 만큼 돌리는 힘이 커져요.": "It uses the difference in the number of teeth to change fast turning into very slow turning. Leaving out losses, the turning force grows as much as the speed drops.",
     "여기서는 고리를 고정했어요. 실제 로봇 관절에는 톱니가 수백 개인 것도 있고, 제품마다 컵 모양과 힘을 꺼내는 쪽이 달라요. 1/100처럼 더 크게 감속하는 것도 있어요.": "Here the ring is fixed. In real robot joints some have hundreds of teeth, and each product has a different cup shape and a different side that takes out the force. Some slow down even more, such as 1/100.",
-    "속을 0.8배로 줄여 통에 넣었어요. 안의 톱니와 휨은 1·2단계에서 실제보다 아주 크게 그렸어요.": "The inside is shrunk to 0.8 times and put in the housing. The teeth and the bending inside are drawn much bigger than real in the “Bending cup” and “Two-tooth difference” steps.",
+    "속을 0.8배로 줄여 통에 넣었어요. 안의 톱니와 휨은 “휘는 컵”·“톱니 두 개 차이”에서 실제보다 아주 크게 그렸어요.": "The inside is shrunk to 0.8 times and put in the housing. The teeth and the bending inside are drawn much bigger than real in the “Bending cup” and “Two-tooth difference” steps.",
     "긴 쪽 12% 길게, 짧은 쪽 14% 짧게(중립선)": "Long side 12% longer, short side 14% shorter (neutral line)",
     "휘지 않음": "Not bent",
     "캠이 볼베어링을 거쳐 얇은 컵의 벽을 눌러요. 컵의 열린 쪽은 타원으로 휘지만 바닥은 둥글어서 출력축을 고르게 돌릴 수 있어요.": "The cam presses the wall of the thin cup through the ball bearing. The open side of the cup bends into an oval, but the bottom is round, so it can turn the output shaft evenly.",

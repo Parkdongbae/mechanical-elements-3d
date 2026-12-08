@@ -1,0 +1,89 @@
+{
+  "n": 104,
+  "text": {
+    "title": "Refrigerator ice maker",
+    "where": "The top of a refrigerator freezer",
+    "principle": "After the water freezes, a motor flips the tray, and one end of the tray catches on a stop catch, so the tray twists. The twisted tray pushes the ice out. A sensing arm feels whether the bin is full.",
+    "easy": "Water comes in through a pipe and flows over the low grooves between the cells, so all the cells fill together. After the cold air freezes it, a motor flips the tray, and the left end catches on a stop catch, so the tray twists. The twisted cell walls push the ice out, and the ice falls into the bin below. Before flipping, the sensing arm feels the bin, and if it is full of ice, the tray waits.",
+    "parts": [
+      "Ice tray",
+      "Motor box",
+      "Stop catch",
+      "Sensing arm",
+      "Water fill pipe",
+      "Ice bin"
+    ],
+    "aka": "Automatic ice maker, icemaker, twist ice tray",
+    "why": "The motor and the stop catch do the same job as twisting an ice tray by hand to get the ice out. With just one stop catch, the turning force becomes a twisting force, and thanks to the sensing arm, the bin does not overflow.",
+    "ask": [
+      {
+        "q": "What happens if there is no stop catch?",
+        "a": "The tray just flips over as a whole and does not twist, so the ice stuck in the cells does not come out easily."
+      },
+      {
+        "q": "How does it know the bin is full?",
+        "a": "The sensing arm goes down and gets caught on the pile of ice, so it cannot go all the way down. Then the bin is full."
+      }
+    ]
+  },
+  "stages": {
+    "한 바퀴": "One full cycle",
+    "물을 넣고, 얼리고, 통을 더듬어 본 뒤, 틀을 뒤집어 얼음을 떨어뜨려요.": "It fills with water, freezes it, feels the bin, and then flips the tray to drop the ice.",
+    "틀이 비틀림": "The tray twists",
+    "왼쪽 끝 돌기가 멈춤 턱에 걸린 뒤에도 모터는 더 돌려요. 틀이 비틀려 얼음이 빠져요.": "Even after the lug on the left end catches on the stop catch, the motor keeps turning. The tray twists and the ice comes out.",
+    "감지 팔": "Sensing arm",
+    "감지 팔이 내려가다 얼음 더미에 걸리면 통이 가득 찬 거예요. 그러면 뒤집지 않고 기다려요.": "If the sensing arm goes down and gets caught on the pile of ice, the bin is full. Then the tray does not flip and waits."
+  },
+  "controls": {
+    "얼음량 (통 속)": "Amount of ice (in the bin)",
+    "조금": "A little",
+    "반쯤": "Half",
+    "가득": "Full"
+  },
+  "tags": {
+    "감지 팔": "Sensing arm",
+    "멈춤 돌기": "Stop lug",
+    "멈춤 턱": "Stop catch",
+    "모터 상자": "Motor box",
+    "물 넣는 관": "Water fill pipe",
+    "얼음": "Ice",
+    "얼음 더미": "Pile of ice",
+    "얼음 통": "Ice bin",
+    "얼음 틀": "Ice tray",
+    "통에 자리 있음": "Room in the bin",
+    "통을 더듬는 중": "Feeling the bin",
+    "통이 가득 참": "Bin is full",
+    "틀이 비틀림": "Tray twists"
+  },
+  "notes": {
+    "하는 일": "What it is doing",
+    "비틀림": "Twist",
+    "통 속 얼음": "Ice in the bin",
+    "감지 팔": "Sensing arm",
+    "색": "Colors"
+  },
+  "phrases": {
+    "빈 틀": "Empty tray",
+    "쉬는 중": "Resting",
+    "물을 넣고 얼린 뒤, 통에 자리가 있으면 틀을 뒤집어 얼음을 떨어뜨려요.": "After it fills with water and freezes it, if there is room in the bin, it flips the tray to drop the ice.",
+    "파랑 = 물, 흰빛 하늘 = 얼음, 작은 파란 점 = 찬 바람, 주황 = 부딪히는 멈춤 돌기와 턱이에요.": "Blue = water, whitish sky blue = ice, small blue dots = cold air, orange = the stop lug and catch that hit each other.",
+    "시간을 아주 줄였어요. 실제로는 얼리는 데 오래 걸려요. 물은 수도 밸브가 열려 들어오고, 칸은 모두 같이 차는 것으로 단순하게 그렸어요.": "The time is made much shorter. In real life, freezing takes a long time. The water comes in when the tap valve opens, and it is drawn simply, with all the cells filling together.",
+    "멈춤 각도와 비틀리는 양은 보기용 값이에요. 얼음은 한 줄씩 차례로 빠지게 그렸어요.": "The stop angle and the amount of twisting are values for display. The ice is drawn coming out one row at a time.",
+    "떨어진 얼음은 더미 속으로 가라앉혀 더미 높이를 같게 했어요.": "The ice that fell is sunk into the pile so the height of the pile stays the same.",
+    "물을 넣어요: 칸 사이 홈으로 넘어가 모두 같이 차요": "Filling with water: it flows over the grooves between the cells and all fill together",
+    "찬 바람으로 얼려요": "Freezing with cold air",
+    "감지 팔이 통을 더듬어요": "The sensing arm feels the bin",
+    "더듬는 중": "Feeling",
+    "통에 자리가 있어요": "There is room in the bin",
+    "자리 있음": "Room left",
+    "뒤집다가 한쪽이 턱에 걸려 틀이 비틀려요": "While flipping, one end catches on the catch and the tray twists",
+    "비틀린 틀이 얼음을 밀어내요": "The twisted tray pushes the ice out",
+    "얼음이 아래 통으로 떨어져요": "The ice falls into the bin below",
+    "틀이 제자리로 돌아와요": "The tray comes back to its place",
+    "떨어진 얼음이 통 속 더미에 섞여요": "The ice that fell mixes into the pile in the bin",
+    "통이 가득 차서 기다려요": "The bin is full, so it waits",
+    "가득 참": "Full",
+    "틀 왼쪽 끝 돌기가 멈춤 턱에 걸려도 모터는 오른쪽 끝을 더 돌려요. 그래서 플라스틱 틀이 비틀리고, 칸 벽이 얼음을 밀어내요.": "Even when the lug on the left end of the tray catches on the stop catch, the motor keeps turning the right end. So the plastic tray twists, and the cell walls push the ice out.",
+    "감지 팔이 내려가다가 얼음 더미에 걸리면 끝까지 못 내려가요. 장치는 이것을 보고 통이 가득 찼다고 알고 기다려요.": "If the sensing arm goes down and gets caught on the pile of ice, it cannot go all the way down. The device sees this, knows the bin is full, and waits."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "n": 124,
+  "text": {
+    "title": "Power trunk push rod",
+    "where": "The power trunk (back door) of cars and SUVs, and the power hood or rear door of some cars",
+    "principle": "A motor turns a long screw through reduction gears. A nut fixed to the lid-side tube moves along the screw, so the push rod gets longer and pushes the lid up around its hinge. A spring inside carries part of the lid's weight.",
+    "easy": "When you press the button, the trunk lid opens smoothly. Inside the push rod beside the lid are a motor and a long screw. When the screw turns, the nut fixed to the lid-side tube climbs the screw, the rod gets longer, and it pushes the lid up. A spring inside helps hold up the heavy lid.",
+    "parts": [
+      "Motor and reduction gears",
+      "Screw",
+      "Nut and nut tube",
+      "Spring",
+      "Two ball joints"
+    ],
+    "aka": "Power tailgate, power spindle, power liftgate strut",
+    "why": "A trunk lid is big and heavy, so it is hard to lift by hand. With a screw, even a small motor can push hard, and the lid can stop at any place you want.",
+    "ask": [
+      {
+        "q": "What changes if the screw spacing (pitch) is cut in half?",
+        "a": "To stretch the same length, the screw must turn twice as many times. In return, the same motor can push harder."
+      },
+      {
+        "q": "Why is the force needed to start opening the closed lid the biggest?",
+        "a": "Then the push rod passes close to the hinge, so its lever arm is the shortest. To make the same turning force, the rod must push harder."
+      }
+    ]
+  },
+  "stages": {
+    "트렁크 문 열기": "Opening the trunk lid",
+    "단추를 누르면 옆의 밀대가 늘어나며 문을 경첩 둘레로 밀어 올려요.": "When you press the button, the push rod beside the lid gets longer and pushes the lid up around its hinge.",
+    "밀대 속": "Inside the push rod",
+    "파랑 통 속 모터가 나사를 돌리면 노란 너트가 나사를 따라 올라가요. 너트는 주황 관에 붙어 있어 밀대가 길어져요.": "When the motor inside the blue case turns the screw, the yellow nut climbs along the screw. The nut is fixed to the orange tube, so the push rod gets longer.",
+    "힘의 팔": "Lever arms",
+    "닫혀 있을 때는 밀대가 경첩 가까이를 지나 초록 팔이 아주 짧아요. 그래서 처음 열 때 가장 큰 힘이 들어요.": "When the lid is closed, the push rod passes close to the hinge, so the green lever arm is very short. That is why the biggest force is needed at the start of opening."
+  },
+  "controls": {
+    "열림 정도(문)": "Opening (lid)",
+    "열기": "Open",
+    "닫기": "Close",
+    "반쯤": "Halfway"
+  },
+  "tags": {
+    "감속 기어": "Reduction gears",
+    "경첩": "Hinge",
+    "나사": "Screw",
+    "너트": "Nut",
+    "모터": "Motor",
+    "문 무게": "Weight of the lid",
+    "밀대": "Push rod",
+    "밀대가 미는 힘": "Push of the rod",
+    "밀대의 팔": "Lever arm of the rod",
+    "용수철": "Spring",
+    "짐칸": "Cargo area",
+    "트렁크 문": "Trunk lid"
+  },
+  "notes": {
+    "문 각": "Lid angle",
+    "밀대 길이": "Rod length",
+    "나사가 돈 바퀴": "Screw turns",
+    "모터가 돈 바퀴": "Motor turns",
+    "밀대의 팔": "Lever arm of the rod",
+    "문 무게의 팔": "Lever arm of the lid's weight"
+  },
+  "phrases": {
+    "(늘어난 길이": "(extension",
+    "밀대가 늘어나면 문이 경첩 둘레로 돌아 올라가요. 줄어들면 내려와 닫혀요.": "When the push rod gets longer, the lid turns up around the hinge. When it gets shorter, the lid comes down and closes.",
+    "가까운 쪽 옆판(바깥 껍데기)을 떼어 밀대를 보였어요. 밀대 뒤의 판은 차 몸 옆 기둥의 안쪽 판이고, 밀대 아래 끝이 여기에 붙어요. 반대쪽 밀대·전선·잠금 장치는 그리지 않았어요. 밀대는 보이게 조금 굵게 그렸어요.": "The near side panel (the outer shell) is removed to show the push rod. The plate behind the rod is the inner plate of the side pillar of the car body, and the lower end of the rod is fixed to it. The rod on the other side, the wires, and the latch are not drawn. The rod is drawn a little thick so you can see it.",
+    "감속 기어는 상자 하나로 줄였어요(모형 4 : 1). 열린 채 멈추게 하는 장치와 용수철 세기는 제품마다 달라 그리지 않았어요.": "The reduction gears are cut down to one box (model 4 : 1). The device that holds the lid open and the strength of the spring differ from product to product, so they are not drawn.",
+    "색: 파랑은 차에 붙은 모터 통, 주황은 문과 함께 움직이는 관, 노랑은 너트·용수철, 빨강은 문 무게, 초록은 밀대가 미는 힘이에요.": "Colors: blue is the motor case fixed to the car, orange is the tube that moves with the lid, yellow is the nut and the spring, red is the weight of the lid, and green is the push of the rod.",
+    "문이 다 열린 뒤에는 모터가 거꾸로 돌아 문이 닫히고, 같은 동작을 되풀이해요.": "After the lid is fully open, the motor turns backward and the lid closes, and the same motion repeats.",
+    "나사가 한 바퀴 돌 때 너트는 나사 간격만큼만 올라가요. 모터가 빨리 돌아도 밀대는 천천히, 세게 늘어나요.": "When the screw turns once, the nut climbs only as far as the screw spacing. Even if the motor turns fast, the push rod gets longer slowly and strongly.",
+    "속이 보이게 파랑 통과 주황 관의 앞쪽 반을 잘라 냈어요(잘린 면은 살구색). 작은 빨간 줄이 붙은 은색 원판은 모터가 도는 것을 보이는 부분이에요. 나사산에 맞는 너트의 홈은 그리지 않았어요.": "The front half of the blue case and the orange tube is cut away so you can see inside (the cut face is apricot). The silver disc with a small red line shows that the motor is turning. The groove of the nut that fits the screw thread is not drawn.",
+    "문을 돌리는 힘은 밀대가 미는 힘에 경첩에서 밀대 선까지의 거리(팔)를 곱한 만큼이에요. 닫혀 있을 때 팔이 가장 짧아서 처음 여는 힘이 가장 커요. 용수철이 그 힘을 덜어 줘요.": "The force that turns the lid equals the push of the rod times the distance (lever arm) from the hinge to the line of the rod. When the lid is closed, the lever arm is the shortest, so the force to start opening is the biggest. The spring takes away part of that force.",
+    "검정·흰 원판은 부품이 아니라 문 무게 중심을 나타낸 표시예요. 빨강 세로 점선은 문 무게가 작용하는 선이고, 가로 빨강 점선과 초록 점선은 경첩에서 각 힘의 선까지의 거리(팔)예요.": "The black and white disc is not a part. It marks the center of the lid's weight. The red vertical dotted line is the line along which the lid's weight acts, and the horizontal red and green dotted lines are the distances (lever arms) from the hinge to the line of each force."
+  }
+}

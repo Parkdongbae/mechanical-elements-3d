@@ -1,0 +1,94 @@
+{
+  "n": 101,
+  "text": {
+    "title": "Dishwasher spinning spray arm",
+    "where": "The spray arm at the bottom inside a dishwasher",
+    "principle": "Water pushed up by the pump shoots out of the holes of the hollow arm. When the slanted hole at the tip pushes the water backward, the water pushes the arm forward, and the arm turns.",
+    "easy": "The motor of a dishwasher turns the pump, not the arm. The water pushed up by the pump goes through the hollow arm and shoots out of the holes. The hole at the tip of the arm pushes the water backward at a slant, and the water pushes the arm forward with a force of the same size. So the arm turns by itself and sprays water all around the dishes.",
+    "parts": [
+      "Spray arm",
+      "Straight-spraying holes",
+      "Slanted spraying holes",
+      "Center pipe",
+      "Water pump",
+      "Filter screen"
+    ],
+    "aka": "Dishwasher spray arm, reaction turbine, action and reaction",
+    "why": "If every arm had its own motor, wires and motors would have to sit in the water. By using the reaction of the spraying water, one pump can spray the water and also turn the arm. As the arm turns, it sprays water evenly over a wider area than fixed holes could.",
+    "ask": [
+      {
+        "q": "What happens if the slanted holes at the tips face the other way?",
+        "a": "The water shoots the other way, so the force pushing the arm is also reversed. The arm turns backward."
+      },
+      {
+        "q": "Would the arm turn if it had only holes that spray straight up?",
+        "a": "No. The water pushes the arm only downward and never sideways."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "펌프가 보낸 물이 날개에서 뿜어 나와요. 날개를 돌리는 모터가 없는데 어떻게 돌까요?": "The water sent by the pump shoots out of the arm. There is no motor to turn the arm, so how does it turn?",
+    "물이 가는 길": "Path of the water",
+    "바닥에 떨어진 물이 거름망 → 펌프 → 가운데 관 → 날개 속을 지나 다시 뿜어 나와요.": "The water that falls to the bottom goes through the filter screen → pump → center pipe → inside the arm, and shoots out again.",
+    "도는 까닭": "Why it turns",
+    "끝 구멍은 물을 뒤로 밀어내요. 물은 날개를 앞으로 밀어요. 곧은 구멍은 날개를 돌리지 않아요.": "The hole at the tip pushes the water backward. The water pushes the arm forward. The straight holes do not turn the arm."
+  },
+  "controls": {
+    "물세기(펌프)": "Water power (pump)",
+    "펌프 끔": "Pump off",
+    "약하게": "Weak",
+    "세게": "Strong"
+  },
+  "tags": {
+    "가운데 관": "Center pipe",
+    "거름망": "Filter screen",
+    "거름통": "Filter basin",
+    "곧게 뿜는 구멍(돌리지 않음)": "Straight hole (no turning)",
+    "그릇 선반": "Dish rack",
+    "날개 속 물길": "Water path in the arm",
+    "날개가 도는 쪽": "Direction the arm turns",
+    "날개가 물을 미는 힘": "Arm pushing the water",
+    "돌아가는 관": "Turning pipe",
+    "모터": "Motor",
+    "물 날개": "Spray arm",
+    "물 펌프": "Water pump",
+    "물이 날개를 미는 힘": "Water pushing the arm",
+    "보내는 관": "Supply pipe",
+    "비스듬히 뿜는 구멍": "Slanted spraying hole",
+    "뿜는 물": "Spraying water"
+  },
+  "notes": {
+    "물세기(펌프)": "Water power (pump)",
+    "날개 빠르기": "Arm speed",
+    "곧게 뿜는 물": "Straight spray",
+    "물구멍": "Water holes",
+    "색": "Colors",
+    "해 보기": "Try it",
+    "치운 것": "Left out",
+    "돌리는 힘을 내는 구멍": "Holes that make the turning force"
+  },
+  "phrases": {
+    "100%(자동)": "100% (automatic)",
+    "초에 한 바퀴(보기용)": "s per turn (for display)",
+    "그릇 선반까지 올라가요": "Reaches the dish rack",
+    "곧게 위로 4개, 끝에서 비스듬히 2개": "4 straight up, 2 slanted at the tips",
+    "모터는 펌프만 돌려요. 펌프가 밀어 올린 물이 날개 구멍으로 뿜어 나오고, 뿜는 물의 반작용이 날개를 돌려요.": "The motor turns only the pump. The water pushed up by the pump shoots out of the holes in the arm, and the reaction of the spraying water turns the arm.",
+    "연한 파랑 점이 물이에요. 짙은 파랑은 날개와 구멍의 플라스틱이에요.": "The light blue dots are water. The dark blue is the plastic of the arm and the holes.",
+    "물세기를 0으로 내리면 물이 멎고 날개도 서요. 날개를 돌리는 것이 뿜는 물의 반작용이기 때문이에요. 세기를 올리면 물줄기가 세지고 날개가 빨리 돌아요.": "Turn the water power down to 0, and the water stops and the arm stops too. This is because the reaction of the spraying water is what turns the arm. Turn the power up, and the water streams get stronger and the arm turns faster.",
+    "날개는 세기 100 %에서 6초에 한 바퀴로 그렸고, 물줄기는 점으로 띄엄띄엄 그렸어요. 실제 빠르기와 물의 양은 제품마다 달라요.": "The arm is drawn turning once every 6 seconds at 100 % power, and the water streams are drawn as spaced-out dots. The real speed and the amount of water differ from product to product.",
+    "물세기를 바꾸면 물이 나오는 빠르기와 날개가 도는 빠르기를 같은 비율로 바꾸는 모형 값이에요(실제 펌프의 세기와 맞춰 보지 않았어요).": "These are model values: when you change the water power, the speed of the water and the speed of the arm change by the same ratio (not checked against a real pump's power).",
+    "날개를 떠난 물은 날개의 빠르기도 함께 가지고 나가서 위에서 보면 조금 휘어 보여요.": "Water that leaves the arm also carries the arm's speed with it, so from above it looks slightly curved.",
+    "위 날개, 히터, 물을 빼는 펌프, 문과 오른쪽 벽은 뺐어요. 펌프는 거름통 옆에 따로 그렸고 선반 기둥은 실제로는 옆벽의 레일이에요. 가운데 관과 보내는 관은 한 줄기로 이어 그렸어요.": "The upper arm, the heater, the drain pump, the door, and the right wall are left out. The pump is drawn separately beside the filter basin, and the rack posts are really rails on the side wall. The center pipe and the supply pipe are drawn joined as one line.",
+    "멈춤 — 뿜는 물이 없어 날개를 미는 힘이 없어요": "Stopped — no water sprays, so nothing pushes the arm",
+    "나오지 않아요": "Does not come out",
+    "세기가 약해 선반까지 못 올라가고 날개 위로 되떨어져요": "The power is weak, so it cannot reach the rack and falls back onto the arm",
+    "물은 한 바퀴를 돌아요. 그릇에서 떨어진 물이 거름망을 지나 펌프로 가고, 펌프가 가운데 관과 날개로 다시 밀어 보내요.": "The water goes around in a loop. Water that falls from the dishes passes the filter screen and goes to the pump, and the pump pushes it again to the center pipe and the arm.",
+    "살구색은 자른 면이에요. 연한 파랑 점이 물이고, 점이 가는 곳이 물이 가는 길이에요.": "Apricot is the cut surface. The light blue dots are water, and where the dots go is the path of the water.",
+    "속이 보이도록 그릇 선반·그릇·기둥, 통 바닥과 관·거름통·펌프의 앞 절반, 날개의 윗벽과 가운데통, 앞쪽 다리를 치웠어요. 날개 가운데에는 가운데 관 위에 얹히는 받침만 남겼어요. 윗벽과 함께 곧게 뿜는 구멍의 짧은 관도 치워서 물이 열린 물길에서 곧게 솟아요. 앞쪽은 바닥을 치웠으므로 날개보다 낮게 내려온 물과 바닥의 물은 그리지 않았어요. 선반을 치워서 떨어지는 물은 바닥에 닿은 뒤부터 보이고, 위로 뿜은 물은 선반이 있던 높이에서 끝나요.": "To show the inside, we removed the dish rack, the dishes, the posts, the front half of the tub floor, pipes, filter basin, and pump, the top wall and center tube of the arm, and the front leg. Only the seat that rests on the center pipe is left in the middle of the arm. The short pipes of the straight holes are removed together with the top wall, so the water shoots straight up from the open water path. Because the front floor is removed, water that comes down lower than the arm and water on the floor are not drawn. Because the rack is removed, falling water is seen only after it reaches the floor, and water sprayed upward ends at the height where the rack was.",
+    "끝의 비스듬한 구멍 2개": "2 slanted holes at the tips",
+    "끝 구멍이 물을 뒤로 밀어내면, 물은 같은 크기의 힘으로 날개를 앞으로 밀어요. 가운데에서 멀리 떨어진 끝에서 밀어 날개가 잘 돌아요. 곧게 위로 뿜는 물은 날개를 옆으로 밀지 않아요.": "When the tip hole pushes the water backward, the water pushes the arm forward with a force of the same size. It pushes at the tips, far from the center, so the arm turns easily. Water spraying straight up does not push the arm sideways.",
+    "연한 파랑 점이 물이에요. 파랑 화살표는 구멍(날개)이 물을 뒤로 미는 힘, 초록 화살표는 물이 날개를 앞으로 미는 힘(반작용)이에요. 두 힘은 크기가 같아 길이가 같아요. 흰 화살표는 날개가 도는 방향이고 힘이 아니에요. 화살표는 방향을 보여 줄 뿐 물세기에 따라 길이를 바꾸지 않았어요.": "The light blue dots are water. The blue arrow is the force of the hole (arm) pushing the water backward, and the green arrow is the force of the water pushing the arm forward (the reaction). The two forces are equal in size, so the arrows are the same length. The white arrow is the direction the arm turns, and it is not a force. The arrows only show direction, and their length does not change with the water power.",
+    "위에서 보기 쉽게 그릇 선반·그릇·기둥을 치웠어요. 날개는 온전한 것이에요.": "To make it easy to see from above, the dish rack, the dishes, and the posts are removed. The arm is whole."
+  }
+}

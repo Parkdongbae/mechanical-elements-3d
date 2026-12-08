@@ -1,0 +1,86 @@
+{
+  "n": 120,
+  "text": {
+    "title": "Window lifting device",
+    "where": "Power windows of car doors, and windows of some buses and trains",
+    "principle": "When the motor’s worm slowly turns the worm wheel and the rope drum, the drum winds in one rope and lets out the other. The rope over the top pulley moves the glass carrier up and down along the rail.",
+    "easy": "When you pull the switch, the motor inside the door turns. The screw-shaped worm on the motor slowly turns the wheel (worm wheel) and the rope drum. When the drum winds in one rope, the other rope is let out, and the rope that goes over the top pulley pulls up the carrier that holds the glass. When the motor stops, the worm holds the wheel, so the glass stays where it is.",
+    "parts": [
+      "Window switch",
+      "Motor and worm",
+      "Worm wheel",
+      "Rope drum",
+      "Top pulley and rope",
+      "Glass carrier and rail"
+    ],
+    "aka": "Power window, window regulator (rope type), worm gear reduction, self-locking gear",
+    "why": "A window that you raised by turning a handle took effort to wind by hand. A small motor spins fast but has little force. If a worm and worm wheel slow it down a lot, it can lift heavy glass. A worm is hard to turn backward, so the glass stays where it stopped even without a separate brake.",
+    "ask": [
+      {
+        "q": "When the drum winds in rope B, what happens to rope A?",
+        "a": "The same length is let out. So the rope does not stretch, and the carrier moves along the rail."
+      },
+      {
+        "q": "If you press on the glass by hand when the motor has stopped, will it go down?",
+        "a": "It hardly goes down. It is hard to turn the worm from the wheel side, so the worm holds the wheel."
+      }
+    ]
+  },
+  "stages": {
+    "문 안쪽": "Inside of the door",
+    "스위치를 당기면 유리가 올라가고, 누르면 내려가요. 문 속에서 무엇이 유리를 움직일까요?": "When you pull the switch, the glass goes up, and when you press it, it goes down. What moves the glass inside the door?",
+    "덮개를 떼면": "Cover removed",
+    "파란 통이 한쪽 줄을 감으면 다른 쪽 줄이 풀려요. 위 도르래를 넘은 줄이 유리 받침을 끌어 올려요.": "When the blue drum winds in one rope, the other rope is let out. The rope over the top pulley pulls the glass carrier up.",
+    "웜과 감는 통": "Worm and rope drum",
+    "모터의 웜이 12번 돌아야 웜 휠이 1번 돌아요. 멈추면 웜이 휠을 붙잡아 유리가 내려가지 않아요.": "The motor’s worm must turn 12 times for the worm wheel to turn once. When it stops, the worm holds the wheel, so the glass does not go down."
+  },
+  "controls": {
+    "스위치 올림·내림": "Switch up · down",
+    "내림": "Down",
+    "멈춤": "Stop",
+    "올림": "Up"
+  },
+  "tags": {
+    "레일": "Rail",
+    "모터": "Motor",
+    "문 안쪽 덮개": "Door inner cover",
+    "손이 미는 힘": "Hand pushing",
+    "웜 휠(12이)": "Worm wheel (12 teeth)",
+    "웜(나사 모양 기어)": "Worm (screw gear)",
+    "위 도르래": "Top pulley",
+    "유리": "Glass",
+    "유리 받침": "Glass carrier",
+    "줄": "Rope",
+    "줄 A": "Rope A",
+    "줄 B": "Rope B",
+    "줄 감는 통": "Rope drum",
+    "창문 스위치": "Window switch"
+  },
+  "notes": {
+    "스위치": "Switch",
+    "유리": "Glass",
+    "모터": "Motor",
+    "기어비": "Gear ratio",
+    "통이 돈 양(맨 아래부터)": "Drum turned (from the bottom)",
+    "색": "Color"
+  },
+  "phrases": {
+    "멈춤": "Stopped",
+    "% 올라감": "% raised",
+    "웜 12바퀴에 휠·통 1바퀴": "12 worm turns for 1 turn of wheel and drum",
+    "스위치가 문 속 모터에 전기를 보내요. 당기면 한쪽, 누르면 반대쪽으로 전류가 흘러 모터가 반대로 돌아요.": "The switch sends electricity to the motor in the door. When you pull it, current flows one way, and when you press it, current flows the other way, so the motor turns the other way.",
+    "보라 화살표는 손이 스위치를 미는 힘, 초록은 줄이 끄는 힘, 검정은 유리의 무게예요. 노란 점은 전기가 흐르는 길, 주황 점은 줄이 움직이는 것을 보이는 표시예요.": "The purple arrow is the force of the hand pushing the switch, green is the force of the rope pulling, and black is the weight of the glass. The yellow dots show the path of the electricity, and the orange dots show how the rope moves.",
+    "장치를 크게 그렸고 웜 휠의 이를 12개로 줄였어요. 통에 감긴 줄은 늘 한 바퀴씩으로 그렸고, 줄 위의 점이 줄이 움직이는 것을 보여요. 유리는 3.5초에 다 올라가요.": "The device is drawn big, and the worm wheel has only 12 teeth. The rope on the drum is always drawn as one turn, and the dots on the rope show the rope moving. The glass goes all the way up in 3.5 seconds.",
+    "웜이 늘 잠기는 것은 아니고 나사의 기울기와 마찰에 따라 달라요. 일부 차는 유리에 무엇이 끼면 알아채고 되돌려요(여기서는 뺐어요).": "A worm does not always lock. It depends on the slope of the screw and on friction. Some cars notice when something gets caught in the glass and reverse it (left out here).",
+    "문 안쪽 판은 테두리만 그렸어요. 고무 홈·잠금 장치·스피커·멈춤 회로는 뺐어요.": "The inner plate of the door is drawn only as an outline. The rubber channel, the lock, the speaker, and the stop circuit are left out.",
+    "문 안쪽 덮개가 장치를 모두 가려요. 유리가 문 속에 다 내려가면 보이지 않아서 「유리」 이름표도 숨겨요.": "The door inner cover hides the whole device. When the glass goes all the way down into the door, you cannot see it, so the “Glass” label is hidden too.",
+    "올림": "Going up",
+    "도는 중": "Turning",
+    "내림": "Going down",
+    "끝에 닿아 멈춤": "Reached the end and stopped",
+    "통이 한 줄을 감으면 다른 줄이 같은 길이만큼 풀려요. 위 도르래를 넘은 줄이 받침을 끌어, 유리가 레일을 따라 올라가요.": "When the drum winds in one rope, the other rope is let out by the same length. The rope over the top pulley pulls the carrier, and the glass goes up along the rail.",
+    "덮개는 스위치가 있는 띠 조각만 남기고 떼어 냈어요(잘린 면은 살구색). 그래서 전선과 장치가 보여요.": "The cover is removed, leaving only the strip with the switch (the cut faces are apricot). So you can see the wires and the device.",
+    "웜이 한 바퀴 돌면 휠은 이 하나만큼만 돌아 힘이 커져요. 휠 쪽에서 웜을 돌리기는 어려워서, 모터가 멈추면 유리의 무게로 내려가지 않아요.": "When the worm turns once, the wheel turns only one tooth, so the force grows. It is hard to turn the worm from the wheel side, so when the motor stops, the glass does not go down by its own weight.",
+    "웜 휠 뒤의 파란 통이 보이게 휠의 안쪽 판에 창을 냈어요(보기 위한 모양이에요). 이 단계에서는 스위치와 손 화살표가 화면 가장자리에 있거나 화면 밖에 있어요.": "A window is cut in the inner plate of the wheel so you can see the blue drum behind the worm wheel (this shape is only for viewing). In this step, the switch and the hand arrow are at the edge of the screen or off the screen."
+  }
+}

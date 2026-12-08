@@ -1,0 +1,87 @@
+{
+  "n": 143,
+  "text": {
+    "title": "Push-to-open emergency door bar",
+    "where": "On the inside of a building’s emergency exit door",
+    "principle": "When you push the horizontal bar toward the door, a bent lever in the end box turns and a connecting rod pulls the latch out. When you let go, a spring brings it back, and when the door closes, the angled latch locks by itself.",
+    "easy": "When you push the bar on the inside of an emergency exit door, a bent lever in the end box turns. The other arm of the lever pulls the latch out of the strike plate on the door frame with a connecting rod. So the door opens just by pushing with your body, without turning a handle. When the door closes, the angled face of the latch is pushed in by the front of the strike plate, then pops out again and locks by itself.",
+    "parts": [
+      "Push pad (bar)",
+      "Bent lever",
+      "Connecting rod",
+      "Angled latch",
+      "Return spring",
+      "Strike plate"
+    ],
+    "aka": "Panic bar, push bar, exit device, latch bolt, strike",
+    "why": "In a fire or an emergency, it is hard to find and turn a handle, and a crowd may push people against the door. If pushing the bar is enough to open it, people can get out right away by pushing with their bodies. The door opens in the direction people escape, and when it closes it locks by itself, so nobody can open it carelessly from outside in normal times.",
+    "ask": [
+      {
+        "q": "If you press the bar only a little, will the door open?",
+        "a": "No. The latch is not pulled out far enough and catches on the ledge of the strike plate. You must press more than halfway for the latch to clear the ledge and the door to open."
+      },
+      {
+        "q": "When the door closes and nobody presses the bar, how does the latch get past the strike plate?",
+        "a": "The front of the latch is angled, so the front of the strike plate pushes it in for a moment. After it passes the ledge, the spring pushes it out again and it locks."
+      }
+    ]
+  },
+  "stages": {
+    "밀어서 열기": "Push to open",
+    "막대를 밀면 걸쇠가 빠져 문이 밖으로 열려요. 손을 떼면 문 닫힘 장치가 문을 되돌려요.": "When you push the bar, the latch comes out and the door opens outward. When you let go, the door closer brings the door back.",
+    "끝 상자 속": "Inside the end box",
+    "미는 판이 들어가면 꺾인 지레가 돌아 연결 막대가 걸쇠를 끌어당겨요.": "When the push pad goes in, the bent lever turns and the connecting rod pulls the latch.",
+    "빗면 걸쇠": "Angled latch",
+    "문이 닫힐 때 받침쇠 앞면이 걸쇠의 빗면을 밀어 넣어요. 턱을 지나면 용수철이 걸쇠를 다시 내밀어요.": "When the door closes, the front of the strike plate pushes in the angled face of the latch. After the latch passes the ledge, the spring pushes it out again."
+  },
+  "controls": {
+    "막대 누르기(깊이)": "Bar press (depth)",
+    "문 여는 각도": "Door opening angle",
+    "끝까지 밀어 열기": "Push all the way open",
+    "손 떼고 닫기": "Let go and close"
+  },
+  "tags": {
+    "걸쇠": "Latch",
+    "걸쇠의 빗면": "Angled face of latch",
+    "경첩": "Hinge",
+    "꺾인 지레": "Bent lever",
+    "끝 상자": "End box",
+    "되돌림 용수철": "Return spring",
+    "문 닫힘 장치": "Door closer",
+    "문 닫힘 장치가 미는 쪽": "Direction door closer pushes",
+    "미는 판": "Push pad",
+    "밀어 여는 막대": "Push bar",
+    "받침쇠(문틀)": "Strike plate (frame)",
+    "받침쇠의 턱": "Ledge of strike plate",
+    "손이 미는 힘": "Push from the hand",
+    "연결 막대": "Connecting rod"
+  },
+  "notes": {
+    "막대를 누른 깊이": "Depth the bar is pressed",
+    "걸쇠가 받침쇠에 걸친 길이": "Length latch overlaps strike plate",
+    "꺾인 지레가 돈 각": "Angle the bent lever turned",
+    "문 열린 각": "Angle the door is open",
+    "화살표 색": "Arrow colors"
+  },
+  "phrases": {
+    "닫혀 잠김": "Closed and locked",
+    "막대를 밀기만 하면 걸쇠가 빠져요. 급할 때 손잡이를 찾아 돌리지 않아도 몸으로 밀어 나갈 수 있어요.": "Just pushing the bar pulls the latch out. In a hurry, you do not have to find and turn a handle. You can push your way out with your body.",
+    "보라 = 손이 막대를 미는 힘, 파랑 = 문 닫힘 장치가 문을 미는 쪽": "Purple = force of the hand pushing the bar, blue = direction the door closer pushes the door",
+    "막대 장치와 걸쇠를 ≈3배 크게 그렸어요. 미는 판은 안내 기둥을 따라 곧게 들어간다고 단순하게 했어요. 막대를 절반 남짓(≈55%)까지 누르지 않으면 걸쇠가 턱에 걸려 문이 안 열려요.": "The bar device and the latch are drawn ≈3 times bigger. To keep it simple, the push pad goes straight in along guide posts. Unless you press the bar a little over halfway (≈55%), the latch catches on the ledge and the door does not open.",
+    "바깥 손잡이·열쇠, 걸쇠 고정 장치, 문 닫힘 장치 속의 기름 완충기는 뺐어요. 받침쇠는 문틀 모서리까지 감싸서, 문이 닫힐 때 그 앞면이 걸쇠의 빗면을 밀어요.": "The outside handle and key, the latch holding device, and the oil damper inside the door closer are left out. The strike plate wraps around the corner of the door frame, so when the door closes, its front pushes the angled face of the latch.",
+    "걸쇠가 문 속에 묻히거나 위아래 봉으로 잠그는 것, 가로 봉을 누르는 것도 있어요. 빨간 띠는 누르는 곳 표시예요.": "Some have the latch buried inside the door, or lock with rods at the top and bottom, or are pressed on a horizontal rod. The red stripe marks where to press.",
+    "막대를 누름": "Bar pressed",
+    "문이 열림": "Door opens",
+    "0(문이 열림)": "0 (door opens)",
+    "손을 뗌": "Hand let go",
+    "문 닫힘 장치가 닫음": "Door closer closes the door",
+    "받침쇠에 밀려 걸쇠가 들어감": "Strike plate pushes the latch in",
+    "걸쇠가 다시 나와 잠김": "Latch comes out again and locks",
+    "걸쇠가 받침쇠에 걸려 문이 안 열려요": "The latch catches on the strike plate, so the door does not open",
+    "걸쇠가 빠져 문을 열 수 있음": "Latch is out, so the door can open",
+    "손으로 조작": "Moved by hand",
+    "미는 판이 들어가면 꺾인 지레의 한 팔이 밀려 돌고, 다른 팔이 연결 막대로 걸쇠를 당겨요. 미는 방향이 걸쇠를 빼는 방향으로 꺾여요.": "When the push pad goes in, one arm of the bent lever is pushed and turns, and the other arm pulls the latch with the connecting rod. The direction of the push is turned into the direction that pulls the latch out.",
+    "속이 보이게 끝 상자의 앞 덮개와 위 덮개, 받침쇠 홈의 윗덮개를 뗐어요(뗀 자리는 살구색).": "To show the inside, the front cover and top cover of the end box and the top cover of the strike plate slot are removed (the cut places are apricot colored).",
+    "걸쇠의 앞은 빗면이라 문이 닫힐 때 받침쇠 앞면에 밀려 들어가요. 문 쪽 면은 곧은 면이라 열려는 쪽으로는 턱에 걸려요.": "The front of the latch is angled, so when the door closes, the front of the strike plate pushes it in. The face toward the door is straight, so when the door tries to open, it catches on the ledge."
+  }
+}

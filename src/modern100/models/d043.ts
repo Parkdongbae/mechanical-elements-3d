@@ -514,7 +514,7 @@ export default function buildD043(): ModernModel {
       else capState = c > 0.57 ? '꼭지에서 떨어짐' : '꼭지에서 떨어지는 중';
       out.push({ label: '뚜껑', value: capState });
       out.push({ label: '원리', value: 원리[0]! });
-      out.push({ label: '메모', value: '꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. 0단계와 다른 단계는 크기가 달라요.' });
+      out.push({ label: '메모', value: '꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. “겉모습”과 다른 단계는 크기가 달라요.' });
       out.push({ label: '메모', value: '나사 피치와 꼭지를 크게 그렸어요. 꼭지와 뚜껑의 모양은 제품마다 달라요.' });
     } else if (manual) {
       const dd = P.d;
@@ -532,16 +532,16 @@ export default function buildD043(): ModernModel {
       out.push({ label: '공기', value: flow });
       out.push({ label: '여는 힘', value: dPin() > dPress() + 1e-9 ? '손으로 누른 핀' : dPress() > 0 ? '펌프의 압력이 타이어의 압력과 용수철의 힘을 이김' : '없음 — 용수철과 타이어 속 공기가 닫고 있어요' });
       out.push({ label: '원리', value: 원리[stage]! });
-      if (stage === 2 && ctl.pump > 0) out.push({ label: '메모', value: '2단계에는 펌프가 없어서 펌프 압력은 쓰지 않아요. 1단계에서 써 보세요.' });
+      if (stage === 2 && ctl.pump > 0) out.push({ label: '메모', value: '“공기 빼기”에는 펌프가 없어서 펌프 압력은 쓰지 않아요. “공기 넣기”에서 써 보세요.' });
       out.push({ label: '메모', value: '눈금은 압력을 견주려고 쓴 상대 값이에요. 실제 타이어에는 표시된 적정 압력까지만 넣어요.' });
-      out.push({ label: '메모', value: '꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. 0단계와 다른 단계는 크기가 달라요.' });
+      out.push({ label: '메모', value: '꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. “겉모습”과 다른 단계는 크기가 달라요.' });
     } else {
       out.push({ label: '마개', value: d < 0.0005 ? '닫힘(자리와 맞닿음)' : d > 0.1395 ? '다 열림' : p < 3.5 ? '열리는 중' : '닫히는 중' });
       out.push({ label: '핀이 내려간 거리(가장 많이 내려갔을 때 = 100%)', value: `${Math.round((100 * d) / 0.14)}%` });
       out.push({ label: '공기', value: d < 0.0005 ? '멈춤' : stage === 1 ? '펌프 → 타이어' : '타이어 → 바깥' });
       out.push({ label: '원리', value: 원리[stage]! });
       out.push({ label: '메모', value: '핀을 누르지 않아도, 펌프의 압력이 타이어의 압력과 용수철의 힘을 이길 만큼 높으면 마개가 열릴 수 있어요. 펌프마다 달라요.' });
-      out.push({ label: '메모', value: '꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. 0단계와 다른 단계는 크기가 달라요.' });
+      out.push({ label: '메모', value: '꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. “겉모습”과 다른 단계는 크기가 달라요.' });
       out.push({ label: '메모', value: '앞쪽 절반을 잘랐고, 바깥 나사산과 펌프를 뺐어요. 타이어는 상자처럼 줄였어요. 마개가 열린 다음 펌프를 켠 것으로 보여 줘요.' });
     }
     return out;

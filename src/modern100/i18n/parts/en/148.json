@@ -1,0 +1,98 @@
+{
+  "n": 148,
+  "text": {
+    "title": "Pull-back toy car",
+    "where": "Inside a toy car that runs when you push it back on the floor and let go",
+    "principle": "When you push it back, the wheel winds the spring through gears and stores energy. When you let go, the swing gear moves over to the other gear path, and the spring unwinds and turns the wheels forward.",
+    "easy": "Put the toy car on the floor and push it back, and the rear wheels turn backward. The gear on the wheel winds the flat spring (mainspring) inside and stores energy. When you let go, a small swing gear moves over to another gear, and the spring unwinds and turns the wheels forward. This model runs about twice the distance you pulled.",
+    "parts": [
+      "Rear wheel and wheel gear",
+      "Swing gear",
+      "Mainspring and spring drum",
+      "Winding-path gear",
+      "Running-path gear",
+      "Gear box"
+    ],
+    "aka": "Pull-back motor, wind-up motor, swing gear, spiral spring",
+    "why": "Without a battery or a motor, the work of the hand can be stored in the spring and used later, so it is cheap and strong. If the gear path changes between winding and running, a short pull can turn the wheels many times. The wheels wind the spring as they roll, so no separate winding knob is needed.",
+    "ask": [
+      {
+        "q": "If you pull the car back farther, what happens to the distance it runs?",
+        "a": "The spring is wound more and has more energy, so it runs farther. In this model it is about twice the distance you pulled."
+      },
+      {
+        "q": "When you let go, why does the swing gear move over to the other gear?",
+        "a": "When you let go, the spring starts turning the wheel gear forward, so the turning direction changes. A little friction drags the swing gear the way the wheel gear turns, and it meshes with the running path."
+      }
+    ]
+  },
+  "stages": {
+    "당겼다 놓기": "Pull back and release",
+    "차를 뒤로 밀면 태엽이 감기고, 놓으면 태엽이 풀리며 달려요. 당긴 거리와 달린 거리를 비교해 보세요.": "When you push the car back, the spring winds up. When you let go, the spring unwinds and the car runs. Compare the distance you pulled with the distance it ran.",
+    "두 기어 길": "Two gear paths",
+    "감을 때는 초록 흔들 기어가 파란 북 기어에, 달릴 때는 주황 큰 기어에 물려요. 빛나는 기어가 지금 쓰는 길이에요.": "When winding, the green swing gear meshes with the blue drum gear. When running, it meshes with the orange big gear. The glowing gear is the path in use now.",
+    "태엽": "Mainspring",
+    "태엽은 감기면 안쪽으로 조여지고, 풀리면 바깥으로 넓어져요. 뒤에서 보아서 앞에서와 반대로 도는 것처럼 보여요.": "When the mainspring is wound, it tightens inward, and when it unwinds, it widens outward. Seen from behind, it looks like it turns the opposite way from the front view."
+  },
+  "controls": {
+    "당김 거리(단계)": "Pull distance (1 to 6)",
+    "단계": "of 6",
+    "짧게": "Short",
+    "가운데": "Middle",
+    "길게": "Long"
+  },
+  "tags": {
+    "달리는 길 기어": "Running-path gear",
+    "당길 자리": "Pull position",
+    "뒷바퀴": "Rear wheel",
+    "바퀴 기어": "Wheel gear",
+    "손이 드는 힘": "Hand lifting",
+    "손이 미는 힘": "Hand pushing",
+    "심대(고정)": "Fixed post",
+    "장난감 차": "Toy car",
+    "태엽": "Mainspring",
+    "태엽 북": "Spring drum",
+    "태엽 북 기어(감는 길)": "Drum gear (winding path)",
+    "태엽이 감기는 쪽": "Spring winding direction",
+    "태엽이 푸는 쪽": "Spring unwinding direction",
+    "흔들 기어": "Swing gear",
+    "흔들 팔과 홈": "Swing arm and slot"
+  },
+  "notes": {
+    "당긴 거리": "Pull distance",
+    "태엽이 감긴 양": "Amount spring is wound",
+    "달린 거리": "Distance run",
+    "쓰는 기어 길": "Gear path in use",
+    "색": "Colors",
+    "다음 당김": "Next pull"
+  },
+  "phrases": {
+    "단계)": "of 6)",
+    "바퀴 (이번 최대": "turns (max this time:",
+    "바퀴)": "turns)",
+    "(당긴 거리의": "(compared with pull distance:",
+    "배)": "times)",
+    "쉼(흔들 기어는 달리는 길 쪽)": "Rest (swing gear on the running path side)",
+    "기다림": "Waiting",
+    "뒤로 밀 때 한 손의 일이 태엽에 에너지로 모여요. 놓으면 그 에너지로 바퀴가 앞으로 돌아요.": "When you push it back, the work of the hand is stored in the spring as energy. When you let go, that energy turns the wheels forward.",
+    "보라 화살표는 손의 힘이에요. 빛나는 기어가 지금 힘을 옮기는 길이에요. 초록 굽은 화살표는 태엽이 푸는 쪽, 회색은 감기는 쪽이에요.": "The purple arrow is the force of the hand. The glowing gear is the path carrying the force now. The green curved arrow is the direction the spring unwinds, and gray is the direction it winds.",
+    "손바닥만 한 차(길이 ≈10cm)를 크게 그렸어요. 기어를 크게, 잇수를 적게 그렸어요. 두 길의 비율 1:2 는 모형 값이고 제품마다 달라요.": "A palm-sized car (length ≈10cm) is drawn large. The gears are drawn big with fewer teeth. The ratio of the two paths, 1:2, is a model value and differs from product to product.",
+    "흔들 기어에는 작은 마찰 용수철이 있어 흔들 팔을 바퀴 기어가 도는 쪽으로 끌고 가요. 이 용수철과 다 감기면 미끄러지는 장치, 바퀴 고무는 그리지 않았어요. 바퀴는 미끄러지지 않는다고 보았어요. 다 달리면 손이 차를 들어 처음 자리에 돌려놓아요.": "The swing gear has a small friction spring that drags the swing arm the way the wheel gear turns. This spring, the device that slips when fully wound, and the rubber on the wheels are not drawn. The wheels are assumed not to slip. After it has finished running, a hand lifts the car and puts it back at the start.",
+    "옮기는 중 (힘이 아직 어느 길로도 가지 않아요)": "Switching (the force is not going through either path yet)",
+    "손이 뒤로 밂": "Hand pushes it back",
+    "감는 길 (바퀴 1바퀴 = 태엽 1바퀴)": "Winding path (1 wheel turn = 1 spring turn)",
+    "손이 붙잡음": "Hand holds it",
+    "손을 놓음": "Hand lets go",
+    "달리는 길 (태엽 1바퀴 = 바퀴 2바퀴)": "Running path (1 spring turn = 2 wheel turns)",
+    "달림": "Running",
+    "멈춤": "Stopped",
+    "손이 들어 올림": "Hand lifts it",
+    "손이 들어 옮김": "Hand carries it",
+    "손이 내려놓음": "Hand sets it down",
+    "단계 (차가 처음 자리에서 기다릴 때부터 써요)": "of 6 (used from when the car waits at its start spot)",
+    "흔들 기어는 바퀴 기어가 도는 쪽을 따라 그 둘레를 돌아요. 바퀴가 거꾸로 돌면 감는 길에, 앞으로 돌면 달리는 길에 물려요.": "The swing gear goes around the wheel gear in the direction the wheel gear turns. When the wheel turns backward, it meshes with the winding path, and when the wheel turns forward, it meshes with the running path.",
+    "기어가 보이게 차 몸통, 앞 판, 이쪽 바퀴 둘을 치웠어요(실제로는 축 끝에 붙어 함께 돌아요). 앞 판은 흔들 팔의 핀이 지나는 홈 둘레와 심대를 무는 부분만 남겼어요. 흔들 기어가 옮겨 가는 동안은 짐이 없는 쪽 기어가 이에 밀려 살짝 돌아요.": "To show the gears, the car body, the front plate, and the two wheels on this side are removed (in real life they are attached to the ends of the axle and turn with it). Of the front plate, only the area around the slot that the pin of the swing arm travels in and the part that holds the fixed post are left. While the swing gear moves over, the gear on the side with no load is pushed by the teeth and turns slightly.",
+    "감을수록 태엽이 안쪽으로 조여지며 에너지가 모여요. 다 풀리면 차가 멈춰요.": "The more it is wound, the tighter the mainspring squeezes inward and the more energy is stored. When it is fully unwound, the car stops.",
+    "뒤에서 본 그림이라 기어와 태엽이 앞에서와 반대로 도는 것처럼 보여요. 태엽이 보이게 몸통, 뒤 판, 이쪽 바퀴 둘을 치우고, 심대를 붙드는 비스듬한 띠만 남겼어요.": "This is a view from behind, so the gears and the mainspring look like they turn the opposite way from the front view. To show the mainspring, the body, the back plate, and the two wheels on this side are removed, and only the slanted strip that holds the fixed post is left."
+  }
+}

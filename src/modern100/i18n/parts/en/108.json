@@ -1,0 +1,82 @@
+{
+  "n": 108,
+  "text": {
+    "title": "Turn-handle can opener",
+    "where": "A kitchen can opener with handles",
+    "principle": "When you squeeze the handles, the cutting wheel pierces the lid and the rim is gripped between the two wheels. When you turn the toothed wheel with the turning handle, its teeth push the rim and the can turns, and the cutting wheel rolls along and cuts the lid.",
+    "easy": "When you squeeze the two handles, the round cutting wheel pierces the lid. At the same time, the rim of the can is gripped tightly between the cutting wheel above and the toothed wheel below. Turn the turning handle, and the toothed wheel pushes the rim, so the can turns, and the cutting wheel rolls along and cuts the lid.",
+    "parts": [
+      "Squeeze handles",
+      "Cutting wheel",
+      "Toothed wheel",
+      "Turning handle",
+      "Can rim"
+    ],
+    "aka": "Can opener, rotary can opener, turn-type can opener",
+    "why": "Stabbing the lid with a knife takes a lot of force, and it is easy to hurt your hand. This opener grips the rim with two wheels and turns the can little by little with a small toothed wheel, so it cuts evenly with a small force. The cutting wheel does not slip but rolls, so the cut is one continuous line.",
+    "ask": [
+      {
+        "q": "If you turn only the turning handle without squeezing the handles, does the can turn?",
+        "a": "No. The teeth cannot grip the rim tightly and they slip. You must squeeze so the rim is gripped between the two wheels, and then it turns."
+      },
+      {
+        "q": "Why must you turn the handle six times for the can to turn once?",
+        "a": "Because the radius of the toothed wheel is one sixth of the radius of the can rim. To roll along the same length, the small wheel must turn many times."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "두 손잡이를 쥐면 칼 바퀴가 뚜껑을 뚫어요. 돌림 손잡이를 돌리면 깡통이 돌며 잘려요.": "Squeeze the two handles, and the cutting wheel pierces the lid. Turn the turning handle, and the can turns and is cut.",
+    "테를 무는 두 바퀴": "Two wheels gripping the rim",
+    "테가 위의 칼 바퀴와 아래의 톱니 바퀴 사이에 물려요. 잘라 보이려고 이 단계의 깡통은 멈춰 그렸어요.": "The rim is gripped between the cutting wheel above and the toothed wheel below. To show the cut view, the can is drawn standing still in this step.",
+    "돌리면 깡통이 돈다": "Turn it and the can turns",
+    "톱니가 테 아랫면을 밀어 깡통이 돌아요. 손잡이를 6바퀴 돌리면 깡통이 한 바퀴 돌아요.": "The teeth push the underside of the rim, and the can turns. Turn the handle 6 times, and the can turns once."
+  },
+  "controls": {
+    "쥐기": "Squeeze",
+    "돌리기": "Turn",
+    "바퀴": "turns",
+    "쥐어 뚫기": "Squeeze to pierce",
+    "깡통 반 바퀴": "Half a turn of the can",
+    "다 자르기": "Cut all the way around",
+    "놓기": "Let go"
+  },
+  "tags": {
+    "깡통 벽": "Can wall",
+    "깡통 테": "Can rim",
+    "깡통이 도는 쪽": "Direction the can turns",
+    "돌림 손잡이": "Turning handle",
+    "뚜껑": "Lid",
+    "아래 몸통": "Lower body",
+    "위 몸통": "Upper body",
+    "잘린 자리": "Cut line",
+    "쥐는 손잡이": "Squeeze handle",
+    "칼 바퀴": "Cutting wheel",
+    "톱니 바퀴": "Toothed wheel",
+    "톱니가 테를 미는 쪽": "Teeth pushing the rim"
+  },
+  "notes": {
+    "쥐기": "Squeeze",
+    "칼 바퀴": "Cutting wheel",
+    "돌림 손잡이": "Turning handle",
+    "깡통": "Can",
+    "잘린 둘레": "Length cut around"
+  },
+  "phrases": {
+    "떨어져 있음": "Apart",
+    "바퀴": "turns",
+    "쥐면 칼 바퀴가 뚜껑을 뚫고, 돌리면 톱니 바퀴가 테를 밀어 깡통이 돌아요. 칼 바퀴는 굴러 가며 뚜껑을 잘라요.": "Squeeze, and the cutting wheel pierces the lid. Turn, and the toothed wheel pushes the rim so the can turns. The cutting wheel rolls along and cuts the lid.",
+    "깡통은 실제의 2~3배쯤, 따개 머리와 두 바퀴는 더 크게 그렸어요. 테의 튀어나온 부분도 두껍게 그렸어요. 실제로는 따개가 깡통 둘레를 돌기도 해요.": "The can is drawn about 2 to 3 times the real size, and the opener head and the two wheels are drawn even bigger. The part of the rim that sticks out is drawn thick. In real life, some openers go around the can instead.",
+    "제품에 따라 칼 바퀴도 작은 기어로 함께 돌리거나, 뚜껑 옆을 잘라요.": "In some products, the cutting wheel is also turned along by a small gear, or the opener cuts the side of the lid.",
+    "잘린 뚜껑의 가장자리는 날카로워요. 맨손으로 만지지 마세요. 다 자른 뒤 깡통은 되풀이를 위해 처음 모습으로 돌아가요.": "The edge of the cut lid is sharp. Do not touch it with bare hands. After the cut is finished, the can goes back to its first state so the cycle can repeat.",
+    "뚜껑을 뚫음": "Lid pierced",
+    "°(쥐지 않아 테가 물리지 않음, 톱니만 헛돎)": "°(not squeezed, so the rim is not gripped and only the teeth spin freely)",
+    "180°(덜 쥐어 테가 물리지 않음, 톱니만 헛돎)": "180°(not squeezed enough, so the rim is not gripped and only the teeth spin freely)",
+    "°(이 단계에서는 돌리지 않고 그림)": "°(drawn without turning in this step)",
+    "깡통 테가 위의 칼 바퀴와 아래의 톱니 바퀴 사이에 꽉 물려요. 그래서 톱니가 미끄러지지 않고 테를 밀 수 있어요.": "The can rim is gripped tightly between the cutting wheel above and the toothed wheel below. So the teeth can push the rim without slipping.",
+    "속이 보이게 깡통 앞쪽 반을 잘라 냈어요. 잘라 보이려고 이 단계의 깡통은 돌리지 않고 자른 자국도 그리지 않았어요. 두 바퀴는 돌아요.": "The front half of the can is cut away so you can see inside. To show the cut view, the can does not turn in this step and the cut line is not drawn. The two wheels do turn.",
+    "톱니 바퀴는 작고 깡통 테는 커서, 손잡이를 여러 바퀴 돌려야 깡통이 한 바퀴 돌아요. 대신 작은 힘으로 테를 밀 수 있어요.": "The toothed wheel is small and the can rim is big, so you must turn the handle many times for the can to turn once. In return, you can push the rim with a small force.",
+    "톱니 바퀴는 아래 몸통 판 뒤에 가려 이 단계에서는 보이지 않아요. 주황 곧은 화살표가 톱니가 테 아랫면을 미는 자리와 쪽이에요.": "The toothed wheel is hidden behind the lower body plate and cannot be seen in this step. The straight orange arrow shows where the teeth push the underside of the rim and in which direction."
+  }
+}

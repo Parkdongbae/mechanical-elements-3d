@@ -1,0 +1,84 @@
+{
+  "n": 116,
+  "text": {
+    "title": "Tiny motion-sensing chip",
+    "where": "Mobile phones, game controllers, smartwatches, and car airbag devices",
+    "principle": "When the weight hung on the spring inside the chip lags behind the shaking, the gaps between the weight’s comb teeth and the fixed comb teeth change. The chip reads the acceleration from the difference in how much electricity gathers.",
+    "easy": "Inside the chip, there is a very small weight hung on thin springs. When the chip is shaken and changes direction, the weight wants to go straight, so it follows a little late. Then the gaps between the comb teeth on the weight and the fixed comb teeth get narrower on one side and wider on the other. The narrower the gap, the more electricity gathers, so the chip can tell how hard you are shaking from that difference.",
+    "parts": [
+      "Weight",
+      "Folded spring",
+      "Moving comb teeth",
+      "Fixed comb teeth A and B",
+      "Fixed post",
+      "Reading"
+    ],
+    "aka": "Acceleration sensor, accelerometer, MEMS (a chip carved with very tiny machine parts), capacitive sensor",
+    "why": "If the weight pressed on something directly, it would wear out and would have to be made big. The gaps between the comb teeth are read only with electricity, without touching, so the sensor can be very small and last long. If you use a pair where one gap gets smaller while the other gets bigger, other changes such as temperature cancel each other out and only the motion is left.",
+    "ask": [
+      {
+        "q": "What reading do you get if you shake the chip in a direction turned 90° from the usual one?",
+        "a": "Almost 0. This spring is soft only from side to side and stiff from front to back, so the weight is not pushed in that direction."
+      },
+      {
+        "q": "If you shake harder, what happens to the distance the weight is pushed?",
+        "a": "It gets bigger. The harder the chip changes direction, the more the spring must bend to pull the weight along."
+      }
+    ]
+  },
+  "stages": {
+    "흔드는 휴대전화": "Shaking phone",
+    "휴대전화를 흔들면 뒤의 초록 막대가 움직여요. 세게, 또는 비스듬히 흔들면 어떻게 바뀌나요?": "When you shake the phone, the green bar behind it moves. What changes if you shake harder, or at a slant?",
+    "칩 속": "Inside the chip",
+    "칩이 방향을 바꿀 때 초록 추는 곧게 가려고 해서 조금 더 가요. 분홍 용수철이 추를 끌고 가요.": "When the chip changes direction, the green weight wants to go straight, so it goes a little farther. The pink spring pulls the weight along.",
+    "빗살 틈": "Comb gaps",
+    "카메라가 칩과 함께 움직여요. 초록 빗살이 파랑에 가까워지면 주황과는 멀어져요.": "The camera moves together with the chip. When the green comb teeth get closer to the blue ones, they get farther from the orange ones."
+  },
+  "controls": {
+    "세게 흔든 정도": "How hard you shake",
+    "비스듬히 흔든 각도": "Angle of the shake",
+    "살살": "Gently",
+    "세게": "Hard",
+    "비스듬히 45°": "Slanted 45°",
+    "옆으로 90°": "Turned aside 90°"
+  },
+  "tags": {
+    "가속도 센서 칩": "Acceleration sensor chip",
+    "고정 기둥": "Fixed post",
+    "고정 빗살 A": "Fixed comb teeth A",
+    "고정 빗살 B": "Fixed comb teeth B",
+    "손이 미는 힘": "Hand pushing",
+    "움직이는 빗살": "Moving comb teeth",
+    "읽은 값": "Reading",
+    "전기를 모으는 정도": "How much electricity gathers",
+    "접힌 용수철": "Folded spring",
+    "좁아진 틈": "Narrower gap",
+    "추": "Weight",
+    "휴대전화": "Phone",
+    "흔드는 방향": "Shaking direction"
+  },
+  "notes": {
+    "흔드는 세기": "Shake strength",
+    "흔드는 각도": "Shake angle",
+    "추가 밀린 거리(틈에 견주어)": "Distance the weight moved (compared with the gap)",
+    "틈 A · 틈 B": "Gap A · Gap B",
+    "읽은 값": "Reading",
+    "화살표 색": "Arrow colors"
+  },
+  "phrases": {
+    "0°(좌우)": "0° (left-right)",
+    "거의 0": "Almost 0",
+    "휴대전화가 흔들리면 칩 속의 추가 조금 늦게 따라와요. 그 차이를 전기로 읽어 얼마나 세게, 어느 쪽으로 흔드는지 알아요.": "When the phone is shaken, the weight inside the chip follows a little late. The chip reads that difference with electricity and knows how hard and in which direction you shake.",
+    "보라 = 손이 판에 주는 힘(방향). 초록 막대 = 읽은 값": "Purple = force of the hand on the plate (direction). Green bar = reading",
+    "속 구조가 보이게 휴대전화의 한 귀퉁이를 잘라 냈어요(잘린 면은 살구색). 칩 속 구조는 이 모형보다 수천 배 넘게 작아요. 판은 크게, 2초에 한 번 흔들어요. 판 아래 네 공은 바닥에 놓으려고 넣은 받침이에요.": "One corner of the phone is cut away to show the inside (the cut faces are apricot). The structure inside a real chip is thousands of times smaller than in this model. The plate is drawn big and shakes once every 2 seconds. The four balls under the plate are rests added so it sits on the floor.",
+    "실제 용수철은 가는 다리가 휘어요. 여기서는 다리 사이가 고르게 벌어지고 좁아지는 것으로 그렸어요. 전선·회로·덮개와 다른 두 방향의 구조는 뺐어요.": "In a real spring, the thin legs bend. Here it is drawn as the space between the legs opening and closing evenly. The wires, circuit, cover, and the structures for the other two directions are left out.",
+    "이 센서는 중력도 느껴요. 휴대전화를 세우면 추가 아래로 조금 밀려 있어서 기울기를 알고 화면 방향을 바꿔요.": "This sensor also feels gravity. When you stand the phone up, the weight is pushed down a little, so the phone knows its tilt and changes the screen direction.",
+    "% 오른쪽": "% to the right",
+    "% 왼쪽": "% to the left",
+    "칩이 방향을 바꿀 때 추는 곧게 가려고 해요. 휜 용수철이 추를 끌고 가므로, 세게 흔들수록 추가 더 많이 밀려요. 용수철은 좌우로만 무르고 앞뒤로는 단단해요.": "When the chip changes direction, the weight wants to go straight. The bent spring pulls the weight along, so the harder you shake, the more the weight is pushed. The spring is soft only from side to side and stiff from front to back.",
+    "보라 = 손이 판에 주는 힘, 분홍 = 용수철이 추를 끄는 힘. 파랑 = 고정 빗살 A 쪽, 주황 = 고정 빗살 B 쪽(막대도 같은 색), 초록 = 추와 읽은 값": "Purple = force of the hand on the plate, pink = force of the spring pulling the weight. Blue = fixed comb teeth A side, orange = fixed comb teeth B side (the bars have the same colors), green = weight and reading",
+    "칩 속이 보이게 휴대전화 겉을 치우고 칩만 그렸어요. 속 구조를 수천 배 넘게, 추가 밀리는 거리를 틈에 견주어 아주 크게 그렸어요. 실제 칩은 몇 mm 이고 틈은 머리카락보다 훨씬 가늘어요.": "The outside of the phone is removed, and only the chip is drawn so you can see inside. The inner structure is drawn thousands of times bigger, and the distance the weight moves is drawn very big compared with the gap. A real chip is a few mm long, and the gaps are much thinner than a hair.",
+    "틈이 좁아지면 마주 본 두 판에 전기가 더 많이 모여요. 한쪽 틈이 줄면 다른 쪽은 늘어나므로, 두 값의 차이로 밀린 쪽과 거리를 정확히 알아요.": "When a gap gets narrower, more electricity gathers on the two plates facing each other. When one gap gets smaller, the other gets bigger, so from the difference of the two values the chip knows the side and the distance the weight moved.",
+    "카메라가 칩과 함께 움직여 칩이 멈춘 듯 보여요(판과 칩은 실제로 흔들리고 있어요). 휴대전화 겉은 치우고 칩만 그렸고, 추가 밀리는 거리를 틈에 견주어 아주 크게 그렸어요. 실제 틈은 머리카락보다 훨씬 가늘어요.": "The camera moves together with the chip, so the chip looks as if it has stopped (the plate and the chip are really shaking). The outside of the phone is removed and only the chip is drawn, and the distance the weight moves is drawn very big compared with the gap. The real gaps are much thinner than a hair."
+  }
+}

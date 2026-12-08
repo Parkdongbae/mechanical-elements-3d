@@ -1,0 +1,75 @@
+{
+  "n": 121,
+  "text": {
+    "title": "Backrest angle adjuster",
+    "where": "The turning wheel beside a car's front seat, the backrest control of an office chair, the angle control of beds and massage chairs",
+    "principle": "A handle turns an off-center cam. A disc with one fewer tooth wobbles and rolls inside a fixed ring, so it turns only one tooth per turn of the cam. The push from your back cannot turn the cam, so the backrest stays at that angle.",
+    "easy": "When you turn the round handle beside a car seat, the backrest slowly reclines or rises. Inside are a ring with 16 teeth and a disc with 15 teeth. The off-center cam on the handle turns, and the disc wobbles and rolls inside the ring. In one turn it moves only one tooth. When you lean back, the handle does not turn by itself, so the angle stays the same.",
+    "parts": [
+      "Turning wheel (handle)",
+      "Off-center cam",
+      "Disc (backrest side, 15 teeth)",
+      "Round-tooth ring (seat side, 16 teeth)",
+      "Backrest arm"
+    ],
+    "aka": "Recliner, disc recliner, backrest adjuster, cycloidal speed reducer (model)",
+    "why": "The backrest is heavy and a person leans on it, so it must hold a big force. With teeth that differ by one, a small device slows the motion a lot, so a small hand force is enough and the angle can be set in tiny steps. Even when your back pushes, it does not turn by itself.",
+    "ask": [
+      {
+        "q": "If the disc has two fewer teeth than the ring, how far does the disc turn in one turn of the handle?",
+        "a": "It turns two teeth. The bigger the difference in teeth, the more it turns in one turn, and the smaller the slowing down."
+      },
+      {
+        "q": "Why does the backrest not fall back when you let go of the handle?",
+        "a": "The push from your back passes close to the middle of the cam, so its arm for turning the cam is very short. It cannot beat the friction, so the cam and the handle do not turn."
+      }
+    ]
+  },
+  "stages": {
+    "의자 전체": "Whole seat",
+    "손이 보라 돌림 바퀴를 굽은 화살표 쪽으로 돌리면 등받이가 천천히 눕고 서요. 등받이 아래의 둥근 장치를 보세요.": "When a hand turns the purple turning wheel the way the curved arrow shows, the backrest slowly reclines and rises. Look at the round device under the backrest.",
+    "이 하나 차이": "One tooth difference",
+    "주황 원판은 이가 15 개, 파랑 고리는 16 개예요. 보라 캠이 한 바퀴 돌면 원판은 흔들리며 굴러 흰 표시가 이 하나만큼만 움직여요.": "The orange disc has 15 teeth and the blue ring has 16. When the purple cam turns once, the disc wobbles and rolls, and the white mark moves only one tooth.",
+    "스스로 잠김": "Locks itself",
+    "등이 등받이를 밀어도(빨간 화살표) 보라 캠과 돌림 바퀴는 돌지 않아요. 그래서 손을 놓아도 각이 그대로예요.": "Even when your back pushes the backrest (red arrow), the purple cam and the turning wheel do not turn. So the angle stays the same when you let go."
+  },
+  "controls": {
+    "손잡이 돌린 바퀴": "Handle turns",
+    "바퀴": "turns",
+    "세우기": "Upright",
+    "한 바퀴": "One turn",
+    "눕히기": "Recline"
+  },
+  "tags": {
+    "각도 조절 장치": "Angle adjuster",
+    "돌림 바퀴(손)": "Turning wheel (hand)",
+    "둥근 이 고리 16(좌석 쪽, 고정)": "Fixed round-tooth ring 16",
+    "등받이": "Backrest",
+    "등이 미는 힘": "Push from your back",
+    "원판 15(등받이 쪽)": "Disc 15 (backrest side)",
+    "원판이 둥근 이에 기댐": "Disc leans on round teeth",
+    "좌석": "Seat",
+    "축": "Shaft",
+    "캠과 돌림 바퀴는 돌지 않아요": "Cam and wheel stay still",
+    "편심 캠": "Off-center cam",
+    "흰 표시: 이 하나씩": "White mark: tooth by tooth"
+  },
+  "notes": {
+    "손잡이 돌린 바퀴": "Handle turns",
+    "원판(등받이)이 돈 각": "Angle the disc (backrest) turned",
+    "등받이 각": "Backrest angle",
+    "손잡이 : 등받이": "Handle : backrest"
+  },
+  "phrases": {
+    "바퀴": "turns",
+    "돌림 바퀴를 많이 돌려야 등받이가 조금 움직여요. 그래서 작은 손힘으로 무거운 등받이를 움직이고, 각을 곱게 맞출 수 있어요.": "You must turn the turning wheel many times to move the backrest a little. So a small hand force moves the heavy backrest, and you can set the angle finely.",
+    "실물은 이가 훨씬 많고 작아요. 이를 보이려고 16 개와 15 개로 크게 그려서 한 바퀴에 24° 나 움직여요. 장치는 실물보다 크게, 의자는 작게 그렸어요.": "A real one has many more, smaller teeth. To show the teeth, they are drawn big, 16 and 15, so one turn moves the backrest as much as 24°. The device is drawn bigger than real and the seat smaller.",
+    "등받이가 작은 원을 그리며 조금 흔들리는 것은 원판이 캠을 따라 흔들리기 때문이에요. 실물에서는 아주 작아요.": "The backrest wobbles a little in a small circle because the disc wobbles along with the cam. In a real one this is very small.",
+    "색: 파랑은 좌석 쪽(고정), 주황은 등받이 쪽(움직임), 보라는 손이 돌리는 부품, 빨강은 등이 미는 힘이에요.": "Colors: blue is the seat side (fixed), orange is the backrest side (moving), purple is the part the hand turns, and red is the push from your back.",
+    "보라 굽은 화살표는 손이 돌림 바퀴를 돌리는 방향이에요. 손잡이가 도는 동안만 보여요.": "The purple curved arrow shows the way the hand turns the turning wheel. It shows only while the handle is turning.",
+    "캠은 축에서 비켜 붙어 있어요. 캠이 돌면 원판은 고리의 둥근 이에 기대며 흔들려 굴러요. 원판의 이가 하나 적어서 한 바퀴 구르는 동안 이 하나만큼만 돌아요.": "The cam is fixed off-center on the shaft. When the cam turns, the disc leans on the round teeth of the ring and rolls, wobbling. The disc has one fewer tooth, so in one trip around it turns only one tooth.",
+    "속의 캠이 보이게 돌림 바퀴를 숨겼어요(돌림 바퀴는 축 앞 끝에 붙어 캠과 함께 돌아요). 노란 고리는 지금 원판이 가장 깊이 기댄 둥근 이예요.": "The turning wheel is hidden so you can see the cam inside (the turning wheel is fixed to the front end of the shaft and turns with the cam). The yellow ring marks the round tooth the disc leans on most deeply right now.",
+    "등이 미는 힘은 원판과 둥근 이 사이로 전해져 캠의 가운데 가까이를 지나요. 캠을 돌리는 팔이 아주 짧아 마찰에 막혀서 손잡이가 저절로 돌지 않아요.": "The push from your back passes between the disc and the round teeth and goes close to the middle of the cam. Its arm for turning the cam is very short, so friction stops it and the handle does not turn by itself.",
+    "캠은 돌림 바퀴 바로 뒤에 있어 가려 보이지 않지만, 같은 축에 붙어 있어 돌림 바퀴가 멈춰 있으면 캠도 멈춰 있어요. 빨간 화살표는 손잡이가 멈춰 있을 때 보여요. 실물은 좌석 양쪽에 장치가 하나씩 있고 가운데 막대로 이어져 함께 돌아요.": "The cam is right behind the turning wheel, so you cannot see it, but it is on the same shaft. If the turning wheel is still, the cam is still too. The red arrow shows when the handle is still. A real seat has one device on each side, joined by a middle rod so they turn together."
+  }
+}

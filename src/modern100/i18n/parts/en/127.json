@@ -1,0 +1,80 @@
+{
+  "n": 127,
+  "text": {
+    "title": "Maglev train",
+    "where": "Maglev trains at airports and in cities, high-speed maglev trains",
+    "principle": "Electromagnets on the car pull up on the underside of the rail and lift the car. The car measures the gap and changes the current to keep it. A moving magnetic field made by the track coils pulls the car's magnets along.",
+    "easy": "This train floats on magnets instead of wheels. The arms of the car wrap under the rail, and the electromagnets inside them pull the rail upward. A sensor measures the gap and the current changes so the car never gets too close or too far. To go forward, the N·S pattern of the track coils moves along and pulls the car's magnets with it.",
+    "parts": [
+      "Track beam and rail",
+      "Wrap-around arms and lifting electromagnets",
+      "Gap sensor and controller",
+      "Track coils (moving magnetic field)",
+      "Car magnets N·S"
+    ],
+    "aka": "Maglev train, electromagnetic suspension (EMS), linear synchronous motor (long stator), linear induction motor, gap sensor",
+    "why": "The wheels do not touch the rail, so there is little noise and shaking, and the wheels and rail do not wear out. A pulling magnet would stick or fall away if left alone, so the current is adjusted very fast. The push also comes from a magnetic field that does not touch, so it can make force without slipping.",
+    "ask": [
+      {
+        "q": "When many people get on and the car sinks a little, what does the controller do to the current?",
+        "a": "The gap has grown, so it raises the current. Then the magnets pull harder and the car rises again."
+      },
+      {
+        "q": "If you set the speed to 0, will the car fall?",
+        "a": "No. The lifting electromagnets work even when the car is standing still. Only the track coils are off, so nothing pushes the car forward."
+      }
+    ]
+  },
+  "stages": {
+    "떠서 달리기": "Floating and running",
+    "차가 궤도에 닿지 않고 떠서 오가요. 바퀴 없이 무엇이 띄우고 무엇이 밀까요?": "The car floats without touching the track and goes back and forth. With no wheels, what lifts it and what pushes it?",
+    "틈을 재는 전자석": "Electromagnet and the gap",
+    "센서가 틈을 재요. 틈이 커지면 조절기가 전류를 늘려 다시 끌어올려요.": "The sensor measures the gap. When the gap grows, the controller raises the current and pulls the car up again.",
+    "움직이는 자기장": "Moving magnetic field",
+    "궤도 코일의 빨강(N)·파랑(S) 무늬가 옮겨 가요. 차의 자석이 맞은편 극에 끌려 따라가요.": "The red (N) and blue (S) pattern of the track coils moves along. The car's magnets are pulled by the opposite poles and follow."
+  },
+  "controls": {
+    "빠르기 (움직이는 자기장)": "Speed (moving field)",
+    "무게 (탄 사람)": "Weight (riders)",
+    "멈춰 뜨기": "Float still",
+    "달리기": "Run",
+    "가볍게": "Light",
+    "무겁게": "Heavy"
+  },
+  "tags": {
+    "감싸는 팔": "Wrap-around arm",
+    "궤도 보": "Track beam",
+    "궤도 코일(색=자기장)": "Track coil (color = field)",
+    "기둥": "Pillar",
+    "끌려가는 힘": "Force dragging the car",
+    "띄우는 전자석": "Lifting electromagnet",
+    "레일 아랫면": "Underside of the rail",
+    "무게": "Weight",
+    "자기장이 움직이는 쪽": "Direction the field moves",
+    "전자석이 당기는 힘": "Electromagnet's pull",
+    "조절기": "Controller",
+    "차의 자석 N·S": "Car magnet N·S",
+    "차체": "Car body",
+    "틈 센서": "Gap sensor"
+  },
+  "notes": {
+    "틈": "Gap",
+    "띄우는 전류": "Lifting current",
+    "조절기": "Controller",
+    "탄 사람": "Riders",
+    "차의 빠르기": "Car speed"
+  },
+  "phrases": {
+    "mm (화면은 크게 그림)": "mm (drawn large on screen)",
+    "알맞은 틈을 지킴": "Keeping the right gap",
+    "바퀴가 닿지 않아 구르는 소리와 마찰이 없어요. 띄우는 것과 미는 것은 다른 일이에요. 양 끝에 서 있는 동안 사람이 타고 내려요.": "The wheels do not touch, so there is no rolling noise or friction. Lifting and pushing are different jobs. People get on and off while the car stands at either end.",
+    "틈(실제 ≈1cm)을 아주 크게, 차를 짧게 그렸어요. 차는 궤도의 짧은 토막 위만 오가요. 사람은 그리지 않고 무게 %로 나타냈어요. 옆을 잡는 자석, 비상 썰매, 전기를 받는 장치는 뺐어요.": "The gap (≈1cm in real life) is drawn very big, and the car is drawn short. The car goes back and forth only on a short piece of track. People are not drawn; they are shown as a weight in %. The side-guiding magnets, the emergency skids, and the device that takes in electricity are left out.",
+    "빨강은 N극, 파랑은 S극이에요. 궤도에 코일을 까는 방식(긴 고정자)을 골랐고, 코일은 짧은 토막으로 단순하게, 궤도 전체에 칠했어요(실제 3상 감김은 겹쳐 있고, 차가 있는 구간에만 전기를 넣어요). 우리나라 도시형 자기 부상 열차도 끌어당겨 띄우지만, 미는 방식은 달라요.": "Red is the N pole and blue is the S pole. The model uses the way of laying coils along the track (long stator). The coils are simplified into short pieces and colored all along the track (real three-phase windings overlap, and electricity is sent only to the section where the car is). Korea's urban maglev trains also lift by pulling, but the way they push is different.",
+    "틈이 커져 전류를 늘림": "The gap grew, so the current is raised",
+    "틈이 작아져 전류를 줄임": "The gap shrank, so the current is lowered",
+    "전자석은 가까울수록 세게 당겨요. 그래서 센서가 틈을 재고 조절기가 전류를 바꿔 틈을 지켜요. 사람이 타면 무게가 당기는 힘보다 커져 차가 조금 내려가고(틈이 커짐), 조절기가 전류를 늘려 다시 끌어올려요.": "An electromagnet pulls harder the closer it is. So the sensor measures the gap and the controller changes the current to keep the gap. When people get on, the weight becomes bigger than the pull, the car sinks a little (the gap grows), and the controller raises the current and pulls it up again.",
+    "앞쪽 팔 세로 판의 가운데를 창처럼 잘라 냈어요(살구색이 자른 면). 노란 점은 조절기에서 전자석으로 가는 전류예요(선은 하나만 그렸어요). 당기는 힘과 무게 화살표의 차이는 6배로 크게 그렸어요(실제로는 거의 같아요).": "The middle of the front arm's upright plate is cut away like a window (the apricot color is the cut face). The yellow dots are the current going from the controller to the electromagnet (only one wire is drawn). The difference between the pull arrow and the weight arrow is drawn 6 times bigger than real (in real life they are almost equal).",
+    "궤도 코일의 전류가 차례로 바뀌면 N·S 무늬가 옮겨 가요. 차의 자석이 맞은편 극에 끌려 같은 빠르기로 따라가요. 무늬가 조금 앞서면 앞으로, 조금 뒤처지면 뒤로(브레이크) 끌어요. 차가 끝에 서 있을 때는 무늬도 멈춰요.": "When the current in the track coils changes one after another, the N·S pattern moves along. The car's magnets are pulled by the opposite poles and follow at the same speed. If the pattern is a little ahead, it pulls the car forward. If it is a little behind, it pulls the car back (braking). When the car stands at the end, the pattern stops too.",
+    "앞쪽 팔 세로 판의 가운데를 창처럼 잘라 냈어요(살구색이 자른 면). 조절기는 숨겼어요.": "The middle of the front arm's upright plate is cut away like a window (the apricot color is the cut face). The controller is hidden."
+  }
+}

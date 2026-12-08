@@ -1,0 +1,92 @@
+{
+  "n": 126,
+  "text": {
+    "title": "Automatic train coupler",
+    "where": "Between the cars of freight trains and some passenger cars",
+    "principle": "When the coupler of the other car pushes the fist latch closed, a lock piece drops by its own weight into the space left by the tail that moved aside, and it stops the latch from opening again.",
+    "easy": "When train cars are joined, nobody has to go between the cars. When one car comes up and touches the other, the other car's coupler pushes the open fist latch closed. When the latch is fully closed, the lock piece inside drops by its weight and blocks the latch. To separate them, you raise the handle on the side of the car to lift the lock piece, and then pull the cars apart.",
+    "parts": [
+      "Coupler head",
+      "Fist latch and pin",
+      "Latch tail",
+      "Lock piece",
+      "Release handle and long link"
+    ],
+    "aka": "Automatic coupler, knuckle coupler (fist-shaped coupler), knuckle, lock, cut lever (release handle)",
+    "why": "In the old days, people went between the cars and put the link and pin in by hand, and many were hurt. With an automatic coupler, the latch closes and locks just by pushing. To release it, you use the handle on the side of the car, so nobody has to go between the cars.",
+    "ask": [
+      {
+        "q": "Why does the latch not open when you pull the train after the lock piece has dropped?",
+        "a": "For the latch to open, its tail must turn, but the dropped lock piece blocks the side of the tail."
+      },
+      {
+        "q": "Can the cars join even if only one of the two latches is open?",
+        "a": "Yes. As in this picture, if one open latch closes and bites the other's nose, they are joined."
+      }
+    ]
+  },
+  "stages": {
+    "다가가서 잠김": "Approach and lock",
+    "오른쪽 차가 다가오면 왼쪽의 열린 걸쇠가 밀려 닫혀요. 손잡이를 올려야 떨어져요.": "When the right car comes closer, the open latch on the left is pushed closed. You must raise the handle to separate them.",
+    "꼬리와 잠금쇠": "Tail and lock piece",
+    "걸쇠가 닫히면 꼬리가 비켜나고, 노란 잠금쇠가 무게로 떨어져 꼬리를 막아요.": "When the latch closes, the tail moves aside, and the yellow lock piece drops by its weight and blocks the tail.",
+    "두 코의 물림": "Noses hooked together",
+    "두 걸쇠의 코가 서로 뒤에 걸려요. 끌면 코의 안쪽 면끼리 힘을 주고받아요.": "The noses of the two latches hook behind each other. When you pull, the inner faces of the noses pass the force to each other."
+  },
+  "controls": {
+    "다가가기 (오른쪽 차)": "Approach (right car)",
+    "손잡이 올리기 (잠금쇠를 듦)": "Raise handle (lifts lock piece)",
+    "떨어짐": "Dropped",
+    "맞닿음": "Touching",
+    "손잡이 올림": "Handle raised"
+  },
+  "tags": {
+    "걸쇠 꼬리": "Latch tail",
+    "걸쇠 핀": "Latch pin",
+    "고정된 차": "Fixed car",
+    "기관차가 미는 힘": "Push from locomotive",
+    "끄는 힘": "Pulling force",
+    "다가오는 차": "Approaching car",
+    "들어 올리는 긴 고리": "Long lifting link",
+    "무게": "Weight",
+    "손으로 올리는 힘": "Lift by hand",
+    "연결기 머리": "Coupler head",
+    "오른쪽 걸쇠의 코": "Right latch nose",
+    "왼쪽 걸쇠의 코": "Left latch nose",
+    "잠금쇠": "Lock piece",
+    "잠금쇠가 꼬리를 막음": "Lock piece blocks tail",
+    "주먹 걸쇠": "Fist latch",
+    "풀림 손잡이": "Release handle"
+  },
+  "notes": {
+    "두 머리 앞면 사이": "Between the two head faces",
+    "주먹 걸쇠": "Fist latch",
+    "잠금쇠": "Lock piece",
+    "풀림 손잡이": "Release handle",
+    "화살표와 색": "Arrows and colors",
+    "차": "Cars"
+  },
+  "phrases": {
+    "(모형 단위)": "(model units)",
+    "° 열림": "° open",
+    "꼬리 위에 얹힘": "Resting on the tail",
+    "내림": "Lowered",
+    "상대 연결기가 열린 걸쇠를 밀어 닫아요. 닫히면 잠금쇠가 떨어져 다시 열리지 않아요.": "The other coupler pushes the open latch closed. When it closes, the lock piece drops and the latch does not open again.",
+    "흰 화살표 = 기관차가 오른쪽 차를 미는 힘·끄는 힘, 보라 = 손이 손잡이를 올리는 힘. 주황 = 왼쪽(고정된 차) 주먹 걸쇠, 파랑 = 오른쪽 차의 주먹 걸쇠(같은 꼴, 구별하려고 색만 다르게), 노랑 = 잠금쇠": "White arrow = the force of the locomotive pushing or pulling the right car, purple = the force of the hand raising the handle. Orange = the fist latch on the left (fixed car), blue = the fist latch of the right car (same shape, only the color differs to tell them apart), yellow = the lock piece",
+    "차는 끝부분·바퀴 한 벌만 그렸고 연결기를 차보다 ≈3배 크게 그렸어요. 완충 장치·공기 호스·연결기 받침은 뺐어요. 다가가는 빠르기는 아주 느리게, 틈(헐거움)은 보이게 크게 그렸어요.": "Only the end of each car and one set of wheels are drawn, and the coupler is drawn ≈3 times bigger than the car. The shock absorber, the air hose, and the coupler support are left out. The approaching speed is very slow, and the gap (looseness) is drawn big so you can see it.",
+    "오른쪽 연결기는 닫혀 잠긴 채로 두었어요. 실제로는 어느 쪽 걸쇠든 열 수 있어요. 손잡이를 끝까지 들면 걸쇠를 열어 주는 부품(걸쇠 던짐쇠)은 그리지 않았어요.": "The right coupler is left closed and locked. In real life, either latch can be opened. The part that opens the latch when the handle is lifted all the way (the knuckle thrower) is not drawn.",
+    "겉에서는 잠금쇠의 윗부분만 보여요. 꼬리와 잠금쇠는 「꼬리와 잠금쇠」 단계에서 보세요. 실제 철도에서 차 사이에 들어가면 안 돼요.": "From outside, you can see only the top of the lock piece. See the tail and the lock piece in the “Tail and lock piece” step. Never go between cars on a real railway.",
+    "닫힘": "Closed",
+    "떨어지는 중": "Falling",
+    "떨어져 꼬리를 막음(잠김)": "Dropped and blocking the tail (locked)",
+    "잠겨서 떨어지지 않아요": "It is locked, so it does not drop",
+    "움직이는 중": "Moving",
+    "손잡이가 들어 올림": "Lifted by the handle",
+    "올림": "Raised",
+    "걸쇠가 열려 있을 때는 꼬리가 잠금쇠를 받쳐요. 다 닫히면 꼬리가 비켜나 잠금쇠가 무게로 떨어지고, 꼬리 옆을 막아요.": "While the latch is open, the tail holds up the lock piece. When it is fully closed, the tail moves aside, the lock piece drops by its weight, and it blocks the side of the tail.",
+    "회색 화살표 = 잠금쇠의 무게. 주황 = 왼쪽 주먹 걸쇠와 꼬리, 파랑 = 오른쪽 주먹 걸쇠, 노랑 = 잠금쇠": "Gray arrow = the weight of the lock piece. Orange = the left fist latch and its tail, blue = the right fist latch, yellow = the lock piece",
+    "속이 보이게 두 연결기 머리의 윗판과 위 받침을 치웠어요(겉모습 단계에는 있어요). 걸쇠가 열려 있을 때는 꼬리 대부분이 잠금쇠 바로 밑에 들어가 가려져요. 실제 철도에서 차 사이에 들어가면 안 돼요.": "The top plates and the upper supports of the two coupler heads are removed so you can see inside (they are there in the outside view step). While the latch is open, most of the tail goes right under the lock piece and is hidden. Never go between cars on a real railway.",
+    "끌면 두 코의 안쪽 면이 서로 당겨요. 잠금쇠가 꼬리를 막아 걸쇠가 돌지 못하므로 빠지지 않아요.": "When you pull, the inner faces of the two noses pull on each other. The lock piece blocks the tail so the latch cannot turn, and the couplers do not come apart.",
+    "빨강 화살표 = 끌 때 잠금쇠가 꼬리를 되미는 힘(걸쇠가 열리지 못함), 흰 화살표 = 끄는 힘. 주황 = 왼쪽 걸쇠, 파랑 = 오른쪽 걸쇠(같은 꼴, 색만 다르게)": "Red arrow = the force of the lock piece pushing back on the tail when you pull (the latch cannot open), white arrow = the pulling force. Orange = the left latch, blue = the right latch (same shape, only the color differs)"
+  }
+}

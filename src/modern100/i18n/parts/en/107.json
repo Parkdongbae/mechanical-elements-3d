@@ -1,0 +1,79 @@
+{
+  "n": 107,
+  "text": {
+    "title": "Nail clipper",
+    "where": "A nail clipper at home",
+    "principle": "The pressing lever, which turns on the pin head as its fulcrum, boosts the force and presses the upper blade plate. The blade plate, which bends with the joint as its fulcrum, passes that force to the blade tips and cuts the nail.",
+    "easy": "A nail clipper has two levers stacked together. On the upper pressing lever, when you push the end far from the fulcrum, the bump close to the fulcrum presses the blade plate with a big force. The blade plate bends around the joint at the back as its fulcrum and closes the blades. So several times the force of your finger acts on the nail.",
+    "parts": [
+      "Pressing lever",
+      "Pivot pin and pin head",
+      "Pressing bump",
+      "Upper and lower blade plates",
+      "Joint"
+    ],
+    "aka": "Compound lever, nail scissors",
+    "why": "If you pressed only the blade plate with your finger, the blades are far from the fulcrum and the force would be too small. A pressing lever is added on top to boost the force first. The blade plate bends like a spring and goes back, so the blades open by themselves without a separate spring.",
+    "ask": [
+      {
+        "q": "What happens to the force if the pressing bump is farther from the pin?",
+        "a": "The blue bar gets longer, so the force grows less. In return, you need to press the lever less for the blades to close the same distance."
+      },
+      {
+        "q": "Why do the blades open again when you let go?",
+        "a": "Because the upper blade plate, which was pressed and bent, goes back to its original shape. So the pressing lever comes up with it."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "엄지로 지레 끝을 누르면 날이 닫혀 손톱을 잘라요. 손을 떼면 날이 스스로 벌어져요.": "Press the end of the lever with your thumb, and the blades close and cut the nail. Let go, and the blades open by themselves.",
+    "두 지레": "Two levers",
+    "주황 막대가 파랑보다 길면 힘이 커지고, 짧으면 줄어요. 위 지레에서 크게 키우고 날 판에서 조금 줄어요.": "If the orange bar is longer than the blue one, the force grows, and if it is shorter, the force shrinks. The upper lever boosts it a lot, and the blade plate reduces it a little.",
+    "핀과 누름 혹": "Pin and pressing bump",
+    "핀이 두 날 판의 구멍을 지나고, 지레는 핀 머리의 뒤 모서리에 걸려 돌아요. 누름 혹이 윗날 판을 눌러요.": "The pin goes through the holes of the two blade plates, and the lever turns hooked on the back edge of the pin head. The pressing bump presses the upper blade plate."
+  },
+  "controls": {
+    "누르기": "Press",
+    "살짝": "Lightly",
+    "손톱에 닿음": "Touching the nail",
+    "끝까지": "All the way",
+    "놓기": "Let go"
+  },
+  "tags": {
+    "날": "Blade",
+    "누름 지레": "Pressing lever",
+    "누름 혹": "Pressing bump",
+    "받침 핀": "Pivot pin",
+    "손톱": "Nail",
+    "아랫날 판": "Lower blade plate",
+    "윗날": "Upper blade",
+    "윗날 판": "Upper blade plate",
+    "이음(둘째 받침점)": "Joint (second fulcrum)",
+    "주황: 받침점 → 힘을 주는 곳": "Orange: fulcrum → where force goes in",
+    "파랑: 받침점 → 힘이 나가는 곳": "Blue: fulcrum → where force comes out",
+    "핀 머리(받침점)": "Pin head (fulcrum)",
+    "핀 머리(첫째 받침점)": "Pin head (first fulcrum)"
+  },
+  "notes": {
+    "누르기": "Press",
+    "날 사이 틈(처음 = 100%)": "Gap between blades (start = 100%)",
+    "힘이 커지는 정도": "How much the force grows",
+    "손톱": "Nail"
+  },
+  "phrases": {
+    "지레 ×": "Lever ×",
+    "날 판 ×": "Blade plate ×",
+    "→ 손가락 힘의 ≈": "→ Force on the nail ≈",
+    "배": "times the finger force",
+    "아직 닿지 않음": "Not touching yet",
+    "누름 지레와 날 판, 두 지레가 겹쳐 있어요. 손가락 힘이 몇 배로 커져 손톱에 걸려요.": "The pressing lever and the blade plate are two levers stacked together. The finger force grows several times and acts on the nail.",
+    "실제보다 ≈5배 크게, 날 사이 틈과 손톱 두께도 크게 그렸어요. 날은 곧게 줄였어요.": "It is drawn ≈5 times bigger than real, and the gap between the blades and the thickness of the nail are also drawn big. The blades are simplified to straight edges.",
+    "힘의 배수는 이 모형의 치수로 계산한 값이에요. 아래 받침은 손을 대신해요.": "The force multiple is calculated from the sizes in this model. The support below stands in for the hand.",
+    "손을 떼면 휘었던 윗날 판이 되돌아가며 날을 벌려요. 잘린 조각은 되풀이를 위해 사라지고 손톱이 다시 놓여요.": "When you let go, the bent upper blade plate goes back and opens the blades. So that it can repeat, the cut piece disappears and the nail is placed again.",
+    "자르는 중": "Cutting",
+    "잘림": "Cut",
+    "받침점에서 힘을 주는 곳까지가 힘이 나가는 곳까지보다 길수록 힘이 커져요. 위 지레는 힘을 크게 키우고, 날 판은 날이 이음에서 더 멀어 힘이 조금 줄어요.": "The longer the distance from the fulcrum to where the force goes in compared with the distance to where it comes out, the more the force grows. The upper lever boosts the force a lot, and on the blade plate the blades are farther from the joint, so the force shrinks a little.",
+    "핀은 두 날 판의 구멍을 지나 지레를 붙잡아요. 지레가 핀 머리의 뒤 모서리를 받침점으로 돌면 누름 혹이 윗날 판을 눌러 휘게 해요.": "The pin goes through the holes of the two blade plates and holds the lever. When the lever turns on the back edge of the pin head as its fulcrum, the pressing bump presses the upper blade plate and bends it."
+  }
+}

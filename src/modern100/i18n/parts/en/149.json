@@ -1,0 +1,93 @@
+{
+  "n": 149,
+  "text": {
+    "title": "Compound bow",
+    "where": "A bow used in archery ranges and hunting, with wheels on the ends of the limbs",
+    "principle": "The off-center cams on the ends of the limbs turn and let out string, so the pulling force rises and then drops near the end. So the archer holds the full draw with little force, and energy is stored equal to the area under the force–distance graph.",
+    "easy": "A compound bow has wheels (cams) on the ends of the limbs, with the center off to one side. When you pull the string, the cams turn, and the force you feel grows and then drops a lot near the end. So you can stay at full draw and aim for a long time. The area under the graph of force and pull distance is the energy stored in the bow.",
+    "parts": [
+      "Handle body",
+      "Limbs",
+      "Upper and lower cams",
+      "Bowstring",
+      "Cable",
+      "Arrow"
+    ],
+    "aka": "Compound bow, pulley bow, cam bow",
+    "why": "At full draw the holding force is small, so you can aim accurately for a long time. The force rises early and stays high for a long stretch, so the bow stores more energy with the same largest force. The cams stop at a set place, so it is also easy to pull the same length every time.",
+    "ask": [
+      {
+        "q": "Why is it easier on the hand when it is pulled all the way?",
+        "a": "When the cam turns, the arm on the string side gets longer and the arm on the cable side gets very short. In this model, only about 30% of the largest force is needed."
+      },
+      {
+        "q": "With the same largest force, why does a compound bow store more energy?",
+        "a": "The force rises quickly and stays high for longer, so the area under the graph is bigger."
+      }
+    ]
+  },
+  "stages": {
+    "당기기": "Pulling the string",
+    "줄을 당기면 활 팔 끝의 캠이 돌아요. 끝까지 당기면 손에 드는 힘이 크게 줄어요.": "When you pull the string, the cams on the ends of the limbs turn. When you pull all the way, the force on your hand drops a lot.",
+    "캠과 케이블": "Cams and cable",
+    "캠이 돌며 남색 활줄을 풀고 빨간 케이블을 감아요. 당길수록 초록 막대(줄 쪽 팔)는 길어지고 노란 막대(케이블 쪽 팔)는 짧아져요.": "The cam turns, lets out the navy bowstring, and winds the red cable. The more you pull, the longer the green bar (string-side arm) gets and the shorter the yellow bar (cable-side arm) gets.",
+    "힘과 에너지": "Force and energy",
+    "파란 선이 도르래 활, 주황 점선이 보통 활이에요. 칠한 넓이가 활에 모인 에너지예요.": "The blue line is the compound bow and the orange dotted line is a regular bow. The shaded area is the energy stored in the bow."
+  },
+  "controls": {
+    "당기기 (활줄을 당긴 길이)": "Pull (length the bowstring is pulled)",
+    "안 당김": "Not pulled",
+    "최대 힘": "Maximum force",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "굴대": "Axle",
+    "도르래 활": "Compound bow",
+    "모인 에너지(넓이)": "Stored energy (area)",
+    "보통 활": "Regular bow",
+    "손이 당기는 힘": "Pull of the hand",
+    "손잡이 몸통": "Handle body",
+    "위 캠": "Upper cam",
+    "줄 쪽 팔": "String-side arm",
+    "캠(치우친 바퀴)": "Cam (off-center wheel)",
+    "케이블": "Cable",
+    "케이블 감는 판": "Cable winding plate",
+    "케이블 쪽 팔": "Cable-side arm",
+    "활 팔": "Limb",
+    "활줄": "Bowstring",
+    "힘–거리 그래프": "Force–distance graph"
+  },
+  "notes": {
+    "당긴 길이": "Pull length",
+    "손에 드는 힘": "Force on the hand",
+    "캠이 돈 각": "Angle the cam turned",
+    "줄 쪽 팔": "String-side arm",
+    "케이블 쪽 팔": "Cable-side arm",
+    "보통 활이면": "If it were a regular bow",
+    "모인 에너지": "Stored energy",
+    "보통 활 에너지": "Regular bow energy"
+  },
+  "phrases": {
+    "쉬는 중": "Resting",
+    "% (가장 큰 힘이": "% (largest force is",
+    "당길수록 캠이 돌아, 끝 가까이에서는 손에 드는 힘이 크게 줄어요. 그래서 다 당긴 채 적은 힘으로 버텨요.": "The more you pull, the more the cam turns, and near the end the force on your hand drops a lot. So you hold the full pull with little force.",
+    "캠은 둥근 판을 굴대에서 비켜 단 모양으로 단순하게 했어요. 힘 그래프는 이 캠과 케이블의 길이로 계산한 모형 값이에요(다 당기면 가장 큰 힘의 ≈31%). 실제 값은 제품마다 달라요.": "To keep it simple, the cam is a round plate mounted off-center on the axle. The force graph is a model value worked out from the lengths of this cam and cable (at full pull, ≈31% of the largest force). Real values differ from product to product.",
+    "캠은 둥근 판을 굴대에서 비켜 단 모양으로 단순하게 그렸어요. 힘 그래프는 이 캠과 케이블의 길이로 계산한 모형 값이에요(다 당기면 가장 큰 힘의 ≈": "To keep it simple, the cam is a round plate mounted off-center on the axle. The force graph is a model value worked out from the lengths of this cam and cable (at full pull, ≈",
+    "%). 실제 값은 제품마다 달라요.": "% of the largest force). Real values differ from product to product.",
+    "쏘지 않고 천천히 되돌려요. 케이블 지킴대와 조준기는 뺐고, 케이블 끝은 반대쪽 굴대에 바로 맸어요. 활 팔이 굽는 양은 크게 그렸어요.": "It does not shoot, and it is let back slowly. The cable guard and the sight are left out, and the end of the cable is tied straight to the axle on the other side. The amount the limbs bend is drawn large.",
+    "보라색 화살표는 사람 손이 당기는 힘이에요. 오른쪽 그래프에서 파랑은 도르래 활, 주황 점선은 보통 활이에요.": "The purple arrow is the force of the person’s hand pulling. In the graph on the right, blue is the compound bow and the orange dotted line is a regular bow.",
+    "당기는 중": "Pulling",
+    "다 당겨 버티는 중": "Fully pulled and holding",
+    "천천히 되돌리는 중": "Slowly letting back",
+    "조작: 손으로 정한 길이": "Controlled: length set by hand",
+    "자동으로 돌아가는 중": "Going back to automatic",
+    "(초록 막대, 모형 길이)": "(green bar, model length)",
+    "(노란 막대)": "(yellow bar)",
+    "캠이 돌며 줄을 풀어 주고 케이블을 감아 활 팔을 굽혀요. 줄 힘 × 줄 쪽 팔 = 케이블 힘 × 케이블 쪽 팔이라, 끝에서 초록이 길고 노랑이 아주 짧아지면 줄에 드는 힘이 작아져요.": "The cam turns, lets out string, winds the cable, and bends the limbs. String force × string-side arm = cable force × cable-side arm, so at the end, when green is long and yellow gets very short, the force in the string gets small.",
+    "위 캠이 잘 보이게 앞쪽 활 팔 판은 숨겼어요(뒤쪽 판이 활 팔을 잡고 있어요). 남색 줄 = 활줄, 빨강 줄 = 케이블, 초록·노랑 막대 = 굴대에서 줄·케이블까지의 팔 길이예요.": "The front limb plate is hidden so you can see the upper cam well (the back plate holds the limb). Navy string = bowstring, red string = cable, green and yellow bars = arm lengths from the axle to the string and cable.",
+    "% (같은 가장 큰 힘일 때)": "% (at the same largest force)",
+    "% (다 당긴 도르래 활이": "% (fully pulled compound bow is",
+    "그래프 아래 넓이가 손이 한 일이고 활에 모인 에너지예요. 다 당겼을 때 이 모형은 보통 활의 ≈1.3배예요.": "The area under the graph is the work done by the hand and the energy stored in the bow. At full pull, this model stores ≈1.3 times as much as a regular bow.",
+    "파랑 = 도르래 활, 주황 점선 = 보통 활, 연한 파랑 칠 = 지금까지 모인 에너지예요. 힘이 줄어든 곳은 글자 띠로 알려요.": "Blue = compound bow, orange dotted line = regular bow, light blue shading = energy stored so far. The place where the force drops is shown with a text band."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "n": 146,
+  "text": {
+    "title": "Fishing reel drag control",
+    "where": "In front of the spool of a spinning reel on a fishing rod",
+    "principle": "The tightening knob presses a spring that squeezes the friction plate stack in the spool. Only when a fish pulls harder than that does the spool slip and turn, letting line out, so the line does not break.",
+    "easy": "There is a tightening knob in front of the spool of the reel. When you turn the knob, the spring presses hard on the stack of plates in the spool. When a fish pulls harder than this friction, the spool slips and turns, and line comes out. So the force on the line never goes over the set size, and the line does not break.",
+    "parts": [
+      "Tightening knob",
+      "Pressing spring",
+      "Plates that stay still with the shaft",
+      "Plates that turn with the spool",
+      "Friction plates",
+      "Spool and spool shaft"
+    ],
+    "aka": "Drag (front drag, rear drag), drag washer, spool, multi-disc friction clutch",
+    "why": "If the spool were locked tight, the line would break when a big fish suddenly pulled. If friction holds it, it resists up to the set force, and when the pull is stronger it gives out line, so the force is not passed on. With many layers of plates, even a small spring can give a large force evenly.",
+    "ask": [
+      {
+        "q": "If a fish pulls much harder than the release force, what happens to the force on the line?",
+        "a": "It does not go above the release force. The extra force makes the spool turn faster and let line out."
+      },
+      {
+        "q": "What changes when you tighten the knob harder?",
+        "a": "The spring is squeezed shorter and presses the plate stack harder. So the spool slips only at a stronger force."
+      }
+    ]
+  },
+  "stages": {
+    "줄이 풀리는 힘": "Force that lets line out",
+    "물고기가 풀림 힘보다 세게 당길 때만 실패가 돌며 줄이 풀려요. 줄에 걸리는 힘을 보세요.": "Only when the fish pulls harder than the release force does the spool turn and let line out. Look at the force on the line.",
+    "속의 판 묶음": "Plate stack inside",
+    "손잡이가 용수철로 판 묶음을 눌러요. 주황 판은 서 있고 파란 판은 실패와 돌아요. 흰 점이 실패가 도는 것이에요.": "The knob presses the plate stack with the spring. The orange plates stay still and the blue plates turn with the spool. The white dot shows the spool turning.",
+    "귀와 납작한 면": "Ears and flat sides",
+    "파란 판의 귀는 실패 홈에 끼여 실패와 돌고, 주황 판은 축의 납작한 면에 걸려 서 있어요. 빨간 힘이 파란 힘보다 크면 실패가 돌아요.": "The ears of the blue plates fit in the slots of the spool and turn with it, and the orange plates catch on the flat sides of the shaft and stay still. When the red force is bigger than the blue force, the spool turns."
+  },
+  "controls": {
+    "조임 손잡이 돌린 양": "Amount knob is turned",
+    "당김 힘(물고기, 눈금)": "Pull force (fish, scale)",
+    "느슨히 조임": "Loose",
+    "가운데": "Middle",
+    "꽉 조임": "Tight",
+    "약한 당김": "Weak pull",
+    "센 당김": "Strong pull"
+  },
+  "tags": {
+    "귀와 홈": "Ears and slots",
+    "낚싯대": "Fishing rod",
+    "납작한 면": "Flat side",
+    "누름 용수철": "Pressing spring",
+    "도는 판": "Turning plate",
+    "릴 몸통": "Reel body",
+    "마찰이 버티는 힘": "Friction holding",
+    "마찰판": "Friction plate",
+    "물고기가 당기는 힘": "Pull of the fish",
+    "서 있는 판": "Still plate",
+    "실패": "Spool",
+    "실패 축": "Spool shaft",
+    "조임 손잡이": "Tightening knob",
+    "줄 걸이 바퀴": "Line roller",
+    "줄이 실패를 돌리려는 힘": "Line trying to turn spool"
+  },
+  "notes": {
+    "조임 손잡이": "Tightening knob",
+    "용수철 줄어든 길이": "Length spring is squeezed",
+    "풀림 힘(눈금)": "Release force (scale)",
+    "물고기가 당기는 힘(눈금)": "Pull of the fish (scale)",
+    "줄에 걸린 힘(눈금)": "Force on the line (scale)",
+    "실패": "Spool"
+  },
+  "phrases": {
+    "바퀴": "turns",
+    "멈춤": "Stopped",
+    "당기는 힘이 풀림 힘보다 작으면 실패가 멈춰 있어요. 더 세게 당기면 실패가 돌며 줄이 풀려, 줄에 걸린 힘은 풀림 힘보다 커지지 않아요.": "If the pull is smaller than the release force, the spool stays stopped. If it pulls harder, the spool turns and lets line out, so the force on the line never gets bigger than the release force.",
+    "판과 용수철을 크게 그렸고, 줄이 풀려도 감긴 두께는 그대로예요. 눈금과 줄이 견디는 힘 8은 모형 값이에요. 줄에 걸린 힘이 8을 넘으면 줄이 빨개져요 — 실제라면 줄이 끊어질 수 있어요(끊어지는 장면은 그리지 않았어요).": "The plates and spring are drawn large, and the thickness of the wound line stays the same even as line comes out. The scale and the line strength of 8 are model values. When the force on the line goes over 8, the line turns red — in real life the line could break (the breaking is not drawn).",
+    "「속의 판 묶음」은 자른 모습을 멈춰 두고 흰 점으로 실패가 도는 것을 보였어요. 실제로는 홈과 귀도 함께 돌아요.": "In the “Plate stack inside” step, the cut view is held still and a white dot shows the spool turning. In real life the slots and ears turn too.",
+    "조임 손잡이가 몸통 뒤에 있는 릴, 별 모양 바퀴로 조이는 릴도 있어요. 딸깍 소리 장치는 그리지 않았고, 소리는 그 장치를 흉내 냈어요. 감는 손잡이는 겉모습만 있고 돌리지 않아요.": "Some reels have the tightening knob at the back of the body, and some are tightened with a star-shaped wheel. The clicking device is not drawn, and the sound imitates it. The winding handle is only for looks and does not turn.",
+    "줄 풀림": "Line running out",
+    "(모형 길이)": "(model units)",
+    "초에": "s:",
+    "조작하는 동안은 정한 값으로 줄이 풀려요. 「자동으로 보기」를 누르면 지금 도는 각에서 이어져요.": "While you operate it, line comes out at the value you set. When you press “Watch automatically”, it continues from the angle it is at now.",
+    "— 줄이 견디는 힘": "— line strength limit",
+    "을 넘어요": "is exceeded",
+    "손잡이를 조이면 용수철이 줄어들어 판 묶음을 더 세게 눌러요. 누르는 힘이 클수록 마찰이 커져요.": "When you tighten the knob, the spring is squeezed shorter and presses the plate stack harder. The bigger the pressing force, the bigger the friction.",
+    "반으로 자른 면은 살구색이에요. 주황 판은 서 있고 파란 판은 실패와 함께 돌아요. 앞쪽 반을 잘라 낸 실패와 손잡이 말고 용수철은 온전해요.": "The faces cut in half are apricot colored. The orange plates stay still and the blue plates turn with the spool. Except for the spool and knob with their front half cut away, the spring is whole.",
+    "서 있는 판과 도는 판 사이 마찰면이 세 겹이에요. 세 곳의 마찰이 함께 실패를 붙잡아요.": "There are three layers of friction faces between the still plates and the turning plates. The friction in all three places holds the spool together.",
+    "귀가 앞 테에 가리지 않게 실패의 앞 통·앞 테·감긴 줄을 파란 판 앞면 높이에서 잘라 냈어요(잘린 면은 살구색과 줄 색). 손잡이와 용수철도 떼어 내고 용수철이 누르는 힘을 초록 화살표로 그렸어요. 빨간 화살표는 줄이 실패를 돌리려는 힘, 파란 화살표는 마찰이 버티는 힘이에요.": "So that the front rim does not hide the ears, the front barrel, front rim, and wound line of the spool are cut away at the height of the front face of the blue plate (the cut faces are apricot and line colored). The knob and spring are removed too, and the pressing force of the spring is drawn as a green arrow. The red arrow is the force of the line trying to turn the spool, and the blue arrow is the force of friction holding it."
+  }
+}

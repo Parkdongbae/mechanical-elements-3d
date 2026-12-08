@@ -1,0 +1,86 @@
+{
+  "n": 142,
+  "text": {
+    "title": "Sun-following solar panels",
+    "where": "A large solar power plant",
+    "principle": "A worm gear slowly turns a long north-south shaft that holds many panels, so the panels face east in the morning and west in the evening and catch sunlight head-on.",
+    "easy": "A solar panel catches the most light when sunlight hits it head-on. So many panels are attached to one long shaft, and the shaft turns slowly so the panels face east in the morning, up at noon, and west in the evening. The motor on the middle post turns the worm many times, and the shaft turns a little. The control box works out where the sun is from the time of day.",
+    "parts": [
+      "Solar panel",
+      "Turning shaft",
+      "Worm and worm wheel",
+      "Motor",
+      "Control box",
+      "Post and shaft support"
+    ],
+    "aka": "Single-axis solar tracker, slew drive (worm turning device), torque tube",
+    "why": "If the panels are fixed, they catch sunlight at a slant in the morning and evening, so they get less light. If they turn to follow the sun, they catch it more head-on all day. When many panels are attached to one shaft, one motor can turn them all together, and a worm gear does not turn backward even when wind pushes on the panels.",
+    "ask": [
+      {
+        "q": "In the morning, which catches more light: a panel fixed flat or a panel tilted toward the east?",
+        "a": "The panel tilted toward the east. Sunlight hits it more head-on."
+      },
+      {
+        "q": "When the worm turns once, how far does the worm wheel turn?",
+        "a": "Only one tooth. This model has 36 teeth, so that is 10°."
+      }
+    ]
+  },
+  "stages": {
+    "해 따라가기": "Following the sun",
+    "아침에는 동쪽, 낮에는 위, 저녁에는 서쪽을 향하도록 긴 축이 천천히 돌아요.": "The long shaft turns slowly so the panels face east in the morning, up at noon, and west in the evening.",
+    "웜과 웜 바퀴": "Worm and worm wheel",
+    "모터가 웜을 여러 바퀴 돌려야 웜 바퀴와 축이 조금 돌아요. 가운데 판 두 장을 숨겼어요.": "The motor must turn the worm many times before the worm wheel and shaft turn a little. The two middle panels are hidden.",
+    "빛이 들어오는 각": "Angle of incoming light",
+    "파란 화살과 노란 화살이 겹칠수록 햇빛 줄이 판에 많이 닿아요. 「고정」을 눌러 비교해 보세요.": "The more the blue arrow and the yellow arrow overlap, the more sunlight lines reach the panel. Press “Fixed” to compare."
+  },
+  "controls": {
+    "시각 (아침 → 저녁)": "Time of day (morning → evening)",
+    "시": "o'clock",
+    "고정": "Fixed",
+    "따라감": "Following"
+  },
+  "tags": {
+    "돌림 장치": "Turning device",
+    "돌림 축": "Turning shaft",
+    "동쪽": "East",
+    "모터": "Motor",
+    "서쪽": "West",
+    "웜 바퀴": "Worm wheel",
+    "웜 받침": "Worm support",
+    "웜(나사 모양 기어)": "Worm (screw-shaped gear)",
+    "제어함": "Control box",
+    "태양광 판": "Solar panel",
+    "판이 향하는 쪽": "Direction panel faces",
+    "해": "Sun",
+    "햇빛이 오는 쪽": "Direction of sunlight"
+  },
+  "notes": {
+    "판 움직임": "Panel movement",
+    "해의 자리": "Sun position",
+    "판 각도": "Panel angle",
+    "판과 햇빛 사이 각": "Angle between panel and sunlight",
+    "판이 받는 빛": "Light the panel gets",
+    "평평하게 고정했다면": "If fixed flat",
+    "웜이 돈 바퀴(평평에서)": "Worm turns (from flat)"
+  },
+  "phrases": {
+    "해를 따라감": "Follows the sun",
+    "동쪽으로": "Toward east:",
+    "긴 축 하나를 돌려 판 여러 장이 함께 해를 향해요. 판이 해를 곧게 볼수록 빛을 많이 받아요.": "Turning one long shaft makes many panels face the sun together. The more squarely a panel faces the sun, the more light it gets.",
+    "판 4장으로 줄이고 하루를 9초로 줄였어요. 실제 판은 몇 분마다 조금씩 움직여요(「시각」 막대로 해를 옮길 때도 바로 따라오게 그렸어요). 웜과 바퀴는 크게, 짙은 파랑은 전지 판이에요.": "The model is cut to 4 panels and one day is shortened to 9 s. Real panels move a little every few minutes (when you move the sun with the “Time of day” bar, the panels follow right away). The worm and wheel are drawn large, and dark blue is the solar cell panel.",
+    "노란 공이 해예요. 실제 해는 아주 멀고 크지만 판 옆에 가까이·작게 그렸고 동서 높이만 따라가요. 노란 점은 햇빛이고, 해가 멀어 햇빛 줄은 나란해요. 받는 빛은 각도만으로 계산했어요(구름·공기·그림자 빼고).": "The yellow ball is the sun. The real sun is very far away and huge, but here it is drawn small and close to the panels, and it only follows the east-west height. The yellow dots are sunlight, and because the sun is far away, the sunlight lines are parallel. The light received is worked out from the angle only (clouds, air, and shadows left out).",
+    "밀대로 돌리거나 모터 하나로 여러 줄을 돌리는 것도 있어요. 아침·저녁에 옆 줄의 그림자를 피하는 동작은 뺐어요.": "Some trackers are turned by a push rod, or one motor turns several rows. The movement that avoids the shadow of the next row in the morning and evening is left out.",
+    "서쪽으로": "Toward west:",
+    "밤(해 없음)": "Night (no sun)",
+    "해 없음": "No sun",
+    "밤에는 해가 없는 동안 판이 평평을 지나 아침 쪽(동쪽)으로 돌아가 다음 날 해를 기다려요.": "At night, while there is no sun, the panels pass flat and turn back to the morning side (east) to wait for the sun the next day.",
+    "꼭대기": "Straight up",
+    "평평": "Flat",
+    "평평하게 고정": "Fixed flat",
+    "웜이 한 바퀴 돌면 웜 바퀴는 이 하나(10°)만큼 돌아요. 그래서 작은 모터로 긴 축을 돌려요. 웜의 나사산은 거의 눕혀져 있어, 바람이 판을 밀어도 마찰에 막혀 바퀴가 웜을 돌리지 못해요.": "When the worm turns once, the worm wheel turns by one tooth (10°). So a small motor can turn a long shaft. The thread of the worm is almost lying flat, so even if wind pushes the panels, friction blocks it and the wheel cannot turn the worm.",
+    "웜과 웜 바퀴가 보이게 돌림 장치 껍데기와 가운데 판 두 장·받침대를 치웠어요. 해 공도 숨기고 햇빛 줄은 먼 판 한 장 것만 그렸어요.": "To show the worm and worm wheel, the case of the turning device, the two middle panels, and the support are removed. The sun ball is hidden too, and sunlight lines are drawn for only one far panel.",
+    "햇빛 줄의 간격은 같은데, 판이 비스듬하면 줄이 판 위에서 넓게 퍼지고 바깥 줄은 판을 비켜 가요. 그래서 받는 빛이 사이 각의 cos 만큼으로 줄어요.": "The spacing of the sunlight lines stays the same, but when the panel is slanted, the lines spread wider on the panel and the outer lines miss it. So the light received shrinks by the cos of the angle between them.",
+    "축 끝에서 본 모습이에요. 앞 판 한 장의 햇빛 줄만 그렸고, 한낮에는 해 공이 화면 위로 벗어나요(노란 화살표가 해 쪽). 파란 화살표는 판 윗면에 곧게 선 방향, 노란 화살표는 해가 있는 쪽이에요. 밤에는 해와 노란 화살표를 숨겨요.": "This is the view from the end of the shaft. Sunlight lines are drawn for only one front panel, and at noon the sun ball goes off the top of the screen (the yellow arrow points toward the sun). The blue arrow points straight out from the top of the panel, and the yellow arrow points toward the sun. At night the sun and the yellow arrow are hidden."
+  }
+}

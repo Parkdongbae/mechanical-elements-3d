@@ -1,0 +1,89 @@
+{
+  "n": 139,
+  "text": {
+    "title": "Star wheels on a bottle filling line",
+    "where": "Bottle filling machines in drink factories",
+    "principle": "A screw sets the gaps between bottles. Then the star wheels and the filling carousel, which have the same pocket spacing and speed, turn together through gears and take the bottles one by one and pass them on.",
+    "easy": "In a drink factory, bottles come in a line without stopping. The screw spaces the bottles one gap apart, and the star wheel with pockets takes the bottles one by one, carries them around in a circle, and hands them to the carousel. While the carousel goes almost a full turn, the nozzles fill the bottles with drink. The two wheels have the same pocket spacing and speed, so the bottles do not bump.",
+    "parts": [
+      "Feed screw",
+      "Star wheels",
+      "Filling carousel and nozzles",
+      "Outer rail",
+      "Gears under the table",
+      "Main motor"
+    ],
+    "aka": "Star wheel, timing screw (infeed screw), filler, rotary filler",
+    "why": "If you pick up bottles one by one and put them down, you stop and start again and again, which is slow. Pocket wheels keep the bottles turning and hand them on without stopping, so you can fill many bottles quickly. If all the wheels are joined by gears, the timing never goes off.",
+    "ask": [
+      {
+        "q": "If the star wheel has 8 pockets and the carousel has 20 pockets, how many turns does the star wheel make while the carousel makes one turn?",
+        "a": "It turns 20 ÷ 8 = 2.5 turns. So the ratio of the teeth of the big gear (60 teeth) and the star wheel gear (24 teeth) is also 2.5."
+      },
+      {
+        "q": "Why does the space between the screw flights get wider toward the front?",
+        "a": "To spread the bottles, which come close together, apart by the pocket spacing of the star wheel."
+      }
+    ]
+  },
+  "stages": {
+    "병 채움 줄": "Bottle filling line",
+    "병이 나사 → 별 바퀴 → 회전대 → 별 바퀴 → 띠 차례로 넘어가요. 회전대를 도는 동안 음료가 채워져요.": "A bottle is passed on in this order: screw → star wheel → carousel → star wheel → belt. The drink is filled while it goes around the carousel.",
+    "넘겨주기": "Handing over",
+    "별 바퀴와 회전대의 홈이 넘김 점에서 딱 만나요. 두 바퀴의 홈 간격과 빠르기가 같아요.": "The pockets of the star wheel and the carousel meet exactly at the handoff point. The two wheels have the same pocket spacing and speed.",
+    "간격 벌리기": "Spreading the gaps",
+    "나사 날개 사이가 앞으로 갈수록 넓어져요. 붙어 오던 병이 한 칸씩 띄워져요.": "The space between the screw flights gets wider toward the front. Bottles that came touching are spaced one gap apart.",
+    "함께 도는 기어": "Gears turning together",
+    "큰 기어가 두 별 바퀴의 기어를 돌려요. 기어로 이어져 있어 박자가 늘 맞아요.": "The big gear turns the gears of the two star wheels. They are joined by gears, so the timing always matches."
+  },
+  "controls": {
+    "채움 양": "Fill amount",
+    "적게": "Little",
+    "반쯤": "Half",
+    "가득": "Full"
+  },
+  "tags": {
+    "간격 .24": "Gap .24",
+    "간격 .30": "Gap .30",
+    "나사 날개": "Screw flight",
+    "나사 모터": "Screw motor",
+    "내보내는 띠": "Outfeed belt",
+    "넘김 점": "Handoff point",
+    "넣는 나사": "Feed screw",
+    "모터 기어": "Motor gear",
+    "바깥 난간": "Outer rail",
+    "별 바퀴": "Star wheel",
+    "별 바퀴 기어": "Star wheel gear",
+    "별 바퀴의 홈": "Star wheel pocket",
+    "주 모터(기어 밑)": "Main motor (under gear)",
+    "채움 회전대": "Filling carousel",
+    "큰 기어(회전대)": "Big gear (carousel)",
+    "탱크": "Tank",
+    "회전대의 홈": "Carousel pocket"
+  },
+  "notes": {
+    "병 사이(넣는 줄)": "Gap between bottles (feed line)",
+    "병 사이(별 바퀴·회전대)": "Gap between bottles (star wheel, carousel)",
+    "별 바퀴": "Star wheel",
+    "회전대": "Carousel",
+    "채우는 중인 병": "Bottles being filled",
+    "채움 양": "Fill amount",
+    "색": "Colors"
+  },
+  "phrases": {
+    "칸, 한 칸에": "pockets, each",
+    "개": "bottles",
+    "가득 찼을 때 높이의": "Nozzle stops at",
+    "%에서 노즐이 멈춤": "% of the full height",
+    "나사가 병 간격을 맞추고, 홈 바퀴들이 병을 하나씩 받아 넘겨요. 회전대를 도는 동안 음료가 채워져요.": "The screw sets the gaps between bottles, and the pocket wheels take the bottles one by one and pass them on. The drink is filled while the bottles go around the carousel.",
+    "파랑 = 별 바퀴, 주황 판 = 회전대의 홈 판, 병 속 짙은 주황 = 채우는 음료, 흰 화살 무늬 = 띠가 가는 쪽, 살구색 = 병의 잘린 면": "Blue = star wheel, orange plate = pocket plate of the carousel, dark orange inside the bottle = the drink being filled, white arrow pattern = the way the belt goes, apricot = cut face of the bottle",
+    "병은 앞쪽 반을 잘라 속이 보이게 했어요(옅은 주황 = 음료의 잘린 면). 노즐은 내려오지 않고 입구 위에서 붓게 그렸어요. 뚜껑 닫기와 센서는 뺐어요.": "The front half of each bottle is cut away so you can see inside (light orange = cut face of the drink). The nozzle does not come down but is drawn pouring from above the mouth. The capping and the sensors are left out.",
+    "아주 느리게 그렸어요(병 하나에 2.5초). 끝으로 나간 병은 사라지고 앞에서 새 병이 나와요. 넣는 띠는 병보다 조금 빨라 병 밑에서 미끄러져요. 채움 양을 바꾸면 이미 채운 병의 높이도 함께 바뀌게 그렸어요.": "It is drawn very slow (2.5 s for one bottle). A bottle that leaves at the end disappears, and a new bottle comes out at the front. The feed belt is a little faster than the bottles, so it slides under them. If you change the fill amount, the level in bottles that are already filled changes too.",
+    "탱크·기둥·노즐 속은 보이지 않아요. 음료는 공급 관에서 이음 고리와 탱크를 지나 살 관과 노즐로 가요.": "You cannot see inside the tank, the column, and the nozzles. The drink goes from the supply pipe through the rotary joint and the tank to the spoke pipes and the nozzles.",
+    "두 바퀴의 홈 간격이 같고 넘김 점에서 빠르기도 같아요. 그래서 병이 멈추지 않고 옮겨 가요.": "The two wheels have the same pocket spacing, and the same speed at the handoff point. So the bottle moves across without stopping.",
+    "나사 날개 사이가 점점 넓어져 병을 한 칸씩 띄워요. 나사 한 바퀴에 병이 하나씩 나가요.": "The space between the screw flights gets wider little by little and spaces the bottles one gap apart. One bottle goes out for each turn of the screw.",
+    "뒤쪽 내보내는 줄의 병은 앞줄의 간격 이름표와 헷갈려 이 그림에서는 숨겼어요. 탱크·기둥·노즐 속은 보이지 않아요.": "The bottles on the outfeed line at the back could be confused with the gap labels of the front line, so they are hidden in this picture. You cannot see inside the tank, the column, and the nozzles.",
+    "큰 기어 60개 이와 별 바퀴 기어 24개 이의 비는 회전대 20칸과 별 바퀴 8칸의 비와 같아요.": "The ratio of the big gear's 60 teeth to the star wheel gear's 24 teeth is the same as the ratio of the carousel's 20 pockets to the star wheel's 8 pockets.",
+    "탁자 밑 기어가 보이게 탁자와 그 위의 병·바퀴·나사·난간·공급 관을 모두 치우고 위에서 내려다봐요. 큰 기어와 별 바퀴 기어는 서로 반대로 돌아요. 주 모터는 작은 기어 바로 밑이라 가려져요(지시선은 기어를 뚫고 올라온 모터 축에 닿아요).": "So you can see the gears under the table, the table and the bottles, wheels, screw, rails, and supply pipe on it are all removed, and you look down from above. The big gear and the star wheel gear turn opposite ways. The main motor is right under the small gear, so it is hidden (the label line reaches the motor shaft that comes up through the gear)."
+  }
+}
