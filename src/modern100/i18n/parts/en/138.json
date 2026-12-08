@@ -98,6 +98,7 @@
     "파란 굽은 화살표는 위팔 1, 주황 굽은 화살표는 위팔 2 가 도는 쪽, 초록 곧은 화살표는 손목이 가는 쪽이에요.": "The blue curved arrow shows the way upper arm 1 turns, the orange curved arrow shows the way upper arm 2 turns, and the green straight arrow shows the way the wrist goes.",
     "공정실 받침 핀 위에 그대로 있어요": "Still resting on the support pins in the process chamber",
     "크기가 같은 두 기어가 맞물려 두 앞팔이 똑같은 각으로 기울어요. 그래서 손목판이 비틀리지 않아요.": "Two gears of the same size mesh, so the two forearms tilt by the same angle. So the wrist plate does not twist.",
-    "카메라가 손목을 따라가요. 웨이퍼는 기어가 보이도록 숨겼어요. 두 기어는 크기가 같고 서로 반 칸 어긋나게 맞물려 있어요.": "The camera follows the wrist. The wafer is hidden so you can see the gears. The two gears are the same size and mesh shifted by half a space."
+    "카메라가 손목을 따라가요. 웨이퍼는 기어가 보이도록 숨겼어요. 두 기어는 크기가 같고 서로 반 칸 어긋나게 맞물려 있어요.": "The camera follows the wrist. The wafer is hidden so you can see the gears. The two gears are the same size and mesh shifted by half a space.",
+    "출입실 받침 핀 위에 그대로 있어요": "Still resting on the support pins in the load lock"
   }
 }
