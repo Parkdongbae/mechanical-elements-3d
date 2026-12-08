@@ -1,0 +1,613 @@
+# 310 세 다리 중력 탈진기 — 팔레트 A·B 를 들어 올리는 일은 바퀴 가운데 가까이의 「들기 핀」 셋이 하고,
+# 바퀴를 세우는 일은 두 팔에 붙은 멈춤 D·E 가 다리 끝을 막아서 한다(들기와 멈춤이 다른 곳).
+# 바퀴가 돌면 핀이 오른팔의 팔레트 A 를 밀어 팔을 바깥으로 조금 들고, 그 팔의 멈춤 E 에 다리 끝이 걸려 바퀴가 선다.
+# 진자가 그 팔의 박자 핀을 밀어 더 들면 E 가 비켜나 바퀴가 풀리고(60° 툭), 이번엔 반대 팔이 핀에 들려 D 에 다리가 걸린다.
+# 진자가 돌아올 때 들렸던 팔이 진자에 얹혀 쉼 핀까지 내려가며 무게로 진자를 민다. 한 번 오갈 때 다리 하나(120°).
+# 설계표: docs/mm507-sheets/310.md (진자 각만 시간표, 팔 각·바퀴 각은 닿는 데서)
+# 층(틀 앞면에서 앞으로): 틀(도르래는 틀 안) → 기둥 → 바퀴(가운데 원판 + 다리 셋, 멈춤 D·E 도 이 층) →
+#   들기 핀 층(바퀴 앞면에 선 핀 셋, 두 팔의 판, 팔레트 A·B) → 진자(7칸 빔). 두 팔은 판이 앞, 멈춤이 뒤로 튀어나온 두 층 부품.
+# 받침: 11×15 틀을 세우고 가운데 15칸 빔 기둥. 진자 축 = 윗변 6번, 두 팔 축 = 윗변 5번·7번, 쉼 핀 = 기둥 14번, 바퀴 축 = 기둥 7번.
+import math
+from functools import lru_cache
+
+import shapely
+from shapely import affinity
+
+import common as CM
+import parts as P
+from draw import *  # noqa: F401,F403
+
+NO = 310
+NAME = "세 다리 중력 탈진기"
+
+O = (40.0, 48.0)
+S = (40.0, 112.0)
+CB, CA = (32.0, 112.0), (48.0, 112.0)    # 왼팔(B·D) 축, 오른팔(A·E) 축
+REST = (40.0, 104.0)
+PIN_R = 2.4
+NL = 3
+STEP = 360.0 / NL           # 120°
+HALF = STEP / 2             # 60°
+RL = 34.0                   # 다리 끝 반지름
+LEG_W = 7.0
+NUB_R, NUB_H = 1.8, 2.0     # 다리 끝 갈고리(둥근 혹): 반지름, 시계 방향으로 솟은 높이
+HUB_R = 17.0
+RP, LP_R, LP_H = 11.0, 2.5, 7.0     # 들기 핀: 원 반지름, 핀 반지름, 높이
+LEG0 = 4.0                  # E 잠김 때 다리 0 의 각
+PIN0 = -20.0                # 그때 들기 핀 0 의 각(A 를 받침)
+BL = 2.5                    # 핀이 팔을 드는 각
+DU = 2.5                    # 진자가 더 들어야 풀리는 각
+STOP_W, STOP_EXT = 4.0, 4.0  # 멈춤 두께, 바깥쪽으로 더 뻗은 각
+PAL_T = 4.0                 # 팔레트 두께
+HUB = 4.8
+PIN_DROP, PIN_X = 16.0, 6.3
+PEND_L, ROD_W = 48.0, 7.2
+AMP = 8.0
+ARM_W = 7.0
+
+
+def pol(r, deg, c=(0.0, 0.0)):
+    return (c[0] + r * math.cos(math.radians(deg)), c[1] + r * math.sin(math.radians(deg)))
+
+
+def _ang(p, c=(0.0, 0.0)):
+    return math.degrees(math.atan2(p[1] - c[1], p[0] - c[0]))
+
+
+def psi_of(t):
+    return AMP * math.sin(math.pi * t)
+
+
+def _r(p, deg, c=(0.0, 0.0)):
+    x, y = p[0] - c[0], p[1] - c[1]
+    a = math.radians(deg)
+    return (c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a))
+
+
+# ═════════════ 바퀴(가운데 원점) — 시계 방향으로 돎 ═════════════
+@lru_cache(None)
+def leg_local():
+    """다리 하나(+x 방향): 막대 + 끝의 갈고리(시계 방향 쪽 = −y 로 솟음)"""
+    bar = box(HUB_R - 4.0, -LEG_W / 2, RL, LEG_W / 2)
+    q = (RL - NUB_R, -LEG_W / 2 - NUB_H + NUB_R)
+    nub = unary_union([Point(*q).buffer(NUB_R, 48), box(q[0] - NUB_R, q[1], RL, -LEG_W / 2 + 0.5)])
+    return unary_union([bar, nub])
+
+
+@lru_cache(None)
+def wheel_base():
+    """원판 + 다리 셋(φ = 0: 다리 0 이 LEG0)"""
+    g = [Point(0, 0).buffer(HUB_R, 120)] + [rot(leg_local(), LEG0 - STEP * k, 0, 0) for k in range(NL)]
+    return unary_union(g).buffer(1.0, 16).buffer(-1.0, 16)
+
+
+@lru_cache(None)
+def lift_pins():
+    return unary_union([Point(*pol(RP, PIN0 + STEP * k)).buffer(LP_R, 48) for k in range(NL)])
+
+
+def wheel_plan():
+    return wheel_base().difference(P.cross_hole())
+
+
+def nub_corner(phi):
+    """φ 에서 갈고리 둥근 혹의 중심들(세계)"""
+    return [mv(Point(*_r((RL - NUB_R, -LEG_W / 2 - NUB_H + NUB_R), LEG0 - STEP * k + phi)), *O).coords[0] for k in range(NL)]
+
+
+# ═════════════ 팔 ═════════════
+def _arc(c, r, a0, a1, n=16):
+    return [pol(r, a0 + (a1 - a0) * i / n, c) for i in range(n + 1)]
+
+
+def stop_lockpose(C, Q, s, inward):
+    """잠김 자세 멈춤: C 중심 원호가 갈고리 혹(중심 Q)에 닿음 — 닿는 점에서 안쪽으로 DU, 바깥으로 STOP_EXT"""
+    rho = math.dist(C, Q) + (-NUB_R if inward else NUB_R)
+    a0 = _ang(Q, C)
+    lock = _arc(C, rho, a0 - s * DU, a0 + s * STOP_EXT)
+    r2 = rho - STOP_W if inward else rho + STOP_W
+    back = _arc(C, r2, a0 + s * STOP_EXT, a0 - s * DU + s * 2.0)
+    return Polygon(lock + back).buffer(0), LineString(_arc(C, rho, a0 - s * DU, a0))
+
+
+def pallet_lockpose(pc, n, tin):
+    """핀(중심 pc)이 닿는 면: 법선 n(면 → 핀), 핀이 들어오는 쪽 tin. (팔레트, 면 선)"""
+    f0 = (pc[0] - LP_R * n[0], pc[1] - LP_R * n[1])
+    a = (f0[0] - 1.5 * tin[0], f0[1] - 1.5 * tin[1])
+    b = (f0[0] + 5.5 * tin[0], f0[1] + 5.5 * tin[1])
+    bb = (b[0] - PAL_T * n[0], b[1] - PAL_T * n[1])
+    ab = (a[0] - PAL_T * n[0], a[1] - PAL_T * n[1])
+    return Polygon([a, b, bb, ab]), LineString([a, b])
+
+
+ARM_S = {"A": +1, "B": -1}
+ARM_C = {"A": CA, "B": CB}
+
+
+@lru_cache(None)
+def arm_parts(which):
+    """{'L2': 멈춤, 'L3': 판(팔레트 포함)}, 팔레트, 멈춤 잠금면, 팔레트 면, 박자 핀 자리 — 쉼 자세(β = 0) 세계 좌표"""
+    if which == "A":       # 오른팔: φ = 0 에서 E 가 다리 0 을, A 가 핀 0 을
+        C, s, side, phi = CA, +1, +1, 0.0
+        nub = nub_corner(phi)[0]
+        pc = mv(Point(*pol(RP, PIN0 + phi)), *O).coords[0]
+        n, tin = (-0.6, 0.8), (0.8, 0.6)
+        inward = False
+    else:                  # 왼팔: φ = −60 에서 D 가 다리 2 를, B 가 핀 2 를
+        C, s, side, phi = CB, -1, -1, -HALF
+        nub = nub_corner(phi)[1]
+        pc = mv(Point(*pol(RP, PIN0 + 2 * STEP + phi)), *O).coords[0]
+        n, tin = (0.6, -0.8), (-0.8, -0.6)
+        inward = True
+    stop, lock = stop_lockpose(C, nub, s, inward)
+    pal, face = pallet_lockpose(pc, n, tin)
+    stop, lock, pal, face = (rot(g, -s * BL, *C) for g in (stop, lock, pal, face))
+    pin = (S[0] + side * PIN_X, C[1] - PIN_DROP)
+    hub = Point(*C).buffer(HUB, 48)
+    leg = unary_union([hub, Point(*pin).buffer(HUB, 48), LineString([C, pin]).buffer(3.0, 16)])
+    pad = Point(REST[0] + side * (PIN_R + 2.5), REST[1]).buffer(2.5, 32)
+    sc = stop.centroid.coords[0]
+    pb = pal.centroid.coords[0]
+    mid = (C[0] + side * 14.0, C[1] - 16.0)
+    plate = unary_union([LineString([C, mid, sc]).buffer(ARM_W / 2, 16), LineString([sc, pb]).buffer(3.2, 16),
+                         stop.buffer(1.2, 16)])
+    plate = plate.difference(Point(*O).buffer(RP + LP_R + 1.5, 90))     # 판은 들기 핀이 지나는 고리 밖으로
+    L3 = unary_union([plate, leg, pad, pal]).buffer(0.8, 16).buffer(-0.8, 16).union(pal)
+    return {"L2": stop, "L3": L3}, pal, lock, face, pin
+
+
+def arm_plan(which):
+    lay, _, _, _, pin = arm_parts(which)
+    return lay["L3"].difference(P.round_hole(*ARM_C[which])).difference(P.round_hole(*pin))
+
+
+def arm_world(which, beta, g):
+    return rot(g, ARM_S[which] * beta, *ARM_C[which])
+
+
+def wheel_world(phi, g):
+    return mv(rot(g, phi, 0, 0), *O)
+
+
+def rod0():
+    return LineString([S, (S[0], S[1] - PEND_L)]).buffer(ROD_W / 2, 24)
+
+
+# ═════════════ 움직임 계산(중력 탈진기 공통 — 309 와 같은 방식, 층마다) ═════════════
+def _M(deg, c):
+    a = math.radians(deg)
+    ca, sa = math.cos(a), math.sin(a)
+    return (ca, -sa, sa, ca, c[0] - ca * c[0] + sa * c[1], c[1] - sa * c[0] - ca * c[1])
+
+
+def _mul(m2, m1):
+    a2, b2, d2, e2, x2, y2 = m2
+    a1, b1, d1, e1, x1, y1 = m1
+    return (a2 * a1 + b2 * d1, a2 * b1 + b2 * e1, d2 * a1 + e2 * d1, d2 * b1 + e2 * e1,
+            a2 * x1 + b2 * y1 + x2, d2 * x1 + e2 * y1 + y2)
+
+
+def _tf(g, m):
+    a, b, d, e, x, y = m
+    return affinity.affine_transform(g, [a, b, d, e, x, y])
+
+
+class Model:
+    DIR = -1
+    G = 2.5
+    SC = 0.05
+
+    def __init__(self):
+        self.arms = ["A", "B"]
+        self.wl = {"L2": Polygon(wheel_base().exterior), "L3": lift_pins()}
+        for g in self.wl.values():
+            shapely.prepare(g)
+        self.core = {k: arm_parts(k)[0] for k in self.arms}
+        self.pins = {k: Point(*arm_parts(k)[4]).buffer(PIN_R, 32) for k in self.arms}
+        self.rest = Point(*REST).buffer(PIN_R, 32)
+        shapely.prepare(self.rest)
+        self.pads = {k: arm_parts(k)[0]["L3"].intersection(Point(*REST).buffer(12.0, 32)) for k in self.arms}
+        self.rod = rod0()
+        shapely.prepare(self.rod)
+
+    def hit_wheel(self, k, beta, phi):
+        m = _mul(_M(-phi, (0, 0)), _mul((1, 0, 0, 1, -O[0], -O[1]), _M(ARM_S[k] * beta, ARM_C[k])))
+        return any(shapely.intersects(self.wl[L], _tf(g, m)) for L, g in self.core[k].items())
+
+    def hit_pend(self, k, beta, psi):
+        m = _mul(_M(-psi, S), _M(ARM_S[k] * beta, ARM_C[k]))
+        return shapely.intersects(self.rod, _tf(self.pins[k], m))
+
+    def hit_rest(self, k, beta):
+        return shapely.intersects(self.rest, _tf(self.pads[k], _M(ARM_S[k] * beta, ARM_C[k])))
+
+    def blocked_down(self, k, beta, phi, psi):
+        return self.hit_wheel(k, beta, phi) or self.hit_pend(k, beta, psi) or self.hit_rest(k, beta)
+
+    def settle_arm(self, k, beta, phi, psi):
+        if self.hit_pend(k, beta, psi):
+            lo, hi = beta, beta + 0.2
+            while self.hit_pend(k, hi, psi):
+                lo, hi = hi, hi + 0.5
+            for _ in range(20):
+                m = (lo + hi) / 2
+                if self.hit_pend(k, m, psi):
+                    lo = m
+                else:
+                    hi = m
+            return hi, "pend"
+        lo, d = beta, 0.0
+        while d < 3.0:
+            d += 0.1
+            if self.blocked_down(k, beta - d, phi, psi):
+                hi = beta - d
+                for _ in range(20):
+                    m = (lo + hi) / 2
+                    if self.blocked_down(k, m, phi, psi):
+                        hi = m
+                    else:
+                        lo = m
+                if self.hit_pend(k, lo - 0.02, psi):
+                    return lo, "pend"
+                return lo, ("rest" if self.hit_rest(k, lo - 0.02) else "wheel")
+            lo = beta - d
+        return lo, "fall"
+
+    def try_wheel(self, phi_new, phi_old, betas):
+        nb = dict(betas)
+        lim = self.G * abs(phi_new - phi_old) + 0.02
+        for k in self.arms:
+            if self.hit_wheel(k, nb[k], phi_new):
+                if self.hit_wheel(k, nb[k] + lim, phi_new):
+                    return None, k
+                lo, hi = nb[k], nb[k] + lim
+                for _ in range(16):
+                    m = (lo + hi) / 2
+                    if self.hit_wheel(k, m, phi_new):
+                        lo = m
+                    else:
+                        hi = m
+                nb[k] = hi
+        return nb, None
+
+    def advance(self, phi, betas, max_adv):
+        d = 0.0
+        while d < max_adv - 1e-9:
+            step = min(self.SC if d > 0 else self.SC, max_adv - d)
+            nb, who = self.try_wheel(phi + self.DIR * (d + step), phi + self.DIR * d, betas)
+            if nb is None:
+                lo, hi, nb_lo = 0.0, step, None
+                for _ in range(10):
+                    m = (lo + hi) / 2
+                    nb2, _ = self.try_wheel(phi + self.DIR * (d + m), phi + self.DIR * d, betas)
+                    if nb2 is None:
+                        hi = m
+                    else:
+                        lo, nb_lo = m, nb2
+                if nb_lo is not None:
+                    betas = nb_lo
+                    d += lo
+                return phi + self.DIR * d, betas, who, False
+            betas = nb
+            d += step
+        return phi + self.DIR * d, betas, None, True
+
+    def run(self, phi0, t1=4.6, dt=0.004):
+        betas = {k: 0.0 for k in self.arms}
+        phi = phi0
+        rows, runaway = [], False
+        t = 0.0
+        while t <= t1 + 1e-9:
+            psi = psi_of(t)
+            how = {}
+            for k in self.arms:
+                betas[k], how[k] = self.settle_arm(k, betas[k], phi, psi)
+            phi, betas, who, ran = self.advance(phi, betas, STEP)
+            runaway |= ran
+            rows.append((round(t, 6), psi, phi, dict(betas), who, how))
+            t += dt
+        return rows, False, runaway
+
+
+@lru_cache(None)
+def simulate():
+    rows, jam, run = Model().run(25.0)
+    return tuple(rows), jam, run
+
+
+def events():
+    rows, _, _ = simulate()
+    sec = [r for r in rows if 2.0 - 1e-9 <= r[0] <= 4.0 + 1e-9]
+    drops = []
+    for i in range(1, len(sec)):
+        d = abs(sec[i][2] - sec[i - 1][2])
+        if d > 3.0:
+            drops.append(dict(t=sec[i][0], psi=sec[i][1], drop=d, phi=sec[i][2], who=sec[i][4], b=sec[i][3], b0=sec[i - 1][3]))
+    locks = []
+    for dr in drops:
+        nxt = next((x for x in drops if x["t"] > dr["t"]), None)
+        seg = [r for r in sec if r[0] >= dr["t"] and (nxt is None or r[0] < nxt["t"] - 0.02)]
+        phis = [r[2] for r in seg]
+        full = [r[2] for r in sec if r[0] >= dr["t"] and (nxt is None or r[0] < nxt["t"])]
+        locks.append(dict(who=dr["who"], spread=max(phis) - min(phis), edge=max(full) - min(full)))
+    ride = {}
+    for k in ("A", "B"):
+        pend = [r for r in sec if r[5][k] == "pend"]
+        if pend:
+            first = pend[0]
+            top = max(pend, key=lambda r: r[3][k])
+            low = next((r for r in sec if r[0] > top[0] and r[5][k] != "pend"), None)
+            ride[k] = dict(psi_pick=first[1], beta_pick=first[3][k], beta_max=top[3][k],
+                           beta_end=low[3][k] if low else None, psi_end=low[1] if low else None)
+    return drops, locks, ride
+
+
+# ═════════════ 레고·조립 ═════════════
+def _wheel_make():
+    return CM.layers([(wheel_plan(), 0, T), (lift_pins(), T, T + LP_H)])
+
+
+GAP = 0.8           # 팔 판 뒷면 ~ 바퀴 앞면 틈(허브 뒤 혹이 부시에 닿아 띄움)
+
+
+def _arm_make(k):
+    lay, _, _, _, pin = arm_parts(k)
+    boss = Point(*ARM_C[k]).buffer(HUB - 0.4, 48)
+    body = CM.layers([(lay["L3"], 0, T - GAP), (boss, T - GAP, T), (lay["L2"], T - GAP, 2 * T - 0.3)])
+    holes = unary_union([P.round_hole(*ARM_C[k]), P.round_hole(*pin)])
+    return body - CM.prism(holes, -1.0, 2 * T + 1.0)
+
+
+PARTS = [
+    dict(file=f"{NO}-three-leg-wheel.stl", label="세 다리 바퀴(들기 핀 3)", count=1, make=_wheel_make, probe=None),
+    dict(file=f"{NO}-arm-right.stl", label="오른팔(팔레트 A + 멈춤 E)", count=1, make=lambda: _arm_make("A"), probe=None),
+    dict(file=f"{NO}-arm-left.stl", label="왼팔(팔레트 B + 멈춤 D)", count=1, make=lambda: _arm_make("B"), probe=None),
+]
+
+GUIDE = dict(
+    principle=("세 다리 바퀴의 가운데 가까이에 들기 핀 셋이 있어요. 바퀴가 돌면 핀이 한쪽 팔의 팔레트를 밀어 그 무거운 팔을 바깥으로 조금 들어 올리고, "
+               "곧바로 그 팔의 멈춤(E 또는 D)에 다리 끝이 걸려 바퀴가 멈춰요. 진자가 그 팔을 더 밀면 멈춤이 비켜나 바퀴가 60° 툭 돌고, 이번엔 반대 팔이 들려 걸려요. "
+               "진자가 돌아올 때 들려 있던 팔이 진자에 얹혀 함께 내려가며 제 무게로 진자를 밀어요. 들기(가운데 핀)와 멈춤(다리 끝)이 다른 곳에서 일어나요."),
+    lego=[("frame11x15", 1, "세운 받침"), ("beam15", 1, "가운데 기둥"), ("axle4", 1, "바퀴 축"), ("axle5", 2, "두 팔 축"), ("axle6", 1, "진자 축"),
+          ("bush", 9), ("pin", 4, "기둥 아래·고무줄 걸이·박자 핀 2"), ("pin3", 1, "쉼 핀"), ("beam7", 1, "진자"),
+          ("band_yellow", 1, "바퀴를 돌리는 힘")],
+    buy=[("50 g 고리 추", "1개(진자 추)"), ("끈", "30 cm")],
+    steps=[
+        "11×15 틀(하늘색)을 긴 변이 세로가 되게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~11번. 15칸 빔(검정)을 틀 앞 가운데에 세로로 대고 1번 구멍을 아랫변 6번에 핀(검정)으로 꽂아요. 빔 구멍은 아래부터 1~15번.",
+        "4칸 축(검정)을 뒤에서 부시(연회색) → 901 큰 도르래(틀 안 빈칸) → 기둥 7번 → 세 다리 바퀴(핀이 앞) 차례로 꽂아요. 다리 끝 갈고리가 시계 방향 쪽에 오게 끼워요. 기둥 14번에 3칸 핀(파랑)을 앞으로 꽂아 쉼 핀으로 써요.",
+        "5칸 축(연회색)을 뒤에서 틀 윗변 7번 → 부시 2개 → 오른팔(판이 앞, 멈춤 E 가 뒤로 튀어나오게) → 부시 차례로 꽂아요. 왼팔은 윗변 5번에 똑같이. 두 팔 다리 아래 구멍에 핀(검정)을 앞으로 꽂아 박자 핀으로 써요.",
+        "6칸 축(빨강)을 뒤에서 틀 윗변 6번 → 기둥 15번 → (빈칸 둘) → 7칸 빔(하늘색) 1번 구멍 → 부시 차례로 꽂아 진자를 매달아요. 7칸 빔이 두 박자 핀 사이로 지나요. 7번 구멍에 50 g 추를 걸어요.",
+        "끈을 도르래에 묶어 앞에서 볼 때 반시계로 3바퀴 감고(끈이 도르래 왼쪽에서 위로), 끝을 노랑 고무줄에 묶어 윗변 2번 구멍에 뒤로 꽂은 핀에 걸어요. 진자를 흔들어 핀이 팔을 들고, 멈춤이 다리를 막는 것을 봐요.",
+    ],
+    ask=["바퀴를 세우는 곳(다리 끝)과 팔을 드는 곳(가운데 핀)이 왜 떨어져 있을까요? 핀이 가운데 가까이 있으면 무엇이 좋을까요?",
+         "진자가 한 번 오갈 때 바퀴는 몇 도 도나요? 다리가 셋인 것과 견줘 봐요."],
+    note="세 다리 바퀴는 원판을 바닥에 두고 들기 핀이 위로 서게 뽑아요. 두 팔은 판(앞면)을 바닥에 두면 멈춤과 허브 뒤 혹(0.8 mm)이 위로 서서 지지대가 필요 없어요. 혹 덕분에 팔 판이 바퀴 앞면에서 0.8 mm 떨어져요.",
+    common=["901"],
+    simplify=["판화의 바퀴와 핀은 아주 작아요. 다리 끝 반지름 34 mm, 핀 원 반지름 11 mm 로 키웠어요(판화는 다리가 핀 원의 3.5배쯤, 여기도 3배).",
+              "책의 긴 팔은 진자 막대의 깃에 아래 끝이 닿아요. 레고 진자는 짧아서, 팔 위쪽(팔 축 16 mm 아래)의 박자 핀이 진자 막대 옆에 닿게 했어요(진자 각과 팔 각의 관계는 같아요).",
+              "판화의 진자는 바퀴 축 뒤를 지나 막대에 세로 구멍이 있어요. 여기서는 진자를 맨 앞에 두어 구멍이 필요 없어요.",
+              "판화에 없는 쉼 핀을 더했고, 책의 태엽 대신 도르래에 감은 끈을 고무줄이 당겨요.",
+              "진자 흔들림은 ±8° 로 책(±5°)보다 크게 잡았어요(레고 구멍의 헐거움에도 잠김이 남게)."],
+)
+
+
+# ═════════════ 그림 ═════════════
+def _stand(f, num=True):
+    fr, bot, left, right, top = frame(11, 15, 0, 0)
+    f.lego(fr, "frame11x15", 0.3, 0.8, dash="4 2")
+    if num:
+        hole_numbers(f, top, dy=6.2)
+    g, pts = beam(15, 40, 0, 90)
+    f.lego(g, "beam15", 0.5, 0.9)
+    if num:
+        hole_numbers(f, pts, dx=-6.8, dy=-1.2, every=2)
+
+
+def _scene(f, row, title):
+    t, psi, phi, betas, _, _ = row
+    _stand(f)
+    ox, oy = O
+    f.path(Point(ox, oy).buffer(16, 64), "none", LC.PRINT_STROKE, 1.0, dash="3 2")
+    f.polyline([(ox - 14.3, oy), (ox - 14.3, 84), (8, 112)], C["ink"], 1.0, dash="4 2")
+    f.lego(LineString([(ox - 14.3, 86), (8, 110)]).buffer(1.3), "band_yellow", 1.0, 0.6)
+    f.pin(8, 112)
+    for k in ("A", "B"):
+        f.printed(arm_world(k, betas[k], arm_parts(k)[0]["L2"]), 0.9, "hp")
+    f.printed(wheel_world(phi, wheel_plan()), 0.85)
+    f.axle(ox, oy, phi, key="axle4")
+    for k in ("A", "B"):
+        f.printed(arm_world(k, betas[k], arm_plan(k)), 0.55, "hp2", sw=1.0)
+    f.printed(wheel_world(phi, lift_pins()), 1.0, "hp")
+    f.pin(*REST, "pin3")
+    g, _ = beam(7, 0, 0, -90)
+    f.lego(mv(rot(g, psi, 0, 0), *S), "beam7", 0.75, 0.9)
+    for k in ("A", "B"):
+        pc = rot(Point(*arm_parts(k)[4]), ARM_S[k] * betas[k], *ARM_C[k])
+        f.pin(pc.x, pc.y)
+        f.axle(*ARM_C[k], 0, key="axle5")
+    bob = pol(PEND_L, -90 + psi, S)
+    f.line(bob[0], bob[1], bob[0], bob[1] - 8, "dim")
+    f.path(box(bob[0] - 9, bob[1] - 40, bob[0] + 9, bob[1] - 8).buffer(2), "#9ca3af", "#374151", 1.0, op=0.6)
+    f.text(bob[0], bob[1] - 26, "50 g", "n")
+    f.axle(*S, psi, key="axle6")
+    X, _ = f.xy(40, 0)
+    f.text(X, f.oy + f.s * 14, title, "t", px=True)
+
+
+def _chart(f, x0, y0, w, h):
+    rows, _, _ = simulate()
+    sec = [r for r in rows if 2.0 - 1e-9 <= r[0] <= 4.0 + 1e-9]
+    ph0 = sec[0][2]
+    f.raw(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="#f8fafc" stroke="#cbd5e1"/>')
+    mid = y0 + h * 0.5
+    sx = w / 2.0
+    pts = " ".join(f"{x0 + (r[0] - 2) * sx:.1f},{mid - r[1] / AMP * h * 0.42:.1f}" for r in sec[::4])
+    f.raw(f'<polyline points="{pts}" fill="none" stroke="#64748b" stroke-width="1.4"/>')
+    bmax = max(max(r[3].values()) for r in sec)
+    for k, col in (("A", C["red"]), ("B", C["blue"])):
+        pts = " ".join(f"{x0 + (r[0] - 2) * sx:.1f},{y0 + h - 6 - r[3][k] / bmax * h * 0.45:.1f}" for r in sec[::3])
+        f.raw(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="1.3" stroke-dasharray="4 2"/>')
+    sy = (h - 16) / (STEP + 8)
+    pts = " ".join(f"{x0 + (r[0] - 2) * sx:.1f},{y0 + 8 + (ph0 - r[2] + 4) * sy * 0.5:.1f}" for r in sec[::2])
+    f.raw(f'<polyline points="{pts}" fill="none" stroke="{LC.PRINT_STROKE}" stroke-width="2"/>')
+    f.text(x0, y0 - 8, f"회색: 진자 각(±{AMP:.0f}°)  주황: 바퀴가 나아간 각(한 번 오갈 때 {STEP:.0f}°, 아래로 갈수록 나아감)  "
+           f"빨강·파랑 점선: 오른팔·왼팔이 들린 각(최대 {bmax:.1f}°)", "s", "start", px=True)
+    f.text(x0 + w / 2, y0 + h + 14, "시간(진자가 한 번 오가는 동안)", "s", px=True)
+
+
+def draw():
+    out = []
+    drops, locks, ride = events()
+    rows, _, _ = simulate()
+    f = Fig(880, 700)
+    f.text(20, 32, f"{NO} 세 다리 바퀴 + 오른팔(A·E) + 왼팔(B·D) — 1개씩 뽑기", "h", "start", px=True)
+    f.at(130, 220, 2.4)
+    f.printed(wheel_plan())
+    f.printed(lift_pins(), 1.0, "hp2")
+    cross_mark(f, 0, 0)
+    f.dimension(-RL, -RL - 8, RL, -RL - 8, f"다리 끝 지름 {2 * RL:.0f}", (0, -8))
+    f.text(130, 75, f"다리 3, 끝에 갈고리(시계 방향 쪽)", "s", px=True)
+    f.label(*pol(RP, PIN0 + 2 * STEP), -30, -50, f"들기 핀 3(지름 {2 * LP_R:.0f}, 높이 {LP_H:.0f})", "start", "s")
+    for k, px in (("B", 260), ("A", 450)):
+        g = arm_plan(k)
+        lay, pal, lock, face, pin = arm_parts(k)
+        x0, y0, x1, y1 = g.union(lay["L2"]).bounds
+        sc = 2.25
+        f.at(px - sc * x0, 70 + sc * y1, sc)
+        f.printed(g, 0.8, "hp2" if k == "A" else "hp")
+        f.printed(lay["L2"], 1.0, "hp", sw=1.4)
+        f.polyline(list(lock.coords), C["red"], 2.6)
+        f.polyline(list(face.coords), C["blue"], 2.6)
+        round_mark(f, *ARM_C[k])
+        round_mark(f, *pin)
+        X, Y = f.xy((x0 + x1) / 2, y1)
+        f.text(X, Y - 10, "오른팔(A·E)" if k == "A" else "왼팔(B·D)", "t", px=True)
+        sx, sy_ = lay["L2"].centroid.coords[0]
+        px_, py_ = pal.centroid.coords[0]
+        if k == "A":
+            f.label(sx, sy_, sx + 2, sy_ - 13, "멈춤 E(뒤 층)", "start", "s")
+            f.label(px_, py_, px_ - 4, py_ - 13, "팔레트 A", "end", "s")
+        else:
+            f.label(sx, sy_, sx - 2, sy_ - 13, "멈춤 D(뒤 층)", "end", "s")
+            f.label(px_, py_, px_ + 4, py_ - 13, "팔레트 B", "start", "s")
+    # 확대: E 에 다리 끝이 걸린 순간
+    lockrow = next(r for r in rows if r[0] >= 2.0 and r[4] == "A" and r[5]["A"] != "pend")
+    nub = nub_corner(lockrow[2])
+    nE = min(nub, key=lambda q: math.dist(q, (O[0] + RL, O[1])))
+    win = box(nE[0] - 10, nE[1] - 7, nE[0] + 6, nE[1] + 9)
+    f.at(745 - 8 * (nE[0] - 2), 175 + 8 * (nE[1] + 1), 8.0)
+    f.path(win, "#f8fafc", "#cbd5e1", 1.0)
+    f.printed(wheel_world(lockrow[2], wheel_plan()).intersection(win), 0.9)
+    f.printed(arm_world("A", lockrow[3]["A"], arm_parts("A")[0]["L2"]).intersection(win), 1.0, "hp2")
+    ln = rot(arm_parts("A")[2], lockrow[3]["A"], *CA).intersection(win)
+    if not ln.is_empty:
+        f.polyline(list(ln.coords), C["red"], 2.8)
+    f.text(745, 175 - 8 * 8 - 10, "확대: 다리 끝 갈고리가 E 에 걸림", "s", px=True)
+    f.text(745, 175 + 8 * 8 + 18, "E 윗면(빨강)은 팔 축 중심 원호", "s", px=True)
+    notes(f, 405, [
+        f"들기 핀(파랑 면): 바퀴가 돌면 핀이 팔레트를 밀어 팔을 {BL:.1f}° 쯤 바깥으로 들어요. 그 순간 다리 끝이 멈춤에 닿아 바퀴가 서요.",
+        f"멈춤 E·D 의 닿는 면(빨강)은 팔 축을 중심으로 한 원호라, 진자가 팔을 더 들어도 바퀴는 꼼짝 않다가 {DU:.1f}° 더 들리면 풀려요.",
+        "두 팔은 판(앞)과 멈춤(뒤로 튀어나옴) 두 층이에요. 판은 바퀴 다리 앞을 지나고, 멈춤만 다리 층에 들어가요.",
+        "다리 아래 둥근 구멍에 핀을 꽂아 박자 핀으로 써요. 진자 막대가 이 핀을 밀어 팔을 더 들어요.",
+    ], x=20)
+    _chart(f, 20, 530, 840, 110)
+    f.h = 680
+    out.append(f.save(f"{NO}-parts.svg", f"{NO} {NAME} 부품 그림"))
+
+    sec = [r for r in rows if r[0] >= 2.0]
+    r1 = min((r for r in sec if r[5]["A"] == "pend" and r[1] > 0), key=lambda r: abs(r[1] - (AMP - 1.0)))
+    r2 = min((r for r in sec if r[5]["A"] == "pend" and r[1] > 0 and r[0] > 2.5), key=lambda r: abs(r[1] - 2.0))
+    f = Fig(880, 740)
+    f.text(20, 32, f"{NO} 조립 — 앞에서 본 모습(팔의 판은 반투명, 멈춤은 다리 층, 도르래는 점선)", "h", "start", px=True)
+    f.at(85, 390, 2.45)
+    _scene(f, r1, "진자가 오른팔을 들어 E 가 풀림 → 왼팔이 들려 D 에 걸림")
+    hole_tag(f, 32, 112, "5번", dx=-7, dy=13)
+    hole_tag(f, 48, 112, "7번", dx=8, dy=13)
+    hole_tag(f, 40, 48, "7번", dx=-9, dy=-7)
+    f.at(510, 390, 2.45)
+    _scene(f, r2, "돌아올 때: 오른팔이 진자에 얹혀 내려가며 진자를 밂")
+    f.label(*REST, 96, 128, "쉼 핀(기둥 14번)", "start")
+    f.label(8, 112, -6, 128, "고무줄 걸이", "end")
+    y = notes(f, 450, [
+        "층(뒤 → 앞): 틀(도르래는 틀 안) → 기둥 → 바퀴 원판·다리와 멈춤 D·E → 들기 핀·두 팔의 판·팔레트 A·B → 진자(7칸 빔).",
+        f"바퀴 축 = 기둥 7번, 진자 축 = 윗변 6번, 오른팔 축 = 윗변 7번, 왼팔 축 = 윗변 5번. 쉼 핀 = 기둥 14번(3칸 핀).",
+        "진자가 한 번 흔들릴 때 바퀴가 60°씩: 드롭 " + ", ".join(f"{d['drop']:.1f}°" for d in drops) + ".",
+    ])
+    f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
+            [("print", "세 다리 바퀴", "1개", wheel_plan()), ("print", "오른팔", "1개", arm_plan("A")), ("print", "왼팔", "1개", arm_plan("B")),
+             ("print", "901 큰 도르래", "1개", CM.pulley_plan("big")), ("buy", "50 g 고리 추", "1개"), ("buy", "끈", "30 cm")])
+    out.append(f.save(f"{NO}-assembly.svg", f"{NO} {NAME} 조립 그림"))
+    return out
+
+
+# ═════════════ 검사 ═════════════
+def check():
+    rows, jam, run = simulate()
+    drops, locks, ride = events()
+    sec = [r for r in rows if 2.0 - 1e-9 <= r[0] <= 4.0 + 1e-9]
+    per = abs(sec[-1][2] - sec[0][2])
+    whos = [d["who"] for d in drops]
+    lifted = [(d["who"], d["b"][d["who"]] - d["b0"][d["who"]], d["b"][d["who"]]) for d in drops]
+    wb, lp = wheel_base(), lift_pins()
+    ov2, ov3, pend_ov, rest_ov, aa, sax = 0.0, 0.0, 0.0, 0.0, 9e9, 9e9
+    s_axle = Point(*S).buffer(2.45, 32)
+    for r in sec[::4]:
+        w2, w3 = wheel_world(r[2], wb), wheel_world(r[2], lp)
+        lay = {k: arm_parts(k)[0] for k in ("A", "B")}
+        for k in ("A", "B"):
+            ov2 = max(ov2, arm_world(k, r[3][k], lay[k]["L2"]).intersection(w2).area)
+            a3 = arm_world(k, r[3][k], lay[k]["L3"])
+            ov3 = max(ov3, a3.intersection(w3).area)
+            rest_ov = max(rest_ov, a3.intersection(Point(*REST).buffer(PIN_R, 32)).area)
+            sax = min(sax, a3.distance(s_axle))
+            pc = rot(Point(*arm_parts(k)[4]).buffer(PIN_R, 32), ARM_S[k] * r[3][k], *ARM_C[k])
+            pend_ov = max(pend_ov, pc.intersection(rot(rod0(), r[1], *S)).area)
+        aa = min(aa, arm_world("A", r[3]["A"], lay["A"]["L3"]).distance(arm_world("B", r[3]["B"], lay["B"]["L3"])))
+    # 들린 팔(진자에 얹힘) ~ 바퀴(다리·핀), 쉬는 팔 ~ 바퀴
+    free, restd = 9e9, 9e9
+    for r in sec[::3]:
+        if any(0 <= r[0] - d["t"] < 0.05 for d in drops):
+            continue
+        w2, w3 = wheel_world(r[2], wb), wheel_world(r[2], lp)
+        for k in ("A", "B"):
+            lay = arm_parts(k)[0]
+            dd = min(arm_world(k, r[3][k], lay["L2"]).distance(w2), arm_world(k, r[3][k], lay["L3"]).distance(w3))
+            if r[5][k] == "pend" and r[4] != k:
+                free = min(free, dd)
+            if r[3][k] < 0.01 and r[4] != k:
+                restd = min(restd, dd)
+    # 다리 끝이 멈춤에 걸린 동안 들기 핀은 팔레트를 받치고 있는가(팔이 들린 각 = 핀이 든 각)
+    leg_w = min(p.length / 2 for p in polys(wb.intersection(Point(0, 0).buffer(RL - 2.0, 360).exterior.buffer(0.05))) if p.length < 40)
+    pa, pb = arm_plan("A"), arm_plan("B")
+    com = {k: arm_plan(k).union(arm_parts(k)[0]["L2"]).centroid.x - ARM_C[k][0] for k in ("A", "B")}
+    rA, rB = ride.get("A", {}), ride.get("B", {})
+    out = [
+        ("한 번 오갈 때 바퀴가 다리 하나(120°)", abs(per - STEP) < 0.05, f"{per:.3f}°"),
+        ("한 번 흔들 때마다 60°, E·D 번갈아 걸림", len(drops) == 2 and set(whos) == {"A", "B"} and all(abs(d["drop"] - HALF) < 6.0 for d in drops),
+         " · ".join(f"{d['drop']:.2f}° → {'E' if d['who'] == 'A' else 'D'} 에 걸림(ψ {d['psi']:+.2f}°)" for d in drops)),
+        ("걸림·헛돎 없음", not jam and not run, "없음" if not (jam or run) else f"걸림 {jam}, 헛돎 {run}"),
+        ("들기 핀이 팔을 들어 올림(드롭 때)", all(dl > 1.0 for _, dl, _ in lifted),
+         " · ".join(f"{'오른' if k == 'A' else '왼'}팔 {dl:.2f}° 들림 → {b:.2f}°" for k, dl, b in lifted)),
+        ("정지: 걸린 동안 바퀴가 꼼짝 않음(풀리기 직전 0.02 빼고)", all(l["spread"] < 0.02 for l in locks),
+         " · ".join(f"{'E' if l['who'] == 'A' else 'D'} {l['spread']:.4f}°(풀릴 때 모서리에서 {l['edge']:.3f}°)" for l in locks)),
+        ("진자가 걸린 팔을 더 들어 풂", bool(rA) and bool(rB) and rA["beta_max"] > BL + DU - 0.5 and rB["beta_max"] > BL + DU - 0.5,
+         f"오른팔: ψ {rA.get('psi_pick', 0):+.2f}° 에 {rA.get('beta_pick', 0):.2f}° 로 집어 최대 {rA.get('beta_max', 0):.2f}° · 왼팔: 최대 {rB.get('beta_max', 0):.2f}°"),
+        ("돌아올 때 팔이 진자에 얹혀 쉼 핀까지 내려감(무게 충격)", bool(rA) and (rA.get("beta_end") or 9) < 0.05 and (rB.get("beta_end") or 9) < 0.05,
+         f"오른팔 {rA.get('beta_max', 0):.2f}° → {rA.get('beta_end') or 9:.2f}° · 왼팔 → {rB.get('beta_end') or 9:.2f}°"),
+        ("진자가 푸는 각보다 넉넉히 흔들림", all(AMP - abs(d["psi"]) >= 1.5 for d in drops), f"±{AMP:.0f}°, 풀림 ψ " + " · ".join(f"{d['psi']:+.2f}°" for d in drops)),
+        ("다리·원판 × 멈춤, 들기 핀 × 판 겹침", ov2 < 1e-3 and ov3 < 1e-3, f"{ov2:.5f} / {ov3:.5f} mm²"),
+        ("진자 × 박자 핀, 판 × 쉼 핀 겹침", pend_ov < 1e-3 and rest_ov < 1e-3, f"{pend_ov:.5f} / {rest_ov:.5f} mm²"),
+        ("들린 팔 ~ 바퀴(진자에 얹혀 있는 동안)", free >= 0.3, f"{free:.2f} mm"),
+        ("쉬는 팔 ~ 바퀴", restd >= 0.3, f"{restd:.2f} mm"),
+        ("두 팔 사이, 팔 ~ 진자 축", aa >= 1.0 and sax >= 0.5, f"{aa:.2f} / {sax:.2f} mm"),
+        ("무게 중심이 축 바깥(팔이 쉼 핀으로 눌림)", com["A"] > 3 and com["B"] < -3, f"오른팔 {com['A']:+.1f} mm, 왼팔 {com['B']:+.1f} mm"),
+        ("다리 굵기(끝 2 mm 안쪽)", leg_w >= 2.0, f"{leg_w:.2f} mm"),
+        ("들기 핀 굵기·높이", 2 * LP_R >= 4.5 and LP_H <= T, f"지름 {2 * LP_R:.0f}, 높이 {LP_H:.0f} mm"),
+        ("팔 판 뒷면 ~ 바퀴 앞면 틈", GAP >= 0.5, f"{GAP:.1f} mm(허브 뒤 혹 {GAP:.1f})"),
+        ("살 두께: 팔 판(2 mm 보다 얇은 곳)", thin_area(pa) < 1.0 and thin_area(pb) < 1.0, f"{thin_area(pa):.2f} / {thin_area(pb):.2f} mm²"),
+        ("살 두께: 팔 구멍 둘레", min_wall(pa) >= 2.0 and min_wall(pb) >= 2.0, f"{min_wall(pa):.2f} / {min_wall(pb):.2f} mm"),
+        ("살 두께: 멈춤·팔레트", STOP_W >= 2.0 and PAL_T >= 2.0 and thin_area(arm_parts("A")[0]["L2"]) < 0.5, f"멈춤 {STOP_W:.0f}, 팔레트 {PAL_T:.0f} mm"),
+        ("살 두께: 바퀴 구멍 둘레", min_wall(wheel_plan()) >= 2.0, f"{min_wall(wheel_plan()):.2f} mm"),
+        ("바퀴 아래 ~ 책상(틀 아래 끝)", O[1] - RL - NUB_H + 3.6 >= 3.0, f"{O[1] - RL - NUB_H + 3.6:.1f} mm"),
+    ]
+    return out
