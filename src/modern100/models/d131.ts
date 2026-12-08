@@ -759,14 +759,14 @@ export default function buildD131(): ModernModel {
   const notes = (): MovementNote[] => {
     const out: MovementNote[] = [];
     const d = Math.hypot(Tw[0] - SX, Tw[1] - SZ);
-    out.push({ label: '어깨 관절', value: `${(cur.p1 / DEG).toFixed(0)}°` });
-    out.push({ label: '팔꿈치 관절', value: `${(cur.p2 / DEG).toFixed(0)}°` });
+    out.push({ label: '어깨 관절', value: `${Math.round(cur.p1 / DEG)}°` });
+    out.push({ label: '팔꿈치 관절', value: `${Math.round(cur.p2 / DEG)}°` });
     out.push({ label: '손끝 자리(어깨에서 거리)', value: d.toFixed(2) });
     out.push({ label: '손 높이(맨 위 = 0)', value: `${(K.YUP - cur.yF).toFixed(2)} 내려감` });
     out.push({ label: '지금', value: phaseText() });
     if (stage === 2) {
       const o = K.ik(K.A, -1);
-      out.push({ label: '같은 자리의 다른 자세', value: `팔꿈치를 반대로 꺾어도 같은 손끝 자리에 갈 수 있어요(부품 받침: 어깨 ${(o[0] / DEG).toFixed(0)}°, 팔꿈치 ${(o[1] / DEG).toFixed(0)}°). 「받침 위」와 「팔꿈치 반대」 단추로 두 자세를 견줄 수 있어요(5° 칸에 맞춰 손끝이 0.02쯤 어긋나요). 꽂는 구멍 위는 어깨 60°, 팔꿈치 −85°예요` });
+      out.push({ label: '같은 자리의 다른 자세', value: `팔꿈치를 반대로 꺾어도 같은 손끝 자리에 갈 수 있어요(부품 받침: 어깨 ${Math.round(o[0] / DEG)}°, 팔꿈치 ${Math.round(o[1] / DEG)}°). 「받침 위」와 「팔꿈치 반대」 단추로 두 자세를 견줄 수 있어요(5° 칸에 맞춰 손끝이 0.02쯤 어긋나요). 꽂는 구멍 위는 어깨 60°, 팔꿈치 −85°예요` });
       out.push({ label: '표시 색', value: '파랑 호 = 어깨 각, 주황 호 = 팔꿈치 각(첫째 팔 방향에서 잰 각), 회색 점선 = 기준선과 첫째 팔을 늘인 선, 초록 점선 = 손끝이 지나는 길(자동일 때만), 회색 호 = 어깨가 도는 범위(−80°~60°)에서 팔을 다 펴면 닿는 끝' });
     }
     const principle = [
