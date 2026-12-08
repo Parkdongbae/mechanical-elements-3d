@@ -1,0 +1,80 @@
+{
+  "n": 135,
+  "text": {
+    "title": "Vibrating parts feeder",
+    "where": "Assembly factories that feed screws and small parts into machines",
+    "principle": "An electromagnet and slanted leaf springs make the bowl shake slantwise, forward-and-up and back-and-down. The parts hop up the spiral track. At the narrowed sorting ledge, parts facing the wrong way fall off, and only the right parts leave in a line.",
+    "easy": "The inside wall of the bowl has a spiral track. The electromagnet under the bowl and the tilted leaf springs shake the bowl very fast, slantwise. Then the parts hop up the track a little at a time. On the narrowed track at the top, parts lying sideways fall off, and only the parts lying the right way go out in a single line.",
+    "parts": [
+      "Bowl and spiral track",
+      "Sorting ledge (narrowed track)",
+      "Electromagnet",
+      "Slanted leaf springs",
+      "Straight vibrating track"
+    ],
+    "aka": "Vibratory bowl feeder, parts feeder, part feeder, linear feeder (straight vibrating track), orienting device",
+    "why": "If a person picks up parts one by one and turns them the right way, it is slow and tiring. With this device, you just pour in the parts. The shaking alone lifts them, the shape of the track picks the direction, and they go out in a single line. It has few moving parts, so it lasts long, and you only need to change the track to fit the shape of the part.",
+    "ask": [
+      {
+        "q": "What happens to the parts if the shaking is very weak?",
+        "a": "The parts cannot lift off the track, so they stay where they are. The stronger the shaking, the faster they climb."
+      },
+      {
+        "q": "Why do parts lying sideways fall off at the narrowed track?",
+        "a": "Because their center of gravity goes outside the track, and nothing holds them up. A part lying lengthwise has its center of gravity over the track, so it passes."
+      }
+    ]
+  },
+  "stages": {
+    "줄지어 나가는 부품": "Parts leaving in a line",
+    "그릇이 떨면 부품이 나선 길을 따라 올라가요. 꼭대기에서 바르게 놓인 부품만 줄지어 나가요.": "When the bowl shakes, the parts climb up the spiral track. At the top, only the parts lying the right way leave in a line.",
+    "떨게 하는 장치": "The shaking device",
+    "전자석이 쇠 받침을 당기고 비스듬한 판 용수철이 되밀어, 그릇이 비스듬히 떨어요.": "The electromagnet pulls the iron base and the slanted leaf springs push it back, so the bowl shakes slantwise.",
+    "고르는 턱": "Sorting ledge",
+    "길이 좁아지는 주황 턱에서 가로로 놓인 부품은 무게 중심이 길 밖이라 떨어져요.": "At the orange ledge where the track narrows, a part lying sideways falls because its center of gravity is outside the track."
+  },
+  "controls": {
+    "떨림 세기": "Shaking strength",
+    "멈춤": "Stopped",
+    "약하게": "Weak",
+    "세게": "Strong"
+  },
+  "tags": {
+    "가로로 놓인 부품은 떨어짐": "Sideways part falls off",
+    "고르는 턱": "Sorting ledge",
+    "고르는 턱(좁아진 길)": "Sorting ledge (narrow track)",
+    "곧은 길의 용수철": "Spring of straight track",
+    "곧은 떨림 길": "Straight vibrating track",
+    "그릇": "Bowl",
+    "그릇의 떨림": "Shaking of the bowl",
+    "길이로 놓인 부품": "Lengthwise part",
+    "나선 길": "Spiral track",
+    "다음 기계": "Next machine",
+    "부품 더미": "Pile of parts",
+    "쇠 받침": "Iron base",
+    "전자석": "Electromagnet",
+    "판 용수철(비스듬히)": "Leaf spring (slanted)"
+  },
+  "notes": {
+    "떨림 세기": "Shaking strength",
+    "부품이 오르는 빠르기(모형)": "Speed the parts climb (model)",
+    "전자석": "Electromagnet",
+    "떨림": "Shaking",
+    "색과 화살표": "Colors and arrows"
+  },
+  "phrases": {
+    "놓음": "Released",
+    "1초에 4번(실제는 1초에 수십~백여 번)": "4 times in 1 s (a real one shakes tens to over a hundred times in 1 s)",
+    "그릇이 앞·위로 갈 때 길이 부품을 비스듬히 밀어 띄워요. 그릇이 뒤·아래로 물러나는 동안 부품은 떠 있어서 앞쪽에 내려앉아요. 이것이 되풀이되어 나선 길을 깡충깡충 오르고, 꼭대기의 고르는 턱을 지나면 바른 방향의 부품만 줄지어 나가요.": "When the bowl goes forward and up, the track pushes the part slantwise and lifts it. While the bowl moves back and down, the part is in the air, so it lands farther forward. This repeats, and the part hops up the spiral track. After it passes the sorting ledge at the top, only the parts facing the right way go out in a line.",
+    "주황 띠 = 고르는 턱의 자리를 보인 표시, 노란 상자 = 부품(짙은 줄이 있는 쪽이 윗면).": "Orange band = a mark that shows where the sorting ledge is, yellow box = a part (the side with the dark stripe is the top).",
+    "떨림을 아주 느리고 크게, 부품의 깡충 높이도 크게 그렸어요. 실제 떨림은 눈으로 잘 안 보일 만큼 작고 빨라서 소리가 날 정도예요.": "The shaking is drawn very slow and big, and the hop height of the parts is drawn big too. Real shaking is so small and fast that you can hardly see it, and it even makes a sound.",
+    "부품은 일정한 간격으로 더미에서 길로 오른다고 보았어요. 떨어진 부품은 더미 속으로 들어가요(더미에 닿으면 작아져 사라져요).": "The parts are assumed to climb from the pile onto the track at even intervals. Parts that fall go back into the pile (when they touch the pile, they shrink and disappear).",
+    "그릇 덮개, 제어기, 센서, 고무 다리를 뺐어요. 출구와 곧은 길 사이를 건너갈 때 부품이 아주 조금 어긋나 보일 수 있어요.": "The bowl cover, the controller, the sensors, and the rubber legs are left out. When a part crosses between the exit and the straight track, it may look a tiny bit out of place.",
+    "당김": "Pulling",
+    "0%(떨림이 약해 부품이 뜨지 못해요)": "0% (the shaking is too weak for the parts to lift off)",
+    "전자석이 쇠 받침을 당기면 그릇이 뒤·아래로 가고, 기운 판 용수철이 앞·위로 되밀어요. 전류는 그릇이 뒤·아래로 가는 동안만 흐르고 되밀 때는 끊겨요. 판 용수철이 기울어 있어 떨림도 비스듬해요.": "When the electromagnet pulls the iron base, the bowl goes back and down, and the tilted leaf springs push it forward and up. Current flows only while the bowl goes back and down, and it is cut off while the springs push back. The leaf springs are tilted, so the shaking is slantwise too.",
+    "초록 양쪽 화살표 = 그릇이 떠는 쪽(앞·위 ↔ 뒤·아래, 앞 = 부품이 가는 쪽), 빨강 화살표 = 전자석이 쇠 받침을 당기는 힘(전류가 흐를 때만 보여요), 코일이 주황색으로 빛나면 전류가 흐르는 중.": "Green double arrow = the direction the bowl shakes (forward and up ↔ back and down, forward = the way the parts go), red arrow = the force of the electromagnet pulling the iron base (shown only while current flows). When the coil glows orange, current is flowing.",
+    "좁아진 길에서 길이로 놓인 부품은 무게 중심이 길 위라 지나가요. 가로로 놓인 부품은 무게 중심이 길 밖이라 그릇 속으로 떨어져 다시 올라와요.": "On the narrowed track, a part lying lengthwise passes because its center of gravity is over the track. A part lying sideways has its center of gravity outside the track, so it falls into the bowl and climbs up again.",
+    "초록 양쪽 화살표 = 그릇이 떠는 쪽(앞·위 ↔ 뒤·아래, 앞 = 부품이 가는 쪽), 주황 띠 = 고르는 턱의 자리를 보인 표시, 노란 상자 = 부품.": "Green double arrow = the direction the bowl shakes (forward and up ↔ back and down, forward = the way the parts go), orange band = a mark that shows where the sorting ledge is, yellow box = a part."
+  }
+}

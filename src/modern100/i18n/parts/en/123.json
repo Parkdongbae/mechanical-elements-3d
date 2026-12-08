@@ -1,0 +1,80 @@
+{
+  "n": 123,
+  "text": {
+    "title": "Folding side mirror",
+    "where": "The power-folding side mirrors of cars, the folding mirrors of buses and trucks",
+    "principle": "A motor turns a worm and gears, and a small gear rolls around a fixed body gear to fold the mirror. The body gear is held to the body only by V-grooves pressed in by a spring, so when the mirror is hit, the body gear lifts out of the grooves and slips, and the gears are not damaged.",
+    "easy": "When you press the button on the car door, the side mirror folds smoothly. Inside, a motor turns a worm, and a small gear rolls around a big gear fixed to the body and turns the mirror head. A worm cannot be turned backward, so when the mirror hits a post, the big gear lifts a little out of the V-grooves and slips. When you push the mirror back by hand, it clicks into place again.",
+    "parts": [
+      "Motor and worm",
+      "Worm wheel",
+      "Small gear",
+      "Body gear and V-grooves",
+      "Pressing spring"
+    ],
+    "aka": "Power folding mirror, side mirror folding device, breakaway (slipping on impact)",
+    "why": "When you park in a narrow place, a folded mirror does not hit anything. When the motor folds it with the worm, the mirror stops firmly where it is, and when it is hit, the body gear slips and protects the gears and the motor.",
+    "ask": [
+      {
+        "q": "A worm cannot be turned backward, so why does the mirror move when you push it by hand?",
+        "a": "The small gear and the worm stay as they are. Instead, the body gear turns together with the mirror head. The body gear climbs up the V-grooves and slips, pressing the spring."
+      },
+      {
+        "q": "What changes if the V-grooves are deep and the spring is strong?",
+        "a": "A bigger force is needed before it slips. It is firm when the motor folds it, but if it is too strong, the mirror or the gears can be damaged in a hit."
+      }
+    ]
+  },
+  "stages": {
+    "접히는 거울": "Folding mirror",
+    "단추를 누르면 거울이 뒤로 접혀요. 기둥에 부딪히면 모터가 돌지 않아도 거울이 젖혀져요.": "When you press the button, the mirror folds backward. If it hits the post, the mirror is pushed back even when the motor is not turning.",
+    "모터로 접기": "Folding by motor",
+    "모터가 웜을 돌리고, 주황 작은 기어가 파랑 물림 기어 둘레를 굴러요. 그래서 거울 머리 전체가 돌아요.": "The motor turns the worm, and the orange small gear rolls around the blue body gear. So the whole mirror head turns.",
+    "부딪히면 미끄러짐": "Slips when hit",
+    "부딪히면 작은 기어는 웜에 잠겨 돌지 못해요. 대신 파랑 물림 기어가 V 홈을 타고 올라 노란 용수철을 누르며 미끄러져요.": "When the mirror is hit, the small gear is locked by the worm and cannot turn. Instead, the blue body gear climbs up the V-grooves and slips, pressing the yellow spring."
+  },
+  "controls": {
+    "접기(거울)": "Fold (mirror)",
+    "부딪힘": "Impact",
+    "접기": "Fold",
+    "펴기": "Unfold",
+    "앞에서 부딪힘": "Hit from the front",
+    "뒤에서 밀림": "Pushed from behind",
+    "손으로 되돌림": "Pushed back by hand"
+  },
+  "tags": {
+    "V 홈": "V-groove",
+    "거울 머리": "Mirror head",
+    "기둥": "Post",
+    "누름 용수철": "Pressing spring",
+    "모터": "Motor",
+    "문": "Door",
+    "물림 기어": "Body gear",
+    "미는 힘": "Pushing force",
+    "세운 축": "Upright shaft",
+    "손으로 되돌림": "Pushed back by hand",
+    "웜": "Worm",
+    "웜 바퀴": "Worm wheel",
+    "작은 기어": "Small gear"
+  },
+  "notes": {
+    "거울 각": "Mirror angle",
+    "모터가 돌린 각": "Angle the motor turned",
+    "물림 기어 미끄러짐": "Body gear slip",
+    "물림 기어 들림": "Body gear lift",
+    "웜이 돈 횟수": "Worm turns"
+  },
+  "phrases": {
+    "(모형 단위 ×": "(model units ×",
+    "바퀴": "turns",
+    "단추를 누르면 모터가 거울을 접어요. 무엇에 부딪혀도 거울이 젖혀져 부서지지 않아요.": "When you press the button, the motor folds the mirror. If it hits anything, the mirror is pushed back and does not break.",
+    "기어 덮개를 떼고 목 부분(기어 자리)을 실제보다 크게 그렸어요. 실물은 모터와 기어가 거울 머리 껍데기 속에 들어 있고 기어가 여러 단이에요.": "The gear cover is removed, and the neck part (where the gears sit) is drawn bigger than real. In a real mirror, the motor and gears are inside the shell of the mirror head, and there are several stages of gears.",
+    "기둥은 차가 지나가며 스치는 것을 보인 것이에요(차 대신 기둥이 움직여요). 기둥은 머리를 밀고 지나간 뒤 전시대 끝에서 멈췄다 사라지고, 손으로 되돌린 뒤 처음 모습으로 돌아가 되풀이해요.": "The post shows something brushing past as the car goes by (the post moves instead of the car). The post pushes the head and passes, stops at the end of the display stand and disappears, and after you push the mirror back by hand it returns to its first state and repeats.",
+    "색: 파랑은 몸체 쪽 물림 기어, 주황은 머리 쪽 작은 기어, 노랑은 웜 바퀴·용수철, 빨강은 부딪히는 힘, 보라는 손이 미는 힘이에요.": "Colors: blue is the body gear on the body side, orange is the small gear on the head side, yellow is the worm wheel and the spring, red is the force of the hit, and purple is the force of the hand pushing.",
+    "젖혀진 채 접기를 누르면, 모형은 물림 기어를 V 홈에 다시 앉히면서 접어요.": "If you press Fold while the mirror is pushed back, the model sets the body gear back into the V-grooves as it folds.",
+    "0°(접힌 동안은 부딪힘을 받지 않아요)": "0° (no impact while folded)",
+    "물림 기어는 몸체에 붙어 있어 돌지 않아요. 모터가 돌리는 작은 기어가 그 둘레를 구르면 작은 기어를 품은 거울 머리가 돌아요.": "The body gear is attached to the body, so it does not turn. When the small gear turned by the motor rolls around it, the mirror head that holds the small gear turns.",
+    "웜은 바퀴 쪽에서 돌릴 수 없어요. 그래서 밀면 작은 기어와 물림 기어가 한 덩이로 돌고, 물림 기어가 V 홈을 타고 올라 용수철을 누르며 미끄러져요. 되돌리면 V 홈에 딸깍 들어가요.": "A worm cannot be turned from the wheel side. So when you push, the small gear and the body gear turn as one piece, and the body gear climbs up the V-grooves and slips, pressing the spring. When you push it back, it clicks into the V-grooves.",
+    "노랗게 빛나는 호는 물림 기어가 들렸을 때 홈이 있는 자리를 알려 줘요. 작은 기어가 머리와 함께 돌아도 웜에 잠겨 제 몫으로는 돌지 못해요.": "The glowing yellow arc shows where the grooves are when the body gear is lifted. Even when the small gear turns along with the head, it is locked by the worm and cannot turn on its own."
+  }
+}

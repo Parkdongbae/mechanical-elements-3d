@@ -101,7 +101,7 @@
     "크기는 같고 방향은 반대": "Same size, opposite direction",
     "90°(왼쪽은 앞, 오른쪽은 뒤)": "90° (left: ahead, right: behind)",
     "왼쪽에서는 자기장이 자석보다 도는 쪽으로 앞서 회전을 도와요. 오른쪽에서는 전류가 반대라 자기장이 자석 뒤에 있고 회전을 막아요. 전류를 흘려보내지 않으면 두 힘 모두 0이에요.": "On the left, the magnetic field is ahead of the magnet in the turning direction and helps it turn. On the right, the current is reversed, so the field is behind the magnet and resists the turning. If no current flows out, both forces are 0.",
-    "모터는 1단계보다 2배로 크게 그렸어요. 같은 빠르기일 때를 견주려고 일정하게 돌렸지만, 실제로 힘이 생기면 속력이 변해요. 자기장과 자석의 각 90°는 같은 전류로 큰 힘을 내는 보기예요. 이때에도 전류 바꿈 장치가 전류를 조절해요.": "The motor is drawn 2 times bigger than in step 1. It is turned at a steady speed to compare the two cases at the same speed, but in real life the speed changes once a force appears. The 90° angle between the field and the magnet is an example of a large force from the same current. Here too, the commutator controls the current.",
+    "모터는 「에너지의 길」 단계보다 2배로 크게 그렸어요. 같은 빠르기일 때를 견주려고 일정하게 돌렸지만, 실제로 힘이 생기면 속력이 변해요. 자기장과 자석의 각 90°는 같은 전류로 큰 힘을 내는 보기예요. 이때에도 전류 바꿈 장치가 전류를 조절해요.": "The motor is drawn 2 times bigger than in the “Energy path” step. It is turned at a steady speed to compare the two cases at the same speed, but in real life the speed changes once a force appears. The 90° angle between the field and the magnet is an example of a large force from the same current. Here too, the commutator controls the current.",
     "이 단계의 두 모터는 페달과 관계없이 같은 빠르기로 돌려 견줘요.": "In this step, both motors turn at the same speed whatever the pedals do, so you can compare them."
   }
 }

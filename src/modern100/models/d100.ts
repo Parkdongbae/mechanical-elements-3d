@@ -689,7 +689,7 @@ export default function buildD100(): ModernModel {
     const c = cNow;
     const useManual = manual && stage <= 1;
     if (manual && stage >= 2) {
-      out.push({ label: '조작', value: '이 단계에는 윗층이 없어서 윗층의 각은 쓰이지 않아요. 0·1단계에서 쓰여요' });
+      out.push({ label: '조작', value: '이 단계에는 윗층이 없어서 윗층의 각은 쓰이지 않아요. “층 돌리기”·“속 보기”에서 쓰여요' });
     }
     if (useManual) {
       const aligned = K.isAligned(top);

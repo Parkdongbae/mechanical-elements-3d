@@ -1,0 +1,102 @@
+{
+  "n": 150,
+  "text": {
+    "title": "Ski boot lock",
+    "where": "The lock that holds the heel of a ski boot on top of the ski",
+    "principle": "A jaw pressed by a spring holds the heel of the boot. When the lifting force goes over the set strength, the jaw passes the dead point and opens, letting the boot go. When you step on the pad with your heel, it closes again.",
+    "easy": "The heel of a ski boot is held by a jaw pressed by a spring. With a small wobble, the jaw opens a little and closes again. When it is lifted hard, like in a fall, the jaw opens wide, the boot comes out, and your leg is protected. To put the boot back on, press the step-on pad firmly with your heel and it locks with a click.",
+    "parts": [
+      "Heel jaw",
+      "Pivot pin",
+      "Spring and push rod",
+      "Setting scale screw",
+      "Step-on pad",
+      "Front toe piece"
+    ],
+    "aka": "Ski binding, heel binding (heel piece)",
+    "why": "If the boot does not come out in a fall, the long ski acts as a lever and can twist the leg badly. If it releases only at a set strength, it holds firmly while you ski and lets go when it is dangerous. The scale lets you set the strength for each person.",
+    "ask": [
+      {
+        "q": "In the same fall with the same force, why does the boot not come out at setting 10?",
+        "a": "Raising the setting squeezes the spring more, so the force closing the jaw gets bigger. If the lifting force cannot get over that peak, the jaw closes again."
+      },
+      {
+        "q": "Why does a released jaw stay open?",
+        "a": "Because the pin has passed the dead point, and now the spring pushes the jaw toward opening."
+      }
+    ]
+  },
+  "stages": {
+    "풀리고 다시 신기": "Release and put the boot back on",
+    "작은 흔들림에는 턱이 조금 열렸다가 다시 닫혀요. 넘어질 만큼 세게 들리면 턱이 활짝 열려 신발이 빠져요.": "With a small wobble, the jaw opens a little and closes again. When it is lifted as hard as in a fall, the jaw opens wide and the boot comes out.",
+    "집 속": "Inside the housing",
+    "턱이 열리면 핀이 미는 막대를 뒤로 밀어 용수철이 눌려요. 핀이 굴대 높이(사점)를 넘으면 용수철이 거꾸로 턱을 열어요.": "When the jaw opens, the pin pushes the push rod back and the spring is squeezed. When the pin goes past the height of the pivot pin (the dead point), the spring turns around and opens the jaw.",
+    "사점과 힘": "Dead point and force",
+    "초록 곡선이 용수철이 닫는 힘, 보라 선이 다리가 여는 힘이에요. 보라 선이 곡선 꼭대기를 넘으면 풀려요.": "The green curve is the force the spring closes with, and the purple line is the force the leg opens with. When the purple line goes over the top of the curve, it releases."
+  },
+  "controls": {
+    "눈금 (풀림 세기)": "Setting (release strength)",
+    "힘 (넘어질 때 드는 힘)": "Force (lifting force in a fall)",
+    "눈금 약하게": "Setting low",
+    "눈금 보통": "Setting medium",
+    "눈금 세게": "Setting high",
+    "힘 살짝": "Force light",
+    "힘 보통": "Force medium",
+    "힘 세게": "Force strong"
+  },
+  "tags": {
+    "굴대": "Pivot pin",
+    "다리가 누르는 힘": "Leg pressing",
+    "다리가 드는 힘": "Leg lifting",
+    "다리가 여는 힘": "Leg opening",
+    "뒤꿈치 턱": "Heel jaw",
+    "밟는 발판": "Step-on pad",
+    "사점": "Dead point",
+    "세기 눈금 나사": "Setting scale screw",
+    "스키 신발": "Ski boot",
+    "앞 발끝 걸이": "Front toe piece",
+    "용수철": "Spring",
+    "용수철이 닫는 힘": "Spring closing",
+    "턱 핀": "Jaw pin"
+  },
+  "notes": {
+    "눈금": "Setting",
+    "열리기 시작하는 힘": "Force where it starts to open",
+    "풀리는 힘": "Release force",
+    "지금 드는 힘": "Lifting force now",
+    "턱이 열린 각": "Angle the jaw is open",
+    "결과": "Result",
+    "견주기": "Comparison",
+    "다음": "Next"
+  },
+  "phrases": {
+    "서 있음": "Standing",
+    "드는 힘": "Lifting force",
+    "> 풀리는 힘": "> release force",
+    "→ 풀려요": "→ releases",
+    "용수철이 턱을 눌러 신발 뒤꿈치를 잡아요. 정한 힘을 넘으면 놓아 주어 다리를 지켜요.": "The spring presses the jaw and holds the heel of the boot. When the set force is exceeded, it lets go to protect the leg.",
+    "눈금과 힘은 모형 값이에요. 실제 눈금은 몸무게와 실력에 맞춘 표로 정해요. 턱이 열리는 각과 용수철이 눌리는 양은 크게 그렸어요.": "The settings and forces are model values. Real settings are chosen from a table matched to body weight and skill. The angle the jaw opens and the amount the spring is squeezed are drawn large.",
+    "앞 발끝 걸이의 옆 풀림과 스키 멈추개는 뺐어요. 사람은 그리지 않고 다리의 힘만 보라 화살표로 보였어요. 되풀이하려고 신발이 다시 들어와요.": "The sideways release of the front toe piece and the ski brake are left out. The person is not drawn, and only the force of the leg is shown with a purple arrow. To repeat the motion, the boot comes in again.",
+    "눈금 창(바늘)은 집 앞쪽 옆면 위에 있어요. 신발이 빠지면 턱은 열린 채 머물고, 뒤꿈치로 발판을 밟으면 딸깍 닫혀요. 모멘트 그래프는 「사점과 힘」 단계에서만 보여요.": "The setting window (needle) is on the front side face of the housing. When the boot comes out, the jaw stays open, and when you step on the pad with your heel, it closes with a click. The moment graph is shown only in the “Dead point and force” step.",
+    "흔들림": "Wobble",
+    "넘어짐": "Fall",
+    "재는 중": "Measuring",
+    "풀림": "Released",
+    "다리가 신발을 옮겨요": "Leg moves the boot",
+    "다시 신음": "Putting the boot back on",
+    "뒤꿈치로 눌러요": "Press with the heel",
+    "다시 잠김": "Locked again",
+    "< 풀리는 힘": "< release force",
+    "→ 버텨요": "→ holds",
+    "버팀(다시 닫힘)": "Holds (closes again)",
+    "새 값으로 다시": "Again with new values",
+    "눈금": "Setting",
+    "힘": "force",
+    ", 힘": ", force",
+    "(신발을 다시 신기면 바로 써요)": "(used right away when the boot is put back on)",
+    "턱이 열리면 용수철이 더 눌려 닫으려 해요. 핀이 사점을 넘으면 용수철이 오히려 턱을 열어 둬요.": "When the jaw opens, the spring is squeezed more and tries to close it. When the pin passes the dead point, the spring instead keeps the jaw open.",
+    "속이 보이게 집의 앞쪽 옆벽과 안내 홈 한쪽을 치웠어요. 초록 화살표는 용수철이 막대를 미는 힘이에요(길이는 모형 값).": "To show the inside, the front side wall of the housing and one side of the guide groove are removed. The green arrow is the force of the spring pushing the rod (the length is a model value).",
+    "닫는 힘은 조금 열릴 때 가장 크고, 사점에서 0 이 돼요. 그 꼭대기보다 세게 들면 풀려요.": "The closing force is biggest when the jaw is slightly open, and becomes 0 at the dead point. If you lift harder than that peak, it releases.",
+    "초록 곡선은 용수철이 턱을 닫는 힘, 보라 선은 다리가 턱을 여는 힘, 빨간 점은 지금 턱이 열린 각이에요. 가로는 턱이 열린 각 0~40°(눈금 10°마다), 세로는 돌리는 힘(모멘트)이에요.": "The green curve is the force of the spring closing the jaw, the purple line is the force of the leg opening the jaw, and the red dot is the angle the jaw is open now. Across is the opening angle of the jaw, 0 to 40° (a mark every 10°), and up is the turning force (moment)."
+  }
+}

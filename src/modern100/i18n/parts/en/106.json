@@ -1,0 +1,96 @@
+{
+  "n": 106,
+  "text": {
+    "title": "Gas stove flame safety device",
+    "where": "The small rod beside a gas stove burner and the valve inside the knob",
+    "principle": "The heat-sensing rod warmed by the flame makes a small electric current, and the electromagnet that this current flows through holds the gas valve that you pushed open by hand. When the flame goes out and the rod cools, a spring closes the valve.",
+    "easy": "You must push the knob to open the gas valve. When the flame lights and the heat-sensing rod gets hot, it makes a very small electric current, and the electromagnet uses this current to hold the valve. So after a few seconds, the flame keeps burning even if you let go. If the wind blows the flame out, the rod cools and the current falls, and the spring closes the valve and blocks the gas.",
+    "parts": [
+      "Ignition knob",
+      "Heat-sensing rod",
+      "Electromagnet and iron plate",
+      "Safety valve plug",
+      "Return spring",
+      "Turning plug"
+    ],
+    "aka": "Flame failure device, thermocouple, electromagnetic safety valve, flame sensor",
+    "why": "If the flame goes out and the gas keeps coming without anyone knowing, gas fills the house, which is very dangerous. This device feels the heat of the flame directly, so it needs no battery or complicated circuit to hold the valve. The electromagnet is made too weak to pull in an iron plate that is far away, so before the flame lights, gas comes out only while you push by hand.",
+    "ask": [
+      {
+        "q": "If you let go of the knob right after the flame lights, why does the flame go out?",
+        "a": "The heat-sensing rod is not warm enough yet, so there is not enough current. The electromagnet cannot hold the iron plate, and the spring closes the valve."
+      },
+      {
+        "q": "Why does the gas not stop right away after the flame goes out?",
+        "a": "The rod takes time to cool, so the current keeps flowing for a short while. Until then, the electromagnet is still holding the valve."
+      }
+    ]
+  },
+  "stages": {
+    "켜고 꺼지기": "Lighting and going out",
+    "손잡이를 눌러 돌리면 불이 붙어요. 바람에 불이 꺼진 뒤 가스가 언제 멈추는지 보세요.": "Push and turn the knob, and the flame lights. After the wind blows the flame out, watch when the gas stops.",
+    "가스의 길": "Path of the gas",
+    "연두 점은 가스, 노란 점은 막대가 만든 전류예요. 돌림 마개 속을 지나는 가스는 잠깐 가려져요.": "The light green dots are gas, and the yellow dots are the current made by the rod. The gas passing inside the turning plug is hidden for a moment.",
+    "전기로 붙잡기": "Holding with electricity",
+    "전자석은 닿아 있는 쇠 붙임판만 붙잡아요. 전기가 줄면 분홍 용수철이 밸브를 닫아요.": "The electromagnet holds only the iron plate that is touching it. When the current falls, the pink spring closes the valve."
+  },
+  "controls": {
+    "누르기": "Push",
+    "돌리기": "Turn",
+    "켜기: 눌러 돌림": "Light: push and turn",
+    "손 떼기": "Let go",
+    "바람에 꺼짐": "Blown out by wind",
+    "끄기": "Turn off"
+  },
+  "tags": {
+    "가운데 축": "Center shaft",
+    "돌림 마개": "Turning plug",
+    "되돌림 용수철": "Return spring",
+    "두 금속이 붙은 끝": "End where two metals join",
+    "둘째 금속 선": "Second metal wire",
+    "바람": "Wind",
+    "버너": "Burner",
+    "쇠 붙임판": "Iron plate",
+    "안전 밸브 마개": "Safety valve plug",
+    "열 감지 막대": "Heat-sensing rod",
+    "전류(노란 점)": "Current (yellow dots)",
+    "전자석": "Electromagnet",
+    "전자석 코일": "Electromagnet coil",
+    "점화 손잡이": "Ignition knob",
+    "점화 전극": "Ignition electrode",
+    "중간 밸브": "Middle valve",
+    "첫째 금속 선": "First metal wire"
+  },
+  "notes": {
+    "가스": "Gas",
+    "불꽃": "Flame",
+    "막대가 만든 전기(가장 클 때 = 100%)": "Current made by the rod (largest = 100%)",
+    "안전 밸브": "Safety valve"
+  },
+  "phrases": {
+    "흐르지 않음": "Not flowing",
+    "없음": "None",
+    "닫힘": "Closed",
+    "꺼져 있음": "Off",
+    "손잡이를 눌러야 밸브가 열려요. 불꽃이 막대를 데우면 생긴 전기로 전자석이 밸브를 붙잡아요. 불이 꺼져 막대가 식으면 용수철이 밸브를 닫아요.": "You must push the knob to open the valve. When the flame warms the rod, the current it makes lets the electromagnet hold the valve. When the flame goes out and the rod cools, the spring closes the valve.",
+    "가스 냄새가 나면 불을 켜거나 전기 스위치·전자 제품을 만지지 마세요. 가스 밸브를 잠그고 창문을 열어 환기한 뒤, 밖으로 나가 어른과 가스 회사나 119에 알리세요.": "If you smell gas, do not light a flame or touch electric switches or electronic devices. Close the gas valve and open the windows to let in fresh air, then go outside and tell an adult, the gas company, or the emergency number (119 in Korea).",
+    "이 장치가 있어도 불을 켠 채 자리를 비우지 마세요. 손잡이를 묶거나 눌러 고정하지 말고, 고장 같으면 직접 고치지 말고 서비스 센터에 맡기세요.": "Even with this device, never leave while the flame is on. Do not tie or wedge the knob in the pushed position, and if it seems broken, do not fix it yourself. Take it to a service center.",
+    "파란 원뿔은 불꽃, 불이 꺼진 뒤 버너 위로 떠오르는 연두 점은 타지 않고 나온 가스예요. 꺼진 뒤 닫히기까지의 시간은 실제보다 짧게 그렸어요. 실제로는 몇 초쯤 가스가 더 나올 수 있어요. 냄비 바닥 온도 센서는 다른 장치라 그리지 않았어요.": "The blue cone is the flame, and the light green dots rising above the burner after the flame goes out are gas that came out without burning. The time from going out to closing is drawn shorter than in real life. In real life, gas can keep coming out for a few more seconds. The temperature sensor on the bottom of the pot is a different device, so it is not drawn.",
+    "손잡이를 눌러 돌림": "Pushing and turning the knob",
+    "열림 — 손으로 누름": "Open — pushed by hand",
+    "흐름": "Flow",
+    "불이 붙음 — 막대가 데워지는 동안 누르고 있음": "Flame lit — keep pushing while the rod warms up",
+    "탐": "Burning",
+    "열림 — 전자석이 붙잡음": "Open — held by the electromagnet",
+    "손을 뗐지만 전자석이 밸브를 붙잡음": "You let go, but the electromagnet holds the valve",
+    "바람이 붊": "Wind blows",
+    "불이 꺼짐 — 막대가 식는 동안 가스가 조금 나옴": "Flame out — a little gas comes out while the rod cools",
+    "닫히는 중": "Closing",
+    "전기가 모자라 용수철이 밸브를 닫음": "The current is too small, so the spring closes the valve",
+    "가스가 막힘": "Gas is blocked",
+    "사람이 손잡이를 끈 자리로 돌림": "A person turns the knob to the off position",
+    "밸브와 안전 밸브 통은 ≈3배로 크게 그렸어요. 가스와 공기를 섞는 관, 점화 회로와 전지는 뺐어요. 연두 점은 가스, 노란 점은 전류예요.": "The valve and the safety valve body are drawn ≈3 times larger. The pipe that mixes gas and air, the ignition circuit, and the battery are left out. Light green dots are gas, and yellow dots are current.",
+    "서로 다른 두 금속을 붙인 끝을 데우면 아주 작은 전기가 생겨요. 이 전기로 전자석은 닿아 있는 쇠판을 붙잡을 수 있지만, 떨어진 쇠판을 끌어당길 만큼 세지는 않아요.": "When you heat the end where two different metals are joined, a very small current is made. With this current the electromagnet can hold an iron plate that is touching it, but it is not strong enough to pull in an iron plate that is far away.",
+    "노란 점은 전류예요. 막대 끝의 빨간빛은 뜨거운 정도이고, 코일의 주황빛은 흐르는 전류의 세기예요. 화살표 길이는 크기를 대강 비교한 것이에요.": "The yellow dots are current. The red glow at the end of the rod shows how hot it is, and the orange glow of the coil shows the strength of the current flowing. The arrow lengths roughly compare the sizes."
+  }
+}

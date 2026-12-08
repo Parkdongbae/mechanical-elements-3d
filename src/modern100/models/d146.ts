@@ -844,7 +844,7 @@ export default function buildD146(): ModernModel {
     out.push({ label: '풀림 힘(눈금)', value: s.D.toFixed(1) });
     out.push({ label: '물고기가 당기는 힘(눈금)', value: s.P.toFixed(1) });
     out.push({ label: '줄에 걸린 힘(눈금)', value: `${s.T.toFixed(1)}${s.T > K.LINE_LIMIT + 1e-6 ? ` — 줄이 견디는 힘 ${K.LINE_LIMIT}을 넘어요` : ''}` });
-    out.push({ label: '실패', value: s.v > 1e-6 ? `풀림: 1초에 ${s.v.toFixed(2)}` : '멈춤' });
+    out.push({ label: '실패', value: s.v > 1e-6 ? `줄 풀림: 1초에 ${s.v.toFixed(2)}(모형 길이)` : '멈춤' });
     const principle = [
       '당기는 힘이 풀림 힘보다 작으면 실패가 멈춰 있어요. 더 세게 당기면 실패가 돌며 줄이 풀려, 줄에 걸린 힘은 풀림 힘보다 커지지 않아요.',
       '손잡이를 조이면 용수철이 줄어들어 판 묶음을 더 세게 눌러요. 누르는 힘이 클수록 마찰이 커져요.',

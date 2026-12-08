@@ -1,0 +1,84 @@
+{
+  "n": 130,
+  "text": {
+    "title": "Four-legged robot leg",
+    "where": "Inspection robots in factories and power plants, research four-legged robots, robot dogs",
+    "principle": "Once the path the foot tip will follow is chosen, the two joint angles are worked out backward from the lengths of the thigh and shin. The hip motor in the body turns the thigh, and the knee motor in the body turns the shin through a crank and a rod.",
+    "easy": "A robot leg has two motors. One turns the thigh and the other turns the shin. The motor that turns the knee is heavy, so it sits in the body, and a rod sends the force to the knee. The robot first chooses the path of the foot tip, and then it works out how much each of the two joints must bend to follow that path.",
+    "parts": [
+      "Hip motor and thigh",
+      "Knee motor and crank",
+      "Knee rod",
+      "Shin and foot",
+      "Body",
+      "Treadmill belt"
+    ],
+    "aka": "Quadruped walking robot, robot dog, inverse kinematics, parallelogram linkage, trot gait",
+    "why": "If the knee motor is in the body, the end of the leg is light, so it can be swung fast with little force. If you choose the foot-tip path first and then work out the angles, you can turn the height of a stair or the size of a step into one number.",
+    "ask": [
+      {
+        "q": "Why is the knee motor put in the body instead of at the knee?",
+        "a": "Because the end of the leg becomes light, and it can be swung fast with little force. The rod sends the force to the knee."
+      },
+      {
+        "q": "If you raise the step height, what changes for the two motors?",
+        "a": "To lift the foot high, the knee must bend more, so the crank and the thigh turn more as the leg swings."
+      }
+    ]
+  },
+  "stages": {
+    "러닝머신 위를 걷는 로봇": "Robot walking on a treadmill",
+    "대각선의 두 다리씩 번갈아 디뎌요. 디딘 발은 띠와 함께 뒤로 가고, 든 발은 앞으로 와요.": "The two diagonal legs step in turns. A foot on the ground goes backward with the belt, and a lifted foot comes forward.",
+    "무릎 전동기와 막대": "Knee motor and rod",
+    "무릎 전동기는 몸통에 있어요. 주황 크랭크가 막대를 밀고 당겨 정강이를 돌려요.": "The knee motor is in the body. The orange crank pushes and pulls the rod and turns the shin.",
+    "발끝 길과 두 관절 각": "Foot-tip path and two joint angles",
+    "분홍 길이 발끝이 갈 길이에요. 로봇은 이 길에 맞는 넓적다리 각과 정강이 각을 계산해서 두 전동기를 돌려요.": "The pink line is the path the foot tip will follow. The robot works out the thigh angle and shin angle that fit this path, and turns the two motors."
+  },
+  "controls": {
+    "발들기 높이(걸음 높이)": "Foot lift (step height)",
+    "보폭 (한 걸음 길이)": "Stride (step length)",
+    "낮고 짧게": "Low and short",
+    "보통": "Normal",
+    "높게 들기": "High lift",
+    "크게 성큼": "Long stride"
+  },
+  "tags": {
+    "넓적다리": "Thigh",
+    "넓적다리 각": "Thigh angle",
+    "디딤(곧게 뒤로)": "Stance (straight back)",
+    "러닝머신 띠": "Treadmill belt",
+    "몸통": "Body",
+    "무릎 막대": "Knee rod",
+    "무릎 전동기(몸통에 붙음)": "Knee motor (on body)",
+    "발": "Foot",
+    "발끝 길": "Foot-tip path",
+    "엉덩 전동기": "Hip motor",
+    "정강이": "Shin",
+    "정강이 지레": "Shin lever",
+    "크랭크": "Crank",
+    "크랭크 각": "Crank angle"
+  },
+  "notes": {
+    "왼쪽 앞다리": "Front left leg",
+    "디딘 다리": "Legs on the ground",
+    "넓적다리(엉덩 전동기)": "Thigh (hip motor)",
+    "크랭크(무릎 전동기)": "Crank (knee motor)",
+    "띠 빠르기": "Belt speed",
+    "색": "Colors"
+  },
+  "phrases": {
+    "디딤 — 발이 띠와 함께 뒤로": "Stance — foot goes back with the belt",
+    "개": "legs",
+    "아래에서 뒤로": "Back from straight down:",
+    "위에서 뒤로": "Back from straight up:",
+    "대각선의 두 다리가 함께 디뎌서 늘 두 발 이상이 몸을 받쳐요.": "The two diagonal legs step together, so at least two feet always hold up the body.",
+    "파랑은 엉덩 전동기와 그것이 돌리는 넓적다리, 주황은 무릎 전동기와 그것이 돌리는 크랭크·막대·정강이 지레예요.": "Blue is the hip motor and the thigh it turns. Orange is the knee motor and the crank, rod, and shin lever it turns.",
+    "흰 화살표는 러닝머신 띠가 가는 쪽이에요. 띠의 회색 줄무늬가 띠와 함께 움직여요.": "The white arrow shows the way the treadmill belt moves. The gray stripes on the belt move with the belt.",
+    "무릎 전동기의 축은 엉덩 전동기와 넓적다리 속을 지나 바깥의 크랭크를 돌려요(속은 보이지 않아요).": "The shaft of the knee motor passes through the hip motor and the thigh and turns the crank on the outside (the inside cannot be seen).",
+    "옆으로 벌리는 관절, 몸통의 흔들림, 발의 힘 감지, 전선·전지는 뺐어요. 로봇은 러닝머신 위를 걸어요 — 띠가 디딘 발과 같은 빠르기로 뒤로 감겨서, 앞으로 걸어도 몸은 제자리에 있어요. 네 다리가 같은 길을 반 걸음씩 엇갈려 걷는 걸음새 하나만 보이고, 보기 쉽게 천천히(한 걸음 1.6초) 걸어요.": "The sideways joints, the swaying of the body, the foot force sensors, and the wires and battery are left out. The robot walks on a treadmill — the belt rolls backward at the same speed as the foot on the ground, so even when the robot walks forward, its body stays in place. Only one gait is shown, in which the four legs follow the same path half a step apart, and it walks slowly (1.6 s per step) so it is easy to see.",
+    "흔듦 — 발을 들어 앞으로": "Swing — foot lifts and goes forward",
+    "무릎 전동기를 몸통에 두면 다리가 가벼워 빨리 흔들 수 있어요. 막대는 넓적다리와 늘 나란해서 크랭크가 돈 만큼 정강이도 돌아요.": "If the knee motor is in the body, the leg is light and can be swung fast. The rod is always parallel to the thigh, so the shin turns as much as the crank turns.",
+    "발끝 길을 먼저 정하고, 두 다리 길이로 삼각형을 풀어 관절 각을 구해요. 이것을 거꾸로 계산하기(역기구학)라고 해요.": "First choose the foot-tip path, then solve a triangle with the lengths of the two leg parts to find the joint angles. This is called working backward (inverse kinematics).",
+    "분홍 선은 왼쪽 앞다리 발끝이 지나는 길이에요(짙은 부분이 디딤, 분홍 공이 지금 발끝). 파랑 호는 아래 방향에서 넓적다리까지, 주황 호는 위 방향에서 크랭크까지의 각이에요.": "The pink line is the path of the front left foot tip (the dark part is the stance, and the pink ball is the foot tip right now). The blue arc is the angle from straight down to the thigh, and the orange arc is the angle from straight up to the crank."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "n": 110,
+  "text": {
+    "title": "Extending suitcase handle",
+    "where": "The pull handle of a suitcase with wheels",
+    "principle": "When you press the button, the rod inside the tube goes down and pulls the locking pin through a slanted groove, taking it out of a hole in the outer tube. Meanwhile, the inner tube slides. When you let go of the button, a spring pushes the pin, and when it reaches the next hole, the pin snaps in and locks.",
+    "easy": "When you press the handle button, the long rod inside the tube goes down. The end of the rod pushes the slanted groove of the yellow locking pin and pulls the pin inward. Then you can pull the handle out. When you let go of the button, a spring pushes the pin, and it locks with a click at the next hole.",
+    "parts": [
+      "Handle",
+      "Button",
+      "Push rod",
+      "Locking pin",
+      "Inner tube",
+      "Outer tube"
+    ],
+    "aka": "Carrier handle, trolley handle, telescoping handle",
+    "why": "When you pull the suitcase, the handle must be long so you do not have to bend over, and when you pack it, it must be short to take less space. One button pulls the pin in the tube out of the hole, and when you let go, it locks by itself, so the handle does not suddenly slide in while you pull.",
+    "ask": [
+      {
+        "q": "Why does the handle not lock right away when you let go of the button, but lock with a click after moving a little more?",
+        "a": "Because the pin is pressed against the wall of the outer tube, and only when the tube moves and the pin lines up with a hole does the spring push it into the hole."
+      },
+      {
+        "q": "The button is at the top of the handle, so how does it move the pin at the bottom?",
+        "a": "The button pushes the long rod inside the tube down. The bump at the end of the rod pushes the slanted groove of the pin and pulls the pin sideways."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "단추를 누른 채 손잡이를 끌어올리고, 놓으면 다음 높이에서 딸깍 잠겨요.": "Pull the handle up while holding the button, and when you let go, it locks with a click at the next height.",
+    "관 속": "Inside the tube",
+    "단추를 누르면 관 속의 긴 막대가 내려가 아래의 노란 잠금 핀을 끌어당겨요.": "When you press the button, the long rod inside the tube goes down and pulls in the yellow locking pin below.",
+    "잠금 핀": "Locking pin",
+    "막대 끝 돌기가 비스듬한 홈을 밀면 핀이 옆으로 들어가 구멍에서 빠져요.": "When the bump at the end of the rod pushes the slanted groove, the pin goes in sideways and comes out of the hole."
+  },
+  "controls": {
+    "단추 누르기": "Press the button",
+    "손잡이 높이": "Handle height",
+    "칸": "notches",
+    "눌러서 끝까지": "Press and extend fully",
+    "눌러서 접기": "Press and fold",
+    "단추 놓기": "Release the button"
+  },
+  "tags": {
+    "가로대": "Cross bar",
+    "단추": "Button",
+    "막대 끝 돌기": "Bump at rod end",
+    "미는 막대": "Push rod",
+    "바깥 관": "Outer tube",
+    "바깥 관 구멍": "Hole in outer tube",
+    "바퀴": "Wheel",
+    "비스듬한 홈": "Slanted groove",
+    "손잡이": "Handle",
+    "안쪽 관": "Inner tube",
+    "여행 가방": "Suitcase",
+    "잠금 핀": "Locking pin",
+    "핀 용수철": "Pin spring"
+  },
+  "notes": {
+    "단추": "Button",
+    "손잡이 높이": "Handle height",
+    "잠금 핀": "Locking pin",
+    "잠김": "Locked"
+  },
+  "phrases": {
+    "접힘": "Folded",
+    "바깥 관 구멍에 끼움(잠김)": "In a hole of the outer tube (locked)",
+    "단추를 누른 동안만 손잡이가 움직여요. 놓으면 다음 높이의 구멍에서 핀이 끼워져 잠겨요.": "The handle moves only while you hold the button. When you let go, the pin snaps into the hole at the next height and locks.",
+    "색: 노랑 = 잠금 핀, 빨강 = 단추, 은색 = 바깥 관, 짙은 은색 = 안쪽 관, 보라 화살표 = 손의 힘, 초록 화살표 = 핀이 가는 쪽.": "Colors: yellow = locking pin, red = button, silver = outer tube, dark silver = inner tube, purple arrow = hand force, green arrow = the direction the pin moves.",
+    "관·핀·단추를 크게 그렸고 관을 가방 밖에 붙였어요. 관이 셋인 손잡이도 많아요. 안쪽 관은 손잡이가 늘어날 때만 밖으로 나와요.": "The tubes, pin, and button are drawn big, and the tubes are attached outside the suitcase. Many handles have three tubes. The inner tube comes out only when the handle extends.",
+    "손잡이를 접을 때 관 사이에 손가락이 끼지 않게 조심하세요. 잠기지 않은 채 들어 올리면 손잡이가 빠질 수 있어요.": "When you fold the handle, be careful not to catch your fingers between the tubes. If you lift the suitcase while the handle is not locked, the handle can come out.",
+    "구멍에 끼운 채 조금 들어감": "In the hole, pulled in slightly",
+    "안으로 들어감(풀림)": "Pulled inside (released)",
+    "움직이는 중(": "Moving (",
+    "바깥 관 벽에 눌려 있음": "Pressed against the wall of the outer tube",
+    "가운데": "Middle",
+    "끝까지": "Fully extended",
+    "단추를 56% 넘게 눌러야 움직여요": "You must press the button more than 56% for it to move",
+    "단추와 가로대, 관 속의 긴 막대는 한 몸이에요. 단추를 누르면 막대가 내려가 맨 아래의 잠금 핀을 끌어들여요. 왼쪽과 오른쪽 관에서 함께 일어나요.": "The button, the cross bar, and the long rods in the tubes are one piece. When you press the button, the rods go down and pull in the locking pins at the very bottom. This happens in the left and right tubes together.",
+    "관 속이 보이게 바깥 관과 안쪽 관, 손잡이의 앞쪽(카메라 쪽) 벽과 위 고리를 감췄어요. 관·핀·단추를 크게 그렸고 관을 가방 밖에 붙였어요.": "To show inside the tubes, the outer tube, the inner tube, the front wall of the handle (the camera side), and the top ring are hidden. The tubes, pin, and button are drawn big, and the tubes are attached outside the suitcase.",
+    "비스듬한 홈이 위아래 움직임을 옆 움직임으로 바꿔요. 막대가 0.05 내려가면 핀은 0.025 들어가요. 손을 떼면 핀 용수철이 핀을 밀고, 홈이 돌기를 밀어 단추도 올라와요.": "The slanted groove turns an up-and-down motion into a sideways motion. When the rod goes down 0.05, the pin goes in 0.025. When you let go, the pin spring pushes the pin, and the groove pushes the bump, so the button comes back up too.",
+    "핀이 보이게 바깥 관과 안쪽 관, 손잡이의 앞쪽(카메라 쪽) 벽과 위 고리를 감췄어요. 핀과 홈을 크게 그렸고, 손잡이가 늘어나면 카메라도 함께 올라가요.": "To show the pin, the outer tube, the inner tube, the front wall of the handle (the camera side), and the top ring are hidden. The pin and the groove are drawn big, and when the handle extends, the camera also rises with it."
+  }
+}

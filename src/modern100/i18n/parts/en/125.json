@@ -1,0 +1,86 @@
+{
+  "n": 125,
+  "text": {
+    "title": "Airplane landing gear",
+    "where": "The wheel legs of passenger and cargo planes, the folding wheels of small planes, some helicopters",
+    "principle": "A cylinder folds the leg toward the fuselage and extends it again. The folding brace beside the leg goes a little past the straight position when fully extended and touches a stop block, so the force pushing on the wheel presses the knee toward the stop block and locks it.",
+    "easy": "After a plane takes off, it folds its wheel legs into the fuselage, and it extends them again when it lands. The brace beside the leg bends like a knee. When fully extended, it goes a little past the straight position and touches a stop block. Then the harder the ground pushes the wheel, the more the knee is pressed toward the block, so it does not fold. When folding, a small cylinder first pushes the knee back and unlocks it.",
+    "parts": [
+      "Leg and wheel",
+      "Main cylinder",
+      "Folding brace (upper and lower bars)",
+      "Stop block and locking spring",
+      "Release cylinder"
+    ],
+    "aka": "Landing gear, retractable landing gear, drag brace, down-lock (over-center lock)",
+    "why": "If a plane flies with its wheels out, the air pushes against them a lot and the plane uses much more fuel. To fold them in, the leg must be able to move, but once it is down, it must never fold, even under a big force. If it is locked past the straight position, a bigger force makes it firmer.",
+    "ask": [
+      {
+        "q": "What happens if the knee stops exactly at the straight position, without going past it?",
+        "a": "If the force pushing on the wheel is even a little off, the knee can bend to either side. It must go past and touch the stop block, so the force goes only toward the block."
+      },
+      {
+        "q": "Why must the release cylinder move first when folding?",
+        "a": "A locked brace is made to hold even against the force that folds the leg. Only when the knee is pushed back past the straight position can it bend."
+      }
+    ]
+  },
+  "stages": {
+    "접고 펴기": "Folding and extending",
+    "주 실린더가 다리를 뒤로 접어 몸통 속에 넣고, 다시 펴서 내려요.": "The main cylinder folds the leg backward into the fuselage, and extends it again to lower it.",
+    "꺾임을 넘어 잠김": "Locked past the bend",
+    "펴질 때 무릎이 점선(곧은 자세)을 조금 넘어 빨간 멈춤 턱에 닿아요. 접을 때는 풀림 실린더가 무릎을 점선 너머로 되밀어요.": "When the leg is extended, the knee goes a little past the dotted line (straight position) and touches the red stop block. When folding, the release cylinder pushes the knee back past the dotted line.",
+    "힘이 와도 잠김": "Locked under force",
+    "땅이 바퀴를 뒤로 밀면 주황 아래 막대가 눌리고, 무릎은 멈춤 턱 쪽으로 더 눌려요. 그래서 버팀대가 접히지 않아요.": "When the ground pushes the wheel backward, the orange lower bar is pressed, and the knee is pressed even more toward the stop block. So the brace does not fold."
+  },
+  "controls": {
+    "착륙 장치(올림 0 · 내림 1)": "Landing gear (up 0 · down 1)",
+    "내리기": "Lower",
+    "올리기": "Raise"
+  },
+  "tags": {
+    "곧은 자세": "Straight position",
+    "다리": "Leg",
+    "땅에서 뜬 바퀴": "Wheel off the ground",
+    "땅이 미는 힘": "Push from the ground",
+    "막대가 눌림": "Bar pressed",
+    "멈춤 턱": "Stop block",
+    "몸통": "Fuselage",
+    "무릎": "Knee",
+    "무릎이 턱 쪽으로": "Knee pushed to stop",
+    "바퀴": "Wheel",
+    "아래 막대": "Lower bar",
+    "위 막대": "Upper bar",
+    "잠금 용수철": "Locking spring",
+    "접히는 버팀대": "Folding brace",
+    "주 실린더": "Main cylinder",
+    "턱에서 떨어진 위 막대": "Upper bar off the stop",
+    "풀림 실린더": "Release cylinder"
+  },
+  "notes": {
+    "다리 각": "Leg angle",
+    "무릎이 곧은 자세를 넘은 각": "Knee angle past straight",
+    "주 실린더 길이": "Main cylinder length",
+    "상태": "Status"
+  },
+  "phrases": {
+    "= 내림": "= down",
+    "= 접힘)": "= folded)",
+    "°(+ 가 잠김 쪽)": "°(+ is the locked side)",
+    "잠김": "Locked",
+    "유압 실린더가 다리를 뒤로 돌려 몸통 속 바퀴 칸에 접어 넣어요. 날 때 바람의 저항을 줄여요.": "A hydraulic cylinder turns the leg backward and folds it into the wheel bay inside the fuselage. This lowers the air resistance in flight.",
+    "실물은 무릎을 붙잡는 작은 잠금 링크가 따로 있는 경우가 많아요. 모형은 무릎 자체가 넘어 잠기는 꼴로 줄였어요.": "A real one often has a separate small locking link that holds the knee. The model is simplified so that the knee itself goes past and locks.",
+    "접는 방향은 비행기마다 달라요(앞·뒤·안쪽). 모형은 뒤로 접혀요. 바퀴 칸 문과 완충 장치, 유압 관은 뺐고 몸통은 아랫면만 그렸어요.": "The folding direction differs from plane to plane (forward, backward, inward). The model folds backward. The wheel bay door, the shock absorber, and the hydraulic pipes are left out, and only the underside of the fuselage is drawn.",
+    "몸통은 앞쪽을 잘라 바퀴 칸 속을 보였어요(살구색이 잘린 면). 실린더는 바퀴 칸 천장의 받침과 다리 사이에서 늘고 줄고, 접힌 다리와 바퀴는 몸통 아랫면 위 바퀴 칸에 들어가요.": "The front of the fuselage is cut away to show inside the wheel bay (the apricot color is the cut face). The cylinder gets longer and shorter between the mount on the ceiling of the wheel bay and the leg, and the folded leg and wheel go into the wheel bay above the underside of the fuselage.",
+    "잠금 풀기": "Unlocking",
+    "접는 중": "Folding",
+    "접힘": "Folded",
+    "펴는 중": "Extending",
+    "잠그는 중": "Locking",
+    "버팀대는 무릎이 곧은 자세(점선)를 4° 넘어 빨간 멈춤 턱에 닿을 때까지 펴져요. 용수철이 그 자세를 지키고, 접을 때는 풀림 실린더가 먼저 무릎을 되밀어요.": "The brace extends until the knee goes 4° past the straight position (dotted line) and touches the red stop block. The spring keeps that position, and when folding, the release cylinder first pushes the knee back.",
+    "색: 파랑은 위 막대, 주황은 아래 막대, 노랑은 잠금 용수철, 빨간 덩이는 멈춤 턱이에요. 점선은 무릎이 지나야 하는 곧은 자세예요.": "Colors: blue is the upper bar, orange is the lower bar, yellow is the locking spring, and the red block is the stop block. The dotted line is the straight position that the knee must pass.",
+    "지금은 비행기가 땅을 떠나 바퀴를 미는 힘이 없어요. 위 막대가 멈춤 턱에서 떨어져 버팀대가 꺾일 수 있어요. 「내리기」로 잠그면 땅이 미는 힘을 볼 수 있어요.": "Right now the plane has left the ground, so nothing pushes on the wheel. The upper bar is off the stop block, so the brace can bend. If you lock it with “Lower”, you can see the push from the ground.",
+    "화살표 색: 빨강은 땅이 미는 힘, 초록은 막대가 눌리는 힘, 노랑은 위 막대가 멈춤 턱을 누르는 쪽이에요. 땅 띠와 화살표는 다리가 내려와 잠겨 있을 때만 그려요. 실제로는 비행기가 땅을 떠난 뒤에 잠금을 풀고 접으므로, 잠금이 풀리면 땅을 치워요.": "Arrow colors: red is the push from the ground, green is the force pressing the bar, and yellow is the direction in which the upper bar presses the stop block. The ground strip and the arrows are drawn only when the leg is down and locked. In real life the plane unlocks and folds the leg after it leaves the ground, so the ground is removed when the lock is released.",
+    "땅이 바퀴를 뒤로 밀면 아래 막대가 눌려 무릎을 멈춤 턱 쪽으로 밀어요. 힘이 셀수록 더 단단히 잠겨요.": "When the ground pushes the wheel backward, the lower bar is pressed and pushes the knee toward the stop block. The bigger the force, the firmer it locks."
+  }
+}

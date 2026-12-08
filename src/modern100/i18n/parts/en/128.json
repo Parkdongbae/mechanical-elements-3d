@@ -1,0 +1,92 @@
+{
+  "n": 128,
+  "text": {
+    "title": "Cable car rope grip",
+    "where": "Gondolas (automatic circulating cable cars) on mountains and at ski resorts",
+    "principle": "In the station, an opening rail presses the grip's spring and opens the jaws, which let go of the rope, and tires push the car along slowly. When it leaves, once it reaches the same speed as the rope, the spring closes the jaws and the grip bites the rope again.",
+    "easy": "The rope of a gondola never stops and always moves at the same speed. A car goes along holding the rope with its grip. When it enters the station, a rail presses the grip open and it lets go of the rope. Then tires push the car and slow it down enough for people to get on and off. When it leaves, the tires speed it up to the speed of the rope again, and the spring closes the grip.",
+    "parts": [
+      "Moving rope",
+      "Two jaws of the rope grip",
+      "Grip spring and pressing wheel",
+      "Opening rail and station rail",
+      "Pushing tires",
+      "Car hanger"
+    ],
+    "aka": "Automatic circulating gondola, detachable grip, grip spring, opening rail, tire conveyor",
+    "why": "The rope never stops, so many cars can keep going back and forth quickly. The grip lets go of the rope only in the station, so the car can be very slow when people get on and off. A spring closes the grip, so it does not lose the rope even if the power goes out.",
+    "ask": [
+      {
+        "q": "Why is the car brought to the same speed as the rope before the grip closes?",
+        "a": "If the speeds differ, the jaws and the rope slip against each other and wear, and the car is jerked along. At the same speed, the grip can bite smoothly."
+      },
+      {
+        "q": "What keeps the grip closed outside the station?",
+        "a": "The grip spring. The jaws open only while the opening rail presses on the pressing wheel."
+      }
+    ]
+  },
+  "stages": {
+    "역을 지나는 차": "Car passing the station",
+    "줄은 늘 같은 빠르기로 돌아요. 차는 역에서만 줄을 놓고 느리게 가요.": "The rope always moves at the same speed. The car lets go of the rope only in the station and goes slowly.",
+    "집게가 열리고 닫힘": "Grip opens and closes",
+    "노란 여는 레일이 누름 바퀴를 누르면 용수철이 눌리고 턱이 벌어져요. 레일이 끝나면 용수철이 턱을 닫아요.": "When the yellow opening rail presses the pressing wheel, the spring is squeezed and the jaws open. When the rail ends, the spring closes the jaws.",
+    "타이어가 늦추고 빠르게": "Tires slow and speed up",
+    "줄을 놓은 차는 타이어에 밀려요. 들어올 때 늦추고, 나갈 때 줄과 같은 빠르기로 올려요.": "A car that has let go of the rope is pushed by the tires. They slow it when it comes in and raise it to the speed of the rope when it leaves."
+  },
+  "controls": {
+    "위치 (역 밖 → 역 안 → 역 밖)": "Position (outside → inside → outside the station)",
+    "역 밖": "Outside",
+    "여는 곳": "Opening point",
+    "역 가운데": "Station middle",
+    "닫는 곳": "Closing point"
+  },
+  "tags": {
+    "고정 턱": "Fixed jaw",
+    "누름 바퀴": "Pressing wheel",
+    "도는 줄": "Moving rope",
+    "마찰판(집게 윗면)": "Friction pad (grip top)",
+    "밀어 주는 타이어": "Pushing tires",
+    "여는 레일": "Opening rail",
+    "여는 레일이 누르는 힘": "Opening rail pressing",
+    "역의 레일": "Station rail",
+    "용수철이 미는 힘": "Spring pushing",
+    "움직이는 턱": "Moving jaw",
+    "줄": "Rope",
+    "줄 집게": "Rope grip",
+    "집게 용수철": "Grip spring",
+    "케이블카 차": "Cable car",
+    "타고 내리는 곳(느림)": "Boarding area (slow)",
+    "타이어가 미는 힘": "Push from tires"
+  },
+  "notes": {
+    "줄 빠르기": "Rope speed",
+    "차 빠르기": "Car speed",
+    "집게": "Grip",
+    "차를 받치는 것": "What carries the car",
+    "집게 용수철": "Grip spring",
+    "화살표 색": "Arrow colors"
+  },
+  "phrases": {
+    "늘 같음(100%)": "Always the same (100%)",
+    "줄을 꽉 물음": "Gripping the rope tightly",
+    "줄": "Rope",
+    "줄은 멈추지 않아요. 차는 역에서 줄을 놓았다가 다시 물어요.": "The rope never stops. The car lets go of the rope in the station and bites it again.",
+    "흰 화살표 = 줄이 가는 방향. 노랑 = 여는 레일": "White arrow = the direction the rope moves. Yellow = the opening rail",
+    "역 안의 길을 곧게 폈고, 줄을 돌리는 큰 바퀴와 타이어를 돌리는 띠는 뺐어요(타이어는 화면 밖에서 줄의 힘을 받아 돌아요).": "The path inside the station is straightened, and the big wheel that turns the rope and the belt that turns the tires are left out (the tires turn by taking power from the rope off screen).",
+    "역 안 빠르기(줄의 17%)는 보기 쉽게 정했고 줄과 집게는 차보다 3배쯤 굵게 그렸어요. 차는 오른쪽 끝에서 작아져 사라지고 왼쪽 끝에서 다음 차가 커지며 나타나요(되풀이하려고).": "The speed inside the station (17% of the rope) is chosen to be easy to see, and the rope and grip are drawn about 3 times thicker than the car. A car gets smaller and disappears at the right end, and the next car grows and appears at the left end (to repeat).",
+    "실제 줄은 역 안에서 차가 떨어져 나가도록 다른 길로 갈라져요. 여기서는 줄을 곧게 두고 집게가 위로 올라 줄에서 떨어져요.": "In real life, the rope branches off onto another path in the station so the car can come off it. Here the rope is left straight and the grip rises up and comes off the rope.",
+    "여는 중": "Opening",
+    "줄 → 역의 레일로 넘기는 중": "Handing over: rope → station rail",
+    "열림 — 줄을 놓음": "Open: rope released",
+    "역의 레일": "Station rail",
+    "닫는 중": "Closing",
+    "역의 레일 → 줄로 넘기는 중": "Handing over: station rail → rope",
+    "용수철이 늘 턱을 닫아요. 여는 레일이 누름 바퀴를 누를 때만 용수철이 눌리며 턱이 벌어져요.": "The spring always closes the jaws. Only while the opening rail presses the pressing wheel is the spring squeezed and the jaws open.",
+    "분홍 = 집게 용수철이 미는 힘, 짙은 회색 = 여는 레일이 누르는 힘. 노랑 = 여는 레일(줄 방향 화살표는 카메라가 줄을 따라 보므로 숨겼어요)": "Pink = the push of the grip spring, dark gray = the press of the opening rail. Yellow = the opening rail (the arrow for the rope direction is hidden because the camera looks along the rope)",
+    "「집게가 열리고 닫힘」 단계는 차 뒤에서 줄이 가는 쪽을 보는 그림이에요(노란 여는 레일이 왼쪽, 역의 레일이 오른쪽). 턱은 줄을 옆에서 물어서, 줄을 따라 보아야 열리고 닫히는 것이 보여요.": "The “Grip opens and closes” step looks from behind the car in the direction the rope goes (the yellow opening rail is on the left, the station rail on the right). The jaws bite the rope from the side, so you must look along the rope to see them open and close.",
+    "이 단계는 카메라가 차를 따라가요. 차는 가운데에 멈춘 듯 보이고 줄과 역이 지나가요. 차가 끝에서 작아져 사라지는 동안 카메라가 처음 자리로 물러나요.": "In this step, the camera follows the car. The car seems to stay in the middle while the rope and the station pass by. While the car gets smaller and disappears at the end, the camera moves back to its first place.",
+    "줄을 놓은 차는 타이어가 밀어요. 줄과 같은 빠르기가 된 뒤에 집게를 닫아야 줄과 미끄러지지 않아요.": "A car that has let go of the rope is pushed by the tires. The grip must close only after the car reaches the same speed as the rope, so it does not slip on the rope.",
+    "주황 = 타이어가 집게 윗판을 미는 힘, 흰 화살표 = 줄이 가는 방향": "Orange = the push of the tires on the top plate of the grip, white arrow = the direction the rope moves"
+  }
+}

@@ -73,7 +73,7 @@
     "배기가스를 바퀴에 보내는 우회 밸브는 뺐어요. 실제로는 이 밸브로 가스 일부를 다른 길로 보내 바퀴가 너무 빨라지는 것을 막을 수 있어요.": "The bypass valve for the exhaust gas going to the wheel is left out. In real life, this valve can send part of the gas along another path to keep the wheel from spinning too fast.",
     "배기 쪽의 압력이 높아지면 엔진이 가스를 내보내는 일이 늘 수 있어요. 점의 간격과 빠르기는 실제 압력을 재는 숫자가 아니에요. 축 받침의 기름과 엔진 속은 뺐어요.": "When the pressure on the exhaust side goes up, the engine may have to work more to push the gas out. The spacing and speed of the dots are not numbers that measure real pressure. The oil in the shaft bearing and the inside of the engine are left out.",
     "배기가스가 한쪽 바퀴를 돌리면 축을 따라 반대쪽 바퀴도 돌아 새 공기를 눌러요. 배기 쪽의 압력도 올라가므로 에너지를 공짜로 얻는 것은 아니에요.": "When the exhaust gas turns one wheel, the wheel on the other end of the shaft turns too and squeezes fresh air. The pressure on the exhaust side also goes up, so the energy is not free.",
-    "실제보다 크고 아주 느리게 그렸어요. 앞쪽을 잘라 낸 그림이라, 통 속을 도는 나머지 흐름은 2단계에서 봐요. 날개는 앞뒤로 비틀린 부분을 빼고 여덟 장으로 줄였어요.": "It is drawn bigger than real and very slowly. The front is cut away in this picture, so you can see the rest of the flow circling inside the housing in step 2. The blades are reduced to eight, without the twist from front to back.",
+    "실제보다 크고 아주 느리게 그렸어요. 앞쪽을 잘라 낸 그림이라, 통 속을 도는 나머지 흐름은 “날개와 흐름”에서 봐요. 날개는 앞뒤로 비틀린 부분을 빼고 여덟 장으로 줄였어요.": "It is drawn bigger than real and very slowly. The front is cut away in this picture, so you can see the rest of the flow circling inside the housing in the “Blades and flow” step. The blades are reduced to eight, without the twist from front to back.",
     "각 바퀴에 8장(모형)": "8 on each wheel (model)",
     "배기가스가 날개를 미는 힘": "Force of exhaust gas on the blades",
     "날개가 공기를 미는 힘": "Force of the blades on the air",

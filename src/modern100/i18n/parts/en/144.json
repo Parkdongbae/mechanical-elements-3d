@@ -1,0 +1,102 @@
+{
+  "n": 144,
+  "text": {
+    "title": "Tilt-and-turn window",
+    "where": "Inward-opening windows in homes and schools",
+    "principle": "Depending on the handle angle, a bar around the sash moves, and the locking pins either catch on or slip off the strike plates. The mix of pins decides whether the window is locked, opens sideways, or tilts only at the top.",
+    "easy": "With the handle down, the window is locked. Turn it sideways and the window opens sideways like a door. Turn it up and only the top tilts inward. The handle pushes a bar inside the edge of the sash, and the bar moves the locking pins attached to it together. A pin that catches behind the ledge of a strike plate on the frame keeps that spot from opening. The mix of caught pins changes the axis the window turns on.",
+    "parts": [
+      "Handle",
+      "Moving bar and locking pins",
+      "Strike plate",
+      "Lower tilt support",
+      "Top arm",
+      "Corner hinge"
+    ],
+    "aka": "Tilt-and-turn window, system window, espagnolette (moving bar), keeper (strike plate)",
+    "why": "Opening wide to the side lets in a lot of air and makes the window easy to clean. Tilting only the top opens just a small gap, so less rain comes in and it is hard to reach from outside, so you can let in air safely. One handle gives two choices, so a bar that changes the mix of pins is used.",
+    "ask": [
+      {
+        "q": "When the handle is up (tilt), what holds the lower corner of the window on the handle side?",
+        "a": "The lower pin is caught in the tilt support. So the window turns only on the lower horizontal axis, and the top tilts."
+      },
+      {
+        "q": "When the handle is sideways, why does the window not stay locked?",
+        "a": "The bar moves and the side locking pins slip out above the ledge of the strike plates. The top arm is tied to the window, so it can turn on the vertical axis on the hinge side."
+      }
+    ]
+  },
+  "stages": {
+    "손잡이 세 자리": "Three handle positions",
+    "손잡이 아래는 잠김, 옆은 옆으로 열기, 위는 기울이기예요. 손잡이를 돌릴 때마다 핀이 움직여요.": "Handle down is locked, sideways is open to the side, and up is tilt. The pins move each time you turn the handle.",
+    "잠금 핀의 조합": "Mix of locking pins",
+    "주황 핀이 파란 받침쇠의 턱 뒤에 있으면 걸린 거예요. 손잡이를 돌리면 핀들이 함께 움직여 조합이 바뀌어요.": "When an orange pin is behind the ledge of a blue strike plate, it is caught. When you turn the handle, the pins move together and the mix changes.",
+    "두 가지 도는 축": "Two turning axes",
+    "옆으로 열 때는 청록 세로 축, 기울일 때는 자홍 가로 축으로 돌아요. 두 축은 왼쪽 아래 모서리 경첩에서 만나요.": "To open sideways, the window turns on the teal vertical axis. To tilt, it turns on the magenta horizontal axis. The two axes meet at the corner hinge at the lower left."
+  },
+  "controls": {
+    "손잡이 각도(0 아래 · 90 옆 · 180 위)": "Handle angle (0 down · 90 side · 180 up)",
+    "창열기 정도(0 닫힘 · 100 끝까지)": "Window opening (0 closed · 100 fully)",
+    "잠금": "Lock",
+    "옆 열기": "Open sideways",
+    "기울이기": "Tilt"
+  },
+  "tags": {
+    "기울이는 축": "Tilting axis",
+    "기울임 받침": "Tilt support",
+    "막대 덮개판(속에 막대)": "Bar cover (bar inside)",
+    "모서리 경첩": "Corner hinge",
+    "모서리 돌림쇠": "Corner drive",
+    "문틀": "Frame",
+    "받침쇠(잠금)": "Strike plate (locking)",
+    "손잡이": "Handle",
+    "아래 핀": "Lower pin",
+    "옆으로 여는 축": "Side-opening axis",
+    "위 팔": "Top arm",
+    "위 핀": "Upper pin",
+    "잠금 핀(옆)": "Locking pin (side)",
+    "창짝": "Sash"
+  },
+  "notes": {
+    "손잡이": "Handle",
+    "막대가 움직인 거리": "Distance the bar moved",
+    "옆 잠금 핀 둘": "Two side locking pins",
+    "아래 기울임 받침": "Lower tilt support",
+    "위 팔 잠금": "Top arm lock",
+    "열린 각": "Open angle",
+    "색과 화살표": "Colors and arrows"
+  },
+  "phrases": {
+    "아래(잠금)": "Down (locked)",
+    "걸림": "Caught",
+    "풀림": "Free",
+    "닫힘": "Closed",
+    "잠김": "Locked",
+    "손잡이 각도 하나로 잠금·옆 열기·기울이기를 골라요. 손잡이가 창짝 둘레의 막대를 밀어 핀들의 자리가 한꺼번에 바뀌어요.": "One handle angle chooses lock, open sideways, or tilt. The handle pushes the bar around the sash, and the places of all the pins change at once.",
+    "주황 = 창짝과 함께 움직이는 잠금 핀, 파랑 = 문틀에 고정된 받침쇠. 보라 화살표 = 손이 손잡이를 돌리거나 창을 당기고 미는 힘.": "Orange = locking pins that move with the sash, blue = strike plates fixed to the frame. Purple arrow = force of the hand turning the handle or pulling and pushing the window.",
+    "핀과 받침쇠, 막대가 움직이는 거리를 ≈4배 크게, 핀 수를 넷으로 줄였어요. 실제 막대는 창짝 둘레 홈 속에 있어 보이지 않아요. 이 모형은 덮개판의 홈으로 핀만 보여요.": "The pins, the strike plates, and the distance the bar moves are drawn ≈4 times bigger, and the number of pins is cut to four. The real bar sits in a groove around the sash and cannot be seen. In this model, only the pins show through slots in the cover.",
+    "실제 창은 열린 채로는 손잡이가 돌아가지 않아요(잘못 조작 막는 장치, 그리지 않음). 그래서 열린 채 다른 손잡이 자리를 고르면 창을 먼저 닫고 손잡이를 돌린 뒤 다시 열어요. 손잡이 속 기어, 고무 패킹은 뺐고, 위 팔은 한 막대로 줄였어요(실제는 가위처럼 접혀요). 유리는 비치지 않게 옅은 하늘색으로 칠했어요.": "On a real window, the handle will not turn while the window is open (a device that stops wrong operation, not drawn). So if you pick another handle position while it is open, the window closes first, the handle turns, and then it opens again. The gears inside the handle and the rubber seals are left out, and the top arm is cut down to one bar (a real one folds like scissors). The glass is painted light sky blue so that it is easy to see.",
+    "핀의 수와 자리, 손잡이 순서는 제품마다 달라요. 기울어지는 각(10°)과 옆으로 여는 각(35°)은 모형 값이에요.": "The number and places of pins and the order of handle positions differ from product to product. The tilt angle (10°) and the side-opening angle (35°) are model values.",
+    "손잡이를 돌림": "Handle turned",
+    "돌리는 중": "Turning",
+    "옆(옆 열기)": "Side (open sideways)",
+    "옆으로 엶": "Opening sideways",
+    "옆으로": "Sideways",
+    "닫음": "Closing",
+    "위(기울이기)": "Up (tilt)",
+    "위가 안으로": "Top inward",
+    "기울임": "Tilting",
+    "손으로 조작": "Moved by hand",
+    "닫힌 창에서 손잡이를 돌려요": "Turn the handle on the closed window",
+    "잠겨 있어 열리지 않아요": "It is locked, so it does not open",
+    "위쪽을 안으로 기울여요": "Tilt the top inward",
+    "창을 닫아요": "Close the window",
+    "먼저 창을 닫아요(열린 채로는 손잡이가 안 돌아가요)": "Close the window first (the handle will not turn while it is open)",
+    "옆으로 열어요": "Open it sideways",
+    "먼저 창을 닫고 자동 움직임으로 돌아가요": "Close the window first and go back to the automatic motion",
+    "자동 움직임으로 돌아가는 중": "Going back to the automatic motion",
+    "아래: 옆 핀이 받침쇠에 걸려 잠겨요. 옆: 옆 핀이 빠지고 위 팔이 창에 묶여 옆으로 열려요. 위: 아래 핀이 기울임 받침에 걸리고 위 팔이 풀려 위쪽만 기울어요.": "Down: the side pins catch on the strike plates and lock the window. Side: the side pins come out and the top arm is tied to the window, so it opens sideways. Up: the lower pin catches on the tilt support and the top arm is freed, so only the top tilts.",
+    "옆으로 열 때는 위 팔 끝과 아래 모서리 경첩을 잇는 세로 축, 기울일 때는 아래 모서리 경첩과 기울임 받침을 잇는 가로 축으로 돌아요.": "To open sideways, the window turns on the vertical axis joining the end of the top arm and the lower corner hinge. To tilt, it turns on the horizontal axis joining the lower corner hinge and the tilt support.",
+    "청록 점선 = 옆으로 여는 축, 자홍 점선 = 기울이는 축(지금 쓰는 축이 진하고 굵어요. 한쪽으로 열려 있는 동안 다른 축은 창짝에 겹쳐 헷갈리므로 숨겨요). 보라 화살표 = 손이 손잡이를 돌리거나 창을 당기고 미는 힘.": "Teal dotted line = side-opening axis, magenta dotted line = tilting axis (the axis in use is darker and thicker; while the window is open one way, the other axis is hidden because it overlaps the sash and is confusing). Purple arrow = force of the hand turning the handle or pulling and pushing the window."
+  }
+}

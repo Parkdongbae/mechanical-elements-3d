@@ -1,0 +1,93 @@
+{
+  "n": 102,
+  "text": {
+    "title": "Blind cord lock",
+    "where": "One end of the top frame of a window blind",
+    "principle": "When the weight of the blind pulls the cord up, the toothed pin touching the cord is dragged up with it and squeezes the cord against the round seat. Tilt the cord toward the center, and it moves away from the pin and is released.",
+    "easy": "The weight of the blind always pulls the cord into the top frame. When the cord moves up, the toothed pin touching it is dragged up by friction. The higher the pin goes, the narrower the gap between the cord and the seat gets, and the cord is gripped. Pull the cord down, and the pin is dragged down and lets go. Tilt the cord toward the center, and it moves away from the pin, so you can lower the blind.",
+    "parts": [
+      "Pull cord",
+      "Round cord seat",
+      "Toothed pin",
+      "Groove the pin moves in",
+      "Blind slats",
+      "Bottom bar"
+    ],
+    "aka": "Blind cord lock, Venetian blind, wedge-like gripping lock",
+    "why": "If a spring presses on the cord, the cord feels stiff even when you raise the blind. This device grips only when the weight pulls the cord, because then the pin is dragged up. So it is light to raise, it locks by itself when you let go, and the heavier the blind, the tighter it grips.",
+    "ask": [
+      {
+        "q": "Does the lock get weaker when the blind is heavy?",
+        "a": "No. The harder the weight pulls the cord, the harder the pin is dragged up and the harder it grips the cord."
+      },
+      {
+        "q": "While it is locked, why does the blind not go down right away if you only tilt the cord toward the center?",
+        "a": "Because the pin is already gripping the cord. You must pull a little to drag the pin down, and then let go, before it goes down."
+      }
+    ]
+  },
+  "stages": {
+    "올리고 내리기": "Raising and lowering",
+    "줄을 당기면 올라가고, 놓으면 조금 내려오다 멈춰요. 가운데 쪽으로 기울이면 내려가요.": "Pull the cord and the blind goes up. Let go, and it slides down a little and stops. Tilt the cord toward the center, and it goes down.",
+    "줄 잠금 속": "Inside the cord lock",
+    "줄이 위로 움직이면 주황 톱니 핀이 끌려 올라가 줄을 받침에 물어요.": "When the cord moves up, the orange toothed pin is dragged up and grips the cord against the seat.",
+    "무는 까닭": "Why it grips",
+    "살의 무게가 줄을 당길수록 핀이 더 세게 물어요. 가운데 쪽으로 기울이면 줄이 핀에서 떨어져요.": "The harder the weight of the slats pulls the cord, the harder the pin grips. Tilt the cord toward the center, and it moves away from the pin."
+  },
+  "controls": {
+    "당김": "Pull",
+    "기울기": "Tilt",
+    "끝까지 당김": "Pull all the way",
+    "놓기": "Let go",
+    "가운데로 기울여 놓기": "Tilt to the center and let go"
+  },
+  "tags": {
+    "당김 줄": "Pull cord",
+    "둥근 줄 받침": "Round cord seat",
+    "물린 줄": "Gripped cord",
+    "블라인드 살": "Blind slat",
+    "살 쪽으로 가는 줄": "Cord to the slats",
+    "살의 무게가 당기는 쪽": "Weight of slats pulls here",
+    "손이 당기는 줄": "Cord pulled by hand",
+    "아래 막대": "Bottom bar",
+    "위 틀": "Top frame",
+    "줄이 핀을 끄는 힘": "Cord dragging the pin",
+    "톱니 핀": "Toothed pin",
+    "풀린 줄": "Released cord",
+    "핀이 오르내리는 홈": "Groove for the pin"
+  },
+  "notes": {
+    "블라인드 높이": "Blind height",
+    "톱니 핀": "Toothed pin",
+    "줄 기울기": "Cord tilt"
+  },
+  "phrases": {
+    "줄을 물었어요(잠김)": "Gripping the cord (locked)",
+    "곧게": "Straight",
+    "잠김: 손을 놓아도 멈춰 있어요": "Locked: it stays put even if you let go",
+    "블라인드의 무게는 늘 줄을 위 틀 속으로 당겨요. 그런데 줄이 위로 움직이면 핀이 줄을 물어 멈춰요.": "The weight of the blind always pulls the cord into the top frame. But when the cord moves up, the pin grips it and stops it.",
+    "잠금 장치는 아주 크게 그렸고 앞벽을 뺐어요. 줄은 두 가닥, 살은 12장만 그렸어요.": "The lock is drawn very large, with the front wall removed. Only two cords and 12 slats are drawn.",
+    "잠기기 전에 블라인드가 조금 미끄러져 내려와요. 그 길이는 보기용이에요. 핀이 홈에서 미끄러진다고 보았고, 굴러가는 톱니 바퀴를 쓰는 제품도 있어요.": "Before it locks, the blind slides down a little. That length is for display. Here the pin is shown sliding in the groove, but some products use a rolling toothed wheel.",
+    "어느 쪽으로 기울여야 풀리는지는 제품마다 다를 수 있어요. 손은 보라 화살표로 나타냈어요.": "Which way you must tilt to release it can differ from product to product. The hand is shown as a purple arrow.",
+    "위 틀 속의 잠금 장치는 안 보여요. 「줄 잠금 속」에서 크게 그렸어요. 줄이 늘어지는 모습을 살과 겹치지 않게 살의 폭을 위 틀보다 좁게 그렸어요.": "The lock inside the top frame cannot be seen. It is drawn large in the “Inside the cord lock” step. So that the hanging cord does not overlap the slats, the slats are drawn narrower than the top frame.",
+    "손으로 조작할 때: 줄을 당겼다 놓으면 잠기고, 가운데로 기울인 채 살짝 당겼다 풀어야 블라인드가 내려가요. 물린 채 기울이기만 해서는 내려가지 않아요.": "When you work it by hand: pull the cord and let go, and it locks. To lower the blind, tilt the cord to the center, pull a little, and release. Just tilting while it is gripped will not lower it.",
+    "당겨 올림: 핀이 끌려 내려가 풀려요": "Pulled up: the pin is dragged down and lets go",
+    "끌려 가는 중": "Being dragged",
+    "내려가 있어요(풀림)": "Down (released)",
+    "줄을 잡고 있어요": "Holding the cord",
+    "손을 놓음: 줄이 핀을 끌어 올려 물려요": "Let go: the cord drags the pin up and it grips",
+    "잠김: 무게가 줄을 당겨도 멈춰 있어요": "Locked: it stays put even when the weight pulls the cord",
+    "가운데 쪽": "Toward the center",
+    "가운데 쪽으로 기울여 살짝 당김: 핀이 내려가요": "Tilted toward the center and pulled a little: the pin goes down",
+    "줄이 핀에서 떨어져 블라인드가 내려가요": "The cord moves away from the pin and the blind goes down",
+    "줄을 곧게 되돌리는 중": "Bringing the cord back to straight",
+    "손을 놓음: 다시 물려요": "Let go: it grips again",
+    "손이 줄을 잡고 있어요": "The hand is holding the cord",
+    "바깥 쪽 8°": "Outward 8°",
+    "잠겨서 줄이 따라오지 않아요": "It is locked, so the cord does not follow",
+    "핀이 물고 있어서 기울이기만 해서는 내려가지 않아요. 살짝 당겼다 풀어야 해요": "The pin is gripping, so tilting alone will not lower it. You must pull a little and release",
+    "처음 자세로 돌아가는 중": "Going back to the start position",
+    "줄이 위로 움직이면 줄에 닿은 톱니 핀이 마찰로 끌려 올라가요. 홈의 위쪽은 받침과 가까워서 줄이 그 사이에 물려요.": "When the cord moves up, the toothed pin touching it is dragged up by friction. The top of the groove is close to the seat, so the cord is gripped between them.",
+    "무게가 줄을 세게 당길수록 핀도 세게 끌려 올라가 더 세게 물어요. 줄을 아래로 당기면 핀이 끌려 내려가 풀리고, 가운데 쪽으로 기울이면 줄이 핀에서 떨어져요.": "The harder the weight pulls the cord, the harder the pin is dragged up and the harder it grips. Pull the cord down, and the pin is dragged down and lets go. Tilt the cord toward the center, and it moves away from the pin."
+  }
+}

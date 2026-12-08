@@ -1,0 +1,103 @@
+{
+  "n": 138,
+  "text": {
+    "title": "Wafer-carrying arm",
+    "where": "In the middle of the vacuum transfer chamber of semiconductor factory equipment",
+    "principle": "When the two upper arms on the same shaft turn opposite ways, the diamond-shaped frog-leg links stretch straight or fold. When they turn the same way, the whole arm changes direction. The arm carries a wafer from chamber to chamber.",
+    "easy": "The thin plates (wafers) used to make semiconductors must not touch dust, so a robot arm carries them inside a vacuum chamber. In this arm, two upper arms and two forearms make a diamond. When the two upper arms turn opposite ways, the arm stretches straight, and when they turn the same way, it changes direction. Two gears at the wrist mesh, so the blade always goes out straight.",
+    "parts": [
+      "Two upper arms",
+      "Two forearms",
+      "Wrist gears",
+      "Blade",
+      "Two stacked motors",
+      "Wafer"
+    ],
+    "aka": "Frog-leg robot, vacuum transfer robot, end effector, load lock, cluster tool",
+    "why": "If every joint had its own motor, the motors and wires would have to be inside the vacuum chamber. A frog-leg arm keeps two motors together on one shaft in the base and moves by links to stretch and turn. The diamond links make the wrist go along a straight path only, so it passes exactly through a narrow door.",
+    "ask": [
+      {
+        "q": "What happens to the arm if the two upper arms turn the same way at the same speed?",
+        "a": "The diamond shape stays the same, and the whole arm only changes direction."
+      },
+      {
+        "q": "What would happen without the two gears at the wrist?",
+        "a": "The two forearms could tilt differently and twist the wrist plate. Then the blade would not go out straight."
+      }
+    ]
+  },
+  "stages": {
+    "웨이퍼 옮기기": "Carrying a wafer",
+    "팔이 출입실에서 웨이퍼를 떠서 반 바퀴 돌아 공정실에 놓아요. 팔이 곧게 뻗고 접히는 것을 보세요.": "The arm scoops up a wafer in the load lock, turns half a turn, and puts it in the process chamber. Watch the arm stretch straight and fold.",
+    "두 모터": "Two motors",
+    "같은 축에 모터 둘이 겹쳐 있어요. 안쪽 축은 파란 위팔, 바깥 축은 주황 위팔을 돌려요.": "Two motors are stacked on the same axis. The inner shaft turns the blue upper arm, and the outer shaft turns the orange upper arm.",
+    "위에서 본 마름모": "Diamond from above",
+    "두 위팔이 반대로 돌면 뻗거나 접히고, 같은 쪽으로 돌면 팔 전체가 방향을 바꿔요.": "When the two upper arms turn opposite ways, the arm stretches or folds. When they turn the same way, the whole arm changes direction.",
+    "손목 기어": "Wrist gears",
+    "앞팔 끝의 두 기어가 맞물려 있어 두 앞팔이 늘 똑같이 기울고, 칼날은 곧게 나가요.": "The two gears at the ends of the forearms mesh, so the two forearms always tilt the same and the blade goes out straight."
+  },
+  "controls": {
+    "뻗기 (손목을 내밀기)": "Extend (push the wrist out)",
+    "방향 (공정실 0° · 출입실 180°)": "Direction (process chamber 0° · load lock 180°)",
+    "출입실로 뻗기": "Extend to load lock",
+    "공정실로 뻗기": "Extend to process chamber",
+    "접기": "Fold"
+  },
+  "tags": {
+    "같이 돎 → 방향 바꾸기": "Turn together → change direction",
+    "개구리 다리 팔": "Frog-leg arm",
+    "공정실": "Process chamber",
+    "모터 1(안쪽 축)": "Motor 1 (inner shaft)",
+    "모터 2(바깥 축)": "Motor 2 (outer shaft)",
+    "반대로 돎 → 뻗기·접기": "Turn opposite → extend or fold",
+    "손목 기어 둘": "Two wrist gears",
+    "손목 핀": "Wrist pin",
+    "손목과 칼날": "Wrist and blade",
+    "오르내림 모터": "Lifting motor",
+    "운반실(진공)": "Transfer chamber (vacuum)",
+    "웨이퍼": "Wafer",
+    "위팔 1": "Upper arm 1",
+    "위팔 1(파랑)": "Upper arm 1 (blue)",
+    "위팔 2": "Upper arm 2",
+    "위팔 2(주황)": "Upper arm 2 (orange)",
+    "출입실": "Load lock",
+    "칼날": "Blade"
+  },
+  "notes": {
+    "위팔 1 의 각": "Angle of upper arm 1",
+    "위팔 2 의 각": "Angle of upper arm 2",
+    "두 위팔 사이": "Between the two upper arms",
+    "손목까지": "Distance to the wrist",
+    "팔의 방향": "Arm direction",
+    "웨이퍼": "Wafer"
+  },
+  "phrases": {
+    "출입실로 뻗음": "Extended to the load lock",
+    "진공 방 가운데의 팔이 웨이퍼를 방에서 방으로 옮겨요. 사람 손이 닿지 않아 먼지가 묻지 않아요.": "The arm in the middle of the vacuum chamber carries wafers from chamber to chamber. No human hand touches them, so no dust gets on them.",
+    "뚜껑, 방 사이의 문, 진공 펌프, 모터 축을 진공과 나누는 장치, 전선을 뺐어요. 아주 느리게 움직이고, 웨이퍼 두께와 오르내림을 크게 그렸어요. 손목 기어는 이를 줄여 크게 그렸어요.": "The lid, the doors between chambers, the vacuum pump, the seal that separates the motor shafts from the vacuum, and the wires are left out. It moves very slowly, and the thickness of the wafer and the lifting distance are drawn bigger. The wrist gears are drawn bigger with fewer teeth.",
+    "가열판의 주황빛은 뜨거움이고, 웨이퍼의 보랏빛은 공정이 끝났다는 표시예요(실제 색이 아니에요). 되풀이하려고 출입실로 돌아온 웨이퍼는 처음 색으로 되돌려요.": "The orange glow of the heating plate means it is hot, and the purple tint of the wafer shows that the process is finished (it is not a real color). To repeat, the wafer that comes back to the load lock is returned to its first color.",
+    "웨이퍼를 뜸": "Scooping up the wafer",
+    "접음": "Folded",
+    "방향을 바꿈": "Changing direction",
+    "공정실로 뻗음": "Extended to the process chamber",
+    "웨이퍼를 놓음": "Putting down the wafer",
+    "접음 (공정실은 공정 중)": "Folded (process chamber is processing)",
+    "공정 중": "Processing",
+    "기다림": "Waiting",
+    "조종: 멈춤": "Control: stopped",
+    "칼날 위에 얹혀 팔과 함께 움직여요": "Resting on the blade and moving with the arm",
+    "방향을 바꿀 때는 늘 먼저 접어요. 뻗은 채 돌면 칼날과 웨이퍼가 벽에 부딪혀요. 조종할 때는 팔이 오르내리지 않아 웨이퍼를 뜨거나 놓지 않아요(칼날은 핀 위 웨이퍼 밑 틈으로 드나들어요). 뜨고 놓는 것은 「자동으로 보기」에서 보세요.": "Always fold the arm first before changing direction. If it turns while stretched, the blade and the wafer hit the wall. When you control it, the arm does not rise or lower, so it does not scoop up or put down the wafer (the blade goes in and out through the gap under the wafer above the pins). To see the scooping and putting down, use “Play automatically”.",
+    "조종: 돌기 전에 먼저 접음": "Control: folding before turning",
+    "조종: 접은 채 방향을 바꿈": "Control: changing direction while folded",
+    "조종: 접음": "Control: folded",
+    "조종: 뻗음": "Control: extended",
+    "자동 움직임으로 돌아가는 중": "Returning to the automatic motion",
+    "모터 둘이 같은 축에 겹쳐 있어 위팔 둘을 따로 돌릴 수 있어요.": "Two motors are stacked on the same axis, so the two upper arms can be turned separately.",
+    "속이 보이게 운반실 벽과 로봇 받침 통, 운반대의 앞쪽 반을 잘라 냈어요(잘린 면은 살구색). 파란 위팔은 안쪽 축이, 주황 위팔은 바깥 축이 돌려요. 하얀 표시는 도는 모터 몸통의 위치예요.": "So you can see inside, the front half of the transfer chamber wall, the robot base barrel, and the carrier is cut away (the cut face is apricot). The inner shaft turns the blue upper arm, and the outer shaft turns the orange upper arm. The white mark shows the position of the turning motor body.",
+    "두 위팔이 반대로 돌면 마름모가 좁아지며 손목이 곧게 나가요. 같은 쪽으로 돌면 모양은 그대로이고 방향만 바뀌어요.": "When the two upper arms turn opposite ways, the diamond gets narrower and the wrist goes out straight. When they turn the same way, the shape stays the same and only the direction changes.",
+    "파란 굽은 화살표는 위팔 1, 주황 굽은 화살표는 위팔 2 가 도는 쪽, 초록 곧은 화살표는 손목이 가는 쪽이에요.": "The blue curved arrow shows the way upper arm 1 turns, the orange curved arrow shows the way upper arm 2 turns, and the green straight arrow shows the way the wrist goes.",
+    "공정실 받침 핀 위에 그대로 있어요": "Still resting on the support pins in the process chamber",
+    "크기가 같은 두 기어가 맞물려 두 앞팔이 똑같은 각으로 기울어요. 그래서 손목판이 비틀리지 않아요.": "Two gears of the same size mesh, so the two forearms tilt by the same angle. So the wrist plate does not twist.",
+    "카메라가 손목을 따라가요. 웨이퍼는 기어가 보이도록 숨겼어요. 두 기어는 크기가 같고 서로 반 칸 어긋나게 맞물려 있어요.": "The camera follows the wrist. The wafer is hidden so you can see the gears. The two gears are the same size and mesh shifted by half a space."
+  }
+}

@@ -626,7 +626,7 @@ export default function buildD058(): ModernModel {
     if (stage === 0) {
       const label = cyc.step === 4 && cyc.h === 1 ? '받침에 놓으러 내려감' : STEPS_A[cyc.step]!;
       out.push({ label: '지금 하는 일', value: label });
-      if (manual) out.push({ label: '팔의 각 조작', value: '이 단계는 상자 받침의 높이에 맞춰 정해진 순서로 움직이는 시범이라 쓰지 않아요(2·3단계에 반영돼요)' });
+      if (manual) out.push({ label: '팔의 각 조작', value: '이 단계는 상자 받침의 높이에 맞춰 정해진 순서로 움직이는 시범이라 쓰지 않아요(“평행사변형 둘”·“비교하기”에 반영돼요)' });
     }
     if (stage === 1 || (stage === 2 && manual)) {
       out.push({ label: '아래 팔의 각', value: `${Math.round(curAlpha / DEG)}°` });

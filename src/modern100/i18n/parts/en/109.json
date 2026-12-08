@@ -1,0 +1,100 @@
+{
+  "n": 109,
+  "text": {
+    "title": "Caulking gun",
+    "where": "A hand caulking gun used to fill gaps in bathrooms and window frames",
+    "principle": "When the trigger pushes the bottom of the plate fitted on the rod, the plate tilts, grips the rod, and pushes it forward. When you let go, the plate stands straight and swings back, and the stop plate at the back tilts and grips the rod so it cannot go backward. The rod pushes the plug in the tube, and the silicone comes out of the nozzle.",
+    "easy": "When you pull the trigger, the yellow plate tilts at a slant, grips the rod tightly, and pushes it forward. When you let go, the yellow plate releases the rod and swings back, but the green plate behind it keeps gripping the rod, so the rod does not go backward. So each time you pull, the rod moves forward a little and squeezes out the silicone.",
+    "parts": [
+      "Trigger",
+      "Pushing plate",
+      "Stop plate",
+      "Push rod",
+      "Silicone tube",
+      "Nozzle"
+    ],
+    "aka": "Silicone gun, caulking gun, sealant gun",
+    "why": "The silicone in the tube is sticky and hard to squeeze by hand. A caulking gun boosts your hand force with the trigger lever, and the tilting plate moves the rod forward only, a little at a time, so the silicone is squeezed out evenly. It does not slip even on a smooth rod with no teeth.",
+    "ask": [
+      {
+        "q": "Why does the rod not get pushed back even after you let go of the trigger?",
+        "a": "Because the stop plate at the back is pushed by a spring, tilts at a slant, and grips the rod tightly. If the rod tries to go backward, the plate tilts more and grips harder."
+      },
+      {
+        "q": "How can you stop silicone from still oozing out of the nozzle after you finish squeezing?",
+        "a": "Press the release plate to let go of the rod, and pull the ring backward. The force pushing the plug disappears, so less silicone flows out."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "방아쇠를 당길 때마다 막대가 조금씩 앞으로 가서 통 속 실리콘을 밀어내요.": "Each time you pull the trigger, the rod moves forward a little and pushes out the silicone in the tube.",
+    "몸통 속": "Inside the body",
+    "방아쇠 코가 노란 판의 아래를 밀어요. 뒤의 초록 판은 막대가 뒤로 가지 못하게 막아요.": "The trigger nose pushes the bottom of the yellow plate. The green plate behind it stops the rod from going backward.",
+    "판이 막대를 문다": "The plate grips the rod",
+    "비스듬히 기운 판은 구멍의 위·아래 두 곳이 막대에 걸려 막대를 꽉 물어요.": "A plate tilted at a slant catches the rod at two places, the top and the bottom of its hole, and grips the rod tightly."
+  },
+  "controls": {
+    "방아쇠": "Trigger",
+    "풀림 판": "Release plate",
+    "쉼": "Rest",
+    "꽉 당기기": "Pull hard",
+    "풀기": "Release"
+  },
+  "tags": {
+    "노즐": "Nozzle",
+    "멈춤 용수철": "Stop spring",
+    "멈춤 판": "Stop plate",
+    "멈춤 판(초록)": "Stop plate (green)",
+    "멈춤 판도 물림": "Stop plate grips too",
+    "물린 곳": "Gripping points",
+    "밀기 용수철": "Pushing spring",
+    "밀기 판": "Pushing plate",
+    "밀기 판(노랑)": "Pushing plate (yellow)",
+    "밀대 막대": "Push rod",
+    "밀판": "Plunger plate",
+    "방아쇠": "Trigger",
+    "방아쇠 코": "Trigger nose",
+    "손잡이": "Handle",
+    "실리콘": "Silicone",
+    "실리콘 줄": "Silicone bead",
+    "실리콘 통": "Silicone tube",
+    "통 속 마개": "Plug in the tube",
+    "풀림 판": "Release plate"
+  },
+  "notes": {
+    "방아쇠": "Trigger",
+    "밀기 판": "Pushing plate",
+    "막대가 간 길이": "Distance the rod moved",
+    "실리콘 줄": "Silicone bead",
+    "멈춤 판": "Stop plate",
+    "숨긴 것": "Hidden parts"
+  },
+  "phrases": {
+    "곧게 섬(막대를 놓음)": "Standing straight (releasing the rod)",
+    "막대를 묾": "Gripping the rod",
+    "쉼": "Resting",
+    "방아쇠를 당기면 판이 막대를 물고 앞으로 밀어요. 놓으면 판만 돌아가고 막대는 그 자리에 남아요. 그래서 당길 때마다 막대가 조금씩 앞으로 가요.": "When you pull the trigger, the plate grips the rod and pushes it forward. When you let go, only the plate swings back, and the rod stays where it is. So each time you pull, the rod moves forward a little.",
+    "색: 노랑 = 막대를 미는 밀기 판, 초록 = 막대가 뒤로 가지 못하게 하는 멈춤 판(위로 나온 부분을 엄지로 누르면 풀려서 풀림 판이라고도 해요), 빨간 점 = 판이 막대에 걸린 곳, 흰색 = 실리콘, 옅은 노랑 = 실리콘 통, 살구색 = 자른 면, 보라 화살표 = 손 힘, 초록 화살표 = 막대가 마개를 밀어 나아가는 쪽.": "Colors: yellow = the pushing plate that pushes the rod, green = the stop plate that keeps the rod from going backward (pressing its upper part with your thumb releases it, so it is also called the release plate), red dots = where the plates catch the rod, white = silicone, pale yellow = silicone tube, apricot = cut surface, purple arrow = hand force, green arrow = the direction the rod moves as it pushes the plug.",
+    "통 속 마개가 조금만 가도 넓은 통의 실리콘이 좁은 노즐로 나와 줄은 ≈10배 길게 나와요. 판·방아쇠·노즐 끝은 크게 그렸고, 통은 세 번만 짜게 했어요(다 짜면 풀림 판으로 막대를 되돌려요). 되풀이를 위해 막대를 뺀 뒤 실리콘 줄과 통 속 마개를 처음으로 되돌려요(새 통으로 바꾼 셈). 막대는 화면에 들도록 짧게 그렸어요(실물은 통 끝까지 밀 수 있게 통 길이보다 길어요). 방아쇠를 되돌리는 용수철은 따로 그리지 않았어요(밀기 용수철이 판을 뒤로 밀고, 판이 방아쇠 코를 밀어요). 실물은 노즐을 틈에 대고 움직이며 짜지만, 여기서는 노즐을 띄워 줄이 나와 처지는 것을 보였어요.": "Even if the plug in the tube moves only a little, the silicone from the wide tube comes out through the narrow nozzle, so the bead comes out ≈10 times longer. The plates, the trigger, and the nozzle tip are drawn big, and the tube is squeezed only three times (when it is all squeezed, the rod is returned with the release plate). So that it can repeat, after the rod is pulled out, the silicone bead and the plug in the tube go back to the start (as if the tube were swapped for a new one). The rod is drawn short to fit on the screen (a real rod is longer than the tube so it can push to the end of the tube). The spring that returns the trigger is not drawn separately (the pushing spring pushes the plate back, and the plate pushes the trigger nose). In real life you squeeze while moving the nozzle along the gap, but here the nozzle is held up so you can see the bead come out and sag.",
+    "다 쓴 뒤에는 풀림 판을 누르고 고리를 당겨야 실리콘이 계속 흘러나오지 않아요. 실리콘을 쓸 때는 창문을 열고, 눈이나 입에 들어가지 않게 하세요. 노즐을 칼로 자르는 일은 어른이 해요.": "After you finish, press the release plate and pull the ring so the silicone does not keep flowing out. When you use silicone, open a window, and keep it out of your eyes and mouth. An adult should cut the nozzle with a knife.",
+    "방아쇠를 당기는 중(판이 기울어요)": "Pulling the trigger (the plate tilts)",
+    "기우는 중": "Tilting",
+    "기울어 막대를 묾": "Tilted and gripping the rod",
+    "방아쇠를 당기는 중(판이 막대를 물고 밀어요)": "Pulling the trigger (the plate grips the rod and pushes)",
+    "방아쇠를 놓는 중(판만 돌아가요)": "Letting go of the trigger (only the plate swings back)",
+    "세 번 짰어요": "Squeezed three times",
+    "풀림": "Released",
+    "엄지로 풀림 판을 눌러 멈춤 판을 풀어요": "Press the release plate with your thumb to free the stop plate",
+    "고리를 당겨 막대를 뒤로 빼요": "Pull the ring to draw the rod backward",
+    "막대를 다 뺐어요(통 속 마개는 그 자리에 남아요)": "The rod is fully pulled out (the plug in the tube stays where it is)",
+    "되풀이를 위해 새 통으로 바꾸는 장면(실리콘 줄과 마개가 처음으로 돌아가요)": "Swapping in a new tube so it can repeat (the silicone bead and the plug go back to the start)",
+    "풀림 판을 누른 채(막대가 처음 자리)": "Holding the release plate down (the rod is at its first position)",
+    "방아쇠를 당겨 판이 막대를 물고 밀어요": "Pulling the trigger so the plate grips the rod and pushes",
+    "방아쇠는 지렛대예요. 손가락 쪽 팔(주황)이 코 쪽 팔(파랑)보다 ≈4배 길어 손 힘이 ≈4배로 커져 판을 밀어요. 초록 멈춤 판은 용수철에 밀려 늘 비스듬히 막대를 물고 있어요.": "The trigger is a lever. The finger-side arm (orange) is ≈4 times longer than the nose-side arm (blue), so the hand force grows ≈4 times as it pushes the plate. The green stop plate is pushed by a spring and always grips the rod at a slant.",
+    "몸통 앞쪽(카메라 쪽) 옆판을 숨기고, 실리콘 통을 앞쪽 반만 잘라 냈어요. 안의 마개와 실리콘이 보이고, 잘린 면은 살구색이에요. 주황·파랑 선은 방아쇠의 두 팔 길이를 비교하려고 덧그린 것이에요.": "The side panel at the front of the body (the camera side) is hidden, and the front half of the silicone tube is cut away. You can see the plug and silicone inside, and the cut surface is apricot. The orange and blue lines are added to compare the lengths of the two arms of the trigger.",
+    "새 통으로 바꾸는 중(실리콘 줄과 마개가 처음으로 돌아가요)": "Swapping in a new tube (the silicone bead and the plug go back to the start)",
+    "판이 비스듬하면 구멍의 한쪽 면 위와 다른 쪽 면 아래가 막대에 걸려 꽉 물어요. 판이 곧게 서면 구멍이 막대보다 조금 커서 미끄러져요.": "When the plate is at a slant, the top of one side of the hole and the bottom of the other side catch on the rod and grip it tightly. When the plate stands straight, the hole is a little bigger than the rod, so the rod slides.",
+    "옆판과 두 판의 앞쪽 반을 숨겨서, 판의 구멍 안에서 막대에 걸린 곳이 보여요. 잘린 면은 살구색이고, 막대는 자르지 않았어요.": "The side panel and the front half of the two plates are hidden, so you can see where they catch the rod inside the holes of the plates. The cut surface is apricot, and the rod is not cut."
+  }
+}

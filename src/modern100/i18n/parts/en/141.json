@@ -1,0 +1,81 @@
+{
+  "n": 141,
+  "text": {
+    "title": "Parking lot barrier gate",
+    "where": "Inside the barrier box at a parking lot or apartment entrance",
+    "principle": "A motor turns the main shaft 90° through a crank and a connecting rod to lift the arm. A balance spring, which stretches more as the arm comes down, pulls against the weight of the arm, so even a small motor can move it.",
+    "easy": "The motor in the barrier box turns the crank half a turn, and the connecting rod turns the main shaft 90°, so the arm goes up. The more level the arm is, the harder its weight tries to turn the main shaft. At that moment the spring is stretched the longest and pulls the other way. So a small motor can move a long arm. At the end, the crank and the rod line up straight, so the arm does not move even if you push on it.",
+    "parts": [
+      "Barrier arm",
+      "Motor and gear reducer",
+      "Crank",
+      "Connecting rod and shaft lever",
+      "Balance spring",
+      "Arm rest"
+    ],
+    "aka": "Parking barrier, barricade gate, boom gate, crank-rocker mechanism, dead point",
+    "why": "If the motor alone lifted the weight of the arm, it would need a big motor and a lot of electricity. When the spring pulls against the weight, the motor only has to give the small force that is left. With a crank and a rod, the arm locks by itself at the end positions, so wind or a hand cannot push the arm, even without a brake.",
+    "ask": [
+      {
+        "q": "When is the spring stretched longer: when the arm is level or when it is upright?",
+        "a": "When it is level. When the weight of the arm tries to turn the main shaft the hardest, the spring also pulls the hardest."
+      },
+      {
+        "q": "Why is it hard to lift a lowered arm with your hand?",
+        "a": "The crank and the connecting rod are in a straight line, so the force the rod pushes with passes through the crank shaft. So the crank does not turn."
+      }
+    ]
+  },
+  "stages": {
+    "장대 올리기": "Lifting the arm",
+    "장대는 상자 속 주축에 붙어 90° 돌아요. 다 올리거나 내리면 그 자리에 멈춰요.": "The arm is attached to the main shaft in the box and turns 90°. When it is fully up or down, it stops there.",
+    "상자 속": "Inside the box",
+    "뒤에서 보아 장대가 왼쪽에 있어요. 모터가 크랭크를 반 바퀴 돌리면 막대가 주축 레버를 밀어요.": "Seen from behind, the arm is on the left. When the motor turns the crank half a turn, the rod pushes the shaft lever.",
+    "무게와 용수철": "Weight and spring",
+    "장대가 내려올수록 용수철이 늘어나 장대 무게에 맞서요. 용수철 세기를 줄여 모터의 짐을 보세요.": "The more the arm comes down, the more the spring stretches and pulls against the weight of the arm. Lower the spring strength and see the load on the motor."
+  },
+  "controls": {
+    "용수철 세기(0 없음 · 100 맞춤)": "Spring strength (0 none · 100 matched)",
+    "없음": "None",
+    "반": "Half",
+    "맞춤": "Matched"
+  },
+  "tags": {
+    "감속기(속에 웜 기어)": "Reducer (worm gear inside)",
+    "균형 용수철": "Balance spring",
+    "기계 상자": "Machine box",
+    "모터": "Motor",
+    "모터가 돌리는 쪽": "Direction motor turns",
+    "연결 막대": "Connecting rod",
+    "용수철 팔": "Spring arm",
+    "용수철이 당기는 힘": "Spring pulling",
+    "장대 무게": "Weight of the arm",
+    "장대 받침": "Arm rest",
+    "주축": "Main shaft",
+    "주축 레버": "Shaft lever",
+    "차단 장대": "Barrier arm",
+    "크랭크": "Crank",
+    "크랭크와 막대가 일직선": "Crank and rod in a line"
+  },
+  "notes": {
+    "장대 각도": "Arm angle",
+    "장대 무게가 돌리려는 힘": "Turning force from arm weight",
+    "용수철이 돕는 힘": "Force the spring helps with",
+    "모터가 더 내야 하는 힘": "Extra force the motor must give",
+    "크랭크가 돈 각": "Angle the crank turned",
+    "용수철": "Spring",
+    "색": "Colors"
+  },
+  "phrases": {
+    "모터가 주축을 90° 돌려 장대를 올려요. 다 올리거나 내리면 크랭크와 막대가 일직선이 되어 장대를 눌러도 움직이지 않아요.": "The motor turns the main shaft 90° to lift the arm. When it is fully up or down, the crank and the rod line up straight, so the arm does not move even if you push on it.",
+    "앞판이 상자 속을 가려요. 「상자 속」과 「무게와 용수철」에서는 뒷판을 떼고 뒤에서 봐요.": "The front panel hides the inside of the box. In the “Inside the box” and “Weight and spring” steps, the back panel is removed and we look from behind.",
+    "장대를 상자에 견주어 아주 짧게, 크랭크와 막대를 크게 그렸어요. 감속기 속 웜 기어, 회로, 센서, 손으로 푸는 장치는 뺐어요.": "Compared with the box, the arm is drawn very short, and the crank and rod are drawn large. The worm gear inside the reducer, the circuit, the sensors, and the hand release are left out.",
+    "용수철은 세기 100%에서 모든 각도에서 장대 무게와 똑같이 맞선다고 보았어요. 실제로는 조금 어긋나서 장대 길이에 맞춰 조절해요.": "At strength 100%, the spring is assumed to match the weight of the arm exactly at every angle. In real life it is a little off, so it is adjusted to the length of the arm.",
+    "기어로 주축을 바로 돌리거나 모터가 한 방향으로 계속 도는 것도 있어요. 장대의 빨강·흰 줄은 잘 보이게 칠한 것이에요.": "Some gates turn the main shaft directly with gears, or have a motor that keeps turning one way. The red and white stripes on the arm are painted to be easy to see.",
+    "떼어 냈어요. 모터가 장대 무게를 모두 감당해요.": "Removed. The motor carries all the weight of the arm.",
+    "크랭크가 반 바퀴 돌면 연결 막대가 주축 레버를 밀어 주축이 90° 돌아요. 모터는 내릴 때 거꾸로 돌아요.": "When the crank turns half a turn, the connecting rod pushes the shaft lever and the main shaft turns 90°. The motor turns backward to lower the arm.",
+    "기계 상자 뒷판을 떼고 뒤에서 보아서, 장대는 화면 왼쪽으로 뻗어요.": "The back panel of the machine box is removed and we look from behind, so the arm points to the left of the screen.",
+    "장대가 수평일수록 무게가 주축을 세게 돌리려 해요. 그때 용수철도 가장 길게 늘어나 반대로 당겨요. 그래서 모터는 작은 힘만 내면 돼요.": "The more level the arm is, the harder its weight tries to turn the main shaft. At that moment the spring is stretched the longest and pulls the other way. So the motor only has to give a small force.",
+    "빨강 화살표는 장대 무게, 초록은 용수철이 당기는 힘, 주황은 모터가 크랭크를 돌리는 쪽이에요. 주황 화살표는 장대가 움직이는 동안만 보이고, 용수철이 약할수록 길어져요.": "The red arrow is the weight of the arm, green is the force the spring pulls with, and orange is the direction the motor turns the crank. The orange arrow shows only while the arm is moving, and it gets longer the weaker the spring is."
+  }
+}

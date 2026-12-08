@@ -552,7 +552,7 @@ export default function buildD016(): ModernModel {
       { label: '걸림면', value: latch },
       { label: '원리', value: principle[stage]! },
       { label: '메모', value: '끈의 길이를 줄이고 딱 걸리는 순간을 느리게 했어요. 팔의 휨은 뿌리가 움직이지 않는 곡선으로 단순하게 그렸어요.' },
-      { label: '메모', value: '1·2단계에서는 받는 쪽의 윗판을 떼어 냈어요. 손가락은 힘 화살표로 바꿨어요.' },
+      { label: '메모', value: '「휘는 두 팔」·「걸림면」 단계에서는 받는 쪽의 윗판을 떼어 냈어요. 손가락은 힘 화살표로 바꿨어요.' },
       { label: '메모', value: '창과 팔, 가운데 막대의 모양은 제품마다 달라요.' }
     ];
   };

@@ -1,0 +1,85 @@
+{
+  "n": 137,
+  "text": {
+    "title": "Three-jaw chuck",
+    "where": "The spindle end of a lathe that cuts metal",
+    "principle": "When the chuck key turns the spiral plate through a pinion, the spiral groove on the front face of the plate pushes the teeth of the three jaws together. The three jaws move in by the same distance and grip the workpiece in the center.",
+    "easy": "A lathe spins the workpiece and cuts it. The chuck is the hand that grips the workpiece. When you turn the small gear with the chuck key, the spiral plate inside turns. The spiral groove on the front of the plate pushes the three jaws by the same amount, so a round workpiece is gripped in the center by itself.",
+    "parts": [
+      "Three jaws",
+      "Spiral plate",
+      "Pinion",
+      "Chuck key",
+      "Chuck body"
+    ],
+    "aka": "Scroll chuck, three-jaw chuck (self-centering chuck), chuck key, self-centering",
+    "why": "If you tighten the jaws one by one, it takes a long time to center the workpiece. If a spiral plate moves the three jaws together, the workpiece is gripped in the center in one go. The spiral moves only a little in one turn, so even a small hand force can tighten it hard.",
+    "ask": [
+      {
+        "q": "Can just one of the three jaws move faster than the others?",
+        "a": "No. All three jaws are caught in the same spiral groove, so they always move the same."
+      },
+      {
+        "q": "If you turned the chuck key 7 turns, how many turns did the spiral plate make?",
+        "a": "The plate makes 1 turn for every 4 turns of the pinion, so it turned 1 and 3/4 turns."
+      }
+    ]
+  },
+  "stages": {
+    "물리고 돌리기": "Grip and spin",
+    "핸들을 돌리면 세 발이 함께 모여 일감을 가운데로 들어 올려 물어요. 핸들을 뺀 뒤에 돌아요.": "When you turn the key, the three jaws come together, lift the workpiece to the center, and grip it. It spins after you take the key out.",
+    "소용돌이 판": "Spiral plate",
+    "초록 소용돌이 판이 돌면 홈이 안쪽으로 감기는 것처럼 보여요. 세 발이 똑같이 움직이는지 보세요.": "When the green spiral plate turns, the groove looks like it is winding inward. Watch whether the three jaws move the same.",
+    "잘라 본 속": "Cut-away view",
+    "위의 주황 피니언이 판 뒤의 기어를 돌리고, 아래 발의 이는 소용돌이 홈 사이에 끼어 있어요.": "The orange pinion at the top turns the gear behind the plate, and the tooth of the jaw at the bottom sits between the spiral grooves."
+  },
+  "controls": {
+    "핸들 돌린 바퀴(0 열림 · 7 물림)": "Key turns (0 open · 7 closed)",
+    "바퀴": "turns",
+    "열림": "Open",
+    "반쯤": "Halfway",
+    "물림": "Closed"
+  },
+  "tags": {
+    "발 뒤의 이(홈에 낌)": "Tooth behind jaw (in groove)",
+    "발의 이": "Jaw tooth",
+    "세 발": "Three jaws",
+    "소용돌이 산": "Spiral ridge",
+    "소용돌이 판": "Spiral plate",
+    "일감": "Workpiece",
+    "주축대(속에 모터)": "Headstock (motor inside)",
+    "척 몸통": "Chuck body",
+    "척 핸들": "Chuck key",
+    "척 핸들(네모 구멍)": "Chuck key (square hole)",
+    "판 기어": "Plate gear",
+    "피니언": "Pinion",
+    "피니언 구멍": "Pinion socket"
+  },
+  "notes": {
+    "핸들 돌린 바퀴": "Key turns",
+    "소용돌이 판이 돈 양": "Amount the spiral plate turned",
+    "발 안쪽 면(가운데에서)": "Jaw inner face (from center)",
+    "일감 가운데 어긋남": "Workpiece off-center",
+    "색": "Colors"
+  },
+  "phrases": {
+    "바퀴": "turns",
+    "핸들을 꽂음": "Key inserted",
+    "핸들을 돌리면 세 발이 똑같이 움직여요. 그래서 둥근 일감이 저절로 가운데에 물려요.": "When you turn the key, the three jaws move the same. So a round workpiece is gripped in the center by itself.",
+    "보라 화살표는 손이 핸들을 돌리는 힘이에요. 흰 곡선 화살표는 판이 도는 쪽, 흰 곧은 화살표는 발이 가는 쪽이에요. 「잘라 본 속」에서 몸통·주축대·일감의 잘린 면은 살구색, 판·발·피니언·핸들의 잘린 면은 제 색을 밝게 칠했어요.": "The purple arrow is the force of the hand turning the key. The white curved arrow shows the way the plate turns, and the white straight arrow shows the way the jaws go. In the “Cut-away view” step, the cut faces of the body, the headstock, and the workpiece are apricot, and the cut faces of the plate, jaws, pinion, and key are painted in a lighter version of their own colors.",
+    "원뿔 기어를 판 기어와 곧은 이 피니언으로 단순하게 그렸어요. 발을 붙드는 T 홈, 발의 겉발·속발 나눔, 몸통을 주축에 다는 볼트는 뺐어요.": "The bevel gears are simplified as a plate gear and a pinion with straight teeth. The T-slots that hold the jaws, the split of each jaw into a top jaw and a base jaw, and the bolts that fix the body to the spindle are left out.",
+    "일감은 처음부터 아래 발에 얹혀 있고, 핸들을 꽂고 빼는 손은 그리지 않았어요. 핸들은 주축이 돌 때 안 보이게 숨겨요. 손 대신 보라 화살표로 돌리는 힘을 보여요.": "The workpiece rests on the bottom jaw from the start, and the hand that inserts and removes the key is not drawn. The key is hidden while the spindle turns. In place of the hand, the purple arrow shows the turning force.",
+    "핸들은 꼭 빼고 돌려요. 주축이 돌 때는 도는 부품을 가리키는 이름표(세 발·피니언 구멍 등)를 숨겨요. 이름표 선 끝이 척과 함께 빙빙 돌아 엉뚱한 곳을 가리키지 않게 하려는 거예요.": "Always take the key out before the spindle turns. While the spindle turns, the labels that point to turning parts (Three jaws, Pinion socket, and so on) are hidden. This keeps the tips of the label lines from spinning around with the chuck and pointing to the wrong place.",
+    "소용돌이 산은 판 구멍 가까이에서 시작해 한 바퀴에 .09 씩 감겨요(모형 값). 판 기어 이 48개, 피니언 이 12개예요.": "The spiral ridge starts near the hole in the plate and winds by .09 per turn (a model value). The plate gear has 48 teeth, and the pinion has 12 teeth.",
+    "조임": "Tightening",
+    "핸들을 뺌": "Key removed",
+    "주축이 돎": "Spindle turning",
+    "풂": "Loosening",
+    "기다림": "Waiting",
+    "손으로 조작": "Controlled by hand",
+    "소용돌이 판이 돌면 홈이 발의 이를 가운데로 밀어요. 판이 한 바퀴 돌아야 발이 홈 한 칸만큼 움직여요.": "When the spiral plate turns, the groove pushes the teeth of the jaws toward the center. The plate must make one full turn for a jaw to move by one groove space.",
+    "발의 안내 길이 있는 앞판과, 판 가운데를 가리는 일감은 숨겼어요. 발은 그 길 안에서 반지름 방향으로만 미끄러져요. 발 뒤의 이가 소용돌이 산 사이 홈에 끼어 있어요.": "The front plate with the guide tracks for the jaws, and the workpiece that hides the middle of the plate, are hidden. A jaw slides only in the radial direction inside its track. The tooth behind the jaw sits in the groove between the spiral ridges.",
+    "핸들이 피니언을 4바퀴 돌리면 판이 1바퀴 돌아요. 발마다 이의 자리가 1/3 칸씩 달라 발에 번호가 있어요.": "When the key turns the pinion 4 turns, the plate turns 1 turn. The tooth position differs by 1/3 of a space from jaw to jaw, so the jaws are numbered.",
+    "앞쪽 반을 잘라 낸 그림이라 주축이 돌 때도 척은 멈춘 채 보여요. 주축대 속의 모터는 그리지 않았어요.": "Because the front half is cut away in this view, the chuck looks stopped even when the spindle turns. The motor inside the headstock is not drawn."
+  }
+}

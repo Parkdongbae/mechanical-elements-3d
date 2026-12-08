@@ -1,0 +1,104 @@
+{
+  "n": 105,
+  "text": {
+    "title": "Capsule coffee machine",
+    "where": "Coffee machines at home and in offices",
+    "principle": "The handle pushes the capsule holder through a toggle linkage, pressing the capsule and piercing its back. When the pump pushes in hot water, the swollen foil tears on the pyramid plate and the coffee comes out.",
+    "easy": "When you put in a capsule and lower the handle, the crank and the connecting rod push the capsule holder forward. The blades at the back pierce the back of the capsule, and the rim of the capsule is pressed hard against the front plate. When you press the button, the pump sends water from the water tank to the heater, and the hot water passes through the grounds in the capsule. The foil, swollen by the pressure, tears on the tips of the pyramid, and the coffee comes out.",
+    "parts": [
+      "Handle",
+      "Crank",
+      "Capsule holder",
+      "Blades",
+      "Pyramid plate",
+      "Pump"
+    ],
+    "aka": "Capsule machine, espresso capsule machine",
+    "why": "A capsule filled at the factory takes the place of putting in and packing the coffee grounds yourself. Thanks to the toggle linkage, even a small hand force presses the capsule tight enough to stand the high pressure, and the used capsule is thrown away without touching it.",
+    "ask": [
+      {
+        "q": "The water pressure is strong, so why does the handle not open by itself?",
+        "a": "At the end position, the crank and the connecting rod are slightly past a straight line, so the pressure pushes the handle against the stop in the closing direction."
+      },
+      {
+        "q": "What pierces the foil at the front?",
+        "a": "Not the blades, but the water pressure. The swollen foil is pushed onto the tips of the pyramid and tears."
+      }
+    ]
+  },
+  "stages": {
+    "한 잔 내리기": "Making one cup",
+    "캡슐을 넣고 손잡이를 내린 뒤 단추를 누르면, 펌프가 뜨거운 물을 캡슐에 밀어 넣어요.": "Put in a capsule, lower the handle, and press the button, and the pump pushes hot water into the capsule.",
+    "손잡이와 꺾임 고리": "Handle and toggle linkage",
+    "손잡이를 끝까지 내리면 크랭크와 연결 막대가 한 줄을 살짝 넘어가 잠겨요.": "When you lower the handle all the way, the crank and the connecting rod go slightly past a straight line and lock.",
+    "뚫고 찢기": "Piercing and tearing",
+    "뒤에서는 칼날이 뚫고, 앞에서는 부푼 은박이 피라미드에 찢어져요.": "At the back the blades pierce it, and at the front the swollen foil tears on the pyramid."
+  },
+  "controls": {
+    "손잡이 열림": "Handle opening",
+    "열기": "Open",
+    "반쪽": "Halfway",
+    "닫기": "Close"
+  },
+  "tags": {
+    "뜨거운 물": "Hot water",
+    "멈춤": "Stop",
+    "물통": "Water tank",
+    "손잡이": "Handle",
+    "쓴 캡슐 통": "Used capsule bin",
+    "연결 막대": "Connecting rod",
+    "은박": "Foil",
+    "칼날": "Blade",
+    "캡슐": "Capsule",
+    "캡슐 집": "Capsule holder",
+    "커피": "Coffee",
+    "컵": "Cup",
+    "크랭크": "Crank",
+    "펌프": "Pump",
+    "피라미드 판": "Pyramid plate",
+    "히터": "Heater"
+  },
+  "notes": {
+    "손잡이": "Handle",
+    "캡슐 집": "Capsule holder",
+    "펌프": "Pump",
+    "캡슐": "Capsule",
+    "색": "Colors"
+  },
+  "phrases": {
+    "앞으로": "Forward",
+    "꺼짐": "Off",
+    "없음": "None",
+    "손잡이가 올라가 있어요": "The handle is up",
+    "손잡이로 캡슐을 누르고 뚫은 뒤, 펌프가 뜨거운 물을 캡슐 속으로 밀어 넣어 커피를 뽑아요.": "The handle presses and pierces the capsule, and then the pump pushes hot water into the capsule to brew the coffee.",
+    "파랑 = 찬물, 주황빨강 = 뜨거운 물, 갈색 = 커피예요.": "Blue = cold water, orange-red = hot water, brown = coffee.",
+    "가까운 옆판과 윗덮개를 떼고, 캡슐 집·캡슐·컵·물통·히터·관은 가운데에서 반으로 잘라 속을 보였어요(잘린 면은 살구색). 칼날과 피라미드도 먼 쪽 반만 그렸어요.": "The near side panel and the top cover are removed, and the capsule holder, capsule, cup, water tank, heater, and pipes are cut in half through the middle to show the inside (the cut surface is apricot). Only the far half of the blades and the pyramid is drawn.",
+    "고리와 칼날, 받침 턱의 모양과 치수는 보기용 값이에요. 쓴 캡슐을 빼는 장치는 받침 턱이 벌어지는 것으로 간단히 그렸어요.": "The shapes and sizes of the linkage, the blades, and the support ledges are for display. The device that removes the used capsule is drawn simply as the support ledges spreading apart.",
+    "손은 보라 화살표예요. 물통의 물은 보기용으로 다시 차요. 캡슐이 들어오거나 떨어지는 동안에는 손잡이를 잠시 내릴 수 없어요.": "The hand is a purple arrow. The water in the tank refills for display. While a capsule is coming in or falling, you cannot lower the handle for a moment.",
+    "펌프는 켜지면 부르르 떨면서 물을 세게 밀어 보내요(그림에서는 몸통이 살짝 떨려요). 히터 띠가 빛나면 물을 데우는 중이에요.": "When the pump is on, it shakes and pushes the water hard (in the picture its body shakes slightly). When the heater band glows, it is heating the water.",
+    "새것": "New",
+    "캡슐을 넣어요": "Putting in a capsule",
+    "캡슐이 받침 턱에 얹혔어요": "The capsule rests on the support ledges",
+    "손잡이를 내려요: 캡슐 집이 앞으로 가며 칼날이 뒷면을 뚫어요": "Lowering the handle: the capsule holder moves forward and the blades pierce the back",
+    "뚫림": "Pierced",
+    "캡슐을 누름": "Pressing the capsule",
+    "꺾임 고리로 잠겼어요": "Locked by the toggle linkage",
+    "단추를 눌러요": "Pressing the button",
+    "켜짐": "On",
+    "펌프가 뜨거운 물을 밀어 넣어요": "The pump pushes in hot water",
+    "은박이 찢어져 커피가 나와요": "The foil tears and the coffee comes out",
+    "씀": "Used",
+    "커피가 다 나왔어요": "The coffee is all out",
+    "손잡이를 올려요": "Raising the handle",
+    "받침 턱이 벌어져요": "The support ledges spread apart",
+    "쓴 캡슐이 통으로 떨어져요": "The used capsule falls into the bin",
+    "쓴 캡슐이 통에 있어요": "The used capsule is in the bin",
+    "캡슐이 받침 턱에 놓일 때까지 손잡이가 멈춰 기다려요": "The handle stops and waits until the capsule rests on the support ledges",
+    "손잡이를 내리면 캡슐을 뚫어요": "Lower the handle to pierce the capsule",
+    "칼날이 캡슐을 뚫었어요": "The blades pierced the capsule",
+    "손잡이를 올려 펌프가 멈췄어요": "The handle was raised and the pump stopped",
+    "쓴 캡슐이 통으로 떨어졌어요": "The used capsule fell into the bin",
+    "손잡이와 한 몸인 크랭크가 연결 막대로 캡슐 집을 밀어요. 끝까지 내리면 크랭크와 막대가 한 줄을 살짝 넘어가서, 물의 압력이 캡슐 집을 뒤로 밀어도 손잡이는 오히려 멈춤 쪽으로 눌려 열리지 않아요.": "The crank, which is one piece with the handle, pushes the capsule holder through the connecting rod. When it is lowered all the way, the crank and the rod go slightly past a straight line, so even if the water pressure pushes the capsule holder back, the handle is pressed against the stop instead and does not open.",
+    "뒤의 칼날 두 개(반쪽이라 둘만 보여요. 실제로는 셋)가 캡슐 뒷면을 뚫어 물이 들어가요. 압력이 오르면 앞의 은박이 부풀어 피라미드 끝에 눌려 찢어지고, 커피가 그 구멍으로 나와요.": "Two blades at the back (only two show because it is cut in half; in real life there are three) pierce the back of the capsule, and water goes in. When the pressure rises, the foil at the front swells, is pressed on the tips of the pyramid and tears, and the coffee comes out through those holes."
+  }
+}

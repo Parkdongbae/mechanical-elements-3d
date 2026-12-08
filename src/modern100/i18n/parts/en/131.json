@@ -1,0 +1,95 @@
+{
+  "n": 131,
+  "text": {
+    "title": "Horizontal assembly robot",
+    "where": "Factories that assemble electronics and small parts",
+    "principle": "Two joints that turn around upright shafts move the hand tip over a flat plane parallel to the floor. A lifting shaft at the end of the second arm changes only the height, so the robot picks up a part and pushes it in.",
+    "easy": "The two arms of this robot turn only around upright shafts. Once the angles of the two joints, shoulder and elbow, are set, the hand tip goes to one spot on a plane parallel to the floor. The shaft at the end of the second arm controls the height. When the nut turns, the screw shaft goes straight down, picks up a part, and pushes it into a hole.",
+    "parts": [
+      "Base column and shoulder motor",
+      "First arm",
+      "Second arm and elbow motor",
+      "Lifting shaft (screw and nut)",
+      "Belt and lifting motor",
+      "Gripper"
+    ],
+    "aka": "SCARA robot, horizontal articulated robot, ball screw spline, inverse kinematics (finding the joint angles from the hand tip position)",
+    "why": "A robot with many joints like a human arm can reach anywhere, but it is heavy and hard to calculate. This robot has only two joints that turn flat and one lifting shaft, so it is light and fast. It is stiff up and down and a little springy sideways, which suits pushing a pin into a hole.",
+    "ask": [
+      {
+        "q": "What moves if you turn only the elbow joint?",
+        "a": "Only the second arm, the shaft at its end, and the gripper turn. The first arm stays where it is."
+      },
+      {
+        "q": "The nut pulley turns, so why does the screw shaft not turn with it?",
+        "a": "Because a straight groove at the end of the second arm holds the shaft. So when the nut pushes on the groove of the screw, the shaft only goes straight up and down."
+      }
+    ]
+  },
+  "stages": {
+    "집어서 꽂기": "Pick and insert",
+    "두 팔은 선 축 둘레로만 돌고, 높이는 끝의 축이 맡아요. 집어서 꽂는 차례를 보세요.": "The two arms turn only around upright shafts, and the shaft at the end controls the height. Watch the order of picking up and inserting.",
+    "모터와 나사": "Motors and screw",
+    "모터 셋이 각각 어깨, 팔꿈치, 너트를 돌려요. 너트가 돌면 나사 축이 곧게 오르내려요.": "Three motors turn the shoulder, the elbow, and the nut. When the nut turns, the screw shaft goes straight up and down.",
+    "위에서 본 두 관절": "Two joints from above",
+    "파란 각과 주황 각, 두 관절 각만 정하면 손끝 자리가 정해져요. 회색 호 안이 손끝이 갈 수 있는 곳이에요.": "Once you set the blue angle and the orange angle, the two joint angles, the hand tip position is fixed. The hand tip can go anywhere inside the gray arc."
+  },
+  "controls": {
+    "어깨 관절 각도": "Shoulder joint angle",
+    "팔꿈치 관절 각도": "Elbow joint angle",
+    "받침 위": "Over the tray",
+    "구멍 위": "Over the hole",
+    "팔꿈치 반대": "Elbow flipped",
+    "곧게": "Straight"
+  },
+  "tags": {
+    "감속기": "Reducer",
+    "꽂는 구멍": "Hole to insert into",
+    "나사 축(돌지 않음)": "Screw shaft (does not turn)",
+    "너트 풀리": "Nut pulley",
+    "다 펴면 닿는 거리": "Reach when fully straight",
+    "둘째 팔": "Second arm",
+    "받침 기둥": "Base column",
+    "벨트": "Belt",
+    "부품 받침": "Part tray",
+    "손끝이 지나는 길": "Path of the hand tip",
+    "어깨 관절 각": "Shoulder joint angle",
+    "어깨 모터": "Shoulder motor",
+    "오르내림 모터": "Lifting motor",
+    "오르내림 축": "Lifting shaft",
+    "집게": "Gripper",
+    "첫째 팔": "First arm",
+    "팔꿈치 관절 각": "Elbow joint angle",
+    "팔꿈치 모터": "Elbow motor"
+  },
+  "notes": {
+    "어깨 관절": "Shoulder joint",
+    "팔꿈치 관절": "Elbow joint",
+    "손끝 자리(어깨에서 거리)": "Hand tip position (distance from shoulder)",
+    "손 높이(맨 위 = 0)": "Hand height (top = 0)",
+    "같은 자리의 다른 자세": "Another pose for the same spot",
+    "표시 색": "Marker colors"
+  },
+  "phrases": {
+    "내려감": "down",
+    "내려가는 중": "Going down",
+    "두 팔은 선 축 둘레로만 돌아 손끝을 바닥과 나란한 면에서 옮겨요. 높이는 끝의 축 하나가 맡아요. 옆으로는 조금 휘어 맞춰 들어가고 위아래로는 단단해서 꽂는 일에 알맞아요.": "The two arms turn only around upright shafts and move the hand tip over a plane parallel to the floor. One shaft at the end controls the height. It gives a little sideways, so the part can ease into place, and it is stiff up and down, which suits pushing a part in.",
+    "손목 돌림 축, 전선과 공기 관, 덮개, 제어기를 뺐어요. 집게가 둘째 팔 방향으로 함께 돌아요. 실제보다 아주 느리게 움직여요.": "The wrist turning shaft, wires, air tubes, covers, and controller are left out. The gripper turns along with the direction of the second arm. It moves much slower than a real one.",
+    "나사의 홈과 너트를 크게 그렸어요. 감속 50배(모터 표시판은 관절의 50배로 돌아요)와 나사가 한 바퀴에 0.10 오르는 값은 모형 값이에요.": "The groove of the screw and the nut are drawn bigger. The reduction of 50 times (the motor marker plate turns 50 times as fast as the joint) and the rise of 0.10 per turn of the screw are model values.",
+    "시험 동작으로 같은 부품을 꽂았다가 되돌려 놓아요. 조작을 시작하면 부품은 부품 받침으로 돌아가고 집게는 열려요. 「자동으로 보기」를 누르면 손이 부품 받침 위로 가서 처음부터 다시 시작해요.": "In this test run, the robot inserts the same part and then puts it back. When you start controlling it, the part goes back to the part tray and the gripper opens. When you press “Play automatically”, the hand goes over the part tray and starts again from the beginning.",
+    "집는 중": "Picking up",
+    "올리는 중": "Lifting",
+    "옮기는 중": "Moving",
+    "꽂는 중": "Inserting",
+    "놓는 중": "Releasing",
+    "기다림": "Waiting",
+    "되돌려 놓는 중": "Putting it back",
+    "손으로 조작": "Controlled by hand",
+    "손으로 조작할 때 손은 맨 위에 머물러 받침·고정대 위를 지나도 닿지 않아요. 관절 각은 막대 끝(어깨 −80°~60°, 팔꿈치 −140°~140°)에서 멈춰요. 이 범위에서는 손끝이 기둥(0.64 넘게 떨어짐)이나 첫째 팔에 닿지 않아요. 손이 기둥 뒤로 가면 가려진 「집게」 이름표는 숨겨요.": "When you control it by hand, the hand stays at the very top, so it does not touch the tray or the holder as it passes over them. The joint angles stop at the ends of the bars (shoulder −80° to 60°, elbow −140° to 140°). In this range the hand tip does not touch the column (more than 0.64 away) or the first arm. When the hand goes behind the column, the hidden “Gripper” label is hidden.",
+    "너트 풀리가 돌면 너트가 나사의 홈을 밀어 축이 곧게 오르내려요. 곧은 홈이 축을 붙잡아 축은 돌지 않아요.": "When the nut pulley turns, the nut pushes on the groove of the screw, and the shaft goes straight up and down. A straight groove holds the shaft, so the shaft does not turn.",
+    "모터와 감속기가 보이게 기둥 앞쪽 반을 잘라 냈어요(살구색이 잘린 면).": "The front half of the column is cut away so you can see the motors and the reducer (the apricot color is the cut face).",
+    "팔꿈치를 반대로 꺾어도 같은 손끝 자리에 갈 수 있어요(부품 받침: 어깨 -0°, 팔꿈치 -86°). 「받침 위」와 「팔꿈치 반대」 단추로 두 자세를 견줄 수 있어요(5° 칸에 맞춰 손끝이 0.02쯤 어긋나요). 꽂는 구멍 위는 어깨 60°, 팔꿈치 −85°예요": "Even if you bend the elbow the other way, the hand tip can reach the same spot (part tray: shoulder -0°, elbow -86°). You can compare the two poses with the “Over the tray” and “Elbow flipped” buttons (because the angles snap to 5° steps, the hand tip is off by about 0.02). Over the hole to insert into, the shoulder is 60° and the elbow is −85°.",
+    "파랑 호 = 어깨 각, 주황 호 = 팔꿈치 각(첫째 팔 방향에서 잰 각), 회색 점선 = 기준선과 첫째 팔을 늘인 선, 초록 점선 = 손끝이 지나는 길(자동일 때만), 회색 호 = 어깨가 도는 범위(−80°~60°)에서 팔을 다 펴면 닿는 끝": "Blue arc = shoulder angle, orange arc = elbow angle (measured from the direction of the first arm), gray dotted lines = the reference line and the first arm extended, green dotted line = path of the hand tip (only in automatic play), gray arc = the farthest reach with the arm fully straight over the range the shoulder turns (−80° to 60°)",
+    "손끝 자리는 두 팔의 길이와 두 관절 각으로 정해져요. 거꾸로 손끝 자리를 정하면 두 관절 각을 계산해 모터를 돌려요.": "The hand tip position is fixed by the lengths of the two arms and the two joint angles. The other way around, if you choose the hand tip position, the robot calculates the two joint angles and turns the motors."
+  }
+}

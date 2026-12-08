@@ -488,7 +488,7 @@ export default function buildD010(): ModernModel {
     out.push({ label: '원리', value: principle[stage]! });
     out.push({ label: '메모', value: '레일의 두께와 구슬을 크게 그리고 구슬 수를 줄였어요. 실제 홈은 둥글고 구슬 틀은 구멍 난 얇은 판이에요.' });
     out.push({ label: '메모', value: '레일이 나오는 차례와 턱의 모양은 제품마다 달라요. 잠금 장치와 천천히 닫히는 장치는 생략했어요.' });
-    if (stage === 2) out.push({ label: '메모', value: '2단계는 한 쌍의 아랫줄만 크게 그렸어요. 화살표는 어느 쪽이 더 큰지만 보여 줘요.' });
+    if (stage === 2) out.push({ label: '메모', value: '「구르는 구슬」 단계는 한 쌍의 아랫줄만 크게 그렸어요. 화살표는 어느 쪽이 더 큰지만 보여 줘요.' });
     return out;
   };
 

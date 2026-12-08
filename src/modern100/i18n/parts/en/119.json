@@ -1,0 +1,77 @@
+{
+  "n": 119,
+  "text": {
+    "title": "Joint that turns evenly when bent",
+    "where": "Drive shaft (wheel side) of a front-wheel-drive car, wheel shafts of electric cars, and some robot arms",
+    "principle": "The grooves of the inner ring and the outer cup hold six balls in the plane that halves the angle between the two shafts. The distance from a ball to both shafts is always the same, so even when bent, the input and output turn at the same speed.",
+    "easy": "The front wheels of a car turn while they swing left and right and move up and down. With a cross-shaped joint (universal joint), the wheel speeds up and slows down when it is bent. In a constant-speed joint, six balls always sit exactly where the angle between the two shafts is cut in half. At that spot, the distances to the two shafts are the same, so the wheel turns evenly even when bent.",
+    "parts": [
+      "Inner ring (input)",
+      "Outer cup (output)",
+      "Six balls",
+      "Ball cage",
+      "Groove"
+    ],
+    "aka": "Constant-velocity joint, CV joint, Rzeppa joint (ball-type constant-speed joint), compared with a universal joint",
+    "why": "If you use a universal joint while it is bent, the wheel speeds up and slows down twice in each turn and shakes. You can reduce this by using two joints back to back, but then it gets long and heavy. A constant-speed joint turns evenly even at a big bend angle inside one small cup, so it suits front wheel shafts.",
+    "ask": [
+      {
+        "q": "If the bend angle is 0°, what is the difference between a universal joint and a constant-speed joint?",
+        "a": "Both turn exactly like the input. Only when they are bent does the speed of the universal joint become uneven."
+      },
+      {
+        "q": "Why is the speed the same when the balls are in the plane that halves the angle between the two shafts?",
+        "a": "In that plane, the distance from a ball to both shafts is the same. The same point turns together at the same distance, so the two shafts also turn at the same speed."
+      }
+    ]
+  },
+  "stages": {
+    "두 이음 비교": "Comparing two joints",
+    "두 출력 원판의 흰 표시를 초록 삼각형과 비교하세요. 뒤의 유니버설 조인트는 앞섰다 뒤졌다 해요.": "Compare the white marks on the two output disks with the green triangles. The universal joint in the back goes ahead, then falls behind.",
+    "구슬과 새장": "Balls and cage",
+    "안쪽 고리의 홈과 바깥 통의 홈이 구슬을 함께 물고 있어요. 새장이 구슬 여섯 개를 한 면에 모아요.": "The grooves of the inner ring and the grooves of the outer cup hold the balls together. The cage gathers the six balls in one plane.",
+    "각을 반으로": "Halving the angle",
+    "분홍 고리가 두 축의 각을 반으로 나누는 면이에요. 구슬에서 두 축까지의 노란 거리가 늘 같아요.": "The pink ring is the plane that halves the angle between the two shafts. The yellow distances from a ball to the two shafts are always the same."
+  },
+  "controls": {
+    "꺾인 각도": "Bend angle",
+    "곧게": "Straight"
+  },
+  "tags": {
+    "각을 반으로 나누는 면": "Plane halving the angle",
+    "구슬": "Ball",
+    "구슬 새장": "Ball cage",
+    "두 축까지 거리가 같아요": "Equal distance to both shafts",
+    "등속 이음": "Constant-speed joint",
+    "모터": "Motor",
+    "바깥 통(출력)": "Outer cup (output)",
+    "안쪽 고리(입력)": "Inner ring (input)",
+    "유니버설 조인트": "Universal joint",
+    "입력 축": "Input shaft",
+    "주황: 등속": "Orange: constant speed",
+    "초록: 입력과 같은 각": "Green: same angle as input",
+    "출력 축": "Output shaft",
+    "출력이 고르게 도는가": "Does the output turn evenly?",
+    "파랑: 유니버설": "Blue: universal",
+    "홈": "Groove"
+  },
+  "notes": {
+    "꺾인 각": "Bend angle",
+    "유니버설 조인트 출력 빠르기(입력 = 1)": "Universal joint output speed (input = 1)",
+    "유니버설 조인트 앞섬(+)·뒤짐(−)": "Universal joint ahead (+) · behind (−)",
+    "등속 이음 출력 빠르기": "Constant-speed joint output speed",
+    "등속 이음 앞섬·뒤짐": "Constant-speed joint ahead · behind",
+    "구슬에서 입력 축까지": "Ball to input shaft",
+    "구슬에서 출력 축까지": "Ball to output shaft"
+  },
+  "phrases": {
+    "유니버설 조인트는 꺾이면 한 바퀴에 두 번 빨라졌다 느려져요. 등속 이음은 어떤 각에서도 입력과 같은 빠르기로 돌아요.": "When bent, a universal joint speeds up and slows down twice in each turn. A constant-speed joint turns at the same speed as the input at any angle.",
+    "507 의 50·51번 유니버설 조인트와 비교해 보세요. 그쪽은 꺾이면 출력의 빠르기가 고르지 않아요.": "Compare it with the universal joints No. 50 and 51 in 507 Mechanical Movements. In those, the output speed is uneven when they are bent.",
+    "뒤 판의 그래프는 입력 축이 한 바퀴 도는 동안(가로) 출력이 도는 빠르기(세로)예요. 가운데 회색 금이 입력과 같은 빠르기이고, 파랑은 유니버설 조인트, 주황은 등속 이음이에요.": "The graph on the back plate shows the speed the output turns (vertical) while the input shaft makes one turn (horizontal). The gray line in the middle is the same speed as the input. Blue is the universal joint, and orange is the constant-speed joint.",
+    "두 모터는 두 입력 축을 같은 빠르기로 돌려요. 원판의 흰 표시는 돈 각을 보는 표시이고, 초록 삼각형은 늘 입력과 같은 각에 있어요. 흰 표시가 초록 삼각형과 붙어 돌면 출력이 입력과 같이 도는 거예요. 흔들 팔은 각을 잡아 주는 모형 받침이고, 고무 덮개는 뺐고, 회전은 아주 느리게 그렸어요.": "The two motors turn the two input shafts at the same speed. The white mark on a disk shows the angle it has turned, and the green triangle is always at the same angle as the input. If the white mark turns together with the green triangle, the output turns just like the input. The swing arm is a model support that holds the angle, the rubber boot is left out, and the turning is drawn very slow.",
+    "안쪽 고리는 입력 축에, 바깥 통은 출력 축에 붙어 있어요. 구슬이 두 홈에 함께 끼어 회전을 전하고, 새장은 구슬을 한 면에 모아요.": "The inner ring is attached to the input shaft, and the outer cup to the output shaft. The balls sit in both grooves together and pass on the turning, and the cage gathers the balls in one plane.",
+    "속을 보이려고 바깥 통의 겉껍질을 떼고, 바깥 통과 새장의 앞쪽 절반을 잘라 냈어요(살구색이 잘린 면). 홈은 턱과 둥근 바닥으로 단순하게 만들었고, 고무 덮개와 그리스는 뺐어요.": "To show the inside, the outer skin of the outer cup is removed, and the front half of the outer cup and the cage is cut away (apricot is the cut face). The grooves are simplified with a ridge and a round bottom, and the rubber boot and the grease are left out.",
+    "초록 삼각형은 입력과 같은 각을 보인 표시예요. 흔들 팔은 각을 잡아 주는 모형 받침이에요. 회전은 아주 느리게 그렸어요.": "The green triangle shows the same angle as the input. The swing arm is a model support that holds the angle. The turning is drawn very slow.",
+    "두 홈의 중심을 서로 반대쪽으로 조금 비켜 놓아, 구슬이 늘 두 축의 각을 반으로 나누는 면에 와요. 그 면에서는 두 축까지의 거리가 같아서 두 축의 빠르기도 같아요.": "The centers of the two grooves are moved a little to opposite sides, so the balls always come to the plane that halves the angle between the two shafts. In that plane, the distances to the two shafts are the same, so the speeds of the two shafts are also the same."
+  }
+}

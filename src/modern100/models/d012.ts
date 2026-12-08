@@ -433,7 +433,7 @@ export default function buildD012(): ModernModel {
     out.push({ label: '원리', value: principle });
     out.push({ label: '메모', value: '이 한 칸을 2.8mm로 정하고, 1 단위를 약 1cm로 키웠어요. 이의 수도 줄였어요. 여기서는 볼록한 머리와 오목한 목이 잘 보이는 플라스틱 이를 골랐어요.' });
     out.push({ label: '메모', value: '금속 이와 코일로 된 이는 모양이 달라요. 움직임을 막는 잠금 핀은 뺐어요.' });
-    out.push({ label: '메모', value: '휜 곳에 생기는 주름은 매끈하게 줄여 그렸어요. 1·2단계에서는 몸통의 윗판과 손잡이를 떼어 냈어요.' });
+    out.push({ label: '메모', value: '휜 곳에 생기는 주름은 매끈하게 줄여 그렸어요. 「몸통 속」·「이가 맞물리는 곳」 단계에서는 몸통의 윗판과 손잡이를 떼어 냈어요.' });
     return out;
   };
 

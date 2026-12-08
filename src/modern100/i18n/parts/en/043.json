@@ -77,7 +77,7 @@
   "phrases": {
     "닫힘": "Closed",
     "꼭지 속의 마개가 공기가 새는 것을 막아요. 뚜껑은 먼지를 막고, 속에 고무가 있으면 한 번 더 막아 줘요.": "The plug inside the stem stops air from leaking. The cap keeps out dust, and if it has rubber inside, it blocks leaks one more time.",
-    "꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. 0단계와 다른 단계는 크기가 달라요.": "The inside of the stem is drawn very big, and the distance the pin moves is also enlarged. Step 0 is drawn at a different size from the other steps.",
+    "꼭지 속을 아주 크게 그리고, 핀이 움직이는 거리도 키웠어요. “겉모습”과 다른 단계는 크기가 달라요.": "The inside of the stem is drawn very big, and the distance the pin moves is also enlarged. The “Outside” step is drawn at a different size from the other steps.",
     "나사 피치와 꼭지를 크게 그렸어요. 꼭지와 뚜껑의 모양은 제품마다 달라요.": "The thread pitch and the stem are drawn big. The shapes of the stem and the cap depend on the product.",
     "돌리는 중": "Turning",
     "꼭지에서 떨어지는 중": "Coming off the stem",
@@ -100,7 +100,7 @@
     "펌프의 압력이 타이어의 압력과 용수철의 힘을 이김": "Pump pressure beats the tire pressure and the spring force",
     "타이어의 압력이 바깥보다 높아서 공기가 나와요. 손을 떼면 용수철이 마개를 닫고, 타이어 속 공기가 마개를 자리에 더 꼭 붙여요.": "The tire pressure is higher than outside, so air comes out. When you take your hand off, the spring closes the plug, and the air in the tire presses the plug even tighter against its seat.",
     "타이어 → 바깥": "Tire → outside",
-    "2단계에는 펌프가 없어서 펌프 압력은 쓰지 않아요. 1단계에서 써 보세요.": "There is no pump in step 2, so the pump pressure is not used. Try it in step 1.",
+    "“공기 빼기”에는 펌프가 없어서 펌프 압력은 쓰지 않아요. “공기 넣기”에서 써 보세요.": "There is no pump in the “Letting air out” step, so the pump pressure is not used. Try it in the “Filling with air” step.",
     "멈춤(양쪽 압력이 같음)": "Stopped (pressure is the same on both sides)"
   }
 }

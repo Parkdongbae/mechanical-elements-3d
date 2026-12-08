@@ -1,0 +1,83 @@
+{
+  "n": 122,
+  "text": {
+    "title": "Parking latch",
+    "where": "Inside the transmission of an automatic car (when the lever is set to P), the parking device inside the speed reducer of an electric car",
+    "principle": "When the lever is set to P, the cone at the end of the rod presses the latch into a slot of the toothed wheel that turns with the wheel, and the wheel is locked. If the latch rests on top of a tooth, the spring waits squeezed. When the wheel turns fast, the slope of a tooth flicks the latch out.",
+    "easy": "When you set the lever of an automatic car to P, one latch slips into a slot of a toothed wheel inside the transmission. The toothed wheel is joined to the wheels, so the wheels cannot turn either. If the latch rests on top of a tooth, the spring waits squeezed, and when the car rolls a little, the latch clicks in. While the car is going fast, the latch is flicked out, so it does not lock.",
+    "parts": [
+      "Shift lever",
+      "Rod and cone",
+      "Cone spring",
+      "Latch",
+      "Parking toothed wheel"
+    ],
+    "aka": "Parking pawl, parking latch, parking gear, P range",
+    "why": "A brake needs a foot or oil pressure to keep pressing, but once the latch is set, it holds the wheels without any effort. So the car does not roll away even when you turn off the engine and get out. If it caught at high speed, the parts would be badly damaged, so it is made to flick out.",
+    "ask": [
+      {
+        "q": "Why does the car roll a little and then click after you put it in P?",
+        "a": "The latch was resting on top of a tooth. The spring waited squeezed, and when the car rolled a little and a slot came, the spring pushed the latch in."
+      },
+      {
+        "q": "Why does it not lock if you put it in P while the car is rolling fast?",
+        "a": "The latch needs a little time to go all the way into the slot. In that time, the slope of the next tooth comes and pushes the latch up. The wheel must slow down enough before the latch can go all the way in."
+      }
+    ]
+  },
+  "stages": {
+    "걸쇠와 톱니": "Latch and teeth",
+    "보라 손잡이를 P 로 밀면 막대 끝의 원뿔이 주황 걸쇠를 눌러 파랑 톱니의 홈에 넣어요. 그러면 바퀴가 돌지 못해요.": "When you push the purple lever to P, the cone at the end of the rod presses the orange latch into a slot of the blue teeth. Then the wheel cannot turn.",
+    "원뿔이 밀어 넣음": "Cone pushes it in",
+    "걸쇠가 이 꼭대기에 얹히면 노란 용수철이 눌린 채 기다려요. 바퀴가 조금 굴러 홈이 오면 철컥 들어가요.": "If the latch rests on top of a tooth, the yellow spring waits squeezed. When the wheel rolls a little and a slot comes, the latch clicks in.",
+    "빨리 구를 때": "Rolling fast",
+    "빨리 구를 때 P 에 넣으면 걸쇠가 들어가기 전에 다음 이의 비탈이 걸쇠를 튕겨 내요. 느려진 뒤에야 잠겨요.": "If you put it in P while rolling fast, the slope of the next tooth flicks the latch out before it goes in. It locks only after the wheel slows down."
+  },
+  "controls": {
+    "주차 단": "Park position",
+    "바퀴 빠르기": "Wheel speed",
+    "주차(P)": "Park (P)",
+    "풀기(D)": "Release (D)",
+    "멈춤": "Stopped",
+    "천천히": "Slow",
+    "빠르게": "Fast"
+  },
+  "tags": {
+    "걸쇠": "Latch",
+    "걸쇠 축": "Latch shaft",
+    "되돌림 용수철": "Return spring",
+    "바퀴": "Wheel",
+    "바퀴 빠르기": "Wheel speed",
+    "받침 혹": "Support bump",
+    "변속 손잡이(P·D)": "Shift lever (P·D)",
+    "원뿔": "Cone",
+    "원뿔 용수철": "Cone spring",
+    "주차 톱니 바퀴": "Parking toothed wheel",
+    "튕겨 나요": "Flicked out",
+    "홈": "Slot"
+  },
+  "notes": {
+    "손잡이": "Lever",
+    "걸쇠 깊이": "Latch depth",
+    "원뿔 용수철 눌림": "Cone spring squeeze",
+    "바퀴 빠르기": "Wheel speed",
+    "상태": "Status",
+    "튕긴 횟수": "Times flicked out"
+  },
+  "phrases": {
+    "D(풀림)": "D (released)",
+    "바퀴/초": "turns/s",
+    "풀림": "Released",
+    "P 에 두면 원뿔이 걸쇠를 눌러 톱니 홈에 넣어요. 톱니 바퀴가 바퀴와 함께 돌므로 걸쇠가 걸리면 바퀴도 멈춰요.": "When the lever is in P, the cone presses the latch into a slot of the teeth. The toothed wheel turns with the wheels, so when the latch catches, the wheels stop too.",
+    "실물의 주차 톱니 바퀴는 변속기 통 속 출력 축에 있어요. 모형은 통을 떼어 내고 바퀴와 같은 축에 크게 그렸어요. 손잡이와 막대 사이의 줄·링크는 막대 하나로 줄였어요.": "In a real car, the parking toothed wheel is on the output shaft inside the transmission case. The model removes the case and draws it big on the same shaft as the wheel. The cable and links between the lever and the rod are cut down to one rod.",
+    "튕기는 문턱(≈29%)은 이 모형의 이 모양과 들어가는 시간으로 정한 값이에요. 실제 차의 값은 아니에요. 바퀴도 실제보다 아주 느리게 굴려요.": "The flick-out threshold (≈29%) is a value set by the tooth shape of this model and the time the latch needs to go in. It is not a value of a real car. The wheel also rolls much slower than a real one.",
+    "색: 보라는 손이 움직이는 부품(손잡이·막대·원뿔), 주황은 걸쇠, 파랑은 바퀴와 함께 도는 톱니, 노랑은 용수철, 초록 테는 잠김, 초록 화살표는 바퀴가 구르는 쪽, 빨간 점은 걸쇠가 튕기는 순간이에요.": "Colors: purple is the parts the hand moves (lever, rod, cone), orange is the latch, blue is the teeth that turn with the wheel, yellow is the springs, the green rim means locked, the green arrow shows the way the wheel rolls, and the red dot is the moment the latch is flicked out.",
+    "P(주차)": "P (park)",
+    "이 꼭대기에서 기다림": "Waiting on top of a tooth",
+    "잠김": "Locked",
+    "움직이는 중": "Moving",
+    "튕김": "Flicked out",
+    "걸쇠가 이 꼭대기에 얹히면 원뿔이 더 못 가고 용수철만 눌려요. 바퀴가 조금 굴러 홈이 오면 용수철이 원뿔을 밀어 걸쇠를 넣어요.": "If the latch rests on top of a tooth, the cone cannot go further and only the spring is squeezed. When the wheel rolls a little and a slot comes, the spring pushes the cone and the latch goes in.",
+    "걸쇠가 끝까지 들어가는 데는 시간이 조금 걸려요. 바퀴가 빠르면 그 사이에 다음 이의 비탈이 와서 걸쇠를 밀어 올려요. 그래서 빨리 가는 중에는 잠기지 않아요.": "The latch needs a little time to go all the way in. If the wheel is fast, the slope of the next tooth comes in that time and pushes the latch up. So it does not lock while the car is going fast."
+  }
+}

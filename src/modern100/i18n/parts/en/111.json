@@ -1,0 +1,79 @@
+{
+  "n": 111,
+  "text": {
+    "title": "Twist-up glue stick",
+    "where": "A glue stick in a pencil case",
+    "principle": "When the turning base and the center screw turn together, the glue holder, which is stopped from turning by the vertical grooves, is pushed by the screw thread and moves straight up and down.",
+    "easy": "When you turn the base of the glue stick, the center screw inside turns with it. The holder that carries the glue has a threaded hole, but the lugs on its two sides sit in the vertical grooves of the body, so it cannot turn. So the holder is pushed up by the screw thread and can only move up. If you turn the other way, it goes down again.",
+    "parts": [
+      "Turning base",
+      "Center screw",
+      "Glue holder",
+      "Lugs on the holder",
+      "Vertical grooves in the body",
+      "Glue stick"
+    ],
+    "aka": "Lead screw and nut, changing turning into straight motion, piston-type glue container",
+    "why": "If you push the glue up with a finger, it gets dirty and too much comes out. A screw lifts it only a little with each turn, so you can push out just as much as you need. The grooves must stop the holder from turning. Then the holder rises instead of turning along with the screw.",
+    "ask": [
+      {
+        "q": "If the body had no vertical grooves, what would happen to the holder when you turn the base?",
+        "a": "The holder would just spin around with the screw and would hardly rise. The grooves must block the lugs so that the holder is pushed up."
+      },
+      {
+        "q": "If you turn the base two and a half turns, how many steps does the holder rise?",
+        "a": "It rises two and a half steps. This is because it rises one screw step with each turn."
+      }
+    ]
+  },
+  "stages": {
+    "돌려 올리기": "Twist it up",
+    "밑동을 돌리면 풀이 올라와요. 풀은 돌까요, 돌지 않을까요?": "When you turn the base, the glue rises. Does the glue turn, or not?",
+    "속 보기": "Look inside",
+    "주황 나사는 밑동과 함께 돌고, 파란 받침은 돌지 않고 올라가요. 받침 양옆의 돌기를 보세요.": "The orange screw turns with the base, and the blue holder rises without turning. Look at the lugs on the two sides of the holder.",
+    "곧게 오르는 까닭": "Why it rises straight",
+    "돌기가 세로 홈에 끼어 받침이 돌지 못해요. 그래서 나사산에 밀려 한 바퀴에 한 칸씩 올라가요.": "The lugs sit in the vertical grooves, so the holder cannot turn. So the screw thread pushes it up one step with each turn."
+  },
+  "controls": {
+    "밑동 돌린 바퀴": "Base turns",
+    "바퀴": "turns",
+    "다 내림": "All down",
+    "두 바퀴 반": "Two and a half turns",
+    "다 올림": "All up"
+  },
+  "tags": {
+    "가운데 나사": "Center screw",
+    "나사산": "Screw thread",
+    "나사산이 미는 힘": "Thread pushing",
+    "돌기": "Lug",
+    "돌림 밑동": "Turning base",
+    "몸통": "Body",
+    "받침 통의 나사산": "Thread in holder tube",
+    "받침의 돌기": "Lug on the holder",
+    "세로 홈": "Vertical groove",
+    "손이 돌리는 힘": "Hand turning",
+    "풀 기둥": "Glue stick",
+    "풀 받침": "Glue holder",
+    "한 바퀴에 한 칸": "One step per turn",
+    "홈 벽이 막는 힘": "Groove wall blocking"
+  },
+  "notes": {
+    "밑동 돌린 바퀴": "Turns of the base",
+    "받침이 오른 높이": "Height the holder has risen",
+    "풀 받침": "Glue holder"
+  },
+  "phrases": {
+    "바퀴": "turns",
+    "(나사 한 칸": "(one screw step",
+    "× 바퀴 수)": "× turns)",
+    "돌지 않음": "Not turning",
+    "멈춤": "Stopped",
+    "밑동과 나사는 한 몸이라 함께 돌아요. 받침은 돌기가 세로 홈에 끼어 돌지 못해서, 나사를 따라 돌지 않고 위아래로만 움직여요.": "The base and the screw are one piece, so they turn together. The holder cannot turn because its lugs sit in the vertical grooves, so it does not turn with the screw and only moves up and down.",
+    "나사 칸을 실제보다 굵게, 틈을 크게 그렸어요. 딱풀은 실제의 ≈30배 크기예요.": "The screw steps are drawn thicker and the gaps bigger than in real life. The glue stick is ≈30 times bigger than the real one.",
+    "뚜껑을 뺐고, 전시하려고 몸통을 받침 고리로 잡았어요. 실제로는 손으로 몸통을 잡고 밑동을 돌려요.": "The cap is removed, and for display the body is held by a stand ring. In real life, you hold the body by hand and turn the base.",
+    "돌리는 방향은 제품마다 다를 수 있어요. 이 모형은 위에서 보아 시계 방향으로 돌리면 올라와요.": "The turning direction can be different for each product. In this model, the glue rises when you turn it clockwise as seen from above.",
+    "올림": "Raising",
+    "내림": "Lowering",
+    "나사산은 감긴 비탈이에요. 나사가 돌면 비탈이 받침 통의 나사산을 밀어 올려요. 한 바퀴 돌면 한 칸만큼 올라가요.": "A screw thread is a slope wound around the screw. When the screw turns, the slope pushes up the thread in the holder tube. With one turn, it rises one step."
+  }
+}

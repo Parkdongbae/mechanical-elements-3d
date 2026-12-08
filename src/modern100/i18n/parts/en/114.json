@@ -1,0 +1,75 @@
+{
+  "n": 114,
+  "text": {
+    "title": "Electric toothbrush",
+    "where": "An electric toothbrush in a bathroom",
+    "principle": "The off-center pin on the end of the motor shaft pushes the groove of the swing arm. So it changes one-way turning into fast left-and-right swinging of the brush shaft.",
+    "easy": "The motor inside an electric toothbrush keeps turning in only one direction. The end of the motor shaft has a pin a little away from the center, so the pin goes around in a circle. When this pin pushes the groove of the swing arm sideways, the brush shaft joined to the arm swings left and right. So the brush head moves left and right very fast.",
+    "parts": [
+      "Motor",
+      "Off-center pin",
+      "Swing arm and groove",
+      "Brush shaft",
+      "Brush head",
+      "Battery"
+    ],
+    "aka": "Eccentric pin, slotted swing lever (slot lever), changing turning into back-and-forth swinging",
+    "why": "If the motor itself went back and forth, it would have to stop and turn the other way again and again, and that takes a lot of force. If you add an off-center pin and a groove to a motor that keeps turning one way, the motor turns easily and only the brush swings. You can set the size of the swing by changing how far off-center the pin is.",
+    "ask": [
+      {
+        "q": "When the motor turns once, how many times does the brush head reach the left end?",
+        "a": "Once. In one turn, it passes the left end once and the right end once."
+      },
+      {
+        "q": "What happens if the pin is farther from the motor shaft?",
+        "a": "The pin draws a bigger circle and pushes the groove more. So the brush swings wider."
+      }
+    ]
+  },
+  "stages": {
+    "흔들리는 솔": "Swinging brush",
+    "모터는 한쪽으로만 도는데, 솔 머리는 왼쪽 오른쪽으로 왔다 갔다 해요.": "The motor turns in only one direction, but the brush head goes back and forth, left and right.",
+    "속 보기": "Look inside",
+    "주황 핀은 원을 그리며 돌고, 파란 흔들 팔과 솔 축은 좌우로만 흔들려요.": "The orange pin goes around in a circle, and the blue swing arm and brush shaft only swing left and right.",
+    "핀과 흔들 팔": "Pin and swing arm",
+    "핀이 홈 속을 미끄러지며 팔을 밀어요. 핀이 홈 끝에 가까울수록 팔이 가장 많이 기울어요.": "The pin slides in the groove and pushes the arm. The closer the pin is to the end of the groove, the more the arm tilts."
+  },
+  "controls": {
+    "모터 각도": "Motor angle",
+    "가운데": "Center",
+    "솔 왼쪽 끝": "Brush at left end",
+    "반대쪽 가운데": "Center, other way",
+    "솔 오른쪽 끝": "Brush at right end"
+  },
+  "tags": {
+    "모터": "Motor",
+    "손잡이": "Handle",
+    "솔 머리": "Brush head",
+    "솔 축": "Brush shaft",
+    "전지": "Battery",
+    "충전 받침": "Charging stand",
+    "치우친 핀": "Off-center pin",
+    "크랭크 원판": "Crank disk",
+    "핀이 미는 힘": "Pin pushing",
+    "흔들 팔": "Swing arm",
+    "흔들 팔의 홈": "Groove in the swing arm"
+  },
+  "notes": {
+    "모터 각도": "Motor angle",
+    "솔이 기운 각": "Angle the brush tilted",
+    "흔들리는 범위": "Swing range",
+    "핀이 축에서 떨어진 거리": "Distance of the pin from the shaft"
+  },
+  "phrases": {
+    "° (왼쪽이 +)": "° (left is +)",
+    "±20°(이 모형)": "±20° (this model)",
+    "0.12(두 축 사이 0.35)": "0.12 (0.35 between the two shafts)",
+    "모터는 한쪽으로 계속 돌지만, 솔 머리는 좌우로 흔들려요. 속의 핀과 흔들 팔이 회전을 흔들림으로 바꿔요.": "The motor keeps turning one way, but the brush head swings left and right. The pin and swing arm inside change the turning into swinging.",
+    "손잡이를 ≈2배 굵게, 흔들림을 크게, 모터를 아주 느리게 그렸어요. 실제로는 1초에 수십 번 이상 흔들려요.": "The handle is drawn ≈2 times thicker, the swing is drawn bigger, and the motor is drawn very slow. In real life, it swings dozens of times or more per second.",
+    "제품마다 속 구조가 달라요. 자석의 힘으로 떨게 하는 칫솔도 있어요.": "The inside is different for each product. Some toothbrushes are made to vibrate by the force of magnets.",
+    "이 모형에서는 팔이 한쪽으로 갈 때(모터 각 140°)와 돌아올 때(220°)의 시간이 조금 달라요.": "In this model, the arm takes a slightly different time to go one way (motor angle 140°) than to come back (220°).",
+    "핀은 모터 축에서 조금 떨어져 있어서 원을 그려요. 흔들 팔의 홈은 핀의 옆 움직임만 받아 팔과 솔 축을 기울여요.": "The pin is a little away from the motor shaft, so it goes around in a circle. The groove of the swing arm takes only the sideways motion of the pin and tilts the arm and the brush shaft.",
+    "속을 보이려고 손잡이 앞쪽을 잘라 냈어요(잘린 면은 살구색). 「핀과 흔들 팔」에서는 위와 오른쪽에서 보이게 윗 판과 오른쪽 벽도 뺐어요. 그래서 솔 축은 아래 축받이에만 걸려 보여요.": "The front of the handle is cut away to show the inside (the cut faces are apricot). In the “Pin and swing arm” step, the top plate and the right wall are also removed so you can see from above and from the right. So the brush shaft looks held only by the lower bearing.",
+    "핀이 앞뒤로 움직일 때는 홈 속을 미끄러지기만 하고, 옆으로 움직일 때 홈 벽을 밀어요. 그래서 솔 축은 한 바퀴에 한 번 왼쪽, 한 번 오른쪽으로 가요.": "When the pin moves front and back, it only slides in the groove. When it moves sideways, it pushes the groove wall. So in one turn, the brush shaft goes left once and right once."
+  }
+}

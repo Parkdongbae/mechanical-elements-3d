@@ -1,0 +1,105 @@
+{
+  "n": 136,
+  "text": {
+    "title": "Automatic tool changer",
+    "where": "Machining centers in factories that cut metal",
+    "principle": "A double-hand arm grabs the tool in the spindle and the next tool in the magazine together, pulls both out, turns half a turn, and pushes them in. The spindle holds the tool with disc springs and lets go only when a cylinder pushes.",
+    "easy": "A cutting machine swaps tools such as drills and end mills depending on the job. The arm with two hands turns and grabs the tool in use and the next tool at the same time. The arm goes down, pulls out both tools, turns half a turn, and puts each into the other's place. The spindle holds the tool with spring force, and the air cylinder pushes only when it lets go.",
+    "parts": [
+      "Double-hand arm",
+      "Tool magazine and pockets",
+      "Spindle and draw bar",
+      "Disc springs",
+      "Release cylinder",
+      "Cam box and motor"
+    ],
+    "aka": "Automatic tool changer (ATC), double-arm changer, tool magazine, draw bar, disc spring (Belleville spring), BT shank (7/24 taper)",
+    "why": "If a person changes the tool, the machine stops for a long time. The double-hand arm pulls out one tool and puts in the other in one move, so the changing time is short. Because the spindle holds the tool with a spring, the tool does not fall out even if the electricity or the air is cut off, so it is safe.",
+    "ask": [
+      {
+        "q": "Why does the arm wait for a moment after grabbing the two tools instead of going down right away?",
+        "a": "It waits for the spindle to let go of the tool. The tool comes out only after the cylinder pushes the draw bar and the fingers open."
+      },
+      {
+        "q": "Why does the tool not fall out of the spindle even when the air cylinder stops?",
+        "a": "Because the disc springs always pull the draw bar up and hold the tool. The air is used only for letting go."
+      }
+    ]
+  },
+  "stages": {
+    "공구 바꾸기": "Changing tools",
+    "팔이 돌아 두 공구를 잡고, 빼고, 반 바퀴 돌려 끼워요. 파랑과 주황 공구가 자리를 바꿔요.": "The arm turns, grabs the two tools, pulls them out, turns half a turn, and pushes them in. The blue and orange tools swap places.",
+    "두 손 팔": "Double-hand arm",
+    "반달 집게가 공구의 V 홈에 들어가요. 집게가 열린 쪽으로 다가가 잡고, 반대로 돌아 놓아요.": "The half-moon gripper goes into the V groove of the tool. The gripper moves in from its open side to grab the tool, and turns the other way to put it down.",
+    "주축이 물고 놓기": "Spindle holds and lets go",
+    "접시 용수철이 당김 막대를 끌어올려 볼트를 물어요. 실린더 공기가 막대를 누르면 손가락이 벌어져요.": "The disc springs pull the draw bar up and grip the bolt. When the cylinder air pushes the bar, the fingers open."
+  },
+  "controls": {
+    "순서 (팔이 공구를 바꾸는 차례)": "Sequence (steps of the arm changing tools)",
+    "공구풀기 단추 (주축 머리, 손으로 누름)": "Tool release button (spindle head, pressed by hand)"
+  },
+  "tags": {
+    "V 홈 테": "V-groove flange",
+    "공구 꽂이": "Tool pocket",
+    "공구 창고": "Tool magazine",
+    "당김 막대": "Draw bar",
+    "당김 볼트": "Pull bolt",
+    "두 손 팔": "Double-hand arm",
+    "반달 집게": "Half-moon gripper",
+    "손으로 받치는 힘": "Force of hand holding",
+    "압축 공기": "Compressed air",
+    "접시 용수철": "Disc spring",
+    "주축 머리": "Spindle head",
+    "주축 모터 코일": "Spindle motor coil",
+    "주황 띠 공구": "Orange-band tool",
+    "집게 손가락": "Gripping fingers",
+    "캠 상자와 모터": "Cam box and motor",
+    "파란 띠 공구": "Blue-band tool",
+    "팔 축(돌고 오르내림)": "Arm shaft (turns, rises, lowers)",
+    "풀림 실린더": "Release cylinder"
+  },
+  "notes": {
+    "주축의 공구": "Tool in the spindle",
+    "팔이 돈 각": "Angle the arm turned",
+    "팔 높이": "Arm height",
+    "주축": "Spindle",
+    "색과 화살표": "Colors and arrows",
+    "공구풀기 단추": "Tool release button",
+    "손": "Hand"
+  },
+  "phrases": {
+    "주축이 돎(깎는 일은 뺐어요)": "Spindle turning (the cutting is left out)",
+    "파란 띠": "Blue band",
+    "% 내려감": "% lowered",
+    "공구를 물고 있음": "Holding the tool",
+    "두 손 팔이 쓰던 공구와 다음 공구를 한꺼번에 잡아 반 바퀴 돌려요. 그래서 한 번에 바꿀 수 있어요.": "The double-hand arm grabs the tool in use and the next tool at the same time and turns half a turn. So it can swap them in one move.",
+    "파란 띠 = 처음 주축에 있던 드릴, 주황 띠 = 창고에서 꺼내는 엔드밀, 회색 띠 = 창고에 남은 공구. 캠 모터의 흰 막대가 돌면 캠 상자가 일하는 중이에요. 하늘색 점 = 실린더로 들어가거나 빠지는 압축 공기. 보라 화살표 = 공구풀기 단추를 누를 때 손으로 공구를 받치는 힘.": "Blue band = the drill that was in the spindle at first, orange band = the end mill taken from the magazine, gray band = the tools left in the magazine. When the white bar on the cam motor turns, the cam box is working. Light blue dots = compressed air going into or out of the cylinder. Purple arrow = the force of the hand holding the tool when you press the tool release button.",
+    "꽂이를 여섯 개로 줄이고, 팔이 공구를 붙잡는 핀·베어링 구슬·일감을 뺐어요. 캠 상자 속의 캠과 기둥 속의 공기 밸브는 그리지 않았어요. 압축 공기는 기둥 속 밸브에서 관을 따라 실린더 위 칸으로 들어가고, 주축이 공구를 다시 물 때는 같은 관으로 밸브를 거쳐 빠져요.": "The pockets are cut down to six, and the pins and bearing balls that hold the tool in the arm, and the workpiece, are left out. The cams inside the cam box and the air valve inside the column are not drawn. Compressed air goes from the valve in the column along the tube into the upper chamber of the cylinder, and when the spindle grips the tool again, the air leaves through the same tube and the valve.",
+    "아주 느리게 그렸고, 당김 막대가 움직이는 양과 손가락이 벌어지는 양을 크게 그렸어요. 깎는 일은 빼고 주축이 잠깐 도는 것으로만 나타냈어요.": "It is drawn very slow, and the distance the draw bar moves and the distance the fingers open are drawn bigger. The cutting is left out, and it is shown only by the spindle turning for a moment.",
+    "되풀이하려고 두 번 바꾼 뒤(파랑 → 주황 → 파랑) 창고를 처음 자리로 돌려요. 주축 속은 「주축이 물고 놓기」 단계에서 보세요.": "To repeat, the magazine returns to its first place after two swaps (blue → orange → blue). See the inside of the spindle in the “Spindle holds and lets go” step.",
+    "창고가 다음 공구를 가져옴(주축은 돎)": "Magazine brings the next tool (spindle turning)",
+    "팔이 돌아 두 공구를 잡음": "Arm turns and grabs the two tools",
+    "주축이 공구를 놓음": "Spindle lets go of the tool",
+    "실린더가 막대를 누르기 시작": "Cylinder starts to push the bar",
+    "막대가 눌려 내려가는 중": "Bar is being pushed down",
+    "놓음(손가락이 벌어짐)": "Let go (fingers open)",
+    "팔이 내려가 공구를 뺌": "Arm goes down and pulls out the tool",
+    "팔에 들림": "Held by the arm",
+    "팔이 반 바퀴 돎": "Arm turns half a turn",
+    "팔이 올라가 공구를 끼움": "Arm goes up and pushes in the tool",
+    "주축이 공구를 물음": "Spindle grips the tool",
+    "주황 띠": "Orange band",
+    "용수철이 막대를 끌어올리는 중": "Springs are pulling the bar up",
+    "팔이 처음 자리로": "Arm returns to its first place",
+    "창고가 처음 자리로 돎(주축은 돎)": "Magazine turns back to its first place (spindle turning)",
+    "팔이 처음 자리(바꾸기 전, 주축은 멈춤)": "Arm at its first place (before the swap, spindle stopped)",
+    "% 누름": "% pressed",
+    "팔이 공구를 잡고 있지 않아요. 손가락이 벌어지면 공구가 빠지므로 손으로 받치고 눌러요(보라 화살표).": "The arm is not holding the tool. The tool would fall out when the fingers open, so you hold it up with your hand and press (purple arrow).",
+    "반달 집게는 열린 쪽으로 다가가 V 홈에 들어가요. 공구는 홈 위 테가 집게에 걸려 떨어지지 않아요.": "The half-moon gripper moves in from its open side and goes into the V groove. The flange above the groove of the tool catches on the gripper, so the tool does not fall.",
+    "흰 굽은 화살표 = 팔이 도는 쪽, 흰 곧은 화살표 = 팔이 오르내리는 쪽. 노란 면 = 반달 집게의 안쪽(V 홈에 들어가는 면). 하늘색 점 = 압축 공기. 보라 화살표 = 공구풀기 단추를 누를 때 손으로 공구를 받치는 힘.": "White curved arrow = the way the arm turns, white straight arrow = the way the arm rises and lowers. Yellow face = the inside of the half-moon gripper (the face that goes into the V groove). Light blue dots = compressed air. Purple arrow = the force of the hand holding the tool when you press the tool release button.",
+    "주축 쪽 집게는 이 구도에서 주축 머리 밑에 가려져요. 창고 쪽 집게를 보세요 — 두 집게는 한 팔이라 똑같이 잡고 놓아요. 되풀이하려고 두 번 바꾼 뒤 창고를 처음 자리로 돌려요.": "From this view, the gripper on the spindle side is hidden under the spindle head. Look at the gripper on the magazine side. The two grippers are on one arm, so they grab and let go in the same way. To repeat, the magazine returns to its first place after two swaps.",
+    "접시 용수철이 늘 당김 막대를 끌어올려 공구를 물어요. 놓을 때만 압축 공기가 막대를 눌러요. 그래서 전기가 끊겨도 공구가 빠지지 않아요.": "The disc springs always pull the draw bar up and grip the tool. Compressed air pushes the bar only when it lets go. So the tool does not fall out even if the electricity is cut off.",
+    "하늘색 = 압축 공기(관의 점은 공기가 흐르는 쪽), 하늘색 화살표 = 공기가 피스톤을 미는 힘, 분홍 화살표 = 접시 용수철이 막대를 끌어올리는 힘, 살구색 = 자른 면, 코일이 빛나면 주축이 도는 중. 보라 화살표 = 공구풀기 단추를 누를 때 손으로 공구를 받치는 힘.": "Light blue = compressed air (the dots in the tube move the way the air flows), light blue arrow = the force of the air pushing the piston, pink arrow = the force of the disc springs pulling the bar up, apricot = cut face. When the coil glows, the spindle is turning. Purple arrow = the force of the hand holding the tool when you press the tool release button.",
+    "속을 보이려고 주축 머리·주축·실린더의 앞쪽 반을 잘라 냈어요. 자른 그림이라 주축이 돌 때도 멈춘 채 보여요(코일 빛으로 도는 때를 알 수 있어요). 앞쪽 손가락 둘과, 주축을 가리는 캠 상자 모터도 이 단계에서 숨겼어요. 되풀이하려고 두 번 바꾼 뒤 창고를 처음 자리로 돌려요.": "To show the inside, the front half of the spindle head, the spindle, and the cylinder is cut away. Because it is a cut view, the spindle looks stopped even when it turns (the glow of the coil tells you when it is turning). The two front fingers and the cam box motor that hides the spindle are also hidden in this step. To repeat, the magazine returns to its first place after two swaps."
+  }
+}

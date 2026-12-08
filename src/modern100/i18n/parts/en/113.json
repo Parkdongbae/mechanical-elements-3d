@@ -1,0 +1,80 @@
+{
+  "n": 113,
+  "text": {
+    "title": "Hard disk read arm",
+    "where": "Inside the hard disk of a computer",
+    "principle": "The flat coil behind the arm is pushed sideways by the current between the magnets. So the light arm swings fast around its shaft and moves the head to the track you want.",
+    "easy": "The platter of a hard disk has many round paths (tracks). The read head is on the end of the arm and swings around the shaft to move between tracks. The flat coil behind the arm sits between magnets, so when current flows, it is pushed sideways. The arm starts fast, then brakes with the opposite current and stops at the track you want.",
+    "parts": [
+      "Platter",
+      "Read arm and head",
+      "Flat coil",
+      "Top and bottom magnets",
+      "Pivot shaft of the arm",
+      "Platter motor"
+    ],
+    "aka": "Voice coil motor (VCM), actuator arm, head, track seeking (seek)",
+    "why": "If gears or screws moved the arm, gaps and friction would make it slow and hard to stop exactly. A coil and magnets make force without touching, and the current can change the strength and direction right away. The arm is made light, so it can move between tracks in a very short time.",
+    "ask": [
+      {
+        "q": "What happens to the coil current when the arm comes near the target track?",
+        "a": "It changes to the opposite direction. The opposite force works as a brake, and the arm stops at the target track."
+      },
+      {
+        "q": "The head stays in one place. How can it read a whole turn of a track?",
+        "a": "Because the platter keeps spinning. The track passes under the head."
+      }
+    ]
+  },
+  "stages": {
+    "트랙 찾기": "Seeking a track",
+    "원판은 계속 돌고, 팔은 축 둘레로 돌아 머리를 노란 트랙으로 옮겨요.": "The platter keeps spinning, and the arm swings around the shaft to move the head to the yellow track.",
+    "코일과 자석": "Coil and magnets",
+    "코일의 노란 점이 전류예요. 출발할 때와 멈출 때 전류 방향이 바뀌는지 보세요.": "The yellow dots on the coil are the current. Watch whether the current direction changes when it starts and when it stops.",
+    "코일이 받는 힘": "Force on the coil",
+    "두 다리 밑의 자석 극이 달라요. 전류도 반대라서 두 다리가 같은 쪽으로 밀려요.": "The magnet poles under the two legs are different. The current is also opposite, so the two legs are pushed the same way."
+  },
+  "controls": {
+    "트랙 자리(안쪽 0 · 바깥 100)": "Track position (inner 0 · outer 100)",
+    "안쪽": "Inner",
+    "가운데": "Middle",
+    "바깥": "Outer"
+  },
+  "tags": {
+    "N극": "N pole",
+    "S극": "S pole",
+    "납작한 코일": "Flat coil",
+    "받침 축": "Pivot shaft",
+    "원판": "Platter",
+    "위 자석": "Top magnet",
+    "읽기 머리": "Read head",
+    "읽기 팔": "Read arm",
+    "자기장": "Magnetic field",
+    "찾는 트랙": "Track to find",
+    "코일의 다리": "Leg of the coil",
+    "코일의 전류": "Coil current",
+    "코일이 받는 힘": "Force on the coil"
+  },
+  "notes": {
+    "머리의 자리": "Head position",
+    "코일 전류": "Coil current",
+    "팔이 돈 각(안쪽 트랙에서)": "Angle the arm turned (from the inner track)",
+    "원판": "Platter"
+  },
+  "phrases": {
+    "% (원판 반지름": "% (platter radius",
+    "출발: 팔을 안쪽으로 미는 방향(+)": "Start: direction pushing the arm inward (+)",
+    "1초에 반 바퀴(실제는 1분에 ≈5400~7200바퀴)": "Half a turn per second (in real life ≈5400~7200 turns per minute)",
+    "팔이 축 둘레로 돌아 머리가 둥근 트랙들을 오가요. 원판이 돌기 때문에 머리는 한 자리에서 트랙 한 바퀴를 모두 읽을 수 있어요.": "The arm swings around the shaft, and the head moves between the round tracks. Because the platter spins, the head can read a whole turn of a track from one place.",
+    "덮개를 벗기고 원판 한 장, 머리 하나만 그렸어요. 원판과 찾기를 아주 느리게, 머리가 뜬 틈을 크게 그렸어요.": "The cover is removed, and only one platter and one head are drawn. The platter and the seeking are drawn very slow, and the gap where the head floats is drawn big.",
+    "실제 팔은 머리가 읽은 위치 신호로 전류를 계속 고치며 멈춰요. 이 모형은 일정한 힘으로 가속하고 멈추게 단순하게 했어요.": "A real arm keeps adjusting the current with the position signal read by the head, and then stops. This model is simplified: it speeds up and stops with a constant force.",
+    "원판이 도는 방향과 팔의 모양은 제품마다 달라요.": "The direction the platter turns and the shape of the arm are different for each product.",
+    "멈춤(브레이크): 팔을 바깥쪽으로 미는 방향(−)": "Stop (brake): direction pushing the arm outward (−)",
+    "0(제자리)": "0 (staying in place)",
+    "출발: 팔을 바깥쪽으로 미는 방향(−)": "Start: direction pushing the arm outward (−)",
+    "멈춤(브레이크): 팔을 안쪽으로 미는 방향(+)": "Stop (brake): direction pushing the arm inward (+)",
+    "코일의 두 다리 밑은 극이 서로 달라요. 전류도 두 다리에서 반대로 흘러, 두 다리가 같은 쪽으로 밀려요.": "The magnet poles under the two legs of the coil are different. The current also flows the opposite way in the two legs, so the two legs are pushed the same way.",
+    "코일이 보이게 위 자석·철판과 기둥을 잠시 치웠어요. 코일은 위아래 자석 사이에 있어요(트랙 찾기 단계에서 보여요).": "The top magnet, iron plate, and post are moved away for a moment so you can see the coil. The coil sits between the top and bottom magnets (you can see this in the “Seeking a track” step).",
+    "전류를 거꾸로 하면 힘도 거꾸로예요. 빨리 출발했다가 반대 힘으로 브레이크를 걸어 목표 트랙에 멈춰요. 전류의 +는 팔을 안쪽 트랙 쪽으로 미는 방향이에요.": "If you reverse the current, the force is reversed too. The arm starts fast, then brakes with the opposite force and stops at the target track. A + current is the direction that pushes the arm toward the inner track."
+  }
+}
