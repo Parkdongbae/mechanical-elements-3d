@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" role="img" aria-label="381 보워리의 목수용 조임쇠 부품 그림">
+<title>381 보워리의 목수용 조임쇠 부품 그림</title>
+<style>
+text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;stroke-linejoin:round}
+.t{font-size:14px} .s{font-size:11px} .h{font-size:17px;font-weight:bold} .n{font-size:9.5px;fill:#334155}
+.hn{font-size:10px;font-weight:bold;fill:#1d4ed8}
+.dim{stroke:#475569;stroke-width:1;fill:none}
+.lead{stroke:#475569;stroke-width:0.9;fill:none}
+.arr{stroke:#dc2626;stroke-width:2;fill:none}
+</style>
+<defs>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#475569"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<pattern id="hp" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c2410c" stroke-width="1.2"/></pattern>
+<pattern id="hp2" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c2410c" stroke-width="1.2"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20.0" y="32.0" class="h" font-size="17" text-anchor="start">381 출력 부품 — 작업대(뺨 둘과 한 몸) 1개 · 쐐기 2개(거울)</text>
+<path d="M405.60,361.60 L405.60,138.40 L38.40,138.40 L38.40,361.60 L405.60,361.60Z" fill="#fde6d2" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M60.00,224.11 L297.60,155.98 L297.60,138.40 L60.00,138.40 L60.00,224.11Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M60.00,224.11 L297.60,155.98 L297.60,138.40 L60.00,138.40 L60.00,224.11Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M60.00,224.11 L297.60,155.98 L297.60,138.40 L60.00,138.40 L60.00,224.11Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M60.00,231.63 L297.60,163.50 L297.60,138.40 L60.00,138.40 L60.00,231.63Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M60.00,275.89 L297.60,344.02 L297.60,361.60 L60.00,361.60 L60.00,275.89Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M60.00,275.89 L297.60,344.02 L297.60,361.60 L60.00,361.60 L60.00,275.89Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M60.00,275.89 L297.60,344.02 L297.60,361.60 L60.00,361.60 L60.00,275.89Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M60.00,268.37 L297.60,336.50 L297.60,361.60 L60.00,361.60 L60.00,268.37Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M60.00,361.60 L60.00,138.40 L38.40,138.40 L38.40,361.60 L60.00,361.60Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M60.00,361.60 L60.00,138.40 L38.40,138.40 L38.40,361.60 L60.00,361.60Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M60.00,361.60 L60.00,138.40 L38.40,138.40 L38.40,361.60 L60.00,361.60Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="232.8" y="116.8" class="s" font-size="11" text-anchor="middle">작업대를 위에서 본 모습(점선 = 뺨 윗면 가장자리, 제비꼬리)</text>
+<line x1="38.4" y1="379.6" x2="405.6" y2="379.6" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="222.0" y="393.6" class="s" font-size="11" text-anchor="middle">102</text>
+<line x1="420.0" y1="361.6" x2="420.0" y2="138.4" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="436.0" y="254.0" class="s" font-size="11" text-anchor="middle">62</text>
+<circle cx="190.7" cy="186.6" r="2.2" fill="#475569"/>
+<polyline points="190.7,186.6 219.5,185.2" class="lead"/>
+<text x="223.5" y="189.7" class="t" font-size="14" text-anchor="start">뺨 빗면 16°</text>
+<circle cx="49.2" cy="250.0" r="2.2" fill="#475569"/>
+<polyline points="49.2,250.0 49.2,412.0" class="lead"/>
+<text x="49.2" y="416.5" class="t" font-size="14" text-anchor="middle">막힌 턱</text>
+<path d="M560.00,140.00 L560.00,118.00 L718.40,72.58 L724.42,80.07 L729.71,87.56 L733.64,95.05 L735.73,102.54 L735.73,110.04 L733.64,117.53 L729.71,125.02 L724.42,132.51 L718.40,140.00 L560.00,140.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M560.00,140.00 L560.00,118.00 L718.40,72.58 L724.42,80.07 L729.71,87.56 L733.64,95.05 L735.73,102.54 L735.73,110.04 L733.64,117.53 L729.71,125.02 L724.42,132.51 L718.40,140.00 L560.00,140.00Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M560.00,140.00 L560.00,118.00 L718.40,72.58 L724.42,80.07 L729.71,87.56 L733.64,95.05 L735.73,102.54 L735.73,110.04 L733.64,117.53 L729.71,125.02 L724.42,132.51 L718.40,140.00 L560.00,140.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M560.00,140.00 L560.00,127.20 L718.40,81.78 L724.42,88.24 L729.71,94.71 L733.64,101.18 L735.73,107.65 L735.73,114.12 L733.64,120.59 L729.71,127.06 L724.42,133.53 L718.40,140.00 L560.00,140.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<text x="639.2" y="170.8" class="s" font-size="11" text-anchor="middle">쐐기를 위에서 본 모습(점선 = 윗면)</text>
+<line x1="560.0" y1="60.8" x2="718.4" y2="60.8" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
+<text x="639.2" y="54.8" class="s" font-size="11" text-anchor="middle">36</text>
+<circle cx="560.0" cy="129.0" r="2.2" fill="#475569"/>
+<polyline points="560.0,129.0 533.6,69.6" class="lead"/>
+<text x="529.6" y="74.1" class="t" font-size="14" text-anchor="end">끝 두께 5(위 2.9)</text>
+<path d="M748.90,420.00 L738.45,381.00 L845.00,381.00 L845.00,420.00 L748.90,420.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M748.90,420.00 L738.45,381.00 L845.00,381.00 L845.00,420.00 L748.90,420.00Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M748.90,420.00 L738.45,381.00 L845.00,381.00 L845.00,420.00 L748.90,420.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M708.00,420.00 L747.34,420.00 L736.89,381.00 L708.00,381.00 L708.00,420.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M708.00,420.00 L747.34,420.00 L736.89,381.00 L708.00,381.00 L708.00,420.00Z" fill="url(#hp2)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M708.00,420.00 L747.34,420.00 L736.89,381.00 L708.00,381.00 L708.00,420.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M631.10,420.00 L641.55,381.00 L535.00,381.00 L535.00,420.00 L631.10,420.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M631.10,420.00 L641.55,381.00 L535.00,381.00 L535.00,420.00 L631.10,420.00Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M631.10,420.00 L641.55,381.00 L535.00,381.00 L535.00,420.00 L631.10,420.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M672.00,420.00 L632.66,420.00 L643.11,381.00 L672.00,381.00 L672.00,420.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M672.00,420.00 L632.66,420.00 L643.11,381.00 L672.00,381.00 L672.00,420.00Z" fill="url(#hp2)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M672.00,420.00 L632.66,420.00 L643.11,381.00 L672.00,381.00 L672.00,420.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M845.00,440.00 L845.00,420.00 L535.00,420.00 L535.00,440.00 L845.00,440.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M845.00,440.00 L845.00,420.00 L535.00,420.00 L535.00,440.00 L845.00,440.00Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M845.00,440.00 L845.00,420.00 L535.00,420.00 L535.00,440.00 L845.00,440.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M708.00,420.00 L708.00,381.00 L672.00,381.00 L672.00,420.00 L708.00,420.00Z" fill="#27272a" fill-opacity="1.0" fill-rule="evenodd" stroke="#000000" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="690.0" y="470.0" class="s" font-size="11" text-anchor="middle">꽉 문 자리를 가로로 자른 모습(x = 16)</text>
+<circle cx="743.7" cy="400.5" r="2.2" fill="#475569"/>
+<polyline points="743.7,400.5 760.0,350.0" class="lead"/>
+<text x="764.0" y="354.5" class="t" font-size="14" text-anchor="start">제비꼬리 15°</text>
+<circle cx="657.0" cy="405.0" r="2.2" fill="#475569"/>
+<polyline points="657.0,405.0 620.0,350.0" class="lead"/>
+<text x="616.0" y="354.5" class="t" font-size="14" text-anchor="end">쐐기</text>
+<circle cx="690.0" cy="400.0" r="2.2" fill="#475569"/>
+<polyline points="690.0,400.0 690.0,350.0" class="lead"/>
+<text x="690.0" y="354.5" class="t" font-size="14" text-anchor="middle">빔(나무)</text>
+<text x="30.0" y="480.0" class="s" font-size="11" text-anchor="start">쐐기를 20 mm 밀면 안쪽 면이 20 × tan16° = 5.73 mm 다가와요.</text>
+<text x="30.0" y="498.0" class="s" font-size="11" text-anchor="start">마찰 계수 0.3 이면 미는 힘의 1.06 배로 나무를 누르고,</text>
+<text x="30.0" y="516.0" class="s" font-size="11" text-anchor="start">빼려면 누르는 힘의 0.31 배로 당겨야 해요(저절로 안 빠짐).</text>
+<text x="30.0" y="534.0" class="s" font-size="11" text-anchor="start">빗면 16° 가 마찰각 둘의 합 33.4° 보다 작아 스스로 조여져요.</text>
+<text x="30.0" y="552.0" class="s" font-size="11" text-anchor="start">작업대·쐐기 모두 바닥이 넓은 쪽을 아래로 뽑아요.</text>
+</svg>
