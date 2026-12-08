@@ -218,16 +218,20 @@ select.md-lang {
   border: 1px solid currentColor;
 }
 
-.md-lv-mid {
+.md-lv-low {
   color: var(--ok);
 }
 
+.md-lv-mid {
+  color: var(--warn);
+}
+
 .md-lv-high {
-  color: var(--cat-control);
+  color: #d64545;
 }
 
 :root[data-theme='dark'] .md-lv-high {
-  color: #c4a2ff;
+  color: #ff8a8a;
 }
 
 .md-seen {

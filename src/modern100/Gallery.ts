@@ -955,9 +955,9 @@ export class ModernGallery implements AppMode {
       body.append(el('span', 'md-tile-n', String(e.n)), el('span', 'md-tile-name', this.titleOf(loc, e.n)));
       const where = el('span', 'md-tile-where', loc.where);
       const foot = el('span', 'md-tile-foot');
-      const lv = e.level === '고' ? 'high' : 'mid';
-      const lvb = el('span', `md-lv md-lv-${lv}`, lv === 'high' ? t.levelHigh : t.levelMid);
-      lvb.title = lv === 'high' ? t.levelHighTitle : t.levelMidTitle;
+      const lv = e.difficulty === '상' ? 'high' : e.difficulty === '하' ? 'low' : 'mid';
+      const lvb = el('span', `md-lv md-lv-${lv}`, lv === 'high' ? t.levelHigh : lv === 'low' ? t.levelLow : t.levelMid);
+      lvb.title = lv === 'high' ? t.levelHighTitle : lv === 'low' ? t.levelLowTitle : t.levelMidTitle;
       lvb.setAttribute('aria-label', lvb.title);
       foot.append(lvb);
       foot.append(has3d ? el('span', 'md-b3d', t.b3d) : el('span', 'md-wait', t.wait));
@@ -1116,9 +1116,9 @@ export class ModernGallery implements AppMode {
     row.append(el('span', 'md-tile-n', t.numLabel(this.cur)), el('span', 'md-tile-cat', entry ? this.catLabel(entry.cat) : this.catLabel(catOfNumber(this.cur))));
     row.append(hasModel(this.cur) ? el('span', 'md-b3d', t.b3d) : el('span', 'md-wait', t.wait));
     if (entry) {
-      const lv = entry.level === '고' ? 'high' : 'mid';
-      const lvb = el('span', `md-lv md-lv-${lv}`, lv === 'high' ? t.levelHigh : t.levelMid);
-      lvb.title = lv === 'high' ? t.levelHighTitle : t.levelMidTitle;
+      const lv = entry.difficulty === '상' ? 'high' : entry.difficulty === '하' ? 'low' : 'mid';
+      const lvb = el('span', `md-lv md-lv-${lv}`, lv === 'high' ? t.levelHigh : lv === 'low' ? t.levelLow : t.levelMid);
+      lvb.title = lv === 'high' ? t.levelHighTitle : lv === 'low' ? t.levelLowTitle : t.levelMidTitle;
       lvb.setAttribute('aria-label', lvb.title);
       row.append(lvb);
     }
