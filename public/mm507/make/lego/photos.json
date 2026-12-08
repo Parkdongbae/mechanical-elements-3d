@@ -1,0 +1,768 @@
+{
+  "beam5": {
+    "img": "lego/beam5.png",
+    "name": "5칸 빔",
+    "color": "자홍",
+    "tray": "1층",
+    "src": "image130.png"
+  },
+  "beam7": {
+    "img": "lego/beam7.png",
+    "name": "7칸 빔",
+    "color": "하늘색",
+    "tray": "1층",
+    "src": "image131.png"
+  },
+  "beam9": {
+    "img": "lego/beam9.png",
+    "name": "9칸 빔",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image132.png"
+  },
+  "beam11": {
+    "img": "lego/beam11.png",
+    "name": "11칸 빔",
+    "color": "자홍",
+    "tray": "1층",
+    "src": "image133.png"
+  },
+  "beam13": {
+    "img": "lego/beam13.png",
+    "name": "13칸 빔",
+    "color": "하늘색",
+    "tray": "1층",
+    "src": "image134.png"
+  },
+  "beam15": {
+    "img": "lego/beam15.png",
+    "name": "15칸 빔",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image135.png"
+  },
+  "beam2": {
+    "img": "lego/beam2.png",
+    "name": "2칸 빔(한쪽 십자 구멍)",
+    "color": "하늘색",
+    "tray": "3층",
+    "src": "image28.png"
+  },
+  "beam3_yellow": {
+    "img": "lego/beam3_yellow.png",
+    "name": "3칸 빔",
+    "color": "노랑",
+    "tray": "3층",
+    "src": "image26.png"
+  },
+  "beam3_white": {
+    "img": "lego/beam3_white.png",
+    "name": "3칸 빔",
+    "color": "하양",
+    "tray": "3층",
+    "src": "image25.png"
+  },
+  "tbeam_yellow": {
+    "img": "lego/tbeam_yellow.png",
+    "name": "T 빔 3×3",
+    "color": "노랑",
+    "tray": "3층",
+    "src": "image27.png"
+  },
+  "tbeam_dark": {
+    "img": "lego/tbeam_dark.png",
+    "name": "T 빔 3×3",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image18.png"
+  },
+  "lbeam_yellow": {
+    "img": "lego/lbeam_yellow.png",
+    "name": "L 빔 2×4",
+    "color": "노랑",
+    "tray": "1층",
+    "src": "image146.png"
+  },
+  "lbeam_white": {
+    "img": "lego/lbeam_white.png",
+    "name": "L 빔 3×5",
+    "color": "하양",
+    "tray": "1층",
+    "src": "image144.png"
+  },
+  "lbeam_azure": {
+    "img": "lego/lbeam_azure.png",
+    "name": "L 빔 3×5",
+    "color": "하늘색",
+    "tray": "1층",
+    "src": "image148.png"
+  },
+  "bent_dark": {
+    "img": "lego/bent_dark.png",
+    "name": "1×7 꺾인 빔(4-4)",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image138.png"
+  },
+  "bent_white": {
+    "img": "lego/bent_white.png",
+    "name": "1×9 꺾인 빔(6-4)",
+    "color": "하양",
+    "tray": "1층",
+    "src": "image143.png"
+  },
+  "bent_yellow": {
+    "img": "lego/bent_yellow.png",
+    "name": "1×9 꺾인 빔(7-3)",
+    "color": "노랑",
+    "tray": "1층",
+    "src": "image141.png"
+  },
+  "bent_black_big": {
+    "img": "lego/bent_black_big.png",
+    "name": "1×11½ 두 번 꺾인 빔",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image137.png"
+  },
+  "frame5x7": {
+    "img": "lego/frame5x7.png",
+    "name": "5×7 틀",
+    "color": "검정",
+    "tray": "2층",
+    "src": "image97.png"
+  },
+  "frame7x11": {
+    "img": "lego/frame7x11.png",
+    "name": "7×11 틀",
+    "color": "자홍",
+    "tray": "2층",
+    "src": "image96.png"
+  },
+  "frame11x15": {
+    "img": "lego/frame11x15.png",
+    "name": "11×15 틀",
+    "color": "하늘색",
+    "tray": "2층",
+    "src": "image95.jpeg"
+  },
+  "panel11x15": {
+    "img": "lego/panel11x15.png",
+    "name": "11×15 판(PCB 구멍, 메이커 판)",
+    "color": "자홍",
+    "tray": "2층",
+    "src": "image98.png"
+  },
+  "plate_big": {
+    "img": "lego/plate_big.png",
+    "name": "11×19 판(돌기 있는 것)",
+    "color": "노랑",
+    "tray": "2층",
+    "src": "image87.png"
+  },
+  "pin": {
+    "img": "lego/pin.png",
+    "name": "핀(마찰 있음)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image1.png"
+  },
+  "pin_free": {
+    "img": "lego/pin_free.png",
+    "name": "핀(마찰 없음)",
+    "color": "연회색",
+    "tray": "3층",
+    "src": "image4.png"
+  },
+  "pin3": {
+    "img": "lego/pin3.png",
+    "name": "3칸 핀(마찰 있음)",
+    "color": "파랑",
+    "tray": "3층",
+    "src": "image2.png"
+  },
+  "pin3_free": {
+    "img": "lego/pin3_free.png",
+    "name": "3칸 핀(마찰 없음)",
+    "color": "황갈색",
+    "tray": "3층",
+    "src": "image5.png"
+  },
+  "pin_short": {
+    "img": "lego/pin_short.png",
+    "name": "반 핀(마찰 없음, 짧은 핀)",
+    "color": "파랑",
+    "tray": "3층",
+    "src": "image3.png"
+  },
+  "axle_pin_free": {
+    "img": "lego/axle_pin_free.png",
+    "name": "축 핀(핀 쪽 마찰 없음)",
+    "color": "황갈색",
+    "tray": "3층",
+    "src": "image9.png"
+  },
+  "axle_pin": {
+    "img": "lego/axle_pin.png",
+    "name": "축 핀(핀 쪽 마찰 있음)",
+    "color": "파랑",
+    "tray": "3층",
+    "src": "image6.png"
+  },
+  "axle_pin3": {
+    "img": "lego/axle_pin3.png",
+    "name": "3칸 축 핀(마찰 있음)",
+    "color": "빨강",
+    "tray": "3층",
+    "src": "image7.png"
+  },
+  "axle_pin_long": {
+    "img": "lego/axle_pin_long.png",
+    "name": "긴 축 핀(축 쪽이 긺)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image8.png"
+  },
+  "pin3_bush": {
+    "img": "lego/pin3_bush.png",
+    "name": "3칸 핀(부시 달림)",
+    "color": "연회색",
+    "tray": "3층",
+    "src": "image72.png"
+  },
+  "pin3_bush_red": {
+    "img": "lego/pin3_bush_red.png",
+    "name": "3칸 핀(부시 달림)",
+    "color": "빨강",
+    "tray": "3층",
+    "src": "image74.png"
+  },
+  "ball_pin": {
+    "img": "lego/ball_pin.png",
+    "name": "공 달린 핀",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image68.png"
+  },
+  "bush": {
+    "img": "lego/bush.png",
+    "name": "부시",
+    "color": "연회색",
+    "tray": "3층",
+    "src": "image73.png"
+  },
+  "half_bush": {
+    "img": "lego/half_bush.png",
+    "name": "반 부시",
+    "color": "노랑",
+    "tray": "3층",
+    "src": "image71.png"
+  },
+  "tube2": {
+    "img": "lego/tube2.png",
+    "name": "고무 축 이음(2칸)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image69.png"
+  },
+  "axle2": {
+    "img": "lego/axle2.png",
+    "name": "2칸 축",
+    "color": "빨강",
+    "tray": "3층",
+    "src": "image41.png"
+  },
+  "axle3": {
+    "img": "lego/axle3.png",
+    "name": "3칸 축",
+    "color": "노랑",
+    "tray": "3층",
+    "src": "image40.png"
+  },
+  "axle4": {
+    "img": "lego/axle4.png",
+    "name": "4칸 축",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image62.png"
+  },
+  "axle4_stop": {
+    "img": "lego/axle4_stop.png",
+    "name": "4칸 멈춤 축",
+    "color": "진회색",
+    "tray": "3층",
+    "src": "image58.png"
+  },
+  "axle5_stop": {
+    "img": "lego/axle5_stop.png",
+    "name": "5칸 멈춤 축",
+    "color": "갈색",
+    "tray": "3층",
+    "src": "image59.png"
+  },
+  "axle5": {
+    "img": "lego/axle5.png",
+    "name": "5칸 축",
+    "color": "연회색",
+    "tray": "3층",
+    "src": "image63.png"
+  },
+  "axle6": {
+    "img": "lego/axle6.png",
+    "name": "6칸 축",
+    "color": "빨강",
+    "tray": "3층",
+    "src": "image60.png"
+  },
+  "axle7": {
+    "img": "lego/axle7.png",
+    "name": "7칸 축",
+    "color": "노랑",
+    "tray": "3층",
+    "src": "image61.png"
+  },
+  "axle8": {
+    "img": "lego/axle8.png",
+    "name": "8칸 축",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image62.png"
+  },
+  "axle8_stop": {
+    "img": "lego/axle8_stop.png",
+    "name": "8칸 멈춤 축",
+    "color": "진회색",
+    "tray": "3층",
+    "src": "image64.png"
+  },
+  "axle9": {
+    "img": "lego/axle9.png",
+    "name": "9칸 축",
+    "color": "연회색",
+    "tray": "3층",
+    "src": "image57.png"
+  },
+  "axle11": {
+    "img": "lego/axle11.png",
+    "name": "11칸 축",
+    "color": "노랑",
+    "tray": "3층",
+    "src": "image55.png"
+  },
+  "axle12": {
+    "img": "lego/axle12.png",
+    "name": "12칸 축",
+    "color": "빨강",
+    "tray": "3층",
+    "src": "image56.png"
+  },
+  "axle_long": {
+    "img": "lego/axle_long.png",
+    "name": "32칸 축",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image126.png"
+  },
+  "gear12": {
+    "img": "lego/gear12.png",
+    "name": "12이 기어(양쪽 빗면)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image10.png"
+  },
+  "gear12_bevel": {
+    "img": "lego/gear12_bevel.png",
+    "name": "12이 빗면 기어(한쪽 원뿔)",
+    "color": "황갈색",
+    "tray": "3층",
+    "src": "image14.png"
+  },
+  "gear20_blue": {
+    "img": "lego/gear20_blue.png",
+    "name": "20이 기어(양쪽 빗면, 핀 구멍)",
+    "color": "파랑",
+    "tray": "3층",
+    "src": "image16.png"
+  },
+  "gear20": {
+    "img": "lego/gear20.png",
+    "name": "20이 기어(양쪽 빗면)",
+    "color": "황갈색",
+    "tray": "3층",
+    "src": "image13.png"
+  },
+  "gear20_bevel": {
+    "img": "lego/gear20_bevel.png",
+    "name": "20이 빗면 기어(한쪽 원뿔)",
+    "color": "황갈색",
+    "tray": "3층",
+    "src": "image15.png"
+  },
+  "gear28": {
+    "img": "lego/gear28.png",
+    "name": "28이 기어(양쪽 빗면)",
+    "color": "연회색",
+    "tray": "3층",
+    "src": "image12.png"
+  },
+  "gear36": {
+    "img": "lego/gear36.png",
+    "name": "36이 기어(양쪽 빗면)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image11.png"
+  },
+  "gear_round4": {
+    "img": "lego/gear_round4.png",
+    "name": "3×3 둥근 이음",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image17.png"
+  },
+  "turntable_big": {
+    "img": "lego/turntable_big.png",
+    "name": "큰 회전판(60이)",
+    "color": "검정·연회색",
+    "tray": "1층",
+    "src": "image118.png"
+  },
+  "turntable_small": {
+    "img": "lego/turntable_small.png",
+    "name": "작은 회전판(28이)",
+    "color": "검정·연회색",
+    "tray": "1층",
+    "src": "image119.png"
+  },
+  "rack": {
+    "img": "lego/rack.png",
+    "name": "13칸 톱니 막대",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image123.png"
+  },
+  "rack_curved": {
+    "img": "lego/rack_curved.png",
+    "name": "굽은 톱니 막대",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image136.png"
+  },
+  "wheel_big": {
+    "img": "lego/wheel_big.png",
+    "name": "큰 바퀴 Ø88",
+    "color": "검정·하늘색",
+    "tray": "1층",
+    "src": "image122.png"
+  },
+  "wheel_small": {
+    "img": "lego/wheel_small.png",
+    "name": "작은 바퀴 Ø56",
+    "color": "검정·하늘색",
+    "tray": "1층",
+    "src": "image112.png"
+  },
+  "tire_small": {
+    "img": "lego/tire_small.png",
+    "name": "작은 바퀴(타이어 Ø24×7 + 흰 테 Ø18×7)",
+    "color": "검정·하양",
+    "tray": "3층",
+    "src": "image38.png",
+    "new": true
+  },
+  "disc6": {
+    "img": "lego/disc6.png",
+    "name": "홈 바퀴 Ø24(벨트 바퀴)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image37.png",
+    "new": true
+  },
+  "rack_short": {
+    "img": "lego/rack_short.png",
+    "name": "7칸 톱니 막대",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image124.png",
+    "new": true
+  },
+  "worm_long": {
+    "img": "lego/worm_long.png",
+    "name": "휘는 축(19칸)",
+    "color": "은색",
+    "tray": "1층",
+    "src": "image117.png",
+    "new": true
+  },
+  "u_link": {
+    "img": "lego/u_link.png",
+    "name": "U자 빔(포크 달린 3칸 빔?)",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image121.png",
+    "new": true
+  },
+  "link_thin": {
+    "img": "lego/link_thin.png",
+    "name": "가는 연결 막대(트랙 로드 6칸)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image30.png",
+    "new": true
+  },
+  "beam_tri": {
+    "img": "lego/beam_tri.png",
+    "name": "삼각 빔(3×5 얇은 삼각)",
+    "color": "노랑",
+    "tray": "3층",
+    "src": "image29.png",
+    "new": true
+  },
+  "plate2x8_holes": {
+    "img": "lego/plate2x8_holes.png",
+    "name": "구멍 뚫린 2×8 납작 판",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image128.png",
+    "new": true
+  },
+  "pin_conn_slot": {
+    "img": "lego/pin_conn_slot.png",
+    "name": "홈 있는 둥근 핀 이음 (핀 이음 2칸)",
+    "color": "노랑",
+    "tray": "3층",
+    "src": "image70.png",
+    "new": true
+  },
+  "block5_dark": {
+    "img": "lego/block5_dark.png",
+    "name": "3×3 십자 구멍 블록(핀 구멍 9, 위 5칸 모양)",
+    "color": "검정",
+    "tray": "1층",
+    "src": "image139.png",
+    "new": true
+  },
+  "block5_magenta": {
+    "img": "lego/block5_magenta.png",
+    "name": "3×3 십자 구멍 블록",
+    "color": "자홍",
+    "tray": "1층",
+    "src": "image140.png",
+    "new": true
+  },
+  "joint_white76": {
+    "img": "lego/joint_white76.png",
+    "name": "축 이음 2칸(축 연장)",
+    "color": "하양",
+    "tray": "3층",
+    "src": "image76.png",
+    "new": true
+  },
+  "joint_red84": {
+    "img": "lego/joint_red84.png",
+    "name": "축 이음 2칸(축 연장)",
+    "color": "빨강",
+    "tray": "3층",
+    "src": "image84.png",
+    "new": true
+  },
+  "joint_gray78": {
+    "img": "lego/joint_gray78.png",
+    "name": "꺾인 이음 #1 (0도)",
+    "color": "연회색",
+    "tray": "3층",
+    "src": "image78.png",
+    "new": true
+  },
+  "joint_gray85": {
+    "img": "lego/joint_gray85.png",
+    "name": "반전 손잡이(축 + 십자 구멍 이음, 캐치)",
+    "color": "연회색",
+    "tray": "3층",
+    "src": "image85.png",
+    "new": true
+  },
+  "joint_dark79": {
+    "img": "lego/joint_dark79.png",
+    "name": "꺾인 이음 #2 (180도)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image79.png",
+    "new": true
+  },
+  "joint_azure82": {
+    "img": "lego/joint_azure82.png",
+    "name": "꺾인 이음 #3 (157.5도)",
+    "color": "하늘색",
+    "tray": "3층",
+    "src": "image82.png",
+    "new": true
+  },
+  "joint_white77": {
+    "img": "lego/joint_white77.png",
+    "name": "꺾인 이음 #4 (135도)",
+    "color": "하양",
+    "tray": "3층",
+    "src": "image77.png",
+    "new": true
+  },
+  "joint_dark81": {
+    "img": "lego/joint_dark81.png",
+    "name": "꺾인 이음 #5 (112.5도)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image81.png",
+    "new": true
+  },
+  "joint_yellow80": {
+    "img": "lego/joint_yellow80.png",
+    "name": "꺾인 이음 #6 (90도)",
+    "color": "노랑",
+    "tray": "3층",
+    "src": "image80.png",
+    "new": true
+  },
+  "joint_white83": {
+    "img": "lego/joint_white83.png",
+    "name": "핀 허브(축 달린 1칸 빔)",
+    "color": "하양",
+    "tray": "3층",
+    "src": "image83.png",
+    "new": true
+  },
+  "joint_gray67": {
+    "img": "lego/joint_gray67.png",
+    "name": "핀 허브 2핀(1칸 빔 + 핀 2개)",
+    "color": "연회색",
+    "tray": "3층",
+    "src": "image67.png",
+    "new": true
+  },
+  "perp_dark19": {
+    "img": "lego/perp_dark19.png",
+    "name": "캐치(십자 구멍 달린)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image20.png",
+    "new": true
+  },
+  "perp_dark20": {
+    "img": "lego/perp_dark20.png",
+    "name": "직각 이음(축 1 + 핀 1)",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image21.png",
+    "new": true
+  },
+  "perp_dark21": {
+    "img": "lego/perp_dark21.png",
+    "name": "직각 이음 축 1 + 핀 2",
+    "color": "검정",
+    "tray": "3층",
+    "src": "image22.png",
+    "new": true
+  },
+  "perp_red23": {
+    "img": "lego/perp_red23.png",
+    "name": "직각 이음 포크 2×2",
+    "color": "빨강",
+    "tray": "3층",
+    "src": "image24.png",
+    "new": true
+  },
+  "perp_white18": {
+    "img": "lego/perp_white18.png",
+    "name": "직각 이음 3칸(축 2 + 가운데 핀)",
+    "color": "하양",
+    "tray": "3층",
+    "src": "image19.png",
+    "new": true
+  },
+  "perp_red22": {
+    "img": "lego/perp_red22.png",
+    "name": "직각 이음 3칸",
+    "color": "빨강",
+    "tray": "3층",
+    "src": "image23.png",
+    "new": true
+  },
+  "conn_blue30": {
+    "img": "lego/conn_blue30.png",
+    "name": "작은 직각 이음(와이어 클립)",
+    "color": "파랑",
+    "tray": "3층",
+    "src": "image31.png",
+    "new": true
+  },
+  "conn_yellow34": {
+    "img": "lego/conn_yellow34.png",
+    "name": "작은 직각 이음(와이어 클립)",
+    "color": "노랑",
+    "tray": "3층",
+    "src": "image35.png",
+    "new": true
+  },
+  "conn_green31": {
+    "img": "lego/conn_green31.png",
+    "name": "작은 직각 이음(와이어 클립)",
+    "color": "초록",
+    "tray": "3층",
+    "src": "image32.png",
+    "new": true
+  },
+  "conn_azure35": {
+    "img": "lego/conn_azure35.png",
+    "name": "작은 직각 이음(와이어 클립)",
+    "color": "하늘색",
+    "tray": "3층",
+    "src": "image36.png",
+    "new": true
+  },
+  "conn_red33": {
+    "img": "lego/conn_red33.png",
+    "name": "작은 직각 이음(와이어 클립)",
+    "color": "빨강",
+    "tray": "3층",
+    "src": "image34.png",
+    "new": true
+  },
+  "conn_magenta32": {
+    "img": "lego/conn_magenta32.png",
+    "name": "작은 직각 이음(와이어 클립)",
+    "color": "자홍",
+    "tray": "3층",
+    "src": "image33.png",
+    "new": true
+  },
+  "gray_a21": {
+    "img": "lego/gray_a21.png",
+    "name": "3×2 십자 블록(축 1 + 핀 3)",
+    "color": "연회색",
+    "tray": "2층",
+    "src": "image108.png",
+    "new": true
+  },
+  "gray_b19": {
+    "img": "lego/gray_b19.png",
+    "name": "핀 4개 달린 3칸 빔",
+    "color": "연회색",
+    "tray": "2층",
+    "src": "image106.png",
+    "new": true
+  },
+  "gray_c18": {
+    "img": "lego/gray_c18.png",
+    "name": "핀 4개 달린 90도 꺾인 빔",
+    "color": "연회색",
+    "tray": "2층",
+    "src": "image105.png",
+    "new": true
+  },
+  "gray_d17": {
+    "img": "lego/gray_d17.png",
+    "name": "I자 틀 3×5(90도)",
+    "color": "연회색",
+    "tray": "2층",
+    "src": "image104.png",
+    "new": true
+  }
+}

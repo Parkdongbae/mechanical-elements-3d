@@ -63,6 +63,25 @@ ol.steps li{margin:4px 0}
 .pbox{margin-top:8px}
 .pbox p{margin:4px 0}
 .pbox .btn{font-size:13px}
+details.guide{padding:0}
+details.guide>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.guide>summary::-webkit-details-marker{display:none}
+details.guide>summary::after{content:'펼치기 ▾';margin-left:auto;color:var(--accent);font-size:13px;font-weight:700}
+details.guide[open]>summary::after{content:'접기 ▴'}
+details.guide>summary h3{margin:0;font-size:17px}
+details.guide>summary .sub{color:var(--dim);font-size:13px;flex-basis:100%}
+details.guide .body{padding:0 18px 18px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.pc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:grid;grid-template-columns:auto auto;gap:2px 8px;align-items:center;max-width:100%}
+.pc img{max-height:64px;max-width:120px;display:block}
+.pc .x{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.pc .nm{grid-column:1/-1;font-size:12px;line-height:1.35;color:var(--text)}
+.pc .nm small{color:var(--dim)}
+.pc .len{grid-column:1/-1;font-weight:900;font-size:17px;color:#b91c1c;line-height:1}
+.pc.unsure{border-style:dashed;border-color:#b91c1c}
+.pc.pr img{max-height:70px}
+.links a{display:inline-block;margin:2px 6px 0 0;font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+.simp li{margin:3px 0}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.figs img{max-width:none}h1{font-size:22px}.hide-m{display:none}.cls{min-width:600px}.cls td:nth-child(2){min-width:120px}.cls td:nth-child(6){min-width:180px}}
 </style>
 </head>
@@ -84,7 +103,9 @@ ol.steps li{margin:4px 0}
 <div id="common"></div>
 </section>
 
-<h2>만들어 보기 (5가지)</h2>
+<h2>만들어 보기 <span id="gcount" class="small"></span></h2>
+<div class="tools"><input id="gq" type="search" placeholder="번호나 이름으로 만들기 카드 찾기" aria-label="만들기 카드 찾기"></div>
+<p class="small" style="margin:-4px 0 8px">카드를 누르면 펼쳐져요. 번호 순서예요.</p>
 <div id="guides"></div>
 
 <h2>전체 분류표</h2>
@@ -121,42 +142,89 @@ function render(d){
    '<div class="row"><a class="btn" href="./stl/'+s.test_stl+'" download>시험 조각 내려받기 (STL)</a></div>'+
    '<p class="small" style="margin:10px 0 0">'+esc(s.color_note||'')+'</p>'+
    '<div class="figs">'+fig('000-parts.svg','공차 시험 조각 그림')+'</div>';
-  document.getElementById('guides').innerHTML=d.guides.map(function(g){
-    var p=pad(g.no);
-    return '<section class="card guide" id="g'+p+'"><h3><span class="no">'+p+'</span>'+esc(g.title)+'</h3><p class="principle">'+esc(g.principle)+'</p>'+
-    '<div class="cols"><div class="box"><h4>상자에서 꺼낼 부품</h4><ul>'+g.lego.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
-    '<div class="box"><h4>뽑을 부품</h4><ul>'+g.print.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul><div class="row">'+
-      g.stl.map(function(f){return '<a class="btn" href="./stl/'+f+'" download>'+esc(f)+'</a>'}).join('')+'</div></div></div>'+
-    '<div class="figs">'+fig(p+'-parts.svg',g.title+' 부품 그림')+fig(p+'-assembly.svg',g.title+' 조립 그림')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요. 휴대 전화에서는 그림을 옆으로 밀어 볼 수 있어요.</p>'+
-    '<h4 style="margin:6px 0 0">조립 순서</h4><ol class="steps">'+g.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
-    '<h4 style="margin:14px 0 0">돌려 보고 생각하기</h4><ol class="steps ask">'+g.ask.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol></section>';
-  }).join('');
+  GUIDES={};d.guides.forEach(function(g){GUIDES[g.no]=g});
+  renderGuides(d.guides);
   var OFF={print:'출력으로 바꿈',no:'사지 않아도 됨'};
   document.getElementById('shop').innerHTML=d.shop.map(function(x){var off=OFF[x.st];return '<tr'+(off?' class="off"':'')+'><td><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a></td><td>'+esc(x.price)+'</td><td>'+esc(x.qty)+'</td><td class="hide-m">'+esc(x.use)+'</td></tr>'}).join('');
-  loadCommon();
-  table(d.rows);
+  loadCommon(function(){table(d.rows);openHash()});
 }
 
-function loadCommon(){
+var GUIDES={},COMMON=[];
+function partCell(img,fallback,count,name,sub,extra,cls){
+  return '<div class="pc'+(cls?' '+cls:'')+'"><img loading="lazy" src="./'+esc(img)+'" alt="'+esc(name)+'"'+(fallback?' onerror="this.onerror=null;this.src=\'./'+esc(fallback)+'\'"':'')+'>'+
+    '<span class="x">'+(count!==''&&count!=null?'×'+esc(count):'')+'</span>'+(extra||'')+'<span class="nm">'+esc(name)+(sub?'<br><small>'+esc(sub)+'</small>':'')+'</span></div>';
+}
+function legoCell(p){
+  var svg='lego/'+p.key+'.svg';
+  var cnt=/^\d/.test(String(p.n))?p.n:'';
+  var sub='('+p.color+(p.unsure?', 확인 필요':'')+')'+(p.memo?' '+p.memo:'')+(cnt===''?' '+p.n:'');
+  return partCell(p.img||('lego/'+p.key+'.png'),svg,cnt,p.name,sub,p.len?'<span class="len">'+esc(p.len)+'칸</span>':'',p.unsure?'unsure':'');
+}
+function guideBody(g){
+  var p=pad(g.no);
+  var files=g.files||g.stl.map(function(f){return {stl:f,label:f,count:''}});
+  var lego='<div class="parts">'+g.lego.map(legoCell).join('')+(g.buy||[]).map(function(b){return partCell('lego/none.svg','',b.n,b.name,'(사서 씀)','','')}).join('')+'</div>';
+  var prints='<div class="parts">'+files.map(function(f){return partCell(f.icon||'lego/none.svg','',f.count,f.label,'(출력, 주황 빗금)','','pr')}).join('')+'</div>'+
+    '<div class="row">'+files.map(function(f){return '<a class="btn" href="./stl/'+esc(f.stl)+'" download>'+esc(f.label)+' (STL)</a>'}).join('')+'</div>'+
+    (g.common&&g.common.length?'<p class="small" style="margin:6px 0 0">공용 부품도 써요: '+g.common.map(function(c){return '<a href="#c'+esc(c)+'">'+esc(c)+' '+esc(commonName(c))+'</a>'}).join(', ')+'</p>':'');
+  return '<p class="principle">'+esc(g.principle)+'</p>'+
+    '<div class="box"><h4>상자에서 꺼낼 부품</h4>'+lego+'</div>'+
+    '<div class="box" style="margin-top:10px"><h4>뽑을 부품</h4>'+prints+(g.note?'<p class="small" style="margin:8px 0 0"><b>뽑을 때 주의:</b> '+esc(g.note)+'</p>':'')+'</div>'+
+    '<div class="figs">'+(g.figs&&g.figs.length?g.figs:[p+'-parts.svg',p+'-assembly.svg']).map(function(f){return fig(f,g.title+(/assembly/.test(f)?' 조립 그림':' 부품 그림'))}).join('')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요. 휴대 전화에서는 그림을 옆으로 밀어 볼 수 있어요.</p>'+
+    '<h4 style="margin:6px 0 0">조립 순서</h4><ol class="steps">'+g.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
+    (g.simplify&&g.simplify.length?'<h4 style="margin:14px 0 0">책 그림과 다르게 만든 곳</h4><ul class="simp">'+g.simplify.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')+
+    '<h4 style="margin:14px 0 0">돌려 보고 생각하기</h4><ol class="steps ask">'+g.ask.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>';
+}
+function renderGuides(list){
+  list=list.slice().sort(function(a,b){return a.no-b.no});
+  var box=document.getElementById('guides');
+  box.innerHTML=list.map(function(g){var p=pad(g.no);
+    return '<details class="card guide" id="g'+p+'" data-s="'+esc(g.no+' '+p+' '+g.title)+'"><summary><span class="no" style="display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 9px;font-weight:800">'+p+'</span><h3>'+esc(g.title)+'</h3><span class="sub">'+esc(g.principle.split('요.')[0]+'요.')+'</span></summary><div class="body"></div></details>'}).join('');
+  [].forEach.call(box.children,function(el){el.addEventListener('toggle',function(){
+    if(el.open&&!el.dataset.done){el.querySelector('.body').innerHTML=guideBody(GUIDES[+el.id.slice(1)]);el.dataset.done='1'}})});
+  var gq=document.getElementById('gq'),gc=document.getElementById('gcount');
+  function f(){var k=gq.value.trim().toLowerCase(),n=0;[].forEach.call(box.children,function(el){var ok=!k||el.dataset.s.toLowerCase().indexOf(k)>=0;el.hidden=!ok;if(ok)n++});gc.textContent='('+n+' / '+list.length+'가지)'}
+  gq.addEventListener('input',f);f();
+}
+function commonName(id){for(var i=0;i<COMMON.length;i++)if(String(COMMON[i].id)===String(id))return COMMON[i].name;return ''}
+function openHash(){
+  var id=decodeURIComponent(location.hash.slice(1));if(!id)return;
+  var el=document.getElementById(id);if(!el)return;
+  if(el.tagName==='DETAILS'){el.hidden=false;el.open=true}
+  el.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',openHash);
+
+function loadCommon(done){
   fetch('./common.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
-    if(!Array.isArray(list)||!list.length)return;
+    if(!Array.isArray(list)||!list.length){done();return}
+    COMMON=list;
     document.getElementById('common').innerHTML=list.map(function(c){
       var id=String(c.id);
       return '<section class="card guide" id="c'+esc(id)+'"><h3><span class="no">'+esc(id)+'</span>'+esc(c.name)+'</h3><p class="principle">'+esc(c.use||'')+'</p>'+
       (c.fig?'<div class="figs">'+fig(String(c.fig).replace(/^fig\//,''),c.name+' 부품 그림')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요.</p>':'')+
       '<div class="cols"><div class="box"><h4>뽑을 부품</h4><ul>'+(c.files||[]).map(function(f){return '<li>'+esc(f.label||'')+(f.count?' — '+esc(f.count):'')+'</li>'}).join('')+'</ul><div class="row">'+
-        (c.files||[]).map(function(f){return '<a class="btn" href="./'+esc(f.stl)+'" download>'+esc((f.label||f.stl)+' (STL)')+'</a>'}).join('')+'</div></div>'+
-      '<div class="box"><h4>뽑을 때 주의</h4><p style="margin:0">'+esc(c.print||'')+'</p><h4 style="margin-top:10px">레고에 끼우는 법</h4><p style="margin:0">'+esc(c.lego||'')+'</p></div></div></section>';
+        (c.files||[]).map(function(f){return '<a class="btn" href="./'+esc(f.stl)+'" download>'+esc((f.label||f.stl)+' (STL)')+'</a>'}).join('')+'</div>'+
+        '<div class="parts">'+(c.files||[]).map(function(f){return partCell('lego/print-'+String(f.stl).replace(/^stl\//,'').replace(/\.stl$/,'.svg'),'',f.count,f.label,'(출력, 주황 빗금)','','pr')}).join('')+'</div></div>'+
+      '<div class="box"><h4>뽑을 때 주의</h4><p style="margin:0">'+esc(c.print||'')+'</p><h4 style="margin-top:10px">레고에 끼우는 법</h4><p style="margin:0">'+esc(c.lego||'')+'</p></div></div>'+
+      (c.parts&&c.parts.length?'<div class="box" style="margin-top:10px"><h4>함께 쓰는 상자 부품</h4><div class="parts">'+c.parts.map(function(p){return legoCell(p)}).join('')+'</div></div>':'')+'</section>';
     }).join('');
     document.getElementById('commonSec').hidden=false;
-  }).catch(function(){});
+    done();
+  }).catch(function(e){console.error(e);done()});
 }
 
+function rowLinks(r){
+  var out=[];
+  if(GUIDES[r.no])out.push('<a href="#g'+pad(r.no)+'">만들기 카드 →</a>');
+  if(r.cls==='출력 필요'&&r.print){COMMON.forEach(function(c){if((c.match||[]).some(function(m){return r.print.indexOf(m)>=0}))out.push('<a href="#c'+esc(c.id)+'">공용 '+esc(c.id)+' →</a>')})}
+  return out.length?'<div class="links">'+out.join('')+'</div>':'';
+}
 function table(rows){
   var tb=document.getElementById('tb'),q=document.getElementById('q'),cnt=document.getElementById('cnt'),chips=document.getElementById('chips');
   var cur='';
   var html=rows.map(function(r){
-    return '<tr data-c="'+esc(r.cls)+'" data-s="'+esc(r.no+' '+pad(r.no)+' '+r.name)+'"><td class="n" style="--c:'+COLOR[r.cls]+'">'+pad(r.no)+'</td><td>'+esc(r.name)+'</td><td><span class="tag" style="--c:'+COLOR[r.cls]+'">'+esc(r.cls)+'</span></td><td class="hide-m">'+esc(r.buy)+'</td><td class="hide-m">'+esc(r.print)+'</td><td>'+esc(r.why)+'</td><td>'+(r.fluid?'○':'')+'</td><td>'+esc(r.conf)+'</td></tr>';
+    return '<tr data-c="'+esc(r.cls)+'" data-s="'+esc(r.no+' '+pad(r.no)+' '+r.name)+'"><td class="n" style="--c:'+COLOR[r.cls]+'">'+pad(r.no)+'</td><td>'+esc(r.name)+'</td><td><span class="tag" style="--c:'+COLOR[r.cls]+'">'+esc(r.cls)+'</span>'+rowLinks(r)+'</td><td class="hide-m">'+esc(r.buy)+'</td><td class="hide-m">'+esc(r.print)+'</td><td>'+esc(r.why)+'</td><td>'+(r.fluid?'○':'')+'</td><td>'+esc(r.conf)+'</td></tr>';
   });
   tb.innerHTML=html.join('');
   var trs=[].slice.call(tb.rows);
