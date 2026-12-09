@@ -44,7 +44,7 @@ def _rack_edge(a, b):
 PRINTS = {
     'rack': dict(dat='mm507-275-rack.dat', title='MM507 275 Rack for 903 Worm (printed)', stl='275-rack.stl',
                  label='랙(903 웜에 맞춘 비스듬한 이, 양 팔 안내 구멍)', icon='lego/print-275-rack.svg',
-                 make=lambda: mesh_of(N.rack_world(0.0)), edge=_rack_edge),
+                 make=lambda: mesh_of(N.rack_stl_world(0.0)), edge=_rack_edge),   # 디스크의 STL 을 돌림만으로 놓음(그림 = 실물)
     'worm': dict(dat='mm507-903-worm.dat', title='MM507 903 Worm (printed, two halves glued)',
                  stl='903-worm-halves.stl', label='903 웜(반쪽 두 조각을 붙인 것)', icon='lego/print-903-worm-halves.svg',
                  make=lambda: mesh_of(_worm()), edge=_worm_edge),

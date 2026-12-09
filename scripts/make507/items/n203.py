@@ -248,7 +248,7 @@ def _beam(a, b, n, y0, y1):
     m = SD.cylinder(W3(a, y0), W3(a, y1), 3.6) + SD.cylinder(W3(b, y0), W3(b, y1), 3.6)
     d = (b - a) / np.linalg.norm(b - a)
     nrm = np.array([-d[1], d[0]]) * 3.6
-    poly = [a + nrm, b + nrm, b - nrm, a - nrm]
+    poly = [a - nrm, b - nrm, b + nrm, a + nrm]   # 반시계(넓이 +) — 시계로 두면 단면이 비어 빔 입체가 통째로 사라졌다
     import manifold3d as mf
     slab = mf.Manifold.extrude(mf.CrossSection([[tuple(p) for p in poly]]), y1 - y0)
     slab = slab.transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, 1, 0]], (0.0, y0, 0.0)))    # (u, v, w) → (u, w + y0, v): 거울이지만 판이라 같음

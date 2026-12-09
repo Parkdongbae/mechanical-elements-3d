@@ -146,19 +146,20 @@ def build(no, out=None):
                 if not L.exists(f):
                     raise SystemExit(f'Studio 부품 자료에 없는 부품: {key} → {f}')
                 body.append(L.line1(col, pos, part['m'], f))
-            cnt[(si, key)] += 1
+            cnt[(si, L.COUNT_AS.get(key, key))] += 1
         elif part['kind'] == 'print':
             spec = M.PRINTS[part['name']]
             body.append(L.line1(L.PRINT_COLOR, L.to_ldu(part['pos']), part['m'], spec['dat']))
             prints[(si, part['name'])] += 1
             if part['name'] not in used_print:
                 used_print.append(part['name'])
-        else:                                   # 고무줄·끈(L.band·L.string)
-            dat = f'mm507-{p}-{"band" if part["key"] else "string"}-{len(shapes) + 1}.dat'
-            shapes.append((dat, part['mesh']))
+        else:                                   # 고무줄·끈·추(L.band·L.band3d·L.band8·L.string·L.weight)
+            kind = part.get('shape') or ("band" if part["key"] else "string")
+            dat = f'mm507-{p}-{kind}-{len(shapes) + 1}.dat'
+            shapes.append((dat, part['mesh'], part['color']))
             body.append(L.line1(part['color'], (0, 0, 0), np.eye(3), dat))
             if part['key']:
-                cnt[(si, part['key'])] += 1
+                cnt[(si, L.COUNT_AS.get(part['key'], part['key']))] += 1
         placed.append(dict(part, step=si))
     body.append('0 STEP')
     body.append('0 NOFILE')
@@ -178,10 +179,12 @@ def build(no, out=None):
             lines.append(L.mesh_to_dat(meshes[name], spec['dat'], spec['title'], edge_deg=spec.get('edge_deg', 30.0),
                                        edge=spec.get('edge'), lines=spec['lines']() if spec.get('lines') else (), **kw).rstrip('\n'))
             lines.append('0 NOFILE')
-        for dat, mesh in shapes:
+        for dat, mesh, col in shapes:
             lines.append(f'0 FILE {dat}')
             lines.append(L.mesh_to_dat(mesh, dat, 'MM507 band or string (drawn)', edge_deg=89.0,
                                        step=kw.get('step')).rstrip('\n'))
+            if not kw:                          # 그림 찍기용에만 윤곽 껍질(흰 바탕에서 흰 고무줄·끈이 보이게)
+                lines += L.tri_lines(L.outline_mesh(mesh), L.outline_color(col))
             lines.append('0 NOFILE')
         return '\r\n'.join(lines) + '\r\n'
 
@@ -477,7 +480,13 @@ def _ldraw_path(rel):
     if pre is None:
         return f
     bare = low[len(pre):]
-    alt = [bare] + [s + bare for s in _SEARCH]          # bare 그대로: 화면이 'parts/parts/s/…' 처럼 앞말을 두 번 붙여 묻기도 함
+    # 화면이 'parts/parts/s/…'·'p/parts/s/…' 처럼 앞말을 두 번 붙여 묻기도 함 → 앞말을 모두 떼고 찾는다
+    while True:
+        nxt = next((x for x in ('parts/', 'p/', 'models/', 'unofficial/parts/', 'unofficial/p/') if bare.startswith(x)), None)
+        if nxt is None:
+            break
+        bare = bare[len(nxt):]
+    alt = [s + bare for s in _SEARCH]
     if not bare.startswith('48/'):
         alt += ['p/48/' + bare, 'UnOfficial/p/48/' + bare]
     for a in alt:

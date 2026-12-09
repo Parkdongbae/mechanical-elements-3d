@@ -330,7 +330,7 @@ def draw():
     out.append(f.save("165-parts.svg", "165 물결 캠 부품 그림"))
 
     # ── 조립 그림 ──
-    f = Fig(880, 760)
+    f = Fig(920, 760)
     f.text(20, 32, "165 조립 — 왼쪽: 앞에서 본 모습(다리·발은 틀 양옆), 오른쪽: 위에서 본 모습", "h", "start", px=True)
     f.at(70, 400, 2.6)
     _scene(f, 0, "굴림대가 물결 높은 곳 아래: 세운 막대가 가장 아래")
@@ -348,8 +348,17 @@ def draw():
     f.text(-11, (lo + hi) / 2 - 1, f"{hi - lo:.0f} mm", "s", "end")
     f.arc_arrow(CAM_X, shelf_y()[1] + 12, 9, 200, 340)
     # 위에서 본 모습(아래가 틀 쪽, 위로 갈수록 앞)
-    f.at(560, 330, 2.6)
+    f.at(550, 330, 2.6)
+    for x in LEG_X:     # 다리(11칸 빔, 틀 옆)·발(L 빔: 바깥 = 앞으로, 안 = 뒤로) — 위에서 본 깊이 = 틀 뒤에서 앞으로
+        s = SIDE[x]
+        xb = x - s * STUD
+        f.lego(box(xb - 4, LEG_DEPTH - FOOT_LEN - 3.6, xb + 4, LEG_DEPTH + 3.6), "lbeam_azure", 0.9, 0.9)
     f.lego(box(-3.6, 0, 115.6, L1), "frame11x15", 0.95)
+    for x in LEG_X:
+        s = SIDE[x]
+        xf = x + s * STUD
+        f.lego(box(xf - 4, LEG_DEPTH - 3.6, xf + 4, LEG_DEPTH + FOOT_LEN + 3.6), "lbeam_azure", 0.9, 0.9)
+        f.lego(box(x - 4, LEG_DEPTH - 3.6, x + 4, LEG_DEPTH + 3.6), "beam11", 0.95, 0.9)
     b0 = pose(0)[0]
     f.lego(box(16 - 3.6, L1, PIVOT[0] + ARM_R + 3.6, L2), "beam9", 0.95)
     f.printed(box(PLATE_X[0], L1, PLATE_X[1], L2), 0.95, "hp2")
@@ -358,7 +367,7 @@ def draw():
     f.printed(box(PIVOT[0] + ARM_R - ROLL_R, ROLL_Z0, PIVOT[0] + ARM_R + ROLL_R, ROLL_Z0 + ROLL_T), 1.0, "hp2")
     f.printed(box(16 - BAR_W / 2, L2, 16 + BAR_W / 2, L3), 1.0, "hp2")
     f.axle(CAM_X, CAM_Z, 0, key="axle4")
-    f.text(56, -14, "위에서 본 모습(아래가 틀, 위로 갈수록 앞)", "s")
+    f.text(56, -38, "위에서 본 모습(아래가 틀, 위로 갈수록 앞). 양옆 = 다리·발", "s")
     f.label(CAM_X - ROLL_R, ROLL_Z0 + ROLL_T, 40, 48, "굴림대가 테의 뒤쪽 아래에 닿음", "end")
     f.label(CAM_X, CAM_Z + R_OUT, 60, 70, f"캠 축은 틀 앞 {CAM_Z} mm", "end")
     f.label(16, L3, 4, 30, "세운 막대·흔들막대", "start")

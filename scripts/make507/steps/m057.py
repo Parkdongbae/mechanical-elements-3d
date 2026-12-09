@@ -42,8 +42,7 @@ def crossed_band():
     zb = sum(N.Z_BPUL) / 2
     pts = N.crossed_loop((0.0, 0.0), N.R_SUN_P + 0.8, (DD, 0.0), N.R_DRIVE_B + 0.8, zb, lift=1.0)
     path = [W(*p) for p in pts]
-    return dict(kind='shape', key='band_yellow', mesh=L._tube(path, 0.8, True), color=L.color_of('band_yellow'),
-                pos=(0.0, 0.0, 0.0), m=np.eye(3))
+    return L.band3d('band_yellow', path)
 
 
 ZF = (sum(N.Z_FPUL) + sum(N.Z_DPUL)) / 4          # 앞 두 도르래 홈 가운데 깊이(1 mm 차의 가운데)

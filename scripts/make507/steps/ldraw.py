@@ -71,7 +71,9 @@ PART_FILE = {
     'gear20_blue': '35185.dat', 'gear28': '46372.dat', 'gear36': '32498.dat',
     'turntable_big': ('18938.dat', '18939.dat'), 'turntable_small': ('99010.dat', '99009.dat'),
     'rack': '64781.dat', 'rack_short': '87761.dat',
-    'disc6': '4185.dat', 'tire_small': ('61254.dat', '56903.dat'), 'wheel_big': '49295.dat',
+    'disc6': '4185.dat', 'tire_small': ('61254.dat', '56903.dat'),
+    'wheel_big': '49295p01.dat',       # 49295(4살 바퀴 Ø88)에 하늘색 타이어가 박힌 것 — 검정 테 + 하늘색 타이어(작은 바퀴 39367pb01 과 같은 꼴)
+    'tire_only': '61254.dat',          # 작은 바퀴의 검은 타이어만(흰 테 뺌) — 준비물 개수는 tire_small 로 셈(COUNT_AS)
     'band_yellow': '85546.dat', 'band_white': '85543.dat',
     # 2026-12-10 Studio 의 data/elementInfoList.json(요소 번호 → BrickLink 번호)으로 찾음 — 디자인 번호와 LDraw 번호가 다름:
     #   rack_curved 요소 6322255 → 24121(Technic Gear Ring Quarter 11×11 with 35 Teeth, UnOfficial)
@@ -85,7 +87,10 @@ PART_FILE = {
 }
 
 # 한 키에 두 부품·두 색인 것: 부품 차례대로 색(LDraw 번호)
-KEY_COLORS = {'turntable_big': (0, 71), 'turntable_small': (0, 71), 'tire_small': (0, 15)}
+KEY_COLORS = {'turntable_big': (0, 71), 'turntable_small': (0, 71), 'tire_small': (0, 15), 'tire_only': (0,)}
+
+# 그림에만 있는 키 → 준비물(GUIDE['lego'])에서 세는 키. 예) 타이어만 쓰는 것도 상자의 작은 바퀴 한 벌로 셈
+COUNT_AS = {'tire_only': 'tire_small'}
 
 # 파일에 박힌 색 번호 중 LDConfig.ldr 에 없는 것(Studio 고유) — ldr 안에 색 정의를 넣어 준다
 EXTRA_COLOURS = ['0 !COLOUR Studio_Medium_Azure CODE 10322 VALUE #3EC2DD EDGE #333333']
@@ -323,6 +328,102 @@ def string(points, thick=1.0, color='하양', closed=False):
                 pos=(0.0, 0.0, 0.0), m=np.eye(3))
 
 
+def band3d(key, points, thick=1.6, color=None, closed=True):
+    """한 평면에 있지 않은 고무줄(비스듬히 걸린 것 등): 고무줄 가운데선이 지나는 점 줄(틀 좌표 mm)을 그대로 잇는 관.
+    key = 'band_yellow'·'band_white'·'band_red' 면 준비물 개수에 셈(None 이면 안 셈). 핀을 감는 곳은 L.arc(…) 점을 이어 붙인다
+    (핀 반지름 2.4 + 굵기 반 0.8 = 3.2 mm 둘레). closed=False 면 끝이 열린 줄.
+    예) 앞뒤 자리가 다른 두 핀에 비스듬히 건 고무줄:
+        L.band3d('band_white', L.arc(p1, 3.2, n1, 90, 270) + L.arc(p2, 3.2, n2, -90, 90))"""
+    col = COLOR_CODE[color] if isinstance(color, str) else (color if color is not None else color_of(key))
+    return dict(kind='shape', key=key, mesh=_tube([np.asarray(p, float) for p in points], thick / 2, closed), color=col,
+                pos=(0.0, 0.0, 0.0), m=np.eye(3))
+
+
+def band8(key, a, b, normal, thick=1.6, lift=None, color=None, n=40):
+    """8자로 엇건 고무줄: 두 핀·도르래 a·b 를 엇갈려 감음(둘이 서로 반대로 돎).
+    a·b = 핀 가운데 (x, y, z)(반지름 2.4) 또는 ((x, y, z), 홈 바닥 반지름). normal = 핀·도르래 축('+y' 등, 둘 같아야 함).
+    두 가닥이 엇갈리는 곳은 축 방향으로 ±lift(기본 = 굵기) 어긋나게 해 서로 닿지 않게 그린다. 준비물 개수에 셈.
+    예) L.band8('band_yellow', ((0, 0, 30), 6.3), ((40, 0, 30), 14.3), '+y')"""
+    def cr(p):
+        return (np.asarray(p[0], float), float(p[1])) if len(p) == 2 and not np.isscalar(p[0]) else (np.asarray(p, float), PIN_R)
+    (c1, r1), (c2, r2) = cr(a), cr(b)
+    r1, r2 = r1 + thick / 2, r2 + thick / 2
+    nz = _mm(normal)
+    lift = thick if lift is None else lift
+    d = c2 - c1
+    d = d - (d @ nz) * nz
+    dist = float(np.linalg.norm(d))
+    if dist <= r1 + r2:
+        raise ValueError('band8: 두 바퀴가 너무 가까워 엇걸 수 없어요')
+    ex = d / dist
+    ey = np.cross(nz, ex)
+    al = math.acos((r1 + r2) / dist)
+
+    def P(c, r, t, s=0.0):
+        return c + r * (math.cos(t) * ex + math.sin(t) * ey) + s * nz
+
+    def strand(p, q, s):
+        return [p + (q - p) * i / n + s * lift * math.sin(math.pi * i / n) * nz for i in range(1, n)]
+
+    def arc_(c, r, t0, t1):
+        return [P(c, r, t0 + (t1 - t0) * i / n) for i in range(n + 1)]
+    p1a, p1b = P(c1, r1, al), P(c1, r1, -al)
+    p2a, p2b = P(c2, r2, al + math.pi), P(c2, r2, -al + math.pi)
+    pts = strand(p1a, p2a, +1) + arc_(c2, r2, al + math.pi, -al + 3 * math.pi) + strand(p2b, p1b, -1) + \
+        arc_(c1, r1, -al + 2 * math.pi, al)
+    return band3d(key, pts, thick=thick, color=color)
+
+
+def weight(hook, d=18.0, h=24.0, color='진회색'):
+    """사서 쓰는 50 g 고리 추(놋쇠 Ø18×24 어림): 몸통 원기둥 + 위 고리. hook = 고리 맨 위(끈·고리에 걸리는 점, 틀 좌표 mm).
+    준비물(레고) 개수에는 세지 않는다(산 것은 GUIDE['buy']). 예) L.weight((40, 0, -30))"""
+    import trimesh
+    p = np.asarray(hook, float)
+    ring_r, wire = 3.0, 0.8
+    neck = 4.0
+    top = p[2] - 2 * ring_r - neck                        # 몸통 윗면
+    body = trimesh.creation.cylinder(radius=d / 2, height=h, sections=40)
+    body.apply_translation((p[0], p[1], top - h / 2))
+    stem = trimesh.creation.cylinder(radius=wire, height=neck + wire, sections=12)
+    stem.apply_translation((p[0], p[1], top + neck / 2))
+    ring = trimesh.creation.torus(major_radius=ring_r, minor_radius=wire, major_sections=24, minor_sections=8)
+    ring.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, (1, 0, 0)))
+    ring.apply_translation((p[0], p[1], p[2] - ring_r))
+    m = trimesh.util.concatenate([body, stem, ring])
+    return dict(kind='shape', key=None, mesh=m, color=COLOR_CODE[color] if isinstance(color, str) else color,
+                pos=(0.0, 0.0, 0.0), m=np.eye(3), shape='weight')
+
+
+# 고무줄·끈 윤곽(흰 바탕에서 보이게): 그림 찍기용 ldr 에만, 관을 조금 부풀려 안팎을 뒤집은 껍질(뒷면만 보임)을 함께 넣는다
+LIGHT_COLORS = {15, 14, 19, 71, 322, 10322}
+OUTLINE_MM = 0.35
+
+
+def outline_mesh(mesh, off=OUTLINE_MM):
+    """메시를 꼭짓점 법선으로 off mm 부풀리고 감김을 뒤집은 껍질(뒷면만 그려져 윤곽처럼 보임)"""
+    import trimesh
+    V, F = np.asarray(mesh.vertices, float), np.asarray(mesh.faces)
+    fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])      # 넓이 무게 면 법선(scipy 없이 꼭짓점 법선)
+    vn = np.zeros_like(V)
+    for k in range(3):
+        np.add.at(vn, F[:, k], fn)
+    vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-12)
+    vol = float(np.einsum('ij,ij->i', V[F[:, 0]], np.cross(V[F[:, 1]], V[F[:, 2]])).sum()) / 6   # 감김이 바깥이면 +
+    s = 1.0 if vol >= 0 else -1.0
+    return trimesh.Trimesh(V + vn * off * s, F[:, ::-1] if vol >= 0 else F, process=False)
+
+
+def outline_color(col):
+    """밝은 색 고무줄·끈은 진회색 테, 어두운 색은 검정 테"""
+    return 72 if col in LIGHT_COLORS else 0
+
+
+def tri_lines(mesh, col):
+    """메시 → '3 색 …' 줄(틀 좌표 mm → LDU, 모서리 선 없음)"""
+    v = np.asarray(mesh.vertices, float) @ A.T / LDU
+    return ['3 %d ' % col + ' '.join(_f(round(x, 3)) for x in (*v[a], *v[b], *v[c])) for a, b, c in np.asarray(mesh.faces)]
+
+
 def arc(c, r, axis, a0, a1, n=16):
     """끈이 도르래에 감기는 호의 점들: 가운데 c, 반지름 r, 도르래 축 axis, 각도 a0 → a1(도, 축 둘레 오른나사)"""
     d = _mm(axis)
@@ -340,7 +441,7 @@ _X_PARTS = ('pin', 'pin_free', 'pin3', 'pin3_free', 'pin_short', 'axle_pin_free'
             'pin3_bush', 'pin3_bush_red', 'ball_pin', 'pin_conn_slot', 'axle_long', 'axle4_stop', 'axle5_stop', 'axle8_stop',
             'worm_long', 'joint_gray67') + tuple(f'axle{n}' for n in (2, 3, 4, 5, 6, 7, 8, 9, 11, 12))
 _Z_PARTS = ('bush', 'half_bush', 'gear12', 'gear12_bevel', 'gear20', 'gear20_bevel', 'gear20_blue', 'gear28', 'gear36',
-            'gear_round4', 'disc6', 'tire_small', 'wheel_small', 'wheel_big', 'band_yellow', 'band_white', 'joint_white76',
+            'gear_round4', 'disc6', 'tire_small', 'tire_only', 'wheel_small', 'wheel_big', 'band_yellow', 'band_white', 'joint_white76',
             'joint_red84', 'tube2')
 OWN_AXIS = {**{k: 'X' for k in _X_PARTS}, **{k: 'Z' for k in _Z_PARTS}, 'turntable_big': 'Y', 'turntable_small': 'Y'}
 _LD = {'X': np.array([1.0, 0, 0]), 'Y': np.array([0, 1.0, 0]), 'Z': np.array([0, 0, 1.0])}

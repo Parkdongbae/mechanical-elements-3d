@@ -23,7 +23,7 @@ import parts as P  # noqa: E402
 import common as CM  # noqa: E402
 import lego_colors as LC  # noqa: E402
 from draw import (C, FIG_DIR, MAKE_DIR, STL_DIR, STUD, T, Fig, axle_side, beam, cross_mark,  # noqa: E402,F401
-                  man_project, man_slice, mv, notes, rot, write_lego_icons, write_print_icon)
+                  man_plan, man_project, man_slice, mv, notes, rot, write_lego_icons, write_print_icon)
 import items  # noqa: E402
 
 
@@ -46,7 +46,7 @@ def build_item_stls(mods):
         for part in mod.PARTS:
             m = part["make"]()
             out.append((write_manifold(part["file"], m), part.get("probe")))
-            write_print_icon(part["file"], man_project(m))   # 페이지 준비물 칸의 주황 빗금 그림
+            write_print_icon(part["file"], man_plan(m))   # 페이지 준비물 칸의 주황 빗금 그림(뚫린 구멍은 비움)
     return out
 
 
@@ -56,7 +56,7 @@ def build_common_stls():
     for n, fn, probe in CM.stl_jobs():
         m = fn()
         out.append((write_manifold(n, m), probe))
-        write_print_icon(n, man_project(m))
+        write_print_icon(n, man_plan(m))
     return out
 
 

@@ -108,7 +108,7 @@ def _band():
         for t in np.linspace(a0, a0 + 180.0, 13):
             q = math.radians(t)
             path.append(c + r * (math.cos(q) * nrm + math.sin(q) * d))
-    return dict(kind='shape', key='band_white', mesh=L._tube(path, 0.8, True), color=L.color_of('band_white'), pos=(0.0, 0.0, 0.0), m=np.eye(3))
+    return L.band3d('band_white', path)
 
 
 LX, LZ = N.lever_pin_xy()
