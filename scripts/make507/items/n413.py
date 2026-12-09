@@ -8,7 +8,9 @@
 import math
 
 import common as CM
+import holes as H
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 413
@@ -206,7 +208,92 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# 위 계산의 좌표(가로 x, 세로 y, 축 방향 z)를 단계 그림 좌표로 옮겨 쓴다: x 그대로(오른쪽), 축 방향 z → 뒤(+y), 세로 y → 위(+z).
+# 앞 틀(손잡이 쪽)이 앞(−y)이고, 앞에서 보면 윗변 1번(아래 V 홈 바퀴 축)이 왼쪽, 5번(A 축)이 오른쪽이다.
+# 출력 부품은 제 좌표(축 = 제 z)에서 만들어 돌림(거울 아님)으로만 옮긴다 — 나사산 감김 방향이 바뀌지 않는다.
+LT = H.THICK                                        # 레고 틀 두께 8
+FRAME_F = H.Frame("frame5x7", at=(0.0, -LT / 2, 0.0), i="+x", j="+z")          # 앞 틀: y −8 ~ 0, 아랫변 구멍 높이 0
+FRAME_B = H.Frame("frame5x7", at=(0.0, GAP + LT / 2, 0.0), i="+x", j="+z")     # 뒤 틀: y 56 ~ 64
+AXIS_TURN = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]       # 제 (x, y, z) → (x, z, −y): 제 z → +y
+AXLE_Y = (-2 * LT, -2 * LT + 11 * STUD)               # 두 11칸 축 y −16 ~ 72 (앞 기어 ~ 뒤 반 부시 + 4)
+GEAR_Y = (-2 * LT, -LT)                               # 앞 기어(12이·36이) y −16 ~ −8
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향) — 두 축 모두 윗변 모서리 구멍(틀 면에 수직, 앞뒤로 뚫림)"""
+    return [("A 축", ("윗변", 5), "y"), ("아래 바퀴 축", ("윗변", 1), "y")]
+
+
+def _on_axis(m, ax, y0, turn=0.0):
+    """제 좌표(축 = 제 z, 아랫면 z 0)의 입체를 축 ax=(x, 높이) 위 y0 부터 놓기. turn = 제 z 둘레 돌림(나사산 자리 맞춤)"""
+    return m.rotate((0, 0, turn)).transform(CM.mat(AXIS_TURN, (ax[0], y0, ax[1])))
+
+
+def thread_turn(y0):
+    """막대 앞 끝(y = HB)에서 y0 만큼 떨어진 암나사 부품을 막대 나사산에 맞추는 제 z 둘레 각(도)"""
+    return (360.0 * (y0 - HB) / CM.SC_P) % 360.0
+
+
+def rod_at(rod=None):
+    return _on_axis(rod or CM.screw_rod(), UP, HB)
+
+
+def front_plate_at(fp=None):
+    return _on_axis(fp or front_plate(), UP, F_Z[0], thread_turn(F_Z[0]))
+
+
+def back_plate_at(squeeze=0.0):
+    return _on_axis(back_plate(), UP, back_z(squeeze))
+
+
+def nut_at(squeeze=0.0, nut=None):
+    y0 = back_z(squeeze) + PL_T
+    return _on_axis(nut or CM.nut(), UP, y0, thread_turn(y0))
+
+
+def vwheel_at():
+    return _on_axis(lower_wheel(), LOW, LW_Z[0])
+
+
+def bush_list():
+    """(축, 키, y0, y1) — 두 축 위 부시·반 부시"""
+    out = [(UP, "half_bush", 0.0, HB), (UP, "half_bush", GAP - HB, GAP), (UP, "half_bush", GAP + LT, GAP + LT + HB)]
+    out += [(LOW, "bush", z0, z0 + BUSH) for z0 in (0.0, BUSH, 2 * BUSH, LW_Z[1], LW_Z[1] + BUSH, LW_Z[1] + 2 * BUSH)]
+    out.append((LOW, "half_bush", GAP + LT, GAP + LT + HB))
+    return out
+
+
+def overlaps_3d(squeeze=0.0):
+    """틀·축·기어·부시·출력 부품 입체끼리 겹친 부피(solids.py). 축 ↔ 제 십자 구멍(막대·V 홈 바퀴)은 뺀다. 고무 타이어는 눌려 닿는 것이 원리라 넣지 않음"""
+    def at(ax, y):
+        return (ax[0], y, ax[1])
+    sol = [("앞 틀", S.frame(FRAME_F)), ("뒤 틀", S.frame(FRAME_B))]
+    for nm, ax in (("A 축", UP), ("아래 축", LOW)):
+        sol.append((nm, S.axle(at(ax, AXLE_Y[0]), at(ax, AXLE_Y[1]))))
+    sol.append(("12이 기어", S.tube(at(UP, GEAR_Y[0]), at(UP, GEAR_Y[1]), 6.8)))
+    sol.append(("36이 기어", S.tube(at(LOW, GEAR_Y[0]), at(LOW, GEAR_Y[1]), 18.8)))
+    for k, (ax, key, y0, y1) in enumerate(bush_list()):
+        sol.append((f"{key} {k}", S.tube(at(ax, y0), at(ax, y1), 3.6)))
+    sol += [("904 막대", rod_at()), ("앞 판", front_plate_at()), ("뒤 판", back_plate_at(squeeze)), ("904 너트", nut_at(squeeze)),
+            ("V 홈 바퀴", vwheel_at())]
+    allowed = {("A 축", "904 막대"), ("아래 축", "V 홈 바퀴")}
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a, b) in allowed or (b, a) in allowed:
+                continue
+            v = S.overlap(ma, mb)[0]
+            worst = max(worst, v)
+            if v > 0.5:
+                bad.append(f"{a}↔{b} {v:.1f}")
+    return bad, worst, len(sol)
+
+
 def check():
+    bad3 = [(sq, overlaps_3d(sq)) for sq in (0.0, 1.5)]
     ratio, rA, rL = roll()
     rod, nutp = CM.screw_axial_profiles()
     gap = rod.distance(nutp)
@@ -232,4 +319,11 @@ def check():
         ("살 두께 2 mm 이상", min(walls.values()) >= 2, ", ".join(f"{k} {v:.2f}" for k, v in walls.items()) + " mm"),
         ("뽑을 것 셋 한 덩어리·물 샐 틈 없음", all(len(m.decompose()) == 1 for m in (fp, bp, lw)), f"{fp.volume():.0f} / {bp.volume():.0f} / {lw.volume():.0f} mm³"),
         ("축 자리 = 윗변 1번·5번(축 사이 4칸)", C == 4 * STUD, "32 mm"),
+        FRAME_F.check_row(inserts(), "앞 틀: 앞뒤로 꽂는 축은 틀 면에 수직인 구멍에만"),
+        FRAME_B.check_row(inserts(), "뒤 틀: 앞뒤로 꽂는 축은 틀 면에 수직인 구멍에만"),
+        ("틀·축·기어·부시·출력 부품 입체끼리 겹치지 않음(solids, 살짝·허브까지 조임)", not any(b for _, (b, _, _) in bad3),
+         "; ".join(f"조임 {sq}: " + (", ".join(b[:4]) if b else f"입체 {n}개, 최대 {w:.2f} mm³") for sq, (b, w, n) in bad3)),
+        ("11칸 축 길이(앞 기어 ~ 뒤 반 부시)", GAP + LT + HB - GEAR_Y[0] <= 11 * STUD, f"{GAP + LT + HB - GEAR_Y[0]:.0f} ≤ 88 mm"),
+        ("세운 두 틀이 축 둘로 이어져 섬(발 필요 없음)", GAP + 2 * LT >= 40, f"앞 틀 앞면 ~ 뒤 틀 뒷면 {GAP + 2 * LT:.0f} mm, 두 축이 위 모서리에서 묶음"),
+        ("36이 기어 손잡이가 바닥에 안 닿음", LOW[1] - 18.8 - (-LT / 2) >= 5, f"기어 아래 끝 ~ 바닥 {LOW[1] - 18.8 + LT / 2:.1f} mm"),
     ]

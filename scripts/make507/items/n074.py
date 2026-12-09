@@ -9,6 +9,7 @@ import manifold3d as mf
 
 import common as CM
 import parts as P
+import solids as SO
 from draw import *  # noqa: F401,F403
 
 NO = 74
@@ -224,6 +225,49 @@ GUIDE = dict(
 )
 
 
+# ── 레고 자리(단계 그림·겹침 검사용): x 오른쪽, y 뒤, z 위, 책상 z 0 ──
+EAR_OUT = EAR_IN + T                # 귀 바깥면 31.3
+Y_LEGO = 0.0
+AXA_X = (-(EAR_OUT + 2 * STUD), -(EAR_OUT + 2 * STUD) + 5 * STUD)   # A 쪽 5칸 축 x −47.3 ~ −7.3(바깥 끝 = 2칸 빔 바깥면)
+BUSH_X = (EAR_OUT, EAR_OUT + STUD)  # 귀 바깥 부시(오른쪽 B 기준, A 는 거울)
+FLAG_X = EAR_OUT + 1.5 * STUD       # 2칸 빔 깃발 가운데(두께 방향) x 43.3
+AX8_Z = (0.0, 8 * STUD)             # 8칸 멈춤 축: 바닥판 아랫면(멈춤 머리가 오목한 곳) ~ 위 끝
+KNOB_Z = (7 * STUD, 8 * STUD)       # 12이 기어 손잡이
+
+
+def lego_solids():
+    out = [("8칸 멈춤 축", SO.axle((0, 0, AX8_Z[0]), (0, 0, AX8_Z[1]))), ("12이 기어 손잡이", SO.tube((0, 0, KNOB_Z[0]), (0, 0, KNOB_Z[1]), 6.8))]
+    for sg, nm in ((-1, "A"), (1, "B")):
+        out.append((f"{nm} 5칸 축", SO.axle((-sg * AXA_X[1], 0, H), (-sg * AXA_X[0], 0, H))))
+        out.append((f"{nm} 부시", SO.tube((sg * BUSH_X[0], 0, H), (sg * BUSH_X[1], 0, H), 3.6)))
+        fx = sg * FLAG_X
+        out.append((f"{nm} 2칸 빔", SO.box((fx - 4, -3.6, H - 3.6), (fx + 4, 3.6, H + STUD + 3.6))
+                    - SO.cylinder((fx - 5, 0, H + STUD), (fx + 5, 0, H + STUD), 2.45) - SO.cylinder((fx - 5, 0, H), (fx + 5, 0, H), 2.45)))
+    return out
+
+
+def lego_overlaps(theta=108.0):
+    """레고 부품 ↔ 받침·세 기어, 레고끼리 (축 ↔ 십자 구멍 짝은 뺌)"""
+    gC, gA = bevel_solid(ZC, DC, PRESENT), bevel_solid(ZA, DA, None)
+    sa, sb = spins(theta)
+    pr = [("받침", _bracket_make()), ("C", place_C(gC, theta)), ("A", place_A(gA, sa)), ("B", place_B(gA, sb))]
+    lg = lego_solids()
+    skip = {("8칸 멈춤 축", "C"), ("A 5칸 축", "A"), ("B 5칸 축", "B"), ("A 5칸 축", "A 2칸 빔"), ("B 5칸 축", "B 2칸 빔")}
+    bad, worst, n = [], 0.0, 0
+    allp = lg + pr
+    for i in range(len(allp)):
+        for j in range(i + 1, len(allp)):
+            a, b = allp[i][0], allp[j][0]
+            if (a, b) in skip or (b, a) in skip or (i >= len(lg) and j >= len(lg)):
+                continue                     # 출력 부품끼리는 위 「기어 ~ 받침」·「기어끼리」 검사가 봄
+            v, hit = SO.overlap(allp[i][1], allp[j][1])
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, n
+
+
 # ── 계산 ─────────────────────────────────────────────
 @lru_cache(None)
 def sweep_check(step=6.0):
@@ -254,7 +298,15 @@ def check():
     br = _bracket_make()
     bv = max((br ^ place_C(gC, 30.0)).volume(), (br ^ place_A(gA, 0)).volume(), (br ^ place_B(gA, 0)).volume())
     tipA = (H - (RA + M * math.cos(DA))) - (BASE_T + 0.4)
+    bad_l, worst_l, n_l = lego_overlaps()
+    flag_low = H - (STUD + 3.6)             # 깃발(2칸 빔)이 한 바퀴 돌 때 가장 낮은 곳(축에서 둥근 끝까지 11.6)
     return [
+        ("레고 부품 ↔ 받침·기어, 레고끼리 겹치지 않음", not bad_l,
+         "; ".join(bad_l[:6]) if bad_l else f"짝 {n_l}번 재어 겹친 부피 최대 {worst_l:.3f} mm³ (축 ↔ 십자 구멍 짝은 뺌)"),
+        ("축 길이: 5칸 축(기어 A + 귀 + 부시 + 2칸 빔) / 8칸 멈춤 축(바닥판 + C + 손잡이)",
+         AXA_X[1] >= -(XA - FACE * math.cos(DA)) and AXA_X[1] <= -2.4 - 2.0 and AX8_Z[1] >= KNOB_Z[1],
+         f"5칸 축 안쪽 끝 x {AXA_X[1]:.1f}(A 작은 쪽 {-(XA - FACE * math.cos(DA)):.1f}, C 축 겉면과 {-AXA_X[1] - 2.4:.1f} mm 띄움), 멈춤 축 위 끝 z {AX8_Z[1]:.0f}"),
+        (f"혼자 섬: 받침 바닥판({2 * (EAR_IN + T):.1f} × {EAR_W + 8:.0f}) / 깃발이 돌 때 책상에 안 닿음", flag_low > 2.0, f"깃발 가장 낮은 곳 z {flag_low:.1f}"),
         ("C 한 바퀴에 A·B 각각 225°(= 360 × 10/16)", abs(abs(sa1 - sa0) - 225) < 1e-6 and abs(abs(sb1 - sb0) - 225) < 1e-6, f"A {abs(sa1 - sa0):.1f}°, B {abs(sb1 - sb0):.1f}°"),
         ("한 바퀴(6° 마다) 기어끼리 겹침 부피", vmax < 0.05, f"최대 {vmax:.3f} mm³"),
         ("쉬는 기어는 C 의 민 면 위에 떠 있음(±6° 돌려도 겹침 0)", max(free) < 0.05, f"{max(free):.3f} mm³"),

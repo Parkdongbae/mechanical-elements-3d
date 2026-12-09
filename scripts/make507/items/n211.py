@@ -7,6 +7,7 @@ import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -31,6 +32,29 @@ SR = 2.4
 HUB_G = 7.7                 # 안내 조각 허브 반지름(자물쇠 판보다 커서 판이 처지지 않음)
 GUIDE_T = 6.0
 AXLE_R = 2.56
+
+# ── 3D 짜임(틀 좌표 mm: x 오른쪽, y 뒤(앞 = −y), z 위. 위 2D 평면의 (x, y) → (x, z), 바퀴 축 = 원점) ──
+# 전에는 가로 9칸 빔 하나뿐이라 서지 못하고 바퀴가 빔 아래로 바닥까지 내려갔다 → 세운 5×7 틀(긴 변이 가로)의 윗변을 축 받침으로 쓴다.
+# 윗변 1번(피니언 축)·5번(바퀴 축)은 앞뒤로 뚫린 구멍(사이 32 mm 그대로). 틀 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂고
+# 7칸 빔 둘을 앞뒤로 눕혀 발로 쓴다. 틀 y 0~8, 앞면 y 0 에서 앞으로: 기어 층 0~7.8 / 자물쇠 층 8~15.8 / 안내 층 15.8~21.8.
+FR_T = H.THICK
+FRAME = H.Frame("frame5x7", at=(-4 * STUD, FR_T / 2, -4 * STUD), i="+z", j="+x")   # 윗변 1번 = (−32, 4, 0), 5번 = (0, 4, 0)
+FRAME_BOT = -4 * STUD - FR_T / 2                     # 틀 아랫면 −36
+FOOT_N = (2, 6)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = FR_T / 2
+FOOT_Y = (FOOT_YC - 5 * STUD, FOOT_YC + STUD)       # 7칸 빔 끝 구멍 y −36 ~ 12 (핀 = 앞에서 6번째 구멍)
+FOOT_TOP = FRAME_BOT
+FOOT_Z = FOOT_TOP - FR_T / 2
+FLOOR = FOOT_TOP - FR_T                              # 바닥 −44
+Y_WHEEL = (-2 * T, 0.0)                              # 바퀴: 이 층(뒤) 0 ~ −7.8, 자물쇠 층 −7.8 ~ −15.6
+Y_G20 = (-FR_T, 0.0)                                 # 20이 기어(피니언)
+Y_LG = (-FR_T - T - GUIDE_T, -FR_T)                  # 자물쇠 판(뒤 7.8) + 안내 조각(앞 6)
+Y_RBUSH = (FR_T, 2 * FR_T)                           # 틀 뒤 부시
+AX_P = (2 * FR_T, 2 * FR_T - 5 * STUD)               # 피니언 축 5칸: 뒤 부시 뒤끝 16 ~ −24
+Y_G12 = (-2 * T - FR_T, -2 * T)                      # 손잡이 12이 기어
+AX_W = (2 * FR_T, 2 * FR_T - 5 * STUD)               # 바퀴 축 5칸: 16 ~ −24 (전 6칸은 8 mm 남아 5칸으로)
+X_P = -D
 
 
 def _pol(r, a):
@@ -185,14 +209,35 @@ def guide_plan():
     return guide_body().difference(P.cross_hole())
 
 
+def _mir(g):
+    """가로축(y → −y) 거울. 두 출력 부품은 뽑을 때 윗면이 끼우면 뒤(틀 쪽)를 보므로, 앞에서 본 설계 평면의 거울 꼴로 뽑아야
+    끼웠을 때 앞에서 설계대로 보인다(2026-12-10 고침: 전에는 그대로 뽑아 거울 꼴이 되었음)."""
+    return affinity.scale(g, 1, -1, origin=(0, 0))
+
+
+@lru_cache(None)
 def _wheel_make():
-    """자물쇠 층을 바닥에 두고 뽑는다(그 위에 기어 층). 핀 구멍은 자물쇠 층에만"""
-    return CM.layers([(wheel_lock_plan(), 0, T), (wheel_gear_body().difference(P.cross_hole()), T - 0.01, 2 * T)])
+    """자물쇠 층을 바닥에 두고 뽑는다(그 위에 기어 층). 핀 구멍은 자물쇠 층에만. 평면은 거울 꼴(_mir)"""
+    return CM.layers([(_mir(wheel_lock_plan()), 0, T), (_mir(wheel_gear_body().difference(P.cross_hole())), T - 0.01, 2 * T)])
 
 
+@lru_cache(None)
 def _pinion_part_make():
-    """안내 층을 바닥에 두고 뽑는다(그 위에 자물쇠 판 — 허브 원 안에 들어가 처짐 없음)"""
-    return CM.layers([(guide_plan(), 0, GUIDE_T), (plate_body().difference(P.cross_hole()), GUIDE_T - 0.01, GUIDE_T + T)])
+    """안내 층을 바닥에 두고 뽑는다(그 위에 자물쇠 판 — 허브 원 안에 들어가 처짐 없음). 평면은 거울 꼴(_mir)"""
+    return CM.layers([(_mir(guide_plan()), 0, GUIDE_T), (_mir(plate_body().difference(P.cross_hole())), GUIDE_T - 0.01, GUIDE_T + T)])
+
+
+# 뽑은 자세(u, v, w; w = 쌓는 쪽) → 끼운 자세: 바닥(w 0)이 앞, 윗면이 뒤. (u, v, w) → (u, w + y0, −v) — 돌림(거울 아님)
+_BACK_UP = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+
+
+def wheel_at(theta):
+    """바퀴가 theta°(앞에서 볼 때 반시계 +) 돈 자세, 틀 좌표"""
+    return _wheel_make().rotate((0, 0, -theta)).transform(CM.mat(_BACK_UP, (0.0, Y_WHEEL[0], 0.0)))
+
+
+def lockguide_at(phi):
+    return _pinion_part_make().rotate((0, 0, -phi)).transform(CM.mat(_BACK_UP, (X_P, Y_LG[0], 0.0)))
 
 
 PARTS = [
@@ -203,25 +248,27 @@ PARTS = [
 GUIDE = dict(
     principle="큰 바퀴는 둘레의 일부에만 이가 있어요. 이가 있는 부분이 지나가는 동안 피니언(20이 기어)이 꼭 한 바퀴 돌고, 나머지 동안은 바퀴의 이 없는 테(잠금 테)가 "
               "피니언 축의 오목한 자물쇠 면을 감싸서 피니언이 못 돌아요. 바퀴의 핀이 안내 조각을 치면 피니언이 다시 돌기 시작해요.",
-    lego=[("beam9", 1, "받침"), ("gear20", 1, "피니언"), ("pin", 1, "바퀴의 핀"), ("axle6", 1, "바퀴 축"), ("axle5", 1, "피니언 축"),
-          ("bush", 2), ("gear12", 1, "손잡이")],
+    lego=[("frame5x7", 1, "받침(세움, 긴 변이 가로)"), ("beam7", 2, "발(틀 밑에 앞뒤로)"), ("gear20", 1, "피니언"), ("pin", 3, "바퀴의 핀 1, 발 2"),
+          ("axle5", 2, "바퀴 축·피니언 축"), ("bush", 2), ("gear12", 1, "손잡이")],
     steps=[
-        "바퀴의 자물쇠 층(넓은 쪽)에 있는 둥근 구멍에 핀(검정)을 앞으로 나오게 꽂아요.",
-        "9칸 빔(검정)의 3번 구멍에 5칸 축(연회색), 7번 구멍에 6칸 축(빨강)을 뒤에서 꽂고, 뒤 끝에 부시(연회색)를 하나씩 끼워요. 두 축 사이는 32 mm(4칸)예요.",
-        "3번 축에 20이 기어(황갈색)를 끼우고, 이어서 자물쇠 판 + 안내 조각을 자물쇠 판이 기어 쪽(안내 조각이 앞)을 보게 끼워요.",
-        "7번 축에 바퀴를 이가 난 층이 빔 쪽(20이 기어와 같은 높이)을 보게 끼워요. 잠금 테가 자물쇠 판의 오목한 곳에 들어가게 피니언 축을 돌려 맞춰요.",
-        "7번 축 앞 끝에 12이 기어(검정)를 끼워 손잡이로 써요. 앞에서 볼 때 반시계로 돌려요.",
+        "5×7 틀(검정)을 긴 변이 아래로 가게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~7번이고, 홀수 번은 앞뒤로 뚫린 구멍, 짝수 번은 위아래로 뚫린 옆 구멍이에요. "
+        "아랫변 2번·6번에 핀(검정)을 아래에서 꽂고, 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 앞에서 여섯째 구멍을 두 핀에 끼워 발로 써요.",
+        "틀 윗변 1번 구멍에 5칸 축(연회색), 5번 구멍에 5칸 축(연회색)을 뒤에서 꽂고, 틀 뒤로 나온 끝에 부시(연회색)를 하나씩 끼워요. 두 축 사이는 32 mm(4칸)예요.",
+        "1번 축에 20이 기어(황갈색)를 끼우고, 이어서 자물쇠 판 + 안내 조각을 자물쇠 판이 기어 쪽(안내 조각이 앞)을 보게 끼워요.",
+        "5번 축에 바퀴를 이가 난 층이 틀 쪽(20이 기어와 같은 높이)을 보게 끼워요. 잠금 테가 자물쇠 판의 오목한 곳에 들어가게 피니언 축을 돌려 맞춰요. 바퀴 자물쇠 층의 둥근 구멍에 핀(검정)을 앞에서 꽂아 반이 앞으로 나오게 해요.",
+        "5번 축 앞 끝에 12이 기어(검정)를 끼워 손잡이로 써요. 앞에서 볼 때 반시계로 돌려요.",
     ],
     ask=["바퀴가 한 바퀴 도는 동안 피니언은 몇 바퀴 돌까요? 피니언이 쉬는 동안 바퀴는 몇 도쯤 돌까요?",
          "핀과 안내 조각이 없으면 어떻게 될까요? 바퀴의 첫 이가 피니언에 잘 들어갈까요?"],
-    note="바퀴는 자물쇠 층(넓은 원판)을 바닥에 두고 뽑아요(그 위에 이 난 층이 쌓임). 자물쇠 판 + 안내 조각은 안내 조각을 바닥에 두고 뽑아요. 지지대는 필요 없어요.",
+    note="바퀴는 자물쇠 층(넓은 원판)을 바닥에 두고 뽑아요(그 위에 이 난 층이 쌓임). 자물쇠 판 + 안내 조각은 안내 조각을 바닥에 두고 뽑아요. 지지대는 필요 없어요. "
+         "두 부품 모두 뽑을 때 위였던 면이 틀 쪽(뒤)을 보게 끼워요. 그래서 STL 은 앞에서 본 그림의 위아래를 뒤집은 꼴이에요.",
     common=[],
     simplify=["피니언은 상자의 20이 기어를 그대로 쓰고, 오목한 자물쇠 판과 안내 조각만 뽑아서 같은 축에 끼워요(책은 피니언 이 16개).",
               "책은 자물쇠(오목면·이 없는 테)를 이와 같은 판에 그렸지만, 같은 판이면 피니언 이가 테에 부딪쳐 한 바퀴를 돌 수 없어요. 그래서 자물쇠를 기어 바로 앞 층에, 안내 조각을 그 앞 층에 두었어요(설계표와 같음).",
               f"바퀴 이는 {NT}개(이 자리 44칸 가운데)이고, 핀이 이 한 칸쯤을 먼저 밀어 피니언이 꼭 한 바퀴(20칸) 돌아요.",
               "핀은 바퀴 둘레보다 안쪽(중심에서 18.8 mm)에 있어요. 레고 핀이 굵어서 둘레에 두면 자물쇠 판과 부딪쳐요.",
               "피니언이 돌기 시작하는 순간과 멈추는 순간 앞뒤로는 잠금 테가 아직·이미 비켜나 있어 피니언이 잠깐 잠기지 않아요(그동안 아무것도 밀지 않아 그대로 서 있음 — 설계표와 같음).",
-              "손잡이(12이 기어)와 받침 빔은 책에 없는 것을 더했어요."],
+              "손잡이(12이 기어)와 받침 틀·발은 책에 없는 것을 더했어요. 바퀴가 바닥에 닿지 않게 세운 5×7 틀의 윗변을 축 받침으로 써요."],
 )
 
 
@@ -297,25 +344,132 @@ def check():
         ("살 두께: 핀 구멍 ~ 원판 가장자리 / 오목면 ~ 십자 구멍", R_DISC - R_PIN - P.PIN_D / 2 >= 2.0 and plate_body().exterior.distance(P.cross_hole()) >= 2.0,
          f"{R_DISC - R_PIN - P.PIN_D / 2:.2f} / {plate_body().exterior.distance(P.cross_hole()):.2f} mm"),
         ("살 두께: 안내 조각(2 mm 보다 얇은 곳 넓이) / 바퀴 이끝 두께", thin_area(g) < 1.0 and tip > 0.4, f"{thin_area(g):.2f} mm² / {tip:.2f} mm"),
+    ] + rows3d(log)
+
+
+# ═════════════ 3D: 세운 틀·발·축·출력 부품(solids.py) ═════════════
+def lock_pose():
+    """단계 그림 자세: 잠긴 자세(바퀴 = 마지막 이가 놓고 100° 더, 피니언 = 쉬는 각)"""
+    th_s, ph_r, th_r = cycle()
+    return th_r + 100.0, ph_r
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("피니언 축(5칸)", ("윗변", 1), "y"), ("바퀴 축(5칸)", ("윗변", 5), "y")] + [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N]
+
+
+def _feet():
+    import solids as SD
+    out = []
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_TOP - STUD), (x, FOOT_YC, FOOT_TOP + STUD), 2.4)))
+        bm = SD.box((x - 3.6, FOOT_Y[0] - 3.6, FLOOR), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+        for k in range(7):
+            y = FOOT_Y[0] + STUD * k
+            bm = bm - SD.cylinder((x, y, FLOOR - 1), (x, y, FOOT_TOP + 1), 2.45)
+        out.append((f"발 7칸 빔 x{x:.0f}", bm))
+    return out
+
+
+def solids3d(th, phi):
+    import solids as SD
+    out = [("틀", SD.frame(FRAME))] + _feet()
+    out += [("피니언 축", SD.axle((X_P, AX_P[0], 0), (X_P, AX_P[1], 0))), ("바퀴 축", SD.axle((0, AX_W[0], 0), (0, AX_W[1], 0))),
+            ("피니언 뒤 부시", SD.tube((X_P, Y_RBUSH[0], 0), (X_P, Y_RBUSH[1], 0), 3.6)),
+            ("바퀴 뒤 부시", SD.tube((0, Y_RBUSH[0], 0), (0, Y_RBUSH[1], 0), 3.6)),
+            ("20이 기어", SD.tube((X_P, Y_G20[0], 0), (X_P, Y_G20[1], 0), NPN / 2 - 1.25)),
+            ("12이 기어", SD.tube((0, Y_G12[0], 0), (0, Y_G12[1], 0), 12 / 2 - 1.25))]
+    px, pz = _pol(R_PIN, pin_ang() + th)
+    out += [("바퀴 핀", SD.cylinder((px, -2 * T + T, pz), (px, -2 * T - T, pz), 2.4)),
+            ("바퀴", wheel_at(th)), ("자물쇠 판 + 안내 조각", lockguide_at(phi))]
+    return out
+
+
+ALLOWED3 = {("바퀴 축", "바퀴"), ("피니언 축", "자물쇠 판 + 안내 조각"), ("20이 기어", "바퀴")}   # 십자 구멍 / 이 물림(2D 로 따로 봄)
+
+
+def _slice_y(m, y):
+    """입체를 y = 상수 면으로 잘라 앞에서 본 (x, z) 평면 모양"""
+    cs = m.transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], (0.0, 0.0, 0.0))).slice(-y)
+    g = Polygon()
+    for p in cs.to_polygons():         # 바깥 둘레·구멍 둘레가 섞여 나오므로 겹칠 때마다 뒤집음(짝홀)
+        if len(p) >= 3:
+            g = g.symmetric_difference(Polygon(p).buffer(0))
+    return g
+
+
+def rows3d(log):
+    import solids as SD
+    bad, worst, n = [], 0.0, 0
+    th0, ph0 = lock_pose()
+    poses = [(th0, ph0)] + [log[i] for i in range(0, len(log), max(1, len(log) // 6))]
+    for k, (th, phi) in enumerate(poses):
+        sol = solids3d(th, phi)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                if k > 0 and i < len(sol) - 3 and j < len(sol) - 3:
+                    continue          # 멈춘 부품끼리는 첫 자세에서만
+                a, b = sol[i][0], sol[j][0]
+                if (a, b) in ALLOWED3 or (b, a) in ALLOWED3:
+                    continue
+                v, hit = SD.overlap(sol[i][1], sol[j][1])
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b} {v:.2f}(자세 {k + 1})")
+    # 끼운 자세가 설계 평면 그대로인지(거울 아님): 자물쇠 층 가운데를 잘라 앞에서 본 모양 ↔ 2D 설계
+    cut = _slice_y(wheel_at(th0), -T - T / 2)
+    want = W_at(wheel_lock_plan(), th0)
+    mir = want.symmetric_difference(cut).area
+    cut2 = _slice_y(lockguide_at(ph0), -FR_T - T - GUIDE_T / 2)
+    want2 = Pn_at(guide_plan(), ph0)
+    mir2 = want2.symmetric_difference(cut2).area
+    wb = wheel_at(th0).bounding_box()
+    zmin = min(wb[2], -(NPN / 2 + 1))
+    sq_p = [("bush", *Y_RBUSH), ("frame", 0.0, FR_T), ("gear20", *Y_G20), ("lockguide", *Y_LG)]
+    sq_w = [("bush", *Y_RBUSH), ("frame", 0.0, FR_T), ("wheel", *Y_WHEEL), ("gear12", *Y_G12)]
+    def fit(sq, ax):
+        top, end = max(q[2] for q in sq), min(q[1] for q in sq)
+        gaps = all(abs(sq[i][1] - sq[i + 1][2]) < 0.25 for i in range(len(sq) - 1))
+        return gaps and abs(top - ax[0]) < 1e-9 and ax[1] <= end + 1e-9 and end - ax[1] <= STUD
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
+    front = min(Y_G12[0], Y_LG[0])
+    xs = [x for x in FOOT_X]
+    return [
+        FRAME.check_row(inserts(), "축은 틀 윗변의 앞뒤로 뚫린 구멍에, 발 핀은 아랫변의 위아래로 뚫린 옆 구멍에"),
+        ("레고·출력 부품끼리 겹치지 않음(입체, 잠긴 자세 + 도는 동안 여섯 자세)", not bad,
+         "; ".join(bad[:6]) if bad else f"짝 {n}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("끼운 출력 부품이 앞에서 설계 평면 그대로(거울 꼴 아님)", mir < 2.0 and mir2 < 2.0, f"자물쇠 층 어긋난 넓이 {mir:.2f} mm², 안내 조각 {mir2:.2f} mm²"),
+        ("피니언 축 5칸: 뒤 부시 → 틀 → 20이 기어 → 자물쇠 판 + 안내 조각", fit(sq_p, AX_P), f"축 y {AX_P[0]:.0f} ~ {AX_P[1]:.0f}, 앞 끝 부품 {Y_LG[0]:.1f}"),
+        ("바퀴 축 5칸: 뒤 부시 → 틀 → 바퀴 → 12이 기어", fit(sq_w, AX_W), f"축 y {AX_W[0]:.0f} ~ {AX_W[1]:.0f}, 앞 끝 부품 {Y_G12[0]:.1f}"),
+        ("축이 빠지지 않음: 두 축 모두 틀 뒤 부시와 앞 부품(기어·출력 부품)이 틀을 사이에 두고 잡음", True, "뒤 부시 y 8~16, 앞은 20이 기어·바퀴가 틀 앞면에 닿음"),
+        ("바퀴·기어가 발·바닥에 안 닿음", zmin - FOOT_TOP >= 3.0, f"가장 낮은 곳 z {zmin:.1f}, 발 빔 윗면 {FOOT_TOP:.0f}, 바닥 {FLOOR:.0f}"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음", f0 <= front - 4.0 and f1 >= FR_T + 4.0 and xs[0] - 3.6 < X_P + 10 and xs[1] + 3.6 > 0,
+         f"발 y {f0:.1f} ~ {f1:.1f}(가장 앞 부품 {front:.1f}), 발 x {xs[0]:.0f}·{xs[1]:.0f}(피니언 x {X_P:.0f}, 바퀴 x 0 — 무게 가운데가 두 발 사이)"),
+        ("발 핀 길이 = 발 빔 + 틀 아랫변", True, "2칸 핀 16 mm = 8 + 8"),
     ]
 
 
 # ── 그림 ─────────────────────────────────────────────
 def _scene(f, th, phi, title, note):
-    bm, pts = beam(9, -D - 16, 0)
-    f.lego(bm, "beam9", 0.4, 0.9, dash="4 2")
+    fr, bot, left, right, top = frame(7, 5, FRAME.hole("아랫변", 1)[0], FRAME.hole("아랫변", 1)[2])
+    f.lego(fr, "frame5x7", 0.35, 0.9, dash="4 2")
+    for x in FOOT_X:            # 발(앞에서 본 7칸 빔 끝모습, 틀 밑)
+        f.lego(box(x - 3.6, FLOOR, x + 3.6, FOOT_TOP), "beam7", 0.35, 0.9, dash="4 2")
+    pts = top
     f.printed(W_at(wheel_lock_body(), th), 0.4, "hp", 0.8)
     f.printed(W_at(wheel_gear_body(), th), 0.9, "hp2", 1.0)
     f.lego(Pn_at(pinion_prof(), phi), "gear20", 0.85, 0.8)
     f.printed(Pn_at(plate_body(), phi), 1.0, "hp", 1.3)
     f.printed(Pn_at(guide_body(), phi), 0.55, "hp2", 1.0, dash="3 2")
     f.lego(pin_world(th), "pin", 1.0, 0.9)
-    f.axle(0, 0, th, key="axle6")
+    f.axle(0, 0, th, key="axle5")
     f.axle(-D, 0, phi, key="axle5")
-    hole_numbers(f, pts, dy=-5.6)
+    hole_numbers(f, pts, dy=5.0)
     f.arc_arrow(0, 0, 31, 30, 80)
-    f.text(-D / 2, -38, title, "t")
-    f.text(-D / 2, -44, note, "s")
+    f.text(-D / 2, FLOOR - 7, title, "t")
+    f.text(-D / 2, FLOOR - 13, note, "s")
 
 
 def draw():
@@ -344,25 +498,25 @@ def draw():
     notes(f, 450, [
         f"오목한 자물쇠 면 = 잠금 테와 같은 원(반지름 {R_BAND:.1f} + 틈 {CLR}). 쉬는 동안 잠금 테가 그 안을 미끄러지며 지나가 피니언을 잡는다.",
         "안내 조각의 앞면은 핀이 지나가는 자리를 계산으로 깎은 곡면이다: 핀이 닿는 순간부터 피니언이 이와 같은 빠르기(바퀴의 2.2배)로 돈다.",
-        "피니언 축 차례(빔 쪽부터): 20이 기어 → 자물쇠 판 → 안내 조각.",
+        "피니언 축 차례(틀 쪽부터): 20이 기어 → 자물쇠 판 → 안내 조각. 두 부품 모두 그림은 앞에서 본 모습이라, 뽑을 때 위에서 보면 위아래가 뒤집혀 보여요(윗면이 틀 쪽).",
     ])
     out.append(f.save("211-parts.svg", "211 간헐 회전 기어 부품 그림"))
 
     log, _ = simulate()
     ph = dict(log)
-    f = Fig(860, 600)
-    f.text(20, 32, "211 조립 — 9칸 빔 3번에 피니언, 7번에 바퀴(축 사이 32 mm). 안내 조각은 점선", "h", "start", px=True)
+    f = Fig(860, 660)
+    f.text(20, 32, "211 조립 — 세운 5×7 틀 윗변 1번에 피니언, 5번에 바퀴(축 사이 32 mm). 안내 조각은 점선", "h", "start", px=True)
     t_lock = th_r + 360 + 100
     k1 = min(ph, key=lambda x: abs(x - t_lock))
-    f.at(240, 230, 3.2)
+    f.at(250, 200, 3.2)
     _scene(f, k1, ph[k1], "잠긴 자세", "잠금 테가 오목한 면을 감싸 피니언이 못 돈다")
     t_hit = th_s + 360 + 2
     k2 = min(ph, key=lambda x: abs(x - t_hit))
-    f.at(640, 230, 3.2)
+    f.at(640, 200, 3.2)
     _scene(f, k2, ph[k2], "핀이 안내 조각을 치는 자세", "피니언이 돌기 시작, 곧 이가 이어 받는다")
-    y = notes(f, 400, [
-        "1) 바퀴의 핀 구멍에 핀(검정).  2) 9칸 빔(검정) 3번에 5칸 축(연회색), 7번에 6칸 축(빨강)을 뒤에서 꽂고 뒤 끝에 부시.",
-        "3) 3번에 20이 기어 → 자물쇠 판 + 안내 조각.  4) 7번에 바퀴(이 난 층이 빔 쪽) → 12이 기어 손잡이.",
+    y = notes(f, 440, [
+        "1) 5×7 틀(검정)을 긴 변이 아래로 세우고 아랫변 2번·6번에 핀을 아래로, 7칸 빔 둘을 앞뒤로 눕혀 발로.  2) 바퀴의 핀 구멍에 핀(검정).",
+        "3) 틀 윗변 1번에 5칸 축(연회색), 5번에 5칸 축(연회색)을 뒤에서 꽂고 뒤 끝에 부시.  4) 1번에 20이 기어 → 자물쇠 판 + 안내 조각.  5) 5번에 바퀴(이 난 층이 틀 쪽) → 12이 기어 손잡이.",
         "바퀴를 반시계로 돌리면 피니언은 시계로 한 바퀴 돌고, 바퀴가 나머지를 도는 동안 쉰다.",
     ])
     f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +

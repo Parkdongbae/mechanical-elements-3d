@@ -1,0 +1,108 @@
+{
+ "no": 249,
+ "ldr": "249.ldr.zip",
+ "size": [
+  1200,
+  900
+ ],
+ "view": {
+  "az": 35,
+  "el": 24
+ },
+ "count": 9,
+ "nofit": [],
+ "steps": [
+  {
+   "img": "step-01.webp",
+   "text": "5×7 틀(검정)을 탁자에 눕혀요. 긴 변(왼변) 구멍은 앞쪽부터 1~7번이에요. 왼변 1번과 5번(위아래로 뚫린 구멍)에 핀(검정)을 아래에서 꽂아 반이 위로 나오게 해요.",
+   "parts": [
+    {
+     "key": "frame5x7",
+     "n": 1
+    },
+    {
+     "key": "pin",
+     "n": 2
+    }
+   ],
+   "view": null,
+   "idx": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "img": "step-02.webp",
+   "text": "소켓 아래쪽(아래 관과 받침판이 붙은 것)의 받침판 구멍 두 개를 그 핀에 끼워 눌러요. 아래 관 구멍이 왼변 3번 구멍 바로 위에 와요.",
+   "parts": [
+    {
+     "print": "249-socket-bottom.stl",
+     "label": "소켓 아래쪽 + 아래 관 + 받침판",
+     "icon": "lego/print-249-socket-bottom.svg",
+     "n": 1
+    }
+   ],
+   "view": null,
+   "idx": [
+    3
+   ]
+  },
+  {
+   "img": "step-03.webp",
+   "text": "공 + 위 관을 소켓 아래쪽 그릇에 얹어요. 공 아래의 넓은 구멍이 아래 관 구멍 위에 와요.",
+   "parts": [
+    {
+     "print": "249-ball-pipe.stl",
+     "label": "속 빈 공 + 위 관",
+     "icon": "lego/print-249-ball-pipe.svg",
+     "n": 1
+    }
+   ],
+   "view": null,
+   "idx": [
+    4
+   ]
+  },
+  {
+   "img": "step-04.webp",
+   "text": "소켓 위쪽을 위 관에 꿰어 내려 공을 덮고, 위·아래 귀 구멍을 맞춰요.",
+   "parts": [
+    {
+     "print": "249-socket-top.stl",
+     "label": "소켓 위쪽(귀 2개)",
+     "icon": "lego/print-249-socket-top.svg",
+     "n": 1
+    }
+   ],
+   "view": null,
+   "idx": [
+    5
+   ]
+  },
+  {
+   "img": "step-05.webp",
+   "text": "핀(검정) 두 개를 위에서 귀 구멍에 끝까지 꽂아 두 쪽을 죄어요(책의 볼트 노릇). 끈을 위 관 끝에서 넣어 틀 아래 왼변 3번 구멍으로 빼 봐요.",
+   "parts": [
+    {
+     "key": "pin",
+     "n": 2
+    }
+   ],
+   "view": null,
+   "idx": [
+    6,
+    7,
+    8
+   ]
+  }
+ ],
+ "after": [
+  "위 관을 기울이며 끈을 위 관 끝에서 넣어 틀 아래 왼변 3번 구멍으로 나오는지 봐요."
+ ],
+ "warn": [],
+ "download": {
+  "bytes": 193304,
+  "cell": 1.0
+ }
+}

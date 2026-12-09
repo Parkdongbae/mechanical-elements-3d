@@ -7,7 +7,9 @@ import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
+import solids as SD
 from draw import *  # noqa: F401,F403
 
 NO = 193
@@ -32,7 +34,8 @@ Z_TOOTH = T_BASE + T_GRV         # 7.8
 RIM = 4.0
 STEP = 0.25                      # 깎을 때 피니언을 옮기는 간격(mm)
 
-# 받침: 15칸 빔을 세로로, 아래부터 1~15번 구멍. 휠 축 = HW 번, 세로 홈 막대의 받침 = HB 번·HB+1 번
+# 받침: 15칸 빔을 세로로, 아래부터 1~15번 구멍. 빔 하나로는 서지 못해 세운 7×11 틀 앞에 빔 1번·11번 구멍을 대고(틀 아랫변 3번·윗변 3번, 앞뒤로 뚫린 구멍),
+#   틀 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀으로 7칸 빔 두 개를 앞뒤로 눕혀 발로 쓴다. 휠 축 = HW 번, 세로 홈 막대의 받침 = HB 번·HB+1 번
 HW, HB = 11, 2
 BAR_W = 14.0
 SLOT_W = 5.6
@@ -198,17 +201,134 @@ def s_mid(k):
     return sum(SEG_LEN[:k]) + SEG_LEN[k] / 2
 
 
+# ═════════════ 받침과 3D 자리(단계 그림·겹침 검사) ═════════════
+# 3D 좌표(mm): x 오른쪽, y 뒤(앞 = −y), z 위. 휠 중심 = (0, ·, 0), 15칸 빔 y −8~0, 틀 y 0~8, 휠 −23.6~−8(바닥판이 뒤).
+FT = H.THICK
+BEAM_Z = [(k - HW) * STUD for k in range(1, 16)]     # 15칸 빔 구멍 1~15번의 z
+FR_PIN_N = (1, 11)                                   # 빔 1번·11번 = 틀 아랫변 3번·윗변 3번
+FRAME = H.Frame("frame7x11", at=(-2 * STUD, FT / 2, BEAM_Z[0]), i="+x", j="+z")
+AXLE_THRU = HW == FR_PIN_N[1]                        # 휠 축이 틀 윗변 3번까지 지나감(그 자리 핀 대신)
+Y_BEAM = (-FT, 0.0)
+Y_WHEEL = (-FT - (Z_TOOTH + T), -FT)                 # 휠 −23.6 ~ −8
+Y_BAR = (-FT - BAR_Z - T, -FT - BAR_Z)               # 세로 홈 막대 앞판 −32.2 ~ −24.4
+Y_BUSH_F = (Y_BAR[0] - STUD, Y_BAR[0])               # 앞 부시(휠 축·피니언 축) −40.2 ~ −32.2
+Y_BUSH_B = (FT, 2 * FT) if AXLE_THRU else (0.0, FT)  # 휠 축 뒤 부시(틀 뒤 / 빔 뒤)
+AXW_N = 7 if AXLE_THRU else 6
+AXW = (Y_BUSH_F[0], Y_BUSH_F[0] + AXW_N * STUD)      # 휠 축(뒤 부시 안에서 0.2 덜 들어감)
+Y_PG = (Y_WHEEL[1] - Z_TOOTH - STUD, Y_WHEEL[1] - Z_TOOTH)   # 피니언 −23.8 ~ −15.8(휠 이 층)
+Y_G20 = (Y_BUSH_F[0] - STUD, Y_BUSH_F[0])            # 손잡이 20이 기어 −48.2 ~ −40.2
+AXP = (Y_WHEEL[1] - T_BASE - 0.2 - 5 * STUD, Y_WHEEL[1] - T_BASE - 0.2)   # 피니언 축(뒤 끝이 안내 홈 속, 바닥판에서 0.2)
+Y_BARPIN = (-2 * STUD, 0.0)                          # 막대 받침 핀: 빔 뒤에서 꽂아 빔 8 + 받침 기둥 8
+FOOT_N = (2, 6)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)    # x −8, 24
+FOOT_YC = FT / 2
+FOOT_Y = (FOOT_YC - 6 * STUD, FOOT_YC)               # 7칸 빔 구멍 y −44 ~ 4 (맨 뒤 구멍에 틀, 앞으로 길게)
+FRAME_BOT = BEAM_Z[0] - FT / 2
+FOOT_TOP = FRAME_BOT
+FOOT_Z = FOOT_TOP - FT / 2
+FOOT_PIN = (FOOT_TOP - STUD, FRAME_BOT + STUD)
+FLOOR_Z = FOOT_TOP - FT
+S_SHOW = None
+
+
+def s_show():
+    return s_mid(0) + SEG_LEN[0] * 0.2
+
+
+def wheel3d(s=None):
+    """뽑은 휠(바닥판 z 0, 이 층 위)을 바닥판이 뒤로 가게: 제 (u, v, w) → (u, −8 − w, v) — 돌림(거울 아님).
+    뽑을 때 위에서 본 모습 = 조립해 앞에서 본 모습(평면 그림과 같은 손)."""
+    s = s_show() if s is None else s
+    m = wheel_solid().rotate((0, 0, math.degrees(phi(s))))
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (0.0, Y_WHEEL[1], 0.0)))
+
+
+def bar3d():
+    """뽑은 막대(앞판 z 0~7.8, 받침 기둥 위)를 앞판이 앞으로: 제 (u, v, w) → (−u, −32.2 + w, v) — 돌림. 막대는 좌우 대칭."""
+    m = CM.layers([(bar_plan(), 0, T), (boss_plan(), T, BOSS_H)])
+    return m.transform(CM.mat([[-1, 0, 0], [0, 0, 1], [0, 1, 0]], (0.0, Y_BAR[0], 0.0)))
+
+
+def pinion_xz(s=None):
+    s = s_show() if s is None else s
+    return 0.0, -dist(s)
+
+
+def _beam15():
+    m = SD.box((-3.6, Y_BEAM[0], BEAM_Z[0] - 3.6), (3.6, Y_BEAM[1], BEAM_Z[-1] + 3.6))
+    for z in BEAM_Z:
+        m = m - SD.cylinder((0, Y_BEAM[0] - 1, z), (0, Y_BEAM[1] + 1, z), 2.45)
+    return m
+
+
+def foot_solid(x):
+    bm = SD.box((x - 3.6, FOOT_Y[0] - 3.6, FOOT_TOP - FT), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+    for k in range(7):
+        y = FOOT_Y[0] + STUD * k
+        bm = bm - SD.cylinder((x, y, FOOT_TOP - FT - 1), (x, y, FOOT_TOP + 1), 2.45)
+    return bm
+
+
+def solids3d(s):
+    px, pz = pinion_xz(s)
+    out = [("틀", SD.frame(FRAME)), ("15칸 빔", _beam15()), ("휠", wheel3d(s)), ("막대", bar3d()),
+           ("휠 축", SD.axle((0, AXW[0], 0), (0, AXW[1], 0))),
+           ("휠 축 앞 부시", SD.tube((0, Y_BUSH_F[0], 0), (0, Y_BUSH_F[1], 0), 3.6)),
+           ("휠 축 뒤 부시", SD.tube((0, Y_BUSH_B[0], 0), (0, Y_BUSH_B[1], 0), 3.6)),
+           ("피니언 축", SD.axle((px, AXP[0], pz), (px, AXP[1], pz))),
+           ("피니언", SD.tube((px, Y_PG[0], pz), (px, Y_PG[1], pz), ZP / 2 - 1.25)),
+           ("피니언 축 부시", SD.tube((px, Y_BUSH_F[0], pz), (px, Y_BUSH_F[1], pz), 3.6)),
+           ("손잡이 20이", SD.tube((px, Y_G20[0], pz), (px, Y_G20[1], pz), 20 / 2 - 1.25))]
+    for n in (HB, HB + 1):
+        out.append((f"막대 핀 {n}번", SD.cylinder((0, Y_BARPIN[0], BEAM_Z[n - 1]), (0, Y_BARPIN[1], BEAM_Z[n - 1]), 2.4)))
+    for n in FR_PIN_N:
+        if n != HW:
+            out.append((f"틀 핀 {n}번", SD.cylinder((0, -FT, BEAM_Z[n - 1]), (0, FT, BEAM_Z[n - 1]), 2.4)))
+    for x in FOOT_X:
+        out += [(f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_PIN[0]), (x, FOOT_YC, FOOT_PIN[1]), 2.4)),
+                (f"발 빔 x{x:.0f}", foot_solid(x))]
+    return out
+
+
+ALLOWED = {("휠", "휠 축"), ("피니언", "피니언 축"), ("손잡이 20이", "피니언 축")}   # 십자 구멍(축을 원기둥으로 어림)
+
+
+def overlaps(ss=None):
+    ss = ss or [s_show(), s_mid(1), s_mid(2), s_mid(3)]
+    bad, worst, n = [], 0.0, 0
+    for s in ss:
+        sol = solids3d(s)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, ma = sol[i]
+                b, mb = sol[j]
+                if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                    continue
+                v, hit = SD.overlap(ma, mb)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}(s {s:.0f}) {v:.2f} mm³")
+    return bad, worst, n
+
+
+def inserts():
+    rows = [(f"틀 핀(빔 {n}번)" if n != HW else "휠 축(빔 11번)", ("아랫변" if n == FR_PIN_N[0] else "윗변", 3), "y") for n in FR_PIN_N]
+    return rows + [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N]
+
+
 GUIDE = dict(
     principle="피니언은 한 방향으로만 돌아요. 피니언이 C자 구멍의 바깥 벽 이를 물면 휠이 한쪽으로 돌고, 구멍 끝의 반원을 돌아 가운데 섬의 이를 물면 "
               "휠이 반대로 돌아요. 그동안 피니언 축은 세로 홈 막대 속에서 오르내리고, 휠 뒤쪽 안내 홈이 피니언을 이에 붙여 둬요. "
               "바깥 벽의 이 원이 섬보다 커서, 바깥 벽을 물 때 휠이 더 천천히 돌아요.",
-    lego=[("beam15", 1, "세로 받침"), ("axle6", 1, "휠 축"), ("axle5", 1, "피니언 축"), ("bush", 3), ("pin", 2),
-          ("gear12", 1, "피니언"), ("gear20", 1, "손잡이")],
+    lego=[("frame7x11", 1, "받침(세움)"), ("beam15", 1, "세로 받침"), ("beam7", 2, "발"), ("axle7", 1, "휠 축"), ("axle5", 1, "피니언 축"),
+          ("bush", 3), ("pin", 5, "막대 받침 2, 빔 다는 핀 1, 발 2"), ("gear12", 1, "피니언"), ("gear20", 1, "손잡이")],
     steps=[
-        f"15칸 빔(검정)을 세로로 세워요. 아래부터 1~15번 구멍이에요. {HW}번 구멍이 휠 축, {HB}번·{HB + 1}번 구멍이 세로 홈 막대의 받침 자리예요.",
-        f"6칸 축(빨강)을 뒤에서 부시 → 빔 {HW}번 구멍 → 맹글 휠(이 층이 앞) 순으로 꽂아요.",
+        "7×11 틀(자홍)을 짧은 변이 아래로 가게 세우고, 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀(검정)으로 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 발로 달아요(틀은 발의 맨 뒤 구멍).",
+        f"15칸 빔(검정)을 틀 앞에 세로로 대고 1번 구멍을 틀 아랫변 3번(앞뒤로 뚫린 구멍)에 핀(검정)으로 달아요. 빔 구멍은 아래부터 1~15번, {HW}번 구멍(틀 윗변 3번과 겹침)이 휠 축, {HB}번·{HB + 1}번 구멍이 세로 홈 막대의 받침 자리예요.",
+        f"7칸 축(노랑)을 뒤에서 부시 → 틀 윗변 3번 → 빔 {HW}번 구멍 → 맹글 휠(이 층이 앞) 순으로 꽂아요. 이 축이 빔 윗부분을 틀에 붙들어요.",
         "피니언 축: 5칸 축(연회색)에 12이 기어(피니언)를 끼우고, 축 뒤끝을 휠의 안내 홈에, 피니언을 C자 구멍 속 이에 넣어요(바깥 벽이든 섬이든 물리는 곳 아무 데나).",
-        f"세로 홈 막대를 앞에서 씌워요: 둥근 구멍에 휠 축 앞끝, 세로 홈에 피니언 축을 넣고, 받침 기둥의 두 구멍을 핀(검정) 두 개로 빔 {HB}번·{HB + 1}번 구멍에 달아요.",
+        f"세로 홈 막대를 앞에서 씌워요: 둥근 구멍에 휠 축 앞끝, 세로 홈에 피니언 축을 넣고, 받침 기둥의 두 구멍을 빔 {HB}번·{HB + 1}번 구멍에 맞추고, 핀(검정) 두 개를 틀 빈칸으로 손을 넣어 빔 뒤에서 꽂아요.",
         "휠 축 앞에 부시, 피니언 축 앞에 부시와 20이 기어 손잡이를 끼우고, 손잡이를 한 방향으로 고르게 돌려 휠이 번갈아 도는 것을 봐요.",
     ],
     ask=["피니언이 바깥 벽을 물 때와 섬을 물 때, 휠이 도는 빠르기는 어떻게 다른가요? 왜 그럴까요?",
@@ -218,7 +338,8 @@ GUIDE = dict(
     simplify=["책 그림에는 피니언 축을 붙드는 장치가 그려져 있지 않아요. 휠 뒤쪽에 막힌 안내 홈을 파서 피니언 축 끝이 따라가게 하고, 앞에 세로 홈 막대를 세워 축이 휠 중심 바로 아래 세로선에서만 오르내리게 했어요.",
               f"피니언은 상자의 12이 기어(모듈 1)예요. 그래서 구멍 둘레의 이 간격과 크기를 그에 맞췄어요(바깥 벽 이 원 반지름 {R1 + RP:.0f}, 섬 {R2 - RP:.0f}).",
               "구멍 둘레의 이는 피니언을 피니언 중심 길을 따라 굴려 깎아 낸 모양이에요. 그래서 바깥 벽에서 끝 반원, 섬으로 넘어가는 곳까지 맞물림이 이어져요.",
-              "책에는 손잡이가 없어요. 피니언 축 앞에 20이 기어 손잡이를 달았어요."],
+              "책에는 손잡이가 없어요. 피니언 축 앞에 20이 기어 손잡이를 달았어요.",
+              "15칸 빔 하나로는 서지 못해서, 세운 7×11 틀에 빔을 달고 7칸 빔 두 개로 발을 달았어요."],
 )
 
 
@@ -226,8 +347,15 @@ GUIDE = dict(
 def _scene(f, s, title, arrow_ccw):
     ph = math.degrees(phi(s))
     d = dist(s)
+    fr, *_ = frame(7, 11, -2 * STUD, BEAM_Z[0])
+    f.lego(fr, "frame7x11", 0.25, 0.8, dash="4 2")
+    for x in FOOT_X:
+        f.lego(box(x - 3.6, FLOOR_Z, x + 3.6, FOOT_TOP), "beam7", 0.3, 0.8, dash="4 2")
     g, pts = beam(15, 0, (1 - HW) * STUD, 90)
     f.lego(g, "beam15", 0.45, 0.9, dash="4 2")
+    for n in FR_PIN_N:
+        if n != HW:
+            f.pin(0, BEAM_Z[n - 1])
     f.printed(rot(tooth_plan(), ph), 0.9)
     f.path(rot(groove(), ph), "none", C["dim"], 0.7, dash="2 2")
     thw = math.degrees(phi(s) + theta_rel(s))
@@ -285,7 +413,8 @@ def draw():
     _scene(f, s_in, "섬을 물 때: 휠이 빨리 반시계로", True)
     f.label(0, 0, -R_W * 0.72, R_W * 0.98, f"휠 축: 빔 {HW}번", "end")
     y = notes(f, 90 + sc * (R_W + 16) + sc * (max(R_W, 6.0 - YB1) + 8) + 20, [
-        f"층(뒤 → 앞): 15칸 세로 빔 → 맹글 휠(바닥판 · 안내 홈 · 이 층) · 피니언 → 세로 홈 막대(받침 기둥은 빔 {HB}번·{HB + 1}번에 핀) → 부시 · 손잡이.",
+        "받침: 세운 7×11 틀(자홍, 점선) 아랫변 3번·윗변 3번 줄에 15칸 빔을 대고, 아랫변 2번·6번 핀에 7칸 빔 둘을 앞뒤로 눕혀 발로.",
+        f"층(뒤 → 앞): 틀 → 15칸 세로 빔 → 맹글 휠(바닥판 · 안내 홈 · 이 층) · 피니언 → 세로 홈 막대(받침 기둥은 빔 {HB}번·{HB + 1}번에 핀) → 부시 · 손잡이.",
         "피니언 축 뒤끝은 휠의 안내 홈 속, 앞쪽은 세로 홈 막대의 홈 속이에요. 피니언은 계속 시계로 돌려요(앞에서 볼 때).",
     ])
     f.table(20, y + 14, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -338,7 +467,22 @@ def check():
     gw = groove_plan()
     w_bar = min_wall(bar_plan())
     slot_room = (DMAX + 0.6 - DMAX, -DMIN + 0.6 - (-DMIN))
+    bad, worst, nov = overlaps()
+    axw_need = (Y_BUSH_B[1] - Y_BUSH_B[0]) + (FT if AXLE_THRU else 0) + FT + (Z_TOOTH + T) + (BAR_Z - Z_TOOTH - T) + T + STUD
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
+    low = -R_W
     rows = [
+        FRAME.check_row(inserts(), "빔을 단 핀·축은 앞뒤로 뚫린 구멍에, 발 핀은 위아래로 뚫린 옆 구멍에(holes.py)"),
+        ("레고·출력 부품끼리 겹치지 않음(네 자세, 입체 — 틀은 실제 방향 구멍만 뚫음)", not bad,
+         "; ".join(bad[:6]) if bad else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³"),
+        (f"휠 축 {AXW_N}칸: 뒤 부시 + " + ("틀 + " if AXLE_THRU else "") + "빔 + 휠 + 틈 + 막대 + 앞 부시", axw_need <= AXW_N * STUD + 0.25,
+         f"{axw_need:.1f} mm(축 {AXW_N * STUD:.0f}, 뒤 부시 안에서 {axw_need - AXW_N * STUD:.1f} 덜 들어감)"),
+        ("피니언 축 5칸: 안내 홈 속 끝 ~ 손잡이", (Y_G20[1] - Y_G20[0]) + (Y_PG[1] - Y_G20[0]) <= 99 and AXP[0] <= Y_G20[0] and AXP[1] < Y_WHEEL[1] - T_BASE,
+         f"축 y {AXP[0]:.1f} ~ {AXP[1]:.1f}(바닥판 앞면 {Y_WHEEL[1] - T_BASE:.1f}, 손잡이 앞면 {Y_G20[0]:.1f})"),
+        ("휠·막대가 발·바닥에 닿지 않음", low >= FOOT_TOP + 1.0 and YB1 - 6.0 >= FOOT_TOP + 1.0,
+         f"휠 가장 낮은 곳 z {low:.1f}, 막대 아래 끝 z {YB1 - 6.0:.0f}, 발 윗면 z {FOOT_TOP:.0f}"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음(앞 끝이 손잡이보다 앞)", f0 <= (Y_G20[0] + Y_G20[1]) / 2 and f1 >= FT - 1.0 and FOOT_X[1] - FOOT_X[0] >= 4 * STUD,
+         f"발 y {f0:.1f} ~ {f1:.1f}(틀 y 0 ~ {FT:.0f}, 손잡이 가운데 {(Y_G20[0] + Y_G20[1]) / 2:.1f}), 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm"),
         ("한 바퀴(1500 자세) 피니언 ↔ 휠 이 겹침 없음", r["ov"] < 1e-4, f"겹친 넓이 최대 {r['ov']:.5f} mm², 가장 가까운 거리 {r['gmin']:.2f} mm"),
         ("늘 물려 있음(넘어가는 끝 반원 포함, 피니언 헐거움)", min(r["loose"]) >= 0 and max(r["loose"]) < 9,
          f"휠을 붙잡고 피니언을 돌려 볼 때 노는 각 {min(r['loose']):.1f}~{max(r['loose']):.1f}°"),

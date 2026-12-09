@@ -10,6 +10,7 @@ import manifold3d as mf
 
 import common as CM
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 381
@@ -213,7 +214,39 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+BED_DX = 6.0                    # bed_solid() 가 옮긴 만큼: 조립 자리 x = 위 계산 x + 6
+BEAM_X0 = 0.3                   # 15칸 빔 왼쪽 끝(턱에서 0.3 띄움, 계산 x)
+BEAM_LEN = 15 * STUD - 0.8      # 레고 15칸 빔 실제 길이 119.2(구멍 사이 112 + 양끝 3.6)
+
+
+def wedges_at(p=P_C):
+    """두 쐐기를 조립 자리에(끝 x = p, 바닥판 위 TB ~ TB + HC)"""
+    a = _hull(wedge_plan(0, p, 1), wedge_plan(HC, p, 1), TB, TB + HC)
+    b = _hull(wedge_plan(0, p, -1), wedge_plan(HC, p, -1), TB, TB + HC)
+    return (a + b).translate((BED_DX, 0, 0))
+
+
+def beam_box():
+    """눕힌 15칸 빔(구멍 위아래, 폭 7.2, 두께 8) — 바닥판 위"""
+    x0 = BEAM_X0 + BED_DX
+    return S.box((x0, -WB, TB), (x0 + BEAM_LEN, WB, TB + 8.0))
+
+
+def overlaps_3d():
+    """빔 ↔ 작업대, 빔 ↔ 쐐기(꽉 문 자리·풀린 자리), 쐐기 ↔ 작업대 겹친 부피(solids.py)"""
+    bed = bed_solid()
+    out = {}
+    for name, p in (("꽉 문", P_C), ("풀린", P_O)):
+        w = wedges_at(p)
+        out[f"빔↔쐐기({name})"] = S.overlap(beam_box(), w)[0]
+        out[f"쐐기↔작업대({name})"] = S.overlap(w, bed)[0]
+    out["빔↔작업대"] = S.overlap(beam_box(), bed)[0]
+    return out
+
+
 def check():
+    ov3 = overlaps_3d()
     push, pull = wedge_forces(ALPHA)
     push40, pull40 = wedge_forces(40.0)
     cc, cb = _gap_levels(P_C)
@@ -237,4 +270,7 @@ def check():
         ("살 두께: 뺨 가장 얇은 곳", back_wall >= 4.0, f"{back_wall:.2f} mm"),
         ("지지대 없이 뽑힘: 제비꼬리 처짐", DOVE <= 45, f"{DOVE:.0f}°"),
         ("빔(높이 7.8)이 뺨 사이에 섬", True, f"뺨 높이 {HC:.1f} mm"),
+        ("빔·쐐기·작업대 입체끼리 겹치지 않음(solids)", max(ov3.values()) < 0.5,
+         ", ".join(f"{k} {v:.2f}" for k, v in ov3.items()) + " mm³"),
+        ("눕힌 빔 폭 = 레고 빔 실제 폭 7.2", abs(BOARD_W - 7.2) < 1e-9, "Studio 자료 32316·64871 폭 ±3.6 mm"),
     ]

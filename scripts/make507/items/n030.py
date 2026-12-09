@@ -9,6 +9,7 @@ import numpy as np
 
 import common as CM
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 30
@@ -164,8 +165,8 @@ GUIDE = dict(
     principle="네모난 기어 두 개가 맞물려 돌아요. 한쪽을 고르게 돌려도, 다른 쪽은 모서리가 맞닿을 때 빨라지고 변이 맞닿을 때 느려져서 한 바퀴에 네 번 빨라졌다 느려져요.",
     lego=[("beam15", 1), ("axle3", 2), ("bush", 2), ("pin_free", 2, "표시")],
     steps=[
-        "15칸 빔(검정)의 3번 구멍과 9번 구멍에 3칸 축(노랑)을 하나씩 꽂아요. 두 축 사이가 48 mm(6칸)가 돼요.",
-        "사각 기어 두 개를 십자 구멍에 끼워요. 둥근 구멍(표시 구멍)은 모서리 쪽에 있어요. 표시 구멍에 마찰 없는 핀(연회색)을 꽂아 두면 도는 빠르기가 잘 보여요.",
+        "15칸 빔(검정)을 바닥에 눕혀요. 빔 구멍은 왼쪽부터 1~15번이에요. 3번 구멍과 9번 구멍에 3칸 축(노랑)을 위에서 하나씩 꽂아 아래 끝이 빔 밑면과 맞게 해요. 두 축 사이가 48 mm(6칸)가 돼요.",
+        "사각 기어 두 개를 십자 구멍에 끼워요. 둥근 구멍(표시 구멍)은 모서리 쪽에 있어요. 표시 구멍에 마찰 없는 핀(연회색)을 위로 반 나오게 꽂아 두면 도는 빠르기가 잘 보여요(아래로 나오면 빔에 걸려요).",
         "왼쪽 기어는 모서리가 오른쪽을 보게(마름모), 오른쪽 기어는 변 가운데가 왼쪽을 보게(네모) 맞대서, 왼쪽 모서리가 오른쪽 변 가운데에 맞물리게 해요.",
         "축 끝에 부시(연회색)를 끼워 기어가 빠지지 않게 해요.",
         "왼쪽 축을 고르게 돌리면서 오른쪽 기어의 핀을 봐요. 한 바퀴에 네 번 빨라졌다 느려져요.",
@@ -184,6 +185,70 @@ def placed(theta):
     g1 = affinity.rotate(g, theta, origin=(0, 0), use_radians=True)
     g2 = affinity.translate(affinity.rotate(g, pose(theta), origin=(0, 0), use_radians=True), C_D, 0)
     return g1, g2
+
+
+# ── 조립 자리(단계 그림·겹침 검사용, mm): x 오른쪽(빔 길이), y 뒤, z 위. 빔을 책상에 눕힘(밑면 z 0, 윗면 z 8) ──
+# 빔 구멍은 모두 빔 면에 수직(위아래)이라 틀 구멍 방향 검사는 필요 없다. 3칸 축은 아래 끝이 빔 밑면과 맞고,
+# 빔(8) + 기어(7.8) + 부시(8) = 23.8 이 축 24 안에 든다. 표시 핀은 기어 위로 나오게(아래로 나오면 빔에 걸림).
+BEAM_T = 8.0
+BEAM_X = [-2 * STUD + STUD * k for k in range(15)]   # 15칸 빔 구멍 1~15번 (3번 = x 0, 9번 = x 48)
+AX_X = (0.0, C_D)
+Z_GEAR = (BEAM_T, BEAM_T + T)                        # 기어 z 8 ~ 15.8
+Z_BUSH = (BEAM_T + T, BEAM_T + T + 8.0)              # 부시 z 15.8 ~ 23.8
+Z_AXLE = (0.0, 3 * STUD)                             # 3칸 축 z 0 ~ 24
+Z_PIN = BEAM_T + STUD                                # 표시 핀 가운데 z 16(아래 끝 = 기어 밑면)
+
+
+def gear_at(k, theta=0.0):
+    """k 0 = 왼쪽(3번 축, 각 θ), 1 = 오른쪽(9번 축, 각 pose(θ)) — 뽑은 자세 그대로(밑면 아래) 빔 위에 올림"""
+    m = CM.layers([(gear()[0], 0, T)])
+    ang = theta if k == 0 else pose(theta)
+    return m.rotate([0, 0, math.degrees(ang)]).translate([AX_X[k], 0, BEAM_T])
+
+
+def mark_xy(k, theta=0.0):
+    ang = theta if k == 0 else pose(theta)
+    return AX_X[k] + MARK_R * math.cos(ang), MARK_R * math.sin(ang)
+
+
+def beam_solid():
+    m = S.box((BEAM_X[0] - 3.6, -3.6, 0), (BEAM_X[-1] + 3.6, 3.6, BEAM_T))
+    for x in BEAM_X:
+        m = m - S.cylinder((x, 0, -1), (x, 0, BEAM_T + 1), 2.45)
+    return m
+
+
+def solids3d(theta=0.0):
+    out = [("15칸 빔", beam_solid())]
+    for k in (0, 1):
+        x = AX_X[k]
+        out += [(f"축{k}", S.axle((x, 0, Z_AXLE[0]), (x, 0, Z_AXLE[1]))),
+                (f"부시{k}", S.tube((x, 0, Z_BUSH[0]), (x, 0, Z_BUSH[1]), 3.6)),
+                (f"기어{k}", gear_at(k, theta))]
+        mx, my = mark_xy(k, theta)
+        out += [(f"표시 핀{k}", S.cylinder((mx, my, Z_PIN - STUD), (mx, my, Z_PIN + STUD), 2.4))]
+    return out
+
+
+ALLOWED = {("축0", "기어0"), ("축1", "기어1")}     # 십자 구멍(축을 원기둥으로 어림해 구멍 모서리에 걸림)
+
+
+def overlaps(thetas=(0.0, 0.4, 1.1)):
+    bad, worst, n = [], 0.0, 0
+    for th in thetas:
+        sol = solids3d(th)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, ma = sol[i]
+                b, mb = sol[j]
+                if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                    continue
+                v, hit = S.overlap(ma, mb)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}(θ {th:.1f}) {v:.2f} mm³")
+    return bad, worst, n
 
 
 def draw():
@@ -264,7 +329,14 @@ def check(steps=720):
         pen = min(pen, max(g2.intersection(p1.buffer(-0.8)).area, g1.intersection(p2.buffer(-0.8)).area))
     turn = F_of(2 * math.pi) / (2 * math.pi)
     tip = body.exterior.distance(Point(0, 0))
+    bad, worst, nov = overlaps()
+    stack = BEAM_T + T + 8.0
     return [
+        ("레고·출력 부품끼리 겹치지 않음(세 자세)", not bad, "; ".join(bad[:6]) if bad else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³"),
+        ("3칸 축: 빔 + 기어 + 부시가 축 안에, 아래 끝 = 빔 밑면(책상)", stack <= Z_AXLE[1] - Z_AXLE[0] + 1e-9 and Z_AXLE[0] == 0.0,
+         f"빔 8 + 기어 {T} + 부시 8 = {stack:.1f} ≤ 축 24"),
+        ("눕힌 빔 위에서 섬(무게 중심이 축 = 빔 위)", abs(AX_X[1] - BEAM_X[8]) < 1e-9 and abs(AX_X[0] - BEAM_X[2]) < 1e-9,
+         "두 기어 가운데가 빔 3번·9번 구멍 위, 빔 바닥 넓이 안"),
         ("구름 조건 r1 + r2 = 48", roll < 0.01, f"가장 큰 어긋남 {roll:.4f} mm"),
         ("한 바퀴 겹침 넓이", ov < 1e-4, f"{ov:.5f} mm²"),
         ("가장 가까운 거리(0.05~0.6)", 0.05 <= dmin and dmax <= 0.6, f"{dmin:.3f}~{dmax:.3f} mm"),

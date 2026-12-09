@@ -3,6 +3,7 @@ import math
 
 import common as CM
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 68
@@ -29,16 +30,73 @@ GUIDE = dict(
     principle="돌리는 바퀴가 한 바퀴 돌 때 홈 바퀴는 한 칸(36도)만 돌고, 나머지 동안은 잠겨서 멈춰 있어요.",
     lego=[("beam9", 1), ("axle3", 2), ("bush", 2)],
     steps=[
-        "9칸 빔의 3번 구멍과 7번 구멍에 축을 하나씩 꽂아요. 두 축 사이가 32 mm(4칸)가 돼요.",
+        "9칸 빔(검정)을 바닥에 눕혀요. 빔 구멍은 왼쪽부터 1~9번이에요. 3번 구멍과 7번 구멍에 3칸 축(노랑)을 위에서 하나씩 꽂아 아래 끝이 빔 밑면과 맞게 해요. 두 축 사이가 32 mm(4칸)가 돼요.",
         "3번 축에 한 톱니 구동 바퀴를 끼워요. 넓고 얇은 바닥판이 빔 쪽을 보게 해요.",
         "7번 축에 10홈 바퀴(지름 약 58 mm)를 끼워요. 뒷면의 볼록한 가운데가 빔 쪽을 보게 해요.",
-        "두 바퀴가 빠지지 않게 축 끝에 부시를 끼워요.",
+        "두 바퀴가 빠지지 않게 축 위 끝에 부시(연회색)를 끼워요.",
         "구동 바퀴를 천천히 돌려서, 핀이 홈에 들어가 홈 바퀴를 한 칸 밀고 나오는지 봐요.",
     ],
     ask=["구동 바퀴가 한 바퀴 돌 때 홈 바퀴는 몇 도 돌까요? 홈 바퀴가 한 바퀴 돌려면 구동 바퀴를 몇 바퀴 돌려야 할까요?",
          "홈 바퀴가 멈춰 있는 동안, 손으로 밀어도 돌아가지 않는 까닭은 무엇일까요?"],
     note="둘 다 바닥판(넓은 쪽)이 프린터 바닥에 오게 눕혀 뽑아요. 지지대는 필요 없어요.",
 )
+
+
+# ── 조립 자리(단계 그림·겹침 검사용, mm): x 오른쪽(빔 길이), y 뒤, z 위. 9칸 빔을 책상에 눕힘(밑면 z 0, 윗면 z 8) ──
+# 빔 구멍은 모두 빔 면에 수직(위아래)이라 틀 구멍 방향 검사는 필요 없다. 3칸 축은 아래 끝이 빔 밑면과 맞고,
+# 빔(8) + 바퀴(7.8) + 부시(8) = 23.8 이 축 24 안에 든다. 두 바퀴는 뽑은 자세 그대로(바닥판·볼록한 가운데가 아래 = 빔 쪽) 얹는다.
+BEAM_T = 8.0
+BEAM_X = [-2 * STUD + STUD * k for k in range(9)]    # 9칸 빔 구멍 1~9번 (3번 = x 0, 7번 = x 32)
+AX_X = (0.0, P.GV_D)
+Z_BUSH = (BEAM_T + T, BEAM_T + T + 8.0)
+Z_AXLE = (0.0, 3 * STUD)
+AL_SHOW = math.pi                                    # 그림 자세: 잠긴 자세(핀이 홈 바퀴 반대쪽)
+
+
+def driver_at(al=AL_SHOW):
+    return _driver().rotate([0, 0, math.degrees(al)]).translate([AX_X[0], 0, BEAM_T])
+
+
+def wheel_at(al=AL_SHOW):
+    be = -P.geneva_wheel_angle(al) + math.pi
+    return _wheel().rotate([0, 0, math.degrees(be)]).translate([AX_X[1], 0, BEAM_T])
+
+
+def beam_solid():
+    m = S.box((BEAM_X[0] - 3.6, -3.6, 0), (BEAM_X[-1] + 3.6, 3.6, BEAM_T))
+    for x in BEAM_X:
+        m = m - S.cylinder((x, 0, -1), (x, 0, BEAM_T + 1), 2.45)
+    return m
+
+
+def solids3d(al=AL_SHOW):
+    out = [("9칸 빔", beam_solid()), ("구동 바퀴", driver_at(al)), ("홈 바퀴", wheel_at(al))]
+    for k in (0, 1):
+        x = AX_X[k]
+        out += [(f"축{k}", S.axle((x, 0, Z_AXLE[0]), (x, 0, Z_AXLE[1]))),
+                (f"부시{k}", S.tube((x, 0, Z_BUSH[0]), (x, 0, Z_BUSH[1]), 3.6))]
+    return out
+
+
+ALLOWED = {("축0", "구동 바퀴"), ("축1", "홈 바퀴")}     # 십자 구멍(축을 원기둥으로 어림해 구멍 모서리에 걸림)
+
+
+def overlaps(als=(AL_SHOW, 0.0, 0.5, -0.9)):
+    bad, worst, n = [], 0.0, 0
+    for al in als:
+        sol = solids3d(al)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, ma = sol[i]
+                b, mb = sol[j]
+                if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                    continue
+                v, hit = S.overlap(ma, mb)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}(각 {math.degrees(al):.0f}°) {v:.2f} mm³")
+    return bad, worst, n
 
 
 def draw():
@@ -158,7 +216,12 @@ def check(steps=720):
     ch = P.cross_hole()
     filled = wheel.union(ch)
     w_wall = min([filled.exterior.distance(ch)] + [Polygon(r).exterior.distance(ch) for r in filled.interiors])
+    bad, worst, nov = overlaps()
+    stack = BEAM_T + T + 8.0
     return [
+        ("레고·출력 부품끼리 겹치지 않음(네 자세, 바닥판 ↔ 홈 바퀴 층 포함)", not bad, "; ".join(bad[:6]) if bad else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³"),
+        ("3칸 축: 빔 + 바퀴 + 부시가 축 안에, 아래 끝 = 빔 밑면(책상)", stack <= Z_AXLE[1] - Z_AXLE[0] + 1e-9 and abs(AX_X[1] - BEAM_X[6]) < 1e-9,
+         f"빔 8 + 바퀴 {T} + 부시 8 = {stack:.1f} ≤ 축 24, 홈 바퀴 축 = 빔 7번 구멍"),
         ("한 바퀴 겹침 넓이(구동 축 포함)", ov < 1e-4, f"{ov:.5f} mm²"),
         ("홈 바퀴~구동 축 중심(축 반지름 2.56 보다 커야)", dist_ax > AXLE_R, f"{dist_ax:.2f} mm"),
         ("잠긴 구간 헐거움(±2° 안)", worst <= 2.0, f"최대 ±{worst:.2f}°, 한가운데 ±{prof[-1][1]:.2f}°"),

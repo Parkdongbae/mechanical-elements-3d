@@ -10,6 +10,7 @@ from functools import lru_cache
 import manifold3d as mf
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -39,12 +40,28 @@ TH_C = math.radians(15.0)         # 이골이 아래(살 쪽)를 보는 피니�
 CAP_EXT = 1.0                     # 바깥 테를 끝 살에서 틈 쪽으로 더 늘인 길이
 
 # 받침: 15칸 빔을 세로로, 아래부터 1~15번. 바퀴 축 = HW 번, 받침 토막 = HB·HB+1 번(바퀴 중심 아래)
-HW, HB = 15, 4
+# (2026-12-10 3D 로 옮기며 고침:
+#  ① 15칸 빔은 혼자 끝으로 서지 못한다 → 5×7 틀을 눕혀 바닥으로 쓰고, 틀 뒤 짧은 변(윗변) 2·4번 옆 구멍(앞뒤로 뚫림)에 핀 둘로 T 빔(검정)의
+#     가로대를 달아 기둥을 위로 세운 뒤, 15칸 빔 1·2번을 T 빔 기둥 구멍 둘에 핀으로 단다(031 의 T 빔과 같은 방법). 바퀴·피니언은 틀 위에 온다.
+#  ② 피니언 축이 아래로 빠졌다: 피니언 밑 부시가 받침 토막 윗면에서 7 mm 떠 있었다(토막이 빔 4·5번). 토막을 빔 5·6번으로 올리고
+#     토막 윗면 살을 6 → 5 mm 로 줄여 부시가 토막 윗면에 얹히게 했다(받침 토막 모양이 바뀜, 높이 20 → 19).
+#  ④ 받침 토막 홈의 앞 끝 45° 지붕이 피니언 축(Ø4.8)을 앞면 물림 자리까지 못 가게 막았고(0.6 mm 모자람), 뒤 끝은 0.4 mm 더 들어갔다.
+#     홈 뒤 끝을 「물림 자리 − 2.5」, 지붕 꼭짓점을 「물림 자리 + 2.5·√2」로 고쳐 축 가운데가 두 물림 자리에서 0.1 mm 안에 멈추게 했다.
+#  ③ 준비물 부시가 5개로 적혀 있었는데 바퀴 축 5개 + 피니언 축 1개 = 6개.)
+HW, HB = 15, 5
 ZW = RA + RP + 1.0                # 바퀴 가운데 면(빔 앞면에서) 27
 SLOT_W = 5.6
 GB_W = 14.0                       # 받침 토막 폭(x)
-GB_Y = ((HB - HW) * STUD - 6.0, (HB + 1 - HW) * STUD + 6.0)   # 받침 토막 y 범위(바퀴 중심 기준)
+GB_TOP = 5.0                      # 받침 토막 윗면 살(위 핀 구멍 가운데에서)
+GB_Y = ((HB - HW) * STUD - 6.0, (HB + 1 - HW) * STUD + GB_TOP)   # 받침 토막 y 범위(바퀴 중심 기준) −86 ~ −67
+SLOT_Z0 = ZW - RP - 2.5                       # 홈 뒤 끝(축 가운데가 뒷면 물림 자리 − 0.1 에서 멈춤)
+SLOT_APEX = ZW + RP + 2.5 * math.sqrt(2.0)    # 홈 앞 끝 45° 지붕 꼭짓점(축 가운데가 앞면 물림 자리 + 0.1 에서 멈춤)
 GB_Z = ZW + RP + SLOT_W / 2 + 3.0  # 받침 토막 앞면(빔 앞면에서)
+PIN_AX_TOP = -RM - PW / 2 + PW    # 피니언 축 위 끝 = 피니언 윗면 −53
+PIN_AX = (PIN_AX_TOP - 7 * STUD, PIN_AX_TOP)   # 피니언 축(7칸) y −109 ~ −53
+PB_Y = (GB_Y[1], GB_Y[1] + STUD)  # 피니언 밑 부시: 토막 윗면에 얹힘 −67 ~ −59
+G20_Y = (GB_Y[0] - 1.0 - STUD, GB_Y[0] - 1.0)   # 20이 기어 손잡이: 토막 밑 1 mm 아래 −95 ~ −87
+WAX = (-2 * STUD, 5 * STUD)      # 바퀴 축(7칸) z −16 ~ 40 (부시 → 빔 → 부시 3개 → 바퀴 → 부시)
 
 
 def slices():
@@ -187,7 +204,7 @@ def guide_solid():
         h = mf.Manifold.cylinder(11.0, P.PIN_D / 2, P.PIN_D / 2, 48).translate((0, y, -1))
         holes = h if holes is None else holes + h
     # 홈: x 너비 SLOT_W, z 범위 ZW−RP−s/2 ~ ZW+RP+s/2, y 로 뚫림. 단면(x, z)에 위쪽 지붕 45°
-    z0, z1 = ZW - RP - SLOT_W / 2, ZW + RP + SLOT_W / 2
+    z0, z1 = SLOT_Z0, SLOT_APEX
     sec = Polygon([(-SLOT_W / 2, z0), (SLOT_W / 2, z0), (SLOT_W / 2, z1 - SLOT_W / 2), (0, z1), (-SLOT_W / 2, z1 - SLOT_W / 2)])
     slot = CM.cross_section(sec).extrude(GB_Y[1] - GB_Y[0] + 2)
     slot = slot.transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, 1, 0]], (0, GB_Y[0] - 1, 0)))
@@ -196,8 +213,109 @@ def guide_solid():
 
 def guide_top():
     """위에서 본 받침 토막(x, z) — 그림용"""
-    z0, z1 = ZW - RP - SLOT_W / 2, ZW + RP + SLOT_W / 2
+    z0, z1 = SLOT_Z0, SLOT_APEX
     return box(-GB_W / 2, 0, GB_W / 2, GB_Z).difference(LineString([(0, z0 + SLOT_W / 2), (0, z1 - SLOT_W / 2)]).buffer(SLOT_W / 2, 24))
+
+
+# ── 3D 조립 자리 ─────────────────────────────────────
+# 바퀴 좌표(위 그림들): x 오른쪽, y 위(바퀴 가운데 0), z 앞(빔 앞면 0). 세상(단계 그림·겹침 검사): x 오른쪽, y 뒤, z 위.
+# 눕힌 5×7 틀(x 0~32, y 0~48, 윗면 z 0) 뒤 짧은 변(윗변) 뒤에 T 빔(y 52~60), 그 뒤에 15칸 빔(y 60~68, x 16). 15칸 빔 1번 = z 4.
+FRAME = H.Frame("frame5x7")
+X0, YB = 16.0, 60.0               # 15칸 빔 x, 앞면 y
+Z15 = 4.0 + (HW - 1) * STUD       # 15칸 빔 15번(바퀴 축) 높이 116
+T_PINS = (2, 4)                   # 틀 윗변 2·4번 옆 구멍 = T 빔 가로대 양 끝
+RW = np.array([[1.0, 0, 0], [0, 0, -1.0], [0, 1.0, 0]])   # 바퀴 좌표 → 세상 돌림(x → x, y → z, z → −y), 거울 아님
+
+
+def to_world(p):
+    """바퀴 좌표 (x, y, z) → 세상"""
+    return (p[0] + X0, YB - p[2], p[1] + Z15)
+
+
+def _world_m(m):
+    return m.transform([[*RW[0], X0], [*RW[1], YB], [*RW[2], Z15]])
+
+
+PSI_SHOW = -DA * (NST // 2)       # 그림 자세: 가운데 살(25번)이 6시
+
+
+def wheel_at(psi=PSI_SHOW):
+    """바퀴(뽑은 자세: 뒷면 z 0)를 바퀴 좌표 z = ZW − HZ 부터, 축 둘레 psi 돌려 세상에"""
+    return _world_m(wheel_solid().rotate((0, 0, math.degrees(psi))).translate((0, 0, ZW - HZ)))
+
+
+def pinion_at(front=True):
+    """피니언(뽑은 자세: 두께 z = 바퀴 좌표 y): 6시 살 가운데를 앞면(front)·뒷면에서 무는 자세(run_pose, a = 0)"""
+    u, zc, th = run_pose(RM, 0.0, front)
+    m = CM.layers([(pinion_plan(), 0, PW)]).rotate((0, 0, -math.degrees(th)))   # 뽑은 면 (x, y) → (t, z) 는 뒤집힘이라 각도 부호가 바뀜
+    m = m.transform([[1, 0, 0, u], [0, 0, 1, -RM - PW / 2], [0, -1, 0, ZW + zc]])
+    return _world_m(m)
+
+
+def guide_at():
+    """받침 토막: 뽑은 자세 좌표가 곧 바퀴 좌표(뒷면 = 빔 앞면 z 0)"""
+    return _world_m(guide_solid())
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: T 빔 가로대 핀(윗변 2·4번 옆 구멍, 앞뒤 방향)"""
+    return [(f"T 빔 핀 윗변 {n}번", ("윗변", n), "y") for n in T_PINS]
+
+
+def solids3d(front=True):
+    import solids as S
+    W = to_world
+    zp = ZW + (RP if front else -RP)
+    out = [("틀", S.frame(FRAME))]
+    tb = S.box((X0 - 11.6, 52, -7.6), (X0 + 11.6, 60, -0.4)) + S.box((X0 - 3.6, 52, -4), (X0 + 3.6, 60, 15.6))
+    for x, z in ((X0 - 8, -4), (X0, -4), (X0 + 8, -4), (X0, 4), (X0, 12)):
+        tb = tb - S.cylinder((x, 51, z), (x, 61, z), 2.45, 24)
+    out.append(("T 빔", tb))
+    bm = S.box((X0 - 3.6, YB, 0.0), (X0 + 3.6, YB + 8, Z15 + 4))
+    for k in range(HW):
+        bm = bm - S.cylinder((X0, YB - 1, 4 + 8 * k), (X0, YB + 9, 4 + 8 * k), 2.45, 24)
+    out.append(("15칸 빔", bm))
+    for n in T_PINS:
+        c = FRAME.hole("윗변", n)
+        out.append((f"T 빔 핀 {n}번", S.axle((c[0], 44, c[2]), (c[0], 60, c[2]))))
+    for z in (4.0, 12.0):
+        out.append((f"기둥 핀 z{z:.0f}", S.axle((X0, 52, z), (X0, 68, z))))
+    for k in (HB, HB + 1):
+        z = 4 + 8 * (k - 1)
+        out.append((f"토막 핀 {k}번", S.axle((X0, 52, z), (X0, 68, z))))
+    out += [("바퀴 축", S.axle(W((0, 0, WAX[0])), W((0, 0, WAX[1])))),
+            ("부시 빔 뒤", S.tube(W((0, 0, -2 * STUD)), W((0, 0, -STUD)), 3.6))]
+    for k in range(3):
+        out.append((f"부시 {k + 1}", S.tube(W((0, 0, STUD * k)), W((0, 0, STUD * (k + 1))), 3.6)))
+    z_hub1 = ZW - HZ + T_HUB
+    out += [("부시 바퀴 앞", S.tube(W((0, 0, z_hub1)), W((0, 0, z_hub1 + STUD)), 3.6)),
+            ("바퀴", wheel_at()), ("받침 토막", guide_at()),
+            ("피니언 축", S.axle(W((0, PIN_AX[0], zp)), W((0, PIN_AX[1], zp)))),
+            ("피니언 부시", S.tube(W((0, PB_Y[0], zp)), W((0, PB_Y[1], zp)), 3.6)),
+            ("20이 기어", S.tube(W((0, G20_Y[0], zp)), W((0, G20_Y[1], zp)), 8.75)),
+            ("피니언", pinion_at(front))]
+    return out
+
+
+ALLOW = {("바퀴", "피니언"), ("피니언 축", "피니언"), ("바퀴 축", "바퀴")}   # 이 물림(단면 검사로 따로 봄) / 십자 구멍
+
+
+def overlaps():
+    import solids as S
+    bad, worst, n = [], 0.0, 0
+    for front in (True, False):
+        sol = solids3d(front)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, b = sol[i][0], sol[j][0]
+                if (a, b) in ALLOW or (b, a) in ALLOW:
+                    continue
+                v, hit = S.overlap(sol[i][1], sol[j][1])
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}({'앞' if front else '뒤'}면 물림) {v:.2f} mm³")
+    return bad, worst, n
 
 
 PARTS = [
@@ -232,12 +350,16 @@ GUIDE = dict(
     principle="피니언은 한 방향으로만 돌아요. 바퀴의 살은 두 테 사이에 떠 있어서 앞에서도 뒤에서도 물 수 있어요. 피니언이 앞면 살을 물면 바퀴가 한쪽으로 돌다가, "
               "살 줄이 끊긴 틈에 오면 끝 살을 이골에 낀 채 그 둘레를 반 바퀴 돌아 뒷면으로 넘어가요. 그러면 바퀴가 반대로 돌아요. "
               "피니언 축은 받침 토막의 앞뒤 홈 속에서만 움직이고, 홈의 두 끝이 피니언을 살에 붙여 둬요.",
-    lego=[("beam15", 1, "세로 받침"), ("axle7", 2, "바퀴 축 1 · 피니언 축 1"), ("bush", 5), ("pin", 2), ("gear20", 1, "손잡이")],
+    lego=[("frame5x7", 1, "바닥(눕힘)"), ("tbeam_dark", 1, "15칸 빔을 세우는 다리"), ("beam15", 1, "세로 받침"),
+          ("axle7", 2, "바퀴 축 1 · 피니언 축 1"), ("bush", 6, "바퀴 축 5 · 피니언 축 1"), ("pin", 6, "틀 ↔ T 빔 2 · T 빔 ↔ 15칸 빔 2 · 받침 토막 2"),
+          ("gear20", 1, "손잡이")],
     steps=[
-        f"15칸 빔(검정)을 세로로 세워요. 아래부터 1~15번 구멍이에요. {HW}번 구멍이 바퀴 축, {HB}번·{HB + 1}번 구멍이 받침 토막 자리예요.",
-        f"받침 토막의 뒷면(핀 구멍 둘) 을 빔 {HB}번·{HB + 1}번 구멍 앞에 대고 핀(검정) 두 개로 달아요. 앞뒤로 긴 홈이 위아래로 뚫려 있어야 해요.",
+        "5×7 틀(검정)을 탁자에 눕혀요. 뒤 짧은 변(윗변) 2번·4번(앞뒤로 뚫린 옆 구멍)에 핀(검정)을 앞에서 꽂아 반이 뒤로 나오게 하고, "
+        "T 빔(검정)의 가로대 양 끝 구멍을 끼워 기둥이 위로 서게 해요. T 빔 기둥 구멍 둘에 핀을 앞에서 꽂아 반이 뒤로 나오게 해요.",
+        f"15칸 빔(검정)을 세로로 세워 1번·2번 구멍(아래부터 센 번호)을 T 빔 기둥의 두 핀에 끼워요. {HW}번 구멍이 바퀴 축, {HB}번·{HB + 1}번 구멍이 받침 토막 자리예요.",
+        f"받침 토막의 뒷면(핀 구멍 둘)을 빔 {HB}번·{HB + 1}번 구멍 앞에 대고 핀(검정) 두 개로 달아요. 앞뒤로 긴 홈이 위아래로 뚫려 있어야 해요.",
         f"7칸 축(노랑)을 뒤에서 부시 → 빔 {HW}번 구멍 → 부시 3개 → 바퀴(허브가 앞) → 부시 순으로 꽂아요. 바퀴 가운데 면이 빔에서 {ZW:.0f} mm 앞에 와요.",
-        "다른 7칸 축을 위에서 피니언 → 부시 → 받침 토막의 홈 순으로 꽂고, 토막 아래에 20이 기어 손잡이를 끼워요. 피니언을 바퀴 6시 자리 살에 앞쪽에서 물려요.",
+        "다른 7칸 축을 위에서 피니언 → 부시 → 받침 토막의 홈 순으로 꽂아 부시가 토막 윗면에 얹히게 하고, 토막 바로 아래에 20이 기어 손잡이를 끼워요. 피니언을 바퀴 6시 자리 살에 앞쪽에서 물려요.",
         "손잡이를 한 방향으로 돌려요. 피니언이 틈에 오면 끝 살을 돌아 뒤로 넘어가고 바퀴가 거꾸로 도는 것을 봐요.",
     ],
     ask=["피니언이 끝 살을 돌아 넘어가는 동안 바퀴는 어떻게 움직이나요? 피니언 축은 홈의 어디에서 어디로 가나요?",
@@ -325,6 +447,10 @@ def draw():
     g, pts = beam(15, 0, (1 - HW) * STUD, 90)
     f.lego(g, "beam15", 0.5, 0.9, dash="4 2")
     hole_numbers(f, pts, dx=-7, dy=-1.2, every=5)
+    y1 = (1 - HW) * STUD                                   # 15칸 빔 1번
+    f.lego(box(-X0 - 4, y1 - 12, 32 - X0 + 4, y1 - 4), "frame5x7", 0.5, 0.9, dash="4 2")
+    f.lego(unary_union([box(-11.6, y1 - 11.6, 11.6, y1 - 4.4), box(-3.6, y1 - 8, 3.6, y1 + 11.6)]), "tbeam_dark", 0.6, 0.9, dash="4 2")
+    f.label(-X0 - 4, y1 - 8, -60, y1 - 4, "눕힌 5×7 틀 + T 빔(15칸 빔을 세움)", "end")
     psi, zp, _ = state(2 * math.pi + TURN_RUN + math.pi + TURN_RUN * 0.3)
     f.printed(rot(wheel_front(), math.degrees(psi)), 0.9)
     f.axle(0, 0, 0, key="axle7")
@@ -357,7 +483,8 @@ def draw():
     f.text(ZW + RP + 16, py0 - 3, f"피니언 앞뒤 {2 * RP:.0f} mm", "s", "start")
     f.text(ZW, R_OUT[1] + 6, "바퀴(옆)", "s")
     f.text(-T / 2, (15 - HW) * STUD + 10, "빔", "s")
-    y = notes(f, oy + sc * ((HW - 1) * STUD + 6) + 16, [
+    y = notes(f, oy + sc * ((HW - 1) * STUD + 14) + 16, [
+        f"바닥: 눕힌 5×7 틀 윗변 2·4번 옆 구멍에 핀으로 T 빔 가로대, T 빔 기둥 구멍 둘에 15칸 빔 1·2번(핀 둘).",
         f"층(뒤 → 앞): 15칸 빔 → 부시 3개 → 바퀴(가운데 면이 빔 앞 {ZW:.0f} mm) → 부시. 받침 토막은 빔 {HB}번·{HB + 1}번 앞, 피니언은 바퀴 6시.",
         "피니언 축은 위에서 피니언 → 부시 → 받침 토막 홈 → 손잡이. 부시가 토막 윗면에 얹혀 피니언 높이를 정해요.",
         "옆모습의 실선 피니언 = 앞면 물림, 점선 = 뒷면 물림. 끝 살에서 이 둘 사이를 반 바퀴 돌며 넘어가요.",
@@ -418,6 +545,9 @@ def check():
     w_st = min(stave_sec(r).intersection(LineString([(-20, 0), (20, 0)])).length for r in rs)
     w_end = min(stave_sec(r, 1).intersection(LineString([(-20, 0), (20, 0)])).length for r in rs)
     pin_back = ZW - RP - RA
+    bad_ov, worst, nov = overlaps()
+    stop_b = SLOT_Z0 + 2.4                              # 평평한 뒤 끝
+    stop_f = SLOT_APEX - 2.4 * math.sqrt(2.0)           # 90° 지붕 안에 반지름 2.4 원이 닿는 곳
     return [
         ("달릴 때(앞·뒤, 피니언 폭 전체 단면) 피니언 ↔ 살 겹침 없음", ov_run < 1e-4, f"겹친 넓이 최대 {ov_run:.5f} mm², 가장 가까운 거리 {g_run:.2f} mm"),
         ("넘어갈 때 끝 살 둘레를 돌아도 겹침 없음", ov_tr < 1e-4, f"겹친 넓이 최대 {ov_tr:.5f} mm², 끝 살·이웃 살까지 {g_tr:.2f} mm, 맞은편 끝 살까지 {far:.1f} mm"),
@@ -429,4 +559,19 @@ def check():
         ("살 굵기(가운데 면에서)", w_st >= 1.8 and w_end >= 1.6 and thin, f"보통 살 {w_st:.2f} mm 이상, 끝 살 {w_end:.2f} mm 이상(반지름 {rs[0]:.0f}~{rs[-1]:.0f})"),
         ("피니언 뒤쪽 끝 ↔ 빔 앞면 / 받침 토막 홈 끝 = 물림 자리", pin_back >= 0.5, f"{pin_back:.1f} mm / 홈 z {ZW - RP:.0f}~{ZW + RP:.0f} (바퀴 가운데 면 {ZW:.0f} ± {RP:.0f})"),
         ("살 자리 수·틈", NST + NGAP - 1 == NPOS, f"{NPOS}칸 가운데 살 {NST}개, 틈 {NGAP}칸({math.degrees(NGAP * DA):.0f}°)"),
+        FRAME.check_row(inserts()),
+        ("틀·T 빔·15칸 빔·핀·축·부시·바퀴·받침 토막·피니언·손잡이끼리 겹치지 않음(앞면·뒷면 물림)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³ (바퀴 ↔ 피니언 이 물림은 위 단면 검사)"),
+        ("피니언 축이 빠지지 않음: 피니언 밑 부시가 받침 토막 윗면에 얹힘 / 20이 기어가 토막 바로 밑", abs(PB_Y[0] - GB_Y[1]) < 1e-9 and abs(PB_Y[1] - (-RM - PW / 2)) < 1e-9 and 0 < GB_Y[0] - G20_Y[1] <= 1.5,
+         f"부시 y {PB_Y[0]:.0f} ~ {PB_Y[1]:.0f}(토막 윗면 {GB_Y[1]:.0f}, 피니언 아랫면 {-RM - PW / 2:.0f}), 기어 윗면 ~ 토막 {GB_Y[0] - G20_Y[1]:.1f} mm"),
+        ("피니언 축(7칸) 길이: 20이 기어 ~ 피니언 윗면", PIN_AX[0] <= G20_Y[0] and abs(PIN_AX[1] - PIN_AX[0] - 7 * STUD) < 1e-9,
+         f"축 y {PIN_AX[0]:.0f} ~ {PIN_AX[1]:.0f}, 기어 {G20_Y[0]:.0f} ~ {G20_Y[1]:.0f}"),
+        ("받침 토막 윗면 살(핀 구멍 둘레) / 홈 앞 끝 ~ 토막 앞면", GB_TOP - P.PIN_D / 2 >= 2.0 and GB_Z - SLOT_APEX >= 2.0,
+         f"{GB_TOP - P.PIN_D / 2:.2f} / {GB_Z - SLOT_APEX:.2f} mm"),
+        ("받침 토막 홈 두 끝 = 물림 자리(축 Ø4.8 가 멈추는 곳)", abs(stop_b - (ZW - RP)) <= 0.15 and abs(stop_f - (ZW + RP)) <= 0.15,
+         f"뒤 {stop_b:.2f} / 앞 {stop_f:.2f} (물림 자리 {ZW - RP:.0f} / {ZW + RP:.0f}, 피니언 틈 {CLR})"),
+        ("바퀴 축(7칸): 부시 + 빔 + 부시 3개 + 허브 + 부시", abs(WAX[1] - WAX[0] - 7 * STUD) < 1e-9 and WAX[1] >= ZW - HZ + T_HUB + 7.0,
+         f"축 z {WAX[0]:.0f} ~ {WAX[1]:.0f}, 허브 앞면 {ZW - HZ + T_HUB:.1f} (앞 부시가 축에 {WAX[1] - (ZW - HZ + T_HUB):.1f} mm 물림)"),
+        ("섬: 눕힌 5×7 틀 + T 빔 가로대가 바닥, 바퀴·피니언 무게중심이 그 안", 0 <= X0 <= 32 and -4 <= YB - ZW <= 60,
+         f"바퀴 가운데 x {X0:.0f}, y {YB - ZW:.0f} (바닥 x −4~36, y −4~60), 15칸 빔은 T 빔 기둥 구멍 둘에 핀 둘로 단단히"),
     ]

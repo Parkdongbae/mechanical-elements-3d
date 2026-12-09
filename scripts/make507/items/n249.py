@@ -3,11 +3,14 @@
 # 크기: 공 바깥 반지름 16(설계표 0.6786 → 1 = 23.6 mm), 소켓 안 16.25(틈 0.25), 소켓 바깥 18.75, 위 구멍 반지름 12.9, 볼트 자리 ±24(= 3칸).
 # 뽑기(지지대 없음): 공+위 관은 세워서 한 번에 — 공 겉면은 위에서 위도 −45° 까지 구면, 그 아래는 45° 원뿔. 속은 적도 위가 45° 깔때기.
 #   소켓 위쪽은 적도 면을 바닥에, 소켓 아래쪽(+아래 관·받침판)은 받침판을 바닥에 세워서. 귀 밑은 45° 버팀.
-# 볼트 대신 레고 핀 2개가 두 귀를 꿴다. 받침판은 핀 2개로 5×7 틀(눕힘) 짧은 변 1·5번에, 아래 관 구멍은 3번 구멍 위.
+# 볼트 대신 레고 핀 2개가 두 귀를 꿴다. 받침판은 핀 2개로 5×7 틀(눕힘) 왼변 1·5번에, 아래 관 구멍은 왼변 3번 구멍 위.
+# (2026-12-10 3D 로 옮기며 고침: 전에는 받침판을 짧은 변 1·5번에 달아 아래 관 구멍이 아랫변 3번 위에 왔는데, 그 구멍은 앞뒤로 뚫린 옆 구멍이라
+#  끈이 틀을 위아래로 지나갈 수 없었다. 이음 전체를 z 둘레로 90° 돌려 긴 변(왼변) 1·3·5번 — 모두 위아래로 뚫린 구멍 — 을 쓴다.)
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -32,6 +35,11 @@ EAR_END = EAR_X + 5.0
 FL_PINS = 2 * STUD        # 받침판 핀(±16)
 BETA_MAX = 16.0           # 설계표의 흔드는 폭
 S45 = math.sqrt(0.5)
+# 조립 자리(틀 좌표 mm: x 오른쪽, y 뒤, z 위, 틀 윗면 z 0): 이음 가운데 축 = 왼변 3번 (0, 16), 받침판 아랫면이 틀 윗면에 닿음.
+# 부품을 만든 좌표(가로 x, 깊이 y, 높이 z, 공 가운데 원점)를 z 둘레로 90° 돌려 놓으므로 받침판 핀·귀 핀이 y 방향(왼변을 따라)으로 늘어선다.
+FRAME = H.Frame("frame5x7")
+CEN = (0.0, 16.0)
+BALL_Z = -Y_FL0           # 공 가운데 높이 36
 
 
 def _arc(r, y0, y1, n=40):
@@ -128,6 +136,53 @@ def ball_at(beta):
     return ball().rotate((0, -beta, 0))
 
 
+def placed(m):
+    """부품 좌표(공 가운데 원점) → 틀 좌표 조립 자리(z 둘레 90°, 왼변 3번 위)"""
+    return m.rotate((0, 0, 90)).translate((CEN[0], CEN[1], BALL_Z))
+
+
+def world_xy(x):
+    """부품 좌표 가로 x(핀 자리) → 틀 좌표 (x, y)"""
+    return (CEN[0], CEN[1] + x)
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: 받침판 핀 2개(세로)"""
+    return [("받침판 핀 왼변 1번", ("왼변", 1), "z"), ("받침판 핀 왼변 5번", ("왼변", 5), "z")]
+
+
+def solids3d(beta=0.0):
+    import solids as S
+    out = [("틀", S.frame(FRAME)), ("공 + 위 관", placed(ball_at(beta))), ("소켓 위쪽", placed(upper())), ("소켓 아래쪽", placed(lower()))]
+    for x in (-FL_PINS, FL_PINS):
+        px, py = world_xy(x)
+        out.append((f"받침판 핀 {x:+.0f}", S.axle((px, py, -H.THICK), (px, py, H.THICK))))
+    for x in (-EAR_X, EAR_X):
+        px, py = world_xy(x)
+        out.append((f"귀 핀 {x:+.0f}", S.axle((px, py, BALL_Z - EAR_T), (px, py, BALL_Z + EAR_T))))
+    return out
+
+
+def overlaps():
+    import solids as S
+    bad, worst, n = [], 0.0, 0
+    for b in (0.0, BETA_MAX):
+        sol = solids3d(b)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                v, hit = S.overlap(sol[i][1], sol[j][1])
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{sol[i][0]}↔{sol[j][0]} {v:.2f} mm³")
+    return bad, worst, n
+
+
+def string_hole_ok():
+    """아래 관 구멍 바로 밑이 틀의 위아래로 뚫린 구멍인가"""
+    return FRAME.dir_at(CEN) == "z" and all(FRAME.dir_at(world_xy(x)) == "z" for x in (-FL_PINS, FL_PINS))
+
+
 PARTS = [
     dict(file="249-ball-pipe.stl", label="속 빈 공 + 위 관(세워 뽑기)", count=1,
          make=lambda: ball().translate((0, 0, -Y_CUT)), probe=[]),
@@ -143,11 +198,11 @@ GUIDE = dict(
     lego=[("frame5x7", 1, "받침(눕힘)"), ("pin", 4, "귀 2개 + 받침판 2개")],
     buy=[("끈", "30 cm(관 속 길 확인용)")],
     steps=[
-        "5×7 틀(검정)을 눕혀 놓고 짧은 변 구멍을 1~5번이라고 해요. 1번과 5번에 아래에서 검정 핀을 꽂아요.",
-        "소켓 아래쪽의 받침판 구멍 2개를 그 핀에 끼워 눌러요. 아래 관 구멍이 3번 구멍 바로 위에 와요.",
+        "5×7 틀(검정)을 눕혀 놓고 긴 변(왼변) 구멍을 앞쪽부터 1~7번이라고 해요. 왼변 1번과 5번(위아래로 뚫린 구멍)에 아래에서 검정 핀을 꽂아요.",
+        "소켓 아래쪽의 받침판 구멍 2개를 그 핀에 끼워 눌러요. 아래 관 구멍이 왼변 3번 구멍(위아래로 뚫린 구멍) 바로 위에 와요.",
         "공 + 위 관을 소켓 아래쪽 그릇에 얹고, 소켓 위쪽을 위 관에 꿰어 내려 공을 덮어요. 위·아래 귀 구멍을 맞춰요.",
         "검정 핀 2개를 위에서 귀 구멍에 끝까지 꽂아 두 쪽을 죄어요(책의 볼트 노릇).",
-        "위 관을 좌우로 기울이며 끈을 위 관 끝에서 넣어 틀 아래 3번 구멍으로 나오는지 봐요.",
+        "위 관을 기울이며 끈을 위 관 끝에서 넣어 틀 아래 왼변 3번 구멍으로 나오는지 봐요.",
     ],
     ask=["위 관을 많이 기울이면 무엇이 먼저 닿을까요? 소켓 위 구멍을 더 좁게 만들면 어떻게 될까요?",
          "공 아래 구멍이 작으면 위 관을 기울였을 때 관 속 길이 어떻게 될까요?"],
@@ -217,6 +272,7 @@ def check():
     wall_fl = R_FL - FL_PINS - P.PIN_D / 2
     funnel = 45.0
     lat_up = math.degrees(math.asin(math.sqrt(RS * RS - R_HOLE * R_HOLE) / RS))
+    bad_ov, worst, nov = overlaps()
     return [
         ("공이 빠지지 않음: 위 구멍 반지름 < 공 반지름, 소켓이 공 적도 위·아래를 감쌈", R_HOLE < RB - 2.0,
          f"위 구멍 {R_HOLE} < 공 {RB} mm(위 쪽은 적도 ~ 위도 {lat_up:.1f}°, 아래 쪽은 적도 ~ 아래 관까지)"),
@@ -231,6 +287,11 @@ def check():
         ("지지대 없이 뽑힘: 공 겉면·속 깔때기 / 소켓 위쪽 안 구면 / 아래쪽 원뿔·귀 버팀", lat_up <= 45 and funnel <= 45,
          f"45°·{funnel:.0f}° / {lat_up:.1f}° / 45°·45°"),
         ("핀 길이: 위 귀 + 아래 귀 = 핀(16)", abs(2 * EAR_T - 15.6) < 0.05, f"{EAR_T} + {EAR_T} mm"),
+        FRAME.check_row(inserts()),
+        ("끈 길: 아래 관 구멍 밑 = 왼변 3번(위아래로 뚫린 구멍), 받침판 핀 = 왼변 1·5번", string_hole_ok(),
+         f"관 축 {CEN} 의 틀 구멍 방향 {FRAME.dir_at(CEN)}"),
+        ("틀·공·소켓·핀끼리 겹치지 않음(곧게·{:.0f}° 기울여)".format(BETA_MAX), not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
     ]
 
 
@@ -289,16 +350,16 @@ def draw():
     out.append(f.save("249-parts.svg", "249 관용 볼 앤드 소켓 이음 부품 그림"))
 
     f = Fig(880, 640)
-    f.text(20, 32, "249 조립 — 5×7 틀(눕힘) 짧은 변 1·5번에 받침판, 귀 2개에 핀. 파란 점선 = 관 속 길", "h", "start", px=True)
+    f.text(20, 32, "249 조립 — 5×7 틀(눕힘) 왼변 1·5번에 받침판, 귀 2개에 핀. 옆에서 본 단면, 파란 점선 = 관 속 길", "h", "start", px=True)
     for i, (b, t) in enumerate(((BETA_MAX, f"위 관을 왼쪽으로 {BETA_MAX:.0f}°"), (0.0, "곧게"), (-BETA_MAX, f"오른쪽으로 {BETA_MAX:.0f}°"))):
         f.at(150 + 290 * i, 220, 3.6)
         _scene(f, b, t)
     f.at(150, 220, 3.6)
     f.label(-EAR_X, EAR_T + 0.5, -22, 44, "핀(볼트 대신)", "middle", cls="s")
     f.at(440, 220, 3.6)
-    f.label(FL_PINS, Y_FL0 - T / 2, 30, -50, "5×7 틀(눕힘) 짧은 변 5번", "start", cls="s")
+    f.label(FL_PINS, Y_FL0 - T / 2, 30, -50, "5×7 틀(눕힘) 왼변 5번", "start", cls="s")
     y = notes(f, 460, [
-        "1) 5×7 틀을 눕혀 짧은 변 1·5번에 아래에서 핀.  2) 소켓 아래쪽 받침판을 그 핀에 끼워요(아래 관 구멍 = 3번 구멍 위).",
+        "1) 5×7 틀을 눕혀 왼변 1·5번에 아래에서 핀.  2) 소켓 아래쪽 받침판을 그 핀에 끼워요(아래 관 구멍 = 왼변 3번 구멍 위).",
         "3) 공 + 위 관을 그릇에 얹고 소켓 위쪽을 위 관에 꿰어 덮어요.  4) 핀 2개를 위에서 귀 구멍에 꽂아 죄어요.",
         "위 관을 기울여도 공 아래 구멍(지름 15)이 아래 관 구멍(지름 8.1)을 덮어서 끈이 막힘 없이 지나가요.",
     ])

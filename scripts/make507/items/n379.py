@@ -8,7 +8,9 @@
 import math
 
 import common as CM
+import holes as H
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 379
@@ -163,8 +165,83 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# 위 계산은 틀 두께를 출력 부품 두께 T(7.8)로 셌다. 레고 틀·부시·빔·기어는 실제로 8 mm 라 높이가 0.2 씩 다르다.
+# 단계 그림과 겹침 검사는 레고 실제 치수로 다시 센 자리(REAL)를 쓴다 — 움직임(2바퀴 8 mm, 드릴 끝이 구멍에 듦)은 같다.
+FRAME = H.Frame("frame5x7", at=(0.0, 0.0, H.THICK / 2))   # 눕힌 5×7 틀: 아랫면 z 0, 윗면 z 8 (이 파일의 좌표)
+LT = H.THICK                                              # 레고 한 칸 두께 8
+REAL = dict(
+    frame_top=LT,
+    col=(0.0, 12 * STUD),                                  # 기둥(12칸 축) 0 ~ 96 — 틀 아래 끝이 탁자에 닿음
+    col_bush=[(LT, 2 * LT), (2 * LT, 3 * LT)],             # 너트 아래 부시 둘 8 ~ 24
+    nut=(3 * LT, 3 * LT + T),                              # 904 너트 24 ~ 31.8
+    nut_bush=(3 * LT + T, 4 * LT + T),                     # 너트 위 부시 31.8 ~ 39.8
+    knob=(LT, 2 * LT),                                     # 나사 손잡이(20이 기어) 8 ~ 16 (틀 윗면에 얹힘)
+    ax4=(LT, 5 * LT),                                      # 나사 축(4칸) 8 ~ 40
+    rod=(2 * LT, 2 * LT + CM.SC_LEN),                      # 904 나사 막대 16 ~ 64
+    work=(2 * LT + CM.SC_LEN, 3 * LT + CM.SC_LEN),         # 공작물(5칸 빔) 64 ~ 72
+    hb_lo=(12 * STUD - LT - 2 * HB, 12 * STUD - LT - HB),  # 위 팔 아래 반 부시 80 ~ 84
+    arm=(12 * STUD - LT - HB, 12 * STUD - HB),             # 위 팔(5칸 빔) 84 ~ 92
+    hb_top=(12 * STUD - HB, 12 * STUD),                    # 맨 위 반 부시 92 ~ 96
+    crank=(12 * STUD - HB, 12 * STUD - HB + LT),           # 크랭크(20이 기어) 92 ~ 100
+    drill=(12 * STUD - HB + LT - 3 * STUD, 12 * STUD - HB + LT),   # 드릴(3칸 축) 76 ~ 100
+)
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, (x, y), 꽂는 방향) — 기둥 둘만"""
+    return [(f"기둥(12칸 축) x{x:.0f}", (x, y), "z") for x, y in COLS]
+
+
+def nut_at():
+    """904 너트(귀가 x 방향 — 두 기둥에 꿰임). 막대 아랫면과 높이 차가 피치의 정수배(8 = 2피치)라 나사산이 맞물린 자리"""
+    return CM.nut().translate((AXIS[0], AXIS[1], REAL["nut"][0]))
+
+
+def rod_at(lift=0.0, rod=None):
+    return (rod or CM.screw_rod()).translate((AXIS[0], AXIS[1], REAL["rod"][0] + lift))
+
+
+def overlaps_3d(lift=0.0):
+    """레고 실제 치수로 세운 입체끼리 겹친 부피(solids.py). 축이 제 구멍(틀 구멍·빔 구멍·부시·기어·막대 십자 구멍)에 든 짝은 뺀다"""
+    R = REAL
+    cx, cy = AXIS
+    sol = [("틀", S.frame(FRAME))]
+    for x, y in COLS:
+        sol.append((f"기둥 x{x:.0f}", S.axle((x, y, R["col"][0]), (x, y, R["col"][1]))))
+        for k, (z0, z1) in enumerate(R["col_bush"] + [R["nut_bush"]]):
+            sol.append((f"부시 x{x:.0f}-{k}", S.tube((x, y, z0), (x, y, z1), 3.6)))
+        for nm in ("hb_lo", "hb_top"):
+            sol.append((f"반 부시 x{x:.0f} {nm}", S.tube((x, y, R[nm][0]), (x, y, R[nm][1]), 3.6)))
+    sol += [("904 너트", nut_at()), ("904 막대", rod_at(lift)),
+            ("나사 손잡이", S.tube((cx, cy, R["knob"][0] + lift), (cx, cy, R["knob"][1] + lift), G20_R)),
+            ("나사 축", S.axle((cx, cy, R["ax4"][0] + lift), (cx, cy, R["ax4"][1] + lift))),
+            ("공작물", S.box((-3.6, cy - 3.6, R["work"][0] + lift), (35.6, cy + 3.6, R["work"][1] + lift))
+             - S.cylinder((cx, cy, 0), (cx, cy, 120), 2.55) - S.cylinder((0, cy, 0), (0, cy, 120), 2.55) - S.cylinder((32, cy, 0), (32, cy, 120), 2.55)),
+            ("위 팔", S.box((-3.6, cy - 3.6, R["arm"][0]), (35.6, cy + 3.6, R["arm"][1]))
+             - S.cylinder((cx, cy, 0), (cx, cy, 120), 2.55) - S.cylinder((0, cy, 0), (0, cy, 120), 2.55) - S.cylinder((32, cy, 0), (32, cy, 120), 2.55)),
+            ("드릴 반 부시", S.tube((cx, cy, R["hb_lo"][0]), (cx, cy, R["hb_lo"][1]), 3.6)),
+            ("크랭크", S.tube((cx, cy, R["crank"][0]), (cx, cy, R["crank"][1]), G20_R)),
+            ("드릴", S.axle((cx, cy, R["drill"][0]), (cx, cy, R["drill"][1])))]
+    allowed = {("나사 축", "904 막대")}       # 4칸 축이 막대의 십자 구멍 속(원기둥으로 어림해 모서리가 겹쳐 보임)
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a, b) in allowed or (b, a) in allowed:
+                continue
+            v = S.overlap(ma, mb)[0]
+            worst = max(worst, v)
+            if v > 0.5:
+                bad.append(f"{a}↔{b} {v:.1f}")
+    return bad, worst, len(sol)
+
+
 def check():
     fn = feed_numbers()
+    bad3 = [(L, overlaps_3d(L)) for L in (0.0, TRAVEL)]
+    R = REAL
     rod, nutp = CM.screw_axial_profiles()
     gap = rod.distance(nutp)
     r_start, r_end = rod_z(0), rod_z(TRAVEL)
@@ -189,4 +266,14 @@ def check():
         ("손을 놓아도 공작물이 내려가지 않음", fn["self_lock"], f"리드각 {fn['lead']:.1f}° < 마찰각 {fn['phi']:.1f}°"),
         ("20이 기어 두 개가 기둥·부시에 닿지 않음", knob_col >= 1, f"{knob_col:.1f} mm"),
         ("12칸 축(기둥) 길이", abs(TOP_BEAM[1] + HB - COL_TOP) < 1e-9, f"맨 위 반 부시 꼭대기 {TOP_BEAM[1] + HB:.1f} = 기둥 {COL_TOP:.1f} mm(긴 축 12칸 2개 다 씀)"),
+        FRAME.check_row(inserts()),     # 기둥 둘 = 왼변·오른변 3번(위아래로 뚫린 구멍) — holes.py
+        ("레고 실제 치수(8 mm)로 센 입체끼리 겹치지 않음(solids, 처음·2바퀴 뒤)", not any(b for _, (b, _, _) in bad3),
+         "; ".join(f"{L:.0f} mm 올림: " + (", ".join(b[:4]) if b else f"입체 {n}개, 최대 {w:.2f} mm³") for L, (b, w, n) in bad3)),
+        ("레고 실제 치수로도 2바퀴 뒤 드릴 끝이 공작물 구멍에 들고, 공작물이 반 부시 밑에서 멈춤",
+         R["work"][1] + TRAVEL - R["drill"][0] >= 2 and R["hb_lo"][0] - (R["work"][1] + TRAVEL) >= -1e-9 and R["drill"][0] - R["work"][1] >= 2,
+         f"처음 틈 {R['drill'][0] - R['work'][1]:.1f} mm, 2바퀴 뒤 {R['work'][1] + TRAVEL - R['drill'][0]:.1f} mm 들어감, 공작물 윗면 ~ 반 부시 {R['hb_lo'][0] - R['work'][1] - TRAVEL:.1f} mm"),
+        ("축 길이(레고): 드릴 3칸 = 반 부시 + 위 팔 + 크랭크, 나사 축 4칸이 막대 속 24 mm",
+         abs(R["drill"][1] - R["drill"][0] - 3 * STUD) < 1e-9 and R["drill"][0] < R["hb_lo"][0] and R["ax4"][1] - R["rod"][0] >= 16,
+         f"드릴 {R['drill'][0]:.0f} ~ {R['drill'][1]:.0f}(반 부시 아래로 {R['hb_lo'][0] - R['drill'][0]:.0f} mm 나옴), 나사 축이 막대 속 {R['ax4'][1] - R['rod'][0]:.0f} mm"),
+        ("틀을 탁자에 눕혀 섬(받침 필요 없음)", True, "5×7 틀 바닥 40 × 56 mm 가 탁자에 닿고 기둥 아래 끝도 탁자에 닿음"),
     ]

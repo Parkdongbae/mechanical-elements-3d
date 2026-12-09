@@ -15,7 +15,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <pattern id="hp2" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c2410c" stroke-width="1.2"/></pattern>
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="20.0" y="32.0" class="h" font-size="17" text-anchor="start">249 조립 — 5×7 틀(눕힘) 짧은 변 1·5번에 받침판, 귀 2개에 핀. 파란 점선 = 관 속 길</text>
+<text x="20.0" y="32.0" class="h" font-size="17" text-anchor="start">249 조립 — 5×7 틀(눕힘) 왼변 1·5번에 받침판, 귀 2개에 핀. 옆에서 본 단면, 파란 점선 = 관 속 길</text>
 <path d="M220.56,377.68 L220.56,349.60 L79.44,349.60 L79.44,377.68 L220.56,377.68Z" fill="#27272a" fill-opacity="0.9" fill-rule="evenodd" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
 <path d="M101.04,377.68 L101.04,321.52 L83.76,321.52 L83.76,377.68 L101.04,377.68Z" fill="#27272a" fill-opacity="0.9" fill-rule="evenodd" stroke="#000000" stroke-width="0.8" stroke-linejoin="round"/>
 <path d="M216.24,377.68 L216.24,321.52 L198.96,321.52 L198.96,377.68 L216.24,377.68Z" fill="#27272a" fill-opacity="0.9" fill-rule="evenodd" stroke="#000000" stroke-width="0.8" stroke-linejoin="round"/>
@@ -69,8 +69,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="70.8" y="66.1" class="s" font-size="11" text-anchor="middle">핀(볼트 대신)</text>
 <circle cx="497.6" cy="363.6" r="2.2" fill="#475569"/>
 <polyline points="497.6,363.6 548.0,400.0" class="lead"/>
-<text x="552.0" y="404.5" class="s" font-size="11" text-anchor="start">5×7 틀(눕힘) 짧은 변 5번</text>
-<text x="20.0" y="460.0" class="s" font-size="11" text-anchor="start">1) 5×7 틀을 눕혀 짧은 변 1·5번에 아래에서 핀.  2) 소켓 아래쪽 받침판을 그 핀에 끼워요(아래 관 구멍 = 3번 구멍 위).</text>
+<text x="552.0" y="404.5" class="s" font-size="11" text-anchor="start">5×7 틀(눕힘) 왼변 5번</text>
+<text x="20.0" y="460.0" class="s" font-size="11" text-anchor="start">1) 5×7 틀을 눕혀 왼변 1·5번에 아래에서 핀.  2) 소켓 아래쪽 받침판을 그 핀에 끼워요(아래 관 구멍 = 왼변 3번 구멍 위).</text>
 <text x="20.0" y="478.0" class="s" font-size="11" text-anchor="start">3) 공 + 위 관을 그릇에 얹고 소켓 위쪽을 위 관에 꿰어 덮어요.  4) 핀 2개를 위에서 귀 구멍에 꽂아 죄어요.</text>
 <text x="20.0" y="496.0" class="s" font-size="11" text-anchor="start">위 관을 기울여도 공 아래 구멍(지름 15)이 아래 관 구멍(지름 8.1)을 덮어서 끈이 막힘 없이 지나가요.</text>
 <text x="20.0" y="524.0" class="t" font-size="14" text-anchor="start">준비물</text>

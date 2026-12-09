@@ -2,6 +2,10 @@
 # 피니언은 한 방향으로만 돈다. 앞면에서 살을 물면 바퀴가 한쪽으로 돌고, 살 줄이 끊긴 틈 A 에서 끝 살을 돌아 뒷면으로 넘어가 물면 반대로 돈다.
 # 설계표: docs/mm507-sheets/054.md (사용자 결정 2026-11-26: 추천안 (가) 맹글 바퀴 — A = 살 줄이 끊긴 틈, 피니언이 앞면 ↔ 뒷면을 넘나듦)
 # 371번(양면 톱니 맹글 바퀴)과 같은 기구다. 여기서는 설계표대로 살 36개·곧은 바퀴살 4개, 피니언 B 는 6시.
+# 받침(2026-12-10 고침): 세로 15칸 빔 하나로는 설 수 없어서, 11×15 틀(하늘색)을 긴 변이 아래로 가게 세우고(아랫변 2번·14번에 핀을 아래로
+#   꽂아 7칸 빔 두 개를 앞뒤로 눕혀 발로 씀) 그 앞에 빔을 댄다: 빔 1번 = 틀 아랫변 7번, 빔 11번 = 틀 윗변 7번(앞뒤로 뚫린 구멍, 핀).
+#   바퀴 축(빔 15번)은 틀 위로 나온다. 받침 토막 윗면을 0.5 낮췄다(부시 8 이 토막 윗면 ~ 피니언 사이 7.5 에 안 들어갔음).
+#   피니언 축 부시가 준비물 개수에서 빠져 있었다(부시 5 → 6).
 # 피니언 = 출력 12이 기어(모듈 2). 살의 단면은 반지름마다 피니언을 굴려 깎아 낸 모양(창성, 앞·뒤 양쪽).
 import math
 from functools import lru_cache
@@ -9,7 +13,9 @@ from functools import lru_cache
 import manifold3d as mf
 
 import common as CM
+import holes as HOL
 import parts as P
+import solids as SOL
 from draw import *  # noqa: F401,F403
 
 NO = 54
@@ -42,7 +48,7 @@ HW, HB = 15, 6
 ZW = RA + RP + 1.0                # 바퀴 가운데 면(빔 앞면에서) 27
 SLOT_W = 5.6
 GB_W = 14.0                       # 받침 토막 폭(x)
-GB_Y = ((HB - HW) * STUD - 6.0, (HB + 1 - HW) * STUD + 6.0)   # 받침 토막 y 범위(바퀴 중심 기준)
+GB_Y = ((HB - HW) * STUD - 6.0, -RM - PW / 2 - STUD)          # 받침 토막 y 범위(바퀴 중심 기준) — 윗면 = 피니언 아래 면 − 부시 8
 GB_Z = ZW + RP + SLOT_W / 2 + 3.0  # 받침 토막 앞면(빔 앞면에서)
 
 
@@ -231,12 +237,16 @@ GUIDE = dict(
     principle="피니언 B 는 한 방향으로만 돌아요. 별 바퀴의 살은 두 테 사이에 떠 있어서 앞에서도 뒤에서도 물 수 있어요. B 가 앞면 살을 물면 바퀴가 한쪽으로 돌다가, "
               "살 줄이 끊긴 틈 A 가 오면 끝 살을 이골에 낀 채 그 둘레를 반 바퀴 돌아 뒷면으로 넘어가요. 그러면 바퀴가 반대로 돌아요. "
               "그래서 한 방향 회전이 번갈아 도는 회전이 돼요. 피니언 축은 받침 토막의 앞뒤 홈 속에서만 움직여요.",
-    lego=[("beam15", 1, "세로 받침"), ("axle7", 2, "바퀴 축 1 · 피니언 축 1"), ("bush", 5), ("pin", 2), ("gear20", 1, "손잡이")],
+    lego=[("frame11x15", 1, "뒤 받침(세움)"), ("beam7", 2, "발"), ("beam15", 1, "세로 받침"), ("axle7", 2, "바퀴 축 1 · 피니언 축 1"), ("bush", 6),
+          ("pin", 6, "발 2 · 빔 ↔ 틀 2 · 받침 토막 2"), ("gear20", 1, "손잡이")],
     steps=[
-        f"15칸 빔(검정)을 세로로 세워요. 아래부터 1~15번 구멍이에요. {HW}번 구멍이 바퀴 축, {HB}번·{HB + 1}번 구멍이 받침 토막 자리예요.",
+        "11×15 틀(하늘색)을 긴 변이 아래로 가게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~15번이고, 홀수 번은 앞뒤로 뚫린 구멍, 짝수 번은 위아래로 뚫린 옆 구멍이에요. "
+        "아랫변 2번·14번에 핀(검정)을 아래에서 꽂고, 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 핀에 끼워 발로 써요(앞쪽으로 길게).",
+        f"15칸 빔(검정)을 틀 앞에 세로로 대요. 빔 구멍은 아래부터 1~15번이에요. 빔 1번을 틀 아랫변 7번에, 빔 11번을 윗변 7번에 맞추고 핀(검정) 두 개를 앞에서 꽂아 이어요. "
+        f"{HW}번 구멍이 바퀴 축(틀 위), {HB}번·{HB + 1}번 구멍이 받침 토막 자리예요.",
         f"받침 토막의 뒷면(핀 구멍 둘)을 빔 {HB}번·{HB + 1}번 구멍 앞에 대고 핀(검정) 두 개로 달아요. 앞뒤로 긴 홈이 위아래로 뚫려 있어야 해요.",
         f"7칸 축(노랑)을 뒤에서 부시 → 빔 {HW}번 구멍 → 부시 3개 → 별 바퀴(허브가 앞) → 부시 순으로 꽂아요. 바퀴 가운데 면이 빔에서 {ZW:.0f} mm 앞에 와요.",
-        "다른 7칸 축을 위에서 피니언 B → 부시 → 받침 토막의 홈 순으로 꽂고, 토막 아래에 20이 기어 손잡이를 끼워요. 피니언을 바퀴 6시 자리 살에 앞쪽에서 물려요.",
+        "다른 7칸 축을 받침 토막의 홈에 아래에서 꽂아 올리고, 위로 나온 끝에 부시 → 피니언 B 를 끼워 바퀴 6시 자리 살에 앞쪽에서 물려요. 토막 아래로 나온 끝에 20이 기어 손잡이를 끼워요.",
         "손잡이를 한 방향으로 돌려요. 틈 A 가 피니언에 오면 피니언이 끝 살을 돌아 뒤로 넘어가고 바퀴가 거꾸로 도는 것을 봐요.",
     ],
     ask=["바퀴는 한 번에 몇 도쯤 돌고 방향을 바꾸나요? 살 수와 틈의 칸 수로 셈해 봐요.",
@@ -247,8 +257,144 @@ GUIDE = dict(
     simplify=["판화의 A 가 무엇인지 원문에 없어요. 설계표의 결정(가)대로 A 를 살 줄이 끊긴 틈으로 보고, 피니언 B 가 그 틈에서 바퀴 앞면 ↔ 뒷면을 넘나들게 했어요(371번과 같은 기구).",
               f"살은 판화처럼 36개예요. 피니언(모듈 2)이 끝 살을 돌아 넘어갈 자리가 있어야 해서 틈은 살 {NGAP - 1}개 자리만큼(판화보다 넓게) 비웠어요.",
               "판화에 없는 피니언 축 받침(앞뒤 홈 토막)과 손잡이(20이 기어)를 더했어요. 홈의 두 끝이 피니언을 살에 붙여 둬요.",
+              "책에 없는 받침(세운 11×15 틀 + 7칸 빔 발 두 개)을 더했어요. 세로 빔 하나로는 설 수 없어서예요.",
               "살은 반지름 방향이라 바깥으로 갈수록 간격이 넓어져요. 살의 단면을 반지름마다 따로 깎아 피니언 폭 전체가 맞물리게 했어요."],
 )
+
+
+# ── 조립 자리(단계 그림·겹침 검사용, mm): x 오른쪽, y 뒤(앞 = −y), z 위. 책상 z 0 ──
+# 뒤 → 앞: 세운 11×15 틀(y 8~16) → 15칸 빔(y 0~8, 구멍 x 0) → 부시 3개(y 0 ~ −24) → 바퀴(가운데 면 y −ZW) → 부시.
+# 빔 k 번 구멍 z = 12 + 8(k−1). 틀 아랫변(15구멍) = 빔 1번 높이, 윗변 = 빔 11번 높이. 7칸 빔 발은 틀 밑(z 0~8)에서 앞뒤로.
+FRAME = HOL.Frame("frame11x15", at=(-6 * STUD, 12.0, 12.0), i="+z", j="+x")   # 아랫변 7번 = (0, 12, 12)
+Z1 = 12.0
+ZC = Z1 + (HW - 1) * STUD                      # 바퀴 축 높이 124
+BEAM_TO_FRAME = (1, 11)
+FOOT_K = (2, 14)
+FOOT_X = tuple(-6 * STUD + (k - 1) * STUD for k in FOOT_K)
+FOOT_Y = (12.0 - 5 * STUD, 12.0 + STUD)
+FOOT_Z = 4.0
+Y_HUB = (-(ZW - HZ), -(ZW - HZ + T_HUB))       # 허브 뒷면 ~ 앞면
+Y_FBUSH = (Y_HUB[1], Y_HUB[1] - STUD)          # 바퀴 축 앞 부시
+AX_W = (2 * STUD, 2 * STUD - 7 * STUD)         # 바퀴 축(7칸) y 16 ~ −40 (뒤 부시 y 8~16)
+Z_PIN_TOP = ZC - RM + PW / 2                   # 피니언 윗면(반지름 45.5) = 피니언 축 위 끝
+Z_PIN_BOT = ZC - RM - PW / 2                   # 피니언 아래 면
+Z_GB = (ZC + GB_Y[0], ZC + GB_Y[1])            # 받침 토막 아래·위
+Z_PBUSH = (Z_GB[1], Z_PIN_BOT)                 # 피니언 축 부시(토막 윗면 ~ 피니언)
+Z_G20 = (Z_GB[0] - STUD, Z_GB[0])              # 20이 기어 손잡이(토막 아래)
+AX_P = (Z_PIN_TOP, Z_PIN_TOP - 7 * STUD)       # 피니언 축(7칸) 위 끝 ~ 아래 끝
+
+
+def sig_show():
+    return 2 * math.pi + TURN_RUN + math.pi + TURN_RUN * 0.3
+
+
+def wheel_at(sig=None):
+    """바퀴(뽑는 자세: 뒷면 z 0, 허브가 위 = 앞, 2D = 앞에서 본 모습)를 ψ 만큼 돌려 조립 자리로: (x, y, z) → (x, −(ZW − HZ) − z, ZC + y)"""
+    psi = state(sig_show() if sig is None else sig)[0]
+    m = wheel_solid().rotate([0, 0, math.degrees(psi)])
+    return m.transform([[1, 0, 0, 0], [0, 0, -1, -(ZW - HZ)], [0, 1, 0, ZC]])
+
+
+def pinion_y(sig=None):
+    """피니언 축 y(앞면 물림이면 바퀴 가운데 면보다 RP 앞)"""
+    zp = state(sig_show() if sig is None else sig)[1]
+    return -(ZW + zp)
+
+
+def pinion_at(sig=None):
+    return CM.layers([(pinion_plan(), 0, PW)]).translate([0, pinion_y(sig), Z_PIN_BOT])
+
+
+def guide_at():
+    """받침 토막(뽑는 자세: 뒷면 z 0) → 뒷면이 빔 앞면(y 0)에: (x, y, z) → (x, −z, ZC + y)"""
+    return guide_solid().transform([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, ZC]])
+
+
+def beam_z(k):
+    return Z1 + (k - 1) * STUD
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: 빔 ↔ 틀 핀(앞뒤 y), 발 핀(위아래 z)"""
+    return [("빔 1번 ↔ 아랫변 7번 핀", ("아랫변", 7), "y"), ("빔 11번 ↔ 윗변 7번 핀", ("윗변", 7), "y"),
+            ("발 핀 왼쪽", ("아랫변", FOOT_K[0]), "z"), ("발 핀 오른쪽", ("아랫변", FOOT_K[1]), "z")]
+
+
+def _beam15():
+    m = SOL.box((-3.6, 0, Z1 - 3.6), (3.6, STUD, beam_z(15) + 3.6))
+    for k in range(1, 16):
+        m = m - SOL.cylinder((0, -1, beam_z(k)), (0, STUD + 1, beam_z(k)), 2.45)
+    return m
+
+
+def _foot(x):
+    m = SOL.box((x - 3.6, FOOT_Y[0] - 3.6, 0), (x + 3.6, FOOT_Y[1] + 3.6, STUD))
+    for k in range(7):
+        y = FOOT_Y[0] + k * STUD
+        m = m - SOL.cylinder((x, y, -1), (x, y, STUD + 1), 2.45)
+    return m
+
+
+def solids3d(sig=None):
+    py = pinion_y(sig)
+    cy = lambda x, z, y01, r: SOL.cylinder((x, y01[0], z), (x, y01[1], z), r)   # noqa: E731
+    cz = lambda y, z01, r: SOL.cylinder((0, y, z01[0]), (0, y, z01[1]), r)      # noqa: E731
+    out = [("틀", SOL.frame(FRAME)), ("15칸 빔", _beam15()), ("발 왼쪽", _foot(FOOT_X[0])), ("발 오른쪽", _foot(FOOT_X[1])),
+           ("별 바퀴", wheel_at(sig)), ("받침 토막", guide_at()), ("피니언", pinion_at(sig)),
+           ("바퀴 축", cy(0, ZC, AX_W, 2.4)), ("바퀴 축 뒤 부시", SOL.tube((0, 2 * STUD, ZC), (0, STUD, ZC), 3.6)),
+           ("바퀴 축 앞 부시", SOL.tube((0, Y_FBUSH[0], ZC), (0, Y_FBUSH[1], ZC), 3.6)),
+           ("피니언 축", cz(py, AX_P, 2.4)), ("피니언 축 부시", SOL.tube((0, py, Z_PBUSH[0]), (0, py, Z_PBUSH[1]), 3.6)),
+           ("20이 손잡이", SOL.tube((0, py, Z_G20[0]), (0, py, Z_G20[1]), 20 / 2 - 1.25))]
+    out += [(f"바퀴 축 부시 {k + 1}", SOL.tube((0, -STUD * k, ZC), (0, -STUD * (k + 1), ZC), 3.6)) for k in range(3)]
+    for k in BEAM_TO_FRAME:
+        out.append((f"빔 {k}번 핀", cy(0, beam_z(k), (0.2, 2 * 7.8 + 0.2), 2.4)))
+    for k in (HB, HB + 1):
+        out.append((f"토막 핀 {k}번", cy(0, beam_z(k), (7.8, -7.8), 2.4)))
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SOL.cylinder((x, 12.0, 0.2), (x, 12.0, 0.2 + 2 * 7.8), 2.4)))
+    return out
+
+
+ALLOWED = {("바퀴 축", "별 바퀴"), ("바퀴 축", "15칸 빔"), ("피니언 축", "받침 토막"), ("피니언 축", "피니언"), ("피니언", "별 바퀴"),
+           ("빔 1번 핀", "틀"), ("빔 11번 핀", "틀"), ("빔 1번 핀", "15칸 빔"), ("빔 11번 핀", "15칸 빔")}
+# 축·핀이 제 구멍(빔·틀의 둥근 구멍, 토막의 홈, 바퀴·피니언의 십자 구멍)을 지남. 피니언 ↔ 살은 단면 검사(달릴 때·넘어갈 때)로 따로 봄
+
+
+def overlaps():
+    bad, worst, n = [], 0.0, 0
+    for sig in (sig_show(), 0.5 * math.pi, math.pi + 0.5 * TURN_RUN):
+        sol = solids3d(sig)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, ma = sol[i]
+                b, mb = sol[j]
+                if (a, b) in ALLOWED or (b, a) in ALLOWED or (a.startswith("토막 핀") and b in ("15칸 빔", "받침 토막")) \
+                        or (b.startswith("토막 핀") and a in ("15칸 빔", "받침 토막")) or (a.startswith("발") and b.startswith("발")) \
+                        or (a.startswith("발 핀") and b == "틀") or (b.startswith("발 핀") and a == "틀") \
+                        or ({a, b} & {"바퀴 축"} and (a.startswith("바퀴 축 부시") or b.startswith("바퀴 축 부시"))):
+                    continue
+                v, hit = SOL.overlap(ma, mb)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}(σ {sig:.1f}) {v:.2f} mm³")
+    return bad, worst, n
+
+
+def standing():
+    """무게 중심(같은 밀도)이 두 발이 책상에 닿는 넓이 안에 있나 — (여유 mm, 무게 중심)"""
+    import trimesh
+    tot, acc = 0.0, np.zeros(3)
+    for _, m in solids3d():
+        mm = m.to_mesh()
+        t = trimesh.Trimesh(np.asarray(mm.vert_properties)[:, :3], np.asarray(mm.tri_verts), process=False)
+        v = abs(t.volume)
+        tot += v
+        acc += v * np.asarray(t.center_mass)
+    c = acc / tot
+    base = box(FOOT_X[0] - 3.6, FOOT_Y[0] - 3.6, FOOT_X[1] + 3.6, FOOT_Y[1] + 3.6)
+    p = Point(c[0], c[1])
+    return base.exterior.distance(p) * (1 if base.contains(p) else -1), c
 
 
 # ── 그림 ─────────────────────────────────────────────
@@ -321,6 +467,7 @@ def draw():
     sc = 2.4
     oy = 80 + sc * (R_OUT[1] + 8)
     f.at(230, oy, sc)
+    f.lego(frame(15, 11, -6 * STUD, (1 - HW) * STUD)[0], "frame11x15", 0.25, 0.8, dash="4 2")
     g, pts = beam(15, 0, (1 - HW) * STUD, 90)
     f.lego(g, "beam15", 0.5, 0.9, dash="4 2")
     hole_numbers(f, pts, dx=-7, dy=-1.2, every=5)
@@ -357,8 +504,9 @@ def draw():
     f.text(ZW, R_OUT[1] + 6, "바퀴(옆)", "s")
     f.text(-T / 2, (15 - HW) * STUD + 10, "빔", "s")
     y = notes(f, oy + sc * ((HW - 1) * STUD + 6) + 16, [
+        "받침: 세운 11×15 틀(흐린 점선, 아랫변 2번·14번 핀에 7칸 빔 발 둘) 앞에 빔 1번·11번을 틀 아랫변·윗변 7번에 핀으로 댐. 바퀴 축 뒤 부시는 빔 뒤.",
         f"층(뒤 → 앞): 15칸 빔 → 부시 3개 → 바퀴(가운데 면이 빔 앞 {ZW:.0f} mm) → 부시. 받침 토막은 빔 {HB}번·{HB + 1}번 앞, 피니언은 바퀴 6시.",
-        "피니언 축은 위에서 피니언 → 부시 → 받침 토막 홈 → 손잡이. 부시가 토막 윗면에 얹혀 피니언 높이를 정해요.",
+        "피니언 축은 위에서 피니언 → 부시 → 받침 토막 홈 → 손잡이(아래에서 꽂아 올림). 부시가 토막 윗면에 얹혀 피니언 높이를 정해요.",
         "옆모습의 실선 피니언 = 앞면 물림, 점선 = 뒷면 물림. 끝 살에서 이 둘 사이를 반 바퀴 돌며 넘어가요.",
     ])
     f.table(20, y + 14, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -417,7 +565,18 @@ def check():
     w_st = min(stave_sec(r).intersection(LineString([(-20, 0), (20, 0)])).length for r in rs)
     w_end = min(stave_sec(r, 1).intersection(LineString([(-20, 0), (20, 0)])).length for r in rs)
     pin_back = ZW - RP - RA
+    bad, worst, nov = overlaps()
+    margin, com = standing()
     return [
+        FRAME.check_row(inserts()),     # 빔 ↔ 틀 핀은 앞뒤로 뚫린 구멍, 발 핀은 위아래로 뚫린 옆 구멍에만(holes.py)
+        ("레고·출력 부품끼리 겹치지 않음(세 자세)", not bad, "; ".join(bad[:6]) if bad else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("세운 틀이 섬(무게 중심이 두 발 안)", margin > 8, f"무게 중심 ({com[0]:.1f}, {com[1]:.1f}, {com[2]:.1f}), 발 넓이 가장자리까지 {margin:.1f} mm"),
+        ("피니언 축: 피니언 + 부시(토막 윗면에 얹힘) + 토막 + 20이 기어가 7칸 축 안",
+         abs(Z_PBUSH[1] - Z_PBUSH[0] - STUD) < 1e-9 and AX_P[1] <= Z_G20[0] + 1e-9,
+         f"부시 자리 {Z_PBUSH[1] - Z_PBUSH[0]:.1f} mm(= 부시 8), 축 z {AX_P[1]:.1f} ~ {AX_P[0]:.1f}, 손잡이 아랫면 {Z_G20[0]:.1f}"),
+        ("바퀴 축: 뒤 부시 + 빔 + 부시 3 + 허브 + 앞 부시", Y_FBUSH[1] >= AX_W[1] - 0.6,
+         f"축 y {AX_W[0]:.0f} ~ {AX_W[1]:.0f}, 앞 부시 앞면 {Y_FBUSH[1]:.2f} (부시가 {AX_W[1] - Y_FBUSH[1]:.2f} mm 나옴 — 7.45 mm 물림)"),
+        ("피니언 안쪽 면 ~ 안쪽 테(반지름)", RM - PW / 2 - R_IN[1] >= 0.5, f"{RM - PW / 2 - R_IN[1]:.2f} mm"),
         ("달릴 때(앞·뒤, 피니언 폭 전체 단면) 피니언 ↔ 살 겹침 없음", ov_run < 1e-4, f"겹친 넓이 최대 {ov_run:.5f} mm², 가장 가까운 거리 {g_run:.2f} mm"),
         ("넘어갈 때 끝 살 둘레를 돌아도 겹침 없음", ov_tr < 1e-4, f"겹친 넓이 최대 {ov_tr:.5f} mm², 끝 살·이웃 살까지 {g_tr:.2f} mm, 맞은편 끝 살까지 {far:.1f} mm"),
         ("늘 물려 있음(피니언 헐거움)", min(loose) >= 0 and max(loose) < 12, f"{min(loose):.1f}~{max(loose):.1f}°"),

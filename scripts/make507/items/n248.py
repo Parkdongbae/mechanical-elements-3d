@@ -3,20 +3,26 @@
 # 너트를 풀면 A 를 너트와 함께 들어 뗄 수 있고, 플랜지가 너트 암나사 구멍보다 작아 너트를 A 에서 빼낼 수도 있다(설계표 9번의 고친 점).
 # 설계표: docs/mm507-sheets/248.md (책: A = 플랜지 달린 관, C = 나사 끝 관, B = 너트. 판화 플랜지가 커서 너트가 못 빠지는 것을 줄여 고침)
 # 새로 뽑는 부품: 관 A 1개, 유니언 너트 B 1개. 관 C 의 나사 끝은 공용 904 나사 막대.
-# 틀: 5×7 틀을 탁자에 눕힌다(틀 좌표: 왼쪽 아래 구멍 (0,0), 틀 아랫면 z = 0). 관 C 는 아랫변 3번 (16,0) 에 세운 6칸 축에 끼운다.
+# 틀: 5×7 틀을 탁자에 눕힌다(틀 좌표: 왼쪽 아래 구멍 (0,0), 틀 아랫면 z = 0 · 윗면 z = 8). 관 C 는 왼변 3번 (0,16) 에 세운 6칸 축에 끼운다.
+# (2026-12-10 3D 로 옮기며 고침: 전에는 아랫변 3번에 세웠는데 그 구멍은 앞뒤로 뚫린 옆 구멍이라 축을 세로로 꽂을 수 없었다.
+#  왼변 3번은 위아래로 뚫린 구멍. 틀 밑의 반 부시 때문에 틀이 기울지 않게 네 모서리에 핀을 아래로 꽂아 발로 쓴다.)
 import math
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
 NO = 248
 NAME = "유니언 이음"
 
-AXIS = (16.0, 0.0)
+FT = H.THICK                                 # 레고 틀 두께 8
+FRAME = H.Frame("frame5x7", at=(0.0, 0.0, FT / 2))   # 눕힌 5×7 틀(아랫면 z 0, 윗면 z 8)
+AXIS = (0.0, 16.0)                           # 왼변 3번(위아래로 뚫린 구멍)
+FEET = (("아랫변", 1), ("아랫변", 5), ("윗변", 1), ("윗변", 5))   # 네 모서리 발 핀(아래로 반 나옴)
 BUSH, HB = 8.0, 4.0
-ROD_Z = (T + BUSH, T + BUSH + CM.SC_LEN)     # 관 C 나사 끝(904 막대) 15.8 ~ 63.8
-AXC = (-HB, -HB + 6 * STUD - 0.2)            # 관 C 축(6칸): 틀 아래 반 부시 ~ 막대 속
+ROD_Z = (FT + BUSH, FT + BUSH + CM.SC_LEN)   # 관 C 나사 끝(904 막대) 16 ~ 64
+AXC = (-HB, -HB + 6 * STUD)                  # 관 C 축(6칸): 틀 아래 반 부시 ~ 막대 속 −4 ~ 44
 # 관 A
 FL_R, FL_H = 4.9, 3.0                        # 플랜지 반지름·두께
 TU_R, TU_BORE, TU_H = 3.5, 1.5, 20.0         # 관 바깥·안 반지름, 관 길이(플랜지 위)
@@ -77,12 +83,79 @@ def clamp_numbers(F_hand_r=B_OUT):
 PARTS = [dict(file="248-pipe-a.stl", label="관 A(아래 끝 플랜지)", count=1, make=pipe_a, probe=[]),
          dict(file="248-union-nut.stl", label="유니언 너트 B(턱 + 빈 방 + 904 암나사)", count=1, make=union_nut, probe=[])]
 
+
+# ═════════════ 조립 자리(틀 좌표 mm) — 단계 그림(steps/m248.py)·겹침 검사가 함께 씀 ═════════════
+def rod_at(rod=None):
+    """904 나사 막대: 왼변 3번 위 z 16 ~ 64"""
+    return (CM.screw_rod() if rod is None else rod).translate((AXIS[0], AXIS[1], ROD_Z[0]))
+
+
+def pipe_at():
+    """관 A: 플랜지가 막대 꼭대기 면에 닿음"""
+    return pipe_a().translate((AXIS[0], AXIS[1], ROD_Z[1]))
+
+
+NUT_TURN = 180.0     # 뒤집은 너트를 z 둘레로 더 돌린 각 — 너트 암나사와 막대 나사산의 자리(피치 4 의 반)를 맞춤
+
+
+def nut_at(nut=None):
+    """유니언 너트 B(조인 자리): 뽑은 자세(턱이 바닥)를 x 축 둘레로 180° 돌려 턱이 위로(거울이 아니라 돌림이라 나사 방향 그대로)"""
+    m = (union_nut() if nut is None else nut).rotate((180, 0, NUT_TURN))
+    return m.translate((AXIS[0], AXIS[1], nut_z_tight() + B_H))
+
+
+def nut_phase():
+    """조인 자리에서 너트 암나사 나선과 막대 나선의 어긋남(mm, 피치로 나눈 나머지 — 0 이면 맞물림)"""
+    z0 = LIP_T + CH_H - CM.SC_P                    # 뽑은 자세에서 암나사 나선의 시작 높이
+    zt = nut_z_tight() + B_H                       # 뒤집은 뒤 턱 윗면 높이
+    d = (zt - z0) - ROD_Z[0] - CM.SC_P * NUT_TURN / 360.0
+    return d % CM.SC_P
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("관 C 축(6칸)", ("왼변", 3), "z")] + [(f"발 핀 {s} {n}번", (s, n), "z") for s, n in FEET]
+
+
+def solids3d():
+    """[(이름, 입체)] 겹침 검사용(solids.py 공용 입체 + 출력 부품 그대로)"""
+    import solids as S
+    x, y = AXIS
+    out = [("틀", S.frame(FRAME)), ("6칸 축", S.axle((x, y, AXC[0]), (x, y, AXC[1]))),
+           ("반 부시", S.tube((x, y, -HB), (x, y, 0), 3.0)), ("부시", S.tube((x, y, FT), (x, y, FT + BUSH), 3.6)),
+           ("904 막대", rod_at()), ("관 A", pipe_at()), ("너트 B", nut_at())]
+    for s, n in FEET:
+        c = FRAME.hole(s, n)
+        out.append((f"발 핀 {s} {n}번", S.axle((c[0], c[1], -FT), (c[0], c[1], FT), 2.4)))
+    return out
+
+
+ALLOW = {("6칸 축", "904 막대")}      # 축이 막대의 십자 구멍에 들어감
+
+
+def overlaps():
+    import solids as S
+    sol = solids3d()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, b = sol[i][0], sol[j][0]
+            if (a, b) in ALLOW or (b, a) in ALLOW:
+                continue
+            v, hit = S.overlap(sol[i][1], sol[j][1])
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f} mm³")
+    return bad, worst, n
+
+
 GUIDE = dict(
     principle="관 A 의 아래 끝 플랜지를 관 C 끝면에 맞대고, 너트 B 를 C 의 바깥 나사에 돌려 내리면 너트 위쪽 안의 턱이 플랜지를 위에서 눌러요. "
               "그래서 두 관이 꼭 맞붙어 이어져요. 관 A 는 돌리지 않고 너트만 돌려 잇고 풀 수 있어요. 너트를 반 바퀴 풀면 A 가 흔들리고, 다 풀면 A 를 너트째 들어 뗄 수 있어요.",
-    lego=[("frame5x7", 1, "바닥에 눕힘"), ("axle6", 1, "관 C 축"), ("half_bush", 1), ("bush", 1)],
+    lego=[("frame5x7", 1, "바닥에 눕힘"), ("pin", 4, "틀 발(네 모서리)"), ("axle6", 1, "관 C 축"), ("half_bush", 1), ("bush", 1)],
     steps=[
-        "5×7 틀(검정)을 탁자에 눕히고, 6칸 축(빨강)을 아래에서 아랫변 3번 구멍에 꽂아요(틀 아래 반 부시). 짧은 변 구멍은 왼쪽부터 1~5번이에요.",
+        "5×7 틀(검정)을 탁자에 눕히고 네 모서리 구멍에 핀(검정)을 아래에서 꽂아 발로 써요. 6칸 축(빨강)에 반 부시(노랑)를 끼워 아래에서 왼변 3번 구멍(위아래로 뚫린 구멍)에 꽂아요. 긴 변 구멍은 앞쪽부터 1~7번이에요.",
         "틀 위로 부시(연회색)를 끼우고, 공용 904 나사 막대(관 C 의 나사 끝)를 축에 끝까지 끼워요. 막대 위쪽 16 mm 는 십자 구멍이 비어 있어요(관 C 의 속).",
         "관 A 를 플랜지가 아래로 오게 들고, 유니언 너트 B 를 턱이 위로 오게 관 위쪽에서 끼워 내려 플랜지에 걸리게 해요.",
         "관 A 의 플랜지를 막대 꼭대기 면에 맞대고, 너트 B 를 아래로 내려 막대의 나사에 돌려 넣어요(위에서 볼 때 시계 방향). 턱이 플랜지를 누를 때까지 조여요.",
@@ -92,7 +165,7 @@ GUIDE = dict(
          "너트를 몇 바퀴 돌리면 관 A 가 흔들리기 시작할까요? 플랜지가 너트 암나사 구멍보다 크면 무엇이 곤란할까요?"],
     note="관 A 는 플랜지를 바닥에, 유니언 너트 B 는 턱을 바닥에 두고 세워 뽑아요(암나사는 45° 비탈이라 지지대가 필요 없어요). 공용 904 나사 막대 1개도 세워서 뽑아요.",
     common=["904"],
-    simplify=["책의 관 C 는 속이 둥근 관이지만, 여기서는 공용 904 나사 막대가 관 C 의 나사 끝이고 그 십자 구멍이 관 속이에요. 관 C 몸통은 레고 축으로 틀에 세웠어요.",
+    simplify=["책의 관 C 는 속이 둥근 관이지만, 여기서는 공용 904 나사 막대가 관 C 의 나사 끝이고 그 십자 구멍이 관 속이에요. 관 C 몸통은 레고 축으로 틀(왼변 3번)에 세웠어요.",
               "책의 플랜지는 너트 암나사보다 커서 너트를 풀어도 빠지지 않아요(설계표에 적은 문제). 여기서는 플랜지를 암나사 구멍보다 조금 작게(반지름 4.9 < 5.15) 해서 너트를 A 에서 빼낼 수 있어요.",
               "책의 A 는 끝에 꽂이가 있어 C 속으로 들어가지만, 여기서는 너트의 턱과 암나사가 A 를 C 와 같은 줄에 맞춰요. 물을 흘려 보지는 않아요."],
 )
@@ -121,9 +194,11 @@ def nut_section():
 def _front(f, loose=0.0):
     """앞에서 본 단면(가로 x, 세로 z). loose = 너트를 푼 높이"""
     cx = AXIS[0]
-    f.lego(box(-3.6, 0, 35.6, T), "frame5x7", 0.95)
+    f.lego(box(-4.0, 0, 36.0, FT), "frame5x7", 0.95)
+    for px in (0.0, 32.0):
+        f.lego(box(px - 2.4, -FT, px + 2.4, 0), "pin", 1.0, 0.8)
     f.lego(box(cx - 3.0, -HB, cx + 3.0, 0), "half_bush", 1.0, 0.8)
-    f.lego(box(cx - 3.6, T, cx + 3.6, T + BUSH), "bush", 1.0, 0.8)
+    f.lego(box(cx - 3.6, FT, cx + 3.6, FT + BUSH), "bush", 1.0, 0.8)
     f.printed(mv(rot(_rod_side(), 90, 0, 0), cx, ROD_Z[0]), 1.0, "hp2")
     f.lego(box(cx - 2.4, AXC[0], cx + 2.4, AXC[1]), "axle6", 1.0, 0.8)
     f.path(box(cx - 2.45, AXC[1], cx + 2.45, ROD_Z[1]), "#ffffff", "#94a3b8", 0.6)
@@ -163,15 +238,17 @@ def draw():
     f.text(20, 32, "248 조립 — 앞에서 본 가운데 단면. 왼쪽: 조인 모습, 오른쪽: 너트를 다 풀어 관 A 를 너트째 든 모습", "h", "start", px=True)
     f.at(130, 560, 4.4)
     _front(f, 0.0)
-    f.label(16 + TU_R, 80, 46, 96, "관 A(플랜지 달린 관)", "start")
-    f.label(16 + B_OUT, nut_z_tight() + B_H - 1, 46, 76, "유니언 너트 B — 턱이 플랜지를 누름", "start")
-    f.label(16 + 6, 45, 46, 52, "관 C 나사 끝(904 나사 막대)", "start")
-    f.label(16 + 2.4, 30, 46, 30, "관 C 축(6칸)", "start")
-    f.label(16 + 2.4, 55, 46, 64, "관 C 속(빈 십자 구멍)", "start")
+    cx = AXIS[0]
+    f.label(cx + TU_R, 80, 46, 96, "관 A(플랜지 달린 관)", "start")
+    f.label(cx + B_OUT, nut_z_tight() + B_H - 1, 46, 76, "유니언 너트 B — 턱이 플랜지를 누름", "start")
+    f.label(cx + 6, 45, 46, 52, "관 C 나사 끝(904 나사 막대)", "start")
+    f.label(cx + 2.4, 30, 46, 30, "관 C 축(6칸, 틀 왼변 3번)", "start")
+    f.label(cx + 2.4, 55, 46, 64, "관 C 속(빈 십자 구멍)", "start")
+    f.label(32, -FT / 2, 46, 8, "발 핀(네 모서리)", "start")
     f.at(580, 560, 4.4)
     _front(f, ROD_Z[1] - nut_z_tight() + 2)
     f.text(16, 106, "너트를 풀면 플랜지가 너트 빈 방에 걸려 함께 들려요", "s")
-    y = notes(f, 610, ["관 C 축(6칸) 차례(아래 → 위): 반 부시 → 틀 아랫변 3번 → 부시 → 904 나사 막대(위쪽 16 mm 는 비움).",
+    y = notes(f, 610, ["관 C 축(6칸) 차례(아래 → 위): 반 부시 → 틀 왼변 3번 → 부시 → 904 나사 막대(위쪽 20 mm 는 비움). 틀 네 모서리에 발 핀.",
                        "관 A → 유니언 너트 B 를 관 위쪽에서 끼워 내림 → 플랜지를 막대 꼭대기에 맞댐 → 너트를 막대 나사에 조임.",
                        f"조였을 때 암나사가 막대에 {TH_L:.1f} mm 물려요. 반 바퀴({PLAY:.0f} mm) 풀면 헐렁, {(TH_L + PLAY) / CM.SC_P:.1f}바퀴 풀면 떨어져요."])
     f.table(20, y + 12, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -194,6 +271,8 @@ def check():
                너트_빈방=B_OUT - CH_R, 턱=LIP_T)
     axc_in_rod = AXC[1] - ROD_Z[0]
     bore_left = ROD_Z[1] - AXC[1]
+    bad_ov, worst, nov = overlaps()
+    ph = nut_phase()
     return [
         ("턱이 플랜지를 누름(턱 구멍 < 플랜지)", FL_R - LIP_HOLE >= 1.0, f"겹침 {FL_R - LIP_HOLE:.1f} mm"),
         ("관 A 가 턱 구멍을 지남", LIP_HOLE - TU_R >= 0.25, f"틈 {LIP_HOLE - TU_R:.2f} mm"),
@@ -207,5 +286,9 @@ def check():
         ("살 두께 2 mm 이상", min(walls.values()) >= 2, ", ".join(f"{k} {v:.1f}" for k, v in walls.items()) + " mm"),
         ("뽑을 것 두 개 한 덩어리·물 샐 틈 없음", len(nut.decompose()) == 1 and len(pa.decompose()) == 1, f"너트 {nut.volume():.0f} mm³, 관 A {pa.volume():.0f} mm³"),
         ("관 C 축이 막대 속에 들어감 / 위쪽 속은 비어 있음", axc_in_rod >= 24 and bore_left >= 12, f"축 {axc_in_rod:.1f} mm 들어감, 빈 속 {bore_left:.1f} mm"),
-        ("6칸 축 자리 = 틀 구멍", AXIS == (16.0, 0.0), "아랫변 3번"),
+        FRAME.check_row(inserts()),
+        ("틀·축·부시·904 막대·관 A·너트 B·발 핀끼리 겹치지 않음", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼, 축 ↔ 막대 십자 구멍은 뺌)"),
+        ("조인 자리에서 너트 암나사와 막대 나사산이 맞물리는 자리", min(ph, CM.SC_P - ph) < 1e-6, f"나선 어긋남 {ph:.2f} mm (피치 {CM.SC_P:.0f})"),
+        ("발: 틀 밑 반 부시보다 발 핀이 길어 틀이 탁자에 평평히 놓임", FT > HB, f"발 핀 {FT:.0f} mm > 반 부시 {HB:.0f} mm"),
     ]

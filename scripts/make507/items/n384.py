@@ -11,6 +11,7 @@ import numpy as np
 
 import common as CM
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 384
@@ -199,7 +200,39 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# 조립 좌표: 종이 z 0, 바늘 축 (0, 0) 세로, 팔 = +x. 막대·바퀴의 제 축(z)을 팔 방향(+x)으로 눕히는 돌림(거울 아님).
+ARM_TURN = [[0, 0, 1], [0, 1, 0], [-1, 0, 0]]      # 제 (x, y, z) → 조립 (z, y, −x): 제 z → +x
+
+
+def pivot_at():
+    return pivot().translate((0, 0, PV_Z0))
+
+
+def rod_at(rod=None):
+    """904 나사 막대: 팔 축 위 x 16.4 ~ 64.4, 높이 RHO"""
+    return (rod or CM.screw_rod()).transform(CM.mat(ARM_TURN, (ROD_X[0], 0, RHO)))
+
+
+def wheel_at(x0=None, w=None):
+    """그리는 바퀴: 평평한 면(제 z 0)이 받이 쪽(−x), 처음 자리는 막대 안쪽 끝(x 16.4). 막대 끝에서 피치의 정수배만큼 떨어져 나사산이 맞음"""
+    x0 = ROD_X[0] if x0 is None else x0
+    return (w or wheel()).transform(CM.mat(ARM_TURN, (x0, 0, RHO)))
+
+
+def overlaps_3d():
+    """바늘·부시 ↔ 받이, 바퀴 ↔ 받이, 바퀴 ↔ 종이 겹친 부피(solids.py)"""
+    pv = pivot_at()
+    paper = S.box((-80, -80, -2), (80, 80, 0))
+    return {"부시↔받이": S.overlap(S.tube((0, 0, 0), (0, 0, BUSH), 3.6), pv)[0],
+            "바늘↔받이": S.overlap(S.axle((0, 0, 0), (0, 0, NEEDLE)), pv)[0],
+            "바퀴↔받이": S.overlap(wheel_at(), pv)[0],
+            "막대↔받이": S.overlap(rod_at(), pv)[0],
+            "바퀴↔종이": S.overlap(wheel_at(), paper)[0]}
+
+
 def check():
+    ov3 = overlaps_3d()
     need, have = roll_numbers()
     w = wheel()
     pv = pivot()
@@ -234,4 +267,9 @@ def check():
         ("뽑을 것 두 개 물 샐 틈 없음·한 덩어리", len(w.decompose()) == 1 and len(pv.decompose()) == 1, f"바퀴 {w.volume():.0f} mm³, 받이 {pv.volume():.0f} mm³"),
         ("팔 축(7칸)이 막대 속에 들어간 길이", axle_in_rod >= 16, f"{axle_in_rod:.1f} mm"),
         ("팔이 바늘 축을 지남(소용돌이 가운데 = 바늘)", True, "가로 십자 구멍이 바늘 구멍과 같은 선 위(y 0), 벽 2 mm 앞에서 시작"),
+        ("바늘·부시·받이·막대·바퀴·종이 입체끼리 겹치지 않음(solids)", max(ov3.values()) < 0.5,
+         ", ".join(f"{k} {v:.2f}" for k, v in ov3.items()) + " mm³"),
+        ("바늘(3칸 축)이 받이 위로 나와 손가락으로 누름", NEEDLE - (PV_Z0 + PV_H) >= 5, f"{NEEDLE - PV_Z0 - PV_H:.1f} mm 나옴"),
+        ("팔 축(7칸)이 받이 십자 구멍 끝까지 + 막대를 지남", abs(ARM_X[1] - ARM_X[0] - (7 * STUD - 0.2)) < 1e-9 and ARM_X[1] <= ROD_X[1],
+         f"축 x {ARM_X[0]:.2f} ~ {ARM_X[1]:.2f}, 막대 끝 {ROD_X[1]:.1f}"),
     ]
