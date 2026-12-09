@@ -29,116 +29,116 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <line x1="60.0" y1="360.0" x2="60.0" y2="336.6" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
 <text x="42.0" y="352.3" class="s" font-size="11" text-anchor="middle">7.8</text>
 <text x="120.0" y="384.0" class="s" font-size="11" text-anchor="middle">옆 단면(901 큰 것과 같은 홈)</text>
-<path d="M330.00,480.08 L330.00,146.32 L308.16,146.32 L308.16,480.08 L330.00,480.08Z" fill="#4fa9d6" fill-opacity="0.35" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 2"/>
-<path d="M463.84,480.08 L463.84,146.32 L442.00,146.32 L442.00,480.08 L463.84,480.08Z" fill="#4fa9d6" fill-opacity="0.35" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 2"/>
-<text x="319.1" y="498.0" class="s" font-size="11" text-anchor="middle">앞 틀</text>
-<text x="452.9" y="498.0" class="s" font-size="11" text-anchor="middle">뒤 틀</text>
-<path d="M476.72,271.76 L476.72,265.04 L275.12,265.04 L275.12,271.76 L476.72,271.76Z" fill="#a7abae" fill-opacity="0.6" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.6" stroke-linejoin="round"/>
-<path d="M286.32,278.48 L286.32,258.32 L275.12,258.32 L275.12,278.48 L286.32,278.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M475.04,278.48 L475.04,258.32 L463.84,258.32 L463.84,278.48 L475.04,278.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M308.16,278.48 L308.16,258.32 L286.32,258.32 L286.32,278.48 L308.16,278.48Z" fill="#4fa9d6" fill-opacity="0.85" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M341.20,278.48 L341.20,258.32 L330.00,258.32 L330.00,278.48 L341.20,278.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M442.00,278.48 L442.00,258.32 L430.80,258.32 L430.80,278.48 L442.00,278.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M476.72,383.76 L476.72,377.04 L275.12,377.04 L275.12,383.76 L476.72,383.76Z" fill="#a7abae" fill-opacity="0.6" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.6" stroke-linejoin="round"/>
-<path d="M286.32,390.48 L286.32,370.32 L275.12,370.32 L275.12,390.48 L286.32,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M475.04,390.48 L475.04,370.32 L463.84,370.32 L463.84,390.48 L475.04,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M308.16,390.48 L308.16,370.32 L286.32,370.32 L286.32,390.48 L308.16,390.48Z" fill="#4fa9d6" fill-opacity="0.85" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M330.00,480.08 L330.00,146.32 L307.60,146.32 L307.60,480.08 L330.00,480.08Z" fill="#4fa9d6" fill-opacity="0.35" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 2"/>
+<path d="M464.40,480.08 L464.40,146.32 L442.00,146.32 L442.00,480.08 L464.40,480.08Z" fill="#4fa9d6" fill-opacity="0.35" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 2"/>
+<text x="318.8" y="498.0" class="s" font-size="11" text-anchor="middle">앞 틀</text>
+<text x="453.2" y="498.0" class="s" font-size="11" text-anchor="middle">뒤 틀</text>
+<path d="M475.60,249.36 L475.60,242.64 L274.00,242.64 L274.00,249.36 L475.60,249.36Z" fill="#a7abae" fill-opacity="0.6" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M285.20,256.08 L285.20,235.92 L274.00,235.92 L274.00,256.08 L285.20,256.08Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M475.60,256.08 L475.60,235.92 L464.40,235.92 L464.40,256.08 L475.60,256.08Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M307.60,256.08 L307.60,235.92 L285.20,235.92 L285.20,256.08 L307.60,256.08Z" fill="#4fa9d6" fill-opacity="0.85" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M341.20,256.08 L341.20,235.92 L330.00,235.92 L330.00,256.08 L341.20,256.08Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M442.00,256.08 L442.00,235.92 L430.80,235.92 L430.80,256.08 L442.00,256.08Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M475.60,383.76 L475.60,377.04 L274.00,377.04 L274.00,383.76 L475.60,383.76Z" fill="#a7abae" fill-opacity="0.6" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M285.20,390.48 L285.20,370.32 L274.00,370.32 L274.00,390.48 L285.20,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M475.60,390.48 L475.60,370.32 L464.40,370.32 L464.40,390.48 L475.60,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M307.60,390.48 L307.60,370.32 L285.20,370.32 L285.20,390.48 L307.60,390.48Z" fill="#4fa9d6" fill-opacity="0.85" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round"/>
 <path d="M341.20,390.48 L341.20,370.32 L330.00,370.32 L330.00,390.48 L341.20,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
 <path d="M442.00,390.48 L442.00,370.32 L430.80,370.32 L430.80,390.48 L442.00,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M363.04,313.20 L363.04,223.60 L341.20,223.60 L341.20,313.20 L363.04,313.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M363.04,313.20 L363.04,223.60 L341.20,223.60 L341.20,313.20 L363.04,313.20Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M363.04,313.20 L363.04,223.60 L341.20,223.60 L341.20,313.20 L363.04,313.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M363.04,290.80 L363.04,201.20 L341.20,201.20 L341.20,290.80 L363.04,290.80Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M363.04,290.80 L363.04,201.20 L341.20,201.20 L341.20,290.80 L363.04,290.80Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M363.04,290.80 L363.04,201.20 L341.20,201.20 L341.20,290.80 L363.04,290.80Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M363.04,425.20 L363.04,335.60 L341.20,335.60 L341.20,425.20 L363.04,425.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M363.04,425.20 L363.04,335.60 L341.20,335.60 L341.20,425.20 L363.04,425.20Z" fill="url(#hp2)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M363.04,425.20 L363.04,335.60 L341.20,335.60 L341.20,425.20 L363.04,425.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="352.1" y="442.0" class="s" font-size="11" text-anchor="middle">LL</text>
 <text x="352.1" y="458.8" class="s" font-size="11" text-anchor="middle" style="fill:#6b7280">헛돎</text>
-<path d="M384.88,313.20 L384.88,223.60 L363.04,223.60 L363.04,313.20 L384.88,313.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M384.88,313.20 L384.88,223.60 L363.04,223.60 L363.04,313.20 L384.88,313.20Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M384.88,313.20 L384.88,223.60 L363.04,223.60 L363.04,313.20 L384.88,313.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M384.88,290.80 L384.88,201.20 L363.04,201.20 L363.04,290.80 L384.88,290.80Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M384.88,290.80 L384.88,201.20 L363.04,201.20 L363.04,290.80 L384.88,290.80Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M384.88,290.80 L384.88,201.20 L363.04,201.20 L363.04,290.80 L384.88,290.80Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M384.88,425.20 L384.88,335.60 L363.04,335.60 L363.04,425.20 L384.88,425.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M384.88,425.20 L384.88,335.60 L363.04,335.60 L363.04,425.20 L384.88,425.20Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M384.88,425.20 L384.88,335.60 L363.04,335.60 L363.04,425.20 L384.88,425.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="374.0" y="442.0" class="s" font-size="11" text-anchor="middle">FL</text>
 <text x="374.0" y="458.8" class="s" font-size="11" text-anchor="middle" style="fill:#b91c1c">고정</text>
-<path d="M406.72,290.80 L406.72,246.00 L384.88,246.00 L384.88,290.80 L406.72,290.80Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M406.72,290.80 L406.72,246.00 L384.88,246.00 L384.88,290.80 L406.72,290.80Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M406.72,290.80 L406.72,246.00 L384.88,246.00 L384.88,290.80 L406.72,290.80Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M406.72,268.40 L406.72,223.60 L384.88,223.60 L384.88,268.40 L406.72,268.40Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M406.72,268.40 L406.72,223.60 L384.88,223.60 L384.88,268.40 L406.72,268.40Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M406.72,268.40 L406.72,223.60 L384.88,223.60 L384.88,268.40 L406.72,268.40Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M406.72,425.20 L406.72,335.60 L384.88,335.60 L384.88,425.20 L406.72,425.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M406.72,425.20 L406.72,335.60 L384.88,335.60 L384.88,425.20 L406.72,425.20Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M406.72,425.20 L406.72,335.60 L384.88,335.60 L384.88,425.20 L406.72,425.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="395.8" y="442.0" class="s" font-size="11" text-anchor="middle">FR</text>
 <text x="395.8" y="458.8" class="s" font-size="11" text-anchor="middle" style="fill:#b91c1c">고정</text>
-<path d="M428.56,290.80 L428.56,246.00 L406.72,246.00 L406.72,290.80 L428.56,290.80Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M428.56,290.80 L428.56,246.00 L406.72,246.00 L406.72,290.80 L428.56,290.80Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M428.56,290.80 L428.56,246.00 L406.72,246.00 L406.72,290.80 L428.56,290.80Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M428.56,268.40 L428.56,223.60 L406.72,223.60 L406.72,268.40 L428.56,268.40Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M428.56,268.40 L428.56,223.60 L406.72,223.60 L406.72,268.40 L428.56,268.40Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M428.56,268.40 L428.56,223.60 L406.72,223.60 L406.72,268.40 L428.56,268.40Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M428.56,425.20 L428.56,335.60 L406.72,335.60 L406.72,425.20 L428.56,425.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M428.56,425.20 L428.56,335.60 L406.72,335.60 L406.72,425.20 L428.56,425.20Z" fill="url(#hp2)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M428.56,425.20 L428.56,335.60 L406.72,335.60 L406.72,425.20 L428.56,425.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="417.6" y="442.0" class="s" font-size="11" text-anchor="middle">LR</text>
 <text x="417.6" y="458.8" class="s" font-size="11" text-anchor="middle" style="fill:#6b7280">헛돎</text>
-<path d="M358.28,422.68 L358.28,226.12 L345.96,226.12 L345.96,422.68 L358.28,422.68Z" fill="#7c2d12" fill-opacity="0.55" fill-rule="evenodd" stroke="#431407" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="361.9" y="338.4" class="s" font-size="11" text-anchor="start" style="fill:#6b7280">헛돎</text>
-<path d="M401.96,422.68 L401.96,248.52 L389.64,248.52 L389.64,422.68 L401.96,422.68Z" fill="#7c2d12" fill-opacity="0.55" fill-rule="evenodd" stroke="#431407" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="405.6" y="310.4" class="s" font-size="11" text-anchor="start" style="fill:#b91c1c">돌림</text>
-<text x="363.0" y="209.6" class="s" font-size="11" text-anchor="middle">큰 통</text>
-<text x="406.7" y="209.6" class="s" font-size="11" text-anchor="middle">작은 통</text>
+<path d="M358.28,422.68 L358.28,203.72 L345.96,203.72 L345.96,422.68 L358.28,422.68Z" fill="#7c2d12" fill-opacity="0.55" fill-rule="evenodd" stroke="#431407" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="361.9" y="327.2" class="s" font-size="11" text-anchor="start" style="fill:#6b7280">헛돎</text>
+<path d="M401.96,422.68 L401.96,226.12 L389.64,226.12 L389.64,422.68 L401.96,422.68Z" fill="#7c2d12" fill-opacity="0.55" fill-rule="evenodd" stroke="#431407" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="405.6" y="299.2" class="s" font-size="11" text-anchor="start" style="fill:#b91c1c">돌림</text>
+<text x="363.0" y="187.2" class="s" font-size="11" text-anchor="middle">큰 통</text>
+<text x="406.7" y="187.2" class="s" font-size="11" text-anchor="middle">작은 통</text>
 <text x="386.0" y="531.6" class="t" font-size="14" text-anchor="middle">느림(판화의 순간)</text>
 <text x="386.0" y="128.4" class="s" font-size="11" text-anchor="middle">아래 축 = 위 축 × 0.47</text>
-<path d="M620.00,480.08 L620.00,146.32 L598.16,146.32 L598.16,480.08 L620.00,480.08Z" fill="#4fa9d6" fill-opacity="0.35" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 2"/>
-<path d="M753.84,480.08 L753.84,146.32 L732.00,146.32 L732.00,480.08 L753.84,480.08Z" fill="#4fa9d6" fill-opacity="0.35" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 2"/>
-<text x="609.1" y="498.0" class="s" font-size="11" text-anchor="middle">앞 틀</text>
-<text x="742.9" y="498.0" class="s" font-size="11" text-anchor="middle">뒤 틀</text>
-<path d="M766.72,271.76 L766.72,265.04 L565.12,265.04 L565.12,271.76 L766.72,271.76Z" fill="#a7abae" fill-opacity="0.6" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.6" stroke-linejoin="round"/>
-<path d="M576.32,278.48 L576.32,258.32 L565.12,258.32 L565.12,278.48 L576.32,278.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M765.04,278.48 L765.04,258.32 L753.84,258.32 L753.84,278.48 L765.04,278.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M598.16,278.48 L598.16,258.32 L576.32,258.32 L576.32,278.48 L598.16,278.48Z" fill="#4fa9d6" fill-opacity="0.85" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M631.20,278.48 L631.20,258.32 L620.00,258.32 L620.00,278.48 L631.20,278.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M732.00,278.48 L732.00,258.32 L720.80,258.32 L720.80,278.48 L732.00,278.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M766.72,383.76 L766.72,377.04 L565.12,377.04 L565.12,383.76 L766.72,383.76Z" fill="#a7abae" fill-opacity="0.6" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.6" stroke-linejoin="round"/>
-<path d="M576.32,390.48 L576.32,370.32 L565.12,370.32 L565.12,390.48 L576.32,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M765.04,390.48 L765.04,370.32 L753.84,370.32 L753.84,390.48 L765.04,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M598.16,390.48 L598.16,370.32 L576.32,370.32 L576.32,390.48 L598.16,390.48Z" fill="#4fa9d6" fill-opacity="0.85" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M620.00,480.08 L620.00,146.32 L597.60,146.32 L597.60,480.08 L620.00,480.08Z" fill="#4fa9d6" fill-opacity="0.35" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 2"/>
+<path d="M754.40,480.08 L754.40,146.32 L732.00,146.32 L732.00,480.08 L754.40,480.08Z" fill="#4fa9d6" fill-opacity="0.35" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 2"/>
+<text x="608.8" y="498.0" class="s" font-size="11" text-anchor="middle">앞 틀</text>
+<text x="743.2" y="498.0" class="s" font-size="11" text-anchor="middle">뒤 틀</text>
+<path d="M765.60,249.36 L765.60,242.64 L564.00,242.64 L564.00,249.36 L765.60,249.36Z" fill="#a7abae" fill-opacity="0.6" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M575.20,256.08 L575.20,235.92 L564.00,235.92 L564.00,256.08 L575.20,256.08Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M765.60,256.08 L765.60,235.92 L754.40,235.92 L754.40,256.08 L765.60,256.08Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M597.60,256.08 L597.60,235.92 L575.20,235.92 L575.20,256.08 L597.60,256.08Z" fill="#4fa9d6" fill-opacity="0.85" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M631.20,256.08 L631.20,235.92 L620.00,235.92 L620.00,256.08 L631.20,256.08Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M732.00,256.08 L732.00,235.92 L720.80,235.92 L720.80,256.08 L732.00,256.08Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M765.60,383.76 L765.60,377.04 L564.00,377.04 L564.00,383.76 L765.60,383.76Z" fill="#a7abae" fill-opacity="0.6" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M575.20,390.48 L575.20,370.32 L564.00,370.32 L564.00,390.48 L575.20,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M765.60,390.48 L765.60,370.32 L754.40,370.32 L754.40,390.48 L765.60,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M597.60,390.48 L597.60,370.32 L575.20,370.32 L575.20,390.48 L597.60,390.48Z" fill="#4fa9d6" fill-opacity="0.85" fill-rule="evenodd" stroke="#1f5f80" stroke-width="0.8" stroke-linejoin="round"/>
 <path d="M631.20,390.48 L631.20,370.32 L620.00,370.32 L620.00,390.48 L631.20,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
 <path d="M732.00,390.48 L732.00,370.32 L720.80,370.32 L720.80,390.48 L732.00,390.48Z" fill="#f2c300" fill-opacity="0.9" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M653.04,313.20 L653.04,223.60 L631.20,223.60 L631.20,313.20 L653.04,313.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M653.04,313.20 L653.04,223.60 L631.20,223.60 L631.20,313.20 L653.04,313.20Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M653.04,313.20 L653.04,223.60 L631.20,223.60 L631.20,313.20 L653.04,313.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M653.04,290.80 L653.04,201.20 L631.20,201.20 L631.20,290.80 L653.04,290.80Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M653.04,290.80 L653.04,201.20 L631.20,201.20 L631.20,290.80 L653.04,290.80Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M653.04,290.80 L653.04,201.20 L631.20,201.20 L631.20,290.80 L653.04,290.80Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M653.04,425.20 L653.04,335.60 L631.20,335.60 L631.20,425.20 L653.04,425.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M653.04,425.20 L653.04,335.60 L631.20,335.60 L631.20,425.20 L653.04,425.20Z" fill="url(#hp2)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M653.04,425.20 L653.04,335.60 L631.20,335.60 L631.20,425.20 L653.04,425.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="642.1" y="442.0" class="s" font-size="11" text-anchor="middle">LL</text>
 <text x="642.1" y="458.8" class="s" font-size="11" text-anchor="middle" style="fill:#6b7280">헛돎</text>
-<path d="M674.88,313.20 L674.88,223.60 L653.04,223.60 L653.04,313.20 L674.88,313.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M674.88,313.20 L674.88,223.60 L653.04,223.60 L653.04,313.20 L674.88,313.20Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M674.88,313.20 L674.88,223.60 L653.04,223.60 L653.04,313.20 L674.88,313.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M674.88,290.80 L674.88,201.20 L653.04,201.20 L653.04,290.80 L674.88,290.80Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M674.88,290.80 L674.88,201.20 L653.04,201.20 L653.04,290.80 L674.88,290.80Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M674.88,290.80 L674.88,201.20 L653.04,201.20 L653.04,290.80 L674.88,290.80Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M674.88,425.20 L674.88,335.60 L653.04,335.60 L653.04,425.20 L674.88,425.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M674.88,425.20 L674.88,335.60 L653.04,335.60 L653.04,425.20 L674.88,425.20Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M674.88,425.20 L674.88,335.60 L653.04,335.60 L653.04,425.20 L674.88,425.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="664.0" y="442.0" class="s" font-size="11" text-anchor="middle">FL</text>
 <text x="664.0" y="458.8" class="s" font-size="11" text-anchor="middle" style="fill:#b91c1c">고정</text>
-<path d="M696.72,290.80 L696.72,246.00 L674.88,246.00 L674.88,290.80 L696.72,290.80Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M696.72,290.80 L696.72,246.00 L674.88,246.00 L674.88,290.80 L696.72,290.80Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M696.72,290.80 L696.72,246.00 L674.88,246.00 L674.88,290.80 L696.72,290.80Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M696.72,268.40 L696.72,223.60 L674.88,223.60 L674.88,268.40 L696.72,268.40Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M696.72,268.40 L696.72,223.60 L674.88,223.60 L674.88,268.40 L696.72,268.40Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M696.72,268.40 L696.72,223.60 L674.88,223.60 L674.88,268.40 L696.72,268.40Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M696.72,425.20 L696.72,335.60 L674.88,335.60 L674.88,425.20 L696.72,425.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M696.72,425.20 L696.72,335.60 L674.88,335.60 L674.88,425.20 L696.72,425.20Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M696.72,425.20 L696.72,335.60 L674.88,335.60 L674.88,425.20 L696.72,425.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="685.8" y="442.0" class="s" font-size="11" text-anchor="middle">FR</text>
 <text x="685.8" y="458.8" class="s" font-size="11" text-anchor="middle" style="fill:#b91c1c">고정</text>
-<path d="M718.56,290.80 L718.56,246.00 L696.72,246.00 L696.72,290.80 L718.56,290.80Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M718.56,290.80 L718.56,246.00 L696.72,246.00 L696.72,290.80 L718.56,290.80Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M718.56,290.80 L718.56,246.00 L696.72,246.00 L696.72,290.80 L718.56,290.80Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M718.56,268.40 L718.56,223.60 L696.72,223.60 L696.72,268.40 L718.56,268.40Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M718.56,268.40 L718.56,223.60 L696.72,223.60 L696.72,268.40 L718.56,268.40Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M718.56,268.40 L718.56,223.60 L696.72,223.60 L696.72,268.40 L718.56,268.40Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M718.56,425.20 L718.56,335.60 L696.72,335.60 L696.72,425.20 L718.56,425.20Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M718.56,425.20 L718.56,335.60 L696.72,335.60 L696.72,425.20 L718.56,425.20Z" fill="url(#hp2)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M718.56,425.20 L718.56,335.60 L696.72,335.60 L696.72,425.20 L718.56,425.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="707.6" y="442.0" class="s" font-size="11" text-anchor="middle">LR</text>
 <text x="707.6" y="458.8" class="s" font-size="11" text-anchor="middle" style="fill:#6b7280">헛돎</text>
-<path d="M670.12,422.68 L670.12,226.12 L657.80,226.12 L657.80,422.68 L670.12,422.68Z" fill="#7c2d12" fill-opacity="0.55" fill-rule="evenodd" stroke="#431407" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="673.8" y="338.4" class="s" font-size="11" text-anchor="start" style="fill:#b91c1c">돌림</text>
-<path d="M713.80,422.68 L713.80,248.52 L701.48,248.52 L701.48,422.68 L713.80,422.68Z" fill="#7c2d12" fill-opacity="0.55" fill-rule="evenodd" stroke="#431407" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="717.4" y="310.4" class="s" font-size="11" text-anchor="start" style="fill:#6b7280">헛돎</text>
-<text x="653.0" y="209.6" class="s" font-size="11" text-anchor="middle">큰 통</text>
-<text x="696.7" y="209.6" class="s" font-size="11" text-anchor="middle">작은 통</text>
+<path d="M670.12,422.68 L670.12,203.72 L657.80,203.72 L657.80,422.68 L670.12,422.68Z" fill="#7c2d12" fill-opacity="0.55" fill-rule="evenodd" stroke="#431407" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="673.8" y="327.2" class="s" font-size="11" text-anchor="start" style="fill:#b91c1c">돌림</text>
+<path d="M713.80,422.68 L713.80,226.12 L701.48,226.12 L701.48,422.68 L713.80,422.68Z" fill="#7c2d12" fill-opacity="0.55" fill-rule="evenodd" stroke="#431407" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="717.4" y="299.2" class="s" font-size="11" text-anchor="start" style="fill:#6b7280">헛돎</text>
+<text x="653.0" y="187.2" class="s" font-size="11" text-anchor="middle">큰 통</text>
+<text x="696.7" y="187.2" class="s" font-size="11" text-anchor="middle">작은 통</text>
 <text x="676.0" y="531.6" class="t" font-size="14" text-anchor="middle">빠름(두 벨트를 한 칸 옮김)</text>
 <text x="676.0" y="128.4" class="s" font-size="11" text-anchor="middle">아래 축 = 위 축 × 1.00</text>
 <text x="20.0" y="420.0" class="s" font-size="11" text-anchor="start">느림: 왼 벨트는 헐거운 LL 에서 헛돌고, 오른</text>

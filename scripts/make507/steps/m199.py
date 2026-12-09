@@ -43,6 +43,10 @@ STEPS = [
          add=[L.frame(F), L.pin_at(F, '아랫변', 5, '-y'), L.pin_at(F, '윗변', 5, '-y')]),
     dict(text='11칸 빔(자홍)을 세로로 대고 1번·11번 구멍을 두 핀에 끼워요. 빔 구멍은 아래부터 1~11번이에요.',
          add=[L.beam('beam11', (0, -FT / 2, -40.0), (0, -FT / 2, 40.0), hole='y')]),
+    dict(text='뒤판 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂고, 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 앞에서 여섯째 구멍을 두 핀에 끼워 발로 써요. '
+              '발이 앞쪽으로 길게 나와 뒤판이 앞으로 넘어지지 않아요.',
+         add=[L.pin_at(F, '아랫변', n, '-z', depth=F.hole('아랫변', n)[2] - sum(N.FOOT_PIN) / 2) for n in N.FOOT_N]
+             + [L.beam('beam7', (x, N.FOOT_Y[0], N.FOOT_Z), (x, N.FOOT_Y[1], N.FOOT_Z), hole='z') for x in N.FOOT_X]),
     dict(text='5칸 축(연회색)에 부시(연회색)를 끼우고, 뒤에서 11칸 빔 6번 구멍에 꽂아요. 부시는 뒤판 빈칸 안에 들어가요. '
               '(그림은 뒤에서 본 모습)',
          add=[L.span('axle5', (0, N.AX5[0], 0), (0, N.AX5[1], 0)), _on_axle('bush', 0)],

@@ -110,7 +110,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M750.16,440.00 L750.16,403.20 L717.04,403.20 L717.04,440.00 L750.16,440.00Z" fill="#9c3279" fill-opacity="0.95" fill-rule="evenodd" stroke="#521640" stroke-width="1.1" stroke-linejoin="round"/>
 <path d="M823.76,440.00 L823.76,403.20 L790.64,403.20 L790.64,440.00 L823.76,440.00Z" fill="#9c3279" fill-opacity="0.95" fill-rule="evenodd" stroke="#521640" stroke-width="1.1" stroke-linejoin="round"/>
 <path d="M818.24,497.50 L818.24,476.80 L796.16,476.80 L796.16,497.50 L818.24,497.50Z" fill="#0a5bc4" fill-opacity="1.0" fill-rule="evenodd" stroke="#062f66" stroke-width="0.8" stroke-linejoin="round"/>
-<path d="M744.64,440.00 L744.64,256.00 L722.56,256.00 L722.56,440.00 L744.64,440.00Z" fill="#a7abae" fill-opacity="1.0" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M744.64,458.40 L744.64,274.40 L722.56,274.40 L722.56,458.40 L744.64,458.40Z" fill="#a7abae" fill-opacity="1.0" fill-rule="evenodd" stroke="#5b6064" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M750.16,458.40 L750.16,440.00 L717.04,440.00 L717.04,458.40 L750.16,458.40Z" fill="#f2c300" fill-opacity="1.0" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
 <path d="M750.16,403.20 L750.16,384.80 L717.04,384.80 L717.04,403.20 L750.16,403.20Z" fill="#f2c300" fill-opacity="1.0" fill-rule="evenodd" stroke="#8a6d00" stroke-width="0.8" stroke-linejoin="round"/>
 <path d="M770.40,384.80 L770.40,367.32 L696.80,367.32 L696.80,384.80 L770.40,384.80Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M770.40,384.80 L770.40,367.32 L696.80,367.32 L696.80,384.80 L770.40,384.80Z" fill="url(#hp2)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
@@ -155,7 +156,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <polyline points="750.2,283.6 798.0,210.0" class="lead"/>
 <text x="802.0" y="214.5" class="t" font-size="14" text-anchor="start">부시</text>
 <text x="770.4" y="550.4" class="s" font-size="11" text-anchor="middle">옆에서 보면 웜이 두 바퀴 이 테를 함께 물어요</text>
-<text x="20.0" y="610.0" class="s" font-size="11" text-anchor="start">바퀴 축(5칸, 바퀴 빔 3번): 바퀴 빔 → 반 부시 → 웜휠 B(헛돎) → 웜휠 A(축에 박힘) → 부시. 웜은 두 바퀴 사이 높이에서 두 이 테를 함께 물어요.</text>
+<text x="20.0" y="610.0" class="s" font-size="11" text-anchor="start">바퀴 축(5칸, 바퀴 빔 3번): 반 부시(빔 밑, 틀 가운데 빈 곳) → 바퀴 빔 → 반 부시 → 웜휠 B(헛돎) → 웜휠 A(축에 박힘) → 부시. 웜은 두 바퀴 사이 높이에서 두 이 테를 함께 물어요.</text>
 <text x="20.0" y="628.0" class="s" font-size="11" text-anchor="start">틀의 ○ 는 위아래로 뚫린 구멍, 선이 그어진 것은 옆으로 뚫린 구멍이에요. 그래서 바퀴 축은 틀이 아니라 빔에 꽂아요.</text>
 <text x="20.0" y="646.0" class="s" font-size="11" text-anchor="start">웜 1바퀴: A 18°, B 17.14°. 21바퀴: A 가 B 보다 이 하나(18°) 앞서요. 420바퀴: 한 바퀴 앞서요.</text>
 <text x="20.0" y="678.0" class="t" font-size="14" text-anchor="start">준비물</text>
@@ -191,7 +192,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="679.8" y="788.1" class="n" font-size="9.5" text-anchor="start">(빨강)</text>
 <rect x="808.9" y="688.0" width="90.5" height="96.0" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
 <g transform="translate(812.9,692.0)"><image href="../lego/half_bush.png" x="0" y="0" width="59.4" height="60.0" preserveAspectRatio="xMidYMid meet"/></g>
-<text x="878.3" y="727.0" class="t" font-size="14" text-anchor="start">×3</text>
+<text x="878.3" y="727.0" class="t" font-size="14" text-anchor="start">×4</text>
 <text x="812.9" y="766.0" class="n" font-size="9.5" text-anchor="start">반 부시</text>
 <text x="812.9" y="778.0" class="n" font-size="9.5" text-anchor="start">(노랑)</text>
 <rect x="20.0" y="800.1" width="97.8" height="96.0" rx="6" fill="#ffffff" stroke="#e2e8f0"/>

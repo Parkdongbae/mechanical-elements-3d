@@ -209,7 +209,7 @@ RB, RBO = PUL["b"]
 RD, RDO = 10.0, 12.0                    # 상자 홈 바퀴 Ø24(A): 끈 반지름(어림), 바깥 반지름
 DISC_T = 3.9
 D_C = (0.0, 6 * STUD)                   # D: 틀 왼변 7번(48)
-P_HOLES = (4, 6, 8)                     # P: 틀 오른변 4·6·8번 구멍(24·40·56) 가운데 하나에 꽂음
+P_HOLES = (5, 7, 9)                     # P: 틀 오른변 5·7·9번 구멍(32·48·64, 앞뒤로 뚫린 홀수 번) 가운데 하나에 꽂음. 짝수 번은 옆으로 뚫린 구멍이라 축이 앞뒤로 안 지나감
 B1_X, B2_X, FIX_X = beam_x(9), beam_x(15), beam_x(3)   # 48(틀 7번), 96(틀 밖, 추가 P 를 비켜 내려옴), 0(틀 1번: 들보 붙잡는 축)
 EYE_A = 2 * STUD                        # A 걸이(3칸 빔 1·3번): 도르래 ~ 윗 눈 16
 C_W = 50.0                              # 추 C(g)
@@ -251,8 +251,8 @@ def lift(xa, ya):
 
 
 XA0 = B1_X - RS                         # A 눈 줄이 곧게 서는 x
-YA_MID = 78.5                           # 80 이면 P 8번에서 A 윗 눈 축이 B1 테에 0.55 mm 까지 붙어(원끼리 거리) 1.5 mm 내림
-L_BELT = belt(XA0, YA_MID, p_c(1))["L"]   # P 가 가운데(6번)일 때 A 가 YA_MID 높이가 되게 끈 고리 길이를 정함
+YA_MID = 77.0                           # P 가 9번일 때 A 윗 눈 축 ~ B1 테가 약 4.5 mm(원끼리 거리). 82 이면 0.1 mm 까지 붙음
+L_BELT = belt(XA0, YA_MID, p_c(1))["L"]   # P 가 가운데(7번)일 때 A 가 YA_MID 높이가 되게 끈 고리 길이를 정함
 
 
 def ux(a, b):
@@ -308,19 +308,165 @@ GUIDE = dict(
         "016 처럼 11×15 틀(하늘색) 두 개를 40 mm 떨어지게 세우고 아랫변 1번·11번을 9칸 축(연회색)으로 이어요(바깥에 부시).",
         "윗 들보: 15칸 빔(검정) 두 개를 윗변 높이에 넣고(빔 3번 = 틀 윗변 1번), 빔 9번(틀 7번)에 8칸 축으로 901 작은 도르래 B1, 빔 3번(틀 1번)에 도르래 없는 8칸 축, 틀 밖 빔 15번(끝)에는 3칸 축(노랑)으로 B2.",
         "D: 9칸 축을 2칸 빔(하늘색) 손잡이 → 앞 틀 왼변 7번 → 부시 2 → 901 큰 도르래 → 부시 2 → 뒤 틀 → 반 부시로 꽂고, 손잡이 빔 끝에 3칸 핀(파랑). "
-        "P: 8칸 축을 반 부시 → 앞 틀 오른변 6번 → 부시 2 → 901 작은 도르래 → 부시 2 → 뒤 틀 → 반 부시.",
+        "P: 8칸 축을 반 부시 → 앞 틀 오른변 7번 → 부시 2 → 901 작은 도르래 → 부시 2 → 뒤 틀 → 반 부시.",
         "A: 3칸 빔(노랑) 두 개 사이 3번 구멍에 3칸 축으로 홈 바퀴 Ø24 와 반 부시, 1번 구멍에 윗 눈 축. 끈 45 cm 를 A 윗 눈에 묶어 B1 을 왼쪽에서 넘기고 B2 를 넘겨 틀 밖으로 내려 50 g 추 C 를 달아요.",
-        "벨트: 끈을 D·A·P 바깥으로 한 바퀴 둘러 묶어 고리를 만들어요(P 가 6번일 때 A 가 틀 위쪽 3분의 2 높이). 손잡이로 D 를 돌리며 P 가 도는 것을 보고, P 축을 4번·8번 구멍으로 옮겨 꽂아 A 와 C 의 높이를 견줘 봐요.",
+        "벨트: 끈을 D·A·P 바깥으로 한 바퀴 둘러 묶어 고리를 만들어요(P 가 7번일 때 A 가 틀 위쪽 3분의 2 높이). 손잡이로 D 를 돌리며 P 가 도는 것을 보고, P 축을 5번·9번 구멍(앞뒤로 뚫린 홀수 번)으로 옮겨 꽂아 A 와 C 의 높이를 견줘 봐요.",
     ],
-    ask=["P 를 위(8번)로 옮기면 A 는 올라갈까요, 내려갈까요? 추 C 는요?",
+    ask=["P 를 위(9번)로 옮기면 A 는 올라갈까요, 내려갈까요? 추 C 는요?",
          "벨트를 고무줄로 바꾸면 A 와 C 가 하던 일을 누가 대신할까요? 그때 무엇이 나빠질까요?"],
     note="새로 뽑는 부품은 없어요. 공용 901 큰 도르래 1개(D)와 작은 도르래 3개(P·B1·B2)를 뽑아 써요. A 는 상자의 홈 바퀴 Ø24 예요(두께가 반 칸이라 반 부시와 나란히).",
     common=["901"],
-    simplify=["판화의 P 는 느리게 위아래로 오가지만, 여기서는 P 축을 틀 오른변의 다른 구멍(4·6·8번)에 옮겨 꽂아 자리를 바꿔요. 옮긴 뒤 A 가 새 자리로 가 멈추는 것으로 같은 원리를 보여요.",
+    simplify=["판화의 P 는 느리게 위아래로 오가지만, 여기서는 P 축을 틀 오른변의 다른 구멍(5·7·9번, 앞뒤로 뚫린 홀수 번)에 옮겨 꽂아 자리를 바꿔요. 옮긴 뒤 A 가 새 자리로 가 멈추는 것으로 같은 원리를 보여요.",
               "판화의 A 는 벨트 두 가닥이 위에서 만나는 것처럼 그려져 있지만, 설계표의 첫 읽기대로 D·A·P 셋을 감는 삼각형 벨트의 위 꼭짓점 풀리로 만들었어요.",
               "벨트는 묶은 끈 고리예요(고무줄이면 고무줄이 늘어나 길이 차이를 받아 버려 A 가 하는 일이 보이지 않아요).",
               "추 C 는 틀 밖(B2 오른쪽)으로 내려 매달아요. 판화처럼 어두운 상자 대신 50 g 고리 추예요."],
 )
+
+
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# 틀 좌표 mm: x 오른쪽(그림의 x), y 뒤(앞 틀 4~12, 뒤 틀 52~60, 벨트·도르래 가운데 면 32), z 위(그림의 y, 아랫변 구멍 0).
+# 세운 11×15 틀은 홀수 번 구멍만 앞뒤로(틀 면에 수직) 뚫려 있고 짝수 번은 옆 구멍이다(holes.py).
+import numpy as np
+import holes as H
+import solids as S
+
+Y_MID = 32.0
+Y_FR = {"앞": 8.0, "뒤": 56.0}                                  # 앞·뒤 틀 두께 가운데
+FRAMES3 = {s: H.Frame("frame11x15", at=(0.0, y, 0.0), i="+x", j="+z") for s, y in Y_FR.items()}
+BEAM_Y = (24.0, 40.0)                                           # 윗 들보 두 장(앞·뒤) 두께 가운데
+TOP_AXLES = [(B1_X, "B1"), (FIX_X, "붙잡는 축")]                  # 윗변을 지나는 8칸 축
+D_Y = (-4.0, 68.0)                                              # D 9칸 축: 손잡이 빔 앞면 ~ 뒤 반 부시 뒤 4 mm
+HANDLE = (D_C[0] - STUD, D_C[1])                                # 손잡이 2칸 빔 둥근 구멍(왼쪽으로) — 3칸 핀이 앞으로
+A_BEAM_Y = (Y_MID - DISC_T / 2 - 4.0, Y_MID + DISC_T / 2 + 4.0 + 4.0)   # A 걸이 빔 두 장: 홈 바퀴(가운데 면) + 반 부시를 사이에
+A_HB_Y = Y_MID + DISC_T / 2 + 2.0                               # A 홈 바퀴 옆 반 부시 가운데
+
+
+def inserts3():
+    """틀마다 꽂는 것: {앞/뒤: [(이름, 자리, 방향)]} — P 는 옮겨 꽂는 세 자리 모두"""
+    out = {}
+    for s in Y_FR:
+        out[s] = [(f"{s} 아래 9칸 축 {n}번", ("아랫변", n), "y") for n in (1, 11)] + \
+            [(f"{s} D 9칸 축", ("왼변", 7), "y")] + [(f"{s} P 8칸 축 {n}번", ("오른변", n), "y") for n in P_HOLES] + \
+            [(f"{s} 윗변 {int(round(x / STUD)) + 1}번 8칸 축({nm})", ("윗변", int(round(x / STUD)) + 1), "y") for x, nm in TOP_AXLES]
+    return out
+
+
+def holes_row():
+    bad, n = [], 0
+    for k, lst in inserts3().items():
+        bad += FRAMES3[k].check(lst)
+        n += len(lst)
+    return ("세운 틀 앞뒤로 꽂는 축은 앞뒤로 뚫린 구멍에만(holes.py)", not bad, "; ".join(bad) if bad else f"틀 둘에 {n}곳 모두 앞뒤로 뚫린 구멍(P 세 자리 포함)")
+
+
+def beam3d(p0, p1, axis="y"):
+    """곧은 빔 입체(구멍 축 axis, 끝 구멍 p0·p1, 축과 나란한 자세만)"""
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+    a = H.vec(axis)
+    u = (p1 - p0) / max(np.linalg.norm(p1 - p0), 1e-9)
+    w = np.abs(np.cross(u, a))
+    ext = np.abs(a) * H.THICK / 2 + w * 3.6
+    m = S.box(np.minimum(p0, p1) - ext, np.maximum(p0, p1) + ext) + \
+        S.cylinder(p0 - a * 4, p0 + a * 4, 3.6) + S.cylinder(p1 - a * 4, p1 + a * 4, 3.6)
+    n = int(round(np.linalg.norm(p1 - p0) / STUD)) + 1
+    for k in range(n):
+        c = p0 + u * STUD * k
+        m = m - S.cylinder(c - a * 5, c + a * 5, 2.45, 24)
+    return m
+
+
+def yspan(x, z, y0, y1):
+    return (x, y0, z), (x, y1, z)
+
+
+def pulley3d(kind, x, z):
+    """901 도르래(축 y, 두께 가운데 y 32)"""
+    return CM.pulley(kind).transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], (x, Y_MID - T / 2, z)))
+
+
+def axle_stack(x, z, nm, pulley=None, bushes=(16.0, 48.0)):
+    """8칸 축(y 0~64): 반 부시 → 틀 → 부시 → … → 부시 → 틀 → 반 부시"""
+    out = [(f"8칸 축({nm})", S.axle(*yspan(x, z, 0.0, 64.0)))]
+    out += [(f"반 부시({nm}) y{y:.0f}", S.tube(*yspan(x, z, y - 1.9, y + 1.9), 3.6)) for y in (2.0, 62.0)]
+    out += [(f"부시({nm}) y{y:.0f}", S.tube(*yspan(x, z, y - 3.9, y + 3.9), 3.6)) for y in bushes]
+    if pulley:
+        out.append((f"{nm} 도르래", pulley3d(pulley, x, z)))
+    return out
+
+
+def static_solids(i):
+    """움직이지 않는 부품(P 는 구멍 i 자리)"""
+    out = [(f"{s} 틀", S.frame(F)) for s, F in FRAMES3.items()]
+    for x in (0.0, 80.0):
+        out.append((f"아래 9칸 축 x{x:.0f}", S.axle(*yspan(x, 0.0, -4.0, 68.0))))
+        out += [(f"아래 부시 x{x:.0f} y{y:.0f}", S.tube(*yspan(x, 0.0, y - 3.9, y + 3.9), 3.6)) for y in (0.0, 64.0)]
+    x, z = D_C
+    out += [("9칸 축(D)", S.axle(*yspan(x, z, *D_Y))), ("D 도르래", pulley3d("big", x, z)),
+            ("손잡이 2칸 빔", beam3d((x, 0.0, z), (HANDLE[0], 0.0, HANDLE[1]))),
+            ("손잡이 3칸 핀", S.cylinder((HANDLE[0], 4.0, HANDLE[1]), (HANDLE[0], 4.0 - 3 * 7.8, HANDLE[1]), 2.4)),
+            ("D 반 부시", S.tube(*yspan(x, z, 60.1, 63.9), 3.6))]
+    out += [(f"D 부시 y{y:.0f}", S.tube(*yspan(x, z, y - 3.9, y + 3.9), 3.6)) for y in (16.0, 24.0, 40.0, 48.0)]
+    pc = p_c(i)
+    out += axle_stack(pc[0], pc[1], "P", "small", (16.0, 24.0, 40.0, 48.0))
+    for y in BEAM_Y:
+        out.append((f"윗 들보 y{y:.0f}", beam3d((BEAM_X0, y, TOP), (BEAM_X0 + 14 * STUD, y, TOP))))
+    out += axle_stack(B1_X, TOP, "B1", "small") + axle_stack(FIX_X, TOP, "붙잡는 축")
+    out += [("B2 3칸 축", S.axle(*yspan(B2_X, TOP, 20.0, 44.0))), ("B2 도르래", pulley3d("small", B2_X, TOP))]
+    return out
+
+
+def a_solids(i):
+    """A 걸이(P 구멍 i 일 때 A 가 멈추는 자리)"""
+    s = state(i)
+    x, z = s["xa"], s["ya"]
+    out = [(f"A 걸이 빔 y{b:.1f}", beam3d((x, b, z + EYE_A), (x, b, z))) for b in A_BEAM_Y]
+    out += [("A 3칸 축", S.axle(*yspan(x, z, A_BEAM_Y[0] - 4, A_BEAM_Y[0] + 20))),
+            ("A 눈 3칸 축", S.axle(*yspan(x, z + EYE_A, A_BEAM_Y[0] - 4, A_BEAM_Y[0] + 20))),
+            ("A 홈 바퀴", S.tube(*yspan(x, z, Y_MID - DISC_T / 2, Y_MID + DISC_T / 2), RDO)),
+            ("A 반 부시", S.tube(*yspan(x, z, A_HB_Y - 1.9, A_HB_Y + 1.9), 3.6))]
+    return out
+
+
+ALLOWED = {("9칸 축(D)", "D 도르래"), ("8칸 축(P)", "P 도르래"), ("8칸 축(B1)", "B1 도르래"), ("B2 3칸 축", "B2 도르래"),
+           ("9칸 축(D)", "손잡이 2칸 빔")}       # 십자 구멍(도르래·2칸 빔 십자 구멍에 축)
+
+
+def overlap_row():
+    """P 세 자리마다 모든 부품 짝의 겹친 부피(테두리 상자가 닿는 짝만 잼)"""
+    bad, worst, n = [], 0.0, 0
+    for i in range(3):
+        ps = static_solids(i) + a_solids(i)
+        bb = [(nm, m, m.bounding_box()) for nm, m in ps]
+        for a_ in range(len(bb)):
+            for b_ in range(a_ + 1, len(bb)):
+                a, b = bb[a_], bb[b_]
+                if (a[0], b[0]) in ALLOWED or (b[0], a[0]) in ALLOWED:
+                    continue
+                if any(a[2][k] >= b[2][k + 3] - 0.05 or b[2][k] >= a[2][k + 3] - 0.05 for k in range(3)):
+                    continue
+                v, hit = S.overlap(a[1], b[1])
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a[0]}↔{b[0]}(P {P_HOLES[i]}번) {v:.1f}")
+    return ("레고·도르래끼리 겹치지 않음(P 세 자리, 틀은 실제 방향 구멍만)", not bad,
+            "; ".join(bad[:6]) if bad else f"닿을 수 있는 짝 {n}번 재어 겹친 부피 최대 {worst:.2f} mm³")
+
+
+STAND_MASS = dict(frame11x15=12.0, beam15=3.0, axle=1.0, pul_b=3.5, pul_s=1.0, bush=0.3)   # 어림 무게(g)
+
+
+def stand_row():
+    """받침이 앞뒤로 넓게 서는지, 틀 밖(오른쪽)에 매달린 추 C 의 돌림 힘으로 옆으로 넘어지지 않는지(오른쪽 아래 모서리 x 84 둘레)"""
+    depth = (Y_FR["뒤"] + 4) - (Y_FR["앞"] - 4)
+    m = STAND_MASS
+    body = 2 * m["frame11x15"] + 2 * m["beam15"] + 7 * m["axle"] + m["pul_b"] + 3 * m["pul_s"] + 16 * m["bush"]
+    edge = 80.0 + 4.0
+    stay = body * (edge - 40.0)                    # 받침 무게(가운데 x 40 어림)
+    tip = C_W * (B2_X + RS - edge)                 # 추 C 줄이 B2 오른쪽에서 내려옴
+    return ("받침이 서서 넘어지지 않음", depth >= 50 and stay > 1.5 * tip,
+            f"두 틀이 9칸 축 둘·윗 들보로 묶여 앞뒤 {depth:.0f} mm, 옆 88 mm 넓이로 섬. 오른쪽 모서리 둘레 돌림 힘: 받침 약 {body:.0f} g × {edge - 40:.0f} mm = {stay:.0f} "
+            f"> 추 C {C_W:.0f} g × {B2_X + RS - edge:.1f} mm = {tip:.0f} (g·mm, {stay / tip:.1f}배)")
 
 
 # ═════════════ 그림 ═════════════
@@ -393,9 +539,9 @@ def draw():
     draw_rope(f, s["lift"], 2.0, end_y=c_y(1))
     draw_weight(f, B2_X + RS, c_y(1), "C")
     f.label(D_C[0] - RBO * 0.7, D_C[1] - RBO * 0.7, -14, D_C[1] - 28, "D", "end")
-    f.label(80 - RO, p_c(1)[1], 58, p_c(1)[1] - 14, "P(6번)", "end")
-    f.label(80 - RS, p_c(0)[1], 58, p_c(0)[1] - 12, "P 4번(점선)", "end")
-    f.label(80 - RS, p_c(2)[1], 64, p_c(2)[1] + 4, "P 8번(점선)", "end")
+    f.label(80 - RO, p_c(1)[1], 58, p_c(1)[1] - 14, "P(7번)", "end")
+    f.label(80 - RS, p_c(0)[1], 58, p_c(0)[1] - 12, "P 5번(점선)", "end")
+    f.label(80 - RS, p_c(2)[1], 64, p_c(2)[1] + 4, "P 9번(점선)", "end")
     f.label(s["xa"] - RDO, s["ya"], s["xa"] - 26, s["ya"] + 10, "A", "end")
     para(f, 470, 80, [
         "벨트(끈 고리)의 길이는 그대로예요. P 를 옮기면 D·A·P 를 감는 길이가 바뀌므로, 추 C 에 들려 있는 A 가 그만큼 오르내려 벨트가 늘 팽팽해요.",
@@ -408,14 +554,14 @@ def draw():
     out.append(f.save("023-parts.svg", "023 움직이는 풀리 전동 원리 그림"))
 
     f = Fig(900, 860)
-    f.text(20, 32, "023 조립 — 앞에서 본 모습(틀은 뒤라 흐리게). 왼쪽: P 가 4번, 오른쪽: P 가 8번", "h", "start", px=True)
+    f.text(20, 32, "023 조립 — 앞에서 본 모습(틀은 뒤라 흐리게). 왼쪽: P 가 5번, 오른쪽: P 가 9번", "h", "start", px=True)
     f.at(140, 500, 3.0)
-    _scene(f, 0, "P 를 오른변 4번에")
+    _scene(f, 0, "P 를 오른변 5번에")
     f.at(550, 500, 3.0)
-    _scene(f, 2, "P 를 오른변 8번에")
+    _scene(f, 2, "P 를 오른변 9번에")
     y = para(f, 20, 560, [
         "틀 왼변·오른변 숫자는 아래에서 센 구멍 번호, 윗 들보 숫자는 15칸 빔 구멍 번호(들보 3번 = 틀 윗변 1번)예요.",
-        "D: 왼변 7번(901 큰 도르래, 손잡이). P: 오른변 4·6·8번 중 하나(901 작은 도르래, 점선 = 다른 자리). B1: 들보 9번, B2: 들보 15번(틀 밖), 들보 3번은 붙잡는 축.",
+        "D: 왼변 7번(901 큰 도르래, 손잡이). P: 오른변 5·7·9번 중 하나(901 작은 도르래, 점선 = 다른 자리). B1: 들보 9번, B2: 들보 15번(틀 밖), 들보 3번은 붙잡는 축.",
         "A: 3칸 빔 두 개 — 1번 윗 눈(추 줄), 3번 홈 바퀴 Ø24 + 반 부시. 추 C 는 B2 오른쪽 틀 밖으로 내려와요.",
     ], 860)
     f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -471,20 +617,23 @@ def check():
     on_grid = all(abs(p_c(i)[1] / STUD - round(p_c(i)[1] / STUD)) < 1e-9 for i in range(3)) and abs(D_C[1] / STUD - round(D_C[1] / STUD)) < 1e-9
     stackD = 7.8 + 7.8 + 16 + T + 16 + 7.8 + 4.0
     return [
-        ("벨트 길이 그대로(끈 고리)", max(lens) - min(lens) < 0.05, f"P 4·6·8번에서 벨트 길이 {', '.join(f'{x:.2f}' for x in lens)} mm"),
-        ("P 자리마다 A·C 높이", ys[0] < ys[1] < ys[2], f"P 24 → 40 → 56 mm 일 때 A {ys[0]:.1f} → {ys[1]:.1f} → {ys[2]:.1f}, 추 C {cs[0]:.1f} → {cs[1]:.1f} → {cs[2]:.1f} (A 가 오르면 C 는 내려감)"),
+        holes_row(),
+        overlap_row(),
+        stand_row(),
+        ("벨트 길이 그대로(끈 고리)", max(lens) - min(lens) < 0.05, f"P 5·7·9번에서 벨트 길이 {', '.join(f'{x:.2f}' for x in lens)} mm"),
+        ("P 자리마다 A·C 높이", ys[0] < ys[1] < ys[2], f"P 32 → 48 → 64 mm 일 때 A {ys[0]:.1f} → {ys[1]:.1f} → {ys[2]:.1f}, 추 C {cs[0]:.1f} → {cs[1]:.1f} → {cs[2]:.1f} (A 가 오르면 C 는 내려감)"),
         ("A 와 C 는 반대로 같은 만큼", abs((ys[2] - ys[0]) + (cs[2] - cs[0])) < 1.0, f"A {ys[2] - ys[0]:+.1f} mm, C {cs[2] - cs[0]:+.1f} mm(추 줄 길이 일정, A 가 옆으로 조금 옮겨 가는 몫만 차이)"),
         ("돌림 빠르기(D 한 바퀴에)", True, f"P {RB / RS:.2f}바퀴, A {RB / RD:.2f}바퀴(벨트가 미끄러지지 않을 때 반지름의 비) — P 자리와 상관없음"),
         ("벨트 힘과 미끄러지지 않을 여유", min(tb) > 15 and wmin >= 90, f"벨트 힘 {min(tb):.0f}~{max(tb):.0f} g(추 50 g 이 정함). 감긴 각 D {min(w['D'] for w in wraps):.0f}°, P {min(w['P'] for w in wraps):.0f}°, A {min(w['A'] for w in wraps):.0f}° — 끈과 홈 마찰 0.25 로 P 쪽 힘 비 e^(μθ) ≈ {grip:.2f}"),
         ("모두 한 면·같은 쪽으로 감음(홈에 곧게 들어감)", True, f"D·P·B1·B2 홈 가운데 z {ZR:.0f}, A 홈 바퀴는 반 부시와 나란히 걸이 칸을 채우고 걸이가 {T / 2 - DISC_T / 2:.2f} mm 비켜 매달려 홈이 z {ZR:.0f}. 벨트가 세 풀리 모두 바깥을 시계로 감음(엇갈림 없음)"),
-        ("A 가 윗 들보·B1 에 닿지 않음", top_ok, f"가장 높은 A {max(ys):.1f}: 걸이 위 끝 {max(ys) + EYE_A + 3.6:.1f} ≤ {TOP - 4.6:.1f}, A 윗 눈 축 ~ B1 테(원끼리 거리) P 4·6·8번에서 {' / '.join(f'{g:.2f}' for g in eye_b1)} mm"),
+        ("A 가 윗 들보·B1 에 닿지 않음", top_ok, f"가장 높은 A {max(ys):.1f}: 걸이 위 끝 {max(ys) + EYE_A + 3.6:.1f} ≤ {TOP - 4.6:.1f}, A 윗 눈 축 ~ B1 테(원끼리 거리) P 5·7·9번에서 {' / '.join(f'{g:.2f}' for g in eye_b1)} mm"),
         ("축(A 눈·들보 축·아래 축)이 남의 풀리 테에 닿지 않음(원끼리 거리)", wax >= 1.0, f"가장 가까운 거리 {wax:.2f} mm(P 세 자리 모두)"),
         ("추 C 가 P·틀 옆을 비켜 내려옴", (B2_X + RS - WEIGHT_D / 2) - (80 + RO) >= 1.0 and min(cs) - WEIGHT_H >= TABLE + 2, f"추 왼쪽 끝 x {B2_X + RS - WEIGHT_D / 2:.1f} > P 테 {80 + RO:.0f}, 가장 낮은 추 바닥 {min(cs) - WEIGHT_H:.1f} > 책상 {TABLE}"),
         ("풀리끼리 겹치지 않음", pmin >= 1.0, f"가장 가까운 테 사이 {pmin:.2f} mm"),
         ("벨트·추 줄이 다른 풀리에 닿지 않음", bmin >= 1.0, f"가장 가까운 거리 {bmin:.2f} mm"),
         ("벨트가 축(A 눈·들보 축·아래 축)에 닿지 않음", amin >= 1.0, f"가장 가까운 거리 {amin:.2f} mm"),
         ("A 가 옆으로 옮겨 가는 길이", True, f"A x {ss[0]['xa']:.1f} → {ss[1]['xa']:.1f} → {ss[2]['xa']:.1f}(벨트 두 가닥과 추 줄의 옆 힘이 맞는 자리, 이상 {XA0:.1f})"),
-        ("축 자리가 레고 구멍 위", on_grid, f"D (0, {D_C[1]:.0f}) = 왼변 7번, P (80, 24·40·56) = 오른변 4·6·8번, B1 {B1_X:.0f}·B2 {B2_X:.0f}·붙잡는 축 {FIX_X:.0f} = 들보 9·15·3번"),
+        ("축 자리가 레고 구멍 위", on_grid, f"D (0, {D_C[1]:.0f}) = 왼변 7번, P (80, 32·48·64) = 오른변 5·7·9번, B1 {B1_X:.0f}·B2 {B2_X:.0f}·붙잡는 축 {FIX_X:.0f} = 들보 9·15·3번"),
         ("D 축(9칸)에 들어가는 길이", stackD <= 72.0, f"손잡이 빔 7.8 + 앞 틀 7.8 + 부시 16 + 도르래 {T} + 부시 16 + 뒤 틀 7.8 + 반 부시 4 = {stackD:.1f} ≤ 72"),
         ("P 축(8칸)에 들어가는 길이", 4 + 7.8 + 16 + T + 16 + 7.8 + 4 <= 64.0, f"반 부시 4 + 틀 7.8 + 부시 16 + 도르래 {T} + 부시 16 + 틀 7.8 + 반 부시 4 = {4 + 7.8 + 16 + T + 16 + 7.8 + 4:.1f} ≤ 64"),
     ]

@@ -5,12 +5,17 @@
 # 설계표: docs/mm507-sheets/015.md (A = 1·3·5·7 × k, B = 2·4·6 × k, 아래 블록 홈은 위 블록 홈 사이로 반 칸씩 엇갈림)
 # 여기서 k = 3 mm(줄 가운데 반지름). 위 블록의 가장 작은 홈(3 mm)은 축 구멍을 낼 자리가 없어, 축을 넓은 쪽에서만 꽂는
 # 막힌 구멍으로 했다(가장 작은 홈 쪽은 속이 찬 기둥). 두 블록 모두 가장 넓은 단을 바닥에 두고 세워 뽑는다(홈 벽 45°).
-# 11×15 틀 둘을 세워(사이 48) 윗변 6번 구멍에 위 블록 축. 아래 블록은 5칸 빔 두 개(등자)에 매달고 가로 축에 50 g 추.
+# 11×15 틀 둘을 세워(사이 48) 윗변 7번 구멍에 위 블록 축. 아래 블록은 5칸 빔 두 개(등자)에 매달고 가로 축에 50 g 추.
+# 틀 구멍(Studio 부품 자료 39790): 11×15 틀은 네 변 홀수 번만 틀 면에 수직(세운 틀에서는 앞뒤)으로 뚫려 있고 짝수 번은 옆 구멍이다.
+# 전에는 틀 가운데 윗변 6번(옆 구멍)에 축을 꽂았으므로, 틀 둘을 한 칸(8 mm) 왼쪽으로 옮겨 블록 축 자리(x 0)가 윗변 7번이 되게 했다.
+# 블록·줄·등자 자리는 그대로다. 받침은 두 틀을 아래 9칸 축 둘(사이에 부시 6개씩)로 이어 앞뒤 64 mm 로 선다.
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
 import parts as P
+import solids as SOL
 from draw import *  # noqa: F401,F403
 
 NO = 15
@@ -24,16 +29,123 @@ STEP = 6.0                    # 단 하나의 두께
 LIP, DEPTH, FLAT = 1.2, 1.7, 0.6   # 홈 위로 솟은 테, 홈 깊이(테 → 바닥), 홈 바닥 폭
 BLIND = 17.0                  # 위 블록 막힌 축 구멍 깊이(가장 작은 단 아래까지)
 
-# ── 배치(11×15 틀 정면 좌표: 왼쪽 아래 구멍 (−40, 0)) ──
-TOP = (0.0, 112.0)            # 위 블록 축 = 윗변 6번
+# ── 배치(11×15 틀 정면 좌표: 왼쪽 아래 구멍 (−48, 0)) ──
+TH = HOL.THICK                # 레고 틀·빔 두께 8
+FX0 = -48.0                   # 틀 왼쪽 아래 구멍 x → 윗변 7번 = x 0
+TOP = (0.0, 112.0)            # 위 블록 축 = 윗변 7번(앞뒤로 뚫린 구멍)
 GAP = 48.0                    # 두 틀 안쪽 면 사이
 ZA = 12.0                     # 위 블록 넓은 끝면 z(앞 틀 안쪽 면에서: 부시 8 + 반 부시 4)
 ZB = ZA + STEP / 2            # 아래 블록 넓은 끝면 z(반 칸 엇갈림)
-STIR = (ZB - 4.0 - T, ZB + len(B_N) * STEP + 4.0)   # 등자 빔 앞쪽 시작 z, 뒤쪽 시작 z
+STIR = (ZB - 4.0 - TH, ZB + len(B_N) * STEP + 4.0)  # 등자 빔 앞쪽 시작 z, 뒤쪽 시작 z(앞 빔 → 반 부시 4 → 블록 → 반 부시 4 → 뒤 빔)
 CROSS = 3 * STUD              # 아래 축 ~ 가로 축(5칸 빔 1번 ~ 4번 구멍)
 TIE = 1 * STUD                # 묶는 반 핀 = 뒤 등자 빔 2번 구멍
 H_MIN = 44.0                  # 두 축 사이 가장 가까울 때(위로 끝까지 올렸을 때)
 WEIGHT_H = 38.0               # 50 g 고리 추: 고리 ~ 추 바닥(어림)
+DESK = -4.0                   # 책상(틀 아래 끝, 레고 두께 8)
+Y_LO = DESK + 2.0 + WEIGHT_H + CROSS     # 아래 축 가장 낮은 높이(추가 책상에서 2 mm 뜸)
+Y_HI = TOP[1] - H_MIN                   # 아래 축 가장 높은 높이
+Y_SHOW = Y_LO + 2.0                     # 그림·단계 자세
+
+
+# ── 조립 자리(단계 그림·겹침 검사용). 번호 좌표(x 가로, y 높이, z 앞 틀 안쪽 면에서 뒤로) → 단계 좌표(x, y 뒤, z 위) ──
+def W(x, y, z):
+    """번호 좌표 → 단계 좌표(돌림이라 거울이 아님: 번호 좌표의 z 가 뒤, 단계 좌표의 y 가 뒤)"""
+    return (x, z, y)
+
+
+FRAME = HOL.Frame("frame11x15", at=W(FX0, 0.0, -TH / 2), i="+x", j="+z")          # 앞 틀(구멍 축 = 앞뒤)
+FRAME_B = HOL.Frame("frame11x15", at=W(FX0, 0.0, GAP + TH / 2), i="+x", j="+z")    # 뒤 틀
+FOOT_X = (FX0, FX0 + 10 * STUD)          # 아래 9칸 축: 아랫변 1번·11번
+AX9_Z = (-2 * TH, GAP + TH)              # 바깥 부시 1 → 앞 틀 → 부시 6 → 뒤 틀 (72 = 9칸)
+AX6_Z = (ZA + BLIND - 6 * STUD, ZA + BLIND)   # 6칸 축: 막힌 구멍 바닥에서 앞으로 48
+LOW_AX_Z = (sum(STIR) / 2 + TH / 2 - 20.0, sum(STIR) / 2 + TH / 2 + 20.0)   # 아래 축·가로 축 5칸(40), 두 빔 가운데
+PIN_Z = (STIR[1] - 1.6, STIR[1] + 8.0)  # 반 핀: 뒤 빔 2번 구멍에 블록 쪽(앞)에서 꽂아 1.6 mm 나옴(묶는 곳)
+HB_R, BUSH_R = 3.6, 3.6
+
+
+def _place(m, x, y, zn):
+    """넓은 단이 바닥(z 0)인 블록을 넓은 단이 앞을 보게(축 = 뒤) 번호 좌표 (x, y, zn) 에 놓기 → 단계 좌표"""
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], W(x, y, zn)))
+
+
+def top_block_at():
+    return _place(top_block(), TOP[0], TOP[1], ZA)
+
+
+def bottom_block_at(yl=Y_SHOW):
+    return _place(bottom_block(), 0.0, yl, ZB)
+
+
+def inserts():
+    """앞 틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("위 블록 6칸 축", ("윗변", 7), "y"), ("아래 9칸 축 왼쪽", ("아랫변", 1), "y"), ("아래 9칸 축 오른쪽", ("아랫변", 11), "y")]
+
+
+def inserts_b():
+    return [("아래 9칸 축 왼쪽", ("아랫변", 1), "y"), ("아래 9칸 축 오른쪽", ("아랫변", 11), "y")]
+
+
+def _ax(x, y, z0, z1, r=2.4):
+    return SOL.cylinder(W(x, y, z0), W(x, y, z1), r)
+
+
+def _ring(x, y, z0, z1, r):
+    return SOL.tube(W(x, y, z0), W(x, y, z1), r)
+
+
+def _beam_v(x, y_top, n, z0):
+    """세로로 매단 빔(1번 구멍 y_top, 아래로 n 칸, 두께 z0 ~ z0 + 8)"""
+    m = SOL.box(W(x - 3.6, y_top - STUD * (n - 1) - 3.6, z0), W(x + 3.6, y_top + 3.6, z0 + TH))
+    for k in range(n):
+        m = m - _ax(x, y_top - STUD * k, z0 - 1, z0 + TH + 1, 2.45)
+    return m
+
+
+@lru_cache(None)
+def static_solids():
+    out = [("앞 틀", SOL.frame(FRAME)), ("뒤 틀", SOL.frame(FRAME_B))]
+    for x in FOOT_X:
+        out += [(f"9칸 축 x{x:.0f}", _ax(x, 0, *AX9_Z)), (f"바깥 부시 x{x:.0f}", _ring(x, 0, -2 * TH, -TH, BUSH_R))]
+        out += [(f"틀 사이 부시 {k + 1} x{x:.0f}", _ring(x, 0, k * STUD, (k + 1) * STUD, BUSH_R)) for k in range(6)]
+    out += [("6칸 축", _ax(*TOP, *AX6_Z)), ("위 축 바깥 부시", _ring(*TOP, -2 * TH, -TH, BUSH_R)),
+            ("위 축 안 부시", _ring(*TOP, 0, STUD, BUSH_R)), ("위 축 반 부시", _ring(*TOP, STUD, ZA, HB_R)), ("위 블록", top_block_at())]
+    return out
+
+
+def moving_solids(yl):
+    return [("아래 블록", bottom_block_at(yl)), ("아래 5칸 축", _ax(0, yl, *LOW_AX_Z)), ("가로 5칸 축", _ax(0, yl - CROSS, *LOW_AX_Z)),
+            ("앞 반 부시", _ring(0, yl, STIR[0] + TH, ZB, HB_R)), ("뒤 반 부시", _ring(0, yl, ZB + len(B_N) * STEP, STIR[1], HB_R)),
+            ("앞 등자 빔", _beam_v(0, yl, 5, STIR[0])), ("뒤 등자 빔", _beam_v(0, yl, 5, STIR[1])), ("반 핀", _ax(0, yl - TIE, *PIN_Z))]
+
+
+ALLOWED = {("6칸 축", "위 블록"), ("아래 5칸 축", "아래 블록")}      # 십자 구멍에 꽂힌 축
+
+
+def overlaps():
+    """멈춘 부품끼리 한 번, 움직이는 부품은 가장 낮은·높은 자세에서 모든 부품과"""
+    st = static_solids()
+    bad, worst, n = [], 0.0, 0
+
+    def one(a, ma, b, mb, tag=""):
+        nonlocal worst, n
+        if (a, b) in ALLOWED or (b, a) in ALLOWED:
+            return
+        v, hit = SOL.overlap(ma, mb)
+        n += 1
+        worst = max(worst, v)
+        if hit:
+            bad.append(f"{a}↔{b}{tag} {v:.2f}")
+    for i in range(len(st)):
+        for j in range(i + 1, len(st)):
+            one(*st[i], *st[j])
+    for yl, tag in ((Y_LO, "(낮은 자세)"), (Y_HI, "(높은 자세)")):
+        mv_ = moving_solids(yl)
+        for i in range(len(mv_)):
+            for j in range(i + 1, len(mv_)):
+                one(*mv_[i], *mv_[j], tag)
+            for q in st:
+                one(*mv_[i], *q, tag)
+    return bad, worst, n
 
 
 def groove_profile(R, z0):
@@ -80,7 +192,7 @@ GUIDE = dict(
     buy=[("끈(지름 약 1 mm)", "1 m"), ("50 g 고리 추", "1개")],
     steps=[
         "11×15 틀(하늘색) 두 개를 짧은 변이 아래로 가게 세워 48 mm(6칸) 떨어지게 마주 놓고, 아랫변 1번·11번 구멍을 9칸 축(연회색)으로 이어요. 축마다 틀 사이에 부시 6개, 바깥에 부시 1개씩.",
-        "위 블록을 넓은 단(반지름 21)이 앞 틀 쪽으로 오게 들고, 6칸 축(빨강)을 앞 틀 바깥 부시 → 앞 틀 윗변 6번 → 부시 → 반 부시 → 위 블록 막힌 구멍 바닥까지 밀어 넣어요(뒤 틀에는 꽂지 않아요).",
+        "위 블록을 넓은 단(반지름 21)이 앞 틀 쪽으로 오게 들고, 6칸 축(빨강)을 앞 틀 바깥 부시 → 앞 틀 윗변 7번(앞뒤로 뚫린 구멍) → 부시 → 반 부시 → 위 블록 막힌 구멍 바닥까지 밀어 넣어요(뒤 틀에는 꽂지 않아요).",
         "아래 블록을 넓은 단이 앞으로 오게 5칸 축(연회색)에 꿰고 양옆에 반 부시, 그 바깥에 5칸 빔(자홍)의 1번 구멍을 끼워요. 두 빔의 4번 구멍에 다른 5칸 축(가로 축)을 꿰고 추를 걸어요. 뒤 빔 2번 구멍에 반 핀(파랑)을 블록 쪽으로 꽂아요.",
         "끈 한 끝을 반 핀에 묶고, 위 블록 가장 작은 홈(맨 뒤) → 아래 가장 작은 홈 → 위 둘째 → 아래 둘째 → 위 셋째 → 아래 가장 큰 홈 → 위 가장 큰 홈(맨 앞) 차례로, 모두 같은 방향(앞에서 보아 오른쪽으로 올라가 왼쪽으로 내려오게)으로 감아요.",
         "위 블록 가장 큰 홈 왼쪽으로 늘어진 끝을 천천히 당겨요. 추가 1 cm 오를 때 끝은 몇 cm 내려오는지, 두 블록이 같은 빠르기로 도는지 봐요.",
@@ -160,9 +272,9 @@ def draw():
     # ── 조립 그림 ──
     f = Fig(900, 930)
     f.text(20, 32, "015 조립 — 왼쪽: 틀 정면(가닥 7개), 오른쪽: 옆에서 본 모습(줄이 지그재그로 뒤로)", "h", "start", px=True)
-    ylow = -3.6 + 2.0 + WEIGHT_H + CROSS + 2.0    # 처음 자리(추가 책상에서 4 mm 뜸)
+    ylow = Y_SHOW    # 처음 자리(추가 책상에서 4 mm 뜸)
     f.at(250, 560, 3.6)
-    fr, bot, left, right, top = frame(11, 15, -40, 0)
+    fr, bot, left, right, top = frame(11, 15, FX0, 0)
     f.lego(fr, "frame11x15", 0.9)
     hole_numbers(f, top, dy=6.0)
     f.printed(Point(*TOP).buffer(lip_r(7), 96), 0.9)
@@ -189,7 +301,7 @@ def draw():
     f.line(-21, ylow - 26, -21, ylow - 38, "arr", False, True)
     f.text(-23, ylow - 34, "당기는 끝", "s", "end")
     f.text(-23, ylow - 40, "(7배 움직임)", "s", "end")
-    f.label(lip_r(7) * 0.7, TOP[1] + lip_r(7) * 0.7, 30, 130, "위 블록(윗변 6번, 고정 축)", "start")
+    f.label(lip_r(7) * 0.7, TOP[1] + lip_r(7) * 0.7, 30, 130, "위 블록(윗변 7번, 고정 축)", "start")
     f.label(lip_r(6), ylow, 30, ylow + 6, "아래 블록(움직임)", "start")
     f.label(3.6, ylow - 16, 30, ylow - 20, "5칸 빔 등자(앞뒤 2개)", "start")
     f.label(2, ylow - TIE, 30, ylow - 6, "반 핀: 줄 묶는 곳(뒤 빔 2번)", "start")
@@ -217,7 +329,7 @@ def draw():
     f.text(GAP / 2, -14, "옆모습(왼쪽 = 앞 틀)", "s")
     f.text(-T / 2, -10, "앞 틀", "s")
     f.text(GAP + T / 2, -10, "뒤 틀", "s")
-    y = notes(f, 630, ["위 블록 축(6칸): 바깥 부시 → 앞 틀 6번 → 부시 → 반 부시 → 위 블록(막힌 구멍 바닥까지). 뒤 틀에는 꽂지 않아요.",
+    y = notes(f, 630, ["위 블록 축(6칸): 바깥 부시 → 앞 틀 윗변 7번 → 부시 → 반 부시 → 위 블록(막힌 구멍 바닥까지). 뒤 틀에는 꽂지 않아요.",
                        "아래 블록 축(5칸): 앞 등자 빔 1번 → 반 부시 → 아래 블록 → 반 부시 → 뒤 등자 빔 1번. 가로 축(5칸)은 두 빔의 4번.",
                        f"처음에는 두 축 사이 {TOP[1] - ylow:.0f} mm(추가 책상에서 조금 뜸), 끝까지 올리면 {H_MIN:.0f} mm(두 블록 테가 닿기 전)."])
     f.table(20, y + 12, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -239,7 +351,7 @@ def check():
     sits_flat = apex_center <= 0
     # 높이: 추가 책상에 닿지 않는 가장 낮은 시작 / 가장 높이
     y_hi = TOP[1] - H_MIN
-    y_lo = -3.6 + 2.0 + WEIGHT_H + CROSS
+    y_lo = Y_LO
     travel = y_hi - y_lo
     # 두 블록 테가 닿지 않는 가장 가까운 축 사이(z 가 겹치는 단끼리)
     need = 0.0
@@ -259,7 +371,8 @@ def check():
     wall_a = A_N[1] * K - ROPE_R - math.hypot(P.AX_LEN / 2, P.AX_W / 2)
     stub = A_N[0] * K - ROPE_R
     blind_ok = BLIND + math.hypot(P.AX_LEN / 2, P.AX_W / 2) < (len(A_N) - 1) * STEP + 1.0 + DEPTH
-    lower_len = STIR[1] + T - STIR[0]
+    lower_len = STIR[1] + TH - STIR[0]
+    bad_ov, worst_ov, nov = overlaps()
     cross_clear = CROSS - 2.4 - lip_r(B_N[-1])
     free_clear = A_N[-1] * K - ROPE_R - lip_r(B_N[-1])
     return [
@@ -275,7 +388,15 @@ def check():
         ("가닥 기울기(앞모습·옆모습)와 그 때문에 줄 길이 비가 어긋나는 양", cos_err < 1.0, f"{tilt:.1f}° / {tilt_z:.1f}° → {cos_err:.2f}%"),
         ("늘어진 끝이 아래 블록에 닿지 않음", free_clear >= 1.0, f"끝 줄 x = {-A_N[-1] * K:.0f}, 아래 블록 큰 테 {lip_r(B_N[-1]):.1f} → {free_clear:.1f} mm"),
         ("가로 축이 아래 블록 밑으로 지남", cross_clear >= 1.5, f"{cross_clear:.1f} mm"),
-        ("아래 걸이가 두 틀 사이에 들어감", STIR[0] >= 2.0 and GAP - (STIR[1] + T) >= 2.0, f"등자 z {STIR[0]:.1f} ~ {STIR[1] + T:.1f}(틀 사이 0 ~ {GAP:.0f}), 아래 축 5칸(40) 이 빔 두 개에 {min(40, lower_len) - (lower_len - 2 * T):.1f} mm 걸침"),
+        ("아래 걸이가 두 틀 사이에 들어감", STIR[0] >= 2.0 and GAP - (STIR[1] + TH) >= 2.0, f"등자 z {STIR[0]:.1f} ~ {STIR[1] + TH:.1f}(틀 사이 0 ~ {GAP:.0f}), 아래 축 5칸(40) 이 빔 두 개에 {min(40, lower_len) - (lower_len - 2 * TH):.1f} mm 걸침"),
+        FRAME.check_row(inserts(), "앞 틀: 틀 면에 수직으로 꽂는 축은 앞뒤로 뚫린 구멍(홀수 번)에만"),
+        FRAME_B.check_row(inserts_b(), "뒤 틀: 틀 면에 수직으로 꽂는 축은 앞뒤로 뚫린 구멍(홀수 번)에만"),
+        ("레고·출력 부품끼리 겹치지 않음(아래 블록 낮은·높은 자세)", not bad_ov,
+         ("; ".join(bad_ov[:6])) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("축 길이: 9칸 = 바깥 부시 + 틀 + 부시 6 + 틀, 6칸은 막힌 구멍 바닥 ~ 바깥 부시 밖", abs((AX9_Z[1] - AX9_Z[0]) - 9 * STUD) < 1e-9 and AX6_Z[0] <= -2 * TH,
+         f"9칸 {AX9_Z[1] - AX9_Z[0]:.0f} mm, 6칸 z {AX6_Z[0]:.0f} ~ {AX6_Z[1]:.0f}(바깥 부시 앞면 {-2 * TH:.0f})"),
+        ("받침: 두 틀이 아래 축 둘로 이어져 앞뒤로 넓게 섬", GAP + 2 * TH >= 56 and FOOT_X[0] - 4 < -lip_r(7) and FOOT_X[1] + 4 > lip_r(7),
+         f"앞뒤 {GAP + 2 * TH:.0f} mm(틀 하나는 8 mm), 좌우 {FOOT_X[0] - 4:.0f} ~ {FOOT_X[1] + 4:.0f}. 추·블록(x 0, 두 틀 사이)이 그 안에 매달림"),
         ("지지대 없이 뽑힘: 홈 윗벽 45°, 단 사이는 위를 보는 턱", DEPTH / DEPTH == 1.0, "모든 비탈 45° 이하"),
         ("살 두께: 아래 블록 작은 홈 ~ 축 구멍 / 위 블록 둘째 홈 ~ 막힌 구멍", wall_b >= 2.0 and wall_a >= 2.0, f"{wall_b:.2f} / {wall_a:.2f} mm"),
         ("위 블록 가장 작은 홈: 속이 찬 기둥, 막힌 구멍 지붕이 그 단 아래에서 끝남", stub >= 2.0 and blind_ok, f"기둥 반지름 {stub:.1f} mm, 구멍 지붕 끝 {BLIND + math.hypot(P.AX_LEN / 2, P.AX_W / 2):.1f} < 가장 작은 홈 바닥 {(len(A_N) - 1) * STEP + 1.0 + DEPTH:.1f}"),

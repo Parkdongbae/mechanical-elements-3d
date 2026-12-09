@@ -2,14 +2,20 @@
 # 원판이 한 바퀴 돌 때마다 평기어를 이 한 개만큼(1/16 바퀴) 돌린다. 원판 축과 평기어 축은 직각.
 # 설계표: docs/mm507-sheets/029.md (능선 = 톱니 막대 단면: 피치선 높이 1.25m, 이 높이 2.25m, 나선 한 바퀴에 반지름이 한 피치 줄어듦,
 #   평기어 16이, 축은 원판 면과 나란하고 맞닿는 반지름에 수직)
-# 여기서는 모듈 2(피치 6.28). 받침은 7×11 틀을 탁자에 눕힘: 원판 축은 왼변 4번째 구멍(세로), 평기어 축(가로, 9칸 축)은
-# 원판 밖에 선 받침 기둥 두 개(같은 것 2개, 아랫변·윗변 4·5번 구멍에 핀)가 받친다.
+# 여기서는 모듈 2(피치 6.28). 받침은 7×11 틀을 탁자에 눕힘: 원판 축은 왼변 4번째 자리(세로), 평기어 축(가로, 9칸 축)은
+# 원판 밖에 선 받침 기둥 두 개(같은 것 2개, 아랫변·윗변 4·5번 자리에 핀)가 받친다.
+# 틀 구멍(holes.py, Studio 자료 39794): 눕힌 7×11 틀은 네 변 홀수 번만 위아래로 뚫려 있고 짝수 번은 옆 구멍이다.
+# 왼변 4번·아랫변 4번·윗변 4번은 옆 구멍이라, 틀 위에 7칸 빔(왼변 1·3·5·7번에 핀)과 3칸 빔 둘(아랫변·윗변 3번에 핀)을 눕혀 달고
+# 그 빔 구멍을 쓴다. 원판·받침 기둥·평기어가 모두 빔 두께(8 mm)만큼 함께 올라가므로 물림과 출력 부품 모양은 그대로다.
+# 받침 기둥의 5번 핀은 3칸 핀으로 바닥 판 → 3칸 빔 → 틀(위아래 구멍)까지 꽂는다.
 # 나선은 한 바퀴보다 30° 길게 해서, 능선 끝이 빠져나가기 전에 다음 줄 시작(한 피치 안쪽)이 이미 이 사이에 들어와 있게 했다.
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
 import parts as P
+import solids as SO
 from draw import *  # noqa: F401,F403
 
 NO = 29
@@ -26,11 +32,14 @@ TA = math.tan(math.radians(20))
 GW = 8.0                          # 평기어 폭
 EXTRA = 30.0                      # 나선을 한 바퀴보다 더 감은 각
 
-# 받침 자리(틀을 눕힘: 틀 왼쪽 아래 구멍 (0,0), x 오른쪽, y 뒤, z 위)
-O = (0.0, 3 * STUD)               # 원판 중심 = 왼변 4번째 구멍 (0, 24)
+# 받침 자리(틀을 눕힘: 틀 왼쪽 아래 구멍 (0,0), x 오른쪽, y 뒤, z 위, 틀 밑면 z 0)
+FRAME = HOL.Frame("frame7x11", at=(0.0, 0.0, HOL.THICK / 2), i="+y", j="+x")   # 눕힌 7×11 틀(긴 변이 x 0~80, 짧은 변이 y 0~48, z 0~8)
+LT = HOL.THICK                    # 레고 틀·빔 두께 8
+BASE = 2 * LT                     # 틀 + 틀 위에 눕힌 빔 = 16 (원판 받침 부시·받침 기둥 바닥 판이 여기서 시작)
+O = (0.0, 3 * STUD)               # 원판 중심 = 왼변 4번째 자리 (0, 24) — 7칸 빔 4번 구멍
 GX = 28.0                         # 평기어 바닥(맞닿는 곳)의 x = 원판 중심에서 28(받침 핀 24·32 의 가운데)
 R_START = GX + PITCH / 2          # 나선 시작(가장 바깥) 반지름 31.14
-Z_FACE = T + STUD + STUD / 2 + 4.0    # 원판 윗면 높이 23.8 (틀 7.8 + 부시 8 + 반 부시 4 + 판 4)
+Z_FACE = BASE + STUD + STUD / 2 + 4.0    # 원판 윗면 높이 32 (틀 8 + 7칸 빔 8 + 부시 8 + 반 부시 4 + 판 4)
 T_DISC, HUB_R, HUB_H = 4.0, 7.0, 4.0
 ZG_C = Z_FACE + HP + RG            # 평기어 중심 높이 42.3
 R_D = R_START + (PITCH / 2 - BL) / 2 + HP * TA + 2.5   # 원판 반지름
@@ -97,10 +106,10 @@ def teardrop(r):
 def stand_solid(world=False):
     """앞쪽 받침 기둥. world=False 면 뽑는 자세(바닥 z = 0)"""
     foot = CM.prism(FOOT.difference(unary_union([P.round_hole(x, y) for x, y in PINS])), 0, FOOT_T)
-    col = CM.prism(box(GX - COL_W / 2, COL_Y0, GX + COL_W / 2, COL_Y1), FOOT_T - 0.01, COL_TOP - T)
-    hole = CM.prism(teardrop(P.PIN_D / 2), 0, COL_T + 2).rotate((90, 0, 0)).translate((GX, COL_Y1 + 1, ZG_C - T))
+    col = CM.prism(box(GX - COL_W / 2, COL_Y0, GX + COL_W / 2, COL_Y1), FOOT_T - 0.01, COL_TOP - BASE)
+    hole = CM.prism(teardrop(P.PIN_D / 2), 0, COL_T + 2).rotate((90, 0, 0)).translate((GX, COL_Y1 + 1, ZG_C - BASE))
     m = foot + col - hole
-    return m.translate((0, 0, T)) if world else m
+    return m.translate((0, 0, BASE)) if world else m
 
 
 PARTS = [
@@ -114,12 +123,15 @@ GUIDE = dict(
     principle="원판 윗면에 나선 능선이 한 바퀴 감겨 있어요. 평기어 맨 아래 이 사이에 능선이 들어가 있어서, 원판이 돌면 능선이 맞닿는 곳에서 바깥쪽으로 조금씩 밀려 나가며 "
               "평기어를 톱니 막대처럼 밀어요. 나선은 한 바퀴에 꼭 이 한 칸만큼 반지름이 바뀌어서, 원판이 한 바퀴 돌 때 평기어는 이 한 개(1/16 바퀴)만큼 돌아요. "
               "원판 축과 평기어 축은 서로 직각이에요.",
-    lego=[("frame7x11", 1, "바닥(탁자에 눕힘)"), ("axle5", 1, "원판 축(세로)"), ("axle9", 1, "평기어 축(가로)"), ("pin", 4, "받침 기둥"),
+    lego=[("frame7x11", 1, "바닥(탁자에 눕힘)"), ("beam7", 1, "원판 축 받침(왼변 위)"), ("beam3_yellow", 2, "받침 기둥 받침(아랫변·윗변 위)"),
+          ("axle5", 1, "원판 축(세로)"), ("axle9", 1, "평기어 축(가로)"), ("pin", 8, "빔 달기 6 + 받침 기둥 2"), ("pin3", 2, "받침 기둥 ↔ 빔 ↔ 틀"),
           ("bush", 3), ("half_bush", 1), ("gear12", 1, "손잡이")],
     steps=[
-        "7×11 틀(자홍)을 탁자에 눕혀요. 짧은 변이 왼쪽이에요. 왼변 아래에서 4번째 구멍이 원판 축 자리예요.",
-        "검정 핀 4개를 틀 아랫변 4·5번 구멍과 윗변 4·5번 구멍에 위로 나오게 꽂고, 받침 기둥 두 개를 바닥 판으로 눌러 끼워요(기둥이 틀 바깥쪽).",
-        "5칸 축(연회색)을 위에서 왼변 4번째 구멍에 끝까지 꽂고, 부시 → 반 부시 → 원판(능선이 위) → 12이 기어 손잡이 순으로 끼워요.",
+        "7×11 틀(자홍)을 탁자에 눕혀요. 짧은 변이 왼쪽이에요. 긴 변(아랫변·윗변) 구멍은 왼쪽부터 1~11번, 짧은 변(왼변·오른변) 구멍은 앞쪽부터 1~7번이고, 홀수 번만 위아래로 뚫려 있어요. "
+        "7칸 빔(하늘색)을 왼변 위에 앞뒤로 눕혀 핀(검정) 4개로 왼변 1·3·5·7번에 꽂아요. 빔 가운데(4번) 구멍이 원판 축 자리예요.",
+        "3칸 빔(노랑)을 아랫변 위에 눕혀 왼쪽 끝 구멍을 핀으로 아랫변 3번에 꽂아요(오른쪽 끝 구멍은 아랫변 5번 위). 윗변 3번·5번 위에도 똑같이 달아요. "
+        "받침 기둥 바닥 판을 빔 위에 얹고(기둥이 틀 바깥쪽), 5번 쪽은 3칸 핀(파랑)으로 바닥 판 → 빔 → 틀까지, 4번 쪽은 핀(검정)으로 바닥 판 → 빔까지 꽂아요.",
+        "5칸 축(연회색)을 위에서 7칸 빔 4번 구멍에 꽂아 틀에 닿게 하고, 부시 → 반 부시 → 원판(능선이 위) → 12이 기어 손잡이 순으로 끼워요.",
         "9칸 축(연회색)을 앞 기둥 구멍 → 부시 → 평기어 → 부시 → 뒤 기둥 구멍 순으로 꿰어요. 평기어가 원판 중심을 지나는 가로줄 위에 오게 부시로 맞춰요.",
         "손잡이로 원판을 천천히 돌리며, 평기어의 이 하나에 펜으로 표시하고 원판 한 바퀴마다 얼마나 가는지 봐요.",
     ],
@@ -127,7 +139,9 @@ GUIDE = dict(
          "능선 끝이 평기어를 지나갈 때 평기어가 멈추거나 거꾸로 돌까요? 평기어를 손으로 돌려 원판을 돌릴 수 있을까요?"],
     note="원판은 판을 바닥에, 능선과 가운데 고리를 위로 두고 뽑아요(능선 옆면 20° 기움). 평기어는 눕혀서. 받침 기둥은 바닥 판을 아래로 — 평기어 축 구멍은 옆으로 뚫려 있어 위를 45° 지붕(눈물방울 꼴)으로 만들어 지지대 없이 뽑혀요.",
     common=[],
-    simplify=["책은 원판을 세우고 평기어를 그 앞에 세로로 달았지만, 레고에는 직각 이음 부품이 없어서 틀을 탁자에 눕히고 출력한 받침 기둥 두 개로 평기어 축을 받쳤어요.",
+    simplify=["7×11 틀의 짝수 번 구멍은 옆으로 뚫려 있어 세로 축·핀을 꽂을 수 없어요. 그래서 틀 위에 7칸 빔과 3칸 빔 둘을 눕혀 달고 그 구멍에 원판 축과 받침 기둥을 꽂았어요. "
+              "원판·받침 기둥·평기어가 함께 한 칸(8 mm) 올라가서 물림은 그대로예요.",
+              "책은 원판을 세우고 평기어를 그 앞에 세로로 달았지만, 레고에는 직각 이음 부품이 없어서 틀을 탁자에 눕히고 출력한 받침 기둥 두 개로 평기어 축을 받쳤어요.",
               f"나선을 한 바퀴보다 {EXTRA:.0f}° 더 감았어요. 능선 끝이 빠져나가기 전에 다음 줄이 이미 이 사이에 들어와 있어서 평기어가 멈칫하지 않아요.",
               "모듈 2(능선 간격 6.3 mm)로 키웠어요. 평기어 16이, 원판 한 바퀴에 이 한 개는 설계표와 같아요.",
               "손잡이(12이 기어)는 책에 없는 것을 더했어요."],
@@ -182,6 +196,78 @@ def _push(theta, alpha, sgn, step=0.25, lim=12.0):
     return None
 
 
+# ── 레고 자리(겹침 검사·단계 그림용, 틀 좌표 mm, 틀 밑면 z 0) ──
+BEAM7_X = 0.0                       # 7칸 빔: 왼변 위(y 0~48), 구멍 위아래
+BEAM7_PINS = [(0.0, 8.0 * k) for k in (0, 2, 4, 6)]           # 왼변 1·3·5·7번
+BEAM3_Y = (0.0, 2 * O[1])           # 3칸 빔 둘: 아랫변·윗변 위(x 16~32)
+B3_PIN_X, ST_PIN3_X, ST_PIN_X = 16.0, 32.0, 24.0              # 빔 ↔ 틀 핀(3번), 받침 기둥 3칸 핀(5번), 받침 기둥 핀(빔 4번 자리)
+AX5_Z = (LT, LT + 5 * STUD)         # 원판 축: 틀 윗면 ~ 48
+D_BUSH, D_HB = (BASE, BASE + STUD), (BASE + STUD, BASE + STUD + STUD / 2)
+D_G12 = (Z_FACE + HUB_H, Z_FACE + HUB_H + STUD)
+AX9_Y = (O[1] - 4.5 * STUD, O[1] + 4.5 * STUD)
+COL_BUSH = [(COL_Y1, COL_Y1 + STUD), (2 * O[1] - COL_Y1 - STUD, 2 * O[1] - COL_Y1)]
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향) — 모두 위아래로"""
+    out = [(f"7칸 빔 핀 왼변 {n}번", ("왼변", n), "z") for n in (1, 3, 5, 7)]
+    for e in ("아랫변", "윗변"):
+        out += [(f"3칸 빔 핀 {e} 3번", (e, 3), "z"), (f"받침 기둥 3칸 핀 {e} 5번", (e, 5), "z")]
+    return out
+
+
+def gear_at(alpha):
+    return gear_solid().rotate((0, 0, alpha)).rotate((-90, 0, 0)).translate((O[0] + GX, GY - GW / 2, ZG_C))
+
+
+def _vbeam(x0, y0, x1, y1, z0):
+    """눕힌 곧은 빔(구멍 위아래), 끝 구멍 (x0, y0)·(x1, y1)"""
+    m = SO.box((min(x0, x1) - 3.6, min(y0, y1) - 3.6, z0), (max(x0, x1) + 3.6, max(y0, y1) + 3.6, z0 + LT))
+    n = int(round(max(abs(x1 - x0), abs(y1 - y0)) / STUD))
+    for k in range(n + 1):
+        x, y = x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n
+        m = m - SO.cylinder((x, y, z0 - 1), (x, y, z0 + LT + 1), 2.45)
+    return m
+
+
+@lru_cache(None)
+def solids():
+    """[(이름, 입체)] — 축·핀 반지름 2.4, 부시 3.6·반 부시 3.0·12이 기어 6.5 관"""
+    zc = lambda xy, z0, z1, r, r_in=0.0: (SO.tube((*xy, z0), (*xy, z1), r, r_in) if r_in else SO.cylinder((*xy, z0), (*xy, z1), r))  # noqa: E731
+    out = [("틀", SO.frame(FRAME)), ("7칸 빔", _vbeam(0, 0, 0, 48, LT))]
+    out += [(f"7칸 빔 핀 y{y:.0f}", zc((x, y), 0, 2 * LT, 2.4)) for x, y in BEAM7_PINS]
+    for y in BEAM3_Y:
+        out += [(f"3칸 빔 y{y:.0f}", _vbeam(16, y, 32, y, LT)), (f"3칸 빔 핀 y{y:.0f}", zc((B3_PIN_X, y), 0, 2 * LT, 2.4)),
+                (f"받침 3칸 핀 y{y:.0f}", zc((ST_PIN3_X, y), 0, 3 * LT, 2.4)), (f"받침 핀 y{y:.0f}", zc((ST_PIN_X, y), LT, 3 * LT, 2.4))]
+    st = stand_solid(True)
+    out += [("받침 기둥 앞", st), ("받침 기둥 뒤", st.rotate((0, 0, 180)).translate((2 * GX, 2 * GY, 0)))]
+    out += [("5칸 축", zc(O, *AX5_Z, 2.4)), ("원판 부시", zc(O, *D_BUSH, 3.6, 2.45)), ("원판 반 부시", zc(O, *D_HB, 3.0, 2.45)),
+            ("원판", disc_world(0.0)), ("12이 기어 손잡이", zc(O, *D_G12, 6.5, 2.45)),
+            ("9칸 축", SO.axle((GX, AX9_Y[0], ZG_C), (GX, AX9_Y[1], ZG_C)))]
+    out += [(f"9칸 축 부시 {k + 1}", SO.tube((GX, y0, ZG_C), (GX, y1, ZG_C), 3.6)) for k, (y0, y1) in enumerate(COL_BUSH)]
+    out += [("평기어", gear_at(simulate()[0][0][1]))]
+    return out
+
+
+ALLOWED = {("5칸 축", "원판"), ("9칸 축", "평기어"), ("원판", "평기어")}   # 십자 구멍 / 이 물림(3D 겹침은 따로 잼)
+
+
+def overlaps():
+    sol = solids()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            (a, ma), (b, mb) = sol[i], sol[j]
+            if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                continue
+            v, hit = SO.overlap(ma, mb)
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, n
+
+
 SGN = -1.0      # 원판이 위에서 볼 때 반시계로 돌면 능선이 바깥(+x)으로 → (x, −z) 좌표에서 평기어는 시계(−)
 
 
@@ -224,7 +310,13 @@ def check():
     span = (COL_Y1 - COL_Y0) + (2 * GY - 2 * COL_Y1) + COL_T
     hw_top = _hw(H_R)
     wall_hole = COL_W / 2 - P.PIN_D / 2
+    bad_ov, worst_ov, nov = overlaps()
     return [
+        FRAME.check_row(inserts()),     # 세로로 꽂는 핀은 위아래로 뚫린 구멍에만(holes.py)
+        ("레고·출력 부품끼리 겹치지 않음", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³(틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("원판 축 5칸(40): 7칸 빔 + 부시 + 반 부시 + 원판 + 12이 기어", AX5_Z[1] >= D_G12[1] and AX5_Z[0] >= LT,
+         f"축 z {AX5_Z[0]:.0f}~{AX5_Z[1]:.0f}(틀 윗면에서 시작), 손잡이 윗면 {D_G12[1]:.1f}"),
         ("원판 두 바퀴 내내 걸림 없음(평기어 폭 세 곳의 단면)", not jam, "걸림 없음" if not jam else "걸림"),
         ("원판 한 바퀴에 평기어 이 한 개(360/16 = 22.5°, 세 구간)", all(abs(x - 22.5) < 0.6 for x in adv), " / ".join(f"{x:.2f}°" for x in adv)),
         ("능선 끝이 지나갈 때도 거꾸로 돌거나 멈칫하지 않음", back < 0.3, f"거꾸로 간 각 최대 {max(0.0, back):.2f}°"),
@@ -293,6 +385,9 @@ def draw():
     th, a = log[5]
     f.printed(mv(rot(Point(0, 0).buffer(R_D, 180), th), *O), 0.55)
     f.printed(mv(rot(spiral_line().buffer(_hw(HP), 16, cap_style=2), th), *O), 1.0, "hp2", 1.0)
+    f.lego(box(-3.6, -3.6, 3.6, 51.6), "beam7", 0.9, 0.8)
+    for yb in BEAM3_Y:
+        f.lego(box(12.4, yb - 3.6, 35.6, yb + 3.6), "beam3_yellow", 0.9, 0.8)
     st = stand_solid(True)
     pl = man_project(st)
     f.printed(pl, 0.95)
@@ -303,21 +398,22 @@ def draw():
         f.lego(box(GX - 3.6, yb, GX + 3.6, yb + 8), "bush", 1.0, 0.8)
     f.lego(Point(*O).buffer(6.5, 32), "gear12", 1.0, 0.8)
     f.axle(*O, th, key="axle5")
-    for x, y in PINS + [(2 * GX - x, 2 * GY - y) for x, y in PINS]:
-        f.pin(x, y)
+    for x, y in PINS + [(2 * GX - x, 2 * GY - y) for x, y in PINS] + BEAM7_PINS + [(B3_PIN_X, y) for y in BEAM3_Y]:
+        f.pin(x, y, "pin3" if x == ST_PIN3_X else "pin")
     hole_numbers(f, bot, dy=-5.6)
     hole_numbers(f, left, dx=-6.5, dy=0)
     f.arc_arrow(O[0], O[1], R_D + 4, 120, 170)
-    f.label(*O, -46, 52, "원판 축: 왼변 아래에서 4번째", "middle")
+    f.label(*O, -46, 52, "원판 축: 7칸 빔 4번(왼변 위)", "middle")
     f.label(GX, GY, 70, 58, "평기어(축은 가로, 9칸 축)", "start")
-    f.label(GX + 6, COL_Y0 + 2, 92, -12, "받침 기둥: 아랫변 4·5번 핀", "start")
+    f.label(GX + 6, COL_Y0 + 2, 92, -12, "받침 기둥: 3칸 빔 위, 아랫변 5번까지 3칸 핀", "start")
     f.text(40, -34, "위에서 본 모습(빗금 원판 위 진한 띠 = 능선)", "t")
     # 앞에서 본 모습(y 방향)
     f.at(560, 640, 2.6)
-    f.lego(box(-6, 0, 86, T), "frame7x11", 0.6, 0.9)
-    f.lego(box(-2.4, 0, 2.4, 5 * STUD), "axle5", 1.0, 0.8)
-    f.lego(box(-3.6, T, 3.6, T + 8), "bush", 1.0, 0.8)
-    f.lego(box(-3.6, T + 8, 3.6, T + 12), "half_bush", 1.0, 0.8)
+    f.lego(box(-6, 0, 86, LT), "frame7x11", 0.6, 0.9)
+    f.lego(box(-3.6, LT, 3.6, BASE), "beam7", 0.9, 0.8)
+    f.lego(box(-2.4, AX5_Z[0], 2.4, AX5_Z[1]), "axle5", 1.0, 0.8)
+    f.lego(box(-3.6, D_BUSH[0], 3.6, D_BUSH[1]), "bush", 1.0, 0.8)
+    f.lego(box(-3.6, D_HB[0], 3.6, D_HB[1]), "half_bush", 1.0, 0.8)
     f.printed(box(-R_D, Z_FACE - T_DISC, R_D, Z_FACE), 0.9)
     f.printed(box(-HUB_R, Z_FACE, HUB_R, Z_FACE + HUB_H), 0.9)
     f.lego(box(-6.5, Z_FACE + HUB_H, 6.5, Z_FACE + HUB_H + 7.6), "gear12", 1.0, 0.8)
@@ -330,7 +426,7 @@ def draw():
     f.text(40, -10, "앞에서 본 모습(원판 중심을 지나는 면, 점선 = 받침 기둥)", "t")
     f.label(GX, Z_FACE + 2, 60, Z_FACE - 12, "능선이 평기어 이 사이에", "start", cls="s")
     y = notes(f, 700, [
-        "1) 틀을 눕히고 아랫변·윗변 4·5번에 핀, 받침 기둥 2개를 끼워요.  2) 왼변 4번째 구멍: 5칸 축 → 부시 → 반 부시 → 원판 → 12이 기어.",
+        "1) 틀을 눕히고 왼변 위에 7칸 빔(왼변 1·3·5·7번 핀), 아랫변·윗변 위에 3칸 빔(3번 핀)을 달고 받침 기둥 2개를 끼워요(5번은 3칸 핀).  2) 7칸 빔 4번: 5칸 축 → 부시 → 반 부시 → 원판 → 12이 기어.",
         "3) 9칸 축: 앞 기둥 → 부시 → 평기어 → 부시 → 뒤 기둥(평기어가 원판 중심 줄 위).  손잡이를 위에서 볼 때 반시계로 돌려요.",
     ])
     f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +

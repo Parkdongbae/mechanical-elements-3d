@@ -10,6 +10,7 @@ from functools import lru_cache
 import numpy as np
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -20,8 +21,8 @@ RP = 6.0                    # 피니언 = 레고 12이
 N_G = 28                    # 기어 이 수 → 둘레 28π
 EA, EC = 16.0, 8.0          # 타원 긴 반지름, 축 → 타원 중심 치우침
 CLEAR, HA = 0.15, 1.0
-OO = (0.0, 0.0)             # 기어 축(11×15 틀 왼변 7번 구멍)
-QQ = (3 * STUD, 4 * STUD)   # 팔 받침 축(틀 윗변 4번 구멍)
+OO = (0.0, 0.0)             # 기어 축(11×15 틀 왼변 7번 구멍, 앞뒤로 뚫린 구멍)
+QQ = (2 * STUD, 4 * STUD)   # 팔 받침 축(틀 윗변 3번 구멍, 앞뒤로 뚫린 구멍) — 윗변 4번은 위아래로 뚫린 옆 구멍이라 한 칸 왼쪽으로 옮김
 LA = 4 * STUD               # 팔 길이(L 빔 긴 쪽: 모서리 → 5번째 구멍)
 LS = 2 * STUD               # 팔 짧은 쪽(모서리 → 3번째 구멍): 막대 A 를 매담
 R_SMALL = CM.PUL_R["small"] - CM.PUL_DEPTH    # 도르래 홈 바닥 반지름
@@ -152,12 +153,13 @@ PARTS = [
 
 GUIDE = dict(
     principle="축이 한쪽으로 치우친 타원 기어를 고르게 돌리면, 축에서 맞물린 곳까지 거리가 바뀌어 흔들 팔 끝의 작은 기어가 밀려났다 돌아오며 팔이 고르지 않게 흔들려요. 작은 기어도 빨라졌다 느려지며 돌고, 팔에 매단 막대 A 는 고르지 않게 오르내려요.",
-    lego=[("frame11x15", 1, "세움"), ("beam7", 2, "다리"), ("beam3_yellow", 1, "막대 A"), ("pin", 4, "다리"), ("lbeam_white", 1, "흔들 팔"),
-          ("gear12", 1, "피니언"), ("axle3", 2, "팔 받침 축·피니언 축"), ("axle5", 1, "기어 축"), ("bush", 4),
+    lego=[("frame11x15", 1, "세움"), ("beam7", 2, "발(틀 밑에 앞뒤로)"), ("beam3_yellow", 1, "막대 A"), ("pin", 2, "발"), ("lbeam_white", 1, "흔들 팔"),
+          ("gear12", 1, "피니언"), ("axle3", 2, "팔 받침 축·피니언 축"), ("axle5", 1, "기어 축"), ("bush", 2, "기어 띄우개"),
           ("pin_free", 1, "막대 A 매달기"), ("band_yellow", 1, "벨트"), ("beam2", 1, "손잡이 팔"), ("pin3", 1, "손잡이")],
     steps=[
-        "11×15 틀(하늘색)을 긴 변이 아래로 가게 세우고 아랫변에 7칸 빔 두 개를 핀으로 붙여 다리로 써요. 왼변 구멍은 아래부터 1~11번, 윗변은 왼쪽부터 1~15번이에요.",
-        "3칸 축(노랑)을 윗변 4번 구멍(팔 받침 Q)에 뒤에서 꽂고, 앞에 큰 도르래(공용 901) → L 빔(하양 3×5)의 모서리 구멍을 끼워요. L 빔의 긴 쪽은 아래로, 짧은 쪽은 오른쪽을 보게 해요. 도르래는 축과 함께, L 빔은 축에서 자유롭게 돌아요.",
+        "11×15 틀(하늘색)을 긴 변이 아래로 가게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~15번, 왼변 구멍은 아래부터 1~11번이고, 홀수 번만 앞뒤로 뚫려 있어요(짝수 번은 옆으로 뚫린 구멍). "
+        "아랫변 2번·14번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂고, 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 앞에서 여섯째 구멍을 두 핀에 끼워 발로 써요.",
+        "3칸 축(노랑)을 윗변 3번 구멍(팔 받침 Q)에 뒤에서 꽂고, 앞에 큰 도르래(공용 901) → L 빔(하양 3×5)의 모서리 구멍을 끼워요. L 빔의 긴 쪽은 아래로, 짧은 쪽은 오른쪽을 보게 해요. 도르래는 축과 함께, L 빔은 축에서 자유롭게 돌아요.",
         "3칸 축을 L 빔 긴 쪽 끝 구멍에 꽂아 뒤에 작은 도르래(공용 901), 앞에 12이 기어(검정)를 끼워요. 노랑 고무줄을 두 도르래 홈에 걸어 벨트로 써요.",
         "5칸 축(연회색)을 왼변 7번 구멍(기어 축 O)에 뒤에서 꽂고 부시 2개로 띄운 뒤 타원 기어를 끼워 12이 기어와 맞물려요. 앞에 2칸 빔(십자 구멍 쪽)과 3칸 핀(파랑)으로 손잡이를 달아요.",
         "L 빔 짧은 쪽 끝 구멍에 마찰 없는 핀(연회색)으로 3칸 빔(노랑, 막대 A)의 1번 구멍을 매달아요. 막대 무게가 팔을 기어 쪽으로 당겨 맞물림을 지켜요. 손잡이를 시계 방향으로 고르게 돌려요.",
@@ -166,7 +168,8 @@ GUIDE = dict(
          "막대 A 는 오를 때와 내려올 때 빠르기가 같나요? 왜 그럴까요?"],
     note="바닥에 눕혀 지지대 없이 뽑아요. 도르래 2개는 공용 부품 901(작은 것·큰 것)을 뽑아 써요.",
     common=["901"],
-    simplify=["판화의 평벨트는 상자의 노랑 고무줄로, 작은 풀리·큰 바퀴는 공용 도르래(901 작은 것·큰 것)로 바꿨어요.",
+    simplify=["세운 틀은 두께 8 mm 모서리로만 서면 넘어지므로, 틀 밑에 7칸 빔 두 개를 앞뒤로 눕혀 발로 달았어요(119·394 와 같은 방법).",
+              "판화의 평벨트는 상자의 노랑 고무줄로, 작은 풀리·큰 바퀴는 공용 도르래(901 작은 것·큰 것)로 바꿨어요.",
               "판화의 막대 A 는 팔 끝 긴 홈 속 핀에 걸려 안내 둘을 따라 곧게 오르내려요. 여기서는 팔 끝에 핀으로 매달아 무게로 늘어지게 했어요(오르내림은 같고, 아주 조금 옆으로 흔들려요).",
               "피니언을 기어 쪽으로 누르는 힘은 막대 A 의 무게로 얻어요(판화에는 그리지 않음). 판화와 달리 팔이 받침 아래로 늘어져 있어요."],
 )
@@ -179,6 +182,8 @@ def scene(f, i, frame_on=True):
     hx, hy = mo["hx"][i], mo["hy"][i]
     if frame_on:
         fr, bot, left, right, top = frame(15, 11, 0, -6 * STUD)
+        for x in FOOT_X:            # 발(앞에서 본 7칸 빔 끝모습, 틀 밑)
+            f.lego(box(x - 3.6, FLOOR, x + 3.6, FOOT_TOP), "beam7", 0.35, 0.9, dash="4 2")
         f.lego(fr, "frame11x15", 0.45)
     f.printed(place(CM.pulley_plan("big"), *QQ, big), 0.6, "hp2", 0.8)
     f.printed(place(CM.pulley_plan("small"), px, py, ps), 0.6, "hp2", 0.8)
@@ -236,7 +241,7 @@ def draw():
             hole_numbers(f, left, dx=-6.5, dy=-1.2)
             hole_numbers(f, top, dy=6.2)
             hole_tag(f, 0, 0, "7번", dx=-14, dy=4)
-            hole_tag(f, *QQ, "4번", dx=0, dy=13)
+            hole_tag(f, *QQ, "3번", dx=0, dy=13)
         f.arc_arrow(0, 0, 32, 120, 70)
         X, _ = f.xy(QQ[0], 0)
         f.text(X, f.oy + 2.6 * 72, title, "t", px=True)
@@ -246,7 +251,7 @@ def draw():
     f.label(QQ[0] + 10, QQ[1] + 10, 60, 62, "큰 도르래(901)·노랑 고무줄 벨트", "start")
     rod = mo["hy"].max() - mo["hy"].min()
     y = notes(f, 520, [
-        "층(뒤 → 앞): 11×15 틀 → 큰·작은 도르래와 고무줄 → L 빔(흔들 팔) → 타원 기어·12이 기어·막대 A → 손잡이.",
+        "층(뒤 → 앞): 11×15 틀 → 큰·작은 도르래와 고무줄 → L 빔(흔들 팔) → 타원 기어·12이 기어·막대 A → 손잡이. 기어 축 = 왼변 7번, 팔 받침 = 윗변 3번(둘 다 앞뒤로 뚫린 구멍), 발 핀 = 아랫변 2번·14번.",
         f"기어를 고르게 돌리면 12이 기어가 밀려나 팔이 {math.degrees(mo['al'].max() - mo['al'].min()):.0f}° 흔들리고, 막대 A 는 {rod:.1f} mm 오르내린다.",
         "12이 기어의 회전은 고무줄 벨트로 팔 받침 축의 큰 도르래에 전해진다(두 축 사이는 늘 32 mm 라 벨트가 늘 팽팽).",
     ])
@@ -258,6 +263,10 @@ def draw():
 
 
 def check():
+    return _check2d() + rows3d()
+
+
+def _check2d():
     pc = pitch()
     g, body = gear()
     mo = motion()
@@ -309,4 +318,172 @@ def check():
         ("L 빔 ~ 기어 축 부시 틈", gap_arm >= 0.5, f"{gap_arm:.1f} mm"),
         ("막대 A ~ 기어·12이 틈", gap_rod >= 0.5, f"{gap_rod:.1f} mm"),
         ("살 두께(모든 구멍)", min_wall(g) >= 2.0, f"{min_wall(g):.2f} mm"),
+    ]
+
+
+# ═════════════ 3차원 자리(단계 그림·겹침 검사) — x 오른쪽, y 뒤(앞 = −y), z 위. 앞에서 본 그림의 (x, y) = 3차원 (x, z) ═════════════
+FR_T = H.THICK                                     # 틀·빔 두께 8
+FRAME = H.Frame("frame11x15", at=(0.0, FR_T / 2, -6 * STUD), i="+z", j="+x")   # 세운 11×15 틀(긴 변이 아래, 구멍 축 = y), 틀 y 0 ~ 8
+FRAME_BOT = -6 * STUD - FR_T / 2                   # 틀 아랫면 z −52
+Y_PUL = (-T - 0.1, -0.1)                           # 도르래 층(틀 앞)
+Y_ARM = (-2 * STUD, -STUD)                         # L 빔(흔들 팔)
+Y_GEAR = (-3 * STUD, -2 * STUD)                    # 12이 기어·막대 A
+Y_PG = (-3 * STUD + 0.1, -3 * STUD + 0.1 + T)      # 타원 기어(출력, 7.8)
+Y_BUSH = (-2 * STUD, 0.0)                          # O 축 부시 2개
+Y_B2 = (-4 * STUD, -3 * STUD)                      # 손잡이 2칸 빔
+AX_Q = (FR_T, -2 * STUD)                           # Q 3칸 축: 틀 뒷면 → 틀 → 큰 도르래 → L 빔 모서리
+AX_P = (0.0, -3 * STUD)                            # P 3칸 축: 작은 도르래 → L 빔 끝 → 12이 기어
+AX_O = (FR_T, -4 * STUD)                           # O 5칸 축: 틀 → 부시 2 → 타원 기어 → 2칸 빔
+HANDLE = 180.0                                     # 그림 자세에서 2칸 빔 둥근 구멍 쪽(기어 축에서 왼쪽)
+# ── 발(119 와 같은 방법): 아랫변 2번·14번(위아래로 뚫린 옆 구멍)에 핀을 아래로, 7칸 빔 두 개를 앞뒤로 눕혀 앞에서 여섯째 구멍에 끼움
+FOOT_N = (2, 14)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = FR_T / 2
+FOOT_Y = (FOOT_YC - 5 * STUD, FOOT_YC + STUD)
+FOOT_TOP = FRAME_BOT
+FOOT_Z = FOOT_TOP - 4.0
+FOOT_PIN = (FOOT_TOP - STUD, FRAME_BOT + STUD)
+FLOOR = FOOT_TOP - STUD
+
+
+def pose(i=None):
+    """그림·검사 자세: (P, ph, psi, al, big, 매단 점). i 없으면 팔이 가운데쯤인 자세"""
+    mo = motion()
+    if i is None:
+        a = mo["al"]
+        i = int(np.argmin(np.abs(a - (a.max() + a.min()) / 2)))
+    return i, {k: float(mo[k][i]) for k in ("px", "py", "ph", "psi", "al", "big", "hx", "hy")}
+
+
+def ext(plan, y0, y1):
+    """앞에서 본 평면 모양(x, z)을 y0 ~ y1 두께로 세운 입체(돌림이라 거울 아님)"""
+    return CM.layers([(plan, 0.0, y1 - y0)]).transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (0.0, y1, 0.0)))
+
+
+def axle_plan(x, z, ang):
+    return place(P.cross_hole(0, 0, 4.8, 1.8).intersection(Point(0, 0).buffer(2.4, 32)), x, z, ang)
+
+
+def lbeam_plan():
+    lb = unary_union([LineString([(0, 0), (LA, 0)]).buffer(3.6, 24), LineString([(0, 0), (0, LS)]).buffer(3.6, 24)])
+    return lb.difference(unary_union([Point(k * STUD, 0).buffer(2.45, 24) for k in range(5)] + [Point(0, k * STUD).buffer(2.45, 24) for k in range(1, 3)]))
+
+
+def pulley_full(kind):
+    return Point(0, 0).buffer(CM.PUL_R[kind], 96).difference(CM.pulley_holes(kind))
+
+
+def gear_at(i=None):
+    _, q = pose(i)
+    return ext(place(gear()[0], 0, 0, q["ph"]), *Y_PG)
+
+
+def pulley_at(kind, i=None):
+    """901 도르래(실제 모양) — 큰 것은 Q, 작은 것은 P. 도르래 제 z 0~T → y 0.1 ~ −7.9"""
+    _, q = pose(i)
+    x, z, a = (QQ[0], QQ[1], q["big"]) if kind == "big" else (q["px"], q["py"], q["psi"])
+    m = CM.pulley(kind).transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (0.0, Y_PUL[1], 0.0)))
+    rz = [[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]]     # 앞에서 보아 반시계(x→z) 돌림
+    return m.transform(CM.mat(rz, (x, 0.0, z)))
+
+
+def handle_xy(i=None):
+    _, q = pose(i)
+    t = q["ph"] + math.radians(HANDLE)
+    return STUD * math.cos(t), STUD * math.sin(t)
+
+
+def solids3d(i=None):
+    import solids as SD
+    _, q = pose(i)
+    px, py, ph, ps, al, big, hx, hy = (q[k] for k in ("px", "py", "ph", "psi", "al", "big", "hx", "hy"))
+    b2 = LineString([(0, 0), (STUD, 0)]).buffer(3.6, 24).difference(P.cross_hole(0, 0)).difference(Point(STUD, 0).buffer(2.45, 24))
+    hx2, hz2 = handle_xy(i)
+    rod = LineString([(hx, hy), (hx, hy - (ROD_N - 1) * STUD)]).buffer(3.6, 24).difference(
+        unary_union([Point(hx, hy - k * STUD).buffer(2.45, 24) for k in range(ROD_N)]))
+    return [("틀", SD.frame(FRAME)),
+            ("Q 3칸 축", ext(axle_plan(*QQ, big), AX_Q[1], AX_Q[0])),
+            ("큰 도르래", ext(place(pulley_full("big"), *QQ, big), *Y_PUL)),
+            ("L 빔", ext(place(lbeam_plan(), *QQ, al), *Y_ARM)),
+            ("작은 도르래", ext(place(pulley_full("small"), px, py, ps), *Y_PUL)),
+            ("P 3칸 축", ext(axle_plan(px, py, ps), AX_P[1], AX_P[0])),
+            ("12이 기어", ext(place(lego12().difference(P.cross_hole(0, 0)), px, py, ps), *Y_GEAR)),
+            ("타원 기어", ext(place(gear()[0], 0, 0, ph), *Y_PG)),
+            ("O 5칸 축", ext(axle_plan(0, 0, ph), AX_O[1], AX_O[0])),
+            ("O 부시 2", ext(Point(0, 0).buffer(3.6, 32).difference(Point(0, 0).buffer(2.45, 24)), *Y_BUSH)),
+            ("막대 A", ext(rod, *Y_GEAR)),
+            ("매단 핀", ext(Point(hx, hy).buffer(2.4, 24), Y_GEAR[0], Y_ARM[1])),
+            ("2칸 빔", ext(place(b2, 0, 0, ph + math.radians(HANDLE)), *Y_B2)),
+            ("손잡이 3칸 핀", ext(Point(hx2, hz2).buffer(2.4, 24), Y_B2[0] - 2 * STUD, Y_B2[1]))]
+
+
+MESH3 = {("12이 기어", "타원 기어")}
+
+
+def inserts():
+    """틀 구멍에 앞뒤(y)로 꽂는 축: (이름, 자리, 방향)"""
+    return [("기어 축 O(5칸 축)", ("왼변", 7), "y"), ("팔 받침 Q(3칸 축)", ("윗변", 3), "y")]
+
+
+def rows3d():
+    import solids as SD
+    mo = motion()
+    n = len(mo["s"])
+    bad, worst, cnt = [], 0.0, 0
+    for i in range(0, n, n // 6):
+        sol = solids3d(i)
+        cnt = len(sol)
+        for a in range(len(sol)):
+            for b in range(a + 1, len(sol)):
+                if (sol[a][0], sol[b][0]) in MESH3 or (sol[b][0], sol[a][0]) in MESH3:
+                    continue
+                v, hit = SD.overlap(sol[a][1], sol[b][1])
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{sol[a][0]}↔{sol[b][0]} {v:.2f} (자세 {i})")
+    lens = [("Q 3칸 축", AX_Q, 24), ("P 3칸 축", AX_P, 24), ("O 5칸 축", AX_O, 40)]
+    len_ok = all(abs((a - b) - L) < 1e-9 for _, (a, b), L in lens)
+    return [
+        FRAME.check_row(inserts()),
+        ("틀·축·도르래·L 빔·기어·막대·손잡이끼리 겹치지 않음(입체, 7 자세)", not bad,
+         "; ".join(bad[:6]) if bad else f"입체 {cnt}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (12이 ↔ 타원 기어 물림은 뺌)"),
+        ("축 길이: Q 3칸 = 틀 + 도르래 + L 빔, P 3칸 = 도르래 + L 빔 + 12이, O 5칸 = 틀 + 부시 2 + 기어 + 2칸 빔", len_ok,
+         ", ".join(f"{nm} {a - b:.0f} mm" for nm, (a, b), _ in lens)),
+    ] + feet_rows(Y_B2[0])
+
+
+def feet_inserts():
+    return [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N]
+
+
+def feet_rows(front):
+    """front = 가장 앞 부품(손잡이 핀 빼고)의 앞면 y"""
+    import solids as SD
+    sol = [("틀", SD.frame(FRAME))]
+    for x in FOOT_X:
+        sol.append((f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_PIN[0]), (x, FOOT_YC, FOOT_PIN[1]), 2.4)))
+        bm = SD.box((x - 3.6, FOOT_Y[0] - 3.6, FOOT_TOP - STUD), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+        for k in range(7):
+            y = FOOT_Y[0] + STUD * k
+            bm = bm - SD.cylinder((x, y, FOOT_TOP - STUD - 1), (x, y, FOOT_TOP + 1), 2.45)
+        sol.append((f"발 7칸 빔 x{x:.0f}", bm))
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            v, hit = SD.overlap(sol[i][1], sol[j][1])
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{sol[i][0]}↔{sol[j][0]} {v:.2f}")
+    pin_len = FOOT_PIN[1] - FOOT_PIN[0]
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
+    mo = motion()
+    low = min(float((mo["hy"] - (ROD_N - 1) * STUD).min()) - 3.6, -T) - FLOOR
+    return [
+        FRAME.check_row(feet_inserts(), "발 핀은 틀 아랫변의 위아래로 뚫린 옆 구멍에"),
+        ("발: 틀·발 핀·발 빔끼리 겹치지 않음(입체)", not bad,
+         "; ".join(bad) if bad else f"입체 {len(sol)}개 짝마다 겹친 부피 최대 {worst:.3f} mm³"),
+        ("발 핀 길이 = 발 빔 + 틀 아랫변", abs(pin_len - 2 * STUD) < 1e-9, f"2칸 핀 {pin_len:.0f} mm"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음", f0 <= front + 4.0 and f1 >= FR_T + 4.0 and FOOT_X[1] - FOOT_X[0] >= 4 * STUD,
+         f"발 y {f0:.1f} ~ {f1:.1f}(틀 y 0 ~ {FR_T:.0f}, 앞 부품 {front:.1f}), 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm"),
+        ("막대 A·기어가 바닥에 안 닿음", low > 3, f"가장 낮은 곳 ~ 바닥 {low:.1f} mm"),
     ]

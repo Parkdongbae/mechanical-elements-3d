@@ -41,6 +41,10 @@ STEPS = [
          add=[L.frame(F), L.pin_at(F, '왼변', 7, '-y'), L.pin_at(F, '오른변', 7, '-y')]),
     dict(text='7칸 빔(하늘색)을 가로로 대고 1번·7번 구멍을 두 핀에 끼워요. 7칸 빔 4번 구멍이 피니언 축 자리예요.',
          add=[L.beam('beam7', (-24.0, -FT / 2, ZC), (24.0, -FT / 2, ZC), hole='y')]),
+    dict(text='뒤판 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂고, 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 앞에서 여섯째 구멍을 두 핀에 끼워 발로 써요. '
+              '발이 앞쪽으로 길게 나와 뒤판이 앞으로 넘어지지 않아요.',
+         add=[L.pin_at(F, '아랫변', n, '-z', depth=F.hole('아랫변', n)[2] - sum(N.FOOT_PIN) / 2) for n in N.FOOT_N]
+             + [L.beam('beam7', (x, N.FOOT_Y[0], N.FOOT_Z), (x, N.FOOT_Y[1], N.FOOT_Z), hole='z') for x in N.FOOT_X]),
     dict(text='3칸 핀(파랑) 두 개를 왼변 11번(맨 위)·오른변 3번 구멍에 뒤에서 꽂아 앞으로 두 칸 나오게 해요. (그림은 뒤에서 본 모습)',
          add=[L.pin_at(F, '왼변', 11, '-y', key='pin3', depth=FT), L.pin_at(F, '오른변', 3, '-y', key='pin3', depth=FT)],
          view=dict(az=208, el=22)),

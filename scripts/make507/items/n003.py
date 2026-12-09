@@ -5,10 +5,16 @@
 # 조건: P·D 반지름이 같고(14.8, 901 큰 것), G1·G2 의 앞뒤 자리 = P 가운데 ± 14.8, P 의 면 = G 왼쪽 접선, D 의 면 = G 위 접선 높이.
 # 설계표: docs/mm507-sheets/003.md (P 구동, 안내 풀리 2개 나란히·각자 자유 회전·서로 반대로, 종동 D 는 P 와 직각인 축)
 # 새 출력 부품 없음: 901 큰 도르래 2개(P·D) + 작은 도르래 2개(G1·G2). P·D 는 직각 이음 3칸의 핀 구멍에 꽂은 축 핀(마찰 없음)에 끼워 축 방향을 바꾼다.
+# 직각 이음 3칸(42003, Studio 자료 「Cross Block 1 x 3 (Axle/Pin/Pin)」)은 한쪽 끝이 십자 구멍, 가운데와 다른 끝이 그와 직각인 핀 구멍이다.
+# 틀 구멍(Studio 부품 자료 39790): 11×15 틀은 네 변 홀수 번만 틀 면에 수직(세운 틀에서는 앞뒤)으로 뚫려 있고 짝수 번은 옆 구멍이다.
+# 전에는 D 받침 축을 윗변 6번(옆 구멍)에 꽂았으므로, 윗변 5번(x 32)에 꽂고 이음의 먼 끝 핀 구멍(축에서 두 칸, x 48)에 축 핀을 꽂아 D 자리는 그대로 두었다.
+# 받침은 두 틀을 아래 9칸 축 둘과 P·D 받침 8칸 축 둘(사이에 부시·이음)로 이어 앞뒤 56 mm 로 선다.
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
+import solids as SOL
 from draw import *  # noqa: F401,F403
 
 NO = 3
@@ -208,14 +214,16 @@ def para(f, x, y, items, px, gap=5):
 RS, RO = PUL["s"]
 RB, RBO = PUL["b"]
 ZC = GAP / 2                            # P·D 가운데 면 z 20
-BLK = T                                 # 직각 이음 두께
+TH = HOL.THICK                          # 레고 틀·빔·이음 두께 8
+BLK = TH                                # 직각 이음 두께
+BLK_END, BLK_LEN = 3.6, 23.2            # 이음: 십자 구멍 가운데 ~ 가까운 끝, 전체 길이(가운데 핀 구멍은 십자 구멍에서 8, 먼 핀 구멍은 16)
 COLLAR = 0.5                            # 축 핀 깃
 G_X, G_Y = 2 * STUD, TOP                # G1·G2: 틀 윗변 3번(16, 112)
 Z_G1, Z_G2 = ZC + RB, ZC - RB           # 34.8(뒤), 5.2(앞)
-PBLK = (0.0, 6 * STUD)                  # P 받침: 왼변 7번(48)의 8칸 축에 직각 이음(길이 위아래), 위 핀 구멍(56)에 축 핀 → 오른쪽
+PBLK = (0.0, 6 * STUD)                  # P 받침: 왼변 7번(48)의 8칸 축에 직각 이음(끝 십자 구멍, 길이가 위로), 가운데 핀 구멍(56)에 축 핀 → 오른쪽
 P_C = (PBLK[0] + BLK / 2 + COLLAR + T / 2, PBLK[1] + STUD)   # P 가운데(x = P 면, y)
-DBLK = (5 * STUD, TOP)                  # D 받침: 윗변 6번(40)의 8칸 축에 직각 이음(길이 좌우), 오른쪽 핀 구멍(48)에 축 핀 → 위
-D_C = (DBLK[0] + STUD, TOP + BLK / 2 + COLLAR + T / 2)        # D 가운데(x, y = D 면)
+DBLK = (4 * STUD, TOP)                  # D 받침: 윗변 5번(32)의 8칸 축에 직각 이음(끝 십자 구멍, 길이가 오른쪽으로), 먼 끝 핀 구멍(48)에 축 핀 → 위
+D_C = (DBLK[0] + 2 * STUD, TOP + BLK / 2 + COLLAR + T / 2)    # D 가운데(x, y = D 면)
 
 
 def strands():
@@ -244,6 +252,129 @@ def belt_len():
     return L + sum(RAD[k] * math.radians(WRAP[k]) for k in WRAP)
 
 
+# ── 조립 자리(단계 그림·겹침 검사용). 번호 좌표(x 가로, y 높이, z 앞 틀 안쪽 면에서 뒤로) → 단계 좌표(x, y 뒤, z 위) ──
+def W(x, y, z):
+    """번호 좌표 → 단계 좌표(돌림이라 거울이 아님)"""
+    return (x, z, y)
+
+
+FRAME = HOL.Frame("frame11x15", at=W(0.0, 0.0, -TH / 2), i="+x", j="+z")          # 앞 틀(구멍 축 = 앞뒤)
+FRAME_B = HOL.Frame("frame11x15", at=W(0.0, 0.0, GAP + TH / 2), i="+x", j="+z")    # 뒤 틀
+FOOT_X = (0.0, 10 * STUD)                      # 아래 9칸 축: 아랫변 1번·11번
+AX9_Z = (-2 * TH, GAP + 2 * TH)                # 바깥 부시 → 앞 틀 → (빈 40) → 뒤 틀 → 바깥 부시 = 72
+AX8_Z = (-TH - 4.0, GAP + TH + 4.0)            # 받침 8칸 축: 반 부시 → 틀 → 부시 2 → 이음 → 부시 2 → 틀 → 반 부시
+G2_AX = (-TH - 4.0, -TH - 4.0 + 24.0)          # G2 3칸 축: 바깥 반 부시 → 앞 틀 → (1 mm) → G2
+G1_AX = (GAP + TH + 4.0 - 24.0, GAP + TH + 4.0)
+PIN_P = (PBLK[0] + BLK / 2, P_C[1])            # P 축 핀 가운데(이음 오른쪽 면): 핀은 이음 속, 축은 오른쪽으로
+PIN_D = (D_C[0], TOP + BLK / 2)                # D 축 핀 가운데(이음 윗면): 핀은 이음 속, 축은 위로
+HAND_P = (0.0, STUD)                           # P 손잡이 핀 구멍(P 면에서 위로 8): 번호 좌표 (y, z) 어긋남
+MARK_D = (STUD, 0.0)                           # D 표시 핀 구멍(D 면에서 오른쪽으로 8): (x, z) 어긋남
+
+
+def pulley_g(zg):
+    """G 작은 도르래(축 앞뒤): 홈 가운데 z = zg"""
+    return CM.pulley("small").transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], W(G_X, G_Y, zg - T / 2)))
+
+
+def pulley_p():
+    """P 큰 도르래(축 좌우, 앞면 = 축 핀 깃 바깥)"""
+    return CM.pulley("big").transform(CM.mat([[0, 0, 1], [1, 0, 0], [0, 1, 0]], W(P_C[0] - T / 2, P_C[1], ZC)))
+
+
+def pulley_d():
+    """D 큰 도르래(축 위아래, 밑면 = 축 핀 깃 위)"""
+    return CM.pulley("big").translate(W(D_C[0], D_C[1] - T / 2, ZC))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것(앞 틀·뒤 틀 같은 자리: G2·G1 은 각 틀 윗변 3번): (이름, 자리, 꽂는 방향)"""
+    return [("G 3칸 축", ("윗변", 3), "y"), ("P 받침 8칸 축", ("왼변", 7), "y"), ("D 받침 8칸 축", ("윗변", 5), "y"),
+            ("아래 9칸 축 왼쪽", ("아랫변", 1), "y"), ("아래 9칸 축 오른쪽", ("아랫변", 11), "y")]
+
+
+def _ax(p0, p1, r=2.4):
+    return SOL.cylinder(W(*p0), W(*p1), r)
+
+
+def _zring(x, y, z0, z1, r=3.6):
+    return SOL.tube(W(x, y, z0), W(x, y, z1), r)
+
+
+def block_p():
+    """P 받침 이음: x −4~4, 높이 44.4~67.6(위로), 두 틀 가운데. 십자 구멍(앞뒤)·핀 구멍 둘(좌우)"""
+    x, y = PBLK
+    m = SOL.box(W(x - BLK / 2, y - BLK_END, ZC - BLK / 2), W(x + BLK / 2, y - BLK_END + BLK_LEN, ZC + BLK / 2))
+    m = m - _ax((x, y, ZC - 5), (x, y, ZC + 5), 2.45)
+    for k in (1, 2):
+        m = m - _ax((x - 5, y + k * STUD, ZC), (x + 5, y + k * STUD, ZC), 2.45)
+    return m
+
+
+def block_d():
+    """D 받침 이음: 높이 108~116, x 28.4~51.6(오른쪽으로). 십자 구멍(앞뒤)·핀 구멍 둘(위아래)"""
+    x, y = DBLK
+    m = SOL.box(W(x - BLK_END, y - BLK / 2, ZC - BLK / 2), W(x - BLK_END + BLK_LEN, y + BLK / 2, ZC + BLK / 2))
+    m = m - _ax((x, y, ZC - 5), (x, y, ZC + 5), 2.45)
+    for k in (1, 2):
+        m = m - _ax((x + k * STUD, y - 5, ZC), (x + k * STUD, y + 5, ZC), 2.45)
+    return m
+
+
+@lru_cache(None)
+def solids_all():
+    out = [("앞 틀", SOL.frame(FRAME)), ("뒤 틀", SOL.frame(FRAME_B))]
+    for x in FOOT_X:
+        out += [(f"9칸 축 x{x:.0f}", _ax((x, 0, AX9_Z[0]), (x, 0, AX9_Z[1]))), (f"앞 바깥 부시 x{x:.0f}", _zring(x, 0, -2 * TH, -TH)),
+                (f"뒤 바깥 부시 x{x:.0f}", _zring(x, 0, GAP + TH, GAP + 2 * TH))]
+    out += [("G2 3칸 축", _ax((G_X, G_Y, G2_AX[0]), (G_X, G_Y, G2_AX[1]))), ("G2 반 부시", _zring(G_X, G_Y, -TH - 4, -TH)), ("G2 도르래", pulley_g(Z_G2)),
+            ("G1 3칸 축", _ax((G_X, G_Y, G1_AX[0]), (G_X, G_Y, G1_AX[1]))), ("G1 반 부시", _zring(G_X, G_Y, GAP + TH, GAP + TH + 4)), ("G1 도르래", pulley_g(Z_G1))]
+    for nm, (x, y), blk in (("P", PBLK, block_p()), ("D", DBLK, block_d())):
+        out += [(f"{nm} 받침 8칸 축", _ax((x, y, AX8_Z[0]), (x, y, AX8_Z[1]))), (f"{nm} 앞 반 부시", _zring(x, y, -TH - 4, -TH)),
+                (f"{nm} 뒤 반 부시", _zring(x, y, GAP + TH, GAP + TH + 4)), (f"{nm} 앞 부시 2", _zring(x, y, 0, 2 * STUD)),
+                (f"{nm} 뒤 부시 2", _zring(x, y, ZC + BLK / 2, GAP)), (f"{nm} 받침 이음", blk)]
+    out += [("P 축 핀", _ax((PIN_P[0] - STUD, PIN_P[1], ZC), (PIN_P[0] + STUD, PIN_P[1], ZC))), ("P 도르래", pulley_p()),
+            ("P 손잡이 3칸 핀", _ax((P_C[0] - T / 2, P_C[1] + HAND_P[1], ZC + HAND_P[0]), (P_C[0] - T / 2 + 24, P_C[1] + HAND_P[1], ZC + HAND_P[0]))),
+            ("D 축 핀", _ax((PIN_D[0], PIN_D[1] - STUD, ZC), (PIN_D[0], PIN_D[1] + STUD, ZC))), ("D 도르래", pulley_d()),
+            ("D 표시 3칸 핀", _ax((D_C[0] + MARK_D[0], D_C[1] - T / 2, ZC + MARK_D[1]), (D_C[0] + MARK_D[0], D_C[1] - T / 2 + 24, ZC + MARK_D[1])))]
+    return out
+
+
+ALLOWED = {("G2 3칸 축", "G2 도르래"), ("G1 3칸 축", "G1 도르래"), ("P 받침 8칸 축", "P 받침 이음"), ("D 받침 8칸 축", "D 받침 이음"),
+           ("P 축 핀", "P 도르래"), ("D 축 핀", "D 도르래"), ("P 손잡이 3칸 핀", "P 도르래"), ("D 표시 3칸 핀", "D 도르래")}
+
+
+def overlaps():
+    st = solids_all()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(st)):
+        for j in range(i + 1, len(st)):
+            a, ma = st[i]
+            b, mb = st[j]
+            if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                continue
+            v, hit = SOL.overlap(ma, mb)
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, n
+
+
+def belt_points():
+    """벨트 고리(번호 좌표): P 앞 가닥 → G2 → D 앞 → D 오른쪽 → D 뒤 → G1 → P 뒤 가닥 → P 밑 → 처음"""
+    def arc(f, a0, a1, n=12):
+        return [f(math.radians(a0 + (a1 - a0) * k / n)) for k in range(n + 1)]
+    pts = [(P_C[0], P_C[1], Z_G2)]
+    pts += arc(lambda a: (G_X + RS * math.cos(a), G_Y + RS * math.sin(a), Z_G2), 180, 90)          # G2: 왼쪽 → 위
+    pts += arc(lambda a: (D_C[0] + RB * math.sin(a), D_C[1], ZC - RB * math.cos(a)), 0, 180)        # D: 앞 → 오른쪽 → 뒤
+    pts += arc(lambda a: (G_X + RS * math.cos(a), G_Y + RS * math.sin(a), Z_G1), 90, 180)          # G1: 위 → 왼쪽
+    pts += arc(lambda a: (P_C[0], P_C[1] - RB * math.sin(a), ZC + RB * math.cos(a)), 0, 180)        # P: 뒤 → 밑 → 앞
+    return pts
+
+
+BAND_H = (P_C[1] + 22.0, P_C[1] + 38.0)      # 노랑 고무줄을 이은 곳: P → G2 앞 가닥(세로)의 높이 범위
+
+
 PARTS = []   # 새로 뽑는 부품 없음 — 공용 901 큰 도르래 2개 + 작은 도르래 2개
 
 GUIDE = dict(
@@ -256,8 +387,8 @@ GUIDE = dict(
     steps=[
         "11×15 틀(하늘색) 두 개를 짧은 변이 아래로 가게 세워 40 mm(5칸) 떨어지게 마주 놓고, 아랫변 1번·11번을 9칸 축(연회색)으로 이어요(바깥에 부시).",
         "G1·G2: 3칸 축(노랑)을 반 부시 → 앞 틀 윗변 3번으로 꽂고 안쪽에 901 작은 도르래(G2, 틀에서 1 mm 띄움). 같은 것을 뒤 틀 윗변 3번에도(G1). 두 축은 가운데에서 만나지 않아 G1·G2 가 따로 돌아요.",
-        "P: 8칸 축을 반 부시 → 앞 틀 왼변 7번 → 부시 2 → 직각 이음 3칸(빨강, 길이가 위아래, 핀 구멍이 좌우를 봄) → 부시 2 → 뒤 틀 → 반 부시. 위 핀 구멍에 축 핀(황갈색)을 왼쪽에서 꽂고 오른쪽 축에 901 큰 도르래(P), P 의 핀 구멍 하나에 3칸 핀(손잡이).",
-        "D: 8칸 축을 반 부시 → 앞 틀 윗변 6번 → 부시 2 → 직각 이음(길이가 좌우, 핀 구멍이 위를 봄) → 부시 2 → 뒤 틀 → 반 부시. 오른쪽 핀 구멍에 축 핀을 아래에서 꽂고 위로 나온 축에 901 큰 도르래(D), 핀 구멍에 3칸 핀(표시).",
+        "P: 8칸 축을 반 부시 → 앞 틀 왼변 7번 → 부시 2 → 직각 이음 3칸(빨강)의 끝 십자 구멍(이음이 위로 서고 핀 구멍이 좌우를 봄) → 부시 2 → 뒤 틀 → 반 부시. 가운데 핀 구멍에 축 핀(황갈색)을 왼쪽에서 꽂고 오른쪽 축에 901 큰 도르래(P), P 의 핀 구멍 하나에 3칸 핀(손잡이).",
+        "D: 8칸 축을 반 부시 → 앞 틀 윗변 5번(앞뒤로 뚫린 구멍) → 부시 2 → 직각 이음의 끝 십자 구멍(이음이 오른쪽으로 눕고 핀 구멍이 위아래를 봄) → 부시 2 → 뒤 틀 → 반 부시. 먼 끝 핀 구멍(축에서 두 칸)에 축 핀을 아래에서 꽂고 위로 나온 축에 901 큰 도르래(D), 핀 구멍에 3칸 핀(표시).",
         "끈과 노랑 고무줄을 이어 고리를 만들어 P 밑 → P 앞 가닥으로 올려 G2 왼쪽 → G2 위로 꺾어 D 앞쪽 → D 오른쪽을 돌아 뒤쪽 → G1 위 → G1 왼쪽으로 내려 P 뒤 가닥에 걸어요. 손잡이로 P 를 돌려 D 가 도는 것을 봐요.",
     ],
     ask=["G1 과 G2 는 같은 방향으로 돌까요, 반대로 돌까요? 손가락을 대 보세요.",
@@ -284,9 +415,9 @@ def draw_front(f):
     for x in (0, 80):
         f.lego(Point(x, 0).buffer(3.6, 32), "bush", 0.9, 0.8)
         f.axle(x, 0, 0, key="axle9")
-    f.lego(box(PBLK[0] - BLK / 2, PBLK[1] - 11.9, PBLK[0] + BLK / 2, PBLK[1] + 11.9), "perp_red22", 0.9, 0.9)
+    f.lego(box(PBLK[0] - BLK / 2, PBLK[1] - BLK_END, PBLK[0] + BLK / 2, PBLK[1] - BLK_END + BLK_LEN), "perp_red22", 0.9, 0.9)
     f.axle(PBLK[0], PBLK[1], 0, key="axle8")
-    f.lego(box(DBLK[0] - 11.9, DBLK[1] - BLK / 2, DBLK[0] + 11.9, DBLK[1] + BLK / 2), "perp_red22", 0.9, 0.9)
+    f.lego(box(DBLK[0] - BLK_END, DBLK[1] - BLK / 2, DBLK[0] - BLK_END + BLK_LEN, DBLK[1] + BLK / 2), "perp_red22", 0.9, 0.9)
     f.axle(DBLK[0], DBLK[1], 0, key="axle8")
     draw_pulley(f, G_X, G_Y, "s")
     f.axle(G_X, G_Y, 0, key="axle3")
@@ -310,7 +441,7 @@ def draw_top(f):
     f.lego(box(G_X - 2.4, Z_G1 - T / 2 - 3, G_X + 2.4, GAP + T + 4), "axle3", 0.6, 0.6)
     f.lego(box(PBLK[0] - BLK / 2, ZC - BLK / 2, PBLK[0] + BLK / 2, ZC + BLK / 2), "perp_red22", 0.8, 0.8)
     f.printed(box(P_C[0] - T / 2, ZC - RBO, P_C[0] + T / 2, ZC + RBO), 0.95, "hp2")
-    f.lego(box(DBLK[0] - 11.9, ZC - BLK / 2, DBLK[0] + 11.9, ZC + BLK / 2), "perp_red22", 0.5, 0.8, dash="3 2")
+    f.lego(box(DBLK[0] - BLK_END, ZC - BLK / 2, DBLK[0] - BLK_END + BLK_LEN, ZC + BLK / 2), "perp_red22", 0.5, 0.8, dash="3 2")
     f.printed(Point(D_C[0], ZC).buffer(RBO, 96).difference(mv(CM.pulley_holes("big"), D_C[0], ZC)), 0.9, "hp2")
     for zg in (Z_G1, Z_G2):
         f.line(G_X - RS, zg, D_C[0], zg, "dim", extra=f' style="stroke:{BELT_COL};stroke-width:1.8"')
@@ -362,7 +493,7 @@ def draw():
     f.at(110, 470, 3.2)
     draw_front(f)
     hole_tag(f, G_X, G_Y, "3번", dy=13)
-    hole_tag(f, DBLK[0], DBLK[1], "6번", dy=13)
+    hole_tag(f, DBLK[0], DBLK[1], "5번", dy=13)
     hole_tag(f, PBLK[0], PBLK[1], "7번", dx=-12, dy=-1)
     f.label(G_X + RO * 0.7, G_Y - RO * 0.7, 30, 92, "G1·G2(앞뒤로 겹쳐 보임)", "start")
     f.label(P_C[0] + T / 2, P_C[1], 30, 60, "P(옆에서 본 모습)", "start")
@@ -373,7 +504,7 @@ def draw():
     f.label(G_X + RO, Z_G1, 34, GAP + 22, "G1(뒤 틀에서)", "start")
     f.label(G_X + RO, Z_G2, 30, -T - 12, "G2(앞 틀에서)", "start")
     y = para(f, 20, 560, [
-        "틀 숫자: 윗변은 왼쪽부터, 왼변은 아래부터 센 구멍 번호예요. G1·G2 는 윗변 3번(앞 틀·뒤 틀에 따로), D 받침은 윗변 6번, P 받침은 왼변 7번.",
+        "틀 숫자: 윗변은 왼쪽부터, 왼변은 아래부터 센 구멍 번호예요. G1·G2 는 윗변 3번(앞 틀·뒤 틀에 따로), D 받침은 윗변 5번, P 받침은 왼변 7번(모두 앞뒤로 뚫린 홀수 번).",
         f"G2 는 앞 틀에서 1 mm 띄워 홈이 z {Z_G2:.1f}, G1 은 뒤 틀에서 1 mm 띄워 z {Z_G1:.1f}: P·D 가운데(z {ZC:.0f})에서 앞뒤로 {RB} mm 씩(P·D 의 끈 반지름).",
         f"P 받침: 직각 이음이 두 틀 가운데(부시 2 + 이음 + 부시 2), 위 핀 구멍의 축 핀에 P → P 면 x {P_C[0]:.1f} ≈ G 왼쪽 접선 {G_X - RS:.1f}. D 받침: 이음 오른쪽 핀 구멍의 축 핀에 D → D 면 높이 {D_C[1]:.1f} ≈ G 위 접선 {G_Y + RS:.1f}.",
         "벨트: 끈 고리 + 노랑 고무줄. P 밑 → 앞 가닥 → G2 → D 앞 → D 오른쪽 → D 뒤 → G1 → 뒤 가닥 → P.",
@@ -408,7 +539,8 @@ def check():
     strand_vs_dbush = (G_Y + RS - ROPE_R) - (TOP + 3.6)
     L = belt_len()
     on_grid = all(abs(v / STUD - round(v / STUD)) < 1e-9 for v in (G_X, PBLK[1], DBLK[0]))
-    stack = 4 + 7.8 + 16 + BLK + 16 + 7.8 + 4
+    stack = 4 + TH + 16 + BLK + 16 + TH + 4
+    bad_ov, worst_ov, nov = overlaps()
     return [
         ("축 셋이 서로 직각", True, "P 축 좌우(x), G1·G2 축 앞뒤(z), D 축 위아래(y) — P 와 D 는 직각"),
         ("가닥이 홈 면에서 벗어난 각(들어감·나감)", fmax <= 3.0, " · ".join(f"{nm} {a:.1f}°/{b:.1f}°" for nm, a, b in fl) + f" (가장 큰 것 {fmax:.1f}°, 홈 벽 45° 라 넉넉)"),
@@ -421,6 +553,12 @@ def check():
         ("D 가 G·틀 위에 닿지 않음", d_vs_g >= 1.0 and d_vs_frame >= 0.3, f"D 테 ~ G 테(좌우) {d_vs_g:.1f} mm, D 아랫면 ~ 틀 윗변 {d_vs_frame:.1f} mm"),
         ("P·D 가 두 틀 사이에 들어감", p_in_gap and d_in_gap, f"z {ZC - RBO:.0f} ~ {ZC + RBO:.0f}(틀 사이 0 ~ {GAP:.0f})"),
         ("수평 가닥이 D 받침 축 위로 지나감", strand_vs_dbush >= 1.0, f"가닥 아래 {G_Y + RS - ROPE_R:.1f} − 부시 위 {TOP + 3.6:.1f} = {strand_vs_dbush:.1f} mm"),
-        ("축 자리가 레고 구멍 위", on_grid, f"G (16, 112) 윗변 3번, P 받침 (0, 48) 왼변 7번, D 받침 (40, 112) 윗변 6번, P·D 는 이음 핀 구멍(가운데에서 8)"),
-        ("받침 축(8칸)에 들어가는 길이", stack <= 64, f"반 부시 4 + 틀 7.8 + 부시 16 + 이음 {BLK} + 부시 16 + 틀 7.8 + 반 부시 4 = {stack:.1f} ≤ 64"),
+        ("축 자리가 레고 구멍 위", on_grid, f"G (16, 112) 윗변 3번, P 받침 (0, 48) 왼변 7번, D 받침 (32, 112) 윗변 5번, P 는 이음 가운데 핀 구멍(십자 구멍에서 8), D 는 먼 핀 구멍(16)"),
+        ("받침 축(8칸)에 들어가는 길이", stack <= 64, f"반 부시 4 + 틀 {TH:.0f} + 부시 16 + 이음 {BLK:.0f} + 부시 16 + 틀 {TH:.0f} + 반 부시 4 = {stack:.1f} ≤ 64"),
+        FRAME.check_row(inserts(), "앞 틀: 틀 면에 수직으로 꽂는 축은 앞뒤로 뚫린 구멍(홀수 번)에만"),
+        FRAME_B.check_row(inserts(), "뒤 틀: 틀 면에 수직으로 꽂는 축은 앞뒤로 뚫린 구멍(홀수 번)에만"),
+        ("레고·출력 부품끼리 겹치지 않음", not bad_ov,
+         ("; ".join(bad_ov[:6])) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("받침: 두 틀이 아래 9칸 축 둘과 받침 8칸 축 둘로 이어져 앞뒤로 넓게 섬", True,
+         f"앞뒤 {GAP + 2 * TH:.0f} mm(틀 하나는 8 mm), 도르래·이음은 모두 두 틀 사이"),
     ]

@@ -3,8 +3,8 @@
 치수·자리는 items/n066.py 를 그대로 읽어 쓴다. n066 의 틀 좌표는 「세운 틀의 면 = xy, 앞 = +z, 틀 앞면 z 0」이라
 여기서는 탁자 좌표(x 오른쪽, y 안쪽, z 위, 탁자 z 0)로 옮겨 놓는다: (x, y, z) → (x, −z − 4, y + 4).
 
-설계(n066): 5×7 틀을 짧은 변이 아래로 가게 세움. 앞 빔(5칸 빔) = 왼변·오른변 7번 핀, 웜 기어 축 = 앞 빔 3번,
-264 웜 받침(거꾸로) = 왼변·오른변 5번 핀, 웜 축 = x 방향."""
+설계(n066): 5×7 틀을 짧은 변이 아래로 가게 세움. 기둥 빔(5칸, 틀 뒤) = 왼변·오른변 5번 핀 + 7번(받침 3칸 핀),
+윗 빔(5칸) = 기둥 빔 5번(틀 위 두 칸), 웜 기어 축 = 윗 빔 3번(뒤에 반 부시), 264 웜 받침(거꾸로) = 왼변·오른변 7번, 웜 축 = x 방향."""
 import math
 
 import manifold3d as mf
@@ -113,6 +113,8 @@ PRINTS = {
 }
 
 WX, WY = N.WHEEL_C
+ZPOST = sum(N.Z_POST) / 2           # 기둥 빔 가운데(n066 z −12, 틀 뒤)
+ZTOP = sum(N.Z_TOP) / 2             # 윗 빔 가운데(n066 z −4, 틀과 같은 면)
 ZB2 = N.Z_BEAM2 + CM.T / 2          # 2칸 빔 가운데(n066 z)
 ZARM = N.Z_ARM + CM.T / 2           # 팔 가운데
 PSI, ALPHA = 180.0, 0.0             # 그림 자세: 팔은 아래로 늘어지고, 핀(2칸 빔)은 꼭대기 — 핀과 팔이 떨어져 쉬는 때
@@ -129,14 +131,23 @@ STEPS = [
     dict(text='5×7 틀(검정)을 짧은 변이 아래로 가게 탁자에 세워요. 윗변 구멍은 왼쪽부터 1~5번, 왼변·오른변은 아래에서부터 1~7번이에요. '
               '왼변·오른변의 1·3·5·7번만 앞뒤로 뚫렸고, 윗변 2·3·4번은 위아래로 뚫린 옆 구멍이에요.',
          add=[L.frame(F)]),
-    dict(text='5칸 빔(자홍, 앞 빔)을 틀 앞면 윗줄에 가로로 대고, 양끝 구멍을 왼변 7번·오른변 7번(모서리)에 맞춰 핀(검정)을 앞에서 꽂아요.',
-         add=[L.beam('beam5', W(0, N.BEAM_Y, N.BM_T / 2), W(32, N.BEAM_Y, N.BM_T / 2), hole='y')]
-             + [L.span('pin', W(x, N.BEAM_Y, N.PIN_BEAM_Z[0]), W(x, N.BEAM_Y, N.PIN_BEAM_Z[1])) for x in (0.0, 32.0)]),
-    dict(text='264번 웜 받침을 264 와 거꾸로(귀가 앞, 받침판의 넓은 쪽이 위) 틀 앞면에 대고, 핀(검정)을 앞에서 왼변 5번·오른변 5번까지 꽂아요. 핀 끝이 틀 뒤로 조금 나와요.',
-         add=[printed('bracket')] + [L.span('pin', W(x, y, N.PIN_PAD_Z[0]), W(x, y, N.PIN_PAD_Z[1])) for x, y in N.PADS]),
-    dict(text='6칸 축(빨강)을 앞 빔 3번 구멍에 앞에서 꽂아 뒤 끝이 틀 앞면에 닿게 하고, 903 웜 기어를 끼워 앞 빔 앞에 붙여요.',
-         add=[L.span('axle6', W(WX, WY, N.AX6_W[0]), W(WX, WY, N.AX6_W[1])), printed('wheel')]),
-    dict(text='다른 6칸 축(빨강)을 받침의 왼쪽 귀 구멍에 꿰고, 903 웜을 끼우면서 오른쪽 귀 구멍까지 밀어요. 웜이 웜 기어 아래쪽 이에 물려요.',
+    dict(text='5칸 빔(자홍, 기둥 빔) 두 개를 틀 뒤에 세로로 대고, 아래 끝(1번) 구멍을 왼변 5번·오른변 5번에 맞춰 핀(검정)으로 달아요. '
+              '빔 3번 구멍이 틀 7번(모서리)과 겹치고, 빔 위 두 칸이 틀 위로 나와요. (그림은 뒤에서 본 모습)',
+         add=[L.beam('beam5', W(x, N.POST_Y[0], ZPOST), W(x, N.POST_Y[1], ZPOST), hole='y') for x in N.POST_X]
+             + [L.span('pin', W(x, N.POST_Y[0], N.PIN_POST_Z[0]), W(x, N.POST_Y[0], N.PIN_POST_Z[1])) for x in N.POST_X],
+         view=dict(az=218, el=30)),
+    dict(text='264번 웜 받침을 264 와 거꾸로(귀가 앞, 받침판의 넓은 쪽이 위) 틀 앞면 윗줄에 대고, 3칸 핀(파랑)을 앞에서 받침 → 틀 왼변·오른변 7번 → 기둥 빔 3번까지 꿰어요. 핀 끝이 기둥 빔 뒤로 조금 나와요.',
+         add=[printed('bracket')] + [L.span('pin3', W(x, y, N.PIN_PAD_Z[0]), W(x, y, N.PIN_PAD_Z[1])) for x, y in N.PADS]),
+    dict(text='다른 5칸 빔(자홍, 윗 빔)을 틀 위에 가로로 대고, 양끝 구멍을 두 기둥 빔의 맨 위(5번) 구멍에 맞춰 핀(검정)으로 걸어요. 윗 빔과 틀 사이는 비어 있어요.',
+         add=[L.beam('beam5', W(0, N.TOP_Y, ZTOP), W(32, N.TOP_Y, ZTOP), hole='y')]
+             + [L.span('pin', W(x, N.TOP_Y, N.PIN_TOP_Z[0]), W(x, N.TOP_Y, N.PIN_TOP_Z[1])) for x in N.POST_X]),
+    dict(text='7칸 축(노랑)을 윗 빔 3번 구멍에 앞에서 꽂아 뒤로 반 칸 나오게 하고, 뒤 끝에 반 부시(노랑)를 끼워요. 뒤가 비어 있어 반 부시가 축이 앞으로 빠지지 않게 잡아요. (그림은 뒤에서 본 모습)',
+         add=[L.span('axle7', W(WX, WY, N.AX_W[0]), W(WX, WY, N.AX_W[1])),
+              L.along('half_bush', W(WX, WY, sum(N.Z_HB_BACK) / 2), DIR['+z'])],
+         view=dict(az=218, el=30)),
+    dict(text='앞으로 나온 축에 부시(연회색)를 윗 빔에 닿게 끼우고, 903 웜 기어를 끼워 부시 앞에 붙여요.',
+         add=[L.along('bush', W(WX, WY, sum(N.Z_BUSH_F) / 2), DIR['+z']), printed('wheel')]),
+    dict(text='6칸 축(빨강)을 받침의 왼쪽 귀 구멍에 꿰고, 903 웜을 끼우면서 오른쪽 귀 구멍까지 밀어요. 웜이 웜 기어 아래쪽 이에 물려요.',
          add=[L.span('axle6', W(N.AX6_WORM[0], N.WORM_Y, N.B_ZMID), W(N.AX6_WORM[1], N.WORM_Y, N.B_ZMID)), printed('worm')]),
     dict(text='두 귀 바깥에 반 부시(노랑)를 하나씩 끼우고, 오른쪽 끝에 12이 기어(검정)를 끼워 손잡이로 써요.',
          add=[_on_worm_axle('half_bush', N.XS[0][1], N.XS[0][2]), _on_worm_axle('half_bush', N.XS[1][1], N.XS[1][2]),

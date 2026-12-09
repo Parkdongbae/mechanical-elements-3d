@@ -47,33 +47,33 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <circle cx="293.3" cy="279.6" r="2.2" fill="#475569"/>
 <polyline points="293.3,279.6 190.8,304.8" class="lead"/>
 <text x="186.8" y="309.3" class="t" font-size="14" text-anchor="end">가운데는 둥근 구멍 Ø5.5</text>
-<path d="M720.00,208.00 L680.00,208.00 L680.00,184.00 L537.60,184.00 L537.60,164.00 L684.00,164.00 L684.00,172.00 L720.00,172.00 L720.00,208.00Z M703.80,186.20 L703.80,180.20 L696.20,180.20 L696.20,186.20 L690.20,186.20 L690.20,193.80 L696.20,193.80 L696.20,199.80 L703.80,199.80 L703.80,193.80 L709.80,193.80 L709.80,186.20 L703.80,186.20Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M720.00,208.00 L680.00,208.00 L680.00,184.00 L537.60,184.00 L537.60,164.00 L684.00,164.00 L684.00,172.00 L720.00,172.00 L720.00,208.00Z M703.80,186.20 L703.80,180.20 L696.20,180.20 L696.20,186.20 L690.20,186.20 L690.20,193.80 L696.20,193.80 L696.20,199.80 L703.80,199.80 L703.80,193.80 L709.80,193.80 L709.80,186.20 L703.80,186.20Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M720.00,208.00 L680.00,208.00 L680.00,184.00 L537.60,184.00 L537.60,164.00 L684.00,164.00 L684.00,172.00 L720.00,172.00 L720.00,208.00Z M703.80,186.20 L703.80,180.20 L696.20,180.20 L696.20,186.20 L690.20,186.20 L690.20,193.80 L696.20,193.80 L696.20,199.80 L703.80,199.80 L703.80,193.80 L709.80,193.80 L709.80,186.20 L703.80,186.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
-<path d="M566.40,184.00 L566.40,164.00 L545.60,164.00 L545.60,184.00 L566.40,184.00Z" fill="#ffffff" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M720.00,208.00 L680.00,208.00 L680.00,184.00 L536.00,184.00 L536.00,164.00 L684.00,164.00 L684.00,172.00 L720.00,172.00 L720.00,208.00Z M703.80,186.20 L703.80,180.20 L696.20,180.20 L696.20,186.20 L690.20,186.20 L690.20,193.80 L696.20,193.80 L696.20,199.80 L703.80,199.80 L703.80,193.80 L709.80,193.80 L709.80,186.20 L703.80,186.20Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M720.00,208.00 L680.00,208.00 L680.00,184.00 L536.00,184.00 L536.00,164.00 L684.00,164.00 L684.00,172.00 L720.00,172.00 L720.00,208.00Z M703.80,186.20 L703.80,180.20 L696.20,180.20 L696.20,186.20 L690.20,186.20 L690.20,193.80 L696.20,193.80 L696.20,199.80 L703.80,199.80 L703.80,193.80 L709.80,193.80 L709.80,186.20 L703.80,186.20Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M720.00,208.00 L680.00,208.00 L680.00,184.00 L536.00,184.00 L536.00,164.00 L684.00,164.00 L684.00,172.00 L720.00,172.00 L720.00,208.00Z M703.80,186.20 L703.80,180.20 L696.20,180.20 L696.20,186.20 L690.20,186.20 L690.20,193.80 L696.20,193.80 L696.20,199.80 L703.80,199.80 L703.80,193.80 L709.80,193.80 L709.80,186.20 L703.80,186.20Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M566.80,184.00 L566.80,164.00 L544.00,164.00 L544.00,184.00 L566.80,184.00Z" fill="#ffffff" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.0" stroke-linejoin="round"/>
 <path d="M709.80,186.20 L709.80,193.80 L703.80,193.80 L703.80,199.80 L696.20,199.80 L696.20,193.80 L690.20,193.80 L690.20,186.20 L696.20,186.20 L696.20,180.20 L703.80,180.20 L703.80,186.20 L709.80,186.20Z" fill="#ffffff" fill-opacity="1.0" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round"/>
 <text x="620.0" y="246.0" class="s" font-size="11" text-anchor="middle">벨트 길잡이: 위에서 본 모습(뽑는 자세)</text>
 <circle cx="703.2" cy="193.2" r="2.2" fill="#475569"/>
 <polyline points="703.2,193.2 724.0,226.0" class="lead"/>
 <text x="728.0" y="230.5" class="t" font-size="14" text-anchor="start">십자 구멍(길잡이 축)</text>
-<circle cx="556.0" cy="174.0" r="2.2" fill="#475569"/>
-<polyline points="556.0,174.0 556.0,142.0" class="lead"/>
+<circle cx="555.4" cy="174.0" r="2.2" fill="#475569"/>
+<polyline points="555.4,174.0 556.0,142.0" class="lead"/>
 <text x="560.0" y="146.5" class="t" font-size="14" text-anchor="start">창: 벨트가 지나요</text>
-<path d="M537.60,290.00 L720.00,290.00 L720.00,330.00 L537.60,330.00 L537.60,290.00Z M566.40,322.00 L566.40,308.00 L556.00,297.60 L545.60,308.00 L545.60,322.00 L566.40,322.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M537.60,290.00 L720.00,290.00 L720.00,330.00 L537.60,330.00 L537.60,290.00Z M566.40,322.00 L566.40,308.00 L556.00,297.60 L545.60,308.00 L545.60,322.00 L566.40,322.00Z" fill="url(#hp2)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M537.60,290.00 L720.00,290.00 L720.00,330.00 L537.60,330.00 L537.60,290.00Z M566.40,322.00 L566.40,308.00 L556.00,297.60 L545.60,308.00 L545.60,322.00 L566.40,322.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M536.00,290.00 L720.00,290.00 L720.00,330.00 L536.00,330.00 L536.00,290.00Z M566.80,322.00 L566.80,308.80 L555.40,297.40 L544.00,308.80 L544.00,322.00 L566.80,322.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M536.00,290.00 L720.00,290.00 L720.00,330.00 L536.00,330.00 L536.00,290.00Z M566.80,322.00 L566.80,308.80 L555.40,297.40 L544.00,308.80 L544.00,322.00 L566.80,322.00Z" fill="url(#hp2)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M536.00,290.00 L720.00,290.00 L720.00,330.00 L536.00,330.00 L536.00,290.00Z M566.80,322.00 L566.80,308.80 L555.40,297.40 L544.00,308.80 L544.00,322.00 L566.80,322.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="620.0" y="354.0" class="s" font-size="11" text-anchor="middle">옆에서 본 모습(높이 10, 창 지붕 45°)</text>
 <line x1="732.0" y1="330.0" x2="732.0" y2="290.0" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
 <text x="744.0" y="314.0" class="s" font-size="11" text-anchor="middle">10</text>
 <text x="500.0" y="410.0" class="t" font-size="14" text-anchor="start">벨트 자리마다(앞 틀 안쪽 면에서 z mm):</text>
 <text x="500.0" y="430.0" class="s" font-size="11" text-anchor="start">위 반지름 / 아래 반지름 → 아래 축 빠르기(위 = 1), 벨트 길이</text>
-<text x="500.0" y="450.0" class="s" font-size="11" text-anchor="start">z   14:  18.8 /  6.8 → 2.76 배,   164.1 mm</text>
-<text x="500.0" y="467.0" class="s" font-size="11" text-anchor="start">z   20:  16.8 /  8.8 → 1.91 배,   162.0 mm</text>
-<text x="500.0" y="484.0" class="s" font-size="11" text-anchor="start">z   26:  14.8 / 10.8 → 1.37 배,   160.8 mm</text>
-<text x="500.0" y="501.0" class="s" font-size="11" text-anchor="start">z   32:  12.8 / 12.8 → 1.00 배,   160.4 mm</text>
-<text x="500.0" y="518.0" class="s" font-size="11" text-anchor="start">z   38:  10.8 / 14.8 → 0.73 배,   160.8 mm</text>
-<text x="500.0" y="535.0" class="s" font-size="11" text-anchor="start">z   44:   8.8 / 16.8 → 0.52 배,   162.0 mm</text>
-<text x="500.0" y="552.0" class="s" font-size="11" text-anchor="start">z   50:   6.8 / 18.8 → 0.36 배,   164.1 mm</text>
+<text x="500.0" y="450.0" class="s" font-size="11" text-anchor="start">z   14:  18.8 /  6.8 → 2.76 배,   179.4 mm</text>
+<text x="500.0" y="467.0" class="s" font-size="11" text-anchor="start">z   20:  16.8 /  8.8 → 1.91 배,   177.8 mm</text>
+<text x="500.0" y="484.0" class="s" font-size="11" text-anchor="start">z   26:  14.8 / 10.8 → 1.37 배,   176.8 mm</text>
+<text x="500.0" y="501.0" class="s" font-size="11" text-anchor="start">z   32:  12.8 / 12.8 → 1.00 배,   176.4 mm</text>
+<text x="500.0" y="518.0" class="s" font-size="11" text-anchor="start">z   38:  10.8 / 14.8 → 0.73 배,   176.8 mm</text>
+<text x="500.0" y="535.0" class="s" font-size="11" text-anchor="start">z   44:   8.8 / 16.8 → 0.52 배,   177.8 mm</text>
+<text x="500.0" y="552.0" class="s" font-size="11" text-anchor="start">z   50:   6.8 / 18.8 → 0.36 배,   179.4 mm</text>
 <text x="40.0" y="470.0" class="s" font-size="11" text-anchor="start">반지름은 고무줄 가운데까지(겉면 + 0.8).</text>
 <text x="40.0" y="488.0" class="s" font-size="11" text-anchor="start">곧은 원뿔: 양 끝에서 벨트가 3.6 mm 길어요.</text>
 <text x="40.0" y="506.0" class="s" font-size="11" text-anchor="start">고무줄이 늘어나 받아 줘요(010 과 견주기).</text>
