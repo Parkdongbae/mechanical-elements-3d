@@ -1,14 +1,22 @@
 # 044 계단식 톱니 기어 — 얇은 곧은 이 기어 네 장을 1/4 피치씩 돌려 겹친 꼴의 기어 두 개(16이 : 24이)가 맞물린다.
 # 층마다 이가 물리기 시작하는 때가 1/4 피치씩 어긋나서, 어느 때나 어느 층에선가 이가 물려 있다(큰 힘을 고르게 전함).
 # 설계표: docs/mm507-sheets/044.md (20 : 30, 4층, 층 어긋남 A 는 피치각/4, B 는 반대 부호로 −(ZA/ZB)·그만큼)
-# 여기서는 모듈 2, 16 : 24(같은 2 : 3), 축 사이 40 = 5칸(7×11 틀 윗변 3번·8번).
+# 여기서는 모듈 2, 16 : 24(같은 2 : 3), 축 사이 40 = 5칸.
+# 틀 구멍(holes.py, Studio 자료 39794): 세운 7×11 틀에서 앞뒤로 뚫린 구멍은 네 변의 홀수 번뿐이다. 두 축은 5칸(홀수 칸) 떨어져 있어
+#   한 변에서 둘 다 홀수 번일 수 없다(전에는 윗변 8번 = 옆 구멍). 그래서 11칸 빔을 틀 앞에 가로로 대어 왼변·오른변 5번에 핀으로 달고,
+#   두 축은 빔 3번·8번에 꽂는다(축 뒤 끝과 뒤 부시는 틀 빈칸 안). 세운 틀이 넘어지지 않게 아랫변 2번·10번 옆 구멍(위아래로 뚫림)에
+#   핀을 아래로 꽂아 7칸 빔 두 개를 앞뒤로 눕혀 발로 단다.
+# 좌표: 그림·계산(2D)은 16이 축이 원점(x 오른쪽, y 위). 입체(단계 그림·겹침 검사)는 틀 좌표 x 오른쪽, y 뒤(앞 = −y), z 위,
+#   틀 왼쪽 아래 구멍 (0, ·, 0). 층(y): 틀 [0, 8] → 11칸 빔 [−8, 0] → 기어 고리 [−9, −8] → 기어 [−31, −9] → 12이 기어 손잡이 [−38.8, −31]
 # 레고 십자 축으로는 얇은 기어를 이 일부(5.6°)만큼 어긋나게 꽂을 수 없어(십자는 90° 마다) 한 몸으로 뽑는다.
 # 층과 층 사이는 2 mm 높이 동안 조금씩 돌려(이끝에서 45° 보다 덜 기울게) 이어서, 층이 바뀌는 곳에도 지지대가 필요 없다.
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 44
@@ -25,7 +33,22 @@ SA = 360.0 / ZA / NS                 # A 층 어긋남 5.625°
 SB = -SA * ZA / ZB                   # B 층 어긋남 −3.75°
 BL = 0.20
 HUB_H, HUB_R = 1.0, 6.0
-HA, HB = 3, 8
+HA, HB = 3, 8                        # 11칸 빔 구멍 번호(16이 · 24이)
+FT = H.THICK                         # 레고 틀·빔 두께 8
+FRAME = H.Frame("frame7x11", at=(0.0, FT / 2, 0.0), i="+z", j="+x")   # 긴 변이 아래로 가게 세운 7×11 틀(y 0~8, 구멍 축 y)
+HROW = 5                             # 빔을 다는 왼변·오른변 구멍(아래부터)
+ZG = (HROW - 1) * STUD               # 빔·기어 축 높이 32
+XA, XB = (HA - 1) * STUD, (HB - 1) * STUD      # 16, 56
+Y_HUB = (-FT - HUB_H, -FT)           # 기어 고리(빔 쪽)
+Y_GEAR = (Y_HUB[0] - W, Y_HUB[0])    # 기어 몸통 [−31, −9]
+Y_G12 = (Y_GEAR[0] - T, Y_GEAR[0])   # 12이 기어 손잡이
+Y_BUSH = (0.0, FT)                   # 뒤 부시(틀 빈칸 안, 빔 뒷면에 닿음)
+AX_A = (FT, FT - 6 * STUD)           # 6칸 축(16이): 뒤 부시 → 빔 → 16이 → 12이 기어
+AX_B = (FT, FT - 5 * STUD)           # 5칸 축(24이): 뒤 부시 → 빔 → 24이
+FOOT_X = (STUD, 9 * STUD)            # 발 핀: 아랫변 2번·10번(위아래로 뚫린 옆 구멍)
+FOOT_Y = (FT / 2 - 5 * STUD, FT / 2 + STUD)    # 발 7칸 빔 끝 구멍 y(틀 가운데 면 핀이 뒤에서 둘째 구멍, 앞으로 길게)
+FOOT_Z = -FT                         # 발 빔 가운데 높이 −8 (틀 아랫면 −4, 책상 −12)
+DESK = FOOT_Z - FT / 2
 
 
 def _prof(z, rp):
@@ -94,13 +117,16 @@ GUIDE = dict(
     principle="얇은 곧은 이 기어 네 장을 이 간격의 1/4 씩 돌려 한 몸으로 붙인 것과 같아요. 층마다 이가 물리기 시작하는 때가 조금씩 어긋나 있어서, "
               "한 층의 이가 빠져나갈 때 다른 층의 이는 한가운데서 꽉 물려 있어요. 그래서 큰 힘을 덜컹거림 없이 고르게 전해요. "
               "층마다 이는 곧아서 비스듬한 이처럼 축 쪽으로 미는 힘이 없어요.",
-    lego=[("frame7x11", 1, "받침(긴 변을 아래로 세움)"), ("axle6", 1, "16이 축"), ("axle5", 1, "24이 축"), ("bush", 2), ("gear12", 1, "손잡이")],
+    lego=[("frame7x11", 1, "받침(긴 변을 아래로 세움)"), ("beam11", 1, "축 받침(틀 앞에 가로로)"), ("beam7", 2, "발"), ("pin", 4, "빔 2 · 발 2"),
+          ("axle6", 1, "16이 축"), ("axle5", 1, "24이 축"), ("bush", 2), ("gear12", 1, "손잡이")],
     steps=[
-        f"7×11 틀(자홍)을 긴 변이 아래로 가게 세워요. 윗변 구멍을 왼쪽부터 1~11번이라고 해요. {HA}번이 16이, {HB}번이 24이 기어 자리예요(5칸 = 40 mm).",
+        "7×11 틀(자홍)을 긴 변이 아래로 가게 세워요. 아랫변 구멍은 왼쪽부터 1~11번, 왼변·오른변 구멍은 아래부터 1~7번이에요. "
+        "아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래로 꽂고 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 끼워 발로 써요(앞쪽으로 더 길게).",
+        f"왼변·오른변 {HROW}번(앞뒤로 뚫린 구멍)에 핀을 꽂고, 11칸 빔(자홍)을 틀 앞에 가로로 대어 1번·11번 구멍을 끼워요. 빔 구멍은 왼쪽부터 1~11번이에요. "
+        f"빔 {HA}번이 16이, {HB}번이 24이 기어 자리예요(5칸 = 40 mm).",
         "두 기어에 축을 먼저 꽂아요: 16이 기어에 6칸 축(빨강), 24이 기어에 5칸 축(연회색). 고리(작은 턱)가 축의 뒤쪽 끝을 봐요.",
-        f"두 기어를 손으로 맞물린 채 두 축을 함께 앞에서 윗변 {HA}번·{HB}번에 꽂아요(계단 이는 한쪽만 축 쪽으로 밀어 넣으면 층끼리 걸려요).",
-        "뒤로 나온 축 끝에 부시를 하나씩 끼워요.",
-        f"{HA}번 축 앞 끝에 12이 기어(검정)를 손잡이로 끼우고 돌려 봐요.",
+        f"두 기어를 손으로 맞물린 채 두 축을 함께 앞에서 빔 {HA}번·{HB}번에 꽂아요(계단 이는 한쪽만 축 쪽으로 밀어 넣으면 층끼리 걸려요). 뒤로 나온 축 끝(틀 빈칸 안)에 부시를 하나씩 끼워요.",
+        f"빔 {HA}번 축 앞 끝에 12이 기어(검정)를 손잡이로 끼우고 돌려 봐요.",
     ],
     ask=["16이 기어를 한 바퀴 돌리면 24이 기어는 몇 바퀴 돌까요?",
          "천천히 돌리며 네 층의 이를 하나씩 봐요. 어느 층의 이가 먼저 물리고, 다음은 어느 층인가요? 층이 하나뿐이라면 어떤 느낌일까요?"],
@@ -109,7 +135,8 @@ GUIDE = dict(
     simplify=["책 그림처럼 위아래가 아니라 옆으로 나란히 놓았어요(틀 윗변에 꽂으려고). 맞물림은 같아요.",
               "잇수는 20 : 30 대신 16 : 24(같은 2 : 3)로 하고 이를 모듈 2 로 키웠어요(축 사이 40 mm = 5칸).",
               f"층과 층 사이에 높이 {HT:.0f} mm 의 이음(조금씩 돌아감)을 두었어요. 책은 층이 칼로 자른 듯 바로 바뀌지만, 그러면 위층 이가 허공에 떠서 지지대 없이 뽑을 수 없어요.",
-              "책의 폭(지름과 비슷)보다 좁게(22 mm) 했어요. 받침 틀·손잡이는 책에 없는 것을 더했어요."],
+              "책의 폭(지름과 비슷)보다 좁게(22 mm) 했어요. 받침 틀·손잡이는 책에 없는 것을 더했어요.",
+              "두 축이 5칸 떨어져 있어 틀 한 변의 앞뒤 구멍(홀수 번)에 함께 꽂을 수 없어서, 틀 앞에 11칸 빔을 덧대 그 빔에 꽂았어요. 틀이 서 있게 7칸 빔 두 개로 발을 달았어요."],
 )
 
 
@@ -228,7 +255,18 @@ def check():
     tip_b = math.degrees(math.atan((RB + M) * math.radians(abs(SB)) / HT))
     wall = (RA - 1.25 * M) - math.hypot(P.AX_LEN / 2, P.AX_W / 2)
     tip = CM.tip_thickness(ZA, M, s=math.pi * M / 2 - BL)
+    bad_ov, worst, nov = overlaps()
+    margin, com = standing()
+    low = ZG - (RB + M) - (-FT / 2)
     return [
+        FRAME.check_row(inserts()),     # 앞뒤로 꽂는 핀은 앞뒤로 뚫린 구멍에만, 발 핀은 위아래로 뚫린 옆 구멍에(holes.py)
+        ("틀·빔·핀·축·부시·기어끼리 겹치지 않음(두 축은 틀 빈칸을 지남)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("서 있음: 무게 중심이 두 발 빔 안", margin > 5.0, f"무게 중심 (x {com[0]:.1f}, 앞뒤 {com[1]:.1f}) ~ 발 넓이 가장자리 {margin:.1f} mm"),
+        ("6칸 축 48 = 뒤 부시 8 + 빔 8 + 16이(고리 포함) 23 + 12이 기어 7.8 / 5칸 축 40 = 부시 + 빔 + 24이",
+         AX_A[0] - AX_A[1] >= Y_BUSH[1] - Y_G12[0] and AX_B[0] - AX_B[1] >= Y_BUSH[1] - Y_GEAR[0],
+         f"6칸: {Y_BUSH[1] - Y_G12[0]:.1f} ≤ 48, 5칸: {Y_BUSH[1] - Y_GEAR[0]:.1f} ≤ 40"),
+        ("24이 기어 아래 끝 ~ 틀 아랫면", low > 3.0, f"{low:.1f} mm"),
         ("돌리는 내내 겹침 없이 밀려 돎(네 층 + 층 사이 이음 세 곳의 단면)", not jam, "걸림 없음" if not jam else "걸림"),
         ("빠르기 비 24이/16이 = −16/24 = −0.667", abs(ratio - RATIO) < 0.01, f"{ratio:.4f} (반대 방향)"),
         ("고르게 돎(이 법칙에서 벗어남)", max(dev) < 0.6, f"최대 {max(dev):.2f}°"),
@@ -241,6 +279,98 @@ def check():
         ("이끝 두께 / 살 두께(이뿌리 ~ 십자 구멍)", tip > 0.6 and wall >= 2.0, f"{tip:.2f} mm / {wall:.1f} mm"),
         ("축 사이 = 피치 반지름 합 = 5칸", abs(D - 5 * STUD) < 1e-9, f"{RA:.0f} + {RB:.0f} = {D:.0f} mm"),
     ]
+
+
+# ═════════════ 입체(틀 좌표) — 틀 구멍 방향·겹침·서 있음 검사, 단계 그림 ═════════════
+M_FRONT = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]      # 뽑는 자세 (u, v, w) → 틀 좌표 (u, w, −v): 고리(위)가 뒤(빔 쪽)를 봄
+
+
+@lru_cache(None)
+def pose():
+    """그림·겹침 검사 자세(물린 채 돌린 한 자리): (16이 각, 24이 각)"""
+    log, _ = simulate()
+    return log[len(log) // 2]
+
+
+def gear_a_at(th=None):
+    th = pose()[0] if th is None else th
+    return _gear(body_a()).rotate((0, 0, th)).transform(CM.mat(M_FRONT, (XA, Y_GEAR[0], ZG)))
+
+
+def gear_b_at(ps=None):
+    ps = pose()[1] if ps is None else ps
+    return _gear(body_b()).rotate((0, 0, ps)).translate((D, 0, 0)).transform(CM.mat(M_FRONT, (XA, Y_GEAR[0], ZG)))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("11칸 빔 1번 핀", ("왼변", HROW), "y"), ("11칸 빔 11번 핀", ("오른변", HROW), "y"),
+            ("발 핀 왼쪽", ("아랫변", 2), "z"), ("발 핀 오른쪽", ("아랫변", 10), "z")]
+
+
+def _beam_x(n, x0, z, y0):
+    """x 방향 빔(구멍 축 y): 왼쪽 끝 구멍 (x0, z), y0~y0+8"""
+    m = S.box((x0 - 3.6, y0, z - 3.6), (x0 + (n - 1) * STUD + 3.6, y0 + FT, z + 3.6))
+    for k in range(n):
+        m = m - S.cylinder((x0 + k * STUD, y0 - 1, z), (x0 + k * STUD, y0 + FT + 1, z), 2.45)
+    return m
+
+
+def _foot(x):
+    m = S.box((x - 3.6, FOOT_Y[0] - 3.6, DESK), (x + 3.6, FOOT_Y[1] + 3.6, DESK + FT))
+    for k in range(7):
+        y = FOOT_Y[0] + k * STUD
+        m = m - S.cylinder((x, y, DESK - 1), (x, y, DESK + FT + 1), 2.45)
+    return m
+
+
+@lru_cache(None)
+def solids():
+    out = [("틀", S.frame(FRAME)), ("11칸 빔", _beam_x(11, 0.0, ZG, -FT))]
+    out += [(f"빔 핀 x{x:.0f}", S.cylinder((x, -T, ZG), (x, T, ZG), 2.4)) for x in (0.0, 10 * STUD)]
+    out += [(f"발 핀 x{x:.0f}", S.cylinder((x, FT / 2, -FT / 2 - T), (x, FT / 2, -FT / 2 + T), 2.4)) for x in FOOT_X]
+    out += [(f"발 7칸 빔 x{x:.0f}", _foot(x)) for x in FOOT_X]
+    out += [("6칸 축", S.axle((XA, AX_A[0], ZG), (XA, AX_A[1], ZG))), ("5칸 축", S.axle((XB, AX_B[0], ZG), (XB, AX_B[1], ZG)))]
+    out += [(f"부시 x{x:.0f}", S.tube((x, Y_BUSH[0], ZG), (x, Y_BUSH[1], ZG), 3.6)) for x in (XA, XB)]
+    out += [("12이 기어", S.tube((XA, Y_G12[0], ZG), (XA, Y_G12[1], ZG), 7.0))]
+    out += [("16이 계단 기어", gear_a_at()), ("24이 계단 기어", gear_b_at())]
+    return out
+
+
+ALLOWED = {("6칸 축", "16이 계단 기어"), ("5칸 축", "24이 계단 기어")}   # 십자 구멍(축 어림 원기둥이 구멍 모서리에 걸림)
+
+
+def overlaps():
+    sol = solids()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                continue
+            v, hit = S.overlap(ma, mb)
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f} mm³")
+    return bad, worst, n
+
+
+def standing():
+    """무게 중심(모든 입체를 같은 밀도로)이 두 발 빔이 책상에 닿는 넓이 안에 있는지 — (여유 mm, 무게 중심)"""
+    import trimesh
+    tot, acc = 0.0, np.zeros(3)
+    for _, m in solids():
+        mm = m.to_mesh()
+        t = trimesh.Trimesh(np.asarray(mm.vert_properties)[:, :3], np.asarray(mm.tri_verts), process=False)
+        v = abs(t.volume)
+        tot += v
+        acc += v * np.asarray(t.center_mass)
+    c = acc / tot
+    feet = unary_union([box(x - 3.6, FOOT_Y[0] - 3.6, x + 3.6, FOOT_Y[1] + 3.6) for x in FOOT_X]).convex_hull
+    p = Point(c[0], c[1])
+    return feet.exterior.distance(p) * (1 if feet.contains(p) else -1), c
 
 
 # ── 그림 ─────────────────────────────────────────────
@@ -301,40 +431,51 @@ def draw():
     log, _ = simulate()
     th, ps = log[len(log) // 2]
     f = Fig(860, 760)
-    f.text(20, 32, f"044 조립 — 7×11 틀 윗변 {HA}번·{HB}번 구멍(축 사이 40 mm = 5칸)", "h", "start", px=True)
-    f.at(250, 205, 3.0)
-    fr, bot, left, right, top = frame(11, 7, -(HA - 1) * STUD, -6 * STUD)
+    f.text(20, 32, f"044 조립 — 7×11 틀 앞에 11칸 빔(왼변·오른변 {HROW}번 핀), 빔 {HA}번·{HB}번 구멍(축 사이 40 mm = 5칸)", "h", "start", px=True)
+    f.at(250, 215, 3.0)
+    fr, bot, left, right, top = frame(11, 7, -XA, -ZG)
     f.lego(fr, "frame7x11", 0.45, 0.9, dash="4 2")
+    for x in FOOT_X:
+        f.lego(box(x - XA - 3.6, DESK - ZG, x - XA + 3.6, DESK - ZG + FT), "beam7", 0.5, 0.9, dash="4 2")
+    bm, bpts = beam(11, -XA, 0)
+    f.lego(bm, "beam11", 0.55, 0.9)
+    for x in (-XA, -XA + 10 * STUD):
+        f.pin(x, 0)
     f.printed(rot(prof_a().difference(P.cross_hole()), th), 0.95)
     f.printed(mv(rot(prof_b().difference(P.cross_hole()), ps), D, 0), 0.95, "hp2")
     f.axle(0, 0, th, key="axle6")
     f.axle(D, 0, ps, key="axle5")
-    hole_numbers(f, top, dy=6.0)
+    hole_numbers(f, left, dx=-6.5, dy=-1.2)
     f.arc_arrow(0, 0, RA + 6, 200, 250)
     f.arc_arrow(D, 0, RB + 6, -20, -70)
-    f.label(0, 0, -30, 34, f"16이: 윗변 {HA}번", "middle")
-    f.label(D, 0, D + 24, 34, f"24이: 윗변 {HB}번", "middle")
+    f.label(0, 0, -30, 34, f"16이: 빔 {HA}번", "middle")
+    f.label(D, 0, D + 24, 34, f"24이: 빔 {HB}번", "middle")
     X, _ = f.xy(D / 2, 0)
-    f.text(X, f.oy + f.s * 58, "앞에서 본 모습(맨 앞 층)", "t", px=True)
+    f.text(X, f.oy + f.s * 52, "앞에서 본 모습(맨 앞 층, 점선 = 틀·발)", "t", px=True)
+    # 위에서 본 층: 세로 = 앞(위)·뒤(아래). 틀 [−8, 0] → 빔 [0, 8] → 고리 → 기어 → 손잡이
     f.at(600, 300, 2.3)
-    f.lego(box(-24, -3.9, 72, 3.9), "frame7x11", 0.5, 0.9)
-    f.text(74, -1.5, "틀", "s", "start")
+    f.lego(box(-XA - 4, -FT, -XA + 84, 0), "frame7x11", 0.5, 0.9)
+    f.lego(box(-XA - 3.6, 0, -XA + 83.6, FT), "beam11", 0.6, 0.9)
+    f.text(-XA + 86, -5, "틀", "s", "start")
+    f.text(-XA + 86, 3, "11칸 빔", "s", "start")
     for x, key, n in ((0, "axle6", 6), (D, "axle5", 5)):
-        f.lego(box(x - 2.4, -3.9 - 8, x + 2.4, -3.9 - 8 + n * 8), key, 1.0, 0.8)
-        f.lego(box(x - 3.6, -3.9 - 8, x + 3.6, -3.9), "bush", 1.0, 0.8)
-    f.printed(box(-RA - M, 4.9, RA + M, 4.9 + W), 0.85)
-    f.printed(box(D - RB - M, 4.9, D + RB + M, 4.9 + W), 0.85, "hp2")
+        f.lego(box(x - 2.4, -FT, x + 2.4, -FT + n * 8), key, 1.0, 0.8)
+        f.lego(box(x - 3.6, -FT, x + 3.6, 0), "bush", 1.0, 0.8)
+    g0 = -Y_HUB[1]
+    f.printed(box(-RA - M, g0 + HUB_H, RA + M, g0 + HUB_H + W), 0.85)
+    f.printed(box(D - RB - M, g0 + HUB_H, D + RB + M, g0 + HUB_H + W), 0.85, "hp2")
     for kk in range(1, NS):
         for x0, x1 in ((-RA - M, RA + M), (D - RB - M, D + RB + M)):
-            f.line(x0, 4.9 + zk(kk) - HT / 2, x1, 4.9 + zk(kk) - HT / 2, "lead")
-    f.lego(box(-6.5, 4.9 + W, 6.5, 4.9 + W + 7.6), "gear12", 1.0, 0.8)
-    f.text(D / 2, 48, "위에서 본 층(아래가 뒤)", "s")
-    f.text(-8, 38, "손잡이", "s", "end")
-    f.text(D + 6, -14, "부시", "s", "start")
-    f.text(D + RB + M + 2, 16, "4층", "s", "start")
+            f.line(x0, g0 + HUB_H + W - zk(kk) + HT / 2, x1, g0 + HUB_H + W - zk(kk) + HT / 2, "lead")
+    f.lego(box(-6.5, -Y_G12[1], 6.5, -Y_G12[0]), "gear12", 1.0, 0.8)
+    f.text(D / 2, 56, "위에서 본 층(아래가 뒤)", "s")
+    f.text(-8, 44, "손잡이", "s", "end")
+    f.text(D + 6, -14, "부시(틀 빈칸 안)", "s", "start")
+    f.text(D + RB + M + 2, 20, "4층", "s", "start")
     y = notes(f, 430, [
-        "1) 16이 기어에 6칸 축, 24이 기어에 5칸 축을 꽂아요(고리가 축 뒤쪽).  2) 두 기어를 맞물린 채 두 축을 함께 앞에서 꽂아요.",
-        f"3) 뒤로 나온 축 끝에 부시.  4) {HA}번 축 앞에 12이 기어 손잡이. 틀은 긴 변이 아래로 서요.",
+        f"1) 틀을 긴 변이 아래로 세우고 아랫변 2·10번에 핀을 아래로 꽂아 7칸 빔 둘을 발로.  2) 왼변·오른변 {HROW}번 핀으로 11칸 빔을 틀 앞에 가로로.",
+        "3) 16이 기어에 6칸 축, 24이 기어에 5칸 축을 꽂아요(고리가 축 뒤쪽). 두 기어를 맞물린 채 두 축을 함께 앞에서 빔에 꽂아요.",
+        f"4) 뒤로 나온 축 끝(틀 빈칸 안)에 부시.  5) 빔 {HA}번 축 앞에 12이 기어 손잡이.",
         "손잡이를 반시계로 돌리면 24이 기어는 시계로 0.67배 빠르기로 돌아요.",
     ])
     f.table(20, y + 14, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +

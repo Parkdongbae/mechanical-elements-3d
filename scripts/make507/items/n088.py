@@ -5,7 +5,9 @@ import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 88
@@ -19,7 +21,16 @@ RB = 9.6            # 보스 원기둥 반지름(원판이 이 둘레에서 돈�
 DISC_R, DISC_T = 30.0, 3.9   # 원판 반지름·바닥 두께
 PLATE_T = 8.0       # 보스 아래판 두께(핀이 8 mm 들어감)
 BOSS_H = 4.5        # 보스 원기둥 높이(원판 바닥 3.9 + 틈 0.6, 그 위에 캠이 얹힘)
-PINS = [(-8.0, 0.0), (24.0, 0.0)]   # 보스를 5×7 틀에 거는 핀 구멍(축 기준) = 틀 2번·6번 구멍
+PINS = [(-16.0, 0.0), (16.0, 0.0)]  # 보스를 5×7 틀에 거는 핀 구멍(축 기준) = 틀 윗변 1번·5번(위아래로 뚫린 구멍)
+# 눕힌 5×7 틀: 7구멍 긴 변이 x(−16~32), 짧은 변이 y(−32~0). 틀 윗면 z 0. 축 = 윗변 3번 (0, 0).
+# 5×7 틀의 긴 변은 홀수 번(1·3·5·7)만 위아래로 뚫려 있다(2·4·6번은 옆 구멍) — holes.py
+FRAME = H.Frame("frame5x7", at=(-16.0, 0.0, -H.THICK / 2), i="-y", j="+x")
+Z_PLATE = 0.0                      # 보스 아래판 밑면(틀 윗면에 얹힘)
+Z_DISC = Z_PLATE + 8.0             # 원판 밑면(보스 아래판 윗면에 얹힘)
+Z_CAM = Z_PLATE + 8.0 + 4.5        # 캠 밑면(보스 기둥 윗면에 얹힘)
+Z_BUSH = Z_CAM + 7.8               # 부시 밑면
+Z_GEAR = Z_BUSH + 8.0              # 12이 기어 밑면
+AX6 = (-H.THICK, -H.THICK + 48.0)  # 6칸 축: 틀 밑면 ~ 위 끝
 
 
 def cam_r(th):
@@ -89,8 +100,8 @@ GUIDE = dict(
     principle="캠은 계속 돌지만, 멈춤쇠 원판은 반 바퀴 돌고 쉬기를 되풀이해요. 원판이 캠 축에서 5 mm 어긋난 중심에서 돌아서, 캠의 턱에 밀려 가는 멈춤쇠가 점점 바깥으로 물러나다가 턱 끝에서 저절로 벗어나요. 그때 반대쪽 멈춤쇠가 다음 차례를 기다려요.",
     lego=[("frame5x7", 1, "바닥"), ("pin", 2), ("axle6", 1), ("bush", 1), ("gear12", 1, "손잡이")],
     steps=[
-        "5×7 틀(검정)을 책상에 눕혀요. 긴 변 하나의 구멍을 왼쪽부터 1~7번이라고 해요.",
-        "치우친 보스의 핀 구멍 두 개를 틀 2번·6번 구멍에 핀(검정)으로 고정해요. 보스의 둥근 구멍이 틀 3번 구멍 위에 와요.",
+        "5×7 틀(검정)을 긴 변이 앞뒤로 오게 책상에 눕혀요. 뒤쪽 긴 변(윗변)의 구멍을 왼쪽부터 1~7번이라고 해요. 홀수 번(1·3·5·7)만 위아래로 뚫린 구멍이에요.",
+        "치우친 보스의 핀 구멍 두 개를 틀 윗변 1번·5번 구멍에 핀(검정)으로 고정해요. 보스의 둥근 구멍이 틀 3번 구멍 위에 와요.",
         "멈춤쇠 원판을 멈춤쇠가 위를 보게 보스의 둥근 기둥에 끼워요. 원판이 기둥 둘레로 부드럽게 도는지 봐요.",
         "6칸 축(빨강)을 위에서 캠 → 보스 → 틀 3번 구멍 순으로 끼워요. 캠의 턱 면이 멈춤쇠 옆면을 미는 쪽(위에서 볼 때 반시계)으로 돌게 놓아요.",
         "캠 위에 부시(연회색)와 12이 기어(검정) 손잡이를 끼우고, 위에서 볼 때 반시계로 고르게 돌려요. 원판이 반 바퀴 가고 쉬는 것을 봐요.",
@@ -175,7 +186,7 @@ def draw():
     f.label(0, 0, -6, -22, "둥근 구멍 = 캠 축 자리", "middle")
     f.label(E, RB, 10, 22, f"기둥 Ø{2 * RB:.1f}: 중심이 축에서 {E:.0f} 어긋남", "middle")
     f.text(8, -30, "치우친 보스: 아래판 8 + 기둥 4.5", "s")
-    f.text(8, -33.5, "핀 구멍 2개 = 틀 2번·6번", "s")
+    f.text(8, -33.5, "핀 구멍 2개 = 틀 1번·5번", "s")
     out_lines = ["원판은 보스 기둥(지름 19.2) 둘레에서 돈다. 기둥 중심이 캠 축에서 5 mm 어긋나 있어서,",
                  "가까운 쪽 멈춤쇠는 캠 턱에 걸리고, 밀려 먼 쪽으로 가면 턱 끝(23.5)보다 바깥으로 물러나 저절로 빠진다.",
                  "캠의 반지름은 턱 끝에서 뒤로 200° 동안 23.5 → 15 로 줄어, 쉬는 멈춤쇠 밑을 닿지 않고 지나간다."]
@@ -196,7 +207,7 @@ def draw():
     _scene(f, rest[0] % 360, rest[1], "멈춤쇠가 빠진 뒤(원판이 쉼)")
     y = notes(f, 430, [
         f"계산: 캠 한 바퀴에 원판 {adv:.1f}° (캠 약 {2 * len(moving):.0f}° 동안 돌고 {360 - 2 * len(moving):.0f}° 동안 쉼). 위에서 볼 때 둘 다 반시계.",
-        "층(아래 → 위): 5×7 틀 → 보스(틀 2번·6번 구멍에 핀) → 원판(보스 기둥에) → 캠(축) → 부시 → 12이 기어 손잡이.",
+        "층(아래 → 위): 5×7 틀 → 보스(틀 1번·5번 구멍에 핀) → 원판(보스 기둥에) → 캠(축) → 부시 → 12이 기어 손잡이.",
         "축은 6칸 축(빨강): 틀 3번 구멍과 보스의 둥근 구멍에서는 헛돌고, 캠의 십자 구멍만 돌린다.",
     ])
     f.table(20, y + 14, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -204,6 +215,64 @@ def draw():
              ("print", "치우친 보스", "1개", boss_plate())])
     out.append(f.save("088-assembly.svg", "088 달팽이 캠과 멈춤쇠 원판 조립 그림"))
     return out
+
+
+# ═════════════ 조립 자리(틀 좌표 mm: x 오른쪽, y 뒤, z 위, 틀 윗면 z 0) — 겹침 검사와 단계 그림이 같이 쓴다 ═════════════
+def boss_at():
+    return _boss_make().translate((0, 0, Z_PLATE))
+
+
+def disc_at(beta):
+    return _disc_make().rotate((0, 0, beta)).translate((E, 0, Z_DISC))
+
+
+def cam_at(th):
+    return CM.layers([(cam_plan(), 0, T)]).rotate((0, 0, th)).translate((0, 0, Z_CAM))
+
+
+@lru_cache(None)
+def rest_pose():
+    """멈춤쇠가 빠져 원판이 쉬는 자세 (캠 각, 원판 각) — 조립 그림과 단계 그림에 쓴다"""
+    log = simulate(step=2.0)
+    rows, moving, adv = _cycle(log)
+    r = [r for r in rows if r[0] < moving[0][0] - 40][-1]
+    return r[0] % 360, r[1]
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, (x, y), 꽂는 방향)"""
+    return [("6칸 축(윗변 3번)", (0.0, 0.0), "z")] + [(f"보스 핀 x{x:.0f}", (x, y), "z") for x, y in PINS]
+
+
+GEAR12_R = 6.5      # 12이 기어 어림 반지름(이 끝 쪽)
+
+
+@lru_cache(None)
+def lego_solids():
+    out = [("틀", S.frame(FRAME))]
+    for x, y in PINS:
+        out.append((f"핀 x{x:.0f}", S.axle((x, y, -H.THICK), (x, y, H.THICK))))
+    out.append(("6칸 축", S.axle((0, 0, AX6[0]), (0, 0, AX6[1]))))
+    out.append(("부시", S.tube((0, 0, Z_BUSH), (0, 0, Z_BUSH + 8.0), 3.6)))
+    out.append(("12이 기어", S.tube((0, 0, Z_GEAR), (0, 0, Z_GEAR + 8.0), GEAR12_R)))
+    return out
+
+
+def overlaps():
+    th, beta = rest_pose()
+    sol = lego_solids() + [("치우친 보스", boss_at()), ("멈춤쇠 원판", disc_at(beta)), ("달팽이 캠", cam_at(th))]
+    allowed = {("6칸 축", "달팽이 캠")}           # 축이 캠의 십자 구멍에 들어감
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            (a, ma), (b, mb) = sol[i], sol[j]
+            if (a, b) in allowed or (b, a) in allowed:
+                continue
+            v, hit = S.overlap(ma, mb)
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}~{b} {v:.1f}")
+    return bad, worst, len(sol)
 
 
 def check():
@@ -219,7 +288,11 @@ def check():
         _, mv_, a_ = _cycle(simulate(rt, step=2.0))
         robust.append(a_)
     ch = P.cross_hole()
+    ov_bad, ov_worst, n_sol = overlaps()
     return [
+        FRAME.check_row(inserts()),
+        ("부품끼리 겹치지 않음(쉬는 자세, 입체)", not ov_bad, "; ".join(ov_bad) or f"{n_sol}개 부품, 겹친 부피 최대 {ov_worst:.2f} mm³"),
+        ("6칸 축 길이: 틀 밑 ~ 12이 기어 위", AX6[1] >= Z_GEAR + 8.0 - 0.5, f"축 위 끝 z {AX6[1]:.0f} / 기어 윗면 {Z_GEAR + 8.0:.1f}"),
         ("캠 한 바퀴에 원판이 반 바퀴(180°)", abs(adv - 180) < 0.5, f"{adv:.2f}°"),
         ("돌고 쉬는 각", 150 <= len(moving) <= 230, f"캠 {len(moving)}° 동안 돌고 {360 - len(moving)}° 쉼"),
         ("턱이 멈춤쇠에 걸리는 깊이", depth >= 2.0, f"{depth:.2f} mm"),

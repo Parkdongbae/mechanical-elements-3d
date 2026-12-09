@@ -48,6 +48,10 @@ STEPS = [
          add=[L.frame(F), L.pin_at(F, '아랫변', 5, '-y'), L.pin_at(F, '윗변', 5, '-y')]),
     dict(text='11칸 빔(자홍)을 세로로 대고 1번·11번 구멍을 두 핀에 끼워요. 빔 구멍은 아래부터 1~11번이에요.',
          add=[L.beam('beam11', (0, -FT / 2, -40.0), (0, -FT / 2, 40.0), hole='y')]),
+    dict(text='뒤판 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂고, 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 앞에서 여섯째 구멍을 두 핀에 끼워 발로 써요. '
+              '발이 앞쪽으로 길게 나와 뒤판이 앞으로 넘어지지 않아요.',
+         add=[L.pin_at(F, '아랫변', n, '-z', depth=F.hole('아랫변', n)[2] - sum(N.FOOT_PIN) / 2) for n in N.FOOT_N]
+             + [L.beam('beam7', (x, N.FOOT_Y[0], N.FOOT_Z), (x, N.FOOT_Y[1], N.FOOT_Z), hole='z') for x in N.FOOT_X]),
     dict(text='빔 5번·7번 구멍에 핀(검정)을 앞에서 꽂아요. 핀의 반은 앞으로 나와 있어요.',
          add=[L.along('pin', (0, -FT, z), '+y') for z in (-N.PIN_Y, N.PIN_Y)]),
     dict(text='랙(받침판이 뒤, 이가 앞)의 받침판 긴 구멍 둘을 두 핀에 걸어요. 랙이 좌우로 미끄러지는지 밀어 봐요.',

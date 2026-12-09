@@ -40,6 +40,12 @@ STEPS = [
          add=[L.frame(F), L.pin_at(F, '아랫변', 7, '-y'), L.pin_at(F, '윗변', 7, '-y')]),
     dict(text='7칸 빔(하늘색)을 세로로 대고 1번·7번 구멍을 두 핀에 끼워요. 빔 구멍은 아래부터 1~7번이에요.',
          add=[L.beam('beam7', (0, -FT / 2, -24.0), (0, -FT / 2, 24.0), hole='y')]),
+    dict(text='뒤판 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 3칸 핀(파랑)을 아래에서 꽂아 두 칸이 밑으로 나오게 하고, 3칸 빔(노랑) 두 개를 앞뒤로 눕혀 가운데 구멍을 핀에 끼워 받침으로 대요.',
+         add=[L.pin_at(F, '아랫변', n, '-z', key='pin3', depth=F.hole('아랫변', n)[2] - sum(N.FOOT_PIN) / 2) for n in N.FOOT_N]
+             + [L.beam('beam3_yellow', (x, N.SP_Y[0], sum(N.SP_Z) / 2), (x, N.SP_Y[1], sum(N.SP_Z) / 2), hole='z') for x in N.FOOT_X]),
+    dict(text='7칸 빔(하늘색) 두 개를 앞뒤로 눕혀, 앞에서 여섯째 구멍을 받침 밑으로 나온 핀 끝에 끼워 발로 써요. 발이 앞쪽으로 길게 나와 뒤판이 넘어지지 않고, '
+              '받침 한 칸만큼 내려가 있어 랙이 가장 내려가도 발에 닿지 않아요.',
+         add=[L.beam('beam7', (x, N.FOOT_Y[0], N.FOOT_Z), (x, N.FOOT_Y[1], N.FOOT_Z), hole='z') for x in N.FOOT_X]),
     dict(text='부시 달린 3칸 핀(연회색) 두 개를 뒤판 빈칸으로 손을 넣어 빔 3번·5번 구멍에 뒤에서 꽂아요. 부시가 뒤에 남고 핀이 앞으로 나와요. '
               '(그림은 뒤에서 본 모습)',
          add=[L.along('pin3_bush', (0, -FT / 2, z), '-y') for z in (-N.GY, N.GY)],   # 부시 칸(제 −X) = 뒤(+y)

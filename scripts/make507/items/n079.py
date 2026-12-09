@@ -4,14 +4,19 @@
 # 여기서는 7×… 대신 11×15 틀을 눕히고 축을 세웠다: 멈춤쇠가 제 무게로 톱니 위에 얹힌다(책의 판 폴 대신, 팔의 네모 구멍에서
 # 위아래로 미끄러지는 「떨어지는 멈춤쇠」). 팔 56 : 이음 막대 72(11칸 빔 1~10번), 벌림 34.25° ~ 55.75° 는 책과 같다.
 # 틀 자리(긴 변 구멍 x = 0 … 112, 짧은 변 구멍 y = 0 … 80): 바퀴 축 = 왼쪽 아래 모서리 (0,0). 막대 B 는 긴 변을 따라 x 방향으로
-# 오가며, 출력한 안내 받침의 홈이 B 를 그 선 위에 붙잡는다(받침은 오른쪽 짧은 변 2·3번에 핀).
+# 오가며, 출력한 안내 받침의 홈이 B 를 그 선 위에 붙잡는다(받침은 오른쪽 짧은 변 3·5번에 핀).
+# 틀 구멍(holes.py, Studio 자료 39790): 11×15 틀은 네 변 홀수 번만 위아래로 뚫리고 짝수 번은 옆 구멍이라,
+# 전에 쓰던 오른쪽 짧은 변 2번(옆 구멍)을 버리고 받침 핀 구멍을 3번·5번(y 16·32)으로 옮겼다(받침 팔이 한 칸 길어짐).
+# 높이: 레고 틀 두께는 8(holes.THICK), 출력 부품 두께 T = 7.8. 받침 높이·홈 깊이는 그대로.
 import math
 from functools import lru_cache
 
 import manifold3d as mf
 
 import common as CM
+import holes as H
 import parts as P
+import solids as SO
 from draw import *  # noqa: F401,F403
 
 NO = 79
@@ -32,8 +37,10 @@ SQ, SQ_CL, SQ_CH = 4.0, 0.2, 1.2   # 멈춤쇠 네모 대 한 변, 틈, 한 모�
 TIPW = SQ                 # 멈춤쇠 끝 폭(둘레 방향)
 LS = 21.0                 # 멈춤쇠 끝(앞 아래) ~ 머리 아랫면
 HEAD = (8.0, 8.0, 4.0)
-# 높이(틀 아랫면 z = 0)
-Z_WHEEL = T + 4.0         # 반 부시 위
+# 높이(틀 아랫면 z = 0) — 단계 그림 좌표(틀 윗면 z 0)는 여기서 FT 를 뺀 것
+FT = H.THICK              # 레고 틀 두께 8
+FRAME = H.Frame("frame11x15", at=(112.0, 0.0, -FT / 2), i="+y", j="-x")   # 단계 좌표의 눕힌 11×15 틀(긴 변이 x)
+Z_WHEEL = FT + 4.0        # 반 부시 위
 Z_FLOOR = Z_WHEEL + TF    # 톱니 바닥 15.8
 Z_ARMU = Z_WHEEL + BOSS_H  # 위 팔 아랫면 19.8
 Z_ARML = Z_ARMU + T       # 아래 팔 아랫면 27.6 (위 팔 위에 겹침)
@@ -41,8 +48,11 @@ Z_BOSS_L = Z_ARMU + 0.2   # 아래 팔의 멈춤쇠 받침 아랫면
 # 안내 받침
 GUIDE_Y = 0.0
 SLOT_W = 5.2
-Z_GB0, Z_GB1, Z_SLOT = T, Z_ARML - 0.3, T + 2.0
-GB_PINS = [(14 * STUD, STUD), (14 * STUD, 2 * STUD)]
+Z_GB0, Z_GB1, Z_SLOT = FT, Z_ARML - 0.3, FT + 2.0
+GB_PINS = [(14 * STUD, 2 * STUD), (14 * STUD, 4 * STUD)]   # 오른쪽 짧은 변 3번·5번(위아래 구멍)
+Z_LINK_U = Z_ARMU + T             # 위 이음 막대 아랫면(위 팔 위)
+Z_LINK_L = Z_LINK_U + FT          # 아래 이음 막대 아랫면(B 축에서 위 이음 막대 위에 얹힘; 아래 팔 윗면보다 0.2 뜸)
+Z_B5 = Z_LINK_L + FT              # 막대 B(5칸 빔) 아랫면
 
 
 def xb_of(g):
@@ -180,7 +190,7 @@ PARTS = [
     dict(file="079-pawl.stl", label="떨어지는 멈춤쇠 — 2개 뽑기", count=2,
          make=lambda: dropper_use().rotate((180, 0, 0)).translate((0, 0, LS + HEAD[2])), probe=[]),
     dict(file="079-guide.stl", label="막대 B 안내 받침(긴 홈)", count=1,
-         make=lambda: guide_use().translate((-GB_PINS[0][0], -GB_PINS[0][1], -Z_GB0)), probe=[(0, 0), (0, STUD)]),
+         make=lambda: guide_use().translate((-GB_PINS[0][0], -GB_PINS[0][1], -Z_GB0)), probe=[(0, 0), (0, 2 * STUD)]),
 ]
 
 GUIDE = dict(
@@ -190,8 +200,8 @@ GUIDE = dict(
     lego=[("frame11x15", 1, "받침(눕힘)"), ("axle5", 1, "바퀴 축"), ("half_bush", 2), ("pin_free", 2, "팔 끝"),
           ("beam11", 2, "이음 막대"), ("axle6", 2, "B 축과 막대 축"), ("beam5", 1, "막대 B(손잡이)"), ("pin", 2, "안내 받침")],
     steps=[
-        "11×15 틀(하늘색)을 눕혀 놓아요. 긴 변 구멍을 왼쪽부터 1~15번, 오른쪽 짧은 변 구멍을 아래부터 1~11번이라고 해요.",
-        "안내 받침을 오른쪽 짧은 변 2·3번에 아래에서 검정 핀 2개로 붙여요. 받침의 긴 홈이 긴 변을 따라 놓여요.",
+        "11×15 틀(하늘색)을 눕혀 놓아요. 긴 변 구멍을 왼쪽부터 1~15번, 오른쪽 짧은 변 구멍을 앞에서부터 1~11번이라고 해요. 홀수 번만 위아래로 뚫려 있어요.",
+        "안내 받침을 오른쪽 짧은 변 3·5번에 아래에서 검정 핀 2개로 붙여요. 받침의 긴 홈이 긴 변을 따라 놓여요.",
         "5칸 축(연회색)을 긴 변 1번(모서리)에 위에서 꽂고 반 부시 → 바퀴(톱니가 위) → 위 팔 → 아래 팔(받침이 아래) → 반 부시 순으로 끼워요. 두 팔은 축에서 헛돌아요.",
         "11칸 빔(자홍) 두 개의 1번 구멍을 위 팔·아래 팔 끝에 회색 핀으로 달아요(위 팔은 빔이 팔 위에, 아래 팔도 빔이 팔 위에). 두 빔의 10번 구멍을 겹치고 "
         "6칸 축(빨강)을 꿰어 안내 홈에 세워요. 5칸 빔(자홍)의 1번 구멍을 이 축에, 3번 구멍을 홈에 세운 둘째 6칸 축에 끼워요.",
@@ -310,7 +320,14 @@ def check():
     pmm = 2 * math.pi * RM / N
     slope = math.degrees(math.atan(HT / pmm))
     wall_sq = (ARM_W - SQ - 2 * SQ_CL) / 2
+    bad_ov, worst_ov, nov = overlaps()
+    st = static_solids(0)
+    pv = max(SO.overlap(dict(st)["위 멈춤쇠"], dict(st)["위 팔"])[0], SO.overlap(dict(st)["아래 멈춤쇠"], dict(st)["아래 팔"])[0])
     return [
+        holes_row(),
+        ("레고·출력 부품끼리 겹치지 않음(네 자세)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.2f} mm³(틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("멈춤쇠 대 ↔ 팔 네모 구멍", pv < 0.5, f"겹친 부피 {pv:.2f} mm³(틈 {SQ_CL})"),
         ("한 번 밀 때 / 당길 때 바퀴가 도는 각(셋째 왕복)", abs(adv_push - 2 * PT) < 0.05 and abs(adv_pull - 2 * PT) < 0.05,
          f"{adv_push:.2f}° / {adv_pull:.2f}° = 톱니 {adv_push / PT:.1f}칸 + {adv_pull / PT:.1f}칸, 한 왕복 {W1 - W0:.1f}° (설계표 40°)"),
         ("밀 때는 위 팔, 당길 때는 아래 팔의 멈춤쇠가 밂", pushers == {"U", "L"}, f"미는 쪽: {', '.join(sorted(pushers))}, 바퀴가 도는 시간 {frac * 100:.0f}%(나머지는 바꿔 무는 헛걸음)"),
@@ -330,10 +347,121 @@ def check():
     ]
 
 
+# ═════════════ 조립 자리의 입체(단계 그림·겹침 검사) — 단계 좌표: 틀 윗면 z 0(이 파일 높이 − FT) ═════════════
+def _rz(m, deg):
+    return m.rotate((0, 0, deg))
+
+
+def dn(m):
+    return m.translate((0, 0, -FT))
+
+
+def pose(k=0):
+    """그림·검사 자세: 셋째 왕복의 k 번째(0 = 막대를 당긴 끝). (팔 벌림 g, 바퀴 시계 각 W, 위·아래 멈춤쇠 끝 높이)"""
+    e = simulate()[-721 + k]
+    return e[2], e[3], max(e[5], 0.0), max(e[6], 0.0)
+
+
+def wheel_at(W):
+    return dn(_rz(wheel(), -W).translate((0, 0, Z_WHEEL)))
+
+
+def arm_upper_at(g):
+    return dn(_rz(arm_upper(), g).translate((0, 0, Z_ARMU)))
+
+
+def arm_lower_at(g):
+    return dn(_rz(arm_lower_use(), -g).translate((0, 0, Z_ARML)))
+
+
+def pawl_at(a, zs):
+    """팔 각 a(수학 각)의 네모 구멍에 선 멈춤쇠, 끝이 톱니 바닥 위 zs. 제 좌표 (u 시계 둘레, v 반지름, z) → (t, r, z)"""
+    c, sn = math.cos(math.radians(a)), math.sin(math.radians(a))
+    R = [[sn, c, 0], [-c, sn, 0], [0, 0, 1]]
+    return dn(dropper_use().transform(CM.mat(R, (RM * c, RM * sn, Z_FLOOR + zs))))
+
+
+def guide_at():
+    return dn(guide_use())
+
+
+def arm_end(g, sign):
+    return (ARM * math.cos(math.radians(g)), sign * ARM * math.sin(math.radians(g)))
+
+
+def inserts():
+    return [("바퀴 축(5칸 축)", ("아랫변", 1), "z"), ("안내 받침 핀 앞", ("오른변", 3), "z"), ("안내 받침 핀 뒤", ("오른변", 5), "z")]
+
+
+def holes_row():
+    return FRAME.check_row(inserts())
+
+
+def _link_solid(g, sign, z0):
+    """11칸 빔(이음 막대): 1번 구멍 = 팔 끝, 10번 = B 축 — 판으로 어림(구멍 뚫음)"""
+    e = np.array(arm_end(g, sign))
+    b = np.array((xb_of(g), 0.0))
+    d = (b - e) / LINK
+    a0, a1 = e, e + d * 10 * STUD
+    m = SO.cylinder((*a0, z0), (*a0, z0 + FT), 3.6)
+    th = math.degrees(math.atan2(d[1], d[0]))
+    m = m + SO.box((0, -3.6, z0), (10 * STUD, 3.6, z0 + FT)).rotate((0, 0, th)).translate((*a0, 0)) + SO.cylinder((*a1, z0), (*a1, z0 + FT), 3.6)
+    for k in range(11):
+        q = e + d * STUD * k
+        m = m - SO.cylinder((*q, z0 - 1), (*q, z0 + FT + 1), 2.45, 24)
+    return m
+
+
+def static_solids(k=0):
+    g, W, zu, zl = pose(k)
+    xb = xb_of(g)
+    zf = -FT
+    out = [("틀", SO.frame(FRAME)), ("안내 받침", guide_at()),
+           ("바퀴 축", SO.axle((0, 0, -FT), (0, 0, 5 * STUD - FT))),
+           ("반 부시 아래", SO.tube((0, 0, 0), (0, 0, 4), 3.6)), ("반 부시 위", SO.tube((0, 0, Z_ARML + T - FT), (0, 0, Z_ARML + T + 4 - FT), 3.6)),
+           ("바퀴", wheel_at(W)), ("위 팔", arm_upper_at(g)), ("아래 팔", arm_lower_at(g)),
+           ("위 멈춤쇠", pawl_at(g, zu)), ("아래 멈춤쇠", pawl_at(-g, zl)),
+           ("위 이음 막대", _link_solid(g, 1, Z_LINK_U + zf)), ("아래 이음 막대", _link_solid(g, -1, Z_LINK_L + zf)),
+           ("B 축", SO.axle((xb, 0, Z_SLOT + zf), (xb, 0, Z_SLOT + zf + 6 * STUD))),
+           ("둘째 축", SO.axle((xb + 2 * STUD, 0, Z_SLOT + zf), (xb + 2 * STUD, 0, Z_SLOT + zf + 6 * STUD))),
+           ("5칸 빔", SO.box((xb - 3.6, -3.6, Z_B5 + zf), (xb + 4 * STUD + 3.6, 3.6, Z_B5 + FT + zf))
+            - SO.cylinder((xb, 0, -50), (xb, 0, 100), 2.45, 24) - SO.cylinder((xb + 2 * STUD, 0, -50), (xb + 2 * STUD, 0, 100), 2.45, 24))]
+    for sg, nm in ((1, "위"), (-1, "아래")):
+        x, y = arm_end(g, sg)
+        z0 = (Z_ARMU if sg > 0 else Z_ARML) + zf
+        out.append((f"{nm} 팔 끝 핀", SO.axle((x, y, z0), (x, y, z0 + 2 * T))))
+    for x, y in GB_PINS:
+        out.append((f"받침 핀 y{y:.0f}", SO.axle((x, y, -FT), (x, y, FT))))
+    return out
+
+
+ALLOWED = {("바퀴 축", "바퀴"), ("위 멈춤쇠", "바퀴"), ("아래 멈춤쇠", "바퀴"), ("위 멈춤쇠", "위 팔"), ("아래 멈춤쇠", "아래 팔")}
+# 바퀴 축 ↔ 바퀴: 십자 구멍(원기둥 어림 축과 겹쳐 보임). 멈춤쇠 ↔ 바퀴: 톱니 위에 얹힘(따로 시늉으로 검사).
+# 멈춤쇠 ↔ 팔: 네모 대가 네모 구멍(틈 0.2)을 지남 — 모따기 모서리 근처가 어림으로 닿아 보일 수 있어 따로 뺌(아래 두 줄에서 부피로 확인).
+
+
+def overlaps(ks=(0, 180, 360, 540)):
+    bad, worst, n = [], 0.0, 0
+    for k in ks:
+        st = static_solids(k)
+        for i in range(len(st)):
+            for j in range(i + 1, len(st)):
+                a, ma = st[i]
+                b, mb = st[j]
+                if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                    continue
+                v, hit = SO.overlap(ma, mb)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}(자세 {k}) {v:.1f}")
+    return bad, worst, n
+
+
 # ═════════════ 그림 ═════════════
 def _plan_scene(f, g, W, title, show_tags=False):
     fr, bot, left, right, top = frame(15, 11, 0, 0)
-    f.lego(fr.intersection(box(-4, -4, 120, 40)), "frame11x15", 0.5, 0.9, dash="4 2")
+    f.lego(fr.intersection(box(-4, -4, 120, 44)), "frame11x15", 0.5, 0.9, dash="4 2")
     f.printed(guide_plan().difference(slot_plan()), 0.7, "hp2")
     wplan = Point(0, 0).buffer(RD, 128).difference(Point(0, 0).buffer(RIN, 128))
     f.printed(wplan, 0.55)
@@ -361,7 +489,7 @@ def _plan_scene(f, g, W, title, show_tags=False):
     f.arc_arrow(0, 0, RD + 5, 70, 20)
     if show_tags:
         hole_numbers(f, bot, dy=-7.0, every=14)
-        hole_numbers(f, right[:4], dx=6.5, dy=-1.5)
+        hole_numbers(f, right[:6], dx=6.5, dy=-1.5)
     X, _ = f.xy(50, 0)
     f.text(X, f.oy + 58 * f.s, title, "s", px=True)
 
@@ -427,7 +555,7 @@ def draw():
     log = simulate()
     last = log[-721:]
     f = Fig(900, 1000)
-    f.text(20, 32, "079 조립 — 11×15 틀(눕힘) 왼쪽 아래 모서리 = 바퀴 축, 오른쪽 짧은 변 2·3번 = 안내 받침", "h", "start", px=True)
+    f.text(20, 32, "079 조립 — 11×15 틀(눕힘) 왼쪽 아래 모서리 = 바퀴 축, 오른쪽 짧은 변 3·5번 = 안내 받침", "h", "start", px=True)
     e0 = last[0]
     e1 = last[360]
     f.at(170, 250, 2.6)

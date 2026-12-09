@@ -16,7 +16,9 @@ from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 
 import common as CM
+import holes as H
 import parts as P
+import solids as SO
 from draw import *  # noqa: F401,F403
 
 NO = 87
@@ -25,7 +27,7 @@ NAME = "스스로 뒤집히는 운동(빗면 기어와 클러치, 넘어가는 �
 # ═════════════ 053 에서 그대로 빌린 치수(바꾸지 않음) ═════════════
 OY = 6 * STUD                    # 가로축 높이 48
 FR_IN = 16.0                     # 틀 안쪽 면 x
-FR_OUT = FR_IN + T               # 틀 바깥 면 x 23.8
+FR_OUT = FR_IN + H.THICK         # 틀 바깥 면 x 24(레고 틀 두께 8)
 X_IN = 7.4544                    # 헛도는 빗면 기어 안쪽 끝면(꼭짓점에서)
 JH, CL_LEN, CL_R = 1.5, 10.2, 6.0
 GAP0 = X_IN - JH - CL_LEN / 2    # 가운데에서 턱 끝 ~ 턱 끝 0.85
@@ -38,13 +40,13 @@ HANDLE_Z = 32.0                  # 손잡이 앞 끝 z
 ENGAGE = SL_STOP - GAP0          # 끝까지 밀었을 때 턱 겹침 1.35
 
 # ═════════════ 앞판과 층(z) ═════════════
-PL_Z0, PL_Z1 = 20.4, 26.4        # 앞판(두께 6). 틀 앞 끝 19.6 보다 0.8 앞
+PL_Z0, PL_Z1 = 20.4, 26.4        # 앞판(두께 6). 틀 앞 끝 20 보다 0.4 앞
 EAR_Z0 = 10.3                    # 귀 뒤 끝(구멍 z 16 의 눈물 모양 지붕 끝 12.39 에서 살 2 넘게)
 L1 = (26.8, 26.8 + T)            # F 아래 조각(손잡이와 같은 높이)
 L2 = (L1[1] + 0.4, L1[1] + 0.4 + T)   # 연결 막대(5칸 빔) · 바퀴 E
 L3 = (L2[1] + 0.4, L2[1] + 0.4 + T)   # 지레 G (스터드가 여기까지 나옴)
 L4 = (L3[1] + 0.4, L3[1] + 0.4 + T)   # F 위 조각(추 걸이) — 맨 앞이라 추가 아무것과도 안 겹침
-GROUND = -3.6                    # 책상 면(틀 아래 끝)
+GROUND = -3.6                    # 책상 면(053 의 7칸 빔 다리 아래 끝)
 
 # ═════════════ 넘김 장치 치수(앞에서 본 평면, mm) ═════════════
 PF = (0.0, 1.5)                  # F 흔들 축(앞판 구멍)
@@ -81,11 +83,22 @@ CRANK_RPS = 1.0                  # C 손잡이 빠르기(1초에 1바퀴로 어�
 B12_PITCH, B12_BACK, B12_TIP = 6.0, 8.0, 7.0
 
 # ═════════════ 레고 축·핀 자리 ═════════════
-EAR_X = (FR_OUT, FR_OUT + T)     # 오른쪽 귀 x(왼쪽은 거울)
-PIN_R = [(STUD, 2 * STUD), (2 * STUD, 2 * STUD)]                          # 오른쪽 귀 핀: 앞 세로줄 2·3번 (y, z)
-PIN_L = [(STUD, 2 * STUD), (2 * STUD, 2 * STUD), (5 * STUD, 2 * STUD), (6 * STUD, 2 * STUD)]   # 왼쪽 귀 핀: 2·3·6·7번
-SL_AX = [(3 * STUD, 2 * STUD), (4 * STUD, 2 * STUD)]                      # 미끄럼판 축(053): 앞 세로줄 4·5번 — 끝이 귀 구멍에 들어감
-TIE_AX = [(0.0, STUD), (0.0, -STUD)]                                     # 아래 잇는 축(053)
+# 053 의 틀 짜임(빌림, 바꾸지 않음): 5×7 틀 둘을 7구멍 변이 앞뒤로 눕게 세움 — 윗변 y 48 · 아랫변 y 16, 앞에서 1번 z 16 … 7번 z −32.
+# 틀 안쪽 면마다 7칸 빔 다리 둘(앞 z 16 · 뒤 z −16)을 3·7번 구멍으로 틀 아랫변·윗변 1번·5번에 핀으로 달아 책상(y −3.6)에 세운다.
+ROW_Y = (2 * STUD, 6 * STUD)     # 틀 아랫변 · 윗변
+COL_Z = (2 * STUD, -4 * STUD)    # 틀 앞 세로 z 16 · 뒤 세로 z −32
+LEG_Z = (2 * STUD, -2 * STUD)    # 다리 z
+LEG_X = (FR_IN - STUD, FR_IN)    # 다리 x 8~16
+BLK_AX = (5 * STUD, -2 * STUD)   # C 받침 축: 뒤 다리 6번
+LOCK_PIN = (4 * STUD, -2 * STUD) # 받침 축 멈춤 2칸 빔의 핀: 오른쪽 뒤 다리 5번
+FR_C = FR_IN + H.THICK / 2
+EAR_X = (FR_OUT, FR_OUT + T)     # 오른쪽 귀 x(왼쪽은 거울) — 틀 바깥 면에 붙음
+# 귀 핀 = 틀 앞 세로의 위아래 모서리(아랫변·윗변 1번, 틀 면을 뚫는 구멍). 3칸 핀이 귀 · 틀 · 앞 다리를 한꺼번에 꿴다.
+PIN_R = [(ROW_Y[0], COL_Z[0])]                                           # 오른쪽 귀: 아랫변 1번(윗변 1번 쪽은 E 축이 지나가 귀를 못 둠)
+PIN_L = [(ROW_Y[0], COL_Z[0]), (ROW_Y[1], COL_Z[0])]                     # 왼쪽 귀: 아랫변 1번 · 윗변 1번
+EAR_R_TOP = 22.5 + P.PIN_D / 2 + 2.0    # 오른쪽 귀 위 끝 — G 축(높이 22.5) 끝이 귀에 닿아 멈추게
+SL_AX = [(3 * STUD, 2 * STUD), (4 * STUD, 2 * STUD)]                      # 미끄럼판 축(053, 4칸): 두 앞 다리 4·5번 사이
+TIE_AX = [(ROW_Y[0], COL_Z[1])]                                          # 아래 잇는 축: 아랫변 7번 하나(앞은 앞판이 잡음)
 
 
 def deg(a):
@@ -361,10 +374,11 @@ def plate_plan():
 
 def ear_zy(side):
     """귀의 옆모습(가로 = z, 세로 = y). 핀·축 끝 구멍(눈물 모양, 뽑을 때 위 = 세계 −z)"""
-    pins = PIN_R if side > 0 else PIN_L
-    holes_yz = pins + SL_AX[: (1 if side > 0 else 2)]
+    holes_yz = PIN_R if side > 0 else PIN_L
     ys = [y for y, _ in holes_yz]
     y0, y1 = min(ys) - P.PIN_D / 2 - 2.1, max(ys) + P.PIN_D / 2 + 2.1
+    if side > 0:
+        y1 = EAR_R_TOP
     body = box(EAR_Z0, y0, PL_Z0 + 0.5, y1)
     return body.difference(unary_union([teardrop(z, y, up=(-1.0, 0.0)) for y, z in holes_yz]))
 
@@ -460,18 +474,19 @@ GUIDE = dict(
               "반대쪽으로 툭 넘어지며 미끄럼판을 쳐서 클러치를 반대쪽 기어로 밀어 넣어요 → 가로축과 E 가 거꾸로 돌아요. 그러면 스터드가 반대로 한 바퀴 가까이 "
               "돌아와 G 를 반대쪽에서 밀고, 또 뒤집혀요. F 의 창이 손잡이보다 넓어서, 꼭대기를 넘기 전에는 클러치를 건드리지 않아요. 그래서 꼭대기에서도 클러치가 물려 있어 "
               "스터드가 끝까지 밀어 줘요 — 가운데에 서서 멈추는 일이 없어요.",
-    lego=[("frame5x7", 2, "양쪽 받침(세움, 053 과 같이)"), ("gear20_bevel", 1, "C"), ("gear12_bevel", 2, "가로축 끝 · 바퀴 E 뒤"),
-          ("axle8", 1, "C 받침 축"), ("axle7", 4, "가로축 · 미끄럼판 축 2 · 아래 잇는 축"), ("axle6", 1, "F 흔들 축"),
-          ("axle5", 2, "E 축 · G 축"), ("axle4", 2, "추 걸이"), ("axle3", 1, "C 의 축"), ("perp_red22", 1, "C 받침"),
+    lego=[("frame5x7", 2, "양쪽 받침(053 처럼 세움)"), ("beam7", 4, "다리(053)"), ("gear20_bevel", 1, "C"), ("gear12_bevel", 2, "가로축 끝 · 바퀴 E 뒤"),
+          ("axle7", 2, "가로축 · 아래 잇는 축"), ("axle6", 1, "F 흔들 축"), ("axle5", 3, "E 축 · G 축 · C 받침 축"),
+          ("axle4", 4, "추 걸이 2 · 미끄럼판 축 2"), ("axle3", 1, "C 의 축"), ("perp_red22", 1, "C 받침"),
           ("beam2", 2, "C 손잡이 · 받침 축 멈춤"), ("beam5", 1, "연결 막대(1번·5번 구멍)"),
-          ("pin", 7, "귀 6 · 받침 축 멈춤 1"), ("pin3", 1, "C 손잡이"), ("pin_free", 2, "연결 막대 양 끝"),
-          ("bush", 17), ("half_bush", 12)],
+          ("pin", 6, "다리 5 · 받침 축 멈춤 1"), ("pin3", 4, "귀·틀·다리 3 · C 손잡이 1"), ("pin_free", 2, "연결 막대 양 끝"),
+          ("bush", 11), ("half_bush", 11)],
     buy=[("50 g 고리 추", "2개")],
     steps=[
-        "053 묶음을 짜요. 다른 곳만 적어요: 가로축은 7칸 축(왼쪽 끝 반 부시), 오른쪽 틀 밖에 12이 빗면 기어(이가 오른쪽)를 틀에 바짝 끼워요. "
-        "아래 잇는 축은 뒤쪽 하나(아랫줄 4번)만, 미끄럼판 축 바깥의 반 부시는 끼우지 않아요(앞판 귀가 대신 막아요). 가로축 끝 표시 빔은 없어요.",
-        "앞판: 귀 둘을 틀 바깥 면에 대고, 핀으로 앞 세로줄 구멍에 꽂아요 — 왼쪽 틀 2·3·6·7번, 오른쪽 틀 2·3번(아래에서 센 번호). "
-        "미끄럼판 축 끝(4·5번)은 귀 구멍에 들어가요. 미끄럼판 손잡이는 앞판 가운데 빈 곳으로 나와요.",
+        "053 묶음(틀 · 7칸 빔 다리 · 미끄럼판 · C 받침 · 가로축 · C)을 짜요. 다른 곳만 적어요: 가로축은 7칸 축(왼쪽 끝 반 부시)이고, 오른쪽 틀 밖에 12이 빗면 기어(이가 오른쪽)를 틀에 바짝 끼워요. "
+        "아래 잇는 축은 뒤쪽 하나(아랫변 7번)만, 가로축 끝 표시 빔은 없어요. 앞 다리를 다는 핀 가운데 왼쪽 틀 아랫변·윗변 1번과 오른쪽 틀 아랫변 1번은 "
+        "3칸 핀(파랑)으로 바꿔 한 칸이 틀 바깥으로 나오게 해요.",
+        "앞판: 귀 둘을 틀 바깥 면에 대고, 틀 밖으로 나온 3칸 핀 끝을 귀 구멍에 끼워요 — 왼쪽 귀 2개(아랫변·윗변 1번), 오른쪽 귀 1개(아랫변 1번). "
+        "미끄럼판 손잡이는 앞판 가운데 빈 곳으로 나와요.",
         "바퀴 E: 5칸 축 앞 끝에 바퀴 E(스터드가 앞)를 맞춰 끼우고 부시를 끼워 앞판 오른쪽 위 구멍에 앞에서 꿰어요. 뒤로 나온 쪽에 반 부시 → 부시 → "
         "12이 빗면 기어(이가 뒤, 가로축 끝 기어와 물리게). "
         "G: 5칸 축을 앞판 오른쪽 가운데 구멍에 앞에서 꿰어 끝이 귀에 닿게 하고, 부시 2 → G(위 팔이 E 쪽) → 부시.",
@@ -489,7 +504,7 @@ GUIDE = dict(
               "책의 포크 대신 053 미끄럼판의 갈래가 클러치 홈을 잡고, F 는 그 손잡이를 옆에서 쳐요.",
               "책의 꺾쇠 G 는 굽은 모양이지만 여기서는 곧은 지레예요(아래 팔은 연결 막대, 위 팔은 스터드). 책의 공 추 대신 50 g 고리 추 두 개를 F 위 가로대 양쪽에 걸어요.",
               "책의 바퀴 E 는 가로축의 반 빠르기지만, 상자의 12이 빗면 기어 두 개라 1 : 1 이에요. 그래서 한쪽으로 한 바퀴가 조금 못 되게 돌고 뒤집혀요.",
-              "레고 틀은 가로 구멍뿐이라, 앞을 보는 축(E · G · F)을 받칠 앞판을 새로 뽑아 틀 앞 세로줄에 핀으로 걸었어요. 053 의 앞쪽 아래 잇는 축 대신 앞판이 두 틀을 잡아요.",
+              "레고 틀은 가로 구멍뿐이라, 앞을 보는 축(E · G · F)을 받칠 앞판을 새로 뽑아 틀 앞 모서리 구멍(틀 면을 뚫는 구멍)에 3칸 핀으로 걸었어요. 053 의 앞쪽 아래 잇는 축 대신 앞판이 두 틀을 잡아요.",
               "C 는 한 방향(앞에서 보아 반시계)으로만 돌려야 해요. 거꾸로 돌리면 스터드가 G 를 쉼 쪽으로 밀어 걸려요(책도 구동 방향이 정해져 있어요)."],
 )
 
@@ -542,7 +557,8 @@ def weight_shapes(phi):
 def _behind(f):
     """앞판 뒤의 053 묶음(앞에서 본 어림 모양)"""
     for sx in (-1, 1):
-        f.lego(box(sx * FR_IN, GROUND, sx * FR_OUT, 6 * STUD + 3.6), "frame5x7", 0.5, 0.8)
+        f.lego(box(sx * FR_IN, ROW_Y[0] - 4, sx * FR_OUT, ROW_Y[1] + 4), "frame5x7", 0.5, 0.8)
+        f.lego(box(sx * LEG_X[0], GROUND, sx * LEG_X[1], 6 * STUD + 3.6), "beam7", 0.4, 0.8)
     f.lego(Point(0, OY).buffer(11.0, 64), "gear20_bevel", 0.25, 0.8, dash="3 2")
     f.lego(box(-28, OY - 2.4, 28, OY + 2.4), "axle7", 0.8, 0.7)
     for sx in (-1, 1):
@@ -608,35 +624,43 @@ def frame_view(f, ox, oy, s, side):
     """틀을 바깥에서 본 모습(가로 = z, 앞이 오른쪽(오른쪽 틀) / 왼쪽(왼쪽 틀)), 핀·축 자리"""
     f.at(ox, oy, s)
     mz = 1 if side > 0 else -1
-    fr, bot, left, right, top = frame(5, 7, -16, 0)
+    fr, bot, left, right, top = frame(7, 5, COL_Z[1], ROW_Y[0])
     if mz < 0:
         fr = affinity.scale(fr, -1, 1, origin=(0, 0))
+        top = [(-z, y) for z, y in top]
     f.lego(fr, "frame5x7", 0.9)
-    col = [(mz * 16, y) for y in range(0, 49, 8)]
-    for i, (z, y) in enumerate(col):
-        f.text(z + mz * 8.5, y - 1.5, str(i + 1), "n")
-    for y, z in (PIN_R if side > 0 else PIN_L):
-        f.pin(mz * z, y)
+    for z in LEG_Z:
+        g, _ = beam(7, mz * z, 0.0, 90)
+        f.lego(g, "beam7", 0.35, 0.8, dash="3 2")
+    for i, (z, y) in enumerate(sorted(top, key=lambda p: -mz * p[0])):
+        f.text(z, y + 6.5, str(i + 1), "n")
+    pins = PIN_R if side > 0 else PIN_L
+    for z in LEG_Z:
+        for y in ROW_Y:
+            f.pin(mz * z, y, key="pin3" if (y, z) in pins else "pin")
     for y, z in SL_AX:
-        f.axle(mz * z, y, 0, key="axle7")
+        f.axle(mz * z, y, 0, key="axle4")
     f.axle(0, OY, 0, key="axle7")
-    f.axle(mz * TIE_AX[1][1], 0, 0, key="axle7")
-    ear = box(mz * EAR_Z0, min(y for y, _ in (PIN_R if side > 0 else PIN_L)) - 4.55, mz * PL_Z0,
-              max(y for y, _ in ((PIN_R + SL_AX) if side > 0 else (PIN_L + SL_AX))) + 4.55)
+    f.axle(mz * TIE_AX[0][1], TIE_AX[0][0], 0, key="axle7")
+    f.axle(mz * BLK_AX[1], BLK_AX[0], 0, key="axle5")
+    ys = [y for y, _ in pins]
+    ear = box(mz * EAR_Z0, min(ys) - 4.65, mz * PL_Z0, (EAR_R_TOP if side > 0 else max(ys) + 4.65))
     f.printed(ear, 0.45, dash="3 2")
-    f.text(0, -13, ("오른쪽" if side > 0 else "왼쪽") + " 틀(바깥에서 봄, 앞이 " + ("오른쪽" if side > 0 else "왼쪽") + ")", "s")
+    f.text(0, -12, ("오른쪽" if side > 0 else "왼쪽") + " 틀(바깥에서 봄, 앞이 " + ("오른쪽" if side > 0 else "왼쪽") + ")", "s")
 
 
 def side_view(f, ox, oy, sc):
     """오른쪽에서 본 층(가로 = z, 오른쪽이 앞)"""
     f.at(ox, oy, sc)
-    f.lego(box(-19.6, GROUND, 19.6, 6 * STUD + 3.6), "frame5x7", 0.35, 0.8)
+    f.lego(box(COL_Z[1] - 4, ROW_Y[0] - 4, COL_Z[0] + 4, ROW_Y[1] + 4), "frame5x7", 0.35, 0.8)
+    for z in LEG_Z:
+        f.lego(box(z - 3.6, GROUND, z + 3.6, 6 * STUD + 3.6), "beam7", 0.3, 0.8)
     for sx in (-1, 1):
         f.printed(Point(0, OY).buffer(11.0, 64), 0.3)
     f.lego(box(-13.0, OY - 11, -7.5, OY + 11), "gear20_bevel", 0.8, 0.8)
     f.lego(Point(0, OY).buffer(2.4, 24), "axle7", 1.0, 0.7)
     f.lego(box(4.0, OY - B12_TIP, B12_BACK, OY + B12_TIP), "gear12_bevel", 0.9, 0.8)
-    f.printed(box(EAR_Z0, 3.35, PL_Z0, 6 * STUD + 4.65), 0.5, dash="3 2")
+    f.printed(box(EAR_Z0, ROW_Y[0] - 4.65, PL_Z0, ROW_Y[1] + 4.65), 0.5, dash="3 2")
     f.printed(box(PL_Z0, GROUND, PL_Z1, EC[1] + 7.5), 0.9)
     for (z0, z1), (y0, y1) in ((L1, (PF[1] - HUB_R - 1, PF[1] + WIN_Y1 + 3)), (L3, (PG[1] - B_G - PIN_BOSS, PG[1] + L_U + HW)),
                                (L4, (PF[1] - HUB_R, PF[1] + HOOK[0][1] + 5))):
@@ -707,17 +731,17 @@ def draw():
     for x, y in (PF, PG, EC):
         round_mark(f, x, y)
     for sx in (-1, 1):
-        ys = [y for y, _ in ((PIN_R + SL_AX) if sx > 0 else (PIN_L + SL_AX))]
-        f.printed(box(sx * EAR_X[0], min(ys) - 4.65, sx * EAR_X[1], max(ys) + 4.65), 0.45, "hp2", dash="3 2")
+        ys = [y for y, _ in (PIN_R if sx > 0 else PIN_L)]
+        f.printed(box(sx * EAR_X[0], min(ys) - 4.65, sx * EAR_X[1], EAR_R_TOP if sx > 0 else max(ys) + 4.65), 0.45, "hp2", dash="3 2")
     f.label(PF[0] + 2, PF[1] - 1, 46, 2, "F 흔들 축", "start")
     f.label(PG[0] + 2, PG[1], 46, 22, "G 축", "start")
     f.label(EC[0] + 2, EC[1] + 2, 46, 50, "E 축", "start")
-    f.label(-28, 50, -26, 66, "귀(뒤로 나옴, 점선) — 핀으로 틀에", "start")
+    f.label(-28, 50, -26, 66, "귀(뒤로 나옴, 점선) — 3칸 핀으로 틀에", "start")
     f.text(4, -14, "앞판 앞모습(가운데를 비워 클러치가 보여요)", "s")
     f.at(500, 650, 2.3)
     f.printed(ear_zy(-1))
     f.printed(box(PL_Z0, GROUND, PL_Z1, 6 * STUD + 4.65), 0.6)
-    f.label(16, 48 + 3, 26, 64, "핀 구멍(눈물 모양)", "start")
+    f.label(16, 48 + 3, 26, 64, "3칸 핀 구멍(눈물 모양)", "start")
     f.label(PL_Z1, 20, 30, 24, "앞판", "start")
     f.text(15, -14, "왼쪽 귀 옆모습(왼쪽이 뒤)", "s")
     notes(f, 560, [f"F·G·E 는 두께 {T} mm 판, 눕혀 뽑아요.",
@@ -793,7 +817,7 @@ def draw():
     frame_view(f, 640, 1360, 2.3, -1)
     frame_view(f, 870, 1360, 2.3, +1)
     f.at(0, 0, 1)
-    f.text(560, 1200, "귀 핀(검정 점) · 미끄럼판 축 끝(4·5번)은 귀 구멍에", "s", "start", px=True)
+    f.text(560, 1200, "귀 핀 = 3칸 핀(틀 · 앞 다리를 함께 꿰어 귀까지) · 미끄럼판 축은 두 앞 다리 사이", "s", "start", px=True)
     y = notes(f, 1530, [
         f"넘김: 스터드가 G 를 밀면 F 가 +{pr:.1f}° 에서 서기 시작해, C 를 {c_top - c_touch:.1f}° 더 돌리면 꼭대기를 넘어요. 그때도 클러치는 B 에 {ENGAGE:.2f} mm 물려 있어요.",
         f"넘어진 F 는 {PHI_C:.0f}° 에서 창이 손잡이를 치고, {phi_release():.1f}° 에서 B 를 놓고, −{pr:.1f}° 에서 A 에 {ENGAGE:.2f} mm 물려 멈춰요.",
@@ -825,6 +849,97 @@ def _direction_chain():
     vs = vel((1, 0, 0), wb, (EC[0] - B12_PITCH, OY, 0.0), pe)
     we = vs[1] / vel((0, 0, 1), 1.0, (EC[0], OY, B12_PITCH), pe)[1]
     return wb, we
+
+
+# ═════════════ 틀 짜임 검사(053 과 같은 짜임 + 앞판) ═════════════
+def W(p):
+    """이 파일 좌표(x 오른쪽, y 위, z 앞) → 단계 그림 좌표(x 오른쪽, y 뒤, z 위)"""
+    return (float(p[0]), -float(p[2]), float(p[1]))
+
+
+S2I = [[1.0, 0, 0, 0], [0, 0, 1.0, 0], [0, -1.0, 0, 0]]
+FRAMES = [H.Frame("frame5x7", at=W((s * FR_C, ROW_Y[0], COL_Z[0])), i="+z", j="+y") for s in (-1, 1)]
+FRAME_NAMES = ["왼쪽 틀", "오른쪽 틀"]
+E_AX_Z = (PL_Z0 - 0.4 - 4 - 8 - 4 - 1.2, PL_Z0 - 0.4 - 4 - 8 - 4 - 1.2 + 5 * STUD)   # E 축(5칸) 뒤 끝 ~ 앞 끝
+G_AX_Z = (PL_Z0 + 0.5, PL_Z0 + 0.5 + 5 * STUD)    # G 축(5칸): 뒤 끝이 귀에 닿음
+F_AX_Z = (PL_Z0 - 4, PL_Z0 - 4 + 6 * STUD)        # F 축(6칸): 뒤 반 부시 ~
+
+
+def inserts(s):
+    out = [("가로축", W((s * FR_C, OY, 0.0)), "x")]
+    pins = PIN_R if s > 0 else PIN_L
+    out += [(f"{'3칸 ' if (y, z) in pins else ''}다리 핀(z {z:.0f}, y {y:.0f})", W((s * FR_C, y, z)), "x") for z in LEG_Z for y in ROW_Y]
+    out += [("잇는 축", W((s * FR_C, y, z)), "x") for y, z in TIE_AX]
+    return out
+
+
+def _xcyl(x0, x1, y, z, r=2.4):
+    return SO.cylinder((x0, y, z), (x1, y, z), r)
+
+
+def _zcyl(x, y, z0, z1, r=2.4):
+    return SO.cylinder((x, y, z0), (x, y, z1), r)
+
+
+def _beam_x(x0, x1, holes):
+    ys, zs = [h[0] for h in holes], [h[1] for h in holes]
+    b = SO.box((x0, min(ys) - 3.6, min(zs) - 3.6), (x1, max(ys) + 3.6, max(zs) + 3.6))
+    for y, z in holes:
+        b = b - _xcyl(x0 - 1, x1 + 1, y, z, SO.HOLE_R)
+    return b
+
+
+def lego_solids():
+    """틀 · 다리 · 핀 · 축 · C 받침 · 앞판(귀) 입체(이 파일 좌표)"""
+    out = [(n, SO.frame(F).transform(S2I)) for n, F in zip(FRAME_NAMES, FRAMES)]
+    for s in (-1, 1):
+        pins = PIN_R if s > 0 else PIN_L
+        for z in LEG_Z:
+            out.append((f"다리({s:+d}, z {z:.0f})", _beam_x(min(s * LEG_X[0], s * LEG_X[1]), max(s * LEG_X[0], s * LEG_X[1]), [(STUD * k, z) for k in range(7)])))
+            for y in ROW_Y:
+                x1 = s * (FR_OUT + (T if (y, z) in pins else 0.0))
+                out.append((f"다리 핀({s:+d}, z {z:.0f}, y {y:.0f})", _xcyl(min(s * LEG_X[0], x1), max(s * LEG_X[0], x1), y, z)))
+    out.append(("가로축", _xcyl(-28, 28, OY, 0)))
+    for y, z in TIE_AX:
+        out.append(("잇는 축", _xcyl(-28, 28, y, z)))
+        out.append(("잇는 축 부시", SO.tube((-FR_IN, y, z), (FR_IN, y, z), 3.7)))
+    for y, z in SL_AX:
+        out.append((f"미끄럼판 축 y {y:.0f}", _xcyl(-FR_IN, FR_IN, y, z)))
+    by, bz = BLK_AX
+    out.append(("C 받침 축", _xcyl(-FR_IN, FR_IN + STUD, by, bz)))
+    blk = SO.box((-4, by - 3.6, bz - 4), (4, by + 2 * STUD + 3.6, bz + 4)) - _xcyl(-5, 5, by, bz, SO.HOLE_R)
+    for y in (OY, OY + STUD):
+        blk = blk - _zcyl(0, y, bz - 5, bz + 5, SO.HOLE_R)
+    out.append(("직각 이음", blk))
+    out.append(("받침 축 멈춤 2칸 빔", _beam_x(FR_IN, FR_OUT, [LOCK_PIN, BLK_AX])))
+    out.append(("멈춤 핀", _xcyl(LEG_X[0], FR_OUT, *LOCK_PIN)))
+    out.append(("앞판(귀 포함)", plate_world()))
+    out.append(("E 축", _zcyl(EC[0], EC[1], *E_AX_Z)))
+    out.append(("G 축", _zcyl(PG[0], PG[1], *G_AX_Z)))
+    out.append(("F 축", _zcyl(PF[0], PF[1], *F_AX_Z)))
+    out.append(("F 축 뒤 반 부시", SO.tube((PF[0], PF[1], PL_Z0 - 4), (PF[0], PF[1], PL_Z0), 3.7)))
+    return out
+
+
+def structure_rows():
+    rows = [F.check_row(inserts(s), f"{n}: 축·핀은 틀 면을 뚫은 구멍(긴 변 홀수 번)에만") for n, F, s in zip(FRAME_NAMES, FRAMES, (-1, 1))]
+    sols = lego_solids()
+    bad, n = [], 0
+    for i in range(len(sols)):
+        for j in range(i + 1, len(sols)):
+            (na, a), (nb, b) = sols[i], sols[j]
+            ba, bb = a.bounding_box(), b.bounding_box()
+            if any(ba[k + 3] < bb[k] - 0.01 or bb[k + 3] < ba[k] - 0.01 for k in range(3)):
+                continue
+            n += 1
+            v = (a ^ b).volume()
+            if v > 0.5:
+                bad.append(f"{na} ~ {nb} {v:.1f} mm³")
+    rows.append(("틀 · 다리 · 핀 · 축 · 앞판(귀)끼리 겹침 없음(solids 입체)", not bad, "; ".join(bad) or f"가까운 짝 {n}개 모두 0.5 mm³ 아래"))
+    low = min(m.bounding_box()[1] for _, m in sols)
+    rows.append(("다리 아래 끝 = 앞판 아래 끝 = 책상(틀은 책상에서 떠 있음)", abs(low - GROUND) < 0.05 and abs(plate_world().bounding_box()[1] - GROUND) < 0.05,
+                 f"가장 낮은 곳 y {low:.1f}, 틀 아래 끝 y {ROW_Y[0] - 4:.0f}"))
+    return rows
 
 
 def check():
@@ -883,9 +998,8 @@ def check():
     walls = {k: CM.hole_walls(g) for k, g in plans.items()}
     thin = max(CM.thin_area(g) for g in plans.values())
     # 핀·축 자리
-    used = {y for y, _ in SL_AX}
-    pins_ok = all(y % STUD == 0 and 0 <= y <= OY and z == 2 * STUD and y not in used for y, z in PIN_L + PIN_R)
-    pin_len = T + T
+    pins_ok = all(y in ROW_Y and z == COL_Z[0] for y, z in PIN_L + PIN_R)
+    pin_len = STUD * 3
     # 상자 부품 수
     over = [(k, n, LC.LEGO[k][2]) for k, n, *_ in GUIDE["lego"] if n > LC.LEGO[k][2]]
     wb, we = _direction_chain()
@@ -925,17 +1039,19 @@ def check():
         ("겹침 2층: 연결 막대 ~ 바퀴 E · F 축 부시 · G 축 부시", ov_l2 < 1e-6 and g_l2 > 0.3, f"겹침 {ov_l2:.4f}, 가장 가까움 {gs(g_l2)} mm"),
         ("바퀴 E ~ G 축 부시 / 4층 F 위 조각 ~ G 축 앞 부시", g_eb > 0.5 and g_l4 > 0.5, f"{gs(g_eb)} / {gs(g_l4)} mm"),
         ("추: 책상에 안 닿음 · 둘이 안 부딪침", w_low > 5 and w_sep > 2, f"아래 끝 ~ 책상 {w_low:.1f} mm, 추 사이 {w_sep:.1f} mm"),
-        ("앞판 ~ 틀 앞 끝 · F ~ 앞판", PL_Z0 - 19.6 > 0.5 and L1[0] - PL_Z1 >= 0.4, f"{PL_Z0 - 19.6:.1f} / {L1[0] - PL_Z1:.1f} mm"),
+        ("앞판 ~ 틀 앞 끝 · F ~ 앞판", PL_Z0 - (COL_Z[0] + H.THICK / 2) >= 0.3 and L1[0] - PL_Z1 >= 0.4,
+         f"{PL_Z0 - (COL_Z[0] + H.THICK / 2):.1f} / {L1[0] - PL_Z1:.1f} mm"),
         ("F 창 변과 손잡이가 앞뒤로 겹치는 길이(치는 면)", HANDLE_Z - L1[0] >= 4.0, f"{HANDLE_Z - L1[0]:.1f} mm (손잡이 앞 끝 {HANDLE_Z:.0f}, F 뒷면 {L1[0]})"),
         ("살 두께(구멍 둘레 2 mm 이상, 얇은 곳 넓이)", min(walls.values()) >= 2.0 - 1e-6 and thin < 0.3,
          ", ".join(f"{k} {v:.2f}" for k, v in walls.items()) + f" / 얇은 곳 {thin:.3f} mm²"),
-        ("귀 핀이 틀 앞 세로줄의 빈 구멍에(053 이 쓰는 4·5번 피함), 핀 길이", pins_ok and pin_len <= 16.0,
-         f"왼쪽 {', '.join(str(int(y / STUD) + 1) for y, _ in PIN_L)}번, 오른쪽 {', '.join(str(int(y / STUD) + 1) for y, _ in PIN_R)}번 · 틀 {T} + 귀 {T} = {pin_len:.1f} ≤ 16"),
+        ("귀 핀이 틀 앞 모서리(아랫변·윗변 1번, 틀 면을 뚫는 구멍)에, 3칸 핀 길이 = 다리 + 틀 + 귀", pins_ok and abs(pin_len - (STUD + H.THICK + T)) < 0.3,
+         f"왼쪽 {len(PIN_L)}개(아랫변·윗변 1번), 오른쪽 {len(PIN_R)}개(아랫변 1번) · 다리 8 + 틀 {H.THICK:.0f} + 귀 {T} ≈ {pin_len:.0f}"),
         ("축 자리: E 축 = 가로축 끝 기어 꼭짓점, G 축 끝이 귀에 닿아 멈춤", EC[1] == OY and PG[0] - P.PIN_D / 2 < EAR_X[1] < PG[0],
          f"E ({EC[0]:.0f}, {EC[1]:.0f}), G 구멍 왼쪽 {PG[0] - P.PIN_D / 2:.2f} < 귀 끝 {EAR_X[1]:.1f}"),
-        ("12이 빗면 기어 쌓기: 가로축 기어 뒷면 ~ 틀 0.2 · E 뒤 부시+반 부시 ~ 앞판", stack_e <= PL_Z0 and sh_end < EC[0] - 2.4,
+        ("12이 빗면 기어 쌓기: 가로축 기어 뒷면이 틀 바깥 면에 닿음 · E 뒤 부시+반 부시 ~ 앞판", stack_e <= PL_Z0 and sh_end < EC[0] - 2.4,
          f"E 쪽 {stack_e:.1f} ≤ {PL_Z0}, 가로축 끝 x {sh_end - 0.2:.0f} < E 축 겉 {EC[0] - 2.4:.1f}"),
         ("축 길이: F 6칸 · G 5칸 · E 5칸", abs((p_ax[1] - p_ax[0]) - 48) < 1.5 and abs((g_ax[1] - g_ax[0]) - 40) < 1.5 and e_ax0 > 2.4,
          f"F {p_ax[1] - p_ax[0]:.1f} · G {g_ax[1] - g_ax[0]:.1f} · E 뒤 끝 z {e_ax0:.1f}(가로축 겉 2.4 보다 앞)"),
         ("상자 부품 수를 넘지 않음(20이 빗면 기어 2개 중 1개)", not over, "넘침 없음" if not over else str(over)),
+        *structure_rows(),
     ]

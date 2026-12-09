@@ -56,7 +56,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <polyline points="258.4,181.6 319.2,120.8" class="lead"/>
 <text x="323.2" y="125.3" class="t" font-size="14" text-anchor="start">배럴(공용 905 고리)</text>
 <text x="531.4" y="98.0" class="s" font-size="11" text-anchor="start">가운데 반시계 → 배럴 시계</text>
-<text x="20.0" y="470.0" class="s" font-size="11" text-anchor="start">이 수 조건: 고리 = 가운데 + 2 × 유성 → 44 = 20 + 2 × 12. 축 사이 (20 + 12) ÷ 2 = 16 mm = 2칸(윗변 4번·8번).</text>
+<text x="20.0" y="470.0" class="s" font-size="11" text-anchor="start">이 수 조건: 고리 = 가운데 + 2 × 유성 → 44 = 20 + 2 × 12. 축 사이 (20 + 12) ÷ 2 = 16 mm = 2칸(윗변 3번·7번).</text>
 <text x="20.0" y="488.0" class="s" font-size="11" text-anchor="start">유성 축이 서 있으면: 유성 = −20/12 × 가운데, 배럴 = −20/44 = -0.455 × 가운데(반대쪽, 약 2.2 분의 1).</text>
 <text x="20.0" y="506.0" class="s" font-size="11" text-anchor="start">계산(가운데 세 이 동안, 유성 둘): 가운데↔유성 겹침 최대 0.0000 mm², 유성↔고리 겹침 최대 0.0000 mm².</text>
 </svg>

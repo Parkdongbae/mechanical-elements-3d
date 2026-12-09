@@ -87,7 +87,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="20.0" y="438.0" class="s" font-size="11" text-anchor="start">이 폭 3.6 — 안쪽 끝면이 꼭짓점에서 7.45 mm, 그 면에 작은 턱 셋.</text>
 <text x="20.0" y="456.0" class="s" font-size="11" text-anchor="start">클러치: 반지름 6, 턱 3개(폭 50°, 빈자리 70°), 높이 1.5.</text>
 <text x="20.0" y="474.0" class="s" font-size="11" text-anchor="start">가운데에 두면 양쪽 턱 끝 사이가 0.85 mm 씩 떨어져요.</text>
-<text x="20.0" y="492.0" class="s" font-size="11" text-anchor="start">미끄럼판은 부시에 닿을 때까지 2.2 mm 가요 → 턱이 1.35 mm 겹쳐 물려요.</text>
+<text x="20.0" y="492.0" class="s" font-size="11" text-anchor="start">미끄럼판은 다리에 닿을 때까지 2.2 mm 가요 → 턱이 1.35 mm 겹쳐 물려요.</text>
 <text x="20.0" y="510.0" class="s" font-size="11" text-anchor="start">뽑는 자세: 기어는 뒤 받침이 바닥, 클러치는 세워서,</text>
 <text x="20.0" y="528.0" class="s" font-size="11" text-anchor="start">미끄럼판은 손잡이 앞 끝이 바닥(갈래가 위).</text>
 </svg>

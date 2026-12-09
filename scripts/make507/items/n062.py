@@ -13,7 +13,9 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 import common as CM
+import holes as H
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 62
@@ -56,9 +58,17 @@ R8 = CM.PUL_R["small"]
 BAND_R = 0.8
 RB = R16 - CM.PUL_DEPTH + BAND_R             # 벨트 가운데 반지름 15.1
 LOW = (0.0, 6 * STUD)                        # 아래 축: 틀 왼변 7번(y 48)
-UP = (0.0, 11 * STUD)                        # 위 축: 틀 왼변 12번(y 88)
+UP = (0.0, 12 * STUD)                        # 위 축: 틀 왼변 13번(y 96) — 11×15 틀은 홀수 번만 틀 면에 수직으로 뚫림(12번은 옆 구멍)
 CC = UP[1] - LOW[1]
 AX9 = 9 * STUD
+FT = H.THICK                                 # 레고 틀·빔 두께 8 (출력 부품 두께 T = 7.8 과 다름)
+# ── 조립 자리(단계 그림·겹침 검사, 틀 좌표 mm): x 오른쪽(= 아래 그림의 x), y 뒤(= 그림의 깊이 z, 앞 틀 안쪽 면 0),
+#    z 위(= 그림의 높이 y, 아랫변 구멍 줄 0). 두 틀은 짧은 변이 아래로 서고(구멍 축 y), 왼변 구멍은 아래부터 1~15번.
+FRAME = H.Frame("frame11x15", at=(0.0, -FT / 2, 0.0), i="+x", j="+z")          # 앞 틀(y −8~0)
+FRAME_B = H.Frame("frame11x15", at=(0.0, GAP + FT / 2, 0.0), i="+x", j="+z")   # 뒤 틀(y 44~52)
+FOOT_X = (0.0, 10 * STUD)                    # 아랫변 1번·11번(두 틀을 잇는 축)
+Y_FOOT_AX = (-FT - HB, -FT - HB + AX9)       # 아래 잇는 9칸 축 −12~60(앞 끝 반 부시 바깥 면부터)
+DESK = -FT / 2
 # 상자 12이 빗면 기어(어림 치수 — 실물로 맞춰 봐야 함)
 BV_Z = 12
 BV_PITCH = 6.0      # 꼭짓점 O 에서 피치 면까지(피치 반지름 6, 원뿔 45°)
@@ -72,9 +82,9 @@ Z_O = Z_M[1] + BV_BACK                       # 27.6 꼭짓점
 Z_A = (Z_O - BV_BACK, Z_O - BV_BACK + BV_LEN)    # 19.6 ~ 24.0
 Z_C = (Z_O + BV_BACK - BV_LEN, Z_O + BV_BACK)    # 31.2 ~ 35.6
 Z_R = (Z_C[1] + 0.4, Z_C[1] + 0.4 + T)       # 36.0 ~ 43.8
-FRONT_AX = (-2 * T, -2 * T + 5 * STUD)       # 2칸 빔(표시) 바깥 끝 ~ A 속: -15.6 ~ 24.4
-BACK_AX = (GAP + T + HB + T - 4 * STUD, GAP + T + HB + T)   # C 속 ~ 넷째 풀리 바깥 끝: 31.6 ~ 63.6
-Z_DRUM = (GAP + T + HB, GAP + T + HB + T)    # 넷째 풀리·위 작은 풀리 55.8 ~ 63.6
+FRONT_AX = (-2 * FT, -2 * FT + 5 * STUD)       # 2칸 빔(표시) 바깥 끝 ~ A 속: -15.6 ~ 24.4
+BACK_AX = (GAP + FT + HB + T - 4 * STUD, GAP + FT + HB + T)   # C 속 ~ 넷째 풀리 바깥 끝: 31.6 ~ 63.6
+Z_DRUM = (GAP + FT + HB, GAP + FT + HB + T)    # 넷째 풀리·위 작은 풀리 55.8 ~ 63.6
 RS = R8 - CM.PUL_DEPTH + BAND_R             # 작은 풀리 벨트 반지름 7.1
 K2 = RS / RB                                 # 작은 벨트 빠르기 비 0.47
 AX11 = 11 * STUD
@@ -86,7 +96,7 @@ HOLE_Z = T + (Z_R[0] - Z_O)                  # 뽑는 자세에서 구멍 가운
 AXPIN_AX = 7.8                               # 축 핀의 축 쪽 길이(어림)
 # 위 축: 901 큰 것 셋(L·M·R 위)
 Z_U = [Z_L, Z_M, (Z_M[1] + 16.0, Z_M[1] + 16.0 + T)]     # 셋째는 부시 둘(16) 뒤 35.6 ~ 43.4
-UP_AX = (-2 * T, -2 * T + AX11)              # 손잡이 2칸 빔 ~ 끝 반 부시: -15.6 ~ 72.4
+UP_AX = (-2 * FT, -2 * FT + AX11)              # 손잡이 2칸 빔 ~ 끝 반 부시: -15.6 ~ 72.4
 STATES = [("M", "큰 벨트 M · 작은 벨트 열린 것", Z_M), ("R", "큰 벨트 R · 열린 것(뺌)", Z_R), ("X", "큰 벨트 R · 엇걸이(더함)", Z_R)]
 
 
@@ -168,8 +178,8 @@ GUIDE = dict(
           ("gear12_bevel", 3, "A·P·C"), ("axle_pin_free", 1, "유성 P 의 축"), ("beam2", 2, "손잡이 팔·표시 팔"), ("pin3", 2, "손잡이·표시"),
           ("band_yellow", 2, "큰 벨트·작은 벨트")],
     steps=[
-        "11×15 틀(하늘색) 두 개를 짧은 변이 아래로 가게 세워 44 mm 떨어지게 마주 놓고, 아랫변 1번·11번을 9칸 축으로 이어요. 축마다 두 틀 사이에 부시 5개 + 반 부시 1개, 바깥 양 끝에 반 부시.",
-        "위 축(틀 왼변 12번): 11칸 축을 2칸 빔(손잡이) → 앞 틀 → 반 부시 → 901 큰 둘 → 부시 둘 → 901 큰 하나 → 뒤 틀 → 반 부시 → 901 작은 것 → 반 부시 차례로 꿰어요.",
+        "11×15 틀(하늘색) 두 개를 짧은 변이 아래로 가게 세워 44 mm 떨어지게 마주 놓고, 아랫변 1번·11번을 9칸 축으로 이어요(두 틀이 묶여 바닥이 넓어지니 넘어지지 않아요. 왼변 구멍은 아래부터 1~15번, 홀수 번만 앞뒤로 뚫림). 축마다 두 틀 사이에 부시 5개 + 반 부시 1개, 바깥 양 끝에 반 부시.",
+        "위 축(틀 왼변 13번, 아래 축보다 6칸 위): 11칸 축을 2칸 빔(손잡이) → 앞 틀 → 반 부시 → 901 큰 둘 → 부시 둘 → 901 큰 하나 → 뒤 틀 → 반 부시 → 901 작은 것 → 반 부시 차례로 꿰어요.",
         "앞 아래 축(틀 왼변 7번): 061 과 같아요 — 5칸 축에 2칸 빔(표시) → 앞 틀 → 반 부시 → 헐거운 큰 풀리 L(060 출력) → 901 큰 M → 12이 빗면 기어 A.",
         "뒤 아래 축: 4칸 축에 빗면 기어 C → 운반 풀리 R(061 출력, 팔이 앞) → 뒤 틀 → 반 부시 → 901 큰 것(넷째 풀리). R 팔의 축 핀에 빗면 기어 P 를 끼워 A·C 와 물려요.",
         "큰 벨트(노랑 고무줄)를 M 에, 작은 벨트를 위 작은 풀리 ↔ 넷째 풀리에 열린 채 걸고 10 바퀴 돌려 표시를 세요. 큰 벨트를 R 로 옮겨 다시 세고, 작은 벨트를 8 자로 꼬아(엇걸이) 다시 세요.",
@@ -287,7 +297,7 @@ def front(f, ox, oy, s, title):
         f.lego(g, "beam2", 0.85)
         f.pin(pts[1][0], pts[1][1], "pin3")
         f.label(pts[1][0], pts[1][1], pts[1][0] + 24, cy + 6, nm, "start")
-    f.label(UP[0] + R16 * 0.7, UP[1] + R16 * 0.7, 34, UP[1] - 14, "위 축(12번): 901 큰 셋 + 작은 것", "start")
+    f.label(UP[0] + R16 * 0.7, UP[1] + R16 * 0.7, 34, UP[1] - 14, "위 축(13번): 901 큰 셋 + 작은 것", "start")
     f.label(LOW[0] + R16 * 0.7, LOW[1] - R16 * 0.7, 30, LOW[1] - 22, "아래 축(7번)", "start")
     f.arc_arrow(UP[0], UP[1], R16 + 5, 150, 60)
     X, _ = f.xy(40, 0)
@@ -349,6 +359,123 @@ def draw():
     return out
 
 
+
+# ═════════════ 조립 자리의 입체(단계 그림·겹침 검사) ═════════════
+_TO_FRONT = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]   # 뽑는 자세(축 z, 앞면 z = T 쪽) → 틀(축 y, 뽑는 자세 앞면이 −y 쪽): 돌림
+
+
+def loose_pulley():
+    """060 헐거운 큰 풀리(빌려 씀)와 같은 모양"""
+    return CM.cross_section(CM.pulley_profile(R16)).revolve(160) - CM.prism(P.round_hole(), -1, T + 1)
+
+
+def pulley_at(kind, z, yy):
+    """도르래(축 y): kind "big"·"small"(901) / "loose"(060) / "carrier"(061 운반 풀리, 팔이 앞·위), 높이 z, y 구간 yy"""
+    if kind == "carrier":
+        return carrier_solid().transform(CM.mat(_TO_FRONT, (0.0, yy[1], z)))
+    m = loose_pulley() if kind == "loose" else CM.pulley(kind)
+    return m.transform(CM.mat(_TO_FRONT, (0.0, yy[1], z)))
+
+
+def inserts():
+    one = [("아래 잇는 축 왼쪽", ("아랫변", 1), "y"), ("아래 잇는 축 오른쪽", ("아랫변", 11), "y"),
+           ("아래 축", ("왼변", 7), "y"), ("위 축", ("왼변", 13), "y")]
+    return [(FRAME, "앞 틀 ", one), (FRAME_B, "뒤 틀 ", one)]
+
+
+def holes_row():
+    bad, n = [], 0
+    for F, tag, lst in inserts():
+        bad += [tag + b for b in F.check(lst)]
+        n += len(lst)
+    return ("두 틀 모두 축을 앞뒤로 뚫린 구멍에만 꽂음(holes.py)", not bad, "; ".join(bad) if bad else f"{n}곳 모두 맞음(왼변 7·13번, 아랫변 1·11번)")
+
+
+def _yc(x, z, yy, r=None, r_in=None):
+    p0, p1 = (x, yy[0], z), (x, yy[1], z)
+    if r is None:
+        return S.axle(p0, p1)
+    return S.tube(p0, p1, r, r_in) if r_in else S.cylinder(p0, p1, r)
+
+
+def _beam2(z):
+    yy = (-2 * FT, -FT)
+    b = S.box((-4.0, yy[0], z - 3.6), (STUD + 4.0, yy[1], z + 3.6))
+    return b - _yc(0.0, z, (yy[0] - 1, yy[1] + 1), 2.4) - _yc(STUD, z, (yy[0] - 1, yy[1] + 1), 2.45)
+
+
+BV_Y_A = (Z_A[0], Z_A[0] + 4.0)                 # 12이 빗면 기어(상자 6589: 두께 4, 원뿔 이가 한쪽) — 뒷면에서
+BV_Y_C = (Z_C[1] - 4.0, Z_C[1])
+P_Z = (LOW[1] + BV_BACK - 4.0, LOW[1] + BV_BACK)  # 유성 P: 뒷면이 아래 축에서 8 위, 이가 아래로
+PIN_Z = (LOW[1] + ARM_R[0] - 8.0, LOW[1] + ARM_R[0] + 8.0)   # 축 핀: 핀 쪽(위)이 팔 구멍 속, 축 쪽(아래)에 P
+Y_HB_BACK = (GAP + FT, GAP + FT + HB)           # 뒤 틀 바깥 반 부시 52~56
+Y_UBUSH = (Z_M[1], Z_M[1] + 2 * FT)             # 위 축 부시 둘 19.6~35.6
+
+
+def _foot_solids():
+    out = []
+    for x in FOOT_X:
+        out += [(f"아래 잇는 축 x{x:.0f}", _yc(x, 0.0, Y_FOOT_AX)),
+                (f"잇는 축 반 부시 앞 x{x:.0f}", _yc(x, 0.0, (-FT - HB, -FT), 3.6, 2.45)),
+                (f"잇는 축 부시 다섯 x{x:.0f}", _yc(x, 0.0, (0.0, 5 * FT), 3.6, 2.45)),
+                (f"잇는 축 반 부시 안 x{x:.0f}", _yc(x, 0.0, (5 * FT, GAP), 3.6, 2.45)),
+                (f"잇는 축 반 부시 뒤 x{x:.0f}", _yc(x, 0.0, Y_HB_BACK, 3.6, 2.45))]
+    return out
+
+
+def _lower_common():
+    cy = LOW[1]
+    return [("앞 아래 축", _yc(0.0, cy, FRONT_AX)), ("뒤 아래 축", _yc(0.0, cy, BACK_AX)),
+            ("아래 2칸 빔", _beam2(cy)), ("아래 3칸 핀", _yc(STUD, cy, (-2 * FT - 2 * STUD, -FT), 2.4)),
+            ("아래 반 부시 앞", _yc(0.0, cy, (0.0, HB), 3.6, 2.45)), ("아래 반 부시 뒤", _yc(0.0, cy, Y_HB_BACK, 3.6, 2.45)),
+            ("L 헐거운 풀리", pulley_at("loose", cy, Z_L)), ("M 901 큰", pulley_at("big", cy, Z_M)),
+            ("A 빗면 기어", _yc(0.0, cy, BV_Y_A, BV_TIP, 2.45)), ("C 빗면 기어", _yc(0.0, cy, BV_Y_C, BV_TIP, 2.45)),
+            ("R 운반 풀리", pulley_at("carrier", cy, Z_R)),
+            ("축 핀", S.cylinder((0.0, Z_O, PIN_Z[0]), (0.0, Z_O, PIN_Z[1]), 2.4)),
+            ("P 빗면 기어", S.tube((0.0, Z_O, P_Z[0]), (0.0, Z_O, P_Z[1]), BV_TIP, 2.45))]
+
+
+def _upper_common(ax_y):
+    uy = UP[1]
+    out = [("위 축", _yc(0.0, uy, ax_y)), ("위 2칸 빔", _beam2(uy)), ("위 3칸 핀", _yc(STUD, uy, (-2 * FT - 2 * STUD, -FT), 2.4)),
+           ("위 반 부시 앞", _yc(0.0, uy, (0.0, HB), 3.6, 2.45)), ("위 부시 둘", _yc(0.0, uy, Y_UBUSH, 3.6, 2.45)),
+           ("위 반 부시 뒤", _yc(0.0, uy, Y_HB_BACK, 3.6, 2.45))]
+    out += [(f"위 901 큰 {k + 1}", pulley_at("big", uy, zz)) for k, zz in enumerate(Z_U)]
+    return out
+
+
+# 십자 구멍(축과 겹쳐 보임)·이 물림·핀 구멍 짝은 뺀다
+ALLOWED = {("앞 아래 축", "M 901 큰"), ("앞 아래 축", "A 빗면 기어"), ("앞 아래 축", "아래 2칸 빔"), ("뒤 아래 축", "C 빗면 기어"),
+           ("A 빗면 기어", "P 빗면 기어"), ("C 빗면 기어", "P 빗면 기어"), ("축 핀", "P 빗면 기어"), ("위 축", "위 2칸 빔"),
+           ("뒤 아래 축", "제동 북"), ("뒤 아래 축", "넷째 풀리"), ("위 축", "위 901 작은")}
+
+
+def overlaps():
+    sol = solids()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a, b) in ALLOWED or (b, a) in ALLOWED or ("위 축" in (a, b) and "위 901 큰" in a + b):
+                continue
+            v, hit = S.overlap(ma, mb)
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.1f}")
+    return bad, worst, n
+
+
+@lru_cache(None)
+def solids():
+    out = [("앞 틀", S.frame(FRAME)), ("뒤 틀", S.frame(FRAME_B))] + _foot_solids() + _lower_common() + _upper_common(UP_AX)
+    uy = UP[1]
+    out += [("넷째 풀리", pulley_at("big", LOW[1], Z_DRUM)), ("위 901 작은", pulley_at("small", uy, Z_DRUM)),
+            ("위 반 부시 끝", _yc(0.0, uy, (Z_DRUM[1], Z_DRUM[1] + HB), 3.6, 2.45))]
+    return out
+
+
 # ═════════════ 검사 ═════════════
 @lru_cache(None)
 def check():
@@ -369,7 +496,7 @@ def check():
     grip_A = FRONT_AX[1] - Z_A[0]
     grip_C = Z_C[1] - BACK_AX[0]
     up_len = UP_AX[1] - UP_AX[0]
-    up_need = 2 * T + GAP + T + HB + T + HB
+    up_need = 2 * FT + GAP + FT + HB + T + HB
     upper_off = max(abs(sum(u) / 2 - sum(l) / 2) for u, l in zip(Z_U, (Z_L, Z_M, Z_R)))
     ang = math.degrees(math.atan(upper_off / CC))
     # 엇걸이 두 가닥이 엇갈리는 각(앞에서 본 모습)
@@ -378,9 +505,16 @@ def check():
     arm_up = UP[1] - LOW[1] - R16 - ARM_R[1]
     p4_up = UP[1] - LOW[1] - R16 - R8
     on_grid = all(c[0] == 0 and c[1] % STUD == 0 and 0 < c[1] < 14 * STUD for c in (UP, LOW))
+    bad_ov, worst_ov, nov = overlaps()
+    lows = [m.bounding_box()[2] for nm, m in solids() if "틀" not in nm]
     used = dict(frame11x15=2, axle11=1, axle9=2, axle5=1, axle4=1, bush=12, half_bush=11, gear12_bevel=3, axle_pin_free=1, beam2=2, pin3=2, band_yellow=2)
     over = [k for k, n in used.items() if n > LC.LEGO[k][2]]
     return [
+        holes_row(),
+        ("레고·출력 부품끼리 겹치지 않음", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.2f} mm³(빗면 기어·십자 구멍 짝은 뺌, 틀은 실제 방향 구멍만 뚫음)"),
+        ("서 있음: 두 틀이 아래 잇는 축 둘로 묶여 바닥이 넓음, 다른 부품은 책상에 안 닿음", min(lows) > DESK,
+         f"바닥(두 틀 아랫변) 앞뒤 {GAP + 2 * FT:.0f} mm × 좌우 {FOOT_X[1] + FT:.0f} mm, 가장 낮은 부품 z {min(lows):.1f} > 책상 {DESK:.0f}"),
         ("차동 관계", True, f"A·P·C 모두 {BV_Z}이 빗면 → 늘 A 각 + C 각 = 2 × R 각. C 는 넷째 풀리와 한 몸, 작은 벨트 비 k = {RS:.1f} ÷ {RB:.1f} = {K2:.3f}"),
         ("큰 벨트 M — 단순", abs(aM - 1) < 1e-9, f"아래 축 {aM:.2f}, C {cM:+.3f}, R 은 헐겁게 (1 + {K2:.2f}) ÷ 2 = {pM:.3f} 바퀴로 따라 돎"),
         ("큰 벨트 R · 열린 것 — 뺌", abs(aR - (2 - K2)) < 1e-9 and aR < 2, f"R {pR:.0f}, C {cR:+.3f} → 아래 축 = 2 − {K2:.3f} = {aR:.3f} 바퀴(책 그림 비 1 : 2 이면 1.5)"),
@@ -389,11 +523,11 @@ def check():
         ("운반 풀리 팔이 다른 부품에 닿지 않음", arm_m >= 1.5 and arm_bev >= 2.0, f"팔 ~ M 앞면 {arm_m:.1f} mm, ~ A·C 이끝 {arm_bev:.1f} mm"),
         ("축 끝이 P 의 축에 닿지 않음", tipA >= 0.5 and tipC >= 0.5, f"앞 축 끝 ~ P 축 {tipA:.1f} mm, 뒤 축 끝 ~ P 축 {tipC:.1f} mm"),
         ("축이 기어에 들어간 길이", grip_A >= 4 and grip_C >= 3.5, f"5칸 축이 A 속 {grip_A:.1f} mm, 4칸 축이 C 속 {grip_C:.1f} mm"),
-        ("위 축 11칸 길이", up_need <= up_len, f"2칸 빔 7.8 + 앞 틀 7.8 + 사이 {GAP:.0f} + 뒤 틀 7.8 + 반 부시 4 + 작은 풀리 7.8 + 반 부시 4 = {up_need:.1f} ≤ {up_len:.0f}"),
+        ("위 축 11칸 길이", up_need <= up_len, f"2칸 빔 8 + 앞 틀 8 + 사이 {GAP:.0f} + 뒤 틀 8 + 반 부시 4 + 작은 풀리 7.8 + 반 부시 4 = {up_need:.1f} ≤ {up_len:.0f}"),
         ("벨트가 홈 면에서 벗어나는 각", ang < 1.0, f"큰 벨트: 위 셋째 도르래와 R 홈 어긋남 {upper_off:.1f} mm → {ang:.2f}°. 작은 벨트: 위 작은 풀리와 넷째 풀리 z 같음({sum(Z_DRUM) / 2:.1f}) → 0°(엇걸이는 고무줄이 꼬여 가닥이 엇갈림)"),
         ("큰 벨트 길이와 늘어남", lb / loop < 2.2, f"{lb:.0f} mm, 노랑 고무줄 둘레 {loop:.0f} 의 {lb / loop:.2f}배"),
         ("작은 벨트 길이", lo_ / loop < 2.2 and lx / loop < 2.2, f"열린 것 {lo_:.0f} mm({lo_ / loop:.2f}배), 엇걸이 {lx:.0f} mm({lx / loop:.2f}배) — 같은 고무줄로 둘 다 팽팽. 엇걸이 두 가닥이 {cross_ang:.0f}° 로 엇갈림"),
-        ("앞에서 겹침 없음", arm_up >= 4 and p4_up >= 4 and UP[1] + R16 <= 14 * STUD - 3.6 - 3, f"R 팔 끝 ~ 위 도르래 {arm_up:.0f} mm, 넷째 풀리 ~ 위 작은 풀리 {p4_up:.0f} mm, 위 도르래 꼭대기 {UP[1] + R16:.0f} ≤ {14 * STUD - 3.6:.1f}"),
-        ("축 자리가 레고 구멍 위", on_grid, f"아래 축 (0, {LOW[1]:.0f}) = 틀 왼변 7번, 위 축 (0, {UP[1]:.0f}) = 12번"),
+        ("앞에서 겹침 없음", arm_up >= 4 and p4_up >= 4 and UP[1] + R16 <= 14 * STUD + 4, f"R 팔 끝 ~ 위 도르래 {arm_up:.0f} mm, 넷째 풀리 ~ 위 작은 풀리 {p4_up:.0f} mm, 위 도르래 꼭대기 {UP[1] + R16:.0f} ≤ 틀 윗변 바깥 {14 * STUD + 4:.0f}(도르래는 두 틀 사이)"),
+        ("축 자리가 레고 구멍 위", on_grid, f"아래 축 (0, {LOW[1]:.0f}) = 틀 왼변 7번, 위 축 (0, {UP[1]:.0f}) = 13번(둘 다 앞뒤로 뚫린 홀수 번)"),
         ("상자 수량 안", not over, ", ".join(f"{k} {n}/{LC.LEGO[k][2]}" for k, n in used.items())),
     ]

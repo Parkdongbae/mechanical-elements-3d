@@ -3,21 +3,30 @@
 # 기어 B(20이)를, P3 는 속 빈 축 1 을 다시 감싼 속 빈 축 2 의 기어 C(28이)를 돌린다. 세 축이 한 자리에 겹쳐 따로 돈다.
 # 아래 축의 기어 A′(36)·B′(28)·C′(20)이 저마다 물려, 벨트 자리에 따라 아래 축이 1/3 · 5/7 · 7/5 빠르기로 돈다.
 # 설계표: docs/mm507-sheets/058.md (14:24 · 19:19 · 24:14, 속도비 0.583 · 1 · 1.714). 여기서는 상자의 12·20·28·36이로
-# 12:36 · 20:28 · 28:20 (축 사이 모두 24 = 3칸). 7×11 틀 두 개를 세워 마주 놓고 왼변 4번(아래 축)·7번(주축)·11번(드럼).
+# 12:36 · 20:28 · 28:20 (축 사이 모두 24 = 3칸).
+# 틀 구멍(holes.py, Studio 자료 39794): 세운 7×11 틀에서 앞뒤로 뚫린 구멍은 네 변의 홀수 번뿐이다. 아래 축과 주축은 3칸(홀수 칸) 떨어져
+#   한 변에서 둘 다 홀수 번일 수 없다(전에는 왼변 4번 = 옆 구멍). 그래서 틀마다 안쪽 면에 11칸 빔을 세로로 대어 아랫변 3번에 핀으로 달고,
+#   세 축을 그 빔의 4번(아래 축)·7번(주축)·11번(드럼, 틀 윗변 3번과 겹침)에 꿴다. 아래 축·주축은 틀 빈칸을 지나고,
+#   드럼 축은 틀 윗변 3번까지 지나 빔이 돌지 않게 잡는다. 두 틀이 세 축으로 이어져 아랫변 둘로 서므로 발은 따로 달지 않는다.
+# 좌표: 2D 그림은 틀 정면(x 가로, y 세로). 입체(단계 그림·겹침 검사)는 틀 좌표 x 오른쪽, y 뒤(앞 = −y), z 위 = 2D 의 y, y = 축 방향 자리 z.
+#   층(y): 앞 틀 [−16, −8] → 앞 빔 [−8, 0] → 기어·풀리 [0, GAP] → 뒤 빔 [GAP, GAP + 8] → 뒤 틀 [GAP + 8, GAP + 16]
 # 출력: 드럼(홈 넷), 풀리 L(둥근 구멍), 풀리 P1(십자), 풀리 P2(육각 구멍), 속 빈 축 1(20이 기어 B + 관 + 육각 끝),
 #       속 빈 축 2(28이 기어 C + 풀리 P3, 구멍 Ø11.1).
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 58
 NAME = "세 단 속도 기어"
 
-XC = -24.0
-YL, YM, YU = 24.0, 48.0, 80.0      # 아래 축(왼변 4번), 주축(7번), 드럼 축(11번)
+XC = -24.0                         # 틀 왼변(2D)
+XA = XC + 2 * STUD                 # 세 축 줄 x −8 = 틀 아랫변·윗변 3번, 세로 11칸 빔
+YL, YM, YU = 24.0, 48.0, 80.0      # 아래 축(빔 4번), 주축(빔 7번), 드럼 축(빔 11번 = 틀 윗변 3번)
 CC = YU - YM
 GD = YM - YL                       # 24
 PAIRS = {"A": (12, 36), "B": (20, 28), "C": (28, 20)}   # (주축 쪽, 아래 축 쪽)
@@ -46,6 +55,17 @@ Z_A, Z_B, Z_C, Z_P3, Z_P2, Z_P1, Z_L = (_z(k) for k in range(7))
 Z_HB = (Z_L[1] + G, Z_L[1] + G + 4.0)
 GAP = math.ceil(Z_HB[1] + 1.0)
 HEX_Z = (Z_P2[0] - 0.2, Z_P2[1] - 0.2)      # 속 빈 축 1 의 육각 끝(풀리 P2 속)
+FT = H.THICK                                 # 레고 틀·빔 두께 8
+FR_F = H.Frame("frame7x11", at=(XC, -FT - FT / 2, 0.0), i="+x", j="+z")        # 앞 틀(y −16~−8)
+FR_B = H.Frame("frame7x11", at=(XC, GAP + FT + FT / 2, 0.0), i="+x", j="+z")   # 뒤 틀
+Y_BM = [(-FT, 0.0), (GAP, GAP + FT)]         # 앞·뒤 세로 11칸 빔
+AX_MAIN = (-2 * FT, -2 * FT + 11 * STUD)     # 11칸 축: 앞 부시 → 앞 빔 → … → 반 부시 → 뒤 빔
+AX_LOW = (-3 * FT, -3 * FT + 12 * STUD)      # 12칸 축: 2칸 빔 → 앞 부시 → 앞 빔 → 36·28·20이 → 부시 넷 + 반 부시 → 뒤 빔
+AX_DRUM = (-3 * FT, -3 * FT + 12 * STUD)     # 12칸 축: 20이 손잡이 → 앞 틀 윗변 3번 → 앞 빔 → 부시 셋 → 드럼 → 반 부시 → 뒤 빔
+Y_FBUSH = (-2 * FT, -FT)                     # 앞 부시(앞 틀 빈칸 안)
+Y_FRONT = (-3 * FT, -2 * FT)                 # 2칸 빔(빠르기 표시)·20이 손잡이(앞 틀 앞)
+LOW_SP = [("bush", (Z_C[1] + 8 * k, Z_C[1] + 8 * k + 8)) for k in range(4)] + [("half_bush", (Z_C[1] + 32, Z_C[1] + 36))]
+DRUM_SP = [("bush", (G + 8 * k, G + 8 * k + 8)) for k in range(3)] + [("half_bush", (Z_L[1] + G, Z_L[1] + G + 4))]
 
 
 def pulley_prof(z0=0.0, n=1):
@@ -121,15 +141,19 @@ GUIDE = dict(
     principle="위 드럼이 고무줄 벨트로 아래 풀리 하나를 돌려요. 아래 풀리 넷 가운데 P1 은 주축, P2 는 주축을 감싼 속 빈 축 1, P3 는 그것을 다시 감싼 속 빈 축 2 에 붙어 있어서, "
               "세 축이 한 자리에 겹쳐 있지만 저마다 따로 돌아요. 축마다 끝에 크기가 다른 기어(12·20·28이)가 있어 아래 축의 기어(36·28·20이)를 돌리므로, "
               "벨트를 옮겨 걸면 아래 축이 세 가지 빠르기(1/3 · 5/7 · 7/5)로 돌아요. 맨 뒤 풀리 L 에 걸면 헛돌아 아래 축이 멈춰요.",
-    lego=[("frame7x11", 2, "양쪽 받침(세움)"), ("axle12", 2, "드럼 축 · 아래 축"), ("axle11", 1, "주축"), ("gear12", 1, "기어 A(주축)"),
-          ("gear36", 1, "A′(아래 축)"), ("gear28", 1, "B′(아래 축)"), ("gear20", 2, "C′(아래 축) · 손잡이"), ("bush", 6), ("half_bush", 4),
-          ("beam2", 1, "빠르기 표시"), ("band_yellow", 1, "벨트")],
+    lego=[("frame7x11", 2, "양쪽 받침(세움)"), ("beam11", 2, "세 축 받침(틀 안쪽에 세로로)"), ("pin", 2, "빔 ↔ 틀 아랫변 3번"),
+          ("axle12", 2, "드럼 축 · 아래 축"), ("axle11", 1, "주축"), ("gear12", 1, "기어 A(주축)"),
+          ("gear36", 1, "A′(아래 축)"), ("gear28", 1, "B′(아래 축)"), ("gear20", 2, "C′(아래 축) · 손잡이"), ("bush", 9, "앞 2 · 아래 축 띄우개 4 · 드럼 띄우개 3"),
+          ("half_bush", 3), ("beam2", 1, "빠르기 표시"), ("band_yellow", 1, "벨트")],
     steps=[
-        f"7×11 틀(자홍) 두 개를 짧은 변이 아래로 가게 세워 {GAP} mm 떨어지게 마주 놓아요. 틀마다 왼변(아래에서 셈) 4번 = 아래 축, 7번 = 주축, 11번 = 드럼 축이에요.",
-        "속 빈 축 2(28이 기어 + 풀리 P3)를 속 빈 축 1 의 관에 기어끼리 마주 보게 끼우고, 속 빈 축 1 의 육각 끝에 풀리 P2 를 꽉 끼워요. 이제 세 조각이 한 묶음이에요.",
-        "11칸 축(노랑, 주축)을 앞 틀 7번 → 12이 기어 A → 묶음(기어 B 가 앞) → 풀리 P1(십자) → 헐거운 풀리 L → 반 부시 → 뒤 틀 7번으로 꿰어요. 틀 바깥 양쪽에 부시를 끼워요.",
-        "12칸 축(빨강, 아래 축)을 앞 틀 4번 → 36이 → 28이 → 20이 기어를 차례로(각각 A·B·C 와 같은 줄) → 뒤 틀 4번으로 꿰어요. 앞 끝에 부시와 2칸 빔(빠르기 표시). "
-        "다른 12칸 축은 11번에 드럼(홈 넷이 P3·P2·P1·L 과 같은 줄)을 꿰고 앞 끝에 부시와 20이 기어(손잡이)를 끼워요.",
+        "7×11 틀(자홍)을 짧은 변이 아래로 가게 세워 앞 틀로 써요. 아랫변·윗변 구멍은 왼쪽부터 1~7번이에요. 아랫변 3번에 핀(검정)을 꽂고, 11칸 빔(자홍)을 틀 뒤(안쪽)에 세로로 대어 "
+        "1번 구멍을 끼워요. 빔 구멍은 아래부터 1~11번이고, 11번이 틀 윗변 3번과 겹쳐요. 빔 4번 = 아래 축, 7번 = 주축, 11번 = 드럼 축이에요.",
+        "11칸 축(노랑, 주축)에 부시를 끼워 앞 틀 빈칸으로 빔 7번에 꽂아요. 12칸 축(빨강, 아래 축)에 2칸 빔(빠르기 표시)·부시를 끼워 빔 4번에, "
+        "다른 12칸 축(드럼 축)에 20이 기어(손잡이)를 끼워 틀 윗변 3번 → 빔 11번에 꽂아요.",
+        "주축에 12이 기어 A, 아래 축에 36이 기어를 끼워 물려요. 속 빈 축 1(기어 B 가 앞)을 주축에, 28이 기어를 아래 축에 끼워요. "
+        "속 빈 축 2(28이 기어 + 풀리 P3)를 속 빈 축 1 의 관에, 20이 기어를 아래 축에 끼우고, 속 빈 축 1 의 육각 끝에 풀리 P2 를 꽉 끼워요.",
+        f"주축에 풀리 P1(십자) → 헐거운 풀리 L → 반 부시, 아래 축에 부시 넷 → 반 부시, 드럼 축에 부시 셋 → 드럼(홈 넷이 P3·P2·P1·L 과 같은 줄) → 반 부시를 끼워요. "
+        f"뒤 빔을 세 축 끝에 끼우고 아랫변 3번 핀으로 뒤 틀을 달아요(두 빔 안쪽 면 사이 {GAP} mm).",
         "노랑 고무줄을 드럼 홈과 바로 아래 풀리 홈에 걸어요. 손잡이를 멈춘 채 벨트를 L → P1 → P2 → P3 로 옮겨 걸며, 손잡이 한 바퀴에 아래 축이 몇 바퀴 도는지 세어요.",
     ],
     ask=["벨트가 P1, P2, P3 에 있을 때 손잡이 7바퀴에 아래 축은 각각 몇 바퀴 돌까요? 어느 자리가 가장 빠를까요?",
@@ -140,7 +164,8 @@ GUIDE = dict(
     simplify=["책의 납작한 가죽 벨트 대신 상자의 노랑 고무줄을 쓰고, 풀리마다 얕은 45° 홈을 냈어요. 드럼도 넓은 통 대신 홈 넷이 붙은 통이에요.",
               "기어는 상자 기어로 12:36 · 20:28 · 28:20 이에요(책은 14:24 · 19:19 · 24:14). 그래서 빠르기가 1/3 · 5/7 · 7/5(책은 0.58 · 1 · 1.71)예요.",
               "속 빈 축 1 의 기어 B 와 풀리 P2 사이로 속 빈 축 2 를 꿰어야 해서, 풀리 P2 를 따로 뽑아 육각 끝에 끼우게 했어요(책은 한 몸).",
-              "벨트 옮기는 장치는 책 그림에 없어서 손잡이를 멈추고 손으로 옮겨 걸어요. 축받이는 7×11 틀 두 개로 했어요."],
+              "벨트 옮기는 장치는 책 그림에 없어서 손잡이를 멈추고 손으로 옮겨 걸어요. 축받이는 7×11 틀 두 개로 했어요.",
+              "두 기어 축이 3칸 떨어져 틀 한 변의 앞뒤 구멍(홀수 번)에 함께 꽂을 수 없어서, 틀마다 안쪽에 11칸 빔을 세로로 대어 세 축을 그 빔에 꿰었어요."],
 )
 
 
@@ -189,6 +214,101 @@ def _side_prof(prof, z0, flip, yc):
     return Polygon(up + dn).buffer(0)
 
 
+# ═════════════ 입체(틀 좌표) — 틀 구멍 방향·겹침·서 있음 검사, 단계 그림 ═════════════
+M_AX = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]         # 뽑는 자세 (u, v, w) → 틀 좌표 (u, w, −v): 뽑을 때 바닥(w = 0)이 앞
+
+
+def on_axle(m, y0, z):
+    """세운 자세로 만든 입체(축 = w)를 축 줄 (XA, ·, z) 에, 바닥이 y0 에 오게"""
+    return m.transform(CM.mat(M_AX, (XA, y0, z)))
+
+
+def printed_at(name):
+    """출력 부품의 조립 자리(틀 좌표)"""
+    return {"drum": lambda: on_axle(drum_solid(), Z_P3[0], YU),
+            "loose": lambda: on_axle(pulley_solid("round"), Z_L[0], YM),
+            "p1": lambda: on_axle(pulley_solid("cross"), Z_P1[0], YM),
+            "p2": lambda: on_axle(pulley_solid("hex"), Z_P2[0], YM),
+            "sleeve1": lambda: on_axle(sleeve1_solid(), Z_B[0], YM),
+            "sleeve2": lambda: on_axle(sleeve2_solid(), Z_C[0], YM)}[name]()
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향) — (틀, …)"""
+    return [("앞 틀 빔 핀", ("아랫변", 3), "y"), ("앞 틀 드럼 축", ("윗변", 3), "y")], \
+           [("뒤 틀 빔 핀", ("아랫변", 3), "y"), ("뒤 틀 드럼 축 끝", ("윗변", 3), "y")]
+
+
+def _beam_z(y0):
+    """세로 11칸 빔(구멍 축 y): 구멍 (XA, ·, 0) ~ (XA, ·, 80), y0~y0+8"""
+    m = S.box((XA - 3.6, y0, -3.6), (XA + 3.6, y0 + FT, 10 * STUD + 3.6))
+    for k in range(11):
+        m = m - S.cylinder((XA, y0 - 1, k * STUD), (XA, y0 + FT + 1, k * STUD), 2.45)
+    return m
+
+
+def _gear_tube(z_axis, y01, teeth):
+    """상자 기어 어림: 이뿌리 원기둥(모듈 1)"""
+    return S.tube((XA, y01[0], z_axis), (XA, y01[1], z_axis), teeth / 2 - 1.25)
+
+
+@lru_cache(None)
+def solids():
+    out = [("앞 틀", S.frame(FR_F)), ("뒤 틀", S.frame(FR_B)), ("앞 빔", _beam_z(Y_BM[0][0])), ("뒤 빔", _beam_z(Y_BM[1][0]))]
+    out += [("앞 빔 핀", S.cylinder((XA, -FT - T, 0), (XA, -FT + T, 0), 2.4)), ("뒤 빔 핀", S.cylinder((XA, GAP + FT - T, 0), (XA, GAP + FT + T, 0), 2.4))]
+    out += [("주축", S.axle((XA, AX_MAIN[0], YM), (XA, AX_MAIN[1], YM))), ("아래 축", S.axle((XA, AX_LOW[0], YL), (XA, AX_LOW[1], YL))),
+            ("드럼 축", S.axle((XA, AX_DRUM[0], YU), (XA, AX_DRUM[1], YU)))]
+    out += [("주축 앞 부시", S.tube((XA, Y_FBUSH[0], YM), (XA, Y_FBUSH[1], YM), 3.6)),
+            ("아래 축 앞 부시", S.tube((XA, Y_FBUSH[0], YL), (XA, Y_FBUSH[1], YL), 3.6)),
+            ("2칸 빔", S.box((XA - 3.6, Y_FRONT[0], YL - 3.6), (XA + 3.6, Y_FRONT[1], YL + STUD + 3.6)) -
+             S.cylinder((XA, Y_FRONT[0] - 1, YL), (XA, Y_FRONT[1] + 1, YL), 2.45)),
+            ("20이 손잡이", S.tube((XA, Y_FRONT[0], YU), (XA, Y_FRONT[1], YU), 10.4))]
+    out += [("12이 기어 A", _gear_tube(YM, Z_A, 12)), ("36이 기어", _gear_tube(YL, Z_A, 36)), ("28이 기어", _gear_tube(YL, Z_B, 28)),
+            ("20이 기어", _gear_tube(YL, Z_C, 20))]
+    out += [(f"아래 축 {k} y{a:.0f}", S.tube((XA, a, YL), (XA, b, YL), 3.6)) for k, (a, b) in LOW_SP]
+    out += [(f"드럼 축 {k} y{a:.0f}", S.tube((XA, a, YU), (XA, b, YU), 3.6)) for k, (a, b) in DRUM_SP]
+    out += [("주축 반 부시", S.tube((XA, Z_HB[0], YM), (XA, Z_HB[1], YM), 3.6))]
+    out += [(nm, printed_at(k)) for k, nm in (("drum", "드럼"), ("loose", "풀리 L"), ("p1", "풀리 P1"), ("p2", "풀리 P2"),
+                                               ("sleeve1", "속 빈 축 1"), ("sleeve2", "속 빈 축 2"))]
+    return out
+
+
+ALLOWED = {("주축", "풀리 P1"), ("드럼 축", "드럼")}     # 십자 구멍(축 어림 원기둥이 구멍 모서리에 걸림)
+
+
+def overlaps():
+    sol = solids()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                continue
+            v, hit = S.overlap(ma, mb)
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f} mm³")
+    return bad, worst, n
+
+
+def standing():
+    """무게 중심(모든 입체를 같은 밀도로)이 두 틀 아랫변이 책상에 닿는 넓이 안에 있는지 — (여유 mm, 무게 중심)"""
+    import trimesh
+    tot, acc = 0.0, np.zeros(3)
+    for _, m in solids():
+        mm = m.to_mesh()
+        t = trimesh.Trimesh(np.asarray(mm.vert_properties)[:, :3], np.asarray(mm.tri_verts), process=False)
+        v = abs(t.volume)
+        tot += v
+        acc += v * np.asarray(t.center_mass)
+    c = acc / tot
+    base = box(XC - 4, -2 * FT, XC + 6 * STUD + 4, GAP + 2 * FT)
+    p = Point(c[0], c[1])
+    return base.exterior.distance(p) * (1 if base.contains(p) else -1), c
+
+
 # ═════════════ 그림 ═════════════
 BAND_CSS = f' style="stroke:{LC.color_of("band_yellow")[1]};stroke-width:3"'
 LOW_KEY = {36: "gear36", 28: "gear28", 20: "gear20", 12: "gear12"}
@@ -196,10 +316,19 @@ TIP = {12: 7.0, 20: 11.0, 28: 15.0, 36: 19.0}
 
 
 def _side_scene(f, where):
-    for z0 in (-T, GAP):
-        f.lego(box(z0, -3.6, z0 + T, 83.6), "frame7x11", 0.55, 0.8)
-    for y, key, n in ((YL, "axle12", 12), (YM, "axle11", 11), (YU, "axle12", 12)):
-        f.lego(box(-T - 10, y - 2.4, -T - 10 + n * STUD, y + 2.4), key, 0.9, 0.7)
+    for z0 in (-2 * FT, GAP + FT):
+        f.lego(box(z0, -4, z0 + FT, 84), "frame7x11", 0.55, 0.8)
+    for z0, _ in Y_BM:
+        f.lego(box(z0, -3.6, z0 + FT, 83.6), "beam11", 0.7, 0.8)
+    for y, key, (a, b) in ((YL, "axle12", AX_LOW), (YM, "axle11", AX_MAIN), (YU, "axle12", AX_DRUM)):
+        f.lego(box(a, y - 2.4, b, y + 2.4), key, 0.9, 0.7)
+    for y in (YL, YM):
+        f.lego(box(Y_FBUSH[0], y - 3.6, Y_FBUSH[1], y + 3.6), "bush", 1.0, 0.8)
+    f.lego(box(Y_FRONT[0], YL - 3.6, Y_FRONT[1], YL + STUD + 3.6), "beam2", 1.0, 0.8)
+    f.lego(box(Y_FRONT[0], YU - 10.4, Y_FRONT[1], YU + 10.4), "gear20", 1.0, 0.8)
+    for y, sp in ((YL, LOW_SP), (YU, DRUM_SP)):
+        for k, (a, b) in sp:
+            f.lego(box(a, y - 3.6, b, y + 3.6), k, 1.0, 0.8)
     for k, zz in (("A", Z_A), ("B", Z_B), ("C", Z_C)):
         zu, zl = PAIRS[k]
         f.lego(box(zz[0], YL - TIP[zl], zz[1], YL + TIP[zl]), LOW_KEY[zl], 1.0, 0.8)
@@ -222,19 +351,22 @@ def _side_scene(f, where):
 
 def _end_scene(f):
     fr, bot, left, right, top = frame(7, 11, XC, 0)
-    f.lego(fr, "frame7x11", 0.95)
-    for c, r, dash, col in (((XC, YU), R_OUT, None, LC.PRINT_STROKE), ((XC, YM), R_OUT, None, LC.PRINT_STROKE),
-                            ((XC, YL), 19.0, None, C["dim"]), ((XC, YM), 7.0, "3 2", C["dim"])):
+    f.lego(fr, "frame7x11", 0.6)
+    bm, bpts = beam(11, XA, 0, 90)
+    f.lego(bm, "beam11", 0.9)
+    f.pin(XA, 0)
+    for c, r, dash, col in (((XA, YU), R_OUT, None, LC.PRINT_STROKE), ((XA, YM), R_OUT, None, LC.PRINT_STROKE),
+                            ((XA, YL), 19.0, None, C["dim"]), ((XA, YM), 7.0, "3 2", C["dim"])):
         f.path(Point(*c).buffer(r, 72), "none", col, 0.9, dash=dash)
     rb = R_GROOVE + BAND_R
     for s in (1, -1):
-        f.line(XC + s * rb, YU, XC + s * rb, YM, "dim", extra=BAND_CSS)
-    f.arc_arrow(XC, YU, rb + 4, 200, 340)
+        f.line(XA + s * rb, YU, XA + s * rb, YM, "dim", extra=BAND_CSS)
+    f.arc_arrow(XA, YU, rb + 4, 200, 340)
     for y, key in ((YL, "axle12"), (YM, "axle11"), (YU, "axle12")):
-        f.axle(XC, y, 0, key=key)
-    hole_numbers(f, left, dx=-7.5, dy=-1.0)
-    for y, s in ((YL, "4번"), (YM, "7번"), (YU, "11번")):
-        hole_tag(f, XC, y, s, dx=-14, dy=-1)
+        f.axle(XA, y, 0, key=key)
+    hole_numbers(f, bot, dy=-6.5)
+    for y, s in ((0, "빔 1번(핀)"), (YL, "빔 4번"), (YM, "빔 7번"), (YU, "빔 11번")):
+        hole_tag(f, XA, y, s, dx=-26, dy=-1)
 
 
 def draw():
@@ -287,11 +419,11 @@ def draw():
     out.append(f.save("058-parts.svg", "058 세 단 속도 기어 부품 그림"))
 
     f = Fig(900, 920)
-    f.text(20, 32, "058 조립 — 왼쪽: 앞 틀 정면(구멍 번호), 오른쪽: 옆에서 본 모습(벨트가 P2)", "h", "start", px=True)
+    f.text(20, 32, "058 조립 — 왼쪽: 앞 틀 정면(안쪽 세로 11칸 빔), 오른쪽: 옆에서 본 모습(벨트가 P2)", "h", "start", px=True)
     f.at(230, 420, 3.4)
     _end_scene(f)
-    f.text(XC, -16, "앞 틀을 앞에서 본 모습", "s")
-    f.at(470, 420, 3.6)
+    f.text(XC + 24, -16, "앞 틀을 앞에서 본 모습", "s")
+    f.at(560, 420, 3.3)
     _side_scene(f, "P2")
     f.label((Z_A[0] + Z_A[1]) / 2, YM + 5, -20, 64, "기어 A(12이)", "end")
     f.label((Z_A[0] + Z_A[1]) / 2, YL - 16, -20, 0, "A′(36이)", "end")
@@ -305,9 +437,9 @@ def draw():
     f.label(Z_P2[1], YU + 8, 44, 100, "벨트(노랑 고무줄)", "start")
     f.label(Z_L[1] - 2, YU + R_OUT - 1, GAP + 12, 96, "드럼(홈 넷)", "start")
     y = notes(f, 580, [
-        "주축 차례(앞 틀부터): 기어 A(12이) → 묶음[기어 B · 기어 C · 풀리 P3 · 풀리 P2] → 풀리 P1 → 헐거운 풀리 L → 반 부시 → 뒤 틀.",
+        "주축 차례(앞 부시·앞 빔부터): 기어 A(12이) → 묶음[기어 B · 기어 C · 풀리 P3 · 풀리 P2] → 풀리 P1 → 헐거운 풀리 L → 반 부시 → 뒤 빔.",
         "묶음: 속 빈 축 1(기어 B + 관)에 속 빈 축 2(기어 C + 풀리 P3)를 끼우고, 관 끝 육각에 풀리 P2 를 꽉 끼워요. 셋이 따로 돌아요.",
-        "아래 축: 36이(A 와) → 28이(B 와) → 20이(C 와). 드럼의 홈 넷은 P3·P2·P1·L 과 같은 줄이에요.",
+        "아래 축: 36이(A 와) → 28이(B 와) → 20이(C 와) → 부시 넷 → 반 부시. 드럼 축: 부시 셋 → 드럼(홈 넷이 P3·P2·P1·L 과 같은 줄) → 반 부시.",
     ])
     f.table(20, y + 12, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
             [("print", "드럼", "1개", Point(0, 0).buffer(R_OUT, 48)), ("print", "풀리 L·P1·P2", "3개", Point(0, 0).buffer(R_OUT, 48).difference(P.round_hole())),
@@ -327,8 +459,20 @@ def check():
         s = sp[w]
         rel.append(min(abs(s["main"] - s["s1"]), abs(s["s1"] - s["s2"])))
     hex_in = R1 * math.cos(math.radians(30))
-    ax_len = GAP + 2 * T
+    ins_f, ins_b = inserts()
+    bad_ov, worst, nov = overlaps()
+    margin, com = standing()
     rows = [
+        FR_F.check_row(ins_f, "앞 틀: 앞뒤로 꽂는 핀·축은 앞뒤로 뚫린 구멍에만"),
+        FR_B.check_row(ins_b, "뒤 틀: 앞뒤로 꽂는 핀·축은 앞뒤로 뚫린 구멍에만"),
+        ("틀·빔·축·부시·기어·풀리·속 빈 축끼리 겹치지 않음(아래 축·주축은 틀 빈칸을 지남)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만, 상자 기어는 이뿌리 원기둥)"),
+        ("서 있음: 무게 중심이 두 틀 아랫변 사이", margin > 5.0, f"무게 중심 (x {com[0]:.1f}, 앞뒤 {com[1]:.1f}) ~ 가장자리 {margin:.1f} mm"),
+        ("축 길이: 11칸 88 = 앞 부시 + 앞 빔 + 사이 + 뒤 빔 / 12칸 96 = 앞 끝 부품 + 앞 부시(틀) + 앞 빔 + 사이 + 뒤 빔",
+         AX_MAIN[1] >= GAP + FT and AX_LOW[1] >= GAP + FT and AX_DRUM[1] >= GAP + FT,
+         f"세 축 뒤 끝 y {AX_MAIN[1]:.0f}·{AX_LOW[1]:.0f}·{AX_DRUM[1]:.0f} ≥ 뒤 빔 뒷면 {GAP + FT:.0f}"),
+        ("띄우개: 아래 축 기어 셋·드럼이 제 줄에서 안 밀려남", LOW_SP[-1][1][1] <= GAP and DRUM_SP[2][1][1] <= Z_P3[0] and DRUM_SP[3][1][1] <= GAP,
+         f"아래 축 노는 틈 {GAP - LOW_SP[-1][1][1]:.1f} mm, 드럼 앞 {Z_P3[0] - DRUM_SP[2][1][1]:.1f} · 뒤 {GAP - DRUM_SP[3][1][1]:.1f} mm"),
         ("벨트 P1: 아래 축 = −12/36", abs(lows[0] + 12 / 36) < 1e-9, f"{lows[0]:+.3f}"),
         ("벨트 P2: 아래 축 = −20/28", abs(lows[1] + 20 / 28) < 1e-9, f"{lows[1]:+.3f}"),
         ("벨트 P3: 아래 축 = −28/20", abs(lows[2] + 28 / 20) < 1e-9, f"{lows[2]:+.3f}"),
@@ -348,7 +492,6 @@ def check():
         ("속 빈 축 2 의 풀리가 기어 이뿌리 안(처짐 없음)", R_OUT < 14 - 1.25, f"풀리 바깥 {R_OUT} < 이뿌리 {14 - 1.25}"),
         ("육각 끝이 풀리 P2 안에 다 들어감", HEX_Z[0] >= Z_P2[0] - 0.4 and HEX_Z[1] <= Z_P2[1], f"육각 z {HEX_Z[0]:.1f}~{HEX_Z[1]:.1f}, P2 z {Z_P2[0]:.1f}~{Z_P2[1]:.1f}"),
         ("아래 축 기어가 풀리 줄과 겹치지 않음", Z_C[1] < Z_P3[0], f"아래 기어 z ~{Z_C[1]:.1f}, 풀리 z {Z_P3[0]:.1f}~"),
-        ("두 틀 사이에 다 들어감", Z_HB[1] + 0.4 <= GAP, f"{Z_HB[1]:.1f} ≤ {GAP} mm"),
-        ("축 길이: 11칸(88) ≥ 틀 바깥끼리", 88 - ax_len >= 0, f"틀 바깥끼리 {ax_len:.1f} mm (11칸 {88 - ax_len:.1f} 남음)"),
+        ("두 빔 사이에 다 들어감", Z_HB[1] + 0.4 <= GAP, f"{Z_HB[1]:.1f} ≤ {GAP} mm"),
     ]
     return rows

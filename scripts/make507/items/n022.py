@@ -7,6 +7,8 @@
 import math
 from functools import lru_cache
 
+import numpy as np
+
 import common as CM
 from draw import *  # noqa: F401,F403
 
@@ -133,10 +135,10 @@ def draw_stand(f, n_top=True):
     for y0 in ((0, 15 * STUD) if TALL else (0,)):
         fr, *_ = frame(11, 15, 0, y0)
         f.lego(fr, "frame11x15", 0.3, 0.8, dash="4 2")
-    if TALL:   # 아래 틀 윗변(112)과 위 틀 아랫변(120)을 잇는 세로 5칸 빔(틀 바깥 면, 왼변·오른변)
+    if TALL:   # 아래 틀 윗변(112)과 위 틀 아랫변(120)을 잇는 세로 7칸 빔(틀 바깥 면, 왼변·오른변, z 96~144)
         for x in (0, 80):
-            g, _ = beam(5, x, 12 * STUD, 90)
-            f.lego(g, "beam5", 0.55, 0.8)
+            g, _ = beam(7, x, 12 * STUD, 90)
+            f.lego(g, "beam7", 0.55, 0.8)
     g, pts = beam(15, BEAM_X0, TOP, 0)
     f.lego(g, "beam15", 0.85)
     if n_top:
@@ -298,7 +300,7 @@ def samples(n=24):
 
 PARTS = []   # 새로 뽑는 부품 없음 — 공용 901 작은 도르래 4개
 
-LEGO_STAND = [("frame11x15", 4, "받침(두 층으로 세움)"), ("beam5", 4, "아래·위 틀 잇기(세로)"), ("pin", 16, "틀 잇는 5칸 빔"), ("beam15", 2, "윗 들보(앞·뒤)"),
+LEGO_STAND = [("frame11x15", 4, "받침(두 층으로 세움)"), ("beam7", 4, "아래·위 틀 잇기(세로)"), ("pin", 16, "틀 잇는 7칸 빔"), ("beam15", 2, "윗 들보(앞·뒤)"),
               ("axle9", 2, "두 틀 아래 잇기")]
 GUIDE = dict(
     principle="움직도르래 m3 에 추를 달고, m3 를 받친 줄의 한 끝은 들보에, 다른 끝은 m2 의 아랫 눈에 매요. m2·m1 도 같은 방식이라 단마다 줄 힘이 2배가 돼요. "
@@ -307,8 +309,8 @@ GUIDE = dict(
                        ("axle3", 8, "걸이1·2 + m1·m2·m3 도르래·눈"), ("beam3_yellow", 6, "m1·m2·m3 걸이(앞·뒤)")],
     buy=[("끈(지름 약 1 mm)", "1 m(줄 1 50 + 줄 2 30 + 줄 3 20)"), ("50 g 고리 추", "1개")],
     steps=[
-        "높은 받침: 11×15 틀(하늘색) 두 개를 위아래로 세워(아래 틀 윗변 위에 위 틀 아랫변) 바깥 면 왼변·오른변에 5칸 빔(자홍)을 세로로 대고 핀(검정) 4개씩으로 이어요. 같은 것을 하나 더 만들어 40 mm 떨어지게 마주 세우고 아랫변 1번·11번을 9칸 축(연회색)으로 이어요(바깥에 부시).",
-        "윗 들보: 15칸 빔(검정) 두 개를 두 위 틀 사이 윗변 높이에 넣어요(빔 3번 = 틀 윗변 1번). 빔 11번(F, 가운데 901 작은 도르래)과 빔 7번(걸이3)에 8칸 축을 반 부시 → 틀 → 부시 → 빔 → (도르래) → 빔 → 부시 → 틀 → 반 부시로 꽂고, 빔 9번(걸이1)·8번(걸이2)에는 3칸 축(노랑)을 빔 두 개에만 꽂아요.",
+        "높은 받침: 11×15 틀(하늘색) 두 개를 위아래로 세워(아래 틀 윗변 위에 위 틀 아랫변) 바깥 면 왼변·오른변에 7칸 빔(하늘색)을 세로로 대고 핀(검정) 4개씩으로 이어요(아래 틀 13·15번, 위 틀 1·3번 — 앞뒤로 뚫린 홀수 번 구멍). 같은 것을 하나 더 만들어 40 mm 떨어지게 마주 세우고 아랫변 1번·11번을 9칸 축(연회색)으로 이어요(바깥에 부시).",
+        "윗 들보: 15칸 빔(검정) 두 개를 두 위 틀 사이 윗변 높이에 넣어요(빔 3번 = 틀 윗변 1번). 빔 11번(위 틀 윗변 9번, F, 가운데 901 작은 도르래)과 빔 7번(윗변 5번, 걸이3)에 8칸 축을 반 부시 → 틀 → 부시 → 빔 → (도르래) → 빔 → 부시 → 틀 → 반 부시로 꽂고, 빔 9번(걸이1)·8번(걸이2)에는 3칸 축(노랑)을 빔 두 개에만 꽂아요.",
         "m1·m2·m3: 3칸 빔(노랑) 두 개 사이 1번 구멍에 3칸 축으로 901 작은 도르래, 3번 구멍에 3칸 축(아랫 눈 / m3 는 추 거는 곳).",
         "줄 3(20 cm): 걸이3 에 묶고 m3 밑을 왼쪽에서 오른쪽으로 돌아 m2 아랫 눈에 묶어요. 줄 2(30 cm): 걸이2 → m2 밑 → m1 아랫 눈. 줄 1(50 cm): 걸이1 → m1 밑 → F 위를 왼쪽에서 넘어 오른쪽으로 내려요.",
         "m3 에 50 g 추를 걸고 세 움직도르래가 26 mm 쯤씩 떨어지게 줄 길이를 맞춘 뒤, 끝을 천천히 당기며 m1·m2·m3 가 오르는 빠르기를 견줘 봐요.",
@@ -321,6 +323,128 @@ GUIDE = dict(
               "걸이가 레고 구멍(8 mm 간격) 자리라 판화(반지름 간격 6.8 mm)와 조금 달라요. 움직도르래는 옆 힘이 맞는 자리에 저절로 멈추고 가닥이 몇 도 기울어요(아래 검사 숫자).",
               "판화의 넓은 추 통 대신 m3 아래 3번 구멍 축에 50 g 고리 추를 걸어요."],
 )
+
+
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# 틀 좌표 mm: x 오른쪽(그림의 x), y 뒤(앞 틀 4~12, 뒤 틀 52~60, 줄·도르래 가운데 면 32), z 위(그림의 y, 아래 틀 아랫변 구멍 0).
+# 세운 11×15 틀은 홀수 번 구멍만 앞뒤로(틀 면에 수직) 뚫려 있고 짝수 번은 옆 구멍이다(holes.py).
+import holes as H
+import solids as S
+
+Y_MID = 32.0
+Y_FR = {"앞": 8.0, "뒤": 56.0}                                  # 앞·뒤 틀 두께 가운데
+FRAMES3 = {(s, lv): H.Frame("frame11x15", at=(0.0, y, 120.0 * lv), i="+x", j="+z") for s, y in Y_FR.items() for lv in (0, 1)}
+JOIN_X = (0.0, 80.0)                                            # 7칸 빔을 대는 왼변·오른변
+JOIN_Z = (96.0, 112.0, 120.0, 136.0)                            # 핀: 아래 틀 13·15번, 위 틀 1·3번(모두 앞뒤로 뚫린 구멍)
+JOIN_Y = {"앞": 0.0, "뒤": 64.0}                                 # 틀 바깥 면에 댄 7칸 빔 두께 가운데
+PIN_Y = {"앞": 4.0, "뒤": 60.0}                                  # 2칸 핀 가운데(반은 빔, 반은 틀)
+BEAM_Y = (24.0, 40.0)                                           # 윗 들보·걸이 빔 두 장(앞·뒤) 두께 가운데
+TOP_AXLES = [(F_X, "F"), (H_X[2], "걸이3")]                      # 위 틀 윗변을 지나는 8칸 축
+
+
+def top_no(x):
+    """윗변 구멍 번호(x 0 = 1번)"""
+    return int(round(x / STUD)) + 1
+
+
+def inserts3():
+    """틀마다 꽂는 것: {(앞/뒤, 층): [(이름, 자리, 방향)]}"""
+    out = {}
+    for s in Y_FR:
+        out[(s, 0)] = [(f"{s} 아래 9칸 축 {n}번", ("아랫변", n), "y") for n in (1, 11)] + \
+            [(f"{s} 틀 잇는 핀 x{x:.0f} z{z:.0f}", (x, PIN_Y[s], z), "y") for x in JOIN_X for z in JOIN_Z if z < 116]
+        out[(s, 1)] = [(f"{s} 틀 잇는 핀 x{x:.0f} z{z:.0f}", (x, PIN_Y[s], z), "y") for x in JOIN_X for z in JOIN_Z if z > 116] + \
+            [(f"{s} 윗변 {top_no(x)}번 8칸 축({nm})", ("윗변", top_no(x)), "y") for x, nm in TOP_AXLES]
+    return out
+
+
+def holes_row():
+    bad, n = [], 0
+    for k, lst in inserts3().items():
+        bad += FRAMES3[k].check(lst)
+        n += len(lst)
+    return ("세운 틀 앞뒤로 꽂는 축·핀은 앞뒤로 뚫린 구멍에만(holes.py)", not bad, "; ".join(bad) if bad else f"틀 넷에 {n}곳 모두 앞뒤로 뚫린 구멍")
+
+
+def beam3d(p0, p1, axis="y"):
+    """곧은 빔 입체(구멍 축 axis, 끝 구멍 p0·p1, 축과 나란한 자세만)"""
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+    a = H.vec(axis)
+    u = (p1 - p0) / max(np.linalg.norm(p1 - p0), 1e-9)
+    w = np.abs(np.cross(u, a))
+    ext = np.abs(a) * H.THICK / 2 + w * 3.6
+    m = S.box(np.minimum(p0, p1) - ext, np.maximum(p0, p1) + ext) + \
+        S.cylinder(p0 - a * 4, p0 + a * 4, 3.6) + S.cylinder(p1 - a * 4, p1 + a * 4, 3.6)
+    n = int(round(np.linalg.norm(p1 - p0) / STUD)) + 1
+    for k in range(n):
+        c = p0 + u * STUD * k
+        m = m - S.cylinder(c - a * 5, c + a * 5, 2.45, 24)
+    return m
+
+
+def yspan(x, z, y0, y1):
+    return (x, y0, z), (x, y1, z)
+
+
+def pulley3d(kind, x, z):
+    """901 도르래(축 y, 두께 가운데 y 32)"""
+    return CM.pulley(kind).transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], (x, Y_MID - T / 2, z)))
+
+
+def stand_solids():
+    out = [(f"{s} {'위' if lv else '아래'} 틀", S.frame(F)) for (s, lv), F in FRAMES3.items()]
+    for s in Y_FR:
+        for x in JOIN_X:
+            out.append((f"{s} 7칸 빔 x{x:.0f}", beam3d((x, JOIN_Y[s], 96.0), (x, JOIN_Y[s], 144.0))))
+            out += [(f"{s} 핀 x{x:.0f} z{z:.0f}", S.cylinder((x, PIN_Y[s] - 7.8, z), (x, PIN_Y[s] + 7.8, z), 2.4)) for z in JOIN_Z]
+    for x in (0.0, 80.0):
+        out.append((f"아래 9칸 축 x{x:.0f}", S.axle(*yspan(x, 0.0, -4.0, 68.0))))
+        out += [(f"아래 부시 x{x:.0f} y{y:.0f}", S.tube(*yspan(x, 0.0, y - 3.9, y + 3.9), 3.6)) for y in (0.0, 64.0)]
+    for y in BEAM_Y:
+        out.append((f"윗 들보 y{y:.0f}", beam3d((BEAM_X0, y, TOP), (BEAM_X0 + 14 * STUD, y, TOP))))
+    for x, nm in TOP_AXLES:
+        out.append((f"8칸 축({nm})", S.axle(*yspan(x, TOP, 0.0, 64.0))))
+        out += [(f"반 부시({nm}) y{y:.0f}", S.tube(*yspan(x, TOP, y - 1.9, y + 1.9), 3.6)) for y in (2.0, 62.0)]
+        out += [(f"부시({nm}) y{y:.0f}", S.tube(*yspan(x, TOP, y - 3.9, y + 3.9), 3.6)) for y in (16.0, 48.0)]
+    return out
+
+
+def moving_solids(y3):
+    """윗 들보 도르래 F·걸이 3칸 축과 움직도르래 셋(m3 높이 y3 자세)"""
+    ys, xs, rs, hy = state(y3)
+    out = [("F 도르래", pulley3d("small", F_X, TOP))]
+    out += [(f"걸이{k + 1} 3칸 축", S.axle(*yspan(H_X[k], TOP, 20.0, 44.0))) for k in (0, 1)]
+    for k in range(3):
+        x, y = xs[k], ys[k]
+        out.append((f"m{k + 1} 도르래", pulley3d("small", x, y)))
+        out += [(f"m{k + 1} 3칸 빔 y{b:.0f}", beam3d((x, b, y), (x, b, y - DOWN))) for b in BEAM_Y]
+        out += [(f"m{k + 1} 축", S.axle(*yspan(x, y, 20.0, 44.0))), (f"m{k + 1} 눈 축", S.axle(*yspan(x, y - DOWN, 20.0, 44.0)))]
+    return out
+
+
+ALLOWED = {("8칸 축(F)", "F 도르래")} | {(f"m{k} 축", f"m{k} 도르래") for k in (1, 2, 3)}
+
+
+def overlap_row():
+    """처음·끝 자세에서 모든 부품 짝의 겹친 부피(테두리 상자가 닿는 짝만 잼)"""
+    bad, worst, n = [], 0.0, 0
+    for tag, y3 in (("처음", Y30), ("끝", y3_max())):
+        ps = stand_solids() + moving_solids(y3)
+        bb = [(nm, m, m.bounding_box()) for nm, m in ps]
+        for i in range(len(bb)):
+            for j in range(i + 1, len(bb)):
+                a, b = bb[i], bb[j]
+                if (a[0], b[0]) in ALLOWED or (b[0], a[0]) in ALLOWED:
+                    continue
+                if any(a[2][k] >= b[2][k + 3] - 0.05 or b[2][k] >= a[2][k + 3] - 0.05 for k in range(3)):
+                    continue
+                v, hit = S.overlap(a[1], b[1])
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a[0]}↔{b[0]}({tag}) {v:.1f}")
+    return ("레고·도르래끼리 겹치지 않음(처음·끝 자세, 틀은 실제 방향 구멍만)", not bad,
+            "; ".join(bad[:6]) if bad else f"닿을 수 있는 짝 {n}번 재어 겹친 부피 최대 {worst:.2f} mm³")
 
 
 # ═════════════ 그림 ═════════════
@@ -399,7 +523,7 @@ def draw():
     y = para(f, 20, 640, [
         "윗 들보 숫자는 15칸 빔 구멍 번호(들보 3번 = 위 틀 윗변 1번)예요. 11번 F(도르래, 8칸 축), 9번 걸이1·8번 걸이2(3칸 축), 7번 걸이3(8칸 축).",
         f"m3 는 {ys0[2]:.1f} → {ys1[2]:.1f} mm({ys1[2] - ys0[2]:.1f} mm), m2 는 {ys1[1] - ys0[1]:.1f} mm, m1 은 {ys1[0] - ys0[0]:.1f} mm 올라요. 끝은 {hy0 - hy1:.0f} mm(= {(hy0 - hy1) / (ys1[2] - ys0[2]):.2f}배).",
-        "아래 틀과 위 틀은 바깥 면 왼변·오른변에 세운 5칸 빔으로 이어요(아래 틀 14·15번 구멍, 위 틀 1·2번 구멍에 핀).",
+        "아래 틀과 위 틀은 바깥 면 왼변·오른변에 세운 7칸 빔으로 이어요(아래 틀 13·15번 구멍, 위 틀 1·3번 구멍에 핀 — 짝수 번은 옆으로 뚫린 구멍이라 쓰지 않아요).",
     ], 560)
     draw_side(f, 650, 670, 2.6, "윗 들보 축(옆에서, 왼쪽이 앞)")
     f.table(20, max(y, 730) + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -456,6 +580,8 @@ def check():
     stack = sum(w_ for _, w_ in STACK)
     on_grid = all(abs((x - BEAM_X0) / STUD - round((x - BEAM_X0) / STUD)) < 1e-9 for x in [F_X] + H_X) and all(0 <= x <= 80 and abs(x / STUD - round(x / STUD)) < 1e-9 for x in (F_X, H_X[2]))
     return [
+        holes_row(),
+        overlap_row(),
         ("가닥 수와 힘 비(이상)", True, "줄 1 T, 줄 2 2T, 줄 3 4T(움직도르래마다 두 가닥이 아랫 눈의 줄을 2배로) → m3 = 8T, 손 힘 = 추 ÷ 8"),
         ("실제 자리로 잰 이동 비(끝 ÷ 추)", abs(ma - 8) < 0.15 and abs(ma0 - 8) < 0.15, f"처음 근처 {ma0:.3f}, 전체 {ma:.3f}"),
         ("단마다 움직이는 길이(m3 : m2 : m1)", abs(r2 - 2) < 0.08 and abs(r1 - 4) < 0.15, f"1 : {r2:.2f} : {r1:.2f} (이상 1 : 2 : 4)"),
