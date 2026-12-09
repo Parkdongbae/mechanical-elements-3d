@@ -175,6 +175,12 @@ export default function buildD148(): ModernModel {
   const matPlate = paint(PLATE, { roughness: 0.6, metalness: 0.1 });
   const matPlateD = paint(PLATE, { roughness: 0.6, metalness: 0.1 });
   matPlateD.side = THREE.DoubleSide;
+  // 「태엽」 단계: 기어를 가리는 가운데 판과 앞 판을 비쳐 보이게 한다(판이 있다는 것만 알 수 있게)
+  const matPlateGhost = paint(PLATE, { roughness: 0.6, metalness: 0.1 });
+  matPlateGhost.transparent = true;
+  matPlateGhost.opacity = 0.16;
+  matPlateGhost.depthWrite = false;
+  matPlateGhost.side = THREE.DoubleSide;
   const matGa = paint(0x56606a);
   const matArm = paint(0x8fd18a);
   const gearMat = (c: number): THREE.MeshPhysicalMaterial => {
@@ -625,6 +631,8 @@ export default function buildD148(): ModernModel {
     // 단계별 보이기
     shellG.visible = stage === 0;
     frontPlate.visible = stage !== 1;
+    frontPlate.material = stage === 2 ? matPlateGhost : matPlate;
+    midPlate.material = stage === 2 ? matPlateGhost : matPlate;
     slotPlate.visible = stage === 1;
     backPlate.visible = stage !== 2;
     backStrap.visible = stage === 2;

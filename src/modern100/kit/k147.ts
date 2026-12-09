@@ -1,5 +1,5 @@
 // 147 기타 줄감개 — 식(three 없음). 설계표 docs/modern100-sheets/147.md
-// n = 돌림 단추를 돌린 바퀴 수. 단추·벌레 나사 rotation.x = +2πn, 바퀴·기둥 rotation.z = −2πn/15.
+// n = 돌림 단추를 돌린 바퀴 수. 단추·웜 rotation.x = +2πn, 바퀴·기둥 rotation.z = −2πn/15.
 export const DEG = Math.PI / 180;
 export const TAU = Math.PI * 2;
 
@@ -7,7 +7,7 @@ export const TAU = Math.PI * 2;
 export const PERIOD = 12;
 /** 조작 범위(단추 바퀴 수) */
 export const N_MAX = 4;
-/** 벌레 바퀴의 이 수 = 단추 15바퀴에 기둥 1바퀴 */
+/** 웜 휠의 이 수 = 단추 15바퀴에 기둥 1바퀴 */
 export const TEETH = 15;
 /** 나사산 가운데선: x = C_LEAD · φ(φ 는 +y 에서 +z 쪽으로 잰 각). 리드 = 2π·C_LEAD = .1257 */
 export const C_LEAD = 0.02;
