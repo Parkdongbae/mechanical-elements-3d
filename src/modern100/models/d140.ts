@@ -705,8 +705,8 @@ export default function buildD140(): ModernModel {
     g.add(m);
     marks.push(m);
   }
-  // 레버 끝 원판(줄 고리)
-  const tieDisc = mk(cylGeo('z', 0.03, 0.25, 0.29, 0.6, 0, 24), matSilver, 'ropeEye');
+  // 레버 끝 원판(줄 고리). 레버(z .25~.29)와 면이 겹쳐 얼룩지지 않게 앞뒤로 .006 씩 내민다
+  const tieDisc = mk(cylGeo('z', 0.032, 0.244, 0.296, 0.6, 0, 24), matSilver, 'ropeEye');
   leverG.add(tieDisc);
 
   // ───────────── 지시선 끝 ─────────────

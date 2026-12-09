@@ -13015,8 +13015,8 @@
       "stages": {
         "해 따라가기": "Following the sun",
         "아침에는 동쪽, 낮에는 위, 저녁에는 서쪽을 향하도록 긴 축이 천천히 돌아요.": "The long shaft turns slowly so the panels face east in the morning, up at noon, and west in the evening.",
-        "웜과 웜 바퀴": "Worm and worm wheel",
-        "모터가 웜을 여러 바퀴 돌려야 웜 바퀴와 축이 조금 돌아요. 가운데 판 두 장을 숨겼어요.": "The motor must turn the worm many times before the worm wheel and shaft turn a little. The two middle panels are hidden.",
+        "웜과 웜 기어": "Worm and worm wheel",
+        "모터가 웜을 여러 바퀴 돌려야 웜 기어와 축이 조금 돌아요. 가운데 판 두 장을 숨겼어요.": "The motor must turn the worm many times before the worm wheel and shaft turn a little. The two middle panels are hidden.",
         "빛이 들어오는 각": "Angle of incoming light",
         "파란 화살과 노란 화살이 겹칠수록 햇빛 줄이 판에 많이 닿아요. 「고정」을 눌러 비교해 보세요.": "The more the blue arrow and the yellow arrow overlap, the more sunlight lines reach the panel. Press “Fixed” to compare."
       },
@@ -13032,7 +13032,7 @@
         "동쪽": "East",
         "모터": "Motor",
         "서쪽": "West",
-        "웜 바퀴": "Worm wheel",
+        "웜 기어": "Worm wheel",
         "웜 받침": "Worm support",
         "웜(나사 모양 기어)": "Worm (screw-shaped gear)",
         "제어함": "Control box",
@@ -13064,8 +13064,8 @@
         "꼭대기": "Straight up",
         "평평": "Flat",
         "평평하게 고정": "Fixed flat",
-        "웜이 한 바퀴 돌면 웜 바퀴는 이 하나(10°)만큼 돌아요. 그래서 작은 모터로 긴 축을 돌려요. 웜의 나사산은 거의 눕혀져 있어, 바람이 판을 밀어도 마찰에 막혀 바퀴가 웜을 돌리지 못해요.": "When the worm turns once, the worm wheel turns by one tooth (10°). So a small motor can turn a long shaft. The thread of the worm is almost lying flat, so even if wind pushes the panels, friction blocks it and the wheel cannot turn the worm.",
-        "웜과 웜 바퀴가 보이게 돌림 장치 껍데기와 가운데 판 두 장·받침대를 치웠어요. 해 공도 숨기고 햇빛 줄은 먼 판 한 장 것만 그렸어요.": "To show the worm and worm wheel, the case of the turning device, the two middle panels, and the support are removed. The sun ball is hidden too, and sunlight lines are drawn for only one far panel.",
+        "웜이 한 바퀴 돌면 웜 기어는 이 하나(10°)만큼 돌아요. 그래서 작은 모터로 긴 축을 돌려요. 웜의 나사산은 거의 눕혀져 있어, 바람이 판을 밀어도 마찰에 막혀 바퀴가 웜을 돌리지 못해요.": "When the worm turns once, the worm wheel turns by one tooth (10°). So a small motor can turn a long shaft. The thread of the worm is almost lying flat, so even if wind pushes the panels, friction blocks it and the wheel cannot turn the worm.",
+        "웜과 웜 기어가 보이게 돌림 장치 껍데기와 가운데 판 두 장·받침대를 치웠어요. 해 공도 숨기고 햇빛 줄은 먼 판 한 장 것만 그렸어요.": "To show the worm and worm wheel, the case of the turning device, the two middle panels, and the support are removed. The sun ball is hidden too, and sunlight lines are drawn for only one far panel.",
         "햇빛 줄의 간격은 같은데, 판이 비스듬하면 줄이 판 위에서 넓게 퍼지고 바깥 줄은 판을 비켜 가요. 그래서 받는 빛이 사이 각의 cos 만큼으로 줄어요.": "The spacing of the sunlight lines stays the same, but when the panel is slanted, the lines spread wider on the panel and the outer lines miss it. So the light received shrinks by the cos of the angle between them.",
         "축 끝에서 본 모습이에요. 앞 판 한 장의 햇빛 줄만 그렸고, 한낮에는 해 공이 화면 위로 벗어나요(노란 화살표가 해 쪽). 파란 화살표는 판 윗면에 곧게 선 방향, 노란 화살표는 해가 있는 쪽이에요. 밤에는 해와 노란 화살표를 숨겨요.": "This is the view from the end of the shaft. Sunlight lines are drawn for only one front panel, and at noon the sun ball goes off the top of the screen (the yellow arrow points toward the sun). The blue arrow points straight out from the top of the panel, and the yellow arrow points toward the sun. At night the sun and the yellow arrow are hidden."
       }
@@ -13187,7 +13187,7 @@
         "손잡이 세 자리": "Three handle positions",
         "손잡이 아래는 잠김, 옆은 옆으로 열기, 위는 기울이기예요. 손잡이를 돌릴 때마다 핀이 움직여요.": "Handle down is locked, sideways is open to the side, and up is tilt. The pins move each time you turn the handle.",
         "잠금 핀의 조합": "Mix of locking pins",
-        "주황 핀이 파란 받침쇠의 턱 뒤에 있으면 걸린 거예요. 손잡이를 돌리면 핀들이 함께 움직여 조합이 바뀌어요.": "When an orange pin is behind the ledge of a blue strike plate, it is caught. When you turn the handle, the pins move together and the mix changes.",
+        "주황 핀이 파란 받침쇠의 턱 뒤에 있으면 걸린 거예요. 손잡이의 기어가 막대를 밀고, 막대가 모서리를 돌아 핀 넷을 함께 움직여요.": "When an orange pin is behind the ledge of a blue strike plate, it is caught. The handle gear pushes the bar, and the bar goes around the corners to move all four pins together.",
         "두 가지 도는 축": "Two turning axes",
         "옆으로 열 때는 청록 세로 축, 기울일 때는 자홍 가로 축으로 돌아요. 두 축은 왼쪽 아래 모서리 경첩에서 만나요.": "To open sideways, the window turns on the teal vertical axis. To tilt, it turns on the magenta horizontal axis. The two axes meet at the corner hinge at the lower left."
       },
@@ -13201,7 +13201,8 @@
       "tags": {
         "기울이는 축": "Tilting axis",
         "기울임 받침": "Tilt support",
-        "막대 덮개판(속에 막대)": "Bar cover (bar inside)",
+        "구동 막대": "Drive bar",
+        "손잡이 기어": "Handle gear",
         "모서리 경첩": "Corner hinge",
         "모서리 돌림쇠": "Corner drive",
         "문틀": "Frame",
@@ -13231,8 +13232,10 @@
         "잠김": "Locked",
         "손잡이 각도 하나로 잠금·옆 열기·기울이기를 골라요. 손잡이가 창짝 둘레의 막대를 밀어 핀들의 자리가 한꺼번에 바뀌어요.": "One handle angle chooses lock, open sideways, or tilt. The handle pushes the bar around the sash, and the places of all the pins change at once.",
         "주황 = 창짝과 함께 움직이는 잠금 핀, 파랑 = 문틀에 고정된 받침쇠. 보라 화살표 = 손이 손잡이를 돌리거나 창을 당기고 미는 힘.": "Orange = locking pins that move with the sash, blue = strike plates fixed to the frame. Purple arrow = force of the hand turning the handle or pulling and pushing the window.",
-        "핀과 받침쇠, 막대가 움직이는 거리를 ≈4배 크게, 핀 수를 넷으로 줄였어요. 실제 막대는 창짝 둘레 홈 속에 있어 보이지 않아요. 이 모형은 덮개판의 홈으로 핀만 보여요.": "The pins, the strike plates, and the distance the bar moves are drawn ≈4 times bigger, and the number of pins is cut to four. The real bar sits in a groove around the sash and cannot be seen. In this model, only the pins show through slots in the cover.",
-        "실제 창은 열린 채로는 손잡이가 돌아가지 않아요(잘못 조작 막는 장치, 그리지 않음). 그래서 열린 채 다른 손잡이 자리를 고르면 창을 먼저 닫고 손잡이를 돌린 뒤 다시 열어요. 손잡이 속 기어, 고무 패킹은 뺐고, 위 팔은 한 막대로 줄였어요(실제는 가위처럼 접혀요). 유리는 비치지 않게 옅은 하늘색으로 칠했어요.": "On a real window, the handle will not turn while the window is open (a device that stops wrong operation, not drawn). So if you pick another handle position while it is open, the window closes first, the handle turns, and then it opens again. The gears inside the handle and the rubber seals are left out, and the top arm is cut down to one bar (a real one folds like scissors). The glass is painted light sky blue so that it is easy to see.",
+        "주황 = 막대에 붙어 함께 움직이는 잠금 핀, 파랑 = 문틀에 고정된 받침쇠, 노랑 = 손잡이 기어, 짙은 회색 = 구동 막대, 밝은 회색 띠 = 모서리 돌림쇠(검은 점이 띠와 함께 미끄러져요). 창짝 테와 덮개판은 속이 보이게 비치게 그렸어요. 보라 화살표 = 손이 손잡이를 돌리거나 창을 당기고 미는 힘.": "Orange = locking pins fixed to the bars that move with them, blue = strike plates fixed to the frame, yellow = handle gear, dark gray = drive bar, light gray band = corner drive (the black dots slide along with the band). The sash frame and the covers are drawn see-through to show the inside. Purple arrow = force of the hand turning the handle or pulling and pushing the window.",
+        "핀과 받침쇠, 막대가 움직이는 거리를 ≈4배 크게, 핀 수를 넷으로 줄였어요. 실제 기어와 막대는 창짝 테 속 홈에 있어 보이지 않아요. 「잠금 핀의 조합」「두 가지 도는 축」에서는 창짝 테와 덮개판을 비치게 해 속을 보여요.": "The pins, the strike plates, and the distance the bar moves are drawn ≈4 times bigger, and the number of pins is cut to four. The real gear and bars sit in a groove inside the sash frame and cannot be seen. In the “Mix of locking pins” and “Two turning axes” steps, the sash frame and the covers are drawn see-through to show the inside.",
+        "손잡이를 위로 돌리면 기어가 오른쪽 막대를 아래로 밀어요. 막대 끝의 휘는 띠가 모서리를 돌아 아래 막대는 경첩 쪽으로, 위 막대는 손잡이 쪽으로 움직여요.": "When you turn the handle up, the gear pushes the right bar down. The bendable band at the end of the bar goes around the corners, so the lower bar moves toward the hinge and the upper bar moves toward the handle.",
+        "실제 창은 열린 채로는 손잡이가 돌아가지 않아요(잘못 조작 막는 장치, 그리지 않음). 그래서 열린 채 다른 손잡이 자리를 고르면 창을 먼저 닫고 손잡이를 돌린 뒤 다시 열어요. 고무 패킹은 뺐고, 위 팔은 한 막대로 줄였어요(실제는 가위처럼 접혀요). 유리는 비치지 않게 옅은 하늘색으로 칠했어요.": "On a real window, the handle will not turn while the window is open (a device that stops wrong operation, not drawn). So if you pick another handle position while it is open, the window closes first, the handle turns, and then it opens again. The rubber seals are left out, and the top arm is cut down to one bar (a real one folds like scissors). The glass is painted light sky blue so that you cannot see through it.",
         "핀의 수와 자리, 손잡이 순서는 제품마다 달라요. 기울어지는 각(10°)과 옆으로 여는 각(35°)은 모형 값이에요.": "The number and places of pins and the order of handle positions differ from product to product. The tilt angle (10°) and the side-opening angle (35°) are model values.",
         "손잡이를 돌림": "Handle turned",
         "돌리는 중": "Turning",
@@ -13252,9 +13255,9 @@
         "옆으로 열어요": "Open it sideways",
         "먼저 창을 닫고 자동 움직임으로 돌아가요": "Close the window first and go back to the automatic motion",
         "자동 움직임으로 돌아가는 중": "Going back to the automatic motion",
-        "아래: 옆 핀이 받침쇠에 걸려 잠겨요. 옆: 옆 핀이 빠지고 위 팔이 창에 묶여 옆으로 열려요. 위: 아래 핀이 기울임 받침에 걸리고 위 팔이 풀려 위쪽만 기울어요.": "Down: the side pins catch on the strike plates and lock the window. Side: the side pins come out and the top arm is tied to the window, so it opens sideways. Up: the lower pin catches on the tilt support and the top arm is freed, so only the top tilts.",
+        "손잡이의 기어가 막대를 밀고, 막대가 모서리를 돌아 핀 넷을 함께 움직여요. 아래: 옆 핀이 받침쇠에 걸려 잠겨요. 옆: 옆 핀이 빠지고 위 팔이 창에 묶여 옆으로 열려요. 위: 아래 핀이 기울임 받침에 걸리고 위 팔이 풀려 위쪽만 기울어요.": "The handle gear pushes the bar, and the bar goes around the corners to move all four pins together. Down: the side pins catch on the strike plates and lock the window. Side: the side pins come out and the top arm is tied to the window, so it opens sideways. Up: the lower pin catches on the tilt support and the top arm is freed, so only the top tilts.",
         "옆으로 열 때는 위 팔 끝과 아래 모서리 경첩을 잇는 세로 축, 기울일 때는 아래 모서리 경첩과 기울임 받침을 잇는 가로 축으로 돌아요.": "To open sideways, the window turns on the vertical axis joining the end of the top arm and the lower corner hinge. To tilt, it turns on the horizontal axis joining the lower corner hinge and the tilt support.",
-        "청록 점선 = 옆으로 여는 축, 자홍 점선 = 기울이는 축(지금 쓰는 축이 진하고 굵어요. 한쪽으로 열려 있는 동안 다른 축은 창짝에 겹쳐 헷갈리므로 숨겨요). 보라 화살표 = 손이 손잡이를 돌리거나 창을 당기고 미는 힘.": "Teal dotted line = side-opening axis, magenta dotted line = tilting axis (the axis in use is darker and thicker; while the window is open one way, the other axis is hidden because it overlaps the sash and is confusing). Purple arrow = force of the hand turning the handle or pulling and pushing the window."
+        "청록 점선 = 옆으로 여는 축, 자홍 점선 = 기울이는 축(지금 쓰는 축이 진하고 굵어요. 한쪽으로 열려 있는 동안 다른 축은 창짝에 겹쳐 헷갈리므로 숨겨요). 보라 화살표 = 손이 손잡이를 돌리거나 창을 당기고 미는 힘. 창짝 테는 속의 막대가 보이게 비치게 그렸어요.": "Teal dotted line = side-opening axis, magenta dotted line = tilting axis (the axis in use is darker and thicker; while the window is open one way, the other axis is hidden because it overlaps the sash and is confusing). Purple arrow = force of the hand turning the handle or pulling and pushing the window. The sash frame is drawn see-through so the bars inside can be seen."
       }
     },
     "145": {
@@ -13391,7 +13394,10 @@
         "가운데": "Middle",
         "꽉 조임": "Tight",
         "약한 당김": "Weak pull",
-        "센 당김": "Strong pull"
+        "센 당김": "Strong pull",
+        "줄걸이 (0 닫음 · 1 젖힘)": "Bail (0 closed · 1 open)",
+        "줄걸이 젖힘": "Open bail",
+        "줄걸이 닫음": "Close bail"
       },
       "tags": {
         "귀와 홈": "Ears and slots",
@@ -13408,6 +13414,7 @@
         "실패 축": "Spool shaft",
         "조임 손잡이": "Tightening knob",
         "줄 걸이 바퀴": "Line roller",
+        "줄 걸이 철사": "Bail wire",
         "줄이 실패를 돌리려는 힘": "Line trying to turn spool"
       },
       "notes": {
@@ -13416,9 +13423,23 @@
         "풀림 힘(눈금)": "Release force (scale)",
         "물고기가 당기는 힘(눈금)": "Pull of the fish (scale)",
         "줄에 걸린 힘(눈금)": "Force on the line (scale)",
-        "실패": "Spool"
+        "실패": "Spool",
+        "줄 걸이": "Bail",
+        "쓰임": "How it is used"
       },
       "phrases": {
+        "닫음 — 줄이 줄 걸이 바퀴에 걸려요": "Closed — the line sits on the line roller",
+        "줄 걸이를 닫아 두면 줄이 줄 걸이 바퀴를 거쳐 실패에 감겨 있어, 판 묶음을 이기고 실패가 돌아야만 줄이 풀려요. 그래서 던질 때는 줄 걸이를 젖혀 줄이 술술 나가게 하고, 감기 전에 닫아 줄을 바퀴에 다시 걸어요.": "When the bail is closed, the line runs over the line roller to the spool, so line comes out only when the spool beats the plate stack and turns. So when you cast, you open the bail to let the line run out freely, and before you reel in, you close it to put the line back on the roller.",
+        "감을 때는 회전 머리가 돌며 줄 걸이 바퀴가 줄을 실패에 감아요. 이 모형은 회전 머리를 세워 두었어요. 줄 걸이는 실제처럼 두 팔 끝을 잇는 경첩을 축으로 실패 앞쪽을 넘어가요.": "When you reel in, the rotating head turns and the line roller winds the line onto the spool. This model keeps the rotating head still. As on a real reel, the bail flips over the front of the spool on a hinge that joins the ends of the two arms.",
+        "젖히는 중": "Opening",
+        "젖힌 동안 줄에 걸린 힘 0.2는 줄이 앞 테를 스치는 작은 힘으로 정한 모형 값이에요. 줄이 바퀴에서 벗어나고 다시 걸리는 순간은 한 번에 바꿔 그렸어요.": "While the bail is open, the force on the line of 0.2 is a model value for the small force of the line rubbing the front rim. The moment the line leaves the roller and catches on it again is drawn as one quick change.",
+        "(줄 걸이를 젖혀 쓰이지 않아요)": "(not used — the bail is open)",
+        "— 줄이 앞 테를 스치는 작은 힘뿐이에요": "— only the small force of the line rubbing the front rim",
+        "줄 걸이를 젖히면 줄이 줄 걸이 바퀴에서 벗어나 실패 앞 끝을 넘어 고리처럼 풀려 나가요. 실패가 돌지 않아도 되니 판 묶음의 마찰이 버티지 않고, 약한 힘에도 줄이 술술 나가요.": "When you open the bail, the line leaves the line roller and comes off over the front end of the spool in loops. The spool does not have to turn, so the friction of the plate stack does not hold it back, and the line runs out freely even with a weak pull.",
+        "젖힘 — 줄이 실패 앞으로 벗겨져 나가요": "Open — the line slips off the front of the spool",
+        "멈춤 — 줄만 앞으로 벗겨져요": "Stopped — only the line slips off the front",
+        "닫는 중": "Closing",
+        "닫아 둠 — 「줄이 풀리는 힘」 단계에서 젖혀져요": "Kept closed — it opens in the “Force that lets line out” step",
         "바퀴": "turns",
         "멈춤": "Stopped",
         "당기는 힘이 풀림 힘보다 작으면 실패가 멈춰 있어요. 더 세게 당기면 실패가 돌며 줄이 풀려, 줄에 걸린 힘은 풀림 힘보다 커지지 않아요.": "If the pull is smaller than the release force, the spool stays stopped. If it pulls harder, the spool turns and lets line out, so the force on the line never gets bigger than the release force.",
@@ -13467,7 +13488,7 @@
       "stages": {
         "줄 감기": "Winding the string",
         "단추를 돌리면 기둥이 조금씩 돌며 줄을 감아요. 줄이 세게 당겨질수록 소리가 높아져요.": "When you turn the knob, the post turns a little at a time and winds the string. The harder the string is pulled, the higher the sound gets.",
-        "웜 기어": "Worm gear",
+        "웜과 웜 기어": "Worm gear",
         "단추가 15바퀴 돌 때 바퀴는 1바퀴 돌아요. 뒤에서 보아서 기둥이 앞에서와 반대로 도는 것처럼 보여요.": "When the knob turns 15 times, the wheel turns once. Seen from behind, the post looks like it turns the opposite way from the front view.",
         "저절로 안 풀리는 까닭": "Why it does not loosen by itself",
         "줄이 기둥을 되돌리려 하면 바퀴는 나사를 옆으로만 밀어요. 나사산이 거의 눕혀 있어 마찰이 이겨요.": "When the string tries to turn the post back, the wheel pushes the screw only sideways. The thread is almost lying flat, so friction wins."
@@ -13491,7 +13512,7 @@
         "버팀 고리": "Thrust ring",
         "버팀 고리가 벽을 미는 힘": "Ring pushing the wall",
         "웜": "Worm screw",
-        "웜 휠": "Worm wheel",
+        "웜 기어": "Worm wheel",
         "줄감개 기둥": "Tuning post",
         "줄이 기둥을 되돌리려는 힘": "String turning post back"
       },

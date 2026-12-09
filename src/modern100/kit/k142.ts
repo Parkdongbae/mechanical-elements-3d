@@ -12,7 +12,7 @@ export const LIM = 55 * DEG;
 export const PHI0 = 80 * DEG;
 /** 돌림 축의 높이 */
 export const AXIS_Y = 1.1;
-/** 웜 바퀴 이 수. 웜은 한 줄이라 웜 한 바퀴에 바퀴가 1/36 바퀴 돈다 */
+/** 웜 기어 이 수. 웜은 한 줄이라 웜 한 바퀴에 바퀴가 1/36 바퀴 돈다 */
 export const WORM_N = 36;
 /** 웜 중심 y(바퀴 피치 반지름 .216 + 웜 피치 반지름 .05 아래) */
 export const WORM_Y = AXIS_Y - 0.216 - 0.05;

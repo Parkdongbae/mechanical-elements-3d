@@ -1,4 +1,4 @@
-// 142 해를 따라가는 태양광 판 — 남북으로 놓인 긴 돌림 축에 판 넷을 붙이고, 가운데 기둥의 모터가 웜(나사 모양 기어)과 웜 바퀴로 축을 천천히 돌려
+// 142 해를 따라가는 태양광 판 — 남북으로 놓인 긴 돌림 축에 판 넷을 붙이고, 가운데 기둥의 모터가 웜(나사 모양 기어)과 웜 기어로 축을 천천히 돌려
 // 판이 아침에는 동쪽, 낮에는 위, 저녁에는 서쪽을 향하게 한다. 설계표 docs/modern100-sheets/142.md · 식은 kit/k142.ts.
 // 동쪽 = +z. 돌림 축(그룹 spin)은 (0, 1.10, 0) 에서 rotation.x = ρ 로 돌고, 웜은 rotation.z = 36ρ 로 돈다(같은 부호).
 // 자동 움직임은 시각 t 만의 닫힌 식(T = 12 초). 조작 m(0 고정 ~ 1 따라감)만 상태이고 정지 중에는 바로 목표 값, 재생 중에는 1초에 1씩 이어 간다.
@@ -235,7 +235,7 @@ export default function buildD142(): ModernModel {
     add(merge(parts), matBear, 'wormBearings');
   }
 
-  // 돌림 장치 껍데기(1단계에서 치운다): 웜 바퀴를 덮는 옆판 둘과 둥근 테, 그리고 받침 판까지 내려온 발 넷.
+  // 돌림 장치 껍데기(1단계에서 치운다): 웜 기어를 덮는 옆판 둘과 둥근 테, 그리고 받침 판까지 내려온 발 넷.
   // 설계표의 「웜 덮개 관」은 웜 받침 블록과 바퀴 이가 겹쳐 뺐다(제작 결과 참고). 아래는 웜이 들어가도록 열려 있다
   const housing = ((): THREE.Mesh => {
     const parts: THREE.BufferGeometry[] = [];
@@ -270,7 +270,7 @@ export default function buildD142(): ModernModel {
   spin.position.set(0, AX, 0);
   g.add(spin);
   spin.add(mk(cylGeo('x', 0.06, -1.7, 1.7, 0, 0, 40), matTube, 'tube'));
-  // 웜 바퀴: 36이, 이끝 r .228 · 이뿌리 r .201, x 두께 .05, 가운데 구멍 r .06. ρ = 0 에서 이 하나가 −y(웜 쪽)를 향한다(극각 π)
+  // 웜 기어: 36이, 이끝 r .228 · 이뿌리 r .201, x 두께 .05, 가운데 구멍 r .06. ρ = 0 에서 이 하나가 −y(웜 쪽)를 향한다(극각 π)
   {
     const shape = shapeFrom(involuteOutline(K.WORM_N, 0.228, 0.201, Math.PI));
     shape.holes.push(circlePath(0, 0, 0.06));
@@ -389,7 +389,7 @@ export default function buildD142(): ModernModel {
     { stages: [2], text: '동쪽', k: 0.62, pos: [1.2, 0.75, 1.0], target: null },
     { stages: [2], text: '서쪽', k: 0.62, pos: [1.2, 0.75, -1.0], target: null },
     { stages: [1], text: '웜(나사 모양 기어)', k: 0.36, pos: [0.42, 0.62, 0.55], target: 'tipWorm', still: true },
-    { stages: [1], text: '웜 바퀴', k: 0.4, pos: [-0.28, 1.12, 0.45], target: 'tipWheel', still: true },
+    { stages: [1], text: '웜 기어', k: 0.4, pos: [-0.28, 1.12, 0.45], target: 'tipWheel', still: true },
     { stages: [1], text: '모터', k: 0.38, pos: [0.05, 0.66, 0.75], target: 'tipMotor' },
     { stages: [1], text: '돌림 축', k: 0.38, pos: [0.55, 1.2, 0.3], target: 'tipAxis1', still: true },
     { stages: [1], text: '웜 받침', k: 0.34, pos: [0.45, 0.78, 0.2], target: 'tipBearing' },
@@ -593,7 +593,7 @@ export default function buildD142(): ModernModel {
     if (stage === 1) out.push({ label: '웜이 돈 바퀴(평평에서)', value: K.f1((K.WORM_N * (rho / DEG)) / 360) });
     const principle = [
       '긴 축 하나를 돌려 판 여러 장이 함께 해를 향해요. 판이 해를 곧게 볼수록 빛을 많이 받아요.',
-      '웜이 한 바퀴 돌면 웜 바퀴는 이 하나(10°)만큼 돌아요. 그래서 작은 모터로 긴 축을 돌려요. 웜의 나사산은 거의 눕혀져 있어, 바람이 판을 밀어도 마찰에 막혀 바퀴가 웜을 돌리지 못해요.',
+      '웜이 한 바퀴 돌면 웜 기어는 이 하나(10°)만큼 돌아요. 그래서 작은 모터로 긴 축을 돌려요. 웜의 나사산은 거의 눕혀져 있어, 바람이 판을 밀어도 마찰에 막혀 바퀴가 웜을 돌리지 못해요.',
       '햇빛 줄의 간격은 같은데, 판이 비스듬하면 줄이 판 위에서 넓게 퍼지고 바깥 줄은 판을 비켜 가요. 그래서 받는 빛이 사이 각의 cos 만큼으로 줄어요.'
     ];
     out.push({ label: '원리', value: principle[stage]! });
@@ -601,7 +601,7 @@ export default function buildD142(): ModernModel {
     out.push({ label: '메모', value: '판 4장으로 줄이고 하루를 9초로 줄였어요. 실제 판은 몇 분마다 조금씩 움직여요(「시각」 막대로 해를 옮길 때도 바로 따라오게 그렸어요). 웜과 바퀴는 크게, 짙은 파랑은 전지 판이에요.' });
     out.push({ label: '메모', value: '노란 공이 해예요. 실제 해는 아주 멀고 크지만 판 옆에 가까이·작게 그렸고 동서 높이만 따라가요. 노란 점은 햇빛이고, 해가 멀어 햇빛 줄은 나란해요. 받는 빛은 각도만으로 계산했어요(구름·공기·그림자 빼고).' });
     out.push({ label: '메모', value: '밀대로 돌리거나 모터 하나로 여러 줄을 돌리는 것도 있어요. 아침·저녁에 옆 줄의 그림자를 피하는 동작은 뺐어요.' });
-    if (stage === 1) out.push({ label: '메모', value: '웜과 웜 바퀴가 보이게 돌림 장치 껍데기와 가운데 판 두 장·받침대를 치웠어요. 해 공도 숨기고 햇빛 줄은 먼 판 한 장 것만 그렸어요.' });
+    if (stage === 1) out.push({ label: '메모', value: '웜과 웜 기어가 보이게 돌림 장치 껍데기와 가운데 판 두 장·받침대를 치웠어요. 해 공도 숨기고 햇빛 줄은 먼 판 한 장 것만 그렸어요.' });
     if (stage === 2) out.push({ label: '메모', value: '축 끝에서 본 모습이에요. 앞 판 한 장의 햇빛 줄만 그렸고, 한낮에는 해 공이 화면 위로 벗어나요(노란 화살표가 해 쪽). 파란 화살표는 판 윗면에 곧게 선 방향, 노란 화살표는 해가 있는 쪽이에요. 밤에는 해와 노란 화살표를 숨겨요.' });
     return out;
   };
@@ -610,7 +610,7 @@ export default function buildD142(): ModernModel {
     group: g,
     stages: [
       { id: 'look', label: '해 따라가기', hint: '아침에는 동쪽, 낮에는 위, 저녁에는 서쪽을 향하도록 긴 축이 천천히 돌아요.', view: { pos: [3.6, 2.3, 2.15], target: [-0.42, 1.33, 0] } },
-      { id: 'drive', label: '웜과 웜 바퀴', hint: '모터가 웜을 여러 바퀴 돌려야 웜 바퀴와 축이 조금 돌아요. 가운데 판 두 장을 숨겼어요.', view: { pos: [0.8, 0.95, 1.1], target: [0, 0.92, 0] } },
+      { id: 'drive', label: '웜과 웜 기어', hint: '모터가 웜을 여러 바퀴 돌려야 웜 기어와 축이 조금 돌아요. 가운데 판 두 장을 숨겼어요.', view: { pos: [0.8, 0.95, 1.1], target: [0, 0.92, 0] } },
       { id: 'angle', label: '빛이 들어오는 각', hint: '파란 화살과 노란 화살이 겹칠수록 햇빛 줄이 판에 많이 닿아요. 「고정」을 눌러 비교해 보세요.', view: { pos: [3.5, 1.5, 0], target: [0, 1.3, 0] } }
     ],
     setStage,

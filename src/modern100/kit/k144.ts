@@ -28,6 +28,98 @@ export const HANDLE_LEN = 0.28;
 
 export const rodOf = (h: number): number => (ROD_PER_90 * h) / 90;
 
+// ───────────── 손잡이 기어 · 구동 막대 · 모서리 돌림쇠(2026-12-10 더함) ─────────────
+// 손잡이는 rotation.z = −h(앞에서 보아 시계 방향)로 돈다. 기어(피니언) 오른쪽(+x)에 물린 랙은 그때 아래(−y)로 간다:
+// v = ω × r = (0, 0, −ḣ) × (r, 0, 0) = (0, −ḣ·r, 0). 그래서 오른쪽 세로 막대는 s 만큼 내려가고(옆 핀 −y),
+// 띠가 오른쪽 아래 모서리를 돌아 아래 막대를 경첩 쪽(−x)으로, 오른쪽 위 모서리를 돌아 위 막대를 손잡이 쪽(+x)으로 끈다.
+/** 손잡이 기어 피치 반지름: 손잡이 180°(π) 에 막대 .16 → r = .16/π */
+export const PINION_R = (2 * ROD_PER_90) / Math.PI;
+export const PINION_N = 10;
+/** 막대 단면 가운데: 오른쪽 세로 막대 x, 아래 막대 y, 위 막대 y(모두 창짝 둘레 홈 속, z .04~.06) */
+export const ROD_X = 0.865;
+export const ROD_YB = 0.635;
+export const ROD_YT = 3.065;
+/** 모서리 돌림쇠(휘는 띠)의 호 반지름과 호 가운데 */
+export const BAND_R = 0.06;
+export const CB: [number, number] = [ROD_X - BAND_R, ROD_YB + BAND_R];
+export const CT: [number, number] = [ROD_X - BAND_R, ROD_YT - BAND_R];
+/** 막대 끝(s = 0 일 때). 세로 막대는 −y, 아래 막대는 −x, 위 막대는 +x 로 s 만큼 간다 */
+export const SIDE_Y0 = 0.86;
+export const SIDE_Y1 = 2.99;
+export const BOT_X0 = 0.45;
+export const BOT_X1 = 0.79;
+export const TOP_X0 = -0.8;
+export const TOP_X1 = 0.64;
+/** 잠금 핀 자리(s = 0): 옆 핀 y, 아래 핀 x, 위 핀 x */
+export const PIN_C1_Y = 1.1;
+export const PIN_C2_Y = 2.5;
+export const PIN_B_X = 0.7;
+export const PIN_T_X = -0.76;
+const BAND_ARC = (Math.PI * BAND_R) / 2;
+/** 아래 띠 길이(세로 곧은 부분 + 호 + 가로 곧은 부분), 위 띠 길이 */
+export const BAND_LB = SIDE_Y0 - CB[1] + BAND_ARC + (CB[0] - BOT_X1);
+export const BAND_LT = CT[1] - SIDE_Y1 + BAND_ARC + (CT[0] - TOP_X1);
+/** 오른쪽 세로 막대 단면 면(x .855~.875). 랙 부분은 이뿌리 x .8637 까지 깎이고 이끝은 x .8407 */
+export const ROD_XL = 0.855;
+export const ROD_XR = 0.875;
+/** 랙 이 번호 범위(이 가운데 y = HANDLE_Y + k·p, s = 0 일 때) */
+export const RACK_K0 = -2;
+export const RACK_K1 = 7;
+/**
+ * 오른쪽 세로 막대(랙 포함)의 x·y 외곽(s = 0, 반시계). 압력각 20°, 이높이 m(이끝) + 1.25m(이뿌리), 피치 p = πm.
+ * 피치선 x = HANDLE_X + PINION_R. 이 두께는 피치선에서 p/2 의 .96 배(조금의 틈).
+ */
+export function rodOutline(): [number, number][] {
+  const m = (2 * PINION_R) / PINION_N;
+  const p = Math.PI * m;
+  const pl = HANDLE_X + PINION_R;
+  const xr = pl + 1.25 * m;
+  const xt = pl - m;
+  const t20 = Math.tan(20 * DEG);
+  const hp = (p / 4) * 0.96;
+  const ht = hp - m * t20;
+  const hr = hp + 1.25 * m * t20;
+  const yk = (k: number): number => HANDLE_Y + k * p;
+  const yTop = yk(RACK_K1) + p / 2;
+  const yBot = yk(RACK_K0) - p / 2;
+  const out: [number, number][] = [
+    [ROD_XR, SIDE_Y0],
+    [ROD_XR, SIDE_Y1],
+    [ROD_XL, SIDE_Y1],
+    [ROD_XL, yTop],
+    [xr, yTop]
+  ];
+  for (let k = RACK_K1; k >= RACK_K0; k--) {
+    const y = yk(k);
+    out.push([xr, y + hr], [xt, y + ht], [xt, y - ht], [xr, y - hr]);
+  }
+  out.push([xr, yBot], [ROD_XL, yBot], [ROD_XL, SIDE_Y0]);
+  return out;
+}
+
+/**
+ * 모서리 띠가 지나는 길 위의 점(창짝 x, y). 'b' 는 세로 막대 아래 끝(s 0)에서 내려가 모서리를 돌아 −x 로,
+ * 't' 는 세로 막대 위 끝(s 0)에서 올라가 모서리를 돌아 −x 로. 띠의 한 점(재료 위치 q)은 'b' 에서 u = q + s, 't' 에서 u = q − s.
+ */
+export function bandPoint(which: 'b' | 't', u: number): [number, number] {
+  if (which === 'b') {
+    const lv = SIDE_Y0 - CB[1];
+    if (u <= lv) return [ROD_X, SIDE_Y0 - u];
+    if (u <= lv + BAND_ARC) {
+      const f = (u - lv) / BAND_R;
+      return [CB[0] + BAND_R * Math.cos(f), CB[1] - BAND_R * Math.sin(f)];
+    }
+    return [CB[0] - (u - lv - BAND_ARC), ROD_YB];
+  }
+  const lv = CT[1] - SIDE_Y1;
+  if (u <= lv) return [ROD_X, SIDE_Y1 + u];
+  if (u <= lv + BAND_ARC) {
+    const f = (u - lv) / BAND_R;
+    return [CT[0] + BAND_R * Math.cos(f), CT[1] + BAND_R * Math.sin(f)];
+  }
+  return [CT[0] - (u - lv - BAND_ARC), ROD_YT];
+}
+
 export type Phase = 'locked' | 'turnHandle' | 'opening' | 'closing' | 'tilting' | 'tiltClosing';
 
 export interface Pose {
@@ -55,7 +147,7 @@ export function autoAt(t: number): Pose {
   return { h: 0, omega: 0, tau: 0, dh: 0, dOpen: 0, phase: 'locked' };
 }
 
-/** 핀 상태(머리 r .02 기준, 설계표 검산 1) */
+/** 핀 상태(머리 r .02 기준, 설계표 검산 1). 2026-12-10 핀이 −y·−x·+x 로 가게 받침쇠를 거울로 옮겨도 s 의 문턱은 그대로 */
 export const sideLocked = (s: number): boolean => s < 0.04;
 export const bottomEngaged = (s: number): boolean => s > 0.12;
 export const topEngaged = (s: number): boolean => s < 0.12;
