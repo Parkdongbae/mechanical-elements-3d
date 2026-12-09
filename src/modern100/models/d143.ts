@@ -247,7 +247,7 @@ export default function buildD143(): ModernModel {
     const pg = extrude(sh, 0.04, 0, 32);
     pg.translate(0, 0, 0.1);
     padG.add(named(mesh(pg, matBar), 'pad'));
-    padG.add(named(mesh(boxGeo(-0.3, 0.1, 1.55, 1.59, 0.12, 0.122), matRed), 'padStripe'));
+    padG.add(named(mesh(boxGeo(-0.3, 0.06, 1.55, 1.59, 0.12, 0.122), matRed), 'padStripe'));
     // 판 끝 걸이: 팔 1 끝 핀이 x 쪽으로 미끄러지는 홈(x .32~.37, z = 지레 축 z ± .008)
     const tsh = shapeFrom(rectPts(0.3, K.KZ - 0.01, 0.38, K.KZ + 0.028));
     tsh.holes.push(rectHole(0.32, K.KZ - 0.008, 0.37, K.KZ + 0.008));
