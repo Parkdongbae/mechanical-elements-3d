@@ -3,14 +3,18 @@
 # 설계표: docs/mm507-sheets/132.md (H = √(L² − (2·rb·sin(φ/2))²), 비틀림 φ 110° ↔ 30°, 막대 기울기 43° ↔ 12°)
 # 여기서는 위아래를 뒤집었다: 7×11 틀을 눕히고, 도는 원판(+ 지레)을 아래에, 누름판을 위에 둔다. 누름판 무게가 막대를 늘 눌러
 # 공이 소켓(오목한 컵)에서 빠지지 않는다(책의 누름판 대신 이 무게가 되돌리는 힘). 누름판은 세운 9칸 축 두 개를 따라 위아래로만 간다.
-# 틀 자리: 긴 변 구멍 x = 0 … 80 (1~11번). 도는 원판 축 = 6번 (40, 0), 안내 축 = 2번 (8, 0)·10번 (72, 0).
+# 틀 자리: 긴 변 구멍 x = 0 … 80 (1~11번). 도는 원판 축 = 5번 (32, 0), 안내 축 = 1번 (0, 0)·9번 (64, 0).
+# 틀 구멍(holes.py, Studio 자료 39794): 7×11 틀은 네 변 홀수 번만 위아래로 뚫려 있고 짝수 번은 옆 구멍이다.
+# 전에는 6번·2번·10번(옆 구멍)에 세로 축을 꽂았으므로 세 축을 함께 한 칸(8 mm) 왼쪽으로 옮겼다(서로 사이는 그대로라 출력 부품 모양도 그대로).
 import math
 from functools import lru_cache
 
 import manifold3d as mf
 
 import common as CM
+import holes as HOL
 import parts as P
+import solids as SO
 from draw import *  # noqa: F401,F403
 
 NO = 132
@@ -24,11 +28,14 @@ CUP_R = BR + CUP_CL
 C_PRINT = 2.5             # 뽑는 자세에서 공 가운데 높이(공 아래를 2.5 에서 잘라 바닥에 붙임)
 NECK_W, BAR_W, BAR_H = 4.0, 6.0, 2 * C_PRINT   # 목 폭, 막대 폭, 막대 높이(뽑는 자세)
 NECK_L = 9.0              # 공 가운데 ~ 굵은 몸통 시작
-AX = (5 * STUD, 0.0)      # 도는 원판 축(틀 좌표)
-GUIDES = [(STUD, 0.0), (9 * STUD, 0.0)]
+AX = (4 * STUD, 0.0)      # 도는 원판 축(틀 좌표) = 긴 변 5번
+GUIDES = [(0.0, 0.0), (8 * STUD, 0.0)]   # 안내 축 = 긴 변 1번·9번
+# 눕힌 7×11 틀(긴 변이 x, 짧은 변이 y, 앞 긴 변 = 아랫변 y 0). 이 파일은 틀 밑면 z 0, 윗면 T(7.8) — 레고 틀 8 mm 는 −0.2 ~ 7.8 로 본다.
+FRAME = HOL.Frame("frame7x11", at=(0.0, 0.0, T - HOL.THICK / 2), i="+y", j="+x")
 HEAD_R = 24.0
 ARM_R = 6 * STUD          # 지레 끝 구멍(48)
-Z_HEAD0 = T + 4.0         # 반 부시 위
+HB = 4.0                  # 반 부시 두께
+Z_HEAD0 = T + HB          # 반 부시 위
 Z_HEAD1 = Z_HEAD0 + T     # 도는 원판 윗면 = 아래 소켓 가운데 높이
 A_PLATEN = (35.0, 215.0)  # 누름판 소켓 방위(돌지 않음)
 
@@ -156,9 +163,9 @@ GUIDE = dict(
               "막대 길이는 그대로라 곧게 설수록 두 판 사이가 벌어져 누름판이 밀려 올라가요. 곧게 설수록 지레를 많이 움직여도 조금만 올라가서 힘이 세져요(책의 프레스는 이 힘으로 누름판을 눌러요).",
     lego=[("frame7x11", 1, "받침(눕힘)"), ("axle3", 1, "도는 원판 축"), ("axle9", 2, "안내 축"), ("half_bush", 1), ("bush", 2), ("pin", 1, "지레 손잡이")],
     steps=[
-        "7×11 틀(자홍)을 눕혀 놓고 긴 변 구멍을 왼쪽부터 1~11번이라고 해요.",
-        "3칸 축(노랑)을 6번 구멍에 위에서 꽂고 반 부시(노랑) → 도는 원판(지레가 틀 안쪽) 순으로 끼워요. 축 아래 끝이 틀 아랫면과 같아요.",
-        "9칸 축(연회색) 두 개를 2번·10번 구멍에 세우고 틀 위에 부시(연회색)를 하나씩 끼워 받쳐요.",
+        "7×11 틀(자홍)을 긴 변이 앞으로 오게 눕혀 놓고, 앞 긴 변 구멍을 왼쪽부터 1~11번이라고 해요. 홀수 번은 위아래로 뚫린 구멍, 짝수 번은 옆으로 뚫린 구멍이에요.",
+        "3칸 축(노랑)을 5번 구멍(위아래로 뚫린 구멍)에 위에서 꽂고 반 부시(노랑) → 도는 원판(지레가 틀 안쪽) 순으로 끼워요. 축 아래 끝이 틀 아랫면과 같아요.",
+        "9칸 축(연회색) 두 개를 1번·9번 구멍(위아래로 뚫린 구멍)에 세우고 틀 위에 부시(연회색)를 하나씩 끼워 받쳐요.",
         "막대 두 개의 공을 도는 원판의 컵에 얹고, 누름판의 안내 구멍을 두 9칸 축에 꿰어 내려 누름판 컵에 위 공이 들어가게 얹어요.",
         "지레 끝 구멍에 검정 핀을 꽂아 손잡이로 쓰고, 지레를 좌우로 돌리며 누름판이 오르내리는 것을 봐요.",
     ],
@@ -173,6 +180,53 @@ GUIDE = dict(
 
 
 # ═════════════ 계산 ═════════════
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향) — 눕힌 틀이라 세로 = z"""
+    return [("도는 원판 축(3칸)", ("아랫변", 5), "z"), ("안내 축(9칸) 1번", ("아랫변", 1), "z"), ("안내 축(9칸) 9번", ("아랫변", 9), "z")]
+
+
+def lever_end(phi):
+    """지레 끝 구멍(틀 좌표 x, y)"""
+    a = math.radians(90.0 + psi_of(phi))
+    return (AX[0] + ARM_R * math.cos(a), AX[1] + ARM_R * math.sin(a))
+
+
+def _zc(xy, z0, z1, r, r_in=0.0):
+    return SO.tube((*xy, z0), (*xy, z1), r, r_in) if r_in else SO.cylinder((*xy, z0), (*xy, z1), r)
+
+
+@lru_cache(None)
+def solids(phi):
+    head, plat, bars, _ = pose(phi)
+    out = [("틀", SO.frame(FRAME)), ("도는 원판 축", _zc(AX, 0.0, 3 * STUD, 2.4)), ("반 부시", _zc(AX, T, Z_HEAD0, 3.0, 2.45))]
+    for k, g in enumerate(GUIDES):
+        out += [(f"안내 축 {k + 1}", _zc(g, 0.0, 9 * STUD, 2.4)), (f"안내 축 부시 {k + 1}", _zc(g, T, T + STUD, 3.6, 2.45))]
+    le = lever_end(phi)
+    out += [("손잡이 핀", _zc(le, Z_HEAD1 - STUD, Z_HEAD1 + STUD, 2.4))]
+    out += [("도는 원판", head), ("누름판", plat)] + [(f"공 막대 {k + 1}", b) for k, b in enumerate(bars)]
+    return out
+
+
+ALLOWED = {("도는 원판 축", "도는 원판"), ("손잡이 핀", "도는 원판")}   # 축이 제 십자 구멍에, 핀이 지레 끝 구멍에
+
+
+def overlaps():
+    bad, worst, n = [], 0.0, 0
+    for phi in (PHI_REST, PHI_PRESS):
+        sol = solids(phi)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                (a, ma), (b, mb) = sol[i], sol[j]
+                if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                    continue
+                v, hit = SO.overlap(ma, mb)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{phi:.0f}° {a}↔{b} {v:.2f}")
+    return bad, worst, n
+
+
 def neck_tilt_max():
     """목(폭 4 × 높이 5)의 가장 바깥 모서리가 컵 테에 닿기 전까지 막대가 기울 수 있는 각"""
     hd = math.hypot(NECK_W / 2, BAR_H / 2)
@@ -183,6 +237,7 @@ def check():
     H0, H1 = H_of(PHI_REST), H_of(PHI_PRESS)
     t0, t1 = tilt_of(PHI_REST), tilt_of(PHI_PRESS)
     tmax = neck_tilt_max()
+    bad_ov, worst_ov, nov = overlaps()
     lens, ovs, gaps, gbb, gax = [], [], [], [], []
     axle = CM.prism(Point(*AX).buffer(2.4, 32), 0.0, 3 * STUD)
     guides = [CM.prism(Point(*g).buffer(2.4, 32), 0.0, 9 * STUD) for g in GUIDES]
@@ -208,6 +263,9 @@ def check():
     neck_ok = NECK_W / 2 < BR and BAR_H / 2 < BR
     gs = lambda g: "3 이상" if g >= 2.99 else f"{g:.2f}"   # noqa: E731
     return [
+        FRAME.check_row(inserts()),
+        ("레고·출력 부품끼리 겹치지 않음(쉬는 자세·다 돌린 자세)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³(틀은 실제 방향 구멍만 뚫어서 잼)"),
         ("막대 길이가 늘 같음(두 판의 운동이 서로 맞음)", lerr < 1e-9, f"오차 {lerr:.1e} mm (공 가운데 사이 {L})"),
         ("비틀림 110° → 30° 에서 두 판 사이 H / 누름판이 올라가는 거리", abs((H1 - H0) - 9.44) < 0.05,
          f"{H0:.2f} → {H1:.2f} mm, 행정 {H1 - H0:.2f} mm (설계표 0.177/0.3 × 16 = {0.1769 / 0.3 * RBC:.2f})"),
@@ -298,7 +356,7 @@ def draw():
     out.append(f.save("132-parts.svg", "132 프레스의 비스듬한 막대 부품 그림"))
 
     f = Fig(900, 900)
-    f.text(20, 32, "132 조립 — 7×11 틀(눕힘) 긴 변 6번 = 도는 원판, 2·10번 = 안내 축. 지레를 돌리면 누름판이 올라가요", "h", "start", px=True)
+    f.text(20, 32, "132 조립 — 7×11 틀(눕힘) 긴 변 5번 = 도는 원판, 1·9번 = 안내 축. 지레를 돌리면 누름판이 올라가요", "h", "start", px=True)
     f.at(40, 330, 3.3)
     _side_scene(f, PHI_REST, f"쉬는 자세: 비틀림 {PHI_REST:.0f}°, 막대 {tilt_of(PHI_REST):.0f}° 기움")
     f.at(470, 330, 3.3)
@@ -311,7 +369,7 @@ def draw():
     f.text(f.xy(AX[0], 0)[0], 560 + 100, "위에서(다 돌림): 지레를 80° 돌림", "s", px=True)
     f.arc_arrow(AX[0], AX[1], ARM_R - 4, 90 + psi_of(PHI_REST), 90 + psi_of(PHI_PRESS))
     y = notes(f, 700, [
-        "1) 7×11 틀을 눕혀요.  2) 6번에 3칸 축 → 반 부시 → 도는 원판(지레가 틀 안쪽).  3) 2·10번에 9칸 축을 세우고 틀 위에 부시.",
+        "1) 7×11 틀을 눕혀요.  2) 5번에 3칸 축 → 반 부시 → 도는 원판(지레가 틀 안쪽).  3) 1·9번에 9칸 축을 세우고 틀 위에 부시.",
         "4) 공 막대 두 개를 도는 원판 컵에 얹고, 누름판을 컵이 아래로 오게 뒤집어 두 안내 축에 꿰어 내려 위 공에 얹어요.",
         "5) 지레 끝에 핀(손잡이). 지레를 돌리면 막대가 곧게 서며 누름판이 올라가요. 누름판에 지우개 같은 것을 얹어 들어 올려 봐요.",
     ])

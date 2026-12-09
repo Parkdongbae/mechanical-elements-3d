@@ -208,10 +208,12 @@ GUIDE = dict(
     principle="두 바퀴는 똑같이 세 구간으로 되어 있어요. 원호 이끼리 물리면 1 : 1 로 같은 빠르기, 구동의 긴 부채꼴(반지름 36)이 피동의 짧은 이(반지름 12)를 "
               "밀면 피동이 3배 빨라지고, 구동의 짧은 이가 피동의 긴 부채꼴을 밀면 1/3 로 느려져요. 긴 반지름 + 짧은 반지름 = 원호 + 원호 = 두 축 사이(48)라서 "
               "늘 맞물리고, 세 구간의 이 간격이 같아서 구동이 한 바퀴 돌면 피동도 정확히 한 바퀴 돌아요.",
-    lego=[("frame7x11", 1, "뒤판(가로로 세움)"), ("axle4", 2), ("bush", 3), ("gear12", 1, "손잡이")],
+    lego=[("frame7x11", 1, "뒤판(가로로 세움)"), ("axle4", 2), ("bush", 3), ("gear12", 1, "손잡이"),
+          ("pin", 2, "발"), ("beam7", 2, "발(뒤판 밑에 앞뒤로)")],
     steps=[
         "7×11 틀(자홍)을 긴 변이 아래로 가게 세워요. 윗변 구멍을 왼쪽부터 1~11번이라고 해요. 3번이 구동 축, 9번이 피동 축이에요(6칸 = 48 mm).",
-        "4칸 축(검정) 두 개를 뒤에서 부시를 끼워 윗변 3번·9번 구멍에 꽂아요.",
+        "아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂아 반이 밑으로 나오게 하고, 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 앞에서 여섯째 구멍을 두 핀에 끼워 발로 써요.",
+        "4칸 축(검정) 두 개를 뒤에서 부시를 끼워 윗변 3번·9번(앞뒤로 뚫린 구멍)에 꽂아요.",
         "구동 바퀴를 3번 축에, 피동 바퀴를 9번 축에 끼워요. 구동의 긴 부채꼴 가운데가 피동의 짧은 이 가운데와 두 축 사이에서 물리게 돌려 맞춰요(그림 왼쪽 자세).",
         "구동 축 앞에 12이 기어 손잡이, 피동 축 앞에 부시를 끼워요.",
         "손잡이를 반시계로 아주 천천히 돌려도 피동 바퀴가 걸리지 않고 빨라졌다 느려지는지 봐요.",
@@ -225,13 +227,112 @@ GUIDE = dict(
               "그래서 끝 이를 모두 남기고, 첫 이를 이 간격의 1/4 자리에 두고, 구간이 바뀌는 앞뒤 ±10° 동안 두 바퀴가 지나는 자리만 서로 조금 깎았어요(이끝 모서리와 "
               "반지름이 바뀌는 계단 면). 바퀴마다 깎인 넓이는 약 18 mm² 예요.",
               "그래서 구간이 바뀌는 순간 피동이 설계표의 각보다 잠깐(많아야 약 4°) 뒤처졌다가 다시 따라잡아요. 아주 천천히 돌려도 걸리지 않아요(관성 없이 계산).",
-              "책 그림의 두 중심을 잇는 연결대 대신 레고 틀이 두 축 거리를 잡아요. 손잡이는 12이 기어예요."],
+              "책 그림의 두 중심을 잇는 연결대 대신 레고 틀이 두 축 거리를 잡아요. 손잡이는 12이 기어예요.",
+              "세운 틀은 두께 8 mm 모서리로만 서면 넘어지므로, 틀 밑에 7칸 빔 두 개를 앞뒤로 눕혀 발로 달았어요."],
 )
+
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# 단계 좌표: x 오른쪽(그림의 x), y 뒤, z 위(그림의 y). 구동 축 = 윗변 3번 = (0, ·, 0).
+# 층(y): 손잡이·피동 부시 [−16, −8] → 두 바퀴 [−8, −0.2] → 세운 7×11 틀 [0, 8] → 뒤 부시 [8, 16]. 4칸 축 y −16 ~ 16.
+# 세운 7×11 틀은 네 변 홀수 번만 앞뒤로 뚫려 있고 짝수 번은 옆 구멍이다(holes.py) — 아랫변 짝수 번은 위아래로 뚫려 발 핀을 꽂는다.
+import holes as H
+import solids as SD
+
+FR_T = H.THICK
+FRAME = H.Frame("frame7x11", at=(-16.0, FR_T / 2, -48.0), i="+z", j="+x")      # 긴 변을 아래로 세운 틀(구멍 축 = 앞뒤)
+AX_Y = (-2 * FR_T, 2 * FR_T)                     # 4칸 축
+WHEEL_Y = (-FR_T, -FR_T + T)                     # 바퀴(두께 7.8, 틀 앞면과 0.2 틈)
+FRONT_Y = (-2 * FR_T, -FR_T)                     # 손잡이(12이 기어)·피동 앞 부시
+BACK_Y = (FR_T, 2 * FR_T)                        # 뒤 부시
+FRAME_BOT = -52.0
+FOOT_N = (2, 10)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = FR_T / 2
+FOOT_Y = (FOOT_YC - 5 * STUD, FOOT_YC + STUD)      # 7칸 빔 끝 구멍(앞으로 다섯 칸, 뒤로 한 칸)
+FOOT_TOP = FRAME_BOT
+FOOT_Z = FOOT_TOP - 4.0
+FOOT_PIN = (FOOT_TOP - STUD, FRAME_BOT + STUD)     # 발 핀(2칸): 발 빔 8 + 틀 아랫변 8
+TH_SHOW = math.degrees(AB) / 2                    # 그림 자세: 긴 부채꼴이 짧은 이를 밂
+
+
+def wheel3d(driver=True, th=TH_SHOW):
+    """바퀴 입체(앞에서 본 평면 모양 × y 두께). 앞에서 본 (x, 그림 y) = 단계 (x, z)"""
+    a, b = placed(th)
+    g = plan(a) if driver else b.difference(mv(P.cross_hole(), CD, 0))
+    m = CM.layers([(g, 0, T)])                   # 제 (u, v, w) → (u, WHEEL_Y[0] + T − w, v): 돌림(거울 아님)
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (0.0, WHEEL_Y[0] + T, 0.0)))
+
+
+def inserts():
+    return [("구동 4칸 축", ("윗변", 3), "y"), ("피동 4칸 축", ("윗변", 9), "y")]
+
+
+def feet_inserts():
+    return [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N]
+
+
+def _yax(x, y0, y1, r=2.4):
+    return SD.cylinder((x, y0, 0.0), (x, y1, 0.0), r)
+
+
+def solids3d(th=TH_SHOW):
+    out = [("틀", SD.frame(FRAME))]
+    for x, nm in ((0.0, "구동"), (CD, "피동")):
+        out += [(f"{nm} 4칸 축", _yax(x, *AX_Y)), (f"{nm} 뒤 부시", SD.tube((x, BACK_Y[0], 0), (x, BACK_Y[1], 0), 3.6))]
+    out += [("손잡이 12이 기어", SD.tube((0, FRONT_Y[0], 0), (0, FRONT_Y[1], 0), 6.8)),
+            ("피동 앞 부시", SD.tube((CD, FRONT_Y[0], 0), (CD, FRONT_Y[1], 0), 3.6)),
+            ("구동 바퀴", wheel3d(True, th)), ("피동 바퀴", wheel3d(False, th))]
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_PIN[0]), (x, FOOT_YC, FOOT_PIN[1]), 2.4)))
+        bm = SD.box((x - 3.6, FOOT_Y[0] - 3.6, FOOT_TOP - STUD), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+        for k in range(7):
+            y = FOOT_Y[0] + STUD * k
+            bm = bm - SD.cylinder((x, y, FOOT_TOP - STUD - 1), (x, y, FOOT_TOP + 1), 2.45)
+        out.append((f"발 7칸 빔 x{x:.0f}", bm))
+    return out
+
+
+ALLOWED3 = {("구동 4칸 축", "구동 바퀴"), ("피동 4칸 축", "피동 바퀴")}   # 바퀴 십자 구멍에 꽂힌 축(입체는 둥근 축으로 어림)
+
+
+def overlaps3d():
+    sol = solids3d()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, b = sol[i][0], sol[j][0]
+            if (a, b) in ALLOWED3 or (b, a) in ALLOWED3:
+                continue
+            v, hit = SD.overlap(sol[i][1], sol[j][1])
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, n
+
+
+def rows3d():
+    bad, worst, n = overlaps3d()
+    low = -(RB + M)                               # 바퀴 가장 낮은 곳(긴 부채꼴 이끝)
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
+    pin_len = FOOT_PIN[1] - FOOT_PIN[0]
+    return [
+        FRAME.check_row(inserts(), "틀 면에 수직으로 꽂는 축은 앞뒤로 뚫린 구멍(홀수 번)에만"),
+        FRAME.check_row(feet_inserts(), "발 핀은 아랫변의 위아래로 뚫린 옆 구멍(짝수 번)에"),
+        ("4칸 축 길이 = 손잡이 8 + 바퀴 7.8(+틈 0.2) + 틀 8 + 부시 8", abs((AX_Y[1] - AX_Y[0]) - 4 * STUD) < 1e-9 and WHEEL_Y[1] <= 0.0,
+         f"축 y {AX_Y[0]:.0f} ~ {AX_Y[1]:.0f}, 바퀴 {WHEEL_Y[0]:.1f} ~ {WHEEL_Y[1]:.1f}, 틀 0 ~ 8"),
+        ("틀·축·바퀴·발끼리 겹치지 않음(입체)", not bad, ("; ".join(bad[:6])) if bad else f"짝 {n}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음", f0 <= FRONT_Y[0] + 4.0 and f1 >= FR_T + 4.0 and FOOT_X[1] - FOOT_X[0] >= 4 * STUD and abs(pin_len - 2 * STUD) < 1e-9,
+         f"발 y {f0:.1f} ~ {f1:.1f}(틀 0 ~ 8, 가장 앞 손잡이 {FRONT_Y[0]:.0f}), 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm, 발 핀 2칸"),
+        ("바퀴가 틀 아랫변·발에 닿지 않음", low > FRAME_BOT + 2, f"바퀴 가장 낮은 곳 z {low:.1f}, 틀 아래 끝 {FRAME_BOT:.0f}"),
+    ]
 
 
 def _scene(f, th, title):
     fr, bot, left, right, top = frame(11, 7, -16, -48)
     f.lego(fr, "frame7x11", 0.45, 0.9, dash="4 2")
+    for x in FOOT_X:            # 발(앞에서 본 7칸 빔 끝모습, 틀 밑)
+        f.lego(box(x - 3.6, FOOT_TOP - STUD, x + 3.6, FOOT_TOP), "beam7", 0.35, 0.9, dash="4 2")
     a, b = placed(th)
     f.printed(a.difference(P.cross_hole()), 0.95)
     f.printed(b.difference(mv(P.cross_hole(), CD, 0)), 0.95, "hp2")
@@ -365,4 +466,4 @@ def check():
         ("구간이 바뀌는 곳만 깎음", cutA < 40 and cutB < 40, f"구동 {cutA:.1f} mm², 피동 {cutB:.1f} mm²(구간마다 ±{CUT_WIN:.0f}°, 더 깎기 {CUT_BUF} mm)"),
         ("살 두께: 십자 구멍 ~ 짧은 이 이뿌리 / 바퀴 몸통(이 빼고, 깎은 곳 포함)", w >= 2.0 and thin < 1.0, f"{w:.2f} mm / 2 mm 보다 얇은 곳 {thin:.2f} mm²"),
         ("이끝 폭(짧은 이 / 원호 / 긴 부채꼴)", min(tips) >= 0.6, " / ".join(f"{t:.2f}" for t in tips) + " mm"),
-    ]
+    ] + rows3d()

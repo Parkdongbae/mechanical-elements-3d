@@ -4,8 +4,12 @@
 # 여기서는 멈치 A 를 휘는 판 대신 핀 b 에 걸린 레버(무게로 받침 핀에 얹힘, 「축 멈치」 꼴)로, 가벼운 스프링은 공용 908 판 스프링으로 만든다.
 # 밸런스는 상자의 작은 바퀴(Ø56)를 롤러 축 뒤에 끼워 손으로 천천히 오가게 돌린다(머리카락 태엽이 없어 혼자 흔들리지 않음 — simplify).
 # 설계표: docs/mm507-sheets/291.md (이 12, 바퀴 시계 방향, 롤러 홈 g, 핀이 반시계로 올 때 들어 올림) 를 약 31 배로 옮김.
-# 받침: 11×15 틀을 세움. 롤러 축 A = 왼변 13번, 멈치 축 b = 오른변 13번, 바퀴 축 W = 왼변·오른변 9번에 건 11칸 빔 3번.
-# 층(뒤 → 앞): 밸런스 바퀴·도르래 → 틀 → 가로 빔 → 바퀴·롤러·멈치 → 가벼운 스프링(908)·갈고리·핀 a → 핀 팔.
+# 받침: 11×15 틀을 세움. 롤러 축 A = 왼변 13번, 멈치 축 b = 오른변 13번, 바퀴 축 W = 틀 아랫변·윗변 3번에 세운 15칸 빔 9번,
+#   멈치 받침 핀 = 아랫변·윗변 9번에 세운 15칸 빔 12번. 틀 구멍(Studio 자료 39790)은 네 변 홀수 번만 앞뒤로 뚫려 있어,
+#   전에 쓰던 가로 11칸 빔(왼변·오른변 12번 = 옆 구멍)을 세로 15칸 빔 둘로 바꿨다(W·받침 핀 자리는 그대로).
+#   밸런스 바퀴(Ø56)와 도르래(Ø32)가 같은 층이면 겹쳐서 밸런스 바퀴를 한 층 뒤로(롤러 축 8칸), 멈치 축은 부시 둘이 들어가게 4칸 축.
+#   세운 틀은 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 7칸 빔 두 개를 앞뒤로 눕혀 발로 단다.
+# 층(뒤 → 앞): 밸런스 바퀴 → 도르래 → 틀 → 세로 빔 → 바퀴·롤러·멈치 → 가벼운 스프링(908)·갈고리·핀 a → 핀 팔.
 # 계산: 밸런스 각 ψ(t) = −200°·cos(πt). 반시계로 올 때 멈치 들림 δ = 핀이 스프링과 겹치지 않는 가장 작은 각, 시계로 갈 때 스프링 눌림 σ 도 같은 방법.
 #   바퀴 각은 매 순간 「멈치 d 나 롤러에 닿을 때까지 시계 방향으로 돈 각」을 다각형 겹침으로 구한다.
 import math
@@ -14,6 +18,7 @@ from functools import lru_cache
 import shapely
 
 import common as CM
+import holes as HOL
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -110,8 +115,9 @@ def pin_arm_layers():
 
 
 def _pin_arm_make():
+    """뽑는 자세: 팔 층이 바닥, 핀이 위. 조립하면 뒤집혀 핀이 뒤로 가므로 앞에서 본 모양(pin_arm_layers)의 거울 모양으로 뽑는다"""
     a, p = pin_arm_layers()
-    return CM.layers([(a, 0, T), (p, T, 2 * T)])
+    return CM.layers([(affinity.scale(a, -1, 1, origin=(0, 0)), 0, T), (affinity.scale(p, -1, 1, origin=(0, 0)), T, 2 * T)])
 
 
 def roller_world(psi, g=None):
@@ -296,16 +302,16 @@ GUIDE = dict(
                "반대로 돌아올 때는 핀이 스프링을 밑에서 들어 올리고, 스프링이 갈고리 k 를 밀어 멈치 A 전체가 들려 이 하나가 풀려요. "
                "풀린 바퀴의 다음 이가 롤러의 홈 g 벽을 쳐 밸런스에 힘을 돌려주고, 핀이 스프링 끝을 지나면 멈치가 떨어져 다음 이를 막아요. "
                "밸런스가 한 번 오갈 때 바퀴는 이 하나(30°)씩 나아가고, 밸런스가 방해받는 곳은 그 한 곳뿐이에요."),
-    lego=[("frame11x15", 1, "세운 받침"), ("beam11", 2, "바퀴 축 빔·멈치 받침 빔"), ("wheel_small", 1, "밸런스(손으로 돌림)"),
-          ("axle7", 1, "롤러 축"), ("axle5", 1, "바퀴 축"), ("axle3", 1, "멈치 축"), ("bush", 6),
-          ("pin", 7, "가로 빔 4·908 뿌리 2·고무줄 걸이 1"), ("pin3", 1, "멈치 받침 핀"), ("band_white", 1, "바퀴를 돌리는 힘")],
+    lego=[("frame11x15", 1, "세운 받침"), ("beam15", 2, "바퀴 축 빔·멈치 받침 빔(세로)"), ("wheel_small", 1, "밸런스(손으로 돌림)"),
+          ("axle8", 1, "롤러 축"), ("axle5", 1, "바퀴 축"), ("axle4", 1, "멈치 축"), ("bush", 6),
+          ("pin", 9, "세로 빔 4·908 뿌리 2·고무줄 걸이 1·발 2"), ("pin3", 1, "멈치 받침 핀"), ("beam7", 2, "발"), ("band_white", 1, "바퀴를 돌리는 힘")],
     buy=[("끈", "30 cm")],
     steps=[
-        "11×15 틀(하늘색)을 긴 변이 세로가 되게 세워요. 왼변·오른변 구멍은 아래부터 1~15번이에요. 11칸 빔(자홍) 두 개를 틀 앞에 가로로 대고 1번·11번 구멍을 왼변·오른변 9번, 12번에 핀(검정)으로 꽂아요. 위 빔(12번 높이) 9번 구멍에 3칸 핀(파랑)을 앞으로 꽂아 멈치 받침으로 해요.",
-        "5칸 축(연회색)을 뒤에서 부시 → 901 큰 도르래(틀 뒤) → (틀 안 빈칸) → 아래 빔 3번 → 탈진 바퀴 차례로 꽂아요. 이끝이 시계 방향으로 앞서게(앞에서 볼 때) 끼워요.",
-        "908 판 스프링의 뿌리 두 구멍을 멈치의 두 구멍에 핀(검정)으로 붙여요(띠가 왼쪽으로, 갈고리 k 입술 밑을 지나게). 3칸 축(노랑)을 틀 오른변 13번에 앞으로 꽂고 부시 → 멈치 → 부시 차례로 끼워, 멈치가 받침 핀에 얹히고 멈치 d 가 바퀴 맨 위 오른쪽 이를 막게 해요.",
-        "7칸 축(노랑)을 뒤에서 작은 바퀴(밸런스) → 틀 왼변 13번 → 부시 → 롤러 → (빈칸) → 핀 a 팔(핀이 뒤로) → 부시 차례로 꽂아요. 핀 a 가 판 스프링 끝 가까이에서 돌게 돼요.",
-        "끈을 도르래에 묶어 앞에서 볼 때 반시계로 3바퀴 감고(끈이 도르래 왼쪽에서 위로), 끝을 흰 고무줄에 묶어 틀 윗변 1번 구멍에 뒤로 꽂은 핀에 걸어요. 뒤의 작은 바퀴를 손으로 반 바퀴씩 천천히 오가게 돌려 봐요.",
+        "11×15 틀(하늘색)을 긴 변이 세로가 되게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~11번, 왼변·오른변은 아래부터 1~15번이에요(홀수 번은 앞뒤로 뚫린 구멍). 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래로 꽂고 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 끼워 발로 써요. 15칸 빔(검정) 두 개를 틀 앞에 세로로 대고 1번·15번 구멍을 아랫변·윗변 3번, 9번에 핀으로 꽂아요. 오른쪽 빔 12번 구멍(아래부터)에 3칸 핀(파랑)을 앞으로 꽂아 멈치 받침으로 해요.",
+        "5칸 축(연회색)을 뒤에서 부시 → 901 큰 도르래(틀 뒤) → (틀 안 빈칸) → 왼쪽 세로 빔 9번 → 탈진 바퀴 차례로 꽂아요. 이끝이 시계 방향으로 앞서게(앞에서 볼 때) 끼워요.",
+        "908 판 스프링의 뿌리 두 구멍을 멈치의 두 구멍에 핀(검정)으로 붙여요(띠가 왼쪽으로, 갈고리 k 입술 밑을 지나게). 4칸 축(검정)을 틀 오른변 13번에 뒤에서 앞으로 꽂고 부시 → 멈치 → 부시 차례로 끼워, 멈치가 받침 핀에 얹히고 멈치 d 가 바퀴 맨 위 오른쪽 이를 막게 해요.",
+        "8칸 축(검정)을 뒤에서 작은 바퀴(밸런스) → 부시 → 틀 왼변 13번 → 부시 → 롤러 → (빈칸) → 핀 a 팔(핀이 뒤로) → 부시 차례로 꽂아요. 핀 a 가 판 스프링 끝 가까이에서 돌게 돼요.",
+        "끈을 도르래에 묶어 앞에서 볼 때 시계 방향으로 3바퀴 감고(끈이 도르래 오른쪽에서 아래로), 끝을 흰 고무줄에 묶어 틀 아랫변 5번 구멍에 뒤로 꽂은 핀에 걸어요. 뒤의 작은 바퀴를 손으로 반 바퀴씩 천천히 오가게 돌려 봐요.",
     ],
     ask=["밸런스를 시계 방향으로 돌릴 때와 반시계로 돌릴 때 판 스프링은 각각 어떻게 되나요? 멈치는 언제 들리나요?",
          "바퀴가 풀릴 때 롤러(밸런스)가 손에 톡 하고 밀리는 느낌이 나요. 그 힘은 어디서 왔을까요?"],
@@ -320,6 +326,172 @@ GUIDE = dict(
 )
 
 
+# ═════════════ 조립 자리(입체·단계 그림용) ═════════════
+# 틀 좌표 mm: x 오른쪽(= 위 그림 x), y 뒤(앞 = −y), z 위(= 위 그림 y). 세운 틀 [y 0, 8], 구멍 (0, 0) = 왼쪽 아래 모서리.
+# 층(뒤 → 앞): 밸런스 바퀴 [16, 30] → 롤러 축 뒤 부시·바퀴 축 뒤 부시 [8~16, 16~24] → 도르래 [8, 16] → 틀 [0, 8]
+#             → 세로 빔 둘·축 부시 [−8, 0] → L2 바퀴·롤러·멈치 [−15.8, −8] → L3 908 띠·갈고리 입술·핀 a [−24, −16] → L4 핀 a 팔 [−32, −24] → 앞 부시
+FRAME = HOL.Frame("frame11x15", at=(0.0, 4.0, 0.0), i="+x", j="+z")   # 세운 11×15 틀(구멍 축 y)
+COLS = (3, 9)                       # 세로 15칸 빔 둘: 틀 아랫변·윗변 3번 줄(x 16, 바퀴 축 W)·9번 줄(x 64, 멈치 받침 핀)
+COL_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in COLS)
+W_HOLE = int(round(W[1] / STUD)) + 1          # 바퀴 축 = 왼쪽 세로 빔 9번
+BANK_HOLE = int(round(BANK[1] / STUD)) + 1    # 멈치 받침 핀 = 오른쪽 세로 빔 12번
+Y2, Y3, Y4 = (-8.0, -8.0 - T), (-16.0, -24.0), (-24.0, -32.0)
+Y_PUL = (8.1, 15.9)
+AXW_Y = (24.0, -16.0)               # 바퀴 축 5칸: 뒤 부시 [16, 24] ~ 바퀴 앞면
+AXA_Y = (24.0, -40.0)               # 롤러 축 8칸: 밸런스 바퀴 속 8 mm ~ 앞 부시 [−40, −32]
+AXB_Y = (8.0, -24.0)                # 멈치 축 4칸: 틀 뒷면 ~ 앞 부시 [−24, −16]
+Y_BAL = (16.0, 30.0)                # 밸런스 바퀴(작은 바퀴 Ø56, 폭 14) — 도르래와 겹치지 않게 도르래 층 뒤에
+FOOT_N = (2, 10)
+BAND_N = 5                          # 고무줄 핀: 아랫변 5번(앞뒤로 뚫린 구멍) — 밸런스 바퀴에서 멀어 바퀴를 돌리는 손에 걸리지 않음
+BAND_PIN = (float(FRAME.hole("아랫변", BAND_N)[0]), 0.0)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = 4.0
+FOOT_Y = (FOOT_YC - 5 * STUD, FOOT_YC + STUD)
+FOOT_Z = -8.0
+DESK = -12.0
+def _front(m, cx, cz, y_back):
+    """평면 모양(제 x, y, 두께 z 0~)을 앞에서 보이게 세움: 제 (u, v, w) → (cx + u, y_back − w, cz + v) (돌림, 거울 아님)"""
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (cx, y_back, cz)))
+
+
+def _beam_solid(p0, p1, hole):
+    """곧은 빔(끝 구멍 p0·p1, 두 점은 한 축으로만 다름), 구멍 축 hole('y'|'z')"""
+    import solids as SD
+    p0, p1 = [float(v) for v in p0], [float(v) for v in p1]
+    k = [i for i in range(3) if abs(p0[i] - p1[i]) > 1e-9][0]
+    h = "xyz".index(hole)
+    lo, hi = list(p0), list(p0)
+    for i in range(3):
+        if i == k:
+            lo[i], hi[i] = min(p0[k], p1[k]) - 3.6, max(p0[k], p1[k]) + 3.6
+        elif i == h:
+            lo[i], hi[i] = p0[i] - 4.0, p0[i] + 4.0
+        else:
+            lo[i], hi[i] = p0[i] - 3.6, p0[i] + 3.6
+    m = SD.box(lo, hi)
+    n = int(round(abs(p1[k] - p0[k]) / STUD)) + 1
+    for j in range(n):
+        c = list(p0)
+        c[k] = min(p0[k], p1[k]) + STUD * j
+        a, b = list(c), list(c)
+        a[h], b[h] = c[h] - 5, c[h] + 5
+        m = m - SD.cylinder(a, b, 2.45, 24)
+    return m
+
+
+def _axle_y(x, z, y0, y1, deg=0.0):
+    """y 방향 십자 축(팔 4.8 × 1.8, 바깥 r 2.4 로 깎음) — 출력 부품 십자 구멍(4.9 × 1.9)에 맞춰 deg 만큼 돌림"""
+    import solids as SD
+    lo, hi = min(y0, y1), max(y0, y1)
+    cr = SD.box((-2.4, -0.9, 0), (2.4, 0.9, hi - lo)) + SD.box((-0.9, -2.4, 0), (0.9, 2.4, hi - lo))
+    cr = cr ^ SD.cylinder((0, 0, 0), (0, 0, hi - lo), 2.4, 32)
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    # 제 (u, v, w) → (x + u·c − v·s, hi − w, z + u·s + v·c)
+    return cr.transform([[c, -s, 0, x], [0, 0, -1, hi], [s, c, 0, z]])
+
+
+def show_pose():
+    """그림·겹침 검사 자세: 두 번째 주기에서 멈치·스프링이 쉬고(δ = σ = 0) 밸런스가 가운데에 가장 가까울 때 — (ψ, φ)"""
+    rows, _, _ = simulate()
+    r = min((q for q in rows if 2.0 <= q[0] <= 4.0 and q[2] == 0.0 and q[3] == 0.0), key=lambda q: abs(q[1]))
+    return r[1], r[4]
+
+
+def wheel_at(phi):
+    return _front(CM.layers([(rot(wheel_plan(), phi, 0, 0), 0, T)]), W[0], W[1], Y2[0])
+
+
+def roller_at(psi):
+    return _front(CM.layers([(rot(roller_plan(), psi, 0, 0), 0, T)]), A[0], A[1], Y2[0])
+
+
+def detent_at():
+    body, lip = detent_layers()
+    return _front(CM.layers([(mv(body, -PB[0], -PB[1]), 0, T), (mv(lip, -PB[0], -PB[1]), T, 2 * T)]), PB[0], PB[1], Y2[0])
+
+
+def spring_at():
+    return _front(CM.layers([(spring_plan(), 0, T)]), 0.0, 0.0, Y3[0] - 0.1)
+
+
+def pin_arm_at(psi):
+    """핀 층이 뒤(L3), 팔 층이 앞(L4) — 앞에서 본 모양이 위 그림과 같다(뽑을 때는 거울 모양 STL 을 팔 층이 바닥에 오게)"""
+    a, p = pin_arm_layers()
+    return _front(CM.layers([(rot(p, psi, 0, 0), 0, T), (rot(a, psi, 0, 0), T, 2 * T)]), A[0], A[1], Y3[0] - 0.1)
+
+
+def pulley_at(phi):
+    c, s = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    return _front(CM.pulley("big").transform(CM.mat([[c, -s, 0], [s, c, 0], [0, 0, 1]])), W[0], W[1], Y_PUL[1])
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return ([(f"세로 빔 아래 핀 {n}번", ("아랫변", n), "y") for n in COLS] + [(f"세로 빔 위 핀 {n}번", ("윗변", n), "y") for n in COLS] +
+            [("롤러 축 A(8칸 축)", ("왼변", 13), "y"), ("멈치 축 b(4칸 축)", ("오른변", 13), "y"), ("고무줄 핀", ("아랫변", BAND_N), "y")] +
+            [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N])
+
+
+def solids_at(psi, phi):
+    """[(이름, 입체)] — 멈치·스프링은 쉬는 자세(δ = σ = 0)"""
+    import solids as SD
+    out = [("틀", SD.frame(FRAME))]
+    for x in COL_X:
+        out.append((f"세로 빔 x{x:.0f}", _beam_solid((x, -4, 0), (x, -4, 112), "y")))
+        out += [(f"세로 빔 핀 x{x:.0f} z{z:.0f}", SD.cylinder((x, 8, z), (x, -8, z), 2.4)) for z in (0.0, 112.0)]
+    out += [("바퀴 축", _axle_y(W[0], W[1], *AXW_Y, deg=phi)), ("바퀴 축 뒤 부시", SD.tube((W[0], 16, W[1]), (W[0], 24, W[1]), 3.6)),
+            ("901 큰 도르래", pulley_at(phi)), ("탈진 바퀴", wheel_at(phi)),
+            ("롤러 축", _axle_y(A[0], A[1], *AXA_Y, deg=psi)), ("롤러 축 뒤 부시", SD.tube((A[0], 8, A[1]), (A[0], 16, A[1]), 3.6)),
+            ("밸런스 바퀴", SD.tube((A[0], Y_BAL[0], A[1]), (A[0], Y_BAL[1], A[1]), 28.0)),
+            ("롤러 축 부시(틀 앞)", SD.tube((A[0], -8, A[1]), (A[0], 0, A[1]), 3.6)), ("롤러", roller_at(psi)),
+            ("핀 a 팔", pin_arm_at(psi)), ("롤러 축 앞 부시", SD.tube((A[0], -40, A[1]), (A[0], -32, A[1]), 3.6)),
+            ("멈치 축", _axle_y(PB[0], PB[1], *AXB_Y)), ("멈치 축 부시(틀 앞)", SD.tube((PB[0], -8, PB[1]), (PB[0], 0, PB[1]), 3.6)),
+            ("멈치", detent_at()), ("멈치 축 앞 부시", SD.tube((PB[0], -24, PB[1]), (PB[0], -16, PB[1]), 3.6)),
+            ("908 판 스프링", spring_at()),
+            ("멈치 받침 3칸 핀", SD.cylinder((BANK[0], 0, BANK[1]), (BANK[0], -24, BANK[1]), 2.4)),
+            ("고무줄 핀", SD.cylinder((BAND_PIN[0], 0, 0), (BAND_PIN[0], 16, 0), 2.4))]
+    out += [(f"908 뿌리 핀 x{x:.0f}", SD.cylinder((x, -8, BAND_Y), (x, -24, BAND_Y), 2.4)) for x in (H0, H0 - STUD)]
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, 4.0), (x, FOOT_YC, -12.0), 2.4)))
+        out.append((f"발 7칸 빔 x{x:.0f}", _beam_solid((x, FOOT_Y[0], FOOT_Z), (x, FOOT_Y[1], FOOT_Z), "z")))
+    return out
+
+
+def overlaps():
+    psi, phi = show_pose()
+    sol = solids_at(psi, phi)
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            v = (sol[i][1] ^ sol[j][1]).volume()
+            n += 1
+            worst = max(worst, v)
+            if v > 0.5:
+                bad.append(f"{sol[i][0]}↔{sol[j][0]} {v:.2f}")
+    return bad, worst, n
+
+
+def stand_rows():
+    bad, worst, n = overlaps()
+    bal_pul = math.hypot(A[0] - W[0], A[1] - W[1]) - 28.0 - 16.0
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
+    return [
+        FRAME.check_row(inserts()),
+        ("레고·출력 부품끼리 겹치지 않음(쉬는 자세, 입체)", not bad,
+         "; ".join(bad[:6]) if bad else f"짝 {n}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("세로 빔: 바퀴 축 W = 왼쪽 빔 9번, 멈치 받침 핀 = 오른쪽 빔 12번(설계 자리 그대로)",
+         abs(COL_X[0] - W[0]) < 1e-9 and abs(COL_X[1] - BANK[0]) < 1e-9 and abs((W_HOLE - 1) * STUD - W[1]) < 1e-9 and abs((BANK_HOLE - 1) * STUD - BANK[1]) < 1e-9,
+         f"빔 x {COL_X[0]:.0f}·{COL_X[1]:.0f}, W 빔 {W_HOLE}번, 받침 빔 {BANK_HOLE}번"),
+        ("밸런스 바퀴(Ø56)는 도르래(Ø32) 뒤 층 — 앞에서 보면 둘이 겹쳐서", Y_BAL[0] >= Y_PUL[1] and bal_pul < 0,
+         f"두 축 사이 {math.hypot(A[0] - W[0], A[1] - W[1]):.1f} < 28 + 16, 바퀴 y {Y_BAL[0]:.0f}~{Y_BAL[1]:.0f} / 도르래 y {Y_PUL[0]:.1f}~{Y_PUL[1]:.1f}"),
+        ("축 길이: 바퀴 축 5칸·롤러 축 8칸·멈치 축 4칸(부시가 앞뒤에서 잡음)",
+         abs(AXW_Y[0] - AXW_Y[1] - 5 * STUD) < 1e-9 and abs(AXA_Y[0] - AXA_Y[1] - 8 * STUD) < 1e-9 and abs(AXB_Y[0] - AXB_Y[1] - 4 * STUD) < 1e-9,
+         f"바퀴 y {AXW_Y[0]:.0f}~{AXW_Y[1]:.0f}, 롤러 y {AXA_Y[0]:.0f}~{AXA_Y[1]:.0f}(밸런스 바퀴 속 8), 멈치 y {AXB_Y[0]:.0f}~{AXB_Y[1]:.0f}"),
+        ("멈치 받침 3칸 핀 위 ~ 908 뿌리(같은 L3 층)", BAND_Y - 5.0 - (BANK[1] + 2.4) >= 0.5, f"{BAND_Y - 5.0 - (BANK[1] + 2.4):.1f} mm"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음", f0 <= Y4[1] - 4.0 and f1 >= 12.0, f"발 y {f0:.1f} ~ {f1:.1f}(가장 앞 부품 y −40, 밸런스 바퀴 뒤 끝 {Y_BAL[1]:.0f} 은 z {A[1] - 28:.0f} 위)"),
+    ]
+
+
 # ═════════════ 그림 ═════════════
 def _scene(f, t, title):
     rows, _, _ = simulate()
@@ -328,13 +500,15 @@ def _scene(f, t, title):
     fr, bot, left, right, top = frame(11, 15, 0, 0)
     f.lego(fr, "frame11x15", 0.3, 0.8, dash="4 2")
     hole_numbers(f, right, dx=7.0, dy=-1.2, every=2)
-    for y in (64.0, 88.0):
-        g, _ = beam(11, 0, y)
-        f.lego(g, "beam11", 0.4, 0.8)
+    for x in COL_X:             # 세로 15칸 빔 둘(틀 아랫변·윗변 3번·9번)
+        g, _ = beam(15, x, 0, 90)
+        f.lego(g, "beam15", 0.4, 0.8)
+    for x in FOOT_X:            # 발(앞에서 본 7칸 빔 끝모습, 틀 밑)
+        f.lego(box(x - 3.6, DESK, x + 3.6, -4.0), "beam7", 0.45, 0.9)
     f.path(Point(*W).buffer(16, 64), "none", LC.PRINT_STROKE, 1.0, dash="3 2")
-    f.polyline([(W[0] - 14.3, W[1]), (W[0] - 14.3, 100), (0, 112)], C["ink"], 1.0, dash="4 2")
-    f.lego(LineString([(W[0] - 14.3, 102), (0, 110)]).buffer(1.1), "band_white", 1.0, 0.6)
-    f.pin(0, 112)
+    f.polyline([(W[0] + 14.3, W[1]), (W[0] + 14.3, 30), (BAND_PIN[0], 0)], C["ink"], 1.0, dash="4 2")
+    f.lego(LineString([(W[0] + 14.3, 28), (BAND_PIN[0], 2)]).buffer(1.1), "band_white", 1.0, 0.6)
+    f.pin(BAND_PIN[0], 0)
     f.path(Point(*A).buffer(28, 96), "none", C["dim"], 0.8, dash="2 2")
     f.printed(wheel_world(phi).difference(Point(*W).buffer(2.4)), 1.0, "hp2")
     f.axle(*W, phi, key="axle5")
@@ -350,8 +524,8 @@ def _scene(f, t, title):
     a, p = pin_arm_layers()
     f.printed(roller_world(psi, a), 0.55, sw=0.8)
     f.path(pin_world(psi), "#111827", "#111827", 0.8)
-    f.axle(*A, psi, key="axle7")
-    f.axle(*PB, -dl, key="axle3")
+    f.axle(*A, psi, key="axle8")
+    f.axle(*PB, -dl, key="axle4")
     X, _ = f.xy(40, 0)
     f.text(X, f.oy + f.s * 14, title, "t", px=True)
 
@@ -426,12 +600,12 @@ def draw():
     _scene(f, t_lift, "반시계로 올 때: 핀이 띠를 들어 멈치가 들림")
     f.label(0, 96, -6, 120, "왼변 13번", "start")
     f.label(80, 96, 94, 104, "오른변 13번", "start")
-    hole_tag(f, 16, 64, "3번", dx=-10, dy=-9)
+    hole_tag(f, 16, 64, "9번", dx=-10, dy=-9)
     f.at(500, 430, 2.4)
     _scene(f, t_sig, "시계로 갈 때: 띠만 눌려 휨(멈치는 그대로)")
     y = notes(f, 500, [
-        "층(뒤 → 앞): 밸런스 바퀴·도르래 → 틀 → 가로 빔 둘 → 바퀴·롤러·멈치 → 908 띠·갈고리 입술·핀 a → 핀 a 팔.",
-        f"롤러 축 A = 왼변 13번, 멈치 축 b = 오른변 13번, 바퀴 축 W = 9번 높이 가로 빔 3번(A 에서 오른쪽 {W[0] - A[0]:.0f}·아래 {A[1] - W[1]:.0f}).",
+        "층(뒤 → 앞): 밸런스 바퀴 → 도르래 → 틀 → 세로 빔 둘(아랫변·윗변 3번·9번) → 바퀴·롤러·멈치 → 908 띠·갈고리 입술·핀 a → 핀 a 팔. 틀 밑 아랫변 2번·10번에 발(7칸 빔).",
+        f"롤러 축 A = 왼변 13번, 멈치 축 b = 오른변 13번, 바퀴 축 W = 왼쪽 세로 빔 9번(A 에서 오른쪽 {W[0] - A[0]:.0f}·아래 {A[1] - W[1]:.0f}), 멈치 받침 핀 = 오른쪽 세로 빔 12번.",
     ])
     f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
             [("print", "탈진 바퀴", "1개", wheel_plan()), ("print", "롤러", "1개", roller_plan()), ("print", "핀 a 팔", "1개", a),
@@ -488,5 +662,5 @@ def check():
         ("이 굵기(이끝 2 mm 안쪽)", tooth_w >= 2.0, f"{tooth_w:.2f} mm"),
         ("살 두께: 바퀴·롤러·멈치·핀 팔", min_wall(wheel_plan()) >= 2.0 and min_wall(roller_plan()) >= 2.0 and thin_area(body) < 1.0 and min_wall(body) >= 2.0 and thin_area(a) < 1.0 and D_W >= 2.0,
          f"바퀴 {min_wall(wheel_plan()):.2f}, 롤러 {min_wall(roller_plan()):.2f}, 멈치 {min_wall(body):.2f}/{thin_area(body):.2f} mm², 핀 팔 {thin_area(a):.2f} mm², d {D_W:.1f}"),
-        ("바퀴 아래 ~ 책상", W[1] - R + 4.0 >= 3.0, f"{W[1] - R + 4.0:.1f} mm"),
-    ]
+        ("바퀴 아래 ~ 책상(발 빔 아랫면)", W[1] - R - DESK >= 3.0, f"{W[1] - R - DESK:.1f} mm"),
+    ] + stand_rows()

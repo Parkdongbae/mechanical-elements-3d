@@ -3,8 +3,11 @@
 # 두 반지름 비만큼 아래 원뿔이 돌아서, 같은 빠르기로 돌려도 아래 원뿔은 빨라졌다 느려졌다 한다(고르지 않은 돌림).
 # 설계표: docs/mm507-sheets/037.md (홈 18 · 돌기 18, 12개 오르고 6개 내려오는 닫힌 나선, Σ 비 = 홈 수 → 한 바퀴에 한 바퀴)
 # 여기서: 홈 12 · 돌기 12(8개 오르고 4개 내려옴), 축 사이 32, 위 원뿔 피치 반지름 10 → 20, 아래 = 32 − 위.
-# 7×11 틀 둘을 세워(사이 56) 왼변 9번(위)·5번(아래) 구멍에 축. 두 원뿔 모두 넓은 끝을 바닥에 세워 뽑는다:
+# 7×11 틀 둘을 세워(사이 56) 왼변 9번(위)·5번(아래) 구멍(앞뒤로 뚫린 홀수 번)에 축. 두 원뿔 모두 넓은 끝을 바닥에 세워 뽑는다:
 # 홈 벽은 세운 면, 돌기 아랫면은 45° 비탈, 돌기 윗면은 위를 보는 평평한 면이라 지지대가 필요 없다.
+# 축 길이(3D 로 맞춰 봄): 손잡이 8 + 앞 틀 8 + 반 부시 4 + 원뿔 사이 48 + 반 부시 4 + 뒤 틀 8 + 부시 8 = 88 → 11칸 축(전에는 9칸이라 16 mm 모자랐음).
+# 돌기 원뿔은 넓은 끝이 앞이라 뽑는 자세의 바닥 면이 앞을 본다. 앞에서 본 돌기 방위 ψ 가 그대로 보이게 STL 은 뽑는 자세에서 −ψ 에 돌기를 둔다
+# (전에는 앞에서 본 좌표 그대로 뽑아 끼우면 좌우 거울 꼴이 됐음).
 import math
 from functools import lru_cache
 
@@ -148,7 +151,7 @@ def stud_solid(i):
         for t in (-ST_T / 2, ST_T / 2):
             for zz in (z0, z1):
                 pts.append((r, t, zz))
-    a = math.radians(stud_psi()[i])
+    a = math.radians(-stud_psi()[i])         # 바닥 면(넓은 끝)이 앞을 보므로 거울: 앞에서 보면 ψ 자리
     c, s = math.cos(a), math.sin(a)
     pts = [(x * c - y * s, x * s + y * c, z) for x, y, z in pts]
     return mf.Manifold.hull_points(np.asarray(pts))
@@ -179,11 +182,11 @@ GUIDE = dict(
     principle="위 원뿔에는 길이 방향 홈이 12개, 아래 원뿔에는 돌기 12개가 높이를 바꿔 가며 나선처럼 박혀 있어요. 위 원뿔이 한 홈만큼 돌 때마다 돌기 하나가 홈에 물리는데, "
               "물리는 높이에서 위 반지름이 크고 아래 반지름이 작으면 아래 원뿔이 많이(빨리) 돌고, 반대면 적게(천천히) 돌아요. "
               "그래서 손잡이를 같은 빠르기로 돌려도 아래 원뿔은 빨라졌다 느려졌다 하고, 위가 한 바퀴 돌면 아래도 꼭 한 바퀴 돌아요.",
-    lego=[("frame7x11", 2, "양쪽 받침(세움)"), ("axle9", 2, "두 원뿔 축"), ("half_bush", 4), ("bush", 2), ("gear20", 1, "손잡이"), ("beam2", 1, "빠르기 표시")],
+    lego=[("frame7x11", 2, "양쪽 받침(세움)"), ("axle11", 2, "두 원뿔 축"), ("half_bush", 4, "원뿔 양옆"), ("bush", 2, "축 뒤 끝"), ("gear20", 1, "손잡이"), ("beam2", 1, "빠르기 표시")],
     steps=[
-        "7×11 틀(자홍) 두 개를 짧은 변이 아래로 가게 세워 56 mm(7칸) 떨어지게 마주 놓아요. 틀마다 왼변(아래에서 셈) 9번 = 홈 원뿔 축, 5번 = 돌기 원뿔 축이에요.",
-        "9칸 축(연회색)을 앞 틀 왼변 9번 → 반 부시 → 홈 원뿔(넓은 끝이 뒤) → 반 부시 → 뒤 틀 9번으로 꿰고, 앞 끝에 20이 기어(손잡이)를 끼워요.",
-        "다른 9칸 축을 앞 틀 왼변 5번 → 반 부시 → 돌기 원뿔(넓은 끝이 앞) → 반 부시 → 뒤 틀 5번으로 꿰고, 앞 끝에 2칸 빔(빠르기 표시)을 끼워요.",
+        "7×11 틀(자홍) 두 개를 짧은 변이 아래로 가게 세워 56 mm(7칸) 떨어지게 마주 놓아요. 틀마다 왼변(아래에서 셈) 9번 = 홈 원뿔 축, 5번 = 돌기 원뿔 축이에요(둘 다 앞뒤로 뚫린 구멍).",
+        "11칸 축(노랑) 앞 끝에 20이 기어(손잡이)를 끼우고, 앞 틀 왼변 9번 → 반 부시 → 홈 원뿔(넓은 끝이 뒤) → 반 부시 → 뒤 틀 9번으로 꿰어 뒤 끝에 부시를 끼워요.",
+        "다른 11칸 축 앞 끝에 2칸 빔(빠르기 표시)을 끼우고, 앞 틀 왼변 5번 → 반 부시 → 돌기 원뿔(넓은 끝이 앞) → 반 부시 → 뒤 틀 5번으로 꿰어 뒤 끝에 부시를 끼워요.",
         "돌기 원뿔을 손으로 돌려, 넓은 끝(앞)에 가장 가까운 돌기(1번)가 위쪽(위 원뿔 쪽)에 오게 하고, 위 원뿔을 살짝 돌려 그 돌기가 홈에 들어가게 맞춰요. 돌기 하나만 홈에 있어야 해요.",
         "손잡이를 같은 빠르기로 천천히 돌리며 2칸 빔 표시가 빨라졌다 느려졌다 하는지 봐요. 위 한 바퀴에 아래도 한 바퀴인지 세어 봐요.",
     ],
@@ -195,7 +198,8 @@ GUIDE = dict(
     simplify=["판화의 돌기는 한쪽으로 오르는 나선 한 줄이지만, 그대로면 맨 위에서 맨 아래 돌기로 넘어갈 때 빠르기 비가 크게 뛰어 홈이 돌기를 쳐요. "
               "설계표처럼 8개는 오르고 4개는 내려와 닫힌 나선으로 했어요(앞에서 보이는 쪽은 판화처럼 올라가요).",
               "홈·돌기를 18개에서 12개로 줄였어요. 3D 프린터로 뽑을 수 있는 돌기·홈 굵기를 지키려고요.",
-              "판화의 둥근 돌기 대신, 아랫면이 45° 인 납작한 돌기(두께 2.4)예요. 지지대 없이 뽑으려고 이렇게 했어요."],
+              "판화의 둥근 돌기 대신, 아랫면이 45° 인 납작한 돌기(두께 2)예요. 지지대 없이 뽑으려고 이렇게 했어요.",
+              "두 틀은 위아래 두 축으로 이어져 앞뒤 72 mm 로 넓게 서서 따로 발을 달지 않았어요."],
 )
 
 
@@ -270,6 +274,91 @@ def engaged_ok():
     return min(deep)
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# 번호 좌표(x 가로, y 높이, z 앞 틀 안쪽 면에서 뒤로) → 단계 좌표(x, y 뒤, z 위) = W(x, y, z) (돌림이라 거울이 아님).
+import holes as HOL
+import solids as SOL
+
+TH = HOL.THICK                                   # 레고 틀 두께 8
+FRAME = HOL.Frame("frame7x11", at=(-24.0, -TH / 2, 0.0), i="+x", j="+z")            # 앞 틀(구멍 축 = 앞뒤)
+FRAME_B = HOL.Frame("frame7x11", at=(-24.0, GAP + TH / 2, 0.0), i="+x", j="+z")     # 뒤 틀
+AX_Y = (-2 * TH, GAP + 2 * TH)                   # 11칸 축: 손잡이(2칸 빔) 8 + 앞 틀 8 + 원뿔 사이 56 + 뒤 틀 8 + 부시 8 = 88
+KNOB_Y = (-2 * TH, -TH)                          # 20이 기어·2칸 빔(앞 틀 앞)
+BUSH_Y = (GAP + TH, GAP + 2 * TH)                # 뒤 끝 부시
+HB_Y = ((0.0, HB), (GAP - HB, GAP))              # 반 부시(원뿔 양옆)
+BEAM2_X = 1.0                                    # 2칸 빔 둥근 구멍 쪽(+x, 오른쪽)
+THETA0 = 0.0                                     # 그림 자세: 위 원뿔 0°, 돌기 1번이 물림
+
+
+def W(x, y, z):
+    return (x, z, y)
+
+
+def top_cone_at(theta=THETA0):
+    """홈 원뿔: 뽑는 자세(넓은 끝 바닥, 높이 u = GAP − Z0 − z) → 단계 좌표. 앞에서 본 각 = 뽑는 자세 각(반시계 θ)"""
+    return top_cone().rotate((0, 0, theta)).transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (TOP[0], GAP - Z0, TOP[1])))
+
+
+def bot_cone_at(theta=THETA0):
+    """돌기 원뿔: 뽑는 자세(넓은 끝 바닥, 높이 u = z − Z0) → 단계 좌표. 앞에서 본 각 = −(뽑는 자세 각), 시계로 ψ 돎"""
+    psi, _ = driven_angle(theta)
+    return bot_cone().rotate((0, 0, psi)).transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], (BOT[0], Z0, BOT[1])))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것(앞 틀·뒤 틀 같음)"""
+    return [("홈 원뿔 11칸 축", ("왼변", 9), "y"), ("돌기 원뿔 11칸 축", ("왼변", 5), "y")]
+
+
+def _yax(c, y0, y1, r=2.4):
+    return SOL.cylinder(W(c[0], c[1], y0), W(c[0], c[1], y1), r)
+
+
+def _ytube(c, y0, y1, ro):
+    return SOL.tube(W(c[0], c[1], y0), W(c[0], c[1], y1), ro)
+
+
+def beam2_solid():
+    """2칸 빔(십자 구멍이 돌기 원뿔 축, 둥근 구멍이 오른쪽 8 mm)"""
+    x, y = BOT
+    m = SOL.box(W(x - 3.6, y - 3.6, KNOB_Y[0]), W(x + STUD + 3.6, y + 3.6, KNOB_Y[1]))
+    for dx in (0.0, STUD):
+        m = m - SOL.cylinder(W(x + dx, y, KNOB_Y[0] - 1), W(x + dx, y, KNOB_Y[1] + 1), 2.45)
+    return m
+
+
+def solids3d(theta=THETA0):
+    out = [("앞 틀", SOL.frame(FRAME)), ("뒤 틀", SOL.frame(FRAME_B))]
+    for nm, c in (("위", TOP), ("아래", BOT)):
+        out += [(f"{nm} 11칸 축", _yax(c, *AX_Y)), (f"{nm} 뒤 부시", _ytube(c, *BUSH_Y, 3.6))]
+        out += [(f"{nm} 반 부시 {k + 1}", _ytube(c, *hb, 3.6)) for k, hb in enumerate(HB_Y)]
+    out += [("20이 기어", _ytube(TOP, *KNOB_Y, 10.8)), ("2칸 빔", beam2_solid()),
+            ("홈 원뿔", top_cone_at(theta)), ("돌기 원뿔", bot_cone_at(theta))]
+    return out
+
+
+ALLOWED3 = {("위 11칸 축", "홈 원뿔"), ("아래 11칸 축", "돌기 원뿔")}   # 원뿔 끝의 십자 구멍에 꽂힌 축
+
+
+def overlaps3d():
+    bad, worst, n = [], 0.0, 0
+    for th in (THETA0, 15.0, 40.0):
+        sol = solids3d(th)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, b = sol[i][0], sol[j][0]
+                if th != THETA0 and "원뿔" not in a + b:
+                    continue
+                if (a, b) in ALLOWED3 or (b, a) in ALLOWED3:
+                    continue
+                v, hit = SOL.overlap(sol[i][1], sol[j][1])
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}(위 {th:.0f}°) {v:.2f}")
+    return bad, worst, n
+
+
 # ═════════════ 그림 ═════════════
 def _front_scene(f, theta, title):
     fr, bot, left, right, top = frame(7, 11, -24, 0)
@@ -286,8 +375,8 @@ def _front_scene(f, theta, title):
         g = Polygon([(rb * c - ST_T / 2 * s, rb * s + ST_T / 2 * c), (rt * c - ST_T / 2 * s, rt * s + ST_T / 2 * c),
                      (rt * c + ST_T / 2 * s, rt * s - ST_T / 2 * c), (rb * c + ST_T / 2 * s, rb * s - ST_T / 2 * c)])
         f.path(mv(g, *BOT), "#c2410c" if i == eng else "#fdba74", LC.PRINT_STROKE, 0.8, op=1.0 if i == eng else 0.7)
-    f.axle(*TOP, theta, key="axle9")
-    f.axle(*BOT, -psi, key="axle9")
+    f.axle(*TOP, theta, key="axle11")
+    f.axle(*BOT, -psi, key="axle11")
     hole_numbers(f, left, dx=-7.5, dy=-1.0)
     X, _ = f.xy(0, 0)
     f.text(X, f.oy + f.s * 12, f"{title}: 돌기 {eng + 1}번이 물림(높이 z {zc:.0f}), 비 {ratio(zc):.2f}", "s", px=True)
@@ -341,7 +430,7 @@ def draw():
                      (rt * c + ST_T / 2 * s_, rt * s_ - ST_T / 2 * c), (rb * c + ST_T / 2 * s_, rb * s_ - ST_T / 2 * c)])
         f.printed(g, 1.0, "hp2")
         f.text((rt + 2.4) * c, (rt + 2.4) * s_ - 1.0, str(i + 1), "n")
-    f.text(0, -29, "돌기 원뿔을 가는 끝에서 본 모습: 돌기 방위(점선 = 넓은 끝)", "s")
+    f.text(0, -29, "돌기 원뿔을 앞(넓은 끝 쪽)에서 꿰뚫어 본 돌기 방위(점선 = 넓은 끝 둘레)", "s")
     # 돌기 옆 단면
     f.at(560, 555, 8.0)
     rb, rt = body_r(stud_z()[0]), tip_r(stud_z()[0])
@@ -369,7 +458,7 @@ def draw():
     f.at(170, 400, 3.4)
     f.label(*TOP, 30, 96, "왼변 9번: 홈 원뿔(손잡이)", "start")
     f.label(*BOT, 30, 6, "왼변 5번: 돌기 원뿔(2칸 빔 표시)", "start")
-    y = notes(f, 470, ["축 차례(위·아래 같음): 앞 틀 → 반 부시 → 원뿔 → 반 부시 → 뒤 틀. 홈 원뿔은 넓은 끝이 뒤, 돌기 원뿔은 넓은 끝이 앞.",
+    y = notes(f, 470, ["11칸 축 차례(위·아래 같음): 손잡이(2칸 빔) → 앞 틀 → 반 부시 → 원뿔 → 반 부시 → 뒤 틀 → 부시. 홈 원뿔은 넓은 끝이 뒤, 돌기 원뿔은 넓은 끝이 앞.",
                        "진한 돌기가 지금 물린 돌기예요. 위가 30° 돌 때마다 다음 돌기로 넘어가고, 그 높이의 반지름 비만큼 아래가 돌아요."])
     f.table(20, y + 12, [("lego", k_, f"{n}개") for k_, n, *_ in GUIDE["lego"]] +
             [("print", "홈 원뿔", "1개", top_profile_plan(ZB)), ("print", "돌기 원뿔", "1개", Point(0, 0).buffer(body_r(ZA), 64))])
@@ -398,6 +487,7 @@ def check():
     wall_bot = body_r(GAP - Z0) - math.hypot(P.AX_LEN / 2, P.AX_W / 2)
     low = BOT[1] - max(body_r(Z0), max(tip_r(z) for z in zs))
     tbl = ", ".join(f"{i + 1}:{r:.2f}" for i, r in enumerate(rs))
+    bad3, worst3, n3 = overlaps3d()
     return [
         ("물리는 자리마다 비(아래/위 빠르기, 돌기 차례)", min(rs) < 0.7 and max(rs) > 1.4, f"{min(rs):.2f}(가장 느림) ~ {max(rs):.2f}(가장 빠름) 배 · {tbl}"),
         ("위 한 바퀴에 아래 한 바퀴(Σ 비 = 홈 수)", abs(sum(rs) - N) < 1e-6 and abs(psi360 - psi0 - 360) < 0.01, f"Σ = {sum(rs):.4f}, 위 360° → 아래 {psi360 - psi0:.2f}°"),
@@ -411,4 +501,10 @@ def check():
         ("지지대 없이 뽑힘: 돌기 아랫면 45°, 몸통·홈 원뿔은 위로 갈수록 가늘어짐", (tip_r(ZA) - body_r(ZA)) <= ST_DOWN + 0.01, f"돌기 나온 길이 {tip_r(ZA) - body_r(ZA):.1f} ≤ 아랫면 높이 {ST_DOWN}, 원뿔 비탈 {math.degrees(math.atan((PL1 - PL0) / (ZB - ZA))):.0f}°"),
         ("돌기 원뿔이 책상에 닿지 않음", low >= -3.6 + 2, f"가장 낮은 곳 y {low:.1f}"),
         ("원뿔이 두 틀 사이에 들어감(반 부시 포함)", abs(GAP - 2 * HB - HC - 0.6) < 1e-6, f"원뿔 {HC:.1f} + 반 부시 8 + 틈 0.6 = {GAP:.0f}"),
+        FRAME.check_row(inserts(), "앞 틀: 틀 면에 수직으로 꽂는 축은 앞뒤로 뚫린 구멍(홀수 번)에만"),
+        FRAME_B.check_row(inserts(), "뒤 틀: 틀 면에 수직으로 꽂는 축은 앞뒤로 뚫린 구멍(홀수 번)에만"),
+        ("11칸 축 길이 = 손잡이 + 앞 틀 + 원뿔 사이 + 뒤 틀 + 부시", abs((AX_Y[1] - AX_Y[0]) - 11 * STUD) < 1e-9 and AX_Y[0] <= KNOB_Y[0] and AX_Y[1] >= BUSH_Y[1],
+         f"축 y {AX_Y[0]:.0f} ~ {AX_Y[1]:.0f}(88 mm): 손잡이·2칸 빔 {KNOB_Y[0]:.0f}~{KNOB_Y[1]:.0f}, 앞 틀 −8~0, 뒤 틀 {GAP:.0f}~{GAP + TH:.0f}, 부시 {BUSH_Y[0]:.0f}~{BUSH_Y[1]:.0f}"),
+        ("레고·원뿔끼리 겹치지 않음(입체, 위 0°·15°·40°)", not bad3, ("; ".join(bad3[:6])) if bad3 else f"짝 {n3}번 재어 겹친 부피 최대 {worst3:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("받침: 두 틀이 두 축으로 이어져 앞뒤로 넓게 섬(발 없이)", GAP + 2 * TH > 40, f"앞뒤 {GAP + 2 * TH:.0f} mm, 좌우 56 mm(틀 하나는 8 mm)"),
     ]

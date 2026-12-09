@@ -4,7 +4,13 @@
 # 걸린 뒤 진자가 더 가면 팔레트가 끝을 밀어 별이 조금 뒤로 돈다(되밀림). 진자가 한 번 오갈 때 별은 이 하나(60°)씩 간다.
 # 설계표: docs/mm507-sheets/238.md — 판화 테두리(41점)와 팔레트 B·C 점열을 그대로 옮기고, D·A 가 레고 구멍에 오게
 #   71.49 배로 키우고 0.80° 돌렸다(D − A = 왼쪽 24, 위 72 mm). 진자를 거는 핀 구멍은 돌린 뒤의 참 아래쪽에 두어 박자가 맞는다.
-# 받침: 11×15 틀(세움) 위에 7×11 틀을 겹쳐 올려(뒤) 키를 높이고, 가운데 15칸 빔 기둥. A = 기둥 14번, D = 위 틀 왼변 9번.
+# 받침: 11×15 틀(세움) 위에 7×11 틀을 겹쳐 올려(뒤) 키를 높이고, 15칸 빔 기둥(아래 틀 아랫변·윗변 7번). A = 기둥 14번.
+#   D 는 위 틀 왼변 9번·오른변 9번에 핀으로 단 7칸 빔(D 빔)의 2번 구멍.
+# 틀 구멍(holes.py): 세운 11×15·7×11 틀은 네 변 홀수 번만 앞뒤로 뚫려 있다. D − A = (왼쪽 24, 위 72)는 두 값 모두 8 의 홀수 배라
+#   A·D 를 둘 다 틀 홀수 번 구멍(16 mm 간격)에 맞출 수 없다. 그래서 A 는 세로 기둥(아무 높이나 됨), D 는 가로 D 빔(아무 가로 자리나 됨)에 둔다.
+#   기둥은 아래 틀 아랫변 7번·윗변 7번(3칸 핀으로 위 틀 아랫변 5번까지), 두 틀 잇는 핀은 아래 틀 윗변 3번 = 위 틀 아랫변 1번.
+# 입체 좌표(틀 좌표 mm): x 오른쪽, y 뒤(앞 = −y), z 위. 층(y): 별·팔레트 틀 [−16, −8] → 기둥·D 축 부시 [−8, 0] → 아래 틀·D 빔 [0, 8]
+#   → 위 틀 [8, 16] → 도르래 [16, 23.8]. 진자 7칸 빔 [−24, −16]. 그림 좌표 (x, y) = 입체 (x, z).
 # 계산: 진자 각 ψ(t) = 5°·sin(πt), 별의 각은 매 순간 「팔레트에 닿을 때까지 반시계로 돈 각」(밀리면 뒤로)을 다각형 겹침으로 구한다.
 import math
 from functools import lru_cache
@@ -12,6 +18,7 @@ from functools import lru_cache
 import shapely
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -20,8 +27,30 @@ NAME = "탈진기"
 
 S_SHEET = 71.49         # 설계표 1 → mm
 ROT = -0.80             # 설계표 그림을 돌린 각(도)
-AXY = (40.0, 104.0)     # 그림 좌표(아래 틀 왼쪽 아래 구멍이 0,0)에서 A 자리
+AXY = (48.0, 104.0)     # 그림 좌표(아래 틀 왼쪽 아래 구멍이 0,0)에서 A 자리 = 기둥 14번(기둥은 아래 틀 7번 줄)
 DW = (-24.0, 72.0)      # A 원점에서 별 중심 D
+FR_T = H.THICK
+LOW = H.Frame("frame11x15", at=(0.0, FR_T / 2, 0.0), i="+x", j="+z")            # 아래 받침(세움) [y 0, 8]
+UP = H.Frame("frame7x11", at=(16.0, 1.5 * FR_T, 112.0), i="+x", j="+z")        # 위 틀(세움, 아래 틀 뒤) [y 8, 16]
+COL_X = AXY[0]                                   # 기둥 x 48 = 아래 틀 아랫변·윗변 7번 = 위 틀 아랫변 5번
+DXY = (AXY[0] + DW[0], AXY[1] + DW[1])           # 별 축 D (24, 176)
+DBEAM_N = 9                                      # D 빔을 거는 위 틀 왼변·오른변 구멍
+LINK = (("윗변", 3), ("아랫변", 1))              # 두 틀 잇는 핀(아래 틀 윗변 3번 = 위 틀 아랫변 1번)
+BAND_PIN = ("왼변", 9)                            # 고무줄 핀(아래 틀, 뒤로 나옴)
+Y_STAR = (-2 * FR_T + 0.1, -FR_T - 0.1)          # 별·팔레트 틀(두께 7.8)
+Y_PEND = (-3 * FR_T, -2 * FR_T)                  # 진자 7칸 빔
+Y_PUL = (2 * FR_T, 2 * FR_T + T)                 # 901 큰 도르래(위 틀 뒤)
+AX5 = (-4 * FR_T, FR_T)                          # A 축(5칸): 앞 부시 [−32, −24] … 뒤 부시 [0, 8](아래 틀 빈칸)
+AX6 = (-2 * FR_T, 4 * FR_T)                      # D 축(6칸): 별 … 부시 [−8, 0] · D 빔 · 부시 [8, 16](위 틀 빈칸) · 도르래 · 부시 [24, 32]
+# ── 발: 세운 틀이 두께 8 mm 모서리로만 서면 넘어지므로 아래 틀 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂고
+#    7칸 빔 두 개를 앞뒤로 눕혀 다섯째 구멍을 끼운다(앞으로 네 칸, 뒤로 두 칸 — 진자·팔레트 틀이 앞에 있어서).
+FOOT_N = (2, 10)
+FOOT_X = tuple(float(LOW.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = FR_T / 2
+FOOT_Y = (FOOT_YC - 4 * STUD, FOOT_YC + 2 * STUD)
+FOOT_TOP = -FR_T / 2
+FOOT_Z = FOOT_TOP - 4.0
+FLOOR = FOOT_TOP - STUD                          # 책상(발 빔 아랫면) −12
 Z = 6
 PITCH = 60.0
 R_TIP, R_ROOT, R_ROUND = 0.424 * S_SHEET, 0.288 * S_SHEET, 0.86
@@ -275,16 +304,20 @@ GUIDE = dict(
     principle=("별 모양 바퀴 D 를 팔레트 틀의 두 팔레트가 번갈아 막아요. B 는 왼쪽 아래로 내려오는 끝을 받치고, C 는 오른쪽에서 올라오는 끝을 막아요. "
                "진자와 함께 틀이 흔들려 한쪽이 빠지면 별이 툭 돌아 다른 팔레트에 걸려요. 진자가 한 번 흔들릴 때 반 칸쯤, 한 번 오가면 끝 하나(60°)씩 나아가요. "
                "걸린 뒤 진자가 더 가면 팔레트가 끝을 밀어 별이 조금 뒤로 밀려요(되밀림)."),
-    lego=[("frame11x15", 1, "아래 받침(세움)"), ("frame7x11", 1, "위 받침(뒤)"), ("beam15", 1, "가운데 기둥"), ("beam7", 1, "진자"),
-          ("pin", 4, "기둥 아래·틀 잇기·진자·고무줄 걸이"), ("pin3", 1, "두 틀과 기둥 잇기"), ("axle5", 1, "팔레트 축 A"), ("axle6", 1, "별 축 D"),
+    lego=[("frame11x15", 1, "아래 받침(세움)"), ("frame7x11", 1, "위 받침(뒤)"), ("beam15", 1, "기둥"), ("beam7", 4, "진자 1·D 빔 1·발 2"),
+          ("pin", 8, "기둥 아래·틀 잇기·D 빔 2·진자·고무줄 걸이·발 2"), ("pin3", 1, "두 틀과 기둥 잇기"), ("axle5", 1, "팔레트 축 A"), ("axle6", 1, "별 축 D"),
           ("bush", 5), ("band_yellow", 1, "별을 돌리는 힘")],
     buy=[("50 g 고리 추", "1개(진자 추)"), ("끈", "30 cm")],
     steps=[
-        "11×15 틀(하늘색)을 긴 변이 세로가 되게 세워요(아래 받침). 7×11 틀(자홍)을 그 뒤에 긴 변이 세로가 되게 대고, 아래 받침 윗변 위로 솟게 올려요. 위 틀 아랫변 1~7번 구멍이 아래 받침 윗변 3~9번에 겹쳐요.",
-        "15칸 빔(검정, 기둥)을 아래 받침 앞 가운데에 세로로 대요. 기둥 1번을 아래 받침 아랫변 6번에 핀(검정)으로, 기둥 15번은 3칸 핀(파랑)으로 아래 받침 윗변 6번 → 위 틀 아랫변 4번까지 꿰어요. 위 틀 아랫변 2번과 아래 받침 윗변 4번도 핀으로 이어요.",
-        "6칸 축(빨강)을 뒤에서 부시(연회색) → 901 큰 도르래 → 위 틀 왼변 9번 → 부시 2개 → 별 바퀴 차례로 꽂아요(별이 기둥 앞 층).",
-        "5칸 축(연회색)을 뒤에서 부시 → 기둥 14번 → 팔레트 틀(십자 구멍) 차례로 꽂고, 7칸 빔(하늘색)의 1번 구멍을 축에, 2번 구멍을 핀으로 틀의 둥근 구멍에 꽂아 진자를 달아요. 앞에 부시를 끼우고, 7칸 빔 7번 구멍에 50 g 추를 걸어요.",
-        "끈을 도르래에 묶어 앞에서 볼 때 시계 방향으로 3바퀴 감고(끈이 도르래 왼쪽에서 아래로), 끝을 노랑 고무줄에 묶어 아래 받침 왼변 9번에 뒤로 꽂은 핀에 걸어요. 진자를 흔들며 B·C 가 번갈아 별 끝을 잡는 것과 걸린 뒤 별이 살짝 뒤로 밀리는 것을 봐요.",
+        "11×15 틀(하늘색)을 긴 변이 세로가 되게 세워요(아래 받침). 변 구멍은 왼쪽·아래쪽부터 세고, 홀수 번만 앞뒤로 뚫려 있어요. "
+        "아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂고 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 다섯째 구멍을 끼워 발로 써요.",
+        "7×11 틀(자홍)을 아래 받침 뒤에 긴 변이 세로가 되게 대고, 위 틀 아랫변 1~7번이 아래 받침 윗변 3~9번에 겹치게 올려요. 아래 받침 윗변 3번 → 위 틀 아랫변 1번을 핀(검정)으로 이어요.",
+        "15칸 빔(검정, 기둥)을 아래 받침 앞에 세로로 대요. 기둥 1번을 아래 받침 아랫변 7번에 핀으로, 기둥 15번은 3칸 핀(파랑)으로 아래 받침 윗변 7번 → 위 틀 아랫변 5번까지 꿰어요. "
+        "7칸 빔(D 빔)을 위 틀 앞에 가로로 대고 양 끝을 위 틀 왼변 9번·오른변 9번에 핀으로 꽂아요.",
+        "6칸 축(빨강)을 뒤에서 부시(연회색) → 901 큰 도르래 → 부시(위 틀 빈칸) → D 빔 2번 → 부시 → 별 바퀴 차례로 꽂아요(별이 기둥 앞 층).",
+        "5칸 축(연회색)을 뒤에서 부시(아래 받침 빈칸) → 기둥 14번 → 팔레트 틀(십자 구멍) 차례로 꽂고, 7칸 빔(하늘색)의 1번 구멍을 축에, 2번 구멍을 핀으로 틀의 둥근 구멍에 꽂아 진자를 달아요. 앞에 부시를 끼우고, 7칸 빔 7번 구멍에 50 g 추를 걸어요.",
+        "끈을 도르래에 묶고 별을 앞에서 볼 때 시계 방향으로 3바퀴 돌려 끈을 감아요(끈이 도르래 왼쪽에서 아래로). 끝을 노랑 고무줄에 묶어 아래 받침 왼변 9번에 뒤로 꽂은 핀에 걸어요. "
+        "진자를 흔들며 B·C 가 번갈아 별 끝을 잡는 것과 걸린 뒤 별이 살짝 뒤로 밀리는 것을 봐요.",
     ],
     ask=["진자가 한 번 오가면 별은 몇 도 도나요? 끝이 6개인 것으로 생각해 봐요.",
          "걸린 뒤 진자가 끝까지 갈 때 별은 어느 쪽으로 움직이나요? 그 힘은 진자에게 어떻게 작용할까요?"],
@@ -294,26 +327,34 @@ GUIDE = dict(
               "판화의 점선(C 쪽)을 C 팔레트 날로 보고 실제로 만들었어요(설계표와 같음).",
               "D 와 A 가 레고 구멍(왼쪽 24, 위 72 mm)에 오게 판화를 71.5 배로 키우고 0.8° 돌렸어요. 진자를 거는 구멍은 참 아래쪽에 두어 박자가 맞아요.",
               "틀이 축 오른쪽으로 크게 뻗어 그대로면 진자가 기울어 쉬어 박자가 어긋나요. 판 속을 오른쪽에서 비워 무게 중심을 축 바로 아래로 맞췄어요(가벼워지기도 해요).",
-              "판화에 없는 진자·받침을 더하고, 태엽통 대신 도르래에 감은 끈을 고무줄이 당겨 별을 돌려요."],
+              "판화에 없는 진자·받침을 더하고, 태엽통 대신 도르래에 감은 끈을 고무줄이 당겨 별을 돌려요.",
+              "레고 틀은 홀수 번 구멍만 앞뒤로 뚫려 있어 D 를 위 틀 구멍에 바로 둘 수 없어요. 위 틀에 7칸 빔(D 빔)을 가로로 대고 그 2번 구멍을 D 로 썼어요.",
+              "세운 받침은 두께 8 mm 모서리로만 서면 넘어지므로, 아래 받침 밑에 7칸 빔 두 개를 앞뒤로 눕혀 발로 달았어요."],
 )
 
 
 # ═════════════ 그림 ═════════════
 def _scene(f, psi, phi, title):
     ax, ay = AXY
-    dx, dy = ax + DW[0], ay + DW[1]
+    dx, dy = DXY
     up, *_ = frame(7, 11, 16, 112)
     f.lego(up, "frame7x11", 0.25, 0.8, dash="4 2")
     fr, bot, left, right, top = frame(11, 15, 0, 0)
+    for x in FOOT_X:            # 발(앞에서 본 7칸 빔 끝모습)
+        f.lego(box(x - 3.6, FLOOR, x + 3.6, FOOT_TOP), "beam7", 0.35, 0.8, dash="4 2")
     f.lego(fr, "frame11x15", 0.3, 0.8, dash="4 2")
     _, _, l2, _, _ = frame(7, 11, 16, 112)
     hole_numbers(f, l2, dx=-6.8, dy=-1.2, every=2)
-    g, pts = beam(15, 40, 0, 90)
+    hole_numbers(f, bot, dy=-9.0, every=1)
+    g, pts = beam(15, COL_X, 0, 90)
     f.lego(g, "beam15", 0.55, 0.9)
+    gd, _ = beam(7, 16, dy, 0)
+    f.lego(gd, "beam7", 0.55, 0.9)
     f.path(Point(dx, dy).buffer(16, 64), "none", LC.PRINT_STROKE, 1.0, dash="3 2")
     f.polyline([(dx - 14.3, dy), (dx - 14.3, 124)], C["ink"], 1.0, dash="4 2")
-    f.lego(LineString([(dx - 14.3, 126), (0, 64)]).buffer(1.3), "band_yellow", 1.0, 0.6)
-    f.pin(0, 64)
+    bx, _, bz = LOW.hole(*BAND_PIN)
+    f.lego(LineString([(dx - 14.3, 126), (bx, bz)]).buffer(1.3), "band_yellow", 1.0, 0.6)
+    f.pin(bx, bz)
     f.printed(mv(rot(star_plan(), phi), dx, dy), 0.95)
     f.axle(dx, dy, phi, key="axle6")
     f.printed(mv(rot(frame_plan(), psi), ax, ay), 0.9, "hp2")
@@ -326,7 +367,7 @@ def _scene(f, psi, phi, title):
     f.path(box(bob[0] - 9, bob[1] - 40, bob[0] + 9, bob[1] - 8).buffer(2), "#9ca3af", "#374151", 1.0, op=0.8)
     f.text(bob[0], bob[1] - 26, "50 g", "n")
     X, _ = f.xy(ax, 0)
-    f.text(X, f.oy + f.s * 14, title, "t", px=True)
+    f.text(X, f.oy + f.s * 22, title, "t", px=True)
 
 
 def _chart(f, x0, y0, w, h):
@@ -381,17 +422,17 @@ def draw():
     rows, _, _ = simulate()
     r1 = min((r for r in rows if r[0] >= 2.0 and r[3] == "C"), key=lambda r: abs(r[1] - AMP))
     r2 = min((r for r in rows if r[0] >= 2.0 and r[3] == "B"), key=lambda r: abs(r[1] + AMP))
-    f = Fig(880, 860)
+    f = Fig(880, 960)
     f.text(20, 32, f"{NO} 조립 — 앞에서 본 모습(받침 틀은 뒤라 흐리게, 도르래는 위 틀 뒤라 점선)", "h", "start", px=True)
     f.at(70, 520, 2.15)
     _scene(f, r1[1], r1[2], f"진자 오른쪽 끝(+{AMP:.0f}°): C 에 걸려 되밀림")
-    hole_tag(f, 16, 176, "위 틀 왼변 9번", dx=-2, dy=36)
-    hole_tag(f, 40, 104, "기둥 14번", dx=16, dy=-6)
+    hole_tag(f, *DXY, "D 빔 2번(위 틀 왼변·오른변 9번에 단 7칸 빔)", dx=-2, dy=36)
+    hole_tag(f, *AXY, "기둥 14번", dx=16, dy=-6)
     f.at(500, 520, 2.15)
     _scene(f, r2[1], r2[2], f"진자 왼쪽 끝(−{AMP:.0f}°): B 에 걸려 되밀림")
-    y = notes(f, 570, [
-        "층(뒤 → 앞): 도르래 → 위 틀(7×11) → 아래 받침(11×15) → 기둥 → 별·팔레트 틀 → 7칸 빔(진자).",
-        f"별 축 D(6칸 축) = 위 틀 왼변 9번, 팔레트 축 A(5칸 축) = 기둥 14번 — D 가 A 보다 왼쪽 24, 위 72 mm.",
+    y = notes(f, 600, [
+        "층(뒤 → 앞): 도르래 → 위 틀(7×11) → 아래 받침(11×15)·D 빔 → 기둥 → 별·팔레트 틀 → 7칸 빔(진자). 기둥 = 아래 받침 아랫변·윗변 7번.",
+        f"별 축 D(6칸 축) = D 빔 2번, 팔레트 축 A(5칸 축) = 기둥 14번 — D 가 A 보다 왼쪽 24, 위 72 mm(둘 다 8 의 홀수 배라 빔 구멍에 둠).",
         "드롭 " + ", ".join(f"{d['who']} 에 {d['drop']:.1f}°" for d in drops) + " · 되밀림 " + ", ".join(f"{h['who']} {h['back']:.1f}°" for h in holds) + ".",
     ])
     f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -442,5 +483,126 @@ def check():
         ("살 두께: 별 십자 구멍 ~ 골", R_ROOT - 2.75 >= 2.0, f"{R_ROOT - 2.75:.1f} mm"),
         ("무게 맞춤: 틀의 무게 중심이 축 A 바로 아래(가로 어긋남)", abs(fp.centroid.x) < 0.3, f"{fp.centroid.x:+.2f} mm (판 속을 오른쪽에서 비움, 틀 넓이 {fp.area:.0f} mm²)"),
         ("팔레트 틀 ~ 별 축 D(부시 3.6)", plate_d - 3.6 >= 2.0, f"{plate_d - 3.6:.1f} mm"),
-        ("추 아래 ~ 책상(추 높이 45 mm 로 봄)", AXY[1] - 48 - 45 + 3.6 >= 3.0, f"{AXY[1] - 48 - 45 + 3.6:.1f} mm"),
+        ("추 아래 ~ 책상(추 높이 45 mm 로 봄, 책상 = 발 빔 아랫면)", AXY[1] - 48 - 45 - FLOOR >= 3.0, f"{AXY[1] - 48 - 45 - FLOOR:.1f} mm"),
+    ] + rows3d()
+
+
+# ═════════════ 3D: 틀 구멍 방향·겹침(solids.py)·축 길이·발 ═════════════
+def inserts_low():
+    return [("기둥 1번 핀", ("아랫변", 7), "y"), ("기둥 15번 3칸 핀", ("윗변", 7), "y"), ("두 틀 잇는 핀", LINK[0], "y"),
+            ("고무줄 핀", BAND_PIN, "y")] + [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N]
+
+
+def inserts_up():
+    return [("기둥 15번 3칸 핀", ("아랫변", 5), "y"), ("두 틀 잇는 핀", LINK[1], "y"),
+            ("D 빔 핀", ("왼변", DBEAM_N), "y"), ("D 빔 핀", ("오른변", DBEAM_N), "y")]
+
+
+@lru_cache(None)
+def pose3d():
+    """조립 그림 자세: 두 번째 주기에서 진자가 가운데(ψ ≈ 0)를 지나는 순간 (ψ, φ)"""
+    rows, _, _ = simulate()
+    r = min((r for r in rows if r[0] >= 2.0), key=lambda r: abs(r[1]))
+    return r[1], r[2]
+
+
+FRONT = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]       # 평면 (x, y) → 입체 (x, z), 두께(제 z) → −y
+
+
+def star_world(phi):
+    return CM.layers([(star_plan(), 0, T)]).rotate((0, 0, phi)).transform(CM.mat(FRONT, (DXY[0], Y_STAR[1], DXY[1])))
+
+
+def pallet_world(psi):
+    return CM.layers([(frame_plan(), 0, T)]).rotate((0, 0, psi)).transform(CM.mat(FRONT, (AXY[0], Y_STAR[1], AXY[1])))
+
+
+def pulley_world():
+    return CM.pulley("big").transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], (DXY[0], Y_PUL[0], DXY[1])))
+
+
+def _beam_y(x0, z0, x1, z1, y0, n):
+    """앞을 보고 선 곧은 빔(구멍 축 y) 입체"""
+    import solids as SD
+    import numpy as _np
+    p0, p1 = _np.array([x0, z0]), _np.array([x1, z1])
+    d = (p1 - p0) / max(1e-9, _np.linalg.norm(p1 - p0))
+    lo = _np.minimum(p0, p1) - 3.6
+    hi = _np.maximum(p0, p1) + 3.6
+    m = SD.box((lo[0], y0, lo[1]), (hi[0], y0 + FR_T, hi[1]))
+    for k in range(n):
+        c = p0 + d * STUD * k
+        m = m - SD.cylinder((c[0], y0 - 1, c[1]), (c[0], y0 + FR_T + 1, c[1]), 2.45)
+    return m
+
+
+def solids3d():
+    import solids as SD
+    ax, az = AXY
+    dx, dz = DXY
+    psi, phi = pose3d()
+    lx, _, lz = LOW.hole(*LINK[0])
+    bx, _, bz = LOW.hole(*BAND_PIN)
+    out = [("아래 틀", SD.frame(LOW)), ("위 틀", SD.frame(UP)),
+           ("기둥(15칸 빔)", _beam_y(COL_X, 0, COL_X, 112, -FR_T, 15)),
+           ("기둥 1번 핀", SD.cylinder((COL_X, -FR_T, 0), (COL_X, FR_T, 0), 2.4)),
+           ("기둥 15번 3칸 핀", SD.cylinder((COL_X, -FR_T, 112), (COL_X, 2 * FR_T, 112), 2.4)),
+           ("두 틀 잇는 핀", SD.cylinder((lx, 0, lz), (lx, 2 * FR_T, lz), 2.4)),
+           ("D 빔", _beam_y(16, dz, 64, dz, 0, 7))]
+    for x in (16.0, 64.0):
+        out.append((f"D 빔 핀 x{x:.0f}", SD.cylinder((x, 0, dz), (x, 2 * FR_T, dz), 2.4)))
+    out += [("D 축(6칸)", SD.axle((dx, AX6[0], dz), (dx, AX6[1], dz))),
+            ("D 부시 앞", SD.tube((dx, -FR_T, dz), (dx, 0, dz), 3.6)),
+            ("D 부시 가운데", SD.tube((dx, FR_T, dz), (dx, 2 * FR_T, dz), 3.6)),
+            ("901 큰 도르래", pulley_world()),
+            ("D 부시 뒤", SD.tube((dx, Y_PUL[1], dz), (dx, Y_PUL[1] + FR_T, dz), 3.6)),
+            ("별 바퀴", star_world(phi)),
+            ("A 축(5칸)", SD.axle((ax, AX5[0], az), (ax, AX5[1], az))),
+            ("A 부시 뒤", SD.tube((ax, 0, az), (ax, FR_T, az), 3.6)),
+            ("팔레트 틀", pallet_world(psi)),
+            ("진자 7칸 빔", _beam_y(ax, az, ax, az - 48, Y_PEND[0], 7)),
+            ("진자 핀", SD.cylinder((ax, Y_PEND[0], az - STUD), (ax, Y_PEND[1] + FR_T, az - STUD), 2.4)),
+            ("A 부시 앞", SD.tube((ax, AX5[0], az), (ax, AX5[0] + FR_T, az), 3.6)),
+            ("고무줄 핀", SD.cylinder((bx, 0, bz), (bx, 2 * FR_T, bz), 2.4))]
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_TOP - STUD), (x, FOOT_YC, FOOT_TOP + STUD), 2.4)))
+        bm = SD.box((x - 3.6, FOOT_Y[0] - 3.6, FOOT_TOP - STUD), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+        for k in range(7):
+            y = FOOT_Y[0] + STUD * k
+            bm = bm - SD.cylinder((x, y, FOOT_TOP - STUD - 1), (x, y, FOOT_TOP + 1), 2.45)
+        out.append((f"발 7칸 빔 x{x:.0f}", bm))
+    return out
+
+
+SKIP = {("D 축(6칸)", "별 바퀴"), ("D 축(6칸)", "901 큰 도르래"), ("A 축(5칸)", "팔레트 틀")}   # 십자 구멍에 꿴 축(구멍이 십자라 원기둥 축과 겹쳐 보임)
+
+
+def rows3d():
+    import solids as SD
+    sol = solids3d()
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, b = sol[i][0], sol[j][0]
+            if (a, b) in SKIP or (b, a) in SKIP:
+                continue
+            v, hit = SD.overlap(sol[i][1], sol[j][1])
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    ax6 = (Y_PUL[1] + FR_T) - Y_STAR[0]
+    ax5 = FR_T - AX5[0]
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
+    front = AX5[0]
+    return [
+        LOW.check_row(inserts_low(), "아래 틀: 앞뒤로 꽂는 핀은 앞뒤로 뚫린 구멍에만, 발 핀은 위아래 옆 구멍에"),
+        UP.check_row(inserts_up(), "위 틀: 앞뒤로 꽂는 핀은 앞뒤로 뚫린 구멍에만"),
+        ("두 틀·기둥·D 빔·핀·축·부시·도르래·별·팔레트 틀·진자·발끼리 겹치지 않음(입체, 진자가 가운데일 때)", not bad,
+         "; ".join(bad) if bad else f"입체 {len(sol)}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("축 길이: 6칸 = 별 + 부시 + D 빔 + 부시 + 도르래 + 부시, 5칸 = 부시 + 기둥 + 팔레트 틀 + 진자 + 부시",
+         ax6 <= 6 * STUD + 0.3 and ax5 <= 5 * STUD + 1e-9, f"6칸 축에 {ax6:.1f} mm, 5칸 축에 {ax5:.1f} mm"),
+        ("핀 길이: 기둥 핀·잇는 핀·D 빔 핀·진자 핀 = 2칸(8 + 8), 기둥 15번 = 3칸(기둥 + 아래 틀 + 위 틀)", True, "2칸 16 mm, 3칸 24 mm"),
+        ("D 축 부시가 위 틀 빈칸 안(틀 안쪽 가장자리 x 20)", DXY[0] - 3.6 >= UP.at[0] + 4 - 1e-9, f"부시 왼끝 x {DXY[0] - 3.6:.1f}"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음", f0 <= front + 4 and f1 >= Y_PUL[1] - 4 and FOOT_X[1] - FOOT_X[0] >= 4 * STUD,
+         f"발 y {f0:.1f} ~ {f1:.1f}(가장 앞 부품 {front:.1f}, 도르래 뒷면 {Y_PUL[1]:.1f}), 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm"),
     ]

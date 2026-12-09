@@ -1,14 +1,30 @@
 # 135 삼각 편심 변형 — 뒤 원판 앞면에 붙은 둥근 삼각 태핏이 꼭짓점(축) 둘레로 돌며, 틀을 끝마다 잠깐 쉬게 하며 오르내리게 한다.
 # 설계표: docs/mm507-sheets/135.md (91번과 같은 원리, 다른 점: 태핏이 축에 꿰이지 않고 뒤 원판에 달려 축이 앞으로 나오지 않는다)
+#
+# 조립 자리(단계 그림·겹침 검사용, mm): x 오른쪽, y 뒤(앞 = −y), z 위, 축 = (0, ·, 0). 앞에서 본 그림의 세로 = z.
+# 층(뒤 → 앞): 12이 기어 손잡이(y 8~16) → 9칸 받침 빔(y 0~8) → 원판(y −7.8~0) → 태핏·5×7 틀·7칸 안내 빔(y −16~−8).
+# 3칸 핀(24)이 받침 빔 → 원판 층(빈 곳) → 안내 빔을 잇는다. 틀은 세워서(긴 변이 가로, 구멍 축 y) 안내 빔 사이에서 미끄러지기만 하고
+# 틀 구멍에는 아무것도 꽂지 않는다. 전체는 서 있지 않고 9칸 빔을 손으로 들고 뒤 손잡이를 돌린다.
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
+import solids as SD
 from draw import *  # noqa: F401,F403
 
 NO = 135
 NAME = "삼각 편심 변형"
+
+Y_GEAR = (8.0, 16.0)            # 12이 기어 손잡이
+Y_BACK = (0.0, 8.0)             # 9칸 받침 빔
+Y_DISC = (-T, 0.0)              # 원판(뽑은 바닥면이 뒤)
+Y_FRONT = (-16.0, -8.0)         # 태핏·틀·안내 빔 층
+AX3 = (16.0, -8.0)              # 3칸 축: 기어 뒷면 ~ 태핏 속 0.2 mm
+PIN3 = (8.0, -16.0)             # 3칸 핀: 받침 빔 뒷면 ~ 안내 빔 앞면
+GUIDE_X = (-32.0, 32.0)
+DEG_FIG = 0.0                   # 단계 그림 자세(태핏 돌림 각, 그림의 「위에서 쉼」)
 
 S = 16.0            # 뢸로 삼각형 폭(변)
 RHO = 3.8           # 둥글게 키운 만큼 → 폭 23.6(5×7 틀 안 약 24~25)
@@ -46,7 +62,7 @@ GUIDE = dict(
         "3칸 축(노랑)을 뒤에서 5번 구멍(가운데)에 꽂고, 뒤쪽 끝에 12이 기어(검정)를 끼워 손잡이로 써요. 앞에는 원판의 십자 구멍(원판 쪽)을 끝까지 끼워요. 축 끝은 태핏 속에 숨어요.",
         "7칸 빔(하늘색) 두 개를 세로로 세워, 가운데 4번 구멍을 3칸 핀의 앞쪽 끝에 끼워요. 원판 앞(태핏과 같은 층)에 서는 안내 빔이에요.",
         "5×7 틀(검정)을 가로로 눕혀 두 안내 빔 사이에 넣고, 태핏이 틀 안 빈칸에 들어가게 씌워요.",
-        "손잡이를 고르게 돌리면서 틀이 위·아래 끝에서 잠깐 쉬는지 봐요.",
+        "9칸 빔을 한 손으로 세워 들고 뒤의 손잡이를 고르게 돌리면서 틀이 위·아래 끝에서 잠깐 쉬는지 봐요.",
     ],
     ask=["한 바퀴 동안 틀이 쉬는 때는 몇 번이고, 한 번에 몇 도쯤 쉴까요?",
          "91번 삼각 편심과 비교해 보세요. 무엇이 같고 무엇이 달라졌나요? (축이 어디에서 끝나나요?)"],
@@ -131,7 +147,91 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+def frame_z(c):
+    """틀 아랫줄 구멍 높이 — 틀은 제 무게로 내려와 안쪽 윗면이 태핏 꼭대기에 얹힌다(안쪽 높이 24 = 구멍 줄 사이 32 − 8)"""
+    hi = rot(tappet(), c).bounds[3]
+    return hi + 0.05 - (4 * STUD - 4.0)
+
+
+def frame_at(c=DEG_FIG):
+    """세운 5×7 틀: 짧은 변(5구멍)이 세로, 긴 변(7구멍)이 가로, 구멍 축 y, 두께 가운데 y −12"""
+    return H.Frame("frame5x7", at=(-3 * STUD, sum(Y_FRONT) / 2, frame_z(c)), i="+z", j="+x")
+
+
+def part_at(c=DEG_FIG):
+    """원판 + 태핏(원판 바닥면이 뒤 y 0, 태핏 앞면 y −15.6) — 앞에서 보면 위 그림과 같은 모양(돌림이라 거울이 아님)"""
+    m = _make().rotate((0, 0, c))
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (0.0, Y_BACK[0], 0.0)))
+
+
+def _beam_x(n, xc, z, y0, y1):
+    h = (n - 1) * STUD / 2
+    m = SD.box((xc - h - 3.6, y0, z - 3.6), (xc + h + 3.6, y1, z + 3.6))
+    for k in range(n):
+        x = xc - h + k * STUD
+        m = m - SD.cylinder((x, y0 - 1, z), (x, y1 + 1, z), 2.45)
+    return m
+
+
+def _beam_z(n, x, zc, y0, y1):
+    h = (n - 1) * STUD / 2
+    m = SD.box((x - 3.6, y0, zc - h - 3.6), (x + 3.6, y1, zc + h + 3.6))
+    for k in range(n):
+        z = zc - h + k * STUD
+        m = m - SD.cylinder((x, y0 - 1, z), (x, y1 + 1, z), 2.45)
+    return m
+
+
+def solids(c=DEG_FIG):
+    out = [("9칸 받침 빔", _beam_x(9, 0.0, 0.0, *Y_BACK)), ("5×7 틀", SD.frame(frame_at(c))), ("원판+태핏", part_at(c)),
+           ("3칸 축", SD.axle((0, AX3[0], 0), (0, AX3[1], 0))), ("12이 기어", SD.tube((0, Y_GEAR[0], 0), (0, Y_GEAR[1], 0), 6.8))]
+    for x in GUIDE_X:
+        out.append((f"안내 빔 x{x:.0f}", _beam_z(7, x, 0.0, *Y_FRONT)))
+        out.append((f"3칸 핀 x{x:.0f}", SD.cylinder((x, PIN3[1], 0), (x, PIN3[0], 0), 2.4)))
+    return out
+
+
+ALLOWED = {("3칸 축", "원판+태핏")}     # 축이 원판의 십자 구멍에 들어감
+
+
+def overlaps():
+    bad, worst, n = [], 0.0, 0
+    for c in range(0, 360, 30):
+        sol = solids(c)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, ma = sol[i]
+                b, mb = sol[j]
+                if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                    continue
+                v, hit = SD.overlap(ma, mb)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}({c}°) {v:.2f}")
+    return bad, worst, n
+
+
 def check():
+    bad_ov, worst_ov, nov = overlaps()
+    fz = [frame_z(c) for c in range(0, 360, 2)]
+    guide_bot = -3 * STUD - 3.6
+    rows3d = [
+        ("틀 구멍에는 꽂는 것 없음(틀은 안내 빔 사이에서 미끄러지기만)", True, "구멍 방향 검사 대상 없음"),
+        ("레고·출력 부품끼리 겹치지 않음(태핏 30°마다)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("3칸 축 = 기어 + 받침 빔 + 원판(태핏 속 0.2)", abs(AX3[0] - AX3[1]) == 3 * STUD and -AX3[1] < HOLE_DEPTH,
+         f"축 y {AX3[1]:.0f} ~ {AX3[0]:.0f}, 십자 구멍 깊이 {HOLE_DEPTH:.1f}"),
+        ("3칸 핀 = 받침 빔 + 원판 층 + 안내 빔", abs(PIN3[0] - PIN3[1]) == 3 * STUD, f"핀 y {PIN3[1]:.0f} ~ {PIN3[0]:.0f}"),
+        ("틀이 안내 빔 사이에 늘 걸쳐 있음(틀 높이 40 중 38 mm 넘게)",
+         min(min(-guide_bot, z + 4 * STUD + 4) - max(guide_bot, z - 4) for z in fz) > 38,
+         f"틀 바깥 z {min(fz) - 4:.1f} ~ {max(fz) + 4 * STUD + 4:.1f}, 안내 빔 z ±{-guide_bot:.1f} (끝에서 1 mm 안쪽만 넘음)"),
+    ]
+    return rows3d + _check2d()
+
+
+def _check2d():
     ys, ws, reach = [], [], 0.0
     for c in np.arange(0, 360, 0.5):
         y, w, rx = lift(c)

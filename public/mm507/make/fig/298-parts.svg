@@ -64,6 +64,6 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <circle cx="720.0" cy="325.5" r="2.2" fill="#475569"/>
 <polyline points="720.0,325.5 678.0,313.5" class="lead"/>
 <text x="674.0" y="318.0" class="t" font-size="14" text-anchor="end">버지 구멍</text>
-<text x="20.0" y="530.0" class="s" font-size="11" text-anchor="start">버지 받침 2개를 틀 앞에 핀으로 달면 세로 구멍이 왕관 바퀴 앞 5.2 mm(이끝에서) 에 와요. 그 구멍에 12칸 축(버지)을 꽂아요.</text>
+<text x="20.0" y="530.0" class="s" font-size="11" text-anchor="start">버지 받침 2개를 5·15번 높이 가로 빔 앞에 핀으로 달면 세로 구멍이 왕관 바퀴 앞 5.2 mm(이끝에서) 에 와요. 그 구멍에 12칸 축(버지)을 꽂아요.</text>
 <text x="20.0" y="548.0" class="s" font-size="11" text-anchor="start">깃발 2개는 같은 조각이에요. 하나를 위아래 뒤집어 끼우면 서로 90° 벌어진 위·아래 깃발이 돼요.</text>
 </svg>

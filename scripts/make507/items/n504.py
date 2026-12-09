@@ -6,6 +6,7 @@ import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -86,6 +87,98 @@ PARTS = [
 ]
 
 
+# ── 조립 자리(3D, 단계 그림·겹침 검사): x 오른쪽, y 뒤(앞 = −y), z 위. 앞에서 본 그림의 (x, y) = 3D 의 (x, z) ──
+# 세운 11×15 틀: 짧은 변(11구멍)이 가로, y 0~8. 윗변 홀수 번(5·7)은 앞뒤로 뚫린 구멍, 짝수 번(6)은 위아래로 뚫린 옆 구멍이라
+# 가운데 축은 틀에 꽂지 않는다: 틀 앞에 3칸 빔(노랑, 받침)을 대고 A 를 3칸 핀 둘로 윗변 5·7번에 박는다(틀 8 + 빔 8 + A 8 = 24).
+# 가운데 축(6칸)은 받침 빔 가운데 구멍 → A → 부시 2 → 팔 → 부시. 뒤 끝은 틀 앞면(6번 옆 구멍 자리의 막힌 면)에 닿아 멈춘다.
+FRAME = H.Frame("frame11x15", at=(-40.0, 4.0, O[1] - 14 * STUD), i="+x", j="+z")   # 윗변 6번 = (0, 4, 56)
+FR_Y = (0.0, 8.0)                # 틀 앞면 y 0
+SP_Y = (-STUD, 0.0)              # 받침 3칸 빔(윗변 5·6·7번 앞)
+LAY = {"A": -STUD, "G": -STUD, "B": -STUD, "F": -STUD - T, "E": -STUD - 2 * T}   # 바퀴 뒷면 y (앞으로 두께만큼)
+THK = {"A": T, "B": 3 * T, "E": T, "F": T, "G": T}
+ARM_Y = (-5 * STUD, -4 * STUD)   # 9칸 빔 팔 −40 ~ −32
+AX6 = (-6 * STUD, 0.0)           # 가운데 6칸 축 −48 ~ 0
+BUSHES = [(-3 * STUD, -2 * STUD), (-4 * STUD, -3 * STUD), (-6 * STUD, -5 * STUD)]   # 가운데 축의 부시 셋(A 앞 둘, 팔 앞 하나)
+AX4 = (-5 * STUD, -STUD)         # M·N 4칸 축 −40 ~ −8
+APIN = (-2 * STUD, STUD)         # A 고정 3칸 핀 y −16 ~ 8
+HANDLE = (-7 * STUD, -4 * STUD)  # 손잡이 3칸 핀(팔 8번, 앞으로 두 칸)
+FOOT_N = (2, 10)                 # 발 핀: 아랫변 2·10번(위아래로 뚫린 옆 구멍)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FRAME_BOT = O[1] - 14 * STUD - STUD / 2      # 틀 아랫면 z −60
+FOOT_TOP = FRAME_BOT
+FOOT_PIN = (FOOT_TOP - STUD, FRAME_BOT + STUD)
+FOOT_YC = 4.0
+FOOT_Y = (FOOT_YC - 5 * STUD, FOOT_YC + STUD)   # 7칸 빔: 앞에서 여섯째 구멍이 틀 아래(앞으로 5칸)
+FOOT_Z = FOOT_TOP - STUD / 2
+
+
+def gear_at(name, phi=0.0):
+    """바퀴를 조립 자리에(팔 각 φ). 앞에서 본 평면 (u, v) → (x, z), 두께는 뒷면에서 앞(−y)으로"""
+    wa = world_angles(phi)
+    c, s = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    cen = {"A": O, "B": (O[0] + AD * c, O[1] + AD * s)}
+    cen.update({k: (O[0] + 2 * AD * c, O[1] + 2 * AD * s) for k in "EFG"})
+    ang = 0.0 if name == "A" else wa[name]
+    m = CM.layers([(rot(plan(name), ang, 0, 0), 0, THK[name])])
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (cen[name][0], LAY[name], cen[name][1])))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("A 고정 3칸 핀", ("윗변", 5), "y"), ("A 고정 3칸 핀", ("윗변", 7), "y")] + \
+        [(f"발 핀 아랫변 {n}번", ("아랫변", n), "z") for n in FOOT_N]
+
+
+def solids3d():
+    import solids as SD
+    ox, oz = O
+    Mx, Nx = ox + AD, ox + 2 * AD
+
+    def beam_y(n, x0, z, y0, y1):
+        m = SD.box((x0 - 3.6, y0, z - 3.6), (x0 + (n - 1) * STUD + 3.6, y1, z + 3.6))
+        for k in range(n):
+            m = m - SD.cylinder((x0 + k * STUD, y0 - 1, z), (x0 + k * STUD, y1 + 1, z), 2.45)
+        return m
+
+    out = [("틀", SD.frame(FRAME)), ("받침 3칸 빔", beam_y(3, ox - STUD, oz, *SP_Y)),
+           ("가운데 6칸 축", SD.axle((ox, AX6[0], oz), (ox, AX6[1], oz))),
+           ("팔 9칸 빔", beam_y(9, ox, oz, *ARM_Y)),
+           ("M 4칸 축", SD.axle((Mx, AX4[0], oz), (Mx, AX4[1], oz))), ("N 4칸 축", SD.axle((Nx, AX4[0], oz), (Nx, AX4[1], oz))),
+           ("손잡이 3칸 핀", SD.cylinder((ox + 7 * STUD, HANDLE[0], oz), (ox + 7 * STUD, HANDLE[1], oz), 2.4))]
+    out += [(f"A 고정 3칸 핀 x{dx:+.0f}", SD.cylinder((ox + dx, APIN[0], oz), (ox + dx, APIN[1], oz), 2.4)) for dx, _ in A_PINS]
+    out += [(f"부시 {k + 1}", SD.tube((ox, a, oz), (ox, b, oz), 3.6)) for k, (a, b) in enumerate(BUSHES)]
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_PIN[0]), (x, FOOT_YC, FOOT_PIN[1]), 2.4)))
+        bm = SD.box((x - 3.6, FOOT_Y[0] - 3.6, FOOT_TOP - STUD), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+        for k in range(7):
+            y = FOOT_Y[0] + STUD * k
+            bm = bm - SD.cylinder((x, y, FOOT_TOP - STUD - 1), (x, y, FOOT_TOP + 1), 2.45)
+        out.append((f"발 7칸 빔 x{x:.0f}", bm))
+    out += [(f"바퀴 {k}", gear_at(k)) for k in "ABEFG"]
+    return out
+
+
+GEARS = {f"바퀴 {k}" for k in "ABEFG"}
+ALLOWED3D = {("M 4칸 축", "바퀴 B"), ("N 4칸 축", "바퀴 G")}   # 축이 제 십자 구멍에 들어간 것
+
+
+def overlaps3d():
+    import solids as SD
+    sol = solids3d()
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a in GEARS and b in GEARS) or (a, b) in ALLOWED3D or (b, a) in ALLOWED3D:
+                continue        # 바퀴끼리 물림은 아래 평면 검사(팔 한 바퀴)로 본다
+            v, hit = SD.overlap(ma, mb)
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, len(sol)
+
+
 # ── 움직임(팔 좌표: 팔이 +x, A 가운데 원점, M = (32, 0), N = (64, 0)) ─────────────
 B0 = 180.0 / ZB                  # B 처음 각: 골이 A 쪽(180°)을 봄
 X0 = {z: 180.0 % (360.0 / z) for z in (ZE, ZF, ZG)}   # E·F·G 처음 각: 이가 B 쪽(180°)을 봄
@@ -112,13 +205,16 @@ GUIDE = dict(
     principle="A 는 틀에 박혀 돌지 않아요. 팔을 돌리면 B 가 A 둘레를 굴러 돌고, B 에 물린 E·F·G 도 돌아요. 팔과 함께 돌면서 보면 A 가 거꾸로 도는 보통 기어열이라, "
               "이 수가 A 와 같은 F(20이)는 A 의 움직임을 그대로 지워 늘 같은 쪽을 봐요. 이가 하나 많은 E(21이)는 팔과 같은 쪽으로, 하나 적은 G(19이)는 반대쪽으로 "
               "팔 한 바퀴에 겨우 1/21·1/19 바퀴만 돌아요.",
-    lego=[("frame11x15", 1, "뒤판(세움)"), ("pin", 2, "A 고정"), ("beam9", 1, "팔"), ("axle7", 1, "가운데 축"), ("axle4", 2, "M·N 축"),
-          ("bush", 4), ("pin3", 1, "팔 손잡이")],
+    lego=[("frame11x15", 1, "뒤판(세움)"), ("pin", 2, "발"), ("beam7", 2, "발"), ("beam3_yellow", 1, "A 받침"), ("pin3", 3, "A 고정 2 · 팔 손잡이 1"),
+          ("beam9", 1, "팔"), ("axle6", 1, "가운데 축"), ("axle4", 2, "M·N 축"), ("bush", 3)],
     steps=[
-        "11×15 틀(하늘색)을 세로로 세워요. 고정 바퀴 A 의 핀 구멍 둘에 핀(검정)을 꽂아 틀 윗변 5번·7번 구멍에 박아요(A 가운데 = 윗변 6번 구멍). 윗변 구멍은 왼쪽부터 1~11번이에요.",
-        "7칸 축(노랑)을 뒤에서 부시 → 윗변 6번 구멍 → A → 부시 2개로 꽂아요.",
+        "11×15 틀(하늘색)을 짧은 변이 가로가 되게 세워요. 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래로 꽂고, 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 앞에서 여섯째 구멍을 두 핀에 끼워 발로 써요. "
+        "윗변·아랫변 구멍은 왼쪽부터 1~11번이고, 홀수 번만 앞뒤로 뚫려 있어요.",
+        "틀 윗변 5번·7번 구멍(앞뒤로 뚫린 구멍)에 3칸 핀(파랑)을 뒤에서 꽂아 두 칸이 앞으로 나오게 하고, 3칸 빔(노랑, 받침)의 1번·3번 구멍을 끼워요. "
+        "고정 바퀴 A 의 핀 구멍 둘을 두 핀 끝에 눌러 끼워요(A 가운데 = 받침 빔 가운데 구멍). 윗변 6번은 옆 구멍이라 축을 꽂지 않아요.",
+        "6칸 축(빨강)을 앞에서 A 가운데 구멍 → 받침 빔 가운데 구멍으로 끝이 틀 앞면에 닿을 때까지 꽂고, A 앞에 부시(연회색) 2개를 끼워요.",
         "4칸 축(검정)에 B(두꺼운 바퀴)를 끼우고, 다른 4칸 축에 G(19이, 십자 구멍) → F(20이) → E(21이) 순으로 끼워요. 9칸 빔(검정, 팔)의 5번 구멍에 B 축을, 9번 구멍에 E·F·G 축을 앞에서 꽂아요.",
-        "팔 1번 구멍을 가운데 축에 끼우며 B 를 A 에, E·F·G 를 B 에 물리고, 축 앞 끝에 부시를 끼워요. 세 바퀴의 세모 창이 모두 같은 쪽을 보게 맞추고 E·F·G 의 이 끝 옆면에 펜으로 한 줄을 그어요.",
+        "팔 1번 구멍을 가운데 축에 끼우며 B 를 A 에, E·F·G 를 B 에 물리고, 축 앞 끝에 부시를 끼워요. 세 바퀴의 세모 창이 모두 같은 쪽을 보게 맞추고 E·F·G 의 이 끝 옆면에 펜으로 한 줄을 그어요. "
         "팔 8번 구멍에 3칸 핀(파랑)을 꽂아 손잡이로 삼고 팔을 몇 바퀴 돌려 세 바퀴의 창과 펜 줄을 봐요.",
     ],
     ask=["팔을 한 바퀴 돌릴 때 F 의 세모 창은 어디를 보나요? E 와 G 의 창은 몇 도쯤, 어느 쪽으로 움직였나요?",
@@ -138,8 +234,16 @@ def _scene(f, phi, title, lab=False):
     wa = world_angles(phi)
     fr, bot, left, right, top = frame(11, 15, -40, O[1] - 14 * STUD)
     f.lego(fr, "frame11x15", 0.3, 0.9, dash="4 2")
+    for i in range(1, 11, 2):     # 윗변 짝수 번 = 위아래로 뚫린 옆 구멍(앞에서는 막혀 보임)
+        x, y = top[i]
+        f.lego(Point(x, y).buffer(2.45, 24), "frame11x15", 0.9, 0.6)
+        f.line(x, y - 3.4, x, y + 3.4, "dim")
+    for x in FOOT_X:             # 발 7칸 빔(앞에서 보면 끝만)
+        f.lego(box(x - 3.6, bot[0][1] - 4 - STUD, x + 3.6, bot[0][1] - 4), "beam7", 0.8)
     if lab:
         hole_numbers(f, top, dy=6.2)
+    bm3, _ = beam(3, O[0] - STUD, O[1])
+    f.lego(bm3, "beam3_yellow", 0.6, 0.8)
     c, s = math.cos(math.radians(phi)), math.sin(math.radians(phi))
     Mw = (O[0] + AD * c, O[1] + AD * s)
     Nw = (O[0] + 2 * AD * c, O[1] + 2 * AD * s)
@@ -152,7 +256,7 @@ def _scene(f, phi, title, lab=False):
     bm, pts = beam(9, *O, phi)
     f.lego(bm, "beam9", 0.75)
     f.pin(*pts[7], "pin3")
-    f.axle(*O, 0, key="axle7")
+    f.axle(*O, 0, key="axle6")
     f.axle(*Mw, wa["B"], key="axle4")
     f.axle(*Nw, wa["G"], key="axle4")
     f.arc_arrow(*O, 2 * AD + 22, phi + 8, phi - 22)
@@ -188,11 +292,12 @@ def draw():
     f.text(20, 32, "504 조립 — 앞에서 본 모습(틀은 흐리게, 뒤의 G 는 옅게). 팔 = 9칸 빔 1번(가운데)·5번(B)·9번(E·F·G)", "h", "start", px=True)
     f.at(225, 300, 2.3)
     _scene(f, 0.0, "처음: 세 창이 모두 오른쪽을 봄", lab=True)
-    f.label(O[0] - STUD, O[1], -6, O[1] - 26, "A(고정): 윗변 5·7번에 핀", "end")
+    f.label(O[0] - STUD, O[1], -6, O[1] - 26, "A(고정): 윗변 5·7번에 3칸 핀(뒤에 3칸 빔 받침)", "end")
     f.at(660, 300, 2.3)
     _scene(f, -90.0, f"팔을 시계로 90°: 앞의 E 창은 {90 / ZE:.1f}°만 돎")
     y = notes(f, 480, [
-        "층(뒤 → 앞): 11×15 틀 → A·G·B(뒤 층) → F·B(가운데 층) → E·B(앞 층) → 9칸 빔 팔 → 부시. 가운데 축에는 A 앞에 부시 2개(빈 두 층을 메움).",
+        "층(뒤 → 앞): 11×15 틀 → 3칸 빔 받침 → A·G·B(뒤 층) → F·B(가운데 층) → E·B(앞 층) → 9칸 빔 팔 → 부시. 가운데 6칸 축은 틀 앞면에서 시작(윗변 6번은 옆 구멍), A 앞에 부시 2개.",
+        "틀 윗변·아랫변은 홀수 번만 앞뒤로 뚫림(짝수 번은 위아래로 뚫린 옆 구멍). 발: 아랫변 2·10번 옆 구멍에 핀을 아래로, 7칸 빔 둘을 앞뒤로 눕힘.",
         f"팔 한 바퀴: F 0°(늘 그대로), E 팔과 같은 쪽으로 {360 / ZE:.3f}°, G 반대쪽으로 {360 / ZG:.3f}°, B 는 팔의 두 배. E 는 팔 21바퀴, G 는 19바퀴에 한 바퀴.",
     ])
     f.table(20, y + 14, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -229,7 +334,24 @@ def check():
     low = O[1] - 2 * AD - max(dims(*SPEC[k])[2] for k in "EFG")
     w_a = min_wall(plan("A"))
     w_e = min_wall(plan("E"))
+    bad3, worst3, n3 = overlaps3d()
+    ax6 = SP_Y[1] - SP_Y[0] + T + 2 * STUD + (ARM_Y[1] - ARM_Y[0]) + STUD      # 받침 빔 + A + 부시 2 + 팔 + 부시
+    stack = LAY["E"] - THK["E"] - ARM_Y[1]                                      # E 앞면 ~ 팔 뒷면 틈
+    front = min(HANDLE[0], AX6[0])
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
     return [
+        FRAME.check_row(inserts()),      # 앞뒤로 꽂는 핀은 앞뒤로 뚫린 구멍(홀수 번)에만, 발 핀은 위아래로 뚫린 옆 구멍에(holes.py)
+        ("가운데 축은 틀에 꽂지 않음(윗변 6번 = 위아래로 뚫린 옆 구멍)", FRAME.hole_dir("윗변", 6) == "z" and AX6[1] <= FR_Y[0] + 1e-9,
+         f"6칸 축 y {AX6[0]:.0f} ~ {AX6[1]:.0f}: 뒤 끝이 틀 앞면(y {FR_Y[0]:.0f})에 닿아 멈춤, 앞 끝은 부시"),
+        ("레고·바퀴끼리 겹치지 않음(입체, 팔 0° 자세)", not bad3,
+         "; ".join(bad3[:6]) if bad3 else f"입체 {n3}개 짝마다 겹친 부피 최대 {worst3:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("축·핀 길이: 가운데 6칸 / M·N 4칸 / A 고정 3칸 핀", 0 <= (AX6[1] - AX6[0]) - ax6 <= 0.5 and 0 <= (AX4[1] - AX4[0]) - (3 * T + STUD) <= 0.8
+         and APIN[1] - APIN[0] == 3 * STUD,
+         f"6칸 {AX6[1] - AX6[0]:.0f}(받침 8 + A 7.8 + 부시 16 + 팔 8 + 부시 8), 4칸 {AX4[1] - AX4[0]:.0f}(B 23.4 + 팔 8), 3칸 핀 24(틀 8 + 받침 8 + A 8)"),
+        ("E·F·G 겹쳐 쌓기 / E 앞면 ~ 팔", -1e-9 <= stack <= 1.0, f"G·F·E 7.8 씩 뒤에서 쌓음, E 앞면 ~ 팔 뒷면 틈 {stack:.1f} mm"),
+        ("세운 틀이 서 있음: 7칸 빔 발 둘이 앞뒤로 받침", f0 <= -30 and f1 >= FR_Y[1] + 4 and FOOT_X[1] - FOOT_X[0] >= 6 * STUD
+         and FOOT_PIN[1] - FOOT_PIN[0] == 2 * STUD,
+         f"발 y {f0:.1f} ~ {f1:.1f}(틀 y 0~8, 바퀴 묶음 y −8 ~ −32, 가장 앞 손잡이 {front:.0f}), 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm, 발 핀 2칸"),
         ("전위 계산(축 거리 32 에서 B 와 물림)", abs(XE + 0.44930) < 2e-4 and abs(XG - 0.54458) < 2e-4,
          f"E x = {XE:.5f}(αw {math.degrees(AWE):.3f}°), G x = {XG:.5f}(αw {math.degrees(AWG):.3f}°) — 설계표 −0.44930 / +0.54458"),
         ("바깥 지름이 거의 같아짐(E·F·G)", max(dims(*SPEC[k][:2])[2] for k in "EF") - min(dims(*SPEC[k][:2])[2] for k in "EF") < 0.15,

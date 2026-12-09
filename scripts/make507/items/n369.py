@@ -2,12 +2,16 @@
 # 그러면 추는 원이 아니라 사이클로이드를 그리고, 크게 흔들리든 작게 흔들리든 한 번 오가는 시간이 같다(호이겐스의 등시 진자).
 # 설계표: docs/mm507-sheets/369.md (굴림원 a = 0.60, 줄 길이 4a, 볼 P(τ) = (a(τ − sin τ), −a(1 − cos τ)), 추 Q(τ) = (a(τ + sin τ), −a(3 + cos τ))).
 # 여기서는 a = 25 mm(줄 100 mm). 두 볼은 한 판(뺨 판)으로 뽑고, 볼 가장자리 한가운데에 줄이 앉는 45° V 홈을 낸다.
-# 뺨 판은 11×15 틀(세움)의 윗변·옆변 구멍에 3칸 핀으로 꽂는다(판 뒤 받침 기둥 7.8 mm 로 줄이 틀에서 11.7 mm 앞에 옴).
+# 뺨 판은 11×15 틀(세움)의 윗변 1·3·9·11번(앞뒤로 뚫린 구멍)에 3칸 핀으로 꽂는다(판 뒤 받침 기둥 7.8 mm 로 줄이 틀에서 11.7 mm 앞에 옴).
+# 틀 구멍(Studio 자료 39790): 네 변 홀수 번만 틀 면에 수직(세운 틀에서는 앞뒤), 짝수 번은 옆 구멍. 그래서 전에 쓰던 왼변·오른변 14번(옆 구멍)은 뺐고,
+# 다리는 아랫변 2·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂아 15칸 빔 둘을 앞뒤로 눕혀 끼운다(직각 이음 없음).
 # 좌표: 매단 점 O 를 원점, 위가 +y. 틀 좌표로는 O = (0, 136) — 11×15 틀 윗변(y 112)에서 24 mm 위.
+# 3D(단계 그림·겹침 검사): x 오른쪽, y 뒤(앞 = −y), z 위 = 위 2D 의 y. 틀 y 0~8, 받침 기둥 y −7.8~0, 판 y −15.6~−7.8.
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -21,10 +25,28 @@ RS = 0.6                       # 줄 반지름(굵기 1.2)
 DG = 1.2                       # V 홈 깊이(45° 벽)
 O_FRAME = (0.0, 136.0)         # 매단 점(틀 좌표)
 PL_X, PL_Y0, PL_Y1 = 46.0, -45.0, 12.0     # 뺨 판 바깥(매단 점 기준)
-HOLES = [(-24, -24), (24, -24), (-40, -24), (40, -24), (-40, -32), (40, -32)]   # 판 구멍(→ 틀 윗변 y112·옆변 y104)
+HOLES = [(-24, -24), (24, -24), (-40, -24), (40, -24)]   # 판 구멍(→ 틀 윗변 1·3·9·11번, y112)
 BOSS_R = 5.0
 STR_HOLE = 1.0                 # 줄 구멍 반지름(판 꼭대기 → O)
 G = 9.81
+
+# ── 3D 자리(틀 좌표 mm) ──
+FT = HOL.THICK                     # 레고 틀 두께 8
+FRAME = HOL.Frame("frame11x15", at=(-40.0, FT / 2, 0.0), i="+x", j="+z")   # 세운 틀(짧은 변이 아래), 구멍 (0,0) = (−40, 4, 0)
+Y_FR = (0.0, FT)                   # 틀 앞면 ~ 뒷면
+Y_BOSS = (-T, 0.0)                 # 받침 기둥
+Y_PL = (-2 * T, -T)                # 판(앞면 −15.6)
+Y_STR = Y_PL[0] + T / 2            # 줄 가운데(판 두께 가운데) −11.7
+FEET_N = (2, 10)                   # 다리 핀: 아랫변 2·10번(위아래로 뚫린 옆 구멍)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FEET_N)   # −32, 32
+RIM_Z = -FT / 2                    # 틀 아랫면 z −4
+FOOT_TOP = RIM_Z                   # 다리 빔 윗면 = 틀 아랫면
+DESK = FOOT_TOP - FT               # 책상 z −12
+FOOT_Z = FOOT_TOP - FT / 2         # 다리 빔 가운데 −8
+FOOT_PIN = (DESK, RIM_Z + FT)      # 다리 핀(2칸): 빔 8 + 틀 아랫변 8
+FOOT_K = 9                         # 틀 가운데 면(y 4)에 오는 빔 구멍(앞에서 9번째) → 앞으로 64, 뒤로 48
+FOOT_Y = (FT / 2 - STUD * (FOOT_K - 1), FT / 2 + STUD * (15 - FOOT_K))   # 15칸 빔 끝 구멍 y (−60, 52)
+PIN_TOP = [n for n in (1, 3, 9, 11)]                                       # 뺨 판 3칸 핀: 윗변 번호
 
 
 def S(t):
@@ -96,12 +118,13 @@ GUIDE = dict(
     principle="매단 점 양쪽의 볼은 사이클로이드 모양으로 휘어 있어요. 추가 오른쪽으로 가면 줄이 오른쪽 볼에 감겨 흔들리는 줄이 짧아지고, 왼쪽으로 가면 왼쪽 볼에 감겨요. "
               "그래서 추는 둥근 호가 아니라 사이클로이드를 그려요. 이 길에서는 추를 가운데로 되돌리는 힘이 떨어진 길이에 꼭 비례해서, "
               "크게 흔들리든 작게 흔들리든 한 번 오가는 시간이 같아요. 보통 진자는 크게 흔들수록 조금씩 느려져요.",
-    lego=[("frame11x15", 1, "세움(긴 변이 세로)"), ("pin3", 6, "뺨 판"), ("beam15", 2, "다리(앞뒤로 눕힘)"), ("perp_red22", 4, "다리 이음")],
+    lego=[("frame11x15", 1, "세움(긴 변이 세로)"), ("pin", 2, "다리 핀"), ("beam15", 2, "다리(앞뒤로 눕힘)"), ("pin3", 4, "뺨 판")],
     buy=[("끈", "30 cm(굵기 1 mm 쯤, 잘 안 늘어나는 것)"), ("추", "50 g 고리 추(지름 20 mm 아래)")],
     steps=[
-        "11×15 틀(하늘색)을 짧은 변이 아래로 가게 세우고, 아랫변 2번·10번 구멍에 직각 이음(빨강)을 꽂아 15칸 빔 두 개를 앞뒤로 눕혀 다리로 받쳐요.",
+        "11×15 틀(하늘색)을 짧은 변이 아래로 가게 세워요. 아랫변 구멍은 왼쪽부터 1~11번이고, 2번·10번은 위아래로 뚫린 옆 구멍이에요. 여기에 핀(검정)을 아래에서 꽂고, "
+        "15칸 빔(검정) 두 개를 앞뒤로 눕혀 앞에서 아홉째 구멍을 두 핀에 끼워 다리로 받쳐요(앞쪽으로 더 길게).",
         "끈 한쪽 끝을 뺨 판 꼭대기 가운데 작은 구멍에 넣어 볼 사이 뾰족한 곳(매단 점)으로 빼고, 꼭대기 쪽에 매듭을 지어 빠지지 않게 해요.",
-        "뺨 판의 받침 기둥이 틀 쪽으로 오게 대고, 3칸 핀(파랑) 6개로 틀 윗변 1·3·9·11번(왼쪽부터)과 왼변·오른변의 위에서 두 번째 구멍에 꽂아요.",
+        "틀 윗변 1·3·9·11번 구멍(앞뒤로 뚫린 구멍)에 3칸 핀(파랑) 4개를 뒤에서 꽂아 두 칸이 앞으로 나오게 하고, 뺨 판의 받침 기둥이 틀 쪽으로 오게 대어 네 핀에 끼워요.",
         f"매단 점에서 추 가운데까지가 {LSTR:.0f} mm 가 되게 끈 끝에 50 g 추를 매달아요(줄 길이 = 굴림원 반지름 {A:.0f} 의 4배).",
         "추를 조금(줄이 10° 쯤) 당겼다 놓고 10번 오가는 시간을 재요. 다음에는 크게(줄이 50° 쯤, 볼에 많이 감기게) 당겼다 놓고 다시 재어 견주어요.",
     ],
@@ -111,7 +134,8 @@ GUIDE = dict(
     common=[],
     simplify=["판화의 두 볼과 버팀 틀을 한 장의 뺨 판으로 만들어 틀에 꽂았어요. 볼은 줄이 60° 까지 흔들리는 데 쓰는 부분(τ 120°)까지만 있어요.",
               f"크기를 줄였어요: 굴림원 반지름 {A:.0f} mm, 줄 {LSTR:.0f} mm. 그래서 한 번 오가는 시간은 약 {2 * math.pi * math.sqrt(LSTR / 1000 / G):.2f} 초로 짧아요(10번 재기).",
-              "줄 굵기와 추 크기, 줄이 늘어나는 것 때문에 실제로는 시간이 아주 조금 다를 수 있어요."],
+              "줄 굵기와 추 크기, 줄이 늘어나는 것 때문에 실제로는 시간이 아주 조금 다를 수 있어요.",
+              "틀 구멍은 홀수 번만 앞뒤로 뚫려 있어서 뺨 판은 윗변 1·3·9·11번 네 곳에만 꽂아요. 다리는 아랫변 2·10번(위아래로 뚫린 옆 구멍)의 핀에 15칸 빔을 끼웠어요."],
 )
 
 
@@ -202,6 +226,11 @@ def draw():
     f.at(450, 520, 2.9)
     fr, bot, left, right, top = frame(11, 15, -40, 0)
     f.lego(fr, "frame11x15", 0.9)
+    for x in FOOT_X:
+        f.lego(box(x - 3.6, DESK, x + 3.6, FOOT_TOP), "beam15", 0.9, 0.8)
+    f.line(-90, DESK, 90, DESK, "dim")
+    f.text(80, DESK - 6, "책상", "s")
+    f.label(FOOT_X[1], FOOT_Z, 52, -22, "다리: 15칸 빔 2개(앞뒤로 눕힘, 아랫변 2·10번 핀)", "start")
     f.path(mv(plate_plan(O_FACE), *O_FRAME), LC.PRINT_FILL, LC.PRINT_STROKE, 1.0, 0.85)
     f.printed(mv(plate_plan(O_FACE), *O_FRAME), 0.9)
     for x, y in HOLES:
@@ -224,7 +253,7 @@ def draw():
     f.label(*_frame_xy(Q_exact(0)), 36, 18, "50 g 추(가운데)", "start")
     qq = Q_exact(TMAX)
     f.label(*_frame_xy(qq), 76, 60, "줄이 볼에 감긴 끝 자리", "start")
-    f.label(*_frame_xy((-40, -26)), -70, 152, "뺨 판(3칸 핀 6개)", "end")
+    f.label(*_frame_xy((-40, -26)), -70, 152, "뺨 판(3칸 핀 4개, 윗변 1·3·9·11번)", "end")
     f.label(-40, 40, -64, 40, "11×15 틀(세움)", "end")
     f.label(*_frame_xy(Q_exact(1.4) * np.array([-1, 1])), -70, 76, "사이클로이드(추의 길)", "end")
     f.label(*_frame_xy((-L * math.sin(1.0), -L * math.cos(1.0))), -74, 64, "보통 진자의 호", "end")
@@ -237,7 +266,65 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리·겹침(solids.py) ═════════════
+def plate_at():
+    """뽑는 자세(앞면 z 0, 받침 기둥 위) → 조립 자리: 앞면 y −15.6, 기둥이 뒤(틀 쪽). 판은 좌우 대칭이라 x 를 뒤집어 돌림으로 놓음(거울 아님)"""
+    return plate_solid().transform(CM.mat([[-1, 0, 0], [0, 0, 1], [0, 1, 0]], (O_FRAME[0], Y_PL[0], O_FRAME[1])))
+
+
+def inserts():
+    return ([(f"다리 핀 아랫변 {n}번", ("아랫변", n), "z") for n in FEET_N]
+            + [(f"뺨 판 3칸 핀 윗변 {n}번", ("윗변", n), "y") for n in PIN_TOP])
+
+
+def solids3d():
+    import solids as SD
+    out = [("틀", SD.frame(FRAME))]
+    for n in PIN_TOP:
+        x, _, z = FRAME.hole("윗변", n)
+        out.append((f"3칸 핀 {n}번", SD.cylinder((x, Y_FR[1], z), (x, Y_PL[0] + 0.4, z), 2.4)))
+    for x in FOOT_X:
+        out.append((f"다리 핀 x{x:.0f}", SD.cylinder((x, FT / 2, FOOT_PIN[0]), (x, FT / 2, FOOT_PIN[1]), 2.4)))
+        bm = SD.box((x - 3.6, FOOT_Y[0] - 3.6, DESK), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+        for k in range(15):
+            y = FOOT_Y[0] + STUD * k
+            bm = bm - SD.cylinder((x, y, DESK - 1), (x, y, FOOT_TOP + 1), 2.45)
+        out.append((f"다리 15칸 빔 x{x:.0f}", bm))
+    out.append(("뺨 판", plate_at()))
+    return out
+
+
+def overlaps3d():
+    import solids as SD
+    sol = solids3d()
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            v, hit = SD.overlap(sol[i][1], sol[j][1])
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{sol[i][0]}↔{sol[j][0]} {v:.2f}")
+    return bad, worst, len(sol)
+
+
 def check():
+    bad3, worst3, n3 = overlaps3d()
+    pb = plate_at().bounding_box()
+    bob_y = (Y_STR - 10.0, Y_STR + 10.0)                     # 추(지름 20) 앞뒤 자리
+    feet_ok = FOOT_Y[0] - 3.6 <= bob_y[0] - 10 and FOOT_Y[1] + 3.6 >= Y_FR[1] + 20
+    bob_desk = (O_FRAME[1] - LSTR - 10.0) - DESK
+    pin_len = FOOT_PIN[1] - FOOT_PIN[0]
+    rows3d = [
+        FRAME.check_row(inserts()),     # 다리 핀은 위아래로 뚫린 옆 구멍에, 뺨 판 핀은 앞뒤로 뚫린 구멍에(holes.py)
+        ("틀·핀·다리 빔·뺨 판끼리 겹치지 않음(입체)", not bad3,
+         "; ".join(bad3) if bad3 else f"입체 {n3}개 짝마다 겹친 부피 최대 {worst3:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("뺨 판 자리: 받침 기둥 뒷면 = 틀 앞면, 줄 가운데 = 틀에서 11.7 mm 앞", abs(pb[4] - Y_FR[0]) < 0.01 and abs(pb[1] - Y_PL[0]) < 0.01,
+         f"판 y {pb[1]:.1f} ~ {pb[4]:.1f}, 줄 가운데 y {Y_STR:.1f}"),
+        ("다리 핀 길이 = 다리 빔 + 틀 아랫변", abs(pin_len - 2 * STUD) < 1e-9, f"2칸 핀 {pin_len:.0f} mm"),
+        ("다리: 15칸 빔 둘이 틀 앞뒤로 받쳐 서 있음(추보다 앞까지)", feet_ok and FOOT_X[1] - FOOT_X[0] >= 4 * STUD,
+         f"다리 y {FOOT_Y[0] - 3.6:.1f} ~ {FOOT_Y[1] + 3.6:.1f}(틀 y 0 ~ {FT:.0f}, 추 y {bob_y[0]:.1f} ~ {bob_y[1]:.1f}), 두 다리 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm"),
+        ("추(지름 20)가 책상에 닿지 않음", bob_desk >= 20, f"추 아래 끝 ~ 책상 {bob_desk:.0f} mm"),
+    ]
     bp = bob_path()
     dev = max(math.hypot(b[2] - Q_exact(b[0])[0], b[3] - Q_exact(b[0])[1]) for b in bp)
     wrap_err = max(abs(b[1] - 4 * A * (1 - math.cos(b[0] / 2))) for b in bp)
@@ -248,9 +335,8 @@ def check():
     pl = plate_plan(O_FACE)
     wall = min(min_wall(pl) or 99, 99)
     cusp_w = 2 * O_VERT
-    bob_low = O_FRAME[1] - LSTR - 3.6
     swing = math.degrees(TMAX / 2)
-    return [
+    return rows3d + [
         ("감긴 줄 길이 = 4a(1 − cos τ/2)(판 곡선에서 잰 값)", wrap_err < 0.01, f"차이 최대 {wrap_err:.4f} mm"),
         ("추의 길이 사이클로이드 Q(τ) = (a(τ + sin τ), −a(3 + cos τ))", dev < 0.05, f"판의 볼을 감아 구한 추 자리와 차이 최대 {dev:.4f} mm(τ 0 ~ 120°)"),
         ("줄 길이 = 4a 일정", abs(LSTR - 4 * A) < 1e-9, f"{LSTR:.0f} mm = 4 × {A:.0f}"),
@@ -263,6 +349,5 @@ def check():
         ("살 두께: 판 구멍 둘레", wall >= 2.0, f"{wall:.2f} mm"),
         ("살 두께: 받침 기둥(구멍 둘레)", BOSS_R - P.PIN_D / 2 >= 2.0, f"{BOSS_R - P.PIN_D / 2:.2f} mm"),
         ("지지대 없이 뽑힘: V 홈 벽", True, "45°(0.2 mm 층으로 쌓음)"),
-        ("추가 책상에 닿지 않음", bob_low >= 25, f"추 가운데 맨 아래가 틀 아래 모서리보다 {bob_low:.0f} mm 위(추 반지름 10 이면 틈 {bob_low - 10:.0f})"),
-        ("3칸 핀 길이 = 틀 + 받침 기둥 + 판", abs(3 * T - 3 * STUD) < 0.7, f"7.8 × 3 = {3 * T:.1f} ≤ 24 mm"),
+        ("3칸 핀 길이 = 틀 + 받침 기둥 + 판", FT + 2 * T <= 3 * STUD, f"{FT:.0f} + 7.8 × 2 = {FT + 2 * T:.1f} ≤ 24 mm"),
     ]

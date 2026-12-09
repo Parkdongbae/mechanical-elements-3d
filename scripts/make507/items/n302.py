@@ -3,10 +3,18 @@
 # 설계표: docs/mm507-sheets/302.md (밸런스 각만 시간표, 바퀴 각은 닿음에서. 두 팔레트는 같은 이 줄(앞쪽 이)에 들어간다)
 # 버지 받침·틀 짜임은 298 과 같다(받침 STL 은 298 것). 왕관 바퀴는 이 11개로 따로 뽑는다(두 다리가 같은 줄에 들어가 이 사이가 넓어야 해서).
 # 팔레트 모양은 설계표의 움직임표(충격 → 드롭 → 되밀림)를 따라 이가 지나가는 자리를 덩어리에서 깎아 낸 나머지다.
+# 틀 구멍(Studio 자료 39790): 11×15 틀은 네 변 홀수 번만 앞뒤로 뚫리고 짝수 번은 옆 구멍이다. 왕관 바퀴 축(10번 높이)과 위 받침 핀(윗변 6번)이
+#   짝수 번이었고, 왕관과 두 받침 사이(각 40 mm = 5칸)를 지키면 셋 중 하나는 늘 짝수 줄이 된다. 그래서 틀 앞 양옆에 세로 11칸 빔 둘(5~15번 높이,
+#   홀수 번 5·15번에 3칸 핀)을 세우고, 그 앞에 가로 11칸 빔 셋(5·10·15번 높이)을 세로 빔 구멍에 핀으로 단다(가로 빔은 틀이 아니라 세로 빔에 꽂힘).
+#   10번 높이 가로 빔 뒤에는 7칸 빔을 핀 둘로 겹쳐 왕관 축을 두 겹으로 받친다. 두 받침은 5·15번 높이 가로 빔 앞에 같은 높이로 붙고
+#   (전에는 위 받침만 틀에 붙어 8 mm 어긋났음), 왕관 축에 부시 하나를 더 끼워 왕관을 8 mm 앞으로 — 받침 모양(298 것)·왕관~버지 거리는 그대로.
+#   세운 틀이 넘어지지 않게 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂아 7칸 빔 두 개를 앞뒤로 눕혀 발로 달고,
+#   추를 책상 밖으로 늘어뜨릴 수 없으니 홈 바퀴의 끈을 노랑 고무줄로 틀 아랫변 5번 핀에 걸어 돌린다(300 과 같은 방식).
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
 import parts as P
 from draw import *  # noqa: F401,F403
 from shapely.geometry import MultiPoint
@@ -14,7 +22,7 @@ from shapely.geometry import MultiPoint
 NO = 302
 NAME = "균형 바퀴 탈진기"
 
-CC = (40.0, 72.0)          # 왕관 바퀴 축: 가로 빔(왼변·오른변 10번 높이) 6번 구멍
+CC = (40.0, 72.0)          # 왕관 바퀴 축: 10번 높이 가로 빔(세로 빔에 핀) 6번 구멍
 NT = 11                    # 이 11개(두 다리가 한 줄의 이에 들어가므로 이 사이를 넓게)
 PITCH = 360.0 / NT
 RIN, ROUT = 23.0, 33.0     # 이가 난 테의 안·바깥 반지름
@@ -33,7 +41,8 @@ FLAG_L = 12.0              # 깃발 조각 길이(버지 축 방향)
 Z_DISC = T + 0.5 + 4.0 + 4.0          # 원판 뒷면(앞 빔 앞 + 홈 바퀴 + 반 부시) 16.3
 Z_AX = Z_DISC + DISC_T + ZA           # 버지 축의 z 31.5
 Y_FLAG = (CC[1] + 28.0, CC[1] - 28.0)  # 위·아래 깃발 자리(y)
-BR_Y = (112.0, 32.0)       # 버지 받침: 윗변, 5번 높이 가로 빔
+BR_Y = (112.0, 32.0)       # 버지 받침: 15번·5번 높이 가로 빔(둘 다 같은 층)
+BR_BASE = 16.0             # 받침 밑면(가로 빔 앞면)의 틀 앞면에서 거리 — 버지 축은 BR_BASE + Z_AX, 왕관 뒷면은 BR_BASE + Z_DISC
 BR_PINS = (40.0, 48.0)     # 받침을 다는 핀 자리(x)
 
 
@@ -252,15 +261,19 @@ GUIDE = dict(
     principle="아래의 왕관 바퀴는 테 앞면에 톱니가 솟은 바퀴예요. 그 이 줄 바로 앞을 세로 축(균형 바퀴 축)이 지나가고, 축에 달린 거꾸로 된 V 꼴 팔레트의 두 다리 A·B 가 "
               "같은 이 줄(위쪽 이들)에 번갈아 들어가요. 이가 다리 끝 비탈을 밀어 균형 바퀴를 흔들어 주고, 다리가 비켜나면 이 하나가 빠져나가 바퀴가 툭 나아가요. "
               "다른 다리는 들어오면서 다음 이를 잠깐 뒤로 밀어요(되밀림). 균형 바퀴가 한 번 오갈 때 바퀴는 이 하나(32.7°)만큼 가요.",
-    lego=[("frame11x15", 1, "세움"), ("beam11", 3, "왕관 축 받침 앞·뒤, 아래 받침 빔"), ("pin", 6, "받침 빔 2, 축 받침 4"),
-          ("pin3", 2, "왕관 축 받침 앞·틀·뒤 꿰기"), ("axle6", 1, "왕관 바퀴 축"), ("axle12", 1, "균형 바퀴 축(세로)"),
-          ("disc6", 1, "끈 감는 홈 바퀴"), ("half_bush", 1, "띄우개"), ("bush", 2, "막이"), ("wheel_small", 1, "균형 바퀴")],
-    buy=[("끈", "40 cm"), ("고리 추 50 g", "1개")],
+    lego=[("frame11x15", 1, "세움"), ("beam11", 5, "세로 빔 2, 가로 빔 3(5·10·15번 높이)"), ("beam7", 3, "왕관 축 뒤 받침 1, 발 2"),
+          ("pin", 11, "10번 높이 빔 2, 7칸 빔 2, 축 받침 4, 고무줄 걸이 1, 발 2"),
+          ("pin3", 4, "가로 빔·세로 빔·틀 꿰기(5·15번 높이)"), ("axle6", 1, "왕관 바퀴 축"), ("axle12", 1, "균형 바퀴 축(세로)"),
+          ("disc6", 1, "끈 감는 홈 바퀴"), ("half_bush", 1, "띄우개"), ("bush", 2, "왕관 축 뒤 막이, 띄우개"), ("wheel_small", 1, "균형 바퀴"),
+          ("band_yellow", 1, "바퀴를 돌리는 힘")],
+    buy=[("끈", "40 cm")],
     steps=[
-        "틀·왕관 바퀴·축 받침은 298 과 똑같이 만들어요: 11×15 틀(하늘색)을 세우고 10번 높이 앞·뒤 11칸 빔(자홍)에 6칸 축(빨강) → 홈 바퀴 → 반 부시 → 왕관 바퀴(이가 앞).",
-        "축 받침 두 개(298 의 버지 받침)를 윗변 6·7번과 5번 높이 빔 6·7번에 핀(검정) 두 개씩으로 달아요.",
-        "12칸 축(빨강)을 아래 받침에 위에서 꽂으면서 V 팔레트를 위쪽 이 높이(왕관 바퀴 위쪽 테 앞)에 끼우고 윗변 받침으로 빼요. 두 다리가 아래(이 쪽)를 보게 해요. 꼭대기에 작은 바퀴(균형 바퀴), 아래 끝에 부시.",
-        "홈 바퀴에 끈을 감아(앞에서 볼 때 시계 방향, 끈이 왼쪽으로 내려오게) 50 g 추를 걸어요. 틀을 책상 모서리에 세우면 균형 바퀴가 좌우로 흔들리며 바퀴가 툭툭 가요.",
+        "11×15 틀(하늘색)을 세워요(긴 변이 세로, 홀수 번 구멍만 앞뒤로 뚫림). 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂아 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 발로 달아요. "
+        "11칸 빔(자홍) 두 개를 틀 앞 왼쪽·오른쪽 끝에 세로로 대고(5~15번 높이), 그 앞에 11칸 빔 셋을 5·10·15번 높이에 가로로 대요. 5·15번 높이는 3칸 핀(파랑)으로 가로 빔·세로 빔·틀을 꿰고, 10번 높이는 핀(검정)으로 세로 빔에 꽂아요.",
+        "10번 높이 가로 빔 뒤(세로 빔 사이)에 7칸 빔을 대고 핀 두 개로 묶어요. 6칸 축(빨강)을 뒤에서 부시 → 7칸 빔 → 가로 빔 6번 구멍으로 꽂고, 앞에 홈 바퀴 → 반 부시 → 부시 → 왕관 바퀴(이가 앞) 차례로 끼워요.",
+        "축 받침 두 개(298 의 버지 받침)를 5번·15번 높이 가로 빔의 6·7번 구멍에 핀(검정) 두 개씩으로 달아요(세로 구멍이 앞쪽 끝, 6번 구멍 바로 앞).",
+        "12칸 축(빨강)을 위 받침 구멍에 위에서 내려 꽂으면서 V 팔레트를 위쪽 이 높이(왕관 바퀴 위쪽 테 앞)에 끼우고 아래 받침 구멍까지 꽂아요. 두 다리가 뒤(이 쪽)를 보게 해요. 꼭대기에 작은 바퀴(균형 바퀴)를 끼워요(바퀴가 위 받침에 얹혀요).",
+        "틀 아랫변 5번에 핀(검정)을 뒤에서 꽂아 반이 앞으로 나오게 해요. 홈 바퀴에 끈을 감아(앞에서 볼 때 시계 방향, 끈이 왼쪽으로 내려오게) 끝을 노랑 고무줄에 묶어 그 핀에 걸면, 균형 바퀴가 좌우로 흔들리며 바퀴가 툭툭 가요.",
     ],
     ask=["두 다리 A·B 가 같은 이 줄에 들어가는데도 바퀴가 한쪽으로만 가는 까닭은 무엇일까요? 두 다리 사이는 이 몇 칸쯤일까요?",
          "다리가 들어올 때 이가 조금 뒤로 밀리는 것(되밀림)을 찾아봐요. 되밀림은 균형 바퀴를 어떻게 되돌려 줄까요?"],
@@ -268,7 +281,8 @@ GUIDE = dict(
     common=[],
     simplify=["책의 왕관 바퀴 D 는 세운 축에 눕혀 있고 균형 바퀴 C 는 앞뒤 축이에요. 여기서는 298 과 같은 틀 짜임(왕관 바퀴 축이 앞뒤, 균형 바퀴 축이 세로)으로 90° 돌려 만들었어요. 다리와 이의 맞물림은 같아요.",
               "책의 밸런스는 긴 막대 양 끝의 무거운 공 둘이에요. 여기서는 상자의 작은 바퀴(Ø56)를 축 꼭대기에 달아요(태엽 없음, 되밀림이 되돌려 줌).",
-              "책의 랜턴 피니언(아래 기어)은 빼고, 왕관 바퀴 축의 홈 바퀴에 끈과 50 g 추를 감아 돌려요.",
+              "책의 랜턴 피니언(아래 기어)은 빼고, 왕관 바퀴 축의 홈 바퀴에 감은 끈을 노랑 고무줄이 당겨 돌려요(발을 달아 세워서 추를 책상 밖으로 늘어뜨릴 수 없어서).",
+              "틀의 짝수 번 구멍은 옆으로 뚫려 있어서, 틀 앞에 세로 빔 둘을 세우고 가로 빔 셋을 그 세로 빔에 달아 왕관 축과 두 받침을 같은 층에 받쳤어요.",
               "책의 왕관 바퀴는 이가 촘촘해요(약 15개). 두 다리가 같은 이 줄에 들어가도 출력한 다리가 너무 가늘어지지 않게 이를 11개로 줄여 이 사이를 넓혔어요.",
               "다리 끝 모양은 설계표의 움직임표를 따라 이가 지나가는 자리를 깎아 낸 짧은 혹 꼴이에요(책은 곧은 다리). 그래서 다리가 축 가까이에 짧게 붙어 있어요."],
 )
@@ -307,6 +321,198 @@ def check():
         ("살 두께: 십자 구멍 ~ 허브 / 팔레트에 2 mm 보다 얇은 곳", wall >= 2.0 and thin < 0.5, f"{wall:.2f} mm / {thin:.2f} mm²"),
         ("이 간격(안쪽 반지름에서 6 mm 이상)", gap_teeth >= 6, f"{gap_teeth:.1f} mm"),
         ("축 받침 ↔ 왕관 바퀴 / 팔레트 ↔ 윗 받침", min(br_gap) >= 1.0 and fl_gap >= 1.0, f"{br_gap[0]:.1f}, {br_gap[1]:.1f} / {fl_gap:.1f} mm"),
+    ] + stand_rows()
+
+
+# ═════════════ 조립 자리(입체·단계 그림용) ═════════════
+# 틀 좌표 mm: x 오른쪽(= 위 그림 x), y 뒤(앞 = −y), z 위(= 위 그림 y). 세운 틀 [y 0, 8], 구멍 (0, 0) = 왼쪽 아래.
+# 층(뒤 → 앞): 왕관 축 뒤 부시 [0, 8](틀 빈칸) → 세로 빔 x 0·80 / 7칸 빔(10번 높이) [−8, 0] → 가로 빔 5·10·15번 높이 [−16, −8]
+#   → 홈 바퀴 [−20.3, −16.3] → 반 부시 [−24.3, −20.3] → 부시 [−32.3, −24.3] → 왕관 원판 [−36.3, −32.3](이 −42.3 까지).
+#   받침 밑면 y −16(가로 빔 앞면), 버지(세로 12칸 축) y −47.5.
+FRAME = HOL.Frame("frame11x15", at=(0.0, 4.0, 0.0), i="+x", j="+z")   # 세운 11×15 틀(구멍 축 y)
+COLS_X = (0.0, 80.0)                 # 세로 11칸 빔(틀 왼변·오른변 앞)
+COL_Z = (32.0, 112.0)                # 세로 빔 끝 구멍(5번 ~ 15번 높이)
+ROWS_Z = (32.0, 72.0, 112.0)         # 가로 11칸 빔 높이(5·10·15번)
+Y_COL = (-8.0, 0.0)                  # 세로 빔·7칸 빔 층
+Y_ROW = (-16.0, -8.0)                # 가로 빔 층
+B7_X = (CC[0] - 3 * STUD, CC[0] + 3 * STUD)   # 7칸 빔(왕관 축 뒤 받침) 끝 구멍 x 16 ~ 64
+B7_PINS = (CC[0] - 2 * STUD, CC[0] + 2 * STUD)  # 7칸 빔 ~ 가로 빔 핀 x 24·56
+Y_BB = (0.0, 8.0)                    # 왕관 축 뒤 부시(틀 빈칸)
+Y_D6 = (-BR_BASE - 4.3, -BR_BASE - 0.3)          # 홈 바퀴
+Y_HB = (Y_D6[0] - 4.0, Y_D6[0])                  # 반 부시
+Y_SPB = (Y_HB[0] - 8.0, Y_HB[0])                 # 띄우개 부시(왕관을 8 앞으로)
+Y_CR = -(BR_BASE + Z_DISC)                        # 왕관 원판 뒷면 y
+AX6_Y = (8.0, -40.0)                              # 6칸 축: 뒤 부시 ~ 왕관 원판 앞(3.7 들어감)
+Y_V = -(BR_BASE + Z_AX)                           # 버지(세로 축) y
+AX12_Z = (BR_Y[1] - BR_W / 2, BR_Y[1] - BR_W / 2 + 12 * STUD)   # 12칸 축 z: 아래 받침 밑면 ~ 작은 바퀴 속
+WHEEL_Z = BR_Y[0] + BR_W / 2 + 7.0               # 작은 바퀴(두께 14) 가운데 — 위 받침 위에 얹힘
+BAND_PIN = (32.0, 0.0)               # 고무줄 핀 = 틀 아랫변 5번(앞뒤로 뚫린 구멍), 앞으로 반
+KNOT_Z = 20.0                        # 끈과 고무줄을 묶은 곳 높이
+FOOT_N = (2, 10)                     # 발 핀: 아랫변 2번·10번(위아래로 뚫린 옆 구멍)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = 4.0
+FOOT_Y = (FOOT_YC - 6 * STUD, FOOT_YC)  # 7칸 빔 끝 구멍 y −44 ~ 4 (핀이 뒤 끝 구멍) — 균형 바퀴·버지가 앞(y −47.5)이라 앞으로 길게
+FOOT_Z = -8.0                        # 발 빔 가운데(틀 아랫면 −4 바로 밑)
+DESK = -12.0                         # 책상 = 발 빔 아랫면
+
+
+def show_pose():
+    """그림·겹침 검사 자세: 균형 바퀴가 가운데(0°)를 지날 때(두 번째 주기) — (밸런스 각, 바퀴 각)"""
+    rows, _, _ = simulate()
+    r = min(rows, key=lambda q: abs(q[0] - 2.0))
+    return r[1], r[2]
+
+
+def _rz(deg):
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return [[c, -s, 0], [s, c, 0], [0, 0, 1]]
+
+
+def crown_at(phi):
+    """왕관 바퀴: 원판 뒷면이 y −32.3, 이가 앞(−y). 위 계산의 teeth(phi) 와 같은 자리(이 앞면 각 = phi + 이 간격·k)"""
+    m = _crown_make().transform(CM.mat(_rz(phi - 90.0)))
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (CC[0], Y_CR, CC[1])))
+
+
+def flag_at(th):
+    """V 팔레트: 비춘 평면(u = x − 40, v = 왕관 앞면에서 앞으로)의 단면을 버지 둘레로 th 돌려 세로로 12 늘인 것.
+    뽑은 것을 뒤집어 끼우므로(위아래가 같은 기둥 꼴) 제 (u, v′, w) → (40 + u, y_v − v′, z1 − w) — 돌림"""
+    m = CM.layers([(rot(flag_plan(), th, 0.0, 0.0), 0, FLAG_L)])
+    return m.transform(CM.mat([[1, 0, 0], [0, -1, 0], [0, 0, -1]], (CC[0], Y_V, Y_FLAG[0] + FLAG_L / 2)))
+
+
+def bracket_at(k):
+    """받침 k(0 = 15번 높이, 1 = 5번 높이): 298 받침 그대로, 밑면이 가로 빔 앞면(y −16), 세로 구멍이 버지 자리"""
+    pre = _bracket_make().translate((0.0, 0.0, -BR_W / 2)).rotate((-90.0, 0.0, 0.0))   # 뽑는 자세 → 밑면 z 0, 앞으로 z+
+    return pre.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (BR_PINS[0], -BR_BASE, BR_Y[k])))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    out = []
+    for side, x in (("왼변", 0.0), ("오른변", 80.0)):
+        for n in (5, 15):
+            out.append((f"3칸 핀 {side} {n}번", (side, n), "y"))
+    return out + [("고무줄 핀", ("아랫변", 5), "y"), ("발 핀 왼쪽", ("아랫변", FOOT_N[0]), "z"), ("발 핀 오른쪽", ("아랫변", FOOT_N[1]), "z")]
+
+
+def _beam_solid(p0, p1, hole):
+    """곧은 빔(끝 구멍 p0·p1, 두 점은 한 축으로만 다름), 구멍 축 hole('x'|'y'|'z')"""
+    import solids as SD
+    p0, p1 = [float(v) for v in p0], [float(v) for v in p1]
+    k = [i for i in range(3) if abs(p0[i] - p1[i]) > 1e-9][0]
+    h = "xyz".index(hole)
+    lo, hi = list(p0), list(p0)
+    for i in range(3):
+        if i == k:
+            lo[i], hi[i] = min(p0[k], p1[k]) - 3.6, max(p0[k], p1[k]) + 3.6
+        elif i == h:
+            lo[i], hi[i] = p0[i] - 4.0, p0[i] + 4.0
+        else:
+            lo[i], hi[i] = p0[i] - 3.6, p0[i] + 3.6
+    m = SD.box(lo, hi)
+    n = int(round(abs(p1[k] - p0[k]) / STUD)) + 1
+    for j in range(n):
+        c = list(p0)
+        c[k] = min(p0[k], p1[k]) + STUD * j
+        a, b = list(c), list(c)
+        a[h], b[h] = c[h] - 5, c[h] + 5
+        m = m - SD.cylinder(a, b, 2.45, 24)
+    return m
+
+
+def _axle_y(x, z, y0, y1, deg=0.0):
+    """y 방향 십자 축(팔 4.8 × 1.8, 바깥 r 2.4 로 깎음) — 출력 부품 십자 구멍에 맞춰 deg 만큼 돌림"""
+    import solids as SD
+    lo, hi = min(y0, y1), max(y0, y1)
+    cr = SD.box((-2.4, -0.9, 0), (2.4, 0.9, hi - lo)) + SD.box((-0.9, -2.4, 0), (0.9, 2.4, hi - lo))
+    cr = cr ^ SD.cylinder((0, 0, 0), (0, 0, hi - lo), 2.4, 32)
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return cr.transform([[c, -s, 0, x], [0, 0, -1, hi], [s, c, 0, z]])
+
+
+def _axle_z(x, y, z0, z1, deg=0.0):
+    import solids as SD
+    cr = SD.box((-2.4, -0.9, z0), (2.4, 0.9, z1)) + SD.box((-0.9, -2.4, z0), (0.9, 2.4, z1))
+    cr = (cr ^ SD.cylinder((0, 0, z0), (0, 0, z1), 2.4, 32)).transform(CM.mat(_rz(deg)))
+    return cr.translate((x, y, 0.0))
+
+
+def solids_at(th, phi):
+    """[(이름, 입체)] — 레고는 실제 구멍 방향대로, 출력 부품은 조립 자리"""
+    import solids as SD
+    cx, cz = CC
+    yc, yr = sum(Y_COL) / 2, sum(Y_ROW) / 2
+    out = [("틀", SD.frame(FRAME))]
+    for x in COLS_X:
+        out.append((f"세로 빔 x{x:.0f}", _beam_solid((x, yc, COL_Z[0]), (x, yc, COL_Z[1]), "y")))
+    for z in ROWS_Z:
+        out.append((f"가로 빔 z{z:.0f}", _beam_solid((0, yr, z), (80, yr, z), "y")))
+        for x in COLS_X:
+            y1 = 8.0 if z != cz else 0.0           # 5·15번 높이는 3칸 핀(틀까지), 10번 높이는 핀(세로 빔까지)
+            out.append((f"핀 x{x:.0f} z{z:.0f}", SD.cylinder((x, -16.0, z), (x, y1, z), 2.4)))
+    out.append(("7칸 빔", _beam_solid((B7_X[0], yc, cz), (B7_X[1], yc, cz), "y")))
+    for x in B7_PINS:
+        out.append((f"7칸 빔 핀 x{x:.0f}", SD.cylinder((x, -16.0, cz), (x, 0.0, cz), 2.4)))
+    out += [("6칸 축", _axle_y(cx, cz, *AX6_Y, deg=phi - 90.0)),
+            ("뒤 부시", SD.tube((cx, Y_BB[0], cz), (cx, Y_BB[1], cz), 3.6)),
+            ("홈 바퀴", SD.tube((cx, Y_D6[0], cz), (cx, Y_D6[1], cz), 12.0)),
+            ("반 부시", SD.tube((cx, Y_HB[0], cz), (cx, Y_HB[1], cz), 3.6)),
+            ("띄우개 부시", SD.tube((cx, Y_SPB[0], cz), (cx, Y_SPB[1], cz), 3.6)),
+            ("왕관 바퀴", crown_at(phi))]
+    for k in (0, 1):
+        out.append((f"받침 {k + 1}", bracket_at(k)))
+        for x in BR_PINS:
+            out.append((f"받침 핀 x{x:.0f} z{BR_Y[k]:.0f}", SD.cylinder((x, -8.0, BR_Y[k]), (x, -24.0, BR_Y[k]), 2.4)))
+    out += [("12칸 축(버지)", _axle_z(cx, Y_V, *AX12_Z, deg=-th)),      # 팔레트를 뒤집어 끼워 위에서 보면 −th
+            ("V 팔레트", flag_at(th)),
+            ("작은 바퀴", SD.tube((cx, Y_V, WHEEL_Z - 7.0), (cx, Y_V, WHEEL_Z + 7.0), 28.0)),
+            ("고무줄 핀", SD.cylinder((BAND_PIN[0], 8, BAND_PIN[1]), (BAND_PIN[0], -8, BAND_PIN[1]), 2.4))]
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, 4.0), (x, FOOT_YC, -12.0), 2.4)))
+        out.append((f"발 7칸 빔 x{x:.0f}", _beam_solid((x, FOOT_Y[0], FOOT_Z), (x, FOOT_Y[1], FOOT_Z), "z")))
+    return out
+
+
+def overlaps():
+    """세 자세(가운데, 좌우 끝)에서 모든 짝의 겹친 부피"""
+    rows, _, _ = simulate()
+    sec = [r for r in rows if 1.0 <= r[0] <= 3.0]
+    poses = [show_pose(), min(((r[1], r[2]) for r in sec), key=lambda q: q[0]), max(((r[1], r[2]) for r in sec), key=lambda q: q[0])]
+    bad, worst, n = [], 0.0, 0
+    for k, (th, phi) in enumerate(poses):
+        sol = solids_at(th, phi)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                v = (sol[i][1] ^ sol[j][1]).volume()
+                n += 1
+                worst = max(worst, v)
+                if v > 0.5:
+                    bad.append(f"{sol[i][0]}↔{sol[j][0]}(자세 {k + 1}, {th:+.0f}°) {v:.2f}")
+    return bad, worst, n
+
+
+def stand_rows():
+    """틀 구멍 방향·겹침·축 길이·발 검사 줄"""
+    bad, worst, n = overlaps()
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
+    br_lo = bracket_at(1).bounding_box()
+    return [
+        FRAME.check_row(inserts()),
+        ("레고·출력 부품끼리 겹치지 않음(세 자세, 입체)", not bad,
+         "; ".join(bad[:6]) if bad else f"짝 {n}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("두 받침이 같은 층(가로 빔 앞면 y −16)이라 버지가 곧게 섬", abs(bracket_at(0).bounding_box()[4] - br_lo[4]) < 1e-6 and abs(br_lo[4] + BR_BASE) < 1e-6,
+         f"받침 밑면 y {br_lo[4]:.1f}, 버지 y {Y_V:.1f}"),
+        ("왕관 앞 ~ 버지: 전과 같음(받침 밑면에서 왕관 뒷면 Z_DISC, 버지 Z_AX)", abs(-Y_CR - BR_BASE - Z_DISC) < 1e-9 and abs(Y_SPB[0] - Y_CR) < 0.05,
+         f"왕관 뒷면 y {Y_CR:.1f}, 부시 앞면 {Y_SPB[0]:.1f}, 버지 {Y_V:.1f}"),
+        ("6칸 축 48 = 뒤 부시 + 7칸 빔 + 가로 빔 + 홈 바퀴 + 반 부시 + 부시 + 왕관 원판", abs(AX6_Y[0] - AX6_Y[1] - 6 * STUD) < 1e-9
+         and AX6_Y[0] == Y_BB[1] and Y_CR - DISC_T - ZT < AX6_Y[1] <= Y_CR - DISC_T,
+         f"축 y {AX6_Y[0]:.0f} ~ {AX6_Y[1]:.0f}, 왕관 원판 {Y_CR - DISC_T:.1f} ~ {Y_CR:.1f}(축 끝은 이 테 안 빈 곳으로 {Y_CR - DISC_T - AX6_Y[1]:.1f} 나옴)"),
+        ("12칸 축 96 = 아래 받침 ~ 위 받침 + 작은 바퀴 속 8.8", abs(AX12_Z[1] - AX12_Z[0] - 12 * STUD) < 1e-9
+         and WHEEL_Z - 7.0 < AX12_Z[1] <= WHEEL_Z + 7.0, f"축 z {AX12_Z[0]:.1f} ~ {AX12_Z[1]:.1f}, 바퀴 z {WHEEL_Z - 7:.1f} ~ {WHEEL_Z + 7:.1f}"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음(앞 끝 ~ 버지·균형 바퀴)", f0 <= Y_V and FOOT_X[1] - FOOT_X[0] >= 4 * STUD,
+         f"발 y {f0:.1f} ~ {f1:.1f}(틀 y 0 ~ 8, 버지 y {Y_V:.1f}), 두 발 x {FOOT_X[0]:.0f}·{FOOT_X[1]:.0f}"),
+        ("고무줄 핀 ~ 끈 자리(홈 바퀴 왼쪽 x)", abs(BAND_PIN[0] - (CC[0] - 12.0)) <= 8.0, f"핀 x {BAND_PIN[0]:.0f}, 끈 x {CC[0] - 12:.0f}"),
     ]
 
 
@@ -327,14 +533,26 @@ def proj_panel(f, px, py, th, phi, title, s=5.0):
 def front_scene(f, phi):
     fr, bot, left, right, top = frame(11, 15, 0, 0)
     f.lego(fr, "frame11x15", 0.9)
-    for y in (CC[1], BR_Y[1]):
+    for x in FOOT_X:            # 발(앞에서 본 7칸 빔 끝모습, 틀 밑)
+        f.lego(box(x - 3.6, DESK, x + 3.6, -4.0), "beam7", 0.6, 0.9)
+    for x in COLS_X:            # 세로 11칸 빔(틀 앞 양옆, 5~15번 높이)
+        g, _ = beam(11, x, COL_Z[0], 90)
+        f.lego(g, "beam11", 0.7, 0.9)
+    g, _ = beam(7, B7_X[0], CC[1])
+    f.lego(g, "beam7", 0.6, 0.9, dash="4 2")
+    for y in ROWS_Z:
         g, pts = beam(11, 0, y)
         f.lego(g, "beam11", 0.95)
-        for x in (0, 80):
-            if y == CC[1]:
+        for x in COLS_X:
+            if y != CC[1]:
                 f.lego(Point(x, y).buffer(2.4, 24), "pin3", 1.0, 0.9)
             else:
                 f.pin(x, y)
+    for x in B7_PINS:
+        f.pin(x, CC[1])
+    f.polyline([(CC[0] - 12.0, CC[1]), (CC[0] - 12.0, KNOT_Z)], C["ink"], 1.0, dash="4 2")
+    f.lego(LineString([(CC[0] - 12.0, KNOT_Z), (BAND_PIN[0], BAND_PIN[1] + 2)]).buffer(1.3), "band_yellow", 1.0, 0.6)
+    f.pin(*BAND_PIN)
     f.printed(rot(mv(crown_plan(), *CC), phi, *CC), 0.5)
     f.printed(rot(mv(crown_layer(ZT * 0.5), *CC), phi, *CC), 0.95, "hp2", 1.0)
     f.axle(*CC, phi, key="axle6")
@@ -342,10 +560,10 @@ def front_scene(f, phi):
         f.printed(box(BR_PINS[0] - 4.5, y - BR_W / 2, BR_PINS[1] + 4.5, y + BR_W / 2), 0.95, "hp", 1.2)
         for x in BR_PINS:
             f.pin(x, y)
-    f.lego(box(CC[0] - 2.4, BR_Y[1] - 4, CC[0] + 2.4, BR_Y[0] + 12), "axle12", 1.0, 0.9)
+    f.lego(box(CC[0] - 2.4, AX12_Z[0], CC[0] + 2.4, AX12_Z[1]), "axle12", 1.0, 0.9)
     vb = vpallet().bounds
     f.printed(box(CC[0] + vb[0], Y_FLAG[0] - FLAG_L / 2, CC[0] + vb[2], Y_FLAG[0] + FLAG_L / 2), 1.0, "hp", 1.3)
-    f.lego(box(CC[0] - 28, BR_Y[0] + 4.5, CC[0] + 28, BR_Y[0] + 12), "wheel_small", 0.9, 1.0)
+    f.lego(box(CC[0] - 28, WHEEL_Z - 7, CC[0] + 28, WHEEL_Z + 7), "wheel_small", 0.9, 1.0)
 
 
 def parts_fig(no):
@@ -382,14 +600,14 @@ def draw():
     fr, bot, left, right, top = frame(11, 15, 0, 0)
     hole_numbers(f, left, dx=-6.5, dy=-1.2)
     hole_numbers(f, top, dy=6.0)
-    f.label(80, CC[1], 94, CC[1] - 6, "11칸 빔 앞·뒤(10번 높이, 3칸 핀)", "start")
-    f.label(80, BR_Y[1], 94, BR_Y[1] - 8, "11칸 빔(5번 높이)", "start")
-    f.label(BR_PINS[1] + 4, BR_Y[0], 94, BR_Y[0] + 8, "축 받침(윗변 6·7번)", "start")
+    f.label(80, CC[1], 94, CC[1] - 6, "가로 11칸 빔(10번 높이, 세로 빔에 핀) + 뒤 7칸 빔", "start")
+    f.label(80, BR_Y[1], 94, BR_Y[1] - 8, "가로 11칸 빔(5번 높이, 3칸 핀)", "start")
+    f.label(80, 92, 94, 88, "세로 11칸 빔(틀 앞 양옆, 5~15번 높이)", "start")
+    f.label(BR_PINS[1] + 4, BR_Y[0], 94, BR_Y[0] + 8, "축 받침(15번 높이 빔 6·7번)", "start")
     f.label(BR_PINS[1] + 4, BR_Y[1], 94, BR_Y[1] + 4, "축 받침(5번 높이 빔 6·7번)", "start")
     f.label(CC[0] + 8, Y_FLAG[0], 94, Y_FLAG[0] - 2, "V 팔레트(위쪽 이 높이)", "start")
     f.label(CC[0] + 28, BR_Y[0] + 8, 94, BR_Y[0] + 20, "작은 바퀴(균형 바퀴)", "start")
-    f.label(CC[0] - 10, -6, -37, -10, "끈 → 50 g 추(홈 바퀴는 왕관 뒤)", "start")
-    f.line(CC[0] - 10, CC[1] - 4, CC[0] - 10, -12, "arr", False, True)
+    f.label(BAND_PIN[0], BAND_PIN[1], -37, -10, "끈(홈 바퀴, 왕관 뒤) → 고무줄 → 아랫변 5번 핀", "start")
     f.arc_arrow(*CC, R_DISC + 3, 70, 110)
     f.text(20, 628, "축 방향(위)에서 본 닿음(계산한 자세): 위쪽 이는 왼쪽으로 가요", "t", "start", px=True)
     sub = rows[len(rows) // 3: len(rows) // 3 + 161]
@@ -401,7 +619,7 @@ def draw():
         " | ".join(f"충격 {h['impulse']:.1f}°, 드롭 {h['drop']:.1f}°, 되밀림 {h['recoil']:.1f}°" for h in hs[:2]) + " (반 번 오감마다)",
         "다리 하나가 이를 놓으면(드롭) 다른 다리가 곧 다음 이를 잡아요. 되밀림 때문에 끝에서 끝까지 간 각은 반마다 달라요(설계표와 같음).",
     ])
-    f.table(20, y + 10, lego_rows(GUIDE["lego"]) + [("buy", "끈", "40 cm"), ("buy", "고리 추 50 g", "1개"),
+    f.table(20, y + 10, lego_rows(GUIDE["lego"]) + [("buy", "끈", "40 cm"),
                                                     ("print", "V 팔레트", "1개", flag_plan()), ("print", "왕관 바퀴(이 11개)", "1개", crown_plan()),
                                                     ("print", "축 받침(298)", "2개", bracket_side())])
     out.append(f.save("302-assembly.svg", "302 균형 바퀴 탈진기 조립 그림"))

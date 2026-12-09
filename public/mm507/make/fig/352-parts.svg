@@ -34,11 +34,11 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="200.0" y="355.0" class="s" font-size="11" text-anchor="middle">통 단면(줄 가운데 반지름, 바닥 폭 6.8)</text>
 <text x="420.0" y="110.0" class="s" font-size="11" text-anchor="start">줄 차례: 굵은 통(앞 홈, 통 왼쪽으로 올라감) → 왼쪽 고정 도르래 위(시계) → 움직도르래</text>
 <text x="428.0" y="126.0" class="s" font-size="11" text-anchor="start">밑(반시계) → 오른쪽 고정 도르래 위(시계) → 가는 통(뒤 홈, 통 오른쪽으로 내려옴).</text>
-<text x="420.0" y="147.0" class="s" font-size="11" text-anchor="start">손잡이 한 바퀴: (큰 둘레 110.0 − 작은 둘레 78.5) ÷ 2 = 15.71 mm. V 가 5.1° 비스듬해</text>
-<text x="428.0" y="163.0" class="s" font-size="11" text-anchor="start">처음 15.75 mm(어림 15.71 ÷ cos 5.1° = 15.77), 끝 16.00 mm 로 조금씩 빨라짐.</text>
-<text x="420.0" y="184.0" class="s" font-size="11" text-anchor="start">V 각: 수직에서 처음 5.1°, 끝 10.9°(움직도르래 가운데 x 40 = 두 고정 도르래 가운데).</text>
-<text x="420.0" y="205.0" class="s" font-size="11" text-anchor="start">통에서 오르는 가닥: 통 홈 자리 z(굵은 11.0~, 가는 22.6~, 바퀴마다 +1.1)에서 도르래 면</text>
-<text x="428.0" y="221.0" class="s" font-size="11" text-anchor="start">z 19.7 로 가장 크게 2.6° 비스듬. V 가닥·움직도르래는 면 안(0°).</text>
-<text x="420.0" y="242.0" class="s" font-size="11" text-anchor="start">손 힘: (추 50 + 걸이 3.2) g × (R − r) 5 ÷ (2 × 손잡이 8) ÷ cos 5° ≈ 16.7 g(마찰</text>
+<text x="420.0" y="147.0" class="s" font-size="11" text-anchor="start">손잡이 한 바퀴: (큰 둘레 110.0 − 작은 둘레 78.5) ÷ 2 = 15.71 mm. V 가 1.1° 비스듬해</text>
+<text x="428.0" y="163.0" class="s" font-size="11" text-anchor="start">처음 15.69 mm(어림 15.71 ÷ cos 1.1° = 15.71), 끝 15.72 mm 로 조금씩 빨라짐.</text>
+<text x="420.0" y="184.0" class="s" font-size="11" text-anchor="start">V 각: 수직에서 처음 1.1°, 끝 2.2°(움직도르래 가운데 x 40 = 두 고정 도르래 가운데).</text>
+<text x="420.0" y="205.0" class="s" font-size="11" text-anchor="start">통에서 오르는 가닥: 통 홈 자리 z(굵은 10.8~, 가는 22.4~, 바퀴마다 +1.1)에서 도르래 면</text>
+<text x="428.0" y="221.0" class="s" font-size="11" text-anchor="start">z 19.9 로 가장 크게 2.6° 비스듬. V 가닥·움직도르래는 면 안(0°).</text>
+<text x="420.0" y="242.0" class="s" font-size="11" text-anchor="start">손 힘: (추 50 + 걸이 3.2) g × (R − r) 5 ÷ (2 × 손잡이 8) ÷ cos 1° ≈ 16.6 g(마찰</text>
 <text x="428.0" y="258.0" class="s" font-size="11" text-anchor="start">빼고).</text>
 </svg>

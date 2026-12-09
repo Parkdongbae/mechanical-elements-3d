@@ -3,14 +3,18 @@
 # 설계표: docs/mm507-sheets/417.md (굽은 각 20°, x_C = −a/cos α + tan α·h·cos θ — 순수한 코사인 왕복, 막대가 공 소켓을 미끄러져 지남)
 # 여기서는: 굽은 끝 = 꺾인 이음 #3(157.5° → 22.5° 굽음) + 3칸 축, 소켓 = 직각 이음(핀 구멍을 굽은 끝에, 축 구멍에 막대 B),
 #   막대 B = 5칸 축(소켓의 십자 구멍을 미끄러져 지남), 공 이음 = 공용 907 유니버설 조인트 + 미끄럼쇠의 둥근 구멍(아래 갈래가 제자리에서 돎).
-# 틀: 7×11 틀을 바닥에 눕힘(왼쪽 아래 구멍 (0,0), x 0~80, y 0~48, 틀 윗면 z = 0). 미끄럼쇠 = 아랫변 4·6번의 긴 축 핀 두 개에 홈으로 끼워 x 로만.
-#     축 A 받침 = 출력한 「받침 기둥」(오른변 2·3번에 핀), 축 높이 57.8, 축은 y = 9 줄.
+# 틀: 7×11 틀을 긴 변이 앞으로 가게 바닥에 눕힘(왼쪽 아래 구멍 (0,0), x 0~80, y 0~48, 틀 윗면 z = 0).
+#     아랫변(앞, 11구멍)·오른변(7구멍) 모두 홀수 번만 위아래로 뚫린 구멍이다(Studio 자료 39794, holes.py).
+#     미끄럼쇠 = 아랫변 3·5번(위아래 구멍)의 긴 축 핀 두 개에 홈으로 끼워 x 로만.
+#     축 A 받침 = 출력한 「받침 기둥」(오른변 1·3번 위아래 구멍에 핀), 축 높이 57.8, 축은 y = 14 줄.
+#     꺾인 이음 #3(32016): 굽는 점 = 허브 가운데, 두 팔 끝까지 12 mm(Studio 자료) — 축은 팔 끝에서 8 mm 꽂힘.
 import math
 from functools import lru_cache
 
 import numpy as np
 
 import common as CM
+import holes as HO
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -19,25 +23,28 @@ NAME = "굽은 축으로 왕복 운동"
 
 ALPHA = 22.5                         # 굽은 각(꺾인 이음 #3)
 CA, SA = math.cos(math.radians(ALPHA)), math.sin(math.radians(ALPHA))
-YS = 9.0                             # 축 A·미끄럼쇠 이음이 지나는 줄(틀 y)
+YS = 14.0                            # 축 A·미끄럼쇠 이음이 지나는 줄(틀 y) — 아래 갈래 허브(반지름 8.7)가 안내 부시(y 0, 반지름 3.6) 위를 지나지 않게
 PL_T = T                             # 미끄럼쇠 두께
 ZJ = PL_T + 0.2 + (CM.UJ_HUB + CM.UJ_UP)   # 아래 갈래 허브(판 위 0.2) → 십자 중심 높이 25.8
 H = 32.0                             # 축 A 와 십자 중심 높이 차
 ZK = ZJ + H                          # 축 A 높이 57.8
-CONN = 8.0                           # 꺾인 이음 팔 길이(굽는 점 ~ 끝면, 어림)
-A_SOCK = CONN + 0.1 + T / 2          # 굽는 점 ~ 소켓 핀 구멍 가운데 12.0
+CONN = 12.0                          # 꺾인 이음 팔 길이(굽는 점 ~ 팔 끝면, Studio 32016: 30 LDU)
+AX_IN = CONN - STUD                  # 축 끝이 들어가는 깊이: 굽는 점에서 4 mm(팔 끝에서 8 mm 꽂힘)
+A_SOCK = CONN + 0.1 + T / 2          # 굽는 점 ~ 소켓 핀 구멍 가운데 16.0
 OFF = STUD                           # 직각 이음: 핀 구멍 ~ 축 구멍 8
-XM = 32.0                            # 미끄럼쇠 가운데(쉴 때 = 왕복 가운데)
-KX = XM + A_SOCK / CA                # 굽는 점 x 44.99
-GUIDES = [(24.0, 0.0), (40.0, 0.0)]  # 아랫변 4·6번
+XM = 24.0                            # 미끄럼쇠 가운데(쉴 때 = 왕복 가운데)
+KX = XM + A_SOCK / CA                # 굽는 점 x 41.3
+GUIDES = [(16.0, 0.0), (32.0, 0.0)]  # 아랫변 3·5번(위아래 구멍)
 STROKE = 2 * H * SA / CA             # 26.5
 SLOT_HALF = (GUIDES[1][0] - GUIDES[0][0]) / 2 + STROKE / 2 + P.PIN_D / 2   # 홈 반 길이(가운데에서)
 PL_HALF = SLOT_HALF + 2.2
-POST_PINS = [(80.0, 8.0), (80.0, 16.0)]   # 오른변 2·3번
+POST_PINS = [(80.0, 0.0), (80.0, 16.0)]   # 오른변 1·3번(위아래 구멍)
 POST_X = (74.6, 85.4)
-POST_Y = (2.6, 21.4)
+POST_Y = (-4.6, 20.6)                # 핀 구멍 둘레 살 2.05
 POST_H = ZK + P.PIN_D / 2 * math.sqrt(2) + 2.4
 BUSH = 8.0
+# 눕힌 7×11 틀(긴 변이 x): 구멍 (i, j) = (80 − 8j, 8i). 아랫변(앞, y 0) 1~11번은 왼→오, 오른변(x 80) 1~7번은 앞→뒤
+FRAME = HO.Frame("frame7x11", at=(80.0, 0.0, -HO.THICK / 2), i="+y", j="-x")
 
 
 def _v(a):
@@ -149,9 +156,9 @@ def solids(th):
         y_up=place_yoke(J, r, q), sp=place_spider(J, p_low, q), y_low=place_yoke(J, -z, p_low),
         rod=cyl(J + r * (CM.UJ_UP + 0.1), J + r * (CM.UJ_UP + 0.1 + 5 * STUD - 0.2), 2.4),
         sock=boxm(Pp + OFF / 2 * n, d, r, n, T, T, 2 * STUD - 0.4),
-        stub=cyl(k + d * 0.5, k + d * (CONN + 3 * STUD - 0.5), 2.4),
+        stub=cyl(k + d * AX_IN, k + d * (AX_IN + 3 * STUD), 2.4),
         conn=cyl(k + d * 0.0, k + d * CONN, 3.8) + cyl(k, k + _v((CONN, 0, 0)), 3.8),
-        shaft=cyl(k + _v((0.5, 0, 0)), k + _v((0.5 + 7 * STUD, 0, 0)), 2.4),
+        shaft=cyl(k + _v((AX_IN, 0, 0)), k + _v((AX_IN + 7 * STUD, 0, 0)), 2.4),
     )
     return out
 
@@ -195,7 +202,7 @@ PARTS = [
     dict(file="417-slide.stl", label="미끄럼쇠 C(홈 + 아래 갈래 축 구멍)", count=1,
          make=lambda: slide_solid().translate((-XM, 0, 0)), probe=[(0.0, 0.0), (-STROKE / 2 - 8, 0.0)]),
     dict(file="417-post.stl", label="받침 기둥 D(축 A 가로 구멍)", count=1,
-         make=lambda: post_solid().translate((-80.0, -YS, 0)), probe=[(0.0, 8.0 - YS), (0.0, 16.0 - YS)]),
+         make=lambda: post_solid().translate((-80.0, -YS, 0)), probe=[(0.0, y - YS) for _, y in POST_PINS]),
 ]
 
 GUIDE = dict(
@@ -206,10 +213,10 @@ GUIDE = dict(
           ("perp_dark20", 1, "소켓"), ("axle5", 1, "막대 B"), ("axle2", 1, "아래 갈래 축"), ("axle_pin_long", 2, "미끄럼쇠 안내"),
           ("pin", 3, "받침 기둥 2, 손잡이 1"), ("bush", 3), ("half_bush", 1), ("beam2", 1, "손잡이")],
     steps=[
-        "7×11 틀(자홍)을 바닥에 눕혀요. 아랫변 구멍은 왼쪽부터 1~7번, 오른변은 아래부터 1~11번이에요.",
-        "받침 기둥 D 를 오른변 2·3번 위에 세우고 핀(검정) 두 개를 아래에서 꽂아 붙여요. 긴 축 핀(검정) 두 개를 아랫변 4·6번에 핀 쪽으로 꽂고, 미끄럼쇠 C 의 홈을 위에서 끼운 뒤 축 끝에 부시를 끼워요.",
+        "7×11 틀(자홍)을 긴 변이 앞으로 가게 바닥에 눕혀요. 아랫변(앞) 구멍은 왼쪽부터 1~11번, 오른변은 앞에서부터 1~7번이고, 홀수 번만 위아래로 뚫려 있어요.",
+        "받침 기둥 D 를 오른변 1·3번 위에 세우고 핀(검정) 두 개를 아래에서 꽂아 붙여요. 긴 축 핀(검정) 두 개를 아랫변 3·5번에 핀 쪽으로 꽂고, 미끄럼쇠 C 의 홈을 위에서 끼운 뒤 축 끝에 부시를 끼워요.",
         "2칸 축을 미끄럼쇠 혀의 둥근 구멍에 꽂고(아래까지 6 mm), 907 아래 갈래를 끼워요. 가운데 토막을 넣어 잠그고 위 갈래에 5칸 축(막대 B)을 꽂아요(축 끝이 허브 안쪽 면 밖으로 나오지 않게).",
-        "7칸 축(노랑)을 오른쪽에서 2칸 빔(손잡이) → 받침 기둥 → 부시 차례로 꿰고, 왼쪽 끝에 꺾인 이음 #3(하늘색)을 끼워요. 꺾인 이음의 다른 구멍에 3칸 축을 꽂아 굽은 끝을 만들어요.",
+        "7칸 축(노랑)을 오른쪽에서 2칸 빔(손잡이, 십자 구멍) → 받침 기둥 → 부시 차례로 꿰고, 왼쪽 끝에 꺾인 이음 #3(하늘색)의 한 팔을 끼워요. 다른 팔에 3칸 축을 꽂아 굽은 끝을 만들어요. 2칸 빔의 둥근 구멍에 핀(검정)을 꽂아 손잡이로 써요.",
         "직각 이음(검정)의 둥근 구멍을 굽은 끝 3칸 축에 끼우고 끝에 반 부시를 끼워요. 막대 B 윗부분을 직각 이음의 십자 구멍에 아래에서 밀어 넣어요. 손잡이를 돌리며 미끄럼쇠가 얼마나 오가는지 재 봐요.",
     ],
     ask=["축이 반 바퀴 돌 때 미끄럼쇠는 어디에서 어디로 가나요? 가장 빨리 움직이는 때는 굽은 끝이 어디를 볼 때인가요?",
@@ -271,7 +278,7 @@ def draw():
     f.at(640, 330, 3.6)
     f.printed(box(POST_Y[0] - YS, 0, POST_Y[1] - YS, POST_H), 1.0)
     f.path(mv(_teardrop(P.PIN_D / 2), 0, ZK), "#ffffff", LC.PRINT_STROKE, 1.2)
-    for py in (8.0, 16.0):
+    for py in [p[1] for p in POST_PINS]:
         f.path(box(py - YS - 2.55, 0, py - YS + 2.55, 8.6), "#ffffff", LC.PRINT_STROKE, 1.0)
     f.dimension(POST_Y[1] - YS + 3, 0, POST_Y[1] - YS + 3, ZK, f"{ZK:.1f}", (22, 4))
     f.text(0, -8, "받침 기둥 D — 옆(축 방향)에서 본 모습", "s")
@@ -311,11 +318,11 @@ def draw():
     f.printed(post_plan(), 0.95)
     for p in POST_PINS:
         f.pin(*p)
-    f.lego(box(KX, YS - 2.4, KX + 7 * STUD, YS + 2.4), "axle7", 0.9, 0.8)
+    f.lego(box(KX + AX_IN, YS - 2.4, KX + AX_IN + 7 * STUD, YS + 2.4), "axle7", 0.9, 0.8)
     f.text(40, -28, "위에서 본 모습(쉬는 자리)", "t")
-    f.label(24, -3, -20, -14, "아랫변 4번", "end", cls="s")
-    f.label(40, -3, 58, -14, "아랫변 6번", "start", cls="s")
-    f.label(85, 12, 100, 24, "오른변 2·3번: 받침 기둥", "start", cls="s")
+    f.label(GUIDES[0][0], -3, -20, -14, "아랫변 3번", "end", cls="s")
+    f.label(GUIDES[1][0], -3, 50, -14, "아랫변 5번", "start", cls="s")
+    f.label(85, 12, 100, 24, "오른변 1·3번: 받침 기둥", "start", cls="s")
     y = notes(f, 850, [f"계산: 미끄럼쇠 x = {KX - A_SOCK / CA:.1f} + {H * SA / CA:.2f}·cos θ (θ = 축 A 의 각) → {STROKE:.1f} mm 왕복, 축 한 바퀴에 한 번.",
                        f"907 이 꺾이는 각(막대 B 와 세로선) 최대 {max(tilt(t) for t in range(0, 360, 5)):.1f}° — 907 한계(약 35°)보다 작아요."])
     f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -349,9 +356,10 @@ def check():
     pl_right = XM + PL_HALF + STROKE / 2
     post_gap = POST_X[0] - pl_right
     slot_ok = SLOT_HALF - P.PIN_D / 2 - ((GUIDES[1][0] - GUIDES[0][0]) / 2 + STROKE / 2)
-    shaft_len = (POST_X[1] + 0.2 + T) - (KX + 0.5)
+    shaft_len = (POST_X[1] + 0.2 + T) - (KX + AX_IN)
     wall = min_wall(slide_plan())
-    post_wall = YS - POST_Y[0] - P.PIN_D / 2
+    post_wall = min([YS - POST_Y[0] - P.PIN_D / 2] + [min(POST_Y[1] - y, y - POST_Y[0]) - P.PIN_D / 2 for _, y in POST_PINS])
+    stub_left = (AX_IN + 3 * STUD) - (A_SOCK + T / 2 + 4.0)
     return [
         ("미끄럼쇠는 순수한 코사인 왕복(설계표 식)", dev < 1e-6, f"식과 어긋남 최대 {dev:.2e} mm, x = {KX - A_SOCK / CA:.2f} + {H * SA / CA:.2f}·cos θ"),
         ("왕복 거리 = 2·h·tan α", abs(stroke - STROKE) < 0.05, f"{stroke:.2f} mm (h {H:.0f}, α {ALPHA}°)"),
@@ -366,5 +374,58 @@ def check():
         ("홈이 끝까지 안내 축 핀을 품음", slot_ok >= -1e-9, f"여유 {slot_ok:.2f} mm"),
         ("살 두께: 미끄럼쇠 / 기둥(가로 구멍 옆)", wall >= 2.0 and post_wall >= 2.0, f"{wall:.2f} / {post_wall:.2f} mm"),
         ("축 A(7칸) 길이", shaft_len <= 7 * STUD, f"{shaft_len:.1f} ≤ 56 mm"),
-        ("핀·축 자리가 틀 구멍", GUIDES == [(24.0, 0.0), (40.0, 0.0)] and POST_PINS == [(80.0, 8.0), (80.0, 16.0)], "안내 축 핀 아랫변 4·6번, 기둥 핀 오른변 2·3번"),
+        ("축 꽂힌 길이: 축 A·굽은 끝 3칸 축이 꺾인 이음 팔에 8 mm, 3칸 축이 소켓·반 부시를 지나 남음", stub_left >= 0.5 and AX_IN + STUD == CONN,
+         f"3칸 축 끝 ~ 반 부시 바깥 {stub_left:.1f} mm(굽는 점에서 {AX_IN:.0f} ~ {AX_IN + 3 * STUD:.0f})"),
+        FRAME.check_row(inserts()),
+        static_overlap_row(),
     ]
+
+
+# ═════════════ 틀 구멍 방향·겹침(solids.py) ═════════════
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return ([(f"기둥 핀 {FRAME.names(*FRAME.find(p))[0]}", p, "z") for p in POST_PINS]
+            + [(f"안내 긴 축 핀 {FRAME.names(*FRAME.find(g))[0]}", g, "z") for g in GUIDES])
+
+
+def static_parts(th=0.0):
+    """[(이름, 입체)] — 틀·기둥·핀·미끄럼쇠·부시·축(축 A 의 각 θ 자세)"""
+    import solids as SD
+    J = pose(th)[0]
+    dx = J[0] - XM
+    sl = slide_solid().translate((dx, 0, 0))
+    out = [("틀", SD.frame(FRAME)), ("받침 기둥", post_solid()), ("미끄럼쇠", sl)]
+    for x, y in POST_PINS:
+        out.append((f"기둥 핀 y{y:.0f}", SD.axle((x, y, -HO.THICK), (x, y, STUD))))
+    for x, y in GUIDES:
+        out.append((f"긴 축 핀 x{x:.0f}", SD.axle((x, y, -HO.THICK), (x, y, PL_T + 0.2 + BUSH))))
+        out.append((f"안내 부시 x{x:.0f}", SD.tube((x, y, PL_T + 0.2), (x, y, PL_T + 0.2 + BUSH), 3.6)))
+    out.append(("아래 갈래 2칸 축", SD.axle((J[0], YS, PL_T - 6.0), (J[0], YS, PL_T - 6.0 + 2 * STUD))))
+    s = solids(th)
+    out += [("907 아래 갈래", s["y_low"]), ("축 A(7칸)", s["shaft"])]
+    out.append(("기둥 왼쪽 부시", SD.tube((POST_X[0] - 0.2 - BUSH, YS, ZK), (POST_X[0] - 0.2, YS, ZK), 3.6)))
+    out.append(("손잡이 2칸 빔", SD.box((POST_X[1] + 0.2, YS - 3.6, ZK - 3.6), (POST_X[1] + 0.2 + T, YS + 3.6, ZK + STUD + 3.6))))
+    return out
+
+
+ALLOWED = {("미끄럼쇠", "아래 갈래 2칸 축"), ("907 아래 갈래", "아래 갈래 2칸 축"), ("받침 기둥", "축 A(7칸)"),
+           ("축 A(7칸)", "기둥 왼쪽 부시"), ("축 A(7칸)", "손잡이 2칸 빔")}   # 구멍에 꽂힌 축(구멍을 입체에 안 뚫은 것)
+
+
+def static_overlap_row():
+    import solids as SD
+    bad, worst, n = [], 0.0, 0
+    for th in (0.0, 90.0, 180.0, 270.0):
+        sol = static_parts(th)
+        n = len(sol)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, b = sol[i][0], sol[j][0]
+                if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                    continue
+                v, hit = SD.overlap(sol[i][1], sol[j][1])
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b} {v:.2f} mm³(θ {th:.0f}°)")
+    return ("틀·기둥·핀·미끄럼쇠·부시·축끼리 겹치지 않음(입체, 네 자세)", not bad,
+            "; ".join(bad[:6]) if bad else f"입체 {n}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)")

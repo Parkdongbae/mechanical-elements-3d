@@ -8,6 +8,8 @@ import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
+import solids as SOL
 from draw import *  # noqa: F401,F403
 
 NO = 16
@@ -263,6 +265,127 @@ def samples(n=24):
     return [Y_M0 + (y1 - Y_M0) * i / n for i in range(n + 1)]
 
 
+# ── 조립 자리(단계 그림·겹침 검사용). 번호 좌표(x 가로, y 높이, z 앞 틀 안쪽 면에서 뒤로) → 단계 좌표(x, y 뒤, z 위) ──
+# 세운 11×15 틀은 네 변 홀수 번만 앞뒤로(틀 면에 수직) 뚫려 있다(holes.py). 두 틀을 꿰는 축은 윗변 5·7번, 아랫변 1·11번(모두 홀수 번).
+TH = HOL.THICK                                 # 레고 틀·빔 두께 8
+PW = T                                         # 901 도르래 두께 7.8
+
+
+def W(x, y, z):
+    """번호 좌표 → 단계 좌표(돌림이라 거울이 아님)"""
+    return (x, z, y)
+
+
+FRAME = HOL.Frame("frame11x15", at=W(0.0, 0.0, -TH / 2), i="+x", j="+z")          # 앞 틀(구멍 축 = 앞뒤)
+FRAME_B = HOL.Frame("frame11x15", at=W(0.0, 0.0, GAP + TH / 2), i="+x", j="+z")    # 뒤 틀
+FOOT_X = (0.0, 10 * STUD)                      # 아래 9칸 축: 아랫변 1번·11번
+AX9_Z = (-2 * TH, GAP + 2 * TH)                # 바깥 부시 → 앞 틀 → (빈 40) → 뒤 틀 → 바깥 부시 = 72
+GIRDER_Z = ((TH, 2 * TH), (GAP - 2 * TH, GAP - TH))   # 윗 들보 앞·뒤(부시 8 만큼 틀에서 띄움)
+AX8_Z = (-TH - 4.0, GAP + TH + 4.0)            # 8칸 축: 반 부시 → 앞 틀 → 부시 → 앞 들보 → (도르래) → 뒤 들보 → 부시 → 뒤 틀 → 반 부시
+TOP_AXLES = [(A_X, "A"), (HOOK_X, "걸이")]      # 두 틀을 꿰는 8칸 축(윗변 7번·5번)
+AX3_Z = (ZR - 12.0, ZR + 12.0)                 # 걸이 빔 두 개를 꿰는 3칸 축
+PUL_Z = ZR - PW / 2                            # 도르래 앞면
+BLK_Z = ((ZR - PW / 2 - TH, ZR - PW / 2), (ZR + PW / 2, ZR + PW / 2 + TH))   # 걸이 빔 앞·뒤(도르래에 붙여)
+
+
+def top_no(x):
+    """윗변 구멍 번호(x 0 = 1번)"""
+    return int(round(x / STUD)) + 1
+
+
+def pulley_at(x, y):
+    """901 작은 도르래(축 = 앞뒤)를 번호 좌표 (x, y) 에, 홈 가운데가 줄 면 z ZR 에 오게 → 단계 좌표 입체"""
+    return CM.pulley("small").transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], W(x, y, PUL_Z)))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것(앞 틀·뒤 틀 같음): (이름, 자리, 꽂는 방향)"""
+    return [(f"{nm} 8칸 축", ("윗변", top_no(x)), "y") for x, nm in TOP_AXLES] + \
+        [(f"아래 9칸 축 {n}번", ("아랫변", n), "y") for n in (1, 11)]
+
+
+def _ax(x, y, z0, z1, r=2.4):
+    return SOL.cylinder(W(x, y, z0), W(x, y, z1), r)
+
+
+def _ring(x, y, z0, z1, r=3.6):
+    return SOL.tube(W(x, y, z0), W(x, y, z1), r)
+
+
+def _beam_h(x0, y, n, z0):
+    """누운 빔(1번 구멍 x0, 오른쪽으로 n 칸, 높이 y, 두께 z0 ~ z0 + 8)"""
+    m = SOL.box(W(x0 - 3.6, y - 3.6, z0), W(x0 + STUD * (n - 1) + 3.6, y + 3.6, z0 + TH))
+    for k in range(n):
+        m = m - _ax(x0 + STUD * k, y, z0 - 1, z0 + TH + 1, 2.45)
+    return m
+
+
+def _beam_v(x, y_top, n, z0):
+    """세로로 매단 빔(1번 구멍이 위 y_top, 아래로 n 칸, 두께 z0 ~ z0 + 8)"""
+    m = SOL.box(W(x - 3.6, y_top - STUD * (n - 1) - 3.6, z0), W(x + 3.6, y_top + 3.6, z0 + TH))
+    for k in range(n):
+        m = m - _ax(x, y_top - STUD * k, z0 - 1, z0 + TH + 1, 2.45)
+    return m
+
+
+@lru_cache(None)
+def static_solids():
+    out = [("앞 틀", SOL.frame(FRAME)), ("뒤 틀", SOL.frame(FRAME_B))]
+    for x in FOOT_X:
+        out += [(f"9칸 축 x{x:.0f}", _ax(x, 0, *AX9_Z)), (f"앞 바깥 부시 x{x:.0f}", _ring(x, 0, -2 * TH, -TH)),
+                (f"뒤 바깥 부시 x{x:.0f}", _ring(x, 0, GAP + TH, GAP + 2 * TH))]
+    out += [(f"윗 들보 {k + 1}", _beam_h(BEAM_X0, TOP, 15, z0)) for k, (z0, _) in enumerate(GIRDER_Z)]
+    for x, nm in TOP_AXLES:
+        out += [(f"{nm} 8칸 축", _ax(x, TOP, *AX8_Z)), (f"{nm} 앞 반 부시", _ring(x, TOP, -TH - 4, -TH)),
+                (f"{nm} 뒤 반 부시", _ring(x, TOP, GAP + TH, GAP + TH + 4)),
+                (f"{nm} 앞 부시", _ring(x, TOP, 0, TH)), (f"{nm} 뒤 부시", _ring(x, TOP, GAP - TH, GAP))]
+    out.append(("A 도르래", pulley_at(A_X, TOP)))
+    return out
+
+
+def moving_solids(ym):
+    """M(5칸 빔 둘)·B(3칸 빔 둘)와 그 축·도르래 — M 높이 ym 자세"""
+    yb = state(ym)[0]
+    out = []
+    for k, (z0, _) in enumerate(BLK_Z):
+        out += [(f"M 5칸 빔 {k + 1}", _beam_v(M_X, ym + EYE, 5, z0)), (f"B 3칸 빔 {k + 1}", _beam_v(B_X, yb + EYE, 3, z0))]
+    for nm, (x, y) in (("M 도르래 축", (M_X, ym)), ("M 눈 축", (M_X, ym + EYE)), ("M 추 축", (M_X, ym - HOOK)),
+                       ("B 도르래 축", (B_X, yb)), ("B 눈 축", (B_X, yb + EYE))):
+        out.append((nm, _ax(x, y, *AX3_Z)))
+    out += [("M 도르래", pulley_at(M_X, ym)), ("B 도르래", pulley_at(B_X, yb))]
+    return out
+
+
+ALLOWED = {("A 8칸 축", "A 도르래"), ("M 도르래 축", "M 도르래"), ("B 도르래 축", "B 도르래")}   # 십자 구멍에 꽂힌 축 ↔ 그 도르래
+
+
+def overlaps():
+    """멈춘 부품끼리 한 번, M·B 는 처음·끝 자세에서 모든 부품과"""
+    st = static_solids()
+    bad, worst, n = [], 0.0, 0
+
+    def one(a, ma, b, mb, tag=""):
+        nonlocal worst, n
+        if (a, b) in ALLOWED or (b, a) in ALLOWED:
+            return
+        v, hit = SOL.overlap(ma, mb)
+        n += 1
+        worst = max(worst, v)
+        if hit:
+            bad.append(f"{a}↔{b}{tag} {v:.2f}")
+    for i in range(len(st)):
+        for j in range(i + 1, len(st)):
+            one(*st[i], *st[j])
+    for ym, tag in ((Y_M0, "(처음)"), (y_m_max(), "(끝)")):
+        mv_ = moving_solids(ym)
+        for i in range(len(mv_)):
+            for j in range(i + 1, len(mv_)):
+                one(*mv_[i], *mv_[j], tag)
+            for q in st:
+                one(*mv_[i], *q, tag)
+    return bad, worst, n
+
+
 PARTS = []   # 새로 뽑는 부품 없음 — 공용 901 작은 도르래 3개
 
 GUIDE = dict(
@@ -420,6 +543,7 @@ def check():
     m_b = 2 * MASS["beam3"] + 2 * MASS["axle3"] + MASS["s"]
     force = (50 + m_m - m_b) / 4
     lx = rx0["L"] - math.dist(*rx0["segs"][-1][:2]) + (rx0["segs"][-1][0][1] - hy0)
+    bad_ov, worst_ov, nov = overlaps()
     on_grid = all(abs((x - BEAM_X0) / STUD - round((x - BEAM_X0) / STUD)) < 1e-9 and 0 <= x <= 80 and abs(x / STUD - round(x / STUD)) < 1e-9 for x in (A_X, HOOK_X))
     return [
         ("가닥 수와 힘 비(이상)", True, "M 을 받치는 힘 = 줄 Y 2T + 줄 X T + T = 4T → 손 힘 = 추 ÷ 4, 끝은 4배 움직임"),
@@ -438,4 +562,12 @@ def check():
         ("축 자리가 레고 구멍 위", on_grid, f"A x {A_X:.0f}(틀 윗변 7번 = 들보 9번), 걸이 x {HOOK_X:.0f}(틀 5번 = 들보 7번), 높이 {TOP:.0f}"),
         ("윗 들보 8칸 축에 들어가는 길이", stack <= 64.0, f"{' + '.join(f'{w:g}' for _, w in STACK)} = {stack:.1f} ≤ 64"),
         ("움직도르래 걸이가 두 틀 사이에 들어감", (GAP - 3 * T) / 2 >= 5, f"걸이 두께 {3 * T:.1f}(빔+도르래+빔), 두 틀 사이 {GAP:.0f} → 양쪽 {(GAP - 3 * T) / 2:.1f} mm 틈"),
+        FRAME.check_row(inserts(), "앞 틀: 틀 면에 수직으로 꽂는 축은 앞뒤로 뚫린 구멍(홀수 번)에만"),
+        FRAME_B.check_row(inserts(), "뒤 틀: 틀 면에 수직으로 꽂는 축은 앞뒤로 뚫린 구멍(홀수 번)에만"),
+        ("레고·도르래끼리 겹치지 않음(처음·끝 자세)", not bad_ov,
+         ("; ".join(bad_ov[:6])) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("걸이 빔 3칸 축이 빔 두 개를 꿰고 도르래가 사이에", AX3_Z[1] - AX3_Z[0] == 3 * STUD and AX3_Z[0] <= BLK_Z[0][0] + 0.5 and AX3_Z[1] >= BLK_Z[1][1] - 0.5,
+         f"3칸 축 z {AX3_Z[0]:.0f} ~ {AX3_Z[1]:.0f}, 앞 빔 {BLK_Z[0][0]:.1f} ~ {BLK_Z[0][1]:.1f}, 도르래 {PUL_Z:.1f} ~ {PUL_Z + PW:.1f}, 뒤 빔 {BLK_Z[1][0]:.1f} ~ {BLK_Z[1][1]:.1f}"),
+        ("받침: 두 틀이 아래 9칸 축 둘과 위 8칸 축 둘로 이어져 앞뒤로 넓게 섬(발 없이)", GAP + 2 * TH > 40,
+         f"앞뒤 {GAP + 2 * TH:.0f} mm(틀 하나는 8 mm). 들보·도르래·추가 두 틀 사이에 있음"),
     ]

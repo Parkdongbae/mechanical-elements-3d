@@ -2,7 +2,10 @@
 # 두 가닥은 안내 도르래 둘(위·아래)을 돌아 키 손잡이(틸러) 끝 양옆에 매여 있어, 감기는 쪽으로 키 손잡이 끝이 끌려가고 키는 반대로 꺾인다.
 # 설계표: docs/mm507-sheets/490.md (평면도 → 바닥 틀에 눕힘, 드럼 축 가로, 도르래·키 축 세로, ψ ±100° 에 φ ±15°, 줄 합 늘어남 0.84%)
 # 평면도이므로 11×15 틀을 책상에 눕혀 갑판으로 삼는다. 안내 도르래(901 작은 것 2)와 키 축은 틀 구멍에 세운 축, 드럼 축은 가로로 눕힌 축.
-# 드럼 축은 틀 위에 가로지른 11칸 빔 둘 위의 직각 이음 3칸(빨강)의 핀 구멍을 지난다(둥근 구멍이라 축이 돈다).
+# 드럼 축은 틀 위에 가로지른 11칸 빔 둘 위의 직각 이음 3칸(빨강)의 가운데 핀 구멍을 지난다(둥근 구멍이라 축이 돈다).
+# 틀 구멍(Studio 자료 39790): 눕힌 11×15 틀은 네 변 홀수 번만 위아래로 뚫린 구멍, 짝수 번은 옆 구멍이다.
+# 그래서 들보는 긴 변 3번·9번(u 16·64), 안내 도르래 축은 긴 변 7번, 키 축은 오른쪽 짧은 변 5·7번에 핀으로 얹은 3칸 빔(키 받침)의 가운데 구멍(v 40).
+# 직각 이음(42003)은 한 끝이 십자 구멍(2칸 축에 끼움), 가운데와 다른 끝이 핀 구멍이다(L.holes 로 확인).
 # 새로 뽑는 부품: 490-drum(줄 감는 드럼, 바닥 폭 6.6 mm, 45° 턱, 십자 구멍) 1개 — 901 은 홈 바닥 폭이 0.4 mm 라 두 바퀴 감은 줄이 겹쳐 쌓여
 # 감기는 반지름이 바뀐다(감는 길이 ≠ 푸는 길이).
 import math
@@ -102,10 +105,10 @@ def para(f, x, y, items, px, gap=5):
 
 # ═════════════ 치수(위에서 본 u·v, 높이 z — 틀이 책상에 누운 갑판, 윗면 z 7.8) ═════════════
 FT = T                                     # 틀 두께
-CB_U = (2 * STUD, 7 * STUD)                # 가로지른 11칸 빔 둘: 틀 긴 변 3번·8번 구멍(u 16·56)
+CB_U = (2 * STUD, 8 * STUD)                # 가로지른 11칸 빔 둘: 틀 긴 변 3번·9번 구멍(u 16·64, 위아래로 뚫린 구멍)
 CB_TOP = FT + T                            # 15.6
-BLK_V = 4 * STUD                           # 직각 이음 세로축 v 32(빔 5번 구멍)
-SH_V = 5 * STUD                            # 드럼 축 v 40(직각 이음 끝 핀 구멍)
+BLK_V = 4 * STUD                           # 직각 이음 끝 십자 구멍의 세로축 v 32(빔 5번 구멍)
+SH_V = 5 * STUD                            # 드럼 축 v 40(직각 이음 가운데 핀 구멍, 들보 6번 위)
 AX_Z = CB_TOP + T / 2                      # 드럼 축 높이 19.5
 # 드럼(출력)
 DR_H, DR_LIP, DR_DEP = 2 * T, 2.0, 2.5
@@ -114,9 +117,11 @@ DR_OUT = DR_CORE + DR_DEP                  # 10.2
 DR_W = DR_H - 2 * DR_LIP - 2 * DR_DEP      # 바닥 폭 6.6
 RD = DR_CORE + ROPE_R                      # 줄 가운데 반지름 8.2
 ZRP = AX_Z + RD                            # 줄 면 높이 27.7(드럼 꼭대기에서 줄이 수평으로 떠남)
-# 드럼 축(7칸) 위 차례: u 4.3 부터
-SH_U0 = 4.3
-STACK_U = [("손잡이 팔(2칸 빔)", T), ("직각 이음 1", T), ("부시", 8.0), ("반 부시", 4.0), ("드럼", DR_H), ("반 부시", 4.0), ("틈", 0.5), ("직각 이음 2", T)]
+# 드럼 축(8칸) 위 차례: u 4.3 부터
+SH_U0 = 4.0                                # 레고는 실제 두께 8 로 셈(팔·이음 8, 드럼만 출력 15.6) — 두 직각 이음 가운데가 u 16·64
+STACK_U = [("손잡이 팔(2칸 빔)", STUD), ("직각 이음 1", STUD), ("부시", 8.0), ("반 부시", 4.0), ("드럼", DR_H), ("반 부시", 4.0), ("틈", 0.4),
+           ("부시 2", 8.0), ("직각 이음 2", STUD)]
+SH_LEN = 8 * STUD                          # 8칸 축
 
 
 def stack_at(name):
@@ -137,7 +142,8 @@ U_DN = sum(FLOOR_U) / 2 - TURNS / 2        # 아래(−v) 가닥 38.8
 RP = CM.PUL_R["small"] - CM.PUL_DEPTH + ROPE_R   # 6.8
 A = (6 * STUD, 10 * STUD)                  # 위 도르래(48, 80) 틀 긴 변 7번
 B = (6 * STUD, 0.0)                        # 아래 도르래(48, 0)
-H = (14 * STUD, SH_V)                      # 키 축(112, 40) 틀 짧은 변 6번
+H = (14 * STUD, SH_V)                      # 키 축(112, 40): 짧은 변 6번은 옆 구멍이라 5·7번에 핀으로 얹은 3칸 빔(키 받침)의 가운데 구멍
+KEY_PINS = (4 * STUD, 6 * STUD)            # 키 받침 3칸 빔을 꽂는 오른쪽 짧은 변 5·7번(v 32·48)
 TILL_HOLE = 8                              # 키 손잡이 11칸 빔 8번 구멍이 키 축
 TL = STUD * (TILL_HOLE - 1)                # 56: 1번 구멍(매듭)까지
 SIDE = 3.6                                 # 매듭: 빔 옆면
@@ -197,19 +203,132 @@ def drum_plan():
 
 PARTS = [dict(file="490-drum.stl", label="줄 감는 드럼(바닥 폭 6.6, 십자 구멍)", count=1, make=drum, probe=None)]
 
+
+# ═════════════ 조립 자리(3D, 단계 그림·겹침 검사) ═════════════
+# 3D: x = u(오른쪽), y = v(뒤), z 위. 레고는 실제 두께 8 mm 로: 틀 윗면 z 0(밑면 −8 = 책상), 들보 0~8, 직각 이음 8~16(드럼 축 z 12),
+# 도르래·키 받침 쪽: 부시 0~8·8~16(키는 3칸 빔 0~8 + 부시 8~16), 반 부시 16~20, 도르래·키 손잡이 20~28, 반 부시 28~32.
+import holes as HOL      # H 는 키 축 자리라 다른 이름으로
+
+FRAME = HOL.Frame("frame11x15", at=(14 * STUD, 0.0, -4.0), i="+y", j="-x")   # 눕힌 11×15 틀, 긴 변이 x, 아랫변 1번 = (0, 0)
+Z3_AX = STUD + STUD / 2          # 드럼 축 높이 12
+Z3_P = (20.0, 20.0 + T)          # 도르래·키 손잡이
+SH3 = (SH_U0, SH_U0 + SH_LEN)    # 8칸 축 x 4 ~ 68
+PUL_STACK = [("bush", 0.0, 8.0), ("bush", 8.0, 16.0), ("half_bush", 16.0, 20.0), ("half_bush", 28.0, 32.0)]
+KEY_STACK = [("bush", 8.0, 16.0), ("half_bush", 16.0, 20.0), ("half_bush", 28.0, 32.0)]
+AX5_Z = (-STUD, 4 * STUD)        # 도르래 축(5칸): 틀 밑면 ~ 위 반 부시
+AX4_Z = (0.0, 4 * STUD)          # 키 축(4칸): 키 받침 밑면(틀 윗면) ~ 위 반 부시
+ARM_U = stack_at("손잡이 팔(2칸 빔)")
+
+
+@lru_cache(None)
+def _stl(name):
+    import os
+    import numpy as _np
+    import trimesh
+    import manifold3d as mf
+    m = trimesh.load(os.path.join(STL_DIR, name))
+    return mf.Manifold(mf.Mesh(vert_properties=_np.asarray(m.vertices, dtype=_np.float32), tri_verts=_np.asarray(m.faces, dtype=_np.uint32)))
+
+
+def drum3d():
+    """드럼: 제 축(z) → x, u 31.9 부터"""
+    return drum().transform(CM.mat([[0, 0, 1], [1, 0, 0], [0, 1, 0]], (DRUM_U[0], SH_V, Z3_AX)))
+
+
+def pulley3d(c):
+    """901 작은 도르래(평면 z 0~7.8)를 축 c 의 높이 20~27.8 에"""
+    try:
+        m = _stl("901-pulley-small.stl")
+    except Exception:
+        m = CM.prism(CM.pulley_plan("small"), 0, T)
+    return m.translate((c[0], c[1], Z3_P[0]))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    out = []
+    for u in CB_U:
+        out += [(f"들보 핀 u{u:.0f} 앞", (u, 0.0), "z"), (f"들보 핀 u{u:.0f} 뒤", (u, 80.0), "z")]
+    out += [("도르래 축 A", A, "z"), ("도르래 축 B", B, "z")]
+    out += [(f"키 받침 핀 v{v:.0f}", (H[0], v), "z") for v in KEY_PINS]
+    return out
+
+
+def solids3d():
+    import solids as SD
+
+    def beam_y(n, x, y0, z0, z1):
+        m = SD.box((x - 3.6, y0 - 3.6, z0), (x + 3.6, y0 + (n - 1) * STUD + 3.6, z1))
+        for k in range(n):
+            m = m - SD.cylinder((x, y0 + k * STUD, z0 - 1), (x, y0 + k * STUD, z1 + 1), 2.45)
+        return m
+
+    def perp(x):
+        m = SD.box((x - 4.0, SH_V - 11.6, STUD), (x + 4.0, SH_V + 11.6, 2 * STUD))    # 42003: 길이 ±11.6, 폭 8
+        m = m - SD.cylinder((x, BLK_V, STUD - 1), (x, BLK_V, 2 * STUD + 1), 2.45)
+        for v in (SH_V, SH_V + STUD):
+            m = m - SD.cylinder((x - 5, v, Z3_AX), (x + 5, v, Z3_AX), 2.45)
+        return m
+
+    out = [("틀", SD.frame(FRAME)), ("드럼 축", SD.axle((SH3[0], SH_V, Z3_AX), (SH3[1], SH_V, Z3_AX))), ("드럼", drum3d())]
+    for u in CB_U:
+        out += [(f"들보 u{u:.0f}", beam_y(11, u, 0.0, 0.0, STUD)), (f"직각 이음 u{u:.0f}", perp(u)),
+                (f"2칸 축 u{u:.0f}", SD.axle((u, BLK_V, 0.0), (u, BLK_V, 2 * STUD)))]
+        out += [(f"들보 핀 u{u:.0f} v{v:.0f}", SD.cylinder((u, v, -T), (u, v, T), 2.4)) for v in (0.0, 80.0)]
+    for nm in ("부시", "반 부시", "부시 2"):
+        a, b = stack_at(nm)
+        out.append((f"드럼 축 {nm}", SD.tube((a, SH_V, Z3_AX), (b, SH_V, Z3_AX), 3.6)))
+    a = DRUM_U[1]
+    out.append(("드럼 축 반 부시 2", SD.tube((a, SH_V, Z3_AX), (a + 4.0, SH_V, Z3_AX), 3.6)))
+    arm = SD.box((ARM_U[0], SH_V - 3.6, Z3_AX - 3.6), (ARM_U[1], SH_V + 3.6, Z3_AX + STUD + 3.6))
+    out.append(("손잡이 팔", arm - SD.cylinder((ARM_U[0] - 1, SH_V, Z3_AX + STUD), (ARM_U[1] + 1, SH_V, Z3_AX + STUD), 2.45)))
+    out.append(("손잡이 3칸 핀", SD.cylinder((ARM_U[1] - 3 * STUD, SH_V, Z3_AX + STUD), (ARM_U[1], SH_V, Z3_AX + STUD), 2.4)))
+    for nm, c in (("A", A), ("B", B)):
+        out += [(f"도르래 축 {nm}", SD.axle((c[0], c[1], AX5_Z[0]), (c[0], c[1], AX5_Z[1]))), (f"도르래 {nm}", pulley3d(c))]
+        out += [(f"도르래 {nm} {k} z{z0:.0f}", SD.tube((c[0], c[1], z0), (c[0], c[1], z1), 3.6)) for k, z0, z1 in PUL_STACK]
+    out += [("키 받침 3칸 빔", beam_y(3, H[0], KEY_PINS[0], 0.0, STUD)), ("키 축", SD.axle((H[0], H[1], AX4_Z[0]), (H[0], H[1], AX4_Z[1])))]
+    out += [(f"키 받침 핀 v{v:.0f}", SD.cylinder((H[0], v, -T), (H[0], v, T), 2.4)) for v in KEY_PINS]
+    out += [(f"키 축 {k} z{z0:.0f}", SD.tube((H[0], H[1], z0), (H[0], H[1], z1), 3.6)) for k, z0, z1 in KEY_STACK]
+    till = SD.box((H[0] - TL - 3.6, H[1] - 3.6, Z3_P[0]), (H[0] + 3 * STUD + 3.6, H[1] + 3.6, Z3_P[0] + STUD))
+    for k in range(11):
+        x = H[0] - TL + k * STUD
+        till = till - SD.cylinder((x, H[1], Z3_P[0] - 1), (x, H[1], Z3_P[0] + STUD + 1), 2.45)
+    out.append(("키 손잡이", till))
+    return out
+
+
+ALLOWED3D = {("드럼 축", "드럼"), ("드럼 축", "손잡이 팔"), ("도르래 축 A", "도르래 A"), ("도르래 축 B", "도르래 B")}   # 축이 제 십자 구멍에
+
+
+def overlaps3d():
+    import solids as SD
+    sol = solids3d()
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a, b) in ALLOWED3D or (b, a) in ALLOWED3D:
+                continue
+            v, hit = SD.overlap(ma, mb)
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, len(sol)
+
 GUIDE = dict(
     principle="손잡이로 드럼 축을 돌리면 드럼 꼭대기에서 양쪽으로 떠나는 밧줄 가운데 한쪽은 감기고 다른 쪽은 같은 길이만큼 풀려요. "
               "두 가닥은 안내 도르래를 돌아 키 손잡이 끝 양옆에 매여 있어서, 감기는 쪽으로 키 손잡이 끝이 끌려가요. 키는 키 축 건너편이라 반대쪽으로 꺾여요. 거꾸로 돌리면 모두 거꾸로예요.",
-    lego=[("frame11x15", 1, "갑판(책상에 눕힘)"), ("beam11", 3, "드럼 받침 들보 2 + 키 손잡이 1"), ("pin", 4, "들보 고정"),
-          ("perp_red22", 2, "드럼 축 받침"), ("axle2", 2, "직각 이음 세로축"), ("axle7", 1, "드럼 축"),
-          ("axle5", 3, "도르래 축 2·키 축 1"), ("bush", 7, "띄우개"), ("half_bush", 8, "축 끝·띄우개"),
+    lego=[("frame11x15", 1, "갑판(책상에 눕힘)"), ("beam11", 3, "드럼 받침 들보 2 + 키 손잡이 1"), ("pin", 6, "들보 고정 4 · 키 받침 2"),
+          ("beam3_yellow", 1, "키 받침"), ("perp_red22", 2, "드럼 축 받침"), ("axle2", 2, "직각 이음 세로축"), ("axle8", 1, "드럼 축"),
+          ("axle5", 2, "도르래 축"), ("axle4", 1, "키 축"), ("bush", 7, "띄우개"), ("half_bush", 8, "축 끝·띄우개"),
           ("beam2", 1, "손잡이 팔"), ("pin3", 1, "손잡이")],
     buy=[("끈(지름 약 1 mm)", "45 cm")],
     steps=[
-        "11×15 틀(하늘색)을 책상에 눕혀 갑판으로 써요(긴 변이 좌우). 11칸 빔(자홍) 두 개를 틀 위에 앞뒤로 가로질러 긴 변 3번·8번 구멍에 대고 양 끝을 핀으로 고정해요.",
-        "드럼 축 받침: 두 들보의 5번 구멍(앞에서 다섯째)에 2칸 축(빨강)을 세워 꽂고, 그 위에 직각 이음 3칸(빨강)을 가운데 십자 구멍으로 끼워요. 이음 끝 핀 구멍이 들보 6번 구멍 위(가운데 줄)에 오고 좌우를 보게 해요.",
-        "드럼 축(7칸): 2칸 빔(손잡이 팔) → 왼쪽 직각 이음 → 부시 → 반 부시 → 드럼(출력) → 반 부시 → 오른쪽 직각 이음. 손잡이 팔 둥근 구멍에 3칸 핀 = 손잡이.",
-        "안내 도르래: 긴 변 7번 구멍(앞·뒤)에 5칸 축을 세워 부시 2 → 반 부시 → 901 작은 도르래 → 반 부시. 키 축: 오른쪽 짧은 변 6번(가운데)에 5칸 축, 부시 2 → 반 부시 → 11칸 빔(키 손잡이)의 8번 구멍 → 반 부시. 빔 1~7번이 왼쪽(드럼 쪽), 9~11번이 키 쪽이에요.",
+        "11×15 틀(하늘색)을 책상에 눕혀 갑판으로 써요(긴 변이 좌우). 네 변 모두 홀수 번 구멍만 위아래로 뚫려 있어요. 11칸 빔(자홍) 두 개를 틀 위에 앞뒤로 가로질러 긴 변 3번·9번 구멍에 대고 양 끝을 핀으로 고정해요.",
+        "드럼 축 받침: 두 들보의 5번 구멍(앞에서 다섯째)에 2칸 축(빨강)을 세워 꽂고, 직각 이음 3칸(빨강)의 끝 십자 구멍을 그 위에 끼워요. 이음이 뒤로 뻗어 가운데 핀 구멍이 들보 6번 구멍 위에 오고 좌우로 뚫려 있게 해요.",
+        "드럼 축(8칸): 2칸 빔(손잡이 팔) → 왼쪽 직각 이음 → 부시 → 반 부시 → 드럼(출력) → 반 부시 → 부시 → 오른쪽 직각 이음. 손잡이 팔 둥근 구멍에 3칸 핀 = 손잡이.",
+        "안내 도르래: 긴 변 7번 구멍(앞·뒤)에 5칸 축을 세워 부시 2 → 반 부시 → 901 작은 도르래 → 반 부시. 키 축: 오른쪽 짧은 변 5번·7번에 핀으로 3칸 빔(노랑, 키 받침)을 얹고, 그 가운데 구멍에 4칸 축을 세워 부시 → 반 부시 → 11칸 빔(키 손잡이)의 8번 구멍 → 반 부시. 빔 1~7번이 왼쪽(드럼 쪽), 9~11번이 키 쪽이에요.",
         "끈 가운데를 드럼에 두 바퀴 감고(한 끝은 드럼 꼭대기에서 뒤로, 다른 끝은 앞으로 떠나게), 뒤 끝은 위 도르래 왼쪽 → 바깥 → 오른쪽으로 돌려 키 손잡이 1번 구멍 뒤쪽 옆에, 앞 끝은 아래 도르래를 같은 식으로 돌려 1번 구멍 앞쪽 옆에 팽팽하게 매요. 손잡이를 돌려 키 손잡이가 움직이는 것을 봐요.",
     ],
     ask=["손잡이를 한쪽으로 돌릴 때 위 가닥과 아래 가닥은 각각 감길까요, 풀릴까요? 길이는 얼마나 달라질까요?",
@@ -240,16 +359,22 @@ def plan(f, psi, title, tags=True):
         f.lego(g, "beam11", 0.75)
         for v in (0, 80):
             f.pin(u, v, "pin")
-        g2, _ = beam(3, u, BLK_V - STUD, 90)
+        g2, _ = beam(3, u, BLK_V, 90)
         f.lego(g2.buffer(0.01), "perp_red22", 0.9)
         f.axle(u, BLK_V, 0, key="axle2")
     # 드럼 축
-    f.lego(box(SH_U0, SH_V - 1.2, SH_U0 + 7 * STUD, SH_V + 1.2), "axle7", 0.8, 0.7)
+    f.lego(box(SH_U0, SH_V - 1.2, SH_U0 + SH_LEN, SH_V + 1.2), "axle8", 0.8, 0.7)
     for nm in ("부시", "반 부시"):
         u0, u1 = stack_at(nm)
         f.lego(box(u0, SH_V - 3.6, u1, SH_V + 3.6), "bush" if nm == "부시" else "half_bush", 0.9, 0.8)
     u1b = DRUM_U[1]
     f.lego(box(u1b, SH_V - 3.6, u1b + 4, SH_V + 3.6), "half_bush", 0.9, 0.8)
+    a2, b2 = stack_at("부시 2")
+    f.lego(box(a2, SH_V - 3.6, b2, SH_V + 3.6), "bush", 0.9, 0.8)
+    gk, _ = beam(3, H[0], KEY_PINS[0], 90)
+    f.lego(gk, "beam3_yellow", 0.85)
+    for v in KEY_PINS:
+        f.pin(H[0], v, "pin")
     f.printed(box(DRUM_U[0], SH_V - DR_OUT, DRUM_U[1], SH_V + DR_OUT), 0.95)
     f.path(box(FLOOR_U[0], SH_V - DR_CORE, FLOOR_U[1], SH_V + DR_CORE), "#fde7d1", LC.PRINT_STROKE, 0.6)
     for k in range(TURNS + 1):
@@ -293,7 +418,7 @@ def elevation(f, title):
     for u in CB_U:
         f.lego(box(u - 3.6, FT, u + 3.6, CB_TOP), "beam11", 0.8, 0.8)
         f.lego(box(u - 3.6, CB_TOP, u + 3.6, CB_TOP + T), "perp_red22", 0.9, 0.8)
-    f.lego(box(SH_U0, AX_Z - 1.2, SH_U0 + 7 * STUD, AX_Z + 1.2), "axle7", 0.7, 0.7)
+    f.lego(box(SH_U0, AX_Z - 1.2, SH_U0 + SH_LEN, AX_Z + 1.2), "axle8", 0.7, 0.7)
     prof = drum_profile()
     for sgn in (1, -1):
         g = Polygon([(DRUM_U[0] + y, AX_Z + sgn * x) for x, y in prof.exterior.coords])
@@ -305,13 +430,16 @@ def elevation(f, title):
         a, b = stack_at(nm)
         f.lego(box(a, AX_Z - 3.6, b, AX_Z + 3.6), "bush" if nm == "부시" else "half_bush", 0.9, 0.8)
     f.lego(box(DRUM_U[1], AX_Z - 3.6, DRUM_U[1] + 4, AX_Z + 3.6), "half_bush", 0.9, 0.8)
+    a2, b2 = stack_at("부시 2")
+    f.lego(box(a2, AX_Z - 3.6, b2, AX_Z + 3.6), "bush", 0.9, 0.8)
     f.lego(box(H[0] - TL - 3.6, PZ[0], H[0] + 3 * STUD + 3.6, PZ[1]), "beam11", 0.6, 0.8)
     f.printed(box(B[0] - 8, PZ[0], B[0] + 8, PZ[1]), 0.9)
     f.lego(box(B[0] - 1.2, 0, B[0] + 1.2, 40), "axle5", 0.6, 0.6)
     for z0, w, k in ((FT, 8, "bush"), (FT + 8, 8, "bush"), (FT + 16, 4, "half_bush"), (PZ[1], 4, "half_bush")):
         f.lego(box(B[0] - 3.6, z0, B[0] + 3.6, z0 + w), k, 0.9, 0.8)
-        f.lego(box(H[0] - 3.6, z0, H[0] + 3.6, z0 + w), k, 0.9, 0.8)
-    f.lego(box(H[0] - 1.2, 0, H[0] + 1.2, 40), "axle5", 0.6, 0.6)
+        f.lego(box(H[0] - 3.6, z0, H[0] + 3.6, z0 + w), "beam3_yellow" if z0 == FT else k, 0.9, 0.8)
+    f.lego(box(H[0] - 1.2, FT, H[0] + 1.2, FT + 32), "axle4", 0.6, 0.6)
+    f.text(H[0] + 6, FT + 3, "키 받침(3칸 빔)", "s", "start")
     f.line(U_DN, ZRP, B[0] + 30, ZRP, "dim", extra=f' style="stroke:{ROPE_COL};stroke-width:1.6"')
     f.text(B[0] + 32, ZRP - 1.5, f"줄 면 {ZRP:.1f}", "s", "start")
     f.text(sum(DRUM_U) / 2, -7, f"드럼 축 높이 {AX_Z:.1f}", "s")
@@ -353,8 +481,8 @@ def draw():
     f.at(505, 400, 2.75)
     plan(f, PSI_MAX, f"손잡이 +{PSI_MAX:.0f}° → 키 손잡이 {phi_of(PSI_MAX):+.1f}°", tags=False)
     y = para(f, 20, 510, [
-        "숫자는 틀 구멍 번호(아래 긴 변 1~15, 오른쪽 짧은 변 1~11)예요. 들보는 긴 변 3번·8번, 안내 도르래는 긴 변 7번(앞·뒤), 키 축은 짧은 변 6번.",
-        f"드럼 축 받침: 들보 5번 구멍에 세운 2칸 축 위 직각 이음의 끝 핀 구멍(들보 6번 위, 높이 {AX_Z:.1f}).",
+        "숫자는 틀 구멍 번호(아래 긴 변 1~15, 오른쪽 짧은 변 1~11)예요. 홀수 번만 위아래로 뚫린 구멍이라 들보는 긴 변 3번·9번, 안내 도르래는 긴 변 7번(앞·뒤), 키 축은 짧은 변 5·7번에 얹은 3칸 빔의 가운데 구멍.",
+        f"드럼 축 받침: 들보 5번 구멍에 세운 2칸 축에 직각 이음의 끝 십자 구멍, 드럼 축은 이음의 가운데 핀 구멍(들보 6번 위, 높이 {AX_Z:.1f}).",
         "손잡이를 + 쪽으로 돌리면 위(뒤) 가닥이 감기고 아래(앞) 가닥이 풀려 키 손잡이 끝이 뒤로 끌려가요. 빨간 띠(9~11번)는 키가 향하는 쪽이에요 — 손잡이 끝과 반대로 꺾여요.",
         "끈 길이: " + rows["끈 길이"][2] + ".",
     ], 900)
@@ -385,6 +513,7 @@ def check():
                 amin = min(amin, seg_dist(s[0], s[1], H) - 3.6 - ROPE_R)
     # 드럼 축 위 차례
     ax_len = sum(w for _, w in STACK_U)
+    bad3, worst3, n3 = overlaps3d()
     blk_in = all(abs(u - CB_U[i]) < T / 2 + 1e-9 for i, u in enumerate((sum(stack_at("직각 이음 1")) / 2, sum(stack_at("직각 이음 2")) / 2)))
     # 높이 맞춤
     pz_mid = (PZ[0] + PZ[1]) / 2
@@ -394,10 +523,13 @@ def check():
     tip_sweep = min(math.dist(knots(ph)[2], (CB_U[1], BLK_V)) for ph in phis) - 3.6 - 2.4
     wall_core = DR_CORE - math.hypot(P.AX_LEN / 2, P.AX_W / 2)
     on_grid = all(abs(v / STUD - round(v / STUD)) < 1e-9 for v in (*A, *B, *H, *CB_U, BLK_V, SH_V))
-    used = dict(frame11x15=1, beam11=3, pin=4, perp_red22=2, axle2=2, axle7=1, axle5=3, bush=7, half_bush=8, beam2=1, pin3=1)
+    used = {k: n for k, n, *_ in GUIDE["lego"]}
     over = [k for k, n in used.items() if n > LC.LEGO[k][2]]
     L_rope = S0 + 2 * math.pi * RD * TURNS
     return [
+        FRAME.check_row(inserts()),     # 세로로 꽂는 축·핀은 위아래로 뚫린 구멍(홀수 번)에만(holes.py)
+        ("레고·출력 부품끼리 겹치지 않음(입체, 손잡이 0° 자세)", not bad3,
+         "; ".join(bad3[:6]) if bad3 else f"입체 {n3}개 짝마다 겹친 부피 최대 {worst3:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
         ("손잡이 각 → 키 각", abs(abs(phis[-1]) - 15) < 1.5 and all(a > b for a, b in zip(phis, phis[1:])),
          f"손잡이 ±{PSI_MAX:.0f}° 에 키 손잡이 {phis[-1]:+.1f}° / {phis[0]:+.1f}°(매듭 끝 움직임 ±{abs(tip1[1] - tip0[1]):.1f} mm), 감는 길이 = 푸는 길이 = 줄 반지름 {RD:.1f} × 각"),
         ("감기는 쪽으로 끌려감", ku1[1] > ku0[1] and phis[-1] < 0, "손잡이 + → 위 가닥 감김 → 위 매듭이 위 도르래 쪽(+v)으로 → 키 쪽(9~11번)은 −v 로 꺾임"),
@@ -407,11 +539,11 @@ def check():
         ("가닥이 드럼에 들어가는 각", max(sl_up, sl_dn) <= 5, f"위 가닥 {sl_up:.1f}°, 아래 가닥 {sl_dn:.1f}°(두 바퀴 감아 떠나는 자리가 {U_UP - U_DN:.0f} mm 떨어짐, 드럼 턱 사이 바닥 {DR_W:.1f} mm 안)"),
         ("모든 줄이 한 수평면", abs(pz_mid - ZRP) < 1e-6, f"드럼 꼭대기 {AX_Z:.1f} + {RD:.1f} = {ZRP:.1f}, 도르래·키 손잡이 가운데 {FT:.1f} + 부시 16 + 반 부시 4 + {T / 2:.1f} = {pz_mid:.1f}"),
         ("줄이 다른 도르래·키 축에 닿지 않음", rmin >= 1.0 and amin >= 1.0, f"다른 도르래까지 {rmin:.1f} mm, 키 축(부시)까지 {amin:.1f} mm"),
-        ("드럼 축 7칸 길이와 받침 자리", ax_len <= 7 * STUD and blk_in, f"{' + '.join(f'{w:g}' for _, w in STACK_U)} = {ax_len:.1f} ≤ 56, 직각 이음 가운데가 들보 u {CB_U[0]:.0f}·{CB_U[1]:.0f} 위"),
+        ("드럼 축 8칸 길이와 받침 자리", ax_len <= SH_LEN and blk_in, f"{' + '.join(f'{w:g}' for _, w in STACK_U)} = {ax_len:.1f} ≤ {SH_LEN:.0f}, 직각 이음 가운데가 들보 u {CB_U[0]:.0f}·{CB_U[1]:.0f} 위"),
         ("손잡이·드럼이 갑판에 닿지 않음", crank_low > FT and drum_low > 0, f"손잡이 팔 가장 낮은 곳 {crank_low:.1f} > 틀 윗면 {FT:.1f}(팔은 틀 안쪽 빈칸 위), 드럼 턱 아래 {drum_low:.1f} > 책상 0(틀 빈칸)"),
         ("키 손잡이가 드럼 받침에 닿지 않음", tiller_clear >= 3.0, f"키 손잡이 아랫면 {PZ[0]:.1f} − 직각 이음 윗면 {CB_TOP + T:.1f} = {tiller_clear:.1f} mm(키 손잡이 끝이 오른쪽 받침 위를 지나가도 닿지 않음, 2칸 축은 이음 윗면에서 끝)"),
         ("드럼 살 두께", wall_core >= 2.0 and DR_LIP >= 2.0, f"바닥 반지름 {DR_CORE:.1f} − 십자 구멍 끝 {math.hypot(P.AX_LEN / 2, P.AX_W / 2):.2f} = {wall_core:.1f} mm, 턱 테 {DR_LIP:.1f} mm, 턱 아래 45°(세워 뽑기)"),
         ("끈 길이", L_rope < 450, f"드럼 밖 {S0:.0f} + 드럼에 두 바퀴 {2 * math.pi * RD * TURNS:.0f} = {L_rope:.0f} mm + 매듭 → 45 cm"),
-        ("축 자리가 레고 구멍 위", on_grid, f"도르래 A {A}·B {B}(긴 변 7번), 키 축 {H}(짧은 변 6번), 들보 u {CB_U}, 직각 이음 세로축 v {BLK_V:.0f}, 드럼 축 v {SH_V:.0f}(들보 6번 위)"),
+        ("축 자리가 레고 구멍 위", on_grid, f"도르래 A {A}·B {B}(긴 변 7번), 키 축 {H}(짧은 변 5·7번에 얹은 키 받침 3칸 빔 가운데), 들보 u {CB_U}(긴 변 3·9번), 직각 이음 십자 구멍 v {BLK_V:.0f}, 드럼 축 v {SH_V:.0f}(들보 6번 위)"),
         ("상자 수량 안", not over, ", ".join(f"{k} {n}/{LC.LEGO[k][2]}" for k, n in used.items())),
     ]

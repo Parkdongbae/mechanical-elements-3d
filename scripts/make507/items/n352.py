@@ -4,13 +4,16 @@
 # 두 가닥이 나눠 가지므로 추는 약 π(R − r) 오른다(V 가 비스듬한 만큼 조금 더, 끝으로 갈수록 V 가 펴져 더 빨라짐).
 # 설계표: docs/mm507-sheets/352.md (A 자 틀, 고정 도르래 둘 같은 높이, 움직도르래는 두 세로 가닥 가운데, 줄 한 면)
 # 출력: 352-drum(굵은 통·가는 통 한 몸, 바닥이 판판해 줄이 한 겹으로 감김 — 129 통과 같은 꼴, 지름만 다름).
-# 높은 받침(11×15 틀 두 층, 윗 들보 232). 통 축은 아래 틀 바깥 면에 핀으로 댄 11칸 빔(왼변·오른변 6번 높이)의 6번 구멍(40, 40).
-# 고정 도르래는 901 큰 것 둘(윗 들보, 틀 윗변 2·10번), 움직도르래는 901 작은 것. 도르래·V 가닥은 모두 들보 가운데 면(z 19.7).
+# 높은 받침(11×15 틀 두 층, 윗 들보 232). 통 축은 아래 틀 바깥 면에 핀으로 댄 11칸 빔(왼변·오른변 5번 높이)의 6번 구멍(40, 32).
+# 고정 도르래는 901 큰 것 둘(윗 들보, 틀 윗변 3·9번), 움직도르래는 901 작은 것. 도르래·V 가닥은 모두 들보 가운데 면(z 19.9).
+# 틀 구멍(Studio 자료 39790): 네 변 홀수 번만 앞뒤로 뚫리고 짝수 번은 옆 구멍이라, 전에 쓰던 왼변·오른변 6번(11칸 빔 핀)·윗변 2·10번(고정 도르래 축)을
+#   5번·3·9번으로 옮겼다(통 축 8 mm 내림, 두 고정 도르래 16 mm 씩 안으로). 5칸 빔 핀도 홀수 번(아래 틀 13·15번, 위 틀 1번)만 써서 빔마다 3개.
 # 통에서 오르는 두 가닥만 통의 홈 자리(앞·뒤)에서 그 면으로 몇 도 비스듬히 들어간다(검사 숫자).
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -107,12 +110,12 @@ PITCH = 1.1
 GAP = 40.0
 TOP = 29 * STUD                                   # 윗 들보 구멍 높이 232(틀 두 층)
 BEAM_X0 = -16.0                                   # 윗 들보 1번 구멍 x
-AX = (40.0, 5 * STUD)                             # 통 축: 아래 틀 바깥 면 11칸 빔 6번 구멍(틀 왼변·오른변 6번 높이)
+AX = (40.0, 4 * STUD)                             # 통 축: 아래 틀 바깥 면 11칸 빔 6번 구멍(틀 왼변·오른변 5번 높이)
 PB = CM.PUL_R["big"] - CM.PUL_DEPTH + ROPE_R     # 고정 도르래(901 큰 것) 줄 반지름 14.8
 PBO = CM.PUL_R["big"]
 PS = CM.PUL_R["small"] - CM.PUL_DEPTH + ROPE_R   # 움직도르래(901 작은 것) 6.8
 PSO = CM.PUL_R["small"]
-XL, XR = 8.0, 72.0                                # 고정 도르래: 틀 윗변 2·10번(들보 5·13번)
+XL, XR = 16.0, 64.0                               # 고정 도르래: 틀 윗변 3·9번(들보 5·11번)
 LIP, FL = 2.0, 2.0
 H_DRUM = 23.6
 W = (H_DRUM - 3 * LIP - 2 * FL) / 2               # 6.8
@@ -122,8 +125,8 @@ R_BIG, R_SMALL = 17.5, 12.5                       # 줄 가운데 반지름(R �
 DIFF = R_BIG - R_SMALL
 RB0, RS0 = R_BIG - ROPE_R, R_SMALL - ROPE_R
 RF_B, RF_S = RB0 + FL, RS0 + FL
-Z_DRUM = -T + 2 * 8.0                             # 통 앞면 z(앞 11칸 빔 안쪽 면 −7.8 에서 부시 둘)
-ZP = 8.0 + T + T / 2                              # 도르래·V 가닥 면(윗 들보 가운데) 19.7
+Z_DRUM = -8.0 + 2 * 8.0                           # 통 앞면 z(앞 11칸 빔 안쪽 면 −8 에서 부시 둘)
+ZP = 8.0 + 8.0 + T / 2                            # 도르래·V 가닥 면(앞 들보 뒤, 도르래 가운데) 19.9
 HOOK = 2 * STUD
 WEIGHT_H, WEIGHT_D = 38.0, 20.0
 TABLE = -3.6
@@ -226,15 +229,15 @@ def v_angle(ym):
 GUIDE = dict(
     principle="129 처럼 한 축에 굵은 통과 가는 통이 있고 줄 두 끝을 서로 반대로 감았어요. 이번에는 통을 아래에 두고, 줄을 위의 고정 도르래 둘에 걸쳐 가운데 움직도르래(추)를 V 자로 매달아요. "
               f"손잡이 한 바퀴에 굵은 통은 큰 둘레만큼 감고 가는 통은 작은 둘레만큼 풀어서, V 부분이 둘레 차만큼 짧아지고 추는 그 절반쯤(약 {math.pi * DIFF:.0f} mm) 올라요.",
-    lego=[("frame11x15", 4, "받침(두 층으로 세움)"), ("beam5", 4, "아래·위 틀 잇기(세로)"), ("pin", 20, "틀 잇는 5칸 빔 16 + 11칸 빔 4"), ("beam15", 2, "윗 들보(앞·뒤)"),
+    lego=[("frame11x15", 4, "받침(두 층으로 세움)"), ("beam5", 4, "아래·위 틀 잇기(세로)"), ("pin", 16, "틀 잇는 5칸 빔 12 + 11칸 빔 4"), ("beam15", 2, "윗 들보(앞·뒤)"),
           ("axle9", 2, "두 틀 아래 잇기"), ("beam11", 2, "통 축 받침(아래 틀 바깥 면)"), ("axle11", 1, "통 축"), ("axle8", 2, "고정 도르래 축"),
           ("bush", 12, "통 띄우개 4 + 들보 띄우개 4 + 아래 축 바깥 4"), ("half_bush", 6, "통 축 양 끝 2 + 8칸 축 양 끝 4"),
           ("beam2", 1, "손잡이 팔"), ("pin3", 1, "손잡이"), ("beam3_yellow", 2, "움직도르래 걸이(앞·뒤)"), ("axle3", 2, "움직도르래 축·추 거는 축")],
     buy=[("끈(지름 약 1 mm)", "1.5 m"), ("50 g 고리 추", "1개")],
     steps=[
-        "높은 받침: 11×15 틀(하늘색) 두 개를 위아래로 세워 바깥 면 왼변·오른변에 5칸 빔(자홍)을 세로로 대고 핀 4개씩으로 이어요. 하나 더 만들어 40 mm 떨어지게 마주 세우고 아랫변 1번·11번을 9칸 축(연회색)으로 이어요(바깥에 부시).",
-        "통 받침: 11칸 빔(자홍)을 아래 틀 바깥 면에 가로로 대고 1번·11번 구멍을 틀 왼변·오른변 6번에 핀으로 꽂아요(앞·뒤 둘). 11칸 축(노랑)을 반 부시 → 2칸 빔(손잡이 팔) → 앞 11칸 빔 6번 → 부시 2 → 출력한 통(굵은 쪽이 앞) → 부시 2 → 뒤 11칸 빔 6번 → 반 부시 차례로 꿰어요. 2칸 빔 둥근 구멍에 3칸 핀 = 손잡이.",
-        "윗 들보: 15칸 빔(검정) 두 개를 두 위 틀 사이 윗변 높이에 넣고(빔 3번 = 틀 윗변 1번), 빔 5번·13번(틀 2·10번)에 8칸 축을 반 부시 → 틀 → 부시 → 빔 → 901 큰 도르래 → 빔 → 부시 → 틀 → 반 부시로 꽂아요.",
+        "높은 받침: 11×15 틀(하늘색) 두 개를 위아래로 세워 바깥 면 왼변·오른변에 5칸 빔(자홍)을 세로로 대고 핀 3개씩으로 이어요(아래 틀 왼변·오른변 13번·15번, 위 틀 1번 — 앞뒤로 뚫린 구멍. 짝수 번은 옆으로 뚫린 구멍이라 쓰지 않아요). 하나 더 만들어 40 mm 떨어지게 마주 세우고 아랫변 1번·11번을 9칸 축(연회색)으로 이어요(바깥에 부시).",
+        "통 받침: 11칸 빔(자홍)을 아래 틀 바깥 면에 가로로 대고 1번·11번 구멍을 틀 왼변·오른변 5번(앞뒤로 뚫린 구멍)에 핀으로 꽂아요(앞·뒤 둘). 11칸 축(노랑)을 반 부시 → 2칸 빔(손잡이 팔) → 앞 11칸 빔 6번 → 부시 2 → 출력한 통(굵은 쪽이 앞) → 부시 2 → 뒤 11칸 빔 6번 → 반 부시 차례로 꿰어요. 2칸 빔 둥근 구멍에 3칸 핀 = 손잡이.",
+        "윗 들보: 15칸 빔(검정) 두 개를 두 위 틀 사이 윗변 높이에 넣고(빔 3번 = 틀 윗변 1번), 빔 5번·11번(틀 윗변 3·9번)에 8칸 축을 반 부시 → 틀 → 부시 → 빔 → 901 큰 도르래 → 빔 → 부시 → 틀 → 반 부시로 꽂아요.",
         f"줄 한 끝을 굵은 통 앞 테 홈에 꿰어 매듭을 걸고 앞 테 쪽에서 한 바퀴 감아(앞에서 볼 때 통 왼쪽으로 올라가게) 왼쪽 고정 도르래 바깥(왼쪽)으로 올려 위를 넘겨요. 움직도르래(3칸 빔 두 개 사이 1번 구멍에 901 작은 도르래, 3번 구멍에 추 거는 축) 밑을 지나 오른쪽 고정 도르래 안쪽으로 올려 위를 넘기고 바깥(오른쪽)으로 내려요.",
         f"다른 끝은 가는 통 뒤 테 홈에 매듭을 걸고 뒤 테 쪽부터 앞으로 {1 + N_TURN:.0f} 바퀴 나란히 감아(통 오른쪽으로 내려오게) 길이를 맞춰요. 추 바닥이 통 바로 위에 오게 하고 50 g 추를 건 뒤, 손잡이를 시계 방향으로 한 바퀴씩 돌리며 추가 오르는 길이를 재요.",
     ],
@@ -248,6 +251,164 @@ GUIDE = dict(
               "판화는 줄 전체를 비스듬한 면에 두지만, 여기는 도르래 셋과 V 가닥을 들보 가운데 한 면에 두고, 통에서 오르는 두 가닥만 그 면으로 몇 도 비스듬히 들어가요(검사 숫자).",
               "판화의 십자 손잡이 막대 대신 2칸 빔 손잡이를 달았어요. 손을 놓으면 추가 통을 거꾸로 돌려 내려와요."],
 )
+
+
+# ═════════════ 조립 자리(입체·단계 그림용) ═════════════
+# 틀 좌표 mm: x 오른쪽(= 위 그림 x), y 뒤(앞 = −y, = 위 글의 「앞뒤 z」), z 위(= 위 그림 y).
+# 앞 받침 틀 [y −8, 0], 뒤 받침 틀 [y GAP, GAP + 8]. 아래 틀 구멍 z 0~112, 위 틀 z 120~232. 구멍 (0, 0) = 왼쪽 아래.
+# 두 받침을 축으로 이어 앞뒤 72 mm(5칸 빔 바깥 면 사이)로 서므로 발은 달지 않는다.
+FRAMES = [HOL.Frame("frame11x15", at=(0.0, yc, z0), i="+x", j="+z") for yc in (-4.0, GAP + 4.0) for z0 in (0.0, 15 * STUD)]
+FRAME = FRAMES[0]
+FR_NAME = ["앞 아래", "앞 위", "뒤 아래", "뒤 위"]
+LINK_Z = (12 * STUD, 14 * STUD, 15 * STUD)   # 5칸 빔 핀 높이 96·112·120(아래 틀 13·15번, 위 틀 1번)
+OUT_Y = (-12.0, GAP + 12.0)             # 틀 바깥 면에 댄 빔(5칸·11칸) 가운데 y
+AX9_Y = (-16.0, GAP + 16.0)             # 아래 잇는 9칸 축(바깥에 부시)
+AX11_Y = (-28.0, GAP + 20.0)            # 통 축 11칸: 반 부시 앞 ~ 뒤 반 부시 뒤
+AX8_Y = (-12.0, GAP + 12.0)             # 고정 도르래 8칸 축
+Y_DRUM = (Z_DRUM, Z_DRUM + H_DRUM)      # 통 [8, 31.6]
+DRUM_SP = [(-8.0, 0.0), (0.0, 8.0), (GAP - 8.0, GAP), (GAP, GAP + 8.0)]   # 통 앞뒤 부시 2개씩
+TOP_BEAM_Y = (12.0, ZP + T / 2 + 4.0)   # 윗 들보 가운데 y 12·27.8(사이에 도르래 [16, 23.8])
+Y_PUL = (ZP - T / 2, ZP + T / 2)
+ARM_Y = -20.0                           # 손잡이 2칸 빔 [−24, −16]
+SHOW_K = 2.0                            # 그림 자세: 손잡이 2 바퀴(추가 가운데쯤)
+
+
+def _front(m, cx, cz, y_back):
+    """평면 모양(제 x, y, 두께 z 0~)을 앞에서 보이게 세움: 제 (u, v, w) → (cx + u, y_back − w, cz + v) (돌림, 거울 아님)"""
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (cx, y_back, cz)))
+
+
+def pulley_at(kind, c):
+    return _front(CM.pulley(kind), c[0], c[1], Y_PUL[1])
+
+
+def drum_at():
+    """굵은 쪽(뽑을 때 바닥)이 앞: 제 (u, v, w) → (40 − u, Z_DRUM + w, 32 + v) (돌림)"""
+    return drum_solid().transform(CM.mat([[-1, 0, 0], [0, 0, 1], [0, 1, 0]], (AX[0], Z_DRUM, AX[1])))
+
+
+def rope3d(k=SHOW_K):
+    """줄: 굵은 통에 감긴 바퀴 → 왼 고정 → 움직 → 오른 고정 → 가는 통에 감긴 바퀴(통 가닥만 통 홈 자리에서 도르래 면으로 비스듬)"""
+    ym = y_m_of(k)
+    r = path(ym)
+    zb, zs = strand_z(k)
+    pts = r["pts"]
+    p0, p1 = pts[0], pts[-1]
+    a0 = math.atan2(p0[1] - AX[1], p0[0] - AX[0])
+    a1 = math.atan2(p1[1] - AX[1], p1[0] - AX[0])
+    nb, ns = 1 + k, 1 + N_TURN - k
+    out = []
+    n = int(nb * 24)
+    for i in range(n + 1):        # 굵은 통: 앞쪽(테 쪽)에서 감겨 와 a0 에서 떠남(시계 방향으로 감김)
+        t = 1 - i / n
+        a = a0 + 2 * math.pi * nb * t
+        out.append((AX[0] + RB0 * math.cos(a), zb - PITCH * nb * t, AX[1] + RB0 * math.sin(a)))
+    out += [(x, ZP, z) for x, z in pts[1:-1]]
+    n = int(ns * 24)
+    for i in range(n + 1):        # 가는 통: a1 에 닿아 뒤쪽(테 쪽)으로 감겨 감
+        t = i / n
+        a = a1 - 2 * math.pi * ns * t
+        out.append((AX[0] + RS0 * math.cos(a), zs + PITCH * ns * t * 0.98, AX[1] + RS0 * math.sin(a)))
+    clean = [out[0]]
+    for q in out[1:]:
+        if math.dist(q, clean[-1]) > 0.05:
+            clean.append(q)
+    return clean
+
+
+def inserts(F):
+    k = FRAMES.index(F)
+    if k in (0, 2):
+        return ([(f"5칸 빔 핀 {s} {n}번", (s, n), "y") for s in ("왼변", "오른변") for n in (13, 15)] +
+                [(f"아래 9칸 축 {n}번", ("아랫변", n), "y") for n in (1, 11)] +
+                [(f"통 받침 11칸 빔 핀 {s} 5번", (s, 5), "y") for s in ("왼변", "오른변")])
+    return ([(f"5칸 빔 핀 {s} 1번", (s, 1), "y") for s in ("왼변", "오른변")] +
+            [(f"고정 도르래 8칸 축 윗변 {n}번", ("윗변", n), "y") for n in (3, 9)])
+
+
+def _beam_solid(p0, p1, hole):
+    """곧은 빔(끝 구멍 p0·p1), 구멍 축 hole — 빔 길이 방향은 구멍 축에 직각인 아무 방향"""
+    import numpy as np
+    import solids as SD
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+    Lb = float(np.linalg.norm(p1 - p0))
+    e = (p1 - p0) / Lb
+    h = HOL.vec(hole)
+    s = np.cross(h, e)
+    m = SD.box((-3.6, -3.6, -4.0), (Lb + 3.6, 3.6, 4.0))
+    for j in range(int(round(Lb / STUD)) + 1):
+        m = m - SD.cylinder((STUD * j, 0, -5), (STUD * j, 0, 5), 2.45, 24)
+    R = np.column_stack([e, s, h])
+    return m.transform([[*R[i], float(p0[i])] for i in range(3)])
+
+
+def solids_at(k=SHOW_K):
+    import solids as SD
+    out = [(f"틀 {FR_NAME[i]}", SD.frame(F)) for i, F in enumerate(FRAMES)]
+    for y in OUT_Y:
+        for x in (0.0, 80.0):
+            out.append((f"5칸 빔 x{x:.0f} y{y:.0f}", _beam_solid((x, y, 96.0), (x, y, 128.0), "y")))
+            out += [(f"5칸 빔 핀 x{x:.0f} y{y:.0f} z{z:.0f}", SD.cylinder((x, y - 8, z), (x, y + 8, z), 2.4)) for z in LINK_Z]
+            out.append((f"11칸 빔 핀 x{x:.0f} y{y:.0f}", SD.cylinder((x, y - 8, AX[1]), (x, y + 8, AX[1]), 2.4)))
+        out.append((f"통 받침 11칸 빔 y{y:.0f}", _beam_solid((0.0, y, AX[1]), (80.0, y, AX[1]), "y")))
+    for x in (0.0, 80.0):
+        out.append((f"아래 9칸 축 x{x:.0f}", SD.axle((x, AX9_Y[0], 0), (x, AX9_Y[1], 0))))
+        out += [(f"아래 축 부시 x{x:.0f} y{y:.0f}", SD.tube((x, y, 0), (x, y + 8, 0), 3.6)) for y in (-16.0, GAP + 8.0)]
+    out += [("통 축", SD.axle((AX[0], AX11_Y[0], AX[1]), (AX[0], AX11_Y[1], AX[1]))), ("통", drum_at())]
+    out += [(f"통 부시 y{a:.0f}", SD.tube((AX[0], a, AX[1]), (AX[0], b, AX[1]), 3.6)) for a, b in DRUM_SP]
+    out += [(f"통 축 반 부시 y{a:.0f}", SD.tube((AX[0], a, AX[1]), (AX[0], a + 4, AX[1]), 3.6)) for a in (AX11_Y[0], AX11_Y[1] - 4)]
+    out += [("손잡이 2칸 빔", _beam_solid((AX[0], ARM_Y, AX[1]), (AX[0], ARM_Y, AX[1] - STUD), "y")),
+            ("손잡이 3칸 핀", SD.cylinder((AX[0], -16.0, AX[1] - STUD), (AX[0], -40.0, AX[1] - STUD), 2.4))]
+    for y in TOP_BEAM_Y:
+        out.append((f"윗 들보 y{y:.0f}", _beam_solid((BEAM_X0, y, TOP), (BEAM_X0 + 14 * STUD, y, TOP), "y")))
+    for x in (XL, XR):
+        out += [(f"8칸 축 x{x:.0f}", SD.axle((x, AX8_Y[0], TOP), (x, AX8_Y[1], TOP))), (f"고정 도르래 x{x:.0f}", pulley_at("big", (x, TOP)))]
+        out += [(f"들보 부시 x{x:.0f} y{a:.0f}", SD.tube((x, a, TOP), (x, a + 8, TOP), 3.6)) for a in (0.0, GAP - 8.0)]
+        out += [(f"8칸 축 반 부시 x{x:.0f} y{a:.0f}", SD.tube((x, a, TOP), (x, a + 4, TOP), 3.6)) for a in (AX8_Y[0], AX8_Y[1] - 4)]
+    ym = y_m_of(k)
+    out += [("움직도르래", pulley_at("small", (XM, ym))), ("움직도르래 축", SD.axle((XM, ZP - 12, ym), (XM, ZP + 12, ym))),
+            ("추 거는 축", SD.axle((XM, ZP - 12, ym - HOOK), (XM, ZP + 12, ym - HOOK)))]
+    out += [(f"걸이 3칸 빔 y{y:.0f}", _beam_solid((XM, y, ym), (XM, y, ym - HOOK), "y")) for y in TOP_BEAM_Y]
+    return out
+
+
+def _ok_pair(a, b):
+    """같은 축에 꿴 것(십자 구멍) — 겹침 검사에서 뺌"""
+    ok = [("통 축", "통"), ("통 축", "손잡이 2칸 빔"), ("움직도르래 축", "움직도르래")] + [(f"8칸 축 x{x:.0f}", f"고정 도르래 x{x:.0f}") for x in (XL, XR)]
+    return (a, b) in ok or (b, a) in ok
+
+
+def overlaps():
+    bad, worst, n = [], 0.0, 0
+    for j, k in enumerate((SHOW_K, 0.0, k_max())):
+        sol = solids_at(k)
+        mv_ = [s for s in sol if s[0].startswith(("움직", "추 거는", "걸이"))]
+        pairs = [(sol[a], sol[b]) for a in range(len(sol)) for b in range(a + 1, len(sol))] if j == 0 else \
+            [(m, s) for m in mv_ for s in sol if s not in mv_]
+        for (na, ma), (nb, mb) in pairs:
+            if _ok_pair(na, nb):
+                continue
+            v = (ma ^ mb).volume()
+            n += 1
+            worst = max(worst, v)
+            if v > 0.5:
+                bad.append(f"{na}↔{nb}(자세 {j + 1}) {v:.2f}")
+    return bad, worst, n
+
+
+@lru_cache(None)
+def stand_rows():
+    bad, worst, n = overlaps()
+    rows = [F.check_row(inserts(F), f"{FR_NAME[i]} 틀: 앞뒤로 꽂는 축·핀은 앞뒤로 뚫린 구멍에만") for i, F in enumerate(FRAMES)]
+    depth = (OUT_Y[1] + 4) - (OUT_Y[0] - 4)
+    return rows + [
+        ("레고·출력 부품끼리 겹치지 않음(입체, 세 자세)", not bad,
+         "; ".join(bad[:6]) if bad else f"짝 {n}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼, 같은 축에 꿴 것 뺌)"),
+        ("축 길이: 통 축 11칸·도르래 축 8칸·아래 9칸(부품 두께 합)", abs(AX11_Y[1] - AX11_Y[0] - 11 * STUD) < 1e-9 and abs(AX8_Y[1] - AX8_Y[0] - 8 * STUD) < 1e-9
+         and abs(AX9_Y[1] - AX9_Y[0] - 9 * STUD) < 1e-9 and Y_DRUM[1] <= DRUM_SP[2][0],
+         f"통 축 y {AX11_Y[0]:.0f}~{AX11_Y[1]:.0f}(통 {Y_DRUM[0]:.0f}~{Y_DRUM[1]:.1f}, 뒤 부시 {DRUM_SP[2][0]:.0f}~), 도르래 축 y {AX8_Y[0]:.0f}~{AX8_Y[1]:.0f}, 아래 축 y {AX9_Y[0]:.0f}~{AX9_Y[1]:.0f}"),
+        ("발 없이 서 있음: 두 받침을 축으로 이어 앞뒤 40 mm 넘게", depth > 40, f"앞 빔 앞면 ~ 뒤 빔 뒷면 {depth:.0f} mm(틀 바깥 면 사이 {GAP + 16:.0f} mm), 아래 9칸 축 둘·통 축·도르래 축 둘로 묶임"),
+    ]
 
 
 # ═════════════ 그림 ═════════════
@@ -294,7 +455,7 @@ def scene(f, ox, oy, s, k, title):
     f.path(Point(*AX).buffer(RB0, 96), "none", LC.PRINT_STROKE, 0.8, dash="3 2")
     f.path(Point(*AX).buffer(RS0, 96), "none", LC.PRINT_STROKE, 0.8, dash="2 2")
     f.axle(*AX, 0, key="axle11")
-    g, cp = beam(2, AX[0], AX[1], -40)
+    g, cp = beam(2, AX[0], AX[1], -90)
     f.lego(g, "beam2", 0.85)
     f.pin(cp[1][0], cp[1][1], "pin3")
     f.arc_arrow(AX[0], AX[1], RF_B + 5, 160, 60)
@@ -351,7 +512,7 @@ def draw():
     f.label(XR + PBO * 0.7, TOP - PBO * 0.7, 92, TOP - 30, "901 큰 것", "start")
     f.label(AX[0] + RF_B * 0.7, AX[1] + RF_B * 0.7, 92, AX[1] + 30, "출력 통", "start")
     y = para(f, 20, 780, [
-        "윗 들보 숫자는 15칸 빔 구멍 번호(5번·13번 = 틀 윗변 2·10번에 고정 도르래), 아래 11칸 빔은 1·6·11번(6번에 통 축).",
+        "윗 들보 숫자는 15칸 빔 구멍 번호(5번·11번 = 틀 윗변 3·9번에 고정 도르래), 아래 11칸 빔은 1·6·11번(6번에 통 축).",
         f"추는 {y0:.1f} → {y1:.1f} mm 로 {y1 - y0:.1f} mm 올라요(손잡이 {km:.2f} 바퀴). 통 축 꿰는 차례: " + rows["11칸 축 길이"][2].split(" = ")[0] + ".",
         "끈: " + rows["끈 길이"][2] + ".",
     ], 900)
@@ -395,14 +556,14 @@ def check():
     force = (50 + m_blk) * DIFF / (2 * CRANK) / math.cos(math.radians(a0))
     st_top = sum(w for _, w in STACK_TOP)
     st_ax = sum(w for _, w in STACK_AX)
-    gap_ok = abs((Z_DRUM - (-T)) - 16) < 1e-9 and Z_DRUM + H_DRUM + 16 <= GAP + T + 1e-9
+    gap_ok = abs((Z_DRUM - (-8.0)) - 16) < 1e-9 and Z_DRUM + H_DRUM + 16 <= GAP + 8.0 + 1e-9
     width_need = (1 + max(N_TURN, km)) * PITCH + 2 * (EDGE - PITCH / 2)
     wall = RS0 - 2.45 - 0.2
     rope_len = L_TOTAL + 120
     arcs = {nm: d for nm, d in path(y_m_of(0))["arcs"]}
-    used = dict(frame11x15=4, beam5=4, pin=20, beam15=2, axle9=2, beam11=2, axle11=1, axle8=2, bush=12, half_bush=6, beam2=1, pin3=1, beam3_yellow=2, axle3=2)
+    used = dict(frame11x15=4, beam5=4, pin=16, beam15=2, axle9=2, beam11=2, axle11=1, axle8=2, bush=12, half_bush=6, beam2=1, pin3=1, beam3_yellow=2, axle3=2)
     over = [k for k, n in used.items() if n > LC.LEGO[k][2]]
-    on_grid = all(abs((x - BEAM_X0) / STUD - round((x - BEAM_X0) / STUD)) < 1e-9 and 0 <= x <= 80 for x in (XL, XR)) and AX == (40.0, 40.0)
+    on_grid = all(abs((x - BEAM_X0) / STUD - round((x - BEAM_X0) / STUD)) < 1e-9 and 0 <= x <= 80 for x in (XL, XR)) and AX == (40.0, 32.0)
     return [
         ("한 바퀴에 오르는 길이", abs(rate0 - approx0) < 0.3 and rate1 >= rate0,
          f"(큰 둘레 {2 * math.pi * R_BIG:.1f} − 작은 둘레 {2 * math.pi * R_SMALL:.1f}) ÷ 2 = {theory:.2f} mm. V 가 {a0:.1f}° 비스듬해 처음 {rate0:.2f} mm(어림 {theory:.2f} ÷ cos {a0:.1f}° = {approx0:.2f}), 끝 {rate1:.2f} mm 로 조금씩 빨라짐"),
@@ -420,7 +581,8 @@ def check():
         ("11칸 축 길이", st_ax <= AX11, f"반 부시 · 2칸 빔 · 앞 11칸 빔 · 부시 2 · 통 · 부시 2 · 뒤 11칸 빔 · 반 부시 = {st_ax:.1f} ≤ {AX11:.0f}"),
         ("윗 들보 8칸 축에 들어가는 길이", st_top <= 64, f"{st_top:.1f} ≤ 64"),
         ("통 살 두께", wall >= 2 and LIP >= 2, f"가는 통 바닥 반지름 {RS0:.1f} − 십자 구멍 2.45 − 0.2 = {wall:.1f} mm, 테 {LIP:.1f} mm, 넓어지는 곳 45°"),
-        ("축 자리가 레고 구멍 위", on_grid, f"고정 도르래 x {XL:.0f}·{XR:.0f}(틀 윗변 2·10번), 높이 {TOP:.0f}; 통 축 (40, 40) = 11칸 빔 6번(1·11번이 틀 왼변·오른변 6번)"),
+        ("축 자리가 레고 구멍 위", on_grid, f"고정 도르래 x {XL:.0f}·{XR:.0f}(틀 윗변 3·9번), 높이 {TOP:.0f}; 통 축 (40, 32) = 11칸 빔 6번(1·11번이 틀 왼변·오른변 5번)"),
         ("끈 길이", rope_len < 1500, f"처음 줄 {L_TOTAL:.0f} mm(감긴 바퀴 포함) + 매듭 120 = {rope_len:.0f} → 1.5 m"),
+        *stand_rows(),
         ("상자 수량 안", not over, ", ".join(f"{k} {n}/{LC.LEGO[k][2]}" for k, n in used.items())),
     ]

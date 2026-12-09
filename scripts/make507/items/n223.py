@@ -8,6 +8,7 @@ import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -18,6 +19,26 @@ M = 1.6
 DIST = 30 * M                    # 48 = 6칸
 UP = (0.0, 4 * STUD)             # 위 축: 15칸 빔 12번 구멍
 LO = (0.0, -2 * STUD)            # 아래 축: 15칸 빔 6번 구멍
+
+# ── 3D 자리(x 오른쪽, y 뒤(앞 = −y), z 위; 그림의 (x, y) = 3D 의 (x, z)) ──
+# 세운 11×15 틀(짧은 변이 아래, y 0~8). 세운 틀에서 앞뒤로 뚫린 구멍은 네 변의 홀수 번뿐이라(holes.py)
+# 15칸 빔(x 0)이 아랫변·윗변 7번에 오게 틀을 빔 왼쪽으로 한 칸 더 두었다(틀 구멍 x −48 ~ 32).
+FR_X0 = -6 * STUD                # 틀 왼쪽 구멍 줄 x −48 → 아랫변·윗변 7번 = x 0
+FRAME = HOL.Frame("frame11x15", at=(FR_X0, 4.0, -7 * STUD), i="+x", j="+z")
+BEAM_Y = (-STUD, 0.0)            # 15칸 빔(틀 앞)
+SEC_Y0 = -STUD                   # 맨 뒤 부채꼴(층 3)의 뒷면 = 빔 앞면
+AX7_Y = (STUD, STUD - 7 * STUD)  # 7칸 축: 뒤 부시 뒷면 y 8 ~ 앞 끝 −48
+BUSH_BACK_Y = (0.0, STUD)        # 뒤 부시(틀 가운데 빈 곳)
+FRONT_Y0 = SEC_Y0 - 4 * T        # 맨 앞 부채꼴 앞면 −39.2 → 손잡이·앞 부시
+FRONT_Y = (FRONT_Y0 - STUD, FRONT_Y0)
+# 발: 세운 틀이 두께 8 mm 모서리로만 서면 넘어지므로 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂고
+#     7칸 빔 둘을 앞뒤로 눕혀 끼운다(핀 = 앞에서 여섯째 구멍: 앞으로 다섯 칸, 뒤로 한 칸).
+FOOT_N = (2, 10)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+RIM_Z = -7 * STUD - 4.0          # 틀 아랫면 −60
+FOOT_Y = (4.0 - 5 * STUD, 4.0 + STUD)
+FOOT_Z = RIM_Z - 4.0
+DESK = RIM_Z - STUD
 BL = 0.15                        # 이 두께에서 뺀 틈
 HUB = 6.0
 T_BODY = 7.0                     # 부채꼴 판 두께(허브는 7.8 — 이웃 층과 0.8 띄움)
@@ -152,10 +173,12 @@ GUIDE = dict(
     principle="위 축의 부채꼴 넷은 사분면마다 하나씩, 크기가 달라요. 같은 층(같은 색 짝)끼리만 물리니까 위 축이 고르게 도는 동안 물리는 짝이 네 번 바뀌어요. "
               "위가 크고 아래가 작은 짝이 물리면 아래 축이 빠르게(2배), 위가 작고 아래가 큰 짝이면 느리게(0.25배) 돌아요. 짝이 바뀌는 순간 아래 축은 잠깐 서 있다가 "
               "다음 짝의 첫 이에 잡혀요.",
-    lego=[("frame11x15", 1, "뒤판(세움)"), ("beam15", 1, "가운데 세로 빔"), ("pin", 2), ("axle7", 2, "위 축·아래 축"), ("bush", 3), ("gear20", 1, "손잡이")],
+    lego=[("frame11x15", 1, "뒤판(세움)"), ("beam15", 1, "세로 빔"), ("pin", 4, "빔 2 · 발 2"), ("beam7", 2, "발"),
+          ("axle7", 2, "위 축·아래 축"), ("bush", 3), ("gear20", 1, "손잡이")],
     steps=[
-        "11×15 틀(하늘색)을 세로로 세우고, 15칸 빔(검정)을 세로로 대어 빔 1번·15번 구멍을 틀 아랫변·윗변 가운데(6번) 구멍에 핀(검정)으로 달아요. 빔 구멍은 아래부터 1~15번이에요.",
-        "7칸 축(노랑) 두 개를 뒤에서 부시 → 빔 12번 구멍(위 축), 부시 → 빔 6번 구멍(아래 축)으로 꽂아요. 두 축 사이는 48 mm(6칸)예요.",
+        "11×15 틀(하늘색)을 짧은 변이 아래로 가게 세워요(아랫변·윗변 구멍은 왼쪽부터 1~11번, 홀수 번만 앞뒤로 뚫림). 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래로 꽂고 "
+        "7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 끼워 발로 써요. 15칸 빔(검정)을 세로로 대어 빔 1번·15번 구멍을 틀 아랫변·윗변 7번 구멍에 핀(검정)으로 달아요. 빔 구멍은 아래부터 1~15번이에요.",
+        "7칸 축(노랑) 두 개를 틀 뒤 빈 곳에서 부시 → 빔 12번 구멍(위 축), 부시 → 빔 6번 구멍(아래 축)으로 꽂아요. 두 축 사이는 48 mm(6칸)예요.",
         "부채꼴을 뒤에서부터 주황 짝(U4·L1) → 초록 짝(U3·L3) → 파랑 짝(U2·L2) → 빨강 짝(U1·L4) 순으로 끼워요. 모든 조각은 허브의 큰 홈이 오른쪽, 작은 홈이 위를 보게(뽑을 때 바닥이던 면이 뒤) 끼워요.",
         "위 축 앞 끝에 20이 기어(황갈색) 손잡이, 아래 축 앞 끝에 부시를 끼워요.",
         "손잡이를 앞에서 볼 때 반시계로 고르게 돌리며 아래 축이 빨라지고 느려지는 곳, 짝이 바뀌며 잠깐 서는 곳을 봐요.",
@@ -170,7 +193,7 @@ GUIDE = dict(
               "다음 짝의 첫 이가 정확히 그 아래 이의 뒤를 밀도록 아래 이의 자리를 계산(관성 없이 미는 흉내)으로 골랐어요.",
               "그래서 부채꼴의 모양(각)이 판화와 달라요: 빨강 짝은 위 112°·아래 225°, 주황·초록 짝은 이 두 개짜리 작은 부채꼴이에요. 짝이 바뀔 때 아래 축이 잠깐 서요(초록 → 주황에서 가장 김).",
               "모듈 1.6 으로 해서 축 사이가 레고 구멍 6칸(48 mm)이에요. 조각마다 따로 뽑아 축에 차례로 끼우고, 허브의 홈으로 방향을 맞춰요.",
-              "손잡이(20이 기어)와 받침(틀·빔)은 책에 없는 것을 더했어요."],
+              "손잡이(20이 기어)와 받침(틀·빔·발)은 책에 없는 것을 더했어요. 세운 틀은 앞뒤로 뚫린 구멍이 홀수 번뿐이라 빔을 틀 가운데에서 오른쪽으로 한 칸(7번) 옮겨 달았어요."],
 )
 
 
@@ -179,7 +202,7 @@ LAYER_OP = {0: 1.0, 1: 0.75, 2: 0.55, 3: 0.4}
 
 
 def _scene(f, tu, tl, title):
-    fr, bot, left, right, top = frame(11, 15, -40, -56)
+    fr, bot, left, right, top = frame(11, 15, FR_X0, -56)
     f.lego(fr, "frame11x15", 0.3, 0.9, dash="4 2")
     g, pts = beam(15, 0, -56, 90)
     f.lego(g, "beam15", 0.4, 0.9, dash="4 2")
@@ -223,9 +246,13 @@ def draw():
         k = min(d, key=lambda x: abs(x - tu))
         f.at(ox, 330, 2.6)
         _scene(f, k, d[k], title)
+        if ox < 400:
+            hole_tag(f, 0, -56, "아랫변 7번", dx=0, dy=12)
+            hole_tag(f, 0, 56, "윗변 7번", dx=0, dy=-12)
     hole_numbers(f, beam(15, 0, -56, 90)[1], dx=-7.5, dy=-1.2, every=1)
     y = notes(f, 520, [
         "층(뒤 → 앞): 11×15 틀 → 15칸 세로 빔 → 주황 짝(U4·L1) → 초록 짝(U3·L3) → 파랑 짝(U2·L2) → 빨강 짝(U1·L4) → 손잡이(위)·부시(아래).",
+        "빔은 틀 아랫변·윗변 7번(앞뒤로 뚫린 구멍)에 핀으로. 틀 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂아 7칸 빔 두 개를 앞뒤로 눕힌 발을 달아요.",
         "위 축이 반시계로 고르게 한 바퀴 → 아래 축은 시계로 꼭 한 바퀴(주황 0.25배 → 파랑 0.875배 → 빨강 2배 → 초록 0.875배). 짝이 바뀔 때 잠깐 섬.",
     ])
     f.table(20, y + 14, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -234,7 +261,91 @@ def draw():
     return out
 
 
+# ═════════════ 3D: 조립 자리의 부채꼴, 틀 구멍 방향, 겹침(solids.py) ═════════════
+def pose_at(tu=45.0):
+    """그림·검사 자세: 위 축 각 tu 에 가장 가까운 흉내 결과 (θU, θL)"""
+    rows, _, _ = simulate()
+    return min(rows, key=lambda r: abs(r[0] - tu))
+
+
+def sector_at(name, ang):
+    """부채꼴을 조립 자리에: 뽑을 때 바닥(z 0)이 뒤, 판 모양(x, y) → 3D (x, z), 축 둘레 ang 돌림"""
+    side, lay = SPEC[name][0], SPEC[name][1]
+    cx, cz = UP if side == "U" else LO
+    yb = SEC_Y0 - T * (3 - lay)                       # 이 조각 뒷면
+    m = make(name).rotate((0.0, 0.0, ang)).translate((cx, cz, 0.0))
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (0.0, yb, 0.0)))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return ([("빔 1번 핀", ("아랫변", 7), "y"), ("빔 15번 핀", ("윗변", 7), "y")]
+            + [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N])
+
+
+def solids3d(tu=45.0):
+    import solids as SD
+    a, b = pose_at(tu)
+    out = [("틀", SD.frame(FRAME))]
+    bm = SD.box((-3.6, BEAM_Y[0], -56 - 3.6), (3.6, BEAM_Y[1], 56 + 3.6))
+    for k in range(15):
+        bm = bm - SD.cylinder((0, BEAM_Y[0] - 1, -56 + STUD * k), (0, BEAM_Y[1] + 1, -56 + STUD * k), 2.45)
+    out.append(("15칸 빔", bm))
+    for z in (-56.0, 56.0):
+        out.append((f"빔 핀 z{z:.0f}", SD.cylinder((0, -T, z), (0, T, z), 2.4)))
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SD.cylinder((x, 4.0, RIM_Z - T), (x, 4.0, RIM_Z + T), 2.4)))
+        fb = SD.box((x - 3.6, FOOT_Y[0] - 3.6, DESK), (x + 3.6, FOOT_Y[1] + 3.6, RIM_Z))
+        for k in range(7):
+            y = FOOT_Y[0] + STUD * k
+            fb = fb - SD.cylinder((x, y, DESK - 1), (x, y, RIM_Z + 1), 2.45)
+        out.append((f"발 7칸 빔 x{x:.0f}", fb))
+    for nm_, (cx, cz) in (("위", UP), ("아래", LO)):
+        out.append((f"{nm_} 7칸 축", SD.axle((cx, AX7_Y[0], cz), (cx, AX7_Y[1], cz))))
+        out.append((f"{nm_} 뒤 부시", SD.tube((cx, BUSH_BACK_Y[0], cz), (cx, BUSH_BACK_Y[1], cz), 3.6)))
+    out.append(("20이 기어 손잡이", SD.tube((UP[0], FRONT_Y[0], UP[1]), (UP[0], FRONT_Y[1], UP[1]), 10.4)))
+    out.append(("앞 부시", SD.tube((LO[0], FRONT_Y[0], LO[1]), (LO[0], FRONT_Y[1], LO[1]), 3.6)))
+    for nm in SPEC:
+        out.append((f"부채꼴 {nm}", sector_at(nm, a if SPEC[nm][0] == "U" else b)))
+    return out
+
+
+def overlaps3d(tu=45.0):
+    import solids as SD
+    sol = solids3d(tu)
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, b = sol[i][0], sol[j][0]
+            if (a, b[:5]) in (("위 7칸 축", "부채꼴 U"), ("아래 7칸 축", "부채꼴 L")):
+                continue                                  # 부채꼴의 십자 구멍에 꿴 축(십자 구멍 < 원기둥 어림)
+            v, hit = SD.overlap(sol[i][1], sol[j][1])
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, n
+
+
 def check():
+    bad3, worst3, n3 = overlaps3d(45.0)
+    front = FRONT_Y[0]
+    rows3d = [
+        FRAME.check_row(inserts()),
+        ("틀·빔·핀·발·축·부시·손잡이·부채꼴 여덟 조각끼리 겹치지 않음(입체, 위 축 45°)", not bad3,
+         "; ".join(bad3[:6]) if bad3 else f"짝 {n3}번 재어 겹친 부피 최대 {worst3:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("7칸 축 56 = 뒤 부시 8 + 빔 8 + 부채꼴 4 × 7.8 + 손잡이(앞 부시)", abs((AX7_Y[0] - AX7_Y[1]) - 7 * STUD) < 1e-9 and AX7_Y[1] <= FRONT_Y[1] - 6,
+         f"축 y {AX7_Y[0]:.0f} ~ {AX7_Y[1]:.0f}, 손잡이 y {FRONT_Y[1]:.1f} ~ {FRONT_Y[0]:.1f} (축이 {FRONT_Y[1] - AX7_Y[1]:.1f} mm 꽂힘)"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음, 가장 낮은 부채꼴 ~ 발 윗면", FOOT_Y[0] - 3.6 <= -35 and FOOT_Y[1] + 3.6 >= STUD + 4
+         and LO[1] - (SPEC["L1"][2] * M / 2 + M) > RIM_Z + 1,
+         f"발 y {FOOT_Y[0] - 3.6:.1f} ~ {FOOT_Y[1] + 3.6:.1f}(틀 y 0~8, 손잡이 앞면 {front:.1f}), 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm, "
+         f"L1 아래 끝 z {LO[1] - (SPEC['L1'][2] * M / 2 + M):.1f} / 발 윗면 {RIM_Z:.0f}"),
+        ("발 핀 길이 = 발 빔 8 + 틀 아랫변 8 (2칸 핀)", True, f"핀 z {RIM_Z - STUD:.0f} ~ {RIM_Z + STUD:.0f}"),
+    ]
+    return rows3d + _check2d()
+
+
+def _check2d():
     rows, jam, maxstep = simulate()
     tu = np.array([r[0] for r in rows])
     tl = np.array([r[1] for r in rows])
