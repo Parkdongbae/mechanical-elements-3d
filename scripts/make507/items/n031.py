@@ -19,6 +19,7 @@ import numpy as np
 import trimesh
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -118,19 +119,12 @@ def lock_numbers():
     return math.degrees(lead), math.degrees(phi_f), eff_fwd
 
 
+FRAME = H.Frame("frame5x7")      # 눕힌 5×7 틀: 왼쪽 아래 구멍 (0,0), 윗면 z 0, 짧은 변이 x (구멍 방향 표는 holes.py)
+
+
 def frame_hole(x, y):
-    """눕힌 5×7 틀(64179)의 구멍 방향: 'z'(세로) / 'x' / 'y'(옆 구멍) / None(구멍 없음)"""
-    i, j = x / STUD, y / STUD
-    if abs(i - round(i)) > 1e-6 or abs(j - round(j)) > 1e-6:
-        return None
-    i, j = int(round(i)), int(round(j))
-    if not (0 <= i <= 4 and 0 <= j <= 6):
-        return None
-    if i in (0, 4):                       # 긴 변(모서리 포함): 홀수 번(j 짝수)이 세로
-        return "z" if j % 2 == 0 else "x"
-    if j in (0, 6):                       # 짧은 변 2·3·4번
-        return "y"
-    return None
+    """눕힌 5×7 틀(64179)의 구멍 방향: 'z'(세로) / 'x' / 'y'(옆 구멍) / None(구멍 없음) — holes.py 공용 표"""
+    return FRAME.dir_at((x, y))
 
 
 def inserts():
@@ -355,8 +349,6 @@ def check():
     ov = max((worm_at(p) ^ wheel_at(p / CM.WM_Z)).volume() for p in phis)
     wrong = (worm_at(90.0) ^ wheel_at(-90.0 / CM.WM_Z)).volume()
     lead, phif, eff = lock_numbers()
-    ins = inserts()
-    bad_hole = [f"{n} {c}: 틀 구멍 {frame_hole(*c)} ≠ {d}" for n, c, d in ins if frame_hole(*c) != d]
     bad_ov, worst, nsol = overlaps()
     dist = math.hypot(WHEEL_C[0] - WORM_C[0], WHEEL_C[1] - WORM_C[1])
     tb_hole_z = TB_ZBAR + 2 * STUD
@@ -375,8 +367,7 @@ def check():
         ("웜 축 ~ 웜 기어 축 거리 = 16 mm", abs(dist - CM.WM_A) < 1e-9, f"{dist:.1f} mm (웜 x {WORM_C[0]:.0f}, 웜 기어 축 x {WHEEL_C[0]:.0f})"),
         ("T 빔 맨 위 구멍 높이 = 웜 축 높이", abs(tb_hole_z - ZW) < 1e-9,
          f"옆 구멍 z {TB_ZBAR:.0f} + 두 칸 16 = {tb_hole_z:.0f} = 웜 축 {ZW:.0f}"),
-        ("세로로 꽂는 축·핀은 세로 구멍에만, 옆 핀은 그 방향 옆 구멍에만", not bad_hole,
-         "; ".join(bad_hole) if bad_hole else f"{len(ins)}곳 모두 맞음(발 핀 4·5칸 축 → 세로, T 빔 핀 4 → 짧은 변 y 방향 옆 구멍)"),
+        FRAME.check_row(inserts()),     # 세로로 꽂는 축·핀은 세로 구멍에만, 옆 핀은 그 방향 옆 구멍에만(holes.py)
         ("핀·축·부시·T 빔·틀·웜·웜 기어끼리 겹치지 않음", not bad_ov,
          ("; ".join(bad_ov[:6])) if bad_ov else f"입체 {nsol}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
         ("T 빔 핀: 반은 T 빔, 반은 틀 변 속", abs(16.0 / 2 - (TB_Y['앞'][1] - TB_Y['앞'][0])) < 1e-9 and abs(16.0 / 2 - FR_T) < 1e-9,

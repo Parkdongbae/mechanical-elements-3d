@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """분류표 CSV + 만들기 카드(items/nNNN.py 의 GUIDE) + 구매 링크 → public/mm507/make/data.json
-다시 만들기: python scripts/make507/build_data.py"""
-import csv, json, pathlib, sys
+다시 만들기: python scripts/make507/build_data.py
+
+git 에 올라간(추적되는) items/nNNN.py 와 steps/NNN/steps.json 만 넣는다 — 같은 폴더에서 다른 사람이 만드는 중인 파일이
+끼어들지 않게. 올리기 전 것까지 넣어 보려면 --include-untracked.
+data.json 은 한 줄로 쓴다(저장소 형식, diff 를 작게)."""
+import csv, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CSV = ROOT / 'docs' / 'mm507-lego-classification.csv'
@@ -55,6 +59,22 @@ import lego_colors as LC  # noqa: E402
 from draw import lego_shape, icon_names  # noqa: E402
 
 MAKE = ROOT / 'public' / 'mm507' / 'make'
+ALL = '--include-untracked' in sys.argv
+
+
+def _tracked(path):
+    """git 이 추적하는 파일 목록(ROOT 기준 / 경로). git 이 없으면 None"""
+    try:
+        out = subprocess.run(['git', 'ls-files', path], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except Exception:
+        return None
+    return set(out.split())
+
+
+TRACKED_ITEMS = None if ALL else _tracked('scripts/make507/items')
+TRACKED_STEPS = None if ALL else _tracked('public/mm507/make/steps')
+if not ALL and TRACKED_ITEMS is None:
+    print('경고: git 을 못 써서 items 폴더의 모든 번호를 넣어요')
 
 
 def lego_entry(key, n, memo=''):
@@ -80,6 +100,9 @@ def step_imgs(no):
     f = MAKE / 'steps' / p / 'steps.json'
     if not f.exists():
         return None, None
+    if TRACKED_STEPS is not None and f'public/mm507/make/steps/{p}/steps.json' not in TRACKED_STEPS:
+        print(f'  {p}: steps.json 이 아직 git 에 없어 단계 그림을 넣지 않아요')
+        return None, None
     sj = json.loads(f.read_text(encoding='utf-8'))
     out = []
     for s in sj['steps']:
@@ -95,7 +118,13 @@ def step_imgs(no):
 
 
 guides = []
-for mod in items.load_all():
+nos = items.numbers()
+if TRACKED_ITEMS is not None:
+    skip = [n for n in nos if f'scripts/make507/items/n{n:03d}.py' not in TRACKED_ITEMS]
+    if skip:
+        print('git 에 없는 번호는 빼요:', ', '.join(f'{n:03d}' for n in skip))
+    nos = [n for n in nos if n not in skip]
+for mod in items.load_all(nos):
     G = getattr(mod, 'GUIDE', None)
     if not G:
         continue
@@ -141,5 +170,5 @@ data = {
     'start': start, 'guides': guides, 'shop': shop, 'rows': rows,
 }
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+OUT.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')     # 한 줄(끝에 줄바꿈 없음) = 저장소 형식
 print('rows', len(rows), 'guides', ', '.join(f"{g['no']:03d}" for g in guides), '->', OUT)

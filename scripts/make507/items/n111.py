@@ -5,10 +5,15 @@
 # 두 나사가 같은 방향이어야 하므로 여기서는 둘 다 오른나사 — 판화의 반대 방향 빗금은 따르지 않는다. simplify 에 적음)
 # 틀: 5×7 틀 두 개를 짧은 변이 아래로 가게 세워 64 mm 떨어지게 마주 놓는다(틀 좌표: 왼쪽 아래 구멍 (0,0), 가로 x 0~32, 세로 y 0~48).
 # 나사는 틀 안쪽 빈칸(창)을 지나고, 고정 너트와 이동 너트가 받친다.
+# 틀 구멍(holes.py): 세운 5×7 틀에서 틀 면에 수직(앞뒤)으로 뚫린 구멍은 왼변·오른변 1·3·5·7번(모서리 포함)뿐이다.
+#   그래서 안내 축 = 왼변 5번 (0, 32), 묶는 축 = 윗변 5번(오른쪽 위 모서리) (32, 48). 이동 너트 팔은 나사 축에서 왼쪽 위로 비스듬히(22.6 mm).
 import math
 from functools import lru_cache
 
+import manifold3d as mf
+
 import common as CM
+import holes as HO
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -25,14 +30,17 @@ L2 = 40.0
 DIFF = P1 - P2          # 한 바퀴에 이동 너트가 가는 거리 0.5
 
 SHAFT = (16.0, 16.0)    # 틀 좌표에서 나사 축 자리: 왼변·오른변 3번 구멍의 가운데(창 안)
-GAX = (16.0, 48.0)      # 안내 축 = 윗변 3번
-TIE = (16.0, 0.0)       # 묶는 축 = 아랫변 3번
+GAX = (0.0, 32.0)       # 안내 축 = 왼변 5번(앞뒤로 뚫린 구멍)
+TIE = (32.0, 48.0)      # 묶는 축 = 윗변 5번(오른쪽 위 모서리, 앞뒤로 뚫린 구멍)
 GAP = 64.0              # 두 틀 안쪽 면 사이
 FIX = (0.0, T)          # 고정 너트: 앞 틀 안쪽 면
 TURNS = 8
 A0 = -P1 * TURNS - 2.0  # 굵은 나사 왼쪽 끝 처음 자리 −34
-B0 = 40.0               # 이동 너트 왼쪽 면 처음 자리
-ARM = GAX[1] - SHAFT[1]  # 이동 너트 팔 32
+B0 = 39.75              # 이동 너트 왼쪽 면 처음 자리(가는 나사산이 고정 너트 쪽 굵은 나사산과 맞물리는 자리 — 40 에서 0.25 당김)
+ARM_V = (GAX[0] - SHAFT[0], GAX[1] - SHAFT[1])   # 이동 너트 팔: 나사 축 → 안내 축 (−16, 16)
+ARM = math.hypot(*ARM_V)  # 22.6
+HB = 4.0                # 반 부시 두께
+FRAME = HO.Frame("frame5x7")   # 세운 틀을 앞에서 본 좌표(x 가로, y 세로)로 씀 — 'z' = 틀 면에 수직(앞뒤) 구멍
 FIX_R = 13.0            # 고정 너트 몸 반지름
 EAR = 2 * STUD          # 고정 너트 귀 구멍까지 16
 
@@ -80,10 +88,13 @@ def fix_nut():
 
 
 def mov_plan():
+    """이동 너트(나사 축이 원점): 몸 + 안내 축 구멍까지 팔(ARM_V 쪽) + 팔 끝 뾰족한 표시"""
+    ux, uy = ARM_V[0] / ARM, ARM_V[1] / ARM
     body = Point(0, 0).buffer(10.0, 96)
-    arm = CM.hull2(body, Point(0, ARM).buffer(5.05, 48))
-    pointer = Polygon([(-2.5, ARM + 4.0), (2.5, ARM + 4.0), (0, ARM + 8.5)])
-    return unary_union([body, arm, pointer]).difference(P.round_hole(0, ARM))
+    arm = CM.hull2(body, Point(*ARM_V).buffer(5.05, 48))
+    tip = lambda k, s: (ARM_V[0] + k * ux - s * uy, ARM_V[1] + k * uy + s * ux)
+    pointer = Polygon([tip(4.0, -2.5), tip(4.0, 2.5), tip(8.5, 0.0)])
+    return unary_union([body, arm, pointer]).difference(P.round_hole(*ARM_V))
 
 
 @lru_cache(None)
@@ -95,7 +106,7 @@ def mov_nut():
 PARTS = [
     dict(file="111-diff-screw.stl", label="차동 나사(굵은 토막 + 가는 토막 한 몸)", count=1, make=screw, probe=None),
     dict(file="111-fixed-nut.stl", label="고정 너트(굵은 암나사)", count=1, make=fix_nut, probe=[(0, 0), (EAR, 0), (-EAR, 0)]),
-    dict(file="111-travel-nut.stl", label="이동 너트(가는 암나사, 팔 달림)", count=1, make=mov_nut, probe=[(0, 0), (0, ARM)]),
+    dict(file="111-travel-nut.stl", label="이동 너트(가는 암나사, 팔 달림)", count=1, make=mov_nut, probe=[(0, 0), ARM_V]),
 ]
 
 GUIDE = dict(
@@ -105,15 +116,16 @@ GUIDE = dict(
     lego=[("frame5x7", 2, "양쪽 받침"), ("axle12", 1, "나사 축"), ("axle11", 2, "안내 축·묶는 축"), ("gear12", 1, "손잡이"),
           ("half_bush", 5), ("pin", 2, "고정 너트")],
     steps=[
-        "5×7 틀(검정) 두 개를 짧은 변이 아래로 가게 세워 64 mm(8칸) 떨어지게 마주 놓아요. 구멍은 왼쪽 아래를 1번으로, 왼변·오른변은 아래에서부터 세요.",
+        "5×7 틀(검정) 두 개를 짧은 변이 아래로 가게 세워 64 mm(8칸) 떨어지게 마주 놓아요. 구멍은 왼쪽 아래를 1번으로, 왼변·오른변은 아래에서부터 세요. 앞뒤로 뚫린 구멍은 왼변·오른변 1·3·5·7번뿐이에요.",
         "고정 너트를 앞 틀 안쪽 면에 대고, 양 귀 구멍을 왼변 3번·오른변 3번 구멍에 핀(검정)으로 꽂아요.",
-        "11칸 축(노랑) 하나를 두 틀의 윗변 3번 구멍에 꿰면서 그 사이에서 이동 너트의 팔 구멍을 꿰어요(뾰족한 끝이 위). 다른 11칸 축은 두 틀의 아랫변 3번 구멍에 꿰어요. 축 끝마다 반 부시(노랑)를 끼워요.",
+        "11칸 축(노랑) 하나를 두 틀의 왼변 5번 구멍에 꿰면서 그 사이에서 이동 너트의 팔 구멍을 꿰어요(뾰족한 끝이 왼쪽 위). 다른 11칸 축은 두 틀의 윗변 5번(오른쪽 위 모서리) 구멍에 꿰어요. 축 끝마다 반 부시(노랑)를 끼워요.",
         "12칸 축(빨강)에 12이 기어(검정) 손잡이 → 차동 나사(굵은 토막이 손잡이 쪽) → 반 부시를 끼워요. 앞 틀의 창으로 넣어 굵은 토막을 고정 너트에, 계속 돌려 가는 토막을 이동 너트에 물려요.",
         "손잡이가 앞 틀에 거의 닿을 때부터 8바퀴 돌리며 손잡이와 이동 너트가 가는 거리를 견주어요. 다 되면 8바퀴 되돌려요.",
     ],
     ask=["손잡이를 한 바퀴 돌리면 손잡이는 4 mm 가요. 이동 너트는 얼마나 갈까요? 8바퀴면요?",
          "두 나사의 감긴 방향이 반대라면(하나는 왼나사) 이동 너트는 한 바퀴에 얼마나 갈까요? 그러면 「정밀하게 조금씩」이 될까요?"],
-    note="차동 나사는 굵은 토막을 아래로 세워서(길이 84 mm) 뽑아요. 두 토막 사이 어깨는 위를 보는 평평한 면이라 지지대가 필요 없어요. 두 너트도 세워서(납작하게) 뽑아요.",
+    note="차동 나사는 굵은 토막을 아래로 세워서(길이 84 mm) 뽑아요. 두 토막 사이 어깨는 위를 보는 평평한 면이라 지지대가 필요 없어요. 두 너트도 세워서(납작하게) 뽑아요. "
+         "세운 5×7 틀의 윗변·아랫변 가운데 구멍(2·3·4번)은 옆으로 뚫린 구멍이라, 안내 축은 왼변 5번, 묶는 축은 윗변 5번(모서리)에 꽂아요. 그래서 이동 너트 팔이 비스듬해요.",
     common=[],
     simplify=["판화는 위 굵은 나사가 오른나사, 아래 가는 나사가 왼나사로 그려졌지만, 그러면 이동 너트가 피치의 합(4 + 3.5 = 7.5 mm)만큼 가서 원문의 「차만큼만 간다」가 되지 않아요. "
               "원문의 움직임(차)을 따르려고 두 토막을 모두 오른나사로 했어요.",
@@ -158,7 +170,7 @@ def _top_scene(f, turns, ghost=False):
     f.lego(box(a - T, SHAFT[0] - 7.5, a, SHAFT[0] + 7.5), "gear12", op, 0.9)
     f.printed(mv(_sil(), a, SHAFT[0]), op)
     f.lego(box(a + L1 + L2, SHAFT[0] - 3.0, a + L1 + L2 + 4, SHAFT[0] + 3.0), "half_bush", op, 0.8)
-    f.printed(box(b, SHAFT[0] - 10, b + T, SHAFT[0] + 10), op, "hp2")
+    f.printed(box(b, SHAFT[0] + ARM_V[0] - 5.05, b + T, SHAFT[0] + 10), op, "hp2")
 
 
 def _end_scene(f):
@@ -209,7 +221,7 @@ def draw():
     f.at(470, 600, 2.6)
     f.printed(mov_plan().difference(Point(0, 0).buffer(R2 - H2 + CLR, 96)))
     f.path(Point(0, 0).buffer(R2 + CLR, 96), "none", LC.PRINT_STROKE, 0.8, dash="3 2")
-    f.dimension(13, 0, 13, ARM, f"{ARM:.0f}", (16, 4))
+    f.dimension(0, 0, *ARM_V, f"{ARM:.1f}", (-14, 4))
     f.text(0, -20, "이동 너트(위에서 본 모습)", "s")
     notes(f, 400, ["한 바퀴: 나사 4 mm, 이동 너트 4 − 3.5 = 0.5 mm.",
                    "8바퀴: 나사 32 mm, 이동 너트 4 mm.",
@@ -239,11 +251,11 @@ def draw():
     f.text(20, 400, "아래: 앞 틀을 바깥(손잡이 쪽)에서 본 모습 — 구멍 번호대로 꽂아요", "t", "start", px=True)
     f.at(120, 640, 3.6)
     _end_scene(f)
-    f.label(29, 16, 44, 30, "고정 너트: 왼변·오른변 3번에 핀", "start")
-    f.label(16, GAX[1], 44, 58, "안내 축 = 윗변 3번(이동 너트 팔이 꿰임)", "start")
-    f.label(16, 0, 44, 2, "묶는 축 = 아랫변 3번", "start")
-    f.label(SHAFT[0] + 3, SHAFT[1] - 3, 44, 16, "나사 축(창을 지나요)", "start")
-    f.label(16, 40, 44, 44, "이동 너트(뒤쪽, 점선)", "start")
+    f.label(29, 16, 44, 12, "고정 너트: 왼변·오른변 3번에 핀", "start")
+    f.label(*GAX, 44, 40, "안내 축 = 왼변 5번(이동 너트 팔이 꿰임)", "start")
+    f.label(*TIE, 44, 56, "묶는 축 = 윗변 5번(모서리)", "start")
+    f.label(SHAFT[0] + 3, SHAFT[1] - 3, 44, 22, "나사 축(창을 지나요)", "start")
+    f.label(-6, 26, 44, 2, "이동 너트(뒤쪽, 점선)", "start")
     y = notes(f, 700, [
         "축 차례(손잡이 쪽부터): 12이 기어 → 차동 나사(굵은 토막 먼저) → 반 부시. 나사는 틀 구멍이 아니라 창을 지나고, 두 너트가 받쳐요.",
         "이동 너트의 팔이 안내 축에 꿰여 있어 돌지 못하고 미끄러지기만 해요.",
@@ -252,6 +264,88 @@ def draw():
             [("print", "차동 나사", "1개", sil), ("print", "고정 너트", "1개", fix_plan()), ("print", "이동 너트", "1개", mov_plan())])
     out.append(f.save("111-assembly.svg", "111 마이크로미터 나사 조립 그림"))
     return out
+
+
+# ═════════════ 틀 구멍 방향·겹침 검사 ═════════════
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, (x, y), 꽂는 방향) — 'z' = 틀 면에 수직(앞뒤)"""
+    out = [(f"앞 틀 고정 너트 핀 {p}", p, "z") for p in ((0.0, 16.0), (32.0, 16.0))]
+    for side in ("앞 틀", "뒤 틀"):
+        out += [(f"{side} 안내 축", GAX, "z"), (f"{side} 묶는 축", TIE, "z")]
+    return out
+
+
+def _cyl(p0, d, a0, a1, r, r_in=0.0, n=40):
+    """축 방향 d('x'|'y'|'z'), 축이 점 p0 를 지나고 축 위 구간 a0~a1, 반지름 r(안 반지름 r_in 이면 관)"""
+    c = mf.Manifold.cylinder(a1 - a0, r, r, n)
+    if r_in > 0:
+        c = c - mf.Manifold.cylinder(a1 - a0, r_in, r_in, 24)
+    c = c.translate((0, 0, a0))
+    M = {"z": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "y": [[1, 0, 0], [0, 0, 1], [0, -1, 0]], "x": [[0, 0, 1], [1, 0, 0], [0, 1, 0]]}[d]
+    c = c.transform(CM.mat(M))
+    p = list(p0)
+    p["xyz".index(d)] = 0.0
+    return c.translate(tuple(p))
+
+
+def frame_solid(z0, z1):
+    """세운 5×7 틀(z0~z1) — 구멍은 holes.py 방향대로만 뚫는다(옆 구멍은 틀 면을 따라)"""
+    m = CM.prism(box(-4, -4, 36, 52).difference(box(4, 4, 28, 44)), z0, z1)
+    zm = (z0 + z1) / 2
+    for i in range(5):
+        for j in range(7):
+            x, y = i * STUD, j * STUD
+            d = FRAME.dir_at((x, y))
+            if d == "z":
+                m = m - _cyl((x, y, 0), "z", z0 - 1, z1 + 1, 2.45)
+            elif d == "x":
+                m = m - _cyl((x, y, zm), "x", x - 5, x + 5, 2.45)
+            elif d == "y":
+                m = m - _cyl((x, y, zm), "y", y - 5, y + 5, 2.45)
+    return m
+
+
+def screw_at(turns):
+    """차동 나사를 돌린 자리: 굵은 토막이 고정 너트(z 0)의 홈과 맞게 돈 각도까지"""
+    a, _ = pose(turns)
+    return screw().rotate((0, 0, 360.0 * a / P1)).translate((SHAFT[0], SHAFT[1], a))
+
+
+def solids(turns):
+    a, b = pose(turns)
+    s = (*SHAFT, 0)
+    out = [("앞 틀", frame_solid(-T, 0.0)), ("뒤 틀", frame_solid(GAP, GAP + T)),
+           ("고정 너트", fix_nut().translate(s[:2] + (FIX[0],))), ("이동 너트", mov_nut().translate(s[:2] + (b,))),
+           ("차동 나사", screw_at(turns)), ("12칸 축", _cyl(s, "z", a - T, a - T + 12 * STUD, 2.4)),
+           ("12이 기어", _cyl(s, "z", a - T, a, 6.8, 2.45)), ("나사 끝 반 부시", _cyl(s, "z", a + L1 + L2, a + L1 + L2 + HB, 3.6, 2.45))]
+    for x in (0.0, 32.0):
+        out.append((f"고정 너트 핀 x{x:.0f}", _cyl((x, 16.0, 0), "z", -T, -T + 16, 2.4)))
+    za, zb = -T - HB, GAP + T + HB          # 11칸 축(88) = 반 부시 + 앞 틀 + 틀 사이 + 뒤 틀 + 반 부시
+    for nm, p in (("안내 축", GAX), ("묶는 축", TIE)):
+        q = (*p, 0)
+        out += [(nm, _cyl(q, "z", (za + zb) / 2 - 44, (za + zb) / 2 + 44, 2.4)),
+                (f"{nm} 반 부시 앞", _cyl(q, "z", za, -T, 3.6, 2.45)), (f"{nm} 반 부시 뒤", _cyl(q, "z", GAP + T, zb, 3.6, 2.45))]
+    return out
+
+
+ALLOWED = {("12칸 축", "차동 나사")}    # 축이 나사의 십자 구멍에 들어간 것
+
+
+def overlaps():
+    bad, worst, n = [], 0.0, 0
+    for turns in (0, TURNS / 2, TURNS):
+        sol = solids(turns)
+        n = len(sol)
+        for i in range(n):
+            for j in range(i + 1, n):
+                a, b = sol[i][0], sol[j][0]
+                if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                    continue
+                v = (sol[i][1] ^ sol[j][1]).volume()
+                worst = max(worst, v)
+                if v > 0.05:
+                    bad.append(f"{turns:g}바퀴 {a}↔{b} {v:.2f}")
+    return bad, worst, n
 
 
 def check():
@@ -271,7 +365,13 @@ def check():
     fixw = fix_plan().difference(Point(0, 0).buffer(R1 + CLR, 128))
     movw = mov_plan().difference(Point(0, 0).buffer(R2 + CLR, 128))
     opp = P1 + P2
+    bad_ov, worst, nsol = overlaps()
+    ax11 = (GAP + T + HB) - (-T - HB)
     return [
+        FRAME.check_row(inserts()),     # 틀 면에 수직으로 꽂는 축·핀은 앞뒤로 뚫린 구멍에만(holes.py)
+        ("틀·축·핀·부시·기어·나사·두 너트끼리 겹치지 않음(처음·4바퀴·8바퀴)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"입체 {nsol}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (나사산은 돌린 각도까지 맞춰 잼)"),
+        ("11칸 축 길이(반 부시 + 두 틀 + 틀 사이 + 반 부시)", ax11 <= 11 * STUD, f"{ax11:.1f} ≤ 88 mm"),
         ("한 바퀴에 나사가 나아가는 거리 = 굵은 피치", abs((a1 - a0) - P1) < 1e-9, f"{a1 - a0:.2f} mm"),
         ("한 바퀴에 이동 너트가 가는 거리 = 피치의 차", abs((b1 - b0) - DIFF) < 1e-9, f"{P1:.0f} − {P2} = {b1 - b0:.2f} mm (나사의 1/{P1 / DIFF:.0f})"),
         ("같은 방향 나사라야 차: 반대 방향이면 합", opp / DIFF == 15, f"반대 방향이면 {opp:.1f} mm(15배)"),

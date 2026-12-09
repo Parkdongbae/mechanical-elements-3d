@@ -3,10 +3,17 @@
 # 피니언이 계속 같은 쪽으로 돌면 틀이 좌우로 왕복한다.
 # 설계표: docs/mm507-sheets/139.md (b 0.42, 피니언 0.192, 랙 이 41개, 둘레 = 이 수 × π × 모듈)
 # 여기서는 피니언을 상자 12이 기어(모듈 1, 피치 반지름 6)로, 랙 이는 피니언을 굴려 깎아 낸 모양(창성)으로 만든다.
+#
+# 뒤판 구멍(Studio 부품 자료 39794 로 확인): 긴 변이 아래로 가게 세운 7×11 틀에서 앞뒤로 뚫린 구멍은 네 변의 홀수 번뿐이고,
+#   아랫변·윗변(11구멍 변) 가운데(6번)는 위아래로 뚫린 옆 구멍이다. 그래서 세로 7칸 빔은 아랫변·윗변 7번(x 0)에 핀으로 단다
+#   (뒤판 가운데는 x −8, 빔·장치는 뒤판 가운데에서 오른쪽으로 한 칸).
+# 좌표(입체): x 오른쪽, y 뒤(앞 = −y), z 위. 세로 빔 구멍 z = −24 + 8(n − 1), 피니언 축 = 빔 4번 (0, ·, 0).
+#   층(y): 뒤판 [0, 8] → 세로 빔 [−8, 0] → 직사각형 틀 [−15.8, −8] → 랙·피니언 [−24, −16] → 손잡이·랙 핀 부시 [−32, −24]
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -32,6 +39,16 @@ AX_SLOT_W = 5.6
 TAB_H = DY + SLOT_W / 2 + 0.5 + 2.5
 FR_X = XT + SLOT_W / 2 + 2.5
 FR_Y = GY + SLOT_W / 2 + 2.5
+
+FR_T = 8.0                       # 뒤판·빔 두께
+FX = -8.0                        # 뒤판 가운데 x (세로 빔 = 뒤판 아랫변·윗변 7번 = x 0)
+FRAME = H.Frame("frame7x11", at=(FX - 40.0, FR_T / 2, -24.0), i="+z", j="+x")   # 긴 변이 아래로 가게 세운 7×11 틀(구멍 축 = y)
+FLOOR = -28.0                    # 뒤판 아랫면(바닥)
+Y_FR = (-FR_T - T, -FR_T)        # 직사각형 틀(출력)
+Y_RACK = (-2 * FR_T - T, -2 * FR_T)   # 랙(출력)
+AX5 = (FR_T, FR_T - 5 * STUD)    # 5칸 축 뒤 끝 y 8 ~ 앞 끝 −32
+ASTACK = [("bush", 0.0, FR_T), ("beam7", -FR_T, 0.0), ("frame", -2 * FR_T, -FR_T), ("gear12", -3 * FR_T, -2 * FR_T),
+          ("gear12", -4 * FR_T, -3 * FR_T)]
 
 
 # ── 피치선(랙 로컬, 가운데 원점, 반시계) ─────────────────────────
@@ -121,15 +138,17 @@ GUIDE = dict(
     lego=[("frame7x11", 1, "뒤판(가로로 세움)"), ("beam7", 1, "세로 축 받침"), ("pin", 2), ("pin3_bush", 4, "틀·랙 거는 핀"), ("axle5", 1, "피니언 축"),
           ("bush", 1), ("gear12", 2, "피니언 1 · 손잡이 1")],
     steps=[
-        "7×11 틀(자홍)을 긴 변이 아래로 가게 세워요. 7칸 빔(하늘색)을 세로로 대고 1번·7번 구멍을 틀 아랫변·윗변 6번 구멍에 핀(검정)으로 달아요. 빔 구멍은 아래부터 1~7번이에요.",
-        "부시 달린 3칸 핀(연회색) 두 개를 7칸 빔 3번·5번 구멍에 뒤에서 꽂아(부시가 뒤) 앞으로 나오게 하고, 직사각형 틀의 위·아래 긴 구멍을 걸어요.",
+        "7×11 틀(자홍)을 긴 변이 아래로 가게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~11번이고, 홀수 번만 앞뒤로 뚫려 있어요. "
+        "7칸 빔(하늘색)을 세로로 대고 1번·7번 구멍을 틀 아랫변 7번·윗변 7번 구멍에 핀(검정)으로 달아요. 빔 구멍은 아래부터 1~7번이에요.",
+        "부시 달린 3칸 핀(연회색) 두 개를 뒤판 빈칸으로 손을 넣어 7칸 빔 3번·5번 구멍에 뒤에서 꽂아(부시가 뒤) 앞으로 나오게 하고, 직사각형 틀의 위·아래 긴 구멍을 걸어요.",
         "5칸 축(연회색)을 뒤에서 부시 → 7칸 빔 4번 → 틀 가운데 긴 구멍 → 12이 기어(피니언) 순으로 꽂아요.",
         "랙을 피니언에 끼우면서 랙 양 끝 긴 구멍을 틀의 둥근 구멍에 맞추고, 부시 달린 3칸 핀을 앞에서 꽂아(부시가 앞) 랙을 틀에 걸어요. 축 앞에 12이 기어 손잡이를 끼워요.",
         "손잡이를 시계로 고르게 돌리며 틀이 좌우로, 랙이 틀 안에서 위아래로 움직이는 것을 봐요.",
     ],
     ask=["피니언이 랙의 끝 반원을 지날 때 틀은 어떻게 움직이나요? 왜 그 동안은 피니언이 곧은 변에서보다 천천히 나아갈까요?",
          "랙이 틀 안에서 위아래로 움직이지 못하게 막으면 어떻게 될까요?"],
-    note="랙과 틀 모두 넓은 면을 바닥에 눕혀 지지대 없이 뽑아요. 랙의 이는 작아서(모듈 1) 0.2 mm 층으로 뽑으면 좋아요.",
+    note="랙과 틀 모두 넓은 면을 바닥에 눕혀 지지대 없이 뽑아요. 랙의 이는 작아서(모듈 1) 0.2 mm 층으로 뽑으면 좋아요. "
+         "뒤판 아랫변·윗변 가운데(6번)는 위아래로 뚫린 옆 구멍이라 세로 빔은 7번 구멍에 달아요.",
     common=[],
     simplify=["책에는 틀 밑의 바퀴 두 개와 위쪽의 크랭크·막대(랙을 매다는 것)가 있어요. 여기서는 틀이 긴 구멍으로 핀 위를 미끄러져 좌우로만 움직이고, "
               "랙은 양 끝 긴 구멍으로 틀의 핀에 걸려 위아래로만 미끄러져요. 하는 일(틀은 좌우, 랙은 틀 안에서 위아래)은 같아요.",
@@ -142,8 +161,9 @@ GUIDE = dict(
 # ── 그림 ─────────────────────────────────────────────
 def _scene(f, s, title):
     X, Y, th = world(s)
-    fr, bot, left, right, top = frame(11, 7, -40, -24)
+    fr, bot, left, right, top = frame(11, 7, FX - 40, -24)
     f.lego(fr, "frame7x11", 0.4, 0.9, dash="4 2")
+    hole_numbers(f, bot, dy=-7.5)
     g, pts = beam(7, 0, -24, 90)
     f.lego(g, "beam7", 0.45, 0.9, dash="4 2")
     f.printed(mv(frame_plan(), X, 0), 0.55, "hp2")
@@ -192,7 +212,8 @@ def draw():
     f.at(640, 200, 2.6)
     _scene(f, L + math.pi * B + L / 2, "윗변과 물림: 틀이 오른쪽으로")
     y = notes(f, 320, [
-        "층(뒤 → 앞): 7×11 틀 → 세로 7칸 빔(아랫변·윗변 6번에 핀) → 직사각형 틀 → 랙 · 12이 기어(피니언) → 12이 기어 손잡이, 랙 핀의 부시.",
+        "층(뒤 → 앞): 7×11 틀 → 세로 7칸 빔(아랫변·윗변 7번에 핀) → 직사각형 틀 → 랙 · 12이 기어(피니언) → 12이 기어 손잡이, 랙 핀의 부시.",
+        "뒤판 아랫변·윗변은 홀수 번만 앞뒤로 뚫려 있어요. 가운데 6번은 위아래로 뚫린 옆 구멍이라 빔이 한 칸 오른쪽(7번)에 있어요.",
         "부시 달린 3칸 핀: 빔 3번·5번(뒤에서, 틀을 거는 핀), 랙 양 끝(앞에서, 틀의 둥근 구멍에 꽂혀 랙을 거는 핀).",
         "피니언은 앞에서 볼 때 시계로. 피니언이 랙 안둘레를 한 바퀴 돌 때(피니언 2.67바퀴) 틀이 한 번 왕복해요.",
     ])
@@ -202,7 +223,98 @@ def draw():
     return out
 
 
+# ═════════════ 입체 어림(앞에서 본 평면 모양 × y 두께) — 뒤판 구멍 방향·겹침 검사 ═════════════
+def inserts():
+    """뒤판 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("빔 1번 핀", ("아랫변", 7), "y"), ("빔 7번 핀", ("윗변", 7), "y")]
+
+
+def frame_xz():
+    """긴 변이 아래로 가게 세운 7×11 뒤판을 앞에서 본 모양 — 앞뒤(y)로 뚫린 구멍만 뚫음(옆 구멍 자리는 막힌 살)"""
+    g = box(FX - 44, -28, FX + 44, 28).difference(box(FX - 36, -20, FX + 36, 20))
+    for i in range(FRAME.nx):
+        for j in range(FRAME.ny):
+            if FRAME.dir(i, j) == "y":
+                p = FRAME.xyz(i, j)
+                g = g.difference(Point(p[0], p[2]).buffer(2.45, 24))
+    return g
+
+
+def _beam_xz(z0, z1):
+    n = int(round((z1 - z0) / STUD))
+    g = LineString([(0, z0), (0, z1)]).buffer(3.6, 24)
+    return g.difference(unary_union([Point(0, z0 + STUD * k).buffer(2.45, 24) for k in range(n + 1)]))
+
+
+def _axle(x, z, th=0.0):
+    """십자 축 단면(모서리가 둥글어 반지름 2.4 안)"""
+    return rot(P.cross_hole(x, z, 4.8, 1.8), th, x, z).intersection(Point(x, z).buffer(2.4, 32))
+
+
+def _ring(x, z, ro, ri=2.45):
+    return Point(x, z).buffer(ro, 48).difference(Point(x, z).buffer(ri, 24))
+
+
+def solids(s):
+    """[(이름, 앞에서 본 평면 모양(x, z), y0, y1)] — 둘레 위치 s 의 자세"""
+    X, Y, th = world(s)
+    out = [("뒤판", frame_xz(), 0.0, FR_T), ("7칸 빔", _beam_xz(-24.0, 24.0), -FR_T, 0.0)]
+    for z in (-24.0, 24.0):
+        out.append((f"빔 핀 z{z:.0f}", Point(0, z).buffer(2.4, 24), -FR_T, FR_T))
+    for z in (-GY, GY):
+        out.append((f"틀 거는 핀 z{z:.0f}", Point(0, z).buffer(2.4, 24), -2 * FR_T, 0.0))
+        out.append((f"틀 거는 핀 부시 z{z:.0f}", _ring(0, z, 3.6), 0.0, FR_T))
+    out.append(("직사각형 틀", mv(frame_plan(), X, 0), *Y_FR))
+    out.append(("랙", mv(rack_body(), X, Y), *Y_RACK))
+    for x in (XT, -XT):
+        out.append((f"랙 핀 x{x:.0f}", Point(X + x, 0).buffer(2.4, 24), -3 * FR_T, -FR_T))
+        out.append((f"랙 핀 부시 x{x:.0f}", _ring(X + x, 0, 3.6), -4 * FR_T, -3 * FR_T))
+    out.append(("5칸 축", _axle(0, 0, th), AX5[1], AX5[0]))
+    for k, y0, y1 in ASTACK:
+        if k == "bush":
+            out.append(("축 부시", _ring(0, 0, 3.6), y0, y1))
+    out.append(("12이 기어(피니언)", rot(CM.pinion(ZP), th, 0, 0).difference(Point(0, 0).buffer(2.45, 24)), *ASTACK[3][1:]))
+    out.append(("12이 기어(손잡이)", _ring(0, 0, 6.8), *ASTACK[4][1:]))
+    return out
+
+
+def overlaps(n=8):
+    bad, worst, cnt = [], 0.0, 0
+    for k in range(n):
+        s = PER * (k + 0.37) / n
+        sol = solids(s)
+        cnt = len(sol)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, ga, a0, a1 = sol[i]
+                b, gb, b0, b1 = sol[j]
+                dy = min(a1, b1) - max(a0, b0)
+                if dy <= 0.05:
+                    continue
+                v = ga.intersection(gb).area * dy
+                worst = max(worst, v)
+                if v > 0.05:
+                    bad.append(f"{a}↔{b} {v:.2f} mm³ (자세 {k})")
+    return bad, worst, cnt
+
+
 def check():
+    bad_ov, worst, nsol = overlaps()
+    seq_ok = all(abs(ASTACK[i][1] - ASTACK[i + 1][2]) < 1e-9 for i in range(len(ASTACK) - 1)) and \
+        abs(ASTACK[0][2] - ASTACK[-1][1] - 5 * STUD) < 1e-9
+    low = min(-DY - R_OUT, -FR_Y) - FLOOR
+    rows3d = [
+        FRAME.check_row(inserts()),     # 앞뒤로 꽂는 핀은 앞뒤로 뚫린 구멍에만(holes.py)
+        ("뒤판·빔·핀·축·기어·직사각형 틀·랙끼리 겹치지 않음(8 자세)", not bad_ov,
+         ("; ".join(bad_ov[:6])) if bad_ov else f"입체 {nsol}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (뒤판은 앞뒤 구멍만 뚫어서 잼)"),
+        ("5칸 축 차례(부시 → 빔 4번 → 틀 긴 구멍 → 피니언 → 손잡이)가 축 길이 40 에 꼭 맞음", seq_ok, f"축 y {AX5[0]:.0f} ~ {AX5[1]:.0f}"),
+        ("부시 달린 3칸 핀: 부시 8 + 핀 16(빔 8 + 틀 7.8 / 랙 7.8 + 틀 7.8)", T <= FR_T, "틀 거는 핀은 부시가 뒤판 빈칸 안, 랙 핀은 부시가 앞"),
+        ("랙이 가장 내려가도 바닥에 안 닿음", low > 1.0, f"랙 아래 끝 ~ 뒤판 아랫면(바닥) {low:.2f} mm"),
+    ]
+    return rows3d + _check2d()
+
+
+def _check2d():
     rk = rack_body()
     n = 1100
     ov, gmin = 0.0, 9e9

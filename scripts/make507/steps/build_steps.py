@@ -16,7 +16,6 @@ import os
 import pathlib
 import re
 import shutil
-import socket
 import subprocess
 import sys
 import tempfile
@@ -42,11 +41,11 @@ W, H = 1200, 900
 
 
 # ═════════════ 모델 → ldr ═════════════
-def build(no):
+def build(no, out=None):
     p = f'{no:03d}'
     M = importlib.import_module(f'm{p}')
     G = importlib.import_module(f'n{p}').GUIDE
-    out = MAKE / 'steps' / p
+    out = pathlib.Path(out) if out else MAKE / 'steps' / p
     out.mkdir(parents=True, exist_ok=True)
 
     # 출력 부품 .dat
@@ -69,23 +68,29 @@ def build(no):
             raise SystemExit(f'{si}단계에 새 부품이 없어요')
         ids, cnt, prints = [], Counter(), Counter()
         for part in st['add']:
-            pos = L.to_ldu(part['pos'])
+            pos = L.origin_ldu(part)
             if part['kind'] == 'lego':
                 key = part['key']
-                f = L.PART_FILE.get(key)
-                if not f or not L.exists(f):
-                    raise SystemExit(f'Studio 부품 자료에 없는 부품: {key} → {f}')
-                lines.append(L.line1(L.color_of(key), pos, part['m'], f))
+                if key not in L.PART_FILE:
+                    raise SystemExit(f'Studio 부품 자료에 없는 부품: {key}' + (f' — {L.MISSING[key]}' if key in L.MISSING else
+                                                                       ' (ldraw.py PART_FILE 에 없음 — 고치지 말고 보고)'))
+                fs = L.part_files(key)
+                for f, col in fs:
+                    if not L.exists(f):
+                        raise SystemExit(f'Studio 부품 자료에 없는 부품: {key} → {f}')
+                    lines.append(L.line1(col, pos, part['m'], f))
                 cnt[key] += 1
+                nline = len(fs)          # 두 부품 한 벌(회전판·작은 바퀴)은 줄이 둘 → 그림 화면의 부품 번호도 둘
             else:
                 spec = M.PRINTS[part['name']]
                 lines.append(L.line1(L.PRINT_COLOR, pos, part['m'], spec['dat']))
                 prints[part['name']] += 1
                 if part['name'] not in used_print:
                     used_print.append(part['name'])
+                nline = 1
             placed.append(dict(part, step=si))
-            ids.append(idx)
-            idx += 1
+            ids += list(range(idx, idx + nline))
+            idx += nline
         lines.append('0 STEP')
         parts = [{'key': k, 'n': n} for k, n in cnt.items()] + \
                 [{'print': M.PRINTS[k]['stl'], 'label': M.PRINTS[k]['label'], 'icon': M.PRINTS[k]['icon'], 'n': n} for k, n in prints.items()]
@@ -121,16 +126,16 @@ def build(no):
 
 
 # ── 겹침 어림(PRD 6.2): 상자 부품끼리는 테두리 상자(같은 축에 꿴 것은 뺌), 고리 부품 ↔ 출력 부품은 입체로 ──
-AXIS_LOCAL = {'pin': 0, 'axle2': 0, 'axle3': 0, 'axle4': 0, 'axle5': 0, 'axle6': 0, 'axle7': 0, 'axle8': 0, 'axle9': 0, 'axle11': 0, 'axle12': 0,
-              'bush': 2, 'half_bush': 2, 'gear12': 2}
-RING = {'bush', 'half_bush', 'gear12'}
+AXIS_LOCAL = {k: 'XYZ'.index(a) for k, a in L.OWN_AXIS.items()}      # 축 하나로 정해지는 부품의 제 축
+RING = {k for k, a in L.OWN_AXIS.items() if a == 'Z'}                  # 축에 꿰는 고리 부품(부시·기어·바퀴 …)
 
 
 def _world(part):
     """상자 부품의 테두리 상자(틀 좌표 mm)와 축(점, 방향)"""
-    lo, hi = L.part_bbox(L.PART_FILE[part['key']])
+    bb = [L.part_bbox(f) for f, _ in L.part_files(part['key'])]
+    lo, hi = np.min([b[0] for b in bb], axis=0), np.max([b[1] for b in bb], axis=0)
     corners = np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
-    pos = np.array(L.to_ldu(part['pos']))
+    pos = L.origin_ldu(part)
     wl = corners @ part['m'].T + pos
     mm = wl @ L.A * L.LDU          # A 는 직교 → 역행렬 = 전치
     ax = None
@@ -152,10 +157,11 @@ def _coaxial(a, b):
 
 def _holes_mm(part):
     """부품의 구멍들(Studio 부품 자료의 구멍 기본 도형)을 틀 좌표 mm 의 (점, 방향)으로"""
-    pos = np.array(L.to_ldu(part['pos']))
+    pos = L.origin_ldu(part)
     out = []
-    for c, d in L.holes(L.PART_FILE[part['key']]):
-        out.append(((part['m'] @ c + pos) @ L.A * L.LDU, (part['m'] @ d) @ L.A))
+    for f, _ in L.part_files(part['key']):
+        for c, d in L.holes(f):
+            out.append(((part['m'] @ c + pos) @ L.A * L.LDU, (part['m'] @ d) @ L.A))
     return out
 
 
@@ -206,89 +212,113 @@ def overlap_check(placed, M, meshes):
 
 
 # ═════════════ 그림 찍기 ═════════════
-class Handler(SimpleHTTPRequestHandler):
-    out_dir = None
-    done = None
-    log = []
-
-    def log_message(self, *a):
-        pass
-
-    def translate_path(self, path):
-        path = unquote(urlparse(path).path)
-        if path.startswith('/ldraw/'):
-            return str(L.LDRAW / path[len('/ldraw/'):])
-        if path.startswith('/node_modules/'):
-            return str(ROOT / path.lstrip('/'))
-        if path.startswith('/steps-tool/'):
-            return str(HERE / path[len('/steps-tool/'):])
-        return str(PUBLIC / path.lstrip('/'))
-
-    def do_POST(self):
-        u = urlparse(self.path)
-        n = int(self.headers.get('Content-Length', 0))
-        body = self.rfile.read(n)
-        if u.path == '/save':
-            name = parse_qs(u.query).get('name', [''])[0]
-            if not re.fullmatch(r'step-\d\d\.png', name):
-                self.send_error(400)
-                return
-            b64 = body.decode().split(',', 1)[1]
-            (self.out_dir / name).write_bytes(base64.b64decode(b64))
-            print('  찍음', name)
-        elif u.path == '/log':
-            msg = body.decode('utf-8', 'replace')
-            Handler.log.append(msg)
-            print('  [화면]', msg)
-        elif u.path == '/done':
-            Handler.done.set()
-        self.send_response(204)
-        self.end_headers()
+def _ldraw_path(rel):
+    """/ldraw/… → Studio 부품 자료 파일. LDrawLoader 는 parts/·p/ 만 찾으므로, 없으면 UnOfficial/parts·UnOfficial/p 에서 찾는다
+    (7×11 틀 39794 처럼 Studio 가 UnOfficial 에만 둔 부품)."""
+    f = L.LDRAW / rel
+    low = rel.lower()
+    if not f.exists() and low.startswith(('parts/', 'p/')):
+        alt = ['UnOfficial/' + rel]
+        if low.startswith('p/') and not low.startswith('p/48/'):
+            # Studio 부품 몇 개(11×19 판 39369)는 p/48 에만 있는 1-24 원기둥을 48/ 없이 부른다
+            alt += ['p/48/' + rel[2:], 'UnOfficial/p/48/' + rel[2:]]
+        for a in alt:
+            g = L.LDRAW / a
+            if g.exists():
+                return g
+    return f
 
 
-def _port():
-    s = socket.socket()
-    s.bind(('127.0.0.1', 0))
-    p = s.getsockname()[1]
-    s.close()
-    return p
+def make_handler(no, out_dir):
+    """서버 하나에 딸린 처리기(실행마다 따로 — 상태를 클래스끼리 나누지 않음)"""
+    steps_url = f'/mm507/make/steps/{no:03d}/'
+
+    class Handler(SimpleHTTPRequestHandler):
+        done = threading.Event()
+        log = []
+
+        def log_message(self, *a):
+            pass
+
+        def translate_path(self, path):
+            path = unquote(urlparse(path).path)
+            if path.startswith('/ldraw/'):
+                return str(_ldraw_path(path[len('/ldraw/'):]))
+            if path.startswith('/node_modules/'):
+                return str(ROOT / path.lstrip('/'))
+            if path.startswith('/steps-tool/'):
+                return str(HERE / path[len('/steps-tool/'):])
+            if path.startswith(steps_url):              # 이 번호의 ldr·steps.json 은 출력 폴더(--out)에서
+                return str(out_dir / path[len(steps_url):])
+            return str(PUBLIC / path.lstrip('/'))
+
+        def do_POST(self):
+            u = urlparse(self.path)
+            n = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(n)
+            if u.path == '/save':
+                name = parse_qs(u.query).get('name', [''])[0]
+                if not re.fullmatch(r'step-\d\d\.png', name):
+                    self.send_error(400)
+                    return
+                b64 = body.decode().split(',', 1)[1]
+                (out_dir / name).write_bytes(base64.b64decode(b64))
+                print('  찍음', name)
+            elif u.path == '/log':
+                msg = body.decode('utf-8', 'replace')
+                Handler.log.append(msg)
+                print('  [화면]', msg)
+            elif u.path == '/done':
+                Handler.done.set()
+            self.send_response(204)
+            self.end_headers()
+
+    return Handler
 
 
-def serve(out_dir):
-    Handler.out_dir = out_dir
-    Handler.done = threading.Event()
-    port = _port()
-    srv = ThreadingHTTPServer(('127.0.0.1', port), Handler)
+def serve(no, out_dir):
+    """빈 포트를 운영체제가 골라 주게(포트 0) 서버를 띄운다 — 여러 번호를 동시에 돌려도 포트가 겹치지 않음"""
+    H_ = make_handler(no, pathlib.Path(out_dir))
+    srv = ThreadingHTTPServer(('127.0.0.1', 0), H_)
+    srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return srv, port
+    return srv, srv.server_address[1], H_
 
 
 def render(no, out_dir, timeout=240):
     p = f'{no:03d}'
+    out_dir = pathlib.Path(out_dir)
     for f in out_dir.glob('step-*.png'):
         f.unlink()
-    srv, port = serve(out_dir)
-    prof = tempfile.mkdtemp(prefix='mm507-chrome-')
+    srv, port, H_ = serve(no, out_dir)
+    prof = tempfile.mkdtemp(prefix=f'mm507-chrome-{p}-')      # 실행마다 새 임시 프로필(다른 크롬과 섞이지 않음)
     url = f'http://127.0.0.1:{port}/steps-tool/render.html?no={p}&save=1' + os.environ.get('STEPS_QS', '')
     cmd = [CHROME, '--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
            f'--user-data-dir={prof}', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
            f'--window-size={W},{H}', '--hide-scrollbars', url]
     proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        ok = Handler.done.wait(timeout)
+        ok = H_.done.wait(timeout)
     finally:
+        # 자기가 띄운 크롬(과 그 자식 프로세스)만 끈다 — PID 로 나무째. 다른 크롬은 건드리지 않음
         if os.name == 'nt':
             subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
             proc.kill()
-        proc.wait(10)
+        try:
+            proc.wait(10)
+        except subprocess.TimeoutExpired:
+            pass
         srv.shutdown()
         srv.server_close()
-        time.sleep(0.5)
-        shutil.rmtree(prof, ignore_errors=True)
+        for _ in range(10):                   # 크롬이 프로필 파일을 놓을 때까지 조금 기다렸다 지움
+            time.sleep(0.5)
+            shutil.rmtree(prof, ignore_errors=True)
+            if not os.path.exists(prof):
+                break
     if not ok:
         raise SystemExit(f'그림 찍기가 {timeout}초 안에 끝나지 않았어요')
-    if any(m.startswith('오류') for m in Handler.log):
+    if any(m.startswith('오류') for m in H_.log):
         raise SystemExit('그림 화면에서 오류가 났어요(위 [화면] 줄 참고)')
     n = len(list(out_dir.glob('step-*.png')))
     print(f'  그림 {n}장')
@@ -301,10 +331,11 @@ def main():
     ap.add_argument('--no-render', action='store_true')
     ap.add_argument('--serve', action='store_true')
     ap.add_argument('--render-only', action='store_true', help='ldr·steps.json 은 그대로 두고 그림만 다시 찍기')
+    ap.add_argument('--out', help='결과 폴더(기본 public/mm507/make/steps/NNN) — 시험으로 다른 곳에 만들 때')
     a = ap.parse_args()
+    out = pathlib.Path(a.out).resolve() if a.out else MAKE / 'steps' / f'{a.no:03d}'
     if a.serve:
-        out = MAKE / 'steps' / f'{a.no:03d}'
-        srv, port = serve(out)
+        srv, port, _ = serve(a.no, out)
         print(f'http://127.0.0.1:{port}/steps-tool/render.html?no={a.no:03d}&step=1  (Ctrl+C 로 끔)')
         try:
             while True:
@@ -313,10 +344,9 @@ def main():
             srv.shutdown()
         return
     if a.render_only:
-        out = MAKE / 'steps' / f'{a.no:03d}'
         data = json.loads((out / 'steps.json').read_text(encoding='utf-8'))
     else:
-        out, data = build(a.no)
+        out, data = build(a.no, out)
     if a.render_only or not a.no_render:
         n = render(a.no, out)
         if n != len(data['steps']):

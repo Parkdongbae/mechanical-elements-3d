@@ -1,10 +1,17 @@
 # 456 캐리의 회전 펌프 — 고정된 하트 모양 홈 캠을 따라, 도는 드럼의 피스톤 둘이 나왔다 들어간다(물 없이 움직임만).
 # 설계표: docs/mm507-sheets/456.md (드럼 각 a 에서 피스톤 핀 중심 반지름 ρ(a) = R0 + e(a), e 는 E 앞에서 0, 나머지에서 h)
 # 책상에 눕혀 위에서 본다(위에서 본 모습 = 책의 정면 단면). 드럼은 위에서 볼 때 시계 방향으로 돈다.
+#
+# 틀 구멍(Studio 부품 자료 39790 으로 확인): 눕힌 11×15 틀은 네 변 홀수 번만 위아래로 뚫린 구멍, 짝수 번은 옆 구멍이다.
+# 그래서 15칸 빔은 틀 짧은 변(왼변·오른변, 앞쪽부터 1~11번)의 7번(홀수, 위아래 구멍)에 핀으로 꽂는다.
+# 빔 줄(y 0)은 그대로 두고 틀을 앞으로 한 칸(8 mm) 옮겨 놓은 셈(틀 y −48 ~ 32) — 몸통·드럼 자리는 그대로.
 import math
 from functools import lru_cache
 
+import manifold3d as mf
+
 import common as CM
+import holes as HOL      # H 는 피스톤 드나드는 길이라 다른 이름으로
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -136,14 +143,135 @@ PARTS = [
     dict(file="456-piston.stl", label="피스톤", count=2, make=lambda: CM.layers([(piston_plan(), 0, T)]), probe=[(0, 0)]),
 ]
 
+
+# ── 조립 자리(단계 그림·겹침 검사용): 레고 실제 두께로, 틀 윗면 z 0(밑면 −8 = 책상), 빔 z 0~8 ──
+FRAME = HOL.Frame("frame11x15", at=(56.0, -48.0, -4.0), i="+y", j="-x")   # 눕힌 11×15 틀, 긴 변이 x, 왼변 7번 = (−56, 0)
+FR_T = 8.0
+BEAM_X = [-56.0 + STUD * k for k in range(15)]   # 15칸 빔 구멍 1~15번 (y 0, z 0~8)
+HZ = 8.0                       # 몸통 바닥(빔 윗면)
+RZ = HZ + BASE                 # drum·피스톤 바닥(홈 판 윗면에 얹힘) 18.6
+Z_BUSH = (RZ + T, RZ + T + 8.0)
+Z_G12 = (Z_BUSH[1], Z_BUSH[1] + 8.0)
+AX6 = (0.0, 6 * STUD)          # 6칸 축: 아래 끝 = 빔 밑면(틀 안쪽 빈 곳 위), 위 끝 48 — 12이 기어 위로 조금 나옴
+PH = T                         # 핀 반 길이(실제 핀은 한 칸 두께만큼 들어감)
+
+
+def housing_at():
+    return _housing_make().translate((0.0, 0.0, HZ))
+
+
+def drum_at(d):
+    return CM.layers([(drum_plan(), 0, T)]).rotate((0, 0, d)).translate((0.0, 0.0, RZ))
+
+
+def piston_solid_at(a):
+    """몸통 각 a 에 놓인 피스톤(핀 구멍 있음), 바닥 z 18.6"""
+    return CM.layers([(rot(mv(piston_plan(), rho(a), 0), a), RZ, RZ + T)])
+
+
+def piston_pin_at(a):
+    """피스톤 핀 가운데(틀 좌표): 반은 피스톤, 반은 아래 홈 속"""
+    return (rho(a) * math.cos(math.radians(a)), rho(a) * math.sin(math.radians(a)), RZ)
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("15칸 빔 1번 핀", (BEAM_X[0], 0.0), "z"), ("15칸 빔 15번 핀", (BEAM_X[14], 0.0), "z")]
+
+
+def _cyl(p, d, a, b, r, r_in=0.0):
+    """축 방향 d('x'|'y'|'z'), 축이 점 p 를 지나고 축 위 구간 a~b, 반지름 r(r_in 이면 관)"""
+    c = mf.Manifold.cylinder(b - a, r, r, 48).translate((0, 0, a))
+    if r_in > 0:
+        c = c - mf.Manifold.cylinder(b - a + 2, r_in, r_in, 32).translate((0, 0, a - 1))
+    M = {"z": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "x": [[0, 0, 1], [1, 0, 0], [0, 1, 0]], "y": [[0, 1, 0], [0, 0, 1], [1, 0, 0]]}[d]
+    q = list(p)
+    q["xyz".index(d)] = 0.0
+    return c.transform(CM.mat(M, q))
+
+
+def _box(x0, y0, z0, x1, y1, z1):
+    return mf.Manifold.cube((x1 - x0, y1 - y0, z1 - z0)).translate((x0, y0, z0))
+
+
+def frame_solid():
+    """눕힌 11×15 틀(z −8 ~ 0) — 구멍은 Studio 자료 방향대로만 뚫는다"""
+    a, b = FRAME.xyz(0, 0), FRAME.xyz(FRAME.nx - 1, FRAME.ny - 1)
+    x0, x1 = sorted((a[0], b[0]))
+    y0, y1 = sorted((a[1], b[1]))
+    m = _box(x0 - 4, y0 - 4, -FR_T, x1 + 4, y1 + 4, 0.0) - _box(x0 + 4, y0 + 4, -FR_T - 1, x1 - 4, y1 - 4, 1.0)
+    for i in range(FRAME.nx):
+        for j in range(FRAME.ny):
+            d = FRAME.dir(i, j)
+            if d:
+                c = FRAME.xyz(i, j)
+                k = "xyz".index(d)
+                m = m - _cyl(c, d, c[k] - 5, c[k] + 5, 2.45)
+    return m
+
+
+def beam_solid():
+    m = _box(-59.6, -3.6, 0.0, 59.6, 3.6, 8.0)
+    for x in BEAM_X:
+        m = m - _cyl((x, 0, 0), "z", -1, 9, 2.45)
+    return m
+
+
+@lru_cache(None)
+def static_solids():
+    return [("틀", frame_solid()), ("15칸 빔", beam_solid()),
+            ("빔 1번 핀", _cyl((BEAM_X[0], 0, 0), "z", -PH, PH, 2.4)), ("빔 15번 핀", _cyl((BEAM_X[14], 0, 0), "z", -PH, PH, 2.4)),
+            ("귀 핀 왼쪽", _cyl((-EAR_X, 0, 0), "z", HZ - PH, HZ + PH, 2.4)), ("귀 핀 오른쪽", _cyl((EAR_X, 0, 0), "z", HZ - PH, HZ + PH, 2.4)),
+            ("6칸 축", _cyl((0, 0, 0), "z", *AX6, 2.4)), ("몸통", housing_at()),
+            ("부시", _cyl((0, 0, 0), "z", *Z_BUSH, 3.6, 2.45)), ("12이 기어", _cyl((0, 0, 0), "z", *Z_G12, 6.8, 2.45))]
+
+
+def moving_solids(d):
+    out = [("드럼", drum_at(d))]
+    for k, a in enumerate((d, d + 180.0)):
+        out.append((f"피스톤 {k + 1}", piston_solid_at(a)))
+        out.append((f"피스톤 핀 {k + 1}", _cyl(piston_pin_at(a), "z", RZ - PH, RZ + PH, 2.4)))
+    return out
+
+
+ALLOWED = {("6칸 축", "드럼")}   # 축이 제 십자 구멍에 들어간 것
+
+
+def overlaps(angles=range(0, 360, 45)):
+    """멈춘 부품끼리 한 번, 도는 부품(드럼·피스톤·피스톤 핀)은 45° 마다 모든 부품과"""
+    st = static_solids()
+    bad, worst, n = [], 0.0, 0
+
+    def one(a, ma, b, mb, tag=""):
+        nonlocal worst, n
+        if (a, b) in ALLOWED or (b, a) in ALLOWED:
+            return
+        v = (ma ^ mb).volume()
+        n += 1
+        worst = max(worst, v)
+        if v > 0.05:
+            bad.append(f"{a}↔{b}{tag} {v:.2f}")
+    for i in range(len(st)):
+        for j in range(i + 1, len(st)):
+            one(*st[i], *st[j])
+    for d in angles:
+        mv_ = moving_solids(float(d))
+        for i in range(len(mv_)):
+            for j in range(i + 1, len(mv_)):
+                one(*mv_[i], *mv_[j], f"({d}°)")
+            for s in st:
+                one(*mv_[i], *s, f"({d}°)")
+    return bad, worst, n
+
+
 GUIDE = dict(
     principle="몸통 바닥에 하트 모양 홈이 파여 있고, 드럼의 홈 속 피스톤 두 개는 핀으로 이 홈을 따라가요. 드럼을 돌리면 피스톤이 홈 모양대로 나왔다 들어가요. "
               "E 막이 앞에서는 쏙 들어가 지나가고, 나머지 자리에서는 방 벽까지 나와서 앞에 있는 물을 M 으로 밀고 뒤로는 L 에서 물을 끌어와요.",
     lego=[("frame11x15", 1, "바닥"), ("beam15", 1, "가로 받침"), ("pin", 6), ("axle6", 1), ("bush", 1), ("gear12", 1, "손잡이")],
     steps=[
-        "11×15 틀(하늘색)을 책상에 눕혀요(긴 변이 가로). 15칸 빔(검정)을 틀 위에 가로로 얹고, 빔의 1번 구멍을 틀 왼변 6번(가운데) 구멍에, 15번 구멍을 오른변 6번 구멍에 핀(검정)으로 꽂아요.",
+        "11×15 틀(하늘색)을 책상에 눕혀요(긴 변이 가로). 15칸 빔(검정)을 틀 위에 가로로 얹고, 빔의 1번 구멍을 틀 왼변 7번 구멍에, 15번 구멍을 오른변 7번 구멍에 핀(검정)으로 꽂아요. 짧은 변(왼변·오른변) 구멍은 앞쪽부터 1~11번이고, 홀수 번만 위아래로 뚫려 있어요(짝수 번은 옆으로 뚫린 구멍).",
         "몸통을 홈과 벽이 위로 오게 빔 위에 얹고, 양옆 귀의 구멍을 빔 2번·14번 구멍에 핀(검정)으로 꽂아요. E 막이(벽이 안으로 두툼하게 들어온 곳)가 앞(내 쪽)에 오게 해요.",
-        "피스톤 두 개의 구멍에 핀(검정)을 반만 꽂아 아래로 8 mm 나오게 해요. 6칸 축(빨강)을 빔 8번 구멍과 몸통 가운데 구멍에 꽂고, 드럼을 축에 끼워 몸통 안 홈 판 위에 얹어요.",
+        "피스톤 두 개의 구멍에 핀(검정)을 반만 꽂아 아래로 8 mm 나오게 해요. 6칸 축(빨강)을 몸통 가운데 구멍으로 빔 8번 구멍까지 꽂아 아래 끝을 빔 밑면에 맞추고, 드럼을 축에 끼워 몸통 안 홈 판 위에 얹어요.",
         "드럼의 두 홈에 피스톤을 둥근 끝이 바깥을 보게 넣으면서, 아래로 나온 핀을 하트 홈에 넣어요. E 앞에 오는 피스톤은 쏙 들어간 자리, 반대쪽은 다 나온 자리예요.",
         "축 위에 부시(연회색)와 12이 기어(검정)를 끼워 손잡이로 써요. 위에서 볼 때 시계 방향으로 고르게 돌리며 피스톤이 E 앞에서 들어갔다 다시 나오는 것을 봐요.",
     ],
@@ -190,7 +318,15 @@ def check():
     e_drum = Point(0, 0).buffer(R_D, 180).distance(e_block())
     stroke = max(e_of(a) for a in range(-180, 180)) - min(e_of(a) for a in range(-180, 180))
     in_slot = min(R_D - (rho(a) + -PIN_IN) for a in range(-180, 180))
+    bad_ov, worst_ov3, nov = overlaps()
     return [
+        FRAME.check_row(inserts()),     # 세로로 꽂는 핀은 위아래 구멍에만(holes.py)
+        ("레고·출력 부품끼리 겹치지 않음(드럼 45° 마다)", not bad_ov,
+         ("; ".join(bad_ov[:6])) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov3:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("6칸 축: 빔 밑면 ~ 12이 기어 위", AX6[0] >= 0.0 and AX6[1] >= Z_G12[1],
+         f"축 z {AX6[0]:.0f} ~ {AX6[1]:.0f}: 빔 → 몸통 {HZ:.0f}~{HZ + BASE:.1f} → 드럼 {RZ:.1f}~{RZ + T:.1f} → 부시 → 12이 기어 {Z_G12[0]:.1f}~{Z_G12[1]:.1f}"),
+        ("피스톤 핀 아래 끝 ~ 홈 바닥 / 핀 위 끝 ~ 피스톤 윗면", RZ - PH - (HZ + FLOOR) >= 0.4 and PH <= T + 0.2,
+         f"{RZ - PH - (HZ + FLOOR):.1f} mm / 핀 반 길이 {PH} = 피스톤 두께 {T}"),
         ("피스톤 ↔ 방 벽·E 막이 겹침 0(0.5° 마다 한 바퀴)", worst_ov < 1e-6, f"겹친 넓이 최대 {worst_ov:.5f} mm², 가장 가까울 때 {dmin_wall:.2f} mm"),
         ("다 나온 피스톤 끝 ↔ 방 벽 틈", 0.2 <= min(out_gap) and max(out_gap) <= 0.6, f"{min(out_gap):.2f}~{max(out_gap):.2f} mm"),
         ("피스톤 ↔ 드럼 홈 옆 틈(겹침 0)", dmin_drum >= 0.15, f"{dmin_drum:.2f} mm"),
@@ -210,10 +346,25 @@ def check():
 
 
 # ── 그림 ─────────────────────────────────────────────
+def _side_hole_marks(f):
+    """옆 구멍(위아래로 안 뚫림)은 틀 색으로 막고 뚫린 방향으로 짧은 선"""
+    for i in range(FRAME.nx):
+        for j in range(FRAME.ny):
+            d = FRAME.dir(i, j)
+            if d in ("x", "y"):
+                x, y, _ = FRAME.xyz(i, j)
+                f.lego(Point(x, y).buffer(2.45, 24), "frame11x15", 1.0, 0.6)
+                if d == "x":
+                    f.line(x - 3.4, y, x + 3.4, y, "dim")
+                else:
+                    f.line(x, y - 3.4, x, y + 3.4, "dim")
+
+
 def _scene(f, d, title, show_frame=True):
     if show_frame:
-        fr, bot, left, right, top = frame(15, 11, -56, -40)
+        fr, bot, left, right, top = frame(15, 11, -56, -48)
         f.lego(fr, "frame11x15", 0.9)
+        _side_hole_marks(f)
         g, pts = beam(15, -56, 0)
         f.lego(g, "beam15", 0.95)
         for x in (-56, 56, -EAR_X, EAR_X):
@@ -278,10 +429,10 @@ def draw():
     f.text(20, 32, "456 조립 — 위에서 본 모습(책상에 눕힘). 빨강·초록 = 두 피스톤, 빨간 점선 = 드럼 밑 하트 홈", "h", "start", px=True)
     f.at(230, 250, 3.0)
     _scene(f, 60.0, "드럼 60°: 빨강 다 나옴, 초록은 나오는 중")
-    fr, bot, left, right, top = frame(15, 11, -56, -40)
+    fr, bot, left, right, top = frame(15, 11, -56, -48)
     hole_numbers(f, left, dx=-6.5, dy=-1.2)
     g, pts = beam(15, -56, 0)
-    f.label(-56, 1.5, -62, 62, "15칸 빔 1번 → 틀 왼변 6번(핀)", "start")
+    f.label(-56, 1.5, -62, 62, "15칸 빔 1번 → 틀 왼변 7번(핀)", "start")
     f.label(-EAR_X, 1.5, -26, 54, "몸통 귀 → 빔 2번(핀)", "start")
     f.at(610, 250, 3.0)
     _scene(f, -90.0, "드럼 −90°: 빨강이 E 앞에서 다 들어감")
@@ -295,7 +446,7 @@ def draw():
     f.label(*pm, 60, -30, "M 나감", "start")
     f.label(0.5, 0.5, 34, 58, "6칸 축: 빔 8번 구멍", "end")
     y = notes(f, 450, [
-        "층(아래 → 위): 11×15 틀 → 15칸 빔(1번·15번 구멍이 틀 왼변·오른변 6번에 핀) → 몸통(귀가 빔 2번·14번에 핀) → 드럼·피스톤 둘 → 부시 → 12이 기어.",
+        "층(아래 → 위): 11×15 틀 → 15칸 빔(1번·15번 구멍이 틀 왼변·오른변 7번(위아래 구멍)에 핀) → 몸통(귀가 빔 2번·14번에 핀) → 드럼·피스톤 둘 → 부시 → 12이 기어.",
         "피스톤 구멍의 핀(검정)은 아래로 8 mm 나와 몸통의 하트 홈에 들어간다. 축은 빔 8번 구멍과 몸통 가운데 구멍에서 헛돌고 드럼만 돌린다.",
         "위에서 볼 때 시계 방향으로 돌린다. 물은 없지만, L 쪽 피스톤 뒤가 물을 빨아들이는 방, M 쪽 피스톤 앞이 물을 밀어내는 방이다.",
     ])
