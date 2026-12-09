@@ -136,12 +136,7 @@ def _on_worm(key, x0, x1):
 
 def _band():
     """고무줄: 2칸 빔 끝 핀 ~ A 윗변 5번 3칸 핀의 바깥 끝(같은 높이 z −20)을 지나는 고리 — 흔들 축 끝(−16)보다 바깥이라 닿지 않음"""
-    a = np.array(W(*N.LEVER_P, ZL0 - 4))
-    b = np.array(W(*N.BAND_PIN, ZL0 - 4))
-    u = (b - a) / np.linalg.norm(b - a)
-    z = np.array([0, -1.0, 0])                  # 핀 방향(단계 좌표)
-    n = z - (z @ u) * u
-    return L.along('band_yellow', tuple((a + b) / 2), n / np.linalg.norm(n))
+    return L.band('band_yellow', [W(*N.LEVER_P, ZL0 - 4), W(*N.BAND_PIN, ZL0 - 4)], normal='y')   # 두 핀에 걸려 늘어난 모양
 
 
 STEPS = [

@@ -99,10 +99,10 @@ def step_imgs(no):
     p = f'{no:03d}'
     f = MAKE / 'steps' / p / 'steps.json'
     if not f.exists():
-        return None, None
+        return None, None, None
     if TRACKED_STEPS is not None and f'public/mm507/make/steps/{p}/steps.json' not in TRACKED_STEPS:
         print(f'  {p}: steps.json 이 아직 git 에 없어 단계 그림을 넣지 않아요')
-        return None, None
+        return None, None, None
     sj = json.loads(f.read_text(encoding='utf-8'))
     out = []
     for s in sj['steps']:
@@ -114,7 +114,8 @@ def step_imgs(no):
                 parts.append({'print': q['print'], 'label': q['label'], 'n': q['n'],
                               'icon': q['icon'] if (MAKE / q['icon']).exists() else None})
         out.append({'img': f'steps/{p}/{s["img"]}', 'text': s['text'], 'parts': parts, 'view': s.get('view')})
-    return out, sj.get('after', [])
+    ldr = sj.get('ldr')                  # 내려받기용 LDraw(압축) — Studio 2.0 에서 열 수 있음
+    return out, sj.get('after', []), (f'steps/{p}/{ldr}' if ldr and (MAKE / 'steps' / p / ldr).exists() else None)
 
 
 guides = []
@@ -141,10 +142,12 @@ for mod in items.load_all(nos):
         'note': G.get('note', ''), 'steps': G['steps'], 'ask': G.get('ask', []),
         'common': G.get('common', []), 'simplify': G.get('simplify', []), 'figs': figs_of(mod.NO),
     }
-    si, after = step_imgs(mod.NO)
+    si, after, ldr = step_imgs(mod.NO)
     if si:
         card['stepImgs'] = si
         card['stepsAfter'] = after
+        if ldr:
+            card['stepLdr'] = ldr
     guides.append(card)
 
 start = {

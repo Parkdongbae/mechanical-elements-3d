@@ -73,20 +73,26 @@ PART_FILE = {
     'rack': '64781.dat', 'rack_short': '87761.dat',
     'disc6': '4185.dat', 'tire_small': ('61254.dat', '56903.dat'), 'wheel_big': '49295.dat',
     'band_yellow': '85546.dat', 'band_white': '85543.dat',
+    # 2026-12-10 Studio 의 data/elementInfoList.json(요소 번호 → BrickLink 번호)으로 찾음 — 디자인 번호와 LDraw 번호가 다름:
+    #   rack_curved 요소 6322255 → 24121(Technic Gear Ring Quarter 11×11 with 35 Teeth, UnOfficial)
+    #   joint_gray67 요소 6321303 → 87082(Technic Pin Long with Pin Hole = 「Beam 1m w/2 snaps」)
+    #   perp_dark19 요소 6331716 → 32039(Technic Connector (Axle/Bush) Type 1 = 「Catch w/cross hole」)
+    #   u_link 요소 6278412 → 87408(Technic Connector Toggle Joint Double with Axle and Pin Holes)
+    #   wheel_small 요소 6460453 → 39367pb01(Wheel 56×14 with Fixed Medium Azure Rubber Tire — 타이어 색이 파일에 박혀 있음).
+    #     39367.dat(그냥 바퀴)는 안에서 부르는 기본 도형 3개가 Studio 자료에 없어, 그림 화면에서는 build_steps.py 가 그 도형을 만들어 준다.
+    'rack_curved': '24121.dat', 'joint_gray67': '87082.dat', 'perp_dark19': '32039.dat', 'u_link': '87408.dat',
+    'wheel_small': '39367pb01.dat',
 }
 
 # 한 키에 두 부품·두 색인 것: 부품 차례대로 색(LDraw 번호)
 KEY_COLORS = {'turntable_big': (0, 71), 'turntable_small': (0, 71), 'tire_small': (0, 15)}
 
-# Studio 부품 자료에 없어 넣지 못한 키(비슷한 것을 억지로 넣지 않음). 이 키를 쓰는 번호는 그림 단계를 만들지 말고 보고.
+# 파일에 박힌 색 번호 중 LDConfig.ldr 에 없는 것(Studio 고유) — ldr 안에 색 정의를 넣어 준다
+EXTRA_COLOURS = ['0 !COLOUR Studio_Medium_Azure CODE 10322 VALUE #3EC2DD EDGE #333333']
+
+# Studio 부품 자료에 없어 넣지 못한 키. 고무줄은 L.band(...) 로 늘어난 모양을 그린다(85546·85543 의 둥근 고리 대신 써도 됨).
 MISSING = {
-    'rack_curved': '디자인 43038(1/4 원 톱니 막대 11×11) — 자료에 없음',
-    'joint_gray67': '디자인 44874(Beam 1m w/2 snaps) — 자료에 없음',
-    'perp_dark19': '디자인 42135(Catch w/cross hole) — 자료에 없음, 대조표도 확신 「하」',
-    'u_link': '디자인 87408 로 보이나 대조표 확신 「하」(확인 못 함) — 넣지 않음',
-    'band_red': '디자인 85544 — 자료의 85544 는 「Train Wheel Large Traction Band」(다른 부품), 고무줄 Ø24 없음',
-    'wheel_small': '디자인 39367 은 있으나 그 안에서 부르는 기본 도형 48/11-48con28·48/11-48ring20·48/1-4con69 가 Studio 자료에 없어 '
-                   '그림 화면(LDrawLoader)이 부품을 통째로 못 읽음',
+    'band_red': '디자인 85544 — 자료의 85544 는 「Train Wheel Large Traction Band」(다른 부품), 고무줄 Ø24 없음 → L.band("band_red", 점들) 로 그림',
 }
 
 # 제 원점이 부품 가운데가 아닌 것: 「기준점」(LDU, 부품 제 좌표). lego() 의 자리는 이 기준점 자리다.
@@ -166,9 +172,165 @@ def origin_ldu(part):
     return pos - part['m'] @ np.array(fix) if fix else pos
 
 
-def printed(name):
-    """출력 부품 하나: mNNN.PRINTS 의 이름. 메시가 이미 틀 좌표 조립 자리에 있으므로 원점·돌림 없음"""
-    return dict(kind='print', name=name, pos=(0.0, 0.0, 0.0), m=np.eye(3))
+def printed(name, shift=(0.0, 0.0, 0.0), turn_to=None, about=(0.0, 0.0, 0.0)):
+    """출력 부품 하나: mNNN.PRINTS 의 이름. 메시가 이미 틀 좌표 조립 자리에 있으므로 기본은 원점·돌림 없음.
+    같은 출력 부품을 다른 자리에 하나 더 놓을 때(make() 는 첫째 자리 하나만 만들면 됨):
+      shift   = 첫째 자리에서 옮길 거리 mm. 예) printed('gear', shift=(0, 24, 0))
+      turn_to = 돌림(틀 좌표 3×3 행렬, 또는 ('z', 90) 처럼 축·각도) — about 점(틀 좌표 mm) 둘레로 돌린 뒤 shift 만큼 옮김.
+        예) 반대쪽에 거울처럼 돌려 놓기: printed('arm', turn_to=('z', 180), about=(16, 24, 0))
+    LDraw 줄은 같은 .dat 를 다른 행렬로 한 번 더 부른다(파일이 커지지 않음)."""
+    R = np.eye(3) if turn_to is None else _turn_mm(turn_to)
+    about = np.asarray(about, float)
+    t = about + np.asarray(shift, float) - R @ about          # 틀 좌표에서 x' = R x + t
+    return dict(kind='print', name=name, pos=tuple(t), m=_clean(A @ R @ A.T), R=R)
+
+
+def _turn_mm(r):
+    """('z', 90) 또는 3×3 → 틀 좌표 돌림 행렬"""
+    if isinstance(r, tuple) and isinstance(r[0], str):
+        ax, deg = r
+        c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+        i = 'xyz'.index(ax.lstrip('+-'))
+        if ax.startswith('-'):
+            s = -s
+        M = np.eye(3)
+        j, k = (i + 1) % 3, (i + 2) % 3
+        M[j, j], M[j, k], M[k, j], M[k, k] = c, -s, s, c
+        return _clean(M)
+    return np.asarray(r, float)
+
+
+def tag(part, name):
+    """부품에 이름표를 붙인다 — MESH·HOOK·FIT_SKIP 에서 키 대신 이 이름으로 가리킬 수 있게. 예) L.tag(L.along('pin', …), '고무줄 핀')"""
+    part['tag'] = name
+    return part
+
+
+def nofit(part):
+    """그림 배율을 정할 때 이 부품은 빼기(긴 축처럼 모델을 작게 만드는 것 — 끝이 그림 밖으로 잘려도 됨)"""
+    part['fit'] = False
+    return part
+
+
+# ── 고무줄·끈(늘어난 모양을 얇은 관으로 그림, MPD 안의 .dat) ──
+PIN_R = 2.4          # 고무줄이 걸리는 핀·축 반지름 mm
+
+
+def _plane_basis(pts, normal):
+    pts = np.asarray(pts, float)
+    if normal is not None:
+        n = _mm(normal)
+    else:
+        c = pts.mean(0)
+        _, _, vt = np.linalg.svd(pts - c)
+        n = vt[2]
+    u = np.cross(n, [1.0, 0, 0] if abs(n[0]) < 0.9 else [0, 1.0, 0])
+    u /= np.linalg.norm(u)
+    return n / np.linalg.norm(n), u, np.cross(n, u)
+
+
+def _hull2(p):
+    """2D 볼록 껍질(반시계, 단조 사슬)"""
+    p = sorted(set(map(tuple, np.round(p, 6))))
+    if len(p) < 3:
+        return np.array(p)
+
+    def cr(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, hi = [], []
+    for q in p:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], q) <= 0:
+            lo.pop()
+        lo.append(q)
+    for q in reversed(p):
+        while len(hi) >= 2 and cr(hi[-2], hi[-1], q) <= 0:
+            hi.pop()
+        hi.append(q)
+    return np.array(lo[:-1] + hi[:-1])
+
+
+def _tube(path, r, closed, seg=10):
+    """점 줄(틀 좌표 mm)을 따라가는 반지름 r 관 → trimesh"""
+    import trimesh
+    P = np.asarray(path, float)
+    n = len(P)
+    T = np.zeros_like(P)
+    for i in range(n):
+        a = P[(i + 1) % n] if (closed or i < n - 1) else P[i]
+        b = P[i - 1] if (closed or i > 0) else P[i]
+        t = a - b
+        T[i] = t / (np.linalg.norm(t) or 1)
+    # 평행 이동 틀(비틀림 없이)
+    ref = np.cross(T[0], [0, 0, 1.0])
+    if np.linalg.norm(ref) < 1e-6:
+        ref = np.cross(T[0], [1.0, 0, 0])
+    N = [ref / np.linalg.norm(ref)]
+    for i in range(1, n):
+        v = N[-1] - (N[-1] @ T[i]) * T[i]
+        N.append(v / np.linalg.norm(v))
+    ang = np.linspace(0, 2 * np.pi, seg, endpoint=False)
+    V = []
+    for i in range(n):
+        B = np.cross(T[i], N[i])
+        V += [P[i] + r * (math.cos(a) * N[i] + math.sin(a) * B) for a in ang]
+    F = []
+    rings = n if closed else n - 1
+    for i in range(rings):
+        j = (i + 1) % n
+        for k in range(seg):
+            a, b = i * seg + k, i * seg + (k + 1) % seg
+            c, d = j * seg + (k + 1) % seg, j * seg + k
+            F += [(a, b, c), (a, c, d)]
+    if not closed:                          # 끝 막기
+        V += [P[0], P[-1]]
+        c0, c1 = len(V) - 2, len(V) - 1
+        for k in range(seg):
+            F.append((c0, (k + 1) % seg, k))
+            F.append((c1, (n - 1) * seg + k, (n - 1) * seg + (k + 1) % seg))
+    return trimesh.Trimesh(np.array(V), np.array(F), process=False)
+
+
+def band(key, points, thick=1.6, normal=None, color=None):
+    """핀·도르래에 걸린 고무줄(늘어난 모양). key = 'band_yellow'·'band_white'·'band_red'(준비물 개수에 셈).
+    points = 고무줄이 감기는 것들의 가운데: (x, y, z) 는 핀(반지름 2.4), ((x, y, z), r) 은 반지름 r 도르래(홈 바닥).
+    모두 한 평면에 있어야 한다. 점이 둘뿐이면 normal(핀 축 방향, 예: '+y')을 꼭 준다. thick = 고무줄 굵기 mm.
+    예) L.band('band_yellow', [(0, -12, 20), (40, -12, 20)], normal='y')"""
+    cs = [(np.asarray(p[0], float), float(p[1])) if len(p) == 2 and not np.isscalar(p[0]) else (np.asarray(p, float), PIN_R)
+          for p in points]
+    cen = np.array([c for c, _ in cs])
+    if normal is None and len(cs) < 3:
+        raise ValueError('band: 점이 둘이면 normal(핀 축 방향)을 주세요')
+    n, u, v = _plane_basis(cen, normal)
+    o = cen.mean(0)
+    pts2 = []
+    for c, r in cs:
+        rr = r + thick / 2
+        for a in np.linspace(0, 2 * np.pi, 48, endpoint=False):
+            q = c - o + rr * (math.cos(a) * u + math.sin(a) * v)
+            pts2.append((q @ u, q @ v))
+    h = _hull2(np.array(pts2))
+    path = [o + x * u + y * v for x, y in h]
+    col = COLOR_CODE[color] if isinstance(color, str) else (color if color is not None else color_of(key))
+    return dict(kind='shape', key=key, mesh=_tube(path, thick / 2, True), color=col, pos=(0.0, 0.0, 0.0), m=np.eye(3))
+
+
+def string(points, thick=1.0, color='하양', closed=False):
+    """끈: 점 줄(틀 좌표 mm)을 잇는 가는 관. 레고 준비물이 아니라 개수에는 세지 않는다(산 것은 GUIDE['buy']).
+    도르래에 감기는 곳은 점을 촘촘히 주거나 L.arc(…) 로 만든 점을 이어 붙인다.
+    예) L.string([(0, 0, 30), (0, 0, 10)] + L.arc((0, 0, 30), 8, '+y', 0, 180))"""
+    col = COLOR_CODE[color] if isinstance(color, str) else color
+    return dict(kind='shape', key=None, mesh=_tube([np.asarray(p, float) for p in points], thick / 2, closed), color=col,
+                pos=(0.0, 0.0, 0.0), m=np.eye(3))
+
+
+def arc(c, r, axis, a0, a1, n=16):
+    """끈이 도르래에 감기는 호의 점들: 가운데 c, 반지름 r, 도르래 축 axis, 각도 a0 → a1(도, 축 둘레 오른나사)"""
+    d = _mm(axis)
+    u = np.cross(d, [1.0, 0, 0] if abs(d[0]) < 0.9 else [0, 1.0, 0])
+    u /= np.linalg.norm(u)
+    w = np.cross(d, u)
+    return [tuple(np.asarray(c, float) + r * (math.cos(math.radians(a)) * u + math.sin(math.radians(a)) * w))
+            for a in np.linspace(a0, a1, n)]
 
 
 # ── 자리 잡기 도우미(mNNN.py 에서 한 줄로) ──
@@ -176,7 +338,7 @@ def printed(name):
 # 「제 축」= 부품 파일 안의 축(LDraw). 핀·축 = X, 부시·기어·바퀴 = Z, 회전판 = Y. 빔은 구멍 축 Y·길이 Z.
 _X_PARTS = ('pin', 'pin_free', 'pin3', 'pin3_free', 'pin_short', 'axle_pin_free', 'axle_pin', 'axle_pin3', 'axle_pin_long',
             'pin3_bush', 'pin3_bush_red', 'ball_pin', 'pin_conn_slot', 'axle_long', 'axle4_stop', 'axle5_stop', 'axle8_stop',
-            'worm_long') + tuple(f'axle{n}' for n in (2, 3, 4, 5, 6, 7, 8, 9, 11, 12))
+            'worm_long', 'joint_gray67') + tuple(f'axle{n}' for n in (2, 3, 4, 5, 6, 7, 8, 9, 11, 12))
 _Z_PARTS = ('bush', 'half_bush', 'gear12', 'gear12_bevel', 'gear20', 'gear20_bevel', 'gear20_blue', 'gear28', 'gear36',
             'gear_round4', 'disc6', 'tire_small', 'wheel_small', 'wheel_big', 'band_yellow', 'band_white', 'joint_white76',
             'joint_red84', 'tube2')
@@ -393,35 +555,79 @@ def title_of(name):
 
 
 # ── STL → LDraw 부품(.dat) ──
-def mesh_to_dat(mesh, name, title, edge_deg=30.0, edge=None, lines=()):
+def _q(x, step):
+    """좌표를 step(LDU) 눈금으로 — 내려받기용 ldr 를 작게"""
+    r = round(x / step) * step
+    s = f'{r:.2f}'.rstrip('0').rstrip('.')
+    return '0' if s in ('-0', '', '-') else s
+
+
+def cluster(mesh, cell):
+    """꼭짓점 모으기로 면 수 줄이기(내려받기용): cell mm 칸마다 꼭짓점 하나(이차 오차가 가장 작은 자리).
+    돌려주는 것: (새 꼭짓점 mm, 옛 꼭짓점 → 새 번호). 면은 cid[faces] 에서 세 점이 다른 것만 남긴다."""
+    v = np.asarray(mesh.vertices, float)
+    f = np.asarray(mesh.faces)
+    key = np.floor((v - v.min(0)) / cell).astype(np.int64)
+    _, cid = np.unique(key, axis=0, return_inverse=True)
+    cid = cid.reshape(-1)
+    C = int(cid.max()) + 1
+    n = np.asarray(mesh.face_normals, float)
+    area = np.asarray(mesh.area_faces, float)
+    p = np.c_[n, -(n * v[f[:, 0]]).sum(1)]
+    K = p[:, :, None] * p[:, None, :] * area[:, None, None]
+    Q = np.zeros((C, 4, 4))
+    for k in range(3):
+        np.add.at(Q, cid[f[:, k]], K)
+    cnt = np.bincount(cid, minlength=C).astype(float)
+    mean = np.zeros((C, 3))
+    np.add.at(mean, cid, v)
+    mean /= cnt[:, None]
+    Aq, bq = Q[:, :3, :3], -Q[:, :3, 3]
+    w, U = np.linalg.eigh(Aq)
+    r = bq - np.einsum('cij,cj->ci', Aq, mean)
+    lim = np.maximum(w[:, -1:] * 1e-3, 1e-12)
+    coef = np.einsum('cji,cj->ci', U, r) / np.where(w > lim, w, np.inf)
+    x = mean + np.einsum('cij,cj->ci', U, coef)
+    far = np.linalg.norm(x - mean, axis=1) > cell
+    x[far] = mean[far]
+    return x, cid
+
+
+def mesh_to_dat(mesh, name, title, edge_deg=30.0, edge=None, lines=(), step=None, cell=None):
     """trimesh 메시(틀 좌표 mm, 이미 조립 자리에 놓인 것)를 LDraw 부품 글로 바꾼다.
     색은 16(부를 때 정하는 색), 날카로운 모서리(edge_deg 넘게 꺾인 곳)와 열린 테두리는 2번 선으로.
     edge(a, b) 를 주면 그 함수가 True 인 모서리(틀 좌표 mm 두 점)만 선으로 넣는다.
-    lines 는 따로 더 그을 선 [(점, 점), ...](틀 좌표 mm) — 예: 웜 나사산 마루의 나선."""
+    lines 는 따로 더 그을 선 [(점, 점), ...](틀 좌표 mm) — 예: 웜 나사산 마루의 나선.
+    step(LDU) 을 주면 좌표를 그 눈금으로 줄여 쓰고, cell(mm) 을 주면 꼭짓점을 모아 면 수를 줄인다(내려받기용)."""
+    import trimesh
     vm = np.asarray(mesh.vertices, dtype=float)
+    faces = np.asarray(mesh.faces)
+    ang = mesh.face_adjacency_angles
+    pairs = [e for e in mesh.face_adjacency_edges[ang > math.radians(edge_deg)]
+             if edge is None or edge(vm[e[0]], vm[e[1]])]
+    open_e = trimesh.grouping.group_rows(mesh.edges_sorted, require_count=1)       # 짝이 없는 모서리(열린 테두리)
+    pairs = np.array(pairs + list(mesh.edges_sorted[open_e]), dtype=np.int64).reshape(-1, 2)
+    if cell:
+        vm, cid = cluster(mesh, cell)
+        faces = cid[faces]
+        faces = faces[(faces[:, 0] != faces[:, 1]) & (faces[:, 1] != faces[:, 2]) & (faces[:, 0] != faces[:, 2])]
+        _, keep = np.unique(np.sort(faces, axis=1), axis=0, return_index=True)
+        faces = faces[np.sort(keep)]
+        pairs = np.sort(cid[pairs], axis=1)
+        pairs = np.unique(pairs[pairs[:, 0] != pairs[:, 1]], axis=0)
     v = vm @ A.T / LDU
+    fm = (lambda x: _f(round(x, 3))) if step is None else (lambda x: _q(x, step))
     out = [f'0 {title}', f'0 Name: {name}', '0 Author: make507 build_steps.py', '0 !LDRAW_ORG Unofficial_Part',
            '0 BFC CERTIFY CCW', '']
     # 틀 좌표가 오른손이고 A 의 행렬식이 +1 이라 감김 방향이 그대로다. LDraw 는 −Y 가 위라 화면에서는 뒤집혀 보이지만
     # 돌림이므로 바깥 면은 그대로 바깥이다.
-    for a, b, c in mesh.faces:
-        out.append('3 16 ' + ' '.join(_f(round(x, 3)) for x in (*v[a], *v[b], *v[c])))
-    adj = mesh.face_adjacency
-    ang = mesh.face_adjacency_angles
-    sharp = mesh.face_adjacency_edges[ang > math.radians(edge_deg)]
-    for a, b in sharp:
-        if edge is not None and not edge(vm[a], vm[b]):
-            continue
-        out.append('2 24 ' + ' '.join(_f(round(x, 3)) for x in (*v[a], *v[b])))
-    # 짝이 없는 모서리(열린 테두리)
-    import trimesh
-    open_e = trimesh.grouping.group_rows(mesh.edges_sorted, require_count=1)
-    for a, b in mesh.edges_sorted[open_e]:
-        out.append('2 24 ' + ' '.join(_f(round(x, 3)) for x in (*v[a], *v[b])))
+    for a, b, c in faces:
+        out.append('3 16 ' + ' '.join(fm(x) for x in (*v[a], *v[b], *v[c])))
+    for a, b in pairs:
+        out.append('2 24 ' + ' '.join(fm(x) for x in (*v[a], *v[b])))
     for a, b in lines:
         pa, pb = A @ np.asarray(a, float) / LDU, A @ np.asarray(b, float) / LDU
-        out.append('2 24 ' + ' '.join(_f(round(x, 3)) for x in (*pa, *pb)))
-    del adj
+        out.append('2 24 ' + ' '.join(fm(x) for x in (*pa, *pb)))
     return '\n'.join(out) + '\n'
 
 

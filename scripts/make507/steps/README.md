@@ -6,9 +6,9 @@
 ## 0. 지킬 것 (여러 명이 동시에 일함)
 
 - **작업자가 고치는 파일은 자기 번호의 세 곳뿐**: `scripts/make507/items/nNNN.py`, `scripts/make507/steps/mNNN.py`, `public/mm507/make/steps/NNN/`
-  (`build.py` 가 다시 그리는 `public/mm507/make/fig/NNN-*.svg`, 출력 부품 STL 도 자기 번호 것이면 됨).
-- **공용 파일은 고치지 않는다**: `steps/ldraw.py`, `steps/build_steps.py`, `steps/render.html`, `steps/README.md`, `holes.py`, `draw.py`, `common.py`,
-  `parts.py`, `build_data.py`, `index.html`, `data.json`. 부품이 표에 없다, 도우미가 모자란다, 검사가 틀린 것 같다 — **고치지 말고 보고**한다.
+  (`build.py` 가 다시 그리는 `public/mm507/make/fig/NNN-*.svg`, 출력 부품 STL·아이콘도 자기 번호 것이면 됨).
+- **공용 파일은 고치지 않는다**: `steps/ldraw.py`, `steps/build_steps.py`, `steps/render.html`, `steps/README.md`, `holes.py`, `solids.py`, `draw.py`,
+  `common.py`, `parts.py`, `build_data.py`, `index.html`, `data.json`. 부품이 표에 없다, 도우미가 모자란다, 검사가 틀린 것 같다 — **고치지 말고 보고**한다.
 - `build_data.py`(data.json 만들기)는 작업자가 돌리지 않는다. 합치는 사람이 커밋을 모은 뒤 한 번 돌린다
   (git 에 올라간 items·steps 만 넣으므로 다른 사람의 작업 중 파일은 들어가지 않는다).
 - 여러 번호를 동시에 돌려도 된다: `build_steps.py` 는 빈 포트를 저절로 고르고, 크롬 임시 프로필도 실행마다 따로 만들고, 끝나면 자기가 띄운 서버·크롬만 끈다.
@@ -26,23 +26,24 @@
          return [..., FRAME.check_row(inserts()), ...]
      ```
      자리는 `(x, y)`(눕힌 틀을 위에서 본 구멍 자리), `(x, y, z)`(구멍 축 위의 점 — 반쯤 나온 핀 가운데도 됨), `('왼변', 3)` 중 아무것.
-   - 겹침 검사(입체끼리 겹친 부피)를 하는 번호는 틀 입체에 **실제 방향 구멍만** 뚫는다(`n031.frame_solid()` 처럼 `FRAME.dir_at` 으로).
+   - 겹침 검사(입체끼리 겹친 부피)를 하는 번호는 **`solids.py` 의 공용 입체**를 쓴다(복사해 쓰지 않는다 — 2장 끝 「겹침 검사용 입체」).
    - `python scripts/make507/build.py NNN` → `python scripts/make507/check.py NNN` 이 「모두 통과」할 때까지.
 ② **단계 모델 `steps/mNNN.py`** 쓰기(2장). 자리는 nNNN.py 의 치수를 읽어 쓴다(숫자를 새로 적지 않는다).
-③ `python scripts/make507/steps/build_steps.py NNN` — ldr·steps.json 을 만들고 그림을 찍는다(약 30초).
+③ `python scripts/make507/steps/build_steps.py NNN` — 내려받기 zip·steps.json 을 만들고 그림을 찍는다(약 30초~1분).
    멈추는 검사: Studio 자료에 없는 부품, 새 부품 없는 단계, **단계 부품 수 합 ≠ `GUIDE['lego']`**, 그림 수 ≠ 단계 수.
-   알리기만 하는 검사: `[겹침?]` 줄(부품 테두리 상자 겹침 — 틀의 그 자리에 그 방향 구멍이 없으면 여기서 잡힌다). 하나도 없게 고친다.
-④ **PNG 를 하나씩 직접 열어 본다**(`public/mm507/make/steps/NNN/step-01.png …`). 떠 있거나 박힌 부품, 가려진 새 부품, 방향이 틀린 부품,
+   알리기만 하는 검사: `[겹침?]` 줄(6장 끝 「겹침 검사」). 하나도 없게 고친다(물리는 기어·고무줄 핀은 `MESH`·`HOOK` 으로 밝힌다).
+④ **그림을 하나씩 직접 열어 본다**(`public/mm507/make/steps/NNN/step-01.webp …`). 떠 있거나 박힌 부품, 가려진 새 부품, 방향이 틀린 부품,
    글과 다른 그림이 있으면 고치고 ③부터 다시. 자세히 보려면 `--serve` 로 띄워 브라우저에서 `?step=3`.
 
 ```
-python scripts/make507/steps/build_steps.py 031              # ldr·steps.json 만들고 그림까지
+python scripts/make507/steps/build_steps.py 031              # zip·steps.json 만들고 그림까지
 python scripts/make507/steps/build_steps.py 031 --no-render  # 그림은 빼고(검사만 빨리)
-python scripts/make507/steps/build_steps.py 031 --render-only# ldr·steps.json 은 두고 그림만 다시
+python scripts/make507/steps/build_steps.py 031 --render-only# 부품·글은 두고 그림만 다시(VIEW·단계 view·FIT_SKIP·L.nofit 은 다시 읽음)
 python scripts/make507/steps/build_steps.py 031 --out D:/tmp/031   # 결과를 다른 폴더에(시험용)
 python scripts/make507/steps/build_steps.py 031 --serve      # 그림 화면을 브라우저로(주소가 찍힘), Ctrl+C 로 끔
 python scripts/make507/holes.py                              # 틀 구멍 표 ↔ Studio 자료 대조(공용, 확인만)
 ```
+단계 글·부품을 바꿨으면 `--render-only` 가 아니라 그냥 돌린다(단계 수·부품 수가 달라지면 `--render-only` 도 저절로 처음부터 만든다).
 
 ## 2. mNNN.py 쓰는 법
 
@@ -53,8 +54,11 @@ import n031 as N                     # 번호 파일의 치수·틀(N.FRAME)을 
 
 NO = 31
 F = N.FRAME                          # holes.Frame — 구멍 이름·자리·방향
-VIEW = dict(az=38, el=44)            # 카메라: 앞(−y 쪽)에서 오른쪽으로 az°, 위로 el°
-PRINTS = {                           # 출력 부품(4장)
+VIEW = dict(az=38, el=44)            # 카메라: 앞(−y 쪽)에서 오른쪽으로 az°, 위로 el°. zoom=1.3(크게)·dx·dy(가운데 옮김)도 됨
+FIT_SKIP = ['axle_long']             # (있으면) 그림 배율을 정할 때 뺄 부품 — 키·출력 부품 이름·L.tag 이름표. 긴 축 끝은 잘려도 됨
+MESH = [('gear12', 'gear20')]        # (있으면) 이가 물리는 짝 — 겹침 검사에서 뺌(키·출력 부품 이름·이름표)
+HOOK = [('band_yellow', 'pin3')]     # (있으면) 고무줄·끈이 걸리는 핀 — 겹침 검사에서 뺌(L.band 로 그린 고무줄은 원래 검사 안 함)
+PRINTS = {                           # 출력 부품(7장)
     'wheel': dict(dat='mm507-903-worm-wheel.dat', title='MM507 903 Worm Wheel (printed)', stl='903-worm-wheel.stl',
                   label='903 웜 기어', icon='lego/print-903-worm-wheel.svg', make=lambda: mesh_of(N.wheel_at(0))),
 }
@@ -62,6 +66,8 @@ STEPS = [
     dict(text='5×7 틀(검정)을 바닥에 눕혀요. 네 모서리 구멍에 핀(검정)을 아래에서 꽂아 발로 써요.',
          add=[L.frame(F)] + [L.pin_at(F, e, n, '-z') for e, n in (('아랫변', 1), ('아랫변', 5), ('윗변', 1), ('윗변', 5))]),
     dict(text='…(그림은 틀 아래에서 올려다본 모습)', add=[...], view=dict(az=38, el=-32)),   # 이 단계만 시점 바꿈
+    dict(text='…', add=[...], view=dict(zoom=1.6, dx=0.1)),         # 이 단계만 크게(작은 부품을 끼우는 단계)
+    dict(text='…', add=[...], mesh=[('gear12', 'rack')]),           # 단계별로 MESH·HOOK 을 줘도 됨
 ]
 AFTER = [N.GUIDE['steps'][-1]]       # 그림 없이 끝에 붙는 글(해 보기)
 ```
@@ -81,18 +87,47 @@ LDraw 로는 `X = x/0.4, Y = −z/0.4, Z = y/0.4`(돌림이라 거울이 아님)
 | `L.place(키, 원점, z_to=, y_to=)` | 돌림이 정해져야 하는 부품(T 빔·L 빔·꺾인 빔·이음·블록). 원점·제 축은 아래 「부품 제 좌표」 표 |
 | `L.turn(제 축, 방향[, 제 축2, 방향2])` | 돌림 행렬만(직접 `L.lego(키, 자리, 행렬)` 을 쓸 때) |
 | `L.lego(키, 자리, 행렬)` | 가장 밑의 함수. 자리 = 부품 원점(ORIGIN_FIX 가 있으면 기준점) |
-| `L.part_bbox('번호.dat')`, `L.holes('번호.dat')`, `L.length_mm(키)` | 부품 제 크기·구멍(가운데, 축)·길이 확인 |
+| `printed('이름')` | 출력 부품(메시가 이미 조립 자리에 있음) |
+| `printed('이름', shift=(0, 24, 0))` | **같은 출력 부품을 다른 자리에 하나 더**: 첫째 자리에서 옮김. `turn_to=('z', 180), about=(x, y, z)` 로 그 점 둘레로 돌린 뒤 옮김(3×3 행렬도 됨). 같은 .dat 를 다른 행렬로 부르므로 파일이 커지지 않음 |
+| `L.band('band_yellow', [p1, p2, ((x, y, z), r)], normal='y')` | **늘어난 고무줄**: 핀(점, 반지름 2.4)·도르래(`(가운데, 홈 바닥 반지름)`)를 감싼 고리를 얇은 관으로 그림. 점이 둘이면 `normal`(핀 축)을 꼭. `thick=`(굵기, 기본 1.6). 준비물 개수에 셈. `band_red` 도 이것으로 |
+| `L.string([점, 점, …])` | **끈**: 점 줄을 잇는 가는 관(`thick=1.0`, `color='하양'`, `closed=False`). 도르래에 감기는 호는 `L.arc(가운데, 반지름, 축, 각0, 각1)` 의 점을 이어 붙임. 레고 준비물이 아니라 개수에 안 셈 |
+| `L.tag(부품, '이름표')` | MESH·HOOK·FIT_SKIP 에서 키 대신 이 이름으로 가리킴 |
+| `L.nofit(부품)` | 그림 배율에서 이 부품 하나만 뺌(FIT_SKIP 의 한 개 판) |
+| `L.part_bbox('번호.dat')`, `L.holes('번호.dat')`, `L.length_mm(키)` | 부품 제 크기·구멍(가운데, 축)·길이 확인 — **꺾인 부품은 표를 믿지 말고 `L.holes` 로 한 번 보기** |
 
-### 틀 (`holes.py` 의 `Frame`) — 구멍 이름과 방향
+### 틀 (`holes.py` 의 `Frame`) — 구멍 이름과 방향, 세운 틀 좌표
 
 ```python
 F = H.Frame('frame5x7')                                  # 눕힘(기본): 구멍 (0,0) = (0,0,−4), 짧은 변이 x, 긴 변이 y, 윗면 z 0
 G = H.Frame('frame7x11', i='+y', j='-x')                 # 눕혀서 90° 돌림(긴 변이 x)
 S = H.Frame('frame5x7', at=(0, 0, 4), i='+x', j='+z')    # 세움(앞을 봄, 구멍 축 y). at = 구멍 (0,0) 가운데(두께 가운데)
 F.hole('왼변', 3)  F.hole_dir('왼변', 3)  F.dir_at((x, y))  F.names(i, j)  F.check(inserts)  F.check_row(inserts)
+S.world((x, y, z))       # 세운 틀을 눕힌 틀처럼 적은 「제 좌표」(구멍 (0,0) = (0,0), 윗면 z 0, 밑면 z −8) → 틀 좌표. 「윗면」= i × j 쪽 면
+S.local(p)               # 거꾸로(틀 좌표 → 제 좌표)
+S.out('윗변', 3, 4, '-y') # 구멍 가운데에서 구멍 축을 따라 4 mm 간 점(반쯤 나온 핀 가운데 등). 방향을 안 주면 축의 + 쪽
+S.holes_all()            # [(가운데, 축)] 모든 구멍
 ```
 변 이름: 눕힌 틀은 아랫변 = 앞(작은 y), 윗변 = 뒤, 왼변 = 작은 x, 오른변 = 큰 x. 번호는 1부터, 아랫변·윗변은 왼→오, 왼변·오른변은 앞→뒤.
 세운 틀은 아랫변 = 아래(작은 z), 번호는 왼→오·아래→위. 모서리 구멍은 두 이름(예: 아랫변 1번 = 왼변 1번).
+
+### 겹침 검사용 입체 (`solids.py`) — nNNN.py 의 check() 에서 (새 번호부터; 이미 만든 번호는 그대로 둬도 됨)
+
+```python
+import holes as H, solids as S
+S.frame(F)                                  # 실제 방향 구멍만 뚫린 틀(네 변 테두리, 가운데 빔). 세운 틀·돌린 틀도 F 그대로
+S.axle(p0, p1)  S.cylinder(p0, p1, r)       # 두 끝점 사이 축(반지름 2.4)·원기둥 — 방향 아무거나
+S.tube(p0, p1, r_out, r_in=2.45)            # 부시·반 부시·기어 어림 관
+S.box(lo, hi)                               # 축과 나란한 상자
+S.on_frame(F, m)                            # 틀 「제 좌표」로 만든 입체를 세운 틀 자리로
+S.overlap(a, b)                             # (겹친 부피, 0.5 mm³ 넘었나)
+```
+
+### 틀 두께 8 과 출력 부품 두께 7.8
+
+- 레고 틀·빔은 **8 mm**(`holes.THICK`, 20 LDU). 출력 부품(빔 모양 판)은 **7.8 mm**(`parts.T`) — 0.2 mm 얇게 뽑아 사이에 끼워도 빡빡하지 않게.
+- 단계 모델에서 레고 틀은 언제나 `holes.Frame`(8 mm)으로 놓는다. 번호 파일이 틀 두께를 7.8 로 셈한 곳(옛 번호)은 출력 부품이 0.2 mm 뜨거나
+  박혀 보일 수 있는데, 그림에서는 보이지 않고 겹침 검사도 0.25 mm 까지는 봐준다. 새 번호는 레고 쪽 두께에 `holes.THICK`(8)을, 출력 부품 두께에만 7.8 을 쓴다.
+- 핀은 한쪽에 한 칸씩 들어간다: 2칸 핀은 구멍 하나에 7.8~8 mm, 나머지가 다음 부품에. 겹침 검사도 핀을 칸 수 × 7.8 길이로 본다.
 
 ## 3. 틀 구멍 방향 (Studio 2.0 부품 자료로 확인, `holes.py` 에 박아 둠)
 
@@ -107,17 +142,17 @@ F.hole('왼변', 3)  F.hole_dir('왼변', 3)  F.dir_at((x, y))  F.names(i, j)  F
 
 ## 4. 부품 제 좌표 (Studio 자료의 원점·축 — 자리를 틀리지 않게)
 
-LDraw 제 좌표에서 −Y 가 위. 1 칸 = 20 LDU = 8 mm. 「제 X」 등은 부품 파일 안의 축이다.
+LDraw 제 좌표에서 −Y 가 위. 1 칸 = 20 LDU = 8 mm. 「제 X」 등은 부품 파일 안의 축이다. (2026-12-10 `L.holes` 로 꺾인 부품을 모두 다시 확인함)
 
 | 부품(키) | .dat | 원점 | 제 축 |
 |---|---|---|---|
 | 곧은 빔 beam3·5·7·9·11·13·15 | 32523·32316·32524·64289·64290·41239·64871 | 가운데 구멍 | 길이 Z, 구멍 축 Y → `L.beam` |
 | 2칸 빔 beam2 | 60483 | **십자 구멍** | 둥근 구멍이 제 +Z 8 mm, 구멍 축 Y → `L.beam('beam2', 십자, 둥근)` |
 | T 빔 tbeam_dark·tbeam_yellow | 60484 | **기둥 끝 구멍** | 기둥 = 제 +Z(구멍 0·8·16 mm), 가로대 = Z 16 mm 에서 X −8·0·+8, 구멍 축 Y |
-| L 빔 2×4 lbeam_yellow | 32140 | 꺾인 모서리 구멍 | 긴 팔 +Z(0~24 mm, 4구멍), 짧은 팔 +X(8 mm), 구멍 축 Y |
-| L 빔 3×5 lbeam_white·lbeam_azure | 32526 | 꺾인 모서리 구멍 | 긴 팔 +Z(0~32), 짧은 팔 +X(0~16), 구멍 축 Y |
-| 꺾인 빔 bent_dark(4-4)·bent_white(6-4)·bent_yellow(7-3) | 32348·6629·32271 | 한쪽 끝 구멍 | 곧은 팔 +Z 로 뻗다 53.13° 꺾여 +X 쪽, 구멍 축 Y (끝 구멍 자리는 `L.holes` 로) |
-| 두 번 꺾인 빔 bent_black_big | 32009 | 한쪽 끝 구멍 | −Z 로 뻗고 45° 두 번 꺾여 +X 끝(32 mm), 구멍 축 Y |
+| L 빔 2×4 lbeam_yellow | 32140 | **긴 팔 끝 구멍**(모서리 아님) | 긴 팔 구멍 Z 0·8·16·24, **모서리 = Z 24**, 짧은 팔 = Z 24 에서 X +8, 구멍 축 Y |
+| L 빔 3×5 lbeam_white·lbeam_azure | 32526 | **긴 팔 끝 구멍**(모서리 아님) | 긴 팔 구멍 Z 0~32(5개), **모서리 = Z 32**, 짧은 팔 = Z 32 에서 X +8·+16, 구멍 축 Y |
+| 꺾인 빔 bent_dark(4-4)·bent_white(6-4)·bent_yellow(7-3) | 32348·6629·32271 | 곧은 팔 끝 구멍 | 곧은 팔 +Z(구멍 8 mm 마다), 꺾인 곳 Z 24·40·48 에서 (X, Z) 방향 (0.8, 0.6) 으로 꺾임(Z 축에서 53.13°), 꺾인 팔 구멍은 (6.4, 4.8) mm 마다. 구멍 축 Y |
+| 두 번 꺾인 빔 bent_black_big | 32009 | **구멍 아님**(두 곧은 팔을 늘인 선이 만나는 점) | 긴 팔 구멍 Z −64~−16(7개), 짧은 팔 구멍 Z 0 에서 X 16·24·32. 사이는 45° 비탈(구멍 없음). 구멍 축 Y |
 | 삼각 빔 beam_tri | 99773 | 밑변 가운데 구멍 | 밑변 X −16~+16, 꼭짓점 +Z 16, 두께 Y ±2 (얇음), 구멍 축 Y |
 | H 틀 gray_d17 | 14720 | 가운데 | 두 끝판 Z ±16 에 구멍 3(축 Y), 가운데 대에 X 방향 구멍 3 |
 | 가는 연결 막대 link_thin | 32005 | 한 끝 고리 | 길이 +Z(두 끝 0·40 mm) |
@@ -127,6 +162,7 @@ LDraw 제 좌표에서 −Y 가 위. 1 칸 = 20 LDU = 8 mm. 「제 X」 등은 �
 | 축 핀 axle_pin·axle_pin_free·axle_pin3·axle_pin_long | 43093·6562·11214·18651 | 가운데 | 제 X, **축 쪽 = +X**, 핀 쪽 = −X |
 | 반 핀 pin_short / 공 핀 ball_pin | 4274 / 6628 | **가운데 아님**(X −8~+1.6 / −7.2~+8) | 제 X. 공 = −X 쪽 → `L.span` 으로 |
 | 부시 달린 3칸 핀 pin3_bush·pin3_bush_red | 32054 | 가운데 | 제 X, 부시 칸 = −X 쪽 |
+| 핀 허브(가운데 구멍 달린 3칸 핀) joint_gray67 | 87082 | 가운데 | 제 X(−12~+12 mm), 가운데 구멍 축 Y → `L.along` |
 | 축 axle2~axle12·axle_long | 32062 … 3708·50450 | 가운데 | 제 X (앞뒤 같음) |
 | 멈춤 축 axle4_stop·5_stop·8_stop | 87083·15462·55013 | 가운데 | 제 X, **멈춤 머리 = +X 끝** |
 | 휘는 축 worm_long | 57539 | **한 끝**(X −8~+144 mm) | 제 X → `L.span` |
@@ -135,23 +171,30 @@ LDraw 제 좌표에서 −Y 가 위. 1 칸 = 20 LDU = 8 mm. 「제 X」 등은 �
 | 20이 파랑 기어 gear20_blue | 35185 | Studio 원점은 테두리 → `ORIGIN_FIX` 로 **가운데로 고쳐 둠** | 제 Z |
 | 둥근 이음 gear_round4, 홈 바퀴 disc6 | 98585·4185 | 가운데 | 제 Z |
 | 작은 바퀴 tire_small(타이어+흰 테) | 61254+56903 | 가운데(둘 같은 원점) | 제 Z |
+| 작은 바퀴 Ø56 wheel_small | 39367pb01(하늘색 타이어가 박힌 바퀴, 요소 6460453) | 가운데 | 제 Z(폭 ±7 mm) |
 | 큰 바퀴 wheel_big | 49295 | 가운데 | 제 Z |
 | 회전판 turntable_big·small(윗판+아랫판) | 18938+18939·99010+99009 | 가운데(둘 같은 원점) | **제 Y**(도는 축) |
 | 톱니 막대 rack·rack_short | 64781·87761 | 가운데 | 길이 X, 구멍 축 Y |
-| 고무줄 band_yellow·band_white | 85546·85543 | 가운데 | 제 Z |
+| 굽은 톱니 막대 rack_curved | 24121(Gear Ring Quarter 11×11, 35이) | **원 중심**(부품 밖) | 구멍이 반지름 80 mm 호 위(X −80 → Z +80, 제 −X 에서 +Z 까지 1/4 원), 두께 Y ±4, 구멍 축 Y → `L.place` |
+| 캐치(십자 구멍) perp_dark19 | 32039(Connector Axle/Bush) | 부품 끝 근처 | 크기 X ±4, Y ±3.6, Z −11.6~+4 mm. 구멍 둘: 제 Z 축 (0, 0, −4), 제 X 축 (−4, 0, −8) → `L.holes` 로 보고 `L.place` |
+| U자 이음 u_link | 87408(Toggle Joint Double with Axle and Pin Holes, 요소 6278412) | 부품마다 | `L.holes` 로 보고 `L.place`. 사진과 맞는지 한 번 볼 것(대조표 확신 「하」였음) |
+| 고무줄 band_yellow·band_white | 85546·85543(둥근 고리 그대로) | 가운데 | 제 Z. **걸린 모양은 `L.band`** 로 |
 | 이음류(꺾인 이음·직각 이음·와이어 클립·블록 등) | 표 `PART_FILE` | 부품마다 다름 | `L.part_bbox`·`L.holes` 로 먼저 보고 `L.place` |
 
-**표에 없는 키**(Studio 자료에 없음 — 이 부품을 쓰는 단계는 그리지 말고 보고): `rack_curved`(43038), `joint_gray67`(44874),
-`perp_dark19`(42135), `u_link`(대조표 확신 하), `band_red`(85544 는 다른 부품), `wheel_small`(39367 안의 기본 도형이 자료에 없어 그림 화면이 못 읽음).
-디자인 번호 대신 같은 이름의 LDraw 번호를 쓴 것은 `ldraw.py` 의 `PART_FILE` 위 주석에 있다(예: 핀 61332→2780, 13칸 톱니 막대 53504→64781).
+- 2026-12-10 Studio 의 `data/elementInfoList.json`(요소 번호 → BrickLink 번호)으로 rack_curved·joint_gray67·perp_dark19·u_link·wheel_small 을 찾아 넣었다
+  (디자인 번호와 LDraw 번호가 달라 전에 못 찾음). 모두 Studio 의 실제 부품이라 「어림 모양」은 없다.
+- **표에 없는 키**: `band_red`(85544 는 다른 부품) — `L.band('band_red', …)` 로 그린다(늘어난 고무줄 그림, 실제 부품 모양 아님).
+- 39367(그냥 바퀴)처럼 Studio 자료에 없는 원뿔·고리 기본 도형을 부르는 부품은 그림 화면 서버가 그 도형을 규칙대로 만들어 준다(그 밖의 없는 하위 파일은 빈 파일).
+- 디자인 번호 대신 같은 이름의 LDraw 번호를 쓴 것은 `ldraw.py` 의 `PART_FILE` 위 주석에 있다(예: 핀 61332→2780, 13칸 톱니 막대 53504→64781).
 
 ## 5. 단계 나누기
 
 - **한 단계 = 한 동작, 새 부품 1~2종**(같은 부품 여러 개는 괜찮음 — 네 모서리 발 핀 4개처럼).
 - 새 부품이 앞 부품에 **가려지면** 단계를 나누거나 그 단계만 시점을 바꾼다(`view=dict(az=…, el=…)`). 아래에서 꽂는 것은 `el` 을 음수로 하고
   글에 「(그림은 틀 아래에서 올려다본 모습)」처럼 적는다.
+- 긴 축(32칸 등) 때문에 모델이 작게 찍히면 `FIT_SKIP = ['axle_long']`(또는 `L.nofit(부품)`)으로 배율에서 빼고, 작은 부품을 끼우는 단계는 `view=dict(zoom=1.5)`.
 - 축에 여러 개를 꿰는 단계는 꿰는 차례대로 글에 적는다(「부시 → 반 부시 → 903 웜 → 부시」).
-- 단계별 부품 수 합은 `GUIDE['lego']` 와 같아야 한다(빠뜨리거나 더 넣으면 멈춤).
+- 단계별 부품 수 합은 `GUIDE['lego']` 와 같아야 한다(빠뜨리거나 더 넣으면 멈춤). `L.band` 고무줄은 세고, `L.string` 끈은 세지 않는다.
 
 ## 6. 글 규칙
 
@@ -160,29 +203,44 @@ LDraw 제 좌표에서 −Y 가 위. 1 칸 = 20 LDU = 8 mm. 「제 X」 등은 �
 - 옆 구멍은 **「앞뒤로 뚫린 옆 구멍」/「옆으로 뚫린 구멍」**이라고 밝힌다. 세로 구멍에 꽂는 곳은 필요하면 「(위아래로 뚫린 구멍)」.
 - 움직이는 까닭이 보이게 마지막 단계에 「손잡이를 돌리면 …」을 적는다. 해 보기 글은 `AFTER` 로.
 
+### 겹침 검사(`[겹침?]`)가 보는 것
+
+- 레고 부품끼리 테두리 상자. 단, **틀은 네 변 테두리만**(가운데 빈 곳을 지나는 축·기어는 겹침 아님), 틀 구멍은 **holes.py 표의 실제 방향**,
+  **기어는 이뿌리 원기둥**(모듈 1: 반지름 = 이 수/2 − 1.25), **L·T·꺾인 빔은 구멍 칸마다 작은 상자**, **핀은 칸 수 × 7.8 길이**로 본다. 0.25 mm 까지는 봐준다.
+- 같은 축에 꿴 것, 축 부품이 다른 부품의 실제 구멍과 같은 축인 것, `MESH`·`HOOK`(·단계 `mesh=`·`hook=`)으로 밝힌 짝은 뺀다. `L.band`·`L.string` 은 검사하지 않는다.
+- 고리 부품(부시·기어·바퀴) ↔ 출력 부품은 입체로(기어는 이뿌리 원). 이가 물리는 출력 부품(톱니 막대·웜 기어 등)과 이뿌리가 겹치면 진짜 겹침이다.
+- 틀 구멍 방향이 틀리면 `… — 틀의 그 자리에는 이 방향 구멍이 없음`, 기어끼리 너무 가까우면 `… — 두 기어의 이뿌리 원이 겹침` 이 붙는다.
+
 ## 7. 출력 부품(STL)을 조립 자세로 넣기
 
 - `PRINTS[이름] = dict(dat=, title=, stl=, label=, icon=, make=)`. `make()` 는 **틀 좌표 조립 자리에 이미 놓인** trimesh 를 돌려준다
   (`mesh_of(nNNN.의 조립 자리 함수(...))` — nNNN.py 의 겹침 검사에 쓰는 것과 같은 자리 함수를 쓰면 자리가 어긋나지 않는다).
-  단계에서는 `printed('이름')` 만 넣는다(원점·돌림 없음).
+  단계에서는 `printed('이름')` 만 넣는다(원점·돌림 없음). 같은 부품 둘째 자리는 `printed('이름', shift=…, turn_to=…, about=…)`.
 - `dat`·`title` 은 ASCII(Studio 가 한글을 깨뜨릴 수 있음), `dat` 는 `mm507-NNN-이름.dat` 꼴로 번호를 넣어 다른 번호와 겹치지 않게.
 - 모서리 선: 기본은 30° 넘게 꺾인 모서리. 층을 쌓은 모양은 `edge=` 로 윗면·아랫면 테두리만, 나사처럼 비튼 모양은 `edge=`(끝면만) + `lines=`(마루 선).
   삼각형이 수만 개면 보기용으로 거칠게 다시 만든다(031: 웜 1.3만, 웜 기어 1.2만). 그림에서 출력 부품은 주황(25)·평면 음영.
+- 내려받기 zip 은 300 KB 를 넘으면 출력 부품 꼭짓점을 모아(0.15~1 mm 칸) 면 수를 줄인다 — 그림은 언제나 면을 그대로 쓴다.
 
 ## 8. 흔한 실수
 
 - 눕힌 틀의 **옆 구멍에 세로로 축·핀을 꽂음** → `FRAME.check_row`, `L.pin_at` 이 멈추고, build_steps 가 `[겹침?] … 이 방향 구멍이 없음` 을 알린다.
 - 틀 두께를 잊음: 윗면 z 0, 밑면 z −8, 구멍 가운데 z −4. 아래에서 꽂은 핀의 발은 z −8 ~ −16.
 - 대칭 아닌 부품의 머리 방향(멈춤 축 머리 +X, 축 핀의 축 쪽 +X, 공 핀의 공 −X, T 빔 기둥 +Z)을 거꾸로 놓음.
+- L 빔(32140·32526)의 원점을 모서리로 착각함 → 원점은 긴 팔 끝 구멍(4장 표).
 - 부시·기어를 행렬 없이 `L.lego` 로 놓음 → 제 Z 축 그대로(틀 y 방향)라 세운 축에서 옆으로 누움.
 - 단계 글과 그림의 부품 수가 다름, 새 부품이 가려져 안 보임, 출력 부품을 STL 원래 자리(원점)에 둠.
 - 다른 번호의 파일·공용 파일을 고침 → 고치지 말고 보고.
 
 ## 9. 그림은 어떻게 찍나 (공용 — 참고만)
 
+- 결과 폴더(배포): `NNN.ldr.zip`(내려받기용 LDraw — 좌표 0.1 mm 눈금, 압축), `steps.json`, `step-01.webp …`(1200×900, WebP 품질 82, 한 장 15~60 KB).
+  그림 찍기용 ldr(출력 부품 면 그대로)는 **임시 폴더** `%TEMP%/mm507-steps/NNN/NNN.ldr` 에만 둔다(`--render-only` 가 다시 씀).
 - `build_steps.py` 가 작은 서버를 띄운다(빈 포트 자동): `/` = `public`, `/node_modules/` = 프로젝트, `/ldraw/` = Studio 2.0 부품 자료(읽기만,
-  `parts/`·`p/` 에 없으면 `UnOfficial/` 에서 찾음), `/steps-tool/` = 이 폴더, `/mm507/make/steps/NNN/` = 결과 폴더(`--out`).
+  `parts/`·`p/` 에 없으면 `UnOfficial/`·`p/48/` 에서 찾고, 그래도 없는 원뿔·고리 기본 도형은 만들어 줌, 그 밖은 빈 파일),
+  `/steps-tool/` = 이 폴더, `/mm507/make/steps/NNN/` = 결과 폴더(`--out`, ldr 만 임시 폴더). `LDConfig.ldr` 에는 Studio 고유 색(10322 하늘색)을 덧붙여 준다.
 - 머리 없는 크롬(`--headless=new --use-angle=swiftshader`, 실행마다 새 임시 프로필)으로 `render.html?no=NNN&save=1` 을 연다.
-  화면이 three.js `LDrawLoader` 로 ldr 을 읽어 단계마다 그리고 PNG 를 `/save` 로 보낸 뒤 `/done` 을 알린다. 스크립트는 자기 크롬(자식까지)과 서버를 끄고 프로필을 지운다.
-- 그림 약속: 1200×900, 흰 바탕, 직교 카메라, 모든 단계가 모델 전체에 맞춘 같은 시점·배율. 새 부품은 제 색, 앞 단계는 옅게. 첫 단계는 모두 제 색.
-- 같은 `NNN.ldr` 을 Studio 2.0 에서 `파일 → 가져오기 → LDraw 가져오기` 로 열면 `0 STEP` 이 단계로 들어온다.
+  화면이 three.js `LDrawLoader` 로 ldr 을 읽어 단계마다 그리고 PNG 를 `/save` 로 보내면 서버가 WebP 로 저장한 뒤 `/done` 을 알린다.
+  스크립트는 자기 크롬(자식까지)과 서버를 끄고 프로필을 지운다.
+- 그림 약속: 1200×900, 흰 바탕, 직교 카메라, 모든 단계가 모델 전체(FIT_SKIP 뺀 것)에 맞춘 같은 시점·배율(단계 `view` 의 zoom·dx·dy 로만 바꿈).
+  새 부품은 제 색, 앞 단계는 옅게. 첫 단계는 모두 제 색.
+- 내려받은 zip 을 풀어 `NNN.ldr` 을 Studio 2.0 에서 `파일 → 가져오기 → LDraw 가져오기` 로 열면 `0 STEP` 이 단계로 들어온다.
