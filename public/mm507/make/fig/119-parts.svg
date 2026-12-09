@@ -46,6 +46,6 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="668.0" y="94.5" class="t" font-size="14" text-anchor="end">다리 + 핀 구멍</text>
 <text x="720.0" y="430.2" class="s" font-size="11" text-anchor="middle">홈 막대 10.1 × 74</text>
 <text x="20.0" y="470.0" class="s" font-size="11" text-anchor="start">랙 층(앞)의 이는 12이 기어를 피치선 바깥으로 굴려 깎은 모양이에요. 받침판(뒤, 두께 8.4)의 긴 구멍이 핀에 걸려 랙이 좌우 ±23.0 mm 를 움직여요.</text>
-<text x="20.0" y="488.0" class="s" font-size="11" text-anchor="start">홈 막대의 다리는 받침판 + 랙 층 두께(16.2 mm)만큼 뒤로 나와 빔에 핀으로 박혀요. 홈 끝 = 피니언이 위·아래 변을 물 때의 축 자리.</text>
+<text x="20.0" y="488.0" class="s" font-size="11" text-anchor="start">홈 막대의 다리는 받침판 + 12이 기어 두께 + 틈(16.8 mm)만큼 뒤로 나와 빔에 핀으로 박혀요. 홈 끝 = 피니언이 위·아래 변을 물 때의 축 자리.</text>
 <text x="20.0" y="506.0" class="s" font-size="11" text-anchor="start">뽑기: 랙은 받침판을 바닥에, 홈 막대는 막대를 바닥에(다리가 위로). 지지대 없음.</text>
 </svg>

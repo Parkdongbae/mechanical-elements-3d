@@ -46,5 +46,5 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="536.0" y="190.0" class="t" font-size="14" text-anchor="middle">활 틀 + 오른쪽 턱</text>
 <text x="20.0" y="470.0" class="s" font-size="11" text-anchor="start">둘 다 다문 자세로 그렸어요. 둥근 구멍 = 피벗(5칸 축). 부채꼴 피치 반지름 18, 활 틀 34: 피니언 축까지 24 mm 에서 둘 다 물려요.</text>
 <text x="20.0" y="488.0" class="s" font-size="11" text-anchor="start">턱 끝 덩어리는 다른 조각의 층까지 한 층 더 나와 두 턱 끝이 맞닿아요(다문 자세 틈 0.6 mm).</text>
-<text x="20.0" y="506.0" class="s" font-size="11" text-anchor="start">뽑기: 판을 바닥에, 턱 끝 덩어리가 위로. 지지대 없음.</text>
+<text x="20.0" y="506.0" class="s" font-size="11" text-anchor="start">뽑기: 판을 바닥에, 턱 끝 덩어리가 위로. 지지대 없음. 부채꼴은 판이 앞으로 오게 뒤집어 끼우므로 STL 은 이 그림과 좌우가 바뀐 모양이에요.</text>
 </svg>

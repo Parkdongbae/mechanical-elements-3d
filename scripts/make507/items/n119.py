@@ -3,10 +3,18 @@
 # 피니언 축은 세로 홈(홈 막대) 안에서만 오르내리고, 랙은 뒤의 받침판(한 조각)이 핀 두 개에 걸려 좌우로만 움직인다.
 # 설계표: docs/mm507-sheets/119.md (피니언 8이, 곧은 변 9이, 끝 반원 8이). 여기서는 피니언을 상자 12이 기어(모듈 1)로,
 # 곧은 변 7이·끝 반원 6이(피치 반지름 6)로 줄였다. 랙 이는 피니언을 피치선 바깥으로 굴려 깎아 낸 모양(창성).
+#
+# 뒤판 구멍(Studio 부품 자료 39794 로 확인): 세운 7×11 틀에서 앞뒤로 뚫린 구멍은 네 변의 홀수 번뿐이고,
+#   아랫변·윗변 가운데(4번)는 위아래로 뚫린 옆 구멍이다. 그래서 세로 빔은 아랫변·윗변 5번(x 0)에 핀으로 단다
+#   (뒤판 가운데는 x −8, 빔·장치는 뒤판 가운데에서 오른쪽으로 한 칸).
+# 좌표(입체): x 오른쪽, y 뒤(앞 = −y), z 위. 세로 빔 구멍 z = −40 + 8(n − 1).
+#   층(y): 뒤판 [0, 8] → 세로 빔 [−8, 0] → 받침판 [−16.4, −8] → 랙 층 [−24.2, −16.4](피니언 12이 기어 [−24.6, −16.6])
+#          → 홈 막대 [−32.6, −24.8](다리는 [−24.8, −8]) → 20이 기어 손잡이 [−40.6, −32.6]
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -34,6 +42,19 @@ BW = GW + 2 * 2.5                # 홈 막대 폭 10.1
 LEG_Y = 4 * STUD                 # 홈 막대 다리(11칸 빔 2번·10번) y ±32
 LEG_H = P.PIN_D / 2 + 2.5        # 다리 반크기 5.05
 BAR_L = LEG_Y + LEG_H            # 홈 막대 반길이 37.05
+GAP_P = 0.2                      # 피니언(12이 기어) ↔ 받침판 앞면 틈
+LEG_L = TC + STUD + 2 * GAP_P    # 홈 막대 다리 길이 16.8 = 받침판 8.4 + 12이 기어 두께 8 + 앞뒤 틈
+
+FR_T = 8.0                       # 뒤판·빔 두께
+FX = -8.0                        # 뒤판 가운데 x (세로 빔 = 뒤판 아랫변·윗변 5번 = x 0)
+FRAME = H.Frame("frame7x11", at=(FX - 24.0, FR_T / 2, -40.0), i="+x", j="+z")   # 세운 7×11 틀(구멍 축 = y)
+FLOOR = -44.0                    # 뒤판 아랫면(바닥)
+Y_CAR = (-FR_T - TC, -FR_T)                  # 받침판
+Y_RACK = (Y_CAR[0] - T, Y_CAR[0])            # 랙 층
+Y_GEAR = (Y_CAR[0] - GAP_P - STUD, Y_CAR[0] - GAP_P)   # 피니언(12이 기어)
+Y_BAR = (-FR_T - LEG_L - T, -FR_T - LEG_L)   # 홈 막대 판(다리는 그 뒤 ~ 빔 앞면)
+Y_KNOB = (Y_BAR[0] - STUD, Y_BAR[0])         # 20이 기어 손잡이
+AX3 = (Y_GEAR[1], Y_GEAR[1] - 3 * STUD)      # 3칸 축 뒤 끝(12이 기어 뒷면과 맞춤) ~ 앞 끝
 
 
 # ── 피치선(랙 로컬, 가운데 원점, 반시계) ─────────────────────────
@@ -121,8 +142,8 @@ def leg_plan():
 
 
 def bar_make():
-    """홈 막대를 바닥에, 다리 둘이 위로(받침판 + 랙 층 두께만큼)"""
-    return CM.layers([(bar_plan(), 0, T), (leg_plan(), T - 0.01, T + TC + T)])
+    """홈 막대를 바닥에, 다리 둘이 위로(받침판 + 12이 기어 두께 + 틈만큼)"""
+    return CM.layers([(bar_plan(), 0, T), (leg_plan(), T - 0.01, T + LEG_L)])
 
 
 PARTS = [
@@ -140,19 +161,20 @@ def world(s):
 GUIDE = dict(
     principle="피니언은 같은 쪽으로만 돌아요. 랙의 바깥 둘레 전체에 이가 있어서, 피니언이 위 변을 물면 랙이 오른쪽으로, 끝 반원을 돌아 아래 변을 물면 "
               "왼쪽으로 가요. 끝을 돌 때 피니언 축은 세로 홈을 따라 내려가거나 올라가요. 그래서 고른 회전이 랙의 곧은 왕복이 돼요.",
-    lego=[("frame7x11", 1, "뒤판(세움)"), ("beam11", 1, "가운데 세로 빔"), ("pin", 4, "빔 2개·받침판 2개"), ("pin3", 2, "홈 막대 다리"),
+    lego=[("frame7x11", 1, "뒤판(세움)"), ("beam11", 1, "세로 빔"), ("pin", 4, "빔 2개·받침판 2개"), ("pin3", 2, "홈 막대 다리"),
           ("axle3", 1, "피니언 축"), ("gear12", 1, "피니언"), ("gear20", 1, "손잡이")],
     steps=[
-        "7×11 틀(자홍)을 세로로 세워 뒤판으로 써요. 11칸 빔(자홍)을 뒤판 앞에 세로로 대고, 빔 1번·11번 구멍을 뒤판 아랫변·윗변 가운데(4번) 구멍에 핀(검정)으로 달아요. 빔 구멍은 아래부터 1~11번이에요.",
-        "핀(검정) 두 개를 빔 5번·7번 구멍에 뒤에서 꽂아 앞으로 나오게 하고, 랙의 받침판(뒤 층) 긴 구멍 둘을 걸어요. 랙 이가 앞을 봐요.",
+        "7×11 틀(자홍)을 세로로 세워 뒤판으로 써요. 아랫변·윗변 구멍은 왼쪽부터 1~7번이고, 홀수 번만 앞뒤로 뚫려 있어요. "
+        "11칸 빔(자홍)을 뒤판 앞에 세로로 대고, 빔 1번·11번 구멍을 뒤판 아랫변 5번·윗변 5번 구멍에 핀(검정)으로 달아요. 빔 구멍은 아래부터 1~11번이에요.",
+        "핀(검정) 두 개를 빔 5번·7번 구멍에 앞에서 꽂아 반이 앞으로 나오게 하고, 랙의 받침판(뒤 층) 긴 구멍 둘을 걸어요. 랙 이가 앞을 봐요.",
         "3칸 축(노랑)에 12이 기어(검정, 피니언)를 끼워 축 뒤 끝과 맞추고, 피니언을 랙 위 변에 물린 채 축 앞을 홈 막대의 세로 홈에 넣어요.",
-        "홈 막대 다리 두 개를 빔 2번·10번 구멍에 맞추고, 3칸 핀(파랑)을 빔 뒤에서 꽂아 다리에 박아요. 축 앞 끝에 20이 기어(황갈색)를 손잡이로 끼워요.",
+        "홈 막대 다리 두 개를 빔 2번·10번 구멍에 맞추고, 3칸 핀(파랑)을 뒤판 빈칸으로 손을 넣어 빔 뒤에서 꽂아 다리에 박아요. 축 앞 끝에 20이 기어(황갈색)를 손잡이로 끼워요.",
         "손잡이를 앞에서 볼 때 반시계로 고르게 돌려요. 피니언이 위에 있을 때와 아래에 있을 때 랙이 가는 쪽을 봐요.",
     ],
     ask=["피니언이 랙의 끝 반원을 돌 때 랙은 어떻게 움직이나요? 그때 피니언 축은 홈 안 어디에 있나요?",
          "홈이 없어서 피니언 축이 위아래로 못 움직이면 어떻게 될까요?"],
     note="랙 + 받침판은 받침판을 바닥에 두고 지지대 없이 뽑아요(랙 층이 받침판 위에 쌓임). 홈 막대는 막대를 바닥에, 다리 둘이 위로 서게 뽑아요. "
-         "랙 이는 작아서(모듈 1) 0.2 mm 층으로 뽑으면 좋아요.",
+         "랙 이는 작아서(모듈 1) 0.2 mm 층으로 뽑으면 좋아요. 뒤판 아랫변·윗변 가운데(4번)는 위아래로 뚫린 옆 구멍이라 세로 빔은 5번 구멍에 달아요.",
     common=[],
     simplify=["피니언은 상자의 12이 기어예요. 그래서 랙은 곧은 변 이 7개씩, 끝 반원 이 6개씩(모두 26개)으로 책(9개·8개)보다 줄였어요.",
               "책에는 랙을 싣는 둥근 막대가 양쪽으로 나와 있고 안내가 그려져 있지 않아요. 여기서는 랙 뒤에 붙은 받침판의 긴 구멍 둘이 핀 두 개에 걸려 랙이 좌우로만 미끄러져요.",
@@ -165,8 +187,9 @@ GUIDE = dict(
 # ── 그림 ─────────────────────────────────────────────
 def _scene(f, s, title):
     X, Yp, th = world(s)
-    fr, bot, left, right, top = frame(7, 11, -24, -40)
+    fr, bot, left, right, top = frame(7, 11, FX - 24, -40)
     f.lego(fr, "frame7x11", 0.35, 0.9, dash="4 2")
+    hole_numbers(f, bot, dy=-7.5)
     g, pts = beam(11, 0, -40, 90)
     f.lego(g, "beam11", 0.45, 0.9, dash="4 2")
     f.printed(mv(carrier_plan(), X, 0), 0.5, "hp2")
@@ -178,7 +201,7 @@ def _scene(f, s, title):
     f.axle(0, Yp, th, key="axle3")
     f.arc_arrow(0, Yp, 9, 200, 280)
     Xp, _ = f.xy(0, 0)
-    f.text(Xp, f.oy + f.s * 50, title, "t", px=True)
+    f.text(Xp, f.oy + f.s * 58, title, "t", px=True)
 
 
 def draw():
@@ -201,7 +224,7 @@ def draw():
     f.text(0, -BAR_L - 8, f"홈 막대 {BW:.1f} × {2 * BAR_L:.0f}", "s")
     notes(f, 470, [
         f"랙 층(앞)의 이는 12이 기어를 피치선 바깥으로 굴려 깎은 모양이에요. 받침판(뒤, 두께 {TC})의 긴 구멍이 핀에 걸려 랙이 좌우 ±{SX:.1f} mm 를 움직여요.",
-        f"홈 막대의 다리는 받침판 + 랙 층 두께({TC + T:.1f} mm)만큼 뒤로 나와 빔에 핀으로 박혀요. 홈 끝 = 피니언이 위·아래 변을 물 때의 축 자리.",
+        f"홈 막대의 다리는 받침판 + 12이 기어 두께 + 틈({LEG_L:.1f} mm)만큼 뒤로 나와 빔에 핀으로 박혀요. 홈 끝 = 피니언이 위·아래 변을 물 때의 축 자리.",
         "뽑기: 랙은 받침판을 바닥에, 홈 막대는 막대를 바닥에(다리가 위로). 지지대 없음.",
     ])
     out.append(f.save("119-parts.svg", "119 미끄럼 홈의 이중 랙 피니언 부품 그림"))
@@ -216,7 +239,7 @@ def draw():
     f.at(645, 250, 2.6)
     _scene(f, L / 2, "아래 변을 묾: 랙이 왼쪽으로")
     y = notes(f, 470, [
-        "층(뒤 → 앞): 7×11 뒤판 → 11칸 세로 빔(1번·11번을 뒤판에 핀) → 랙 받침판 → 랙 층·12이 기어(피니언) → 홈 막대 → 20이 기어 손잡이.",
+        "층(뒤 → 앞): 7×11 뒤판 → 11칸 세로 빔(1번·11번을 뒤판 아랫변·윗변 5번에 핀) → 랙 받침판 → 랙 층·12이 기어(피니언) → 홈 막대 → 20이 기어 손잡이.",
         "피니언은 앞에서 볼 때 반시계로. 피니언이 랙을 한 바퀴 돌 때(피니언 3.17바퀴) 랙이 한 번 왕복해요(행정 46 mm).",
     ])
     f.table(20, y + 14, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -225,7 +248,97 @@ def draw():
     return out
 
 
+# ═════════════ 입체 어림(앞에서 본 평면 모양 × y 두께) — 뒤판 구멍 방향·겹침 검사 ═════════════
+def inserts():
+    """뒤판 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("빔 1번 핀", ("아랫변", 5), "y"), ("빔 11번 핀", ("윗변", 5), "y")]
+
+
+def frame_xz():
+    """세운 7×11 뒤판을 앞에서 본 모양 — 앞뒤(y)로 뚫린 구멍만 뚫음(옆 구멍 자리는 막힌 살)"""
+    g = box(FX - 28, -44, FX + 28, 44).difference(box(FX - 20, -36, FX + 20, 36))
+    for i in range(FRAME.nx):
+        for j in range(FRAME.ny):
+            if FRAME.dir(i, j) == "y":
+                p = FRAME.xyz(i, j)
+                g = g.difference(Point(p[0], p[2]).buffer(2.45, 24))
+    return g
+
+
+def _beam_xz(z0, z1):
+    n = int(round((z1 - z0) / STUD))
+    g = LineString([(0, z0), (0, z1)]).buffer(3.6, 24)
+    return g.difference(unary_union([Point(0, z0 + STUD * k).buffer(2.45, 24) for k in range(n + 1)]))
+
+
+def _axle(x, z, th=0.0):
+    """십자 축 단면(모서리가 둥글어 반지름 2.4 안)"""
+    return rot(P.cross_hole(x, z, 4.8, 1.8), th, x, z).intersection(Point(x, z).buffer(2.4, 32))
+
+
+def _ring(x, z, ro, ri=2.45):
+    return Point(x, z).buffer(ro, 48).difference(Point(x, z).buffer(ri, 24))
+
+
+def solids(s):
+    """[(이름, 앞에서 본 평면 모양(x, z), y0, y1)] — 둘레 위치 s 의 자세"""
+    X, Yp, th = world(s)
+    out = [("뒤판", frame_xz(), 0.0, FR_T), ("11칸 빔", _beam_xz(-40.0, 40.0), -FR_T, 0.0)]
+    for z in (-40.0, 40.0):
+        out.append((f"빔 핀 z{z:.0f}", Point(0, z).buffer(2.4, 24), -FR_T, FR_T))
+    for z in (-PIN_Y, PIN_Y):
+        out.append((f"받침판 핀 z{z:.0f}", Point(0, z).buffer(2.4, 24), -2 * FR_T, 0.0))
+    for z in (-LEG_Y, LEG_Y):
+        out.append((f"3칸 핀 z{z:.0f}", Point(0, z).buffer(2.4, 24), -3 * FR_T, 0.0))
+    out.append(("받침판", mv(carrier_plan(), X, 0), *Y_CAR))
+    out.append(("랙 층", mv(rack_body(), X, 0), *Y_RACK))
+    out.append(("홈 막대", bar_plan(), *Y_BAR))
+    out.append(("홈 막대 다리", leg_plan(), Y_BAR[1], -FR_T))
+    out.append(("3칸 축", _axle(0, Yp, th), AX3[1], AX3[0]))
+    out.append(("12이 기어(피니언)", mv(rot(CM.pinion(ZP), th, 0, 0), 0, Yp).difference(Point(0, Yp).buffer(2.45, 24)), *Y_GEAR))
+    out.append(("20이 기어", _ring(0, Yp, 10.8), *Y_KNOB))
+    return out
+
+
+def overlaps(n=8):
+    bad, worst, cnt = [], 0.0, 0
+    for k in range(n):
+        s = PER * (k + 0.37) / n
+        sol = solids(s)
+        cnt = len(sol)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, ga, a0, a1 = sol[i]
+                b, gb, b0, b1 = sol[j]
+                dy = min(a1, b1) - max(a0, b0)
+                if dy <= 0.05:
+                    continue
+                v = ga.intersection(gb).area * dy
+                worst = max(worst, v)
+                if v > 0.05:
+                    bad.append(f"{a}↔{b} {v:.2f} mm³ (자세 {k})")
+    return bad, worst, cnt
+
+
 def check():
+    bad_ov, worst, nsol = overlaps()
+    ax_ok = abs((AX3[0] - AX3[1]) - 3 * STUD) < 1e-9 and AX3[1] <= Y_KNOB[0] + 0.5 and Y_KNOB[1] - Y_KNOB[0] - (AX3[1] - Y_KNOB[0]) >= 7.0
+    pin3_in = 3 * STUD - FR_T                    # 3칸 핀이 다리에 들어간 길이
+    low = -BAR_L - FLOOR
+    rows3d = [
+        FRAME.check_row(inserts()),     # 앞뒤로 꽂는 핀은 앞뒤로 뚫린 구멍에만(holes.py)
+        ("뒤판·빔·핀·축·기어·받침판·랙·홈 막대끼리 겹치지 않음(8 자세)", not bad_ov,
+         ("; ".join(bad_ov[:6])) if bad_ov else f"입체 {nsol}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (뒤판은 앞뒤 구멍만 뚫어서 잼)"),
+        ("3칸 축 길이: 12이 기어 + 홈 막대 + 20이 기어", ax_ok,
+         f"축 y {AX3[0]:.1f} ~ {AX3[1]:.1f}, 12이 기어 ↔ 받침판 틈 {GAP_P} mm, 20이 기어에 {Y_KNOB[1] - AX3[1]:.1f} mm 꽂힘"),
+        ("핀 길이: 받침판 핀 16 = 빔 8 + 받침판 8(받침판 두께 8.4), 3칸 핀 24 = 빔 8 + 다리 16", TC >= FR_T and pin3_in <= LEG_L,
+         f"3칸 핀이 다리에 {pin3_in:.0f} mm 들어감(다리 {LEG_L:.1f} mm)"),
+        ("홈 막대·손잡이가 바닥에 안 닿음", low > 3, f"홈 막대 아래 끝 ~ 뒤판 아랫면(바닥) {low:.1f} mm"),
+    ]
+    return rows3d + _check2d()
+
+
+def _check2d():
     rk = rack_body()
     n = 1100
     ov, gmin = 0.0, 9e9

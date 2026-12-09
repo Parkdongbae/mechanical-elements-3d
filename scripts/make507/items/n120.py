@@ -2,10 +2,20 @@
 # 한 축에 끼운 두 피니언(앞 12이, 뒤 20이)을 돌리면 부채꼴은 축과 반대로, 활 틀은 축과 같은 쪽으로 돌아 두 턱이 함께 오므라든다.
 # 설계표: docs/mm507-sheets/120.md (12·20 피니언, 부채꼴 32 꼴·활 틀 64 꼴, 축 거리 22 모듈). 여기서는 피니언을 상자 12이·20이 기어(모듈 1)로 하고
 # 축 거리를 레고 구멍 3칸(24 mm)에 맞추려고 부채꼴 36 꼴, 활 틀 64 → 68 꼴로 했다: (36 + 12)/2 = (68 − 20)/2 = 24.
+#
+# 뒤판 구멍(Studio 부품 자료 39794 로 확인): 세운 7×11 틀에서 앞뒤로 뚫린 구멍은 네 변의 홀수 번뿐이고,
+#   아랫변·윗변 가운데(4번)는 위아래로 뚫린 옆 구멍이다. 그래서 세로 빔은 아랫변·윗변 5번(x 0)에 핀으로 단다
+#   (뒤판 가운데는 x −8, 빔·장치는 뒤판 가운데에서 오른쪽으로 한 칸).
+# 좌표(입체): x 오른쪽, y 뒤(앞 = −y), z 위. 세로 빔 구멍 z = −40 + 8(n − 1).
+#   층(y): 뒤판 [0, 8] → 세로 빔 [−8, 0] → 활 틀·20이 기어 [−16, −8] → 부채꼴·12이 기어 [−24, −16] → 앞 부시·28이 기어 [−32, −24]
+#   부채꼴은 판이 앞, 턱 끝 덩어리가 뒤(활 틀 층)로 가게 끼우므로 뒤집혀 있다 — 그래서 부채꼴 STL 은 앞에서 본 모양의 거울 모양으로 뽑는다.
 import math
 from functools import lru_cache
 
+from shapely import affinity
+
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -29,6 +39,19 @@ HUB = 6.0
 ARM_W = 3.6                  # 팔 반폭
 R_SMOOTH = D + ZB_P / 2 + M + 1.0   # 활 틀 이 없는 곳 안쪽 반지름 36
 R_BAND = ZRING / 2 + 1.25 * M + 3.0 # 활 틀 바깥 38.25
+
+FR_T = 8.0                       # 뒤판·빔 두께
+FX = -8.0                        # 뒤판 가운데 x (세로 빔 = 뒤판 아랫변·윗변 5번 = x 0)
+FRAME = H.Frame("frame7x11", at=(FX - 24.0, FR_T / 2, -40.0), i="+x", j="+z")   # 세운 7×11 틀(구멍 축 = y)
+FLOOR = -44.0                    # 뒤판 아랫면(바닥)
+Y_RING = (-FR_T - T, -FR_T)      # 활 틀 판(뒤 조각) y −15.8 ~ −8, 턱 끝은 그 앞 한 층
+Y_SEC = (-3 * FR_T, -3 * FR_T + T)   # 부채꼴 판(앞 조각) y −24 ~ −16.2, 턱 끝은 그 뒤 한 층
+AX_Y = (FR_T, FR_T - 5 * STUD)   # 5칸 축 두 개: 뒤 끝 y 8 ~ 앞 끝 −32
+# 축 위 차례(뒤 → 앞, y 구간)
+SHAFT_STACK = [("bush", 0.0, FR_T), ("beam11", -FR_T, 0.0), ("gear20", -2 * FR_T, -FR_T), ("gear12", -3 * FR_T, -2 * FR_T),
+               ("gear28", -4 * FR_T, -3 * FR_T)]
+PIV_STACK = [("bush", 0.0, FR_T), ("beam11", -FR_T, 0.0), ("ring", -2 * FR_T, -FR_T), ("sector", -3 * FR_T, -2 * FR_T),
+             ("bush", -4 * FR_T, -3 * FR_T)]
 
 
 def _pol(r, a):
@@ -98,9 +121,14 @@ def ring_plan():
     return ring_body().difference(P.round_hole())
 
 
+def mirror(g):
+    return affinity.scale(g, -1.0, 1.0, origin=(0, 0))
+
+
 def sector_make():
-    """부채꼴 층을 바닥에, 그 위(뒤 쪽)로 오른쪽 턱 끝을 받는 왼쪽 턱 끝 덩어리"""
-    return CM.layers([(sector_plan(), 0, T), (tipL(), T - 0.01, 2 * T)])
+    """부채꼴 층을 바닥에, 그 위(뒤 쪽)로 오른쪽 턱 끝을 받는 왼쪽 턱 끝 덩어리.
+    뽑은 뒤 판을 앞으로 뒤집어 끼우므로(턱 끝 덩어리가 뒤) 앞에서 본 모양의 거울 모양으로 뽑는다."""
+    return CM.layers([(mirror(sector_plan()), 0, T), (mirror(tipL()), T - 0.01, 2 * T)])
 
 
 def ring_make():
@@ -132,10 +160,11 @@ GUIDE = dict(
     principle="한 축에 작은 기어(12이)와 큰 기어(20이)가 함께 있어요. 작은 기어는 바깥 이 부채꼴을 바깥에서 물어 축과 반대로, 큰 기어는 활 틀의 안쪽 이를 "
               "안에서 물어 축과 같은 쪽으로 돌려요. 그래서 축을 한쪽으로 돌리면 두 조각이 서로 반대로 돌아 두 턱이 함께 오므라들어요. "
               "축은 많이 도는데 턱은 조금만 움직여서 턱 끝 힘이 커져요.",
-    lego=[("frame7x11", 1, "뒤판(세움)"), ("beam11", 1, "가운데 세로 빔"), ("pin", 2), ("axle5", 2, "피벗 축·피니언 축"), ("bush", 4),
+    lego=[("frame7x11", 1, "뒤판(세움)"), ("beam11", 1, "세로 빔"), ("pin", 2), ("axle5", 2, "피벗 축·피니언 축"), ("bush", 3),
           ("gear20", 1, "큰 피니언(뒤)"), ("gear12", 1, "작은 피니언(앞)"), ("gear28", 1, "손잡이")],
     steps=[
-        "7×11 틀(자홍)을 세로로 세우고, 11칸 빔(자홍)을 세로로 대어 빔 1번·11번 구멍을 틀 아랫변·윗변 가운데(4번) 구멍에 핀(검정)으로 달아요. 빔 구멍은 아래부터 1~11번이에요.",
+        "7×11 틀(자홍)을 세로로 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~7번이고, 홀수 번만 앞뒤로 뚫려 있어요. "
+        "11칸 빔(자홍)을 세로로 대어 빔 1번·11번 구멍을 틀 아랫변 5번·윗변 5번 구멍에 핀(검정)으로 달아요. 빔 구멍은 아래부터 1~11번이에요.",
         "5칸 축(연회색)을 뒤에서 부시 → 빔 5번 구멍 → 20이 기어(황갈색) → 12이 기어(검정)로 꽂아요(피니언 축).",
         "다른 5칸 축을 뒤에서 부시 → 빔 8번 구멍으로 꽂아요(피벗 축). 두 턱 끝을 맞댄 채로, 「활 틀」을 20이 기어에, 「부채꼴」을 12이 기어에 물리며 피벗 축에 차례로 끼워요(활 틀이 뒤, 부채꼴이 앞).",
         "피벗 축 앞에 부시, 피니언 축 앞에 28이 기어(연회색) 손잡이를 끼워요.",
@@ -143,7 +172,9 @@ GUIDE = dict(
     ],
     ask=["손잡이를 72° 돌릴 때 왼쪽 턱과 오른쪽 턱은 각각 몇 도쯤 돌까요? 왜 둘이 반대로 돌까요?",
          "턱 사이에 지우개를 물리고 손잡이를 돌려 보세요. 손으로 턱을 직접 누를 때와 무엇이 다른가요?"],
-    note="두 조각 모두 넓은 판을 바닥에 두고 뽑아요(턱 끝 덩어리만 한 층 더 위로). 지지대는 필요 없어요. 이는 모듈 1 이라 0.2 mm 층이 좋아요.",
+    note="두 조각 모두 넓은 판을 바닥에 두고 뽑아요(턱 끝 덩어리만 한 층 더 위로). 지지대는 필요 없어요. 이는 모듈 1 이라 0.2 mm 층이 좋아요. "
+         "부채꼴은 판이 앞, 턱 끝 덩어리가 뒤로 가게 뒤집어 끼우므로 STL 은 그림(앞에서 본 모양)과 좌우가 바뀐 모양이에요. "
+         "뒤판 아랫변·윗변 가운데(4번)는 위아래로 뚫린 옆 구멍이라 세로 빔은 5번 구멍에 달아요.",
     common=[],
     simplify=["두 피니언은 상자의 12이·20이 기어예요. 축 거리를 레고 구멍 3칸(24 mm)에 맞추려고 부채꼴을 36 꼴, 활 틀을 68 꼴로 했어요(책 설계는 32·64 꼴).",
               "책은 손에 드는 공구라 받침이 없어요. 여기서는 피벗과 피니언 축을 세로 빔에 꽂았어요.",
@@ -155,8 +186,10 @@ GUIDE = dict(
 # ── 그림 ─────────────────────────────────────────────
 def _scene(f, c, title, lab=False):
     phi, a_s, a_r = angles(c)
-    fr, bot, left, right, top = frame(7, 11, -24, -40)
+    fr, bot, left, right, top = frame(7, 11, FX - 24, -40)
     f.lego(fr, "frame7x11", 0.3, 0.9, dash="4 2")
+    if lab:
+        hole_numbers(f, bot, dy=-7.5)
     g, pts = beam(11, 0, -40, 90)
     f.lego(g, "beam11", 0.4, 0.9, dash="4 2")
     f.lego(gear_at(ZB_P, phi).difference(P.cross_hole(*SHAFT, 4.8, 1.8)), "gear20", 0.8, 0.8)
@@ -170,7 +203,7 @@ def _scene(f, c, title, lab=False):
     if lab:
         hole_numbers(f, pts, dx=-7.5, dy=-1.2, every=1)
     Xp, _ = f.xy(0, 0)
-    f.text(Xp, f.oy + f.s * 52, title, "t", px=True)
+    f.text(Xp, f.oy + f.s * 59, title, "t", px=True)
 
 
 def draw():
@@ -194,11 +227,11 @@ def draw():
     notes(f, 470, [
         f"둘 다 다문 자세로 그렸어요. 둥근 구멍 = 피벗(5칸 축). 부채꼴 피치 반지름 {ZSEC / 2:.0f}, 활 틀 {ZRING / 2:.0f}: 피니언 축까지 {D:.0f} mm 에서 둘 다 물려요.",
         f"턱 끝 덩어리는 다른 조각의 층까지 한 층 더 나와 두 턱 끝이 맞닿아요(다문 자세 틈 {GAP} mm).",
-        "뽑기: 판을 바닥에, 턱 끝 덩어리가 위로. 지지대 없음.",
+        "뽑기: 판을 바닥에, 턱 끝 덩어리가 위로. 지지대 없음. 부채꼴은 판이 앞으로 오게 뒤집어 끼우므로 STL 은 이 그림과 좌우가 바뀐 모양이에요.",
     ])
     out.append(f.save("120-parts.svg", "120 집게형 기어 장치 부품 그림"))
 
-    f = Fig(860, 800)
+    f = Fig(860, 830)
     f.text(20, 32, "120 조립 — 앞에서 본 모습(뒤판·세로 빔은 흐리게, 활 틀은 뒤 층)", "h", "start", px=True)
     f.at(215, 300, 2.9)
     _scene(f, 0.0, "벌린 자세", lab=True)
@@ -206,8 +239,8 @@ def draw():
     f.label(*SHAFT, 34, -34, "피니언 축: 빔 5번", "start")
     f.at(640, 300, 2.9)
     _scene(f, 1.0, "다문 자세(손잡이 반시계 72°)")
-    y = notes(f, 480, [
-        "층(뒤 → 앞): 7×11 뒤판 → 11칸 세로 빔 → 활 틀·20이 기어 → 부채꼴·12이 기어 → 28이 기어 손잡이·피벗 축 앞 부시.",
+    y = notes(f, 500, [
+        "층(뒤 → 앞): 7×11 뒤판(뒤에 부시 둘) → 11칸 세로 빔(1번·11번을 뒤판 아랫변·윗변 5번에 핀) → 활 틀·20이 기어 → 부채꼴·12이 기어 → 28이 기어 손잡이·피벗 축 앞 부시.",
         f"손잡이(축)를 반시계로 72° 돌리면 부채꼴(왼쪽 턱)은 시계로 {PHI_MAX * RS:.0f}°, 활 틀(오른쪽 턱)은 반시계로 {PHI_MAX * RR:.1f}° 돌아 턱이 다물어요.",
     ])
     f.table(20, y + 14, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -216,7 +249,104 @@ def draw():
     return out
 
 
+# ═════════════ 입체 어림(앞에서 본 평면 모양 × y 두께) — 뒤판 구멍 방향·겹침 검사 ═════════════
+def inserts():
+    """뒤판 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("빔 1번 핀", ("아랫변", 5), "y"), ("빔 11번 핀", ("윗변", 5), "y")]
+
+
+def frame_xz():
+    """세운 7×11 뒤판을 앞에서 본 모양 — 앞뒤(y)로 뚫린 구멍만 뚫음(옆 구멍 자리는 막힌 살)"""
+    g = box(FX - 28, -44, FX + 28, 44).difference(box(FX - 20, -36, FX + 20, 36))
+    for i in range(FRAME.nx):
+        for j in range(FRAME.ny):
+            if FRAME.dir(i, j) == "y":
+                p = FRAME.xyz(i, j)
+                g = g.difference(Point(p[0], p[2]).buffer(2.45, 24))
+    return g
+
+
+def _beam_xz(z0, z1):
+    n = int(round((z1 - z0) / STUD))
+    g = LineString([(0, z0), (0, z1)]).buffer(3.6, 24)
+    return g.difference(unary_union([Point(0, z0 + STUD * k).buffer(2.45, 24) for k in range(n + 1)]))
+
+
+def _axle(x, z, th=0.0):
+    """십자 축 단면(모서리가 둥글어 반지름 2.4 안)"""
+    return rot(P.cross_hole(x, z, 4.8, 1.8), th, x, z).intersection(Point(x, z).buffer(2.4, 32))
+
+
+def _ring(x, z, ro, ri=2.45):
+    return Point(x, z).buffer(ro, 48).difference(Point(x, z).buffer(ri, 24))
+
+
+def solids(c):
+    """[(이름, 앞에서 본 평면 모양(x, z), y0, y1)] — 다묾 정도 c 의 자세"""
+    phi, a_s, a_r = angles(c)
+    out = [("뒤판", frame_xz(), 0.0, FR_T), ("11칸 빔", _beam_xz(-40.0, 40.0), -FR_T, 0.0)]
+    for z in (-40.0, 40.0):
+        out.append((f"빔 핀 z{z:.0f}", Point(0, z).buffer(2.4, 24), -FR_T, FR_T))
+    out.append(("피니언 축", _axle(*SHAFT, phi), AX_Y[1], AX_Y[0]))
+    out.append(("피벗 축", _axle(*PIV, 0.0), AX_Y[1], AX_Y[0]))
+    out.append(("활 틀 판", at_piv(ring_plan(), a_r), *Y_RING))
+    out.append(("오른쪽 턱 끝", at_piv(tipR(), a_r), Y_RING[0] - T, Y_RING[0]))
+    out.append(("부채꼴 판", at_piv(sector_plan(), a_s), *Y_SEC))
+    out.append(("왼쪽 턱 끝", at_piv(tipL(), a_s), Y_SEC[1], Y_SEC[1] + T))
+    for k, y0, y1 in SHAFT_STACK:
+        if k == "bush":
+            out.append((f"피니언 축 부시 y{y0:.0f}", _ring(*SHAFT, 3.6), y0, y1))
+        elif k == "gear28":
+            out.append(("28이 기어", _ring(*SHAFT, 14.7), y0, y1))
+        elif k.startswith("gear"):
+            z = int(k[4:])
+            out.append((f"{z}이 기어", gear_at(z, phi).difference(Point(*SHAFT).buffer(2.45, 24)), y0, y1))
+    for k, y0, y1 in PIV_STACK:
+        if k == "bush":
+            out.append((f"피벗 축 부시 y{y0:.0f}", _ring(*PIV, 3.6), y0, y1))
+    return out
+
+
+def overlaps(poses=(0.0, 0.25, 0.5, 0.75, 1.0)):
+    bad, worst, n = [], 0.0, 0
+    for c in poses:
+        sol = solids(c)
+        n = len(sol)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, ga, a0, a1 = sol[i]
+                b, gb, b0, b1 = sol[j]
+                dy = min(a1, b1) - max(a0, b0)
+                if dy <= 0.05:
+                    continue
+                v = ga.intersection(gb).area * dy
+                worst = max(worst, v)
+                if v > 0.05:
+                    bad.append(f"{a}↔{b} {v:.2f} mm³ (다묾 {c:.2f})")
+    return bad, worst, n
+
+
 def check():
+    bad_ov, worst, nsol = overlaps()
+    st_ok = all(abs(S[i][1] - S[i + 1][2]) < 1e-9 for S in (SHAFT_STACK, PIV_STACK) for i in range(len(S) - 1)) and \
+        all(abs(S[0][2] - S[-1][1] - 5 * STUD) < 1e-9 for S in (SHAFT_STACK, PIV_STACK))
+    lows = [PIV[1] - R_BAND, SHAFT[1] - 14.7]
+    for c in np.linspace(0, 1, 11):
+        phi, a_s, a_r = angles(c)
+        lows += [at_piv(sector_body(), a_s).bounds[1], at_piv(ring_body(), a_r).bounds[1]]
+    low = min(lows) - FLOOR
+    rows3d = [
+        FRAME.check_row(inserts()),     # 앞뒤로 꽂는 핀은 앞뒤로 뚫린 구멍에만(holes.py)
+        ("뒤판·빔·핀·축·부시·기어·두 조각(턱 끝 덩어리 포함)끼리 겹치지 않음(5 자세)", not bad_ov,
+         ("; ".join(bad_ov[:6])) if bad_ov else f"입체 {nsol}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (뒤판은 앞뒤 구멍만 뚫어서 잼)"),
+        ("두 5칸 축 차례가 축 길이 40 에 꼭 맞음", st_ok,
+         "피니언 축: 부시 → 빔 5번 → 20이 → 12이 → 28이 / 피벗 축: 부시 → 빔 8번 → 활 틀 → 부채꼴 → 부시"),
+        ("턱·손잡이가 바닥에 안 닿음", low > 3, f"가장 낮은 곳 ~ 뒤판 아랫면(바닥) {low:.1f} mm"),
+    ]
+    return rows3d + _check2d()
+
+
+def _check2d():
     sec, rng = sector_body(), ring_body()
     tl, tr = tipL(), tipR()
     shaft_c = Point(*SHAFT).buffer(2.56, 32)

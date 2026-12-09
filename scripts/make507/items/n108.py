@@ -17,8 +17,8 @@ from draw import *  # noqa: F401,F403
 NO = 108
 NAME = "역나사 홈 원통"
 
-DRUM_C = (0.0, 48.0)            # 원통 축 = 윗변 3번
-RODS = [(-16.0, 16.0), (16.0, 16.0)]   # 안내 축 = 왼변·오른변 3번
+DRUM_C = (0.0, 48.0)            # 단면 설계 좌표의 원통 축(틀에서는 오른변 5번 — 아래 「틀에 놓기」)
+RODS = [(-16.0, 16.0), (16.0, 16.0)]   # 단면 설계 좌표의 안내 축(틀에서는 왼변 7번·3번)
 GAP = 72.0
 HB = 4.0
 R = 16.0                        # 원통 반지름
@@ -273,6 +273,154 @@ def block_solid():
 
 
 from shapely import affinity  # noqa: E402
+import holes as HL  # noqa: E402
+
+# ═════════════ 틀에 놓기(틀 구멍 방향) ═════════════
+# 위의 DRUM_C·RODS·BLK_* 는 「단면 설계 좌표」(원통이 위, 토막이 아래)다. 그런데 세운 5×7 틀(짧은 변이 아래)에서 틀 면을
+# 앞뒤로 뚫고 지나는 구멍은 긴 변(왼변·오른변) 1·3·5·7번뿐이고, 윗변 3번은 위아래로 뚫린 옆 구멍이라 원통 축을 꽂을 수 없다.
+# 그래서 단면 전체를 원통 축 둘레로 시계 방향 90° 돌려 놓는다 → 원통 축 = 오른변 5번, 안내 축 = 왼변 3번·7번(106 과 같음).
+# 토막은 원통 앞쪽에 서고 따르개가 옆으로(뒤로) 홈에 들어간다. 부품 모양·거리는 그대로다.
+FR_T = 8.0                      # 틀 두께(LDraw 20 LDU)
+DRUM_AT = (16.0, 32.0)          # 원통 축 = 오른변 5번 (옆에서 본 틀 좌표: 가로 z, 세로 y, 왼쪽 아래 구멍 (-16, 0))
+FLOOR_Y = -4.0                  # 틀 밑변 = 책상
+
+
+def to_fr(p):
+    """단면 설계 좌표 (z, y) → 틀 좌표 (z, y)"""
+    return (DRUM_AT[0] + (p[1] - DRUM_C[1]), DRUM_AT[1] - (p[0] - DRUM_C[0]))
+
+
+def fr_geom(g):
+    """단면 설계 평면 모양 → 틀 좌표"""
+    return affinity.translate(affinity.rotate(g, -90, origin=DRUM_C), DRUM_AT[0] - DRUM_C[0], DRUM_AT[1] - DRUM_C[1])
+
+
+# 입체 좌표(단계 그림과 같음): X = 축 방향(손잡이 쪽 +), Y = 틀 가로 z(앞 −), Z = 틀 세로 y(위 +).
+FX = GAP / 2 + FR_T / 2
+FRAMES = [HL.Frame("frame5x7", at=(s * FX, -16.0, 0.0), i="+y", j="+z") for s in (-1, 1)]   # 왼쪽 틀·오른쪽(손잡이 쪽) 틀
+FRAME_NAMES = ("왼쪽 틀", "오른쪽 틀")
+ROD_AT = [to_fr(p) for p in RODS]          # 안내 축 자리(틀 좌표) = 왼변 7번·3번
+XI, XO = GAP / 2, GAP / 2 + FR_T
+AX_ROD = (-XO - HB, XO + HB)               # 12칸 축(96): 반 부시 → 틀 → 토막 → 틀 → 반 부시
+# 원통 축은 두 토막: 왼쪽 5칸 축(부시 → 왼쪽 틀 → 반 부시 → 원통 속 20 mm), 오른쪽 6칸 축(원통 속 20 mm → 반 부시 → 오른쪽 틀 → 부시 → 12이 기어).
+# 원통 십자 구멍이 끝에서 끝까지 뚫려 있어 두 축이 같은 줄에 선다(32칸 축 하나를 쓰면 150 mm 가 밖으로 남아서 바꿈).
+AX_DRUM_L = (-XO - 8.0, -XO - 8.0 + 40.0)  # 5칸 축 −52 ~ −12
+AX_DRUM_R = (XO + 16.0 - 48.0, XO + 16.0)  # 6칸 축 12 ~ 60
+HUB_Y0 = BLK_Y1 + 0.3                      # 따르개 허브 아랫면(단면 설계 y)
+AX3 = (HUB_Y0 + HUB_T - 24.0, HUB_Y0 + HUB_T)   # 3칸 축(따르개 축) 단면 설계 y 구간
+
+
+def p3(x, p):
+    """축 방향 x, 틀 좌표 (z, y) → 입체 좌표"""
+    return (float(x), float(p[0]), float(p[1]))
+
+
+def to3(m):
+    """단면 설계 입체(x, z, y) → 입체 좌표(틀에 놓인 자리)"""
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], (0.0, DRUM_AT[0] - DRUM_C[1], DRUM_AT[1] + DRUM_C[0])))
+
+
+def drum_at(psi=0.0):
+    """원통(제 좌표: 축 z 0~H, 재료 각 psi 가 따르개 쪽)을 조립 자리에. psi 는 라디안(홈 길 자리)"""
+    m = drum_full().rotate((0, 0, -math.degrees(psi))).transform(CM.mat([[0, 0, 1], [0, 1, 0], [-1, 0, 0]], (W0, DRUM_C[0], DRUM_C[1])))
+    return to3(m)
+
+
+def block_at(psi=0.0):
+    """미끄럼 토막(뽑는 자세 → 조립 자리). 따르개 축 구멍이 원통 쪽"""
+    return to3(block_solid().translate((float(path_z(psi)) - BLK_W / 2, -BLK_Z, BLK_Y0)))
+
+
+def boat_at(psi=0.0):
+    """배 모양 따르개(뽑는 자세: 허브가 바닥, 날 길이 X·폭 Y·높이 Z) → 조립 자리. 날 길이가 홈 방향(기울기 b)"""
+    b = math.atan2(float(path_slope(psi)), R)
+    sb, cb = math.sin(b), math.cos(b)
+    # 날 길이 s → (x sin b, z cos b), 높이 h → +y(원통 쪽), 폭 t = 높이 × 길이 (돌림이라 거울이 아님)
+    m = boat().transform(CM.mat([[sb, -cb, 0], [cb, sb, 0], [0, 0, 1]], (float(path_z(psi)), DRUM_C[0], HUB_Y0)))
+    return to3(m)
+
+
+def inserts(F):
+    """틀 F 구멍에 꽂는 것: (이름, 입체 자리, 꽂는 방향)"""
+    x = F.at[0]
+    return [("원통 축(왼쪽 5칸·오른쪽 6칸)", p3(x, DRUM_AT), "x")] + [(f"안내 축(12칸) {k + 1}", p3(x, q), "x") for k, q in enumerate(ROD_AT)]
+
+
+# ── 겹침 검사용 단순 입체 ──
+def _cyl3(c, d, a0, a1, r, r_in=0.0, n=48):
+    """축 방향 d('x'|'y'|'z')가 점 c 를 지나고, 축 위 구간 a0~a1(그 축 좌표), 반지름 r(안 반지름 r_in 이면 관)"""
+    m = mf.Manifold.cylinder(a1 - a0, r, r, n)
+    if r_in > 0:
+        m = m - mf.Manifold.cylinder(a1 - a0, r_in, r_in, 32)
+    m = m.translate((0, 0, a0))
+    M = {"z": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "x": [[0, 0, 1], [1, 0, 0], [0, 1, 0]], "y": [[0, 1, 0], [0, 0, 1], [1, 0, 0]]}[d]
+    m = m.transform(CM.mat(M))
+    p = list(c)
+    p["xyz".index(d)] = 0.0
+    return m.translate(tuple(p))
+
+
+def _box3(x0, x1, y0, y1, z0, z1):
+    return mf.Manifold.cube((x1 - x0, y1 - y0, z1 - z0)).translate((x0, y0, z0))
+
+
+def frame_solid(F):
+    """세운 5×7 틀(64179) — 구멍은 holes.py 의 실제 방향대로만 뚫는다"""
+    x = F.at[0]
+    m = _box3(x - 4, x + 4, -20, 20, -4, 52) - _box3(x - 5, x + 5, -12, 12, 4, 44)
+    for i in range(F.nx):
+        for j in range(F.ny):
+            d = F.dir(i, j)
+            if d:
+                c = F.xyz(i, j)
+                k = "xyz".index(d)
+                m = m - _cyl3(c, d, c[k] - 5, c[k] + 5, 2.45)
+    return m
+
+
+R_RING = {"bush": 3.6, "half_bush": 3.6, "gear12": 6.8}
+
+
+@lru_cache(None)
+def lego_solids():
+    """[(이름, 입체)] — 축은 반지름 2.4 원기둥, 부시·반 부시·기어는 축 구멍(2.45)이 뚫린 관(따르개 축·반 부시는 토막과 함께 움직여 따로)"""
+    out = [(n, frame_solid(F)) for n, F in zip(FRAME_NAMES, FRAMES)]
+    for k, q in enumerate(ROD_AT):
+        out.append((f"안내 축 {k + 1}", _cyl3(p3(0, q), "x", *AX_ROD, 2.4)))
+        for a0 in (-XO - HB, XO):
+            out.append((f"안내 축 {k + 1} 반 부시 x{a0:.0f}", _cyl3(p3(0, q), "x", a0, a0 + HB, R_RING["half_bush"], 2.45)))
+    c = p3(0, DRUM_AT)
+    out.append(("원통 축", _cyl3(c, "x", *AX_DRUM_L, 2.4) + _cyl3(c, "x", *AX_DRUM_R, 2.4)))
+    for key, a0, a1 in (("bush", -XO - 8, -XO), ("half_bush", -XI, -XI + HB), ("half_bush", XI - HB, XI),
+                        ("bush", XO, XO + 8), ("gear12", XO + 8, XO + 16)):
+        out.append((f"원통 축 {key} x{a0:.0f}", _cyl3(c, "x", a0, a1, R_RING[key], 2.45)))
+    return out
+
+
+def follower_solids(psi=0.0):
+    """따르개 축(3칸)·그 아래 반 부시 — 단면 설계 y 방향, 토막과 함께 움직임"""
+    x = float(path_z(psi))
+    ax = to3(_cyl3((x, DRUM_C[0], 0), "z", *AX3, 2.4))
+    hb = to3(_cyl3((x, DRUM_C[0], 0), "z", BLK_Y0 - HB, BLK_Y0, R_RING["half_bush"], 2.45))
+    return [("따르개 축", ax), ("따르개 축 반 부시", hb)]
+
+
+def overlaps(psi=0.0):
+    sol = lego_solids() + follower_solids(psi) + [("원통", drum_at(psi)), ("미끄럼 토막", block_at(psi)), ("배 모양 따르개", boat_at(psi))]
+    allowed = {("원통 축", "원통"), ("따르개 축", "배 모양 따르개")}   # 축이 제 십자 구멍에 들어간 것
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a, b) in allowed or (b, a) in allowed:
+                continue
+            v = (ma ^ mb).volume()
+            worst = max(worst, v)
+            if v > 0.05:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, len(sol)
+
 
 PARTS = [
     dict(file="108-drum-halves.stl", label="역나사 홈 원통 반쪽 두 조각(한 벌)", count=1, make=drum_halves, probe=[]),
@@ -283,19 +431,19 @@ PARTS = [
 GUIDE = dict(
     principle="원통에 오른나사 홈과 왼나사 홈이 한 줄씩 있고, 양 끝에서 반 바퀴짜리 홈으로 이어져 하나의 닫힌 길이 돼요. 원통을 한쪽으로만 돌려도 따르개는 오른나사 홈을 타고 한쪽 끝까지 갔다가, "
               "되돌이 홈을 돌아 왼나사 홈을 타고 돌아와요. 두 홈은 한 바퀴에 두 번 엇갈리는데, 따르개가 길쭉한 배 모양이라 갈림길에서도 원래 가던 홈을 따라가요.",
-    lego=[("frame5x7", 2, "양쪽 받침"), ("axle_long", 1, "원통 축"), ("axle12", 2, "안내 축"), ("axle3", 1, "따르개 축"),
+    lego=[("frame5x7", 2, "양쪽 받침"), ("axle5", 1, "원통 축 왼쪽"), ("axle6", 1, "원통 축 오른쪽(손잡이)"), ("axle12", 2, "안내 축"), ("axle3", 1, "따르개 축"),
           ("half_bush", 7), ("bush", 2), ("gear12", 1, "손잡이")],
     steps=[
-        "원통 반쪽 두 조각을 32칸 축(검정)에 끼워 맞대요. 한쪽 끝의 작은 홈이 같은 쪽에 와야 홈이 이어져요. 양 끝을 책상에 세워 가지런히 한 뒤 자른 면에만 순간접착제를 얇게 발라 붙여요.",
-        "5×7 틀(검정) 두 개를 짧은 변이 아래로 가게 세워 72 mm(9칸) 떨어지게 마주 놓아요. 윗변 3번 = 원통 축, 왼변·오른변 3번 = 안내 축이에요.",
-        "따르개의 허브 십자 구멍에 3칸 축(노랑)을 아래로 꽂고, 그 축을 토막 윗면 가운데 구멍에 넣어 토막 아래에서 반 부시로 막아요(따르개가 제자리에서 돌 수 있어요).",
-        "12칸 축(빨강) 두 개를 왼변·오른변 3번 → 토막의 물방울 구멍 → 다른 틀 같은 구멍으로 꿰고 양 끝에 반 부시를 끼워요. 원통 축을 앞 틀 윗변 3번 → 반 부시 → 원통 → 반 부시 → 뒤 틀 윗변 3번으로 꿰면서 따르개 날을 원통 아래 홈에 넣어요. 바깥에 부시와 12이 기어 손잡이를 끼워요.",
+        "원통 반쪽 두 조각을 6칸 축(빨강)에 끼워 맞대요. 한쪽 끝의 작은 홈이 같은 쪽에 와야 홈이 이어져요. 양 끝을 책상에 세워 가지런히 한 뒤 자른 면에만 순간접착제를 얇게 발라 붙여요.",
+        "5×7 틀(검정) 두 개를 짧은 변이 아래로 가게 세워 72 mm(9칸) 떨어지게 마주 놓아요. 긴 변 구멍은 아래에서부터 1~7번이에요. 틀 면을 앞뒤로 뚫고 지나는 구멍은 긴 변 1·3·5·7번뿐이에요(짧은 변 2·3·4번은 위아래로 뚫린 옆 구멍). 앞쪽 긴 변(왼변) 3번·7번 = 안내 축, 뒤쪽 긴 변(오른변) 5번 = 원통 축이에요.",
+        "12칸 축(빨강) 두 개를 한쪽 틀 왼변 3번·7번 → 토막의 물방울 구멍 → 다른 틀 같은 구멍으로 꿰고 양 끝에 반 부시를 끼워요. 토막 가운데 구멍이 뒤(원통 쪽)를 보게 해요.",
+        "따르개의 허브 십자 구멍에 3칸 축(노랑)을 꽂고, 그 축을 토막 뒷면 가운데 구멍에 넣어 토막 앞에서 반 부시로 막아요(따르개가 제자리에서 돌 수 있어요). 원통을 두 틀 사이 오른변 5번 높이에 놓고 따르개 날을 원통 앞쪽 홈에 넣은 채, 5칸 축(연회색)을 왼쪽 틀 바깥에서 부시 → 오른변 5번 → 반 부시 → 원통 십자 구멍으로, 6칸 축(빨강)을 오른쪽에서 12이 기어 → 부시 → 오른변 5번 → 반 부시 → 원통으로 꽂아요.",
         "손잡이를 한쪽으로만 고르게 돌리며 토막이 끝에서 끝까지 오가는지, 홈이 엇갈리는 곳에서 따르개가 길을 잃지 않는지 봐요.",
     ],
     ask=["원통을 몇 바퀴 돌리면 토막이 한 번 왕복할까요? 곧은 홈을 지날 때 원통 한 바퀴에 토막은 몇 mm 갈까요?",
          "따르개가 둥근 핀이라면 홈이 엇갈리는 곳에서 어떤 일이 생길 수 있을까요? 배 모양이 길쭉한 까닭은?"],
     note="원통은 반쪽 두 조각을 자른 면이 바닥에 오게 눕혀 뽑아요(홈 벽이 서 있는 면이라 지지대가 필요 없어요). 따르개는 허브를 바닥에 대고 날이 위로 오게, 토막은 아랫면을 바닥에 놓고 뽑아요.",
-    simplify=["판화의 세운 원통·옆 막대·뾰족한 팔 대신, 106 처럼 틀 위에 원통을 눕히고 아래 토막의 따르개가 홈에 들어가요.",
+    simplify=["판화의 세운 원통·옆 막대·뾰족한 팔 대신, 106 처럼 두 틀 사이에 원통을 눕히고 앞에 선 토막의 따르개가 옆으로 홈에 들어가요(세운 틀에서 앞뒤로 뚫린 구멍이 긴 변에만 있어서).",
               "판화는 둥근 점이 홈에 꽂혀 있지만, 둥근 핀은 홈이 엇갈리는 곳에서 길을 잃어요. 설계표에 적힌 실물처럼 길쭉한 배 모양 따르개를 써요(따르개는 제 축으로 돌아 홈 방향을 따라요).",
               "판화의 곧은 나선 4바퀴 대신 1바퀴씩으로 줄였어요(원통 3바퀴에 한 왕복, 행정 50 mm). 그래야 두 홈이 크게(약 43°) 엇갈려 배가 짧아도 길을 잃지 않아요. 한 바퀴에 두 번 엇갈리는 것은 같아요.",
               "판화의 아래 끝 기어 대신 12이 기어를 손잡이로 돌려요."],
@@ -416,11 +564,13 @@ def _front_scene(f, psi, title):
     zf = float(path_z(psi))
     for sx in (-1, 1):
         x0 = sx * GAP / 2
-        f.lego(box(min(x0, x0 + sx * T), -3.6, max(x0, x0 + sx * T), 51.6), "frame5x7", 0.95)
+        f.lego(box(min(x0, x0 + sx * T), 12.4, max(x0, x0 + sx * T), 51.6), "frame5x7", 0.95)   # 위에서 본 틀(앞 = 아래)
     f.lego(box(-GAP / 2 - T - 4, 16 - 2.4, GAP / 2 + T + 4, 16 + 2.4), "axle12", 1.0, 0.9)
-    f.lego(box(-GAP / 2 - T - 8, 48 - 2.4, GAP / 2 + 2 * T + 8, 48 + 2.4), "axle_long", 1.0, 0.9)
+    f.lego(box(AX_DRUM_L[0], 48 - 2.4, AX_DRUM_L[1], 48 + 2.4), "axle5", 1.0, 0.9)
+    f.lego(box(AX_DRUM_R[0], 48 - 2.4, AX_DRUM_R[1], 48 + 2.4), "axle6", 1.0, 0.9)
     for x0 in (-GAP / 2, GAP / 2 - HB):
         f.lego(box(x0, 48 - 3.0, x0 + HB, 48 + 3.0), "half_bush", 1.0, 0.8)
+    f.lego(box(-GAP / 2 - T - 8, 48 - 3.6, -GAP / 2 - T, 48 + 3.6), "bush", 1.0, 0.8)
     f.lego(box(GAP / 2 + T, 48 - 3.6, GAP / 2 + T + 8, 48 + 3.6), "bush", 1.0, 0.8)
     f.lego(box(GAP / 2 + T + 8, 48 - 7.5, GAP / 2 + 2 * T + 8, 48 + 7.5), "gear12", 1.0, 0.9)
     _drum_front(f, -math.degrees(psi))
@@ -435,21 +585,22 @@ def _front_scene(f, psi, title):
 
 
 def _side_scene(f):
+    """오른쪽 틀을 바깥에서 본 모습(가로 = 틀 z, 앞이 왼쪽). 원통·토막·따르개는 틀 사이에 있어 틀 뒤로 비친다"""
     fr, bot, left, right, top = frame(5, 7, -16, 0)
-    f.printed(Point(*DRUM_C).buffer(R, 128), 0.55)
-    f.path(Point(*DRUM_C).buffer(RB, 96), "none", LC.PRINT_STROKE, 0.9, dash="3 2")
-    f.printed(block_profile(), 1.0, "hp2")
+    f.printed(Point(*DRUM_AT).buffer(R, 128), 0.55)
+    f.path(Point(*DRUM_AT).buffer(RB, 96), "none", LC.PRINT_STROKE, 0.9, dash="3 2")
+    f.printed(fr_geom(block_profile()), 1.0, "hp2")
     hub_y0 = BLK_Y1 + 0.3
-    f.printed(box(-HUB_R, hub_y0, HUB_R, hub_y0 + HUB_T))
+    f.printed(fr_geom(box(-HUB_R, hub_y0, HUB_R, hub_y0 + HUB_T)))
     prof = _boat_side()
-    f.printed(affinity.translate(prof, 0, hub_y0 + HUB_T))
+    f.printed(fr_geom(affinity.translate(prof, 0, hub_y0 + HUB_T)))
     f.lego(fr, "frame5x7", 0.95)
     hole_numbers(f, top, dy=6.0)
     hole_numbers(f, left, dx=-7.5, dy=-1.0)
     hole_numbers(f, right, dx=7.5, dy=-1.0)
-    for z, y in RODS:
+    for z, y in ROD_AT:
         f.axle(z, y, 45, key="axle12")
-    f.axle(*DRUM_C, 0, key="axle_long")
+    f.axle(*DRUM_AT, 0, key="axle6")
 
 
 def _boat_side():
@@ -515,21 +666,22 @@ def draw():
     out.append(f.save("108-parts.svg", "108 역나사 홈 원통 부품 그림"))
 
     f = Fig(900, 720)
-    f.text(20, 32, "108 조립 — 위: 앞에서 본 모습(원통 1.25바퀴 차이 두 자세), 아래: 옆에서 본 모습", "h", "start", px=True)
+    f.text(20, 32, "108 조립 — 위: 위에서 본 모습(아래쪽이 앞, 원통 1.25바퀴 차이 두 자세), 아래: 옆에서 본 모습", "h", "start", px=True)
     f.at(230, 290, 2.3)
     _front_scene(f, 0.0, "따르개가 왼쪽 끝 가까이")
     f.label(-H / 2 + 6, 48 + R, -50, 80, "역나사 홈 원통(반쪽 둘을 붙임)", "start")
     f.at(640, 290, 2.3)
     _front_scene(f, 2.5 * math.pi, "1.25바퀴 뒤: 오른쪽 끝 되돌이 홈")
     f.line(float(path_z(0.0)), 4, float(path_z(2.5 * math.pi)), 4, "arr", False, True)
-    f.text(20, 400, "옆에서 본 모습(틀 정면) — 윗변 3번 = 원통 축, 왼변·오른변 3번 = 안내 축", "t", "start", px=True)
+    f.text(20, 400, "옆에서 본 모습(틀 정면, 앞이 왼쪽) — 오른변 5번 = 원통 축, 왼변 3번·7번 = 안내 축", "t", "start", px=True)
     f.at(250, 640, 3.0)
     _side_scene(f)
-    f.label(0, DRUM_C[1] + R, 34, 76, "원통 축 = 윗변 3번(32칸)", "start")
-    f.label(16, 16, 40, 30, "안내 축 = 오른변 3번(12칸)", "start")
-    f.label(0, BLK_Y1 + HUB_T + 2, 40, 44, "배 모양 따르개(날이 홈 속, 허브가 토막 위에서 돎)", "start")
-    f.label(-16, 16, -34, 30, "왼변 3번", "end")
-    y = notes(f, 670, ["원통 축 차례: 앞 틀 → 반 부시 → 원통(반쪽 둘) → 반 부시 → 뒤 틀 → 부시 → 12이 기어. 따르개 축(3칸): 허브 → 토막 가운데 구멍 → 반 부시."])
+    f.label(DRUM_AT[0] + 2, DRUM_AT[1] + 2, 44, 64, "원통 축 = 오른변 5번(5칸·6칸)", "start")
+    f.label(-16, 16, -4, -10, "안내 축 = 왼변 3번(12칸)", "start")
+    f.label(*to_fr((0, BLK_Y1 + HUB_T / 2)), 40, 6, "배 모양 따르개(날이 홈 속, 허브가 토막 뒤에서 돎)", "start")
+    f.label(-16, 48, -34, 60, "왼변 7번", "end")
+    y = notes(f, 670, ["원통 축 차례: 부시 → 왼쪽 틀 → 반 부시 → 원통(반쪽 둘, 5칸 축과 6칸 축이 양쪽에서 20 mm 씩 들어감) → 반 부시 → 오른쪽 틀 → 부시 → 12이 기어. 따르개 축(3칸): 허브 → 토막 가운데 구멍 → 반 부시.",
+                       "세운 틀에서 앞뒤로 뚫린 구멍은 긴 변 1·3·5·7번뿐이라(윗변 3번은 위아래로 뚫린 옆 구멍) 원통을 오른변 5번에, 토막을 원통 앞에 두었어요."])
     f.table(20, y + 14, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
             [("print", "원통 반쪽", "2조각(한 벌)", Point(0, 0).buffer(R, 64).intersection(box(-R, 0, R, R))),
              ("print", "배 모양 따르개", "1개", fp), ("print", "미끄럼 토막", "1개", block_profile())])
@@ -573,6 +725,13 @@ def check():
     alpha = math.degrees(math.atan(KK / R))
     D, ws = dist_grid()
     end_wall = (-W0) - (HALF + LEAD / 8 + HW)
+    rod_gap = min(math.hypot(DRUM_AT[0] - q[0], DRUM_AT[1] - q[1]) for q in ROD_AT) - R - 2.4
+    bad_ov, worst, nsol = [], 0.0, 0
+    for ps in (0.0, math.pi / 2, 2.5 * math.pi):
+        b_, w_, nsol = overlaps(ps)
+        bad_ov += b_
+        worst = max(worst, w_)
+    blk_low = fr_geom(block_profile()).bounds[1]
     return [
         ("원통 3바퀴에 한 번 왕복(닫힌 길)", abs(float(path_z(6 * math.pi - 1e-9)) - float(path_z(0.0))) < 1e-3, f"행정 {stroke:.1f} mm (곧은 나선 {LEAD:.0f} + 되돌이 2 × {LEAD / 8:.0f})"),
         ("곧은 홈에서 같은 빠르기(원통 1° 마다)", abs(lin - KK) < 1e-6, f"{KK * math.pi / 180:.3f} mm/° = 한 바퀴 {LEAD:.0f} mm, 홈 기울기 {alpha:.1f}°"),
@@ -590,4 +749,13 @@ def check():
         ("반쪽을 눕혀 뽑을 때 홈 벽 기울기(45° 이내)", alpha < 45, f"홈 벽이 수직에서 {alpha:.0f}° 안쪽(홈 기울기만큼), 날은 높이 격자라 위를 보는 면뿐"),
         ("토막이 틀에 닿지 않음(행정 끝)", blk_room >= 2.0, f"남는 틈 {blk_room:.1f} mm"),
         ("원통이 두 틀 사이에 들어감", GAP - 2 * HB - H >= 0.4, f"남는 틈 {GAP - 2 * HB - H:.1f} mm"),
+        ("원통이 안내 축·책상에 닿지 않음", rod_gap > 1 and DRUM_AT[1] - R - FLOOR_Y > 1, f"안내 축과 {rod_gap:.1f} mm, 책상과 {DRUM_AT[1] - R - FLOOR_Y:.1f} mm"),
+        *[F.check_row(inserts(F), f"{n}: 축은 틀 면을 앞뒤로 뚫은 구멍에만") for n, F in zip(FRAME_NAMES, FRAMES)],
+        ("틀·축·부시·반 부시·기어·원통·토막·따르개끼리 겹치지 않음(세 자세)", not bad_ov,
+         ("; ".join(bad_ov[:6])) if bad_ov else f"입체 {nsol}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("토막·손잡이가 책상에 닿지 않음", blk_low - FLOOR_Y > 1 and DRUM_AT[1] - 6.8 - FLOOR_Y > 1,
+         f"토막 아래 끝 y {blk_low:.1f}, 손잡이 아래 끝 y {DRUM_AT[1] - 6.8:.1f} (책상 {FLOOR_Y:.0f})"),
+        ("원통 축 두 토막(5칸·6칸)이 원통 속에 들어간 길이", min(AX_DRUM_L[1] - W0, -W0 - AX_DRUM_R[0]) >= 16.0 and AX_DRUM_L[1] < AX_DRUM_R[0],
+         f"왼쪽 {AX_DRUM_L[1] - W0:.1f} mm, 오른쪽 {-W0 - AX_DRUM_R[0]:.1f} mm (원통 길이 {H:.1f}, 두 축 끝 사이 {AX_DRUM_R[0] - AX_DRUM_L[1]:.0f} mm)"),
+        ("따르개 축(3칸) 길이", AX3[0] <= BLK_Y0 - 1.0, f"허브 위 ~ 토막 아래 {AX3[1] - BLK_Y0:.1f} mm, 아래로 {BLK_Y0 - AX3[0]:.1f} mm 나와 반 부시(4)에 들어감"),
     ]
