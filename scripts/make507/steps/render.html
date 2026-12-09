@@ -10,7 +10,8 @@
 <script type="module">
 /* 한 번호의 조립 단계를 그린다. build_steps.py 가 띄운 서버에서 연다.
    ?no=031&step=3   그 단계만 그려 화면에 둔다(눈으로 볼 때)
-   ?no=031&save=1   모든 단계를 차례로 그려 /save 로 보내고 /done 을 알린다(build_steps.py 가 씀)
+   ?no=031&save=1   모든 단계를 차례로 그려 /save 로 보내고 /done 을 알린다(build_steps.py 가 씀 — PNG 로 보내면 서버가 WebP 로 저장)
+   view 에 zoom(1 보다 크면 크게), dx·dy(그림 폭·높이에 대한 비율만큼 가운데를 옮김)를 줄 수 있다
    다 그리면 document.title = 'done', window.__done = true */
 import * as THREE from 'three';
 import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js';
@@ -55,7 +56,7 @@ async function main() {
   loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);
   loader.setPartsLibraryPath('/ldraw/');
   await loader.preloadMaterials('/ldraw/LDConfig.ldr');
-  const text = await (await fetch(base + info.ldr, { cache: 'no-store' })).text();
+  const text = await (await fetch(base + no + '.ldr', { cache: 'no-store' })).text();   // 그림용 ldr(서버가 임시 폴더에서 줌, 배포 폴더에는 zip 만)
   const model = await new Promise((res, rej) => loader.parse(text, res, rej));
   model.rotation.x = Math.PI;            // LDraw 는 −Y 가 위
   scene.add(model);
@@ -96,9 +97,13 @@ async function main() {
   const center = box.getCenter(new THREE.Vector3());
   await log('상자 ' + box.min.toArray().map(v => v.toFixed(0)) + ' / ' + box.max.toArray().map(v => v.toFixed(0)));
   // 테두리 상자의 모서리로 맞추면 빈 귀퉁이까지 넣어 그림이 작아지므로, 면의 꼭짓점(띄엄띄엄)으로 맞춘다
+  // 배율에서 뺄 부품(info.nofit — 긴 축처럼 모델을 작게 만드는 것, mNNN 의 FIT_SKIP·L.nofit)
+  const noFit = new Set(info.nofit || []);
   const corners = [];
+  model.children.forEach((p, i) => { if (noFit.has(i)) p.userData.nofit = true; });
   model.traverse(o => {
     if (!o.isMesh) return;
+    for (let a = o; a; a = a.parent) if (a.userData && a.userData.nofit) return;
     const pos = o.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 4000));
     for (let i = 0; i < pos.count; i += step) corners.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld));
   });
@@ -113,7 +118,7 @@ async function main() {
     cam.updateMatrixWorld(true);
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const c of corners) { const v = c.clone().applyMatrix4(cam.matrixWorldInverse); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
-    const m = 1.14, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const m = 1.14 / (+view.zoom || 1), cx = (x0 + x1) / 2 + (+view.dx || 0) * (x1 - x0), cy = (y0 + y1) / 2 + (+view.dy || 0) * (y1 - y0);
     let hw = (x1 - x0) / 2 * m, hh = (y1 - y0) / 2 * m;
     if (hw / hh > W / H) hh = hw * H / W; else hw = hh * W / H;
     Object.assign(cam, { left: cx - hw, right: cx + hw, top: cy + hh, bottom: cy - hh });

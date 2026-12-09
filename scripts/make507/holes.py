@@ -177,6 +177,38 @@ class Frame:
     def hole_dir(self, side, n):
         return self.dir(*self.ij(side, n))
 
+    # ── 세운 틀·돌린 틀 좌표 도우미 ──
+    def world(self, p):
+        """틀 「제 좌표」(이 틀을 기본 자세로 눕혔다고 볼 때의 mm: 구멍 (0,0) = (0, 0), 윗면 z 0, 밑면 z −8) → 틀 좌표.
+        세운 틀도 눕힌 틀처럼 생각해 자리를 적을 수 있다. 「윗면」은 n = i × j 쪽 면.
+        예) S = Frame('frame5x7', at=(0, 0, 4), i='+x', j='+z')  →  S.world((16, 8, 0)) = 구멍 (2, 1) 의 앞(−y) 면 가운데"""
+        x, y = p[0], p[1]
+        z = p[2] if len(p) > 2 else -THICK / 2
+        return self.at + x * self.u + y * self.v + (z + THICK / 2) * self.n
+
+    def local(self, q):
+        """틀 좌표 → 틀 「제 좌표」(world 의 거꾸로)"""
+        w = np.asarray(q, float) - self.at
+        return np.array([w @ self.u, w @ self.v, w @ self.n - THICK / 2])
+
+    def out(self, side, n, dist, d=None):
+        """구멍 (side, n) 가운데에서 구멍 축을 따라 dist mm 간 점. 방향 d('+y' 등)를 안 주면 구멍 축의 + 쪽.
+        예) 세운 틀 앞으로 반쯤 나온 핀 가운데: F.out('윗변', 3, 4, '-y')"""
+        c = self.hole(side, n)
+        if d is None:
+            d = '+' + self.hole_dir(side, n)
+        return c + vec(d) * dist
+
+    def holes_all(self):
+        """[(가운데, 축 단위 벡터)] — 표에 있는 모든 구멍(겹침 검사용)"""
+        out = []
+        for i in range(self.nx):
+            for j in range(self.ny):
+                d = self.dir(i, j)
+                if d is not None:
+                    out.append((self.xyz(i, j), _AX[d]))
+        return out
+
     def names(self, i, j):
         """(i, j) → ['왼변 1번', '아랫변 1번'] (모서리는 두 이름)"""
         return [f'{s} {k + 1}번' for s, ps in self._edges().items() for k, p in enumerate(ps) if p == (i, j)]

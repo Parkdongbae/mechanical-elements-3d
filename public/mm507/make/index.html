@@ -198,6 +198,7 @@ function stepsPics(g){
       return '<li class="stp"><a href="./'+esc(s.img)+'" target="_blank" rel="noopener"><img loading="lazy" src="./'+esc(s.img)+'" width="1200" height="900" alt="'+esc((i+1)+'단계: '+s.text)+'"></a>'+
         '<div><span class="sn">'+(i+1)+'</span><b>이번에 쓸 부품</b><div class="parts">'+parts+'</div><p>'+esc(s.text)+'</p></div></li>';
     }).join('')+'</ol>'+
+    (g.stepLdr?'<p class="small" style="margin:6px 0 0"><a href="./'+esc(g.stepLdr)+'" download>조립 단계 3D 파일 내려받기(LDraw, 압축)</a> — 풀어서 Studio 2.0 의 「파일 → 가져오기 → LDraw 가져오기」로 열면 단계별로 돌려 볼 수 있어요.</p>':'')+
     (g.stepsAfter&&g.stepsAfter.length?'<h4 style="margin:14px 0 0">다 만들었으면</h4><ol class="steps">'+g.stepsAfter.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>':'');
 }
 function renderGuides(list){
