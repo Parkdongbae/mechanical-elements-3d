@@ -91,7 +91,7 @@ export function lAuto(t: number, f: number): number {
 export const thetaAuto = (t: number, f: number): number => lAuto(t, f) / R_WOUND;
 
 // ───────────── 줄 길 ─────────────
-/** 줄 걸이 바퀴 둘레(축 x .40): 중심 (y, z) = (1.605, 0), 반지름 .022 */
+/** 줄걸이 바퀴 둘레(축 x .40): 중심 (y, z) = (1.605, 0), 반지름 .022 */
 export const ROLLER_Y = 1.605;
 export const ROLLER_R = 0.022;
 export const LINE_X = 0.4;
@@ -159,8 +159,8 @@ export const N_MARKS = 10;
 export const MARK_GAP = 0.25;
 export const MARK_FADE = 0.05;
 
-// ───────────── 줄 걸이 젖히기(12-10 추가) ─────────────
-// 줄 걸이 철사·줄 걸이 바퀴는 한 몸(줄 걸이)으로, 두 팔 끝을 잇는 경첩 축(x .44, z 0 를 지나는 y 방향 직선)을 축으로
+// ───────────── 줄걸이 젖히기(12-10 추가) ─────────────
+// 줄걸이 철사·줄걸이 바퀴는 한 몸(줄걸이)으로, 두 팔 끝을 잇는 경첩 축(x .44, z 0 를 지나는 y 방향 직선)을 축으로
 // 실패 앞쪽을 넘어 반대쪽(+z)으로 넘어간다. 젖히면 줄은 바퀴에서 벗어나 실패 앞 끝(앞 테)을 넘어 고리처럼 풀리고,
 // 실패는 돌지 않는다(판 묶음의 마찰이 쓰이지 않는다).
 /** 경첩 축의 x(축 기준 좌표, 두 팔 끝) */
@@ -173,7 +173,7 @@ export const BAIL_W = 0.58;
 export const BAIL_OPEN = 200 * DEG;
 /** 여닫는 데 걸리는 시간(모형 초) */
 export const BAIL_TIME = 0.5;
-/** 줄 걸이를 젖혔을 때 줄이 앞 테를 스치며 받는 작은 힘(모형 값) */
+/** 줄걸이를 젖혔을 때 줄이 앞 테를 스치며 받는 작은 힘(모형 값) */
 export const D_OPEN = 0.2;
 export const tLineOpen = (p: number): number => Math.min(p, D_OPEN);
 export const speedOpen = (p: number): number => KAPPA * Math.max(0, p - D_OPEN);
@@ -181,7 +181,7 @@ export const speedOpen = (p: number): number => KAPPA * Math.max(0, p - D_OPEN);
 export function lOpenAuto(t: number): number {
   return KAPPA * (Math.floor(t / PERIOD) * slipInt(PERIOD, D_OPEN) + slipInt(cOf(t), D_OPEN));
 }
-/** 줄 걸이 철사의 점(경첩 기준, 닫힌 자세): α 0~π → (0, y, z) */
+/** 줄걸이 철사의 점(경첩 기준, 닫힌 자세): α 0~π → (0, y, z) */
 export function bailPoint(a: number): V3 {
   return [0, BAIL_HALF * Math.cos(a), -BAIL_W * Math.sin(a)];
 }
