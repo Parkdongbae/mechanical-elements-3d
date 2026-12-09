@@ -13488,7 +13488,7 @@
       "stages": {
         "줄 감기": "Winding the string",
         "단추를 돌리면 기둥이 조금씩 돌며 줄을 감아요. 줄이 세게 당겨질수록 소리가 높아져요.": "When you turn the knob, the post turns a little at a time and winds the string. The harder the string is pulled, the higher the sound gets.",
-        "웜 기어": "Worm gear",
+        "웜과 웜 기어": "Worm gear",
         "단추가 15바퀴 돌 때 바퀴는 1바퀴 돌아요. 뒤에서 보아서 기둥이 앞에서와 반대로 도는 것처럼 보여요.": "When the knob turns 15 times, the wheel turns once. Seen from behind, the post looks like it turns the opposite way from the front view.",
         "저절로 안 풀리는 까닭": "Why it does not loosen by itself",
         "줄이 기둥을 되돌리려 하면 바퀴는 나사를 옆으로만 밀어요. 나사산이 거의 눕혀 있어 마찰이 이겨요.": "When the string tries to turn the post back, the wheel pushes the screw only sideways. The thread is almost lying flat, so friction wins."
@@ -13512,7 +13512,7 @@
         "버팀 고리": "Thrust ring",
         "버팀 고리가 벽을 미는 힘": "Ring pushing the wall",
         "웜": "Worm screw",
-        "웜 휠": "Worm wheel",
+        "웜 기어": "Worm wheel",
         "줄감개 기둥": "Tuning post",
         "줄이 기둥을 되돌리려는 힘": "String turning post back"
       },

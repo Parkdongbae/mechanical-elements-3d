@@ -1,4 +1,4 @@
-// 147 기타 줄감개 — 단추의 웜이 기둥의 웜 휠을 한 이씩 밀어 줄을 조금씩 감고, 줄이 되돌리려 해도 바퀴가 나사를 돌리지 못해 풀리지 않는다.
+// 147 기타 줄감개 — 단추의 웜이 기둥의 웜 기어를 한 이씩 밀어 줄을 조금씩 감고, 줄이 되돌리려 해도 바퀴가 나사를 돌리지 못해 풀리지 않는다.
 // 설계표 docs/modern100-sheets/147.md · 식은 kit/k147.ts. 자동 움직임은 시각 t 만의 닫힌 식(T = 12 초).
 // 조작: 「단추 돌린 바퀴 수」(손으로 단추를 돌림), 「튕김 세기」(손으로 줄을 튕김). 모든 단계에서 되고 정지 중에도 바로 바뀐다.
 // 좌표는 세계 좌표. 기둥 축 = z (중심 (0, 1.70)), 웜 축 = x (y 1.26, z −.50).
@@ -265,7 +265,7 @@ export default function buildD147(): ModernModel {
   const housingBack = named(mesh(boxGeo(-0.44, 0.48, 1.02, 2.1, -0.74, -0.71), matHouse), 'housingBack');
   g.add(housingBack);
 
-  // ───────────── 기둥 + 웜 휠 + 감긴 줄(rotation.z = −2πn/15) ─────────────
+  // ───────────── 기둥 + 웜 기어 + 감긴 줄(rotation.z = −2πn/15) ─────────────
   const postG = named(new THREE.Group(), 'postG');
   postG.position.set(0, PY, 0);
   g.add(postG);
@@ -282,7 +282,7 @@ export default function buildD147(): ModernModel {
     end.push([0, 0.8]);
     postG.add(named(mesh(merge([lathZ(rodProfile(K.POST_R, -0.62, 0.6), 64), slottedSlab(), lathZ(end, 64)]), matPost), 'post'));
   }
-  // 웜 휠: 15이, n = 0 에서 잇골 가운데가 −y(맞물린 곳)를 향한다. z 에 따라 .476 rad/단위 비틀어(z −.44 에서 +1.64°) 나사산과 나란히
+  // 웜 기어: 15이, n = 0 에서 잇골 가운데가 −y(맞물린 곳)를 향한다. z 에 따라 .476 rad/단위 비틀어(z −.44 에서 +1.64°) 나사산과 나란히
   {
     const outline = involuteOutline(K.TEETH, 0.34, 0.25, -Math.PI / 2 - Math.PI / K.TEETH);
     const layers: LoftLayer[] = [];
@@ -562,7 +562,7 @@ export default function buildD147(): ModernModel {
     { stages: [0], text: '돌림 단추', k: 0.58, pos: () => [1.3, 2.0, -0.3], tip: tButton, still: true },
     { stages: [1], text: '기어 상자', k: 0.52, pos: () => [-0.5, 0.95, -0.95], tip: tHouse },
     { stages: [1], text: '웜', k: 0.52, pos: () => [0.12, 0.93, -0.95], tip: tWorm, still: true },
-    { stages: [1], text: '웜 휠', k: 0.52, pos: () => [-0.2, 2.3, -0.95], tip: tWheel, still: true },
+    { stages: [1], text: '웜 기어', k: 0.52, pos: () => [-0.2, 2.3, -0.95], tip: tWheel, still: true },
     { stages: [1], text: '돌림 단추', k: 0.5, pos: () => [0.95, 1.98, -0.85], tip: tButton2, still: true },
     { stages: [1], text: '버팀 고리', k: 0.48, pos: () => [0.82, 1.02, -0.9], tip: tCollar, still: true },
     { stages: [2], text: '줄이 기둥을 되돌리려는 힘', k: 0.46, pos: () => [-0.25, 2.06, -0.8], tip: tPull },
@@ -752,7 +752,7 @@ export default function buildD147(): ModernModel {
       { id: 'look', label: '줄 감기', hint: '단추를 돌리면 기둥이 조금씩 돌며 줄을 감아요. 줄이 세게 당겨질수록 소리가 높아져요.', view: VIEW0 },
       {
         id: 'worm',
-        label: '웜 기어',
+        label: '웜과 웜 기어',
         hint: '단추가 15바퀴 돌 때 바퀴는 1바퀴 돌아요. 뒤에서 보아서 기둥이 앞에서와 반대로 도는 것처럼 보여요.',
         view: { pos: [0.52, 1.98, -2.53], target: [0.3, 1.5, -0.5] }
       },
