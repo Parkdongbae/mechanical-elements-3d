@@ -74,6 +74,26 @@ def figs_of(no):
     return sorted(names, key=lambda s: (0 if s.endswith('-parts.svg') else 1, s))
 
 
+def step_imgs(no):
+    """그림으로 보는 조립 단계(scripts/make507/steps/build_steps.py 가 만든 steps.json)가 있으면 카드에 넣을 목록"""
+    p = f'{no:03d}'
+    f = MAKE / 'steps' / p / 'steps.json'
+    if not f.exists():
+        return None, None
+    sj = json.loads(f.read_text(encoding='utf-8'))
+    out = []
+    for s in sj['steps']:
+        parts = []
+        for q in s['parts']:
+            if 'key' in q:
+                parts.append(lego_entry(q['key'], q['n']))
+            else:
+                parts.append({'print': q['print'], 'label': q['label'], 'n': q['n'],
+                              'icon': q['icon'] if (MAKE / q['icon']).exists() else None})
+        out.append({'img': f'steps/{p}/{s["img"]}', 'text': s['text'], 'parts': parts, 'view': s.get('view')})
+    return out, sj.get('after', [])
+
+
 guides = []
 for mod in items.load_all():
     G = getattr(mod, 'GUIDE', None)
@@ -84,14 +104,19 @@ for mod in items.load_all():
         icon = 'lego/print-' + part['file'].replace('.stl', '.svg')
         files.append({'stl': part['file'], 'label': part['label'], 'count': part['count'],
                       'icon': icon if (MAKE / icon).exists() else None})
-    guides.append({
+    card = {
         'no': mod.NO, 'title': mod.NAME, 'principle': G['principle'],
         'files': files, 'stl': [f['stl'] for f in files],
         'lego': [lego_entry(k, n, memo[0] if memo else '') for k, n, *memo in G['lego']],
         'buy': [{'name': b[0], 'n': b[1] if len(b) > 1 else ''} for b in G.get('buy', [])],
         'note': G.get('note', ''), 'steps': G['steps'], 'ask': G.get('ask', []),
         'common': G.get('common', []), 'simplify': G.get('simplify', []), 'figs': figs_of(mod.NO),
-    })
+    }
+    si, after = step_imgs(mod.NO)
+    if si:
+        card['stepImgs'] = si
+        card['stepsAfter'] = after
+    guides.append(card)
 
 start = {
     'test_stl': '000-test-bar.stl',
