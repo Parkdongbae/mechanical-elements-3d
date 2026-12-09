@@ -13015,8 +13015,8 @@
       "stages": {
         "해 따라가기": "Following the sun",
         "아침에는 동쪽, 낮에는 위, 저녁에는 서쪽을 향하도록 긴 축이 천천히 돌아요.": "The long shaft turns slowly so the panels face east in the morning, up at noon, and west in the evening.",
-        "웜과 웜 바퀴": "Worm and worm wheel",
-        "모터가 웜을 여러 바퀴 돌려야 웜 바퀴와 축이 조금 돌아요. 가운데 판 두 장을 숨겼어요.": "The motor must turn the worm many times before the worm wheel and shaft turn a little. The two middle panels are hidden.",
+        "웜과 웜 기어": "Worm and worm wheel",
+        "모터가 웜을 여러 바퀴 돌려야 웜 기어와 축이 조금 돌아요. 가운데 판 두 장을 숨겼어요.": "The motor must turn the worm many times before the worm wheel and shaft turn a little. The two middle panels are hidden.",
         "빛이 들어오는 각": "Angle of incoming light",
         "파란 화살과 노란 화살이 겹칠수록 햇빛 줄이 판에 많이 닿아요. 「고정」을 눌러 비교해 보세요.": "The more the blue arrow and the yellow arrow overlap, the more sunlight lines reach the panel. Press “Fixed” to compare."
       },
@@ -13032,7 +13032,7 @@
         "동쪽": "East",
         "모터": "Motor",
         "서쪽": "West",
-        "웜 바퀴": "Worm wheel",
+        "웜 기어": "Worm wheel",
         "웜 받침": "Worm support",
         "웜(나사 모양 기어)": "Worm (screw-shaped gear)",
         "제어함": "Control box",
@@ -13064,8 +13064,8 @@
         "꼭대기": "Straight up",
         "평평": "Flat",
         "평평하게 고정": "Fixed flat",
-        "웜이 한 바퀴 돌면 웜 바퀴는 이 하나(10°)만큼 돌아요. 그래서 작은 모터로 긴 축을 돌려요. 웜의 나사산은 거의 눕혀져 있어, 바람이 판을 밀어도 마찰에 막혀 바퀴가 웜을 돌리지 못해요.": "When the worm turns once, the worm wheel turns by one tooth (10°). So a small motor can turn a long shaft. The thread of the worm is almost lying flat, so even if wind pushes the panels, friction blocks it and the wheel cannot turn the worm.",
-        "웜과 웜 바퀴가 보이게 돌림 장치 껍데기와 가운데 판 두 장·받침대를 치웠어요. 해 공도 숨기고 햇빛 줄은 먼 판 한 장 것만 그렸어요.": "To show the worm and worm wheel, the case of the turning device, the two middle panels, and the support are removed. The sun ball is hidden too, and sunlight lines are drawn for only one far panel.",
+        "웜이 한 바퀴 돌면 웜 기어는 이 하나(10°)만큼 돌아요. 그래서 작은 모터로 긴 축을 돌려요. 웜의 나사산은 거의 눕혀져 있어, 바람이 판을 밀어도 마찰에 막혀 바퀴가 웜을 돌리지 못해요.": "When the worm turns once, the worm wheel turns by one tooth (10°). So a small motor can turn a long shaft. The thread of the worm is almost lying flat, so even if wind pushes the panels, friction blocks it and the wheel cannot turn the worm.",
+        "웜과 웜 기어가 보이게 돌림 장치 껍데기와 가운데 판 두 장·받침대를 치웠어요. 해 공도 숨기고 햇빛 줄은 먼 판 한 장 것만 그렸어요.": "To show the worm and worm wheel, the case of the turning device, the two middle panels, and the support are removed. The sun ball is hidden too, and sunlight lines are drawn for only one far panel.",
         "햇빛 줄의 간격은 같은데, 판이 비스듬하면 줄이 판 위에서 넓게 퍼지고 바깥 줄은 판을 비켜 가요. 그래서 받는 빛이 사이 각의 cos 만큼으로 줄어요.": "The spacing of the sunlight lines stays the same, but when the panel is slanted, the lines spread wider on the panel and the outer lines miss it. So the light received shrinks by the cos of the angle between them.",
         "축 끝에서 본 모습이에요. 앞 판 한 장의 햇빛 줄만 그렸고, 한낮에는 해 공이 화면 위로 벗어나요(노란 화살표가 해 쪽). 파란 화살표는 판 윗면에 곧게 선 방향, 노란 화살표는 해가 있는 쪽이에요. 밤에는 해와 노란 화살표를 숨겨요.": "This is the view from the end of the shaft. Sunlight lines are drawn for only one front panel, and at noon the sun ball goes off the top of the screen (the yellow arrow points toward the sun). The blue arrow points straight out from the top of the panel, and the yellow arrow points toward the sun. At night the sun and the yellow arrow are hidden."
       }
