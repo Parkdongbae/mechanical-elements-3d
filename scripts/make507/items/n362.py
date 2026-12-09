@@ -10,6 +10,7 @@ from functools import lru_cache
 import manifold3d as mf
 
 import common as CM
+import holes as HO
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -37,7 +38,19 @@ PIN_TIP = CYL_C[1] + RB + 0.5            # 핀 끝 높이(홈 바닥과 0.5)
 ARM_BOT = PIN_TIP + 7.9                  # 팔 아랫면(핀이 7.9 나옴) 35.5
 HUB_R = 5.5
 DRUM_GAP = 2 * A + 0.5   # 핀이 맨 왼쪽일 때 드럼 안쪽 반 부시 ~ 앞 틀 바깥면(오른쪽으로 20 가도 닿지 않게)
-UP_LEN = DRUM_GAP + 15.0 + GAP + 2 * T + 1.0   # 위 축에 필요한 길이
+FT = HO.THICK            # 레고 틀 두께 8
+DRUM_W = 4.0 + 4.0 + 4.0  # 드럼 묶음: 반 부시 4 + 홈 바퀴(4185) 4 + 반 부시 4
+PIN_TOP = ARM_BOT + 7.9  # 핀 위 끝(핀 팔 구멍 바닥) — 16 mm 핀이라 아래 끝은 PIN_TOP − 16
+UP_LEN = DRUM_GAP + DRUM_W + GAP + 2 * FT + 0.5   # 위 축에 필요한 길이(핀이 맨 왼쪽일 때 뒤 틀 바깥면까지 + 0.5)
+
+# ── 3D 조립 자리(단계 그림·겹침 검사): 세상 좌표 x 오른쪽, y 뒤(앞 = −y), z 위. 위 틀 좌표 (x, y) → 세상 (x, ·, z = y).
+# 두 틀은 앞을 보고 세워(구멍 축 = y) 안쪽 면 사이 40: 앞 틀 y −28 ~ −20, 뒤 틀 20 ~ 28. 원통 축 = 왼변 3번 (x 0, z 16), 위 축 = 왼변 7번 (0, 48).
+# 원통 제 좌표(z = 축, 0 = 앞 끝) → 세상: 제 x → z(꼭대기), 제 y → x, 제 z → y (돌림, 거울 아님)
+FRONT = HO.Frame("frame5x7", at=(0.0, -GAP / 2 - FT / 2, 0.0), i="+x", j="+z")
+BACK = HO.Frame("frame5x7", at=(0.0, GAP / 2 + FT / 2, 0.0), i="+x", j="+z")
+Y_IN = GAP / 2                       # 틀 안쪽 면 ±20
+Y_OUT = GAP / 2 + FT                 # 틀 바깥면 ±28
+AX9_Y = (-Y_OUT, -Y_OUT + 9 * STUD)  # 원통 축 −28 ~ 44(뒤 틀 → 부시 → 12이 기어)
 
 
 def centre(th):
@@ -159,6 +172,76 @@ def arm():
 
 
 from shapely import affinity  # noqa: E402
+
+
+def _drum_world(m, phi=0.0):
+    """원통 제 좌표 → 세상(phi = 원통이 돈 각, 0 이면 제 각 0 이 꼭대기)"""
+    m = m.rotate((0, 0, phi))
+    return m.transform([[0, 1, 0, 0.0], [0, 0, 1, -H / 2], [1, 0, 0, CYL_C[1]]])
+
+
+def drum_a_at(phi=0.0):
+    return _drum_world(drum_a(), phi)
+
+
+def drum_b_at(phi=0.0):
+    return _drum_world(drum_b_placed(), phi)
+
+
+def arm_at(phi=0.0):
+    """핀 팔: 옆모습(x, 높이)을 세상 (x, z) 에, 두께(뽑는 높이)를 −y 쪽으로(돌림). 가운데가 핀 자리 y = pin_z(phi)"""
+    zp = pin_z(phi)
+    return arm().transform([[1, 0, 0, UP_C[0]], [0, 0, -1, zp + ARM_T / 2], [0, 1, 0, UP_C[1]]])
+
+
+def up_axle_y(phi=0.0):
+    """위 축(12칸)의 앞 끝·뒤 끝 y 와 드럼 안쪽 반 부시 뒷면 y"""
+    d = pin_z(phi) + A
+    zin = -Y_OUT - DRUM_GAP + d
+    return zin - DRUM_W, zin - DRUM_W + 12 * STUD, zin
+
+
+def inserts():
+    """두 틀 구멍에 꽂는 축(구멍 축 = y): 앞·뒤 틀 같은 자리"""
+    return [("원통 축", ("왼변", 3), "y"), ("위 축", ("왼변", 7), "y")]
+
+
+def solids3d(phi=0.0):
+    import solids as S
+    cz, uz = CYL_C[1], UP_C[1]
+    y0, y1, zin = up_axle_y(phi)
+    zp = pin_z(phi)
+    out = [("앞 틀", S.frame(FRONT)), ("뒤 틀", S.frame(BACK)),
+           ("원통 축", S.axle((0, AX9_Y[0], cz), (0, AX9_Y[1], cz))),
+           ("반 부시 앞", S.tube((0, -Y_IN, cz), (0, -Y_IN + HB, cz), 3.6)), ("반 부시 뒤", S.tube((0, Y_IN - HB, cz), (0, Y_IN, cz), 3.6)),
+           ("원통 아래 조각", drum_a_at(phi)), ("원통 위 조각", drum_b_at(phi)),
+           ("부시", S.tube((0, Y_OUT, cz), (0, Y_OUT + 8, cz), 3.6)), ("12이 기어", S.tube((0, Y_OUT + 8, cz), (0, Y_OUT + 16, cz), 4.75)),
+           ("위 축", S.axle((0, y0, uz), (0, y1, uz))), ("핀 팔", arm_at(phi)),
+           ("핀", S.axle((0, zp, PIN_TOP - 16.0), (0, zp, PIN_TOP))),
+           ("드럼 반 부시 안", S.tube((0, zin - 4, uz), (0, zin, uz), 3.6)), ("홈 바퀴", S.tube((0, zin - 8, uz), (0, zin - 4, uz), 12.0)),
+           ("드럼 반 부시 밖", S.tube((0, zin - 12, uz), (0, zin - 8, uz), 3.6))]
+    return out
+
+
+ALLOW = {("원통 축", "원통 아래 조각"), ("원통 축", "원통 위 조각"), ("위 축", "핀 팔")}   # 십자 구멍
+
+
+def overlaps():
+    import solids as S
+    bad, worst, n = [], 0.0, 0
+    for phi in (0.0, 90.0, 180.0):
+        sol = solids3d(phi)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, b = sol[i][0], sol[j][0]
+                if (a, b) in ALLOW or (b, a) in ALLOW:
+                    continue
+                v, hit = S.overlap(sol[i][1], sol[j][1])
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}(원통 {phi:.0f}°) {v:.2f} mm³")
+    return bad, worst, n
 
 PARTS = [
     dict(file="362-cyl-a.stl", label="홈 원통 아래 조각(심 달림)", count=1, make=drum_a, probe=None),
@@ -349,6 +432,12 @@ def check():
     # 핀 구멍 둘레 살(팔 두께 방향, 폭 방향)
     wall_pin = min(ARM_T, ARM_W) / 2 - P.PIN_D / 2
     wall_hub = (UP_C[1] - P.AX_LEN / 2) - (ARM_BOT + 7.9)
+    ax_front, ax_back = [], []
+    for p in range(0, 360, 10):
+        y0, y1, zin = up_axle_y(p)
+        ax_front.append(-Y_OUT - zin)
+        ax_back.append(y1 - Y_OUT)
+    bad_ov, worst, nov = overlaps()
     return [
         ("한 바퀴에 한 번 왕복, 오감", abs((max(zs) - min(zs)) - 2 * A) < 1e-6, f"{max(zs) - min(zs):.1f} mm (설계표 0.256 = 기구 폭의 비율대로 20 mm)"),
         ("움직임이 사인(비스듬한 평면 홈): 핀 = −A·cos 각", sine_err < 1e-9, f"오차 {sine_err:.1e} mm, 90° 에서 1° 마다 {v_mid:.3f} mm(가장 빠름), 0°·180° 에서 멈칫"),
@@ -360,11 +449,20 @@ def check():
         ("살 두께: 위 조각 뚜껑", H - H_CORE >= 2.0, f"{H - H_CORE:.1f} mm"),
         ("심이 홈보다 높음", H_CORE > hi.max(), f"심 {H_CORE} > 홈 위 끝 {hi.max():.2f}"),
         ("살 두께: 심의 십자 구멍 둘레", RB - 2.75 >= 2.0, f"{RB - 2.75:.2f} mm"),
-        ("핀 끝 ~ 홈 바닥", abs(PIN_TIP - (CYL_C[1] + RB) - 0.5) < 1e-9, f"{PIN_TIP - (CYL_C[1] + RB):.1f} mm"),
+        ("핀 끝 ~ 홈 바닥(핀 16 mm 가 구멍 7.9 에 끝까지 들어감)", 0.2 <= PIN_TOP - 16 - (CYL_C[1] + RB) <= 0.6, f"{PIN_TOP - 16 - (CYL_C[1] + RB):.1f} mm"),
         ("핀 팔 아랫면 ~ 원통 꼭대기", arm_gap >= 2.0, f"{arm_gap:.1f} mm"),
         ("살 두께: 핀 팔(핀 구멍 둘레, 핀 구멍 ~ 십자 구멍)", min(wall_pin, wall_hub) >= 2.0, f"{wall_pin:.2f} / {wall_hub:.2f} mm"),
         ("핀 팔이 두 틀 사이에 머묾", GAP / 2 - (xmax + ARM_T / 2) >= 2.0, f"남는 틈 {GAP / 2 - (xmax + ARM_T / 2):.1f} mm"),
         ("원통이 책상에 닿지 않음", CYL_C[1] - R > -3.6 + 1.0, f"원통 아래 끝 y {CYL_C[1] - R:.1f}"),
         ("원통이 두 틀 사이에 들어감", GAP - 2 * HB - H >= 0.4, f"남는 틈 {GAP - 2 * HB - H:.1f} mm"),
-        ("위 축(12칸)이 오가는 내내 두 틀을 꿰고, 드럼이 앞 틀에 닿지 않음", UP_LEN <= 12 * STUD, f"필요한 길이 {UP_LEN:.1f} ≤ 96 mm (드럼 쪽 틈 {DRUM_GAP:.1f} ≥ 오감 20)"),
+        ("위 축(12칸)이 오가는 내내 두 틀을 꿰고, 드럼이 앞 틀에 닿지 않음", UP_LEN <= 12 * STUD and min(ax_front) >= 0.5 and min(ax_back) >= 0,
+         f"필요한 길이 {UP_LEN:.1f} ≤ 96 mm, 드럼 ~ 앞 틀 최소 {min(ax_front):.1f} mm, 축 뒤 끝이 뒤 틀 바깥으로 최소 {min(ax_back):.1f} mm 나옴"),
+        FRONT.check_row(inserts(), "앞 틀: 축은 앞뒤로 뚫린 구멍(왼변 3·7번)에만"),
+        BACK.check_row(inserts(), "뒤 틀: 축은 앞뒤로 뚫린 구멍(왼변 3·7번)에만"),
+        ("틀·축·원통·핀 팔·핀·드럼·기어끼리 겹치지 않음(원통 0°·90°·180°)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼, 축 ↔ 십자 구멍은 뺌)"),
+        ("세움: 두 틀이 두 축(9칸·12칸)으로 이어져 앞뒤 {:.0f} mm 로 섬(발 없이)".format(2 * Y_OUT), 2 * Y_OUT >= 40,
+         f"바닥 닿는 곳: 두 틀 아랫변(앞뒤 {2 * Y_OUT:.0f} × 좌우 40 mm), 축 둘이 나란해 두 틀이 따로 기울지 않음"),
+        ("원통 축(9칸): 앞 틀 바깥면 ~ 12이 기어 뒷면", abs((AX9_Y[1] - AX9_Y[0]) - 9 * STUD) < 1e-9 and AX9_Y[1] >= Y_OUT + 16 - 0.5,
+         f"축 y {AX9_Y[0]:.0f} ~ {AX9_Y[1]:.0f}, 기어 뒷면 {Y_OUT + 16:.0f}"),
     ]

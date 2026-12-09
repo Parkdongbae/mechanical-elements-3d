@@ -85,11 +85,11 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M868.48,600.00 L868.48,165.14 L860.32,165.14 L860.32,600.00 L868.48,600.00Z" fill="#27272a" fill-opacity="1.0" fill-rule="evenodd" stroke="#000000" stroke-width="0.6" stroke-linejoin="round"/>
 <path d="M870.52,185.20 L870.52,171.94 L803.88,171.94 L803.88,185.20 L870.52,185.20Z" fill="#9c3279" fill-opacity="0.95" fill-rule="evenodd" stroke="#521640" stroke-width="1.1" stroke-linejoin="round"/>
 <polyline points="837.2,185.2 837.2,287.2" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M879.70,445.64 L879.70,287.20 L794.70,287.20 L794.70,445.64 L879.70,445.64Z" fill="#fb923c" fill-opacity="0.5" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M879.70,445.64 L879.70,287.20 L794.70,287.20 L794.70,445.64 L879.70,445.64Z" fill="url(#hp)" fill-opacity="0.5" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
-<path d="M879.70,445.64 L879.70,287.20 L794.70,287.20 L794.70,445.64 L879.70,445.64Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M854.87,445.64 L854.87,287.20 L819.53,287.20 L819.53,445.64 L854.87,445.64Z" fill="#fb923c" fill-opacity="0.5" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M854.87,445.64 L854.87,287.20 L819.53,287.20 L819.53,445.64 L854.87,445.64Z" fill="url(#hp)" fill-opacity="0.5" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M854.87,445.64 L854.87,287.20 L819.53,287.20 L819.53,445.64 L854.87,445.64Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="837.2,445.6 837.2,579.6" fill="none" stroke="#475569" stroke-width="1.2"/>
-<text x="837.2" y="617.0" class="s" font-size="11" text-anchor="middle">걸이: 32칸 축 두 개</text>
+<text x="837.2" y="617.0" class="s" font-size="11" text-anchor="middle">걸이: 32칸 축 두 개(왼변·오른변 3번)</text>
 <text x="20.0" y="720.0" class="s" font-size="11" text-anchor="start">쪽 하나(두 쪽 같음): 9칸 축 = 반 부시 → 2칸 빔 → 쪽 빔 1번 → 904 나사 막대 → 반 부시.  쪽 빔 5번 = 핀 → 회전 너트.</text>
 <text x="20.0" y="738.0" class="s" font-size="11" text-anchor="start">두 너트를 한 바퀴씩 = 고리 4 mm 짧아짐. 3바퀴씩 조이면 두 빔 사이 78 → 66 mm, 추가 12 mm 올라가요.</text>
 <text x="20.0" y="756.0" class="s" font-size="11" text-anchor="start">한 너트만 계속 돌리면 한 다리만 짧아져 고리가 비뚤어져요. 반 바퀴씩 번갈아 돌려요.</text>

@@ -50,5 +50,5 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="646.0" y="333.5" class="s" font-size="11" text-anchor="middle">자물쇠 판(반지름 7.5) + 안내 조각(두께 6)</text>
 <text x="20.0" y="450.0" class="s" font-size="11" text-anchor="start">오목한 자물쇠 면 = 잠금 테와 같은 원(반지름 27.0 + 틈 0.2). 쉬는 동안 잠금 테가 그 안을 미끄러지며 지나가 피니언을 잡는다.</text>
 <text x="20.0" y="468.0" class="s" font-size="11" text-anchor="start">안내 조각의 앞면은 핀이 지나가는 자리를 계산으로 깎은 곡면이다: 핀이 닿는 순간부터 피니언이 이와 같은 빠르기(바퀴의 2.2배)로 돈다.</text>
-<text x="20.0" y="486.0" class="s" font-size="11" text-anchor="start">피니언 축 차례(빔 쪽부터): 20이 기어 → 자물쇠 판 → 안내 조각.</text>
+<text x="20.0" y="486.0" class="s" font-size="11" text-anchor="start">피니언 축 차례(틀 쪽부터): 20이 기어 → 자물쇠 판 → 안내 조각. 두 부품 모두 그림은 앞에서 본 모습이라, 뽑을 때 위에서 보면 위아래가 뒤집혀 보여요(윗면이 틀 쪽).</text>
 </svg>

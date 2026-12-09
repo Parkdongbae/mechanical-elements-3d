@@ -9,6 +9,7 @@ import numpy as np
 
 import common as CM
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 191
@@ -85,6 +86,72 @@ def placed(t):
             affinity.translate(affinity.rotate(g, th2, origin=(0, 0), use_radians=True), C_D, 0))
 
 
+# ── 조립 자리(단계 그림·겹침 검사용, mm): x 오른쪽(빔 길이), y 뒤, z 위. 빔을 책상에 눕힘(밑면 z 0, 윗면 z 8) ──
+# 빔 구멍은 모두 빔 면에 수직(위아래)이라 틀 구멍 방향 검사는 필요 없다. 3칸 축은 아래 끝이 빔 밑면과 맞고,
+# 빔(8) + 기어(7.8) + 부시(8) = 23.8 이 축 24 안에 든다. 표시 핀은 기어 위로 나오게(아래로 나오면 빔에 걸림).
+# 기어는 뽑은 자세 그대로(뽑을 때 윗면이 위) 빔 위에 얹으므로 위에서 본 평면 그림(placed)과 같고 거울 꼴이 아니다.
+BEAM_T = 8.0
+BEAM_X = [-2 * STUD + STUD * k for k in range(15)]   # 15칸 빔 구멍 1~15번 (3번 = x 0, 9번 = x 48)
+AX_X = (0.0, C_D)
+Z_GEAR = (BEAM_T, BEAM_T + T)                        # 기어 z 8 ~ 15.8
+Z_BUSH = (BEAM_T + T, BEAM_T + T + 8.0)              # 부시 z 15.8 ~ 23.8
+Z_AXLE = (0.0, 3 * STUD)                             # 3칸 축 z 0 ~ 24
+Z_PIN = BEAM_T + STUD                                # 표시 핀 가운데 z 16(아래 끝 = 기어 밑면)
+T_SHOW = 0.23                                        # 그림 자세(처음: 계단 벽이 맞닿기 직전)
+
+
+def gear_at(k, t=T_SHOW):
+    """k 0 = 왼쪽(3번 축), 1 = 오른쪽(9번 축) — 뽑은 자세 그대로(밑면 아래) 빔 위에 올림"""
+    m = CM.layers([(gear()[0], 0, T)])
+    ang = pose(t)[k]
+    return m.rotate([0, 0, math.degrees(ang)]).translate([AX_X[k], 0, BEAM_T])
+
+
+def mark_xy(k, t=T_SHOW):
+    ang = pose(t)[k]
+    return AX_X[k] + MARK_R * math.cos(ang), MARK_R * math.sin(ang)
+
+
+def beam_solid():
+    m = S.box((BEAM_X[0] - 3.6, -3.6, 0), (BEAM_X[-1] + 3.6, 3.6, BEAM_T))
+    for x in BEAM_X:
+        m = m - S.cylinder((x, 0, -1), (x, 0, BEAM_T + 1), 2.45)
+    return m
+
+
+def solids3d(t=T_SHOW):
+    out = [("15칸 빔", beam_solid())]
+    for k in (0, 1):
+        x = AX_X[k]
+        out += [(f"축{k}", S.axle((x, 0, Z_AXLE[0]), (x, 0, Z_AXLE[1]))),
+                (f"부시{k}", S.tube((x, 0, Z_BUSH[0]), (x, 0, Z_BUSH[1]), 3.6)),
+                (f"기어{k}", gear_at(k, t))]
+        mx, my = mark_xy(k, t)
+        out += [(f"표시 핀{k}", S.cylinder((mx, my, Z_PIN - STUD), (mx, my, Z_PIN + STUD), 2.4))]
+    return out
+
+
+ALLOWED = {("축0", "기어0"), ("축1", "기어1")}     # 십자 구멍(축을 원기둥으로 어림해 구멍 모서리에 걸림)
+
+
+def overlaps(ts=(T_SHOW, math.pi, 2 * math.pi - 0.3)):
+    bad, worst, n = [], 0.0, 0
+    for t in ts:
+        sol = solids3d(t)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, ma = sol[i]
+                b, mb = sol[j]
+                if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                    continue
+                v, hit = S.overlap(ma, mb)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}(t {t:.2f}) {v:.2f} mm³")
+    return bad, worst, n
+
+
 PARTS = [
     dict(file="191-scroll-gear.stl", label="소용돌이 기어", count=2,
          make=lambda: CM.layers([(gear()[0], 0, T)]), probe=None),
@@ -94,15 +161,15 @@ GUIDE = dict(
     principle="소용돌이(나선) 모양 기어 두 개가 맞물려요. 한쪽을 고르게 돌리면 맞닿는 곳의 반지름이 조금씩 바뀌어서, 다른 쪽이 점점 빨라져요. 계단 벽끼리 맞닿으면 멈추고, 거꾸로 돌리면 점점 느려지며 돌아와요.",
     lego=[("beam15", 1), ("axle3", 2), ("bush", 2), ("pin_free", 2, "표시")],
     steps=[
-        "15칸 빔(검정)의 3번 구멍과 9번 구멍에 3칸 축(노랑)을 하나씩 꽂아요. 두 축 사이가 48 mm(6칸)가 돼요.",
-        "소용돌이 기어 두 개를 같은 면이 앞을 보게 십자 구멍에 끼워요. 표시 구멍에 마찰 없는 핀(연회색)을 꽂아요.",
+        "15칸 빔(검정)을 바닥에 눕혀요. 3번 구멍과 9번 구멍에 3칸 축(노랑)을 위에서 꽂아 아래 끝이 빔 밑면과 맞게 해요. 두 축 사이가 48 mm(6칸)가 돼요.",
+        "소용돌이 기어 두 개를 뽑을 때의 윗면이 위를 보게 십자 구멍에 끼워 빔 위에 얹어요. 표시 구멍에 마찰 없는 핀(연회색)을 위로 반 나오게 꽂아요.",
         "왼쪽 기어는 가장 작은 쪽(계단 벽 바로 뒤)이, 오른쪽 기어는 가장 큰 쪽(계단 벽 바로 앞)이 가운데에서 맞물리게 맞대요. 두 계단 벽이 가운데에서 거의 맞닿은 자세예요.",
         "축 끝에 부시(연회색)를 끼워요.",
-        "왼쪽 기어를 시계 방향으로 고르게 한 바퀴 가까이 돌려요. 오른쪽 기어가 처음엔 느리다가 점점 빨라져요. 반대쪽 끝에서 계단 벽이 다시 맞닿으면 멈춰요.",
+        "위에서 볼 때 왼쪽 기어를 시계 방향으로 고르게 한 바퀴 가까이 돌려요. 오른쪽 기어가 처음엔 느리다가 점점 빨라져요. 반대쪽 끝에서 계단 벽이 다시 맞닿으면 멈춰요.",
     ],
     ask=["오른쪽 기어가 가장 빨리 돌 때, 왼쪽 기어는 어느 부분(작은 쪽, 큰 쪽)이 맞닿아 있나요?",
          "이 기어는 왜 한 바퀴를 넘게 돌 수 없을까요? 계속 돌게 하려면 어떻게 해야 할까요?"],
-    note="같은 파일을 두 번 뽑아요. 바닥에 눕혀 지지대 없이 뽑아요. 두 기어 모두 같은 면(글자가 없으니 뽑을 때 윗면)을 앞으로 해요.",
+    note="같은 파일을 두 번 뽑아요. 바닥에 눕혀 지지대 없이 뽑아요. 두 기어 모두 뽑을 때의 윗면이 위를 보게 끼워요.",
     simplify=["판화는 둥근 기어에 가깝게 그렸지만, 같은 기어 둘이 늘 맞물리도록 피치 곡선을 대수 나선(가장 큰 반지름이 가장 작은 것의 1.5배)으로 만들었어요(설계표와 같음).",
               "계단 벽에 잘리는 반 개짜리 이는 뺐어요. 판화의 허브 흰 고리·축 머리는 부시로 대신해요."],
 )
@@ -158,7 +225,7 @@ def draw():
         f.text(X, f.oy + 2.8 * 50, title, "t", px=True)
         f.text(X, f.oy + 2.8 * 50 + 18, f"속도비(오른쪽/왼쪽) {r1 / (C_D - r1):.2f}", "s", px=True)
     y = notes(f, 420, [
-        "1) 15칸 빔(검정) 3번·9번 구멍에 3칸 축(노랑).  2) 두 기어를 같은 면이 앞을 보게 끼우고, 왼쪽은 작은 쪽, 오른쪽은 큰 쪽을 가운데에서 맞물린다.",
+        "1) 15칸 빔(검정) 3번·9번 구멍에 3칸 축(노랑).  2) 두 기어를 뽑을 때의 윗면이 위를 보게 끼우고, 왼쪽은 작은 쪽, 오른쪽은 큰 쪽을 가운데에서 맞물린다.",
         "3) 부시(연회색)로 막는다.  4) 왼쪽을 시계로 고르게 돌리면 오른쪽은 반시계로, 0.67 배에서 1.5 배까지 점점 빨라진다.",
         "한 바퀴 가까이 돌면 계단 벽끼리 맞닿아 멈춘다. 거꾸로 돌리면 점점 느려지며 처음 자리로 돌아온다.",
     ])
@@ -198,7 +265,14 @@ def check():
         d = g1.distance(g2)
         dmin, dmax = min(dmin, d), max(dmax, d)
     ratio = [r_at(t) / (C_D - r_at(t)) for t in (t0, t1)]
+    bad, worst, nov = overlaps()
+    stack = BEAM_T + T + 8.0
     return [
+        ("레고·출력 부품끼리 겹치지 않음(세 자세, 입체)", not bad, "; ".join(bad[:6]) if bad else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³"),
+        ("3칸 축: 빔 + 기어 + 부시가 축 안에, 아래 끝 = 빔 밑면(책상)", stack <= Z_AXLE[1] - Z_AXLE[0] + 1e-9 and Z_AXLE[0] == 0.0,
+         f"빔 8 + 기어 {T} + 부시 8 = {stack:.1f} ≤ 축 24"),
+        ("눕힌 빔 위에서 섬(두 축 = 빔 3번·9번 구멍)", abs(AX_X[1] - BEAM_X[8]) < 1e-9 and abs(AX_X[0] - BEAM_X[2]) < 1e-9,
+         "두 기어 가운데가 빔 위, 빔 바닥 넓이 안"),
         ("구름 조건 r1 + r2 = 48", roll < 1e-6, f"가장 큰 어긋남 {roll:.2e} mm"),
         ("겹침 없이 도는 폭(한 바퀴 가까이)", t1 - t0 > 2 * math.pi - 0.5, f"{math.degrees(t0):.1f}° ~ {math.degrees(t1):.1f}° ({math.degrees(t1 - t0):.0f}°)"),
         ("양 끝에서 계단 벽이 멈춰 세움", (not free[0]) and (not free[-1]), "0°·360° 에서 벽끼리 닿음"),

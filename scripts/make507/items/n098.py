@@ -1,12 +1,19 @@
 # 098 불규칙 진동 운동(고리 홈 팔) — 원판의 핀이 팔의 닫힌 고리 홈을 한 바퀴 돌아, 팔이 고르지 않은 빠르기로 흔들린다.
 # 설계표: docs/mm507-sheets/098.md (닫힘 조건 a + r = c: 고리 홈 가까운 끝 = D − c, 먼 끝 = D + c,
 #   핀이 위쪽 반 바퀴일 때 위쪽 길·아래쪽 반 바퀴일 때 아래쪽 길 → 팔이 ±15.8° 쯤, 내려가는 데 212° · 올라가는 데 148°)
-# 레고: 7칸 빔 3번 구멍 = 원판 축 O, 7번 구멍 = 팔 받침 P(O 에서 32 mm = 4칸). 원판의 핀 반지름 c = 16(2칸).
+# 레고: 원판의 핀 반지름 c = 16(2칸), 원판 축 O ~ 팔 받침 P = 32 mm(4칸).
+# 받침(2026-12-10 다시 설계): 전에는 7칸 빔 하나에 두 축을 꽂아 손으로 들고 있어야 했다(혼자 서지 못함).
+#   이제 5×7 틀을 긴 변이 아래로 가게 세워 뒤판으로 쓰고, 윗변 3번(O)·7번(P) — 앞뒤로 뚫린 구멍(홀수 번) — 에 두 축을 꽂는다.
+#   틀 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂아 7칸 빔 두 개를 앞뒤로 눕혀 발로 단다(119·394 와 같은 방법).
+# 좌표(입체): x 오른쪽, y 뒤(앞 = −y), z 위, O 축 = (0, ·, 0). 층(y): 손잡이 12이 기어 [8, 16] → 틀 [0, 8] → 원판·P 부시 [−7.8, 0]
+#   → 팔 [−18.6, −8](홈이 뒤) → 반 부시 [−22.6, −18.6]. 발 빔 윗면 = 틀 밑면 z −36, 책상 z −44.
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
 import parts as P
+import solids as SO
 from draw import *  # noqa: F401,F403
 from shapely.geometry import LinearRing
 
@@ -91,6 +98,99 @@ PARTS = [
          make=lambda: CM.layers([(disc_plan(), 0, T)]), probe=None),
     dict(file="098-loop-groove-arm.stl", label="고리 홈 팔", count=1, make=_arm_make, probe=None),
 ]
+
+
+# ── 입체 자리(단계 그림·겹침 검사용) ──
+FRAME = HOL.Frame("frame5x7", at=(-2 * STUD, 4.0, -4 * STUD), i="+z", j="+x")   # 세운 5×7 틀(긴 변이 x, y 0~8), 윗변 3번 = O (0, 4, 0)
+FR_BOT = -4 * STUD - 4.0            # 틀 밑면 z −36
+FOOT_N = (2, 6)                     # 발 핀: 아랫변 2번·6번(위아래로 뚫린 옆 구멍)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)   # x −8, 24
+FOOT_YC = 4.0
+FOOT_Y = (FOOT_YC - 5 * STUD, FOOT_YC + STUD)   # 발 7칸 빔 끝 구멍 y −36 ~ 12(앞으로 다섯 칸)
+FOOT_Z = FR_BOT - 4.0               # 발 빔 가운데 z −40
+DESK = FR_BOT - STUD                # 책상 z −44
+Y_KNOB = (8.0, 16.0)                # 손잡이 12이 기어
+Y_DISC = (-T, 0.0)                  # 원판(뒷면이 틀 앞면에 닿음)
+Y_BUSH = (-STUD, 0.0)               # P 축 부시
+Y_ARM = (-STUD - TH, -STUD)         # 팔 [−18.6, −8]
+Y_HB = (Y_ARM[0] - 4.0, Y_ARM[0])   # 반 부시
+AX3_Y = (16.0, -STUD)               # 3칸 축: 손잡이 뒷면 ~ 원판 앞(팔 섬 뒷면과 맞음)
+AX4_Y = (STUD, -3 * STUD)           # 4칸 축: 틀 뒷면 ~ 반 부시 앞(1.4 나옴)
+PIN_Y = (0.0, -2 * STUD)            # 크랭크 핀: 원판 뒷면 ~ 홈 속(홈 바닥 −16.6)
+
+
+def _front(m, dx=0.0, y0=0.0):
+    """평면 모양(xy)·두께(z 0~)로 만든 입체 → 앞에서 본 자리: 제 x → x, 제 y → z, 제 z → −y(두께가 앞으로)"""
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (dx, y0, 0.0)))
+
+
+def disc_at(th):
+    """크랭크 원판: 원판 각 th(앞에서 볼 때 반시계), 뒷면 y 0"""
+    return _front(CM.layers([(disc_plan(), 0, T)]).rotate((0, 0, th)))
+
+
+def arm3d_at(beta):
+    """고리 홈 팔: 바닥판이 앞, 홈이 뒤(원판 쪽). 뽑은 자세의 제 (u, v, w) → 앞에서 본 (u, −v) 를 beta 만큼 돌려 P 에 둠
+    (팔은 위아래 대칭이라 뒤집어도 모양이 같다). w 0(바닥판 앞면) → y −18.6"""
+    c, s = math.cos(math.radians(beta)), math.sin(math.radians(beta))
+    return _arm_make().transform(CM.mat([[c, s, 0], [0, 0, 1], [s, -c, 0]], (D, Y_ARM[0], 0.0)))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("원판 축(3칸 축)", ("윗변", 3), "y"), ("팔 받침 축(4칸 축)", ("윗변", 7), "y"),
+            ("발 핀 왼쪽", ("아랫변", FOOT_N[0]), "z"), ("발 핀 오른쪽", ("아랫변", FOOT_N[1]), "z")]
+
+
+def _ycyl(x, z, y0, y1, r, r_in=0.0):
+    return SO.tube((x, y0, z), (x, y1, z), r, r_in) if r_in else SO.cylinder((x, y0, z), (x, y1, z), r)
+
+
+@lru_cache(None)
+def static_solids():
+    out = [("틀", SO.frame(FRAME))]
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SO.cylinder((x, FOOT_YC, FR_BOT - STUD), (x, FOOT_YC, FR_BOT + STUD), 2.4)))
+        bm = SO.box((x - 3.6, FOOT_Y[0] - 3.6, DESK), (x + 3.6, FOOT_Y[1] + 3.6, FR_BOT))
+        for k in range(7):
+            bm = bm - SO.cylinder((x, FOOT_Y[0] + STUD * k, DESK - 1), (x, FOOT_Y[0] + STUD * k, FR_BOT + 1), 2.45)
+        out.append((f"발 7칸 빔 x{x:.0f}", bm))
+    out += [("3칸 축", _ycyl(0, 0, *AX3_Y, 2.4)), ("손잡이 12이 기어", _ycyl(0, 0, *Y_KNOB, 6.8, 2.45)),
+            ("4칸 축", _ycyl(D, 0, *AX4_Y, 2.4)), ("부시", _ycyl(D, 0, *Y_BUSH, 3.6, 2.45)), ("반 부시", _ycyl(D, 0, *Y_HB, 3.6, 2.45))]
+    return out
+
+
+ALLOWED = {("3칸 축", "크랭크 원판")}       # 십자 구멍에 낀 축
+
+
+def overlaps(ths=(0, 60, 120, 180, 240, 300)):
+    """멈춘 부품끼리 한 번, 원판·핀·팔은 여러 원판 각마다 모든 부품과"""
+    st = static_solids()
+    bad, worst, n = [], 0.0, 0
+
+    def one(a, ma, b, mb, tag=""):
+        nonlocal worst, n
+        if (a, b) in ALLOWED or (b, a) in ALLOWED:
+            return
+        v, hit = SO.overlap(ma, mb)
+        n += 1
+        worst = max(worst, v)
+        if hit:
+            bad.append(f"{a}↔{b}{tag} {v:.2f}")
+    for i in range(len(st)):
+        for j in range(i + 1, len(st)):
+            one(*st[i], *st[j])
+    for th in ths:
+        px, pz = pin_world(th)
+        mv_ = [("크랭크 원판", disc_at(th)), ("크랭크 핀", SO.cylinder((px, PIN_Y[0], pz), (px, PIN_Y[1], pz), 2.4)),
+               ("고리 홈 팔", arm3d_at(arm_angle(th)))]
+        for i in range(len(mv_)):
+            for j in range(i + 1, len(mv_)):
+                if {mv_[i][0], mv_[j][0]} != {"크랭크 원판", "크랭크 핀"}:      # 핀은 원판 둥근 구멍에 꽂힘
+                    one(*mv_[i], *mv_[j], f"({th}°)")
+            for q in st:
+                one(*mv_[i], *q, f"({th}°)")
+    return bad, worst, n
 
 
 # ── 움직임 ──
@@ -212,19 +312,20 @@ def _pressure(th, dth=0.2):
 GUIDE = dict(
     principle="원판의 핀이 팔에 판 닫힌 고리 홈을 한 바퀴 돌아요. 핀이 받침에서 멀어질 때는 고리의 한쪽 길로, 가까워질 때는 다른 쪽 길로 지나가서 "
               "팔이 원판 한 바퀴에 한 번 흔들려요. 그런데 내려갈 때와 올라올 때 걸리는 원판 각이 달라 흔들림의 빠르기가 고르지 않아요.",
-    lego=[("beam7", 1, "뒤 받침"), ("axle3", 1, "원판 축"), ("axle4", 1, "팔 받침 축"), ("pin", 1, "크랭크 핀"),
+    lego=[("frame5x7", 1, "뒤판(세움)"), ("beam7", 2, "발"), ("axle3", 1, "원판 축"), ("axle4", 1, "팔 받침 축"), ("pin", 3, "크랭크 핀 1, 발 2"),
           ("bush", 1), ("half_bush", 1), ("gear12", 1, "손잡이")],
     steps=[
-        "7칸 빔(하늘색)을 가로로 놓아요. 3번 구멍이 원판 축 O, 7번 구멍이 팔 받침 P 예요(4칸 = 32 mm 떨어짐).",
-        "크랭크 원판의 둥근 구멍에 핀(검정)을 앞으로 나오게 꽂아요. 3칸 축(노랑)을 뒤에서 12이 기어(손잡이) → 빔 3번 구멍 → 원판 순서로 꿰어요. 축 끝이 원판 앞면보다 나오지 않게 해요.",
-        "4칸 축(검정)을 빔 7번 구멍에 꽂고 앞에 부시(연회색)를 끼워요.",
+        "5×7 틀(검정)을 긴 변이 아래로 가게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~7번이에요. 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂고, "
+        "7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 앞에서 여섯째 구멍을 두 핀에 끼워 발로 써요. 윗변 3번이 원판 축 O, 7번이 팔 받침 P 예요(4칸 = 32 mm, 앞뒤로 뚫린 구멍).",
+        "크랭크 원판의 둥근 구멍에 핀(검정)을 앞으로 나오게 꽂아요. 3칸 축(노랑)을 뒤에서 12이 기어(손잡이) → 틀 윗변 3번 구멍 → 원판 순서로 꿰어요. 축 끝이 원판 앞면보다 나오지 않게 해요.",
+        "4칸 축(검정)을 틀 윗변 7번 구멍에 뒤에서 꽂고 앞에 부시(연회색)를 끼워요.",
         "고리 홈 팔을 홈이 뒤(원판 쪽)를 보게 들고, 받침 구멍을 7번 축에 끼우면서 원판의 핀을 고리 홈에 넣어요. 앞에 반 부시(노랑)로 막아요.",
         "뒤의 손잡이를 한쪽으로 고르게 돌리며 팔 끝이 내려가는 동안과 올라오는 동안 원판이 몇 도씩 도는지 견주어 봐요.",
     ],
     ask=["핀이 받침에서 멀어질 때와 가까워질 때 고리의 같은 길을 지나나요, 다른 길을 지나나요?",
          "팔이 내려가는 동안과 올라오는 동안 원판은 각각 몇 도쯤 돌까요? 왜 다를까요?"],
     note="원판은 바닥에 눕혀, 팔은 바닥판이 프린터 바닥에 오고 홈이 위로 열리게 눕혀 뽑아요. 지지대가 필요 없어요. 끼울 때는 팔을 뒤집어 홈이 원판 쪽을 보게 해요.",
-    simplify=["책 그림의 원판 축받이·팔 받침대 대신 7칸 빔 하나에 두 축을 꽂았어요. 받침 사이는 원판 핀 반지름의 2배(책은 2.08배)예요.",
+    simplify=["책 그림의 원판 축받이·팔 받침대 대신 세운 5×7 틀(발 둘) 윗변에 두 축을 꽂았어요. 받침 사이는 원판 핀 반지름의 2배(책은 2.08배)예요.",
               "책의 크랭크 핀 대신 레고 핀이 홈 속을 미끄러져요(핀이 원판 구멍에서 돌 수 있어 조금은 굴러요).",
               "팔은 책처럼 뒷면(원판 쪽)에 판 막힌 홈이에요. 가운데 섬은 바닥판으로 이어져 한 조각이에요.",
               "흔들림이 잘 보이게 받침 뒤로 짧은 꼬리를 더했어요(책 그림의 잘린 꼬리 자리)."],
@@ -265,7 +366,17 @@ def check():
     outer_wall = WALL
     dw = disc_plan()
     clr_disc_p = D - DISC_R - 3.6
+    bad_ov, worst_ov, nov = overlaps()
+    low = min(min(arm3d_at(arm_angle(t)).bounding_box()[2] for t in range(0, 360, 30)), -DISC_R)
     rows += [
+        FRAME.check_row(inserts()),
+        ("레고·출력 부품끼리 겹치지 않음(원판 여섯 자세)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("혼자 섬: 발 7칸 빔 둘이 틀 앞뒤로 받침(앞으로 5칸)", FOOT_Y[0] - 3.6 < Y_HB[0] - 10 and low > FR_BOT + 2,
+         f"발 앞끝 y {FOOT_Y[0] - 3.6:.1f}(맨 앞 부품 {Y_HB[0]:.1f}), 팔·원판 가장 낮은 곳 z {low:.1f} > 틀 밑면 {FR_BOT:.0f}"),
+        ("축 길이: 3칸 축(손잡이+틀+원판) / 4칸 축(틀+부시+팔+반 부시)", abs(AX3_Y[0] - AX3_Y[1] - 24) < 1e-9 and abs(AX4_Y[0] - AX4_Y[1] - 32) < 1e-9
+         and AX3_Y[1] >= Y_ARM[1] - 1e-9 and AX4_Y[1] <= Y_HB[0],
+         f"3칸 축 y {AX3_Y[0]:.0f}~{AX3_Y[1]:.0f}(팔 뒷면 {Y_ARM[1]:.0f}), 4칸 축 y {AX4_Y[0]:.0f}~{AX4_Y[1]:.0f}(반 부시 앞 {Y_HB[0]:.1f})"),
         ("닫힘 조건 a + r = c", abs(LOOP_A + LOOP_R - C_R) < 1e-9, f"곧은 구간 반길이 {LOOP_A} + 끝 반지름 {LOOP_R} = 핀 반지름 {C_R:.0f}"),
         ("핀이 늘 홈 안(한 바퀴, 3° 마다)", worst_out < 1e-4, f"홈 밖 넓이 최대 {worst_out:.5f} mm²"),
         ("핀과 홈 벽 틈", 0.2 <= gap_lo and gap_hi <= 0.3, f"{gap_lo:.3f}~{gap_hi:.3f} mm"),
@@ -292,9 +403,9 @@ def check():
 # ── 그림 ──
 def _scene(f, th, title):
     b = arm_angle(th)
-    g, pts = beam(7, -2 * STUD, 0)
-    f.lego(g, "beam7", 0.5, 0.9, dash="4 2")
-    hole_numbers(f, pts, dy=-6.2)
+    g, bot, left, right, top = frame(7, 5, -2 * STUD, -4 * STUD)
+    f.lego(g, "frame5x7", 0.5, 0.9, dash="4 2")
+    hole_numbers(f, top, dy=6.0)
     f.printed(rot(disc_plan(), th, 0, 0), 0.55, "hp2")
     f.pin(*pin_world(th))
     f.path(arm_at(b, arm_outline()), LC.PRINT_FILL, "none", 0, 0.25)
@@ -304,7 +415,7 @@ def _scene(f, th, title):
     f.axle(0, 0, th, key="axle3")
     f.axle(D, 0, 0, key="axle4")
     X, _ = f.xy(D / 2 - 4, 0)
-    f.text(X, f.oy + f.s * 34, title, "t", px=True)
+    f.text(X, f.oy + f.s * 44, title, "t", px=True)
 
 
 def draw():
@@ -332,22 +443,22 @@ def draw():
     out.append(f.save("098-parts.svg", "098 고리 홈 팔과 크랭크 원판 부품 그림"))
 
     f = Fig(860, 620)
-    f.text(20, 32, "098 조립 — 앞에서 본 모습(팔은 비쳐 보이게, 빨간 점선 = 홈 가운데 선)", "h", "start", px=True)
+    f.text(20, 32, "098 조립 — 앞에서 본 모습(팔은 비쳐 보이게, 빨간 점선 = 홈 가운데 선, 뒤판 = 세운 5×7 틀)", "h", "start", px=True)
     th_list = list(range(0, 360, 2))
     betas = [arm_angle(t) for t in th_list]
     tmin = th_list[betas.index(min(betas))]
     tmax = th_list[betas.index(max(betas))]
     f.at(200, 230, 3.4)
     _scene(f, tmin, f"원판 {tmin}°: 팔 {min(betas):+.1f}°(위쪽 길)")
-    f.label(D, 0, D + 14, 24, "P: 7번 구멍(팔 받침)", "start")
-    f.label(0, 0, -8, -26, "O: 3번 구멍(원판 축)", "end")
+    f.label(D, 0, D + 14, 24, "P: 윗변 7번(팔 받침)", "start")
+    f.label(0, 0, -8, -26, "O: 윗변 3번(원판 축)", "end")
     f.at(590, 230, 3.4)
     _scene(f, tmax, f"원판 {tmax}°: 팔 {max(betas):+.1f}°(아래쪽 길)")
     f.label(*pin_world(tmax), -20, -26, "원판의 핀(검정)", "end")
     f.arc_arrow(0, 0, 24, 100, 150)
     y = notes(f, 420, [
-        "층(뒤 → 앞): 12이 기어 손잡이 → 7칸 빔 → 크랭크 원판(핀이 앞으로) → 고리 홈 팔(홈이 뒤) → 반 부시.",
-        "3번 구멍: 3칸 축(손잡이·빔·원판). 7번 구멍: 4칸 축(빔·부시·팔·반 부시). 원판 축 끝이 원판 앞면에서 나오면 팔의 섬에 닿는다.",
+        "층(뒤 → 앞): 12이 기어 손잡이 → 세운 5×7 틀(아랫변 2·6번 핀에 7칸 빔 발 둘) → 크랭크 원판(핀이 앞으로) → 고리 홈 팔(홈이 뒤) → 반 부시.",
+        "윗변 3번: 3칸 축(손잡이·틀·원판). 윗변 7번: 4칸 축(틀·부시·팔·반 부시). 원판 축 끝이 원판 앞면에서 나오면 팔의 섬에 닿는다.",
         f"원판이 반시계로 돌면 팔은 {min(betas):+.1f}° ~ {max(betas):+.1f}° 사이를 오간다. 핀이 위쪽 반 바퀴일 때 위쪽 길, 아래쪽 반 바퀴일 때 아래쪽 길.",
     ])
     f.table(20, y + 12, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +

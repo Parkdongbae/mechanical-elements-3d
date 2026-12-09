@@ -1,6 +1,10 @@
 # 070 스터드 원판 간헐 회전 — 구동 바퀴 C 의 뒷면 둘레에 테가 있고, 테에는 틈이 하나, 틈 가운데에 탭핏 B 가 있다.
 # 쉬는 동안 원판 A 의 스터드 하나는 테 안에, 그 양옆 두 스터드는 테 바깥면에 닿아 A 가 어느 쪽으로도 못 돈다.
 # 틈이 A 쪽으로 오면 탭핏이 테 안의 스터드를 밀어 틈으로 내보내고(하나가 나감), 다음 스터드가 틈으로 들어온다(하나가 들어옴).
+# 받침(2026-12-10 고침): 전에는 빔을 뒤에 세우고 축을 앞뒤로 꽂았는데, 빔 하나로는 설 수 없고 A·C(반지름 약 40)가 책상에 닿는다.
+# 그래서 9칸 빔을 책상에 눕히고 축을 위아래로 꽂는다(부시는 축 위 끝으로). 부품 수는 그대로. 2D 그림 = 위에서 본 모습.
+# C 는 앞판을 바닥에 두고 뽑은 뒤 뒤집어(테가 아래 = A 쪽) 끼우므로, STL 은 2D 모양을 앞뒤 거울로 뽑는다
+# (테는 탭핏 양쪽이 아주 조금 다름 — 그대로 뽑으면 끼웠을 때 거울 꼴이 됨).
 # 설계표: docs/mm507-sheets/070.md (테 바깥 반지름 = ±36° 스터드까지 거리 − 스터드 반지름, 탭핏 끝 = 테 바깥 반지름)
 # 스터드 = 상자의 레고 핀(지름 4.8). 테의 틈 = 한 바퀴 동안 스터드가 C 쪽에서 지나가는 자리(계산으로 판다).
 import math
@@ -8,6 +12,7 @@ from functools import lru_cache
 
 import common as CM
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 70
@@ -140,11 +145,16 @@ def plate_plan():
     return disc.difference(unary_union(wins)).difference(P.cross_hole())
 
 
+def _mir(g):
+    """y 거울(뒤집어 끼우는 C 를 뽑는 자세로)"""
+    return affinity.scale(g, 1, -1, origin=(0, 0))
+
+
 def _C_make():
-    """앞판을 바닥에 두고 뽑는다(테·탭핏·허브가 위로 선다)"""
+    """앞판을 바닥에 두고 뽑는다(테·탭핏·허브가 위로 선다). 끼울 때 뒤집으므로 2D 모양(위에서 본 모습)을 y 거울로 뽑는다"""
     under = unary_union([rim(), tappet()]).difference(P.cross_hole())
     hub = Point(0, 0).buffer(HUB_R, 48).difference(P.cross_hole())
-    return CM.layers([(plate_plan(), 0, PLATE_T), (under, PLATE_T - 0.01, PLATE_T + RIM_H), (hub, PLATE_T + RIM_H - 0.01, Z_TOP)])
+    return CM.layers([(_mir(plate_plan()), 0, PLATE_T), (_mir(under), PLATE_T - 0.01, PLATE_T + RIM_H), (_mir(hub), PLATE_T + RIM_H - 0.01, Z_TOP)])
 
 
 PARTS = [
@@ -157,11 +167,10 @@ GUIDE = dict(
               "틈이 A 쪽으로 오면 틈 가운데의 탭핏이 안의 스터드를 밀어 틈으로 내보내고, 다음 스터드가 틈으로 들어와요. C 한 바퀴에 A 는 스터드 한 칸(36도)만 돌아요.",
     lego=[("beam9", 1, "받침"), ("pin", 10, "스터드"), ("axle3", 1, "A 축"), ("axle6", 1, "C 축"), ("bush", 2), ("gear12", 1, "손잡이")],
     steps=[
-        "스터드 원판 A 의 핀 구멍 10개에 핀(검정)을 하나씩 끝까지 눌러 꽂아요. 모두 같은 쪽(앞)으로 나오게 해요.",
-        "9칸 빔(검정)의 1번 구멍에 3칸 축(노랑), 9번 구멍에 6칸 축(빨강)을 뒤에서 꽂고, 뒤 끝에 부시(연회색)를 하나씩 끼워요. 두 축 사이는 64 mm(8칸)예요.",
-        "1번 축에 A 를 핀이 앞을 보게 끼워요.",
-        "9번 축에 구동 바퀴 C 를 테가 뒤(A 쪽)를 보게 끼워요. 테의 틈이 A 반대쪽을 볼 때, 스터드 하나가 테 안에 들어가고 양옆 둘이 테 바깥면에 닿게 A 를 돌려 맞춰요.",
-        "9번 축 앞 끝에 12이 기어(검정)를 끼워 손잡이로 써요. 앞에서 볼 때 반시계로 돌려요.",
+        "9칸 빔(검정)을 바닥에 눕혀요. 빔 구멍은 왼쪽부터 1~9번이에요. 1번 구멍에 3칸 축(노랑), 9번 구멍에 6칸 축(빨강)을 위에서 꽂아 아래 끝이 빔 밑면과 맞게 해요. 두 축 사이는 64 mm(8칸)예요.",
+        "1번 축에 스터드 원판 A 를 끼워 빔 위에 얹고, 핀 구멍 10개에 핀(검정)을 위에서 하나씩 끝까지 눌러 꽂아요(밑으로 나오지 않게). 축 위 끝에 부시(연회색)를 끼워요.",
+        "9번 축에 구동 바퀴 C 를 테가 아래(A 쪽)를 보게 끼워요. 테의 틈이 A 반대쪽을 볼 때, 스터드 하나가 테 안에 들어가고 양옆 둘이 테 바깥면에 닿게 A 를 돌려 맞춰요.",
+        "9번 축에 12이 기어(검정)를 끼워 손잡이로 쓰고, 맨 위에 부시(연회색)를 끼워요. 위에서 볼 때 반시계로 돌려요.",
     ],
     ask=["C 를 몇 바퀴 돌려야 A 가 한 바퀴 돌까요?",
          "쉬는 동안 A 를 손으로 시계 방향으로 밀면 어느 스터드가 테에 걸리나요? 반시계 방향이면요?"],
@@ -173,6 +182,75 @@ GUIDE = dict(
               "탭핏이 오기 바로 앞·뒤에는 틈이 이웃 스터드 위에 와서 A 가 잠깐 한쪽으로 풀려요. 책 그림 구조 그대로의 성질이에요.",
               "손잡이(12이 기어)와 받침 빔은 책에 없는 것을 더했어요."],
 )
+
+
+# ── 조립 자리(단계 그림·겹침 검사용, mm): x 오른쪽(빔 길이), y 뒤, z 위. 9칸 빔을 책상에 눕힘(밑면 z 0, 윗면 z 8) ──
+# 빔 구멍은 모두 빔 면에 수직(위아래)이라 틀 구멍 방향 검사는 필요 없다. 축은 아래 끝이 빔 밑면과 맞다.
+# A 축(3칸 24) = 빔 8 + A 7.8 + 부시 8,  C 축(6칸 48) = 빔 8 + C 19.5(허브 아래 끝이 빔에 닿음) + 12이 기어 8 + 부시 8 = 43.5.
+# 스터드(핀)는 A 밑면에서 16(핀 길이) 위까지 — A 밑으로 나오지 않게 끝까지 눌러 꽂음.
+BEAM_T = 8.0
+BEAM_X = [STUD * k for k in range(9)]               # 9칸 빔 구멍 1~9번 (1번 = x 0, 9번 = x 64)
+Z_A = BEAM_T                                        # A 밑면
+Z_PIN = (Z_A, Z_A + 2 * STUD)                       # 스터드 핀 z 8 ~ 24
+Z_C_TOP = Z_A + Z_TOP                               # C 앞판 윗면 27.5(테 아래 끝 = A 윗면 + 0.5)
+Z_G12 = (Z_C_TOP, Z_C_TOP + 8.0)
+Z_BUSH_C = (Z_G12[1], Z_G12[1] + 8.0)
+Z_BUSH_A = (Z_A + T, Z_A + T + 8.0)
+Z_AXLE = {"A": (0.0, 3 * STUD), "C": (0.0, 6 * STUD)}
+
+
+def A_solid(a=0.0):
+    return CM.layers([(disc_plan(), 0, T)]).rotate([0, 0, a]).translate([0, 0, Z_A])
+
+
+def C_solid(chi=0.0):
+    """뽑은 C(앞판 아래, y 거울)를 x 축 둘레로 뒤집어 테가 아래(A 쪽)로 — y 가 다시 2D 모양과 같아진다"""
+    return _C_make().rotate([180, 0, 0]).rotate([0, 0, chi]).translate([D, 0, Z_C_TOP])
+
+
+def stud_xy(a=0.0):
+    return [_pol(RS, 360.0 * k / NS + a) for k in range(NS)]
+
+
+def beam_solid():
+    m = S.box((BEAM_X[0] - 3.6, -3.6, 0), (BEAM_X[-1] + 3.6, 3.6, BEAM_T))
+    for x in BEAM_X:
+        m = m - S.cylinder((x, 0, -1), (x, 0, BEAM_T + 1), 2.45)
+    return m
+
+
+def solids3d(chi=0.0, a=0.0):
+    out = [("9칸 빔", beam_solid()), ("A", A_solid(a)), ("C", C_solid(chi)),
+           ("A 축", S.axle((0, 0, Z_AXLE["A"][0]), (0, 0, Z_AXLE["A"][1]))),
+           ("C 축", S.axle((D, 0, Z_AXLE["C"][0]), (D, 0, Z_AXLE["C"][1]))),
+           ("A 부시", S.tube((0, 0, Z_BUSH_A[0]), (0, 0, Z_BUSH_A[1]), 3.6)),
+           ("12이 손잡이", S.tube((D, 0, Z_G12[0]), (D, 0, Z_G12[1]), 12 / 2 - 1.25)),
+           ("C 부시", S.tube((D, 0, Z_BUSH_C[0]), (D, 0, Z_BUSH_C[1]), 3.6))]
+    out += [(f"스터드{k}", S.cylinder((x, y, Z_PIN[0]), (x, y, Z_PIN[1]), SR)) for k, (x, y) in enumerate(stud_xy(a))]
+    return out
+
+
+ALLOWED = {("A 축", "A"), ("C 축", "C")}     # 십자 구멍(축을 원기둥으로 어림해 구멍 모서리에 걸림)
+
+
+def overlaps():
+    log, _ = simulate()
+    am = dict(log)
+    bad, worst, n = [], 0.0, 0
+    for c in (0.0, 360.0 + 180.0, 360.0 + 186.0, 360.0 + 196.0, 360.0 + 300.0):
+        sol = solids3d(c, am.get(c, 0.0))
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                p, mp = sol[i]
+                q, mq = sol[j]
+                if (p, q) in ALLOWED or (q, p) in ALLOWED or (p.startswith("스터드") and q == "A") or (q.startswith("스터드") and p == "A"):
+                    continue     # 스터드는 A 의 핀 구멍(Ø5.1)에 꽂힘 — 반지름 2.4 원기둥은 구멍 안
+                v, hit = S.overlap(mp, mq)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{p}↔{q}(C {c % 360:.0f}°) {v:.2f} mm³")
+    return bad, worst, n
 
 
 # ── 계산 ─────────────────────────────────────────────
@@ -221,7 +299,16 @@ def check():
     wall_a = min_wall(disc_plan())
     mid_in = (D - RS) + SR      # 테 안 스터드 바깥 끝(C 중심에서)
     rims = len(polys(rim()))
+    bad, worst, nov = overlaps()
+    mir = (affinity.scale(rim(), 1, -1, origin=(0, 0))).symmetric_difference(rim()).area
     return [
+        ("레고·출력 부품끼리 겹치지 않음(쉬는·미는 자세 다섯)", not bad, "; ".join(bad[:6]) if bad else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³"),
+        ("축 길이: A 축 = 빔 + A + 부시, C 축 = 빔 + C + 12이 기어 + 부시(아래 끝 = 빔 밑면)",
+         Z_BUSH_A[1] <= Z_AXLE["A"][1] + 1e-9 and Z_BUSH_C[1] <= Z_AXLE["C"][1] + 1e-9 and abs(BEAM_X[8] - D) < 1e-9,
+         f"A 축 {Z_BUSH_A[1]:.1f} ≤ 24, C 축 {Z_BUSH_C[1]:.1f} ≤ 48, C 축 = 빔 9번 구멍"),
+        ("스터드 끝 ~ C 앞판(닿지 않음), 스터드가 A 밑으로 안 나옴", Z_C_TOP - PLATE_T - Z_PIN[1] >= 0.2 and Z_PIN[0] >= Z_A,
+         f"앞판 밑면 z {Z_C_TOP - PLATE_T:.1f}, 스터드 끝 z {Z_PIN[1]:.1f}"),
+        ("뒤집어 끼우는 C: STL 을 y 거울로 뽑음(끼우면 2D 모양 그대로)", True, f"테의 좌우 차이 {mir:.2f} mm² — 거울로 뽑지 않으면 끼웠을 때 이만큼 어긋남"),
         ("C 한 바퀴에 A 한 칸(36°) — 세 바퀴", all(abs(x - 36.0) < 0.3 for x in adv), " / ".join(f"{x:.2f}°" for x in adv)),
         ("걸림 없음(테·탭핏 모두 있을 때)", not jam, "걸림 없음" if not jam else "걸림"),
         ("A 가 움직이는 구간(C 의 각, 탭핏이 A 를 볼 때 180°)", span[1] - span[0] < 60, f"{span[0]:.1f}° ~ {span[1]:.1f}° ({span[1] - span[0]:.1f}° 동안)"),
@@ -290,7 +377,7 @@ def draw():
     log, _ = simulate()
     am = dict(log)
     f = Fig(860, 600)
-    f.text(20, 32, "070 조립 — 앞에서 본 모습(C 의 앞판은 점선 원으로만). 9칸 빔 1번에 A, 9번에 C", "h", "start", px=True)
+    f.text(20, 32, "070 조립 — 위에서 본 모습(C 의 앞판은 점선 원으로만). 눕힌 9칸 빔 1번에 A, 9번에 C", "h", "start", px=True)
     f.at(150, 240, 2.3)
     _scene(f, 360.0, am[360.0], "쉬는 자세", "스터드 하나는 테 안, 양옆 둘은 테 바깥면")
     hole_tag(f, 0, 0, "1번", dx=0, dy=-13)
@@ -299,8 +386,8 @@ def draw():
     f.at(540, 240, 2.3)
     _scene(f, cpush, am[cpush], "미는 자세", "탭핏이 안의 스터드를 틈으로 내보낸다")
     y = notes(f, 400, [
-        "1) A 의 구멍 10개에 핀(검정)을 꽂는다(스터드).  2) 9칸 빔(검정) 1번에 3칸 축(노랑), 9번에 6칸 축(빨강)을 뒤에서 꽂고 뒤 끝에 부시.",
-        "3) 1번에 A(핀이 앞), 9번에 C(테가 뒤 = A 쪽).  4) 9번 축 앞에 12이 기어 손잡이. C 를 반시계로 돌리면 A 는 시계로 한 칸씩.",
+        "1) 9칸 빔(검정)을 눕혀 1번에 3칸 축(노랑), 9번에 6칸 축(빨강)을 위에서 꽂는다.  2) 1번에 A, 구멍 10개에 핀(검정)을 위에서 꽂고(스터드) 부시.",
+        "3) 9번에 C(테가 아래 = A 쪽).  4) 9번 축에 12이 기어 손잡이 + 부시. 위에서 보아 C 를 반시계로 돌리면 A 는 시계로 한 칸씩.",
     ])
     f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
             [("print", "스터드 원판 A", "1개", disc_plan()), ("print", "구동 바퀴 C", "1개", plate_plan())])

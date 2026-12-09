@@ -5,7 +5,10 @@
 # 여기서는: 공 이음 = 공용 907 유니버설 조인트 + 컵의 막힌 둥근 구멍(아래 갈래 축이 컵 안에서 마음대로 돎),
 #   굽은 팔 = 출력한 「팔」(십자 구멍 둘, 21.0 mm), 렌즈 = 출력한 「렌즈 받침」(반지름 36 구면 덮개, 안내 축 두 개에 끼움), 컵 = 출력.
 # 틀: 7×11 틀 두 개를 짧은 변이 아래로 가게 세워 기둥으로(x = 0, 72). 틀 좌표: 가로 y 0~48(구멍 1~7번), 세로 z 0~80(1~11번).
-#   위 안내 축 = 윗변 3·5번(y 16·32, z 80) — 「축 받침」이 세로 축(y 24)을 받침, 아래 안내 축 = 왼변·오른변 2번(y 0·48, z 8) — 렌즈 받침.
+#   위 안내 축 = 윗변 3·5번(y 16·32, z 80) — 「축 받침」이 세로 축(y 24)을 받침, 아래 안내 축 = 왼변·오른변 1번(맨 아래 모서리, y 0·48, z 0) — 렌즈 받침.
+#   (2026-12-10 고침: 전에는 아래 안내 축이 왼변·오른변 2번(z 8)이었는데, 7×11 틀의 긴 변 짝수 번은 변을 따라 뚫린 옆 구멍이라 틀 면을 가로지르는 축을 꽂을 수 없다
+#    — holes.py. 맨 아래 모서리 구멍(틀 면에 수직)으로 내리고, 렌즈 받침 바탕을 탁자(z −4)까지 늘려 두 축이 아래가 트인 홈에 들어가게 했다.
+#    렌즈 덮개 높이(HOLD_Z1)는 그대로라 컵·907·팔·축 받침은 바뀌지 않는다.)
 import math
 from functools import lru_cache
 
@@ -13,7 +16,9 @@ import manifold3d as mf
 import numpy as np
 
 import common as CM
+import holes as H
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 393
@@ -27,7 +32,8 @@ XC, YC = LX / 2, 24.0                          # 세로 축(위에서 본 자리
 RL = 36.0                                      # 렌즈 구면 반지름
 GAP = 0.3                                      # 컵 ~ 렌즈 틈(연마재)
 RAILS_T = [(16.0, 80.0), (32.0, 80.0)]         # 위 안내 축(y, z)
-RAILS_B = [(0.0, 8.0), (48.0, 8.0)]            # 아래 안내 축
+RAILS_B = [(0.0, 0.0), (48.0, 0.0)]            # 아래 안내 축 = 왼변·오른변 1번(맨 아래 모서리 구멍, 틀 면에 수직)
+FLOOR_Z = -4.0                                 # 탁자 = 세운 틀 아랫변 바깥면
 HOLD_Z1 = 13.8                                 # 렌즈 받침 바탕 윗면
 LENS_A = 22.0                                  # 렌즈 덮개 밑 반지름
 ZO = HOLD_Z1 - math.sqrt(RL ** 2 - LENS_A ** 2)   # 구 중심 높이 −14.7
@@ -168,8 +174,20 @@ def top_block():
 
 @lru_cache(None)
 def holder_section():
-    g = box(RAILS_B[0][0] - 4.6, 3.4, RAILS_B[1][0] + 4.6, HOLD_Z1)
-    return g.difference(unary_union([mv(_teardrop(P.PIN_D / 2), y, z) for y, z in RAILS_B]))
+    """렌즈 받침 바탕 단면(안내 축 방향에서 본 y-z): 탁자(z −4)에 닿고, 두 안내 축은 아래가 트인 홈(위는 물방울 천장)에 들어간다"""
+    g = box(RAILS_B[0][0] - 4.6, FLOOR_Z, RAILS_B[1][0] + 4.6, HOLD_Z1)
+    slots = [mv(_teardrop(P.PIN_D / 2), y, z).union(box(y - P.PIN_D / 2, FLOOR_Z - 1, y + P.PIN_D / 2, z)) for y, z in RAILS_B]
+    return g.difference(unary_union(slots))
+
+
+def holder_wall():
+    """렌즈 받침 바탕 살 두께: 아래가 트인 홈 ~ 옆면, 홈 천장(물방울 끝) ~ 윗면, 두 홈 사이 중 가장 얇은 곳"""
+    x0, _, x1, _ = holder_section().bounds
+    r = P.PIN_D / 2
+    side = min(RAILS_B[0][0] - r - x0, x1 - (RAILS_B[1][0] + r))
+    top = min(HOLD_Z1 - (z + r * math.sqrt(2)) for _, z in RAILS_B)
+    between = RAILS_B[1][0] - RAILS_B[0][0] - 2 * r
+    return min(side, top, between)
 
 
 def lens_holder():
@@ -212,14 +230,14 @@ GUIDE = dict(
           ("axle2", 2, "비킨 축·컵 축"), ("half_bush", 8), ("beam2", 1, "손잡이"), ("pin", 1, "손잡이 핀")],
     steps=[
         "7×11 틀(자홍) 두 개를 짧은 변이 아래로 가게 세워 마주 보게 놓아요(안쪽 면 사이 약 64 mm). 윗변 구멍은 1~7번, 왼변·오른변은 아래부터 1~11번이에요.",
-        "12칸 축(빨강) 두 개를 왼변 2번·오른변 2번에 꿰면서 렌즈 받침의 두 구멍을 지나게 하고, 11칸 축(노랑) 두 개를 윗변 3번·5번에 꿰면서 축 받침의 두 구멍을 지나게 해요. 축 양 끝(기둥 바깥)에 반 부시를 끼워요.",
+        "12칸 축(빨강) 두 개를 왼변 1번·오른변 1번(맨 아래 모서리 구멍)에 꿰고, 렌즈 받침을 위에서 얹어 바닥의 두 홈에 축이 들어가게 해요. 11칸 축(노랑) 두 개는 윗변 3번·5번에 꿰면서 축 받침의 두 구멍을 지나게 해요. 축 양 끝(기둥 바깥)에 반 부시를 끼워요.",
         "907 조인트를 조립해요. 위 갈래에 2칸 축(비킨 축)을 꽂고 굽은 팔의 한쪽 십자 구멍에 끼워요. 아래 갈래에 다른 2칸 축을 꽂아요.",
         "4칸 축(검정)을 위에서 2칸 빔(손잡이, 핀 꽂음) → 축 받침 → 굽은 팔의 다른 십자 구멍 차례로 꽂아요(팔은 축 받침 밑).",
         "컵을 렌즈 위에 얹고 아래 갈래의 2칸 축을 컵 윗면 구멍에 넣어요(컵은 축 위에서 마음대로 돌아요). 컵 테에 펜으로 점을 찍고, 손잡이를 한 바퀴씩 돌리며 점이 어디를 가리키는지 봐요.",
     ],
     ask=["손잡이를 한 바퀴 돌리면 컵의 점은 처음보다 몇 도 비켜 있을까요? 몇 바퀴를 돌려야 점이 처음 자리로 돌아올까요?",
          "컵이 팔에 꽉 붙어 함께 돈다면(공 이음이 아니라면) 컵의 한 점은 렌즈 위의 어디를 닦을까요? 왜 이렇게 만들었을까요?"],
-    note="컵은 평평한 윗면을 바닥에(오목한 면이 위로), 렌즈 받침·축 받침은 바닥면을 아래로, 팔은 눕혀 뽑아요. 가로 구멍은 위가 뾰족한 물방울 모양이라 지지대가 필요 없어요. 공용 907 한 벌을 써요.",
+    note="컵은 평평한 윗면을 바닥에(오목한 면이 위로), 렌즈 받침·축 받침은 바닥면을 아래로, 팔은 눕혀 뽑아요. 가로 구멍은 위가 뾰족한 물방울 모양이라 지지대가 필요 없어요. 렌즈 받침 바닥의 두 홈은 아래가 트여 있어 안내 축 위에 얹기만 하면 돼요. 공용 907 한 벌을 써요.",
     common=["907"],
     simplify=["책의 공 이음 대신 공용 907 유니버설 조인트를 쓰고, 아래 갈래 축이 컵 구멍 안에서 마음대로 돌게 해 공 이음처럼 했어요.",
               f"책은 굽은 쇠붙이가 컵 꼭대기의 공에 닿아요. 여기서는 출력한 곧은 팔({E:.1f} mm) 끝의 비킨 축이 907 을 지나 컵을 끌어요. 컵 축이 늘 구 중심을 지나고 19.2° 기우는 것은 같아요.",
@@ -330,8 +348,77 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# 이 파일 좌표 그대로(x 두 기둥 사이, y 틀 가로, z 위, 아래 모서리 구멍 높이 0, 탁자 z −4). 레고 두께는 실제 8 mm.
+LT = H.THICK
+FRAMES = [H.Frame("frame7x11", at=(x0, 0.0, 0.0), i="+y", j="+z") for x0 in (0.0, LX)]   # 세운 7×11 틀 둘(구멍 축 x)
+RAIL_X = {"axle11": (LX / 2 - 11 * STUD / 2, LX / 2 + 11 * STUD / 2), "axle12": (LX / 2 - 12 * STUD / 2, LX / 2 + 12 * STUD / 2)}
+HB_X = (-LT / 2 - HB_ / 2, LX + LT / 2 + HB_ / 2)     # 안내 축 양 끝 반 부시 가운데 x
+AX4_Z = (ARM_Z0, ARM_Z0 + 4 * STUD)                   # 세로 축(4칸): 팔 아랫면 ~ 손잡이 위
+HANDLE_Z = (BLK_Z[1] + 0.2, BLK_Z[1] + 0.2 + LT)      # 2칸 빔 손잡이(축 받침 위)
+OFF_Z = (ZB + CM.UJ_UP, ZB + CM.UJ_UP + 2 * STUD)     # 비킨 축(2칸): 위 갈래 허브 ~ 팔
+CUP_AX = (CUP_TOP - HOLE_D + 0.5, CUP_TOP - HOLE_D + 0.5 + 2 * STUD)   # 컵 축(2칸): 구 중심에서 컵 축 따라
+
+
+def inserts():
+    """틀 구멍에 꽂는 것 — 네 안내 축 모두 x 방향(틀 면에 수직)"""
+    return [("위 안내 축 y16", ("윗변", 3), "x"), ("위 안내 축 y32", ("윗변", 5), "x"),
+            ("아래 안내 축 y0", ("왼변", 1), "x"), ("아래 안내 축 y48", ("오른변", 1), "x")]
+
+
+def rails():
+    """[(키, (y, z))] 안내 축 넷"""
+    return [("axle11", r) for r in RAILS_T] + [("axle12", r) for r in RAILS_B]
+
+
+def arm_at(phi=0.0):
+    return CM.prism(arm_plan(), 0, T).rotate((0, 0, phi)).translate((XC, YC, ARM_Z0))
+
+
+def cup_axle_ends(phi=0.0):
+    a = cup_axis(phi)
+    return OC() + CUP_AX[0] * a, OC() + CUP_AX[1] * a
+
+
+def overlaps_3d(phi=0.0):
+    """틀·안내 축·반 부시·받침·팔·907·컵·축·손잡이 입체끼리 겹친 부피(solids.py).
+    축 ↔ 제 십자 구멍(팔·907 허브·2칸 빔)은 원기둥으로 어림해 모서리가 겹쳐 보이므로 뺀다. 907 끼리(갈래 ↔ 가운데 토막)는 공용 부품 검사 몫이라 뺀다."""
+    s = solids(phi)
+    sol = [(f"틀 x{F.at[0]:.0f}", S.frame(F)) for F in FRAMES]
+    for k, (key, (y, z)) in enumerate(rails()):
+        x0, x1 = RAIL_X[key]
+        sol.append((f"안내 축 {k}", S.axle((x0, y, z), (x1, y, z))))
+        for hx in HB_X:
+            sol.append((f"반 부시 {k} x{hx:.0f}", S.tube((hx - HB_ / 2, y, z), (hx + HB_ / 2, y, z), 3.6)))
+    ox = XC + E * math.cos(math.radians(phi))
+    oy = YC + E * math.sin(math.radians(phi))
+    hb = S.box((XC - 3.6, YC - 3.6, HANDLE_Z[0]), (XC + 3.6 + STUD, YC + 3.6, HANDLE_Z[1])) \
+        - S.cylinder((XC, YC, 0), (XC, YC, 120), 2.55) - S.cylinder((XC + STUD, YC, 0), (XC + STUD, YC, 120), 2.55)
+    c0, c1 = cup_axle_ends(phi)
+    sol += [("렌즈 받침", lens_holder()), ("축 받침", top_block()), ("팔", arm_at(phi)), ("컵", s["cup"]),
+            ("907 위 갈래", s["y_up"]), ("907 아래 갈래", s["y_low"]), ("907 가운데", s["sp"]),
+            ("세로 축", S.axle((XC, YC, AX4_Z[0]), (XC, YC, AX4_Z[1]))), ("손잡이 빔", hb),
+            ("손잡이 핀", S.axle((XC + STUD, YC, HANDLE_Z[0]), (XC + STUD, YC, HANDLE_Z[1] + LT))),
+            ("비킨 축", S.axle((ox, oy, OFF_Z[0]), (ox, oy, OFF_Z[1]))), ("컵 축", S.axle(c0, c1))]
+    allowed = {("세로 축", "팔"), ("세로 축", "손잡이 빔"), ("비킨 축", "팔"), ("비킨 축", "907 위 갈래"), ("컵 축", "907 아래 갈래"),
+               ("907 위 갈래", "907 가운데"), ("907 아래 갈래", "907 가운데"), ("907 위 갈래", "907 아래 갈래")}
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a, b) in allowed or (b, a) in allowed:
+                continue
+            v = S.overlap(ma, mb)[0]
+            worst = max(worst, v)
+            if v > 0.5:
+                bad.append(f"{a}↔{b} {v:.1f}")
+    return bad, worst, len(sol)
+
+
 # ═════════════ 검사 ═════════════
 def check():
+    bad3 = [(p, overlaps_3d(float(p))) for p in (0, 90, 180, 270)]
     phis = list(range(0, 360, 15))
     dist = max(abs(np.linalg.norm(joint(p) - OC()) - DJ) for p in phis)
     tilt = max(abs(math.degrees(math.acos(cup_axis(p)[2])) - BETA) for p in phis)
@@ -365,7 +452,7 @@ def check():
     post_gap = (LX / 2 - 3.9) - reach
     arm_blk = BLK_Z[0] - (ARM_Z0 + T)
     blk_wall = min_wall(block_section())
-    hold_wall = min_wall(holder_section())
+    hold_wall = holder_wall()
     ax4 = (BLK_Z[1] + 0.2 + T) - ARM_Z0
     ax_low = (DJ - CM.UJ_UP) - (CUP_TOP - HOLE_D + 0.5)
     poke = 2 * STUD - ax_low
@@ -384,5 +471,15 @@ def check():
         ("살 두께: 축 받침 / 렌즈 받침", blk_wall >= 2.0 and hold_wall >= 2.0, f"{blk_wall:.2f} / {hold_wall:.2f} mm"),
         ("축 길이: 4칸(세로 축) / 2칸(컵 축)", ax4 <= 4 * STUD and poke <= 1.5, f"{ax4:.1f} ≤ 32 mm, 2칸 축은 컵 구멍 바닥에서 0.5 mm 떠 있고 아래 갈래 허브 안쪽 면 밖으로 {poke:.1f} mm(가운데 토막까지 5 mm 넘게 남음)"),
         ("안내 축 길이(기둥 바깥 반 부시까지): 11칸 / 12칸", LX + 7.8 + 2 * HB_ <= 11 * STUD, f"{LX + 7.8 + 2 * HB_:.1f} ≤ 88 mm"),
-        ("축 자리가 틀 구멍", RAILS_T == [(16.0, 80.0), (32.0, 80.0)] and RAILS_B == [(0.0, 8.0), (48.0, 8.0)], "위 안내 축 윗변 3·5번, 아래 안내 축 왼변·오른변 2번"),
+        ("축 자리가 틀 구멍", RAILS_T == [(16.0, 80.0), (32.0, 80.0)] and RAILS_B == [(0.0, 0.0), (48.0, 0.0)], "위 안내 축 윗변 3·5번, 아래 안내 축 왼변·오른변 1번"),
+        FRAMES[0].check_row(inserts(), "왼쪽 기둥 틀: 틀 면을 가로지르는 안내 축은 틀 면에 수직인 구멍에만"),
+        FRAMES[1].check_row(inserts(), "오른쪽 기둥 틀: 틀 면을 가로지르는 안내 축은 틀 면에 수직인 구멍에만"),
+        ("레고 실제 치수로 센 입체끼리 겹치지 않음(solids, 팔 0·90·180·270°)", not any(b for _, (b, _, _) in bad3),
+         "; ".join(f"{p}°: " + (", ".join(b[:4]) if b else f"입체 {n}개, 최대 {w:.2f} mm³") for p, (b, w, n) in bad3)),
+        ("렌즈 받침이 탁자에 닿고 아래 안내 축은 바닥 홈 속", abs(holder_section().bounds[1] - FLOOR_Z) < 1e-9 and holder_wall() >= 2.0,
+         f"받침 바닥 z {holder_section().bounds[1]:.1f} = 틀 아랫면, 홈 둘레 살 {holder_wall():.2f} mm"),
+        ("반 부시가 탁자 위(아래 안내 축)", RAILS_B[0][1] - 3.6 >= FLOOR_Z, f"반 부시 아래 끝 z {RAILS_B[0][1] - 3.6:.1f} ≥ 탁자 {FLOOR_Z:.0f}"),
+        ("세운 두 틀이 안내 축 넷으로 이어져 섬(발 필요 없음)", LX + LT >= 40, f"두 틀 바깥 사이 {LX + LT:.0f} mm, 틀 폭 {6 * STUD + LT:.0f} mm"),
+        ("세로 축(4칸)이 2칸 빔 손잡이 위로 나오지 않게 다 꽂힘", AX4_Z[1] >= HANDLE_Z[1] - 0.5 and AX4_Z[1] - HANDLE_Z[1] <= 4,
+         f"축 위 끝 {AX4_Z[1]:.1f}, 손잡이 윗면 {HANDLE_Z[1]:.1f}"),
     ]

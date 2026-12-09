@@ -8,6 +8,7 @@ from functools import lru_cache
 
 import common as CM
 import parts as P
+import solids as SO
 from draw import *  # noqa: F401,F403
 
 NO = 493
@@ -227,7 +228,44 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# 조립 좌표: x = 가로(구멍 가운데 0), y = 앞뒤(돌 앞면 0 → 뒷면 BZ), z = 높이(돌 밑면 0). stone_solid() 와 같은 돌림.
+PLACE = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]     # 정면 단면 (x, 높이, 두께) → 조립 (x, BZ − 두께, 높이 + FLOOR)
+
+
+def plate_at(plan):
+    """두께 7.8 판(정면 모양 plan)을 돌 구멍 두께 가운데에 세워 조립 자리로"""
+    z0 = (BZ - T) / 2
+    return CM.prism(plan, z0, z0 + T).transform(CM.mat(PLACE, (0, BZ, FLOOR)))
+
+
+def handle_parts(L=0.0):
+    """손잡이 4칸 축·반 부시 둘의 자리: (이름, 가운데, 길이) — 축 방향 y(두께 방향), 핀 위 구멍 가운데를 지남"""
+    u, e, v = pose(L)
+    zc = EYE_Y + u + v + FLOOR
+    yc = BZ / 2
+    return [("4칸 축", (0.0, yc, zc), 4 * STUD), ("반 부시 앞", (0.0, yc - T / 2 - 2.0, zc), 4.0),
+            ("반 부시 뒤", (0.0, yc + T / 2 + 2.0, zc), 4.0)]
+
+
+def overlaps_3d(L=0.0):
+    """손잡이 축·반 부시 ↔ 돌·핀·조각 겹친 부피(solids.py). 축은 핀 구멍 속이므로 축 ↔ 핀은 빼고, 반 부시는 핀 옆면에 닿기만"""
+    u, e, v = pose(L)
+    st = stone_solid().translate((0, 0, v))
+    pr, pl, pin = (plate_at(g) for g in (packing_plan(e, v), affinity.scale(packing_plan(e, v), -1, 1, origin=(0, 0)), pin_plan(u + v)))
+    out = {}
+    for name, c, ln in handle_parts(L):
+        a, b = (c[0], c[1] - ln / 2, c[2]), (c[0], c[1] + ln / 2, c[2])
+        sol = SO.axle(a, b) if name == "4칸 축" else SO.tube(a, b, 3.6, 2.45)
+        for nm, m in (("돌", st), ("조각 오른", pr), ("조각 왼", pl)) + ((("핀", pin),) if name != "4칸 축" else ()):
+            out[f"{name}↔{nm}"] = SO.overlap(sol, m)[0]
+    out["핀↔돌"] = SO.overlap(pin, st)[0]
+    out["조각↔돌"] = max(SO.overlap(pr, st)[0], SO.overlap(pl, st)[0])
+    return out
+
+
 def check():
+    ov3 = max(max(overlaps_3d(Lp).values()) for Lp in (0.0, U_GRIP + LIFT))
     walls = lambda st, v: st.intersection(box(-BX - 1, v + 0.05, BX + 1, HD + v + 1))   # noqa: E731  바닥을 뺀 벽
     st0, pr0, pl0, pin0 = _scene_shapes(0.0)
     ov0 = max(pin0.intersection(pr0).area, pin0.intersection(pl0).area, st0.intersection(pr0).area, st0.intersection(pl0).area, pin0.intersection(st0).area)
@@ -261,4 +299,6 @@ def check():
         ("살 두께: 돌 벽(톱니 골 ~ 바깥)", BX - HW >= 2.0 and (BZ - SLOT) / 2 >= 2.0, f"옆 {BX - HW:.1f} mm, 앞뒤 {(BZ - SLOT) / 2:.1f} mm"),
         ("지지대 없이 뽑힘: 벽 톱니 아랫면", math.degrees(math.atan(PT / 2 / DT)) <= 45.01, f"{math.degrees(math.atan(PT / 2 / DT)):.0f}°"),
         ("조각·핀 두께가 구멍 두께 안", SLOT - T >= 0.4, f"구멍 {SLOT} − 조각 {T} = {SLOT - T:.1f} mm"),
+        ("손잡이 축·반 부시·핀·조각·돌 입체끼리 겹치지 않음(solids, 넣은 자리·들린 자리)", ov3 < 0.5, f"가장 많이 겹친 부피 {ov3:.2f} mm³"),
+        ("손잡이 축(4칸)이 핀 + 반 부시 둘보다 길어 손으로 잡힘", 4 * STUD - (T + 2 * 4.0) >= 12, f"양쪽으로 {(4 * STUD - T - 8) / 2:.1f} mm 씩 나옴"),
     ]

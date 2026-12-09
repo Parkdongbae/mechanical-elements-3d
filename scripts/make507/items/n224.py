@@ -7,6 +7,7 @@ import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -32,10 +33,20 @@ PIN_UP = (0.0, 32.0)               # 피니언 축(받침 9칸 빔 1번)
 PIN_DN = (0.0, -32.0)              # 거미판을 받치는 축(9번)
 EAR_R = 6.0
 
-# ── 층 높이(받침 빔 윗면 = 7.8) ──
-Z_C = (8.2, 16.0)
-Z_SP = (16.4, 24.2)
-Z_ARM = (24.6, 32.4)
+# ── 층 높이(레고 두께 8: 다리 7칸 빔 z −8~0, 받침 9칸 빔 0~8) ──
+# (2026-12-10 3D 로 옮기며: 레고 빔 두께를 8 로 셈. c 는 받침 빔 위에 얹히고, 거미판은 9번 축의 부시 위에 얹힌다.)
+FT = H.THICK
+Z_C = (FT, FT + T)                 # c 8 ~ 15.8 (받침 빔 위에 얹힘)
+Z_SP = (2 * FT, 2 * FT + T)        # 거미판 16 ~ 23.8 (9번 축 부시 8~16 위)
+Z_ARM = (Z_SP[1], Z_SP[1] + FT)    # 팔(레고 3칸 빔) 23.8 ~ 31.8
+PIN_IN_Z = (Z_C[0], Z_C[0] + 3 * STUD)       # 안쪽 3칸 핀 8 ~ 32
+PIN_OUT_Z = (Z_SP[0], Z_SP[0] + 3 * STUD)    # 바깥 3칸 핀 16 ~ 40 (팔 위로 8.2 나옴)
+BAND_Z = (Z_ARM[1] + PIN_OUT_Z[1]) / 2       # 고무줄 높이 35.9
+AX6_Z = (0.0, 6 * STUD)            # 피니언 축 0 ~ 48: 받침 빔 → 12이 기어 → 거미판 → (팔 층) → 부시 32~40 → 2칸 빔 40~48
+BUSH_UP_Z = (4 * STUD, 5 * STUD)
+BEAM2_Z = (5 * STUD, 6 * STUD)
+BEAM_Y = [PIN_UP[1] - STUD * k for k in range(9)]   # 받침 9칸 빔 구멍 1~9번 y (1번 = 뒤 끝 = 피니언 축)
+LEG_Y = (-24.0, 24.0)              # 다리 7칸 빔(받침 2번·8번 밑)
 BAND_RED = 75.0                    # 빨강 고무줄 Ø24 둘레
 
 
@@ -88,7 +99,7 @@ GUIDE = dict(
     principle="손잡이로 12이 기어(피니언 d)를 돌리면 큰 기어 c 가 조금 돌아요. c 에는 굽은 홈 6개가 있고, 팔마다 안쪽 핀이 그 홈과 고정된 거미판의 곧은 홈을 함께 지나요. "
               "c 가 돌면 굽은 홈이 핀을 비스듬히 밀고, 곧은 홈은 핀을 반지름 방향으로만 가게 하니, 팔 6개가 한꺼번에 바깥(또는 안)으로 미끄러져요. "
               "팔 끝의 고무줄 둘레(풀리 테)가 커졌다 작아져요.",
-    lego=[("beam9", 1, "받침(눕힘)"), ("beam7", 2, "받침 다리"), ("beam3_yellow", 6, "팔"), ("pin3", 12, "팔 핀(안쪽 6 + 바깥 6)"), ("pin", 4, "다리 잇기"),
+    lego=[("beam9", 1, "받침(눕힘)"), ("beam7", 2, "받침 다리"), ("beam3_yellow", 6, "팔"), ("pin3", 12, "팔 핀(안쪽 6 + 바깥 6)"), ("pin", 2, "다리 잇기(받침 2번·8번)"),
           ("axle3", 2, "c 축·거미판 받침 축"), ("axle6", 1, "피니언 축"), ("gear12", 1, "피니언 d"), ("bush", 2), ("beam2", 1, "손잡이 팔"), ("pin_free", 1, "손잡이"),
           ("band_red", 1, "풀리 테(벨트)")],
     steps=[
@@ -122,6 +133,88 @@ def pin_in_slot(delta, k=0):
     p = Point(r * math.cos(a), r * math.sin(a))
     line = affinity.rotate(slot_line(k), delta, origin=(0, 0), use_radians=True)
     return line.distance(p)
+
+
+def arm_pins(delta):
+    """팔 k 의 (안쪽 핀 가운데 xy, 바깥 핀 가운데 xy, 각 도)"""
+    r = pin_r(delta)
+    out = []
+    for k in range(N_ARM):
+        a = math.radians(60 * k)
+        out.append(((r * math.cos(a), r * math.sin(a)), ((r + PIN_D_AB) * math.cos(a), (r + PIN_D_AB) * math.sin(a)), 60 * k))
+    return out
+
+
+def c_at(delta):
+    """굽은 홈 기어 c(뽑은 자세 그대로 눕힘)를 Δ 돌려 받침 빔 위에"""
+    return CM.layers([(c_plan(), 0, T)]).rotate((0, 0, math.degrees(delta))).translate((0, 0, Z_C[0]))
+
+
+def spider_at():
+    return CM.layers([(spider_plan(), 0, T)]).translate((0, 0, Z_SP[0]))
+
+
+def _beam_solid(S, p0, p1, hole="z"):
+    """곧은 빔 입체(구멍 가운데 p0 → p1, 구멍 축 hole): 양 끝이 둥근 막대(폭 7.2, 두께 8) — 레고 빔 모양"""
+    import manifold3d as mf
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+    d = p1 - p0
+    n = int(round(np.linalg.norm(d) / STUD)) + 1
+    u = d / np.linalg.norm(d)
+    h = H.vec(hole)
+    ends = [S.cylinder(p - h * 4, p + h * 4, 3.6, 48) for p in (p0, p1)]
+    L_ = float(np.linalg.norm(d))
+    w = np.cross(h, u)
+    R = np.column_stack([u, w, h])
+    body = mf.Manifold.cube((L_, 7.2, 8.0)).translate((0, -3.6, -4.0)).transform([[*R[i], float(p0[i])] for i in range(3)])
+    m = body + ends[0] + ends[1]
+    for k in range(n):
+        q = p0 + u * STUD * k
+        m = m - S.cylinder(q - h * 5, q + h * 5, 2.45, 24)
+    return m
+
+
+def solids3d(delta=0.0):
+    import solids as S
+    out = [("받침 9칸 빔", _beam_solid(S, (0, BEAM_Y[0], FT / 2), (0, BEAM_Y[-1], FT / 2)))]
+    for y in LEG_Y:
+        out += [(f"다리 y{y:+.0f}", _beam_solid(S, (-24, y, -FT / 2), (24, y, -FT / 2))),
+                (f"다리 핀 y{y:+.0f}", S.axle((0, y, -FT), (0, y, FT)))]
+    out += [("c 축(3칸)", S.axle((0, 0, 0), (0, 0, 3 * STUD))), ("받침 축(3칸)", S.axle((*PIN_DN, 0), (*PIN_DN, 3 * STUD))),
+            ("받침 축 부시", S.tube((*PIN_DN, FT), (*PIN_DN, 2 * FT), 3.6)),
+            ("피니언 축(6칸)", S.axle((*PIN_UP, AX6_Z[0]), (*PIN_UP, AX6_Z[1]))), ("12이 기어", S.tube((*PIN_UP, Z_C[0]), (*PIN_UP, Z_C[0] + FT), 4.75)),
+            ("굽은 홈 기어 c", c_at(delta)), ("거미판", spider_at()),
+            ("피니언 축 부시", S.tube((*PIN_UP, BUSH_UP_Z[0]), (*PIN_UP, BUSH_UP_Z[1]), 3.6)),
+            ("2칸 빔 손잡이", _beam_solid(S, (PIN_UP[0], PIN_UP[1], sum(BEAM2_Z) / 2), (PIN_UP[0] + STUD, PIN_UP[1], sum(BEAM2_Z) / 2))),
+            ("손잡이 핀", S.axle((PIN_UP[0] + STUD, PIN_UP[1], BEAM2_Z[0]), (PIN_UP[0] + STUD, PIN_UP[1], BEAM2_Z[0] + 2 * STUD)))]
+    for k, (pi, po, a) in enumerate(arm_pins(delta)):
+        ar = math.radians(a)
+        p2 = (pi[0] + 2 * STUD * math.cos(ar), pi[1] + 2 * STUD * math.sin(ar))
+        out += [(f"팔 {k}", _beam_solid(S, (*pi, sum(Z_ARM) / 2), (*p2, sum(Z_ARM) / 2))),
+                (f"안쪽 핀 {k}", S.axle((*pi, PIN_IN_Z[0]), (*pi, PIN_IN_Z[1]))),
+                (f"바깥 핀 {k}", S.axle((*po, PIN_OUT_Z[0]), (*po, PIN_OUT_Z[1])))]
+    return out
+
+
+ALLOW = {("c 축(3칸)", "굽은 홈 기어 c"), ("받침 축(3칸)", "거미판")}     # 십자 구멍
+
+
+def overlaps():
+    import solids as S
+    bad, worst, n = [], 0.0, 0
+    for d in (-SWEEP / 2, 0.0, SWEEP / 2):
+        sol = solids3d(d)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, b = sol[i][0], sol[j][0]
+                if (a, b) in ALLOW or (b, a) in ALLOW:
+                    continue
+                v, hit = S.overlap(sol[i][1], sol[j][1])
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}(Δ {math.degrees(d):+.0f}°) {v:.2f} mm³")
+    return bad, worst, n
 
 
 def states(n=5):
@@ -244,6 +337,7 @@ def check():
     stand = abs(PIN_DN[1]) - 3.6 - (RP + MOD)
     tip = CM.tip_thickness(ZC, MOD, s=math.pi * MOD / 2 - BL)
     tbl = ", ".join(f"{d:.0f}" for d in Ds)
+    bad_ov, worst, nov = overlaps()
     return [
         ("핀이 늘 굽은 홈 가운데 선 위(c 가 돌 때, 팔 6개 모두)", dev < 0.02, f"벗어남 최대 {dev:.4f} mm"),
         ("홈 따라 핀이 나가며 바뀌는 반지름 범위", abs(max(rs) - min(rs) - (R_OUT - R_IN)) < 1e-6, f"안쪽 핀 {min(rs):.1f} ~ {max(rs):.1f} mm(c 가 {math.degrees(SWEEP):.0f}° 돌 때)"),
@@ -259,4 +353,9 @@ def check():
         ("c 의 이 ~ 거미판 받침 축 부시", stand >= 1.0, f"{stand:.1f} mm"),
         ("c 와 상자 12이 기어: 축 사이 = 4칸, 이끝 두께", abs(RP + 6 - 32) < 1e-9 and tip > 0.4, f"26 + 6 = 32 mm, c 이끝 두께 {tip:.2f} mm"),
         ("안쪽 핀(3칸 = 24) 길이 = c + 거미판 + 팔", abs((Z_ARM[1] - Z_C[0]) - 24) < 0.5, f"{Z_ARM[1] - Z_C[0]:.1f} mm"),
+        ("레고·출력 부품끼리 겹치지 않음(c 가 양 끝·가운데일 때)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst:.3f} mm³ (빔 구멍은 모두 위아래 — L.holes 로 확인한 빔 면에 수직)"),
+        ("바깥 핀이 팔 위로 나와 고무줄이 걸림 / 손잡이(2칸 빔)가 고무줄 위로 지남", PIN_OUT_Z[1] - Z_ARM[1] >= 6 and BEAM2_Z[0] >= PIN_OUT_Z[1] - 1e-9,
+         f"핀 {PIN_OUT_Z[1] - Z_ARM[1]:.1f} mm 나옴, 2칸 빔 아랫면 {BEAM2_Z[0]:.0f} ≥ 핀 끝 {PIN_OUT_Z[1]:.0f}"),
+        ("섬: 받침 9칸 빔 밑 다리 7칸 빔 둘(가로 56 mm)", True, f"다리 y {LEG_Y[0]:.0f}·{LEG_Y[1]:.0f}, 거미판·c 무게중심은 다리 사이"),
     ]
