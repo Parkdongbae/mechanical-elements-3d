@@ -53,8 +53,8 @@ def world(p):
 RW = [[0, 0, 1], [1, 0, 0], [0, 1, 0]]   # 같은 바꿈의 돌림 행렬(거울 아님)
 RL = 32.0                                # 랙 길이
 TRAVEL = GAP - RL                        # 랙이 갈 수 있는 길 24
-TOP = WORM[1] - (CM.WM_RP - CM.WM_M)     # 랙 이끝 평면(웜 축에서 5 mm 아래) y 43
-BAR_BOT = TOP - 5.0                      # 랙 바닥 y 38
+TOP = WORM[1] - (CM.WM_RP - CM.WM_M)     # 랙 이끝 평면(웜 축에서 5 mm 아래) y 31
+BAR_BOT = TOP - 5.0                      # 랙 바닥 y 26
 ARM = P.PIN_D / 2 + 2.0                  # 팔 반폭(안내 구멍 둘레 살 2) 4.55
 ARM_TOP = WORM[1] + P.PIN_D / 2 * math.sqrt(2) + 2.0
 MU = 0.3
@@ -73,11 +73,6 @@ def rack_section():
     return unary_union([bar] + arms).difference(unary_union(holes))
 
 
-def _to_frame(m):
-    """뽑는 좌표(X = x, Y = 랙 길이, Z = 높이) → 틀 좌표(x, y, z) 로: Y→z, Z→y"""
-    return m.transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, 1, 0]], (0, 0, 0)))
-
-
 def rack_frame():
     """틀 좌표의 랙(z 0~RL, 랙 처음 자리): 막대 − 웜 칼(이를 조금 크게 한 903 웜, 길게)"""
     body = CM.prism(rack_section(), 0, RL)                    # (x, y) 평면 → z 로 늘림
@@ -85,11 +80,39 @@ def rack_frame():
     return body - hob
 
 
+# 뽑는 자세: (x, y, z) → (x, −z + RL, y − BAR_BOT). 돌림(행렬식 +1)이라 거울 꼴이 되지 않는다.
+#   (예전 (x, y, z) → (x, z, y) 는 행렬식 −1 인 거울이라, 뽑은 랙의 비스듬한 이가 반대로 기울어 웜과 물리지 않았다.)
+#   높이 Z = 틀 y 그대로라 랙 바닥(넓은 면)이 판에 닿고, 물방울 구멍 꼭대기도 위(+Z)를 향해 받침이 필요 없다.
+PRINT_R = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+PRINT_T = (0.0, RL, -BAR_BOT)
+UNPRINT_R = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]   # PRINT_R 의 거꿀(전치) — 이것도 돌림
+UNPRINT_T = (0.0, BAR_BOT, RL)
+
+
 def rack_print():
-    """뽑는 자세: 바닥(y 38)을 판에, 길이 방향을 Y 로"""
-    m = rack_frame().transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, 1, 0]]))   # (x,y,z) → (x, z, y)
-    b = m.bounding_box()
-    return m.translate((0, -b[1], -b[2]))
+    """뽑는 자세: 바닥(y BAR_BOT)을 판에, 길이 방향을 Y 로(돌림만)"""
+    return rack_frame().transform(CM.mat(PRINT_R, PRINT_T))
+
+
+def from_print(m):
+    """뽑는 자세의 입체 → 틀 좌표 랙 처음 자리(돌림 + 옮김만)"""
+    return m.transform(CM.mat(UNPRINT_R, UNPRINT_T))
+
+
+def rack_stl_frame():
+    """디스크의 275-rack.stl 을 읽어 돌림만으로 틀 좌표 랙 처음 자리에 놓은 것(그림 = 실물)"""
+    import os
+    import manifold3d as mf
+    import trimesh
+    from draw import STL_DIR
+    t = trimesh.load(os.path.join(STL_DIR, "275-rack.stl"))
+    m = mf.Manifold(mf.Mesh(vert_properties=np.asarray(t.vertices, dtype=np.float32),
+                            tri_verts=np.asarray(t.faces, dtype=np.uint32)))
+    return from_print(m)
+
+
+def det3(r):
+    return float(np.linalg.det(np.asarray(r, float)))
 
 
 def worm_at(alpha, s=0.0):
@@ -135,6 +158,8 @@ def box_rack_play(width=7.6, bl=0.1):
             c, th = k * p + s, p / 2 - bl
             pts += [(c - th / 2 - 1.25 * a, 7.25), (c - th / 2 + a, 5.0), (c + th / 2 - a, 5.0), (c + th / 2 + 1.25 * a, 7.25)]
         m = CM.cross_section(Pg([(pts[0][0], 10)] + pts + [(pts[-1][0], 10)])).extrude(width).translate((0, 0, -width / 2))
+        # x↔z 바꿈은 행렬식 −1(거울)이지만, 이 곧은 이 막대는 폭 방향(z = ±width/2)으로 앞뒤 대칭이라
+        # 거울 꼴 = 돌린 꼴(z → −z 를 한 번 더 한 것)이다. 따져 보기용 막대라 STL 로 뽑지도 않는다.
         return m.transform(CM.mat([[0, 0, 1], [0, 1, 0], [1, 0, 0]]))
     n = 120
     free = sum((w ^ straight(p * i / n)).volume() < 1e-3 for i in range(n))
@@ -148,6 +173,11 @@ PARTS = [dict(file="275-rack.stl", label="랙(903 웜에 맞춘 비스듬한 이
 def rack_world(s=0.0):
     """랙을 s 만큼 뒤(+z 면)로 민 자리"""
     return rack_frame().translate((0, 0, s)).transform(CM.mat(RW))
+
+
+def rack_stl_world(s=0.0):
+    """디스크의 STL 랙을 돌림만으로 조립 자리에 놓은 것(단계 그림용)"""
+    return rack_stl_frame().translate((0, 0, s)).transform(CM.mat(RW))
 
 
 def worm_world(alpha, worm=None):
@@ -327,7 +357,27 @@ def check():
     holes_ok = all(tuple(F.hole(*w)[1:]) == p for F in FRAMES.values()
                    for w, p in ((("윗변", 3), WORM), (("윗변", 1), GUIDES[0]), (("윗변", 5), GUIDES[1])))
     bad_ov, worst, nsol = overlaps()
+    # 뽑은 STL(디스크)을 돌림만으로 조립 자리에 놓아 설계 랙과 견줌, 그 랙으로 웜 물림도 다시 잼
+    dets = (det3(PRINT_R), det3(UNPRINT_R), det3(RW))
+    rs = rack_stl_frame()
+    diff = (rs - r).volume() + (r - rs).volume()
+    ov_stl = 0.0
+    for k in range(8):
+        s = k * TRAVEL / 7
+        if WZ - s + CM.WM_LEN < 0.5 or WZ - s > RL - 0.5:
+            continue
+        ov_stl = max(ov_stl, (rs ^ worm_at(a0 - 360.0 * s / CM.WM_P, s)).volume())
+    pb = rp.bounding_box()
+    foot = sum(abs(Polygon(c).area) * (1 if Polygon(c).exterior.is_ccw else -1)
+               for c in rp.slice(0.2).to_polygons() if len(c) >= 3)
     return [
+        ("뽑는 자세·되돌림·조립 바꿈이 모두 돌림(거울 아님)", all(abs(d - 1) < 1e-9 for d in dets),
+         "행렬식 " + " / ".join(f"{d:+.0f}" for d in dets)),
+        ("뽑은 STL 을 돌림만으로 조립 자리에 놓으면 설계 랙과 같음", diff < 0.5 * 1e-3 * r.volume() + 1.0,
+         f"부피 차 {diff:.3f} mm³ (랙 {r.volume():.0f} mm³)"),
+        ("뽑은 STL 랙 ↔ 903 웜 겹침 0(랙 처음 ~ 끝)", ov_stl < 0.05, f"최대 {ov_stl:.3f} mm³"),
+        ("뽑는 자세: 넓은 바닥면이 판(z 0)에, 받침 없이", abs(pb[2]) < 1e-6 and foot > 0.8 * (pb[3] - pb[0]) * (pb[4] - pb[1]) * 0.5,
+         f"바닥 닿는 넓이 {foot:.0f} mm² (테두리 {pb[3] - pb[0]:.1f} × {pb[4] - pb[1]:.1f} mm), 높이 {pb[5] - pb[2]:.1f} mm, 물방울 구멍 꼭대기가 위"),
         FRAMES["앞"].check_row(inserts(), "앞 틀: 축은 틀 면을 꿰뚫는 구멍에만"),
         FRAMES["뒤"].check_row(inserts(), "뒤 틀: 축은 틀 면을 꿰뚫는 구멍에만"),
         ("웜 축·안내 축 = 두 틀 윗변 3번·1번·5번 구멍 자리", holes_ok, f"웜 축 높이 {WORM[1]:.0f} mm, 안내 축 ±16"),

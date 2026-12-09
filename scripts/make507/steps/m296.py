@@ -37,6 +37,11 @@ def _string():
     return L.nofit(L.string(pts, thick=1.2, color='갈색'))
 
 
+def _weight():
+    """끈 끝(책상 밖으로 늘어진 곳)에 건 50 g 고리 추(산 것, 준비물 개수에 안 셈)"""
+    return L.nofit(L.weight(W(N.WC[0] + N.DRUM_R + 0.6, -40.0, N.STRING_Z)))
+
+
 def _mid(z):
     return (z[1] + z[2]) / 2
 
@@ -75,10 +80,10 @@ STEPS = [
               L.beam('beam2', W(*N.DV, sum(N.Z_B2) / 2), W(*IMP, sum(N.Z_B2) / 2), hole='y')], view=dict(zoom=1.6, dy=0.18)),
     dict(text='2칸 빔의 둥근 구멍에 핀(검정)을 앞에서 꽂아 뒤로 한 칸 나오게 해요. 이 충격 핀이 레버 끝 갈래 홈 높이에 와요.',
          add=[L.along('pin', W(*IMP, sum(N.Z_IMP) / 2), '+y')], view=dict(zoom=1.6, dy=0.18)),
-    dict(text='작은 바퀴(균형 바퀴)를 7칸 축 끝에 끼워요. 북에 끈을 묶어 앞에서 볼 때 반시계로 감고, 끈이 북 오른쪽으로 내려오게 해 50 g 추를 걸어요. '
+    dict(text='큰 바퀴(균형 바퀴)를 7칸 축 끝에 끼워요. 북에 끈을 묶어 앞에서 볼 때 반시계로 감고, 끈이 북 오른쪽으로 내려오게 해 50 g 추를 걸어요. '
               '앞 발을 책상 모서리 밖으로 2 cm 쯤 내밀어 끈이 책상 밖으로 늘어지게 하고, 발 뒤쪽을 책으로 눌러 둬요. '
               '균형 바퀴를 좌우로 반 바퀴쯤씩 흔들면 충격 핀이 가운데에서 레버를 툭 젖히고, 바퀴가 반 칸(12°)씩 가요.',
-         add=[L.along('wheel_small', W(*N.DV, sum(N.Z_BIG) / 2), '-y'), _string()]),
+         add=[L.along('wheel_big', W(*N.DV, sum(N.Z_BIG) / 2), '-y'), _string(), _weight()]),
 ]
 
 AFTER = [N.GUIDE['steps'][-1]]

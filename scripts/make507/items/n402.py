@@ -460,7 +460,7 @@ PARTS = [
          make=lambda: CM.layers([(anchor_plan(), 0, T)]), probe=[(0, 0), (1.8, 0), (0, 1.8), (-1.8, 0), PEND_HOLE]),
     dict(file=f"{NO}-lever-b.stl", label="레버 B(안쪽·바깥 톱니 부채꼴)", count=1,
          make=lambda: CM.layers([(lever_plan(), 0, T)]), probe=[(0, 0), (1.8, 0), (0, 1.8), (-1.8, 0), PEND_HOLE]),
-    dict(file=f"{NO}-balance-pinion.stl", label="균형 바퀴 + 피니언(이 14)", count=2, make=_pin_make, probe=None),
+    dict(file=f"{NO}-balance-pinion.stl", label="균형 바퀴 + 피니언(이 16)", count=2, make=_pin_make, probe=None),
 ]
 
 GUIDE = dict(

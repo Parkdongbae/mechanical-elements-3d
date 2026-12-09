@@ -190,16 +190,44 @@ def beam_strip(n):
     return LineString([(0, 0), ((n - 1) * STUD, 0)]).buffer(3.6, 32)
 
 
+FRAME_KEYS = {(5, 7): "frame5x7", (7, 11): "frame7x11", (11, 15): "frame11x15"}
+SIDE_SLIT_W = 0.5      # 옆 구멍 표시: 구멍 벽을 나타내는 가는 두 줄(틈) 폭 mm
+
+
+def frame_hole_dir(nx, ny, i, j):
+    """frame(nx, ny) 그림의 구멍 (i 가로 번째, j 세로 번째)이 그림 면에 수직('n')인지, 옆 구멍이면 그림의 가로('h')·세로('v') 방향인지.
+    holes.py 의 실제 구멍 표를 쓴다(5×7: 긴 변 홀수 번 + 짧은 변 양 끝만 수직, 7×11·11×15: 네 변 홀수 번만 수직). 표에 없는 크기는 'n'."""
+    key = FRAME_KEYS.get(tuple(sorted((nx, ny))))
+    if key is None:
+        return "n"
+    import holes as HO
+    if nx <= ny:            # 가로 = 짧은 변(표의 i)
+        d = HO.own_dir(key, i, j)
+        return {"n": "n", "i": "h", "j": "v"}.get(d)
+    d = HO.own_dir(key, j, i)  # 가로 = 긴 변(틀을 90° 돌려 그림)
+    return {"n": "n", "i": "v", "j": "h"}.get(d)
+
+
 def frame(nx, ny, x0=0.0, y0=0.0):
-    """nx×ny 열린 틀(테두리에만 구멍). 왼쪽 아래 구멍이 (x0,y0). (모양, 아랫변 구멍들, 왼변, 오른변, 윗변)"""
+    """nx×ny 열린 틀(테두리에만 구멍). 왼쪽 아래 구멍이 (x0,y0). (모양, 아랫변 구멍들, 왼변, 오른변, 윗변)
+    틀 면에 수직인 구멍만 둥근 구멍으로 뚫고, 옆 구멍(틀 면과 나란히 뚫린 것)은 막힌 면에 뚫린 방향으로 가는 두 줄을 넣는다
+    (학생이 옆 구멍에 위에서 꽂지 않게). 모양에 들어 있으므로 돌리거나 옮겨 써도 표시가 함께 간다."""
     W, H = (nx - 1) * STUD, (ny - 1) * STUD
     outer = box(0, 0, W, H).buffer(3.6, 32, join_style=1)
     inner = box(3.6, 3.6, W - 3.6, H - 3.6)
     holes = []
-    for i in range(nx):
-        holes += [Point(i * STUD, 0).buffer(2.4, 24), Point(i * STUD, H).buffer(2.4, 24)]
-    for j in range(1, ny - 1):
-        holes += [Point(0, j * STUD).buffer(2.4, 24), Point(W, j * STUD).buffer(2.4, 24)]
+    rim = [(i, 0) for i in range(nx)] + [(i, ny - 1) for i in range(nx)] + \
+          [(0, j) for j in range(1, ny - 1)] + [(nx - 1, j) for j in range(1, ny - 1)]
+    a, w = 3.0, SIDE_SLIT_W / 2
+    for i, j in rim:
+        x, y = i * STUD, j * STUD
+        d = frame_hole_dir(nx, ny, i, j)
+        if d == "n":
+            holes.append(Point(x, y).buffer(2.4, 24))
+        elif d == "h":       # 가로로 뚫린 옆 구멍: 가로 두 줄(구멍 위·아래 벽)
+            holes += [box(x - a, y + s - w, x + a, y + s + w) for s in (-2.4, 2.4)]
+        elif d == "v":
+            holes += [box(x + s - w, y - a, x + s + w, y + a) for s in (-2.4, 2.4)]
     g = mv(outer.difference(inner).difference(unary_union(holes)), x0, y0)
     bottom = [(x0 + i * STUD, y0) for i in range(nx)]
     left = [(x0, y0 + j * STUD) for j in range(ny)]
@@ -289,7 +317,14 @@ def man_slice(m, z):
 
 
 def man_project(m):
+    """위에서 본 그림자(바깥 윤곽만 — 뚫린 구멍도 메움). 닿음·겹침 계산에 쓰는 번호가 있어 그대로 둔다"""
     return unary_union([Polygon(c).buffer(0) for c in m.project().to_polygons() if len(c) >= 3])
+
+
+def man_plan(m):
+    """위에서 본 모습(위아래로 뚫린 구멍·홈은 비움, 짝홀 규칙) — 출력 부품 아이콘용.
+    man_project 는 구멍 윤곽까지 메워 아이콘이 바깥 윤곽만 남았다(329 홈 판의 홈을 옮겨도 아이콘이 그대로였던 까닭)"""
+    return evenodd(m.project().to_polygons())
 
 
 # ── 계산 도우미 ───────────────────────────────────────────────

@@ -179,6 +179,14 @@ GUIDE = dict(
 
 
 def _scene(f, a, title, pin_a):
+    for k, x in enumerate(LEG_X):   # 다리(9칸 빔, 앞에서 보면 옆면)·발(9칸 빔, 앞뒤로 뻗어 앞에서 보면 끝면)
+        xf = FOOT_X[k]
+        f.lego(box(xf - FT / 2, DESK, xf + FT / 2, DESK + 7.2), "beam9", 0.9, 0.9)
+        f.lego(box(x - FT / 2, LEG_Z[-1] - 3.6, x + FT / 2, LEG_Z[0] + 3.6), "beam9", 0.9, 0.9)
+        e = 0.0 if x < 40 else 80.0                          # 틀 왼변·오른변 구멍 줄
+        for z in (LEG_Z[0], LEG_Z[2]):                       # 다리 1번·3번 ↔ 틀 4번·2번 옆 구멍 핀
+            f.lego(box(min(x, e) - FT / 2, z - 2.4, max(x, e) + FT / 2, z + 2.4), "pin", 1.0, 0.7)
+        f.lego(box(min(x, xf) - FT / 2, FOOT_Z - 2.4, max(x, xf) + FT / 2, FOOT_Z + 2.4), "pin", 1.0, 0.7)
     fr, bot, left, right, top = frame(11, 15)
     f.lego(fr, "frame11x15", 0.9)
     hole_numbers(f, bot, dy=-6.2)
@@ -263,7 +271,7 @@ def draw():
     out.append(f.save("064-parts.svg", "064 달팽이 캠과 웜 받침 부품 그림"))
 
     # ── 조립 그림 ──
-    f = Fig(900, 700)
+    f = Fig(990, 700)
     f.text(20, 32, "064 조립 — 앞에서 본 모습(웜 기어는 캠 뒤라 흐리게)", "h", "start", px=True)
     a_up = (imax - 2) % 360
     a_dn = (imax + j + 4) % 360
@@ -273,13 +281,13 @@ def draw():
     f.at(470, 420, 3.0)
     g2 = _scene(f, a_dn, "툭 떨어진 뒤(캠만 앞서 감, 핀은 그대로)", pin_up)
     f.label(0, 24, 20, 70, "덧댄 5칸 빔 3번: 지레 축(부시 3개)", "start")
-    f.label(CAM_C[0] + 2, 2, 90, -10, "덧댄 11칸 빔 6번: 캠 축", "start")
-    f.label(80, 0, 90, 20, "고무줄(흰색 Ø15)", "start")
-    f.text(f.xy(90, 20)[0] + 4, f.xy(90, 20)[1] + 20, "지레 10번 ↔ 아랫변 11번 3칸 핀", "s", "start", px=True)
-    f.label(CAM_C[0] + 24, 0, 90, -24, "웜 받침(11칸 빔 3·9번 핀)", "start")
+    f.label(CAM_C[0] + 2, 2, 104, -10, "덧댄 11칸 빔 6번: 캠 축", "start")
+    f.label(80, 0, 104, 20, "고무줄(흰색 Ø15)", "start")
+    f.text(f.xy(104, 20)[0] + 4, f.xy(104, 20)[1] + 20, "지레 10번 ↔ 아랫변 11번 3칸 핀", "s", "start", px=True)
+    f.label(CAM_C[0] + 24, 0, 104, -24, "웜 받침(11칸 빔 3·9번 핀)", "start")
     tip_up = PIV[1] + 80 * math.sin(math.radians(g1))
     tip_dn = PIV[1] + 80 * math.sin(math.radians(g2))
-    y = notes(f, 560, [
+    y = notes(f, 576, [
         f"계산: 캠이 핀에 밀려 {360 - j}° 도는 동안 지레 끝이 천천히 오르고, 모서리를 넘으면 {j}° 를 혼자 떨어져 지레 끝이 {tip_up - tip_dn:.0f} mm 내려온다.",
         "캠 축 순서(뒤 → 앞): 덧댄 11칸 빔(틀 앞면에 닿음) → 반 부시 → 903 웜 기어 → 반 부시 → 2칸 빔(하늘색, 핀은 앞으로) → 달팽이 캠 → 부시.",
         "웜: 웜 받침 귀 사이(아랫변 6번 바로 아래 16 mm). 웜 축 = 8칸 축, 귀 바깥에 반 부시, 오른쪽 끝에 12이 기어 손잡이.",
