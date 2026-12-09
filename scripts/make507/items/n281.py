@@ -1,13 +1,22 @@
 # 281 홈 캠 원판과 레버 — 원판 면에 파인 콩팥 모양 닫힌 홈 속에 레버 팔 끝의 핀이 들어 있어, 원판이 돌면 홈이 핀을
 # 원판 중심 쪽으로 당겼다 밀었다 하며 위 받침점에 매달린 레버가 흔들린다. 원판 한 바퀴에 레버 한 번 왕복.
 # 설계표: docs/mm507-sheets/281.md (핀이 원판 중심에서 떨어진 거리 ρ = a + b·cos φ, 홈 = 핀 자리를 원판 좌표로 옮긴 자취)
+# 틀 구멍(holes.py): 세운 7×11 틀 윗변 3번·왼변 7번(홀수)은 틀 면을 곧게 꿰뚫는 구멍이라 받침점 핀·원판 축을 꽂을 수 있다.
+# 2026-12-10 3D 로 옮기며 고친 것:
+#   ① 원판은 홈이 뒤(틀 쪽)를 보게 끼우는데, 홈 모양(centerline)은 앞에서 본 좌표로 계산한다. 홈이 위로 오게 뽑은 것을 뒤집어 끼우면
+#      앞에서 볼 때 좌우가 뒤집히므로(콩팥 홈은 좌우 대칭이 아님), 뽑는 STL 은 홈을 좌우 거울로 만든다(print_groove_layer).
+#   ② 세운 틀 하나가 두께 8 mm 아랫변으로만 서서 넘어지므로, 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂아 7칸 빔 두 개를 앞뒤로 눕혀 발로 단다.
+#   ③ 원판 축(6칸)이 앞으로 빠지지 않게 틀 뒤에 반 부시를 끼운다(틀을 반 부시와 부시가 앞뒤로 잡음).
 import math
 from functools import lru_cache
 
+from shapely import affinity
 from shapely.geometry import LinearRing
 
 import common as CM
+import holes as H
 import parts as P
+import solids as SD
 from draw import *  # noqa: F401,F403
 
 NO = 281
@@ -73,20 +82,31 @@ def groove_layer():
     return disc_plan().difference(groove()).difference(P.cross_hole())
 
 
+def mirror_x(g):
+    return affinity.scale(g, -1, 1, origin=(0, 0))
+
+
+@lru_cache(None)
+def print_groove_layer():
+    """뽑는 모양(홈이 위): 홈은 뒤를 보게 끼우므로 앞에서 본 홈(groove_layer)의 좌우 거울"""
+    return mirror_x(groove_layer())
+
+
 def _make():
-    return CM.layers([(disc_plan().difference(P.cross_hole()), 0, FLOOR), (groove_layer(), FLOOR, TH_DISC)])
+    return CM.layers([(disc_plan().difference(P.cross_hole()), 0, FLOOR), (print_groove_layer(), FLOOR, TH_DISC)])
 
 
 PARTS = [dict(file="281-groove-disc.stl", label="홈 캠 원판", count=1, make=_make, probe=None)]
 
 GUIDE = dict(
     principle="원판 면에 콩팥 모양의 닫힌 홈이 파여 있고, 레버 팔 끝의 핀이 그 홈 속에 갇혀 있어요. 원판이 돌면 홈이 핀을 원판 중심 쪽으로 당겼다 바깥으로 밀었다 해서, 위 받침점에 달린 레버가 흔들려요. 레버가 어떻게 움직일지는 홈 모양이 정해요. 원판 한 바퀴에 레버가 한 번 오가요.",
-    lego=[("frame7x11", 1, "뒤판(세움)"), ("beam9", 1, "레버"), ("pin_free", 1, "받침점"), ("pin", 1, "홈 속 핀"),
-          ("axle6", 1, "원판 축"), ("bush", 2), ("gear12", 1, "손잡이")],
+    lego=[("frame7x11", 1, "뒤판(세움)"), ("beam7", 2, "발(틀 밑에 앞뒤로)"), ("beam9", 1, "레버"), ("pin_free", 1, "받침점"),
+          ("pin", 3, "홈 속 핀 1, 발 2"), ("axle6", 1, "원판 축"), ("half_bush", 1, "축 뒤 멈춤"), ("bush", 2), ("gear12", 1, "손잡이")],
     steps=[
-        "7×11 틀(자홍)을 짧은 변이 아래로 가게 세워요. 윗변 왼쪽에서 3번 구멍이 레버 받침점, 왼변 아래에서 7번 구멍이 원판 축 자리예요.",
+        "7×11 틀(자홍)을 짧은 변이 아래로 가게 세워요. 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂고 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 끼워 발로 써요. "
+        "윗변 왼쪽에서 3번 구멍이 레버 받침점, 왼변 아래에서 7번 구멍이 원판 축 자리예요.",
         "9칸 빔(검정, 레버)의 5번 구멍(가운데)을 마찰 없는 핀(연회색)으로 틀 윗변 3번 구멍에 달아요. 빔 1번 구멍에 핀(검정)을 앞으로 나오게 꽂아요(홈 속에 들어갈 핀).",
-        "6칸 축(빨강)을 틀 왼변 7번 구멍에 뒤에서 꽂고 부시(연회색)를 끼워요(레버와 같은 층).",
+        "6칸 축(빨강)에 반 부시(노랑)를 끼워 틀 왼변 7번 구멍에 뒤에서 꽂고, 앞에 부시(연회색)를 끼워요(레버와 같은 층).",
         "원판을 홈이 뒤(틀 쪽)를 보게 축에 끼우면서 레버 1번 구멍의 핀을 홈에 넣어요. 앞에 부시와 12이 기어(검정) 손잡이를 달아요.",
         "앞에서 보아 반시계로 손잡이를 고르게 돌리며, 레버 9번 구멍 끝이 좌우로 흔들리는 것을 봐요.",
     ],
@@ -103,6 +123,8 @@ GUIDE = dict(
 def _scene(f, phi, title):
     fr, bot, left, right, top = frame(7, 11)
     f.lego(fr, "frame7x11", 0.95)
+    for x in FOOT_X:
+        f.lego(box(x - 3.6, DESK, x + 3.6, DESK + H.THICK), "beam7", 0.6, 0.9)
     hole_numbers(f, top, dy=6.0)
     hole_numbers(f, left, dx=-7.0, dy=-1.0)
     disc = mv(rot(groove_layer(), phi), *C_DISC)
@@ -128,19 +150,20 @@ def draw():
     f.text(20, 32, f"281 홈 캠 원판 — 1개 뽑기(지름 {2 * R_DISC:.0f}, 두께 {TH_DISC}, 홈 깊이 {DEPTH})", "h", "start", px=True)
     f.at(220, 250, 4.4)
     f.printed(disc_plan().difference(P.cross_hole()), 0.35)
-    f.printed(groove_layer())
-    f.polyline(centerline(), C["red"], 0.9, dash="4 3", close=True)
+    f.printed(print_groove_layer())
+    f.polyline([(-x, y) for x, y in centerline()], C["red"], 0.9, dash="4 3", close=True)
     cross_mark(f, 0, 0)
     f.line(-R_DISC, -R_DISC - 2, R_DISC, -R_DISC - 2, "dim", True, True)
-    f.text(0, -R_DISC - 6.5, f"지름 {2 * R_DISC:.0f}", "s")
+    f.text(0, -R_DISC - 6.5, f"지름 {2 * R_DISC:.0f} — 뽑는 면(홈이 위)에서 본 모양", "s")
     x0, y0 = g_local(0)
     x1, y1 = g_local(180)
+    x0, x1 = -x0, -x1
     f.label(x0, y0, 30, 22, f"중심에서 가장 먼 곳 {rho(0):.0f}", "start")
     f.label(x1, y1, -40, -34, f"중심에서 가장 가까운 곳 {rho(180):.0f}", "start")
     bs = [math.degrees(lever_rad(p)) for p in range(0, 360)]
     notes(f, 420, ["빨간 점선: 핀이 지나는 홈 가운데 선. 핀과 원판 중심 사이가 ρ = 14.5 + 6.5·cos φ(8 ~ 21 mm)가 되게 만든 자취.",
                    f"원판 한 바퀴에 레버가 {max(bs) - min(bs):.0f}° 를 한 번 오간다. 홈 폭 5.3(핀 Ø4.8 + 틈), 바닥판 2 mm 위로 깊이 8.6.",
-                   "뽑기: 바닥판이 프린터 바닥, 홈이 위. 끼울 때는 뒤집어 홈이 틀(레버) 쪽을 보게 한다."], x=20)
+                   "뽑기: 바닥판이 프린터 바닥, 홈이 위. 끼울 때는 뒤집어 홈이 틀(레버) 쪽을 보게 한다(그래서 이 그림은 조립 그림의 홈과 좌우가 반대)."], x=20)
     out.append(f.save("281-parts.svg", "281 홈 캠 원판 부품 그림"))
 
     f = Fig(860, 700)
@@ -153,7 +176,7 @@ def draw():
     _scene(f, 180, "핀이 중심에 가장 가까울 때")
     f.label(*pin_xy(180), 34, 6, "홈 속 핀(빔 1번 구멍)", "start")
     y = notes(f, 530, [
-        "층(뒤 → 앞): 7×11 틀 → 9칸 빔 레버·부시 → 원판(홈이 뒤) → 부시 → 12이 기어 손잡이. 원판 축은 6칸 축(빨강).",
+        "층(뒤 → 앞): 반 부시 → 7×11 틀 → 9칸 빔 레버·부시 → 원판(홈이 뒤) → 부시 → 12이 기어 손잡이. 원판 축은 6칸 축(빨강). 틀 밑에 7칸 빔 두 개(발).",
         "레버는 홈이 밀고 당기므로 스프링·추가 필요 없다. 레버 9번 구멍 끝(바늘)이 흔들리는 것을 본다.",
     ])
     f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] + [("print", "홈 캠 원판", "1개", groove_layer())])
@@ -161,7 +184,131 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# x 오른쪽, y 뒤(앞 = −y), z 위(틀 왼쪽 아래 구멍 (0, ·, 0)). 틀 y 0~8, 레버·부시 −8~0, 원판 −19~−8.4(홈이 뒤), 부시 → 12이 기어.
+LT = H.THICK
+FRAME = H.Frame("frame7x11", at=(0.0, LT / 2, 0.0), i="+x", j="+z")    # 세운 7×11 틀(짧은 변이 가로, 구멍 축 y)
+FOOT_N = (2, 6)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)       # 8, 40
+FOOT_YC = LT / 2
+FOOT_Y = (FOOT_YC - 4 * STUD, FOOT_YC + 2 * STUD)                     # 7칸 빔 끝 구멍 y −28 ~ 20(틀 = 앞에서 5번째)
+DESK = -4.0 - LT
+FOOT_Z = DESK + LT / 2
+Y_LEVER = (-LT, 0.0)
+Y_DISC = (-LT - 0.4 - TH_DISC, -LT - 0.4)         # 원판 −19 ~ −8.4 (뒷면 = 홈 쪽)
+Y_BUSH_F = (Y_DISC[0] - LT, Y_DISC[0])           # 앞 부시 −27 ~ −19
+Y_GEAR = (Y_BUSH_F[0] - LT, Y_BUSH_F[0])          # 12이 기어 −35 ~ −27
+Y_HB = (LT, LT + 4.0)                             # 틀 뒤 반 부시 8 ~ 12
+AX6 = (Y_HB[1] - 6 * STUD, Y_HB[1])               # 6칸 축 −36 ~ 12
+PIN_Y = (Y_LEVER[1] - 2 * LT, Y_LEVER[1])         # 홈 속 핀: 레버 뒷면 0 ~ 앞으로 16
+PHI_FIG = 0.0
+
+
+def disc_at(phi=PHI_FIG):
+    """뽑은 원판(홈이 위, 거울 꼴)을 홈이 뒤를 보게: 제 (x, y, z) → (−x, y_front + z, y) 를 원판 축 자리로(돌림이라 거울 아님).
+    앞에서 보면 홈이 groove_layer(앞에서 본 모양)를 φ 돌린 자리에 온다."""
+    m = _make().rotate((0, 0, -phi))           # 제 좌표에서 −φ 돌림 = 앞에서 보아 +φ (x 가 뒤집히므로)
+    m = m.transform(CM.mat([[-1, 0, 0], [0, 0, 1], [0, 1, 0]], (C_DISC[0], Y_DISC[0], C_DISC[1])))
+    return m
+
+
+def lever_ends(phi=PHI_FIG):
+    """레버(9칸 빔) 1번 구멍(핀) · 9번 구멍(바늘), 앞에서 본 2D"""
+    a = lever_rad(phi)
+    p1 = pin_xy(phi)
+    p9 = (P_PIV[0] - LP * math.cos(a), P_PIV[1] - LP * math.sin(a))
+    return p1, p9
+
+
+def W3(p, y):
+    return (p[0], y, p[1])
+
+
+def inserts():
+    return [("받침점 핀", ("윗변", 3), "y"), ("원판 축(6칸)", ("왼변", 7), "y"),
+            ("발 핀 왼쪽", ("아랫변", FOOT_N[0]), "z"), ("발 핀 오른쪽", ("아랫변", FOOT_N[1]), "z")]
+
+
+def _beam(a, b, n, y0, y1):
+    import manifold3d as mf
+    a, b = np.array(a, float), np.array(b, float)
+    d = (b - a) / np.linalg.norm(b - a)
+    nr = np.array([-d[1], d[0]]) * 3.6
+    poly = [a + nr, b + nr, b - nr, a - nr]
+    slab = mf.Manifold.extrude(mf.CrossSection([[tuple(p) for p in poly]]), y1 - y0)
+    slab = slab.transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, 1, 0]], (0.0, y0, 0.0)))
+    m = slab + SD.cylinder(W3(a, y0), W3(a, y1), 3.6) + SD.cylinder(W3(b, y0), W3(b, y1), 3.6)
+    for k in range(n):
+        p = a + (b - a) * k / (n - 1)
+        m = m - SD.cylinder(W3(p, y0 - 1), W3(p, y1 + 1), 2.45)
+    return m
+
+
+def _foot(x):
+    m = SD.box((x - 3.6, FOOT_Y[0] - 3.6, DESK), (x + 3.6, FOOT_Y[1] + 3.6, DESK + LT))
+    for k in range(7):
+        y = FOOT_Y[0] + k * STUD
+        m = m - SD.cylinder((x, y, DESK - 1), (x, y, DESK + LT + 1), 2.45)
+    return m
+
+
+def solids3d(phi=PHI_FIG):
+    p1, p9 = lever_ends(phi)
+    out = [("틀", SD.frame(FRAME)), ("레버(9칸 빔)", _beam(p1, p9, 9, *Y_LEVER)), ("홈 캠 원판", disc_at(phi)),
+           ("홈 속 핀", SD.cylinder(W3(p1, PIN_Y[0]), W3(p1, PIN_Y[1]), 2.4)),
+           ("받침점 핀", SD.cylinder(W3(P_PIV, Y_LEVER[0]), W3(P_PIV, LT), 2.4)),
+           ("원판 축", SD.axle(W3(C_DISC, AX6[0]), W3(C_DISC, AX6[1]))),
+           ("반 부시", SD.tube(W3(C_DISC, Y_HB[0]), W3(C_DISC, Y_HB[1]), 3.6)),
+           ("뒤 부시", SD.tube(W3(C_DISC, Y_LEVER[0]), W3(C_DISC, Y_LEVER[1]), BUSH_R)),
+           ("앞 부시", SD.tube(W3(C_DISC, Y_BUSH_F[0]), W3(C_DISC, Y_BUSH_F[1]), BUSH_R)),
+           ("12이 기어", SD.tube(W3(C_DISC, Y_GEAR[0]), W3(C_DISC, Y_GEAR[1]), 12 / 2 - 1.25))]
+    for x in FOOT_X:
+        out += [(f"발 빔 x{x:.0f}", _foot(x)), (f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, DESK), (x, FOOT_YC, DESK + 2 * LT), 2.4))]
+    return out
+
+
+ALLOWED = {frozenset(("원판 축", "홈 캠 원판"))}     # 축이 원판의 십자 구멍에 들어감
+
+
+def overlaps3d():
+    bad, worst, n = [], 0.0, 0
+    for phi in (0.0, 90.0, 180.0, 270.0):
+        sol = solids3d(phi)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, ma = sol[i]
+                b, mb = sol[j]
+                if frozenset((a, b)) in ALLOWED:
+                    continue
+                v, hit = SD.overlap(ma, mb)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b}({phi:.0f}°) {v:.2f}")
+    return bad, worst, n
+
+
 def check():
+    bad_ov, worst_ov, nov = overlaps3d()
+    # 거울 꼴 확인: 뽑은 원판을 홈이 뒤로 끼운 3D 에서, 핀 자리(앞에서 본 2D)가 홈 속에 있는가(원판 두께 가운데 높이로 자름)
+    inside = []
+    for phi in range(0, 360, 30):
+        m2 = disc_at(phi).transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]]))   # (x, y, z) → (x, z, −y): 앞에서 본 면을 높이 −y 로 자름
+        c2 = m2.slice(-(Y_DISC[1] - DEPTH / 2))
+        layer = CM._evenodd(c2.to_polygons()).buffer(0)
+        inside.append(layer.intersection(Point(*pin_xy(phi)).buffer(PIN_R, 32)).area)
+    return [
+        FRAME.check_row(inserts()),     # 틀 면을 꿰뚫는 축·핀은 그 구멍에만, 발 핀은 위아래로 뚫린 옆 구멍에만(holes.py)
+        ("뽑은 원판(홈 거울 꼴)을 홈이 뒤로 끼우면 핀이 홈 속(30°마다)", max(inside) < 1e-3, f"핀이 원판 살에 박힌 넓이 최대 {max(inside):.4f} mm²"),
+        ("레고·출력 부품끼리 겹치지 않음(원판 90°마다)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("원판 축(6칸): 반 부시 + 틀 + 부시 + 원판 + 부시 + 12이 기어", AX6[1] - AX6[0] == 6 * STUD and AX6[0] <= Y_GEAR[0],
+         f"축 y {AX6[0]:.0f} ~ {AX6[1]:.0f}, 손잡이 앞면 {Y_GEAR[0]:.0f}"),
+        ("발: 7칸 빔 둘이 틀 앞뒤로 받침", FOOT_Y[0] - 3.6 <= Y_BUSH_F[0], f"발 y {FOOT_Y[0] - 3.6:.1f} ~ {FOOT_Y[1] + 3.6:.1f} (손잡이 앞면 {Y_GEAR[0]:.0f})"),
+    ] + _check2d()
+
+
+def _check2d():
     gr = groove()
     worst_out, beam_min, rho_err = 0.0, 9e9, 0.0
     for p in np.arange(0, 360, 1.0):

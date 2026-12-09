@@ -6,7 +6,10 @@
 #   롤러 축선이 드럼 축에서 반지름 ρ 를 지나는 높이 = z0 − (K − ρ)·tan β(β = 바퀴가 드럼을 향한 자리에서 돈 각, 아래로 +).
 #   β 가 −15° ~ +15° 인 동안 드럼 각 = 30°·S(u), u = (tan β / tan 15° + 1)/2, S = 3u² − 2u³ (시작·끝 빠르기 0).
 # 레고: 7×11 틀을 눕힘(짧은 변 구멍 x = 0 … 48 이 y = 0 줄, 긴 변 구멍 y = 0 … 80 이 x = 0 줄). 드럼 축 = 짧은 변 3번 (16, 0) 세움.
-#   작은 바퀴 축은 x 방향, 왼쪽 긴 변 8·9번 (0, 56)·(0, 64)에 핀으로 세운 출력 받침의 구멍(높이 33.8)에 걸친다.
+#   작은 바퀴 축은 x 방향, 왼쪽 긴 변 7·9번 (0, 48)·(0, 64)에 핀으로 세운 출력 받침의 구멍(높이 34)에 걸친다.
+# 틀 구멍(Studio 자료 39794 로 확인): 7×11 틀은 네 변 홀수 번만 위아래로 뚫린 구멍, 짝수 번은 옆 구멍이다.
+#   전에는 받침 핀이 왼변 8번(옆으로 뚫린 구멍)에 세로로 꽂혀 있어 받침 핀 구멍을 7·9번(16 mm 사이)으로 옮겼다.
+# 좌표: 책상 z 0, 틀 윗면 z 8(레고 틀 두께 holes.THICK), 출력 부품 두께만 7.8(T).
 # 뽑기: 드럼은 세워서(홈 천장 쪽 벽은 비스듬한 곳에서 바깥으로 눕혀 45° 안쪽), 작은 바퀴는 눕혀서(핀 구멍은 물방울 꼴).
 import math
 from functools import lru_cache
@@ -14,6 +17,7 @@ from functools import lru_cache
 import manifold3d as mf
 
 import common as CM
+import holes as HOL
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -32,14 +36,23 @@ R_CORE = R_RIB - 4.1
 K = RTIP * math.cos(math.radians(30)) + RR * math.sin(math.radians(30)) + R_RIB
 HB = 36.0                 # 드럼 높이(홈이 위아래로 뚫림)
 HG = RR + 0.2             # 홈 반폭
-D = (2 * STUD, 0.0)       # 드럼 축(틀 좌표)
-Z_DRUM = T + STUD         # 부시 위 15.8
-Z0 = Z_DRUM + HB / 2      # 작은 바퀴 축 높이 33.8
+D = (2 * STUD, 0.0)       # 드럼 축(틀 좌표) = 짧은 변(아랫변) 3번
+FT = HOL.THICK            # 레고 틀 두께 8
+FRAME = HOL.Frame("frame7x11", at=(0.0, 0.0, FT / 2))   # 눕힌 7×11 틀: 책상 z 0, 윗면 z 8
+Z_DRUM = FT + STUD        # 부시 위 16
+Z0 = Z_DRUM + HB / 2      # 작은 바퀴 축 높이 34
 W = (D[0], D[1] + K)      # 작은 바퀴 가운데(x, y)
 WT = 12.0                 # 작은 바퀴 두께
 WX0 = 10.0                # 작은 바퀴 판 x 10 ~ 22
 BR_T = 10.0
-BR_PINS_Y = (7 * STUD, 8 * STUD)
+BR_PINS_Y = (6 * STUD, 8 * STUD)     # 받침 핀: 왼변 7·9번(위아래로 뚫린 구멍)
+AX7_Z = (0.0, 7 * STUD)              # 드럼 축 7칸: 책상 ~ 위 반 부시 윗면
+BUSH_Z = (FT, FT + STUD)             # 드럼 아래 부시(틀 위)
+HBT_Z = (Z_DRUM + HB, Z_DRUM + HB + 4.0)   # 드럼 위 반 부시
+GEAR_X = (-BR_T / 2 - 8.5, -BR_T / 2 - 0.5)   # 12이 기어 손잡이(받침 바깥)
+HB1_X = (WX0 - 4.0, WX0)             # 작은 바퀴 앞뒤 반 부시
+HB2_X = (WX0 + WT, WX0 + WT + 4.0)
+AX5_X = (GEAR_X[0], GEAR_X[0] + 5 * STUD)   # 작은 바퀴 축 5칸
 NE, NH = 1080, 181
 RHO_LV = np.linspace(R_CORE, R_RIB, 9)
 
@@ -222,7 +235,7 @@ def small_wheel():
 
 @lru_cache(None)
 def bracket_plan():
-    foot = box(BR_PINS_Y[0] - 5.5, T, BR_PINS_Y[1] + 5.5, T + 12.0)
+    foot = box(BR_PINS_Y[0] - 5.5, FT, BR_PINS_Y[1] + 5.5, FT + 12.0)
     top = Point(W[1], Z0).buffer(7.0, 64)
     return unary_union([foot, top]).convex_hull.difference(P.round_hole(W[1], Z0))
 
@@ -237,15 +250,99 @@ def bracket_use():
     m = CM.cross_section(bracket_plan()).extrude(BR_T).translate((0, 0, -BR_T / 2))
     m = m.transform(CM.mat([[0, 0, 1], [1, 0, 0], [0, 1, 0]]))
     for py in BR_PINS_Y:
-        m = m - CM.cross_section(_teardrop_x(py, P.PIN_D / 2)).extrude(8.3).translate((0, 0, T - 0.01))
+        m = m - CM.cross_section(_teardrop_x(py, P.PIN_D / 2)).extrude(8.3).translate((0, 0, FT - 0.01))
     return m
+
+
+# ── 조립 자리(틀 좌표: 책상 z 0, 틀 윗면 z 8) — 겹침 검사·단계 그림이 같이 씀 ──
+def drum_at(psi=0.0, m=None):
+    """드럼(뽑는 자세 = 조립 자세, 바닥이 아래)을 ψ 돌려 드럼 축 위 부시 위에"""
+    return (drum() if m is None else m).rotate((0, 0, psi)).translate((D[0], D[1], Z_DRUM))
+
+
+def wheel_rot(theta):
+    """작은 바퀴 제 좌표(판 z, 핀 구멍 k 는 +y 를 45k° 돌린 쪽) → 틀 좌표 돌림(행). 롤러 j 가 β = θ + 45j 쪽 (0, −cos β, −sin β)"""
+    t = math.radians(theta)
+    return [[0, 0, 1], [-math.sin(t), -math.cos(t), 0], [math.cos(t), -math.sin(t), 0]]
+
+
+def wheel_at(theta=0.0, m=None):
+    return (small_wheel() if m is None else m).transform(CM.mat(wheel_rot(theta), (WX0, W[1], Z0)))
+
+
+def roller_dir(theta, j):
+    b = math.radians(theta + 45.0 * j)
+    return np.array([0.0, -math.cos(b), -math.sin(b)])
+
+
+def roller_center(theta, j):
+    """롤러 핀 가운데(반은 바퀴 속, 반은 밖) — 바퀴 겉 RW 자리"""
+    return np.array([W[0], W[1], Z0]) + RW * roller_dir(theta, j)
+
+
+def bracket_at():
+    return bracket_use()          # 이미 조립 자리(x −5 ~ 5, 바닥 = 틀 윗면)
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("드럼 7칸 축", ("아랫변", 3), "z"), ("받침 핀 앞", ("왼변", 7), "z"), ("받침 핀 뒤", ("왼변", 9), "z")]
+
+
+THETA_SHOW = 0.0              # 그림·겹침 검사 자세: 롤러 하나가 드럼 쪽을 똑바로 봄(홈 비스듬한 가운데)
+
+
+def psi_show():
+    return dict(simulate())[THETA_SHOW]
+
+
+def solids_list(theta=THETA_SHOW, psi=None):
+    import solids as SD
+    psi = psi_show() if psi is None else psi
+    x0 = W[1]
+    out = [("틀", SD.frame(FRAME)),
+           ("7칸 축", SD.axle((D[0], D[1], AX7_Z[0]), (D[0], D[1], AX7_Z[1]))),
+           ("부시", SD.tube((D[0], D[1], BUSH_Z[0]), (D[0], D[1], BUSH_Z[1]), 3.6)),
+           ("드럼", drum_at(psi)),
+           ("위 반 부시", SD.tube((D[0], D[1], HBT_Z[0]), (D[0], D[1], HBT_Z[1]), 3.6)),
+           ("받침", bracket_at())]
+    out += [(f"받침 핀 y{y:.0f}", SD.cylinder((0, y, 0.0), (0, y, 2 * T), 2.4)) for y in BR_PINS_Y]
+    out += [("5칸 축", SD.axle((AX5_X[0], x0, Z0), (AX5_X[1], x0, Z0))),
+            ("12이 기어", SD.tube((GEAR_X[0], x0, Z0), (GEAR_X[1], x0, Z0), 4.75)),
+            ("반 부시 1", SD.tube((HB1_X[0], x0, Z0), (HB1_X[1], x0, Z0), 3.6)),
+            ("작은 바퀴", wheel_at(theta)),
+            ("반 부시 2", SD.tube((HB2_X[0], x0, Z0), (HB2_X[1], x0, Z0), 3.6))]
+    for j in range(NROL):
+        c, d = roller_center(theta, j), roller_dir(theta, j)
+        out.append((f"롤러 {j}", SD.cylinder(c - d * T, c + d * T, 2.4)))
+    return out
+
+
+# 축이 십자 구멍(둥근 원기둥으로 어림한 축 ↔ 십자 구멍 모서리)을 지나는 짝
+ALLOWED = {("7칸 축", "드럼"), ("5칸 축", "작은 바퀴")}
+
+
+def overlaps(theta=THETA_SHOW):
+    import solids as SD
+    sol = solids_list(theta)
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, b = sol[i][0], sol[j][0]
+            if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                continue
+            v, hit = SD.overlap(sol[i][1], sol[j][1])
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, len(sol)
 
 
 PARTS = [
     dict(file="364-drum.stl", label="비스듬한 홈 큰 바퀴(드럼, 홈 12)", count=1, make=drum, probe=None),
     dict(file="364-small-wheel.stl", label="작은 바퀴(핀 구멍 8개)", count=1, make=small_wheel, probe=None),
     dict(file="364-bracket.stl", label="작은 바퀴 축 받침", count=1,
-         make=lambda: bracket_use().translate((BR_T / 2, -BR_PINS_Y[0], -T)).rotate((0, -90, 0)), probe=[]),
+         make=lambda: bracket_use().translate((BR_T / 2, -BR_PINS_Y[0], -FT)).rotate((0, -90, 0)), probe=[]),
 ]
 
 GUIDE = dict(
@@ -255,10 +352,10 @@ GUIDE = dict(
     lego=[("frame7x11", 1, "받침(눕힘)"), ("axle7", 1, "드럼 축"), ("bush", 1), ("half_bush", 3), ("axle5", 1, "작은 바퀴 축"),
           ("pin", 10, "롤러 8 + 받침 2"), ("gear12", 1, "손잡이")],
     steps=[
-        "7×11 틀(자홍)을 눕혀요. 짧은 변 구멍을 왼쪽부터 1~7번, 왼쪽 긴 변 구멍을 짧은 변 쪽부터 1~11번이라고 해요.",
-        "7칸 축(노랑)을 짧은 변 3번에 위에서 꽂고 부시 → 드럼(표시 구멍이 위) → 반 부시 순으로 끼워요.",
+        "7×11 틀(자홍)을 눕혀요. 짧은 변(앞) 구멍을 왼쪽부터 1~7번, 왼쪽 긴 변 구멍을 앞쪽부터 1~11번이라고 해요. 홀수 번만 위아래로 뚫린 구멍이에요.",
+        "7칸 축(노랑)을 짧은 변 3번(위아래로 뚫린 구멍)에 꽂아 아래 끝이 책상에 닿게 하고, 부시 → 드럼(표시 구멍이 위) → 반 부시 순으로 끼워요.",
         "작은 바퀴의 핀 구멍 8개에 검정 핀을 깃까지 꽂아 롤러를 만들어요.",
-        "받침을 왼쪽 긴 변 8·9번에 아래에서 검정 핀 2개로 세워요. 5칸 축(연회색)을 틀 밖에서 12이 기어(손잡이) → 받침 → 반 부시 → 작은 바퀴 → 반 부시 순으로 꿰어요.",
+        "왼쪽 긴 변 7번·9번(위아래로 뚫린 구멍)에 검정 핀 2개를 아래에서 꽂고 받침을 끼워 세워요. 5칸 축(연회색)을 틀 밖에서 12이 기어(손잡이) → 받침 → 반 부시 → 작은 바퀴 → 반 부시 순으로 꿰어요.",
         "손잡이를 롤러가 드럼 쪽에서 아래로 내려가는 방향으로 돌리며, 드럼이 한 칸 돌고 쉬는 것을 봐요.",
     ],
     ask=["작은 바퀴를 한 바퀴 돌리면 드럼은 몇 칸(몇 도) 돌까요? 드럼이 한 바퀴 돌려면 작은 바퀴는 몇 바퀴 돌아야 할까요?",
@@ -319,17 +416,37 @@ def check():
     gap_hub = (K - R_RIB) - RW
     tip_depth = RTIP - (K - R_RIB)
     gdepth = R_RIB - R_CORE
-    low = Z0 - RTIP - Z_DRUM * 0
+    # 롤러가 틀 윗면보다 내려가는 동안 틀 안 빈칸(x 4~44, y 4~76) 안에 있나
+    low_ok, low_y = True, []
+    for b in np.linspace(-180, 180, 721):
+        pts = roller_pts(b)                      # 롤러 겉면 점들(β 는 아래로 +)
+        lo = pts[pts[:, 2] < FT]
+        if len(lo):
+            low_y += [float(lo[:, 1].min()), float(lo[:, 1].max())]
+            low_ok &= bool((lo[:, 1] > 4.0).all() and (lo[:, 1] < 76.0).all() and (lo[:, 0] > 4.0).all() and (lo[:, 0] < 44.0).all())
     wall_br = min(BR_T / 2 - P.PIN_D / 2, min_wall(bracket_plan()))
     hub_wall = min(17 - 5.0 - 2.75, R_CORE - 17 - 5.0)
+    bad_ov, worst_ov, nsol = overlaps()
+    ax5_need = (HB2_X[1] - GEAR_X[0], GEAR_X[1] <= -BR_T / 2, HB1_X[0] >= BR_T / 2)
     return [
+        FRAME.check_row(inserts()),     # 세로로 꽂는 축·핀은 위아래로 뚫린 구멍에만(holes.py)
+        ("레고·출력 부품끼리 겹치지 않음(입체)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"입체 {nsol}개 짝마다 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼, 롤러 하나는 홈 속)"),
+        ("7칸 축: 틀 + 부시 + 드럼 + 반 부시", abs(AX7_Z[1] - AX7_Z[0] - 7 * STUD) < 1e-9 and abs(HBT_Z[1] - AX7_Z[1]) < 1e-9 and AX7_Z[0] >= 0,
+         f"축 z {AX7_Z[0]:.0f}(책상) ~ {AX7_Z[1]:.0f} = 틀 {FT:.0f} + 부시 {STUD:.0f} + 드럼 {HB:.0f} + 반 부시 4"),
+        ("5칸 축: 12이 기어 + 받침 + 반 부시 + 작은 바퀴 + 반 부시", ax5_need[0] <= 5 * STUD and ax5_need[1] and ax5_need[2],
+         f"기어 바깥 ~ 반 부시 끝 {ax5_need[0]:.1f} ≤ 40 mm, 받침(x ±{BR_T / 2:.0f}) 양쪽에 기어·반 부시"),
+        ("받침 핀 2칸 = 틀 8 + 받침 바닥 구멍(깊이 8.3)", 2 * STUD - FT <= 8.3, f"핀 16 mm, 받침 속 {2 * STUD - FT:.0f} mm"),
+        ("손잡이(12이 기어)가 틀·책상에 안 닿음", GEAR_X[1] < -4.0 and Z0 - 7.0 > FT,
+         f"기어 x {GEAR_X[0]:.1f}~{GEAR_X[1]:.1f}(틀 바깥 x −4), 기어 아래 끝 z {Z0 - 7.0:.0f}"),
         ("작은 바퀴 45°(롤러 한 개) 마다 드럼이 도는 각", all(abs(a - PS) < 0.4 for a in adv), " / ".join(f"{a:.2f}°" for a in adv) + f" (한 칸 {PS:.0f}°, 작은 바퀴 1바퀴에 드럼 {8 * PS:.0f}°)"),
         ("쉬는 구간(작은 바퀴 각으로)", all(12.0 <= s <= 18.0 for s in still), " / ".join(f"{s:.1f}°" for s in still) + " (설계표: 30° 밀고 15° 쉼)"),
         ("쉬는 동안 드럼이 잠김(양쪽으로 돌릴 수 있는 각의 합, 한 칸 30° 에 견줘)", max(plays) < 2.5, f"{min(plays):.2f} ~ {max(plays):.2f}°(롤러와 홈 벽 틈 {HG - RR:.2f} mm)"),
         ("롤러가 드럼에 들어가는 깊이 < 홈 깊이", tip_depth < gdepth - 0.5, f"{tip_depth:.2f} < {gdepth:.1f} mm (β = 0 에서), β = ±30° 에서 롤러 끝 모서리가 돌기 끝에 닿음"),
         ("작은 바퀴 판 ~ 드럼 돌기", gap_hub >= 2.0, f"{gap_hub:.1f} mm"),
         ("드럼 지지대 없이 뽑힘: 아래를 보는 홈 벽의 가장 큰 기울기(세운 벽에서)", ov_ang <= 45.0, f"{ov_ang:.1f}° (눕히지 않으면 {ov_raw:.1f}°)"),
-        ("롤러가 틀·책상에 닿지 않음", Z0 - RTIP > 0.5 and Z0 - RTIP > T - 7.8, f"가장 낮은 롤러 끝 높이 {Z0 - RTIP:.1f} mm(틀 안 빈칸 위)"),
+        ("롤러가 틀·책상에 닿지 않음", Z0 - RTIP > 0.5 and low_ok,
+         f"가장 낮은 롤러 끝 높이 {Z0 - RTIP:.1f} mm, 틀 윗면 아래로 내려가는 동안 y {min(low_y):.1f}~{max(low_y):.1f}(틀 안 빈칸 4~76)"),
         ("살 두께: 작은 바퀴 핀 구멍 둘레 / 받침 / 드럼 가운데", min(wall_sw, wall_br, hub_wall) >= 2.0, f"{wall_sw:.2f} / {wall_br:.2f} / {hub_wall:.2f} mm"),
         ("두 축은 직각, 같은 높이에서 엇갈림(K = 축 사이)", True, f"K = {K:.2f} mm, 드럼 가운데 높이 {Z0:.1f} = 작은 바퀴 축 높이"),
     ]
@@ -357,8 +474,8 @@ def _unrolled(rho):
 
 def _side(f, theta, psi):
     """틀 밖(−x)에서 본 모습: 가로 = y, 세로 = 높이"""
-    f.lego(box(-3.6, 0, 83.6, T), "frame7x11", 0.6, 0.8)
-    f.lego(box(-3.6, T, 3.6, T + STUD), "bush", 0.9, 0.8)
+    f.lego(box(-3.6, 0, 83.6, FT), "frame7x11", 0.6, 0.8)
+    f.lego(box(-3.6, FT, 3.6, FT + STUD), "bush", 0.9, 0.8)
     f.printed(box(-R_RIB, Z_DRUM, R_RIB, Z_DRUM + HB), 0.55)
     f.path(box(-R_CORE, Z_DRUM, R_CORE, Z_DRUM + HB), "none", LC.PRINT_STROKE, 0.8, dash="3 2")
     f.lego(box(-2.4, 0, 2.4, 7 * STUD), "axle7", 0.9, 0.8)
@@ -401,7 +518,7 @@ def draw():
     sim = simulate()
     psi = dict(sim)
     f = Fig(900, 1000)
-    f.text(20, 32, "364 조립 — 7×11 틀(눕힘) 짧은 변 3번 = 드럼 축, 왼쪽 긴 변 8·9번 = 받침(작은 바퀴 축)", "h", "start", px=True)
+    f.text(20, 32, "364 조립 — 7×11 틀(눕힘) 짧은 변 3번 = 드럼 축, 왼쪽 긴 변 7·9번 = 받침(작은 바퀴 축)", "h", "start", px=True)
     f.at(150, 440, 3.3)
     fr, bot, left, right, top = frame(7, 11, 0, 0)
     f.lego(fr, "frame7x11", 0.5, 0.9, dash="4 2")
@@ -410,11 +527,11 @@ def draw():
     f.printed(box(WX0, W[1] - RW, WX0 + WT, W[1] + RW), 0.95, "hp2")
     f.lego(box(D[0] - RR, W[1] - RTIP, D[0] + RR, W[1] - RW), "pin", 0.95)
     f.lego(box(D[0] - RR, W[1] + RW, D[0] + RR, W[1] + RTIP), "pin", 0.95)
-    f.lego(box(-13, W[1] - 2.4, WX0 + WT + 4, W[1] + 2.4), "axle5", 0.9, 0.8)
-    f.lego(box(-12.8, W[1] - 7, -5, W[1] + 7), "gear12", 0.9)
+    f.lego(box(AX5_X[0], W[1] - 2.4, AX5_X[1], W[1] + 2.4), "axle5", 0.9, 0.8)
+    f.lego(box(GEAR_X[0], W[1] - 7, GEAR_X[1], W[1] + 7), "gear12", 0.9)
     f.axle(*D, 0, key="axle7")
     hole_numbers(f, bot, dy=-6.5)
-    for i in (7, 8):
+    for i in (6, 8):
         hole_tag(f, *left[i], f"{i + 1}번", dx=-11, dy=-1.5)
     f.label(D[0] + R_RIB * 0.7, R_RIB * 0.7, 54, 40, "드럼(홈 12)", "start", cls="s")
     f.label(WX0 + WT, W[1] + 10, 54, 74, "작은 바퀴 + 롤러 8", "start", cls="s")
@@ -428,7 +545,7 @@ def draw():
     f.text(f.xy(40, 0)[0], f.xy(0, -12)[1], "틀 밖(왼쪽)에서 본 모습 — 롤러가 드럼 쪽에서 아래로", "s", px=True)
     y = notes(f, 630, [
         "1) 7×11 틀을 눕혀요.  2) 짧은 변 3번에 7칸 축 → 부시 → 드럼 → 반 부시.",
-        "3) 작은 바퀴 핀 구멍 8개에 검정 핀(롤러).  4) 받침을 왼쪽 긴 변 8·9번에 핀 2개로 세워요.",
+        "3) 작은 바퀴 핀 구멍 8개에 검정 핀(롤러).  4) 받침을 왼쪽 긴 변 7·9번에 핀 2개로 세워요.",
         "5) 5칸 축: 틀 밖 12이 기어 손잡이 → 받침 → 반 부시 → 작은 바퀴 → 반 부시. 롤러가 드럼 쪽에서 아래로 가게 돌려요.",
         "작은 바퀴 45°(롤러 하나) 동안 드럼은 30° 돌고 쉬어요 — 작은 바퀴 1바퀴에 드럼 240°(2/3 바퀴).",
     ])

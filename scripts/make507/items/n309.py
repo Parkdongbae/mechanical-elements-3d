@@ -3,8 +3,12 @@
 # 진자가 오른쪽으로 가면 막대 옆면이 A 팔의 포크 핀 P 를 밀어 A 를 더 들어 바퀴를 풀고, 풀린 바퀴는 반 칸(15°) 돌며
 # 이로 B 를 들어 올리고 B 에 걸린다. 진자가 돌아올 때 A 는 진자에 얹혀 쉼 핀까지 함께 내려가며 무게로 진자를 민다.
 # 설계표: docs/mm507-sheets/309.md (진자 각만 시간표, 팔 각·바퀴 각은 닿는 데서 구함)
-# 받침: 11×15 틀을 세우고 가운데에 15칸 빔 기둥. 진자 축 S = 윗변 6번(= 기둥 15번), 두 팔 축 = 윗변 5번·7번,
-#   쉼 핀 = 기둥 14번, 바퀴 축 = 기둥 7번. 바퀴는 뒤의 901 큰 도르래에 감은 끈을 고무줄이 당겨 늘 시계 방향으로 돌리려 한다.
+# 받침: 11×15 틀을 세움. 두 팔 축 = 윗변 5번·7번(앞뒤 구멍). 틀 구멍(Studio 자료 39790)은 네 변 홀수 번만 틀 면에 수직이라
+#   전의 가운데 15칸 빔 기둥(아랫변 6번 핀·윗변 6번 진자 축)과 윗변 2번(고무줄 핀)을 쓸 수 없다. 그래서 기둥 대신
+#   T 빔(가로대 양 끝을 두 팔 축이 꿰어 틀 앞에 붙듦): 가로대 가운데 구멍 = 진자 축 S, 기둥 가운데 구멍 = 쉼 핀,
+#   11칸 빔(왼변·오른변 7번 핀): 6번 구멍 = 바퀴 축. S·팔 축·쉼 핀·바퀴 축 자리는 전과 똑같다. 고무줄 핀은 윗변 3번,
+#   발은 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂고 7칸 빔 두 개를 앞뒤로 눕혀 단다.
+#   바퀴는 뒤의 901 큰 도르래에 감은 끈을 고무줄이 당겨 늘 시계 방향으로 돌리려 한다.
 # 계산(모든 중력 탈진기 공통 방식): 진자 각 ψ(t) = 8°·sin(πt). 매 순간 (1) 진자가 핀을 밀면 팔을 그만큼 들고, 아니면 팔은 무게로
 #   닿는 데까지 내려간다. (2) 바퀴는 닿을 때까지 돈다 — 바퀴가 팔에 닿으면 조금 돌 때 팔이 조금만 들리면(비탈) 팔을 밀어 올리며 돌고,
 #   팔을 아무리 돌려도 비켜나지 않으면(팔 축 중심 원호 = 잠금) 멈춘다. 모두 다각형 겹침(shapely)으로 구한다.
@@ -15,6 +19,7 @@ import shapely
 from shapely import affinity
 
 import common as CM
+import holes as HOL
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -22,10 +27,13 @@ NO = 309
 NAME = "머지 중력 탈진기"
 
 # ── 자리(그림 좌표: 틀 왼쪽 아래 구멍이 0,0, mm) ──
-O = (40.0, 48.0)            # 바퀴 축(기둥 7번)
-S = (40.0, 112.0)           # 진자 축(윗변 6번)
+O = (40.0, 48.0)            # 바퀴 축(11칸 빔 6번, 왼변·오른변 7번 줄)
+S = (40.0, 112.0)           # 진자 축(T 빔 가로대 가운데 구멍, 윗변 6번 앞)
 CB, CA = (32.0, 112.0), (48.0, 112.0)   # B 팔 축(윗변 5번), A 팔 축(윗변 7번)
-REST = (40.0, 104.0)        # 쉼 핀(기둥 14번)
+REST = (40.0, 104.0)        # 쉼 핀(T 빔 기둥 가운데 구멍)
+TB_XY = S                   # T 빔 가로대 가운데
+BAND_PIN, BAND_N = (16.0, 112.0), 3      # 고무줄 핀 = 윗변 3번(앞뒤 구멍)
+BEAM_ROW = 7                # 11칸 빔을 거는 왼변·오른변 구멍
 PIN_R = 2.4                 # 레고 핀 반지름
 Z = 12
 PITCH = 360.0 / Z           # 30°
@@ -362,15 +370,16 @@ GUIDE = dict(
                "팔 축을 중심으로 한 둥근 면에 걸려 바퀴가 멈춰요. 진자가 한쪽으로 가면 막대가 그 팔의 핀을 밀어 팔을 더 들고, 그러면 바퀴가 풀려 반 칸 돌며 "
                "반대쪽 팔을 들어 올리고 걸려요. 진자가 돌아올 때 들려 있던 팔은 진자에 얹혀 함께 내려가며 제 무게로 진자를 밀어 줘요. "
                "그래서 진자가 받는 힘은 바퀴의 힘이 아니라 늘 같은 팔의 무게예요."),
-    lego=[("frame11x15", 1, "세운 받침"), ("beam15", 1, "가운데 기둥"), ("axle4", 3, "바퀴 축·두 팔 축"), ("axle5", 1, "진자 축"),
-          ("bush", 6), ("pin", 5, "기둥 아래·쉼 핀·고무줄 걸이·포크 핀 2"), ("beam7", 1, "진자"), ("band_yellow", 1, "바퀴를 돌리는 힘")],
+    lego=[("frame11x15", 1, "세운 받침"), ("tbeam_dark", 1, "진자 축·쉼 핀 받침"), ("beam11", 1, "바퀴 축 가로 빔"),
+          ("axle4", 2, "바퀴 축·진자 축"), ("axle5", 2, "두 팔 축"), ("bush", 6),
+          ("pin", 8, "가로 빔 2·쉼 핀·고무줄 걸이·포크 핀 2·발 2"), ("beam7", 3, "진자 1·발 2"), ("band_yellow", 1, "바퀴를 돌리는 힘")],
     buy=[("50 g 고리 추", "1개(진자 추)"), ("끈", "30 cm")],
     steps=[
-        "11×15 틀(하늘색)을 긴 변이 세로가 되게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~11번이에요. 15칸 빔(검정)을 틀 앞 가운데에 세로로 대고 1번 구멍을 아랫변 6번에 핀(검정)으로 꽂아요. 빔 구멍은 아래부터 1~15번.",
-        "4칸 축(검정)을 뒤에서 부시(연회색) → 901 큰 도르래(틀 안 빈칸) → 기둥 7번 → 탈진 바퀴 차례로 꽂아요. 바퀴는 이끝이 시계 방향으로 앞서게 끼워요. 기둥 14번 구멍에 핀(검정)을 앞으로 꽂아 쉼 핀으로 써요.",
-        "4칸 축을 뒤에서 틀 윗변 7번 → 부시 → A 추 팔(둥근 구멍) → 부시 차례로 꽂아요. B 추 팔은 윗변 5번에 똑같이. 두 팔의 다리 아래 둥근 구멍에 핀(검정)을 앞으로 꽂아요(포크 핀 P·Q). 두 팔의 안쪽 혹이 쉼 핀에 얹혀요.",
-        "5칸 축(연회색)을 뒤에서 틀 윗변 6번 → 기둥 15번 → (빈칸) → 7칸 빔(하늘색) 1번 구멍 → 부시 차례로 꽂아 진자를 매달아요. 7칸 빔이 두 포크 핀 사이로 지나요. 7번 구멍에 50 g 추를 걸어요.",
-        "끈을 도르래에 묶어 앞에서 볼 때 반시계로 3바퀴 감고(끈이 도르래 왼쪽에서 위로), 끝을 노랑 고무줄에 묶어 윗변 2번 구멍에 뒤로 꽂은 핀에 걸어요. 진자를 흔들어 팔이 이에 들렸다가, 진자에 얹혀 함께 내려가는 것을 봐요.",
+        "11×15 틀(하늘색)을 긴 변이 세로가 되게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~11번, 왼변·오른변은 아래부터 1~15번(홀수 번은 앞뒤로, 짝수 번은 옆으로 뚫린 구멍). 아랫변 2번·10번에 핀(검정)을 아래로 꽂아 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 발로 달아요. 11칸 빔(자홍)을 틀 앞에 가로로 대고 1번·11번 구멍을 왼변·오른변 7번에 핀으로 꽂아요.",
+        "4칸 축(검정)을 뒤에서 부시(연회색) → 901 큰 도르래(틀 안 빈칸) → 가로 빔 6번 → 탈진 바퀴 차례로 꽂아요. 바퀴는 이끝이 시계 방향으로 앞서게 끼워요.",
+        "T 빔(검정)을 기둥이 아래로 가게 틀 앞 윗변 5·6·7번에 대요. 5칸 축(연회색)을 뒤에서 부시 → 틀 윗변 7번 → T 빔 가로대 오른끝 → A 추 팔(둥근 구멍) → 부시 차례로 꽂아요. B 추 팔은 윗변 5번에 똑같이. T 빔 기둥 가운데 구멍에 핀(검정)을 앞으로 꽂아 쉼 핀으로 쓰고, 두 팔 다리 아래 둥근 구멍에 핀을 앞으로 꽂아요(포크 핀 P·Q). 두 팔의 안쪽 혹이 쉼 핀에 얹혀요.",
+        "7칸 빔(하늘색) 1번 구멍에 4칸 축을 꿰어 T 빔 가로대 가운데 구멍에 앞에서 끝까지 꽂고(빔과 T 빔 사이는 팔 허브 자리로 비워 둠), 축 앞 끝에 부시를 끼워 진자를 매달아요. 7칸 빔이 두 포크 핀 사이로 지나요. 7번 구멍에 50 g 추를 걸어요.",
+        "끈을 도르래에 묶어 앞에서 볼 때 반시계로 3바퀴 감고(끈이 도르래 왼쪽에서 위로), 끝을 노랑 고무줄에 묶어 윗변 3번 구멍에 앞에서 꽂아 뒤로 나온 핀에 걸어요. 진자를 흔들어 팔이 이에 들렸다가, 진자에 얹혀 함께 내려가는 것을 봐요.",
     ],
     ask=["바퀴를 돌리는 고무줄을 세게 당겨도 진자가 받는 힘은 왜 거의 같을까요? 진자를 미는 것이 무엇인지 생각해 봐요.",
          "팔이 진자에 얹혀 내려갈 때와, 진자가 팔을 들어 올릴 때 진자는 각각 힘을 얻나요, 잃나요? 둘의 높이를 견줘 봐요."],
@@ -378,37 +387,245 @@ GUIDE = dict(
     common=["901"],
     simplify=["책의 판화는 이가 30개쯤이에요. 팔레트가 이 사이에 들어가도 지나간 이와 부딪히지 않게 12개로 줄였어요(반 칸 15°).",
               "책의 태엽 대신 바퀴 뒤 901 큰 도르래에 감은 끈을 고무줄이 당겨 바퀴를 돌려요.",
-              "판화에 없는 진자·쉼 핀을 더했어요. 진자는 두 팔 축 사이 구멍에 매달고, 포크 핀은 막대 옆 위쪽(팔 축 16 mm 아래)에 두었어요.",
+              "판화에 없는 진자·쉼 핀을 더했어요. 진자는 두 팔 축 사이(T 빔 가로대 가운데 구멍)에 매달고, 포크 핀은 막대 옆 위쪽(팔 축 16 mm 아래)에 두었어요.",
+              "틀 윗변 6번은 옆으로 뚫린 구멍이라 축을 앞뒤로 꽂을 수 없어요. 그래서 두 팔 축이 꿰어 붙드는 T 빔에 진자 축과 쉼 핀을 달고, 바퀴 축은 가로로 건 11칸 빔에 달았어요.",
               "책의 팔은 금속에 둥근 추를 달았지만, 여기서는 팔에 둥근 혹을 함께 뽑아 추로 써요(가벼우니 고무줄을 너무 세게 당기지 않아요).",
               "진자 흔들림은 ±8° 로 책(±4°)보다 크게 잡았어요. 레고 구멍의 헐거움이 있어도 잠김이 넉넉하게요."],
 )
 
 
-# ═════════════ 그림 ═════════════
+# ═════════════ 조립 자리(입체·단계 그림용) ═════════════
+# 틀 좌표 mm: x 오른쪽(= 위 그림 x), y 뒤(앞 = −y), z 위(= 위 그림 y). 세운 틀 [y 0, 8], 구멍 (0, 0) = 왼쪽 아래 모서리.
+# 받침: 틀 윗변 5번·7번(앞뒤 구멍) = 두 팔 축. 그 축이 T 빔 가로대 양 끝도 꿰어 T 빔을 틀 앞에 붙든다
+#   (가로대 가운데 구멍 = 진자 축 S, 기둥 가운데 구멍 = 쉼 핀). 바퀴 축 = 왼변·오른변 7번에 건 11칸 빔의 6번.
+FRAME = HOL.Frame("frame11x15", at=(0.0, 4.0, 0.0), i="+x", j="+z")   # 세운 11×15 틀(구멍 축 y), 윗변 5번 = (32, 4, 112)
+FOOT_N = (2, 10)                    # 발 핀: 아랫변 2번·10번(위아래로 뚫린 옆 구멍)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = 4.0
+FOOT_Y = (FOOT_YC - 5 * STUD, FOOT_YC + STUD)     # 7칸 빔 끝 구멍 y −36 ~ 12 (핀이 앞에서 6번째 구멍)
+FOOT_Z = -4.0 - 4.0                 # 발 빔 가운데 z −8 (틀 아랫면 −4 바로 밑)
+DESK = -12.0                        # 책상 = 발 빔 아랫면
+Y_BB = (8.0, 16.0)                  # 뒤 부시(틀 뒤)
+Y_PUL = (0.1, 7.9)                  # 901 큰 도르래(틀 안 빈칸)
+Y_BM = (-8.0, 0.0)                  # T 빔·11칸 빔 층
+KNOT_Z = 90.0                       # 끈과 고무줄 매듭 높이
+
+
+def tbeam_plan():
+    """앞에서 본 T 빔(가로대 윗변 5·6·7번 앞, 기둥이 아래로) — 그림 좌표"""
+    x0, y0 = TB_XY
+    g = unary_union([beam(3, x0 - STUD, y0)[0], beam(3, x0, y0 - 2 * STUD, 90)[0]])
+    hs = [Point(x0 + dx, y0).buffer(2.4, 24) for dx in (-STUD, 0, STUD)] + [Point(x0, y0 - dy).buffer(2.4, 24) for dy in (STUD, 2 * STUD)]
+    return g.difference(unary_union(hs))
+
+
+def _front(m, cx, cz, y_back):
+    """평면 모양(제 x, y, 두께 z 0~)을 앞에서 보이게 세움: 제 (u, v, w) → (cx + u, y_back − w, cz + v) (돌림, 거울 아님)"""
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (cx, y_back, cz)))
+
+
+def pulley_at(phi):
+    c, s_ = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    return _front(CM.pulley("big").transform(CM.mat([[c, -s_, 0], [s_, c, 0], [0, 0, 1]])), O[0], O[1], Y_PUL[1])
+
+
+def _beam_solid(p0, p1, hole):
+    """곧은 빔(끝 구멍 p0·p1, 두 점은 한 축으로만 다름), 구멍 축 hole('y'|'z')"""
+    import solids as SD
+    p0, p1 = [float(v) for v in p0], [float(v) for v in p1]
+    k = [i for i in range(3) if abs(p0[i] - p1[i]) > 1e-9][0]
+    h = "xyz".index(hole)
+    lo, hi = list(p0), list(p0)
+    for i in range(3):
+        if i == k:
+            lo[i], hi[i] = min(p0[k], p1[k]) - 3.6, max(p0[k], p1[k]) + 3.6
+        elif i == h:
+            lo[i], hi[i] = p0[i] - 4.0, p0[i] + 4.0
+        else:
+            lo[i], hi[i] = p0[i] - 3.6, p0[i] + 3.6
+    m = SD.box(lo, hi)
+    n = int(round(abs(p1[k] - p0[k]) / STUD)) + 1
+    for j in range(n):
+        c = list(p0)
+        c[k] = min(p0[k], p1[k]) + STUD * j
+        a, b = list(c), list(c)
+        a[h], b[h] = c[h] - 5, c[h] + 5
+        m = m - SD.cylinder(a, b, 2.45, 24)
+    return m
+
+
+def _tbeam_solid():
+    """T 빔: 가로대(윗변 5·6·7번 앞), 기둥이 아래로(구멍 z 104·96), 구멍 축 y"""
+    import solids as SD
+    x0, z0 = TB_XY
+    y0, y1 = Y_BM
+    m = SD.box((x0 - STUD - 3.6, y0, z0 - 3.6), (x0 + STUD + 3.6, y1, z0 + 3.6)) + SD.box((x0 - 3.6, y0, z0 - 2 * STUD - 3.6), (x0 + 3.6, y1, z0))
+    for x, z in ((x0 - STUD, z0), (x0, z0), (x0 + STUD, z0), (x0, z0 - STUD), (x0, z0 - 2 * STUD)):
+        m = m - SD.cylinder((x, y0 - 1, z), (x, y1 + 1, z), 2.45, 24)
+    return m
+
+
+def _axle_y(x, z, y0, y1, deg=0.0):
+    """y 방향 십자 축(팔 4.8 × 1.8, 바깥 r 2.4 로 깎음) — 출력 부품 십자 구멍(4.9 × 1.9)에 맞춰 deg 만큼 돌림"""
+    import solids as SD
+    lo, hi = min(y0, y1), max(y0, y1)
+    cr = SD.box((-2.4, -0.9, 0), (2.4, 0.9, hi - lo)) + SD.box((-0.9, -2.4, 0), (0.9, 2.4, hi - lo))
+    cr = cr ^ SD.cylinder((0, 0, 0), (0, 0, hi - lo), 2.4, 32)
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return cr.transform([[c, -s, 0, x], [0, 0, -1, hi], [s, c, 0, z]])
+
+
+def _pend_solid(psi, y_mid):
+    """7칸 빔 진자(1번 구멍 = S, ψ 만큼 기움)"""
+    c, s = math.cos(math.radians(psi)), math.sin(math.radians(psi))
+    m7 = _beam_solid((0, y_mid, 0), (0, y_mid, -6 * STUD), "y")
+    return m7.transform([[c, 0, -s, S[0]], [0, 1, 0, 0], [s, 0, c, S[1]]])
+
+
+def stand_solids():
+    """받침(틀·T 빔·11칸 빔·핀·발) 입체"""
+    import solids as SD
+    out = [("틀", SD.frame(FRAME)), ("T 빔", _tbeam_solid()),
+           ("11칸 빔", _beam_solid((0, -4, O[1]), (80, -4, O[1]), "y")),
+           ("고무줄 핀", SD.cylinder((BAND_PIN[0], 0, BAND_PIN[1]), (BAND_PIN[0], 16, BAND_PIN[1]), 2.4))]
+    for x in (0.0, 80.0):
+        out.append((f"가로 빔 핀 x{x:.0f}", SD.cylinder((x, 8, O[1]), (x, -8, O[1]), 2.4)))
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, 4.0), (x, FOOT_YC, -12.0), 2.4)))
+        out.append((f"발 7칸 빔 x{x:.0f}", _beam_solid((x, FOOT_Y[0], FOOT_Z), (x, FOOT_Y[1], FOOT_Z), "z")))
+    return out
+
+
+def stand_inserts():
+    side = "왼변"
+    return [("가로 빔 1번 핀", ("왼변", BEAM_ROW), "y"), ("가로 빔 11번 핀", ("오른변", BEAM_ROW), "y"),
+            ("고무줄 핀", ("윗변", BAND_N), "y"),
+            ("발 핀 왼쪽", ("아랫변", FOOT_N[0]), "z"), ("발 핀 오른쪽", ("아랫변", FOOT_N[1]), "z")]
+
+
+def _overlap_rows(poses, solids_at):
+    bad, worst, n = [], 0.0, 0
+    for k, pose in enumerate(poses):
+        sol = solids_at(*pose)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                v = (sol[i][1] ^ sol[j][1]).volume()
+                n += 1
+                worst = max(worst, v)
+                if v > 0.5:
+                    bad.append(f"{sol[i][0]}↔{sol[j][0]}(자세 {k + 1}) {v:.2f}")
+    return ("레고·출력 부품끼리 겹치지 않음(여러 자세, 입체)", not bad,
+            "; ".join(bad[:6]) if bad else f"짝 {n}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)")
+
+
+def feet_row(front):
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
+    return ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음(앞 끝 ~ 가장 앞 부품)", f0 <= front + 4.0 and f1 >= 12.0 and FOOT_X[1] - FOOT_X[0] >= 4 * STUD
+            and FOOT_X[0] - 3.6 <= S[0] <= FOOT_X[1] + 3.6,
+            f"발 y {f0:.1f} ~ {f1:.1f}(틀 y 0 ~ 8, 가장 앞 부품 {front:.0f}), 두 발 x {FOOT_X[0]:.0f}·{FOOT_X[1]:.0f}(진자 x {S[0]:.0f})")
+
+
 def _stand(f, num=True):
+    """11×15 틀(뒤, 흐리게) + 발 + T 빔 + 11칸 빔"""
+    for x in FOOT_X:            # 발(앞에서 본 7칸 빔 끝모습, 틀 밑)
+        f.lego(box(x - 3.6, DESK, x + 3.6, DESK + STUD), "beam7", 0.35, 0.9, dash="4 2")
     fr, bot, left, right, top = frame(11, 15, 0, 0)
     f.lego(fr, "frame11x15", 0.3, 0.8, dash="4 2")
     if num:
         hole_numbers(f, top, dy=6.2)
-    g, pts = beam(15, 40, 0, 90)
-    f.lego(g, "beam15", 0.5, 0.9)
-    if num:
-        hole_numbers(f, pts, dx=-6.8, dy=-1.2, every=2)
+        hole_numbers(f, right, dx=7.0, dy=-1.2, every=2)
+    g, _ = beam(11, 0, O[1])
+    f.lego(g, "beam11", 0.45, 0.8)
+    f.lego(tbeam_plan(), "tbeam_dark", 0.55, 0.9)
+Y_PR = (-8.0, -8.0 - T)             # 바퀴·두 추 팔(출력, 두께 7.8)
+Y_B7 = (-16.0, -24.0)               # 7칸 빔(진자)
+Y_BF = (-24.0, -32.0)               # 진자 축 앞 부시
+Y_BAF = (-16.0, -24.0)              # 팔 축 앞 부시(팔 바로 앞)
+AXW_Y = (16.0, -16.0)               # 바퀴 축(4칸): 뒤 부시 ~ 바퀴 앞면(0.2 나옴)
+AXA_Y = (16.0, -24.0)               # 팔 축(5칸): 뒤 부시 ~ 앞 부시
+AXS_Y = (0.0, -32.0)                # 진자 축(4칸): T 빔 뒷면 ~ 앞 부시
 
 
+def show_pose():
+    """그림·겹침 검사 자세: 진자가 가운데(ψ 0)를 지날 때(두 번째 주기 시작) — (ψ, φ, β)"""
+    rows, _, _ = simulate()
+    r = min(rows, key=lambda q: abs(q[0] - 2.0))
+    return r[1], r[2], dict(r[3])
+
+
+def wheel_at(phi):
+    return _front(CM.layers([(rot(wheel_plan(), phi, 0, 0), 0, T)]), O[0], O[1], Y_PR[0])
+
+
+def arm_at(k, beta):
+    return _front(CM.layers([(arm_world(k, beta), 0, T)]), 0.0, 0.0, Y_PR[0])
+
+
+def fork_xz(k, beta):
+    q = rot(Point(*arm_parts(k)[4]), ARM_S[k] * beta, *ARM_C[k])
+    return q.x, q.y
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("B 팔 축(5칸 축)", ("윗변", 5), "y"), ("A 팔 축(5칸 축)", ("윗변", 7), "y")] + stand_inserts()
+
+
+def solids_at(psi, phi, betas):
+    import solids as SD
+    out = stand_solids() + [
+        ("바퀴 축", _axle_y(*O, *AXW_Y, deg=phi)),
+        ("바퀴 축 뒤 부시", SD.tube((O[0], Y_BB[0], O[1]), (O[0], Y_BB[1], O[1]), 3.6)),
+        ("901 큰 도르래", pulley_at(phi)), ("탈진 바퀴", wheel_at(phi)),
+        ("쉼 핀", SD.cylinder((REST[0], 0, REST[1]), (REST[0], -16, REST[1]), 2.4)),
+        ("진자 축", _axle_y(*S, *AXS_Y)),
+        ("진자 축 앞 부시", SD.tube((S[0], Y_BF[0], S[1]), (S[0], Y_BF[1], S[1]), 3.6)),
+        ("7칸 빔(진자)", _pend_solid(psi, sum(Y_B7) / 2))]
+    for k in ("A", "B"):
+        cx, cz = ARM_C[k]
+        out += [(f"{k} 팔 축", _axle_y(cx, cz, *AXA_Y)),
+                (f"{k} 팔 축 뒤 부시", SD.tube((cx, Y_BB[0], cz), (cx, Y_BB[1], cz), 3.6)),
+                (f"{k} 팔 축 앞 부시", SD.tube((cx, Y_BAF[0], cz), (cx, Y_BAF[1], cz), 3.6)),
+                (f"{k} 추 팔", arm_at(k, betas[k]))]
+        fx, fz = fork_xz(k, betas[k])
+        out.append((f"{k} 포크 핀", SD.cylinder((fx, Y_PR[0], fz), (fx, Y_B7[1], fz), 2.4)))
+    return out
+
+
+def stand_rows():
+    rows, _, _ = simulate()
+    sec = [r for r in rows if r[0] >= 2.0]
+    poses = [show_pose()] + [(r[1], r[2], dict(r[3])) for r in (max(sec, key=lambda q: q[1]), min(sec, key=lambda q: q[1]),
+                                                                    max(sec, key=lambda q: q[3]["A"]), max(sec, key=lambda q: q[3]["B"]))]
+    return [
+        FRAME.check_row(inserts()),
+        _overlap_rows(poses, solids_at),
+        ("바퀴 축 4칸 32 = 뒤 부시 + 도르래(틀 안) + 가로 빔 + 바퀴", abs(AXW_Y[0] - AXW_Y[1] - 4 * STUD) < 1e-9 and AXW_Y[1] <= Y_PR[1] + 0.3,
+         f"축 y {AXW_Y[0]:.0f} ~ {AXW_Y[1]:.0f}, 바퀴 앞면 {Y_PR[1]:.1f}"),
+        ("팔 축 5칸 40 = 뒤 부시 + 틀 + T 빔 + 팔 + 앞 부시(앞뒤에서 잡음)", abs(AXA_Y[0] - AXA_Y[1] - 5 * STUD) < 1e-9 and AXA_Y[0] == Y_BB[1] and AXA_Y[1] == Y_BAF[1],
+         f"축 y {AXA_Y[0]:.0f} ~ {AXA_Y[1]:.0f}"),
+        ("진자 축 4칸 32 = T 빔 + 빈칸(팔 허브 자리) + 7칸 빔 + 앞 부시", abs(AXS_Y[0] - AXS_Y[1] - 4 * STUD) < 1e-9 and AXS_Y[0] == Y_BM[1] and AXS_Y[1] == Y_BF[1],
+         f"축 y {AXS_Y[0]:.0f} ~ {AXS_Y[1]:.0f}"),
+        feet_row(min(Y_BF)),
+    ]
+
+
+
+# ═════════════ 그림 ═════════════
 def _scene(f, row, title):
     t, psi, phi, betas, _, _ = row
     _stand(f)
     ox, oy = O
     f.path(Point(ox, oy).buffer(16, 64), "none", LC.PRINT_STROKE, 1.0, dash="3 2")
-    f.polyline([(ox - 14.3, oy), (ox - 14.3, 84), (8, 112)], C["ink"], 1.0, dash="4 2")
-    f.lego(LineString([(ox - 14.3, 86), (8, 110)]).buffer(1.3), "band_yellow", 1.0, 0.6)
-    f.pin(8, 112)
+    bx, by = BAND_PIN
+    f.polyline([(ox - 14.3, oy), (ox - 14.3, KNOT_Z), (bx, by)], C["ink"], 1.0, dash="4 2")
+    f.lego(LineString([(ox - 14.3, KNOT_Z), (bx, by - 2)]).buffer(1.3), "band_yellow", 1.0, 0.6)
+    f.pin(bx, by)
     f.printed(wheel_world(phi, wheel_plan()), 0.9)
     f.axle(ox, oy, phi, key="axle4")
     for k in ("A", "B"):
         f.printed(arm_world(k, betas[k]), 1.0, "hp2" if k == "A" else "hp")
-        f.axle(*ARM_C[k], 0, key="axle4")
+        f.axle(*ARM_C[k], 0, key="axle5")
     f.pin(*REST)
     g, _ = beam(7, 0, 0, -90)
     f.lego(mv(rot(g, psi, 0, 0), *S), "beam7", 0.75, 0.9)
@@ -419,9 +636,9 @@ def _scene(f, row, title):
     f.line(bob[0], bob[1], bob[0], bob[1] - 8, "dim")
     f.path(box(bob[0] - 9, bob[1] - 40, bob[0] + 9, bob[1] - 8).buffer(2), "#9ca3af", "#374151", 1.0, op=0.7)
     f.text(bob[0], bob[1] - 26, "50 g", "n")
-    f.axle(*S, psi, key="axle5")
+    f.axle(*S, psi, key="axle4")
     X, _ = f.xy(40, 0)
-    f.text(X, f.oy + f.s * 14, title, "t", px=True)
+    f.text(X, f.oy + f.s * 22, title, "t", px=True)
 
 
 def _chart(f, x0, y0, w, h):
@@ -501,20 +718,20 @@ def draw():
     sec = [r for r in rows if r[0] >= 2.0]
     r1 = min((r for r in sec if r[5]["A"] == "pend" and r[1] > 0), key=lambda r: abs(r[1] - (AMP - 1.0)))
     r2 = min((r for r in sec if r[5]["A"] == "pend" and r[1] > 0 and r[0] > 2.5), key=lambda r: abs(r[1] - 2.0))
-    f = Fig(880, 740)
-    f.text(20, 32, f"{NO} 조립 — 앞에서 본 모습(틀은 뒤라 흐리게, 도르래는 기둥 뒤라 점선)", "h", "start", px=True)
+    f = Fig(880, 870)
+    f.text(20, 32, f"{NO} 조립 — 앞에서 본 모습(틀은 뒤라 흐리게, 도르래는 가로 빔 뒤라 점선)", "h", "start", px=True)
     f.at(85, 390, 2.45)
     _scene(f, r1, "진자가 P 를 밀어 A 를 풂 → 바퀴가 B 를 들고 걸림")
     hole_tag(f, 32, 112, "5번", dx=-7, dy=13)
     hole_tag(f, 48, 112, "7번", dx=8, dy=13)
-    hole_tag(f, 40, 48, "7번", dx=-9, dy=-7)
+    hole_tag(f, 80, 48, "7번", dx=9, dy=-9)
     f.at(510, 390, 2.45)
     _scene(f, r2, "돌아올 때: A 가 진자에 얹혀 내려가며 진자를 밂")
-    f.label(*REST, 96, 128, "쉼 핀(기둥 14번)", "start")
-    f.label(8, 112, -6, 128, "고무줄 걸이", "end")
-    y = notes(f, 450, [
-        "층(뒤 → 앞): 틀(도르래는 틀 안) → 기둥 → 바퀴·두 추 팔(같은 층) → 진자(7칸 빔). 포크 핀 P·Q 는 팔에 꽂혀 진자 층까지 나와요.",
-        f"바퀴 축 = 기둥 7번, 진자 축 = 윗변 6번, A 팔 축 = 윗변 7번, B 팔 축 = 윗변 5번. 바퀴 ~ 팔 축 {CA[1] - O[1]:.0f} mm.",
+    f.label(*REST, 70, 132, "쉼 핀(T 빔 기둥)", "start")
+    f.label(*BAND_PIN, -6, 128, "고무줄 걸이(윗변 3번)", "end")
+    y = notes(f, 480, [
+        "층(뒤 → 앞): 틀(도르래는 틀 안) → T 빔·가로 빔 → 바퀴·두 추 팔(같은 층) → 진자(7칸 빔). 포크 핀 P·Q 는 팔에 꽂혀 진자 층까지 나와요. 틀 밑에 발(7칸 빔 둘).",
+        f"바퀴 축 = 가로 빔 6번(왼변·오른변 7번 높이), 진자 축 = T 빔 가로대 가운데, A 팔 축 = 윗변 7번, B 팔 축 = 윗변 5번(두 축이 T 빔도 붙듦). 바퀴 ~ 팔 축 {CA[1] - O[1]:.0f} mm.",
         "진자가 한 번 흔들릴 때 바퀴가 반 칸(15°)씩: 드롭 " + ", ".join(f"{d['drop']:.1f}°" for d in drops) + ".",
     ])
     f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -595,6 +812,7 @@ def check():
         ("살 두께: 팔 구멍 둘레", min_wall(pa) >= 2.0 and min_wall(pb) >= 2.0, f"{min_wall(pa):.2f} / {min_wall(pb):.2f} mm"),
         ("살 두께: 팔레트 두께", WP >= 2.0, f"{WP:.1f} mm"),
         ("살 두께: 바퀴 구멍 ~ 창", min_wall(wheel_plan()) >= 2.0, f"{min_wall(wheel_plan()):.2f} mm"),
-        ("바퀴 아래 ~ 책상(틀 아래 끝)", O[1] - R + 3.6 >= 3.0, f"{O[1] - R + 3.6:.1f} mm"),
+        ("바퀴 아래 ~ 책상(발 빔 아랫면)", O[1] - R - DESK >= 3.0, f"{O[1] - R - DESK:.1f} mm"),
+        ("추 아래 ~ 책상(7칸 빔 7번 + 추 44 mm 로 봄)", S[1] - PEND_L - 44 - DESK >= 3.0, f"{S[1] - PEND_L - 44 - DESK:.1f} mm"),
     ]
-    return out
+    return stand_rows() + out

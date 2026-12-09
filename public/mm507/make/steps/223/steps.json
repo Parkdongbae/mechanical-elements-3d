@@ -1,0 +1,223 @@
+{
+ "no": 223,
+ "ldr": "223.ldr.zip",
+ "size": [
+  1200,
+  900
+ ],
+ "view": {
+  "az": 30,
+  "el": 20
+ },
+ "count": 22,
+ "nofit": [],
+ "steps": [
+  {
+   "img": "step-01.webp",
+   "text": "11×15 틀(하늘색)을 짧은 변이 아래로 가게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~11번이고, 홀수 번만 앞뒤로 뚫려 있어요. 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂아 반이 밑으로 나오게 해요.",
+   "parts": [
+    {
+     "key": "frame11x15",
+     "n": 1
+    },
+    {
+     "key": "pin",
+     "n": 2
+    }
+   ],
+   "view": null,
+   "idx": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "img": "step-02.webp",
+   "text": "7칸 빔(하늘색) 두 개를 앞뒤로 눕혀, 앞에서 여섯째 구멍을 아래로 나온 두 핀에 끼워 발로 써요. 발이 앞쪽으로 길게 나와 틀이 앞으로 넘어지지 않아요.",
+   "parts": [
+    {
+     "key": "beam7",
+     "n": 2
+    }
+   ],
+   "view": null,
+   "idx": [
+    3,
+    4
+   ]
+  },
+  {
+   "img": "step-03.webp",
+   "text": "틀 아랫변 7번과 윗변 7번 구멍(앞뒤로 뚫린 구멍)에 핀(검정)을 뒤에서 꽂아 반이 앞으로 나오게 해요.",
+   "parts": [
+    {
+     "key": "pin",
+     "n": 2
+    }
+   ],
+   "view": null,
+   "idx": [
+    5,
+    6
+   ]
+  },
+  {
+   "img": "step-04.webp",
+   "text": "15칸 빔(검정)을 세로로 대고 1번·15번 구멍을 두 핀에 끼워요. 빔 구멍은 아래부터 1~15번이에요.",
+   "parts": [
+    {
+     "key": "beam15",
+     "n": 1
+    }
+   ],
+   "view": null,
+   "idx": [
+    7
+   ]
+  },
+  {
+   "img": "step-05.webp",
+   "text": "7칸 축(노랑) 두 개를 틀 뒤 빈 곳에서 부시(연회색)에 꿰어 빔 12번 구멍(위 축)과 6번 구멍(아래 축)에 앞으로 꽂아요. 부시는 빔 뒤에 남아요. (그림은 뒤에서 본 모습)",
+   "parts": [
+    {
+     "key": "axle7",
+     "n": 2
+    },
+    {
+     "key": "bush",
+     "n": 2
+    }
+   ],
+   "view": {
+    "az": 210,
+    "el": 20
+   },
+   "idx": [
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "img": "step-06.webp",
+   "text": "주황 짝을 맨 뒤에 끼워요: 위 축에 U4, 아래 축에 L1. 모든 조각은 허브의 큰 홈이 오른쪽, 작은 홈이 위를 보게 해요(뽑을 때 바닥이던 면이 뒤).",
+   "parts": [
+    {
+     "print": "223-sector-u4.stl",
+     "label": "부채꼴 U4(주황 짝)",
+     "icon": "lego/print-223-sector-u4.svg",
+     "n": 1
+    },
+    {
+     "print": "223-sector-l1.stl",
+     "label": "부채꼴 L1(주황 짝)",
+     "icon": "lego/print-223-sector-l1.svg",
+     "n": 1
+    }
+   ],
+   "view": null,
+   "idx": [
+    12,
+    13
+   ]
+  },
+  {
+   "img": "step-07.webp",
+   "text": "초록 짝을 그 앞에 끼워요: 위 축에 U3, 아래 축에 L3.",
+   "parts": [
+    {
+     "print": "223-sector-u3.stl",
+     "label": "부채꼴 U3(초록 짝)",
+     "icon": "lego/print-223-sector-u3.svg",
+     "n": 1
+    },
+    {
+     "print": "223-sector-l3.stl",
+     "label": "부채꼴 L3(초록 짝)",
+     "icon": "lego/print-223-sector-l3.svg",
+     "n": 1
+    }
+   ],
+   "view": null,
+   "idx": [
+    14,
+    15
+   ]
+  },
+  {
+   "img": "step-08.webp",
+   "text": "파랑 짝을 그 앞에 끼워요: 위 축에 U2, 아래 축에 L2.",
+   "parts": [
+    {
+     "print": "223-sector-u2.stl",
+     "label": "부채꼴 U2(파랑 짝)",
+     "icon": "lego/print-223-sector-u2.svg",
+     "n": 1
+    },
+    {
+     "print": "223-sector-l2.stl",
+     "label": "부채꼴 L2(파랑 짝)",
+     "icon": "lego/print-223-sector-l2.svg",
+     "n": 1
+    }
+   ],
+   "view": null,
+   "idx": [
+    16,
+    17
+   ]
+  },
+  {
+   "img": "step-09.webp",
+   "text": "빨강 짝을 맨 앞에 끼워요: 위 축에 U1, 아래 축에 L4.",
+   "parts": [
+    {
+     "print": "223-sector-u1.stl",
+     "label": "부채꼴 U1(빨강 짝)",
+     "icon": "lego/print-223-sector-u1.svg",
+     "n": 1
+    },
+    {
+     "print": "223-sector-l4.stl",
+     "label": "부채꼴 L4(빨강 짝)",
+     "icon": "lego/print-223-sector-l4.svg",
+     "n": 1
+    }
+   ],
+   "view": null,
+   "idx": [
+    18,
+    19
+   ]
+  },
+  {
+   "img": "step-10.webp",
+   "text": "위 축 앞 끝에 20이 기어(황갈색) 손잡이, 아래 축 앞 끝에 부시(연회색)를 끼워요. 손잡이를 앞에서 볼 때 반시계로 고르게 돌리면 물리는 짝이 네 번 바뀌며 아래 축이 빨라졌다 느려졌다 해요.",
+   "parts": [
+    {
+     "key": "gear20",
+     "n": 1
+    },
+    {
+     "key": "bush",
+     "n": 1
+    }
+   ],
+   "view": null,
+   "idx": [
+    20,
+    21
+   ]
+  }
+ ],
+ "after": [
+  "손잡이를 앞에서 볼 때 반시계로 고르게 돌리며 아래 축이 빨라지고 느려지는 곳, 짝이 바뀌며 잠깐 서는 곳을 봐요."
+ ],
+ "warn": [],
+ "download": {
+  "bytes": 210627,
+  "cell": null
+ }
+}

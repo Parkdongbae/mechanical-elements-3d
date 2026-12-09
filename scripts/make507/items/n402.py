@@ -1,12 +1,14 @@
 # 402 거니의 쌍균형 바퀴 탈진기 — 균형 바퀴 둘이 같은 힘으로 움직이되 서로 반대로 흔들려, 갑작스러운 충격이 한 바퀴를 빠르게 하면 다른 바퀴는 늦춘다.
-# 닻(289 와 같은 정지 탈진기)에 고정된 레버 B 끝에 같은 원(닻 축 중심, 반지름 32.4) 위의 두 토막 부채꼴이 있다:
+# 닻(289 와 같은 정지 탈진기)에 고정된 레버 B 끝에 같은 원(닻 축 중심, 반지름 40) 위의 두 토막 부채꼴이 있다:
 # 안쪽에 이가 난 토막은 원 안쪽의 피니언과(같은 방향으로 돌림), 바깥에 이가 난 토막은 원 바깥의 피니언과(반대 방향으로 돌림) 맞물린다.
-# 그래서 두 균형 바퀴는 늘 반대로, 같은 크기(54 : 14 = 3.86 배)로 흔들린다. 바퀴는 한 번 오갈 때 이 하나(20°).
+# 그래서 두 균형 바퀴는 늘 반대로, 같은 크기(80 : 16 = 5 배)로 흔들린다. 바퀴는 한 번 오갈 때 이 하나(20°).
 # 설계표: docs/mm507-sheets/402.md (닻 각 = 위 균형 바퀴 각 / 7.2, 아래 균형 바퀴 = − 위, 탈진 바퀴는 289 의 접촉 계산)
 # 여기서는 레고 진자를 닻 축에 달아 흔들개로 쓰고(머리카락 태엽 대신), 균형 바퀴 둘은 피니언과 한 몸으로 뽑은 가벼운 바퀴다.
-# 받침: 289 와 같음(11×15 틀 + 가운데 15칸 빔 기둥). 닻 축 = 윗변 6번, 바퀴 축 = 기둥 7번.
-#   안쪽 피니언 축 = 윗변 9번(닻 축에서 24 mm), 바깥 피니언 축 = 왼변 14번(40.8 mm) — 24 + 8.4 = 40.8 − 8.4 = 32.4.
-# 층(뒤 → 앞): 틀(도르래) → 기둥 → 탈진 바퀴·닻 → 레버 B·피니언 → 균형 바퀴 테·진자.
+# 틀 구멍(Studio 자료 39790): 11×15 틀은 네 변 홀수 번만 틀 면에 수직(세운 틀에서 앞뒤)으로 뚫리고 짝수 번은 옆 구멍이다.
+#   그래서 틀을 그림 좌표 x −8 ~ 72 에 세워(왼쪽 아래 구멍 (−8, 0)) 닻 축 = 윗변 7번, 기둥 아래 핀 = 아랫변 7번,
+#   안쪽 피니언 축 = 윗변 11번(닻 축에서 32 mm), 바깥 피니언 축 = 윗변 1번(48 mm) — 32 + 8 = 48 − 8 = 40(모듈 1, 80이 · 16이).
+#   고무줄 걸이 핀 = 윗변 9번. 바퀴 축 = 기둥 7번. 세운 틀은 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂아 7칸 빔 발을 단다.
+# 층(뒤 → 앞, 3D y): 반 부시(틀 뒤) → 틀 [0, 8] → 기둥 [−8, 0] → 탈진 바퀴·닻 [−15.8, −8] → 레버 B·피니언 → 균형 바퀴 테·진자 → 부시.
 import math
 from functools import lru_cache
 
@@ -44,15 +46,17 @@ ARM_W = 6.0             # 닻 팔 폭
 HUB_R = 7.0
 PEND_HOLE = (0.0, -STUD)  # 진자 빔을 거는 핀 구멍(A 아래 8)
 WIN = (11.0, 27.0)      # 바퀴 창 반지름
-GM, ZS, ZP = 1.2, 54, 14             # 모듈, 부채꼴 온원 잇수, 피니언 잇수
-RS, RPN = GM * ZS / 2, GM * ZP / 2   # 부채꼴 피치 반지름 32.4, 피니언 피치 반지름 8.4
-RATIO = ZS / ZP                      # 3.857
+GM, ZS, ZP = 1.0, 80, 16             # 모듈, 부채꼴 온원 잇수, 피니언 잇수
+RS, RPN = GM * ZS / 2, GM * ZP / 2   # 부채꼴 피치 반지름 40, 피니언 피치 반지름 8
+RATIO = ZS / ZP                      # 5
 BLG = 0.12                           # 이 두께 틈(한쪽)
 ADD_P = 0.8                          # 피니언 이끝 높이(모듈 배) — 이끝이 뾰족하지 않게 줄임
-PIN_IN = (24.0, 0.0)                 # 안쪽 피니언(닻 축 A 기준) = 윗변 9번
-PIN_OUT = (-40.0, -8.0)              # 바깥 피니언 = 왼변 14번
+PIN_IN = (32.0, 0.0)                 # 안쪽 피니언(닻 축 A 기준) = 윗변 11번(오른쪽 위 모서리)
+PIN_OUT = (-48.0, 0.0)               # 바깥 피니언 = 윗변 1번(왼쪽 위 모서리)
 TH_IN = 0.0
-TH_OUT = math.degrees(math.atan2(PIN_OUT[1], PIN_OUT[0]))     # 191.3°
+TH_OUT = math.degrees(math.atan2(PIN_OUT[1], PIN_OUT[0]))     # 180°
+FR_X0 = -8.0                         # 그림 좌표에서 틀 왼쪽 아래 구멍 x
+BAND_PIN = (56.0, 112.0)             # 고무줄 걸이 핀(그림 좌표) = 윗변 9번, 틀 뒤로 나옴
 SPAN = 15.0                          # 부채꼴 반폭(도)
 BAL_R = 15.0                         # 균형 바퀴 테 바깥 반지름
 
@@ -370,9 +374,10 @@ def seg_in():
 @lru_cache(None)
 def lever_body():
     hub = unary_union([Point(0, 0).buffer(7.0, 64), Point(*PEND_HOLE).buffer(5.2, 48)]).convex_hull
-    arm_i = LineString([(0, 0), (7.0, 20.0), (29.0, 22.0), pol(RS + 4.8, TH_IN + SPAN - 3.0)]).buffer(3.5, 16)   # 안쪽 피니언 위로 돌아감
+    arm_i = LineString([(0, 0), (7.0, 20.0), (22.0, 32.0), pol(RS + 6.0, TH_IN + SPAN + 11.0), pol(RS + 4.8, TH_IN + SPAN - 3.0)]).buffer(3.5, 16)   # 안쪽 피니언 위로 크게 돌아감(진자 ±7° 에도 피니언에서 떨어짐)
     arm_o = LineString([(0, 0), pol(RS - 6.0, TH_OUT)]).buffer(3.5, 16)
-    teeth_zone = Point(0, 0).buffer(RS + 1.25 * GM + 0.6, 180).difference(Point(0, 0).buffer(RS - 1.25 * GM - 0.6, 180))
+    teeth_zone = (Point(0, 0).buffer(RS + 1.25 * GM + 0.6, 180).difference(Point(0, 0).buffer(RS - 1.25 * GM - 0.6, 180))
+                  .intersection(unary_union([_wedge(TH_IN, SPAN + 1.0), _wedge(TH_OUT, SPAN + 1.0)])))   # 이 자리만 비움(팔이 고리를 건너는 곳은 남김)
     frame_ = unary_union([hub, arm_i, arm_o]).buffer(0.5, 16).buffer(-0.5, 16).difference(teeth_zone)
     return unary_union([frame_, seg_in(), seg_out()])      # 이 사이를 메우지 않게, 다듬기는 팔에만
 
@@ -462,23 +467,23 @@ GUIDE = dict(
     principle=("균형 바퀴가 둘이고, 둘은 늘 서로 반대로 흔들려요. 닻에 붙은 레버 B 끝의 두 토막 부채꼴 가운데 안쪽에 이가 난 토막은 원 안쪽의 피니언을 같은 쪽으로, "
                "바깥에 이가 난 토막은 원 바깥의 피니언을 반대쪽으로 돌리기 때문이에요. 시계가 갑자기 흔들려 한 바퀴를 빠르게 하는 힘은 다른 바퀴를 늦추는 쪽으로 걸려 서로 줄어들어요. "
                "닻의 두 팔레트는 289 정지 탈진기처럼 바퀴 이를 번갈아 잡았다 놓아, 한 번 오갈 때 바퀴가 이 하나(20°)씩 나아가요."),
-    lego=[("frame11x15", 1, "세운 받침"), ("beam15", 1, "가운데 기둥"), ("axle6", 3, "닻 축·피니언 축 2"), ("axle4", 1, "바퀴 축"),
-          ("bush", 9), ("pin", 2, "기둥 아래·고무줄 걸이"), ("pin3", 1, "진자 고정"),
-          ("beam7", 1, "진자"), ("band_yellow", 1, "바퀴를 돌리는 힘")],
+    lego=[("frame11x15", 1, "세운 받침"), ("beam15", 1, "가운데 기둥"), ("axle7", 1, "닻 축"), ("axle6", 2, "피니언 축 2"), ("axle4", 1, "바퀴 축"),
+          ("bush", 8), ("half_bush", 3, "틀 뒤 축 멈춤"), ("pin", 4, "기둥 아래·고무줄 걸이·발 2"), ("pin3", 1, "진자 고정"),
+          ("beam7", 3, "진자 1·발 2"), ("band_yellow", 1, "바퀴를 돌리는 힘")],
     buy=[("50 g 고리 추", "1개(진자 추)"), ("끈", "30 cm")],
     steps=[
-        "11×15 틀(하늘색)을 긴 변이 세로가 되게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~11번, 왼변은 아래부터 1~15번. 15칸 빔(검정)을 틀 앞 가운데에 세로로 대고 1번 구멍을 아랫변 6번에 핀(검정)으로 꽂아요.",
+        "11×15 틀(하늘색)을 긴 변이 세로가 되게 세워요. 아랫변·윗변 구멍은 왼쪽부터 1~11번이고 홀수 번만 앞뒤로 뚫려 있어요. 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래로 꽂고 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 끼워 발로 써요. 15칸 빔(검정)을 틀 앞에 세로로 대고 1번 구멍을 아랫변 7번에 핀(검정)으로 꽂아요.",
         "4칸 축(검정)을 뒤에서 부시(연회색) → 901 큰 도르래 → 기둥 7번 → 탈진 바퀴 차례로 꽂아요(이끝이 반시계 쪽으로 앞서게).",
-        "6칸 축(빨강)을 뒤에서 틀 윗변 6번 → 기둥 15번 → 닻 A → 레버 B(십자 구멍, 안쪽 이 토막이 오른쪽) → 7칸 빔(하늘색, 1번 구멍) → 부시 차례로 꽂아요. 3칸 핀(파랑)을 7칸 빔 2번 구멍 → 레버 B → 닻의 둥근 구멍까지 꿰어 한 몸으로 묶어요.",
-        "6칸 축을 뒤에서 틀 윗변 9번 → 부시 2개 → 균형 바퀴(피니언이 뒤, 테가 앞; 피니언이 안쪽 이 토막과 맞물림) → 부시 차례로 꽂아요. 다른 균형 바퀴는 틀 왼변 14번에 똑같이 꽂아 바깥 이 토막과 맞물려요. 진자가 가운데일 때 두 바퀴의 빨간 표시(혹)가 위를 보게 맞춰요.",
-        "끈을 도르래에 묶어 시계 방향으로 3바퀴 감고(끈이 도르래 오른쪽에서 위로), 노랑 고무줄로 윗변 10번 구멍 뒤 핀에 걸어요. 7칸 빔 7번 구멍에 50 g 추를 걸고 흔들어, 두 균형 바퀴가 늘 반대로 도는 것을 봐요.",
+        "7칸 축(노랑)에 반 부시(노랑)를 끼워 뒤에서 틀 윗변 7번 → 기둥 15번 → 닻 A → 레버 B(십자 구멍, 안쪽 이 토막이 오른쪽) → 7칸 빔(하늘색, 1번 구멍) → 부시 차례로 꽂아요. 3칸 핀(파랑)을 7칸 빔 2번 구멍 → 레버 B → 닻의 둥근 구멍까지 꿰어 한 몸으로 묶어요.",
+        "6칸 축(빨강)에 반 부시를 끼워 뒤에서 틀 윗변 11번 → 부시 2개 → 균형 바퀴(피니언이 뒤, 테가 앞; 피니언이 안쪽 이 토막과 맞물림) → 부시 차례로 꽂아요. 다른 균형 바퀴는 틀 윗변 1번에 똑같이 꽂아 바깥 이 토막과 맞물려요. 진자가 가운데일 때 두 바퀴의 빨간 표시(혹)가 위를 보게 맞춰요.",
+        "윗변 9번에 핀(검정)을 앞에서 꽂아 반이 뒤로 나오게 해요. 끈을 도르래에 묶어 시계 방향으로 3바퀴 감고(끈이 도르래 오른쪽에서 위로), 노랑 고무줄로 그 핀에 걸어요. 7칸 빔 7번 구멍에 50 g 추를 걸고 흔들어, 두 균형 바퀴가 늘 반대로 도는 것을 봐요.",
     ],
     ask=["진자가 오른쪽으로 갈 때 두 균형 바퀴는 각각 어느 쪽으로 도나요? 안쪽 이 토막과 바깥 이 토막의 차이로 설명해 봐요.",
          "틀을 손으로 툭 쳐 보세요. 두 바퀴가 반대로 돌기 때문에 진자 흔들림은 어떻게 될까요?"],
     note="바퀴·닻·레버 B 는 그대로 눕혀 뽑아요. 균형 바퀴는 테를 바닥에 두면 피니언이 위에 서서 지지대가 필요 없어요(같은 파일 2개).",
     common=["901"],
     simplify=["책의 시계는 균형 바퀴가 머리카락 태엽으로 흔들리지만, 여기서는 닻 축에 단 레고 진자가 흔들개예요. 균형 바퀴 둘은 레버 B 를 따라 도는 가벼운 바퀴예요.",
-              "책은 두 부채꼴이 레버 한쪽 끝에 붙어 있지만, 레고 구멍 자리에 피니언 축을 두려고 같은 원(반지름 32.4) 위 오른쪽(안쪽 이)과 왼쪽(바깥 이)에 나눠 달았어요.",
+              "책은 두 부채꼴이 레버 한쪽 끝에 붙어 있지만, 레고 틀의 앞뒤로 뚫린 구멍에 피니언 축을 두려고 같은 원(반지름 40) 위 오른쪽(안쪽 이)과 왼쪽(바깥 이)에 나눠 달았어요.",
               f"책의 비 7.2 대신 54 : 14 = {RATIO:.2f} 로 했어요(진자 ±{AMP:.0f}° → 균형 바퀴 ±{RATIO * AMP:.0f}°). 두 바퀴의 비는 같아요.",
               "탈진 바퀴와 닻은 289 정지 탈진기와 같아요(이 18, 반 칸 10°). 책의 태엽 대신 도르래에 감은 끈을 고무줄이 당겨요."],
 )
@@ -486,7 +491,7 @@ GUIDE = dict(
 
 # ═════════════ 그림 ═════════════
 def _stand(f):
-    fr, bot, left, right, top = frame(11, 15, 0, 0)
+    fr, bot, left, right, top = frame(11, 15, FR_X0, 0)
     f.lego(fr, "frame11x15", 0.35, 0.8, dash="4 2")
     hole_numbers(f, top, dy=6.2)
     hole_numbers(f, left, dx=-6.8, dy=-1.2, every=2)
@@ -499,9 +504,9 @@ def _scene(f, psi, phi, title):
     ax, ay = AXY
     _stand(f)
     f.path(Point(ax, ay - D).buffer(16, 64), "none", LC.PRINT_STROKE, 1.0, dash="3 2")
-    f.polyline([(ax + 14.3, ay - D), (ax + 14.3, 84), (72, 112)], C["ink"], 1.0, dash="4 2")
-    f.lego(LineString([(ax + 14.3, 86), (72, 110)]).buffer(1.3), "band_yellow", 1.0, 0.6)
-    f.pin(72, 112)
+    f.polyline([(ax + 14.3, ay - D), (ax + 14.3, 84), BAND_PIN], C["ink"], 1.0, dash="4 2")
+    f.lego(LineString([(ax + 14.3, 86), (BAND_PIN[0], BAND_PIN[1] - 2)]).buffer(1.3), "band_yellow", 1.0, 0.6)
+    f.pin(*BAND_PIN)
     f.printed(mv(rot(wheel_plan(), phi), ax, ay - D), 0.9)
     f.axle(ax, ay - D, phi, key="axle4")
     f.printed(mv(rot(anchor_plan(), psi), ax, ay), 0.6, "hp2")
@@ -557,8 +562,8 @@ def draw():
     f.path(Point(0, 0).buffer(RS, 180), "none", C["blue"], 0.8, dash="4 3")
     f.label(*pol(RS + 2.5, TH_IN + SPAN - 3), 30, 34, "안쪽에 이가 난 토막", "start", "s")
     f.label(*pol(RS - 2.5, TH_OUT - SPAN + 3), -52, -28, "바깥에 이가 난 토막", "start", "s")
-    f.label(*PIN_IN, 18, -26, "안쪽 피니언 자리(윗변 9번)", "start", "s")
-    f.label(*PIN_OUT, -58, 24, "바깥 피니언 자리(왼변 14번)", "start", "s")
+    f.label(*PIN_IN, 18, -26, "안쪽 피니언 자리(윗변 11번)", "start", "s")
+    f.label(*PIN_OUT, -58, 24, "바깥 피니언 자리(윗변 1번)", "start", "s")
     f.text(300, 205 + 2.8 * 40, f"파란 점선: 피치 원(부채꼴 반지름 {RS:.1f}, 피니언 {RPN:.1f}, 모듈 {GM})", "s", px=True)
     f.at(700, 150, 3.4)
     f.printed(rim_plan(), 1.0, "hp")
@@ -587,13 +592,13 @@ def draw():
     f.text(20, 32, f"{NO} 조립 — 앞에서 본 모습(닻은 레버 B 뒤라 흐리게)", "h", "start", px=True)
     f.at(70, 420, 2.4)
     _scene(f, lockrow[1], lockrow[2], f"진자 오른쪽(+{AMP:.0f}°): 두 균형 바퀴가 반대로")
-    hole_tag(f, 64, 112, "9번", dx=6, dy=10)
-    hole_tag(f, 0, 104, "14번", dx=-9, dy=8)
+    hole_tag(f, 72, 112, "11번", dx=6, dy=10)
+    hole_tag(f, -8, 112, "1번", dx=-9, dy=10)
     f.at(500, 420, 2.4)
     _scene(f, lockrow2[1], lockrow2[2], f"진자 왼쪽(−{AMP:.0f}°)")
     y = notes(f, 470, [
         "층(뒤 → 앞): 틀(도르래는 틀 안) → 기둥 → 탈진 바퀴·닻 A → 레버 B·피니언 둘 → 균형 바퀴 테·진자(7칸 빔).",
-        f"닻 축 = 윗변 6번(= 기둥 15번), 바퀴 축 = 기둥 7번, 안쪽 피니언 축 = 윗변 9번, 바깥 피니언 축 = 왼변 14번.",
+        f"닻 축 = 윗변 7번(= 기둥 15번), 바퀴 축 = 기둥 7번, 안쪽 피니언 축 = 윗변 11번, 바깥 피니언 축 = 윗변 1번(모두 앞뒤로 뚫린 구멍).",
         "균형 바퀴의 둥근 혹(표시)을 보면: 진자가 오른쪽으로 가면 오른쪽 바퀴는 반시계, 왼쪽 바퀴는 시계 방향으로 돌아요.",
     ])
     f.table(20, y + 10, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -663,7 +668,7 @@ def _check289():
         ("살 두께: 닻 구멍 둘레", min_wall(ap) >= 2.0, f"{min_wall(ap):.2f} mm"),
         ("살 두께: 팔레트 폭", WP >= 2.0, f"{WP:.1f} mm"),
         ("살 두께: 바퀴 십자 구멍 ~ 창", min_wall(wheel_plan()) >= 2.0, f"{min_wall(wheel_plan()):.2f} mm (뿌리 원까지 {hole_wall:.1f})"),
-        ("바퀴 아래 ~ 책상(틀 아래 끝)", AXY[1] - D - R - (-3.6) >= 3.0, f"{AXY[1] - D - R + 3.6:.1f} mm"),
+        ("바퀴 아래 ~ 틀 아래 끝", AXY[1] - D - R - (-4.0) >= 3.0, f"{AXY[1] - D - R + 4.0:.1f} mm (책상은 발 빔 밑, 8 mm 더 아래)"),
         ("닻 허브 ~ 맨 위 이끝", (D - R) - (5.2 + STUD) >= 2.0, f"{(D - R) - (5.2 + STUD):.1f} mm"),
     ]
     return rows_out
@@ -697,8 +702,203 @@ def check():
         ("레버 팔·허브 ~ 피니언 이끝 원", lev_axle >= 0.5, f"{lev_axle:.2f} mm"),
         ("균형 바퀴 테 ~ 진자 막대, 두 테 사이", rim_rod >= 1.0 and rim_rim >= 2.0, f"{rim_rod:.2f} / {rim_rim:.1f} mm"),
         ("피니언 이끝 두께", tipw >= 0.6, f"{tipw:.2f} mm(모듈 {GM})"),
-        ("살 두께: 레버 B(2 mm 보다 얇은 곳, 이 빼고)", thin_area(lever_body().difference(Point(0, 0).buffer(RS + 1.25 * GM + 0.8).difference(Point(0, 0).buffer(RS - 1.25 * GM - 0.8)))) < 1.0 and min_wall(lp) >= 2.0,
+        ("살 두께: 레버 B(2 mm 보다 얇은 곳, 이 빼고)", thin_area(lever_body().difference(Point(0, 0).buffer(RS + 1.25 * GM + 0.8).difference(Point(0, 0).buffer(RS - 1.25 * GM - 0.8)).intersection(unary_union([_wedge(TH_IN, SPAN + 1.0), _wedge(TH_OUT, SPAN + 1.0)])))) < 1.0 and min_wall(lp) >= 2.0,
          f"구멍 둘레 {min_wall(lp):.2f} mm"),
         ("살 두께: 균형 바퀴(테 3, 살 3.2, 구멍 둘레)", min_wall(rim_plan()) >= 2.0, f"구멍 둘레 {min_wall(rim_plan()):.2f} mm"),
     ]
-    return base + extra
+    return base + extra + rows3d()
+
+
+# ═════════════ 3D(틀 좌표: x 오른쪽 = 그림 x, y 뒤, z 위 = 그림 y) — 틀 구멍 방향·겹침·축 길이·발 ═════════════
+import holes as H        # noqa: E402
+
+FT = H.THICK
+FRAME = H.Frame("frame11x15", at=(FR_X0, FT / 2, 0.0), i="+x", j="+z")    # 세운 11×15 틀, 구멍 축 y, 틀 y 0 ~ 8
+Y_COL = (-FT, 0.0)                     # 15칸 빔 기둥
+Y_WH = (-FT - T, -FT)                  # 탈진 바퀴·닻 (−15.8 ~ −8)
+Y_LEV = (Y_WH[0] - T, Y_WH[0])         # 레버 B (−23.6 ~ −15.8)
+Y_PEND = (Y_LEV[0] - FT, Y_LEV[0])     # 진자 7칸 빔 (−31.6 ~ −23.6)
+Y_ABUSH = (Y_PEND[0] - FT, Y_PEND[0])  # 닻 축 앞 부시
+Y_HB = (FT, FT + 4.0)                  # 틀 뒤 반 부시(8 ~ 12)
+AX_A = (Y_HB[1], Y_HB[1] - 7 * STUD)   # 닻 축 7칸 (12 ~ −44)
+Y_PB = [(-FT, 0.0), (-2 * FT, -FT)]    # 피니언 축 부시 2개
+Y_PIN = (-2 * FT - T, -2 * FT)         # 피니언(−23.8 ~ −16): 레버 B 와 7.6 겹쳐 물림
+Y_RIM = (Y_PIN[0] - 4.0, Y_PIN[0])     # 균형 바퀴 테(−27.8 ~ −23.8): 레버 앞면 −23.6 과 0.2 띄움
+Y_PFB = (Y_RIM[0] - FT, Y_RIM[0])      # 피니언 축 앞 부시
+AX_P = (Y_HB[1], Y_HB[1] - 6 * STUD)   # 피니언 축 6칸 (12 ~ −36)
+Y_WB = (FT, 2 * FT)                    # 바퀴 축 뒤 부시(틀 뒤)
+Y_PUL = (0.1, 0.1 + T)                 # 901 큰 도르래(틀 안 빈 곳)
+AX_W = (2 * FT, 2 * FT - 4 * STUD)     # 바퀴 축 4칸 (16 ~ −16)
+PIN3_Y = (Y_PEND[0], Y_PEND[0] + 3 * FT)   # 진자 3칸 핀(진자 빔 → 레버 → 닻)
+# ── 발: 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로, 7칸 빔을 앞뒤로 눕힘(n119 와 같은 방법) ──
+FOOT_N = (2, 10)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = FT / 2
+FOOT_Y = (FOOT_YC - 5 * STUD, FOOT_YC + STUD)     # 7칸 빔 끝 구멍 y −36 ~ 12
+FRAME_BOT = -4.0
+FOOT_TOP = FRAME_BOT
+FOOT_Z = FOOT_TOP - 4.0
+FOOT_PIN = (FOOT_TOP - STUD, FRAME_BOT + STUD)    # 2칸 핀: 발 빔 8 + 틀 아랫변 8
+FLOOR = FOOT_TOP - STUD                           # 책상(발 빔 밑면) −12
+
+
+def A3():
+    return (AXY[0], 0.0, AXY[1])
+
+
+def pose3():
+    """그림·검사에 쓰는 자세: 두 번째 주기에서 진자가 가운데(ψ ≈ 0)를 지나는 때"""
+    rows, _, _ = simulate()
+    r = min((r for r in rows if r[0] >= 2.0), key=lambda r: abs(r[1]))
+    return r[1], r[2]
+
+
+def _put(g, y_back, x0, z0, front=False):
+    """그림(앞에서 본) 평면 g 를 두께 T 판으로: y_back 이 뒷면. 돌림이라 거울이 아님(그림 = 앞에서 본 모습)"""
+    m = CM.layers([(g, 0, T)])
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (x0, y_back, z0)))
+
+
+def wheel_at(phi=None):
+    if phi is None:
+        phi = pose3()[1]
+    return _put(rot(wheel_plan(), phi, 0, 0), Y_WH[1], AXY[0], AXY[1] - D)
+
+
+def anchor_at(psi=None):
+    if psi is None:
+        psi = pose3()[0]
+    return _put(rot(anchor_plan(), psi, 0, 0), Y_WH[1], *AXY)
+
+
+def lever_at(psi=None):
+    if psi is None:
+        psi = pose3()[0]
+    return _put(rot(lever_plan(), psi, 0, 0), Y_LEV[1], *AXY)
+
+
+def pinion_at(which, psi=None):
+    """균형 바퀴 + 피니언(뽑은 그대로: 테가 바닥 z 0~4, 피니언 4~11.8) — 테가 앞(작은 y). 뽑은 모양을 앞에서 보면 좌우가 바뀌므로
+    (x = −u) 그림 각의 반대로 돌린 평면으로 만든다(피니언 16이·테 살 셋은 좌우 대칭이라 모양은 같음)."""
+    if psi is None:
+        psi = pose3()[0]
+    a = pinion_angle(which, psi)
+    c = PIN_IN if which == "in" else PIN_OUT
+    m = CM.layers([(rot(rim_plan(), -a, 0, 0), 0, 4.0), (rot(pinion_plan(), -a, 0, 0), 4.0, 4.0 + T)])
+    return m.transform(CM.mat([[-1, 0, 0], [0, 0, 1], [0, 1, 0]], (AXY[0] + c[0], Y_RIM[0], AXY[1] + c[1])))
+
+
+def pulley_at():
+    return CM.pulley("big").transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (AXY[0], Y_PUL[1], AXY[1] - D)))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("기둥 아래 핀", ("아랫변", 7), "y"), ("닻 축", ("윗변", 7), "y"), ("안쪽 피니언 축", ("윗변", 11), "y"),
+            ("바깥 피니언 축", ("윗변", 1), "y"), ("고무줄 걸이 핀", ("윗변", 9), "y")] + \
+           [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N]
+
+
+def _solids3():
+    import solids as SD
+    psi, phi = pose3()
+    ax, _, az = A3()
+    wx, wz = ax, az - D
+    yax = lambda x, z, y0, y1, r=2.4: SD.cylinder((x, y0, z), (x, y1, z), r)
+    col = SD.box((ax - 3.6, Y_COL[0], -3.6), (ax + 3.6, Y_COL[1], 112 + 3.6))
+    for k in range(15):
+        col = col - yax(ax, STUD * k, -FT - 1, 1, 2.45)
+    sol = [("틀", SD.frame(FRAME)), ("15칸 기둥", col),
+           ("기둥 아래 핀", yax(ax, 0.0, -FT, FT)), ("고무줄 걸이 핀", yax(BAND_PIN[0], BAND_PIN[1], 0.0, 2 * FT)),
+           ("닻 축", SD.axle((ax, AX_A[0], az), (ax, AX_A[1], az))),
+           ("닻 축 반 부시", SD.tube((ax, Y_HB[0], az), (ax, Y_HB[1], az), 3.6)),
+           ("닻 축 앞 부시", SD.tube((ax, Y_ABUSH[0], az), (ax, Y_ABUSH[1], az), 3.6)),
+           ("탈진 바퀴", wheel_at(phi)), ("닻 A", anchor_at(psi)), ("레버 B", lever_at(psi)),
+           ("바퀴 축", SD.axle((wx, AX_W[0], wz), (wx, AX_W[1], wz))),
+           ("바퀴 축 부시", SD.tube((wx, Y_WB[0], wz), (wx, Y_WB[1], wz), 3.6)), ("901 큰 도르래", pulley_at())]
+    pb = SD.box((-3.6, Y_PEND[0], -48 - 3.6), (3.6, Y_PEND[1], 3.6))
+    for k in range(7):
+        pb = pb - SD.cylinder((0, Y_PEND[0] - 1, -STUD * k), (0, Y_PEND[1] + 1, -STUD * k), 2.45)
+    th = math.radians(psi)
+    R3 = [[math.cos(th), 0, -math.sin(th)], [0, 1, 0], [math.sin(th), 0, math.cos(th)]]
+    sol.append(("진자 7칸 빔", pb.transform(CM.mat(R3, (ax, 0, az)))))
+    pp = pol(STUD, -90 + psi, (ax, az))
+    sol.append(("진자 3칸 핀", yax(pp[0], pp[1], PIN3_Y[0], PIN3_Y[1])))
+    for w in ("in", "out"):
+        c = PIN_IN if w == "in" else PIN_OUT
+        x, z = ax + c[0], az + c[1]
+        sol += [(f"{w} 피니언 축", SD.axle((x, AX_P[0], z), (x, AX_P[1], z))),
+                (f"{w} 반 부시", SD.tube((x, Y_HB[0], z), (x, Y_HB[1], z), 3.6)),
+                (f"{w} 부시1", SD.tube((x, Y_PB[0][0], z), (x, Y_PB[0][1], z), 3.6)),
+                (f"{w} 부시2", SD.tube((x, Y_PB[1][0], z), (x, Y_PB[1][1], z), 3.6)),
+                (f"{w} 균형 바퀴", pinion_at(w, psi)),
+                (f"{w} 앞 부시", SD.tube((x, Y_PFB[0], z), (x, Y_PFB[1], z), 3.6))]
+    for x in FOOT_X:
+        sol.append((f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_PIN[0]), (x, FOOT_YC, FOOT_PIN[1]), 2.4)))
+        bm = SD.box((x - 3.6, FOOT_Y[0] - 3.6, FOOT_TOP - STUD), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+        for k in range(7):
+            bm = bm - SD.cylinder((x, FOOT_Y[0] + STUD * k, FOOT_TOP - STUD - 1), (x, FOOT_Y[0] + STUD * k, FOOT_TOP + 1), 2.45)
+        sol.append((f"발 7칸 빔 x{x:.0f}", bm))
+    return sol
+
+
+# 축(십자) ↔ 십자 구멍 부품, 축 ↔ 부시, 이 물림·탈진(2D 로 따로 검사)
+ALLOWED3 = {("닻 축", "닻 A"), ("닻 축", "레버 B"), ("닻 축", "닻 축 반 부시"), ("닻 축", "닻 축 앞 부시"),
+            ("바퀴 축", "탈진 바퀴"), ("바퀴 축", "901 큰 도르래"), ("바퀴 축", "바퀴 축 부시"),
+            ("탈진 바퀴", "닻 A"), ("레버 B", "in 균형 바퀴"), ("레버 B", "out 균형 바퀴")} | \
+           {(f"{w} 피니언 축", f"{w} {k}") for w in ("in", "out") for k in ("반 부시", "부시1", "부시2", "균형 바퀴", "앞 부시")}
+
+
+def overlaps3():
+    import solids as SD
+    sol = _solids3()
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, b = sol[i][0], sol[j][0]
+            if (a, b) in ALLOWED3 or (b, a) in ALLOWED3:
+                continue
+            v, hit = SD.overlap(sol[i][1], sol[j][1])
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, len(sol)
+
+
+def _stack(name, axle, parts, rear, front):
+    """축 하나: parts = [(이름, (y0, y1))] 를 뒤 → 앞 차례로. 사이가 0.3 넘게 비지 않고, 축이 맨 뒤 ~ 맨 앞 부품을 다 꿰고,
+    rear·front 가 축에 끼워 고정된 멈춤(부시·반 부시·십자 구멍 부품)이라 앞뒤로 빠지지 않는지"""
+    ys = sorted((min(a, b), max(a, b), n) for n, (a, b) in parts)
+    gaps = [ys[k + 1][0] - ys[k][1] for k in range(len(ys) - 1)]
+    lo, hi = min(axle), max(axle)
+    ok = all(g <= 0.3 + 1e-9 for g in gaps) and lo <= ys[0][0] + 0.5 and hi >= ys[-1][1] - 0.5
+    return (f"{name}: 차례·길이·양쪽 멈춤", ok,
+            f"축 y {hi:.1f} ~ {lo:.1f}({(hi - lo) / STUD:.0f}칸), 부품 {ys[-1][1]:.1f} ~ {ys[0][0]:.1f}, 사이 틈 최대 {max(gaps):.1f} mm, "
+            f"뒤 멈춤 {rear}, 앞 멈춤 {front}")
+
+
+def rows3d():
+    bad, worst, n = overlaps3()
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
+    front = min(Y_ABUSH[0], Y_PFB[0])           # 가장 앞 부품(축 끝 4 mm 는 뺌)
+    rim_top = AXY[1] + BAL_R
+    low_bob = AXY[1] - 48.0 - 42.0            # 추(걸이 10 + 몸 32) 아래 끝
+    a_stack = [("반 부시", Y_HB), ("틀", (0, FT)), ("기둥", Y_COL), ("닻", (Y_WH[0], Y_WH[1])), ("레버 B", Y_LEV), ("진자 빔", Y_PEND), ("부시", Y_ABUSH)]
+    p_stack = [("반 부시", Y_HB), ("틀", (0, FT)), ("부시", Y_PB[0]), ("부시", Y_PB[1]), ("피니언+테", (Y_RIM[0], Y_PIN[1])), ("부시", Y_PFB)]
+    w_stack = [("부시", Y_WB), ("도르래", Y_PUL), ("기둥", Y_COL), ("탈진 바퀴", Y_WH)]
+    return [
+        FRAME.check_row(inserts()),     # 앞뒤로 꽂는 축·핀은 앞뒤로 뚫린 구멍에만, 발 핀은 위아래로 뚫린 옆 구멍에만(holes.py)
+        ("레고·출력 부품끼리 겹치지 않음(입체, 진자 가운데 자세)", not bad,
+         "; ".join(bad[:6]) if bad else f"입체 {n}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        _stack("닻 축(7칸)", AX_A, a_stack, "반 부시(틀 뒤)", "부시"),
+        _stack("피니언 축 둘(6칸)", AX_P, p_stack, "반 부시(틀 뒤)", "부시"),
+        _stack("바퀴 축(4칸)", AX_W, w_stack, "부시·도르래(기둥 뒤에 닿음)", "탈진 바퀴(기둥 앞에 닿음)"),
+        ("균형 바퀴 테 ~ 레버 B 앞면 / 피니언 ~ 레버 겹친 두께", Y_RIM[1] < Y_LEV[0] and min(Y_LEV[1], Y_PIN[1]) - max(Y_LEV[0], Y_PIN[0]) >= 7.0,
+         f"테 뒷면 {Y_RIM[1]:.1f}, 레버 앞면 {Y_LEV[0]:.1f}(틈 {Y_LEV[0] - Y_RIM[1]:.1f}), 물리는 두께 {min(Y_LEV[1], Y_PIN[1]) - max(Y_LEV[0], Y_PIN[0]):.1f} mm"),
+        ("진자 3칸 핀 = 진자 빔 + 레버 + 닻", abs((PIN3_Y[1] - PIN3_Y[0]) - 3 * FT) < 1e-9 and PIN3_Y[1] <= Y_WH[1] + 0.5,
+         f"y {PIN3_Y[0]:.1f} ~ {PIN3_Y[1]:.1f} (끝은 기둥 14번 구멍 안 {PIN3_Y[1] - Y_WH[1]:.1f} mm)"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음", f0 <= front + 4.0 and f1 >= FT + 4.0 and FOOT_X[1] - FOOT_X[0] >= 6 * STUD,
+         f"발 y {f0:.1f} ~ {f1:.1f}(틀 y 0 ~ 8, 가장 앞 부품 {front:.1f}), 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm, 발 핀 2칸 {FOOT_PIN[1] - FOOT_PIN[0]:.0f} mm"),
+        ("바퀴·추가 책상에 안 닿음", AXY[1] - D - R - FLOOR >= 8 and low_bob - FLOOR >= 20,
+         f"탈진 바퀴 아래 끝 z {AXY[1] - D - R:.1f}, 50 g 추 아래 끝 z {low_bob:.0f}(진자 가운데), 책상 z {FLOOR:.0f}; 균형 바퀴 테 위 끝 z {rim_top:.0f}"),
+    ]

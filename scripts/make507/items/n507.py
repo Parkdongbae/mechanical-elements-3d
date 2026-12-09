@@ -4,6 +4,11 @@
 # 여기서는 A·D 를 상자 12이 기어(모듈 1)로, C 를 120이 크라운 기어(면에 이가 선 기어)로 바꿔 C : A = 10 : 1 을 그대로 지켰다 → 비 25,000 그대로.
 # E·F 와 G·H 는 원문 잇수 그대로, 두 짝의 축 거리를 64 mm(구멍 8칸)로 같게 하려고 모듈만 다르다(128/110, 128/92).
 # 크라운 기어의 이는 12이 피니언을 비율대로 굴리며 지나간 자리를 층마다 깎아 쌓은 모양(414 와 같은 방법).
+#
+# 틀 구멍(Studio 부품 자료 39790): 눕힌 11×15 틀은 네 변 홀수 번만 위아래로 뚫린 구멍, 짝수 번은 옆 구멍이다.
+# 그래서 219 처럼 틀을 앞으로 한 칸(8 mm) 옮겨 놓아(틀 y −48 ~ 32) 15칸 빔 두 끝을 왼변·오른변 7번에 꽂는다(움직이는 부품 자리는 그대로).
+# C 받침 다리는 틀 앞 긴 변(y −48)과 뒤 긴 변(y 32)에 얹고, 다리 핀은 긴 변 11·13번(x 24·40)에 꽂는다(받침이 뒤로 16 mm 두꺼워짐, C 축 6칸).
+# 윗받침 발의 버팀(세모)이 D(12이)의 이끝에 닿아 버팀을 줄였다(3D 겹침 검사에서 찾음).
 import math
 from fractions import Fraction
 from functools import lru_cache
@@ -62,14 +67,14 @@ JOIN = (1.0 + 12 * STUD - STUD, 1.0 + 12 * STUD + STUD)
 PL_AX = (Z_G[0] - HB, Z_G[0] - HB + 6 * STUD)  # 6칸 축
 
 # ── 받침 ──
-ARCH_X = (X_BACK + 0.1, 24 + P.PIN_D / 2 + 2.05)   # C 받침(문 모양) 앞뒤 11.4 ~ 28.6
-ARCH_PIN_X = (16.0, 24.0)
-ROW_Y = 5 * STUD                 # 11×15 틀 긴 변(y ±40)
+ARCH_PIN_X = (24.0, 40.0)        # C 받침 다리 핀: 틀 긴 변 11·13번(위아래로 뚫린 구멍)
+ARCH_X = (X_BACK + 0.1, ARCH_PIN_X[1] + P.PIN_D / 2 + 2.05)   # C 받침(문 모양) 앞뒤 11.4 ~ 44.6
+LEG_Y = (-6 * STUD, 4 * STUD)    # C 받침 다리 = 틀 앞 긴 변(y −48)·뒤 긴 변(y 32) — 틀을 앞으로 한 칸 옮겨서 앞뒤가 다름
 ARCH_TOP = ZCC + 46.0
 POST_PIN_X = (-24.0, -16.0)      # 위 받침 기둥 발(가로 빔 구멍)
 POST_Z = (108.0, 116.0)          # 주축 윗받침 높이
 POST_T = 5.0                     # 기둥 반두께(y)
-C_AXLE = (X_BACK - U_TIP, X_BACK - U_TIP + 4 * STUD)   # 4칸 축 5 ~ 37
+C_AXLE = (X_BACK - U_TIP, X_BACK - U_TIP + 6 * STUD)   # 6칸 축 5 ~ 53(받침이 두꺼워져 4칸 → 6칸)
 
 
 def pol(r, deg):
@@ -206,10 +211,11 @@ def tear_half(dz):
 def arch_outline():
     """C 받침 앞모습(y, z): 다리 둘(틀 긴 변) + 가로대(C 축 구멍) + 세로대(크라운 뒷면을 받침)"""
     zc = ZCC
-    g = [box(ROW_Y - 5, T, ROW_Y + 5, zc + 6), box(-ROW_Y - 5, T, -ROW_Y + 5, zc + 6),
-         box(-ROW_Y - 5, zc - 6, ROW_Y + 5, zc + 6), box(-6, zc - 46, 6, ARCH_TOP)]
+    g = [box(y - 5, T, y + 5, zc + 6) for y in LEG_Y] + [box(LEG_Y[0] - 5, zc - 6, LEG_Y[1] + 5, zc + 6), box(-6, zc - 46, 6, ARCH_TOP)]
+    for y in LEG_Y:
+        s = 1 if y > 0 else -1
+        g.append(Polygon([(y - s * 5, zc - 6), (y - s * 5, zc - 22), (y - s * 21, zc - 6)]))
     for s in (1, -1):
-        g.append(Polygon([(s * (ROW_Y - 5), zc - 6), (s * (ROW_Y - 5), zc - 22), (s * (ROW_Y - 21), zc - 6)]))
         g.append(Polygon([(s * 6, zc + 6), (s * 6, zc + 16), (s * 16, zc + 6)]))
         g.append(Polygon([(s * 6, zc - 6), (s * 6, zc - 16), (s * 16, zc - 6)]))
     return unary_union(g).difference(P.round_hole(0, zc))
@@ -222,7 +228,7 @@ def arch_plan(h):
     for px in ARCH_PIN_X:
         hw = tear_half(x - px)
         if hw > 0:
-            for y in (ROW_Y, -ROW_Y):
+            for y in LEG_Y:
                 g = g.difference(box(y - hw, T - 1, y + hw, T + T + 0.4))
     return g
 
@@ -239,7 +245,7 @@ def post_outline():
     z0 = 2 * T
     g = [box(-29, z0, -11, z0 + T), box(-21, z0 + T - 0.01, -11, POST_Z[1]), box(-21, POST_Z[0], 5.2, POST_Z[1]),
          Polygon([(-11, POST_Z[0]), (-11, POST_Z[0] - 10), (-5, POST_Z[0])]),
-         Polygon([(-11, z0 + T), (-11, z0 + T + 8), (-3.5, z0 + T)])]
+         Polygon([(-11, z0 + T), (-11, z0 + T + 10), (-8.5, z0 + T)])]   # 발 버팀: D(이끝 반지름 7)와 1.5 mm 떨어지게
     return unary_union(g)
 
 
@@ -269,19 +275,120 @@ PARTS = [
 ]
 
 
+# ═════════════════ 조립 자리(3D, 단계 그림·겹침 검사) ═════════════════
+# 좌표: x 오른쪽, y 뒤, z 위 = 위 높이 그대로(틀 바닥 0 근처). 레고 틀은 8 mm 라 윗면을 빔 밑면(7.8)에 맞춰 z −0.2 ~ 7.8 에 놓는다.
+import holes as H
+
+FRAME = H.Frame("frame11x15", at=(56.0, LEG_Y[0], T - 4.0), i="+y", j="-x")   # 눕힌 11×15 틀(긴 변 x), 왼변 7번 = (−56, 0)
+BEAM_X = [-56.0 + STUD * k for k in range(15)]
+MAIN_HB = [2 * T, Z_A[0] - HB, Z_H[1], Z_E[1], Z_ARM[1]]        # 주축 반 부시 아랫면
+PL_HB = [Z_G[0] - HB, Z_F[1], Z_ARM[1]]                        # F·G 축 반 부시 아랫면
+ARM_PINS = (-2 * STUD, -6 * STUD)                              # 팔 두 겹을 잇는 핀(3·7번)
+HANDLE_X = -10 * STUD                                          # 손잡이 3칸 핀(11번)
+PSI_E = 180.0 + 180.0 / ZE        # 그림 자세: F·G 한 몸 각 0 일 때 F 와 물리는 E 각(−x 쪽 짝)
+PSI_H = 180.0 + 180.0 / ZH        # G 와 물리는 H 각
+
+
+def crown3d():
+    """크라운: 뒷면 x = X_BACK, 이가 −x(주축) 쪽, 축 높이 ZCC"""
+    return crown_make().transform(CM.mat([[0, 0, -1], [-1, 0, 0], [0, 1, 0]], (X_BACK, 0.0, ZCC)))
+
+
+def e3d():
+    return gear_E_make().rotate((0, 0, PSI_E)).translate((0.0, 0.0, Z_E[0]))
+
+
+def ah3d():
+    """짧은 대롱: 뒤집어 A 가 아래(Z_A), H 가 위(Z_H)"""
+    h = 2 * T + CONE
+    return ah_make().rotate((180, 0, 0)).rotate((0, 0, PSI_H)).translate((0.0, 0.0, Z_A[0] + h))
+
+
+def fg3d():
+    return fg_make().translate((-AD, 0.0, Z_G[0]))
+
+
+def arch3d():
+    """C 받침: 뽑는 층 방향(제 z) = +x, 앞면 x = ARCH_X[0]"""
+    return arch_make().transform(CM.mat([[0, 0, 1], [1, 0, 0], [0, 1, 0]], (ARCH_X[0], 0.0, 0.0)))
+
+
+def post3d():
+    """주축 윗받침: 뽑는 층 방향 = y(두께 ±5), 옆모습 (x, z) 그대로"""
+    return post_make().transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (0.0, POST_T, 0.0)))
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("15칸 빔 1번 핀", ("왼변", 7), "z"), ("15칸 빔 15번 핀", ("오른변", 7), "z")] +         [(f"C 받침 다리 핀 x{x:.0f} y{y:.0f}", (x, y), "z") for x in ARCH_PIN_X for y in LEG_Y]
+
+
+def solids3d():
+    import solids as SD
+
+    def beam_x(n, x0, y, z0, z1):
+        m = SD.box((x0 - 3.6, y - 3.6, z0), (x0 + (n - 1) * STUD + 3.6, y + 3.6, z1))
+        for k in range(n):
+            m = m - SD.cylinder((x0 + k * STUD, y, z0 - 1), (x0 + k * STUD, y, z1 + 1), 2.45)
+        return m
+
+    out = [("틀", SD.frame(FRAME)), ("15칸 빔", beam_x(15, -56.0, 0.0, *Z_BEAM)),
+           ("주축 12칸 아래", SD.axle((0, 0, MAIN_AX[0]), (0, 0, JOIN[0] + STUD))),
+           ("주축 12칸 위", SD.axle((0, 0, JOIN[0] + STUD), (0, 0, MAIN_AX[1]))),
+           ("축 이음", SD.tube((0, 0, JOIN[0]), (0, 0, JOIN[1]), 3.6)),
+           ("D 12이", SD.tube((0, 0, Z_D[0]), (0, 0, Z_D[1]), 12 / 2 - 1.25)),
+           ("C 축 6칸", SD.axle((C_AXLE[0], 0, ZCC), (C_AXLE[1], 0, ZCC))),
+           ("C 축 부시", SD.tube((ARCH_X[1] + 0.1, 0, ZCC), (ARCH_X[1] + 0.1 + BUSH, 0, ZCC), BUSH_R)),
+           ("F·G 축 6칸", SD.axle((-AD, 0, PL_AX[0]), (-AD, 0, PL_AX[1]))),
+           ("팔 아래 11칸 빔", beam_x(11, -10 * STUD, 0.0, Z_ARM[0], Z_ARM[0] + T)),
+           ("팔 위 11칸 빔", beam_x(11, -10 * STUD, 0.0, Z_ARM[0] + T, Z_ARM[1])),
+           ("손잡이 3칸 핀", SD.cylinder((HANDLE_X, 0, Z_ARM[0]), (HANDLE_X, 0, Z_ARM[0] + 3 * T), 2.4)),
+           ("크라운 C", crown3d()), ("기어 E", e3d()), ("짧은 대롱 H·A", ah3d()), ("F·G 한 몸", fg3d()),
+           ("C 받침", arch3d()), ("주축 윗받침", post3d())]
+    out += [(f"빔 끝 핀 x{x:.0f}", SD.cylinder((x, 0, T - T), (x, 0, T + T), 2.4)) for x in (-56.0, 56.0)]
+    out += [(f"C 받침 핀 x{x:.0f} y{y:.0f}", SD.cylinder((x, y, 0.0), (x, y, 2 * T), 2.4)) for x in ARCH_PIN_X for y in LEG_Y]
+    out += [(f"윗받침 핀 x{x:.0f}", SD.cylinder((x, 0, T), (x, 0, 3 * T), 2.4)) for x in POST_PIN_X]
+    out += [(f"팔 핀 x{x:.0f}", SD.cylinder((x, 0, Z_ARM[0]), (x, 0, Z_ARM[1]), 2.4)) for x in ARM_PINS]
+    out += [(f"주축 반 부시 z{z:.0f}", SD.tube((0, 0, z), (0, 0, z + HB), BUSH_R)) for z in MAIN_HB]
+    out += [(f"F·G 축 반 부시 z{z:.0f}", SD.tube((-AD, 0, z), (-AD, 0, z + HB), BUSH_R)) for z in PL_HB]
+    return out
+
+
+GEAR3D = {"D 12이", "크라운 C", "기어 E", "짧은 대롱 H·A", "F·G 한 몸"}
+ALLOWED3D = {("주축 12칸 아래", "기어 E"), ("주축 12칸 위", "기어 E"), ("C 축 6칸", "크라운 C"), ("F·G 축 6칸", "F·G 한 몸"),
+             ("주축 12칸 아래", "축 이음"), ("주축 12칸 위", "축 이음")}   # 축이 제 십자 구멍(축 이음은 어림 관)
+
+
+def overlaps3d():
+    import solids as SD
+    sol = solids3d()
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a, b) in ALLOWED3D or (b, a) in ALLOWED3D or (a in GEAR3D and b in GEAR3D):
+                continue      # 물리는 기어끼리는 아래 평면·층별 검사로 본다
+            v, hit = SD.overlap(ma, mb)
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, len(sol)
+
+
 GUIDE = dict(
     principle="팔을 돌리면 F·G 가 E·H 둘레를 굴러가요. E 와 H 는 C 를 사이에 두고 A·D 로 이어져 있어서 서로 반대로 같은 만큼만 돌 수 있어요. "
               "F 가 E 위를 구르며 E 를 미는 만큼과 G 가 H 위를 구르며 H 를 미는 만큼이 61×41 = 2501 과 49×51 = 2499 로 겨우 2 만큼 달라서, "
               "E 와 H 는 팔이 2500 바퀴 돌 때 한 바퀴만 돌아요. C 는 다시 그 10 분의 1 이라 팔이 25,000 바퀴 돌아야 한 바퀴 돌아요.",
     lego=[("frame11x15", 1, "바닥(눕힘)"), ("beam15", 1, "가로 빔(주축)"), ("beam11", 2, "팔(두 겹)"),
           ("pin", 10, "빔 2 · C 받침 4 · 윗받침 2 · 팔 2"), ("pin3", 1, "팔 손잡이"),
-          ("axle12", 2, "주축"), ("joint_white76", 1, "주축 잇기"), ("axle4", 1, "C 축"), ("axle6", 1, "F·G 축"),
+          ("axle12", 2, "주축"), ("joint_white76", 1, "주축 잇기"), ("axle6", 2, "C 축 · F·G 축"),
           ("gear12", 1, "D"), ("half_bush", 8), ("bush", 1, "C 받침 뒤")],
     steps=[
-        "11×15 틀(하늘색)을 긴 변이 앞뒤로 가게 눕혀요. 15칸 빔(검정)을 틀 위에 가로로 얹고, 빔 1번·15번 구멍을 틀 왼변·오른변 가운데(6번) 구멍에 핀(검정)으로 박아요.",
-        "C 받침의 다리 핀 구멍에 핀 4개를 꽂아 틀 앞쪽·뒤쪽 긴 변의 10번·11번 구멍(왼쪽에서)에 박아요. 주축 윗받침은 발의 핀 2개를 가로 빔 5번·6번 구멍에 박아요.",
+        "11×15 틀(하늘색)을 긴 변이 앞뒤로 가게 눕혀요. 네 변 모두 홀수 번 구멍만 위아래로 뚫려 있어요. 15칸 빔(검정)을 틀 위에 가로로 얹고, 빔 1번·15번 구멍을 틀 왼변·오른변 7번 구멍(앞쪽부터)에 핀(검정)으로 박아요(틀이 빔보다 앞쪽으로 한 칸 더 나와요).",
+        "C 받침의 다리 핀 구멍에 핀 4개를 꽂아 틀 앞쪽·뒤쪽 긴 변의 11번·13번 구멍(왼쪽에서)에 박아요. 주축 윗받침은 발의 핀 2개를 가로 빔 5번·6번 구멍에 박아요.",
         "12칸 축 두 개를 축 이음(하양)으로 이어 주축을 만들어요. 아래에서 가로 빔 8번 구멍 → 반 부시 → 12이 기어 D → (윗받침 구멍) → 반 부시 → 짧은 대롱(A 가 아래) → 반 부시 → 기어 E → 반 부시 → 팔 1번 구멍(두 겹) → 반 부시 순으로 꿰어요.",
-        "4칸 축(검정)을 크라운 C 의 십자 구멍 → C 받침 구멍 → 부시 순으로 꽂아요. C 의 이가 주축 쪽을 보고, 위에서 A, 아래에서 D 를 함께 물어요.",
+        "6칸 축(빨강)을 크라운 C 의 십자 구멍 → C 받침 구멍 → 부시 순으로 꽂아요. C 의 이가 주축 쪽을 보고, 위에서 A, 아래에서 D 를 함께 물어요.",
         "11칸 빔 두 개를 겹쳐 3번·7번 구멍을 핀으로 잇고 11번에 3칸 핀(손잡이)을 꽂아요. 6칸 축을 팔 9번 구멍에 꽂아 반 부시 → F·G(F 가 위) → 반 부시를 끼우고, F 는 E, G 는 H 에 물려요. E·H·C 에 연필로 줄을 그은 뒤 팔을 돌려요.",
     ],
     ask=["팔을 10 바퀴 돌리면 E 와 H 의 연필 줄은 어느 쪽으로 얼마나 움직였나요? (팔 한 바퀴에 0.144°)",
@@ -321,7 +428,7 @@ def _side_scene(f):
     crown = box(X_BACK - U_ROOT, ZCC - R_OUT, X_BACK, ZCC + R_OUT).union(box(X_BACK - U_TIP, ZCC - R_OUT, X_BACK, ZCC - R_IN)) \
         .union(box(X_BACK - U_TIP, ZCC + R_IN, X_BACK, ZCC + R_OUT)).union(box(X_BACK - U_TIP, ZCC - HUB_R, X_BACK, ZCC + HUB_R))
     f.printed(crown, 1.0)
-    f.lego(box(C_AXLE[0], ZCC - 2.4, C_AXLE[1], ZCC + 2.4), "axle4", 1.0, 0.8)
+    f.lego(box(C_AXLE[0], ZCC - 2.4, C_AXLE[1], ZCC + 2.4), "axle6", 1.0, 0.8)
     f.lego(box(ARCH_X[1] + 0.1, ZCC - BUSH_R, ARCH_X[1] + 0.1 + BUSH, ZCC + BUSH_R), "bush", 1.0, 0.8)
     # 짧은 대롱 H·A
     _, raH, _ = rp_ra_rf(ZH, M2)
@@ -406,7 +513,7 @@ def draw():
     f.printed(arch_plan(ARCH_PIN_X[0] - ARCH_X[0]))
     f.text(0, T - 12, f"C 받침 앞모습(두께 {ARCH_X[1] - ARCH_X[0]:.1f}, 눕혀 뽑음)", "s")
     f.label(2, ZCC, 26, ZCC + 16, "C 축 구멍(높이 83.5)", "start", "s")
-    f.label(ROW_Y + 2, T + 4, ROW_Y + 12, T - 4, "핀 구멍(앞뒤로 2개씩)", "start", "s")
+    f.label(LEG_Y[1] + 2, T + 4, LEG_Y[1] + 12, T - 4, "핀 구멍(다리마다 2개)", "start", "s")
     f.label(4, ARCH_TOP - 4, 20, ARCH_TOP + 4, "크라운 뒷면이 기대는 면", "start", "s")
     # 윗받침 옆모습(구멍 가운데 층)
     f.at(560, 905, 1.95)
@@ -432,8 +539,8 @@ def draw():
         (raH * 0.7, (Z_H[0] + Z_H[1]) / 2, 60, 172, "H(51이) ┐ 짧은 대롱(한 몸,"),
         (6.5, (Z_A[0] + Z_A[1]) / 2, 60, 158, "A(12이) ┘ 주축 위에서 헛돎)"),
         (X_BACK - 2, ZCC + 40, 60, 132, "크라운 C(120이) — 옆에서 본 모습"),
-        (C_AXLE[1] - 2, ZCC, 60, 100, "C 축(4칸) + 부시"),
-        (ARCH_X[1], ZCC - 30, 60, 70, "C 받침(틀 긴 변 10·11번에 핀 4개)"),
+        (C_AXLE[1] - 2, ZCC, 60, 100, "C 축(6칸) + 부시"),
+        (ARCH_X[1], ZCC - 30, 60, 70, "C 받침(틀 긴 변 11·13번에 핀 4개)"),
         (0, JOIN[0] + 3, 60, 116, "축 이음(하양)"),
         (6, (Z_D[0] + Z_D[1]) / 2, 60, 38, "D = 상자 12이 기어"),
         (40, 2 * T - 2, 60, 18, "가로 15칸 빔(8번 = 주축) · 11×15 틀"),
@@ -456,29 +563,32 @@ def draw():
 
     # 위에서 본 바닥
     f.at(250, 760, 1.6)
-    fr, bot, left, right, top = frame(15, 11, -56, -40)
+    fr, bot, left, right, top = frame(15, 11, -56, LEG_Y[0])
     f.lego(fr, "frame11x15", 0.6, 0.9)
+    for pts_ in (bot[1:-1:2], top[1:-1:2], left[1:-1:2], right[1:-1:2]):   # 짝수 번 = 옆 구멍(위아래로 안 뚫림)
+        for x, y in pts_:
+            f.lego(Point(x, y).buffer(2.45, 24), "frame11x15", 1.0, 0.6)
     g, pts = beam(15, -56, 0)
     f.lego(g, "beam15", 0.95)
     hole_numbers(f, top, dy=6.2, every=5)
-    f.printed(box(ARCH_X[0], -ROW_Y - 5, ARCH_X[1], ROW_Y + 5).difference(box(ARCH_X[0] - 1, -ROW_Y + 5, ARCH_X[1] + 1, -6))
-              .difference(box(ARCH_X[0] - 1, 6, ARCH_X[1] + 1, ROW_Y - 5)), 0.8, "hp2")
+    f.printed(box(ARCH_X[0], LEG_Y[0] - 5, ARCH_X[1], LEG_Y[1] + 5).difference(box(ARCH_X[0] - 1, LEG_Y[0] + 5, ARCH_X[1] + 1, -6))
+              .difference(box(ARCH_X[0] - 1, 6, ARCH_X[1] + 1, LEG_Y[1] - 5)), 0.8, "hp2")
     f.printed(box(-29, -POST_T, -11, POST_T), 0.8)
     f.path(box(X_BACK - U_TIP, -R_OUT, X_BACK, R_OUT), LC.PRINT_FILL, LC.PRINT_STROKE, 1.0, 0.25, dash="4 2")
     for px in ARCH_PIN_X:
-        f.pin(px, ROW_Y)
-        f.pin(px, -ROW_Y)
+        for y in LEG_Y:
+            f.pin(px, y)
     for px in POST_PIN_X:
         f.pin(px, 0)
     f.pin(-56, 0)
     f.pin(56, 0)
     f.axle(0, 0, key="axle12")
-    hole_tag(f, 20, ROW_Y, "10·11", dy=7.5)
-    hole_tag(f, 20, -ROW_Y, "10·11", dy=-10.5)
+    hole_tag(f, 32, LEG_Y[1], "11·13", dy=7.5)
+    hole_tag(f, 32, LEG_Y[0], "11·13", dy=-10.5)
     hole_tag(f, 0, 0, "8", dy=-10.5)
     hole_tag(f, -20, 0, "5·6", dy=-10.5)
-    hole_tag(f, -56, 0, "1", dy=-10.5)
-    hole_tag(f, 56, 0, "15", dy=-10.5)
+    hole_tag(f, -56, 0, "1 (왼변 7)", dy=-10.5)
+    hole_tag(f, 56, 0, "15 (오른변 7)", dy=-10.5)
     X, Y = f.xy(0, -R_OUT - 4)
     f.text(X, Y, "위에서 본 바닥: C 받침 · 윗받침 · 크라운(점선)", "s", px=True)
     f.text(X, Y + 15, "파란 숫자 = 꽂는 구멍(틀 긴 변은 왼쪽에서 센 번호)", "s", px=True)
@@ -534,7 +644,10 @@ def spur_mesh(z1, m1_, z2, n=48):
 
 
 def check():
-    rows = []
+    bad3, worst3, n3 = overlaps3d()
+    rows = [FRAME.check_row(inserts()),     # 세로로 꽂는 핀은 위아래 구멍(홀수 번)에만(holes.py)
+            ("레고·출력 부품끼리 겹치지 않음(입체, 팔이 −x 쪽)", not bad3,
+             "; ".join(bad3[:6]) if bad3 else f"입체 {n3}개 짝마다 겹친 부피 최대 {worst3:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)")]
     # 1) 비
     b = BOOK
     Kb = Fraction(b["E"] * b["G"], b["F"] * b["H"])
@@ -629,10 +742,10 @@ def check():
     stack_main = MAIN_AX[1] >= Z_ARM[1] + HB - 0.01 and MAIN_AX[0] < Z_BEAM[0]
     stack_pl = (Z_ARM[1] + HB) - PL_AX[0]
     stack_c = (ARCH_X[1] + 0.1 + BUSH) - C_AXLE[0]
-    rows.append(("축 길이: 주축 12칸+12칸 / F·G 축 6칸 / C 축 4칸", stack_main and stack_pl <= 6 * STUD + 0.01 and stack_c <= 4 * STUD + 0.01,
-                 f"주축 {MAIN_AX[0]:.0f}~{MAIN_AX[1]:.0f}(팔 위 반 부시 {Z_ARM[1] + HB:.1f} 까지) / {stack_pl:.1f} ≤ 48 / {stack_c:.1f} ≤ 32 mm"))
-    on_grid = all(abs(v / STUD - round(v / STUD)) < 1e-9 for v in (AD, ARCH_PIN_X[0], ARCH_PIN_X[1], POST_PIN_X[0], POST_PIN_X[1], ROW_Y))
-    rows.append(("핀·축 자리는 8 mm 격자(C 축 높이만 격자 밖 → 출력 받침)", on_grid, f"팔 64, 틀 긴 변 x 16·24, 가로 빔 x −24·−16·0, C 축 높이 {ZCC:.1f}(= {ZCC / STUD:.2f}칸)"))
+    rows.append(("축 길이: 주축 12칸+12칸 / F·G 축 6칸 / C 축 6칸", stack_main and stack_pl <= 6 * STUD + 0.01 and stack_c <= 6 * STUD + 0.01,
+                 f"주축 {MAIN_AX[0]:.0f}~{MAIN_AX[1]:.0f}(팔 위 반 부시 {Z_ARM[1] + HB:.1f} 까지) / {stack_pl:.1f} ≤ 48 / {stack_c:.1f} ≤ 48 mm"))
+    on_grid = all(abs(v / STUD - round(v / STUD)) < 1e-9 for v in (AD, ARCH_PIN_X[0], ARCH_PIN_X[1], POST_PIN_X[0], POST_PIN_X[1], *LEG_Y))
+    rows.append(("핀·축 자리는 8 mm 격자(C 축 높이만 격자 밖 → 출력 받침)", on_grid, f"팔 64, 틀 긴 변 x 24·40(11·13번), 다리 y {LEG_Y[0]:.0f}·{LEG_Y[1]:.0f}, 가로 빔 x −24·−16·0, C 축 높이 {ZCC:.1f}(= {ZCC / STUD:.2f}칸)"))
     import lego_colors as LCm
     over_cnt = [k for k, n, *_ in GUIDE["lego"] if n > LCm.LEGO[k][2]]
     rows.append(("상자 부품 수 안", not over_cnt, ", ".join(f"{k} {n}/{LCm.LEGO[k][2]}" for k, n, *_ in GUIDE["lego"])))

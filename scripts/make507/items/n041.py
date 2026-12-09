@@ -72,9 +72,11 @@ GUIDE = dict(
     principle="두 기어의 이가 축에 35° 비스듬히 나 있어요. 이 하나가 폭 한쪽 끝부터 들어와 다른 쪽 끝으로 차례로 빠져나가서, "
               "이 하나가 다 빠지기 전에 다음 이가 벌써 물려 있어요. 그래서 곧은 이보다 덜 덜컹거리고 조용히 돌아요. "
               "두 기어의 이는 서로 반대쪽으로 비스듬해야 맞물려요.",
-    lego=[("frame7x11", 1, "받침(긴 변을 아래로 세움)"), ("axle5", 1, "20이 축"), ("axle4", 1, "28이 축"), ("bush", 2), ("gear12", 1, "손잡이")],
+    lego=[("frame7x11", 1, "받침(긴 변을 아래로 세움)"), ("axle5", 1, "20이 축"), ("axle4", 1, "28이 축"), ("bush", 2), ("gear12", 1, "손잡이"),
+          ("pin", 2, "발"), ("beam7", 2, "발(틀 밑에 앞뒤로)")],
     steps=[
-        f"7×11 틀(자홍)을 긴 변이 아래로 가게 세워요. 윗변 구멍을 왼쪽부터 1~11번이라고 해요. {HA}번이 20이 기어, {HB}번이 28이 기어 자리예요(6칸 = 48 mm).",
+        f"7×11 틀(자홍)을 긴 변이 아래로 가게 세워요. 윗변 구멍을 왼쪽부터 1~11번이라고 해요. {HA}번이 20이 기어, {HB}번이 28이 기어 자리예요(6칸 = 48 mm, 앞뒤로 뚫린 구멍).",
+        "아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂아 반이 밑으로 나오게 하고, 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 앞에서 여섯째 구멍을 두 핀에 끼워 발로 써요.",
         f"5칸 축(연회색)을 뒤에서 부시 → 윗변 {HA}번, 4칸 축(검정)을 뒤에서 부시 → 윗변 {HB}번에 꽂아요.",
         f"28이 기어를 고리(작은 턱)가 틀 쪽을 보게 {HB}번 축에 끼워요.",
         f"20이 기어를 고리가 틀 쪽을 보게 {HA}번 축에 끼우면서 살살 돌려 28이 기어에 물려요(비스듬한 이라 돌리며 밀어 넣어요).",
@@ -86,7 +88,8 @@ GUIDE = dict(
     common=[],
     simplify=["책 그림처럼 위아래가 아니라 옆으로 나란히 놓았어요(틀 윗변에 꽂으려고). 맞물림은 같아요.",
               f"이 크기는 단면 모듈 2(이에 수직으로 재면 {MN:.2f})로 키웠어요. 잇수 20 : 28, 헬릭스각 35°는 설계표와 같아요.",
-              "기어 뒤에 작은 고리(높이 1 mm)를 붙여 틀과 비비는 넓이를 줄였어요. 받침 틀과 손잡이는 책에 없는 것을 더했어요."],
+              "기어 뒤에 작은 고리(높이 1 mm)를 붙여 틀과 비비는 넓이를 줄였어요. 받침 틀과 손잡이는 책에 없는 것을 더했어요.",
+              "세운 틀은 두께 8 mm 모서리로만 서면 넘어지므로, 틀 밑에 7칸 빔 두 개를 앞뒤로 눕혀 발로 달았어요."],
 )
 
 
@@ -202,6 +205,100 @@ def check():
         ("지지대 없이 뽑힘: 이 옆면 / 이끝의 기운 각(45° 안)", bb < 45 and ba < 45, f"{bb:.1f}° / {ba:.1f}°"),
         ("이끝 두께 / 살 두께(이뿌리 ~ 십자 구멍)", tip > 0.6 and wall >= 2.0, f"{tip:.2f} mm / {wall:.1f} mm"),
         ("축 사이 = 피치 반지름 합 = 6칸", abs(D - 6 * STUD) < 1e-9, f"{RA:.0f} + {RB:.0f} = {D:.0f} mm"),
+    ] + rows3d()
+
+
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+# 단계 좌표: x 오른쪽, y 뒤, z 위. 20이 축 = 윗변 3번 = (0, ·, 0), 28이 축 = 9번 = (48, ·, 0).
+# 층(y): 손잡이 [−21, −13] → 기어 이 [−13, −1]·고리 [−1, 0] → 세운 7×11 틀 [0, 8] → 부시 [8, 16].
+# 5칸 축 y −24 ~ 16, 4칸 축 y −16 ~ 16. 기어는 고리(뽑을 때 위)가 틀 쪽이라 앞에서 보면 뽑는 자세를 뒤집은 모습이다
+# (두 기어가 함께 뒤집혀 맞물림은 같다). 아랫변 짝수 번(위아래로 뚫린 옆 구멍)에 발 핀.
+import holes as H
+import solids as SD
+
+FR_T = H.THICK
+FRAME = H.Frame("frame7x11", at=(-(HA - 1) * STUD, FR_T / 2, -6 * STUD), i="+z", j="+x")   # 긴 변을 아래로 세운 틀
+BACK_Y = (FR_T, 2 * FR_T)
+GEAR_Y = (-(W + HUB_H), 0.0)                      # 이 바닥 면 ~ 고리 끝(틀 앞면)
+KNOB_Y = (GEAR_Y[0] - FR_T, GEAR_Y[0])
+AX5_Y = (BACK_Y[1] - 5 * STUD, BACK_Y[1])
+AX4_Y = (BACK_Y[1] - 4 * STUD, BACK_Y[1])
+FRAME_BOT = -6 * STUD - 4.0
+FOOT_N = (2, 10)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = FR_T / 2
+FOOT_Y = (FOOT_YC - 5 * STUD, FOOT_YC + STUD)
+FOOT_TOP = FRAME_BOT
+FOOT_Z = FOOT_TOP - 4.0
+FOOT_PIN = (FOOT_TOP - STUD, FRAME_BOT + STUD)
+
+
+def pose():
+    log, _ = simulate()
+    return log[len(log) // 2]
+
+
+def gear3d(which="a"):
+    """뽑는 자세 (u, v, w) → (x0 + u, w + GEAR_Y[0], −v): 돌림(거울 아님). 앞에서 보면 뽑는 자세를 위아래로 뒤집은 모습"""
+    th, ps = pose()
+    body, x0, a = (body_a(), 0.0, th) if which == "a" else (body_b(), D, ps)
+    return _gear(body).rotate((0, 0, a)).transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], (x0, GEAR_Y[0], 0.0)))
+
+
+def inserts():
+    return [("20이 5칸 축", ("윗변", HA), "y"), ("28이 4칸 축", ("윗변", HB), "y")]
+
+
+def feet_inserts():
+    return [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N]
+
+
+def solids3d():
+    out = [("틀", SD.frame(FRAME)), ("20이 5칸 축", SD.cylinder((0, AX5_Y[0], 0), (0, AX5_Y[1], 0), 2.4)),
+           ("28이 4칸 축", SD.cylinder((D, AX4_Y[0], 0), (D, AX4_Y[1], 0), 2.4)),
+           ("손잡이 12이 기어", SD.tube((0, KNOB_Y[0], 0), (0, KNOB_Y[1], 0), 6.8)),
+           ("20이 기어", gear3d("a")), ("28이 기어", gear3d("b"))]
+    for x, nm in ((0.0, "20이"), (D, "28이")):
+        out.append((f"{nm} 뒤 부시", SD.tube((x, BACK_Y[0], 0), (x, BACK_Y[1], 0), 3.6)))
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_PIN[0]), (x, FOOT_YC, FOOT_PIN[1]), 2.4)))
+        bm = SD.box((x - 3.6, FOOT_Y[0] - 3.6, FOOT_TOP - STUD), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+        for k in range(7):
+            y = FOOT_Y[0] + STUD * k
+            bm = bm - SD.cylinder((x, y, FOOT_TOP - STUD - 1), (x, y, FOOT_TOP + 1), 2.45)
+        out.append((f"발 7칸 빔 x{x:.0f}", bm))
+    return out
+
+
+ALLOWED3 = {("20이 5칸 축", "20이 기어"), ("28이 4칸 축", "28이 기어")}   # 십자 구멍에 꽂힌 축(입체는 둥근 축으로 어림)
+
+
+def rows3d():
+    sol = solids3d()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, b = sol[i][0], sol[j][0]
+            if (a, b) in ALLOWED3 or (b, a) in ALLOWED3:
+                continue
+            v, hit = SD.overlap(sol[i][1], sol[j][1])
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    f0, f1 = FOOT_Y[0] - 3.6, FOOT_Y[1] + 3.6
+    st5 = 2 * FR_T + (W + HUB_H) + FR_T
+    return [
+        FRAME.check_row(inserts(), "틀 면에 수직으로 꽂는 축은 앞뒤로 뚫린 구멍(홀수 번)에만"),
+        FRAME.check_row(feet_inserts(), "발 핀은 아랫변의 위아래로 뚫린 옆 구멍(짝수 번)에"),
+        ("축 길이: 5칸 = 부시 8 + 틀 8 + 기어 13 + 손잡이 8 (+3), 4칸 = 손잡이 없이 (+3)",
+         st5 <= 5 * STUD and st5 - FR_T <= 4 * STUD and AX5_Y[0] <= KNOB_Y[0] and AX4_Y[0] <= GEAR_Y[0],
+         f"5칸 축 y {AX5_Y[0]:.0f} ~ {AX5_Y[1]:.0f}(꿴 것 {st5:.0f}), 4칸 축 y {AX4_Y[0]:.0f} ~ {AX4_Y[1]:.0f}(꿴 것 {st5 - FR_T:.0f})"),
+        ("틀·축·기어·발끼리 겹치지 않음(입체, 두 기어 맞물린 자세)", not bad,
+         ("; ".join(bad[:6])) if bad else f"짝 {n}번 재어 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음", f0 <= KNOB_Y[0] + 4.0 and f1 >= FR_T + 4.0 and FOOT_X[1] - FOOT_X[0] >= 4 * STUD,
+         f"발 y {f0:.1f} ~ {f1:.1f}(틀 0 ~ 8, 가장 앞 손잡이 {KNOB_Y[0]:.0f}), 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm, 발 핀 2칸"),
+        ("기어가 틀 아랫변·발에 닿지 않음", -(RB + ADD) > FRAME_BOT + 2, f"28이 가장 낮은 곳 z {-(RB + ADD):.1f}, 틀 아래 끝 {FRAME_BOT:.0f}"),
     ]
 
 
@@ -231,6 +328,8 @@ LC_STROKE = "#7c2d12"
 def _front(f, th, ps, title):
     fr, bot, left, right, top = frame(11, 7, -(HA - 1) * STUD, -6 * STUD)
     f.lego(fr, "frame7x11", 0.45, 0.9, dash="4 2")
+    for x in FOOT_X:            # 발(앞에서 본 7칸 빔 끝모습, 틀 밑)
+        f.lego(box(x - 3.6, FOOT_TOP - STUD, x + 3.6, FOOT_TOP), "beam7", 0.35, 0.9, dash="4 2")
     f.printed(rot(prof_a().difference(P.cross_hole()), th), 0.95)
     f.printed(mv(rot(prof_b().difference(P.cross_hole()), ps), D, 0), 0.95, "hp2")
     f.axle(0, 0, th, key="axle5")

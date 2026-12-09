@@ -4,10 +4,17 @@
 # 새로 뽑는 부품 없음: 나사 막대·너트 = 공용 904. 공구 대신 끈을 감아 나선을 보인다.
 # 틀: 7×11 틀 두 개를 긴 변이 아래로 가게 세워 56 mm 떨어지게 마주 놓는다(틀 좌표: 왼쪽 아래 구멍 (0,0), x 0~80, y 0~48).
 #     어미나사 = 윗변 3번 (16,48), 안내 축 = 윗변 1번 (0,48)(너트 먼 귀), 일감 축 = 윗변 7번 (48,48). 너트 가까운 귀 (32,48) = 끈 고리.
+#     틀 구멍(holes.py): 7×11 틀 윗변 1·3·7번(홀수 번)은 틀 면을 곧게 꿰뚫는 구멍이라 축을 꽂을 수 있다(2026-12-10 3D 로 다시 확인).
+#     두 틀은 세 축으로 이어져 앞뒤 72 mm 로 서므로 발이 따로 필요 없다.
+# 조립 자리(3D, 단계 그림·겹침 검사): x = 틀 가로(0~80), y = 축 방향(앞 틀 안쪽 면 y 0, 앞 = −y), z = 위(틀 아랫변 구멍 z 0, 탁자 z −4).
+#     레고 틀 두께 8(holes.THICK): 앞 틀 y −8~0, 뒤 틀 y 56~64.
 import math
+from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
+import solids as SD
 from draw import *  # noqa: F401,F403
 
 NO = 109
@@ -145,7 +152,98 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사) ═════════════
+LT = H.THICK
+FRAMES = {"앞": H.Frame("frame7x11", at=(0.0, -LT / 2, 0.0), i="+z", j="+x"),
+          "뒤": H.Frame("frame7x11", at=(0.0, GAP + LT / 2, 0.0), i="+z", j="+x")}
+ZT = 48.0                                   # 윗변 구멍 높이
+# 축마다 (키, 시작 y, 끝 y)와 그 위 고리 부품 (키, y0, y1)
+AX_LEAD = (-2 * LT, GAP + 2 * LT)           # 11칸: 12이 기어 앞면 −16 ~ 28이 기어 뒷면 72
+AX_GUIDE = (-LT - HB, GAP + LT / 2)         # 9칸: 앞 반 부시 −12 ~ 뒤 틀 두께 가운데 60
+AX_WORK = (-2 * LT, GAP + 2 * LT)           # 11칸: 앞 끝 −16(반 부시 앞으로 4 나옴) ~ 36이 기어 뒷면 72
+RINGS = [("gear12", LEAD, -2 * LT, -LT), ("half_bush", LEAD, 0.0, HB), ("half_bush", LEAD, GAP - HB, GAP), ("gear28", LEAD, GAP + LT, GAP + 2 * LT),
+         ("half_bush", GUIDE_AX, -LT - HB, -LT), ("half_bush", GUIDE_AX, 0.0, HB),
+         ("half_bush", WORK, -LT - HB, -LT), ("gear36", WORK, GAP + LT, GAP + 2 * LT)]
+R_ROOT = {"gear12": 12 / 2 - 1.25, "gear28": 28 / 2 - 1.25, "gear36": 36 / 2 - 1.25, "half_bush": 3.6}
+NUT_SHOW = NUT0                             # 단계 그림의 너트 자리(나사 막대 앞 끝)
+
+
+def W(p, a):
+    """틀 앞모습 자리 p = (가로 x, 높이) 와 축 방향 a → 3D (x, y, z)"""
+    return (p[0], a, p[1])
+
+
+def _to_axis(m, y0):
+    """제 z 축이 축 방향(+y)으로 가게: (u, v, w) → (x u, y w + y0, z −v + 48) (돌림이라 거울이 아님, 너트 귀는 x 방향)"""
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, 1], [0, -1, 0]], (LEAD[0], y0, LEAD[1])))
+
+
+def rod_at(light=False):
+    """904 나사 막대(어미나사), y 4 ~ 52. 너트와 시작이 같은 자리(피치의 정수배)라 돌리지 않아도 나사산이 맞는다"""
+    if light:
+        r = CM.thread_solid(CM.screw_prof, CM.SC_P, CM.SC_LEN, n_sec=48, per_turn=12) - CM.prism(P.cross_hole(), -1, CM.SC_LEN + 1)
+    else:
+        r = CM.screw_rod()
+    return _to_axis(r, HB)
+
+
+def nut_at(y0=NUT_SHOW, light=False):
+    if light:
+        void = CM.thread_solid(CM.nut_void_prof, CM.SC_P, T + 2 * CM.SC_P, n_sec=48, per_turn=12).translate((0, 0, -CM.SC_P))
+        n = CM.prism(CM.nut_plan_outer(), 0, T) - void
+    else:
+        n = CM.nut()
+    return _to_axis(n, y0)
+
+
+def inserts():
+    """틀마다 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("어미나사 축", ("윗변", 3), "y"), ("안내 축", ("윗변", 1), "y"), ("일감 축", ("윗변", 7), "y")]
+
+
+@lru_cache(None)
+def solids():
+    out = [(f"{k} 틀", SD.frame(F)) for k, F in FRAMES.items()]
+    out += [("어미나사 축(11칸)", SD.axle(W(LEAD, AX_LEAD[0]), W(LEAD, AX_LEAD[1]))),
+            ("안내 축(9칸)", SD.axle(W(GUIDE_AX, AX_GUIDE[0]), W(GUIDE_AX, AX_GUIDE[1]))),
+            ("일감 축(11칸)", SD.axle(W(WORK, AX_WORK[0]), W(WORK, AX_WORK[1]))),
+            ("904 나사 막대", rod_at()), ("904 너트", nut_at())]
+    for k, p, a, b in RINGS:
+        out.append((f"{k} x{p[0]:.0f} y{a:.0f}", SD.tube(W(p, a), W(p, b), R_ROOT[k])))
+    return out
+
+
+def overlaps():
+    sol = solids()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if {a, b} == {"어미나사 축(11칸)", "904 나사 막대"}:      # 축이 막대의 십자 구멍에 들어감
+                continue
+            v, hit = SD.overlap(ma, mb)
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, n
+
+
 def check():
+    bad_ov, worst_ov, nov = overlaps()
+    return [
+        FRAMES["앞"].check_row(inserts(), "앞 틀: 축은 틀 면을 곧게 꿰뚫는 구멍에만"),
+        FRAMES["뒤"].check_row(inserts(), "뒤 틀: 축은 틀 면을 곧게 꿰뚫는 구멍에만"),
+        ("레고·출력 부품끼리 겹치지 않음(너트는 막대 앞 끝)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼, 나사산 맞음)"),
+        ("축 길이: 어미나사·일감 11칸, 안내 9칸", AX_LEAD[1] - AX_LEAD[0] == 11 * STUD and AX_WORK[1] - AX_WORK[0] == 11 * STUD
+         and AX_GUIDE[1] - AX_GUIDE[0] == 9 * STUD, f"어미나사 y {AX_LEAD[0]:.0f}~{AX_LEAD[1]:.0f}, 일감 {AX_WORK[0]:.0f}~{AX_WORK[1]:.0f}, 안내 {AX_GUIDE[0]:.0f}~{AX_GUIDE[1]:.0f}"),
+        ("두 틀을 세 축이 이어 앞뒤로 넓게 섬(발 없이)", GAP + 2 * LT >= 40, f"앞뒤 {GAP + 2 * LT:.0f} mm, 가로 {10 * STUD + 8:.0f} mm"),
+    ] + _check_old()
+
+
+def _check_old():
     rod, nutp = CM.screw_axial_profiles()
     gap = rod.distance(nutp)
     dist = math.dist(LEAD, WORK)

@@ -97,7 +97,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M447.83,350.04 L449.86,339.43 L456.93,340.78 L454.90,351.39 L447.83,350.04Z" fill="url(#hp2)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M447.83,350.04 L449.86,339.43 L456.93,340.78 L454.90,351.39 L447.83,350.04Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="455.0" y="335.2" class="n" font-size="9.5" text-anchor="middle">12</text>
-<text x="440.0" y="514.4" class="s" font-size="11" text-anchor="middle">돌기 원뿔을 가는 끝에서 본 모습: 돌기 방위(점선 = 넓은 끝)</text>
+<text x="440.0" y="514.4" class="s" font-size="11" text-anchor="middle">돌기 원뿔을 앞(넓은 끝 쪽)에서 꿰뚫어 본 돌기 방위(점선 = 넓은 끝 둘레)</text>
 <path d="M560.00,591.00 L560.00,535.00 L536.00,535.00 L536.00,591.00 L560.00,591.00Z" fill="#fb923c" fill-opacity="0.6" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M560.00,591.00 L560.00,535.00 L536.00,535.00 L536.00,591.00 L560.00,591.00Z" fill="url(#hp2)" fill-opacity="0.6" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M560.00,591.00 L560.00,535.00 L536.00,535.00 L536.00,591.00 L560.00,591.00Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>

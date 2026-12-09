@@ -1,19 +1,30 @@
 # 295 원통 탈진기(바퀴 일부 확대 — 원통 A·B 의 여러 자세) — 294 와 같은 장치(같은 부품·같은 조립)의 원통 둘레를 크게 그려,
 # 한 번 흔들리는 동안 원통 입술 A(입구)·B(출구)와 쐐기 이 a·b·c 가 취하는 여러 자리를 차례로 보인다.
+# 받침은 294 와 같이 고침(2026-12-10): 세로 15칸 빔(아랫변·윗변 7번 3칸 핀) + 7칸 빔 발. 아래 「받침」 주석 참고.
 # 설계표: docs/mm507-sheets/295.md · 294.md. 번호 파일끼리 불러 쓰지 않는 규칙이라 n294.py 의 치수·계산을 그대로 옮겨 적었다(바꿀 때는 둘 다).
+# 껍질 모양은 설계표의 움직임표(바깥 쉼 → 충격 1 → 안쪽 쉼 → 충격 2)를 따라 쐐기 이가 지나가는 자리를 원통 관에서 깎아 낸 나머지다.
+# 좌표(mm): 11×15 틀을 세운 앞모습, 왼쪽 아래 구멍이 (0,0). z 는 틀 앞면이 0, 앞으로 +.
+# 받침(2026-12-10 고침): 11×15 틀의 왼변·오른변 짝수 번(12번)은 옆으로 뚫린 구멍이라 가로 빔을 3칸 핀으로 꿸 수 없다.
+#   그래서 15칸 빔 두 개를 틀 앞·뒤에 세로로 대고 아랫변 7번·윗변 7번(앞뒤로 뚫린 구멍)에 3칸 핀으로 꿰어, 두 축을 이 세로 빔의
+#   7번·12번 구멍에 꽂는다(두 축 사이 40 mm 그대로, 장치 전체를 한 칸 오른쪽 x 48 로 옮김).
+#   세운 틀이 두께 8 mm 모서리로만 서면 넘어지므로 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂고 7칸 빔 둘을 앞뒤로 눕혀 발로 쓴다.
+#   3D 검사(구멍 방향·겹침)는 틀 좌표(x 오른쪽, y 뒤, z 위, 틀 앞면 y 0)로 한다: 앞모습 (x, y, 앞 z) → (x, −z, y).
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
 import parts as P
+import solids as SD
 from draw import *  # noqa: F401,F403
 from shapely.geometry import MultiPolygon
 
 NO = 295
 NAME = "원통 탈진기(바퀴 일부 확대)"
 
-WC = (40.0, 48.0)          # 탈진 바퀴 축: 가로 빔(7번 높이) 6번 구멍
-CC = (40.0, 88.0)          # 원통(균형 바퀴) 축: 가로 빔(12번 높이) 6번 구멍
+BEAM_X, BEAM_N = 48.0, 7   # 세로 15칸 빔: 아랫변·윗변 7번(x 48)
+WC = (BEAM_X, 48.0)        # 탈진 바퀴 축: 세로 빔 7번 구멍
+CC = (BEAM_X, 88.0)        # 원통(균형 바퀴) 축: 세로 빔 12번 구멍
 NT, PITCH = 10, 36.0
 RP = 42.0                  # 쐐기 끝 반지름(원통 축이 이 원 안쪽 2 mm)
 RO, RI = 8.0, 5.0          # 원통 바깥·안 반지름(껍질 두께 3)
@@ -21,10 +32,22 @@ WL, WH = 8.0, 3.0          # 쐐기 길이(시위), 뒤꿈치 높이
 R_RIM = RP - 14.0          # 바퀴 원판 반지름
 AMP = 110.0                # 원통(균형 바퀴) 흔들림(±도)
 CLR = 0.15
-Z_WHEEL = (25.0, 31.0)     # 바퀴 이 층
-Z_SHELL = (24.3, 31.8)     # 원통 껍질
+# 앞뒤 층(앞모습 z, 틀 앞면 0): 앞 세로 빔 0~8 → 작은 바퀴(폭 14) 8.2~22.2 → 원통 마개 22.5~27.5 → 껍질 27.5~35.0
+#   바퀴 축: 앞 빔 → 부시 8~16 → 부시 16~24 → 반 부시 24~28 → 탈진 바퀴 28.2~34.2(북 ~39.2, 끝 테 ~41.2)
+FR_T = HOL.THICK           # 레고 틀·빔 두께 8
+Z_BAL = (8.2, 22.2)        # 작은 바퀴(균형 바퀴, 폭 14)
+Z_WHEEL = (28.2, 34.2)     # 바퀴 이 층
+Z_SHELL = (27.5, 35.0)     # 원통 껍질
 CAP_T = 5.0                # 원통 뒤 마개(십자 구멍)
+Z_CAP = (Z_SHELL[0] - CAP_T, Z_SHELL[0])
 DRUM_R, DRUM_L, FL_R = 6.0, 5.0, 8.0
+Z_WC_SPACE = [("bush", FR_T, 2 * FR_T), ("bush", 2 * FR_T, 3 * FR_T), ("half_bush", 3 * FR_T, 3 * FR_T + 4.0)]
+Z_WC_BACK = ("bush", -3 * FR_T, -2 * FR_T)      # 바퀴 축 뒤 끝 막이(뒤 빔 뒤)
+AX_WC = ("axle8", -3 * FR_T, -3 * FR_T + 64.0)   # 바퀴 축 8칸: 뒤 부시 ~ 북 속(앞 끝 z 40)
+AX_CC = ("axle6", Z_CAP[1] - 48.0, Z_CAP[1])     # 원통 축 6칸: 앞 끝이 마개 앞면과 맞음(원통 속은 비어 있음)
+# 발
+FOOT_N = (2, 10)
+STRING_Z = Z_WHEEL[1] + DRUM_L / 2               # 끈이 내려오는 앞뒤 자리(북 가운데)
 # 설계표 움직임표(원통 각 ψ, 바퀴 각 φ) — 바퀴는 시계로(φ 가 줄어듦). 이 장치는 이 10개라 바퀴 각을 36/30 배
 TAB = [(110.0, 0.8837), (9.13, 0.8837), (-26.37, -9.1710), (-26.37, -11.5486), (-110.0, -11.5486), (-24.37, -11.5486),
        (18.92, -21.1435), (18.92, -29.1163), (110.0, -29.1163)]
@@ -199,13 +222,14 @@ PARTS = [
 GUIDE = dict(
     principle="294 와 같은 원통 탈진기를 원통 둘레만 크게 보아요. 쐐기 이 a 의 끝이 껍질 바깥에 얹혀 있다가, 입구 입술 A 가 비켜나면 쐐기 비탈이 A 를 밀며 원통 안으로 들어가요(충격 1). "
               "안쪽 벽에 얹혀 쉬다가 원통이 되돌아오면 출구 입술 B 를 밀며 빠져나가고(충격 2), 다음 이 b 가 바깥에 얹혀요. 한 번 오갈 때 충격이 두 번, 바퀴는 이 하나만큼 가요.",
-    lego=[("frame11x15", 1, "세움"), ("beam11", 4, "바퀴 축 받침 앞·뒤, 원통 축 받침 앞·뒤"), ("pin3", 4, "받침 앞·틀·뒤 꿰기"),
-          ("axle7", 1, "바퀴 축"), ("axle5", 1, "원통 축"), ("bush", 3, "띄우개 2, 막이 1"), ("wheel_small", 1, "균형 바퀴")],
+    lego=[("frame11x15", 1, "세움"), ("beam15", 2, "세로 받침 앞·뒤"), ("pin3", 2, "세로 받침 앞·틀·뒤 꿰기"),
+          ("axle8", 1, "바퀴 축"), ("axle6", 1, "원통 축"), ("bush", 3, "띄우개 2, 막이 1"), ("half_bush", 1, "띄우개"),
+          ("wheel_small", 1, "균형 바퀴"), ("pin", 2, "발"), ("beam7", 2, "발(틀 밑에 앞뒤로)")],
     buy=[("끈", "40 cm"), ("고리 추 50 g", "1개")],
     steps=[
         "294 와 똑같이 만들어요(부품·구멍 번호 모두 같아요). 294 를 만들었다면 그대로 써요.",
-        "11×15 틀의 7번·12번 높이에 11칸 빔 앞·뒤를 3칸 핀으로 꿰고, 12번 높이 6번 구멍에 원통 축(작은 바퀴 + 원통), 7번 높이 6번 구멍에 바퀴 축(부시 2개 + 탈진 바퀴)을 꽂아요.",
-        "끈과 50 g 추를 걸고, 균형 바퀴를 아주 천천히 돌려 가며 원통 둘레를 봐요: 바깥 쉼 → 입구 입술을 밂 → 안쪽 쉼 → 출구 입술을 밂.",
+        "11×15 틀 밑에 7칸 빔 발 둘을 달고, 아랫변·윗변 7번에 3칸 핀으로 15칸 빔 둘을 틀 앞·뒤에 세로로 꿰어요. 세로 빔 12번 구멍에 원통 축(6칸 축 + 작은 바퀴 + 원통), 7번 구멍에 바퀴 축(8칸 축 + 부시 2개 + 반 부시 + 탈진 바퀴)을 꽂아요.",
+        "끈과 50 g 추를 걸고(발 뒤쪽은 책으로 눌러 둠), 균형 바퀴를 아주 천천히 돌려 가며 원통 둘레를 봐요: 바깥 쉼 → 입구 입술을 밂 → 안쪽 쉼 → 출구 입술을 밂.",
     ],
     ask=["쐐기 이 끝이 원통 바깥에 얹혀 있을 때 원통을 돌리면 끝이 껍질 위를 미끄러져요. 이때 바퀴가 돌지 않는 까닭은 무엇일까요?",
          "충격이 한 번 오갈 때 두 번 있어요. 각각 어느 입술(A·B)에서 일어날까요?"],
@@ -213,8 +237,124 @@ GUIDE = dict(
     common=[],
     simplify=["실제 원통은 아주 작고 이가 15개예요. 여기서는 원통 지름 16 mm, 이 10개로 키워 보이게 했어요.",
               "책의 원통은 쐐기 높이와 살 높이가 달리 깎여 있어요(반 껍질·통로). 여기서는 바퀴를 한 층으로 뽑아 껍질이 한 가지 모양(약 110°)만 남아요. 쉼과 충격의 차례는 같아요.",
-              "밸런스 대신 상자의 작은 바퀴를 원통 축에 끼워 손으로 흔들어요. 태엽통 대신 끈과 50 g 추."],
+              "밸런스 대신 상자의 작은 바퀴를 원통 축에 끼워 손으로 흔들어요. 태엽통 대신 끈과 50 g 추.",
+              "11×15 틀의 옆 변 짝수 번 구멍은 옆으로 뚫려 있어, 15칸 빔을 세로로 대어 두 축을 받치고 틀 밑에 7칸 빔 발을 달았어요(294 와 같음)."],
 )
+
+
+# ── 3D 자리(틀 좌표: x 오른쪽, y 뒤, z 위, 틀 앞면 y 0) — 구멍 방향·겹침 검사와 단계 그림(steps/m294.py)이 함께 쓴다 ──
+FRAME = HOL.Frame("frame11x15", at=(0.0, FR_T / 2, 0.0), i="+x", j="+z")   # 세운 11×15 틀(긴 변이 세로, 구멍 축 y)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = FR_T / 2                                  # 발 핀 자리 y 4(틀 두께 가운데)
+FOOT_Y = (FOOT_YC - 3 * STUD, FOOT_YC + 3 * STUD)  # 7칸 빔 끝 구멍(가운데 구멍이 핀): 앞으로 세 칸, 뒤로 세 칸
+FOOT_TOP = -FR_T / 2                                # 발 빔 윗면 = 틀 아랫면
+FOOT_Z = FOOT_TOP - FR_T / 2                        # 발 빔 가운데
+FOOT_PIN = (FOOT_TOP - FR_T, FOOT_TOP + FR_T)       # 발 핀(2칸): 발 빔 8 + 틀 아랫변 8
+FLOOR = FOOT_TOP - FR_T                             # 바닥(발 빔 아랫면)
+BEAM_FRONT, BEAM_BACK = (-FR_T, 0.0), (FR_T, 2 * FR_T)   # 세로 15칸 빔 y 범위(앞·뒤)
+BEAM_Z = (0.0, 14 * STUD)                           # 세로 빔 1번·15번 구멍 높이(아랫변·윗변)
+
+
+def W(x, y, z=0.0):
+    """앞모습 (x, y, 앞으로 z) → 틀 좌표 (x, y 뒤, z 위)"""
+    return (float(x), float(-z), float(y))
+
+
+def _to_world(m, c, z0):
+    """제 좌표(앞모습 평면 X·Y, 두께 Z 가 앞으로)로 만든 출력 부품을 앞모습 자리 c, 앞으로 z0 에서 시작하게"""
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (c[0], -z0, c[1])))
+
+
+def wheel_world(phi):
+    return _to_world(_wheel_make().rotate((0, 0, phi)), WC, Z_WHEEL[0])
+
+
+def cylinder_world(th):
+    return _to_world(_cylinder_make().rotate((0, 0, th)), CC, Z_CAP[0])
+
+
+def pose():
+    """단계 그림 자세: 계산한 움직임의 가운데쯤(원통 각, 바퀴 각)"""
+    rows = simulate()[0]
+    t, th, phi = rows[len(rows) // 2]
+    return th, phi
+
+
+def inserts():
+    """틀 구멍에 꽂는 것 전부(이름, 자리, 꽂는 방향)"""
+    out = [("세로 빔 3칸 핀(아래)", ("아랫변", BEAM_N), "y"), ("세로 빔 3칸 핀(위)", ("윗변", BEAM_N), "y")]
+    out += [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N]
+    return out
+
+
+def _beam_solid(x, ys, z0, n):
+    """세로로 선 n 칸 빔(구멍 축 y): 1번 구멍 높이 z0"""
+    b = SD.box((x - 3.6, ys[0], z0 - 3.6), (x + 3.6, ys[1], z0 + (n - 1) * STUD + 3.6))
+    for k in range(n):
+        b = b - SD.cylinder((x, ys[0] - 1, z0 + k * STUD), (x, ys[1] + 1, z0 + k * STUD), 2.45)
+    return b
+
+
+def _foot_solid(x):
+    b = SD.box((x - 3.6, FOOT_Y[0] - 3.6, FOOT_Z - FR_T / 2), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+    for k in range(7):
+        y = FOOT_Y[0] + STUD * k
+        b = b - SD.cylinder((x, y, FOOT_Z - 5), (x, y, FOOT_Z + 5), 2.45)
+    return b
+
+
+def _on_axle(key, c, z0, z1, r):
+    return (key, SD.tube(W(*c, z0), W(*c, z1), r))
+
+
+def solids3d():
+    """[(이름, 입체, 꿴 축 이름 또는 None)] — 겹침 검사용"""
+    th, phi = pose()
+    s = [("틀", SD.frame(FRAME), None)]
+    s += [("앞 세로 빔", _beam_solid(BEAM_X, BEAM_FRONT, 0.0, 15), None), ("뒤 세로 빔", _beam_solid(BEAM_X, BEAM_BACK, 0.0, 15), None)]
+    s += [(f"3칸 핀 z{z:.0f}", SD.cylinder((BEAM_X, BEAM_FRONT[0], z), (BEAM_X, BEAM_BACK[1], z), 2.4), None) for z in BEAM_Z]
+    for x in FOOT_X:
+        s += [(f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_PIN[0]), (x, FOOT_YC, FOOT_PIN[1]), 2.4), None),
+              (f"발 빔 x{x:.0f}", _foot_solid(x), None)]
+    s += [("바퀴 축", SD.axle(W(*WC, AX_WC[1]), W(*WC, AX_WC[2])), "ax_wc"), ("원통 축", SD.axle(W(*CC, AX_CC[1]), W(*CC, AX_CC[2])), "ax_cc")]
+    for k, z0, z1 in Z_WC_SPACE + [Z_WC_BACK]:
+        s.append((f"{k} z{z0:.0f}", SD.tube(W(*WC, z0), W(*WC, z1), 3.6), "ax_wc"))
+    s.append(("작은 바퀴", SD.tube(W(*CC, Z_BAL[0]), W(*CC, Z_BAL[1]), 28.0), "ax_cc"))
+    s.append(("탈진 바퀴", wheel_world(phi), "ax_wc"))
+    s.append(("원통", cylinder_world(th), "ax_cc"))
+    return s
+
+
+def check3d():
+    sol = solids3d()
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, b = sol[i], sol[j]
+            if {a[0], b[0]} == {"탈진 바퀴", "원통"}:
+                continue        # 쐐기 이 × 껍질은 위 2D 움직임 계산에서 봄
+            if a[2] and a[2] == b[2] and ({a[0], b[0]} & {"바퀴 축", "원통 축"}):
+                continue        # 축 ↔ 그 축에 꿴 부품(십자 구멍)
+            v, hit = SD.overlap(a[1], b[1])
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a[0]}↔{b[0]} {v:.2f}")
+    # 축 길이: 뒤 빔 ~ 꿴 부품을 다 지나는지
+    wc_ok = AX_WC[1] <= Z_WC_BACK[1] + 0.01 and Z_WC_BACK[2] <= -2 * FR_T + 0.01 and AX_WC[2] >= Z_WHEEL[1] + 2 and AX_WC[2] <= Z_WHEEL[1] + DRUM_L + 2.0
+    cc_ok = AX_CC[1] <= -2 * FR_T and abs(AX_CC[2] - Z_CAP[1]) < 0.01 and AX_CC[1] < Z_BAL[0]
+    f0, f1 = -(FOOT_Y[0] - 3.6), -(FOOT_Y[1] + 3.6)   # 앞모습 z 로: 발 앞 끝, 뒤 끝
+    return [
+        FRAME.check_row(inserts(), "틀 면에 수직으로 꽂는 3칸 핀은 앞뒤로 뚫린 구멍에, 발 핀은 위아래로 뚫린 옆 구멍에"),
+        ("겹침 0(입체): 틀·세로 빔·핀·발·축·부시·작은 바퀴·출력 부품", not bad,
+         "; ".join(bad) if bad else f"입체 {len(sol)}개 짝마다 겹친 부피 최대 {worst:.3f} mm³"),
+        ("바퀴 축 8칸: 뒤 부시 ~ 탈진 바퀴 북 속 / 원통 축 6칸: 뒤 빔 뒤 ~ 마개 앞면", wc_ok and cc_ok,
+         f"바퀴 축 z {AX_WC[1]:.0f}~{AX_WC[2]:.0f}(바퀴 {Z_WHEEL[0]}~, 끝 테 앞면 {Z_WHEEL[1] + DRUM_L + 2:.1f}) / 원통 축 z {AX_CC[1]:.1f}~{AX_CC[2]:.1f}(마개 {Z_CAP[0]}~{Z_CAP[1]})"),
+        ("세로 빔 3칸 핀 = 뒤 빔 + 틀 + 앞 빔, 발 핀 2칸 = 발 빔 + 틀 아랫변", BEAM_BACK[1] - BEAM_FRONT[0] == 3 * STUD and FOOT_PIN[1] - FOOT_PIN[0] == 2 * STUD,
+         f"{BEAM_BACK[1] - BEAM_FRONT[0]:.0f} mm / {FOOT_PIN[1] - FOOT_PIN[0]:.0f} mm"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있고, 끈은 발 앞 끝보다 앞으로 내려옴", f0 >= Z_WC_SPACE[0][1] + 10 and STRING_Z >= f0 + 8 and FOOT_X[1] - FOOT_X[0] >= 6 * STUD,
+         f"발 앞모습 z {f1:.1f} ~ {f0:.1f}, 끈 z {STRING_Z:.1f}, 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm"),
+        ("작은 바퀴(균형 바퀴)가 바닥에 닿지 않음", CC[1] - 28.0 > FLOOR + 1, f"바퀴 아래 끝 높이 {CC[1] - 28.0:.0f}, 바닥 {FLOOR:.0f}"),
+    ]
 
 
 # ── 검사 ─────────────────────────────────────────────
@@ -253,7 +393,8 @@ def check():
         ("이 사이 빈칸(이 간격 6 mm 이상)", tip_gap >= 6, f"{tip_gap:.1f} mm(이 간격 {2 * math.pi * RP / NT:.1f})"),
         ("균형 바퀴(작은 바퀴 Ø56) ↔ 바퀴 축", bal >= 1.0, f"{bal:.1f} mm"),
         ("앞뒤: 마개 앞면 = 껍질 시작, 바퀴 층이 껍질 안", Z_SHELL[0] <= Z_WHEEL[0] - 0.5 and Z_SHELL[1] >= Z_WHEEL[1] + 0.5, f"껍질 {Z_SHELL[0]}~{Z_SHELL[1]}, 바퀴 {Z_WHEEL[0]}~{Z_WHEEL[1]}"),
-    ]
+        ("앞뒤: 작은 바퀴 ↔ 앞 세로 빔 / 원통 마개", Z_BAL[0] >= FR_T + 0.1 and Z_CAP[0] >= Z_BAL[1] + 0.2, f"작은 바퀴 {Z_BAL[0]}~{Z_BAL[1]}, 마개 {Z_CAP[0]}~"),
+    ] + check3d()
 
 
 # ── 그림 ─────────────────────────────────────────────
@@ -271,15 +412,16 @@ def zoom(f, px, py, th, phi, title, s=7.0):
 def front_scene(f, th, phi):
     fr, bot, left, right, top = frame(11, 15, 0, 0)
     f.lego(fr, "frame11x15", 0.9)
-    for y in (WC[1], CC[1]):
-        g, pts = beam(11, 0, y)
-        f.lego(g, "beam11", 0.95)
-        for x in (0, 80):
-            f.lego(Point(x, y).buffer(2.4, 24), "pin3", 1.0, 0.9)
+    g, pts = beam(15, BEAM_X, 0, 90)
+    f.lego(g, "beam15", 0.95)
+    for y in (0, 112):
+        f.lego(Point(BEAM_X, y).buffer(2.4, 24), "pin3", 1.0, 0.9)
+    for x in FOOT_X:
+        f.lego(box(x - 3.6, -12, x + 3.6, -4), "beam7", 0.9)
     f.lego(Point(*CC).buffer(28, 96).difference(Point(*CC).buffer(14, 64)), "wheel_small", 0.4, 0.9)
     f.printed(rot(mv(wheel_plan(), *WC), phi, *WC), 0.85)
     f.path(Point(*WC).buffer(DRUM_R, 64), "none", C["part_s"], 0.8, dash="3 2")
-    f.axle(*WC, phi, key="axle7")
+    f.axle(*WC, phi, key="axle8")
     f.printed(Point(*CC).buffer(RO, 64), 0.35, "hp2", 0.8, dash="3 2")
     f.printed(pal_at(th), 1.0, "hp", 1.3)
 

@@ -4,21 +4,33 @@
 # 설계표: docs/mm507-sheets/296.md (균형 바퀴 각만 시간표, 레버 각은 핀과 홈의 기하, 바퀴 각은 이와 팔레트가 닿는 데서)
 # 팔레트 모양은 「뜻한 움직임(잠김 → 충격 → 드롭)」 동안 이가 지나가는 자리를 덩어리에서 깎아 내어 만든다(n211 과 같은 방법).
 # 좌표(mm): 11×15 틀을 세운 앞모습, 왼쪽 아래 구멍이 (0,0). z 는 틀 앞면이 0, 앞으로 +.
+# 받침(2026-12-10 고침): 11×15 틀의 왼변·오른변 짝수 번(6번·12번)과 윗변 6번은 옆으로 뚫린 구멍이라 가로 빔을 3칸 핀으로 꿰거나 축을 꽂을 수 없다.
+#   그래서 15칸 빔 두 개를 틀 앞·뒤에 세로로 대어(아래 끝 = 아랫변 7번에 3칸 핀, 위 끝 = 윗변 7번을 지나는 균형 바퀴 축) 세 축을 세로 빔의
+#   6번·11번·15번 구멍에 꽂는다(세 축 사이 거리 그대로, 장치 전체를 한 칸 오른쪽 x 48 로 옮김).
+#   멈춤 핀 두 개(빔 5·7번)를 달 가로 빔도 세로 빔과 겹쳐 둘 수 없어, 멈춤 핀 하나를 세로 빔 12번 구멍에 꽂고 레버 줄기에 그 핀이 드나드는
+#   부채꼴 창을 냈다(창 양 끝이 레버 각 ±12° 에서 핀에 닿음 = 멈춤). 레버의 팔레트·갈래 홈·축 자리는 그대로다.
+#   세운 틀이 두께 8 mm 모서리로만 서면 넘어지므로 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂고 7칸 빔 둘을 앞뒤로 눕혀 발로 쓴다.
+#   3D 검사(구멍 방향·겹침)는 틀 좌표(x 오른쪽, y 뒤, z 위, 틀 앞면 y 0)로 한다: 앞모습 (x, y, 앞 z) → (x, −z, y).
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
 import parts as P
+import solids as SD
 from draw import *  # noqa: F401,F403
 from shapely.geometry import MultiPolygon
 
 NO = 296
 NAME = "레버 탈진기"
 
-WC = (40.0, 40.0)          # 탈진 바퀴 축: 가로 빔(왼변·오른변 6번 높이) 6번 구멍
-BV = (40.0, 80.0)          # 레버 축: 가로 빔(11번 높이) 6번 구멍
-DV = (40.0, 112.0)         # 균형 바퀴 축: 윗변 6번 구멍
-BANK_Y = 88.0              # 멈춤 핀 빔(12번 높이) — 5번·7번 구멍에 핀
+BEAM_X, BEAM_N = 48.0, 7   # 세로 15칸 빔: 아랫변·윗변 7번(x 48)
+WC = (BEAM_X, 40.0)        # 탈진 바퀴 축: 세로 빔 6번 구멍
+BV = (BEAM_X, 80.0)        # 레버 축: 세로 빔 11번 구멍
+DV = (BEAM_X, 112.0)       # 균형 바퀴 축: 세로 빔 15번 구멍 = 윗변 7번
+BANK_Y = 88.0              # 멈춤 핀: 세로 빔 12번 구멍(레버 줄기의 창 속)
+STEM_HW = 6.5              # 레버 줄기 반폭(창 둘레 살 2 mm 넘게)
+BUSH_R = 3.6               # 부시 반지름
 NT = 15
 PITCH = 360.0 / NT         # 24°
 RT = 34.64                 # 이끝 반지름(레버 축과 접선 자리: 40·cos30°)
@@ -139,17 +151,21 @@ def pallets():
     return en, ex
 
 
-def bank_hw():
-    """멈춤 핀(빔 5·7번)에 레버 각 ±LB 에서 닿는 레버 줄기 반폭"""
-    q = rot(Point(DV[0] - 8.0, BANK_Y), -LB, *BV)
-    return abs(q.x - BV[0]) - PINR
+def bank_pin():
+    return Point(BV[0], BANK_Y).buffer(PINR, 32)
+
+
+@lru_cache(None)
+def bank_window():
+    """레버 좌표(각 0)에서 멈춤 핀이 지나는 자리: 레버 각 −LB~+LB 동안 핀 자리를 모은 부채꼴 창(양 끝에서 핀에 닿음)"""
+    return unary_union([rot(bank_pin(), -lam, *BV) for lam in np.linspace(-LB, LB, 97)])
 
 
 @lru_cache(None)
 def lever_body():
     """레버(앞모습, 각 0): 허브 + 두 팔레트로 가는 팔 + 위로 뻗은 줄기(멈춤 핀 자리 좁음) + 갈래 홈 머리"""
     en, ex = pallets()
-    hw = bank_hw()
+    hw = STEM_HW
     hub = Point(*BV).buffer(7.0, 64)
     arms = unary_union([unary_union([hub, en.buffer(0.01)]).convex_hull, unary_union([hub, ex.buffer(0.01)]).convex_hull])
     stem = box(BV[0] - hw, BV[1], BV[0] + hw, 97.0)
@@ -160,16 +176,17 @@ def lever_body():
     body = unary_union([arms, stem, head]).difference(slot)
     body = body.difference(sweeps()[1]).difference(sweeps()[0]).difference(pin_sweep())
     body = body.buffer(-1.0, 16).buffer(1.0, 16)
-    body = unary_union([body, en, ex])
+    body = unary_union([body, en, ex]).difference(bank_window())
     g = max(polys(body), key=lambda p: p.area)
     return Polygon(g.exterior, [r for r in g.interiors])
 
 
 @lru_cache(None)
 def pin_sweep():
-    """레버 좌표로 옮긴 충격 핀 자리(균형 바퀴 −180~180°)와 균형 바퀴 축 자리(틈 0.3·0.6)"""
+    """레버 좌표로 옮긴 충격 핀 자리(균형 바퀴 −180~180°)와 균형 바퀴 축의 부시 자리(반지름 3.6, 틈 0.3·0.6) —
+    부시(앞 빔과 2칸 빔 사이 띄우개)가 레버와 같은 층에 있어 갈래 홈 머리 꼭대기를 부시 둘레만큼 덜어 낸다"""
     pins = [rot(imp_pin(b), -lever_of(b), *BV) for b in np.arange(-180, 180.1, 0.5)]
-    ax = [rot(Point(*DV).buffer(2.56, 32), -lam, *BV) for lam in np.arange(-LB, LB + 0.01, 0.5)]
+    ax = [rot(Point(*DV).buffer(BUSH_R, 32), -lam, *BV) for lam in np.arange(-LB, LB + 0.01, 0.5)]
     return unary_union([unary_union(pins).buffer(0.3, 16), unary_union(ax).buffer(0.6, 16)])
 
 
@@ -295,30 +312,176 @@ GUIDE = dict(
     principle="균형 바퀴가 크게 좌우로 돌 때, 축에 달린 2칸 빔의 충격 핀이 한가운데에서만 레버 끝 갈래 홈에 들어가 레버를 반대쪽으로 툭 젖혀요. "
               "레버 아래 닻의 두 팔레트가 번갈아 바퀴 이 사이로 들어갔다 나오며, 한 번 젖힐 때마다 바퀴가 반 칸(12°)씩 가요. "
               "이가 팔레트 끝 비탈을 밀고 나가면서 레버를 통해 균형 바퀴를 살짝 밀어 줘요. 핀이 홈을 떠난 동안 레버는 멈춤 핀에 기대 있고 바퀴도 멈춰 있어요.",
-    lego=[("frame11x15", 1, "세움"), ("beam11", 6, "가로 받침 앞·뒤 2쌍, 멈춤 핀 빔, 윗변 앞"), ("pin", 8, "빔 4, 멈춤 핀 2, 충격 핀 1, 남는 것 1"),
-          ("pin3", 4, "가로 받침 앞·틀·뒤 꿰기"), ("axle6", 1, "바퀴 축"), ("axle5", 1, "레버 축"), ("axle7", 1, "균형 바퀴 축"),
-          ("beam2", 1, "충격 핀 받침(십자 구멍이 축에)"), ("wheel_big", 1, "균형 바퀴"), ("bush", 4, "막이·띄우개")],
+    lego=[("frame11x15", 1, "세움"), ("beam15", 2, "세로 받침 앞·뒤"), ("pin3", 1, "세로 받침 아래 끝(앞·틀·뒤 꿰기)"),
+          ("pin", 4, "멈춤 핀 1, 충격 핀 1, 발 2"), ("axle6", 1, "바퀴 축"), ("axle5", 1, "레버 축"), ("axle7", 1, "균형 바퀴 축"),
+          ("beam2", 1, "충격 핀 받침(십자 구멍이 축에)"), ("wheel_small", 1, "균형 바퀴"), ("bush", 3, "막이 2, 띄우개 1"),
+          ("beam7", 2, "발(틀 밑에 앞뒤로)")],
     buy=[("끈", "40 cm"), ("고리 추 50 g", "1개")],
     steps=[
-        "11×15 틀(하늘색)을 세워요(긴 변이 세로). 왼변 구멍을 아래부터 1~15번, 가로 빔 구멍을 왼쪽부터 1~11번이라고 해요. 11칸 빔(자홍) 두 쌍을 틀 앞·뒤에 대고 3칸 핀(파랑)으로 "
-        "왼변·오른변 6번(바퀴 받침)과 11번(레버 받침)에 꿰어요. 11칸 빔 하나는 12번 높이 앞에(멈춤 핀 빔), 하나는 윗변 앞에 대고 양 끝을 핀(검정)으로 꽂아요.",
-        "멈춤 핀 빔의 5번·7번 구멍에 핀(검정)을 앞으로 나오게 꽂아요(멈춤 핀). 6칸 축(빨강)을 뒤에서 6번 높이 빔들의 6번 구멍으로 꽂고(뒤 끝에 부시), 앞에 탈진 바퀴를 북이 앞을 보게 끼워요.",
-        "5칸 축(연회색)을 뒤에서 11번 높이 빔들의 6번 구멍으로 꽂고, 앞에 팔레트 레버를 끼운 뒤 부시로 막아요. 레버 줄기가 두 멈춤 핀 사이에 들어가는지 봐요.",
-        "7칸 축(검정)을 뒤에서 윗변 6번 → 윗빔 6번으로 꽂고, 부시 → 2칸 빔(하늘색, 십자 구멍이 축에) → 큰 바퀴(균형 바퀴)를 끼워요. 2칸 빔의 둥근 구멍에 핀(검정)을 뒤로 나오게 꽂으면 충격 핀이에요(레버 갈래 홈 높이).",
-        "북에 끈을 묶어 앞에서 볼 때 반시계로 감고(끈이 북 오른쪽으로 내려오게) 50 g 추를 걸어요. 틀을 책상 모서리에 세우고, 균형 바퀴를 손으로 좌우로 반 바퀴쯤씩 흔들어요.",
+        "11×15 틀(하늘색)을 세워요(긴 변이 세로). 아랫변·윗변 구멍은 왼쪽부터 1~11번이고 홀수 번만 앞뒤로 뚫려 있어요. 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래로 꽂고 7칸 빔(하늘색) 둘을 앞뒤로 눕혀 발로 끼워요.",
+        "아랫변 7번에 3칸 핀(파랑)을 꽂고 15칸 빔(검정) 둘을 틀 뒤와 앞에 세로로 대어 1번 구멍을 핀에 끼워요(세로 빔 구멍은 아래부터 1~15번). 7칸 축(노랑)을 뒤에서 뒤 빔 15번 → 윗변 7번 → 앞 빔 15번으로 꽂아 위 끝도 잡아요.",
+        "앞 빔 12번 구멍에 핀(검정)을 앞으로 반 나오게 꽂아요(멈춤 핀). 6칸 축(빨강)에 부시를 끼워 뒤에서 세로 빔들의 6번 구멍으로 꽂고, 앞에 탈진 바퀴를 북이 앞을 보게 끼워요.",
+        "5칸 축(연회색)을 뒤에서 세로 빔들의 11번 구멍으로 꽂고, 팔레트 레버를 줄기의 창에 멈춤 핀이 들어가게 끼운 뒤 부시로 막아요. 레버를 좌우로 밀면 창 끝이 멈춤 핀에 닿아 멈춰요.",
+        "앞으로 나온 7칸 축에 부시 → 2칸 빔(하늘색, 십자 구멍이 축에) → 작은 바퀴(균형 바퀴)를 끼워요. 2칸 빔의 둥근 구멍에 핀(검정)을 뒤로 나오게 꽂으면 충격 핀이에요(레버 갈래 홈 높이).",
+        "북에 끈을 묶어 앞에서 볼 때 반시계로 감고(끈이 북 오른쪽으로 내려오게) 50 g 추를 걸어요. 앞 발을 책상 모서리 밖으로 2 cm 쯤 내밀어 끈이 책상 밖으로 늘어지게 하고 발 뒤쪽을 책으로 눌러 둔 뒤, 균형 바퀴를 손으로 좌우로 반 바퀴쯤씩 흔들어요.",
     ],
     ask=["균형 바퀴를 한 번 오른쪽으로, 한 번 왼쪽으로 돌릴 때 바퀴는 몇 도씩 갈까요? 균형 바퀴를 조금만(30° 쯤) 흔들면 어떻게 될까요?",
          "충격 핀이 갈래 홈에서 나와 있는 동안 레버는 왜 움직이지 않을까요? 멈춤 핀을 빼면 무슨 일이 생길까요?"],
     note="탈진 바퀴는 이 난 판(뒷면)을 프린터 바닥에 대고 뽑아요(북이 위로, 끝 테는 45° 비탈). 레버는 한 장짜리 판이라 눕혀서 뽑아요. "
          "팔레트 모서리와 이끝이 닿는 곳이니 가장자리 다듬기(엘리펀트 풋)를 줄이고, 뽑은 뒤 팔레트 면을 사포로 매끈하게 해 주세요.",
     common=[],
-    simplify=["실제 시계는 균형 바퀴에 가는 머리카락 태엽(헤어스프링)이 있어 저절로 되돌아와요. 여기서는 큰 바퀴(균형 바퀴)를 손으로 좌우로 흔들어요(태엽 없음).",
+    simplify=["실제 시계는 균형 바퀴에 가는 머리카락 태엽(헤어스프링)이 있어 저절로 되돌아와요. 여기서는 작은 바퀴(균형 바퀴)를 손으로 좌우로 흔들어요(태엽 없음).",
               "책의 탈진 바퀴는 앞으로 기운 뾰족한 톱날 이 20개예요. 뾰족한 이끝은 출력하면 부러지기 쉬워서, 굵은 살 끝에 둥근 이끝(폭 3.2 mm)을 단 이 15개로 했어요(이 간격 14 mm).",
               "책의 원판 D 대신 상자의 2칸 빔(한쪽 십자 구멍)을 균형 바퀴 축에 끼우고, 둥근 구멍에 꽂은 레고 핀을 충격 핀으로 써요(축에서 8 mm).",
-              "책의 물고기 꼬리 C 자리에 따로 균형추를 달지 않았어요. 레버가 멈추는 자리는 12번 높이 빔에 꽂은 멈춤 핀 두 개가 정해요. 안전 장치(가드 핀)는 없어서, 균형 바퀴를 너무 작게 흔들면 핀이 갈래 홈 바깥을 칠 수 있어요.",
-              "탈진 바퀴, 레버 축, 균형 바퀴 축을 한 줄(세로 6번 구멍 줄)에 두었어요(곧은 줄 레버 탈진기). 책 그림과 같은 짜임이에요.",
+              "책의 물고기 꼬리 C 자리에 따로 균형추를 달지 않았어요. 레버가 멈추는 자리는 세로 빔 12번 구멍에 꽂은 멈춤 핀 하나가 레버 줄기의 부채꼴 창 양 끝에 닿아 정해요(책은 핀 두 개가 줄기 바깥에 있어요). 안전 장치(가드 핀)는 없어서, 균형 바퀴를 너무 작게 흔들면 핀이 갈래 홈 바깥을 칠 수 있어요.",
+              "탈진 바퀴, 레버 축, 균형 바퀴 축을 세로 15칸 빔 한 줄에 두었어요(곧은 줄 레버 탈진기). 책 그림과 같은 짜임이에요.",
+              "11×15 틀의 옆 변·윗변 짝수 번 구멍은 옆으로 뚫려 있어 가로 빔을 꿸 수 없어요. 그래서 15칸 빔을 세로로 대어 세 축을 받치고, 틀 밑에 7칸 빔 두 개를 발로 달았어요. "
+              "추가 앞에 매달려 앞으로 넘어지려 하니 발 뒤쪽을 책으로 눌러 주세요.",
               "태엽통 대신 끈과 50 g 추가 바퀴를 돌려요."],
 )
+
+
+# ── 3D 자리(틀 좌표: x 오른쪽, y 뒤, z 위, 틀 앞면 y 0) — 구멍 방향·겹침 검사와 단계 그림(steps/m296.py)이 함께 쓴다 ──
+# 앞뒤 층(앞모습 z, 틀 앞면 0): 뒤 세로 빔 −16~−8 · 틀 −8~0 · 앞 세로 빔 0~8 → 바퀴 이·레버 8.3~15.3 → 바퀴 북 ~20.3(끝 테 ~22.3)
+#   레버 축: 레버 앞 부시 15.5~23.5. 균형 바퀴 축: 부시 8~16(레버 층, 갈래 홈 머리를 그만큼 덜어 냄) → 2칸 빔 16~24 → 작은 바퀴 25~39.
+FR_T = HOL.THICK
+FRAME = HOL.Frame("frame11x15", at=(0.0, FR_T / 2, 0.0), i="+x", j="+z")   # 세운 11×15 틀(긴 변이 세로, 구멍 축 y)
+FOOT_N = (2, 10)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+FOOT_YC = FR_T / 2
+FOOT_Y = (FOOT_YC - 3 * STUD, FOOT_YC + 3 * STUD)  # 7칸 빔 끝 구멍(가운데 구멍이 핀)
+FOOT_TOP = -FR_T / 2
+FOOT_Z = FOOT_TOP - FR_T / 2
+FOOT_PIN = (FOOT_TOP - FR_T, FOOT_TOP + FR_T)
+FLOOR = FOOT_TOP - FR_T
+BEAM_FRONT, BEAM_BACK = (-FR_T, 0.0), (FR_T, 2 * FR_T)
+BEAM_Z = (0.0, 14 * STUD)
+AX_WC = ("axle6", -3 * FR_T, 3 * FR_T)            # 바퀴 축: 뒤 부시 ~ 북 앞(끝 테 앞 1.7 mm 나옴)
+WC_BACK = ("bush", -3 * FR_T, -2 * FR_T)
+AX_BV = ("axle5", -2 * FR_T, 3 * FR_T)            # 레버 축: 뒤 빔 뒤 ~ 앞 부시
+BV_BUSH = ("bush", Z_LAYER[1] + 0.2, Z_LAYER[1] + 0.2 + STUD)
+AX_DV = ("axle7", -2 * FR_T, 5 * FR_T)            # 균형 바퀴 축: 뒤 빔 뒤 ~ 작은 바퀴 앞
+DV_BUSH = ("bush", FR_T, 2 * FR_T)
+Z_B2 = (2 * FR_T, 3 * FR_T)                       # 2칸 빔
+Z_BIG = (3 * FR_T + 1.0, 3 * FR_T + 15.0)         # 작은 바퀴(균형 바퀴, 폭 14)
+BAL_R = 28.0                                      # 작은 바퀴 반지름
+Z_IMP = (FR_T, 3 * FR_T)                          # 충격 핀(2칸): 2칸 빔 + 뒤로 한 칸(갈래 홈 층)
+Z_BANK = (0.0, 2 * FR_T)                          # 멈춤 핀(2칸): 앞 빔 + 앞으로 한 칸(레버 창 층)
+STRING_Z = Z_LAYER[1] + DRUM_L / 2
+
+
+def W(x, y, z=0.0):
+    """앞모습 (x, y, 앞으로 z) → 틀 좌표 (x, y 뒤, z 위)"""
+    return (float(x), float(-z), float(y))
+
+
+def _to_world(m, c, z0):
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (c[0], -z0, c[1])))
+
+
+def wheel_world(phi):
+    return _to_world(_wheel_make().rotate((0, 0, phi)), WC, Z_LAYER[0])
+
+
+def lever_world(beta):
+    return _to_world(_lever_make().rotate((0, 0, lever_of(beta))), BV, Z_LAYER[0])
+
+
+def imp_center(beta):
+    return (DV[0] + RP * math.sin(math.radians(beta)), DV[1] - RP * math.cos(math.radians(beta)))
+
+
+def pose():
+    """단계 그림 자세(균형 바퀴 각, 바퀴 각): 균형 바퀴가 왼쪽 끝 쪽에 있어 레버가 멈춤 핀에 기댄 때"""
+    rows = simulate()[0]
+    sub = rows[len(rows) // 3: len(rows) // 3 + 121]
+    t, b, phi = min(sub, key=lambda r: r[1])
+    return b, phi
+
+
+def inserts():
+    out = [("세로 빔 3칸 핀(아래)", ("아랫변", BEAM_N), "y"), ("균형 바퀴 축(윗변)", ("윗변", BEAM_N), "y")]
+    out += [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N]
+    return out
+
+
+def _beam_solid(x, ys, z0, n):
+    b = SD.box((x - 3.6, ys[0], z0 - 3.6), (x + 3.6, ys[1], z0 + (n - 1) * STUD + 3.6))
+    for k in range(n):
+        b = b - SD.cylinder((x, ys[0] - 1, z0 + k * STUD), (x, ys[1] + 1, z0 + k * STUD), 2.45)
+    return b
+
+
+def _foot_solid(x):
+    b = SD.box((x - 3.6, FOOT_Y[0] - 3.6, FOOT_Z - FR_T / 2), (x + 3.6, FOOT_Y[1] + 3.6, FOOT_TOP))
+    for k in range(7):
+        y = FOOT_Y[0] + STUD * k
+        b = b - SD.cylinder((x, y, FOOT_Z - 5), (x, y, FOOT_Z + 5), 2.45)
+    return b
+
+
+def _beam2_solid(beta):
+    """2칸 빔(십자 구멍이 축, 둥근 구멍이 충격 핀): 납작한 상자를 두 구멍 둘레만큼"""
+    c0, c1 = DV, imp_center(beta)
+    g = LineString([c0, c1]).buffer(3.6, 16).difference(Point(*c1).buffer(2.45, 24)).difference(Point(*c0).buffer(2.45, 24))
+    return _to_world(CM.prism(g, 0, STUD), (0.0, 0.0), Z_B2[0])
+
+
+def solids3d():
+    """[(이름, 입체, 꿴 축 이름 또는 None)]"""
+    beta, phi = pose()
+    s = [("틀", SD.frame(FRAME), None)]
+    s += [("앞 세로 빔", _beam_solid(BEAM_X, BEAM_FRONT, 0.0, 15), None), ("뒤 세로 빔", _beam_solid(BEAM_X, BEAM_BACK, 0.0, 15), None)]
+    s.append(("3칸 핀(아래)", SD.cylinder((BEAM_X, BEAM_FRONT[0], 0.0), (BEAM_X, BEAM_BACK[1], 0.0), 2.4), None))
+    for x in FOOT_X:
+        s += [(f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_PIN[0]), (x, FOOT_YC, FOOT_PIN[1]), 2.4), None),
+              (f"발 빔 x{x:.0f}", _foot_solid(x), None)]
+    for name, c, ax, tag in (("바퀴 축", WC, AX_WC, "wc"), ("레버 축", BV, AX_BV, "bv"), ("균형 바퀴 축", DV, AX_DV, "dv")):
+        s.append((name, SD.axle(W(*c, ax[1]), W(*c, ax[2])), tag))
+    for c, (k, z0, z1), tag in ((WC, WC_BACK, "wc"), (BV, BV_BUSH, "bv"), (DV, DV_BUSH, "dv")):
+        s.append((f"부시 {tag}", SD.tube(W(*c, z0), W(*c, z1), BUSH_R), tag))
+    s.append(("멈춤 핀", SD.cylinder(W(BV[0], BANK_Y, Z_BANK[0]), W(BV[0], BANK_Y, Z_BANK[1]), 2.4), None))
+    s.append(("충격 핀", SD.cylinder(W(*imp_center(beta), Z_IMP[0]), W(*imp_center(beta), Z_IMP[1]), 2.4), "imp"))
+    s.append(("2칸 빔", _beam2_solid(beta), "dv"))
+    s.append(("작은 바퀴", SD.tube(W(*DV, Z_BIG[0]), W(*DV, Z_BIG[1]), BAL_R), "dv"))
+    s.append(("탈진 바퀴", wheel_world(phi), "wc"))
+    s.append(("팔레트 레버", lever_world(beta), "bv"))
+    return s
+
+
+def check3d():
+    sol = solids3d()
+    axles = {"바퀴 축", "레버 축", "균형 바퀴 축"}
+    bad, worst = [], 0.0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, b = sol[i], sol[j]
+            names = {a[0], b[0]}
+            if names == {"탈진 바퀴", "팔레트 레버"}:
+                continue        # 이 × 팔레트는 위 2D 움직임 계산에서 봄
+            if a[2] and a[2] == b[2] and names & axles:
+                continue        # 축 ↔ 그 축에 꿴 부품(십자 구멍)
+            if names in ({"충격 핀", "2칸 빔"},):
+                continue        # 충격 핀은 2칸 빔 둥근 구멍에 꽂힘(구멍 뚫어 둠 — 어림 모서리)
+            v, hit = SD.overlap(a[1], b[1])
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a[0]}↔{b[0]} {v:.2f}")
+    f0 = -(FOOT_Y[0] - 3.6)
+    ax_ok = (AX_WC[1] <= WC_BACK[1] + 0.01 and AX_WC[2] >= Z_LAYER[1] + DRUM_L and AX_BV[1] <= -2 * FR_T and AX_BV[2] >= BV_BUSH[2] - 1
+             and AX_BV[2] < Z_BIG[0] and AX_DV[1] <= -2 * FR_T and AX_DV[2] >= Z_BIG[1] - 1)
+    return [
+        FRAME.check_row(inserts(), "틀 면에 수직으로 꽂는 3칸 핀·축은 앞뒤로 뚫린 구멍에, 발 핀은 위아래로 뚫린 옆 구멍에"),
+        ("겹침 0(입체): 틀·세로 빔·핀·발·축·부시·2칸 빔·작은 바퀴·출력 부품", not bad,
+         "; ".join(bad) if bad else f"입체 {len(sol)}개 짝마다 겹친 부피 최대 {worst:.3f} mm³"),
+        ("축 길이: 바퀴 축 6칸 / 레버 축 5칸(앞 끝이 작은 바퀴에 안 닿음) / 균형 바퀴 축 7칸", ax_ok,
+         f"z {AX_WC[1]:.0f}~{AX_WC[2]:.0f} / {AX_BV[1]:.0f}~{AX_BV[2]:.0f}(작은 바퀴 뒷면 {Z_BIG[0]:.0f}) / {AX_DV[1]:.0f}~{AX_DV[2]:.0f}"),
+        ("핀 길이: 세로 빔 3칸 핀 = 뒤 빔 + 틀 + 앞 빔 / 멈춤·충격 핀 2칸 = 빔 + 레버 층", BEAM_BACK[1] - BEAM_FRONT[0] == 3 * STUD
+         and Z_BANK[1] - Z_BANK[0] == 2 * STUD and Z_IMP[1] - Z_IMP[0] == 2 * STUD and Z_IMP[0] <= Z_LAYER[0] and Z_BANK[1] >= Z_LAYER[1],
+         f"{BEAM_BACK[1] - BEAM_FRONT[0]:.0f} / 멈춤 핀 z {Z_BANK[0]:.0f}~{Z_BANK[1]:.0f}, 충격 핀 z {Z_IMP[0]:.0f}~{Z_IMP[1]:.0f}(레버 층 {Z_LAYER[0]}~{Z_LAYER[1]})"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음 / 균형 바퀴가 바닥에 안 닿음", f0 >= Z_LAYER[1] and FOOT_X[1] - FOOT_X[0] >= 6 * STUD and DV[1] - BAL_R > FLOOR + 1,
+         f"발 앞 끝 z {f0:.1f}(끈 z {STRING_Z:.1f}: 앞 발을 책상 밖으로 내밀어 끈이 늘어지게), 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm, 작은 바퀴 아래 끝 높이 {DV[1] - BAL_R:.0f}"),
+    ]
 
 
 # ── 검사 ─────────────────────────────────────────────
@@ -344,11 +507,13 @@ def check():
     # 핀이 홈에 든 동안 홈 벽에 닿아 있음(틈 0.3 안)
     be = beta_engage()
     hold = max(imp_pin(b).distance(rot(lever_plan(), lever_of(b), *BV)) for b in np.arange(-be + 3, be - 3 + 0.01, 1.0))
-    # 멈춤 핀 ↔ 레버
-    bank = [Point(DV[0] - 8, BANK_Y).buffer(PINR, 24), Point(DV[0] + 8, BANK_Y).buffer(PINR, 24)]
-    gb = [min(rot(lever_body(), s * LB, *BV).distance(bp) for bp in bank) for s in (1, -1)]
-    ovb = max(rot(lever_body(), lam, *BV).intersection(unary_union(bank)).area for lam in np.arange(-LB, LB + 0.01, 0.5))
-    axle_d = min(rot(lever_body(), lam, *BV).distance(Point(*DV)) for lam in np.arange(-LB, LB + 0.01, 0.5)) - 2.56
+    # 멈춤 핀(창 속) ↔ 레버
+    bank = bank_pin()
+    gb = [rot(lever_body(), s * LB, *BV).distance(bank) for s in (1, -1)]
+    ovb = max(rot(lever_body(), lam, *BV).intersection(bank).area for lam in np.arange(-LB, LB + 0.01, 0.5))
+    win_wall = lever_body().exterior.distance(bank_window())
+    axle_d = min(rot(lever_body(), lam, *BV).distance(Point(*DV)) for lam in np.arange(-LB, LB + 0.01, 0.5)) - BUSH_R
+    hole_wall = P.cross_hole(*BV).distance(bank_window())
     hub_gap = min(rot(lever_body(), lam, *BV).distance(Point(*WC).buffer(R_HUB)) for lam in (-LB, 0, LB))
     tip_gap = 2 * RT * math.sin(math.radians(PITCH / 2)) - 2 * RHO
     thin = thin_area(lever_body())
@@ -366,12 +531,14 @@ def check():
         ("겹침 0: 이 × 팔레트 / 이 × 레버 몸통", ov < 1e-2 and ov_body < 1e-2, f"{ov:.4f} / {ov_body:.4f} mm²"),
         ("겹침 0: 충격 핀 × 레버(균형 바퀴 −180~180°)", ov_pin < 0.05, f"{ov_pin:.4f} mm²"),
         ("핀이 홈에 든 동안 홈 벽이 핀을 잡음(틈 0.4 mm 안)", hold <= 0.4, f"가장 먼 때 {hold:.2f} mm"),
-        ("멈춤 핀에 레버가 ±12° 에서 닿고 그 안에서는 겹치지 않음", max(gb) < 0.05 and ovb < 0.05, f"틈 {gb[0]:.2f} / {gb[1]:.2f} mm, 겹침 {ovb:.3f} mm²"),
-        ("갈래 홈 머리 ↔ 균형 바퀴 축", axle_d >= 0.4, f"{axle_d:.2f} mm"),
+        ("멈춤 핀(줄기 창 속)에 레버가 ±12° 에서 닿고 그 안에서는 겹치지 않음", max(gb) < 0.05 and ovb < 0.05, f"틈 {gb[0]:.2f} / {gb[1]:.2f} mm, 겹침 {ovb:.3f} mm²"),
+        ("창 둘레 살 두께(창 ~ 레버 바깥)", win_wall >= 2.0, f"{win_wall:.2f} mm"),
+        ("갈래 홈 머리 ↔ 균형 바퀴 축의 부시(같은 층)", axle_d >= 0.4, f"{axle_d:.2f} mm"),
+        ("살 두께: 레버 축 십자 구멍 ~ 멈춤 핀 창", hole_wall >= 2.0, f"{hole_wall:.2f} mm"),
         ("레버 ↔ 바퀴 원판", hub_gap >= 1.0, f"{hub_gap:.1f} mm"),
         ("이끝 사이 빈칸(이 간격 6 mm 이상)", tip_gap >= 6, f"{tip_gap:.1f} mm(이끝 폭 {2 * RHO:.1f})"),
         ("살 두께: 레버에 2 mm 보다 얇은 곳", thin < 0.8, f"넓이 {thin:.2f} mm²"),
-    ]
+    ] + check3d()
 
 
 # ── 그림 ─────────────────────────────────────────────
@@ -380,23 +547,19 @@ def scene(f, beta, phi, full=True):
     if full:
         fr, bot, left, right, top = frame(11, 15, 0, 0)
         f.lego(fr, "frame11x15", 0.9)
-        for y in (40, 80, BANK_Y, 112):
-            g, pts = beam(11, 0, y)
-            f.lego(g, "beam11", 0.95)
-            for x in (0, 80):
-                if y in (40, 80):
-                    f.lego(Point(x, y).buffer(2.4, 24), "pin3", 1.0, 0.9)
-                else:
-                    f.pin(x, y)
-        for x in (32, 48):
-            f.pin(x, BANK_Y)
+        g, pts = beam(15, BEAM_X, 0, 90)
+        f.lego(g, "beam15", 0.95)
+        f.lego(Point(BEAM_X, 0).buffer(2.4, 24), "pin3", 1.0, 0.9)
+        for x in FOOT_X:
+            f.lego(box(x - 3.6, -12, x + 3.6, -4), "beam7", 0.9)
+    f.pin(BV[0], BANK_Y)
     f.path(Point(*WC).buffer(DRUM_R, 64), "none", C["part_s"], 0.8, dash="3 2")
     f.printed(rot(mv(wheel_plan(), *WC), phi, *WC), 0.85)
     f.axle(*WC, phi, key="axle6")
     f.printed(rot(lever_plan(), lam, *BV), 0.9, "hp2", 1.2)
     f.axle(*BV, lam, key="axle5")
     if full:
-        f.lego(Point(*DV).buffer(44, 96).difference(Point(*DV).buffer(30, 96)), "wheel_big", 0.35, 0.9)
+        f.lego(Point(*DV).buffer(BAL_R, 96).difference(Point(*DV).buffer(14, 96)), "wheel_small", 0.35, 0.9)
     g2, _ = beam(2, DV[0], DV[1], -90 + beta)
     f.lego(g2, "beam2", 0.8, 1.0)
     f.lego(imp_pin(beta), "pin", 1.0, 0.9)
@@ -405,14 +568,13 @@ def scene(f, beta, phi, full=True):
 
 def zoom(f, px, py, beta, phi, title, s=3.3):
     """(px, py) 왼쪽 위 픽셀. 바퀴 윗부분 ~ 갈래 홈까지"""
-    x0, y0, x1, y1 = 8, 52, 72, 116
+    x0, y0, x1, y1 = BV[0] - 32, 52, BV[0] + 32, 116
     f.at(px - x0 * s, py + y1 * s, s)
     win = box(x0, y0, x1, y1)
     f.raw(f'<rect x="{px:.0f}" y="{py:.0f}" width="{(x1 - x0) * s:.0f}" height="{(y1 - y0) * s:.0f}" fill="#f8fafc" stroke="#cbd5e1"/>')
     f.printed(rot(mv(wheel_plan(), *WC), phi, *WC).intersection(win), 0.85)
     f.printed(rot(lever_plan(), lever_of(beta), *BV).intersection(win), 0.95, "hp2", 1.1)
-    for x in (32, 48):
-        f.pin(x, BANK_Y)
+    f.pin(BV[0], BANK_Y)
     g2, _ = beam(2, DV[0], DV[1], -90 + beta)
     f.lego(g2.intersection(win), "beam2", 0.6, 0.8)
     f.lego(imp_pin(beta).intersection(win), "pin", 1.0, 0.9)
@@ -443,7 +605,7 @@ def draw():
     f.label(ce.x - BV[0], ce.y - BV[1], -24, -26, "입구 팔레트", "end")
     f.label(cx.x - BV[0], cx.y - BV[1], 26, -26, "출구 팔레트", "start")
     f.label(0, DV[1] - RP - BV[1] + 2, 16, 40, "갈래 홈(폭 5.4)", "start")
-    f.label(bank_hw(), BANK_Y - BV[1], 18, 18, "멈춤 핀이 닿는 줄기", "start")
+    f.label(STEM_HW - 2.0, BANK_Y - BV[1], 18, 18, "멈춤 핀이 드나드는 창(양 끝 = 멈춤)", "start")
     f.label(1, 1, -20, 8, "십자 구멍(레버 축)", "end")
     f.text(0, -36, "레버(두께 7, 눕혀 뽑기)", "s")
     notes(f, 455, ["팔레트 모양은 계산으로 깎았어요: 「잠김 → 충격 → 드롭」 동안 이가 지나가는 자리를 덩어리에서 덜어 낸 나머지예요.",
@@ -454,20 +616,18 @@ def draw():
     rows, run, jam = simulate()
     hs = halves(rows, -1, move=0.1)[1:]
     f = Fig(900, 1000)
-    f.text(20, 32, "296 조립 — 앞에서 본 모습(균형 바퀴는 비쳐 보이게). 세 축이 세로 6번 구멍 줄에 한 줄", "h", "start", px=True)
+    f.text(20, 32, "296 조립 — 앞에서 본 모습(균형 바퀴는 비쳐 보이게). 세 축이 세로 15칸 빔 한 줄에", "h", "start", px=True)
     f.at(150, 590, 3.4)
     i0 = len(rows) // 2 + 40
     t, b, phi = rows[i0]
     scene(f, b, phi)
     fr, bot, left, right, top = frame(11, 15, 0, 0)
-    hole_numbers(f, left, dx=-6.5, dy=-1.2)
-    g, pts = beam(11, 0, 40)
-    hole_numbers(f, pts, dy=-6.2)
-    f.label(80, 40, 96, 30, "11칸 빔 앞·뒤(6번 높이, 3칸 핀)", "start")
-    f.label(80, 80, 96, 72, "11칸 빔 앞·뒤(11번 높이, 3칸 핀)", "start")
-    f.label(48, BANK_Y, 96, 92, "멈춤 핀 빔(12번 높이), 5·7번 핀", "start")
-    f.label(80, 112, 96, 118, "11칸 빔(윗변 앞)", "start")
-    f.label(DV[0] + 30, DV[1] + 30, 96, 150, "큰 바퀴(균형 바퀴, 7칸 축)", "start")
+    hole_numbers(f, bot, dy=-7.0)
+    f.label(BEAM_X + 3.6, 20, 96, 26, "15칸 빔 앞·뒤(세로): 6번 바퀴 축, 11번 레버 축, 15번 균형 바퀴 축", "start")
+    f.label(BEAM_X, 0, 96, -2, "아랫변 7번 3칸 핀(위 끝은 윗변 7번을 지나는 균형 바퀴 축)", "start")
+    f.label(BV[0], BANK_Y, 96, 92, "멈춤 핀(세로 빔 12번, 레버 창 속)", "start")
+    f.label(FOOT_X[1], -8, 96, -14, "발: 7칸 빔 둘(아랫변 2번·10번 핀)", "start")
+    f.label(DV[0] + 20, DV[1] + 20, 96, 140, "작은 바퀴(균형 바퀴, 7칸 축)", "start")
     f.label(WC[0] + DRUM_R, WC[1], 96, 10, "끈 → 50 g 추(북 오른쪽으로 내려옴)", "start")
     f.line(WC[0] + DRUM_R, WC[1] - 2, WC[0] + DRUM_R, -12, "arr", False, True)
     f.arc_arrow(WC[0], WC[1], RT + 4, 60, 20)
@@ -484,7 +644,7 @@ def draw():
     y = notes(f, 912, [
         f"계산(균형 바퀴를 ±{BAMP:.0f}° 흔들 때): 한 번 흔들릴 때마다 바퀴가 " + " / ".join(f"{h['adv']:.2f}°" for h in hs[:2]) + " 가요(반 칸 = 12°).",
         f"충격 핀은 균형 바퀴가 가운데 ±{be:.0f}° 안일 때만 홈에 들어 있어요. 그 밖에서는 레버가 멈춤 핀(±{LB:.0f}°)에 기대고 바퀴는 잠겨 있어요.",
-        "층(뒤 → 앞): 뒤 빔 → 틀 → 앞 빔 → 레버·바퀴 이(같은 높이) → 바퀴 북 / 2칸 빔(충격 핀이 뒤로 나와 홈에 듦) → 큰 바퀴.",
+        "층(뒤 → 앞): 뒤 세로 빔 → 틀 → 앞 세로 빔 → 레버·바퀴 이(같은 높이, 멈춤 핀이 레버 창에 듦) → 바퀴 북 / 부시 → 2칸 빔(충격 핀이 뒤로 나와 홈에 듦) → 작은 바퀴.",
     ])
     f.table(20, y + 12, lego_rows(GUIDE["lego"]) + [("buy", "끈", "40 cm"), ("buy", "고리 추 50 g", "1개"),
                                                     ("print", "탈진 바퀴", "1개", wheel_plan()), ("print", "팔레트 레버", "1개", mv(lever_plan(), -BV[0], -BV[1]))])

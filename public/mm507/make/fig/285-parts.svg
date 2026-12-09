@@ -38,5 +38,5 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="20.0" y="430.0" class="s" font-size="11" text-anchor="start">나사는 막대 길이 48 mm 가 모두 스핀들 관 속으로 들어갈 수 있어요(빈 곳 길이 40.4 mm).</text>
 <text x="20.0" y="448.0" class="s" font-size="11" text-anchor="start">관 벽 2.2 mm, 막대 ↔ 관 안쪽 틈 0.6 mm, 빈 곳 꼭대기와 센터는 45° 원뿔.</text>
 <text x="20.0" y="466.0" class="s" font-size="11" text-anchor="start">뽑는 자세: 귀 달린 너트 판을 바닥에, 센터를 위로 세워서(지지대 없음).</text>
-<text x="20.0" y="484.0" class="s" font-size="11" text-anchor="start">손바퀴(36이, 반지름 19) 한 바퀴 = 센터 4 mm. 미는 힘은 마찰 없으면 30배, 마찰 넣은 어림 약 5배.</text>
+<text x="20.0" y="484.0" class="s" font-size="11" text-anchor="start">손바퀴(28이, 반지름 15) 한 바퀴 = 센터 4 mm. 미는 힘은 마찰 없으면 24배, 마찰 넣은 어림 약 4배.</text>
 </svg>

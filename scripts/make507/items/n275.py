@@ -4,23 +4,53 @@
 # 상자 톱니 막대(모듈 1)를 먼저 따져 봄: 피치는 π 로 903 웜과 같고, 곧은 이라 웜 나선 기울기(4.76°)만큼 어긋나 이 틈이 0.08 mm 밖에 안 남는다(계산은 check).
 #   게다가 톱니 막대의 피치선 높이와 막대를 곧게 안내할 자리를 레고 구멍에 맞출 수 없어, 903 웜에 꼭 맞는 랙을 뽑는다(이 = 웜 나선을 따라 비스듬, 반쯤 너트 같은 모양).
 # 새로 뽑는 부품: 랙 1개(양 팔에 안내 구멍). 웜은 공용 903.
-# 틀: 5×7 틀 두 개를 짧은 변이 아래로 가게 세워 56 mm 떨어지게 마주 놓는다(틀 좌표: 왼쪽 아래 구멍 (0,0), 가로 x 0~32, 세로 y 0~48).
-#     웜 축 = 윗변 3번 (16,48), 안내 축 = 윗변 1·5번 (0,48)·(32,48). 축 방향 z: 앞 틀(손잡이 쪽) 안쪽 면이 0.
+# 틀 구멍(Studio 부품 자료 64179, holes.py): 5×7 틀에서 틀 면을 곧게 꿰뚫는 구멍은 긴 변 1·3·5·7번(모서리 포함)뿐이고,
+#   짧은 변 2·3·4번은 틀 면을 따라 뚫린 옆 구멍이다. 그래서 짧은 변이 아래로 선 틀의 윗변 3번에는 웜 축을 꿸 수 없다.
+#   → 틀 두 개를 「긴 변이 아래로」 세워(103 과 같음), 위쪽 긴 변(윗변) 1·3·5번에 안내 축·웜 축·안내 축을 꿴다.
+#   웜과 안내 축 사이(16 mm)는 그대로라 랙 모양은 바뀌지 않고, 웜 축 높이만 48 → 36 으로 내려온다.
+# 계산 좌표(면 좌표, mm): 틀을 앞에서 본 가로 x(윗변 1번 = 0), 세로 y(탁자 0), 축 방향 z(앞 틀 안쪽 면 0).
+#   웜 축 = 윗변 3번 (16, 36), 안내 축 = 윗변 1·5번 (0, 36)·(32, 36).
+# 조립 좌표(단계 그림·구멍·겹침 검사, 103 과 같음): x = 축 방향(= 면 z), y = 앞뒤(= 면 x), z = 위(= 면 y) → world().
+# 두 틀은 세 축으로 이어져 56 mm 떨어져 서므로(앞뒤로 넓게 섬) 발이 필요 없다.
 import math
 from functools import lru_cache
 
+import numpy as np
+
 import common as CM
+import holes as H
 import parts as P
+import solids as S
 from draw import *  # noqa: F401,F403
 
 NO = 275
 NAME = "웜과 랙"
 
-WORM = (16.0, 48.0)
-GUIDES = [(0.0, 48.0), (32.0, 48.0)]
+FT = H.THICK                             # 레고 틀 두께 8
+WORM = (16.0, 36.0)
+GUIDES = [(0.0, 36.0), (32.0, 36.0)]
 BUSH, HB = 8.0, 4.0
 GAP = CM.SC_LEN + 2 * HB                 # 두 틀 안쪽 면 사이 56
+FRAMES = {"앞": H.Frame("frame5x7", at=(-FT / 2, 0.0, 4.0), i="+z", j="+y"),          # 긴 변이 아래로 세움(구멍 축 x)
+          "뒤": H.Frame("frame5x7", at=(GAP + FT / 2, 0.0, 4.0), i="+z", j="+y")}
+FRAME = FRAMES["앞"]
 WZ = (GAP - CM.WM_LEN) / 2               # 웜 앞면 20.2
+GEAR_Z = (-FT - 0.2 - T, -FT - 0.2)      # 손잡이 12이 기어(면 z)
+AX12 = (GEAR_Z[0], GEAR_Z[0] + 12 * STUD)     # 12칸 축
+# 웜 축 위 차례(면 z): (키, z0, z1)
+STACK = [("gear12", *GEAR_Z), ("half_bush", 0.0, HB), ("bush", HB, HB + BUSH), ("bush", HB + BUSH, HB + 2 * BUSH),
+         ("bush", GAP - HB - 2 * BUSH, GAP - HB - BUSH), ("bush", GAP - HB - BUSH, GAP - HB), ("half_bush", GAP - HB, GAP),
+         ("half_bush", GAP + FT, GAP + FT + HB)]
+HB_GUIDE = [(-FT - HB, -FT), (GAP + FT, GAP + FT + HB)]      # 안내 축마다 반 부시 둘(틀 바깥)
+AX11 = (-FT - HB - 4.0, -FT - HB - 4.0 + 11 * STUD)          # 11칸 축 −16 ~ 72
+
+
+def world(p):
+    """면 좌표 (x 가로, y 위, z 축 방향) → 조립 좌표 (x 축 방향, y 앞뒤, z 위)"""
+    return (p[2], p[0], p[1])
+
+
+RW = [[0, 0, 1], [1, 0, 0], [0, 1, 0]]   # 같은 바꿈의 돌림 행렬(거울 아님)
 RL = 32.0                                # 랙 길이
 TRAVEL = GAP - RL                        # 랙이 갈 수 있는 길 24
 TOP = WORM[1] - (CM.WM_RP - CM.WM_M)     # 랙 이끝 평면(웜 축에서 5 mm 아래) y 43
@@ -113,12 +143,64 @@ def box_rack_play(width=7.6, bl=0.1):
 
 PARTS = [dict(file="275-rack.stl", label="랙(903 웜에 맞춘 비스듬한 이, 양 팔 안내 구멍)", count=1, make=rack_print, probe=[])]
 
+
+# ═════════════ 조립 자리(조립 좌표) — 단계 그림·겹침 검사 ═════════════
+def rack_world(s=0.0):
+    """랙을 s 만큼 뒤(+z 면)로 민 자리"""
+    return rack_frame().translate((0, 0, s)).transform(CM.mat(RW))
+
+
+def worm_world(alpha, worm=None):
+    w = (worm if worm is not None else CM.worm_full(CM.WM_LEN)).rotate((0, 0, alpha))
+    return w.translate((WORM[0], WORM[1], WZ)).transform(CM.mat(RW))
+
+
+def inserts():
+    """틀 구멍에 꿰는 것: 틀마다 (이름, 자리, 꿰는 방향)"""
+    return [("웜 축", ("윗변", 3), "x"), ("안내 축 1번", ("윗변", 1), "x"), ("안내 축 5번", ("윗변", 5), "x")]
+
+
+def solids(s=0.0):
+    """[(이름, 입체)] 조립 좌표. 축 반지름 2.4, 부시 3.6, 반 부시 3.6, 12이 기어 6.8(이끝 어림), 웜은 이뿌리 원기둥(웜 ↔ 랙은 메시로 따로 잼)"""
+    out = [(f"{k} 틀", S.frame(F)) for k, F in FRAMES.items()]
+
+    def on(xy, a, b, r, r_in=2.45):
+        p0, p1 = world((*xy, a)), world((*xy, b))
+        return S.tube(p0, p1, r, r_in) if r_in else S.cylinder(p0, p1, r)
+    out.append(("12칸 축", on(WORM, *AX12, 2.4, 0)))
+    for k, a, b in STACK:
+        out.append((f"웜 축 {k} z{a:.0f}", on(WORM, a, b, 6.8 if k == "gear12" else 3.6)))
+    out.append(("903 웜", on(WORM, WZ, WZ + CM.WM_LEN, CM.WM_RP - 1.25 * CM.WM_M)))
+    for g in GUIDES:
+        out.append((f"11칸 축 x{g[0]:.0f}", on(g, *AX11, 2.4, 0)))
+        out += [(f"안내 축 x{g[0]:.0f} 반 부시 z{a:.0f}", on(g, a, b, 3.6)) for a, b in HB_GUIDE]
+    out.append(("랙", rack_world(s)))
+    return out
+
+
+ALLOWED = {("903 웜", "랙")}     # 이 물림 — 실제 웜 메시로 따로 잼(check 의 「903 웜 ↔ 랙 겹침 0」)
+
+
+def overlaps():
+    bad, worst = [], 0.0
+    for s in (0.0, TRAVEL):
+        sol = solids(s)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                if (sol[i][0], sol[j][0]) in ALLOWED or (sol[j][0], sol[i][0]) in ALLOWED:
+                    continue
+                v, hit = S.overlap(sol[i][1], sol[j][1])
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{sol[i][0]}↔{sol[j][0]} {v:.2f}")
+    return bad, worst, len(sol)
+
 GUIDE = dict(
     principle="웜은 두 틀 사이에서 제자리로 돌기만 해요. 웜 아래의 랙은 웜 축과 나란히 놓였고, 양 팔이 안내 축에 꿰여 돌지 못해요. "
               "웜이 한 바퀴 돌면 나사산이 랙의 이를 한 칸(3.14 mm) 밀어, 랙이 웜 축을 따라 곧게 가요. 랙과 피니언과 달리 웜 축과 랙이 나란해요.",
-    lego=[("frame5x7", 2, "앞·뒤 틀"), ("axle12", 1, "웜 축"), ("axle11", 2, "안내 축(레일)"), ("half_bush", 6), ("bush", 4), ("gear12", 1, "손잡이")],
+    lego=[("frame5x7", 2, "앞·뒤 틀(긴 변이 아래로 세움)"), ("axle12", 1, "웜 축"), ("axle11", 2, "안내 축(레일)"), ("half_bush", 7), ("bush", 4), ("gear12", 1, "손잡이")],
     steps=[
-        "5×7 틀(검정) 두 개를 짧은 변이 아래로 가게 세워 56 mm(7칸) 떨어지게 마주 놓아요. 윗변 구멍은 왼쪽부터 1~5번이에요.",
+        "5×7 틀(검정) 두 개를 긴 변이 아래로 가게 세워 56 mm(7칸) 떨어지게 마주 놓아요. 위쪽 긴 변(윗변) 구멍은 앞쪽부터 1~7번이고, 1·3·5·7번이 틀 면을 곧게 꿰뚫는 구멍이에요.",
         "11칸 축(노랑) 두 개를 앞 틀 윗변 1번·5번 → 랙의 두 팔 구멍 → 뒤 틀 윗변 1번·5번으로 꿰고, 축 끝마다 틀 바깥에 반 부시(노랑)를 끼워요. 랙은 이가 위로 와요.",
         "12칸 축(빨강)에 12이 기어(검정) 손잡이를 끼우고, 앞 틀 윗변 3번 → 반 부시 → 부시 → 부시 → 903 웜 → 부시 → 부시 → 반 부시 → 뒤 틀 윗변 3번 → 반 부시 순으로 꿰어요. 웜이 랙의 이에 내려앉게 랙을 조금 밀어 맞춰요.",
         "손잡이를 앞에서 볼 때 시계로 돌리면 랙이 한쪽으로, 반시계로 돌리면 반대쪽으로 가요. 한 바퀴에 3.14 mm 예요.",
@@ -127,7 +209,7 @@ GUIDE = dict(
          "랙을 손으로 밀어 웜을 돌릴 수 있나요? 왜 그럴까요?"],
     note="랙은 바닥을 판에 대고 뽑아요(이가 위, 팔의 안내 구멍은 물방울 모양이라 지지대가 필요 없어요). 웜은 공용 903 한 벌(반쪽 두 조각을 붙임)이에요.",
     common=["903"],
-    simplify=["책은 웜과 랙이 세로로 서 있지만, 여기서는 두 틀 사이에 눕혀 웜이 랙 위에 놓였어요.",
+    simplify=["책은 웜과 랙이 세로로 서 있지만, 여기서는 두 틀 사이에 눕혀 웜이 랙 위에 놓였어요. 틀의 짧은 변 가운데 구멍은 옆 구멍이라 틀을 긴 변이 아래로 가게 세웠어요.",
               "책의 랙 안내 고리 둘과 웜 받침 둘 대신, 랙의 두 팔이 안내 축 두 개에 꿰이고 두 틀이 웜 축을 받쳐요.",
               "상자의 톱니 막대(모듈 1)는 피치가 같지만 이가 곧아서 웜 나선 기울기만큼 빡빡하고, 피치선 높이·안내 자리를 레고 구멍에 맞출 수 없어 903 웜에 맞춘 랙을 새로 뽑았어요."],
 )
@@ -149,14 +231,12 @@ def _side(f, s, ghost=False):
     """옆에서 본 모습(가로 = 축 방향 z, 세로 = y)"""
     op = 0.35 if ghost else 1.0
     if not ghost:
-        for z0 in (-T, GAP):
-            f.lego(box(z0, -3.6, z0 + T, 48 + 3.6), "frame5x7", 0.95)
-        f.lego(box(-T - 2 * T, WORM[1] - 2.4, GAP + T + HB, WORM[1] + 2.4), "axle12", 1.0, 0.8)
-        f.lego(box(-T - T - 0.2, WORM[1] - 7.5, -T - 0.2, WORM[1] + 7.5), "gear12", 1.0, 0.9)
-        for z0, z1, k in ((0, HB, "half_bush"), (HB, HB + BUSH, "bush"), (HB + BUSH, HB + 2 * BUSH, "bush"),
-                          (GAP - HB - 2 * BUSH, GAP - HB - BUSH, "bush"), (GAP - HB - BUSH, GAP - HB, "bush"), (GAP - HB, GAP, "half_bush"),
-                          (GAP + T, GAP + T + HB, "half_bush")):
-            f.lego(box(z0, WORM[1] - 3.6, z1, WORM[1] + 3.6), k, 1.0, 0.8)
+        for z0 in (-FT, GAP):
+            f.lego(box(z0, 0, z0 + FT, 40), "frame5x7", 0.95)
+        f.lego(box(AX12[0], WORM[1] - 2.4, AX12[1], WORM[1] + 2.4), "axle12", 1.0, 0.8)
+        for k, z0, z1 in STACK:
+            r = 7.5 if k == "gear12" else 3.6
+            f.lego(box(z0, WORM[1] - r, z1, WORM[1] + r), k, 1.0, 0.9 if k == "gear12" else 0.8)
         side = man_project(CM.worm_full().rotate((0, 90, 0)))
         x0, y0, x1, y1 = side.bounds
         f.printed(mv(side, WZ - x0, WORM[1] - (y0 + y1) / 2), 1.0, "hp2")
@@ -190,23 +270,30 @@ def draw():
     _side(f, 0)
     f.line(RL / 2, BAR_BOT - 6, RL / 2 + 7 * CM.WM_P, BAR_BOT - 6, "arr", False, True)
     f.text(RL / 2 + 3.5 * CM.WM_P, BAR_BOT - 11, f"7바퀴에 {7 * CM.WM_P:.0f} mm", "s")
-    f.label(-T - T / 2, WORM[1] + 7.5, -30, 62, "12이 기어 손잡이", "end")
-    f.label(WZ + 8, WORM[1] + 7, 28, 62, "903 웜(제자리에서 돎)", "start")
-    f.label(4, BAR_BOT + 1, -12, 26, "랙(웜 축과 나란히 미끄러짐)", "end")
-    f.label(GAP + T / 2, 10, GAP + 20, 6, "뒤 틀(세움)", "start")
-    f.text(20, 470, "아래: 앞 틀을 바깥(손잡이 쪽)에서 본 모습 — 구멍 번호대로 꽂아요", "t", "start", px=True)
+    f.label(GEAR_Z[0] + T / 2, WORM[1] + 7.5, -30, 50, "12이 기어 손잡이", "end")
+    f.label(WZ + 8, WORM[1] + 7, 28, 50, "903 웜(제자리에서 돎)", "start")
+    f.label(4, BAR_BOT + 1, -12, 14, "랙(웜 축과 나란히 미끄러짐)", "end")
+    f.label(GAP + FT / 2, 10, GAP + 20, 6, "뒤 틀(긴 변이 아래로 세움)", "start")
+    f.text(20, 470, "아래: 앞 틀을 바깥(손잡이 쪽)에서 본 모습 — 윗변 구멍은 왼쪽부터 1~7번, 흰 구멍 = 틀 면을 곧게 꿰뚫는 구멍", "t", "start", px=True)
     f.at(130, 720, 3.6)
-    fr, bot, left, right, top = frame(5, 7, 0, 0)
+    fr, bot, left, right, top = frame(7, 5, 0, 4)
     f.lego(fr, "frame5x7", 0.95)
+    for i in range(7):
+        if i % 2:     # 틀 면을 곧게 꿰뚫지 않는 옆 구멍(짝수 번): 틀 색으로 막아 그림
+            for yy in (4.0, 36.0):
+                f.lego(Point(i * STUD, yy).buffer(2.45, 24), "frame5x7", 1.0, 0.6)
+    for yy in (12.0, 20.0, 28.0):
+        for xx in (0.0, 48.0):
+            f.lego(Point(xx, yy).buffer(2.45, 24), "frame5x7", 1.0, 0.6)
     f.printed(rack_section(), 0.6)
     f.lego(Point(*WORM).buffer(7.5, 32), "gear12", 0.9)
     for gx, gy in GUIDES:
         f.axle(gx, gy, 0, key="axle11")
     f.axle(*WORM, 0, key="axle12")
-    hole_numbers(f, top, dy=6.0)
-    f.label(16, 48 + 7.5, 46, 64, "웜 축 = 윗변 3번(12칸 축)", "start")
-    f.label(32, 48, 46, 48, "안내 축 = 윗변 1·5번(11칸 축)", "start")
-    f.label(26, 40, 46, 32, "랙(뒤쪽, 팔이 안내 축에 꿰임)", "start")
+    hole_numbers(f, top, dy=7.0)
+    f.label(16, WORM[1] + 7.5, 60, 52, "웜 축 = 윗변 3번(12칸 축)", "start")
+    f.label(32, WORM[1], 60, 40, "안내 축 = 윗변 1·5번(11칸 축)", "start")
+    f.label(26, 28, 60, 24, "랙(뒤쪽, 팔이 안내 축에 꿰임)", "start")
     y = notes(f, 760, ["웜 축 차례(손잡이부터): 12이 기어 → 앞 틀 → 반 부시 → 부시 → 부시 → 903 웜 → 부시 → 부시 → 반 부시 → 뒤 틀 → 반 부시.",
                        "안내 축 두 개: 반 부시 → 앞 틀 → 랙 팔 → 뒤 틀 → 반 부시."])
     f.table(20, y + 12, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
@@ -235,9 +322,20 @@ def check():
     pieces = len(rp.decompose())
     tooth_wall = TOP - (WORM[1] - (CM.WM_RP + 1.25 * CM.WM_M)) - 0      # 홈 바닥까지(바닥에서) 살
     groove_floor = (WORM[1] - CM.WM_RP - 1.25 * CM.WM_M - 0.1) - BAR_BOT
-    axle12 = T + T + GAP + T + HB + 0.2
-    axle11 = HB + T + GAP + T + HB
+    axle12 = STACK[-1][2] - AX12[0]
+    axle11 = HB_GUIDE[-1][1] - HB_GUIDE[0][0]
+    holes_ok = all(tuple(F.hole(*w)[1:]) == p for F in FRAMES.values()
+                   for w, p in ((("윗변", 3), WORM), (("윗변", 1), GUIDES[0]), (("윗변", 5), GUIDES[1])))
+    bad_ov, worst, nsol = overlaps()
     return [
+        FRAMES["앞"].check_row(inserts(), "앞 틀: 축은 틀 면을 꿰뚫는 구멍에만"),
+        FRAMES["뒤"].check_row(inserts(), "뒤 틀: 축은 틀 면을 꿰뚫는 구멍에만"),
+        ("웜 축·안내 축 = 두 틀 윗변 3번·1번·5번 구멍 자리", holes_ok, f"웜 축 높이 {WORM[1]:.0f} mm, 안내 축 ±16"),
+        ("틀·축·부시·반 부시·기어·웜·랙끼리 겹치지 않음(랙 처음·끝)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"입체 {nsol}개 짝마다 겹친 부피 최대 {worst:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼, 웜 ↔ 랙은 아래 메시 검사)"),
+        ("서 있기: 두 틀을 세 축이 이어 앞뒤로 넓게 섬(발 필요 없음)", GAP + 2 * FT > 40 and (FRAME.ny - 1) * STUD + 8 > 40,
+         f"바닥 자국 {GAP + 2 * FT:.0f} × {(FRAME.ny - 1) * STUD + 8:.0f} mm"),
+        ("랙·손잡이가 탁자에 닿지 않음", BAR_BOT > 3 and WORM[1] - 7.5 > 3, f"랙 밑 {BAR_BOT:.0f} mm, 손잡이 밑 {WORM[1] - 7.5:.1f} mm"),
         ("웜 한 바퀴에 랙이 가는 거리 = 웜 피치", True, f"π × 모듈 1 = {CM.WM_P:.3f} mm"),
         ("상자 톱니 막대(곧은 이) 따져 보기", play < 0.2, f"피치 같음(π), 곧은 이라 남는 틈 {play:.3f} mm → 빡빡하고 피치선·안내 자리를 구멍에 못 맞춤 → 랙을 뽑음"),
         ("903 웜 ↔ 랙 겹침 0(랙 처음 ~ 끝, 웜이 맞게 돌 때)", ov < 0.05, f"최대 {ov:.3f} mm³ (웜 처음 각 {a0:.0f}°)"),
@@ -252,5 +350,6 @@ def check():
          f"옆 {ARM - P.PIN_D / 2:.2f} / 위(물방울 꼭대기) {ARM_TOP - WORM[1] - P.PIN_D / 2 * math.sqrt(2):.2f} mm"),
         ("랙 한 덩어리·물 샐 틈 없음", pieces == 1, f"부피 {rp.volume():.0f} mm³"),
         ("안내 구멍 = 윗변 1·5번(웜 축에서 ±16)", all(abs(abs(gx - WORM[0]) - 16) < 1e-9 for gx, _ in GUIDES), "32 mm = 4칸"),
-        ("12칸·11칸 축 길이", axle12 <= 12 * STUD and axle11 <= 11 * STUD, f"{axle12:.1f} ≤ 96, {axle11:.1f} ≤ 88 mm"),
+        ("12칸·11칸 축 길이", axle12 <= 12 * STUD and axle11 <= 11 * STUD and AX11[0] <= HB_GUIDE[0][0] and AX11[1] >= HB_GUIDE[-1][1],
+         f"{axle12:.1f} ≤ 96, {axle11:.1f} ≤ 88 mm"),
     ]

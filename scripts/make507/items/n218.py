@@ -11,6 +11,7 @@ from functools import lru_cache
 from shapely.geometry import LinearRing
 
 import common as CM
+import holes as HOL
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -18,8 +19,14 @@ NO = 218
 NAME = "걸쇠와 홈 바퀴"
 
 # ── 자리(mm). 7×11 틀을 짧은 변이 아래로 가게 세움: 왼쪽 아래 구멍 (0,0), 가로 0~48, 세로 0~80 ──
-H = (24.0, 80.0)        # 롤러 축 H = 윗변 4번 구멍(홈 바퀴 F 가 꽉, 지레가 헐겁게 끼움)
-K = (0.0, 72.0)         # 캠 축 K = 왼변 아래에서 10번 구멍 (K − H = 왼쪽 3칸·아래 1칸: 217 과 같은 짜임을 180° 돌림)
+# 세운 틀에서 앞뒤로 뚫린 구멍은 네 변의 홀수 번뿐이고(holes.py) 홀수 번 구멍끼리는 가로·세로 모두 16 mm 의 배수만큼 떨어져 있어
+# K − H = (−24, −8) 을 틀 구멍 둘로는 만들 수 없다. 그래서 짜임 전체를 오른쪽으로 한 칸 옮겨 H 를 윗변 5번에 두고,
+# K 는 틀 뒤에 핀으로 단 L 빔(3×5)의 짧은 팔 가운데 구멍에 둔다(L 빔: 모서리 = 왼변 10번 뒤, 긴 팔이 왼변을 따라 아래로,
+# 모서리에서 둘째·넷째 구멍 = 왼변 9번·7번에 핀). 캠 축은 틀 안쪽 빈 곳(왼변 테 안쪽 4 mm 에서 1.6 mm 떨어짐)을 지난다.
+H = (32.0, 80.0)        # 롤러 축 H = 윗변 5번 구멍(홈 바퀴 F 가 꽉, 지레가 헐겁게 끼움)
+K = (8.0, 72.0)         # 캠 축 K = 틀 뒤 L 빔 짧은 팔 가운데 구멍 (K − H = 왼쪽 3칸·아래 1칸: 217 과 같은 짜임을 180° 돌림)
+LB_CORNER = (0.0, 72.0)
+LB_PIN_N = (9, 7)       # L 빔 핀: 왼변 9번(z 64)·7번(z 48)
 LA = 16.0               # H ~ 스터드 A (7칸 빔 3번 → 1번 구멍)
 LE = 24.0               # H ~ 걸쇠 눈 E (7칸 빔 3번 → 6번 구멍)
 BUSH_R = 3.7
@@ -202,6 +209,13 @@ def lug_local():
     return max(ps, key=lambda p: p.area) if ps else Polygon()
 
 
+def lbeam_plan():
+    """틀 뒤 L 빔(3×5)을 앞에서 본 모양: 긴 팔 (0, 40~72), 짧은 팔 (0~16, 72)"""
+    g1, _ = beam(5, LB_CORNER[0], LB_CORNER[1] - 4 * STUD, 90.0)
+    g2, _ = beam(3, LB_CORNER[0], LB_CORNER[1], 0.0)
+    return unary_union([g1, g2])
+
+
 def r_disc():
     return max(math.hypot(x, y) for x, y in centerline()) + GW + 2.5
 
@@ -220,10 +234,16 @@ def hub_plan():
     return Point(0, 0).buffer(HUB_R, 64).difference(P.cross_hole())
 
 
+def _mx(g):
+    """좌우 뒤집기: 홈·돌기는 앞에서 본 좌표로 계산했는데 캠은 홈·돌기가 뒤(틀 쪽)를 보게 끼우므로, 뽑는 모양은 그 거울이어야
+    끼웠을 때 계산한 모양과 같아진다(그대로 뽑으면 거울 꼴이 되어 스터드가 홈에서 엇나감)."""
+    return affinity.scale(g, -1.0, 1.0, origin=(0, 0))
+
+
 def _cam_make():
     t1 = FLOOR + DEPTH
-    return CM.layers([(disc_plan().difference(P.cross_hole()), 0, FLOOR), (groove_layer(), FLOOR, t1),
-                      (hub_plan(), t1, t1 + HUB_H), (lug_local(), t1, t1 + (CAM_FACE - LUG_BOT))])
+    return CM.layers([(_mx(disc_plan()).difference(P.cross_hole()), 0, FLOOR), (_mx(groove_layer()), FLOOR, t1),
+                      (hub_plan(), t1, t1 + HUB_H), (_mx(lug_local()), t1, t1 + (CAM_FACE - LUG_BOT))])
 
 
 def _wheel_make():
@@ -368,26 +388,30 @@ GUIDE = dict(
               "걸려 있는 동안은 지레가 F 를 직접 끌고 밀어요: 뒤로 약 40°, 앞으로 약 85°. e 바로 앞에서 캠 뒤쪽 돌기가 걸쇠의 돌출부를 들어 올려 걸쇠를 홈에서 빼요. "
               "지레가 되돌아가는 동안 걸쇠는 들린 채 그 홈 위를 지나 홈 사이 평평한 면에 내려앉고, C 에서 한 칸 뒤 홈에 떨어져 다시 F 를 끌어요. "
               "그래서 F 는 캠 한 바퀴에 홈 한 칸(45°)씩 앞으로 가고, 그사이 쉬어요.",
-    lego=[("frame7x11", 1, "세움"), ("beam7", 1, "지레"), ("axle3", 1, "롤러 축 H"), ("axle7", 1, "캠 축 K"), ("bush", 2, "캠 축"),
+    lego=[("frame7x11", 1, "세움"), ("pin", 4, "발 2 · L 빔 2"), ("beam7", 3, "지레 1 · 발 2"), ("lbeam_white", 1, "캠 축 받침(틀 뒤)"),
+          ("axle3", 1, "롤러 축 H"), ("axle7", 1, "캠 축 K"), ("bush", 2, "캠 축"),
           ("pin_free", 1, "걸쇠 눈 E"), ("pin3", 2, "스터드 A·걸쇠 돌출부"), ("gear12", 1, "손잡이")],
     steps=[
-        "7×11 틀(자홍)을 짧은 변이 아래로 가게 세워요. 윗변 왼쪽에서 4번 구멍이 롤러 축 H, 왼변 아래에서 10번 구멍이 캠 축 K 예요.",
+        "7×11 틀(자홍)을 짧은 변이 아래로 가게 세워요(홀수 번 구멍만 앞뒤로 뚫림). 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂아 7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 발로 달아요. "
+        "왼변 7번·9번에 핀을 뒤로 꽂고 L 빔 3×5(하양)를 틀 뒤에 대어 긴 팔이 왼변을 따라 내려가고 짧은 팔이 오른쪽(틀 안쪽)을 보게 끼워요. "
+        "윗변 왼쪽에서 5번 구멍이 롤러 축 H, L 빔 짧은 팔 가운데 구멍이 캠 축 K 예요.",
         "7칸 빔(하늘색) 1번 구멍에 3칸 핀(파랑)을 긴 쪽이 앞으로 나오게 꽂아요(스터드 A). 걸쇠 돌출부 구멍에도 3칸 핀을 긴 쪽이 앞으로 나오게 꽂고, "
         "걸쇠 눈을 빔 6번 구멍 뒤에 대고 마찰 없는 핀(연회색)으로 이어요.",
         "3칸 축(노랑)을 틀 뒤에서 H 구멍에 꽂아 홈 바퀴 F → 빔 3번 구멍 순으로 끼워요. 걸쇠 갈고리를 F 의 맨 위쪽 홈에 얹어요.",
-        "7칸 축(노랑)을 틀 뒤에서 K 구멍에 꽂고 부시(연회색) 2개를 끼워요. 캠을 홈·돌기·기둥이 뒤를 보게 끼우면서 스터드 A 를 홈에 넣어요. 앞에 12이 기어(검정) 손잡이를 달아요.",
+        "7칸 축(노랑)을 틀 뒤에서 L 빔 K 구멍에 꽂아 틀 안쪽 빈 곳으로 내밀고 부시(연회색) 2개를 끼워요. 캠을 홈·돌기·기둥이 뒤를 보게 끼우면서 스터드 A 를 홈에 넣어요. 앞에 12이 기어(검정) 손잡이를 달아요.",
         "틀을 한 손으로 잡고 앞에서 보아 반시계로 손잡이를 천천히 돌려요. F 에 펜으로 금을 하나 그어 두면 한 바퀴에 한 칸씩 가는 것이 잘 보여요.",
     ],
     ask=["걸쇠가 들려 있거나 평평한 면 위에 있는 동안 홈 바퀴 F 는 어떻게 될까요? 그동안 지레는 무엇을 하고 있나요?",
          "돌기가 짧아서 걸쇠를 바로 떨어뜨리면 어떻게 될까요? 걸쇠가 방금 빠진 홈에 다시 떨어지면 F 는 어느 쪽으로 돌까요?"],
-    note="캠은 바닥판이 프린터 바닥에 오게(홈·돌기·기둥이 위) 눕혀 뽑아요. 홈 바퀴와 걸쇠도 눕혀 뽑아요. 지지대는 필요 없어요. "
+    note="캠은 바닥판이 프린터 바닥에 오게(홈·돌기·기둥이 위) 눕혀 뽑아요(뽑는 모양은 끼운 모습의 거울 꼴). 홈 바퀴와 걸쇠도 눕혀 뽑아요. 지지대는 필요 없어요. "
          "걸쇠는 제 무게로 홈에 떨어지므로 틀을 꼭 세워서 돌려요.",
     simplify=["책 그림을 레고 구멍에 맞추려고 180° 돌려 놓았어요(217 처럼 짜임을 바꿈). 캠이 롤러 축의 왼쪽 아래에서 반시계로 돌고, 걸쇠는 F 위에서 오른쪽으로 뻗어요. 하트 홈은 217 캠과 같아요.",
               "책의 「뒤로 1/3 바퀴, 앞으로 2/3 바퀴」는 지레가 240° 흔들려야 해서 만들 수 없어요(217 과 같은 까닭). 판화의 홈 8개에 맞춰 뒤로 약 40°, 앞으로 약 85°(약 1 : 2), 한 바퀴에 홈 한 칸(45°) 앞으로 가게 했어요.",
               "책은 돌기가 걸쇠를 「쳐 올린다」고만 해요. 그런데 진짜 걸쇠는 곧바로 떨어져서, 그대로면 방금 빠진 홈에 다시 걸려 F 를 뒤로 끌어요. 그래서 돌기를 긴 활꼴로 만들어, 지레가 되돌아가며 갈고리가 그 홈 위를 다 지날 때까지 걸쇠를 받쳤다가 평평한 면에 내려놓아요.",
               "돌기는 책처럼 캠 바퀴에 붙어 있지만, 캠 뒷면(지레 쪽)에 있어요. 걸쇠의 돌출부는 걸쇠에 꽂은 3칸 핀이 앞으로 길게 나와 돌기에 닿아요.",
               "지레는 판화의 S자 대신 곧은 7칸 빔이에요. 롤러는 넣지 않았어요 — F 가 롤러 축과 함께 도는 것으로 봐요.",
-              "캠 뒷면 가운데의 기둥은 책에 없어요. 부시에 닿아 캠이 돌기 층만큼 떠 있게 해요."],
+              "캠 뒷면 가운데의 기둥은 책에 없어요. 부시에 닿아 캠이 돌기 층만큼 떠 있게 해요.",
+              "세운 틀의 앞뒤로 뚫린 구멍(홀수 번)만으로는 H 와 K 를 이 자리에 둘 수 없어서, 캠 축은 틀 뒤에 핀으로 단 L 빔의 구멍에 꽂아요. 틀이 넘어지지 않게 7칸 빔 발 둘을 달았어요."],
 )
 
 
@@ -421,6 +445,8 @@ def _frame_scene(f, u, title):
     f.axle(*K, cd, key="axle7")
     f.arc_arrow(K[0], K[1], 10, cd + 30, cd + 100)
     hole_numbers(f, left, dx=-6.5, dy=-1.0, every=2)
+    hole_numbers(f, top, dy=-6.0)
+    f.lego(lbeam_plan(), "lbeam_white", 0.35, 0.8, dash="3 2")
     X, _ = f.xy(H[0] - 6, 0)
     f.text(X, f.oy - f.s * 122, title, "t", px=True)
     return row
@@ -530,8 +556,8 @@ def draw():
         f.at(ox, oy, 2.1)
         row = _frame_scene(f, u, t)
         if u == 270:
-            f.label(H[0] + 3, H[1] + 2, 66, 106, "H: 윗변 4번(롤러 축)", "start")
-            f.label(-2.5, 70, -11, 14, "K: 왼변 10번(캠 축)", "end")
+            f.label(H[0] + 3, H[1] + 2, 66, 106, "H: 윗변 5번(롤러 축)", "start")
+            f.label(K[0] - 2.5, K[1] - 2, -11, 14, "K: 틀 뒤 L 빔(점선)의 구멍(캠 축)", "end")
             f.label(*stud(row[0]), 66, 50, "스터드 A(빔 1번, 3칸 핀)", "start")
         if u == 20:
             kx, ky = knob_world(row[1], row[2])
@@ -549,7 +575,8 @@ def draw():
         f"계산: 캠 한 바퀴에 F 가 뒤로 {cy['back']:.1f}°, 앞으로 {cy['fwd']:.1f}°, 모두 앞으로 {cy['adv']:.1f}°(홈 한 칸). F 가 쉬는 동안 캠 {cy['still']:.0f}°.",
         f"걸쇠: 캠 {cy['touch'][0] % 360:.0f}°(e 앞)에 들리기 시작 → 지레가 되돌아가는 동안 받침 → {cy['land'][0] % 360:.0f}° 에 평평한 면 → {cy['drop'][0] % 360:.0f}°(C 근처)에 다음 홈.",
         "층(뒤 → 앞): 틀 → F·걸쇠 → 7칸 빔 지레 → 돌기 층(3칸 핀 두 개의 긴 쪽, 캠 기둥) → 캠 → 12이 기어 손잡이.",
-        "축: 롤러 축 H = 3칸 축(틀·F·빔 3번), 캠 축 K = 7칸 축(틀·부시 2개·캠·손잡이). 앞에서 보아 반시계로 돌려요.",
+        "축: 롤러 축 H = 3칸 축(틀 윗변 5번·F·빔 3번), 캠 축 K = 7칸 축(틀 뒤 L 빔·틀 안쪽 빈 곳·부시 2개·캠·손잡이). 앞에서 보아 반시계로 돌려요.",
+        "L 빔은 틀 뒤 왼변 7번·9번에 핀으로. 발: 틀 아랫변 2번·6번(위아래로 뚫린 옆 구멍)에 핀을 아래로 꽂아 7칸 빔 두 개를 앞뒤로 눕혀요.",
     ]
     yy = notes(f, y + 10, notes_)
     prep = [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] + [
@@ -576,7 +603,149 @@ def _cg_rx(lr, beta, with_pin):
     return cw[0] - ew[0]
 
 
+# ═════════════ 3D: 조립 자리, 틀 구멍 방향, 겹침(solids.py) ═════════════
+# x 오른쪽, y 뒤(앞 = −y), z 위(그림의 (x, y) = 3D 의 (x, z)). 레고 한 칸 = 8 mm 로:
+#   L 빔 y 8~16(틀 뒤) / 틀 0~8 / F·걸쇠 −8~0 / 지레 −16~−8 / 기둥·돌기 −16.4·−17.4 ~ −24.4 / 캠 −24.4 ~ −34.2 / 손잡이 −34.2 ~ −42.2
+FRAME = HOL.Frame("frame7x11", at=(0.0, 4.0, 0.0), i="+x", j="+z")
+Y_LB = (STUD, 2 * STUD)
+Y_FC = (-0.15 - TH, -0.15)               # F·걸쇠(두께 7.5)
+Y_LEV = (-2 * STUD, -STUD)
+Y_CAM_FACE = -(4 * STUD + 0.4) + STUD     # 캠 홈 면 −24.4
+Y_CAM_FRONT = Y_CAM_FACE - (FLOOR + DEPTH)
+Y_KNOB = (Y_CAM_FRONT - STUD, Y_CAM_FRONT)
+Y_BUSH = ((-STUD, 0.0), (-2 * STUD, -STUD))
+AX7_Y = (2 * STUD, 2 * STUD - 7 * STUD)   # 7칸 축 y 16 ~ −40
+AX3_Y = (STUD, STUD - 3 * STUD)           # 3칸 축 y 8 ~ −16
+FOOT_N = (2, 6)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)
+RIM_Z = -4.0
+FOOT_Y = (4.0 - 5 * STUD, 4.0 + STUD)
+FOOT_Z = RIM_Z - 4.0
+DESK = RIM_Z - STUD
+SHOW_U = 270.0                            # 그림 자세(걸쇠가 홈에 걸려 F 를 앞으로 미는 중)
+
+
+def show_row(u=SHOW_U):
+    return _row_at(cycle()["log"], u + U0 if u < 180 else u)
+
+
+def _flat(m2d_layers, yb):
+    """평평한 출력 부품(뽑는 바닥 = 뒤, 위 = 앞)을 앞에서 본 그림 좌표 그대로 놓기: (x, y, z) → (x, yb − z, y)"""
+    return m2d_layers.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (0.0, yb, 0.0)))
+
+
+def wheel_at(phi):
+    return _flat(_wheel_make().rotate((0.0, 0.0, phi)).translate((H[0], H[1], 0.0)), Y_FC[1])
+
+
+def catch_at(lr, beta):
+    m = _catch_make().translate((-E_L[0], -E_L[1], 0.0)).rotate((0.0, 0.0, beta)).translate((E_L[0], E_L[1], 0.0))
+    return _flat(m.rotate((0.0, 0.0, lr)).translate((H[0], H[1], 0.0)), Y_FC[1])
+
+
+def cam_at(u):
+    """캠(뽑는 모양이 거울)을 홈 면이 뒤로 가게: (x, y, z) → (−x, Y_CAM_FRONT + z, y), 돌림 −cam_deg"""
+    m = _cam_make().rotate((0.0, 0.0, -cam_deg(u)))
+    return m.transform(CM.mat([[-1, 0, 0], [0, 0, 1], [0, 1, 0]], (K[0], Y_CAM_FRONT, K[1])))
+
+
+def lever_holes(u):
+    """지레 7칸 빔 구멍 1~7 (x, z): 1 = A, 3 = H, 6 = E"""
+    A = stud(u)
+    d = ((H[0] - A[0]) / LA, (H[1] - A[1]) / LA)
+    return [(A[0] + 8 * k * d[0], A[1] + 8 * k * d[1]) for k in range(7)]
+
+
+def inserts():
+    return ([("롤러 축 H(3칸 축)", ("윗변", 5), "y")] + [(f"L 빔 핀 왼변 {n}번", ("왼변", n), "y") for n in LB_PIN_N]
+            + [(f"발 핀 {n}번", ("아랫변", n), "z") for n in FOOT_N])
+
+
+def solids3d(u=SHOW_U):
+    import solids as SD
+    row = show_row(u)
+    uu, lr, beta, phi = row[0], row[1], row[2], row[3]
+    out = [("틀", SD.frame(FRAME))]
+    for x in FOOT_X:
+        out.append((f"발 핀 x{x:.0f}", SD.cylinder((x, 4.0, RIM_Z - T), (x, 4.0, RIM_Z + T), 2.4)))
+        fb = SD.box((x - 3.6, FOOT_Y[0] - 3.6, DESK), (x + 3.6, FOOT_Y[1] + 3.6, RIM_Z))
+        for k in range(7):
+            fb = fb - SD.cylinder((x, FOOT_Y[0] + STUD * k, DESK - 1), (x, FOOT_Y[0] + STUD * k, RIM_Z + 1), 2.45)
+        out.append((f"발 7칸 빔 x{x:.0f}", fb))
+    lb = SD.box((-3.6, Y_LB[0], 40 - 3.6), (3.6, Y_LB[1], 72 + 3.6)) + SD.box((-3.6, Y_LB[0], 72 - 3.6), (16 + 3.6, Y_LB[1], 72 + 3.6))
+    for p in [(0, 40 + 8 * k) for k in range(5)] + [(8, 72), (16, 72)]:
+        lb = lb - SD.cylinder((p[0], Y_LB[0] - 1, p[1]), (p[0], Y_LB[1] + 1, p[1]), 2.45)
+    out.append(("L 빔", lb))
+    for n in LB_PIN_N:
+        z = 8.0 * (n - 1)
+        out.append((f"L 빔 핀 {n}번", SD.cylinder((0, STUD - T, z), (0, STUD + T, z), 2.4)))
+    hs = lever_holes(uu)
+    lv = None
+    for k in range(6):
+        seg = SD.cylinder((hs[k][0], Y_LEV[0], hs[k][1]), (hs[k][0], Y_LEV[1], hs[k][1]), 3.6)
+        lv = seg if lv is None else lv + seg
+    lv = lv + SD.cylinder((hs[6][0], Y_LEV[0], hs[6][1]), (hs[6][0], Y_LEV[1], hs[6][1]), 3.6)
+    for k in range(6):   # 구멍 사이를 잇는 판(어림)
+        import manifold3d as mf
+        lv = lv + mf.Manifold.batch_hull([SD.cylinder((hs[k][0], Y_LEV[0], hs[k][1]), (hs[k][0], Y_LEV[1], hs[k][1]), 3.6),
+                                          SD.cylinder((hs[k + 1][0], Y_LEV[0], hs[k + 1][1]), (hs[k + 1][0], Y_LEV[1], hs[k + 1][1]), 3.6)])
+    for (x, z) in hs:
+        lv = lv - SD.cylinder((x, Y_LEV[0] - 1, z), (x, Y_LEV[1] + 1, z), 2.45)
+    out.append(("7칸 빔 지레", lv))
+    A, E = hs[0], hs[5]
+    kx, kz = knob_world(lr, beta)
+    out += [("스터드 3칸 핀", SD.cylinder((A[0], Y_LEV[1], A[1]), (A[0], Y_LEV[1] - 3 * T, A[1]), 2.4)),
+            ("돌출부 3칸 핀", SD.cylinder((kx, 0.0, kz), (kx, -3 * T, kz), 2.4)),
+            ("눈 E 마찰 없는 핀", SD.cylinder((E[0], -STUD - T, E[1]), (E[0], -STUD + T, E[1]), 2.4)),
+            ("3칸 축 H", SD.axle((H[0], AX3_Y[0], H[1]), (H[0], AX3_Y[1], H[1]))),
+            ("7칸 축 K", SD.axle((K[0], AX7_Y[0], K[1]), (K[0], AX7_Y[1], K[1])))]
+    for i, (a, b) in enumerate(Y_BUSH):
+        out.append((f"부시 {i + 1}", SD.tube((K[0], a, K[1]), (K[0], b, K[1]), BUSH_R)))
+    out += [("12이 기어 손잡이", SD.tube((K[0], Y_KNOB[0], K[1]), (K[0], Y_KNOB[1], K[1]), 4.75)),
+            ("홈 바퀴 F", wheel_at(phi)), ("걸쇠 G", catch_at(lr, beta)), ("하트 홈 캠", cam_at(uu))]
+    return out
+
+
+def overlaps3d(us=(SHOW_U, 20.0, 75.0, 135.0)):
+    import solids as SD
+    skip = {("3칸 축 H", "홈 바퀴 F"), ("7칸 축 K", "하트 홈 캠"),          # 십자 구멍에 꿴 축
+            ("3칸 축 H", "7칸 빔 지레")}                                  # 지레 3번 구멍(둥근 구멍)에 헐겁게
+    bad, worst, n = [], 0.0, 0
+    for u in us:
+        sol = solids3d(u)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, b = sol[i][0], sol[j][0]
+                if (a, b) in skip or (b, a) in skip:
+                    continue
+                v, hit = SD.overlap(sol[i][1], sol[j][1])
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{a}↔{b} {v:.2f}(u {u:.0f})")
+    return bad, worst, n
+
+
 def check():
+    bad3, worst3, n3 = overlaps3d()
+    r_out = max(math.hypot(*p) for p in disc_plan().exterior.coords)
+    rows3d = [
+        FRAME.check_row(inserts()),
+        ("틀·발·L 빔·핀·지레·축·부시·F·걸쇠·캠·손잡이끼리 겹치지 않음(입체, 네 자세 — 스터드는 홈 속, 돌출부 핀은 돌기 옆)", not bad3,
+         "; ".join(bad3[:6]) if bad3 else f"짝 {n3}번 재어 겹친 부피 최대 {worst3:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("캠 축이 틀 안쪽 빈 곳을 지남(왼변 테 안쪽 x 4, 윗변 테 안쪽 z 76)", K[0] - 2.4 - 4.0 >= 1.0 and 76.0 - (K[1] + 2.4) >= 1.0,
+         f"테까지 {K[0] - 2.4 - 4.0:.1f} / {76.0 - (K[1] + 2.4):.1f} mm"),
+        ("7칸 축 56 = L 빔 + 틀(빈 곳) + 부시 2 + 기둥·캠 + 손잡이", abs(AX7_Y[0] - AX7_Y[1] - 7 * STUD) < 1e-9 and Y_KNOB[0] - STUD <= AX7_Y[1] <= Y_KNOB[1] - 5,
+         f"축 y {AX7_Y[0]:.0f} ~ {AX7_Y[1]:.0f}, 손잡이 y {Y_KNOB[1]:.1f} ~ {Y_KNOB[0]:.1f}"),
+        ("3D 핀 길이: 스터드 끝 ~ 홈 바닥 / 돌출부 핀 끝 ~ 캠 면", (Y_LEV[1] - 3 * STUD) - (Y_CAM_FACE - DEPTH) >= 0.15 and -3 * STUD - Y_CAM_FACE >= 0.3,
+         f"{(Y_LEV[1] - 3 * STUD) - (Y_CAM_FACE - DEPTH):.1f} / {-3 * STUD - Y_CAM_FACE:.1f} mm"),
+        ("발: 7칸 빔 둘이 앞뒤로 받쳐 서 있음, 캠 아래 끝 ~ 발 윗면", FOOT_Y[0] - 3.6 <= Y_KNOB[0] + 8 and K[1] - r_out > RIM_Z + 1,
+         f"발 y {FOOT_Y[0] - 3.6:.1f} ~ {FOOT_Y[1] + 3.6:.1f}(손잡이 앞면 {Y_KNOB[0]:.1f}), 두 발 사이 {FOOT_X[1] - FOOT_X[0]:.0f} mm, 캠 아래 끝 z {K[1] - r_out:.1f}"),
+    ]
+    return rows3d + _check2d()
+
+
+def _check2d():
     cy = cycle()
     log, jam, rows = cy["log"], cy["jam"], cy["rows"]
     adv2 = _row_at(log, U0 + 720)[3] - _row_at(log, U0 + 360)[3]

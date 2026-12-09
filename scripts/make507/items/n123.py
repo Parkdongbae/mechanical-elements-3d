@@ -6,11 +6,20 @@
 # → 크랭크를 대신하는 기구이니 크랭크처럼 관성 바퀴로 넘긴다: 상자의 큰 바퀴 Ø88(159번과 같은 어림)을 왼쪽 부채꼴 축 뒤에 단다.
 #   검사에서 「손으로 1초에 한 바퀴쯤 돌 때 기어열의 운동 에너지 > 사점 구간 마찰 일(어림)」을 큰 바퀴가 있을 때·없을 때 견준다.
 # 본보기: n114.py(결손 피니언과 이중 랙).
+#
+# 틀 구멍(holes.py): 세운 11×15 틀 왼변·오른변 13번(홀수)은 틀 면을 곧게 꿰뚫는 구멍이라 11칸 빔을 핀으로 달 수 있다.
+# 2026-12-10 3D 로 옮기며 고친 것: 세운 틀 하나가 두께 8 mm 아랫변으로만 서서 넘어지므로, 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에
+#   핀을 아래로 꽂아 7칸 빔 두 개를 앞뒤로 눕혀 발로 단다(n119 와 같은 방법). 그래서 책상 면이 발 빔 아랫면으로 내려간다.
+# 조립 자리(3D): x 오른쪽, y 뒤(앞 = −y), z 위(가운데 축 = (0, ·, 0), 위 그림의 세로 = z).
+#   층(뒤 → 앞): 큰 바퀴 y 10~24 → 틀 0~8(2칸 빔·오른쪽 부시) → 11칸 빔 −8~0 → 평기어·가운데 기어 −15.8~−8
+#   → 반 부시·걸림쇠·멈춤쇠 −19.8~−15.8 → 부채꼴·랙 −27.6~−19.8, 안내 블록 판 −29.6~−27.6 → 부시.
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
+import solids as SD
 from draw import *  # noqa: F401,F403
 
 NO = 123
@@ -41,7 +50,7 @@ Y_BOT, Y_TOP = -(Y_STOP + 5.0), Y_STOP + 20.0
 STOP_H = 3.4
 AXLE_ROW = 13                                # 가운데 축 = 틀 왼변·오른변 13번 구멍 높이(빔11 을 거기 핀으로)
 FRAME_Y0 = -(AXLE_ROW - 1) * STUD            # 틀 아래 구멍 줄
-TABLE_Y = FRAME_Y0 - 3.6                     # 책상 면
+TABLE_Y = FRAME_Y0 - 4.0 - H.THICK           # 책상 면 = 발 빔(7칸 빔, 틀 아랫변 밑에 눕힘) 아랫면
 CL, CR = (-D, 0.0), (D, 0.0)
 
 
@@ -196,15 +205,18 @@ GUIDE = dict(
               "같은 가운데 기어에 물려 늘 함께 시계로 돌아요. 그래서 랙이 오르내려도 가운데 기어는 한쪽(반시계)으로만 계속 돌아요. 랙이 방향을 바꾸는 "
               "잠깐 동안은 어느 부채꼴도 물리지 않아 미는 힘이 0 이 돼요(사점). 크랭크처럼 큰 바퀴의 관성으로 그 순간을 넘기고, 랙의 멈춤쇠가 가운데 기어의 "
               "걸림쇠에 얹혀 랙이 너무 멀리 가지 않게 받아요.",
-    lego=[("frame11x15", 1, "뒤판(세움)"), ("beam11", 1, "축 받침(가로)"), ("beam2", 1, "가운데 축 고정"), ("pin", 3),
-          ("axle8", 1, "왼쪽 축"), ("axle6", 2, "가운데·오른쪽 축"), ("bush", 4), ("half_bush", 2, "띄우개"), ("wheel_big", 1, "관성 바퀴")],
+    lego=[("frame11x15", 1, "뒤판(세움)"), ("beam7", 2, "발(틀 밑에 앞뒤로)"), ("beam11", 1, "축 받침(가로)"), ("beam2", 1, "가운데 축 고정"),
+          ("pin", 5, "발 2, 빔 2, 2칸 빔 1"), ("axle8", 1, "왼쪽 축"), ("axle6", 2, "가운데·오른쪽 축"), ("bush", 4), ("half_bush", 2, "띄우개"),
+          ("wheel_big", 1, "관성 바퀴")],
     steps=[
-        "11×15 틀(하늘색)을 세로로 세워요. 왼변·오른변 구멍은 아래부터 1~15번이에요. 11칸 빔(자홍)을 틀 앞에 가로로 대고 빔 1번·11번 구멍을 왼변·오른변 13번 구멍에 핀(검정)으로 달아요. 빔 구멍은 왼쪽부터 1~11번이에요.",
+        "11×15 틀(하늘색)을 세로로 세워요. 아랫변 구멍은 왼쪽부터 1~11번, 왼변·오른변 구멍은 아래부터 1~15번이에요. 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂고 "
+        "7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 가운데 구멍을 끼워 발로 써요. "
+        "11칸 빔(자홍)을 틀 앞에 가로로 대고 빔 1번·11번 구멍을 왼변·오른변 13번 구멍에 핀(검정)으로 달아요. 빔 구멍은 왼쪽부터 1~11번이에요.",
         "가운데 축: 6칸 축(빨강)을 2칸 빔(하늘색)의 십자 구멍에 꽂고, 2칸 빔의 둥근 구멍을 뒤에서 핀으로 11칸 빔 7번 구멍에 달면서 축을 빔 6번 구멍에 꿰어요(축이 돌지 않아요). "
         "앞에 가운데 기어(걸림쇠가 앞), 이중 랙(멈춤쇠가 뒤, 손잡이가 위)의 긴 홈에 안내 블록(넓은 판이 앞)을 끼우고 부시로 막아요.",
         "왼쪽 축: 8칸 축(검정)에 뒤에서 큰 바퀴 → 빔 2번 → 평기어 → 반 부시 → 이 부채꼴 → 부시. 오른쪽 축: 6칸 축에 부시 → 빔 10번 → 평기어 → 반 부시 → 이 부채꼴 → 부시.",
         "랙을 가운데(멈춤쇠가 걸림쇠에서 먼 자리)에 두고, 두 부채꼴의 이 난 쪽이 모두 오른쪽(3시)을 보게 맞춰 끼워요. 왼쪽 부채꼴이 랙 왼쪽 이와 물려요.",
-        "한 손으로 틀을 잡고 손잡이로 랙을 1초에 한 번쯤 아래위로 왕복시켜요. 큰 바퀴가 계속 한쪽으로 도는지, 랙이 끝에서 걸림쇠에 얹혔다 돌아오는지 봐요.",
+        "한 손으로 틀을 눌러 잡고 손잡이로 랙을 1초에 한 번쯤 아래위로 왕복시켜요. 큰 바퀴가 계속 한쪽으로 도는지, 랙이 끝에서 걸림쇠에 얹혔다 돌아오는지 봐요.",
     ],
     ask=["랙이 내려갈 때와 올라갈 때 각각 어느 부채꼴이 랙에 물리나요? 왜 가운데 기어는 거꾸로 돌지 않을까요?",
          "큰 바퀴를 빼고 랙을 천천히 움직이면 어디에서 멈추나요? 크랭크의 사점과 견주어 봐요."],
@@ -221,6 +233,8 @@ GUIDE = dict(
 def _scene(f, psi, title):
     fr, bot, left, right, top = frame(11, 15, -40, FRAME_Y0)
     f.lego(fr, "frame11x15", 0.3, 0.9, dash="4 2")
+    for x in FOOT_X:
+        f.lego(box(x - 3.6, TABLE_Y, x + 3.6, TABLE_Y + H.THICK), "beam7", 0.6, 0.9)
     f.lego(Point(*CL).buffer(44, 96).difference(Point(*CL).buffer(30, 96)), "wheel_big", 0.18, 0.7, dash="4 3")
     g, pts = beam(11, -40, 0)
     f.lego(g, "beam11", 0.45, 0.9, dash="4 2")
@@ -308,6 +322,151 @@ def draw():
              ("print", "가운데 기어", "1개", centre_plan()), ("print", "안내 블록", "1개", block_plans()[1])])
     out.append(f.save("123-assembly.svg", "123 크랭크 대용 이중 랙 조립 그림"))
     return out
+
+
+# ── 3D 자리(단계 그림·겹침 검사) ─────────────────────────
+LT = H.THICK
+FRAME = H.Frame("frame11x15", at=(-5 * STUD, LT / 2, FRAME_Y0), i="+x", j="+z")   # 세운 11×15 틀(y 0~8, 구멍 축 y)
+FOOT_N = (2, 10)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)    # −32, 32
+FOOT_YC = LT / 2
+FOOT_Y = (FOOT_YC - 3 * STUD, FOOT_YC + 3 * STUD)                  # 7칸 빔 끝 구멍 y −20 ~ 28(가운데 구멍 = 틀)
+FOOT_Z = TABLE_Y + LT / 2                                          # 발 빔 가운데 높이
+FOOT_PIN = (TABLE_Y, TABLE_Y + 2 * LT)                             # 발 핀: 발 빔 8 + 틀 아랫변 8
+PSI_FIG = 40.0                                                     # 단계 그림 자세(그림의 「랙이 내려감」)
+Y_FR = (0.0, LT)
+Y_BEAM = (-LT, 0.0)
+Y_GEAR = (-LT - T, -LT)                    # 평기어·가운데 기어 −15.8 ~ −8
+Y_HB = (Y_GEAR[0] - 4.0, Y_GEAR[0])        # 반 부시 −19.8 ~ −15.8 (걸림쇠·멈춤쇠 층)
+Y_SEC = (Y_HB[0] - T, Y_HB[0])             # 부채꼴·랙 −27.6 ~ −19.8
+Y_FL = (Y_SEC[0] - 2.0, Y_SEC[0])          # 안내 블록 넓은 판 −29.6 ~ −27.6
+Y_BUSH_F = (Y_SEC[0] - LT, Y_SEC[0])       # 부채꼴 앞 부시 −35.6 ~ −27.6
+Y_BUSH_C = (Y_FL[0] - LT, Y_FL[0])         # 가운데 축 앞 부시(안내 블록 판 앞) −37.6 ~ −29.6
+Y_WHEEL = (Y_FR[1] + 2.0, Y_FR[1] + 2.0 + 14.0)   # 큰 바퀴(틀 뒷면에서 2 mm 띄움) 10 ~ 24
+Y_BUSH_R = Y_FR                            # 오른쪽 축의 뒤 부시(틀 두께 층, 빔 뒤)
+AX_L = (Y_BUSH_F[0] - 0.4, Y_BUSH_F[0] - 0.4 + 8 * STUD)   # 8칸 축: −36 ~ 28(큰 바퀴 뒤로 4 나옴)
+AX_R = (Y_BUSH_F[0] - 0.4, Y_BUSH_F[0] - 0.4 + 6 * STUD)   # 6칸 축: −36 ~ 12
+AX_C = (Y_FR[1] - 6 * STUD, Y_FR[1])                     # 6칸 축: −40 ~ 8 (2칸 빔 뒷면까지)
+PIN2 = (STUD, 0.0)                         # 2칸 빔 둥근 구멍 ↔ 11칸 빔 7번 구멍(핀)
+
+
+def _front(m, y_back):
+    """뽑은 바닥면이 뒤(y_back), 위로 쌓은 쪽이 앞 — 앞에서 보면 위 그림과 같은 모양(돌림이라 거울이 아님)"""
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (0.0, y_back, 0.0)))
+
+
+def _back(m, y_front):
+    """뽑은 바닥면이 앞(y_front), 위로 쌓은 쪽이 뒤 — 좌우가 뒤집혀 보인다(랙·안내 블록은 좌우 대칭이라 같은 모양)"""
+    return m.transform(CM.mat([[-1, 0, 0], [0, 0, 1], [0, 1, 0]], (0.0, y_front, 0.0)))
+
+
+def rack_at(psi=PSI_FIG):
+    """이중 랙: 앞면이 바닥(뽑기), 멈춤쇠가 뒤(걸림쇠 쪽)"""
+    m = CM.layers([(rack_body(), 0, T), (stops(), T - 0.01, T + STOP_H)])
+    return _back(m.translate((0, lift(math.radians(psi)), 0)), Y_SEC[0])
+
+
+def sector_at(side, psi=PSI_FIG):
+    c = CL if side == "왼" else CR
+    return _front(CM.layers([(sector_plan(), 0, T)]).rotate((0, 0, -psi)).translate((*c, 0)), Y_HB[0])
+
+
+def spur_at(side, psi=PSI_FIG):
+    c = CL if side == "왼" else CR
+    return _front(CM.layers([(spur_plan(), 0, T)]).rotate((0, 0, -psi)).translate((*c, 0)), Y_GEAR[1])
+
+
+def centre_at(psi=PSI_FIG):
+    """가운데 기어: 걸림쇠가 앞"""
+    m = CM.layers([(centre_plan(), 0, T), (catch_shape(), T - 0.01, T + 3.6)])
+    return _front(m.rotate((0, 0, psi + 9.0)), Y_GEAR[1])
+
+
+def block_at():
+    """안내 블록: 넓은 판이 앞(바닥), 끼움이 뒤로 랙 긴 홈에"""
+    ins, fl = block_plans()
+    return _back(CM.layers([(fl, 0, 2.0), (ins, 1.99, 2.0 + T)]), Y_FL[0])
+
+
+def inserts():
+    return [("11칸 빔 왼쪽 핀", ("왼변", 13), "y"), ("11칸 빔 오른쪽 핀", ("오른변", 13), "y"),
+            ("발 핀 왼쪽", ("아랫변", FOOT_N[0]), "z"), ("발 핀 오른쪽", ("아랫변", FOOT_N[1]), "z")]
+
+
+def _beam_x(n, x0, z, y0, y1):
+    """가로 빔(구멍 축 y), 1번 구멍 x0"""
+    m = SD.box((x0 - 3.6, y0, z - 3.6), (x0 + (n - 1) * STUD + 3.6, y1, z + 3.6))
+    for k in range(n):
+        m = m - SD.cylinder((x0 + k * STUD, y0 - 1, z), (x0 + k * STUD, y1 + 1, z), 2.45)
+    return m
+
+
+def _foot(x):
+    m = SD.box((x - 3.6, FOOT_Y[0] - 3.6, TABLE_Y), (x + 3.6, FOOT_Y[1] + 3.6, TABLE_Y + LT))
+    for k in range(7):
+        y = FOOT_Y[0] + k * STUD
+        m = m - SD.cylinder((x, y, TABLE_Y - 1), (x, y, TABLE_Y + LT + 1), 2.45)
+    return m
+
+
+def _ring(x, y0, y1, r):
+    return SD.tube((x, y0, 0), (x, y1, 0), r)
+
+
+@lru_cache(None)
+def solids(psi=PSI_FIG):
+    out = [("틀", SD.frame(FRAME)), ("11칸 빔", _beam_x(11, -40.0, 0.0, *Y_BEAM)), ("2칸 빔", _beam_x(2, 0.0, 0.0, *Y_FR)),
+           ("2칸 빔 핀", SD.cylinder((PIN2[0], Y_BEAM[0], 0), (PIN2[0], Y_FR[1], 0), 2.4))]
+    for x in (-40.0, 40.0):
+        out.append((f"빔 핀 x{x:.0f}", SD.cylinder((x, Y_BEAM[0], 0), (x, Y_FR[1], 0), 2.4)))
+    for x in FOOT_X:
+        out += [(f"발 빔 x{x:.0f}", _foot(x)), (f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, FOOT_PIN[0]), (x, FOOT_YC, FOOT_PIN[1]), 2.4))]
+    out += [("왼쪽 축", SD.axle((CL[0], AX_L[0], 0), (CL[0], AX_L[1], 0))), ("오른쪽 축", SD.axle((CR[0], AX_R[0], 0), (CR[0], AX_R[1], 0))),
+            ("가운데 축", SD.axle((0, AX_C[0], 0), (0, AX_C[1], 0))),
+            ("큰 바퀴", _ring(CL[0], *Y_WHEEL, 44.0)),
+            ("반 부시 왼쪽", _ring(CL[0], *Y_HB, 3.6)), ("반 부시 오른쪽", _ring(CR[0], *Y_HB, 3.6)),
+            ("부시 왼쪽 앞", _ring(CL[0], *Y_BUSH_F, 3.6)), ("부시 오른쪽 앞", _ring(CR[0], *Y_BUSH_F, 3.6)),
+            ("부시 오른쪽 뒤", _ring(CR[0], *Y_BUSH_R, 3.6)), ("부시 가운데 앞", _ring(0.0, *Y_BUSH_C, 3.6)),
+            ("이중 랙", rack_at(psi)), ("왼쪽 부채꼴", sector_at("왼", psi)), ("오른쪽 부채꼴", sector_at("오른", psi)),
+            ("왼쪽 평기어", spur_at("왼", psi)), ("오른쪽 평기어", spur_at("오른", psi)), ("가운데 기어", centre_at(psi)), ("안내 블록", block_at())]
+    return out
+
+
+ALLOWED = {frozenset(p) for p in [("왼쪽 축", "왼쪽 부채꼴"), ("왼쪽 축", "왼쪽 평기어"), ("왼쪽 축", "큰 바퀴"),
+                                  ("오른쪽 축", "오른쪽 부채꼴"), ("오른쪽 축", "오른쪽 평기어"), ("가운데 축", "안내 블록"),
+                                  ("가운데 축", "2칸 빔")]}     # 축이 제 십자 구멍에 들어감(2칸 빔은 십자 구멍 쪽)
+
+
+def overlaps():
+    sol = solids()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if frozenset((a, b)) in ALLOWED:
+                continue
+            v, hit = SD.overlap(ma, mb)
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, n
+
+
+def check3d():
+    bad_ov, worst_ov, nov = overlaps()
+    return [
+        FRAME.check_row(inserts()),     # 틀 면을 꿰뚫는 핀은 그 구멍에만, 발 핀은 위아래로 뚫린 옆 구멍에만(holes.py)
+        ("레고·출력 부품끼리 겹치지 않음(그림 자세)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("축 길이: 왼쪽 8칸·오른쪽 6칸·가운데 6칸", AX_L[1] - AX_L[0] == 8 * STUD and AX_R[1] - AX_R[0] == 6 * STUD and AX_C[1] - AX_C[0] == 6 * STUD
+         and AX_L[0] <= Y_BUSH_F[0] and AX_L[1] >= Y_WHEEL[1] and AX_R[1] >= Y_BUSH_R[1] and AX_C[0] <= Y_BUSH_C[0],
+         f"왼쪽 y {AX_L[0]:.0f}~{AX_L[1]:.0f}(큰 바퀴 뒷면 {Y_WHEEL[1]:.0f}), 오른쪽 {AX_R[0]:.0f}~{AX_R[1]:.0f}, 가운데 {AX_C[0]:.0f}~{AX_C[1]:.0f}(앞 부시 {Y_BUSH_C[0]:.1f})"),
+        ("발: 7칸 빔 둘이 틀 앞뒤로 받침", FOOT_Y[0] - 3.6 <= -20 and FOOT_Y[1] + 3.6 >= Y_WHEEL[1],
+         f"발 y {FOOT_Y[0] - 3.6:.1f} ~ {FOOT_Y[1] + 3.6:.1f} (가장 앞 부품 {Y_BUSH_C[0]:.1f}, 큰 바퀴 뒷면 {Y_WHEEL[1]:.0f}), 발 핀 2칸 = 발 빔 8 + 틀 아랫변 8"),
+        ("큰 바퀴가 책상에 안 닿음", -44.0 > TABLE_Y + 3, f"바퀴 아래 끝 z −44, 책상 z {TABLE_Y:.0f}"),
+    ]
 
 
 # ── 검사 ─────────────────────────────────────────────
@@ -399,7 +558,7 @@ def check():
     w_slot = RACK_BODY - SLOT_X
     plain = box(-RACK_BODY, Y_BOT, RACK_BODY, Y_TOP).difference(box(-SLOT_X, -SLOT_Y, SLOT_X, SLOT_Y)).difference(Point(0, Y_TOP - 8.0).buffer(4.0, 48))
     thin = max(thin_area(plain), thin_area(block_plans()[1]))
-    return [
+    return check3d() + [
         ("한 주기(0.5° 마다) 랙 ↔ 두 부채꼴 겹침 없음", ov < 1e-3, f"겹친 넓이 최대 {ov:.4f} mm², 가장 가까운 거리 {gmin:.2f} mm"),
         ("랙이 내려갈 때 왼쪽, 올라갈 때 오른쪽 부채꼴이 물림(번갈아)", down and endL is not None and startR is not None and endL < 90 < startR,
          f"랙이 내려가며 왼쪽 부채꼴을 미는 것은 부채꼴 각 −{endL:.1f}° ~ {endL:.1f}°, 올라가며 오른쪽을 미는 것은 {startR:.1f}° ~ {360 - startR:.1f}°"),

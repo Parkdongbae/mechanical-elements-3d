@@ -4,21 +4,28 @@
 # 새로 뽑는 부품 없음: 나사 막대와 너트는 공용 904.
 # 틀: 5×7 틀을 탁자에 눕힌다(틀 좌표: 왼쪽 아래 구멍 (0,0), x 0~32, y 0~48, 틀 아랫면 z = 0).
 #     왼변 3번 (0,16)·오른변 3번 (32,16) 에 기둥(8칸 축) 둘, 나사는 그 가운데 (16,16) — 틀의 빈칸 위를 위아래로 지난다.
+#     틀 구멍(holes.py): 왼변·오른변 3번은 위아래로 뚫린 구멍이라 기둥을 세울 수 있다(2026-12-10 3D 로 다시 확인).
+#     레고 빔·틀 두께는 8(holes.THICK), 출력 부품 두께만 7.8.
 import math
+from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
+import solids as SD
 from draw import *  # noqa: F401,F403
 
 NO = 105
 NAME = "나사 찍기 프레스"
 
+LT = H.THICK                             # 레고 두께 8
+FRAME = H.Frame("frame5x7", at=(0.0, 0.0, LT / 2))   # 눕힌 5×7 틀, 아랫면 z 0, 윗면 z 8
 COLS = [(0.0, 16.0), (32.0, 16.0)]      # 기둥 = 왼변·오른변 3번(너트 귀 사이 32)
 SCREW = (16.0, 16.0)                     # 나사 = 두 기둥 가운데(틀 빈칸 위)
 BUSH = 8.0
-ANVIL_Z = (T, 2 * T)                     # 모루(5칸 빔) 7.8 ~ 15.6
+ANVIL_Z = (LT, 2 * LT)                   # 모루(5칸 빔) 8 ~ 16 (틀 위)
 MAT = 3.0                                # 찍을 재료 두께(어림)
-RAM_Z = (ANVIL_Z[1] + MAT, ANVIL_Z[1] + MAT + T)     # 램(5칸 빔) 찍는 순간 18.6 ~ 26.4
+RAM_Z = (ANVIL_Z[1] + MAT, ANVIL_Z[1] + MAT + LT)    # 램(5칸 빔) 찍는 순간 19 ~ 27
 ROD_Z = (RAM_Z[1], RAM_Z[1] + CM.SC_LEN)              # 나사 막대 찍는 순간 26.4 ~ 74.4
 NUT_Z = (48.0, 48.0 + T)                 # 고정 너트 48 ~ 55.8
 NUT_BUSH_LO = (NUT_Z[0] - BUSH, NUT_Z[0])
@@ -148,7 +155,94 @@ def draw():
     return out
 
 
+# ═════════════ 3D 자리(단계 그림·겹침 검사, 찍는 순간) ═════════════
+AX8_Z = (0.0, 8 * STUD)                  # 기둥(8칸 축): 틀 아랫면 ~ 64
+AX9_Z = (AXLE_TOP - 9 * STUD, AXLE_TOP)  # 나사 축(9칸 축): 바퀴 윗면에서 아래로 72
+# 나사 막대를 돌려 너트 나사산과 맞춤: 막대 무늬 prof(z − 막대 밑 − pφ/2π), 너트 무늬 prof(z − 너트 밑 − pφ/2π)
+# → 막대를 θ 돌리면 밑이 pθ/2π 내려간 것과 같다. (너트 밑 − 막대 밑) 을 피치로 나눈 나머지만큼 돌린다.
+ROD_TURN = -360.0 * ((NUT_Z[0] - ROD_Z[0]) % CM.SC_P) / CM.SC_P
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return [("왼쪽 기둥(8칸 축)", ("왼변", 3), "z"), ("오른쪽 기둥(8칸 축)", ("오른변", 3), "z")]
+
+
+def rod_at(light=False):
+    """공용 904 나사 막대(찍는 순간 자리, 세움). light = 그림용으로 면 수를 줄인 것"""
+    if light:
+        r = CM.thread_solid(CM.screw_prof, CM.SC_P, CM.SC_LEN, n_sec=48, per_turn=12) - CM.prism(P.cross_hole(), -1, CM.SC_LEN + 1)
+    else:
+        r = CM.screw_rod()
+    return r.rotate((0, 0, ROD_TURN)).translate((*SCREW, ROD_Z[0]))
+
+
+def nut_at(light=False):
+    """공용 904 너트(귀가 x 방향, 기둥에 꿰임)"""
+    if light:
+        void = CM.thread_solid(CM.nut_void_prof, CM.SC_P, T + 2 * CM.SC_P, n_sec=48, per_turn=12).translate((0, 0, -CM.SC_P))
+        n = CM.prism(CM.nut_plan_outer(), 0, T) - void
+    else:
+        n = CM.nut()
+    return n.translate((*SCREW, NUT_Z[0]))
+
+
+def _beam5(z0):
+    m = SD.box((-3.6, 16 - 3.6, z0), (35.6, 16 + 3.6, z0 + LT))
+    for k in range(5):
+        m = m - SD.cylinder((k * STUD, 16, z0 - 1), (k * STUD, 16, z0 + LT + 1), 2.45)
+    return m
+
+
+@lru_cache(None)
+def solids():
+    out = [("5×7 틀", SD.frame(FRAME)), ("모루(5칸 빔)", _beam5(ANVIL_Z[0])), ("램(5칸 빔)", _beam5(RAM_Z[0])),
+           ("나사 축(9칸 축)", SD.axle((*SCREW, AX9_Z[0]), (*SCREW, AX9_Z[1]))),
+           ("큰 바퀴", SD.tube((*SCREW, WHEEL_Z[0]), (*SCREW, WHEEL_Z[1]), WHEEL_R)),
+           ("904 나사 막대", rod_at()), ("904 너트", nut_at())]
+    for x, y in COLS:
+        out.append((f"기둥 x{x:.0f}", SD.axle((x, y, AX8_Z[0]), (x, y, AX8_Z[1]))))
+        for z0, z1 in (NUT_BUSH_LO, NUT_BUSH_HI):
+            out.append((f"부시 x{x:.0f} z{z0:.0f}", SD.tube((x, y, z0), (x, y, z1), 3.6)))
+    for x in (6.0, 26.0):
+        out.append((f"재료 x{x:.0f}", SD.box((x - 3, 16 - 3, ANVIL_Z[1]), (x + 3, 16 + 3, ANVIL_Z[1] + MAT))))
+    return out
+
+
+ALLOWED = {("나사 축(9칸 축)", "904 나사 막대"), ("나사 축(9칸 축)", "큰 바퀴")}   # 축이 제 십자 구멍에 들어감
+
+
+def overlaps():
+    sol = solids()
+    bad, worst, n = [], 0.0, 0
+    for i in range(len(sol)):
+        for j in range(i + 1, len(sol)):
+            a, ma = sol[i]
+            b, mb = sol[j]
+            if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                continue
+            v, hit = SD.overlap(ma, mb)
+            n += 1
+            worst = max(worst, v)
+            if hit:
+                bad.append(f"{a}↔{b} {v:.2f}")
+    return bad, worst, n
+
+
 def check():
+    bad_ov, worst_ov, nov = overlaps()
+    return [
+        FRAME.check_row(inserts()),     # 세로로 꽂는 축은 위아래 구멍에만(holes.py)
+        ("레고·출력 부품끼리 겹치지 않음(찍는 순간, 나사산 맞춤 포함)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (막대를 {ROD_TURN:.0f}° 돌려 너트 나사산에 맞춤)"),
+        ("기둥(8칸 축)이 틀 아랫면부터 서고 위 부시까지 잡음", AX8_Z[1] - AX8_Z[0] == 8 * STUD and NUT_BUSH_HI[1] <= AX8_Z[1],
+         f"축 z {AX8_Z[0]:.0f} ~ {AX8_Z[1]:.0f}, 위 부시 꼭대기 {NUT_BUSH_HI[1]:.1f}"),
+        ("나사 축(9칸 축): 바퀴 윗면 ~ 램 밑 아래", AX9_Z[0] < RAM_Z[0] and AX9_Z[0] > ANVIL_Z[1],
+         f"축 z {AX9_Z[0]:.1f} ~ {AX9_Z[1]:.1f}, 램 {RAM_Z[0]:.0f} ~ {RAM_Z[1]:.0f}, 모루 윗면 {ANVIL_Z[1]:.0f}"),
+    ] + _check_old()
+
+
+def _check_old():
     pn = press_numbers()
     rod, nutp = CM.screw_axial_profiles()
     gap = rod.distance(nutp)

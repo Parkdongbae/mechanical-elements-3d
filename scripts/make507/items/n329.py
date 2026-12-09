@@ -8,11 +8,18 @@
 #   피스톤과 실린더 대신, 손목 핀이 곧은 홈 판의 홈을 따라 미끄러지게 해서 「곧게 움직인다」를 보인다(홈 판도 뽑는다).
 # 짜임(틀 좌표: 가운데 = 고리 중심 (0, 0), 7×11 틀을 바닥에 눕힘, 긴 변이 y 방향, 틀 윗면 z = 0):
 #   틀 아래: 곧은 홈 판(핀 4개, y 방향 홈). 틀 위: 905 고리(귀 구멍 4 → 틀 긴 변 (±24, ±16)에 핀). 고리 속 B(손목 혹은 아래로 틀 빈칸 속).
-#   B 위: 크랭크 팔(핀으로 B 를 받음). 그 위: 11칸 빔 다리(짧은 변 가운데 (0, ±40)에 6칸 축 기둥) — 가운데 구멍이 주축 받침. 주축 위 끝에 손잡이.
+#   B 위: 크랭크 팔(핀으로 B 를 받음). 그 위: 11칸 빔 다리(대각선, 두 끝에 6칸 축 기둥) — 가운데 구멍이 주축 받침. 주축 위 끝에 손잡이.
+# 틀 구멍(Studio 자료 39794): 7×11 틀은 네 변 홀수 번만 위아래로 뚫려 있고 짝수 번은 옆 구멍이다.
+#   고리 귀(가운데에서 y ±16)가 홀수 번에 오도록 틀을 고리보다 한 칸(8 mm) 앞으로 옮겼다: 틀 구멍 y −48 ~ 32, 귀 = 긴 변 5·9번.
+#   짧은 변 가운데(4번)는 옆 구멍이라 기둥을 못 세운다 → 기둥은 왼변 3번 (−24, −32)·오른변 11번 (24, 32)(모서리)에 세우고,
+#   11칸 빔을 그 둘 사이에 대각선으로 얹는다(48 × 64 → 80 mm = 10칸, 가운데 6번 구멍이 꼭 고리 중심 위).
+#   홈 판 핀은 아랫변·윗변 3·5번(y −48·32)으로 옮겨 홈 판을 뒤쪽으로 짧게, 앞쪽으로 길게 고쳤다(홈은 그대로 고리 지름 위).
+#   발(3칸 핀)은 모서리 셋 + 오른변 7번(기둥이 선 모서리 대신).
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as HOL
 import parts as P
 from draw import *  # noqa: F401,F403
 
@@ -29,29 +36,39 @@ R_HUB = 9.0                          # 기어 밑 원판(혹 층)
 ARM_R = 5.5
 SLOT_W = 5.3                         # 홈 폭(핀 Ø4.8)
 SLOT_HALF = STROKE / 2 + SLOT_W / 2
-PLATE_HW, PLATE_HL = 13.0, 46.0
-POSTS = [(0.0, -40.0), (0.0, 40.0)]
-PLATE_PINS = [(-8.0, -40.0), (8.0, -40.0), (-8.0, 40.0), (8.0, 40.0)]
-FEET = [(-24.0, -40.0), (24.0, -40.0), (-24.0, 40.0), (24.0, 40.0)]
-FRAME_IN = (20.4, 36.4)              # 7×11 틀 빈칸 반폭(x, y)
+FY0 = -48.0                          # 틀 아랫변(앞) 구멍 y — 틀 구멍 y −48 ~ 32 (고리 중심보다 한 칸 앞)
+FRAME = HOL.Frame("frame7x11", at=(-24.0, FY0, -HOL.THICK / 2))   # 눕힌 7×11 틀(짧은 변 x, 긴 변 y), 윗면 z 0
+PLATE_HW = 13.0
+PLATE_Y = (FY0 - 6.0, FY0 + 80.0 + 6.0)   # 홈 판 y −54 ~ 38 (핀 구멍 둘레 살 남김)
+POSTS = [(-24.0, -32.0), (24.0, 32.0)]   # 기둥: 왼변 3번 · 오른변 11번(모서리) — 대각선 11칸 빔 1번·11번
+POST_HOLES = [("왼변", 3), ("오른변", 11)]
+PLATE_PINS = [(-8.0, FY0), (8.0, FY0), (-8.0, FY0 + 80.0), (8.0, FY0 + 80.0)]   # 아랫변·윗변 3·5번
+PLATE_PIN_HOLES = [("아랫변", 3), ("아랫변", 5), ("윗변", 3), ("윗변", 5)]
+FEET = [(-24.0, FY0), (24.0, FY0), (-24.0, FY0 + 80.0), (24.0, 0.0)]   # 모서리 셋 + 오른변 7번
+FOOT_HOLES = [("아랫변", 1), ("아랫변", 7), ("윗변", 1), ("오른변", 7)]
+EAR_HOLES = [("오른변", 9), ("왼변", 9), ("왼변", 5), ("오른변", 5)]   # CM.RG_EARS 차례((24, 16), (−24, 16), (−24, −16), (24, −16))
+FRAME_IN = (20.4, 36.4)              # 7×11 틀 빈칸 반폭(x, y) — 레고 틀 테 7.2 mm 로 봄
+FRAME_IN_Y = (FY0 + 3.6, FY0 + 80.0 - 3.6)   # 빈칸 y 범위(옮긴 틀)
 TIP = {12: 7.0}
 BUSH_R = 3.6
+TH = HOL.THICK                       # 레고 틀·빔 두께 8
 
 # 높이 z(틀 윗면 0)
-Z_SLOT = (-T - 4.0, -T)
-Z_FRAME = (-T, 0.0)
+Z_SLOT = (-TH - 4.0, -TH)
+Z_FRAME = (-TH, 0.0)
 Z_RING = (0.0, T)
-Z_LUG = (-7.4, -0.4)                 # 손목 혹(틀 빈칸 속, 홈 판과 0.4 띄움)
+Z_LUG = (-7.4, -0.4)                 # 손목 혹(틀 빈칸 속, 홈 판과 0.6 띄움)
 Z_CONE = (-0.4, 0.5)                 # 원뿔 목
 Z_GEAR = (0.5, 0.5 + T)              # B 기어(위 8.3)
 Z_CHAMF = 2.2                        # 기어 밑 이 끝을 45° 로 깎은 높이
 Z_ARM = (Z_GEAR[1] + 0.4, Z_GEAR[1] + 0.4 + T)   # 8.7 ~ 16.5
 Z_POST_SP = (0.0, 20.0)              # 기둥: 부시 · 부시 · 반 부시
-Z_BRIDGE = (20.0, 20.0 + T)
+Z_BRIDGE = (20.0, 20.0 + TH)
 Z_TOPBUSH = (Z_BRIDGE[1], Z_BRIDGE[1] + 8.0)
-Z_HANDLE = (Z_TOPBUSH[1], Z_TOPBUSH[1] + T)
+Z_HANDLE = (Z_TOPBUSH[1], Z_TOPBUSH[1] + TH)
 AX_MAIN = (Z_ARM[0], Z_ARM[0] + 40.0)          # 5칸 축
-AX_POST = (Z_SLOT[0], Z_SLOT[0] + 48.0)         # 6칸 축
+AX_POST = (Z_TOPBUSH[1] - 48.0, Z_TOPBUSH[1])   # 6칸 축(틀 밑으로 4 나옴 ~ 위 부시 윗면)
+SHOW_PHI = 60.0                      # 단계 그림·겹침 검사 자세
 PZ0 = -Z_LUG[0]                      # 뽑는 자세 z = 조립 z + 7.4
 
 
@@ -98,9 +115,9 @@ def arm_plan():
 
 
 def slot_plan():
-    g = box(-PLATE_HW, -PLATE_HL, PLATE_HW, PLATE_HL)
+    g = box(-PLATE_HW, PLATE_Y[0], PLATE_HW, PLATE_Y[1])
     slot = LineString([(0, -STROKE / 2), (0, STROKE / 2)]).buffer(SLOT_W / 2, 48)
-    holes = unary_union([P.round_hole(x, y) for x, y in PLATE_PINS + POSTS])
+    holes = unary_union([P.round_hole(x, y) for x, y in PLATE_PINS])
     return g.difference(slot).difference(holes)
 
 
@@ -109,7 +126,7 @@ PARTS = [
     dict(file="329-crank-arm.stl", label="크랭크 팔(십자 구멍 + 11 mm 자리 핀 구멍)", count=1,
          make=lambda: CM.prism(arm_plan(), 0, T), probe=[(0, 0), (E, 0)]),
     dict(file="329-slot-plate.stl", label="곧은 홈 판(홈 길이 44)", count=1,
-         make=lambda: CM.prism(slot_plan(), 0, 4.0), probe=PLATE_PINS + POSTS + [(0, 0), (0, 15)]),
+         make=lambda: CM.prism(slot_plan(), 0, 4.0), probe=PLATE_PINS + [(0, 0), (0, 15)]),
 ]
 
 
@@ -159,10 +176,11 @@ GUIDE = dict(
           ("pin_free", 2, "크랭크 핀 · 손목 핀"), ("axle6", 2, "다리 기둥"), ("axle5", 1, "주축"), ("bush", 7, "기둥 6 · 주축 1"),
           ("half_bush", 2, "기둥"), ("gear12", 1, "손잡이")],
     steps=[
-        "7×11 틀(자홍)을 긴 변이 앞뒤(y)로 가게 눕히고, 네 모서리 구멍에 3칸 핀(파랑)을 아래로 꽂아 발로 써요. 짧은 변 구멍을 왼쪽부터 1~7번, 긴 변은 앞쪽부터 1~11번이라고 해요.",
-        "곧은 홈 판을 틀 밑에 대고(홈이 긴 변과 나란히, 틀 한가운데 아래), 핀(검정) 4개로 앞·뒤 짧은 변 3번·5번 구멍에 꽂아요. 공용 905 고리 기어를 틀 위에 얹고 귀 구멍 네 개를 긴 변 4번·8번 구멍(양쪽)에 핀 4개로 꽂아요.",
+        "7×11 틀(자홍)을 긴 변이 앞뒤(y)로 가게 눕혀요. 짧은 변 구멍은 왼쪽부터 1~7번, 긴 변은 앞쪽부터 1~11번이고, 홀수 번만 위아래로 뚫려 있어요. "
+        "아랫변 1번·7번, 윗변 1번, 오른변 7번에 3칸 핀(파랑)을 아래로 꽂아 발로 써요.",
+        "곧은 홈 판을 틀 밑에 대고(홈이 긴 변과 나란히, 판의 긴 쪽이 앞), 핀(검정) 4개로 아랫변·윗변 3번·5번 구멍에 꽂아요. 공용 905 고리 기어를 틀 위에 얹고 귀 구멍 네 개를 왼변·오른변 5번·9번 구멍에 핀 4개로 꽂아요.",
         "작은 기어 B 의 손목 혹 구멍에 마찰 없는 핀(연회색)을 아래로 꽂고, B 를 고리 안에 넣어 핀 끝이 홈 판의 홈에 들어가게 해요. 크랭크 팔의 둥근 구멍에 마찰 없는 핀을 아래로 꽂아 B 가운데 구멍에 끼워요.",
-        "6칸 축(빨강) 두 개를 아래에서 홈 판 가운데 구멍 → 틀 짧은 변 4번(앞·뒤)에 꽂고 부시 → 부시 → 반 부시를 끼운 뒤, 11칸 빔(자홍) 1번·11번 구멍을 얹고 위에 부시로 막아요.",
+        "6칸 축(빨강) 두 개를 아래에서 왼변 3번·오른변 11번(뒤 오른쪽 모서리)에 꽂고 부시 → 부시 → 반 부시를 끼운 뒤, 11칸 빔(자홍) 1번·11번 구멍을 대각선으로 얹고 위에 부시로 막아요. 빔 6번 구멍이 고리 한가운데 위에 와요.",
         "5칸 축(연회색)을 위에서 11칸 빔 6번 구멍 → 크랭크 팔 십자 구멍에 꽂아(축 끝이 팔 밑면에서 멈춤) 위에 부시 → 12이 기어(손잡이)를 끼워요. 손잡이를 돌리며 아래에서 홈 속 손목 핀이 곧게 오가는 것을 봐요.",
     ],
     ask=["B 테두리 위 손목 점은 곧게 오가는데, B 의 가운데(크랭크 핀)는 어떤 길을 그릴까요? 손목보다 안쪽 점은요?",
@@ -173,16 +191,105 @@ GUIDE = dict(
     simplify=["책은 고리 D 40 · 기어 B 20(지름 두 배)이에요. 공용 고리(44)의 꼭 절반인 22이 기어는 상자에 없어서 B 를 뽑았어요.",
               "크랭크 반지름이 11 mm 라 레고 구멍에 맞지 않아서 판 C 대신 크랭크 팔을 뽑았어요. 책의 플라이휠은 없고, 주축 위 12이 기어를 손잡이로 돌려요.",
               "손목 자리(B 의 피치원 위)에 구멍을 내면 이가 깨져서, B 밑에 혹을 붙여 손목 핀을 아래로 꽂았어요. 기어 밑 이 끝 2.2 mm 는 지지대 없이 뽑으려고 45° 로 깎았어요(위쪽 5.6 mm 로 물려요).",
-              "피스톤 막대와 실린더 대신 손목 핀이 곧은 홈 판의 홈을 따라가게 했어요. 곧게 가지 않으면 홈에 걸려 돌아가지 않아요. 책의 다리 둘 대신 고리를 바닥 틀에 핀으로 박았어요."],
+              "피스톤 막대와 실린더 대신 손목 핀이 곧은 홈 판의 홈을 따라가게 했어요. 곧게 가지 않으면 홈에 걸려 돌아가지 않아요. 책의 다리 둘 대신 고리를 바닥 틀에 핀으로 박았어요.",
+              "틀의 위아래로 뚫린 구멍(홀수 번)에 고리 귀가 오게 틀을 고리보다 한 칸 앞으로 옮겼어요. 그래서 주축 받침 다리는 11칸 빔을 대각선으로 놓았어요."],
 )
 
 from shapely import affinity  # noqa: E402
 from shapely.geometry import LineString  # noqa: E402
 
 
+# ═════════════ 조립 자리(입체 · 단계 그림용) — 틀 좌표 mm: x 오른쪽, y 뒤, z 위, 고리 중심 (0, 0), 틀 윗면 z 0 ═════════════
+BEAM_ANG = math.degrees(math.atan2(POSTS[1][1] - POSTS[0][1], POSTS[1][0] - POSTS[0][0]))   # 대각선 빔 방향 53.13°
+
+
+def _rotz(m, deg, c=(0.0, 0.0)):
+    return m.translate((-c[0], -c[1], 0)).rotate((0, 0, deg)).translate((c[0], c[1], 0))
+
+
+def pinion_at(phi=SHOW_PHI):
+    q, psi, _ = pose(phi)
+    return pinion_solid().translate((0, 0, -PZ0)).rotate((0, 0, psi)).translate((q[0], q[1], 0))
+
+
+def arm_at(phi=SHOW_PHI):
+    return CM.prism(arm_plan(), Z_ARM[0], Z_ARM[1]).rotate((0, 0, phi))
+
+
+def ring_at():
+    return CM.ring_gear()
+
+
+def plate_at():
+    return CM.prism(slot_plan(), Z_SLOT[0], Z_SLOT[1])
+
+
+def inserts():
+    """틀 구멍에 꽂는 것: (이름, 자리, 꽂는 방향)"""
+    return ([(f"발 3칸 핀 {s} {n}번", (s, n), "z") for s, n in FOOT_HOLES] +
+            [(f"홈 판 핀 {s} {n}번", (s, n), "z") for s, n in PLATE_PIN_HOLES] +
+            [(f"고리 귀 핀 {s} {n}번", (s, n), "z") for s, n in EAR_HOLES] +
+            [(f"기둥 6칸 축 {s} {n}번", (s, n), "z") for s, n in POST_HOLES])
+
+
+def _beam_diag():
+    """대각선 11칸 빔(구멍 축 z) — 제 x 를 빔 길이로 만들어 돌림"""
+    import solids as SD
+    m = SD.box((-3.6, -3.6, Z_BRIDGE[0]), (80 + 3.6, 3.6, Z_BRIDGE[1]))
+    for k in range(11):
+        m = m - SD.cylinder((8.0 * k, 0, Z_BRIDGE[0] - 1), (8.0 * k, 0, Z_BRIDGE[1] + 1), 2.45, 24)
+    return m.rotate((0, 0, BEAM_ANG)).translate((POSTS[0][0], POSTS[0][1], 0))
+
+
+def solids_at(phi=SHOW_PHI):
+    import solids as SD
+    q, _, w = pose(phi)
+    out = [("틀", SD.frame(FRAME)), ("홈 판", plate_at()), ("905 고리", ring_at()), ("작은 기어 B", pinion_at(phi)),
+           ("크랭크 팔", arm_at(phi)), ("주축", SD.axle((0, 0, AX_MAIN[0]), (0, 0, AX_MAIN[1]))),
+           ("주축 부시", SD.tube((0, 0, Z_TOPBUSH[0]), (0, 0, Z_TOPBUSH[1]), BUSH_R)),
+           ("손잡이 12이", SD.tube((0, 0, Z_HANDLE[0]), (0, 0, Z_HANDLE[1]), TIP[12] - 1.0)),
+           ("다리 빔", _beam_diag()),
+           ("크랭크 핀", SD.cylinder((q[0], q[1], Z_GEAR[0] + 0.4), (q[0], q[1], Z_ARM[1]), 2.4)),
+           ("손목 핀", SD.cylinder((w[0], w[1], Z_LUG[0] - 8.8), (w[0], w[1], Z_LUG[0] + 7.0), 2.4))]
+    for k, (x, y) in enumerate(POSTS):
+        out += [(f"기둥 축 {k + 1}", SD.axle((x, y, AX_POST[0]), (x, y, AX_POST[1]))),
+                (f"기둥 부시 {k + 1}", SD.tube((x, y, 0), (x, y, 16), BUSH_R)),
+                (f"기둥 반 부시 {k + 1}", SD.tube((x, y, 16), (x, y, 20), BUSH_R)),
+                (f"기둥 위 부시 {k + 1}", SD.tube((x, y, Z_TOPBUSH[0]), (x, y, Z_TOPBUSH[1]), BUSH_R))]
+    out += [(f"발 핀 {x:.0f},{y:.0f}", SD.cylinder((x, y, -3 * STUD), (x, y, 0), 2.4)) for x, y in FEET]
+    out += [(f"홈 판 핀 {x:.0f},{y:.0f}", SD.cylinder((x, y, -2 * STUD), (x, y, 0), 2.4)) for x, y in PLATE_PINS]
+    out += [(f"귀 핀 {x:.0f},{y:.0f}", SD.cylinder((x, y, -STUD), (x, y, STUD), 2.4)) for x, y in CM.RG_EARS]
+    return out
+
+
+ALLOWED = {("작은 기어 B", "905 고리"),        # 이 물림 — 2D 로 따로 잼(mesh_scan)
+           ("주축", "크랭크 팔")}               # 십자 구멍(축을 둥근 기둥으로 어림)
+
+
+def overlaps(phis=(0.0, SHOW_PHI, 90.0, 135.0, 210.0, 300.0)):
+    """멈춘 부품은 한 번, 움직이는 부품(B·팔·두 핀)은 여러 자세에서 모든 부품과"""
+    moving = {"작은 기어 B", "크랭크 팔", "크랭크 핀", "손목 핀"}
+    bad, worst, n = [], 0.0, 0
+    for k, phi in enumerate(phis):
+        sol = solids_at(phi)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                a, b = sol[i][0], sol[j][0]
+                if k > 0 and a not in moving and b not in moving:
+                    continue
+                if (a, b) in ALLOWED or (b, a) in ALLOWED:
+                    continue
+                v = (sol[i][1] ^ sol[j][1]).volume()
+                n += 1
+                worst = max(worst, v)
+                if v > 0.5:
+                    bad.append(f"{a}↔{b}(크랭크 {phi:.0f}°) {v:.2f}")
+    return bad, worst, n
+
+
 # ═════════════ 그림 ═════════════
-def _scene(f, phi, with_arm=True):
-    fr = frame(7, 11, -24, -40)[0]
+def _scene(f, phi, with_arm=True, bridge=False):
+    fr = frame(7, 11, -24, FY0)[0]
     f.lego(fr, "frame7x11", 0.35, 0.8, dash="4 2")
     f.printed(slot_plan(), 0.25, "hp2", dash="3 2")
     f.printed(CM.ring_gear_plan(), 0.9)
@@ -196,6 +303,11 @@ def _scene(f, phi, with_arm=True):
         f.axle(0, 0, phi, key="axle5")
     for x, y in CM.RG_EARS:
         f.pin(x, y)
+    if bridge:            # 대각선 11칸 빔 다리와 두 기둥(옅게)
+        g, _ = beam(11, *POSTS[0], math.degrees(math.atan2(POSTS[1][1] - POSTS[0][1], POSTS[1][0] - POSTS[0][0])))
+        f.lego(g, "beam11", 0.18, 0.8, dash="3 2")
+        for x, y in POSTS:
+            f.axle(x, y, 0, key="axle6")
 
 
 def draw():
@@ -227,27 +339,28 @@ def draw():
     f.text(5, -10, f"크랭크 팔(두께 {T})", "s")
     f.at(720, 300, 2.6)
     f.printed(slot_plan())
-    for x, y in PLATE_PINS + POSTS:
+    for x, y in PLATE_PINS:
         round_mark(f, x, y)
     f.dimension(PLATE_HW + 4, -STROKE / 2, PLATE_HW + 4, STROKE / 2, f"홈 {STROKE:.0f}(+핀 폭)", (34, 4))
-    f.text(0, -50, "곧은 홈 판(두께 4)", "s")
+    f.text(0, PLATE_Y[0] - 5, "곧은 홈 판(두께 4)", "s")
     notes(f, 520, ["B 는 고리 지름의 꼭 절반: 크랭크가 φ 돌면 B 는 −φ 돌아 손목 점 = (0, 22·sin φ) — 옆으로 0 mm, 위아래 44 mm.",
                    "B 의 손목 구멍은 피치원(반지름 11) 위. 이를 깨지 않으려고 기어 밑 혹에 냈어요. 혹 → 원뿔 목 → 기어 순으로 넓어져 지지대 없이 뽑혀요.",
-                   "크랭크 팔: 십자 구멍(주축)과 둥근 구멍(크랭크 핀) 사이 11 mm. 홈 판: 핀 구멍 4개(짧은 변 3·5번) + 기둥 구멍 2개(4번)."], x=20)
+                   "크랭크 팔: 십자 구멍(주축)과 둥근 구멍(크랭크 핀) 사이 11 mm. 홈 판: 핀 구멍 4개(틀 아랫변·윗변 3·5번 — 앞쪽이 16 mm 더 김)."], x=20)
     out.append(f.save("329-parts.svg", "329 유성 기어 피스톤 안내 부품 그림"))
 
     f = Fig(940, 860)
     f.text(20, 32, "329 조립 — 위에서 본 모습 셋(크랭크 0° · 60° · 120°), 손목 핀(연회색 점)은 늘 가운데 세로줄 위", "h", "start", px=True)
     for k, phi in enumerate((0.0, 60.0, 120.0)):
         f.at(160 + 300 * k, 300, 2.9)
-        _scene(f, phi)
+        _scene(f, phi, bridge=(k == 0))
         q, psi, w = pose(phi)
         f.line(0, -STROKE / 2 - 4, 0, STROKE / 2 + 4, "lead", extra=' style="stroke:#dc2626;stroke-dasharray:4 3"')
         f.text(0, -58, f"크랭크 {phi:.0f}° → 손목 ({abs(w[0]):.2f}, {w[1] + 0.0:+.1f})", "s")
     f.at(160, 300, 2.9)
-    hole_numbers(f, [(-24 + 8 * i, -40) for i in range(7)], dy=-6.5)
-    hole_numbers(f, [(-24, -40 + 8 * j) for j in range(11)], dx=-7.0, dy=-1.2)
-    f.label(-24, 16, -40, 50, "고리 귀: 긴 변 4·8번에 핀", "start")
+    hole_numbers(f, [(-24 + 8 * i, FY0) for i in range(7)], dy=-6.5)
+    hole_numbers(f, [(-24, FY0 + 8 * j) for j in range(11)], dx=-7.0, dy=-1.2)
+    f.label(-24, 16, -40, 50, "고리 귀: 긴 변 5·9번에 핀", "start")
+    f.label(*POSTS[0], -44, -62, "기둥(대각선 빔 다리)", "start")
     f.at(460, 300, 2.9)
     f.label(0, 30, 16, 52, "곧은 홈(틀 아래 홈 판)", "start")
     f.at(760, 300, 2.9)
@@ -255,10 +368,10 @@ def draw():
     # 옆모습(오른쪽에서 봄: 가로 = y, 크랭크 90°)
     f.at(470, 640, 3.4)
     q, psi, w = pose(90.0)
-    f.lego(box(-43.6, Z_FRAME[0], -36.4, Z_FRAME[1]), "frame7x11", 0.9, 0.8)
-    f.lego(box(36.4, Z_FRAME[0], 43.6, Z_FRAME[1]), "frame7x11", 0.9, 0.8)
-    f.lego(box(-36.4, Z_FRAME[0], 36.4, Z_FRAME[1]), "frame7x11", 0.25, 0.6, dash="3 2")
-    f.printed(box(-PLATE_HL, Z_SLOT[0], PLATE_HL, Z_SLOT[1]), 1.0, "hp2")
+    f.lego(box(FY0 - 3.6, Z_FRAME[0], FY0 + 3.6, Z_FRAME[1]), "frame7x11", 0.9, 0.8)
+    f.lego(box(FY0 + 76.4, Z_FRAME[0], FY0 + 83.6, Z_FRAME[1]), "frame7x11", 0.9, 0.8)
+    f.lego(box(FY0 + 3.6, Z_FRAME[0], FY0 + 76.4, Z_FRAME[1]), "frame7x11", 0.25, 0.6, dash="3 2")
+    f.printed(box(PLATE_Y[0], Z_SLOT[0], PLATE_Y[1], Z_SLOT[1]), 1.0, "hp2")
     f.printed(box(-26.25, Z_RING[0], 26.25, Z_RING[1]), 0.6)
     f.printed(box(q[1] - R_HUB, Z_LUG[0], q[1] + R_HUB, Z_LUG[1]), 0.8, "hp2")
     f.printed(box(w[1] - R_LUG, Z_LUG[0], w[1] + R_LUG, Z_LUG[1]), 1.0, "hp2")
@@ -267,7 +380,7 @@ def draw():
     f.lego(box(q[1] - 2.4, Z_GEAR[0] + 0.4, q[1] + 2.4, Z_ARM[1]), "pin_free", 1.0, 0.7)
     f.printed(box(-ARM_R, Z_ARM[0], E + ARM_R, Z_ARM[1]), 0.9, "hp2")
     f.lego(box(-2.4, AX_MAIN[0], 2.4, AX_MAIN[1]), "axle5", 1.0, 0.7)
-    f.lego(box(-43.6, Z_BRIDGE[0], 43.6, Z_BRIDGE[1]), "beam11", 0.9, 0.8)
+    f.lego(box(POSTS[0][1] - 3.6, Z_BRIDGE[0], POSTS[1][1] + 3.6, Z_BRIDGE[1]), "beam11", 0.9, 0.8)
     f.lego(box(-BUSH_R, Z_TOPBUSH[0], BUSH_R, Z_TOPBUSH[1]), "bush", 1.0, 0.7)
     f.lego(box(-TIP[12], Z_HANDLE[0], TIP[12], Z_HANDLE[1]), "gear12", 1.0, 0.8)
     for _, yy in POSTS:
@@ -280,11 +393,11 @@ def draw():
     f.label(-26.25, 4, -60, 6, "905 고리(고정)", "end")
     f.label(q[1] + 12, 6, 60, 6, "작은 기어 B", "start")
     f.label(E + ARM_R, (Z_ARM[0] + Z_ARM[1]) / 2, 60, 18, "크랭크 팔 + 크랭크 핀", "start")
-    f.label(30, Z_BRIDGE[1], 60, 30, "11칸 빔 다리(6번 = 주축)", "start")
+    f.label(30, Z_BRIDGE[1], 60, 30, "11칸 빔 다리(대각선, 6번 = 주축)", "start")
     f.label(TIP[12], (Z_HANDLE[0] + Z_HANDLE[1]) / 2, 20, 46, "손잡이", "start")
-    f.label(-40, 10, -60, 26, "기둥: 6칸 축 + 부시", "end")
-    f.text(0, -26, "옆에서 본 모습(오른쪽에서, 가운데로 자름, 크랭크 90°) — 기둥은 틀 짧은 변 4번(앞·뒤)", "s")
-    y = notes(f, 750, [f"높이: 홈 판 {Z_SLOT[0]:.1f}~{Z_SLOT[1]:.1f} · 틀 −7.8~0 · 혹 {Z_LUG[0]}~{Z_LUG[1]} · 고리 0~7.8 · B {Z_GEAR[0]}~{Z_GEAR[1]:.1f} · 팔 {Z_ARM[0]:.1f}~{Z_ARM[1]:.1f} · 다리 빔 {Z_BRIDGE[0]:.0f}~{Z_BRIDGE[1]:.1f}.",
+    f.label(-32, 10, -60, 26, "기둥: 6칸 축 + 부시", "end")
+    f.text(0, -26, "옆에서 본 모습(오른쪽에서, 가운데로 자름, 크랭크 90°) — 기둥은 왼변 3번·오른변 11번", "s")
+    y = notes(f, 750, [f"높이: 홈 판 {Z_SLOT[0]:.1f}~{Z_SLOT[1]:.1f} · 틀 −8~0 · 혹 {Z_LUG[0]}~{Z_LUG[1]} · 고리 0~7.8 · B {Z_GEAR[0]}~{Z_GEAR[1]:.1f} · 팔 {Z_ARM[0]:.1f}~{Z_ARM[1]:.1f} · 다리 빔 {Z_BRIDGE[0]:.0f}~{Z_BRIDGE[1]:.1f}.",
                        "손목 혹은 고리 밑(0.4 mm 아래)과 틀 빈칸 안을 지나가요. 아래에서 들여다보면 손목 핀이 홈 속을 곧게 오가는 것이 보여요."])
     f.table(20, y + 12, [("lego", k, f"{n}개") for k, n, *_ in GUIDE["lego"]] +
             [("print", "작은 기어 B", "1개", gear_plan()), ("print", "크랭크 팔", "1개", arm_plan()), ("print", "곧은 홈 판", "1개", slot_plan()),
@@ -320,7 +433,18 @@ def check():
     w_arm = min_wall(arm_plan())
     w_slot = min_wall(slot_plan())
     lug_frame = FRAME_IN[0] - max(wx, E + R_HUB)
+    bad_ov, worst_ov, nov = overlaps()
+    lug_back = FRAME_IN_Y[1] - wy
+    beam_mid = (POSTS[0][0] + 5 * STUD * math.cos(math.radians(BEAM_ANG)), POSTS[0][1] + 5 * STUD * math.sin(math.radians(BEAM_ANG)))
+    post_ring = min(math.hypot(x, y) for x, y in POSTS) - BUSH_R - (CM.RG_M * ZR / 2 + CM.RG_DED + CM.RG_WALL)
     return [
+        FRAME.check_row(inserts()),     # 틀 면에 수직으로 꽂는 핀·축은 위아래 구멍(홀수 번)에만(holes.py)
+        ("레고·출력 부품끼리 겹치지 않음(입체, 크랭크 여섯 자세)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("대각선 11칸 빔: 두 기둥 사이 10칸, 6번 구멍이 고리 중심 위", abs(math.dist(*POSTS) - 10 * STUD) < 1e-9 and math.hypot(*beam_mid) < 1e-9,
+         f"기둥 사이 {math.dist(*POSTS):.1f} mm, 6번 구멍 ({beam_mid[0]:.2f}, {beam_mid[1]:.2f})"),
+        ("기둥 부시 ~ 고리 바깥", post_ring >= 2.0, f"{post_ring:.1f} mm"),
+        ("손목 혹 ~ 옮긴 틀 뒤쪽 빈칸 끝", lug_back >= 0.3, f"혹 뒤 끝 y {wy:.1f}, 빈칸 끝 {FRAME_IN_Y[1]:.1f} (여유 {lug_back:.1f} mm)"),
         ("B 이 수 = 고리의 꼭 절반", ZR == 2 * ZB, f"{ZB} × 2 = {ZR} (상자 기어 12·20·28·36 은 44 의 절반이 아님 → 뽑음)"),
         ("크랭크가 돌 때 B 는 반대로 같은 만큼 돎", pose(90)[1] == -90, "ψ = φ − (44/22)·φ = −φ"),
         ("손목 점이 곧은 선에서 벗어난 거리(크랭크 한 바퀴, 0.5° 마다)", dev < 1e-9, f"최대 {dev:.1e} mm"),

@@ -3,11 +3,18 @@
 # 잠금 원판 쪽으로 오면 더는 돌지 못한다 → 구동 원판은 양 끝 멈춤 사이를 약 5바퀴만 돈다(태엽 감기 수 제한).
 # 설계표: docs/mm507-sheets/215.md (축 거리 1.30, 핀 회전 반지름 0.7249, 들어오는 반지름 0.805, 별 끝 0.7465, 잠금 0.69, 파냄 0.77).
 # 여기서는 축 거리 48(6칸)에 맞춰 키우고(× 36.9), 핀은 레고 핀(지름 4.8)을 구동 원판 구멍에 꽂는다.
+# 틀 구멍(holes.py): 세운 7×11 틀 윗변 3번·9번(홀수)은 틀 면을 곧게 꿰뚫는 구멍이라 두 축을 꽂을 수 있다.
+# 2026-12-10 3D 로 옮기며 고친 것: 세운 틀 하나가 두께 8 mm 아랫변으로만 서서 넘어지므로, 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에
+#   핀을 아래로 꽂아 7칸 빔 두 개를 앞뒤로 눕혀 발로 단다(n119 와 같은 방법).
+# 별 바퀴·구동 원판은 볼록 옆면(210°)·핀(0°)을 지나는 선에 대해 좌우 대칭이라, 어느 면을 앞으로 끼워도 모양이 같다(거울 꼴 걱정 없음).
+# 조립 자리(3D): x 오른쪽, y 뒤(앞 = −y), z 위(A = 윗변 3번 = (0, ·, 0)). 틀 y 0~8, 구동 원판 넓은 원판 −7.8~0, 잠금 원판·핀·별 바퀴 −15.6~−7.8.
 import math
 from functools import lru_cache
 
 import common as CM
+import holes as H
 import parts as P
+import solids as SD
 from draw import *  # noqa: F401,F403
 
 NO = 215
@@ -135,10 +142,11 @@ GUIDE = dict(
     principle="구동 원판이 한 바퀴 돌 때마다 핀이 별 바퀴의 홈 하나에 들어가 별 바퀴를 60° 돌려요. 핀이 없을 때는 잠금 원판의 둥근 테가 "
               "별 바퀴의 오목한 옆면에 딱 맞아 별 바퀴를 잡아 줘요. 그런데 옆면 하나는 볼록해서 잠금 테가 들어갈 자리가 없어요. "
               "그 옆면이 오면 구동 원판도 더 못 돌아요. 그래서 양 끝 멈춤 사이를 약 5바퀴만 돌 수 있어요(시계 태엽을 너무 감지 않게 하는 멈추개).",
-    lego=[("frame7x11", 1, "뒤판(가로로 세움)"), ("axle6", 1, "구동 축"), ("axle5", 1, "별 바퀴 축"), ("bush", 5), ("pin", 1, "구동 핀"),
-          ("gear12", 1, "손잡이")],
+    lego=[("frame7x11", 1, "뒤판(가로로 세움)"), ("beam7", 2, "발(틀 밑에 앞뒤로)"), ("axle6", 1, "구동 축"), ("axle5", 1, "별 바퀴 축"), ("bush", 5),
+          ("pin", 3, "구동 핀 1, 발 2"), ("gear12", 1, "손잡이")],
     steps=[
-        "7×11 틀(자홍)을 긴 변이 아래로 가게 세워요. 윗변 구멍을 왼쪽부터 1~11번이라고 해요. 3번 구멍이 구동 축 A, 9번 구멍이 별 바퀴 축 B 예요(6칸 = 48 mm).",
+        "7×11 틀(자홍)을 긴 변이 아래로 가게 세워요. 아랫변·윗변 구멍을 왼쪽부터 1~11번이라고 해요. 아랫변 2번·10번(위아래로 뚫린 옆 구멍)에 핀(검정)을 아래에서 꽂고 "
+        "7칸 빔(하늘색) 두 개를 앞뒤로 눕혀 끼워 발로 써요. 윗변 3번 구멍이 구동 축 A, 9번 구멍이 별 바퀴 축 B 예요(6칸 = 48 mm).",
         "핀(검정)을 구동 원판의 둥근 구멍에 뒤(넓은 원판 쪽)에서 꽂아, 반이 잠금 원판 쪽으로 나오게 해요.",
         "6칸 축(빨강)을 뒤에서 부시 → 윗변 3번 → 구동 원판(넓은 원판이 틀 쪽) → 부시 → 12이 기어(손잡이) 순으로 꽂아요.",
         "5칸 축(연회색)을 뒤에서 부시 → 윗변 9번 → 부시(사이 띄움) → 별 바퀴 → 부시 순으로 꽂아요. 별 바퀴의 오목한 옆면이 잠금 원판에 맞게 돌려 끼워요.",
@@ -158,6 +166,8 @@ GUIDE = dict(
 def _scene(f, alpha, beta, title, stop=False):
     fr, bot, left, right, top = frame(11, 7, -16, -48)
     f.lego(fr, "frame7x11", 0.45, 0.9, dash="4 2")
+    for x in FOOT_X:
+        f.lego(box(x - 3.6, DESK, x + 3.6, DESK + H.THICK), "beam7", 0.6, 0.9)
     hole_numbers(f, top, dy=7.0)
     f.printed(rot(base_plan(), alpha, 0, 0), 0.35)
     f.printed(mv(rot(star_plan(), beta, 0, 0), D, 0), 0.95, "hp2")
@@ -214,7 +224,7 @@ def draw():
     f.at(560, 210, 2.5)
     _scene(f, end[0], end[1], f"감기 끝: {(end[0] - bw[-1][0]) / 360:.2f}바퀴에서 멈춤", stop=True)
     y = notes(f, 410, [
-        "층(뒤 → 앞): 7×11 틀 → 구동 원판의 넓은 원판 · 별 바퀴 축의 부시 → 잠금 원판 · 핀 · 별 바퀴 → 부시 → 12이 기어 손잡이(구동 축만).",
+        "틀 아랫변 2번·10번에 핀을 아래로 꽂아 7칸 빔 두 개를 앞뒤로 눕혀 발로 달아요. 층(뒤 → 앞): 7×11 틀 → 구동 원판의 넓은 원판 · 별 바퀴 축의 부시 → 잠금 원판 · 핀 · 별 바퀴 → 부시 → 12이 기어 손잡이(구동 축만).",
         "구동 축 A = 윗변 3번(6칸 축), 별 바퀴 축 B = 윗변 9번(5칸 축). 두 축 모두 틀의 둥근 구멍에서 헛돌아요.",
         "오른쪽 그림: 볼록 옆면이 잠금 원판 쪽에 와서, 잠금 원판의 뿔이 볼록 옆면에 닿아 더 못 돌아요.",
     ])
@@ -224,7 +234,112 @@ def draw():
     return out
 
 
+# ── 3D 자리(단계 그림·겹침 검사) ─────────────────────────
+LT = H.THICK
+FRAME = H.Frame("frame7x11", at=(-2 * STUD, LT / 2, -6 * STUD), i="+z", j="+x")   # 세운 7×11 틀(긴 변이 가로, y 0~8)
+FOOT_N = (2, 10)
+FOOT_X = tuple(float(FRAME.hole("아랫변", n)[0]) for n in FOOT_N)       # −8, 56
+FOOT_YC = LT / 2
+FOOT_Y = (FOOT_YC - 4 * STUD, FOOT_YC + 2 * STUD)                     # 7칸 빔 끝 구멍 y −28 ~ 20(틀 = 앞에서 5번째 구멍)
+DESK = -6 * STUD - 4.0 - LT                                           # 책상 = 발 빔 아랫면 −60
+FOOT_Z = DESK + LT / 2
+Y_BASE = (-T, 0.0)                     # 구동 원판 넓은 원판
+Y_FRONT = (-2 * T, -T)                 # 잠금 원판·핀·별 바퀴
+Y_BB = (LT, 2 * LT)                    # 두 축의 뒤 부시
+AX_A = (Y_BB[1] - 6 * STUD, Y_BB[1])   # 구동 축(6칸) −32 ~ 16
+Y_A_BUSH = (Y_FRONT[0] - LT, Y_FRONT[0])          # 구동 축 앞 부시 −23.6 ~ −15.6
+Y_GEAR = (Y_A_BUSH[0] - LT, Y_A_BUSH[0])          # 12이 기어 손잡이 −31.6 ~ −23.6
+AX_B = (Y_BB[1] - 5 * STUD, Y_BB[1])   # 별 바퀴 축(5칸) −24 ~ 16
+Y_B_SP = (-LT, 0.0)                    # 별 바퀴 축 띄움 부시(넓은 원판 층, 레고 8)
+Y_STAR = (-LT - T, -LT)                # 별 바퀴 −15.8 ~ −8 (띄움 부시 앞)
+Y_B_BUSH = (Y_STAR[0] - LT, Y_STAR[0])
+PIN_Y = (Y_FRONT[0] - 0.4, Y_BASE[1])  # 구동 핀: 넓은 원판 뒷면 0 ~ 앞으로 15.6(핀 16)
+
+
+def _to3d(m, y_back):
+    """뽑은 바닥면이 뒤(y_back), 위로 쌓은 쪽이 앞 — 앞에서 보면 위 그림과 같은 모양(돌림)"""
+    return m.transform(CM.mat([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (0.0, y_back, 0.0)))
+
+
+def driver_at(alpha=ALPHA0):
+    m = CM.layers([(base_plan(), 0, T), (lock_plan(), T, 2 * T)]).rotate((0, 0, alpha))
+    return _to3d(m, Y_BASE[1])
+
+
+def star3d(beta=BETA0):
+    return _to3d(CM.layers([(star_plan(), 0, T)]).rotate((0, 0, beta)).translate((D, 0, 0)), Y_STAR[1])
+
+
+def pin_xy(alpha=ALPHA0):
+    return RF * math.cos(math.radians(alpha)), RF * math.sin(math.radians(alpha))
+
+
+def inserts():
+    return [("구동 축 A(6칸)", ("윗변", 3), "y"), ("별 바퀴 축 B(5칸)", ("윗변", 9), "y"),
+            ("발 핀 왼쪽", ("아랫변", FOOT_N[0]), "z"), ("발 핀 오른쪽", ("아랫변", FOOT_N[1]), "z")]
+
+
+def _foot(x):
+    m = SD.box((x - 3.6, FOOT_Y[0] - 3.6, DESK), (x + 3.6, FOOT_Y[1] + 3.6, DESK + LT))
+    for k in range(7):
+        y = FOOT_Y[0] + k * STUD
+        m = m - SD.cylinder((x, y, DESK - 1), (x, y, DESK + LT + 1), 2.45)
+    return m
+
+
+def solids3d(alpha=ALPHA0, beta=BETA0):
+    px, pz = pin_xy(alpha)
+    out = [("틀", SD.frame(FRAME)), ("구동 원판", driver_at(alpha)), ("별 바퀴", star3d(beta)),
+           ("구동 핀", SD.cylinder((px, PIN_Y[0], pz), (px, PIN_Y[1], pz), 2.4)),
+           ("구동 축", SD.axle((0, AX_A[0], 0), (0, AX_A[1], 0))), ("별 바퀴 축", SD.axle((D, AX_B[0], 0), (D, AX_B[1], 0))),
+           ("구동 축 뒤 부시", SD.tube((0, Y_BB[0], 0), (0, Y_BB[1], 0), 3.6)), ("별 바퀴 축 뒤 부시", SD.tube((D, Y_BB[0], 0), (D, Y_BB[1], 0), 3.6)),
+           ("구동 축 앞 부시", SD.tube((0, Y_A_BUSH[0], 0), (0, Y_A_BUSH[1], 0), 3.6)),
+           ("12이 기어", SD.tube((0, Y_GEAR[0], 0), (0, Y_GEAR[1], 0), 12 / 2 - 1.25)),
+           ("띄움 부시", SD.tube((D, Y_B_SP[0], 0), (D, Y_B_SP[1], 0), 3.6)), ("별 바퀴 앞 부시", SD.tube((D, Y_B_BUSH[0], 0), (D, Y_B_BUSH[1], 0), 3.6))]
+    for x in FOOT_X:
+        out += [(f"발 빔 x{x:.0f}", _foot(x)), (f"발 핀 x{x:.0f}", SD.cylinder((x, FOOT_YC, DESK), (x, FOOT_YC, DESK + 2 * LT), 2.4))]
+    return out
+
+
+ALLOWED = {frozenset(p) for p in [("구동 축", "구동 원판"), ("별 바퀴 축", "별 바퀴"), ("구동 핀", "구동 원판")]}   # 십자 구멍 / 핀 구멍
+
+
+def overlaps3d():
+    fw = run(1)
+    poses = [(ALPHA0, BETA0), min(fw, key=lambda r: abs(r[0] - (ALPHA0 + 180 + 10)))]
+    bad, worst, n = [], 0.0, 0
+    for a, b in poses:
+        sol = solids3d(a, b)
+        for i in range(len(sol)):
+            for j in range(i + 1, len(sol)):
+                na, ma = sol[i]
+                nb, mb = sol[j]
+                if frozenset((na, nb)) in ALLOWED:
+                    continue
+                v, hit = SD.overlap(ma, mb)
+                n += 1
+                worst = max(worst, v)
+                if hit:
+                    bad.append(f"{na}↔{nb}(α {a:.0f}°) {v:.2f}")
+    return bad, worst, n
+
+
 def check():
+    bad_ov, worst_ov, nov = overlaps3d()
+    return [
+        FRAME.check_row(inserts()),     # 틀 면을 꿰뚫는 축은 그 구멍에만, 발 핀은 위아래로 뚫린 옆 구멍에만(holes.py)
+        ("레고·출력 부품끼리 겹치지 않음(쉬는 자리·핀이 홈을 미는 자리)", not bad_ov,
+         "; ".join(bad_ov[:6]) if bad_ov else f"짝 {nov}번 재어 겹친 부피 최대 {worst_ov:.3f} mm³ (틀은 실제 방향 구멍만 뚫어서 잼)"),
+        ("축 길이: 구동 6칸 = 부시 + 틀 + 구동 원판 + 부시 + 12이 기어", AX_A[1] - AX_A[0] == 6 * STUD and AX_A[0] <= Y_GEAR[0],
+         f"축 y {AX_A[0]:.0f} ~ {AX_A[1]:.0f}, 손잡이 앞면 {Y_GEAR[0]:.1f}"),
+        ("축 길이: 별 바퀴 5칸 = 부시 + 틀 + 띄움 부시 + 별 바퀴 + 부시", AX_B[1] - AX_B[0] == 5 * STUD and AX_B[0] <= Y_B_BUSH[0],
+         f"축 y {AX_B[0]:.0f} ~ {AX_B[1]:.0f}, 앞 부시 앞면 {Y_B_BUSH[0]:.1f}"),
+        ("발: 7칸 빔 둘이 틀 앞뒤로 받침, 원판이 책상에 안 닿음", FOOT_Y[0] - 3.6 <= Y_GEAR[0] and -R_BASE > DESK + 3,
+         f"발 y {FOOT_Y[0] - 3.6:.1f} ~ {FOOT_Y[1] + 3.6:.1f} (손잡이 앞면 {Y_GEAR[0]:.1f}), 원판 아래 끝 z {-R_BASE:.1f} / 책상 {DESK:.0f}"),
+    ] + _check2d()
+
+
+def _check2d():
     fw, bw = run(1), run(-1)
     total = fw[-1][0] - bw[-1][0]
     # 쉬는 자리(핀이 홈 밖): 5곳이 60° 간격이어야 한다

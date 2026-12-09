@@ -57,7 +57,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <polyline points="678.7,278.8 646.4,304.7" class="lead"/>
 <text x="642.4" y="309.2" class="s" font-size="11" text-anchor="end">꼬리(받침 핀에 기댐)</text>
 <text x="694.0" y="287.7" class="s" font-size="11" text-anchor="middle">멈치 축</text>
-<text x="20.0" y="420.0" class="s" font-size="11" text-anchor="start">멈치(레버)는 틀 오른변 2번 축에 매달려 왼쪽 위로 뻗어요. 제 무게로 받침 핀에 기대 잠금 돌이 바퀴 이를 막아요. 잠금 돌 윗면(빨강)은 멈치 축 중심 원호예요.</text>
+<text x="20.0" y="420.0" class="s" font-size="11" text-anchor="start">멈치(레버)는 틀 오른쪽 아래 3칸 빔 가운데 구멍의 축에 매달려 왼쪽 위로 뻗어요. 제 무게로 받침 핀에 기대 잠금 돌이 바퀴 이를 막아요. 잠금 돌 윗면(빨강)은 멈치 축 중심 원호예요.</text>
 <text x="20.0" y="438.0" class="s" font-size="11" text-anchor="start">908 판 스프링은 멈치의 두 구멍에 핀으로 붙이고, 띠 끝이 방출 롤러 쪽으로 뻗어요. 뿔은 띠의 오른쪽에 붙어 띠가 오른쪽으로 휘지 못하게 받쳐요.</text>
 <text x="20.0" y="456.0" class="s" font-size="11" text-anchor="start">반시계로 갈 때 V 가 띠 끝을 오른쪽으로 밀면 멈치가 2.6° 젖혀져 이를 놓고(잠금 1.3°), 시계로 올 때는 띠만 4.2° 휘어요.</text>
 <text x="20.0" y="474.0" class="s" font-size="11" text-anchor="start">충격 롤러와 방출 롤러는 같은 밸런스 축(십자 구멍)에 끼우고 조립 그림의 각을 맞춰요.</text>
