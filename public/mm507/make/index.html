@@ -83,7 +83,15 @@ details.guide .body{padding:0 18px 18px}
 .pc.pr img{max-height:70px}
 .links a{display:inline-block;margin:2px 6px 0 0;font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
 .simp li{margin:3px 0}
-@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.figs img,.figs object{max-width:none}h1{font-size:22px}.hide-m{display:none}.cls{min-width:600px}.cls td:nth-child(2){min-width:120px}.cls td:nth-child(6){min-width:180px}}
+.stps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}
+.stp{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start;background:var(--sunk);border-radius:var(--rm);padding:10px}
+.stp a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stp a img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.stp .sn{display:inline-block;min-width:30px;height:30px;line-height:30px;border-radius:999px;background:var(--accent);color:#fff;font-weight:900;text-align:center;margin-right:6px;font-variant-numeric:tabular-nums}
+.stp p{margin:6px 0 0}
+.stp .parts{margin:8px 0 0}
+.stp .pc img{max-height:48px;max-width:90px}
+@media(max-width:640px){.stp{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.figs img,.figs object{max-width:none}h1{font-size:22px}.hide-m{display:none}.cls{min-width:600px}.cls td:nth-child(2){min-width:120px}.cls td:nth-child(6){min-width:180px}}
 </style>
 </head>
 <body>
@@ -177,9 +185,20 @@ function guideBody(g){
     '<div class="box"><h4>상자에서 꺼낼 부품</h4>'+lego+'</div>'+
     '<div class="box" style="margin-top:10px"><h4>뽑을 부품</h4>'+prints+(g.note?'<p class="small" style="margin:8px 0 0"><b>뽑을 때 주의:</b> '+esc(g.note)+'</p>':'')+'</div>'+
     '<div class="figs">'+(g.figs&&g.figs.length?g.figs:[p+'-parts.svg',p+'-assembly.svg']).map(function(f){return fig(f,g.title+(/assembly/.test(f)?' 조립 그림':' 부품 그림'))}).join('')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요. 휴대 전화에서는 그림을 옆으로 밀어 볼 수 있어요.</p>'+
-    '<h4 style="margin:6px 0 0">조립 순서</h4><ol class="steps">'+g.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
+    (g.stepImgs&&g.stepImgs.length?stepsPics(g):'<h4 style="margin:6px 0 0">조립 순서</h4><ol class="steps">'+g.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>')+
     (g.simplify&&g.simplify.length?'<h4 style="margin:14px 0 0">책 그림과 다르게 만든 곳</h4><ul class="simp">'+g.simplify.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')+
     '<h4 style="margin:14px 0 0">돌려 보고 생각하기</h4><ol class="steps ask">'+g.ask.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>';
+}
+/* 그림으로 보는 조립 단계: 그림 + 이번에 쓸 부품(사진·개수) + 글 한 묶음씩 */
+function stepsPics(g){
+  var n=g.stepImgs.length;
+  return '<h4 style="margin:6px 0 0">조립 순서 <span class="small">(그림 '+n+'장 · 새로 끼우는 부품은 제 색, 앞에서 끼운 부품은 옅게)</span></h4><ol class="stps">'+
+    g.stepImgs.map(function(s,i){
+      var parts=s.parts.map(function(p){return p.print?partCell(p.icon||'lego/none.svg','',p.n,p.label,'(출력, 주황)','','pr'):legoCell(p)}).join('');
+      return '<li class="stp"><a href="./'+esc(s.img)+'" target="_blank" rel="noopener"><img loading="lazy" src="./'+esc(s.img)+'" width="1200" height="900" alt="'+esc((i+1)+'단계: '+s.text)+'"></a>'+
+        '<div><span class="sn">'+(i+1)+'</span><b>이번에 쓸 부품</b><div class="parts">'+parts+'</div><p>'+esc(s.text)+'</p></div></li>';
+    }).join('')+'</ol>'+
+    (g.stepsAfter&&g.stepsAfter.length?'<h4 style="margin:14px 0 0">다 만들었으면</h4><ol class="steps">'+g.stepsAfter.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>':'');
 }
 function renderGuides(list){
   list=list.slice().sort(function(a,b){return a.no-b.no});
