@@ -158,3 +158,75 @@ export function pathAt(p: Path, s: number, pos: V3, dir: V3): void {
 export const N_MARKS = 10;
 export const MARK_GAP = 0.25;
 export const MARK_FADE = 0.05;
+
+// ───────────── 줄 걸이 젖히기(12-10 추가) ─────────────
+// 줄 걸이 철사·줄 걸이 바퀴는 한 몸(줄 걸이)으로, 두 팔 끝을 잇는 경첩 축(x .44, z 0 를 지나는 y 방향 직선)을 축으로
+// 실패 앞쪽을 넘어 반대쪽(+z)으로 넘어간다. 젖히면 줄은 바퀴에서 벗어나 실패 앞 끝(앞 테)을 넘어 고리처럼 풀리고,
+// 실패는 돌지 않는다(판 묶음의 마찰이 쓰이지 않는다).
+/** 경첩 축의 x(축 기준 좌표, 두 팔 끝) */
+export const BAIL_X = 0.44;
+/** 철사 양 끝의 높이(경첩 축 위, 축에서 ±) */
+export const BAIL_HALF = 0.355;
+/** 철사가 경첩 축에서 가장 멀리 나간 거리 — 넘어갈 때 조임 손잡이·앞 테를 비켜 가도록 반원(.355)보다 길게 */
+export const BAIL_W = 0.58;
+/** 젖힌 각(앞쪽을 넘어 200°, 몸통 쪽으로 20° 기운 자리에서 멈춤) */
+export const BAIL_OPEN = 200 * DEG;
+/** 여닫는 데 걸리는 시간(모형 초) */
+export const BAIL_TIME = 0.5;
+/** 줄 걸이를 젖혔을 때 줄이 앞 테를 스치며 받는 작은 힘(모형 값) */
+export const D_OPEN = 0.2;
+export const tLineOpen = (p: number): number => Math.min(p, D_OPEN);
+export const speedOpen = (p: number): number => KAPPA * Math.max(0, p - D_OPEN);
+/** 젖힌 채 자동 당김으로 실패 앞으로 벗겨진 줄의 길이(닫힌 식) */
+export function lOpenAuto(t: number): number {
+  return KAPPA * (Math.floor(t / PERIOD) * slipInt(PERIOD, D_OPEN) + slipInt(cOf(t), D_OPEN));
+}
+/** 줄 걸이 철사의 점(경첩 기준, 닫힌 자세): α 0~π → (0, y, z) */
+export function bailPoint(a: number): V3 {
+  return [0, BAIL_HALF * Math.cos(a), -BAIL_W * Math.sin(a)];
+}
+/** 경첩 둘레로 β 돌린 점(경첩 기준 (x, z) → 세계 방향). 닫힘 β 0, 젖힘 β BAIL_OPEN */
+export function bailRot(p: V3, b: number): V3 {
+  const c = Math.cos(b);
+  const s = Math.sin(b);
+  return [p[0] * c - p[2] * s, p[1], p[0] * s + p[2] * c];
+}
+
+/** 젖혔을 때 줄이 앞 테를 넘는 반지름(테 .30 + 줄 .006 + 현이 테를 깎지 않게 .003) */
+export const LIP_R = 0.309;
+/** 실패 앞 끝을 넘은 고리가 축 둘레를 도는 구간의 끝 x(조임 손잡이 앞면 .84 보다 앞) */
+export const LOOP_X1 = 0.87;
+/** 벗겨져 나가는 점이 도는 반지름(감긴 줄 .25 + 줄 반지름) */
+export const R_PEEL = 0.256;
+/** 젖혔을 때의 줄 점열(세계): 감긴 줄 앞 끝 → 앞 테 뒷벽 → 앞 테 위 → 축 둘레 한 바퀴 → 첫 줄 고리로 모이는 반 바퀴 → G1.
+ *  phi0 = 줄이 감긴 줄에서 떨어지는 각(시간에 따라 줄어든다). 뒤쪽 점일수록 먼저 떨어진 줄이라 각이 크다. */
+export function openLinePath(phi0: number): V3[] {
+  const pts: V3[] = [];
+  const at = (x: number, r: number, a: number): V3 => [x, AX_Y + r * Math.cos(a), r * Math.sin(a)];
+  pts.push(at(0.62, 0.258, phi0));
+  pts.push(at(0.634, LIP_R, phi0 + 0.15));
+  const a2 = phi0 + 0.35;
+  pts.push(at(0.706, LIP_R, a2));
+  // 축 둘레 한 바퀴(반지름 그대로, x .706 → .87)
+  const nA = 36;
+  for (let k = 1; k <= nA; k++) {
+    const u = k / nA;
+    pts.push(at(0.706 + (LOOP_X1 - 0.706) * u, LIP_R, a2 + 2 * Math.PI * u));
+  }
+  // 첫 줄 고리로 모이는 반 바퀴(가운데가 축에서 G1 으로, 반지름 → 0)
+  const a3 = a2 + 2 * Math.PI;
+  const nB = 18;
+  for (let k = 1; k <= nB; k++) {
+    const u = k / nB;
+    const cx = LOOP_X1 + (G1[0] - LOOP_X1) * u;
+    const cy = AX_Y + (G1[1] - AX_Y) * u;
+    const r = LIP_R * (1 - u);
+    const a = a3 + Math.PI * u;
+    pts.push([cx, cy + r * Math.cos(a), r * Math.sin(a)]);
+  }
+  return pts;
+}
+/** 젖혔을 때의 줄 뒷부분(고정): G1 → G2 → 끝 고리 → E */
+export const openTail = (): V3[] => [G1, G2, TIP_RING, LINE_END];
+/** 벗겨진 길이 → 떨어지는 각 */
+export const peelAngle = (lo: number): number => 0.6 - lo / R_PEEL;

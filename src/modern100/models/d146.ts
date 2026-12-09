@@ -1,6 +1,8 @@
 // 146 낚시 릴의 풀림 조절 — 조임 손잡이가 용수철로 실패 속 판 묶음을 눌러 마찰을 만들고,
 // 물고기가 그보다 세게 당길 때만 실패가 미끄러져 돌며 줄이 풀린다. 줄에 걸리는 힘은 풀림 힘을 넘지 않는다.
 // 설계표 docs/modern100-sheets/146.md · 식은 kit/k146.ts. 자동 움직임은 시각 t 만의 닫힌 식(T = 12 초).
+// 12-10: 조작 「줄걸이 철사」 — 젖히면 줄 걸이(철사 + 줄 걸이 바퀴)가 경첩 축으로 실패 앞쪽을 넘어가고,
+// 줄은 실패 앞 끝을 넘어 고리처럼 벗겨져 나간다(실패는 돌지 않음). 「줄이 풀리는 힘」 단계에서만 젖힌다.
 // 좌표: 세계. 실패 축은 y 1.25, z 0 의 x 방향 직선. 축 둘레 부품은 axisG(원점 (0, 1.25, 0)) 안에서 y·z 가 축 기준이다.
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
@@ -161,6 +163,21 @@ class HelixCurve extends THREE.Curve<THREE.Vector3> {
     return target.set(this.x0 + (this.x1 - this.x0) * t, this.rc * Math.cos(a), this.rc * Math.sin(a));
   }
 }
+
+/** 꺾은선 길(길이로 매긴)을 곡선으로 — TubeGeometry 용 */
+class PolyCurve extends THREE.Curve<THREE.Vector3> {
+  private readonly pp: K.V3 = [0, 0, 0];
+  private readonly pd: K.V3 = [0, 1, 0];
+  constructor(private readonly p: K.Path) {
+    super();
+  }
+  getPoint(t: number, target = new THREE.Vector3()): THREE.Vector3 {
+    K.pathAt(this.p, t * this.p.len, this.pp, this.pd);
+    return target.set(this.pp[0], this.pp[1], this.pp[2]);
+  }
+}
+/** 줄 표시의 최대 개수(젖혔을 때 길이 길어진 줄까지) */
+const MAX_MARKS = 22;
 
 /** 축 x 방향 단면 도형(x0~x1, r0~r1)을 위·아래(z = 0 단면) 두 장으로 — 잘린 면(+z 를 보는) */
 function capPolys(outline: [number, number][]): THREE.BufferGeometry {
@@ -347,7 +364,10 @@ export default function buildD146(): ModernModel {
   axisG.position.set(0, AY, 0);
   g.add(axisG);
 
-  // 회전 머리(움직이지 않는다): 컵 + 위·아래 팔 + 줄 걸이 바퀴 + 줄 걸이 철사
+  // 회전 머리(움직이지 않는다): 컵 + 위·아래 팔 + 경첩 핀. 줄 걸이(철사 + 줄 걸이 바퀴)는 경첩 축으로 젖혀진다
+  const bailG = named(new THREE.Group(), 'bailG');
+  bailG.position.set(K.BAIL_X, 0, 0);
+  axisG.add(bailG);
   {
     const cup = xLathe(
       [
@@ -363,15 +383,18 @@ export default function buildD146(): ModernModel {
     );
     const arms: THREE.BufferGeometry[] = [cup];
     arms.push(boxGeo(0, 0.1, 0.23, 0.33, -0.03, 0.03), boxGeo(0, 0.36, 0.33, 0.38, -0.03, 0.03)); // 위 팔
-    arms.push(boxGeo(0, 0.1, -0.33, -0.23, -0.03, 0.03), boxGeo(0, 0.44, -0.38, -0.33, -0.03, 0.03)); // 아래 팔(끝이 철사에 닿도록 .44)
+    arms.push(boxGeo(0, 0.1, -0.33, -0.23, -0.03, 0.03), boxGeo(0, 0.44, -0.38, -0.33, -0.03, 0.03)); // 아래 팔(끝이 철사 끝 경첩에 닿도록 .44)
+    // 위 팔 끝 아래의 경첩 받침: 팔 끝 밑 덩이 + 앞으로 뻗은 받침판(줄 걸이 바퀴보다 낮아 바퀴가 돌아도 닿지 않음)
+    arms.push(boxGeo(0.33, 0.36, 0.3, 0.33, -0.02, 0.02), boxGeo(0.33, 0.45, 0.3, 0.315, -0.02, 0.02));
     axisG.add(named(mesh(merge(arms), matRotor), 'rotor'));
-    axisG.add(named(mesh(cylGeo('x', K.ROLLER_R, 0.36, 0.43, K.ROLLER_Y - AY, 0, 24), matSteel), 'roller'));
+    // 경첩 핀(회전 머리에 붙음): 위는 받침판에서 철사 끝을 지나 바퀴 높이까지(줄 걸이 바퀴 위를 지나는 줄보다 낮게)
+    axisG.add(named(mesh(cylGeo('y', 0.006, 0.3, 0.377, K.BAIL_X, 0, 16), matSteel), 'bailPin'));
+    // 줄 걸이(경첩 기준 좌표): 줄 걸이 바퀴 + 철사. 철사 양 끝이 경첩 축 위에 있다
+    // 바퀴 x .37~.43(뒤끝이 위 팔 끝 .36 과 .01 떨어져, 젖힐 때 모서리가 팔 끝을 스치지 않음)
+    bailG.add(named(mesh(cylGeo('x', K.ROLLER_R, 0.37 - K.BAIL_X, 0.43 - K.BAIL_X, K.ROLLER_Y - AY, 0, 24), matSteel), 'roller'));
     const pts: K.V3[] = [];
-    for (let k = 0; k <= 32; k++) {
-      const a = (Math.PI * k) / 32;
-      pts.push([0.44, 0.355 * Math.cos(a), -0.355 * Math.sin(a)]);
-    }
-    axisG.add(named(mesh(tubeGeo(pts, 0.012), matSteel), 'bail'));
+    for (let k = 0; k <= 40; k++) pts.push(K.bailPoint((Math.PI * k) / 40));
+    bailG.add(named(mesh(tubeGeo(pts, 0.012), matSteel), 'bail'));
   }
 
   // 실패 축(고정): 둥근 부분 · 납작한 부분 · 나사
@@ -560,13 +583,33 @@ export default function buildD146(): ModernModel {
   // ───────────── 줄과 줄 표시 ─────────────
   const path = K.makePath(K.linePath());
   const lineMat = matLine;
-  g.add(named(mesh(tubeGeo(path.pts, 0.006), lineMat), 'lineFree'));
+  const lineFree = named(mesh(tubeGeo(path.pts, 0.006), lineMat), 'lineFree');
+  g.add(lineFree);
+  // 줄 걸이를 젖혔을 때의 줄: 실패 앞 끝을 넘어 고리처럼 도는 앞부분(벗겨지는 각에 따라 다시 만든다) + G1 뒤의 고정 부분
+  const lineOpen = named(new THREE.Mesh(new THREE.BufferGeometry(), lineMat), 'lineOpen');
+  lineOpen.castShadow = true;
+  g.add(lineOpen);
+  const lineOpenTail = named(mesh(tubeGeo(K.openTail(), 0.006), lineMat), 'lineOpenTail');
+  g.add(lineOpenTail);
+  let openPath: K.Path = path;
+  let openPhi = Number.NaN;
+  const setOpenLine = (phi: number): void => {
+    if (phi === openPhi) return;
+    openPhi = phi;
+    const head = K.openLinePath(phi);
+    const hp = K.makePath(head);
+    lineOpen.geometry.dispose();
+    lineOpen.geometry = new THREE.TubeGeometry(new PolyCurve(hp), 260, 0.006, 6, false);
+    openPath = K.makePath(head.concat(K.openTail().slice(1)));
+  };
   const markGeo = new THREE.CylinderGeometry(0.009, 0.009, 0.03, 10);
   const marks: THREE.Mesh[] = [];
-  for (let i = 0; i < K.N_MARKS; i++) {
+  const marksG = named(new THREE.Group(), 'lineMarks'); // 줄 표시를 한데 묶는다(줄을 따라 함께 나간다)
+  g.add(marksG);
+  for (let i = 0; i < MAX_MARKS; i++) {
     const m = named(mesh(markGeo, matMark), `lineMark${i}`);
     m.castShadow = false;
-    g.add(m);
+    marksG.add(m);
     marks.push(m);
   }
   const lineDir = ((): K.V3 => {
@@ -604,7 +647,11 @@ export default function buildD146(): ModernModel {
   const tipRod = tipMesh('tipRod', world, -1.1, 1.95, 0.06);
   const tipBody = tipMesh('tipBody', world, -0.4, 1.1, 0.17); // body 앞(+z)면
   const tipSpool = tipMesh('tipSpool', axisG, 0.67, -0.29, 0.05);
-  const tipRoller = tipMesh('tipRoller', axisG, 0.4, 0.377, 0);
+  const tipRoller = tipMesh('tipRoller', bailG, 0.4 - K.BAIL_X, 0.377, 0); // 바퀴는 줄 걸이와 함께 젖혀진다
+  const tipBail = ((): THREE.Mesh => {
+    const p = K.bailPoint(20 * DEG); // 실패 위로 보이는 철사 윗부분
+    return tipMesh('tipBail', bailG, p[0], p[1], p[2]);
+  })();
   const tipPull = tipMesh('tipPull', world, K.LINE_END[0] + lineDir[0] * 0.04, K.LINE_END[1] + lineDir[1] * 0.04, 0.014); // 당김 화살 밑동
   const tipKnob0 = tipMesh('tipKnob0', slideG, 0.8, 0, 0.19);
   const tipKnob1 = tipMesh('tipKnob1', slideG, 0.8, 0.13, 0.002);
@@ -633,6 +680,12 @@ export default function buildD146(): ModernModel {
   const RET = 0.6; // 「자동으로 보기」로 돌아가는 시간
   let lastTick = 0;
   let lastTickAt = 0;
+  // 줄 걸이: 조작 값(0 닫음 · 1 젖힘), 지금 자세 u(0~1), 줄이 바퀴에서 벗어나 있는지(젖힘이 반을 넘으면)
+  let bailTarget = 0;
+  let bailU = 0;
+  let openE = false;
+  let lo = 0; // 젖힌 채 실패 앞으로 벗겨진 줄의 길이(조작 중·되돌아가는 중)
+  let offO = 0; // 자동 당김일 때 lOpenAuto 에 더하는 값
 
   interface Cur {
     f: number;
@@ -641,10 +694,29 @@ export default function buildD146(): ModernModel {
     T: number;
     v: number;
     th: number;
+    open: boolean;
   }
-  let cur: Cur = { f: 0.5, P: K.pAuto(0), D: K.dOf(0.5), T: 0, v: 0, th: 0 };
+  let cur: Cur = { f: 0.5, P: K.pAuto(0), D: K.dOf(0.5), T: 0, v: 0, th: 0, open: false };
   const isAuto = (): boolean => pMan === null && !returning;
-  const thetaNow = (): number => (isAuto() ? K.thetaAuto(tm, f) + off : th);
+  // 젖힌 동안 실패는 돌지 않는다(각을 th 에 묶어 둔다)
+  const thetaNow = (): number => (openE ? th : isAuto() ? K.thetaAuto(tm, f) + off : th);
+  const loNow = (): number => (openE && isAuto() ? K.lOpenAuto(tm) + offO : lo);
+  /** 이 단계에서 보여 줄 줄 걸이 목표(「줄이 풀리는 힘」 단계에서만 젖힌다) */
+  const bailGoal = (): number => (stage === 0 ? bailTarget : 0);
+  /** 줄이 바퀴에서 벗어났는지 다시 정하고, 바뀌면 각이 이어지게 맞춘다 */
+  const syncOpen = (): void => {
+    const want = bailU >= 0.5;
+    if (want === openE) return;
+    if (want) {
+      th = thetaNow();
+      openE = true;
+      offO = lo - K.lOpenAuto(tm);
+    } else {
+      lo = loNow();
+      openE = false;
+      off = th - K.thetaAuto(tm, f);
+    }
+  };
   const pNow = (): number => {
     if (returning) {
       const u = Math.min(1, retT / RET);
@@ -671,8 +743,9 @@ export default function buildD146(): ModernModel {
     { stage: 0, text: '실패', k: 0.7, pos: () => [0.3, 0.7, 0.6], tip: tipSpool, still: true },
     { stage: 0, text: '조임 손잡이', k: 0.7, pos: () => [1.15, 1.0, 0.45], tip: tipKnob0, still: true },
     { stage: 0, text: '줄 걸이 바퀴', k: 0.66, pos: () => [0.25, 2.15, 0.4], tip: tipRoller },
+    { stage: 0, text: '줄 걸이 철사', k: 0.66, pos: () => [-0.2, 1.72, 0.65], tip: tipBail },
     // 화살 끝을 따라가면 힘이 셀 때 「조임 손잡이」 이름표와 겹친다(390 폭) → 화살 위쪽 옆에 두고 지시선을 화살 밑동에 댄다
-    { stage: 0, text: '물고기가 당기는 힘', k: 0.64, pos: () => (cur.P > 0.05 ? [1.62, 1.58, 0.1] : null), tip: tipPull, dyn: true },
+    { stage: 0, text: '물고기가 당기는 힘', k: 0.64, pos: () => (cur.P > 0.05 ? [1.62, 1.58, 0.4] : null), tip: tipPull, dyn: true },
     { stage: 1, text: '조임 손잡이', k: 0.52, pos: () => [1.05, 1.62, 0.1], tip: tipKnob1, still: true },
     { stage: 1, text: '누름 용수철', k: 0.5, pos: () => [0.92, 1.05, 0.15], tip: tipSpring },
     { stage: 1, text: '서 있는 판', k: 0.5, pos: () => [0.25, 0.95, 0.2], tip: tipW3 },
@@ -716,10 +789,14 @@ export default function buildD146(): ModernModel {
   const apply = (): void => {
     const P = pNow();
     const D = K.dOf(f);
-    const T = K.tLine(P, D);
-    const v = K.speedOf(P, D);
+    const T = openE ? K.tLineOpen(P) : K.tLine(P, D);
+    const v = openE ? K.speedOpen(P) : K.speedOf(P, D);
     const t = thetaNow();
-    cur = { f, P, D, T, v, th: t };
+    cur = { f, P, D, T, v, th: t, open: openE };
+
+    // 줄 걸이: 경첩 축(y 방향) 둘레로 실패 앞쪽을 넘어 젖혀진다
+    const ub = bailU * bailU * (3 - 2 * bailU);
+    bailG.rotation.y = -K.BAIL_OPEN * ub;
 
     spoolG.rotation.x = t;
     // 조임 손잡이: x 로 −a 이동, 나사 3바퀴
@@ -739,12 +816,23 @@ export default function buildD146(): ModernModel {
 
     // 줄 색과 표시
     lineMat.color.set(T > K.LINE_LIMIT + 1e-6 ? 0xe03a2e : 0xc8e04a);
-    const L = t * K.R_WOUND;
-    for (let i = 0; i < K.N_MARKS; i++) {
+    // 닫힘: 줄은 줄 걸이 바퀴를 거치고, 실패가 돈 만큼 풀린다. 젖힘: 실패 앞 끝을 넘어 고리처럼 벗겨진 만큼 나간다
+    lineFree.visible = !openE;
+    lineOpen.visible = openE;
+    lineOpenTail.visible = openE;
+    let L = t * K.R_WOUND;
+    let pth = path;
+    if (openE) {
+      const l = loNow();
+      setOpenLine(K.peelAngle(l));
+      L = l;
+      pth = openPath;
+    }
+    for (let i = 0; i < MAX_MARKS; i++) {
       const s = (((L % K.MARK_GAP) + K.MARK_GAP) % K.MARK_GAP) + K.MARK_GAP * i;
       let sc = 0;
-      if (s <= path.len) sc = Math.max(0, Math.min(1, s / K.MARK_FADE, (path.len - s) / K.MARK_FADE));
-      K.pathAt(path, s, pp, pd);
+      if (s <= pth.len) sc = Math.max(0, Math.min(1, s / K.MARK_FADE, (pth.len - s) / K.MARK_FADE));
+      K.pathAt(pth, s, pp, pd);
       const m = marks[i]!;
       markQ.setFromUnitVectors(Y, markP.set(pd[0], pd[1], pd[2]));
       m.quaternion.copy(markQ);
@@ -797,6 +885,9 @@ export default function buildD146(): ModernModel {
 
   const setStage = (i: number): void => {
     stage = Math.max(0, Math.min(2, Math.round(i)));
+    // 「속의 판 묶음」「귀와 납작한 면」은 실패를 자른 모습이라 줄 걸이를 닫아 둔다(돌아오면 조작 값대로)
+    bailU = bailGoal();
+    syncOpen();
     apply();
   };
   setStage(0);
@@ -805,21 +896,37 @@ export default function buildD146(): ModernModel {
   /** 되돌아가는 일을 끝내고 자동 식으로 이어 붙인다(각이 이어지게) */
   const finishReturn = (): void => {
     f = 0.5;
-    off = th - K.thetaAuto(tm, f);
+    if (!openE) off = th - K.thetaAuto(tm, f);
+    offO = lo - K.lOpenAuto(tm);
     pMan = null;
     returning = false;
   };
   /** 정지 중이면(조작한 뒤 정지를 눌렀을 때도) 도중 자세에 서지 않고 목표 자세로 간다 */
   const settle = (): void => {
-    if (returning && stopped()) {
+    if (!stopped()) return;
+    let ch = false;
+    if (returning) {
       finishReturn();
-      apply();
+      ch = true;
     }
+    if (bailU !== bailGoal()) {
+      bailU = bailGoal();
+      syncOpen();
+      ch = true;
+    }
+    if (ch) apply();
   };
   const setControl = (id: string, v: number): void => {
-    if (id !== 'knob' && id !== 'pull') return;
+    if (id !== 'knob' && id !== 'pull' && id !== 'bail') return;
     if (returning) finishReturn();
-    if (id === 'knob') {
+    if (id === 'bail') {
+      bailTarget = v >= 0.5 ? 1 : 0;
+      // 정지 중이거나 다른 단계면 바로 그 자세로, 재생 중이면 update 에서 BAIL_TIME 동안 넘어간다
+      if (stage !== 0 || stopped()) {
+        bailU = bailGoal();
+        syncOpen();
+      }
+    } else if (id === 'knob') {
       const fn = K.clamp(v, 0, 100) / 100;
       if (pMan === null) {
         const old = thetaNow();
@@ -828,7 +935,10 @@ export default function buildD146(): ModernModel {
       } else f = fn;
     } else {
       const pv = K.clamp(v, 0, 10);
-      if (pMan === null) th = thetaNow();
+      if (pMan === null) {
+        th = thetaNow();
+        lo = loNow();
+      }
       pMan = pv;
     }
     apply();
@@ -841,16 +951,36 @@ export default function buildD146(): ModernModel {
     const out: MovementNote[] = [];
     out.push({ label: '조임 손잡이', value: `${(3 * s.f).toFixed(1)}바퀴` });
     out.push({ label: '용수철 줄어든 길이', value: K.squash(s.f).toFixed(3) });
-    out.push({ label: '풀림 힘(눈금)', value: s.D.toFixed(1) });
+    out.push({ label: '풀림 힘(눈금)', value: s.open ? `${s.D.toFixed(1)}(줄 걸이를 젖혀 쓰이지 않아요)` : s.D.toFixed(1) });
     out.push({ label: '물고기가 당기는 힘(눈금)', value: s.P.toFixed(1) });
-    out.push({ label: '줄에 걸린 힘(눈금)', value: `${s.T.toFixed(1)}${s.T > K.LINE_LIMIT + 1e-6 ? ` — 줄이 견디는 힘 ${K.LINE_LIMIT}을 넘어요` : ''}` });
-    out.push({ label: '실패', value: s.v > 1e-6 ? `줄 풀림: 1초에 ${s.v.toFixed(2)}(모형 길이)` : '멈춤' });
+    if (s.open) out.push({ label: '줄에 걸린 힘(눈금)', value: `${s.T.toFixed(1)} — 줄이 앞 테를 스치는 작은 힘뿐이에요` });
+    else out.push({ label: '줄에 걸린 힘(눈금)', value: `${s.T.toFixed(1)}${s.T > K.LINE_LIMIT + 1e-6 ? ` — 줄이 견디는 힘 ${K.LINE_LIMIT}을 넘어요` : ''}` });
+    if (s.open) out.push({ label: '실패', value: s.v > 1e-6 ? `멈춤 — 줄만 앞으로 벗겨져요: 1초에 ${s.v.toFixed(2)}(모형 길이)` : '멈춤' });
+    else out.push({ label: '실패', value: s.v > 1e-6 ? `줄 풀림: 1초에 ${s.v.toFixed(2)}(모형 길이)` : '멈춤' });
+    // 줄 걸이 상태
+    const goal = bailGoal();
+    let bs: string;
+    if (stage !== 0 && bailTarget === 1) bs = '닫아 둠 — 「줄이 풀리는 힘」 단계에서 젖혀져요';
+    else if (bailU !== goal) bs = goal === 1 ? '젖히는 중' : '닫는 중';
+    else bs = goal === 1 ? '젖힘 — 줄이 실패 앞으로 벗겨져 나가요' : '닫음 — 줄이 줄 걸이 바퀴에 걸려요';
+    out.push({ label: '줄 걸이', value: bs });
     const principle = [
-      '당기는 힘이 풀림 힘보다 작으면 실패가 멈춰 있어요. 더 세게 당기면 실패가 돌며 줄이 풀려, 줄에 걸린 힘은 풀림 힘보다 커지지 않아요.',
+      s.open
+        ? '줄 걸이를 젖히면 줄이 줄 걸이 바퀴에서 벗어나 실패 앞 끝을 넘어 고리처럼 풀려 나가요. 실패가 돌지 않아도 되니 판 묶음의 마찰이 버티지 않고, 약한 힘에도 줄이 술술 나가요.'
+        : '당기는 힘이 풀림 힘보다 작으면 실패가 멈춰 있어요. 더 세게 당기면 실패가 돌며 줄이 풀려, 줄에 걸린 힘은 풀림 힘보다 커지지 않아요.',
       '손잡이를 조이면 용수철이 줄어들어 판 묶음을 더 세게 눌러요. 누르는 힘이 클수록 마찰이 커져요.',
       '서 있는 판과 도는 판 사이 마찰면이 세 겹이에요. 세 곳의 마찰이 함께 실패를 붙잡아요.'
     ];
     out.push({ label: '원리', value: principle[stage]! });
+    if (stage === 0) {
+      out.push({
+        label: '쓰임',
+        value: '줄 걸이를 닫아 두면 줄이 줄 걸이 바퀴를 거쳐 실패에 감겨 있어, 판 묶음을 이기고 실패가 돌아야만 줄이 풀려요. 그래서 던질 때는 줄 걸이를 젖혀 줄이 술술 나가게 하고, 감기 전에 닫아 줄을 바퀴에 다시 걸어요.'
+      });
+      out.push({ label: '메모', value: '감을 때는 회전 머리가 돌며 줄 걸이 바퀴가 줄을 실패에 감아요. 이 모형은 회전 머리를 세워 두었어요. 줄 걸이는 실제처럼 두 팔 끝을 잇는 경첩을 축으로 실패 앞쪽을 넘어가요.' });
+      if (bailTarget === 1 || bailU > 0)
+        out.push({ label: '메모', value: '젖힌 동안 줄에 걸린 힘 0.2는 줄이 앞 테를 스치는 작은 힘으로 정한 모형 값이에요. 줄이 바퀴에서 벗어나고 다시 걸리는 순간은 한 번에 바꿔 그렸어요.' });
+    }
     out.push({ label: '메모', value: '판과 용수철을 크게 그렸고, 줄이 풀려도 감긴 두께는 그대로예요. 눈금과 줄이 견디는 힘 8은 모형 값이에요. 줄에 걸린 힘이 8을 넘으면 줄이 빨개져요 — 실제라면 줄이 끊어질 수 있어요(끊어지는 장면은 그리지 않았어요).' });
     out.push({ label: '메모', value: '「속의 판 묶음」은 자른 모습을 멈춰 두고 흰 점으로 실패가 도는 것을 보였어요. 실제로는 홈과 귀도 함께 돌아요.' });
     out.push({ label: '메모', value: '조임 손잡이가 몸통 뒤에 있는 릴, 별 모양 바퀴로 조이는 릴도 있어요. 딸깍 소리 장치는 그리지 않았고, 소리는 그 장치를 흉내 냈어요. 감는 손잡이는 겉모습만 있고 돌리지 않아요.' });
@@ -883,24 +1013,32 @@ export default function buildD146(): ModernModel {
     hasSound: true,
     controls: [
       { id: 'knob', label: '조임 손잡이 돌린 양', min: 0, max: 100, step: 5, value: 50, unit: '%' },
-      // 휴대전화에서는 첫 낱말만 보인다: 「조임」「당김」
-      { id: 'pull', label: '당김 힘(물고기, 눈금)', min: 0, max: 10, step: 0.5, value: 6 }
+      // 휴대전화에서는 첫 낱말만 보인다: 「조임」「당김」「줄걸이」(「줄」만으로는 뜻이 약해 붙여 쓴다)
+      { id: 'pull', label: '당김 힘(물고기, 눈금)', min: 0, max: 10, step: 0.5, value: 6 },
+      { id: 'bail', label: '줄걸이 (0 닫음 · 1 젖힘)', min: 0, max: 1, step: 1, value: 0 }
     ],
     presets: [
       { label: '느슨히 조임', values: { knob: 0 } },
       { label: '가운데', values: { knob: 50 } },
       { label: '꽉 조임', values: { knob: 100 } },
       { label: '약한 당김', values: { pull: 3 } },
-      { label: '센 당김', values: { pull: 9 } }
+      { label: '센 당김', values: { pull: 9 } },
+      { label: '줄걸이 젖힘', values: { bail: 1 } },
+      { label: '줄걸이 닫음', values: { bail: 0 } }
     ],
     setControl,
     resetControls(): void {
       if (returning) return;
-      if (pMan === null && Math.abs(f - 0.5) < 1e-9) return;
+      if (pMan === null && Math.abs(f - 0.5) < 1e-9 && bailTarget === 0) return;
+      bailTarget = 0;
       th = thetaNow();
+      lo = loNow();
       if (stopped()) {
         pMan = null;
         f = 0.5;
+        offO = lo - K.lOpenAuto(tm);
+        bailU = 0;
+        syncOpen();
         off = th - K.thetaAuto(tm, f);
       } else {
         fR0 = f;
@@ -912,7 +1050,7 @@ export default function buildD146(): ModernModel {
     },
     isManual: () => {
       settle();
-      return (pMan !== null || Math.abs(f - 0.5) > 1e-9) && !returning;
+      return (pMan !== null || Math.abs(f - 0.5) > 1e-9 || bailTarget === 1) && !returning;
     },
     notes,
     update(dt: number, speed: number): void {
@@ -921,16 +1059,26 @@ export default function buildD146(): ModernModel {
       const d = dt * speed;
       const adt = Math.abs(d);
       tm += d;
+      // 줄 걸이를 BAIL_TIME 동안 넘긴다(다 넘어가면 딸깍)
+      const goal = bailGoal();
+      if (bailU !== goal) {
+        const step = adt / K.BAIL_TIME;
+        bailU = goal > bailU ? Math.min(goal, bailU + step) : Math.max(goal, bailU - step);
+        syncOpen();
+        if (bailU === goal && speed > 0 && d < 0.5) mdPluck(goal === 1 ? 1500 : 1800, 0.15);
+      }
       if (returning) {
         retT += adt;
         const u = Math.min(1, retT / RET);
         const e = u * u * (3 - 2 * u);
         f = fR0 + (0.5 - fR0) * e;
         const P = pR0 + (K.pAuto(tm) - pR0) * e;
-        th += (K.speedOf(P, K.dOf(f)) / K.R_WOUND) * adt;
+        if (openE) lo += K.speedOpen(P) * adt;
+        else th += (K.speedOf(P, K.dOf(f)) / K.R_WOUND) * adt;
         if (u >= 1) finishReturn();
       } else if (pMan !== null) {
-        th += (K.speedOf(pMan, K.dOf(f)) / K.R_WOUND) * adt;
+        if (openE) lo += K.speedOpen(pMan) * adt;
+        else th += (K.speedOf(pMan, K.dOf(f)) / K.R_WOUND) * adt;
       }
       apply();
       tick(d, speed);
