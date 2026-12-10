@@ -123,8 +123,12 @@ export function toothEdges(c: number, n = 20): { inner: V2[]; outer: V2[] } {
 
 // ───────────── 판 기어 (뒷면, 이 48개) · 피니언 ─────────────
 export const CROWN_N = 48;
-export const CROWN_R0 = 0.74;
-export const CROWN_R1 = 0.9;
+// 판 기어 이 폭(반지름 방향)은 .75~.89. 곧은 이 피니언과 반지름 방향 이는 r .82 에서만 피치가 꼭 맞으므로, 폭을 줄이고 이를 얇게 해 양 끝에서도 서로 파고들지 않게 한다
+// (2026-12-10 사용자 지적 고침: 전에는 r .74~.90·백래시 0 이라 양 끝에서 최대 .0065 파고들었다. 지금 최소 틈 .0022 — scratchpad d137\mesh.mjs)
+export const CROWN_R0 = 0.75;
+export const CROWN_R1 = 0.89;
+/** 판 기어 이 반두께를 줄이는 양(백래시의 절반) */
+export const CROWN_BACKLASH_HALF = 0.0085;
 export const CROWN_RP = 0.82;
 export const CROWN_Z_TIP = 0.4231;
 export const CROWN_Z_ROOT = 0.5;
@@ -137,8 +141,8 @@ export const PIN_RP = PIN_RA - (PIN_RA - PIN_RF) / 2.25;
 export const CROWN_Z_PITCH = PIN_Z + PIN_RP;
 export const PIN_ANG = [90, 210, 330] as const;
 const TAN20 = Math.tan(20 * DEG);
-/** 높이 z 에서 이의 반 두께(피치에서 .0537/2, 압력각 20°, 아래 끝이 이끝) */
-export const crownHalf = (z: number): number => 0.5 * 0.0537 + TAN20 * (z - CROWN_Z_PITCH);
+/** 높이 z 에서 이의 반 두께(피치에서 .0537/2 − 백래시 반, 압력각 20°, 아래 끝이 이끝) */
+export const crownHalf = (z: number): number => 0.5 * 0.0537 - CROWN_BACKLASH_HALF + TAN20 * (z - CROWN_Z_PITCH);
 /** 이 k 의 가운데 각(β = 0 일 때 이골 하나가 90° 를 가운데로 함) */
 export const crownCenter = (k: number): number => 90 * DEG + (TAU / CROWN_N) * (k + 0.5);
 
