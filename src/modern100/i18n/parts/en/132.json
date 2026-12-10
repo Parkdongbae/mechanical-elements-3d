@@ -3,16 +3,17 @@
   "text": {
     "title": "Spinning laser distance sensor",
     "where": "On robot vacuum cleaners, and on self-driving robots in warehouses and factories",
-    "principle": "A spinning head shoots a short flash of light and measures the time it takes to come back from a wall. The sensor works out the distance from the speed of light, and one full turn makes a distance map of the surroundings.",
-    "easy": "The head of the sensor spins around and shoots very short flashes of light. When the light hits a wall and comes back, the receiving lens catches it. The longer the light takes to go and come back, the farther the wall is. If you mark the distances measured in one turn as dots, the shape of the room appears.",
+    "principle": "A spinning head shoots a short flash of light and measures the time it takes to come back from a wall. The sensor works out the distance from the speed of light, and one full turn makes a distance map of the surroundings. The robot moves and turns the dots measured at several spots by as much as it moved and turned, lays them on top of each other, and draws a map of the whole room.",
+    "easy": "The head of the sensor spins around and shoots very short flashes of light. When the light hits a wall and comes back, the receiving lens catches it. The longer the light takes to go and come back, the farther the wall is. If you mark the distances measured in one turn as dots, the shape of the surroundings appears. A robot vacuum measures many times while moving from spot to spot, lines up the dots using how much its wheels turned and the wall shapes that overlap, and draws a map of the whole room.",
     "parts": [
       "Spinning head",
       "Laser that makes light",
       "Receiving lens",
       "Spin motor and belt",
-      "Timing circuit"
+      "Timing circuit",
+      "Wheels (count how far it moved)"
     ],
-    "aka": "LiDAR, laser distance sensor, time of flight (ToF), laser scanner, compare with triangulation sensors",
+    "aka": "LiDAR, laser distance sensor, time of flight (ToF), laser scanner, compare with triangulation sensors, SLAM (making a map and finding its own spot at the same time)",
     "why": "It is hard to tell the distance to an object from a camera picture alone. The time the light takes to go and come back is exactly proportional to the distance, so the sensor can work out distance right away, even in the dark. If the head spins, one sensor can measure all the way around.",
     "ask": [
       {
@@ -20,8 +21,8 @@
         "a": "It becomes twice as long. Both the way there and the way back become twice as long."
       },
       {
-        "q": "Why are no dots made at the door gap?",
-        "a": "Because the light goes out of the room and does not come back. If no light comes back, the distance cannot be measured."
+        "q": "Why does a robot vacuum not measure from just one spot, but move around and measure from many spots?",
+        "a": "Because from one spot, the light cannot reach some places, like behind a partition wall or furniture. If you lay the dots measured from many spots on top of each other, you can know the shape of the whole room."
       }
     ]
   },
@@ -31,15 +32,22 @@
     "머리 속": "Inside the head",
     "레이저가 빛을 내고, 아래의 받는 렌즈가 돌아온 빛을 받아요. 모터가 벨트로 머리를 돌려요.": "The laser makes the light, and the receiving lens below catches the light that comes back. The motor turns the head with a belt.",
     "다녀온 시간": "Round-trip time",
-    "판에서 나간 때와 돌아온 때의 간격을 보세요. 먼 벽일수록 간격이 길어요.": "Look at the gap between the time the light leaves and the time it comes back on the board. The farther the wall, the longer the gap."
+    "판에서 나간 때와 돌아온 때의 간격을 보세요. 먼 벽일수록 간격이 길어요.": "Look at the gap between the time the light leaves and the time it comes back on the board. The farther the wall, the longer the gap.",
+    "방 지도 그리기": "Drawing a room map",
+    "로봇이 네 자리에서 한 바퀴씩 재요. 로봇이 움직이고 돈 만큼 점을 옮기고 돌려 지도에 겹쳐 얹으면 방 모양이 드러나요.": "The robot measures one full turn at each of four spots. It moves and turns the dots by as much as it moved and turned, and lays them on the map. Then the shape of the room appears."
   },
   "controls": {
     "상자 자리(왼쪽 −1.3 · 오른쪽 1.3)": "Box position (left −1.3 · right 1.3)",
+    "스캔자리 수(방 지도 그리기)": "Scan spots (Drawing a room map)",
+    "곳": "spots",
     "왼쪽": "Left",
     "가운데": "Middle",
-    "오른쪽": "Right"
+    "오른쪽": "Right",
+    "한 자리만": "Only one spot",
+    "네 자리 모두": "All four spots"
   },
   "tags": {
+    "가구 상자(손으로 옮김)": "Furniture box (moved by hand)",
     "거리 점 지도": "Distance dot map",
     "나간 때": "Time out",
     "나간 빛": "Outgoing light",
@@ -50,12 +58,20 @@
     "돌아온 빛 없음": "No light came back",
     "레이저 빛": "Laser light",
     "레이저(빛을 냄)": "Laser (makes light)",
+    "로봇 청소기(도는 거리 센서)": "Robot vacuum (spinning distance sensor)",
+    "로봇이 그린 지도": "Map the robot drew",
+    "문틈": "Door gap",
     "문틈: 빛이 돌아오지 않음": "Door gap: no light back",
+    "바퀴(돈 양을 셈)": "Wheel (counts its turns)",
     "받는 렌즈": "Receiving lens",
     "벨트": "Belt",
+    "벽 선(점을 이음)": "Wall line (joins the dots)",
     "빛이 다녀온 시간": "Light's round-trip time",
     "상자(손으로 옮김)": "Box (moved by hand)",
-    "시간 재는 칩": "Timing chip"
+    "시간 재는 칩": "Timing chip",
+    "실제 방": "The real room",
+    "이번 스캔(로봇 기준 점)": "This scan (dots as the robot sees them)",
+    "칸막이 벽": "Partition wall"
   },
   "notes": {
     "머리 방향": "Head direction",
@@ -63,7 +79,13 @@
     "빛이 다녀온 시간": "Light's round-trip time",
     "머리": "Head",
     "상자 자리": "Box position",
-    "색": "Colors"
+    "색": "Colors",
+    "지금 하는 일": "Doing now",
+    "지도에 얹은 자리": "Spots laid on the map",
+    "이번 자리에서 찍은 점": "Dots marked at this spot",
+    "그중 처음 본 벽의 점": "Of these, dots on walls seen for the first time",
+    "지도에 얹은 점": "Dots laid on the map",
+    "아직 모르는 벽": "Walls not known yet"
   },
   "phrases": {
     "ns(나노초)": "ns (nanoseconds)",
@@ -79,6 +101,24 @@
     "레이저가 아주 짧은 빛을 내고, 받는 렌즈가 벽에서 돌아온 빛을 모아 칩에 비춰요. 칩은 나간 때와 돌아온 때의 차이를 재요.": "The laser makes a very short flash of light, and the receiving lens gathers the light that comes back from the wall and shines it on the chip. The chip measures the difference between the time out and the time back.",
     "속이 보이게 머리 덮개와 받침 윗판(과 축 고리)을 치웠어요. 머리는 축 하나에 얹혀 돌아요.": "So you can see inside, the head cover and the top plate of the base (and the shaft ring) are removed. The head sits on one shaft and spins.",
     "빛은 1초에 ≈30만 km 를 가요. 다녀온 시간에 빛의 빠르기를 곱하고 둘로 나누면 거리예요. 1m 는 ≈6.7ns 걸려요.": "Light goes ≈300,000 km in 1 second. Multiply the round-trip time by the speed of light and divide by two, and you get the distance. It takes ≈6.7ns to go 1m and back.",
-    "빛이 다녀오는 시간은 10억분의 1초 단위라 눈으로 볼 수 없어요. 분홍 점선이 흘러가는 모습은 아주 느리게 그린 것이고, 판에 나간 때와 돌아온 때를 나란히 그렸어요.": "The time the light takes to go and come back is counted in billionths of a second, so you cannot see it. The pink dotted line is drawn flowing very slowly, and the time out and the time back are drawn side by side on the board."
+    "빛이 다녀오는 시간은 10억분의 1초 단위라 눈으로 볼 수 없어요. 분홍 점선이 흘러가는 모습은 아주 느리게 그린 것이고, 판에 나간 때와 돌아온 때를 나란히 그렸어요.": "The time the light takes to go and come back is counted in billionths of a second, so you cannot see it. The pink dotted line is drawn flowing very slowly, and the time out and the time back are drawn side by side on the board.",
+    "스캔자리 수는 「방 지도 그리기」 단계에서 보여요.": "You can see the scan spots in the “Drawing a room map” step.",
+    "다음 자리로 가는 중(바퀴가 돈 양을 세요)": "Going to the next spot (counting how much the wheels turn)",
+    "개": "dots",
+    "스캔 한 번은 「로봇에서 본 방향과 거리」일 뿐이에요. 로봇은 바퀴가 돈 양으로 얼마나 움직이고 돌았는지 짐작하고, 앞 스캔과 겹치는 벽 모양을 맞대어 자기 자리를 정확히 알아내요. 그 자리만큼 점을 옮기고 돌려 지도에 겹쳐 얹으면 방 모양이 드러나요.": "One scan is only “the directions and distances seen from the robot.” The robot guesses how far it moved and turned from how much its wheels turned. Then it fits the wall shapes that overlap with the earlier scans and finds its exact spot. If it moves and turns the dots by that much and lays them on the map, the shape of the room appears.",
+    "점 색은 잰 자리예요(빨강·주황·초록·파랑 차례). 지도의 큰 점은 그 자리에서 처음 본 벽, 작은 점은 앞 자리에서 이미 본 벽이에요. 흰 곳은 빛이 지나가 비어 있다고 안 곳, 회색은 아직 모르는 곳, 검은 선은 점을 이은 벽 선, 회색 작은 점은 지나온 길이에요. 떠 있는 점 묶음은 로봇 기준으로 잰 이번 스캔이에요.": "The dot color tells the spot where it was measured (red, orange, green, blue in order). On the map, big dots are walls seen for the first time from that spot, and small dots are walls already seen from an earlier spot. White areas are places known to be empty because the light passed through, gray is not known yet, black lines are wall lines that join the dots, and small gray dots are the path the robot took. The floating group of dots is this scan, measured from the robot’s point of view.",
+    "지도는 로봇이 자기 센서로 잰 점만으로 그려요. 방을 위에서 찍는 카메라는 없어요. 오른쪽 판은 로봇의 기억 속 지도를 꺼내 보인 것이에요.": "The robot draws the map only from the dots its own sensor measured. There is no camera taking pictures of the room from above. The board on the right shows the map in the robot’s memory.",
+    "실제 로봇은 다니면서 쉬지 않고 재고 맞추기를 되풀이해요. 이 모형은 네 자리에서 멈춰 잰 것만 지도에 넣도록 줄였어요. 더 알아보기: SLAM(지도 만들기와 자기 자리 찾기를 함께 하는 방법).": "A real robot keeps measuring and fitting without stopping while it moves. This model is simplified so that only what it measured while stopped at four spots goes on the map. To learn more: SLAM (a way of making a map and finding its own spot at the same time).",
+    "바퀴로 짐작한 자리는 미끄러짐 때문에 조금씩 어긋나요(지도의 로봇 표시가 살짝 비켜 있다가 맞대기로 고쳐져요). 로봇은 방에 견주어 크게, 바퀴는 보이게 몸통 옆으로 꺼내 그렸고, 한 바퀴에 120점만 찍었어요. 떠 있는 점 묶음이 지도 판 밖으로 나가는 부분은 그리지 않았어요.": "The spot guessed from the wheels drifts a little because the wheels slip (the robot mark on the map is slightly off, then gets fixed by fitting the walls). The robot is drawn big compared with the room, the wheels are drawn sticking out at the sides of the body so you can see them, and only 120 dots are marked in one turn. The parts of the floating group of dots that go outside the map board are not drawn.",
+    "멈춰서 한 바퀴 돌며 재는 중": "Stopped and measuring one full turn",
+    "로봇이 돈 만큼 점 묶음을 돌리는 중": "Turning the group of dots by as much as the robot turned",
+    "겹치는 벽 모양을 맞대어 자리를 고치는 중": "Fitting the overlapping wall shapes to fix its spot",
+    "가까운 점끼리 이어 벽 선을 긋는 중": "Joining nearby dots to draw wall lines",
+    "방 모양 완성": "Room shape finished",
+    "처음 자리로 돌아가는 중(지도를 지우고 다시 그려요)": "Going back to the first spot (the map is erased and drawn again)",
+    "첫 자리의 점을 지도의 기준으로 내려놓는 중": "Laying down the first spot’s dots as the base of the map",
+    "고른 자리에 멈춰 계속 돌며 재는 중": "Stopped at the chosen spot and measuring over and over",
+    "스캔자리 수를 고르면 그 자리까지 잰 지도를 보여 주고, 로봇은 마지막 자리에서 계속 돌며 재요.": "When you choose the number of scan spots, you see the map measured up to that spot, and the robot keeps spinning and measuring at the last spot.",
+    "상자를 옮기면 처음부터 그 자리에 있었던 것으로 보고 지도를 다시 그려요. 이 방에서는 상자가 막대 값의 절반만큼 옮겨져요(방이 좁아서).": "When you move the box, the map is drawn again as if the box had been there from the start. In this room the box moves half of the slider value (because the room is small)."
   }
 }

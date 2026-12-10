@@ -179,7 +179,8 @@ interface TagDef {
 
 export default function buildD132(): ModernModel {
   const g = new THREE.Group();
-  g.add(floorStand(4.4, 3.4));
+  const stand = floorStand(4.4, 3.4);
+  g.add(stand);
 
   // ───────────── 재질 ─────────────
   const matWall = paint(0xb8c9d6, { metalness: 0, roughness: 0.6 });
@@ -482,6 +483,253 @@ export default function buildD132(): ModernModel {
     wraps.push({ w, def });
   }
 
+  // 앞 세 단계의 부품(「방 지도 그리기」에서는 모두 숨기고 따로 그린 방과 지도 판을 보인다).
+  // 한 그룹으로 묶으면 검사가 방 전체를 한 상자로 잡으므로 낱낱이 숨긴다
+  const oldParts = g.children.filter((o) => o !== stand && o !== tagRoot);
+
+  // ═════════════ 방 지도 그리기: 칸막이로 나뉜 방(왼쪽) + 로봇이 그린 지도 판(오른쪽, 같은 크기) ═════════════
+  const SPOT_COL = [0xe8453c, 0xf08c1e, 0x2fae5a, 0x2f7fd8];
+  const SPOT_NAME = ['빨강', '주황', '초록', '파랑'];
+  const s3 = named(new THREE.Group(), 'roomMapG');
+  g.add(s3);
+  const room = named(new THREE.Group(), 'room2');
+  room.position.x = K.ROOM_CX;
+  s3.add(room);
+  const mapG = named(new THREE.Group(), 'map2');
+  mapG.position.x = K.MAP_CX;
+  s3.add(mapG);
+  {
+    const r = K.R2;
+    const T = r.wallT;
+    const add2 = (geo: THREE.BufferGeometry, mat: THREE.Material, name: string): THREE.Mesh => add(geo, mat, name, room);
+    add2(boxGeo(r.u0 - T, r.u1 + T, 0.18, r.wallY1, r.w0 - T, r.w0), matWall, 'room2WallBack');
+    add2(boxGeo(r.u1, r.u1 + T, 0.18, r.wallY1, r.w0, r.w1), matWall, 'room2WallRight');
+    // 앞 벽은 안쪽 면의 점이 보이게 빛 높이 바로 위에서 잘라 낮게(잘라 낸 윗면 살구색)
+    add2(boxGeo(r.u0 - T, r.u1 + T, 0.18, r.frontY1 - 0.004, r.w1, r.w1 + T), matWall, 'room2WallFront');
+    add2(boxGeo(r.u0 - T, r.u1 + T, r.frontY1 - 0.004, r.frontY1, r.w1, r.w1 + T), paint(0xf2c79b, { metalness: 0, roughness: 0.7 }), 'room2WallFrontCut');
+    add2(boxGeo(r.u0 - T, r.u0, 0.18, r.wallY1, r.w0, r.doorW0), matWall, 'room2WallLeftBack');
+    add2(boxGeo(r.u0 - T, r.u0, 0.18, r.wallY1, r.doorW1, r.w1), matWall, 'room2WallLeftFront');
+    add2(boxGeo(r.u0, r.partU1, 0.18, r.wallY1, r.partW0, r.partW1), paint(0x9fb3c4, { metalness: 0, roughness: 0.6 }), 'room2Partition');
+    const D = K.DRESSER;
+    add2(boxGeo(D.u0, D.u1, 0.18, D.y1, D.w0, D.w1), paint(0x9b6b43, { metalness: 0, roughness: 0.65 }), 'room2Dresser');
+    // 서랍 앞면의 손잡이 띠 둘(앞면 w1 에서 .004 내밂)
+    add2(merge([boxGeo(-0.06, 0.06, 0.225, 0.235, D.w1, D.w1 + 0.004), boxGeo(-0.06, 0.06, 0.295, 0.305, D.w1, D.w1 + 0.004)]), matSteel, 'room2DresserHandles');
+  }
+  const box2G = named(new THREE.Group(), 'box2G');
+  room.add(box2G);
+  {
+    const wc = (K.BOX2.w0 + K.BOX2.w1) / 2;
+    box2G.add(mk(boxGeo(-K.BOX2.hu, K.BOX2.hu, 0.18, K.BOX2.y1, K.BOX2.w0, K.BOX2.w1), matBox, 'box2'));
+    box2G.add(mk(boxGeo(-K.BOX2.hu, K.BOX2.hu, K.BOX2.y1, K.BOX2.y1 + 0.004, wc - 0.025, wc + 0.025), matTape, 'box2Tape'));
+  }
+  const push2 = makeArrow('box2Push', PURPLE);
+  room.add(push2.grp);
+  setArrowLen(push2, 0.22);
+
+  // 로봇 청소기: 낮은 원판 몸통 + 위에서 도는 거리 센서 머리 + 양옆 바퀴(보이게 몸통 옆으로 꺼내 그림)
+  const robotG = named(new THREE.Group(), 'robotG');
+  room.add(robotG);
+  const robotHead = named(new THREE.Group(), 'robotHeadG');
+  const wheelL = named(new THREE.Group(), 'wheelLeftG');
+  const wheelR = named(new THREE.Group(), 'wheelRightG');
+  {
+    const matBody = paint(0xe9edf0, { metalness: 0, roughness: 0.45 });
+    const matTop = paint(0xc3ccd4, { metalness: 0, roughness: 0.5 });
+    const matBump = paint(0x56606a, { metalness: 0, roughness: 0.6 });
+    const matTire = paint(0x222a31, { metalness: 0, roughness: 0.8 });
+    robotG.add(mk(cylGeo('y', K.ROBOT_R, 0.19, 0.245, 0, 0, 56), matBody, 'robotBody'));
+    robotG.add(mk(cylGeo('y', 0.105, 0.245, 0.25, 0, 0, 48), matTop, 'robotTop'));
+    // 앞 범퍼(앞쪽 ±60° 의 띠)
+    robotG.add(mk(prism(annularSector(K.ROBOT_R, K.ROBOT_R + 0.008, -60 * DEG, 60 * DEG), 0.2, 0.235), matBump, 'robotBumper'));
+    robotG.add(mk(new THREE.SphereGeometry(0.012, 12, 8).translate(0.09, 0.192, 0), matSteel, 'robotCaster'));
+    robotG.add(robotHead);
+    robotHead.position.y = 0;
+    robotHead.add(mk(cylGeo('y', K.RHEAD_R, 0.25, 0.29, 0, 0, 40), matShell, 'robotSensorHead'));
+    robotHead.add(mk(boxGeo(K.RHEAD_R - 0.004, K.RHEAD_R + 0.004, 0.26, 0.28, -0.014, 0.014), matEmit, 'robotSensorWindow'));
+    for (const [wg, side] of [
+      [wheelL, -1],
+      [wheelR, 1]
+    ] as const) {
+      wg.position.set(0, K.WHEEL_R + 0.18, side * K.WHEEL_B);
+      robotG.add(wg);
+      wg.add(mk(cylGeo('z', K.WHEEL_R, -0.01, 0.01, 0, 0, 28), matTire, side < 0 ? 'wheelLeft' : 'wheelRight'));
+      // 바퀴가 도는 것이 보이는 흰 살 하나(바깥 면)
+      const zf = side * 0.0105;
+      wg.add(mk(boxGeo(0, K.WHEEL_R - 0.004, -0.004, 0.004, Math.min(zf, zf + side * 0.002), Math.max(zf, zf + side * 0.002)), matWhite, side < 0 ? 'wheelLeftMark' : 'wheelRightMark'));
+    }
+  }
+  // 빛(방): 머리에서 닿은 자리까지, 문틈이면 방 밖으로 어둡게
+  const beam2G = named(new THREE.Group(), 'beam2G');
+  beam2G.position.y = K.R2_BEAM_Y;
+  room.add(beam2G);
+  const beam2 = unitBar(0.005, 0xff3b30, 1.0, 'beam2');
+  beam2.position.x = K.RHEAD_R;
+  const beam2Out = unitBar(0.005, 0xa8403a, 0.55, 'beam2Outside');
+  for (const b of [beam2, beam2Out]) setMM(b, { kind: 'flow' });
+  beam2G.add(beam2, beam2Out);
+  const spot2 = named(mesh(new THREE.CircleGeometry(0.022, 20), (() => {
+    const m = glow(0xff6a5e, 1.0);
+    m.side = THREE.DoubleSide;
+    return m;
+  })()), 'hitSpot2');
+  spot2.castShadow = false;
+  spot2.receiveShadow = false;
+  spot2.userData.noAO = true;
+  setMM(spot2, { kind: 'flow' });
+  room.add(spot2);
+
+  const mkDots = (name: string, n: number, r: number, parent: THREE.Object3D): THREE.InstancedMesh => {
+    const im = new THREE.InstancedMesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), n);
+    im.name = name;
+    im.castShadow = false;
+    im.receiveShadow = false;
+    im.frustumCulled = false;
+    im.userData.noAO = true;
+    setMM(im, { kind: 'flow' });
+    const c = new THREE.Color(0xffffff);
+    for (let i = 0; i < n; i++) im.setColorAt(i, c);
+    parent.add(im);
+    return im;
+  };
+  const spotColors = SPOT_COL.map((c) => new THREE.Color(c));
+  const roomDots = mkDots('roomScanDots', K.NRAY, 0.016, room);
+
+  // 지도 판: 회색 = 아직 모르는 곳, 흰 부채꼴 = 빛이 지나가 비어 있다고 안 곳, 점·벽 선·지나온 길·로봇 표시
+  const MAP_Y = 0.2;
+  {
+    const matMap = paint(0x7f8f9c, { metalness: 0, roughness: 0.8 });
+    const matMapFrame = paint(0x3a434c, { metalness: 0, roughness: 0.6 });
+    const BU = 0.98;
+    const BW = 1.43;
+    mapG.add(mk(boxGeo(-BU, BU, 0.18, MAP_Y, -BW, BW), matMap, 'mapBoard'));
+    mapG.add(
+      mk(
+        merge([
+          boxGeo(-BU - 0.03, BU + 0.03, 0.18, MAP_Y + 0.008, -BW - 0.03, -BW),
+          boxGeo(-BU - 0.03, BU + 0.03, 0.18, MAP_Y + 0.008, BW, BW + 0.03),
+          boxGeo(-BU - 0.03, -BU, 0.18, MAP_Y + 0.008, -BW, BW),
+          boxGeo(BU, BU + 0.03, 0.18, MAP_Y + 0.008, -BW, BW)
+        ]),
+        matMapFrame,
+        'mapFrame'
+      )
+    );
+  }
+  const fans: THREE.Mesh[] = [];
+  {
+    const matFree = paint(0xf4f6f8, { metalness: 0, roughness: 0.8 });
+    matFree.side = THREE.DoubleSide;
+    for (let k = 0; k < 4; k++) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array((K.NRAY + 1) * 3), 3));
+      const idx: number[] = [];
+      for (let j = 0; j < K.NRAY; j++) idx.push(0, 1 + j, 1 + ((j + 1) % K.NRAY));
+      geo.setIndex(idx);
+      geo.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array((K.NRAY + 1) * 3).map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+      const m = named(mesh(geo, matFree), `mapFree${k + 1}`);
+      m.castShadow = false;
+      m.receiveShadow = true;
+      m.userData.noAO = true;
+      m.frustumCulled = false;
+      setMM(m, { kind: 'flow' });
+      mapG.add(m);
+      fans.push(m);
+    }
+  }
+  const mapDots = mkDots('mapDots', 4 * K.NRAY, 0.017, mapG);
+  const liftDots = mkDots('liftScanDots', K.NRAY, 0.017, mapG);
+  const pathDots = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.009, 0.009, 0.003, 10), paint(0x5d6a75, { metalness: 0, roughness: 0.6 }), K.PATH_SAMPLES.length);
+  pathDots.name = 'mapPathDots';
+  pathDots.castShadow = false;
+  pathDots.receiveShadow = false;
+  pathDots.frustumCulled = false;
+  pathDots.userData.noAO = true;
+  setMM(pathDots, { kind: 'flow' });
+  mapG.add(pathDots);
+  const MAXRUN = 64;
+  // 벽 선은 점보다 조금 높게(y .205~.235) 그려, 점을 이어 덮는 모습이 보이게 한다
+  const lineBars = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.03, 0.022), paint(0x1f262d, { metalness: 0, roughness: 0.6 }), 2 * MAXRUN);
+  lineBars.name = 'mapWallLines';
+  lineBars.castShadow = false;
+  lineBars.receiveShadow = false;
+  lineBars.frustumCulled = false;
+  lineBars.userData.noAO = true;
+  setMM(lineBars, { kind: 'flow' });
+  mapG.add(lineBars);
+  /** 지도 위 로봇 표시(고리 + 앞 표시). 떠 있는 「이번 스캔」 묶음의 가운데에도 같은 표시를 둔다 */
+  const robotMark = (name: string, color: number): THREE.Group => {
+    const gg = named(new THREE.Group(), name);
+    const m = glow(color, 0.5);
+    const ring = mesh(ringY(0.1, 0.125, 0, 0.008, 40), m);
+    const nose = mesh(prism(shapeFrom([[0.13, 0], [0.07, 0.035], [0.07, -0.035]]), 0, 0.008), m);
+    for (const o of [ring, nose]) {
+      o.castShadow = false;
+      o.receiveShadow = false;
+      o.userData.noAO = true;
+      gg.add(o);
+    }
+    setMM(gg, { kind: 'flow' });
+    return gg;
+  };
+  const mapRobot = robotMark('mapRobotMark', 0x2f3a45);
+  mapG.add(mapRobot);
+  const liftRobot = robotMark('liftRobotMark', 0x6a4fc0);
+  mapG.add(liftRobot);
+
+  // 지시선 끝
+  const tipRobot = tipMesh('tipRobot2', robotHead, 0, 0.29, 0);
+  void tipRobot;
+  tipMesh('tipWheel2', wheelR, 0, 0, 0.011);
+  tipMesh('tipBox2', box2G, 0, K.BOX2.y1 + 0.004, (K.BOX2.w0 + K.BOX2.w1) / 2);
+  tipMesh('tipPart2', room, -0.35, K.R2.wallY1, (K.R2.partW0 + K.R2.partW1) / 2);
+  const tipLift = tipMesh('tipLift2', liftRobot, 0, 0.008, 0);
+  void tipLift;
+  const tipLine = tipMesh('tipLine2', mapG, 0, MAP_Y + 0.012, 0);
+
+  interface Tag3 {
+    text: string;
+    k: number;
+    pos: [number, number, number];
+    target: string | null;
+    dyn?: 'robot' | 'wheel' | 'box2' | 'lift' | 'line';
+  }
+  const TAGS3: Tag3[] = [
+    // 이 단계의 이름표는 모두 y .8 위에 둔다(앞 단계 부품 — 기둥 .75·상자 .62·벽 .60 — 보다 높게)
+    { text: '실제 방', k: 0.7, pos: [K.ROOM_CX, 0.85, -1.5], target: null },
+    { text: '로봇이 그린 지도', k: 0.7, pos: [K.MAP_CX, 0.85, -1.5], target: null },
+    { text: '로봇 청소기(도는 거리 센서)', k: 0.56, pos: [0, 0, 0], target: 'tipRobot2', dyn: 'robot' },
+    { text: '바퀴(돈 양을 셈)', k: 0.5, pos: [0, 0, 0], target: 'tipWheel2', dyn: 'wheel' },
+    { text: '칸막이 벽', k: 0.56, pos: [K.ROOM_CX - 0.35, 0.8, -0.13], target: 'tipPart2' },
+    { text: '가구 상자(손으로 옮김)', k: 0.54, pos: [0, 0, 0], target: 'tipBox2', dyn: 'box2' },
+    { text: '문틈', k: 0.54, pos: [K.ROOM_CX + K.R2.u0 - 0.06, 0.8, 0.95], target: null },
+    { text: '이번 스캔(로봇 기준 점)', k: 0.54, pos: [0, 0, 0], target: 'tipLift2', dyn: 'lift' },
+    { text: '벽 선(점을 이음)', k: 0.54, pos: [0, 0, 0], target: 'tipLine2', dyn: 'line' }
+  ];
+  const wraps3: { w: THREE.Group; def: Tag3 }[] = [];
+  for (const def of TAGS3) {
+    const w = new THREE.Group();
+    w.name = `tagWrap_3_${def.text}`;
+    const t = tag(def.text, v3(0, 0, 0));
+    w.add(def.target === null ? leaderTo(t, w) : leaderTo(t, def.target));
+    w.scale.set(def.k, def.k, 1);
+    w.position.set(def.pos[0], def.pos[1], def.pos[2]);
+    tagRoot.add(w);
+    wraps3.push({ w, def });
+  }
+
+  // 스캔 결과는 상자 자리마다 한 번 셈해 둔다
+  let sv: K.Survey = K.survey(K.BOX_X0);
+  const surveyFor = (bx: number): K.Survey => {
+    if (Math.abs(sv.bx - bx) > 1e-6) sv = K.survey(bx);
+    return sv;
+  };
+  const st2: K.State2 = K.state2(0);
+  /** apply 가 스스로 보이기를 정하는 앞 단계 묶음 */
+  const selfVis = new Set<THREE.Object3D>([timeG, topG, retG, spotG, push.grp]);
+  /** 손으로 고른 「스캔한 자리 수」(0 이면 자동) */
+  let spotN = 0;
+  let lineTipOk = false;
+
   // ───────────── 상태 ─────────────
   let tm = 0;
   let stage = 0;
@@ -543,6 +791,232 @@ export default function buildD132(): ModernModel {
   const Zaxis = new THREE.Vector3(0, 0, 1);
   const bo = { x: 0, z: 0, ang: 0 };
 
+  // ───────────── 방 지도 그리기 ─────────────
+  const M4b = new THREE.Matrix4();
+  const qY = new THREE.Quaternion();
+  const Yaxis = new THREE.Vector3(0, 1, 0);
+  const vS = new THREE.Vector3();
+  const vP = new THREE.Vector3();
+  const colNew = new THREE.Color();
+  const apply3 = (bx: number): void => {
+    const s = surveyFor(bx);
+    const st = spotN > 0 ? K.state2Manual(spotN, st2) : K.state2(tm, st2);
+    const ph = st.phase;
+    const u2 = K.box2U(bx);
+    box2G.position.x = u2;
+
+    // 로봇(참 자리)
+    robotG.position.set(st.p[0], 0, st.p[1]);
+    robotG.rotation.y = st.h;
+    const rel = K.head2Angle(tm);
+    robotHead.rotation.y = rel;
+    wheelL.rotation.z = -st.wl / K.WHEEL_R;
+    wheelR.rotation.z = -st.wr / K.WHEEL_R;
+
+    // 빛: 스캔하는 동안(손으로 고른 자리에서는 늘)
+    const scanning = spotN > 0 || ph.kind === 'scan';
+    beam2G.visible = scanning;
+    spot2.visible = false;
+    if (scanning) {
+      const th = st.h + rel;
+      const hit = K.rayRoom(st.p[0], st.p[1], th, s.segs);
+      beam2G.position.set(st.p[0], K.R2_BEAM_Y, st.p[1]);
+      beam2G.rotation.y = th;
+      beam2.scale.x = Math.max(0.01, hit.d - K.RHEAD_R);
+      beam2Out.visible = !hit.ok;
+      if (!hit.ok) {
+        beam2Out.position.x = hit.d;
+        beam2Out.scale.x = Math.max(0.01, hit.dBeam - hit.d);
+      } else {
+        const q = s.segs[hit.si]!;
+        spot2.visible = true;
+        spot2.position.set(hit.p[0] + q.n[0] * 0.004, K.R2_BEAM_Y, hit.p[1] + q.n[1] * 0.004);
+        spot2.rotation.y = Math.atan2(q.n[0], q.n[1]);
+      }
+    }
+
+    // 방의 점: 지금 자리의 스캔만(찍힌 것까지)
+    {
+      const k = st.cur;
+      const sc = k >= 0 ? s.scans[k]! : null;
+      const o = k >= 0 ? K.SPOTS[k]! : null;
+      for (let j = 0; j < K.NRAY; j++) {
+        if (sc === null || o === null || j >= st.fired || sc.ok[j] === 0) M4.makeScale(0, 0, 0);
+        else {
+          const th = K.SPOT_H[k]! + sc.rel[j]!;
+          const r = sc.d[j]! - K.DOT_IN;
+          M4.makeTranslation(o[0] + r * Math.cos(th), K.R2_BEAM_Y, o[1] - r * Math.sin(th));
+        }
+        roomDots.setMatrixAt(j, M4);
+        if (k >= 0) roomDots.setColorAt(j, spotColors[k]!);
+      }
+      roomDots.instanceMatrix.needsUpdate = true;
+      if (roomDots.instanceColor) roomDots.instanceColor.needsUpdate = true;
+    }
+
+    // 지도: 내려앉은 스캔의 점(새로 본 벽은 크게, 이미 본 벽은 작게)과 비어 있다고 안 곳(부채꼴)
+    const DOT_Y = MAP_Y + 0.016;
+    for (let k = 0; k < 4; k++) {
+      const sc = s.scans[k]!;
+      const o = K.SPOTS[k]!;
+      const on = k < st.landed;
+      const fan = fans[k]!;
+      fan.visible = on;
+      if (on) {
+        const pa = fan.geometry.getAttribute('position') as THREE.BufferAttribute;
+        const yF = MAP_Y + 0.0008 + 0.0004 * k;
+        pa.setXYZ(0, o[0], yF, o[1]);
+        for (let j = 0; j < K.NRAY; j++) {
+          const th = K.SPOT_H[k]! + sc.rel[j]!;
+          const r = sc.d[j]!;
+          pa.setXYZ(1 + j, o[0] + r * Math.cos(th), yF, o[1] - r * Math.sin(th));
+        }
+        pa.needsUpdate = true;
+        fan.geometry.computeBoundingSphere();
+      }
+      for (let j = 0; j < K.NRAY; j++) {
+        const i = k * K.NRAY + j;
+        if (!on || sc.ok[j] === 0) M4.makeScale(0, 0, 0);
+        else {
+          const th = K.SPOT_H[k]! + sc.rel[j]!;
+          const r = sc.d[j]! - K.DOT_IN;
+          const sz = sc.isNew[j] === 1 ? 1 : 0.6;
+          M4.makeScale(sz, sz, sz);
+          M4.setPosition(o[0] + r * Math.cos(th), DOT_Y, o[1] - r * Math.sin(th));
+        }
+        mapDots.setMatrixAt(i, M4);
+        mapDots.setColorAt(i, spotColors[k]!);
+      }
+    }
+    mapDots.instanceMatrix.needsUpdate = true;
+    if (mapDots.instanceColor) mapDots.instanceColor.needsUpdate = true;
+
+    // 떠 있는 「이번 스캔」: 로봇 기준(몸통 기준 각·거리)의 점을 자세 (lp, lh) 에 놓는다
+    liftDots.visible = st.lift;
+    liftRobot.visible = st.lift;
+    if (st.lift) {
+      const k = st.phase.k;
+      const sc = s.scans[k]!;
+      const y = DOT_Y + st.ly;
+      colNew.copy(spotColors[k]!);
+      for (let j = 0; j < K.NRAY; j++) {
+        // 지도 판 밖으로 나가는 점은 그리지 않는다(돌리는 동안 판 밖으로 삐져나와 어지럽지 않게)
+        const th = st.lh + sc.rel[j]!;
+        const r = sc.d[j]! - K.DOT_IN;
+        const pu = st.lp[0] + r * Math.cos(th);
+        const pw = st.lp[1] - r * Math.sin(th);
+        if (j >= st.fired || sc.ok[j] === 0 || Math.abs(pu) > 0.97 || Math.abs(pw) > 1.42) M4.makeScale(0, 0, 0);
+        else M4.makeTranslation(pu, y, pw);
+        liftDots.setMatrixAt(j, M4);
+        liftDots.setColorAt(j, colNew);
+      }
+      liftDots.instanceMatrix.needsUpdate = true;
+      if (liftDots.instanceColor) liftDots.instanceColor.needsUpdate = true;
+      liftRobot.position.set(st.lp[0], MAP_Y + 0.004 + st.ly, st.lp[1]);
+      liftRobot.rotation.y = st.lh;
+    }
+
+    // 지도 위 로봇 표시와 지나온 길(바퀴 어긋남이 남은 길은 짐작한 대로 조금 어긋나 그려진다)
+    mapRobot.visible = !st.lift; // 떠 있는 묶음이 있으면 그 가운데의 로봇 표시가 대신한다(내려앉으면 같은 자리에서 겹친다)
+    mapRobot.position.set(st.mp[0], MAP_Y + 0.004, st.mp[1]);
+    mapRobot.rotation.y = st.mh;
+    {
+      const e = K.ODO_ERR[st.errLeg]!;
+      const gPath = st.errLeg > 0 ? (ph.kind === 'drive' ? 1 : st.errG) : 0;
+      for (let i = 0; i < K.PATH_SAMPLES.length; i++) {
+        const sp = K.PATH_SAMPLES[i]!;
+        if (sp.s > st.s + 1e-6) M4.makeScale(0, 0, 0);
+        else {
+          let pu = sp.p[0];
+          let pw = sp.p[1];
+          if (st.errLeg > 0 && sp.leg === st.errLeg) {
+            pu += e[0] * sp.frac * gPath;
+            pw += e[1] * sp.frac * gPath;
+          }
+          M4.makeTranslation(pu, MAP_Y + 0.0035, pw);
+        }
+        pathDots.setMatrixAt(i, M4);
+      }
+      pathDots.instanceMatrix.needsUpdate = true;
+    }
+
+    // 벽 선: 다 그린 묶음 + 자라는 묶음(점을 이은 선이 시작점에서 끝점으로 뻗는다)
+    {
+      let n = 0;
+      lineTipOk = false;
+      let bestLen = 0;
+      const putRun = (r: K.Run, p: number, slot: number): void => {
+        const du = (r.b[0] - r.a[0]) * p;
+        const dw = (r.b[1] - r.a[1]) * p;
+        const len = Math.hypot(du, dw);
+        if (len < 1e-4) {
+          M4b.makeScale(0, 0, 0);
+        } else {
+          qY.setFromAxisAngle(Yaxis, Math.atan2(-dw, du));
+          vP.set(r.a[0] + du / 2, MAP_Y + 0.02, r.a[1] + dw / 2);
+          vS.set(len + 0.02, 1, 1);
+          M4b.compose(vP, qY, vS);
+        }
+        lineBars.setMatrixAt(slot, M4b);
+        // 지시선 끝: 앞 벽(선분 2)의 가장 긴 선 가운데
+        if (r.si === 2 && len > bestLen) {
+          bestLen = len;
+          tipLine.position.set(r.a[0] + du / 2, MAP_Y + 0.035, r.a[1] + dw / 2 + 0.011);
+          lineTipOk = true;
+        }
+      };
+      const full = st.linesFull >= 0 ? s.runs[st.linesFull]! : [];
+      for (let i = 0; i < MAXRUN; i++) {
+        if (i < full.length) putRun(full[i]!, 1, i);
+        else {
+          M4b.makeScale(0, 0, 0);
+          lineBars.setMatrixAt(i, M4b);
+        }
+        n++;
+      }
+      const grow = st.linesGrow >= 0 ? s.runs[st.linesGrow]! : [];
+      for (let i = 0; i < MAXRUN; i++) {
+        if (i < grow.length) putRun(grow[i]!, st.linesP, MAXRUN + i);
+        else {
+          M4b.makeScale(0, 0, 0);
+          lineBars.setMatrixAt(MAXRUN + i, M4b);
+        }
+      }
+      void n;
+      lineBars.instanceMatrix.needsUpdate = true;
+    }
+
+    // 상자를 미는 힘(보라): 옮기는 동안만
+    const showPush = moving && !stopped();
+    push2.grp.visible = showPush;
+    if (showPush) {
+      const pd = boxTo >= boxFrom ? 1 : -1;
+      push2.grp.position.set(u2 - pd * K.BOX2.hu, 0.27, (K.BOX2.w0 + K.BOX2.w1) / 2);
+      push2.grp.rotation.y = pd > 0 ? 0 : Math.PI;
+    }
+
+    // 이름표
+    const rx = K.ROOM_CX + st.p[0];
+    const rz = st.p[1];
+    for (const { w, def } of wraps3) {
+      let vis = true;
+      if (def.dyn === 'robot') {
+        w.position.set(rx - 0.05, 0.98, rz - 0.22);
+      } else if (def.dyn === 'wheel') {
+        w.position.set(rx + 0.12, 0.82, rz + 0.5);
+      } else if (def.dyn === 'box2') {
+        w.position.set(K.ROOM_CX + u2, 0.82, (K.BOX2.w0 + K.BOX2.w1) / 2 + 0.42);
+      } else if (def.dyn === 'lift') {
+        vis = st.lift;
+        w.position.set(K.MAP_CX + st.lp[0], MAP_Y + st.ly + 0.62, st.lp[1] - 0.05);
+      } else if (def.dyn === 'line') {
+        vis = lineTipOk && (ph.kind === 'lines' || ph.kind === 'done' || spotN > 0 || (ph.kind === 'turn' && ph.k === 4) || (ph.kind === 'drive' && ph.k === 4));
+        w.position.set(K.MAP_CX + 0.3, 0.8, 1.9);
+      }
+      w.visible = vis;
+    }
+  };
+
   const apply = (): void => {
     // 상자
     if (moving && mt - boxT0 >= MOVE_T) {
@@ -555,6 +1029,9 @@ export default function buildD132(): ModernModel {
     }
     const bx = boxNow();
     boxG.position.x = bx;
+    s3.visible = stage === 3;
+    if (stage === 3) apply3(bx);
+    for (const { w } of wraps3) if (stage !== 3) w.visible = false;
 
     const a = K.headAngle(tm);
     curA = a;
@@ -677,16 +1154,28 @@ export default function buildD132(): ModernModel {
       }
       w.visible = vis;
     }
+
+    // 「방 지도 그리기」에서는 앞 세 단계의 부품을 모두 숨긴다(위에서 보이기를 정하는 묶음 말고는 다른 단계에서 다시 보인다)
+    for (const o of oldParts) {
+      if (stage === 3) o.visible = false;
+      else if (!selfVis.has(o)) o.visible = true;
+    }
   };
 
   const setStage = (i: number): void => {
-    stage = Math.max(0, Math.min(2, Math.round(i)));
+    stage = Math.max(0, Math.min(3, Math.round(i)));
     apply();
   };
+  apply3(K.BOX_X0); // 「방 지도 그리기」 이름표·로봇 자리를 처음 자세로 놓아 둔다
   setStage(0);
 
   // ───────────── 조작 ─────────────
   const setControl = (id: string, v: number): void => {
+    if (id === 'spot') {
+      spotN = Math.round(K.clamp(v, 1, 4));
+      apply();
+      return;
+    }
     if (id !== 'box') return;
     const to = K.clamp(v, K.BOX_MIN, K.BOX_MAX);
     const now = boxNow();
@@ -711,7 +1200,59 @@ export default function buildD132(): ModernModel {
   };
 
   // ───────────── 화면 문구 ─────────────
+  const notes3 = (): MovementNote[] => {
+    const out: MovementNote[] = [];
+    const s = surveyFor(boxNow());
+    const st = spotN > 0 ? K.state2Manual(spotN, st2) : K.state2(tm, st2);
+    const ph = st.phase;
+    let doing: string;
+    if (spotN > 0) doing = '고른 자리에 멈춰 계속 돌며 재는 중';
+    else if (ph.kind === 'turn' || ph.kind === 'drive') doing = ph.k === 4 ? '처음 자리로 돌아가는 중(지도를 지우고 다시 그려요)' : '다음 자리로 가는 중(바퀴가 돈 양을 세요)';
+    else if (ph.kind === 'scan') doing = '멈춰서 한 바퀴 돌며 재는 중';
+    else if (ph.kind === 'merge') doing = ph.k === 0 ? '첫 자리의 점을 지도의 기준으로 내려놓는 중' : st.f < 0.5 ? '로봇이 돈 만큼 점 묶음을 돌리는 중' : '겹치는 벽 모양을 맞대어 자리를 고치는 중';
+    else if (ph.kind === 'lines') doing = '가까운 점끼리 이어 벽 선을 긋는 중';
+    else doing = '방 모양 완성';
+    out.push({ label: '지금 하는 일', value: doing });
+    out.push({ label: '지도에 얹은 자리', value: `${Math.min(4, st.landed)} / 4` });
+    let fired = 0;
+    let fresh = 0;
+    if (st.cur >= 0) {
+      const sc = s.scans[st.cur]!;
+      for (let j = 0; j < st.fired; j++) {
+        fired += sc.ok[j]!;
+        if (sc.ok[j] === 1) fresh += sc.isNew[j]!;
+      }
+    }
+    out.push({ label: '이번 자리에서 찍은 점', value: `${fired}개` });
+    out.push({ label: '그중 처음 본 벽의 점', value: `${fresh}개` });
+    let total = 0;
+    for (let k = 0; k < Math.min(4, st.landed); k++) total += s.scans[k]!.count;
+    out.push({ label: '지도에 얹은 점', value: `${total}개` });
+    const seen = st.landed > 0 ? s.seen[Math.min(4, st.landed) - 1]! : 0;
+    out.push({ label: '아직 모르는 벽', value: `${Math.round((1 - seen) * 100)}%` });
+    out.push({
+      label: '원리',
+      value:
+        '스캔 한 번은 「로봇에서 본 방향과 거리」일 뿐이에요. 로봇은 바퀴가 돈 양으로 얼마나 움직이고 돌았는지 짐작하고, 앞 스캔과 겹치는 벽 모양을 맞대어 자기 자리를 정확히 알아내요. 그 자리만큼 점을 옮기고 돌려 지도에 겹쳐 얹으면 방 모양이 드러나요.'
+    });
+    out.push({
+      label: '색',
+      value: `점 색은 잰 자리예요(${SPOT_NAME.join('·')} 차례). 지도의 큰 점은 그 자리에서 처음 본 벽, 작은 점은 앞 자리에서 이미 본 벽이에요. 흰 곳은 빛이 지나가 비어 있다고 안 곳, 회색은 아직 모르는 곳, 검은 선은 점을 이은 벽 선, 회색 작은 점은 지나온 길이에요. 떠 있는 점 묶음은 로봇 기준으로 잰 이번 스캔이에요.`
+    });
+    out.push({ label: '메모', value: '지도는 로봇이 자기 센서로 잰 점만으로 그려요. 방을 위에서 찍는 카메라는 없어요. 오른쪽 판은 로봇의 기억 속 지도를 꺼내 보인 것이에요.' });
+    out.push({ label: '메모', value: '실제 로봇은 다니면서 쉬지 않고 재고 맞추기를 되풀이해요. 이 모형은 네 자리에서 멈춰 잰 것만 지도에 넣도록 줄였어요. 더 알아보기: SLAM(지도 만들기와 자기 자리 찾기를 함께 하는 방법).' });
+    out.push({ label: '메모', value: '바퀴로 짐작한 자리는 미끄러짐 때문에 조금씩 어긋나요(지도의 로봇 표시가 살짝 비켜 있다가 맞대기로 고쳐져요). 로봇은 방에 견주어 크게, 바퀴는 보이게 몸통 옆으로 꺼내 그렸고, 한 바퀴에 120점만 찍었어요. 떠 있는 점 묶음이 지도 판 밖으로 나가는 부분은 그리지 않았어요.' });
+    if (spotN > 0) {
+      out.push({ label: '메모', value: '스캔자리 수를 고르면 그 자리까지 잰 지도를 보여 주고, 로봇은 마지막 자리에서 계속 돌며 재요.' });
+    }
+    if (Math.abs(boxNow() - K.BOX_X0) > 0.005 || manual) {
+      out.push({ label: '메모', value: '상자를 옮기면 처음부터 그 자리에 있었던 것으로 보고 지도를 다시 그려요. 이 방에서는 상자가 막대 값의 절반만큼 옮겨져요(방이 좁아서).' });
+    }
+    return out;
+  };
+
   const notes = (): MovementNote[] => {
+    if (stage === 3) return notes3();
     const out: MovementNote[] = [];
     const h = curHit;
     out.push({ label: '머리 방향', value: `${K.mod(curA / DEG, 360).toFixed(0)}°` });
@@ -743,6 +1284,9 @@ export default function buildD132(): ModernModel {
     } else if (Math.abs(boxNow() - K.BOX_X0) > 0.005 || manual) {
       out.push({ label: '메모', value: '상자를 옮기면 빛이 닿는 자리는 바로 바뀌고, 점 지도는 머리가 그 방향을 다시 지날 때 바뀌어요. 그래서 옛 자리의 점이 잠깐 남아요.' });
     }
+    if (spotN > 0) {
+      out.push({ label: '메모', value: '스캔자리 수는 「방 지도 그리기」 단계에서 보여요.' });
+    }
     return out;
   };
 
@@ -751,18 +1295,29 @@ export default function buildD132(): ModernModel {
     stages: [
       { id: 'map', label: '둘레 거리 지도', hint: '빨간 빛이 돌며 벽까지의 거리를 재어 점을 찍어요. 문틈에서는 빛이 돌아오지 않아 점이 없어요.', view: { pos: [0.0, 5.6, 2.0], target: [0.0, 0.3, -0.05] } },
       { id: 'inside', label: '머리 속', hint: '레이저가 빛을 내고, 아래의 받는 렌즈가 돌아온 빛을 받아요. 모터가 벨트로 머리를 돌려요.', view: { pos: [-0.42, 1.55, 1.08], target: [0.1, 0.36, 0.0] } },
-      { id: 'time', label: '다녀온 시간', hint: '판에서 나간 때와 돌아온 때의 간격을 보세요. 먼 벽일수록 간격이 길어요.', view: { pos: [0.2, 3.3, 3.5], target: [-0.4, 0.75, -0.4] } }
+      { id: 'time', label: '다녀온 시간', hint: '판에서 나간 때와 돌아온 때의 간격을 보세요. 먼 벽일수록 간격이 길어요.', view: { pos: [0.2, 3.3, 3.5], target: [-0.4, 0.75, -0.4] } },
+      { id: 'roommap', label: '방 지도 그리기', hint: '로봇이 네 자리에서 한 바퀴씩 재요. 로봇이 움직이고 돈 만큼 점을 옮기고 돌려 지도에 겹쳐 얹으면 방 모양이 드러나요.', view: { pos: [0.0, 5.1, 2.5], target: [0.0, 0.2, 0.12] } }
     ],
     setStage,
-    controls: [{ id: 'box', label: '상자 자리(왼쪽 −1.3 · 오른쪽 1.3)', min: K.BOX_MIN, max: K.BOX_MAX, step: 0.1, value: K.BOX_X0, unit: 'm' }],
+    controls: [
+      { id: 'box', label: '상자 자리(왼쪽 −1.3 · 오른쪽 1.3)', min: K.BOX_MIN, max: K.BOX_MAX, step: 0.1, value: K.BOX_X0, unit: 'm' },
+      { id: 'spot', label: '스캔자리 수(방 지도 그리기)', min: 1, max: 4, step: 1, value: 4, unit: '곳' }
+    ],
     presets: [
       { label: '왼쪽', values: { box: -1.0 } },
       { label: '가운데', values: { box: 0 } },
-      { label: '오른쪽', values: { box: 1.0 } }
+      { label: '오른쪽', values: { box: 1.0 } },
+      { label: '한 자리만', values: { spot: 1 } },
+      { label: '네 자리 모두', values: { spot: 4 } }
     ],
     setControl,
     resetControls(): void {
-      if (!manual || returning) return;
+      const hadSpot = spotN > 0;
+      spotN = 0;
+      if (!manual || returning) {
+        if (hadSpot) apply();
+        return;
+      }
       const now = boxNow();
       if (stopped() || Math.abs(now - K.BOX_X0) < 1e-4) {
         moving = false;
@@ -781,7 +1336,7 @@ export default function buildD132(): ModernModel {
       }
       apply();
     },
-    isManual: () => manual && !returning,
+    isManual: () => (manual && !returning) || spotN > 0,
     notes,
     update(dt: number, speed: number): void {
       lastSpeed = speed;
