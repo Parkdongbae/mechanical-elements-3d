@@ -11,9 +11,7 @@
       "Switch machine",
       "Locking wedge",
       "Two outer rails",
-      "Frog (split point)",
-      "Wing rail",
-      "Guard rail"
+      "Frog (split point)"
     ],
     "aka": "Turnout (railway switch), switch blade or point rail (pointed rail), frog or crossing (split point), guard rail (safety rail), wing rail",
     "why": "If each switch rail moved on its own, the two wheels could take different paths, which is dangerous. When the rails are joined by a bar and move together, one touches and the other leaves a gap. After they move all the way, they are locked so they cannot move while a train passes.",

@@ -9,12 +9,9 @@
       "Stair plate and front face",
       "Chain wheel",
       "Trailing wheel",
-      "Chain wheel rail",
-      "Trailing wheel rail",
       "Pulling chain",
       "Drive gear and motor",
-      "Comb plate",
-      "Handrail belt"
+      "Comb plate"
     ],
     "aka": "Escalator step, step chain (the chain that pulls the stairs), step roller (chain wheel), trailer roller (trailing wheel), comb (comb plate)",
     "why": "If only one pair of wheels is used, the stair easily tilts forward or back. If two pairs of wheels ride on different rails, the top face can be kept level even on the slope. At the end, the stair is flipped over along the rails so the same stair can be used again.",

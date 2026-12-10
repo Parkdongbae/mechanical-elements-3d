@@ -5,7 +5,7 @@
     "where": "A mechanical pencil in a pencil case",
     "principle": "A three-prong clamp grips the lead and moves forward. Then it slips out of its ring and opens, lets go of the lead and moves back, and grips a little farther back.",
     "easy": "When you push the knob, the clamp holding the lead and the ring move forward together. When the ring stops at the front stop, only the clamp goes on forward and springs open by its own elasticity. When you let go, the rubber at the tip holds the lead, and the spring brings the opened clamp back. When the ring touches the rear stop, it squeezes the clamp shut again and grips the lead a little farther back.",
-    "parts": ["Push knob", "Three-prong clamp", "Clamping ring", "Spring", "Tip rubber", "Lead", "Front stop and rear stop"],
+    "parts": ["Push knob", "Three-prong clamp", "Clamping ring", "Spring", "Lead", "Front stop and rear stop"],
     "aka": "Push-type mechanical pencil, chuck (the clamp that grips the lead), clamping ring, tip rubber that holds the lead",
     "why": "If the lead were always stuck to the clamp, the lead would be pulled back in when the clamp moves back. In this pencil the clamp moves back while open, and the tip rubber holds the lead in the meantime. So even short pushes on the knob can feed the lead out a little at a time.",
     "ask": [

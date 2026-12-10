@@ -11,9 +11,7 @@
       "Rear friction shoe",
       "Wheel cylinder",
       "Return spring",
-      "Shoe pivot",
-      "Fixed plate",
-      "Master cylinder"
+      "Fixed plate"
     ],
     "aka": "Drum brake, brake shoe (a friction piece that presses on the inside of the drum), wheel cylinder",
     "why": "When the shoes are inside the drum, the rubbing parts are covered by the drum. The turning drum can also drag the front shoe so it presses harder. A weak point is that heat stays inside more easily than with a disc brake.",

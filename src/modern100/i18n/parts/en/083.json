@@ -7,14 +7,11 @@
     "easy": "When you switch the breaker on, the contacts touch, and the spring is squeezed and held by the latch. If a short circuit makes a very big current flow, the electromagnet releases the latch right away. If the electricity is used a little too much for too long, the bimetal strip gets hot, bends, and releases the latch. When the spring pulls the contacts apart, the current stops.",
     "parts": [
       "Handle",
-      "Link bar",
       "Latch and trip bar",
       "Opening spring",
       "Electromagnet",
       "Bimetal strip",
-      "Moving contact",
-      "Fixed contact",
-      "Spark-splitting plates"
+      "Moving contact"
     ],
     "aka": "Wiring breaker, miniature circuit breaker (MCB), thermal-magnetic breaker, trip, trip-free (it trips even if you hold the handle), arc chute (the place where the spark is put out)",
     "why": "A very big current, like in a short circuit, must be cut quickly. If the breaker cut off every time a slightly big current flowed for a moment, electric appliances would be hard to use. So a fast electromagnet and a slow bimetal strip are used together.",

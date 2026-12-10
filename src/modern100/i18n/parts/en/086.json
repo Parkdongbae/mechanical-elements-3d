@@ -11,8 +11,7 @@
       "Rotating frame",
       "Heavy pieces and friction pads",
       "Pulling spring",
-      "Outer drum",
-      "Body belt"
+      "Outer drum"
     ],
     "aka": "Escape descender, governor (speed controller), centrifugal brake (a friction brake that opens outward as it speeds up), speed-up gears, simple descender",
     "why": "If you hold the rope by hand to control the speed, in an emergency you might grip too hard or too weakly. In this device, the friction grows by itself as the speed grows. The gears spin the pieces faster, so even a small device can pass a large friction force on to the rope.",

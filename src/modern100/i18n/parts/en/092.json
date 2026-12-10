@@ -6,8 +6,6 @@
     "principle": "When the magnetic force of a coil pulls the iron rod in the middle upward, the three prongs, which are joined to both the rod and the fixed housing, turn inward and close.",
     "easy": "There is a coil in the housing above the gripper. When current flows, the iron rod is pulled upward. The top of each prong is joined to the rod, and the middle of each prong is joined to a ring on the housing. So when the rod goes up, the three prongs turn inward. When the current is cut, the spring and the weight push the rod down and the prongs open.",
     "parts": [
-      "Left-right cart",
-      "Front-back frame",
       "Cord and winding wheel",
       "Electromagnet coil",
       "Iron rod in the middle",

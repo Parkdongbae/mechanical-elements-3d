@@ -11,8 +11,7 @@
       "Sealed plate and two magnets",
       "Reduction gear train",
       "Number wheels",
-      "Carry gear",
-      "Glass cover"
+      "Carry gear"
     ],
     "aka": "Water meter, tangential vane meter",
     "why": "You can measure the amount of water from the turning of the vane, without catching the water in a bucket one bit at a time. This model uses a sealed plate and magnets to keep the water apart from the gears, so no hole is needed for a shaft to pass through the plate. The gears turn many rotations into slowly moving numbers.",

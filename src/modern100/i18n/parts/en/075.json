@@ -10,12 +10,8 @@
       "Blade angle turning unit",
       "Head",
       "Head turning motor and big ring gear",
-      "Slow shaft",
       "Speed-up gear",
-      "Fast shaft",
-      "Generator",
-      "Wind vane and anemometer",
-      "Tower"
+      "Generator"
     ],
     "aka": "Horizontal-axis wind turbine, nacelle (the head), pitch (adjusting the blade angle), yaw (adjusting the direction of the head), feather (lining the blades up with the wind)",
     "why": "The strength and direction of the wind keep changing. Adjusting the blade angle keeps the power from going over a set limit even in strong wind, and lets the turbine stop safely in wind that is too strong. Using gears lets the generator spin fast, but some turbines turn a big generator directly without gears.",

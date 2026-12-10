@@ -11,8 +11,7 @@
       "Lower pin",
       "Upper pin",
       "Spring",
-      "Key",
-      "Catch arm"
+      "Key"
     ],
     "aka": "Pin tumbler lock, cylinder lock, plug (the turning inner cylinder), shear line (the edge of the inner cylinder)",
     "why": "If several pairs of pins are used and the lower pins have different lengths, each key can have a different pattern of ups and downs. When the key is pulled out, the springs push the pins back down so the inner cylinder cannot turn. It works without any electricity.",
