@@ -11,9 +11,7 @@
       "Rubber plug",
       "Valve plate",
       "Spring",
-      "Short-loop disc",
-      "Short loop",
-      "Pipe to the radiator"
+      "Short loop"
     ],
     "aka": "Thermostat (temperature control valve), wax-driven temperature regulator",
     "why": "If water always went to the radiator, a cold engine would take a long time to warm up. This valve sends the water around the short loop when cold and to the radiator when hot. Unlike a valve moved by electricity, it can follow the temperature with only wax and a spring.",

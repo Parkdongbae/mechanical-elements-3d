@@ -11,10 +11,7 @@
       "Control rods",
       "Blade angle rods",
       "Blade angle horns",
-      "Rotor blades",
-      "Center shaft",
-      "Scissor link",
-      "Anti-spin slot"
+      "Rotor blades"
     ],
     "aka": "Swashplate, cyclic pitch (changing the blade angle once every turn), collective pitch (changing the angle of all blades together)",
     "why": "Tilting the whole fast-spinning shaft would mean moving a big machine. A swashplate moves a small plate with control rods that do not spin, and this changes the angle of the spinning blades. The control rods do not have to circle around with the blades.",

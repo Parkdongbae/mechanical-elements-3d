@@ -6,14 +6,12 @@
     "principle": "An off-center wheel swings a wavy disc around inside a fixed ring of pins. There is one more pin than waves, so for each turn of the input the disc turns backward by one wave, and the output pins pass on only this slow turning.",
     "easy": "A wheel set off-center swings around a disc with petal-like waves. The ring around it has one more pin than the disc has waves, so when the input shaft turns once, the disc turns backward by one wave. Each hole has a radius bigger than the pin by the off-center distance. So even when the disc swings around, the pins follow inside the holes and pass only the slow turning to the output shaft.",
     "parts": [
-      "Input shaft",
       "Eccentric wheel",
       "Wavy disc",
       "Pin ring",
       "Ten fixed pins",
       "Six output pins",
-      "Output disc",
-      "Output shaft"
+      "Output disc"
     ],
     "aka": "Cycloidal gear, cycloidal drive",
     "why": "To slow down a lot with one pair of gears, you need a big gear. A cycloidal reducer swings a big disc around the shaft, so it can slow down a lot in a short length. The force is shared by the stiff waves and many pins, so it is also used in machines that move heavy loads.",

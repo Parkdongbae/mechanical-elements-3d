@@ -9,13 +9,9 @@
       "Big front fan",
       "Low-pressure compressor blades",
       "High-pressure compressor blades",
-      "Standing blades",
       "Combustion chamber",
       "High-pressure rear blades",
-      "Low-pressure rear blades",
-      "Inner shaft",
-      "Hollow outer shaft",
-      "Outer casing"
+      "Low-pressure rear blades"
     ],
     "aka": "Turbofan engine, fan (the big front fan), compressor, turbine (the rear blades turned by gas), low-pressure shaft, high-pressure shaft",
     "why": "Instead of burning all the air and shooting it out fast, the big fan speeds up a lot of air a little. This way the same thrust needs less fuel. Splitting the shaft in two lets the big front fan and the small high-pressure compressor blades turn at different speeds. This is a common design for airliner engines.",

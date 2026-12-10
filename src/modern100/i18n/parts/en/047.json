@@ -11,9 +11,7 @@
       "Connecting rod",
       "Head crossbar",
       "Contact strip",
-      "Pop-up spring",
-      "Insulating base",
-      "Wire"
+      "Pop-up spring"
     ],
     "aka": "Pantograph (current collector), single-arm pantograph, collector strip (contact strip), catenary (the wire above the train), return current path",
     "why": "A rod of fixed height cannot keep touching a wire whose height changes. A folding arm follows the wire height by the force of a spring. If the touching force is too small, the strip loses contact, and if it is too large, it can wear out fast. So touching with the right force is important.",

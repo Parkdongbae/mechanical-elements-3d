@@ -7,7 +7,6 @@
     "easy": "A seat belt normally unwinds and rewinds smoothly. When the car slows down suddenly, the steel ball inside tries to keep going forward. The ball climbs the slope of its dish and lifts the catch, and the catch stops the toothed wheel. While the belt unwinds a little more, a strong locking pawl comes out and locks the spool. Some belts also have another lock that works when the belt is suddenly pulled out fast.",
     "parts": [
       "Belt spool",
-      "Rewind spring",
       "Steel ball and dish",
       "Catch",
       "Toothed wheel",

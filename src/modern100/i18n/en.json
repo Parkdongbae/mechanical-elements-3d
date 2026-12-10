@@ -1015,7 +1015,6 @@
           "Three-prong clamp",
           "Clamping ring",
           "Spring",
-          "Tip rubber",
           "Lead",
           "Front stop and rear stop"
         ],
@@ -2426,8 +2425,7 @@
           "Ledge on the groove bottom",
           "Follower pin",
           "Pressing-plate spring",
-          "Return spring",
-          "Card"
+          "Return spring"
         ],
         "ask": [
           {
@@ -3126,9 +3124,7 @@
           "Rear friction shoe",
           "Wheel cylinder",
           "Return spring",
-          "Shoe pivot",
-          "Fixed plate",
-          "Master cylinder"
+          "Fixed plate"
         ],
         "ask": [
           {
@@ -3216,8 +3212,6 @@
           "Control unit",
           "Inlet valve",
           "Outlet valve",
-          "Return pump",
-          "Brake fluid collecting chamber",
           "Brake caliper and disc"
         ],
         "ask": [
@@ -3319,8 +3313,7 @@
           "Connecting shaft",
           "Shaft bearing",
           "Two snail-shaped housings",
-          "Intercooler",
-          "Engine"
+          "Intercooler"
         ],
         "ask": [
           {
@@ -3550,7 +3543,6 @@
         "why": "If the belt were always locked, it would be hard to pull it to fit your body or to move. Normally it unwinds and rewinds, and when the car slows down suddenly, it stops the belt from unwinding more. The small catch starts the lock, and the strong locking pawl takes the big force. Always wear your seat belt correctly.",
         "parts": [
           "Belt spool",
-          "Rewind spring",
           "Steel ball and dish",
           "Catch",
           "Toothed wheel",
@@ -3658,9 +3650,7 @@
           "Center pin",
           "Plug and rubber",
           "Spring",
-          "Outer rubber seal",
-          "Tire",
-          "Dust cap"
+          "Outer rubber seal"
         ],
         "ask": [
           {
@@ -3763,9 +3753,7 @@
           "Rubber plug",
           "Valve plate",
           "Spring",
-          "Short-loop disc",
-          "Short loop",
-          "Pipe to the radiator"
+          "Short loop"
         ],
         "ask": [
           {
@@ -3947,9 +3935,7 @@
           "Switch machine",
           "Locking wedge",
           "Two outer rails",
-          "Frog (split point)",
-          "Wing rail",
-          "Guard rail"
+          "Frog (split point)"
         ],
         "ask": [
           {
@@ -4039,9 +4025,7 @@
           "Connecting rod",
           "Head crossbar",
           "Contact strip",
-          "Pop-up spring",
-          "Insulating base",
-          "Wire"
+          "Pop-up spring"
         ],
         "ask": [
           {
@@ -4242,13 +4226,9 @@
           "Big front fan",
           "Low-pressure compressor blades",
           "High-pressure compressor blades",
-          "Standing blades",
           "Combustion chamber",
           "High-pressure rear blades",
-          "Low-pressure rear blades",
-          "Inner shaft",
-          "Hollow outer shaft",
-          "Outer casing"
+          "Low-pressure rear blades"
         ],
         "ask": [
           {
@@ -4347,10 +4327,7 @@
           "Control rods",
           "Blade angle rods",
           "Blade angle horns",
-          "Rotor blades",
-          "Center shaft",
-          "Scissor link",
-          "Anti-spin slot"
+          "Rotor blades"
         ],
         "ask": [
           {
@@ -4434,8 +4411,7 @@
           "Top air valve",
           "Bottom water hole",
           "Compressed air cylinder",
-          "Compressed air valve",
-          "Pressure hull"
+          "Compressed air valve"
         ],
         "ask": [
           {
@@ -4816,8 +4792,7 @@
           "Axial magnet",
           "Toothed electromagnet pole",
           "Two sets of coils",
-          "Shaft",
-          "Step pointer"
+          "Shaft"
         ],
         "ask": [
           {
@@ -4916,7 +4891,6 @@
           "Thin toothed cup",
           "Inner toothed ring",
           "Input shaft",
-          "Round cup bottom",
           "Output shaft"
         ],
         "ask": [
@@ -4987,14 +4961,12 @@
         "aka": "Cycloidal gear, cycloidal drive",
         "why": "To slow down a lot with one pair of gears, you need a big gear. A cycloidal reducer swings a big disc around the shaft, so it can slow down a lot in a short length. The force is shared by the stiff waves and many pins, so it is also used in machines that move heavy loads.",
         "parts": [
-          "Input shaft",
           "Eccentric wheel",
           "Wavy disc",
           "Pin ring",
           "Ten fixed pins",
           "Six output pins",
-          "Output disc",
-          "Output shaft"
+          "Output disc"
         ],
         "ask": [
           {
@@ -5367,7 +5339,6 @@
           "Lower toothed bar",
           "Left finger and right finger",
           "Rubber pad",
-          "Guide rail",
           "Motor"
         ],
         "ask": [
@@ -5462,8 +5433,7 @@
           "Narrow nozzle",
           "Suction chamber and suction pipe",
           "Mixing pipe and widening pipe",
-          "Air-in valve",
-          "Plate being lifted"
+          "Air-in valve"
         ],
         "ask": [
           {
@@ -5880,8 +5850,6 @@
         "parts": [
           "Plastic filament",
           "Toothed feed roller",
-          "Pressing wheel",
-          "Cooling tube",
           "Hot nozzle",
           "Left-right frame",
           "Front-back guide rail",
@@ -5970,8 +5938,7 @@
           "Steel balls",
           "Ball return tube",
           "Moving plate",
-          "Guide rail",
-          "Motor"
+          "Guide rail"
         ],
         "ask": [
           {
@@ -6062,9 +6029,7 @@
           "Directional valve and rod",
           "Electromagnet and spring",
           "Compressed air pipe",
-          "Exhaust hole",
-          "Exhaust adjust screw",
-          "Support cart"
+          "Exhaust hole"
         ],
         "ask": [
           {
@@ -6171,9 +6136,7 @@
           "Bucket",
           "Pair of big arm cylinders",
           "Elbow cylinder",
-          "Bucket cylinder",
-          "Lever and link",
-          "Oil pump, valves, oil tank and pipes"
+          "Bucket cylinder"
         ],
         "ask": [
           {
@@ -6285,7 +6248,6 @@
           "Drive sprocket",
           "Front guide wheel",
           "Lower support wheels",
-          "Upper support wheel",
           "Body and track frame",
           "Two motors"
         ],
@@ -6604,10 +6566,8 @@
           "Main conveyor",
           "Row of swivel wheels",
           "Swivel arms and bar frame",
-          "Swivel motor",
           "Motor rollers and drive belt",
           "Side conveyor",
-          "Box",
           "Reading sensor"
         ],
         "ask": [
@@ -6692,10 +6652,8 @@
           "Heated barrel and heaters",
           "Screw shaft",
           "Blocking ring",
-          "Nozzle",
           "Two mold halves",
-          "Ejector pins",
-          "Cooling water path"
+          "Ejector pins"
         ],
         "ask": [
           {
@@ -6793,12 +6751,8 @@
           "Blade angle turning unit",
           "Head",
           "Head turning motor and big ring gear",
-          "Slow shaft",
           "Speed-up gear",
-          "Fast shaft",
-          "Generator",
-          "Wind vane and anemometer",
-          "Tower"
+          "Generator"
         ],
         "ask": [
           {
@@ -6990,8 +6944,7 @@
           "Pressing spring",
           "Pressing washer and ball",
           "Ring gear and bumps",
-          "Planetary gear",
-          "Output shaft"
+          "Planetary gear"
         ],
         "ask": [
           {
@@ -7216,8 +7169,6 @@
           "Clamp",
           "Two doors",
           "Hanging rolling wheels",
-          "Upper rail",
-          "Lower guide",
           "Sensor"
         ],
         "ask": [
@@ -7309,7 +7260,6 @@
           "Counterweight",
           "Steel rope",
           "Motor and grooved wheel",
-          "Rope-spacing wheel",
           "Guide rail",
           "Brake"
         ],
@@ -7403,12 +7353,9 @@
           "Stair plate and front face",
           "Chain wheel",
           "Trailing wheel",
-          "Chain wheel rail",
-          "Trailing wheel rail",
           "Pulling chain",
           "Drive gear and motor",
-          "Comb plate",
-          "Handrail belt"
+          "Comb plate"
         ],
         "ask": [
           {
@@ -7493,8 +7440,7 @@
           "Lower pin",
           "Upper pin",
           "Spring",
-          "Key",
-          "Catch arm"
+          "Key"
         ],
         "ask": [
           {
@@ -7582,14 +7528,11 @@
         "why": "A very big current, like in a short circuit, must be cut quickly. If the breaker cut off every time a slightly big current flowed for a moment, electric appliances would be hard to use. So a fast electromagnet and a slow bimetal strip are used together.",
         "parts": [
           "Handle",
-          "Link bar",
           "Latch and trip bar",
           "Opening spring",
           "Electromagnet",
           "Bimetal strip",
-          "Moving contact",
-          "Fixed contact",
-          "Spark-splitting plates"
+          "Moving contact"
         ],
         "ask": [
           {
@@ -7693,10 +7636,7 @@
           "Safety pin",
           "Upper and lower handles",
           "Valve rod and plug",
-          "Closing spring",
-          "Inner tube",
-          "Hose and nozzle",
-          "Pressure gauge"
+          "Hose and nozzle"
         ],
         "ask": [
           {
@@ -7808,7 +7748,6 @@
           "Water pipe",
           "Stopper and rubber ring",
           "Glass tube and red liquid",
-          "Small air bubble",
           "Frame",
           "Tightening screw",
           "Water spreading plate"
@@ -7904,8 +7843,7 @@
           "Rotating frame",
           "Heavy pieces and friction pads",
           "Pulling spring",
-          "Outer drum",
-          "Body belt"
+          "Outer drum"
         ],
         "ask": [
           {
@@ -8185,8 +8123,7 @@
           "Sealed plate and two magnets",
           "Reduction gear train",
           "Number wheels",
-          "Carry gear",
-          "Glass cover"
+          "Carry gear"
         ],
         "ask": [
           {
@@ -8280,7 +8217,6 @@
           "Spiral wire",
           "Motor",
           "Shelf",
-          "Back divider",
           "Snack box",
           "Pickup bin",
           "Stop switch and bump"
@@ -8364,8 +8300,6 @@
         "parts": [
           "Capsule tank",
           "Disk with holes",
-          "Exit hole",
-          "Blocking plate",
           "Handle",
           "Small gear and the teeth around the disk",
           "Coin latch",
@@ -8508,8 +8442,6 @@
         "aka": "Gripper of a crane game, solenoid (a device that moves iron with a coil), plunger (the moving iron rod), link",
         "why": "If you put a motor on each prong, there are many parts and it can be hard to move three prongs together. With one rod and three rings, one coil can close all three prongs together. The coiled wire carries current to the moving gripper.",
         "parts": [
-          "Left-right cart",
-          "Front-back frame",
           "Cord and winding wheel",
           "Electromagnet coil",
           "Iron rod in the middle",
@@ -8618,7 +8550,6 @@
           "Control stick",
           "Left-right slotted frame",
           "Front-back slotted frame",
-          "Pin joining the stick",
           "Two angle-measuring parts",
           "Round plate and floor plate",
           "Center-return spring"

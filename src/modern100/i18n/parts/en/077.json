@@ -11,8 +11,7 @@
       "Pressing spring",
       "Pressing washer and ball",
       "Ring gear and bumps",
-      "Planetary gear",
-      "Output shaft"
+      "Planetary gear"
     ],
     "aka": "Torque clutch, force-limiting clutch, planetary gear (a device that lets the ring gear go and slip)",
     "why": "If you tighten a screw by hand feel alone, you may turn too hard and ruin the screw or the wood. With a torque ring, the ring gear slips at the set force. So you can start by testing a low number that suits the screw.",

@@ -11,9 +11,7 @@
       "Directional valve and rod",
       "Electromagnet and spring",
       "Compressed air pipe",
-      "Exhaust hole",
-      "Exhaust adjust screw",
-      "Support cart"
+      "Exhaust hole"
     ],
     "aka": "Pneumatic cylinder (air cylinder), double-acting cylinder (a cylinder that moves both ways), 5-port 2-position spool valve, solenoid valve, meter-out (a way of controlling the exhaust)",
     "why": "An air cylinder has a simple structure, and it makes straight motion by switching where the air goes in. Many devices can also share the air from one compressor. Air changes its volume a lot when it is squeezed, so another device may be needed to stop exactly at a middle position you want.",

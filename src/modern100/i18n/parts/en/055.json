@@ -11,8 +11,7 @@
       "Axial magnet",
       "Toothed electromagnet pole",
       "Two sets of coils",
-      "Shaft",
-      "Step pointer"
+      "Shaft"
     ],
     "aka": "Stepping motor, step motor (here, a hybrid stepper motor that has a permanent magnet inside)",
     "why": "With an ordinary motor, you need a part that measures the angle to stop at a set angle. A stepper motor can reach an angle just by counting signals, so the machine can be simple. But if it misses steps because of a heavy load, a machine that does not measure position cannot know it.",

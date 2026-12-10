@@ -11,8 +11,7 @@
       "Top air valve",
       "Bottom water hole",
       "Compressed air cylinder",
-      "Compressed air valve",
-      "Pressure hull"
+      "Compressed air valve"
     ],
     "aka": "Ballast tank, main ballast tank, pressure hull (the shell that withstands pressure), trim tank (a small tank for fine weight adjustment)",
     "why": "Weight that you drop, like an iron block, has to be loaded again on a ship before it can be used again. A ballast tank uses the seawater around it, so the submarine can get heavier and lighter again and again. It is good for controlling the forces both when floating on the surface and when underwater.",
