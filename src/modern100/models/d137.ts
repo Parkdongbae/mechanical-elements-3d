@@ -2,7 +2,8 @@
 // 설계표 docs/modern100-sheets/137.md · 식은 kit/k137.ts. 자동 움직임은 시각 t 만의 닫힌 식(T = 16 초).
 // 척 묶음 chuck: position (−1.40, 1.70, 0), rotation.y = π/2 (로컬 +z = 세계 +x, 로컬 +x = 세계 −z, 로컬 y = 세계 y). 부품은 모두 척 로컬 좌표.
 // 조작(핸들 돌린 바퀴)은 모든 단계에서 되고, 정지 중에도 바로 바뀐다(마지막 update 뒤 250ms 면 정지).
-// 2단계(자른 그림)는 재질 셰이더에서 세계 z > 0 쪽을 버리고, 잘린 곳에 드러난 뒷면을 살구색으로 칠한다(렌더러의 클리핑 평면 대신).
+// 2단계(자른 그림)는 재질 셰이더에서 세계 z > 0 쪽을 버리고(렌더러의 클리핑 평면 대신), 부품마다 삼각형을 평면 z = 0 으로 잘라 얻은 단면 고리를 메운
+// 단면 뚜껑을 그 부품의 자식으로 얹는다(부품 로컬에서 평면이 바뀔 때마다 다시 만들므로 판이 돌고 발이 움직이면 단면도 따라 바뀐다).
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
 import { floorStand, leaderTo, setMM, tag } from '../../mm507/kit';
@@ -79,19 +80,79 @@ const lineSub = (a: V2, b: V2, n: number): V2[] => {
  * 반지름 방향(각 a)으로 뻗는 조각: 윤곽 (t, z) 을 안쪽 면 uStart(t) 에서 바깥쪽 면 uEnd(t) 까지 쓸어 만든다(양 끝 면이 둥근 테를 따르도록 꼭짓점을 옮긴다).
  */
 function radialPiece(outline: V2[], a: number, uStart: (t: number) => number, uEnd: (t: number) => number): THREE.BufferGeometry {
-  const g = new THREE.ExtrudeGeometry(shapeFrom(outline), { depth: 1, bevelEnabled: false, steps: 1, curveSegments: 4 });
-  const pos = g.getAttribute('position') as THREE.BufferAttribute;
+  const ex = new THREE.ExtrudeGeometry(shapeFrom(outline), { depth: 1, bevelEnabled: false, steps: 1, curveSegments: 4 });
+  const src = ex.index !== null ? ex.toNonIndexed() : ex;
+  const sp = src.getAttribute('position') as THREE.BufferAttribute;
+  // 끝면(둥근 테를 따르는 면)의 삼각형이 t 로 길면 현이 테 안쪽으로 파고든다(2026-12-10: 판 테와 겹침) → t 폭 .02 넘는 모서리를 반으로 나눈다.
+  // 나눔 여부는 모서리 양 끝만으로 정하므로 이웃 삼각형도 같은 점에서 나뉘어 틈이 생기지 않는다.
+  const tris: number[] = [];
+  type Q = [number, number, number];
+  const mid = (p: Q, q: Q): Q => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2];
+  const long = (p: Q, q: Q): boolean => Math.abs(p[0] - q[0]) > 0.02;
+  const split = (A: Q, B: Q, C: Q, depth: number): void => {
+    const l0 = long(A, B) && depth < 8;
+    const l1 = long(B, C) && depth < 8;
+    const l2 = long(C, A) && depth < 8;
+    const d = depth + 1;
+    if (!l0 && !l1 && !l2) tris.push(...A, ...B, ...C);
+    else if (l0 && l1 && l2) {
+      const m0 = mid(A, B);
+      const m1 = mid(B, C);
+      const m2 = mid(C, A);
+      split(A, m0, m2, d);
+      split(m0, B, m1, d);
+      split(m2, m1, C, d);
+      split(m0, m1, m2, d);
+    } else if (l0 && l1) {
+      const m0 = mid(A, B);
+      const m1 = mid(B, C);
+      split(m0, B, m1, d);
+      split(A, m0, m1, d);
+      split(A, m1, C, d);
+    } else if (l1 && l2) {
+      const m1 = mid(B, C);
+      const m2 = mid(C, A);
+      split(m2, m1, C, d);
+      split(B, m1, m2, d);
+      split(B, m2, A, d);
+    } else if (l2 && l0) {
+      const m2 = mid(C, A);
+      const m0 = mid(A, B);
+      split(m0, m2, A, d);
+      split(C, m2, m0, d);
+      split(C, m0, B, d);
+    } else if (l0) {
+      const m0 = mid(A, B);
+      split(A, m0, C, d);
+      split(m0, B, C, d);
+    } else if (l1) {
+      const m1 = mid(B, C);
+      split(B, m1, A, d);
+      split(m1, C, A, d);
+    } else {
+      const m2 = mid(C, A);
+      split(C, m2, B, d);
+      split(m2, A, B, d);
+    }
+  };
+  const P = (i: number): Q => [sp.getX(i), sp.getY(i), sp.getZ(i)];
+  for (let i = 0; i + 2 < sp.count; i += 3) split(P(i), P(i + 1), P(i + 2), 0);
+  if (src !== ex) src.dispose();
+  ex.dispose();
   const ca = Math.cos(a);
   const sa = Math.sin(a);
-  for (let i = 0; i < pos.count; i++) {
-    const t = pos.getX(i);
-    const z = pos.getY(i);
-    const s = pos.getZ(i);
+  const out = new Float32Array(tris.length);
+  for (let i = 0; i < tris.length; i += 3) {
+    const t = tris[i]!;
+    const z = tris[i + 1]!;
+    const s = tris[i + 2]!;
     const u = uStart(t) * (1 - s) + uEnd(t) * s;
-    pos.setXYZ(i, u * ca - t * sa, u * sa + t * ca, z);
+    out[i] = u * ca - t * sa;
+    out[i + 1] = u * sa + t * ca;
+    out[i + 2] = z;
   }
-  pos.needsUpdate = true;
-  g.deleteAttribute('uv');
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(out, 3));
   return creased(g, 34);
 }
 
@@ -175,6 +236,147 @@ function tipMesh(name: string, parent: THREE.Object3D, x: number, y: number, z: 
   m.receiveShadow = false;
   parent.add(m);
   return m;
+}
+
+// ───────────── 평면으로 자른 면(단면 뚜껑) ─────────────
+/** 입체 하나의 삼각형(비인덱스 위치 배열) + 감싸는 구(빨리 거르기용) */
+interface Soup {
+  p: Float32Array;
+  c: [number, number, number];
+  r: number;
+}
+
+function soupOf(geo: THREE.BufferGeometry): Soup {
+  const g = geo.index !== null ? geo.toNonIndexed() : geo;
+  const p = Float32Array.from((g.getAttribute('position') as THREE.BufferAttribute).array as ArrayLike<number>);
+  if (g !== geo) g.dispose();
+  let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+  for (let i = 0; i < p.length; i += 3) {
+    x0 = Math.min(x0, p[i]!); x1 = Math.max(x1, p[i]!);
+    y0 = Math.min(y0, p[i + 1]!); y1 = Math.max(y1, p[i + 1]!);
+    z0 = Math.min(z0, p[i + 2]!); z1 = Math.max(z1, p[i + 2]!);
+  }
+  const c: [number, number, number] = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2];
+  return { p, c, r: Math.hypot(x1 - c[0], y1 - c[1], z1 - c[2]) + 1e-4 };
+}
+
+/**
+ * 닫힌 입체(soup) 하나를 평면 n·p = c0 로 잘라, 잘린 곳의 단면을 평면 위 삼각형으로 out 에 더한다(앞면이 +n 쪽).
+ * 남기는 쪽은 n·p ≤ c0. 이웃 삼각형이 같은 모서리에서 똑같은 점을 내도록 모서리 양 끝을 정해진 차례로 놓고 교점을 구한다.
+ */
+function capSoup(s: Soup, n: P3, c0: number, ax: P3, ay: P3, out: number[]): void {
+  if (Math.abs(dot3(n, s.c) - c0) > s.r) return;
+  const p = s.p;
+  const segs: number[] = [];
+  const vs = [0, 0, 0];
+  for (let i = 0; i < p.length; i += 9) {
+    for (let k = 0; k < 3; k++) {
+      // 평면 위에 놓인 점(sin π 같은 1e-17 찌꺼기)은 정확히 0 으로 — 부호가 제멋대로면 교점이 모서리 엉뚱한 곳에 생겨 고리가 끊긴다
+      const v = n[0] * p[i + 3 * k]! + n[1] * p[i + 3 * k + 1]! + n[2] * p[i + 3 * k + 2]! - c0;
+      vs[k] = Math.abs(v) < 1e-7 ? 0 : v;
+    }
+    const hit: number[] = [];
+    for (let k = 0; k < 3; k++) {
+      const a = k;
+      const b = (k + 1) % 3;
+      if (vs[a]! <= 0 === vs[b]! <= 0) continue;
+      const ia = i + 3 * a;
+      const ib = i + 3 * b;
+      // 정해진 차례: 위치를 사전 순으로
+      let lo = ia;
+      let hi = ib;
+      if (p[ia]! > p[ib]! || (p[ia] === p[ib] && (p[ia + 1]! > p[ib + 1]! || (p[ia + 1] === p[ib + 1] && p[ia + 2]! > p[ib + 2]!)))) {
+        lo = ib;
+        hi = ia;
+      }
+      const dl = lo === ia ? vs[a]! : vs[b]!;
+      const dh = lo === ia ? vs[b]! : vs[a]!;
+      const t = dl / (dl - dh);
+      const qx = p[lo]! + (p[hi]! - p[lo]!) * t;
+      const qy = p[lo + 1]! + (p[hi + 1]! - p[lo + 1]!) * t;
+      const qz = p[lo + 2]! + (p[hi + 2]! - p[lo + 2]!) * t;
+      hit.push(qx * ax[0] + qy * ax[1] + qz * ax[2], qx * ay[0] + qy * ay[1] + qz * ay[2]);
+    }
+    if (hit.length === 4 && (Math.abs(hit[0]! - hit[2]!) > 1e-9 || Math.abs(hit[1]! - hit[3]!) > 1e-9)) segs.push(hit[0]!, hit[1]!, hit[2]!, hit[3]!);
+  }
+  const ns = segs.length / 4;
+  if (ns < 3) return;
+  // 선분을 이어 고리로
+  const key = (x: number, y: number): string => `${Math.round(x * 2e5)}|${Math.round(y * 2e5)}`;
+  const adj = new Map<string, number[]>();
+  for (let i = 0; i < ns; i++) {
+    for (const e of [0, 2]) {
+      const k = key(segs[4 * i + e]!, segs[4 * i + e + 1]!);
+      const l = adj.get(k);
+      if (l) l.push(i);
+      else adj.set(k, [i]);
+    }
+  }
+  const used = new Uint8Array(ns);
+  const loops: THREE.Vector2[][] = [];
+  for (let i = 0; i < ns; i++) {
+    if (used[i] === 1) continue;
+    used[i] = 1;
+    const startKey = key(segs[4 * i]!, segs[4 * i + 1]!);
+    const ring: THREE.Vector2[] = [new THREE.Vector2(segs[4 * i]!, segs[4 * i + 1]!)];
+    let cx = segs[4 * i + 2]!;
+    let cy = segs[4 * i + 3]!;
+    let cur = key(cx, cy);
+    let closed = false;
+    while (ring.length < 100000) {
+      if (cur === startKey) {
+        closed = true;
+        break;
+      }
+      ring.push(new THREE.Vector2(cx, cy));
+      const next = (adj.get(cur) ?? []).find((j) => used[j] === 0);
+      if (next === undefined) break;
+      used[next] = 1;
+      const ka = key(segs[4 * next]!, segs[4 * next + 1]!);
+      if (ka === cur) {
+        cx = segs[4 * next + 2]!;
+        cy = segs[4 * next + 3]!;
+      } else {
+        cx = segs[4 * next]!;
+        cy = segs[4 * next + 1]!;
+      }
+      cur = key(cx, cy);
+    }
+    if (closed && ring.length >= 3 && Math.abs(THREE.ShapeUtils.area(ring)) > 1e-10) loops.push(ring);
+  }
+  // 바깥 고리와 구멍 고리 나누기(감싸는 고리 수가 짝수면 바깥)
+  const inside = (q: THREE.Vector2, poly: THREE.Vector2[]): boolean => {
+    let ins = false;
+    for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
+      const pa = poly[a]!;
+      const pb = poly[b]!;
+      if (pa.y > q.y !== pb.y > q.y && q.x < ((pb.x - pa.x) * (q.y - pa.y)) / (pb.y - pa.y) + pa.x) ins = !ins;
+    }
+    return ins;
+  };
+  const area = loops.map((l) => Math.abs(THREE.ShapeUtils.area(l)));
+  const depth = loops.map((l, i) => loops.reduce((m, o, j) => (j !== i && inside(l[0]!, o) ? m + 1 : m), 0));
+  loops.forEach((outer, i) => {
+    if (depth[i]! % 2 !== 0) return;
+    const holes = loops.filter((h, j) => {
+      if (depth[j] !== depth[i]! + 1 || !inside(h[0]!, outer)) return false;
+      return loops.every((o2, k) => k === i || depth[k] !== depth[i] || !inside(h[0]!, o2) || area[k]! >= area[i]!);
+    });
+    const faces = THREE.ShapeUtils.triangulateShape(outer, holes);
+    const all = [...outer, ...holes.flat()];
+    for (const f of faces) {
+      const a = all[f[0]!]!;
+      let b = all[f[1]!]!;
+      let cc = all[f[2]!]!;
+      // ax × ay = n 이므로 2D 넓이가 양이면 +n 쪽을 본다
+      if ((b.x - a.x) * (cc.y - a.y) - (b.y - a.y) * (cc.x - a.x) < 0) {
+        const tmp = b;
+        b = cc;
+        cc = tmp;
+      }
+      for (const q of [a, b, cc]) out.push(n[0] * c0 + ax[0] * q.x + ay[0] * q.y, n[1] * c0 + ax[1] * q.x + ay[1] * q.y, n[2] * c0 + ax[2] * q.x + ay[2] * q.y);
+    }
+  });
 }
 
 // ───────────── 화살표 ─────────────
@@ -280,23 +482,40 @@ export default function buildD137(): ModernModel {
   // ───────────── 재질 (2단계 자름용 셰이더를 붙인다) ─────────────
   const cutU = { value: 0 };
   const cutMeshes: THREE.Mesh[] = [];
-  // cutMix: 잘린 면에 부품 색을 섞는 비율. 몸통·주축대·일감은 살구색(.28), 판·발·피니언·핸들은 제 색을 밝게(.8) — 산과 이, 판 기어와 피니언이 서로 구별되게
+  /** 자른 단계의 단면 뚜껑: 부품마다 하나, 부품의 자식이라 부품과 함께 움직이고, 부품 로컬에서 평면이 바뀔 때만 다시 만든다 */
+  interface CutCap {
+    part: THREE.Mesh;
+    soups: Soup[];
+    cap: THREE.Mesh;
+    key: string;
+  }
+  const caps: CutCap[] = [];
+  const capMats = new Map<THREE.Material, THREE.MeshBasicMaterial>();
+  // cutMix: 단면 색에 부품 색을 섞는 비율. 몸통·주축대·일감은 살구색(.28), 판·발·피니언·핸들은 제 색을 밝게(.9) — 산과 이, 판 기어와 피니언이 서로 구별되게
   const paintCut = (color: number, o?: { metalness?: number; roughness?: number }, cutMix = 0.28): THREE.MeshPhysicalMaterial => {
     const m = paint(color, o);
     m.side = THREE.DoubleSide;
-    const mixU = { value: cutMix };
     m.onBeforeCompile = (sh): void => {
       sh.uniforms.uCut = cutU;
-      sh.uniforms.uCutMix = mixU;
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      // 잘린 곳의 속(뒷면)은 단면 뚜껑이 가린다. 혹시 보이면 단면으로 착각하지 않게 어두운 속 색
       sh.fragmentShader = sh.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nuniform float uCut;\nuniform float uCutMix;')
+        .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nuniform float uCut;')
         .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (uCut > 0.5 && vWPos.z > 0.0) discard;')
-        .replace('#include <opaque_fragment>', 'if (uCut > 0.5 && !gl_FrontFacing) outgoingLight = mix(vec3(0.90, 0.60, 0.36), mix(diffuseColor.rgb, vec3(1.0), 0.12), uCutMix);\n#include <opaque_fragment>');
+        .replace('#include <opaque_fragment>', 'if (uCut > 0.5 && !gl_FrontFacing) outgoingLight = diffuseColor.rgb * 0.22;\n#include <opaque_fragment>');
     };
     m.customProgramCacheKey = (): string => 'md137cut';
+    // 단면 뚜껑 재질: 지금까지의 단면 색 규칙 그대로(살구색과 부품 색을 cutMix 로 섞음)
+    const pc = new THREE.Color(color).lerp(new THREE.Color(1, 1, 1), 0.12);
+    const cc = new THREE.Color(0.9, 0.6, 0.36).lerp(pc, cutMix);
+    // 빛을 받지 않는 단색(예전 단면 칠과 같은 밝기) — 한 평면 위에서 얼룩 없이 고른 색
+    const capM = new THREE.MeshBasicMaterial({ color: cc, side: THREE.FrontSide });
+    capM.polygonOffset = true;
+    capM.polygonOffsetFactor = -2;
+    capM.polygonOffsetUnits = -2;
+    capMats.set(m, capM);
     return m;
   };
   const matHead = paintCut(0xd8d2c0, { roughness: 0.55 });
@@ -309,11 +528,65 @@ export default function buildD137(): ModernModel {
   const matBar = paintCut(0xc9a25a, { metalness: 0.5, roughness: 0.3 });
   const matKey = paintCut(0x4d5a64, undefined, 0.9);
   const matDot = paintCut(0x27313a);
-  const reg = (m: THREE.Mesh, parent: THREE.Object3D, name: string): THREE.Mesh => {
+  // 주축 코는 주축대 옆면에 .005 묻혀 있어 두 단면이 그만큼 겹친다 — 주축대 단면을 한 칸 뒤로 물려 깜박이지 않게
+  capMats.get(matHead)!.polygonOffsetFactor = -1;
+  capMats.get(matHead)!.polygonOffsetUnits = -1;
+  /** 부품 등록: soups 는 합치기 전 낱낱의 닫힌 입체(겹친 조각끼리 단면이 엉키지 않게 조각마다 따로 자른다) */
+  const reg = (m: THREE.Mesh, parent: THREE.Object3D, name: string, soups?: Soup[]): THREE.Mesh => {
     named(m, name);
     parent.add(m);
     cutMeshes.push(m);
+    const cap = named(new THREE.Mesh(new THREE.BufferGeometry(), capMats.get(m.material as THREE.Material)!), `${name}Section`);
+    cap.castShadow = false;
+    cap.receiveShadow = false;
+    cap.userData.noAO = true;
+    cap.renderOrder = 1;
+    cap.visible = false;
+    m.add(cap);
+    caps.push({ part: m, soups: soups ?? [soupOf(m.geometry)], cap, key: '' });
     return m;
+  };
+  /** 합치기 전에 조각마다 soup 를 뜬 뒤 합친다 */
+  const mergeCut = (parts: THREE.BufferGeometry[]): { geo: THREE.BufferGeometry; soups: Soup[] } => {
+    const soups = parts.map(soupOf);
+    return { geo: merge(parts), soups };
+  };
+  const _n: P3 = [0, 0, 1];
+  /** 자른 단계: 부품마다 세계 평면 z = 0 을 부품 로컬로 옮겨, 바뀌었으면 단면 뚜껑을 다시 만든다 */
+  const updateCaps = (on: boolean): void => {
+    if (on) g.updateMatrixWorld(true);
+    for (const c of caps) {
+      if (!on) {
+        c.cap.visible = false;
+        continue;
+      }
+      const e = c.part.matrixWorld.elements;
+      const len = Math.hypot(e[2]!, e[6]!, e[10]!);
+      _n[0] = e[2]! / len;
+      _n[1] = e[6]! / len;
+      _n[2] = e[10]! / len;
+      const c0 = -e[14]! / len;
+      const key = `${_n[0].toFixed(7)},${_n[1].toFixed(7)},${_n[2].toFixed(7)},${c0.toFixed(7)}`;
+      if (key === c.key) {
+        c.cap.visible = c.cap.geometry.getAttribute('position')?.count > 0;
+        continue;
+      }
+      c.key = key;
+      // 평면 위의 두 축(ax × ay = n)
+      const ref: P3 = Math.abs(_n[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const ay0 = cross3(_n, ref);
+      const la = Math.hypot(ay0[0], ay0[1], ay0[2]);
+      const ay: P3 = [ay0[0] / la, ay0[1] / la, ay0[2] / la];
+      const ax = cross3(ay, _n);
+      const out: number[] = [];
+      for (const s of c.soups) capSoup(s, _n, c0, ax, ay, out);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
+      c.cap.geometry.dispose();
+      c.cap.geometry = geo;
+      // 평면에 닿지 않는 부품(통째로 남거나 통째로 잘려 나감)은 뚜껑이 비므로 숨긴다
+      c.cap.visible = out.length > 0;
+    }
   };
 
   // ───────────── 주축대(고정, 세계 좌표) ─────────────
@@ -387,7 +660,8 @@ export default function buildD137(): ModernModel {
         radialPiece(dedupe(hiOutline), n.a, (t) => K.uOnCircle(K.WALL_R_IN, t), (t) => K.uOnCircle(K.BODY_R, t))
       );
     }
-    reg(mesh(merge(parts), matBody), spinG, 'bodyBack');
+    const bb = mergeCut(parts);
+    reg(mesh(bb.geo, matBody), spinG, 'bodyBack', bb.soups);
     // 앞판(안내 길 셋): 30°·150°·270°, 폭 ±.13, 반지름 .25~테에서 열림
     const gn: Notch[] = K.JAW_ANG.map((a) => ({ a: a * DEG, w: 0.13, uIn: 0.25 }));
     return reg(mesh(extZ(notchedShape(1.0, gn, 0.22), 0.655, 0.85), matFront), spinG, 'bodyFront');
@@ -411,7 +685,8 @@ export default function buildD137(): ModernModel {
     }
     parts.push(stripSolid(inner, outer, 0.6, 0.645));
     for (let k = 0; k < K.CROWN_N; k++) parts.push(hexa(K.crownTooth(k)));
-    reg(mesh(merge(parts), matScroll), scrollG, 'scroll');
+    const sc = mergeCut(parts);
+    reg(mesh(sc.geo, matScroll), scrollG, 'scroll', sc.soups);
   }
 
   // ───────────── 세 발(발 안쪽 면 g) ─────────────
@@ -425,7 +700,8 @@ export default function buildD137(): ModernModel {
     rot.add(slide);
     jawRots.push(rot);
     jawSlides.push(slide);
-    const parts: THREE.BufferGeometry[] = [boxGeo(0.02, 0.46, -0.12, 0.12, 0.65, 0.85)];
+    // 미끄럼 쇠 바닥 z .655(몸통 바깥 벽 윗면과 같은 높이). 전에는 .65 라 열림 쪽에서 벽 윗면에 .005 묻혀, 잘라 본 속에서 두 단면이 겹쳐 깜박였다(2026-12-10)
+    const parts: THREE.BufferGeometry[] = [boxGeo(0.02, 0.46, -0.12, 0.12, 0.655, 0.85)];
     // 물림 덩어리: (u, z) 윤곽을 t 방향으로 ±.12 압출. 물림 면(u 0)에 가는 홈 3줄
     const prof: V2[] = [
       [0, 0.85],
@@ -442,9 +718,10 @@ export default function buildD137(): ModernModel {
     // 뒤의 이 셋(소용돌이 홈에 낌): 발 로컬 (u', t) 곡선을 폭 .03 띠로
     for (const c of K.TOOTH_C[j]!) {
       const e = K.toothEdges(c, 20);
-      parts.push(stripSolid(e.inner, e.outer, 0.605, 0.65));
+      parts.push(stripSolid(e.inner, e.outer, 0.605, 0.655));
     }
-    reg(mesh(merge(parts), matJaw), slide, `jaw${j + 1}`);
+    const jm = mergeCut(parts);
+    reg(mesh(jm.geo, matJaw), slide, `jaw${j + 1}`, jm.soups);
   });
 
   // ───────────── 일감 ─────────────
@@ -476,7 +753,8 @@ export default function buildD137(): ModernModel {
     const ring = extrude(sock, 0.08, 0, 4);
     ring.rotateY(-Math.PI / 2);
     ring.translate(0.955, 0, 0);
-    reg(mesh(merge([gear, cylGeo('x', 0.07, 0.62, 0.915, 0, 0, 32), ring]), matPin), sp, `pinion${k + 1}`);
+    const pm = mergeCut([gear, cylGeo('x', 0.07, 0.62, 0.915, 0, 0, 32), ring]);
+    reg(mesh(pm.geo, matPin), sp, `pinion${k + 1}`, pm.soups);
   });
 
   // ───────────── 척 핸들(90° 피니언에 꽂힘) ─────────────
@@ -488,7 +766,8 @@ export default function buildD137(): ModernModel {
   keyPos.add(keyRot);
   const keyG = named(new THREE.Group(), 'keyG');
   keyRot.add(keyG);
-  reg(mesh(merge([boxGeo(0.915, 1.35, -0.023, 0.023, -0.023, 0.023), cylGeo('z', 0.03, -0.25, 0.25, 1.38, 0, 24)]), matKey), keyG, 'key');
+  const km = mergeCut([boxGeo(0.915, 1.35, -0.023, 0.023, -0.023, 0.023), cylGeo('z', 0.03, -0.25, 0.25, 1.38, 0, 24)]);
+  reg(mesh(km.geo, matKey), keyG, 'key', km.soups);
 
   // ───────────── 화살표 ─────────────
   const PURPLE = 0x7a4fd0;
@@ -654,6 +933,7 @@ export default function buildD137(): ModernModel {
       m.castShadow = !cutOn;
       m.userData.noAO = cutOn;
     }
+    updateCaps(cutOn);
 
     // 화살표
     const turning = Math.abs(s.rate) > 0.3;
