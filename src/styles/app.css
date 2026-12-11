@@ -557,6 +557,18 @@ input:focus-visible {
   color: var(--text);
 }
 
+.home-mm-pilot {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  vertical-align: 2px;
+  background: color-mix(in srgb, #c2410c 14%, transparent);
+  color: #c2410c;
+}
+
 .home-mm-go {
   display: inline-flex;
   align-items: center;

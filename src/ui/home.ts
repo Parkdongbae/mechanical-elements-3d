@@ -236,6 +236,21 @@ export class HomeScreen {
             </span>
             <span class="home-mm-go">${ICON.play}<span>만들러 가기</span></span>
           </a>
+          <a class="home-mm home-mm-make" href="/mm507/print/index.html">
+            <span class="home-mm-figs" aria-hidden="true">
+              <img src="/mm507/fig/212.png" alt="" loading="lazy" draggable="false" />
+              <img src="/mm507/fig/344.png" alt="" loading="lazy" draggable="false" />
+              <img src="/mm507/fig/458.png" alt="" loading="lazy" draggable="false" />
+            </span>
+            <span class="home-mm-body">
+              <strong>507 출력만으로 만들기 <em class="home-mm-pilot">시범</em></strong>
+              <small>레고가 없어도 괜찮아요. 3D 프린터로 뽑은 부품과 대나무 꼬치만으로 구멍판 위에 책 속 기계를 만들어 봐요.</small>
+              <span class="home-mm-meta">
+                <span>시범 <strong>5</strong>가지 · 꼬치·고무줄·끈만 사요</span>
+              </span>
+            </span>
+            <span class="home-mm-go">${ICON.play}<span>만들러 가기</span></span>
+          </a>
         </section>
 ${modernHomeSection()}
 
