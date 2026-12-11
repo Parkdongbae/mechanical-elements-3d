@@ -67,6 +67,19 @@ ol.steps li{margin:4px 0}
 .plist a{color:var(--accent);font-weight:700}
 .plist ul{margin:0;padding-left:18px}
 .plist tr.sub td{background:var(--sunk);font-weight:800}
+details.howto{margin-top:12px;padding:0}
+details.howto>summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:800;font-size:16px}
+details.howto>summary::-webkit-details-marker{display:none}
+details.howto>summary::before{content:'▸ ';color:var(--accent)}
+details.howto[open]>summary::before{content:'▾ '}
+details.howto .hb{padding:0 18px 18px}
+details.howto h4{margin:16px 0 6px;font-size:15px;color:var(--accent)}
+details.howto .key{background:var(--soft);border-radius:var(--rm);padding:10px 14px;margin:0 0 4px}
+details.howto table{margin:4px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rm)}
+details.howto th,details.howto td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+details.howto th{background:var(--sunk)}
+details.howto ol,details.howto ul{margin:4px 0;padding-left:22px}
+details.howto li{margin:3px 0}
 .pbox{margin-top:8px}
 .pbox p{margin:4px 0}
 .pbox .btn{font-size:13px}
@@ -111,6 +124,69 @@ details.guide .body{padding:0 18px 18px}
 
 <h2>시작하기 전에</h2>
 <div class="card" id="start"></div>
+
+<details class="card howto" id="bambu">
+<summary>뱀부랩(Bambu Lab) 프린터로 구멍 크기 맞추는 법</summary>
+<div class="hb">
+<p style="margin:0 0 8px">뱀부랩 출력 프로그램(Bambu Studio)에서는 <b>「X-Y 구멍 보정」</b>(영어 메뉴: X-Y hole compensation) 값 하나만 바꾸면 돼요. 넣은 값만큼 구멍 벽이 <b>한쪽마다</b> 움직여서, 구멍 지름은 그 값의 두 배만큼 바뀌어요.</p>
+<p class="key"><b>+0.05 mm를 넣으면 구멍 지름이 0.1 mm 커져요.</b> 시험 조각의 구멍이 0.1 mm 간격(4.9 · 5.0 · 5.1)이라서 0.05 mm씩 맞춰요.</p>
+
+<h4>1. 먼저 보정 없이 시험 조각 뽑기</h4>
+<ol>
+<li>위의 「시험 조각 내려받기」로 받은 파일을 Bambu Studio에서 열어요.</li>
+<li>막대를 <b>바닥에 눕혀</b> 구멍이 위를 보게 놓아요. 이 보정은 바닥과 수직으로 뚫린 구멍에만 걸려요.</li>
+<li>「X-Y 구멍 보정」이 <b>0</b>인지 확인하고 PLA로 뽑아요.</li>
+<li>다 식은 뒤에 레고 축과 핀을 끼워 봐요. 뜨거울 때 끼우면 결과가 달라져요.</li>
+</ol>
+
+<h4>2. 맞는 구멍 번호를 보고 보정값 정하기</h4>
+<p style="margin:0">내려받는 파일은 <b>십자 1번(4.9×1.9), 둥근 6번(5.1)</b>으로 만들어져 있어서, 이 두 구멍이 기준이에요.</p>
+<div class="tw" style="border:0;background:none"><table>
+<thead><tr><th>십자 구멍 (축이 꼭 끼고 빠지지 않아야 해요)</th><th>X-Y 구멍 보정</th></tr></thead>
+<tbody>
+<tr><td>1번도 헐거워요 (구멍이 크게 나와요)</td><td><b>−0.05</b></td></tr>
+<tr><td><b>1번</b>(4.9)이 맞아요 (학교 프린터와 같아요)</td><td><b>0</b> (그대로)</td></tr>
+<tr><td>2번(5.0)이 맞아요</td><td><b>+0.05</b></td></tr>
+<tr><td>3번(5.1)이 맞아요</td><td><b>+0.10</b></td></tr>
+<tr><td>3번에도 안 들어가요</td><td>+0.15로 다시 시험</td></tr>
+</tbody></table></div>
+<div class="tw" style="border:0;background:none"><table>
+<thead><tr><th>둥근 구멍 (핀이 부드럽게 돌아야 해요)</th><th>X-Y 구멍 보정</th></tr></thead>
+<tbody>
+<tr><td>4번(4.9)이 맞아요</td><td>−0.10</td></tr>
+<tr><td>5번(5.0)이 맞아요</td><td>−0.05</td></tr>
+<tr><td><b>6번</b>(5.1)이 맞아요</td><td><b>0</b> (그대로)</td></tr>
+<tr><td>6번도 빡빡해요</td><td>+0.05</td></tr>
+</tbody></table></div>
+<p style="margin:0"><b>두 값이 다르게 나오면 십자 구멍 쪽 값을 따라요.</b> 보정값은 한 부품의 모든 구멍에 똑같이 걸려요. 십자 구멍이 헐거우면 기어가 헛돌아서 기계가 움직이지 않고, 둥근 구멍은 조금 헐거워도 잘 돌아가요.</p>
+
+<h4>3. Bambu Studio에서 값 넣기</h4>
+<ol>
+<li>위쪽 <b>준비(Prepare)</b> 탭을 눌러요.</li>
+<li>왼쪽 <b>공정(Process)</b> 설정에서 <b>품질(Quality)</b> 탭을 열어요.</li>
+<li><b>정밀도(Precision)</b> 묶음에서 <b>X-Y 구멍 보정</b>에 값을 넣어요. 안 보이면 공정 설정 위쪽의 <b>고급(Advanced)</b> 스위치를 켜요. 메뉴 이름은 프로그램 버전에 따라 조금 다를 수 있어요.</li>
+<li><b>저장 아이콘 → 새 이름으로 저장</b>을 눌러 「507 레고 맞춤」 같은 이름으로 남겨 두면, 다음부터는 이 설정만 고르면 돼요.</li>
+</ol>
+<p class="small" style="margin:6px 0 0">한 부품에만 걸고 싶으면 오른쪽 <b>개체(Objects)</b> 목록에서 그 부품을 오른쪽 클릭하고 <b>설정 추가 → 품질</b>을 골라 그 부품에만 값을 넣어요.</p>
+
+<h4>4. 헷갈리기 쉬운 항목</h4>
+<div class="tw" style="border:0;background:none"><table>
+<thead><tr><th>항목</th><th>할 일</th><th>까닭</th></tr></thead>
+<tbody>
+<tr><td><b>X-Y 구멍 보정</b></td><td>여기만 바꿔요</td><td>구멍 지름만 바뀌어요</td></tr>
+<tr><td>X-Y 윤곽 보정</td><td>0으로 둬요</td><td>부품 바깥 크기가 바뀌어 기어가 맞물리는 거리가 달라져요</td></tr>
+<tr><td>코끼리 발 보정</td><td>기본값 그대로 둬요</td><td>첫 층이 옆으로 퍼지는 것을 막아 줘요</td></tr>
+</tbody></table></div>
+
+<h4>5. 그래도 안 맞을 때</h4>
+<ul>
+<li><b>구멍 아래쪽만 빡빡해요:</b> 첫 층이 눌려 퍼진 거예요. 축을 넣고 몇 번 돌리거나 칼로 구멍 가장자리만 살짝 다듬어요.</li>
+<li><b>옆으로 누운 구멍이 안 맞아요:</b> 바닥과 나란히 뚫린 구멍에는 이 보정이 걸리지 않고, 위아래로 조금 납작해지기 쉬워요. 될 수 있으면 구멍이 위를 보도록 부품을 돌려 놓아요.</li>
+<li><b>필라멘트나 노즐을 바꿨어요:</b> PETG·ABS는 PLA와 줄어드는 정도가 달라요. 0.4 mm가 아닌 노즐을 쓸 때도 마찬가지예요. 시험 조각을 다시 뽑아 확인해요.</li>
+<li><b>잘 맞췄는지 확인:</b> 보정값을 넣고 시험 조각을 한 번 더 뽑아요. 이번에는 <b>1번(십자)과 6번(둥근)</b>이 딱 맞으면 성공이에요.</li>
+</ul>
+</div>
+</details>
 
 <section id="commonSec" hidden>
 <h2>공용 출력 부품</h2>
