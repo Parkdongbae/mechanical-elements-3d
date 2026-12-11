@@ -61,6 +61,12 @@ ol.steps li{margin:4px 0}
 .small{font-size:13px;color:var(--dim)}
 .shop tr.off td{color:var(--dim);background:var(--sunk)}
 .shop tr.off a{color:var(--dim);font-weight:400}
+.plist td,.plist th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+.plist th{background:var(--sunk)}
+.plist td.n{font-weight:800;color:var(--c-print);white-space:nowrap}
+.plist a{color:var(--accent);font-weight:700}
+.plist ul{margin:0;padding-left:18px}
+.plist tr.sub td{background:var(--sunk);font-weight:800}
 .pbox{margin-top:8px}
 .pbox p{margin:4px 0}
 .pbox .btn{font-size:13px}
@@ -132,6 +138,15 @@ details.guide .body{padding:0 18px 18px}
 <p class="small">품절: 40이 기어, 살구색 홈 풀리, 작은 리니어 액추에이터. 고무줄 벨트는 스파이크 상자에 이미 있어요(노랑 2~4개, 빨강 2개, 흰색 2개). 끈·스프링은 실·문구점 스프링으로 대신해도 돼요. 추는 과학실 고리 추(50g)를 써요. 값과 재고는 2026-12-08 기준이에요.</p>
 
 <div class="note">이 분류는 책의 설명만 읽고 판정했어요. <b>아직 실제로 뽑아 조립해 보지 않았어요.</b> 만들어 보다가 맞지 않으면 구멍 크기나 간격을 고쳐 가며 써 주세요.</div>
+
+<section id="prints">
+<h2>출력할 부품 모아 보기</h2>
+<p class="small" style="margin:0 0 8px">3D 프린터로 뽑아야 하는 것만 한곳에 모았어요. 개수는 그 번호를 한 대 만들 때 기준이에요.</p>
+<div class="row" style="margin:0 0 12px"><a class="btn" href="./mm507-stl-all.zip" download>STL 전체 한 번에 내려받기 (ZIP, 약 100MB)</a></div>
+<p class="small" style="margin:-6px 0 12px">압축 안에 아래 목록의 STL 파일 전체와 <b>목록.csv</b>(번호·이름·부품·개수·파일)가 들어 있어요. 파일이 커서 와이파이에서 받는 게 좋아요.</p>
+<div class="stats" id="pstats"></div>
+<div class="tw" style="margin-top:12px"><table class="plist"><thead><tr><th>번호</th><th>이름</th><th>뽑을 부품</th><th class="hide-m">STL</th></tr></thead><tbody id="plist"></tbody></table></div>
+</section>
 </div>
 <script>
 (function(){
@@ -160,7 +175,7 @@ function render(d){
   renderGuides(d.guides);
   var OFF={print:'출력으로 바꿈',no:'사지 않아도 됨'};
   document.getElementById('shop').innerHTML=d.shop.map(function(x){var off=OFF[x.st];return '<tr'+(off?' class="off"':'')+'><td><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a></td><td>'+esc(x.price)+'</td><td>'+esc(x.qty)+'</td><td class="hide-m">'+esc(x.use)+'</td></tr>'}).join('');
-  loadCommon(function(){table(d.rows);openHash()});
+  loadCommon(function(){table(d.rows);printList(d);openHash()});
 }
 
 var GUIDES={},COMMON=[];
@@ -240,6 +255,37 @@ function loadCommon(done){
   }).catch(function(e){console.error(e);done()});
 }
 
+/* 하단: 출력할 부품만 모은 목록 */
+function printList(d){
+  var gs=d.guides.slice().sort(function(a,b){return a.no-b.no});
+  var uniq={},pieces=0,own=0,onlyCommon=0,rows=[];
+  function li(f){var c=f.count;return '<li>'+esc(f.label||f.stl)+(c===''||c==null?'':/^\d+$/.test(String(c))?' ×'+esc(c):' — '+esc(c))+'</li>'}
+  function dl(href){return '<a href="./'+esc(href)+'" download>'+esc(href.replace(/^stl\//,''))+'</a>'}
+  uniq['stl/'+d.start.test_stl]=1;
+  rows.push('<tr class="sub"><td colspan="4">먼저 뽑기</td></tr>');
+  rows.push('<tr id="p000"><td class="n">000</td><td>공차 시험 조각</td><td><ul><li>시험 조각 ×1</li></ul></td><td class="hide-m">'+dl('stl/'+d.start.test_stl)+'</td></tr>');
+  if(COMMON.length){
+    rows.push('<tr class="sub"><td colspan="4">공용 출력 부품 ('+COMMON.length+'가지)</td></tr>');
+    COMMON.forEach(function(c){
+      var fs=c.files||[];fs.forEach(function(f){uniq[f.stl]=1});
+      var users=gs.filter(function(g){return (g.common||[]).map(String).indexOf(String(c.id))>=0}).length;
+      rows.push('<tr><td class="n"><a href="#c'+esc(c.id)+'">'+esc(c.id)+'</a></td><td>'+esc(c.name)+(users?'<br><small>'+users+'가지 기계에서 씀</small>':'')+'</td><td><ul>'+fs.map(li).join('')+'</ul></td><td class="hide-m">'+fs.map(function(f){return dl(f.stl)}).join('<br>')+'</td></tr>');
+    });
+  }
+  rows.push('<tr class="sub"><td colspan="4">번호별 출력 부품</td></tr>');
+  gs.forEach(function(g){
+    var p=pad(g.no),fs=g.files||(g.stl||[]).map(function(f){return {stl:f,label:f,count:''}});
+    if(fs.length)own++;else onlyCommon++;
+    fs.forEach(function(f){uniq['stl/'+f.stl]=1;var n=parseInt(f.count,10);if(n>0)pieces+=n});
+    var com=(g.common||[]).map(function(c){return '<li>공용 <a href="#c'+esc(c)+'">'+esc(c)+' '+esc(commonName(c))+'</a></li>'}).join('');
+    rows.push('<tr><td class="n"><a href="#g'+p+'">'+p+'</a></td><td>'+esc(g.title)+'</td><td><ul>'+fs.map(li).join('')+com+'</ul></td><td class="hide-m">'+fs.map(function(f){return dl('stl/'+f.stl)}).join('<br>')+'</td></tr>');
+  });
+  var nStl=Object.keys(uniq).length;
+  document.getElementById('pstats').innerHTML=[[gs.length,'출력이 필요한 번호'],[own,'전용 부품을 뽑는 번호'],[onlyCommon,'공용 부품만 쓰는 번호'],[nStl,'STL 파일(겹침 뺌)']].map(function(x){return '<div class="stat" style="--c:var(--c-print)"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+
+    '';
+  document.getElementById('pstats').insertAdjacentHTML('afterend','<p class="small" style="margin:8px 0 0">번호마다 한 대씩 만들면 전용 부품만 <b>'+pieces+'조각</b>을 뽑아요(공용 부품·시험 조각은 따로).</p>');
+  document.getElementById('plist').innerHTML=rows.join('');
+}
 function rowLinks(r){
   var out=[];
   if(GUIDES[r.no])out.push('<a href="#g'+pad(r.no)+'">만들기 카드 →</a>');
