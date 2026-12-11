@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>507 출력만으로 만들기</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#e6ecf2;--panel:#fff;--sunk:#f1f4f8;--line:rgba(20,35,60,.12);--text:#16202e;--dim:#5a6779;--accent:#2563eb;--soft:rgba(37,99,235,.1);--ok:#16925a;--warn:#c2410c;
+--c-spike:#16925a;--c-extra:#2563eb;--c-print:#c2410c;--c-no:#8793a3;--r:18px;--rm:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 'Pretendard Variable',Pretendard,-apple-system,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 4px}
+header a.back{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700}
+h1{font-size:26px;margin:14px 0 4px;letter-spacing:-.02em}
+.lead{color:var(--dim);margin:0 0 18px}
+h2{font-size:20px;margin:30px 0 12px;letter-spacing:-.01em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 1px 3px rgba(20,35,60,.06)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--rm);padding:12px 14px;border-top:5px solid var(--c)}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums;color:var(--c)}
+.stat span{font-size:13px;color:var(--dim)}
+table{border-collapse:collapse;width:100%}
+.kv td{padding:6px 10px;border-bottom:1px solid var(--line)}
+.kv td:first-child{color:var(--dim);width:36%}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;border:0;cursor:pointer;font-size:14px;font-family:inherit}
+.btn.alt{background:var(--soft);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.guide{margin-bottom:16px}
+.guide h3{margin:0 0 4px;font-size:18px}
+.guide h3 .no{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 9px;margin-right:8px;font-variant-numeric:tabular-nums}
+.guide .principle{color:var(--dim);margin:0 0 12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--sunk);border-radius:var(--rm);padding:12px 14px}
+.box h4{margin:0 0 6px;font-size:14px;color:var(--accent)}
+.box ul{margin:0;padding-left:20px}
+ol.steps{margin:6px 0 0;padding-left:22px}
+ol.steps li{margin:4px 0}
+.figs{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+.figs a{display:block;overflow-x:auto;border:1px solid var(--line);border-radius:var(--rm);background:#fff}
+.figs img,.figs object{display:block;width:auto;max-width:100%;height:auto;min-height:60px;margin:0 auto}
+.figs object{pointer-events:none}
+.figs a.gone{display:none}
+.fighint{font-size:13px;color:var(--dim);margin:-4px 0 8px}
+.ask li{margin:4px 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools input{flex:1 1 200px;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font:inherit;background:var(--panel);color:var(--text)}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:inherit;font-weight:700;cursor:pointer;color:var(--text)}
+.chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.cls th,.cls td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+.cls th{background:var(--sunk);position:sticky;top:0;white-space:nowrap}
+.cls td.n{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap;border-left:6px solid var(--c)}
+.tag{display:inline-block;padding:0 9px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:var(--c);white-space:nowrap}
+.cnt{color:var(--dim);font-size:13px;margin:0 0 8px}
+.shop td,.shop th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.shop th{background:var(--sunk)}
+.shop a{color:var(--accent);font-weight:700}
+.note{margin-top:28px;padding:14px 16px;border-radius:var(--rm);background:#fff4e5;border:1px solid #f3c98b;color:#7a3d00}
+.small{font-size:13px;color:var(--dim)}
+.shop tr.off td{color:var(--dim);background:var(--sunk)}
+.shop tr.off a{color:var(--dim);font-weight:400}
+.plist td,.plist th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+.plist th{background:var(--sunk)}
+.plist td.n{font-weight:800;color:var(--c-print);white-space:nowrap}
+.plist a{color:var(--accent);font-weight:700}
+.plist ul{margin:0;padding-left:18px}
+.plist tr.sub td{background:var(--sunk);font-weight:800}
+details.howto{margin-top:12px;padding:0}
+details.howto>summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:800;font-size:16px}
+details.howto>summary::-webkit-details-marker{display:none}
+details.howto>summary::before{content:'▸ ';color:var(--accent)}
+details.howto[open]>summary::before{content:'▾ '}
+details.howto .hb{padding:0 18px 18px}
+details.howto h4{margin:16px 0 6px;font-size:15px;color:var(--accent)}
+details.howto .key{background:var(--soft);border-radius:var(--rm);padding:10px 14px;margin:0 0 4px}
+details.howto table{margin:4px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rm)}
+details.howto th,details.howto td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+details.howto th{background:var(--sunk)}
+details.howto ol,details.howto ul{margin:4px 0;padding-left:22px}
+details.howto li{margin:3px 0}
+.pbox{margin-top:8px}
+.pbox p{margin:4px 0}
+.pbox .btn{font-size:13px}
+details.guide{padding:0}
+details.guide>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.guide>summary::-webkit-details-marker{display:none}
+details.guide>summary::after{content:'펼치기 ▾';margin-left:auto;color:var(--accent);font-size:13px;font-weight:700}
+details.guide[open]>summary::after{content:'접기 ▴'}
+details.guide>summary h3{margin:0;font-size:17px}
+details.guide>summary .sub{color:var(--dim);font-size:13px;flex-basis:100%}
+details.guide .body{padding:0 18px 18px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.pc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:grid;grid-template-columns:auto auto;gap:2px 8px;align-items:center;max-width:100%}
+.pc img{max-height:64px;max-width:120px;display:block}
+.pc .x{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.pc .nm{grid-column:1/-1;font-size:12px;line-height:1.35;color:var(--text)}
+.pc .nm small{color:var(--dim)}
+.pc .len{grid-column:1/-1;font-weight:900;font-size:17px;color:#b91c1c;line-height:1}
+.pc.unsure{border-style:dashed;border-color:#b91c1c}
+.pc.pr img{max-height:70px}
+.links a{display:inline-block;margin:2px 6px 0 0;font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+.simp li{margin:3px 0}
+.stps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}
+.stp{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start;background:var(--sunk);border-radius:var(--rm);padding:10px}
+.stp a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stp a img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.stp .sn{display:inline-block;min-width:30px;height:30px;line-height:30px;border-radius:999px;background:var(--accent);color:#fff;font-weight:900;text-align:center;margin-right:6px;font-variant-numeric:tabular-nums}
+.stp p{margin:6px 0 0}
+.stp .parts{margin:8px 0 0}
+.stp .pc img{max-height:48px;max-width:90px}
+@media(max-width:640px){.stp{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.figs img,.figs object{max-width:none}h1{font-size:22px}.hide-m{display:none}.cls{min-width:600px}.cls td:nth-child(2){min-width:120px}.cls td:nth-child(6){min-width:180px}}
+
+.kv td{padding:6px 10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+.kv td:first-child{color:var(--dim);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tbl{width:100%;border-collapse:collapse;background:var(--panel);border-radius:var(--rm)}
+.tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+.tbl th{background:var(--sunk)}
+.tbl a{color:var(--accent);font-weight:700}
+.tag2{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;font-weight:800;background:var(--soft);color:var(--accent)}
+.okb{color:var(--ok);font-weight:800}.badb{color:var(--warn);font-weight:800}
+.step-n{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 9px;font-weight:800;margin-right:6px}
+ul.simp li,ol.steps li{margin:4px 0}
+details.chk>summary{cursor:pointer;color:var(--dim);font-size:13px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="back" href="/">← 처음으로</a><a class="back" href="../make/">레고로 만들기</a></header>
+<h1>507 출력만으로 만들기 <span class="tag2">시범 5가지</span></h1>
+<p class="lead">레고가 없어도 괜찮아요. 3D 프린터로 뽑은 부품과 대나무 꼬치·고무줄·끈만으로 책 속 기계를 만들어 봐요.</p>
+
+<h2>어떻게 만드나요</h2>
+<div class="card">
+<ol class="steps">
+<li><b>무대 한 벌</b>(구멍 뚫린 뒤판 + 바닥판)을 처음 한 번만 뽑아요. 모든 기계가 이 무대를 함께 써요.</li>
+<li><b>시험 조각</b>을 뽑아, 가진 꼬치가 꼭 끼는 구멍과 부드럽게 도는 구멍을 골라요.</li>
+<li>만들 기계의 <b>부품</b>을 뽑고, <b>꼬치</b>를 길이표대로 잘라요.</li>
+<li>조립 그림에 적힌 <b>구멍 이름</b>(예: F8)대로 꼬치를 뒤판에 꽂고, 부품을 끼워요.</li>
+</ol>
+<p class="small" style="margin:8px 0 0"><b>꼬치는 돌지 않아요.</b> 꼬치는 뒤판에 꼭 끼워 두고, 부품이 꼬치 둘레를 돌아요. 함께 돌아야 하는 부품(캠과 손잡이처럼)은 한 덩어리로 뽑아요.</p>
+</div>
+
+<h2>살 것</h2>
+<div class="card"><table class="kv">
+<tr><td>대나무 꼬치</td><td>지름 5 mm(꼬치구이용). 파일은 실제로 잰 5.1~5.2 mm 꼬치에 맞췄어요. 칼이나 작은 톱으로 잘라 쓰고, 자른 끝은 사포로 다듬어요.</td></tr>
+<tr><td>고무줄·끈</td><td>번호마다 필요한 것만(아래 카드에 적혀 있어요).</td></tr>
+<tr><td>출력 재료</td><td>PLA(옥수수 전분 플라스틱), 층 0.2 mm, 채움 20%, 받침(서포트) 없이.</td></tr>
+</table></div>
+
+<h2><span class="step-n">1</span>무대 한 벌 뽑기 <span class="small">(처음 한 번만)</span></h2>
+<div class="card" id="stage"></div>
+
+<h2><span class="step-n">2</span>시험 조각으로 구멍 고르기</h2>
+<div class="card" id="test"></div>
+
+<h2><span class="step-n">3</span>만들어 보기 <span id="gcount" class="small"></span></h2>
+<p class="small" style="margin:-4px 0 8px">카드를 누르면 펼쳐져요.</p>
+<div id="items"></div>
+
+<div class="note">이 시범 부품은 계산과 그림으로만 확인했어요. <b>아직 실제로 뽑아 조립해 보지 않았어요.</b> 만들어 보다가 맞지 않으면 알려 주세요. 구멍이 빡빡하거나 헐거우면 <a href="../make/#bambu">구멍 크기 맞추는 법</a>을 봐요.</div>
+</div>
+<script>
+(function(){
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return String(n).padStart(3,'0')}
+function fig(f,alt){return '<a href="./fig/'+esc(f)+'" target="_blank" rel="noopener"><img loading="lazy" src="./fig/'+esc(f)+'" alt="'+esc(alt)+'" style="display:block;max-width:100%;height:auto;margin:0 auto"></a>'}
+function grams(cm3){return Math.round(cm3*1.24*0.45)}  /* 채움 20% 쯤이면 속이 꽉 찬 무게의 절반쯤 */
+fetch('./data.json').then(function(r){return r.json()}).then(render).catch(function(e){document.getElementById('items').innerHTML='<p>자료를 불러오지 못했어요.</p>';console.error(e)});
+
+function partsTable(parts,extra){
+  var rows=parts.map(function(p){
+    return '<tr><td>'+esc(p.label)+(p.pose?'<br><small class="small">'+esc(p.pose)+'</small>':'')+'</td><td>'+esc(p.count)+'</td><td>'+p.size.map(function(v){return Math.round(v)}).join('×')+' mm</td><td>'+(grams(p.volume_cm3)<1?'1 g 미만':'약 '+grams(p.volume_cm3)+' g')+'</td><td><a href="./stl/'+esc(p.file)+'" download>STL</a></td></tr>'}).join('');
+  return '<div class="tw"><table class="tbl"><thead><tr><th>부품</th><th>개수</th><th>크기</th><th>무게</th><th>파일</th></tr></thead><tbody>'+rows+(extra||'')+'</tbody></table></div>';
+}
+function render(d){
+  var st=d.stage, ring={};
+  st.parts.forEach(function(p){if(/ring/.test(p.file))ring[p.file]=p});
+  var main=st.parts.filter(function(p){return !/test|ring/.test(p.file)});
+  document.getElementById('stage').innerHTML=(st.figs||[]).filter(function(f){return /stage/.test(f)}).map(function(f){return fig(f,'무대 한 벌 그림')}).join('')+
+    '<h4 style="margin:12px 0 6px">뽑을 것</h4>'+partsTable(main.concat(st.parts.filter(function(p){return /ring/.test(p.file)})))+
+    '<p class="small" style="margin:8px 0 0">뒤판 구멍은 가로 A~U, 세로 1~15로 이름이 새겨져 있어요(간격 10 mm). 멈춤 고리는 꼬치에 밀어 넣어 부품이 빠지지 않게 해요 — 넉넉히 뽑아 두면 여러 기계에 써요.</p>';
+  var t=st.parts.filter(function(p){return /test/.test(p.file)})[0];
+  document.getElementById('test').innerHTML=(st.figs||[]).filter(function(f){return /test/.test(f)}).map(function(f){return fig(f,'시험 조각 그림')}).join('')+
+    '<ol class="steps"><li>시험 조각을 뽑아요. <a class="btn" style="min-height:34px;margin-left:6px" href="./stl/'+esc(t.file)+'" download>시험 조각 STL</a></li>'+
+    '<li>꼬치를 1~3번 구멍에 꽂아 봐요. <b>손으로 밀어 넣을 수 있고, 돌려도 안 도는</b> 구멍을 골라요. 기본 파일은 '+st.fit+' mm(2번)예요.</li>'+
+    '<li>4~6번 구멍에 꼬치를 꽂고 조각을 돌려 봐요. <b>걸림 없이 부드럽게 도는</b> 가장 작은 구멍을 골라요. 기본 파일은 '+st.turn+' mm(5번)예요.</li>'+
+    '<li>2번·5번이 맞으면 그대로 뽑아요. 다르면 출력 프로그램의 「X-Y 구멍 보정」을 바꿔요(<a href="../make/#bambu">뱀부랩 보정법</a>). 구멍 사이가 0.05 mm씩이라, 1번(또는 4번)이 맞으면 <b>−0.05</b>, 3번(또는 6번)이 맞으면 <b>+0.05</b>예요. 셋 다 안 들어가면 <b>+0.10</b>부터 해 봐요.</li>'+'<li>두 값이 다르면 <b>꼭 끼는 구멍(1~3번) 쪽</b>을 따라요. 그때 도는 부품이 빡빡하면 꼬치 그 부분을 사포로 살짝 다듬어요.</li></ol>';
+  var box=document.getElementById('items');
+  box.innerHTML=d.items.map(function(it){var p=pad(it.no);
+    return '<details class="card guide" id="g'+p+'"><summary><span class="no" style="display:inline-block;background:var(--c-print);color:#fff;border-radius:8px;padding:0 9px;font-weight:800">'+p+'</span><h3>'+esc(it.name)+'</h3><span class="sub">'+esc(it.principle)+'</span></summary><div class="body"></div></details>'}).join('');
+  document.getElementById('gcount').textContent='('+d.items.length+'가지)';
+  var by={};d.items.forEach(function(it){by[it.no]=it});
+  [].forEach.call(box.children,function(el){el.addEventListener('toggle',function(){
+    if(el.open&&!el.dataset.done){el.querySelector('.body').innerHTML=body(by[+el.id.slice(1)],ring);el.dataset.done='1'}})});
+  var h=decodeURIComponent(location.hash.slice(1));var el=h&&document.getElementById(h);if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView()}
+}
+function body(it,ring){
+  var p=pad(it.no);
+  var ringRows=Object.keys(it.rings||{}).map(function(k){var f='000-ring'+k+'.stl';return '<tr><td>멈춤 고리('+k+' mm, 무대 부품)</td><td>'+esc(it.rings[k])+'</td><td>10×10×'+k+' mm</td><td></td><td><a href="./stl/'+f+'" download>STL</a></td></tr>'}).join('');
+  var sk=(it.skewers||[]).map(function(s){return '<tr><td><b>'+esc(s.len)+' mm</b></td><td>'+esc(s.count)+'개</td><td>'+esc(s.use||'')+'</td><td>'+esc((s.at||[]).join(', '))+'</td></tr>'}).join('');
+  var buy=(it.buy||[]).map(function(b){return '<li>'+esc(b[0])+(b[1]?' — '+esc(b[1]):'')+'</li>'}).join('');
+  var nPrint=it.parts.reduce(function(a,b){return a+(+b.count||1)},0);
+  var g=it.parts.reduce(function(a,b){return a+grams(b.volume_cm3)*(+b.count||1)},0);
+  var ok=it.checks.filter(function(c){return c.ok}).length;
+  return '<p class="principle">'+esc(it.principle)+'</p>'+
+    '<div class="row"><a class="btn" href="./'+esc(it.zip)+'" download>이 기계 부품 한 번에 받기 (ZIP)</a><a class="btn alt" href="/#/mm/'+it.no+'" target="_blank" rel="noopener">3D 모델로 움직임 보기</a></div>'+
+    '<div class="figs">'+(it.figs||[]).map(function(f){return fig(f,it.name+(/assembly/.test(f)?' 조립 그림':' 부품 그림'))}).join('')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요.</p>'+
+    '<h4 style="margin:12px 0 6px">뽑을 부품 <span class="small">(모두 '+nPrint+'조각, 약 '+g+' g)</span></h4>'+partsTable(it.parts,ringRows)+
+    (it.note?'<p class="small" style="margin:6px 0 0"><b>뽑을 때 주의:</b> '+esc(it.note)+'</p>':'')+
+    '<div class="grid2" style="margin-top:12px"><div class="box"><h4>꼬치 자르기 표</h4>'+(sk?'<table class="tbl"><thead><tr><th>길이</th><th>개수</th><th>쓰임</th><th>꽂는 구멍</th></tr></thead><tbody>'+sk+'</tbody></table>':'<p class="small" style="margin:0">꼬치를 쓰지 않아요.</p>')+'</div>'+
+    '<div class="box"><h4>더 살 것</h4>'+(buy?'<ul style="margin:0">'+buy+'</ul>':'<p class="small" style="margin:0">꼬치 말고는 없어요.</p>')+'</div></div>'+
+    '<h4 style="margin:14px 0 0">조립 순서</h4><ol class="steps">'+it.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
+    (it.simplify&&it.simplify.length?'<h4 style="margin:14px 0 0">3D 모델·책 그림과 다르게 만든 곳</h4><ul class="simp">'+it.simplify.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')+
+    '<h4 style="margin:14px 0 0">돌려 보고 생각하기</h4><ol class="steps ask">'+it.ask.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
+    '<details class="chk" style="margin-top:10px"><summary>계산으로 확인한 것 ('+ok+'/'+it.checks.length+' 통과)</summary><ul class="small">'+it.checks.map(function(c){return '<li><span class="'+(c.ok?'okb':'badb')+'">'+(c.ok?'통과':'실패')+'</span> '+esc(c.name)+': '+esc(c.text)+'</li>'}).join('')+'</ul></details>';
+}
+})();
+</script>
+</body>
+</html>
