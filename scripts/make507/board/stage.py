@@ -56,7 +56,8 @@ BASE_Z = (-48.0, 48.0)
 RIB_X = (-80.0, 80.0)
 RIB_W = 6.0
 RIB_H = 55.0              # 버팀 높이(바닥판 윗면에서)
-SLOT_GAP = 0.3
+SLOT_W = 6.2             # 바닥판 홈 폭(뒤판 6 mm) — 홈 시험 조각으로 고름. 2026-12-11 6.6 은 헐거웠음
+SLOT_GAP = (SLOT_W - 6.0) / 2
 
 
 def base_floor_holes():
@@ -94,8 +95,8 @@ def ring(t):
 
 
 # ── 시험 조각: 위 줄 = 꼬치가 꼭 끼는 구멍 1~3(Ø4.9·5.1·5.3), 아래 줄 = 꼬치 둘레를 도는 구멍 4~6(Ø5.5·5.7·5.9) ──
-TEST_FIT = (5.3, 5.35, 5.4)
-TEST_TURN = (5.5, 5.6, 5.7)
+TEST_FIT = tuple(round(K.FIT_D + d, 3) for d in (-0.05, 0.0, 0.05))
+TEST_TURN = tuple(round(K.TURN_D + d, 3) for d in (-0.1, 0.0, 0.1))
 TEST_T = 8.0
 
 
@@ -112,9 +113,25 @@ def test_piece():
     return m
 
 
+# ── 홈 시험 조각: 뒤판 아래 끝을 끼워 바닥판 홈 폭 고르기(1~3) ──
+TEST_SLOT = (6.1, 6.2, 6.3)
+
+
+def slot_test():
+    w, d, t = 96.0, 22.0, K.BASE_T
+    xs = (16.0, 48.0, 80.0)
+    slots = [box(x - 11.0, 13.0 - s / 2, x + 11.0, 13.0 + s / 2) for x, s in zip(xs, TEST_SLOT)]
+    m = K.prism(box(0, 0, w, d), 0, t) - K.prism(unary_union(slots), t - K.SLOT_D, t + 1)
+    lab = unary_union([_text(str(k + 1), 4.0, x - 1.5, 2.0) for k, x in enumerate(xs)])
+    if not lab.is_empty:
+        m = m - K.prism(lab, t - ENGRAVE, t + 1)
+    return m
+
+
 # 무대 부품 목록: (파일, 이름, 개수, 만드는 함수, 설명)
 STAGE_PARTS = [
     ("000-test.stl", "시험 조각(구멍 크기 고르기)", 1, test_piece, "꼬치가 꼭 끼는 구멍 1~3, 꼬치 둘레를 도는 구멍 4~6"),
+    ("000-slot-test.stl", "홈 시험 조각(바닥판 홈 폭 고르기)", 1, slot_test, f"홈 1~3번(폭 {TEST_SLOT[0]}·{TEST_SLOT[1]}·{TEST_SLOT[2]} mm)에 뒤판 아래 끝을 끼워 봐요"),
     ("000-panel.stl", "뒤판(구멍 315개)", 1, panel, "230×170×6 mm, 앞면을 위로 눕혀 뽑아요"),
     ("000-base.stl", "바닥판(버팀 2개 붙음)", 1, base, "240×96 mm, 버팀이 위로 서게 뽑아요"),
     ("000-ring2.stl", "멈춤 고리(얇은 것, 2 mm)", 20, lambda: ring(2.0), "꼬치에 밀어 넣어 부품이 빠지지 않게 해요"),

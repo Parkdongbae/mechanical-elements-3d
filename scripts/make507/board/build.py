@@ -3,6 +3,8 @@
 #   python scripts/make507/board/build.py 096 192  그 번호만(STL·그림·검사·ZIP). data.json 은 이미 있는 것에 그 번호만 바꿔 넣음
 #   python scripts/make507/board/build.py stage    무대만
 #   --no-data 를 붙이면 data.json 을 쓰지 않는다(여러 작업자가 동시에 돌릴 때)
+#   --skewer 5.4   꼬치 지름을 바꿔 모든 구멍·홈을 다시 만든다(기본 5.2)
+#   --out 폴더     public 대신 그 폴더에 쓴다(다른 꼬치용 파일을 따로 만들 때)
 import csv
 import importlib.util
 import io
@@ -14,6 +16,24 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+
+
+def _take_opt(name):
+    # core 를 불러오기 전에 --skewer·--out 을 환경 변수로 넘긴다(구멍 크기가 불러올 때 정해지므로)
+    if name in sys.argv:
+        i = sys.argv.index(name)
+        val = sys.argv[i + 1]
+        del sys.argv[i:i + 2]
+        return val
+    return None
+
+
+_sk = _take_opt("--skewer")
+_out = _take_opt("--out")
+if _sk:
+    os.environ["MM507_SKEWER"] = _sk
+if _out:
+    os.environ["MM507_OUT"] = os.path.abspath(_out)
 import core as K  # noqa: E402
 import stage as S  # noqa: E402
 
@@ -46,7 +66,9 @@ def build_stage():
     for name, ok, txt in rows:
         print(f"  [{'통과' if ok else '실패'}] {name}: {txt}")
     return dict(parts=out, figs=figs, checks=[dict(name=a, ok=b, text=c) for a, b, c in rows],
-                fit=K.FIT_D, turn=K.TURN_D, test_fit=list(S.TEST_FIT), test_turn=list(S.TEST_TURN))
+                fit=K.FIT_D, turn=K.TURN_D, test_fit=list(S.TEST_FIT), test_turn=list(S.TEST_TURN),
+                slot=S.SLOT_W, test_slot=list(S.TEST_SLOT),
+                skewer=K.SKEWER_D, skewer_ref=K.SKEWER_REF, skewer_ok=list(K.SKEWER_OK), fit_allow=K.FIT_ALLOW, turn_allow=K.TURN_ALLOW)
 
 
 def write_zip(no, mod, parts):
@@ -116,6 +138,7 @@ def main(args):
     if not nos and "stage" not in args:
         nos = all_item_nos()
     bad = 0
+    print(f"꼬치 Ø{K.SKEWER_D:g} → 꼭 끼는 구멍 Ø{K.FIT_D:g}, 도는 구멍 Ø{K.TURN_D:g}, 고리 Ø{K.RING_D:g} (쓰는 곳: {K.OUT_DIR})")
     if want_stage:
         print("무대")
         data["stage"] = build_stage()

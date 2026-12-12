@@ -217,7 +217,7 @@ def guide_solid(i):
     return guide().translate((GUIDE_X[i], BAR_Y, 0.0))
 
 
-def _sk(x, y, d_end, r=2.5):
+def _sk(x, y, d_end, r=K.SKEWER_D / 2):
     return _cyl(r, -K.BOARD_T, d_end, n=32).translate((x, y, 0))
 
 
@@ -266,7 +266,7 @@ def overlaps(angles=range(0, 360, 15)):
 
 def band_hull(anchor, post_x, y):
     """고무줄이 지나는 자리(기둥 목 둘레와 걸이 꼬치 둘레를 이은 모양)"""
-    return unary_union([Point(*anchor).buffer(2.5 + BAND_T, 32), Point(post_x, y).buffer(POST_NECK + BAND_T, 32)]).convex_hull
+    return unary_union([Point(*anchor).buffer(K.SKEWER_D / 2 + BAND_T, 32), Point(post_x, y).buffer(POST_NECK + BAND_T, 32)]).convex_hull
 
 
 def post_x(psi):

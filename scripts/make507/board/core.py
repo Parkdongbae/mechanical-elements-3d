@@ -27,7 +27,7 @@ import common as CM  # noqa: E402  (레고판 공통: prism, layers, involute_ge
 import draw as D  # noqa: E402     (레고판 그림 도구: Fig, polys …)
 
 ROOT = os.path.abspath(os.path.join(M507, "..", ".."))
-OUT_DIR = os.path.join(ROOT, "public", "mm507", "print")
+OUT_DIR = os.environ.get("MM507_OUT") or os.path.join(ROOT, "public", "mm507", "print")
 STL_DIR = os.path.join(OUT_DIR, "stl")
 FIG_DIR = os.path.join(OUT_DIR, "fig")
 
@@ -49,10 +49,20 @@ SLOT_D = 5.0                    # 바닥판 홈 깊이
 FLOOR_ROWS = 5                  # 바닥판 앞쪽 구멍 줄: z = 0, 10, 20, 30, 40 → 이름 "바닥 F1" …
 
 # ── 꼬치 ──
-SKEWER_D = 5.2                  # 꼬치 지름(잰 값 5.1~5.2, 굵은 쪽으로 검사)
-FIT_D = 5.35                    # 꼬치가 꼭 끼는 구멍(뒤판·고리·한 몸 부품) — 시험 조각으로 고름
-TURN_D = 5.6                    # 꼬치 둘레를 도는 구멍 — 시험 조각으로 고름
-RING_D = 5.35                   # 멈춤 고리 구멍(꼬치에 빡빡하게)
+# 꼬치 지름 하나만 바꾸면 모든 구멍·홈이 따라 바뀐다.
+#   python build.py --skewer 5.4   (또는 환경 변수 MM507_SKEWER=5.4)
+# 여유값은 뱀부랩 H2C·PLA 시험 출력으로 정함(구멍이 설계보다 0.15~0.2 mm 작게 나옴):
+#   꼬치 5.2 → 꼭 끼는 5.35(시험 1번 꽉 낌), 도는 5.6(시험 5번 잘 돎)
+SKEWER_REF = 5.2                # 배포 파일의 기준 꼬치 지름(잰 값 5.1~5.2 의 굵은 쪽)
+SKEWER_D = float(os.environ.get("MM507_SKEWER") or SKEWER_REF)
+FIT_ALLOW = 0.15                # 꼭 끼는 구멍 = 꼬치 + 0.15
+TURN_ALLOW = 0.40               # 도는 구멍 = 꼬치 + 0.40
+FIT_D = round(SKEWER_D + FIT_ALLOW, 3)    # 뒤판·고리·한 몸 부품
+TURN_D = round(SKEWER_D + TURN_ALLOW, 3)  # 꼬치 둘레를 도는 부품
+RING_D = FIT_D                  # 멈춤 고리 구멍
+# 시범 5가지가 모든 검사를 통과하는 꼬치 지름(2026-12-12 build.py --skewer 로 확인).
+# 5.4 부터 192 피니언 이뿌리 살 1.98 mm, 5.6 에서 458 걸이 받침 1.93 mm 로 2 mm 아래.
+SKEWER_OK = (4.8, 5.3)
 RING_OD = 10.0
 MIN_WALL = 2.0                  # 살 두께 최소
 BED = 256.0                     # 출력판 한 변(다른 학교 프린터도 되게)

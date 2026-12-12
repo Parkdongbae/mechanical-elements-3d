@@ -146,7 +146,7 @@ details.chk>summary{cursor:pointer;color:var(--dim);font-size:13px}
 
 <h2>살 것</h2>
 <div class="card"><table class="kv">
-<tr><td>대나무 꼬치</td><td>지름 5 mm(꼬치구이용). 파일은 실제로 잰 5.1~5.2 mm 꼬치에 맞췄어요. 칼이나 작은 톱으로 잘라 쓰고, 자른 끝은 사포로 다듬어요.</td></tr>
+<tr><td>대나무 꼬치</td><td>지름 5 mm(꼬치구이용). 파일은 실제로 잰 5.1~5.2 mm 꼬치에 맞췄고, 4.8~5.3 mm 꼬치까지 쓸 수 있어요(아래 계산기로 보정값을 구해요). 칼이나 작은 톱으로 잘라 쓰고, 자른 끝은 사포로 다듬어요.</td></tr>
 <tr><td>고무줄·끈</td><td>번호마다 필요한 것만(아래 카드에 적혀 있어요).</td></tr>
 <tr><td>출력 재료</td><td>PLA(옥수수 전분 플라스틱), 층 0.2 mm, 채움 20%, 받침(서포트) 없이.</td></tr>
 </table></div>
@@ -176,6 +176,33 @@ function partsTable(parts,extra){
     return '<tr><td>'+esc(p.label)+(p.pose?'<br><small class="small">'+esc(p.pose)+'</small>':'')+'</td><td>'+esc(p.count)+'</td><td>'+p.size.map(function(v){return Math.round(v)}).join('×')+' mm</td><td>'+(grams(p.volume_cm3)<1?'1 g 미만':'약 '+grams(p.volume_cm3)+' g')+'</td><td><a href="./stl/'+esc(p.file)+'" download>STL</a></td></tr>'}).join('');
   return '<div class="tw"><table class="tbl"><thead><tr><th>부품</th><th>개수</th><th>크기</th><th>무게</th><th>파일</th></tr></thead><tbody>'+rows+(extra||'')+'</tbody></table></div>';
 }
+function calc(st){
+  var ref=st.skewer_ref||st.skewer||5.2;
+  return '<div class="box" id="skcalc" style="margin-bottom:12px"><h4 style="margin:0 0 6px">내 꼬치 지름으로 맞추기</h4>'+
+  '<p class="small" style="margin:0 0 8px">파일은 지름 <b>'+ref+' mm</b> 꼬치에 맞춰 만들었어요. 가진 꼬치를 버니어 캘리퍼스로 몇 개 재서 <b>가장 굵은 값</b>을 넣어요.</p>'+
+  '<label style="font-weight:800">꼬치 지름 <input id="skd" type="number" inputmode="decimal" step="0.05" min="4" max="6.5" value="'+ref+'" style="width:84px;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px"> mm</label>'+
+  '<div id="skout" style="margin-top:8px"></div></div>';
+}
+function calcRun(st){
+  var ref=st.skewer_ref||st.skewer||5.2, fa=st.fit_allow||0.15, ta=st.turn_allow||0.4;
+  var inp=document.getElementById('skd'), out=document.getElementById('skout'); if(!inp)return;
+  function f(v){return v===0?'0 (그대로)':(v>0?'+':'−')+Math.abs(v).toFixed(2)+' mm'}
+  function upd(){
+    var d=parseFloat(inp.value);
+    if(!(d>=4&&d<=6.5)){out.innerHTML='<p class="small">4~6.5 사이 숫자를 넣어요.</p>';return}
+    var c=Math.round((d-ref)/2*100)/100;
+    var ok=st.skewer_ok||[ref-0.4,ref+0.1], big=d<ok[0]-1e-9||d>ok[1]+1e-9;
+    out.innerHTML='<table class="tbl"><tbody>'+
+      '<tr><td>뱀부 스튜디오·오르카 슬라이서</td><td>품질 › 정밀도 › <b>X-Y 구멍 보정</b> = <b style="font-size:17px">'+f(c)+'</b></td></tr>'+
+      '<tr><td>큐라(Cura)</td><td>벽 › <b>구멍 수평 확장</b>(Hole Horizontal Expansion) = <b>'+f(c)+'</b></td></tr>'+
+      '<tr><td>바뀌는 크기</td><td>파일의 꼭 끼는 구멍 '+(ref+fa).toFixed(2)+' → <b>'+(d+fa).toFixed(2)+' mm</b>, 도는 구멍 '+(ref+ta).toFixed(2)+' → <b>'+(d+ta).toFixed(2)+' mm</b>로 설계한 것과 같아져요</td></tr>'+
+      '</tbody></table>'+
+      (c===0?'<p class="small" style="margin:6px 0 0">기준 꼬치와 같아요. 보정 없이 그대로 뽑으면 돼요. 이 파일은 꼬치 '+(st.skewer_ok||[ref,ref]).join('~')+' mm 범위에서 쓸 수 있게 검사했어요.</p>':
+      '<p class="small" style="margin:6px 0 0">이 값은 바닥과 수직으로 뚫린 구멍과 홈에 모두 똑같이 걸려요. <b>X-Y 윤곽 보정</b>은 0으로 둬요. 옆으로 누운 구멍(458 걸이 받침의 옆 구멍 등)에는 걸리지 않아서, 빡빡하면 꼬치 끝을 사포로 다듬어요. 그래도 시험 조각을 먼저 뽑아 확인해요.</p>')+
+      (big?'<p class="small" style="margin:6px 0 0;color:var(--warn)"><b>'+ok[0]+'~'+ok[1]+' mm를 벗어났어요.</b> 꼬치가 굵으면 구멍이 커져서 2 mm보다 얇은 벽이 생겨요(예: 192 맹글 휠의 작은 톱니바퀴). 가능하면 '+ok[0]+'~'+ok[1]+' mm 꼬치를 쓰거나, 그 지름에 맞춘 파일을 따로 만들어 달라고 알려 주세요.</p>':'');
+  }
+  inp.addEventListener('input',upd); upd();
+}
 function render(d){
   var st=d.stage, ring={};
   st.parts.forEach(function(p){if(/ring/.test(p.file))ring[p.file]=p});
@@ -183,12 +210,13 @@ function render(d){
   document.getElementById('stage').innerHTML=(st.figs||[]).filter(function(f){return /stage/.test(f)}).map(function(f){return fig(f,'무대 한 벌 그림')}).join('')+
     '<h4 style="margin:12px 0 6px">뽑을 것</h4>'+partsTable(main.concat(st.parts.filter(function(p){return /ring/.test(p.file)})))+
     '<p class="small" style="margin:8px 0 0">뒤판 구멍은 가로 A~U, 세로 1~15로 이름이 새겨져 있어요(간격 10 mm). 멈춤 고리는 꼬치에 밀어 넣어 부품이 빠지지 않게 해요 — 넉넉히 뽑아 두면 여러 기계에 써요.</p>';
-  var t=st.parts.filter(function(p){return /test/.test(p.file)})[0];
-  document.getElementById('test').innerHTML=(st.figs||[]).filter(function(f){return /test/.test(f)}).map(function(f){return fig(f,'시험 조각 그림')}).join('')+
+  var t=st.parts.filter(function(p){return p.file==='000-test.stl'})[0], ts=st.parts.filter(function(p){return p.file==='000-slot-test.stl'})[0];
+  document.getElementById('test').innerHTML=calc(st)+(st.figs||[]).filter(function(f){return /test/.test(f)}).map(function(f){return fig(f,'시험 조각 그림')}).join('')+
     '<ol class="steps"><li>시험 조각을 뽑아요. <a class="btn" style="min-height:34px;margin-left:6px" href="./stl/'+esc(t.file)+'" download>시험 조각 STL</a></li>'+
     '<li>꼬치를 1~3번 구멍에 꽂아 봐요. <b>손으로 밀어 넣을 수 있고, 돌려도 안 도는</b> 구멍을 골라요. 기본 파일은 '+st.fit+' mm(2번)예요.</li>'+
     '<li>4~6번 구멍에 꼬치를 꽂고 조각을 돌려 봐요. <b>걸림 없이 부드럽게 도는</b> 가장 작은 구멍을 골라요. 기본 파일은 '+st.turn+' mm(5번)예요.</li>'+
-    '<li>2번·5번이 맞으면 그대로 뽑아요. 다르면 출력 프로그램의 「X-Y 구멍 보정」을 바꿔요(<a href="../make/#bambu">뱀부랩 보정법</a>). 구멍 사이가 0.05 mm씩이라, 1번(또는 4번)이 맞으면 <b>−0.05</b>, 3번(또는 6번)이 맞으면 <b>+0.05</b>예요. 셋 다 안 들어가면 <b>+0.10</b>부터 해 봐요.</li>'+'<li>두 값이 다르면 <b>꼭 끼는 구멍(1~3번) 쪽</b>을 따라요. 그때 도는 부품이 빡빡하면 꼬치 그 부분을 사포로 살짝 다듬어요.</li></ol>';
+    '<li>2번·5번이 맞으면 그대로 뽑아요. 다르면 출력 프로그램의 「X-Y 구멍 보정」을 바꿔요(<a href="../make/#bambu">뱀부랩 보정법</a>). 보정값만큼 구멍 벽이 한쪽마다 움직여서 지름은 두 배로 바뀌어요. 1번이 맞으면 <b>−0.03</b>, 3번이 맞으면 <b>+0.03</b>, 4번이 맞으면 <b>−0.05</b>, 6번이 맞으면 <b>+0.05</b>예요. 1~3번에 다 안 들어가면 <b>+0.10</b>으로 다시 뽑아 봐요.</li>'+'<li>두 값이 다르면 <b>꼭 끼는 구멍(1~3번) 쪽</b>을 따라요. 그때 도는 부품이 빡빡하면 꼬치 그 부분을 사포로 살짝 다듬어요.</li></ol>'+(ts?'<h4 style="margin:14px 0 6px">바닥판 홈 고르기</h4><p style="margin:0 0 6px">뒤판을 꽂는 바닥판 홈도 프린터마다 조금씩 달라요. 크고 오래 걸리는 바닥판을 뽑기 전에 <b>홈 시험 조각</b>으로 먼저 골라요. <a class="btn alt" style="min-height:34px;margin-left:6px" href="./stl/'+esc(ts.file)+'" download>홈 시험 조각 STL</a></p><ol class="steps"><li>뒤판 아래 끝을 1~3번 홈(폭 '+st.test_slot.join(' / ')+' mm)에 끼워 봐요.</li><li><b>손으로 꾹 눌러 끼워지고, 흔들어도 덜컥거리지 않는</b> 홈을 골라요. 기본 바닥판은 '+st.slot+' mm(2번)예요.</li><li>1번이나 3번이 맞으면 그 폭으로 바닥판 파일을 바꿔야 해요. 급하면 헐거운 홈에 종이를 한 겹 끼워도 돼요.</li></ol>':'');
+  calcRun(st);
   var box=document.getElementById('items');
   box.innerHTML=d.items.map(function(it){var p=pad(it.no);
     return '<details class="card guide" id="g'+p+'"><summary><span class="no" style="display:inline-block;background:var(--c-print);color:#fff;border-radius:8px;padding:0 9px;font-weight:800">'+p+'</span><h3>'+esc(it.name)+'</h3><span class="sub">'+esc(it.principle)+'</span></summary><div class="body"></div></details>'}).join('');
