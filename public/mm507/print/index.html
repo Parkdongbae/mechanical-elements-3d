@@ -156,12 +156,53 @@ details.chk>summary{cursor:pointer;color:var(--dim);font-size:13px}
 
 <h2><span class="step-n">2</span>시험 조각으로 구멍 고르기</h2>
 <div class="card" id="test"></div>
+<details class="card howto" id="bambu">
+<summary>뱀부랩(Bambu Lab) 프린터로 구멍 크기 맞추는 법</summary>
+<div class="hb">
+<p class="key">뱀부랩 출력 프로그램(Bambu Studio)에서는 <b>「X-Y 구멍 보정」</b>(영어 메뉴: X-Y hole compensation) 값 하나만 바꾸면 돼요. 넣은 값만큼 구멍 벽이 <b>한쪽마다</b> 움직여서, 구멍 지름은 그 값의 <b>두 배</b>만큼 바뀌어요. +0.05 mm를 넣으면 구멍 지름이 0.1 mm 커져요. 이 값은 뒤판 구멍, 부품 구멍, 바닥판 홈처럼 바닥과 수직으로 뚫린 구멍과 홈에 모두 똑같이 걸려요.</p>
+<h4>1. 보정 없이 시험 조각 뽑기</h4>
+<ol><li>시험 조각 STL을 Bambu Studio에서 열어요. 글자가 새겨진 면이 위로 오게(구멍이 위를 보게) 놓아요.</li>
+<li>「X-Y 구멍 보정」이 <b>0</b>인지 확인하고 PLA로 뽑아요.</li>
+<li>다 식은 뒤에 꼬치를 끼워 봐요. 뜨거울 때 끼우면 결과가 달라져요.</li></ol>
+<h4>2. 맞는 구멍 번호를 보고 보정값 정하기</h4>
+<div class="tw"><table><thead><tr><th>꼭 끼는 구멍(꼬치가 손으로 들어가고 돌지 않아야 해요)</th><th>X-Y 구멍 보정</th></tr></thead><tbody>
+<tr><td>1번도 헐거워요</td><td>−0.05로 다시 시험</td></tr>
+<tr><td>1번이 맞아요</td><td>−0.03</td></tr>
+<tr><td><b>2번이 맞아요</b>(기본)</td><td><b>0 (그대로)</b></td></tr>
+<tr><td>3번이 맞아요</td><td>+0.03</td></tr>
+<tr><td>3번에도 안 들어가요</td><td>+0.10으로 다시 시험</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th>도는 구멍(꼬치 둘레를 걸림 없이 돌아야 해요)</th><th>X-Y 구멍 보정</th></tr></thead><tbody>
+<tr><td>4번이 잘 돌아요</td><td>−0.05</td></tr>
+<tr><td><b>5번이 잘 돌아요</b>(기본)</td><td><b>0 (그대로)</b></td></tr>
+<tr><td>6번만 잘 돌아요</td><td>+0.05</td></tr>
+<tr><td>6번도 빡빡해요</td><td>+0.10으로 다시 시험</td></tr>
+</tbody></table></div>
+<p class="small">두 값이 다르면 <b>꼭 끼는 구멍 쪽</b> 값을 따라요. 꼬치가 뒤판에서 헐거우면 기계가 흔들리고, 도는 구멍은 조금 빡빡하면 꼬치를 사포로 살짝 다듬으면 돼요. 꼬치 지름을 재서 알고 있다면 위의 「내 꼬치 지름으로 맞추기」 계산기 값을 먼저 넣고 시험 조각으로 확인해도 돼요.</p>
+<h4>3. Bambu Studio에서 값 넣기</h4>
+<ol><li>위쪽 <b>준비(Prepare)</b> 탭을 눌러요.</li>
+<li>왼쪽 <b>공정(Process)</b> 설정에서 <b>품질(Quality)</b> 탭을 열어요.</li>
+<li><b>정밀도(Precision)</b> 묶음에서 <b>X-Y 구멍 보정</b>에 값을 넣어요. 안 보이면 공정 설정 위쪽의 <b>고급(Advanced)</b> 스위치를 켜요. 메뉴 이름은 프로그램 버전에 따라 조금 다를 수 있어요.</li>
+<li><b>저장 아이콘 → 새 이름으로 저장</b>을 눌러 「507 꼬치 맞춤」 같은 이름으로 남겨 두면, 다음부터는 이 설정만 고르면 돼요.</li></ol>
+<h4>4. 헷갈리기 쉬운 항목</h4>
+<div class="tw"><table><thead><tr><th>항목</th><th>할 일</th><th>까닭</th></tr></thead><tbody>
+<tr><td>X-Y 구멍 보정</td><td>여기만 바꿔요</td><td>구멍과 홈 크기만 바뀌어요</td></tr>
+<tr><td>X-Y 윤곽 보정</td><td>0으로 둬요</td><td>부품 바깥 크기가 바뀌어 톱니가 맞물리는 거리가 달라져요</td></tr>
+<tr><td>코끼리 발 보정</td><td>기본값 그대로 둬요</td><td>첫 층이 옆으로 퍼지는 것을 막아 줘요</td></tr>
+</tbody></table></div>
+<h4>5. 그래도 안 맞을 때</h4>
+<ul><li><b>구멍 아래쪽만 빡빡해요:</b> 첫 층이 눌려 퍼진 거예요. 꼬치를 넣고 몇 번 돌리거나 칼로 구멍 가장자리만 살짝 다듬어요.</li>
+<li><b>옆으로 누운 구멍이 안 맞아요:</b> 바닥과 나란히 뚫린 구멍(458 걸이 받침의 옆 구멍 등)에는 이 보정이 걸리지 않아요. 꼬치 끝을 사포로 다듬어요.</li>
+<li><b>뒤판이 바닥판 홈에서 헐거워요:</b> 아래 「바닥판 홈 고르기」의 홈 시험 조각으로 홈 폭을 골라요. 급하면 종이를 한 겹 끼워요.</li>
+<li><b>필라멘트나 노즐을 바꿨어요:</b> PETG·ABS는 PLA와 줄어드는 정도가 달라요. 0.4 mm가 아닌 노즐도 마찬가지예요. 시험 조각을 다시 뽑아 확인해요.</li></ul>
+</div>
+</details>
 
 <h2><span class="step-n">3</span>만들어 보기 <span id="gcount" class="small"></span></h2>
 <p class="small" style="margin:-4px 0 8px">카드를 누르면 펼쳐져요.</p>
 <div id="items"></div>
 
-<div class="note">이 시범 부품은 계산과 그림으로만 확인했어요. <b>아직 실제로 뽑아 조립해 보지 않았어요.</b> 만들어 보다가 맞지 않으면 알려 주세요. 구멍이 빡빡하거나 헐거우면 <a href="../make/#bambu">구멍 크기 맞추는 법</a>을 봐요.</div>
+<div class="note"><b>212 제네바 스톱</b>은 실제로 뽑아 조립해서 잘 움직이는 것을 확인했어요(뱀부랩 H2C, PLA). 나머지 넷은 아직 계산과 그림으로만 확인했어요. 만들어 보다가 맞지 않으면 알려 주세요. 구멍이 빡빡하거나 헐거우면 <a href="#bambu">구멍 크기 맞추는 법</a>을 봐요.</div>
 </div>
 <script>
 (function(){
@@ -215,7 +256,7 @@ function render(d){
     '<ol class="steps"><li>시험 조각을 뽑아요. <a class="btn" style="min-height:34px;margin-left:6px" href="./stl/'+esc(t.file)+'" download>시험 조각 STL</a></li>'+
     '<li>꼬치를 1~3번 구멍에 꽂아 봐요. <b>손으로 밀어 넣을 수 있고, 돌려도 안 도는</b> 구멍을 골라요. 기본 파일은 '+st.fit+' mm(2번)예요.</li>'+
     '<li>4~6번 구멍에 꼬치를 꽂고 조각을 돌려 봐요. <b>걸림 없이 부드럽게 도는</b> 가장 작은 구멍을 골라요. 기본 파일은 '+st.turn+' mm(5번)예요.</li>'+
-    '<li>2번·5번이 맞으면 그대로 뽑아요. 다르면 출력 프로그램의 「X-Y 구멍 보정」을 바꿔요(<a href="../make/#bambu">뱀부랩 보정법</a>). 보정값만큼 구멍 벽이 한쪽마다 움직여서 지름은 두 배로 바뀌어요. 1번이 맞으면 <b>−0.03</b>, 3번이 맞으면 <b>+0.03</b>, 4번이 맞으면 <b>−0.05</b>, 6번이 맞으면 <b>+0.05</b>예요. 1~3번에 다 안 들어가면 <b>+0.10</b>으로 다시 뽑아 봐요.</li>'+'<li>두 값이 다르면 <b>꼭 끼는 구멍(1~3번) 쪽</b>을 따라요. 그때 도는 부품이 빡빡하면 꼬치 그 부분을 사포로 살짝 다듬어요.</li></ol>'+(ts?'<h4 style="margin:14px 0 6px">바닥판 홈 고르기</h4><p style="margin:0 0 6px">뒤판을 꽂는 바닥판 홈도 프린터마다 조금씩 달라요. 크고 오래 걸리는 바닥판을 뽑기 전에 <b>홈 시험 조각</b>으로 먼저 골라요. <a class="btn alt" style="min-height:34px;margin-left:6px" href="./stl/'+esc(ts.file)+'" download>홈 시험 조각 STL</a></p><ol class="steps"><li>뒤판 아래 끝을 1~3번 홈(폭 '+st.test_slot.join(' / ')+' mm)에 끼워 봐요.</li><li><b>손으로 꾹 눌러 끼워지고, 흔들어도 덜컥거리지 않는</b> 홈을 골라요. 기본 바닥판은 '+st.slot+' mm(2번)예요.</li><li>1번이나 3번이 맞으면 그 폭으로 바닥판 파일을 바꿔야 해요. 급하면 헐거운 홈에 종이를 한 겹 끼워도 돼요.</li></ol>':'');
+    '<li>2번·5번이 맞으면 그대로 뽑아요. 다르면 출력 프로그램의 「X-Y 구멍 보정」을 바꿔요(<a href="#bambu">뱀부랩 보정법</a>). 보정값만큼 구멍 벽이 한쪽마다 움직여서 지름은 두 배로 바뀌어요. 1번이 맞으면 <b>−0.03</b>, 3번이 맞으면 <b>+0.03</b>, 4번이 맞으면 <b>−0.05</b>, 6번이 맞으면 <b>+0.05</b>예요. 1~3번에 다 안 들어가면 <b>+0.10</b>으로 다시 뽑아 봐요.</li>'+'<li>두 값이 다르면 <b>꼭 끼는 구멍(1~3번) 쪽</b>을 따라요. 그때 도는 부품이 빡빡하면 꼬치 그 부분을 사포로 살짝 다듬어요.</li></ol>'+(ts?'<h4 style="margin:14px 0 6px">바닥판 홈 고르기</h4><p style="margin:0 0 6px">뒤판을 꽂는 바닥판 홈도 프린터마다 조금씩 달라요. 크고 오래 걸리는 바닥판을 뽑기 전에 <b>홈 시험 조각</b>으로 먼저 골라요. <a class="btn alt" style="min-height:34px;margin-left:6px" href="./stl/'+esc(ts.file)+'" download>홈 시험 조각 STL</a></p><ol class="steps"><li>뒤판 아래 끝을 1~3번 홈(폭 '+st.test_slot.join(' / ')+' mm)에 끼워 봐요.</li><li><b>손으로 꾹 눌러 끼워지고, 흔들어도 덜컥거리지 않는</b> 홈을 골라요. 기본 바닥판은 '+st.slot+' mm(2번)예요.</li><li>1번이나 3번이 맞으면 그 폭으로 바닥판 파일을 바꿔야 해요. 급하면 헐거운 홈에 종이를 한 겹 끼워도 돼요.</li></ol>':'');
   calcRun(st);
   var box=document.getElementById('items');
   box.innerHTML=d.items.map(function(it){var p=pad(it.no);
@@ -247,6 +288,10 @@ function body(it,ring){
     '<details class="chk" style="margin-top:10px"><summary>계산으로 확인한 것 ('+ok+'/'+it.checks.length+' 통과)</summary><ul class="small">'+it.checks.map(function(c){return '<li><span class="'+(c.ok?'okb':'badb')+'">'+(c.ok?'통과':'실패')+'</span> '+esc(c.name)+': '+esc(c.text)+'</li>'}).join('')+'</ul></details>';
 }
 })();
+</script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#bambu"]');if(!a)return;var d=document.getElementById('bambu');if(d){d.open=true}});
+if(location.hash==='#bambu'){var d=document.getElementById('bambu');if(d){d.open=true;d.scrollIntoView()}}
 </script>
 </body>
 </html>
