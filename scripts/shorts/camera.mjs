@@ -136,6 +136,9 @@ export async function planCamera(page, n, { force = false } = {}) {
   const vl = Math.hypot(...vd);
   const yaw0 = Math.atan2(vd[0], vd[2]);
   const pitch0 = Math.asin(vd[1] / vl);
+  // 판화 구도가 이미 오른쪽 옆(25° 넘게)이면 반대로 돌아 정면 쪽으로 온다 — 그대로 오른쪽으로 45° 더 돌면
+  // 전시대 뒤로 넘어가 뒷틀이 보였다(254~259·264, 사용자 지적 2026-12-13)
+  const orbitSign = yaw0 > 25 * DEG ? -1 : 1;
   // 거리: 부품 높이가 화면 높이의 42%(분할 화면 아래 칸 960px 안에 들어가게), 폭(이름표 포함)이 85% 이하
   const tanV = Math.tan((info.fov * DEG) / 2);
   let wMin = mn[0];
@@ -191,7 +194,7 @@ export async function planCamera(page, n, { force = false } = {}) {
     const a = K[j];
     const b = K[j + 1];
     const k = smooth((t - a.t) / (b.t - a.t));
-    const yaw = yaw0 + lerp(a.yaw, b.yaw, k) * DEG;
+    const yaw = yaw0 + orbitSign * lerp(a.yaw, b.yaw, k) * DEG;
     const pitch = pitch0 + lerp(a.pitch, b.pitch, k) * DEG;
     const dist = d0 * lerp(a.dist, b.dist, k);
     const ta = tgtOf(a.tgt);
