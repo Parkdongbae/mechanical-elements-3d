@@ -3,6 +3,7 @@
 
 import * as THREE from 'three';
 import { radialTexture } from './text';
+import { isBright } from './theme';
 
 let quality: 'high' | 'low' = 'high';
 /** Museum 이 장면 품질에 맞춰 부른다 */
@@ -322,6 +323,16 @@ const DOT_FS = /* glsl */ `
     float core = 1.0 - smoothstep(0.0, 0.45, d);
     gl_FragColor = vec4((uColor * a + vec3(core) * 0.6) * uOpacity * 1.8, 1.0);
   }`;
+// 밝은 전시장: 가산 빛 점은 밝은 바닥·벽에서 사라지므로 또렷한 색 점(보통 혼합)으로
+const DOT_FS_BRIGHT = /* glsl */ `
+  uniform vec3 uColor; uniform float uOpacity;
+  varying float vT;
+  void main() {
+    float d = length(gl_PointCoord - 0.5) * 2.0;
+    float a = 1.0 - smoothstep(0.55, 1.0, d);
+    float core = 1.0 - smoothstep(0.0, 0.35, d);
+    gl_FragColor = vec4(mix(uColor * 0.85, vec3(1.0), core * 0.35), a * clamp(uOpacity, 0.0, 1.0));
+  }`;
 
 /** 곡선을 따라 흐르는 빛 점. speed m/s(음수면 거꾸로) */
 export class FlowDots extends THREE.Points {
@@ -341,10 +352,10 @@ export class FlowDots extends THREE.Points {
     const mat = new THREE.ShaderMaterial({
       uniforms: { uColor: { value: new THREE.Color(o.color ?? 0x5fd7ff) }, uSize: { value: o.size ?? 0.08 }, uScale: { value: 800 }, uOpacity: { value: o.opacity ?? 1 } },
       vertexShader: DOT_VS,
-      fragmentShader: DOT_FS,
+      fragmentShader: isBright() ? DOT_FS_BRIGHT : DOT_FS,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending
+      blending: isBright() ? THREE.NormalBlending : THREE.AdditiveBlending
     });
     super(geo, mat);
     this.curve = curve;
@@ -463,11 +474,14 @@ export function lightCone(height: number, bottomRadius: number, color = 0xfff1d8
   return m;
 }
 
-/** 바닥에 깔리는 둥근 빛 웅덩이(가산) */
+/**
+ * 바닥에 깔리는 둥근 빛 웅덩이(가산). 밝은 전시장에서는 가산 빛이 밝은 바닥에 묻히므로
+ * 보통 혼합의 옅은 색 원(바닥 안내 표시)으로 그린다 — 흰색 웅덩이는 거의 안 보이게 된다.
+ */
 export function lightPool(radius: number, color = 0xffffff, opacity = 0.35): THREE.Mesh {
   const m = new THREE.Mesh(
     new THREE.PlaneGeometry(radius * 2, radius * 2),
-    new THREE.MeshBasicMaterial({ map: radialTexture(), color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
+    new THREE.MeshBasicMaterial({ map: radialTexture(), color, transparent: true, opacity, blending: isBright() ? THREE.NormalBlending : THREE.AdditiveBlending, depthWrite: false, fog: false })
   );
   m.rotation.x = -Math.PI / 2;
   m.position.y = 0.012;

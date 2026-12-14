@@ -8,6 +8,7 @@ import { darkMetal, emissive } from '../../kit/mats';
 import { lightCone } from '../../kit/fx';
 import { LAYER_NO_REFLECT } from '../../kit/env';
 import { mergeStatic } from '../../kit/merge';
+import { BRIGHT } from '../../kit/theme';
 
 // 관 전체 공용 묶음: sharedBegin ~ sharedEnd 사이에 만든 등기구·받침은 구역이 달라도 한 묶음(재질별 한 번)으로 그린다
 interface Shared {
@@ -70,7 +71,8 @@ export function spotsMerged(kit: HallKit, list: SpotOpts[]): THREE.SpotLight[] {
     fix.lookAt(tx, ty, tz);
     fix.rotateX(-Math.PI / 2);
     fx.add(fix);
-    if (o.cone) {
+    // 빛 원뿔(가산)은 밝은 전시장에서 뿌연 막처럼 보여 뺀다
+    if (o.cone && !kit.bright) {
       const d = new THREE.Vector3(tx - fxp, ty - fyp, tz - fzp);
       const len = d.length();
       const cone = lightCone(len, Math.tan(angle) * len * 0.92, color, o.coneOpacity ?? 0.1, 0.1);
@@ -103,9 +105,12 @@ export function pedestalSet(kit: HallKit): PedSet {
 function makePedSet(kit: HallKit): PedSet {
   const g = new THREE.Group();
   g.name = 'tesla-pedestals';
-  const bodyM = darkMetal({ color: 0x1d2128, rough: 0.28 });
-  const topM = new THREE.MeshPhysicalMaterial({ color: 0x0e1116, metalness: 0.4, roughness: 0.12, clearcoat: 1 });
-  const glowM = emissive(kit.color, 4);
+  // 밝은 전시장: 키트 받침과 같은 흰 받침
+  const bodyM = kit.bright ? new THREE.MeshStandardMaterial({ color: BRIGHT.plinth, metalness: 0.05, roughness: 0.45 }) : darkMetal({ color: 0x1d2128, rough: 0.28 });
+  const topM = kit.bright
+    ? new THREE.MeshPhysicalMaterial({ color: BRIGHT.plinthTop, metalness: 0.05, roughness: 0.3, clearcoat: 0.6 })
+    : new THREE.MeshPhysicalMaterial({ color: 0x0e1116, metalness: 0.4, roughness: 0.12, clearcoat: 1 });
+  const glowM = emissive(kit.color, kit.bright ? 2.2 : 4);
   return {
     add(kind, x, z, size, h): void {
       const p = new THREE.Group();

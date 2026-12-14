@@ -14,6 +14,7 @@ import { Particles } from './fx';
 import { darkMetal, emissive } from './mats';
 import { mergeStatic } from './merge';
 import type { SpawnView } from './player';
+import { isBright } from './theme';
 
 export interface Interactable {
   id: string;
@@ -60,6 +61,11 @@ export class HallKit {
   /** 들어설 때 카메라(선택, 없으면 기본 뒤따르기 시점) — 문으로 들어올 때도 쓴다 */
   spawnView: SpawnView | null = null;
   private updaters: ((dt: number, t: number) => void)[] = [];
+  /**
+   * 밝은 전시장 모드인가(지을 때 정해진다). 관 코드는 직접 만든 벽·바닥·조명·가산 빛 장식을 이 값으로 고른다.
+   * 모드를 바꾸면 Museum 이 관을 다시 지으므로 관은 「바뀔 때」를 따로 처리하지 않아도 된다.
+   */
+  readonly bright: boolean = isBright();
 
   constructor(
     readonly hallId: HallId,
@@ -113,6 +119,7 @@ export class HallKit {
    * 관이 이미 옮기거나 합친 등기구(부모가 kit.root 가 아님)는 건드리지 않는다.
    */
   finish(): void {
+    if (this.bright) this.addBrightLights();
     const list = this.root.children.filter((o) => o.userData.kitFixture !== undefined && o.children.length === 2 && o.visible);
     if (list.length < 2) return;
     const g = new THREE.Group();
@@ -134,6 +141,29 @@ export class HallKit {
       g.attach(f);
     }
     mergeStatic(g);
+  }
+
+  /**
+   * 밝은 전시장 바탕빛: 하늘·바닥 반구광 + 그림자 없는 위쪽 채움 빛 두 개(관 전체에 한 번).
+   * kit.root 아래라 바깥 장면 체험(x.isolate)이 방을 숨기면 함께 꺼진다.
+   */
+  private addBrightLights(): void {
+    // 전시 조명·문 조명은 어두운 방 기준 세기라 밝은 방에서는 하얗게 타 보인다 → 줄인다
+    this.root.traverse((o) => {
+      const l = o as THREE.Light;
+      if ((l as THREE.SpotLight).isSpotLight) l.intensity *= 0.5;
+      else if ((l as THREE.PointLight).isPointLight) l.intensity *= 0.6;
+    });
+    const g = new THREE.Group();
+    g.name = 'kit-bright-lights';
+    g.add(new THREE.HemisphereLight(0xffffff, 0xb9b3aa, 2.1));
+    const key = new THREE.DirectionalLight(0xfff6ea, 1.1);
+    key.position.set(6, 14, 8);
+    g.add(key, key.target);
+    const fill = new THREE.DirectionalLight(0xe8f0ff, 0.55);
+    fill.position.set(-8, 10, -6);
+    g.add(fill, fill.target);
+    this.root.add(g);
   }
 
   /** 칸막이 벽(충돌 + 미니 지도 선). 보이는 벽은 따로 만든다 */

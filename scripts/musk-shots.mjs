@@ -3,6 +3,7 @@
 //  전시대: 전시대 id(예: timeline, soon) 또는 문 'door:lobby' 또는 '-'(없음)
 //  시점: follow(들어선 자리, 3인칭) | near(전시대 앞으로 가서) | open(전시대 체험 열기) | wide(높은 곳에서 전경) | top(위에서) | cam:x,y,z,tx,ty,tz
 //  크기: 1280x800(기본) | 390x844 …   테마: dark(기본) | light   (낮은 품질: QUALITY=low)
+//  박물관 환경 모드: MUSK_ENV=bright(밝은 전시장, 박물관 기본) | dark(어두운 전시장). 주면 그림 이름 끝에 -bright / -dim 이 붙는다
 //  leak: 7개 관 두 바퀴 → 로비에서 geometries·textures·렌더러 상태 비교, 홈·#/lab/bike 뒤 상태
 //  flow: 홈 카드 → 로비 → 걸어서 문 → 관 → 로비 → 체험·수첩·지도 → 나가서 #/lab/bike·홈 (키보드, 그리고 390x844 터치)
 // 그림은 shots/musk/ 에. 프레임 시간(평균·95%·최악, fps)과 그리기 호출 수를 함께 찍는다.
@@ -73,8 +74,12 @@ export class ErrorOverlay extends HTMLElement{}`
       s.theme = t.theme;
       s.quality = t.quality;
       localStorage.setItem('mech3d-settings-v1', JSON.stringify(s));
+      if (t.env && !sessionStorage.getItem('musk-env-init')) {
+        sessionStorage.setItem('musk-env-init', '1');
+        localStorage.setItem('musk-theme-v1', t.env);
+      }
     } catch {}
-  }, { theme, quality: process.env.QUALITY ?? 'high' });
+  }, { theme, quality: process.env.QUALITY ?? 'high', env: process.env.MUSK_ENV ?? '' });
   await page.goto(BASE + hash, { waitUntil: 'load' });
   return page;
 }
@@ -99,7 +104,7 @@ const shot = async (p, name) => {
   await p.screenshot({ path: file });
   console.log('shot', file);
 };
-const tag = `${W}x${H}-${theme}${process.env.QUALITY === 'low' ? '-low' : ''}`;
+const tag = `${W}x${H}-${theme}${process.env.QUALITY === 'low' ? '-low' : ''}${process.env.MUSK_ENV ? (process.env.MUSK_ENV === 'dark' ? '-dim' : '-bright') : ''}`;
 
 async function measure(p, ms = 2500) {
   await frames(p, true);

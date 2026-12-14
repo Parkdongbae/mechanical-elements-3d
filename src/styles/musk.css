@@ -349,6 +349,16 @@
   animation: mk-title 3.2s ease forwards;
 }
 
+/* 밝은 전시장: 관 이름이 흰 바탕에 묻히지 않게 그림자를 짙게, 윗글은 빛 번짐 대신 또렷하게 */
+.mk-hud.is-bright .mk-title small {
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+  filter: brightness(0.8);
+}
+
+.mk-hud.is-bright .mk-title strong {
+  text-shadow: 0 0 22px color-mix(in srgb, var(--mk-c) 55%, transparent), 0 2px 10px rgba(10, 14, 22, 0.75), 0 0 2px rgba(10, 14, 22, 0.6);
+}
+
 @keyframes mk-title {
   0% {
     opacity: 0;

@@ -154,9 +154,12 @@ export default function createHall(): Hall {
       kit.spot({ target: [-10.6, 0.8, 10.6], from: [-9.0, 6.0, 7.5], color: 0xeaf1ff, intensity: 80, angle: 0.4, cone: false });
       kit.spot({ target: [10.3, 1.0, 10.4], from: [8.6, 6.0, 7.4], color: 0xeaf1ff, intensity: 80, angle: 0.42, cone: false });
       // 은은한 채움 빛: 은회색 몸과 작업대가 검게 묻히지 않게(그리기 호출 없음)
-      kit.root.add(new THREE.HemisphereLight(0xe6eeff, 0x2a2e35, 0.85));
+      if (!kit.bright) kit.root.add(new THREE.HemisphereLight(0xe6eeff, 0x2a2e35, 0.85));
       // 가운데 무대 둘레 빛 고리 두 겹(바닥에 붙은 얇은 띠)
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0xcfe0ff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
+      // 밝은 전시장: 가산 흰 고리는 흰 바닥에 묻히므로 옅은 남회색 선으로
+      const ringMat = kit.bright
+        ? new THREE.MeshBasicMaterial({ color: 0x6f7c92, transparent: true, opacity: 0.55, depthWrite: false })
+        : new THREE.MeshBasicMaterial({ color: 0xcfe0ff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
       // 둘레 전시대마다 빛 고리(같은 메시에 합친다)
       const ringAt = (x: number, z: number, r0: number, r1: number): THREE.BufferGeometry => new THREE.RingGeometry(r0, r1, 96).rotateX(-Math.PI / 2).translate(x, 0, z);
       const rings = mergeGeometries([

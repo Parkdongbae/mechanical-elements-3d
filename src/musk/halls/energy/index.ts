@@ -90,9 +90,10 @@ export default function createHall(): Hall {
         kit.root.add(s);
       }
       // 간판(북쪽 벽)
-      const wSign = textPlane(TEXT.signs.west, 0.95, { size: 96, color: '#c8ffd6', glow: '#3fcf6a', emissive: 1 });
+      // 밝은 전시장: 옅은 빛 글자는 흰 벽에 묻히므로 진한 주제색 글자로
+      const wSign = textPlane(TEXT.signs.west, 0.95, kit.bright ? { size: 96, color: '#1c7a3d' } : { size: 96, color: '#c8ffd6', glow: '#3fcf6a', emissive: 1 });
       wSign.position.set(-9.5, 5.6, -11.94);
-      const eSign = textPlane(TEXT.signs.east, 0.95, { size: 96, color: '#d8f6ff', glow: '#5fd7ff', emissive: 1 });
+      const eSign = textPlane(TEXT.signs.east, 0.95, kit.bright ? { size: 96, color: '#126f8c' } : { size: 96, color: '#d8f6ff', glow: '#5fd7ff', emissive: 1 });
       eSign.position.set(9.0, 6.05, -11.94);
       kit.root.add(wSign, eSign);
 

@@ -4,11 +4,46 @@
 import * as THREE from 'three';
 import type { SceneManager, EnvSnapshot } from '../../scene/SceneSetup';
 import { microNoise } from './mats';
+import { BRIGHT } from './theme';
 
 /** 빛 원뿔처럼 반사에 넣지 않을 물체의 층 */
 export const LAYER_NO_REFLECT = 2;
 
 let envTex: THREE.Texture | null = null;
+let envTexBright: THREE.Texture | null = null;
+
+/** 밝은 전시장 반사용 환경 지도: 회백색 방 + 넓은 천장 조명판 + 창 같은 큰 소프트박스 */
+function brightEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
+  if (envTexBright) return envTexBright;
+  const env = new THREE.Scene();
+  env.background = new THREE.Color(0x9aa1ab);
+  const strip = (w: number, h: number, x: number, y: number, z: number, c: number, k: number): void => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(x, y, z);
+    m.lookAt(0, 1.5, 0);
+    env.add(m);
+  };
+  // 바닥(조금 어두운 회색)과 벽(밝은 회색) 띠
+  strip(60, 60, 0, -6, 0, 0x6f757e, 1);
+  for (let a = 0; a < 8; a++) {
+    const ang = (a / 8) * Math.PI * 2;
+    strip(16, 8, Math.cos(ang) * 18, 3, Math.sin(ang) * 18, 0xd9dde2, 1);
+  }
+  for (let i = -2; i <= 2; i++) strip(24, 1.6, i * 5, 14, 0, 0xffffff, 2.6);
+  strip(12, 7, -14, 8, 10, 0xfff6ea, 1.8);
+  strip(12, 7, 14, 8, -10, 0xeef4ff, 1.4);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  envTexBright = pmrem.fromScene(env, 0.04).texture;
+  pmrem.dispose();
+  env.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (m.isMesh) {
+      m.geometry.dispose();
+      (m.material as THREE.Material).dispose();
+    }
+  });
+  return envTexBright;
+}
 
 /** 전시장 반사용 환경 지도: 어두운 방 + 천장 띠 조명 + 벽 띠 조명 */
 function museumEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
@@ -54,9 +89,13 @@ export interface MuseumEnvOpts {
   fov?: number;
 }
 
-/** 박물관에 들어갈 때 on, 나갈 때 off */
+/** 박물관에 들어갈 때 on, 나갈 때 off. 밝은 전시장은 theme(true) */
 export class MuseumEnv {
   private snap: EnvSnapshot | null = null;
+  private opts: MuseumEnvOpts = {};
+  private bright = false;
+  /** 밝은 모드가 장면에 넣은 값(바깥 장면 체험이 방을 숨길 때 어두운 값으로 되돌릴지 판단) */
+  private set: { bg: THREE.Color; fog: THREE.Fog; env: THREE.Texture; envI: number; exposure: number } | null = null;
   private camLayer2 = false;
   /** 장면 관리자 스냅숏에 없는 렌더러 값(관이 바꿨다가 못 되돌려도 박물관을 나갈 때 원래대로) */
   private rnd = { clipping: false, shadow: true };
@@ -73,11 +112,8 @@ export class MuseumEnv {
     sm.renderer.shadowMap.enabled = this.rnd.shadow;
     sm.setStageVisible(false);
     sm.setStudioLightsVisible(false);
-    sm.scene.background = new THREE.Color(o.bg ?? 0x05070b);
-    sm.scene.fog = new THREE.Fog(o.bg ?? 0x05070b, o.fogNear ?? 26, o.fogFar ?? 70);
-    sm.scene.environment = museumEnvMap(sm.renderer);
-    sm.scene.environmentIntensity = o.envIntensity ?? 0.55;
-    sm.renderer.toneMappingExposure = o.exposure ?? 1.05;
+    this.opts = o;
+    this.applyLook(this.bright);
     sm.camera.near = 0.08;
     sm.camera.far = 220;
     sm.camera.updateProjectionMatrix();
@@ -91,6 +127,57 @@ export class MuseumEnv {
     // 어두운 전시장에서는 주변광 가림 효과가 거의 안 보이고 비싸다 → 끈다(나갈 때 복원)
     sm.setAOEnabled(false);
     sm.setFovOverride(o.fov ?? 52);
+  }
+
+  /** 어두운 전시장 값(처음 모습) 또는 밝은 전시장 값을 장면에 넣는다 */
+  private applyLook(bright: boolean): void {
+    const sm = this.sm;
+    const o = this.opts;
+    if (!bright) {
+      this.set = null;
+      sm.scene.background = new THREE.Color(o.bg ?? 0x05070b);
+      sm.scene.fog = new THREE.Fog(o.bg ?? 0x05070b, o.fogNear ?? 26, o.fogFar ?? 70);
+      sm.scene.environment = museumEnvMap(sm.renderer);
+      sm.scene.environmentIntensity = o.envIntensity ?? 0.55;
+      sm.renderer.toneMappingExposure = o.exposure ?? 1.05;
+      return;
+    }
+    const bg = new THREE.Color(BRIGHT.bg);
+    const fog = new THREE.Fog(BRIGHT.bg, 40, 130);
+    const env = brightEnvMap(sm.renderer);
+    sm.scene.background = bg;
+    sm.scene.fog = fog;
+    sm.scene.environment = env;
+    sm.scene.environmentIntensity = 0.85;
+    sm.renderer.toneMappingExposure = 1.0;
+    this.set = { bg, fog, env, envI: 0.85, exposure: 1.0 };
+  }
+
+  /** 환경 모드 바꾸기(박물관 안에서 바로) */
+  theme(bright: boolean): void {
+    this.bright = bright;
+    if (this.snap) this.applyLook(bright);
+  }
+
+  /**
+   * 바깥 장면 체험(x.isolate)이 방을 숨길 때: 밝은 모드가 넣은 값이 그대로 남아 있으면 어두운 전시장 값으로 바꿔
+   * 우주·바다·도로 장면이 처음 모습 그대로 보이게 한다(체험이 이미 자기 값을 넣었으면 건드리지 않는다).
+   */
+  isolateLook(): void {
+    const s = this.set;
+    if (!s || !this.snap) return;
+    const sm = this.sm;
+    const o = this.opts;
+    if (sm.scene.background === s.bg) sm.scene.background = new THREE.Color(o.bg ?? 0x05070b);
+    if (sm.scene.fog === s.fog) sm.scene.fog = new THREE.Fog(o.bg ?? 0x05070b, o.fogNear ?? 26, o.fogFar ?? 70);
+    if (sm.scene.environment === s.env) sm.scene.environment = museumEnvMap(sm.renderer);
+    if (sm.scene.environmentIntensity === s.envI) sm.scene.environmentIntensity = o.envIntensity ?? 0.55;
+    if (sm.renderer.toneMappingExposure === s.exposure) sm.renderer.toneMappingExposure = o.exposure ?? 1.05;
+  }
+
+  /** 바깥 장면 체험을 닫은 뒤(체험이 자기 값을 되돌린 다음) 지금 모드 값을 다시 넣는다 */
+  restoreLook(): void {
+    if (this.snap && this.bright) this.applyLook(true);
   }
 
   off(): void {
