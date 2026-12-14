@@ -533,7 +533,68 @@ def draw():
         "흐린 주황 = 실린더 바닥(뒤쪽 6 mm), 진한 주황 = 그 위 벽. 그림 단위 mm.",
     ])
     b = p.save("344-parts.svg", "344 요동 기관 부품 그림")
-    return [a, b]
+    return [a, b, draw_steps()]
+
+
+def draw_steps():
+    """조립 단계 그림(정면 뒤판 좌표, 마지막 칸은 돌리기)"""
+    P, s_, g, pl = state(TH0)
+    gd, td = math.degrees(g), math.degrees(TH0)
+    floor, wall, cover = cylinder_plan()
+    piston, rod_eye = piston_plan()
+    plate, hub, pboss = arm_plan()
+    bar, boss = bearing_beam_plan()
+    cbar, wash = crank_beam_plan()
+    eye = Point(0, 0).buffer(EYE_R, 64).difference(K.turn_hole(0, 0))
+    rod_only = rod_eye.difference(Point(0, 0).buffer(EYE_R, 64))
+    beam1 = unary_union([bar, boss])
+    beam2 = unary_union([cbar, wash])
+    arm_g = _place(unary_union([plate, hub, pboss]), td, C)
+    ring_g = Point(*C).buffer(K.RING_OD / 2, 48).difference(Point(*C).buffer(K.RING_D / 2, 48))
+    pin_g = Point(*P).buffer(K.SKEWER_D / 2 + 0.4, 24)
+
+    def cyl(angle, at):
+        return unary_union([_place(floor, angle, at), _place(wall, angle, at), _place(cover, angle, at)])
+
+    def dowels(angle, at):
+        return [_place(Point(u, v), angle, at).buffer(K.SKEWER_D / 2 + 0.4, 24) for u, v in DOWELS]
+
+    def pist(angle, at_o):
+        # 피스톤 + 막대(눈 빼고), 눈 자리 = 크랭크 핀 P 일 때만 정확하므로 P 기준
+        return _place(unary_union([piston, rod_only]), angle, P)
+
+    cyl_g = cyl(gd, O)
+    pist_g = pist(gd, O)
+    cyl_up = cyl(0.0, O)
+    pist_up = _place(unary_union([piston, rod_only]), 0.0, (O[0], O[1] + pl + ROD_L))
+    base = [("뒤판", K.BOARD_T, "board")]
+    steps = [
+        dict(cap="베어링 막대를 뒤판 앞에 대고, 15 mm 꼬치를 G5·O5 에, 25 mm 꼬치를 K5 에 꽂아요.",
+             new=[beam1], sk=[H_O, *H_BB],
+             stack=base + [("막대", 6, "new"), ("둔덕", 7.1, "new")]),
+        dict(cap="크랭크 받침 막대도 걸어요. 15 mm 꼬치는 G12·O12 에, 25 mm 꼬치는 K13 에 꽂아요.",
+             new=[beam2], old=[beam1], sk=[H_C, *H_CB], sk_old=[H_O, *H_BB],
+             stack=base + [("막대", 6, "new"), ("와셔", 1, "new")]),
+        dict(cap="피스톤을 실린더 몸통에 넣고 막대를 위로 빼요. 덮개를 얹고 20 mm 꼬치 3개로 묶어요.",
+             new=[cyl_up, pist_up] + dowels(0.0, O),
+             stack=[("몸통", Z_FLOOR - Z_CYL_BACK + (Z_CYL_FRONT - Z_FLOOR), "new"), ("덮개", Z_COVER[1] - Z_COVER[0], "new")]),
+        dict(cap="실린더 뒷면 구멍을 K5 꼬치에 끼워요. 덮개 창이 앞, 막대가 위예요. 가볍게 흔들려야 해요.",
+             new=[cyl_g, pist_g] + dowels(gd, O), old=[beam1, beam2], sk_old=[H_O, *H_BB, H_C, *H_CB],
+             stack=base + [("막대", 6, "old"), ("둔덕", 7.1, "old"), ("틈", 0.5, "gap"), ("실린더 바닥", 6, "new")]),
+        dict(cap="35 mm 꼬치(크랭크 핀)를 팔 둔덕 구멍에 뒤에서 꽂아요. 팔을 K13 에 끼우고 2 mm 고리로 막아요.",
+             new=[arm_g, ring_g, pin_g], old=[beam1, beam2, cyl_g, pist_g], sk_old=[H_O, *H_BB, H_C, *H_CB],
+             stack=base + [("막대", 6, "old"), ("와셔", 1, "old"), ("틈", 0.5, "gap"), ("크랭크 팔", 8.5, "new"),
+                           ("틈", 0.5, "gap"), ("고리2", 2, "ring")]),
+        dict(cap="막대 끝 구멍을 크랭크 핀에 끼우고 손잡이를 꽂아요. 손잡이를 잡고 천천히 돌려 봐요.",
+             new=[_place(eye, gd, P), _place(knob_plan(), 0, P)],
+             old=[beam1, beam2, cyl_g, pist_g, arm_g, ring_g], sk_old=[H_O, *H_BB, H_C, *H_CB],
+             spin=[(C[0], C[1], 30, 200, 300)],
+             stack=[("팔", 12, "old"), ("틈", 0.5, "gap"), ("눈", 8, "new"), ("틈", 0.5, "gap"), ("손잡이", 14, "new")]),
+    ]
+    return K.step_sheet("344-steps.svg", "344 요동 기관 — 만드는 순서", steps,
+                        cols=("D", "R"), rows=(1, 15), turn=0, per_row=3, pw=290,
+                        note=["주황 빗금 = 이번에 끼우는 부품, 회색 = 이미 끼운 부품, 갈색 점 = 이번에 꽂는 꼬치(파란 글자 = 구멍 이름).",
+                              "먼저 꼬치를 잘라요: 25 mm 2개, 15 mm 4개, 35 mm 1개, 20 mm 3개."])
 
 
 # ═════════════════ 검사 ═════════════════

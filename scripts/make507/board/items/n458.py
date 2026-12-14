@@ -543,8 +543,48 @@ def draw_parts():
     return f.save("458-parts.svg", "458 도르래 두레박 부품")
 
 
+def draw_steps():
+    base = box(-77, 5.5, 77, BASE_TOP)
+    ring_g = Point(XC, YC).buffer(K.RING_OD / 2, 48)
+    pul_g = unary_union([pulley_front(), Point(XC, YC + ARM_R).buffer(KNOB_D / 2, 48)])
+    catches = [catch_front(-1), catch_front(1)]
+    troughs = [trough_front(-1), trough_front(1)]
+    ps = psi_of(P_TOP)
+    pr0 = S_SUM - P_C
+    rope0 = LineString(rope_pts(P_C, pr0)).buffer(0.8)
+    buckets0 = [bucket_front(-1, P_C, 0.0), bucket_front(1, pr0, 0.0)]
+    rope1 = LineString(rope_pts(P_TOP, P_BOT)).buffer(0.8)
+    buckets1 = [bucket_front(-1, P_TOP, ps / DEG), bucket_front(1, P_BOT, 0.0)]
+    ax_stack = [("뒤판", K.BOARD_T, "board"), ("고리4 ×3", 12, "ring")]
+    csk = list(CATCH_HOLES) + ["P9", "Q9"]
+    tsk = list(TROUGH_HOLES) + ["O5", "P5"]
+    steps = [
+        dict(cap="K12 구멍에 35 mm 꼬치를 꽂고, 4 mm 고리 3개를 뒤판 앞면까지 밀어 넣어요.",
+             new=[ring_g], old=[base], sk=[HOLE_PULLEY], stack=ax_stack),
+        dict(cap="손잡이가 앞으로 오게 도르래를 끼우고, 꼬치 끝에 2 mm 고리를 끼워요. 도르래와 0.5 mm 띄워요.",
+             new=[pul_g], old=[base], sk_old=[HOLE_PULLEY],
+             stack=ax_stack + [("도르래", W, "new"), ("", 0.5, "gap"), ("고리2", 2, "ring")]),
+        dict(cap="35 mm 꼬치를 E9, F9, P9, Q9 에 꽂고 걸이 둘을 끼워요. 막대가 도르래 쪽으로 가요.",
+             new=catches, old=[base, pul_g], sk=csk, sk_old=[HOLE_PULLEY],
+             stack=[("뒤판", K.BOARD_T, "board"), ("걸이", 29, "new")]),
+        dict(cap="15 mm 꼬치를 F5, G5, O5, P5 에 꽂고 물받이 둘을 끼워요.",
+             new=troughs, old=[base, pul_g] + catches, sk=tsk, sk_old=[HOLE_PULLEY] + csk,
+             stack=[("뒤판", K.BOARD_T, "board"), ("물받이 받침", 7, "new")]),
+        dict(cap="끈을 도르래 홈에 걸고 두레박 둘을 달아요. 왼쪽은 걸이 밑에 대고 오른쪽은 바닥판 위로 띄워요.",
+             new=[rope0] + buckets0, old=[base, pul_g] + catches + troughs,
+             sk_old=[HOLE_PULLEY] + csk + tsk),
+        dict(cap="손잡이를 시계 방향으로 돌려요. 왼쪽 두레박이 올라가 귀가 걸리고 기울어 쏟아요.",
+             old=[base, pul_g, rope1] + catches + troughs + buckets1, sk_old=[HOLE_PULLEY] + csk + tsk,
+             spin=[(XC, YC, R_O + 3.5, 150, 30)],
+             arrows=[(-27, 60, -27, 88), (27, 90, 27, 60)]),
+    ]
+    return K.step_sheet("458-steps.svg", "458 도르래 두레박 — 만드는 순서", steps,
+                        cols=("D", "R"), rows=(1, 14), turn=0, per_row=3, pw=296,
+                        note=["주황 빗금 = 이번에 끼우는 부품, 회색 = 이미 끼운 부품, 갈색 점 = 이번에 꽂는 꼬치(파란 글자 = 구멍 이름)."])
+
+
 def draw():
-    return [draw_assembly(), draw_parts()]
+    return [draw_assembly(), draw_parts(), draw_steps()]
 
 
 # ═════════════════ 검사 ═════════════════

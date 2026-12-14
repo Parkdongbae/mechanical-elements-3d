@@ -453,7 +453,39 @@ def draw():
     ])
     f.h = 680
     out.append(f.save("212-parts.svg", "212 제네바 스톱 부품 그림"))
+    out.append(draw_steps())
     return out
+
+
+def draw_steps():
+    """조립 단계 그림(앞에서 본 모양, A 핀이 아래인 처음 자세)"""
+    alpha = 270.0
+    lock, plate, pin, knob = _a_at(alpha)
+    a_g = unary_union([lock, plate, pin, knob])
+    b_g = _mv(_rot(star_plan(), beta_of(alpha)), 0, BY)
+    sk2 = [AX_A, AX_B]
+    base = [("뒤판", K.BOARD_T, "board")]
+    r2 = base + [("고리2", 2, "ring")]
+    b_stack = r2 + [("별 B", Z_STAR_BOSS, "new")]
+    a_stack = r2 + [("A", Z_A_BOSS, "new")]
+    steps = [
+        dict(cap="30 mm 꼬치 2개를 K5, K11 에 꽂아요. 뒤로 2 mm, 앞으로 22 mm 나오게 해요. 두 구멍 사이는 60 mm예요.",
+             sk=sk2, stack=base + [("꼬치 앞 22", 22, "gap")]),
+        dict(cap="얇은 고리(2 mm) 2개를 K5, K11 꼬치에 끼워 뒤판 앞면에 붙여요.",
+             sk_old=sk2, stack=r2),
+        dict(cap="K11 꼬치에 별 바퀴 B 를 끼워요. 가운데 허브가 앞을 보게 해요.",
+             new=[b_g], sk_old=sk2, stack=b_stack),
+        dict(cap="K5 꼬치에 손가락 바퀴 A 를 끼워요. 핀은 아래, 손잡이는 위. B 의 오목한 옆면이 A 원판에 닿게 해요.",
+             new=[a_g], old=[b_g], sk_old=sk2, stack=a_stack),
+        dict(cap="두꺼운 고리(4 mm) 2개를 두 꼬치 앞에 끼워요. 종이 한 장 틈만 남겨요.",
+             old=[a_g, b_g], sk_old=sk2, stack=a_stack + [("", GAP_FRONT, "gap"), ("고리4", 4, "ring")]),
+        dict(cap="손잡이를 반시계로 돌려요. 한 바퀴에 B 가 한 칸(72도). 걸리면 거꾸로 돌려요.",
+             old=[a_g, b_g], sk_old=sk2,
+             spin=[(0.0, AY, 46.0, 215, 250), (0.0, BY, 36.0, 20, 60)]),
+    ]
+    return K.step_sheet("212-steps.svg", "212 제네바 스톱 — 만드는 순서(앞에서 본 모양)", steps,
+                        cols=("G", "O"), rows=(1, 14), turn=0, per_row=3, pw=295,
+                        note=["주황 빗금 = 이번에 끼우는 부품, 회색 = 이미 끼운 부품, 갈색 점 = 이번에 꽂는 꼬치(파란 글자 = 구멍 이름)."])
 
 
 Fig = K.Fig

@@ -64,10 +64,10 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="324.8" y="591.4" class="s" font-size="11" text-anchor="end">기둥 Ø6, 머리 Ø10</text>
 <text x="70.0" y="609.6" class="s" font-size="11" text-anchor="start">가로 막대 — 1개 (기둥 2개가 위로 서요)</text>
 <text x="20.0" y="660.0" class="t" font-size="14" text-anchor="start">꼬치 자르기 표 (지름 5 mm 대나무 꼬치, 길이 mm)</text>
-<text x="20.0" y="682.0" class="s" font-size="11" text-anchor="start">30 mm × 1개 — 캠 축(캠이 이 둘레를 돌아요)  (G8)</text>
+<text x="20.0" y="682.0" class="s" font-size="11" text-anchor="start">35 mm × 1개 — 캠 축(캠이 이 둘레를 돌아요)  (G8)</text>
 <text x="20.0" y="700.0" class="s" font-size="11" text-anchor="start">25 mm × 4개 — 안내 받침 꼬치  (O7, O9, Q7, Q9)</text>
-<text x="20.0" y="718.0" class="s" font-size="11" text-anchor="start">30 mm × 2개 — 고무줄 걸이  (M5, M11)</text>
-<text x="20.0" y="744.0" class="s" font-size="11" text-anchor="start">멈춤 고리: 얇은 것(2 mm) 9개, 두꺼운 것(4 mm) 5개 (공용 부품 000-ring2·000-ring4).</text>
-<text x="20.0" y="762.0" class="s" font-size="11" text-anchor="start">살 것: 고무줄(작은 것, 펴서 납작하게 놓았을 때 길이 약 5 cm) 2개.</text>
+<text x="20.0" y="718.0" class="s" font-size="11" text-anchor="start">30 mm × 2개 — (선택) 고무줄 걸이 — 무대를 똑바로 세울 때만  (M5, M11)</text>
+<text x="20.0" y="744.0" class="s" font-size="11" text-anchor="start">멈춤 고리: 얇은 것(2 mm) 6개, 두꺼운 것(4 mm) 1개 (공용 부품 000-ring2·000-ring4).</text>
+<text x="20.0" y="762.0" class="s" font-size="11" text-anchor="start">살 것: (선택) 고무줄 — 무대를 똑바로 세울 때만. 작은 것, 펴서 납작하게 놓았을 때 길이 약 5 cm 2개.</text>
 <text x="20.0" y="780.0" class="s" font-size="11" text-anchor="start">자른 꼬치 끝은 사포로 다듬고, 뒤판 구멍에는 뒤에서 꼭 끼워요.</text>
 </svg>

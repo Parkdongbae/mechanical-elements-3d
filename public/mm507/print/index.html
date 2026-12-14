@@ -277,12 +277,12 @@ function body(it,ring){
   var ok=it.checks.filter(function(c){return c.ok}).length;
   return '<p class="principle">'+esc(it.principle)+'</p>'+
     '<div class="row"><a class="btn" href="./'+esc(it.zip)+'" download>이 기계 부품 한 번에 받기 (ZIP)</a><a class="btn alt" href="/#/mm/'+it.no+'" target="_blank" rel="noopener">3D 모델로 움직임 보기</a></div>'+
-    '<div class="figs">'+(it.figs||[]).map(function(f){return fig(f,it.name+(/assembly/.test(f)?' 조립 그림':' 부품 그림'))}).join('')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요.</p>'+
+    '<div class="figs">'+(it.figs||[]).filter(function(f){return !/-steps\./.test(f)}).map(function(f){return fig(f,it.name+(/assembly/.test(f)?' 조립 그림':' 부품 그림'))}).join('')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요.</p>'+
     '<h4 style="margin:12px 0 6px">뽑을 부품 <span class="small">(모두 '+nPrint+'조각, 약 '+g+' g)</span></h4>'+partsTable(it.parts,ringRows)+
     (it.note?'<p class="small" style="margin:6px 0 0"><b>뽑을 때 주의:</b> '+esc(it.note)+'</p>':'')+
     '<div class="grid2" style="margin-top:12px"><div class="box"><h4>꼬치 자르기 표</h4>'+(sk?'<table class="tbl"><thead><tr><th>길이</th><th>개수</th><th>쓰임</th><th>꽂는 구멍</th></tr></thead><tbody>'+sk+'</tbody></table>':'<p class="small" style="margin:0">꼬치를 쓰지 않아요.</p>')+'</div>'+
     '<div class="box"><h4>더 살 것</h4>'+(buy?'<ul style="margin:0">'+buy+'</ul>':'<p class="small" style="margin:0">꼬치 말고는 없어요.</p>')+'</div></div>'+
-    '<h4 style="margin:14px 0 0">조립 순서</h4><ol class="steps">'+it.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
+    '<h4 style="margin:14px 0 6px">조립 순서</h4>'+(it.figs||[]).filter(function(f){return /-steps\./.test(f)}).map(function(f){return '<div class="stepfig">'+fig(f,it.name+' 만드는 순서 그림')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요. 인쇄해서 책상에 두고 따라 해도 좋아요.</p>'}).join('')+'<ol class="steps">'+it.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
     (it.simplify&&it.simplify.length?'<h4 style="margin:14px 0 0">3D 모델·책 그림과 다르게 만든 곳</h4><ul class="simp">'+it.simplify.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')+
     '<h4 style="margin:14px 0 0">돌려 보고 생각하기</h4><ol class="steps ask">'+it.ask.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
     '<details class="chk" style="margin-top:10px"><summary>계산으로 확인한 것 ('+ok+'/'+it.checks.length+' 통과)</summary><ul class="small">'+it.checks.map(function(c){return '<li><span class="'+(c.ok?'okb':'badb')+'">'+(c.ok?'통과':'실패')+'</span> '+esc(c.name)+': '+esc(c.text)+'</li>'}).join('')+'</ul></details>';
