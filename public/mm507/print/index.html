@@ -282,10 +282,28 @@ function body(it,ring){
     (it.note?'<p class="small" style="margin:6px 0 0"><b>뽑을 때 주의:</b> '+esc(it.note)+'</p>':'')+
     '<div class="grid2" style="margin-top:12px"><div class="box"><h4>꼬치 자르기 표</h4>'+(sk?'<table class="tbl"><thead><tr><th>길이</th><th>개수</th><th>쓰임</th><th>꽂는 구멍</th></tr></thead><tbody>'+sk+'</tbody></table>':'<p class="small" style="margin:0">꼬치를 쓰지 않아요.</p>')+'</div>'+
     '<div class="box"><h4>더 살 것</h4>'+(buy?'<ul style="margin:0">'+buy+'</ul>':'<p class="small" style="margin:0">꼬치 말고는 없어요.</p>')+'</div></div>'+
-    '<h4 style="margin:14px 0 6px">조립 순서</h4>'+(it.figs||[]).filter(function(f){return /-steps\./.test(f)}).map(function(f){return '<div class="stepfig">'+fig(f,it.name+' 만드는 순서 그림')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요. 인쇄해서 책상에 두고 따라 해도 좋아요.</p>'}).join('')+'<ol class="steps">'+it.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
+    (it.stepImgs&&it.stepImgs.length?stepsPics(it):'<h4 style="margin:14px 0 6px">조립 순서</h4>'+(it.figs||[]).filter(function(f){return /-steps\./.test(f)}).map(function(f){return '<div class="stepfig">'+fig(f,it.name+' 만드는 순서 그림')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요. 인쇄해서 책상에 두고 따라 해도 좋아요.</p>'}).join('')+'<ol class="steps">'+it.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>')+
     (it.simplify&&it.simplify.length?'<h4 style="margin:14px 0 0">3D 모델·책 그림과 다르게 만든 곳</h4><ul class="simp">'+it.simplify.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')+
     '<h4 style="margin:14px 0 0">돌려 보고 생각하기</h4><ol class="steps ask">'+it.ask.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
     '<details class="chk" style="margin-top:10px"><summary>계산으로 확인한 것 ('+ok+'/'+it.checks.length+' 통과)</summary><ul class="small">'+it.checks.map(function(c){return '<li><span class="'+(c.ok?'okb':'badb')+'">'+(c.ok?'통과':'실패')+'</span> '+esc(c.name)+': '+esc(c.text)+'</li>'}).join('')+'</ul></details>';
+}
+/* 그림으로 보는 조립 단계(507 직접 만들기와 같은 묶음): 입체 그림 + 이번에 쓸 부품 + 글 한 단계씩 */
+function stepsPics(it){
+  function sub(kind){return kind==='print'?'(출력, 주황)':kind==='ring'?'(출력, 청록 · 공용)':kind==='skewer'?'(꼬치를 잘라요)':'(사서 써요)'}
+  function cell(p){
+    return '<div class="pc"><img loading="lazy" src="./'+esc(p.icon)+'" alt="'+esc(p.label)+'"><span class="x">×'+esc(p.n)+'</span>'+
+      '<span class="nm">'+esc(p.label)+' <small>'+sub(p.kind)+'</small></span>'+
+      (p.kind==='skewer'&&p.len?'<span class="len">'+esc(p.len)+' mm</span>':'')+'</div>';
+  }
+  var n=it.stepImgs.length;
+  return '<h4 style="margin:14px 0 6px">조립 순서 <span class="small">(그림 '+n+'장 · 새로 끼우는 부품은 제 색, 앞에서 끼운 부품은 옅게)</span></h4><ol class="stps">'+
+    it.stepImgs.map(function(s,i){
+      return '<li class="stp"><a href="./'+esc(s.img)+'" target="_blank" rel="noopener"><img loading="lazy" src="./'+esc(s.img)+'" width="1200" height="900" alt="'+esc((i+1)+'단계: '+s.text)+'"></a>'+
+        '<div><span class="sn">'+(i+1)+'</span>'+(s.optional?'<span class="tag2">선택</span> ':'')+
+        (s.parts.length?'<b>이번에 쓸 부품</b><div class="parts">'+s.parts.map(cell).join('')+'</div>':'')+
+        '<p>'+esc(s.text)+'</p></div></li>';
+    }).join('')+'</ol>'+
+    '<p class="small" style="margin:6px 0 0">인쇄용 한 장 그림: '+(it.figs||[]).filter(function(f){return /-steps\./.test(f)}).map(function(f){return '<a href="./fig/'+esc(f)+'" target="_blank" rel="noopener">'+esc(f)+'</a>'}).join(' · ')+'</p>';
 }
 })();
 </script>

@@ -542,3 +542,61 @@ def check():
     pa_max = math.degrees(math.atan((H / math.pi) / R0))
     rows.append(K.row("밀기 각(눈 부근 최대)이 미끄러짐 한계(약 60°) 안", pa_max < 55, f"tan⁻¹((오름/π)/눈 반지름) = {pa_max:.0f}° (캠이 막대를 미는 방향과 접촉면 수직선 사이 각)"))
     return rows
+
+
+# ═════════════════ 그림으로 보는 조립 단계(steps3d.py 가 찍음) ═════════════════
+def steps3d():
+    """단계마다 새로 끼우는 조각. solid = 조립 좌표(x·y 뒤판, z 는 뒤판 앞면에서 앞) — 겹침 검사용 입체를 그대로 씀"""
+    cx, cy = CAM_AX
+    m5, m11 = ANCH_XY
+    return dict(
+        turn=90,
+        view=dict(az=-28, el=22, zoom=1.0),
+        steps=[
+            dict(text="무대를 옆으로 세워요. A줄 쪽이 책상에 닿고, 바닥판이 오른쪽 벽이 돼요. "
+                      "막대가 제 무게로 캠 위에 얹혀서 고무줄이 필요 없어요.", add=[]),
+            dict(text="G8 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워요. 앞으로 27 mm 나오게 하고, "
+                      "두꺼운 고리(4 mm) 1개와 얇은 고리(2 mm) 1개를 뒤판에 닿게 밀어 넣어요.",
+                 add=[dict(kind="skewer", len=35, at="G8", solid=_sk(cx, cy, 27.0)),
+                      dict(kind="ring", t=4, solid=_ring(cx, cy, 0.0, 4.0)),
+                      dict(kind="ring", t=2, solid=_ring(cx, cy, 4.0, 2.0))]),
+            dict(text="하트 캠(손잡이 달린 것)을 손잡이가 앞으로 오게 꼬치에 끼우고, 꼬치 끝에 얇은 고리 1개를 "
+                      "끼워 빠지지 않게 해요. 캠이 가볍게 도는지 봐요.",
+                 add=[dict(kind="print", file="096-cam.stl", solid=cam_solid(0.0)),
+                      dict(kind="ring", t=2, solid=_ring(cx, cy, 22.0, 2.0))]),
+            dict(text="안내 받침 꼬치(25 mm) 2개를 O7·O9 구멍에 꼭 끼워요(앞으로 17 mm). "
+                      "안내 받침 하나를 두 꼬치에 끼워 뒤판에 딱 붙이고, 꼬치 끝마다 얇은 고리를 끼워요.",
+                 add=[dict(kind="skewer", len=25, at="O7", solid=_sk(*K.hole("O7"), 17.0)),
+                      dict(kind="skewer", len=25, at="O9", solid=_sk(*K.hole("O9"), 17.0)),
+                      dict(kind="print", file="096-guide.stl", solid=guide_solid(0)),
+                      dict(kind="ring", t=2, solid=_ring(*K.hole("O7"), 15.0, 2.0)),
+                      dict(kind="ring", t=2, solid=_ring(*K.hole("O9"), 15.0, 2.0))]),
+            dict(text="같은 방법으로 25 mm 꼬치 2개를 Q7·Q9 에 꽂고, 안내 받침 하나를 더 끼운 뒤 "
+                      "꼬치 끝마다 얇은 고리를 끼워요.",
+                 add=[dict(kind="skewer", len=25, at="Q7", solid=_sk(*K.hole("Q7"), 17.0)),
+                      dict(kind="skewer", len=25, at="Q9", solid=_sk(*K.hole("Q9"), 17.0)),
+                      dict(kind="print", file="096-guide.stl", solid=guide_solid(1)),
+                      dict(kind="ring", t=2, solid=_ring(*K.hole("Q7"), 15.0, 2.0)),
+                      dict(kind="ring", t=2, solid=_ring(*K.hole("Q9"), 15.0, 2.0))]),
+            dict(text="가로 막대의 둥근 끝을 캠 쪽(아래)으로 해서, 위에서 Q7·Q9 받침의 네모 구멍(터널)에 먼저 넣고 "
+                      "이어서 O7·O9 받침의 터널에 밀어 넣어요. 막대 끝이 캠 위에 얹혀야 해요.",
+                 add=[dict(kind="print", file="096-bar.stl", solid=bar_solid(0.0))]),
+            dict(text="손잡이로 캠을 천천히 돌려요. 막대가 거의 같은 빠르기로 올라갔다가 내려와요.", add=[]),
+            dict(text="(선택) 무대를 똑바로 세워서 하고 싶으면 고무줄이 막대를 되돌려 줘야 해요. 30 mm 꼬치 2개를 "
+                      "M5·M11 에 꽂고, 각 꼬치에 두꺼운 고리 2개와 얇은 고리 1개를 쌓아요.",
+                 optional=True,
+                 add=[dict(kind="skewer", len=30, at="M5", solid=_sk(*m5, 22.0)),
+                      dict(kind="skewer", len=30, at="M11", solid=_sk(*m11, 22.0)),
+                      dict(kind="ring", t=4, solid=_ring(*m5, 0.0, 4.0)),
+                      dict(kind="ring", t=4, solid=_ring(*m5, 4.0, 4.0)),
+                      dict(kind="ring", t=2, solid=_ring(*m5, 8.0, 2.0)),
+                      dict(kind="ring", t=4, solid=_ring(*m11, 0.0, 4.0)),
+                      dict(kind="ring", t=4, solid=_ring(*m11, 4.0, 4.0)),
+                      dict(kind="ring", t=2, solid=_ring(*m11, 8.0, 2.0))]),
+            dict(text="(선택) 각 꼬치 끝에 얇은 고리를 끼운 뒤, 고무줄 2개를 M5 꼬치와 막대 위쪽 기둥, "
+                      "M11 꼬치와 막대 아래쪽 기둥에 걸어요.",
+                 optional=True,
+                 add=[dict(kind="ring", t=2, solid=_ring(*m5, 20.0, 2.0)),
+                      dict(kind="ring", t=2, solid=_ring(*m11, 20.0, 2.0))],
+                 extra=[dict(kind="buy", label="고무줄", n=2)]),
+        ])

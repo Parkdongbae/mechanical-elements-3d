@@ -716,3 +716,86 @@ def check():
     # 10. 끼우는 틈
     rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05, f"도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}"))
     return rows
+
+
+# ═════════════════ 그림으로 보는 조립 단계(steps3d.py 가 찍음) ═════════════════
+def steps3d():
+    """단계마다 새로 끼우는 조각. solid = 조립 좌표(x·y 는 뒤판 구멍 좌표, z 는 뒤판 앞면에서 앞으로 잰 거리,
+    뒤판은 z −6~0). 이 파일의 입체(catch_asm·trough_asm·pulley_asm·bucket_asm)는 모델 좌표
+    (뒤판 앞면 z = K.BOARD_FRONT −15)라서 AZ 만큼 옮겨 준다. 끈(buy)도 가는 관 입체(rope)를 만들어 add 로."""
+    AZ = -K.BOARD_FRONT                            # 15: 모델 z → 조립 z
+    px, py = K.hole(HOLE_PULLEY)                   # K12 = (XC, YC) = (0, 130)
+
+    def sk(name, front):
+        """꼬치: 뒤판 뒷면부터 구멍 name 에 꽂고 앞으로 front 나옴(35 mm → 29, 15 mm → 9, check() 꼬치와 같음)"""
+        x, y = K.hole(name)
+        return mf.Manifold.cylinder(front + K.BOARD_T, K.SKEWER_D / 2, K.SKEWER_D / 2, 48).translate((x, y, -K.BOARD_T))
+
+    def ring(x, y, d0, t):
+        """멈춤 고리: 뒤판 앞면에서 d0 떨어진 자리에 두께 t"""
+        return (mf.Manifold.cylinder(t, K.RING_OD / 2, K.RING_OD / 2, 48)
+                - mf.Manifold.cylinder(t + 2.0, K.RING_D / 2, K.RING_D / 2, 48).translate((0.0, 0.0, -1.0))).translate((x, y, d0))
+
+    def mv(m):
+        """모델 좌표 입체 → 조립 좌표(뒤판 앞면 = 0)"""
+        return m.translate((0.0, 0.0, AZ))
+
+    f35 = 35 - K.BOARD_T                           # 29: 35 mm 꼬치가 앞으로 나오는 길이
+    f15 = 15 - K.BOARD_T                           # 9: 15 mm 꼬치
+    d_frt = (ZC - W / 2 + W + ARM_T + 0.5) - K.BOARD_FRONT   # 26.5: 앞 고리(도르래 앞면 + 팔 두께 + 틈 0.5)
+
+    def rope():
+        """끈 입체(가는 관, 반지름 0.9 = 지름 1.8 — 끈 1.5 보다 조금 굵게 보이게): 왼쪽 두레박 매듭(눈 가운데)
+        → 도르래 홈 반 바퀴(줄 가운데 반지름 R_C, 홈 가운데 z = ZC) → 오른쪽 매듭. 그림 rope_pts 와 같은 경로."""
+        zg = ZC + AZ                                # 홈 가운데 z(조립 좌표) = 17
+        pts = rope_pts(P_C, S_SUM - P_C)            # step 8 두레박 매듭 높이(P_C, S_SUM − P_C)와 같은 수
+        ball = lambda p: mf.Manifold.sphere(0.9, 32).translate((p[0], p[1], zg))
+        m = None
+        for a, b in zip(pts, pts[1:]):              # 이웃한 점끌이 반구 2개의 hull = 둥근 관 마디
+            cap = mf.Manifold.batch_hull([ball(a), ball(b)])
+            m = cap if m is None else m + cap
+        return m
+    return dict(
+        turn=0,                                    # 서 있는 그대로(뒤판이 뒤, 바닥판이 아래)
+        view=dict(az=-28, el=18, zoom=1.0),
+        steps=[
+            dict(text="무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. "
+                      "도르래와 두레박이 보이는 앞쪽에서 만들어요.", add=[]),
+            dict(text="도르래 축부터 만들어요. K12 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워요. "
+                      "두꺼운 고리(4 mm) 3개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요(도르래 뒷면까지 12 mm).",
+                 add=[dict(kind="skewer", len=35, at=HOLE_PULLEY, solid=sk(HOLE_PULLEY, f35)),
+                      dict(kind="ring", t=4, solid=ring(px, py, 0.0, 4)),
+                      dict(kind="ring", t=4, solid=ring(px, py, 4.0, 4)),
+                      dict(kind="ring", t=4, solid=ring(px, py, 8.0, 4))]),
+            dict(text="도르래를 손잡이가 앞으로 나오게 꼬치에 끼우고, 꼬치 끝에 얇은 고리(2 mm) 1개를 밀어 넣어요. "
+                      "고리와 도르래 사이를 0.5 mm 띄워 도르래가 잘 돌게 해요.",
+                 add=[dict(kind="print", file="458-pulley.stl", solid=mv(pulley_asm(0.0))),
+                      dict(kind="ring", t=2, solid=ring(px, py, d_frt, 2))]),
+            dict(text="왼쪽 걸이를 달아요. 35 mm 꼬치 2개를 E9·F9 구멍에 꼭 끼워요. "
+                      "걸이의 구멍 둘에 꼬치를 꿰어 뒤판에 딱 붙이고, 막대 둘이 도르래 쪽으로 가게 해요.",
+                 add=[dict(kind="skewer", len=35, at="E9", solid=sk("E9", f35)),
+                      dict(kind="skewer", len=35, at="F9", solid=sk("F9", f35)),
+                      dict(kind="print", file="458-catchL.stl", solid=mv(catch_asm(-1)))]),
+            dict(text="오른쪽 걸이도 같은 방법이에요. 35 mm 꼬치 2개를 P9·Q9 구멍에 꼭 끼워요. "
+                      "걸이를 꿰어 뒤판에 붙이면 막대 둘이 도르래 쪽(왼쪽)을 향해요.",
+                 add=[dict(kind="skewer", len=35, at="P9", solid=sk("P9", f35)),
+                      dict(kind="skewer", len=35, at="Q9", solid=sk("Q9", f35)),
+                      dict(kind="print", file="458-catchR.stl", solid=mv(catch_asm(1)))]),
+            dict(text="물받이를 왼쪽에 달아요. 15 mm 꼬치 2개를 F5·G5 구멍에 꼭 끼워요. "
+                      "물받이 뒤의 받침 구멍 둘에 꽂아 뒤판에 붙여요.",
+                 add=[dict(kind="skewer", len=15, at="F5", solid=sk("F5", f15)),
+                      dict(kind="skewer", len=15, at="G5", solid=sk("G5", f15)),
+                      dict(kind="print", file="458-trough.stl", solid=mv(trough_asm(-1)))]),
+            dict(text="오른쪽 물받이도 같은 방법이에요. 15 mm 꼬치 2개를 O5·P5 구멍에 꼭 끼워요. "
+                      "물받이를 뒤판에 붙이면 무대 준비가 끝나요.",
+                 add=[dict(kind="skewer", len=15, at="O5", solid=sk("O5", f15)),
+                      dict(kind="skewer", len=15, at="P5", solid=sk("P5", f15)),
+                      dict(kind="print", file="458-trough.stl", solid=mv(trough_asm(1)))]),
+            dict(text="끈 한 줄(25 cm)을 도르래 홈에 걸치고 양 끝에 두레박을 매요. "
+                      "왼쪽 두레박은 걸이 막대 바로 아래에, 오른쪽 두레박은 바닥판 위에 살짝 띄워 매달려요.",
+                 add=[dict(kind="print", file="458-bucketL.stl", solid=mv(bucket_asm(-1, P_C, 0.0))),
+                      dict(kind="print", file="458-bucketR.stl", solid=mv(bucket_asm(1, S_SUM - P_C, 0.0))),
+                      dict(kind="buy", label="끈(지름 1.5 mm 안팎) 25 cm", n=1, solid=rope())]),
+            dict(text="도르래 손잡이를 시계 방향으로 천천히 돌려요. 한쪽 두레박이 올라가면 다른 쪽은 내려가요. "
+                      "올라온 두레박의 귀가 걸이에 걸려 바깥으로 기울어 쏟는 모습이 돼요.", add=[]),
+        ])

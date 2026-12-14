@@ -1,0 +1,180 @@
+{
+ "no": 96,
+ "steps": [
+  {
+   "img": "steps/096/step-01.webp",
+   "text": "무대를 옆으로 세워요. A줄 쪽이 책상에 닿고, 바닥판이 오른쪽 벽이 돼요. 막대가 제 무게로 캠 위에 얹혀서 고무줄이 필요 없어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/096/step-02.webp",
+   "text": "G8 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워요. 앞으로 27 mm 나오게 하고, 두꺼운 고리(4 mm) 1개와 얇은 고리(2 mm) 1개를 뒤판에 닿게 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/096/step-03.webp",
+   "text": "하트 캠(손잡이 달린 것)을 손잡이가 앞으로 오게 꼬치에 끼우고, 꼬치 끝에 얇은 고리 1개를 끼워 빠지지 않게 해요. 캠이 가볍게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "하트 캠 + 손잡이(한 몸)",
+     "n": 1,
+     "icon": "steps/096/part-cam.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/096/step-04.webp",
+   "text": "안내 받침 꼬치(25 mm) 2개를 O7·O9 구멍에 꼭 끼워요(앞으로 17 mm). 안내 받침 하나를 두 꼬치에 끼워 뒤판에 딱 붙이고, 꼬치 끝마다 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안내 받침",
+     "n": 1,
+     "icon": "steps/096/part-guide.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/096/step-05.webp",
+   "text": "같은 방법으로 25 mm 꼬치 2개를 Q7·Q9 에 꽂고, 안내 받침 하나를 더 끼운 뒤 꼬치 끝마다 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안내 받침",
+     "n": 1,
+     "icon": "steps/096/part-guide.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/096/step-06.webp",
+   "text": "가로 막대의 둥근 끝을 캠 쪽(아래)으로 해서, 위에서 Q7·Q9 받침의 네모 구멍(터널)에 먼저 넣고 이어서 O7·O9 받침의 터널에 밀어 넣어요. 막대 끝이 캠 위에 얹혀야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "가로 막대(둥근 끝 + 고무줄 기둥 2)",
+     "n": 1,
+     "icon": "steps/096/part-bar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/096/step-07.webp",
+   "text": "손잡이로 캠을 천천히 돌려요. 막대가 거의 같은 빠르기로 올라갔다가 내려와요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/096/step-08.webp",
+   "text": "(선택) 무대를 똑바로 세워서 하고 싶으면 고무줄이 막대를 되돌려 줘야 해요. 30 mm 꼬치 2개를 M5·M11 에 꽂고, 각 꼬치에 두꺼운 고리 2개와 얇은 고리 1개를 쌓아요.",
+   "optional": true,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 4,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/096/step-09.webp",
+   "text": "(선택) 각 꼬치 끝에 얇은 고리를 끼운 뒤, 고무줄 2개를 M5 꼬치와 막대 위쪽 기둥, M11 꼬치와 막대 아래쪽 기둥에 걸어요.",
+   "optional": true,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "고무줄",
+     "n": 2,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>조립 단계 입체 그림</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+/* 번호 파일의 steps3d() 자료(manifest.json)로 단계 입체 그림을 그린다. steps3d.py 가 띄운 서버에서 연다.
+   ?no=096&step=3   그 단계만 그려 화면에 둔다(눈으로 볼 때)
+   ?no=096&save=1   모든 단계를 차례로 그려 /save 로 보내고, 부품 그림(icons)까지 찍은 뒤 /done 을 알린다
+   다 그리면 document.title = 'done', window.__done = true */
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search);
+const save = q.get('save') === '1', only = +q.get('step') || 0;
+const EXT = q.get('ext') || 'webp';
+const post = (path, body) => fetch(path, { method: 'POST', body }).catch(() => {});
+const log = m => { console.log(m); return post('/log', String(m)); };
+window.addEventListener('error', e => log('오류 ' + e.message));
+window.addEventListener('unhandledrejection', e => log('오류 ' + (e.reason && e.reason.message || e.reason)));
+
+const COL = { panel: 0xe9dcc3, base: 0xe9dcc3, print: 0xf28c28, ring: 0x14a89a, skewer: 0xc9a064, buy: 0x7c3aed };
+const EDGE = { fresh: 0x3a2a14, old: 0x8a8478, stage: 0xb9b2a6 };
+const FADE = 0.45;        // 앞 단계 조각: 제 색을 흰 쪽으로 45%만 섞는다(빛바랜 색을 유지해 크림 무대에 안 묻히게)
+const MARGIN = 1.12;      // 여백 6%
+const PIECE_PAD = 35;     // 시점 틀: 조각 전체 틀에서 x·y 매쪽 35 mm 여유
+const PIECE_PAD_Z = 5;    // 깊이(z) 여유는 5 mm — z 도 넓게 패면 투영이 넓어져 부품이 작아진다
+const PIECE_MIN = 140;    // 시점 틀의 x·y 최소 크기(mm, z 에는 최소를 두지 않는다)
+
+const white = new THREE.Color(0xffffff);
+function faded(hex, f) {
+  /* 화면 색(sRGB)에서 흰 쪽으로 섞는다(선형에서 섞으면 어두운 색까지 흈어짐) */
+  return new THREE.Color(hex).convertLinearToSRGB().lerp(white, f).convertSRGBToLinear();
+}
+
+async function main() {
+  const info = await (await fetch('/mesh/manifest.json', { cache: 'no-store' })).json();
+  const [W, H] = info.size;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xffffff);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.9;
+  const key = new THREE.DirectionalLight(0xffffff, 0.6);   // 약한 방향 빛
+  scene.add(key);
+
+  const loader = new STLLoader();
+  const loadGeo = f => loader.loadAsync('/mesh/' + f);
+
+  const matCache = new Map();
+  function matsFor(kind) {
+    /* 재질: 제 색 / 옅은 색(앞 단계 조각), 모서리 선: 새 조각 진한 갈색 · 앞 단계 조각 회갈색 · 무대 옅은 선 */
+    if (!matCache.has(kind)) {
+      const stage = kind === 'panel' || kind === 'base';
+      matCache.set(kind, {
+        mat: new THREE.MeshStandardMaterial({ color: new THREE.Color(COL[kind]), roughness: 0.75, metalness: 0 }),
+        old: new THREE.MeshStandardMaterial({ color: faded(COL[kind], FADE), roughness: 0.75, metalness: 0 }),
+        edge: new THREE.LineBasicMaterial({ color: EDGE.fresh }),
+        edgeOld: new THREE.LineBasicMaterial({ color: stage ? EDGE.stage : EDGE.old }),
+      });
+    }
+    return matCache.get(kind);
+  }
+
+  // 전체를 turn 도만큼 z 축 둘레로 돌린다(조립 좌표 x 오른쪽·y 위·z 앞 = three.js 와 같음)
+  const root = new THREE.Group();
+  root.rotation.z = THREE.MathUtils.degToRad(info.turn || 0);
+  scene.add(root);
+
+  const stageG = new THREE.Group();          // 무대: 옅은 나무색(#e9dcc3)을 그대로(늘 옅게), 모서리는 옅은 선
+  for (const st of info.stage) {
+    const geo = await loadGeo(st.file), m = matsFor(st.kind);
+    stageG.add(new THREE.Mesh(geo, m.mat), new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), m.edgeOld));
+  }
+  root.add(stageG);
+
+  const stepGroups = [], stepPieces = [];
+  for (const st of info.steps) {
+    const g = new THREE.Group(), list = [];
+    for (const pc of st.pieces) {
+      const geo = await loadGeo(pc.file), m = matsFor(pc.kind);
+      const mesh = new THREE.Mesh(geo, m.mat), edge = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), m.edge);
+      g.add(mesh, edge);
+      list.push({ mesh, edge, m });
+    }
+    root.add(g);
+    stepGroups.push(g);
+    stepPieces.push(list);
+  }
+  root.updateMatrixWorld(true);
+
+  /* 시점 맞추기: 주어진 틀의 8모서리를 카메라 공간으로 옮겨 좌우·위아래에 맞춘다(margin·zoom·dx·dy 반영) */
+  function fitCam(box, view, W_, H_, margin) {
+    const az = THREE.MathUtils.degToRad(view.az || 0), el = THREE.MathUtils.degToRad(view.el || 0);
+    const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+    const center = box.getCenter(new THREE.Vector3());
+    const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 10000);
+    cam.up.set(0, 1, 0);
+    cam.position.copy(center).addScaledVector(dir, 3000);
+    cam.lookAt(center);
+    cam.updateMatrixWorld(true);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    const v = new THREE.Vector3();
+    for (let i = 0; i < 8; i++) {
+      v.set(!!(i & 1) ? box.max.x : box.min.x, !!(i & 2) ? box.max.y : box.min.y, !!(i & 4) ? box.max.z : box.min.z);
+      v.applyMatrix4(cam.matrixWorldInverse);
+      x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x);
+      y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+    }
+    const mg = (margin || MARGIN) / (+view.zoom || 1);
+    let hw = (x1 - x0) / 2 * mg, hh = (y1 - y0) / 2 * mg;
+    if (hw / hh > W_ / H_) hh = hw * H_ / W_; else hw = hh * W_ / H_;
+    const cx = (x0 + x1) / 2 + (view.dx || 0) * hw * 2, cy = (y0 + y1) / 2 + (view.dy || 0) * hh * 2;   // dx·dy: 틀 폭·높이의 비율만큼 중심을 옮긴다
+    Object.assign(cam, { left: cx - hw, right: cx + hw, top: cy + hh, bottom: cy - hh });
+    cam.updateProjectionMatrix();
+    return { cam, center, hh };
+  }
+  /* 시점: 무대가 아니라 모든 단계 조각 전체(회전 뒤 세계 좌표)의 틀에 맞춘다 — x·y 매쪽 35 mm, z 매쪽 5 mm 여유,
+     x·y 는 140 mm 미만으로 줄지 않는다(z 는 좁은 그대로). 깊이까지 넓히면 투영이 넓어져 부품이 작아진다.
+     무대는 그려지지만 틀을 벗어날 수 있다. 한 번호의 모든 단계가 같은 틀을 쓰고, zoom 으로 그림 크기를 곱한다. */
+  const pieceBox = new THREE.Box3();
+  for (const g of stepGroups) pieceBox.union(new THREE.Box3().setFromObject(g));
+  {
+    const bc = pieceBox.getCenter(new THREE.Vector3()), bs = pieceBox.getSize(new THREE.Vector3());
+    const half = new THREE.Vector3(Math.max(bs.x + PIECE_PAD * 2, PIECE_MIN) / 2,
+                                   Math.max(bs.y + PIECE_PAD * 2, PIECE_MIN) / 2,
+                                   (bs.z + PIECE_PAD_Z * 2) / 2);
+    pieceBox.min.copy(bc).sub(half);
+    pieceBox.max.copy(bc).add(half);
+  }
+  const fit = fitCam(pieceBox, info.view || {}, W, H);
+  key.position.copy(fit.cam.position).add(new THREE.Vector3(-400, 600, 200));
+  key.target.position.copy(fit.center);
+  key.target.updateMatrixWorld();
+
+  /* 구멍 이름표: 새 꼬치마다 흰 둥근 네모 + 파란 굵은 글자 스프라이트(가려지지 않게 depthTest 끔) */
+  function makeTag(text, frameH) {
+    const fs = 60, pad = 16, font = `900 ${fs}px 'Pretendard Variable',Pretendard,'Malgun Gothic','Segoe UI',sans-serif`;
+    const c = document.createElement('canvas');
+    let ctx = c.getContext('2d');
+    ctx.font = font;
+    c.width = Math.ceil(ctx.measureText(text).width + pad * 2 + 4);
+    c.height = fs + pad * 2;
+    ctx = c.getContext('2d');
+    ctx.font = font;
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(2, 2, c.width - 4, c.height - 4, 16); else ctx.rect(2, 2, c.width - 4, c.height - 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#1d4ed8';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, pad + 2, c.height / 2);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const h = frameH * 0.035 / 0.62, w = h * c.width / c.height;   // 글자 높이 = 그림 높이의 약 3.5%
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+    sp.scale.set(w, h, 1);
+    sp.renderOrder = 10;
+    return { o: sp, w, h };
+  }
+  /* 구멍 이름표: 새 꼬치마다 흰 둥근 네모 + 파란 굵은 글자 스프라이트 + 가는 파란 리더선(가려지지 않게 depthTest 끔).
+     자리는 화면 좌표에서 정한다 — 이번 단계 새 조각들 중심에서 멀어지는 쪽, 꼬치 끝에서 이름표 높이의 1.5배.
+     이름표끼리 사각형이 겹치면 서로 밀어낸다(이름표는 자기 단계에만 보이므로 같은 단계 안에서만 밀어낸다). */
+  const tags = [];
+  const frameH = fit.hh * 2;
+  {
+    const scale = H / frameH;                        // 세계 1단위 → 화면 픽셀(직교 카메라라 세로·가로 같음)
+    const toScreen = v => { const p = v.clone().project(fit.cam); return new THREE.Vector2((p.x + 1) / 2 * W, (p.y + 1) / 2 * H); };
+    const fromScreen = (x, y) => new THREE.Vector3(x / W * 2 - 1, y / H * 2 - 1, 0).unproject(fit.cam);
+    const settle = items => {                        // 겹친 사각형을 반씩 밀어내고, 틀 밖으로 나가면 안쪽 4 px 로 넣는다
+      for (let k = 0; k < 40; k++) {
+        let moved = false;
+        for (let a = 0; a < items.length; a++) for (let b = a + 1; b < items.length; b++) {
+          const r1 = items[a].rect, r2 = items[b].rect;
+          const ox = (r1.w + r2.w) / 2 + 8 - Math.abs(r2.x - r1.x);
+          const oy = (r1.h + r2.h) / 2 + 8 - Math.abs(r2.y - r1.y);
+          if (ox > 0 && oy > 0) {
+            moved = true;
+            if (ox <= oy) { const s = (r2.x >= r1.x ? 1 : -1) * ox / 2; r1.x -= s; r2.x += s; }
+            else { const s = (r2.y >= r1.y ? 1 : -1) * oy / 2; r1.y -= s; r2.y += s; }
+          }
+        }
+        for (const it of items) {
+          const r = it.rect;
+          const nx = Math.min(Math.max(r.x, r.w / 2 + 4), W - r.w / 2 - 4);
+          const ny = Math.min(Math.max(r.y, r.h / 2 + 4), H - r.h / 2 - 4);
+          if (nx !== r.x || ny !== r.y) { moved = true; r.x = nx; r.y = ny; }
+        }
+        if (!moved) break;
+      }
+    };
+    const lineMat = new THREE.LineBasicMaterial({ color: 0x1d4ed8, depthTest: false, transparent: true, opacity: 0.9 });
+    info.steps.forEach((st, si) => {
+      const withTag = st.pieces.filter(pc => pc.tag);
+      if (!withTag.length) return;
+      const c = toScreen(new THREE.Box3().setFromObject(stepGroups[si]).getCenter(new THREE.Vector3()));
+      const items = [];
+      for (const pc of withTag) {
+        const tag = makeTag(pc.tag, frameH);
+        const tipW = new THREE.Vector3().fromArray(pc.tagAt).applyMatrix4(root.matrixWorld);
+        const tip = toScreen(tipW);
+        const dir = tip.clone().sub(c);
+        if (dir.lengthSq() < 1e-6) dir.set(0, -1);
+        dir.normalize();
+        items.push({ tag, tipW, rect: { x: tip.x + dir.x * tag.h * scale * 1.5, y: tip.y + dir.y * tag.h * scale * 1.5,
+                                        w: tag.w * scale, h: tag.h * scale } });
+      }
+      settle(items);
+      for (const it of items) {
+        const pos = fromScreen(it.rect.x, it.rect.y);
+        it.tag.o.position.copy(pos);
+        scene.add(it.tag.o);
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([it.tipW, pos]), lineMat);
+        line.renderOrder = 9;                        // 이름표(renderOrder 10) 아래 — 네모에 가려지고 밖만 나온다
+        scene.add(line);
+        tags.push({ o: it.tag.o, line, si });
+      }
+    });
+  }
+
+  function show(si) {
+    const allFresh = si >= 2 && info.steps[si - 1].pieces.length === 0;   // add 가 빈 단계(돌려 보기 등): 지금까지 끼운 조각 전부 진한 색
+    stepGroups.forEach((g, i) => {
+      g.visible = i < si;
+      const fresh = allFresh || i === si - 1;
+      for (const p of stepPieces[i]) {
+        p.mesh.material = fresh ? p.m.mat : p.m.old;
+        p.edge.material = fresh ? p.m.edge : p.m.edgeOld;
+      }
+    });
+    for (const t of tags) { const vis = t.si === si - 1; t.o.visible = vis; t.line.visible = vis; }
+    renderer.render(scene, fit.cam);
+  }
+
+  if (save) {
+    for (let si = 1; si <= info.steps.length; si++) {
+      show(si);
+      await post('/save?name=step-' + String(si).padStart(2, '0') + '.' + EXT, renderer.domElement.toDataURL('image/png'));
+    }
+    // 부품 그림: 조각만, 그 조각에 틀을 맞춰 비스듬히 내려다보고 400×300 으로
+    renderer.setSize(400, 300);
+    stageG.visible = false;                    // 아이콘에는 조각만 보이게 무대·단계 조각·이름표를 모두 숨긴다
+    stepGroups.forEach(g => { g.visible = false; });
+    tags.forEach(t => { t.o.visible = false; t.line.visible = false; });
+    for (const ic of info.icons) {
+      const geo = await loadGeo(ic.file), m = matsFor(ic.kind);
+      const g = new THREE.Group();
+      g.add(new THREE.Mesh(geo, m.mat), new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), m.edge));
+      scene.add(g);
+      const box = new THREE.Box3().setFromObject(g);
+      box.expandByScalar(Math.max(2, box.getSize(new THREE.Vector3()).length() * 0.02));
+      const f2 = fitCam(box, { az: -30, el: 25 }, 400, 300, 1.15);
+      key.position.copy(f2.cam.position).add(new THREE.Vector3(-120, 180, 80));
+      key.target.position.copy(f2.center);
+      key.target.updateMatrixWorld();
+      renderer.render(scene, f2.cam);
+      await post('/save?name=' + (ic.kind === 'print' ? 'part-' : 'common-') + ic.name + '.' + EXT,
+                 renderer.domElement.toDataURL('image/png'));
+      scene.remove(g);
+    }
+    await post('/done', '');
+  } else {
+    show(only || info.steps.length);
+  }
+  document.title = 'done';
+  window.__done = true;
+}
+main().catch(e => log('오류 ' + (e && e.stack || e)).then(() => save && post('/done', '')));
+</script>
+</body>
+</html>
