@@ -142,6 +142,7 @@ export class Museum implements AppMode {
     }
     const kit = new HallKit(id, hall.name, hall.color, sm.getQuality(), this.host());
     hall.build(kit);
+    kit.finish();
     sm.add(kit.root);
     const counted = kit.stations.filter((s) => !s.spec.extra);
     const quizTotal = counted.reduce((n, s) => n + (s.spec.quiz?.length ?? 0), 0);
@@ -151,16 +152,35 @@ export class Museum implements AppMode {
       quizTotal
     );
     // 들어설 자리
+    // 문 앞 자리(벽에서 1.6 m)는 카메라가 물러날 곳이 없어 캐릭터 머리가 화면을 가린다 →
+    // 문에서 방 안쪽으로 2.7 m 더(벽에서 약 4.3 m) 들어선 자리에 선다
+    const inside = (d: { front: { x: number; z: number; yaw: number } }) => {
+      const push = 2.7; // 문 말풍선 거리(2.4)보다 조금 더 — 들어서자마자 「로비로 나가기」가 뜨지 않게
+      return { x: d.front.x + Math.sin(d.front.yaw) * push, z: d.front.z + Math.cos(d.front.yaw) * push, yaw: d.front.yaw };
+    };
+    const doors = kit.rooms.flatMap((r) => r.doors);
     let sp = kit.spawnPoint;
-    if (lastFrom && lastFrom !== id) {
-      for (const r of kit.rooms) {
-        const d = r.doors.find((dd) => dd.spec.to === lastFrom);
-        if (d) sp = d.front;
+    let fromDoor = false;
+    const via = lastFrom && lastFrom !== id ? doors.find((dd) => dd.spec.to === lastFrom) : undefined;
+    if (via) {
+      sp = inside(via);
+      fromDoor = true;
+    } else {
+      // 주소로 바로 들어온 경우: 관이 정한 자리가 문 바로 앞(3 m 안)이면 같은 규칙으로 조금 더 안쪽에
+      const near = doors.find((dd) => Math.hypot(dd.front.x - sp.x, dd.front.z - sp.z) < 3);
+      if (near) {
+        const q = inside(near);
+        const dWall = (pt: { x: number; z: number }) => (pt.x - near.front.x) * Math.sin(near.front.yaw) + (pt.z - near.front.z) * Math.cos(near.front.yaw);
+        if (dWall(sp) < dWall(q)) {
+          sp = { x: q.x, z: q.z, yaw: sp.yaw };
+          fromDoor = true;
+        }
       }
     }
     lastFrom = null;
     const player = this.player!;
     player.place(sp.x, sp.z, sp.yaw);
+    if (fromDoor) kit.collider.resolve(player.pos, 0.32);
     this.rig!.snapBehind(player, kit.spawnView);
     this.kit = kit;
     this.hall = hall;
@@ -592,7 +612,24 @@ export class Museum implements AppMode {
           const key = c.name || c.type;
           groups[key] = (groups[key] ?? 0) + n;
         });
-        return { groups, calls: r.render.calls, triangles: r.render.triangles, geometries: r.memory.geometries, textures: r.memory.textures, programs: r.programs?.length ?? 0 };
+        const rd = sm.renderer;
+        const fog = sm.scene.fog as THREE.Fog | null;
+        return {
+          groups,
+          calls: r.render.calls,
+          triangles: r.render.triangles,
+          geometries: r.memory.geometries,
+          textures: r.memory.textures,
+          programs: r.programs?.length ?? 0,
+          // 관을 오갈 때 남으면 안 되는 렌더러·장면 상태
+          clipping: rd.localClippingEnabled,
+          shadow: rd.shadowMap.enabled,
+          exposure: +rd.toneMappingExposure.toFixed(3),
+          fog: fog ? [+fog.near.toFixed(1), +fog.far.toFixed(1)] : null,
+          fov: +sm.camera.fov.toFixed(2),
+          sceneKids: sm.scene.children.length,
+          domLayer: self.ui?.layer.childElementCount ?? 0
+        };
       }
     };
   }

@@ -67,6 +67,7 @@ export function addSpot(kit: HallKit, o: SpotOpts): THREE.SpotLight {
   fix.position.set(fx, fy + 0.1, fz);
   fix.lookAt(tx, ty, tz);
   fix.rotateX(-Math.PI / 2); // 등기구 -y(렌즈)가 비출 곳을 보게
+  fix.userData.kitFixture = color; // 관을 다 지은 뒤 kit.finish() 가 등기구를 재질별로 합친다
   kit.root.add(fix);
   if (o.cone !== false) {
     const d = new THREE.Vector3(tx - fx, ty - fy, tz - fz);

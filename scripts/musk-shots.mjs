@@ -2,7 +2,8 @@
 //  관: lobby | tesla | spacex | starlink | optimus | neuralink | boring | energy
 //  전시대: 전시대 id(예: timeline, soon) 또는 문 'door:lobby' 또는 '-'(없음)
 //  시점: follow(들어선 자리, 3인칭) | near(전시대 앞으로 가서) | open(전시대 체험 열기) | wide(높은 곳에서 전경) | top(위에서) | cam:x,y,z,tx,ty,tz
-//  크기: 1280x800(기본) | 390x844 …   테마: dark(기본) | light
+//  크기: 1280x800(기본) | 390x844 …   테마: dark(기본) | light   (낮은 품질: QUALITY=low)
+//  leak: 7개 관 두 바퀴 → 로비에서 geometries·textures·렌더러 상태 비교, 홈·#/lab/bike 뒤 상태
 //  flow: 홈 카드 → 로비 → 걸어서 문 → 관 → 로비 → 체험·수첩·지도 → 나가서 #/lab/bike·홈 (키보드, 그리고 390x844 터치)
 // 그림은 shots/musk/ 에. 프레임 시간(평균·95%·최악, fps)과 그리기 호출 수를 함께 찍는다.
 // 다른 작업자의 파일이 아직 없어 import 가 깨질 때를 대비해 STUB 목록의 모듈은 빈 모듈로 바꿔 준다(파일은 건드리지 않음).
@@ -48,6 +49,17 @@ async function open(hash, o = {}) {
       r.fulfill({ contentType: 'application/javascript', body: await res.text() });
     });
   }
+  // 촬영 중 다른 파일이 바뀌어도 vite 가 페이지를 새로 불러 흐름이 끊기지 않게 HMR 연결을 빈 모듈로
+  await page.route(/\/@vite\/client(\?.*)?$/, (r) =>
+    r.fulfill({
+      contentType: 'application/javascript',
+      body: `export function createHotContext(){return{accept(){},acceptExports(){},dispose(){},prune(){},invalidate(){},on(){},off(){},send(){},decline(){},data:{}}}
+export function updateStyle(id,css){let s=document.querySelector('style[data-vite-dev-id="'+id+'"]');if(!s){s=document.createElement('style');s.setAttribute('data-vite-dev-id',id);document.head.appendChild(s)}s.textContent=css}
+export function removeStyle(id){document.querySelector('style[data-vite-dev-id="'+id+'"]')?.remove()}
+export function injectQuery(u){return u}
+export class ErrorOverlay extends HTMLElement{}`
+    })
+  );
   page.on('pageerror', (e) => errors.push(`[${hash}] ${e}`));
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push(`[${hash}] HTTP ${r.status()} ${r.url()}`);
@@ -58,11 +70,11 @@ async function open(hash, o = {}) {
   await page.addInitScript((t) => {
     try {
       const s = JSON.parse(localStorage.getItem('mech3d-settings-v1') || '{}');
-      s.theme = t;
-      s.quality = 'high';
+      s.theme = t.theme;
+      s.quality = t.quality;
       localStorage.setItem('mech3d-settings-v1', JSON.stringify(s));
     } catch {}
-  }, theme);
+  }, { theme, quality: process.env.QUALITY ?? 'high' });
   await page.goto(BASE + hash, { waitUntil: 'load' });
   return page;
 }
@@ -87,7 +99,7 @@ const shot = async (p, name) => {
   await p.screenshot({ path: file });
   console.log('shot', file);
 };
-const tag = `${W}x${H}-${theme}`;
+const tag = `${W}x${H}-${theme}${process.env.QUALITY === 'low' ? '-low' : ''}`;
 
 async function measure(p, ms = 2500) {
   await frames(p, true);
@@ -121,7 +133,7 @@ async function walkTo(p, id, ms = 9000) {
   return (await st(p)).near === id;
 }
 
-if (hall !== 'flow' && hall !== 'touch') {
+if (hall !== 'flow' && hall !== 'touch' && hall !== 'leak') {
   const p = await open(`#/musk${hall === 'lobby' ? '' : '/' + hall}`);
   await ready(p, hall);
   if (station !== '-' && (view === 'near' || view === 'open' || view === 'follow')) {
@@ -221,45 +233,79 @@ if (hall !== 'flow' && hall !== 'touch') {
   await p.waitForTimeout(1500);
   await shot(p, `flow-7-guide-path-${tag}`);
 
-  // 걸어서 각 문 → 관 → 로비
+  // 걸어서 각 문 → 관(들어선 첫 화면) → 전시대 두세 개 살펴보기·체험 하나 열고 닫기 → 걸어서 로비 문 → 로비
   const halls = ['tesla', 'spacex', 'starlink', 'optimus', 'neuralink', 'boring', 'energy'];
+  const summary = [];
   for (const h of halls) {
     // 문과 가운데 조형물 사이(가로막는 것 없는 곳)에서 출발해 실제로 걸어간다
     await p.evaluate((id) => {
       const it = window.__musk.state().interactables.find((i) => i.id === 'door:' + id);
-      window.__musk.place(it.x * 0.5, it.z * 0.5, Math.atan2(it.x, it.z));
+      window.__musk.place(it.x * 0.55, it.z * 0.55, Math.atan2(it.x, it.z));
     }, h);
     await p.waitForTimeout(300);
-    const ok = await walkTo(p, `door:${h}`, 15000);
+    let ok = await walkTo(p, `door:${h}`, 12000);
+    if (!ok) {
+      // 걸어서 못 닿으면(미니어처에 걸림 등) 문 앞으로 옮겨서라도 들어간다 — 결과에 표시
+      await p.evaluate((id) => window.__musk.goto('door:' + id), h);
+      await p.waitForTimeout(400);
+    }
     await p.keyboard.press('e');
     try {
       await ready(p, h);
     } catch (e) {
       console.log('FAILED enter', h, ok, JSON.stringify(await st(p)));
+      summary.push(`${h}: 들어가기 실패`);
+      await p.evaluate(() => (location.hash = '#/musk'));
+      await ready(p, 'lobby');
       continue;
     }
-    s = await st(p);
-    if (h === 'tesla' || h === 'neuralink') await shot(p, `flow-8-${h}-${tag}`);
+    await p.waitForTimeout(500);
+    await shot(p, `flow-8-${h}-enter-${tag}`);
     const f = await measure(p, 1500);
-    // 준비 중 전시대 살펴보기
-    const okS = await walkTo(p, 'station:soon', 9000);
-    await p.keyboard.press('e');
-    await p.waitForTimeout(1200);
-    if (h === 'tesla') await shot(p, `flow-9-${h}-soon-${tag}`);
-    await p.keyboard.press('Escape');
-    await p.waitForTimeout(900);
-    // 벽 뚫기: 동쪽 옆(x=4)에서 북쪽 벽으로 5초
-    await p.evaluate(() => window.__musk.place(4, 2, Math.PI));
-    await p.evaluate(() => window.__musk.look(0));
-    await holdKey(p, 'w', 5000);
-    const sw = await st(p);
-    // 로비 문으로 걸어 돌아가기
-    const okD = await walkTo(p, 'door:lobby', 15000);
+    s = await st(p);
+    // 집계 전시대 중 처음·가운데·마지막(퀴즈) 앞에서 E → 닫기
+    const counted = s.stations.filter((x) => !x.extra).map((x) => x.id);
+    const picks = [...new Set([counted[0], counted[Math.floor(counted.length / 2)], counted[counted.length - 1]])].filter(Boolean);
+    const opened = [];
+    for (const [k, sid] of picks.entries()) {
+      await p.evaluate((id) => window.__musk.goto(id), sid);
+      await p.waitForTimeout(500);
+      const near = (await st(p)).near;
+      await p.keyboard.press('e');
+      await p.waitForTimeout(1600);
+      const so = await st(p);
+      opened.push(`${sid}${so.exp ? '[체험]' : so.modal ? '[창]' : '[안열림 near=' + near + ']'}`);
+      if (k === 1) await shot(p, `flow-9-${h}-open-${tag}`);
+      await p.keyboard.press('Escape');
+      await p.waitForTimeout(1000);
+      const sc = await st(p);
+      if (sc.exp || sc.modal) opened.push('(Esc 로 안 닫힘)');
+    }
+    // 로비 문 쪽으로: 문 앞에서 방 안쪽 4 m 에 서서 걸어간다
+    await p.evaluate(() => {
+      const s = window.__musk.state();
+      const d = s.interactables.find((i) => i.id === 'door:lobby');
+      window.__musk.goto('door:lobby');
+      const s2 = window.__musk.state();
+      // goto 는 문을 보게 세운다 → 뒤로(방 안쪽) 3 m 물러서기
+      const dx = s2.player.x - d.x;
+      const dz = s2.player.z - d.z;
+      const yaw = s2.player.yaw;
+      window.__musk.place(d.x - Math.sin(yaw) * 3 + dx, d.z - Math.cos(yaw) * 3 + dz, yaw);
+    });
+    await p.waitForTimeout(300);
+    const okD = await walkTo(p, 'door:lobby', 9000);
+    if (!okD) await p.evaluate(() => window.__musk.goto('door:lobby'));
     await p.keyboard.press('e');
     await ready(p, 'lobby');
     const sl = await st(p);
-    console.log(`hall ${h}: walkedToDoor=${ok} soon=${okS} northWall z=${sw.player.z.toFixed(2)} (>= -10.68 이어야) backDoor=${okD} lobbySpawn=(${sl.player.x.toFixed(1)},${sl.player.z.toFixed(1)}) fps=${f.fps}`);
+    const dIt = sl.interactables.find((i) => i.id === 'door:' + h);
+    const backDist = Math.hypot(sl.player.x - dIt.x, sl.player.z - dIt.z);
+    const line = `hall ${h}: walkedToDoor=${ok} stations=${counted.length} opened=${opened.join(',')} walkedBack=${okD} lobbyNearDoor=${backDist.toFixed(1)}m fps=${f.fps}`;
+    console.log(line);
+    summary.push(line);
   }
+  console.log('--- 관 한 바퀴 요약 ---\n' + summary.join('\n'));
 
   // 나가기 → #/lab/bike → 홈
   await p.evaluate(() => (location.hash = '#/lab/bike'));
@@ -324,6 +370,77 @@ if (hall === 'flow' || hall === 'touch') {
   await t.waitForTimeout(500);
   await t.screenshot({ path: `shots/musk/flow-t5-notebook-390-${theme}.png` });
   await t.close();
+}
+
+if (hall === 'leak') {
+  // ───── 7개 관을 두 바퀴(관마다 체험 하나 열고 닫기) → 로비에서 메모리·렌더러 상태 비교 → 홈·다른 실험 뒤 상태 ─────
+  const sceneState = (p) =>
+    p.evaluate(() => {
+      const sm = window.__sceneMgr;
+      if (!sm) return null;
+      const r = sm.renderer;
+      const fog = sm.scene.fog;
+      return {
+        geometries: r.info.memory.geometries,
+        textures: r.info.memory.textures,
+        clipping: r.localClippingEnabled,
+        shadow: r.shadowMap.enabled,
+        exposure: +r.toneMappingExposure.toFixed(3),
+        fog: fog ? [fog.near, fog.far] : null,
+        fov: +sm.camera.fov.toFixed(2),
+        near: sm.camera.near,
+        far: sm.camera.far,
+        sceneKids: sm.scene.children.length,
+        bg: sm.scene.background && sm.scene.background.isColor ? sm.scene.background.getHexString() : String(sm.scene.background),
+        layers: sm.camera.layers.mask,
+        hud: document.querySelectorAll('.mk-hud').length,
+        muskDom: document.querySelectorAll('[class^="mk-"], [class*=" mk-"]').length
+      };
+    });
+  const p = await open('');
+  await p.waitForSelector('.home-musk', { timeout: 20000 });
+  const home0 = await sceneState(p);
+  console.log('home before museum', JSON.stringify(home0));
+  await p.click('.home-musk');
+  await ready(p, 'lobby');
+  const rows = [];
+  const halls = ['tesla', 'spacex', 'starlink', 'optimus', 'neuralink', 'boring', 'energy'];
+  for (let lap = 1; lap <= 2; lap++) {
+    for (const h of halls) {
+      await p.evaluate((id) => window.__musk.goto('door:' + id), h);
+      await p.waitForTimeout(200);
+      await p.keyboard.press('e');
+      await ready(p, h);
+      const s = await st(p);
+      const counted = s.stations.filter((x) => !x.extra).map((x) => x.id);
+      const mid = counted[Math.floor(counted.length / 2)];
+      await p.evaluate((id) => window.__musk.open(id), mid);
+      await p.waitForTimeout(1500);
+      await p.keyboard.press('Escape');
+      await p.waitForTimeout(700);
+      const ih = await info(p);
+      await p.evaluate(() => window.__musk.goto('door:lobby'));
+      await p.waitForTimeout(200);
+      await p.keyboard.press('e');
+      await ready(p, 'lobby');
+      await p.waitForTimeout(400);
+      const il = await info(p);
+      rows.push({ lap, hall: h, inHall: { g: ih.geometries, t: ih.textures, calls: ih.calls, clip: ih.clipping, exp: ih.exposure, fov: ih.fov }, lobby: { g: il.geometries, t: il.textures, clip: il.clipping, shadow: il.shadow, exp: il.exposure, fog: il.fog, fov: il.fov, kids: il.sceneKids, dom: il.domLayer } });
+      console.log(JSON.stringify(rows[rows.length - 1]));
+    }
+  }
+  await p.evaluate(() => (location.hash = '#/'));
+  await p.waitForTimeout(1500);
+  const home1 = await sceneState(p);
+  console.log('home after museum ', JSON.stringify(home1));
+  await p.evaluate(() => (location.hash = '#/lab/bike'));
+  await p.waitForTimeout(3000);
+  console.log('lab/bike after     ', JSON.stringify(await sceneState(p)));
+  await shot(p, `leak-after-bike-${tag}`);
+  await p.evaluate(() => (location.hash = '#/'));
+  await p.waitForTimeout(1200);
+  console.log('home again         ', JSON.stringify(await sceneState(p)));
+  await p.close();
 }
 
 await browser.close();

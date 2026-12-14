@@ -56,6 +56,8 @@ if (!canvas) throw new Error('#scene canvas not found');
 
 let settings: AppSettings = loadSettings();
 const sceneMgr = new SceneManager(canvas, { theme: settings.theme, quality: settings.quality === 'auto' ? guessQuality() : settings.quality });
+// 개발 서버에서만: 촬영 스크립트가 모드를 오간 뒤 렌더러·장면 상태가 원래대로인지 확인한다(scripts/musk-shots.mjs leak)
+if (import.meta.env.DEV) (window as unknown as { __sceneMgr?: SceneManager }).__sceneMgr = sceneMgr;
 sceneMgr.adaptive = settings.quality === 'auto';
 const thumbs = new ThumbnailFactory();
 const physics = new PhysicsFX(sceneMgr.scene);

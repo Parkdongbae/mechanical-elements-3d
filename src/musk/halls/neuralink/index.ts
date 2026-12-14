@@ -29,15 +29,15 @@ class BrainExperience implements Experience {
     x.panel.title(T.title, TEXT.kicker);
     x.panel.text(T.desc);
     x.panel.slider({
-      label: '겉면 투명도',
+      label: T.shellLabel,
       min: 0,
       max: 100,
       value: 55,
       format: (v) => `${v}%`,
-      ends: ['속이 훤히', '겉면이 또렷'],
+      ends: T.shellEnds,
       onInput: (v) => this.brain.setShell(v / 100)
     });
-    x.panel.button('돌리기 멈춤/계속', () => (this.spin = !this.spin));
+    x.panel.button(T.spinButton, () => (this.spin = !this.spin));
     this.brain.setShell(0.55);
     x.focus({ pos: [this.pos[0] + 3.2, 2.1, this.pos[2] + 3.6], target: [this.pos[0] + 0.5, 1.5, this.pos[2]] }, 1.0);
     x.setOrbitLimits(2.4, 8);

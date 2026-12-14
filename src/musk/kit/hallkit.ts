@@ -11,6 +11,8 @@ import type { PanelSpec } from './text';
 import type { ReflectiveFloor } from './env';
 import type { MapMark } from './ui';
 import { Particles } from './fx';
+import { darkMetal, emissive } from './mats';
+import { mergeStatic } from './merge';
 import type { SpawnView } from './player';
 
 export interface Interactable {
@@ -103,6 +105,35 @@ export class HallKit {
   /** 전시 조명 */
   spot(o: SpotOpts): THREE.SpotLight {
     return addSpot(this, o);
+  }
+
+  /**
+   * 관을 다 지은 뒤(Museum 이 build 다음에 부른다): kit.spot 이 kit.root 에 바로 단 등기구(통 + 렌즈)를
+   * 통 재질 하나·렌즈 색별 재질 하나로 합쳐 그리기 호출을 줄인다. 모양·재질 값은 그대로다.
+   * 관이 이미 옮기거나 합친 등기구(부모가 kit.root 가 아님)는 건드리지 않는다.
+   */
+  finish(): void {
+    const list = this.root.children.filter((o) => o.userData.kitFixture !== undefined && o.children.length === 2 && o.visible);
+    if (list.length < 2) return;
+    const g = new THREE.Group();
+    g.name = 'kit-fixtures';
+    this.root.add(g);
+    this.root.updateMatrixWorld(true);
+    const can = darkMetal({ color: 0x15181d });
+    const lens = new Map<number, THREE.Material>();
+    for (const f of list) {
+      const [a, b] = f.children as THREE.Mesh[];
+      if (!a?.isMesh || !b?.isMesh) continue;
+      const c = f.userData.kitFixture as number;
+      (a.material as THREE.Material).dispose();
+      (b.material as THREE.Material).dispose();
+      a.material = can;
+      let lm = lens.get(c);
+      if (!lm) lens.set(c, (lm = emissive(c, 6)));
+      b.material = lm;
+      g.attach(f);
+    }
+    mergeStatic(g);
   }
 
   /** 칸막이 벽(충돌 + 미니 지도 선). 보이는 벽은 따로 만든다 */
