@@ -58,6 +58,8 @@ export interface MuseumEnvOpts {
 export class MuseumEnv {
   private snap: EnvSnapshot | null = null;
   private camLayer2 = false;
+  /** 장면 관리자 스냅숏에 없는 렌더러 값(관이 바꿨다가 못 되돌려도 박물관을 나갈 때 원래대로) */
+  private rnd = { clipping: false, shadow: true };
   constructor(private sm: SceneManager) {}
 
   on(o: MuseumEnvOpts = {}): void {
@@ -65,7 +67,10 @@ export class MuseumEnv {
     if (!this.snap) {
       this.snap = sm.captureEnvironment();
       this.camLayer2 = sm.camera.layers.isEnabled(LAYER_NO_REFLECT);
+      this.rnd = { clipping: sm.renderer.localClippingEnabled, shadow: sm.renderer.shadowMap.enabled };
     }
+    sm.renderer.localClippingEnabled = this.rnd.clipping;
+    sm.renderer.shadowMap.enabled = this.rnd.shadow;
     sm.setStageVisible(false);
     sm.setStudioLightsVisible(false);
     sm.scene.background = new THREE.Color(o.bg ?? 0x05070b);
@@ -92,6 +97,8 @@ export class MuseumEnv {
     if (!this.snap) return;
     const sm = this.sm;
     if (!this.camLayer2) sm.camera.layers.disable(LAYER_NO_REFLECT);
+    sm.renderer.localClippingEnabled = this.rnd.clipping;
+    sm.renderer.shadowMap.enabled = this.rnd.shadow;
     sm.restoreEnvironment(this.snap);
     sm.camera.updateProjectionMatrix();
     this.snap = null;

@@ -1137,36 +1137,37 @@
 
 .home-musk-fig {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   flex: none;
   width: 96px;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line);
   border-radius: var(--radius-m);
+  /* 그림이 오기 전·못 받았을 때: 어두운 전시장 색 + 관 주제색 빛 */
   background: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--mk-fc) 55%, transparent), transparent 70%), linear-gradient(180deg, #121826, #070a10);
-  color: var(--mk-fc);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   pointer-events: none;
 }
 
+.home-musk-fig img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 아래 띠: 관 주제색 */
 .home-musk-fig::after {
   content: '';
   position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 14%;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 2px;
-  border-radius: 2px;
   background: var(--mk-fc);
-  box-shadow: 0 0 10px var(--mk-fc);
-  opacity: 0.8;
-}
-
-.home-musk-fig svg {
-  width: 62%;
-  height: 62%;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+  opacity: 0.85;
 }
 
 .home-musk-fig + .home-musk-fig {

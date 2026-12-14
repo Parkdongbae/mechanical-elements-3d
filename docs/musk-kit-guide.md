@@ -110,11 +110,11 @@ interface ExperienceCtx {
 | `kit/hallkit.ts` | `kit.room(spec)` | 방(반사 바닥·벽·천장·띠 조명·벽 빛 번짐·문). 벽은 충돌·미니 지도에 자동 등록 |
 | | `kit.station(spec)` | 전시대(받침·전시 조명·빛 원뿔·바닥 빛·말풍선·충돌·지도 점) |
 | | `kit.panel({ title, body, kicker?, color, pos, rotY?, y?, width?, ratio?, draw?, drawAt? })` | 벽 전시 패널. `draw(g, x, y, w, h)` 로 캔버스 도해 |
-| | `kit.spot({ target, from?, color?, intensity?, angle?, shadow?, cone? })` | 전시 조명(그림자는 관마다 3개까지) |
+| | `kit.spot({ target, from?, color?, intensity?, angle?, shadow?, cone? })` | 전시 조명(그림자는 관마다 3개까지). 등기구(통·렌즈)는 관을 다 지은 뒤 키트(`kit.finish()`, Museum 이 부름)가 색별로 합쳐 그리기 호출을 줄인다 — 관에서 따로 합칠 필요 없음 |
 | | `kit.wall(ax, az, bx, bz)` | 칸막이 벽 충돌선(보이는 벽은 직접 만든다) |
 | | `kit.collider.addCircle / addBox / addSegment` | 큰 전시물 충돌 |
 | | `kit.talk(spec)` | 집계 안 되는 말 걸기 대상(안내 로봇 등) |
-| | `kit.spawn(x, z, yaw)` | 들어설 자리 |
+| | `kit.spawn(x, z, yaw)` | 들어설 자리. 문 바로 앞(3 m 안)이면 키트가 문에서 2.7 m 더 안쪽(벽에서 약 4.3 m)으로 옮긴다 — 카메라가 물러날 자리. 다른 관에서 문으로 들어올 때도 같은 규칙 |
 | | `kit.open(id)`, `kit.goTo('lobby'|관 id|'home')`, `kit.toast(msg)`, `kit.navigate('lab/auto')` | |
 | | `kit.root`, `kit.scene`, `kit.camera`, `kit.renderer`, `kit.quality`, `kit.color`, `kit.playerPos()` | |
 | `kit/room.ts` | `RoomSpec`: `shape 'rect'|'round'`, `width/depth/radius/height`, `color/color2`, `doors`, `sky`, `reflect`, `pillarEvery` | `doors: [{ to, label, kicker?, wall, offset }]`(네모) / `angle`(둥근) |
@@ -140,7 +140,10 @@ node scripts/musk-shots.mjs <관> [전시대|-] [시점] [크기] [테마]
   시점: follow(들어선 자리) | near(전시대 앞으로) | open(체험 열기) | wide(전경, HUD 숨김) | top(위에서) | cam:x,y,z,tx,ty,tz
   예) node scripts/musk-shots.mjs tesla model3 open 390x844 dark
       node scripts/musk-shots.mjs spacex - cam:0,40,60,0,20,0
-      node scripts/musk-shots.mjs flow      # 홈 → 로비 → 7개 관 왕복 → 체험·수첩 → 나가기, 그리고 390×844 터치
+      node scripts/musk-shots.mjs flow      # 홈 → 로비 → 걸어서 7개 관(첫 화면·전시대 셋 열고 닫기) → 로비 → 나가기, 그리고 390×844 터치
+      node scripts/musk-shots.mjs leak      # 7개 관 두 바퀴 → 로비에서 geometries·textures·렌더러 상태(잘라내기·그림자·노출·안개·화각) 비교, 홈·#/lab/bike 뒤 상태
+      QUALITY=low node scripts/musk-shots.mjs tesla - follow   # 낮은 품질
+      node scripts/musk-thumbs.mjs          # 홈 카드 그림 3장 다시 찍기(public/musk/thumb/*.webp)
 ```
 
 - 그림은 `shots/musk/` 에 저장되고, 프레임 시간(`avg`·`p95`·`worst` ms, `fps`)과 장면 정보가 함께 찍힌다. **30fps 이상**이어야 한다.
