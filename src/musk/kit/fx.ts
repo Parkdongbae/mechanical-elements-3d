@@ -238,6 +238,9 @@ export class Particles extends THREE.Object3D {
   }
   /** 한꺼번에 n 개 뿜기(폭발·먼지 일으키기) */
   burst(n: number, speed = 1): void {
+    // 뿜개를 옮긴 직후에도 지금 자리에서 뿜게(마지막 update 때 자리가 아니라)
+    this.getWorldPosition(this.wp);
+    this.getWorldQuaternion(this.q);
     const k = Math.round(n * fxScale());
     for (let i = 0; i < k; i++) this.spawn(speed);
   }
