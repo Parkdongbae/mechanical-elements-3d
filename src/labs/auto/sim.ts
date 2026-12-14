@@ -30,7 +30,7 @@ import {
   WALK_OUT,
   type Pose
 } from './track';
-import { DESTS, type Dest, type EventId } from './data';
+import { DESTS, KEYS, type Dest, type EventId } from './data';
 
 export const WHEELBASE = 3.08;
 export const CAR_LEN = 4.78;
@@ -359,6 +359,7 @@ export class Sim {
     this.dest = null;
     this.arriveT = 0;
     this.overrideT = 0;
+    this.hintT = 0;
     this.engageReason = null;
     this.ego.hazard = false;
     if (n === 1 && prev !== 1) this.l1 = 'acc';
@@ -593,7 +594,7 @@ export class Sim {
         tone: 'info',
         level: L
       });
-    } else this.log.push({ text: '속도는 내가 맡고 있어요 — 브레이크(↓)를 밟아야 해요', tone: 'info', level: this.level });
+    } else this.log.push({ text: `속도는 내가 맡고 있어요 — 브레이크 ${KEYS.brake}를 밟아야 해요`, tone: 'info', level: this.level });
     this.brakeDone.add(this.level);
     if (this.brakeDone.has(0) && this.brakeDone.has(2)) this.task('brake02');
   }
@@ -855,6 +856,12 @@ export class Sim {
     if (L === 5 && (inp.left || inp.right || inp.up || inp.down) && this.hintT <= 0) {
       this.hintT = 4;
       this.flash('5단계 차에는 운전대와 페달이 없어요', 'info', 2.5);
+    }
+    // 시스템이 속도를 맡고 있는데 가속(W·↑)을 누르면 — 무시하지 않고 누가 운전하는지와 넘겨받는 법을 알려 준다
+    if (L <= 3 && inp.up && !inp.down && this.speedBy === 'system' && !this.tor && this.hintT <= 0) {
+      this.hintT = 4;
+      const msg = this.mrm ? KEYS.upMrm : L === 1 ? KEYS.upL1acc : L === 2 ? KEYS.upL2 : KEYS.upL3;
+      this.flash(msg, 'info', 3);
     }
     if (this.hintT > 0) this.hintT -= dt;
     // 1단계: 브레이크를 밟으면 간격 유지 해제
@@ -1699,14 +1706,14 @@ export class Sim {
     }
     if (this.level === 2 && this.lockout) return { text: '주행 보조가 꺼졌어요', sub: e.v > 0.1 ? '차가 서서히 멈춰요(비상등)' : '스페이스(앞 보기)를 누르면 다시 출발해요', tone: 'danger', key: 'lock' };
     if (this.level === 3 && this.mrm === 'inlane') return { text: e.v > 0.1 ? '차로 안에 멈추는 중' : '차로 안에 멈췄어요', sub: '비상등을 켰어요 — 스페이스로 운전대를 잡으세요', tone: 'danger', key: 'mrm3' };
-    if (this.fcw) return { text: '충돌 경고!', sub: '앞이 가까워요 — 브레이크(↓)', tone: 'warn', key: 'fcw' };
+    if (this.fcw) return { text: '충돌 경고!', sub: `앞이 가까워요 — 브레이크 ${KEYS.brake}`, tone: 'warn', key: 'fcw' };
     if (this.offroad) return { text: '도로를 벗어났어요!', sub: '차를 세운 뒤 차로로 다시 옮겨요', tone: 'danger', key: 'off' };
     if (this.flashMsg) return this.flashMsg.a;
     if (this.level === 4 && this.mrm === 'pullover') return { text: e.v > 0.1 ? '스스로 길가에 세우는 중' : '길가에 안전하게 섰어요', sub: '4단계: 사람에게 넘기지 않고 시스템이 대응해요', tone: 'ok', key: 'pull' };
     if (this.level === 3 && !this.engaged && this.odd3Ok(true)) return { text: '작동 구역이에요', sub: '「자율주행 켜기」를 누르면 시스템이 운전해요', tone: 'info', key: 'odd3' };
     if (this.level === 3 && this.engaged && this.phone) return { text: '시스템이 운전 중', sub: '휴대폰을 봐도 되지만 넘겨받을 준비는 하고 있어야 해요', tone: 'info', key: 'l3phone' };
-    if (this.level === 2 && !this.engaged && this.engageReason === 'odd' && this.workAhead(e.s, 140)) return { text: '공사 구간 — 직접 운전하세요', sub: '←→ 로 1차로로 비켜 가요', tone: 'warn', key: 'l2work' };
-    if (this.level <= 1 && e.v < 0.3 && !this.input.up) return { text: '↑ 를 눌러 출발해 보세요', sub: '←→ 조향 · ↑ 가속 · ↓ 브레이크', tone: 'info', key: 'go' };
+    if (this.level === 2 && !this.engaged && this.engageReason === 'odd' && this.workAhead(e.s, 140)) return { text: '공사 구간 — 직접 운전하세요', sub: `${KEYS.steer} 로 1차로로 비켜 가요`, tone: 'warn', key: 'l2work' };
+    if (this.level <= 1 && e.v < 0.3 && !this.input.up) return { text: KEYS.goText, sub: KEYS.goSub, tone: 'info', key: 'go' };
     return null;
   }
 

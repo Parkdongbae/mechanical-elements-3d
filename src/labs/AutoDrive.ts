@@ -10,7 +10,7 @@ import { Sim, type Veh, type Tone } from './auto/sim';
 import { World } from './auto/world';
 import { CarKit, EgoCar, NpcCar, Person } from './auto/car';
 import { Sensors, type SensorId, type Target } from './auto/sensors';
-import { LEVELS, NOTES, COMPARE_FOOT, EVENTS, DESTS, TASKS, SENSORS, type LevelDef } from './auto/data';
+import { LEVELS, NOTES, COMPARE_FOOT, EVENTS, DESTS, TASKS, SENSORS, KEYS, type LevelDef } from './auto/data';
 import { INTERSECTIONS, CROSS_X, GEOFENCE, ODD3, TAPER, LANES, WORK_FIXED } from './auto/track';
 
 const NARROW = '(max-width: 1099px)';
@@ -23,6 +23,22 @@ const VIEWS: Record<View, { cam: [number, number, number]; tgt: [number, number,
   top: { cam: [-12, 60, 0], tgt: [8, 0, 0] },
   driver: { cam: [-0.5, 1.21, -0.37], tgt: [30, 0.9, -0.37] }
 };
+
+type DriveDir = 'left' | 'right' | 'up' | 'down';
+/** 운전 키: e.code 로 찾으므로 대소문자·한글 자판 상태와 상관없다(W·S·A·D 와 방향키가 같은 일) */
+const DRIVE_KEYS: Record<string, DriveDir> = {
+  KeyW: 'up',
+  KeyS: 'down',
+  KeyA: 'left',
+  KeyD: 'right',
+  ArrowUp: 'up',
+  ArrowDown: 'down',
+  ArrowLeft: 'left',
+  ArrowRight: 'right'
+};
+function driveDir(e: KeyboardEvent): DriveDir | null {
+  return DRIVE_KEYS[e.code] ?? DRIVE_KEYS[e.key] ?? null;
+}
 
 function svgEl<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>): SVGElementTagNameMap[K] {
   const e = document.createElementNS(SVG_NS, tag);
@@ -142,6 +158,7 @@ export class AutoDrive implements AppMode {
   private lastAlertKey = '';
   private holdKeys = new Set<string>();
   private holdBtns = new Set<string>();
+  private holdEls = new Map<DriveDir, HTMLButtonElement>();
 
   // ───────────────────────── 들어가기·나가기 ─────────────────────────
 
@@ -343,8 +360,11 @@ export class AutoDrive implements AppMode {
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
     const sim = this.sim;
     if (!sim) return;
-    if (e.key.startsWith('Arrow')) {
-      this.holdKeys.add(e.key);
+    const dir = driveDir(e);
+    if (dir) {
+      // Ctrl·Alt·Cmd 와 함께 누른 W·S 등(저장·창 닫기 같은 단축키)은 건드리지 않는다
+      if (!e.key.startsWith('Arrow') && (e.ctrlKey || e.altKey || e.metaKey)) return;
+      this.holdKeys.add(e.code || e.key);
       this.syncInput();
       e.preventDefault();
       return;
@@ -362,8 +382,8 @@ export class AutoDrive implements AppMode {
   };
 
   private onKeyUp = (e: KeyboardEvent): void => {
-    if (e.key.startsWith('Arrow')) {
-      this.holdKeys.delete(e.key);
+    if (driveDir(e)) {
+      this.holdKeys.delete(e.code || e.key);
       this.syncInput();
     }
     if (e.key === ' ' || e.code === 'Space') e.preventDefault();
@@ -380,15 +400,23 @@ export class AutoDrive implements AppMode {
     if (!s) return;
     const k = this.holdKeys;
     const b = this.holdBtns;
-    s.input.left = k.has('ArrowLeft') || b.has('left');
-    s.input.right = k.has('ArrowRight') || b.has('right');
-    s.input.up = k.has('ArrowUp') || b.has('up');
-    s.input.down = k.has('ArrowDown') || b.has('down');
+    const held = { left: false, right: false, up: false, down: false };
+    for (const c of k) {
+      const d = DRIVE_KEYS[c];
+      if (d) held[d] = true;
+    }
+    s.input.left = held.left || b.has('left');
+    s.input.right = held.right || b.has('right');
+    s.input.up = held.up || b.has('up');
+    s.input.down = held.down || b.has('down');
+    // 키로 눌러도 화면 단추가 눌린 것처럼 보이게
+    for (const [name, btn] of this.holdEls) btn.classList.toggle('is-on', s.input[name]);
     this.unlockAudio();
   }
 
-  private holdButton(name: string, label: string, sub: string, cls: string): HTMLButtonElement {
+  private holdButton(name: DriveDir, label: string, sub: string, cls: string): HTMLButtonElement {
     const b = el('button', `ad-hold ${cls}`);
+    this.holdEls.set(name, b);
     b.type = 'button';
     b.append(el('span', 'ad-hold-l', label), el('span', 'ad-hold-s', sub));
     const on = (e: PointerEvent): void => {
@@ -667,8 +695,11 @@ export class AutoDrive implements AppMode {
     const drG = el('div', 'ad-grp ad-drive');
     drG.append(el('span', 'ad-grp-t', '운전'));
     const pad = el('div', 'ad-pad');
-    pad.append(this.holdButton('left', '◀', '←', 'ad-h-left'), this.holdButton('up', '가속', '↑', 'ad-h-up'), this.holdButton('down', '브레이크', '↓', 'ad-h-down'), this.holdButton('right', '▶', '→', 'ad-h-right'));
-    drG.append(pad);
+    this.holdEls.clear();
+    pad.append(this.holdButton('left', '◀', KEYS.btn.left, 'ad-h-left'), this.holdButton('up', '가속', KEYS.btn.up, 'ad-h-up'), this.holdButton('down', '브레이크', KEYS.btn.down, 'ad-h-down'), this.holdButton('right', '▶', KEYS.btn.right, 'ad-h-right'));
+    const keyHint = el('div', 'ad-keyhint');
+    keyHint.append(el('span', 'ad-keyhint-m', KEYS.guide), el('span', 'ad-keyhint-s', KEYS.guideSub));
+    drG.append(pad, keyHint);
     const act = el('div', 'ad-grp ad-act');
     const spaceBtn = button('ad-space', '앞 보기 · 운전대 잡기', () => {
       this.sim?.space();
