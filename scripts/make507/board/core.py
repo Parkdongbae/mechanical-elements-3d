@@ -275,6 +275,7 @@ def step_sheet(fname, title, steps, cols=None, rows=None, turn=0.0, per_row=3, p
       arrows   [(x0, y0, x1, y1)] 움직임 화살표(mm)
       spin     [(cx, cy, r, a0, a1)] 도는 화살표
       stack    꼬치 옆모습: [(이름, 두께 mm, 종류)] 뒤판 쪽부터. 종류 board/ring/new/old/gap
+               (rod=False 면 꼬치 막대를 안 그림, stack_title 로 제목을 바꿈)
       text     [(x, y, 글자)] 정면 위 작은 글자(mm)
     cols=('C','P'), rows=(3, 12): 그릴 구멍 범위. turn=90 이면 무대를 반시계로 90° 돌려(옆으로 세워) 그린다."""
     def R(g):
@@ -350,19 +351,22 @@ def step_sheet(fname, title, steps, cols=None, rows=None, turn=0.0, per_row=3, p
         # 꼬치 옆모습
         yy = py + 26 + board_h
         if st.get("stack"):
-            f.raw(f'<text x="{px + 10}" y="{yy + 4}" font-size="10" fill="#475569">꼬치 옆모습(왼쪽 뒤판 → 오른쪽 앞)</text>')
+            f.raw(f'<text x="{px + 10}" y="{yy + 4}" font-size="10" fill="#475569">{st.get("stack_title", "꼬치 옆모습(왼쪽 뒤판 → 오른쪽 앞)")}</text>')
             tot = sum(t for _, t, _ in st["stack"])
             kx = min(6.0, (pw - 40) / max(tot, 1))
             x = px + 16
             cy = yy + 38
-            f.raw(f'<rect x="{x - 8}" y="{cy - 2.5}" width="{tot * kx + 18}" height="5" fill="#d9b47a" stroke="#6b4f2a" stroke-width="0.7"/>')
-            for n, (lab, t, kind) in enumerate(st["stack"]):
+            if st.get("rod", True):
+                f.raw(f'<rect x="{x - 8}" y="{cy - 2.5}" width="{tot * kx + 18}" height="5" fill="#d9b47a" stroke="#6b4f2a" stroke-width="0.7"/>')
+            nl = 0
+            for lab, t, kind in st["stack"]:
                 fill, line = _STACK_COL.get(kind, _STACK_COL["old"])
                 w = t * kx
                 if fill:
                     f.raw(f'<rect x="{x:.1f}" y="{cy - 12}" width="{w:.1f}" height="24" fill="{fill}" stroke="{line}" stroke-width="0.8"/>')
                 if lab:
-                    ty = cy + 24 if n % 2 == 0 else cy - 16
+                    ty = cy + 24 if nl % 2 == 0 else cy - 16
+                    nl += 1
                     f.raw(f'<text x="{x + w / 2:.1f}" y="{ty:.1f}" text-anchor="middle" font-size="9" fill="#334155">{lab}</text>')
                 x += w
         # 설명

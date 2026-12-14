@@ -530,7 +530,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="444.0" y="377.3766233766234" width="60.0" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="474.0" y="413.4" text-anchor="middle" font-size="9" fill="#334155">도르래</text>
 <rect x="507.0" y="377.3766233766234" width="12.0" height="24" fill="#dbe3ec" stroke="#64748b" stroke-width="0.8"/>
-<text x="513.0" y="413.4" text-anchor="middle" font-size="9" fill="#334155">고리2</text>
+<text x="513.0" y="373.4" text-anchor="middle" font-size="9" fill="#334155">고리2</text>
 <text x="330" y="437.4" font-size="12.5" fill="#16202e">손잡이가 앞으로 오게 도르래를 끼우고, 꼬치 끝에</text>
 <text x="330" y="452.4" font-size="12.5" fill="#16202e">2 mm 고리를 끼워요. 도르래와 0.5 mm 띄워요.</text>
 <rect x="628" y="60" width="296" height="409.3766233766234" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
