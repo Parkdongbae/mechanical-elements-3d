@@ -161,7 +161,7 @@ export class Museum implements AppMode {
     lastFrom = null;
     const player = this.player!;
     player.place(sp.x, sp.z, sp.yaw);
-    this.rig!.snapBehind(player);
+    this.rig!.snapBehind(player, kit.spawnView);
     this.kit = kit;
     this.hall = hall;
     this.hallId = id;
