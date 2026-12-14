@@ -11,6 +11,7 @@ import type { PanelSpec } from './text';
 import type { ReflectiveFloor } from './env';
 import type { MapMark } from './ui';
 import { Particles } from './fx';
+import type { SpawnView } from './player';
 
 export interface Interactable {
   id: string;
@@ -54,6 +55,8 @@ export class HallKit {
   /** 천장 높이(전시 조명 위치 기본값) — room 이 정한다 */
   ceiling = 6;
   spawnPoint = { x: 0, z: 0, yaw: 0 };
+  /** 들어설 때 카메라(선택, 없으면 기본 뒤따르기 시점) — 문으로 들어올 때도 쓴다 */
+  spawnView: SpawnView | null = null;
   private updaters: ((dt: number, t: number) => void)[] = [];
 
   constructor(
@@ -112,8 +115,9 @@ export class HallKit {
   }
 
   /** 플레이어가 들어올 때 서는 자리(평면)와 바라보는 방향(rad, 0 = +z 를 봄) */
-  spawn(x: number, z: number, yaw: number): void {
+  spawn(x: number, z: number, yaw: number, view?: SpawnView): void {
     this.spawnPoint = { x, z, yaw };
+    this.spawnView = view ?? null;
   }
 
   addInteractable(i: Interactable): Interactable {

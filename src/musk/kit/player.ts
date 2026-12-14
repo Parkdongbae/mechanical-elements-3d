@@ -493,6 +493,13 @@ export interface View {
   target: THREE.Vector3;
 }
 
+/** 들어설 때의 카메라(선택): pitch 내려다보는 각(음수면 올려다봄), dist 거리, lift 시선 높이 올림(m) */
+export interface SpawnView {
+  pitch?: number;
+  dist?: number;
+  lift?: number;
+}
+
 /**
  * 카메라: follow(플레이어 뒤 3인칭) / orbit(체험 중 한 점 둘레) / 그 사이를 부드럽게 옮기는 tween.
  * yaw: 카메라가 target 의 어느 쪽에 있는지(+z 쪽 = 0). pitch: 내려다보는 각.
@@ -505,6 +512,8 @@ export class CameraRig {
   minDist = 2.2;
   maxDist = 7.5;
   target = new THREE.Vector3();
+  /** 들어설 때 시선을 위로 올리는 높이(m, 기본 0). 걷거나 끌면 천천히 0 으로 돌아간다 */
+  lift = 0;
   private cur = { pos: new THREE.Vector3(), target: new THREE.Vector3() };
   private tween: { from: View; to: View; t: number; dur: number } | null = null;
   private autoDelay = 0;
@@ -512,15 +521,16 @@ export class CameraRig {
   constructor(private camera: THREE.PerspectiveCamera) {}
 
   /** 걷기 모드로 즉시(카메라를 플레이어 뒤로) */
-  snapBehind(p: Player): void {
+  snapBehind(p: Player, view?: SpawnView | null): void {
     this.mode = 'follow';
     this.yaw = p.yaw + Math.PI;
-    this.pitch = 0.36;
-    this.dist = 5.2;
+    this.pitch = view?.pitch ?? 0.36;
+    this.dist = view?.dist ?? 5.2;
+    this.lift = view?.lift ?? 0;
     this.minDist = 2.2;
     this.maxDist = 7.5;
     this.tween = null;
-    this.target.set(p.pos.x, 1.45, p.pos.z);
+    this.target.set(p.pos.x, 1.45 + this.lift, p.pos.z);
     this.cur.target.copy(this.target);
     this.cur.pos.copy(this.followPos());
     this.apply();
@@ -542,6 +552,7 @@ export class CameraRig {
   /** 걷기로 돌아가기(플레이어 뒤로 날아감) */
   flyBack(p: Player, dur = 0.8): void {
     this.mode = 'follow';
+    this.lift = 0;
     this.minDist = 2.2;
     this.maxDist = 7.5;
     this.dist = THREE.MathUtils.clamp(this.dist, 3.6, 5.6);
@@ -582,7 +593,13 @@ export class CameraRig {
     if (lk.zoom) this.dist = THREE.MathUtils.clamp(this.dist * (1 + lk.zoom * 0.1), this.minDist, this.maxDist);
 
     if (this.mode === 'follow') {
-      this.target.set(p.pos.x, 1.45 + Math.max(0, this.pitch - 0.6) * 0.2, p.pos.z);
+      // 들어설 때 올려 둔 시선은 걷거나 끌면 기본 시점으로 천천히 돌아간다
+      if (this.lift > 0 && (p.speed > 0.4 || lk.x || lk.y)) {
+        const k = Math.min(1, dt * 1.5);
+        this.lift = Math.max(0, this.lift - k * Math.max(0.3, this.lift));
+        if (!lk.y) this.pitch += (0.36 - this.pitch) * k;
+      }
+      this.target.set(p.pos.x, 1.45 + this.lift + Math.max(0, this.pitch - 0.6) * 0.2, p.pos.z);
       // 걷는 동안(끌기가 없으면) 카메라가 천천히 등 뒤로 돈다 — RPG 식
       const idle = performance.now() - input.lastLook > 1500;
       if (idle && p.speed > 0.4) {
