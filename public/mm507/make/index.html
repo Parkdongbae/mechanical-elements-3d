@@ -274,6 +274,7 @@ function guideBody(g){
     '<div class="row">'+files.map(function(f){return '<a class="btn" href="./stl/'+esc(f.stl)+'" download>'+esc(f.label)+' (STL)</a>'}).join('')+'</div>'+
     (g.common&&g.common.length?'<p class="small" style="margin:6px 0 0">공용 부품도 써요: '+g.common.map(function(c){return '<a href="#c'+esc(c)+'">'+esc(c)+' '+esc(commonName(c))+'</a>'}).join(', ')+'</p>':'');
   return '<p class="principle">'+esc(g.principle)+'</p>'+
+    '<div class="row" style="margin:0 0 12px"><a class="btn alt" href="/#/mm/'+g.no+'" target="_blank" rel="noopener">3D 모델로 움직임 보기</a></div>'+
     '<div class="box"><h4>상자에서 꺼낼 부품</h4>'+lego+'</div>'+
     '<div class="box" style="margin-top:10px"><h4>뽑을 부품</h4>'+prints+(g.note?'<p class="small" style="margin:8px 0 0"><b>뽑을 때 주의:</b> '+esc(g.note)+'</p>':'')+'</div>'+
     '<div class="figs">'+(g.figs&&g.figs.length?g.figs:[p+'-parts.svg',p+'-assembly.svg']).map(function(f){return fig(f,g.title+(/assembly/.test(f)?' 조립 그림':' 부품 그림'))}).join('')+'</div><p class="fighint">그림을 누르면 새 창에서 크게 열려요. 휴대 전화에서는 그림을 옆으로 밀어 볼 수 있어요.</p>'+
