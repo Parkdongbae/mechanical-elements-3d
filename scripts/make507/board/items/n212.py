@@ -490,3 +490,47 @@ def draw_steps():
 
 Fig = K.Fig
 notes = K.notes
+
+
+# ═════════════════ 그림으로 보는 조립 단계(steps3d.py 가 찍음) ═════════════════
+def steps3d():
+    """단계마다 새로 끼우는 조각. solid = 조립 좌표(x·y 뒤판, z 는 뒤판 앞면에서 앞) — 검사의 자리(ZP 만큼 옮긴 것)와 같은 좌표"""
+    ax, ay = K.hole(AX_A)                        # (0, 60)
+    bx, by = K.hole(AX_B)                        # (0, 120)
+    alpha = 270.0                                # 처음 자세: 핀이 아래, 손잡이가 위
+    beta = beta_of(alpha)
+    sk_len = SKEWERS[0]["len"]                   # 30 mm (A·B 축 같은 길이)
+    sk_front = sk_len - K.BOARD_T - 2.0          # 앞으로 22 mm (GUIDE: 뒤로 2 mm, 앞으로 22 mm)
+
+    def sk(x, y):
+        return K.prism(Point(x, y).buffer(K.SKEWER_D / 2, 32), -K.BOARD_T - 2.0, sk_front)
+
+    def ring(x, y, z0, t):
+        return _ring(t).translate((x, y, z0))
+
+    return dict(
+        turn=0,
+        view=dict(az=-32, el=22, zoom=1.35),
+        steps=[
+            dict(text="무대를 그대로 세워요. 뒤판이 서 있고 바닥판이 아래에 깔려요. "
+                      "30 mm 꼬치 2개를 자르기 표대로 잘라 끝을 사포로 다듬어요.", add=[]),
+            dict(text="30 mm 꼬치 2개를 K5 와 K11 구멍에 앞쪽에서 꼭 끼워요. 뒤로 2 mm, 앞으로 22 mm 나오게 맞춰요. "
+                      "두 구멍 사이는 60 mm(6칸)예요.",
+                 add=[dict(kind="skewer", len=sk_len, at=AX_A, solid=sk(ax, ay)),
+                      dict(kind="skewer", len=sk_len, at=AX_B, solid=sk(bx, by))]),
+            dict(text="얇은 고리(2 mm) 2개를 K5·K11 꼬치에 각각 밀어 넣어요. 뒤판 앞면에 딱 붙게 해요.",
+                 add=[dict(kind="ring", t=2, solid=ring(ax, ay, 0.0, 2)),
+                      dict(kind="ring", t=2, solid=ring(bx, by, 0.0, 2))]),
+            dict(text="K11 꼬치에 별 바퀴 B 를 끼워요. 가운데 올라온 허브가 앞을 보게 해요.",
+                 add=[dict(kind="print", file="212-star.stl",
+                           solid=star_make().rotate((0, 0, beta)).translate((bx, by, ZP)))]),
+            dict(text="K5 꼬치에 손가락 바퀴 A 를 끼워요. 핀이 아래, 손잡이가 위를 보게 하고, "
+                      "B 의 오목한 옆면이 A 원판에 닿게 B 를 살짝 돌려요.",
+                 add=[dict(kind="print", file="212-driver.stl",
+                           solid=driver_make().rotate((0, 0, alpha)).translate((ax, ay, ZP)))]),
+            dict(text="두꺼운 고리(4 mm) 2개를 K5·K11 꼬치 앞에 밀어 넣어요. 부품이 헐겁게 돌 만큼 종이 한 장 틈만 남겨요.",
+                 add=[dict(kind="ring", t=4, solid=ring(ax, ay, ZP + Z_A_BOSS + GAP_FRONT, 4)),
+                      dict(kind="ring", t=4, solid=ring(bx, by, ZP + Z_STAR_BOSS + GAP_FRONT, 4))]),
+            dict(text="손잡이를 반시계 방향으로 천천히 돌려요. 한 바퀴마다 B 가 한 칸(72도) 씩 움직여요. "
+                      "걸리면 거꾸로 돌려 보고, 몇 바퀴에 멈추는지 세어 봐요.", add=[]),
+        ])

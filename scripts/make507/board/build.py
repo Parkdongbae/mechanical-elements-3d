@@ -128,6 +128,10 @@ def build_item(no):
                parts=parts, rings={str(k): v for k, v in getattr(mod, "RINGS", {}).items() if v},
                skewers=getattr(mod, "SKEWERS", []), buy=[list(b) for b in getattr(mod, "BUY", [])],
                figs=figs, zip=z, checks=[dict(name=a, ok=b, text=c) for a, b, c in rows])
+    sp = os.path.join(K.OUT_DIR, "steps", f"{no:03d}", "steps.json")   # 그림으로 보는 조립 단계(steps3d.py 결과)
+    if os.path.exists(sp):
+        with open(sp, encoding="utf-8") as fh:
+            rec["stepImgs"] = json.load(fh).get("steps", [])
     print(f"  검사 {len(rows) - bad}/{len(rows)} 통과, 그림 {len(figs)}장, {time.time() - t0:.1f}초")
     return rec, bad
 

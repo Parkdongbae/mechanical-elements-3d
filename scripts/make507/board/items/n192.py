@@ -680,3 +680,66 @@ def check():
     # 휠이 뒤판 안에 들어가는지
     rows.append(K.row("휠이 뒤판 안(가로·세로)", WC[0] - R_W > K.BOARD_X[0] and WC[0] + R_W < K.BOARD_X[1] and WC[1] + R_W < K.BOARD_Y[1] and WC[1] - R_W > K.BASE_TOP, f"휠 y {WC[1] - R_W:.1f} ~ {WC[1] + R_W:.1f}, x ±{R_W:.1f}"))
     return rows
+
+
+# ═════════════════ 그림으로 보는 조립 단계(steps3d.py 가 찍음) ═════════════════
+def steps3d():
+    """단계마다 새로 끼우는 조각. solid = 조립 좌표(x·y 뒤판, z 는 뒤판 앞면에서 앞) — 파일 머리의 층 표와 같은 좌표.
+    이 파일 입체는 이미 조립 z 라 그대로 쓰고, 뽑는 자세 함수(피니언·막대·날개)는 제자리로 되돌려 씀.
+    확인: 꼬치 입체가 뒤판 뒷면(−8·−6)부터 시작해 앞으로 22(K8)·19(H1·N1)·51.3(손잡이) 까지 나옴."""
+    s0 = s_mid(0) + SEG_LEN[0] * 0.2                # draw_steps 와 같은 자리: 바깥 팔, K3 구멍 조금 아래
+    ph = math.degrees(phi(s0))
+    thw = ph + math.degrees(theta_rel(s0))
+    pc = (WC[0], YC - dist(s0))                     # 피니언 굴대 자리(휠을 ph 만큼 돌린 뒤 휠 바로 아래)
+    hd = (pc[0] + ARM_L * math.cos(math.radians(thw + 100.0)),
+          pc[1] + ARM_L * math.sin(math.radians(thw + 100.0)))   # 날개 끝 구멍 가운데(draw_steps 의 thw+100 자세)
+
+    def sk(x, y, z0, z1):
+        return K.prism(Point(x, y).buffer(K.SKEWER_D / 2, 32), z0, z1)
+
+    def ring(x, y, z0, t):
+        return (K.prism(Point(x, y).buffer(K.RING_OD / 2, 48), z0, z0 + t)
+                - K.prism(Point(x, y).buffer(K.RING_D / 2, 48), z0 - 1.0, z0 + t + 1.0))
+
+    wheel = wheel_solid().rotate((0, 0, ph)).translate((WC[0], WC[1], 0.0))
+    bar = K.prism(bar_plan(), BAR_Z0, BAR_Z1)
+    for p in POSTS:                                 # 기둥: 뒤판 앞면(0) ~ 막대 뒷면(16.9)
+        bar = bar + K.prism(post_ring(p), 0.0, BAR_Z0 + 0.01)
+
+    return dict(
+        turn=0,
+        view=dict(az=-28, el=22, zoom=1.2),
+        steps=[
+            dict(text="무대는 세워서 써요. 뒤판이 앞을 보고 바닥판이 아래에 깔려 있어요. "
+                      "꼬치를 표대로 잘라요: 30 mm 2개, 25 mm 2개예요.", add=[]),
+            dict(text="30 mm 꼬치를 뒤에서 K8 구멍에 꽂아요. 뒤끝이 2 mm 쯤 나오게 꾹 눌러요. "
+                      "이 꼬치가 휠의 축이 돼요.",
+                 add=[dict(kind="skewer", len=30, at="K8",
+                           solid=sk(WC[0], WC[1], -K.BOARD_T - 2.0, 30.0 - 2.0 - K.BOARD_T))]),
+            dict(text="맹글 휠을 K8 꼬치에 끼워요. 바닥판 층이 뒤판에 닿고 휠이 가볍게 도는지 봐요. "
+                      "휠 앞면에서 살짝 띄워 얇은 고리(2 mm) 1개를 끼워 빠지지 않게 해요.",
+                 add=[dict(kind="print", file="192-wheel.stl", solid=wheel),
+                      dict(kind="ring", t=2, solid=ring(WC[0], WC[1], WRING[0], RING_T))]),
+            dict(text="25 mm 꼬치 2개를 H1, N1 구멍에 꽂아요. 뒤끝이 뒤판 뒷면과 같아지게 밀어 넣어요. "
+                      "홈 막대 기둥이 쓸 자리예요.",
+                 add=[dict(kind="skewer", len=25, at="H1",
+                           solid=sk(POSTS[0][0], POSTS[0][1], -K.BOARD_T, 25.0 - K.BOARD_T)),
+                      dict(kind="skewer", len=25, at="N1",
+                           solid=sk(POSTS[1][0], POSTS[1][1], -K.BOARD_T, 25.0 - K.BOARD_T))]),
+            dict(text="피니언(굴대와 한 몸)을 휠 앞면 C자 톱니 홈 맨 아래, K3 구멍 조금 아래에 넣어요. "
+                      "짧은 뒤 굴대를 안내 홈에 맞추고 톱니가 맞물리게 살짝 돌려 가며 끼워요.",
+                 add=[dict(kind="print", file="192-pinion.stl",
+                           solid=pinion_solid().rotate((0, 0, thw)).translate((pc[0], pc[1], REAR_Z0)))]),
+            dict(text="홈 막대를 앞에서 씌워요. 피니언의 긴 앞 굴대를 가운데 세로 홈에 넣고, "
+                      "K8·H1·N1 꼬치를 구멍에 끼운 뒤 기둥이 뒤판에 닿게 밀어요.",
+                 add=[dict(kind="print", file="192-slot-bar.stl", solid=bar)]),
+            dict(text="손잡이 날개의 가운데 구멍을 피니언 굴대 끝의 평평한 면에 맞춰 꼭 끼워요. "
+                      "굴대 끝이 날개 앞면과 같아질 때까지 밀어요.",
+                 add=[dict(kind="print", file="192-crank.stl",
+                           solid=crank_solid().rotate((0, 0, thw + 100.0)).translate((pc[0], pc[1], CR_Z0)))]),
+            dict(text="30 mm 꼬치를 날개 끝 구멍에 앞에서 꽂아 손잡이로 써요. 뒤끝이 날개 뒷면과 같아지게 밀어요.",
+                 add=[dict(kind="skewer", len=30,
+                           solid=sk(hd[0], hd[1], CR_Z0, CR_Z0 + HANDLE_LEN))]),
+            dict(text="손잡이 꼬치를 잡고 피니언을 한 방향으로만 계속 돌려요. "
+                      "휠이 어느 순간 방향을 바꿔 앞뒤로 왔다 갔다 해요.", add=[]),
+        ])

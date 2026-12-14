@@ -1,0 +1,85 @@
+{
+ "no": 212,
+ "steps": [
+  {
+   "img": "steps/212/step-01.webp",
+   "text": "무대를 그대로 세워요. 뒤판이 서 있고 바닥판이 아래에 깔려요. 30 mm 꼬치 2개를 자르기 표대로 잘라 끝을 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/212/step-02.webp",
+   "text": "30 mm 꼬치 2개를 K5 와 K11 구멍에 앞쪽에서 꼭 끼워요. 뒤로 2 mm, 앞으로 22 mm 나오게 맞춰요. 두 구멍 사이는 60 mm(6칸)예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/212/step-03.webp",
+   "text": "얇은 고리(2 mm) 2개를 K5·K11 꼬치에 각각 밀어 넣어요. 뒤판 앞면에 딱 붙게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/212/step-04.webp",
+   "text": "K11 꼬치에 별 바퀴 B 를 끼워요. 가운데 올라온 허브가 앞을 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "별 바퀴 B (홈 5개, 볼록한 옆면 a~b)",
+     "n": 1,
+     "icon": "steps/212/part-star.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/212/step-05.webp",
+   "text": "K5 꼬치에 손가락 바퀴 A 를 끼워요. 핀이 아래, 손잡이가 위를 보게 하고, B 의 오목한 옆면이 A 원판에 닿게 B 를 살짝 돌려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손가락 바퀴 A (잠금 원판 + 핀 + 손가락 판 + 손잡이, 한 몸)",
+     "n": 1,
+     "icon": "steps/212/part-driver.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/212/step-06.webp",
+   "text": "두꺼운 고리(4 mm) 2개를 K5·K11 꼬치 앞에 밀어 넣어요. 부품이 헐겁게 돌 만큼 종이 한 장 틈만 남겨요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/212/step-07.webp",
+   "text": "손잡이를 반시계 방향으로 천천히 돌려요. 한 바퀴마다 B 가 한 칸(72도) 씩 움직여요. 걸리면 거꾸로 돌려 보고, 몇 바퀴에 멈추는지 세어 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

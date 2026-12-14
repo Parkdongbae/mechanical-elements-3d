@@ -684,3 +684,72 @@ def check():
                       and abs(SK_PEG[1] - SK_PEG[0] - 15) < 1e-9 and abs(SK_PIN[1] - SK_PIN[0] - 35) < 1e-9 and abs(SK_DOWEL[1] - SK_DOWEL[0] - 20) < 1e-9,
                       " · ".join(f"{s['len']}×{s['count']}" for s in SKEWERS) + f" = {sum(s['len'] * s['count'] for s in SKEWERS)} mm"))
     return rows
+
+
+# ═════════════════ 그림으로 보는 조립 단계(steps3d.py 가 찍음) ═════════════════
+def steps3d():
+    """단계마다 새로 끼우는 조각. 이 파일의 입체는 모델 z(뒤판 앞면 = K.BOARD_FRONT = −15)라
+    −BOARD_FRONT(+15) 만큼 옮겨 조립 좌표(뒤판 앞면 = 0, 뒤판은 z −6~0)로 준다 — 확인: 꼬치 입체가
+    뒤판 뒷면(−6)부터 시작해 앞으로 9(받침)·19(축)·33.8(못)·42.5(핀) 까지 나옴."""
+    DZ = -K.BOARD_FRONT                      # 15.0: 모델 z → 조립 z
+
+    def _sol(lst):
+        return K.layers(lst).translate((0.0, 0.0, DZ))
+
+    def sk(xy, zr):
+        return _sol([_skewer(*xy, zr)])
+
+    P, s_, g, pl = state(TH0)
+    gd, td = math.degrees(g), math.degrees(TH0)
+    floor, wall, cover = cylinder_plan()
+    piston, rod_eye = piston_plan()
+    plate, hub, pboss = arm_plan()
+    bar, boss = bearing_beam_plan()
+    cbar, wash = crank_beam_plan()
+    bearing_s = _sol([(bar, *Z_BEAM), (boss, *Z_BB_BOSS)])
+    crankbeam_s = _sol([(cbar, *Z_BEAM), (wash, *Z_CB_WASH)])
+    cyl_s = _sol([(_place(floor, gd, O), Z_CYL_BACK, Z_FLOOR), (_place(wall, gd, O), Z_FLOOR, Z_CYL_FRONT)])
+    cover_s = _sol([(_place(cover, gd, O), *Z_COVER)])
+    piston_s = _sol([(_place(piston, gd, P), *Z_PISTON), (_place(rod_eye, gd, P), *Z_ROD)])
+    arm_s = _sol([(_place(plate, td, C), *Z_ARM), (_place(hub, td, C), *Z_HUB), (_place(pboss, td, C), *Z_PINBOSS)])
+    knob_s = _sol([(_place(knob_plan(), 0, P), *Z_KNOB)])
+    dw = [_place(Point(u, v), gd, O).coords[0] for u, v in DOWELS]
+
+    return dict(
+        turn=0,
+        view=dict(az=-28, el=22, zoom=1.0),
+        steps=[
+            dict(text="무대를 준비해요. 뒤판이 서 있고 바닥판이 앞에 평평하게 놓여 있어요. "
+                      "꼬치를 표대로 잘라요: 25 mm 2개, 15 mm 4개, 35 mm 1개, 20 mm 3개예요.", add=[]),
+            dict(text="베어링 막대(작은 둔덕이 앞)를 뒤판 앞에 대고 구멍을 G5·K5·O5 에 맞춰요. "
+                      "뒤에서 15 mm 꼬치를 G5·O5 에, 25 mm 꼬치를 K5 에 밀어 넣어 꾹 고정해요.",
+                 add=[dict(kind="print", file="344-bearing.stl", solid=bearing_s),
+                      dict(kind="skewer", len=15, at=H_BB[0], solid=sk(K.hole(H_BB[0]), SK_PEG)),
+                      dict(kind="skewer", len=15, at=H_BB[1], solid=sk(K.hole(H_BB[1]), SK_PEG)),
+                      dict(kind="skewer", len=25, at=H_O, solid=sk(O, SK_AXLE))]),
+            dict(text="크랭크 받침 막대(둥근 턱이 앞)도 같은 방법으로 걸어요. "
+                      "15 mm 꼬치를 G12·O12 에, 25 mm 꼬치를 K13 에 밀어 넣어 고정해요.",
+                 add=[dict(kind="print", file="344-crankbeam.stl", solid=crankbeam_s),
+                      dict(kind="skewer", len=15, at=H_CB[0], solid=sk(K.hole(H_CB[0]), SK_PEG)),
+                      dict(kind="skewer", len=15, at=H_CB[1], solid=sk(K.hole(H_CB[1]), SK_PEG)),
+                      dict(kind="skewer", len=25, at=H_C, solid=sk(C, SK_AXLE))]),
+            dict(text="책상 위에서 먼저 해요. 실린더 몸통을 눕히고 피스톤을 속에 밀어 넣어요. "
+                      "피스톤 막대가 위로 향하게 위쪽 틈으로 빼요.",
+                 add=[dict(kind="print", file="344-cylinder.stl", solid=cyl_s),
+                      dict(kind="print", file="344-piston.stl", solid=piston_s)]),
+            dict(text="이것도 책상 위에서 해요. 덮개를 실린더 앞에 얹고 20 mm 꼬치 3개를 못처럼 꽂아 묶어요. "
+                      "그다음 덮개 창이 앞, 막대가 위로 가게 뒷면 구멍을 K5 꼬치에 끼워요.",
+                 add=[dict(kind="print", file="344-cover.stl", solid=cover_s),
+                      dict(kind="skewer", len=20, solid=sk(dw[0], SK_DOWEL)),
+                      dict(kind="skewer", len=20, solid=sk(dw[1], SK_DOWEL)),
+                      dict(kind="skewer", len=20, solid=sk(dw[2], SK_DOWEL))]),
+            dict(text="35 mm 꼬치(크랭크 핀)를 크랭크 팔의 둔덕 구멍에 뒤에서 꽂아요. "
+                      "팔의 통 구멍을 K13 꼬치에 끼우고, 얇은 고리(2 mm)를 K13 꼬치에 밀어 넣어 팔을 막아요.",
+                 add=[dict(kind="print", file="344-crank.stl", solid=arm_s),
+                      dict(kind="skewer", len=35, solid=sk(P, SK_PIN)),
+                      dict(kind="ring", t=2, solid=_sol([_ring(*C, Z_RING)]))]),
+            dict(text="막대 끝의 눈이 크랭크 핀에 걸렸는지 봐요. 손잡이를 35 mm 핀 끝과 같아질 때까지 꽂아요.",
+                 add=[dict(kind="print", file="344-knob.stl", solid=knob_s)]),
+            dict(text="손잡이를 잡고 크랭크를 천천히 한 바퀴 돌려 봐요. "
+                      "실린더가 K5 둘레로 좌우로 기울고, 피스톤이 오르내려요.", add=[]),
+        ])

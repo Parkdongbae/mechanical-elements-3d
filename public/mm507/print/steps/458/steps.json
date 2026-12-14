@@ -1,0 +1,163 @@
+{
+ "no": 458,
+ "steps": [
+  {
+   "img": "steps/458/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 도르래와 두레박이 보이는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/458/step-02.webp",
+   "text": "도르래 축부터 만들어요. K12 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm) 3개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요(도르래 뒷면까지 12 mm).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 3,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/458/step-03.webp",
+   "text": "도르래를 손잡이가 앞으로 나오게 꼬치에 끼우고, 꼬치 끝에 얇은 고리(2 mm) 1개를 밀어 넣어요. 고리와 도르래 사이를 0.5 mm 띄워 도르래가 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "도르래 + 손잡이(한 몸)",
+     "n": 1,
+     "icon": "steps/458/part-pulley.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/458/step-04.webp",
+   "text": "왼쪽 걸이를 달아요. 35 mm 꼬치 2개를 E9·F9 구멍에 꼭 끼워요. 걸이의 구멍 둘에 꼬치를 꿰어 뒤판에 딱 붙이고, 막대 둘이 도르래 쪽으로 가게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 2,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "왼쪽 걸이(기울이는 막대 둘)",
+     "n": 1,
+     "icon": "steps/458/part-catchL.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/458/step-05.webp",
+   "text": "오른쪽 걸이도 같은 방법이에요. 35 mm 꼬치 2개를 P9·Q9 구멍에 꼭 끼워요. 걸이를 꿰어 뒤판에 붙이면 막대 둘이 도르래 쪽(왼쪽)을 향해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 2,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "오른쪽 걸이(왼쪽 것의 거울)",
+     "n": 1,
+     "icon": "steps/458/part-catchR.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/458/step-06.webp",
+   "text": "물받이를 왼쪽에 달아요. 15 mm 꼬치 2개를 F5·G5 구멍에 꼭 끼워요. 물받이 뒤의 받침 구멍 둘에 꽂아 뒤판에 붙여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "물받이 통",
+     "n": 1,
+     "icon": "steps/458/part-trough.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/458/step-07.webp",
+   "text": "오른쪽 물받이도 같은 방법이에요. 15 mm 꼬치 2개를 O5·P5 구멍에 꼭 끼워요. 물받이를 뒤판에 붙이면 무대 준비가 끝나요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "물받이 통",
+     "n": 1,
+     "icon": "steps/458/part-trough.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/458/step-08.webp",
+   "text": "끈 한 줄(25 cm)을 도르래 홈에 걸치고 양 끝에 두레박을 매요. 왼쪽 두레박은 걸이 막대 바로 아래에, 오른쪽 두레박은 바닥판 위에 살짝 띄워 매달려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 두레박(귀판이 왼쪽)",
+     "n": 1,
+     "icon": "steps/458/part-bucketL.webp"
+    },
+    {
+     "kind": "print",
+     "label": "오른쪽 두레박(귀판이 오른쪽)",
+     "n": 1,
+     "icon": "steps/458/part-bucketR.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 안팎) 25 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/458/step-09.webp",
+   "text": "도르래 손잡이를 시계 방향으로 천천히 돌려요. 한쪽 두레박이 올라가면 다른 쪽은 내려가요. 올라온 두레박의 귀가 걸이에 걸려 바깥으로 기울어 쏟는 모습이 돼요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
