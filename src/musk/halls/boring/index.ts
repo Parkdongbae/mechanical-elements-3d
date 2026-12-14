@@ -45,7 +45,8 @@ function vaultRibs(kit: HallKit): void {
     const pts2 = pts.map((p) => new THREE.Vector3(p.x, p.y - 0.12, p.z * 0.985));
     glows.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts2), 48, 0.022, 6, false));
   }
-  kit.root.add(new THREE.Mesh(mergeGeometries(ribs)!, darkMetal({ color: 0x2c3138, rough: 0.5 })));
+  // 밝은 전시장: 검은 갈비 대신 콘크리트 같은 밝은 회색(터널 세그먼트 느낌은 남긴다)
+  kit.root.add(new THREE.Mesh(mergeGeometries(ribs)!, kit.bright ? new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.7, metalness: 0.1 }) : darkMetal({ color: 0x2c3138, rough: 0.5 })));
   kit.root.add(new THREE.Mesh(mergeGeometries(glows)!, emissive(ORANGE, 3.2)));
 }
 

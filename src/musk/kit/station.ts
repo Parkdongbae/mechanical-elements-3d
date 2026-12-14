@@ -8,6 +8,7 @@ import { lightCone, lightPool } from './fx';
 import { panelMesh, type PanelSpec } from './text';
 import { isSeen } from '../progress';
 import { LAYER_NO_REFLECT } from './env';
+import { BRIGHT } from './theme';
 
 export interface StationHandle {
   spec: Station;
@@ -69,7 +70,8 @@ export function addSpot(kit: HallKit, o: SpotOpts): THREE.SpotLight {
   fix.rotateX(-Math.PI / 2); // 등기구 -y(렌즈)가 비출 곳을 보게
   fix.userData.kitFixture = color; // 관을 다 지은 뒤 kit.finish() 가 등기구를 재질별로 합친다
   kit.root.add(fix);
-  if (o.cone !== false) {
+  // 보이는 빛 원뿔(가산)은 밝은 전시장에서 뿌연 막처럼 떠 보여 뺀다
+  if (o.cone !== false && !kit.bright) {
     const d = new THREE.Vector3(tx - fx, ty - fy, tz - fz);
     const len = d.length();
     const cone = lightCone(len, Math.tan(angle) * len * 0.92, color, o.coneOpacity ?? 0.1, 0.1);
@@ -81,7 +83,17 @@ export function addSpot(kit: HallKit, o: SpotOpts): THREE.SpotLight {
   return s;
 }
 
-function roundPedestal(r: number, h: number, color: number): THREE.Group {
+/** 받침 몸통·윗면 재질(밝은 전시장은 흰 받침) */
+function plinthMat(bright: boolean): THREE.MeshStandardMaterial {
+  return bright ? new THREE.MeshStandardMaterial({ color: BRIGHT.plinth, metalness: 0.05, roughness: 0.45 }) : darkMetal({ color: 0x1d2128, rough: 0.28 });
+}
+function plinthTop(bright: boolean): THREE.MeshPhysicalMaterial {
+  return bright
+    ? new THREE.MeshPhysicalMaterial({ color: BRIGHT.plinthTop, metalness: 0.05, roughness: 0.3, clearcoat: 0.6 })
+    : new THREE.MeshPhysicalMaterial({ color: 0x0e1116, metalness: 0.4, roughness: 0.12, clearcoat: 1 });
+}
+
+function roundPedestal(r: number, h: number, color: number, bright: boolean): THREE.Group {
   const g = new THREE.Group();
   const e = Math.min(0.06, h * 0.2);
   const prof = [
@@ -94,18 +106,18 @@ function roundPedestal(r: number, h: number, color: number): THREE.Group {
     [r - e, h],
     [0, h]
   ].map(([x, y]) => new THREE.Vector2(x!, y!));
-  const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), darkMetal({ color: 0x1d2128, rough: 0.28 }));
+  const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), plinthMat(bright));
   body.castShadow = true;
   body.receiveShadow = true;
   g.add(body);
   // 위 판(살짝 밝은 광택면)
-  const top = new THREE.Mesh(new THREE.CircleGeometry(r - e - 0.01, 64), new THREE.MeshPhysicalMaterial({ color: 0x0e1116, metalness: 0.4, roughness: 0.12, clearcoat: 1 }));
+  const top = new THREE.Mesh(new THREE.CircleGeometry(r - e - 0.01, 64), plinthTop(bright));
   top.rotation.x = -Math.PI / 2;
   top.position.y = h + 0.002;
   top.receiveShadow = true;
   g.add(top);
   // 아래 빛 줄(바닥 띄워 보이게)
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(r - 0.06, 0.016, 6, 72), emissive(color, 4));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r - 0.06, 0.016, 6, 72), emissive(color, bright ? 2.2 : 4));
   ring.rotation.x = Math.PI / 2;
   ring.position.y = 0.05;
   g.add(ring);
@@ -116,16 +128,16 @@ function roundPedestal(r: number, h: number, color: number): THREE.Group {
   return g;
 }
 
-function squarePedestal(hw: number, h: number, color: number): THREE.Group {
+function squarePedestal(hw: number, h: number, color: number, bright: boolean): THREE.Group {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(hw * 2, h - 0.08, hw * 2), darkMetal({ color: 0x1d2128, rough: 0.28 }));
+  const body = new THREE.Mesh(new THREE.BoxGeometry(hw * 2, h - 0.08, hw * 2), plinthMat(bright));
   body.position.y = 0.08 + (h - 0.08) / 2;
   body.castShadow = body.receiveShadow = true;
   g.add(body);
-  const foot = new THREE.Mesh(new THREE.BoxGeometry(hw * 2 - 0.1, 0.08, hw * 2 - 0.1), darkMetal({ color: 0x111317 }));
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(hw * 2 - 0.1, 0.08, hw * 2 - 0.1), bright ? new THREE.MeshStandardMaterial({ color: 0x8a9099, roughness: 0.6 }) : darkMetal({ color: 0x111317 }));
   foot.position.y = 0.04;
   g.add(foot);
-  const glow = emissive(color, 4);
+  const glow = emissive(color, bright ? 2.2 : 4);
   for (const [w, d, x, z] of [
     [hw * 2 - 0.1, 0.02, 0, hw - 0.05],
     [hw * 2 - 0.1, 0.02, 0, -hw + 0.05],
@@ -136,7 +148,7 @@ function squarePedestal(hw: number, h: number, color: number): THREE.Group {
     s.position.set(x, 0.07, z);
     g.add(s);
   }
-  const top = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2 - 0.02, hw * 2 - 0.02), new THREE.MeshPhysicalMaterial({ color: 0x0e1116, metalness: 0.4, roughness: 0.12, clearcoat: 1 }));
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2 - 0.02, hw * 2 - 0.02), plinthTop(bright));
   top.rotation.x = -Math.PI / 2;
   top.position.y = h + 0.002;
   g.add(top);
@@ -151,8 +163,8 @@ export function createStation(kit: HallKit, spec: Station): StationHandle {
   const group = new THREE.Group();
   group.name = `station:${spec.id}`;
   group.position.set(x, 0, z);
-  if (ped === 'round') group.add(roundPedestal(size, h, kit.color));
-  else if (ped === 'square') group.add(squarePedestal(size, h, kit.color));
+  if (ped === 'round') group.add(roundPedestal(size, h, kit.color, kit.bright));
+  else if (ped === 'square') group.add(squarePedestal(size, h, kit.color, kit.bright));
   spec.object.position.y += h;
   group.add(spec.object);
   spec.object.traverse((o) => {

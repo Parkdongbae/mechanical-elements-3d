@@ -8,6 +8,7 @@ import { ReflectiveFloor, backdrop, type BackdropName } from './env';
 import { darkMetal, emissive, microNoise } from './mats';
 import { css, textPlane } from './text';
 import { lightPool } from './fx';
+import { BRIGHT } from './theme';
 import { mergeStatic } from './merge';
 import { sfx } from './audio';
 
@@ -60,6 +61,9 @@ export interface RoomSpec {
   sky?: BackdropName;
   /** sky 밝기(기본 0.6) */
   skyBrightness?: number;
+  /** 밝은 전시장에서의 벽·바닥 색(없으면 공통 회백색 — 관 분위기 때문에 조금 다르게 할 때만) */
+  brightWall?: number;
+  brightFloor?: number;
 }
 
 export interface Door {
@@ -81,7 +85,39 @@ export interface Room {
 
 let tileTex: THREE.CanvasTexture | null = null;
 let tileRough: THREE.CanvasTexture | null = null;
-function floorTextures(): { map: THREE.CanvasTexture; rough: THREE.CanvasTexture } {
+let tileTexB: THREE.CanvasTexture | null = null;
+function floorTextures(bright = false): { map: THREE.CanvasTexture; rough: THREE.CanvasTexture } {
+  if (bright) {
+    // 밝은 전시장: 이음매를 옅고 가늘게(진한 격자가 바닥을 덮지 않게). 거칠기 지도는 같이 쓴다
+    if (!tileTexB) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 512;
+      const g = c.getContext('2d')!;
+      for (let y = 0; y < 4; y++) {
+        for (let x = 0; x < 4; x++) {
+          const v = 238 + Math.random() * 14;
+          g.fillStyle = `rgb(${v},${v},${v})`;
+          g.fillRect(x * 128, y * 128, 128, 128);
+        }
+      }
+      g.strokeStyle = '#c4cad2';
+      g.lineWidth = 2;
+      for (let i = 0; i <= 4; i++) {
+        g.beginPath();
+        g.moveTo(i * 128, 0);
+        g.lineTo(i * 128, 512);
+        g.moveTo(0, i * 128);
+        g.lineTo(512, i * 128);
+        g.stroke();
+      }
+      tileTexB = new THREE.CanvasTexture(c);
+      tileTexB.wrapS = tileTexB.wrapT = THREE.RepeatWrapping;
+      tileTexB.anisotropy = 8;
+      tileTexB.colorSpace = THREE.SRGBColorSpace;
+      tileTexB.userData.keep = true;
+    }
+    return { map: tileTexB, rough: floorTextures(false).rough };
+  }
   if (tileTex && tileRough) return { map: tileTex, rough: tileRough };
   const mk = (rough: boolean): THREE.CanvasTexture => {
     const c = document.createElement('canvas');
@@ -193,12 +229,18 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
   const color = spec.color;
   const color2 = spec.color2 ?? color;
   const tile = spec.tile ?? 1.5;
-  const tex = floorTextures();
+  const tex = floorTextures(kit.bright);
   const doors: Door[] = [];
   const high = kit.quality === 'high';
-  const wallMat = new THREE.MeshStandardMaterial({ color: spec.wallColor ?? 0x161a21, map: wallTexture(), metalness: 0.35, roughness: 0.55, roughnessMap: microNoise() });
-  const stripMat = emissive(color, 3.2);
-  const pillarMat = emissive(color2, 1.4);
+  // 밝은 전시장: 회백색 무광 벽·밝은 타일 바닥·흰 천장, 벽 빛 번짐(가산)은 빼고 띠 조명은 가는 색 선으로만
+  const bright = kit.bright;
+  const wallMat = bright
+    ? new THREE.MeshStandardMaterial({ color: spec.brightWall ?? BRIGHT.wall, map: wallTexture(), metalness: 0, roughness: 0.82 })
+    : new THREE.MeshStandardMaterial({ color: spec.wallColor ?? 0x161a21, map: wallTexture(), metalness: 0.35, roughness: 0.55, roughnessMap: microNoise() });
+  const stripMat = emissive(color, bright ? 1.6 : 3.2);
+  const pillarMat = emissive(color2, bright ? 0.9 : 1.4);
+  const floorColor = bright ? (spec.brightFloor ?? BRIGHT.floor) : undefined;
+  const reflect = (v: number): number => (bright ? v * 0.35 : v);
   const pillarGeo = new THREE.BoxGeometry(0.06, 1, 0.04);
   const washA = washMat(color, 0.55);
   const washB = washMat(color, 0.3);
@@ -215,19 +257,19 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
     map.repeat.set(W / (tile * 4), D / (tile * 4));
     rough.repeat.copy(map.repeat);
     map.needsUpdate = rough.needsUpdate = true;
-    const floor = new ReflectiveFloor(new THREE.PlaneGeometry(W, D), { color: spec.floorColor ?? 0x0c0f15, map, roughnessMap: rough, strength: high ? (spec.reflect ?? 0.4) : 0 });
+    const floor = new ReflectiveFloor(new THREE.PlaneGeometry(W, D), { color: floorColor ?? spec.floorColor ?? 0x0c0f15, roughness: bright ? 0.55 : undefined, map, roughnessMap: rough, strength: high ? reflect(spec.reflect ?? 0.4) : 0 });
     floor.mesh.rotation.x = -Math.PI / 2;
     group.add(floor.mesh);
     kit.floors.push(floor);
 
     // 천장 + 천장 띠 조명 3줄
-    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ color: 0x07080b, roughness: 0.9, metalness: 0.2 }));
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, D), bright ? new THREE.MeshStandardMaterial({ color: BRIGHT.ceiling, roughness: 0.95, metalness: 0, emissive: 0x3a3c40 }) : new THREE.MeshStandardMaterial({ color: 0x07080b, roughness: 0.9, metalness: 0.2 }));
     ceil.rotation.x = Math.PI / 2;
     ceil.position.y = H;
     group.add(ceil);
-    const ceilStrip = emissive(0xfff3e4, 2.4);
+    const ceilStrip = emissive(0xfff3e4, bright ? 1.6 : 2.4, bright ? 0xffffff : 0x000000);
     for (const fx of [-W / 4, 0, W / 4]) {
-      const s = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.03, D - 2), ceilStrip);
+      const s = new THREE.Mesh(new THREE.BoxGeometry(bright ? 0.7 : 0.12, 0.03, D - 2), ceilStrip);
       s.position.set(fx, H - 0.02, 0);
       group.add(s);
     }
@@ -264,6 +306,7 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
         const top = new THREE.Mesh(new THREE.BoxGeometry(len, 0.04, 0.04), stripMat);
         top.position.set(mid, H - 0.35, 0.03);
         wg.add(top);
+        if (bright) continue;
         const wash = new THREE.Mesh(new THREE.PlaneGeometry(len, 1.6), washA);
         wash.position.set(mid, 0.14 + 0.8, 0.02);
         wash.userData.noAO = true;
@@ -307,7 +350,7 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
     map.offset.set(-map.repeat.x / 2, -map.repeat.y / 2);
     rough.offset.copy(map.offset);
     map.needsUpdate = rough.needsUpdate = true;
-    const floor = new ReflectiveFloor(new THREE.CircleGeometry(R + 0.1, seg), { color: spec.floorColor ?? 0x0b0e14, map, roughnessMap: rough, strength: high ? (spec.reflect ?? 0.4) : 0 });
+    const floor = new ReflectiveFloor(new THREE.CircleGeometry(R + 0.1, seg), { color: floorColor ?? spec.floorColor ?? 0x0b0e14, roughness: bright ? 0.55 : undefined, map, roughnessMap: rough, strength: high ? reflect(spec.reflect ?? 0.4) : 0 });
     floor.mesh.rotation.x = -Math.PI / 2;
     group.add(floor.mesh);
     kit.floors.push(floor);
@@ -323,11 +366,13 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
     group.add(wall);
     // 돔 천장
     const domeH = spec.dome ?? R * 0.35;
-    const dome = spec.sky
+    const dome = spec.sky && !bright
       ? backdrop(spec.sky, { shape: 'dome', radius: R, brightness: spec.skyBrightness ?? 0.6 })
       : new THREE.Mesh(
           new THREE.SphereGeometry(R, 64, 20, 0, Math.PI * 2, 0, Math.PI / 2),
-          new THREE.MeshStandardMaterial({ color: 0x06070a, roughness: 0.85, metalness: 0.2, side: THREE.BackSide })
+          bright
+            ? new THREE.MeshStandardMaterial({ color: BRIGHT.ceiling, roughness: 0.95, metalness: 0, side: THREE.BackSide })
+            : new THREE.MeshStandardMaterial({ color: 0x06070a, roughness: 0.85, metalness: 0.2, side: THREE.BackSide })
         );
     dome.scale.y = domeH / R;
     dome.position.y = H;
@@ -338,7 +383,7 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
     oculus.position.y = H + domeH * 0.985;
     group.add(oculus);
     // 돔 갈비(가는 빛 선) 12 줄
-    const ribMat = emissive(color2, 0.7);
+    const ribMat = bright ? new THREE.MeshStandardMaterial({ color: 0xc3c9d2, roughness: 0.6 }) : emissive(color2, 0.7);
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2;
       const curve = new THREE.EllipseCurve(0, 0, R * 0.995, domeH * 0.99, 0.18, Math.PI / 2 - 0.02, false, 0);
@@ -362,6 +407,7 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
       };
       mkArc(0.14, 0.03, stripMat);
       mkArc(H - 0.35, 0.025, stripMat);
+      if (bright) continue;
       const wash = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.03, R - 0.03, 1.6, Math.max(8, Math.round(arc * 30)), 1, true, Math.PI / 2 - a1, arc), washA);
       wash.position.y = 0.14 + 0.8;
       wash.userData.noAO = true;
@@ -399,9 +445,11 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
     group.add(inst);
   }
 
-  // 은은한 바탕빛(완전히 깜깜하지 않게)
-  const hemi = new THREE.HemisphereLight(0x8fa6c8, 0x0a0b0e, 0.42);
-  group.add(hemi);
+  // 은은한 바탕빛(완전히 깜깜하지 않게). 밝은 전시장은 kit.finish() 가 관 전체에 한 번 넉넉한 빛을 단다
+  if (!bright) {
+    const hemi = new THREE.HemisphereLight(0x8fa6c8, 0x0a0b0e, 0.42);
+    group.add(hemi);
+  }
 
   mergeStatic(group);
   kit.root.add(group);

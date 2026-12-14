@@ -11,6 +11,7 @@ import { darkMetal, emissive, gloss } from './kit/mats';
 import { FONT, css, panelMesh } from './kit/text';
 import { Flame, FlowDots, Particles, glowSprite, lightCone, lightPool } from './kit/fx';
 import { LAYER_NO_REFLECT } from './kit/env';
+import { BRIGHT } from './kit/theme';
 import type { Door, DoorSpec } from './kit/room';
 import { sfx } from './kit/audio';
 
@@ -32,7 +33,7 @@ export function eventAngle(i: number): number {
 }
 
 /** 바닥 연표 띠 텍스처(2048 px = 지름 2 × RING_OUT + 여백) */
-function timelineTexture(half: number): THREE.CanvasTexture {
+function timelineTexture(half: number, bright: boolean): THREE.CanvasTexture {
   const S = 2048;
   const c = document.createElement('canvas');
   c.width = c.height = S;
@@ -45,9 +46,10 @@ function timelineTexture(half: number): THREE.CanvasTexture {
   g.arc(C, C, RING_OUT * k, 0, Math.PI * 2);
   g.arc(C, C, RING_IN * k, 0, Math.PI * 2, true);
   const gr = g.createRadialGradient(C, C, RING_IN * k, C, C, RING_OUT * k);
-  gr.addColorStop(0, 'rgba(40,90,180,0.40)');
-  gr.addColorStop(0.5, 'rgba(20,40,90,0.20)');
-  gr.addColorStop(1, 'rgba(40,90,180,0.40)');
+  // 밝은 전시장: 옅은 하늘색 띠 + 진한 글자(흰 글자·빛 번짐은 밝은 바닥에 묻힌다)
+  gr.addColorStop(0, bright ? 'rgba(70,120,210,0.30)' : 'rgba(40,90,180,0.40)');
+  gr.addColorStop(0.5, bright ? 'rgba(120,160,225,0.16)' : 'rgba(20,40,90,0.20)');
+  gr.addColorStop(1, bright ? 'rgba(70,120,210,0.30)' : 'rgba(40,90,180,0.40)');
   g.fillStyle = gr;
   g.fill();
   // 가장자리 빛 선
@@ -68,7 +70,7 @@ function timelineTexture(half: number): THREE.CanvasTexture {
   // 사건 사이를 잇는 진행 호(연표 방향)
   const a0 = eventAngle(0);
   const a1 = eventAngle(TIMELINE.length - 1);
-  g.strokeStyle = 'rgba(255,255,255,0.75)';
+  g.strokeStyle = bright ? 'rgba(40,70,130,0.7)' : 'rgba(255,255,255,0.75)';
   g.lineWidth = 5;
   g.beginPath();
   g.arc(C, C, (RING_IN + 0.32) * k, a1, a0);
@@ -92,14 +94,14 @@ function timelineTexture(half: number): THREE.CanvasTexture {
     g.rotate(a - Math.PI / 2);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillStyle = '#ffffff';
+    g.fillStyle = bright ? BRIGHT.ink : '#ffffff';
     g.shadowColor = hc;
-    g.shadowBlur = 14;
+    g.shadowBlur = bright ? 0 : 14;
     g.font = `900 54px ${FONT}`;
     g.fillText(ev.year, 0, 0);
     g.shadowBlur = 0;
     g.font = `700 30px ${FONT}`;
-    g.fillStyle = '#d6e2f5';
+    g.fillStyle = bright ? BRIGHT.inkSoft : '#d6e2f5';
     g.fillText(ev.title, 0, 0.42 * k);
     g.restore();
   });
@@ -380,7 +382,7 @@ export class Lobby implements Hall {
     up.rotation.x = Math.PI;
     up.position.y = 1.07;
     up.layers.set(LAYER_NO_REFLECT);
-    sculpt.add(up);
+    if (!kit.bright) sculpt.add(up);
     // 지구
     const EY = 3.3;
     const globe = earth(1.45);
@@ -431,7 +433,7 @@ export class Lobby implements Hall {
     const half = RING_OUT + 0.3;
     const tl = new THREE.Mesh(
       new THREE.PlaneGeometry(half * 2, half * 2),
-      new THREE.MeshBasicMaterial({ map: timelineTexture(half), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
+      new THREE.MeshBasicMaterial({ map: timelineTexture(half, kit.bright), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
     );
     tl.rotation.x = -Math.PI / 2;
     tl.position.y = 0.012;
@@ -522,6 +524,8 @@ export class Lobby implements Hall {
     this.dust.position.set(0, 1.5, 0);
     kit.root.add(this.dust);
     this.dust.burst(120, 0.3);
+    // 가산 빛 먼지는 밝은 전시장에서 보이지 않고 그리기만 한다
+    this.dust.visible = !kit.bright;
 
     kit.spawn(0, R - 4.3, Math.PI);
   }

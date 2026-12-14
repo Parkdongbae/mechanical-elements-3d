@@ -160,7 +160,7 @@ export function light(
   fix.lookAt(...to);
   fix.rotateX(-Math.PI / 2);
   c.statics.add(fix);
-  if (o.cone) {
+  if (o.cone && !c.kit.bright) {
     const d = new THREE.Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
     const len = d.length();
     const cone = lightCone(len, Math.tan(angle) * len * 0.9, color, o.cone, 0.1);

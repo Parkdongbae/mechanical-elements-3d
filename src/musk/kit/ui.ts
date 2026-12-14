@@ -2,6 +2,7 @@
 // 모든 요소는 접두어 mk-. 색·글꼴은 tokens.css 와 musk.css 를 따른다. 관 글은 data.ts 에서 넘겨받는다.
 
 import type { QuizQuestion } from '../types';
+import { MUSEUM_UI } from '../lobbyData';
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const hex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
@@ -9,6 +10,8 @@ const hex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
 const SVG = {
   book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/></svg>',
   sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>',
   mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
@@ -203,6 +206,7 @@ export class ExpPanel {
 export interface HudCallbacks {
   onNotebook(): void;
   onSound(): void;
+  onTheme(): void;
   onAction(): void;
   onStick(x: number, y: number): void;
 }
@@ -219,6 +223,7 @@ export class MuskUI {
   private titleEl: HTMLElement;
   private stick: HTMLElement;
   private soundBtn: HTMLButtonElement;
+  private themeBtn: HTMLButtonElement;
   private bookCount: HTMLElement;
   private touch = false;
   private hintTimer = 0;
@@ -231,6 +236,7 @@ export class MuskUI {
       <div class="mk-map"><canvas width="300" height="300" aria-label="미니 지도"></canvas><span class="mk-map-name"></span></div>
       <div class="mk-top">
         <button type="button" class="mk-chip" data-act="sound" aria-label="소리 켜고 끄기"></button>
+        <button type="button" class="mk-chip mk-chip-theme" data-act="theme" aria-label="${MUSEUM_UI.themeAria}"></button>
         <button type="button" class="mk-chip mk-chip-book" data-act="book">${SVG.book}<span>탐험 수첩</span><b class="mk-book-count"></b></button>
       </div>
       <button type="button" class="mk-bubble" hidden><kbd>E</kbd><span></span></button>
@@ -255,6 +261,11 @@ export class MuskUI {
     this.bookCount = el.querySelector('.mk-book-count')!;
     el.querySelector('[data-act="book"]')!.addEventListener('click', () => cb.onNotebook());
     this.soundBtn.addEventListener('click', () => cb.onSound());
+    this.themeBtn = el.querySelector('[data-act="theme"]')!;
+    this.themeBtn.addEventListener('click', () => {
+      this.themeBtn.blur();
+      cb.onTheme();
+    });
     this.bubble.addEventListener('click', () => cb.onAction());
     this.actBtn.addEventListener('click', () => cb.onAction());
     this.touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
@@ -322,6 +333,13 @@ export class MuskUI {
   setSound(on: boolean): void {
     this.soundBtn.innerHTML = `${on ? SVG.sound : SVG.mute}<span>${on ? '소리 켬' : '소리 끔'}</span>`;
     this.soundBtn.setAttribute('aria-pressed', String(on));
+  }
+
+  /** 환경 모드 단추: 지금 밝으면 「어둡게」(달), 어두우면 「밝게」(해) */
+  setTheme(bright: boolean): void {
+    this.themeBtn.innerHTML = `${bright ? SVG.moon : SVG.sun}<span>${bright ? MUSEUM_UI.toDark : MUSEUM_UI.toBright}</span>`;
+    this.themeBtn.title = bright ? MUSEUM_UI.toDark : MUSEUM_UI.toBright;
+    this.el.classList.toggle('is-bright', bright);
   }
 
   setBookCount(text: string): void {

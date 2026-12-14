@@ -2,6 +2,7 @@
 // 글은 관의 data.ts 에서 가져와 넘긴다(여기에는 글을 두지 않는다).
 
 import * as THREE from 'three';
+import { isBright } from './theme';
 
 export const FONT = `'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif`;
 
@@ -216,6 +217,8 @@ export function panelMesh(spec: PanelSpec): THREE.Group {
   g.add(face);
   const back = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, h + 0.08, 0.04), new THREE.MeshStandardMaterial({ color: 0x111418, metalness: 0.8, roughness: 0.4 }));
   g.add(back);
+  // 뒤 후광(가산)은 밝은 벽에서 뿌옇게만 보여 밝은 전시장에서는 뺀다
+  if (isBright()) return g;
   const halo = new THREE.Mesh(
     new THREE.PlaneGeometry(w + 0.5, h + 0.5),
     new THREE.MeshBasicMaterial({ map: haloTexture(), color: spec.color, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })

@@ -109,7 +109,8 @@ export function buildDecor(kit: HallKit, color: number): Decor {
   const labelTex = labelAtlas(labelRows);
   const M: Mats = {
     clad: new THREE.MeshStandardMaterial({ color: 0xffffff, map: cladTex, metalness: 0.45, roughness: 0.4, emissive: 0x3a4048, emissiveMap: cladTex }),
-    dark: new THREE.MeshStandardMaterial({ color: 0x272c34, metalness: 0.7, roughness: 0.34 }),
+    // 밝은 전시장: 기둥·띠를 짙은 금속 대신 중간 회색으로(흰 벽에서 검은 틀처럼 튀지 않게)
+    dark: kit.bright ? new THREE.MeshStandardMaterial({ color: 0x8d96a2, metalness: 0.35, roughness: 0.45 }) : new THREE.MeshStandardMaterial({ color: 0x272c34, metalness: 0.7, roughness: 0.34 }),
     metal: new THREE.MeshStandardMaterial({ color: 0xb8c0ca, metalness: 0.8, roughness: 0.28, emissive: 0x15181c }),
     shell: new THREE.MeshPhysicalMaterial({ color: 0xe9ecf0, metalness: 0.3, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0x1a1c20 }),
     glow: emissive(0xf2f6ff, 3),
@@ -169,7 +170,7 @@ export function buildDecor(kit: HallKit, color: number): Decor {
     const v1 = 1 - 290 / 1024;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.004 + uv.getX(i) * 0.98, v0 + uv.getY(i) * (v1 - v0));
     const mat = new THREE.MeshBasicMaterial({ map: tex, fog: false });
-    mat.color.setScalar(0.92);
+    mat.color.setScalar(kit.bright ? 1.25 : 0.92);
     const m = new THREE.Mesh(geo, mat);
     onWall(m, 'n', 0, muralY0 + muralH / 2, 0.058);
     m.userData.noAO = true;

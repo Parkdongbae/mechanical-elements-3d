@@ -16,6 +16,7 @@ import { setFxQuality } from './kit/fx';
 import { setMuskSoundOn, sfx, startHum, stopHum } from './kit/audio';
 import { hallStats, loadMuskProgress, markSeen, museumStats, recordQuiz, registerStations } from './progress';
 import { saveSettings } from '../state/settings';
+import { isBright, reloadMuseumTheme, setMuseumTheme } from './kit/theme';
 
 type Target = HallId | 'home';
 
@@ -79,6 +80,7 @@ export class Museum implements AppMode {
     setMuskSoundOn(ctx.settings.sound);
     setFxQuality(sm.getQuality());
     this.env = new MuseumEnv(sm);
+    this.env.theme(reloadMuseumTheme() === 'bright');
     this.env.on();
     this.input = new Input(sm.renderer.domElement);
     this.input.onInteract = () => this.interact();
@@ -89,12 +91,14 @@ export class Museum implements AppMode {
     this.ui = new MuskUI(ctx.root, {
       onNotebook: () => this.openNotebook(),
       onSound: () => this.toggleSound(),
+      onTheme: () => this.toggleTheme(),
       onAction: () => this.interact(),
       onStick: (x, y) => {
         if (this.input) this.input.stick = { x, y };
       }
     });
     this.ui.setSound(ctx.settings.sound);
+    this.ui.setTheme(isBright());
     this.player = sharedPlayer ??= new Player();
     this.player.object.visible = true;
     this.player.frozen = false;
@@ -119,12 +123,13 @@ export class Museum implements AppMode {
     };
   }
 
-  private async load(id: HallId): Promise<void> {
+  /** keep: 환경 모드를 바꿔 같은 관을 다시 지을 때 — 서 있던 자리·방향을 그대로 쓰고 막·관 이름을 띄우지 않는다 */
+  private async load(id: HallId, keep?: { x: number; z: number; yaw: number }): Promise<void> {
     const token = ++this.token;
     const ctx = this.ctx!;
     const sm = ctx.sceneMgr;
     const ui = this.ui!;
-    ui.fade(true, true);
+    if (!keep) ui.fade(true, true);
     let hall: Hall;
     try {
       if (id === 'lobby') hall = createLobby();
@@ -179,9 +184,14 @@ export class Museum implements AppMode {
     }
     lastFrom = null;
     const player = this.player!;
-    player.place(sp.x, sp.z, sp.yaw);
-    if (fromDoor) kit.collider.resolve(player.pos, 0.32);
-    this.rig!.snapBehind(player, kit.spawnView);
+    if (keep) {
+      player.place(keep.x, keep.z, keep.yaw);
+      kit.collider.resolve(player.pos, 0.32);
+    } else {
+      player.place(sp.x, sp.z, sp.yaw);
+      if (fromDoor) kit.collider.resolve(player.pos, 0.32);
+      this.rig!.snapBehind(player, kit.spawnView);
+    }
     this.kit = kit;
     this.hall = hall;
     this.hallId = id;
@@ -195,6 +205,7 @@ export class Museum implements AppMode {
     const color = id === 'lobby' ? LOBBY_COLOR : hall.color;
     ui.setHallName(hall.name, color);
     this.refreshBook();
+    if (keep) return;
     ui.fade(false);
     ui.showTitle(hall.name, '일론 머스크 박물관', color);
     startHum(id === 'lobby' ? 55 : 49);
@@ -331,6 +342,8 @@ export class Museum implements AppMode {
         if (!g.parent) kit.root.add(g);
         state.isolated = kit.root.children.map((o) => ({ obj: o, vis: o.visible }));
         for (const o of kit.root.children) o.visible = o === g;
+        // 바깥 장면(우주·바다·도로)은 밝은 전시장 배경·안개·노출을 쓰지 않는다
+        this.env?.isolateLook();
       },
       close: () => this.closeExp()
     };
@@ -350,7 +363,10 @@ export class Museum implements AppMode {
     }
     st.panel.remove();
     if (this.ui) this.ui.layer.innerHTML = '';
-    if (st.isolated) for (const { obj, vis } of st.isolated) obj.visible = vis;
+    if (st.isolated) {
+      for (const { obj, vis } of st.isolated) obj.visible = vis;
+      this.env?.restoreLook();
+    }
     if (this.player) {
       this.player.object.visible = true;
       this.player.frozen = false;
@@ -406,6 +422,32 @@ export class Museum implements AppMode {
       sfx('blip');
       startHum(this.hallId === 'lobby' ? 55 : 49);
     } else stopHum();
+  }
+
+  /**
+   * 밝은 전시장 ↔ 어두운 전시장: 저장하고, 장면 환경을 바꾸고, 지금 관을 그 자리에서 다시 짓는다
+   * (관 코드는 지을 때 kit.bright 만 보면 되고, 앞 모드의 재질·조명이 남지 않는다).
+   */
+  private toggleTheme(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.kit || !this.hall || !this.player || this.leaving) return;
+    const bright = !isBright();
+    setMuseumTheme(bright ? 'bright' : 'dark');
+    this.ui?.setTheme(bright);
+    sfx('blip');
+    if (this.exp) this.closeExp();
+    this.ui?.closeModal();
+    const p = this.player;
+    const keep = { x: p.pos.x, z: p.pos.z, yaw: p.yaw };
+    this.token++;
+    this.kit.dispose();
+    this.hall.dispose();
+    this.kit = null;
+    this.hall = null;
+    this.near = null;
+    this.ui?.setBubble(null);
+    this.env?.theme(bright);
+    void this.load(this.hallId, keep);
   }
 
   // ── 매 프레임 ──

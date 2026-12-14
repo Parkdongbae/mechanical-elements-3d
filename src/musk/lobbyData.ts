@@ -47,3 +47,10 @@ export const LOBBY_TEXT = {
   exitLabel: '홈으로 나가기',
   exitKicker: 'EXIT'
 };
+
+/** 박물관 HUD 단추 글(환경 모드). 단추에는 「누르면 바뀔 모드」를 쓴다 */
+export const MUSEUM_UI = {
+  toBright: '밝게',
+  toDark: '어둡게',
+  themeAria: '전시장 밝기 바꾸기(밝은 전시장 / 어두운 전시장)'
+};

@@ -127,7 +127,8 @@ interface ExperienceCtx {
 | | `fxScale()` | 입자 수 배율(높음 1, 낮음 0.4) |
 | `kit/text.ts` | `textPlane(text, height, opts)`, `textSprite(...)`, `textTexture(...)`, `panelMesh(spec)`, `wrapText()` | 3D 글자·패널 |
 | `kit/env.ts` | `backdrop(name, { shape: 'sphere'|'dome'|'cylinder', radius, brightness, rotate })` | 파노라마 배경. `name`: `space`(별·은하수), `ocean`(노을 바다), `mars`(화성 땅), `day`(낮 하늘·평원). 그림은 `public/musk/bg/*.jpg`(2048×1024, 수평선이 가운데) |
-| | `RoomSpec.sky: 'space'` | 둥근 방 돔 천장에 그림(로비가 씀) |
+| | `RoomSpec.sky: 'space'` | 둥근 방 돔 천장에 그림(로비가 씀, 밝은 모드에서는 흰 돔) |
+| `kit/theme.ts` | `kit.bright`, `BRIGHT`(벽·바닥·천장·받침·글자 색), `isBright()` | 환경 모드(8절). `RoomSpec.brightWall/brightFloor` 로 방 색만 바꿀 수 있다 |
 | `kit/audio.ts` | `sfx('blip'|'open'|'close'|'ok'|'wrong'|'door'|'whoosh'|'badge'|'step')`, `new Drone(type).set(level, pitch)` | 효과음·이어지는 소리(엔진·모터). 설정의 소리 끄기를 따른다 |
 | `kit/minis.ts` | `miniCar/miniRocket/miniSatellite/miniRobot/miniBrain/miniBorer/miniBattery/earth(r)` | 로비 미니어처(관에서 다시 써도 된다) |
 | `kit/ui.ts` | `ExpPanel`: `title()`, `text(paras)`, `card().set(big, title, note)`, `slider({label,min,max,step,value,format,onInput,ends})`, `choices(labels, onPick)`, `button(label, fn, primary)`, `meter(label).set(k, text)`, `clear()`, `body` | 체험 조작 칸(화면 오른쪽, 폰은 아래). 특별한 화면은 `x.layer` 에 직접 DOM |
@@ -154,9 +155,24 @@ node scripts/musk-shots.mjs <관> [전시대|-] [시점] [크기] [테마]
 
 ## 7. 그래픽 규칙(PRD 2절 요약)
 
-- 어두운 전시장 + 전시물만 비추는 조명. 방의 띠 조명·벽 빛 번짐·광택 바닥 반사는 `kit.room` 이 자동으로 한다.
+- (어두운 모드) 어두운 전시장 + 전시물만 비추는 조명. 밝은 모드는 8절. 방의 띠 조명·벽 빛 번짐·광택 바닥 반사는 `kit.room` 이 자동으로 한다.
 - 발광은 `emissive(color, 2~6)` + `glowSprite`/`lightPool`/`lightCone` 로 표현한다. **블룸 후처리는 쓰지 않는다**(이 장면의 MSAA 후처리 버퍼에서 화면이 깨져 뺐다). 새 후처리 패스도 넣지 않는다.
 - 셰이더에서 `pow(x, y)` 는 x 가 음수가 되지 않게 `max(0.0, …)` 로 감싼다(NaN 은 화면 전체를 검게 만들 수 있다). `smoothstep` 은 edge0 < edge1 로.
 - 그리기 호출 관당 300 이하(반복 물체는 `InstancedMesh`), 그림자 조명 3개까지, 입자 수는 `fxScale()` 반영.
 - 관을 나갈 때 `kit.root` 아래 모든 geometry·material·texture 는 키트가 `dispose` 한다. `kit.root` 밖에 만든 것(렌더 타깃, `document` 에 붙인 DOM)은 `Hall.dispose()` 에서 직접 버린다. 여러 관이 함께 쓰는 텍스처는 `texture.userData.keep = true`.
 - 장면 품질이 낮음(`kit.quality === 'low'`)이면 바닥 반사·문 조명이 꺼진다. 무거운 효과는 같은 조건으로 줄인다.
+
+## 8. 환경 모드(밝은 전시장 / 어두운 전시장)
+
+HUD 의 「밝게 / 어둡게」 단추로 바꾼다(기본 = 밝은 전시장, localStorage `musk-theme-v1`). 바꾸면 Museum 이 **지금 관을 그 자리에서 다시 짓는다**(플레이어 자리·카메라는 그대로, 열린 체험은 닫힘). 그래서 관 코드는 **지을 때 `kit.bright` 하나만 보면 된다** — 「바뀔 때」 처리·되돌리기는 필요 없다.
+
+- 키트가 알아서 하는 것: 방(회백색 무광 벽·밝은 타일 바닥·흰 천장, 벽 빛 번짐 없음, 띠 조명은 가는 색 선), 반구광·채움 빛(관 전체 한 번), 받침(흰 받침), 전시 조명 세기 절반·빛 원뿔 없음, 패널 뒤 후광 없음, `lightPool`(보통 혼합의 옅은 색 원), `FlowDots`(또렷한 색 점), 배경·안개·노출·환경 지도.
+- **관이 직접 만든 것만** `kit.bright` 로 고른다:
+  - 어두운 벽·칸막이·천장 장식 → `BRIGHT.wall` 같은 밝은 무광 재질(`kit/theme.ts` 의 `BRIGHT` 색을 쓴다).
+  - 흰 글자 + 빛 번짐(`textPlane(…, { color: '#fff', glow })`)을 **바탕 없이** 벽·바닥에 붙였으면 → 진한 글자(`BRIGHT.ink` 또는 진한 주제색), glow 없이. 어두운 판 위 글자는 그대로 둔다.
+  - 가산 혼합(`AdditiveBlending`) 빛 띠·빛 원뿔·빛 먼지는 밝은 바탕에서 안 보이거나 뿌옇다 → 숨기거나 보통 혼합 + 진한 색으로.
+  - 직접 단 `HemisphereLight`·주변광은 밝은 모드에서 빼도 된다(키트 빛과 겹쳐 하얗게 탄다).
+- 주제색(띠·받침 고리·패널 색)은 두 모드 모두 그대로 쓴다.
+- **바깥 장면 체험(`x.isolate`)** 은 손대지 않는다: 방을 숨기는 순간 Museum 이 배경·안개·노출·환경 지도를 어두운 전시장 값으로 돌려놓고, 닫으면 밝은 값으로 되돌린다. 체험이 자기 값을 넣는 것은 지금처럼 하면 된다.
+- 어두운 모드 모습은 처음 만든 그대로여야 한다 — `kit.bright` 분기는 밝은 쪽만 바꾼다.
+- 촬영: `MUSK_ENV=bright|dark node scripts/musk-shots.mjs …`(그림 이름 끝 `-bright`/`-dim`), 로비 + 7개 관 두 모드 한꺼번에 `node scripts/musk-theme-shots.mjs both`, 단추로 오가기·나간 뒤 상태 `node scripts/musk-theme-shots.mjs toggle`.

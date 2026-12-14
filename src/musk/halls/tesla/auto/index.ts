@@ -47,12 +47,13 @@ export function buildAutoLab(kit: HallKit): Zone {
   };
 
   // ── 구역 이름(동쪽 벽 높이) ──
-  const title = textPlane(AUTO.zone, 0.72, { size: 120, weight: 900, glow: '#ff5a5a' });
+  // 밝은 전시장: 흰 글자·빛 번짐 대신 진한 빨강 글자(흰 벽에서 읽히게)
+  const title = textPlane(AUTO.zone, 0.72, kit.bright ? { size: 120, weight: 900, color: '#b3101f' } : { size: 120, weight: 900, glow: '#ff5a5a' });
   title.position.set(WALL_X, 5.05, 0);
   title.rotation.y = -Math.PI / 2;
   title.name = 'auto:title';
   kit.root.add(title);
-  const sub = textPlane(`${AUTO.zoneKicker} · ${AUTO.zoneSub}`, 0.26, { size: 64, weight: 700, color: '#ffb0b0' });
+  const sub = textPlane(`${AUTO.zoneKicker} · ${AUTO.zoneSub}`, 0.26, { size: 64, weight: 700, color: kit.bright ? '#6b2026' : '#ffb0b0' });
   sub.position.set(WALL_X, 4.42, 0);
   sub.rotation.y = -Math.PI / 2;
   sub.name = 'auto:sub';

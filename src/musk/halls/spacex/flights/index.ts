@@ -12,6 +12,7 @@ import { darkMetal, emissive, hologram } from '../../../kit/mats';
 import { FONT, radialTexture } from '../../../kit/text';
 import { bakeInstances } from '../tech/common';
 import { mergeStatic } from '../../../kit/merge';
+import { BRIGHT } from '../../../kit/theme';
 import { FlightReenactor, type ReenactEvent } from './reenact';
 import { FAIL, FLIGHTS, NEXT, T, type BoosterEnd, type Flight, type ShipEnd } from './data';
 
@@ -126,7 +127,7 @@ function canonicalizer(): (m: THREE.Material) => THREE.Material {
 }
 
 /** 번호 그림판(4×4 칸): 1~16 */
-function numberAtlas(): THREE.CanvasTexture {
+function numberAtlas(bright: boolean): THREE.CanvasTexture {
   const C = 256;
   const cv = document.createElement('canvas');
   cv.width = cv.height = C * 4;
@@ -136,10 +137,11 @@ function numberAtlas(): THREE.CanvasTexture {
   for (let n = 1; n <= 16; n++) {
     const cx = ((n - 1) % 4) * C + C / 2;
     const cy = Math.floor((n - 1) / 4) * C + C / 2;
-    const col = n === 16 ? '#8fa3c4' : '#ffffff';
+    // 밝은 전시장: 흰 바닥·벽 위에 진한 남색 번호(빛 번짐 없이)
+    const col = bright ? (n === 16 ? '#7d8aa3' : '#1f3f86') : n === 16 ? '#8fa3c4' : '#ffffff';
     g.font = `900 ${n < 10 ? 190 : 160}px ${FONT}`;
     g.shadowColor = n === 16 ? hex(0x6f8fbf) : hex(0x5d8cff);
-    g.shadowBlur = 26;
+    g.shadowBlur = bright ? 0 : 26;
     g.fillStyle = col;
     g.fillText(String(n), cx, cy + 6);
     g.fillText(String(n), cx, cy + 6);
@@ -160,7 +162,7 @@ interface NumQuad {
   rot: number;
 }
 
-function numberMesh(quads: NumQuad[]): THREE.Mesh {
+function numberMesh(quads: NumQuad[], bright: boolean): THREE.Mesh {
   const pos: number[] = [];
   const uv: number[] = [];
   const idx: number[] = [];
@@ -184,8 +186,8 @@ function numberMesh(quads: NumQuad[]): THREE.Mesh {
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geo.setIndex(idx);
-  const mat = new THREE.MeshBasicMaterial({ map: numberAtlas(), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: true });
-  mat.color.setScalar(1.35);
+  const mat = new THREE.MeshBasicMaterial({ map: numberAtlas(bright), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: true });
+  mat.color.setScalar(bright ? 1 : 1.35);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.renderOrder = 2;
   mesh.userData.noAO = true;
@@ -255,7 +257,7 @@ export function buildFlights(kit: HallKit): Zone {
   bakeInstances(models);
   models.updateMatrixWorld(true);
   mergeStatic(models);
-  kit.root.add(peds, tops, bands, models, numberMesh(quads));
+  kit.root.add(peds, tops, bands, models, numberMesh(quads, kit.bright));
 
   // 전시대(받침·모형은 위에서 한꺼번에 그렸으므로 상호작용 자리만 만든다)
   const handles: StationHandle[] = [];
@@ -297,12 +299,13 @@ export function buildFlights(kit: HallKit): Zone {
     for (const o of kit.root.children) {
       const m = o as THREE.Mesh;
       const mat = m.material as THREE.MeshBasicMaterial | undefined;
-      if (m.isMesh && mat?.blending === THREE.AdditiveBlending && Math.abs(o.position.x - s.x) < 0.01 && Math.abs(o.position.z - s.z) < 0.01 && o.position.y < 0.05) o.visible = false;
+      if (m.isMesh && mat?.map === radialTexture() && Math.abs(o.position.x - s.x) < 0.01 && Math.abs(o.position.z - s.z) < 0.01 && o.position.y < 0.05) o.visible = false;
     }
   }
   const pools = new THREE.InstancedMesh(
     new THREE.PlaneGeometry(poolR * 2, poolR * 2),
-    new THREE.MeshBasicMaterial({ map: radialTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }),
+    // 밝은 전시장: 가산 빛 대신 옅은 색 원(보통 혼합)
+    new THREE.MeshBasicMaterial({ map: radialTexture(), transparent: true, opacity: kit.bright ? 0.3 : 1, blending: kit.bright ? THREE.NormalBlending : THREE.AdditiveBlending, depthWrite: false, fog: false }),
     spots.length
   );
   spots.forEach((s, i) => pools.setMatrixAt(i, mm.compose(new THREE.Vector3(s.x, 0.013, s.z), new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), one)));
@@ -314,7 +317,7 @@ export function buildFlights(kit: HallKit): Zone {
   const setPools = (t: number): void => {
     handles.forEach((h, i) => {
       const k = h.seen ? 0.16 : 0.22 + 0.16 * (0.5 + 0.5 * Math.sin(t * 2.4));
-      pools.setColorAt(i, poolCol.setHex(kit.color).multiplyScalar(k));
+      pools.setColorAt(i, poolCol.setHex(kit.color).multiplyScalar(kit.bright ? (h.seen ? 0.85 : 1) : k));
     });
     if (pools.instanceColor) pools.instanceColor.needsUpdate = true;
   };
@@ -327,15 +330,15 @@ export function buildFlights(kit: HallKit): Zone {
     [COL_E, -7.3],
     [COL_E, 7.0]
   ] as const) {
-    kit.spot({ target: [x0, PED_H + 0.5, zc], from: [x0 + (x0 < 18 ? 1.5 : -1.5), kit.ceiling - 0.3, zc], intensity: 9000, angle: 0.5, coneOpacity: 0.05 });
+    kit.spot({ target: [x0, PED_H + 0.5, zc], from: [x0 + (x0 < 18 ? 1.5 : -1.5), kit.ceiling - 0.3, zc], intensity: kit.bright ? 3000 : 9000, angle: 0.5, coneOpacity: 0.05 });
   }
 
   // 서쪽 칸막이(입구는 남쪽 끝 틈) — 복도 느낌
   const wallLen = 13.2 + 16.9;
   const wallZ = (-16.9 + 13.2) / 2;
-  const part = new THREE.Mesh(new THREE.BoxGeometry(0.2, 6, wallLen), darkMetal({ color: 0x151a22, rough: 0.5 }));
+  const part = new THREE.Mesh(new THREE.BoxGeometry(0.2, 6, wallLen), kit.bright ? new THREE.MeshStandardMaterial({ color: BRIGHT.wall, roughness: 0.85 }) : darkMetal({ color: 0x151a22, rough: 0.5 }));
   part.position.set(PART_X, 3, wallZ);
-  const stripMat = emissive(kit.color, 3.2);
+  const stripMat = emissive(kit.color, kit.bright ? 1.6 : 3.2);
   const strip1 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, wallLen), stripMat);
   strip1.position.set(PART_X + 0.1, 0.12, wallZ);
   const strip2 = strip1.clone();
