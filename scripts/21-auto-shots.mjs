@@ -29,7 +29,7 @@ async function open(w = 1440, h = 900) {
 }
 
 async function retry(name, fn) {
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 6; attempt++) {
     let p = null;
     try {
       await fn((page) => (p = page));
@@ -65,6 +65,196 @@ if (want('perf')) {
     await call(p, 'view', 'top');
     await p.waitForTimeout(1500);
     console.log('perf top', JSON.stringify(await call(p, 'info')));
+  });
+}
+
+if (want('ui')) {
+  await retry('ui', async (keep) => {
+    const p = keep(await open());
+    await call(p, 'level', 2);
+    await call(p, 'place', 120, 5.4, 70);
+    await p.waitForTimeout(2600);
+    await shot(p, 'ui-L2');
+    // 3D 가 가려지지 않은 넓이(패널 사각형을 빼고 화면 칸을 센다)
+    const cover = () =>
+      p.evaluate(() => {
+        const W = innerWidth;
+        const H = innerHeight;
+        const rects = [...document.querySelectorAll('.ad-wrap .ad-panel, .ad-wrap .ad-alert:not([hidden]), .app-home, .mode-home, header')]
+          .map((e) => e.getBoundingClientRect())
+          .filter((r) => r.width > 0 && r.height > 0);
+        let free = 0;
+        const step = 8;
+        for (let y = 0; y < H; y += step)
+          for (let x = 0; x < W; x += step) if (!rects.some((r) => x >= r.left && x < r.right && y >= r.top && y < r.bottom)) free++;
+        return +((free * step * step) / (W * H)).toFixed(3);
+      });
+    console.log('free3d open', await cover());
+    await p.click('.ad-fold');
+    await p.waitForTimeout(900);
+    await shot(p, 'ui-L2-folded');
+    console.log('free3d folded', await cover());
+    await p.click('.ad-fold');
+    await call(p, 'level', 1);
+    await p.waitForTimeout(800);
+    await shot(p, 'ui-L1');
+    await call(p, 'level', 4);
+    await p.waitForTimeout(800);
+    await shot(p, 'ui-L4');
+  });
+  await retry('ui-narrow', async (keep) => {
+    const p = keep(await open(390, 844));
+    await call(p, 'level', 2);
+    await call(p, 'place', 120, 5.4, 70);
+    await p.waitForTimeout(2200);
+    await shot(p, 'ui-narrow-L2');
+  });
+}
+
+if (want('dark')) {
+  await retry('dark', async (keep) => {
+    const p = keep(await browser.newPage({ viewport: { width: 1440, height: 900 } }));
+    p.on('pageerror', (e) => errors.push(String(e)));
+    await p.goto(`http://localhost:${process.env.PORT ?? 5273}/#/`);
+    await p.evaluate(() => {
+      const k = 'mech3d-settings-v1';
+      const s = JSON.parse(localStorage.getItem(k) ?? '{}');
+      s.theme = 'dark';
+      localStorage.setItem(k, JSON.stringify(s));
+    });
+    await p.goto(`http://localhost:${process.env.PORT ?? 5273}/#/lab/auto`);
+    await p.reload();
+    await p.waitForFunction(() => typeof window.__auto === 'object', null, { timeout: 20000 });
+    await call(p, 'level', 3);
+    await call(p, 'place', 120, 5.4, 70);
+    await call(p, 'engage');
+    await p.waitForTimeout(2500);
+    await shot(p, 'dark-L3');
+    await call(p, 'tab', 'cmp');
+    await p.waitForTimeout(500);
+    await shot(p, 'dark-compare');
+    await p.evaluate(() => {
+      const k = 'mech3d-settings-v1';
+      const s = JSON.parse(localStorage.getItem(k) ?? '{}');
+      s.theme = 'light';
+      localStorage.setItem(k, JSON.stringify(s));
+    });
+  });
+}
+
+if (want('l1curve')) {
+  // 1단계: 간격 유지만 켜고 굽은 길을 키(←→)로 직접 운전해 지나간다(간단한 비례 조향)
+  await retry('l1curve', async (keep) => {
+    const p = keep(await open());
+    await call(p, 'level', 1); // 1단계에 들어가면 「간격 유지」가 기본으로 켜진다
+    await call(p, 'place', 410, 5.4, 50);
+    await p.waitForTimeout(500);
+    let held = '';
+    let maxErr = 0;
+    let prevD = 5.4;
+    let shotTaken = false;
+    for (let i = 0; i < 400; i++) {
+      const s = await st(p);
+      const err = s.d - 5.4;
+      const rate = s.d - prevD;
+      prevD = s.d;
+      if (s.s > 445 && s.s < 670) maxErr = Math.max(maxErr, Math.abs(err));
+      // 운전대 목표각: 굽은 길 기본각 + 옆 어긋남·변화율 보정(+ = 왼쪽)
+      const inCurve = s.s > 438 && s.s < 676;
+      const target = (inCurve ? 31 : 0) + 18 * err + 160 * rate;
+      const de = target - s.wheel;
+      const key = de > 2 ? 'ArrowLeft' : de < -2 ? 'ArrowRight' : '';
+      if (key !== held) {
+        if (held) await p.keyboard.up(held);
+        if (key) await p.keyboard.down(key);
+        held = key;
+      }
+      if (!shotTaken && s.s > 540) {
+        await shot(p, 'l1-curve-keys');
+        shotTaken = true;
+        console.log('l1curve mid', JSON.stringify({ s: s.s, d: s.d, wheel: s.wheel, kmh: s.kmh, speedBy: s.speedBy, steerBy: s.steerBy }));
+      }
+      if (s.s > 690) break;
+      await p.waitForTimeout(60);
+    }
+    if (held) await p.keyboard.up(held);
+    const s = await st(p);
+    console.log('l1curve end', JSON.stringify({ s: s.s, d: s.d, maxErr: +maxErr.toFixed(2), tasks: s.tasks, log: s.log }));
+  });
+}
+
+if (want('workl2')) {
+  // 2단계: 공사 구간에서 보조가 꺼진 뒤 아무것도 안 하면 고깔 앞에서 긴급 제동하는가
+  await retry('workl2', async (keep) => {
+    const p = keep(await open());
+    await call(p, 'level', 2);
+    await call(p, 'sensors', false);
+    await call(p, 'place', 60, 5.4, 70);
+    await p.waitForTimeout(1000);
+    await call(p, 'event', 'work');
+    let aebSeen = false;
+    let shotN = 0;
+    for (let i = 0; i < 80; i++) {
+      await p.waitForTimeout(300);
+      const s = await st(p);
+      if (s.aeb && !aebSeen) {
+        aebSeen = true;
+        await shot(p, 'work-L2-aeb');
+        shotN++;
+      }
+      if (i % 10 === 0) console.log('workl2', i, JSON.stringify({ s: s.s, d: s.d, kmh: s.kmh, aeb: s.aeb, steerBy: s.steerBy, log: s.log.slice(-1) }));
+      if (s.kmh < 0.5 && i > 8) {
+        await call(p, 'cam', [-9, 5, -4], [6, 0.6, 1]);
+        await p.waitForTimeout(600);
+        await shot(p, 'work-L2-stopped');
+        console.log('workl2 stopped', JSON.stringify({ s: s.s, d: s.d, aebSeen, log: s.log }));
+        break;
+      }
+    }
+    console.log('work zone', JSON.stringify(await call(p, 'work')));
+  });
+}
+
+if (want('cutin2')) {
+  // 끼어들기 순간을 여러 장
+  await retry('cutin2', async (keep) => {
+    const p = keep(await open());
+    await call(p, 'level', 2);
+    await call(p, 'sensors', false);
+    await call(p, 'place', 60, 5.4, 70);
+    await p.waitForTimeout(1500);
+    await call(p, 'event', 'cutin');
+    let hit = -1;
+    for (let i = 0; i < 60; i++) {
+      await p.waitForTimeout(150);
+      const s = await st(p);
+      if (hit < 0 && s.gap !== null && s.gap < 30) hit = i;
+      if (hit >= 0 && i - hit <= 6 && (i - hit) % 2 === 0) {
+        await shot(p, `cutin-${i - hit}`);
+        console.log('cutin', i - hit, JSON.stringify({ kmh: s.kmh, gap: s.gap, aeb: s.aeb, d: s.d }));
+      }
+      if (hit >= 0 && i - hit > 6) break;
+    }
+  });
+}
+
+if (want('world')) {
+  await retry('world', async (keep) => {
+    const p = keep(await open());
+    await call(p, 'sensors', false);
+    await call(p, 'level', 4);
+    const views = [
+      ['world-city', 800, [-12, 5, -3], [10, 1.5, 0]],
+      ['world-city-high', 900, [-30, 22, -18], [20, 0, 6]],
+      ['world-highway', 200, [-14, 6, -6], [20, 1, 2]],
+      ['world-curve', 470, [-12, 9, 8], [12, 0, -4]]
+    ];
+    for (const [name, s, c, t] of views) {
+      await call(p, 'place', s, 5.4, 30);
+      await call(p, 'cam', c, t);
+      await p.waitForTimeout(1500);
+      await shot(p, name);
+    }
   });
 }
 
@@ -124,7 +314,7 @@ if (want('driver')) {
     const p = keep(await open());
     await call(p, 'sensors', false);
     // 가까이: 운전석 쪽 위 뒤에서 유리 지붕 너머 운전자를 본다
-    const close = [[-2.1, 3.0, 1.35], [0.05, 0.95, -0.4]];
+    const close = [[-1.5, 3.7, 1.7], [0.0, 0.9, -0.4]];
     const cases = [
       ['drv-L0-wheel', 0, false],
       ['drv-L2-lap', 2, false],

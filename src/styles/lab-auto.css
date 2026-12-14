@@ -60,13 +60,13 @@
   position: absolute;
   left: var(--space-4);
   top: 76px;
-  width: 272px;
-  max-height: calc(100% - 76px - 196px);
+  width: 236px;
+  max-height: calc(100% - 76px - 112px);
   overflow-y: auto;
-  padding: var(--space-3);
+  padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 8px;
   scrollbar-width: thin;
 }
 
@@ -75,21 +75,68 @@
   right: var(--space-4);
   top: var(--space-4);
   bottom: var(--space-4);
-  width: 348px;
+  width: 336px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
+/* 접으면 탭 머리만 남는다 */
+.ad-side.is-folded {
+  bottom: auto;
+  width: 300px;
+}
+
+.ad-side.is-folded .ad-tabc {
+  display: none;
+}
+
+.ad-side.is-folded .ad-tabs {
+  border-bottom: 0;
+  padding-bottom: var(--space-2);
+}
+
+.ad-side.is-folded .ad-tab {
+  border-bottom-color: transparent;
+}
+
+/* 위: 단계 고르기 */
+.ad-top {
+  position: absolute;
+  top: var(--space-4);
+  left: calc(236px + var(--space-4) * 2);
+  right: calc(336px + var(--space-4) * 2);
+  margin: 0 auto;
+  width: fit-content;
+  max-width: calc(100% - 236px - 336px - var(--space-4) * 4);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ad-wrap.side-folded .ad-top {
+  right: calc(300px + var(--space-4) * 2);
+}
+
+.ad-top .ad-act-lv:empty {
+  display: none;
+}
+
 .ad-dock {
   position: absolute;
   left: var(--space-4);
-  right: calc(348px + var(--space-4) * 2);
+  right: calc(336px + var(--space-4) * 2);
   bottom: var(--space-4);
-  padding: var(--space-2) var(--space-3) var(--space-3);
+  padding: 8px 12px 10px;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+.ad-wrap.side-folded .ad-dock {
+  right: var(--space-4);
 }
 
 /* ───────── 차 위 표시(운전 주체) ───────── */
@@ -208,9 +255,9 @@
 
 .ad-alert {
   position: absolute;
-  top: var(--space-4);
-  left: calc(272px + var(--space-4) * 2);
-  right: calc(348px + var(--space-4) * 2);
+  top: var(--ad-alert-top, 120px);
+  left: calc(236px + var(--space-4) * 2);
+  right: calc(336px + var(--space-4) * 2);
   margin: 0 auto;
   width: fit-content;
   max-width: 560px;
@@ -302,7 +349,7 @@
 
 .ad-speed {
   font-family: var(--font-num, var(--font));
-  font-size: 44px;
+  font-size: 38px;
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -349,7 +396,7 @@
   grid-template-rows: auto auto;
   column-gap: 6px;
   align-items: center;
-  padding: 6px 8px;
+  padding: 4px 7px;
   border-radius: var(--radius-m);
   background: var(--panel-sunken);
   border: 1px solid var(--line);
@@ -537,15 +584,29 @@
   stroke-width: 2.5;
 }
 
+/* 지도(접기) */
+.ad-mapbox > summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-dim);
+  padding: 2px 0 4px;
+}
+
 /* 시점·센서 */
 .ad-tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: 6px;
+}
+
+.ad-tools > * {
+  flex: 1 1 0;
 }
 
 .ad-views {
-  flex: 1 1 auto;
+  flex: 1 1 100%;
   display: flex;
   padding: 3px;
   gap: 2px;
@@ -556,7 +617,7 @@
 
 .ad-seg {
   flex: 1 1 0;
-  min-height: 38px;
+  min-height: 34px;
   border: 0;
   border-radius: calc(var(--radius-m) - 3px);
   background: transparent;
@@ -572,17 +633,24 @@
 
 .ad-tools > .lab-tag-btn {
   flex: none;
-  min-height: 44px;
+  min-height: 40px;
+  padding: 0 10px;
 }
 
 .ad-sens {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
+}
+
+.ad-sens-chips[hidden] {
+  display: none !important;
 }
 
 .ad-sens-btn {
   min-height: 40px;
+  padding: 0 8px;
+  white-space: nowrap;
   border-radius: var(--radius-m);
   border: 1px solid var(--line-strong);
   background: var(--panel-solid);
@@ -606,7 +674,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
+  min-height: 30px;
   padding: 0 8px;
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
@@ -645,6 +713,7 @@
 .ad-tabs {
   flex: none;
   display: flex;
+  align-items: center;
   gap: 2px;
   padding: var(--space-2) var(--space-2) 0;
   border-bottom: 1px solid var(--line);
@@ -664,6 +733,19 @@
 .ad-tab.is-on {
   color: var(--text);
   border-bottom-color: var(--accent);
+}
+
+.ad-fold {
+  flex: none;
+  min-height: 34px;
+  min-width: 44px;
+  margin: 0 0 4px 4px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--panel-solid);
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .ad-tabc {
@@ -1045,9 +1127,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 2px 6px;
+  gap: 5px;
+  min-height: 40px;
+  padding: 2px 9px;
   border-radius: var(--radius-m);
   border: 1px solid var(--line);
   background: var(--panel-solid);
@@ -1055,7 +1137,7 @@
 }
 
 .ad-lvb-n {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -1077,10 +1159,14 @@
 }
 
 .ad-ctrl {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1.35fr);
-  gap: var(--space-3);
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px var(--space-4);
+}
+
+.ad-events {
+  flex: 1 1 300px;
 }
 
 .ad-grp {
@@ -1103,7 +1189,7 @@
 }
 
 .ad-ev {
-  min-height: 38px;
+  min-height: 40px;
   padding: 0 10px;
   border-radius: var(--radius-pill);
   border: 1px solid color-mix(in srgb, var(--tor) 50%, var(--line));
@@ -1118,7 +1204,7 @@
 
 .ad-pad {
   display: grid;
-  grid-template-columns: 52px 64px 64px 52px;
+  grid-template-columns: 46px 58px 64px 46px;
   gap: 4px;
 }
 
@@ -1127,7 +1213,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
+  min-height: 44px;
   border-radius: var(--radius-m);
   border: 1px solid var(--line-strong);
   background: var(--panel-solid);
@@ -1143,7 +1229,7 @@
 }
 
 .ad-hold-s {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-dim);
 }
 
@@ -1174,6 +1260,7 @@
 .ad-space,
 .ad-phone {
   min-height: 44px;
+  white-space: nowrap;
   padding: 0 10px;
   border-radius: var(--radius-m);
   border: 1px solid var(--line-strong);
@@ -1221,6 +1308,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 4px;
 }
 
@@ -1228,7 +1316,7 @@
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 44px;
+  min-height: 40px;
   padding: 3px 10px;
   border-radius: var(--radius-m);
   border: 1px solid var(--line-strong);
@@ -1261,7 +1349,7 @@
 }
 
 .ad-engage {
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 12px;
   border-radius: var(--radius-m);
   border: 1px solid var(--line-strong);
@@ -1328,7 +1416,7 @@
     gap: 6px 10px;
   }
 
-  .ad-hud .ad-map,
+  .ad-hud .ad-mapbox,
   .ad-hud .ad-note {
     display: none;
   }
@@ -1371,6 +1459,16 @@
 
   .ad-tools {
     flex: 1 1 260px;
+    flex-wrap: nowrap;
+  }
+
+  .ad-tools > .ad-views {
+    flex: 1 1 auto;
+  }
+
+  .ad-tools > .lab-tag-btn,
+  .ad-tools > .ad-sens-btn {
+    flex: none;
   }
 
   .ad-seg {
@@ -1438,7 +1536,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
-    max-height: 50%;
+    max-height: 46%;
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--panel);
@@ -1461,14 +1559,27 @@
     border-radius: 0;
   }
 
-  .ad-sheet > .ad-dock {
+  .ad-sheet > .ad-top {
     grid-column: 1 / -1;
     position: sticky;
     top: 0;
     z-index: 1;
+    max-width: none;
+    margin: 0;
+    align-items: stretch;
     background: var(--panel-solid);
     border-bottom: 1px solid var(--line);
     padding: var(--space-2) var(--space-3);
+  }
+
+  .ad-sheet > .ad-dock {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .ad-fold {
+    display: none;
   }
 
   .ad-sheet > .ad-side {
@@ -1480,12 +1591,8 @@
     overflow: visible;
   }
 
-  .ad-ctrl {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
   .ad-act {
-    grid-column: 1 / -1;
+    flex: 1 1 100%;
   }
 }
 
@@ -1506,12 +1613,9 @@
   }
 
   .ad-sheet {
-    max-height: 52%;
+    max-height: 47%;
   }
 
-  .ad-sheet > .ad-dock {
-    position: static;
-  }
 
   .ad-lvb {
     flex-direction: column;
@@ -1529,8 +1633,11 @@
   }
 
   .ad-ctrl {
-    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
+  }
+
+  .ad-drive {
+    flex: 1 1 100%;
   }
 
   .ad-pad {

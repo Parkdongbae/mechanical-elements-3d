@@ -17,30 +17,54 @@ export interface Target {
 
 const DEG = Math.PI / 180;
 
-function fan(r1: number, half: number, color: number, bands: number[], mats: THREE.Material[], geos: THREE.BufferGeometry[]): THREE.Group {
+/** 부채꼴 시야(띠 여러 겹을 정점 투명도로 한 덩어리) + 가장자리 선. r0 안쪽은 비운다(차 밑을 덮지 않게) */
+function fan(r1: number, half: number, color: number, bands: number[], mats: THREE.Material[], geos: THREE.BufferGeometry[], r0 = 0.01): THREE.Group {
   const g = new THREE.Group();
   const n = bands.length;
+  const c = new THREE.Color(color);
+  const pos: number[] = [];
+  const col: number[] = [];
+  const idx: number[] = [];
+  const seg = 48;
   for (let i = 0; i < n; i++) {
-    const a = (r1 * i) / n;
-    const b = (r1 * (i + 1)) / n;
-    const geo = new THREE.RingGeometry(Math.max(0.01, a), b, 48, 1, -half, half * 2).rotateX(-Math.PI / 2);
-    const m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: bands[i]!, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 });
-    geos.push(geo);
-    mats.push(m);
-    const me = new THREE.Mesh(geo, m);
-    me.renderOrder = 2;
-    me.userData.noAO = true;
-    g.add(me);
+    const a = r0 + ((r1 - r0) * i) / n;
+    const b = r0 + ((r1 - r0) * (i + 1)) / n;
+    const al = bands[i]!;
+    const o = pos.length / 3;
+    for (let k = 0; k <= seg; k++) {
+      const t = -half + (2 * half * k) / seg;
+      // 가장자리로 갈수록 옅게
+      const edge = 1 - 0.55 * Math.pow(Math.abs(t) / half, 2);
+      for (const r of [a, b]) {
+        pos.push(Math.cos(t) * r, 0, -Math.sin(t) * r);
+        col.push(c.r, c.g, c.b, al * edge);
+      }
+    }
+    for (let k = 0; k < seg; k++) {
+      const q = o + k * 2;
+      idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2);
+    }
   }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+  geo.setIndex(idx);
+  const m = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 });
+  geos.push(geo);
+  mats.push(m);
+  const me = new THREE.Mesh(geo, m);
+  me.renderOrder = 2;
+  me.userData.noAO = true;
+  g.add(me);
   // 가장자리 선
-  const pts: THREE.Vector3[] = [new THREE.Vector3(0, 0, 0)];
+  const pts: THREE.Vector3[] = [new THREE.Vector3(Math.cos(-half) * r0, 0, Math.sin(half) * r0)];
   for (let k = 0; k <= 40; k++) {
     const t = -half + (2 * half * k) / 40;
     pts.push(new THREE.Vector3(Math.cos(t) * r1, 0, -Math.sin(t) * r1));
   }
-  pts.push(new THREE.Vector3(0, 0, 0));
+  pts.push(new THREE.Vector3(Math.cos(half) * r0, 0, -Math.sin(half) * r0));
   const lg = new THREE.BufferGeometry().setFromPoints(pts);
-  const lm = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.75, depthWrite: false });
+  const lm = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.32, depthWrite: false });
   geos.push(lg);
   mats.push(lm);
   const line = new THREE.Line(lg, lm);
@@ -73,18 +97,18 @@ export class Sensors {
   private mats: THREE.Material[] = [];
   private sweep = 0;
   private range = 1;
-  private readonly LIDAR_O = new THREE.Vector3(-0.3, 0.06, 0);
+  private readonly LIDAR_O = new THREE.Vector3(-0.06, 0.06, 0);
 
   constructor() {
     this.car.name = 'auto-sensors';
-    this.cam = fan(60, 28 * DEG, 0x3d9bff, [0.2, 0.15, 0.1, 0.05], this.mats, this.geos);
+    this.cam = fan(60, 28 * DEG, 0x3d9bff, [0.13, 0.09, 0.06, 0.03], this.mats, this.geos, 2.2);
     this.cam.position.set(0.9, 0.07, 0);
-    this.radar = fan(150, 9 * DEG, 0xb06bff, [0.18, 0.12, 0.08, 0.04], this.mats, this.geos);
+    this.radar = fan(150, 9 * DEG, 0xb06bff, [0.1, 0.07, 0.045, 0.02], this.mats, this.geos, 1.0);
     this.radar.position.set(2.4, 0.075, 0);
     this.sonar = new THREE.Group();
-    const f = fan(4.5, 62 * DEG, 0xf0a020, [0.28, 0.16], this.mats, this.geos);
+    const f = fan(4.5, 62 * DEG, 0xf0a020, [0.16, 0.08], this.mats, this.geos, 0.15);
     f.position.set(2.35, 0.08, 0);
-    const r = fan(4.5, 62 * DEG, 0xf0a020, [0.28, 0.16], this.mats, this.geos);
+    const r = fan(4.5, 62 * DEG, 0xf0a020, [0.16, 0.08], this.mats, this.geos, 0.15);
     r.position.set(-2.35, 0.08, 0);
     r.rotation.y = Math.PI;
     this.sonar.add(f, r);
@@ -115,7 +139,7 @@ export class Sensors {
     const lg = new THREE.BufferGeometry();
     lg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     lg.setAttribute('color', new THREE.BufferAttribute(this.lidarCol, 3));
-    const pm = new THREE.PointsMaterial({ size: 0.16, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+    const pm = new THREE.PointsMaterial({ size: 0.12, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
     this.geos.push(lg);
     this.mats.push(pm);
     this.lidarPts = new THREE.Points(lg, pm);
@@ -220,9 +244,9 @@ export class Sensors {
           }
         }
       }
-      col[i * 3] = 0.12 * v;
-      col[i * 3 + 1] = 0.78 * v;
-      col[i * 3 + 2] = 0.7 * v;
+      col[i * 3] = 0.08 * v;
+      col[i * 3 + 1] = 0.5 * v;
+      col[i * 3 + 2] = 0.45 * v;
     }
     (this.lidarPts.geometry.getAttribute('color') as THREE.BufferAttribute).needsUpdate = true;
     // 물체에 맞은 점(월드)

@@ -193,8 +193,6 @@ export class Sim {
   private egoHint = 0;
   private overrideT = 0;
   private lastEventLevel = -1;
-  dbg = '';
-  dbgAeb = '';
 
   private P: Pose = { x: 0, z: 0, h: 0 };
 
@@ -1123,7 +1121,6 @@ export class Sim {
     let vL = 30;
     let vAlong = 30;
     let vehGap: number | null = null;
-    this.dbg = '';
     // 앞으로 1초 뒤 옆 위치도 본다(차로를 바꾸는 중)
     const dNow = e.d;
     const dFut = e.d + Math.sin(-(e.h - T.heading(e.s))) * e.v * 0.8;
@@ -1144,7 +1141,6 @@ export class Sim {
           gap = g;
           vL = Math.max(0, va);
           vAlong = va;
-          this.dbg = `veh${v.id} d=${v.d.toFixed(1)} dir=${v.dir} g=${g.toFixed(1)}`;
         }
         if (v.dir === 1 && (vehGap === null || g < vehGap)) vehGap = Math.max(0, g);
       } else if (v.active) {

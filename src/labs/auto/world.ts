@@ -193,11 +193,11 @@ export class World {
   private buildRoads(): void {
     const asphalt = this.tex(
       canvasTex(512, 512, (g) => {
-        g.fillStyle = '#4a4e54';
+        g.fillStyle = '#3e4247';
         g.fillRect(0, 0, 512, 512);
         const r = rng(3);
         for (let i = 0; i < 26000; i++) {
-          const v = 60 + r() * 60;
+          const v = 48 + r() * 52;
           g.fillStyle = `rgba(${v},${v + 2},${v + 5},${0.25 + r() * 0.35})`;
           g.fillRect(r() * 512, r() * 512, 1 + r() * 2, 1 + r() * 2);
         }
@@ -803,18 +803,42 @@ export class World {
       if (clear(x, z, 3)) pts.push({ x, z, s: 0.8 + r() * 0.8 });
     }
     const trunk = new THREE.CylinderGeometry(0.16, 0.24, 2.6, 7).translate(0, 1.3, 0);
-    const crown = new THREE.IcosahedronGeometry(1, 2);
-    const p = crown.getAttribute('position') as THREE.BufferAttribute;
+    // 나뭇잎 덩어리 셋(가운데 큰 것 + 옆 둘). 아래쪽·안쪽은 정점 색으로 어둡게(입체감)
     const rr = rng(5);
-    for (let i = 0; i < p.count; i++) {
-      const v = new THREE.Vector3().fromBufferAttribute(p, i);
-      const k = 1 + (rr() - 0.5) * 0.22;
-      p.setXYZ(i, v.x * k * 2.4, v.y * k * 2.7 + 4.2, v.z * k * 2.4);
+    const lumps: THREE.BufferGeometry[] = [];
+    for (const [ox, oy, oz, sc] of [
+      [0, 4.5, 0, 2.3],
+      [1.1, 3.6, 0.5, 1.6],
+      [-0.9, 3.7, -0.7, 1.55],
+      [0.2, 5.6, -0.3, 1.5]
+    ] as const) {
+      const l = new THREE.IcosahedronGeometry(1, 1);
+      const p = l.getAttribute('position') as THREE.BufferAttribute;
+      for (let i = 0; i < p.count; i++) {
+        const k = 1 + (rr() - 0.5) * 0.25;
+        p.setXYZ(i, p.getX(i) * k * sc + ox, p.getY(i) * k * sc * 0.92 + oy, p.getZ(i) * k * sc + oz);
+      }
+      lumps.push(l);
     }
+    const crown = mergeGeometries(lumps)!;
+    lumps.forEach((l) => l.dispose());
     crown.computeVertexNormals();
+    {
+      const p = crown.getAttribute('position') as THREE.BufferAttribute;
+      const col = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) {
+        const y = p.getY(i);
+        const rad = Math.hypot(p.getX(i), p.getZ(i));
+        const v = Math.min(1, 0.55 + (y - 2.2) * 0.12 + rad * 0.05 + (rr() - 0.5) * 0.08);
+        col[i * 3] = v;
+        col[i * 3 + 1] = v;
+        col[i * 3 + 2] = v * 0.95;
+      }
+      crown.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    }
     this.geos.push(trunk, crown);
     const tm = this.mat(new THREE.MeshStandardMaterial({ color: 0x6b4f37, roughness: 0.95 }));
-    const cm = this.mat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true }));
+    const cm = this.mat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, flatShading: true, vertexColors: true }));
     const it = new THREE.InstancedMesh(trunk, tm, pts.length);
     const ic = new THREE.InstancedMesh(crown, cm, pts.length);
     const m = new THREE.Matrix4();
@@ -825,7 +849,7 @@ export class World {
       m.compose(new THREE.Vector3(pt.x, 0, pt.z), q, new THREE.Vector3(pt.s, pt.s * (0.9 + r() * 0.3), pt.s));
       it.setMatrixAt(i, m);
       ic.setMatrixAt(i, m);
-      col.setHSL(0.27 + r() * 0.08, 0.42 + r() * 0.2, 0.28 + r() * 0.12);
+      col.setHSL(0.25 + r() * 0.09, 0.45 + r() * 0.2, 0.33 + r() * 0.12);
       ic.setColorAt(i, col);
     });
     it.castShadow = true;
@@ -848,32 +872,30 @@ export class World {
       Y: this.mat(new THREE.MeshStandardMaterial({ color: 0x2a200a, emissive: 0xffb21a, emissiveIntensity: 0, roughness: 0.3 })),
       G: this.mat(new THREE.MeshStandardMaterial({ color: 0x0a2a1a, emissive: 0x1aff8a, emissiveIntensity: 0, roughness: 0.3 }))
     });
+    // 신호등 기둥·상자는 모두 한 덩어리로, 불은 같은 재질끼리 합친다(그리기 호출 줄이기)
+    const poleParts: THREE.BufferGeometry[] = [];
+    const boxParts: THREE.BufferGeometry[] = [];
+    const lampParts = new Map<THREE.Material, THREE.BufferGeometry[]>();
     const head = (x: number, z: number, a: number, arm: number, mats: Record<Lamp, THREE.MeshStandardMaterial>): void => {
-      const g = new THREE.Group();
-      g.position.set(x, 0, z);
-      g.rotation.y = a;
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 6.2, 12).translate(0, 3.1, 0), poleM);
-      const armM = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, arm, 10).rotateX(Math.PI / 2).translate(0, 5.9, arm / 2), poleM);
-      this.geos.push(pole.geometry, armM.geometry);
-      pole.castShadow = true;
-      armM.castShadow = true;
-      g.add(pole, armM);
+      const M = new THREE.Matrix4().makeRotationY(a).setPosition(x, 0, z);
+      const put = (list: THREE.BufferGeometry[], g: THREE.BufferGeometry, lx: number, ly: number, lz: number): void => {
+        const ng = (g.index ? g.toNonIndexed() : g.clone()).translate(lx, ly, lz).applyMatrix4(M);
+        ng.deleteAttribute('uv');
+        list.push(ng);
+      };
+      put(poleParts, new THREE.CylinderGeometry(0.13, 0.16, 6.2, 12).translate(0, 3.1, 0), 0, 0, 0);
+      put(poleParts, new THREE.CylinderGeometry(0.08, 0.08, arm, 10).rotateX(Math.PI / 2).translate(0, 5.9, arm / 2), 0, 0, 0);
       const hz = arm - 0.9;
-      const hb = new THREE.Mesh(housing, boxM);
-      hb.position.set(0, 5.55, hz);
-      hb.castShadow = true;
-      g.add(hb);
+      put(boxParts, housing, 0, 5.55, hz);
       // 운전자에게서 보아 왼쪽부터 빨강·노랑·초록(로컬 +Z 가 왼쪽)
       const order: Lamp[] = ['R', 'Y', 'G'];
       order.forEach((k, i) => {
         const lz = hz + 0.42 - i * 0.42;
-        const lp = new THREE.Mesh(lampG, mats[k]);
-        lp.position.set(0.145, 5.55, lz);
-        const vs = new THREE.Mesh(visorG, boxM);
-        vs.position.set(0.2, 5.6, lz);
-        g.add(lp, vs);
+        const list = lampParts.get(mats[k]) ?? [];
+        lampParts.set(mats[k], list);
+        put(list, lampG, 0.145, 5.55, lz);
+        put(boxParts, visorG, 0.2, 5.6, lz);
       });
-      this.group.add(g);
     };
     const T = this.T;
     INTERSECTIONS.forEach((si, i) => {
@@ -889,6 +911,14 @@ export class World {
       head(x - 9.2, CITY_Z + STOP_OFF + 1.5, Math.PI / 2, 5.6, cross);
       head(x + 9.2, CITY_Z - STOP_OFF - 1.5, -Math.PI / 2, 5.6, cross);
     });
+    const merged = (list: THREE.BufferGeometry[]): THREE.BufferGeometry => {
+      const g = mergeGeometries(list)!;
+      list.forEach((x) => x.dispose());
+      return g;
+    };
+    this.mesh(merged(poleParts), poleM, 'both');
+    this.mesh(merged(boxParts), boxM, 'both');
+    for (const [m, list] of lampParts) this.mesh(merged(list), m, 'none');
   }
 
   setLamps(sim: Sim): void {

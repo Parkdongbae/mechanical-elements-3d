@@ -21,7 +21,7 @@ type View = 'chase' | 'top' | 'driver';
 const VIEWS: Record<View, { cam: [number, number, number]; tgt: [number, number, number] }> = {
   chase: { cam: [-10, 4.5, -1.6], tgt: [0.8, 1.0, 0] },
   top: { cam: [-12, 60, 0], tgt: [8, 0, 0] },
-  driver: { cam: [-0.5, 1.29, -0.37], tgt: [30, 0.95, -0.37] }
+  driver: { cam: [-0.5, 1.21, -0.37], tgt: [30, 0.9, -0.37] }
 };
 
 function svgEl<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>): SVGElementTagNameMap[K] {
@@ -47,6 +47,8 @@ interface Saved {
   keyTgt: THREE.Vector3;
   keyInt: number;
   shadow: [number, number, number, number, number, number];
+  env: THREE.Texture | null;
+  envI: number;
 }
 
 export class AutoDrive implements AppMode {
@@ -61,6 +63,7 @@ export class AutoDrive implements AppMode {
   private root3d = new THREE.Group();
   private rain: THREE.LineSegments | null = null;
   private skyTex: THREE.CanvasTexture | null = null;
+  private envRT: THREE.WebGLRenderTarget | null = null;
   private saved: Saved | null = null;
   private labels: LabLabels | null = null;
   private bounds: LabelBounds = { x0: 0, y0: 0, x1: 99999, y1: 99999 };
@@ -106,7 +109,10 @@ export class AutoDrive implements AppMode {
     viewBtns: Map<View, HTMLButtonElement>;
     sensBtn: HTMLButtonElement;
     sensChips: Map<SensorId, HTMLButtonElement>;
+    sensChipsBox: HTMLElement;
     side: HTMLElement;
+    fold: HTMLButtonElement;
+    top: HTMLElement;
     tabBtns: Map<string, HTMLButtonElement>;
     tabNow: HTMLElement;
     tabCmp: HTMLElement;
@@ -126,6 +132,8 @@ export class AutoDrive implements AppMode {
     cmpRows: HTMLElement[];
   } | null = null;
   private tab: 'now' | 'cmp' | 'task' = 'now';
+  private sideFolded = false;
+  private whoMinY = 0;
   private done = new Set<string>();
   private logSeen = 0;
   private taskSeen = 0;
@@ -166,7 +174,9 @@ export class AutoDrive implements AppMode {
       keyPos: key ? key.position.clone() : new THREE.Vector3(),
       keyTgt: key ? key.target.position.clone() : new THREE.Vector3(),
       keyInt: key ? key.intensity : 0,
-      shadow: key ? [key.shadow.camera.left, key.shadow.camera.right, key.shadow.camera.top, key.shadow.camera.bottom, key.shadow.camera.near, key.shadow.camera.far] : [0, 0, 0, 0, 0, 0]
+      shadow: key ? [key.shadow.camera.left, key.shadow.camera.right, key.shadow.camera.top, key.shadow.camera.bottom, key.shadow.camera.near, key.shadow.camera.far] : [0, 0, 0, 0, 0, 0],
+      env: scene.environment,
+      envI: scene.environmentIntensity
     };
     for (const o of hidden) o.visible = false;
     sm.camera.near = 0.06;
@@ -181,8 +191,14 @@ export class AutoDrive implements AppMode {
       fog.far = 760;
       fog.color.set(0xdbe5ee);
     }
+    // 하늘(구름 있는 360° 그림) — 배경과 반사(차 도장·유리)에 같이 쓴다
     this.skyTex = skyTexture();
     scene.background = this.skyTex;
+    const pm = new THREE.PMREMGenerator(sm.renderer);
+    this.envRT = pm.fromEquirectangular(this.skyTex);
+    pm.dispose();
+    scene.environment = this.envRT.texture;
+    scene.environmentIntensity = 0.75;
     if (key) {
       const c = key.shadow.camera;
       c.left = -42;
@@ -204,14 +220,15 @@ export class AutoDrive implements AppMode {
     this.ego.group.add(this.sensors.car);
     this.root3d = new THREE.Group();
     this.root3d.name = 'auto-lab';
-    this.root3d.add(this.world.group, this.ego.group, this.sensors.world);
+    this.root3d.add(this.world.group, this.ego.group, this.sensors.world, this.kit.group);
     for (const v of sim.vehs) {
       const n = this.kit.makeNpc(v.color, v.shape);
       this.npcs.set(v, n);
       this.root3d.add(n.group);
     }
+    this.kit?.flush();
     sim.peds.forEach((p, i) => {
-      const person = new Person(p.shirt, p.pants, i);
+      const person = new Person(this.kit!, p.shirt, p.pants, i);
       this.people.push(person);
       this.root3d.add(person.group);
     });
@@ -261,6 +278,8 @@ export class AutoDrive implements AppMode {
           fog.color.copy(sv.fog.color);
         }
         sm.scene.background = sv.bg;
+        sm.scene.environment = sv.env;
+        sm.scene.environmentIntensity = sv.envI;
         sm.camera.near = sv.near;
         sm.camera.far = sv.far;
         sm.camera.updateProjectionMatrix();
@@ -284,6 +303,8 @@ export class AutoDrive implements AppMode {
     }
     this.skyTex?.dispose();
     this.skyTex = null;
+    this.envRT?.dispose();
+    this.envRT = null;
     for (const n of this.npcs.values()) n.dispose();
     this.npcs.clear();
     for (const p of this.people) p.dispose();
@@ -497,14 +518,15 @@ export class AutoDrive implements AppMode {
       viewBtns.set(id, b);
       views.append(b);
     }
-    // 센서
+    // 센서(켜면 네 가지를 하나씩 끄고 켤 수 있다)
     const sens = el('div', 'ad-sens');
-    const sensBtn = button('ad-sens-btn', '센서 보이기', () => {
+    const sensBtn = button('ad-sens-btn', '센서 시야', () => {
       const s = this.sensors;
       if (!s) return;
       s.setVisible(!s.visible);
       this.paintSensors();
     });
+    sensBtn.title = '센서 구성은 회사마다 달라요(카메라만 쓰는 회사도, 라이다를 함께 쓰는 회사도 있어요).';
     const chips = el('div', 'ad-sens-chips');
     const sensChips = new Map<SensorId, HTMLButtonElement>();
     for (const s of SENSORS) {
@@ -518,11 +540,14 @@ export class AutoDrive implements AppMode {
       sensChips.set(s.id, b);
       chips.append(b);
     }
-    const sensNote = el('p', 'ad-note', '센서 구성은 회사마다 달라요(카메라만 쓰는 회사도, 라이다를 함께 쓰는 회사도 있어요).');
-    sens.append(sensBtn, chips, sensNote);
+    sens.append(chips);
     const tools = el('div', 'ad-tools');
-    tools.append(views, this.labels.button);
-    hud.append(gauges, map.svg, tools, sens);
+    tools.append(views, this.labels.button, sensBtn);
+    // 지도(접을 수 있음)
+    const mapBox = el('details', 'ad-mapbox');
+    mapBox.open = !window.matchMedia(NARROW).matches;
+    mapBox.append(el('summary', 'ad-mapbox-s', '지도'), map.svg);
+    hud.append(gauges, tools, sens, mapBox);
 
     // ── 오른쪽: 탭 ──
     const side = el('section', 'ad-panel ad-side');
@@ -536,12 +561,17 @@ export class AutoDrive implements AppMode {
     ] as const) {
       const b = button('ad-tab', name, () => {
         this.tab = id;
+        if (this.sideFolded) this.setSideFolded(false);
         this.paintTabs();
       });
       b.setAttribute('role', 'tab');
       tabBtns.set(id, b);
       tabs.append(b);
     }
+    const fold = button('ad-fold', '접기', () => this.setSideFolded(!this.sideFolded));
+    fold.setAttribute('aria-expanded', 'true');
+    fold.title = '오른쪽 설명 칸 접기/펼치기';
+    tabs.append(fold);
     const tabNow = el('div', 'ad-tabc ad-now');
     const whoTable = el('div', 'ad-whot');
     whoTable.append(el('h3', 'ad-h3', '누가 하나요?'));
@@ -603,7 +633,10 @@ export class AutoDrive implements AppMode {
     const tabTask = el('div', 'ad-tabc ad-task');
     side.append(tabs, tabNow, tabCmp, tabTask);
 
-    // ── 아래: 단계 + 조작 ──
+    // ── 위: 단계 고르기 + 그 단계의 단추 ──
+    const top = el('section', 'ad-panel ad-top');
+    top.setAttribute('aria-label', '단계 고르기');
+    // ── 아래: 돌발 상황 + 운전 조작 ──
     const dock = el('section', 'ad-panel ad-dock');
     const lvRow = el('div', 'ad-levels');
     lvRow.setAttribute('role', 'radiogroup');
@@ -651,13 +684,14 @@ export class AutoDrive implements AppMode {
     act.append(el('span', 'ad-grp-t', '운전자'));
     const actRow = el('div', 'ad-act-row');
     actRow.append(spaceBtn, phoneBtn);
+    act.append(actRow);
     const actLv = el('div', 'ad-act-lv');
-    act.append(actRow, actLv);
+    top.append(lvRow, actLv);
     ctrl.append(evG, drG, act);
-    dock.append(lvRow, ctrl);
+    dock.append(ctrl);
 
     const sheet = el('div', 'ad-sheet');
-    sheet.append(dock, side);
+    sheet.append(top, dock, side);
     wrap.append(who, alert, hud, sheet);
     root.append(wrap);
 
@@ -686,7 +720,10 @@ export class AutoDrive implements AppMode {
       viewBtns,
       sensBtn,
       sensChips,
+      sensChipsBox: chips,
       side,
+      fold,
+      top,
       tabBtns,
       tabNow,
       tabCmp,
@@ -771,6 +808,18 @@ export class AutoDrive implements AppMode {
     return { svg, ego, works, odd, fence, dest, lamps };
   }
 
+  private setSideFolded(f: boolean): void {
+    const e = this.els;
+    if (!e || !this.wrap) return;
+    this.sideFolded = f;
+    this.wrap.classList.toggle('side-folded', f);
+    e.side.classList.toggle('is-folded', f);
+    e.fold.textContent = f ? '펼치기' : '접기';
+    e.fold.setAttribute('aria-expanded', String(!f));
+    this.viewKey = '';
+    this.updateFrame();
+  }
+
   private paintTabs(): void {
     const e = this.els;
     if (!e) return;
@@ -789,6 +838,7 @@ export class AutoDrive implements AppMode {
     const s = this.sensors;
     if (!e || !s) return;
     e.sensBtn.classList.toggle('is-on', s.visible);
+    e.sensChipsBox.hidden = !s.visible;
     e.sensBtn.setAttribute('aria-pressed', String(s.visible));
     for (const [id, b] of e.sensChips) {
       b.classList.toggle('is-on', s.visible && s.on[id]);
@@ -891,6 +941,14 @@ export class AutoDrive implements AppMode {
       who.steer = sim.l1 === 'lka' ? 'system' : 'human';
       who.speed = sim.l1 === 'acc' ? 'system' : 'human';
     }
+    // 2·3단계에서 기능이 꺼져 있으면(켜기 전, 공사 구간, 넘겨받은 뒤) 모두 사람이 한다
+    const off = (L.n === 2 || L.n === 3) && !sim.engaged && !sim.mrm && !sim.tor;
+    if (off) {
+      who.steer = 'human';
+      who.speed = 'human';
+      who.monitor = 'human';
+      who.fallback = 'human';
+    }
     const set = (k: 'steer' | 'speed' | 'monitor' | 'fallback', note?: string): void => {
       const row = e.whoRows.get(k);
       if (!row) return;
@@ -900,10 +958,11 @@ export class AutoDrive implements AppMode {
       if (note) v.append(el('small', 'ad-whot-n', note));
       row.dataset.who = w;
     };
-    set('steer', L.n === 1 ? (sim.l1 === 'lka' ? '차로 유지 켬' : '') : undefined);
-    set('speed', L.n === 1 ? (sim.l1 === 'acc' ? '간격 유지 켬' : '') : undefined);
+    const offNote = L.n === 2 ? '주행 보조 꺼짐' : '자율주행 꺼짐';
+    set('steer', L.n === 1 ? (sim.l1 === 'lka' ? '차로 유지 켬' : '') : off ? offNote : undefined);
+    set('speed', L.n === 1 ? (sim.l1 === 'acc' ? '간격 유지 켬' : '') : off ? offNote : undefined);
     set('monitor', L.n === 2 ? '눈은 늘 도로에' : undefined);
-    set('fallback', L.whoNote.fallback ?? (L.n === 0 ? '긴급 자동 제동은 잠깐만' : undefined));
+    set('fallback', off ? undefined : (L.whoNote.fallback ?? (L.n === 0 ? '긴급 자동 제동은 잠깐만' : undefined)));
     const oddRow = e.whoRows.get('odd');
     if (oddRow) oddRow.querySelector('.ad-whot-v')!.replaceChildren(el('span', 'ad-odd', L.oddShort));
     // 단계별 단추 상태
@@ -1148,11 +1207,17 @@ export class AutoDrive implements AppMode {
     if (window.matchMedia(NARROW).matches) {
       y0 = e.hud.getBoundingClientRect().bottom;
       this.wrap.style.setProperty('--ad-alert-top', `${Math.round(y0 + 6)}px`);
+      this.whoMinY = y0 + 64;
       y1 = e.sheet.getBoundingClientRect().top;
     } else {
       x0 = e.hud.getBoundingClientRect().right;
-      x1 = e.side.getBoundingClientRect().left;
+      const sr = e.side.getBoundingClientRect();
+      // 접힌 오른쪽 칸은 위쪽 머리만 남으므로 3D 를 가리지 않는다고 본다
+      x1 = this.sideFolded ? W : sr.left;
       y1 = e.dock.getBoundingClientRect().top;
+      const tb = e.top.getBoundingClientRect().bottom;
+      this.wrap.style.setProperty('--ad-alert-top', `${Math.round(tb + 8)}px`);
+      this.whoMinY = tb + 84;
     }
     this.bounds = { x0: x0 + 4, y0: y0 + 4, x1: x1 - 4, y1: y1 - 4 };
     const cx = (x0 + x1) / 2;
@@ -1185,11 +1250,15 @@ export class AutoDrive implements AppMode {
     const T = sim.track;
     for (const [v, car] of this.npcs) {
       car.group.visible = v.active;
-      if (!v.active) continue;
+      if (!v.active) {
+        car.hideWheels();
+        continue;
+      }
       const steer = v.route === 'loop' ? v.dir * Math.atan(3.08 * T.curvature(v.s)) - (v.v > 0.5 ? v.dd / v.v : 0) * v.dir * 2 : 0;
       car.setPose(v.x, v.z, v.h, v.spin, steer);
       car.setLights(v.brake, v.blink, v.hazard, t + v.id * 0.13);
     }
+    this.kit?.flush();
     sim.peds.forEach((p, i) => {
       const person = this.people[i];
       if (!person) return;
@@ -1310,7 +1379,9 @@ export class AutoDrive implements AppMode {
     const show = this.view !== 'driver' && p.z < 1 && Math.abs(p.x) < 1.1 && Math.abs(p.y) < 1.1;
     e.who.hidden = !show;
     if (show) {
-      e.who.style.transform = `translate(${((p.x * 0.5 + 0.5) * W).toFixed(1)}px, ${((-p.y * 0.5 + 0.5) * H).toFixed(1)}px)`;
+      // 위쪽 패널·알림과 겹치지 않게 아래로만 밀어 둔다
+      const py = Math.max(this.whoMinY, (-p.y * 0.5 + 0.5) * H);
+      e.who.style.transform = `translate(${((p.x * 0.5 + 0.5) * W).toFixed(1)}px, ${py.toFixed(1)}px)`;
     }
     e.who.dataset.kind = who.kind;
     if (e.whoL.textContent !== who.label) e.whoL.textContent = who.label;
@@ -1394,8 +1465,7 @@ export class AutoDrive implements AppMode {
           gap: s.leadGap === null ? null : +s.leadGap.toFixed(1),
           weather: +s.weather.toFixed(2),
           log: s.log.slice(-3).map((x) => x.text),
-          tasks: [...this.done],
-          dbgAeb: s.dbgAeb
+          tasks: [...this.done]
         };
       },
       work: () => WORK_FIXED,
@@ -1438,20 +1508,61 @@ function cell(text: string): HTMLTableCellElement {
   return td;
 }
 
+/** 360° 하늘: 위는 파랑 → 지평선 쪽 옅은 하늘, 지평선 위에 뭉게구름, 아래는 흐린 땅 색 */
 function skyTexture(): THREE.CanvasTexture {
+  const W = 2048;
+  const H = 1024;
   const c = document.createElement('canvas');
-  c.width = 4;
-  c.height = 256;
+  c.width = W;
+  c.height = H;
   const g = c.getContext('2d')!;
-  const gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, '#5f97cf');
-  gr.addColorStop(0.42, '#a8c9e6');
-  gr.addColorStop(0.58, '#dfe9f1');
-  gr.addColorStop(1, '#d5dde3');
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, '#3d78c0');
+  gr.addColorStop(0.25, '#6a9ed6');
+  gr.addColorStop(0.42, '#a9cbe8');
+  gr.addColorStop(0.495, '#e4edf3');
+  gr.addColorStop(0.505, '#b9c2bf');
+  gr.addColorStop(0.56, '#7d8a78');
+  gr.addColorStop(1, '#4f5a4c');
   g.fillStyle = gr;
-  g.fillRect(0, 0, 4, 256);
+  g.fillRect(0, 0, W, H);
+  // 구름: 부드러운 흰 덩어리를 여러 겹(가로로 이어지게 양 끝도 그림)
+  let seed = 7;
+  const rnd = (): number => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const blob = (x: number, y: number, rx: number, ry: number, a: number): void => {
+    for (const dx of [0, -W, W]) {
+      const rg = g.createRadialGradient(x + dx, y, 0, x + dx, y, rx);
+      rg.addColorStop(0, `rgba(255,255,255,${a})`);
+      rg.addColorStop(0.55, `rgba(250,252,255,${a * 0.55})`);
+      rg.addColorStop(1, 'rgba(250,252,255,0)');
+      g.save();
+      g.translate(x + dx, y);
+      g.scale(1, ry / rx);
+      g.translate(-(x + dx), -y);
+      g.fillStyle = rg;
+      g.beginPath();
+      g.arc(x + dx, y, rx, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+  };
+  for (let k = 0; k < 26; k++) {
+    const cx = rnd() * W;
+    const cy = H * (0.3 + rnd() * 0.15);
+    const n = 5 + Math.floor(rnd() * 6);
+    const sz = 40 + rnd() * 70;
+    for (let i = 0; i < n; i++) blob(cx + (rnd() - 0.5) * sz * 3, cy + (rnd() - 0.5) * sz * 0.35, sz * (0.6 + rnd() * 0.7), sz * (0.32 + rnd() * 0.2), 0.5 + rnd() * 0.35);
+    // 구름 밑면은 살짝 회색
+    blob(cx, cy + sz * 0.22, sz * 1.6, sz * 0.18, 0.12);
+  }
+  // 높은 새털구름
+  for (let k = 0; k < 14; k++) blob(rnd() * W, H * (0.12 + rnd() * 0.14), 120 + rnd() * 160, 10 + rnd() * 10, 0.25);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
+  t.mapping = THREE.EquirectangularReflectionMapping;
   return t;
 }
 
