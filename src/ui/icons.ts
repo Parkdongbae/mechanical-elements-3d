@@ -28,6 +28,7 @@ export const ICON = {
   mill: svg('<circle cx="12" cy="11" r="6.500"/><circle cx="12" cy="11" r="1.400"/><path d="M12 4.500v13M5.500 11h13M7.400 6.400l9.200 9.200M16.600 6.400l-9.200 9.200"/><path d="M3 21c1.500-1 3-1 4.500 0s3 1 4.500 0 3-1 4.500 0 3 1 4.500 0"/>'),
   link: svg('<path d="M4 20h5M15 20h5"/><path d="M6.500 20 5 13l8-5 6 12"/><circle cx="6.500" cy="20" r="1.200"/><circle cx="17.500" cy="20" r="1.200"/><circle cx="5" cy="13" r="1.400"/><circle cx="13" cy="8" r="1.400"/>'),
   clock: svg('<circle cx="12" cy="9" r="6.500"/><path d="M12 9V5.500M12 9l2.500 1.500"/><path d="M12 15.500V18"/><circle cx="12" cy="20" r="1.500"/>'),
+  auto: svg('<path d="M4.500 15.500 6.300 10a2 2 0 0 1 1.900-1.400h7.600A2 2 0 0 1 17.700 10l1.800 5.500"/><rect x="3.500" y="15.500" width="17" height="3.500" rx="1.200"/><circle cx="7.500" cy="17.200" r=".8" fill="currentColor"/><circle cx="16.500" cy="17.200" r=".8" fill="currentColor"/><path d="M9 4.500a4.500 4.500 0 0 1 6 0M10.600 6.300a2 2 0 0 1 2.800 0"/>'),
   drop: svg('<path d="M12 3.500c3 3.800 5.500 6.700 5.500 10a5.500 5.500 0 0 1-11 0c0-3.300 2.500-6.200 5.500-10z"/>'),
   mouse: svg('<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/>')
 } as const;

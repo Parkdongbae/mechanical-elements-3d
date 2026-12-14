@@ -6,11 +6,12 @@ import type { ProgressData } from '../state/progress';
 import { listModels } from '../mm507/registry';
 import { mmSeenCount } from '../mm507/Gallery';
 import { modernHomeSection, bindModernHomeCard } from '../modern100/homeCard';
+import { muskHomeSection } from '../musk/homeCard';
 import { ICON } from './icons';
 
 export interface HomeCallbacks {
   onOpenMission: (id: string) => void;
-  onOpenMode: (mode: 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'mm' | 'md') => void;
+  onOpenMode: (mode: 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'mm' | 'md' | 'musk') => void;
   onOpenSettings: () => void;
   onToggleTheme: () => void;
 }
@@ -196,6 +197,10 @@ export class HomeScreen {
               <span class="mode-icon" style="background:color-mix(in srgb, var(--cat-control) 16%, transparent);color:var(--cat-control)">${ICON.clock}</span>
               <span class="mode-text"><strong>탈진기 시계</strong><small>진자 벽시계와 회중시계를 태엽 감기부터 바늘까지 한 단계씩 살펴보기</small></span>
             </button>
+            <button type="button" class="mode-card lab-card" data-mode="lab/auto">
+              <span class="mode-icon" style="background:color-mix(in srgb, var(--cat-power) 16%, transparent);color:var(--cat-power)">${ICON.auto}</span>
+              <span class="mode-text"><strong>자율주행 0~5단계</strong><small>단계를 바꿔 가며 운전대·속도·감시·비상 대응을 누가 맡는지 직접 운전해 보기</small></span>
+            </button>
           </div>
         </section>
 
@@ -252,6 +257,7 @@ export class HomeScreen {
             <span class="home-mm-go">${ICON.play}<span>만들러 가기</span></span>
           </a>
         </section>
+${muskHomeSection()}
 ${modernHomeSection()}
 
         ${groups}
