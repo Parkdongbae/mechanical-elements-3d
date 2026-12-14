@@ -140,18 +140,20 @@ export function backdrop(name: BackdropName, o: BackdropOpts = {}): THREE.Mesh {
   const tex = bgLoader.load(`/musk/bg/${name}.jpg`);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
-  tex.wrapS = THREE.RepeatWrapping;
+  // 그림 좌우 끝이 이어지지 않아 세로 줄이 보인다 → 거울 반복 두 번(오른 끝·왼 끝이 각각 자기 자신과 만난다)
+  tex.wrapS = THREE.MirroredRepeatWrapping;
+  tex.repeat.x = 2;
   let geo: THREE.BufferGeometry;
   if (shape === 'dome') {
     geo = new THREE.SphereGeometry(r, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2);
     // 반구 uv.y 0.5(수평)~1(꼭대기) → 그림 0.32~1 (은하수 띠가 돔 아래쪽에 걸리게)
-    tex.repeat.set(1, 1.36);
+    tex.repeat.set(2, 1.36);
     tex.offset.set(0, -0.36);
   } else if (shape === 'cylinder') {
     const h = o.height ?? r * 0.8;
     geo = new THREE.CylinderGeometry(r, r, h, 64, 1, true);
     geo.translate(0, h * 0.25, 0);
-    tex.repeat.set(1, 0.7);
+    tex.repeat.set(2, 0.7);
     tex.offset.set(0, 0.12);
   } else geo = new THREE.SphereGeometry(r, 64, 32);
   const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false });
@@ -241,7 +243,7 @@ export class ReflectiveFloor {
   /** 매 프레임 본 렌더 직전에 부른다(카메라 행렬이 정해진 뒤) */
   render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera): void {
     this.uniforms.uStrength.value = this.strength;
-    if (this.strength <= 0 || !this.mesh.visible) return;
+    if (this.strength <= 0 || !this.visibleInScene()) return;
     renderer.getDrawingBufferSize(tmp.size);
     const w = Math.max(64, Math.round(tmp.size.x * 0.5));
     const h = Math.max(64, Math.round(tmp.size.y * 0.5));
@@ -293,6 +295,12 @@ export class ReflectiveFloor {
     renderer.setRenderTarget(prevTarget);
     m.visible = true;
     renderer.shadowMap.autoUpdate = prevShadow;
+  }
+
+  /** 바닥 자신과 모든 부모가 보일 때만(체험이 방을 숨기면 x.isolate 반사 렌더를 건너뛴다) */
+  private visibleInScene(): boolean {
+    for (let o: THREE.Object3D | null = this.mesh; o; o = o.parent) if (!o.visible) return false;
+    return true;
   }
 
   dispose(): void {
