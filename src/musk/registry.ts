@@ -24,7 +24,7 @@ export interface HallEntry {
 }
 
 export const HALLS: HallEntry[] = [
-  { id: 'tesla', name: '테슬라 관', short: '테슬라', color: 0xe8333a, color2: 0xff8a6a, blurb: '전기차의 배터리·모터·자율주행', icon: 'car', stations: 0, load: () => import('./halls/tesla') },
+  { id: 'tesla', name: '테슬라 관', short: '테슬라', color: 0xe8333a, color2: 0xff8a6a, blurb: '전기차의 배터리·모터·자율주행', icon: 'car', stations: 20, load: () => import('./halls/tesla') },
   { id: 'spacex', name: '스페이스X 관', short: '스페이스X', color: 0x3f6fd8, color2: 0xeaf1ff, blurb: '다시 쓰는 로켓과 스타십', icon: 'rocket', stations: 28, load: () => import('./halls/spacex') },
   { id: 'starlink', name: '스타링크 관', short: '스타링크', color: 0x19c6c0, color2: 0x8ff5ff, blurb: '위성 수천 기로 잇는 인터넷', icon: 'satellite', stations: 9, load: () => import('./halls/starlink') },
   { id: 'optimus', name: '옵티머스 관', short: '옵티머스', color: 0xb9c3cf, color2: 0xffffff, blurb: '사람처럼 걷고 쥐는 로봇', icon: 'robot', stations: 0, load: () => import('./halls/optimus') },
