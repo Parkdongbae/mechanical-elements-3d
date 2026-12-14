@@ -6,8 +6,26 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-
 export type ThemeId = 'light' | 'dark';
+
+/** 자체 환경을 쓰는 모드(박물관)가 들어갈 때 저장하고 나갈 때 되돌리는 장면 상태 */
+export interface EnvSnapshot {
+  background: THREE.Scene['background'];
+  fog: THREE.Scene['fog'];
+  environment: THREE.Texture | null;
+  environmentIntensity: number;
+  exposure: number;
+  near: number;
+  far: number;
+  camPos: THREE.Vector3;
+  camQuat: THREE.Quaternion;
+  target: THREE.Vector3;
+  controls: { enabled: boolean; minDistance: number; maxDistance: number; minPolarAngle: number; maxPolarAngle: number; enablePan: boolean; enableZoom: boolean };
+  stage: boolean;
+  studio: boolean;
+  fovOverride: number | null;
+  ao: boolean;
+}
 export type QualityId = 'high' | 'low';
 
 export interface CameraView {
@@ -147,6 +165,8 @@ export class SceneManager {
   private grid!: THREE.GridHelper;
   private fly: { fromPos: THREE.Vector3; toPos: THREE.Vector3; fromTarget: THREE.Vector3; toTarget: THREE.Vector3; t: number; dur: number } | null = null;
   private slowFrames = 0;
+  private studioLights: THREE.Light[] = [];
+  private fovOverride: number | null = null;
 
   constructor(canvas: HTMLCanvasElement, opts: { theme?: ThemeId; quality?: QualityId } = {}) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -271,6 +291,74 @@ export class SceneManager {
     const rim = new THREE.DirectionalLight(0xdfeaff, 1.1);
     rim.position.set(-3, 6, -8);
     this.scene.add(rim);
+    this.studioLights = [this.hemi, this.key, fill, rim];
+  }
+
+  // ── 자체 환경 모드(박물관)용 — 기본 동작은 바꾸지 않고, 저장/복원만 돕는다 ──
+
+  /** 기본 바닥 원판·격자 보이기/숨기기 */
+  setStageVisible(visible: boolean): void {
+    this.ground.visible = visible;
+    this.grid.visible = visible;
+  }
+
+  /** 스튜디오 조명(반구·주광·보조·윤곽) 켜기/끄기 */
+  setStudioLightsVisible(visible: boolean): void {
+    for (const l of this.studioLights) l.visible = visible;
+  }
+
+  /** 주변광 가림(GTAO) 켜기/끄기 */
+  setAOEnabled(enabled: boolean): void {
+    if (this.gtao) this.gtao.enabled = enabled;
+  }
+
+  /** 가로 화면 기준 수직 화각을 바꾼다(null = 기본 40°). 세로 화면 보정 규칙은 같다 */
+  setFovOverride(deg: number | null): void {
+    this.fovOverride = deg;
+    this.resize();
+  }
+
+  /** 지금 장면 환경 값을 저장 — 나갈 때 restoreEnvironment 로 되돌린다 */
+  captureEnvironment(): EnvSnapshot {
+    const c = this.controls;
+    return {
+      background: this.scene.background,
+      fog: this.scene.fog,
+      environment: this.scene.environment,
+      environmentIntensity: this.scene.environmentIntensity,
+      exposure: this.renderer.toneMappingExposure,
+      near: this.camera.near,
+      far: this.camera.far,
+      camPos: this.camera.position.clone(),
+      camQuat: this.camera.quaternion.clone(),
+      target: c.target.clone(),
+      controls: { enabled: c.enabled, minDistance: c.minDistance, maxDistance: c.maxDistance, minPolarAngle: c.minPolarAngle, maxPolarAngle: c.maxPolarAngle, enablePan: c.enablePan, enableZoom: c.enableZoom },
+      stage: this.ground.visible,
+      studio: this.studioLights.every((l) => l.visible),
+      fovOverride: this.fovOverride,
+      ao: this.gtao ? this.gtao.enabled : true
+    };
+  }
+
+  restoreEnvironment(s: EnvSnapshot): void {
+    this.scene.background = s.background;
+    this.scene.fog = s.fog;
+    this.scene.environment = s.environment;
+    this.scene.environmentIntensity = s.environmentIntensity;
+    this.renderer.toneMappingExposure = s.exposure;
+    this.camera.near = s.near;
+    this.camera.far = s.far;
+    this.camera.position.copy(s.camPos);
+    this.camera.quaternion.copy(s.camQuat);
+    const c = this.controls;
+    c.target.copy(s.target);
+    Object.assign(c, s.controls);
+    this.setStageVisible(s.stage);
+    this.setStudioLightsVisible(s.studio);
+    this.setAOEnabled(s.ao);
+    this.fly = null;
+    this.setFovOverride(s.fovOverride);
+    c.update();
   }
 
   private makeGrid(spec: ThemeSpec): THREE.GridHelper {
@@ -348,7 +436,8 @@ export class SceneManager {
     this.camera.aspect = w / h;
     // 세로 화면에서는 가로 시야가 좁아져 기계가 잘린다 — 수직 화각을 넓혀 보정(왜곡 방지를 위해 상한)
     const aspect = w / h;
-    this.camera.fov = aspect >= 1.2 ? 40 : Math.min(64, THREE.MathUtils.radToDeg(2 * Math.atan((Math.tan(THREE.MathUtils.degToRad(20)) * 1.2) / aspect)));
+    const base = this.fovOverride ?? 40;
+    this.camera.fov = aspect >= 1.2 ? base : Math.min(base * 1.6, THREE.MathUtils.radToDeg(2 * Math.atan((Math.tan(THREE.MathUtils.degToRad(base / 2)) * 1.2) / aspect)));
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
     if (this.composer) {
