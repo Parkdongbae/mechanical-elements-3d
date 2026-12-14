@@ -846,7 +846,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="383.0" y="1116.276595744681" width="72.0" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="419.0" y="1152.3" text-anchor="middle" font-size="9" fill="#334155">A</text>
 <rect x="458.0" y="1116.276595744681" width="24.0" height="24" fill="#dbe3ec" stroke="#64748b" stroke-width="0.8"/>
-<text x="470.0" y="1152.3" text-anchor="middle" font-size="9" fill="#334155">고리4</text>
+<text x="470.0" y="1112.3" text-anchor="middle" font-size="9" fill="#334155">고리4</text>
 <text x="329" y="1176.3" font-size="12.5" fill="#16202e">두꺼운 고리(4 mm) 2개를 두 꼬치 앞에 끼워요.</text>
 <text x="329" y="1191.3" font-size="12.5" fill="#16202e">종이 한 장 틈만 남겨요.</text>
 <rect x="626" y="647.6382978723404" width="295" height="575.6382978723404" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
