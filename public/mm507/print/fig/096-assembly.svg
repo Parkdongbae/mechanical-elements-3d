@@ -369,7 +369,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <line x1="354.4" y1="358.0" x2="354.4" y2="334.2" class="dim"/>
 <line x1="471.0" y1="358.0" x2="471.0" y2="334.2" class="dim"/>
 <text x="20.0" y="524.0" class="s" font-size="11" text-anchor="start">● 파란 글자 = 꼬치를 꽂는 구멍 이름. 주황 빗금 = 출력 부품. 갈색 동그라미 = 꼬치 끝.</text>
-<text x="20.0" y="542.0" class="s" font-size="11" text-anchor="start">● 캠 축 G8(30 mm) / 안내 받침 O7·O9·Q7·Q9(25 mm ×4) / 고무줄 걸이 M5·M11(30 mm ×2).</text>
-<text x="20.0" y="560.0" class="s" font-size="11" text-anchor="start">● 캠 뒤에 두꺼운 고리 1개, 앞(꼬치 끝)에 얇은 고리 1개. 받침 꼬치 끝마다 얇은 고리 1개. 걸이는 두꺼운 고리 2 + 얇은 고리 1을 쌓고, 끝에 얇은 고리 1.</text>
+<text x="20.0" y="542.0" class="s" font-size="11" text-anchor="start">● 무대를 옆으로 세워요(A줄 쪽이 아래) → 막대가 무게로 캠에 얹혀 고무줄이 필요 없어요. 캠 축 G8(35 mm), 안내 받침 O7·O9·Q7·Q9(25 mm ×4).</text>
+<text x="20.0" y="560.0" class="s" font-size="11" text-anchor="start">● 캠 뒤에 두꺼운 고리 1 + 얇은 고리 1, 앞(꼬치 끝)에 얇은 고리 1. 받침 꼬치 끝마다 얇은 고리 1. (선택) 똑바로 세울 때만 고무줄 걸이 M5·M11(30 mm).</text>
 <text x="20.0" y="578.0" class="s" font-size="11" text-anchor="start">● 막대: 실선 = 캠 눈에 들어갔을 때, 점선 = 가장 멀리 나갔을 때. 막대 높이는 8번 줄, 고무줄 걸이는 5번·11번 줄이에요.</text>
 </svg>

@@ -469,7 +469,51 @@ def draw():
     f.text(x0, yy + 22, f"두꺼운 것(4 mm) {RINGS[4]}개. 더 살 것: 없음(고무줄·끈 안 써요).", "t", "start", px=True)
     f.text(x0, yy + 44, f"모두 256 mm 출력판 안에 들어가요(휠 지름 {2 * R_W:.0f} mm).", "s", "start", px=True)
     out.append(f.save(f"{NO}-parts.svg", f"{NO} {NAME} 부품 그림"))
+    out.append(draw_steps())
     return out
+
+
+def draw_steps():
+    """조립 단계 그림: 앞에서 본 모습, 단계마다 새로 끼우는 부품만 빗금"""
+    s0 = s_mid(0) + SEG_LEN[0] * 0.2
+    ph = math.degrees(phi(s0))
+    thw = ph + math.degrees(theta_rel(s0))
+    pc = (WC[0], YC - dist(s0))                         # 피니언 꼬치 자리(뒤판 구멍 위가 아님, 떠 있음)
+    wheel = _lab(tooth_plan(), ph)
+    arm = affinity.translate(affinity.rotate(arm_plan(), thw + 100, origin=(0, 0)), pc[0], pc[1])
+    pin = affinity.translate(affinity.rotate(_pin(), thw, origin=(0, 0)), pc[0], pc[1]).difference(K.turn_hole(*pc))
+    pk = Point(*pc).buffer(K.SKEWER_D / 2 + 0.4, 24)
+    pring = Point(*pc).buffer(5.0, 48).difference(pk)
+    wring = Point(*WC).buffer(5.0, 48).difference(Point(*WC).buffer(K.SKEWER_D / 2 + 0.4, 24))
+    pinion_g = [arm, pin, pk]
+    bar = bar_plan()
+    wr_stack = [("뒤판", BOARD_T, "board"), ("휠 14", Z_TOP, "new"), ("", WRING[0] - Z_TOP, "gap"), ("고리2", RING_T, "ring")]
+    pc_stack = [("뒤판", BOARD_T, "board"), ("바닥 3", T_BASE, "old"), ("안내 홈 4", T_GRV, "gap"), ("", G_Z0 - Z_GRV1, "gap"),
+                ("이 6", G_Z1 - G_Z0, "old"), ("", NECK_Z1 - G_Z1, "old"), ("날개 5", ARM_Z1 - NECK_Z1, "old")]
+    steps = [
+        dict(cap="K8 구멍에 꼬치 35 mm 를 꽂고, 맹글 휠을 바닥판이 뒤로 가게 끼워요. 앞에서 얇은 고리 1개를 끼워요.",
+             new=[wheel, wring], sk=["K8"], stack=wr_stack),
+        dict(cap="H1, N1 구멍에 꼬치 35 mm 두 개를 끝까지 꽂아요. 홈 막대 기둥이 낄 자리예요.",
+             old=[wheel, wring], sk=list(POST_NAMES), sk_old=["K8"],
+             stack=[("뒤판", BOARD_T, "board"), ("앞으로 29", 29, "gap")]),
+        dict(cap="피니언 + 손잡이 날개 가운데 구멍에 꼬치 25 mm 를 끼워요. 뒤끝이 4~5 mm 나오게 해요.",
+             new=pinion_g, sk_old=["K8"] + list(POST_NAMES),
+             stack=[("뒤끝 7.5", G_Z0, "gap"), ("이 6", G_Z1 - G_Z0, "new"), ("", NECK_Z1 - G_Z1, "new"), ("날개 5", ARM_Z1 - NECK_Z1, "new")]),
+        dict(cap="피니언을 휠 C자 톱니 홈 맨 아래(K3 조금 아래)에 넣어요. 꼬치 뒤끝이 빨간 안내 홈에 닿게 해요.",
+             new=[pin, arm], old=[wheel, wring, pk], sk_old=["K8"] + list(POST_NAMES), stack=pc_stack),
+        dict(cap="피니언 꼬치 앞에서 날개에 0.4 mm 띄워 얇은 고리 1개를 끼워요. 꼬치가 앞으로 안 빠져요.",
+             new=[pring], old=[wheel, wring, arm, pin, pk], sk_old=["K8"] + list(POST_NAMES),
+             stack=pc_stack[:-1] + [("", ARM_Z1 - NECK_Z1, "old"), ("", PRING[0] - ARM_Z1, "gap"), ("고리2", RING_T, "ring")]),
+        dict(cap="홈 막대를 앞에서 씌워요. 피니언 꼬치 끝은 세로 홈에, K8 꼬치와 H1·N1 꼬치는 구멍에 넣어요.",
+             new=[bar], old=[wheel, wring, arm, pin, pk, pring], sk_old=["K8"] + list(POST_NAMES),
+             stack=[("뒤판", BOARD_T, "board"), ("기둥 22.9", BAR_Z0, "new"), ("막대 4", BAR_T, "new")]),
+        dict(cap="날개의 오목한 받침을 손가락으로 밀어 피니언을 한 방향으로 계속 돌려요. 휠이 앞뒤로 돌아요.",
+             old=[wheel, wring, arm, pin, pk, pring, bar], sk_old=["K8"] + list(POST_NAMES),
+             spin=[(pc[0], pc[1], 12, 20, 150), (WC[0], WC[1], R_W + 5, 70, 125), (WC[0], WC[1], R_W + 5, 125, 70)]),
+    ]
+    return K.step_sheet(f"{NO}-steps.svg", f"{NO} {NAME} — 만드는 순서(앞에서 본 모습)", steps,
+                        cols=("D", "R"), rows=(1, 15), turn=0, per_row=3, pw=295,
+                        note=["주황 빗금 = 이번에 끼우는 부품, 회색 = 이미 끼운 부품, 갈색 점 = 이번에 꽂는 꼬치(파란 글자 = 구멍 이름)."])
 
 
 # ═════════════════ 검사 ═════════════════

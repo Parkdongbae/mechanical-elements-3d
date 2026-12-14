@@ -238,6 +238,139 @@ class Fig(D.Fig):
         self.path(box(x - w / 2, min(y0, y1), x + w / 2, max(y0, y1)), "#d9b47a", "#6b4f2a", 0.9)
 
 
+
+# ═════════════════ 조립 단계 그림(NNN-steps.svg) ═════════════════
+STEP_OLD_FILL, STEP_OLD_LINE = "#eef1f5", "#94a3b8"
+_STACK_COL = {"board": ("#e8d3b0", "#9a7b4f"), "ring": ("#dbe3ec", "#64748b"),
+              "new": ("#f59e0b", "#b45309"), "old": ("#eef1f5", "#94a3b8"), "gap": (None, None)}
+
+
+def _tw(t):
+    """글자 폭(한글 1, 영문·숫자·기호 0.55)"""
+    return sum(1.0 if ord(ch) > 0x2E80 else 0.55 for ch in t)
+
+
+def _wrap(text, n):
+    """폭 n(한글 글자 수)으로 줄 나누기(띄어쓰기 기준)"""
+    out, cur = [], ""
+    for w in str(text).split(" "):
+        if cur and _tw(cur) + 0.4 + _tw(w) > n:
+            out.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
+def step_sheet(fname, title, steps, cols=None, rows=None, turn=0.0, per_row=3, pw=300, note=None):
+    """조립 순서를 칸마다 그린 그림.
+    steps: dict 목록. 칸마다
+      cap      짧은 설명(두세 줄)                       — 필수
+      new      이번에 끼우는 출력 부품(정면 2D, mm)      — 주황 빗금
+      old      이미 끼운 부품                            — 회색
+      sk       이번에 꽂는 꼬치 구멍 이름 목록           — 갈색 점 + 파란 이름
+      sk_old   이미 꽂힌 꼬치                            — 작은 회색 점
+      arrows   [(x0, y0, x1, y1)] 움직임 화살표(mm)
+      spin     [(cx, cy, r, a0, a1)] 도는 화살표
+      stack    꼬치 옆모습: [(이름, 두께 mm, 종류)] 뒤판 쪽부터. 종류 board/ring/new/old/gap
+      text     [(x, y, 글자)] 정면 위 작은 글자(mm)
+    cols=('C','P'), rows=(3, 12): 그릴 구멍 범위. turn=90 이면 무대를 반시계로 90° 돌려(옆으로 세워) 그린다."""
+    def R(g):
+        return affinity.rotate(g, turn, origin=(0, 0)) if turn else g
+
+    def RP(x, y):
+        if not turn:
+            return x, y
+        c, s_ = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        return x * c - y * s_, x * s_ + y * c
+
+    c0, c1 = cols or (COLS[0], COLS[-1])
+    r0, r1 = rows or (1, ROWS)
+    i0, i1 = COLS.index(c0), COLS.index(c1)
+    xa, xb = X0 + PITCH * i0 - 7, X0 + PITCH * i1 + 7
+    ya, yb = Y0 + PITCH * (r0 - 1) - 7, Y0 + PITCH * (r1 - 1) + 7
+    bx0, by0, bx1, by1 = R(box(xa, ya, xb, yb)).bounds
+    sc = (pw - 40) / (bx1 - bx0)
+    board_h = (by1 - by0) * sc + 26
+    chars = int((pw - 16) / 11.5)
+    caps = [_wrap(st["cap"], chars) for st in steps]
+    nrow = (len(steps) + per_row - 1) // per_row
+    rows_ = [list(range(r * per_row, min(len(steps), (r + 1) * per_row))) for r in range(nrow)]
+    stack_hs = [74 if any(steps[k].get("stack") for k in ks) else 0 for ks in rows_]
+    phs = [26 + board_h + stack_hs[r] + max(len(caps[k]) for k in ks) * 15 + 14 for r, ks in enumerate(rows_)]
+    top = 44 + (16 * len(note) if note else 0)
+    W = per_row * pw + (per_row + 1) * 12
+    f = Fig(W, top + sum(h + 12 for h in phs) + 8)
+    f.text(16, 28, title, "h", "start", px=True)
+    if note:
+        for k, line in enumerate(note):
+            f.text(16, 48 + 16 * k, line, "s", "start", px=True)
+    for k, st in enumerate(steps):
+        r_ = k // per_row
+        ph, stack_h = phs[r_], stack_hs[r_]
+        px = 12 + (k % per_row) * (pw + 12)
+        py = top + sum(h + 12 for h in phs[:r_])
+        f.raw(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>')
+        f.raw(f'<circle cx="{px + 18}" cy="{py + 17}" r="11" fill="#2563eb"/>'
+              f'<text x="{px + 18}" y="{py + 21.5}" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">{k + 1}</text>')
+        # 정면도
+        f.at(px + 26 - bx0 * sc, py + 30 + by1 * sc, sc)
+        f.path(R(box(xa, ya, xb, yb)), "#e8d3b0", "#9a7b4f", 1.0)
+        for i in range(i0, i1 + 1):
+            for j in range(r0 - 1, r1):
+                f.path(R(Point(X0 + PITCH * i, Y0 + PITCH * j).buffer(FIT_D / 2, 16)), "#fff8ec", "#b08d5c", 0.5)
+        for i in range(i0, i1 + 1):
+            f.text(*RP(X0 + PITCH * i, yb + 1.5), COLS[i], "n")
+        for j in range(r0 - 1, r1):
+            tx, ty = RP(xa - 3.5, Y0 + PITCH * j - 1.2)
+            f.text(tx, ty, str(j + 1), "n")
+        for g in st.get("old", []):
+            f.path(R(g), STEP_OLD_FILL, STEP_OLD_LINE, 0.9)
+        for h in st.get("sk_old", []):
+            f.path(R(Point(*hole(h)).buffer(SKEWER_D / 2, 16)), "#e7d6b8", "#a08660", 0.7)
+        for g in st.get("new", []):
+            f.printed(R(g), 0.95)
+        for h in st.get("sk", []):
+            x, y = RP(*hole(h))
+            f.path(Point(x, y).buffer(SKEWER_D / 2 + 0.4, 24), "#c8a165", "#6b4f2a", 1.0)
+            f.path(Point(x, y).buffer(0.9, 12), "#6b4f2a", "none", 0)
+            f.raw(f'<text x="{f.xy(x, y)[0]:.1f}" y="{f.xy(x, y)[1] - 7:.1f}" text-anchor="middle" font-size="10.5" '
+                  f'font-weight="bold" fill="#1d4ed8" stroke="#fff" stroke-width="2.6" paint-order="stroke">{h}</text>')
+        for x0_, y0_, x1_, y1_ in st.get("arrows", []):
+            a0, a1 = RP(x0_, y0_), RP(x1_, y1_)
+            f.line(a0[0], a0[1], a1[0], a1[1], "arr", False, True)
+        for cx, cy, r, a0, a1 in st.get("spin", []):
+            c = RP(cx, cy)
+            f.arc_arrow(c[0], c[1], r, a0 + turn, a1 + turn)
+        for x, y, t in st.get("text", []):
+            tx, ty = RP(x, y)
+            f.text(tx, ty, t, "s")
+        # 꼬치 옆모습
+        yy = py + 26 + board_h
+        if st.get("stack"):
+            f.raw(f'<text x="{px + 10}" y="{yy + 4}" font-size="10" fill="#475569">꼬치 옆모습(왼쪽 뒤판 → 오른쪽 앞)</text>')
+            tot = sum(t for _, t, _ in st["stack"])
+            kx = min(6.0, (pw - 40) / max(tot, 1))
+            x = px + 16
+            cy = yy + 38
+            f.raw(f'<rect x="{x - 8}" y="{cy - 2.5}" width="{tot * kx + 18}" height="5" fill="#d9b47a" stroke="#6b4f2a" stroke-width="0.7"/>')
+            for n, (lab, t, kind) in enumerate(st["stack"]):
+                fill, line = _STACK_COL.get(kind, _STACK_COL["old"])
+                w = t * kx
+                if fill:
+                    f.raw(f'<rect x="{x:.1f}" y="{cy - 12}" width="{w:.1f}" height="24" fill="{fill}" stroke="{line}" stroke-width="0.8"/>')
+                if lab:
+                    ty = cy + 24 if n % 2 == 0 else cy - 16
+                    f.raw(f'<text x="{x + w / 2:.1f}" y="{ty:.1f}" text-anchor="middle" font-size="9" fill="#334155">{lab}</text>')
+                x += w
+        # 설명
+        yc = py + 26 + board_h + stack_h + 12
+        for n, line in enumerate(caps[k]):
+            f.raw(f'<text x="{px + 10}" y="{yc + 15 * n:.1f}" font-size="12.5" fill="#16202e">{line}</text>')
+    return f.save(fname, title)
+
 def notes(f, y, lines, color=None, x=20):
     return D.notes(f, y, lines, color, x)
 

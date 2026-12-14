@@ -71,7 +71,7 @@ def build_stage():
                 skewer=K.SKEWER_D, skewer_ref=K.SKEWER_REF, skewer_ok=list(K.SKEWER_OK), fit_allow=K.FIT_ALLOW, turn_allow=K.TURN_ALLOW)
 
 
-def write_zip(no, mod, parts):
+def write_zip(no, mod, parts, figs=()):
     os.makedirs(ZIP_DIR, exist_ok=True)
     buf = io.StringIO()
     w = csv.writer(buf)
@@ -97,6 +97,10 @@ def write_zip(no, mod, parts):
         for t, n in sorted(getattr(mod, "RINGS", {}).items()):
             if n:
                 z.write(os.path.join(K.STL_DIR, f"000-ring{t}.stl"), f"{no:03d}/000-ring{t}.stl")
+        for fg in figs:   # 조립·부품·단계 그림(인쇄용)
+            fp = os.path.join(K.FIG_DIR, fg)
+            if os.path.exists(fp):
+                z.write(fp, f"{no:03d}/그림/{fg}")
     return "zip/" + name
 
 
@@ -116,7 +120,7 @@ def build_item(no):
     for name, ok, txt in rows:
         bad += 0 if ok else 1
         print(f"  [{'통과' if ok else '실패'}] {name}: {txt}")
-    z = write_zip(no, mod, parts)
+    z = write_zip(no, mod, parts, figs)
     G = mod.GUIDE
     rec = dict(no=no, name=mod.NAME, model=getattr(mod, "MODEL", f"m{no:03d}"),
                principle=G.get("principle", ""), steps=G.get("steps", []), ask=G.get("ask", []),
