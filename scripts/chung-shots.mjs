@@ -197,6 +197,29 @@ if (homeMode) {
       await p.click(`.mk-tree-list button >> nth=${process.env.PICK}`);
       await p.waitForTimeout(1300);
     }
+    // SWEEP=events|quotes: 연표 사건(또는 말)을 하나씩 넘기며 모두 찍고, 창 안 글 넘침·잘림을 숫자로 적는다
+    if (process.env.SWEEP) {
+      const quotes = process.env.SWEEP === 'quotes';
+      if (quotes) {
+        await p.click('.mk-tl-tabs button >> nth=1');
+        await p.waitForTimeout(1200);
+      }
+      const n = await p.locator(quotes ? '.mk-q-dots button' : '.mk-exp input[type=range]').evaluateAll((els) => (els[0]?.tagName === 'INPUT' ? Number(els[0].max) + 1 : els.length));
+      for (let i = 0; i < n; i++) {
+        if (quotes) await p.click(`.mk-q-dots button >> nth=${i}`);
+        else await p.locator('.mk-exp input[type=range]').fill(String(i));
+        await p.waitForTimeout(1000);
+        const m = await p.evaluate(() => {
+          const panel = document.querySelector('.mk-exp');
+          const r = panel?.getBoundingClientRect();
+          const over = [...(panel?.querySelectorAll('*') ?? [])].filter((e) => e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX !== 'visible').map((e) => e.className || e.tagName);
+          const scrollers = [...(panel?.querySelectorAll('*') ?? [])].filter((e) => e.scrollHeight > e.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(e).overflowY)).map((e) => `${e.className}:${e.scrollHeight}/${e.clientHeight}`);
+          return { panel: r ? [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] : null, vw: innerWidth, vh: innerHeight, overX: over, scroll: scrollers };
+        });
+        console.log('sweep', i, JSON.stringify(m));
+        await shot(p, `${hall}-sweep-${quotes ? 'q' : 'ev'}${i}-${tag}`);
+      }
+    }
   } else if (view === 'wide' || view === 'top') {
     await p.evaluate((v) => {
       if (v === 'top') window.__museum.view([0, 30, 0.01], [0, 0, 0]);

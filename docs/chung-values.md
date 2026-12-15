@@ -71,6 +71,7 @@
 | S19 | (지금) 화물창에는 극저온을 견디는 단열재와 1차·2차 방벽이 있어요 | 중 B-2 | 위 | 일치("극저온을 견디는 단열재와 1·2차 방벽을 설치해야 한다.") |
 | S20 | (지금) 2023년 메탄올 추진 컨테이너선을 인도했어요(「세계 최초」는 쓰지 않음) | 중 B-2 | https://www.hankyung.com/article/2026040906071 | 일치("2023년에는 세계 최초로 메탄올 추진 컨테이너운반선을 인도했다.") |
 | S21 | (지금) 2026-04-09 울산에서 4만 6천 ㎥급 암모니아 추진 가스운반선 2척 명명식(인도 여부는 쓰지 않음) | 중 B-2 | 위 | 일치("9일 울산 조선소에서 4만6000㎥급 중형 가스 운반선 2척의 명명식" / "암모니아 기반 이중연료 엔진이 장착됐다.") |
+| S23 | (지금) LNG 는 천연가스를 영하 162도로 식혀 부피가 약 600분의 1 로 줄어든 액체예요(한국가스공사 설명) | 중 B-2 | https://www.kogas.or.kr/site/koGas/1040201000000 | 일치("천연가스를 -162°C로 냉각시켜 부피 1/600로 축소된 액화가스"). 주의: S16 은 기사 표기 「영하 163도 안팎」 — 같은 화면에 두 숫자를 나란히 쓰지 말고 「영하 160도 남짓」 또는 한쪽 출처만 |
 | S22 | (지금) 2022년 LNG 운반선이 33일 동안 약 2만 km 항해했고 그중 약 1만 km 를 자율운항 솔루션(하이나스 2.0)으로 운항 | 중 B-2 | https://m.seoul.co.kr/news/2022/06/02/20220602500031 | 일치("33일간의 운항" / "총 운항 거리 2만km 가운데 절반인 1만km를 하이나스 2.0을 적용해 자율운항했다.") — 전 구간이 아님을 함께 씀 |
 
 ### 1-4. 자동차관 `car`
@@ -108,6 +109,10 @@
 | C30 | (지금) 2026년 10월 첫 차 제네시스 GV90 양산 시작 | 차 G-3 | 위 | 일치("Mass production began in October 2026 with the Genesis GV90.") |
 | C31 | (지금) 협동로봇 12대가 부품을 자동으로 달고, 천장 로봇이 차체를 최대 1,700 kg 까지 들어 옮겨요 | 차 G-3 | 위 | 일치("twelve collaborative robots automatically install components" / "overhead robots capable of lifting up to 1,700 kg"). 「섀시 합체 공정」이라는 표현은 쓰지 않음 |
 | C32 | (지금) 싱가포르 혁신센터(HMGICS): 컨베이어 대신 셀 방식, 연 최대 3만 대, 로봇 200대가 작업의 약 50%, 디지털 트윈 메타팩토리 | 차 G-1 | https://www.hyundai.com/worldwide/en/newsroom/detail/new-hyundai-motor-group-innovation-center-singapore-set-to-transform-production%2C-r%26d-and-customer-experience-0000000363 | 일치("a cell-based production system that leaves behind the traditional conveyor-belt manufacturing approach" / "manufacture up to 30,000 EVs per annum" / "Approximately 50 percent of all tasks are carried out by 200 robots" / "Operating as a digital twin Meta-Factory"). 개관 날짜는 쓰지 않음 |
+| C33 | (지금) 싱가포르 혁신센터(HMGICS)는 2023-11-21 공식 개관, 2023년 초부터 가동 중이라고 설명(그날 아이오닉 5와 로보택시용 차를 만든다고 적음) | 차 G-1 | https://www.hyundai.com/worldwide/en/newsroom/detail/new-hyundai-motor-group-innovation-center-singapore-set-to-transform-production%2C-r%26d-and-customer-experience-0000000363 | 일치("SEOUL/SINGAPORE, November 21, 2023" / "today officially opens the Hyundai Motor Group Innovation Center Singapore (HMGICS)" / "Operational since early 2023"). C32 가 개관일 인용 없이 미룬 값을 이번에 채움. 「지금 무엇을 생산 중인가」는 쓰지 않음 |
+| C34 | (그때→지금) 포니 쿠페 콘셉트 복원판은 2023-05-19 이탈리아 코모 호수에서 처음 공개(원본 데뷔 약 50년 뒤). 현대는 「45」 콘셉트가 아이오닉 5 에 직접 영향을 줬다고 설명 | 차 B-3 | https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-pony-coupe-concept-restored-after-50-years%252C-unveiled-at-its-birthplace-italy-0000000248 | 일치("LAKE COMO/SEOUL, May 19, 2023" / "has made its world premiere — nearly 50 years after its original debut — in Lake Como, Italy." / "the '45' EV concept car that directly influenced the IONIQ 5 all-electric vehicle."). 복원 주체 GFG Style 문장은 이번 인용에 없어 쓰지 않음 |
+| C35 | (지금, 2026-12 현재) 신형 넥쏘(2025-11-11 보도자료, 유럽 모델): 수소 저장량 6.69 kg(1세대 6.33 kg), 주행 거리 826 km (WLTP 기준, 18인치 휠 유럽 모델), 「5분」 수소 충전 | 차 C-3 | https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor%E2%80%99s-all-new-nexo-sets-new-standards-in-hydrogen-technology-and-electrified-mobility-0000001056 | 일치("SEOUL, November 11, 2025" / "greater storage capacity — 6.69 kg from 6.33 kg in the previous generation model" / "826 km (with 18-inch wheels, European model)" / "a quick five-minute hydrogen refill"). 「WLTP」 표기는 이번 인용에 없고 사실 문서 B-2 절 규칙을 따름 → 화면에는 「유럽 모델 18인치 휠 기준」으로 적고 「WLTP」는 쓰려면 한 번 더 확인. 한국 인증 값은 쓰지 않음 |
+| C36 | (그때→지금) 넥쏘 1세대는 2018년에 나왔어요(월은 쓰지 않음) | 차 C-3 | https://www.hyundai.news/uk/articles/press-releases/a-history-of-hyundai-and-fuel-cell-technology.html + https://www.hyundai.news/eu/articles/press-releases/hyundai-nexo-sales-in-europe-exceed-1000-units.html | 일치("with the launch of NEXO, the only fuel cell SUV in the world" — 2018 항목 / "since the start of production in 2018"). 「3월 한국 출시」는 해당 날짜 문장을 못 엶 → 연도만. 「세계 유일」은 쓰지 않음 |
 
 ### 1-5. 제철관 `steel`
 | 값 id | 화면에 쓸 표현 | 사실 문서 | 출처 URL | 대조 결과 |
@@ -125,6 +130,16 @@
 | T11 | (지금) 2단계 Hy-Arc 새 전기로: 약 40% 감축, 연구 개발 중(계획) | 중 D-7 | 위 | 일치("approximately 40%", Phase 2 Hy-Arc, still under R&D) |
 | T12 | (지금) 수소 환원 제철: 약 90% 감축, 장기 과제(계획). 회사는 지금은 제철에 수소를 쓰지 않는다고 밝혀요 | 중 D-7 | 위 | 일치("approximately 90%" long-term / "Although Hydrogen is not currently used in our steelmaking.") |
 | T13 | (지금) 2022년 전기로로 1.0 GPa 고강도 강판을 시험 생산했어요 | 중 D-5 | 위 | 일치("successfully test-produce 1.0GPa high-strength steel using an electric arc furnace", 페이지가 2022로 표시) |
+| T14 | (지금) 당진제철소 고로 3기는 모두 내용적(안쪽 부피) 5,250 ㎥, 지름 약 17 m, 높이 약 110 m (2013-09 보도 기준) | 중 D-2 | https://biz.newdaily.co.kr/site/data/html/2013/09/13/2013091310001.html + https://www.ajunews.com/view/20130916000005 | 일치("3고로는 기존 1, 2고로와 같은 내용적 5,250㎥, 최대 지름 17m, 높이 110m 규모에 연간 400만t의 쇳물을 생산할 수 있는 설비다." / 아주 "내용적 5250㎥의 초대형 고로 3기를 모두 가동하면서") — 신문 두 곳 일치, 회사 공식 페이지에는 숫자 없음 → 「보도에 따르면」 |
+| T15 | (지금) 고로 한 기가 쇳물을 연 약 400만 톤 만들 수 있고, 고로 3기 합쳐 조강 능력 연 1,200만 톤 (2013-09 보도 기준) | 중 D-2 | 위 newdaily | 일치("연간 400만t의 쇳물을 생산할 수 있는 설비다." / "3고로 가동을 통해 고로 부문 조강생산능력 1,200만t 체제를 갖추게 됐다.") — 아주도 "연간 1200만t의 쇳물 생산능력"으로 일치. 「전기로를 합친 값」이 아니라 「고로 부문」이라고 밝힘 |
+| T16 | (그때→지금) 2010-11 2호 고로가 돌기 시작하며 회사 전체 조강 능력이 2,000만 톤이 됐다고 회사 연혁이 적었어요 | 중 D-2 | https://hyundai-steel.com/en/company/history | 일치("Entry into global top 10 with the operation of the Blast Furnace No.2" Nov.2010: 회사 전체 합계 20 million tons). 「세계 10위」 순위는 쓰지 않음. 2호 화입일 2010-11-23 은 같은 항목에 있으나 T05 는 월까지만 씀 |
+| T17 | (지금, 2026-12 현재) 현대제철 홈페이지는 「연간 2,400만톤 … (전기로 1,200만톤)」이라고 적어요 | 중 D-2 | https://www.hyundai-steel.com/kr/product-tech/product-tech-home | 일치("연간 2,400만톤 70년 전기로 기술력 (전기로 1,200만톤)" — 글로벌 리더십 항목). 문구가 홍보 문구 속이고 「2,400만 = 고로 + 전기로」 설명은 페이지에 없음 → 화면에는 이 문구를 인용하되 합산 설명은 붙이지 않음. T16(2010, 2,000만)과 연도가 달라 값이 다름 |
+| T18 | (지금) 현대제철은 H형강을 만들어요: 전기로에서 철스크랩(고철)을 녹여 만든 빔블랭크 등을 1000℃ 이상으로 가열해 H형강·I형강 등을 만든다고 설명 | 중 D-6 | https://hyundai-steel.com/kr/product-tech/sections | 일치("현대제철은 전기로에서 철스크랩을 녹여 빔블랭크, 블룸, 빌릿을 1000℃ 이상으로 가열하여 H형강, I형강, ㄱ형강 등을 생산합니다." / "단면의 형태가 H모양의 제품으로 대형 구조물의 골조나 토목공사에 널리 사용되는 대표적 형강제품입니다.") |
+| T19 | (지금) 철근은 표면의 마디(리브)가 콘크리트와 결합해 철근 콘크리트 건축물의 강도를 높여요 | 중 D-6 | https://hyundai-steel.com/kr/product-tech/rebar | 일치("표면에 축 방향의 돌기와 횡 방향의 마디가 있어 콘크리트와의 결합력이 탁월하며, 건축 및 토목 구조용으로 널리 사용됩니다." / "표면에 마디(리브)가 있어 건축 공사 시 콘크리트와 물리적으로 원활하게 결합해 철근 콘크리트 건축물의 강도를 높이는 역할을 합니다.") |
+| T20 | (지금) 현대제철은 자동차 내·외판 같은 자동차 소재를 만드는 제철소라고 소개하고, 냉연강판은 당진·순천에서 연 600만 톤 이상(홈페이지 표기) | 중 D-5 | https://www.hyundai-steel.com/kr/product-tech/product-tech-home , https://www.hyundai-steel.com/kr/product-tech/cold-rolled | 일치("'철강의 꽃'이라고 불리는 자동차 내·외판을 비롯해" / "자동차 소재 전문 제철소로 성장했습니다" / "연간 600만 톤 이상의 냉연강판을 생산하며"). 같은 페이지의 「세계 5위」는 쓰지 않음 |
+| T21 | (지금) 고로 원리: 코크스가 타며 열을 내고(약 1200℃ 열풍을 불어넣음) 환원제로서 철광석의 산소를 떼어내요. 실제로는 코크스가 탈 때 생긴 일산화탄소(CO) 가스가 철광석에서 산소를 분리해 순수한 철을 만듦 | 중 D-3 | https://newsroom.posco.com/kr/용광로-해부학-제철소의-심장-용광로-어디까지-봤니/ (포스코 공식 뉴스룸, 현대제철 아님 — 일반 원리 출처) | 일치(부분)("코크스가 연소되며 원료를 녹일 열을 만들어낼 수 있도록 약 1200℃의 바람, 즉 ‘열풍’을 용광로 안으로 불어넣어야 합니다." / "철광석 중의 산소를 분리시키는 환원제의 역할을 합니다." / "CO Gas가 철광석으로부터 산소를 분리시켜 순수한 Fe를 생성"). 「철광석+코크스를 위에서 넣는다」는 한 문장으로는 없어 「원료로 넣는다」는 쓰지 않고 위 세 가지만 씀 |
+| T22 | (지금) 전기로 원리: 고전압이 걸린 전극에서 생기는 아크 방전으로 고철을 녹여 쇳물을 만들어요 | 중 D-3 | https://moment.hyundai-steel.com/moment-detail/12484 (현대제철 공식 매거진) | 일치("고전압이 걸린 전극에서 발생하는 아크 방전으로 고철을 녹여 쇳물을 생산하는 설비" — 주 2 정의 / 본문 "스크랩(고철)을 녹여 쇳물을 만드는 기존의 전기로"). 「전극봉」·「아크로」 단어는 페이지에 없음 |
+| T23 | (계획) 하이큐브 1단계(전기로-고로 복합 공정)는 「2026년 1분기~」, 하이에코스틸(HyECOsteel)은 「2026년부터 양산할 계획」(실제 시작 여부는 확인 못 함) | 중 D-7 | https://hyundai-steel.com/en/sustainability/carbon-neutral | 일치("Q1 2026 ~ " 1단계 제목 / "We plan to mass-produce HyECOsteel starting in 2026."). 2026-12 현재 실제로 시작했는지는 페이지에 없어 「계획이라고 밝혔어요」로만 씀(T10 과 함께) |
 
 ### 1-6. 로보틱스관 `robot` (지금 2026-12 현재만)
 | 값 id | 화면에 쓸 표현 | 사실 문서 | 출처 URL | 대조 결과 |
@@ -142,6 +157,12 @@
 | R11 | 모베드: 2026-03-04 국내 판매를 시작했다고 밝혔어요 | 차 H-2 | https://www.hyundaimotorgroup.com/ko/news/CONT0000000000204836 | 일치("모베드의 국내 판매를 본격 개시했다고 밝혔다.", 기사 날짜 2026-03-04) |
 | R12 | 전기차 자동 충전 로봇(ACR): 2023-03-21 공개, 3D 카메라 기반 AI 로 충전구를 찾고, 안전 기둥 레이저 센서, 방진·방수 IP65 | 차 H-2 | https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-group-shows-newly-developed-automatic-charging-robot-for-electric-vehicles-0000000192 | 일치("SEOUL, March 21, 2023" / "3D camera-based AI technology" / "a safety pole with a built-in laser sensor" / "IP65") |
 | R13 | 주차 로봇: 납작한 로봇 두 대가 차 밑으로 들어가 바퀴를 들어 올려 옮김, 2.2톤까지, 최대 1.2 m/s, 두께 110 mm, 카메라로 바퀴 위치를 읽고 라이다로 사람을 감지 | 차 H-2 | https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-group-powers-up-robotic-services-at-smart-office-building-in-seoul-0000000784 | 일치("two flat and wide robots that slide under a car to lift and move its wheels" / "up to 2.2 tons at speeds of up to 1.2 meters per second" / "110 millimeters thick" / cameras / lidar sensors). 「국내 첫 상용」은 쓰지 않음 |
+| R14 | 스팟: 실을 수 있는 무게(페이로드) 20.43 kg(45 lb) — 공식 제원표 값. 14 kg 은 쓰지 않음 | 차 H-1 | https://bostondynamics.com/products/spot/ | 일치("Max Weight" 20.43 kg (45 lbs) / "Spot's 20.43kg of payload capacity." / 같은 표 33.8 kg·1.6 m/s·90 mins 는 R02·R03 과 일치). 「14 kg」은 이 공식 페이지 본문에 없음(엇갈림 해소: 공식 값 20.43) |
+| R15 | 아틀라스 제품형: 2026-01-05 CES 에서 공개, 보스턴 본사에서 바로 생산 시작, 2026년 배치는 모두 정해졌고(현대 RMAC·구글 딥마인드) 다른 고객은 2027년 초에 늘릴 계획 | 차 H-1 | https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/ | 일치("LAS VEGAS (Jan. 5, 2026)" / "unveiled the product version of its new Atlas robot at the Consumer Electronics Show" / "will begin production of the new Atlas robots at its Boston headquarters immediately" / "All Atlas deployments are already fully committed for 2026" / "plans to add additional customers in early 2027"). 현대그룹 CES 자료도 「56 DoF」·「110 lbs (50 kg)」·「2030년 부품 조립」·「2028년까지 연 3만 대 로봇 생산 체계 목표」 일치(R04~R06 보강, 3만 대는 로봇 전체 목표) |
+| R16 | 스트레치(트럭 하역 로봇): 공식 설명은 「시간당 수백 개 상자」, 상자 무게 최대 50파운드(약 22.7 kg, 환산). 시간당 정확한 숫자·배터리 시간은 공식 페이지에 없어 쓰지 않음 | 차 H-1 | https://bostondynamics.com/products/stretch/ | 일치("hundreds of cases an hour" / "up to 50 pounds" / "efficient case handling"). 600~1,000개/시간은 공식 제품 페이지에 없음 → 채택 안 함 |
+| R17 | 엑스블 숄더: 2024-11 상용화 계획을 발표했고, 2025-12-19 로보틱스랩 글은 대한항공을 첫 고객으로 여러 산업에서 쓰이고 있다고 적음(정확한 판매 시작일은 쓰지 않음) | 차 H-2 | https://robotics.hyundai.com/en/story/log/view.do?seq=185 | 일치("After Robotics LAB announced X-ble Shoulder's commercialization plan at Wearable Robot Tech Day in November 2024" / "Starting with its first customer, Korean Air, X-ble Shoulder is now being used broadly across industries", 글 날짜 2025. 12. 19). 제품 페이지(R07·R08)에도 「배터리 없이」·「양쪽 합계 1.4 kg(조끼 별도, 조끼 포함 1.9 kg)」 일치 |
+| R18 | 달이(DAL-e) 배송: 2024-06-20 서울 성수 사무용 건물 서비스 소개, 커피 최대 16잔 또는 10 kg | 차 H-2 | https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-group-powers-up-robotic-services-at-smart-office-building-in-seoul-0000000784 | 일치("SEOUL, June 20, 2024" / "carry up to 16 cups of coffee" / 10 kg 문장은 도구가 요약으로 확인). 「지금도 운영 중인지」는 쓰지 않음(2024-06 기준). 인식 정확도 99.9% 는 회사 주장이라 쓰지 않음 |
+| R19 | (계획) 2024-06 발표: 충전 로봇(ACR)과 주차 로봇을 이어 「올해 3분기부터」 차를 충전 자리로 옮겨 충전하는 서비스를 하겠다고 함. 실제로 시작했는지는 확인 못 함 | 차 H-2 | 위 R18 | 일치("Starting in the third quarter of this year, the Parking Robot will work with" … ACR). 2023-03 ACR 공개 글은 「계속 개발하겠다」("We will continue developing the ACR for increased safety and more convenience.")까지만 → 화면에는 「2023년 공개, 계속 개발 중이라고 회사가 밝힘」, 상용 서비스 중이라고는 쓰지 않음 |
 
 ### 1-7. 전자·의료관 `more`
 | 값 id | 화면에 쓸 표현 | 사실 문서 | 출처 URL | 대조 결과 |
@@ -270,6 +291,28 @@
 | HMGICS 개관 날짜 | 인용에 날짜 없음 |
 | 아산 연보의 「1940」 연도 | 아도서비스 인수 문장의 연도 부분을 인용으로 확인 못 함 |
 | 정주영 별세 정확한 날(2001-03-21) | 서울신문 기사에 있으나 사실 문서 규칙(날은 쓰지 않음)에 따라 연도만 |
+
+### 5-2b. 2026-12-15 보충 대조에서 쓰지 않기로 한 값 (위 5-1·5-2 의 같은 이름 줄을 대체하는 최신 판정)
+| 값 | 판정 | 까닭 |
+|---|---|---|
+| 「LNG 약 600분의 1」(5-2 에 「쓰지 않음」으로 적힘) | **채택으로 바뀜** → S23 | 한국가스공사 페이지 문장 확인 |
+| 현대제철 고로 규모 5,250 ㎥·연 1,200만 톤(5-2 「못 엶」) | **채택으로 바뀜** → T14·T15 | 신문 두 곳 본문 확인(회사 공식 페이지에는 없음) |
+| H형강·철근 「생산량」·점유율 | 쓰지 않음 | 공식 페이지에 생산량 숫자 없음(「국내 최대 생산량」 같은 순위 문구는 홍보라 제외) |
+| 당진 고로 1·2호 정확한 가동일 | 쓰지 않음 | 회사 연혁은 2010-01-05 출선·2010-11-23 화입, 신문은 「2010년 4월 일관제철소 준공과 함께 가동」 — 「가동」 기준이 달라 T05 의 「첫 출선 / 화입」 표현만 |
+| 핫스탬핑 1.5 GPa 쪽 가열 온도 「50도 낮춘 공법」·평탄도 3 mm | 쓰지 않음 | 이번에 본문 다시 열지 않음(T06 의 「900도 이상」만) |
+| 전기로-고로 복합 「2030년까지 연 500만 톤 저탄소 제품」 | 쓰지 않음 | 이번에 본문 못 엶(검색 요약만) |
+| 스트레치 「시간당 600~1,000개」·2세대·배터리 | 쓰지 않음 | 공식 제품 페이지는 「hundreds」뿐, 숫자는 2차 기사·PDF |
+| 스팟 「탑재 14 kg」 | 쓰지 않음 | 공식 페이지 본문은 20.43 kg 뿐(R14). 14 kg 은 검색 요약이 전한 값으로 본문에 없음 |
+| 아틀라스 전동식 공개 「2024년 4월」 | 쓰지 않음 | 공식 블로그 페이지에 날짜가 없음(「This week」만). 은퇴 문장("we announced the retirement of our hydraulic Atlas and unveiled what comes next")은 확인했으나 연월 확인 못 함 → 「2026-01 CES 제품형」(R15)만 |
+| 아틀라스 키·무게 | R04 로 이미 채택 | 현대그룹 CES 글에는 키·무게 없고 56 DoF·50 kg 만 있음(R15) |
+| 엑스블 숄더 「판매 시작일」 | 쓰지 않음 | 정확한 날짜 문장 없음(R17 의 「2024-11 상용화 계획 발표」까지) |
+| 전기차 충전 로봇 「지금 판매/시범」 | 쓰지 않음 | 공식 페이지에 현재 운영 상태 문장 없음(R19 의 2023·2024 시점 표현까지) |
+| 주차 로봇 「성수에서 현재 운영」 | 쓰지 않음 | 도구 요약만, 본문 인용 확보 못 함(R13 의 기능 값만) |
+| 넥쏘 1세대 「2018년 3월 출시」·수소 6.33 kg·609 km | 월·주행 거리 쓰지 않음 | 2018 연도만 확인(C36), 6.33 kg 은 신형 보도자료가 비교로 적은 값(C35), 609 km 한국 인증 값은 이번 대조 안 함 |
+| 넥쏘 신형 「한국 인증 700 km 이상」 | 쓰지 않음 | 측정 기준 엇갈림 그대로(C35 는 유럽 모델 826 km 만) |
+| 울산 EV 전용공장 준공일 | 이미 C28 | 재대조 안 함 |
+| 「전기차 충전 약 18분」 최신 재확인 | 그대로 C22(2021 자료 기준) | 최신 연식 값은 못 찾음 |
+| 전자·의료관(M) 추가 | 추가 없음 | 지시대로 엘리베이터 로프식 원리는 값이 아니라 넣지 않음 |
 
 ### 5-3. PRD 7절·사실 문서가 「쓰지 않는다」고 한 것 (표에 넣지 않음)
 서산 유조선 이름·길이·유속, 방조제 전체 길이·간척 면적, 차관 금액, ECGD, 500원 일화의 정주영 대사, 일화 정확한 날짜, 회고록 수록 쪽수, 포니 첫 수출국 단정, 포니 출력 80 PS 외의 값, 판매 대수, 「5분 충전」·「어깨 부담 60% 감소」 같은 회사 성능 주장, 「세계 최초·최대」 문구, 유압→전동 교체의 까닭, 수소 환원 제철을 이미 하는 일처럼 쓰는 것, 정치·올림픽·방북·금강산·재판·노사.
