@@ -98,6 +98,68 @@
 - 「실패」도 시험이다: 터진 원인을 찾아 다음 기체를 고친다(빠르게 만들고 시험하며 고치는 개발 방식)는 점을 설명한다.
 - 계획: NASA 아르테미스 달 착륙선, 궤도에서 우주선끼리 추진제 옮기기(아직 안 함), 화성(2026년 2월에 달을 먼저 하기로 순서를 바꿈).
 
+## C-2. 화성 탐사 구상 (2026-12-15 조사)
+표시: **[확인됨]** 이미 이뤄졌거나 과학적으로 확정 / **[계획·목표]** 누가 언제 말했는지 / **[엇갈림]** 출처마다 다름. 2차 출처(기사·집계 사이트)로만 확인한 것은 「2차」로 적는다.
+
+### 1. 왜 화성인가
+- [확인됨] 2002년 스페이스X 설립. 머스크는 2001년 화성협회(Mars Society) 활동·기부, 2007년에 사람이 화성을 탐사·정착하게 하는 것을 개인 목표로 말함. (출처: https://en.wikipedia.org/wiki/SpaceX_Mars_colonization_program)
+- [계획·목표] 대표 발표: 2016-09 국제우주대회(IAC) 「행성 간 수송 시스템」 — 목표 약 100만 명, 우주선 1,000대, 화성 접근 시기(약 26개월)마다 발사, 비행 80~150일(평균 약 115일). 같은 출처. 이것은 2016년의 옛 구상이고 기체·숫자는 이후 스타십으로 바뀜.
+- [계획·목표] 「여러 행성에 사는 인류」라는 말은 머스크가 이유로 반복해 온 주장(문명의 안전망). 2026-02-08 머스크는 「문명의 미래를 지키는 것이 최우선」이라고 X에 씀. (https://www.nbcnews.com/science/space/spacex-prioritizes-moon-before-mars-musk-says-rcna258168)
+
+### 2. 스타십으로 가는 길
+- [확인됨] 지구 궤도 재보급 필요: 스타십이 지구 궤도에서 추진제를 가득 채워야 화성에 갈 수 있다는 것이 스페이스X 설명. **2026-12-15 현재 우주선끼리 추진제 옮기기는 아직 한 번도 하지 않음**(15차까지 없음, 16차는 2026-12-20 이후 발사 예정이며 옮기기 시험이 아님 — 2차: https://marsprogress.com/starship/mars-plan/ , https://en.wikipedia.org/wiki/Starship_flight_test_15). 3차 비행(2024-03)에서 한 우주선 안의 탱크 사이 옮기기만 시험(문서 C절).
+- [확인됨] 발사 시기 약 26개월마다: 지구·화성 회합 주기 약 780일(≈ 26개월, 과학 사실). 스페이스X도 「약 26개월마다」라 말함(IAC 2016). 화성 도착을 위해 에너지가 적게 드는 때만 열린다.
+- 비행 기간: [엇갈림] 2016 IAC 80~150일(평균 약 115일) / 스페이스X 최근 설명 「약 6개월」(2차: marsprogress). → 화면에는 「수개월(약 3~6개월)」 정도로 범위만, 정확한 숫자는 쓰지 않음.
+- 화성 대기 진입: [계획·목표] 스페이스X 가 밝힌 진입 속도 약 7.5 km/s, 지구 귀환보다 열 차폐 조건이 더 가혹할 것으로 예상(2차: marsprogress). 착륙은 낙하산 대신 엔진 역추진(스타십이 지구에서 하는 것과 비슷)이라는 설명은 흔하나 스페이스X 공식 문서를 못 열어 **엔진 착륙 세부는 화면에 쓰지 않음**. [확인됨] 화성에 실제 착륙한 스타십은 없음. 참고: 초음속 역추진 착륙은 NASA도 「아직 성숙이 필요」라고 연구 중(https://ntrs.nasa.gov/api/citations/20170008535/downloads/20170008535.pdf), 팰컨 9 1단 역추진은 2013년 첫 시험.
+
+### 3. 일정 (이뤄진 일 / 계획 구분)
+- [확인됨] 2026-12-15 현재 **화성으로 간 스타십은 없다.** 화성에 간 스타십 발사 날짜도 없다. 스타십은 2026-09-28(14차) 처음 궤도에 들었고, 2026-11-13~14(15차) 우주선이 궤도 비행 뒤 탑 포획(문서 C절).
+- [계획·목표, 지나감] 2024-09-07 스페이스X: 2026년 화성 접근 시기에 무인 스타십 5대, 성공하면 약 4년 안에 유인(위키백과 화성 식민 항목 요약). 2025-05-29 머스크: 2026 말 시기 준비 확률 약 50%, 궤도 재보급이 조건, 놓치면 2년 뒤(같은 출처). → **2026년 말 시기에는 발사하지 않았다.**
+- [확인됨] 2026-02-08 머스크(X): 스페이스X 가 당장은 달의 「스스로 자라는 도시」에 집중, 그것이 10년 안에 가능하다고 말함. 화성은 「약 5~7년 뒤 시작」(위키백과는 「5~7년 늦춤」으로 요약, NBC 는 「5~7년 안에 화성 도시 작업을 시작」 — **표현이 엇갈려 해석 단정 금지, 화면에는 「달을 먼저」 정도만**). 달 사이클 10일 vs 화성 약 26개월(2차: marsprogress). (https://www.nbcnews.com/science/space/spacex-prioritizes-moon-before-mars-musk-says-rcna258168)
+- [계획·목표] 2026-02 월스트리트저널 보도(NBC 인용): 투자자에게 달 먼저·화성은 나중, 무인 달 착륙 목표 2027-03. (보도, 스페이스X 공식 확인 못 함)
+- [계획·목표] 다음 시기: NASA 미션 설계 자료상 2028 말~2029 초(2차: marsprogress). 스페이스X 「화성 화물 비행은 2028년 이전 아님」(2차). **[엇갈림]** 일부 블로그는 2029, 2031~2033을 말함(저품질 출처, 쓰지 않음).
+- [계획·목표] 2026-12-07 머스크(진행자 인터뷰, 2차 보도): 무인 스타십 화성 착륙은 5~6년 안(약 2031~2032), 사람은 착륙 시스템을 증명한 뒤. → 일회성 인터뷰 발언, 2차 출처라 화면에 쓰려면 「머스크는 2026년 12월에 …고 말했어요」 형태로만.
+- 유인: 날짜 없음. 유인 스타십 비행 자체가 아직 없음. (스페이스X: 긴 우주 비행에 최대 약 100명 탑승 가능이라 설명 — 2차)
+- 과거 약속 비교용(2016 「2024년 출발 가능」, 2020-12 「약 6년 뒤 착륙 확신」)은 모두 실현되지 않음: 사실 나열만, 평가 금지.
+
+### 4. 화성에서 연료 만들기
+- [계획·목표] 랩터는 메탄+액체산소. 메탄은 화성에서 만들 수 있어 고름: 사바티에 반응 CO₂ + 4H₂ → CH₄ + 2H₂O (화학 사실, 약 300~400 ℃·촉매). 화성 대기는 CO₂ 95%라 재료가 있다. 물은 땅속 얼음을 캐서 전기분해(2H₂O → 2H₂ + O₂)하여 수소·산소를 얻고, 수소를 사바티에에 쓰고 산소는 산화제로 씀. 사바티에에서 나온 물도 다시 전기분해에 씀. (스페이스X 구상: 위키백과 항목 「메탄은 화성에서 사바티에로 만들 수 있어 선택」.) 화성에서 이 연료 공장은 아직 없다.
+- [확인됨] **MOXIE(NASA, 퍼서비어런스 탐사차 탑재)**: 2021년 화성 착륙 뒤 화성 대기의 CO₂에서 산소를 만드는 실험. 총 16회 가동, 2023-08-07 마지막(9.8 g), 총 **122 g**(작은 개 한 마리가 약 10시간 숨 쉴 양), 최고 시간당 약 12 g(목표의 2배), 순도 98% 이상. 2023-09 NASA 발표로 임무 종료. (https://www.jpl.nasa.gov/news/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/ — 검색 요약으로 확인, 본문은 못 열었음)
+- 구분: MOXIE 는 산소만, 메탄 생산은 화성에서 실증된 적 없음.
+
+### 5. 화성 기지·자급 도시 구상
+- [계획·목표] 2016 IAC 머스크: 약 100만 명, 우주선 1,000대 (같은 출처). 스페이스X 현재 설명: 자급 도시에 「100만 명 이상, 수백만 t 화물」, 기간 정해 두지 않음(2차: marsprogress).
+- [계획·목표] 2025-05-29 머스크: 2028/29 약 20회, 2030/31 약 100회, 2033까지 최대 500회 비행(위키백과 요약) — 2026-02 일정 변경 이후 유효하지 않음, 쓰지 않음. 2024-04 머스크 「자급 식민지 7~9년」도 같은 이유로 쓰지 않음.
+- 2016-10 머스크: 첫 유인 임무 약 12명이 연료 공장·전력 설비를 짓고 「기초 기지」 마련(위키백과).
+- [엇갈림] 2024 학술 연구(Scientific Reports)는 유인 스타십 화성 임무에 귀환 델타-v·순환 생명유지·자원 설비 문제를 지적(위키백과 요약; 위키백과가 Nature/Scientific Reports 로 표기가 엇갈림 → 화면에 쓰지 않음).
+
+### 6. 지구와 화성 비교 (NASA 행성 자료실 https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html , https://science.nasa.gov/mars/facts/)
+| 항목 | 화성 | 지구 |
+|---|---|---|
+| 태양에서 평균 거리 | 2억 2,796만 km (1.52 AU) | 1억 4,960만 km (1 AU) |
+| 지름 | 약 6,779 km | 약 12,742 km (화성은 약 절반) |
+| 중력(표면) | 3.73 m/s² | 9.82 m/s² → 약 38% |
+| 하루(태양일) | 24시간 39.6분 (1솔) | 24시간 |
+| 1년 | 687 지구일 (약 669.6솔) | 365.26일 |
+| 평균 기온 | 약 −59 ℃ (표면 약 +20 ℃ ~ −153 ℃) | 약 15 ℃ (NASA 표에 없어 쓰려면 별도 확인) |
+| 기압 | 평균 6.36 mb (4.0~8.7 mb 계절 변화) | 약 1,013 mb → 화성은 약 0.6% (지구 해수면의 1% 미만) |
+| 대기 | CO₂ 95.1%, N₂ 2.59%, Ar 1.94%, O₂ 0.16% | 질소 약 78%, 산소 약 21% (일반 상식, NASA 표에 없음) |
+| 위성 | 2개: 포보스, 데이모스 | 1개 |
+- 지구–화성 거리: 최소 약 5,460만 km ~ 최대 약 4억 140만 km (NASA 표).
+- 전파 지연(편도): 약 3~22분이 여러 출처 공통, NASA 문서는 최대 약 24분이라고도 함 **[엇갈림 → 「약 3~22분」으로 쓰되 정확한 최대는 화면에 쓰지 않음]**. 광속 계산: 5,460만 km ÷ 30만 km/s ≈ 3분, 4억 140만 km ÷ 30만 ≈ 22분(계산값). 퍼서비어런스 착륙 때 약 11분(2차).
+- 지구 기온·대기는 NASA 화성 표에 없으므로 비교는 화성 쪽 수치 중심.
+
+### 7. 어려움 (사실)
+- 방사선: NASA 화성 탐사차 큐리오시티의 방사선 측정기(RAD) 자료로 360일 왕복 우주선 안 은하 우주선 선량 약 662 mSv(2013 연구), 180일 비행 + 500일 체류 + 180일 귀환 기준 누적 약 1.01 Sv. 비행 중 하루 약 1.84 mSv, 화성 표면 약 0.64 mSv/일(2차 요약, https://www.jpl.nasa.gov/images/radiation-exposure-comparisons-with-mars-trip-calculation). 태양 폭풍은 더할 수 있음. 화성은 지구 같은 전 지구 자기장·두꺼운 대기가 없다. 지구 국제우주정거장 비교 수치는 못 확인해 쓰지 않음.
+- 긴 비행: 편도 수개월, 시기 26개월 간격 → 중간에 되돌아오기 어렵다. 화성 체류 후 귀환도 같은 시기를 기다려야 함.
+- 얇은 대기 착륙: 기압 지구의 1% 미만이라 낙하산만으로 무거운 짐을 못 내리면서도 진입 열은 크다. 진입에서 착륙까지 약 7분, 전파 지연 때문에 지구에서 조종 불가(자동 착륙). 지금까지 화성에 내린 최대급 탐사차는 퍼서비어런스급(약 1 t) — 사람용 수십~백 t 착륙은 한 번도 실증되지 않음(NASA 연구 요약; 구체 질량 숫자는 확인 못 함, 화면에 쓰지 않음).
+- 먼지 폭풍·추위: 화성 먼지 폭풍이 행성 전체를 덮을 수 있음(NASA 일반 사실; 구체 사례 수치는 이번에 확인 못 함 → 숫자 쓰지 않음). 기온 최저 약 −153 ℃.
+- 통신 지연 3~22분, 태양 뒤편에 가려 통신이 끊기는 시기가 있음(2차: ESA/NASA NTRS 자료 제목에서 확인, 기간은 쓰지 않음).
+
+### 화면 사용 시 주의
+- 「화성에 간 스타십은 아직 없다」「궤도 재보급은 아직 안 했다」는 2026-12-15 기준. 16차(2026-12-20 이후 예정) 뒤 상태 바뀔 수 있음.
+- 이미 이뤄진 일은 MOXIE(NASA), 스타십 궤도 진입·우주선 포획, 지구–화성 과학 수치뿐. 나머지는 모두 계획·목표.
+
 ## D. 스타링크
 - 지구 저궤도(고도 약 550 km)에 위성 **약 1만 1천 기**(2026년 3분기), 가입자 약 1,360만 명, 174개 나라·지역.
 - 정지궤도 위성(약 36,000 km)보다 훨씬 가까워 신호 지연이 짧다(수십 밀리초). 대신 위성 한 기가 금방 지나가므로 많이 띄워 차례로 이어받는다(핸드오버).
@@ -121,3 +183,216 @@
 - 인물·회사 평가(찬양·비난)는 쓰지 않는다. 사실과 원리만. 실패·사고·논란이 있는 항목(FSD 안전 논쟁 등)은 "운전자가 늘 지켜봐야 한다"처럼 안전 사실로만 적는다.
 - 회사 로고·상표 그림, 실제 사진, 인물 초상은 쓰지 않는다. 글자로 된 회사 이름과 직접 만든 3D 모델만 쓴다. 차·로켓은 실물의 특징(비례·구조)을 살리되 로고·엠블럼은 넣지 않는다.
 - 중학생 말투: 「~해요」체, 한 문장 40자 안팎, 전문 용어는 처음 나올 때 풀이.
+
+## F. 연표 사건별 — 그때의 통념과 달랐던 점 (2026-12-15 조사)
+표시: **[확인됨]** 출처에서 직접 확인 / **[확인됨(요약)]** 검색 결과 요약으로만 확인, 본문은 열지 못함(화면에 쓰기 전 본문 확인) / **[해석]** 당시 그런 시각이 있었다는 근거를 못 찾았거나 글쓴이의 정리 / **[엇갈림]** 출처마다 다름.
+쓰는 법: 연표 사건 14개(lobbyData.ts 순서)마다 ①그때 흔한 생각 ②이 사업이 택한 다른 생각·방법 ③달라진 것(확인된 결과) ④함께 알아야 할 것. 평가·칭찬·비난 말은 쓰지 않는다. 숫자는 이 절 또는 위 A~E절에 출처가 있는 것만.
+
+### F-1. 1995 Zip2 창업
+- ① 흔한 생각: [해석] 1995년에는 신문·가게가 인터넷에 정보를 올리는 일이 아직 드물었다는 정리. 당시 발언·보도 근거는 못 찾음.
+- ② 다른 방법: [확인됨(요약)] 지도·안내 정보 소프트웨어를 만들어 신문사 등에 제공하는 회사(Zip2). https://en.wikipedia.org/wiki/Zip2
+- ③ 결과: [확인됨(요약)] 1999년 컴팩이 인수. 금액 [엇갈림] 약 3억 500만 달러(위키백과) / 3억 700만 달러(1999 거래 요약). 머스크 몫 약 2,200만 달러(위키백과). https://www.internetnews.com/it-management/compaq-acquires-zip2
+- ④ 함께 알아야 할 것: [확인됨(요약)] 공동 창업자는 일론 머스크, 킴벌 머스크(동생), 그레그 쿠리. 처음 이름은 Global Link Information Network. 설립일은 1995-11-06 또는 11-09로 출처마다 다름 → 「1995년」만 쓴다. https://en.wikipedia.org/wiki/Zip2
+
+### F-2. 1999 X.com 창업 (뒤에 페이팔)
+- ① 흔한 생각: [해석] 온라인에서 돈을 주고받는 일이 낯설었다는 정리. 당시 발언 근거는 못 찾음.
+- ② 다른 방법: [확인됨(요약)] X.com 은 1999-03 머스크·해리스 프리커·크리스토퍼 페인·에드 호가 세운 **온라인 은행**(금융 서비스)이었고, 결제 서비스를 만든 것은 막스 레브친·피터 틸·루크 노섹·켄 하웨리·유 판의 회사 **콘피니티**(1998-12 설립)였다. 2000-03-30 두 회사가 합쳐졌다(페이팔 S-1 신고서). https://en.wikipedia.org/wiki/Confinity , https://www.sec.gov/Archives/edgar/data/0001103415/000091205702003491/a2060419zs-1a.htm
+- ③ 결과: [확인됨(요약)] 합친 회사가 페이팔이 됨. 2002-07 이베이가 주식 맞교환으로 인수 발표(금액 [엇갈림] 약 15억 달러 다수 / 13억 달러 일부). https://en.wikipedia.org/wiki/Timeline_of_PayPal
+- ④ 함께 알아야 할 것: [확인됨(요약)] 머스크는 합병 뒤 CEO 였다가 2000-09 이사회가 피터 틸로 바꿈. **연표 문구 「X.com… 온라인 결제 회사」는 X.com 이 처음엔 온라인 은행이었다는 점과 어긋남** → 「온라인 금융 회사」 정도가 안전. 「혼자 한 것」으로 쓰지 말 것.
+
+### F-3. 2002 스페이스X 설립
+- ① 흔한 생각: [해석] 우주 발사는 정부·큰 방산 회사의 일이라는 시각. 근거 못 찾음.
+- ② 다른 방법: [확인됨] 설립 이유로 머스크가 든 것은 「인류가 여러 행성에 사는 것」(2012 60 Minutes: "It is important that humanity become a multi-planet species." 이것이 "really why I started SpaceX"라고 말함). https://www.cbsnews.com/news/spacex-elon-musk-founder-60-minutes-interview 또 2001년 화성협회 활동·기부(문서 C-2절).
+- ③ 결과: 문서 C절 연표 참고(팰컨 1 2008, 팰컨 9 2010, 드래건 2012, 크루 드래건 2020 …).
+- ④ 함께 알아야 할 것: **연표 문구 「다시 쓰는 로켓을 만들려고 세웠어요」는 설립 때 이유로 확인하지 못했다.** 첫 로켓 팰컨 1 은 한 번 쓰는 로켓이었고, 1단 재사용은 2015·2017년에 이뤄짐 → [해석 주의] 「더 값싸게 우주에 가려고」 정도로 줄이거나 근거 확인 뒤 사용.
+
+### F-4. 2004 테슬라 투자 (2008 CEO)
+- ① 흔한 생각: [확인됨] 머스크 자신의 말: 전기차는 「못생기고 느리고 지루하다」는 생각(2014 60 Minutes에서 테슬라를 이 생각에 도전하려 했다고 설명; 요약). 당시 업계 시각: GM 은 자사 전기차 EV1 을 2003년 단종(요약), 업계 임원 밥 루츠는 이후에도 테슬라가 어려울 것이라 여러 번 말함(2016 「손해 보는 사업」 등; 2004년 당시 발언은 아님 → [해석]). https://www.cbsnews.com/news/tesla-and-spacex-elon-musks-industrial-empire , https://insideevs.com/news/368417/tesla-elon-musk-prevail-despite-lutz-predictions/
+- ② 다른 방법: [확인됨(요약)] 먼저 비싼 스포츠카(로드스터, 2008, 리튬이온 전지)로 시작해 더 큰 차로 넓혀 감. 로드스터 판매 [엇갈림] 약 2,250대 / 2,400대 넘게(출처마다 다름 → 숫자 쓰지 않음). https://en.wikipedia.org/wiki/Tesla_Roadster_(2008)
+- ③ 결과: [확인됨] 모델 S 는 2012-06 인도 시작, 2012-11-12 모터 트렌드 2013 올해의 차(만장일치, 전기차 최초). https://ir.tesla.com/press-release/tesla-model-s-wins-one-automotive-industrys-highest-honors-motor , https://www.scientificamerican.com/blog/observations/tesla-triumphs-electric-car-bests-the-rest/ 모델 S 는 2026-04 생산 종료(문서 B절). 충전망 슈퍼차저는 2012년 시작했으나 **초기 개수는 출처에서 확인 못 함 → 숫자 쓰지 않음**. 현재 최대 250 kW(문서 B절).
+- ④ 함께 알아야 할 것: [확인됨(요약)] **테슬라 창업자는 마틴 에버하드·마크 타페닝**(2003 설립; 출처에 따라 2003-04 또는 07 [엇갈림]). 머스크는 2004년 시리즈 A 투자를 주도(약 650만 달러 중 약 635만 달러라는 설과 750만 달러 설 [엇갈림])하고 회장이 됨. 2009 합의로 공동 창업자 5명(에버하드·타페닝·와이트·스트라우벨·머스크)으로 인정. 머스크는 2008년 CEO. 머스크: 「성공할 거라 생각 안 했고 아마 실패할 거라 생각했다」(2014 60 Minutes). https://spectrum.ieee.org/elon-musk-tesla , https://www.greencarreports.com/news/1131215_tesla-existed-before-elon-musk-founders-on-how-they-pitched-the-idea , https://en.wikipedia.org/wiki/Martin_Eberhard 논란: FSD 는 운전자가 지켜봐야 하는 2단계로 분류(문서 A절).
+
+### F-5. 2008 팰컨 1 궤도 도달
+- ① 흔한 생각: [해석] 신생 민간 회사가 로켓을 궤도에 올리기는 어렵다는 시각. 근거는 못 찾았으나 이전 시도 3번이 모두 실패한 것이 사실.
+- ② 다른 방법: [확인됨(요약)] 실패 3번(2006~2008-08) 뒤 같은 기체를 고쳐 네 번째에 성공. 2008-09-28 발사, 모형 위성(RatSat)을 실음. https://en.wikipedia.org/wiki/Falcon_1 , https://spaceflightnow.com/falcon/004/
+- ③ 결과: [확인됨] 민간이 개발한 액체연료 로켓 최초의 궤도 도달(위키백과: 앞서 민간 개발 궤도 로켓은 컨테스토가 1982, 페가수스 1990 — 이들은 고체연료). 머스크: 「네 번째 실패는 완전히 끝이었을 것」(2014 60 Minutes). 뒤이어 NASA 계약(요약). https://www.cbsnews.com/news/tesla-and-spacex-elon-musks-industrial-empire
+- ④ 함께 알아야 할 것: [확인됨(요약)] 처음 두 번의 발사는 미 국방부(DARPA 연계 사업)가 샀음. 2008년은 머스크가 「내 인생 최악의 해」라 부른 해(2014 60 Minutes 방송 보도 https://www.cbsnews.com/amp/news/billionaire-elon-musk-on-2008-the-worst-year-of-my-life).
+
+### F-6. 2013 하이퍼루프 구상
+- ① 흔한 생각: [해석] 도시 사이는 고속철도·비행기로 간다는 생각. 근거 못 찾음.
+- ② 다른 방법: [확인됨(요약)] 2013년 머스크가 백서로 발표한 구상(공기를 거의 뺀 관 속 이동). 발표 일(2013-08)은 이번에 본문 확인 못 함. AP 보도: 하이퍼루프 원 회사는 백서 1년 뒤인 2014년 설립. https://fortune.com/2023/12/21/hyperloop-one-shut-down-richard-branson-dp-world-transportation/
+- ③ 결과: [확인됨] 구상 단계. **하이퍼루프 원(다른 회사)은 4억 5천만 달러 넘게 모았으나 계약을 못 따고 2023-12-31 영업 중단**(블룸버그·포천). 머스크 회사가 하이퍼루프 노선을 지었다는 근거는 못 찾음. https://www.bloomberg.com/news/articles/2023-12-21/hyperloop-one-to-shut-down-after-raising-millions-to-reinvent-transit
+- ④ 함께 알아야 할 것: 관 속 이동 아이디어(진공 열차)는 이전부터 있었다는 점은 이번에 출처를 못 찾음 → 쓰려면 별도 확인. 「아직 구상」 표현 유지.
+
+### F-7. 2015 1단 로켓 첫 착륙
+- ① 흔한 생각: [확인됨(요약)] 2014년 NASA 관계자 던바커는 재사용의 안전한 착륙이 아니라 **재정비 경제성**을 걱정했고 「업계 대부분은 포기했다」고 말함. 같은 해 위성 업계 토론에서 재사용에 관심 둔 사람이 적었음. 프랑스 CNES 는 1단 재사용으로 약 10% 절감 정도로 추산(조건부). https://aviationweek.com/defense-space/space/nasa-cnes-warn-spacex-challenges-flying-reusable-falcon-9-rocket , https://thespacereview.com/article/2476/1 , https://spacenews.com/?p=59437
+- ② 다른 방법: [확인됨] 올라간 1단이 스스로 방향을 돌려 엔진을 다시 켜 땅에 섬(문서 C절 순서 ①~⑧). 머스크: 「부분 재사용은 도움이 안 된다」(요약).
+- ③ 결과: [확인됨] 2015-12-21 오브컴 위성 11기를 올린 팰컨 9 의 1단이 발사장에서 약 9 km 떨어진 착륙장 1에 착륙. 궤도급 로켓 1단 첫 회수. https://www.space.com/31420-spacex-rocket-landing-success.html , https://www.patrick.spaceforce.mil/News/Article-Display/Article/732882/45th-space-wing-successfully-launches-orbcomm-historically-lands-first-stage-bo/ 2017-03-30 이미 쓴 1단(B1021, 2016-04 첫 비행)을 다시 날려 SES-10 위성 발사(궤도급 1단 첫 재사용). https://www.cbsnews.com/news/spacex-launches-comsat-in-historic-flight-with-used-booster 2026-12 기준 누적 착륙 670회, 최다 37회 비행(문서 C절).
+- ④ 함께 알아야 할 것: **블루 오리진의 뉴 셰퍼드가 2015-11-23, 우주 경계(약 100.5 km)까지 갔다가 수직 착륙**했다(우주 문턱까지만 가는 비행, 궤도 속도는 아님). https://www.blueorigin.com/fr-FR/news/blue-origin-makes-historic-rocket-landing 스페이스X는 앞서 착륙 시도가 여러 번 실패(2015-01 무인선 착륙 실패 등)했고 2015-06 CRS-7 발사 실패 뒤 복귀 비행에서 착륙에 성공. https://fortune.com/2015/01/27/spacex-reusable-rocket-failure/ 재사용으로 고객이 받은 할인 금액은 공개되지 않음(SES-10). 비용이 실제로 얼마나 줄었는지는 출처마다 다르다 → 숫자 쓰지 않음. https://www.space.com/32688-spacex-reusable-rockets-real-cost-savings.html
+
+### F-8. 2016 뉴럴링크·보링 컴퍼니
+**뉴럴링크 (2016 설립 — 설립 근거는 문서 E절)**
+- ① 흔한 생각: [해석] 뇌에 장치를 심는 연구는 대학·병원 연구팀의 일이라는 시각. **뇌-컴퓨터 연결 연구가 이전에 있었다는 점은 이번 조사에서 출처를 못 찾음(추가 확인 필요).**
+- ② 다른 방법: [확인됨] N1 장치: 가는 실 64가닥·전극 1,024개, 수술 로봇이 심음(문서 E절, 뉴럴링크 블로그). https://neuralink.com/blog/prime-study-progress-update
+- ③ 결과: F-11 참고.
+**보링 컴퍼니**
+- ① 흔한 생각: [해석] 지하 터널은 비싸고 느리게 판다는 시각. 근거 못 찾음.
+- ② 다른 방법: 굴착기 「프루프록」, 테슬라 차가 터널을 달림(문서 E절).
+- ③ 결과: [확인됨] 베이거스 루프 운영 약 6 km(문서 E절).
+- ④ 함께 알아야 할 것: [확인됨(요약)] 라스베이거스 컨벤션 센터 루프는 처음 **자율주행 차 60대 이상으로 시간당 4,400명**을 목표로 했으나, 사람이 운전하는 11대만 승인받았고 속도 제한·충돌 방지 장치 사용 금지가 붙었음(테크크런치 2020). 운영 초기 자료는 목표보다 느렸음(2021). 대중교통 전문가 재럿 워커는 「필요한 용량보다 훨씬 작다」고 비판. https://techcrunch.com/2020/10/16/elon-musks-las-vegas-loop-might-only-carry-a-fraction-of-the-passengers-it-promised/embed , https://techcrunch.com/2021/11/12/early-data-from-elon-musks-las-vegas-loop-shows-a-slower-yet-popular-service/ , https://humantransit.org/2025/01/las-vegas-a-ride-on-elons-vegas-loop.html 2016년 설립 사실·머스크 발언은 이번에 출처를 열지 못함 → 연표 문구는 문서 E절 근거로만.
+
+### F-9. 2022 트위터 인수 (2023 X 로 개명)
+- ① 흔한 생각: [해석] 소셜 미디어 운영 방식을 회사 안팎 사람들이 정한다는 시각. 근거 못 찾음 — 이 사건은 「통념」 대신 **무엇이 바뀌었나**만 쓴다.
+- ② 다른 방법·바뀐 점(보도): [확인됨(요약)] 약 440억 달러 인수. 마감일 [엇갈림] 2022-10-27(보스턴 글로브) / 10-28(위키백과, 법원이 정한 기한) → 「10월」만. 인수 직후 감원이 이어졌고, 일부 큰 광고주가 광고를 멈췄고(이후 보고서: 최대 광고주 다수가 중단), 정지됐던 계정을 되살림. 2023-07 서비스 이름을 X 로, 2024-05-17 주소를 x.com 으로 바꿈. https://www.bostonglobe.com/2022/10/27/business/elon-musk-completes-44-billion-deal-own-twitter/ , https://en.wikipedia.org/wiki/Twitter_under_Elon_Musk , https://www.cbsnews.com/news/elon-musk-confirms-twitters-transformation-complete-its-now-x-com
+- ③ 결과: 이용자·수익의 확인된 숫자는 못 찾음 → 쓰지 않음. 2025년 xAI 와 합쳐지고 2026-02 스페이스X 에 합병(문서 E절).
+- ④ 함께 알아야 할 것: **논란이 큰 사건.** 광고 감소 원인에 대해 머스크는 광고주에 대한 단체의 압력이라 주장(ADL 지목), 비판자는 운영·내용 관리 변화를 이유로 봄 → [엇갈림]. 화면에는 「인수 뒤 직원 수·광고·규칙이 크게 바뀌었고 평가가 엇갈려요」 정도의 사실만.
+
+### F-10. 2023 xAI 설립
+- ① 흔한 생각: [해석] AI 챗봇은 이미 여러 회사가 만들고 있었다는 정리. 근거 못 찾음.
+- ② 다른 방법: [확인됨] 챗봇 「그록」을 X 와 연결해 제공(문서 E절, 콜로서스 데이터센터). **설립 시점(2023-07)은 이번 검색에서 출처를 열지 못함 → 연표의 「2023」은 문서 E절 근거로 유지, 월은 쓰지 않음.**
+- ③ 결과: [확인됨] 2025년 X 와 합침, 2026-02 스페이스X 에 합병(문서 C·E절).
+- ④ 함께 알아야 할 것: [확인됨] **그록 논란**: 2025-05 근거 없이 특정 주장을 반복(xAI 는 「승인 안 된 수정」이라 설명), 2025-07 차별적 글을 올려 xAI 가 사과하고 잠시 중단. 머스크: 「그록이 사용자 요구에 너무 순응했다」. https://www.npr.org/2025/07/09/nx-s1-5462609/grok-elon-musk- , https://techcrunch.com/2025/07/12/xai-and-grok-apologize-for-horrific-behavior , https://www.pbs.org/newshour/politics/why-does-the-ai-powered-chatbot-grok-post-false-offensive-things-on-x 오픈AI 와의 관계(머스크 공동 창업·이탈·소송)는 이번에 출처를 못 열었음 → 쓰지 않음.
+
+### F-11. 2024 뉴럴링크 첫 사람 이식
+- ① 흔한 생각: [해석] 사람 뇌에 전선 있는 장치를 심는 일은 안전·윤리 문제로 매우 조심해야 한다는 시각. 근거 못 찾음.
+- ② 다른 방법: [확인됨] FDA 승인 2023-05, 참가자 모집 2023-09, 임상 이름 PRIME(정밀 로봇 이식 뇌-컴퓨터 연결). https://neuralink.com/blog/prime-study-progress-update
+- ③ 결과: [확인됨] 2024-01 미국 피닉스 배로 신경학 연구소에서 노랜드 아르보(사지마비)에게 이식, 생각으로 커서 조작. 컴퓨터 커서 속도 기록 4.6 BPS(뉴럴링크 발표). https://www.npr.org/2024/01/30/1227850900/elon-musk-neuralink-implant-clinical-trial , https://www.fortune.com/2024/03/21/elon-musk-neuralink-first-patient-noland-arbaugh 2025년에 영국(GB-PRIME)·마이애미로 확대(요약).
+- ④ 함께 알아야 할 것: 같은 기술이 연구용으로 이전에도 있었는지는 이번에 출처 확인 못 함. **연표 문구 「처음으로 사람의 뇌에 장치를 심었어요」는 「다른 팀의 뇌 이식 장치도 이전에 없었다」는 뜻으로 읽힐 수 있음 → 「뉴럴링크가 처음으로 사람에게 이식했어요」로 고치는 것이 안전.** 한 매체는 「뉴럴링크가 동료 평가 논문을 아직 내지 않았다」고 지적(요약, 날짜 미확인 → [엇갈림]).
+
+### F-12. 2026 옵티머스 초기 생산
+- ① 흔한 생각: [해석] 사람 모양 로봇은 비싸고 쓰임이 한정됐다는 시각. 근거 못 찾음. **다른 회사의 휴머노이드(보스턴 다이내믹스 아틀라스, 혼다 아시모, 어질리티 로보틱스 등)는 이번 조사에서 출처를 못 열었음 → 「최초」 표현 금지.**
+- ② 다른 방법: [확인됨] 테슬라 차와 같은 카메라+신경망 방식(문서 E절).
+- ③ 결과: [확인됨] 2026년 프리몬트 초기 생산(문서 E절). 후속 보도(더 인포메이션 단일 보도, 2차)는 「주당 수백 대 생산, 2026년 말 주 1,000대 넘게 목표」라고 하나 독립 확인 못 함 → [엇갈림] 숫자 쓰지 않음.
+- ④ 함께 알아야 할 것: [확인됨(요약)] 2025년 계획은 5,000대 이상 → 2,000대로 낮춤, 손·팔뚝 설계 문제와 희토류 자석 수출 허가 문제로 지연, 로봇 개발 책임자 밀란 코바츠 2025-06 퇴사(요약). https://www.trendforce.com/news/2025/10/10/news-tesla-reportedly-scales-back-optimus-production-as-hand-design-issues-stall-assembly/ , https://www.techspot.com/news/109781-tesla-temporarily-halts-mass-production-optimus-robots-citing.html , https://thenextweb.com/news/tesla-optimus-production-hands-suppliers 손 자유도 22개는 머스크 발언(보도)임을 밝혀 쓸 것.
+
+### F-13. 2026 스타링크 약 1만 1천 기
+- ① 흔한 생각: [확인됨(요약)] 저궤도에 위성을 많이 띄우는 사업은 앞서 실패했다는 시각이 있었다. 이리듐은 서비스 시작 9개월 뒤인 1999-08-13 파산 신청(뒤에 살아남아 위성 교체), 텔레디식은 2002년 사업 접음. 이 실패가 다른 위성군 계획을 위축시켰다(요약). https://scanalyst.fourmilab.ch/t/communications-satellites-part-7-iridium-and-globalstar-false-dawn-of-global-satellite-constellations/4140 , https://www.telecomtv.com/content/satellite/spacex-is-rekindling-memories-of-iridium-and-the-multi-billion-dollar-leo-race-to-oblivion-16402/amp/ 인터넷 위성은 정지궤도(약 36,000 km)가 흔한 방식이었음(문서 D절).
+- ② 다른 방법: [확인됨] 가까운 저궤도(약 550 km)에 수많은 위성, 레이저 통신, 위상 배열 안테나(문서 D절). 로켓을 스스로 만들어 발사 값을 낮춘다는 점이 이전 시도와 다름 → [해석].
+- ③ 결과: [확인됨] 첫 시험 위성 2018-02, 운영 위성 60기 첫 발사 2019-05(요약), 2026 3분기 약 1만 1천 기·가입자 약 1,360만 명(문서 D절). 지연 시간 수십 ms(문서 D절). 머스크 측 「20 ms 이하」는 회사 주장이므로 쓰지 않음. https://en.wikipedia.org/wiki/Starlink , https://www.airspacemag.com/space/spacex-wants-wire-world-180975837/
+- ④ 함께 알아야 할 것: [확인됨] 천문학자·국제천문연맹(IAU)·영국 왕립천문학회가 위성 밝기가 관측을 방해한다고 우려, 스페이스X 는 햇빛 가리개 등으로 바꿨으나 천문학계는 아직 부족하다고 평가. 다른 회사(원웹: 한 번 파산해 영국 정부가 인수, 아마존 카이퍼 약 3,000기 계획)도 비슷한 사업. https://www.scientificamerican.com/article/spacexs-dark-satellites-are-still-too-bright-for-astronomers/ , https://www.astronomy.com/space-exploration/global-astronomy-groups-say-theyre-concerned-about-spacexs-starlink-satellites/ , https://www.smithsonianmag.com/smart-news/astronomers-worry-new-constellation-satellites-could-impact-night-sky-180972312/ 수명 다한 위성은 대기에서 태움(문서 D절).
+
+### F-14. 2026 스타십 우주선 첫 포획
+- ① 흔한 생각: [해석] 로켓·우주선은 착륙 다리로 내린다(팰컨 9 도 다리 사용). 당시 발언 근거는 못 찾음.
+- ② 다른 방법: [확인됨] 발사탑 「메카질라」의 젓가락 팔이 붙잡음 → 다리 무게를 없애고 곧바로 발사대에 다시 올림(문서 C절).
+- ③ 결과: [확인됨] 부스터 첫 포획 2024-10-13(5차), 우주선 첫 포획 2026-11-13(15차, 약 22.5시간 비행). 문서 C절 표.
+- ④ 함께 알아야 할 것: [확인됨] 1~15차 중 성공 10·실패 5(위키백과 집계). 15차에서 부스터는 포획 취소 후 바다 착수. 우주선끼리 추진제 옮기기, 달 착륙선, 화성은 아직 안 이뤄진 계획(문서 C·C-2절). 16차는 2026-12-20 이후 예정.
+
+### F절 요약: 연표 문구 확인 필요 항목
+1. 1999 「X.com… 온라인 결제 회사」 → 처음엔 온라인 은행(F-2).
+2. 2002 「다시 쓰는 로켓을 만들려고」 → 설립 때 이유로 확인 못 함(F-3).
+3. 2024 「처음으로 사람의 뇌에 장치를」 → 「뉴럴링크가 처음으로 사람에게」로(F-11).
+4. 2022 트위터 → 마감일 10-27/28 [엇갈림], 「10월」만.
+5. [해석]으로만 남은 「그때 흔한 생각」: Zip2, X.com, 스페이스X 설립, 팰컨 1, 하이퍼루프, 뉴럴링크, 보링, 트위터, xAI, 사람 이식, 옵티머스, 스타십 포획(근거가 확인된 것은 테슬라·1단 착륙·스타링크뿐).
+
+## G. 머스크가 한 말 (출처 확인된 것) (2026-12-15 조사)
+표시: **[1차 확인]** 방송·영상 대본·본인 말을 직접 옮긴 기사 본문에서 문장을 확인 / **[2차 인용만]** 다른 글이 인용했을 뿐 원본 영상·대본을 못 열었음 / **[출처 불명 — 쓰지 않음]**.
+한계: 아래 [1차 확인]은 이번에 본문을 연 CBS 대본, APS 뉴스, 엘론 머스크 아카이브(영상 전사), TED 2017 대본 2곳(엔터프레너·일렉트렉; TED 공식 대본 쪽은 열리지 않음)에서 확인한 것. 영상 직접 시청은 하지 못함. 화면에 쓰기 전 영상 대조를 권장.
+번역 초안은 중학생 말(「~해요」)로, 뜻을 바꾸지 않게 썼다. 화면 문장은 이 번역 외에는 쓰지 않는다. ★ = 화면용 추천.
+
+### G-1 후보 15개
+
+1. ★ **중요하면 시도** — "If something's important enough you should try. Even if you -- the probable outcome is failure."
+ - 언제·어디서: 2014-03-30 방송, CBS 「60 Minutes」 스콧 펠리 인터뷰 「Fast Cars and Rocket Ships」(테슬라가 성공할 거라 생각 안 했는데 왜 했냐는 질문의 답).
+ - 출처: https://www.cbsnews.com/news/tesla-and-spacex-elon-musks-industrial-empire
+ - 번역: 「중요한 일이라면 해 봐야 해요. 실패할 가능성이 더 높더라도요.」
+ - 수준: [1차 확인] (방송 대본). 말을 더듬은 부분(「--」)이 있어 화면에는 번역만. 인터넷에 도는 「odds are not in your favor」 문장은 다른 표현이므로 이것과 섞지 말 것.
+
+2. ★ **실패를 예상했다** — "I didn't really think Tesla would be successful. I thought we would most likely fail."
+ - 언제·어디서: 위와 같음(2014-03-30, 60 Minutes).
+ - 출처: 같은 CBS 대본.
+ - 번역: 「테슬라가 성공하리라고는 별로 생각하지 않았어요. 아마 실패할 거라고 생각했어요.」
+ - 수준: [1차 확인]. 앞뒤 사정(2008~)과 같이 써야 오해가 없음.
+
+3. ★ **한 번 더 실패했다면 끝** — "A fourth failure would have been absolutely game over."
+ - 언제·어디서: 위와 같음(2008년 팰컨 1 세 번 실패 뒤를 묻는 질문의 답).
+ - 출처: 같은 CBS 대본.
+ - 번역: 「네 번째도 실패했다면 완전히 끝이었을 거예요.」
+ - 수준: [1차 확인]. 팰컨 1 연표 칸과 맞음.
+
+4. ★ **여러 행성에 사는 이유** — "It is important that humanity become a multi-planet species."
+ - 언제·어디서: 2012년 CBS 「60 Minutes」 스페이스X 편 인터뷰(스콧 펠리). 인용 기사 날짜 2020-05-30.
+ - 출처: https://www.cbsnews.com/news/spacex-elon-musk-founder-60-minutes-interview
+ - 번역: 「인류가 여러 행성에 사는 종이 되는 것은 중요해요.」
+ - 수준: [1차 확인](CBS 자체 기사가 2012 방송 말을 직접 인용; 2012 방송 대본 자체는 못 엶). 주장이므로 「머스크는 ~라고 말했어요」 형태로.
+
+5. **확률이 낮다는 인정** — "I would have to be insane if I thought the odds were in my favor."
+ - 언제·어디서: 위와 같은 2012 60 Minutes(로켓 경험 없이 시작한 것에 관해).
+ - 출처: 같은 CBS 기사.
+ - 번역: 「제게 유리한 확률이라고 생각한다면 제정신이 아닐 거예요.」
+ - 수준: [1차 확인](CBS 기사 인용). 「insane」 단어가 학생 화면에 부적절할 수 있어 추천 제외.
+
+6. ★ **화성에 가는 날을 기대** — "I'd love to have SpaceX be the company that brings humanity to Mars and I hope I see it while I'm still alive."
+ - 언제·어디서: 2014-03-30 CBS 60 Minutes.
+ - 출처: 같은 CBS 대본.
+ - 번역: 「스페이스X가 인류를 화성에 데려가는 회사가 되면 좋겠어요. 그 모습을 살아서 보고 싶어요.」
+ - 수준: [1차 확인]. 소망의 말이며 계획이 이뤄졌다는 뜻이 아님(C-2절: 화성에 간 스타십은 아직 없음).
+
+7. ★ **기대할 만한 미래** — "I think it's important to have a future that is inspiring and appealing."
+ - 언제·어디서: 2017-04 TED2017(캐나다 밴쿠버), 크리스 앤더슨과의 대담 「The future we're building -- and boring」.
+ - 출처: https://www.ted.com/talks/elon_musk_the_future_we_re_building_and_boring/transcript (공식 대본 못 열림) / 대본 확인: https://www.entrepreneur.com/article/293752 , https://electrek.co/2017/05/01/elon-musk-on-boring-company-semi-truck-mars-ted-talk-transcript/
+ - 번역: 「마음을 끌고 설레게 하는 미래를 갖는 것이 중요하다고 생각해요.」
+ - 수준: [1차 확인](두 대본 일치, 영상 대조 필요).
+
+8. ★ **아침에 일어날 까닭** — "I just think there have to be reasons that you get up in the morning and you want to live."
+ - 언제·어디서: TED2017 같은 대담. (엔터프레너 대본은 「think there have to be」, 일렉트렉은 「think that there have to be」 — 한 단어 표기 차이.)
+ - 출처: 위 두 대본.
+ - 번역: 「아침에 일어나서 살고 싶어지는 까닭이 있어야 한다고 생각해요.」
+ - 수준: [1차 확인](대본 2곳, 표기 한 단어 차이). 「want to live」 때문에 학교에서 민감할 수 있음 → 번역에서 「살고 싶다」를 「힘이 난다」로 바꾸면 뜻이 달라지므로 그대로 쓸지 선생님이 판단.
+
+9. ★ **물리처럼 처음부터 생각하기** — "First principles is kind of a physics way of looking at the world."
+ - 언제·어디서: 2012-09-08 공개, 케빈 로즈 「Foundation」 인터뷰 영상(캘리포니아).
+ - 출처: https://elonmuskarchive.org/video/foundation-kevin-rose-2012-09-08 (영상 전사본). 같은 영상의 뒷말 「you kind of boil things down to the most fundamental truths」(전사본 조각).
+ - 번역: 「제1원리는 물리학 식으로 세상을 보는 방법이에요. 가장 기본적인 사실까지 줄여서 거기서부터 생각하는 거예요.」
+ - 수준: [1차 확인](전사본, 앞 문장은 단편 인용 「But first principles is kind of a physics way…」). 「and then reason up from there」은 2차 SNS 인용만 확인 → 번역의 「거기서부터 생각」은 [2차] 부분임을 알 것.
+
+10. ★ **비유로 생각하지 말기** — "So the normal way that we conduct our lives is we, we reason by analogy."
+ - 언제·어디서: 위 Foundation 인터뷰(2012). 전사본 말더듬 「we, we」.
+ - 출처: 같은 전사본.
+ - 번역: 「우리가 보통 살아가는 방식은 비슷한 것에 빗대어 생각하는 거예요.」
+ - 수준: [1차 확인](전사본, 영상 대조 필요). 9번과 짝으로.
+
+11. ★ **재료값부터 따져 보기** — "What is the spot market value of the material constituents?"
+ - 언제·어디서: 위 Foundation 인터뷰(배터리 값이 비싸다는 통념을 따져 보는 예). 같은 영상에서 「$600」, 「$80 per kilowatt hour」 숫자가 나오나 전사본이 조각나 있어 **숫자는 쓰지 않음**.
+ - 출처: 같은 전사본.
+ - 번역: 「그 재료들을 시장에서 사면 값이 얼마일까요?」
+ - 수준: [1차 확인](전사본 조각). 앞뒤 문맥(배터리 예)을 같이 설명해야 뜻이 통함.
+
+12. ★ **물리를 배우라** — "study physics and learn how to reason from first principles rather than reason by analogy"
+ - 언제·어디서: 2013-10-01 APS 뉴스(미국물리학회) 알레인 레빈 기사 「Profiles in Versatility」의 머스크 인터뷰 중, 머스크가 사람들에게 한 조언으로 인용된 말.
+ - 출처: https://www.aps.org/apsnews/2013/10/profiles-in-versatility
+ - 번역: 「물리학을 공부하고, 비유가 아니라 가장 기본 원리에서부터 생각하는 법을 배우세요.」
+ - 수준: [1차 확인](인터뷰어 기사에서 직접 인용). 같은 인터뷰에서 「일상을 늘 이렇게 살 수는 없다, 너무 힘이 든다」는 취지도 있음(검색 요약) → 「늘 그렇게 하라」는 뜻으로 쓰지 말 것.
+
+13. **위험을 지금 져 보라** — "So I would encourage you to take risks now, and to do something bold."
+ - 언제·어디서: 2014년 USC(서던캘리포니아대) 졸업식 연설(출처 글들은 마셜 경영대 학부생 대상이라 설명).
+ - 출처: https://gist.github.com/johnz133/7bf10e77d8b994bae743 (대본 글), https://www.bestgraduationspeeches.com/elon-musk-speech-university-of-southern-california-transcript-quotes-video/
+ - 번역: 「지금 위험을 감수하고 대담한 일을 해 보길 권해요.」
+ - 수준: [2차 인용만](대본 사이트, 영상 대조 못 함; 날짜·단과대 출처마다 다름). 추천 제외.
+
+14. **더 오래 일하라(사용 주의)** — "…somebody else is working 50 hours a week and you're working 100…"
+ - 언제·어디서: 위 USC 2014 연설.
+ - 출처: 위 두 곳.
+ - 번역: 쓰지 않음(긴 노동 시간을 권하는 말로 읽혀 학생에게 맞지 않음, 전체 문장도 못 확인).
+ - 수준: [2차 인용만].
+
+15. **재사용이 핵심** — "The key to opening up space, in LEO and beyond, is rapid and complete reusability, or near-complete reusability,"
+ - 언제·어디서: 2017-07-19 국제우주정거장 연구개발 학회(ISSR&D, 워싱턴 DC) 대담(NASA 커크 시어먼 진행). 기사 날짜 2017-07-20.
+ - 출처: https://issnationallab.org/?p=37711
+ - 번역: 「우주를 여는 열쇠는 빠르고 완전한, 또는 거의 완전한 재사용이에요.」
+ - 수준: [2차 인용만](주최 측 기사가 인용, 기사 끝의 쉼표로 보아 문장 일부일 수 있음). 추천 제외.
+
+### G-2 화면 추천 10개 (모두 [1차 확인], 영상 대조 전)
+1번(중요하면 시도) · 2번(실패 예상) · 3번(네 번째 실패는 끝) · 4번(여러 행성) · 6번(화성 소망) · 7번(설레는 미래) · 9번+10번(제1원리 짝) · 11번(재료값 따져 보기) · 12번(물리를 배우라)
+- 정리하면 사건과 짝: 팰컨 1(3번), 테슬라(1·2번), 스페이스X 설립(4번), 스타십·화성(6번), 로비 마무리·미래(7번), 하이퍼루프·옵티머스·스타링크 등 새 방식(9~12번).
+- 8번은 민감성 때문에 판단 보류.
+
+### G-3 쓰지 않음 목록 (출처가 불확실하거나 흔히 틀리게 돌아다니는 것)
+- "Failure is an option here. If things are not failing, you are not innovating enough." — 「2015년 스페이스X 관련 인터뷰」라고 하는 글이 있으나 매체·영상이 확인되지 않고 「innovating」 뒤 「enough」 유무가 글마다 다름. [2차 인용만 → 쓰지 않음]
+- "When something is important enough, you do it even if the odds are not in your favor." — 널리 퍼졌지만 인터뷰·날짜가 확인되지 않았고 표현도 글마다 다름. 실제 확인된 원문은 위 1번이다. 이 문장은 쓰지 않음.
+- "I'd like to die on Mars, just not on impact." — 이번 조사에서 출처를 열지 못했고 죽음에 관한 농담이라 쓰지 않음. [출처 불명]
+- "It's very important to have a feedback loop… constantly thinking about what you've done and how you could be doing it better." — 여러 글이 인용하나 인터뷰 이름·날짜가 없음. [출처 불명 — 쓰지 않음]
+- "…it is possible for ordinary people to choose to be extraordinary", "Persistence is very important. You should not give up unless you are forced to give up.", "Some people don't like change, but you need to embrace change if the alternative is disaster." 같은 흔한 명언 모음 문장 — 이번 조사에서 1차 출처를 찾지 못함. [출처 불명 — 쓰지 않음]
+- "Work like hell… 80 to 100 hour weeks" 류 — 출처 확인 못 함, 긴 노동을 권하는 뜻이라 쓰지 않음.
+- "If you get up in the morning and think the future is going to be better, it is a bright day." / "…you want to wake up in the morning and think the future is going to be great" — 2017 국제우주대회(IAC, 애들레이드) 연설로 알려졌으나 SpaceX 공개 대본 주소(spacex.com/media/making_life_multiplanetary_transcript_2017.pdf)가 열리지 않아 문장 확인 못 함. 「…can't think of anything more exciting than going out there and being among the stars」도 같은 이유로 확인 못 함. [출처 불명 — 쓰지 않음]
+- 2016 IAC 「행성 간 수송 시스템」 연설: 한 시간 영상(NSS 게시)만 확인했고 대본 문장은 못 열었음 → 숫자(100만 명 등)는 C-2절의 「계획·목표」 표기로만, 따옴표 문장은 쓰지 않음.
+- 정치·논란 발언(트위터·정치 관련 등)은 의도적으로 수집하지 않음.

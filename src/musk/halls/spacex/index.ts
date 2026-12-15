@@ -1,5 +1,5 @@
 // 스페이스X 관 — 네모 방 56×34×12(격납고: 높은 천장, 천장 트러스, 아래에서 올려 비추는 조명).
-// 구역: 로켓 정원·기술실·연표 벽·화성 계획·퀴즈(주인, x −27…8) / 비행 기록실(flights/, x 10…27) / 귀환·착륙 체험(landing/, [−2, −14]).
+// 구역: 로켓 정원·기술실·연표 벽·화성 계획·퀴즈(주인, x −27…8), 칸막이 서쪽 면 「화성 탐사 구상」 벽(mars/) / 비행 기록실(flights/, x 10…27) / 귀환·착륙 체험(landing/, [−2, −14]).
 
 import * as THREE from 'three';
 import type { Hall } from '../../types';
@@ -9,6 +9,7 @@ import { buildFlights } from './flights';
 import { buildLanding } from './landing';
 import { buildGarden } from './garden';
 import { buildTech } from './tech';
+import { buildMars } from './mars';
 import { makeCtx, plinth, light, bakeInstances, type Ctx, type Zone } from './tech/common';
 import { mergeStatic } from '../../kit/merge';
 import { backdropTexture } from '../../kit/env';
@@ -210,7 +211,7 @@ export default function createHall(): Hall {
       });
       const c = makeCtx(kit);
       // 주인 구역
-      const mine: Zone[] = [buildGarden(c), buildTech(c)];
+      const mine: Zone[] = [buildGarden(c), buildTech(c), buildMars(c)];
       hangarCeiling(c);
       marsMural(c);
       timelineWall(c);
