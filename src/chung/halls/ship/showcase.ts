@@ -36,6 +36,7 @@ export interface Showcase {
 export function buildShowcase(c: Ctx): Showcase {
   bigTanker(c);
   mural(c);
+  muralNow(c);
   floorGuide(c);
   const block = hangingBlock(c);
   const prop = propellerDisplay(c);
@@ -178,6 +179,48 @@ function mural(c: Ctx): void {
   const capM = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.43), new THREE.MeshBasicMaterial({ map: cap, transparent: true, fog: false }));
   capM.rotation.y = Math.PI / 2;
   capM.position.set(-W / 2 + 0.09, y0 + 0.4, mw / 2 - 2.6);
+  capM.renderOrder = 2;
+  kit.root.add(capM);
+}
+
+/** 동쪽 벽 「지금」 구역 벽화: 요즘 조선소를 떠올리게 그린 그림(public/chung/bg/yard.jpg, 2048×1280) */
+function muralNow(c: Ctx): void {
+  const kit = c.kit;
+  const tex = new THREE.TextureLoader().load('/chung/bg/yard.jpg');
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  const v0 = 0.12;
+  const v1 = 0.96;
+  const mw = 15;
+  const mh = (mw * (1280 * (v1 - v0))) / 2048;
+  const y0 = 5.2;
+  const geo = new THREE.PlaneGeometry(mw, mh);
+  const uv = geo.attributes.uv as THREE.BufferAttribute;
+  for (let i = 0; i < uv.count; i++) uv.setY(i, v0 + uv.getY(i) * (v1 - v0));
+  const mat = new THREE.MeshBasicMaterial({ map: tex, fog: false, toneMapped: true });
+  mat.color.setScalar(kit.bright ? 1.0 : 0.78);
+  const m = new THREE.Mesh(geo, mat);
+  // 동쪽 벽(x = +W/2)에 붙임, 앞면 −x
+  m.rotation.y = -Math.PI / 2;
+  m.position.set(W / 2 - 0.06, y0 + mh / 2, 0);
+  m.userData.noAO = true;
+  kit.root.add(m);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.04, mh + 0.16, mw + 0.16), c.M.frame);
+  back.position.set(W / 2 - 0.035, y0 + mh / 2, 0);
+  c.statics.add(back);
+  const cap = canvasTex(1024, 96, (g) => {
+    g.fillStyle = 'rgba(12,15,20,0.88)';
+    roundRect(g, 0, 0, 1024, 96, 18);
+    g.fill();
+    g.fillStyle = '#e8e4da';
+    g.font = `700 36px ${FONT}`;
+    g.textBaseline = 'middle';
+    g.textAlign = 'center';
+    g.fillText(TEXT.showcase.muralNow, 512, 50);
+  });
+  const capM = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.43), new THREE.MeshBasicMaterial({ map: cap, transparent: true, fog: false }));
+  capM.rotation.y = -Math.PI / 2;
+  capM.position.set(W / 2 - 0.09, y0 + 0.4, -(mw / 2 - 2.6));
   capM.renderOrder = 2;
   kit.root.add(capM);
 }
