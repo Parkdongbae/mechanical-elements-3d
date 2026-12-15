@@ -1,0 +1,112 @@
+{
+ "no": 8,
+ "steps": [
+  {
+   "img": "steps/008/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 풀리 둘은 속이 비어 있고 몸통은 같아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/008/step-02.webp",
+   "text": "K12 구멍에 55 mm 꼬치, K4 구멍에 50 mm 꼬치를 뒤에서 꼭 끼워요. 얇은 고리(2 mm)를 하나씩 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 1,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/008/step-03.webp",
+   "text": "팔이 달린 위 풀리를 큰 단이 뒤로 가게 끼워요. 팔 앞에 얇은 고리(2 mm)를 끼워 0.5 mm 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위(구동) 풀리 + 팔(손잡이 구멍). 속이 비었어요",
+     "n": 1,
+     "icon": "steps/008/part-pulley-drive.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/008/step-04.webp",
+   "text": "깃발이 달린 아래 풀리는 뒤집어 큰 단(깃발)이 앞으로 오게 끼워요. 얇은 고리(2 mm)를 끼워 0.5 mm 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래(종동) 풀리 + 깃발. 속이 비었어요",
+     "n": 1,
+     "icon": "steps/008/part-pulley-driven.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/008/step-05.webp",
+   "text": "22 mm 꼬치를 팔 끝의 구멍에 앞에서 꽂아 손잡이로 써요. 꼬치 뒤끝이 팔 뒷면과 같아지게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "22 mm 꼬치",
+     "n": 1,
+     "len": 22,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/008/step-06.webp",
+   "text": "고무줄을 두 풀리의 가운데 단(2단)에 걸어요. 고무줄이 팽팽해서 단의 턱 사이에 앉아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "고무줄(납작한 것)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/008/step-07.webp",
+   "text": "손잡이를 돌리면서 깃발이 몇 바퀴 도는지 세어요. 고무줄을 1단, 3단으로 옮겨 걸어 비교해요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

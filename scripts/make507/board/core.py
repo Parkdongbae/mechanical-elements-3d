@@ -316,7 +316,8 @@ def step_sheet(fname, title, steps, cols=None, rows=None, turn=0.0, per_row=3, p
         f.raw(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>')
         f.raw(f'<circle cx="{px + 18}" cy="{py + 17}" r="11" fill="#2563eb"/>'
               f'<text x="{px + 18}" y="{py + 21.5}" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">{k + 1}</text>')
-        # 정면도
+        # 정면도(칸 밖으로 나가는 바닥판 등은 잘라 설명 글자와 겹치지 않게)
+        f.raw(f'<clipPath id="stc{k}"><rect x="{px}" y="{py}" width="{pw}" height="{26 + board_h}"/></clipPath><g clip-path="url(#stc{k})">')
         f.at(px + 26 - bx0 * sc, py + 30 + by1 * sc, sc)
         f.path(R(box(xa, ya, xb, yb)), "#e8d3b0", "#9a7b4f", 1.0)
         for i in range(i0, i1 + 1):
@@ -348,6 +349,7 @@ def step_sheet(fname, title, steps, cols=None, rows=None, turn=0.0, per_row=3, p
         for x, y, t in st.get("text", []):
             tx, ty = RP(x, y)
             f.text(tx, ty, t, "s")
+        f.raw('</g>')
         # 꼬치 옆모습
         yy = py + 26 + board_h
         if st.get("stack"):

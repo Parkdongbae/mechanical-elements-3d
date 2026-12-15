@@ -1,0 +1,166 @@
+{
+ "no": 6,
+ "steps": [
+  {
+   "img": "steps/006/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/006/step-02.webp",
+   "text": "레버 받침점 축이에요. K11 구멍에 30 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm) 1개를 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/006/step-03.webp",
+   "text": "림이 아래로 오게 세그먼트(레버)를 꼬치에 끼워요. 꼬치 끝에 얇은 고리(2 mm)를 끼워요. 세그먼트와 0.5 mm 띄워 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "반원 세그먼트 + 레버(한 몸)",
+     "n": 1,
+     "icon": "steps/006/part-segment.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/006/step-04.webp",
+   "text": "왼쪽 풀리예요. F3 구멍에 25 mm 꼬치와 4 mm 고리 1개를 넣고, 끈 구멍이 아래로(6시 반) 오게 풀리를 끼워요. 2 mm 고리로 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "아래 풀리",
+     "n": 1,
+     "icon": "steps/006/part-pulley.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/006/step-05.webp",
+   "text": "오른쪽 풀리예요. P3 구멍에 30 mm 꼬치를 꽂고 뒤에 4 mm 고리 2개와 2 mm 고리 1개를 차례로 넣어요. 풀리를 끼우고(끈 구멍은 5시 반), 2 mm 고리로 막아요. 왼쪽보다 6 mm 앞이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "아래 풀리",
+     "n": 1,
+     "icon": "steps/006/part-pulley.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/006/step-06.webp",
+   "text": "레버 양 끝 구멍에 35 mm 꼬치를 앞에서 꽂아 손잡이를 세워요. 앞으로 28 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 2,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/006/step-07.webp",
+   "text": "끈 1이에요. 레버를 수평으로 두고, 세그먼트 왼쪽 아래 앞 구멍에 끈 끝을 꿰어 안쪽에서 매듭지어요. 앞 홈을 타고 내려 오른쪽 풀리를 시계 방향으로 감고, 풀리 구멍에 꿰어 팽팽하게 매요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 1(앞 홈, 25 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/006/step-08.webp",
+   "text": "끈 2는 좌우를 바꿔요. 세그먼트 오른쪽 아래 뒤 구멍에서 뒤 홈을 타고 내려 왼쪽 풀리에 매요. 두 끈은 가운데에서 X 로 엇갈려도 높이가 달라 닿지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 2(뒤 홈, 25 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/006/step-09.webp",
+   "text": "손잡이를 좌우로 천천히 오가게 해 봐요. 레버가 한쪽으로 기울면 두 풀리는 같은 쪽으로, 레버와는 반대쪽으로 돌아요. 30° 넘게 기울이지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

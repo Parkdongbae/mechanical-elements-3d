@@ -1,0 +1,133 @@
+{
+ "no": 2,
+ "steps": [
+  {
+   "img": "steps/002/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 풀리 둘을 위아래로 달아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/002/step-02.webp",
+   "text": "위 풀리 축부터 만들어요. K12 구멍에 35 mm 꼬치를 뒤에서 꼭 끼우고, 두꺼운 고리(4 mm) 2개를 뒤판 앞면까지 붙여 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/002/step-03.webp",
+   "text": "풀리를 팔이 위로 오게 꼬치에 끼우고, 꼬치 끝에 얇은 고리(2 mm) 1개를 밀어 넣어요. 팔과 0.5 mm 띄워 풀리가 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "풀리 + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/002/part-pulley.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/002/step-04.webp",
+   "text": "아래 풀리 축도 똑같이 해요. K4 구멍에 35 mm 꼬치를 끼우고, 4 mm 고리 2개를 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/002/step-05.webp",
+   "text": "아래 풀리도 팔이 위로 오게 끼우고 2 mm 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "풀리 + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/002/part-pulley.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/002/step-06.webp",
+   "text": "팔 끝 기둥 구멍에 꼬치를 끝까지 밀어 넣어요. 위 풀리는 30 mm(손잡이), 아래 풀리는 20 mm(돌아가는 방향을 보는 표시)예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/002/step-07.webp",
+   "text": "고무줄을 위 풀리 홈에 걸어요. 아래로 늘어진 고무줄을 가운데서 한 번 꼬아 X 자로 만들고 아래 풀리 홈에 걸어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "고무줄(굵기 2 mm 둥근 것)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/002/step-08.webp",
+   "text": "위 풀리 손잡이를 반시계 방향으로 천천히 돌려요. 아래 풀리는 시계 방향, 반대로 돌아요. 고무줄이 벗어나면 홈 가운데로 밀어 넣어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

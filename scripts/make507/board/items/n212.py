@@ -14,6 +14,7 @@ from shapely.ops import unary_union
 NO = 212
 NAME = "제네바 스톱"
 MODEL = "m212"
+TESTED = "2026-12-12"            # 실제로 뽑아 조립해 잘 움직이는 것을 확인한 날(docs/make507-board-prd.md 시험 출력 기록)
 
 # ── 크기(mm). 모델 1 단위 = 50 mm 를 60/62 로 줄여 48.387 mm ──
 U = 50.0 * 60.0 / 62.0

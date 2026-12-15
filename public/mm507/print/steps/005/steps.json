@@ -1,0 +1,186 @@
+{
+ "no": 5,
+ "steps": [
+  {
+   "img": "steps/005/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/005/step-02.webp",
+   "text": "풀리 축 둘을 만들어요. L12 와 L4 구멍에 30 mm 꼬치를 뒤에서 꼭 끼워요. 4 mm 고리 1개, 2 mm 고리 1개를 차례로 뒤판 앞면부터 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/005/step-03.webp",
+   "text": "L12 에는 손잡이 팔이 달린 풀리 A 를, L4 에는 깃대가 달린 풀리 C 를 끼워요. 꼬치 끝에 2 mm 고리를 1개씩 밀어 넣어 풀리가 빠지지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "구동 풀리 A + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/005/part-driver.webp"
+    },
+    {
+     "kind": "print",
+     "label": "종동 풀리 C + 깃대(한 몸)",
+     "n": 1,
+     "icon": "steps/005/part-driven.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/005/step-04.webp",
+   "text": "레버를 달아요. G10 구멍에 15 mm 꼬치를 꼭 끼우고 2 mm 고리, 레버, 2 mm 고리를 차례로 끼워요. H8 에는 25 mm 꼬치를 꼭 끼워 레버의 긴 홈을 지나게 하고 앞에 4 mm 고리를 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "조임 레버(부채꼴 홈 판)",
+     "n": 1,
+     "icon": "steps/005/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/005/step-05.webp",
+   "text": "레버 끝 구멍에 20 mm 꼬치를 뒤에서 꼭 끼우고 조임 풀리 B 를 끼운 뒤 앞에 2 mm 고리를 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "조임 풀리 B",
+     "n": 1,
+     "icon": "steps/005/part-idler.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/005/step-06.webp",
+   "text": "레버 꼬리 구멍에 30 mm 꼬치(손잡이)를, 풀리 A 팔의 구멍에 30 mm 꼬치(돌리는 손잡이)를 꼭 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/005/step-07.webp",
+   "text": "고무줄 2개를 나란히 겹쳐 레버 손잡이 꼬치와 H8 꼬치에 걸고, 두 꼬치 끝에 2 mm 고리를 1개씩 밀어 넣어요. 레버를 밀면 딸깍 넘어가 켬·끔에 머물러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "작은 고무줄 2개",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/005/step-08.webp",
+   "text": "레버를 「켬」으로 하고 끈을 풀리 A·C 홈과 조임 풀리 B 의 오른쪽 면에 둘러 팽팽하게 당겨 매요. 남는 끈은 잘라요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 면실) 40 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/005/step-09.webp",
+   "text": "레버를 「끔」으로 내리면 끈이 헐거워져 A 를 돌려도 C 가 안 돌아요. 「켬」으로 올리고 A 의 손잡이를 돌리면 C 깃대가 따라 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

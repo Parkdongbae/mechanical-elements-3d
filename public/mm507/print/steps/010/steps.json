@@ -1,0 +1,126 @@
+{
+ "no": 10,
+ "steps": [
+  {
+   "img": "steps/010/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 풀리와 고무줄이 보이는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/010/step-02.webp",
+   "text": "위 축부터 만들어요. K11 구멍에 50 mm 꼬치를 뒤에서 꼭 끼워요. 끝이 뒤판 뒷면과 같게 하고, 앞에서 얇은 고리(2 mm) 1개를 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/010/step-03.webp",
+   "text": "구동 풀리를 큰 쪽이 뒤로, 손잡이 팔이 앞으로 오게 꼬치에 끼워요. 꼬치 끝에 얇은 고리(2 mm) 1개를 넣어요. 풀리와 고리 사이는 0.5 mm 띄워 풀리가 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "구동 풀리(오목) + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/010/part-driver.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/010/step-04.webp",
+   "text": "아래 축도 같게 만들어요. K4 구멍에 45 mm 꼬치를 끼우고, 얇은 고리(2 mm) 1개를 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/010/step-05.webp",
+   "text": "종동 풀리를 큰 쪽이 앞으로 오게 꼬치에 끼워요. 꼬치 끝에 얇은 고리(2 mm) 1개를 넣어요. 풀리와 고리 사이는 0.5 mm 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "종동 풀리(볼록)",
+     "n": 1,
+     "icon": "steps/010/part-driven.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/010/step-06.webp",
+   "text": "손잡이 꼬치 25 mm 를 구동 풀리 팔 끝의 구멍에 끝까지 꽂아요. 꼬치 뒤끝이 팔 뒷면과 같게 해요(앞끝은 기둥 위로 12 mm 나와요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/010/step-07.webp",
+   "text": "고무줄을 두 풀리의 가운데에 걸어요. 꼬지 않고 그대로 걸어요(열린 벨트). 두 풀리가 같은 방향으로 돌아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "고무줄(벨트)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/010/step-08.webp",
+   "text": "손잡이를 천천히 돌려요. 고무줄을 손가락으로 앞뒤로 밀어 봐요. 큰 쪽에 가까울수록 종동 풀리가 빨라져요. 어느 자리에서나 같은 팽팽함이에요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

@@ -22,6 +22,7 @@ from shapely import affinity
 NO = 192
 NAME = "맹글 휠 1"
 MODEL = "m192"
+TESTED = "2026-12-14"            # 실제로 뽑아 조립해 잘 움직이는 것을 확인한 날(docs/make507-board-prd.md 시험 출력 기록)
 
 # ── 모델 값(×50 mm) ──
 MODEL_M, MODEL_R1, MODEL_R2, NC, ZP = 0.022 * K.UNIT, 0.89 * K.UNIT, 0.57 * K.UNIT, 120, 10
