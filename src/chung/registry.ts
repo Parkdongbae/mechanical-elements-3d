@@ -10,7 +10,7 @@ export const CHUNG_HALLS: HallEntry[] = [
   { id: 'car', name: '자동차관', short: '자동차관', color: 0xf07a28, color2: 0x8cc8ec, blurb: '수리 공장에서 포니까지, 그리고 전기차', mini: miniPony, stations: 0, load: () => import('./halls/car') },
   { id: 'steel', name: '제철관', short: '제철관', color: 0xff4a1c, color2: 0xffb347, blurb: '쇳물에서 자동차 강판까지', mini: miniLadle, stations: 0, load: () => import('./halls/steel') },
   { id: 'robot', name: '로보틱스관', short: '로보틱스관', color: 0x8fb3d9, color2: 0xe6f0fb, blurb: '네 발 로봇·사람형 로봇·착용 로봇', mini: miniQuadruped, stations: 0, load: () => import('./halls/robot') },
-  { id: 'more', name: '전자·의료관', short: '전자·의료관', color: 0x14b8a6, color2: 0x9ff5e6, blurb: '반도체·엘리베이터·병원의 기술', mini: miniChip, stations: 0, load: () => import('./halls/more') }
+  { id: 'more', name: '전자·의료관', short: '전자·의료관', color: 0x14b8a6, color2: 0x9ff5e6, blurb: '반도체·엘리베이터·병원의 기술', mini: miniChip, stations: 8, load: () => import('./halls/more') }
 ];
 
 export function getChungHall(id: string): HallEntry | undefined {
