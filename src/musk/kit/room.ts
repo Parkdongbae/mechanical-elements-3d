@@ -83,6 +83,9 @@ export interface Room {
   outline: [number, number][];
 }
 
+/** 벽 장식(세로 빛 띠·아래위 띠 조명)이 벽면에서 나오는 최대 깊이(m). 벽에 붙이는 패널·벽화는 이보다 앞(0.04 m 이상)에 둔다 */
+export const WALL_DECOR_FRONT = 0.035;
+
 let tileTex: THREE.CanvasTexture | null = null;
 let tileRough: THREE.CanvasTexture | null = null;
 let tileTexB: THREE.CanvasTexture | null = null;
@@ -241,7 +244,9 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
   const pillarMat = emissive(color2, bright ? 0.9 : 1.4);
   const floorColor = bright ? (spec.brightFloor ?? BRIGHT.floor) : undefined;
   const reflect = (v: number): number => (bright ? v * 0.35 : v);
-  const pillarGeo = new THREE.BoxGeometry(0.06, 1, 0.04);
+  // 벽 장식(세로 빛 띠·아래위 띠)은 벽에서 WALL_DECOR_FRONT 안쪽에만 둔다 — 관이 벽에 붙이는 패널·벽화(보통 벽에서 0.04~0.07 m)가
+  // 장식과 같은 깊이에 놓여 깜박이는 줄(z-fighting)이 생기지 않게, 패널이 장식을 가리도록
+  const pillarGeo = new THREE.BoxGeometry(0.06, 1, WALL_DECOR_FRONT - 0.005);
   const washA = washMat(color, 0.55);
   const washB = washMat(color, 0.3);
   const pillars: THREE.Matrix4[] = [];
@@ -286,25 +291,41 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
       wg.rotation.y = w.rotY;
       group.add(wg);
       // 벽 면(+z 가 방 안쪽). 벽 무늬 1 장 = 2.4 m
-      const wm = wallMat.clone();
-      wm.map = wallMat.map!.clone();
-      wm.map.repeat.set(w.len / 2.4, H / 6);
-      wm.map.needsUpdate = true;
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(w.len, H), wm);
-      face.position.y = H / 2;
-      face.receiveShadow = true;
-      wg.add(face);
       // 문 자리(벽 좌표: 왼→오 = -len/2 → +len/2). 벽 그룹의 +x 는 바깥에서 볼 때와 반대라 부호를 맞춘다
       const ds = (spec.doors ?? []).filter((d) => d.wall === w.wall);
       const gaps: [number, number][] = ds.map((d) => [localX(w.wall, d.offset ?? 0), (d.width ?? 2.6) / 2 + 0.45]);
+      // 벽 면(+z 가 방 안쪽): 문 자리를 문틀 안쪽만큼 파낸 한 장(문 너머 통로가 보이게). 벽 무늬 1 장 = 2.4 m
+      const wm = wallMat.clone();
+      wm.map = wallMat.map!.clone();
+      wm.map.repeat.set(1 / 2.4, 1 / 6);
+      wm.map.offset.set(w.len / 2 / 2.4, 0);
+      wm.map.needsUpdate = true;
+      const shape = new THREE.Shape();
+      shape.moveTo(-w.len / 2, 0);
+      const holes = ds
+        .map((d) => ({ c: localX(w.wall, d.offset ?? 0), hw: doorHoleHalf(d), h: doorHoleHeight(d) }))
+        .sort((a, b) => a.c - b.c);
+      for (const o of holes) {
+        shape.lineTo(o.c - o.hw, 0);
+        shape.lineTo(o.c - o.hw, o.h);
+        shape.lineTo(o.c + o.hw, o.h);
+        shape.lineTo(o.c + o.hw, 0);
+      }
+      shape.lineTo(w.len / 2, 0);
+      shape.lineTo(w.len / 2, H);
+      shape.lineTo(-w.len / 2, H);
+      shape.closePath();
+      const face = new THREE.Mesh(new THREE.ShapeGeometry(shape), wm);
+      face.receiveShadow = true;
+      wg.add(face);
       for (const [s, e] of cut(-w.len / 2 + 0.2, w.len / 2 - 0.2, gaps)) {
         const len = e - s;
         const mid = (s + e) / 2;
-        const base = new THREE.Mesh(new THREE.BoxGeometry(len, 0.05, 0.05), stripMat);
-        base.position.set(mid, 0.14, 0.03);
+        const base = new THREE.Mesh(new THREE.BoxGeometry(len, 0.05, WALL_DECOR_FRONT - 0.005), stripMat);
+        base.position.set(mid, 0.14, (WALL_DECOR_FRONT + 0.005) / 2);
         wg.add(base);
-        const top = new THREE.Mesh(new THREE.BoxGeometry(len, 0.04, 0.04), stripMat);
-        top.position.set(mid, H - 0.35, 0.03);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(len, 0.04, WALL_DECOR_FRONT - 0.005), stripMat);
+        top.position.set(mid, H - 0.35, (WALL_DECOR_FRONT + 0.005) / 2);
         wg.add(top);
         if (bright) continue;
         const wash = new THREE.Mesh(new THREE.PlaneGeometry(len, 1.6), washA);
@@ -323,7 +344,7 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
         for (let i = 1; i < n; i++) {
           const x = -w.len / 2 + (w.len / n) * i;
           if (gaps.some(([c, hw]) => Math.abs(x - c) < hw + 0.2)) continue;
-          const m = new THREE.Matrix4().compose(new THREE.Vector3(x, 0.3 + (H - 0.95) / 2, 0.04), new THREE.Quaternion(), new THREE.Vector3(1, H - 0.95, 1));
+          const m = new THREE.Matrix4().compose(new THREE.Vector3(x, 0.3 + (H - 0.95) / 2, (WALL_DECOR_FRONT + 0.005) / 2), new THREE.Quaternion(), new THREE.Vector3(1, H - 0.95, 1));
           m.premultiply(new THREE.Matrix4().makeRotationY(w.rotY)).premultiply(new THREE.Matrix4().makeTranslation(w.pos[0], 0, w.pos[1]));
           pillars.push(m);
         }
@@ -357,13 +378,25 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
 
     const wm = wallMat.clone();
     wm.map = wallMat.map!.clone();
-    wm.map.repeat.set((2 * Math.PI * R) / 2.4, H / 6);
     wm.map.needsUpdate = true;
     wm.side = THREE.BackSide;
-    const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, seg, 1, true), wm);
-    wall.position.y = H / 2;
-    wall.receiveShadow = true;
-    group.add(wall);
+    // 둥근 벽: 문 자리를 문틀 안쪽만큼 파낸 호 조각들 + 문 위 상인방 조각(무늬는 절대 각도로 이어지게 uv 를 직접 쓴다)
+    const wallPiece = (t0: number, tl: number, y0: number, y1: number): void => {
+      const n = Math.max(2, Math.round((tl / (Math.PI * 2)) * seg));
+      const geo = new THREE.CylinderGeometry(R, R, y1 - y0, n, 1, true, t0, tl);
+      const uv = geo.getAttribute('uv') as THREE.BufferAttribute;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, ((t0 + uv.getX(i) * tl) * R) / 2.4, (y0 + uv.getY(i) * (y1 - y0)) / 6);
+      const m = new THREE.Mesh(geo, wm);
+      m.position.y = (y0 + y1) / 2;
+      m.receiveShadow = true;
+      group.add(m);
+    };
+    // 실린더 θ: x = R sin θ, z = R cos θ → 문 각도 a 는 θ = π/2 - a
+    const holes = (spec.doors ?? [])
+      .filter((d) => d.angle !== undefined)
+      .map((d) => ({ c: Math.PI / 2 - d.angle!, hw: Math.asin(Math.min(0.9, doorHoleHalf(d) / R)), h: doorHoleHeight(d) }));
+    for (const [s, e] of cutAngles(holes.map((o) => [o.c, o.hw]))) wallPiece(s, e - s, 0, H);
+    for (const o of holes) wallPiece(o.c - o.hw, o.hw * 2, o.h, H);
     // 돔 천장
     const domeH = spec.dome ?? R * 0.35;
     const dome = spec.sky && !bright
@@ -419,7 +452,7 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2;
         if (gapA.some(([c, hw]) => angDist(a, c) < hw + 0.12)) continue;
-        const r = R - 0.05;
+        const r = R - (WALL_DECOR_FRONT + 0.005) / 2;
         const m = new THREE.Matrix4().compose(
           new THREE.Vector3(Math.cos(a) * r, 0.3 + (H - 0.95) / 2, Math.sin(a) * r),
           new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -a + Math.PI / 2),
@@ -456,6 +489,74 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
   const room: Room = { spec, group, floor: kit.floors[kit.floors.length - 1]!, doors, outline };
   for (const d of spec.doors ?? []) doors.push(buildDoor(kit, room, d));
   return room;
+}
+
+/** 벽에 파낼 문 구멍 반 너비(m) — 문틀(0.22 m) 안쪽에 숨는 만큼 */
+function doorHoleHalf(d: DoorSpec): number {
+  return (d.width ?? 2.6) / 2 + 0.12;
+}
+/** 벽에 파낼 문 구멍 높이(m) — 문틀 윗막대 안쪽 */
+function doorHoleHeight(d: DoorSpec): number {
+  return (d.height ?? 3.6) + 0.12;
+}
+
+/** 문 너머 통로 깊이(m) */
+const TUNNEL_D = 2.6;
+
+let tunnelTex: THREE.CanvasTexture | null = null;
+/** 통로 안쪽 면: u = 0(입구) → 1(안쪽 끝)으로 갈수록 어두워지는 띠 + 가는 이음매 */
+function tunnelTexture(): THREE.CanvasTexture {
+  if (tunnelTex) return tunnelTex;
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 64;
+  const g = c.getContext('2d')!;
+  const gr = g.createLinearGradient(0, 0, 256, 0);
+  gr.addColorStop(0, '#9aa3b0');
+  gr.addColorStop(0.35, '#4d5561');
+  gr.addColorStop(0.8, '#1a1e25');
+  gr.addColorStop(1, '#0d0f13');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 256, 64);
+  g.fillStyle = 'rgba(0,0,0,0.35)';
+  for (const x of [64, 128, 192]) g.fillRect(x, 0, 2, 64);
+  tunnelTex = new THREE.CanvasTexture(c);
+  tunnelTex.colorSpace = THREE.SRGBColorSpace;
+  tunnelTex.userData.keep = true;
+  return tunnelTex;
+}
+
+/** 통로(문 그룹 좌표, +z = 방 안쪽): 양 벽·바닥·천장 4 면을 한 지오메트리로. 입구 z0 → 끝 z1 */
+function tunnelGeometry(hw: number, h: number, z0: number, z1: number): THREE.BufferGeometry {
+  const pos: number[] = [];
+  const nrm: number[] = [];
+  const uvs: number[] = [];
+  // 사각형 하나(a,b = 입구 쪽 두 점, 깊이 방향으로 z1 까지), 법선 n
+  const quad = (ax: number, ay: number, bx: number, by: number, n: [number, number, number]): void => {
+    const p = [
+      [ax, ay, z0],
+      [bx, by, z0],
+      [bx, by, z1],
+      [ax, ay, z1]
+    ];
+    const u = [0, 0, 1, 1];
+    const v = [0, 1, 1, 0];
+    for (const i of [0, 1, 2, 0, 2, 3]) {
+      pos.push(...p[i]!);
+      nrm.push(...n);
+      uvs.push(u[i]!, v[i]!);
+    }
+  };
+  quad(-hw, 0, -hw, h, [1, 0, 0]); // 왼벽(안쪽을 봄)
+  quad(hw, h, hw, 0, [-1, 0, 0]); // 오른벽
+  // 바닥은 2 mm 띄운다: 둥근 방 바닥 원(반지름 R + 0.1)이 통로 입구 안까지 들어와 같은 높이(0)면 문턱에 줄무늬로 깜박인다
+  quad(hw, 0.002, -hw, 0.002, [0, 1, 0]); // 바닥
+  quad(-hw, h, hw, h, [0, -1, 0]); // 천장
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  return geo;
 }
 
 function angDist(a: number, b: number): number {
@@ -560,9 +661,25 @@ function buildDoor(kit: HallKit, room: Room, d: DoorSpec): Door {
   edge(lineW, H, -W / 2 - 0.02, H / 2);
   edge(lineW, H, W / 2 + 0.02, H / 2);
   edge(W + 0.08, lineW, 0, H + 0.02);
-  // 문 너머 빛(열리면 보임)
-  const portal = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: portalTexture(), color: new THREE.Color(color).multiplyScalar(1.6), fog: false }));
-  portal.position.set(0, H / 2, -0.25);
+  // 문 너머 통로(벽에 판 구멍 뒤): 안쪽으로 갈수록 어두워지는 짧은 복도 + 바닥 양쪽 빛 줄 + 끝의 주제색 빛.
+  // 비스듬히 봐도 깊이가 보이게 판 한 장이 아니라 4 면 상자다(문 하나에 그리기 호출 +1)
+  const thw = W / 2 + 0.16;
+  const th = H + 0.16;
+  const tunnelMat = new THREE.MeshBasicMaterial({ map: tunnelTexture(), color: new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.55), side: THREE.DoubleSide });
+  const tunnel = new THREE.Mesh(tunnelGeometry(thw, th, -0.04, -TUNNEL_D), tunnelMat);
+  tunnel.userData.noAO = true;
+  g.add(tunnel);
+  for (const sx of [-1, 1]) {
+    // 바닥 빛 줄 윗면(1.6 cm)은 문 앞 바닥 빛(lightPool, 높이 1.2 cm — 통로 안까지 1.3 m 들어온다)보다 높게: 같은 높이면 깜박인다
+    const line = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.016, TUNNEL_D - 0.1), glowM);
+    line.position.set(sx * (thw - 0.12), 0.008, -TUNNEL_D / 2 - 0.05);
+    g.add(line);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.012, TUNNEL_D - 0.1), glowM);
+    top.position.set(sx * (thw - 0.12), th - 0.006, -TUNNEL_D / 2 - 0.05);
+    g.add(top);
+  }
+  const portal = new THREE.Mesh(new THREE.PlaneGeometry(thw * 2, th), new THREE.MeshBasicMaterial({ map: portalTexture(), color: new THREE.Color(color).multiplyScalar(1.6), fog: false }));
+  portal.position.set(0, th / 2, -TUNNEL_D + 0.01);
   g.add(portal);
   // 미닫이 두 짝(어두운 유리 + 가운데 빛 줄)
   const panelMat = new THREE.MeshPhysicalMaterial({ color: 0x2a313c, metalness: 0.85, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, roughnessMap: microNoise() });
@@ -580,7 +697,8 @@ function buildDoor(kit: HallKit, room: Room, d: DoorSpec): Door {
     const hbar = new THREE.Mesh(new THREE.BoxGeometry(W / 2 - 0.3, 0.02, 0.02), seamMat);
     hbar.position.set((side * W) / 4, H * 0.5, 0.04);
     leaf.add(hbar);
-    leaf.position.z = 0.02;
+    // 벽 면 뒤(통로 입구)에 둔다 — 열리면 통로 옆벽 속으로 밀려 들어가 숨는다(미닫이 주머니문)
+    leaf.position.z = -0.12;
     g.add(leaf);
     leaves.push(leaf);
   }

@@ -1,11 +1,46 @@
-// 「일론 머스크 박물관」 공통 인터페이스 — 관 작업자는 이 파일의 형만 보고 관을 만든다(docs/musk-kit-guide.md).
+// 박물관 공통 인터페이스(일론 머스크 박물관·정주영 박물관) — 관 작업자는 이 파일의 형만 보고 관을 만든다(docs/musk-kit-guide.md).
 // 좌표 단위: 1 = 1 m. 바닥은 y = 0, 방 평면 좌표 [x, z].
 
 import type * as THREE from 'three';
 import type { HallKit } from './kit/hallkit';
 import type { ExpPanel } from './kit/ui';
+import type { HallEntry } from './registry';
+import type { ProgressStore } from './progress';
 
-export type HallId = 'lobby' | 'tesla' | 'spacex' | 'starlink' | 'optimus' | 'neuralink' | 'boring' | 'energy';
+/** 일론 머스크 박물관의 관 */
+export type MuskHallId = 'tesla' | 'spacex' | 'starlink' | 'optimus' | 'neuralink' | 'boring' | 'energy';
+/** 정주영 박물관의 관 */
+export type ChungHallId = 'build' | 'ship' | 'car' | 'steel' | 'robot' | 'more';
+
+export type HallId = 'lobby' | MuskHallId | ChungHallId;
+
+/** 박물관 HUD 글(박물관마다 다른 것만) */
+export interface MuseumUiText {
+  /** 환경 모드 단추(누르면 바뀔 모드) */
+  toBright: string;
+  toDark: string;
+  themeAria: string;
+}
+
+/**
+ * 박물관 정의 — Museum(AppMode)은 이것 하나를 받아 돈다(docs/chung-museum-prd.md 1절).
+ * 환경 모드 저장 키(musk-theme-v1)는 모든 박물관이 함께 쓴다.
+ */
+export interface MuseumDef {
+  /** 라우트 앞머리(#/musk, #/chung), HUD 의 data-museum */
+  id: 'musk' | 'chung';
+  /** 「일론 머스크 박물관」 */
+  title: string;
+  /** 관 목록(로비 문·수첩·홈 카드) */
+  halls: HallEntry[];
+  /** 로비 주제색 */
+  lobbyColor: number;
+  /** 새 로비 */
+  createLobby(): Hall;
+  ui: MuseumUiText;
+  /** 진행 저장(localStorage 키는 store.key) */
+  progress: ProgressStore;
+}
 
 /** 관 하나. registry 의 로더가 `default` 로 돌려주는 함수가 새 Hall 을 만든다 */
 export interface Hall {

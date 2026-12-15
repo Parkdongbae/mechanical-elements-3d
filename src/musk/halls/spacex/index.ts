@@ -1,5 +1,5 @@
 // 스페이스X 관 — 네모 방 56×34×12(격납고: 높은 천장, 천장 트러스, 아래에서 올려 비추는 조명).
-// 구역: 로켓 정원·기술실·연표 벽·화성 계획·퀴즈(주인, x −27…8) / 비행 기록실(flights/, x 10…27) / 귀환·착륙 체험(landing/, [−2, −14]).
+// 구역: 로켓 정원·기술실·연표 벽·화성 계획·퀴즈(주인, x −27…8), 칸막이 서쪽 면 「화성 탐사 구상」 벽(mars/) / 비행 기록실(flights/, x 10…27) / 귀환·착륙 체험(landing/, [−2, −14]).
 
 import * as THREE from 'three';
 import type { Hall } from '../../types';
@@ -9,6 +9,7 @@ import { buildFlights } from './flights';
 import { buildLanding } from './landing';
 import { buildGarden } from './garden';
 import { buildTech } from './tech';
+import { buildMars } from './mars';
 import { makeCtx, plinth, light, bakeInstances, type Ctx, type Zone } from './tech/common';
 import { mergeStatic } from '../../kit/merge';
 import { backdropTexture } from '../../kit/env';
@@ -164,7 +165,8 @@ function timelineWall(c: Ctx): void {
   const tex = timelineTexture();
   const m = new THREE.Mesh(new THREE.PlaneGeometry(len, h), new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.9, roughness: 0.35 }));
   m.rotation.y = Math.PI / 2;
-  m.position.set(-W / 2 + 0.06, 1.25 + h / 2, (z0 + z1) / 2);
+  // 그림 면은 뒤판(앞면 벽 + 0.055 m)보다 2 cm 앞에 — 멀리서도 뒤판과 깊이가 겹쳐 깜박이지 않게
+  m.position.set(-W / 2 + 0.075, 1.25 + h / 2, (z0 + z1) / 2);
   c.kit.root.add(m);
   const back = new THREE.Mesh(new THREE.BoxGeometry(0.05, h + 0.14, len + 0.14), c.M.frame);
   back.position.set(-W / 2 + 0.03, 1.25 + h / 2, (z0 + z1) / 2);
@@ -210,7 +212,7 @@ export default function createHall(): Hall {
       });
       const c = makeCtx(kit);
       // 주인 구역
-      const mine: Zone[] = [buildGarden(c), buildTech(c)];
+      const mine: Zone[] = [buildGarden(c), buildTech(c), buildMars(c)];
       hangarCeiling(c);
       marsMural(c);
       timelineWall(c);

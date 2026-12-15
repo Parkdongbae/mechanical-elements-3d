@@ -339,7 +339,8 @@ export function buildFlights(kit: HallKit): Zone {
   const part = new THREE.Mesh(new THREE.BoxGeometry(0.2, 6, wallLen), kit.bright ? new THREE.MeshStandardMaterial({ color: BRIGHT.wall, roughness: 0.85 }) : darkMetal({ color: 0x151a22, rough: 0.5 }));
   part.position.set(PART_X, 3, wallZ);
   const stripMat = emissive(kit.color, kit.bright ? 1.6 : 3.2);
-  const strip1 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, wallLen), stripMat);
+  // 빛 줄은 칸막이 양 끝보다 1 cm 짧게 — 끝면이 칸막이 끝면과 한 평면이면 깜박인다
+  const strip1 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, wallLen - 0.02), stripMat);
   strip1.position.set(PART_X + 0.1, 0.12, wallZ);
   const strip2 = strip1.clone();
   strip2.position.y = 5.86;

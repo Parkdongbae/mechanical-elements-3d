@@ -132,7 +132,8 @@ export function buildGarden(c: Ctx): Zone {
   top.receiveShadow = true;
   c.statics.add(base, top);
   for (const dz of [-2.4, 2.4]) {
-    const strip = new THREE.Mesh(new THREE.BoxGeometry(w, 0.025, 0.025), M.glow);
+    // 빛 줄 끝면이 받침 끝면과 한 평면이면 깜박인다 — 양 끝을 5 mm 씩 짧게
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(w - 0.01, 0.025, 0.025), M.glow);
     strip.position.set(cx, PLINTH_H - 0.02, Z + dz * 1.002);
     c.statics.add(strip);
   }

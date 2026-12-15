@@ -191,8 +191,9 @@ export function makeMegapack(m: Mats, size = 1): Megapack {
   // 앞 문짝 이음매(세로 줄) + 아래 환기살 + 지붕 팬 덮개
   const n = 5;
   for (let i = 1; i < n; i++) {
-    const v = new THREE.Mesh(new THREE.BoxGeometry(0.004 * size, h * 0.9, 0.004), m.frame);
-    v.position.set(-w / 2 + (w / n) * i, 0.025 * size + h / 2, d / 2 + 0.002);
+    // 이음매 앞면(d/2 + 3 mm)은 환기살·눈금 띠 앞면(d/2 + 4 mm)보다 1 mm 뒤 — 같은 평면이면 엇갈리는 곳이 깜박인다
+    const v = new THREE.Mesh(new THREE.BoxGeometry(0.004 * size, h * 0.9, 0.003), m.frame);
+    v.position.set(-w / 2 + (w / n) * i, 0.025 * size + h / 2, d / 2 + 0.0015);
     g.add(v);
   }
   const vent = new THREE.Mesh(new THREE.BoxGeometry(w * 0.9, h * 0.1, 0.004), m.dark);

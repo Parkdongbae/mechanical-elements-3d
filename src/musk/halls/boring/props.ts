@@ -7,8 +7,9 @@ import { ORANGE } from './consts';
 /** 긴 네모 받침(윗면 y = h). 모서리에 주황 빛 줄 */
 export function longPlinth(w: number, d: number, h: number, color = ORANGE): THREE.Group {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h - 0.1, d), darkMetal({ color: 0x1d2128, rough: 0.3 }));
-  body.position.y = 0.1 + (h - 0.1) / 2;
+  // 몸통 윗면은 윗판(두께 5 cm) 밑면에서 끝낸다 — 윗판 윗면과 같은 높이에 면이 둘 생겨 줄무늬로 깜박이지 않게
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h - 0.15, d), darkMetal({ color: 0x1d2128, rough: 0.3 }));
+  body.position.y = 0.1 + (h - 0.15) / 2;
   g.add(body);
   const foot = new THREE.Mesh(new THREE.BoxGeometry(w - 0.14, 0.1, d - 0.14), darkMetal({ color: 0x0f1115 }));
   foot.position.y = 0.05;

@@ -1067,8 +1067,10 @@ export function drawTrackMap(tr: Track, g: CanvasRenderingContext2D, x: number, 
     g.fill();
     g.font = `800 26px ${FONT}`;
     g.textAlign = 'center';
+    g.textBaseline = 'alphabetic'; // 패널 글이 남긴 'top' 이면 「출발」(dy < 0)이 길 위로 내려와 겹친다
     g.fillStyle = '#ffffff';
     g.fillText(label, px, pz + dy);
+    g.textBaseline = 'top';
   };
   const L = DRIVE.mapLabels;
   dot(tr.marks.start, '#ff4a4a', L.start, -18);
