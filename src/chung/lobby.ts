@@ -30,7 +30,7 @@ const EXIT_ANGLE = Math.PI / 2; // +z(남쪽) = 입구/출구
 /** 문 자리(출구에서 45°씩, 북쪽 한 칸은 회사 나무) */
 const DOOR_SLOTS = [1, 2, 3, 5, 6, 7];
 const TREE_ANGLE = EXIT_ANGLE + Math.PI; // 북쪽
-const MAP_R = 2.75;
+const MAP_R = 3.25;
 const MAP_TOP = 1.0;
 
 const hallColor = (id: string | null | undefined): number | undefined => CHUNG_HALLS.find((h) => h.id === id)?.color;
@@ -543,23 +543,23 @@ export class ChungLobby implements Hall {
     });
     // 지도 위 매단 빛 고리(조형물이 멀리서도 보이게)
     const haloY = H + 0.9;
-    const halo = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.05, 10, 128), emissive(CHUNG_LOBBY_COLOR, kit.bright ? 1.6 : 3.4));
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.05, 10, 128), emissive(CHUNG_LOBBY_COLOR, kit.bright ? 1.6 : 3.4));
     halo.rotation.x = Math.PI / 2;
     halo.position.y = haloY;
     kit.root.add(halo);
     this.halo = halo;
-    const halo2 = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.11, 10, 128), kit.bright ? new THREE.MeshStandardMaterial({ color: 0x3a3f48, metalness: 0.7, roughness: 0.35 }) : darkMetal({ color: 0x14171c }));
+    const halo2 = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.11, 10, 128), kit.bright ? new THREE.MeshStandardMaterial({ color: 0x3a3f48, metalness: 0.7, roughness: 0.35 }) : darkMetal({ color: 0x14171c }));
     halo2.rotation.x = Math.PI / 2;
     halo2.position.y = haloY + 0.1;
     kit.root.add(halo2);
     for (let i = 0; i < 3; i++) {
       const a = (i / 3) * Math.PI * 2 + 0.3;
       const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, H + 5.5 - haloY - 0.4, 6), darkMetal());
-      wire.position.set(Math.cos(a) * 2.3, (haloY + H + 5.5) / 2 - 0.1, Math.sin(a) * 2.3);
+      wire.position.set(Math.cos(a) * 2.7, (haloY + H + 5.5) / 2 - 0.1, Math.sin(a) * 2.7);
       kit.root.add(wire);
     }
     if (!kit.bright) {
-      const cone = lightCone(haloY - MAP_TOP, 2.7, 0xffd9a0, 0.06, 2.25);
+      const cone = lightCone(haloY - MAP_TOP, 3.1, 0xffd9a0, 0.06, 2.65);
       cone.position.y = haloY - 0.05;
       cone.layers.set(LAYER_NO_REFLECT);
       kit.root.add(cone);
@@ -669,7 +669,8 @@ export class ChungLobby implements Hall {
       kit.root.add(k);
       kit.collider.addBox(x, z, 1.05, 0.15, rot);
     };
-    kiosk(TEXT.sign, -4.6, R - 5.2, 0.55);
+    // 소개 안내판은 입구 왼쪽 앞, 문 사이 벽 글(112.5°)을 보는 카메라 시선 밖에 둔다
+    kiosk(TEXT.sign, -3.0, R - 8.4, 0.6);
     kiosk(TEXT.controls, -7.3, R - 7.4, 0.85);
 
     // ── 안내 로봇 ──

@@ -200,7 +200,7 @@ export function miniTanker(seaColor = 0x1d5c8c): Mini {
   g.add(mesh(new THREE.CylinderGeometry(0.004, 0.005, 0.12, 8), white, 0.47, 0.17, 0));
   // 바다(투명 판)
   const sea = new THREE.Mesh(
-    new THREE.BoxGeometry(L + 0.2, 0.042, 0.42),
+    new THREE.BoxGeometry(L + 0.06, 0.042, 0.3),
     new THREE.MeshPhysicalMaterial({ color: seaColor, metalness: 0.1, roughness: 0.15, transparent: true, opacity: 0.7, clearcoat: 1 })
   );
   sea.position.y = 0.021;
@@ -405,9 +405,9 @@ export function miniQuadruped(color = 0x8fb3d9): Mini {
   const body = new THREE.Group();
   body.position.y = BODY_Y;
   g.add(body);
-  body.add(mesh(rbox(0.5, 0.11, 0.2, 0.04), shellM, 0, 0, 0));
-  body.add(mesh(rbox(0.44, 0.02, 0.21, 0.008), accent, 0, 0.049, 0));
-  body.add(mesh(rbox(0.3, 0.04, 0.12, 0.015), joint, -0.02, 0.07, 0));
+  body.add(mesh(rbox(0.52, 0.13, 0.22, 0.045), shellM, 0, 0, 0));
+  body.add(mesh(rbox(0.46, 0.02, 0.23, 0.008), accent, 0, 0.059, 0));
+  body.add(mesh(rbox(0.3, 0.04, 0.12, 0.015), joint, -0.02, 0.08, 0));
   // 머리 쪽 센서(짙은 유리 + 빛 점)
   body.add(mesh(rbox(0.06, 0.07, 0.16, 0.02), joint, 0.27, 0, 0));
   const eyeM = emissive(0x6fd3ff, 4);
@@ -425,14 +425,14 @@ export function miniQuadruped(color = 0x8fb3d9): Mini {
     const hip = new THREE.Group();
     hip.position.set(x, -0.02, z);
     body.add(hip);
-    hip.add(mesh(new THREE.SphereGeometry(0.035, 16, 12), joint));
-    hip.add(mesh(rbox(0.05, UP, 0.045, 0.018), accent, 0, -UP / 2, 0));
+    hip.add(mesh(new THREE.SphereGeometry(0.042, 16, 12), joint));
+    hip.add(mesh(rbox(0.066, UP, 0.056, 0.022), accent, 0, -UP / 2, 0));
     const knee = new THREE.Group();
     knee.position.y = -UP;
     hip.add(knee);
-    knee.add(mesh(new THREE.SphereGeometry(0.026, 14, 10), joint));
-    knee.add(mesh(rbox(0.032, LOW, 0.032, 0.012), shellM, 0, -LOW / 2, 0));
-    knee.add(mesh(new THREE.SphereGeometry(0.022, 12, 10), rubber(0x202226), 0, -LOW, 0));
+    knee.add(mesh(new THREE.SphereGeometry(0.032, 14, 10), joint));
+    knee.add(mesh(rbox(0.04, LOW, 0.04, 0.015), shellM, 0, -LOW / 2, 0));
+    knee.add(mesh(new THREE.SphereGeometry(0.028, 12, 10), rubber(0x202226), 0, -LOW, 0));
     legs.push({ hip, knee, phase: ph });
   }
   const set = (t: number): void => {
