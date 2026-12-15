@@ -251,7 +251,7 @@ export class RideExperience implements Experience {
     const amb = new THREE.Mesh(new THREE.BoxGeometry(W - 0.14, 0.006, 0.006), emissive(0x9fc4ff, 1.6));
     amb.position.set(0, 0.826, 0.572);
     c.add(amb);
-    // 운전대(운전석 앞, 운전자 쪽으로 기울어짐)
+    // 운전대(왼쪽 운전석 앞 — 차 앞이 +z 라서 운전자 왼쪽은 +x. 운전자 쪽으로 기울어짐)
     const sw = new THREE.Group();
     sw.add(new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.017, 12, 48), leather));
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.05, 24), soft);
@@ -267,7 +267,7 @@ export class RideExperience implements Experience {
     col.rotation.x = Math.PI / 2;
     col.position.z = 0.16;
     sw.add(col);
-    sw.position.set(-0.28, 0.84, 0.5);
+    sw.position.set(0.28, 0.84, 0.5);
     sw.rotation.x = -0.5;
     c.add(sw);
     this.wheel = sw;
@@ -326,7 +326,7 @@ export class RideExperience implements Experience {
     dot.rotation.y = Math.PI;
     dot.position.z = -0.011;
     scr.add(bezel, face, dot);
-    scr.position.set(0.04, 1.06, 0.72);
+    scr.position.set(-0.02, 1.06, 0.72); // 차 가운데(운전대 오른쪽)
     scr.rotation.x = 0.16;
     c.add(scr);
     this.mapDot = dot;
@@ -346,7 +346,7 @@ export class RideExperience implements Experience {
     }
     c.add(tube(new THREE.Vector3(-0.66, 1.39, 0.44), new THREE.Vector3(0.66, 1.39, 0.44), 0.03, soft));
     const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.06, 0.025), soft);
-    mirror.position.set(0.02, 1.29, 0.52);
+    mirror.position.set(0, 1.29, 0.52); // 앞유리 가운데 위(운전자에게는 오른쪽 위)
     mirror.rotation.x = -0.15;
     c.add(mirror);
     c.visible = false;

@@ -173,30 +173,37 @@ export const drawSteps: Draw = (g, x, y, w, h) => {
 
 /** 베이거스 루프: 운영 구간 약 6 km 와 지은 터널 16 km 넘음(막대 길이 비) */
 export const drawVegas: Draw = (g, x, y, w, h) => {
+  // 패널 글 그리기가 textBaseline 'top' 을 남겨 두므로 줄 자리를 여기서 직접 정한다(이름표 → 막대 → 값이 겹치지 않게).
   const bars = TEXT.panels.vegas.bars;
-  const bh = Math.min(46, h * 0.2);
   const slot = h / bars.length;
+  const fs = Math.round(Math.max(22, Math.min(30, slot * 0.24)));
+  const bh = Math.round(Math.max(30, Math.min(52, slot * 0.36)));
+  g.textBaseline = 'top';
   bars.forEach((b, i) => {
-    const top = y + i * slot;
-    g.font = '800 30px sans-serif';
+    const top = y + i * slot + Math.max(0, (slot - (fs + 12 + bh)) * 0.35);
+    g.font = `800 ${fs}px sans-serif`;
     g.fillStyle = '#ffffff';
     g.textAlign = 'left';
-    g.fillText(b.label, x, top + 26);
-    const by = top + 40;
+    g.fillText(b.label, x, top);
+    const by = top + fs + 12;
     g.fillStyle = 'rgba(255,255,255,0.08)';
     g.fillRect(x, by, w, bh);
     g.fillStyle = i === 0 ? OR : OR2;
     g.fillRect(x, by, w * b.k, bh);
-    g.font = '800 30px sans-serif';
-    if (b.k < 0.7) {
+    g.textBaseline = 'middle';
+    const tw = g.measureText(b.value).width;
+    if (x + w * b.k + 16 + tw <= x + w) {
+      // 막대 오른쪽 빈칸에 흰 글
       g.fillStyle = '#ffffff';
-      g.fillText(b.value, x + w * b.k + 16, by + bh * 0.72);
+      g.fillText(b.value, x + w * b.k + 16, by + bh / 2);
     } else {
+      // 막대 안 오른쪽 끝에 짙은 글
       g.fillStyle = '#10141c';
       g.textAlign = 'right';
-      g.fillText(b.value, x + w * b.k - 16, by + bh * 0.72);
+      g.fillText(b.value, x + w * b.k - 16, by + bh / 2);
       g.textAlign = 'left';
     }
+    g.textBaseline = 'top';
   });
 };
 

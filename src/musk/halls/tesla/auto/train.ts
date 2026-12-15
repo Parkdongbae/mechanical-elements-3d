@@ -1170,7 +1170,8 @@ export class TrainTable {
     g.font = font(700, 26);
     g.textAlign = 'right';
     g.textBaseline = 'middle';
-    T.inputs.forEach((s, i) => g.fillText(s, 290, 150 + 400 * (0.22 + i * 0.28)));
+    // 입력 점(가운데 x ≈ 292, 반지름 24)의 왼쪽에 띄워 쓴다(글이 점에 가리지 않게)
+    T.inputs.forEach((s, i) => g.fillText(s, 252, 150 + 400 * (0.22 + i * 0.28)));
     g.textAlign = 'left';
     g.fillText(T.output, 820, 150 + 400 * 0.5 + 60);
     this.screenTex.needsUpdate = true;

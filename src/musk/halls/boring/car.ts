@@ -11,7 +11,7 @@ export interface LoopCar {
   wheels: THREE.Object3D[];
   frontWheels: THREE.Object3D[];
   length: number;
-  /** 운전석 눈높이 자리(차 좌표) */
+  /** 운전석 눈높이 자리(차 좌표: 앞 = +z 이므로 운전자 왼쪽 = +x, 왼쪽 운전석) */
   eye: THREE.Vector3;
   tail: THREE.Mesh;
   head: THREE.Mesh;
@@ -306,5 +306,5 @@ export function buildLoopCar(color = 0xe6eaef): LoopCar {
     if (m.isMesh) m.castShadow = false;
   });
   mergeStatic(group, [...wheels.map((w) => w.parent!)]);
-  return { group, wheels, frontWheels: front, length: LEN, eye: new THREE.Vector3(-0.28, 1.14, 0.08), tail, head, paint };
+  return { group, wheels, frontWheels: front, length: LEN, eye: new THREE.Vector3(0.28, 1.14, 0.08), tail, head, paint };
 }
