@@ -124,11 +124,11 @@ export function buildCutterHead(m: HeadMats, seg = 56, low = false): THREE.Group
     spokes.push(g);
   }
   head.add(new THREE.Mesh(mergeGeometries(spokes)!, m.steel(0x8c97a4, 0.42, 0.72)));
-  // 살 가운데 주황 띠
+  // 살 가운데 주황 띠(살 앞면 x 0.03 보다 4 cm 솟게, 뒷면은 살 속에 묻는다)
   const stripe: THREE.BufferGeometry[] = [];
   for (let k = 0; k < 8; k++) {
-    const g = new THREE.BoxGeometry(0.02, R_HEAD - 0.8, 0.07);
-    g.translate(0.032, 0.5 + (R_HEAD - 0.8) / 2, 0);
+    const g = new THREE.BoxGeometry(0.05, R_HEAD - 0.9, 0.07);
+    g.translate(0.045, 0.62 + (R_HEAD - 0.9) / 2, 0);
     g.rotateX((k * Math.PI) / 4);
     stripe.push(g);
   }
@@ -143,13 +143,19 @@ export function buildCutterHead(m: HeadMats, seg = 56, low = false): THREE.Group
     t.position.x = 0.01;
     head.add(t);
   }
-  // 허브와 코
-  head.add(new THREE.Mesh(discGeometry(0.5, -0.6, 0.03, 40), m.graphite));
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), m.orange);
-  nose.rotation.z = -Math.PI / 2;
-  nose.position.x = 0.03;
-  nose.scale.set(0.7, 1, 1);
-  head.add(nose);
+  // 허브: 살 앞면(x 0.03)보다 12 cm 솟은 둥근 받침(살들이 겹치는 가운데 r 0.58 까지 덮는다).
+  // 그 위에 낮은 원뿔 중심부(뚜껑 없는 회전체, 밑단은 허브 속에 묻어 같은 평면에 면이 둘 생기지 않게).
+  head.add(new THREE.Mesh(discGeometry(0.58, -0.6, 0.15, 40), m.graphite));
+  const coneProfile = [
+    new THREE.Vector2(0.44, 0.12),
+    new THREE.Vector2(0.44, 0.22),
+    new THREE.Vector2(0.36, 0.27),
+    new THREE.Vector2(0.14, 0.4),
+    new THREE.Vector2(0.0, 0.42)
+  ];
+  const coneGeo = new THREE.LatheGeometry(coneProfile, 40);
+  coneGeo.rotateZ(-Math.PI / 2); // 축 y → x
+  head.add(new THREE.Mesh(coneGeo, m.orange));
   // 날(커팅 비트): 살 가장자리 두 줄
   const bits = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.1, 0.12), m.bright, 8 * 2 * 6);
   let bi = 0;
@@ -169,16 +175,27 @@ export function buildCutterHead(m: HeadMats, seg = 56, low = false): THREE.Group
   // 디스크 커터: 살 가운데
   const dGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.07, 22);
   dGeo.rotateZ(Math.PI / 2);
-  const discs = new THREE.InstancedMesh(dGeo, m.steel(0xd4dae1, 0.3, 0.6), 8 * 4);
+  const discs = new THREE.InstancedMesh(dGeo, m.steel(0xd4dae1, 0.3, 0.6), 8 * 4 + 4);
   let di = 0;
   for (let k = 0; k < 8; k++) {
     for (const r of [0.85, 1.15, 1.5, 1.78]) {
       te.set((k * Math.PI) / 4, 0, 0);
       tq.setFromEuler(te);
-      tv.set(0.08, r, 0).applyQuaternion(tq);
+      // 살 앞면(x 0.03)에 반쯤 묻혀 얹힌다(뜨지 않게)
+      tv.set(0.06, r, 0).applyQuaternion(tq);
       tm.compose(tv, tq, ts);
       discs.setMatrixAt(di++, tm);
     }
+  }
+  // 중심 커터 4개: 원뿔 비탈(반지름 0.2~0.3)에 비스듬히 박힌다
+  const tilt = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), 0.55); // 원뿔 비탈에 맞춰 바깥으로 기울임
+  const small = new THREE.Vector3(0.8, 0.8, 0.8);
+  for (let k = 0; k < 4; k++) {
+    te.set((k * Math.PI) / 2 + Math.PI / 4, 0, 0);
+    tq.setFromEuler(te);
+    tv.set(0.33, 0.24, 0).applyQuaternion(tq);
+    tm.compose(tv, tq.clone().multiply(tilt), small);
+    discs.setMatrixAt(di++, tm);
   }
   head.add(discs);
   // 구동 통(뒤)과 링 기어
@@ -385,14 +402,18 @@ export class TbmRig {
 
     // ───────── 레일·운반 통·벽 조각 수레 ─────────
     const rails: THREE.BufferGeometry[] = [];
+    // 레일·침목은 흙 상자 왼끝(earthX[0]) 안에서 끝낸다(모형 밖 허공으로 삐져나오지 않게)
+    const railX0 = Math.max(-13.2, o.earthX[0] + 0.15);
     for (const z of [-0.5, 0.5]) {
-      const r = new THREE.BoxGeometry(9.2, 0.06, 0.07);
-      r.translate(-8.6, -1.42, z);
+      const r = new THREE.BoxGeometry(-4.0 - railX0, 0.06, 0.07);
+      r.translate((railX0 - 4.0) / 2, -1.42, z);
       rails.push(r);
     }
     for (let i = 0; i < 19; i++) {
+      const sx = -4.2 - i * 0.48;
+      if (sx - 0.06 < railX0) break;
       const s = new THREE.BoxGeometry(0.12, 0.05, 1.2);
-      s.translate(-4.2 - i * 0.48, -1.46, 0);
+      s.translate(sx, -1.46, 0);
       rails.push(s);
     }
     this.group.add(new THREE.Mesh(mergeGeometries(rails)!, dark));

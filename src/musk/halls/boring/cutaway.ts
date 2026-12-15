@@ -29,7 +29,8 @@ export function buildCutaway(kit: HallKit, pos: [number, number]): CutawayDispla
   const obj = new THREE.Group();
   obj.add(longPlinth(5.3, 1.7, PL_H));
   const inner = new THREE.Group();
-  inner.position.set(4.6 * S, PL_H + 3.6 * S, 0.5);
+  // 흙 상자 바닥(-3.6)이 받침 윗판 윗면(PL_H)과 같은 높이면 깜박인다: 윗판(두께 5 cm) 속으로 2.5 cm 묻는다
+  inner.position.set(4.6 * S, PL_H - 0.025 + 3.6 * S, 0.5);
   inner.scale.setScalar(S);
   inner.add(rig.group);
   obj.add(inner);
