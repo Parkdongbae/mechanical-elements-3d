@@ -1,10 +1,11 @@
 // 「준비 중」 빈 관 — 주제색 방 + 안내 전시대 1개 + 벽 패널 + 로비로 돌아가는 문.
 // 관 작업자가 자기 관을 만들면 halls/<id>/index.ts 가 이 함수를 더는 부르지 않는다.
+// 박물관마다 관 목록(registry)이 달라서 관 항목(HallEntry)을 직접 받는다.
 
 import * as THREE from 'three';
-import type { Hall, HallId } from '../types';
+import type { Hall } from '../types';
 import type { HallKit } from './hallkit';
-import { getHall } from '../registry';
+import type { HallEntry } from '../registry';
 import { miniFor, type Mini } from './minis';
 
 export interface PlaceholderText {
@@ -16,13 +17,14 @@ export interface PlaceholderText {
   panel: string;
   /** 준비 중 글 */
   soon: string;
+  /** 로비 문 위 글(기본 「로비」) */
+  lobby?: string;
 }
 
-export function placeholderHall(id: Exclude<HallId, 'lobby'>, text: PlaceholderText): Hall {
-  const entry = getHall(id)!;
+export function placeholderHall(entry: HallEntry, text: PlaceholderText): Hall {
   let mini: Mini | null = null;
   return {
-    id,
+    id: entry.id,
     name: text.title,
     color: entry.color,
     build(kit: HallKit): void {
@@ -35,9 +37,9 @@ export function placeholderHall(id: Exclude<HallId, 'lobby'>, text: PlaceholderT
         height: 6.5,
         color: entry.color,
         color2: entry.color2,
-        doors: [{ to: 'lobby', label: '로비', kicker: 'LOBBY', wall: 's', offset: 0, color: 0xbfd6ff }]
+        doors: [{ to: 'lobby', label: text.lobby ?? '로비', kicker: 'LOBBY', wall: 's', offset: 0, color: 0xbfd6ff }]
       });
-      mini = miniFor(entry.icon, entry.color);
+      mini = entry.mini ? entry.mini(entry.color) : miniFor(entry.icon ?? 'car', entry.color);
       mini.object.scale.multiplyScalar(entry.icon === 'rocket' ? 1.5 : 1.8);
       const g = new THREE.Group();
       g.add(mini.object);

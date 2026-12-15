@@ -2,6 +2,7 @@
 // 관 작업자가 고칠 수 있는 것은 자기 줄의 `stations`(전시대 수, 홈 카드 「본 전시 n / 전체」용) 하나뿐이다.
 
 import type { HallFactory, HallId } from './types';
+import type { Mini } from './kit/minis';
 
 export type HallIcon = 'car' | 'rocket' | 'satellite' | 'robot' | 'brain' | 'borer' | 'battery';
 
@@ -17,7 +18,10 @@ export interface HallEntry {
   color2: number;
   /** 한 줄 소개 */
   blurb: string;
-  icon: HallIcon;
+  /** 머스크 박물관 미니어처(kit/minis 의 miniFor). 다른 박물관은 mini 를 준다 */
+  icon?: HallIcon;
+  /** 미니어처를 직접 만드는 함수(icon 보다 먼저 쓴다) */
+  mini?: (color: number) => Mini;
   /** 집계에 들어가는 전시대 수(관을 한 번도 안 열었을 때 홈 카드 분모로 쓴다). 준비 중이면 0 */
   stations: number;
   load: () => Promise<{ default: HallFactory }>;

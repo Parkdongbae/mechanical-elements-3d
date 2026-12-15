@@ -2,7 +2,7 @@
 // 모든 요소는 접두어 mk-. 색·글꼴은 tokens.css 와 musk.css 를 따른다. 관 글은 data.ts 에서 넘겨받는다.
 
 import type { QuizQuestion } from '../types';
-import { MUSEUM_UI } from '../lobbyData';
+import type { MuseumUiText } from '../types';
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const hex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
@@ -203,6 +203,16 @@ export class ExpPanel {
 
 // ───────── HUD ─────────
 
+/** HUD 가 박물관마다 다르게 쓰는 것 */
+export interface HudText extends MuseumUiText {
+  /** 박물관 이름(수첩 윗글) */
+  museum: string;
+  /** 배지 전체 수(관 수) */
+  badgeTotal: number;
+  /** HUD 요소의 data-museum(박물관별 색) */
+  id: string;
+}
+
 export interface HudCallbacks {
   onNotebook(): void;
   onSound(): void;
@@ -229,9 +239,11 @@ export class MuskUI {
   private hintTimer = 0;
   private stickId: number | null = null;
 
-  constructor(root: HTMLElement, private cb: HudCallbacks) {
+  constructor(root: HTMLElement, private cb: HudCallbacks, private text: HudText) {
+    const MUSEUM_UI = text;
     const el = document.createElement('div');
     el.className = 'mk-hud';
+    el.dataset.museum = text.id;
     el.innerHTML = `
       <div class="mk-map"><canvas width="300" height="300" aria-label="미니 지도"></canvas><span class="mk-map-name"></span></div>
       <div class="mk-top">
@@ -337,6 +349,7 @@ export class MuskUI {
 
   /** 환경 모드 단추: 지금 밝으면 「어둡게」(달), 어두우면 「밝게」(해) */
   setTheme(bright: boolean): void {
+    const MUSEUM_UI = this.text;
     this.themeBtn.innerHTML = `${bright ? SVG.moon : SVG.sun}<span>${bright ? MUSEUM_UI.toDark : MUSEUM_UI.toBright}</span>`;
     this.themeBtn.title = bright ? MUSEUM_UI.toDark : MUSEUM_UI.toBright;
     this.el.classList.toggle('is-bright', bright);
@@ -510,12 +523,12 @@ export class MuskUI {
     m.innerHTML = `
       <div class="mk-modal-card mk-nb" role="dialog" aria-label="탐험 수첩">
         <header class="mk-modal-head">
-          <div><small>일론 머스크 박물관</small><h2>탐험 수첩</h2></div>
+          <div><small>${esc(this.text.museum)}</small><h2>탐험 수첩</h2></div>
           <button type="button" class="mk-x" aria-label="닫기">${SVG.close}</button>
         </header>
         <div class="mk-nb-sum">
           <span>본 전시 <strong>${total.seen}</strong> / ${total.total}</span>
-          <span>배지 <strong>${total.badges}</strong> / 7</span>
+          <span>배지 <strong>${total.badges}</strong> / ${this.text.badgeTotal}</span>
         </div>
         <div class="mk-nb-list">${list}</div>
         <footer class="mk-modal-foot">

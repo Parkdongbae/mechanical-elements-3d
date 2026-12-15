@@ -1,9 +1,11 @@
-// 홈 화면 「일론 머스크 박물관」 구역 — 「요즘 기계 150」 바로 위. 507 카드(home-mm)와 같은 크기·모양.
-// 그림 3칸은 실제 관 촬영 그림(public/musk/thumb/*.webp, 480×360 — scripts/musk-thumbs.mjs 로 다시 찍는다).
+// 홈 화면 「기업인 박물관」 구역 — 「요즘 기계 150」 바로 위. 카드 두 장을 나란히(넓은 화면 2열, 좁은 화면 1열):
+// 정주영 박물관, 일론 머스크 박물관 순. 카드는 507 카드(home-mm)와 같은 모양.
+// 머스크 카드 그림 3칸은 실제 관 촬영 그림(public/musk/thumb/*.webp, 480×360 — scripts/musk-thumbs.mjs 로 다시 찍는다).
 
 import { museumStats } from './progress';
 import { HALLS, LOBBY_COLOR } from './registry';
 import { ICON } from '../ui/icons';
+import { chungHomeCard } from '../chung/homeCard';
 
 const hex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
 
@@ -20,16 +22,9 @@ function figs(): string {
   ).join('');
 }
 
-/** 「요즘 기계 150」 구역 바로 앞에 들어가는 section HTML */
-export function muskHomeSection(): string {
+function muskHomeCard(): string {
   const st = museumStats();
   return `
-        <section class="home-group home-musk-group">
-          <header class="home-group-head">
-            <h2>일론 머스크 박물관</h2>
-            <p>걸어 다니며 체험하는 전기차·로켓·위성 인터넷</p>
-            <span class="home-group-count">배지 ${st.badges} / 7</span>
-          </header>
           <button type="button" class="home-mm home-musk" data-mode="musk">
             <span class="home-musk-figs" aria-hidden="true">${figs()}</span>
             <span class="home-mm-body">
@@ -41,6 +36,19 @@ export function muskHomeSection(): string {
               </span>
             </span>
             <span class="home-mm-go">${ICON.play}<span>입장하기</span></span>
-          </button>
+          </button>`;
+}
+
+/** 「요즘 기계 150」 구역 바로 앞에 들어가는 section HTML */
+export function museumsHomeSection(): string {
+  return `
+        <section class="home-group home-musk-group home-museums-group">
+          <header class="home-group-head">
+            <h2>기업인 박물관</h2>
+            <p>걸어 다니며 산업과 기술을 체험하는 3D 박물관</p>
+            <span class="home-group-count">2곳</span>
+          </header>
+          <div class="home-museums">${chungHomeCard()}${muskHomeCard()}
+          </div>
         </section>`;
 }

@@ -47,6 +47,8 @@ import { AutoDrive } from './labs/AutoDrive';
 import { clearMmSeen, Gallery } from './mm507/Gallery';
 import { clearMdSeen, ModernGallery } from './modern100/Gallery';
 import { Museum } from './musk/Museum';
+import { MUSK_DEF } from './musk/def';
+import { CHUNG_DEF } from './chung/def';
 import { reloadForNewVersion } from './musk/kit/staleReload';
 import { loadProgress, saveProgress, clearMachineProgress, clearAllProgress, allMachinesCompleted, type ProgressData } from './state/progress';
 import { guessQuality, loadSettings, saveSettings, type AppSettings } from './state/settings';
@@ -611,7 +613,7 @@ function tick(): void {
 
 // ── 화면 전환 (해시 라우팅: #/ 홈, #/m/<id> 미션, #/enc 도감, #/quiz 퀴즈) ──
 
-type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'mm' | 'md' | 'musk';
+type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'mm' | 'md' | 'musk' | 'chung';
 type Screen = 'home' | 'mission' | ModeId;
 let screen: Screen = 'home';
 let activeMode: AppMode | null = null;
@@ -632,7 +634,8 @@ const modes: Record<ModeId, { name: string; mode: AppMode }> = {
   'lab/auto': { name: '자율주행 0~5단계', mode: new AutoDrive() },
   mm: { name: '507 기계 운동', mode: new Gallery() },
   md: { name: '요즘 기계 150', mode: new ModernGallery() },
-  musk: { name: '일론 머스크 박물관', mode: new Museum() }
+  musk: { name: '일론 머스크 박물관', mode: new Museum(MUSK_DEF) },
+  chung: { name: '정주영 박물관', mode: new Museum(CHUNG_DEF) }
 };
 
 const home = new HomeScreen({
@@ -716,7 +719,7 @@ function route(): void {
       thumbs,
       root: modeRoot,
       settings,
-      param: head === 'mm' || head === 'md' || head === 'musk' ? arg : undefined,
+      param: head === 'mm' || head === 'md' || head === 'musk' || head === 'chung' ? arg : undefined,
       navigate: (p) => navigate(p),
       toast: (m, kind, duration) => hud.toast(m, kind, duration),
       goHome: () => navigate(''),

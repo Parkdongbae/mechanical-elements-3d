@@ -2,12 +2,14 @@
 // 같은 평면(간격 < 1.5 mm)·같은 방향 면이 서로 겹치는 곳을 메시 짝별로 보고한다.
 //   node scripts/musk-zfight-scan.mjs [관,관…] [bright|dark]
 //   출력: shots/musk/zscan-<관>-<모드>.json  + 콘솔 요약(간격 0.5 mm 미만 = 확실, 0.5~1.5 mm = 멀리서만)
+//   정주영 박물관: MUSEUM=chung node scripts/musk-zfight-scan.mjs lobby bright  → shots/chung/zscan-…
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const [, , only = 'lobby,tesla,spacex,starlink,optimus,neuralink,energy,boring', mode = 'dark'] = process.argv;
 const BASE = process.env.MUSK_URL ?? `http://localhost:${process.env.PORT ?? 5274}/`;
-mkdirSync('shots/musk', { recursive: true });
+const MUSEUM = process.env.MUSEUM ?? 'musk';
+mkdirSync(`shots/${MUSEUM}`, { recursive: true });
 const errors = [];
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] });
 
@@ -39,7 +41,7 @@ export class ErrorOverlay extends HTMLElement{}`
       localStorage.setItem('musk-theme-v1', m);
     } catch {}
   }, mode);
-  const hash = hall === 'lobby' ? '#/musk' : `#/musk/${hall}`;
+  const hash = hall === 'lobby' ? `#/${MUSEUM}` : `#/${MUSEUM}/${hall}`;
   await page.goto(BASE + hash, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await page.waitForFunction((h) => window.__musk && window.__musk.state().ready && window.__musk.state().hall === h && !document.querySelector('.mk-fade.is-on'), hall, { timeout: 120000 });
   await page.waitForTimeout(2500);
@@ -298,7 +300,7 @@ const halls = only.split(',');
 for (const h of halls) {
   const p = await openPage(h);
   const r = await p.evaluate(scan);
-  const f = `shots/musk/zscan-${h}-${mode}.json`;
+  const f = `shots/${MUSEUM}/zscan-${h}-${mode}.json`;
   writeFileSync(f, JSON.stringify(r, null, 1));
   const sure = r.pairs.filter((q) => q.gapMm < 0.5 && !q.po);
   const seen = sure.filter((q) => q.vis > 0);

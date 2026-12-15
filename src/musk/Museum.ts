@@ -1,12 +1,12 @@
-// 「일론 머스크 박물관」 AppMode — #/musk(로비), #/musk/<관 id>.
+// 박물관 AppMode(공용) — 박물관 정의(MuseumDef) 하나를 받아 돈다.
+//  일론 머스크 박물관: #/musk(로비), #/musk/<관 id>   정주영 박물관: #/chung(로비), #/chung/<관 id>
 // 관을 고르고(동적 import), 전시장 환경을 켜고/끄고, 걷기·체험·수첩·미니 지도·진행 저장을 맡는다.
-// 검증용 전역 훅 window.__musk(촬영 스크립트 scripts/musk-shots.mjs 가 쓴다).
+// 검증용 전역 훅 window.__museum(= window.__musk, 촬영 스크립트 scripts/musk-shots.mjs·chung-shots.mjs 가 쓴다).
 
 import * as THREE from 'three';
 import type { AppMode, ModeContext } from '../modes/types';
-import type { CameraView, Experience, ExperienceCtx, Hall, HallId } from './types';
-import { HALLS, getHall, LOBBY_COLOR } from './registry';
-import { createLobby } from './lobby';
+import type { CameraView, Experience, ExperienceCtx, Hall, HallId, MuseumDef } from './types';
+import type { HallEntry } from './registry';
 import { HallKit, type Interactable, type KitHost } from './kit/hallkit';
 import { MuseumEnv } from './kit/env';
 import { CameraRig, Input, Player } from './kit/player';
@@ -14,7 +14,7 @@ import { ExpPanel, MuskUI, type NotebookHall } from './kit/ui';
 import type { StationHandle } from './kit/station';
 import { setFxQuality } from './kit/fx';
 import { setMuskSoundOn, sfx, startHum, stopHum } from './kit/audio';
-import { hallStats, loadMuskProgress, markSeen, museumStats, recordQuiz, registerStations } from './progress';
+import { setActiveProgress, type ProgressStore } from './progress';
 import { saveSettings } from '../state/settings';
 import { isBright, reloadMuseumTheme, setMuseumTheme } from './kit/theme';
 import { isChunkLoadError, reloadForNewVersion } from './kit/staleReload';
@@ -22,8 +22,6 @@ import { ICON } from '../ui/icons';
 
 type Target = HallId | 'home';
 
-/** 관에서 로비로 돌아올 때 그 관 문 앞에 서게 */
-let lastFrom: HallId | null = null;
 let sharedPlayer: Player | null = null;
 
 interface ExpState {
@@ -52,11 +50,29 @@ interface MuskHook {
 
 declare global {
   interface Window {
+    /** 지금 박물관의 검증 훅 */
+    __museum?: MuskHook;
+    /** 예전 이름(같은 것을 가리킨다 — 기존 촬영 스크립트용) */
     __musk?: MuskHook;
   }
 }
 
 export class Museum implements AppMode {
+  /** 관에서 로비로 돌아올 때 그 관 문 앞에 서게 */
+  private lastFrom: HallId | null = null;
+  private readonly halls: HallEntry[];
+  private readonly lobbyColor: number;
+  private readonly progress: ProgressStore;
+
+  constructor(private readonly def: MuseumDef) {
+    this.halls = def.halls;
+    this.lobbyColor = def.lobbyColor;
+    this.progress = def.progress;
+  }
+
+  private getHall(id: string): HallEntry | undefined {
+    return this.halls.find((h) => h.id === id);
+  }
   private ctx: ModeContext | null = null;
   private env: MuseumEnv | null = null;
   private input: Input | null = null;
@@ -79,7 +95,7 @@ export class Museum implements AppMode {
   private nav: { btn: HTMLElement; name: HTMLElement; html: string; aria: string; text: string } | null = null;
 
   /**
-   * 앱 왼쪽 위 단추(#mode-nav): 관 안에서는 「‹ 박물관 로비」(박물관 로비로), 로비에서는 집 아이콘 + 「일론 머스크 박물관」(홈으로 — 앱 기본 동작).
+   * 앱 왼쪽 위 단추(#mode-nav): 관 안에서는 「‹ 박물관 로비」(박물관 로비로), 로비에서는 집 아이콘 + 박물관 이름(홈으로 — 앱 기본 동작).
    * 앱 단추의 기본 click(홈으로)보다 먼저(capture) 받아 관 안에서만 가로챈다.
    */
   private onNavClick = (e: Event): void => {
@@ -131,6 +147,7 @@ export class Museum implements AppMode {
     this.leaving = false;
     const sm = ctx.sceneMgr;
     setMuskSoundOn(ctx.settings.sound);
+    setActiveProgress(this.progress);
     setFxQuality(sm.getQuality());
     this.env = new MuseumEnv(sm);
     this.env.theme(reloadMuseumTheme() === 'bright');
@@ -149,7 +166,7 @@ export class Museum implements AppMode {
       onStick: (x, y) => {
         if (this.input) this.input.stick = { x, y };
       }
-    });
+    }, { ...this.def.ui, museum: this.def.title, badgeTotal: this.halls.length, id: this.def.id });
     this.ui.setSound(ctx.settings.sound);
     this.ui.setTheme(isBright());
     this.player = sharedPlayer ??= new Player();
@@ -158,7 +175,7 @@ export class Museum implements AppMode {
     sm.add(this.player.object);
     this.rig = new CameraRig(sm.camera);
     const param = ctx.param ?? '';
-    const id: HallId = getHall(param) ? (param as HallId) : 'lobby';
+    const id: HallId = this.getHall(param) ? (param as HallId) : 'lobby';
     this.navHall = id;
     this.bindNav();
     void this.load(id);
@@ -187,9 +204,9 @@ export class Museum implements AppMode {
     if (!keep) ui.fade(true, true);
     let hall: Hall;
     try {
-      if (id === 'lobby') hall = createLobby();
+      if (id === 'lobby') hall = this.def.createLobby();
       else {
-        const mod = await getHall(id)!.load();
+        const mod = await this.getHall(id)!.load();
         if (token !== this.token) return;
         hall = mod.default();
       }
@@ -208,7 +225,7 @@ export class Museum implements AppMode {
     sm.add(kit.root);
     const counted = kit.stations.filter((s) => !s.spec.extra);
     const quizTotal = counted.reduce((n, s) => n + (s.spec.quiz?.length ?? 0), 0);
-    registerStations(
+    this.progress.registerStations(
       id,
       counted.map((s) => ({ id: s.spec.id, title: s.spec.title })),
       quizTotal
@@ -223,6 +240,7 @@ export class Museum implements AppMode {
     const doors = kit.rooms.flatMap((r) => r.doors);
     let sp = kit.spawnPoint;
     let fromDoor = false;
+    const lastFrom = this.lastFrom;
     const via = lastFrom && lastFrom !== id ? doors.find((dd) => dd.spec.to === lastFrom) : undefined;
     if (via) {
       sp = inside(via);
@@ -239,7 +257,7 @@ export class Museum implements AppMode {
         }
       }
     }
-    lastFrom = null;
+    this.lastFrom = null;
     const player = this.player!;
     if (keep) {
       player.place(keep.x, keep.z, keep.yaw);
@@ -259,12 +277,12 @@ export class Museum implements AppMode {
       void 0;
     }
     if (token !== this.token) return;
-    const color = id === 'lobby' ? LOBBY_COLOR : hall.color;
+    const color = id === 'lobby' ? this.lobbyColor : hall.color;
     ui.setHallName(hall.name, color);
     this.refreshBook();
     if (keep) return;
     ui.fade(false);
-    ui.showTitle(hall.name, '일론 머스크 박물관', color);
+    ui.showTitle(hall.name, this.def.title, color);
     startHum(id === 'lobby' ? 55 : 49);
   }
 
@@ -289,7 +307,9 @@ export class Museum implements AppMode {
     this.env = null;
     stopHum();
     this.near = null;
-    if (window.__musk) delete window.__musk;
+    if (window.__museum && window.__museum === this.hook) delete window.__museum;
+    if (window.__musk && window.__musk === this.hook) delete window.__musk;
+    this.hook = null;
     this.ctx = null;
   }
 
@@ -303,10 +323,10 @@ export class Museum implements AppMode {
     const ctx = this.ctx;
     const from = this.hallId;
     window.setTimeout(() => {
-      lastFrom = from;
+      this.lastFrom = from;
       if (to === 'home') ctx.goHome();
       else {
-        const path = to === 'lobby' ? 'musk' : `musk/${to}`;
+        const path = to === 'lobby' ? this.def.id : `${this.def.id}/${to}`;
         if (ctx.navigate) ctx.navigate(path);
         else location.hash = `#/${path}`;
       }
@@ -324,7 +344,7 @@ export class Museum implements AppMode {
     if (this.exp || !this.ui || !this.kit) return;
     const spec = h.spec;
     if (!spec.extra) {
-      const r = markSeen(this.hallId, spec.id);
+      const r = this.progress.markSeen(this.hallId, spec.id);
       h.seen = true;
       if (r.badge && this.hallId !== 'lobby') {
         window.setTimeout(() => {
@@ -342,7 +362,7 @@ export class Museum implements AppMode {
         this.kit.color,
         spec.quiz,
         (c) => {
-          recordQuiz(hallId, c);
+          this.progress.recordQuiz(hallId, c);
           this.refreshBook();
         },
         (ok) => sfx(ok ? 'ok' : 'wrong')
@@ -438,15 +458,15 @@ export class Museum implements AppMode {
 
   private refreshBook(): void {
     if (!this.ui) return;
-    const st = hallStats(this.hallId);
+    const st = this.progress.hallStats(this.hallId);
     this.ui.setBookCount(st.total ? `${st.seen}/${st.total}` : '');
   }
 
   private openNotebook(): void {
     if (!this.ui || this.exp) return;
     sfx('open');
-    const p = loadMuskProgress();
-    const list: NotebookHall[] = [{ id: 'lobby', name: '로비', color: LOBBY_COLOR }, ...HALLS].map((h) => {
+    const p = this.progress.load();
+    const list: NotebookHall[] = [{ id: 'lobby', name: '로비', color: this.lobbyColor }, ...this.halls].map((h) => {
       const ids = p.stations[h.id] ?? [];
       const titles = p.titles[h.id] ?? [];
       const seen = p.seen[h.id] ?? [];
@@ -462,7 +482,7 @@ export class Museum implements AppMode {
         ready: !!p.stations[h.id]
       };
     });
-    this.ui.openNotebook(list, museumStats(), {
+    this.ui.openNotebook(list, this.progress.museumStats(), {
       onLobby: this.hallId === 'lobby' ? undefined : () => this.goTo('lobby'),
       onHome: () => this.goTo('home'),
       onHelp: () => this.ui?.showHint()
@@ -584,10 +604,12 @@ export class Museum implements AppMode {
 
   // ── 검증용 훅 ──
 
+  private hook: MuskHook | null = null;
+
   private installHook(): void {
     const self = this;
     const findI = (id: string): Interactable | undefined => self.kit?.interactables.find((i) => i.id === id || i.id === `station:${id}` || i.id === `door:${id}` || i.id === `talk:${id}`);
-    window.__musk = {
+    const hook: MuskHook = {
       state() {
         const k = self.kit;
         return {
@@ -600,7 +622,8 @@ export class Museum implements AppMode {
           interactables: k?.interactables.map((i) => ({ id: i.id, x: +i.x.toFixed(2), z: +i.z.toFixed(2) })) ?? [],
           doors: k?.rooms.flatMap((r) => r.doors).map((d) => ({ to: d.spec.to, x: +d.front.x.toFixed(2), z: +d.front.z.toFixed(2), yaw: +d.front.yaw.toFixed(3), open: +d.open.toFixed(2) })) ?? [],
           stations: k?.stations.map((s) => ({ id: s.spec.id, seen: s.seen, extra: !!s.spec.extra })) ?? [],
-          progress: museumStats(),
+          museum: self.def.id,
+          progress: self.progress.museumStats(),
           quality: self.ctx?.sceneMgr.getQuality(),
           calls: self.ctx?.sceneMgr.renderer.info.render.calls ?? 0,
           cam: self.ctx ? self.ctx.sceneMgr.camera.position.toArray().map((v) => +v.toFixed(2)) : null,
@@ -733,6 +756,9 @@ export class Museum implements AppMode {
         };
       }
     };
+    this.hook = hook;
+    window.__museum = hook;
+    window.__musk = hook;
   }
 }
 
