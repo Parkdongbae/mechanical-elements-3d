@@ -5,7 +5,7 @@ import type { HallEntry } from '../musk/registry';
 import { miniChip, miniExcavator, miniLadle, miniPony, miniQuadruped, miniTanker } from './minis';
 
 export const CHUNG_HALLS: HallEntry[] = [
-  { id: 'build', name: '건설관', short: '건설관', color: 0xf5c518, color2: 0xa9aeb4, blurb: '고속도로·댐·바다 위 항구·유조선 공법', mini: miniExcavator, stations: 0, load: () => import('./halls/build') },
+  { id: 'build', name: '건설관', short: '건설관', color: 0xf5c518, color2: 0xa9aeb4, blurb: '고속도로·댐·바다 위 항구·유조선 공법', mini: miniExcavator, stations: 14, load: () => import('./halls/build') },
   { id: 'ship', name: '조선관', short: '조선관', color: 0x2a6fa8, color2: 0xb5532f, blurb: '울산 조선소와 골리앗 크레인, 지금의 배', mini: () => miniTanker(0x2a6fa8), stations: 19, load: () => import('./halls/ship') },
   { id: 'car', name: '자동차관', short: '자동차관', color: 0xf07a28, color2: 0x8cc8ec, blurb: '수리 공장에서 포니까지, 그리고 전기차', mini: miniPony, stations: 0, load: () => import('./halls/car') },
   { id: 'steel', name: '제철관', short: '제철관', color: 0xff4a1c, color2: 0xffb347, blurb: '쇳물에서 자동차 강판까지', mini: miniLadle, stations: 0, load: () => import('./halls/steel') },
