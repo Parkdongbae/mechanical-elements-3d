@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import type { Hall } from '../../../musk/types';
 import type { HallKit } from '../../../musk/kit/hallkit';
 import { mergeStatic } from '../../../musk/kit/merge';
+import { collapseStatics, mergeKitPanels, mergePedestals, mergeStationPools } from '../mergePanels';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildLine } from './line';
 import { buildNow } from './now';
@@ -64,6 +65,7 @@ export default function createHall(): Hall {
       own(() => buildOwnEngine(c), 'own-engine');
       own(() => buildRoomDecor(c), 'room');
       mergeStatic(c.statics);
+      collapseStatics(c.statics);
       // 다른 작업자 구역 — 한 구역이 짓다가 오류를 내도 관은 열린다(오류는 콘솔에 남긴다)
       const safe = (f: (k: HallKit) => Zone, name: string): Zone => {
         try {
@@ -84,6 +86,9 @@ export default function createHall(): Hall {
         console.error('[car] 안내도를 짓지 못했어요', e);
       }
       trimDrawCalls(kit.root);
+      mergePedestals(kit.root, 'car:pedestals');
+      mergeKitPanels(kit.root, 'car:panels');
+      updaters.push(mergeStationPools(kit.root, 'car:pools'));
       // 거리 단순화 목록(주인 구역은 kit.root, 조립 라인 방은 line-room 묶음에 적어 둠)
       lods = [];
       kit.root.traverse((o) => {
@@ -96,7 +101,7 @@ export default function createHall(): Hall {
     },
     update(dt, t) {
       for (const u of updaters) u(dt, t);
-      // 거리 단순화: 0.2초마다 카메라와 먼 작은 부품을 숨긴다
+      // 거리 단순화: 0.2초마다 카메라와 먼(엔진 24~26 m, 작업자 32 m 넘게) 작은 부품을 숨긴다 — 걸을 때 덜 튀어 보이게 처음(20~22 m)보다 멀리서
       lodT -= dt;
       if (myKit && lodT <= 0) {
         lodT = 0.2;

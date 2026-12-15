@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { canvasTex } from '../common';
 import { mergeStatic } from '../../../../musk/kit/merge';
+import { collapseStatics } from '../../mergePanels';
 
 /** 단면 곡선(한쪽 현 [z, y], 바닥 가운데 → 뱃전)을 x 를 따라 이은 껍질. 양쪽 현을 만든다 */
 function loft(xs: number[], section: (i: number) => [number, number][]): THREE.BufferGeometry {
@@ -434,6 +435,7 @@ export function buildTurtle(): Turtle {
     }
   }
   mergeStatic(stat);
+  collapseStatics(stat);
 
   // ── 노(양쪽 8개씩, 저으며 움직임) — InstancedMesh 한 번 그리기
   const N = 8;

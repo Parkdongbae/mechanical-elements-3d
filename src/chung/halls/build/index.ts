@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import type { Hall } from '../../../musk/types';
 import type { HallKit } from '../../../musk/kit/hallkit';
 import { mergeStatic } from '../../../musk/kit/merge';
+import { collapseStatics, mergeKitPanels, mergePedestals, mergeStationPools } from '../mergePanels';
 import { buildJubail } from './jubail';
 import { buildTanker } from './tanker';
 import { buildRoad } from './road';
@@ -18,6 +19,7 @@ import { makeCtx, BUILD_COLOR, GRAY, W, D, H, type Zone } from './common';
 
 export default function createHall(): Hall {
   let zones: Zone[] = [];
+  let pools: () => void = () => {};
   return {
     id: 'build',
     name: TEXT.name,
@@ -39,15 +41,23 @@ export default function createHall(): Hall {
       // 주인 구역(그때 길·댐, 지금, 방 장식, 퀴즈). 다른 두 구역은 각자 폴더의 작업자가 만든다
       const mine = [buildDecor(c), buildRoad(c), buildDam(c), buildNow(c), buildQuiz(c)];
       mergeStatic(c.statics);
+      collapseStatics(c.statics);
       zones = [...mine, buildJubail(kit), buildTanker(kit)];
+      mergePedestals(kit.root, 'build:pedestals');
+      mergeKitPanels(kit.root, 'build:panels');
+      pools = mergeStationPools(kit.root, 'build:pools');
+      if (import.meta.env.DEV) (window as unknown as { __buildkit?: HallKit }).__buildkit = kit;
       kit.spawn(0, 13.5, Math.PI);
     },
     update(dt, t) {
       for (const z of zones) z.update(dt, t);
+      pools();
     },
     dispose() {
       for (const z of zones) z.dispose();
       zones = [];
+      pools = () => {};
+      if (import.meta.env.DEV) delete (window as unknown as { __buildkit?: HallKit }).__buildkit;
     }
   };
 }

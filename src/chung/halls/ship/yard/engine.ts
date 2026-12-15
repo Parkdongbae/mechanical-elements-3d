@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import type { Experience, ExperienceCtx } from '../../../../musk/types';
-import { type Ctx, boxPlinth, tagSheet, RUST } from '../common';
+import { type Ctx, boxPlinth, tagSheet, rootLabel, RUST } from '../common';
 import { TEXT } from '../data';
 import { propeller } from '../hull';
 import { emissive } from '../../../../musk/kit/mats';
@@ -122,14 +122,16 @@ export function buildEngine(c: Ctx, pos: [number, number]): EngineDisplay {
   const flashes = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 12, 8), emissive(0xffa040, 5), N);
   pistons.castShadow = rods.castShadow = true;
   root.add(pistons, rods, flashes);
-  mergeStatic(stat);
+  // 움직이지 않는 부분은 관 전체 statics 로 옮겨 다른 전시의 같은 재질과 함께 합친다(그리기 호출 줄이기)
+  root.updateMatrixWorld(true);
+  c.statics.attach(stat);
   mergeStatic(crank);
   const m4 = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   const v = new THREE.Vector3();
   const one = new THREE.Vector3(1, 1, 1);
   const ax = new THREE.Vector3(1, 0, 0);
-  root.add(
+  rootLabel(c, root,
     tagSheet(
       [
         { text: TEXT.engine.labels.piston, pos: [x0 - 0.25, topY - 0.05, 0.1] },

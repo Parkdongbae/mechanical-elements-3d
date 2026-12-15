@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { Members, Lines } from './geom';
 import { emissive, glass } from '../../../../musk/kit/mats';
 import { mergeStatic } from '../../../../musk/kit/merge';
+import { collapseStatics } from '../../mergePanels';
 
 export const SPAN = 124;
 export const RAIL_Z = SPAN / 2;
@@ -396,6 +397,8 @@ export function buildCraneModel(o: CraneOpts): CraneModel {
   // 움직이지 않는 문틀 부분 합치기(트롤리·갈고리·줄·바퀴·인스턴스는 그대로)
   mergeStatic(solid);
   for (const g of [trolley, trolley2, hook, hook2]) mergeStatic(g);
+  // 색·거칠기만 다른 재질끼리 한 번 더 합친다(그리기 호출 줄이기, 겉모습 같음)
+  for (const g of [solid, trolley, trolley2, hook, hook2]) collapseStatics(g);
 
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();

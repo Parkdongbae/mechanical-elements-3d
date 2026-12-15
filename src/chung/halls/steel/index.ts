@@ -15,6 +15,7 @@ import { TEXT } from './data';
 import { makeCtx, STEEL_COLOR, STEEL_COLOR2 } from './common';
 import { buildRoomDecor } from './room';
 import { buildWorks } from './works';
+import { mergeStationPools } from '../mergePanels';
 
 /**
  * 그리기 호출 줄이기: three.js 는 양면(DoubleSide) 반투명 재질을 뒷면·앞면 두 번 그린다.
@@ -44,7 +45,7 @@ function mergeLabels(root: THREE.Object3D): void {
     const m = o as THREE.Mesh;
     if (!m.isMesh || (m as unknown as THREE.InstancedMesh).isInstancedMesh || !m.visible || m.children.length) continue;
     const mat = m.material as THREE.MeshBasicMaterial;
-    if (Array.isArray(mat) || mat.type !== 'MeshBasicMaterial' || !mat.transparent || mat.polygonOffset || !mat.map || !m.geometry.attributes.uv) continue;
+    if (Array.isArray(mat) || mat.type !== 'MeshBasicMaterial' || !mat.transparent || mat.polygonOffset || mat.vertexColors || !mat.map || !m.geometry.attributes.uv) continue;
     const cv = mat.map.image as HTMLCanvasElement;
     if (!(cv instanceof HTMLCanvasElement) || cv.width > 2048 || cv.height > 1024) continue;
     if (mat.map.repeat.x !== 1 || mat.map.repeat.y !== 1 || mat.map.offset.x !== 0 || mat.map.offset.y !== 0) continue;
@@ -149,6 +150,8 @@ export default function createHall(): Hall {
       works = wk;
       updaters.push(decor.update, wk.update);
       mergeStatic(c.statics);
+      // 전시대 바닥 빛(숨 쉬듯 밝아짐)은 이름표 아틀라스에 들어가면 움직임이 멈추므로 따로 합친다
+      updaters.push(mergeStationPools(kit.root, 'steel:pools'));
       mergeLabels(kit.root);
       singlePassFlat(kit.root);
       // 다른 작업자 구역은 내 것을 합친 뒤에 지어서, 그 구역의 글자 판·움직이는 것을 건드리지 않는다

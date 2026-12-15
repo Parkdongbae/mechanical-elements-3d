@@ -11,6 +11,7 @@ import { TEXT } from './data';
 import { makeCtx, ROBOT_COLOR, ROBOT_COLOR2, mergeLabels, mergePedestals, singlePassFlat } from './common';
 import { buildRoomDecor } from './room';
 import { buildLegs } from './legs';
+import { mergeStationPools } from '../mergePanels';
 
 export default function createHall(): Hall {
   let zones: Zone[] = [];
@@ -52,6 +53,8 @@ export default function createHall(): Hall {
       mergeStatic(c.statics);
       // 그리기 호출 줄이기는 주인 것만(others 구역을 짓기 전에 — 그 구역의 물체는 건드리지 않는다)
       mergePedestals(kit.root);
+      // 전시대 바닥 빛(숨 쉬듯 밝아짐)은 이름표 아틀라스에 들어가면 움직임이 멈추므로 따로 합친다
+      updaters.push(mergeStationPools(kit.root, 'robot:pools'));
       mergeLabels(kit.root);
       singlePassFlat(kit.root);
       // 다른 작업자 구역 — 한 구역이 짓다가 오류를 내도 관은 열린다(오류는 콘솔에 남긴다)

@@ -429,7 +429,7 @@ export function buildRepair(c: Ctx): { update(dt: number, t: number): void } {
   // 함께 움직이는 묶음은 재질별로 합친다(묶음 자체의 이동은 그대로) — 그리기 호출 줄이기
   for (const p of parts) if (p.o.children.length > 1) mergeStatic(p.o);
   mergeStatic(block);
-  farHide(c.kit, [eng], bx, bz, 20);
+  farHide(c.kit, [eng], bx, bz, 24);
 
   // 이름표(분해했을 때 보이는 것 하나로 — 그리기 호출 1)
   const tg = tagSheet(

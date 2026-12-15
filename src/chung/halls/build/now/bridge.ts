@@ -349,14 +349,21 @@ export class BridgeModel {
     }
     // 수직 줄은 주케이블 높이에서 바닥판까지, 사장 케이블은 탑 연결점에서 바닥판 앵커까지
     const dy = DECK_Y;
+    // 고정 장치를 풀면 큰 케이블이 끝을 잡아 줄 곳이 없어 헐거워진다 → 수직 줄도 힘을 거의 못 받는다(바닥판이 처짐)
+    const loose = this.looseK();
     for (const s of this.supports) {
       const top = s.kind === 'hanger' ? new THREE.Vector3(s.x, this.cableY(s.x), s.top.z) : s.top;
       const dx = top.x - s.x;
       const dh = top.y - dy;
       const len = Math.hypot(dx, dh);
       s.sin = Math.max(0.2, dh / Math.max(1e-4, len));
-      s.T = s.cut ? 0 : s.R / s.sin;
+      s.T = s.cut ? 0 : (s.R / s.sin) * (s.kind === 'hanger' ? loose : 1);
     }
+  }
+
+  /** 주케이블이 힘을 전하는 정도(고정 장치를 풀면 1 → 0.12) */
+  private looseK(): number {
+    return this.hasMain ? 1 - 0.88 * this.anchorSlide : 1;
   }
 
   private carXs(): number[] {
@@ -516,7 +523,7 @@ export class BridgeModel {
       ci++;
       if (!s.cut) maxT = Math.max(maxT, s.T);
       if (s.kind === 'stay') towerC[Math.min(this.towerSpecs.length - 1, s.tower)]! += s.R;
-      else hangerR += s.R;
+      else hangerR += s.R * this.looseK();
     }
     // 비대칭: 뒤쪽 큰 케이블(탑 위 ↔ 땅 고정 장치) 두 줄 × 양옆
     let backT = 0;
@@ -603,7 +610,8 @@ export class BridgeModel {
       this.arrows.hide(14);
       this.arrows.hide(15);
     }
-    this.state.tension = clamp01(maxT / 2.2);
+    // 현수교는 수직 줄 하나가 받는 힘이 사장 케이블보다 작아 눈금을 따로 맞춘다(풀면 거의 0)
+    this.state.tension = clamp01(maxT / (this.kind === 'suspension' ? 1.1 : 2.2));
     this.state.compress = clamp01(Math.max(...tc) / (this.kind === 'stayed' ? 9 : 6));
     this.state.anchor = anchorF;
     // 탑 기울기(사장교: 차가 있는 쪽으로 아주 조금)

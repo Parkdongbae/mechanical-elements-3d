@@ -264,7 +264,7 @@ export function buildEngine4(c: Ctx): { update(dt: number, t: number): void } {
   // 함께 움직이는 부품 묶음도 재질별로 합친다(묶음의 회전·이동은 그대로)
   for (const grp of [crank, piston, vIn, vEx]) mergeStatic(grp);
   // 멀리서는 작은 움직이는 부품·이름표를 숨긴다(실린더 단면 몸통 S 는 늘 보임)
-  farHide(c.kit, root.children.filter((o) => o !== S), ex, ez, 20);
+  farHide(c.kit, root.children.filter((o) => o !== S), ex, ez, 26);
 
   let card: { set(big: string, title: string, note?: string): void } | null = null;
   let count: HTMLElement | null = null;

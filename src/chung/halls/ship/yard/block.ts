@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import type { Experience, ExperienceCtx } from '../../../../musk/types';
-import { type Ctx, boxPlinth, tagSheet, smooth, RUST } from '../common';
+import { type Ctx, boxPlinth, tagSheet, rootLabel, smooth, RUST } from '../common';
 import { TEXT } from '../data';
 import { dims, hullGeometry, tankerMats, deckGeometry } from '../hull';
 import { glowSprite } from '../../../../musk/kit/fx';
@@ -150,7 +150,7 @@ export function buildBlock(c: Ctx, pos: [number, number]): BlockDisplay {
   crane.position.set(0, 0, -0.05);
   root.add(crane);
   // 이름표(작업장 앞 가장자리에 비스듬히)
-  root.add(
+  rootLabel(c, root,
     tagSheet(
       [
         ...TEXT.block.steps.slice(0, 4).map((s, i) => ({ text: `${i + 1} ${s}`, pos: [SX[i]!, 0.04, HD - 0.08] as [number, number, number], pitch: 1.15 })),
@@ -161,7 +161,9 @@ export function buildBlock(c: Ctx, pos: [number, number]): BlockDisplay {
     )
   );
 
-  mergeStatic(stat);
+  // 움직이지 않는 부분은 관 전체 statics 로 옮겨 다른 전시의 같은 재질과 함께 합친다(그리기 호출 줄이기)
+  root.updateMatrixWorld(true);
+  c.statics.attach(stat);
   mergeStatic(ship, [deckM]);
   // ── 움직이는 조각(공정마다 모양이 바뀜)
   const plate = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.014, 0.28), steel);

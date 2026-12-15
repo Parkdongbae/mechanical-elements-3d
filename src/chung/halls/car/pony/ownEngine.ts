@@ -136,7 +136,7 @@ export function buildOwnEngine(c: Ctx): { update(dt: number, t: number): void } 
   c.kit.root.add(eng);
   // 엔진 모형은 통째로만 돈다 — 재질별로 합쳐 그리기 호출을 줄인다
   mergeStatic(eng);
-  farHide(c.kit, [eng], PED[0], PED[1], 22);
+  farHide(c.kit, [eng], PED[0], PED[1], 26);
 
   light(c, [PED[0] + 1.2, 6.4, PED[1] + 2.4], [PED[0], PH + 0.4, PED[1]], { intensity: 230, angle: 0.3, lens: 'warm', cone: 0.06 });
   light(c, [WX, 6.4, WZ + 4.0], [WX, 1.4, WZ], { intensity: 260, angle: 0.55, lens: 'warm' });
