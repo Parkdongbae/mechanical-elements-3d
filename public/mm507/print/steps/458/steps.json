@@ -9,20 +9,20 @@
   },
   {
    "img": "steps/458/step-02.webp",
-   "text": "도르래 축부터 만들어요. K12 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm) 3개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요(도르래 뒷면까지 12 mm).",
+   "text": "도르래 축부터 만들어요. K12 구멍에 40 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm) 4개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요(두레박이 뒤판에 닿지 않게 16 mm 띄워요).",
    "optional": false,
    "parts": [
     {
      "kind": "skewer",
-     "label": "35 mm 꼬치",
+     "label": "40 mm 꼬치",
      "n": 1,
-     "len": 35,
+     "len": 40,
      "icon": "steps/common/skewer.webp"
     },
     {
      "kind": "ring",
      "label": "멈춤 고리 4 mm",
-     "n": 3,
+     "n": 4,
      "t": 4,
      "icon": "steps/common/ring4.webp"
     }
@@ -50,112 +50,39 @@
   },
   {
    "img": "steps/458/step-04.webp",
-   "text": "왼쪽 걸이를 달아요. 35 mm 꼬치 2개를 E9·F9 구멍에 꼭 끼워요. 걸이의 구멍 둘에 꼬치를 꿰어 뒤판에 딱 붙이고, 막대 둘이 도르래 쪽으로 가게 해요.",
+   "text": "두레박 둘에 100원 동전을 3개씩 넣어요. 손잡이 가로 막대 밑 틈으로 눕혀 밀어 넣으면 바닥에 깔려요. 동전이 줄을 팽팽하게 해서 줄이 도르래에서 헛돌지 않아요.",
    "optional": false,
    "parts": [
     {
-     "kind": "skewer",
-     "label": "35 mm 꼬치",
+     "kind": "print",
+     "label": "두레박(추를 담는 통 + ㅠ 손잡이)",
      "n": 2,
-     "len": 35,
-     "icon": "steps/common/skewer.webp"
+     "icon": "steps/458/part-bucket.webp"
     },
     {
-     "kind": "print",
-     "label": "왼쪽 걸이(기울이는 막대 둘)",
-     "n": 1,
-     "icon": "steps/458/part-catchL.webp"
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 6,
+     "icon": "steps/common/buy.svg"
     }
    ]
   },
   {
    "img": "steps/458/step-05.webp",
-   "text": "오른쪽 걸이도 같은 방법이에요. 35 mm 꼬치 2개를 P9·Q9 구멍에 꼭 끼워요. 걸이를 꿰어 뒤판에 붙이면 막대 둘이 도르래 쪽(왼쪽)을 향해요.",
+   "text": "끈 한 줄(25 cm)을 도르래 홈에 걸치고 양 끝을 두레박 줄 구멍에 매요. 왼쪽 두레박은 도르래 밑 1 cm 까지 올리고, 오른쪽 두레박은 바닥판에서 3 mm 띄워요.",
    "optional": false,
    "parts": [
-    {
-     "kind": "skewer",
-     "label": "35 mm 꼬치",
-     "n": 2,
-     "len": 35,
-     "icon": "steps/common/skewer.webp"
-    },
-    {
-     "kind": "print",
-     "label": "오른쪽 걸이(왼쪽 것의 거울)",
-     "n": 1,
-     "icon": "steps/458/part-catchR.webp"
-    }
-   ]
-  },
-  {
-   "img": "steps/458/step-06.webp",
-   "text": "물받이를 왼쪽에 달아요. 15 mm 꼬치 2개를 F5·G5 구멍에 꼭 끼워요. 물받이 뒤의 받침 구멍 둘에 꽂아 뒤판에 붙여요.",
-   "optional": false,
-   "parts": [
-    {
-     "kind": "skewer",
-     "label": "15 mm 꼬치",
-     "n": 2,
-     "len": 15,
-     "icon": "steps/common/skewer.webp"
-    },
-    {
-     "kind": "print",
-     "label": "물받이 통",
-     "n": 1,
-     "icon": "steps/458/part-trough.webp"
-    }
-   ]
-  },
-  {
-   "img": "steps/458/step-07.webp",
-   "text": "오른쪽 물받이도 같은 방법이에요. 15 mm 꼬치 2개를 O5·P5 구멍에 꼭 끼워요. 물받이를 뒤판에 붙이면 무대 준비가 끝나요.",
-   "optional": false,
-   "parts": [
-    {
-     "kind": "skewer",
-     "label": "15 mm 꼬치",
-     "n": 2,
-     "len": 15,
-     "icon": "steps/common/skewer.webp"
-    },
-    {
-     "kind": "print",
-     "label": "물받이 통",
-     "n": 1,
-     "icon": "steps/458/part-trough.webp"
-    }
-   ]
-  },
-  {
-   "img": "steps/458/step-08.webp",
-   "text": "끈 한 줄(25 cm)을 도르래 홈에 걸치고 양 끝에 두레박을 매요. 왼쪽 두레박은 걸이 막대 바로 아래에, 오른쪽 두레박은 바닥판 위에 살짝 띄워 매달려요.",
-   "optional": false,
-   "parts": [
-    {
-     "kind": "print",
-     "label": "왼쪽 두레박(귀판이 왼쪽)",
-     "n": 1,
-     "icon": "steps/458/part-bucketL.webp"
-    },
-    {
-     "kind": "print",
-     "label": "오른쪽 두레박(귀판이 오른쪽)",
-     "n": 1,
-     "icon": "steps/458/part-bucketR.webp"
-    },
     {
      "kind": "buy",
-     "label": "끈(지름 1.5 mm 안팎) 25 cm",
+     "label": "끈(지름 1.5 mm 면실) 25 cm",
      "n": 1,
      "icon": "steps/common/buy.svg"
     }
    ]
   },
   {
-   "img": "steps/458/step-09.webp",
-   "text": "도르래 손잡이를 시계 방향으로 천천히 돌려요. 한쪽 두레박이 올라가면 다른 쪽은 내려가요. 올라온 두레박의 귀가 걸이에 걸려 바깥으로 기울어 쏟는 모습이 돼요.",
+   "img": "steps/458/step-06.webp",
+   "text": "도르래 손잡이를 천천히 돌려요. 한쪽 두레박이 올라오면 다른 쪽은 내려가요. 줄이 헛돌면 두레박마다 동전을 한 개씩 더 넣어요.",
    "optional": false,
    "parts": []
   }
