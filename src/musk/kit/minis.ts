@@ -61,8 +61,10 @@ export function miniCar(color = 0xd8262e): Mini {
   gs.quadraticCurveTo(0.02, 0.405, -0.2, 0.395);
   gs.quadraticCurveTo(-0.42, 0.37, -0.5, 0.3);
   gs.lineTo(0.18, 0.285);
-  const gl = new THREE.Mesh(new THREE.ExtrudeGeometry(gs, { depth: W - 0.06, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 4, curveSegments: 20 }), new THREE.MeshPhysicalMaterial({ color: 0x0b0f15, metalness: 0.5, roughness: 0.05, clearcoat: 1 }));
-  gl.geometry.translate(0, 0.012, -(W - 0.06) / 2);
+  // 유리 옆면은 차체 옆면(z = ±W/2)보다 3 mm 밖 — 깊이가 같으면 두 옆면이 한 평면에 겹쳐 창이 빨강·검정으로 깜박인다
+  const gd = W - 0.054;
+  const gl = new THREE.Mesh(new THREE.ExtrudeGeometry(gs, { depth: gd, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 4, curveSegments: 20 }), new THREE.MeshPhysicalMaterial({ color: 0x0b0f15, metalness: 0.5, roughness: 0.05, clearcoat: 1 }));
+  gl.geometry.translate(0, 0.012, -gd / 2);
   g.add(gl);
   // 앞·뒤 등 띠
   const head = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.018, W * 0.8), emissive(0xffffff, 5));
