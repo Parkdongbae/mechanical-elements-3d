@@ -384,7 +384,7 @@ export function mergeLabels(root: THREE.Object3D): void {
     const m = o as THREE.Mesh;
     if (!m.isMesh || (m as unknown as THREE.InstancedMesh).isInstancedMesh || !m.visible || m.children.length || m.userData.keepLabel) continue;
     const mat = m.material as THREE.MeshBasicMaterial;
-    if (Array.isArray(mat) || mat.type !== 'MeshBasicMaterial' || !mat.transparent || mat.polygonOffset || !mat.map || !m.geometry.attributes.uv) continue;
+    if (Array.isArray(mat) || mat.type !== 'MeshBasicMaterial' || !mat.transparent || mat.polygonOffset || mat.vertexColors || !mat.map || !m.geometry.attributes.uv) continue;
     const cv = mat.map.image as HTMLCanvasElement;
     if (!(cv instanceof HTMLCanvasElement) || cv.width > 2048 || cv.height > 1024) continue;
     if (mat.map.repeat.x !== 1 || mat.map.repeat.y !== 1 || mat.map.offset.x !== 0 || mat.map.offset.y !== 0) continue;

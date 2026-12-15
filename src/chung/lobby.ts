@@ -35,6 +35,31 @@ const MAP_TOP = 1.0;
 
 const hallColor = (id: string | null | undefined): number | undefined => CHUNG_HALLS.find((h) => h.id === id)?.color;
 
+/**
+ * 벽 명언 칸의 우리말 본문을 낱말(띄어쓰기) 단위로 미리 줄을 나눈다 — 키트의 줄바꿈은 한글을 글자마다 끊어
+ * 「직원/들에게」처럼 낱말 가운데서 줄이 바뀌었다. 키트 칸의 글자 크기(58 px)·너비(768 px)로 재고, 줄마다 '\n' 을 넣는다
+ * (키트는 '\n' 으로 먼저 나누므로 한 줄이 너비 안이면 더 끊지 않는다). 연표 창의 글(HTML)은 원래 문장을 그대로 쓴다.
+ */
+function wallQuoteLines(): typeof QUOTES {
+  const g = document.createElement('canvas').getContext('2d');
+  if (!g) return QUOTES;
+  g.font = `900 58px ${FONT}`;
+  const maxW = (1024 - 196 - 60) * 0.95;
+  return QUOTES.map((q) => {
+    const lines: string[] = [];
+    let line = '';
+    for (const w of q.ko.split(/\s+/)) {
+      const test = line ? `${line} ${w}` : w;
+      if (line && g.measureText(test).width > maxW) {
+        lines.push(line);
+        line = w;
+      } else line = test;
+    }
+    if (line) lines.push(line);
+    return { ...q, ko: lines.join('\n') };
+  });
+}
+
 function doorAngle(i: number): number {
   return EXIT_ANGLE + (DOOR_SLOTS[i]! / 8) * Math.PI * 2;
 }
@@ -650,7 +675,7 @@ export class ChungLobby implements Hall {
       const d = Math.abs(Math.atan2(Math.sin(a - TREE_ANGLE), Math.cos(a - TREE_ANGLE)));
       return d > Math.PI / 4;
     });
-    this.quoteWall = quoteWall(gaps, WALL_QUOTES, R - 0.2, kit.bright, QUOTES, LOBBY_TEXT, CONTENT.quoteColor);
+    this.quoteWall = quoteWall(gaps, WALL_QUOTES, R - 0.2, kit.bright, wallQuoteLines(), LOBBY_TEXT, CONTENT.quoteColor);
     kit.root.add(this.quoteWall.object);
 
     // ── 입구 안내판 두 개(박물관 소개 · 조작법) ──

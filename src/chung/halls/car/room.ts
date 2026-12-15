@@ -138,8 +138,29 @@ function zoneSigns(c: Ctx): void {
 function introPanel(c: Ctx): void {
   const px = -3.7;
   const pz = 11.6;
-  c.kit.panel({ title: TEXT.intro.title, kicker: TEXT.intro.kicker, body: TEXT.intro.body, color: CAR_COLOR, pos: [px, pz], rotY: Math.PI / 2, width: 3.0, ratio: 0.56, y: 1.95 });
+  const pg = c.kit.panel({ title: TEXT.intro.title, kicker: TEXT.intro.kicker, body: TEXT.intro.body, color: CAR_COLOR, pos: [px, pz], rotY: Math.PI / 2, width: 3.0, ratio: 0.56, y: 1.95 });
+  // 방 서쪽(그때 구역)에서 보면 뒷면이 글 없는 검은 판으로 보였다 → 뒷면에도 같은 글을 붙인다
+  twoSided(pg);
   standLegs(c, px, pz, 1.3, -1);
+}
+
+/** 선 패널을 양면으로: 앞면 그림을 뒷면에도(같은 재질 — 그리기 호출 1), 어두운 모드의 뒤 후광은 뒷면 글과 겹치므로 뺀다 */
+function twoSided(pg: THREE.Group): void {
+  const face = pg.children.find((o) => (o as THREE.Mesh).isMesh && (o as THREE.Mesh).geometry.type === 'PlaneGeometry') as THREE.Mesh | undefined;
+  for (const o of [...pg.children]) {
+    const mat = (o as THREE.Mesh).material as THREE.Material | undefined;
+    if (mat && mat.blending === THREE.AdditiveBlending) {
+      o.removeFromParent();
+      (o as THREE.Mesh).geometry.dispose();
+      mat.dispose();
+    }
+  }
+  if (face) {
+    const backFace = new THREE.Mesh(face.geometry, face.material);
+    backFace.position.set(0, face.position.y, -face.position.z);
+    backFace.rotation.y = Math.PI;
+    pg.add(backFace);
+  }
 }
 
 /** 선 패널의 다리 둘 + 받침(패널 뒤쪽 dir 방향으로 0.06 m) */

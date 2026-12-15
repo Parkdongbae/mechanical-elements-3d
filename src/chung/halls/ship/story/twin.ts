@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import type { Experience, ExperienceCtx } from '../../../../musk/types';
-import { type Ctx, boxPlinth, light, tagSheet, canvasTex, smooth, RUST } from '../common';
+import { type Ctx, boxPlinth, light, tagSheet, rootLabel, canvasTex, smooth, RUST } from '../common';
 import { TEXT } from '../data';
 import { hullGeometry, dims, tankerMats, propeller } from '../hull';
 import { FONT } from '../../../../musk/kit/text';
@@ -206,6 +206,9 @@ export function buildTwin(c: Ctx, pos: [number, number]): TwinDisplay {
     b.position.set(-SL / 2 + 0.25 + i * 0.27, 0.03 + KB / 2, 0);
     shipRow.add(b);
   }
+  // 받침목·바닥은 움직이지 않는다 → 관 전체 statics 로 옮겨 같은 재질끼리 합친다(그리기 호출 줄이기)
+  root.updateMatrixWorld(true);
+  for (const o of shipRow.children.filter((o) => o !== ship)) c.statics.attach(o);
   // ── 앞 가장자리 시간 띠(눈금) + 움직이는 표시
   const stripTex = canvasTex(2048, 96, (g) => {
     g.fillStyle = '#12161d';
@@ -238,7 +241,7 @@ export function buildTwin(c: Ctx, pos: [number, number]): TwinDisplay {
   cursor.position.set(0, 0.06, HD - 0.14);
   root.add(cursor);
   // 줄 이름표
-  root.add(
+  rootLabel(c, root,
     tagSheet(
       [
         { text: TEXT.twin.rowYard, pos: [-HW + 0.62, 0.3, -0.6] },
@@ -247,7 +250,7 @@ export function buildTwin(c: Ctx, pos: [number, number]): TwinDisplay {
       0.06
     )
   );
-  root.add(tagSheet([{ text: TEXT.simple, pos: [HW - 0.7, 0.5, HD - 0.05], color: RUST }], 0.05));
+  rootLabel(c, root, tagSheet([{ text: TEXT.simple, pos: [HW - 0.7, 0.5, HD - 0.05], color: RUST }], 0.05));
   light(c, [px + 2.5, 8, pz + 4], [px, TH, pz], { intensity: 120, angle: 0.42, lens: 'warm', color: 0xfff0dc });
 
   // ── 시간 p(0~1) → 모습

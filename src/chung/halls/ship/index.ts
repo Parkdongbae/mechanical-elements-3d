@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import type { Hall } from '../../../musk/types';
 import type { HallKit } from '../../../musk/kit/hallkit';
 import { mergeStatic } from '../../../musk/kit/merge';
+import { collapseStatics, mergeKitPanels, mergePedestals, mergeStationPools } from '../mergePanels';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildCrane } from './crane';
 import { buildNow } from './now';
@@ -41,55 +42,6 @@ function singlePassFlat(root: THREE.Object3D): void {
 }
 
 /**
- * 그리기 호출 줄이기: 키트가 만든 전시대 받침(둥근 받침 = 돌림체·윗판·빛 고리 둘, 네모 받침 = 몸통·발·빛 줄 넷·윗판)은
- * 전시대마다 재질을 새로 만들어 따로 그려진다. 받침은 움직이지 않으므로 겉모습(재질 값)이 같은 것끼리 관 전체에서 하나로 합친다.
- */
-function mergePedestals(root: THREE.Object3D): void {
-  const round = ['LatheGeometry', 'CircleGeometry', 'TorusGeometry', 'TorusGeometry'];
-  const square = ['BoxGeometry', 'BoxGeometry', 'BoxGeometry', 'BoxGeometry', 'BoxGeometry', 'BoxGeometry', 'PlaneGeometry'];
-  const buckets = new Map<string, { mat: THREE.Material; geos: THREE.BufferGeometry[]; cast: boolean }>();
-  const sig = (m: THREE.Material): string => {
-    const s = m as THREE.MeshPhysicalMaterial;
-    return [m.type, s.color?.getHex(), s.emissive?.getHex(), s.emissiveIntensity, s.roughness, s.metalness, s.clearcoat ?? 0, s.map ? s.map.uuid : ''].join('/');
-  };
-  root.updateMatrixWorld(true);
-  for (const st of root.children) {
-    if (!st.name.startsWith('station:')) continue;
-    const ped = st.children[0];
-    if (!ped || ped.type !== 'Group' || st.children.length < 2) continue;
-    const types = ped.children.map((c) => (c as THREE.Mesh).geometry?.type);
-    const same = (want: string[]): boolean => types.length === want.length && types.every((t, i) => t === want[i]);
-    if (!same(round) && !same(square)) continue;
-    for (const c of [...ped.children]) {
-      const m = c as THREE.Mesh;
-      const mat = m.material as THREE.Material;
-      const k = sig(mat);
-      const b = buckets.get(k) ?? { mat, geos: [], cast: false };
-      const g = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()).applyMatrix4(m.matrixWorld);
-      for (const name of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name);
-      b.geos.push(g);
-      b.cast ||= m.castShadow;
-      buckets.set(k, b);
-      m.removeFromParent();
-      m.geometry.dispose();
-      if (b.mat !== mat) mat.dispose();
-    }
-  }
-  const out = new THREE.Group();
-  out.name = 'ship:pedestals';
-  for (const b of buckets.values()) {
-    const merged = mergeGeometries(b.geos, false);
-    b.geos.forEach((g) => g.dispose());
-    if (!merged) continue;
-    const mesh = new THREE.Mesh(merged, b.mat);
-    mesh.castShadow = b.cast;
-    mesh.receiveShadow = true;
-    out.add(mesh);
-  }
-  root.add(out);
-}
-
-/**
  * 그리기 호출 줄이기: 제자리에 붙은 글자 판(이름표 묶음·글자 판·안내판 — 캔버스 그림을 쓴 반투명 판)은 판마다 그림이 달라
  * 따로 그려진다. 관을 다 지은 뒤 그림들을 큰 그림 한 장(아틀라스)에 옮겨 그리고 판들을 하나로 합친다(겉모습은 같다).
  * 대상: 관 뿌리(또는 움직이지 않는 crane-zone 묶음)에 바로 붙은 판만 — 움직이는 묶음 속 글자는 건드리지 않는다.
@@ -104,7 +56,7 @@ function mergeLabels(root: THREE.Object3D): void {
       const m = o as THREE.Mesh;
       if (!m.isMesh || (m as unknown as THREE.InstancedMesh).isInstancedMesh || !m.visible || m.children.length) continue;
       const mat = m.material as THREE.MeshBasicMaterial;
-      if (Array.isArray(mat) || mat.type !== 'MeshBasicMaterial' || !mat.transparent || mat.polygonOffset || !mat.map || !m.geometry.attributes.uv) continue;
+      if (Array.isArray(mat) || mat.type !== 'MeshBasicMaterial' || !mat.transparent || mat.polygonOffset || mat.vertexColors || !mat.map || !m.geometry.attributes.uv) continue;
       const cv = mat.map.image as HTMLCanvasElement;
       if (!(cv instanceof HTMLCanvasElement) || cv.width > 2048 || cv.height > 1024) continue;
       if (mat.map.repeat.x !== 1 || mat.map.repeat.y !== 1 || mat.map.offset.x !== 0 || mat.map.offset.y !== 0) continue;
@@ -205,6 +157,7 @@ export default function createHall(): Hall {
       const show = buildShowcase(c);
       updaters.push(story.update, yard.update, decor.update, show.update);
       mergeStatic(c.statics);
+      collapseStatics(c.statics);
       kit.root.userData.ownerStations = story.stations + yard.stations + decor.stations + 1;
       // 다른 작업자 구역
       // 한 구역이 짓다가 멈춰도 관 전체가 열리지 않는 일이 없게(오류는 콘솔에 남긴다)
@@ -218,7 +171,9 @@ export default function createHall(): Hall {
       };
       zones = [safe(buildCrane, 'crane')];
       zones.push(safe(buildNow, 'now'));
-      mergePedestals(kit.root);
+      mergePedestals(kit.root, 'ship:pedestals');
+      mergeKitPanels(kit.root, 'ship:panels');
+      updaters.push(mergeStationPools(kit.root, 'ship:pools'));
       mergeLabels(kit.root);
       singlePassFlat(kit.root);
       kit.spawn(0, 13.5, Math.PI);

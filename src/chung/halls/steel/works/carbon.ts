@@ -1,4 +1,4 @@
-// 제철관 — 「탄소를 줄이는 계획」: 계단 모양 계획판(1단계 전기로-고로 복합 공정, 2단계 Hy-Arc 새 전기로, 수소 환원 제철 — 모두 「계획」「연구 중」),
+// 제철관 — 「탄소를 줄이는 계획」: 같은 높이의 순서 칸 세 개 + 화살표(1단계 전기로-고로 복합 공정, 2단계 하이아크 새 전기로, 수소 환원 제철 — 모두 「계획」「연구 중」),
 // 그리고 환원 원리 한 장: 지금의 고로(CO 가스가 산소를 떼어 CO₂)와 연구 중인 수소 환원(수소가 산소를 떼어 물)을 알갱이 움직임으로 견준다(값 T08~T12, T23).
 // 줄이는 비율 숫자는 쓰지 않는다(_fixes.md).
 
@@ -13,6 +13,7 @@ import type { Part } from './index';
 const CX = -11.0;
 const CZ = 9.6;
 const BH = 0.8;
+const STEP_COLORS = [0x3f6fa8, 0xc9742a, 0x2a9d8f];
 
 export interface CarbonApi {
   setMode(m: 0 | 1): void;
@@ -29,15 +30,29 @@ export function buildCarbon(c: Ctx): Part {
   const bright = c.bright;
   boxPlinth(c, CX, CZ, 2.6, 1.0, BH);
 
-  // ───────── 계단 모양 계획판(왼쪽) ─────────
+  // ───────── 순서 칸(왼쪽) ─────────
+  // 세 칸은 높이가 모두 같다 — 높이가 「줄이는 양」처럼 읽히지 않게, 칸 사이 화살표로 순서만 보인다.
   const stepX = [CX - 2.05, CX - 1.15, CX - 0.25];
-  const stepH = [0.32, 0.64, 0.96];
+  const STEP_H = 0.42;
+  const STEP_W = 0.62;
   const stepMat = (i: number): THREE.Material => c.P.get(`st:cbStep${i}`, () => new THREE.MeshStandardMaterial({ color: [0x3f6fa8, 0xc9742a, 0x2a9d8f][i]!, roughness: 0.5, metalness: 0.2 }));
   stepX.forEach((x, i) => {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.86, stepH[i]!, 0.8), stepMat(i));
-    b.position.set(x, BH + stepH[i]! / 2, CZ + 0.05);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(STEP_W, STEP_H, 0.8), stepMat(i));
+    b.position.set(x, BH + STEP_H / 2, CZ + 0.05);
     S.add(b);
   });
+  // 순서 화살표(칸 사이, 같은 높이) — 몸통 + 머리
+  const arrowMat = c.P.get('st:cbArrow', () => new THREE.MeshStandardMaterial({ color: 0xe8edf3, roughness: 0.45, metalness: 0.1 }));
+  for (let i = 0; i < 2; i++) {
+    const ax = (stepX[i]! + stepX[i + 1]!) / 2;
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.05, 0.05), arrowMat);
+    shaft.position.set(ax - 0.05, BH + STEP_H / 2, CZ + 0.42);
+    S.add(shaft);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.13, 12), arrowMat);
+    head.rotation.z = -Math.PI / 2;
+    head.position.set(ax + 0.07, BH + STEP_H / 2, CZ + 0.42);
+    S.add(head);
+  }
   // 뒤 큰 판(캔버스)
   const bw = 2.9;
   const bh = 1.55;
@@ -58,7 +73,7 @@ export function buildCarbon(c: Ctx): Part {
     g.font = `900 80px ${FONT}`;
     g.fillText(T.boardTitle, 56, 166);
     T.steps.forEach((s, i) => {
-      const y = 250 + i * 235;
+      const y = 220 + i * 200;
       g.fillStyle = ['#3f6fa8', '#c9742a', '#2a9d8f'][i]!;
       roundRect(g, 56, y, 190, 70, 16);
       g.fill();
@@ -79,8 +94,8 @@ export function buildCarbon(c: Ctx): Part {
     });
   });
   const board = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: bright ? 0.55 : 0.8, roughness: 0.4 }));
-  // 판 아래끝이 가장 높은 계단(윗면 BH + 0.96)보다 위에 오게 — 앞에서 볼 때 계단에 가리지 않게
-  const BOARD_Y = BH + 0.96 + 0.12 + bh / 2;
+  // 판 아래끝이 순서 칸(윗면 BH + STEP_H)보다 위에 오게 — 앞에서 볼 때 칸에 가리지 않게
+  const BOARD_Y = BH + STEP_H + 0.12 + bh / 2;
   board.position.set(CX - 1.15, BOARD_Y, CZ - 0.85);
   kit.root.add(board);
   const backing = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.08, bh + 0.08, 0.04), M.steelDark);
@@ -153,9 +168,11 @@ export function buildCarbon(c: Ctx): Part {
       [
         // 철광석 알 이름표는 받침 앞면에(알을 가리지 않게)
         { text: T.oreTag, pos: [RXc, BH - 0.2, CZ + 1.015], color: STEEL_COLOR2 },
-        { text: stepTag(0), pos: [CX - 2.05, BH + 0.55, CZ + 0.62], color: 0x3f6fa8 },
-        { text: stepTag(1), pos: [CX - 1.15, BH + 0.87, CZ + 0.62], color: 0xc9742a },
-        { text: stepTag(2), pos: [CX - 0.25, BH + 1.19, CZ + 0.62], color: 0x2a9d8f }
+        // 칸 위 이름표 두 줄(윗줄 단계 이름, 아랫줄 계획/연구 중) — 칸 폭 안에 들어가게 짧게
+        ...[0, 1, 2].flatMap((i): { text: string; pos: [number, number, number]; color: number }[] => [
+          { text: TEXT.carbon.stepShort[i] ?? '', pos: [stepX[i]!, BH + STEP_H + 0.38, CZ + 0.62], color: STEP_COLORS[i]! },
+          { text: TEXT.carbon.steps[i]!.k, pos: [stepX[i]!, BH + STEP_H + 0.18, CZ + 0.62], color: STEP_COLORS[i]! }
+        ])
       ],
       0.15
     )
@@ -284,10 +301,6 @@ export function buildCarbon(c: Ctx): Part {
   return { stations: 1, update };
 }
 
-function stepTag(i: number): string {
-  const s = TEXT.carbon.steps[i]!;
-  return `${s.k} · ${TEXT.carbon.stepShort[i] ?? ''}`;
-}
 
 class CarbonExperience implements Experience {
   private card: { set(big: string, title: string, note?: string): void } | null = null;

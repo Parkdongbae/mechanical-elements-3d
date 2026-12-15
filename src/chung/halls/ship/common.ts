@@ -288,6 +288,13 @@ function mergeGeos(list: THREE.BufferGeometry[]): THREE.BufferGeometry {
 }
 
 /** 캔버스 텍스처 하나 만들기 */
+/** 움직이지 않는 이름표: parent 자리에 붙인 뒤 관 뿌리로 옮긴다 — 관을 다 지은 뒤 다른 이름표와 한 그림으로 합쳐진다(index.ts mergeLabels) */
+export function rootLabel(c: Ctx, parent: THREE.Object3D, m: THREE.Object3D): void {
+  parent.add(m);
+  parent.updateMatrixWorld(true);
+  c.kit.root.attach(m);
+}
+
 export function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
   const cv = document.createElement('canvas');
   cv.width = w;

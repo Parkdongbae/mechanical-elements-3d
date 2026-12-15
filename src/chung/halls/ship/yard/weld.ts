@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import type { Experience, ExperienceCtx } from '../../../../musk/types';
-import { type Ctx, roundPlinth, tagSheet, RUST } from '../common';
+import { type Ctx, roundPlinth, tagSheet, rootLabel, RUST } from '../common';
 import { TEXT } from '../data';
 import { glowSprite, Particles } from '../../../../musk/kit/fx';
 import { emissive } from '../../../../musk/kit/mats';
@@ -116,7 +116,7 @@ export function buildWeld(c: Ctx, pos: [number, number]): WeldDisplay {
   root.add(arcBall);
   const sparks = new Particles({ kind: 'glow', color: 0xffb050, count: 50, rate: 30, life: [0.25, 0.6], size: [0.025, 0.004], velocity: [0, 0.5, 0], spread: 0.6, gravity: -2.2, drag: 0.3, radius: 0.01 });
   root.add(sparks);
-  root.add(
+  rootLabel(c, root,
     tagSheet(
       [
         { text: TEXT.weld.labels.plate, pos: [-0.4, PT + 0.08, LEN / 2 + 0.02] },

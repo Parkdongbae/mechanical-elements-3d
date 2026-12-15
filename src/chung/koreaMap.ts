@@ -240,7 +240,7 @@ function seaTexture(bright: boolean, R: number): THREE.CanvasTexture {
     g.moveTo(0, S / 2 + z * px);
     g.lineTo(S, S / 2 + z * px);
     g.stroke();
-    if (lat % 2 === 0) g.fillText(`${lat}°N`, S / 2 + project([131.3, lat])[0] * px, S / 2 + z * px - 3);
+    if (lat % 2 === 0) g.fillText(`북위 ${lat}°`, S / 2 + project([131.3, lat])[0] * px, S / 2 + z * px - 3);
   }
   // 잔물결
   g.strokeStyle = bright ? 'rgba(255,255,255,0.10)' : 'rgba(120,180,255,0.08)';

@@ -355,7 +355,9 @@ class TwoWaysExperience implements Experience {
       -1
     );
     x.panel.text([T.know], 'mk-exp-note');
-    focusFit(x, { pos: [TX + 0.3, 3.7, TZ + 4.3], target: [TX, 0.9, TZ - 0.2] }, 1.0);
+    // 폰 세로: 같은 선을 따라 뒤로 물러나면 앞 전시(같은 두께·같은 힘)가 비교판을 가린다 → 덜 물러나고 더 위에서 내려다본다
+    if (window.innerWidth / Math.max(1, window.innerHeight) < 0.7) x.focus({ pos: [TX, 7.2, TZ + 4.4], target: [TX, 0.9, TZ - 0.4] }, 1.0);
+    else focusFit(x, { pos: [TX + 0.3, 3.7, TZ + 4.3], target: [TX, 0.9, TZ - 0.2] }, 1.0);
     x.setOrbitLimits(2.5, 14);
   }
   update(): void {}

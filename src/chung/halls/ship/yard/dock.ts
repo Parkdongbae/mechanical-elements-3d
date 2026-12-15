@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import type { Experience, ExperienceCtx } from '../../../../musk/types';
-import { type Ctx, boxPlinth, tagSheet, tag, smooth, RUST } from '../common';
+import { type Ctx, boxPlinth, tagSheet, rootLabel, tag, smooth, RUST } from '../common';
 import { TEXT } from '../data';
 import { buildTanker } from '../hull';
 import { sfx } from '../../../../musk/kit/audio';
@@ -141,7 +141,7 @@ export function buildDock(c: Ctx, pos: [number, number]): DockDisplay {
   const tB = tag(TEXT.dock.buoy, 0.045, 0x4fc3ff);
   tB.position.set(-0.2, 0.1, 0);
   aB.add(tB);
-  root.add(
+  rootLabel(c, root,
     tagSheet(
       [
         { text: TEXT.simple, pos: [-HW + 0.75, 0.04, 0.68], pitch: 1.15, color: RUST }
@@ -150,7 +150,9 @@ export function buildDock(c: Ctx, pos: [number, number]): DockDisplay {
     )
   );
 
-  mergeStatic(stat);
+  // 움직이지 않는 부분은 관 전체 statics 로 옮겨 다른 전시의 같은 재질과 함께 합친다(그리기 호출 줄이기)
+  root.updateMatrixWorld(true);
+  c.statics.attach(stat);
   // ── 물리(모형): 무게 W = 1, 떠 있을 때 흘수 T0. 잠긴 깊이 s 의 부력 = s / T0 (상자 근사)
   const T0 = d.D * 0.42;
   const st = { level: 0, levelT: 0, keelY: 0.04 + BLOCK_H, gate: 0, gateT: 0, out: 0, outT: 0, buoy: 0, react: 1 };

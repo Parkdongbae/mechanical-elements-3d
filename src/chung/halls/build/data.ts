@@ -9,7 +9,7 @@ const LOBBY = '박물관 로비';
 export const TEXT = {
   name: '건설관',
   doorLobby: LOBBY,
-  doorKicker: 'LOBBY',
+  doorKicker: '나가는 문',
   kickerThen: '그때',
   kickerNow: '지금',
   scaleNote: '단순하게 나타낸 모형이에요',

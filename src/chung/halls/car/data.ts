@@ -6,7 +6,7 @@ import type { QuizQuestion } from '../../../musk/types';
 export const TEXT = {
   name: '자동차관',
   doorLobby: '박물관 로비',
-  doorKicker: 'LOBBY',
+  doorKicker: '나가는 문',
   simple: '단순하게 나타낸 모형이에요',
 
   /** 구역 표지(천장에 매단 판) */

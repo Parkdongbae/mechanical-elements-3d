@@ -4,6 +4,7 @@
 
 import * as THREE from 'three';
 import { mergeStatic } from '../../../../musk/kit/merge';
+import { collapseStatics } from '../../mergePanels';
 import { Particles } from '../../../../musk/kit/fx';
 import { textPlane } from '../../../../musk/kit/text';
 import { LINE_TEXT } from './data';
@@ -249,6 +250,7 @@ export function buildRoomLine(opts: { x0: number; x1: number; z: number; color: 
   g.add(simple);
 
   mergeStatic(stat);
+  collapseStatics(stat); // 색·거칠기만 다른 재질끼리 한 메시로(그리기 호출 줄이기, 겉모습 같음)
   // 작업자: 다리·몸통은 자세가 늘 같다(팔만 움직임) — 한 번 자세를 잡고 모두 한 메시로 합친다(팔 묶음은 그대로 남김)
   {
     const wg = new THREE.Group();
@@ -264,7 +266,7 @@ export function buildRoomLine(opts: { x0: number; x1: number; z: number; color: 
     );
     // 멀리서는 작업자를 숨긴다(자동차관 index 의 거리 단순화 목록에 넣음)
     const list = (g.userData.carLod ??= []) as { objs: THREE.Object3D[]; x: number; z: number; r: number }[];
-    list.push({ objs: [wg], x: cx, z, r: 22 });
+    list.push({ objs: [wg], x: cx, z, r: 32 });
   }
   // 네 대의 같은 재질을 하나로 모은 뒤 재질별로 합친다(움직이지 않는 방 안 모형 — 그리기 호출 줄이기)
   // 숨긴 부품(아직 붙지 않은 것)은 합치기 전에 뺀다 — mergeStatic 은 부모가 숨었는지 보지 않는다
@@ -275,6 +277,7 @@ export function buildRoomLine(opts: { x0: number; x1: number; z: number; color: 
   for (const o of hidden) o.removeFromParent();
   const dropMats = shareMaterials(carsG);
   mergeStatic(carsG);
+  collapseStatics(carsG); // 색·거칠기만 다른 재질끼리 한 메시로(그리기 호출 줄이기, 겉모습 같음)
 
   let gunT = 0;
   return {
