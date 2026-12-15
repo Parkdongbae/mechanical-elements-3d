@@ -83,6 +83,9 @@ export interface Room {
   outline: [number, number][];
 }
 
+/** 벽 장식(세로 빛 띠·아래위 띠 조명)이 벽면에서 나오는 최대 깊이(m). 벽에 붙이는 패널·벽화는 이보다 앞(0.04 m 이상)에 둔다 */
+export const WALL_DECOR_FRONT = 0.035;
+
 let tileTex: THREE.CanvasTexture | null = null;
 let tileRough: THREE.CanvasTexture | null = null;
 let tileTexB: THREE.CanvasTexture | null = null;
@@ -241,7 +244,9 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
   const pillarMat = emissive(color2, bright ? 0.9 : 1.4);
   const floorColor = bright ? (spec.brightFloor ?? BRIGHT.floor) : undefined;
   const reflect = (v: number): number => (bright ? v * 0.35 : v);
-  const pillarGeo = new THREE.BoxGeometry(0.06, 1, 0.04);
+  // 벽 장식(세로 빛 띠·아래위 띠)은 벽에서 WALL_DECOR_FRONT 안쪽에만 둔다 — 관이 벽에 붙이는 패널·벽화(보통 벽에서 0.04~0.07 m)가
+  // 장식과 같은 깊이에 놓여 깜박이는 줄(z-fighting)이 생기지 않게, 패널이 장식을 가리도록
+  const pillarGeo = new THREE.BoxGeometry(0.06, 1, WALL_DECOR_FRONT - 0.005);
   const washA = washMat(color, 0.55);
   const washB = washMat(color, 0.3);
   const pillars: THREE.Matrix4[] = [];
@@ -316,11 +321,11 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
       for (const [s, e] of cut(-w.len / 2 + 0.2, w.len / 2 - 0.2, gaps)) {
         const len = e - s;
         const mid = (s + e) / 2;
-        const base = new THREE.Mesh(new THREE.BoxGeometry(len, 0.05, 0.05), stripMat);
-        base.position.set(mid, 0.14, 0.03);
+        const base = new THREE.Mesh(new THREE.BoxGeometry(len, 0.05, WALL_DECOR_FRONT - 0.005), stripMat);
+        base.position.set(mid, 0.14, (WALL_DECOR_FRONT + 0.005) / 2);
         wg.add(base);
-        const top = new THREE.Mesh(new THREE.BoxGeometry(len, 0.04, 0.04), stripMat);
-        top.position.set(mid, H - 0.35, 0.03);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(len, 0.04, WALL_DECOR_FRONT - 0.005), stripMat);
+        top.position.set(mid, H - 0.35, (WALL_DECOR_FRONT + 0.005) / 2);
         wg.add(top);
         if (bright) continue;
         const wash = new THREE.Mesh(new THREE.PlaneGeometry(len, 1.6), washA);
@@ -339,7 +344,7 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
         for (let i = 1; i < n; i++) {
           const x = -w.len / 2 + (w.len / n) * i;
           if (gaps.some(([c, hw]) => Math.abs(x - c) < hw + 0.2)) continue;
-          const m = new THREE.Matrix4().compose(new THREE.Vector3(x, 0.3 + (H - 0.95) / 2, 0.04), new THREE.Quaternion(), new THREE.Vector3(1, H - 0.95, 1));
+          const m = new THREE.Matrix4().compose(new THREE.Vector3(x, 0.3 + (H - 0.95) / 2, (WALL_DECOR_FRONT + 0.005) / 2), new THREE.Quaternion(), new THREE.Vector3(1, H - 0.95, 1));
           m.premultiply(new THREE.Matrix4().makeRotationY(w.rotY)).premultiply(new THREE.Matrix4().makeTranslation(w.pos[0], 0, w.pos[1]));
           pillars.push(m);
         }
@@ -447,7 +452,7 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2;
         if (gapA.some(([c, hw]) => angDist(a, c) < hw + 0.12)) continue;
-        const r = R - 0.05;
+        const r = R - (WALL_DECOR_FRONT + 0.005) / 2;
         const m = new THREE.Matrix4().compose(
           new THREE.Vector3(Math.cos(a) * r, 0.3 + (H - 0.95) / 2, Math.sin(a) * r),
           new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -a + Math.PI / 2),

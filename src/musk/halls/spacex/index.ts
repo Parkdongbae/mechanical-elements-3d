@@ -165,7 +165,8 @@ function timelineWall(c: Ctx): void {
   const tex = timelineTexture();
   const m = new THREE.Mesh(new THREE.PlaneGeometry(len, h), new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.9, roughness: 0.35 }));
   m.rotation.y = Math.PI / 2;
-  m.position.set(-W / 2 + 0.06, 1.25 + h / 2, (z0 + z1) / 2);
+  // 그림 면은 뒤판(앞면 벽 + 0.055 m)보다 2 cm 앞에 — 멀리서도 뒤판과 깊이가 겹쳐 깜박이지 않게
+  m.position.set(-W / 2 + 0.075, 1.25 + h / 2, (z0 + z1) / 2);
   c.kit.root.add(m);
   const back = new THREE.Mesh(new THREE.BoxGeometry(0.05, h + 0.14, len + 0.14), c.M.frame);
   back.position.set(-W / 2 + 0.03, 1.25 + h / 2, (z0 + z1) / 2);
