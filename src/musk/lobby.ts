@@ -524,7 +524,7 @@ export class Lobby implements Hall {
       foot.rotation.x = Math.PI / 2;
       foot.position.y = 0.04;
       ped.add(foot);
-      const m = miniFor(h.icon, h.color);
+      const m = miniFor(h.icon!, h.color);
       const s = h.icon === 'rocket' ? 0.9 : h.icon === 'satellite' ? 0.8 : 0.95;
       m.object.scale.multiplyScalar(s);
       m.object.position.y = 0.86;

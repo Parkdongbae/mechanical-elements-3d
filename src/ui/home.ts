@@ -6,12 +6,12 @@ import type { ProgressData } from '../state/progress';
 import { listModels } from '../mm507/registry';
 import { mmSeenCount } from '../mm507/Gallery';
 import { modernHomeSection, bindModernHomeCard } from '../modern100/homeCard';
-import { muskHomeSection } from '../musk/homeCard';
+import { museumsHomeSection } from '../musk/homeCard';
 import { ICON } from './icons';
 
 export interface HomeCallbacks {
   onOpenMission: (id: string) => void;
-  onOpenMode: (mode: 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'mm' | 'md' | 'musk') => void;
+  onOpenMode: (mode: 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'mm' | 'md' | 'musk' | 'chung') => void;
   onOpenSettings: () => void;
   onToggleTheme: () => void;
 }
@@ -257,7 +257,7 @@ export class HomeScreen {
             <span class="home-mm-go">${ICON.play}<span>만들러 가기</span></span>
           </a>
         </section>
-${muskHomeSection()}
+${museumsHomeSection()}
 ${modernHomeSection()}
 
         ${groups}
