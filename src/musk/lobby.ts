@@ -5,7 +5,9 @@ import * as THREE from 'three';
 import type { Experience, ExperienceCtx, Hall } from './types';
 import type { HallKit } from './kit/hallkit';
 import { HALLS, LOBBY_COLOR } from './registry';
-import { TIMELINE, LOBBY_TEXT } from './lobbyData';
+import { TIMELINE, LOBBY_TEXT, QUOTES, WALL_QUOTES } from './lobbyData';
+import { quoteWall, type QuoteWall } from './lobbyQuotes';
+import { buildTimelineUI, type TimelineUI } from './lobbyPanel';
 import { earth, miniFor, miniRocket, miniSatellite, type Mini } from './kit/minis';
 import { darkMetal, emissive, gloss } from './kit/mats';
 import { FONT, css, panelMesh } from './kit/text';
@@ -179,9 +181,9 @@ class TimelineExperience implements Experience {
   private path: FlowDots | null = null;
   private x: ExperienceCtx | null = null;
   private idx = 0;
-  private card: ReturnType<ExperienceCtx['panel']['card']> | null = null;
-  private go: HTMLElement | null = null;
-  private slider: { set(v: number): void } | null = null;
+  private qi = 0;
+  private tab = 0;
+  private ui: TimelineUI | null = null;
   private glowDoor: Door | null = null;
   private doorPulse: THREE.Mesh | null = null;
 
@@ -189,26 +191,25 @@ class TimelineExperience implements Experience {
 
   enter(x: ExperienceCtx): void {
     this.x = x;
+    x.panel.el.classList.add('mk-tl-exp');
     x.panel.title(LOBBY_TEXT.timelineTitle, LOBBY_TEXT.kicker);
-    x.panel.text(LOBBY_TEXT.timelineIntro);
-    this.card = x.panel.card();
-    this.go = x.panel.text('', 'mk-exp-note');
-    this.slider = x.panel.slider({
-      label: '연도',
-      min: 0,
-      max: TIMELINE.length - 1,
-      step: 1,
-      value: this.idx,
-      format: (v) => TIMELINE[v]?.year ?? '',
-      ends: [TIMELINE[0]!.year, TIMELINE[TIMELINE.length - 1]!.year],
-      onInput: (v) => this.select(v)
+    this.ui = buildTimelineUI(x.panel.body, {
+      tab: (t) => this.setTab(t),
+      year: (v) => this.select(v),
+      prev: () => this.select(Math.max(0, this.idx - 1)),
+      next: () => this.select(Math.min(TIMELINE.length - 1, this.idx + 1)),
+      toQuote: (q) => {
+        this.setTab(1);
+        this.selectQuote(q);
+      },
+      qprev: () => this.selectQuote((this.qi + QUOTES.length - 1) % QUOTES.length),
+      qnext: () => this.selectQuote((this.qi + 1) % QUOTES.length),
+      qpick: (q) => this.selectQuote(q),
+      toEvent: (i) => {
+        this.setTab(0);
+        this.select(i);
+      }
     });
-    const row = document.createElement('div');
-    row.className = 'mk-exp-row';
-    x.panel.body.appendChild(row);
-    const prev = x.panel.button('◀ 이전', () => this.select(Math.max(0, this.idx - 1)));
-    const next = x.panel.button('다음 ▶', () => this.select(Math.min(TIMELINE.length - 1, this.idx + 1)), true);
-    row.append(prev, next);
     // 3D: 띠 위 표시 + 빛기둥
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.03, 8, 40), emissive(0xffffff, 5));
     ring.rotation.x = Math.PI / 2;
@@ -222,22 +223,63 @@ class TimelineExperience implements Experience {
     x.kit.root.add(this.group);
     x.setOrbitLimits(6, 16);
     this.select(this.idx, true);
+    this.paintQuote();
+    if (this.tab === 1) this.setTab(1, true);
+    else this.ui.showTab(0);
   }
 
-  private select(i: number, first = false): void {
+  private setTab(t: number, first = false): void {
+    if (!this.ui) return;
+    if (t === this.tab && !first) return;
+    this.tab = t;
+    this.ui.showTab(t);
+    sfx('blip', 0.5);
+    if (t === 0) this.select(this.idx, false, true);
+    else this.selectQuote(this.qi, first, true);
+  }
+
+  private paintQuote(): void {
+    const q = this.qi;
+    const onWall = this.lobby.quoteWall?.slots.some((s) => s.quote === q) ?? false;
+    this.ui?.setQuote(q, onWall);
+  }
+
+  /** 명언 고르기: 벽에 걸린 말이면 카메라가 그 패널을 비춘다 */
+  private selectQuote(q: number, first = false, force = false): void {
+    const x = this.x;
+    if (!x || !this.ui) return;
+    if (q !== this.qi) sfx('blip', 0.7);
+    else if (!force) return;
+    this.qi = q;
+    this.paintQuote();
+    const slot = this.lobby.quoteWall?.slots.find((s) => s.quote === q);
+    if (slot) {
+      const a = slot.angle;
+      const rx = -Math.sin(a);
+      const rz = Math.cos(a);
+      // 넓은 화면: 패널을 왼쪽으로(오른쪽은 조작 칸). 좁은 화면(칸이 아래): 가운데, 패널이 화면 위쪽에 오게 조금 더 멀리
+      const narrow = x.layer.clientWidth < 760;
+      const k = narrow ? 0 : 0.9;
+      const back = narrow ? 8.4 : 9.2;
+      const tx = Math.cos(a) * slot.r + rx * k;
+      const tz = Math.sin(a) * slot.r + rz * k;
+      x.focus({ pos: [Math.cos(a) * back + rx * k, slot.y - (narrow ? 1.6 : 0.75), Math.sin(a) * back + rz * k], target: [tx, slot.y - (narrow ? 0.9 : 0), tz] }, first ? 1.1 : 0.9);
+    }
+  }
+
+  private select(i: number, first = false, force = false): void {
     const x = this.x;
     if (!x) return;
+    if (i === this.idx && !first && !force) return;
     // 카메라: 고른 사건 쪽 바깥에서 띠와 지구를 함께 내려다본다
     const ca = eventAngle(i) + 0.42;
     const ta = eventAngle(i);
     x.focus({ pos: [Math.cos(ca) * 11, 6.4, Math.sin(ca) * 11], target: [Math.cos(ta) * 2.4, 1.1, Math.sin(ta) * 2.4] }, first ? 1.1 : 0.8);
     if (i !== this.idx) sfx('blip', 0.7);
     this.idx = i;
-    this.slider?.set(i);
     const ev = TIMELINE[i]!;
     const hall = HALLS.find((h) => h.id === ev.hall);
-    this.card?.set(ev.year, ev.title, ev.note);
-    if (this.go) this.go.textContent = hall ? LOBBY_TEXT.timelineGo(hall.name) : LOBBY_TEXT.timelineNoHall;
+    this.ui?.setEvent(i, hall ? LOBBY_TEXT.timelineGo(hall.name) : LOBBY_TEXT.timelineNoHall, hall?.color ?? LOBBY_COLOR);
     const a = eventAngle(i);
     const rm = RING_IN + 0.32;
     this.marker.position.set(Math.cos(a) * rm, 0, Math.sin(a) * rm);
@@ -289,6 +331,7 @@ class TimelineExperience implements Experience {
     this.marker = new THREE.Group();
     this.path = null;
     this.doorPulse = null;
+    this.ui = null;
     this.x = null;
   }
 }
@@ -338,6 +381,8 @@ export class Lobby implements Hall {
   readonly name = LOBBY_TEXT.name;
   readonly color = LOBBY_COLOR;
   doors: Door[] = [];
+  /** 둥근 벽 문 사이의 「머스크가 한 말」 패널(연표 전시대의 명언 탭이 카메라로 비춘다) */
+  quoteWall: QuoteWall | null = null;
   private minis: Mini[] = [];
   private kit: HallKit | null = null;
   private orbiters: { obj: THREE.Object3D; r: number; speed: number; phase: number; tilt: THREE.Quaternion; spin?: boolean }[] = [];
@@ -495,6 +540,11 @@ export class Lobby implements Hall {
       if (kit.quality === 'high') kit.spot({ target: [x, 1.2, z], from: [x * 0.86, H - 0.2, z * 0.86], color: 0xfff4e6, intensity: 55, angle: 0.24, cone: true, coneOpacity: 0.07 });
     });
 
+    // ── 문 사이 벽: 머스크가 한 말 ──
+    const gaps = Array.from({ length: 8 }, (_, j) => EXIT_ANGLE + Math.PI / 8 + (j * Math.PI) / 4);
+    this.quoteWall = quoteWall(gaps, WALL_QUOTES, R - 0.2, kit.bright);
+    kit.root.add(this.quoteWall.object);
+
     // ── 입구 안내판 ──
     const kiosk = new THREE.Group();
     const board = panelMesh({ title: LOBBY_TEXT.sign.title, body: LOBBY_TEXT.sign.body, kicker: LOBBY_TEXT.sign.kicker, color: LOBBY_COLOR, width: 2.0, ratio: 0.66 });
@@ -587,6 +637,7 @@ export class Lobby implements Hall {
     this.clearGuide();
     this.minis = [];
     this.orbiters = [];
+    this.quoteWall = null;
     this.kit = null;
   }
 }
