@@ -20,6 +20,7 @@ import core as K
 NO = 344
 NAME = "요동 기관"
 MODEL = "m344"
+TESTED = "2026-12-15"            # 실제로 뽑아 조립해 잘 움직이는 것을 확인한 날(docs/make507-board-prd.md 시험 출력 기록)
 
 # ── 3D 모델 치수(× 50 mm) ──
 MODEL_O = (0.0, 1.12 * 50)          # (0, 56)

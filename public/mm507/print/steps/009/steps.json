@@ -1,0 +1,112 @@
+{
+ "no": 9,
+ "steps": [
+  {
+   "img": "steps/009/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 원뿔은 앞쪽으로 길게 나와요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/009/step-02.webp",
+   "text": "K12(위)에 50 mm, K8(아래)에 45 mm 꼬치를 뒤판 뒤에서 꼭 끼워요. 꼬치마다 2 mm 고리를 뒤판 앞면까지 붙여 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/009/step-03.webp",
+   "text": "종동 원뿔을 아래 꼬치(K8)에 끼워요. 굵은 쪽이 뒤판 쪽이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "종동 원뿔(아래)",
+     "n": 1,
+     "icon": "steps/009/part-cone-driven.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/009/step-04.webp",
+   "text": "구동 원뿔을 위 꼬치(K12)에 끼워요. 굵은 쪽, 손잡이 팔이 있는 쪽이 앞이에요. 두 원뿔은 서로 반대로 마주 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "구동 원뿔(위, 손잡이 팔 한 몸)",
+     "n": 1,
+     "icon": "steps/009/part-cone-driver.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/009/step-05.webp",
+   "text": "두 꼬치 끝에 2 mm 고리를 1개씩 밀어 넣어요. 종동은 원뿔 앞에, 구동은 손잡이 팔 앞에 0.5 mm 띄워 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/009/step-06.webp",
+   "text": "고무줄을 두 원뿔 가운데(3번째) 홈에 걸어요. 두 원뿔이 같은 높이의 홈에 걸려야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "작은 고무줄(폭 3 mm 안팎)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/009/step-07.webp",
+   "text": "손잡이 꼬치(25 mm)를 구동 원뿔 앞 팔 끝 구멍에 뒤끝이 팔 뒷면과 같게 꽂아요. 종동 원뿔 앞면에 매직으로 점을 찍어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/009/step-08.webp",
+   "text": "손잡이를 돌려 봐요. 고무줄을 손가락으로 옆 홈으로 밀어 옮기면 아래 원뿔이 도는 빠르기가 바뀌어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

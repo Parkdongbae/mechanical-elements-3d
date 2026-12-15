@@ -119,7 +119,9 @@ def serve(out_dir, mesh_dir):
 def render(out_dir, mesh_dir, n_steps, ext, timeout=TIMEOUT):
     """머리 없는 크롬으로 render3d.html?save=1 을 열어 그림을 받는다"""
     out_dir = pathlib.Path(out_dir)
-    for d, pat in ((out_dir, "step-*"), (out_dir, "part-*"), (out_dir.parent / "common", "*")):
+    # 공용 그림(common)은 지우지 않고 덮어써요: 번호마다 쓰는 고리·꼬치가 달라, 지우면 다른 번호의 그림이 사라져요
+    (out_dir.parent / "common").mkdir(parents=True, exist_ok=True)
+    for d, pat in ((out_dir, "step-*"), (out_dir, "part-*")):
         d.mkdir(parents=True, exist_ok=True)
         for f in list(d.glob(pat + ".png")) + list(d.glob(pat + ".webp")):
             f.unlink()

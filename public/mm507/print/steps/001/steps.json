@@ -1,0 +1,92 @@
+{
+ "no": 1,
+ "steps": [
+  {
+   "img": "steps/001/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 풀리와 고무줄이 보이는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/001/step-02.webp",
+   "text": "풀리 축을 둘 만들어요. K12 와 K4 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm)를 꼬치마다 1개씩 뒤판 앞면까지 붙여 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 2,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/001/step-03.webp",
+   "text": "풀리 둘을 팔이 위로 오게 꼬치에 끼워요. 위(K12)가 구동 풀리, 아래(K4)가 종동 풀리예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "풀리 + 팔(한 몸)",
+     "n": 2,
+     "icon": "steps/001/part-pulley.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/001/step-04.webp",
+   "text": "꼬치 끝마다 얇은 고리(2 mm)를 1개씩 밀어 넣어요. 고리와 팔 사이를 0.5 mm 띄워 풀리가 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/001/step-05.webp",
+   "text": "30 mm 꼬치를 두 풀리 팔 끝 구멍에 앞에서 꽂아 손잡이로 써요(아래 것은 없어도 돼요). 꼬치 뒤끝이 팔 뒷면과 같아지게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/001/step-06.webp",
+   "text": "고무줄을 위 풀리 홈에 걸고, 아래로 당겨 아래 풀리 홈에 걸어요. 꼬이지 않게 두 줄이 나란히 곧게 서요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "고무줄(둘레 25 cm 안팎)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/001/step-07.webp",
+   "text": "위 풀리 손잡이를 천천히 돌려요. 아래 풀리 팔이 같은 방향으로 같이 돌아요. 두 팔이 늘 같은 쪽을 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

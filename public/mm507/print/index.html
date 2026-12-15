@@ -48,6 +48,10 @@ ol.steps li{margin:4px 0}
 .tools input{flex:1 1 200px;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font:inherit;background:var(--panel);color:var(--text)}
 .chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:inherit;font-weight:700;cursor:pointer;color:var(--text)}
 .chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tested{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;font-weight:800;background:#dcfce7;color:#15803d;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px}
+#gempty{display:none;color:var(--dim)}
+details.guide:not([open]) .sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
 .cls th,.cls td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
 .cls th{background:var(--sunk);position:sticky;top:0;white-space:nowrap}
@@ -130,7 +134,7 @@ details.chk>summary{cursor:pointer;color:var(--dim);font-size:13px}
 <body>
 <div class="wrap">
 <header><a class="back" href="/">← 처음으로</a><a class="back" href="../make/">레고로 만들기</a></header>
-<h1>507 출력만으로 만들기 <span class="tag2">시범 5가지</span></h1>
+<h1>507 출력만으로 만들기 <span class="tag2" id="hcount"></span></h1>
 <p class="lead">레고가 없어도 괜찮아요. 3D 프린터로 뽑은 부품과 대나무 꼬치·고무줄·끈만으로 책 속 기계를 만들어 봐요.</p>
 
 <h2>어떻게 만드나요</h2>
@@ -148,7 +152,7 @@ details.chk>summary{cursor:pointer;color:var(--dim);font-size:13px}
 <div class="card"><table class="kv">
 <tr><td>대나무 꼬치</td><td>지름 5 mm(꼬치구이용). 파일은 실제로 잰 5.1~5.2 mm 꼬치에 맞췄고, 4.8~5.3 mm 꼬치까지 쓸 수 있어요(아래 계산기로 보정값을 구해요). 칼이나 작은 톱으로 잘라 쓰고, 자른 끝은 사포로 다듬어요.</td></tr>
 <tr><td>고무줄·끈</td><td>번호마다 필요한 것만(아래 카드에 적혀 있어요).</td></tr>
-<tr><td>출력 재료</td><td>PLA(옥수수 전분 플라스틱), 층 0.2 mm, 채움 20%. 거의 모든 부품은 받침(서포트) 없이 뽑아요. 서포트가 필요한 부품(192 피니언)은 카드의 부품 표에서 부품 이름 아래에 적혀 있어요.</td></tr>
+<tr><td>출력 재료</td><td>PLA(옥수수 전분 플라스틱), 층 0.2 mm, 채움 20%. 거의 모든 부품은 받침(서포트) 없이 뽑아요. 서포트가 필요한 부품(예: 192 피니언, 손잡이 팔이 밖으로 나온 풀리)은 카드의 부품 표에서 부품 이름 아래에 적혀 있어요.</td></tr>
 </table></div>
 
 <h2><span class="step-n">1</span>무대 한 벌 뽑기 <span class="small">(처음 한 번만)</span></h2>
@@ -199,10 +203,13 @@ details.chk>summary{cursor:pointer;color:var(--dim);font-size:13px}
 </details>
 
 <h2><span class="step-n">3</span>만들어 보기 <span id="gcount" class="small"></span></h2>
-<p class="small" style="margin:-4px 0 8px">카드를 누르면 펼쳐져요.</p>
+<div class="tools"><input id="gq" type="search" placeholder="번호나 이름으로 찾기 (예: 212, 벨트)" aria-label="번호나 이름으로 찾기"></div>
+<div class="chips" id="gchips" role="group" aria-label="번호 구간"></div>
+<p class="small" style="margin:-4px 0 8px"><span id="gshown"></span> 카드를 누르면 펼쳐져요. <span class="tested">출력 확인</span> 은 실제로 뽑아 조립해 잘 움직이는 것을 확인한 번호예요.</p>
 <div id="items"></div>
+<p id="gempty">찾는 번호가 없어요. 아직 만들지 않은 번호일 수 있어요(001부터 차례로 늘려 가요).</p>
 
-<div class="note"><b>096 하트 캠, 192 맹글 휠, 212 제네바 스톱, 344 요동 기관</b>은 실제로 뽑아 조립해서 잘 움직이는 것을 확인했어요(뱀부랩 H2C, PLA). <b>458 도르래 두레박</b>은 첫 출력에서 줄이 헛돌아 두레박에 동전 추를 넣게 고쳤고, 고친 것은 아직 계산과 그림으로만 확인했어요. 만들어 보다가 맞지 않으면 알려 주세요. 구멍이 빡빡하거나 헐거우면 <a href="#bambu">구멍 크기 맞추는 법</a>을 봐요.</div>
+<div class="note">「출력 확인」 표시가 없는 번호는 아직 계산과 그림으로만 확인했어요. 만들어 보다가 맞지 않으면 알려 주세요. 구멍이 빡빡하거나 헐거우면 <a href="#bambu">구멍 크기 맞추는 법</a>을 봐요.</div>
 </div>
 <script>
 (function(){
@@ -260,12 +267,37 @@ function render(d){
   calcRun(st);
   var box=document.getElementById('items');
   box.innerHTML=d.items.map(function(it){var p=pad(it.no);
-    return '<details class="card guide" id="g'+p+'"><summary><span class="no" style="display:inline-block;background:var(--c-print);color:#fff;border-radius:8px;padding:0 9px;font-weight:800">'+p+'</span><h3>'+esc(it.name)+'</h3><span class="sub">'+esc(it.principle)+'</span></summary><div class="body"></div></details>'}).join('');
+    return '<details class="card guide" id="g'+p+'"><summary><span class="no" style="display:inline-block;background:var(--c-print);color:#fff;border-radius:8px;padding:0 9px;font-weight:800">'+p+'</span><h3>'+esc(it.name)+'</h3>'+(it.tested?'<span class="tested" title="'+esc(it.tested)+' 실제 출력 확인">출력 확인</span>':'')+'<span class="sub">'+esc(it.principle)+'</span></summary><div class="body"></div></details>'}).join('');
   document.getElementById('gcount').textContent='('+d.items.length+'가지)';
+  document.getElementById('hcount').textContent=d.items.length+'가지';
+  filters(d.items,box);
   var by={};d.items.forEach(function(it){by[it.no]=it});
   [].forEach.call(box.children,function(el){el.addEventListener('toggle',function(){
     if(el.open&&!el.dataset.done){el.querySelector('.body').innerHTML=body(by[+el.id.slice(1)],ring);el.dataset.done='1'}})});
   var h=decodeURIComponent(location.hash.slice(1));var el=h&&document.getElementById(h);if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView()}
+}
+function filters(items,box){
+  var q=document.getElementById('gq'),chips=document.getElementById('gchips'),shown=document.getElementById('gshown'),empty=document.getElementById('gempty');
+  var ranges=[['all','전체',0,999]];
+  [[1,100],[101,200],[201,300],[301,400],[401,507]].forEach(function(r){
+    var n=items.filter(function(it){return it.no>=r[0]&&it.no<=r[1]}).length;
+    if(n)ranges.push([r[0]+'',r[0]+'~'+r[1]+' ('+n+')',r[0],r[1]])});
+  var nt=items.filter(function(it){return it.tested}).length;
+  if(nt)ranges.push(['tested','출력 확인 ('+nt+')',0,999]);
+  var cur='all';
+  chips.innerHTML=ranges.map(function(r){return '<button type="button" class="chip" data-k="'+r[0]+'" aria-pressed="'+(r[0]===cur)+'">'+r[1]+'</button>'}).join('');
+  function norm(t){return String(t).toLowerCase().replace(/\s+/g,'')}
+  function apply(){
+    var t=norm(q.value),r=ranges.filter(function(x){return x[0]===cur})[0],n=0;
+    [].forEach.call(box.children,function(el,i){var it=items[i];
+      var ok=it.no>=r[2]&&it.no<=r[3]&&(cur!=='tested'||!!it.tested);
+      if(ok&&t){var p3=pad(it.no);ok=/^\d+$/.test(t)?(String(it.no).indexOf(t)===0||p3.indexOf(t)===0):(norm(it.name).indexOf(t)>=0||norm(it.principle).indexOf(t)>=0)}
+      el.style.display=ok?'':'none';if(ok)n++});
+    shown.textContent=n+'가지 보임.';empty.style.display=n?'none':'block';
+  }
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;
+    [].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',String(c===b))});apply()});
+  q.addEventListener('input',apply);apply();
 }
 function body(it,ring){
   var p=pad(it.no);

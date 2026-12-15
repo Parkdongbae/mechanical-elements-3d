@@ -16,6 +16,7 @@ import core as K
 NO = 96
 NAME = "하트 캠"
 MODEL = "m096"
+TESTED = "2026-12-14"            # 실제로 뽑아 조립해 잘 움직이는 것을 확인한 날(docs/make507-board-prd.md 시험 출력 기록)
 
 # ── 3D 모델 치수(HEART96 × 50 mm) ──
 R0 = 13.0            # 눈(가장 작은 반지름)  0.26 × 50

@@ -1,0 +1,169 @@
+{
+ "no": 7,
+ "steps": [
+  {
+   "img": "steps/007/step-01.webp",
+   "text": "무대는 세워서 써요. 꼬치를 표대로 잘라요: 60 mm 1개, 45 mm 2개, 40 mm 1개, 30 mm 1개예요. 고리(2 mm)는 2개 필요해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/007/step-02.webp",
+   "text": "60 mm 꼬치를 뒤판 K3 구멍에 앞에서 꽂아요. 뒤로 2 mm 나오게 꾹 눌러요. 이 꼬치가 풀리와 기어의 축이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "60 mm 꼬치",
+     "n": 1,
+     "len": 60,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/007/step-03.webp",
+   "text": "뒤 풀리 + 굴대관을 꼬치에 끼워요(풀리가 뒤판 쪽). 이어서 가운데 헐거운 풀리를 굴대관에 끼워요. 헐거운 풀리가 가볍게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 풀리(역회전) + 굴대관(한 몸)",
+     "n": 1,
+     "icon": "steps/007/part-body-a.webp"
+    },
+    {
+     "kind": "print",
+     "label": "가운데 헐거운 풀리",
+     "n": 1,
+     "icon": "steps/007/part-loose.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/007/step-04.webp",
+   "text": "앞 풀리 + 베벨 B + 슬리브(한 몸)를 굴대관에 끼워 뒤로 밀어요. 풀리 3개가 나란히 모여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 풀리(정회전) + 베벨 B + 긴 슬리브(한 몸)",
+     "n": 1,
+     "icon": "steps/007/part-body-b.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/007/step-05.webp",
+   "text": "베벨 C 를 오른쪽에서 끼워요. C 의 이가 B 의 이 사이에 들어가게 살짝 돌려 가며 밀어요. 굴대는 오른쪽으로 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "베벨 기어 C + 굴대(한 몸)",
+     "n": 1,
+     "icon": "steps/007/part-gear-c.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/007/step-06.webp",
+   "text": "베벨 A 를 앞에서 굴대관 끝 두 면 깎은 곳에 끼워요. A 의 이가 C 의 이와 맞물리게 돌려 가며 밀어요. 앞에 고리 2 mm 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "베벨 기어 A(가운데 두 면 깎은 구멍)",
+     "n": 1,
+     "icon": "steps/007/part-gear-a.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/007/step-07.webp",
+   "text": "바닥 구멍 M2, M4 에 꼬치 45 mm 두 개를 세워요. C 받침을 오른쪽에서 C 굴대에 끼우고 두 꼬치에 눌러 끼워요. 굴대 끝에 가리키개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 2,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "C 받침(다리 구멍 2 + 가로 구멍)",
+     "n": 1,
+     "icon": "steps/007/part-plank.webp"
+    },
+    {
+     "kind": "print",
+     "label": "가리키개(화살표 판)",
+     "n": 1,
+     "icon": "steps/007/part-pointer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/007/step-08.webp",
+   "text": "40 mm 꼬치를 뒤판 K8 구멍에 꽂고(뒤로 2 mm), 구동 풀리 U 를 끼워요. U 앞쪽 허브 끝에 크랭크 날개를 끼우고 앞에 고리 1개를 끼워요. 날개 끝 구멍에 30 mm 꼬치를 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "구동 풀리 U(드럼)",
+     "n": 1,
+     "icon": "steps/007/part-drive.webp"
+    },
+    {
+     "kind": "print",
+     "label": "크랭크 날개(손잡이 꼬치 구멍)",
+     "n": 1,
+     "icon": "steps/007/part-arm.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/007/step-09.webp",
+   "text": "고무줄을 구동 풀리 U 와 앞 풀리에 걸어요. 손잡이를 돌리고, 고무줄을 가운데 풀리, 뒤 풀리로 옮겨 가며 가리키개 방향을 비교해요.",
+   "optional": true,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "고무줄",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  }
+ ]
+}

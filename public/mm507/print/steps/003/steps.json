@@ -1,0 +1,152 @@
+{
+ "no": 3,
+ "steps": [
+  {
+   "img": "steps/003/step-01.webp",
+   "text": "무대를 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 부품을 앞쪽에서 끼워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/003/step-02.webp",
+   "text": "받침판 걸이부터 만들어요. 뒤판 뒤에서 E2·H2·E6·H6 구멍에 15 mm 꼬치 4개를 꽂아요. 끝이 뒤판 뒷면에서 2 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/003/step-03.webp",
+   "text": "받침판의 구멍 네 개를 꼬치에 끼워요. 판 앞에서 2 mm 고리를 꼬치마다 1개씩 밀어 넣어 받침판이 빠지지 않게 해요. 팔 둘이 앞으로 서요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(판 + 팔 둘)",
+     "n": 1,
+     "icon": "steps/003/part-bracket.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 4,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/003/step-04.webp",
+   "text": "안내 풀리 축이에요. G13 구멍에 50 mm 꼬치를 꽂고, 4 mm 고리 3개를 뒤판 앞면까지 밀어 넣어요. 안내 풀리 GB, 4 mm 고리 1개, 안내 풀리 GF 순서로 끼워요. 풀리와 고리 사이는 0.5 mm 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 4,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안내 풀리(작은 것)",
+     "n": 2,
+     "icon": "steps/003/part-pulley-guide.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/003/step-05.webp",
+   "text": "구동 풀리 축이에요. P12 구멍에 50 mm 꼬치를 꽂고, 4 mm 고리 5개를 뒤판 앞면까지 밀어 넣어요. 구동 풀리를 손잡이 팔이 앞으로 오게 끼워요. 앞 고리는 아직 끼우지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 5,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "구동 풀리 P + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/003/part-pulley-drive.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/003/step-06.webp",
+   "text": "드럼이에요. 고무줄을 드럼 홈에 먼저 감고, 드럼을 받침판 팔 사이에 넣고, 45 mm 꼬치를 팔 구멍·드럼 구멍·다른 팔 구멍으로 꿰요. 고무줄 윗부분은 구동 풀리와 안내 풀리 홈에 걸어요(그림은 다 건 모습이에요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "드럼 + 표시 막대(한 몸)",
+     "n": 1,
+     "icon": "steps/003/part-drum.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "둥근 고무줄(굵기 2 mm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/003/step-07.webp",
+   "text": "안내 풀리 축 앞과 구동 풀리 축 앞에 2 mm 고리를 1개씩 끼워요. 구동 풀리 팔 끝 기둥에 25 mm 손잡이 꼬치를 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/003/step-08.webp",
+   "text": "손잡이를 반시계 방향으로 돌려요. 드럼이 옆으로 누운 축에서 돌아요. 반대로 돌리면 드럼도 반대로 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
