@@ -53,11 +53,11 @@ export class ErrorOverlay extends HTMLElement{}`
       }
     } catch {}
   }, { mode, quality: LOW ? 'low' : 'high' });
-  await page.goto(BASE + hash, { waitUntil: 'load' });
+  await page.goto(BASE + hash, { waitUntil: 'load', timeout: 120000 });
   return page;
 }
 
-async function ready(page, want, timeout = 25000) {
+async function ready(page, want, timeout = 90000) {
   await page.waitForFunction((h) => window.__musk && window.__musk.state().ready && window.__musk.state().hall === h && !document.querySelector('.mk-fade.is-on'), want, { timeout });
   await page.waitForTimeout(600);
 }
