@@ -47,6 +47,7 @@ import { AutoDrive } from './labs/AutoDrive';
 import { clearMmSeen, Gallery } from './mm507/Gallery';
 import { clearMdSeen, ModernGallery } from './modern100/Gallery';
 import { Museum } from './musk/Museum';
+import { reloadForNewVersion } from './musk/kit/staleReload';
 import { loadProgress, saveProgress, clearMachineProgress, clearAllProgress, allMachinesCompleted, type ProgressData } from './state/progress';
 import { guessQuality, loadSettings, saveSettings, type AppSettings } from './state/settings';
 import { playCorrectSound, playWrongSound } from './ui/sound';
@@ -59,6 +60,10 @@ const sceneMgr = new SceneManager(canvas, { theme: settings.theme, quality: sett
 // 개발 서버에서만: 촬영 스크립트가 모드를 오간 뒤 렌더러·장면 상태가 원래대로인지 확인한다(scripts/musk-shots.mjs leak)
 if (import.meta.env.DEV) (window as unknown as { __sceneMgr?: SceneManager }).__sceneMgr = sceneMgr;
 sceneMgr.adaptive = settings.quality === 'auto';
+// 새 배포 뒤 열려 있던 낡은 탭: 지연 로딩 청크(지워진 해시)가 404 → 같은 주소로 한 번만 다시 불러온다
+window.addEventListener('vite:preloadError', () => {
+  reloadForNewVersion((m) => hud.toast(m, 'info', 3000));
+});
 const thumbs = new ThumbnailFactory();
 const physics = new PhysicsFX(sceneMgr.scene);
 const hud = new HUD(

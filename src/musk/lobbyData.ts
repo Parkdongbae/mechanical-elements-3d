@@ -43,7 +43,6 @@ export const LOBBY_TEXT = {
   robotHello: ['안녕하세요! 저는 박물관 안내 로봇이에요.', '어디부터 볼까요? 관을 고르면 바닥에 길을 비춰 드릴게요.'],
   robotControls: ['걷기: W A S D 또는 방향키 (휴대폰은 왼쪽 아래 막대)', '달리기: Shift', '둘러보기: 화면을 끌기', '살펴보기·들어가기: E (휴대폰은 오른쪽 아래 단추)', '탐험 수첩: 오른쪽 위 — 본 전시와 배지를 확인해요'],
   robotGuide: (hall: string) => `「${hall}」까지 길을 비췄어요. 빛나는 점을 따라가세요!`,
-  robotReady: '준비 중',
   exitLabel: '홈으로 나가기',
   exitKicker: 'EXIT'
 };

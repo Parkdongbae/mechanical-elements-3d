@@ -17,6 +17,8 @@ import { setMuskSoundOn, sfx, startHum, stopHum } from './kit/audio';
 import { hallStats, loadMuskProgress, markSeen, museumStats, recordQuiz, registerStations } from './progress';
 import { saveSettings } from '../state/settings';
 import { isBright, reloadMuseumTheme, setMuseumTheme } from './kit/theme';
+import { isChunkLoadError, reloadForNewVersion } from './kit/staleReload';
+import { ICON } from '../ui/icons';
 
 type Target = HallId | 'home';
 
@@ -72,6 +74,57 @@ export class Museum implements AppMode {
   private frameTimes: number[] = [];
   private offset = { x: 0, y: 0 };
   private tmpV = new THREE.Vector3();
+  /** 지금 들어가 있거나 들어가는 중인 곳(왼쪽 위 단추가 어디로 갈지 정한다) */
+  private navHall: HallId = 'lobby';
+  private nav: { btn: HTMLElement; name: HTMLElement; html: string; aria: string; text: string } | null = null;
+
+  /**
+   * 앱 왼쪽 위 단추(#mode-nav): 관 안에서는 「‹ 박물관 로비」(박물관 로비로), 로비에서는 집 아이콘 + 「일론 머스크 박물관」(홈으로 — 앱 기본 동작).
+   * 앱 단추의 기본 click(홈으로)보다 먼저(capture) 받아 관 안에서만 가로챈다.
+   */
+  private onNavClick = (e: Event): void => {
+    if (this.navHall === 'lobby') return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (this.exp) this.closeExp(true);
+    this.ui?.closeModal();
+    this.goTo('lobby');
+  };
+
+  private bindNav(): void {
+    const btn = document.querySelector<HTMLElement>('#mode-home-btn');
+    const name = document.querySelector<HTMLElement>('#mode-name');
+    if (!btn || !name) return;
+    this.nav = { btn, name, html: btn.innerHTML, aria: btn.getAttribute('aria-label') ?? '', text: name.textContent ?? '' };
+    btn.addEventListener('click', this.onNavClick, true);
+    name.addEventListener('click', this.onNavClick, true);
+    this.syncNav();
+  }
+
+  private syncNav(): void {
+    const n = this.nav;
+    if (!n) return;
+    const inHall = this.navHall !== 'lobby';
+    n.btn.innerHTML = inHall ? ICON.back : n.html;
+    const label = inHall ? '박물관 로비로 가기' : n.aria;
+    n.btn.setAttribute('aria-label', label);
+    n.btn.title = label;
+    n.name.textContent = inHall ? '박물관 로비' : n.text;
+    n.name.classList.toggle('mk-nav-link', inHall);
+  }
+
+  private unbindNav(): void {
+    const n = this.nav;
+    if (!n) return;
+    n.btn.removeEventListener('click', this.onNavClick, true);
+    n.name.removeEventListener('click', this.onNavClick, true);
+    n.btn.innerHTML = n.html;
+    n.btn.setAttribute('aria-label', n.aria);
+    n.btn.removeAttribute('title');
+    n.name.textContent = n.text;
+    n.name.classList.remove('mk-nav-link');
+    this.nav = null;
+  }
 
   enter(ctx: ModeContext): void {
     this.ctx = ctx;
@@ -106,6 +159,8 @@ export class Museum implements AppMode {
     this.rig = new CameraRig(sm.camera);
     const param = ctx.param ?? '';
     const id: HallId = getHall(param) ? (param as HallId) : 'lobby';
+    this.navHall = id;
+    this.bindNav();
     void this.load(id);
     this.installHook();
   }
@@ -139,8 +194,10 @@ export class Museum implements AppMode {
         hall = mod.default();
       }
     } catch (err) {
-      console.warn('관을 불러오지 못했어요', err);
+      console.error(`관을 불러오지 못했어요(${id})`, err);
       if (token !== this.token) return;
+      // 낡은 탭(새 배포로 청크 이름이 바뀜): 같은 주소로 한 번만 다시 불러온다
+      if (isChunkLoadError(err) && reloadForNewVersion((m) => ctx.toast(m, 'info', 3000))) return;
       ctx.toast('관을 불러오지 못했어요. 로비로 돌아갈게요.', 'warn');
       if (id !== 'lobby') this.goTo('lobby');
       return;
@@ -213,6 +270,7 @@ export class Museum implements AppMode {
 
   exit(): void {
     this.token++;
+    this.unbindNav();
     if (this.exp) this.closeExp(true);
     this.kit?.dispose();
     this.hall?.dispose();
@@ -540,6 +598,7 @@ export class Museum implements AppMode {
           exp: self.exp?.h.spec.id ?? null,
           modal: self.ui?.modalOpen ?? false,
           interactables: k?.interactables.map((i) => ({ id: i.id, x: +i.x.toFixed(2), z: +i.z.toFixed(2) })) ?? [],
+          doors: k?.rooms.flatMap((r) => r.doors).map((d) => ({ to: d.spec.to, x: +d.front.x.toFixed(2), z: +d.front.z.toFixed(2), yaw: +d.front.yaw.toFixed(3), open: +d.open.toFixed(2) })) ?? [],
           stations: k?.stations.map((s) => ({ id: s.spec.id, seen: s.seen, extra: !!s.spec.extra })) ?? [],
           progress: museumStats(),
           quality: self.ctx?.sceneMgr.getQuality(),

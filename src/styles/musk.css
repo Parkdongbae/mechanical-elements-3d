@@ -1207,3 +1207,12 @@
     margin-left: -20px;
   }
 }
+
+/* 관 안에서 앱 왼쪽 위 이름 「박물관 로비」도 누를 수 있게(Museum.syncNav) */
+#mode-name.mk-nav-link {
+  cursor: pointer;
+}
+#mode-name.mk-nav-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
