@@ -483,8 +483,9 @@ function flapMesh(M: Mats, rootLen: number, tipLen: number, span: number, thick:
   const tile = new THREE.Mesh(geo, M.tile);
   g.add(tile);
   // 뒤(등 쪽) 스테인리스 판 — 앞면이 -z 를 보게 뒤집는다
+  // 타일 판 뒷면(-thick/2 - 깎은 두께 thick*0.25)에서 6 cm 뒤 — 2 cm 만 띄우면 작은 모형(축척 1/600)에서 0.01 mm 라 두 면이 깜박인다
   const back = new THREE.Mesh(flipFaces(new THREE.ShapeGeometry(s, 6)), M.steelDark);
-  back.position.z = -thick / 2 - thick * 0.27;
+  back.position.z = -thick / 2 - thick * 0.25 - 0.06;
   g.add(back);
   if (flip) {
     g.rotation.x = Math.PI;

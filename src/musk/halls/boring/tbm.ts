@@ -307,10 +307,12 @@ export class TbmRig {
       const band = new THREE.Mesh(tubeGeometry(R_SHELL_OUT - 0.01, R_SHELL_OUT + 0.025, x - 0.07, x + 0.07, seg), orange);
       this.group.add(band);
     }
-    const joint = new THREE.Mesh(tubeGeometry(R_SHELL_IN - 0.03, R_SHELL_OUT + 0.02, -2.66, -2.54, seg), dark);
+    // 이음 고리 뒤 끝(-2.67)은 안쪽 받침 고리 끝면(-2.66)보다 1 cm 뒤 — 같은 평면이면 단면에서 두 끝면이 깜박인다
+    const joint = new THREE.Mesh(tubeGeometry(R_SHELL_IN - 0.03, R_SHELL_OUT + 0.02, -2.67, -2.54, seg), dark);
     this.group.add(joint);
     // 칸막이 벽(격벽)과 안쪽 받침 고리
-    this.group.add(new THREE.Mesh(discGeometry(R_SHELL_IN, -1.16, -1.04, seg), dark));
+    // 격벽 테두리를 방패 벽 속(안 반지름 + 2 cm)까지 넣는다 — 반지름이 같으면 테두리 면과 방패 안쪽 면이 겹쳐 단면에서 깜박인다
+    this.group.add(new THREE.Mesh(discGeometry(R_SHELL_IN + 0.02, -1.16, -1.04, seg), dark));
     this.group.add(new THREE.Mesh(tubeGeometry(1.25, R_SHELL_IN, -2.66, -2.5, seg), graphite));
     // 구동 모터
     const motors: THREE.BufferGeometry[] = [];

@@ -549,7 +549,8 @@ function tunnelGeometry(hw: number, h: number, z0: number, z1: number): THREE.Bu
   };
   quad(-hw, 0, -hw, h, [1, 0, 0]); // 왼벽(안쪽을 봄)
   quad(hw, h, hw, 0, [-1, 0, 0]); // 오른벽
-  quad(hw, 0, -hw, 0, [0, 1, 0]); // 바닥
+  // 바닥은 2 mm 띄운다: 둥근 방 바닥 원(반지름 R + 0.1)이 통로 입구 안까지 들어와 같은 높이(0)면 문턱에 줄무늬로 깜박인다
+  quad(hw, 0.002, -hw, 0.002, [0, 1, 0]); // 바닥
   quad(-hw, h, hw, h, [0, -1, 0]); // 천장
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -669,8 +670,9 @@ function buildDoor(kit: HallKit, room: Room, d: DoorSpec): Door {
   tunnel.userData.noAO = true;
   g.add(tunnel);
   for (const sx of [-1, 1]) {
-    const line = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.012, TUNNEL_D - 0.1), glowM);
-    line.position.set(sx * (thw - 0.12), 0.006, -TUNNEL_D / 2 - 0.05);
+    // 바닥 빛 줄 윗면(1.6 cm)은 문 앞 바닥 빛(lightPool, 높이 1.2 cm — 통로 안까지 1.3 m 들어온다)보다 높게: 같은 높이면 깜박인다
+    const line = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.016, TUNNEL_D - 0.1), glowM);
+    line.position.set(sx * (thw - 0.12), 0.008, -TUNNEL_D / 2 - 0.05);
     g.add(line);
     const top = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.012, TUNNEL_D - 0.1), glowM);
     top.position.set(sx * (thw - 0.12), th - 0.006, -TUNNEL_D / 2 - 0.05);
