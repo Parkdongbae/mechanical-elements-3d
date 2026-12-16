@@ -1,0 +1,202 @@
+{
+ "no": 16,
+ "steps": [
+  {
+   "img": "steps/016/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 앞쪽에서 만들어요. 위에 도르래 하나, 가운데에 움직도르래 둘, 아래에 두레박 둘이 와요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/016/step-02.webp",
+   "text": "위 도르래 축부터요. K14 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워요. 4 mm 고리 4개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 4,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/016/step-03.webp",
+   "text": "도르래를 끼워요. 꼬치 끝에 2 mm 고리를 끼우되, 도르래와 0.5 mm 띄워 도르래가 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "도르래(같은 것 3개)",
+     "n": 1,
+     "icon": "steps/016/part-pulley.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/016/step-04.webp",
+   "text": "당김 줄을 매는 꼬치예요. I14 구멍에 35 mm 꼬치를 끼워요. 뒤판에서 17 mm 자리에 2 mm 고리를, 앞 끝에도 2 mm 고리를 끼워요. 줄은 두 고리 사이에 매요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/016/step-05.webp",
+   "text": "왼쪽 움직도르래를 만들어요. 틀의 열린 창으로 도르래를 옆에서 밀어 넣고, 앞 판·도르래·뒤 판 구멍을 맞춰 25 mm 꼬치를 끼워요. 양 끝에 2 mm 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "움직도르래 틀(같은 것 2개. 위아래로 튀어나온 구멍 달린 부분을 「귀」라고 해요)",
+     "n": 1,
+     "icon": "steps/016/part-frame.webp"
+    },
+    {
+     "kind": "print",
+     "label": "도르래(같은 것 3개)",
+     "n": 1,
+     "icon": "steps/016/part-pulley.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/016/step-06.webp",
+   "text": "오른쪽 움직도르래도 똑같이 만들어요. 줄을 걸 때까지 손으로 잡아요(왼쪽 틀 가운데는 K6 구멍, 오른쪽 틀 가운데는 K10 구멍과 같은 높이).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "움직도르래 틀(같은 것 2개. 위아래로 튀어나온 구멍 달린 부분을 「귀」라고 해요)",
+     "n": 1,
+     "icon": "steps/016/part-frame.webp"
+    },
+    {
+     "kind": "print",
+     "label": "도르래(같은 것 3개)",
+     "n": 1,
+     "icon": "steps/016/part-pulley.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/016/step-07.webp",
+   "text": "걸이 줄(20 cm)로 두 틀의 위 귀를 위 도르래 위로 이어요. 당김 줄(35 cm)은 I14 꼬치에 매고, 왼쪽 도르래 밑, 오른쪽 도르래 위로 지나 아래로 내려, 당김 두레박에 매요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈(걸이 줄) 20 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "끈(당김 줄) 35 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "두레박(같은 것 2개: 짐용·당김용)",
+     "n": 1,
+     "icon": "steps/016/part-bucket.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/016/step-08.webp",
+   "text": "짐 두레박을 6 cm 연결 끈으로 왼쪽 틀 아래 귀에 달아요(끈이 12 mm 보이게). 동전 6개를 눕혀 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "두레박(같은 것 2개: 짐용·당김용)",
+     "n": 1,
+     "icon": "steps/016/part-bucket.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "끈(연결 끈) 6 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 6,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/016/step-09.webp",
+   "text": "당김 두레박에 동전 2개를 넣고 아래로 4칸(40 mm) 천천히 내려 봐요. 짐 두레박은 1칸(10 mm)만 올라가요. 동전을 1개로 줄이면 어떻게 될까요?",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 2,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  }
+ ]
+}

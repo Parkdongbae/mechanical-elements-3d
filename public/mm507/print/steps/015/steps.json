@@ -1,0 +1,124 @@
+{
+ "no": 15,
+ "steps": [
+  {
+   "img": "steps/015/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 도르래는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/015/step-02.webp",
+   "text": "위 블록 축부터 만들어요. K13 구멍에 40 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm) 2개를 뒤판 앞면까지 붙여 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/015/step-03.webp",
+   "text": "위 블록을 큰 홈이 앞으로 오게 꼬치에 끼워요. 꼬치 끝에 얇은 고리(2 mm) 1개를 끼워요. 블록과 고리 사이를 0.5 mm 띄워 블록이 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 블록(고정, 홈 3개 한 몸)",
+     "n": 1,
+     "icon": "steps/015/part-upper.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/015/step-04.webp",
+   "text": "걸이틀의 두 다리 사이에 아래 블록을 큰 홈이 앞으로 오게 넣어요. 짧은 꼬치(25 mm)를 앞다리에서 뒷다리까지 끼우고, 앞 끝에 2 mm 고리를 끼워요. 걸이틀을 바닥판 위에 놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "걸이틀(두 다리 + 동전 상자)",
+     "n": 1,
+     "icon": "steps/015/part-hanger.webp"
+    },
+    {
+     "kind": "print",
+     "label": "아래 블록(움직, 홈 2개 한 몸)",
+     "n": 1,
+     "icon": "steps/015/part-lower.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/015/step-05.webp",
+   "text": "동전 상자의 옆 틈(오른쪽)으로 100원 동전 5개를 한 개씩 눕혀 밀어 넣어요. 동전이 짐이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 5,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/015/step-06.webp",
+   "text": "끈 한 끝을 뒷다리 위쪽 구멍에 매고, 위 블록 작은 홈 → 아래 블록 작은 홈 → 위 가운데 홈 → 아래 큰 홈 → 위 큰 홈 순서로 감아요. 끈은 위 블록 큰 홈 왼쪽으로 내려와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 면실) 90 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/015/step-07.webp",
+   "text": "끈 끝을 당김 막대 구멍에 아래로 꿰어 막대 밑에서 매듭지어요. 막대 윗면은 뒤판 11번 줄 구멍(높이 120 mm) 높이예요. 막대를 100 mm 당기면 짐이 20 mm 올라가요. 힘은 5분의 1, 거리는 5배예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "당김 막대",
+     "n": 1,
+     "icon": "steps/015/part-grip.webp"
+    }
+   ]
+  }
+ ]
+}

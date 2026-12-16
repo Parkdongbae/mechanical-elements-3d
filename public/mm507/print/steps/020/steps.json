@@ -1,0 +1,167 @@
+{
+ "no": 20,
+ "steps": [
+  {
+   "img": "steps/020/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 도르래와 줄이 보이는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/020/step-02.webp",
+   "text": "고정 도르래 축부터 만들어요. L14 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm) 4개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요(도르래가 뒤판에 닿지 않게 16 mm 띄워요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 4,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/020/step-03.webp",
+   "text": "고정 도르래를 꼬치에 끼우고, 꼬치 끝에 얇은 고리(2 mm) 1개를 밀어 넣어요. 고리와 도르래 사이를 0.5 mm 띄워 도르래가 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "고정 도르래(큰 것, 지름 30)",
+     "n": 1,
+     "icon": "steps/020/part-pulley-fixed.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/020/step-04.webp",
+   "text": "추통을 바닥판 위에, 고정 도르래 아래 오른쪽에 놓아요. 가로대에 줄 구멍이 셋 있어요. 오른쪽이 줄 1, 가운데가 줄 2, 왼쪽이 줄 3 이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추통(동전 통 + 줄 구멍 가로대)",
+     "n": 1,
+     "icon": "steps/020/part-bar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/020/step-05.webp",
+   "text": "위 움직도르래를 만들어요. 줄 1 을 추통 오른쪽 구멍에 묶고, 고정 도르래 홈 위로 넘겨 위 틀의 다리 구멍으로 내려 틀 안에서 매듭을 지어요. 그 다음 위 도르래를 틀의 두 볼 사이에 넣고 20 mm 꼬치로 꿰어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 움직도르래 틀(볼 둘 + 줄 구멍 다리. 볼은 틀의 양옆 판이에요)",
+     "n": 1,
+     "icon": "steps/020/part-yoke-mid.webp"
+    },
+    {
+     "kind": "print",
+     "label": "움직도르래 위(지름 26)",
+     "n": 1,
+     "icon": "steps/020/part-pulley-mid.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "끈 줄 1",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/020/step-06.webp",
+   "text": "아래 움직도르래도 같은 방법으로 만들어요. 줄 2 를 추통 가운데 구멍에 묶고, 위 도르래 홈 위로 넘겨 아래 틀에 매듭지어요. 아래 도르래를 넣고 20 mm 꼬치로 꿰어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 움직도르래 틀(볼 둘 + 줄 구멍 다리)",
+     "n": 1,
+     "icon": "steps/020/part-yoke-low.webp"
+    },
+    {
+     "kind": "print",
+     "label": "움직도르래 아래(지름 22)",
+     "n": 1,
+     "icon": "steps/020/part-pulley-low.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "끈 줄 2",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/020/step-07.webp",
+   "text": "줄 3 을 추통 왼쪽 구멍에 묶고, 아래 도르래 홈 위로 넘겨 내려요. 끝을 당김 고리에 두 번 묶어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "당김 고리",
+     "n": 1,
+     "icon": "steps/020/part-ring.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "끈 줄 3",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/020/step-08.webp",
+   "text": "추통에 100원 동전 8개를 넣어요. 가로대 밑 틈으로 눕혀 밀어 넣으면 바닥에 깔려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 8,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/020/step-09.webp",
+   "text": "당김 고리를 천천히 아래로 당겨 봐요. 35 mm 당기면 추통이 5 mm 올라와요. 놓으면 추통이 다시 내려와요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

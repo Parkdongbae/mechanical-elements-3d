@@ -1,0 +1,157 @@
+{
+ "no": 18,
+ "steps": [
+  {
+   "img": "steps/018/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 앞쪽에서 도르래를 달아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/018/step-02.webp",
+   "text": "큰 고정 도르래부터 달아요. L13 구멍에 35 mm 꼬치를 뒤에서 꼭 끼우고, 두꺼운 고리(4 mm) 4개를 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 4,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/018/step-03.webp",
+   "text": "큰 도르래를 꼬치에 끼우고, 꼬치 끝에 얇은 고리(2 mm) 1개를 밀어 넣어요. 도르래와 0.5 mm 띄워 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 고정 도르래(바퀴살 창)",
+     "n": 1,
+     "icon": "steps/018/part-pulley-big.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/018/step-04.webp",
+   "text": "작은 고정 도르래를 K9 구멍에 똑같이 달아요. 35 mm 꼬치, 두꺼운 고리 4개, 작은 도르래, 얇은 고리 1개 순서예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 4,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "작은 고정 도르래",
+     "n": 1,
+     "icon": "steps/018/part-pulley-small.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/018/step-05.webp",
+   "text": "움직도르래를 만들어요. 틀 판 뒤에서 25 mm 꼬치를 꼭 끼우고, 앞에서 바퀴와 얇은 고리를 끼워요. 틀을 바닥판 위에 올려 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "움직도르래 틀 + 짐 추통(한 몸)",
+     "n": 1,
+     "icon": "steps/018/part-carrier.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "움직도르래 바퀴",
+     "n": 1,
+     "icon": "steps/018/part-wheel.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/018/step-06.webp",
+   "text": "당김 추통을 큰 도르래 오른쪽에 두고, 100원 동전을 짐 추통에 6개, 당김 추통에 2개 눕혀 넣어요. 틀 판 밑 틈으로 밀어 넣으면 바닥에 깔려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "당김 추통(두레박 모양)",
+     "n": 1,
+     "icon": "steps/018/part-pan.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 8,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/018/step-07.webp",
+   "text": "끈 50 cm 를 틀 윗 구멍에 매고, 작은 도르래 위 → 움직도르래 바퀴 밑 → 큰 도르래 위로 걸어 당김 추통에 매요. 줄이 팽팽하고 짐 추통은 바닥판에 놓여 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 면실) 50 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/018/step-08.webp",
+   "text": "당김 추통을 손으로 54 mm 끌어내려 보세요. 짐은 18 mm 올라와요. 추통에 동전을 1개 더 넣으면 짐이 혼자 올라와요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

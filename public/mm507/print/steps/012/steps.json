@@ -1,0 +1,97 @@
+{
+ "no": 12,
+ "steps": [
+  {
+   "img": "steps/012/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 도르래와 두레박이 보이는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/012/step-02.webp",
+   "text": "도르래 축부터 만들어요. K12 구멍에 40 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm) 4개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요(고리 4개가 도르래를 뒤판에서 16 mm 띄워 줘서 두레박이 뒤판에 닿지 않아요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 4,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/012/step-03.webp",
+   "text": "바퀴를 꼬치에 끼우고, 꼬치 끝에 얇은 고리(2 mm) 1개를 밀어 넣어요. 고리와 바퀴 사이를 0.5 mm 띄워 바퀴가 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "고정 도르래 바퀴(바퀴살 창)",
+     "n": 1,
+     "icon": "steps/012/part-wheel.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/012/step-04.webp",
+   "text": "두레박 둘을 놓아요. 왼쪽은 위, 오른쪽은 아래에 걸어 둘 거예요. 아직 끈은 없으니 손으로 받쳐 두고 그림 위치만 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "두레박(동전을 담는 통 + ㅠ 손잡이)",
+     "n": 2,
+     "icon": "steps/012/part-bucket.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/012/step-05.webp",
+   "text": "오른쪽 두레박에 100원 동전을 3개 넣어요. 손잡이 가로 막대 밑 틈으로 눕혀 밀어 넣으면 바닥에 깔려요. 왼쪽은 비워 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 3,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/012/step-06.webp",
+   "text": "끈 한 줄(25 cm)을 바퀴 홈에 걸치고 양 끝을 두레박 줄 구멍에 꿰어 매요. 왼쪽 두레박은 바퀴 밑 1 cm 까지 올리고, 오른쪽 두레박은 바닥판에서 3 mm 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 면실) 25 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/012/step-07.webp",
+   "text": "왼쪽 두레박 손잡이를 잡고 아래로 당겨요. 오른쪽 추가 같은 길이만큼 올라와요. 왼쪽 두레박에 동전을 넣어 보면 3개일 때 균형이 맞고, 4개가 되면 왼쪽이 내려가요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
