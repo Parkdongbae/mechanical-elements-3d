@@ -26,6 +26,9 @@ export const K = {
   finEdge: 0.9,
   cantK: 1.2,
   sideK: 1.1, // 받음각이 클 때 옆면 항력
+  sideOnset: [8, 30] as [number, number], // 몸통 옆면 힘이 8° 부터 생기기 시작해 30° 에서 다 생긴다(작은 기울기는 배로우맨 값 그대로)
+  finCapDeg: 20, // 날개 힘 계수가 더 커지지 않는 기울기
+  finPlateK: 1.2, // 크게 기울었을 때 날개 평판 힘 계수
   // 발사
   pressure: { low: 100, mid: 160, high: 220 } as Record<Pressure, number>, // kPa(게이지)
   eff: { good: 0.78, tight: 0.8, loose: 0.35 } as Record<Fit, number>,
