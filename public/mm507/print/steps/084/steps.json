@@ -1,0 +1,124 @@
+{
+ "no": 84,
+ "steps": [
+  {
+   "img": "steps/084/step-01.webp",
+   "text": "꼬치를 표대로 잘라요(25 mm 3개, 30 mm 2개). 자른 끝은 사포로 다듬고, 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/084/step-02.webp",
+   "text": "K5 구멍에 30 mm 꼬치를 앞에서 꽂아 뒤로 2 mm 나오게 해요. 손가락 캠을 육각 돌기가 앞으로 오게 끼워 뒤판까지 밀고, 손가락은 오른쪽 옆을 보게 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "손가락 캠(허브 + 손가락 하나 + 육각 돌기)",
+     "n": 1,
+     "icon": "steps/084/part-cam.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/084/step-03.webp",
+   "text": "K10 과 K13 구멍에 25 mm 꼬치를 같은 방법으로 꽂아요. 막대를 위아래로 안내하는 꼬치예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/084/step-04.webp",
+   "text": "이중 랙 틀을 가로 홈이 위로 오게 들고, 창이 캠을 둘러싸게 뒤판에 대요. 왼쪽 끝은 D 줄, 오른쪽 끝은 R 줄 바로 바깥에 오게 가운데에 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "이중 랙 틀(위·아래 랙 이 4개씩 + 윗막대 가로 홈)",
+     "n": 1,
+     "icon": "steps/084/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/084/step-05.webp",
+   "text": "막대의 두 핀을 틀 가로 홈에, 줄기의 세로 홈을 K10·K13 꼬치에 끼워 뒤판까지 밀어요. 줄기 구멍을 L14 에 맞춰 25 mm 잠금 꼬치를 꽂고, K10·K13 끝에 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대(반원 멍에 + 핀 둘 + 줄기)",
+     "n": 1,
+     "icon": "steps/084/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/084/step-06.webp",
+   "text": "손잡이 팔을 손가락 반대쪽(왼쪽)을 보게 들고 뒤쪽 육각 구멍을 캠의 육각 돌기에 끼워요. K5 끝에 얇은 고리를 끼워 팔이 빠지지 않게 하고, 기둥 구멍에 30 mm 손잡이 꼬치를 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 팔(뒤쪽 육각 구멍 + 손잡이 기둥)",
+     "n": 1,
+     "icon": "steps/084/part-crank.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/084/step-07.webp",
+   "text": "손잡이를 반시계 방향으로 돌려요. 막대가 가운데(L14)이면 손가락이 어느 랙에도 닿지 않아 틀이 가만히 있어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/084/step-08.webp",
+   "text": "손잡이를 옆으로 두고(그래야 손가락이 이에 안 걸려요) 잠금 꼬치를 빼서 막대를 한 칸 내려 L13 에 꽂아요. 돌리면 한 바퀴에 한 칸씩 틀이 왼쪽으로 가요. L15 에 꽂으면 오른쪽으로 가고, 끝까지 가면 손가락이 헛돌아요. 손잡이가 딱 막히면 조금 되돌리고 틀을 손으로 반 칸 밀어 줘요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

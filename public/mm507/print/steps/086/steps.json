@@ -1,0 +1,137 @@
+{
+ "no": 86,
+ "steps": [
+  {
+   "img": "steps/086/step-01.webp",
+   "text": "꼬치를 표대로 잘라요(50·35·15 mm 1개씩, 25 mm 2개). 끈은 20 cm 로 잘라요. 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/086/step-02.webp",
+   "text": "L12 구멍에 50 mm 꼬치를 뒤에서 꼭 끼워 앞으로 44 mm 나오게 하고, L11 구멍에 15 mm 꼬치를 끼워 앞으로 9 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/086/step-03.webp",
+   "text": "25 mm 꼬치 1개를 걸쇠 허브 구멍에 앞에서 꼭 끼워 앞면과 같게 해요. 꼬치를 바퀴 앞 오목한 자리 가운데 구멍에 넣고 뒤 돌기를 긴 구멍에 넣은 뒤, 바퀴 뒤로 나온 꼬치에 얇은 고리를 끼워요. 끈 한 끝을 홈 바닥 묶는 구멍에 꿰어 바퀴 뒤에서 매듭지어요. 바퀴를 돋을이 뒤판 쪽으로 가게 L12 에 끼우고, 뒤 턱이 L11 꼬치 왼쪽에 닿게 돌려 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 바퀴(V 홈 · 되돌아 멈추는 턱 · 걸쇠 구멍)",
+     "n": 1,
+     "icon": "steps/086/part-wheel.webp"
+    },
+    {
+     "kind": "print",
+     "label": "갈고리 걸쇠(무게 혹 · 꼬리 · 뒤 돌기)",
+     "n": 1,
+     "icon": "steps/086/part-catch.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/086/step-04.webp",
+   "text": "L8 구멍에 35 mm 꼬치를 꽂아요. 앞으로 29 mm 나와 걸쇠 꼬리가 닿는 멈춤 턱이 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/086/step-05.webp",
+   "text": "남은 25 mm 꼬치를 캠 앞판 손잡이 구멍에 앞에서 꽂아 뒤끝을 판 뒷면과 같게 해요. 캠 혹이 뒤로 가게 캠을 L12 꼬치에 끼우고, 앞에 얇은 고리 1개를 캠과 0.5 mm 띄워 끼워요(꽉 누르면 캠이 바퀴를 문질러 끌어요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "캠 + 손잡이 판(한 몸)",
+     "n": 1,
+     "icon": "steps/086/part-cam.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/086/step-06.webp",
+   "text": "바퀴 왼쪽 아래 바닥판에 100원 동전 2개를 겹쳐 놓고 바구니를 얹어요. 끈을 바퀴 홈 왼쪽으로 내려 바구니 끈 구멍에 꿰고 팽팽하게 매요. 받친 동전 2개를 빼서 바구니에 넣고 1개를 더 넣으면(모두 3개) 끈이 약 3.5 mm 느슨해져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "동전 바구니(펌프 대 대신 매다는 추, ㅠ 손잡이)",
+     "n": 1,
+     "icon": "steps/086/part-bucket.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "끈 20 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/086/step-07.webp",
+   "text": "손잡이를 시계 방향으로 천천히 돌려요. 캠이 걸쇠를 밀어 바퀴가 돌고 바구니가 올라가다가, 걸쇠 꼬리가 멈춤 턱에 닿으면 풀려 바구니가 툭 떨어져요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

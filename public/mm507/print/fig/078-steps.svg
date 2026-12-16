@@ -706,7 +706,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="793.0" y="413.4" text-anchor="middle" font-size="9" fill="#334155">고리2</text>
 <text x="646" y="477.4" font-size="12.5" fill="#16202e">E1·K1 에 25 mm 꼬치를 하나씩 끼우고, 틀의 구멍</text>
 <text x="646" y="492.4" font-size="12.5" fill="#16202e">셋을 세 꼬치에 한꺼번에 끼워요. H5 앞에 얇은</text>
-<text x="646" y="507.4" font-size="12.5" fill="#16202e">고리. 15 mm 꼬치는 틀 꼭대기 돋움에 꽂아요.</text>
+<text x="646" y="507.4" font-size="12.5" fill="#16202e">고리. 15 mm 꼬치는 틀 꼭대기 돋을에 꽂아요.</text>
 <rect x="12" y="536.4029850746269" width="300" height="479.4029850746269" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="30" cy="553.4029850746269" r="11" fill="#2563eb"/><text x="30" y="557.9029850746269" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">4</text>
 <clipPath id="stc3"><rect x="12" y="536.4029850746269" width="300" height="331.4029850746269"/></clipPath><g clip-path="url(#stc3)">
@@ -1165,7 +1165,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="334" y="871.8059701492539" font-size="10" fill="#475569">받침점 꼬치 옆모습(왼쪽이 뒤)</text>
 <rect x="332" y="903.3059701492539" width="105.0" height="5" fill="#d9b47a" stroke="#6b4f2a" stroke-width="0.7"/>
 <rect x="340.0" y="893.8059701492539" width="51.0" height="24" fill="#eef1f5" stroke="#94a3b8" stroke-width="0.8"/>
-<text x="365.5" y="929.8" text-anchor="middle" font-size="9" fill="#334155">틀 돋움</text>
+<text x="365.5" y="929.8" text-anchor="middle" font-size="9" fill="#334155">틀 돋을</text>
 <rect x="391.0" y="893.8059701492539" width="24.0" height="24" fill="#eef1f5" stroke="#94a3b8" stroke-width="0.8"/>
 <text x="403.0" y="889.8" text-anchor="middle" font-size="9" fill="#334155">레버</text>
 <rect x="415.0" y="893.8059701492539" width="12.0" height="24" fill="#dbe3ec" stroke="#64748b" stroke-width="0.8"/>

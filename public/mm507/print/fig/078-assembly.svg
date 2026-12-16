@@ -268,5 +268,5 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <polyline points="280.8,776.0 208.0,786.4" class="lead"/>
 <text x="204.0" y="790.9" class="t" font-size="14" text-anchor="end">틀(점선)</text>
 <text x="20.0" y="905.0" class="s" font-size="11" text-anchor="start">● 파란 글자 = 꼬치를 꽂는 구멍. 주황 빗금 = 출력 부품. 점선 = 바퀴 앞에 선 틀. 폴 핀·손잡이 꼬치는 레버에 끼워요.</text>
-<text x="20.0" y="923.0" class="s" font-size="11" text-anchor="start">● 바퀴 축 H5 30 mm, 틀 발 E1·K1 25 mm 2개, 폴 핀 30 mm 2개, 받침점 15 mm(틀 돋움), 손잡이 30 mm. 손잡이를 한 번 오르내리면 톱니 2개(25.7도).</text>
+<text x="20.0" y="923.0" class="s" font-size="11" text-anchor="start">● 바퀴 축 H5 30 mm, 틀 발 E1·K1 25 mm 2개, 폴 핀 30 mm 2개, 받침점 15 mm(틀 돋을), 손잡이 30 mm. 손잡이를 한 번 오르내리면 톱니 2개(25.7도).</text>
 </svg>
