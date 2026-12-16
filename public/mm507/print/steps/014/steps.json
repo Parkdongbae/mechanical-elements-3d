@@ -1,0 +1,163 @@
+{
+ "no": 14,
+ "steps": [
+  {
+   "img": "steps/014/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 도르래와 두레박이 보이는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/014/step-02.webp",
+   "text": "위 블록 축부터 만들어요. K13 구멍에 50 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm) 3개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 3,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/014/step-03.webp",
+   "text": "큰 도르래를 끼우고, 두꺼운 고리(4 mm) 1개, 큰 도르래를 끼운 뒤, 꼬치 끝에 얇은 고리(2 mm) 1개를 밀어 넣어요. 고리와 도르래 사이를 0.5 mm 씩 띄워 도르래가 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 도르래(큰 것, Ø56)",
+     "n": 2,
+     "icon": "steps/014/part-sheave-big.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/014/step-04.webp",
+   "text": "끈을 묶을 걸이를 만들어요. I9 구멍에 25 mm 꼬치를 뒤에서 꼭 끼우고, 앞 끝에 얇은 고리(2 mm) 1개를 끼워 끈이 빠지지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/014/step-05.webp",
+   "text": "아래 블록은 손에 들고 만들어요. 35 mm 꼬치에 얇은 고리(2 mm), 작은 도르래, 걸이판, 작은 도르래, 얇은 고리(2 mm)를 차례로 끼워요. 그림처럼 뒤판 구멍에 꽂지 않고 끈에 매달려 있게 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "아래 도르래(작은 것, Ø28)",
+     "n": 2,
+     "icon": "steps/014/part-sheave-small.webp"
+    },
+    {
+     "kind": "print",
+     "label": "걸이판(아래 도르래 둘 사이에 끼움)",
+     "n": 1,
+     "icon": "steps/014/part-hanger.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/014/step-06.webp",
+   "text": "두레박에 100원 동전 6개를 넣어요. 손잡이 가로 막대 밑 틈으로 눕혀 밀어 넣으면 바닥에 깔려요. 짧은 끈(20 cm)으로 걸이판 아래 막대에 두레박을 매달아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "두레박(동전 통 + ㅠ 손잡이)",
+     "n": 1,
+     "icon": "steps/014/part-bucket.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 6,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "끈 20 cm(두레박 매는 끈)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/014/step-07.webp",
+   "text": "긴 끈(70 cm)의 한쪽 끝을 I9 걸이 꼬치에 감아 매요. 아래 뒤쪽 도르래 밑 → 위 뒤쪽 도르래 위 → 아래 앞쪽 도르래 밑 → 위 앞쪽 도르래 위 순서로 감고, 내려온 끈 끝을 당김 손잡이 윗 막대에 매요. 손잡이 윗면은 뒤판 10번 줄 구멍보다 5 mm 쯤 위예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 면실) 70 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "당김 손잡이",
+     "n": 1,
+     "icon": "steps/014/part-handle.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/014/step-08.webp",
+   "text": "손잡이를 천천히 아래로 당겨 봐요. 손이 80 mm 내려오는 동안 동전 짐은 20 mm 올라와요. 힘은 덜 드는 대신 더 멀리 당겨야 해요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

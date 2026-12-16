@@ -1,0 +1,157 @@
+{
+ "no": 13,
+ "steps": [
+  {
+   "img": "steps/013/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/013/step-02.webp",
+   "text": "고정 도르래 축부터 만들어요. H13 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm) 4개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 4,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/013/step-03.webp",
+   "text": "고정 도르래를 꼬치에 끼우고, 꼬치 끝에 얇은 고리(2 mm) 1개를 밀어 넣어요. 도르래와 0.5 mm 띄워 도르래가 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "고정 도르래(바퀴살 창 + 홈)",
+     "n": 1,
+     "icon": "steps/013/part-fixed-pulley.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/013/step-04.webp",
+   "text": "끈을 묶을 기둥을 만들어요. M12 구멍에 35 mm 꼬치를 꼭 끼우고, 두꺼운 고리(4 mm) 5개를 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 5,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/013/step-05.webp",
+   "text": "움직도르래를 만들어요. 틀의 두 옆판 사이에 움직도르래를 넣고, 20 mm 꼬치를 옆판 구멍 → 도르래 → 옆판 구멍으로 꿰어요. 아직 걸지 않고 손으로 들고 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "움직도르래 틀(옆판 2장 + 받침 + 아래 눈, 한 몸)",
+     "n": 1,
+     "icon": "steps/013/part-frame.webp"
+    },
+    {
+     "kind": "print",
+     "label": "움직도르래(고정 도르래보다 작아요)",
+     "n": 1,
+     "icon": "steps/013/part-moving-pulley.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/013/step-06.webp",
+   "text": "두레박 둘을 준비해요. 하나는 짧은 끈 고리로 틀의 아래 눈에 매달아 짐으로 써요. 다른 하나는 자유단이 될 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "두레박(동전 추를 담는 통 + ㅠ 손잡이)",
+     "n": 2,
+     "icon": "steps/013/part-bucket.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "짧은 끈(지름 1.5 mm 면실) 15 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/013/step-07.webp",
+   "text": "긴 끈(35 cm) 한쪽 끝을 기둥에 두 번 감아 매듭지어요. 끈을 움직도르래 아래로 돌려 올려 고정 도르래를 넘기고, 끝을 자유단 두레박 줄 구멍에 매요. 기둥 앞 끝에 얇은 고리(2 mm)를 끼워 끈이 빠지지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "긴 끈(지름 1.5 mm 면실) 35 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/013/step-08.webp",
+   "text": "동전을 넣어요. 짐 두레박에 5개, 자유단 두레박에 3개. 짐의 절반 무게만 자유단에 있어도 짐이 멈춰 서 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 8,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/013/step-09.webp",
+   "text": "자유단 두레박을 아래로 끌어내려 봐요. 구멍 4칸(40 mm) 내리면 짐은 2칸(20 mm) 올라와요. 힘은 절반, 거리는 두 배예요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
