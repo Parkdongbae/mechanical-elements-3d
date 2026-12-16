@@ -1215,7 +1215,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="150.4" y="825.6716417910447" width="12.0" height="24" fill="#dbe3ec" stroke="#64748b" stroke-width="0.8"/>
 <text x="156.4" y="861.7" text-anchor="middle" font-size="9" fill="#334155">고리2</text>
 <text x="22" y="885.7" font-size="12.5" fill="#16202e">따름쇠를 기둥과 K5 꼬치에 씌우며 핀을</text>
-<text x="22" y="900.7" font-size="12.5" fill="#16202e">홈에 넣고, K5 꼬치 끝에 얇은 고리를</text>
+<text x="22" y="900.7" font-size="12.5" fill="#16202e">홈에 넣고, K5 꼬치 앞끝에 얇은 고리를</text>
 <text x="22" y="915.7" font-size="12.5" fill="#16202e">끼워요.</text>
 <rect x="284" y="494.8358208955224" width="260" height="437.8358208955224" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="302" cy="511.8358208955224" r="11" fill="#2563eb"/><text x="302" y="516.3358208955224" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">6</text>
@@ -1708,8 +1708,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M663.31,589.65 L663.21,590.67 L662.91,591.66 L662.43,592.57 L661.77,593.36 L660.98,594.01 L660.07,594.50 L659.08,594.80 L658.06,594.90 L657.03,594.80 L656.05,594.50 L655.14,594.01 L654.34,593.36 L653.69,592.57 L653.21,591.66 L652.91,590.67 L652.81,589.65 L652.91,588.62 L653.21,587.64 L653.69,586.73 L654.34,585.93 L655.14,585.28 L656.05,584.79 L657.03,584.49 L658.06,584.39 L659.08,584.49 L660.07,584.79 L660.98,585.28 L661.77,585.93 L662.43,586.73 L662.91,587.64 L663.21,588.62 L663.31,589.65Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M663.31,589.65 L663.21,590.67 L662.91,591.66 L662.43,592.57 L661.77,593.36 L660.98,594.01 L660.07,594.50 L659.08,594.80 L658.06,594.90 L657.03,594.80 L656.05,594.50 L655.14,594.01 L654.34,593.36 L653.69,592.57 L653.21,591.66 L652.91,590.67 L652.81,589.65 L652.91,588.62 L653.21,587.64 L653.69,586.73 L654.34,585.93 L655.14,585.28 L656.05,584.79 L657.03,584.49 L658.06,584.39 L659.08,584.49 L660.07,584.79 L660.98,585.28 L661.77,585.93 L662.43,586.73 L662.91,587.64 L663.21,588.62 L663.31,589.65Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 </g>
-<text x="566" y="885.7" font-size="12.5" fill="#16202e">40 mm 꼬치를 크랭크 끝 구멍에 8 mm</text>
-<text x="566" y="900.7" font-size="12.5" fill="#16202e">꽂아요. 손잡이예요.</text>
+<text x="566" y="885.7" font-size="12.5" fill="#16202e">40 mm 꼬치를 크랭크 끝 구멍에 바닥에 닿을</text>
+<text x="566" y="900.7" font-size="12.5" fill="#16202e">때까지 꽂아요. 손잡이예요.</text>
 <rect x="828" y="494.8358208955224" width="260" height="437.8358208955224" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="846" cy="511.8358208955224" r="11" fill="#2563eb"/><text x="846" y="516.3358208955224" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">8</text>
 <clipPath id="stc7"><rect x="828" y="494.8358208955224" width="260" height="304.8358208955224"/></clipPath><g clip-path="url(#stc7)">

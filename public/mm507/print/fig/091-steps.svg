@@ -1745,7 +1745,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M598.31,598.27 L598.22,599.16 L597.96,600.01 L597.54,600.79 L596.98,601.48 L596.29,602.04 L595.51,602.46 L594.66,602.72 L593.77,602.81 L592.89,602.72 L592.03,602.46 L591.25,602.04 L590.56,601.48 L590.00,600.79 L589.58,600.01 L589.32,599.16 L589.23,598.27 L589.32,597.39 L589.58,596.54 L590.00,595.75 L590.56,595.06 L591.25,594.50 L592.03,594.08 L592.89,593.82 L593.77,593.73 L594.66,593.82 L595.51,594.08 L596.29,594.50 L596.98,595.06 L597.54,595.75 L597.96,596.54 L598.22,597.39 L598.31,598.27Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 </g>
 <text x="506" y="831.7" font-size="12.5" fill="#16202e">40 mm 꼬치를 캠 앞 테의 작은 구멍에</text>
-<text x="506" y="846.7" font-size="12.5" fill="#16202e">10 mm 끝까지 꽂아요. 손잡이예요.</text>
+<text x="506" y="846.7" font-size="12.5" fill="#16202e">바닥에 닿을 때까지 꽂아요(10 mm 가</text>
+<text x="506" y="861.7" font-size="12.5" fill="#16202e">들어가요). 손잡이예요.</text>
 <rect x="738" y="475.35820895522386" width="230" height="403.35820895522386" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="756" cy="492.35820895522386" r="11" fill="#2563eb"/><text x="756" y="496.85820895522386" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">8</text>
 <clipPath id="stc7"><rect x="738" y="475.35820895522386" width="230" height="270.35820895522386"/></clipPath><g clip-path="url(#stc7)">

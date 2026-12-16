@@ -395,7 +395,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="980.4" y="273.3" class="s" font-size="11" text-anchor="start">얇은 고리</text>
 <circle cx="830.2" cy="343.6" r="2.2" fill="#475569"/>
 <polyline points="830.2,343.6 908.4,398.0" class="lead"/>
-<text x="912.4" y="402.5" class="s" font-size="11" text-anchor="start">뒤 고리(두꺼운 것)</text>
+<text x="912.4" y="402.5" class="s" font-size="11" text-anchor="start">두꺼운 고리(4 mm)</text>
 <circle cx="979.8" cy="333.4" r="2.2" fill="#475569"/>
 <polyline points="979.8,333.4 976.4,309.6" class="lead"/>
 <text x="980.4" y="314.1" class="s" font-size="11" text-anchor="start">꼬치 55 mm</text>

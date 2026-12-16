@@ -348,5 +348,5 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="854.0" y="628.0" class="s" font-size="11" text-anchor="middle">36</text>
 <text x="20.0" y="730.0" class="s" font-size="11" text-anchor="start">꼬치: 25 mm 2개는 I2·K2(축 받침 고정), 50 mm 는 세로 축(받침 선반에 세움), 30 mm 는 손잡이, 20 mm 2개는 K10·M10(막대 안내 고정). 멈춤 고리는 안 써요.</text>
 <text x="20.0" y="749.0" class="s" font-size="11" text-anchor="start">손잡이로 원판을 돌리면 원판의 높은 쪽과 낮은 쪽이 막대 밑을 번갈아 지나가 막대가 한 바퀴에 한 번 10.0 mm 오르내려요(빨간 화살표).</text>
-<text x="20.0" y="768.0" class="s" font-size="11" text-anchor="start">원판은 위에서 보아 어느 쪽으로 돌려도 돼요. 손잡이가 막대 밑을 지날 때 막대가 가장 높아요. 옆에서 보면 기운 원판이 납작한 둥근 꼴로 보여요.</text>
+<text x="20.0" y="768.0" class="s" font-size="11" text-anchor="start">원판은 위에서 보아 어느 쪽으로 돌려도 돼요. 원판의 높은 쪽(손잡이 쪽)이 막대 밑에 올 때 막대가 가장 높아요. 옆에서 보면 기울어진 원판이 납작한 둥근 꼴로 보여요.</text>
 </svg>
