@@ -1510,8 +1510,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="28.0" y="1545.157894736842" width="54.0" height="24" fill="#eef1f5" stroke="#94a3b8" stroke-width="0.8"/>
 <text x="55.0" y="1581.2" text-anchor="middle" font-size="9" fill="#334155">팔</text>
 <text x="175.0" y="1541.2" text-anchor="middle" font-size="9" fill="#334155">손잡이 꼬치 앞으로 31</text>
-<text x="22" y="1605.2" font-size="12.5" fill="#16202e">캠 팔 끝 구멍에 40 mm 꼬치를 앞에서 끝까지(9</text>
-<text x="22" y="1620.2" font-size="12.5" fill="#16202e">mm) 꼭 끼워요. 이게 손잡이예요.</text>
+<text x="22" y="1605.2" font-size="12.5" fill="#16202e">캠 팔 끝 구멍에 40 mm 꼬치를 앞에서 구멍</text>
+<text x="22" y="1620.2" font-size="12.5" fill="#16202e">끝까지(깊이 9 mm) 꼭 끼워요. 이게 손잡이예요.</text>
 <rect x="314" y="1129.438596491228" width="290" height="522.719298245614" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="332" cy="1146.438596491228" r="11" fill="#2563eb"/><text x="332" y="1150.938596491228" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">8</text>
 <clipPath id="stc7"><rect x="314" y="1129.438596491228" width="290" height="389.7192982456141"/></clipPath><g clip-path="url(#stc7)">

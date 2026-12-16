@@ -589,8 +589,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="648.0" y="493.38461538461536" width="48.0" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="672.0" y="489.4" text-anchor="middle" font-size="9" fill="#334155">막대</text>
 <text x="606" y="553.4" font-size="12.5" fill="#16202e">랙 막대의 긴 홈을 K10·K6 꼬치에 함께 끼워</text>
-<text x="606" y="568.4" font-size="12.5" fill="#16202e">뒤판에 닿게 밀어요. 이는 오른쪽, 홈 위 끝이</text>
-<text x="606" y="583.4" font-size="12.5" fill="#16202e">K10 꼬치에 얹혀요.</text>
+<text x="606" y="568.4" font-size="12.5" fill="#16202e">뒤판에 닿게 밀어요. 이는 오른쪽, 긴 홈의 맨</text>
+<text x="606" y="583.4" font-size="12.5" fill="#16202e">위 끝이 K10 꼬치에 얹혀요.</text>
 <rect x="888" y="60" width="280" height="540.3846153846154" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="906" cy="77" r="11" fill="#2563eb"/><text x="906" y="81.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">4</text>
 <clipPath id="stc3"><rect x="888" y="60" width="280" height="407.38461538461536"/></clipPath><g clip-path="url(#stc3)">
@@ -992,7 +992,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="112.0" y="1045.7692307692307" width="30.0" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="127.0" y="1081.8" text-anchor="middle" font-size="9" fill="#334155">팔</text>
 <text x="22" y="1105.8" font-size="12.5" fill="#16202e">결손 기어를 N8 꼬치에 끼워요. 이 없는</text>
-<text x="22" y="1120.8" font-size="12.5" fill="#16202e">매끈한 둘레가 막대 쪽(왼쪽)을 보게 하고,</text>
+<text x="22" y="1120.8" font-size="12.5" fill="#16202e">매끈한 둘레가 랙 막대 쪽(왼쪽)을 보게 하고,</text>
 <text x="22" y="1135.8" font-size="12.5" fill="#16202e">팔은 위로 두어요.</text>
 <rect x="304" y="612.3846153846154" width="280" height="555.3846153846154" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="322" cy="629.3846153846154" r="11" fill="#2563eb"/><text x="322" y="633.8846153846154" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">6</text>
@@ -1396,8 +1396,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="705.3" y="1041.8" text-anchor="middle" font-size="9" fill="#334155">돋을 16</text>
 <rect x="740.9" y="1045.7692307692307" width="111.1" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="796.4" y="1081.8" text-anchor="middle" font-size="9" fill="#334155">손잡이 꼬치 40 mm</text>
-<text x="606" y="1105.8" font-size="12.5" fill="#16202e">팔 끝의 돋을 구멍에 40 mm 꼬치를 바닥까지</text>
-<text x="606" y="1120.8" font-size="12.5" fill="#16202e">꼭 끼워 손잡이로 써요.</text>
+<text x="606" y="1105.8" font-size="12.5" fill="#16202e">팔 끝의 돋을 구멍에 40 mm 꼬치를 구멍</text>
+<text x="606" y="1120.8" font-size="12.5" fill="#16202e">끝까지 꼭 끼워 손잡이로 써요.</text>
 <rect x="888" y="612.3846153846154" width="280" height="555.3846153846154" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="906" cy="629.3846153846154" r="11" fill="#2563eb"/><text x="906" y="633.8846153846154" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">8</text>
 <clipPath id="stc7"><rect x="888" y="612.3846153846154" width="280" height="407.38461538461536"/></clipPath><g clip-path="url(#stc7)">

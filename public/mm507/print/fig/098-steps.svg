@@ -353,7 +353,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="68.7" y="463.8" class="s" font-size="11" text-anchor="middle">A줄이 아래</text>
 </g>
 <text x="22" y="584.4" font-size="12.5" fill="#16202e">꼬치를 잘라요(15, 25, 35, 45 mm 하나씩).</text>
-<text x="22" y="599.4" font-size="12.5" fill="#16202e">무대를 옆으로 세워요. A줄이 책상에 닿아요.</text>
+<text x="22" y="599.4" font-size="12.5" fill="#16202e">무대를 옆으로 돌려 놓아요. A줄이 책상에 닿아요.</text>
 <rect x="324" y="60" width="300" height="556.3888888888889" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="342" cy="77" r="11" fill="#2563eb"/><text x="342" y="81.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">2</text>
 <clipPath id="stc1"><rect x="324" y="60" width="300" height="438.3888888888889"/></clipPath><g clip-path="url(#stc1)">
@@ -1403,7 +1403,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="132.4" y="1092.7777777777778" width="12.0" height="24" fill="#dbe3ec" stroke="#64748b" stroke-width="0.8"/>
 <text x="138.4" y="1128.8" text-anchor="middle" font-size="9" fill="#334155">얇은 고리</text>
 <text x="22" y="1152.8" font-size="12.5" fill="#16202e">풀리를 풀리 축 꼬치에 끼우고 고무줄을 풀리 홈에</text>
-<text x="22" y="1167.8" font-size="12.5" fill="#16202e">걸어요. 꼬치 끝에 얇은 고리.</text>
+<text x="22" y="1167.8" font-size="12.5" fill="#16202e">걸어요. 꼬치 앞끝에 얇은 고리.</text>
 <rect x="324" y="628.3888888888889" width="300" height="556.3888888888889" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="342" cy="645.3888888888889" r="11" fill="#2563eb"/><text x="342" y="649.8888888888889" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">5</text>
 <clipPath id="stc4"><rect x="324" y="628.3888888888889" width="300" height="438.3888888888889"/></clipPath><g clip-path="url(#stc4)">
@@ -1760,7 +1760,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="506.8" y="1092.7777777777778" width="12.0" height="24" fill="#dbe3ec" stroke="#64748b" stroke-width="0.8"/>
 <text x="512.8" y="1128.8" text-anchor="middle" font-size="9" fill="#334155">얇은 고리</text>
 <text x="334" y="1152.8" font-size="12.5" fill="#16202e">팔을 받침축에 끼우며 핀을 고리 홈에 넣어요.</text>
-<text x="334" y="1167.8" font-size="12.5" fill="#16202e">꼬치 끝에 얇은 고리.</text>
+<text x="334" y="1167.8" font-size="12.5" fill="#16202e">꼬치 앞끝에 얇은 고리.</text>
 <rect x="636" y="628.3888888888889" width="300" height="556.3888888888889" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="654" cy="645.3888888888889" r="11" fill="#2563eb"/><text x="654" y="649.8888888888889" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">6</text>
 <clipPath id="stc5"><rect x="636" y="628.3888888888889" width="300" height="438.3888888888889"/></clipPath><g clip-path="url(#stc5)">
@@ -2107,8 +2107,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M831.72,982.88 L832.85,982.99 L833.93,983.32 L834.93,983.85 L835.81,984.57 L836.53,985.45 L837.06,986.44 L837.39,987.53 L837.50,988.66 L837.39,989.78 L837.06,990.87 L836.53,991.87 L835.81,992.74 L834.93,993.46 L833.93,993.99 L832.85,994.32 L831.72,994.43 L830.59,994.32 L829.51,993.99 L828.51,993.46 L827.64,992.74 L826.92,991.87 L826.38,990.87 L826.05,989.78 L825.94,988.66 L826.05,987.53 L826.38,986.44 L826.92,985.45 L827.64,984.57 L828.51,983.85 L829.51,983.32 L830.59,982.99 L831.72,982.88Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M831.72,982.88 L832.85,982.99 L833.93,983.32 L834.93,983.85 L835.81,984.57 L836.53,985.45 L837.06,986.44 L837.39,987.53 L837.50,988.66 L837.39,989.78 L837.06,990.87 L836.53,991.87 L835.81,992.74 L834.93,993.46 L833.93,993.99 L832.85,994.32 L831.72,994.43 L830.59,994.32 L829.51,993.99 L828.51,993.46 L827.64,992.74 L826.92,991.87 L826.38,990.87 L826.05,989.78 L825.94,988.66 L826.05,987.53 L826.38,986.44 L826.92,985.45 L827.64,984.57 L828.51,983.85 L829.51,983.32 L830.59,982.99 L831.72,982.88Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 </g>
-<text x="646" y="1152.8" font-size="12.5" fill="#16202e">45 mm 꼬치를 풀리의 작은 구멍에 끝까지 꽂아요.</text>
-<text x="646" y="1167.8" font-size="12.5" fill="#16202e">손잡이예요.</text>
+<text x="646" y="1152.8" font-size="12.5" fill="#16202e">45 mm 꼬치를 풀리의 작은 구멍에 바닥에 닿을</text>
+<text x="646" y="1167.8" font-size="12.5" fill="#16202e">때까지 꽂아요. 손잡이예요.</text>
 <rect x="12" y="1196.7777777777778" width="300" height="497.3888888888889" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="30" cy="1213.7777777777778" r="11" fill="#2563eb"/><text x="30" y="1218.2777777777778" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">7</text>
 <clipPath id="stc6"><rect x="12" y="1196.7777777777778" width="300" height="438.3888888888889"/></clipPath><g clip-path="url(#stc6)">

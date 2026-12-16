@@ -1,0 +1,111 @@
+{
+ "no": 83,
+ "steps": [
+  {
+   "img": "steps/083/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판 K6 구멍과 바닥판 앞쪽의 바닥 K2·바닥 K4 구멍을 써요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/083/step-02.webp",
+   "text": "받침 발 앞쪽 구멍에 15 mm 꼬치를 밑에서 끼워요. 받침을 바닥판 가운데 앞쪽에 세우며(높은 기둥이 앞) 그 꼬치를 바닥 K4 구멍에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(바퀴 축과 흔들 축을 함께 잡음)",
+     "n": 1,
+     "icon": "steps/083/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/083/step-03.webp",
+   "text": "바퀴를 톱니가 위로 오게 들고 옆에서 받침 낮은 기둥 위로 밀어 넣어요. 55 mm 꼬치를 위에서 바퀴 허브와 기둥에 꿰어 바닥 K2 끝까지 꽂아요. 손가락으로 돌려 술술 도는지 보아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "면 래칫 바퀴(윗면 톱니 30개와 허브, 지름 46 mm)",
+     "n": 1,
+     "icon": "steps/083/part-wheel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 1,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/083/step-04.webp",
+   "text": "책상 위에서 흔들 몸의 두 핀 구멍에 15 mm 꼬치를 하나씩 꼭 끼워요. 긴 기둥 쪽 핀은 앞으로 7 mm, 짧은 돋을 쪽 핀은 뒤로 5 mm 나오게 해요. 레버 끝 돋을에는 35 mm 손잡이 꼬치를 끝까지 꼭 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "흔들 몸(허브 관, 레버, 부채꼴 핀 자리가 한 몸)",
+     "n": 1,
+     "icon": "steps/083/part-rocker.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/083/step-05.webp",
+   "text": "부채꼴 하나는 그대로 앞쪽 왼쪽 핀에, 하나는 뒤집어서 뒤쪽 오른쪽 핀에 걸어요. 톱니가 아래로 오고, 긴 구멍이 흔들 몸 허브 구멍과 겹쳐요. 핀 둘레의 작은 돋을은 바깥쪽을 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "톱니 부채꼴(같은 것 2개, 하나는 뒤집어 뒤쪽에)",
+     "n": 2,
+     "icon": "steps/083/part-arc.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/083/step-06.webp",
+   "text": "흔들 몸을 부채꼴과 함께 바퀴 위로 내려 톱니를 얹어요. 70 mm 꼬치를 앞에서 받침 앞 기둥, 앞 부채꼴, 흔들 몸, 뒤 부채꼴을 차례로 꿰어 뒤판 K6 끝까지 밀어 넣어요. 꼬치 앞끝은 받침 앞 기둥 앞으로 8 mm 쯤 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "70 mm 꼬치",
+     "n": 1,
+     "len": 70,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/083/step-07.webp",
+   "text": "손잡이를 잡고 레버를 왼쪽 오른쪽으로 흔들어요. 레버 끝이 왼쪽으로 갈 때는 앞 부채꼴이, 오른쪽으로 갈 때는 뒤 부채꼴이 바퀴를 밀어 바퀴가 한 방향으로만 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

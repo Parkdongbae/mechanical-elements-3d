@@ -1406,9 +1406,9 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="98.2" y="719.4" text-anchor="middle" font-size="9" fill="#334155">캠</text>
 <rect x="120.4" y="683.3644859813085" width="36.0" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="138.4" y="679.4" text-anchor="middle" font-size="9" fill="#334155">막대</text>
-<text x="22" y="743.4" font-size="12.5" fill="#16202e">안내 받침을 막대 오른쪽 끝에 미리 끼워 두고,</text>
-<text x="22" y="758.4" font-size="12.5" fill="#16202e">막대의 긴 구멍을 캠 기둥에 씌우며 내려놓아요.</text>
-<text x="22" y="773.4" font-size="12.5" fill="#16202e">핀이 홈 속으로 들어가요.</text>
+<text x="22" y="743.4" font-size="12.5" fill="#16202e">안내 받침을 막대 오른쪽 끝에서 끼워 막대에 걸쳐</text>
+<text x="22" y="758.4" font-size="12.5" fill="#16202e">둔 채, 막대의 긴 구멍을 캠 기둥에 씌우며</text>
+<text x="22" y="773.4" font-size="12.5" fill="#16202e">내려놓아요. 핀이 홈 속으로 들어가요.</text>
 <rect x="334" y="423.68224299065423" width="310" height="366.68224299065423" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="352" cy="440.68224299065423" r="11" fill="#2563eb"/><text x="352" y="445.18224299065423" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">5</text>
 <clipPath id="stc4"><rect x="334" y="423.68224299065423" width="310" height="233.6822429906542"/></clipPath><g clip-path="url(#stc4)">
@@ -1769,8 +1769,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="502.4" y="683.3644859813085" width="12.0" height="24" fill="#dbe3ec" stroke="#64748b" stroke-width="0.8"/>
 <text x="508.4" y="719.4" text-anchor="middle" font-size="9" fill="#334155">고리2</text>
 <text x="344" y="743.4" font-size="12.5" fill="#16202e">30 mm 꼬치 둘을 안내 받침의 구멍에 앞에서 끼워</text>
-<text x="344" y="758.4" font-size="12.5" fill="#16202e">O6·O10 뒤판 구멍까지 밀고, 끝마다 얇은 고리를</text>
-<text x="344" y="773.4" font-size="12.5" fill="#16202e">끼워요.</text>
+<text x="344" y="758.4" font-size="12.5" fill="#16202e">O6·O10 뒤판 구멍까지 밀고, 꼬치 앞끝마다 얇은</text>
+<text x="344" y="773.4" font-size="12.5" fill="#16202e">고리를 끼워요.</text>
 <rect x="656" y="423.68224299065423" width="310" height="366.68224299065423" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="674" cy="440.68224299065423" r="11" fill="#2563eb"/><text x="674" y="445.18224299065423" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">6</text>
 <clipPath id="stc5"><rect x="656" y="423.68224299065423" width="310" height="233.6822429906542"/></clipPath><g clip-path="url(#stc5)">
@@ -2476,8 +2476,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M141.71,903.29 L141.63,904.08 L141.40,904.84 L141.03,905.53 L140.53,906.15 L139.92,906.65 L139.22,907.02 L138.46,907.25 L137.67,907.33 L136.89,907.25 L136.13,907.02 L135.43,906.65 L134.82,906.15 L134.32,905.53 L133.94,904.84 L133.71,904.08 L133.64,903.29 L133.71,902.50 L133.94,901.75 L134.32,901.05 L134.82,900.44 L135.43,899.93 L136.13,899.56 L136.89,899.33 L137.67,899.25 L138.46,899.33 L139.22,899.56 L139.92,899.93 L140.53,900.44 L141.03,901.05 L141.40,901.75 L141.63,902.50 L141.71,903.29Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M141.71,903.29 L141.63,904.08 L141.40,904.84 L141.03,905.53 L140.53,906.15 L139.92,906.65 L139.22,907.02 L138.46,907.25 L137.67,907.33 L136.89,907.25 L136.13,907.02 L135.43,906.65 L134.82,906.15 L134.32,905.53 L133.94,904.84 L133.71,904.08 L133.64,903.29 L133.71,902.50 L133.94,901.75 L134.32,901.05 L134.82,900.44 L135.43,899.93 L136.13,899.56 L136.89,899.33 L137.67,899.25 L138.46,899.33 L139.22,899.56 L139.92,899.93 L140.53,900.44 L141.03,901.05 L141.40,901.75 L141.63,902.50 L141.71,903.29Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 </g>
-<text x="22" y="1048.0" font-size="12.5" fill="#16202e">35 mm 꼬치를 팔 끝의 작은 구멍에 8 mm 끝까지</text>
-<text x="22" y="1063.0" font-size="12.5" fill="#16202e">꽂아요. 손잡이예요.</text>
+<text x="22" y="1048.0" font-size="12.5" fill="#16202e">35 mm 꼬치를 팔 끝의 작은 구멍에 바닥에 닿을</text>
+<text x="22" y="1063.0" font-size="12.5" fill="#16202e">때까지 꽂아요(8 mm 가 들어가요). 손잡이예요.</text>
 <rect x="334" y="802.3644859813085" width="310" height="277.68224299065423" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="352" cy="819.3644859813085" r="11" fill="#2563eb"/><text x="352" y="823.8644859813085" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">8</text>
 <clipPath id="stc7"><rect x="334" y="802.3644859813085" width="310" height="233.6822429906542"/></clipPath><g clip-path="url(#stc7)">

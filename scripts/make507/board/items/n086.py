@@ -490,10 +490,10 @@ def rope_tube(a):
 
 # ═════════════════ 목록 ═════════════════
 PARTS = [
-    dict(file="086-wheel.stl", label="큰 바퀴(V 홈 · 되돌아 멈추는 턱 · 걸쇠 구멍)", count=1, make=wheel_print,
+    dict(file="086-wheel.stl", label="큰 바퀴(V 모양 홈 · 되돌아 멈추는 턱 · 걸쇠 구멍)", count=1, make=wheel_print,
          pose="앞면(평평한 넓은 면)을 바닥에 놓고 가운데 돋을과 턱이 위로 서게 뽑아요(받침 없음)"),
     dict(file="086-catch.stl", label="갈고리 걸쇠(무게 혹 · 꼬리 · 뒤 돌기)", count=1, make=catch_print,
-         pose="앞면을 바닥에 놓고 허브와 뒤 돌기가 위로 서게 뽑아요"),
+         pose="앞면을 바닥에 놓고 가운데 둥근 통과 뒤 돌기가 위로 서게 뽑아요"),
     dict(file="086-cam.stl", label="캠 + 손잡이 판(한 몸)", count=1, make=cam_print,
          pose="앞판(손잡이 구멍이 있는 판)을 바닥에 놓고 캠이 위로 서게 뽑아요"),
     dict(file="086-bucket.stl", label="동전 바구니(펌프 대 대신 매다는 추, ㅠ 손잡이)", count=1, make=bucket_print,
@@ -954,34 +954,38 @@ PRINCIPLE = ("손잡이로 캠을 늘 시계 방향으로 돌려요. 캠은 둥�
              "바구니는 펌프(우물물을 퍼 올리는 기계)의 펌프 막대 대신 매단 추예요. 책의 기계는 이 끈으로 펌프 막대를 끌어올렸다 놓아요. "
              "바퀴가 약 {stop:.0f}° 돌면 걸쇠 꼬리가 멈춤 턱(L8 꼬치)에 닿아 걸쇠가 들리고, 약 {rel:.0f}° 에서 코가 캠 끝을 넘어 풀려요. "
              "그러면 바구니 무게로 바퀴가 되돌아가 바구니가 바닥판에 내려앉고, 바퀴 뒤 턱이 L11 꼬치에 닿아 멈춰요. "
-             "걸쇠는 제 무게로 다시 걸리는 자세로 돌아와, 캠이 한 바퀴 돌 때마다 바구니가 약 {lift:.0f} mm 올라갔다 떨어져요.")
+             "걸쇠는 제 무게로 다시 걸리는 자세로 돌아와, 캠이 한 바퀴 돌 때마다 바구니가 약 {lift} mm 올라갔다 떨어져요.")
 GUIDE = dict(
-    principle=PRINCIPLE.format(stop=110, rel=115, lift=53),
+    principle=PRINCIPLE.format(stop=110, rel=115, lift="53"),
     steps=[
-        "꼬치를 표대로 잘라요. 50·35·15 mm 를 1개씩, 25 mm 를 2개 잘라요. 자른 끝은 사포로 다듬어요. 끈은 20 cm 로 잘라요.",
+        "꼬치를 표대로 잘라요. 50·35·15 mm 를 1개씩, 25 mm 를 2개 잘라요. 자른 끝은 사포로 다듬어요. 끈은 20 cm 로 잘라요. 무대는 똑바로 세워요.",
         "L12 구멍에 50 mm 꼬치를 뒤에서 꼭 끼워 앞으로 44 mm 나오게 하고, L11 구멍에 15 mm 꼬치를 끼워 앞으로 9 mm 나오게 해요.",
-        "25 mm 꼬치 1개를 걸쇠 허브 구멍에 앞에서 꼭 끼워 앞면과 같게 해요. 걸쇠 꼬치를 바퀴 앞의 오목한 자리 가운데 구멍에 넣고, 뒤 돌기는 긴 구멍에 넣어요. "
-        "바퀴 뒤로 나온 꼬치에 얇은 고리 1개를 끼워 바퀴 뒷면에 붙여요. 걸쇠가 손가락으로 가볍게 들렸다 제 무게로 내려와야 해요.",
-        "끈 한쪽 끝을 바퀴 홈 바닥의 작은 구멍(묶는 구멍)에 앞에서 뒤로 꿰어, 바퀴 뒤에서 큰 매듭을 두 번 지어요.",
-        "바퀴를 돋을이 뒤판 쪽으로 가게 L12 꼬치에 끼워 뒤판까지 밀어요. 바퀴 뒤 턱이 L11 꼬치 왼쪽에 닿게 바퀴를 돌려 두면 걸쇠 무게 혹이 오른쪽 위에 와요.",
-        "L8 구멍에 35 mm 꼬치를 꽂아요. 앞으로 29 mm 나와요(멈춤 턱).",
+        "25 mm 꼬치 1개를 걸쇠 가운데 구멍에 앞에서 꼭 끼워 앞면과 같게 해요(이 꼬치가 걸쇠 축이에요). 걸쇠 축을 바퀴 앞의 오목한 자리 가운데 구멍에 넣고, 걸쇠 뒤 돌기는 긴 구멍에 넣어요. "
+        "바퀴 뒤로 나온 꼬치에 얇은 고리 1개를 끼워 바퀴 뒷면에 붙여요. 걸쇠가 손가락으로 가볍게 들렸다 제 무게로 내려와야 해요. "
+        "끈 한쪽 끝을 바퀴 홈 바닥의 작은 구멍(묶는 구멍)에 앞에서 뒤로 꿰어, 바퀴 뒤에서 큰 매듭을 두 번 지어요. "
+        "바퀴를 돋을(바퀴 뒤에 튀어나온 둥근 부분)이 뒤판 쪽으로 가게 L12 꼬치에 끼워 뒤판까지 밀어요. 바퀴 뒤 턱이 L11 꼬치 왼쪽에 닿게 바퀴를 돌려 두면 걸쇠 무게 혹이 오른쪽 위에 와요.",
+        "L8 구멍에 35 mm 꼬치를 꽂아요. 앞으로 29 mm 나와요. 걸쇠 꼬리가 닿는 멈춤 턱이에요.",
         "남은 25 mm 꼬치를 캠 앞판의 손잡이 구멍에 앞에서 꽂아 뒤끝을 판 뒷면과 같게 해요. 캠 혹이 뒤로 가게 캠을 L12 꼬치에 끼우고 앞에 얇은 고리 1개를 끼워요. "
-        "고리는 캠과 0.5 mm 띄워요. 고리로 캠을 꽉 누르면 캠이 바퀴를 문질러 끌고 가요.",
+        "고리는 캠과 종이 몇 장 두께(약 0.5 mm)만큼 띄워요. 고리로 캠을 꽉 누르면 캠이 바퀴를 문질러 끌고 가요.",
         f"바퀴 뒤 턱이 L11 꼬치에 닿은 채로, 바닥판 위 바퀴 왼쪽 아래에 100원 동전 2개를 겹쳐 놓고 그 위에 바구니를 얹어요. 끈을 바퀴 홈 왼쪽으로 내려 바구니 끈 구멍에 꿰고 팽팽하게 매요. "
         f"바구니 밑 동전 2개를 빼서 바구니에 눕혀 넣고 1개를 더 넣어요(모두 {N_COIN}개). 바구니가 바닥판에 앉으면 끈이 동전 2개 두께(약 3.5 mm)만큼 느슨해져요.",
-        "손잡이를 시계 방향으로 천천히 돌려요. 바구니가 올라갔다 툭 떨어지기를 되풀이해요.",
+        "손잡이를 시계 방향으로 천천히 돌려요. 캠이 걸쇠를 밀어 바퀴가 돌고 바구니가 올라가다가, 걸쇠 꼬리가 멈춤 턱에 닿으면 풀려 바구니가 툭 떨어져요.",
     ],
     ask=["캠이 한 바퀴 돌 때 바구니는 몇 번, 얼마나 올라가요? 멈춤 턱(L8)을 빼면 어떻게 될까요?",
-         "걸쇠의 무게 혹을 테이프로 반대쪽에 붙이면 걸쇠가 다시 걸릴까요? 왜 그럴까요?",
+         "걸쇠의 무게 혹이 반대쪽에 있다면 걸쇠가 제 무게로 다시 걸릴까요? 왜 그럴까요?",
          "끈을 동전 2개 두께만큼 느슨하게 매는 까닭은 무엇일까요? 끈이 짧아 바구니가 바닥판에 못 앉으면 떨어질 때 어디가 세게 부딪힐까요?",
          "손잡이를 거꾸로 돌리면 어떻게 되나요? 캠 뒤 비탈이 하는 일을 살펴봐요."],
     simplify=[],
     note="바퀴와 캠은 앞면을 바닥에 놓고, 걸쇠도 앞면을 바닥에 놓고, 바구니는 입을 위로 뽑아요. 채움 20% 이상, 벽 3겹으로 해요. "
          "걸쇠가 꼬치와 함께 바퀴 구멍에서 가볍게 돌아야 제 무게로 다시 걸려요. 꼬치 굵기가 가게마다 달라서 먼저 시험 조각으로 구멍을 골라요.",
 )
+def _lift_txt(lo, hi):
+    return f"{lo:.0f}" if round(lo) == round(hi) else f"{min(lo, hi):.0f}~{max(lo, hi):.0f}"
+
+
 SIMPLIFY = [
     "모델의 틀(기둥·들보·A자 받침)과 펌프 대·나무 받침은 만들지 않았어요. 뒤판이 틀을 대신하고, 펌프 대 무게는 100원 동전 {nc}개를 담은 바구니가 대신해요. 바구니는 나무 받침 대신 바닥판에 내려앉아요.",
-    "바퀴 축을 모델 자리(뒤판 위 {my:.0f} mm 높이)보다 위인 L12(130 mm)로 올렸어요. 끈을 감아 바구니가 {lift:.0f} mm 올라갈 높이가 필요하기 때문이에요. 바퀴 줄 반지름은 {rc:.0f} mm(모델 {mr:.1f} mm)예요.",
+    "바퀴 축을 모델 자리(뒤판 위 {my:.0f} mm 높이)보다 위인 L12(130 mm)로 올렸어요. 끈을 감아 바구니가 {lift} mm 올라갈 높이가 필요하기 때문이에요. 바퀴 줄 반지름은 {rc:.0f} mm(모델 {mr:.1f} mm)예요.",
     "모델에는 걸쇠를 다시 걸리게 하는 힘이 그려져 있지 않아요. 여기서는 걸쇠 앞쪽에 무게 혹을 붙여, 바퀴가 쉬는 자세로 돌아오면 걸쇠가 제 무게로 안쪽(걸리는 자세)으로 돌아와요. 그래서 걸쇠 전체를 모델보다 {phi:.0f}° 돌려 달았어요.",
     "모델의 멈춤 턱 모서리(바퀴 위) 대신 바퀴 아래 L8 꼬치가 멈춤 턱이에요. 모델은 걸쇠 꼬리가 걸쇠 축 반대쪽으로 뻗어 있는데, 그렇게 하면 멈춤 턱이 꼬리를 들어 올리는 동안 바퀴를 세게 막아 "
     "마찰이 크면 손잡이가 잠겨요(힘 계산). 그래서 걸쇠 막대를 갈고리 너머로 길게 늘여 그 끝을 꼬리로 삼았어요. 꼬리가 멈춤 턱에 닿아 걸쇠가 들리고 코가 캠 끝을 넘어 풀리는 것은 모델과 같아요.",
@@ -1118,7 +1122,7 @@ def draw_steps():
              new=[wheel_g, catch_g], sk_old=[WHEEL_H, REST_H],
              stack=[("뒤판", K.BOARD_T, "board"), ("바퀴 돋을", Z_HUB[1], "new"), ("바퀴", Z_WH[1] - Z_WH[0], "new"), ("", 0.5, "gap")], stack_title="L12 꼬치 옆모습(왼쪽이 뒤판)"),
         dict(cap="L8 에 35 mm 꼬치(멈춤 턱)를 꽂아요. 앞으로 29 mm 나와요.", old=[wheel_g, catch_g], sk=[STOP_H], sk_old=[WHEEL_H, REST_H]),
-        dict(cap="캠 앞판 구멍에 25 mm 손잡이를 꽂고, 캠 혹이 뒤로 가게 L12 에 끼워요. 앞에 얇은 고리(캠과 0.5 mm 띄움).",
+        dict(cap="캠 앞판 구멍에 25 mm 손잡이를 꽂고, 캠 혹이 뒤로 가게 L12 에 끼워요. 앞에 얇은 고리(종이 몇 장 두께, 0.5 mm 띄움).",
              new=[cam_g], old=[wheel_g, catch_g], sk_old=[WHEEL_H, REST_H, STOP_H],
              stack=[("뒤판", K.BOARD_T, "board"), ("바퀴", Z_WH[1], "old"), ("", 0.5, "gap"), ("캠", Z_PL[1] - Z_CAM[0], "new"), ("고리2", 2, "ring")], stack_title="L12 꼬치 옆모습(왼쪽이 뒤판)"),
         dict(cap="동전 2개 위에 바구니를 얹고 끈을 바퀴 왼쪽으로 내려 팽팽하게 매요. 동전을 빼서 바구니에 넣고 1개 더(끈이 3.5 mm 느슨).",
@@ -1206,7 +1210,7 @@ def check():
     a_rel = max(e[2] for mu in MUS for e in out[mu][2])
     a_rel_min = min(e[2] for mu in MUS for e in out[mu][2])
     rows.append(K.row(f"캠을 {360 * 2 + 100:.0f}° 돌려 본 흉내: 걸림, 끌림, 멈춤 턱, 풀림, 되돌아감(실제 윤곽, 마찰 0.3·0.5)", ok2, " / ".join(txt)))
-    GUIDE["principle"] = PRINCIPLE.format(stop=stp3[0][2], rel=rel3[0][2], lift=lift_of(rel3[0][2]))
+    GUIDE["principle"] = PRINCIPLE.format(stop=stp3[0][2], rel=rel3[0][2], lift=_lift_txt(lift_of(a_rel_min), lift_of(a_rel)))
     # 3. 끄는 동안 걸쇠가 미끄러지지 않음(면 기울기) · 미는 방향
     pr = [p for mu in MUS for p in out[mu][0].press]
     pr_s = [p for p in pr if p["s"] > 1e-6]
@@ -1472,11 +1476,11 @@ def check():
     lo = min(lows)
     rows.append(K.row("무대 안(바닥판 위·뒤판 안)", lo > K.BASE_TOP + 5 and min(xs) > K.BOARD_X[0] and max(xs) < K.BOARD_X[1],
                       f"바구니 말고 가장 낮은 부품이 바닥판 위 {lo - K.BASE_TOP:.1f} mm, 가로 {min(xs):.0f} ~ {max(xs):.0f}(뒤판 {K.BOARD_X[0]:.0f} ~ {K.BOARD_X[1]:.0f})"))
-    GUIDE["simplify"] = [t.format(nc=N_COIN, my=M_WHEEL[1], lift=lift_of(a_rel), rc=RC, mr=M_ROPE_R, phi=-PHI0, pm=PSI_MAX) for t in SIMPLIFY]
+    GUIDE["simplify"] = [t.format(nc=N_COIN, my=M_WHEEL[1], lift=_lift_txt(lift_of(a_rel_min), lift_of(a_rel)), rc=RC, mr=M_ROPE_R, phi=-PHI0, pm=PSI_MAX) for t in SIMPLIFY]
     return rows
 
 
-GUIDE["simplify"] = [t.format(nc=N_COIN, my=M_WHEEL[1], lift=53, rc=RC, mr=M_ROPE_R, phi=-PHI0, pm=PSI_MAX) for t in SIMPLIFY]
+GUIDE["simplify"] = [t.format(nc=N_COIN, my=M_WHEEL[1], lift="53", rc=RC, mr=M_ROPE_R, phi=-PHI0, pm=PSI_MAX) for t in SIMPLIFY]
 
 
 # ═════════════════ 그림으로 보는 조립 단계(steps3d.py 가 찍음) ═════════════════
@@ -1484,29 +1488,29 @@ def steps3d():
     th = TH0
     Pa = P_abs()
     coins = coins_solid(0.0)
+    gd = GUIDE["steps"]
     return dict(
         turn=0,
         view=dict(az=-24, el=14, zoom=1.0),
         steps=[
-            dict(text="꼬치를 표대로 잘라요(50·35·15 mm 1개씩, 25 mm 2개). 끈은 20 cm 로 잘라요. 무대는 똑바로 세워요.", add=[]),
-            dict(text="L12 구멍에 50 mm 꼬치를 뒤에서 꼭 끼워 앞으로 44 mm 나오게 하고, L11 구멍에 15 mm 꼬치를 끼워 앞으로 9 mm 나오게 해요.",
+            dict(text=gd[0], add=[]),
+            dict(text=gd[1],
                  add=[dict(kind="skewer", len=SK_AX[0], at=WHEEL_H, solid=_sk(*O, -K.BOARD_T, SK_AX[1])),
                       dict(kind="skewer", len=SK_REST[0], at=REST_H, solid=_sk(*REST, -K.BOARD_T, SK_REST[1]))]),
-            dict(text="25 mm 꼬치 1개를 걸쇠 허브 구멍에 앞에서 꼭 끼워 앞면과 같게 해요. 꼬치를 바퀴 앞 오목한 자리 가운데 구멍에 넣고 뒤 돌기를 긴 구멍에 넣은 뒤, 바퀴 뒤로 나온 꼬치에 얇은 고리를 끼워요. "
-                      "끈 한 끝을 홈 바닥 묶는 구멍에 꿰어 바퀴 뒤에서 매듭지어요. 바퀴를 돋을이 뒤판 쪽으로 가게 L12 에 끼우고, 뒤 턱이 L11 꼬치 왼쪽에 닿게 돌려 둬요.",
+            dict(text=gd[2],
                  add=[dict(kind="print", file="086-wheel.stl", solid=wheel_solid(0.0)),
                       dict(kind="print", file="086-catch.stl", solid=catch_solid(0.0, 0.0)),
                       dict(kind="skewer", len=SK_PIN[0], at="걸쇠", solid=pin_solid(0.0, 0.0)),
                       dict(kind="ring", t=2, solid=pin_ring(0.0))]),
-            dict(text="L8 구멍에 35 mm 꼬치를 꽂아요. 앞으로 29 mm 나와 걸쇠 꼬리가 닿는 멈춤 턱이 돼요.",
+            dict(text=gd[3],
                  add=[dict(kind="skewer", len=SK_STOP[0], at=STOP_H, solid=_sk(*STOP, -K.BOARD_T, SK_STOP[1]))]),
-            dict(text="남은 25 mm 꼬치를 캠 앞판 손잡이 구멍에 앞에서 꽂아 뒤끝을 판 뒷면과 같게 해요. 캠 혹이 뒤로 가게 캠을 L12 꼬치에 끼우고, 앞에 얇은 고리 1개를 캠과 0.5 mm 띄워 끼워요(꽉 누르면 캠이 바퀴를 문질러 끌어요).",
+            dict(text=gd[4],
                  add=[dict(kind="print", file="086-cam.stl", solid=cam_solid(th)),
                       dict(kind="skewer", len=HANDLE_LEN, at="손잡이", solid=handle_solid(th)),
                       dict(kind="ring", t=2, solid=_ring(*O, Z_PL[1]))]),
-            dict(text=f"바퀴 왼쪽 아래 바닥판에 100원 동전 2개를 겹쳐 놓고 바구니를 얹어요. 끈을 바퀴 홈 왼쪽으로 내려 바구니 끈 구멍에 꿰고 팽팽하게 매요. 받친 동전 2개를 빼서 바구니에 넣고 1개를 더 넣으면(모두 {N_COIN}개) 끈이 약 3.5 mm 느슨해져요.",
+            dict(text=gd[5],
                  add=[dict(kind="print", file="086-bucket.stl", solid=bucket_solid(0.0)),
                       dict(kind="buy", label="끈 20 cm", solid=rope_tube(0.0)),
                       dict(kind="buy", label="100원 동전", solid=coins)]),
-            dict(text="손잡이를 시계 방향으로 천천히 돌려요. 캠이 걸쇠를 밀어 바퀴가 돌고 바구니가 올라가다가, 걸쇠 꼬리가 멈춤 턱에 닿으면 풀려 바구니가 툭 떨어져요.", add=[]),
+            dict(text=gd[6], add=[]),
         ])
