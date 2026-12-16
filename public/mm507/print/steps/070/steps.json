@@ -1,0 +1,106 @@
+{
+ "no": 70,
+ "steps": [
+  {
+   "img": "steps/070/step-01.webp",
+   "text": "무대는 세워서 써요. 뒤판이 앞을 보고 바닥판이 아래에 깔려 있어요. 꼬치를 표대로 잘라요: 20 mm, 35 mm, 35 mm 각각 1개예요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/070/step-02.webp",
+   "text": "F8 구멍에 20 mm 꼬치를, O8 구멍에 35 mm 꼬치를 뒤에서 꽂아요. 뒤끝이 뒤판 뒷면에서 2 mm 나오게 꾹 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/070/step-03.webp",
+   "text": "스터드 원판을 스터드가 앞으로 오게 F8 꼬치에 끼워요. 뒤판 쪽으로 밀어 넣어요. 가볍게 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "스터드 원판(스터드 10개, 칸 번호 새김)",
+     "n": 1,
+     "icon": "steps/070/part-disc.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/070/step-04.webp",
+   "text": "F8 꼬치 앞에 얇은 고리(2 mm)를 밀어 넣어요. 원판과 0.5 mm 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/070/step-05.webp",
+   "text": "구동 바퀴를 틈과 탭핏이 위를 보게 해서 O8 꼬치에 끼워요. 스터드 하나가 테 안에 들어오게 맞춰 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "구동 바퀴(앞판 + 테 + 탭핏 + 보스, 한 몸)",
+     "n": 1,
+     "icon": "steps/070/part-driver.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/070/step-06.webp",
+   "text": "O8 꼬치 앞에 얇은 고리(2 mm)를 밀어 넣어요. 앞판과 0.5 mm 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/070/step-07.webp",
+   "text": "35 mm 꼬치를 구동 바퀴 앞판의 손잡이 구멍에 앞에서 끝까지 꽂아요. 구멍 바닥에 닿으면 멈춰요. 앞으로 20 mm 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/070/step-08.webp",
+   "text": "손잡이를 잡고 구동 바퀴를 반시계로 돌려요. 한 바퀴에 원판이 번호 한 칸만 돌고 다시 잠겨요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "no": 69,
+ "steps": [
+  {
+   "img": "steps/069/step-01.webp",
+   "text": "무대는 세워서 써요. 꼬치를 표대로 잘라요: 20 mm, 25 mm, 35 mm 각각 1개예요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/069/step-02.webp",
+   "text": "I7 구멍에 20 mm 꼬치를, O10 구멍에 25 mm 꼬치를 뒤에서 꽂아요. 뒤끝이 뒤판 뒷면에서 2 mm 쯤 나오게 꾹 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/069/step-03.webp",
+   "text": "정지 바퀴(톱니 28개)를 가운데 굵은 부분이 앞으로 오게 I7 꼬치에 끼워요. 뒤판에 닿을 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "정지 바퀴(톱니 28개 + 눈금 점)",
+     "n": 1,
+     "icon": "steps/069/part-wheel-stop.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/069/step-04.webp",
+   "text": "얇은 고리 1개를 I7 꼬치에 밀어 넣어요. 바퀴와 0.5 mm 띄워 가볍게 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/069/step-05.webp",
+   "text": "구동 바퀴(팔이 달린 것)를 O10 꼬치에 끼워요. 둥근 가장자리가 정지 바퀴의 두 톱니 사이에 들어가게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "한 톱니 구동 바퀴 + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/069/part-wheel-driver.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/069/step-06.webp",
+   "text": "얇은 고리 1개를 O10 꼬치에 밀어 넣어요. 구동 바퀴가 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/069/step-07.webp",
+   "text": "35 mm 꼬치를 팔 끝 구멍에 앞에서 끝까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/069/step-08.webp",
+   "text": "손잡이를 반시계로 천천히 돌려요. 구동 바퀴가 한 바퀴 돌 때마다 정지 바퀴가 톱니 하나만큼 가요. 정지 바퀴의 눈금 점을 세어 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "no": 68,
+ "steps": [
+  {
+   "img": "steps/068/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 25 mm 2개, 30 mm 1개, 20 mm 1개로 잘라요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/068/step-02.webp",
+   "text": "받침판을 기둥이 앞으로 오게 뒤판에 대고, 두 기둥을 G8·N8 구멍 자리에 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(기둥 2개 달림)",
+     "n": 1,
+     "icon": "steps/068/part-plate.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/068/step-03.webp",
+   "text": "25 mm 꼬치를 앞에서 두 기둥 구멍에 꽂아 뒤판까지 밀어요. 꼬치 뒤끝이 뒤판 뒷면과 같아지면 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/068/step-04.webp",
+   "text": "구동 바퀴(톱니가 하나인 것)를 손잡이 구멍이 앞으로 오게 G8 기둥에 끼워요. 톱니가 위쪽 오른쪽을 보게 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "구동 바퀴(왼쪽, 손으로 돌리는 쪽, 톱니 하나·손잡이 구멍 달림)",
+     "n": 1,
+     "icon": "steps/068/part-wheel-drive.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/068/step-05.webp",
+   "text": "따라 도는 바퀴를 칸 표시가 앞으로 오게 N8 기둥에 끼워요. 오목한 곳 하나가 구동 바퀴의 둥근 둘레를 마주 보게 놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "따라 도는 바퀴(오른쪽, 홈 10개·칸 표시·표시 구멍 달림)",
+     "n": 1,
+     "icon": "steps/068/part-wheel-driven.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/068/step-06.webp",
+   "text": "큰 멈춤 고리를 두 꼬치에 하나씩 끼워 기둥 끝에 닿을 때까지 밀어요. 이제 바퀴가 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 멈춤 고리(지름 18 mm, 바퀴가 빠지지 않게 눌러 줘요)",
+     "n": 2,
+     "icon": "steps/068/part-washer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/068/step-07.webp",
+   "text": "30 mm 꼬치를 구동 바퀴 손잡이 구멍에, 20 mm 꼬치를 따라 도는 바퀴 표시 구멍에 앞에서 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/068/step-08.webp",
+   "text": "손잡이를 천천히 돌려요. 톱니가 홈에 들어갈 때만 오른쪽 바퀴가 한 칸 돌고, 나머지는 멈춰 있어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

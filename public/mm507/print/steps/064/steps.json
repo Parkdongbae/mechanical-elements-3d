@@ -1,0 +1,158 @@
+{
+ "no": 64,
+ "steps": [
+  {
+   "img": "steps/064/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 50 mm 1개, 30 mm 2개, 20 mm 3개. 이번에는 웜이 웜 휠을 천천히 돌리고, 캠이 레버를 들었다가 툭 떨어뜨려요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/064/step-02.webp",
+   "text": "받침의 넓은 판을 뒤판 앞면에 대고 판의 구멍을 O8·O2 구멍에 맞춰요. 20 mm 꼬치를 뒤에서 O2 로 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(뒤판에 붙는 판 + 아래 받침대 + 홈 팔 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/064/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/064/step-03.webp",
+   "text": "웜을 손잡이가 오른쪽에 오게 들고 위에서 내려, 양 끝 굴대(웜 양 끝의 가는 막대 부분)를 두 팔의 홈에 얹어요. 오른쪽 원뿔이 오른팔의 원뿔 자리에 앉아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "웜 + 손잡이(한 몸, 양 끝 굴대 지름 8 mm)",
+     "n": 1,
+     "icon": "steps/064/part-worm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/064/step-04.webp",
+   "text": "캠을 반달 고리가 앞을 보게 들고 받침 판의 둥근 돋을 앞에 대요. 웜 휠을 핀이 뒤로 가게 들고 위에서 내려 웜 위에 얹어요. 핀은 반달 고리의 잘린 쪽에 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "달팽이 캠 + 반쯤 잘린 속 빈 축(반달 고리), 한 몸",
+     "n": 1,
+     "icon": "steps/064/part-cam.webp"
+    },
+    {
+     "kind": "print",
+     "label": "웜 휠(이 24개) + 뒤로 긴 허브 관 + 핀(지느러미), 한 몸",
+     "n": 1,
+     "icon": "steps/064/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/064/step-05.webp",
+   "text": "캠과 웜 휠을 그대로 잡고 50 mm 꼬치를 뒤에서 O8 로 밀어 받침 판, 캠, 웜 휠을 꿰어요. 앞에서 2 mm 멈춤 고리를 종이 한 장만큼 띄워 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/064/step-06.webp",
+   "text": "30 mm 꼬치를 뒤에서 B13 에 꽂고 4 mm 고리와 2 mm 고리를 뒤판까지 밀어 넣어요. 레버를 둥근 끝 돌기가 뒤를 보게 끼워 둥근 끝을 캠 가장자리에 얹고, 앞에 2 mm 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "레버(받침점 허브 + 둥근 끝 돌기, 한 몸)",
+     "n": 1,
+     "icon": "steps/064/part-lever.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/064/step-07.webp",
+   "text": "잎스프링 끝의 둥근 혹을 레버 막대 위에 얹고 잎을 위로 휘어 올리며 블록을 A15·C15 에 맞춰요. 20 mm 꼬치 둘을 뒤에서 블록 속 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "잎스프링(뿌리 블록 + 휨 팔, 한 몸)",
+     "n": 1,
+     "icon": "steps/064/part-leaf.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/064/step-08.webp",
+   "text": "30 mm 꼬치를 손잡이 끝 구멍에 바닥까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/064/step-09.webp",
+   "text": "손잡이를 오른쪽에서 보아 시계 방향으로만 돌려요. 레버가 천천히 올라가다가 툭 떨어지고, 캠은 핀이 따라올 때까지 기다려요. 웜 24바퀴마다 한 번이에요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
