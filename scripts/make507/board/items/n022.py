@@ -369,12 +369,12 @@ GUIDE = dict(
         "뒤 끝이 뒤판 뒷면과 나란해지게 꽂아요.",
         f"{HOLE_F} 꼬치에 4 mm 고리 3개를 뒤판까지 밀어 넣고, 고정 도르래를 끼운 뒤 2 mm 고리를 넣어요. "
         f"줄 걸이의 다리 구멍 둘을 {HOLES_B[0]}·{HOLES_B[1]} 꼬치에 끼워 뒤판에 붙이고, 꼬치 끝에 2 mm 고리를 1개씩 넣어요.",
-        f"움직도르래 틀 3개 각각 가운데 구멍에 {SK_M} mm 꼬치를 뒷면과 나란히 끼우고, 도르래를 끼운 뒤 2 mm 고리를 넣어요. 이 3개는 뒤판에 꽂지 않고 줄에 매달려요.",
-        f"짐 받침을 바닥판 위, 도르래 3 아래({H_REF3[0]} 줄 근처)에 놓고 동전 {N_COIN}개를 쌓아 넣어요. 짐 끈 2개: 한 끝은 받침 귀 구멍에 앞에서 뒤로 꿰어 매고, "
+        f"움직도르래 틀 3개 각각 가운데 구멍에 {SK_M} mm 꼬치를 뒷면과 나란히 끼우고, 도르래를 끼운 뒤 2 mm 고리를 넣어요. 이 3개는 뒤판에 꽂지 않고 줄에 매달려요. 위에서부터 움직도르래 1, 2, 3 이라 불러요.",
+        f"짐 받침을 바닥판 위, 움직도르래 3(맨 아래 도르래) 아래, 뒤판 {H_REF3} 구멍 근처에 놓고 동전 {N_COIN}개를 쌓아 넣어요. 짐 끈 2개: 한 끝은 받침 귀 구멍에 앞에서 뒤로 꿰어 매고, "
         f"다른 끝은 도르래 3 의 아랫 구멍에 같이 매요. 도르래 3 의 가운데를 {H_REF3} 구멍과 같은 높이로 들고 팽팽히 매요.",
-        f"줄 3: 한 끝을 줄 걸이 왼쪽 구멍에 아래에서 위로 꿰어 위에서 매듭짓고, 도르래 3 밑을 돌려 오른쪽으로 올려 도르래 2 의 아랫 구멍에 매요(도르래 2 가운데를 {H_REF[2]} 구멍 높이로 들고 팽팽히). "
-        f"줄 2: 걸이 가운데 구멍 → 도르래 2 밑 → 도르래 1 아랫 구멍(도르래 1 가운데를 {H_REF[1]} 구멍 높이로).",
-        f"줄 1: 걸이 오른쪽 구멍 → 도르래 1 밑 → 위로 올려 고정 도르래 위를 넘겨 아래로 내려요. 끝을 손잡이 구슬에 위에서 꿰어 아래에서 매듭지어요(구슬 위 끝이 {H_BEAD} 구멍 높이).",
+        f"줄 3 은 한 끝을 줄 걸이 왼쪽 구멍에 아래에서 위로 꿰어 위에서 매듭지어요. 도르래 3 밑을 돌려 오른쪽으로 올린 뒤 도르래 2 의 아랫 구멍에 매요. 도르래 2 의 가운데를 {H_REF[2]} 구멍 높이로 들고 팽팽하게 맞춰요. "
+        f"줄 2 는 걸이 가운데 구멍에서 시작해 도르래 2 밑을 지나, 도르래 1 의 아랫 구멍에 매요. 도르래 1 의 가운데는 {H_REF[1]} 구멍 높이로 들어 올려요.",
+        f"줄 1 은 걸이 오른쪽 구멍에서 시작해 도르래 1 밑을 돌아 위로 올라가, 고정 도르래 위를 넘어 아래로 내려와요. 끝을 손잡이 구슬에 위에서 꿰어 아래에서 매듭지어요(구슬 위 끝이 {H_BEAD} 구멍 높이).",
         f"구슬을 천천히 아래로 {hand_drop(U_MAX):.0f} mm 끌어내려 봐요. 짐이 {U_MAX:g} mm 올라와요.",
     ],
     ask=[
@@ -738,6 +738,39 @@ def weights():
 
 
 # ═════════════════ 검사 ═════════════════
+_KO_PAIRS = [("줄걸이다리", "줄 걸이 다리"), ("줄걸이막대", "줄 걸이 막대"), ("F앞고리", "고정 도르래 앞 고리"), ("F뒤고리", "고정 도르래 뒤 고리"), ("F도르래", "고정 도르래"),
+            ("짐받침", "짐 받침"), ("짐끈", "짐 끈 ")]
+
+
+def _ko(nm):
+    """검사 글에 쓰는 몸체 이름을 학생 말로"""
+    import re
+    for a, b in _KO_PAIRS:
+        nm = nm.replace(a, b)
+    nm = re.sub(r"^걸이고리\d+$", "줄 걸이 꼬치 고리", nm)
+    nm = re.sub(r"^(\d)틀$", r"움직도르래 \1 의 틀", nm)
+    nm = re.sub(r"^(\d)도르래$", r"움직도르래 \1 의 도르래", nm)
+    nm = re.sub(r"^(\d)앞고리$", r"움직도르래 \1 의 앞 고리", nm)
+    nm = re.sub(r"^줄(\d)$", r"줄 \1", nm)
+    return nm
+
+
+def _wa(nm):
+    """이름 뒤에 붙일 「와/과」"""
+    nm = _ko(nm)
+    c = nm[-1]
+    if c.isdigit():
+        return nm + (" 와" if c in "2459" else " 과")
+    if "가" <= c <= "힣":
+        return nm + ("과" if (ord(c) - 0xAC00) % 28 else "와")
+    return nm + "와"
+
+
+_WALL_KO = dict(틀_꼬치구멍둘레="움직도르래 틀의 꼬치 구멍 둘레", 틀_위="움직도르래 틀의 윗부분", 눈_둘레="줄 매는 눈 둘레", 도르래_허브="도르래 가운데 굵은 부분", 도르래_날="도르래 홈 옆 날",
+                걸이다리_둘레="줄 걸이 다리 구멍 둘레", 걸이_구멍사이="줄 걸이의 구멍 사이", 걸이_끝="줄 걸이의 끝", 걸이_앞="줄 걸이 구멍 앞쪽", 컵_벽="컵 벽", 컵_바닥="컵 바닥",
+                귀_옆="받침 귀 안쪽", 귀_바깥="받침 귀 바깥쪽", 귀_위="받침 귀 위쪽", 구슬_둘레="손잡이 구슬 구멍 둘레")
+
+
 def check():
     rows = []
     poses = [U_MAX * i / 6 for i in range(7)]
@@ -749,7 +782,7 @@ def check():
     lens = [{k: rope_len_of(p) for k, p in rope_pts(u).items()} for u in poses]
     dl = {k: max(abs(l[k] - lens[0][k]) for l in lens) for k in (1, 2, 3)}
     rows.append(K.row("줄 길이가 늘거나 줄지 않음", all(v < 0.05 for v in dl.values()),
-                      f"7자세에서 줄 길이 변화: 줄 1 {dl[1]:.3f}, 줄 2 {dl[2]:.3f}, 줄 3 {dl[3]:.3f} mm"))
+                      f"짐 높이를 7곳으로 바꿔 가며 잰 줄 길이 변화: 줄 1 {dl[1]:.3f}, 줄 2 {dl[2]:.3f}, 줄 3 {dl[3]:.3f} mm"))
     rows.append(K.row("움직임이 모델과 맞음(짐 1 : 도르래 2 가 2 : 도르래 1 이 4 : 손 8)",
                       all(abs(rise[k] / U_MAX - 2 ** (3 - k)) < 0.01 for k in (1, 2, 3)) and abs(hand / U_MAX - 8) < 0.01,
                       f"짐 {U_MAX:g} mm 오를 때 도르래 3 {rise[3]:.2f}(= {rise[3] / U_MAX:.1f} 배)·도르래 2 {rise[2]:.2f}(= {rise[2] / U_MAX:.1f} 배)·"
@@ -766,7 +799,7 @@ def check():
         gain_f *= cnt[k]
     rows.append(K.row("줄 걸이대로 따진 이득: 가닥 2 × 2 × 2 = 8",
                       all(v == 2 for v in cnt.values()) and gain_f == 8 and abs(hand / U_MAX - gain_f) < 0.01,
-                      f"움직도르래 1·2·3 을 받치는 줄 가닥 {cnt[1]}·{cnt[2]}·{cnt[3]}개 → 줄 힘은 짐의 1/{cnt[3]}, 그 줄이 또 1/{cnt[2]}, 또 1/{cnt[1]} 로 줄어 "
+                      f"움직도르래 1·2·3 을 받치는 줄 가닥 {cnt[1]}·{cnt[2]}·{cnt[3]}개예요. 줄 힘은 짐의 1/{cnt[3]}, 그 줄이 또 1/{cnt[2]}, 또 1/{cnt[1]} 로 줄어 "
                       f"손의 힘은 짐의 1/{gain_f}. 거리는 거꾸로 {gain_f} 배: 짐이 1 mm 오를 때 구슬은 {hand / U_MAX:.1f} mm 끌어내려요. 힘 × 거리(일의 양)는 같아요"))
     # 3. 짐 무게와 손에 드는 힘(블록 무게가 낮추는 몫 포함)
     w = weights()
@@ -777,13 +810,13 @@ def check():
     ideal = L_load / 8
     rows.append(K.row("짐이 블록 무게보다 충분히 무거움", L_load >= 4.0 * (T1 - ideal) * 1.0 and T1 > 0,
                       f"짐 {L_load:.0f} g(동전 {N_COIN}개 {w['coins']:.0f} g + 받침 {w['car']:.0f} g). 움직도르래 한 벌 {w[1]:.1f} g 씩. "
-                      f"줄 3·2·1 의 당김 {T3:.0f}·{T2:.0f}·{T1:.1f} g → 손의 힘 {T1:.1f} g(마찰 없을 때). 블록이 없다면 {ideal:.1f} g 이니 짐 {L_load:.0f} g 을 약 {L_load / T1:.1f}배 줄여서 드는 셈이에요"))
+                      f"줄 3·2·1 의 당김 {T3:.0f}·{T2:.0f}·{T1:.1f} g 이고, 손의 힘은 {T1:.1f} g 이에요(마찰 없을 때). 블록이 없다면 {ideal:.1f} g 이니 짐 {L_load:.0f} g 을 약 {L_load / T1:.1f}배 줄여서 드는 셈이에요"))
     # 4. 줄이 홈을 안 벗어나고 도르래가 헛돌지 않음(마찰로 돌린다)
     mu_rope, mu_bear, r_b = 0.30, 0.40, K.TURN_D / 2
     need = 1 + 2 * mu_bear * r_b / RC                                      # 베어링 마찰을 이기려면 두 가닥 힘의 비가 이만큼 필요
     cap = math.exp(mu_rope / math.sin(math.radians(45)) * math.pi)         # V 홈에 반 바퀴 감긴 줄이 버티는 비
     rows.append(K.row("줄이 도르래 홈에서 헛돌지 않음", cap >= 1.5 * need,
-                      f"반 바퀴 감은 줄이 미끄러지기 전까지 버티는 힘의 비 {cap:.2f}(마찰계수 {mu_rope}, V 홈 45°), 꼬치 둘레 마찰을 이기려고 필요한 비 {need:.2f}. 여유 {cap / need:.1f}배"))
+                      f"반 바퀴 감은 줄이 미끄러지기 전까지 버티는 힘의 비 {cap:.2f}(마찰이 얼마나 센지 나타내는 수 {mu_rope}, V 홈 45°), 꼬치 둘레 마찰을 이기려고 필요한 비 {need:.2f}. 여유 {cap / need:.1f}배"))
     # 5. 줄이 홈을 잡음
     rows.append(K.row("줄 홈 깊이 2 mm 이상", GROOVE >= 2.0 and GROOVE >= ROPE_D and (RC + ROPE_D / 2) < r_out()
                       and ROPE_D / 2 * (math.sqrt(2) - 1) >= GW / 2,
@@ -801,8 +834,8 @@ def check():
     # 7. 겹침·틈: 여러 자세(블록끼리, 무대와)
     gaps = min_gaps(poses)
     worst_name, (worst_d, worst_u) = min(gaps.items(), key=lambda kv: kv[1][0])
-    rows.append(K.row("부품 사이 틈 0.8 mm 이상(7자세)", worst_d >= 0.8,
-                      f"가장 좁은 곳 {worst_d:.2f} mm: {worst_name[0]}↔{worst_name[1]} (짐 {worst_u:.2f} mm 올랐을 때)"))
+    rows.append(K.row("부품 사이 틈 0.8 mm 이상(짐 높이 7곳)", worst_d >= 0.8,
+                      f"가장 좁은 곳 {worst_d:.2f} mm: {_wa(worst_name[0])} {_ko(worst_name[1])} 사이(짐이 {worst_u:.2f} mm 올랐을 때)"))
     # 8. 줄이 다른 부품에 안 닿음(자기와 이어진 부품 제외)
     own = {"줄1": ("줄걸이다리", "줄걸이막대", "1도르래", "1틀", "F도르래", "구슬"),
            "줄2": ("줄걸이다리", "줄걸이막대", "2도르래", "2틀", "1틀"),
@@ -820,7 +853,7 @@ def check():
                     if min(ZR + ROPE_D / 2, z1) - max(ZR - ROPE_D / 2, z0) > 1e-6:
                         d = rg.distance(g)
                         if d < rb_worst:
-                            rb_worst, rb_where = d, f"{rn}↔{nm} (짐 {u:.2f} mm)"
+                            rb_worst, rb_where = d, f"{_wa(rn)} {_ko(nm)} 사이(짐이 {u:.2f} mm 올랐을 때)"
     rows.append(K.row("줄이 다른 부품에 안 쓸림", rb_worst >= 0.5, f"줄 가장자리와 가장 가까운 부품 {rb_worst:.2f} mm: {rb_where}"))
     # 9. 줄이 매이는 구멍
     rows.append(K.row("줄 매는 구멍", TAB_R - EYE_R >= 2.0 and EYE_R * 2 >= 3.5,
@@ -829,34 +862,34 @@ def check():
     # 10. 줄 길이(자르는 길이)
     ok_c = all(CUT_ROPE[k] * 10 >= _RL[k] + BH + 60 for k in (1, 2, 3)) and CUT_CORD * 10 >= _CL + 60
     rows.append(K.row("끈 길이", ok_c,
-                      f"쉬는 자세 줄 1 {_RL[1]:.0f}·줄 2 {_RL[2]:.0f}·줄 3 {_RL[3]:.0f}·짐 끈 {_CL:.0f} mm(+ 걸이 구멍 {BH:g}) + 매듭 여유 → "
+                      f"쉬는 자세 줄 1 {_RL[1]:.0f}·줄 2 {_RL[2]:.0f}·줄 3 {_RL[3]:.0f}·짐 끈 {_CL:.0f} mm(+ 걸이 구멍 {BH:g}) + 매듭 여유를 더해 "
                       f"{CUT_ROPE[1]}·{CUT_ROPE[2]}·{CUT_ROPE[3]} cm, 짐 끈 {CUT_CORD} cm 로 자르고 맞춘 뒤 남는 끈은 잘라요"))
     # 11. 앞뒤(z) 쌓기
     ok_z = (abs(PULLEY_BACK + W_P / 2 - ZR) < 1e-9 and abs(Z0_M + T_BAR_M + GAP_Z - PULLEY_BACK) < 1e-9
             and abs(Z_F_BACK + GAP_Z - PULLEY_BACK) < 1e-9 and abs(3 * 4.0 - Z_F_BACK) < 1e-9
             and abs(ZR - ROPE_D / 2 - TAB_FACE) < 1e-9 and abs(EAR_Z[1] - TAB_FACE) < 1e-9 and Z_BLK - (ZR + EYE_R) >= 2.0 - 1e-9)
-    rows.append(K.row("앞뒤 쌓기가 맞음(모든 도르래 홈 가운데 z = 17.5)", ok_z,
-                      f"틀 뒷면 z {Z0_M:g}~{Z0_M + T_BAR_M:g}, 도르래 {PULLEY_BACK:g}~{PULLEY_FRONT:g}, 앞 고리 {RING2_Z[0]:g}~{RING2_Z[1]:g}. 고정 도르래는 뒤 고리 4 mm × 3 으로 0~{Z_F_BACK:g} 에 앉힘. "
-                      f"눈 돌기·귀 앞면 z {TAB_FACE:g}(줄 면 {ZR:g} 에서 줄 반지름만큼 앞), 줄 걸이 막대 앞면 {Z_BLK:g}(구멍 가운데 {ZR:g} 앞 살 {Z_BLK - ZR - EYE_R:.1f})"))
+    rows.append(K.row("앞뒤 쌓기가 맞음(모든 도르래 홈 가운데가 한 면)", ok_z,
+                      f"뒤판 앞면에서 앞으로 잰 거리(mm)로 말해요. 틀 뒷면 {Z0_M:g}~{Z0_M + T_BAR_M:g}, 도르래 {PULLEY_BACK:g}~{PULLEY_FRONT:g}, 앞 고리 {RING2_Z[0]:g}~{RING2_Z[1]:g}. 고정 도르래는 뒤 고리 4 mm × 3 으로 0~{Z_F_BACK:g} 에 앉힘. "
+                      f"눈 돌기·귀 앞면 {TAB_FACE:g}(줄 면 {ZR:g} 에서 줄 반지름만큼 앞), 줄 걸이 막대 앞면 {Z_BLK:g}(구멍 가운데 {ZR:g} 앞 살 {Z_BLK - ZR - EYE_R:.1f})"))
     # 12. 꼬치
     hxf, hyf = K.hole(HOLE_F)
     hb = [K.hole(h) for h in HOLES_B]
     on = (abs(hxf - XF) < 1e-9 and abs(hyf - YF) < 1e-9 and abs(hb[0][0] - BX) < 1e-9 and abs(hb[0][1] - YE) < 1e-9
           and abs(hb[1][0] - BX) < 1e-9 and abs(hb[1][1] - (YE - 20.0)) < 1e-9)
     tip_f, tip_b, tip_m = SK_F + SK_BACK, SK_B + SK_BACK, Z0_M + SK_M
-    rows.append(K.row("꼬치가 뒤판 구멍 위, 외팔 40 mm 이내, 고리보다 앞으로 나옴",
+    rows.append(K.row("꼬치가 뒤판 구멍 위, 뒤판 밖으로 나온 길이(외팔) 40 mm 이내, 고리보다 앞으로 나옴",
                       on and tip_f <= 40 and tip_f >= RING2_Z[1] + 1.0 and tip_b >= PLATE_T + 2.0 + 0.5 and tip_m >= RING2_Z[1] + 0.5
                       and all(l % 5 == 0 for l in (SK_F, SK_B, SK_M)),
-                      f"고정 도르래 {HOLE_F}({hxf:.0f}, {hyf:.0f}) {SK_F} mm: 뒤판 앞으로 {tip_f:g} mm(앞 고리보다 {tip_f - RING2_Z[1]:.1f} mm 앞). "
-                      f"줄 걸이 꼬치 {HOLES_B[0]}·{HOLES_B[1]} {SK_B} mm: 앞 끝 {tip_b:g}(다리 판 앞면 {PLATE_T:g} + 고리 2 → 고리보다 {tip_b - PLATE_T - 2:.1f} mm 앞). "
-                      f"움직도르래 {SK_M} mm: 앞 끝 z {tip_m:g}(앞 고리 앞면 {RING2_Z[1]:g}보다 {tip_m - RING2_Z[1]:.1f} mm 앞)"))
+                      f"고정 도르래 {HOLE_F} {SK_F} mm: 뒤판 앞으로 {tip_f:g} mm(앞 고리보다 {tip_f - RING2_Z[1]:.1f} mm 앞). "
+                      f"줄 걸이 꼬치 {HOLES_B[0]}·{HOLES_B[1]} {SK_B} mm: 앞 끝 {tip_b:g}(다리 판 앞면 {PLATE_T:g} + 고리 2 mm 보다 {tip_b - PLATE_T - 2:.1f} mm 앞). "
+                      f"움직도르래 {SK_M} mm: 앞 끝 {tip_m:g}(앞 고리 앞면 {RING2_Z[1]:g}보다 {tip_m - RING2_Z[1]:.1f} mm 앞)"))
     # 13. 살 두께
     walls = dict(틀_꼬치구멍둘레=BAR_HALF - K.FIT_D / 2, 틀_위=BAR_TOP - K.FIT_D / 2, 눈_둘레=TAB_R - EYE_R, 도르래_허브=r_floor() - K.TURN_D / 2,
                  도르래_날=(W_P - GW - 2 * GROOVE) / 2, 걸이다리_둘레=6.0 - K.FIT_D / 2, 걸이_구멍사이=RC - 2 * EYE_R, 걸이_끝=BLK_X[1] - XA[1] - EYE_R,
                  걸이_앞=Z_BLK - ZR - EYE_R, 컵_벽=WALL, 컵_바닥=FLOOR_T, 귀_옆=EAR_HX - EYE_R - EAR_X[0], 귀_바깥=EAR_X[1] - EAR_HX - EYE_R,
                  귀_위=CUP_H + 10.0 - EAR_HY - EYE_R, 구슬_둘레=GR_R - GR_HOLE)
     wm = min(walls.values())
-    wn = min(walls, key=walls.get)
+    wn = _WALL_KO[min(walls, key=walls.get)]
     rows.append(K.row("살 두께 2 mm 이상", wm >= K.MIN_WALL - 1e-9, f"가장 얇은 곳 {wm:.2f} mm({wn})"))
     # 14. 받침 없이 뽑음 / 귀 비스듬
     ear_slope = (EAR_X[1] - EAR_X[0]) / 8.0
@@ -864,17 +897,17 @@ def check():
                       f"도르래·틀·줄 걸이는 뒷면을 바닥에 놓고 위로 쌓아 올려요. 짐 받침은 컵 바닥을 바닥에 놓고, 귀 밑면은 45° 로 비스듬히 받쳐 올라가요. 구슬은 세워서 뽑아요"))
     # 15. 동전이 들어가는가
     rows.append(K.row("동전 컵", CUP_IN >= COIN_D + 1.2 and IN_H >= N_COIN * COIN_T + 1.5,
-                      f"컵 안쪽 {CUP_IN:g} × {CUP_IN:g} mm ≥ 100원 Ø{COIN_D:g}, 동전 {N_COIN}개 쌓은 높이 {N_COIN * COIN_T:.1f} mm ≤ 컵 깊이 {IN_H:g}"))
+                      f"컵 안쪽은 {CUP_IN:g} × {CUP_IN:g} mm 라 100원(지름 {COIN_D:g} mm)보다 넓어요. 동전 {N_COIN}개를 쌓은 높이 {N_COIN * COIN_T:.1f} mm 는 컵 깊이 {IN_H:g} mm 보다 낮아요"))
     # 16. 짐 끈이 귀를 당기는 각과 받침이 기울지 않음
     ct = cord_pts(0.0)
     ang = math.degrees(math.atan2(abs(ct[0][1][0] - ct[0][0][0]), ct[0][0][1] - ct[0][1][1]))
     sym = abs((ct[0][0][0] - ct[0][1][0]) + (ct[1][0][0] - ct[1][1][0])) < 1e-9 and abs(X_C - XM[3]) < 1e-9
     rows.append(K.row("짐 끈이 받침을 곧게 들어 올림", sym and ang < 60.0,
-                      f"끈 두 가닥이 수직에서 {ang:.0f}° 벌어져 양옆 귀를 당겨요. 받침 가운데 x {X_C:g} = 움직도르래 3 가운데 x {XM[3]:g}라서 옆으로 기울지 않아요. 끈 한 가닥이 받는 힘 {L_load / 2 / math.cos(math.radians(ang)):.0f} g"))
+                      f"끈 두 가닥이 수직에서 {ang:.0f}° 벌어져 양옆 귀를 당겨요. 받침 가운데가 움직도르래 3 가운데와 같은 세로 줄이라 옆으로 기울지 않아요. 끈 한 가닥이 받는 힘 {L_load / 2 / math.cos(math.radians(ang)):.0f} g"))
     # 17. 바닥 정지·구슬 여유·짐 올림
     gb = ht_1 - GR_H
     rows.append(K.row("바닥 정지·구슬 여유", abs(Y_C0 - BASE_TOP) < 1e-9 and gb >= BASE_TOP + 20.0,
-                      f"짐 받침이 바닥판 윗면(y = {BASE_TOP:g})에 앉아 쉬어요. 구슬을 끝까지 당겼을 때 구슬 아래 {gb:.1f} mm(바닥판 위 {gb - BASE_TOP:.1f} mm)"))
+                      f"짐 받침이 바닥판 윗면(높이 {BASE_TOP:g} mm)에 앉아 쉬어요. 구슬을 끝까지 당겼을 때 구슬 아래 {gb:.1f} mm(바닥판 위 {gb - BASE_TOP:.1f} mm)"))
     # 18. 구멍 크기
     rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05, f"도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}"))
     return rows

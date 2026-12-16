@@ -8,7 +8,7 @@
 #   → 작은 바퀴는 한 몸 굴대(Ø6)를 앞으로 내고, 뒤판에 꼬치 2개로 세운 받침(기둥 달린 막대)의 구멍에 끼워 앞에서 받쳐요.
 #   → 큰 바퀴는 꼬치 10 mm 한 개가 뒤판에서 바퀴 뒤판 속 막힌 구멍(깊이 2.5 mm)까지만 들어가요(앞은 롤러가 지나므로 비워 둬요).
 #
-# 층(뒤판 앞면 = z 0, 앞으로 +): 큰 바퀴 0~10.5(뒤판층 4.5 + 홈 층 6) · 작은 바퀴 판 11~16 · 받침 막대 16.5~20.5
+# 층(뒤판 앞면 = z 0, 앞으로 +): 큰 바퀴 0~10.5(뒤쪽 층 4.5 + 홈 층 6) · 작은 바퀴 판 11~16 · 받침 막대 16.5~20.5
 #   · 손잡이 날개 21~26.  롤러는 홈 층 안(5.5~10.5)에 있고, 롤러의 핀(Ø6)이 작은 바퀴 판 뒷면의 막힌 구멍에 끼어요.
 import math
 
@@ -46,7 +46,7 @@ R_W = 51.0                       # 큰 바퀴 반지름(모델 42 → 축 사이
 WIN_IN, WIN_OUT, WIN_WALL = 26.0, 43.0, 3.0   # 살 사이 쐐기 창: 안 반지름, 바깥 반지름, 홈 쪽 살 두께
 
 # 큰 바퀴 층
-T_BACK = 4.5                     # 뒤판층(꼬치 구멍 막힌 쪽)
+T_BACK = 4.5                     # 뒤쪽 층(꼬치 구멍 막힌 쪽)
 BLIND = 2.5                      # 꼬치 구멍 깊이(뒤에서)
 WSK_LEN = 10                     # 큰 바퀴 꼬치 길이: 뒤판 6 + 앞으로 2 + 뒤로 2
 T_GRV = 6.0                      # 홈 층 두께(롤러가 노는 층)
@@ -90,7 +90,7 @@ def slots():
 
 
 def windows():
-    """홈 사이 쐐기 창(뒤판층까지 뚫음, 속을 비워 가볍게)"""
+    """홈 사이 쐐기 창(뒤쪽 층까지 뚫음, 속을 비워 가볍게)"""
     sl = slots().buffer(WIN_WALL, 48)
     out = []
     for j in range(6):
@@ -112,7 +112,7 @@ def groove_plan():
 
 
 def wheel_solid():
-    """뒤판층이 바닥(z 0). 가운데 뒤에서 꼬치 구멍(막힘), 앞 층에 홈. 로컬 좌표 = 바퀴 가운데"""
+    """뒤쪽 층이 바닥(z 0). 가운데 뒤에서 꼬치 구멍(막힘), 앞 층에 홈. 로컬 좌표 = 바퀴 가운데"""
     return K.layers([(back_plan().difference(K.turn_hole()), 0.0, BLIND),
                      (back_plan(), BLIND, T_BACK),
                      (groove_plan(), T_BACK, Z_WT)])
@@ -198,7 +198,7 @@ def crank_solid():
 
 
 PARTS = [
-    dict(file="027-wheel.stl", label="큰 바퀴(홈 6개 + 쐐기 창)", count=1, make=wheel_solid, pose="뒤판층(꼬치 구멍 쪽)이 아래로 가게 놓고 뽑아요"),
+    dict(file="027-wheel.stl", label="큰 바퀴(홈 6개 + 쐐기 창)", count=1, make=wheel_solid, pose="뒤쪽 층(꼬치 구멍이 막혀 있는 쪽)이 아래로 가게 놓고 뽑아요"),
     dict(file="027-driver.stl", label="작은 삼각 바퀴 + 굴대(한 몸)", count=1, make=driver_solid, pose="판 뒷면(핀 구멍 쪽)이 아래, 굴대가 위로 서게 뽑아요"),
     dict(file="027-roller.stl", label="롤러 + 핀(한 몸)", count=3, make=roller_solid, pose="롤러 몸통이 아래, 핀이 위로 서게 뽑아요"),
     dict(file="027-bracket.stl", label="받침 막대(기둥 2개 달림)", count=1, make=bracket_solid, pose="막대 앞면이 아래로, 기둥이 위로 서게 뽑아요"),
@@ -223,7 +223,7 @@ GUIDE = dict(
     steps=[
         f"꼬치를 잘라요: {WSK_LEN} mm 1개, {POST_SK_LEN} mm 2개, {HANDLE_LEN} mm 1개. 자른 끝은 사포로 다듬어요.",
         f"뒤판 뒤에서 K8 구멍에 {WSK_LEN} mm 꼬치를 꼭 끼워요. 꼬치 뒤끝이 뒤판 뒷면에서 2 mm 나오고, 앞으로도 2 mm 나와요. "
-        "큰 바퀴를 뒤판층(꼬치 구멍이 막힌 쪽)이 뒤판을 보게 꼬치에 끼워요. 가볍게 돌아야 해요. 꼬치에 걸린 곳이 2 mm 뿐이라, 작은 바퀴를 끼울 때까지는 바퀴가 빠지지 않게 손으로 잡아 줘요.",
+        "큰 바퀴를 뒤쪽 층(꼬치 구멍이 막혀 있는 쪽)이 뒤판을 보게 꼬치에 끼워요. 가볍게 돌아야 해요. 꼬치에 걸린 곳이 2 mm 뿐이라, 작은 바퀴를 끼울 때까지는 바퀴가 빠지지 않게 손으로 잡아 줘요.",
         f"{POST_SK_LEN} mm 꼬치 2개를 H2, N2 구멍에 꽂아요. 꼬치 뒤끝은 뒤판 뒷면과 같게 해요. 받침 막대의 기둥이 낄 자리예요.",
         "롤러 3개의 핀을 작은 삼각 바퀴 뒷면의 구멍 3개에 하나씩 꽂아요. 롤러가 빠지지 않게 바퀴 판을 세워서(핀이 옆을 보게) 들고, 굴대가 앞으로 오게 해요. "
         "롤러가 큰 바퀴 홈에 하나씩 들어가게 큰 바퀴를 살짝 돌려 맞춰 끼워요. 받침 막대를 끼울 때까지 한 손으로 작은 바퀴 판을 받쳐 줘요. 작은 바퀴 굴대는 K6 구멍 자리 앞에 와요.",
@@ -238,12 +238,12 @@ GUIDE = dict(
         "두 축 사이 거리(롤러 원 반지름)를 3D 모델 18 mm 에서 20 mm(구멍 두 칸)로 늘렸어요. 축 두 개가 모두 구멍 격자(K8, K6) 위에 놓이게 하려고요. "
         "큰 바퀴 반지름은 42 → 51 mm 로 같은 비율 이상 키웠어요. 움직임(2 : 1, 같은 방향, 일정한 속도)은 모델과 같아요.",
         "롤러 반지름을 3.25 → 5.5 mm 로 키웠어요. 롤러에 한 몸으로 붙은 핀(Ø6)이 작은 바퀴 뒷면 구멍에 끼어 롤러가 핀을 축으로 돌 수 있어요. 홈 폭은 롤러보다 한쪽 0.3 mm 넉넉해요.",
-        "큰 바퀴 가운데에 꼬치가 앞으로 나오면 롤러가 지나갈 수 없어요. 그래서 꼬치(10 mm)는 뒤판에서 바퀴 뒤판층 속 막힌 구멍(깊이 2.5 mm)까지만 들어가요(3D 모델의 축도 바퀴 뒤에서 끼워요).",
+        "큰 바퀴 가운데에 꼬치가 앞으로 나오면 롤러가 지나갈 수 없어요. 그래서 꼬치(10 mm)는 뒤판에서 바퀴 뒤쪽 층 속 막힌 구멍(깊이 2.5 mm)까지만 들어가요(3D 모델의 축도 바퀴 뒤에서 끼워요).",
         "3D 모델은 작은 바퀴 축을 앞의 받침 기둥(바닥판에 선 기둥)이 받쳐요. 여기서는 꼬치 2개(H2, N2)로 뒤판에 세운 기둥이 달린 받침 막대가 굴대를 받쳐요. 굴대는 작은 바퀴와 한 몸이라 정확해요.",
         "큰 바퀴 살 사이의 쐐기 구멍은 3D 모델처럼 뚫었어요(속을 비워 가볍게). 모델의 빨간 회전 표시는 없어요.",
         "손잡이는 3D 모델에 없어요. 굴대 끝에 두 면을 깎아 날개를 끼우고, 날개 끝에 꼬치 손잡이를 꽂아 돌려요(축에서 20 mm).",
     ],
-    note="큰 바퀴는 뒤판층이 아래, 작은 삼각 바퀴는 판 뒷면이 아래(굴대가 위), 롤러는 몸통이 아래(핀이 위), 받침 막대는 앞면이 아래(기둥이 위), 손잡이 날개는 납작하게 놓고 뽑아요. 서포트 없이 뽑혀요. "
+    note="큰 바퀴는 뒤쪽 층이 아래, 작은 삼각 바퀴는 판 뒷면이 아래(굴대가 위), 롤러는 몸통이 아래(핀이 위), 받침 막대는 앞면이 아래(기둥이 위), 손잡이 날개는 납작하게 놓고 뽑아요. 서포트 없이 뽑혀요. "
          "롤러와 큰 바퀴 홈이 매끄러워야 해요. 걸리면 홈 안쪽을 사포로 문질러요. 롤러가 헛돌아도 괜찮아요(핀이 구멍 안에서 돌아요). 큰 바퀴 지름이 102 mm 라 256 mm 출력판 안에 넉넉히 들어가요.",
 )
 
@@ -311,7 +311,7 @@ def _side_view(f, ox, oy, sc):
     # 큰 바퀴(이 자세에서 x = 0 선은 홈 사이 살을 지나요: 가운데 열린 원 위아래에 살, 쐐기 창은 비어 있어요)
     rect(0, T_BACK, yc - WIN_IN, yc + WIN_IN, 0.9)
     f.path(box(0, yc - K.TURN_D / 2, BLIND, yc + K.TURN_D / 2), "#ffffff", "#9a3412", 0.8)
-    col(-BOARD_T - 2, WSK_LEN - 2 - BOARD_T, yc - K.SKEWER_D / 2, yc + K.SKEWER_D / 2, "#d9b47a", "#6b4f2a")   # 큰 바퀴 꼬치(뒤판 속 → 바퀴 뒤판층 속)
+    col(-BOARD_T - 2, WSK_LEN - 2 - BOARD_T, yc - K.SKEWER_D / 2, yc + K.SKEWER_D / 2, "#d9b47a", "#6b4f2a")   # 큰 바퀴 꼬치(뒤판 속 → 바퀴 뒤쪽 층 속)
     rect(T_BACK, Z_WT, yc - WIN_IN, yc - R0, 0.9)
     rect(T_BACK, Z_WT, yc + R0, yc + WIN_IN, 0.9)
     col(Z_R0, Z_R1, yc - RR, yc + RR, "#cbd5e1", "#334155")                    # 롤러 0
@@ -337,7 +337,7 @@ def _side_labels(f, ox, oy, sc):
     yc = O2[1] - O1[1]
     items = [
         (-BOARD_T / 2, SV_Y1 - 2, "뒤판 6"),
-        (T_BACK / 2, yc + 14, f"큰 바퀴 뒤판층 {T_BACK:g}"),
+        (T_BACK / 2, yc + 14, f"큰 바퀴 뒤쪽 층 {T_BACK:g}"),
         (-4.0, yc, f"큰 바퀴 꼬치 {WSK_LEN} mm(K8)"),
         ((T_BACK + Z_WT) / 2, yc - R0 - 3, f"큰 바퀴 홈 층 {T_GRV:g}"),
         ((Z_R0 + Z_R1) / 2, yc + 3, "롤러 몸통"),
@@ -366,7 +366,7 @@ def draw():
     f.at(750, oy, sc)
     _scene(f, 220.0, "작은 바퀴 220° 돌았을 때: 큰 바퀴 110°")
     base = oy - sc * 12 + 34
-    f.text(20, base, "주황 빗금 = 출력 부품: 큰 바퀴(진하게, 뒤판층은 옅게) · 작은 삼각 바퀴 판(반투명) · 받침 막대(반투명) · 손잡이 날개(맨 앞, 끝에 꼬치 손잡이).", "s", "start", px=True)
+    f.text(20, base, "주황 빗금 = 출력 부품: 큰 바퀴(진하게, 뒤쪽 층은 옅게) · 작은 삼각 바퀴 판(반투명) · 받침 막대(반투명) · 손잡이 날개(맨 앞, 끝에 꼬치 손잡이).", "s", "start", px=True)
     f.text(20, base + 18, "회색 원 = 롤러(큰 바퀴 홈 속), 빨간 점선 = 큰 바퀴의 표시 홈 방향, 파란 글자 = 꼬치를 꽂는 구멍 이름: 큰 바퀴 K8(10 mm), 기둥 H2·N2(25 mm 2개).", "s", "start", px=True)
     f.text(20, base + 36, f"축 사이 {A:g} mm = 구멍 두 칸(K8 과 K6). 작은 바퀴 굴대는 K6 자리 앞에서 받침 막대 구멍을 지나 날개에 끼어요. 롤러 3개는 늘 홈 3개 안에 있어요.", "s", "start", px=True)
     top = base + 70
@@ -378,7 +378,7 @@ def draw():
     _side_labels(f, ox, oy2, sv)
     bot = oy2 - sv * SV_Y0
     f.text(20, bot + 22, f"층 틈(mm): 큰 바퀴 앞면 ↔ 작은 바퀴 판 {PL_Z0 - Z_WT:.1f} / 판 ↔ 받침 막대 {BR_Z0 - PL_Z1:.1f} / 받침 막대 ↔ 날개 {CR_Z0 - BR_Z1:.1f} / 롤러 ↔ 홈 바닥 {Z_R0 - T_BACK:.1f}", "s", "start", px=True)
-    f.text(20, bot + 40, f"큰 바퀴 꼬치(K8)는 뒤판에서 큰 바퀴 뒤판층 속(앞으로 {WSK_LEN - 2 - BOARD_T:g} mm 나옴, 막힌 구멍 깊이 {BLIND:g} mm)까지만 들어가요. 롤러가 지나는 바퀴 앞쪽은 비어 있어요.", "s", "start", px=True)
+    f.text(20, bot + 40, f"큰 바퀴 꼬치(K8)는 뒤판에서 큰 바퀴 뒤쪽 층 속(앞으로 {WSK_LEN - 2 - BOARD_T:g} mm 나옴, 막힌 구멍 깊이 {BLIND:g} mm)까지만 들어가요. 롤러가 지나는 바퀴 앞쪽은 비어 있어요.", "s", "start", px=True)
     f.text(20, bot + 58, "그림은 위아래가 잘려 있어요. 큰 바퀴는 위로 더 이어지고, 쐐기 창과 홈은 자른 선 위치에서 달라 보여요.", "s", "start", px=True)
     f.h = bot + 76
     out.append(f.save(f"{NO:03d}-assembly.svg", f"{NO:03d} {NAME} 조립 그림"))
@@ -391,10 +391,10 @@ def draw():
     f.printed(back_plan(), 0.4)
     f.printed(groove_plan(), 0.95)
     f.dimension(-R_W, -R_W - 8, R_W, -R_W - 8, f"지름 {2 * R_W:.0f}", (0, 14))
-    f.text(300, 62, "① 큰 바퀴 1개 (뒤판층이 아래)", "t", px=True)
+    f.text(300, 62, "① 큰 바퀴 1개 (뒤쪽 층이 아래)", "t", px=True)
     f.label(XE * 0.55 * math.cos(math.radians(60)), XE * 0.55 * math.sin(math.radians(60)), R_W + 6, R_W * 0.75, f"홈 폭 {2 * HS:.1f}", "start")
     f.label(0, 0, -R_W - 6, -R_W * 0.7, f"꼬치 구멍 Ø{K.TURN_D:g}(뒤에서 막힘)", "end")
-    f.text(300, 205 + s1 * R_W + 50, f"두께 {Z_WT:g} = 뒤판층 {T_BACK:g} + 홈 층 {T_GRV:g}. 흰 창은 끝까지 뚫려 있어요", "s", px=True)
+    f.text(300, 205 + s1 * R_W + 50, f"두께 {Z_WT:g} = 뒤쪽 층 {T_BACK:g} + 홈 층 {T_GRV:g}. 흰 창은 끝까지 뚫려 있어요", "s", px=True)
     # 작은 삼각 바퀴
     s2 = 3.0
     f.at(660, 175, s2)
@@ -467,9 +467,9 @@ def draw_steps():
     sk_all = [WHEEL_HOLE] + list(POST_NAMES)
     bl = lambda k: "new" if k else "old"
     steps = [
-        dict(cap=f"K8 구멍에 꼬치 {WSK_LEN} mm 를 꽂고, 큰 바퀴를 뒤판층이 뒤판 쪽으로 가게 끼워요.",
+        dict(cap=f"K8 구멍에 꼬치 {WSK_LEN} mm 를 꽂고, 큰 바퀴를 뒤쪽 층이 뒤판 쪽으로 가게 끼워요.",
              new=[wheel], old=[base], sk=[WHEEL_HOLE],
-             stack=[("뒤판", BOARD_T, "board"), ("뒤판층 4.5", T_BACK, "new"), ("홈 층 6", T_GRV, "new")], rod=False, stack_title="큰 바퀴 옆모습(왼쪽 뒤판 → 오른쪽 앞)"),
+             stack=[("뒤판", BOARD_T, "board"), ("뒤쪽 층 4.5", T_BACK, "new"), ("홈 층 6", T_GRV, "new")], rod=False, stack_title="큰 바퀴 옆모습(왼쪽 뒤판 → 오른쪽 앞)"),
         dict(cap=f"H2, N2 구멍에 꼬치 {POST_SK_LEN} mm 두 개를 꽂아요. 뒤끝은 뒤판 뒷면과 같게 해요. 받침 막대 기둥이 낄 자리예요.",
              old=[base, wheel], sk=list(POST_NAMES), sk_old=[WHEEL_HOLE],
              stack=[("뒤판", BOARD_T, "board"), ("앞으로 19", POST_SK_LEN - BOARD_T, "gap")]),
@@ -536,14 +536,14 @@ def check():
     rows.append(K.row("축 자리가 모두 뒤판 구멍 위", names == ["K8", "K6", "H2", "N2"], ", ".join(str(n) for n in names)))
     dist = math.hypot(O2[0] - O1[0], O2[1] - O1[1])
     rows.append(K.row("축 사이 거리 = 롤러 원 반지름 = 구멍 두 칸", abs(dist - A) < 1e-9 and abs(A - 2 * K.PITCH) < 1e-9 and abs(O2[0] - O1[0]) < 1e-9,
-                      f"{dist:g} mm = 롤러 원 반지름 {A:g} mm(3D 모델 {MODEL_A:g} mm 를 구멍 격자에 맞춰 늘림). 두 축이 같은 세로 줄(K)"))
+                      f"{dist:g} mm = 롤러가 도는 원의 반지름 {A:g} mm(3D 모델 {MODEL_A:g} mm 를 구멍 격자에 맞춰 늘림). 두 축이 같은 세로 줄(K)에 있어요"))
     clr, perp, angerr, rmax, inside = _sweep()
-    rows.append(K.row("작은 바퀴 한 바퀴(1440 자세) 롤러 3개가 모두 홈 안, 홈 벽과 겹침 0", inside and clr >= 0.25,
-                      f"롤러 ↔ 홈 벽 가장 가까운 틈 {clr:.2f} mm(한쪽, 설계 {SLOT_CLR} mm), 롤러가 홈 밖으로 나간 자세 0"))
-    rows.append(K.row("롤러가 늘 큰 바퀴의 지름 위(홈 가운데 선)에 있음 → 큰 바퀴 각 = 작은 바퀴 각 ÷ 2", perp < 1e-6 and angerr < 1e-6,
-                      f"롤러 중심이 홈 중심선에서 벗어난 거리 최대 {perp:.1e} mm, 방향 오차 최대 {angerr:.1e}°"))
-    rows.append(K.row("롤러가 가장 멀리 가는 곳(바퀴 가운데에서 2×a)이 홈 끝 안", abs(rmax - 2 * A) < 1e-6 and rmax + RR <= XE + HS + 1e-9,
-                      f"롤러 가운데 최대 {rmax:.2f} mm(= 2×{A:g}), 홈 끝 반원 가운데 {XE:g} + 반폭 {HS:g} = 바깥 {XE + HS:.1f} mm"))
+    rows.append(K.row("작은 바퀴 한 바퀴(1440곳에서 확인) 롤러 3개가 모두 홈 안, 홈 벽과 겹침 0", inside and clr >= 0.25,
+                      f"롤러와 홈 벽 사이 가장 가까운 틈 {clr:.2f} mm(한쪽, 설계 {SLOT_CLR} mm), 롤러가 홈 밖으로 나간 곳 0"))
+    rows.append(K.row("롤러가 늘 큰 바퀴의 지름 위(홈 가운데 선)에 있어서 큰 바퀴가 도는 각도는 작은 바퀴의 절반", perp < 1e-6 and angerr < 1e-6,
+                      f"롤러 가운데가 홈 가운데 선에서 벗어난 거리와 방향 오차가 사실상 0 이에요(최대 {perp:.3f} mm, {angerr:.3f}°. 계산 오차 수준)"))
+    rows.append(K.row("롤러가 가장 멀리 가는 곳(바퀴 가운데에서 롤러가 도는 원의 지름만큼)이 홈 끝 안", abs(rmax - 2 * A) < 1e-6 and rmax + RR <= XE + HS + 1e-9,
+                      f"롤러 가운데 최대 {rmax:.2f} mm(롤러가 도는 원의 지름 {2 * A:g} mm 와 같아요), 홈 끝 반원 가운데 {XE:g} + 반폭 {HS:g} = 바깥 {XE + HS:.1f} mm"))
     rows.append(K.row("속도비 2 : 1, 같은 방향, 일정한 속도(3D 모델: 돌리는 바퀴 2 : 따라 도는 바퀴 1)", abs(angerr) < 1e-6,
                       f"작은 바퀴가 몇 도 돌든 큰 바퀴는 그 절반만 같은 방향으로 돌아요. 작은 바퀴 2바퀴 = 큰 바퀴 1바퀴. 속도는 늘 절반(3D 모델 설명: 돌리는 바퀴의 1/2 속도로 일정)"))
     nslot = 6
@@ -554,9 +554,9 @@ def check():
     w_back = K.min_wall(back_plan().difference(K.turn_hole()))
     web_w = 2 * (R0 * math.sin(math.radians(30)) - HS)
     rows.append(K.row("살 두께: 큰 바퀴 홈 층(창·홈·테두리 사이)", w_groove >= 2.0 and web_w >= 2.0 and R_W - (XE + HS) >= 2.0,
-                      f"창 ↔ 홈 {w_groove:.1f} mm, 홈 끝 ↔ 테두리 {R_W - (XE + HS):.1f} mm, 가운데 열린 원 가장자리 살 폭 {web_w:.1f} mm"))
-    rows.append(K.row("살 두께: 큰 바퀴 뒤판층(창 둘레·꼬치 구멍 둘레)", w_back >= 2.0 and T_BACK - BLIND >= 2.0,
-                      f"창 ↔ 테두리 {w_back:.1f} mm, 꼬치 구멍 앞 마개 {T_BACK - BLIND:.1f} mm(구멍 깊이 {BLIND} mm)"))
+                      f"창과 홈 사이 {w_groove:.1f} mm, 홈 끝과 테두리 사이 {R_W - (XE + HS):.1f} mm, 가운데 열린 원 가장자리 살 폭 {web_w:.1f} mm"))
+    rows.append(K.row("살 두께: 큰 바퀴 뒤쪽 층(창 둘레·꼬치 구멍 둘레)", w_back >= 2.0 and T_BACK - BLIND >= 2.0,
+                      f"창과 테두리 사이 {w_back:.1f} mm, 꼬치 구멍 앞 마개 {T_BACK - BLIND:.1f} mm(구멍 깊이 {BLIND} mm)"))
     n_win = len(K.D.polys(windows()))
     rows.append(K.row("큰 바퀴가 한 덩어리(창 6개가 테두리·가운데를 끊지 않음)", len(K.D.polys(groove_plan())) == 1 and n_win == 6,
                       f"홈 층 {len(K.D.polys(groove_plan()))}덩어리, 창 {n_win}개(바깥 {WIN_OUT:g}·안 {WIN_IN:g} mm)"))
@@ -571,35 +571,35 @@ def check():
     end_wall = PAD_RC - K.FIT_D / 2
     rows.append(K.row("살 두께: 날개 가운데 구멍·손잡이 꼬치 구멍 둘레", hub_wall >= 2.0 and end_wall >= 2.0 and len(K.D.polys(crank_plan())) == 1,
                       f"가운데 {hub_wall:.2f} mm(평평한 면 쪽), 끝 {end_wall:.2f} mm"))
-    rows.append(K.row("핀 ↔ 구멍 여유(작은 바퀴 핀 구멍·받침 막대 굴대 구멍)", 0.3 <= PIN_CLR <= 0.5 and PIN_HOLE > PIN_D and 0.1 <= KEY_FIT <= 0.2,
-                      f"핀 Ø{PIN_D:g} ↔ 구멍 Ø{PIN_HOLE:.2f}(도는 구멍 여유 {PIN_CLR:.2f}), 날개 구멍 지름 여유 {KEY_FIT:.2f}"))
+    rows.append(K.row("핀과 구멍 사이 여유(작은 바퀴 핀 구멍·받침 막대 굴대 구멍)", 0.3 <= PIN_CLR <= 0.5 and PIN_HOLE > PIN_D and 0.1 <= KEY_FIT <= 0.2,
+                      f"핀 Ø{PIN_D:g} 와 구멍 Ø{PIN_HOLE:.2f} 사이(도는 구멍 여유 {PIN_CLR:.2f}), 날개 구멍 지름 여유 {KEY_FIT:.2f}"))
     # 층 틈
-    gaps = dict(롤러몸통_홈바닥=Z_R0 - T_BACK, 롤러앞_판뒷면=PL_Z0 - Z_R1, 바퀴앞_판뒷면=PL_Z0 - Z_WT, 판앞_막대=BR_Z0 - PL_Z1, 막대앞_날개=CR_Z0 - BR_Z1,
-                핀끝_구멍바닥=(PL_Z0 + PL_HOLE_D) - PIN_Z1, 바퀴꼬치끝_구멍바닥=BLIND - (WSK_LEN - 2 - BOARD_T), 기둥꼬치끝_막대앞면=BR_Z1 - (POST_SK_LEN - BOARD_T))
+    gaps = {"롤러 몸통과 홈 바닥 사이": Z_R0 - T_BACK, "롤러 앞과 판 뒷면 사이": PL_Z0 - Z_R1, "바퀴 앞과 판 뒷면 사이": PL_Z0 - Z_WT, "판 앞과 막대 사이": BR_Z0 - PL_Z1, "막대 앞과 날개 사이": CR_Z0 - BR_Z1,
+                "핀 끝과 구멍 바닥 사이": (PL_Z0 + PL_HOLE_D) - PIN_Z1, "바퀴 꼬치 끝과 구멍 바닥 사이": BLIND - (WSK_LEN - 2 - BOARD_T), "기둥 꼬치 끝과 막대 앞면 사이": BR_Z1 - (POST_SK_LEN - BOARD_T)}
     mingap = min(gaps.values())
-    rows.append(K.row("층 사이 틈 0.3 mm 이상(안 붙고 걸리지 않음)", mingap >= 0.3 - 1e-9, ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + " mm"))
+    rows.append(K.row("층 사이 틈 0.3 mm 이상(안 붙고 걸리지 않음)", mingap >= 0.3 - 1e-9, ", ".join(f"{k} {v:.1f} mm" for k, v in gaps.items())))
     engage = (PL_Z0 + PL_HOLE_D) - (Z_R1)
     rows.append(K.row("롤러 핀이 롤러가 홈 바닥까지 밀려 내려와도 판 구멍에 1.5 mm 이상 걸려 있음", PIN_Z1 - (Z_R0 - T_BACK) - PL_Z0 >= 1.5 - 1e-9 and engage > 0,
                       f"핀 끝은 뒤판에서 앞으로 {PIN_Z1:g} mm, 롤러가 {Z_R0 - T_BACK:g} mm 내려와도(핀 끝 {PIN_Z1 - (Z_R0 - T_BACK):g} mm) 구멍(앞으로 {PL_Z0:g}~{PL_Z0 + PL_HOLE_D:g} mm) 안에 {PIN_Z1 - (Z_R0 - T_BACK) - PL_Z0:.1f} mm 들어 있어요"))
     rows.append(K.row("큰 바퀴가 앞으로 빠지지 않음(작은 바퀴 판이 0.5 mm 위에서 막음, 꼬치는 2 mm)", PL_Z0 - Z_WT <= 0.6 and BLIND >= WSK_LEN - 2 - BOARD_T + 0.3,
-                      f"큰 바퀴 앞면(뒤판에서 앞으로 {Z_WT:g} mm) ↔ 작은 바퀴 판 뒷면({PL_Z0:g} mm). 바퀴 꼬치 앞끝 {WSK_LEN - 2 - BOARD_T:g} mm, 바퀴 속 구멍 깊이 {BLIND:g} mm"))
+                      f"큰 바퀴 앞면(뒤판에서 앞으로 {Z_WT:g} mm)과 작은 바퀴 판 뒷면({PL_Z0:g} mm) 사이. 바퀴 꼬치 앞끝 {WSK_LEN - 2 - BOARD_T:g} mm, 바퀴 속 구멍 깊이 {BLIND:g} mm"))
     # 같은 높이 겹침: 판 쓸림 반지름 ↔ 기둥·바닥
     sweep_r = max(math.hypot(x, y) for x, y in driver_plan().exterior.coords)
     post_gap = min(math.hypot(p[0] - O1[0], p[1] - O1[1]) for p in POSTS) - POST_R - sweep_r
     floor_gap = (O1[1] - sweep_r) - K.BASE_TOP
     wh_post = min(math.hypot(p[0] - O2[0], p[1] - O2[1]) for p in POSTS) - POST_R - R_W
     rows.append(K.row("작은 바퀴 판·큰 바퀴가 받침 기둥·바닥에 안 닿음(같은 높이 겹침 없음)", post_gap > 2 and floor_gap > 2 and wh_post > 2,
-                      f"판 쓸림 반지름 {sweep_r:.1f}: 기둥과 {post_gap:.1f} mm, 바닥판과 {floor_gap:.1f} mm. 큰 바퀴(반지름 {R_W:g}) ↔ 기둥 {wh_post:.1f} mm"))
+                      f"작은 바퀴 판이 도는 원의 반지름은 {sweep_r:.1f} mm 이고, 기둥까지 {post_gap:.1f} mm, 바닥판까지 {floor_gap:.1f} mm 떨어져 있어요. 큰 바퀴(반지름 {R_W:g} mm)와 기둥 사이는 {wh_post:.1f} mm 예요"))
     # 날개·손잡이
     reach = ARM_L + PAD_RC
     crank_bot = O1[1] - reach - K.BASE_TOP
     post_front = POST_SK_LEN - BOARD_T
     rows.append(K.row("손잡이가 맨 앞이고 어느 각도에서도 다른 부품에 안 닿음", CR_Z0 > BR_Z1 and CR_Z0 > post_front and crank_bot > 2 and O1[1] + reach < K.BOARD_Y[1] and ARM_L >= 18,
-                      f"날개 뒷면(앞으로 {CR_Z0:g} mm)이 받침 막대 앞면({BR_Z1:g} mm)·기둥 꼬치 앞끝({post_front:g} mm)보다 앞. 손잡이 꼬치는 축에서 {ARM_L:g} mm(18 이상), 날개가 도는 반지름 {reach:g} mm, 바닥과 {crank_bot:.1f} mm"))
+                      f"날개 뒷면(앞으로 {CR_Z0:g} mm)이 받침 막대 앞면({BR_Z1:g} mm)·기둥 꼬치 앞끝({post_front:g} mm)보다 앞. 손잡이 꼬치는 축에서 {ARM_L:g} mm(18 mm 이상), 날개가 도는 반지름 {reach:g} mm, 바닥과 {crank_bot:.1f} mm"))
     rows.append(K.row("꼬치 길이(5 mm 단위)와 뒤판 앞으로 내민 길이 60 mm 이내", all(s["len"] % 5 == 0 for s in SKEWERS) and CR_Z0 + HANDLE_LEN <= 60,
                       f"가장 먼 것: 손잡이 꼬치 앞끝이 뒤판 앞으로 {CR_Z0 + HANDLE_LEN:g} mm(날개 뒷면 {CR_Z0:g} + {HANDLE_LEN}), 큰 바퀴 꼬치 앞끝 {WSK_LEN - 2 - BOARD_T:g} mm, 기둥 꼬치 앞끝 {post_front:g} mm"))
     rows.append(K.row("큰 바퀴가 뒤판 안(가로·세로)", O2[0] - R_W > K.BOARD_X[0] and O2[0] + R_W < K.BOARD_X[1] and O2[1] + R_W < K.BOARD_Y[1] and O2[1] - R_W > K.BASE_TOP,
-                      f"큰 바퀴 y {O2[1] - R_W:g} ~ {O2[1] + R_W:g}, x ±{R_W:g}"))
+                      f"큰 바퀴(지름 {2 * R_W:g} mm)는 뒤판 안에 들어가요(바닥판 위 높이 {O2[1] - R_W:g} ~ {O2[1] + R_W:g} mm)"))
     return rows
 
 
@@ -628,7 +628,7 @@ def steps3d():
                       f"꼬치를 표대로 잘라요: {WSK_LEN} mm 1개, {POST_SK_LEN} mm 2개, {HANDLE_LEN} mm 1개예요.", add=[]),
             dict(text=f"{WSK_LEN} mm 꼬치를 뒤에서 K8 구멍에 꽂아요. 뒤끝이 2 mm 나오게 꾹 눌러요. 앞으로는 2 mm 나와요.",
                  add=[dict(kind="skewer", len=WSK_LEN, at=WHEEL_HOLE, solid=sk(O2[0], O2[1], -BOARD_T - 2.0, WSK_LEN - 2.0 - BOARD_T))]),
-            dict(text="큰 바퀴를 뒤판층(꼬치 구멍이 막힌 쪽)이 뒤판을 보게 K8 꼬치에 끼워요. 가볍게 돌아야 해요. 꼬치에 걸린 곳이 2 mm 뿐이라, 작은 바퀴를 끼울 때까지는 손으로 잡아 줘요.",
+            dict(text="큰 바퀴를 뒤쪽 층(꼬치 구멍이 막혀 있는 쪽)이 뒤판을 보게 K8 꼬치에 끼워요. 가볍게 돌아야 해요. 꼬치에 걸린 곳이 2 mm 뿐이라, 작은 바퀴를 끼울 때까지는 손으로 잡아 줘요.",
                  add=[dict(kind="print", file="027-wheel.stl", solid=wheel)]),
             dict(text=f"{POST_SK_LEN} mm 꼬치 2개를 H2, N2 구멍에 꽂아요. 뒤끝이 뒤판 뒷면과 같아지게 밀어 넣어요. 받침 막대 기둥이 낄 자리예요.",
                  add=[dict(kind="skewer", len=POST_SK_LEN, at=n, solid=sk(p[0], p[1], -BOARD_T, POST_SK_LEN - BOARD_T)) for n, p in zip(POST_NAMES, POSTS)]),

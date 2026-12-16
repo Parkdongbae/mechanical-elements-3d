@@ -426,16 +426,16 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <polyline points="130.4,376.0 135.4,368.0 141.2,360.5 147.6,353.6 154.5,347.2 162.0,341.4 170.0,336.4 178.3,332.0 187.0,328.4 196.0,325.6 205.2,323.5 214.6,322.3 224.0,321.9 233.4,322.3 242.8,323.5 252.0,325.6 261.0,328.4 269.7,332.0 278.1,336.4 286.0,341.4 293.5,347.2 300.4,353.6 306.8,360.5 312.6,368.0 317.6,376.0" class="arr" marker-end="url(#ar)"/>
 <text x="224.0" y="308.1" class="s" font-size="11" text-anchor="middle">시계 방향으로 돌려요</text>
 <line x1="789.8" y1="673.8" x2="789.8" y2="600.2" class="arr" marker-start="url(#ar)" marker-end="url(#ar)"/>
-<text x="799.0" y="625.5" class="s" font-size="11" text-anchor="start">손으로 밀어요</text>
-<text x="799.0" y="648.5" class="s" font-size="11" text-anchor="start">위아래 16 mm</text>
+<text x="799.0" y="664.6" class="s" font-size="11" text-anchor="start">손으로 밀어요</text>
+<text x="799.0" y="685.3" class="s" font-size="11" text-anchor="start">위아래 16 mm</text>
 <line x1="566.4" y1="414.9" x2="566.4" y2="354.9" class="arr" marker-start="url(#ar)" marker-end="url(#ar)"/>
 <line x1="985.6" y1="468.1" x2="985.6" y2="528.1" class="arr" marker-start="url(#ar)" marker-end="url(#ar)"/>
 <circle cx="159.6" cy="494.4" r="2.2" fill="#475569"/>
 <polyline points="159.6,494.4 76.8,577.2" class="lead"/>
 <text x="80.8" y="581.7" class="t" font-size="14" text-anchor="start">구동 풀리 D(손잡이)</text>
 <circle cx="748.4" cy="669.2" r="2.2" fill="#475569"/>
-<polyline points="748.4,669.2 803.6,706.0" class="lead"/>
-<text x="807.6" y="710.5" class="t" font-size="14" text-anchor="start">움직이는 풀리 P</text>
+<polyline points="748.4,669.2 803.6,719.8" class="lead"/>
+<text x="807.6" y="724.3" class="t" font-size="14" text-anchor="start">움직이는 풀리 P</text>
 <circle cx="568.7" cy="411.6" r="2.2" fill="#475569"/>
 <polyline points="568.7,411.6 527.6,522.0" class="lead"/>
 <text x="523.6" y="526.5" class="t" font-size="14" text-anchor="end">장력 풀리 A(2장)</text>
@@ -449,8 +449,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <polyline points="907.4,609.4 950.8,752.0" class="lead"/>
 <text x="946.8" y="756.5" class="t" font-size="14" text-anchor="end">추 C(동전 7개)</text>
 <circle cx="408.0" cy="343.0" r="2.2" fill="#475569"/>
-<polyline points="408.0,343.0 343.6,246.0" class="lead"/>
-<text x="339.6" y="250.5" class="t" font-size="14" text-anchor="end">고무줄</text>
+<polyline points="408.0,343.0 343.6,310.4" class="lead"/>
+<text x="339.6" y="314.9" class="t" font-size="14" text-anchor="end">고무줄</text>
 <circle cx="753.0" cy="128.4" r="2.2" fill="#475569"/>
 <polyline points="753.0,128.4 739.2,98.8" class="lead"/>
 <text x="743.2" y="103.3" class="t" font-size="14" text-anchor="start">끈</text>

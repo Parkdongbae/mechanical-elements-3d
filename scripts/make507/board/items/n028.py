@@ -266,14 +266,14 @@ GUIDE = dict(
     ],
     simplify=[
         "원판을 3D 모델보다 조금 키웠어요(지름 42 → 56 mm, 바퀴 반지름 7.5 → 10 mm). 바퀴 반지름 : 원판 반지름은 0.36 으로 3D 모델(0.357)과 같아요. "
-        "바퀴 자리 범위는 원판 가운데에서 양쪽으로 20 mm 씩이에요(3D 모델은 −9 ~ +16 mm). 사람이 손으로 맞춰 보기 쉽게 넓혔어요.",
+        "바퀴가 놓이는 위치 범위는 원판 가운데에서 양쪽으로 20 mm 씩이에요(3D 모델은 −9 ~ +16 mm). 사람이 손으로 맞춰 보기 쉽게 넓혔어요.",
         "3D 모델은 원판의 수직 축이 아래로 길게 내려가지만, 여기서는 바닥판 구멍(바닥 K3)에 세운 꼬치와 허브로 줄였어요. 원판 높이는 바닥판에서 48 mm 예요.",
         "3D 모델의 바퀴는 축과 함께 돌고 축 양 끝의 받침 둘이 받쳐요. 여기서는 바퀴가 가로 꼬치를 헐겁게 돌고(바퀴만 돌아요), 꼬치는 두 출력 기둥의 홈에 얹혀 바퀴의 무게로 원판을 눌러요. "
         "꼬치가 홈 안에서 위아래로 조금 움직여 원판이 살짝 울퉁불퉁해도 바퀴가 닿아 있어요.",
         "3D 모델의 원판에 씌운 고무는 생략하고, 대신 바퀴 테에 가는 고무줄(타이어)을 감았어요. 출력한 원판 면이 매끈해서 고무가 닿으면 마찰이 커져요.",
         "3D 모델의 원판 가운데 아래 받침(브래킷)은 생략했어요. 원판은 허브가 꼬치 둘레를 돌며 바닥 고리 위에 얹혀요.",
         "원판 손잡이는 원판 밑에 매달린 꼬치(축에서 20 mm)예요. 위에 세우면 가로 꼬치에 부딪히기 때문이에요. 3D 모델에는 손잡이가 없어요.",
-        "바퀴 자리 표시 줄은 반지름 10 mm·20 mm 두 개를 얕게 새겼어요(왼쪽 반대쪽도 같은 줄이에요). 3D 모델에서 바퀴 자리가 천천히 오가는 움직임은 손으로 바퀴를 밀어 만들어요.",
+        "바퀴 위치 표시 줄은 반지름 10 mm·20 mm 두 개를 얕게 새겼어요(왼쪽 반대쪽도 같은 줄이에요). 3D 모델에서 바퀴 위치가 천천히 오가는 움직임은 손으로 바퀴를 밀어 만들어요.",
     ],
     note="원판·바퀴·기둥은 모두 받침(서포트) 없이 위 자세로 뽑아요. 채움 20% 이상, 벽 3겹 이상. 원판 윗면은 아주 매끈하게(첫 층 온도·속도를 낮춰서) 뽑아야 잘 구르고, "
          "윗면의 얕은 줄(0.4 mm)이 첫 층에 흐려지면 더 깊게(0.6 mm) 다시 뽑아요. 바퀴가 꼬치 위에서 빡빡하면 구멍을 사포 봉으로 살짝 다듬어요. "
@@ -384,16 +384,16 @@ def draw_assembly():
     f.text(XD + 24, -ZD + 24.0, "원판 돌림", "s", "start")
     f.label(HX, -HZ, 66, -ZD - 12, "손잡이 꼬치 끝(파란 점선 = 손잡이가 도는 길)", anchor="start")
     f.label(R_D - 2, -ZD + 12, 66, -ZD + 2, "원판 윗면의 줄(갈색 점선 = 반지름 10, 20 mm)", anchor="start")
-    # ── 오른쪽: 바퀴 자리와 속도 ──
+    # ── 오른쪽: 바퀴 위치와 속도 ──
     x0 = 640
-    f.text(x0, 478, "바퀴 자리 (원판 가운데에서 오른쪽으로 잰 거리, mm)", "t", "start", px=True)
-    lines = [f"자리 +20 mm → 원판 한 바퀴에 바퀴 {20 / R_T:.1f}바퀴(빨라요)",
-             f"자리 +10 mm → 바퀴 {10 / R_T:.1f}바퀴(같은 빠르기)",
-             f"자리 +5 mm → 바퀴 {5 / R_T:.1f}바퀴(느려요)",
-             "자리 0 (원판 가운데 위) → 바퀴 멈춤",
-             f"자리 −10 mm → 바퀴 {abs(-10 / R_T):.1f}바퀴, 반대로 돌아요",
-             f"(바퀴 수 = 자리 값 ÷ 바퀴 반지름 {R_T:g} mm)",
-             "(위 그림의 +20·+10·−10 = 바퀴 자리)",
+    f.text(x0, 478, "바퀴 위치 (원판 가운데에서 오른쪽으로 잰 거리, mm)", "t", "start", px=True)
+    lines = [f"위치 +20 mm → 원판 한 바퀴에 바퀴 {20 / R_T:.1f}바퀴(빨라요)",
+             f"위치 +10 mm → 바퀴 {10 / R_T:.1f}바퀴(같은 빠르기)",
+             f"위치 +5 mm → 바퀴 {5 / R_T:.1f}바퀴(느려요)",
+             "위치 0 (원판 가운데 위) → 바퀴 멈춤",
+             f"위치 −10 mm → 바퀴 {abs(-10 / R_T):.1f}바퀴, 반대로 돌아요",
+             f"(바퀴 수 = 위치 값 ÷ 바퀴 반지름 {R_T:g} mm)",
+             "(위 그림의 +20·+10·−10 = 바퀴 위치)",
              "사서 쓰는 것: 가는 고무줄 1개(둘레 40~50 mm)",
              "꼬치 자르기",
              f"  {SK_DISC} mm × 1 원판 축({HOLE_DISC})", f"  {HANDLE_LEN} mm × 1 손잡이", f"  {SK_AX} mm × 1 바퀴 꼬치",
@@ -520,7 +520,7 @@ def draw_steps():
              new=[wheel, axle], old=[disc, pil_all, hand], sk_old=[(XD, ZD)]),
         dict(cap="꼬치 양 끝을 기둥 홈에 내려놓고, 양 끝 바깥에 2 mm 고리를 밀어 넣어요.",
              new=rings, old=[disc, pil_all, wheel, axle, hand], sk_old=[(XD, ZD)]),
-        dict(cap="손잡이를 위에서 볼 때 시계 반대 방향으로 돌려요. 바퀴를 꼬치 위에서 밀어 자리를 바꿔 보아요.",
+        dict(cap="손잡이를 위에서 볼 때 시계 반대 방향으로 돌려요. 바퀴를 꼬치 위에서 밀어 위치를 바꿔 보아요.",
              new=[], old=[disc, pil_all, wheel, axle, hand] + rings, sk_old=[(XD, ZD)], spin=True),
     ]
     return _step_sheet("028-steps.svg", "028 브러시 휠 — 만드는 순서(위에서 본 모습, 뒤판이 위)", steps)
@@ -601,10 +601,10 @@ def check():
     ok1 = (abs(r_meas - R_T) < 1e-6 and abs(ratios[20.0] - 2.0) < 1e-6 and abs(ratios[10.0] - 1.0) < 1e-6 and ratios[0.0] == 0.0
            and ratios[-10.0] < 0 and abs(ratios[-10.0] + 1.0) < 1e-6)
     model_r = 0.15 * 50
-    rows.append(K.row("바퀴 자리별 속도 비(3D 모델과 같은 식)", ok1,
-                      f"굴러 닿는 반지름 {r_meas:.2f} mm. 원판이 한 바퀴 돌 때 바퀴가 도는 수 = 자리 ÷ {r_meas:.1f} → 자리 +20 mm : {ratios[20.0]:.2f}, +10 mm : {ratios[10.0]:.2f}, "
+    rows.append(K.row("바퀴 위치별 속도 비(3D 모델과 같은 식)", ok1,
+                      f"굴러 닿는 반지름 {r_meas:.2f} mm. 원판이 한 바퀴 돌 때 바퀴가 도는 수 = 바퀴 위치 ÷ {r_meas:.1f} mm(위치 = 원판 가운데에서 떨어진 거리, 반대쪽은 −). 위치 +20 mm : {ratios[20.0]:.2f}, +10 mm : {ratios[10.0]:.2f}, "
                       f"+5 mm : {ratios[5.0]:.2f}, 0 : {ratios[0.0]:.2f}(멈춤), −10 mm : {ratios[-10.0]:.2f}(반대로). "
-                      f"3D 모델은 자리 ÷ {model_r:.1f} mm(−1.2 ~ 2.13)이고 여기는 −2 ~ 2"))
+                      f"3D 모델은 바퀴가 놓이는 위치를 바퀴 반지름 {model_r:.1f} mm 로 나눈 값이 −1.2 ~ 2.13 이고, 여기는 −2 ~ 2 예요"))
     # 2. 헛돌지 않음
     m_w = vol(wh) * RHO_PLA * FILL + 0.15          # 바퀴(+타이어 고무줄 0.15 g)
     m_a = math.pi * (K.SKEWER_D / 2) ** 2 * SK_AX * RHO_BAM + 2 * vol(axle_rings()[0]) * RHO_PLA * FILL   # 꼬치+고리: 바퀴 구멍 아래에 얹힘
@@ -614,16 +614,16 @@ def check():
     f_avail = MU_T * N
     f_need = MU_B * Wa * r_ax / (R_T - MU_B * r_ax)
     rows.append(K.row("마찰로 헛돌지 않음", f_avail >= 3.0 * f_need,
-                      f"바퀴 무게 {m_w:.1f} g 이 원판을 눌러요. 고무줄이 원판에 미끄러지지 않고 끌어 줄 수 있는 힘은 {f_avail / G * 1e3:.2f} g 무게쯤이에요(미끄러운 정도를 {MU_T} 로 낮게 잡음). "
-                      f"가로 꼬치(+고리) {m_a:.1f} g 이 바퀴 구멍에 얹혀 바퀴를 늦추는 힘은 {f_need / G * 1e3:.2f} g 무게쯤(꼬치와 구멍의 미끄러운 정도 {MU_B}) → 여유 {f_avail / f_need:.1f}배(3배 이상). "
-                      f"바퀴가 원판 가운데 가까이(자리 값이 작을 때)에서도 닿는 점의 속도가 작을 뿐 끌려가요"))
+                      f"바퀴 무게 {m_w:.1f} g 이 원판을 눌러요. 고무줄이 원판에 미끄러지지 않고 끌어 줄 수 있는 힘은 {f_avail / G * 1e3:.2f} g 무게쯤이에요(마찰이 얼마나 센지 나타내는 수(마찰계수)를 {MU_T} 로 낮게 잡음). "
+                      f"가로 꼬치(+고리) {m_a:.1f} g 이 바퀴 구멍에 얹혀 바퀴를 늦추는 힘은 {f_need / G * 1e3:.2f} g 무게쯤(꼬치와 구멍의 마찰계수 {MU_B}). 여유가 {f_avail / f_need:.1f}배예요(3배 이상). "
+                      f"바퀴가 원판 가운데 가까이에 있어도 닿는 점의 속도가 작을 뿐 끌려가요"))
     # 3. 바퀴 자리 범위
     x_rim_out = RHO_LIM + (RIM_W - W_TIRE)
     x_rim_in = -RHO_LIM - W_TIRE
     x_hub_out = RHO_LIM + (W_WHEEL - W_TIRE)
     pil_in = PIL_XS[1] - PIL_U / 2
     rows.append(K.row("바퀴가 원판·기둥 안에서 움직임", x_rim_out <= R_D - 2.0 and -x_rim_in <= R_D - 2.0 and x_hub_out <= pil_in - 2.0 and (PIL_XS[0] + PIL_U / 2) <= x_rim_in - 2.0,
-                      f"자리 −{RHO_LIM:g} ~ +{RHO_LIM:g} mm 에서 바퀴 테가 원판 가장자리({R_D:g})에서 2 mm 이상 안쪽({x_rim_out:.1f}·{-x_rim_in:.1f}), "
+                      f"바퀴 위치가 −{RHO_LIM:g} ~ +{RHO_LIM:g} mm 일 때 바퀴 테가 원판 가장자리({R_D:g})에서 2 mm 이상 안쪽({x_rim_out:.1f}·{-x_rim_in:.1f}), "
                       f"허브 끝 {x_hub_out:.1f} mm 는 기둥 안쪽 면 {pil_in:g} mm 에서 {pil_in - x_hub_out:.1f} mm 떨어져 있어요"))
     # 4. 닿음·울퉁불퉁
     clear = (Y_WHEEL - R_B) - Y_TOP
@@ -646,50 +646,50 @@ def check():
         wm = wheels[rho]
         for nm, s in S.items():
             if nm in ("axle",):
-                upd(vol(wm ^ s), f"바퀴(자리 {rho:g})↔{LBL.get(nm, nm)}")
+                upd(vol(wm ^ s), f"바퀴(위치 {rho:g})와 {LBL.get(nm, nm)}")
             elif nm in ("board", "base", "pilL", "pilR", "dskew", "dring") or nm.startswith("axring"):
-                upd(vol(wm ^ s), f"바퀴(자리 {rho:g})↔{LBL.get(nm, nm)}")
-                upd(vol(tires[rho] ^ s), f"타이어(자리 {rho:g})↔{LBL.get(nm, nm)}")
-        upd(vol(tires[rho] ^ S["axle"]), f"타이어(자리 {rho:g})↔가로 꼬치")
+                upd(vol(wm ^ s), f"바퀴(위치 {rho:g})와 {LBL.get(nm, nm)}")
+                upd(vol(tires[rho] ^ s), f"타이어(위치 {rho:g})와 {LBL.get(nm, nm)}")
+        upd(vol(tires[rho] ^ S["axle"]), f"타이어(위치 {rho:g})와 가로 꼬치")
     for th in range(0, 360, 30):
         d = disc_asm(th)
         hs = handle_skewer(th)
         for nm, s in S.items():
             if nm == "dring":
                 continue
-            upd(vol(d ^ s), f"원판 {th}°↔{LBL.get(nm, nm)}")
-            upd(vol(hs ^ s), f"손잡이 꼬치 {th}°↔{LBL.get(nm, nm)}")
-        upd(vol(d ^ S["dring"]), f"원판 {th}°↔고리")
+            upd(vol(d ^ s), f"원판 {th}°와 {LBL.get(nm, nm)}")
+            upd(vol(hs ^ s), f"손잡이 꼬치 {th}°와 {LBL.get(nm, nm)}")
+        upd(vol(d ^ S["dring"]), f"원판 {th}°와 고리")
         for rho in RHOS:
-            upd(vol(d ^ wheels[rho]), f"원판 {th}°↔바퀴(자리 {rho:g})")
-            upd(vol(d ^ tires[rho]), f"원판 {th}°↔타이어(자리 {rho:g})")
-            upd(vol(hs ^ wheels[rho]), f"손잡이 꼬치 {th}°↔바퀴(자리 {rho:g})")
-    rows.append(K.row("부품 겹침 0 (원판·손잡이 12자세 × 바퀴 5자리)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
+            upd(vol(d ^ wheels[rho]), f"원판 {th}°와 바퀴(위치 {rho:g})")
+            upd(vol(d ^ tires[rho]), f"원판 {th}°와 타이어(위치 {rho:g})")
+            upd(vol(hs ^ wheels[rho]), f"손잡이 꼬치 {th}°와 바퀴(위치 {rho:g})")
+    rows.append(K.row("부품 겹침 0 (원판·손잡이를 12가지 각도로 돌리고, 바퀴를 5곳에 놓고)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³" + (f"({where})" if worst >= 0.5 else "")))
     # 6. 손잡이
     reach = RH + K.SKEWER_D / 2
     z_front, z_back = ZD + reach, ZD - reach
     knob_free = HANDLE_Y0 - BASE_TOP
     rows.append(K.row("손잡이", RH >= 18.0 and z_front <= 60.0 and z_back >= 3.0 and reach < PIL_XS[1] - PIL_U / 2 - 8.0 and knob_free >= 3.0
                       and HANDLE_Y1 - HANDLE_Y0 == HANDLE_LEN and (Y_UNDER - BOSS_H) - HANDLE_Y0 >= 15.0,
-                      f"손잡이 꼬치가 축에서 {RH:g} mm(18 mm 이상). 돌 때 뒤판 앞면에서 {z_back:.1f} ~ {z_front:.1f} mm(60 이하·뒤판과 3 mm 이상), "
+                      f"손잡이 꼬치가 축에서 {RH:g} mm(18 mm 이상). 돌 때 뒤판 앞면에서 {z_back:.1f} ~ {z_front:.1f} mm(60 mm 이하, 뒤판과 3 mm 이상), "
                       f"기둥 안쪽 면({PIL_XS[1] - PIL_U / 2:g})과 {PIL_XS[1] - PIL_U / 2 - reach:.1f} mm 떨어져 지나가요. 돌기 아래로 {(Y_UNDER - BOSS_H) - HANDLE_Y0:g} mm 매달려 잡기 쉽고 바닥판과 {knob_free:g} mm 뜨고, "
                       f"가로 꼬치는 손잡이가 닿는 높이보다 위({Y_AX:.1f})에 있어요"))
     # 7. 꼬치·외팔
     over = SK_DISC - BASE_TOP
-    rows.append(K.row("꼬치 길이·외팔", over <= 40.0 and Y_UNDER <= SK_DISC <= (Y_TOP - BORE_TOP) and SK_PIL == TAB_T + BASE_TOP + 1
+    rows.append(K.row("꼬치 길이·바닥판 위로 나온 길이(외팔)", over <= 40.0 and Y_UNDER <= SK_DISC <= (Y_TOP - BORE_TOP) and SK_PIL == TAB_T + BASE_TOP + 1
                       and abs(SK_AX - 2 * AX_X) < 1e-9 and (PIL_XS[1] + PIL_U / 2 + RING_AX_GAP + RING_T) <= AX_X - 0.5,
-                      f"원판 축 꼬치 {SK_DISC} mm: 바닥판 위로 {over} mm(40 이하), 끝은 원판 윗면 {Y_TOP:g} 아래 {Y_TOP - SK_DISC:g} mm(막힌 구멍 천장 {BORE_TOP:g} mm 안). "
+                      f"원판 축 꼬치 {SK_DISC} mm: 바닥판 위로 {over} mm(40 mm 이하), 끝은 원판 윗면 {Y_TOP:g} 아래 {Y_TOP - SK_DISC:g} mm(막힌 구멍 천장 {BORE_TOP:g} mm 안). "
                       f"기둥 꼬치 {SK_PIL} mm = 판 {TAB_T:g} + 바닥판 {BASE_TOP:g} + 1. 가로 꼬치 {SK_AX} mm: 끝이 고리 바깥 {AX_X - (PIL_XS[1] + PIL_U / 2 + RING_AX_GAP + RING_T):.1f} mm 나와요"))
     # 8. 높이 쌓기
-    rows.append(K.row("높이(y) 쌓기", RING_Y[1] <= HUB_BOT < Y_UNDER < Y_TOP and Y_AX - K.SKEWER_D / 2 - Y_SLOT0 >= 1.5 and PIL_TOP - (Y_AX + K.SKEWER_D / 2) >= 2.0 and abs(Y_UNDER - BOSS_H - (HANDLE_Y1 - HOLE_DEPTH)) < 1e-9,
-                      f"고리 {RING_Y[0]:g}~{RING_Y[1]:g} → 허브 아래 끝 {HUB_BOT:g} → 원판 밑면 {Y_UNDER:g}, 윗면 {Y_TOP:g}. 가로 꼬치 가운데 {Y_AX:.2f}: 아래 끝이 홈 바닥({Y_SLOT0:g})에서 "
+    rows.append(K.row("높이 쌓기", RING_Y[1] <= HUB_BOT < Y_UNDER < Y_TOP and Y_AX - K.SKEWER_D / 2 - Y_SLOT0 >= 1.5 and PIL_TOP - (Y_AX + K.SKEWER_D / 2) >= 2.0 and abs(Y_UNDER - BOSS_H - (HANDLE_Y1 - HOLE_DEPTH)) < 1e-9,
+                      f"높이는 바닥판 맨 아래에서 잰 값(mm)이고 바닥판 윗면은 {BASE_TOP:g} 이에요. 고리 {RING_Y[0]:g}~{RING_Y[1]:g}, 허브 아래 끝 {HUB_BOT:g}, 원판 밑면 {Y_UNDER:g}, 윗면 {Y_TOP:g}. 가로 꼬치 가운데 {Y_AX:.2f}: 아래 끝이 홈 바닥({Y_SLOT0:g})에서 "
                       f"{Y_AX - K.SKEWER_D / 2 - Y_SLOT0:.1f} mm 떠 있고(바퀴가 원판에 얹히게), 위로는 기둥 윗면({PIL_TOP:g})까지 {PIL_TOP - Y_AX - K.SKEWER_D / 2:.1f} mm 남아요"))
     # 9. 축 자리(바닥판 구멍)
     holes_ok = (K.hole(HOLE_DISC) == (0.0, 20.0) and (XD, ZD) == (0.0, 35.0)
                 and all(K.hole(h)[0] in PIL_XS for h in HOLE_PIL) and PIL_HZ == (25.0, 45.0)
                 and PIL_XS[1] - PIL_U / 2 - R_D >= 5.0)
     rows.append(K.row("축 자리가 바닥판 구멍 위", holes_ok,
-                      f"원판 축 {HOLE_DISC}(x {XD:g}, 앞뒤 {ZD:g} = 무대 {ZD0:g} + {Z_ST2ASM:g}), 기둥 {HOLE_PIL[0]}·{HOLE_PIL[1]} / {HOLE_PIL[2]}·{HOLE_PIL[3]}(x ±{PIL_XS[1]:g}). "
+                      f"원판 축은 바닥판의 {HOLE_DISC} 구멍 바로 위(가운데)에 있고, 뒤판 앞면에서 앞으로 {ZD:g} mm 예요. 기둥은 {HOLE_PIL[0]}·{HOLE_PIL[1]} 와 {HOLE_PIL[2]}·{HOLE_PIL[3]} 구멍에 꽂고, 가운데에서 좌우로 {PIL_XS[1]:g} mm 떨어져 있어요. "
                       f"원판 가장자리({R_D:g})와 기둥 안쪽 면({PIL_XS[1] - PIL_U / 2:g}) {PIL_XS[1] - PIL_U / 2 - R_D:g} mm 떨어짐, 원판 뒤 가장자리와 뒤판 {ZD - R_D:g} mm"))
     # 10. 살 두께
     walls = dict(원판_두께=D_T - ENG_D, 원판_허브벽=HUB_R - K.TURN_D / 2, 원판_구멍천장=BORE_TOP, 원판_돌기벽=BOSS_R - K.FIT_D / 2,
@@ -699,7 +699,7 @@ def check():
     # 바퀴 림벽끝은 홈 안쪽 턱이라 얇아도 되는 곳(1 mm)이라 제외
     check_walls = {k: v for k, v in walls.items() if k != "바퀴_림벽끝"}
     wmin = min(check_walls.values())
-    wname = min(check_walls, key=check_walls.get)
+    wname = min(check_walls, key=check_walls.get).replace("손잡이구멍", "손잡이 구멍").replace("구멍천장", "구멍 천장").replace("_", " ")
     pw = K.min_wall(box(-TAB_U / 2, -TAB_V / 2, TAB_U / 2, TAB_V / 2).difference(unary_union([K.fit_hole(0.0, s * TAB_HV) for s in (-1, 1)])))
     rows.append(K.row("살 두께 2 mm 이상", wmin >= K.MIN_WALL - 1e-9 and (pw is None or pw >= 2.0),
                       f"가장 얇은 곳 {wmin:.2f} mm({wname}). 원판 두께 {D_T:g}(줄 깊이 {ENG_D:g}), 허브 벽 {HUB_R - K.TURN_D / 2:.2f}, 바퀴 허브 벽 {R_HUB - K.TURN_D / 2:.2f}, "

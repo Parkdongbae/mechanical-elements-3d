@@ -293,7 +293,7 @@ GUIDE = dict(
     simplify=[
         f"축 사이를 3D 모델의 {MODEL_C:g} mm 에서 {C:g} mm 로 늘려 구멍 {HOLE_1}·{HOLE_2} 에 맞췄어요. 기어도 같은 비율로 조금 커졌어요. "
         f"모양의 비율은 그대로라 속도비 범위(약 {RATIO_MIN:.2f} ~ {RATIO_MAX:.2f}배)는 모델과 같아요.",
-        f"왼쪽 축은 모델 자리에서 왼쪽으로 {MODEL_O1[0] - O1[0]:g} mm, 위로 {O1[1] - MODEL_O1[1]:g} mm, "
+        f"왼쪽 축은 모델 위치에서 왼쪽으로 {MODEL_O1[0] - O1[0]:g} mm, 위로 {O1[1] - MODEL_O1[1]:g} mm, "
         f"오른쪽 축은 왼쪽으로 {MODEL_O2[0] - O2[0]:g} mm, 위로 {O2[1] - MODEL_O2[1]:g} mm 옮겼어요.",
         f"톱니 수를 {MODEL_TEETH}개에서 {TEETH}개로 바꿨어요. {TEETH}개면 모서리 끝에 톱니 사이 홈, 변 가운데에 톱니가 와서 "
         "두 기어를 같은 모양 하나로 뽑을 수 있어요(40개면 두 기어 모양이 서로 달라야 해요).",
@@ -564,7 +564,7 @@ def check():
     rows = []
     n1, n2 = K.name_of(*O1), K.name_of(*O2)
     rows.append(K.row("축 자리가 뒤판 구멍 위, 축 사이가 격자(10 mm)의 배수", n1 == HOLE_1 and n2 == HOLE_2 and abs(C % K.PITCH) < 1e-9,
-                      f"왼쪽 축 {n1}(가로 {O1[0]:g}, 높이 {O1[1]:g}), 오른쪽 축 {n2}(가로 {O2[0]:g}, 높이 {O2[1]:g}), 축 사이 {C:g} mm (모델 {MODEL_C:g} mm 의 {C / MODEL_C:.3f}배)"))
+                      f"왼쪽 축은 뒤판 {n1} 구멍, 오른쪽 축은 {n2} 구멍 위에 있어요. 축 사이는 {C:g} mm (3D 모델 {MODEL_C:g} mm 의 {C / MODEL_C:.3f}배)"))
     # 피치 곡선과 구름 조건
     sum_err, arc_err = 0.0, 0.0
     ths = np.linspace(0, 2 * math.pi, 3601)
@@ -583,19 +583,19 @@ def check():
         return (np.interp(a1 - 2 * math.pi * k1, ang, seg) + seg[-1] * k1) - (np.interp(a0 - 2 * math.pi * k0, ang, seg) + seg[-1] * k0)
     for t, f_ in list(zip(ths, Fs))[::60]:
         arc_err = max(arc_err, abs(arc(0, t) - arc(math.pi / 4, math.pi / 4 + f_)))
-    rows.append(K.row("구르는 조건: 두 반지름 합 = 축 사이, 굴러간 호 길이가 같음(한 바퀴)", sum_err < 0.01 and arc_err < 0.05 and abs(Fs[-1] - 2 * math.pi) < 1e-3,
+    rows.append(K.row("구르는 조건: 맞닿는 두 곳의 반지름을 더하면 축 사이와 같고, 굴러간 곡선의 길이(호 길이)가 같음(한 바퀴)", sum_err < 0.01 and arc_err < 0.05 and abs(Fs[-1] - 2 * math.pi) < 1e-3,
                       f"맞닿는 두 반지름의 합과 {C:g} mm 의 차 최대 {sum_err:.4f} mm, 굴러간 길이 차 최대 {arc_err:.4f} mm, 왼쪽 기어 한 바퀴에 오른쪽 기어 {Fs[-1] / (2 * math.pi):.4f} 바퀴. "
-                      f"반지름 {R_MIN:.2f} ~ {R_MAX:.2f}"))
+                      f"반지름은 {R_MIN:.2f} ~ {R_MAX:.2f} mm"))
     # 속도비
     dF = np.diff(Fs) / np.diff(ths)
     rmin, rmax = float(dF.min()), float(dF.max())
     peaks = sum(1 for i in range(len(dF)) if dF[i] > dF[i - 1] and dF[i] >= dF[(i + 1) % len(dF)])
     vall = sum(1 for i in range(len(dF)) if dF[i] < dF[i - 1] and dF[i] <= dF[(i + 1) % len(dF)])
-    rows.append(K.row("속도비(종동/구동)가 한 바퀴에 네 번 빨라졌다 느려짐, 범위가 설계표(0.8435 ~ 1.1855)와 같음",
+    rows.append(K.row("속도비(오른쪽 기어가 돈 각 ÷ 왼쪽 기어가 돈 각)가 한 바퀴에 네 번 빨라졌다 느려짐, 범위가 3D 모델 값(0.8435 ~ 1.1855)과 같음",
                       peaks == 4 and vall == 4 and abs(rmin - 0.8435) < 0.002 and abs(rmax - 1.1855) < 0.002,
                       f"속도비 {rmin:.4f} ~ {rmax:.4f}(평균 {(Fs[-1] - Fs[0]) / (2 * math.pi):.3f}), 가장 빠름 {peaks}번·가장 느림 {vall}번 / 한 바퀴. "
-                      f"설계표 계산값 {RATIO_MIN:.4f}, {RATIO_MAX:.4f}"))
-    errs = []                                                    # 설계표 「검증 후 수정」의 닫힌 식과 맞대기
+                      f"3D 모델 쪽 계산값은 {RATIO_MIN:.4f} ~ {RATIO_MAX:.4f} 예요"))
+    errs = []                                                    # 3D 모델 설계 계산식과 맞대기
     for t in np.linspace(-G0 + 1e-4, G0 - 1e-4, 41):            # 모서리 ↔ 변: θ = G(ψ), F = ψ
         lo_, hi_ = 0.0, PSI0
         for _ in range(60):
@@ -606,16 +606,16 @@ def check():
                 hi_ = mid
         psi_ = math.copysign((lo_ + hi_) / 2, t)
         errs.append(abs(F(t) - psi_))
-    rows.append(K.row("오른쪽(종동) 기어가 돈 각이 설계표의 계산식과 같음", max(errs) < 2e-3,
-                      f"모서리가 변을 미는 동안(왼쪽 기어 ±{math.degrees(G0):.2f}°) 41 자리에서 최대 차 {math.degrees(max(errs)):.4f}°"))
+    rows.append(K.row("오른쪽 기어가 돈 각이 3D 모델 설계 계산식과 같음", max(errs) < 2e-3,
+                      f"모서리가 변을 미는 동안(왼쪽 기어가 ±{math.degrees(G0):.2f}° 돌 때) 41곳에서 쟀더니 가장 큰 차이가 {math.degrees(max(errs)):.4f}°"))
     # 맞물림
     ov, gap = _mesh_scan()
-    rows.append(K.row("한 바퀴(720 자세) 두 기어 단면이 겹치지 않음", ov < 1e-4 and gap >= 0.15,
+    rows.append(K.row("한 바퀴(720곳에서 확인) 두 기어 단면이 겹치지 않음", ov < 1e-4 and gap >= 0.15,
                       f"겹친 넓이 최대 {ov:.5f} mm², 가장 가까운 거리 {gap:.3f} mm"))
     play = 2 * BORE_CLR                                          # 두 기어가 기둥에서 한쪽씩 놀 수 있는 양을 더한 것
     ov3, gap3 = _mesh_scan(-play, 720)
     ov4, gap4 = _mesh_scan(play, 360)
-    rows.append(K.row(f"기둥 틈으로 축 사이가 바뀌어도 걸리지 않음(−{play:g} mm, +{play:g} mm, 두 기어가 한쪽 {BORE_CLR:g} 씩 놀 때)", ov3 < 1e-4 and ov4 < 1e-4 and gap3 >= 0.02,
+    rows.append(K.row(f"기둥 틈으로 축 사이가 바뀌어도 걸리지 않음(−{play:g} mm, +{play:g} mm, 두 기어가 한쪽 {BORE_CLR:g} mm 씩 놀 때)", ov3 < 1e-4 and ov4 < 1e-4 and gap3 >= 0.02,
                       f"−{play:g}: 겹침 {ov3:.5f} mm²(가장 가까운 거리 {gap3:.3f}), +{play:g}: 겹침 {ov4:.5f} mm²(거리 {gap4:.3f}). "
                       "톱니가 미는 힘은 두 기어를 벌리는 쪽이라 축 사이는 늘어나는 쪽으로 쏠려요"))
     bl = [_backlash(2 * math.pi * (i + 0.21) / 48) for i in range(48)]
@@ -623,30 +623,31 @@ def check():
     bl4 = [v for i in range(16) for v in _backlash(2 * math.pi * (i + 0.21) / 16, play)]
     bl3 = [v for i in range(16) for v in _backlash(2 * math.pi * (i + 0.21) / 16, -play)]
     avg = sum(side) / len(side)
-    rows.append(K.row(f"톱니 틈(한쪽): 가장 좁을 때 0.25 이상, 평균 0.25 ~ 0.40, 가장 넓을 때 0.45 이하, 늘 물려 있음(48 자세, 축 사이 ±{play:g})",
+    rows.append(K.row(f"톱니 틈(한쪽): 가장 좁을 때 0.25 mm 이상, 평균 0.25 ~ 0.40 mm, 가장 넓을 때 0.45 mm 이하, 늘 물려 있음(48곳에서 확인, 축 사이 ±{play:g} mm)",
                       min(side) >= 0.25 and 0.25 <= avg <= 0.40 and max(side) <= 0.45 and max(bl4) < 1.0 and min(bl3) > 0.0,
-                      f"피치 곡선 위 한쪽 틈 {min(side):.3f} ~ {max(side):.3f} mm(평균 {avg:.3f}, 모서리와 변이 바뀌는 곳에서 조금 넓어져요). "
+                      f"톱니 가운데를 지나는 기준 곡선(피치 곡선) 위에서 잰 한쪽 틈 {min(side):.3f} ~ {max(side):.3f} mm(평균 {avg:.3f}, 모서리와 변이 바뀌는 곳에서 조금 넓어져요). "
                       f"축 사이 +{play:g} mm 에서도 {max(bl4):.2f} mm 안에서 물리고(헛돌지 않아요), −{play:g} mm 에서도 틈이 {min(bl3):.3f} mm 남아요"))
     # 톱니 두께
     band_tip = teeth_plan().difference(curve(ADD - 0.3))
     tips = [p for p in K.D.polys(band_tip)]
     tip_w = min(p.area / 0.3 for p in tips if p.area > 0.01)
     rows.append(K.row("톱니 끝이 뾰족하지 않음(이끝 근처 너비)", tip_w >= 1.0 and len(tips) == TEETH,
-                      f"이끝 0.3 mm 띠의 톱니 너비 최소 {tip_w:.2f} mm, 톱니 {len(tips)}개, 모듈 {M:.3f}"))
+                      f"이끝 0.3 mm 띠의 톱니 너비 최소 {tip_w:.2f} mm, 톱니 {len(tips)}개, 모듈(톱니 크기를 나타내는 수) {M:.3f}"))
     # 살 두께
     body = gear_plan(True).intersection(curve(-DED - 0.2))
     w_body = K.min_wall(body)
     walls = dict(허브=HUB_R - BORE_D / 2, 손잡이_구멍둘레=PAD_R - K.FIT_D / 2, 기둥=(POST_D - K.FIT_D) / 2,
                  와셔=WASH_R - K.FIT_D / 2, 받침판=PL_R - K.FIT_D / 2, 바퀴살=SPOKE_W)
     wn = min(walls, key=walls.get)
+    _wk = dict(허브="허브(가운데 굵은 부분)")
     rows.append(K.row("살 두께 2 mm 이상(기어 몸·테·바퀴살·기둥·와셔)", w_body >= 2.0 and walls[wn] >= 2.0 and len(K.D.polys(gear_plan(True))) == 1,
-                      f"기어 몸(창·구멍 둘레) {w_body:.2f} mm, 가장 얇은 곳 {walls[wn]:.2f} mm({wn.replace('_', ' ')}), 테 {RIM:g} mm"))
+                      f"기어 몸(창·구멍 둘레) {w_body:.2f} mm, 가장 얇은 곳 {walls[wn]:.2f} mm({_wk.get(wn, wn).replace('_', ' ')}), 테 {RIM:g} mm"))
     # 손잡이
     reach = R_H + K.SKEWER_D / 2
     near2 = min(math.hypot(x - C, y) for x, y in curve(ADD, 720).exterior.coords)    # 기어 1 축에서 기어 2 바깥까지(가장 가까울 때)
     rows.append(K.row("손잡이: 축에서 18 mm 이상, 다른 부품보다 앞, 꼬치 끝이 뒤판 앞 60 mm 이내",
                       R_H >= 18 and HD_Z1 <= 60 and G_Z1 > W_Z1 - WASH_T - 0.5 and R_H - K.SKEWER_D / 2 > WASH_R + 2 and reach < C - (R_MAX + ADD),
-                      f"손잡이 구멍 {R_H:g} mm(막힌 구멍), 손잡이 꼬치는 뒤판 앞면에서 {HD_Z0:g}~{HD_Z1:g} mm. 기어 앞면({G_Z1:g}) 앞으로는 와셔(반지름 {WASH_R:g})·축 꼬치 끝만 있고 "
+                      f"손잡이 구멍은 축에서 {R_H:g} mm(막힌 구멍), 손잡이 꼬치는 뒤판 앞면에서 {HD_Z0:g}~{HD_Z1:g} mm. 기어 앞면({G_Z1:g}) 앞으로는 와셔(반지름 {WASH_R:g})·축 꼬치 끝만 있고 "
                       f"손잡이(돌림 반지름 {R_H - K.SKEWER_D / 2:.1f}~{reach:.1f})에 안 닿아요. 오른쪽 기어 바깥까지 {C - (R_MAX + ADD):.1f} mm"))
     # 입체 겹침(여러 자세)
     st = _statics()
@@ -661,21 +662,21 @@ def check():
             for b, mb in others:
                 v = float((ma ^ mb).volume())
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} {math.degrees(th):.0f}°"
-    rows.append(K.row("부품 겹침 0(24 자세: 기어 2개·손잡이·받침판·와셔·꼬치·뒤판)", worst < 0.05, f"가장 큰 겹침 {worst:.4f} mm³ {where}".rstrip()))
+                    worst, where = v, f"{a}와 {b}, 왼쪽 기어 {math.degrees(th):.0f}° 돌렸을 때"
+    rows.append(K.row("부품 겹침 0(기어 2개·손잡이를 24가지 각도로 돌리며, 받침판·와셔·꼬치·뒤판과)", worst < 0.05, f"가장 큰 겹침 {worst:.4f} mm³" + (f"({where})" if worst >= 0.05 else "")))
     # 층 쌓기·꼬치
-    gaps = {"받침판 ↔ 손잡이 꼬치 뒤끝": HD_Z0 - PL_T, "기어 앞 ↔ 와셔": POST_Z1 - G_Z1, "와셔 앞 ↔ 꼬치 끝": SK_Z1 - W_Z1}
-    rows.append(K.row("높이 쌓기(뒤판 → 받침판 3 → 턱 1 → 기어 8 → 0.3 → 와셔 2.5), 두 기어 같은 높이",
-                      gaps["기어 앞 ↔ 와셔"] >= 0.2 and gaps["와셔 앞 ↔ 꼬치 끝"] >= 2.0 and gaps["받침판 ↔ 손잡이 꼬치 뒤끝"] >= 1.0,
-                      f"기어는 뒤판 앞면에서 {G_Z0:g}~{G_Z1:g} mm(두 기어 같음), " + ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + " mm"))
-    rows.append(K.row("꼬치 길이 5 mm 단위, 외팔 60 mm 이내", all(s["len"] % 5 == 0 for s in SKEWERS) and SK_Z1 <= 40 and HD_Z1 <= 60,
+    gaps = {"받침판과 손잡이 꼬치 뒤끝 사이": HD_Z0 - PL_T, "기어 앞과 와셔 사이": POST_Z1 - G_Z1, "와셔 앞과 꼬치 끝 사이": SK_Z1 - W_Z1}
+    rows.append(K.row("앞뒤 쌓기(뒤판 앞면에서 받침판 3 mm, 턱 1 mm, 기어 8 mm, 틈 0.3 mm, 와셔 2.5 mm 순서), 두 기어 같은 높이",
+                      gaps["기어 앞과 와셔 사이"] >= 0.2 and gaps["와셔 앞과 꼬치 끝 사이"] >= 2.0 and gaps["받침판과 손잡이 꼬치 뒤끝 사이"] >= 1.0,
+                      f"기어는 뒤판 앞면에서 {G_Z0:g}~{G_Z1:g} mm(두 기어 같음). 간격은 " + ", ".join(f"{k} {v:.1f} mm" for k, v in gaps.items())))
+    rows.append(K.row("꼬치 길이 5 mm 단위, 뒤판 밖으로 나온 길이(외팔) 60 mm 이내", all(s["len"] % 5 == 0 for s in SKEWERS) and SK_Z1 <= 40 and HD_Z1 <= 60,
                       f"축 꼬치 {SK_LEN} mm: 뒤판 앞으로 {SK_Z1:g} mm(기둥 속에 들어 있어 휘지 않아요), 손잡이 꼬치 앞끝은 뒤판 앞면에서 {HD_Z1:g} mm"))
-    rows.append(K.row("기어 구멍 ↔ 기둥 한쪽 틈 0.2(한 몸 굴대와 같음), 기둥·와셔는 꼬치에 꼭 끼움",
+    rows.append(K.row("기어 구멍과 기둥 사이 한쪽 틈 0.2 mm(기둥이 축 역할을 해요), 기둥·와셔는 꼬치에 꼭 끼움",
                       abs(BORE_CLR - 0.2) < 1e-9 and K.FIT_D - K.SKEWER_D < 0.2,
                       f"기어 구멍 Ø{BORE_D:g}, 기둥 Ø{POST_D:g}, 기둥·와셔 구멍 Ø{K.FIT_D:g}(꼬치 Ø{K.SKEWER_D:g})"))
     ext = max(math.hypot(x, y) for x, y in teeth_plan().exterior.coords)
     rows.append(K.row("기어가 뒤판 안, 바닥판 위", O1[0] - ext > K.BOARD_X[0] and O2[0] + ext < K.BOARD_X[1] and O1[1] - ext > K.BASE_TOP + 10 and O1[1] + ext < K.BOARD_Y[1],
-                      f"기어 가로 {O1[0] - ext:.1f} ~ {O2[0] + ext:.1f}, 높이 {O1[1] - ext:.1f} ~ {O1[1] + ext:.1f} mm"))
+                      f"두 기어는 뒤판 가장자리 안쪽에 있고, 바닥판 윗면에서 {O1[1] - ext - K.BASE_TOP:.1f} mm 위부터 시작해요(10 mm 이상 떠 있어야 해요)"))
     return rows
 
 
