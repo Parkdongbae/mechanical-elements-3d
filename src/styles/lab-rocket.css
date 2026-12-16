@@ -277,7 +277,7 @@
 
 .rk-steps {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(8, 1fr);
   gap: 5px;
 }
 
@@ -353,6 +353,17 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.rk-fit-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.rk-stomp {
+  min-width: 104px;
 }
 
 .rk-fit-out {
