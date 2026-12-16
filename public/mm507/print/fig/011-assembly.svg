@@ -245,13 +245,13 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <circle cx="460.4" cy="522.4" r="2.2" fill="#475569"/>
 <polyline points="460.4,522.4 435.2,409.0" class="lead"/>
 <text x="439.2" y="413.5" class="t" font-size="14" text-anchor="start">풀리</text>
-<circle cx="326.0" cy="400.6" r="2.2" fill="#475569"/>
-<polyline points="326.0,400.6 57.2,392.2" class="lead"/>
-<text x="61.2" y="396.7" class="t" font-size="14" text-anchor="start">고무줄(90° 비틀려 걸려요)</text>
+<circle cx="326.0" cy="514.0" r="2.2" fill="#475569"/>
+<polyline points="326.0,514.0 57.2,535.0" class="lead"/>
+<text x="61.2" y="539.5" class="t" font-size="14" text-anchor="start">고무줄(90° 비틀려 걸려요)</text>
 <circle cx="229.4" cy="434.2" r="2.2" fill="#475569"/>
 <polyline points="229.4,434.2 57.2,467.8" class="lead"/>
 <text x="61.2" y="472.3" class="t" font-size="14" text-anchor="start">손잡이(옆모습)</text>
-<text x="640.0" y="100.0" class="t" font-size="14" text-anchor="start">왼쪽에서 본 모습 (왼쪽이 뒤판, 오른쪽이 앞)</text>
+<text x="690.0" y="72.0" class="t" font-size="14" text-anchor="start">왼쪽에서 본 모습 (왼쪽이 뒤판, 오른쪽이 앞)</text>
 <path d="M660.00,683.90 L660.00,95.60 L637.80,95.60 L637.80,683.90 L660.00,683.90Z" fill="#e8d3b0" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a7b4f" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M867.20,695.00 L867.20,665.40 L637.80,665.40 L637.80,695.00 L867.20,695.00Z" fill="#cdb18a" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a7b4f" stroke-width="1.0" stroke-linejoin="round"/>
 <path d="M689.60,384.20 L689.60,265.80 L660.00,265.80 L660.00,384.20 L689.60,384.20Z" fill="#fb923c" fill-opacity="0.7" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
@@ -284,7 +284,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="767.3" y="413.8" class="s" font-size="11" text-anchor="middle">드럼(옆에서 본 원)</text>
 <text x="789.5" y="635.8" class="s" font-size="11" text-anchor="start">풀리(옆에서 본 띠)</text>
 <text x="648.9" y="80.8" class="s" font-size="11" text-anchor="middle">뒤판</text>
-<text x="693.3" y="400.8" class="s" font-size="11" text-anchor="start">받침 판</text>
+<text x="674.8" y="400.8" class="s" font-size="11" text-anchor="middle">받침 판</text>
 <text x="40.0" y="770.0" class="s" font-size="11" text-anchor="start">꼬치 자르기</text>
 <text x="40.0" y="788.0" class="s" font-size="11" text-anchor="start">45 mm × 1 (풀리 축 L3)</text>
 <text x="40.0" y="806.0" class="s" font-size="11" text-anchor="start">15 mm × 5 (받침 고정 4개, 드럼 굴대 1개)</text>

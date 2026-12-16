@@ -1283,6 +1283,6 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <line x1="34.9" y1="1616.7" x2="34.9" y2="1740.1" class="arr" marker-end="url(#ar)"/>
 <line x1="312.6" y1="1780.2" x2="312.6" y2="1724.6" class="arr" marker-end="url(#ar)"/>
 </g>
-<text x="22" y="1928.3" font-size="12.5" fill="#16202e">손잡이를 아래로 당겨요. 손이 80 mm 내려오면 짐은 20</text>
-<text x="22" y="1943.3" font-size="12.5" fill="#16202e">mm 올라와요.</text>
+<text x="22" y="1928.3" font-size="12.5" fill="#16202e">손잡이를 아래로 당겨요. 손이 약 80 mm 내려오면 짐은</text>
+<text x="22" y="1943.3" font-size="12.5" fill="#16202e">20 mm 올라와요.</text>
 </svg>

@@ -1,0 +1,213 @@
+{
+ "no": 19,
+ "steps": [
+  {
+   "img": "steps/019/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 도르래가 보이는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/019/step-02.webp",
+   "text": "도르래 A 의 축부터 만들어요. 뒤판 뒤에서 O15 구멍에 35 mm 꼬치, O13 구멍에 15 mm 꼬치를 뒤 끝이 뒤판 뒷면과 나란해지게 꽂아요. 4 mm 고리를 두 꼬치에 1개씩 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/019/step-03.webp",
+   "text": "A 틀을 두 꼬치에 끼워 고리에 붙여요(15 mm 꼬치는 틀 뒷면의 막힌 구멍에 들어가요). 도르래 A 를 35 mm 꼬치에 끼우고 끝에 2 mm 고리를 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "A 틀(뒤판에 고정, 아래 눈 1개)",
+     "n": 1,
+     "icon": "steps/019/part-frameA.webp"
+    },
+    {
+     "kind": "print",
+     "label": "도르래 A(가장 큼, 위에 고정)",
+     "n": 1,
+     "icon": "steps/019/part-pulleyA.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/019/step-04.webp",
+   "text": "B 틀 가운데 구멍에 20 mm 꼬치를 뒷면과 나란히 끼우고, 도르래 B 를 끼운 뒤 2 mm 고리를 넣어요. C 도 같게 만들어요. B·C 는 뒤판에 꽂지 않고 줄에 매달려요(그림은 쉬는 자리에 띄워 놓은 모습이에요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "B 틀(막대 + 위·아래 눈)",
+     "n": 1,
+     "icon": "steps/019/part-frameB.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "도르래 B(중간)",
+     "n": 1,
+     "icon": "steps/019/part-pulleyB.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "C 틀(막대 + 위·아래 눈)",
+     "n": 1,
+     "icon": "steps/019/part-frameC.webp"
+    },
+    {
+     "kind": "print",
+     "label": "도르래 C(위 도르래 셋 중 가장 작은 것) · 짐 도르래 D3(짐 도르래 셋 중 가장 큰 것) — 크기가 같아서 같은 모양 2개",
+     "n": 1,
+     "icon": "steps/019/part-pulleyC.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/019/step-05.webp",
+   "text": "짐 받침의 구멍 3개에 25 mm 꼬치를 뒷면과 나란히 끼우고, 4 mm 고리를 1개씩 밀어 넣어요. 짐 받침을 바닥판 위에 올려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "짐 받침(가로대 + 동전 칸 3개)",
+     "n": 1,
+     "icon": "steps/019/part-carrier.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 3,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 3,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/019/step-06.webp",
+   "text": "짐 도르래 셋을 왼쪽부터 D1(셋 중 가장 작음), D2, D3(셋 중 가장 큼) 순서로 꼬치에 끼우고 2 mm 고리를 끼워요. D3 는 도르래 C 와 같은 모양이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "짐 도르래 D1(짐 도르래 셋 중 가장 작은 것)",
+     "n": 1,
+     "icon": "steps/019/part-pulleyD1.webp"
+    },
+    {
+     "kind": "print",
+     "label": "짐 도르래 D2",
+     "n": 1,
+     "icon": "steps/019/part-pulleyD2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "도르래 C(위 도르래 셋 중 가장 작은 것) · 짐 도르래 D3(짐 도르래 셋 중 가장 큰 것) — 크기가 같아서 같은 모양 2개",
+     "n": 1,
+     "icon": "steps/019/part-pulleyC.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/019/step-07.webp",
+   "text": "줄 1·2·3 을 걸어요. 줄마다 아래 눈(고정 끝)에 매고, 짐 도르래 밑을 돌려 위 도르래를 넘겨 다음 블록 윗 눈에 매요. 줄 3 은 C 를 넘어 아래로 내려 끝에 손잡이 구슬을 달아요. 맨 위 도르래 A 부터 순서대로 하고, B·C 를 쉬는 높이로 들고 팽팽히 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈(면실 1.5 mm) 줄 1: 45 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "끈(면실 1.5 mm) 줄 2: 35 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "끈(면실 1.5 mm) 줄 3: 25 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "손잡이 구슬",
+     "n": 1,
+     "icon": "steps/019/part-grip.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/019/step-08.webp",
+   "text": "동전 5개씩 3칸에 쌓아 넣어요(모두 15개). 동전이 짐이에요. 손잡이 구슬을 아래로 천천히 당기면 짐이 조금씩 올라와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "100원 동전 5개(쌓아서)",
+     "n": 3,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  }
+ ]
+}

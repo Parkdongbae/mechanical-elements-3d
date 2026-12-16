@@ -368,7 +368,7 @@ BUY = [("끈(지름 1.5 mm 안팎 면실 끈. 미끄러운 나일론 끈은 피�
        ("추: 100원 동전", f"{N_COIN}개")]
 
 GUIDE = dict(
-    principle="줄 한 가닥을 위 블록과 아래 블록의 홈에 번갈아 감았어요. 아래 블록과 짐을 받치는 줄이 5가닥이라, 짐을 드는 힘이 5분의 1로 줄어요. "
+    principle="줄 한 가닥을 위 블록과 아래 블록(지름이 다른 홈이 여러 줄 파인 도르래 덩어리)의 홈에 번갈아 감았어요. 아래 블록과 짐을 받치는 줄이 5가닥이라, 짐을 드는 힘이 5분의 1로 줄어요. "
               "대신 줄을 5배 길게 당겨야 해요. 손으로 100 mm 당기면 짐은 20 mm 올라가요. 힘은 덜 들지만 일의 양(힘 × 거리)은 그대로예요. "
               "한 블록에 지름이 다른 홈이 있는 까닭: 줄이 감긴 자리마다 달리는 빠르기가 달라서(바깥 홈은 빨리, 안쪽 홈은 천천히) 한 몸으로 돌려도 줄이 딱 맞아요. "
               "위 블록은 제자리에서 돌기만 하는 고정 도르래, 아래 블록은 짐과 함께 올라가는 움직도르래예요.",
@@ -378,8 +378,10 @@ GUIDE = dict(
         "위 블록을 큰 홈이 앞으로 오게 꼬치에 끼워요. 꼬치 끝에 2 mm 고리 1개를 밀어 넣어요. 블록과 고리 사이를 0.5 mm 띄워 블록이 잘 돌게 해요.",
         f"걸이틀의 두 다리 사이에 아래 블록을 큰 홈이 앞으로 오게 넣어요. {SK_L} mm 꼬치를 앞다리에서 뒷다리 구멍까지 끼우고, 앞 끝에 2 mm 고리 1개를 밀어 넣어요. 걸이틀 전체를 바닥판 위에 올려 놓아요.",
         f"동전 상자의 옆 틈(오른쪽)으로 100원 동전 {N_COIN}개를 한 개씩 눕혀 밀어 넣어요(동전이 짐이에요).",
-        "끈 한 끝을 걸이틀 뒷다리 위쪽 구멍에 뒤에서 앞으로 꿰어 매듭지어요(매듭은 다리 뒤쪽). 끈을 위 블록 작은 홈 → 아래 블록 작은 홈 → 위 블록 가운데 홈 → 아래 블록 큰 홈 → 위 블록 큰 홈 순서로 감아요. "
-        "끈이 위 블록 큰 홈 왼쪽으로 내려오게 해요. 끈 끝을 당김 막대 구멍에 아래로 꿰어, 막대가 바닥판 위 100 mm 쯤에 오도록 끈을 팽팽하게 하고 아래에서 매듭지어요. 남는 끈은 잘라요.",
+        "끈 한 끝을 걸이틀 뒷다리 위쪽 구멍에 뒤에서 앞으로 꿰어 매듭지어요(매듭은 다리 뒤쪽). 끈을 이 순서로 감아요. "
+        "위 블록 작은 홈 → 아래 블록 작은 홈 → 위 블록 가운데 홈 → 아래 블록 큰 홈 → 위 블록 큰 홈. "
+        "끈이 위 블록 큰 홈 왼쪽으로 내려오게 해요. 그 끈 끝을 당김 막대 구멍에 아래로 꿰어요. "
+        "막대 윗면이 뒤판 11번 줄 구멍(높이 120 mm)과 같은 높이에 오도록 끈을 팽팽하게 하고, 막대 아래에서 매듭지어요. 남는 끈은 잘라요.",
         "당김 막대를 천천히 100 mm 아래로 당겨 봐요. 두 블록이 같이 돌고 짐은 20 mm 올라가요. 놓으면 짐이 내려오며 막대가 올라가요. 줄이 홈에서 벗어나면 당김을 멈추고 다시 홈에 얹어요.",
     ],
     ask=[
@@ -611,7 +613,7 @@ def draw_steps():
              arrows=[(XU + 30, YL0 - 38, XU + 18, YL0 - 38)]),
         dict(cap="끈 끝을 뒷다리 구멍에 매고, 위 블록 작은 홈부터 차례로 감아 올려요(작은 홈 → 아래 작은 홈 → 위 가운데 홈 → 아래 큰 홈 → 위 큰 홈).",
              new=[rope], old=[base, up_g, hang_g, low_g, coins], sk_old=[HOLE_U]),
-        dict(cap="끈 끝을 당김 막대 구멍에 꿰어 아래에서 매듭지어요. 막대는 바닥판 위 100 mm 쯤.",
+        dict(cap="끈 끝을 당김 막대 구멍에 꿰어 아래에서 매듭지어요. 막대 윗면은 뒤판 11번 줄 구멍(높이 120 mm) 높이.",
              new=[gp], old=[base, up_g, hang_g, low_g, coins, rope], sk_old=[HOLE_U]),
         dict(cap=f"막대를 {5 * D_LIFT:.0f} mm 당기면 짐이 {D_LIFT:.0f} mm 올라가요. 힘은 5분의 1, 거리는 5배예요.",
              old=[base, up_g, hang_g, low_g, coins, rope, gp], sk_old=[HOLE_U],
@@ -642,6 +644,9 @@ def _lower_solids(yl):
     return sk, rg
 
 
+KO = dict(board="뒤판", base="바닥판", sk_up="위 블록 꼬치", ring_back="위 블록 뒤 고리", ring_up_front="위 블록 앞 고리")
+
+
 def mass_g(m, fill=0.55):
     return vol(m) / 1000.0 * 1.24 * fill
 
@@ -653,21 +658,21 @@ def check():
     ratio = pull / D_LIFT
     # 1. 힘과 거리
     rows.append(K.row("줄 5가닥 · 당기는 거리 : 짐 올라가는 거리", STRANDS == 2 * len(R_LO) + 1 and abs(ratio - STRANDS) / STRANDS < 0.03,
-                      f"짐을 받치는 줄 {STRANDS}가닥, 짐을 {D_LIFT:.0f} mm 올리려면 줄을 {pull:.1f} mm 당겨요(= {ratio:.2f} 배, 이상값 {STRANDS}배). "
+                      f"짐을 받치는 줄 {STRANDS}가닥, 짐을 {D_LIFT:.0f} mm 올리려면 줄을 {pull:.1f} mm 당겨요(= {ratio:.2f} 배, 이론으로는 {STRANDS}배). "
                       f"힘은 짐 무게의 1/{STRANDS}"))
     # 2. 줄 길이 보존으로 구한 블록 각(홈마다 같은 각이어야 한 몸 블록이 맞음)
     ang = block_angles(D_LIFT)
     ref = theta_deg(D_LIFT)
     spread = max(ang) - min(ang)
     rows.append(K.row("한 몸 블록의 모든 홈이 같은 각으로 돎", spread < 2.0 and abs(ang[0] - ref) < 1.0,
-                      f"{D_LIFT:.0f} mm 올릴 때 홈 5개가 돈 각 " + ", ".join(f"{a:.1f}°" for a in ang) + f" (줄이 미끄러지지 않을 때 이상값 {ref:.1f}° = 올림 ÷ 가장 작은 홈 반지름 {R_UP[0]:g})"))
+                      f"{D_LIFT:.0f} mm 올릴 때 홈 5개가 돈 각 " + ", ".join(f"{a:.1f}°" for a in ang) + f" (줄이 미끄러지지 않을 때 이론값 {ref:.1f}° = 올린 길이 ÷ 가장 작은 홈 반지름 {R_UP[0]:g} mm)"))
     # 3. 지름비
     ratios = [r / R_UP[0] for r in sorted(R_UP + R_LO)]
     rows.append(K.row("홈 지름비 1 : 2 : 3 : 4 : 5", ratios == [1, 2, 3, 4, 5], "줄 가운데 반지름 " + ", ".join(f"{r:g}" for r in sorted(R_UP + R_LO)) + " mm (위 6·18·30, 아래 12·24)"))
     # 4. 홈이 줄을 잡는가
     rb3, ro3 = rb_ro(R_UP[2])
     rows.append(K.row("홈 깊이 2 mm 이상, 줄이 홈에 앉음", ro3 - rb3 >= 2.0 and GW >= ROPE_D + 1.5 and (LW - GW) / 2 * 2 >= 2.0 and ro3 - (R_UP[2] + ROPE_D / 2) >= 0.5,
-                      f"홈 깊이 {ro3 - rb3:.2f} mm ≥ 2, 홈 폭 {GW} mm (줄 {ROPE_D}), 홈 사이 벽 {(LW - GW):.1f} mm, 줄 윗면이 날 끝보다 {ro3 - R_UP[2] - ROPE_D / 2:.2f} mm 낮아요"))
+                      f"홈 깊이 {ro3 - rb3:.2f} mm 는 2 mm 이상, 홈 폭 {GW} mm (줄 {ROPE_D} mm), 홈 사이 벽 {(LW - GW):.1f} mm, 줄 윗면이 날 끝보다 {ro3 - R_UP[2] - ROPE_D / 2:.2f} mm 낮아요"))
     # 5. 살 두께
     hole_wall = rb_ro(R_UP[0])[0] - K.TURN_D / 2
     walls = dict(홈바닥_테=WALL, 바퀴살=SPOKE_W, 가장작은홈_구멍둘레=hole_wall, 홈사이_벽=LW - GW, 다리=LEG_T,
@@ -680,7 +685,7 @@ def check():
     mw = [K.min_wall(lane_plan(r)) for r in R_UP + R_LO]
     mw = min([v for v in mw if v is not None] or [99.0])
     rows.append(K.row("살 두께 2 mm 이상", wmin >= K.MIN_WALL - 1e-9 and mw >= 2.0 - 1e-9,
-                      f"가장 얇은 곳 {wmin:.2f} mm({wname}). 바퀴살 {SPOKE_W} mm, 가장 작은 홈 둘레 {hole_wall:.2f} mm, 창 둘레 {mw:.1f} mm"))
+                      f"가장 얇은 곳 {wmin:.2f} mm({wname.replace(chr(95), chr(32))}). 바퀴살 {SPOKE_W} mm, 가장 작은 홈 둘레 {hole_wall:.2f} mm, 창 둘레 {mw:.1f} mm"))
     # 6. 겹침 검사
     stat = _static_solids()
     worst, where = 0.0, ""
@@ -697,28 +702,28 @@ def check():
             for b in names[i + 1:]:
                 v = vol(mov[a] ^ mov[b])
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} d={d:.0f}"
+                    worst, where = v, f"{KO.get(a, a)}↔{KO.get(b, b)} (짐을 {d:.0f} mm 올렸을 때)"
             for b, mb in list(stat.items()) + list(extra.items()):
                 v = vol(mov[a] ^ mb)
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} d={d:.0f}"
+                    worst, where = v, f"{KO.get(a, a)}↔{KO.get(b, b)} (짐을 {d:.0f} mm 올렸을 때)"
         # 동전 5개(원기둥)와 상자·다리
         coins = mf.Manifold.cylinder(N_COIN * COIN_T, COIN_D / 2, COIN_D / 2, 64).rotate((-90, 0, 0))
         coins = coins.translate((XU, yl + CAV_Y0, ZCH))
         v = vol(coins ^ mov["걸이틀"])
         if v > worst:
-            worst, where = v, f"동전↔걸이틀 d={d:.0f}"
+            worst, where = v, f"동전↔걸이틀 (짐을 {d:.0f} mm 올렸을 때)"
         rp = rope_solid(d)
         for a in names:
             v = vol(rp ^ mov[a])
             if v > clear_rope:
-                clear_rope, where_r = v, f"줄↔{a} d={d:.0f}"
+                clear_rope, where_r = v, f"줄↔{KO.get(a, a)} (짐을 {d:.0f} mm 올렸을 때)"
         for b, mb in list(stat.items()) + list(extra.items()):
             v = vol(rp ^ mb)
             if v > clear_rope:
-                clear_rope, where_r = v, f"줄↔{b} d={d:.0f}"
-    rows.append(K.row("부품 겹침 0 (3자세)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
-    rows.append(K.row("줄이 다른 곳에 안 닿음(줄 Ø1.3 로 검사, 3자세)", clear_rope < 0.5, f"줄과 부품의 가장 큰 겹침 {clear_rope:.3f} mm³ {where_r}".rstrip()))
+                clear_rope, where_r = v, f"줄↔{KO.get(b, b)} (짐을 {d:.0f} mm 올렸을 때)"
+    rows.append(K.row("부품 겹침 0(짐 3곳 높이에서)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
+    rows.append(K.row("줄이 다른 곳에 안 닿음(줄 Ø1.3 mm 로 검사, 짐 3곳 높이에서)", clear_rope < 0.5, f"줄과 부품의 가장 큰 겹침 {clear_rope:.3f} mm³ {where_r}".rstrip()))
     # 7. 높이·자리
     top_blk = YU + ro3
     gap_top = (YU - ro3) - (YL0 + D_LIFT + rb_ro(R_LO[1])[1])
@@ -728,7 +733,7 @@ def check():
     gap_grip = (GRIP_X + GRIP_W / 2) - (-(rb_ro(R_LO[1])[1]))
     gap_grip = -(GRIP_X + GRIP_W / 2) - rb_ro(R_LO[1])[1]
     rows.append(K.row("높이가 맞음", top_blk <= K.BOARD_Y[1] and gap_top >= 3.0 and 0 <= rest_bottom <= 1.0 and grip_bottom >= 3.0 and gap_grip >= 0.5,
-                      f"위 블록 윗끝 y {top_blk:.1f} ≤ 뒤판 윗끝 {K.BOARD_Y[1]:g}, 짐을 다 올렸을 때 두 블록 사이 {gap_top:.1f} mm, "
+                      f"위 블록 윗끝 높이 {top_blk:.1f} mm 는 뒤판 윗끝 {K.BOARD_Y[1]:g} mm 이하, 짐을 다 올렸을 때 두 블록 사이 {gap_top:.1f} mm, "
                       f"처음에 동전 상자가 바닥판에서 {rest_bottom:.1f} mm 위, 막대를 다 당겨도 바닥판에서 {grip_bottom:.1f} mm 위, 막대와 아래 블록 옆 틈 {gap_grip:.1f} mm"))
     # 8. 줄 길이·매듭
     knot_gap = Z_BL0 - 0.0
@@ -743,13 +748,13 @@ def check():
     rows.append(K.row("추(동전)와 손의 힘", m_l >= 30.0 and f_hand >= 4.0,
                       f"짐 = 걸이틀·아래 블록 {m_l - N_COIN * COIN_G - 1:.0f} g + 동전 {N_COIN}개 {N_COIN * COIN_G:.1f} g + 끈 ≈ {m_l:.0f} g. "
                       f"손이 당기는 힘 ≈ {f_hand:.0f} g 무게(마찰 빼고). 짐을 곧게 들면 {m_l:.0f} g 무게를 {D_LIFT:.0f} mm 드는 일, "
-                      f"도르래는 {f_hand:.0f} g 무게를 {pull:.0f} mm 당기는 일(둘 다 힘 × 거리 ≈ {m_l * D_LIFT / 1000:.1f}·{f_hand * pull / 1000:.1f} g·m 로 같아요). 위 블록 {m_u:.0f} g"))
+                      f"도르래는 {f_hand:.0f} g 무게를 {pull:.0f} mm 당기는 일(무게 × 거리는 짐 쪽 {m_l * D_LIFT / 1000:.1f}, 손 쪽 {f_hand * pull / 1000:.1f} (g 무게 × m)로 거의 같아요). 위 블록 {m_u:.0f} g"))
     # 10. 동전
     stack = N_COIN * COIN_T
     rows.append(K.row("동전 넣는 자리", 2 * CAV_R >= COIN_D + 1.5 and 2 * SLOT_HW >= COIN_D + 1.0 and (CAV_Y1 - SLOT_Y0) >= COIN_T + 1.0
                       and CAV_Y0 + stack + 0.2 <= SLOT_Y0 and 2 * WIN_HW < COIN_D / 2,
-                      f"칸 안지름 {2 * CAV_R:g} ≥ 동전 Ø{COIN_D:g}+1.5, 틈 폭 {2 * SLOT_HW:g}·높이 {CAV_Y1 - SLOT_Y0:g} (동전 두께 {COIN_T}), "
-                      f"동전 {N_COIN}개를 쌓으면 {stack:.2f} mm 라 틈 아래({SLOT_Y0 - CAV_Y0:.1f} mm)에 있어 흘러나오지 않아요, 앞 창 폭 {2 * WIN_HW:g} mm 는 동전 Ø{COIN_D:g} 보다 훨씬 좁아요"))
+                      f"칸 안지름 {2 * CAV_R:g} mm 는 동전 Ø{COIN_D:g} mm 보다 1.5 mm 이상 커요, 틈 폭 {2 * SLOT_HW:g} mm·높이 {CAV_Y1 - SLOT_Y0:g} mm (동전 두께 {COIN_T} mm), "
+                      f"동전 {N_COIN}개를 쌓으면 {stack:.2f} mm 라 틈 아래({SLOT_Y0 - CAV_Y0:.1f} mm)에 있어 흘러나오지 않아요, 앞 창 폭 {2 * WIN_HW:g} mm 는 동전 Ø{COIN_D:g} mm 보다 훨씬 좁아요"))
     # 11. 받침 없이 뽑기
     span = 2 * CAV_R
     rows.append(K.row("받침 없이 뽑음", span <= 30.0 and DEPTH - ROPE_D / 2 <= 3.0,
@@ -759,14 +764,14 @@ def check():
     tip = Z_UR2 + 2.0
     rows.append(K.row("꼬치 길이·외팔 60 mm 이내", K.name_of(XU, YU) == HOLE_U and SK_U - K.BOARD_T >= tip + 1.0 and SK_U - K.BOARD_T <= 40.0
                       and SK_L >= (Z_FL1 + 2.0 - Z_BL0) and SK_L % 5 == 0 and SK_U % 5 == 0,
-                      f"{HOLE_U}({XU:g}, {YU:g}) 위 블록 축 {SK_U} mm: 뒤판 앞으로 {over:.0f} mm(앞 고리 끝 {tip:.1f}), "
+                      f"위 블록 축은 구멍 {HOLE_U} 에 꽂는 {SK_U} mm 꼬치: 뒤판 앞으로 {over:.0f} mm(앞 고리 끝 {tip:.1f} mm), "
                       f"아래 블록 축 {SK_L} mm: 뒷다리 뒷면에서 앞 고리 끝까지 {Z_FL1 + 2.0 - Z_BL0:.1f} mm"))
     rows.append(K.row("뒤판·고리 쌓기", Z_UB - 4.0 * N_RING4 >= 0.4 and Z_UR2 - Z_UF >= 0.4 and Z_BL0 >= 5.0 and LOW_Z0 - Z_BL1 >= 0.5 and Z_FL0 - LOW_Z1 >= 0.5,
-                      f"위 블록 {Z_UB:g}~{Z_UF:g} (뒤 고리 {4 * N_RING4:g} 뒤에서 0.5 띄움), 앞 고리 {Z_UR2:g}~{Z_UR2 + 2:g}. "
-                      f"걸이틀 뒷다리 {Z_BL0:g}~{Z_BL1:g}, 아래 블록 {LOW_Z0:g}~{LOW_Z1:g}, 앞다리 {Z_FL0:g}~{Z_FL1:g}"))
+                      f"뒤판 앞면에서 앞으로 잰 거리로, 위 블록 {Z_UB:g}~{Z_UF:g} mm (뒤 고리 {4 * N_RING4:g} mm 에서 0.5 mm 띄움), 앞 고리 {Z_UR2:g}~{Z_UR2 + 2:g} mm. "
+                      f"걸이틀 뒷다리 {Z_BL0:g}~{Z_BL1:g} mm, 아래 블록 {LOW_Z0:g}~{LOW_Z1:g} mm, 앞다리 {Z_FL0:g}~{Z_FL1:g} mm"))
     # 13. 구멍 크기
     rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05,
-                      f"돌아야 하는 블록 구멍 Ø{K.TURN_D}, 꼭 끼는 걸이틀 다리·고리 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}"))
+                      f"돌아야 하는 블록 구멍 Ø{K.TURN_D} mm, 꼭 끼는 걸이틀 다리·고리 구멍 Ø{K.FIT_D} mm, 꼬치 Ø{K.SKEWER_D} mm"))
     return rows
 
 
@@ -805,12 +810,12 @@ def steps3d():
             dict(text=f"걸이틀의 두 다리 사이에 아래 블록을 큰 홈이 앞으로 오게 넣어요. 짧은 꼬치({SK_L} mm)를 앞다리에서 뒷다리까지 끼우고, 앞 끝에 2 mm 고리를 끼워요. 걸이틀을 바닥판 위에 놓아요.",
                  add=[dict(kind="print", file="015-hanger.stl", solid=hanger_asm(yl)),
                       dict(kind="print", file="015-lower.stl", solid=block_asm("lo", XU, yl)),
-                      dict(kind="skewer", len=SK_L, at="아래 축", solid=sk(XU, yl, Z_BL0, Z_BL0 + SK_L)),
+                      dict(kind="skewer", len=SK_L, at="", solid=sk(XU, yl, Z_BL0, Z_BL0 + SK_L)),
                       dict(kind="ring", t=2, solid=ring(XU, yl, Z_LR2, 2))]),
             dict(text=f"동전 상자의 옆 틈(오른쪽)으로 100원 동전 {N_COIN}개를 한 개씩 눕혀 밀어 넣어요. 동전이 짐이에요.", add=coins),
             dict(text="끈 한 끝을 뒷다리 위쪽 구멍에 매고, 위 블록 작은 홈 → 아래 블록 작은 홈 → 위 가운데 홈 → 아래 큰 홈 → 위 큰 홈 순서로 감아요. "
                       "끈은 위 블록 큰 홈 왼쪽으로 내려와요.",
                  add=[dict(kind="buy", label="끈(지름 1.5 mm 면실) 90 cm", solid=rope)]),
-            dict(text="끈 끝을 당김 막대 구멍에 아래로 꿰어 막대 밑에서 매듭지어요. 막대는 바닥판 위 100 mm 쯤. 막대를 100 mm 당기면 짐이 20 mm 올라가요. 힘은 5분의 1, 거리는 5배예요.",
+            dict(text="끈 끝을 당김 막대 구멍에 아래로 꿰어 막대 밑에서 매듭지어요. 막대 윗면은 뒤판 11번 줄 구멍(높이 120 mm) 높이예요. 막대를 100 mm 당기면 짐이 20 mm 올라가요. 힘은 5분의 1, 거리는 5배예요.",
                  add=[dict(kind="print", file="015-grip.stl", solid=grip_asm(handle_y(0.0)))]),
         ])

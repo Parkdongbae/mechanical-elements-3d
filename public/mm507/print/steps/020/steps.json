@@ -68,7 +68,7 @@
    "parts": [
     {
      "kind": "print",
-     "label": "위 움직도르래 틀(볼 둘 + 줄 구멍 다리)",
+     "label": "위 움직도르래 틀(볼 둘 + 줄 구멍 다리. 볼은 틀의 양옆 판이에요)",
      "n": 1,
      "icon": "steps/020/part-yoke-mid.webp"
     },

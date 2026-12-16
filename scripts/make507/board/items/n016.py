@@ -258,7 +258,7 @@ def bucket_p():
 
 PARTS = [
     dict(file="016-pulley.stl", label="도르래(같은 것 3개)", count=3, make=pulley_p, pose="뒷면(평평한 쪽)을 바닥에 놓고 서서 뽑아요. 받침 필요 없음"),
-    dict(file="016-frame.stl", label="움직도르래 틀(같은 것 2개)", count=2, make=frame_p,
+    dict(file="016-frame.stl", label="움직도르래 틀(같은 것 2개. 위아래로 튀어나온 구멍 달린 부분을 「귀」라고 해요)", count=2, make=frame_p,
          pose="네모 관을 세워서 뽑아요: 도르래가 들어가는 열린 창이 위로 가게 놓아요. 꼬치 구멍·줄 구멍은 옆으로 뚫려 눈물 모양이라 받침 필요 없음"),
     dict(file="016-bucket.stl", label="두레박(같은 것 2개: 짐용·당김용)", count=2, make=bucket_p,
          pose="입이 위로 가게 바닥에 놓고 뽑아요. 손잡이 가로 막대는 다리처럼 걸쳐 뽑혀요(받침 없음)"),
@@ -269,11 +269,11 @@ SKEWERS = [
     dict(len=SK_BLOCK, count=2, use="움직도르래 틀의 축(양 끝에 2 mm 고리)", at=["틀 속"]),
 ]
 RINGS = {2: 7, 4: N_RING4}
-BUY = [("끈(지름 1.5 mm 안팎 면실 끈. 미끄러운 나일론 끈은 피해요)", "35 cm 1줄(당김 줄), 20 cm 1줄(걸이 줄), 6 cm 2줄(연결 끈)"),
+BUY = [("끈(지름 1.5 mm 안팎 면실 끈. 미끄러운 나일론 끈은 피해요)", "35 cm 1줄(당김 줄), 20 cm 1줄(걸이 줄), 6 cm 1줄(연결 끈)"),
        ("추: 100원 동전", f"짐 두레박 {N_LOAD}개 + 당김 두레박 {N_PULL}개 = {N_LOAD + N_PULL}개")]
 
 GUIDE = dict(
-    principle="움직도르래는 줄에 매달려 짐과 같이 움직이는 도르래예요. 위 도르래는 제자리에 있는 고정 도르래예요. "
+    principle="「스페인 바턴」은 도르래 셋과 줄 둘을 이어서 힘을 줄이는, 배에서 쓰던 도르래 묶음이에요. 움직도르래는 줄에 매달려 짐과 같이 움직이는 도르래예요. 위 도르래는 제자리에 있는 고정 도르래예요. "
               "줄 둘로 이 셋을 이으면 짐을 받치는 줄 가닥이 4개가 돼요. 그래서 힘은 약 1/4만 들지만, 줄은 4배 길게 당겨야 해요. "
               "당김 두레박을 구멍 4칸(40 mm) 내리면 짐 두레박은 1칸(10 mm) 올라가요. 일의 양은 힘 × 거리라서 이득은 없어요.",
     steps=[
@@ -281,8 +281,8 @@ GUIDE = dict(
         f"위 도르래 축: 뒤판 뒤에서 {H_A} 구멍에 {SK_LEN} mm 꼬치를 끼워 끝을 뒤판 뒷면과 같게 해요. 4 mm 고리 {N_RING4}개를 뒤판 앞면까지 밀어 넣고, 도르래를 끼운 뒤 0.5 mm 띄워 2 mm 고리를 끼워요. "
         f"{H_N} 구멍에도 {SK_LEN} mm 꼬치를 끼우고, 뒤판에서 17 mm 자리에 2 mm 고리, 앞 끝 가까이(26.5 mm)에 2 mm 고리를 끼워요.",
         "움직도르래 둘: 틀의 열린 창으로 도르래를 밀어 넣고, 앞뒤 판의 구멍과 도르래 구멍을 맞춘 뒤 25 mm 꼬치를 끼워요. 꼬치 양 끝에 2 mm 고리를 밀어 틀 판에 붙여요. 틀 둘은 똑같아요.",
-        "걸이 줄(20 cm): 한 끝을 왼쪽 틀 위 귀의 구멍에 꿰어 매듭지어요. 위 도르래 홈 위로 넘겨, 다른 끝을 오른쪽 틀 위 귀 구멍에 매요. 왼쪽 틀 가운데는 6번 줄 구멍 높이(70 mm), 오른쪽 틀 가운데는 10번 줄 높이(110 mm)에 맞춰요.",
-        f"당김 줄(35 cm): 한 끝을 {H_N} 꼬치에 두 번 감아 매듭지어요(두 고리 사이). 줄을 내려 왼쪽 움직도르래 홈 밑으로 지나, 위로 올려 오른쪽 움직도르래 홈 위로 넘겨 아래로 내려요. 끝을 당김 두레박 손잡이 구멍에 매요. 당김 두레박 구멍이 7번 줄 구멍(80 mm)보다 2 mm 낮게요.",
+        "걸이 줄(20 cm): 한 끝을 왼쪽 틀 위 귀(틀 위로 튀어나온 구멍 달린 부분)의 구멍에 꿰어 매듭지어요. 위 도르래 홈 위로 넘겨, 다른 끝을 오른쪽 틀 위 귀 구멍에 매요. 왼쪽 틀 가운데는 K6 구멍과 같은 높이, 오른쪽 틀 가운데는 K10 구멍과 같은 높이에 맞춰요.",
+        f"당김 줄(35 cm): 한 끝을 {H_N} 꼬치에 두 번 감아 매듭지어요(두 고리 사이). 줄을 내려 왼쪽 움직도르래 홈 밑으로 지나, 위로 올려 오른쪽 움직도르래 홈 위로 넘겨 아래로 내려요. 끝을 당김 두레박 손잡이 구멍에 매요. 당김 두레박 줄 구멍이 K7 구멍보다 2 mm 낮게 오도록 맞춰요.",
         f"짐 두레박은 연결 끈(6 cm)으로 왼쪽 틀 아래 귀 구멍에 달아요(두 구멍 사이 끈이 12 mm 보이게). 100원 동전을 짐 두레박에 {N_LOAD}개, 당김 두레박에 {N_PULL}개 눕혀 넣어요.",
         "당김 두레박을 아래로 구멍 4칸 천천히 내려 봐요. 짐 두레박은 1칸 올라가요. 손을 놓으면 어느 쪽이 내려가는지, 동전을 더하거나 빼 보며 알아봐요.",
     ],
@@ -399,7 +399,7 @@ def draw_assembly():
     y = 96
     for ln in ["꼬치 자르기", f"{SK_LEN} mm × 2 ({H_A}, {H_N})", f"{SK_BLOCK} mm × 2 (움직도르래 틀 축)",
                "", "고리", f"4 mm × {N_RING4}, 2 mm × 7", "",
-               "끈", "35 cm(당김 줄) · 20 cm(걸이 줄)", "6 cm × 2(연결 끈)", "",
+               "끈", "35 cm(당김 줄) · 20 cm(걸이 줄)", "6 cm × 1(연결 끈)", "",
                "추", f"100원 동전 × {N_LOAD + N_PULL}", "",
                "당김 두레박을 4칸(40 mm) 내리면", "짐 두레박은 1칸(10 mm) 올라가요.", "힘은 약 1/4 만 들어요."]:
         f.text(x0, y, ln, "s", "start", px=True)
@@ -494,7 +494,7 @@ def draw_parts():
                     "멈춤 고리(공용)", f"4 mm × {N_RING4}개, 2 mm × 7개"]),
         (330, 700, ["도르래 끼우는 법", "틀의 열린 창으로 도르래를 옆에서 밀어 넣어요.",
                     "꼬치를 앞 판 → 도르래 → 뒤 판 순서로 끼우고,", "양 끝에 2 mm 고리를 밀어 넣어요."]),
-        (700, 560, ["사서 쓰는 것", "끈: 지름 1.5 mm 안팎 면실 끈", "  35 cm 1줄, 20 cm 1줄, 6 cm 2줄", f"추: 100원 동전 {N_LOAD + N_PULL}개", "",
+        (700, 560, ["사서 쓰는 것", "끈: 지름 1.5 mm 안팎 면실 끈", "  35 cm 1줄, 20 cm 1줄, 6 cm 1줄", f"추: 100원 동전 {N_LOAD + N_PULL}개", "",
                     "뽑을 부품", "도르래 3, 틀 2, 두레박 2"]),
     ]
     for x, y, lines in cols:
@@ -573,6 +573,15 @@ def k_axle(r_ax=None):
     return (1 + q) / (1 - q)
 
 
+def _ko(s):
+    """겹침이 가장 큰 곳의 내부 이름을 학생 말로"""
+    import re
+    for a, b in (("틀왼", "왼쪽 틀"), ("틀오른", "오른쪽 틀"), ("도르래왼", "왼쪽 움직도르래"), ("도르래오른", "오른쪽 움직도르래"),
+                 ("짐두레박", "짐 두레박"), ("당김두레박", "당김 두레박"), ("위도르래", "위 도르래"), ("고정부", "뒤판·바닥판·꼬치")):
+        s = s.replace(a, b)
+    return re.sub(r"h=([0-9.]+)", r"(짐을 \1 mm 올렸을 때)", s)
+
+
 def check():
     rows = []
     # 1. 줄 길이가 변하지 않음 → 짐 h 오를 때 당김 끝 4h
@@ -609,7 +618,7 @@ def check():
     q = MU_AX * K.SKEWER_D / 2 / R_C
     rows.append(K.row("줄이 도르래를 돌림(헛돌지 않음)", need_ratio < hold_ratio * 0.8,
                       f"꼬치 마찰 때문에 한 도르래 양쪽 줄 힘 차가 {(k - 1) / (k + 1) * 100:.1f}% 이상이면 돌아가요(장력비 {need_ratio:.2f}). "
-                      f"줄이 도르래 반 바퀴를 감으면 마찰계수 {MU_ROPE} 로도 장력비 {hold_ratio:.2f} 까지 견뎌서 미끄러지지 않아요(꼬치 마찰계수 {MU_AX}, 꼬치 반지름 {K.SKEWER_D / 2:.2f})"))
+                      f"줄이 도르래 반 바퀴를 감으면 마찰계수 {MU_ROPE} 로도 장력비 {hold_ratio:.2f} 까지 견뎌서 미끄러지지 않아요(꼬치 마찰계수 {MU_AX}, 꼬치 반지름 {K.SKEWER_D / 2:.2f} mm)"))
     # 5. 힘·거리(무게)
     ms = masses()
     w_load = ms["block"] + ms["bucket"] + N_LOAD * COIN_G + 0.2                 # 왼쪽 틀 + 짐 두레박 + 동전 + 연결 끈
@@ -619,10 +628,10 @@ def check():
     n0 = max(0.0, (f0 - ms["bucket"]) / COIN_G)
     n1 = max(0.0, (f1 - ms["bucket"]) / COIN_G)
     rows.append(K.row("힘 1/4, 거리 4배(동전 비교)", m_pull > f1 * 1.03 and N_PULL >= n1 and N_PULL - 1 < f1 / COIN_G and m_pull < w_load,
-                      f"짐 쪽 무게 {w_load:.1f} g(왼쪽 틀 {ms['block']:.1f} + 두레박 {ms['bucket']:.1f} + 동전 {N_LOAD}개 {N_LOAD * COIN_G:.1f}). "
-                      f"마찰이 없으면 당김 줄에 {f0:.1f} g({f0 / w_load * 100:.0f}%), 마찰을 넣으면 {f1:.1f} g({f1 / w_load * 100:.0f}%)이면 올라가요. "
-                      f"당김 두레박 {ms['bucket']:.1f} g + 동전 {N_PULL}개 = {m_pull:.1f} g 으로 올라가고, 동전 1개({ms['bucket'] + COIN_G:.1f} g)면 모자라요. "
-                      f"대신 {4 * H_MAX:g} mm 를 내려야 짐이 {H_MAX:g} mm 올라와요(힘 × 거리: {m_pull:.1f}×{4 * H_MAX:g} ≈ {w_load:.1f}×{H_MAX:g} 의 {m_pull * 4 * H_MAX / (w_load * H_MAX):.1f} 배, 나머지는 마찰)"))
+                      f"짐 쪽 무게 {w_load:.1f} g(왼쪽 틀 {ms['block']:.1f} g + 두레박 {ms['bucket']:.1f} g + 동전 {N_LOAD}개 {N_LOAD * COIN_G:.1f} g). "
+                      f"마찰이 없으면 당김 줄에 {f0:.1f} g({f0 / w_load * 100:.0f}%), 마찰을 넣으면 {f1:.1f} g({f1 / w_load * 100:.0f}%)이면 올라가요. 짐 쪽 무게의 1/4(25%)보다 작은 것은 오른쪽 움직도르래 틀의 무게도 줄을 당겨 주기 때문이에요. "
+                      f"당김 두레박 {ms['bucket']:.1f} g + 동전 {N_PULL}개 = {m_pull:.1f} g 으로 올라가고, 두레박에 동전 1개만 넣으면 두레박과 동전을 합쳐 {ms['bucket'] + COIN_G:.1f} g 라서 모자라요. "
+                      f"대신 {4 * H_MAX:g} mm 를 내려야 짐이 {H_MAX:g} mm 올라와요(힘 × 거리를 견주면 당김 쪽 {m_pull:.1f} g × {4 * H_MAX:g} mm 는 짐 쪽 {w_load:.1f} g × {H_MAX:g} mm 의 {m_pull * 4 * H_MAX / (w_load * H_MAX):.1f} 배예요. 남는 만큼은 마찰이 먹어요)"))
     # 6. 겹침 검사: 여러 자세
     stat_parts = [bx(-115, 115, 3, 173, -6, 0), bx(-120, 120, 0, BASE_TOP, -33, 63)]
     a_sk = cyl(XA, YA, SK_Z0, SK_Z1, K.SKEWER_D / 2)
@@ -686,18 +695,18 @@ def check():
         v = vol(r_pull ^ r_hang)
         if v > worst_r:
             worst_r, where_r = v, f"줄↔줄 h={h:g}"
-    rows.append(K.row("부품 겹침 0 (5자세)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
-    rows.append(K.row("줄이 다른 부품에 안 닿음", worst_r < 0.5, f"줄 ↔ 틀·두레박·꼬치·고리·뒤판·도르래 가장 큰 겹침 {worst_r:.3f} mm³ {where_r}".rstrip()))
+    rows.append(K.row("부품 겹침 0(짐 5곳 높이에서)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {_ko(where)}".rstrip()))
+    rows.append(K.row("줄이 다른 부품에 안 닿음", worst_r < 0.5, f"줄 ↔ 틀·두레박·꼬치·고리·뒤판·도르래 가장 큰 겹침 {worst_r:.3f} mm³ {_ko(where_r)}".rstrip()))
     # 7. 틀: 창이 도르래·줄을 지나게, 서포트 없이 뽑기
     pul_y, pul_z = 2 * R_O, W
     win_y, win_z = 2 * HI, 2 * ZI
     rope_top = R_C + ROPE_D / 2
     rows.append(K.row("틀 창에 도르래가 들어감", win_y - pul_y >= 1.0 and win_z - pul_z >= 0.8 and HI - rope_top >= 1.0,
                       f"창 {win_y:.1f}×{win_z:.1f} mm 에 도르래 {pul_y:.1f}×{pul_z:.1f} mm(위·아래 {(win_y - pul_y) / 2:.2f}, 앞뒤 {(win_z - pul_z) / 2:.2f} mm 여유), "
-                      f"줄 바깥 {rope_top:.2f} 와 막대 사이 {HI - rope_top:.2f} mm. 도르래는 틀 옆에서 밀어 넣어요(틀 길이 {FL:g} mm, 줄은 틀 밖으로 지나요)"))
+                      f"줄 바깥 {rope_top:.2f} mm 와 막대 사이 {HI - rope_top:.2f} mm. 도르래는 틀 옆에서 밀어 넣어요(틀 길이 {FL:g} mm, 줄은 틀 밖으로 지나요)"))
     spans = dict(축구멍=K.FIT_D, 귀구멍=2 * EYE_R)
     rows.append(K.row("틀을 받침 없이 뽑음", max(spans.values()) <= 6.0 and FL >= 10,
-                      f"관을 세워 뽑아 바닥에 닿는 면은 틀 단면 전체. 옆으로 뚫린 구멍은 눈물 모양: 축 구멍 Ø{K.FIT_D:g}, 귀 구멍 Ø{2 * EYE_R:g}(5.7 mm 이하 걸침). 두레박의 26 mm 가로 막대는 n458 과 같은 걸침"))
+                      f"관을 세워 뽑아 바닥에 닿는 면은 틀 단면 전체. 옆으로 뚫린 구멍은 눈물 모양: 축 구멍 Ø{K.FIT_D:g}, 귀 구멍 Ø{2 * EYE_R:g}(5.7 mm 이하 걸침). 두레박의 26 mm 가로 막대는 458 번 두레박과 같은 걸침"))
     # 8. 살 두께
     pl2 = K.min_wall(unary_union([affinity.translate(pulley_front(0, 0), 0, 0)]).difference(K.turn_hole()))
     eye_wall = LUG_H - EYE_C - EYE_R
@@ -711,28 +720,28 @@ def check():
     wname = min(walls, key=walls.get)
     fr_w = K.min_wall(frame_front(0, 0))
     rows.append(K.row("살 두께 2 mm 이상", wmin >= K.MIN_WALL and (pl2 is None or pl2 >= 2.0) and (fr_w is None or fr_w >= 2.0),
-                      f"가장 얇은 곳 {wmin:.2f} mm({wname}). 틀 판·막대 {WALL:g}·{BAR:g} mm, 귀 구멍 위 {eye_wall:.1f} 아래 {eye_wall2:.1f} mm, 도르래 바퀴살 {SPOKE_W:g} mm, 바퀴 평면 {pl2:.1f} mm"))
+                      f"가장 얇은 곳 {wmin:.2f} mm({wname.replace(chr(95), chr(32))}). 틀 판·막대 {WALL:g}·{BAR:g} mm, 귀 구멍 위 {eye_wall:.1f} 아래 {eye_wall2:.1f} mm, 도르래 바퀴살 {SPOKE_W:g} mm, 바퀴 평면 {pl2:.1f} mm"))
     # 9. 동전 넣는 자리
     in_bot = 2 * (B_RO_BOT - B_WALL)
     gap_in = (-HUB_R) - B_RIM
     depth = (B_RIM - B_BOT) - B_FLOOR
     leg_in = 2 * (B_RO_TOP - B_WALL)
     rows.append(K.row("동전 넣는 자리", in_bot >= COIN_D + 0.8 and gap_in >= 5.0 and leg_in >= COIN_D + 1.5 and depth / COIN_T >= N_LOAD,
-                      f"통 바닥 안지름 {in_bot:.0f} ≥ Ø{COIN_D:g}+0.8, 가로 막대 밑 틈 {gap_in:.1f} mm, 깊이 {depth:.1f} mm 에 동전 {int(depth / COIN_T)}개까지(쓰는 것 {N_LOAD}개)"))
+                      f"통 바닥 안지름 {in_bot:.0f} mm 는 동전 Ø{COIN_D:g} mm 보다 0.8 mm 이상 커요, 가로 막대 밑 틈 {gap_in:.1f} mm, 깊이 {depth:.1f} mm 에 동전 {int(depth / COIN_T)}개까지(쓰는 것 {N_LOAD}개)"))
     # 10. 끈 길이
     L_pull, L_hang = plen(rope_pull(0.0)), plen(rope_hang(0.0))
     rows.append(K.row("끈 길이", L_pull + 80 <= 350 and L_hang + 60 <= 200,
-                      f"당김 줄 {L_pull:.0f} + 꼬치 감기·두레박 매듭 여유 80 = {L_pull + 80:.0f} mm → 35 cm, 걸이 줄 {L_hang:.0f} + 매듭 둘 60 = {L_hang + 60:.0f} mm → 20 cm, 연결 끈 6 cm 둘(두 구멍 사이 {LINK:g} mm 보이게 양 끝 매듭)"))
+                      f"당김 줄 {L_pull:.0f} + 꼬치 감기·두레박 매듭 여유 80 = {L_pull + 80:.0f} mm → 35 cm, 걸이 줄 {L_hang:.0f} + 매듭 둘 60 = {L_hang + 60:.0f} mm → 20 cm, 연결 끈 6 cm 1줄(두 구멍 사이 {LINK:g} mm 보이게 양 끝 매듭)"))
     # 11. 축 자리·꼬치
     on = K.name_of(XA, YA) == H_A and K.name_of(XN, YN) == H_N
     over = SK_Z1
     tilt = math.degrees(math.atan2(abs(XN - (XM - R_C)), YN - YM0))
     rows.append(K.row("꼬치 자리·길이·외팔 60 mm 이내", on and over <= 60.0 and SK_Z1 - (Z_RING2 + 2) >= 0.4 and abs(tilt) < 5.0,
-                      f"위 도르래 {H_A}({XA:g}, {YA:g}), 줄 매는 꼬치 {H_N}({XN:g}, {YN:g}). {SK_LEN} mm 꼬치는 뒤판 앞으로 {over:g} mm(고리·도르래가 받쳐요), "
+                      f"위 도르래는 구멍 {H_A}, 줄 매는 꼬치는 구멍 {H_N} 에 꽂아요. {SK_LEN} mm 꼬치는 뒤판 앞으로 {over:g} mm(고리·도르래가 받쳐요), "
                       f"앞 고리 앞 {SK_Z1 - (Z_RING2 + 2):.1f} mm. 틀 축 꼬치 {SK_BLOCK} mm 는 앞뒤 판이 둘 다 잡아 외팔이 아니에요. 당김 줄이 기우는 각 {tilt:.1f}°"))
     # 12. 틀 속 꼬치 길이
     need = 2 * ZO + 4.0
-    rows.append(K.row("틀 축 꼬치 길이", SK_BLOCK >= need + 2.0 and SK_BLOCK % 5 == 0, f"틀 {2 * ZO:g} + 고리 4 = {need:g} mm, 꼬치 {SK_BLOCK} mm(양 끝 {(SK_BLOCK - need) / 2:g} mm 남음, 5 mm 단위)"))
+    rows.append(K.row("틀 축 꼬치 길이", SK_BLOCK >= need + 2.0 and SK_BLOCK % 5 == 0, f"틀 {2 * ZO:g} mm + 고리 4 mm = {need:g} mm, 꼬치 {SK_BLOCK} mm(양 끝 {(SK_BLOCK - need) / 2:g} mm 남음, 5 mm 단위)"))
     # 13. 구멍 크기·두레박끼리
     rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05, f"도는 구멍 Ø{K.TURN_D}(도르래), 꼭 끼는 구멍 Ø{K.FIT_D}(틀·고리), 꼬치 Ø{K.SKEWER_D}"))
     gap_b = (XF - B_RO_TOP) - (XM + B_RO_TOP)
@@ -799,7 +808,7 @@ def steps3d():
                       dict(kind="ring", t=2, solid=ring_solid(nx, ny, Z_RING2, 2.0))]),
             dict(text="왼쪽 움직도르래를 만들어요. 틀의 열린 창으로 도르래를 옆에서 밀어 넣고, 앞 판·도르래·뒤 판 구멍을 맞춰 25 mm 꼬치를 끼워요. 양 끝에 2 mm 고리를 끼워요.",
                  add=block(XM, yM, rm)),
-            dict(text="오른쪽 움직도르래도 똑같이 만들어요. 줄을 걸 때까지 손으로 잡아요(왼쪽은 6번 줄 높이, 오른쪽은 10번 줄 높이).",
+            dict(text="오른쪽 움직도르래도 똑같이 만들어요. 줄을 걸 때까지 손으로 잡아요(왼쪽 틀 가운데는 K6 구멍, 오른쪽 틀 가운데는 K10 구멍과 같은 높이).",
                  add=block(XB, yB, rb)),
             dict(text="걸이 줄(20 cm)로 두 틀의 위 귀를 위 도르래 위로 이어요. 당김 줄(35 cm)은 I14 꼬치에 매고, 왼쪽 도르래 밑, 오른쪽 도르래 위로 지나 아래로 내려, 당김 두레박에 매요.",
                  add=[dict(kind="buy", label="끈(걸이 줄) 20 cm", solid=tube(ph)),

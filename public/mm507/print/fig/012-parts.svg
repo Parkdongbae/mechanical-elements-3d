@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 900" width="1020" height="900" role="img" aria-label="012 고정 도르래 부품">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 940" width="1020" height="940" role="img" aria-label="012 고정 도르래 부품">
 <title>012 고정 도르래 부품</title>
 <style>
 text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;stroke-linejoin:round}
@@ -79,16 +79,16 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M608.00,763.80 L608.00,757.20 L512.00,757.20 L512.00,763.80 L608.00,763.80Z" fill="#cbd5e1" fill-opacity="1.0" fill-rule="evenodd" stroke="#475569" stroke-width="0.8" stroke-linejoin="round"/>
 <path d="M671.91,707.11 L674.30,700.53 L584.09,667.69 L581.70,674.27 L671.91,707.11Z" fill="#f1f5f9" fill-opacity="1.0" fill-rule="evenodd" stroke="#475569" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="2 2"/>
 <line x1="728.0" y1="702.0" x2="680.0" y2="686.0" class="arr" marker-end="url(#ar)"/>
-<text x="40.0" y="790.0" class="s" font-size="11" text-anchor="start">꼬치 자르기 (지름 5 mm 대나무 꼬치)</text>
-<text x="40.0" y="808.0" class="s" font-size="11" text-anchor="start">40 mm × 1개  도르래 축</text>
-<text x="40.0" y="826.0" class="s" font-size="11" text-anchor="start">자른 끝은 사포로 다듬어요</text>
-<text x="40.0" y="844.0" class="s" font-size="11" text-anchor="start"></text>
-<text x="40.0" y="862.0" class="s" font-size="11" text-anchor="start">멈춤 고리(공용)</text>
-<text x="40.0" y="880.0" class="s" font-size="11" text-anchor="start">4 mm × 4개, 2 mm × 1개 (도르래 축에)</text>
-<text x="420.0" y="790.0" class="s" font-size="11" text-anchor="start">사서 쓰는 것</text>
-<text x="420.0" y="808.0" class="s" font-size="11" text-anchor="start">끈: 지름 1.5 mm 안팎 면실 끈 25 cm 1줄</text>
-<text x="420.0" y="826.0" class="s" font-size="11" text-anchor="start">추: 100원 동전 7개(오른쪽 3개 + 왼쪽 실험용 4개)</text>
-<text x="420.0" y="844.0" class="s" font-size="11" text-anchor="start"></text>
-<text x="420.0" y="862.0" class="s" font-size="11" text-anchor="start">뽑을 부품</text>
-<text x="420.0" y="880.0" class="s" font-size="11" text-anchor="start">도르래 바퀴 1, 두레박 2(같은 모양)</text>
+<text x="40.0" y="835.0" class="s" font-size="11" text-anchor="start">꼬치 자르기 (지름 5 mm 대나무 꼬치)</text>
+<text x="40.0" y="853.0" class="s" font-size="11" text-anchor="start">40 mm × 1개  도르래 축</text>
+<text x="40.0" y="871.0" class="s" font-size="11" text-anchor="start">자른 끝은 사포로 다듬어요</text>
+<text x="40.0" y="889.0" class="s" font-size="11" text-anchor="start"></text>
+<text x="40.0" y="907.0" class="s" font-size="11" text-anchor="start">멈춤 고리(공용)</text>
+<text x="40.0" y="925.0" class="s" font-size="11" text-anchor="start">4 mm × 4개, 2 mm × 1개 (도르래 축에)</text>
+<text x="420.0" y="835.0" class="s" font-size="11" text-anchor="start">사서 쓰는 것</text>
+<text x="420.0" y="853.0" class="s" font-size="11" text-anchor="start">끈: 지름 1.5 mm 안팎 면실 끈 25 cm 1줄</text>
+<text x="420.0" y="871.0" class="s" font-size="11" text-anchor="start">추: 100원 동전 7개(오른쪽 3개 + 왼쪽 실험용 4개)</text>
+<text x="420.0" y="889.0" class="s" font-size="11" text-anchor="start"></text>
+<text x="420.0" y="907.0" class="s" font-size="11" text-anchor="start">뽑을 부품</text>
+<text x="420.0" y="925.0" class="s" font-size="11" text-anchor="start">도르래 바퀴 1, 두레박 2(같은 모양)</text>
 </svg>

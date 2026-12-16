@@ -54,7 +54,7 @@ D_RING2_F = D_PB + W + 0.5             # 고정 도르래 앞 고리 뒷면 26.5
 SK_F = 35                              # 고정 도르래 축 꼬치
 SK_Z0 = BF - K.BOARD_T
 T_RING4 = 5                            # 끈 묶는 기둥 뒤 고리(4 mm) 수 → 끈 높이 20.25 ~ 21.75
-D_RING2_T = 4.0 * T_RING4 + 2.5        # 기둥 앞 고리 뒷면 22.5
+D_RING2_T = 4.0 * T_RING4 + 3.0        # 기둥 앞 고리 뒷면 23(뒤·앞 고리 사이 3 mm: 끈 1.5 mm 한 바퀴 + 여유)
 SK_T = 35                              # 끈 묶는 기둥 꼬치
 SK_M = 20                              # 움직도르래 축 꼬치(틀에 끼움)
 
@@ -238,7 +238,7 @@ PARTS = [
          pose="뒷면을 바닥에 놓고 서서 뽑아요. 받침 필요 없음(바퀴살 창은 위아래로 곧게 뚫려요)"),
     dict(file="013-moving-pulley.stl", label="움직도르래(고정 도르래보다 작아요)", count=1, make=mpulley_p,
          pose="뒷면을 바닥에 놓고 서서 뽑아요. 받침 필요 없음"),
-    dict(file="013-frame.stl", label="움직도르래 틀(옆판 2장 + 받침 + 아래 눈, 한 몸)", count=1, make=frame_p,
+    dict(file="013-frame.stl", label="움직도르래 틀(옆판 2장 + 받침 + 아래 눈(끈을 거는 작은 구멍), 한 몸)", count=1, make=frame_p,
          pose="받침 쪽을 바닥에 놓고 옆판이 위로 서게 뽑아요. 옆판 꼬치 구멍·아래 눈은 옆으로 뚫려 있어요(눈은 위가 뾰족한 눈물 모양). 받침 필요 없음"),
     dict(file="013-bucket.stl", label="두레박(동전 추를 담는 통 + ㅠ 손잡이)", count=2, make=bucket_print,
          pose="입이 위로 가게 바닥에 놓고 뽑아요. 손잡이 가로 막대는 다리처럼 걸쳐 뽑혀요(받침 없음)"),
@@ -253,7 +253,7 @@ BUY = [("끈(지름 1.5 mm 안팎 면실 끈. 미끄러운 나일론 끈은 피�
        ("추: 100원 동전", f"매달린 두레박 {N_LOAD}개 + 자유단 두레박 {N_FREE}개 = 모두 {N_LOAD + N_FREE}개")]
 
 GUIDE = dict(
-    principle="도르래에는 제자리에 붙어 있는 고정 도르래와, 짐과 같이 올라가는 움직도르래가 있어요. 끈 한쪽 끝을 기둥에 묶고, 끈을 움직도르래 아래로 돌려 고정 도르래를 넘겨요. "
+    principle="도르래에는 제자리에 붙어 있는 고정 도르래와, 짐과 같이 올라가는 움직도르래가 있어요. 끈 한쪽 끝을 기둥에 묶고, 끈을 움직도르래 아래로 돌려 고정 도르래를 넘겨요. 넘어와 늘어진 반대쪽 끝은 자유단이라고 불러요(여기에도 두레박을 달아요). "
               "짐을 받치는 끈이 두 가닥이라 짐 무게를 절반씩 나눠 들어요. 그래서 끈 끝에는 짐 무게의 절반만 걸려도 짐이 멈춰 서 있어요. "
               "대신 짐이 1 올라가려면 끈 끝은 2 내려와야 해요. 힘은 절반이 되고, 끈을 움직이는 거리는 두 배가 돼요.",
     steps=[
@@ -262,9 +262,9 @@ GUIDE = dict(
         "고정 도르래를 끼우고, 꼬치 끝에 2 mm 고리를 끼워요(도르래와 0.5 mm 띄워요).",
         f"끈 묶는 기둥: 뒤에서 {HOLE_T} 구멍에 {SK_T} mm 꼬치를 끼우고 4 mm 고리 {T_RING4}개를 뒤판 앞면까지 밀어 넣어요.",
         f"움직도르래 틀의 두 옆판 사이에 움직도르래를 넣고, {SK_M} mm 꼬치를 한 옆판 구멍 → 도르래 → 다른 옆판 구멍으로 꿰어요. 꼬치가 틀에 꼭 끼워져 있고 도르래만 돌아요.",
-        "두레박 둘 가운데 하나를 움직도르래 틀의 아래 눈에 짧은 끈(15 cm) 고리로 매달고, 다른 하나는 자유단으로 써요. 매달린 두레박 줄 구멍은 틀 눈보다 12 mm 아래예요.",
-        "긴 끈(35 cm)의 한쪽 끝을 기둥에 두 번 감아 매듭지어요(고리 사이). 끈을 움직도르래 아래로 돌려 올려 고정 도르래 위를 넘기고, 끝을 자유단 두레박 줄 구멍에 매요. "
-        f"움직도르래가 가장 낮을 때(두레박 바닥이 바닥판에서 약 3 mm 위) 자유단 두레박 줄 구멍이 바닥판 위 {E0:.0f} mm 에 오게 끈 길이를 맞춰요. 기둥 앞 끝에 2 mm 고리를 끼워요.",
+        "두레박 둘 가운데 하나를 움직도르래 틀의 아래 눈에 짧은 끈(15 cm) 고리로 매달고, 다른 하나는 자유단(끈의 늘어진 끝)에 달 거예요. 매달린 두레박 줄 구멍은 틀 눈보다 12 mm 아래예요.",
+        "긴 끈(35 cm)의 한쪽 끝을 기둥의 두 고리 사이에 한 바퀴 감아 매듭지어요. 끈을 움직도르래 아래로 돌려 올려 고정 도르래 위를 넘기고, 끝을 자유단 두레박 줄 구멍에 매요. "
+        f"움직도르래가 가장 낮을 때(두레박 바닥이 바닥판에서 약 3 mm 위) 자유단 두레박 줄 구멍이 뒤판 9번 줄 구멍(높이 {E0:.0f} mm)과 같은 높이에 오게 끈 길이를 맞춰요. 기둥 앞 끝에 2 mm 고리를 끼워요.",
         f"동전을 매달린 두레박에 {N_LOAD}개, 자유단 두레박에 {N_FREE}개 넣어요. 손으로 자유단 두레박을 밀어 보고 놓으면 그 자리에 멈춰요. "
         "자유단을 내리면 움직도르래가 올라가요.",
     ],
@@ -516,6 +516,11 @@ def draw():
 
 
 # ═════════════════ 검사 ═════════════════
+KO = dict(frame="움직도르래 틀", mpulley="움직도르래", axleM="움직도르래 꼬치", loadB="짐 두레박", freeB="자유단 두레박", board="뒤판", base="바닥판",
+          skF="고정 도르래 꼬치", skT="기둥 꼬치", ringF="고정 도르래 뒤 고리", ringF2="고정 도르래 앞 고리", ringT="기둥 뒤 고리", ringT2="기둥 앞 고리",
+          fpulley="고정 도르래", ringsF="고정 도르래 고리", ringsT="기둥 고리", free="자유단 쪽 끈", fm="가운데 곧은 끈", tie="기둥 쪽 끈")
+
+
 def _slice_polys(m, z):
     """입체를 z(모델 좌표) 평면으로 자른 모양(shapely)"""
     cs = m.slice(z)
@@ -531,16 +536,16 @@ def check():
     ok_align = (abs((FX + RFC) - (MX - RMC)) < 1e-9 and abs((MX + RMC) - TX) < 1e-9
                 and K.name_of(FX, FY) == HOLE_F and K.name_of(TX, TY) == HOLE_T and abs(EX - (FX - RFC)) < 1e-9)
     rows.append(K.row("끈이 곧게 내려와요(축 자리)", ok_align,
-                      f"고정 도르래 {HOLE_F}({FX:.0f}, {FY:.0f}) 오른쪽 끈 x={FX + RFC:.0f} = 움직도르래 왼쪽 끈 x={MX - RMC:.0f}, "
-                      f"오른쪽 끈 x={MX + RMC:.0f} = 기둥 {HOLE_T}({TX:.0f}, {TY:.0f}), 자유단 x={EX:.0f}"))
+                      f"고정 도르래({HOLE_F})에서 오른쪽으로 내려오는 끈은 움직도르래 왼쪽 끈과 같은 세로선 위에 있고, "
+                      f"움직도르래 오른쪽 끈은 기둥({HOLE_T}) 바로 아래에 있어요. 자유단 끈은 고정 도르래 왼쪽 끈과 같은 세로선에서 곧게 내려와요"))
     # 2. 끈 길이: 어느 자세에서나 같다
     lens = [rope_len(d) for d in DEG_STEPS]
     dlen = max(lens) - min(lens)
     rl = lens[0]
     knot = 50.0                          # 기둥 감기 + 매듭 2개 여유
-    rows.append(K.row("끈 길이가 일정(오르내림 11자세)", dlen < 1e-6,
-                      f"자세마다 끈 길이 {rl:.1f} mm 로 같아요(짐 d 올라가면 자유단 2d 내려와요). 끈 {rl + knot:.0f} mm → 35 cm 를 잘라요(맞춘 뒤 남는 끈은 잘라요)"))
-    rows.append(K.row("끈 여유", rl + knot <= 350 and rl + knot >= 300, f"{rl:.0f} + 매듭 {knot:.0f} = {rl + knot:.0f} ≤ 350 mm"))
+    rows.append(K.row("끈 길이가 일정(오르내림 11곳에서 확인)", dlen < 1e-6,
+                      f"어느 위치에서나 끈 길이 {rl:.1f} mm 로 같아요(짐이 올라간 길이의 2배만큼 자유단이 내려와요). 끈 {rl + knot:.0f} mm → 35 cm 를 잘라요(맞춘 뒤 남는 끈은 잘라요)"))
+    rows.append(K.row("끈 여유", rl + knot <= 350 and rl + knot >= 300, f"{rl:.0f} + 매듭 {knot:.0f} = {rl + knot:.0f} mm 는 350 mm 이하"))
     # 3. 힘·거리
     d_load, d_free = STROKE, ee(0) - ee(STROKE)
     rows.append(K.row("거리 2배", abs(d_free - 2 * d_load) < 1e-9 and d_free == 50.0,
@@ -552,8 +557,8 @@ def check():
     km = 2 * 0.3 * (K.SKEWER_D / 2) / RMC
     band = half * (kf + km / 2)
     rows.append(K.row("힘 1/2 (동전으로 견줌)", abs(wf - half) <= band,
-                      f"짐 쪽 전체 {wm:.1f} g(틀·도르래 {M_FRAME + M_MPUL + M_AXLE + M_LOOP:.1f} + 두레박 {M_BUCKET:.1f} + 동전 {N_LOAD}개 {N_LOAD * COIN_G:.1f}) 의 절반 {half:.1f} g "
-                      f"↔ 자유단 두레박 {M_BUCKET:.1f} + 동전 {N_FREE}개 {N_FREE * COIN_G:.1f} = {wf:.1f} g. 차 {wf - half:+.1f} g 는 축 마찰이 잡는 폭 ±{band:.1f} g 안"))
+                      f"짐 쪽 전체 {wm:.1f} g(틀·도르래 {M_FRAME + M_MPUL + M_AXLE + M_LOOP:.1f} g + 두레박 {M_BUCKET:.1f} g + 동전 {N_LOAD}개 {N_LOAD * COIN_G:.1f} g) 의 절반 {half:.1f} g "
+                      f"와 자유단 쪽 무게(두레박 {M_BUCKET:.1f} g + 동전 {N_FREE}개 {N_FREE * COIN_G:.1f} g = {wf:.1f} g)를 견줘요. 차 {wf - half:+.1f} g 는 축 마찰이 잡는 폭 ±{band:.1f} g 안"))
     # 5. 끈이 헛돌지 않음(도르래가 끈과 같이 돎)
     T = half
     mu = 0.25
@@ -569,14 +574,14 @@ def check():
     depth = (B_RIM - B_BOT) - B_FLOOR
     n_max = int(depth / COIN_T)
     rows.append(K.row("동전 넣는 자리", in_bot >= COIN_D + 0.8 and gap_in >= 5.0 and leg_in >= COIN_D + 1.5 and n_max >= max(N_LOAD, N_FREE) + 2,
-                      f"통 바닥 안지름 {in_bot:.0f} ≥ 100원 Ø{COIN_D:g}+0.8, 가로 막대 밑 틈 {gap_in:.1f} mm, 다리 사이 {leg_in:.0f} mm, 깊이 {depth:.0f} mm 에 동전 {n_max}개까지(쓰는 건 {N_LOAD}·{N_FREE}개)"))
+                      f"통 바닥 안지름 {in_bot:.0f} mm 는 100원 동전 Ø{COIN_D:g} mm 보다 0.8 mm 이상 커요, 가로 막대 밑 틈 {gap_in:.1f} mm, 다리 사이 {leg_in:.0f} mm, 깊이 {depth:.0f} mm 에 동전 {n_max}개까지(쓰는 건 {N_LOAD}·{N_FREE}개)"))
     # 7. 높이·바닥
     low_load = ey_load(0) + B_BOT - BASE_TOP
     top_free = (FY - RO_F) - (ee(0) + HUB_RB)
     free_bot = ee(STROKE) + B_BOT - BASE_TOP
     rows.append(K.row("바닥·위쪽 틈", low_load >= 2.0 and top_free >= 8.0 and free_bot >= 2.0,
                       f"짐 두레박 바닥↔바닥판 {low_load:.1f} mm(가장 낮을 때), 자유단이 가장 높을 때 두레박↔고정 도르래 {top_free:.1f} mm, 자유단이 가장 낮을 때 바닥판과 {free_bot:.1f} mm"))
-    rows.append(K.row("짐이 가장 높을 때", True, f"움직도르래 가운데 y {ym(STROKE):.0f}, 맨 위 {ym(STROKE) + RO_M:.0f}(고정 도르래 아래 {FY - RO_F:.0f} 보다 낮고 기둥과도 떨어져 있어요)"))
+    rows.append(K.row("짐이 가장 높을 때", True, f"움직도르래 가운데 높이 {ym(STROKE):.0f} mm, 맨 위 {ym(STROKE) + RO_M:.0f} mm(고정 도르래 맨 아래 {FY - RO_F:.0f} mm 보다 낮고 기둥과도 떨어져 있어요. 높이는 바닥판 아랫면에서 잰 값)"))
     # 8. 겹침(3D, 11자세)
     stat = dict(board=bx(-115, 115, 3, 173, BF - K.BOARD_T, BF), base=bx(-120, 120, 0, BASE_TOP, -48, 48))
     sk_f = mf.Manifold.cylinder(SK_F, K.SKEWER_D / 2, circular_segments=48).translate((FX, FY, SK_Z0))
@@ -599,12 +604,12 @@ def check():
                     continue                   # 꼬치가 구멍을 지나는 곳(아래에서 따로 틈 검사)
                 v = vol(mov[a] ^ mov[b])
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} d={d:g}"
+                    worst, where = v, f"{KO.get(a, a)}↔{KO.get(b, b)} (짐을 {d:g} mm 올렸을 때)"
             for b, mb in stat.items():
                 v = vol(mov[a] ^ mb)
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} d={d:g}"
-    rows.append(K.row("부품 겹침 0 (11자세)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
+                    worst, where = v, f"{KO.get(a, a)}↔{KO.get(b, b)} (짐을 {d:g} mm 올렸을 때)"
+    rows.append(K.row("부품 겹침 0(11곳 위치에서)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
     # 9. 끈이 다른 부품에 안 쓸림: 끈 면(z = ZC)에서 자른 모양과의 거리
     rope_min, rwhere = 1e9, ""
     for d in (0.0, STROKE / 2, STROKE):
@@ -626,7 +631,7 @@ def check():
                     continue                     # 이 끈이 감기거나 매달리는 곳
                 dist = seg.distance(g) - ROPE_D / 2
                 if dist < rope_min:
-                    rope_min, rwhere = dist, f"{sn}끈↔{tn} d={d:g}"
+                    rope_min, rwhere = dist, f"{KO.get(sn, sn)}↔{KO.get(tn, tn)} (짐을 {d:g} mm 올렸을 때)"
     rows.append(K.row("끈이 다른 부품에 쓸리지 않음", rope_min >= 2.0, f"끈 가장자리와 가장 가까운 부품 {rope_min:.1f} mm ({rwhere})"))
     # 10. 홈이 끈을 잡는가
     run = GRV
@@ -643,7 +648,7 @@ def check():
     wname = min(walls, key=walls.get)
     pl2 = K.min_wall(pulley_front(0, 0, RO_M, RB_M, WIN_M))
     rows.append(K.row("살 두께 2 mm 이상", wmin >= K.MIN_WALL and (pl2 is None or pl2 >= 2.0),
-                      f"가장 얇은 곳 {wmin:.2f} mm({wname}). 옆판 {FR_T} mm, 통 벽 {B_WALL} mm, 바퀴살 {SPOKE_W} mm, 움직도르래 평면 {pl2:.1f} mm"))
+                      f"가장 얇은 곳 {wmin:.2f} mm({wname.replace(chr(95), chr(32))}). 옆판 {FR_T} mm, 통 벽 {B_WALL} mm, 바퀴살 {SPOKE_W} mm, 움직도르래 평면 {pl2:.1f} mm"))
     # 12. 틈
     rows.append(K.row("구멍 크기·틈", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05 and FR_GAP >= 0.4,
                       f"도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}, 도르래↔틀 옆판 {FR_GAP} mm"))
@@ -651,11 +656,11 @@ def check():
     over_t = D_RING2_T + 2.0
     ok_len = SK_F - K.BOARD_T - over_f >= 0.0 and SK_T - K.BOARD_T - over_t >= 0.0
     rows.append(K.row("꼬치 길이·외팔 60 mm 이내", ok_len and SK_F - K.BOARD_T <= 40 and SK_T - K.BOARD_T <= 40,
-                      f"고정 도르래 축: 뒤판 앞으로 {SK_F - K.BOARD_T} mm (고리 끝까지 {over_f:.1f}), 기둥 {SK_T - K.BOARD_T} mm (고리 끝 {over_t:.1f}) — 둘 다 40 mm 이내"))
+                      f"고정 도르래 축: 뒤판 앞으로 {SK_F - K.BOARD_T} mm (고리 끝까지 {over_f:.1f} mm), 기둥 {SK_T - K.BOARD_T} mm (고리 끝 {over_t:.1f} mm) — 둘 다 40 mm 이내"))
     rows.append(K.row("끈 묶는 자리", D_RING2_T - 4.0 * T_RING4 >= 2.0 and abs(4.0 * T_RING4 + (D_RING2_T - 4.0 * T_RING4) / 2 - DC) < 1.0,
-                      f"뒤 고리 끝 {4.0 * T_RING4:g} ~ 앞 고리 {D_RING2_T:g} 사이 {D_RING2_T - 4.0 * T_RING4:g} mm 에 끈이 감겨요(끈 면 {DC:g})"))
+                      f"뒤판 앞면에서 잰 거리로 뒤 고리 끝 {4.0 * T_RING4:g} mm ~ 앞 고리 {D_RING2_T:g} mm 사이, 곧 {D_RING2_T - 4.0 * T_RING4:g} mm 틈에 끈이 감겨요(끈이 지나는 면은 {DC:g} mm)"))
     # 13. 축 자리
-    rows.append(K.row("축 자리가 뒤판 구멍 위", K.name_of(FX, FY) == HOLE_F and K.name_of(TX, TY) == HOLE_T, f"{HOLE_F}({FX:.0f}, {FY:.0f}), {HOLE_T}({TX:.0f}, {TY:.0f})"))
+    rows.append(K.row("축 자리가 뒤판 구멍 위", K.name_of(FX, FY) == HOLE_F and K.name_of(TX, TY) == HOLE_T, f"고정 도르래 축은 구멍 {HOLE_F}, 끈 묶는 기둥은 구멍 {HOLE_T} 에 있어요"))
     return rows
 
 
@@ -716,11 +721,11 @@ def steps3d():
                  add=[dict(kind="print", file="013-frame.stl", solid=mv(frame_asm(d))),
                       dict(kind="print", file="013-moving-pulley.stl", solid=mv(mpulley_asm(d))),
                       dict(kind="skewer", len=SK_M, solid=ax_m)]),
-            dict(text="두레박 둘을 준비해요. 하나는 짧은 끈 고리로 틀의 아래 눈에 매달아 짐으로 써요. 다른 하나는 자유단이 될 거예요.",
+            dict(text="두레박 둘을 준비해요. 하나는 짧은 끈 고리로 틀의 아래 눈(끈을 거는 작은 구멍)에 매달아 짐으로 써요. 다른 하나는 자유단이 될 거예요.",
                  add=[dict(kind="print", file="013-bucket.stl", solid=mv(bucket_asm(MX, el))),
                       dict(kind="print", file="013-bucket.stl", solid=mv(bucket_asm(EX, ee(d)))),
                       dict(kind="buy", label="짧은 끈(지름 1.5 mm 면실) 15 cm", solid=loop)]),
-            dict(text="긴 끈(35 cm) 한쪽 끝을 기둥에 두 번 감아 매듭지어요. 끈을 움직도르래 아래로 돌려 올려 고정 도르래를 넘기고, 끝을 자유단 두레박 줄 구멍에 매요. "
+            dict(text="긴 끈(35 cm) 한쪽 끝을 기둥의 두 고리 사이에 한 바퀴 감아 매듭지어요. 끈을 움직도르래 아래로 돌려 올려 고정 도르래를 넘기고, 끝을 자유단 두레박 줄 구멍에 매요. "
                       "기둥 앞 끝에 얇은 고리(2 mm)를 끼워 끈이 빠지지 않게 해요.",
                  add=[dict(kind="buy", label="긴 끈(지름 1.5 mm 면실) 35 cm", solid=tube(rope_pts(d, 24), DC)),
                       dict(kind="ring", t=2, solid=ring(TX, TY, D_RING2_T, 2))]),

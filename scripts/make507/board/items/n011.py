@@ -372,7 +372,7 @@ GUIDE = dict(
               "풀리가 드럼보다 조금 커서(지름 39 mm 대 35 mm) 풀리는 천천히 돌고 대신 힘은 조금 더 세져요(드럼 10바퀴에 풀리 9바퀴).",
     steps=[
         f"꼬치를 잘라요. {SK_PUL} mm 1개, {SK_TAB} mm 5개, {KNOB_LEN} mm 1개. 자른 끝은 사포로 다듬어요.",
-        f"풀리 축: {HOLE_PUL} 구멍에 {SK_PUL} mm 꼬치를 뒤에서 꼭 끼워 끝이 뒤판 뒷면과 같게 해요. 앞에서 2 mm 고리 1개를 뒤판 앞면까지 밀어 넣고, 풀리를 허브가 뒤로 가게 끼워요(앞 고리는 나중에).",
+        f"풀리 축: {HOLE_PUL} 구멍에 {SK_PUL} mm 꼬치를 뒤에서 꼭 끼워 끝이 뒤판 뒷면과 같게 해요. 앞에서 2 mm 고리 1개를 뒤판 앞면까지 밀어 넣고, 풀리를 허브(가운데 꼬치 구멍이 있는 두툼한 통 부분)가 뒤로 가게 끼워요(앞 고리는 나중에).",
         f"왼쪽 받침(굴대 구멍이 헐거운 것): 받침의 넓은 판을 뒤판 앞면에 대고 판 구멍을 {HOLE_BL[0]}·{HOLE_BL[1]} 구멍에 맞춰요. {SK_TAB} mm 꼬치 2개를 판 구멍으로 눌러 끼워 꼬치 끝이 판 앞면보다 1 mm 쯤 나오게 해요.",
         "드럼: 드럼의 육각 끝을 오른쪽에서 왼쪽 받침의 큰 구멍으로 밀어 넣어요. 드럼 왼쪽 턱이 받침 가까이 올 때까지 넣어요.",
         "고무줄: 풀리에 먼저 걸고, 드럼의 오른쪽 끝에서 밀어 드럼 한가운데 벨트 자리에 걸어요. 고무줄이 저절로 90° 비틀리게 두어요. 한쪽 가닥이 풀리 왼쪽 가장자리에서 곧게 올라가요.",
@@ -497,10 +497,10 @@ def draw_assembly():
     f.label(XL - 3, DY + TAB_H / 2, -66, 142, "왼쪽 받침", anchor="start")
     f.label(XR + 3, DY + TAB_H / 2, 8, 142, "오른쪽 받침", anchor="start")
     f.label(XP + 12, PY + 13, 16, 80, "풀리", anchor="start")
-    f.label(XB, 82, -74, 84, "고무줄(90° 비틀려 걸려요)", anchor="start")
+    f.label(XB, 55, -74, 50, "고무줄(90° 비틀려 걸려요)", anchor="start")
     f.label(X_CR - 7, DY - KNOB_R - 6, -74, 66, "손잡이(옆모습)", anchor="start")
     # 왼쪽에서 본 모습(가로 = 앞뒤 z, 세로 = 위아래 y)
-    f.text(640, 100, "왼쪽에서 본 모습 (왼쪽이 뒤판, 오른쪽이 앞)", "t", "start", px=True)
+    f.text(690, 72, "왼쪽에서 본 모습 (왼쪽이 뒤판, 오른쪽이 앞)", "t", "start", px=True)
     f.at(660, 695, 3.7)
     f.path(box(-K.BOARD_T, 3, 0, 162), "#e8d3b0", "#9a7b4f", 1.2)
     f.path(box(-6, 0, 56, K.BASE_TOP), "#cdb18a", "#9a7b4f", 1.0)
@@ -521,7 +521,7 @@ def draw_assembly():
     f.text(ZC, DY - DR_FL_R - 4.5, "드럼(옆에서 본 원)", "s")
     f.text(ZC + 6, PY - R_PUL - 4.5, "풀리(옆에서 본 띠)", "s", "start")
     f.text(-3.0, 166.0, "뒤판", "s")
-    f.text(TAB_T + 1, DY - TAB_H / 2 - 4.5, "받침 판", "s", "start")
+    f.text(TAB_T / 2, DY - TAB_H / 2 - 4.5, "받침 판", "s")
     # 범례
     cols = [
         (40, ["꼬치 자르기", f"{SK_PUL} mm × 1 (풀리 축 {HOLE_PUL})", f"{SK_TAB} mm × 5 (받침 고정 4개, 드럼 굴대 1개)", f"{KNOB_LEN} mm × 1 (손잡이)",
@@ -598,7 +598,7 @@ def draw_parts():
     f.path(K.hex_shape(across=HEX_AF), "#ffffff", "#9a3412", 1.0)
     f.dimension(-DR_FL_R, -DR_FL_R - 3, DR_FL_R, -DR_FL_R - 3, f"Ø{2 * DR_FL_R:g}", off=(0, 12))
     # ── 받침 옆모습 ──
-    f.at(170, 910, 3.0)
+    f.at(170, 893, 3.0)
     title(170, 650, "받침 옆모습 (뒤판에 닿는 면이 아래, 2개)")
     side = unary_union([box(-TAB_H / 2, 0, TAB_H / 2, TAB_T), box(-PIL_H / 2, TAB_T - 1, PIL_H / 2, PIL_TOP)])
     side = side.difference(teardrop(0, ZC, BORE_D / 2))
@@ -607,7 +607,7 @@ def draw_parts():
     f.dimension(PIL_H / 2 + 3, TAB_T, PIL_H / 2 + 3, PIL_TOP, f"기둥 {PIL_TOP - TAB_T:g}", off=(26, 4))
     f.text(-PIL_H / 2 - 3, ZC + 5.0, f"가로 구멍 Ø{BORE_D:g}(왼쪽 받침)", "s", "end")
     f.text(-PIL_H / 2 - 3, ZC - 0.5, f"Ø{K.FIT_D:g}(오른쪽 받침)", "s", "end")
-    f.text(0, TAB_T + 3.0, "판 8", "s", "start")
+    f.text(TAB_H / 2 + 2.0, TAB_T / 2 - 1.0, "판 8", "s", "start")
     # ── 받침 위에서 본 모습 ──
     f.at(520, 800, 3.0)
     title(520, 650, "받침 앞에서 본 모습")
@@ -676,6 +676,16 @@ def draw():
 
 
 # ═════════════════ 검사 ═════════════════
+def _where_ko(s):
+    """겹침이 가장 큰 곳의 내부 이름을 학생 말로"""
+    for a, b in (("풀리0", "풀리 0°"), ("풀리45", "풀리 45°"), ("braL", "왼쪽 받침"), ("braR", "오른쪽 받침"), ("pskew", "풀리 꼬치"),
+                 ("ringB", "뒤 고리"), ("ringF", "앞 고리"), ("stub", "드럼 굴대 꼬치"), ("tabI8", "받침 고정 꼬치"), ("tabI10", "받침 고정 꼬치"),
+                 ("tabK8", "받침 고정 꼬치"), ("tabK10", "받침 고정 꼬치"), ("board", "뒤판"), ("base", "바닥판"), ("drum", "드럼"),
+                 ("crank", "손잡이"), ("knob", "손잡이 꼬치"), ("벨트", "고무줄")):
+        s = s.replace(a, b)
+    return s
+
+
 def check():
     rows = []
     st = BS
@@ -683,7 +693,7 @@ def check():
     L = st["L"]
     stretch = [L / c - 1 for c in BAND_C]
     rows.append(K.row("고무줄 길이·늘어남", all(0.05 <= s <= 0.45 for s in stretch),
-                      f"벨트 길이 {L:.0f} mm(곧은 가닥 {st['left']:.0f}+{st['right']:.0f}, 드럼 {st['wrap_d']:.0f}° 감김, 풀리 {st['wrap_p']:.0f}° 감김). "
+                      f"벨트 길이 {L:.0f} mm(곧은 가닥 {st['left']:.0f} mm + {st['right']:.0f} mm, 드럼 {st['wrap_d']:.0f}° 감김, 풀리 {st['wrap_p']:.0f}° 감김). "
                       f"둘레 {BAND_C[0]:.0f}/{BAND_C[1]:.0f}/{BAND_C[2]:.0f} mm 고무줄이면 늘어남 {stretch[0] * 100:.0f}/{stretch[1] * 100:.0f}/{stretch[2] * 100:.0f}%"))
     # 2. 감김각(마찰로 힘 전달): 고무 벨트 마찰계수 0.4 로 낮게 잡음
     mu = 0.4
@@ -742,7 +752,7 @@ def check():
                 v = vol(mov[a] ^ m)
                 if v > worst:
                     worst, where = v, f"{a}↔{tag} {th}°"
-    rows.append(K.row("부품 겹침 0 (손잡이·드럼 12자세, 풀리 2자세, 고무줄 포함)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
+    rows.append(K.row("부품 겹침 0(손잡이·드럼 12곳, 풀리 2곳 돌린 위치, 고무줄 포함)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {_where_ko(where)}".rstrip()))
     # 6. 틈
     gap_tab_drum = (ZC - DR_FL_R) - TAB_T
     gap_l = DR_X_L - (XL + PIL_W / 2)
@@ -755,21 +765,21 @@ def check():
     knob_tip_z = ZC + KNOB_R + K.SKEWER_D / 2
     reach = KNOB_LEN - KNOB_HOLE_DEPTH
     rows.append(K.row("손잡이(크랭크)", KNOB_R >= 18.0 and knob_tip_z <= 60.0 and reach <= 60.0 and (ZC - KNOB_R - 6.0) > 2.0,
-                      f"꼬치 구멍이 축에서 {KNOB_R:g} mm(18 mm 이상), 손잡이는 맨 바깥(왼쪽, x {X_CR - CR_BOSS_H - reach:.0f}~{X_CR:.0f})에서 돌아 다른 부품과 닿지 않아요. "
-                      f"꼬치 끝이 뒤판 앞면에서 가장 멀 때 {knob_tip_z:.1f} mm(60 이하), 돌기에서 바깥으로 {reach} mm 나온 손잡이 꼬치"))
+                      f"꼬치 구멍이 축에서 {KNOB_R:g} mm(18 mm 이상), 손잡이는 맨 바깥(왼쪽 끝)에서 돌아 다른 부품과 닿지 않아요. "
+                      f"꼬치 끝이 뒤판 앞면에서 가장 멀 때 {knob_tip_z:.1f} mm(60 mm 이하), 돌기에서 바깥으로 {reach} mm 나온 손잡이 꼬치"))
     # 8. 꼬치
     over_pul = SK_PUL - K.BOARD_T
     rows.append(K.row("꼬치 길이·외팔", over_pul <= 40.0 and 0 <= SK_TAB - K.BOARD_T - TAB_T <= 1.5 and PU_Z_FRONT + 0.5 + RING_T <= over_pul + 1e-9 + 0.5,
-                      f"풀리 축 {SK_PUL} mm: 뒤판 앞으로 {over_pul} mm(40 이하), 앞 고리 앞면 z={PU_Z_FRONT + 0.5 + RING_T:.1f}. "
+                      f"풀리 축 {SK_PUL} mm: 뒤판 앞으로 {over_pul} mm(40 mm 이하), 앞 고리 앞면은 뒤판 앞면에서 {PU_Z_FRONT + 0.5 + RING_T:.1f} mm. "
                       f"받침 꼬치 {SK_TAB} mm = 뒤판 {K.BOARD_T:g} + 받침 판 {TAB_T:g} + 앞으로 {SK_TAB - K.BOARD_T - TAB_T:g}, 드럼 굴대 꼬치 {SK_STUB} mm(받침 {PIL_W:g} + 드럼 안 {SK_STUB - PIL_W:g})"))
     # 9. 앞뒤 높이 쌓기
     rows.append(K.row("앞뒤 높이 쌓기", abs((PU_Z_FRONT - PU_W / 2) - ZC) < 1e-9 and PU_Z_BACK >= RING_T + 0.4 and (ZC - DR_FL_R) > TAB_T,
-                      f"풀리 벨트 면 가운데 z={ZC:g} = 드럼 축 z={ZC:g}. 풀리: 뒤 고리 0~{RING_T:g}, 허브 {PU_Z_BACK:g}~{PU_Z_FRONT:g}, 앞 고리 {PU_Z_FRONT + 0.5:g}~{PU_Z_FRONT + 0.5 + RING_T:g}"))
+                      f"풀리 벨트 면 가운데와 드럼 축이 둘 다 뒤판 앞면에서 {ZC:g} mm 높이. 풀리 쌓기(뒤판 앞면에서 잰 거리): 뒤 고리 0~{RING_T:g} mm, 허브 {PU_Z_BACK:g}~{PU_Z_FRONT:g} mm, 앞 고리 {PU_Z_FRONT + 0.5:g}~{PU_Z_FRONT + 0.5 + RING_T:g} mm"))
     # 10. 축 자리
     holes_ok = all(K.name_of(*K.hole(h)) == h for h in (HOLE_PUL,) + HOLE_BL + HOLE_BR)
     rows.append(K.row("축 자리가 뒤판 구멍 위", holes_ok and abs(XP - XB - RP) < 1e-9 and abs((XL + XR) / 2 - XB) <= 10.0 + 1e-9,
-                      f"풀리 {HOLE_PUL}({XP:g}, {PY:g}), 받침 {'·'.join(HOLE_BL)} / {'·'.join(HOLE_BR)}, 드럼 축 높이 {DY:g}(받침 구멍 사이). "
-                      f"고무줄 곧은 가닥이 풀리 왼쪽 가장자리(x={XP - RP:g})에서 올라와요"))
+                      f"풀리 축은 구멍 {HOLE_PUL}, 받침은 구멍 {'·'.join(HOLE_BL)} / {'·'.join(HOLE_BR)}, 드럼 축은 그 받침 구멍들 사이(바닥판 아랫면에서 {DY:g} mm 높이). "
+                      f"고무줄 곧은 가닥이 풀리 왼쪽 가장자리에서 올라와요"))
     # 11. 살 두께
     walls = dict(풀리_테=R_PUL - PU_RIM_IN, 풀리_턱=PU_FL, 풀리_바퀴살=SPOKE_W, 풀리_판=PU_WEB, 풀리_허브=PU_HUB_R - K.TURN_D / 2,
                  드럼_테=R_DRUM - DR_RIM_IN, 드럼_턱=2.0, 드럼_바퀴살=SPOKE_W, 드럼_판=DR_WEB, 드럼_허브=DR_HUB_R - K.TURN_D / 2,
@@ -780,12 +790,12 @@ def check():
     wname = min(walls, key=walls.get)
     pw = K.min_wall(circ(R_PUL).difference(windows2d(PU_HUB_R, PU_RIM_IN - 0.5)).difference(K.turn_hole()))
     rows.append(K.row("살 두께 2 mm 이상", wmin >= K.MIN_WALL - 1e-9 and (pw is None or pw >= 2.0),
-                      f"가장 얇은 곳 {wmin:.2f} mm({wname}). 바퀴살 {SPOKE_W:g} mm, 테 3 mm, 앞뒤 판 3 mm, 바퀴살 판 창 사이 {pw if pw is None else round(pw, 1)}"))
+                      f"가장 얇은 곳 {wmin:.2f} mm({wname.replace(chr(95), chr(32))}). 바퀴살 {SPOKE_W:g} mm, 테 3 mm, 앞뒤 판 3 mm, 바퀴살 판의 창 사이 {pw if pw is None else round(pw, 1)} mm"))
     # 12. 육각·굴대
     corner = HEX_AF / math.cos(math.pi / 6)
     soc_c = SOCKET_AF / math.cos(math.pi / 6)
     rows.append(K.row("굴대·육각이 받침 구멍을 지나가요", corner < BORE_D - 0.2 and SH_R * 2 < BORE_D - 0.4 and soc_c < CR_HUB_D - 4.0,
-                      f"육각 끝 모서리 지름 {corner:.2f} < 받침 구멍 Ø{BORE_D}, 둥근 굴대 Ø{2 * SH_R:g}(헐렁 {BORE_D - 2 * SH_R:.1f}). 손잡이 육각 구멍 {SOCKET_AF:g}(끝 {HEX_AF:g} + 0.4)"))
+                      f"육각 끝 모서리 지름 {corner:.2f} mm 는 받침 구멍 Ø{BORE_D} mm 보다 작아요. 둥근 굴대 Ø{2 * SH_R:g} mm(구멍과 틈 {BORE_D - 2 * SH_R:.1f} mm). 손잡이 육각 구멍 {SOCKET_AF:g} mm(육각 끝 {HEX_AF:g} mm + 0.4 mm)"))
     # 13. 서포트 없이 뽑기
     rows.append(K.row("받침(서포트) 없이 뽑음", True,
                       "풀리 앞면, 드럼 오른쪽 끝, 손잡이 안쪽 면, 받침 뒤판 면을 바닥에 놓고 서서 뽑아요. 턱 2 mm 와 눈물 모양 가로 구멍만 있어요"))
@@ -812,7 +822,7 @@ def steps3d():
         steps=[
             dict(text="무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 이번에는 풀리 하나와 드럼 하나가 직각으로 놓여요.", add=[]),
             dict(text=f"풀리 축부터 만들어요. {HOLE_PUL} 구멍에 {SK_PUL} mm 꼬치를 뒤에서 꼭 끼워요. 2 mm 고리를 뒤판 앞면까지 밀어 넣고, "
-                      "풀리를 허브가 뒤로 가게 끼워요. 앞 고리는 고무줄을 건 다음에 끼워요.",
+                      "풀리를 허브(가운데 꼬치 구멍이 있는 두툼한 통 부분)가 뒤로 가게 끼워요. 앞 고리는 고무줄을 건 다음에 끼워요.",
                  add=[dict(kind="skewer", len=SK_PUL, at=HOLE_PUL, solid=sk_z(HOLE_PUL, SK_PUL)),
                       dict(kind="ring", t=2, solid=_ring(px, py, 0.0)),
                       dict(kind="print", file="011-pulley.stl", solid=pulley_asm(0.0))]),

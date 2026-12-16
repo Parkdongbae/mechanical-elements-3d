@@ -234,7 +234,7 @@ def _arc(c, r, a0, a1, z, step=3.0):
     return [(c[0] + r * math.cos(a0 + (a1 - a0) * i / n), c[1] + r * math.sin(a0 + (a1 - a0) * i / n), z) for i in range(n + 1)]
 
 
-GROUP_NAMES = ["걸이→아래뒤", "아래뒤 감김", "아래뒤→위뒤", "위뒤 감김", "위뒤→아래앞", "아래앞 감김", "아래앞→위앞", "위앞 감김", "손잡이 쪽"]
+GROUP_NAMES = ["걸이에서 아래 뒤쪽 도르래까지 끈", "아래 뒤쪽 도르래에 감긴 끈", "아래 뒤쪽에서 위 뒤쪽 도르래까지 끈", "위 뒤쪽 도르래에 감긴 끈", "위 뒤쪽에서 아래 앞쪽 도르래까지 끈", "아래 앞쪽 도르래에 감긴 끈", "아래 앞쪽에서 위 앞쪽 도르래까지 끈", "위 앞쪽 도르래에 감긴 끈", "손잡이 쪽 끈"]
 OWN = [("L1",), ("L1",), ("L1", "U1"), ("U1",), ("U1", "L2"), ("L2",), ("L2", "U2"), ("U2",), ("U2",)]
 
 
@@ -354,9 +354,10 @@ BUY = [("끈(지름 1.5 mm 안팎 면실 끈. 미끄러운 나일론 끈은 피�
        ("추: 100원 동전", f"{N_COIN}개(두레박에 넣어요)")]
 
 GUIDE = dict(
-    principle="위쪽 도르래 둘은 제자리에서 돌기만 해요. 아래쪽 도르래 둘은 동전 짐과 함께 올라가고 내려가요. "
+    principle="도르래 여러 개를 틀에 묶은 한 덩어리를 「블록」, 블록 둘과 끈을 함께 쓰는 장치를 「태클」, 그 가운데 도르래를 겹쳐 쓰는 것을 「복활차」라고 해요. "
+              "위쪽 도르래 둘은 제자리에서 돌기만 해요. 아래쪽 도르래 둘은 동전 짐과 함께 올라가고 내려가요. "
               "끈 하나가 이 네 도르래를 번갈아 감고 있어서, 짐을 받치는 끈 가닥이 4개예요. 짐 무게를 네 가닥이 나눠 받으니 손으로 당기는 힘은 약 4분의 1이면 돼요. "
-              "대신 짐이 20 mm 올라오려면 끈 네 가닥이 모두 20 mm 씩 짧아져야 해서, 손은 80 mm 를 당겨야 해요. 힘은 덜 들지만 더 멀리 당겨요.",
+              "대신 짐이 20 mm 올라오려면 끈 네 가닥이 모두 20 mm 씩 짧아져야 해서, 손은 약 80 mm 를 당겨야 해요. 힘은 덜 들지만 더 멀리 당겨요.",
     steps=[
         f"꼬치를 {SK_UP} mm 1개, {SK_LO} mm 1개, {SK_PEG} mm 1개로 잘라요. 자른 끝은 사포로 다듬어요.",
         f"위 블록 축을 만들어요. 뒤판 뒤에서 {HOLE_UP} 구멍에 {SK_UP} mm 꼬치를 꼭 끼워 끝이 뒤판 뒷면과 같게 해요. "
@@ -367,15 +368,18 @@ GUIDE = dict(
         "걸이판은 꼭 끼게, 도르래는 헐겁게 돌게 하고 고리와 도르래 사이는 0.5 mm 띄워요. 걸이판의 긴 쪽이 아래로 가게 해요.",
         f"두레박에 100원 동전 {N_COIN}개를 넣어요(손잡이 가로 막대 밑 틈으로 눕혀 밀어 넣어요). 끈 20 cm 로 걸이판 아래 막대를 한 바퀴 감아 매고, "
         "두레박 손잡이의 구멍에 꿰어 매요. 걸이판 막대와 두레박 손잡이 사이는 10 mm 쯤 띄워요.",
-        f"끈 70 cm 의 한쪽 끝을 {HOLE_PEG} 걸이 꼬치(뒤판 쪽 도르래와 같은 높이)에 두 번 감아 단단히 매요. 끈을 이 순서로 감아요: "
-        "① 아래 뒤쪽 도르래의 왼쪽에서 밑을 돌아 오른쪽으로 올라가요 ② 위 뒤쪽 도르래의 오른쪽에서 위를 넘어 왼쪽으로 내려와요 "
-        "③ 아래 앞쪽 도르래의 왼쪽에서 밑을 돌아 오른쪽으로 올라가요 ④ 위 앞쪽 도르래의 오른쪽에서 위를 넘어 왼쪽으로 곧게 내려와요.",
+        f"끈 70 cm 의 한쪽 끝을 {HOLE_PEG} 걸이 꼬치에 두 번 감아 단단히 매요. 이 걸이 꼬치는 앞뒤 위치가 아래 뒤쪽 도르래와 같아요(뒤판 앞면에서 앞으로 {CAL:g} mm). "
+        "끈을 이 순서로 감아요. "
+        "① 아래 뒤쪽 도르래: 왼쪽에서 밑을 돌아 오른쪽으로 올라가요. "
+        "② 위 뒤쪽 도르래: 오른쪽에서 위를 넘어 왼쪽으로 내려와요. "
+        "③ 아래 앞쪽 도르래: 왼쪽에서 밑을 돌아 오른쪽으로 올라가요. "
+        "④ 위 앞쪽 도르래: 오른쪽에서 위를 넘어 왼쪽으로 곧게 내려와요.",
         "아래 블록을 손으로 들어 올려 아래 도르래 축이 뒤판 6번 줄 구멍(높이 70 mm)과 같은 높이가 되게 하고, 끈을 팽팽히 당겨요. 내려온 끈 끝을 당김 손잡이 윗 막대에 감아 매요. "
         "손잡이 윗면이 뒤판 10번 줄 구멍보다 5 mm 쯤 위에 오게 끈 길이를 맞추고 남는 끈은 잘라요.",
-        "손잡이를 천천히 아래로 당겨 봐요. 손이 80 mm 내려오는 동안 동전 두레박은 20 mm 올라와요. 놓으면 짐이 천천히 내려오니 손잡이를 잡고 놓아요.",
+        "손잡이를 천천히 아래로 당겨 봐요. 손이 약 80 mm 내려오는 동안 동전 두레박은 20 mm 올라와요. 놓으면 짐이 천천히 내려오니 손잡이를 잡고 놓아요.",
     ],
     ask=[
-        "손잡이를 80 mm 당기면 동전 짐은 몇 mm 올라갈까요? 아래 블록을 받치는 끈 가닥을 세어 보고, 그 수와 당긴 거리 : 올라간 거리의 비를 비교해 봐요.",
+        "손잡이를 약 80 mm 당기면 동전 짐은 몇 mm 올라갈까요? 아래 블록을 받치는 끈 가닥을 세어 보고, 그 수와 당긴 거리 : 올라간 거리의 비를 비교해 봐요.",
         "같은 동전 짐을 끈 하나로 곧바로 들어 올릴 때와 비교하면 손에 느끼는 힘은 어떻게 달라요? 힘이 덜 드는 대신 무엇이 늘어났나요?",
     ],
     simplify=[
@@ -387,7 +391,7 @@ GUIDE = dict(
         "아래 블록의 틀 대신 걸이판이 두 도르래 사이에서 축을 잡고, 짐을 매다는 막대가 돼요.",
         "모델은 쇠 공 추를 달았어요. 출력판은 100원 동전 6개를 담은 두레박을 달아요(동전 한 개 5.42 g). 끝에 사람 손 대신 당김 손잡이를 달았어요.",
         "위 블록 높이를 구멍 격자(10 mm 간격)에 맞춰 K13(높이 140 mm)에 뒀어요(모델은 127.5 mm). 도르래가 커져서 아래 블록이 오르내릴 자리와 두레박 자리를 만들려고 올린 거예요.",
-        "도르래 축은 꼬치라서 마찰이 있어요. 힘이 정확히 4분의 1은 아니고, 조금 더 들어요(check 에서 마찰을 넣어 어림한 값을 보여 줘요). 손잡이를 놓으면 마찰이 짐을 잡아 주기도 하고, 짐이 무거우면 천천히 내려오기도 해요.",
+        "도르래 축은 꼬치라서 마찰이 있어요. 힘이 정확히 4분의 1은 아니고, 조금 더 들어요(아래 「계산으로 확인한 것」에 마찰을 넣어 어림한 값이 있어요). 손잡이를 놓으면 마찰이 짐을 잡아 주기도 하고, 짐이 무거우면 천천히 내려오기도 해요.",
     ],
     note="도르래는 한쪽 면을 바닥에 놓고 서서 뽑아요(45° 홈이라 받침 필요 없음). 두레박은 입이 위로 가게, 걸이판·당김 손잡이는 납작하게 눕혀 뽑아요. "
          "채움은 20% 이상, 벽은 3겹 이상으로 해요. 도르래 홈이 거칠면 끈이 걸려요. 칼이나 사포로 홈의 실밥을 다듬어요. "
@@ -641,7 +645,7 @@ def draw_steps():
              new=[bk, co], old=[base, big, peg_g] + lo, sk_old=[HOLE_UP, HOLE_PEG]),
         dict(cap=f"끈 70 cm 를 {HOLE_PEG} 꼬치에 매고, 아래 뒤 → 위 뒤 → 아래 앞 → 위 앞 도르래 순으로 감아 내려와 손잡이에 매요.",
              new=[rope, hd], old=[base, big, peg_g, bk, co] + lo, sk_old=[HOLE_UP, HOLE_PEG]),
-        dict(cap="손잡이를 아래로 당겨요. 손이 80 mm 내려오면 짐은 20 mm 올라와요.",
+        dict(cap="손잡이를 아래로 당겨요. 손이 약 80 mm 내려오면 짐은 20 mm 올라와요.",
              old=[base, big, peg_g, rope, hd, bk, co] + lo, sk_old=[HOLE_UP, HOLE_PEG],
              arrows=[(-58, ya0 - 10, -58, ya0 - 50), (32, Y_L0 - 20, 32, Y_L0 - 2)]),
     ]
@@ -669,11 +673,11 @@ def check():
     hand = a0 - a1
     ratio = hand / LIFT
     rows.append(K.row("끈 가닥 4개 = 힘 4배, 당긴 거리 4배", strands == 4 and abs(ratio - 4.0) < 0.3,
-                      f"아래 블록을 받치는 곧은 끈 {strands}가닥. 짐 {LIFT:.0f} mm({Y_L0:.0f}→{Y_L1:.0f}) 오르는 동안 손잡이는 "
-                      f"{a0:.1f}→{a1:.1f} 로 {hand:.1f} mm 내려와요(비 {ratio:.2f} : 1 = 가닥 수 4)"))
+                      f"아래 블록을 받치는 곧은 끈 {strands}가닥. 짐이 {LIFT:.0f} mm 오르는 동안(아래 블록 축 높이 {Y_L0:.0f}→{Y_L1:.0f} mm) 손잡이 윗면은 "
+                      f"{a0:.1f}→{a1:.1f} mm 로 {hand:.1f} mm 내려와요(당긴 거리 : 오른 거리 = {ratio:.2f} : 1, 끈 가닥 수 4에 가까워요)"))
     # 2. 줄 길이
     cut = rt + 120.0
-    rows.append(K.row("끈 길이", cut <= 700, f"도르래를 감는 길이 {rt:.0f} mm + 걸이·손잡이 매듭 여유 120 = {cut:.0f} mm → 70 cm 를 사요"))
+    rows.append(K.row("끈 길이", cut <= 700, f"도르래를 감는 길이 {rt:.0f} mm + 걸이·손잡이 매듭 여유 120 mm = {cut:.0f} mm → 70 cm 를 사요"))
     # 3. 힘: 질량과 마찰
     m_sh_l = _g(sheave_small())
     m_hg = _g(hanger_print())
@@ -690,7 +694,7 @@ def check():
     # 4. 홈이 끈을 잡음
     ok_g = G_DEPTH >= 2.0 and all(rope_center(ro, d) + d / 2 <= ro - 0.15 for ro in (RO_U, RO_L) for d in (1.0, 1.5, 2.0)) and FLANGE >= 2.0 - 1e-9
     rows.append(K.row("홈이 끈을 잡음(깊이 2 mm 이상)", ok_g,
-                      f"홈 깊이 {G_DEPTH} mm, 바닥 폭 {G_FLAT}, 45° 벽, 날 두께 {FLANGE:g}. 끈 1~2 mm 모두 윗면이 바깥 둘레 안쪽(1.5 mm 끈 가운데 반지름 위 {RCU:.2f}·아래 {RCL:.2f})"))
+                      f"홈 깊이 {G_DEPTH} mm, 바닥 폭 {G_FLAT} mm, 45° 벽, 날 두께 {FLANGE:g} mm. 끈 1~2 mm 모두 윗면이 바퀴 바깥 둘레 안쪽(1.5 mm 끈 가운데 반지름: 위 도르래 {RCU:.2f} mm·아래 도르래 {RCL:.2f} mm)"))
     # 5. 겹침·끈 닿음: 아래 블록 세 자세
     stat = dict(board=mf.Manifold.cube((230, 170, 6)).translate((-115, 3, BF - K.BOARD_T)),
                 base=mf.Manifold.cube((240, BASE_TOP, 96)).translate((-120, 0, -48)))
@@ -720,14 +724,14 @@ def check():
                     for mb in bodies[b]:
                         v = inter(ma, mb)
                         if v > worst:
-                            worst, worst_w = v, f"{a}↔{b} y={y_l:.0f}"
+                            worst, worst_w = v, f"{a}↔{b} (아래 블록 높이 {y_l:.0f} mm)"
             for ma in bodies[a]:
                 if ma is sk_up or ma is peg:
                     continue                                   # 꼬치는 뒤판 구멍에 꽂히는 것
                 for nm, mb in stat.items():
                     v = inter(ma, mb)
                     if v > worst:
-                        worst, worst_w = v, f"{a}↔{nm} y={y_l:.0f}"
+                        worst, worst_w = v, f"{a}↔{nm} (아래 블록 높이 {y_l:.0f} mm)"
         # 블록 안의 부품끼리(고리·도르래 사이 0.5 mm 틈)
         for grp in ("위 블록", "아래 블록"):
             ms = bodies[grp]
@@ -735,7 +739,7 @@ def check():
                 for mb in ms[i + 1:]:
                     v = inter(ma, mb)
                     if v > worst:
-                        worst, worst_w = v, f"{grp} 안 y={y_l:.0f}"
+                        worst, worst_w = v, f"{grp} 안 (아래 블록 높이 {y_l:.0f} mm)"
         # 끈: 자기 도르래를 뺀 모든 부품과 닿지 않는가
         groups, _, _ = rope_groups(y_l, None, rt)
         allp = [(nm, m) for nm, lst in bodies.items() for m in lst] + list(stat.items())
@@ -750,7 +754,7 @@ def check():
                     continue                                   # 손잡이 윗 막대에 끈을 맨다
                 v = inter(tb, m)
                 if v > rw:
-                    rw, rw_w = v, f"끈 {GROUP_NAMES[gi]}↔{nm} y={y_l:.0f}"
+                    rw, rw_w = v, f"끈 {GROUP_NAMES[gi]}↔{nm} (아래 블록 높이 {y_l:.0f} mm)"
         # 끈 토막끼리 최소 거리(이웃 토막은 빼고)
         for i in range(len(groups)):
             for j in range(i + 2, len(groups)):
@@ -758,17 +762,17 @@ def check():
                     pass
                 d = min(math.dist(p, q) for p in groups[i][::2] for q in groups[j][::2])
                 if d < rope_gap:
-                    rope_gap, rope_gap_w = d, f"{GROUP_NAMES[i]}↔{GROUP_NAMES[j]} y={y_l:.0f}"
+                    rope_gap, rope_gap_w = d, f"{GROUP_NAMES[i]}↔{GROUP_NAMES[j]} (아래 블록 높이 {y_l:.0f} mm)"
         # 바닥판과의 틈(두레박 바닥, 손잡이 아래)
         bk_bottom = y_l - BK_EYE + B_BOT - BASE_TOP
         hd_bottom = ya + HD_BOT - BASE_TOP
         for v, w in ((bk_bottom, "두레박 바닥"), (hd_bottom, "손잡이 아래")):
             if v < min_base:
-                min_base, min_base_w = v, f"{w} y={y_l:.0f}"
-    rows.append(K.row("부품 겹침 0 (아래 블록 3자세)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {worst_w}".rstrip()))
-    rows.append(K.row("끈이 부품에 닿지 않음(3자세)", rw < 1.0, f"끈 지름 {ROPE_D} mm 관과 모든 부품(자기 도르래 포함)의 가장 큰 겹침 {rw:.3f} mm³ {rw_w}".rstrip()))
-    rows.append(K.row("끈 토막끼리 안 닿음", rope_gap > ROPE_D + 1.0, f"가장 가까운 두 토막 {rope_gap:.1f} mm({rope_gap_w}) > 끈 지름 {ROPE_D} + 1"))
-    rows.append(K.row("바닥판과 틈", min_base >= 2.0, f"가장 낮을 때 {min_base:.1f} mm ({min_base_w}) ≥ 2"))
+                min_base, min_base_w = v, f"{w} (아래 블록 높이 {y_l:.0f} mm)"
+    rows.append(K.row("부품 겹침 0(아래 블록 3곳 높이에서)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {worst_w}".rstrip()))
+    rows.append(K.row("끈이 부품에 닿지 않음(아래 블록 3곳 높이에서)", rw < 1.0, f"끈 지름 {ROPE_D} mm 관과 모든 부품(자기 도르래 포함)의 가장 큰 겹침 {rw:.3f} mm³ {rw_w}".rstrip()))
+    rows.append(K.row("끈 토막끼리 안 닿음", rope_gap > ROPE_D + 1.0, f"가장 가까운 두 끈 토막 사이 {rope_gap:.1f} mm({rope_gap_w})는 끈 지름 {ROPE_D} mm + 1 mm 보다 커요"))
+    rows.append(K.row("바닥판과 틈", min_base >= 2.0, f"가장 낮을 때 {min_base:.1f} mm ({min_base_w})로 2 mm 이상"))
     # 6. 틈
     top_gap = (Y_U - RO_U) - (Y_L1 + RO_L)
     hd_to_bk = (-HD_X - HD_W / 2) - B_RO_TOP                      # 손잡이 안쪽 가장자리 ~ 두레박 가장자리
@@ -777,8 +781,8 @@ def check():
                       f"맨 위에서 위·아래 도르래 사이 {top_gap:.1f} mm, 손잡이~두레박 옆 {hd_to_bk:.1f} mm(앞뒤로도 다른 높이 면), 두레박~뒤판 {bk_back:.1f} mm"))
     # 7. 끈 묶는 자리
     rows.append(K.row("끈 매는 자리", PEG_RING0 >= CAL + 1.5 and CAL < SK_PEG - K.BOARD_T and ya0_ok(a0),
-                      f"걸이 꼬치({HOLE_PEG}, 앞 {SK_PEG - K.BOARD_T} mm)의 끈 높이 z {CAL:g}, 마개 고리는 그 앞 {PEG_RING0:g}~{PEG_RING0 + 2:g}. "
-                      f"손잡이 윗 막대(맨 아래일 때 높이 {a0:.0f})에 감아 매요. 창 폭 6 mm, 막대 {HG_BAR:g} mm"))
+                      f"걸이 꼬치({HOLE_PEG}, 뒤판 앞으로 {SK_PEG - K.BOARD_T} mm)에서 끈은 뒤판 앞면에서 앞으로 {CAL:g} mm 되는 곳에 감기고, 마개 고리는 그 앞 {PEG_RING0:g}~{PEG_RING0 + 2:g} mm 에 있어요. "
+                      f"손잡이 윗 막대(맨 아래일 때 높이 {a0:.0f} mm)에 감아 매요. 창 폭 6 mm, 막대 {HG_BAR:g} mm"))
     # 8. 살 두께
     walls = dict(
         큰도르래_바퀴살=SPOKE_U[1], 큰도르래_바퀴테=(RO_U - G_DEPTH) - (RO_U - G_DEPTH - 2.0), 큰도르래_허브=HUB_U - K.TURN_D / 2, 큰도르래_날=FLANGE,
@@ -794,27 +798,27 @@ def check():
     hd_w = min(hd.exterior.distance(Polygon(r).exterior) for r in hd.interiors)
     ok_w = wmin >= K.MIN_WALL and all(v is None or v >= 2.0 for v in (pl_u, pl_l)) and hg_w >= 2.0 and hd_w >= 2.0
     rows.append(K.row("살 두께 2 mm 이상", ok_w,
-                      f"가장 얇은 곳 {wmin:.2f} mm({wname}). 큰 도르래 바퀴살 사이 {pl_u:.1f}, 작은 도르래 {pl_l:.1f}, 걸이판 창·구멍 둘레 {hg_w:.1f}, 손잡이 창 둘레 {hd_w:.1f}"))
+                      f"가장 얇은 곳 {wmin:.2f} mm({wname.replace(chr(95), chr(32))}). 큰 도르래 바퀴살 사이 {pl_u:.1f} mm, 작은 도르래 {pl_l:.1f} mm, 걸이판 창·구멍 둘레 {hg_w:.1f} mm, 손잡이 창 둘레 {hd_w:.1f} mm"))
     span = 2 * (B_RO_TOP - B_WALL)
     rows.append(K.row("받침 없이 뽑음", span <= 30.0 and G_RUN >= G_DEPTH - 1e-9,
-                      f"도르래 홈 45°(벽 폭 {G_RUN} ≥ 깊이 {G_DEPTH}), 두레박 손잡이는 다리 사이 {span:.0f} mm(30 mm 이하), 걸이판·손잡이는 납작"))
+                      f"도르래 홈 45°(홈 벽 폭 {G_RUN} mm 는 깊이 {G_DEPTH} mm 이상), 두레박 손잡이는 다리 사이 {span:.0f} mm(30 mm 이하), 걸이판·손잡이는 납작"))
     # 9. 축 자리, 꼬치
     ux, uy = K.hole(HOLE_UP)
     on = K.name_of(ux, uy) == HOLE_UP and K.name_of(*PEG) == HOLE_PEG
     tip = SK_UP - K.BOARD_T
-    rows.append(K.row("축 자리가 뒤판 구멍 위", on, f"위 축 {HOLE_UP}({ux:.0f}, {uy:.0f}), 걸이 {HOLE_PEG}({PEG[0]:.0f}, {PEG[1]:.0f}), 아래 축은 공중에 매달린 꼬치"))
+    rows.append(K.row("축 자리가 뒤판 구멍 위", on, f"위 축은 구멍 {HOLE_UP}, 걸이 꼬치는 구멍 {HOLE_PEG} 에 꽂아요. 아래 축은 공중에 매달린 꼬치예요"))
     rows.append(K.row("꼬치 길이·외팔 60 mm 이내", tip <= 60.0 and tip - (FR1) >= 1.0 and SK_PEG - K.BOARD_T - (PEG_RING0 + 2) >= 1.0
                       and SK_UP % 5 == 0 and SK_LO % 5 == 0 and SK_PEG % 5 == 0 and LO_Z0 + SK_LO - (LO_RF + 2.0) >= 1.0 and LO_RB - LO_Z0 >= 1.0,
-                      f"위 축 {SK_UP} mm: 뒤판 앞으로 {tip} mm(앞 고리 끝 {FR1:g} + 여유 {tip - FR1:g}), 아래 축 {SK_LO} mm: 고리 밖 양쪽 1.5 mm, 걸이 {SK_PEG} mm: 앞으로 {SK_PEG - K.BOARD_T} mm"))
+                      f"위 축 {SK_UP} mm: 뒤판 앞으로 {tip} mm(앞 고리 끝 {FR1:g} mm + 여유 {tip - FR1:g} mm), 아래 축 {SK_LO} mm: 고리 밖 양쪽 1.5 mm, 걸이 {SK_PEG} mm: 앞으로 {SK_PEG - K.BOARD_T} mm"))
     # 10. 쌓기(z)
-    stack = [("뒤 고리 셋", 0.0, BACK), ("도르래 A", U_A0, U_A0 + W), ("가운데 고리", MID0, MID1), ("도르래 B", U_B0, U_B0 + W), ("앞 고리", FR0, FR1)]
+    stack = [("뒤 고리 셋", 0.0, BACK), ("뒤쪽 도르래", U_A0, U_A0 + W), ("가운데 고리", MID0, MID1), ("앞쪽 도르래", U_B0, U_B0 + W), ("앞 고리", FR0, FR1)]
     gaps = [b_[1] - a_[2] for a_, b_ in zip(stack, stack[1:])]
-    lstack = [("뒤 고리", LO_RB, LO_RB + 2.0), ("도르래 A", LO_A0, LO_A0 + W), ("걸이판", HG0, HG0 + 4.0), ("도르래 B", LO_B0, LO_B0 + W), ("앞 고리", LO_RF, LO_RF + 2.0)]
+    lstack = [("뒤 고리", LO_RB, LO_RB + 2.0), ("뒤쪽 도르래", LO_A0, LO_A0 + W), ("걸이판", HG0, HG0 + 4.0), ("앞쪽 도르래", LO_B0, LO_B0 + W), ("앞 고리", LO_RF, LO_RF + 2.0)]
     lgaps = [b_[1] - a_[2] for a_, b_ in zip(lstack, lstack[1:])]
     rows.append(K.row("고리·도르래 쌓기(z)", all(abs(g_ - GAP) < 1e-9 for g_ in gaps + lgaps) and abs(CB - CA - (W + 5.0)) < 1e-9 and BACK == 12.0,
-                      "위 축(뒤판 앞면에서 앞으로): " + ", ".join(f"{n} {a_:g}~{b_:g}" for n, a_, b_ in stack)
-                      + " / 아래 축: " + ", ".join(f"{n} {a_:g}~{b_:g}" for n, a_, b_ in lstack)
-                      + f" (사이 {GAP} mm 띄움). 끈 면: 위 {CA:g}·{CB:g}, 아래 {CAL:g}·{CBL:g}, 걸이판·두레박 가운데 {ZH:g}"))
+                      "위 축(뒤판 앞면에서 앞으로 잰 거리): " + ", ".join(f"{n} {a_:g}~{b_:g} mm" for n, a_, b_ in stack)
+                      + " / 아래 축: " + ", ".join(f"{n} {a_:g}~{b_:g} mm" for n, a_, b_ in lstack)
+                      + f" (사이 {GAP} mm 띄움). 끈이 지나는 면: 위 도르래 {CA:g} mm·{CB:g} mm, 아래 도르래 {CAL:g} mm·{CBL:g} mm, 걸이판·두레박 가운데 {ZH:g} mm"))
     # 끈이 위·아래 도르래 사이에서 앞뒤로 비껴가는 정도(날에 쓸리지 않는 한계는 겹침 검사로 본다)
     worst_fleet = 0.0
     for y_l in (Y_L0, Y_L1):
@@ -831,7 +835,7 @@ def check():
     depth = (B_RIM - B_BOT) - B_FLOOR
     gap_in = (-HUB_R) - B_RIM
     rows.append(K.row("동전 넣는 자리", in_bot >= COIN_D + 0.8 and gap_in >= 5.0 and depth / COIN_T >= N_COIN,
-                      f"통 바닥 안지름 {in_bot:.0f} ≥ 100원 Ø{COIN_D:g}+0.8, 가로 막대 밑 틈 {gap_in:.1f} mm, 동전 {int(depth / COIN_T)}개까지 들어가요(쓰는 것 {N_COIN}개)"))
+                      f"통 바닥 안지름 {in_bot:.0f} mm 는 100원 동전 Ø{COIN_D:g} mm 보다 0.8 mm 이상 커요, 가로 막대 밑 틈 {gap_in:.1f} mm, 동전 {int(depth / COIN_T)}개까지 들어가요(쓰는 것 {N_COIN}개)"))
     return rows
 
 
@@ -908,7 +912,7 @@ def steps3d():
                       "내려온 끈 끝을 당김 손잡이 윗 막대에 매요. 손잡이 윗면은 뒤판 10번 줄 구멍보다 5 mm 쯤 위예요.",
                  add=[dict(kind="buy", label="끈(지름 1.5 mm 면실) 70 cm", solid=mv(rope)),
                       dict(kind="print", file="014-handle.stl", solid=mv(handle_asm(ya0)))]),
-            dict(text="손잡이를 천천히 아래로 당겨 봐요. 손이 80 mm 내려오는 동안 동전 짐은 20 mm 올라와요. "
+            dict(text="손잡이를 천천히 아래로 당겨 봐요. 손이 약 80 mm 내려오는 동안 동전 짐은 20 mm 올라와요. "
                       "힘은 덜 드는 대신 더 멀리 당겨야 해요.", add=[]),
         ])
 

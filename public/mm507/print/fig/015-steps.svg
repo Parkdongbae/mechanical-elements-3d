@@ -1294,8 +1294,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M361.05,668.67 L361.05,654.63 L348.77,654.63 L348.77,668.67 L361.05,668.67Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/>
 </g>
 <text x="274" y="876.4" font-size="12.5" fill="#16202e">끈 끝을 당김 막대 구멍에 꿰어</text>
-<text x="274" y="891.4" font-size="12.5" fill="#16202e">아래에서 매듭지어요. 막대는 바닥판 위</text>
-<text x="274" y="906.4" font-size="12.5" fill="#16202e">100 mm 쯤.</text>
+<text x="274" y="891.4" font-size="12.5" fill="#16202e">아래에서 매듭지어요. 막대 윗면은 뒤판</text>
+<text x="274" y="906.4" font-size="12.5" fill="#16202e">11번 줄 구멍(높이 120 mm) 높이.</text>
 <rect x="516" y="542.1754385964912" width="240" height="396.17543859649123" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="534" cy="559.1754385964912" r="11" fill="#2563eb"/><text x="534" y="563.6754385964912" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">7</text>
 <clipPath id="stc6"><rect x="516" y="542.1754385964912" width="240" height="322.17543859649123"/></clipPath><g clip-path="url(#stc6)">

@@ -250,8 +250,8 @@ def draw_assembly():
     f.skewer_end(x, y, HOLE_PULLEY, dy=-8.2)
     # 움직임 화살표·치수
     f.line(-R_C - 22, P_TOP - 6, -R_C - 22, P_BOT + 8, "arr", False, True)
-    f.text(-R_C - 24, P_TOP - 12, "손으로 아래로", "s", anchor="end")
-    f.text(-R_C - 24, P_TOP - 17, "당겨요", "s", anchor="end")
+    f.text(-52, P_TOP - 8, "손으로 아래로", "s", anchor="end")
+    f.text(-52, P_TOP - 13, "당겨요", "s", anchor="end")
     f.line(R_C + 22, P_BOT + 8, R_C + 22, P_TOP - 6, "arr", False, True)
     f.text(R_C + 24, P_TOP - 12, "추가 같은 길이만큼", "s", "start")
     f.text(R_C + 24, P_TOP - 17, "올라가요", "s", "start")
@@ -299,7 +299,7 @@ def draw_assembly():
 
 
 def draw_parts():
-    f = K.Fig(1020, 900)
+    f = K.Fig(1020, 940)
     f.text(20, 26, "012 고정 도르래 — 뽑을 부품과 치수(mm)", "h", "start", px=True)
 
     def title(x, y, t):
@@ -365,7 +365,7 @@ def draw_parts():
     f.path(affinity.translate(coin_in, 17, (B_RIM - HUB_R) / 2 + 1), "#f1f5f9", "#475569", 0.8, 1.0, dash="2 2")
     f.line(42, B_RIM + 1, 30, B_RIM + 5, "arr", False, True)
     # ── 표 ──
-    y = 790
+    y = 835
     cols = [
         (40, ["꼬치 자르기 (지름 5 mm 대나무 꼬치)", f"{SK_LEN} mm × 1개  도르래 축", "자른 끝은 사포로 다듬어요", "",
               "멈춤 고리(공용)", f"4 mm × {N_RING4}개, 2 mm × 1개 (도르래 축에)"]),
@@ -430,7 +430,7 @@ def check():
     travel = P_TOP - P_BOT
     rope_len = (YC - P_TOP) + (YC - p_right) + math.pi * R_C
     rows.append(K.row("줄 길이·오르내림", abs(p_right - P_BOT) < 1e-9 and bottom_clear >= 2.0 and top_clear >= 8.0,
-                      f"맨 위 {P_TOP:.0f}·맨 아래 {P_BOT:.1f} (오르내림 {travel:.1f} mm), "
+                      f"줄 끝 높이는 맨 위 {P_TOP:.0f} mm·맨 아래 {P_BOT:.1f} mm(바닥판 아랫면에서 잰 높이, 오르내림 {travel:.1f} mm), "
                       f"아래 두레박 바닥과 바닥판 {bottom_clear:.1f} mm, 위 두레박과 도르래 {top_clear:.1f} mm, 곧은 줄+반바퀴 {rope_len:.0f} mm"))
     rows.append(K.row("끈 길이·묶는 곳", rope_len + 50 <= 250,
                       f"{rope_len:.0f} + 매듭 여유 50 = {rope_len + 50:.0f} mm → 25 cm 사요. 양 끝은 두레박 손잡이 가운데 눈물 구멍에 꿰어 매듭"))
@@ -439,13 +439,13 @@ def check():
     d_hand = travel                                        # 왼쪽 줄이 내려간 길이
     d_load = (P_TOP - P_BOT)                               # 오른쪽 줄이 올라간 길이(줄 길이가 일정: P_L + P_R = 일정)
     rows.append(K.row("1 : 1 (당긴 길이 = 오른 길이)", abs(d_hand - d_load) < 1e-9 and th / DEG < 180,
-                      f"손이 {d_hand:.1f} mm 당기면 추도 {d_load:.1f} mm 올라가요(줄 길이 일정). 도르래는 {th / DEG:.0f}°(반 바퀴 안쪽) 돌아가요(줄 중심 반지름 {R_C:.2f} mm)"))
+                      f"힘은 1배(줄지 않고 방향만 바뀜), 손이 당기는 길이도 1배: 손이 {d_hand:.1f} mm 당기면 추도 {d_load:.1f} mm 올라가요(줄 길이 일정). 도르래는 {th / DEG:.0f}°(반 바퀴 안쪽) 돌아가요(줄 중심 반지름 {R_C:.2f} mm)"))
     # 3. 홈이 줄을 잡는가
     d_groove = R_O - R_B
     top_rope = R_C + ROPE_D / 2
     ok_groove = d_groove >= 2.0 and d_groove >= ROPE_D and top_rope <= R_O - 0.5 and all(rope_center(d) + d / 2 <= R_O - 0.3 for d in (1.0, 1.5, 2.0))
     rows.append(K.row("홈이 줄을 잡음(깊이 2 mm 이상)", ok_groove,
-                      f"홈 깊이 {d_groove:.1f} mm ≥ 줄 {ROPE_D} mm, 줄 윗면 {top_rope:.2f} < 바깥 {R_O} (줄 2 mm 까지 가능), 홈 입구 {GW + 2 * (R_O - R_B):.1f} mm, 날 두께 {(W - GW - 2 * (R_O - R_B)) / 2:.1f} mm"))
+                      f"홈 깊이 {d_groove:.1f} mm 는 줄 {ROPE_D} mm 이상, 줄 윗면 {top_rope:.2f} mm 는 바퀴 바깥 {R_O:g} mm 안쪽(줄 2 mm 까지 가능), 홈 입구 {GW + 2 * (R_O - R_B):.1f} mm, 날 두께 {(W - GW - 2 * (R_O - R_B)) / 2:.1f} mm"))
     # 4. 힘: 양쪽 줄의 당김 · 균형 · 마찰. 오른쪽 추 = 두레박 + 동전 N_LOAD, 왼쪽 = 두레박 + 동전 k
     m_load = m_b + N_LOAD * COIN_G
     m_w = vol(wheel_print()) / 1000 * 1.24 * 0.55         # 바퀴 무게(g)도 꼬치를 누른다
@@ -461,23 +461,23 @@ def check():
         f_ = fric_dT(mL, m_load)
         outcome[k] = ("오른쪽 내려감" if dm > f_ else "왼쪽 내려감" if -dm > f_ else "균형(멈춤)", dm, f_)
     ok_bal = outcome[N_LOAD][0].startswith("균형") and outcome[N_LOAD - 1][0] == "오른쪽 내려감" and outcome[N_TEST][0] == "왼쪽 내려감" and N_TEST == N_LOAD + 1
-    txt = ", ".join(f"왼쪽 동전 {k}개 → {outcome[k][0]}(무게 차 {outcome[k][1]:+.1f} gf)" for k in ks)
+    txt = ", ".join(f"왼쪽 동전 {k}개 → {outcome[k][0]}(무게 차 {outcome[k][1]:+.1f} g)" for k in ks)
     rows.append(K.row("동전 수 견주기(균형)", ok_bal,
-                      f"오른쪽 추 = 두레박 {m_b:.1f} g + 동전 {N_LOAD}개 {N_LOAD * COIN_G:.1f} g = {m_load:.1f} g. {txt}. 마찰로 움직이려면 {fric_dT(m_load, m_load):.1f} gf 차가 필요(동전 1개 = {COIN_G} gf)"))
+                      f"오른쪽 추 = 두레박 {m_b:.1f} g + 동전 {N_LOAD}개 {N_LOAD * COIN_G:.1f} g = {m_load:.1f} g. {txt}. 마찰로 움직이려면 {fric_dT(m_load, m_load):.1f} g 만큼 무게 차가 필요(동전 1개 = {COIN_G} g)"))
     # 5. 줄이 바퀴에서 헛돌지 않는가(캡스턴: 가벼운 쪽 줄 장력으로 버티는 장력 차) — 왼쪽이 빈 두레박일 때 가장 불리
     mu_rope = 0.25
     grip = m_b * (math.exp(mu_rope * math.pi) - 1)
     need = m_load - m_b                                    # 왼쪽이 빈 두레박일 때 양쪽 줄 무게 차
     rows.append(K.row("줄이 도르래에서 헛돌지 않음", grip >= fric_dT(m_b, m_load) + 1.0,
-                      f"줄이 헛돌기 전까지 버티는 장력 차 {grip:.1f} gf(마찰계수 {mu_rope}, 반 바퀴, 빈 두레박 {m_b:.1f} g) ≥ 바퀴를 돌리는 데 드는 {fric_dT(m_b, m_load):.1f} gf. "
-                      f"오른쪽 {N_LOAD}개와 왼쪽 빈 두레박의 무게 차는 {need:.1f} gf"))
+                      f"줄이 헛돌기 전까지 버티는 줄의 당김 차 {grip:.1f} g(마찰계수 {mu_rope}, 반 바퀴, 빈 두레박 {m_b:.1f} g) 이상이라서, 바퀴를 돌리는 데 드는 {fric_dT(m_b, m_load):.1f} g 보다 커요. "
+                      f"오른쪽 {N_LOAD}개와 왼쪽 빈 두레박의 무게 차는 {need:.1f} g"))
     # 6. 동전이 들어가는가
     in_bot = 2 * (B_RO_BOT - B_WALL)
     gap_in = (-HUB_R) - B_RIM
     leg_in = 2 * (B_RO_TOP - B_WALL)
     depth = (B_RIM - B_BOT) - B_FLOOR
     rows.append(K.row("동전 넣는 자리", in_bot >= COIN_D + 0.8 and gap_in >= 5.0 and leg_in >= COIN_D + 1.5 and depth / COIN_T >= N_TEST,
-                      f"통 바닥 안지름 {in_bot:.0f} ≥ 100원 Ø{COIN_D:g}+0.8, 가로 막대 밑 틈 {gap_in:.1f} mm, 다리 사이 {leg_in:.0f} mm, "
+                      f"통 바닥 안지름 {in_bot:.0f} mm 는 100원 동전 Ø{COIN_D:g} mm 보다 0.8 mm 이상 커요, 가로 막대 밑 틈 {gap_in:.1f} mm, 다리 사이 {leg_in:.0f} mm, "
                       f"깊이 {depth:.0f} mm 에 동전 {int(depth / COIN_T)}개까지(필요 {N_TEST}개)"))
     # 7. 겹침 검사: 여러 자세
     stat = dict(board=bx(-115, 115, 3, 173, -21, -15), base=bx(-120, 120, 0, BASE_TOP, -48, 48))
@@ -490,18 +490,18 @@ def check():
     bk = _bucket_local(bucket_print())
     for P in poses:
         PR = S_SUM - P
-        mov = dict(bucketL=bk.translate((-R_C, P, ZC)), bucketR=bk.translate((R_C, PR, ZC)), wheel=wheel_asm(wheel_deg(P)))
+        mov = {"왼쪽 두레박": bk.translate((-R_C, P, ZC)), "오른쪽 두레박": bk.translate((R_C, PR, ZC)), "도르래": wheel_asm(wheel_deg(P))}
         names = list(mov)
         for i, a in enumerate(names):
             for b in names[i + 1:]:
                 v = vol(mov[a] ^ mov[b])
                 if v > worst:
-                    worst, worst_where = v, f"{a}↔{b} P={P:.0f}"
+                    worst, worst_where = v, f"{a}↔{b}(왼쪽 줄 끝 높이 {P:.0f} mm)"
             for b, mb in list(stat.items()) + [("꼬치", sk), ("뒤 고리", rings), ("앞 고리", ring_front)]:
                 v = vol(mov[a] ^ mb)
                 if v > worst:
-                    worst, worst_where = v, f"{a}↔{b} P={P:.0f}"
-    rows.append(K.row("부품 겹침 0 (11자세)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {worst_where}".rstrip()))
+                    worst, worst_where = v, f"{a}↔{b}(왼쪽 줄 끝 높이 {P:.0f} mm)"
+    rows.append(K.row("부품 겹침 0(11곳 위치에서)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {worst_where}".rstrip()))
     gap_mid = 2 * (R_C - B_RO_TOP)
     rows.append(K.row("두 두레박 사이 틈", gap_mid >= 5.0, f"{gap_mid:.1f} mm"))
     gap_board = (ZC - B_RO_TOP) - K.BOARD_FRONT
@@ -518,13 +518,13 @@ def check():
     wname = min(walls, key=walls.get)
     pl2 = K.min_wall(unary_union([affinity.translate(wheel_front(), -XC, -YC)]).difference(K.turn_hole()))
     rows.append(K.row("살 두께 2 mm 이상", wmin >= K.MIN_WALL and (pl2 is None or pl2 >= 2.0),
-                      f"가장 얇은 곳 {wmin:.2f} mm({wname}). 통 벽 {B_WALL} mm, 도르래 바퀴살 {SPOKE_W} mm, 바퀴 평면 {pl2:.1f} mm"))
+                      f"가장 얇은 곳 {wmin:.2f} mm({wname.replace(chr(95), chr(32))}). 통 벽 {B_WALL} mm, 도르래 바퀴살 {SPOKE_W} mm, 바퀴 평면 {pl2:.1f} mm"))
     span = 2 * (B_RO_TOP - B_WALL)
     rows.append(K.row("손잡이 가로 막대를 받침 없이 뽑음", span <= 30.0, f"다리 사이 {span:.0f} mm 를 다리처럼 걸쳐 뽑아요(30 mm 이하)"))
     # 9. 축 자리, 꼬치
     on = K.name_of(*K.hole(HOLE_PULLEY)) == HOLE_PULLEY and abs(YC - hy) < 1e-9 and abs(XC - hx) < 1e-9
     over = SK_Z1 - K.BOARD_FRONT
-    rows.append(K.row("축 자리가 뒤판 구멍 위", on, f"도르래 {HOLE_PULLEY}({hx:.0f}, {hy:.0f})"))
+    rows.append(K.row("축 자리가 뒤판 구멍 위", on, f"도르래 축이 뒤판 구멍 {HOLE_PULLEY} 위에 있어요"))
     rows.append(K.row("꼬치 길이·외팔 60 mm 이내", over <= 60.0 and SK_Z1 - (Z_RING2 + 2) >= 1.0 and SK_LEN % 5 == 0,
                       f"{SK_LEN} mm 꼬치: 뒤판 뒷면에서 앞 고리 앞 {SK_Z1 - (Z_RING2 + 2):.1f} mm 까지, 뒤판 앞으로 {over:.0f} mm(고리·도르래가 받쳐요)"))
     # 10. 끼우는 틈
@@ -573,7 +573,7 @@ def steps3d():
         steps=[
             dict(text="무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 도르래와 두레박이 보이는 앞쪽에서 만들어요.", add=[]),
             dict(text=f"도르래 축부터 만들어요. K12 구멍에 {SK_LEN} mm 꼬치를 뒤에서 꼭 끼워요. "
-                      f"두꺼운 고리(4 mm) {N_RING4}개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요(두레박이 뒤판에 닿지 않게 16 mm 띄워요).",
+                      f"두꺼운 고리(4 mm) {N_RING4}개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요(고리 {N_RING4}개가 도르래를 뒤판에서 {4 * N_RING4} mm 띄워 줘서 두레박이 뒤판에 닿지 않아요).",
                  add=[dict(kind="skewer", len=SK_LEN, at=HOLE_PULLEY, solid=sk(HOLE_PULLEY, front))]
                      + [dict(kind="ring", t=4, solid=ring(px, py, 4.0 * i, 4)) for i in range(N_RING4)]),
             dict(text="바퀴를 꼬치에 끼우고, 꼬치 끝에 얇은 고리(2 mm) 1개를 밀어 넣어요. 고리와 바퀴 사이를 0.5 mm 띄워 바퀴가 잘 돌게 해요.",

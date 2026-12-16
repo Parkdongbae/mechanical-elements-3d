@@ -299,7 +299,7 @@ def coins_total():
 
 
 BUY = [("끈(지름 1.5 mm 안팎 면실 끈. 미끄러운 나일론 끈은 피해요)", "50 cm 1줄"),
-       ("추: 100원 동전(10원·50원 동전, M8 너트도 돼요)", f"모두 {coins_total()}개: 짐 추통에 {N_COIN_M}개, 당김 추통에 {N_COIN_P}개, 시험용 1개")]
+       ("추: 100원 동전(다른 동전은 무게가 달라 균형 숫자가 맞지 않아요)", f"모두 {coins_total()}개: 짐 추통에 {N_COIN_M}개, 당김 추통에 {N_COIN_P}개, 시험용 1개")]
 
 GUIDE = dict(
     principle="끈 하나가 도르래 셋을 지나가요. 뒤판에 붙박아 돌기만 하는 것이 고정 도르래(줄 방향만 바꿔요), 줄에 매달려 짐과 함께 올라가는 것이 움직도르래예요. "
@@ -323,7 +323,7 @@ GUIDE = dict(
         "3D 모델의 천장 들보 고리와 고리 이음은 없어요. 고정 도르래 둘은 뒤판에 꼬치로 달아요. 도르래 홈은 둥근 홈 대신 V 홈이에요.",
         "움직도르래 틀에 짐을 담는 통이 한 몸으로 붙어 있어요(3D 모델은 고리로 추를 매달아요). 틀의 판은 바퀴 뒤에 있고 줄은 바퀴 앞면 홈을 지나요.",
         "사람이 줄 끝을 당기는 대신 당김 추통에 동전을 넣어 같은 힘을 만들어요. 줄과 꼬치 마찰 때문에 정확히 3분의 1은 아니고 몇 g 차이가 나요. 균형 숫자는 목표 값이에요.",
-        "윗 가닥이 움직도르래 틀 윗 구멍에 뒤쪽 판 앞면에서 시작해서(앞뒤로 5.5 mm 어긋남) 작은 도르래 홈 면으로 살짝 기울어 올라가요.",
+        "줄은 틀 판의 윗 구멍에서 나와요. 그 자리는 도르래 홈보다 5.5 mm 뒤라서, 윗 가닥이 앞뒤 방향으로(앞쪽으로) 살짝 기울어 작은 도르래 홈으로 올라가요. 좌우로는 똑바로 서요.",
     ],
     note="도르래는 뒷면을 바닥에 놓고 서서 뽑아요. 움직도르래 틀은 추통 바닥을 바닥에 놓고 세워 뽑아요(받침 없음). 당김 추통은 입이 위로 가게 뽑아요. "
          "채움은 20% 이상, 벽은 3겹 이상으로 해요. 꼬치 구멍이 너무 꽉 끼거나 헐거우면 시험 조각으로 고른 값을 쓰세요.",
@@ -367,8 +367,6 @@ def draw_assembly():
     f.path(box(xa - 8, 0, xb + 8, K.BASE_TOP), "#cdb18a", "#9a7b4f", 1.2)
     f.text(xa + 6, 2.4, "바닥판", "s", "start")
     yM_up = YM0 + H_LIFT
-    # 줄(쉬는 자리)
-    f.polyline(rope_xy(YM0), "#8b5a2b", 2.0)
     # 위로 올라간 모습(점선)
     f.polyline(rope_xy(yM_up), "#8b5a2b", 1.2, dash="3 3")
     f.path(carrier_front(XM, yM_up), "none", "#c2410c", 1.0, 1.0, dash="3 3")
@@ -384,6 +382,7 @@ def draw_assembly():
     f.path(Point(X2, Y2).buffer(K.RING_OD / 2, 48), "#ffffff", "#c2410c", 1.0, 0.9)
     f.printed(big_front(X1, Y1))
     f.path(Point(X1, Y1).buffer(K.RING_OD / 2, 48), "#ffffff", "#c2410c", 1.0, 0.9)
+    f.polyline(rope_xy(YM0), "#8b5a2b", 2.0)                       # 줄은 도르래 홈 위에 보이게 맨 위에
     for nm, (x, y) in ((HOLE_1, (X1, Y1)), (HOLE_2, (X2, Y2))):
         f.skewer_end(x, y, nm, dy=-7.4 if nm == HOLE_2 else -8.0)
     # 화살표·치수
@@ -507,7 +506,7 @@ def draw_parts():
     f.path(Point(0, 0).buffer(0.1, 4), "none", "none", 0)
     f.dimension(Z_PL0, 25.5, Z_PL1, 25.5, f"{Z_PL1 - Z_PL0:g}", off=(0, -6))
     f.dimension(Z_G - 15, CUP_Y0 - 3, Z_G + 15, CUP_Y0 - 3, "30", off=(0, 13))
-    f.text((Z_PL0 + Z_PL1) / 2 + 4, 11, "판", "s")
+    f.text((Z_PL0 + Z_PL1) / 2, 11, "판", "s")
     f.text(Z_G + 1, -28, "통", "s")
     # 당김 추통
     f.at(865, 610, 4.6)
@@ -606,6 +605,20 @@ def _min_gap(items, a, b):
     return ga.distance(gb) if zg < 0 else math.hypot(ga.distance(gb), zg)
 
 
+_NM = {"carrier": "틀", "wheel": "바퀴", "mring": "바퀴 앞 고리", "msk": "바퀴 꼬치", "pan": "당김 추통", "big": "큰 도르래", "small": "작은 도르래",
+       "sk1": "큰 도르래 꼬치", "sk2": "작은 도르래 꼬치", "ring1f": "큰 도르래 앞 고리", "ring2f": "작은 도르래 앞 고리", "board": "뒤판", "base": "바닥판",
+       "A": "윗 가닥 끈", "arc2": "작은 도르래에 감긴 끈", "B": "작은 도르래와 바퀴 사이 끈", "arcM": "바퀴에 감긴 끈", "C": "바퀴와 큰 도르래 사이 끈",
+       "arc1": "큰 도르래에 감긴 끈", "free": "당김 추통으로 내려가는 끈"}
+
+
+def _nm(n):
+    if n.startswith("ring1_"):
+        return "큰 도르래 뒤 고리"
+    if n.startswith("ring2_"):
+        return "작은 도르래 뒤 고리"
+    return _NM.get(n, n)
+
+
 def check():
     rows = []
     poses = [YM0 + H_LIFT * i / 6 for i in range(7)]
@@ -615,29 +628,29 @@ def check():
     xs_b = (X2 - RC_2, X2 + RC_2)
     xs_c = X1 - RC_1
     ok_v = abs(xs_a - xs_b[0]) < 1e-9 and abs((XM + RC_M) - xs_b[1]) < 1e-9 and abs((XM - RC_M) - xs_c) < 1e-9
-    rows.append(K.row("줄가닥이 모두 똑바로 섬", ok_v and abs(RC_M - 2 * RC_2) < 1e-9,
-                      f"위 가닥 x={xs_a:g}(틀 윗 구멍 = 작은 도르래 왼쪽), 작은 도르래 오른쪽 {xs_b[1]:g} = 바퀴 오른쪽 {XM + RC_M:g}, 큰 도르래 왼쪽 {xs_c:g} = 바퀴 왼쪽 {XM - RC_M:g}. 옆으로 미는 힘 0"))
+    rows.append(K.row("줄가닥이 좌우로 기울지 않고 곧게 섬", ok_v and abs(RC_M - 2 * RC_2) < 1e-9,
+                      f"틀 윗 구멍에서 올라가는 위 가닥은 작은 도르래 왼쪽 끈과 같은 세로선 위에 있고, 작은 도르래 오른쪽 끈은 바퀴 오른쪽 끈과, 큰 도르래 왼쪽 끈은 바퀴 왼쪽 끈과 같은 세로선 위에 있어요. 그래서 끈이 바퀴를 옆으로 미는 힘은 0이에요(위 가닥이 앞뒤로 살짝 기우는 것과는 별개예요)"))
     # 2. 줄 길이·이득
     y_up = YM0 + H_LIFT
     pull = pan_y(YM0) - pan_y(y_up)
     ratio = pull / H_LIFT
     cut = L_TOTAL + 2 * 50.0
     rows.append(K.row("당김 거리 : 짐 오른 거리 = 3 : 1", abs(ratio - 3.0) < 0.05 and ratio > 2.9,
-                      f"짐 {H_LIFT:.0f} mm 올리면 당김 추통 {pull:.1f} mm 내려와요(비 {ratio:.2f}). 짐을 받치는 줄가닥 3개"))
+                      f"짐 {H_LIFT:.0f} mm 올리면 당김 추통 {pull:.1f} mm 내려와요(당긴 거리 : 오른 거리 = {ratio:.2f} : 1). 짐을 받치는 줄가닥 3개"))
     rows.append(K.row("끈 길이", cut <= 500 and L_TOTAL > 0,
                       f"매듭 자리 사이 {L_TOTAL:.0f} mm + 매듭 여유 2×50 = {cut:.0f} mm → 50 cm 사요"))
     # 3. 홈
     deps = [RO_1 - RB_1, RO_2 - RB_2, RO_M - RB_M]
     tops = [rc + ROPE_D / 2 for rc in (RC_1, RC_2, RC_M)]
     rows.append(K.row("홈이 줄을 잡음(깊이 2 mm 이상)", min(deps) >= 2.0 - 1e-9 and all(t < ro - 0.5 for t, ro in zip(tops, (RO_1, RO_2, RO_M))),
-                      f"홈 깊이 {min(deps):.1f} mm ≥ 2, 줄 윗면이 바깥 둘레보다 {min(ro - t for t, ro in zip(tops, (RO_1, RO_2, RO_M))):.2f} mm 아래, 입구 {GW + 2 * GROOVE:.1f} mm, 날 {(W - GW - 2 * GROOVE) / 2:.1f} mm"))
+                      f"홈 깊이 {min(deps):.1f} mm 는 2 mm 이상, 줄 윗면이 바깥 둘레보다 {min(ro - t for t, ro in zip(tops, (RO_1, RO_2, RO_M))):.2f} mm 아래, 입구 {GW + 2 * GROOVE:.1f} mm, 날 {(W - GW - 2 * GROOVE) / 2:.1f} mm"))
     # 4. 위치
     h1, h2 = K.name_of(X1, Y1), K.name_of(X2, Y2)
     rows.append(K.row("축 자리가 뒤판 구멍 위", h1 == HOLE_1 and h2 == HOLE_2 and Y1 + RO_1 <= K.BOARD_Y[1] - 1.0,
-                      f"큰 도르래 {HOLE_1}({X1:g}, {Y1:g}) 위쪽 {Y1 + RO_1:.1f} < 뒤판 {K.BOARD_Y[1]:g}, 작은 도르래 {HOLE_2}({X2:g}, {Y2:g})"))
+                      f"큰 도르래 축은 구멍 {HOLE_1}(도르래 위쪽 끝 높이 {Y1 + RO_1:.1f} mm 는 뒤판 윗끝 {K.BOARD_Y[1]:g} mm 보다 낮아요), 작은 도르래 축은 구멍 {HOLE_2} 에 있어요"))
     over = SK_FRONT - 0.0
     rows.append(K.row("꼬치 길이·외팔 60 mm 이내", over <= 60.0 and SK_FRONT - (D_RF + 2) >= 0.0 and M_SK_LEN >= (Z_PL1 - Z_PL0) + 0.5 + W + 0.5 + 2,
-                      f"고정 도르래 {SK_LEN} mm 꼬치: 뒤판 앞으로 {over:.0f} mm(앞 고리 앞 {SK_FRONT - (D_RF + 2):.1f} mm). 움직도르래 {M_SK_LEN} mm 꼬치: 틀 판 {Z_PL1 - Z_PL0:g}+바퀴+고리 = {(Z_PL1 - Z_PL0) + 0.5 + W + 0.5 + 2:.1f} mm 안에 들어가요"))
+                      f"고정 도르래 {SK_LEN} mm 꼬치: 뒤판 앞으로 {over:.0f} mm(앞 고리 앞 {SK_FRONT - (D_RF + 2):.1f} mm). 움직도르래 {M_SK_LEN} mm 꼬치: 틀 판 {Z_PL1 - Z_PL0:g} mm + 바퀴 + 고리 = {(Z_PL1 - Z_PL0) + 0.5 + W + 0.5 + 2:.1f} mm 안에 들어가요"))
     # 5. 부품 겹침(여러 자세)
     stat = dict(board=bx(-115, 115, 3, 173, -6, 0), base=bx(-120, 120, 0, BASE_TOP, -40, 70))
     fixed = dict(big=big_asm(), small=small_asm(),
@@ -663,7 +676,7 @@ def check():
                     continue
                 v = vol(mov[a] ^ mb)
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} 짐 높이 {yM:.0f}"
+                    worst, where = v, f"{_nm(a)}↔{_nm(b)} (짐 축 높이 {yM:.0f} mm)"
     # 정지 부품끼리도(도르래·고리·꼬치)
     fn = list(fixed)
     for i, a in enumerate(fn):
@@ -675,8 +688,8 @@ def check():
                 continue
             v = vol(fixed[a] ^ fixed[b])
             if v > worst:
-                worst, where = v, f"{a}↔{b} (고정)"
-    rows.append(K.row("부품 겹침 0 (짐 높이 7자세)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
+                worst, where = v, f"{_nm(a)}↔{_nm(b)} (움직이지 않는 부품끼리)"
+    rows.append(K.row("부품 겹침 0(짐 높이 7곳에서)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
     # 6. 간격
     pairs = [("틀", "작은 도르래"), ("틀", "작은 도르래 고리"), ("틀 통", "당김 추통"), ("바퀴", "당김 추통"), ("틀", "당김 추통"),
              ("당김 추통", "큰 도르래"), ("당김 추통", "작은 도르래"), ("틀", "큰 도르래"), ("틀 통", "바닥판"), ("당김 추통", "바닥판"), ("틀", "뒤판"), ("틀 통", "뒤판")]
@@ -728,7 +741,7 @@ def check():
                         continue
                     d = Point(pt[0], pt[1]).distance(g) - ROPE_D / 2
                     if d < rope_min[0]:
-                        rope_min = (d, f"{nm}↔{name} 짐 높이 {yM:.0f}")
+                        rope_min = (d, f"{_nm(nm)}↔{name} (짐 축 높이 {yM:.0f} mm)")
     rows.append(K.row("끈이 다른 부품에 안 스침", rope_min[0] >= 1.0, f"끈 가장자리와 가장 가까운 부품 {rope_min[0]:.1f} mm ({rope_min[1]}). 매듭 구멍·홈에 걸치는 곳은 뺐어요"))
     # 8. 짐 추통·당김 추통 무게와 균형(실제로 재서 맞추기)
     fill = 1.24 * 0.55 / 1000.0                                    # PLA 1.24 g/cm³, 채움 20%·벽 3겹 → 꽉 찬 것의 약 55%
@@ -743,8 +756,8 @@ def check():
     m_p1 = m_pan + (N_COIN_P - 1) * COIN_G
     ok_bal = abs(m_p - t_need) <= 0.25 * t_need and m_p3 > t_need > m_p1
     rows.append(K.row("힘 이득 3배: 동전 숫자", ok_bal,
-                      f"짐 쪽(틀 {m_car:.1f} g + 바퀴 {m_whl:.1f} g + 동전 {N_COIN_M}개 {N_COIN_M * COIN_G:.1f} g) = {m_load:.1f} g. 줄이 3가닥으로 받치니 필요한 당김 {t_need:.1f} g. "
-                      f"당김 추통({m_pan:.1f} g + 동전 {N_COIN_P}개) = {m_p:.1f} g 으로 거의 균형, 동전 {N_COIN_P + 1}개면 {m_p3:.1f} g 으로 짐이 올라오고 {N_COIN_P - 1}개면 {m_p1:.1f} g 으로 짐이 내려가요"))
+                      f"짐 쪽(틀 {m_car:.1f} g + 바퀴 {m_whl:.1f} g + 꼬치·고리 {m_small:.1f} g + 동전 {N_COIN_M}개 {N_COIN_M * COIN_G:.1f} g) = {m_load:.1f} g. 줄이 3가닥으로 받치니 필요한 당김 {t_need:.1f} g. "
+                      f"당김 추통({m_pan:.1f} g + 동전 {N_COIN_P}개 {N_COIN_P * COIN_G:.1f} g) = {m_p:.1f} g 으로 거의 균형, 동전 {N_COIN_P + 1}개면 {m_p3:.1f} g 으로 짐이 올라오고 {N_COIN_P - 1}개면 {m_p1:.1f} g 으로 짐이 내려가요"))
     rows.append(K.row("힘·거리 곱이 같음(일의 원리)", abs(m_load * H_LIFT - t_need * pull) < 0.03 * m_load * H_LIFT,
                       f"짐 {m_load:.0f} g 을 {H_LIFT:.0f} mm 올리는 일 {m_load * H_LIFT:.0f} g·mm = 당김 {t_need:.1f} g × {pull:.0f} mm = {t_need * pull:.0f} g·mm"))
     # 9. 동전 자리
@@ -755,7 +768,7 @@ def check():
     wheel_to_rim = (-RO_M) - CUP_Y1
     v_clear = (-7.0 - 10.7) - (CUP_Y1 + COIN_T)                       # 동전 가장자리(x = 10.7) 위에서 V 홈까지
     rows.append(K.row("동전 넣는 자리", 2 * CUP_R_IN >= COIN_D + 1.5 and (CUP_Y1 - CUP_Y0 - CUP_FLOOR) - N_COIN_M * COIN_T >= 1.0 and cap_p >= N_COIN_P + 2 and gap_in >= 5.0 and wheel_to_rim >= 6.0 and v_clear >= 1.0,
-                      f"짐 추통 안지름 {2 * CUP_R_IN:g} ≥ 동전 Ø{COIN_D:g}+1.5, 깊이 {CUP_Y1 - CUP_Y0 - CUP_FLOOR:g} mm 에 동전 {int(cap_m)}개(쓰는 것 {N_COIN_M}). 바퀴 밑과 통 입 사이 {wheel_to_rim:.0f} mm 로 앞에서 눕혀 밀어 넣어요(동전 위와 V 홈 {v_clear:.1f} mm). "
+                      f"짐 추통 안지름 {2 * CUP_R_IN:g} mm 는 동전 Ø{COIN_D:g} mm 보다 1.5 mm 이상 커요. 깊이 {CUP_Y1 - CUP_Y0 - CUP_FLOOR:g} mm 에 동전 {int(cap_m)}개(쓰는 것 {N_COIN_M}개). 바퀴 밑과 통 입 사이 {wheel_to_rim:.0f} mm 로 앞에서 눕혀 밀어 넣어요(동전 위와 V 홈 {v_clear:.1f} mm). "
                       f"당김 추통 막대 밑 틈 {gap_in:.1f} mm, 동전 {int(cap_p)}개까지"))
     # 10. 살 두께
     pl_big = K.min_wall(unary_union([big_front()]).difference(K.turn_hole()))
@@ -770,17 +783,17 @@ def check():
     wmin = min(walls.values())
     wname = min(walls, key=walls.get)
     rows.append(K.row("살 두께 2 mm 이상", wmin >= K.MIN_WALL - 1e-9 and all(v is None or v >= 2.0 - 1e-9 for v in (pl_big, pl_whl)),
-                      f"가장 얇은 곳 {wmin:.2f} mm({wname}). 큰 도르래 바퀴살 3 mm·창 바깥 테 2 mm, 바퀴 평면 최소 {pl_whl:.1f}, 큰 도르래 평면 최소 {pl_big:.1f}"))
+                      f"가장 얇은 곳 {wmin:.2f} mm({wname.replace(chr(95), chr(32))}). 큰 도르래 바퀴살 3 mm·창 바깥 테 2 mm, 바퀴 평면 최소 {pl_whl:.1f} mm, 큰 도르래 평면 최소 {pl_big:.1f} mm"))
     # 11. 받침 없이 뽑기
     ang = math.degrees(math.atan2(19.5 - 7.0, 12.5))
     span = 2 * (B_RO_TOP - B_WALL)
     rows.append(K.row("받침 없이 뽑음", ang >= 44.0 and span <= 30.0,
-                      f"틀 판 아래 V 홈 기울기 {ang:.0f}° (45° 이상이면 받침 불필요), 당김 추통 막대 걸침 {span:.0f} mm(30 이하). 도르래는 뒷면을 바닥에 놓음"))
+                      f"틀 판 아래 V 홈 기울기 {ang:.0f}° (45° 가까이면 받침 불필요), 당김 추통 막대 걸침 {span:.0f} mm(30 mm 이하). 도르래는 뒷면을 바닥에 놓음"))
     # 12. 매듭 자리, 구멍
     gap_back = Z_PL0 - 0.0
     rows.append(K.row("줄 매듭 자리", gap_back >= 5.0 and 2 * EYE_R >= 2.5 and 2 * PAN_EYE_R >= 2.5,
-                      f"틀 구멍 Ø{2 * EYE_R:g} 의 매듭은 틀 판 뒤({gap_back:g} mm 틈), 당김 추통 구멍 Ø{2 * PAN_EYE_R:g} 의 매듭은 막대 뒤. 줄 구멍은 눈물 모양이라 매듭이 안 끼어요"))
-    rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05, f"도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}"))
+                      f"틀 구멍 Ø{2 * EYE_R:g} mm 의 매듭은 틀 판 뒤({gap_back:g} mm 틈), 당김 추통 구멍 Ø{2 * PAN_EYE_R:g} mm 의 매듭은 막대 뒤. 줄 구멍은 눈물 모양이라 매듭이 안 끼어요"))
+    rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05, f"도는 구멍 Ø{K.TURN_D} mm, 꼭 끼는 구멍 Ø{K.FIT_D} mm, 꼬치 Ø{K.SKEWER_D} mm"))
     return rows
 
 
