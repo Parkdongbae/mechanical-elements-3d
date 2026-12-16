@@ -1,0 +1,103 @@
+{
+ "no": 37,
+ "steps": [
+  {
+   "img": "steps/037/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 15 mm 4개, 30 mm 1개. 두 원뿔이 세로로 서서 맞물려 돌아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/037/step-02.webp",
+   "text": "아래 받침의 판을 뒤판 앞면에 대고 판 구멍을 G5·O5 에 맞춰요. 15 mm 꼬치 2개를 뒤에서 밀어 판을 지나 3 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 받침(선반 + 굴대 2개 + 뒤판에 붙는 판, 한 몸)",
+     "n": 1,
+     "icon": "steps/037/part-lower.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/037/step-03.webp",
+   "text": "오른쪽 돌기 원뿔과 왼쪽 홈 원뿔을 돌기가 홈에 들어가게 맞물려 두 손으로 함께 들어요. 그대로 똑바로 내려 바닥 구멍을 선반 굴대 두 개에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른쪽 돌기 원뿔(피동, 돌기 12개 + 위 굴대, 한 몸)",
+     "n": 1,
+     "icon": "steps/037/part-right-cone.webp"
+    },
+    {
+     "kind": "print",
+     "label": "왼쪽 홈 원뿔(구동, 홈 12개, 위가 넓음)",
+     "n": 1,
+     "icon": "steps/037/part-left-cone.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/037/step-04.webp",
+   "text": "위 받침의 오른쪽 팔 구멍을 오른쪽 원뿔 꼭대기 굴대에 끼우며 내려놓고, 판 구멍을 L11·O11 에 맞춰 15 mm 꼬치 2개를 뒤에서 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 받침(팔 + 뒤판에 붙는 판, 한 몸)",
+     "n": 1,
+     "icon": "steps/037/part-upper.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/037/step-05.webp",
+   "text": "손잡이 굴대를 위에서 왼쪽 팔 구멍으로 꽂아요. 굴대 끝의 평평한 두 면을 왼쪽 원뿔 꼭대기 구멍에 맞춰 끝까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 + 굴대(한 몸)",
+     "n": 1,
+     "icon": "steps/037/part-crank.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/037/step-06.webp",
+   "text": "30 mm 꼬치를 손잡이 끝 구멍에 위에서 바닥까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/037/step-07.webp",
+   "text": "손잡이를 위에서 보아 반시계로 고르게 돌려요. 오른쪽 원뿔이 시계 방향으로, 빨라졌다 느려졌다 하며 돌아요. 왼쪽 한 바퀴에 오른쪽도 한 바퀴예요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

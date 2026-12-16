@@ -1,0 +1,118 @@
+{
+ "no": 36,
+ "steps": [
+  {
+   "img": "steps/036/step-01.webp",
+   "text": "무대는 세워서 써요. 뒤판이 앞을 보고 바닥판이 아래에 깔려 있어요. 꼬치를 표대로 잘라요: 25 mm 1개, 20 mm 2개, 30 mm 1개예요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/036/step-02.webp",
+   "text": "25 mm 꼬치를 뒤에서 K8 구멍에 꽂아요. 뒤끝이 2 mm 쯤 나오게 꾹 눌러요. 이 꼬치가 휠의 축이 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/036/step-03.webp",
+   "text": "맹글 휠을 K8 꼬치에 끼워요. 바닥판이 뒤판에 닿고 휠이 가볍게 도는지 봐요. 휠 앞면에서 살짝 띄워 얇은 고리(2 mm) 1개를 끼워 빠지지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "맹글 휠(바닥판 + C자 톱니 띠 + 안내 홈 판)",
+     "n": 1,
+     "icon": "steps/036/part-wheel.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/036/step-04.webp",
+   "text": "20 mm 꼬치 2개를 H1, N1 구멍에 꽂아요. 뒤끝이 뒤판 뒷면과 같아지게 밀어 넣어요. 홈 막대 기둥이 쓸 자리예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/036/step-05.webp",
+   "text": "피니언(굴대와 한 몸)을 휠 맨 아래, K3 구멍 조금 아래에 넣어요. 톱니 쪽이 뒤로 가게 하고, 뒤 굴대가 바닥의 안내 홈에 들어가며 톱니 띠의 바깥쪽 이에 맞물리게 살짝 돌려 가며 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피니언 + 굴대(한 몸)",
+     "n": 1,
+     "icon": "steps/036/part-pinion.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/036/step-06.webp",
+   "text": "홈 막대를 앞에서 씌워요. 피니언 굴대를 가운데 세로 홈에 넣고, K8·H1·N1 꼬치를 구멍에 끼운 뒤 기둥이 뒤판에 닿게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "세로 홈 막대(기둥 2개 달림)",
+     "n": 1,
+     "icon": "steps/036/part-slot-bar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/036/step-07.webp",
+   "text": "손잡이 날개의 가운데 구멍을 피니언 굴대 끝의 평평한 면에 맞춰 꼭 끼워요. 굴대 끝이 날개 앞면과 같아질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 날개(꼬치 손잡이 구멍)",
+     "n": 1,
+     "icon": "steps/036/part-crank.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/036/step-08.webp",
+   "text": "30 mm 꼬치를 날개 끝 구멍에 앞에서 꽂아 손잡이로 써요. 뒤끝이 날개 뒷면과 같아지게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/036/step-09.webp",
+   "text": "손잡이 꼬치를 잡고 피니언을 한 방향으로만 계속 돌려요. 휠이 어느 순간 방향을 바꿔 앞뒤로 왔다 갔다 해요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
