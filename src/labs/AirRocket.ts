@@ -1,7 +1,8 @@
 // 탐구 실험 — 에어로켓 설계·발사(#/lab/rocket)
 // 화면·통합: 계산(rocket/physics) → 3D(rocket/model 로켓·작업대, rocket/field 운동장·발사대) → 패널(rocket/panel)·그래프(rocket/graph)·공용 이름표.
-// 탭: 만들기(작업대) / 설계(작업대, 받침 위 로켓) / 발사·기록(운동장).
+// 탭: 만들기(작업대) / 설계(작업대, 받침 위 로켓) / 바람 시험(풍동, rocket/tunnel) / 발사·기록(운동장).
 // 쿼리(캡처·검사용): rkt rkstage rkpreset rkfin rkclay rkspan rknose rkangle rkwind rkpress rkfire rkpause rkswing rksweep rkslow rkfit rklabel
+//   바람 시험: rkalpha rktpreset rktwind rkrelease rkmarks(쉼표로 예 이름 — 차례로 자리 남기기)
 // window.__rk 는 검사용.
 
 import * as THREE from 'three';
@@ -13,14 +14,16 @@ import {
   DEFAULT_DESIGN, DEFAULT_LAUNCH, DIAG_TEXT, FIN_MAT_NAME, FIN_SHAPE_NAME, FIT_NAME, FIT_TEST, NOSE_NAME, NOSE_RANGE,
   PART_NAME, PRESETS, PRESSURE_NAME, STAGES, TASKS, type Preset
 } from './rocket/data';
-import { angleSweep, diagnose, fixDesign, simulate, statics, verdictLabel, whirl } from './rocket/physics';
+import { aeroGeo, aeroParts, angleSweep, diagnose, fixDesign, pinned, simulate, statics, verdictLabel, whirl, type AeroGeo, type AeroKey, type AeroResult } from './rocket/physics';
+import { ForceViz, Tunnel, TS, type ForcePartView } from './rocket/tunnel';
 import { Bench, RocketModel, STAND_H, type RocketPart } from './rocket/model';
 import { Field, Launcher, PIVOT_H, TUBE_L } from './rocket/field';
-import { RocketPanel, type LogRow, type TabKey } from './rocket/panel';
+import { RocketPanel, TUNNEL_PRESETS, type LogRow, type TabKey, type TunnelPreset, type WindLevel } from './rocket/panel';
 import { SweepGraph } from './rocket/graph';
 import type { Design, Fit, FlightResult, Launch, Statics, TrajPoint } from './rocket/types';
 
 const D2R = Math.PI / 180;
+const K_R = 1.1; // 몸통 반지름 cm
 const DS = 0.06; // 작업대에서 로켓 크기(1 cm → 0.06)
 const FS = 0.01; // 운동장에서 로켓 크기(실제 크기, m)
 const TABLE_Y = 0.8;
@@ -29,6 +32,18 @@ const SKY = 0xcfe3f5;
 const TASK_KEY = 'rk-tasks';
 const WHIRL_T = 6;
 const WHIRL_R = 2.4;
+const TAXIS = 2.1; // 풍동에서 로켓 축(무게중심 핀) 높이
+const WIND_V: Record<WindLevel, number> = { low: 5, mid: 8, high: 11 }; // 놓아 보기 계산에 쓰는 바람 m/s
+const WIND_K: Record<WindLevel, number> = { low: 0.45, mid: 1, high: 1.7 }; // 화살표 길이·흐름 속도 배수(힘 ∝ 바람²)
+const RELEASE_T = 3; // 놓아 보기 계산 시간(초)
+const RELEASE_SLOW = 0.2; // 놓아 보기를 느리게 보여 준다(실제는 아주 빨리 움직인다)
+const T_PRESET: Record<TunnelPreset, Partial<Design>> = {
+  nofin: { finN: 0 },
+  fin3: { finN: 3 },
+  fin6: { finN: 6 },
+  front: { finN: 3, finPos: 12 },
+  big: { finN: 4, finSpan: 7, finRoot: 9 }
+};
 
 interface LogEntry {
   design: Design;
@@ -40,7 +55,7 @@ interface LogEntry {
   x0: number;
 }
 
-type Scene = 'bench' | 'field';
+type Scene = 'bench' | 'field' | 'tunnel';
 
 export class AirRocket implements AppMode {
   private ctx: ModeContext | null = null;
@@ -58,6 +73,23 @@ export class AirRocket implements AppMode {
   private stringLine: THREE.Line | null = null;
   private stringMat: THREE.LineBasicMaterial | null = null;
   private orbit: THREE.LineLoop | null = null;
+  // 바람 시험
+  private tunnel: Tunnel | null = null;
+  private forces: ForceViz | null = null;
+  private geo: AeroGeo | null = null;
+  private refSt: Statics = statics(DEFAULT_DESIGN);
+  private refGeo: AeroGeo = aeroGeo(DEFAULT_DESIGN, statics(DEFAULT_DESIGN));
+  private tAlpha = 10;
+  private tWind: WindLevel = 'mid';
+  private release: { a: number[]; t: number; pause: number } | null = null;
+  private marks: { x: number; name: string }[] = [];
+  private disp: { parts: Record<AeroKey, { cn: number; x: number }>; cp: number; init: boolean } = {
+    parts: { nose: { cn: 0, x: 0 }, body: { cn: 0, x: 0 }, fins: { cn: 0, x: 0 } },
+    cp: 0,
+    init: false
+  };
+  private tUiT = 0;
+  private aeroNow: AeroResult | null = null;
   private orbitMat: THREE.LineDashedMaterial | null = null;
 
   private design: Design = { ...DEFAULT_DESIGN };
@@ -136,6 +168,17 @@ export class AirRocket implements AppMode {
     sm.add(this.field.root);
     this.rocket = new RocketModel();
     sm.add(this.rocket.root);
+    this.tunnel = new Tunnel(TAXIS);
+    this.tunnel.root.visible = false;
+    sm.add(this.tunnel.root);
+    this.forces = new ForceViz();
+    this.forces.g.visible = false;
+    this.rocket.root.add(this.forces.g);
+    this.tAlpha = 10;
+    this.tWind = 'mid';
+    this.release = null;
+    this.marks = [];
+    this.disp.init = false;
     this.fieldFog = new THREE.Fog(SKY, 90, 420);
     this.stringMat = new THREE.LineBasicMaterial({ color: 0x334155 });
     const sg = new THREE.BufferGeometry();
@@ -175,7 +218,13 @@ export class AirRocket implements AppMode {
         slow: (on) => this.setSlow(on),
         sweep: () => this.runSweep(),
         loadLog: (i) => this.loadLog(i),
-        clearLog: () => this.clearLog()
+        clearLog: () => this.clearLog(),
+        tunnelWind: (w) => this.setTunnelWind(w),
+        tunnelAlpha: (deg) => this.setTunnelAlpha(deg),
+        tunnelPreset: (k) => this.applyTunnelPreset(k),
+        markSave: () => this.saveMark(),
+        markClear: () => this.clearMarks(),
+        release: () => this.toggleRelease()
       },
       this.graph
     );
@@ -191,6 +240,9 @@ export class AirRocket implements AppMode {
     panel.setLaunch(this.launch);
     panel.renderTasks(this.done);
     panel.renderLog([], -1, -1);
+    panel.setTunnel(this.tAlpha, this.tWind, false);
+    panel.setMarks([]);
+    this.tunnel!.windK = WIND_K[this.tWind];
     this.applyQuery(q);
     if (this.tab === 'design' && this.sceneKind === 'bench') this.useScene('bench', true);
     this.updateFrame(true);
@@ -231,6 +283,11 @@ export class AirRocket implements AppMode {
     this.bench?.dispose();
     this.bench = null;
     this.field?.dispose();
+    this.forces?.dispose();
+    this.forces = null;
+    this.tunnel?.dispose();
+    this.tunnel = null;
+    this.release = null;
     this.field = null;
     if (this.stringLine) {
       this.stringLine.geometry.dispose();
@@ -304,8 +361,35 @@ export class AirRocket implements AppMode {
       this.go(Math.round(stage));
       const ft = q.get('rkfit');
       if (ft === 'tight' || ft === 'good' || ft === 'loose') this.fitTest(ft);
-    } else if (tab === 'build' || tab === 'design' || tab === 'launch' || tab === 'log') {
+    } else if (tab === 'build' || tab === 'design' || tab === 'tunnel' || tab === 'launch' || tab === 'log') {
       this.setTab(tab, true);
+    }
+    const tw = q.get('rktwind');
+    if (tw === 'low' || tw === 'mid' || tw === 'high') this.setTunnelWind(tw);
+    const al = num('rkalpha');
+    if (al !== null) this.setTunnelAlpha(al);
+    const mk = q.get('rkmarks');
+    if (mk) {
+      if (this.tab !== 'tunnel') this.setTab('tunnel', true);
+      for (const k of mk.split(',')) {
+        if (!(k in T_PRESET)) continue;
+        this.applyTunnelPreset(k as TunnelPreset);
+        this.saveMark();
+      }
+    }
+    const tp = q.get('rktpreset');
+    if (tp && tp in T_PRESET) {
+      if (this.tab !== 'tunnel') this.setTab('tunnel', true);
+      this.applyTunnelPreset(tp as TunnelPreset);
+    }
+    if (q.get('rkrelease') === '1') {
+      if (this.tab !== 'tunnel') this.setTab('tunnel', true);
+      this.toggleRelease();
+      const pz = num('rkpause');
+      if (pz !== null && this.release) {
+        this.release.pause = Math.max(0, pz);
+        this.release.t = this.release.pause;
+      }
     }
     if (q.get('rksweep') === '1') {
       if (this.tab !== 'launch') this.setTab('launch', true);
@@ -372,6 +456,10 @@ export class AirRocket implements AppMode {
     this.stopWhirl(false);
     this.cancelFlight();
     this.rocket?.build(this.design, this.st);
+    this.geo = aeroGeo(this.design, this.st);
+    this.forces?.setDesign(this.st.cg, this.st.total);
+    this.forces?.setMarks(this.marks.map((m) => m.x));
+    if (this.release) this.stopRelease();
     this.panel?.setDesign(this.design);
     this.panel?.setStatics(this.st, verdictLabel(this.design, this.st));
     this.graph?.clear();
@@ -393,7 +481,8 @@ export class AirRocket implements AppMode {
     this.tab = k;
     this.panel?.setTab(k);
     if (k === 'build' && this.stage === 0) this.go(1, true);
-    this.useScene(k === 'launch' || k === 'log' ? 'field' : 'bench', immediate);
+    if (k !== 'tunnel') this.stopRelease();
+    this.useScene(k === 'launch' || k === 'log' ? 'field' : k === 'tunnel' ? 'tunnel' : 'bench', immediate);
     this.applyStage();
     this.placeRocket();
     this.buildLabels();
@@ -408,8 +497,12 @@ export class AirRocket implements AppMode {
     this.sceneKind = kind;
     const sm = ctx.sceneMgr;
     const field = kind === 'field';
+    const tun = kind === 'tunnel';
     this.field!.root.visible = field;
-    this.bench!.root.visible = !field && !this.whirlA;
+    this.bench!.root.visible = kind === 'bench' && !this.whirlA;
+    this.tunnel!.root.visible = tun;
+    this.forces!.g.visible = tun;
+    this.disp.init = false;
     sm.setStageVisible(field ? false : this.snap.stage);
     if (field) {
       if (sm.scene.background !== this.skyColor) sm.scene.background = this.skyColor;
@@ -423,7 +516,7 @@ export class AirRocket implements AppMode {
       sm.camera.far = this.snap.far;
     }
     sm.camera.updateProjectionMatrix();
-    this.rocket!.root.scale.setScalar(field ? FS : DS);
+    this.rocket!.root.scale.setScalar(field ? FS : tun ? TS : DS);
     this.applyStage();
   }
 
@@ -490,6 +583,7 @@ export class AirRocket implements AppMode {
       r.setParts(vis);
       r.setStandVisible(false);
     } else {
+      // 바람 시험은 자기 표지(움직이는 공력중심)를 쓰므로 설계 탭 표지는 숨긴다
       r.setParts({ ...all, markers: this.sceneKind === 'bench' });
       r.setStandVisible(this.sceneKind === 'bench' && !this.whirlA);
     }
@@ -503,6 +597,11 @@ export class AirRocket implements AppMode {
     const root = r.root;
     root.rotation.set(0, 0, 0);
     const s = this.st;
+    if (this.sceneKind === 'tunnel') {
+      root.position.set(0, TAXIS, 0);
+      root.rotation.z = this.currentAlpha();
+      return;
+    }
     if (this.sceneKind === 'field') {
       const f = this.field!;
       f.launcher.setAngle(this.launch.angle);
@@ -1005,7 +1104,11 @@ export class AirRocket implements AppMode {
     const rocketCx = (s.cg - s.total / 2) * DS;
     const rocketHalf = (s.total / 2) * DS + 0.12;
     let v: CameraView;
-    if (this.sceneKind === 'field') {
+    if (this.sceneKind === 'tunnel') {
+      // 핀 둘레로 어느 쪽으로 돌아도 보이게(돌 수 있는 원 + 화살표·자 여유)
+      const rho = Math.max(s.cg, s.total - s.cg) * TS + 0.25;
+      v = this.fit([0, TAXIS, 0], Math.max(rho + 0.15, 2.0), rho, [0, 0.1, 1]);
+    } else if (this.sceneKind === 'field') {
       v = this.fit([0.18, 0.22, 0], 0.55, 0.32, [-0.35, 0.28, 1]);
       if (this.tab === 'log' && !this.flying) {
         // 기록 탭: 남은 길이 모두 보이게
@@ -1047,6 +1150,26 @@ export class AirRocket implements AppMode {
     if (!labels || !r) return;
     const specs: LabelSpec[] = [];
     const rk = (key: 'nose' | 'body' | 'fins' | 'cg' | 'cp' | 'rule' | 'clay') => (out: THREE.Vector3): boolean => r.root.visible && r.anchor(key, out);
+    if (this.sceneKind === 'tunnel') {
+      const fz = this.forces!;
+      const loc = (fn: (out: THREE.Vector3) => THREE.Vector3) => (out: THREE.Vector3): boolean => {
+        fn(out);
+        r.root.updateWorldMatrix(true, false);
+        out.applyMatrix4(r.root.matrixWorld);
+        return true;
+      };
+      specs.push(
+        { key: 'cp', text: PART_NAME.cp, at: loc((o) => fz.anchorLocal('cp', this.disp.cp, o)), side: 'above', priority: 1, tone: 'warn' },
+        { key: 'cg', text: '무게중심(핀)', at: loc((o) => fz.anchorLocal('cg', 0, o)), side: 'below', priority: 1, tone: 'accent' },
+        { key: 'inlet', text: '바람이 나오는 곳', at: worldAnchor(1.9, TAXIS + 0.85, 0), side: 'left', kind: 'info', priority: 2, tone: 'shaft' },
+        { key: 'fan', text: '송풍기', at: worldAnchor(-1.85, TAXIS - 0.95, 0), side: 'right', kind: 'info', priority: 3, tone: 'shaft' }
+      );
+      this.marks.forEach((m, i) => {
+        specs.push({ key: `mark-${i}`, text: m.name, at: loc((o) => fz.markLocal(m.x, o)), side: 'below', kind: 'info', priority: 2, tone: 'power' });
+      });
+      labels.set(specs);
+      return;
+    }
     if (this.sceneKind === 'bench') {
       if (this.tab === 'build' && this.stage === 1) {
         const y = TABLE_Y + 0.02;
@@ -1121,11 +1244,168 @@ export class AirRocket implements AppMode {
     if (this.flying) this.stepFlight(sdt);
     if (this.whirlA) this.animateWhirl(sdt);
     else this.animateBuild(sdt);
+    if (this.sceneKind === 'tunnel') this.animateTunnel(sdt);
     this.labels?.update();
     this.frameT += dt;
     if (this.frameT > 0.2) {
       this.frameT = 0;
       this.updateFrame();
+    }
+  }
+
+  // ───────────────────────── 바람 시험 ─────────────────────────
+
+  private currentAlpha(): number {
+    const r = this.release;
+    if (r) {
+      const a = r.a;
+      const idx = Math.min(a.length - 1, r.t * 60);
+      const i0 = Math.floor(idx);
+      const i1 = Math.min(a.length - 1, i0 + 1);
+      return a[i0]! + (a[i1]! - a[i0]!) * (idx - i0);
+    }
+    return this.tAlpha * D2R;
+  }
+
+  private setTunnelWind(w: WindLevel): void {
+    this.tWind = w;
+    if (this.tunnel) this.tunnel.windK = WIND_K[w];
+    if (this.release) this.stopRelease();
+    this.panel?.setTunnel(this.tAlpha, w, false);
+  }
+
+  private setTunnelAlpha(deg: number): void {
+    this.tAlpha = Math.round(Math.min(90, Math.max(0, deg)));
+    if (this.release) this.stopRelease();
+    this.panel?.setTunnel(this.tAlpha, this.tWind, false);
+    this.placeRocket();
+  }
+
+  private applyTunnelPreset(k: TunnelPreset): void {
+    this.design = fixDesign({ ...DEFAULT_DESIGN, ...T_PRESET[k] });
+    this.loaded = -1;
+    this.rebuild();
+    const name = TUNNEL_PRESETS.find((p) => p[0] === k)?.[1] ?? '';
+    this.panel?.note(`${name}: 공력중심이 어디로 가는지 보세요`, 2000);
+  }
+
+  /** 지금 모양을 짧게 부르는 이름(자리 남기기 이름표) */
+  private shapeName(): string {
+    const d = this.design;
+    for (const [k, name] of TUNNEL_PRESETS) {
+      const p = fixDesign({ ...DEFAULT_DESIGN, ...T_PRESET[k] });
+      if (JSON.stringify(p) === JSON.stringify(d)) return name;
+    }
+    const out: string[] = [d.finN === 0 ? '날개 없음' : `날개 ${d.finN}개`];
+    if (d.finN > 0 && d.finSpan !== DEFAULT_DESIGN.finSpan) out.push(`너비 ${d.finSpan}`);
+    if (d.finN > 0 && d.finPos > 0) out.push(`앞 ${d.finPos}`);
+    if (d.nose !== DEFAULT_DESIGN.nose) out.push(NOSE_NAME[d.nose]);
+    if (d.bodyLen !== DEFAULT_DESIGN.bodyLen) out.push(`몸통 ${d.bodyLen}`);
+    return out.slice(0, 2).join('·');
+  }
+
+  private saveMark(): void {
+    const a = this.aeroNow ?? aeroParts(this.st, this.geo ?? aeroGeo(this.design, this.st), this.currentAlpha());
+    const zero = Math.abs(a.cn) < 1e-6;
+    const x = zero ? this.st.cp : a.cp;
+    this.marks.push({ x, name: `${this.shapeName()} ${x.toFixed(1)}` });
+    if (this.marks.length > 5) this.marks.shift();
+    this.forces?.setMarks(this.marks.map((m) => m.x));
+    this.panel?.setMarks(this.marks.map((m) => m.name));
+    this.buildLabels();
+  }
+
+  private clearMarks(): void {
+    this.marks = [];
+    this.forces?.setMarks([]);
+    this.panel?.setMarks([]);
+    this.buildLabels();
+  }
+
+  private toggleRelease(): void {
+    if (this.release) {
+      this.stopRelease();
+      return;
+    }
+    if (this.tab !== 'tunnel') this.setTab('tunnel');
+    // 지금 기울기에서 핀을 풀면 무게중심 둘레로 자유롭게 돈다(바람 세기에 맞는 계산)
+    this.release = { a: pinned(this.design, { V: WIND_V[this.tWind], a0: this.tAlpha, T: RELEASE_T }), t: 0, pause: -1 };
+    this.panel?.setTunnel(this.tAlpha, this.tWind, true);
+    this.panel?.note('핀을 풀었어요 — 실제보다 5배 느리게 보여 줘요', 2400);
+  }
+
+  private stopRelease(): void {
+    if (!this.release) return;
+    this.release = null;
+    this.panel?.setTunnel(this.tAlpha, this.tWind, false);
+    this.placeRocket();
+  }
+
+  /** 풀이 한마디 */
+  private tunnelText(a: AeroResult, alphaDeg: number): string {
+    if (Math.abs(a.cn) < 1e-6) return '로켓이 바람과 나란하면 옆으로 미는 힘이 없어요. 기울기를 조금 주어 보세요.';
+    const tot = Math.abs(a.parts.reduce((m, p) => m + Math.abs(p.cn), 0)) || 1;
+    const sh = (k: AeroKey): number => Math.abs(a.parts.find((p) => p.key === k)?.cn ?? 0) / tot;
+    const d = this.design;
+    const out: string[] = [];
+    if (d.finN === 0) {
+      if (sh('body') < 0.2) out.push('날개가 없어 머리만 힘을 받아요. 공력중심이 머리에 있어요.');
+      else out.push('날개가 없어 머리와 몸통 옆면만 힘을 받아요. 크게 기울수록 몸통 옆면 힘이 커져 공력중심이 옆넓이 가운데 쪽으로 옮겨 가요.');
+    }
+    else if (sh('fins') > 0.6) out.push('날개가 뒤에서 큰 힘을 받아 공력중심이 뒤로 갔어요.');
+    else if (sh('body') < 0.35) out.push('머리와 날개가 힘을 나눠 받아요.');
+    if (d.finN > 0 && sh('body') >= 0.35) out.push('크게 기울어 몸통 옆면도 바람을 받아요. 공력중심이 옆넓이 가운데 쪽으로 옮겨 가요.');
+    // 로켓이 바람 쪽을 볼 때(|α|<90°) 공력중심이 뒤면 되돌린다. 뒤를 볼 때는 반대
+    const back = a.cp > this.st.cg;
+    const facing = Math.cos(alphaDeg * D2R) > 0;
+    if (Math.abs(a.cp - this.st.cg) < 0.3) out.push('공력중심이 무게중심과 거의 같은 자리라 바람이 로켓을 돌리지 못해요.');
+    else if (back === facing) out.push('공력중심이 무게중심보다 뒤라 바람이 로켓을 바람 쪽으로 되돌려요(풍향계처럼).');
+    else out.push('공력중심이 무게중심보다 앞이라 바람이 로켓을 더 넘어뜨려요.');
+    return out.join(' ');
+  }
+
+  private animateTunnel(dt: number): void {
+    const r = this.rocket;
+    const t = this.tunnel;
+    const fz = this.forces;
+    if (!r || !t || !fz || !this.geo) return;
+    if (this.release && this.release.pause < 0) this.release.t = Math.min(this.release.t + dt * RELEASE_SLOW, RELEASE_T);
+    const alpha = this.currentAlpha();
+    r.root.position.set(0, TAXIS, 0);
+    r.root.rotation.set(0, 0, alpha);
+    const a = aeroParts(this.st, this.geo, alpha);
+    this.aeroNow = a;
+    const zero = Math.abs(a.cn) < 1e-6;
+    // 0.4 초쯤에 걸쳐 부드럽게 옮겨 간다(놓아 보기 중에는 바로)
+    const k = this.release || !this.disp.init ? 1 : 1 - Math.exp(-dt / 0.12);
+    for (const key of ['nose', 'body', 'fins'] as const) {
+      const p = a.parts.find((x) => x.key === key);
+      const dp = this.disp.parts[key];
+      const tx = p ? p.x : dp.x;
+      dp.cn += ((p ? p.cn : 0) - dp.cn) * k;
+      dp.x = this.disp.init ? dp.x + (tx - dp.x) * k : tx;
+    }
+    const cpT = zero ? this.st.cp : a.cp;
+    this.disp.cp = this.disp.init ? this.disp.cp + (cpT - this.disp.cp) * k : cpT;
+    this.disp.init = true;
+    // 화살표 길이: 기본 로켓의 같은 기울기 합친 힘이 약 14 cm(중 바람)가 되게 — 모양끼리는 같은 잣대로 비교된다
+    const ref = Math.abs(aeroParts(this.refSt, this.refGeo, alpha).cn);
+    const scale = Math.min(3.7, 14 / Math.max(ref, 1e-3)) * WIND_K[this.tWind];
+    const views: ForcePartView[] = (['nose', 'body', 'fins'] as const).map((key) => ({ key, cn: this.disp.parts[key].cn, x: this.disp.parts[key].x }));
+    fz.update(views, this.disp.cp, scale, zero);
+    // 흐름선
+    const ca = Math.cos(alpha);
+    const sa = Math.sin(alpha);
+    const tip = new THREE.Vector2(ca * this.st.cg * TS, TAXIS + sa * this.st.cg * TS);
+    const tail = new THREE.Vector2(-ca * (this.st.total - this.st.cg) * TS, TAXIS - sa * (this.st.total - this.st.cg) * TS);
+    t.update(dt, tip, tail, (K_R + 0.1) * TS);
+    this.tUiT += dt;
+    if (this.tUiT > 0.1) {
+      this.tUiT = 0;
+      const tot = a.parts.reduce((m, p) => m + Math.abs(p.cn), 0) || 1;
+      const sh = (key: AeroKey): number => (zero ? 0 : Math.abs(a.parts.find((p) => p.key === key)?.cn ?? 0) / tot);
+      this.panel?.setTunnelView({ cp: cpT, cg: this.st.cg, d: this.st.d, share: { nose: sh('nose'), body: sh('body'), fins: sh('fins') }, text: this.tunnelText(a, alpha / D2R), zero });
+      if (this.release) this.panel?.setTunnel(alpha / D2R, this.tWind, true);
     }
   }
 
@@ -1153,6 +1433,7 @@ export class AirRocket implements AppMode {
           playT: this.playT,
           rocket: rk ? { x: rk.root.position.x, y: rk.root.position.y, z: rk.root.position.z, rz: rk.root.rotation.z, ry: rk.root.rotation.y } : null,
           whirl: !!this.whirlA,
+          tunnel: this.aeroNow ? { alpha: this.currentAlpha() / D2R, cp: this.aeroNow.cp, cpShown: this.disp.cp, cn: this.aeroNow.cn, parts: this.aeroNow.parts, released: !!this.release, marks: this.marks } : null,
           log: this.log.length,
           tasks: [...this.done],
           labels: tags,

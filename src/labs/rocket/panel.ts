@@ -7,8 +7,21 @@ import {
 import type { SweepGraph } from './graph';
 import type { Design, FinMat, FinShape, Fit, FlightResult, Launch, NoseShape, Pressure, Statics } from './types';
 
-export type TabKey = 'build' | 'design' | 'launch' | 'log';
-const TABS: [TabKey, string][] = [['build', '만들기'], ['design', '설계'], ['launch', '발사'], ['log', '기록']];
+export type TabKey = 'build' | 'design' | 'tunnel' | 'launch' | 'log';
+const TABS: [TabKey, string][] = [['build', '만들기'], ['design', '설계'], ['tunnel', '바람 시험'], ['launch', '발사'], ['log', '기록']];
+export type TunnelPreset = 'nofin' | 'fin3' | 'fin6' | 'front' | 'big';
+export const TUNNEL_PRESETS: [TunnelPreset, string][] = [['nofin', '날개 없음'], ['fin3', '날개 3개'], ['fin6', '날개 6개'], ['front', '날개를 앞으로'], ['big', '큰 날개']];
+export type WindLevel = 'low' | 'mid' | 'high';
+
+/** 바람 시험 숫자·풀이 */
+export interface TunnelView {
+  cp: number;
+  cg: number;
+  d: number; // 몸통 지름
+  share: { nose: number; body: number; fins: number }; // 0~1
+  text: string;
+  zero: boolean;
+}
 
 export interface PanelHandlers {
   tab(k: TabKey): void;
@@ -23,6 +36,12 @@ export interface PanelHandlers {
   sweep(): void;
   loadLog(i: number): void;
   clearLog(): void;
+  tunnelWind(w: WindLevel): void;
+  tunnelAlpha(deg: number): void;
+  tunnelPreset(k: TunnelPreset): void;
+  markSave(): void;
+  markClear(): void;
+  release(): void;
 }
 
 export interface LogRow {
@@ -76,6 +95,11 @@ export class RocketPanel {
   private fitOut: HTMLElement | null = null;
   private stage = 0;
   private finN = 3;
+  private releaseBtn!: HTMLButtonElement;
+  private tunnelHint!: HTMLElement;
+  private tunnelText!: HTMLElement;
+  private markText!: HTMLElement;
+  private shareEls = new Map<string, { fill: HTMLElement; v: HTMLElement }>();
 
   constructor(h: PanelHandlers, graph: SweepGraph) {
     this.h = h;
@@ -113,7 +137,7 @@ export class RocketPanel {
     const sticky = el('div', 'rk-sticky');
     sticky.append(head, tabs);
 
-    this.side.append(sticky, this.buildBuild(), this.buildDesign(), this.buildLaunch(graph), this.buildLog());
+    this.side.append(sticky, this.buildBuild(), this.buildDesign(), this.buildTunnel(), this.buildLaunch(graph), this.buildLog());
     this.dock.append(this.side);
     this.wrap.append(this.noteEl, this.dock);
     this.setStage(0);
@@ -158,7 +182,7 @@ export class RocketPanel {
     return s;
   }
 
-  private slider(key: keyof Design | keyof Launch, label: string, min: number, max: number, step: number, fmt: (v: number) => string, on: (v: number) => void, scale?: [string, string]): HTMLElement {
+  private slider(key: string, label: string, min: number, max: number, step: number, fmt: (v: number) => string, on: (v: number) => void, scale?: [string, string]): HTMLElement {
     const wrap = el('label', 'rk-field');
     const top = el('span', 'rk-field-top');
     const val = el('span', 'rk-field-v');
@@ -265,6 +289,115 @@ export class RocketPanel {
     );
     s.append(el('h3', 'rk-h3', '미리 넣어 둔 예'), pre, numsBox, legend, whirlRow, g1, g2, g3, el('p', 'rk-small rk-sim', SIM_NOTE));
     return s;
+  }
+
+  private buildTunnel(): HTMLElement {
+    const s = this.sec('tunnel');
+    s.append(el('p', 'rk-small', '바람이 오른쪽에서 불어와요. 로켓은 무게중심에 꽂힌 핀 위에 있어요. 화살표는 바람이 로켓 여러 곳을 미는 힘이고, 빨간 굵은 화살표가 그 힘을 하나로 모은 것 — 그 자리가 공력중심이에요.'));
+    const ctl = el('div', 'rk-group');
+    ctl.append(
+      this.seg<WindLevel>('t-wind', '바람 세기', [['low', '약'], ['mid', '중'], ['high', '강']], (v) => this.h.tunnelWind(v)),
+      el('p', 'rk-small', '바람이 세지면 화살표(힘)는 길어지지만 공력중심 자리는 그대로예요.'),
+      this.slider('t-alpha', '기울기(받음각)', 0, 90, 1, (v) => `${v}°`, (v) => this.h.tunnelAlpha(v), ['0°', '90°'])
+    );
+    this.tunnelHint = el('p', 'rk-hint', '기울여야 힘이 생겨요. 옅은 빨간 점은 조금 기울였을 때의 공력중심 자리예요.');
+    this.tunnelHint.hidden = true;
+    ctl.append(this.tunnelHint);
+    const pre = el('div', 'rk-presets is-5');
+    for (const [k, name] of TUNNEL_PRESETS) {
+      const b = el('button', 'rk-btn rk-preset', name);
+      b.type = 'button';
+      b.dataset.tpreset = k;
+      b.addEventListener('click', () => this.h.tunnelPreset(k));
+      pre.append(b);
+    }
+    const row = el('div', 'rk-trow');
+    const save = el('button', 'rk-btn', '자리 남기기');
+    save.type = 'button';
+    save.dataset.act = 'mark';
+    save.addEventListener('click', () => this.h.markSave());
+    const clr = el('button', 'rk-btn', '지우기');
+    clr.type = 'button';
+    clr.dataset.act = 'mark-clear';
+    clr.addEventListener('click', () => this.h.markClear());
+    this.releaseBtn = el('button', 'rk-btn is-primary', '놓아 보기');
+    this.releaseBtn.type = 'button';
+    this.releaseBtn.dataset.act = 'release';
+    this.releaseBtn.addEventListener('click', () => this.h.release());
+    row.append(save, clr, this.releaseBtn);
+    this.markText = el('p', 'rk-small', '「자리 남기기」로 지금 공력중심 자리를 자 위에 남기고, 모양을 바꿔 비교해 보세요(최대 5개).');
+
+    const nums = el('dl', 'rk-nums');
+    for (const [k, label] of [['t-cp', '공력중심(머리 끝에서)'], ['t-cg', '무게중심(머리 끝에서)'], ['t-gap', '둘 사이']] as const) {
+      const r = el('div', 'rk-num');
+      r.dataset.key = k === 't-cp' ? 'cp' : k === 't-cg' ? 'cg' : k;
+      const v = el('dd', 'rk-num-v');
+      r.append(el('dt', 'rk-num-l', label), v);
+      this.nums.set(k, v);
+      nums.append(r);
+    }
+    const bars = el('div', 'rk-bars');
+    bars.setAttribute('aria-label', '부품별 힘 비율');
+    for (const [k, label] of [['nose', '머리'], ['body', '몸통 옆면'], ['fins', '날개']] as const) {
+      const r = el('div', `rk-bar-row is-${k}`);
+      const track = el('span', 'rk-bar-track');
+      const fill = el('span', 'rk-bar-fill');
+      track.append(fill);
+      const v = el('span', 'rk-bar-v', '0%');
+      r.append(el('span', 'rk-bar-l', label), track, v);
+      this.shareEls.set(k, { fill, v });
+      bars.append(r);
+    }
+    this.tunnelText = el('div', 'rk-diag-main');
+    this.tunnelText.setAttribute('aria-live', 'polite');
+
+    const shape = el('div', 'rk-group');
+    shape.append(
+      el('h3', 'rk-h3', '모양 바꾸기(설계 탭과 같은 값)'),
+      this.seg<NoseShape>('t-nose', '머리 모양', (['flat', 'hemi', 'cone', 'longcone', 'ogive'] as NoseShape[]).map((n) => [n, NOSE_NAME[n]]), (v) => this.h.design({ nose: v })),
+      this.slider('t-noseLen', '머리 길이', 2, 12, 0.5, (v) => `${f1(v)} cm`, (v) => this.h.design({ noseLen: v })),
+      this.seg<number>('t-finN', '날개 개수', FIN_COUNTS.map((n) => [n, `${n}개`]), (v) => this.h.design({ finN: v })),
+      this.slider('t-finSpan', '날개 너비', 1, 8, 0.5, (v) => `${f1(v)} cm`, (v) => this.h.design({ finSpan: v })),
+      this.slider('t-finRoot', '날개 길이', 2, 12, 0.5, (v) => `${f1(v)} cm`, (v) => this.h.design({ finRoot: v })),
+      this.slider('t-finPos', '날개 위치(몸통 끝에서 앞으로)', 0, 15, 0.5, (v) => `${f1(v)} cm`, (v) => this.h.design({ finPos: v })),
+      this.slider('t-bodyLen', '몸통 길이', 15, 40, 1, (v) => `${v} cm`, (v) => this.h.design({ bodyLen: v }))
+    );
+    s.append(ctl, el('h3', 'rk-h3', '예'), pre, row, this.markText, nums, bars, this.tunnelText, shape, el('p', 'rk-small rk-sim', SIM_NOTE));
+    return s;
+  }
+
+  setTunnel(alpha: number, wind: WindLevel, released: boolean): void {
+    const s = this.sliders.get('t-alpha')!;
+    if (document.activeElement !== s.input) s.input.value = String(Math.round(alpha));
+    s.val.textContent = s.fmt(Math.round(alpha));
+    s.input.disabled = released;
+    s.wrap.classList.toggle('is-off', released);
+    this.setSeg('t-wind', wind);
+    this.releaseBtn.textContent = released ? '다시 고정' : '놓아 보기';
+    this.releaseBtn.setAttribute('aria-pressed', String(released));
+  }
+
+  setTunnelView(v: TunnelView): void {
+    this.nums.get('t-cp')!.textContent = `${f1(v.cp)} cm`;
+    this.nums.get('t-cg')!.textContent = `${f1(v.cg)} cm`;
+    const gap = (v.cp - v.cg) / v.d;
+    this.nums.get('t-gap')!.textContent = Math.abs(gap) < 0.05 ? '거의 같은 자리' : `공력중심이 ${f1(Math.abs(gap))} 배(지름) ${gap > 0 ? '뒤' : '앞'}`;
+    for (const k of ['nose', 'body', 'fins'] as const) {
+      const e = this.shareEls.get(k)!;
+      const p = Math.round(v.share[k] * 100);
+      e.fill.style.width = `${p}%`;
+      e.v.textContent = `${p}%`;
+    }
+    this.tunnelHint.hidden = !v.zero;
+    if (this.tunnelText.dataset.t !== v.text) {
+      this.tunnelText.dataset.t = v.text;
+      this.tunnelText.replaceChildren(el('strong', undefined, '풀이 한마디'), el('p', undefined, v.text));
+      this.tunnelText.classList.toggle('is-bad', v.text.includes('넘어뜨려요'));
+    }
+  }
+
+  setMarks(names: string[]): void {
+    this.markText.textContent = names.length ? `남긴 자리: ${names.join(' · ')}` : '「자리 남기기」로 지금 공력중심 자리를 자 위에 남기고, 모양을 바꿔 비교해 보세요(최대 5개).';
   }
 
   private buildLaunch(graph: SweepGraph): HTMLElement {
@@ -436,29 +569,32 @@ export class RocketPanel {
       s.val.textContent = s.fmt(v);
       s.input.setAttribute('aria-valuetext', s.fmt(v));
     };
-    setS('bodyLen', d.bodyLen);
-    setS('clay', d.clay);
-    setS('finSpan', d.finSpan);
-    setS('finRoot', d.finRoot);
-    setS('finPos', d.finPos);
-    setS('finCant', d.finCant);
-    const nl = this.sliders.get('noseLen')!;
-    const [n0, n1] = NOSE_RANGE[d.nose];
-    nl.input.min = String(n0);
-    nl.input.max = String(Math.max(n1, n0 + 0.5));
-    nl.input.disabled = n0 === n1;
-    nl.wrap.classList.toggle('is-off', n0 === n1);
-    setS('noseLen', d.noseLen);
-    if (n0 === n1) nl.val.textContent = d.nose === 'flat' ? '없음' : `${f1(d.noseLen)} cm(반지름)`;
-    const fins = d.finN > 0;
-    for (const k of ['finSpan', 'finRoot', 'finPos', 'finCant']) {
-      const s = this.sliders.get(k)!;
-      s.input.disabled = !fins;
-      s.wrap.classList.toggle('is-off', !fins);
+    for (const pre of ['', 't-']) {
+      setS(pre + 'bodyLen', d.bodyLen);
+      setS(pre + 'clay', d.clay);
+      setS(pre + 'finSpan', d.finSpan);
+      setS(pre + 'finRoot', d.finRoot);
+      setS(pre + 'finPos', d.finPos);
+      setS(pre + 'finCant', d.finCant);
+      const nl = this.sliders.get(pre + 'noseLen')!;
+      const [n0, n1] = NOSE_RANGE[d.nose];
+      nl.input.min = String(n0);
+      nl.input.max = String(Math.max(n1, n0 + 0.5));
+      nl.input.disabled = n0 === n1;
+      nl.wrap.classList.toggle('is-off', n0 === n1);
+      setS(pre + 'noseLen', d.noseLen);
+      if (n0 === n1) nl.val.textContent = d.nose === 'flat' ? '없음' : `${f1(d.noseLen)} cm(반지름)`;
+      const fins = d.finN > 0;
+      for (const k of ['finSpan', 'finRoot', 'finPos', 'finCant']) {
+        const s = this.sliders.get(pre + k);
+        if (!s) continue;
+        s.input.disabled = !fins;
+        s.wrap.classList.toggle('is-off', !fins);
+      }
+      this.setSeg(pre + 'nose', d.nose);
+      this.setSeg(pre + 'finN', d.finN);
     }
     this.setSeg('fit', d.fit);
-    this.setSeg('nose', d.nose);
-    this.setSeg('finN', d.finN);
     this.setSeg('finShape', d.finShape);
     this.setSeg('finMat', d.finMat);
     if (this.stage === 5) {

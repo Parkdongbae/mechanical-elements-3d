@@ -194,23 +194,87 @@ export function launchSpeed(d0: Design, s: Statics, l: Launch): { v0: number; fa
   return { v0: Math.sqrt((2 * work) / m), fail: null, push, force, fric };
 }
 
-/** 받음각 α 에서 부품별 수직 힘 계수(돌림힘용) — 머리는 앞을 볼 때만, 옆면 흐름은 몸통·날개 넓이 중심에 */
-function normalParts(s: Statics, design: Design, a: number): { cn: number; x: number }[] {
+export type AeroKey = 'nose' | 'body' | 'fins';
+export interface AeroPart {
+  key: AeroKey;
+  cn: number; // 로켓 축에 수직인 힘 계수(단면적 기준, 부호 = 방향)
+  x: number; // 작용 자리(머리 끝에서 cm)
+}
+export interface AeroResult {
+  parts: AeroPart[];
+  cn: number; // 합친 힘 계수
+  cp: number; // 공력중심(머리 끝에서 cm). 힘이 0 이면 작은 기울기 기준 자리(배로우맨)
+}
+
+/** 받음각과 상관없는 모양 값(옆넓이·그 중심 등) — 비행 계산에서 매 걸음 다시 구하지 않게 한 번만 */
+export interface AeroGeo {
+  aref: number; // 단면적 cm²
+  sidePlan: number; // 옆에서 본 넓이(머리 포함) ÷ 단면적
+  xSide: number; // 옆넓이 중심(머리 끝에서 cm)
+  finPlan: number; // 바람 받는 날개 넓이(개수의 절반이 보인다고 본다) ÷ 단면적
+  finCap: number; // 날개 힘 계수가 더 커지지 않는 값(약 20°)
+}
+
+export function aeroGeo(d0: Design, s: Statics): AeroGeo {
+  const d = fixDesign(d0);
+  const r = s.d / 2;
+  const aref = Math.PI * r * r;
+  const L = s.noseLen;
+  // 머리 옆넓이 ∫2r(u)du 와 그 중심
+  let an = 0;
+  let mn = 0;
+  if (L > 0) {
+    const n = 60;
+    for (let k = 0; k < n; k++) {
+      const u = ((k + 0.5) * L) / n;
+      const da = 2 * noseRadius(d.nose, L, u) * (L / n);
+      an += da;
+      mn += da * u;
+    }
+  }
+  const ab = s.d * d.bodyLen;
+  const side = an + ab;
+  const xSide = (mn + ab * (L + d.bodyLen / 2)) / side;
+  const finPlan = d.finN > 0 ? ((d.finN / 2) * s.finArea) / aref : 0;
+  return { aref, sidePlan: side / aref, xSide, finPlan, finCap: s.cnFin * Math.sin(K.finCapDeg * D2R) * Math.cos(K.finCapDeg * D2R) };
+}
+
+/** 받음각 α(rad, −π~π)에서 부품별 수직 힘 계수와 공력중심 — 바람 시험·비행·줄 돌리기·놓아 보기가 함께 쓴다 */
+export function aeroParts(s: Statics, g: AeroGeo, alpha: number): AeroResult {
+  const a = wrapPi(alpha);
   const sa = Math.sin(a);
   const ca = Math.cos(a);
-  const out: { cn: number; x: number }[] = [];
-  const aref = Math.PI * (s.d / 2) ** 2;
-  if (s.cnNose > 0) out.push({ cn: s.cnNose * sa * Math.max(ca, 0), x: s.xNose });
-  if (s.cnFin > 0) out.push({ cn: s.cnFin * sa * Math.abs(ca), x: s.xFin });
-  // 옆에서 받는 흐름(크게 기울었을 때): 몸통 옆넓이 + 날개 옆넓이(절반이 보인다고 본다)
-  const bodyPlan = (s.d * (s.total - s.noseLen * 0.5)) / aref;
-  const xBody = s.noseLen * 0.6 + (s.total - s.noseLen) * 0.5 + s.noseLen * 0.4;
-  out.push({ cn: K.sideK * bodyPlan * sa * Math.abs(sa), x: xBody });
-  if (design.finN > 0) {
-    const finPlan = ((design.finN / 2) * s.finArea) / aref;
-    out.push({ cn: K.sideK * finPlan * sa * Math.abs(sa), x: s.xFin });
+  const sgn = sa >= 0 ? 1 : -1;
+  const s2 = sa * sa;
+  const parts: AeroPart[] = [];
+  // 머리: 앞을 볼 때만(뒤로 날면 0)
+  if (s.cnNose > 0) parts.push({ key: 'nose', cn: s.cnNose * sa * Math.max(ca, 0), x: s.xNose });
+  // 몸통 옆면: 크게 기울어 흐름이 옆으로 갈라질 때 생긴다(작은 기울기에서는 거의 0)
+  const tilt = Math.asin(Math.min(1, Math.abs(sa))) / D2R; // 축과 바람이 이루는 각(0~90°)
+  const u = clamp((tilt - K.sideOnset[0]) / (K.sideOnset[1] - K.sideOnset[0]), 0, 1);
+  const onset = u * u * (3 - 2 * u);
+  parts.push({ key: 'body', cn: sgn * K.sideK * g.sidePlan * s2 * onset, x: g.xSide });
+  // 날개: 작은 기울기는 배로우맨 값, 약 20° 를 넘으면 더 커지지 않고 평판 항으로 완만히 넘어간다
+  if (s.cnFin > 0) {
+    const lin = s.cnFin * Math.abs(sa * ca);
+    const plate = K.finPlateK * g.finPlan * s2;
+    parts.push({ key: 'fins', cn: sgn * Math.max(Math.min(lin, g.finCap), plate), x: s.xFin });
   }
-  return out;
+  let cn = 0;
+  let m = 0;
+  for (const p of parts) {
+    cn += p.cn;
+    m += p.cn * p.x;
+  }
+  const cp = Math.abs(cn) > 1e-9 ? m / cn : s.cp;
+  return { parts, cn, cp };
+}
+
+/** 설계·받음각(°)만으로 부르는 편한 판 */
+export function aeroAt(d0: Design, alphaDeg: number): AeroResult & { statics: Statics } {
+  const d = fixDesign(d0);
+  const s = statics(d);
+  return { ...aeroParts(s, aeroGeo(d, s), alphaDeg * D2R), statics: s };
 }
 
 /** 받음각이 있을 때 더해지는 항력(옆면) */
@@ -268,6 +332,7 @@ export function simulate(d0: Design, l: Launch, opts: SimOpts = {}): FlightResul
   const cantS = N > 0 ? Math.sin(d.finCant * D2R) : 0;
   const cantArea = N > 0 ? (N * s.finArea) / (Math.PI * (s.d / 2) ** 2) : 0;
   const kSpin = spinDrag(s, d);
+  const geo = aeroGeo(d, s);
 
   let x = 0;
   let y = opts.y0 ?? K.padH;
@@ -311,9 +376,9 @@ export function simulate(d0: Design, l: Launch, opts: SimOpts = {}): FlightResul
         ax += (-D * rx) / V / m;
         ay += (-D * ry) / V / m;
         az += (-D * rz) / V / m;
-        // 양력성 수직 힘(세로 평면, 상대 바람에 수직)
-        const cnLin = s.cnNose + s.cnFin;
-        const Lf = q * A * cnLin * Math.sin(a) * Math.cos(a);
+        // 부품별 수직 힘(바람 시험과 같은 식). 상대 바람에 수직인 성분이 양력, 나란한 성분은 옆면 항력에 들어 있다
+        const ae = aeroParts(s, geo, a);
+        const Lf = q * A * ae.cn * Math.cos(a);
         if (vxy > 1e-6) {
           ax += (Lf * (-ry / vxy)) / m;
           ay += (Lf * (rx / vxy)) / m;
@@ -322,7 +387,7 @@ export function simulate(d0: Design, l: Launch, opts: SimOpts = {}): FlightResul
         az += (q * A * K.cantSide * cantArea * cantS) / m;
         // 돌림힘
         let M = 0;
-        for (const p of normalParts(s, d, a)) M -= q * A * p.cn * ((p.x - s.cg) / 100);
+        for (const p of ae.parts) M -= q * A * p.cn * ((p.x - s.cg) / 100);
         M -= q * A * K.cantPitch * cantArea * cantS * (Math.abs(s.xFin - s.cg) / 100);
         M -= dampCoef(s, V) * w;
         M -= kSpin * w * Math.abs(w);
@@ -406,10 +471,11 @@ export function verdictLabel(d0: Design, s: Statics): string {
   return VERDICT_TEXT.over;
 }
 
-/** 줄 돌리기 시험: 무게중심에 줄을 매고 일정 속도로 돌릴 때 받음각 α(t)(rad) — 같은 돌림힘 식 */
-export function whirl(d0: Design, opts: { V?: number; T?: number; a0?: number } = {}): number[] {
+/** 무게중심 핀(줄)에 매인 로켓이 일정한 바람 V 를 받을 때 받음각 α(t)(rad, 60 점/초) — 줄 돌리기·놓아 보기 */
+export function pinned(d0: Design, opts: { V?: number; T?: number; a0?: number } = {}): number[] {
   const d = fixDesign(d0);
   const s = statics(d);
+  const g = aeroGeo(d, s);
   const V = opts.V ?? 7;
   const T = opts.T ?? 6;
   const A = Math.PI * (s.d / 200) ** 2;
@@ -424,13 +490,18 @@ export function whirl(d0: Design, opts: { V?: number; T?: number; a0?: number } 
   for (let i = 0, n = Math.round(T / dt); i <= n; i++) {
     if (i % every === 0) out.push(a);
     let M = 0;
-    for (const p of normalParts(s, d, wrapPi(a))) M -= q * A * p.cn * ((p.x - s.cg) / 100);
+    for (const p of aeroParts(s, g, a).parts) M -= q * A * p.cn * ((p.x - s.cg) / 100);
     M -= dampCoef(s, V) * w;
     M -= kSpin * w * Math.abs(w);
     w += (M / I) * dt;
     a += w * dt;
   }
   return out;
+}
+
+/** 줄 돌리기 시험(무게중심에 줄을 매고 일정 속도로 돌림) */
+export function whirl(d0: Design, opts: { V?: number; T?: number; a0?: number } = {}): number[] {
+  return pinned(d0, opts);
 }
 
 /** 지금 설계가 NaN·무한대를 내지 않는지(검사용) */
