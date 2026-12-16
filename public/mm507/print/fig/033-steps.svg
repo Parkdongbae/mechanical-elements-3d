@@ -727,8 +727,9 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="397.0" y="349.0" text-anchor="middle" font-size="9" fill="#334155">턱1</text>
 <rect x="400.0" y="312.95327102803736" width="48.0" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="424.0" y="309.0" text-anchor="middle" font-size="9" fill="#334155">기어 8</text>
-<text x="334" y="373.0" font-size="12.5" fill="#16202e">기어 하나를 손잡이 구멍이 앞으로, 위를 보게 G8</text>
-<text x="334" y="388.0" font-size="12.5" fill="#16202e">기둥에 끼워요(세로 모양).</text>
+<text x="334" y="373.0" font-size="12.5" fill="#16202e">기어 하나를 손잡이 구멍이 난 면이 앞으로 오게,</text>
+<text x="334" y="388.0" font-size="12.5" fill="#16202e">구멍이 맨 위에 오게 G8 기둥에 끼워요(세로</text>
+<text x="334" y="403.0" font-size="12.5" fill="#16202e">모양).</text>
 <rect x="636" y="60" width="300" height="359.95327102803736" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="654" cy="77" r="11" fill="#2563eb"/><text x="654" y="81.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">3</text>
 <clipPath id="stc2"><rect x="636" y="60" width="300" height="226.95327102803736"/></clipPath><g clip-path="url(#stc2)">

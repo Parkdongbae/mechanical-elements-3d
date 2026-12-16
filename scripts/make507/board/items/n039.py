@@ -361,53 +361,58 @@ def handle_c(alpha=TH_VIEW, r=None):
 
 # ═════════════════ 목록 ═════════════════
 PARTS = [
-    dict(file="039-sun.stl", label=f"태양 기어({N_S}이, 창 하나는 막힘, 가운데는 막힌 구멍)", count=1, make=sun_print,
-         pose="막힌 앞면을 바닥에 놓고 구멍이 위로 오게 납작하게 뽑아요. 받침 필요 없음"),
-    dict(file="039-planet.stl", label=f"유성 기어({N_P}이) + 연결 막대(한 몸)", count=1, make=planet_print,
-         pose="막대 앞면(평평한 면)을 바닥에 놓고 기어가 위로 오게 뽑아요. 원판이 기어를 받쳐서 받침 필요 없음"),
-    dict(file="039-arm.stl", label="팔(가운데 굴대 + 끝 굴대, 한 몸)", count=1, make=arm_print,
-         pose="판을 바닥에 놓고 굴대 둘이 위로 서게 뽑아요. 받침 필요 없음"),
+    dict(file="039-sun.stl", label=f"태양 기어(이(톱니) {N_S}개, 창 하나는 막힘, 가운데는 막힌 구멍)", count=1, make=sun_print,
+         pose="막힌 앞면을 바닥에 놓고 구멍이 위로 오게 납작하게 뽑아요. 서포트(출력할 때 허공을 받쳐 주는 가는 기둥)는 필요 없어요"),
+    dict(file="039-planet.stl", label=f"유성 기어(이 {N_P}개) + 연결 막대(한 몸)", count=1, make=planet_print,
+         pose="막대 앞면(평평한 면)을 바닥에 놓고 기어가 위로 오게 뽑아요. 원판이 기어를 받쳐서 서포트 없이 뽑혀요"),
+    dict(file="039-arm.stl", label="팔(가운데 굴대 + 끝 굴대, 한 몸. 굴대 = 부품이 끼어 도는 굵은 막대)", count=1, make=arm_print,
+         pose="판을 바닥에 놓고 굴대 둘이 위로 서게 뽑아요. 서포트 없이 뽑혀요"),
     dict(file="039-guide.stl", label="안내판(긴 홈 + 다리 둘)", count=1, make=guide_print,
-         pose="판 앞면을 바닥에 놓고 다리 둘이 위로 서게 뽑아요. 받침 필요 없음"),
+         pose="판 앞면을 바닥에 놓고 다리 둘이 위로 서게 뽑아요. 서포트 없이 뽑혀요"),
 ]
 SKEWERS = [
     dict(len=SK_S_LEN, count=1, use="태양 축(뒤로 3 mm, 앞으로 11 mm: 팔 굴대 속에서 끝나요)", at=[HS]),
     dict(len=FOOT_LEN, count=2, use="안내판 다리(뒤로 2 mm, 앞으로 32 mm)", at=list(FEET)),
-    dict(len=PIN_LEN, count=1, use="막대 끝 핀(유성 막대 끝 구멍에 꼭 끼워 안내판 홈에 넣음)", at=[]),
+    dict(len=PIN_LEN, count=1, use="막대 끝 핀(연결 막대 끝 구멍에 꼭 끼워 안내판 홈에 넣음)", at=[]),
     dict(len=HANDLE_LEN, count=1, use="손잡이(팔 끝 굴대 앞 구멍에 꽂음)", at=[]),
 ]
 RINGS = {2: 3, 4: 0}
 BUY = []
 
+_CUT = {}
+for _s in SKEWERS:
+    _CUT[_s["len"]] = _CUT.get(_s["len"], 0) + _s["count"]
+CUT_TXT = ", ".join(f"{_l} mm {_n}개" for _l, _n in sorted(_CUT.items()))
+
 GUIDE = dict(
-    principle="작은 기어(유성)는 긴 연결 막대와 한 몸이에요. 막대 끝의 꼬치가 안내판의 긴 홈에 끼어 위아래로만 움직여서, 유성은 제자리에서 빙글 돌지 못하고 "
-              "조금 기우뚱거리기만 하면서 태양 기어 둘레를 돌아요. 이가 같은 두 기어(20개)가 이렇게 맞물리면 팔이 한 바퀴 돌 때 태양 기어는 두 바퀴 돌아요. "
+    principle="태양 기어 둘레를 도는 기어를 유성 기어라고 해요. 유성 기어는 긴 연결 막대와 한 몸이에요. 막대 끝의 꼬치가 안내판의 긴 홈에 끼어 위아래로만 움직여서, 유성은 제자리에서 빙글 돌지 못하고 "
+              "조금 기우뚱거리기만 하면서 태양 기어 둘레를 돌아요. 이(톱니) 수가 같은 두 기어(각각 20개)가 이렇게 맞물리면 팔이 한 바퀴 돌 때 태양 기어는 두 바퀴 돌아요. "
               "태양이 도는 양은 ‘팔이 돌아서 한 바퀴’ + ‘유성의 이가 밀어 줘서 한 바퀴’ 예요. 와트는 이 장치로 증기 기관의 오르내리는 막대를 빙글빙글 도는 힘으로 바꿨어요.",
     steps=[
-        f"무대를 옆으로 세워요(A줄이 아래, 바닥판이 오른쪽 벽). 꼬치를 {SK_S_LEN} mm 1개, {FOOT_LEN} mm 2개, {PIN_LEN} mm 1개, {HANDLE_LEN} mm 1개로 잘라요.",
+        f"무대를 옆으로 세워요(구멍 이름이 A 로 시작하는 줄이 책상에 닿고, 바닥판이 오른쪽 벽이 돼요). 꼬치를 {CUT_TXT} 잘라요.",
         f"{HS} 구멍에 {SK_S_LEN} mm 꼬치를 뒤에서 꽂아 뒤로 3 mm 나오게 해요. 팔 가운데 구멍을 이 꼬치에 끼워 뒤판까지 밀고, 태양 기어를 팔 가운데 굴대에 끼워요(막힌 면이 앞).",
         f"{FEET[0]}·{FEET[1]} 구멍에 {FOOT_LEN} mm 꼬치를 뒤에서 꽂아요(뒤로 2 mm).",
-        f"{PIN_LEN} mm 꼬치를 유성 막대 끝 구멍에 뒤에서 꼭 끼워 앞으로 16 mm 나오게 해요. 유성을 팔 끝 굴대에 끼워 태양 기어와 이를 맞물리고, 막대가 위(U줄 쪽)로 가게 해요.",
+        f"{PIN_LEN} mm 꼬치를 연결 막대 끝 구멍에 뒤에서 꼭 끼워, 막대 앞면에서 앞으로 {PIN_Z[1] - Z_ROD[1]:g} mm 나오게 해요. 유성 기어를 팔 끝 굴대에 끼워 태양 기어와 이를 맞물리고, 연결 막대가 위쪽(세워 둔 무대에서 위)으로 가게 해요.",
         f"안내판의 다리 구멍 둘을 {FEET[0]}·{FEET[1]} 꼬치에 끼우면서 막대 끝 꼬치가 긴 홈에 들어가게 밀어요. 다리 꼬치 앞에 얇은 고리를 1개씩 끼워요.",
-        f"{HANDLE_LEN} mm 꼬치를 팔 끝 굴대 앞 구멍에 꽂고, 유성 막대 앞에 얇은 고리를 끼워(0.5 mm 띄움) 유성이 앞으로 안 빠지게 해요. 이 꼬치가 손잡이예요.",
+        f"{HANDLE_LEN} mm 꼬치를 팔 끝 굴대 앞 구멍에 꽂아요. 이 꼬치가 손잡이예요. 손잡이 꼬치에서 연결 막대 앞쪽 자리에 얇은 고리를 끼워(막대에서 0.5 mm 띄움) 유성 기어가 앞으로 안 빠지게 해요.",
         "손잡이를 잡고 팔을 한 바퀴 돌려요. 막대는 홈을 따라 오르내리고 유성은 돌지 않아요. 태양 기어의 막힌 창을 보며 바퀴 수를 세요.",
     ],
     ask=["팔(손잡이)을 한 바퀴 돌리면 태양 기어는 몇 바퀴 돌까요? 유성은 한 바퀴도 안 도는데 어떻게 태양을 두 바퀴 돌릴 수 있을까요?",
          "막대 끝 꼬치를 손가락으로 위아래로 밀어 돌려 보세요. 막대가 가장 높을 때와 가장 낮을 때 왜 꽉 막혀 안 돌까요? 와트의 기관은 이때를 어떻게 넘겼을까요?"],
     simplify=[
-        "무대를 옆으로 세웠어요(A줄이 아래). 그래야 모델처럼 연결 막대가 세로로 서서 오르내려요. 그래서 태양 축은 모델 자리가 아니라 "
-        f"{HS} 구멍이에요. 이 수 20 : 20, 모듈 2 mm, 팔 길이 40 mm 는 모델과 같아요.",
+        "무대를 옆으로 세웠어요(A 줄이 아래). 그래야 모델처럼 연결 막대가 세로로 서서 오르내려요. 그래서 태양 축은 모델 자리가 아니라 "
+        f"{HS} 구멍이에요. 이 수 20 : 20, 모듈(이 크기를 나타내는 수) 2 mm, 팔 길이 40 mm 는 모델과 같아요.",
         f"모델에서는 연결 막대 위 끝을 엔진이 잡고 있어요. 여기서는 막대 끝 꼬치가 안내판의 세로 홈에 끼어 오르내려요. 그래서 유성이 모델처럼 똑바로가 아니라 "
         f"최대 {PHI_MAX:.1f}° 기우뚱거려요. 그만큼 태양이 앞섰다 뒤졌다 하지만 한 바퀴가 끝나면 기울기가 0 으로 돌아와 태양은 정확히 2바퀴예요.",
         f"모델의 연결 막대는 {MODEL_ROD_L:.0f} mm 예요. 그렇게 짧으면 유성이 크게 기울고 막대 끝이 팔과 부딪쳐요. 그래서 막대를 {L:.0f} mm 로 늘렸어요(길수록 덜 기울어요).",
-        "모델에는 손잡이가 없고 엔진이 막대를 밀어요. 막대를 밀어 돌리면 막대가 가장 높을 때와 가장 낮을 때(팔과 막대가 한 줄) 꽉 막혀요(죽은 점). "
+        "모델에는 손잡이가 없고 엔진이 막대를 밀어요. 막대를 밀어 돌리면 막대가 가장 높을 때와 가장 낮을 때(팔과 막대가 한 줄) 꽉 막혀요. 이런 자리를 죽은 점(아무리 밀어도 안 돌아가는 자리)이라고 해요. "
         "그래서 팔 끝 굴대에 손잡이 꼬치를 꽂아 팔을 돌리게 했어요. 팔을 돌리면 죽은 점이 없어요.",
-        "모델의 태양 기어 뒤 플라이휠은 만들지 않았어요. 태양 기어의 창 하나를 막아 두어 바퀴 수가 눈에 띄어요.",
+        "모델의 태양 기어 뒤 플라이휠(무거운 바퀴, 한 번 돌면 계속 돌려는 힘이 있어요)은 만들지 않았어요. 태양 기어의 창 하나를 막아 두어 바퀴 수가 눈에 띄어요.",
         "막대가 태양 축 앞을 지나가야 해서, 태양 기어 가운데는 앞이 막힌 구멍이고 태양 축 꼬치는 팔 굴대 속에서 끝나요. 태양 기어는 팔 가운데 굴대에 끼어 돌아요.",
-        f"유성 기어 앞에는 이끝과 같은 크기의 원판을 붙였어요(막대와 한 몸으로 받침 없이 뽑히게). 이 원판이 태양 기어 앞을 살짝 덮어 태양 기어가 앞으로 안 빠져요.",
-        f"출력할 때 이 두께를 기어마다 {BL} mm 씩 깎아 이 사이에 틈(백래시)을 줬어요. 굴대와 구멍 사이도 한쪽 0.2 mm 띄웠어요.",
+        f"유성 기어 앞에는 이끝(이의 맨 바깥)과 같은 크기의 원판을 붙였어요(막대와 한 몸으로 받침 없이 뽑히게). 이 원판이 태양 기어 앞을 살짝 덮어 태양 기어가 앞으로 안 빠져요.",
+        f"출력할 때 이 두께를 기어마다 {BL} mm 씩 얇게 깎아 이 사이에 틈(백래시)을 줬어요. 굴대와 구멍 사이도 한쪽 0.2 mm 띄웠어요.",
     ],
-    note="유성 몸은 막대 앞면을 바닥에 놓고 뽑아요(길이 약 13 cm, 출력판 안). 팔·안내판은 굴대·다리가 위로 서게 뽑아요(벽 3겹 이상). "
+    note="유성 기어와 연결 막대(한 몸)는 막대 앞면을 바닥에 놓고 뽑아요(길이 약 13 cm, 출력판 안). 팔·안내판은 굴대·다리가 위로 서게 뽑아요(벽 3겹 이상, 곧 바깥 테두리를 3줄 이상). "
          "기어 둘은 같은 프린터·같은 설정으로 뽑아야 이가 잘 맞아요. 빡빡하면 이 옆면과 굴대를 사포로 살짝 문질러요. "
          "홈이 빡빡하면 홈 안쪽을 사포로 문질러요. 막대 끝 꼬치는 홈에서 부드럽게 미끄러져야 해요.",
 )
@@ -496,8 +501,8 @@ def draw_assembly():
     f.arc_arrow(sx, sy, D + 6.0, A + TURN - 40, A + TURN + 20)
     f.line(qx + 9, qy - 14, qx + 9, qy + 14, "arr", True, True)
     # 이름표(오른쪽 칸)
-    f.label(sx - 6, sy + 10, 20, -40, "태양 기어(20이) — 팔보다 2배 빨리 돌아요", "start")
-    f.label(px_ + 8, py_ + 12, 20, 0, "유성 기어(20이) — 막대와 한 몸", "start")
+    f.label(sx - 6, sy + 10, 20, -40, "태양 기어(이 20개) — 팔보다 2배 빨리 돌아요", "start")
+    f.label(px_ + 8, py_ + 12, 20, 0, "유성 기어(이 20개) — 연결 막대와 한 몸", "start")
     mx, my = WP(P[0] + 0.62 * (Q[0] - P[0]), P[1] + 0.62 * (Q[1] - P[1]))
     f.label(mx, my, 20, 28, f"연결 막대({L:.0f} mm) — 늘 거의 위를 봐요", "start")
     f.label(qx, qy + 3, 20, 62, "막대 끝 꼬치(핀)가 긴 홈에서 오르내려요", "start")
@@ -509,8 +514,8 @@ def draw_assembly():
     f.text(20, -86, "점선 파랑 = 손잡이가 도는 길, 점선 회색 = 유성이 지나가는 자리", "s", "start")
     f.text(20, -93, "주황 점선 = 피치원(두 기어가 맞닿는 원)", "s", "start")
     base = 70 + 240 * sc + 8
-    f.text(20, base, f"팔 한 바퀴 → 유성은 0바퀴(최대 {PHI_MAX:.1f}° 기우뚱), 태양 기어는 정확히 2바퀴. 태양 각 = 2 × 팔 각 − 유성 기울기.", "s", "start", px=True)
-    f.text(20, base + 18, f"꼬치: {HS} {SK_S_LEN} mm, {FEET[0]}·{FEET[1]} {FOOT_LEN} mm 둘, 막대 끝 {PIN_LEN} mm, 손잡이 {HANDLE_LEN} mm. 얇은 고리 3개. 모듈 {M:g} mm, 이 두께를 {BL} mm 씩 깎았어요.", "s", "start", px=True)
+    f.text(20, base, f"팔 한 바퀴에 유성은 0바퀴(최대 {PHI_MAX:.1f}° 기우뚱), 태양 기어는 정확히 2바퀴. 태양이 돈 각 = 팔이 돈 각의 2배 − 유성 기울기.", "s", "start", px=True)
+    f.text(20, base + 18, f"꼬치: {HS} {SK_S_LEN} mm, {FEET[0]}·{FEET[1]} {FOOT_LEN} mm 둘, 막대 끝 {PIN_LEN} mm, 손잡이 {HANDLE_LEN} mm. 얇은 고리 3개. 모듈(이 크기를 나타내는 수) {M:g} mm, 이 두께를 {BL} mm 씩 깎았어요.", "s", "start", px=True)
     top = base + 52
     f.text(20, top, "옆모습: 축마다 자름면 (왼쪽이 뒤판, 오른쪽이 앞, 아래 숫자는 두께 mm)", "h", "start", px=True)
     sv = 3.2
@@ -535,7 +540,7 @@ def draw_parts():
     s1 = 3.2
     c1 = (160, 190)
     f.at(*c1, s1)
-    f.text(c1[0], 66, f"① 태양 기어 1개 ({N_S}이)", "t", px=True)
+    f.text(c1[0], 66, f"① 태양 기어 1개 (이 {N_S}개)", "t", px=True)
     f.printed(sun_plan(), 0.95)
     f.path(Point(0, 0).buffer(HUB_BORE / 2, 48), "none", "#b45309", 0.8, 1.0, dash="2 2")
     f.path(Point(0, 0).buffer(RP(N_S), 128), "none", "#c2410c", 0.6, 1.0, dash="2 2")
@@ -584,7 +589,7 @@ def draw_parts():
     f.text(x0, y0, "꼬치 자르기 표 (지름 5 mm 대나무 꼬치, 5 mm 단위)", "h", "start", px=True)
     for i, sk in enumerate(SKEWERS):
         yy = y0 + 28 + 36 * i
-        f.text(x0 + 8, yy, f"{sk['len']} mm × {sk['count']}개" + (f"  → {', '.join(sk['at'])}" if sk["at"] else ""), "t", "start", px=True)
+        f.text(x0 + 8, yy, f"{sk['len']} mm {sk['count']}개" + (f"  구멍 {', '.join(sk['at'])}" if sk["at"] else ""), "t", "start", px=True)
         f.text(x0 + 8, yy + 17, sk["use"], "s", "start", px=True)
     yy = y0 + 28 + 36 * len(SKEWERS) + 6
     f.text(x0, yy, f"멈춤 고리(공용) 얇은 것 2 mm: {RINGS[2]}개 (다리 꼬치 2, 손잡이 꼬치 1). 두꺼운 것 {RINGS[4]}개. 더 살 것: 없음.", "t", "start", px=True)
@@ -603,7 +608,7 @@ def draw_steps():
     frings = [Point(*p).buffer(K.RING_OD / 2, 32) for p in FEET_XY]
     ax = [("뒤판", BOARD_T, "board")]
     steps = [
-        dict(cap="무대를 옆으로 세워요. A줄이 책상에 닿고 바닥판은 오른쪽 벽이 돼요. 꼬치를 표대로 잘라요.",
+        dict(cap="무대를 옆으로 세워요. A 줄이 책상에 닿고 바닥판은 오른쪽 벽이 돼요. 꼬치를 표대로 잘라요.",
              text=[(-100, 150, "A줄이 아래")]),
         dict(cap=f"{HS} 에 {SK_S_LEN} mm 꼬치(뒤로 3 mm)를 꽂고, 팔 가운데 구멍을 끼워 뒤판까지 밀어요.",
              new=[arm], sk=[HS], stack=ax + [("팔", 5.5, "new"), ("굴대", 6, "new")], stack_title="태양 축 옆모습"),
@@ -611,12 +616,12 @@ def draw_steps():
              new=[sun], old=[arm], sk_old=[HS], stack=ax + [("팔", 5.5, "old"), ("태양 8", 8, "new")], stack_title="태양 축 옆모습"),
         dict(cap=f"{FEET[0]}·{FEET[1]} 에 {FOOT_LEN} mm 꼬치를 뒤에서 꽂아요(뒤로 2 mm).",
              old=[arm, sun], sk=list(FEET), sk_old=[HS]),
-        dict(cap=f"{PIN_LEN} mm 꼬치를 막대 끝 구멍에 꽂고, 유성을 팔 끝 굴대에 끼워 태양과 맞물려요. 막대는 위로.",
+        dict(cap=f"{PIN_LEN} mm 꼬치를 연결 막대 끝 구멍에 꽂고, 유성 기어를 팔 끝 굴대에 끼워 태양 기어와 맞물려요. 연결 막대는 위로.",
              new=[pg, rod, pin], old=[arm, sun], sk_old=[HS] + list(FEET)),
         dict(cap="안내판 다리를 두 꼬치에 끼우며 막대 끝 꼬치를 긴 홈에 넣어요. 다리 꼬치 앞에 고리.",
              new=[plate] + frings, old=[arm, sun, pg, rod, pin], sk_old=[HS] + list(FEET),
              stack=ax + [("다리", Z_FOOT[1], "new"), ("판 6", 6, "new"), ("", 0.5, "gap"), ("고리", 2, "ring")], stack_title="다리 꼬치 옆모습"),
-        dict(cap=f"손잡이 꼬치({HANDLE_LEN} mm)를 팔 끝 굴대 앞 구멍에 꽂고 고리를 끼워요.",
+        dict(cap=f"손잡이 꼬치({HANDLE_LEN} mm)를 팔 끝 굴대 앞 구멍에 꽂고, 그 꼬치에 고리를 끼워요.",
              new=[handle_c(A, K.SKEWER_D / 2 + 0.4), hring.difference(Point(*P).buffer(K.RING_D / 2))], old=[arm, sun, pg, rod, pin, plate] + frings,
              sk_old=[HS] + list(FEET)),
         dict(cap="손잡이로 팔을 돌려요. 막대는 홈을 따라 오르내리고, 태양 기어는 팔보다 2배 빨리 돌아요.",
@@ -674,15 +679,15 @@ def check():
     # 1 축 자리·치수
     rows.append(K.row("태양 축·다리 꼬치가 뒤판 구멍 위, 팔 길이 = 피치 반지름 합(모델과 같음)",
                       K.name_of(*S) == HS and all(K.name_of(*p) == h for p, h in zip(FEET_XY, FEET)) and abs(D - MODEL_D) < 1e-9 and abs(M - MODEL_M) < 1e-9,
-                      f"태양 {HS}({S[0]:g}, {S[1]:g}), 다리 {FEET[0]}·{FEET[1]}, 팔 {D:g} mm(모델 {MODEL_D:g}), 모듈 {M:g}(모델 {MODEL_M:g}), 이 {N_S}:{N_P}"))
+                      f"태양 축은 {HS}, 다리 꼬치는 {FEET[0]}·{FEET[1]} 구멍 위에 있어요. 팔 {D:g} mm(모델 {MODEL_D:g}), 모듈 {M:g} mm(모델 {MODEL_M:g}), 이 수 {N_S} : {N_P}"))
     # 2 움직임 식
     phis = [k[1] for k in ks]
     ths = [k[3] for k in ks]
     err_f = max(abs((ths[i] - ths[0]) - (2 * (alphas[i] - alphas[0]) - (phis[i] - phis[0]))) for i in range(len(alphas)))
     turns = (ths[-1] - ths[0]) / 360.0
-    rows.append(K.row("한 바퀴(720 자세): 태양 각 = 2 × 팔 각 − 유성 기울기, 한 바퀴 뒤 태양 정확히 2바퀴, 유성 0바퀴",
+    rows.append(K.row("한 바퀴(720곳에서 확인): 태양이 돈 각 = 팔이 돈 각의 2배 − 유성 기울기, 한 바퀴 뒤 태양 정확히 2바퀴, 유성 0바퀴",
                       err_f < 1e-9 and abs(turns - 2.0) < 1e-9 and abs(phis[-1] - phis[0]) < 1e-9,
-                      f"식과 차 {err_f:.1e}°, 태양 {turns:.6f}바퀴, 유성 기울기 {min(phis):.1f}° ~ {max(phis):.1f}°(최대 asin(40/{L:.0f}) = {PHI_MAX:.1f}°), 한 바퀴 뒤 유성 {phis[-1] - phis[0]:.1e}°"))
+                      f"식과 잰 값의 차는 0.000001° 보다 작아 거의 0 이에요. 태양 {turns:.6f}바퀴, 유성 기울기 {min(phis):.1f}° ~ {max(phis):.1f}°(가장 많이 기울 때는 {PHI_MAX:.1f}°, 팔 길이 40 mm 와 막대 길이 {L:.0f} mm 로 정해져요), 한 바퀴 뒤 유성은 처음 자세로 거의 정확히 돌아와요"))
     # 3 실제 이 모양으로 태양 자리 확인(유성을 붙잡고 태양의 노는 범위 가운데)
     mids, bls = [], []
     for a in alphas[::30]:
@@ -693,9 +698,9 @@ def check():
         mids.append((fr[0] + fr[1]) / 2)
         bls.append((fr[1] - fr[0]) * math.pi / 180 * RP(N_S))
     ok_m = all(m is not None for m in mids)
-    rows.append(K.row("실제 이 모양: 유성을 붙잡았을 때 태양이 노는 범위의 가운데 = 식의 태양 각(25 자세)",
+    rows.append(K.row("실제 이 모양: 유성을 붙잡았을 때 태양이 노는 범위의 가운데 = 식으로 구한 태양 각(25곳에서 확인)",
                       ok_m and max(abs(m) for m in mids) < 0.3,
-                      (f"가운데와 식의 차 최대 {max(abs(m) for m in mids):.3f}° (이 한 칸 {360 / N_S:g}°)") if ok_m else "겹침"))
+                      (f"가운데와 식의 차는 최대 {max(abs(m) for m in mids):.3f}° 예요(이 한 칸은 {360 / N_S:g}°)") if ok_m else "겹침"))
     rows.append(K.row("백래시(피치원에서 두 방향 합) 0.25~0.65 mm",
                       ok_m and 0.25 <= min(bls) and max(bls) <= 0.65,
                       f"{min(bls):.3f} ~ {max(bls):.3f} mm (이 두께를 기어마다 {BL} mm 깎음)" if ok_m else "겹침"))
@@ -711,25 +716,25 @@ def check():
         P = kin(a)[0]
         ex, ey = (P[0] - S[0]) / D, (P[1] - S[1]) / D
         worst_p = max(worst_p, sg.intersection(affinity.translate(pg, -2 * play * ex, -2 * play * ey)).area)
-    rows.append(K.row("팔 한 바퀴(720 자세) 태양·유성이 겹치지 않고 물림, 굴대 헐거움(두 굴대 합 0.4 mm)만큼 가까워져도 안 겹침",
+    rows.append(K.row("팔 한 바퀴(720곳에서 확인) 태양·유성이 겹치지 않고 물림, 굴대 헐거움(두 굴대 합 0.4 mm)만큼 가까워져도 안 겹침",
                       worst < 1e-6 and worst_p < 1e-6,
-                      f"겹친 넓이 최대 {worst:.1e} mm², 가장 가까운 거리 {gmin:.3f} mm, 0.4 mm 당겨도 {worst_p:.1e} mm²"))
+                      f"겹친 넓이는 0 이에요(0.000001 mm² 보다 작음). 가장 가까운 거리 {gmin:.3f} mm, 두 기어를 0.4 mm 당겨도 겹치지 않아요"))
     # 5 이 모양
     tip = K.CM.tip_thickness(N_S, M, s=math.pi * M / 2 - BL)
-    rows.append(K.row("이끝 두께 1.0 mm 이상", tip >= 1.0, f"{tip:.2f} mm, 피치원 이 두께 {math.pi * M / 2 - BL:.2f} mm"))
+    rows.append(K.row("이끝 두께 1.0 mm 이상", tip >= 1.0, f"이끝 두께 {tip:.2f} mm, 피치원(두 기어가 맞닿는 원)에서 이 두께 {math.pi * M / 2 - BL:.2f} mm"))
     # 6 막대 끝 핀이 홈 안
     qx = [k[2][0] for k in ks]
     qy = [k[2][1] for k in ks]
     rows.append(K.row("막대 끝 핀이 한 바퀴 내내 안내판 홈 안(끝에 1 mm 남음), 홈 줄 위",
                       min(qx) >= SLOT_X[0] + 0.99 and max(qx) <= SLOT_X[1] - 0.99 and max(abs(y - S[1]) for y in qy) < 1e-9,
-                      f"핀 오르내림 {min(qx):.1f} ~ {max(qx):.1f} (폭 {max(qx) - min(qx):.0f} mm = 팔 길이 × 2), 홈 {SLOT_X[0]:g} ~ {SLOT_X[1]:g}, 홈 폭 {SLOT_W:g}(꼬치 {K.SKEWER_D:g})"))
+                      f"핀이 오르내리는 범위 {min(qx):.1f} ~ {max(qx):.1f} mm(길이 {max(qx) - min(qx):.0f} mm = 팔 길이의 2배), 홈 {SLOT_X[0]:g} ~ {SLOT_X[1]:g} mm, 홈 폭 {SLOT_W:g} mm(꼬치 지름 {K.SKEWER_D:g} mm)"))
     # 7 손잡이로 돌릴 때 죽은 점 없음 / 막대로 밀 때 죽은 점
     rat = [(ths[i + 1] - ths[i]) / (alphas[i + 1] - alphas[i]) for i in range(len(alphas) - 1)]
     dq = [(qx[i + 1] - qx[i]) / math.radians(alphas[i + 1] - alphas[i]) for i in range(len(alphas) - 1)]
     dead = [round(alphas[i] + 0.25) % 360 for i in range(len(dq)) if abs(dq[i]) < 0.6]
-    rows.append(K.row("손잡이(팔)로 돌리면 죽은 점 없음: 태양 ÷ 팔 빠르기 비가 늘 0 보다 큼",
+    rows.append(K.row("손잡이(팔)로 돌리면 죽은 점(아무리 밀어도 안 돌아가는 자리) 없음: 태양 빠르기 ÷ 팔 빠르기가 늘 1 보다 큼",
                       min(rat) > 1.0,
-                      f"빠르기 비 {min(rat):.3f} ~ {max(rat):.3f} (평균 2). 막대를 밀어 돌리면 팔 각 {sorted(set(int(round(d / 10.0)) * 10 % 360 for d in dead))}° 쯤(막대 가장 위·아래)에서 핀이 멈춰 죽은 점"))
+                      f"빠르기 비 {min(rat):.3f} ~ {max(rat):.3f} (평균 2). 막대를 밀어 돌리면 팔 각도가 {sorted(set(int(round(d / 10.0)) * 10 % 360 for d in dead))}° 쯤(막대가 가장 위·아래)일 때 핀이 멈춰 죽은 점이 생겨요"))
     # 8 손잡이
     hand_clear = 9e9
     for a in alphas[::4]:
@@ -739,7 +744,7 @@ def check():
     front_others = max(Z_PLATE[1], Z_FRING[1], FOOT_SK_Z[1], PIN_Z[1])
     rows.append(K.row("손잡이: 축에서 18 mm 이상, 앞끝 60 mm 이내, 가장 앞(안내판·꼬치보다), 한 바퀴 내내 안내판·다리·핀에 안 닿음",
                       D >= 18 and HANDLE_Z[1] <= 60 and HANDLE_Z[1] >= front_others + 10 and hand_clear >= 2.0 and Z_HRING[0] >= Z_ROD[1] + 0.3,
-                      f"축에서 {D:g} mm, 손잡이 z {HANDLE_Z[0]:g}~{HANDLE_Z[1]:g}(다른 것 앞끝 {front_others:g}), 고리 포함 가장 가까운 거리 {hand_clear:.1f} mm"))
+                      f"축에서 {D:g} mm, 손잡이 꼬치는 뒤판 앞 {HANDLE_Z[0]:g}~{HANDLE_Z[1]:g} mm(다른 것의 앞끝은 {front_others:g} mm), 고리를 끼운 채 가장 가까운 거리 {hand_clear:.1f} mm"))
     # 9 막대가 다른 것에 안 닿음(평면)
     rod_feet = 9e9
     for a in alphas[::4]:
@@ -747,7 +752,7 @@ def check():
         rod_feet = min(rod_feet, min(rv.distance(Point(*p)) - FOOT_OD / 2 for p in FEET_XY))
     rows.append(K.row("연결 막대가 한 바퀴 내내 안내판 다리에 안 닿음, 막대는 태양 축 꼬치·굴대보다 앞",
                       rod_feet >= 2.0 and Z_ROD[0] >= Z_SUN[1] + 0.3 and SK_S_Z[1] <= Z_HUB[1] and Z_HUB[1] <= Z_SUN_BORE - 0.3,
-                      f"막대~다리 {rod_feet:.1f} mm, 태양 축 꼬치 앞끝 z {SK_S_Z[1]:g} < 굴대 끝 {Z_HUB[1]:g} < 태양 막힌 구멍 끝 {Z_SUN_BORE:g} < 막대 {Z_ROD[0]:g}"))
+                      f"막대와 다리 사이 {rod_feet:.1f} mm. 뒤판에서 앞으로 잰 높이: 태양 축 꼬치 앞끝 {SK_S_Z[1]:g} mm, 굴대 끝 {Z_HUB[1]:g} mm, 태양 막힌 구멍 끝 {Z_SUN_BORE:g} mm, 막대 {Z_ROD[0]:g} mm 로 앞쪽일수록 커요"))
     # 10 살 두께
     def wall_win(rf, g):
         hs = [Polygon(r) for p in K.D.polys(g) for r in p.interiors]
@@ -768,7 +773,7 @@ def check():
     w_blind = Z_SUN[1] - Z_SUN_BORE
     allw = dict(태양창=w_sun, 유성창=w_pl, 가운데굴대=w_hub, 끝굴대=w_arb, 막대끝=w_rod, 안내판=w_plate, 팔=w_arm, 태양앞벽=w_blind)
     one = all(len(K.D.polys(g)) == 1 for g in (sun_plan(), pg_plan(), rod_plan(), arm_plan(), plate_plan()))
-    rows.append(K.row("살 두께 2 mm 이상(기어 창·굴대·막대 끝·안내판·팔·태양 앞벽), 부품마다 한 덩어리",
+    rows.append(K.row("살 두께 2 mm 이상(기어 창·굴대·막대 끝·안내판·팔·태양 기어 앞벽), 부품마다 한 덩어리",
                       min(allw.values()) >= K.MIN_WALL and one, ", ".join(f"{k} {v:.2f}" for k, v in allw.items()) + " mm"))
     # 11 무대 안(옆으로 세움)
     ext = []
@@ -778,11 +783,11 @@ def check():
     x1, y1 = max(b[2] for b in ext), max(b[3] for b in ext)
     rows.append(K.row("모든 부품이 한 바퀴 내내 뒤판 안(옆으로 세워도 책상에 안 닿음)",
                       x0 > K.BOARD_X[0] + 5 and x1 < K.BOARD_X[1] - 5 and y0 > K.BASE_TOP + 5 and y1 < K.BOARD_Y[1] - 5,
-                      f"가로(세우면 위아래) {x0:.1f} ~ {x1:.1f}, 세로 {y0:.1f} ~ {y1:.1f} (뒤판 {K.BOARD_X[0]:g}~{K.BOARD_X[1]:g}, 바닥판 윗면 {K.BASE_TOP:g})"))
+                      f"부품이 차지하는 범위는 가로 {x0:.1f} ~ {x1:.1f} mm(무대를 세우면 위아래), 세로 {y0:.1f} ~ {y1:.1f} mm 예요(뒤판 가로 {K.BOARD_X[0]:g}~{K.BOARD_X[1]:g} mm, 바닥판 윗면 높이 {K.BASE_TOP:g} mm)"))
     # 12 꼬치
     lens_ok = all(s["len"] % 5 == 0 for s in SKEWERS)
     over = max(SK_S_Z[1], FOOT_SK_Z[1])
-    rows.append(K.row("꼬치 길이 5 mm 단위, 뒤판 꼬치 외팔 40 mm 이내, 고리·홈 앞으로 꼬치가 나옴, 손잡이·핀이 꼭 끼는 길이",
+    rows.append(K.row("꼬치 길이 5 mm 단위, 뒤판 꼬치 외팔(뒤판 앞으로 나온 길이) 40 mm 이내, 고리·홈 앞으로 꼬치가 나옴, 손잡이·핀이 꼭 끼는 길이",
                       lens_ok and over <= 40 and FOOT_SK_Z[1] - Z_FRING[1] >= 1.0 and PIN_Z[1] - Z_PLATE[1] >= 2.0
                       and Z_ARB[1] - HANDLE_Z[0] >= 10 and Z_ROD[1] - PIN_Z[0] >= 8 and HANDLE_Z[1] - Z_HRING[1] >= 20,
                       f"외팔 최대 {over:g} mm, 다리 꼬치 고리 앞 {FOOT_SK_Z[1] - Z_FRING[1]:g}, 핀 홈 앞 {PIN_Z[1] - Z_PLATE[1]:g}, "
@@ -791,9 +796,9 @@ def check():
             "막대~고리": Z_HRING[0] - Z_ROD[1], "막대~안내판": Z_PLATE[0] - Z_ROD[1], "안내판~고리": Z_FRING[0] - Z_PLATE[1]}
     rows.append(K.row("층 사이 0.3 mm 이상 띄움(서로 도는 것끼리 안 붙음), 유성 이가 태양 이를 다 덮음",
                       min(gaps.values()) >= 0.3 and Z_PG[0] <= Z_SUN[0] and Z_PG[1] >= Z_SUN[1],
-                      ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + f" mm, 유성 이 {Z_PG[0]:g}~{Z_PG[1]:g} ⊇ 태양 {Z_SUN[0]:g}~{Z_SUN[1]:g}"))
+                      ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + f" mm. 유성 기어 이는 뒤판 앞 {Z_PG[0]:g}~{Z_PG[1]:g} mm, 태양 기어 이는 {Z_SUN[0]:g}~{Z_SUN[1]:g} mm 라서 유성 쪽이 태양 쪽을 모두 덮어요"))
     rows.append(K.row("구멍 크기(굴대·꼬치)", abs(play - 0.2) < 1e-9 and K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D > K.SKEWER_D,
-                      f"굴대 Ø{HUB_D:g} 구멍 Ø{HUB_BORE:g}, 도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 홈 폭 {SLOT_W}, 꼬치 Ø{K.SKEWER_D}"))
+                      f"굴대 지름 {HUB_D:g} mm, 굴대 구멍 지름 {HUB_BORE:g} mm, 도는 구멍 지름 {K.TURN_D} mm, 꼭 끼는 구멍 지름 {K.FIT_D} mm, 홈 폭 {SLOT_W} mm, 꼬치 지름 {K.SKEWER_D} mm"))
     # 13 입체 겹침
     def bx(xa, xb, ya, yb, za, zb):
         return mf.Manifold.cube((xb - xa, yb - ya, zb - za)).translate((xa, ya, za))
@@ -808,8 +813,8 @@ def check():
             for other, mo in list(stat.items()) + [(n2, mov[n2]) for n2 in names[i + 1:]]:
                 v = vol(mov[nm] ^ mo)
                 if v > worst_v:
-                    worst_v, where = v, f"{nm}↔{other} {a:g}°"
-    rows.append(K.row(f"부품 겹침 0 ({len(poses)}자세, 꼬치·고리·안내판·뒤판·바닥판 포함, 맞물림 포함)", worst_v < 0.5, f"가장 큰 겹침 {worst_v:.3f} mm³ {where}".rstrip()))
+                    worst_v, where = v, f"{nm}과 {other}, 팔 {a:g}° 일 때"
+    rows.append(K.row(f"부품 겹침 0 (팔을 {len(poses)}가지 각도로 돌려 보며, 꼬치·고리·안내판·뒤판·바닥판 포함, 맞물림 포함)", worst_v < 0.5, f"가장 큰 겹침 {worst_v:.3f} mm³ {where}".rstrip()))
     return rows
 
 
@@ -821,7 +826,7 @@ def steps3d():
         turn=TURN,
         view=dict(az=-26, el=20, zoom=1.05),
         steps=[
-            dict(text=f"무대를 옆으로 세워요. A줄이 책상에 닿고 바닥판은 오른쪽 벽이 돼요. 꼬치를 표대로 잘라요: {SK_S_LEN} mm 1개, {FOOT_LEN} mm 2개, {PIN_LEN} mm 1개, {HANDLE_LEN} mm 1개.", add=[]),
+            dict(text=f"무대를 옆으로 세워요. 구멍 이름이 A 로 시작하는 줄이 책상에 닿고 바닥판은 오른쪽 벽이 돼요. 꼬치를 잘라요: {CUT_TXT}.", add=[]),
             dict(text=f"{HS} 구멍에 {SK_S_LEN} mm 꼬치를 뒤에서 꽂아요. 뒤끝이 뒤판 뒷면에서 3 mm 나오게 해요.",
                  add=[dict(kind="skewer", len=SK_S_LEN, at=HS, solid=skewer_s())]),
             dict(text="팔 가운데 구멍을 꼬치에 끼워 뒤판까지 밀어요. 굴대 둘이 앞을 봐요. 팔이 가볍게 돌아야 해요.",
@@ -831,13 +836,13 @@ def steps3d():
             dict(text=f"{FEET[0]}·{FEET[1]} 구멍에 {FOOT_LEN} mm 꼬치를 뒤에서 꽂아요(뒤로 2 mm). 안내판 다리를 걸 꼬치예요.",
                  add=[dict(kind="skewer", len=FOOT_LEN, at=FEET[0], solid=foot_sk(0)),
                       dict(kind="skewer", len=FOOT_LEN, at=FEET[1], solid=foot_sk(1))]),
-            dict(text=f"{PIN_LEN} mm 꼬치를 유성 막대 끝 구멍에 꼭 끼워요. 유성을 팔 끝 굴대에 끼워 태양 기어와 이를 맞물리고, 막대는 위(U줄 쪽)로 가게 해요.",
+            dict(text=f"{PIN_LEN} mm 꼬치를 연결 막대 끝 구멍에 꼭 끼워요. 유성 기어를 팔 끝 굴대에 끼워 태양 기어와 이를 맞물리고, 연결 막대는 위쪽(세워 둔 무대에서 위)으로 가게 해요.",
                  add=[dict(kind="print", file="039-planet.stl", solid=planet_asm(a)),
                       dict(kind="skewer", len=PIN_LEN, at="막대 끝", solid=pin_solid(a))]),
             dict(text="안내판 다리 구멍을 두 꼬치에 끼우면서 막대 끝 꼬치가 긴 홈에 들어가게 밀어요. 다리 꼬치 앞에 얇은 고리를 하나씩 끼워요.",
                  add=[dict(kind="print", file="039-guide.stl", solid=guide_asm()),
                       dict(kind="ring", t=2, solid=foot_ring(0)), dict(kind="ring", t=2, solid=foot_ring(1))]),
-            dict(text=f"{HANDLE_LEN} mm 꼬치를 팔 끝 굴대 앞 구멍에 꽂고, 얇은 고리를 막대 앞에 끼워 유성이 빠지지 않게 해요. 이 꼬치가 손잡이예요.",
+            dict(text=f"{HANDLE_LEN} mm 꼬치를 팔 끝 굴대 앞 구멍에 꽂아요. 이 꼬치가 손잡이예요. 손잡이 꼬치에서 연결 막대 앞쪽 자리에 얇은 고리를 끼워 유성 기어가 앞으로 빠지지 않게 해요.",
                  add=[dict(kind="skewer", len=HANDLE_LEN, at="손잡이", solid=handle_solid(a)),
                       dict(kind="ring", t=2, solid=handle_ring(a))]),
             dict(text="손잡이로 팔을 한 바퀴 돌려요. 막대는 홈을 따라 오르내리고 유성은 돌지 않아요. 태양 기어는 꼭 두 바퀴 돌아요.", add=[]),

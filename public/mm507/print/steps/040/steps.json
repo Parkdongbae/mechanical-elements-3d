@@ -35,7 +35,7 @@
    "parts": [
     {
      "kind": "print",
-     "label": "아래 기어(24이, 반대로 비틀린 V자 이)",
+     "label": "아래 기어(이 24개, 반대로 비틀린 V자 이)",
      "n": 1,
      "icon": "steps/040/part-gear-bottom.webp"
     }
@@ -48,7 +48,7 @@
    "parts": [
     {
      "kind": "print",
-     "label": "위 기어(24이, V자 이) + 손잡이 팔(한 몸)",
+     "label": "위 기어(이(톱니) 24개, V자 이) + 손잡이 팔(한 몸)",
      "n": 1,
      "icon": "steps/040/part-gear-top.webp"
     }

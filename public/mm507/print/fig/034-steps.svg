@@ -635,7 +635,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="406.0" y="394.6666666666667" width="45.0" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="428.5" y="390.7" text-anchor="middle" font-size="9" fill="#334155">고리 기어 7.5</text>
 <text x="364" y="454.7" font-size="12.5" fill="#16202e">고리 기어를 뒤판에 대고 놓아요. 작은 기어 꼬치가 고리</text>
-<text x="364" y="469.7" font-size="12.5" fill="#16202e">안에 와요. 한 손으로 받쳐 들어요.</text>
+<text x="364" y="469.7" font-size="12.5" fill="#16202e">안에 와요. 롤러를 끼울 때까지 한 손으로 받쳐 들어요.</text>
 <rect x="696" y="60" width="330" height="456.6666666666667" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="714" cy="77" r="11" fill="#2563eb"/><text x="714" y="81.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">3</text>
 <clipPath id="stc2"><rect x="696" y="60" width="330" height="308.6666666666667"/></clipPath><g clip-path="url(#stc2)">
@@ -952,9 +952,9 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="795.4" y="394.6666666666667" width="12.0" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="801.4" y="430.7" text-anchor="middle" font-size="9" fill="#334155">테 2</text>
 <text x="706" y="454.7" font-size="12.5" fill="#16202e">아래 H2(작은 롤러)와 오른쪽 R8(큰 롤러)에 롤러를</text>
-<text x="706" y="469.7" font-size="12.5" fill="#16202e">먼저 끼워요(고리 기어를 가운데로 받쳐 든 채). 큰</text>
-<text x="706" y="484.7" font-size="12.5" fill="#16202e">원판(테)이 앞으로 와 고리 기어 둘레를 덮고, 받쳐</text>
-<text x="706" y="499.7" font-size="12.5" fill="#16202e">줘요.</text>
+<text x="706" y="469.7" font-size="12.5" fill="#16202e">먼저 끼워요(고리 기어는 한 손으로 받쳐 든 채). 큰</text>
+<text x="706" y="484.7" font-size="12.5" fill="#16202e">원판(테)이 앞으로 와 고리 기어 둘레를 덮고 받쳐 줘요.</text>
+<text x="706" y="499.7" font-size="12.5" fill="#16202e">손을 떼도 돼요.</text>
 <rect x="12" y="528.6666666666667" width="330" height="426.6666666666667" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="30" cy="545.6666666666667" r="11" fill="#2563eb"/><text x="30" y="550.1666666666667" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">4</text>
 <clipPath id="stc3"><rect x="12" y="528.6666666666667" width="330" height="308.6666666666667"/></clipPath><g clip-path="url(#stc3)">
@@ -1268,8 +1268,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="88.0" y="859.3" text-anchor="middle" font-size="9" fill="#334155">작은 기어 8</text>
 <rect x="112.0" y="863.3333333333335" width="30.0" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="127.0" y="899.3" text-anchor="middle" font-size="9" fill="#334155">팔 5</text>
-<text x="22" y="923.3" font-size="12.5" fill="#16202e">작은 기어(16이)를 H8 꼬치에 끼워요. 고리 기어의 이</text>
-<text x="22" y="938.3" font-size="12.5" fill="#16202e">사이로 이가 들어가게 살짝 돌려 가며 밀어요.</text>
+<text x="22" y="923.3" font-size="12.5" fill="#16202e">작은 기어(톱니 16개)를 H8 꼬치에 끼워요. 고리 기어의</text>
+<text x="22" y="938.3" font-size="12.5" fill="#16202e">톱니 사이로 톱니가 들어가게 살짝 돌려 가며 밀어요.</text>
 <rect x="354" y="528.6666666666667" width="330" height="426.6666666666667" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="372" cy="545.6666666666667" r="11" fill="#2563eb"/><text x="372" y="550.1666666666667" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">5</text>
 <clipPath id="stc4"><rect x="354" y="528.6666666666667" width="330" height="308.6666666666667"/></clipPath><g clip-path="url(#stc4)">

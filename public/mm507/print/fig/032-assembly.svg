@@ -336,5 +336,5 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="732.3" y="434.9" class="s" font-size="11" text-anchor="start">20 mm</text>
 <text x="20.0" y="862.8" class="s" font-size="11" text-anchor="start">주황 빗금 = 출력 부품, 빨간 띠 = 고무줄(타이어), 갈색 = 꼬치, 파란 글자 = 꽂는 구멍 이름. 큰 바퀴는 제 무게와 동전 무게로 작은 바퀴 위에 내려앉아 눌러 줘요.</text>
 <text x="20.0" y="880.8" class="s" font-size="11" text-anchor="start">꼬치: K3 에 45 mm(작은 바퀴 축), K9·K13 에 20 mm 둘(받침판), 받침판 홈에 35 mm(큰 바퀴 축), 손잡이 40 mm. 얇은 고리 5개, 고무줄 2개, 100원 동전 9개.</text>
-<text x="20.0" y="898.8" class="s" font-size="11" text-anchor="start">지름 비 28 : 48 = 7 : 12 → 큰 바퀴가 한 바퀴 돌 때 작은 바퀴는 1.71 바퀴 돌아요. 두 바퀴는 서로 반대로 돌아요.</text>
+<text x="20.0" y="898.8" class="s" font-size="11" text-anchor="start">반지름 비 28 : 48 = 7 : 12 라서 큰 바퀴가 한 바퀴 돌 때 작은 바퀴는 1.71 바퀴 돌아요. 두 바퀴는 서로 반대로 돌아요.</text>
 </svg>

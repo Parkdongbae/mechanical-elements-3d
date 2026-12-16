@@ -1,0 +1,136 @@
+{
+ "no": 49,
+ "steps": [
+  {
+   "img": "steps/049/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 25 mm 3개, 90 mm 1개, 15 mm 1개, 30 mm 1개.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/049/step-02.webp",
+   "text": "받침의 넓은 판을 뒤판 앞면에 대고 기둥 구멍을 G5·O5, 위 팔 구멍을 K8 에 맞춰요. 25 mm 꼬치 세 개를 뒤에서 밀어 받침 속까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판 + 기둥 둘 + 위 팔, 한 몸)",
+     "n": 1,
+     "icon": "steps/049/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 3,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/049/step-03.webp",
+   "text": "도는 몸(위 기어·굴대·바늘 한 몸)을 기어는 위 팔 아래, 바늘은 팔 위로 오게 들고 앞에서 밀어 굴대를 팔 홈 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 베벨 기어 + 굴대 + 바늘(한 몸, 「도는 몸」)",
+     "n": 1,
+     "icon": "steps/049/part-rotor.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/049/step-04.webp",
+   "text": "15 mm 꼬치를 위 팔 옆의 가로 구멍에 끝까지 밀어 홈 앞을 막아요. 도는 몸이 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/049/step-05.webp",
+   "text": "책상 위에서 베벨 + 래칫 하나를 이가 관 끝을 보게 오른쪽 폴 몸의 관에 끼워 래칫이 허브에 닿게 해요. 사이 관을 이어 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른쪽 폴 몸(관 + 휨 팔 폴, 한 몸)",
+     "n": 1,
+     "icon": "steps/049/part-carrier-r.webp"
+    },
+    {
+     "kind": "print",
+     "label": "베벨 기어 + 래칫 바퀴(한 몸, 왼쪽·오른쪽 같은 부품)",
+     "n": 1,
+     "icon": "steps/049/part-bevel-ratchet.webp"
+    },
+    {
+     "kind": "print",
+     "label": "사이 관(두 베벨 사이)",
+     "n": 1,
+     "icon": "steps/049/part-spacer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/049/step-06.webp",
+   "text": "다른 베벨 + 래칫을 왼쪽 폴 몸(레버 달림)의 관에 끼우고, 두 관 끝 돌기를 엇갈려 이어요. 묶음을 두 기둥 사이 아래에서 올려 베벨 이를 위 기어 이 사이에 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 폴 몸(관 + 휨 팔 폴 + 레버, 한 몸)",
+     "n": 1,
+     "icon": "steps/049/part-carrier-l.webp"
+    },
+    {
+     "kind": "print",
+     "label": "베벨 기어 + 래칫 바퀴(한 몸, 왼쪽·오른쪽 같은 부품)",
+     "n": 1,
+     "icon": "steps/049/part-bevel-ratchet.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/049/step-07.webp",
+   "text": "90 mm 꼬치를 왼쪽 기둥 바깥에서 기둥, 두 폴 몸, 오른쪽 기둥 구멍으로 밀어 넣어요. 양 끝이 기둥 바깥 면과 같게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "90 mm 꼬치",
+     "n": 1,
+     "len": 90,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/049/step-08.webp",
+   "text": "30 mm 꼬치를 레버 끝 구멍에 왼쪽 바깥에서 바닥까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/049/step-09.webp",
+   "text": "손잡이 꼬치를 위아래에서 집어 잡고 앞으로 밀었다 뒤로 당겼다 해요(뒤로는 왼쪽 기둥 위 멈추개에서 멈춰요). 바늘이 위에서 보아 반시계로만 돌아요. 딸깍 소리가 어느 쪽 폴에서 나는지 들어 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

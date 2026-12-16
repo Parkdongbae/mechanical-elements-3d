@@ -505,38 +505,38 @@ def movers(theta, wdy=0.0, gdy=0.0, gdz=0.0):
 
 # ═════════════════ 목록 ═════════════════
 PARTS = [
-    dict(file="031-worm.stl", label="웜 + 손잡이(한 몸, 양 끝 굴대 Ø6)", count=1, make=worm_print,
-         pose="손잡이 바깥 면을 바닥에 놓고 웜을 똑바로 세워 뽑아요. 나사산의 아래를 보는 옆면이 45° 라 서포트 없이 뽑혀요. 높이 82 mm 로 가늘고 기니 브림을 켜요"),
+    dict(file="031-worm.stl", label="웜 + 손잡이(한 몸, 양 끝 굴대 지름 6 mm)", count=1, make=worm_print,
+         pose="손잡이 바깥 면을 바닥에 놓고 웜을 똑바로 세워 뽑아요. 나사산의 아래를 보는 옆면이 45° 라 서포트(출력할 때 허공을 받쳐 주는 가는 기둥) 없이 뽑혀요. 높이 81.5 mm 로 가늘고 기니 브림(바닥에 넓게 깔리는 얇은 테두리)을 켜요"),
     dict(file="031-gear.stl", label="웜기어(이 30개, 가운데 꼬치 구멍)", count=1, make=gear_print,
-         pose="앞면을 바닥에 놓고 허브가 위로 서게 뽑아요. 서포트 없음"),
+         pose="앞면을 바닥에 놓고 허브(바퀴 가운데의 굵은 부분)가 위로 서게 뽑아요. 서포트 필요 없음"),
     dict(file="031-bracket.stl", label="받침(뒤판에 붙는 판 + 반달 홈 팔 둘, 한 몸)", count=1, make=bracket_print,
-         pose="뒤판에 닿는 넓은 면을 바닥에 놓고 두 팔이 위로 서게 뽑아요. 반달 홈은 위가 뾰족한 눈물 모양이라 서포트 없음"),
+         pose="뒤판에 닿는 넓은 면을 바닥에 놓고 두 팔이 위로 서게 뽑아요. 반달 홈은 위가 뾰족한 눈물 모양이라 서포트 필요 없음"),
     dict(file="031-cap.stl", label="덮개(반달 홈을 위에서 덮음, 2개 같은 모양)", count=2, make=cap_print,
-         pose="덮개 윗면을 바닥에 놓고 반달 홈이 위를 보게 뽑아요. 꼬치 구멍은 위가 뾰족한 눈물 모양이라 서포트 없음"),
+         pose="덮개 윗면을 바닥에 놓고 반달 홈이 위를 보게 뽑아요. 꼬치 구멍은 위가 뾰족한 눈물 모양이라 서포트 필요 없음"),
 ]
 SKEWERS = [
-    dict(len=SK_G, count=1, use=f"웜기어 축(뒤판 {HOLE_G} → 받침 판 → 웜기어 → 앞 고리)", at=[HOLE_G]),
-    dict(len=SK_FIX, count=1, use=f"받침 고정(뒤판 {HOLE_FIX} → 받침 판의 볼록한 기둥 속)", at=[HOLE_FIX]),
-    dict(len=SK_CAP, count=2, use=f"덮개 고정(뒤판 {HOLE_CAP[0]}·{HOLE_CAP[1]} → 덮개 속)", at=list(HOLE_CAP)),
+    dict(len=SK_G, count=1, use=f"웜기어 축(뒤판의 {HOLE_G} 구멍에서 받침 판, 웜기어, 앞 멈춤 고리 순으로 끼움)", at=[HOLE_G]),
+    dict(len=SK_FIX, count=1, use=f"받침 고정(뒤판의 {HOLE_FIX} 구멍에서 받침 판의 볼록한 기둥 속까지)", at=[HOLE_FIX]),
+    dict(len=SK_CAP, count=2, use=f"덮개 고정(뒤판의 {HOLE_CAP[0]}·{HOLE_CAP[1]} 구멍에서 덮개 속까지)", at=list(HOLE_CAP)),
     dict(len=KNOB_LEN, count=1, use="손잡이 꼬치(손잡이 끝 구멍에 꽂음)", at=[]),
 ]
 RINGS = {2: 1, 4: 0}
 BUY = []
 
 GUIDE = dict(
-    principle="웜은 나사처럼 생긴 기어예요. 웜이 한 바퀴 돌면 나사산이 옆으로 한 칸 밀려서, 맞물린 웜기어가 이 한 개만큼 돌아요. "
+    principle="웜은 나사처럼 생긴 기어예요. 웜이 한 바퀴 돌면 나사산이 옆으로 한 칸 밀려서, 맞물린 웜기어가 이(톱니) 한 개만큼, 즉 360° ÷ 30 = 12° 돌아요. "
               "웜기어의 이가 30개라서 웜을 30바퀴 돌려야 웜기어가 한 바퀴 돌아요(속도 비 1 : 30). 천천히, 그 대신 큰 힘으로 돌릴 수 있어요. "
               "또 나사산이 아주 눕게 감겨 있어서, 웜기어를 손으로 돌려서는 웜이 돌지 않아요. 이것을 「스스로 잠김」이라고 해요. 두 축은 직각이에요.",
     steps=[
         f"꼬치를 잘라요. {SK_G} mm 1개, {SK_FIX} mm 1개, {SK_CAP} mm 2개, {KNOB_LEN} mm 1개. 자른 끝은 사포로 다듬어요.",
-        f"받침의 넓은 판을 뒤판 앞면에 대고 판 구멍을 {HOLE_G}·{HOLE_FIX} 에 맞춰요. {SK_FIX} mm 꼬치를 뒤에서 {HOLE_FIX} 로 끝까지, "
-        f"{SK_G} mm 꼬치를 뒤에서 {HOLE_G} 로 밀어 받침 판을 지나게 해요. 두 꼬치 뒤끝은 뒤판 뒷면과 같게 해요.",
-        f"웜기어를 {HOLE_G} 꼬치에 끼워 받침 판의 볼록한 고리에 닿게 하고, 앞에서 2 mm 고리를 끼워 종이 한 장(0.2 mm)만큼 띄워요.",
-        "웜을 손잡이가 오른쪽에 오게 들고 위에서 내려, 양 끝 굴대를 두 팔의 반달 홈에 얹어요. 나사산이 웜기어 이 사이에 들어가야 해요(안 들어가면 손잡이를 조금 돌려요). "
+        f"받침의 넓은 판을 뒤판 앞면에 대고 판의 꼬치 구멍을 조립 그림의 {HOLE_G}·{HOLE_FIX} 구멍에 맞춰요. {SK_FIX} mm 꼬치를 뒤에서 {HOLE_FIX} 로 끝까지, "
+        f"{SK_G} mm 꼬치를 뒤에서 {HOLE_G} 로 밀어 받침의 판을 지나게 해요. 두 꼬치 뒤끝은 뒤판 뒷면과 같게 해요.",
+        f"웜기어를 {HOLE_G} 꼬치에 끼워 받침 판에 볼록하게 솟은 둥근 고리 모양에 닿게 하고, 앞에서 2 mm 멈춤 고리를 끼워 종이 한 장(0.2 mm)만큼 띄워요.",
+        "웜을 손잡이가 오른쪽에 오게 들고 위에서 내려, 양 끝의 굴대(웜 양 끝에 달린 가는 막대 부분)를 두 팔의 반달 홈에 얹어요. 나사산이 웜기어 이 사이에 들어가야 해요(안 들어가면 손잡이를 조금 돌려요). "
         "오른쪽 원뿔이 오른팔의 원뿔 자리에 앉아요.",
         f"덮개 두 개를 홈이 아래를 보게 하여 두 팔 위에 얹어요. {SK_CAP} mm 꼬치를 뒤에서 {HOLE_CAP[0]}·{HOLE_CAP[1]} 로 밀어 덮개 속 끝까지 넣어요.",
         f"{KNOB_LEN} mm 꼬치를 손잡이 끝 구멍에 바닥까지 꽂아 손잡이로 써요.",
-        "손잡이를 오른쪽에서 보아 반시계(맨 위에서 앞으로 넘기는 쪽)로 한 바퀴 돌리면, 웜기어가 앞에서 보아 시계 방향으로 이 한 개만큼 돌아요. "
+        "손잡이를 오른쪽에서 보아 반시계 방향(손잡이 맨 위가 앞으로 넘어오는 쪽)으로 한 바퀴 돌리면, 웜기어가 앞에서 보아 시계 방향으로 이 한 개(12°)만큼 돌아요. "
         "웜기어에 펜으로 점을 찍고 손잡이를 30바퀴 돌려 웜기어가 한 바퀴 도는지 세어 봐요. 이번에는 웜기어를 손으로 돌려 봐요.",
     ],
     ask=[
@@ -544,18 +544,18 @@ GUIDE = dict(
         "웜기어를 손으로 돌리면 웜이 왜 돌지 않을까요? 엘리베이터나 기타 줄감개에 이 성질이 왜 쓸모 있을까요?",
     ],
     simplify=[
-        f"웜기어 축을 3D 모델의 자리에서 가장 가까운 구멍 {HOLE_G} 로 2.5 mm 올렸어요. 웜 축은 그보다 {CD:g} mm 위예요.",
-        f"웜을 모델보다 굵게 했어요(웜 가운데에서 웜기어 이와 맞물리는 곳까지 6 → {RW:g} mm). 가운데에 굴대(지름 6 mm)를 달 자리가 생기고, "
-        f"나사산이 더 눕게 감겨 스스로 잠김이 확실해져요(리드각 = 나사산이 옆으로 기운 각, 11.8° → {math.degrees(LEAD):.1f}°). "
-        f"그래서 두 축 사이가 모델 {0.87 * 50:g} mm 에서 {CD:g} mm 가 됐어요. 웜기어의 이 수(30개)와 이 크기(이 간격 {P_AX:.2f} mm)는 모델과 같아요.",
-        "웜 나사산의 두 옆면 기울기가 달라요(오른쪽 45°, 왼쪽 20°). 웜을 세워서 서포트 없이 뽑으려면 아래를 보는 오른쪽 옆면이 45° 보다 서면 안 되기 때문이에요. "
+        f"웜기어 축을 3D 모델의 자리에서 가장 가까운 구멍 {HOLE_G} 로 2.5 mm 올렸어요. 웜 축(웜의 가운데를 지나는 가로 막대 자리)은 웜기어 축보다 {CD:g} mm 위예요.",
+        f"웜을 모델보다 굵게 했어요(웜 가운데에서 웜기어 이와 맞물리는 곳까지의 거리를 6 mm 에서 {RW:g} mm 로). 가운데에 굴대(지름 6 mm)를 달 자리가 생기고, "
+        f"나사산이 더 눕게 감겨 스스로 잠김이 확실해져요(리드각 = 나사산이 옆으로 기운 각, 모델 11.8°에서 {math.degrees(LEAD):.1f}°로 바뀌었어요). "
+        f"그래서 두 축 사이가 모델의 {0.87 * 50:g} mm 에서 {CD:g} mm 로 늘었어요. 웜기어의 이 수(30개)와 이 크기(이와 이 사이 거리 {P_AX:.2f} mm)는 모델과 같아요.",
+        "웜 나사산의 두 옆면 기울기가 달라요(오른쪽 45°, 왼쪽 20°). 웜을 세워서 서포트(출력할 때 허공을 받쳐 주는 가는 기둥) 없이 뽑으려면 아래를 보는 오른쪽 옆면이 45° 보다 더 수직에 가까우면 안 되기 때문이에요. "
         "웜기어 이는 이 웜으로 깎아 만든 모양이라 어느 쪽으로 돌려도 잘 물려요.",
-        f"웜 축과 웜기어 가운데 면을 뒤판에서 {ZW:g} mm 앞(모델 21 mm)으로 옮겼어요. 옆에서 도는 손잡이가 뒤판에 닿지 않게 하려고요.",
-        "모델의 축받이 블록 두 개 대신 받침 하나가 웜기어 꼬치와 웜 굴대를 함께 잡아 두 축 사이 거리를 지켜요. 모델에는 손잡이가 없어서 웜 오른쪽 끝에 손잡이를 한 몸으로 달았어요. "
+        f"웜 축과 웜기어 가운데 면을 뒤판 앞면에서 {ZW:g} mm 앞(모델은 21 mm)으로 옮겼어요. 옆에서 도는 손잡이가 뒤판에 닿지 않게 하려고요.",
+        "모델은 축을 받치는 블록이 두 개지만, 여기서는 받침 하나가 웜기어 꼬치와 웜 굴대를 함께 잡아 두 축 사이 거리를 지켜요. 모델에는 손잡이가 없어서 웜 오른쪽 끝에 손잡이를 한 몸으로 달았어요. "
         "웜을 위에서 넣을 수 있게 팔 구멍을 반달 홈으로 하고 덮개로 덮었어요.",
     ],
-    note="웜은 세워서, 웜기어·받침·덮개는 넓은 면을 바닥에 놓고 모두 서포트 없이 뽑아요. 이가 작으니 0.4 mm 노즐, 층 0.12~0.16 mm, 벽 3겹 이상을 권해요. "
-         "웜은 높이가 82 mm 로 가늘어서 브림을 켜고, 바깥 벽을 천천히 뽑으면 나사산이 깨끗해요. "
+    note="웜은 세워서, 웜기어·받침·덮개는 넓은 면을 바닥에 놓고 모두 서포트(출력할 때 허공을 받쳐 주는 가는 기둥) 없이 뽑아요. 이가 작으니 층 높이를 0.12~0.16 mm 로 얇게, 벽은 3겹(바깥 테두리 3줄) 이상으로 권해요. "
+         "웜은 높이가 81.5 mm 로 가늘어서 브림(바닥에 넓게 깔리는 얇은 테두리)을 켜고, 바깥 벽을 천천히 뽑으면 나사산이 깨끗해요. "
          "웜이 뻑뻑하면 굴대에 연필심 가루를 조금 묻혀요. 덮개는 꼬치에 꼭 끼어야 웜이 들리지 않아요.",
 )
 
@@ -643,7 +643,7 @@ def check():
     rows.append(K.row("축 자리: 웜기어 축은 뒤판 구멍, 웜 축은 받침 홈 + 덮개가 만든 구멍(잘라서 잼)",
                       ok_holes and abs(yc - YW) < 0.05 and abs(zc - ZW) < 0.05 and abs(d - 2 * BORE_R) < 0.06 and abs(ycl - yc) < 1e-6 and abs(zcl - zc) < 1e-6,
                       f"웜기어 {HOLE_G}, 받침 고정 {HOLE_FIX}, 덮개 {HOLE_CAP[0]}·{HOLE_CAP[1]}. 두 팔에서 잰 굴대 구멍 가운데: {HOLE_G} 보다 {yc - YG:.2f} mm 위, 뒤판에서 {zc:.2f} mm 앞, "
-                      f"위아래 {d:.2f}(굴대 Ø{2 * J_R:g} + 틈). 두 축 사이 {yc - YG:.2f} mm(설계 {CD:g} = 웜기어 {RG:g} + 웜 {RW:g}, 가운데에서 맞물리는 곳까지), 두 축은 직각(웜은 옆으로, 웜기어는 앞뒤로 누운 축)"))
+                      f"위아래 {d:.2f} mm(굴대 지름 {2 * J_R:g} mm + 틈). 두 축 사이 {yc - YG:.2f} mm(설계 {CD:g} = 웜기어 {RG:g} + 웜 {RW:g}, 가운데에서 맞물리는 곳까지), 두 축은 직각(웜은 옆으로, 웜기어는 앞뒤로 누운 축)"))
     # 2 속도 비: 잇수·줄 수를 입체에서 세고, 웜 1바퀴 동안 웜기어가 따라 도는 각을 잼
     n_teeth = _count_arcs(K.D.man_slice(gear_teeth(), 0.0), RG_TIP - 0.1)
     top = K.D.man_slice(tf(_long_cutter(), [[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0]]), 0.0)
@@ -656,7 +656,7 @@ def check():
     turn = mids[-1] - mids[0] if engaged else 0.0
     dev = max(abs(m - phi_of(t) - (mids[0] - phi_of(0))) for t, m in zip(ths, mids)) if engaged else 9
     rows.append(K.row("속도 비: 웜 1바퀴 = 웜기어 이 1개(1 : 30)", n_teeth == NG and starts == 1 and engaged and abs(turn + 360.0 / NG) < 0.02 and dev < 0.05,
-                      f"웜기어 이 {n_teeth}개(잘라서 셈), 웜 나사산 {starts}줄(10 피치에 {crossings}번). 웜을 22.5° 씩 한 바퀴(17 자세) 돌리며 웜기어가 실제로 노는 범위의 가운데를 재면 "
+                      f"웜기어 이 {n_teeth}개(잘라서 셈), 웜 나사산 {starts}줄(10 피치에 {crossings}번). 웜을 22.5° 씩 한 바퀴(17곳) 돌리며 웜기어가 실제로 노는 범위의 가운데를 재면 "
                       f"웜기어가 앞에서 보아 시계 방향으로 {abs(turn):.3f}° 돌아요(이 하나 = {360 / NG:g}°){'' if turn < 0 else ' — 방향이 거꾸로예요'}. 1 : 30 직선에서 벗어난 것 최대 {dev:.3f}°"))
     # 3 한 바퀴 내내 겹치지 않고 물림
     plays = [a + b for a, b in sides] if engaged else [0]
@@ -670,8 +670,8 @@ def check():
     lin = [math.radians(p) * RG for p in plays]
     rows.append(K.row("웜 한 바퀴 내내 겹치지 않고 늘 물림(이 사이 틈 한쪽 0.2~0.3 mm)",
                       worst < 1e-4 and 0.2 <= min(gaps) and max(gaps) <= 0.3 and engaged and max(plays) < 2.0,
-                      f"24 자세 겹친 부피 최대 {worst:.5f} mm³, 이 옆면 사이 가장 가까운 틈 {min(gaps):.3f}~{max(gaps):.3f} mm(설계 {CLR:g}). "
-                      f"웜을 잡고 웜기어를 돌려 보면 {min(plays):.2f}~{max(plays):.2f}° 만 놀아요(이가 맞물리는 원에서 {min(lin):.2f}~{max(lin):.2f} mm) — 17 자세 모두 양쪽 이가 닿아 늘 물려 있어요"))
+                      f"24곳에서 잰 겹친 부피 최대 {worst:.5f} mm³, 이 옆면 사이 가장 가까운 틈 {min(gaps):.3f}~{max(gaps):.3f} mm(설계 {CLR:g}). "
+                      f"웜을 잡고 웜기어를 돌려 보면 {min(plays):.2f}~{max(plays):.2f}° 만 놀아요(이가 맞물리는 원에서 {min(lin):.2f}~{max(lin):.2f} mm) — 17곳 모두 양쪽 이가 닿아 늘 물려 있어요"))
     # 4 밀린 자세(굴대·꼬치 틈, 앞 고리 틈)
     cases = [(-0.2, -0.2, 0.0, "웜·웜기어 둘 다 무게로 내려앉음"), (0.2, -0.2, 0.0, "웜이 덮개 쪽으로 밀리고 웜기어는 내려앉음(돌릴 때)"),
              (-0.2, 0.0, 0.0, "웜만 내려앉아 두 축이 가장 가까움"), (0.0, 0.0, GAP_RING, "웜기어가 앞 고리까지 밀림"), (-0.2, 0.0, GAP_RING, "가장 가깝고 앞으로 밀림")]
@@ -685,7 +685,7 @@ def check():
     far = [(free_side(t, +1, wdy=0.2, gdy=-0.2), free_side(t, -1, wdy=0.2, gdy=-0.2)) for t in (0.0, 90.0, 180.0, 270.0)]
     far_ok = all(a is not None and b is not None for a, b in far)
     rows.append(K.row("틈만큼 밀린 자세에서도 겹치지 않고, 가장 멀어져도 물림", w2 < 1e-4 and far_ok,
-                      f"굴대 틈 0.2·꼬치 틈 0.2·앞 고리 틈 {GAP_RING:g} 를 섞은 5 가지 × 8 자세에서 겹친 부피 최대 {w2:.5f} mm³{(' (' + wn + ')') if wn else ''}. "
+                      f"굴대 틈 0.2 mm·꼬치 틈 0.2 mm·앞 멈춤 고리 틈 {GAP_RING:g} mm 를 섞은 5 가지 경우를 각각 8곳에서 재어 겹친 부피 최대 {w2:.5f} mm³{(' (' + wn + ')') if wn else ''}. "
                       f"두 축이 0.4 mm 멀어져도 웜기어가 노는 각 {max(a + b for a, b in far):.2f}° 이하" if far_ok else "멀어지면 안 물리는 자세 있음"))
     # 5 스스로 잠김
     lam = LEAD
@@ -698,19 +698,19 @@ def check():
     rows.append(K.row("스스로 잠김: 웜기어 쪽에서는 웜을 못 돌림", lam < min(rho) and max(mu_need) < mu and max(eta_b) < 0,
                       f"리드각(나사산이 옆으로 기운 각) {math.degrees(lam):.2f}°(웜 반지름 {RW:g} mm 에서, 한 바퀴에 {P_AX:.2f} mm 나아감). 잠기려면 마찰 계수(두 면이 서로 미끄러지지 않으려는 정도)가 {max(mu_need):.3f} 보다 크면 돼요"
                       f"(옆면 20°: {mu_need[0]:.3f}, 45°: {mu_need[1]:.3f}). 출력한 PLA 끼리는 0.2~0.35, 가장 미끄러운 {mu:g} 로 쳐도 마찰로 버티는 각 {math.degrees(min(rho)):.1f}° 가 리드각보다 커요. "
-                      f"웜기어로 웜을 돌리는 효율(넣은 일 가운데 전해지는 몫) {max(eta_b) * 100:.0f}%(0 보다 작으면 아무리 힘을 줘도 안 돌아감). 웜으로 웜기어를 돌리는 효율 {min(eta_f) * 100:.0f}~{max(eta_f) * 100:.0f}%"))
+                      f"웜기어로 웜을 돌리는 효율(넣은 힘 가운데 전해지는 몫)은 {max(eta_b) * 100:.0f}% 예요. 0% 이하라서 아무리 힘을 줘도 웜은 돌지 않아요. 웜으로 웜기어를 돌리는 효율 {min(eta_f) * 100:.0f}~{max(eta_f) * 100:.0f}%"))
     # 6 이 모양
     gmin, gmax, wtip, land = _tip_widths()
     rows.append(K.row("이 모양: 이끝 두께 0.8 mm 이상, 이뿌리 틈", gmin >= 0.8 and wtip >= 0.8 and land > 0.3 and TIP_CLR >= 0.5 and CD - RW_ROOT - RG_TIP >= 0.5,
-                      f"웜기어 이끝 두께 {gmin:.2f}~{gmax:.2f} mm(앞뒤 5 면에서 잼), 웜 이끝 두께 {wtip:.2f} mm(축 단면), 웜 이뿌리 바닥 폭 {land:.2f}. "
-                      f"웜 이끝 ↔ 웜기어 이뿌리 {TIP_CLR:g}, 웜기어 이끝 ↔ 웜 뿌리 {CD - RW_ROOT - RG_TIP:.1f} mm. 웜 옆면 오른쪽 45°·왼쪽 20°, 웜기어 이는 그 웜으로 깎은 모양"))
+                      f"(이끝 = 이의 맨 바깥, 이뿌리 = 이의 맨 아래.) 웜기어 이끝 두께 {gmin:.2f}~{gmax:.2f} mm(앞뒤 5곳의 단면에서 쟀어요), 웜 이끝 두께 {wtip:.2f} mm(축 단면), 웜 이뿌리 바닥 폭 {land:.2f}. "
+                      f"웜 이끝과 웜기어 이뿌리 사이 {TIP_CLR:g} mm, 웜기어 이끝과 웜 뿌리 사이 {CD - RW_ROOT - RG_TIP:.1f} mm. 웜 옆면 오른쪽 45°·왼쪽 20°, 웜기어 이는 그 웜으로 깎은 모양"))
     # 7 웜 끝은 물림 자리 밖(웜기어 이를 팔 때 긴 칼을 쓴 까닭)
     reach = math.sqrt(RG_TIP ** 2 - (CD - RW_TIP - TIP_CLR) ** 2)
     left_d = math.hypot(XL, CD - RW_TIP)
     right_x = XC - RW_TIP
     right_d = math.hypot(right_x, CD - RW_TIP)
     rows.append(K.row("웜 두 끝(평평한 왼끝, 오른쪽 45° 원뿔)은 웜기어 이끝 원 밖", left_d > RG_TIP + 0.5 and right_d > RG_TIP + 0.5 and reach < REACH_X,
-                      f"웜기어 이가 웜 칼에 닿는 가로 범위 ±{reach:.1f} mm(이 사이를 팔 때 본 범위 ±{REACH_X:g}). 웜 왼끝(웜 가운데에서 왼쪽 {-XL:g} mm)은 웜기어 가운데에서 {left_d:.1f} mm, "
+                      f"웜기어 이가 웜 나사산에 닿을 수 있는 가로 범위는 가운데에서 양쪽으로 {reach:.1f} mm(이 사이를 팔 때 본 범위는 양쪽 {REACH_X:g} mm). 웜 왼끝(웜 가운데에서 왼쪽 {-XL:g} mm)은 웜기어 가운데에서 {left_d:.1f} mm, "
                       f"원뿔이 시작하는 곳(웜 가운데에서 오른쪽 {right_x:g} mm)은 {right_d:.1f} mm 로 이끝 원 {RG_TIP:g} 보다 멀어요"))
     # 8 부품 겹침
     S = statics()
@@ -724,18 +724,18 @@ def check():
             for b in names[i + 1:]:
                 v = vol(mv[a] ^ mv[b])
                 if v > worst:
-                    worst, where = v, f"{ko[a]}↔{ko[b]} {th}°"
+                    worst, where = v, f"{ko[a]}와 {ko[b]}, 손잡이 {th}°"
             for nm, s in S.items():
                 v = vol(mv[a] ^ s)
                 if v > worst:
-                    worst, where = v, f"{ko[a]}↔{ko[nm]} {th}°"
+                    worst, where = v, f"{ko[a]}와 {ko[nm]}, 손잡이 {th}°"
     holder = S["bracket"] + S["capL"] + S["capR"]
     for dy in (-0.2, 0.2):                               # 굴대가 홈 안에서 아래·위로 닿을 때까지 밀려도
         for th in (0.0, 120.0, 240.0):
             v = vol(worm_asm(th, dy=dy) ^ holder)
             if v > worst:
-                worst, where = v, f"웜(위아래 {dy:+g})↔받침·덮개 {th:g}°"
-    rows.append(K.row("부품 겹침 0 (웜·손잡이·손잡이 꼬치·웜기어 12 자세, 받침·덮개·꼬치·고리·뒤판·바닥판, 웜이 위아래로 0.2 밀린 자세 포함)", worst < 1e-3, f"가장 큰 겹침 {worst:.4f} mm³ {where}".rstrip()))
+                worst, where = v, f"웜(위아래로 {dy:+g} mm 밀림)과 받침·덮개, 손잡이 {th:g}°"
+    rows.append(K.row("부품 겹침 0 (웜·손잡이·손잡이 꼬치·웜기어를 12곳에서 돌려 보며, 받침·덮개·꼬치·고리·뒤판·바닥판, 웜이 위아래로 0.2 밀린 자세 포함)", worst < 1e-3, f"가장 큰 겹침 {worst:.4f} mm³ {where}".rstrip()))
     # 9 조립 순서: 웜을 위에서 내려 얹기, 덮개 얹기
     pw, pwhere = 0.0, ""
     fixed = dict(gear=gear_asm(0.0), bracket=S["bracket"], skG=S["skG"], ring=S["ring"])
@@ -743,21 +743,21 @@ def check():
         for b, mb in fixed.items():
             v = vol(worm_asm(0.0, dy=dy) ^ mb)
             if v > pw:
-                pw, pwhere = v, f"웜↔{b} {dy:g} mm 위"
+                pw, pwhere = v, f"웜과 {ko[b]}, 웜이 {dy:g} mm 위일 때"
         for sx in (1, -1):
             v = vol(cap_asm(sx).translate((0, dy, 0)) ^ (S["bracket"] + worm_asm(0.0)))
             if v > pw:
-                pw, pwhere = v, f"덮개↔받침·웜 {dy:g} mm 위"
+                pw, pwhere = v, f"덮개와 받침·웜, 덮개가 {dy:g} mm 위일 때"
     rows.append(K.row("조립 순서: 웜을 위에서 똑바로 내려 얹고, 덮개를 위에서 얹을 때 걸리는 곳 없음", pw < 1e-3,
-                      f"20 mm 위부터 제자리까지 10 자리에서 가장 큰 겹침 {pw:.4f} mm³ {pwhere}".rstrip() + ". 나사산이 웜기어 이 사이에 들어가는 자세(손잡이가 위)에서 내려요"))
+                      f"20 mm 위에서 제자리까지 10곳에서 재어 가장 큰 겹침 {pw:.4f} mm³ {pwhere}".rstrip() + ". 나사산이 웜기어 이 사이에 들어가는 자세(손잡이가 위)에서 내려요"))
     # 10 틈
     mv0 = movers(0.0)
     g_arm = mv0["gear"].min_gap(S["bracket"] - cyl_z(XG, YG, PL_T - 0.5, PL_T + BOSS_T + 0.5, BOSS_R + 0.01, 64), 5.0)
     g_crank = min(crank_local().rotate((float(t), 0, 0)).translate((XW, YW, ZW)).min_gap(mv0["gear"], 10.0) for t in range(0, 360, 30))
     g_cap = mv0["worm"].min_gap(S["capR"] + S["capL"], 3.0)
-    gaps = {"웜기어 ↔ 받침(뒤를 받치는 볼록한 고리 밖)": g_arm, "웜 ↔ 덮개": g_cap, "웜 왼끝 ↔ 왼팔": AX_GAP, "웜 원뿔 ↔ 원뿔 자리(축 방향)": AX_GAP,
-            "손잡이 ↔ 오른팔": CR_X0 - ARM_OUT, "웜 뒤 ↔ 받침 판": mv0["worm"].min_gap(K.prism(plate2d(), 0.0, PL_T), 15.0),
-            "손잡이 ↔ 웜기어": g_crank, "웜기어 ↔ 바닥판": YG - RG_TIP - K.BASE_TOP}
+    gaps = {"웜기어와 받침(웜기어 뒤를 받치는 볼록한 고리는 빼고)": g_arm, "웜과 덮개": g_cap, "웜 왼끝과 왼팔": AX_GAP, "웜 원뿔과 원뿔 자리(축 방향)": AX_GAP,
+            "손잡이와 오른팔": CR_X0 - ARM_OUT, "웜 뒤와 받침 판": mv0["worm"].min_gap(K.prism(plate2d(), 0.0, PL_T), 15.0),
+            "손잡이와 웜기어": g_crank, "웜기어와 바닥판": YG - RG_TIP - K.BASE_TOP}
     rows.append(K.row("움직이는 부품과 다른 부품 사이 틈 0.2 mm 이상", min(gaps.values()) >= 0.2 - 1e-6, ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + " mm"))
     # 11 손잡이
     tip_z = ZW + KNOB_R + K.SKEWER_D / 2
@@ -765,7 +765,7 @@ def check():
     rows.append(K.row("손잡이(축에서 18 mm 이상, 맨 옆에서 손이 닿음, 꼬치 끝 60 mm 이내, 어느 각도에서도 안 닿음)",
                       KNOB_R >= 18.0 and tip_z <= 60.0 and back_z > 1.0 and CR_X0 > ARM_OUT and worst < 1e-3,
                       f"손잡이 꼬치 구멍이 웜 축에서 {KNOB_R:g} mm. 손잡이는 오른팔 바깥(팔에서 {CR_X0 - ARM_OUT:g} mm 떨어져 두께 {CR_X1 - CR_X0:g} mm)에서 돌아 다른 부품 밖에 있고 꼬치는 오른쪽으로 {KNOB_LEN - (CR_X1 - KNOB_X0):g} mm 나와요. "
-                      f"앞으로 가장 나왔을 때 꼬치가 뒤판 앞면에서 {tip_z:.1f} mm, 뒤로 가장 갔을 때 손잡이 끝이 뒤판에서 {back_z:g} mm(12 자세 겹침 검사 포함)"))
+                      f"앞으로 가장 나왔을 때 꼬치가 뒤판 앞면에서 {tip_z:.1f} mm, 뒤로 가장 갔을 때 손잡이 끝이 뒤판에서 {back_z:g} mm(12곳 겹침 검사 포함)"))
     # 12 꼬치
     g_front = SK_G - K.BOARD_T
     rows.append(K.row("꼬치 길이(5 mm 단위)·외팔", all(s["len"] % 5 == 0 for s in SKEWERS) and g_front <= 40 and g_front - (RING_Z0 + RING_T) >= 1.0
@@ -776,7 +776,7 @@ def check():
     stack_ok = abs(G_Z0 - (PL_T + BOSS_T)) < 1e-9 and abs(G_ZF - GW / 2 - zc) < 0.05 and abs(RING_Z0 - G_ZF - GAP_RING) < 1e-9
     rows.append(K.row("앞뒤 쌓기: 웜기어 가운데 면 = 웜 축 높이", stack_ok,
                       f"{HOLE_G} 꼬치(뒤판 앞면에서): 받침 판 0~{PL_T:g}, 볼록한 고리 ~{PL_T + BOSS_T:g}, 웜기어 허브 {G_Z0:g}~{G_ZF:g}(이 {G_ZF - GW:g}~{G_ZF:g}, 가운데 {G_ZF - GW / 2:g}), "
-                      f"고리 {RING_Z0:g}~{RING_Z0 + RING_T:g}, 꼬치 끝 {g_front:g}. 받침·덮개 구멍에서 잰 웜 축 {zc:.2f} mm"))
+                      f"멈춤 고리 {RING_Z0:g}~{RING_Z0 + RING_T:g}, 꼬치 끝 {g_front:g}. 받침·덮개 구멍에서 잰 웜 축 {zc:.2f} mm"))
     # 14 살 두께
     walls = {}
     for h in (-GW / 2 + 0.5, 0.0, GW / 2 - 0.5):
@@ -806,7 +806,7 @@ def check():
                       "뽑는 자세에서 그런 곳이 가장 큰 층의 넓이: " + ", ".join(rep) + ". 웜은 아래를 보는 옆면·원뿔이 45°, 받침 홈·덮개 꼬치 구멍은 위가 뾰족한 눈물 모양"))
     # 16 구멍·굴대
     rows.append(K.row("구멍 크기·굴대 틈", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05 and abs(BORE_R - J_R - 0.2) < 1e-9,
-                      f"웜기어 꼬치 구멍 Ø{K.TURN_D:g}(도는 구멍), 받침·덮개·손잡이 꼬치 구멍 Ø{K.FIT_D:g}(꼭 끼움), 웜 굴대 Ø{2 * J_R:g} ↔ 홈 Ø{2 * BORE_R:g}(한쪽 0.2). 꼬치 Ø{K.SKEWER_D:g}"))
+                      f"웜기어 꼬치 구멍 지름 {K.TURN_D:g} mm(도는 구멍), 받침·덮개·손잡이 꼬치 구멍 지름 {K.FIT_D:g} mm(꼭 끼움), 웜 굴대 지름 {2 * J_R:g} mm 와 받침 홈 지름 {2 * BORE_R:g} mm(한쪽 0.2 mm 틈). 꼬치 지름 {K.SKEWER_D:g} mm"))
     # 17 무대 안
     xs = (X_LJ, KNOB_X0 + KNOB_LEN)
     ytop = YW + KNOB_R + PAD_R
@@ -899,7 +899,7 @@ def draw_assembly():
     f.dimension(0, 30, ZW, 30, f"{ZW:g}", off=(0, -6))
     f.dimension(-10, YG, -10, YW, f"{CD:g}", off=(-18, 4))
     f.text(-3, 16, "뒤판", "s")
-    lines = [f"꼬치: {SK_G} mm → {HOLE_G}(웜기어 축), {SK_FIX} mm → {HOLE_FIX}(받침 고정), {SK_CAP} mm × 2 → {HOLE_CAP[0]}·{HOLE_CAP[1]}(덮개), {KNOB_LEN} mm → 손잡이. 멈춤 고리 2 mm 1개.",
+    lines = [f"꼬치: {SK_G} mm 는 {HOLE_G}(웜기어 축), {SK_FIX} mm 는 {HOLE_FIX}(받침 고정), {SK_CAP} mm 2개는 {HOLE_CAP[0]}·{HOLE_CAP[1]}(덮개), {KNOB_LEN} mm 는 손잡이. 멈춤 고리 2 mm 1개.",
              "손잡이를 오른쪽에서 보아 반시계로 한 바퀴 돌리면 웜기어가 시계 방향으로 이 1개(12°)만큼 돌아요. 30바퀴에 한 바퀴(1 : 30).",
              "웜기어를 손으로 돌려도 웜은 돌지 않아요(스스로 잠김). 받침 하나가 두 축(직각)을 함께 잡아 맞물림이 어긋나지 않아요."]
     for i, ln in enumerate(lines):
@@ -919,7 +919,7 @@ def draw_parts():
     f.printed(_front(gear_local()))
     f.path(circ(RG, 192), "none", "#2563eb", 0.8, 1.0, dash="3 2")
     f.dimension(-RG_TIP, -RG_TIP - 6, RG_TIP, -RG_TIP - 6, f"이끝 Ø{2 * RG_TIP:g}", off=(0, 16))
-    f.text(0, RG_TIP + 5, f"이 {NG}개, 모듈 {MOD:g}, 파란 점선 = 피치원 Ø{2 * RG:g}", "s")
+    f.text(0, RG_TIP + 5, f"이 {NG}개, 모듈(이 크기) {MOD:g}, 파란 점선 = 피치원 Ø{2 * RG:g}", "s")
     f.label(1.5, -1.5, 30, -52, f"꼬치 도는 구멍 Ø{K.TURN_D:g}", "start", "s")
     # ── 웜 ──
     f.at(400, 230, 3.0)
@@ -979,9 +979,9 @@ def draw_parts():
     htot = worm_print().bounding_box()[5]
     f.dimension(KNOB_R + PAD_R - 8, 0, KNOB_R + PAD_R - 8, htot, f"{htot:.1f}", off=(18, 4))
     f.text(0, -6, "손잡이 바깥 면이 바닥", "s")
-    rows_ = [f"꼬치 자르기(지름 5 mm 대나무 꼬치): {SK_G} mm × 1({HOLE_G}), {SK_FIX} mm × 1({HOLE_FIX}), {SK_CAP} mm × 2({HOLE_CAP[0]}·{HOLE_CAP[1]}), {KNOB_LEN} mm × 1(손잡이)",
-             "멈춤 고리(공용) 2 mm × 1개(웜기어 앞). 더 살 것: 없음.",
-             "뽑을 부품: 웜(손잡이 한 몸)·웜기어·받침 각 1개, 덮개 2개. 모두 서포트 없이 뽑아요(웜은 세워서, 브림 켜기)."]
+    rows_ = [f"꼬치 자르기(지름 5 mm 대나무 꼬치): {SK_G} mm 1개({HOLE_G}), {SK_FIX} mm 1개({HOLE_FIX}), {SK_CAP} mm 2개({HOLE_CAP[0]}·{HOLE_CAP[1]}), {KNOB_LEN} mm 1개(손잡이)",
+             "멈춤 고리(공용) 2 mm 1개(웜기어 앞). 더 살 것: 없음.",
+             "뽑을 부품: 웜(손잡이 한 몸)·웜기어·받침 각 1개, 덮개 2개. 모두 서포트 없이 뽑아요(웜은 세워서, 브림을 켜요)."]
     for i, ln in enumerate(rows_):
         f.text(30, 846 + 18 * i, ln, "s", "start", px=True)
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품")
@@ -992,12 +992,12 @@ def draw_steps():
     base = box(-68, 5.5, 78, K.BASE_TOP)
     br, gr, ring, wm, kn = fr["bracket"], fr["gear"], fr["ring"], fr["worm"], fr["knob"]
     caps = unary_union([fr["capL"], fr["capR"]])
-    g_stack = [("뒤판", K.BOARD_T, "board"), ("받침 판", PL_T + BOSS_T, "old"), ("웜기어", G_ZF - G_Z0, "new"), ("", GAP_RING, "gap"), ("고리2", RING_T, "ring")]
+    g_stack = [("뒤판", K.BOARD_T, "board"), ("받침 판", PL_T + BOSS_T, "old"), ("웜기어", G_ZF - G_Z0, "new"), ("", GAP_RING, "gap"), ("멈춤 고리", RING_T, "ring")]
     steps = [
         dict(cap=f"받침을 {HOLE_G}·{HOLE_FIX} 에 대고 {SK_FIX} mm 꼬치를 뒤에서 {HOLE_FIX} 로, {SK_G} mm 꼬치를 {HOLE_G} 로 밀어 넣어요.",
              new=[br], old=[base], sk=[HOLE_FIX, HOLE_G],
              stack=[("뒤판", K.BOARD_T, "board"), ("받침 판", PL_T + BOSS_T, "new"), ("앞으로", SK_G - K.BOARD_T - PL_T - BOSS_T, "gap")], stack_title=f"{HOLE_G} 꼬치 옆모습({SK_G} mm)"),
-        dict(cap="웜기어를 꼬치에 끼우고 2 mm 고리를 0.2 mm 띄워 끼워요.",
+        dict(cap="웜기어를 꼬치에 끼우고 2 mm 멈춤 고리를 0.2 mm 띄워 끼워요.",
              new=[gr, ring], old=[base, br], sk_old=[HOLE_FIX, HOLE_G], stack=g_stack, stack_title=f"{HOLE_G} 꼬치 옆모습"),
         dict(cap="웜을 위에서 내려 양 끝 굴대를 두 팔의 반달 홈에 얹어요. 나사산이 웜기어 이 사이로 들어가요.",
              new=[wm], old=[base, br, gr, ring], sk_old=[HOLE_FIX, HOLE_G], arrows=[(-10, YW + 30, -10, YW + 14)]),
@@ -1006,7 +1006,7 @@ def draw_steps():
              stack=[("뒤판", K.BOARD_T, "board"), (f"덮개(꼬치는 속 {SK_CAP - K.BOARD_T:g} mm 까지)", ARM_Z1, "new")], stack_title=f"덮개 꼬치 옆모습({SK_CAP} mm)"),
         dict(cap=f"{KNOB_LEN} mm 꼬치를 손잡이 끝 구멍에 바닥까지 꽂아요.",
              new=[kn], old=[base, br, gr, ring, wm, caps], sk_old=[HOLE_FIX, HOLE_G] + list(HOLE_CAP)),
-        dict(cap="손잡이를 오른쪽에서 보아 반시계로 돌려요. 웜 1바퀴에 웜기어가 시계 방향으로 이 1개만큼 돌아요.",
+        dict(cap="손잡이를 오른쪽에서 보아 반시계로 돌려요. 웜 1바퀴에 웜기어가 시계 방향으로 이 1개(12°)만큼 돌아요.",
              old=[base, br, gr, ring, wm, caps, kn], sk_old=[HOLE_FIX, HOLE_G] + list(HOLE_CAP), spin=[(XG, YG, RG_TIP + 4, 230, 160)]),
     ]
     return K.step_sheet(f"{NO:03d}-steps.svg", f"{NO:03d} {NAME} — 만드는 순서(앞에서 본 모습)", steps,
@@ -1027,15 +1027,15 @@ def steps3d():
         view=dict(az=-35, el=22, zoom=1.6),
         steps=[
             dict(text=f"무대를 세워 둬요. 꼬치를 잘라요: {SK_G} mm 1개, {SK_FIX} mm 1개, {SK_CAP} mm 2개, {KNOB_LEN} mm 1개. 이번에는 나사처럼 생긴 웜이 웜기어를 돌려요.", add=[]),
-            dict(text=f"받침의 넓은 판을 뒤판 앞면에 대고 판 구멍을 {HOLE_G}·{HOLE_FIX} 에 맞춰요. {SK_FIX} mm 꼬치를 뒤에서 {HOLE_FIX} 로 끝까지 넣어요.",
+            dict(text=f"받침의 넓은 판을 뒤판 앞면에 대고 판의 꼬치 구멍을 {HOLE_G}·{HOLE_FIX} 구멍에 맞춰요. {SK_FIX} mm 꼬치를 뒤에서 {HOLE_FIX} 로 끝까지 넣어요.",
                  add=[dict(kind="print", file="031-bracket.stl", solid=bracket_asm()),
                       dict(kind="skewer", len=SK_FIX, at=HOLE_FIX, solid=skewer_fix())]),
             dict(text=f"{SK_G} mm 꼬치를 뒤에서 {HOLE_G} 로 밀어 받침 판을 지나게 해요. 뒤끝은 뒤판 뒷면과 같게 해요. 웜기어의 축이 돼요.",
                  add=[dict(kind="skewer", len=SK_G, at=HOLE_G, solid=skewer_G())]),
-            dict(text="웜기어를 꼬치에 끼워 판의 볼록한 고리에 닿게 해요. 앞에서 2 mm 고리를 끼워 종이 한 장만큼 띄워요.",
+            dict(text="웜기어를 꼬치에 끼워 판에 볼록하게 솟은 둥근 고리 모양에 닿게 해요. 앞에서 2 mm 멈춤 고리를 끼워 종이 한 장만큼 띄워요.",
                  add=[dict(kind="print", file="031-gear.stl", solid=gear_asm(phi_of(th))),
                       dict(kind="ring", t=2, solid=ring_G())]),
-            dict(text="웜을 손잡이가 오른쪽에 오게 들고 위에서 내려, 양 끝 굴대를 두 팔의 반달 홈에 얹어요. 나사산이 웜기어 이 사이로 들어가야 해요(안 들어가면 손잡이를 조금 돌려요).",
+            dict(text="웜을 손잡이가 오른쪽에 오게 들고 위에서 내려, 양 끝의 굴대(웜 양 끝에 달린 가는 막대 부분)를 두 팔의 반달 홈에 얹어요. 나사산이 웜기어 이 사이로 들어가야 해요(안 들어가면 손잡이를 조금 돌려요).",
                  add=[dict(kind="print", file="031-worm.stl", solid=worm_asm(th))]),
             dict(text=f"덮개 두 개를 홈이 아래를 보게 두 팔 위에 얹어요. {SK_CAP} mm 꼬치를 뒤에서 {HOLE_CAP[0]}·{HOLE_CAP[1]} 로 밀어 덮개 속 끝까지 넣어요.",
                  add=[dict(kind="print", file="031-cap.stl", solid=cap_asm(-1)),
@@ -1044,5 +1044,5 @@ def steps3d():
                       dict(kind="skewer", len=SK_CAP, at=HOLE_CAP[1], solid=skewer_cap(1))]),
             dict(text=f"{KNOB_LEN} mm 꼬치를 손잡이 끝 구멍에 바닥까지 꽂아 손잡이로 써요.",
                  add=[dict(kind="skewer", len=KNOB_LEN, solid=knob_skewer(th))]),
-            dict(text="손잡이를 오른쪽에서 보아 반시계로 돌려요. 웜 1바퀴에 웜기어가 시계 방향으로 이 1개만큼 돌아요. 30바퀴 돌려 웜기어가 한 바퀴 도는지 세어 보고, 웜기어를 손으로 돌려 웜이 도는지도 봐요.", add=[]),
+            dict(text="손잡이를 오른쪽에서 보아 반시계로 돌려요. 웜 1바퀴에 웜기어가 시계 방향으로 이 1개(12°)만큼 돌아요. 30바퀴 돌려 웜기어가 한 바퀴 도는지 세어 보고, 웜기어를 손으로 돌려 웜이 도는지도 봐요.", add=[]),
         ])

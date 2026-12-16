@@ -305,12 +305,12 @@ YB_TAN = YS + R1T + R2T                                     # 고무줄이 막 �
 # ═════════════════ 목록 ═════════════════
 PARTS = [
     dict(file="032-wheel-small.stl", label="작은 바퀴(손으로 돌리는 바퀴) + 손잡이 팔(한 몸)", count=1, make=wheel_small,
-         pose="뒷면(팔 반대쪽)을 바닥에 놓고 뽑아요. 받침 필요 없음(홈이 45°)"),
-    dict(file="032-wheel-big.stl", label="큰 바퀴(따라 도는 바퀴, 앞 허브·동전 주머니 셋 달림)", count=1, make=wheel_big,
-         pose="뒷면(허브 반대쪽)을 바닥에 놓고 뽑아요. 받침 필요 없음(홈이 45°). 주머니 바닥이 바퀴살 사이 창 위로 약 18 mm 걸쳐서 첫 층이 조금 처질 수 있어요. 처지면 서포트를 켜서 뽑아요"),
+         pose="뒷면(팔 반대쪽)을 바닥에 놓고 뽑아요. 서포트(출력할 때 허공을 받쳐 주는 가는 기둥)는 필요 없어요(홈 옆면이 45° 기울어 있어요)"),
+    dict(file="032-wheel-big.stl", label="큰 바퀴(따라 도는 바퀴, 앞 허브(바퀴 앞으로 튀어나온 짧은 통)·동전 주머니 셋 달림)", count=1, make=wheel_big,
+         pose="뒷면(허브 반대쪽)을 바닥에 놓고 뽑아요. 서포트는 필요 없어요(홈 옆면이 45° 기울어 있어요). 주머니 바닥이 바퀴살 사이 창 위로 약 18 mm 걸쳐서 첫 층이 조금 처질 수 있어요. 처지면 서포트를 켜서 뽑아요"),
     dict(file="032-spacer-long.stl", label=f"통 {SP_LONG:g} mm(작은 바퀴 축용, 속 빈 통)", count=1, make=spacer_long, pose="서서 뽑아요"),
     dict(file="032-spacer-short.stl", label=f"통 {SP_SHORT:g} mm(큰 바퀴 축용, 속 빈 통)", count=1, make=spacer_short, pose="서서 뽑아요"),
-    dict(file="032-plate.stl", label="받침판(위아래로 긴 홈 + 발 둘)", count=1, make=plate_print, pose="판 앞면이 아래, 발이 위로 서게 뽑아요. 받침 필요 없음"),
+    dict(file="032-plate.stl", label="받침판(위아래로 긴 홈 + 발 둘)", count=1, make=plate_print, pose="판 앞면이 아래, 발이 위로 서게 뽑아요. 서포트 필요 없음"),
 ]
 SKEWERS = [
     dict(len=SK_S_LEN, count=1, use="작은 바퀴 축(뒤판 구멍에 꼭 끼움)", at=[H_S]),
@@ -324,33 +324,34 @@ BUY = [(f"100원 동전 — 큰 바퀴 앞 주머니 셋에 {N_COIN}개씩(눌�
        (f"둥근 고무줄(굵기 {TIRE_D:g} mm 안팎) — 큰 바퀴용, 걸기 전 둘레 약 {band_nat_len(RB2) / 10:.0f} cm", "1개")]
 
 GUIDE = dict(
-    principle="두 바퀴가 닿은 곳에서 바퀴 테를 감은 고무줄끼리 꽉 붙어 있어서(마찰), 작은 바퀴가 돌면 큰 바퀴도 따라 돌아요. "
-              "닿은 곳이 같은 빠르기로 움직이니까 서로 반대로 돌아요. 작은 바퀴(반지름 28 mm)가 큰 바퀴(반지름 48 mm)보다 작아서 "
-              "큰 바퀴가 한 바퀴 돌 동안 작은 바퀴는 약 1.7 바퀴 돌아요(48 ÷ 28). 큰 바퀴는 위에서 자기 무게와 주머니에 넣은 동전 무게로 작은 바퀴를 눌러 줘서 헛돌지 않아요.",
+    principle="두 바퀴가 닿은 곳에서 바퀴 테를 감은 고무줄끼리 꽉 붙어 있어서(이 힘을 마찰이라고 해요), 작은 바퀴가 돌면 큰 바퀴도 따라 돌아요. "
+              "닿은 곳이 같은 빠르기로 움직이니까 서로 반대로 돌아요. "
+              f"작은 바퀴(고무줄까지 반지름 {R1T:g} mm)가 큰 바퀴(고무줄까지 반지름 {R2T:g} mm)보다 작아서 "
+              f"큰 바퀴가 한 바퀴 돌 동안 작은 바퀴는 약 {R2T / R1T:.1f} 바퀴 돌아요({R2T:g} 나누기 {R1T:g}). 큰 바퀴는 위에서 자기 무게와 주머니에 넣은 동전 무게로 작은 바퀴를 눌러 줘서 헛돌지 않아요.",
     steps=[
         f"꼬치를 {SK_S_LEN} mm 1개, {SLIDE_LEN} mm 1개, {MOUNT_LEN} mm 2개, {HANDLE_LEN} mm 1개로 잘라요. 자른 끝은 사포로 다듬어요.",
-        f"받침판 만들기: {SLIDE_LEN} mm 꼬치 뒤끝에서 1 mm 안쪽에 2 mm 고리를 눌러 끼워요. 판을 뒤집어 뒷면이 보이게 들고, 그 꼬치 앞쪽을 긴 홈에 뒤에서 앞으로 끼워요. 고리가 홈에 걸려요.",
+        f"받침판 준비하기: {SLIDE_LEN} mm 꼬치 뒤끝에서 1 mm 안쪽에 2 mm 고리를 눌러 끼워요. 판을 뒤집어 뒷면이 보이게 들고, 그 꼬치 앞쪽을 긴 홈에 뒤에서 앞으로 끼워요. 고리가 홈에 걸려요.",
         f"뒤판 {H_P[0]}·{H_P[1]} 구멍에 {MOUNT_LEN} mm 꼬치를 꼭 끼워요. 받침판 발 구멍 둘을 그 꼬치에 끼우고 앞에서 2 mm 고리를 1개씩 눌러 끼워요.",
         f"뒤판 {H_S} 구멍에 {SK_S_LEN} mm 꼬치를 꼭 끼워요(뒤끝은 뒤판 뒷면과 같게). 통 {SP_LONG:g} mm 를 뒤판 앞면까지 밀어 넣어요.",
         "두 바퀴 테 홈에 고무줄을 한 개씩 늘여 걸어요. 큰 바퀴 것이 더 길어요. 홈 한가운데에 앉아야 하고 꼬이면 안 돼요.",
         f"작은 바퀴를 {H_S} 꼬치에 끼워요. 팔이 앞으로 와요. 2 mm 고리를 팔 앞에 끼워요. 가볍게 돌아야 해요.",
-        f"받침판 홈의 꼬치에 통 {SP_SHORT:g} mm 를 끼우고 큰 바퀴를 끼워요. 앞 허브가 앞으로 와요. 2 mm 고리를 앞 허브 앞에 끼워요. 큰 바퀴는 아래로 내려와 작은 바퀴 위에 얹혀요.",
+        f"받침판 홈의 꼬치에 통 {SP_SHORT:g} mm 를 끼우고 큰 바퀴를 끼워요. 앞 허브(바퀴 앞으로 튀어나온 짧은 통)가 앞으로 와요. 2 mm 고리를 앞 허브 앞에 끼워요. 큰 바퀴는 아래로 내려와 작은 바퀴 위에 얹혀요.",
         f"큰 바퀴 앞의 동그란 주머니 셋에 100원 동전을 {N_COIN}개씩 넣어요. 세 주머니에 똑같이 넣어야 바퀴가 한쪽으로 기울지 않아요.",
         f"{HANDLE_LEN} mm 손잡이 꼬치를 작은 바퀴 팔 끝 구멍에 앞에서 꽂아요. 손잡이를 돌리면 큰 바퀴가 반대로 돌아요. 큰 바퀴를 손으로 살짝 들었다 놓아 봐요. 제 무게로 다시 내려앉아요. 헛돌면 주머니마다 동전을 1개씩 더 넣어요({N_COIN_MAX}개까지).",
     ],
     ask=["작은 바퀴를 열 바퀴 돌리면 큰 바퀴는 몇 바퀴 돌까요? 작은 바퀴와 큰 바퀴는 같은 방향으로 돌까요, 반대로 돌까요?",
          "큰 바퀴를 손으로 살짝 들고 돌리면 어떻게 될까요? 동전을 빼서 눌러 주는 힘이 약해지거나 고무줄을 빼면 어떻게 될까요?"],
     simplify=[
-        "3D 모델은 작은 바퀴(35 mm)와 큰 바퀴(60 mm)가 옆으로 나란히 닿아요. 여기서는 0.8 배로 줄여(28 mm·48 mm, 지름 비 7 : 12 그대로) 위아래로 놓았어요. "
+        "3D 모델은 작은 바퀴(반지름 35 mm)와 큰 바퀴(반지름 60 mm)가 옆으로 나란히 닿아요. 여기서는 0.8 배로 줄여(반지름 28 mm·48 mm, 크기 비 7 : 12 그대로) 위아래로 놓았어요. "
         f"큰 바퀴가 위에서 제 무게로 눌러 줘요. 바퀴만으로는 누르는 힘이 약해서(바퀴 무게 약 30 g) 큰 바퀴 앞에 100원 동전 주머니 셋을 한 몸으로 달았어요(3D 모델에는 없어요). 동전 {len(POCKET_DEG) * N_COIN}개를 넣으면 누르는 힘이 두 배 넘게 늘어요.",
-        f"작은 바퀴 축은 {H_S}(0, 40)이고 큰 바퀴 축은 받침판 홈을 따라 위아래로 {SLOT_LO:g}~{SLOT_HI:g} mm 사이를 움직여요(3D 모델의 중심 거리 95 mm 는 줄여서 76 mm 가 돼요).",
-        "큰 바퀴 축은 뒤판 구멍 격자에 안 맞는 높이라서 23번처럼 꼬치 둘로 뒤판에 거는 받침판의 긴 홈에 끼웠어요. 홈이 위아래라서 큰 바퀴의 무게가 곧바로 눌러 주는 힘이 돼요.",
+        f"작은 바퀴 축은 {H_S} 구멍에 있고, 큰 바퀴 축은 받침판 홈을 따라 위아래로 {SLOT_HI - SLOT_LO:g} mm 움직여요(두 바퀴 중심 사이 거리는 3D 모델의 {MODEL_C:g} mm 에서 줄어 {R1T + R2T:g} mm 가 돼요).",
+        "큰 바퀴 축은 뒤판 구멍 격자에 안 맞는 높이라서, 꼬치 둘로 뒤판에 거는 받침판의 긴 홈에 끼웠어요. 홈이 위아래라서 큰 바퀴의 무게가 곧바로 눌러 주는 힘이 돼요.",
         "3D 모델의 타이어(바퀴 둘레의 고무)는 바퀴 테 홈에 감은 둥근 고무줄로 만들었어요. 고무줄이 테 밖으로 1 mm 나와서 두 고무줄끼리 닿아요.",
         "손으로 돌릴 손잡이 팔(작은 바퀴 앞에 한 몸)과 손잡이 꼬치는 모델에 없어요. 모델의 돌림 화살표와 이름표 대신 손잡이로 돌려요.",
         "모델의 바퀴는 꼬치(축)에 끼어 같이 돌아요. 여기서는 꼬치가 멈춰 있고 바퀴가 그 둘레를 돌아요(바퀴 구멍이 꼬치보다 한쪽 0.2 mm 헐거워요). 바퀴 안쪽은 재료를 아끼려고 창을 뚫었어요.",
     ],
-    note="바퀴는 뒷면을 바닥에 놓고 서서 뽑아요(홈이 45°라 받침이 필요 없어요). 받침판은 앞면을 바닥에 놓고 발이 위로 오게 뽑아요. "
-         "채움은 20% 이상, 벽은 3겹 이상. 큰 바퀴가 무거울수록 잘 눌려요. 동전 주머니는 세 곳이 같은 무게여야 해요. 헛돌면 고무줄 바깥을 알코올 솜으로 닦아 기름기를 없애요. "
+    note="바퀴는 뒷면을 바닥에 놓고 서서 뽑아요(홈 옆면이 45° 기울어 서포트가 필요 없어요). 받침판은 앞면을 바닥에 놓고 발이 위로 오게 뽑아요. "
+         "속을 채우는 비율(채움)은 20% 이상, 바깥 벽은 3겹 이상으로 해요. 큰 바퀴가 무거울수록 잘 눌려요. 동전 주머니는 세 곳이 같은 무게여야 해요. 헛돌면 고무줄 바깥을 알코올 솜으로 닦아 기름기를 없애요. "
          "꼬치 구멍이 너무 꽉 끼거나 헐거우면 시험 조각으로 고른 값을 쓰세요. 바퀴를 한 바퀴 돌려 보아 고무줄이 홈에서 벗어나지 않는지 봐요.",
 )
 
@@ -534,7 +535,7 @@ def draw_assembly():
     base = oy + 30
     f.text(20, base, "주황 빗금 = 출력 부품, 빨간 띠 = 고무줄(타이어), 갈색 = 꼬치, 파란 글자 = 꽂는 구멍 이름. 큰 바퀴는 제 무게와 동전 무게로 작은 바퀴 위에 내려앉아 눌러 줘요.", "s", "start", px=True)
     f.text(20, base + 18, f"꼬치: {H_S} 에 {SK_S_LEN} mm(작은 바퀴 축), {H_P[0]}·{H_P[1]} 에 {MOUNT_LEN} mm 둘(받침판), 받침판 홈에 {SLIDE_LEN} mm(큰 바퀴 축), 손잡이 {HANDLE_LEN} mm. 얇은 고리 5개, 고무줄 2개, 100원 동전 {len(POCKET_DEG) * N_COIN}개.", "s", "start", px=True)
-    f.text(20, base + 36, f"지름 비 {R1T:g} : {R2T:g} = 7 : 12 → 큰 바퀴가 한 바퀴 돌 때 작은 바퀴는 {R2T / R1T:.2f} 바퀴 돌아요. 두 바퀴는 서로 반대로 돌아요.", "s", "start", px=True)
+    f.text(20, base + 36, f"반지름 비 {R1T:g} : {R2T:g} = 7 : 12 라서 큰 바퀴가 한 바퀴 돌 때 작은 바퀴는 {R2T / R1T:.2f} 바퀴 돌아요. 두 바퀴는 서로 반대로 돌아요.", "s", "start", px=True)
     f.h = base + 56
     return f.save(f"{NO:03d}-assembly.svg", f"{NO:03d} {NAME} 조립 그림")
 
@@ -588,8 +589,8 @@ def draw_parts():
     f.dimension(-W / 2 - 0.4, 0, -W / 2 - 0.4, DEPTH, f"깊이 {DEPTH:g}", (-20, 0))
     f.dimension(-GW / 2, -1.7, GW / 2, -1.7, f"바닥 {GW:g}", (0, 12))
     f.dimension(-GW / 2 - DEPTH, DEPTH + 1.6, GW / 2 + DEPTH, DEPTH + 1.6, f"입구 {GW + 2 * DEPTH:g}", (0, -8))
-    f.text(130, Y3 + 230, f"고무줄 Ø{TIRE_D:g} 이 테 밖으로 {protrusion(TIRE_D):g} mm 나와요", "s", px=True)
-    f.text(130, Y3 + 248, f"홈 옆 날 {LIP:g} mm, 홈 옆면 45°라 받침 없이 뽑혀요", "s", px=True)
+    f.text(130, Y3 + 230, f"고무줄 지름 {TIRE_D:g} mm 가 테 밖으로 {protrusion(TIRE_D):g} mm 나와요", "s", px=True)
+    f.text(130, Y3 + 248, f"홈 옆 날 {LIP:g} mm, 홈 옆면이 45° 라 서포트 없이 뽑혀요", "s", px=True)
     # 받침판
     f.at(430, Y3 + 130, 3.0)
     cy = (PLATE["y0"] + PLATE["y1"]) / 2
@@ -614,13 +615,13 @@ def draw_parts():
     f.text(x0, y0, "꼬치 자르기 표 (지름 5 mm 대나무 꼬치, 5 mm 단위)", "h", "start", px=True)
     for i, sk in enumerate(SKEWERS):
         yy = y0 + 26 + 20 * i
-        f.text(x0 + 8, yy, f"{sk['len']} mm × {sk['count']}개" + (f"  → {', '.join(sk['at'])}" if sk["at"] else "") + f"   {sk['use']}", "t", "start", px=True)
+        f.text(x0 + 8, yy, f"{sk['len']} mm {sk['count']}개" + (f"  (구멍 {', '.join(sk['at'])})" if sk["at"] else "") + f"   {sk['use']}", "t", "start", px=True)
     yy = y0 + 26 + 20 * len(SKEWERS) + 8
-    f.text(x0, yy, f"멈춤 고리(공용) 얇은 것 2 mm: {RINGS[2]}개(받침판 2 + 작은 바퀴 앞 1 + 큰 바퀴 뒤·앞 2). 두꺼운 것 {RINGS[4]}개.", "t", "start", px=True)
+    f.text(x0, yy, f"멈춤 고리(공용) 얇은 것 2 mm: {RINGS[2]}개(걸이 꼬치 앞 2, 미끄럼 꼬치 뒤 1, 작은 바퀴 앞 1, 큰 바퀴 앞 1). 두꺼운 것 {RINGS[4]}개.", "t", "start", px=True)
     f.text(x0, yy + 22, f"고무줄: 굵기 {TIRE_D:g} mm 둥근 것 2개 — 작은 바퀴용(걸기 전 둘레 약 {band_nat_len(RB1) / 10:.0f} cm), 큰 바퀴용(약 {band_nat_len(RB2) / 10:.0f} cm).", "t", "start", px=True)
     f.text(x0, yy + 44, f"100원 동전 {len(POCKET_DEG) * N_COIN}개: 큰 바퀴 앞 주머니 셋에 {N_COIN}개씩(눌러 주는 무게).", "t", "start", px=True)
     yy += 22
-    f.text(x0, yy + 44, f"모두 256 mm 출력판 안에 들어가요(가장 큰 것 지름 {2 * RO2:g} mm).", "s", "start", px=True)
+    f.text(x0, yy + 44, f"모두 256 mm 출력판 안에 들어가요(가장 큰 것 지름 {2 * RO2:g} mm). 그림의 Ø 는 지름 표시예요.", "s", "start", px=True)
     f.h = yy + 70
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품 그림")
 
@@ -641,7 +642,7 @@ def draw_steps():
     ax_a = [("뒤판", K.BOARD_T, "board"), ("틈(고리 2)", FOOT, "gap"), ("판 4", PL_Z1 - PL_Z0, "new")]
     steps = [
         dict(cap=f"{H_P[0]}·{H_P[1]} 에 {MOUNT_LEN} mm 꼬치를 꽂고 받침판을 끼운 뒤, 앞에서 2 mm 고리 2개로 눌러요. 홈에는 {SLIDE_LEN} mm 꼬치(뒤에 고리)를 먼저 끼워 둬요.",
-             new=[plate] + [slider_sk], old=[base], sk=H_P, stack=ax_a, stack_title="받침판 옆모습(왼쪽 뒤판 → 오른쪽 앞)"),
+             new=[plate] + [slider_sk], old=[base], sk=H_P, stack=ax_a, stack_title="받침판 옆모습(왼쪽이 뒤판, 오른쪽이 앞)"),
         dict(cap=f"{H_S} 에 {SK_S_LEN} mm 꼬치를 꼭 끼우고, 통 {SP_LONG:g} mm 를 뒤판 앞면까지 밀어 넣어요.",
              new=[spx], old=[base, plate, slider_sk] + rings_p, sk=[H_S], sk_old=H_P,
              stack=[("뒤판", K.BOARD_T, "board"), (f"통 {SP_LONG:g}", SP_LONG, "new"), ("틈", 0.5, "gap")], stack_title="작은 바퀴 축 옆모습"),
@@ -657,7 +658,7 @@ def draw_steps():
              stack=[("판", PL_Z1 - PL_Z0, "old"), ("", 0.5, "gap"), (f"통 {SP_SHORT:g}", SP_SHORT, "new"), ("", 0.5, "gap"), (f"바퀴 {W:g}", W, "new"), (f"허브 {BOSS_T:g}", BOSS_T, "new"), ("", 0.5, "gap"), ("고리 2", 2, "ring")], stack_title="큰 바퀴 축 옆모습"),
         dict(cap=f"큰 바퀴 앞의 동그란 주머니 셋에 100원 동전을 {N_COIN}개씩 넣어요. 셋 모두 똑같이 넣어요.",
              new=[cn], old=[base, plate, sm, bg, spx, spl] + rings_p + tires, sk_old=H_P + [H_S],
-             stack=[("바퀴", W, "old"), (f"바닥 {POCKET_FLOOR:g}", POCKET_FLOOR, "new"), (f"동전 {N_COIN} × {COIN_T:g}", N_COIN * COIN_T, "ring"), ("", POCKET_DEPTH - N_COIN * COIN_T, "gap")], stack_title="동전 주머니 옆모습(가운데를 자른 모습)", rod=False),
+             stack=[("바퀴", W, "old"), (f"바닥 {POCKET_FLOOR:g}", POCKET_FLOOR, "new"), (f"동전 {N_COIN}개", N_COIN * COIN_T, "ring"), ("", POCKET_DEPTH - N_COIN * COIN_T, "gap")], stack_title="동전 주머니 옆모습(가운데를 자른 모습)", rod=False),
         dict(cap=f"{HANDLE_LEN} mm 손잡이 꼬치를 작은 바퀴 팔 끝 구멍에 앞에서 꽂아요.",
              new=[hc], old=[base, plate, sm, bg, cn, spx, spl] + rings_p + tires, sk_old=H_P + [H_S],
              stack=[("바퀴+팔", Z_FRONT0 - Z0, "old"), (f"손잡이 꼬치 앞으로 {HANDLE_Z0 + HANDLE_LEN - Z_FRONT0:g}", HANDLE_Z0 + HANDLE_LEN - Z_FRONT0, "new")], stack_title="손잡이 꼬치 옆모습", rod=False),
@@ -681,8 +682,8 @@ def check():
     # 1 자리
     names_ok = all(K.name_of(*K.hole(h)) == h for h in [H_S] + H_P)
     rows.append(K.row("꼬치 자리가 뒤판 구멍 위(큰 바퀴 축은 받침판 홈)", names_ok and abs(SLOT_X - XS) < 1e-9,
-                      f"작은 바퀴 축 {H_S}({XS:g}, {YS:g}), 받침판 꼬치 {H_P[0]}({POSTS[0][0]:g}, {POSTS[0][1]:g})·{H_P[1]}({POSTS[1][0]:g}, {POSTS[1][1]:g}), "
-                      f"큰 바퀴 축 홈 가로 {SLOT_X:g}, 높이 {SLOT_LO:g}~{SLOT_HI:g}"))
+                      f"작은 바퀴 축은 {H_S}, 받침판을 거는 꼬치는 {H_P[0]}·{H_P[1]} 구멍이에요. "
+                      f"큰 바퀴 축 홈은 작은 바퀴 축과 같은 세로 줄 위에 있고, 위아래로 {SLOT_HI - SLOT_LO:g} mm 움직여요"))
     # 2 지름 비·속도 비
     ratios = [(RB1 + d) / (RB2 + d) for d in (D_RANGE[0], TIRE_D, D_RANGE[1])]
     sim = []
@@ -690,31 +691,31 @@ def check():
         arc1 = math.radians(th) * R1T
         sim.append(-(arc1 / R2T) / math.radians(th))
     ok_ratio = abs(R1T / R2T - 7.0 / 12.0) < 1e-9 and abs(R1T / R2T - MODEL_RATIO) < 1e-9 and max(abs(r - MODEL_RATIO) for r in ratios) / MODEL_RATIO < 0.01
-    rows.append(K.row("속도 비 = 지름 비 7 : 12, 방향 반대(모델 −0.7/1.2)", ok_ratio and all(abs(r + R1T / R2T) < 1e-9 for r in sim),
-                      f"작은 : 큰 = {R1T:g} : {R2T:g} = {R1T / R2T:.4f}(모델 {MODEL_RATIO:.4f}). 큰 바퀴가 한 바퀴 돌 때 작은 바퀴 {R2T / R1T:.3f} 바퀴. "
-                      f"고무줄 굵기 {D_RANGE[0]:g}~{D_RANGE[1]:g} mm 로 바뀌어도 비 {min(ratios):.4f}~{max(ratios):.4f}(±1% 안)"))
+    rows.append(K.row("속도 비 = 반지름 비 7 : 12, 방향 반대(3D 모델의 0.7 : 1.2 와 같음)", ok_ratio and all(abs(r + R1T / R2T) < 1e-9 for r in sim),
+                      f"작은 바퀴 : 큰 바퀴 반지름 = {R1T:g} : {R2T:g}, 나눈 값 {R1T / R2T:.4f}(3D 모델 {MODEL_RATIO:.4f}). 큰 바퀴가 한 바퀴 돌 때 작은 바퀴는 {R2T / R1T:.3f} 바퀴 돌아요. "
+                      f"고무줄 굵기 {D_RANGE[0]:g}~{D_RANGE[1]:g} mm 로 바뀌어도 비는 {min(ratios):.4f}~{max(ratios):.4f}(차이 1% 이내)"))
     # 3 타이어가 테 밖으로 나온 양
     pr = [protrusion(d) for d in D_RANGE]
     lip_gap = C_REST - RO1 - RO2
     lip_gap_min = (RB1 + D_RANGE[0] + RB2 + D_RANGE[0]) - SQUEEZE - RO1 - RO2
     rows.append(K.row("고무줄(타이어)이 테 밖으로 나온 양", min(pr) >= 0.4 and lip_gap_min >= 0.4 and abs(protrusion(TIRE_D) - 1.0) < 1e-9,
-                      f"굵기 {TIRE_D:g} mm 면 테(Ø{2 * RO1:g}·Ø{2 * RO2:g}) 밖으로 {protrusion(TIRE_D):g} mm, 굵기 {D_RANGE[0]:g}~{D_RANGE[1]:g} mm 면 {pr[0]:g}~{pr[1]:g} mm. "
+                      f"굵기 {TIRE_D:g} mm 면 테(지름 {2 * RO1:g} mm·{2 * RO2:g} mm) 밖으로 {protrusion(TIRE_D):g} mm, 굵기 {D_RANGE[0]:g}~{D_RANGE[1]:g} mm 면 {pr[0]:g}~{pr[1]:g} mm. "
                       f"맞닿을 때 두 테 날 사이 {lip_gap:.2f} mm(가장 가는 고무줄이면 {lip_gap_min:.2f} mm) 남아 테끼리 안 닿고 고무줄만 닿아요"))
     # 4 누르는 힘
     w_wheel_only = (slider_mass() - coins_g()) * G_ACC
     rows.append(K.row("큰 바퀴가 제 무게와 동전 무게로 눌러 줌(홈 마찰을 이김)", N_PRESS >= 0.6 and N_PRESS >= 1.5 * w_wheel_only and F_SLOT <= 0.25 * W_BIG,
-                      f"큰 바퀴와 함께 오르내리는 것 {slider_mass():.0f} g(동전 {coins_g():.0f} g 포함) = {W_BIG:.2f} N(N 은 힘의 단위 뉴턴, 바퀴만이면 {w_wheel_only:.2f}), "
-                      f"홈·고리가 붙잡는 미끄러짐 마찰 {F_SLOT:.3f} N(마찰이 큰 쪽으로 잡음) → 누르는 힘 {N_PRESS:.2f} N. "
+                      f"큰 바퀴와 함께 오르내리는 것은 {slider_mass():.0f} g(동전 {coins_g():.0f} g 포함) = {W_BIG:.2f} N(N 은 힘의 단위 뉴턴, 바퀴만이면 {w_wheel_only:.2f} N), "
+                      f"홈·고리가 붙잡는 미끄러짐 마찰 {F_SLOT:.3f} N(마찰이 큰 쪽으로 잡음). 그래서 누르는 힘은 {N_PRESS:.2f} N 이에요. "
                       f"두 고무줄이 {SQUEEZE:.2f} mm 눌려 쉬는 자리 중심 거리 {C_REST:.2f} mm(고무줄 안 눌릴 때 {R1T + R2T:g})"))
     # 5 헛돌지 않음
     rows.append(K.row("고무줄 접촉이 헛돌지 않음", FT_MAX >= 5.0 * FT_NEED,
                       f"큰 바퀴를 돌리는 데 드는 테두리 힘 {FT_NEED:.3f} N(꼬치 구멍의 미끄러짐 마찰 {MU_BORE}, 크게 잡음), 고무줄끼리 마찰 {MU_TIRE} 로 작게 잡아도 "
-                      f"끌어 줄 수 있는 힘 {FT_MAX:.2f} N → {FT_MAX / FT_NEED:.0f} 배 여유. 이 힘이 모자라면 주머니에 동전을 더 넣어요"))
+                      f"끌어 줄 수 있는 힘 {FT_MAX:.2f} N 이라서 {FT_MAX / FT_NEED:.0f}배 여유가 있어요. 이 힘이 모자라면 주머니에 동전을 더 넣어요"))
     # 고무줄이 홈에서 안 미끄러짐
     stretch_t = EA_BAND * BAND_STRETCH
     cap_g = stretch_t * (math.exp(MU_GROOVE * math.pi) - 1.0)    # 반 바퀴(180°)만 감겨 있어도 버티는 힘
     rows.append(K.row("고무줄이 홈에서 안 미끄러지고 안 빠짐", cap_g >= 5.0 * FT_NEED and GW >= max(D_RANGE) - 0.5 and DEPTH >= 2.0 and LIP >= 2.0,
-                      f"걸 때 {BAND_STRETCH * 100:.0f}% 늘이면 장력 약 {stretch_t:.1f} N → 홈에서 {cap_g:.1f} N 까지 버텨요(필요 {FT_NEED:.3f} N). "
+                      f"걸 때 {BAND_STRETCH * 100:.0f}% 늘이면 당기는 힘이 약 {stretch_t:.1f} N 이고, 홈에서 {cap_g:.1f} N 까지 버텨요(필요 {FT_NEED:.3f} N). "
                       f"홈 깊이 {DEPTH:g} mm, 날 {LIP:g} mm, 입구 {GW + 2 * DEPTH:g} mm. 걸기 전 둘레 작은 {band_nat_len(RB1):.0f} mm·큰 {band_nat_len(RB2):.0f} mm"))
     # 6 받침판 홈 범위
     y_hi = YS + RB1 + D_RANGE[1] + RB2 + D_RANGE[1]
@@ -723,14 +724,14 @@ def check():
     m_lo, m_hi = y_lo - SLOT_LO, SLOT_HI - y_hi
     plate_top = PLATE["y1"] + PLATE_HW
     rows.append(K.row("접촉 자리가 받침판 홈 안(양쪽 여유)", m_lo >= 3.0 and m_hi >= 6.0 and SLOT_LO <= y_lip - 0.5,
-                      f"고무줄 굵기 {D_RANGE[0]:g}~{D_RANGE[1]:g} mm 일 때 큰 바퀴 축 높이 {y_lo:.1f}~{y_hi:.1f}(홈 {SLOT_LO:g}~{SLOT_HI:g}), 아래 여유 {m_lo:.1f}·위 여유 {m_hi:.1f} mm. "
-                      f"고무줄이 없으면 테끼리 {y_lip:g} 에서 닿으므로 홈 아래({SLOT_LO:g})보다 위"))
+                      f"고무줄 굵기 {D_RANGE[0]:g}~{D_RANGE[1]:g} mm 일 때 큰 바퀴 축은 홈 아래 끝에서 {m_lo:.1f} mm 위~홈 위 끝에서 {m_hi:.1f} mm 아래 사이에 와요(아래 여유 {m_lo:.1f} mm, 위 여유 {m_hi:.1f} mm). "
+                      f"고무줄이 없으면 테끼리 닿는 자리도 홈 아래 끝보다 {y_lip - SLOT_LO:.1f} mm 위예요"))
     slot_wall = PLATE_HW - K.TURN_D / 2
     top_gap = (SLOT_LO - K.TURN_D / 2) - (PLATE["y0"] + K.FIT_D / 2)
     top_gap2 = (PLATE["y1"] - K.FIT_D / 2) - (SLOT_HI + K.TURN_D / 2)
     ring_ok = K.RING_OD > K.TURN_D + 2.0
     rows.append(K.row("받침판 홈과 뒤 고리", ring_ok and slot_wall >= 2.0 and min(top_gap, top_gap2) >= 2.0 and K.min_wall(plate_plan()) >= 2.0,
-                      f"홈 폭 {K.TURN_D:g}(꼬치 {K.SKEWER_D:g}), 고리·통 바깥 Ø{K.RING_OD:g} 이 홈보다 넓어 빠지지 않아요. 홈 옆 살 {slot_wall:.1f} mm, 홈 끝~걸이 구멍 {min(top_gap, top_gap2):.1f} mm, 판 평면 살 {K.min_wall(plate_plan()):.1f} mm"))
+                      f"홈 폭 {K.TURN_D:g} mm(꼬치 {K.SKEWER_D:g} mm), 고리·통 바깥지름 {K.RING_OD:g} mm 가 홈보다 넓어 빠지지 않아요. 홈 옆 살 {slot_wall:.1f} mm, 홈 끝~걸이 구멍 {min(top_gap, top_gap2):.1f} mm, 판 평면 살 {K.min_wall(plate_plan()):.1f} mm"))
     # 7 앞뒤(z) 쌓기
     stack_s = [(0.0, SP_LONG), (Z0, Z1), (Z1, Z_FRONT0), Z_RING_F]
     stack_b = [Z_RING_B, (PL_Z0, PL_Z1), (SP_SHORT_Z0, SP_SHORT_Z1), (Z0, Z1), (Z1, Z1 + BOSS_T), Z_RING_F]
@@ -741,10 +742,10 @@ def check():
     tip_s, tip_b = SK_BACK + SK_S_LEN, SLIDE_Z0 + SLIDE_LEN
     rows.append(K.row("앞뒤 쌓기(두 바퀴가 같은 면)·고리 앞 여유", ord_ok and Z_MOUNT_TIP <= Z0 - 0.4
                       and tip_s - Z_RING_F[1] >= 1.0 and tip_b - Z_RING_F[1] >= 1.0 and Z_MOUNT_RING[1] < Z_MOUNT_TIP and SP_SHORT_Z0 - PL_Z1 >= 0.3 and Z0 - SP_LONG >= 0.3,
-                      f"두 바퀴 모두 z {Z0:g}~{Z1:g}(고무줄 면 {ZC:g}). 받침판 {PL_Z0:g}~{PL_Z1:g}, 걸이 꼬치 앞끝 {Z_MOUNT_TIP:g}(바퀴 뒷면 {Z0:g} 보다 {Z0 - Z_MOUNT_TIP:.1f} 뒤), "
-                      f"팔·앞 허브 {Z1:g}~{Z_FRONT0:g}, 앞 고리 {Z_RING_F[0]:g}~{Z_RING_F[1]:g}, 꼬치 앞끝 {tip_s:g}(작은)·{tip_b:g}(큰)로 고리 앞 {tip_s - Z_RING_F[1]:.0f}·{tip_b - Z_RING_F[1]:.0f} mm"))
-    gaps = dict(통_바퀴=Z0 - SP_LONG, 짧은통_받침판=SP_SHORT_Z0 - PL_Z1, 짧은통_바퀴=Z0 - SP_SHORT_Z1, 앞고리_팔=Z_RING_F[0] - Z_FRONT0)
-    rows.append(K.row("바퀴·통·고리 사이 0.3 mm 이상(안 붙어 가볍게 돎)", min(gaps.values()) >= 0.3, ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + " mm"))
+                      f"뒤판 앞면에서 앞으로 잰 거리로, 두 바퀴 모두 {Z0:g}~{Z1:g} mm(고무줄이 앉는 면 {ZC:g} mm). 받침판 {PL_Z0:g}~{PL_Z1:g}, 걸이 꼬치 앞끝 {Z_MOUNT_TIP:g}(바퀴 뒷면보다 {Z0 - Z_MOUNT_TIP:.1f} mm 뒤), "
+                      f"팔·앞 허브 {Z1:g}~{Z_FRONT0:g}, 앞 고리 {Z_RING_F[0]:g}~{Z_RING_F[1]:g}, 꼬치 앞끝 {tip_s:g}(작은 바퀴 축)·{tip_b:g}(큰 바퀴 축)라서 고리 앞으로 {tip_s - Z_RING_F[1]:.0f} mm·{tip_b - Z_RING_F[1]:.0f} mm 나와요"))
+    gaps = {"긴 통과 바퀴": Z0 - SP_LONG, "짧은 통과 받침판": SP_SHORT_Z0 - PL_Z1, "짧은 통과 바퀴": Z0 - SP_SHORT_Z1, "앞 고리와 팔": Z_RING_F[0] - Z_FRONT0}
+    rows.append(K.row("바퀴·통·고리 사이 0.3 mm 이상(안 붙어 가볍게 돎)", min(gaps.values()) >= 0.3, ", ".join(f"{k} {v:.1f} mm" for k, v in gaps.items())))
     # 동전 주머니
     pc_ = pocket_centers()
     cx_sum, cy_sum = sum(c[0] for c in pc_), sum(c[1] for c in pc_)
@@ -752,20 +753,20 @@ def check():
     s3 = N_COIN_MAX * COIN_T
     rows.append(K.row("동전 주머니: 동전이 쏙 들어가고 안 쏟아지며, 셋이 균형", POCKET_IN * 2 - COIN_D >= 0.8 and POCKET_IN * 2 - COIN_D <= 1.4 and POCKET_DEPTH >= s3 + 0.4
                       and abs(cx_sum) < 1e-9 and abs(cy_sum) < 1e-9 and POCKET_R + POCKET_OUT <= RB2 - 2.0 and POCKET_R - POCKET_OUT >= BOSS_R + 4.0 and POCKET_WALL >= 2.0 and POCKET_FLOOR >= 2.0,
-                      f"주머니 안지름 {2 * POCKET_IN:g} mm 에 동전 Ø{COIN_D:g}(여유 {2 * POCKET_IN - COIN_D:.1f}), 벽 높이 {POCKET_DEPTH:g} mm 에 동전 {N_COIN}개({s_stack:.2f}) 쌓음, {N_COIN_MAX}개({s3:.2f})까지 담김. "
-                      f"주머니 {len(POCKET_DEG)}개를 {360 // len(POCKET_DEG)}° 씩 벌려 놓아 무게 중심이 바퀴 가운데(어긋남 {math.hypot(cx_sum, cy_sum):.1e} mm). 가장 먼 가장자리 {POCKET_R + POCKET_OUT:.1f} mm < 홈 바닥 {RB2:g}, 앞 허브와 {POCKET_R - POCKET_OUT - BOSS_R:.1f} mm 떨어짐"))
+                      f"주머니 안지름 {2 * POCKET_IN:g} mm 에 동전 지름 {COIN_D:g} mm(여유 {2 * POCKET_IN - COIN_D:.1f}), 벽 높이 {POCKET_DEPTH:g} mm 에 동전 {N_COIN}개({s_stack:.2f}) 쌓음, {N_COIN_MAX}개({s3:.2f})까지 담김. "
+                      f"주머니 {len(POCKET_DEG)}개를 {360 // len(POCKET_DEG)}° 씩 벌려 놓아 무게 중심이 바퀴 가운데에 와요(어긋남 {math.hypot(cx_sum, cy_sum):.3f} mm). 가장 먼 가장자리는 가운데에서 {POCKET_R + POCKET_OUT:.1f} mm 로 홈 바닥 반지름 {RB2:g} mm 안쪽이고, 앞 허브와 {POCKET_R - POCKET_OUT - BOSS_R:.1f} mm 떨어짐"))
     # 8 손잡이
     reach = ARM_L + K.SKEWER_D / 2
     clear = YB_REST - RO2 - (YS + reach)
     arm_top = YS + ARM_L + PAD_R
     rows.append(K.row("손잡이 꼬치 구멍이 축에서 18 mm 이상, 팔은 바퀴보다 앞, 한 바퀴 돌아도 큰 바퀴·판에 안 닿음",
                       ARM_L >= 18 and Z1 <= Z_FRONT0 - ARM_T + 1e-9 and HANDLE_Z0 + HANDLE_LEN <= 60 and clear > 3.0 and arm_top <= YS + RO1 - 0.5,
-                      f"축에서 {ARM_L:g} mm, 팔 z {Z1:g}~{Z_FRONT0:g}(바퀴 앞), 손잡이 앞끝 z {HANDLE_Z0 + HANDLE_LEN:g}(60 이내), 손잡이 돌림 반지름 {reach:.1f}, "
-                      f"큰 바퀴 가장자리까지 여유 {clear:.1f} mm, 팔 끝 {arm_top - YS:.1f} < 작은 바퀴 반지름 {RO1:g}"))
+                      f"축에서 {ARM_L:g} mm, 팔은 뒤판 앞면에서 앞으로 {Z1:g}~{Z_FRONT0:g} mm(바퀴보다 앞), 손잡이 앞끝 {HANDLE_Z0 + HANDLE_LEN:g} mm(60 mm 이내), 손잡이 끝이 도는 원의 반지름 {reach:.1f} mm, "
+                      f"큰 바퀴 가장자리까지 여유 {clear:.1f} mm, 팔 끝은 축에서 {arm_top - YS:.1f} mm 로 작은 바퀴 반지름 {RO1:g} mm 안쪽"))
     # 9 꼬치 길이·외팔
     lens_ok = all(s["len"] % 5 == 0 for s in SKEWERS)
     rows.append(K.row("꼬치 길이 5 mm 단위·외팔 60 mm 이내(40 이하 권장)", lens_ok and max(tip_s, tip_b, HANDLE_Z0 + HANDLE_LEN) <= 60 and max(tip_s, tip_b) <= 40,
-                      f"작은 바퀴 축 {SK_S_LEN} mm 앞끝 z {tip_s:g}, 큰 바퀴 축 {SLIDE_LEN} mm z {SLIDE_Z0:g}~{tip_b:g}, 걸이 꼬치 {MOUNT_LEN} mm 앞끝 {Z_MOUNT_TIP:g}, 손잡이 {HANDLE_LEN} mm 앞끝 {HANDLE_Z0 + HANDLE_LEN:g}"))
+                      f"뒤판 앞면에서 앞으로 잰 꼬치 앞끝: 작은 바퀴 축 {SK_S_LEN} mm 는 {tip_s:g} mm, 큰 바퀴 축 {SLIDE_LEN} mm 는 {tip_b:g} mm, 걸이 꼬치 {MOUNT_LEN} mm 는 {Z_MOUNT_TIP:g} mm, 손잡이 {HANDLE_LEN} mm 는 {HANDLE_Z0 + HANDLE_LEN:g} mm"))
     # 10 살 두께
     pl1, pl2 = K.min_wall(wheel_face(RO1, WIN1, HUB1, SP1, arm=True)), K.min_wall(wheel_face(RO2, WIN2, HUB2, SP2, pockets=True))
     walls = dict(작은_테=RB1 - WIN1, 큰_테=RB2 - WIN2, 작은_허브=HUB1 - K.TURN_D / 2, 큰_허브=HUB2 - K.TURN_D / 2, 작은_바퀴살=SP1["w"], 큰_바퀴살=SP2["w"],
@@ -774,10 +775,10 @@ def check():
     wmin = min(walls.values())
     wname = min(walls, key=walls.get)
     rows.append(K.row("살 두께 2 mm 이상(창·바퀴살·테·허브·팔·홈 날)", wmin >= K.MIN_WALL and (pl1 is None or pl1 >= 2.0) and (pl2 is None or pl2 >= 2.0),
-                      f"가장 얇은 곳 {wmin:.2f} mm({wname}). 바퀴 평면 구멍 사이 작은 {pl1:.1f}·큰 {pl2:.1f} mm" if pl1 is not None and pl2 is not None else f"가장 얇은 곳 {wmin:.2f} mm({wname})"))
+                      f"가장 얇은 곳 {wmin:.2f} mm({wname.replace('_', ' ')}). 바퀴 평면 구멍 사이 작은 바퀴 {pl1:.1f} mm·큰 바퀴 {pl2:.1f} mm" if pl1 is not None and pl2 is not None else f"가장 얇은 곳 {wmin:.2f} mm({wname.replace('_', ' ')})"))
     # 11 무대 안
     rows.append(K.row("바퀴가 뒤판 안·바닥판 위", YS - R1T >= K.BASE_TOP + 3.0 and YB_REST + R2T <= K.BOARD_Y[1] - 3.0 and SLOT_X + R2T <= K.BOARD_X[1] - 5 and SLOT_X - R2T >= K.BOARD_X[0] + 5,
-                      f"작은 바퀴 아래 {YS - R1T:g}(바닥판 윗면 {K.BASE_TOP:g}), 큰 바퀴 위 {YB_REST + R2T:.1f}(뒤판 위 {K.BOARD_Y[1]:g}), 가로 {SLOT_X - R2T:g}~{SLOT_X + R2T:g}"))
+                      f"작은 바퀴 맨 아래가 바닥판 윗면에서 {YS - R1T - K.BASE_TOP:.1f} mm 위, 큰 바퀴 맨 위가 뒤판 위 끝에서 {K.BOARD_Y[1] - YB_REST - R2T:.1f} mm 아래, 가로로는 뒤판 안쪽"))
     # 12 입체 겹침(여러 자세)
     stat_skip = {frozenset(("뒤판", "바닥판"))}
     worst, where = 0.0, ""
@@ -798,19 +799,19 @@ def check():
                     continue
                 v = vol(s[a] ^ s[b])
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} 큰 바퀴 y={yb:.1f} 작은 바퀴 {ds:g}°"
-    rows.append(K.row(f"부품 겹침 0 ({len(poses)}자세: 큰 바퀴 높이 세 곳 × 작은 바퀴 네 각, 꼬치·고리·손잡이·뒤판·고무줄 포함)", worst < 0.5,
-                      f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
+                    worst, where = v, f"({a}와 {b}, 큰 바퀴 높이 {yb:.1f} mm, 작은 바퀴 {ds:g}° 돌렸을 때)"
+    rows.append(K.row(f"부품 겹침 0 ({len(poses)}가지 자세: 큰 바퀴 높이 세 곳과 작은 바퀴 네 각도에서, 꼬치·고리·손잡이·뒤판·고무줄 포함)", worst < 0.5,
+                      f"가장 큰 겹침 {worst:.3f} mm³" + (f" {where}" if worst >= 0.001 else "")))
     # 두 고무줄이 맞닿는 곳(접점)이 같은 면·반지름
     tt = tire_solid(RB1).translate((XS, YS, ZC))
     tb = tire_solid(RB2).translate((SLOT_X, YB_TAN, ZC))
     gap_tire = abs(vol(tt ^ tb))
     s_c = state(YB_TAN, 0.0, 0.0)
     rows.append(K.row("고무줄 둘이 같은 높이(z)에서 한 점으로 맞닿음", gap_tire < 0.5 and abs((YB_TAN - YS) - (R1T + R2T)) < 1e-9,
-                      f"접촉 z {ZC:g}, 중심 거리 {R1T + R2T:g} = {R1T:g} + {R2T:g}(안 눌렸을 때), 겹침 {gap_tire:.3f} mm³"))
+                      f"맞닿는 자리는 뒤판 앞면에서 앞으로 {ZC:g} mm, 중심 사이 거리 {R1T + R2T:g} mm = {R1T:g} + {R2T:g}(안 눌렸을 때), 겹침 {gap_tire:.3f} mm³"))
     # 구멍·고리
     rows.append(K.row("구멍 크기·고리 개수", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05 and RINGS[2] == 5 and RINGS[4] == 0,
-                      f"도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}. 2 mm 고리 5개(받침판 2, 작은 바퀴 앞 1, 큰 바퀴 뒤·앞 2)"))
+                      f"도는 구멍 지름 {K.TURN_D} mm, 꼭 끼는 구멍 지름 {K.FIT_D} mm, 꼬치 지름 {K.SKEWER_D} mm. 2 mm 고리 5개(걸이 꼬치 앞 2, 미끄럼 꼬치 뒤 1, 작은 바퀴 앞 1, 큰 바퀴 앞 1)"))
     return rows
 
 
@@ -830,7 +831,7 @@ def steps3d():
         view=dict(az=-28, el=18, zoom=1.0),
         steps=[
             dict(text="무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 바퀴와 고무줄이 보이는 앞쪽에서 만들어요.", add=[]),
-            dict(text=f"받침판: 판 뒷면에서 {SLIDE_LEN} mm 꼬치를 긴 홈에 끼우고 뒤끝 가까이에 2 mm 고리를 눌러 끼워요. {H_P[0]}·{H_P[1]} 의 {MOUNT_LEN} mm 꼬치에 판을 걸고 앞에서 2 mm 고리 2개로 눌러요.",
+            dict(text=f"받침판 준비: 판 뒷면에서 {SLIDE_LEN} mm 꼬치를 긴 홈에 끼우고 뒤끝 가까이에 2 mm 고리를 눌러 끼워요. {H_P[0]}·{H_P[1]} 의 {MOUNT_LEN} mm 꼬치에 판을 걸고 앞에서 2 mm 고리 2개로 눌러요.",
                  add=[skw(MOUNT_LEN, H_P[0], "걸이꼬치0"), skw(MOUNT_LEN, H_P[1], "걸이꼬치1"), pc("print", file="032-plate.stl", solid=s["받침판"]),
                       ring2("걸이고리0"), ring2("걸이고리1"), skw(SLIDE_LEN, "받침판 홈", "미끄럼꼬치"), ring2("뒤고리")]),
             dict(text=f"작은 바퀴 축: {H_S} 에 {SK_S_LEN} mm 꼬치를 뒤에서 꼭 끼워요. 통 {SP_LONG:g} mm 를 뒤판 앞면까지 밀어 넣어요.",

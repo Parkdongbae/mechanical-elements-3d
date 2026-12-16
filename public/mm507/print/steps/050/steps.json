@@ -1,0 +1,124 @@
+{
+ "no": 50,
+ "steps": [
+  {
+   "img": "steps/050/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 30 mm 4개, 40 mm 2개, 45 mm 2개, 15 mm 4개, 25 mm 1개. 이번에는 꺾인 두 축을 십자와 8자 틀로 이어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/050/step-02.webp",
+   "text": "축 받침 두 개를 뒤판 앞면에 대요. 왼쪽은 F5·D7, 오른쪽은 P5·R7 구멍에 맞추고 30 mm 꼬치를 뒤에서 밀어 받침 속까지 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "축 받침(앞이 트인 홈, 왼쪽·오른쪽 같은 것)",
+     "n": 2,
+     "icon": "steps/050/part-bearing.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 4,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/050/step-03.webp",
+   "text": "입력 도는 몸(손잡이 달린 것)을 손잡이가 앞을 보게 들고 굴대를 왼쪽 받침 홈에 앞에서 넣어요. 40 mm 꼬치를 받침 옆 구멍에 밀어 홈 앞을 막고, 25 mm 꼬치를 손잡이 끝에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "입력 도는 몸(요크 + 굴대 + 손잡이, 한 몸)",
+     "n": 1,
+     "icon": "steps/050/part-input.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/050/step-04.webp",
+   "text": "출력 도는 몸(바늘 달린 것)도 바늘이 앞을 보게 오른쪽 받침 홈에 넣고 40 mm 꼬치로 막아요. 두 요크의 가지가 앞뒤로 서 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "출력 도는 몸(요크 + 굴대 + 바늘, 한 몸)",
+     "n": 1,
+     "icon": "steps/050/part-output.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/050/step-05.webp",
+   "text": "틀 고리마다 십자의 긴 팔을 꿰어 넣고 15 mm 꼬치를 틀 귀 바깥에서 십자 짧은 팔 끝 구멍 바닥까지 꽂아요(4개). 그 틀을 뒤판과 나란히 들고 위에서 두 요크의 앞뒤 가지 사이로 내려 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "8자 틀(가운데 틀, 고리 두 개)",
+     "n": 1,
+     "icon": "steps/050/part-frame.webp"
+    },
+    {
+     "kind": "print",
+     "label": "십자(납작한 十 자, 긴 팔에 뚫린 구멍 + 짧은 팔 끝 막힌 구멍 둘)",
+     "n": 2,
+     "icon": "steps/050/part-cross.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/050/step-06.webp",
+   "text": "십자의 가로 구멍을 요크 눈에 맞추고 45 mm 꼬치를 앞에서 밀어 앞 요크 눈, 십자, 뒤 요크 눈을 차례로 꿰어요. 왼쪽·오른쪽 두 곳이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 2,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/050/step-07.webp",
+   "text": "손잡이를 천천히 돌려요. 바늘이 손잡이와 거울처럼 꼭 같은 각만큼 돌아요. 가운데 틀은 한 바퀴에 두 번 조금 빨라졌다 느려져요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

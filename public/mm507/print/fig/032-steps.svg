@@ -226,7 +226,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M185.29,158.68 L185.27,158.98 L185.21,159.28 L185.12,159.56 L184.98,159.83 L184.82,160.08 L184.62,160.30 L184.39,160.50 L184.14,160.67 L183.88,160.80 L183.59,160.90 L183.30,160.95 L183.00,160.97 L182.70,160.95 L182.41,160.90 L182.12,160.80 L181.86,160.67 L181.61,160.50 L181.38,160.30 L181.18,160.08 L181.02,159.83 L180.88,159.56 L180.79,159.28 L180.73,158.98 L180.71,158.68 L180.73,158.39 L180.79,158.09 L180.88,157.81 L181.02,157.54 L181.18,157.29 L181.38,157.07 L181.61,156.87 L181.86,156.70 L182.12,156.57 L182.41,156.47 L182.70,156.41 L183.00,156.39 L183.30,156.41 L183.59,156.47 L183.88,156.57 L184.14,156.70 L184.39,156.87 L184.62,157.07 L184.82,157.29 L184.98,157.54 L185.12,157.81 L185.21,158.09 L185.27,158.39 L185.29,158.68Z" fill="#6b4f2a" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <text x="183.0" y="151.7" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1d4ed8" stroke="#fff" stroke-width="2.6" paint-order="stroke">K13</text>
 </g>
-<text x="22" y="507.7543859649123" font-size="10" fill="#475569">받침판 옆모습(왼쪽 뒤판 → 오른쪽 앞)</text>
+<text x="22" y="507.7543859649123" font-size="10" fill="#475569">받침판 옆모습(왼쪽이 뒤판, 오른쪽이 앞)</text>
 <rect x="20" y="539.2543859649122" width="102.0" height="5" fill="#d9b47a" stroke="#6b4f2a" stroke-width="0.7"/>
 <rect x="28.0" y="529.7543859649122" width="36.0" height="24" fill="#e8d3b0" stroke="#9a7b4f" stroke-width="0.8"/>
 <text x="46.0" y="565.8" text-anchor="middle" font-size="9" fill="#334155">뒤판</text>
@@ -1341,7 +1341,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="784.0" y="1118.5087719298244" width="12.0" height="24" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
 <text x="790.0" y="1114.5" text-anchor="middle" font-size="9" fill="#334155">바닥 2</text>
 <rect x="796.0" y="1118.5087719298244" width="31.5" height="24" fill="#dbe3ec" stroke="#64748b" stroke-width="0.8"/>
-<text x="811.8" y="1154.5" text-anchor="middle" font-size="9" fill="#334155">동전 3 × 1.75</text>
+<text x="811.8" y="1154.5" text-anchor="middle" font-size="9" fill="#334155">동전 3개</text>
 <text x="706" y="1178.5" font-size="12.5" fill="#16202e">큰 바퀴 앞의 동그란 주머니 셋에 100원 동전을 3개씩</text>
 <text x="706" y="1193.5" font-size="12.5" fill="#16202e">넣어요. 셋 모두 똑같이 넣어요.</text>
 <rect x="12" y="1237.5087719298244" width="330" height="576.7543859649122" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
