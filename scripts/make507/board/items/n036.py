@@ -298,14 +298,14 @@ def bar_solid():
 
 
 PARTS = [
-    dict(file="036-wheel.stl", label="맹글 휠(바닥판 + C자 톱니 띠 + 안내 홈 판)", count=1, make=wheel_solid, pose="바닥판이 아래로 가게 놓고 뽑아요"),
-    dict(file="036-pinion.stl", label="피니언 + 굴대(한 몸)", count=1, make=pinion_solid, pose="뒤 굴대 끝이 아래로, 앞 굴대가 위로 서게 놓고 서포트를 켜서 뽑아요(톱니 아래에만 생겨요). 쓰러지지 않게 브림을 켜요"),
+    dict(file="036-wheel.stl", label="맹글 휠(바닥 원판 + C자 톱니 띠 + 둘레 판)", count=1, make=wheel_solid, pose="바닥 원판이 아래로 가게 놓고 뽑아요"),
+    dict(file="036-pinion.stl", label="피니언 + 굴대(한 몸, 굴대 = 톱니바퀴 가운데에서 앞뒤로 나온 굵은 막대)", count=1, make=pinion_solid, pose="뒤 굴대 끝이 아래로, 앞 굴대가 위로 서게 놓고 서포트(출력할 때 허공을 받쳐 주는 가는 기둥)를 켜서 뽑아요(톱니 아래에만 생겨요). 쓰러지지 않게 브림(바닥에 넓게 깔리는 얇은 테두리)을 켜요"),
     dict(file="036-slot-bar.stl", label="세로 홈 막대(기둥 2개 달림)", count=1, make=bar_solid, pose="막대 앞면이 아래로, 기둥이 위로 서게 뽑아요"),
     dict(file="036-crank.stl", label="손잡이 날개(꼬치 손잡이 구멍)", count=1, make=crank_solid, pose="납작하게 놓고 뽑아요"),
 ]
 
 SKEWERS = [
-    dict(len=WHEEL_SK, count=1, use="휠 축 (뒷끝 뒤로 2 mm, 앞 고리 끼움)", at=["K8"]),
+    dict(len=WHEEL_SK, count=1, use="휠 축(뒤판 뒤로 2 mm 나옴, 앞에 멈춤 고리 끼움)", at=["K8"]),
     dict(len=POST_SK, count=2, use="홈 막대 기둥 꼬치(뒤판 뒷면과 같게 꽂음)", at=list(POST_NAMES)),
     dict(len=HANDLE_LEN, count=1, use="손잡이(날개 끝 구멍에 꽂음)", at=[]),
 ]
@@ -318,36 +318,36 @@ GUIDE = dict(
     principle="피니언(작은 톱니바퀴)은 손으로 한 방향으로만 계속 돌려요. 휠 위에는 C자로 휜 톱니 띠가 서 있어요. 띠의 바깥쪽 가장자리와 안쪽 가장자리에 모두 톱니가 나 있어요. "
               "피니언이 띠의 바깥쪽 톱니를 물고 돌면 휠이 한쪽으로 돌아요. 띠 끝을 빙 돌아 안쪽 톱니를 물면 휠이 반대쪽으로 돌아요. "
               "그래서 피니언은 한 방향인데 휠은 앞뒤로 왔다 갔다 해요. "
-              "띠 둘레를 감싼 판이 피니언을 띠에 붙여 두고, 피니언 굴대는 홈 막대의 세로 홈에 끼어 휠이 돌 때 위아래로 움직여요.",
+              "띠 둘레를 감싼 판(둘레 판)이 피니언을 띠에 붙여 두고, 피니언 굴대(피니언 가운데에서 앞뒤로 나온 굵은 막대)는 홈 막대의 세로 홈에 끼어 휠이 돌 때 위아래로 움직여요.",
     steps=[
         f"꼬치 {WHEEL_SK} mm 한 개를 뒤판 K8 구멍에 꽂아요. 뒤로 2 mm 나오게 꽂아요. "
-        "맹글 휠(C자 톱니 띠가 선 휠)을 바닥판이 뒤로 가게, 띠의 입구(C자가 열린 쪽)가 위쪽을 보게 끼워요. 가볍게 돌아야 해요. "
-        "휠 앞면에서 0.4 mm 쯤 띄워 얇은 고리 1개를 꼬치에 끼워요. 휠이 빠지지 않아요.",
+        f"맹글 휠(C자 톱니 띠가 선 휠)을 바닥 원판이 뒤로 가게, 띠의 입구(C자가 열린 쪽)가 위쪽을 보게 끼워요. 가볍게 돌아야 해요. "
+        f"휠 앞면에서 {WRING[0] - Z_TOP:.1f} mm 쯤 띄워 멈춤 고리(2 mm 얇은 고리) 1개를 꼬치에 끼워요. 휠이 빠지지 않아요.",
         f"꼬치 {POST_SK} mm 두 개를 뒤판 H1, N1 구멍에 꽂아요. 꼬치 뒤끝이 뒤판 뒷면과 같아지게 해요. 홈 막대의 기둥이 끼는 자리예요.",
-        "피니언(굴대와 한 몸)을 톱니 쪽이 뒤로 가게 휠 맨 아래(K3 구멍 조금 아래)에 넣어요. "
-        "피니언 뒤쪽의 짧은 굴대가 휠 바닥의 안내 홈(그림의 빨간 점선 길)에 들어가야 해요. "
-        "톱니 띠의 바깥쪽 톱니와 피니언 톱니가 맞물리고, 피니언이 띠 둘레 판 안에 들어가야 해요. 긴 굴대는 앞으로 나와요.",
+        "피니언(굴대와 한 몸)을 톱니 쪽이 뒤로 가게 휠의 맨 아래쪽, 띠의 바깥쪽 톱니가 있는 곳에 넣어요. "
+        "피니언 뒤쪽의 짧은 굴대가 휠 바닥 원판에 파인 안내 홈(조립 그림에서 빨간 점선으로 그린 길)에 들어가야 해요. "
+        "톱니 띠의 바깥쪽 톱니와 피니언 톱니가 맞물리고, 피니언이 띠 둘레 판 안에 들어가야 해요. 긴 굴대는 앞으로 나와요. 톱니 바로 앞의 굵은 부분(목)은 피니언이 홈 막대 앞으로 빠지지 않게 막아요.",
         "홈 막대를 앞에서 씌워요. 피니언의 굴대를 세로 홈에 먼저 넣어요. "
         "위의 둥근 구멍에는 K8 꼬치가, 기둥 두 구멍에는 H1·N1 꼬치가 들어가게 해요. 기둥이 뒤판에 닿을 때까지 밀어요.",
         "손잡이 날개의 가운데 구멍(두 면이 평평해요)을 굴대 끝의 평평한 면에 맞춰 꼭 끼워요. "
         "굴대 끝이 날개 앞면과 같아질 때까지 밀어요. 날개가 홈 막대에 닿지 않고 0.4 mm 떠 있어야 해요.",
         f"꼬치 {HANDLE_LEN} mm 를 날개 끝 구멍에 앞에서 꽂아 손잡이로 써요. 꼬치 뒤끝은 날개 뒷면과 같게 해요(홈 막대를 긁지 않게).",
-        "손잡이 꼬치를 잡고 피니언을 한 방향으로만 계속 돌려요. 휠이 앞뒤로 왔다 갔다 하는 걸 봐요. 피니언이 약 12바퀴 돌 때 휠은 한 번 왕복해요.",
+        f"손잡이 꼬치를 잡고 피니언을 한 방향으로만 계속 돌려요. 휠이 앞뒤로 왔다 갔다 하는 걸 봐요. 피니언이 약 {NC / ZP:.1f}바퀴 돌 때 휠은 한 번 왕복해요.",
     ],
     ask=["피니언이 띠의 바깥쪽 톱니를 물 때와 안쪽 톱니를 물 때, 휠이 도는 방향은 어떻게 달라요? 왜 그럴까요?",
          "피니언을 같은 빠르기로 돌려도 휠이 어떤 때는 빨리, 어떤 때는 천천히 돌아요. 피니언 굴대가 세로 홈의 아래쪽에 있을 때와 위쪽에 있을 때 중 언제 더 빠를까요?"],
     simplify=[
-        "톱니 수(피니언 10개, 길 117칸 → 띠 위 톱니 107개)는 모델과 같아요. 톱니 뿌리가 너무 얇아서 톱니를 조금 키웠고, 이끝이 뾰족해서 부러지지 않게 이끝을 살짝 깎았어요. 그래서 휠이 모델보다 약 1.1배 커졌어요. "
+        f"톱니 수(피니언 10개, 길 117칸이라 띠 위 톱니는 107개)는 모델과 같아요. 톱니 뿌리(톱니 맨 아래)가 너무 얇아서 톱니와 길을 모두 모델의 {SC:.2f}배로 키웠고, 톱니 끝이 뾰족해서 부러지지 않게 끝을 살짝 깎았어요. 그래서 휠 지름은 모델의 약 {R_W / MODEL_RW:.1f}배가 됐어요. "
         "휠이 오가는 각도와 피니언이 도는 바퀴 수는 모델과 같아요.",
         "휠 중심은 모델보다 2.5 mm 아래, 가장 가까운 구멍 K8 에 맞췄어요.",
-        "띠의 톱니 모양은 피니언이 지나간 자리를 파내서 만들었어요(그래서 늘 맞물려요). 띠 둘레 판의 벽과 피니언 이끝 사이 틈은 0.5 mm 예요(모델은 0.6 mm).",
-        "모델은 피니언 굴대가 세운 막대의 세로 홈을 따라 오르내려요. 여기서도 같지만, 꼬치를 축으로 쓰면 홈에서 놀아(유격) 톱니가 잘 안 맞물려서 굴대를 피니언과 한 몸으로 뽑았고, 굴대와 홈 사이 여유는 한쪽 0.2 mm 예요. 피니언이 기울지 않게 뒤에도 짧은 굴대를 달아 바닥판의 안내 홈에 끼웠어요(모델에는 없어요).",
+        "띠의 톱니 모양은 피니언이 지나간 자리를 파내서 만들었어요(그래서 늘 맞물려요). 띠 둘레 판의 벽과 피니언 톱니 끝 사이 틈은 0.5 mm 예요(모델은 0.6 mm).",
+        "모델에서도 피니언 굴대가 세운 막대의 세로 홈을 따라 오르내려요. 여기서도 같지만, 꼬치를 축으로 쓰면 홈에서 헐겁게 놀아 톱니가 잘 안 맞물려서 굴대를 피니언과 한 몸으로 뽑았고, 굴대와 홈 사이 여유는 한쪽 0.2 mm 예요. 피니언이 기울지 않게 뒤에도 짧은 굴대를 달아 바닥판의 안내 홈에 끼웠어요(모델에는 없어요).",
         "모델의 홈 막대는 바닥에 서 있어요. 여기서는 K8 꼬치와 H1·N1 꼬치를 기둥 삼아 뒤판에 걸었어요.",
         "손잡이는 원래 그림에 없어요. 홈 막대 앞에서 돌릴 수 있게 날개를 따로 뽑아 굴대 끝에 끼우고, 날개 끝에 꼬치 손잡이를 꽂았어요. 굴대 끝은 두 면을 평평하게 깎아 날개와 함께 돌아요(세로 홈도 지나갈 수 있어요).",
     ],
-    note="휠은 바닥판이 아래, 홈 막대는 앞면이 아래, 손잡이 날개는 납작하게 놓고 뽑아요(지지대 없음). "
-         "피니언은 뒤 굴대 끝이 아래로, 앞 굴대가 위로 서게 놓고 서포트를 켜서 뽑아요(서포트는 톱니 아래에만 생겨요. 쓰러지지 않게 브림을 켜요). "
-         "톱니 띠와 피니언 톱니는 얇아서(끝 두께 1~2 mm) 채움 15% 이상, 벽 3겹 이상을 권해요.",
+    note="휠은 바닥 원판이 아래, 홈 막대는 앞면이 아래, 손잡이 날개는 납작하게 놓고 뽑아요(서포트 없음). "
+         "피니언은 뒤 굴대 끝이 아래로, 앞 굴대가 위로 서게 놓고 서포트(출력할 때 허공을 받쳐 주는 가는 기둥)를 켜서 뽑아요(서포트는 톱니 아래에만 생겨요). 쓰러지지 않게 브림(바닥에 넓게 깔리는 얇은 테두리)을 켜요. "
+         "톱니 띠와 피니언 톱니는 얇아서(끝 두께 1~2 mm) 속 채움 15% 이상, 벽(바깥 테두리) 3겹 이상을 권해요.",
 )
 
 
@@ -438,13 +438,13 @@ def draw():
     sc = 2.7
     oy = 92 + sc * 168
     f.at(235, oy, sc)
-    _scene(f, s_out, "피니언이 띠의 바깥쪽 이를 물 때: 휠이 시계 방향", False)
+    _scene(f, s_out, "피니언이 띠의 바깥쪽 톱니를 물 때: 휠이 시계 방향", False)
     f.at(665, oy, sc)
-    _scene(f, s_in, "피니언이 띠의 안쪽 이를 물 때: 휠이 반시계 방향", True)
+    _scene(f, s_in, "피니언이 띠의 안쪽 톱니를 물 때: 휠이 반시계 방향", True)
     base = oy - sc * 12 + 30
-    f.text(20, base, "주황 빗금 = 출력 부품. 휠(진하게: C자 톱니 띠 + 둘레 판) · 피니언(이 모양, 진하게) · 홈 막대(반투명) · 손잡이 날개(맨 앞, 끝에 꼬치 손잡이).", "s", "start", px=True)
+    f.text(20, base, "주황 빗금 = 출력 부품. 휠(진하게: C자 톱니 띠 + 둘레 판) · 피니언(톱니 모양, 진하게) · 홈 막대(반투명) · 손잡이 날개(맨 앞, 끝에 꼬치 손잡이).", "s", "start", px=True)
     f.text(20, base + 18, f"빨간 점선 = 피니언 굴대가 휠에 대해 지나가는 길, 갈색 원 = 꼬치 끝. 파란 글자 = 꽂는 구멍 이름: 휠 축 K8({WHEEL_SK} mm), 홈 막대 기둥 H1·N1({POST_SK} mm 2개).", "s", "start", px=True)
-    f.text(20, base + 36, f"피니언은 굴대(Ø{PIN_D:g})와 한 몸: 앞 굴대는 세로 홈을 지나 날개에 끼고, 뒤 굴대는 휠 바닥의 안내 홈(빨간 점선 길)에 끼어요. 홈 폭 {2 * SLOT_HW:.1f}(한쪽 여유 {SLOT_HW - PIN_D / 2:.1f}).", "s", "start", px=True)
+    f.text(20, base + 36, f"피니언은 굴대(지름 {PIN_D:g})와 한 몸: 앞 굴대는 세로 홈을 지나 날개에 끼고, 뒤 굴대는 휠 바닥의 안내 홈(빨간 점선 길)에 끼어요. 홈 폭 {2 * SLOT_HW:.1f}(한쪽 여유 {SLOT_HW - PIN_D / 2:.1f}).", "s", "start", px=True)
     # 옆모습
     top = base + 74
     f.text(20, top, "옆모습: 피니언 굴대 자리를 세로로 자른 층 쌓기 (위가 위, 오른쪽이 앞, 숫자는 두께 mm)", "h", "start", px=True)
@@ -457,14 +457,15 @@ def draw():
         return ox + sv * z
     ytop = oy2 - sv * hw
     ybot = oy2 + sv * hw
-    up1 = [(-3, "뒤판 6"), (1.5, "바닥판 3.6"), (6.5, "둘레 판 7"), ((BAR_Z0 + BAR_Z1) / 2, "홈 막대 4"), ((CR_Z0 + CR_Z1) / 2 + 1.5, "날개 5")]
+    up1 = [(-3, "뒤판 6"), (1.5, "바닥 원판 3.6"), (6.5, "둘레 판 7"), ((BAR_Z0 + BAR_Z1) / 2, "홈 막대 4"), ((CR_Z0 + CR_Z1) / 2 + 1.5, "날개 5")]
     for z, nme in up1:
         f.text(zx(z), ytop - 8, nme, "s", px=True)
-    for z, nme in [((G_Z0 + G_Z1) / 2, "피니언 이 6"), ((REAR_Z0 + G_Z0) / 2 - 0.5, "뒤 굴대"), ((G_Z1 + NECK_Z1) / 2 + 0.6, "목"), ((NECK_Z1 + CR_Z0) / 2 + 0.5, "굴대"), ((CR_Z0 + CR_Z1) / 2 + 1.0, "두 면 깎은 끝")]:
+    for z, nme in [((G_Z0 + G_Z1) / 2, "피니언 톱니 6"), ((REAR_Z0 + G_Z0) / 2 - 0.5, "뒤 굴대"), ((G_Z1 + NECK_Z1) / 2 + 0.6, "목"), ((NECK_Z1 + CR_Z0) / 2 + 0.5, "굴대"), ((CR_Z0 + CR_Z1) / 2 + 1.0, "두 면 깎은 끝")]:
         f.text(zx(z), ybot + 16 + (16 if nme in ("목", "두 면 깎은 끝", "뒤 굴대") else 0), nme, "s", px=True)
-    f.text(20, ybot + 56, f"층 틈(mm): 안내 홈 바닥 ↔ 뒤 굴대 끝 {REAR_Z0 - Z_GRV0:.1f} / 바닥판 ↔ 이 {G_Z0 - Z_PL0:.1f} / 이 앞면 ↔ 휠 앞면 {Z_TOP - G_Z1:.1f} / 목 ↔ 홈 막대 {BAR_Z0 - NECK_Z1:.1f} / 홈 막대 ↔ 날개 {CR_Z0 - BAR_Z1:.1f}", "s", "start", px=True)
-    f.text(20, ybot + 74, f"휠 가운데 꼬치(K8)는 이 자름면 밖이에요. 휠은 뒤판 앞면에 바로 닿아 돌고, 앞에 고리(z {WRING[0]:g}~{WRING[1]:g})가 있어 빠지지 않아요.", "s", "start", px=True)
-    f.h = ybot + 96
+    f.text(20, ybot + 56, f"층 사이 틈(mm): 뒤 굴대 끝과 안내 홈 바닥 {REAR_Z0 - Z_GRV0:.1f} / 바닥 원판과 피니언 톱니 {G_Z0 - Z_PL0:.1f} / 톱니 앞면과 휠 앞면 {Z_TOP - G_Z1:.1f}", "s", "start", px=True)
+    f.text(20, ybot + 74, f"목과 홈 막대 {BAR_Z0 - NECK_Z1:.1f} / 홈 막대와 날개 {CR_Z0 - BAR_Z1:.1f}", "s", "start", px=True)
+    f.text(20, ybot + 92, f"휠 가운데 꼬치(K8)는 이 자른 면 밖이에요. 휠은 뒤판 앞면에 바로 닿아 돌고, 뒤판 앞 {WRING[0]:g}~{WRING[1]:g} mm 에 멈춤 고리가 있어 빠지지 않아요.", "s", "start", px=True)
+    f.h = ybot + 114
     out.append(f.save(f"{NO:03d}-assembly.svg", f"{NO:03d} {NAME} 조립 그림"))
 
     # ───────── 부품 그림 ─────────
@@ -475,12 +476,12 @@ def draw():
     f.printed(tooth_plan())
     f.path(_path_ribbon(), "none", "#dc2626", 0.9, dash="3 2")
     f.dimension(-R_W, -R_W - 8, R_W, -R_W - 8, f"지름 {2 * R_W:.1f}", (0, 14))
-    f.text(190, 62, "① 맹글 휠 1개 (바닥판이 아래)", "t", px=True)
+    f.text(190, 62, "① 맹글 휠 1개 (바닥 원판이 아래)", "t", px=True)
     pb = C_at(s_mid(0))
     f.label(pb[0] * 0.75, pb[1] * 0.75, R_W + 4, -R_W * 0.55, "피니언 굴대 길(빨간 점선)", "start")
     f.label(0, 0, -R_W + 10, R_W + 10, f"꼬치 구멍 Ø{K.TURN_D:g}", "start")
-    f.label(RM, 0, R_W + 4, R_W * 0.3, "C자 톱니 띠(양쪽 가장자리에 이)", "start")
-    f.text(190, 195 + s1 * R_W + 50, f"두께 {Z_TOP:g} = 바닥판 {T_BASE:g}(안내 홈 깊이 {GRV_D:g}) + 톱니 띠·둘레 판 층 {T_TEETH:g}", "s", px=True)
+    f.label(RM, 0, R_W + 4, R_W * 0.3, "C자 톱니 띠(양쪽 가장자리에 톱니)", "start")
+    f.text(190, 195 + s1 * R_W + 50, f"두께 {Z_TOP:g} = 바닥 원판 {T_BASE:g}(안내 홈 깊이 {GRV_D:g}) + 톱니 띠·둘레 판 층 {T_TEETH:g}", "s", px=True)
     # 홈 막대
     s3 = 2.2
     f.at(640, 90 + s3 * 97, s3)
@@ -501,12 +502,13 @@ def draw():
     f.printed(_pin(), 0.95, "hp2", 1.4)
     f.path(Point(0, 0).buffer(NECK_R, 48), "none", LC_S, 0.9, dash="3 2")
     f.path(key_shape(), "#fde7c8", LC_S, 1.0)
-    f.text(95, 500 + s2 * 11 + 6, f"앞에서: 이 {ZP}개, 모듈 {M}", "s", px=True)
+    f.text(95, 500 + s2 * 11 + 6, f"앞에서: 톱니 {ZP}개", "s", px=True)
+    f.text(95, 500 + s2 * 11 + 22, f"모듈(톱니 크기) {M}", "s", px=True)
     ox2 = 175
     f.at(ox2 - s2 * REAR_Z0, 500, s2)                               # 옆모습: 가로 = z
     for z0, z1, r in [(REAR_Z0, G_Z0, PIN_D / 2), (G_Z0, G_Z1, RA), (G_Z1, NECK_Z1, NECK_R), (NECK_Z1, CR_Z0, PIN_D / 2), (CR_Z0, CR_Z1, KEY_F)]:
         f.printed(box(z0, -r, z1, r), 0.95)
-    f.text(ox2 + s2 * (CR_Z1 - REAR_Z0) / 2 + 40, 500 + s2 * 11 + 24, f"옆에서(왼쪽 = 뒤): 길이 {CR_Z1 - REAR_Z0:.1f}, 굴대 Ø{PIN_D:g}", "s", px=True)
+    f.text(ox2 + s2 * (CR_Z1 - REAR_Z0) / 2 + 40, 500 + s2 * 11 + 24, f"옆에서(왼쪽 = 뒤): 길이 {CR_Z1 - REAR_Z0:.1f}, 굴대 지름 {PIN_D:g}", "s", px=True)
     f.text(ox2 + s2 * ((NECK_Z1 + CR_Z0) / 2 - REAR_Z0) - 10, 500 - s2 * 9 - 6, "앞 굴대", "s", px=True)
     f.text(ox2 + s2 * ((REAR_Z0 + G_Z0) / 2 - REAR_Z0) - 6, 500 - s2 * 9 - 6, "뒤", "s", px=True)
     f.text(ox2 + s2 * ((CR_Z0 + CR_Z1) / 2 - REAR_Z0) + 30, 500 - s2 * 9 - 24, f"두 면 깎음 {2 * KEY_F:g}", "s", px=True)
@@ -524,10 +526,10 @@ def draw():
     f.text(x0, y0, "꼬치 자르기 표 (지름 5 mm 대나무 꼬치, 5 mm 단위)", "h", "start", px=True)
     for i, sk in enumerate(SKEWERS):
         yy = y0 + 28 + 36 * i
-        f.text(x0 + 8, yy, f"{sk['len']} mm × {sk['count']}개" + (f"  → {', '.join(sk['at'])}" if sk["at"] else "  (날개 끝 구멍)"), "t", "start", px=True)
+        f.text(x0 + 8, yy, f"{sk['len']} mm {sk['count']}개" + (f"  ({', '.join(sk['at'])} 에 꽂음)" if sk["at"] else "  (날개 끝 구멍)"), "t", "start", px=True)
         f.text(x0 + 8, yy + 17, sk["use"], "s", "start", px=True)
     yy = y0 + 28 + 36 * len(SKEWERS) + 6
-    f.text(x0, yy, f"멈춤 고리(공용) 얇은 것 2 mm: {RINGS[2]}개(휠 꼬치 앞)", "t", "start", px=True)
+    f.text(x0, yy, f"멈춤 고리(공용) 2 mm: {RINGS[2]}개(휠 꼬치 앞)", "t", "start", px=True)
     f.text(x0, yy + 22, f"두꺼운 것(4 mm) {RINGS[4]}개. 더 살 것: 없음(고무줄·끈 안 써요).", "t", "start", px=True)
     f.text(x0, yy + 44, f"모두 256 mm 출력판 안에 들어가요(휠 지름 {2 * R_W:.0f} mm).", "s", "start", px=True)
     out.append(f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품 그림"))
@@ -549,21 +551,21 @@ def draw_steps():
     bar = bar_plan()
     wr_stack = [("뒤판", BOARD_T, "board"), (f"휠 {Z_TOP:g}", Z_TOP, "new"), ("", WRING[0] - Z_TOP, "gap"), ("고리2", RING_T, "ring")]
     pin_layers = [("뒤판", BOARD_T, "board"), (f"바닥 {T_BASE:g}", T_BASE, "old"), ("", G_Z0 - Z_PL0, "gap"),
-                  ("이 6", G_Z1 - G_Z0, "new"), ("목", NECK_Z1 - G_Z1, "new"),
+                  ("톱니 6", G_Z1 - G_Z0, "new"), ("목", NECK_Z1 - G_Z1, "new"),
                   ("굴대", CR_Z1 - NECK_Z1, "new")]
 
     def as_old(st, keep=()):
         return [(a, t, "old" if k == "new" and a not in keep else k) for a, t, k in st]
     sk_all = ["K8"] + list(POST_NAMES)
     steps = [
-        dict(cap=f"K8 구멍에 꼬치 {WHEEL_SK} mm 를 꽂고, 맹글 휠을 바닥판이 뒤로 가게 끼워요. 앞에서 얇은 고리 1개를 끼워요.",
+        dict(cap=f"K8 구멍에 꼬치 {WHEEL_SK} mm 를 꽂고, 맹글 휠을 바닥 원판이 뒤로 가게 끼워요. 앞에서 멈춤 고리 1개를 끼워요.",
              new=[wheel, wring], sk=["K8"], stack=wr_stack),
         dict(cap=f"H1, N1 구멍에 꼬치 {POST_SK} mm 두 개를 꽂아요. 뒤끝은 뒤판 뒷면과 같게 해요. 홈 막대 기둥이 낄 자리예요.",
              old=[wheel, wring], sk=list(POST_NAMES), sk_old=["K8"],
              stack=[("뒤판", BOARD_T, "board"), ("앞으로 14", POST_SK - BOARD_T, "gap")]),
-        dict(cap="피니언(굴대와 한 몸)을 톱니 띠 바깥쪽 이에 맞물려 맨 아래(K3 조금 아래)에 넣어요. 뒤 굴대가 바닥의 안내 홈에 들어가요.",
+        dict(cap="피니언(굴대와 한 몸)을 톱니 띠 바깥쪽 톱니에 맞물려 휠의 맨 아래쪽에 넣어요. 뒤 굴대가 바닥 원판의 안내 홈에 들어가요.",
              new=[pin, key], old=[wheel, wring], sk_old=sk_all,
-             stack=pin_layers, rod=False, stack_title="피니언 옆모습(왼쪽 뒤판 → 오른쪽 앞)"),
+             stack=pin_layers, rod=False, stack_title="피니언 옆모습(왼쪽이 뒤판, 오른쪽이 앞)"),
         dict(cap="홈 막대를 앞에서 씌워요. 피니언 굴대는 세로 홈에, K8 꼬치와 H1·N1 꼬치는 구멍에 넣어요.",
              new=[bar], old=[wheel, wring, pin, key], sk_old=sk_all,
              stack=as_old(pin_layers)[:-1] + [("", BAR_Z0 - G_Z1 - (NECK_Z1 - G_Z1), "old"), ("홈 막대 4", BAR_T, "new"), ("", CR_Z1 - BAR_Z1, "old")],
@@ -609,11 +611,11 @@ def check():
         gmin = min(gmin, pg.distance(tp))
         gband = min(gband, pg.distance(bp))
         gplate = min(gplate, pg.distance(pl))
-    rows.append(K.row("한 왕복(1500 자세) 피니언 ↔ 휠(톱니 띠·둘레 판) 겹침 없음(바깥 줄·끝 반원·안쪽 줄)", ov < 1e-4,
+    rows.append(K.row("한 왕복(1500곳에서 확인) 피니언과 휠(톱니 띠·둘레 판)이 겹치지 않음(바깥 줄·끝 반원·안쪽 줄)", ov < 1e-4,
                       f"겹친 넓이 최대 {ov:.5f} mm², 가장 가까운 거리 {gmin:.2f} mm (띠 {gband:.2f}, 둘레 판 {gplate:.2f})"))
-    rows.append(K.row("피니언 이끝 ↔ 둘레 판 벽 틈이 한 바퀴 내내 있음(벽이 피니언을 가둠)", gplate >= CLR_W - 0.05, f"가장 가까운 거리 {gplate:.2f} mm (설계 {CLR_W} mm)"))
+    rows.append(K.row("피니언 톱니 끝과 둘레 판 벽 사이에 틈이 한 바퀴 내내 있음(벽이 피니언을 가둠)", gplate >= CLR_W - 0.05, f"가장 가까운 거리 {gplate:.2f} mm (목표 {CLR_W} mm)"))
     nb, npl = len(K.D.polys(band_plan())), len(K.D.polys(plate_plan()))
-    rows.append(K.row("톱니 띠 1덩어리(C자), 둘레 판 1덩어리(테 + 섬이 입구 다리로 이어짐)", nb == 1 and npl == 1, f"띠 {nb}덩어리, 둘레 판 {npl}덩어리(둘 다 바닥판 {T_BASE:g} mm 위에 붙음)"))
+    rows.append(K.row("톱니 띠 1덩어리(C자), 둘레 판 1덩어리(바깥 테와 띠 안쪽의 판이 띠 입구의 가는 다리로 이어짐)", nb == 1 and npl == 1, f"띠 {nb}덩어리, 둘레 판 {npl}덩어리(둘 다 바닥 원판 {T_BASE:g} mm 위에 붙음)"))
     # 3 늘 물려 있음(노는 각)
     loose = []
     for i in range(80):
@@ -627,7 +629,7 @@ def check():
     tb = table()
     dth = [tb[i + 1][2] - tb[i][2] for i in range(len(tb) - 1)]
     mono = all(v < 0 for v in dth) or all(v > 0 for v in dth)
-    rows.append(K.row("피니언은 길 내내 한 방향으로만 돎", mono, "피니언 절대 각이 한쪽으로만 바뀜" if mono else "되돌아가는 곳 있음"))
+    rows.append(K.row("피니언은 길 내내 한 방향으로만 돎", mono, "피니언이 늘 같은 방향으로만 돎" if mono else "되돌아가는 곳 있음"))
 
     def ratio(k):
         s0 = s_mid(k)
@@ -635,34 +637,34 @@ def check():
         b = min(tb, key=lambda r: abs(r[0] - s0 - 2.0))
         return (b[1] - a[1]) / (b[2] - a[2])
     r_out, r_in = ratio(0), ratio(2)
-    rows.append(K.row("띠의 바깥 줄과 안쪽 줄에서 휠 방향이 반대", r_out * r_in < 0, f"휠/피니언 빠르기 바깥 줄 {r_out:+.3f}, 안쪽 줄 {r_in:+.3f}"))
+    rows.append(K.row("띠의 바깥 줄과 안쪽 줄에서 휠 방향이 반대", r_out * r_in < 0, f"피니언이 한 바퀴 돌 때 휠이 도는 양은 바깥 줄 {abs(r_out):.3f}바퀴({'같은' if r_out > 0 else '반대'} 방향), 안쪽 줄 {abs(r_in):.3f}바퀴({'같은' if r_in > 0 else '반대'} 방향)"))
     # 5 모델과 같은 움직임 숫자
     sw = max(r[1] for r in tb) - min(r[1] for r in tb)
     turns = abs(tb[-1][2] - tb[0][2]) / 360
     msw, mturns = _model_kin()
-    rows.append(K.row("휠이 오가는 각도가 3D 모델과 같음(설계표: 끝 반원까지 약 ±159°)", abs(sw - msw) < 0.05 and 310 < sw < 325, f"{sw:.1f}° 왕복 = 한쪽 약 ±{sw / 2:.0f}° (모델 {msw:.1f}°)"))
-    rows.append(K.row("한 왕복 피니언 바퀴 수가 설계표(117 ÷ 10 = 11.7)·모델과 같음", abs(turns - mturns) < 0.01 and abs(turns - NC / ZP) < 0.01, f"{turns:.2f} 바퀴 (모델 {mturns:.2f})"))
-    rows.append(K.row("길 둘레 = 이 117개 × π × 모듈, 띠 위 이 107개", abs(L_C - NC * math.pi * M) < 1e-6 and NC - ZP == 107, f"{L_C:.1f} mm, 중심 거리 {DMIN:.1f}~{DMAX:.1f} mm(모델×{SC:.2f}: {MODEL_R2 * SC:.1f}~{MODEL_R1 * SC:.1f}), 띠 이 {NC - ZP}개"))
-    rows.append(K.row("배율이 모델과 같은 비율(길·반지름 비)", abs(R1 / R2 - MODEL_R1 / MODEL_R2) < 1e-9 and abs(A - (NC * math.pi * MODEL_M - 2 * math.pi * (MODEL_R1 - MODEL_R2) / 2) / (2 * (MODEL_R1 + MODEL_R2))) < 1e-9, f"팔 반각 {math.degrees(A):.1f}°, 휠 반지름 {R_W:.1f} (모델 플레이트 {1.07 * K.UNIT:.1f}, 모델 휠 {MODEL_RW:.1f}, ×{R_W / MODEL_RW:.2f})"))
+    rows.append(K.row("휠이 오가는 각도가 3D 모델과 같음(끝 반원까지 합쳐 한쪽으로 약 159°씩)", abs(sw - msw) < 0.05 and 310 < sw < 325, f"{sw:.1f}° 왕복 = 한쪽으로 약 {sw / 2:.0f}°씩 (모델 {msw:.1f}°)"))
+    rows.append(K.row("한 왕복에 피니언이 도는 바퀴 수가 모델과 같고 11.7바퀴(길 117칸을 피니언 톱니 10개로 나눈 값)", abs(turns - mturns) < 0.01 and abs(turns - NC / ZP) < 0.01, f"{turns:.2f} 바퀴 (모델 {mturns:.2f})"))
+    rows.append(K.row("길 둘레가 톱니 117칸 길이, 띠 위 톱니는 107개", abs(L_C - NC * math.pi * M) < 1e-6 and NC - ZP == 107, f"{L_C:.1f} mm, 중심 거리 {DMIN:.1f}~{DMAX:.1f} mm(모델의 {SC:.2f}배: {MODEL_R2 * SC:.1f}~{MODEL_R1 * SC:.1f}), 띠 위 톱니 {NC - ZP}개"))
+    rows.append(K.row("배율이 모델과 같은 비율(길·반지름 비)", abs(R1 / R2 - MODEL_R1 / MODEL_R2) < 1e-9 and abs(A - (NC * math.pi * MODEL_M - 2 * math.pi * (MODEL_R1 - MODEL_R2) / 2) / (2 * (MODEL_R1 + MODEL_R2))) < 1e-9, f"길의 두 팔이 벌어진 각의 절반 {math.degrees(A):.1f}°, 휠 반지름 {R_W:.1f} mm (모델의 판 반지름 {1.07 * K.UNIT:.1f}, 모델의 휠 {MODEL_RW:.1f} 의 {R_W / MODEL_RW:.2f}배)"))
     # 6 살 두께
     w_plate = K.min_wall(plate_plan())
     thin_pl = K.D.thin_area(plate_plan(), 2.0)
-    rows.append(K.row("살 두께: 둘레 판(테·섬·입구 다리·꼬치 구멍 둘레) 2 mm 이상", w_plate >= 2.0 and thin_pl < 1.0,
+    rows.append(K.row("살 두께: 둘레 판(바깥 테·띠 안쪽 판·입구 다리·꼬치 구멍 둘레) 2 mm 이상", w_plate >= 2.0 and thin_pl < 1.0,
                       f"구멍·벽 사이 {w_plate:.1f} mm, 2 mm 보다 얇은 곳 {thin_pl:.2f} mm²"))
     core = path_poly().difference(LineString(path_pts() + [path_pts()[0]]).buffer(RF + CLR + 0.2, 64))
     thin_core = K.D.thin_area(core, 2.0)
-    rows.append(K.row("살 두께: 톱니 띠의 몸(이뿌리 안쪽) 2 mm 이상", thin_core < 1.0, f"2 mm 보다 얇은 곳 {thin_core:.2f} mm² (톱니 끝은 얇아요: 피니언 이와 같은 굵기)"))
+    rows.append(K.row("살 두께: 톱니 띠의 몸(톱니 뿌리 안쪽) 2 mm 이상", thin_core < 1.0, f"2 mm 보다 얇은 곳 {thin_core:.2f} mm² (톱니 끝은 얇아요: 피니언 톱니와 같은 굵기)"))
     tipt = K.CM.tip_thickness(ZP, M, ra=RA)
-    rows.append(K.row("피니언 굴대가 한 몸(꼬치 구멍 없음) · 이뿌리 둘레 살 · 이끝 두께 0.8 mm 이상", RF - PIN_D / 2 >= 1.5 and tipt >= 0.8,
-                      f"이뿌리 반지름 {RF:.2f} − 굴대 반지름 {PIN_D / 2:g} = {RF - PIN_D / 2:.2f} mm (속이 꽉 찬 한 덩어리), 이끝 반지름 {RA:.2f}(이 높이를 {TIP_F} 로 줄임), 이끝 두께 {tipt:.2f} mm"))
+    rows.append(K.row("피니언 굴대가 한 몸(꼬치 구멍 없음) · 톱니 뿌리 둘레 살 · 톱니 끝 두께 0.8 mm 이상", RF - PIN_D / 2 >= 1.5 and tipt >= 0.8,
+                      f"톱니 뿌리 반지름 {RF:.2f} mm 에서 굴대 반지름 {PIN_D / 2:g} mm 를 빼면 살이 {RF - PIN_D / 2:.2f} mm (속이 꽉 찬 한 덩어리), 톱니 끝 반지름 {RA:.2f}(톱니 높이를 {TIP_F} mm 줄임), 톱니 끝 두께 {tipt:.2f} mm"))
     # 뒤 굴대와 안내 홈
     cover_r = max(Point(*C_at(L_C * i / 1500)).buffer(PIN_D / 2, 24).difference(groove_plan()).area for i in range(0, 1500, 7))
     base_floor = Z_GRV0
     groove_wall = min(K.min_wall(base_plan().difference(groove_plan())), base_floor)
-    rows.append(K.row("뒤 굴대가 바닥판 안내 홈 안에서 길 내내 끼어 있음(피니언이 기울지 않게 앞뒤 두 곳을 받침)",
+    rows.append(K.row("뒤 굴대가 바닥 원판의 안내 홈 안에서 길 내내 끼어 있음(피니언이 기울지 않게 앞뒤 두 곳을 받침)",
                       cover_r < 1e-6 and Z_PL0 - REAR_Z0 >= 0.8 and REAR_Z0 - Z_GRV0 >= 0.3 and base_floor >= 2.0 and groove_wall >= 2.0 and 0.15 <= SLOT_HW - PIN_D / 2 <= 0.3,
-                      f"뒤 굴대 Ø{PIN_D:g}, 홈 폭 {2 * SLOT_HW:.1f}(한쪽 여유 {SLOT_HW - PIN_D / 2:.1f}), 굴대가 홈 속에 {Z_PL0 - REAR_Z0:.1f} mm 들어가고 홈 바닥과 {REAR_Z0 - Z_GRV0:.1f} mm 떨어짐. "
-                      f"홈 아래 바닥 {base_floor:.1f} mm, 홈 옆 살 {groove_wall:.1f} mm. 앞 굴대(세로 홈, z {BAR_Z0:g}~{BAR_Z1:g})와 {BAR_Z0 + BAR_T / 2 - (REAR_Z0 + Z_PL0) / 2:.0f} mm 떨어진 두 곳에서 받쳐요"))
+                      f"뒤 굴대 지름 {PIN_D:g}, 홈 폭 {2 * SLOT_HW:.1f}(한쪽 여유 {SLOT_HW - PIN_D / 2:.1f}), 굴대가 홈 속에 {Z_PL0 - REAR_Z0:.1f} mm 들어가고 홈 바닥과 {REAR_Z0 - Z_GRV0:.1f} mm 떨어짐. "
+                      f"홈 아래 바닥 {base_floor:.1f} mm, 홈 옆 살 {groove_wall:.1f} mm. 앞 굴대(세로 홈, 뒤판 앞 {BAR_Z0:g}~{BAR_Z1:g} mm)와 {BAR_Z0 + BAR_T / 2 - (REAR_Z0 + Z_PL0) / 2:.0f} mm 떨어진 두 곳에서 받쳐요"))
     # 굴대가 홈 속에서 놀아도(한쪽 0.2 mm 옆·위·아래) 톱니가 안 걸림
     wob_ov, wob_g = 0.0, 9e9
     for i in range(0, 1500, 6):
@@ -678,11 +680,11 @@ def check():
     for i in range(600):
         sv = L_C * (i + 0.37) / 600
         neck_gap = min(neck_gap, Point(*C_at(sv)).buffer(NECK_R, 48).distance(tp))
-    rows.append(K.row("목(이 앞)이 휠 이에 안 닿음", neck_gap >= 0.3, f"가장 가까운 거리 {neck_gap:.2f} mm (목 반지름 {NECK_R}, 이뿌리 {RF:.3f})"))
+    rows.append(K.row("목(피니언 톱니 바로 앞의 굵은 부분)이 휠 톱니에 안 닿음", neck_gap >= 0.3, f"가장 가까운 거리 {neck_gap:.2f} mm (목 반지름 {NECK_R}, 톱니 뿌리 반지름 {RF:.3f})"))
     key_pass = 2 * KEY_F < 2 * SLOT_HW - 0.5 and PIN_D < 2 * SLOT_HW
     neck_stop = 2 * NECK_R > 2 * SLOT_HW + 2
     rows.append(K.row("굴대·두 면 깎은 끝이 세로 홈을 지나가고, 목은 못 지나감(피니언이 앞으로 안 빠짐)", key_pass and neck_stop,
-                      f"굴대 Ø{PIN_D:g}, 깎은 끝 폭 {2 * KEY_F:g} < 세로 홈 {2 * SLOT_HW:.1f} < 목 Ø{2 * NECK_R:g}"))
+                      f"굴대 지름 {PIN_D:g}, 깎은 끝 폭 {2 * KEY_F:g} 은 세로 홈 폭 {2 * SLOT_HW:.1f} 보다 좁고, 세로 홈은 목 지름 {2 * NECK_R:g} 보다 좁아요"))
     hub_wall = ARM_W / 2 - (KEY_F + KEY_FIT / 2)
     end_wall = PAD_R - K.FIT_D / 2
     rows.append(K.row("살 두께: 날개 가운데 구멍 둘레·손잡이 꼬치 구멍 둘레", hub_wall >= 2.0 and end_wall >= 2.0 and len(K.D.polys(arm_plan())) == 1,
@@ -694,28 +696,28 @@ def check():
     rows.append(K.row("살 두께: 홈 막대(구멍·홈 둘레)", w_bar >= 2.0 and slot_wall >= 2.0, f"{w_bar:.1f} mm, 세로 홈 옆 {slot_wall:.1f} mm"))
     sl = slot_shape()
     cover = [Point(0, YC - dist(L_C * i / 2000)).buffer(PIN_D / 2, 24).difference(sl).area for i in range(0, 2000, 10)]
-    rows.append(K.row("세로 홈이 피니언 굴대 오르내림을 모두 덮음", max(cover) < 1e-6, f"굴대 중심 y {YC - DMAX:.1f}~{YC - DMIN:.1f}, 홈 y {sl.bounds[1]:.1f}~{sl.bounds[3]:.1f}(여유 0.5)"))
+    rows.append(K.row("세로 홈이 피니언 굴대 오르내림을 모두 덮음", max(cover) < 1e-6, f"굴대 중심은 높이 {YC - DMAX:.1f}~{YC - DMIN:.1f} mm 를 오가고, 홈은 높이 {sl.bounds[1]:.1f}~{sl.bounds[3]:.1f} mm 에 걸쳐 있어요(위아래 여유 0.5)"))
     # 8 겹침: 날개(홈 막대 앞)가 K8 꼬치 끝·바닥에 안 닿음
     reach = ARM_L + PAD_R
     k8_front = WHEEL_SK - 2 - BOARD_T
     k8_gap = (WC[1] - K.SKEWER_D / 2) - ((YC - DMIN) + reach)
     floor_gap = (YC - DMAX) - reach - K.BASE_TOP
     post_front = POST_SK - BOARD_T
-    rows.append(K.row("날개 한 바퀴가 K8 꼬치 끝·기둥 꼬치 끝·바닥판에 안 닿음(날개는 꼬치 끝들보다 앞)", floor_gap > 1 and post_front + 0.3 <= CR_Z0 and k8_front + 0.3 <= CR_Z0,
-                      f"K8 꼬치 앞끝 z {k8_front:g}, 기둥 꼬치 앞끝 z {post_front:g} 모두 날개 뒷면 z {CR_Z0:g} 보다 뒤(위에서 봐서 겹쳐도 앞뒤로 떨어져 있어요), 바닥과 {floor_gap:.1f} mm (날개 반지름 {reach:.1f})"))
+    rows.append(K.row("날개가 한 바퀴 돌아도 K8 꼬치 끝·기둥 꼬치 끝·바닥판에 안 닿음(날개는 꼬치 끝들보다 앞)", floor_gap > 1 and post_front + 0.3 <= CR_Z0 and k8_front + 0.3 <= CR_Z0,
+                      f"K8 꼬치 앞끝은 뒤판 앞 {k8_front:g} mm, 기둥 꼬치 앞끝은 {post_front:g} mm 로 모두 날개 뒷면(뒤판 앞 {CR_Z0:g} mm)보다 뒤에 있어요(앞에서 보면 겹쳐 보여도 앞뒤로 떨어져 있어요). 날개와 바닥은 {floor_gap:.1f} mm 떨어져요(날개가 도는 반지름 {reach:.1f})"))
     # 9 층 틈
-    gaps = dict(바닥판_이=G_Z0 - Z_PL0, 이앞_휠앞=Z_TOP - G_Z1, 목_막대=BAR_Z0 - NECK_Z1,
-                막대_날개=CR_Z0 - BAR_Z1, 휠고리_휠앞=WRING[0] - Z_TOP, 휠고리_막대=BAR_Z0 - WRING[1])
+    gaps = {"바닥 원판과 톱니 사이": G_Z0 - Z_PL0, "톱니 앞면과 휠 앞면 사이": Z_TOP - G_Z1, "목과 홈 막대 사이": BAR_Z0 - NECK_Z1,
+            "홈 막대와 날개 사이": CR_Z0 - BAR_Z1, "휠 앞면과 멈춤 고리 사이": WRING[0] - Z_TOP, "멈춤 고리와 홈 막대 사이": BAR_Z0 - WRING[1]}
     mingap = min(gaps.values())
-    rows.append(K.row("층 사이 틈 0.3 mm 이상(안 붙고 걸리지 않음)", mingap >= 0.3 - 1e-9, ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + " mm"))
+    rows.append(K.row("층 사이 틈 0.3 mm 이상(안 붙고 걸리지 않음)", mingap >= 0.3 - 1e-9, ", ".join(f"{k} {v:.1f} mm" for k, v in gaps.items())))
     # 10 꼬치
     lens_ok = all(s_["len"] % 5 == 0 for s_ in SKEWERS)
     rows.append(K.row("꼬치 길이(5 mm 단위)가 층 쌓기와 맞음", lens_ok and BAR_Z0 + 1 <= k8_front <= BAR_Z1 + 3 and BAR_Z0 + 0.5 <= post_front <= BAR_Z1,
-                      f"K8 앞끝 z {k8_front:g}(막대 {BAR_Z0:.1f}~{BAR_Z1:.1f} 안), 기둥 꼬치 앞끝 z {post_front:g}(기둥 속에서 막대 안으로 {post_front - BAR_Z0:.1f} mm), 손잡이 {HANDLE_LEN} mm"))
-    rows.append(K.row("꼬치가 뒤판에서 앞으로 내민 길이 60 mm 이내", CR_Z0 + HANDLE_LEN <= 60, f"가장 먼 것: 손잡이 꼬치 앞끝 z {CR_Z0 + HANDLE_LEN:.1f}"))
-    rows.append(K.row("굴대 ↔ 세로 홈 여유(한쪽)·날개 구멍", 0.15 <= SLOT_HW - PIN_D / 2 <= 0.3 and 0.1 <= KEY_FIT <= 0.2,
-                      f"세로 홈 {SLOT_HW - PIN_D / 2:.2f} mm (꼬치로 하면 0.5 → 유격), 날개 구멍 지름 여유 {KEY_FIT:.2f}"))
-    rows.append(K.row("휠이 K8 꼬치 둘레를 돌고 앞뒤로 빠지지 않음(고리)", Z_TOP + 0.3 <= WRING[0] + 1e-9 and WRING[1] + 0.3 <= BAR_Z0, f"휠 앞면 z {Z_TOP}, 고리 z {WRING[0]}~{WRING[1]}, 홈 막대 뒷면 {BAR_Z0}"))
+                      f"K8 꼬치 앞끝은 뒤판 앞 {k8_front:g} mm(막대 {BAR_Z0:.1f}~{BAR_Z1:.1f} mm 안), 기둥 꼬치 앞끝은 {post_front:g} mm(기둥 속에서 막대 안으로 {post_front - BAR_Z0:.1f} mm), 손잡이 {HANDLE_LEN} mm"))
+    rows.append(K.row("꼬치가 뒤판에서 앞으로 내민 길이 60 mm 이내", CR_Z0 + HANDLE_LEN <= 60, f"가장 먼 것은 손잡이 꼬치 앞끝으로 뒤판 앞 {CR_Z0 + HANDLE_LEN:.1f} mm"))
+    rows.append(K.row("굴대와 세로 홈 사이 여유(한쪽)·날개 구멍 여유", 0.15 <= SLOT_HW - PIN_D / 2 <= 0.3 and 0.1 <= KEY_FIT <= 0.2,
+                      f"세로 홈 {SLOT_HW - PIN_D / 2:.2f} mm (꼬치로 하면 한쪽 0.5 mm 헐겁게 놀아요), 날개 구멍 지름 여유 {KEY_FIT:.2f} mm"))
+    rows.append(K.row("휠이 K8 꼬치 둘레를 돌고 앞뒤로 빠지지 않음(멈춤 고리)", Z_TOP + 0.3 <= WRING[0] + 1e-9 and WRING[1] + 0.3 <= BAR_Z0, f"휠 앞면은 뒤판 앞 {Z_TOP} mm, 멈춤 고리 {WRING[0]}~{WRING[1]} mm, 홈 막대 뒷면 {BAR_Z0} mm"))
     # 입체 겹침: 길 위 여러 곳 × 날개 두 방향(굴대 끝이 두 면 깎음이라 180° 돌려 끼워도 됨)
     import manifold3d as mf
 
@@ -761,11 +763,11 @@ def check():
                     mb_ = d2[b_] if b_ in d2 else stat[b_]
                     v_ = float(ma_.volume() - (ma_ - mb_).volume())
                     if v_ > worst3:
-                        worst3, where3 = v_, f"{a_}↔{b_} 길 {i}/12, 날개 {off:g}°"
-    rows.append(K.row(f"부품 겹침 0 (길 위 12곳 × 날개 2방향 = {npose}자세, 휠·피니언·날개·손잡이 ↔ 꼬치 끝·고리·홈 막대·뒤판·바닥판)", worst3 < 0.5,
+                        worst3, where3 = v_, f"{a_}와 {b_}, 길 위 {i + 1}번째 곳, 날개 {off:g}°"
+    rows.append(K.row(f"부품 겹침 0 (길 위 12곳에서 날개 2방향씩 모두 {npose}가지 자세, 휠·피니언·날개·손잡이를 꼬치 끝·멈춤 고리·홈 막대·뒤판·바닥판과 견줌)", worst3 < 0.5,
                       f"가장 큰 겹침 {worst3:.3f} mm³ {where3}".rstrip()))
     # 휠이 뒤판 안에 들어가는지
-    rows.append(K.row("휠이 뒤판 안(가로·세로)", WC[0] - R_W > K.BOARD_X[0] and WC[0] + R_W < K.BOARD_X[1] and WC[1] + R_W < K.BOARD_Y[1] and WC[1] - R_W > K.BASE_TOP, f"휠 y {WC[1] - R_W:.1f} ~ {WC[1] + R_W:.1f}, x ±{R_W:.1f}"))
+    rows.append(K.row("휠이 뒤판 안(가로·세로)", WC[0] - R_W > K.BOARD_X[0] and WC[0] + R_W < K.BOARD_X[1] and WC[1] + R_W < K.BOARD_Y[1] and WC[1] - R_W > K.BASE_TOP, f"휠이 차지하는 높이 {WC[1] - R_W:.1f} ~ {WC[1] + R_W:.1f} mm, 가로는 뒤판 가운데에서 양쪽으로 {R_W:.1f} mm"))
     return rows
 
 
@@ -802,8 +804,8 @@ def steps3d():
                       "이 꼬치가 휠의 축이 돼요.",
                  add=[dict(kind="skewer", len=WHEEL_SK, at="K8",
                            solid=sk(WC[0], WC[1], -K.BOARD_T - 2.0, WHEEL_SK - 2.0 - K.BOARD_T))]),
-            dict(text="맹글 휠을 K8 꼬치에 끼워요. 바닥판이 뒤판에 닿고 휠이 가볍게 도는지 봐요. "
-                      "휠 앞면에서 살짝 띄워 얇은 고리(2 mm) 1개를 끼워 빠지지 않게 해요.",
+            dict(text="맹글 휠을 K8 꼬치에 끼워요. 바닥 원판이 뒤판에 닿고 휠이 가볍게 도는지 봐요. "
+                      "휠 앞면에서 살짝 띄워 멈춤 고리(2 mm 얇은 고리) 1개를 끼워 빠지지 않게 해요.",
                  add=[dict(kind="print", file="036-wheel.stl", solid=wheel),
                       dict(kind="ring", t=2, solid=ring(WC[0], WC[1], WRING[0], RING_T))]),
             dict(text=f"{POST_SK} mm 꼬치 2개를 H1, N1 구멍에 꽂아요. 뒤끝이 뒤판 뒷면과 같아지게 밀어 넣어요. "
@@ -812,8 +814,8 @@ def steps3d():
                            solid=sk(POSTS[0][0], POSTS[0][1], -K.BOARD_T, POST_SK - K.BOARD_T)),
                       dict(kind="skewer", len=POST_SK, at="N1",
                            solid=sk(POSTS[1][0], POSTS[1][1], -K.BOARD_T, POST_SK - K.BOARD_T))]),
-            dict(text="피니언(굴대와 한 몸)을 휠 맨 아래, K3 구멍 조금 아래에 넣어요. "
-                      "톱니 쪽이 뒤로 가게 하고, 뒤 굴대가 바닥의 안내 홈에 들어가며 톱니 띠의 바깥쪽 이에 맞물리게 살짝 돌려 가며 끼워요.",
+            dict(text="피니언(굴대와 한 몸)을 휠의 맨 아래쪽에 넣어요. "
+                      "톱니 쪽이 뒤로 가게 하고, 뒤 굴대가 바닥 원판의 안내 홈에 들어가며 톱니 띠의 바깥쪽 톱니에 맞물리게 살짝 돌려 가며 끼워요.",
                  add=[dict(kind="print", file="036-pinion.stl",
                            solid=pinion_solid().rotate((0, 0, thw)).translate((pc[0], pc[1], REAR_Z0)))]),
             dict(text="홈 막대를 앞에서 씌워요. 피니언 굴대를 가운데 세로 홈에 넣고, "

@@ -318,13 +318,13 @@ def sk_solid(p, z0, z1):
 
 
 PARTS = [
-    dict(file="038-gear-drive.stl", label="구동 기어(왼쪽, 손잡이 구멍 달림)", count=1, make=gear_a_body,
-         pose="손잡이 구멍이 막힌 뒷면을 바닥에 놓고 납작하게 뽑아요. 서포트 필요 없어요"),
-    dict(file="038-gear-driven.stl", label="피동 기어(오른쪽, 표시 구멍 달림)", count=1, make=gear_b_body,
-         pose="표시 구멍이 막힌 뒷면을 바닥에 놓고 납작하게 뽑아요. 서포트 필요 없어요"),
+    dict(file="038-gear-drive.stl", label="구동 기어(왼쪽, 손으로 돌리는 쪽, 손잡이 구멍 달림)", count=1, make=gear_a_body,
+         pose="손잡이 구멍이 막힌 뒷면을 바닥에 놓고 납작하게 뽑아요. 서포트(출력할 때 허공을 받쳐 주는 가는 기둥)는 필요 없어요"),
+    dict(file="038-gear-driven.stl", label="피동 기어(오른쪽, 끌려서 도는 쪽, 표시 구멍 달림)", count=1, make=gear_b_body,
+         pose="표시 구멍이 막힌 뒷면을 바닥에 놓고 납작하게 뽑아요. 서포트 없이 뽑혀요"),
     dict(file="038-plate.stl", label="받침판(기둥 2개 달림)", count=1, make=plate_print,
-         pose="판을 바닥에, 기둥이 위로 서게 뽑아요. 서포트 필요 없어요"),
-    dict(file="038-washer.stl", label="누름 와셔(Ø18)", count=2, make=washer_print, pose="납작하게 뽑아요"),
+         pose="판을 바닥에, 기둥이 위로 서게 뽑아요. 서포트 없이 뽑혀요"),
+    dict(file="038-washer.stl", label=f"누름 와셔(지름 {2 * WASH_R:g} mm)", count=2, make=washer_print, pose="납작하게 뽑아요"),
 ]
 SKEWERS = [
     dict(len=SK_LEN, count=2, use="기어 축(받침판 기둥 속을 지나 뒤판에 꽂음, 뒤끝 = 뒤판 뒷면)", at=[HOLE_1, HOLE_2]),
@@ -338,18 +338,18 @@ DEG = 180 / math.pi
 
 # ═════════════════ 안내 글 ═════════════════
 GUIDE = dict(
-    principle="두 기어의 둘레가 세 구간으로 나뉘어 있어요. 기어 중심에서 맞물리는 곳까지의 거리(반지름)가 구간마다 달라요. "
+    principle="왼쪽 기어(구동 기어, 손으로 돌리는 쪽)와 오른쪽 기어(피동 기어, 끌려서 도는 쪽)의 둘레가 세 구간으로 나뉘어 있어요. 기어 중심에서 맞물리는 곳까지의 거리(반지름)가 구간마다 달라요. "
               f"넓은 구간(약 {A0 * DEG:.0f}°)은 두 기어 모두 반지름이 {R0:g} mm 라서 같은 빠르기(1 : 1)로 돌아요. "
-              f"왼쪽 기어의 긴 부채꼴(반지름 {RB:g} mm)이 오른쪽 기어의 짧은 이(반지름 {RS:g} mm)를 밀 때는 오른쪽 기어가 3배 빨리 돌고, "
+              f"왼쪽 기어의 긴 부채꼴(바깥으로 길게 뻗은 부채 모양 구간, 반지름 {RB:g} mm)이 오른쪽 기어의 짧은 이(톱니, 반지름 {RS:g} mm)를 밀 때는 오른쪽 기어가 3배 빨리 돌고, "
               f"반대로 왼쪽의 짧은 이가 오른쪽의 긴 부채꼴을 밀 때는 1/3 로 느려져요. 두 반지름을 더하면 언제나 축 사이 {C:g} mm 예요. "
               "그래서 왼쪽을 같은 빠르기로 한 바퀴 돌리면, 오른쪽은 한 바퀴 중 대부분은 일정하게, 잠깐은 빨리, 잠깐은 천천히 돌아 똑같이 한 바퀴를 돌아요.",
     steps=[
         f"꼬치를 {SK_LEN} mm 로 2개, {HANDLE_LEN} mm 로 1개, {MARK_LEN} mm 로 1개 잘라요. 자른 끝은 사포로 다듬어요.",
-        f"받침판을 기둥이 앞으로 오게 뒤판 앞면에 대고, 두 기둥 구멍을 {HOLE_1}, {HOLE_2} 구멍에 맞춰요. "
+        f"받침판을 기둥이 앞으로 오게 뒤판 앞면에 대고, 두 기둥을 {HOLE_1}, {HOLE_2} 구멍 자리에 맞춰요(조립 그림에 적힌 구멍 이름). "
         f"{SK_LEN} mm 꼬치를 앞에서 기둥 구멍에 꽂아 뒤판까지 밀어요. 꼬치 뒤끝이 뒤판 뒷면과 같아지면 멈춰요.",
         f"구동 기어(손잡이 구멍이 있는 것)를 구멍이 앞으로 오게 {HOLE_1} 기둥에 끼워요. 긴 부채꼴이 오른쪽을 보게 둬요.",
-        f"피동 기어를 {HOLE_2} 기둥에 끼워요. 짧은 이가 있는 오목한 곳이 왼쪽 기어의 긴 부채꼴을 마주 보게 놓고, 이가 맞물리게 살짝 돌려 가며 밀어 넣어요.",
-        "누름 와셔를 두 꼬치에 하나씩 끼워 기둥 끝에 닿을 때까지 밀어요. 기어가 앞으로 빠지지 않아요.",
+        f"피동 기어를 {HOLE_2} 기둥에 끼워요. 피동 기어의 짧은 이가 모여 안쪽으로 들어간 구간이 왼쪽 기어의 긴 부채꼴 쪽을 마주 보게 놓고, 이가 맞물리게 살짝 돌려 가며 밀어 넣어요.",
+        "누름 와셔를 두 꼬치에 하나씩 끼워 기둥 끝에 닿을 때까지 밀어요. 이제 기어가 앞으로 빠지지 않아요.",
         f"{HANDLE_LEN} mm 꼬치를 구동 기어의 손잡이 구멍에, {MARK_LEN} mm 꼬치를 피동 기어의 표시 구멍에 앞에서 끝까지 꽂아요.",
         "손잡이를 같은 빠르기로 천천히 돌려요. 표시 꼬치가 일정하게 돌다가, 잠깐 빨라지고, 잠깐 느려지는 걸 봐요.",
     ],
@@ -357,17 +357,17 @@ GUIDE = dict(
          "왼쪽 기어를 한 바퀴 돌리면 오른쪽 기어는 몇 바퀴 도나요? 빨라진 만큼 어디에서 느려져서 맞춰지나요?"],
     simplify=[
         f"축 사이 {C:g} mm 는 3D 모델과 같아요. 두 축을 모델 자리에서 위로 {O1[1] - MODEL_O1[1]:g} mm 옮겨 구멍 {HOLE_1}·{HOLE_2} 에 맞췄어요.",
-        f"구간의 반지름({R0:g}·{RB:g}·{RS:g} mm)과 각(약 {A0 * DEG:.1f}°·{AB * DEG:.1f}°·{AS * DEG:.1f}°), 이 간격(호 길이 {PITCH:.2f} mm)은 모델과 같아요.",
+        f"구간의 반지름({R0:g}·{RB:g}·{RS:g} mm)과 각(약 {A0 * DEG:.1f}°·{AB * DEG:.1f}°·{AS * DEG:.1f}°), 이 간격(이와 이 사이의 거리 {PITCH:.2f} mm)은 모델과 같아요.",
         "모델은 구간 끝의 이를 덜어 내어 부딪침을 피해요. 그러면 구간이 바뀌는 순간 이가 잠깐 풀려요. 여기서는 왼쪽 기어는 구간마다 이를 다 두고, "
         "오른쪽 기어의 이는 왼쪽 기어를 실제 움직임대로 한 바퀴 굴려 지나간 자리를 파내 만들었어요. 그래서 두 기어의 이 모양이 조금 달라요.",
-        "출력 오차에도 걸리지 않게 이 사이에 틈을 줬어요(한쪽 약 0.1~0.2 mm). 구간이 바뀌는 곳 앞뒤 몇 도 동안은 틈이 1~2 mm 까지 넓어졌다가 "
+        "출력 오차가 있어도 걸리지 않게 이 사이에 틈을 줬어요(한쪽 약 0.1~0.2 mm). 구간이 바뀌는 곳 앞뒤 몇 도 동안은 틈이 1~2 mm 까지 넓어졌다가 "
         "다시 꼭 물려요. 그래서 오른쪽 기어가 구간이 바뀔 때 아주 살짝 멈칫할 수 있어요(풀려서 헛돌지는 않아요).",
-        f"모델의 쇠 축 대신 받침판의 굵은 기둥(Ø{POST_D:g}) 둘레를 기어가 돌아요. 기둥 속은 꼬치가 지나 뒤판에 꽂혀요. "
-        "받침판이 두 기둥 사이를 정확히 지켜요. 모델의 두 축을 잇는 연결대가 이 받침판이에요(기어 뒤).",
+        f"모델의 쇠 축 대신 받침판의 굵은 기둥(지름 {POST_D:g} mm) 둘레를 기어가 돌아요. 기둥 속은 꼬치가 지나 뒤판에 꽂혀요. "
+        "받침판(기어 뒤에 있어요)이 두 기둥 사이를 정확히 지켜 줘서, 두 축을 잇는 연결대 일을 해요.",
         f"손잡이와 표시 꼬치는 모델에 없어요. 원호 구간 가운데에 축에서 {R_H:g} mm 떨어진 구멍을 냈어요. 기어 속은 바퀴살 창으로 비웠어요. 전시대와 화살표는 없어요.",
     ],
-    note="두 기어는 구멍이 막힌 뒷면을 바닥에, 받침판은 판을 바닥에(기둥이 위로), 와셔는 납작하게 놓고 뽑아요. 서포트가 필요 없어요. "
-         "톱니가 가늘어서 벽 3겹 이상, 채움 20% 를 권해요. 첫 층이 퍼져(코끼리 발) 톱니 끝이 거칠면 칼이나 사포로 살짝 다듬어요. "
+    note="두 기어는 구멍이 막힌 뒷면을 바닥에, 받침판은 판을 바닥에(기둥이 위로), 와셔는 납작하게 놓고 뽑아요. 서포트 없이 뽑혀요. "
+         "톱니가 가늘어서 벽 3겹 이상(바깥 테두리를 3줄 이상), 속 채움 20% 를 권해요. 출력 첫 층이 옆으로 퍼져서 톱니 끝이 거칠면 칼이나 사포로 살짝 다듬어요. "
          "두 기어는 모양이 달라요: 손잡이 구멍이 있는 쪽이 왼쪽(구동)이에요.",
 )
 
@@ -488,9 +488,9 @@ def draw_assembly():
     sc = 2.6
     oy = 178 + sc * 150
     f.at(18 + sc * 88, oy, sc)
-    _scene(f, math.radians(15), "왼쪽 긴 부채꼴이 오른쪽 짧은 이를 밀어요", "반지름 45 : 15 → 오른쪽이 3배 빨라요")
+    _scene(f, math.radians(15), "왼쪽 긴 부채꼴이 오른쪽 짧은 이를 밀어요", "반지름 45 : 15, 그래서 오른쪽이 3배 빨라요")
     f.at(518 + sc * 88, oy, sc)
-    _scene(f, math.radians(310), "왼쪽 짧은 이가 오른쪽 긴 부채꼴을 밀어요", "반지름 15 : 45 → 오른쪽이 1/3 로 느려요")
+    _scene(f, math.radians(310), "왼쪽 짧은 이가 오른쪽 긴 부채꼴을 밀어요", "반지름 15 : 45, 그래서 오른쪽이 1/3 로 느려요")
     # 속도비 그래프
     gy0 = oy - sc * 30 + 50
     f.text(20, gy0, "왼쪽 기어를 같은 빠르기로 한 바퀴 돌릴 때 오른쪽 기어의 빠르기(왼쪽의 몇 배)", "h", "start", px=True)
@@ -514,10 +514,10 @@ def draw_assembly():
         d = i / 10
         pts.append(P(d, ratio_at(math.radians(d) + 1e-9)))
     f.raw(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="#c2410c" stroke-width="2.2"/>')
-    f.text(P(AB * DEG / 2, 3)[0], P(0, 3)[1] - 6, f"×3 ({AB * DEG:.0f}°)", "s", px=True)
-    f.text(P(AB * DEG + A0 * DEG / 2, 1)[0], P(0, 1)[1] - 6, f"×1 일정 ({A0 * DEG:.0f}°)", "s", px=True)
-    f.text(P(360 - AS * DEG / 2, 1 / 3)[0], P(0, 1 / 3)[1] - 6, f"×1/3 ({AS * DEG:.0f}°)", "s", px=True)
-    f.text(gx + gw / 2, gtop + gh + 34, f"왼쪽 기어가 돈 각도 — 빨라진 각(3 × {AB * DEG:.1f}°)과 느려진 각({AS * DEG:.1f}° ÷ 3)이 같아서, 오른쪽도 꼭 한 바퀴를 돌아요.", "s", px=True)
+    f.text(P(AB * DEG / 2, 3)[0], P(0, 3)[1] - 6, f"3배 ({AB * DEG:.0f}°)", "s", px=True)
+    f.text(P(AB * DEG + A0 * DEG / 2, 1)[0], P(0, 1)[1] - 6, f"1배 일정 ({A0 * DEG:.0f}°)", "s", px=True)
+    f.text(P(360 - AS * DEG / 2, 1 / 3)[0], P(0, 1 / 3)[1] - 6, f"1/3배 ({AS * DEG:.0f}°)", "s", px=True)
+    f.text(gx + gw / 2, gtop + gh + 34, f"왼쪽 기어가 돈 각도 — 빨라진 각({AB * DEG:.1f}° 의 3배)과 느려진 각({AS * DEG:.1f}° 의 1/3)이 합쳐서, 오른쪽도 꼭 한 바퀴를 돌아요.", "s", px=True)
     # 옆모습
     top = gtop + gh + 72
     f.text(20, top, f"옆모습: {HOLE_1} 축을 세로로 자른 모습 (왼쪽 = 뒤판, 오른쪽 = 앞, 숫자는 두께 mm)", "h", "start", px=True)
@@ -536,11 +536,11 @@ def draw_assembly():
     f.text(zx(SK_Z1) + 6, oy2 + 4, f"축 꼬치 {SK_LEN} mm (뒤판 앞으로 {SK_Z1:g} mm)", "s", "start", px=True)
     f.text(zx(HD_Z1) + 6, oy2 - sv * R_H + 4, f"손잡이 꼬치 {HANDLE_LEN} mm", "s", "start", px=True)
     tx = zx(HD_Z1) + 200
-    for i, ln in enumerate([f"기어 구멍 Ø{BORE_D:g} ↔ 기둥 Ø{POST_D:g}: 한쪽 틈 {BORE_CLR:g} mm",
+    for i, ln in enumerate([f"기어 구멍 Ø{BORE_D:g}, 기둥 Ø{POST_D:g}: 한쪽 틈 {BORE_CLR:g} mm",
                             f"기둥 속 꼬치 구멍 Ø{K.FIT_D:g}(꼭 끼움)",
-                            f"기어 앞뒤로 놀 틈 {POST_Z1 - G_Z1:.1f} mm(턱 ↔ 와셔)",
+                            f"기어 앞뒤로 놀 틈 {POST_Z1 - G_Z1:.1f} mm(턱과 와셔 사이)",
                             f"손잡이·표시 구멍은 막힌 구멍(바닥 {HOLE_FLOOR:g} mm)",
-                            f"꼬치: {SK_LEN} mm × 2, {HANDLE_LEN} mm × 1, {MARK_LEN} mm × 1",
+                            f"꼬치: {SK_LEN} mm 2개, {HANDLE_LEN} mm 1개, {MARK_LEN} mm 1개",
                             "멈춤 고리는 안 써요(누름 와셔를 출력)"]):
         f.text(tx, ytop + 10 + 20 * i, ln, "s", "start", px=True)
     f.h = ybot + 70
@@ -560,16 +560,16 @@ def draw_parts():
         f.path(Polygon(pitch_line(secs)), "none", "#dc2626", 0.8, dash="3 2")
     f.at(300, GY, s1)
     a_r = AS + A0 * 0.3
-    f.label(R0 * math.cos(a_r), R0 * math.sin(a_r), -52, 38, f"원호 이 r {R0:g}", "end")
+    f.label(R0 * math.cos(a_r), R0 * math.sin(a_r), -52, 38, f"원호 구간 반지름 {R0:g}", "end")
     f.label(R_H * math.cos(A_HANDLE), R_H * math.sin(A_HANDLE), -52, -30, f"손잡이 구멍 Ø{K.FIT_D:g}", "end")
     f.label(-BORE_D / 2 * 0.7, -BORE_D / 2 * 0.7, -22, -56, f"기둥 구멍 Ø{BORE_D:g}", "end")
-    f.label(RS * math.cos(AS / 2), RS * math.sin(AS / 2), 22, 54, f"짧은 이 r {RS:g}", "start")
-    f.label(RB * math.cos(-AB / 2), RB * math.sin(-AB / 2), 36, -56, f"긴 부채꼴 r {RB:g}", "start")
+    f.label(RS * math.cos(AS / 2), RS * math.sin(AS / 2), 22, 54, f"짧은 이 반지름 {RS:g}", "start")
+    f.label(RB * math.cos(-AB / 2), RB * math.sin(-AB / 2), 36, -56, f"긴 부채꼴 반지름 {RB:g}", "start")
     f.at(760, GY, s1)
     f.label(R_H * math.cos(B_MARK), R_H * math.sin(B_MARK), 40, 50, f"표시 구멍 Ø{K.FIT_D:g}", "start")
-    f.label(-RB * math.cos(AB / 2), RB * math.sin(AB / 2), -52, 40, f"긴 부채꼴 r {RB:g}", "end")
-    f.label(-RS * math.cos(0.8), -RS * math.sin(0.8), -40, -44, f"짧은 이 r {RS:g}", "end")
-    f.text(510, GY + s1 * 58 + 34, f"두께 {GT:g}. 이 간격(맞닿는 선 위) {PITCH:.2f}, 모듈 약 {M:.2f}. 빨간 점선 = 맞닿는 선, 구간이 바뀌는 곳은 반지름 선으로 꺾여요.", "s", px=True)
+    f.label(-RB * math.cos(AB / 2), RB * math.sin(AB / 2), -52, 40, f"긴 부채꼴 반지름 {RB:g}", "end")
+    f.label(-RS * math.cos(0.8), -RS * math.sin(0.8), -40, -44, f"짧은 이 반지름 {RS:g}", "end")
+    f.text(510, GY + s1 * 58 + 34, f"두께 {GT:g}. 이 간격(맞닿는 선 위에서 이와 이 사이 거리) {PITCH:.2f}. 빨간 점선 = 맞닿는 선, 구간이 바뀌는 곳은 반지름 선으로 꺾여요.", "s", px=True)
     f.text(510, GY + s1 * 58 + 52, "피동 기어의 이는 구동 기어를 한 바퀴 굴려 지나간 자리를 파낸 모양이라 구동 기어와 조금 달라요.", "s", px=True)
     # 받침판
     s2 = 2.6
@@ -595,11 +595,11 @@ def draw_parts():
     f.text(x0, y0, "꼬치 자르기 표 (지름 5 mm 대나무 꼬치, 5 mm 단위)", "h", "start", px=True)
     for i, sk in enumerate(SKEWERS):
         yy = y0 + 26 + 34 * i
-        f.text(x0 + 8, yy, f"{sk['len']} mm × {sk['count']}개" + (f"  → {', '.join(sk['at'])}" if sk["at"] else ""), "t", "start", px=True)
+        f.text(x0 + 8, yy, f"{sk['len']} mm {sk['count']}개" + (f"  구멍 {', '.join(sk['at'])}" if sk["at"] else ""), "t", "start", px=True)
         f.text(x0 + 8, yy + 16, sk["use"], "s", "start", px=True)
     yy = y0 + 26 + 34 * len(SKEWERS) + 6
     bx = outline_a(0).bounds
-    f.text(x0, yy, f"멈춤 고리(공용)는 쓰지 않아요. 누름 와셔 2개가 기어를 잡아요. 더 살 것: 없음. 모두 256 mm 출력판 안에 들어가요(기어 약 {bx[2] - bx[0]:.0f} × {bx[3] - bx[1]:.0f} mm).", "s", "start", px=True)
+    f.text(x0, yy, f"멈춤 고리(공용)는 쓰지 않아요. 누름 와셔 2개가 기어를 잡아요. 더 살 것: 없음. 모두 256 mm 출력판 안에 들어가요(기어는 가로 약 {bx[2] - bx[0]:.0f} mm, 세로 약 {bx[3] - bx[1]:.0f} mm).", "s", "start", px=True)
     f.h = yy + 24
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품 그림")
 
@@ -619,7 +619,7 @@ def draw_steps():
              new=[pl] + posts, sk=sk, stack=[("뒤판", K.BOARD_T, "board"), ("받침판+기둥", POST_Z1, "new")]),
         dict(cap=f"구동 기어를 손잡이 구멍이 앞으로 오게 {HOLE_1} 기둥에 끼워요. 긴 부채꼴이 오른쪽을 보게 둬요.",
              new=[g1], old=[pl] + posts, sk_old=sk, stack=ax + [(f"기어 {GT:g}", GT, "new")]),
-        dict(cap=f"피동 기어를 {HOLE_2} 기둥에 끼워요. 오목한 짧은 이 쪽이 긴 부채꼴을 감싸게 맞물려요.",
+        dict(cap=f"피동 기어를 {HOLE_2} 기둥에 끼워요. 안쪽으로 들어간 짧은 이 구간이 긴 부채꼴과 맞물리게 해요.",
              new=[g2], old=[pl, g1] + posts, sk_old=sk, stack=ax + [(f"기어 {GT:g}", GT, "new")]),
         dict(cap="누름 와셔를 두 꼬치에 끼워 기둥 끝까지 밀어요. 기어가 빠지지 않아요.",
              new=ws, old=[pl, g1, g2], sk_old=sk, stack=ax + [("기어", GT, "old"), ("", POST_Z1 - G_Z1, "gap"), ("와셔", WASH_T, "new")]),
@@ -674,14 +674,14 @@ def check():
     n1, n2 = K.name_of(*O1), K.name_of(*O2)
     rows.append(K.row("축 자리가 뒤판 구멍 위, 축 사이가 격자(10 mm)의 배수이고 모델과 같음",
                       n1 == HOLE_1 and n2 == HOLE_2 and abs(C % K.PITCH) < 1e-9 and abs(C - MODEL_C) < 1e-9,
-                      f"{n1}, {n2}, 축 사이 {C:g} mm (3D 모델 {MODEL_C:g} mm, 두 축을 위로 {O1[1] - MODEL_O1[1]:g} mm 옮김)"))
+                      f"두 축은 {n1}, {n2} 구멍 위에 있고 축 사이는 {C:g} mm 예요(3D 모델도 {MODEL_C:g} mm, 두 축을 위로 {O1[1] - MODEL_O1[1]:g} mm 옮겼어요)"))
     turn2 = 3 * AB + A0 + AS / 3
     arcs = (R0 * A0 / N0, RB * AB / NS, RS * AS / NS)
     rows.append(K.row("구간 설계: 두 반지름 합 = 축 사이, 이 간격 같음, 구동 한 바퀴에 피동 한 바퀴",
                       abs(RB + RS - C) < 1e-9 and abs(2 * R0 - C) < 1e-9 and max(arcs) - min(arcs) < 1e-9 and abs(turn2 - TAU) < 1e-9
                       and abs(drive_k(TAU) - TAU) < 1e-9,
-                      f"45 + 15 = 30 + 30 = {C:g}, 이 간격 {arcs[0]:.4f} / {arcs[1]:.4f} / {arcs[2]:.4f} mm, "
-                      f"각 {AB * DEG:.2f}° + {A0 * DEG:.2f}° + {AS * DEG:.2f}° = 360°, 피동 3×{AB * DEG:.2f} + {A0 * DEG:.2f} + {AS * DEG:.2f}/3 = {turn2 * DEG:.2f}°"))
+                      f"45 + 15 = 30 + 30 = {C:g} mm, 세 구간의 이 간격(이와 이 사이 거리) {arcs[0]:.4f}, {arcs[1]:.4f}, {arcs[2]:.4f} mm, "
+                      f"각 {AB * DEG:.2f}° + {A0 * DEG:.2f}° + {AS * DEG:.2f}° = 360°, 피동은 {AB * DEG:.2f}° 의 3배 + {A0 * DEG:.2f}° + {AS * DEG:.2f}° 의 1/3 = {turn2 * DEG:.2f}°"))
     # 구간별 속도비(맞물린 채 잼: 피동 기어가 노는 범위의 가운데)
     tbl = play_table()
 
@@ -694,14 +694,14 @@ def check():
     rows.append(K.row("구간별 속도비(피동/구동, 맞물린 채 잼) = 3 · 1 · 1/3, 방향 반대",
                       all(abs(m / w - 1) < 0.01 for m, w in meas),
                       f"긴 부채꼴 구간 {meas[0][0]:.4f}(3), 원호 구간 {meas[1][0]:.4f}(1), 짧은 이 구간 {meas[2][0]:.4f}(0.3333). "
-                      f"구동 각 {AB * DEG:.1f}° / {A0 * DEG:.1f}° / {AS * DEG:.1f}° 동안"))
+                      f"구동 기어가 {AB * DEG:.1f}°, {A0 * DEG:.1f}°, {AS * DEG:.1f}° 도는 동안 각각 쟀어요"))
     ov, gap = _scan()
-    rows.append(K.row("한 바퀴(720 자세 + 구간 경계 ±3° 를 0.1° 간격) 두 기어 단면이 겹치지 않음",
+    rows.append(K.row("한 바퀴(720곳 + 구간 경계 앞뒤 3° 를 0.1° 간격으로) 두 기어 단면이 겹치지 않음",
                       ov < 1e-4 and gap >= 0.08, f"겹친 넓이 최대 {ov:.5f} mm², 가장 가까운 거리 {gap:.3f} mm"))
     ov3, _ = _scan(-0.1, 180)
     ov4, _ = _scan(0.3, 180)
     rows.append(K.row("기둥 틈으로 축 사이가 바뀌어도 걸리지 않음(0.1 mm 줄거나 0.3 mm 늘어도)", ov3 < 1e-4 and ov4 < 1e-4,
-                      f"0.1 mm 줄 때 겹침 {ov3:.5f} mm², 0.3 mm 늘 때 겹침 {ov4:.5f} mm². 기어 구멍은 설계보다 0.15~0.2 mm 작게 뽑혀 기둥 틈이 한쪽 0.05 mm 안팎이고, "
+                      f"축 사이가 0.1 mm 줄 때 겹침 {ov3:.5f} mm², 0.3 mm 늘 때 겹침 {ov4:.5f} mm². 기어 구멍은 설계보다 0.15~0.2 mm 작게 뽑혀 기둥 틈이 한쪽 0.05 mm 안팎이고, "
                       "이가 미는 힘은 두 기어를 벌리는 쪽이라 늘어나는 쪽을 더 봤어요(피동 기어를 깎을 때 축 사이를 0.2 mm 늘려서도 굴림)"))
     okp = all(fp is not None for _, fp, _r in tbl)
     sides = [v for _, fp, _r in tbl if fp for v in fp]
@@ -711,11 +711,11 @@ def check():
         near = [max(fp) for th, fp, _r in tbl if fp and abs(((th - T + math.pi) % TAU) - math.pi) <= math.radians(8.1)]
         per.append(f"{nm} 최대 {max(near):.2f}")
     lag = [fp[0] for _, fp, _r in tbl if fp]
-    rows.append(K.row("늘 물려 있음(풀리지 않음): 한 바퀴 + 구간이 바뀌는 곳(−4° ~ +8°, 0.25° 간격) 어디서나 피동 기어가 양쪽에서 막힘, "
-                      "노는 거리가 이 간격의 1/3 이하, 앞으로 미는 쪽 1.5 mm 이하",
+    rows.append(K.row("늘 물려 있음(풀리지 않음): 한 바퀴 내내, 구간이 바뀌는 곳(−4° 에서 +8° 까지 0.25° 간격)에서도 피동 기어가 양쪽에서 막힘, "
+                      "노는 거리가 이 간격의 1/3 이하, 앞으로 미는 쪽은 1.5 mm 이하",
                       okp and min(sides) > 0.02 and max(sides) <= PITCH / 3 and max(lag) <= 1.5,
-                      f"맞닿는 선 위 한쪽 틈 {min(sides):.2f} ~ {max(sides):.2f} mm(이 간격 {PITCH:.2f}), 구간 안 {min(steady):.2f} ~ {max(steady):.2f}, "
-                      f"미는 쪽 최대 {max(lag):.2f}. 경계별 최대: " + ", ".join(per) + " mm. 경계를 넘을 때 잠깐 헐거워졌다가 다시 꼭 물려요"))
+                      f"맞닿는 선 위 한쪽 틈 {min(sides):.2f} ~ {max(sides):.2f} mm(이 간격 {PITCH:.2f} mm), 구간 안 {min(steady):.2f} ~ {max(steady):.2f}, "
+                      f"미는 쪽 최대 {max(lag):.2f} mm. 구간이 바뀌는 곳마다 최대: " + ", ".join(per) + " mm. 경계를 넘을 때 잠깐 헐거워졌다가 다시 꼭 물려요"))
     # 넘겨받기: 구간 경계 앞뒤(0.25° 간격)에서 피동 기어를 미는 쪽 막힘이 갑자기 다가오면 이끝이 부딪혀 걸려요.
     # 앞으로 돌릴 때는 +쪽 틈, 뒤로 돌릴 때는 −쪽 틈이 한 걸음에 줄어드는 양을 봐요(구동이 0.25° 돌 때 맞닿는 선은 약 0.06~0.2 mm 움직임).
     jump = []
@@ -725,32 +725,32 @@ def check():
         jb = max((f1[1] - f0[1]) * r_drv2(t0) for (t0, f0), (t1, f1) in zip(seq, seq[1:]))
         jump.append((nm, jf, jb))
     jmax = max(max(j[1], j[2]) for j in jump)
-    rows.append(K.row("구간이 바뀔 때 넘겨받기가 부드러움(앞으로·뒤로 돌릴 때 모두): 0.25° 마다 미는 쪽 틈이 갑자기 줄지 않음(이끝끼리 부딪히지 않음)",
+    rows.append(K.row("구간이 바뀔 때 넘겨받기가 부드러움(앞으로·뒤로 돌릴 때 모두): 0.25° 마다 미는 쪽 틈이 갑자기 줄지 않음(이끝, 곧 이의 맨 바깥끼리 부딪히지 않음)",
                       jmax <= 0.5,
-                      "한 걸음에 틈이 가장 많이 준 양(앞으로 / 뒤로): " + ", ".join(f"{nm} {jf:.2f} / {jb:.2f}" for nm, jf, jb in jump)
+                      "0.25° 돌 때마다 틈이 가장 많이 준 양(앞으로 돌릴 때 / 뒤로 돌릴 때): " + ", ".join(f"{nm} {jf:.2f} / {jb:.2f}" for nm, jf, jb in jump)
                       + " mm. 헐거워진 동안 피동 기어가 멈춰 있어도 다음 이가 옆면으로 부드럽게 다시 밀어요"))
     # 이 모양
     thin_a = max(_thin(outline_a(L)) for L in range(NL))
     thin_b = max(_thin(outline_b(L)) for L in range(NL))
-    rows.append(K.row("뾰족한 이끝·부스러기 없음(폭 1 mm 보다 가는 조각이 아주 작음)", thin_a < 0.3 and thin_b < 0.3,
+    rows.append(K.row("뾰족한 이끝·부스러기 없음(폭이 1 mm 보다 가는 조각이 아주 작음)", thin_a < 0.3 and thin_b < 0.3,
                       f"가는 조각 가장 큰 넓이: 구동 {thin_a:.3f}, 피동 {thin_b:.3f} mm²"))
     walls = []
     one = True
     for nm, pl in (("구동", plan_a), ("피동", plan_b)):
         for L in range(NL):
-            walls.append((K.min_wall(pl(True, L)), nm))       # 창·구멍 ↔ 이뿌리(바깥 윤곽), 창 ↔ 창
+            walls.append((K.min_wall(pl(True, L)), nm))       # 창·구멍과 이뿌리(바깥 윤곽), 창과 창
             one = one and len(K.D.polys(pl(True, L))) == 1
     wmin = min(walls)
     fixed = dict(허브=HUB_R - BORE_D / 2, 구멍둘레=PAD_R - K.FIT_D / 2, 기둥=(POST_D - K.FIT_D) / 2, 와셔=WASH_R - K.FIT_D / 2, 받침판=PL_R - K.FIT_D / 2)
     fn = min(fixed, key=fixed.get)
-    rows.append(K.row("살 두께 2 mm 이상(기어 창·구멍 둘레, 허브, 기둥, 와셔), 기어는 한 덩어리", wmin[0] >= 2.0 and fixed[fn] >= 2.0 and one,
-                      f"기어 몸 가장 얇은 곳 {wmin[0]:.2f} mm({wmin[1]}), 그 밖 가장 얇은 곳 {fixed[fn]:.2f} mm({fn}), 이뿌리 ~ 창 {RIM:g} mm"))
+    rows.append(K.row("살 두께 2 mm 이상(기어 창·구멍 둘레, 허브(기어 가운데 굵은 부분), 기둥, 와셔), 기어는 한 덩어리", wmin[0] >= 2.0 and fixed[fn] >= 2.0 and one,
+                      f"기어 몸 가장 얇은 곳 {wmin[0]:.2f} mm({wmin[1]}), 그 밖 가장 얇은 곳 {fixed[fn]:.2f} mm({fn}), 이뿌리(이의 맨 아래)에서 창까지 {RIM:g} mm"))
     # 손잡이
     reach = R_H + K.SKEWER_D / 2
     rows.append(K.row("손잡이: 축에서 18 mm 이상, 기어·와셔보다 앞으로 나옴, 꼬치 끝이 뒤판 앞 60 mm 이내, 표시 꼬치와 안 닿음",
                       R_H >= 18 and HD_Z1 <= 60 and R_H - K.SKEWER_D / 2 > WASH_R + 2 and 2 * reach < C - 5,
                       f"손잡이 구멍은 축에서 {R_H:g} mm(막힌 구멍), 꼬치는 뒤판 앞 {HD_Z0:g}~{HD_Z1:g} mm(기어 앞면 {G_Z1:g}, 와셔 앞면 {W_Z1:g}). "
-                      f"손잡이·표시 꼬치가 도는 원(반지름 {reach:.1f})끼리 {C - 2 * reach:.1f} mm 떨어져요"))
+                      f"손잡이·표시 꼬치가 도는 원의 반지름은 구멍 거리 {R_H:g} mm 에 꼬치 굵기의 절반을 더한 {reach:.1f} mm 이고, 두 원 사이는 {C - 2 * reach:.1f} mm 떨어져요"))
     st = _statics()
     worst, where = 0.0, ""
     poses = [TAU * (i + 0.13) / 20 for i in range(20)] + [T + d for T, _ in TRANS for d in (-0.01, 0.01)]
@@ -764,21 +764,21 @@ def check():
                     continue
                 v = float((ma ^ mb).volume())
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} {th * DEG:.0f}°"
-    rows.append(K.row(f"부품 겹침 0({len(poses)} 자세, 구간 경계 앞뒤 포함: 기어 2개·손잡이·표시 꼬치·받침판·와셔·꼬치·뒤판)", worst < 0.05,
+                    worst, where = v, f"{a}와 {b}, {th * DEG:.0f}° 에서"
+    rows.append(K.row(f"부품 겹침 0({len(poses)}곳, 구간 경계 앞뒤 포함: 기어 2개·손잡이·표시 꼬치·받침판·와셔·꼬치·뒤판)", worst < 0.05,
                       f"가장 큰 겹침 {worst:.4f} mm³ {where}".rstrip()))
     gaps = {"받침판 ~ 손잡이 꼬치 끝": HD_Z0 - PL_T, "기어 앞 ~ 와셔": POST_Z1 - G_Z1, "와셔 앞 ~ 축 꼬치 끝": SK_Z1 - W_Z1}
-    rows.append(K.row("높이 쌓기(뒤판 → 받침판 3 → 턱 1 → 기어 8 → 0.3 → 와셔 2.5), 두 기어 같은 높이",
+    rows.append(K.row("높이 쌓기(뒤판에서 앞으로 받침판 3, 턱 1, 기어 8, 틈 0.3, 와셔 2.5 순서), 두 기어 같은 높이",
                       gaps["기어 앞 ~ 와셔"] >= 0.2 and gaps["와셔 앞 ~ 축 꼬치 끝"] >= 2.0 and gaps["받침판 ~ 손잡이 꼬치 끝"] >= 1.0,
                       f"기어는 뒤판 앞 {G_Z0:g}~{G_Z1:g} mm(두 기어 같음), " + ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + " mm"))
-    rows.append(K.row("꼬치 길이 5 mm 단위, 외팔 60 mm 이내", all(s["len"] % 5 == 0 for s in SKEWERS) and SK_Z1 <= 40 and HD_Z1 <= 60 and MK_Z1 <= 60,
+    rows.append(K.row("꼬치 길이 5 mm 단위, 외팔(뒤판 밖으로 나온 꼬치 길이) 60 mm 이내", all(s["len"] % 5 == 0 for s in SKEWERS) and SK_Z1 <= 40 and HD_Z1 <= 60 and MK_Z1 <= 60,
                       f"축 꼬치 {SK_LEN} mm: 뒤판 앞으로 {SK_Z1:g} mm(기둥 속), 손잡이 꼬치 앞끝 {HD_Z1:g} mm, 표시 꼬치 앞끝 {MK_Z1:g} mm"))
-    rows.append(K.row("기어 구멍 ↔ 기둥 한쪽 틈 0.2(한 몸 굴대와 같음), 기둥·와셔는 꼬치에 꼭 끼움",
+    rows.append(K.row("기어 구멍과 기둥 사이 한쪽 틈 0.2 mm(한 몸 굴대와 같음), 기둥·와셔는 꼬치에 꼭 끼움",
                       abs(BORE_CLR - 0.2) < 1e-9 and K.FIT_D - K.SKEWER_D < 0.2,
-                      f"기어 구멍 Ø{BORE_D:g}, 기둥 Ø{POST_D:g}, 기둥·와셔 구멍 Ø{K.FIT_D:g}(꼬치 Ø{K.SKEWER_D:g})"))
+                      f"기어 구멍 지름 {BORE_D:g}, 기둥 지름 {POST_D:g}, 기둥·와셔 구멍 지름 {K.FIT_D:g}(꼬치 지름 {K.SKEWER_D:g}) mm"))
     ext = max(math.hypot(x, y) for L in range(NL) for g in (outline_a(L), outline_b(L)) for x, y in g.exterior.coords)
     rows.append(K.row("기어가 뒤판 안, 바닥판 위", O1[0] - ext > K.BOARD_X[0] and O2[0] + ext < K.BOARD_X[1] and O1[1] - ext > K.BASE_TOP + 10 and O1[1] + ext < K.BOARD_Y[1],
-                      f"기어가 차지하는 곳: 가로 {O1[0] - ext:.1f} ~ {O2[0] + ext:.1f} mm(뒤판 가운데 0), 높이 {O1[1] - ext:.1f} ~ {O1[1] + ext:.1f} mm(바닥판 윗면 {K.BASE_TOP:g})"))
+                      f"기어는 뒤판 가운데에서 왼쪽 {-(O1[0] - ext):.1f} mm ~ 오른쪽 {O2[0] + ext:.1f} mm, 바닥에서 {O1[1] - ext:.1f} ~ {O1[1] + ext:.1f} mm 높이에 있어요(바닥판 윗면 {K.BASE_TOP:g} mm)"))
     return rows
 
 
@@ -790,16 +790,16 @@ def steps3d():
         view=dict(az=-28, el=20, zoom=1.15),
         steps=[
             dict(text=f"무대를 세워 둬요. 꼬치를 {SK_LEN} mm 2개, {HANDLE_LEN} mm 1개, {MARK_LEN} mm 1개로 잘라요.", add=[]),
-            dict(text=f"받침판을 기둥이 앞으로 오게 뒤판에 대고, 기둥 구멍을 {HOLE_1}·{HOLE_2} 구멍에 맞춰요.",
+            dict(text=f"받침판을 기둥이 앞으로 오게 뒤판에 대고, 두 기둥을 {HOLE_1}·{HOLE_2} 구멍 자리에 맞춰요.",
                  add=[dict(kind="print", file="038-plate.stl", solid=plate_solid())]),
             dict(text=f"{SK_LEN} mm 꼬치를 앞에서 두 기둥 구멍에 꽂아 뒤판까지 밀어요. 꼬치 뒤끝이 뒤판 뒷면과 같아지면 멈춰요.",
                  add=[dict(kind="skewer", len=SK_LEN, at=HOLE_1, solid=sk_solid(O1, SK_Z0, SK_Z1)),
                       dict(kind="skewer", len=SK_LEN, at=HOLE_2, solid=sk_solid(O2, SK_Z0, SK_Z1))]),
             dict(text=f"구동 기어(손잡이 구멍이 있는 것)를 구멍이 앞으로 오게 {HOLE_1} 기둥에 끼워요. 긴 부채꼴이 오른쪽을 보게 둬요.",
                  add=[dict(kind="print", file="038-gear-drive.stl", solid=gear_a_at(th))]),
-            dict(text=f"피동 기어를 {HOLE_2} 기둥에 끼워요. 짧은 이가 있는 오목한 곳이 긴 부채꼴을 감싸게 놓고, 이가 맞물리게 살짝 돌려 가며 밀어요.",
+            dict(text=f"피동 기어를 {HOLE_2} 기둥에 끼워요. 피동 기어의 짧은 이가 모여 안쪽으로 들어간 구간이 왼쪽 기어의 긴 부채꼴 쪽을 향하게 놓고, 이가 맞물리게 살짝 돌려 가며 밀어요.",
                  add=[dict(kind="print", file="038-gear-driven.stl", solid=gear_b_at(th))]),
-            dict(text="누름 와셔를 두 꼬치에 하나씩 끼워 기둥 끝에 닿을 때까지 밀어요. 기어가 앞으로 빠지지 않아요.",
+            dict(text="누름 와셔를 두 꼬치에 하나씩 끼워 기둥 끝에 닿을 때까지 밀어요. 이제 기어가 앞으로 빠지지 않아요.",
                  add=[dict(kind="print", file="038-washer.stl", solid=washer_at(O1)),
                       dict(kind="print", file="038-washer.stl", solid=washer_at(O2))]),
             dict(text=f"{HANDLE_LEN} mm 꼬치를 구동 기어 손잡이 구멍에, {MARK_LEN} mm 꼬치를 피동 기어 표시 구멍에 앞에서 끝까지 꽂아요.",

@@ -259,8 +259,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="661.0" y="329.0" class="s" font-size="11" text-anchor="middle">왼쪽(일정)</text>
 <text x="941.0" y="329.0" class="s" font-size="11" text-anchor="middle">오른쪽</text>
 <text x="810.0" y="377.0" class="s" font-size="11" text-anchor="middle">파란 점선 = 두 원뿔이 맞닿아 구르는 원(피치 원: 왼쪽 반지름 23.7, 오른쪽 15.6, 합 39.4)</text>
-<text x="810.0" y="398.0" class="s" font-size="11" text-anchor="middle">이 돌기가 물린 동안 속도 비 = 23.7 ÷ 15.6 = 1.52</text>
-<text x="810.0" y="452.0" class="t" font-size="14" text-anchor="middle">돌기마다 속도 비(오른쪽 ÷ 왼쪽) — 왼쪽 한 바퀴 동안</text>
+<text x="810.0" y="398.0" class="s" font-size="11" text-anchor="middle">이 돌기가 물린 동안 속도 비 = 왼쪽 반지름 23.7 나누기 오른쪽 반지름 15.6 = 1.52</text>
+<text x="810.0" y="452.0" class="t" font-size="14" text-anchor="middle">돌기마다 속도 비(왼쪽이 1일 때 오른쪽 빠르기) — 왼쪽 한 바퀴 동안</text>
 <line x1="600" y1="646" x2="1020" y2="646" stroke="#334155" stroke-width="1"/>
 <line x1="600" y1="557.1" x2="1020" y2="557.1" stroke="#94a3b8" stroke-dasharray="4 3"/>
 <text x="594" y="561.1" text-anchor="end" font-size="11" fill="#475569">1</text>
@@ -301,6 +301,6 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="1002.5" y="584.5" text-anchor="middle" font-size="10" fill="#334155">0.65</text>
 <text x="1002.5" y="660.0" text-anchor="middle" font-size="10.5" fill="#334155">12</text>
 <text x="810.0" y="678.0" text-anchor="middle" font-size="11" fill="#475569">돌기 번호(1~8번은 점점 높아지고, 그 뒤는 낮아져요) · 빨강 = 위 그림의 돌기</text>
-<text x="20.0" y="750.0" class="s" font-size="11" text-anchor="start">꼬치: 15 mm 4개 → G5·O5(아래 받침), L11·O11(위 받침), 30 mm 1개 → 손잡이. 멈춤 고리는 안 써요.</text>
-<text x="20.0" y="772.0" class="s" font-size="11" text-anchor="start">왼쪽이 1/12 바퀴 도는 동안 돌기 하나가 물려요. 낮은 돌기는 오른쪽을 느리게(0.55배), 높은 돌기는 빠르게(1.58배) 돌려요. 속도 비를 모두 더하면 12 → 왼쪽 한 바퀴에 오른쪽도 한 바퀴.</text>
+<text x="20.0" y="750.0" class="s" font-size="11" text-anchor="start">꼬치: 15 mm 4개는 G5·O5(아래 받침)와 L11·O11(위 받침)에 꽂고, 30 mm 1개는 손잡이예요. 멈춤 고리는 안 써요.</text>
+<text x="20.0" y="772.0" class="s" font-size="11" text-anchor="start">왼쪽이 1/12 바퀴 도는 동안 돌기 하나가 물려요. 낮은 돌기는 오른쪽을 느리게(0.55배), 높은 돌기는 빠르게(1.58배) 돌려요. 속도 비를 모두 더하면 12 이라서 왼쪽 한 바퀴에 오른쪽도 한 바퀴예요.</text>
 </svg>

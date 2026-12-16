@@ -211,8 +211,10 @@ def frame_plan():
 
 def mover_frame_print():
     """움직도르래 틀. 뒷면이 바닥(z=0). 가운데 꼬치 구멍(꼭 끼는), 아래 눈 돌기(앞면 z = TAB_FACE − Z0_M)."""
-    tab = Point(0, -D_EYE).buffer(TAB_R, 48).difference(eye_hole())
-    return K.prism(frame_plan(), 0, T_BAR_M) + K.prism(tab, 0, TAB_FACE - Z0_M)
+    # 눈 돌기는 틀 바깥 둘레보다 0.1 mm 안쪽으로 겹쳐 들어가게 세우고(면이 정확히 겹치면 구멍이 생겨요), 줄 구멍은 마지막에 한 번에 뚫는다
+    tab = Point(0, -D_EYE).buffer(TAB_R - 0.1, 48)
+    m = K.prism(frame_shape().difference(K.fit_hole()), 0, T_BAR_M) + K.prism(tab, 0, TAB_FACE - Z0_M)
+    return m - K.prism(eye_hole(), -1, TAB_FACE - Z0_M + 1)
 
 
 # ═════════════════ 줄 걸이(다리 + 구멍 셋 막대) ═════════════════
@@ -771,6 +773,15 @@ _WALL_KO = dict(틀_꼬치구멍둘레="움직도르래 틀의 꼬치 구멍 둘
                 귀_옆="받침 귀 안쪽", 귀_바깥="받침 귀 바깥쪽", 귀_위="받침 귀 위쪽", 구슬_둘레="손잡이 구슬 구멍 둘레")
 
 
+def _watertight(m):
+    """build 와 같게 STL(float32)로 저장했다 다시 읽어 물샐틈없는지"""
+    import io
+    import trimesh
+    data = trimesh.exchange.stl.export_stl(K.to_mesh(m))
+    tm = trimesh.load(io.BytesIO(data), file_type="stl", process=True)
+    return bool(tm.is_watertight)
+
+
 def check():
     rows = []
     poses = [U_MAX * i / 6 for i in range(7)]
@@ -908,6 +919,9 @@ def check():
     gb = ht_1 - GR_H
     rows.append(K.row("바닥 정지·구슬 여유", abs(Y_C0 - BASE_TOP) < 1e-9 and gb >= BASE_TOP + 20.0,
                       f"짐 받침이 바닥판 윗면(높이 {BASE_TOP:g} mm)에 앉아 쉬어요. 구슬을 끝까지 당겼을 때 구슬 아래 {gb:.1f} mm(바닥판 위 {gb - BASE_TOP:.1f} mm)"))
+    wt = {p["file"]: _watertight(p["make"]()) for p in PARTS}
+    rows.append(K.row("STL 이 물샐틈없음(STL 로 저장했다 다시 읽어 봄)", all(wt.values()),
+                      ", ".join(f"{k.replace('022-', '').replace('.stl', '')} {'예' if v else '아니오'}" for k, v in wt.items())))
     # 18. 구멍 크기
     rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05, f"도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}"))
     return rows

@@ -1,0 +1,119 @@
+{
+ "no": 42,
+ "steps": [
+  {
+   "img": "steps/042/step-01.webp",
+   "text": "무대는 세워서 써요. 꼬치를 표대로 잘라요: 40 mm 1개, 20 mm 3개, 25 mm 1개. 이번에는 축이 서로 엇갈린 두 기어를 맞물려요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/042/step-02.webp",
+   "text": "받침의 넓은 면을 뒤판 앞면에 대고 아래 구멍 두 개를 K3·M3 에 맞춰요. 20 mm 꼬치 2개를 뒤판 뒤에서 K3·M3 로 밀어 받침 속까지 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(기어 B 의 비스듬한 굴대 구멍 + 가로 꼬치 구멍)",
+     "n": 1,
+     "icon": "steps/042/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/042/step-03.webp",
+   "text": "기어 B 의 굴대를 받침의 비스듬한 구멍에 앞 왼쪽에서 끝까지 밀어 넣어요. B 는 축이 30° 돌아가 있어서 비스듬히 서요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 기어 B(20이, 곧은 이) + 굴대(한 몸)",
+     "n": 1,
+     "icon": "steps/042/part-gear-b.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/042/step-04.webp",
+   "text": "20 mm 꼬치를 받침 오른쪽 옆면의 구멍에 끝까지 밀어 넣어요. 꼬치가 굴대의 홈에 걸려 B 가 빠지지 않아요. 꼬치 끝이 조금 나와 있어 다시 뺄 수 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/042/step-05.webp",
+   "text": "40 mm 꼬치를 뒤에서 K10 구멍에 꽂아요. 뒤끝이 뒤판 뒷면에서 2 mm 나와요. 두꺼운 고리(4 mm) 3개를 꼬치에 끼워 뒤판까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 3,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/042/step-06.webp",
+   "text": "기어 A 를 팔이 앞으로 오게 K10 꼬치에 끼워요. 이가 비스듬해서 곧게 밀면 B 에 걸려요. 앞에서 보아 시계 반대 방향으로 조금씩 돌리면서 밀면(나사를 돌려 넣듯이) B 와 맞물리며 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 기어 A(18이, 비스듬한 이) + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/042/part-gear-a.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/042/step-07.webp",
+   "text": "얇은 고리(2 mm)를 K10 꼬치 앞에 끼워 기어와 0.5 mm 띄워요. 25 mm 꼬치를 팔 끝 구멍에 앞에서 바닥까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/042/step-08.webp",
+   "text": "손잡이를 잡고 A 를 돌려요. 비스듬히 놓인 B 가 반대 방향으로 조금 느리게 돌아요. A 를 10바퀴 돌리면 B 는 9바퀴 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

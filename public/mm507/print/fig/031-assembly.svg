@@ -310,7 +310,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <line x1="620.0" y1="365.0" x2="620.0" y2="222.5" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
 <text x="602.0" y="297.8" class="s" font-size="11" text-anchor="middle">47.5</text>
 <text x="641.0" y="527.0" class="s" font-size="11" text-anchor="middle">뒤판</text>
-<text x="20.0" y="572.0" class="s" font-size="11" text-anchor="start">꼬치: 45 mm → K6(웜기어 축), 15 mm → K4(받침 고정), 50 mm × 2 → H12·N12(덮개), 30 mm → 손잡이. 멈춤 고리 2 mm 1개.</text>
+<text x="20.0" y="572.0" class="s" font-size="11" text-anchor="start">꼬치: 45 mm 는 K6(웜기어 축), 15 mm 는 K4(받침 고정), 50 mm 2개는 H12·N12(덮개), 30 mm 는 손잡이. 멈춤 고리 2 mm 1개.</text>
 <text x="20.0" y="594.0" class="s" font-size="11" text-anchor="start">손잡이를 오른쪽에서 보아 반시계로 한 바퀴 돌리면 웜기어가 시계 방향으로 이 1개(12°)만큼 돌아요. 30바퀴에 한 바퀴(1 : 30).</text>
 <text x="20.0" y="616.0" class="s" font-size="11" text-anchor="start">웜기어를 손으로 돌려도 웜은 돌지 않아요(스스로 잠김). 받침 하나가 두 축(직각)을 함께 잡아 맞물림이 어긋나지 않아요.</text>
 </svg>

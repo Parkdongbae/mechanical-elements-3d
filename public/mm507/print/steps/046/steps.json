@@ -1,0 +1,145 @@
+{
+ "no": 46,
+ "steps": [
+  {
+   "img": "steps/046/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/046/step-02.webp",
+   "text": "B1 구멍에 40 mm 꼬치를 뒤에서 꼭 끼우고, 고무줄 걸이 기둥을 굵은 발이 뒤판 쪽으로 가게 끝까지 밀어 넣어요. C10 구멍에는 15 mm 멈춤 꼬치를 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "고무줄 걸이 기둥",
+     "n": 1,
+     "icon": "steps/046/part-post.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/046/step-03.webp",
+   "text": "G10 구멍에 45 mm 꼬치를 꽂고 얇은 고리(2 mm) 1개를 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/046/step-04.webp",
+   "text": "고무줄 한쪽 고리를 태엽통 앞쪽 걸이 핀에 먼저 걸어 둬요. 태엽통을 큰 북이 뒤판 쪽으로 가게 꼬치에 끼워요. 뒤쪽 멈춤 턱의 빈 곳에 멈춤 꼬치가 들어가게 돌려 맞춰요. 앞에 얇은 고리 1개로 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "태엽통(끈 북 + 고무줄 감개 + 걸이 핀 + 멈춤 턱, 한 몸)",
+     "n": 1,
+     "icon": "steps/046/part-barrel.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/046/step-05.webp",
+   "text": "O10 구멍에 40 mm 꼬치와 얇은 고리 1개. 퓨지를 손잡이 팔이 앞으로 오게 끼우고 얇은 고리로 막아요. 팔 끝 구멍에 35 mm 꼬치를 앞에서 꽂아 손잡이를 세워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "퓨지(나선 홈 원뿔) + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/046/part-fusee.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/046/step-06.webp",
+   "text": "고무줄의 다른 쪽 고리를 당겨 작은 감개 위쪽을 조금 감아 돌리고, B1 걸이 기둥의 홈에 걸어요. 태엽통이 돌아가 멈춤 턱이 멈춤 꼬치에 닿으면 다 풀린 모습이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "고무줄(접은 길이 약 6 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/046/step-07.webp",
+   "text": "끈(35 cm) 한쪽 끝을 퓨지 앞면 작은 구멍에 꿰어 앞에서 매듭지어요. 넓은 홈에 조금 감고 위로 건너가, 태엽통 북 위쪽에서 왼쪽으로 감아 북 구멍에 꿰어 창 안에서 매요. 느슨하지 않게 매요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 면실) 35 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/046/step-08.webp",
+   "text": "손잡이를 시계 방향으로 천천히 2바퀴 감아요. 끈이 퓨지의 가는 쪽으로 감기고 고무줄이 늘어나요. 손잡이를 잡은 힘이 처음과 끝이 비슷한지 느껴 보고, 놓아서 되돌아가는 것을 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

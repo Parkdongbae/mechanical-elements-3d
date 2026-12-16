@@ -247,14 +247,14 @@ def handle_solid(th1=TH_VIEW):
 
 # ═════════════════ 목록 ═════════════════
 PARTS = [
-    dict(file="034-pinion.stl", label=f"작은 기어({Z1}이) + 손잡이 팔(한 몸)", count=1, make=pinion_solid,
-         pose="기어 뒷면(팔 반대쪽)을 바닥에 놓고 뽑아요. 받침 필요 없음"),
-    dict(file="034-ring.stl", label=f"고리 기어({Z2}이, 안쪽에 이)", count=1, make=ring_solid,
-         pose="한쪽 면을 바닥에 놓고 납작하게 뽑아요. 받침 필요 없음"),
-    dict(file="034-roller-small.stl", label="작은 롤러(테가 있는 굴림 바퀴)", count=2, make=roller_up_solid,
-         pose="큰 원판(테)을 바닥에 놓고 뽑아요. 받침 필요 없음"),
-    dict(file="034-roller-large.stl", label="큰 롤러(테가 있는 굴림 바퀴)", count=1, make=roller_dn_solid,
-         pose="큰 원판(테)을 바닥에 놓고 뽑아요. 받침 필요 없음"),
+    dict(file="034-pinion.stl", label=f"작은 기어(톱니 {Z1}개) + 손잡이 팔(한 몸)", count=1, make=pinion_solid,
+         pose="기어 뒷면(팔 반대쪽)을 바닥에 놓고 뽑아요. 서포트(출력할 때 허공을 받쳐 주는 가는 기둥)는 필요 없어요"),
+    dict(file="034-ring.stl", label=f"고리 기어(톱니 {Z2}개, 안쪽에 톱니)", count=1, make=ring_solid,
+         pose="한쪽 면을 바닥에 놓고 납작하게 뽑아요. 서포트 필요 없어요"),
+    dict(file="034-roller-small.stl", label=f"작은 롤러(테가 있는 굴림 바퀴, 테 지름 {2 * ROLL_UP['rl']:.1f} mm)", count=2, make=roller_up_solid,
+         pose="큰 원판(테)을 바닥에 놓고 뽑아요. 서포트 필요 없어요"),
+    dict(file="034-roller-large.stl", label=f"큰 롤러(테가 있는 굴림 바퀴, 테 지름 {2 * ROLL_DN['rl']:.1f} mm)", count=1, make=roller_dn_solid,
+         pose="큰 원판(테)을 바닥에 놓고 뽑아요. 서포트 필요 없어요"),
 ]
 SKEWERS = [
     dict(len=SK1_LEN, count=1, use="작은 기어 축 (뒤로 2 mm, 앞에 얇은 고리)", at=[H1]),
@@ -265,35 +265,35 @@ RINGS = {2: 4, 4: 0}
 BUY = []
 
 GUIDE = dict(
-    principle=f"고리 모양 큰 기어의 안쪽에 이가 나 있고, 그 안에서 작은 기어가 물려요. 바깥에서 맞물리는 기어 둘은 반대로 돌지만, 안쪽에서 물리면 두 기어가 같은 방향으로 돌아요. "
-              f"작은 기어는 이가 {Z1}개, 고리 기어는 {Z2}개라서 작은 기어가 한 바퀴 돌 때 고리 기어는 {Z1}/{Z2} 바퀴(0.4 바퀴)만 돌아요. "
+    principle=f"고리 모양 큰 기어의 안쪽에 톱니가 나 있고, 그 안에서 작은 기어가 물려요. 바깥에서 맞물리는 기어 둘은 반대로 돌지만, 안쪽에서 물리면 두 기어가 같은 방향으로 돌아요. "
+              f"작은 기어는 톱니가 {Z1}개, 고리 기어는 {Z2}개라서 작은 기어가 한 바퀴 돌 때 고리 기어는 {Z2}분의 {Z1} 바퀴({Z1 / Z2:g} 바퀴)만 돌아요. "
               f"고리 기어는 가운데가 비어 있어서 꼬치로 잡을 수 없어요. 그래서 바깥 둘레를 롤러 3개가 받쳐 줘요.",
     steps=[
         f"꼬치를 {SK1_LEN} mm 4개, {HANDLE_LEN} mm 1개로 잘라요. 자른 끝은 사포로 다듬어요.",
         f"뒤판 뒤에서 {H1}, {HR[0]}, {HR[1]}, {HR[2]} 구멍에 {SK1_LEN} mm 꼬치를 꼭 끼워요. 꼬치 뒤끝은 뒤판 뒷면에서 2 mm 나와요. 가운데 {H_RING} 구멍은 비워 둬요.",
-        f"고리 기어를 뒤판에 대고 {H1} 꼬치가 고리 안에 오게 놓아요. 롤러 꼬치 셋은 고리 바깥에 있어요. 아직 고리 기어를 잡아 주는 것이 없으니 한 손으로 받쳐 들어요. 손을 떼면 아래 두 꼬치({HR[1]}·{HR[2]})에 얹혀서 살짝 내려앉아요.",
-        f"아래 {HR[1]}(작은 롤러)와 오른쪽 {HR[2]}(큰 롤러) 꼬치에 롤러를 먼저 끼워요(고리 기어를 가운데로 받쳐 든 채). 큰 원판(테)이 앞으로 오게 해요. 테가 고리 기어의 앞 둘레를 살짝 덮고, 고리 기어가 이 두 롤러에 얹혀 받쳐져요.",
-        f"작은 기어({Z1}이)를 {H1} 꼬치에 끼워요. 팔이 앞으로 오게 하고, 고리 기어의 이 사이로 이가 들어가게 살짝 돌려 가며 밀어요.",
+        f"고리 기어를 뒤판에 대고 {H1} 꼬치가 고리 안에 오게 놓아요. 롤러 꼬치 셋은 고리 바깥에 있어요. 아직 고리 기어를 잡아 주는 것이 없으니 한 손으로 받쳐 들고 있어요. 다음 단계에서 롤러를 끼울 때까지 손을 떼면 안 돼요.",
+        f"아래 {HR[1]}(작은 롤러)와 오른쪽 {HR[2]}(큰 롤러) 꼬치에 롤러를 먼저 끼워요(고리 기어는 한 손으로 받쳐 든 채). 큰 원판(테)이 앞으로 오게 해요. 테가 고리 기어의 앞 둘레를 살짝 덮고, 고리 기어가 이 두 롤러에 얹혀 받쳐져요. 이제 손을 떼도 돼요.",
+        f"작은 기어(톱니 {Z1}개)를 {H1} 꼬치에 끼워요. 팔이 앞으로 오게 하고, 고리 기어의 톱니 사이로 톱니가 들어가게 살짝 돌려 가며 밀어요.",
         f"마지막으로 위 {HR[0]}(작은 롤러) 꼬치에 롤러를 끼워요. 이제 고리 기어가 롤러 셋에 에워싸여요.",
         "네 꼬치 앞에 얇은 고리를 1개씩 밀어 넣어요. 롤러와 작은 기어가 빠지지 않고, 0.5 mm 쯤 헐렁해야 가볍게 돌아요.",
         f"{HANDLE_LEN} mm 꼬치를 작은 기어 팔 끝 구멍에 앞에서 꽂아요. 뒤끝이 작은 기어 앞면에 닿게 해요.",
         "손잡이를 잡고 작은 기어를 돌려요. 고리 기어가 같은 방향으로 천천히 돌아요. 롤러도 같이 굴러요.",
     ],
-    ask=[f"작은 기어를 한 바퀴({Z1}칸) 돌리면 고리 기어는 몇 칸 돌까요? 두 기어가 같은 방향으로 도는 까닭이 뭘까요?",
-         "바깥에서 맞물리는 평기어(24번)는 반대로 돌았어요. 안쪽에서 맞물리면 왜 같은 방향일까요? 고리 기어의 이를 작은 기어 둘레에 그려 봐요."],
+    ask=[f"작은 기어를 한 바퀴(톱니 {Z1}개만큼) 돌리면 고리 기어는 톱니 몇 개만큼 돌까요? 두 기어가 같은 방향으로 도는 까닭이 뭘까요?",
+         "바깥에서 맞물리는 두 기어는 서로 반대로 돌았어요. 안쪽에서 맞물리면 왜 같은 방향일까요? 고리 기어의 톱니를 작은 기어 둘레에 그려 봐요."],
     simplify=[
-        f"3D 모델은 이 수가 20 : 48 이고 두 축 사이가 31.5 mm 예요. 구멍 격자에 맞게 두 축 사이를 30 mm(3칸, {H1} 과 {H_RING})로 하고, "
-        f"이 수를 {Z1} : {Z2}, 모듈(이 크기를 나타내는 값)을 2.25 → {M} mm 로 골랐어요. 속도 비는 5/12(0.417)에서 2/5(0.4)로 바뀌어요.",
-        f"모델의 링 중심 (0, 87.5)·피니언 (−31.5, 87.5) 은 {H_RING} (0, 100)·{H1} (−30, 100) 으로 옮겼어요(12.5 mm 위로, 1.5 mm 오른쪽으로).",
-        f"롤러는 모델처럼 3개(왼쪽 위·왼쪽 아래·오른쪽)로 받쳐요. 구멍 격자에 맞는 자리({HR[0]}, {HR[1]}, {HR[2]})로 정하고, 롤러 크기를 자리에 맞게 바꿨어요(반지름 {ROLL_UP['r']:.1f}, {ROLL_DN['r']:.1f} mm). 모델은 반지름이 같고 30°·150°·270° 예요.",
-        "모델의 롤러는 링 테두리와 같은 속도로 구르게 되어 있어요. 여기서는 롤러가 꼬치에 헐겁게 끼어 링에 이끌려 돌 뿐이에요(링을 잡아 주는 일이 목적이에요).",
-        f"롤러에 앞쪽 테(립)를 달아 고리 기어가 앞으로 빠지지 않게 했어요(모델에는 없어요). 롤러와 링 사이 틈은 {GAP_R} mm 예요.",
-        f"출력할 때 이 두께를 기어마다 {BL} mm 씩 깎아 이 사이에 틈(백래시)을 줬어요. 틈이 없으면 프린터 오차에 이가 끼어 안 돌아요.",
-        "손으로 돌릴 손잡이 팔(작은 기어 앞에 한 몸)과 손잡이 꼬치는 모델에 없어요. 모델의 회전 화살표와 이름표 대신 손잡이로 돌려요.",
-        "모델의 피니언은 축에 끼어 같이 돌아요. 여기서는 꼬치가 뒤판에 꼭 끼어 멈춰 있고 기어가 그 둘레를 돌아요(한쪽 0.2 mm 헐거워요). 이 틈도 맞물림 검사에 넣었어요.",
+        f"3D 모델은 톱니 수가 20 : 48 이고 두 축 사이가 31.5 mm 예요. 구멍 격자에 맞게 두 축 사이를 30 mm(3칸, {H1} 과 {H_RING})로 하고, "
+        f"톱니 수를 {Z1} : {Z2}, 모듈(톱니 크기를 나타내는 값)을 2.25 mm 에서 {M} mm 로 골랐어요. 속도 비는 5/12(0.417)에서 2/5(0.4)로 바뀌어요.",
+        f"3D 모델의 고리 기어 중심은 {H_RING} 구멍으로 {C2[1] - MODEL_C2[1]:g} mm 위로, 작은 기어 축은 {H1} 구멍으로 {P1[0] - MODEL_C1[0]:g} mm 오른쪽·{P1[1] - MODEL_C1[1]:g} mm 위로 옮겼어요.",
+        f"롤러는 모델처럼 3개(왼쪽 위·왼쪽 아래·오른쪽)로 받쳐요. 구멍 격자에 맞는 자리({HR[0]}, {HR[1]}, {HR[2]})로 정하고, 롤러 크기를 자리에 맞게 바꿨어요(작은 롤러는 몸 반지름 {ROLL_UP['r']:.1f} mm·테 반지름 {ROLL_UP['rl']:.1f} mm, 큰 롤러는 몸 반지름 {ROLL_DN['r']:.1f} mm·테 반지름 {ROLL_DN['rl']:.1f} mm). 모델은 롤러 크기가 모두 같고 고리 기어 둘레의 30°·150°·270° 자리에 있어요.",
+        "모델의 롤러는 고리 기어 테두리와 같은 속도로 구르게 되어 있어요. 여기서는 롤러가 꼬치에 헐겁게 끼어 고리 기어에 이끌려 돌 뿐이에요(고리 기어를 잡아 주는 일이 목적이에요).",
+        f"롤러에 앞쪽 테를 달아 고리 기어가 앞으로 빠지지 않게 했어요(모델에는 없어요). 롤러와 고리 기어 사이 틈은 {GAP_R} mm 예요.",
+        f"출력할 때 톱니 두께를 기어마다 {BL} mm 씩 깎아 톱니 사이에 틈(백래시)을 줬어요. 틈이 없으면 프린터 오차에 톱니가 끼어 안 돌아요.",
+        "손으로 돌릴 손잡이 팔(작은 기어 앞에 한 몸)과 손잡이 꼬치는 모델에 없어요. 모델의 돌림 화살표와 이름표 대신 손잡이로 돌려요.",
+        "모델의 작은 기어는 축에 끼어 같이 돌아요. 여기서는 꼬치가 뒤판에 꼭 끼어 멈춰 있고 기어가 그 둘레를 돌아요(한쪽 0.2 mm 헐거워요). 이 틈도 맞물림 검사에 넣었어요.",
     ],
-    note="피니언과 링 모두 한쪽 면을 바닥에 놓고 뽑아요(받침 없음). 롤러는 큰 원판(테)을 바닥에 놓고 뽑아요. 이가 가늘어서 채움 20% 이상, 벽 3겹 이상을 권해요. "
-         "기어는 같은 프린터·같은 설정으로 뽑아야 이가 잘 맞아요. 이 사이가 빡빡하면 이 옆면을 사포로 살짝 문질러요. 롤러와 고리 기어 사이는 0.2 mm 만 떠 있어서, 고리 기어가 롤러에 끼어 안 돌면 롤러 둘레를 사포로 살짝 갈아요. "
+    note="작은 기어와 고리 기어 모두 한쪽 면을 바닥에 놓고 뽑아요(서포트 없음). 롤러는 큰 원판(테)을 바닥에 놓고 뽑아요. 톱니가 가늘어서 속 채움 20% 이상, 바깥 벽 3겹 이상을 권해요. "
+         f"기어는 같은 프린터·같은 설정으로 뽑아야 톱니가 잘 맞아요. 톱니 사이가 빡빡하면 톱니 옆면을 사포로 살짝 문질러요. 롤러와 고리 기어 사이는 {GAP_R} mm 만 떠 있어서, 고리 기어가 롤러에 끼어 안 돌면 롤러 둘레를 사포로 살짝 갈아요. "
          "고리 기어와 뒤판이 맞닿는 면, 롤러가 닿는 둘레에 초를 문지르면 더 잘 돌아요.",
 )
 
@@ -360,7 +360,7 @@ def _side_roller(f, ox, oy, sc, rd, label):
     f.text(-BOARD_T / 2, lo - 4.5, "뒤판 6", "s")
     f.text(-3.0, lo - 10.0, f"롤러 몸 {BODY_H:g}", "s", "start")
     f.text(ROLL_H + 5.0, lo - 10.0, f"테 {LIP_T:g}", "s", "start")
-    f.text(RT / 2, v0 + 1.6, f"링 {RT:g}", "s")
+    f.text(RT / 2, v0 + 1.6, f"고리 기어 {RT:g}", "s")
     f.text(SKR_Z[1] + 2.0, -1.0, f"꼬치 {SKR_LEN} mm", "s", "start")
     f.text(Z_RING_R[1] + 2.0, -K.RING_OD / 2 - 3.5, "고리 2", "s", "start")
     f.text(-BOARD_T, top + 5.0, label, "t", "start")
@@ -387,25 +387,25 @@ def draw_assembly():
         f.skewer_end(rd["x"], rd["y"], hn, dy=9.5 if rd is ROLL[0] else -9.5)
     f.arc_arrow(P1[0], P1[1], RA1 + 5.0, -50, 50)
     f.arc_arrow(C2[0], C2[1], R_OUT + 6.0, -70, -15)
-    f.text(C2[0] + 22, C2[1] + 16.0, f"작은 기어 {Z1}이", "t")
+    f.text(C2[0] + 22, C2[1] + 16.0, f"작은 기어 톱니 {Z1}개", "t")
     f.text(C2[0] + 22, C2[1] + 10.5, "(반시계)", "s")
-    f.text(C2[0] + 20, C2[1] - 66.0, f"고리 기어 {Z2}이(반시계)", "t", "start")
+    f.text(C2[0] + 20, C2[1] - 66.0, f"고리 기어 톱니 {Z2}개(반시계)", "t", "start")
     f.text(C2[0] + 6, C2[1] - 8.0, f"가운데 {H_RING} 는 비어 있어요", "s", "start")
     hx, hy = handle_pt()
     f.label(hx, hy, hx + 4, hy + 17, "손잡이 꼬치", "start")
     f.label(ROLL_UP["x"] + 6, ROLL_UP["y"] + 6, ROLL_UP["x"] + 22, ROLL_UP["y"] + 12, "작은 롤러(2개)", "start")
     f.label(ROLL_DN["x"] + 7, ROLL_DN["y"] - 5, ROLL_DN["x"] + 22, ROLL_DN["y"] - 12, "큰 롤러", "start")
-    f.dimension(P1[0], 60, C2[0], 60, f"축 사이 {C_DIST:g} mm (피치 반지름 {RP2:g} − {RP1:g})", (0, 14))
+    f.dimension(P1[0], 60, C2[0], 60, f"축 사이 {C_DIST:g} mm (피치 반지름 {RP2:g} 빼기 {RP1:g})", (0, 14))
     base = oy - 12 * sc + 40
-    f.text(20, base, "주황 빗금 = 출력 부품(롤러의 연한 큰 원이 앞쪽 테), 갈색 원 = 꼬치 끝, 주황 점선 = 피치원, 파란 글자 = 꽂는 구멍 이름.", "s", "start", px=True)
-    f.text(20, base + 18, f"꼬치: {H1}·{HR[0]}·{HR[1]}·{HR[2]} 에 {SK1_LEN} mm, 손잡이 {HANDLE_LEN} mm. 얇은 고리 4개. 두 기어는 이 두께에서 {BL} mm 씩 깎아 틈을 줬어요.", "s", "start", px=True)
-    f.text(20, base + 36, f"잇수 {Z1} : {Z2} → 고리 기어는 작은 기어의 {Z1 / Z2:.2f} 배로 천천히, 같은 방향으로 돌아요(작은 기어가 {Z2 / Z1:.1f} 배 빨리).", "s", "start", px=True)
+    f.text(20, base, "주황 빗금 = 출력 부품(롤러의 연한 큰 원이 앞쪽 테), 갈색 원 = 꼬치 끝, 주황 점선 = 피치원(두 기어가 굴러 맞닿는 원), 파란 글자 = 꽂는 구멍 이름.", "s", "start", px=True)
+    f.text(20, base + 18, f"꼬치: {H1}·{HR[0]}·{HR[1]}·{HR[2]} 에 {SK1_LEN} mm, 손잡이 {HANDLE_LEN} mm. 얇은 고리 4개. 두 기어는 톱니 두께에서 {BL} mm 씩 깎아 틈을 줬어요.", "s", "start", px=True)
+    f.text(20, base + 36, f"톱니 수 {Z1} : {Z2} 라서 고리 기어는 작은 기어의 {Z1 / Z2:.2f}배로 천천히, 같은 방향으로 돌아요(작은 기어가 {Z2 / Z1:.1f}배 빨리 돌아요).", "s", "start", px=True)
     top = base + 78
     f.text(20, top, "옆모습: 축 자리를 지나는 자름면 (왼쪽이 뒤판, 숫자는 두께 mm)", "h", "start", px=True)
     sv = 4.0
     oy_s = top + 40 + sv * (ARM_L + PAD_R + 8 + 6)
     _side_pinion(f, 60 + sv * BOARD_T, oy_s, sv, "작은 기어 + 팔")
-    _side_roller(f, 560 + sv * BOARD_T, oy_s, sv, ROLL_DN, "큰 롤러와 링 둘레")
+    _side_roller(f, 560 + sv * BOARD_T, oy_s, sv, ROLL_DN, "큰 롤러와 고리 기어 둘레")
     f.h = oy_s + sv * (-SIDE_LO + 12)
     return f.save(f"{NO:03d}-assembly.svg", f"{NO:03d} {NAME} 조립 그림")
 
@@ -416,23 +416,23 @@ def draw_parts():
     # 링
     s0 = 2.25
     f.at(190, 200, s0)
-    f.text(190, 52, f"① 고리 기어 1개 ({Z2}이)", "t", px=True)
+    f.text(190, 52, f"① 고리 기어 1개 (톱니 {Z2}개)", "t", px=True)
     f.printed(ring_plan(), 0.95)
     f.path(Point(0, 0).buffer(RP2, 256), "none", "#c2410c", 0.6, 1.0, dash="2 2")
     f.dimension(-R_OUT, -R_OUT - 5, R_OUT, -R_OUT - 5, f"바깥 지름 {2 * R_OUT:g}", (0, 14))
-    f.text(190, 200 + s0 * R_OUT + 52, f"두께 {RT:g}. 안쪽 이끝 지름 {2 * RT2:g}, 이뿌리 지름 {2 * RR2:.1f}, 모듈 {M:g}", "s", px=True)
+    f.text(190, 200 + s0 * R_OUT + 52, f"두께 {RT:g}. 안쪽 톱니 끝 지름 {2 * RT2:g}, 톱니 뿌리 지름 {2 * RR2:.1f}, 모듈 {M:g}(톱니 크기)", "s", px=True)
     # 피니언
     s1 = 3.4
     f.at(560, 200, s1)
-    f.text(560, 52, f"② 작은 기어 + 손잡이 팔 1개 ({Z1}이)", "t", px=True)
+    f.text(560, 52, f"② 작은 기어 + 손잡이 팔 1개 (톱니 {Z1}개)", "t", px=True)
     f.printed(gear1_plan(), 0.95)
     f.printed(arm_plan(), 1.0, "hp2", 1.0)
     f.path(Point(0, 0).buffer(RP1, 128), "none", "#c2410c", 0.6, 1.0, dash="2 2")
-    f.dimension(-RA1, -RA1 - 4, RA1, -RA1 - 4, f"이끝 지름 {2 * RA1:g}", (0, 14))
+    f.dimension(-RA1, -RA1 - 4, RA1, -RA1 - 4, f"톱니 끝 지름 {2 * RA1:g}", (0, 14))
     f.label(0, ARM_L + 2, 16, ARM_L + 14, f"손잡이 꼬치 구멍 Ø{K.FIT_D:g}", "start")
     f.text(560 + 16 * s1 + 6, 200 - s1 * (ARM_L + 14) + 24, f"(축에서 {ARM_L:g} mm)", "s", "start", px=True)
     f.label(-HUB_R * 0.4, 0, -RA1 - 4, 6, f"꼬치 구멍 Ø{K.TURN_D:g}", "end")
-    f.text(560, 200 + s1 * RA1 + 44, f"기어 두께 {GT:g} + 팔 {ARM_T:g}. 이뿌리 지름 {2 * RF1:g}", "s", px=True)
+    f.text(560, 200 + s1 * RA1 + 44, f"기어 두께 {GT:g} + 팔 {ARM_T:g}. 톱니 뿌리 지름 {2 * RF1:g}", "s", px=True)
     # 롤러
     for rd, nm, cnt, cx in [(ROLL_UP, "③ 작은 롤러", 2, 120), (ROLL_DN, "④ 큰 롤러", 1, 330)]:
         s2 = 3.2
@@ -446,23 +446,23 @@ def draw_parts():
         f.text(cx, cy + s2 * rd["rl"] + 66, f"몸 {BODY_H:g} + 테 {LIP_T:g}", "s", px=True)
     # 이 확대
     f.at(640, 600, 10.0)
-    f.text(640, 455, "이 모양 확대(작은 기어 이 2개)", "t", px=True)
+    f.text(640, 455, "톱니 모양 확대(작은 기어 톱니 2개)", "t", px=True)
     sect = affinity.translate(affinity.rotate(spur_outline(Z1, M, BL), 0, origin=(0, 0)), -RP1, 0.0)
     f.printed(sect.intersection(box(-9, -11, 9, 11)), 0.95)
     f.polyline([(-RP1 + RP1 * math.cos(a / 400.0), RP1 * math.sin(a / 400.0)) for a in range(-100, 101)], "#c2410c", 0.8, dash="2 2")
     tip = K.CM.tip_thickness(Z1, M, s=math.pi * M / 2 - BL)
-    f.text(640, 600 + 10 * 11 + 18, f"이 높이 {RA1 - RF1:.2f} mm, 이끝 두께 {tip:.2f} mm", "s", px=True)
+    f.text(640, 600 + 10 * 11 + 18, f"톱니 높이 {RA1 - RF1:.2f} mm, 톱니 끝 두께 {tip:.2f} mm", "s", px=True)
     # 표
     x0, y0 = 40, 760
     f.text(x0, y0, "꼬치 자르기 표 (지름 5 mm 대나무 꼬치, 5 mm 단위)", "h", "start", px=True)
     for i, sk in enumerate(SKEWERS):
         yy = y0 + 28 + 36 * i
-        f.text(x0 + 8, yy, f"{sk['len']} mm × {sk['count']}개" + (f"  → {', '.join(sk['at'])}" if sk["at"] else "  (팔 끝 구멍)"), "t", "start", px=True)
+        f.text(x0 + 8, yy, f"{sk['len']} mm {sk['count']}개" + (f"  (구멍 {', '.join(sk['at'])})" if sk["at"] else "  (팔 끝 구멍)"), "t", "start", px=True)
         f.text(x0 + 8, yy + 17, sk["use"], "s", "start", px=True)
     yy = y0 + 28 + 36 * len(SKEWERS) + 6
     f.text(x0, yy, f"멈춤 고리(공용) 얇은 것 2 mm: {RINGS[2]}개(꼬치마다 1개)", "t", "start", px=True)
     f.text(x0, yy + 22, f"두꺼운 것(4 mm) {RINGS[4]}개. 더 살 것: 없음(고무줄·끈 안 써요).", "t", "start", px=True)
-    f.text(x0, yy + 44, f"모두 256 mm 출력판 안에 들어가요(가장 큰 것 지름 {2 * R_OUT:.0f} mm).", "s", "start", px=True)
+    f.text(x0, yy + 44, f"모두 256 mm 출력판 안에 들어가요(가장 큰 것 지름 {2 * R_OUT:.0f} mm). 그림의 Ø 는 지름 표시예요.", "s", "start", px=True)
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품 그림")
 
 
@@ -480,12 +480,12 @@ def draw_steps():
     steps = [
         dict(cap=f"{H1}, {HR[0]}, {HR[1]}, {HR[2]} 구멍에 꼬치 {SK1_LEN} mm 를 뒤에서 꽂아요. 뒤끝은 뒤판 뒷면에서 2 mm 나와요. 가운데 {H_RING} 는 비워 둬요.",
              sk=allsk, stack=ax + [("앞으로 17", 17, "gap")], stack_title="꼬치 옆모습"),
-        dict(cap="고리 기어를 뒤판에 대고 놓아요. 작은 기어 꼬치가 고리 안에 와요. 한 손으로 받쳐 들어요.",
+        dict(cap="고리 기어를 뒤판에 대고 놓아요. 작은 기어 꼬치가 고리 안에 와요. 롤러를 끼울 때까지 한 손으로 받쳐 들어요.",
              new=[ring], sk_old=allsk, stack=ax + [(f"고리 기어 {RT:g}", RT, "new")], stack_title="고리 기어 옆모습"),
-        dict(cap=f"아래 {HR[1]}(작은 롤러)와 오른쪽 {HR[2]}(큰 롤러)에 롤러를 먼저 끼워요(고리 기어를 가운데로 받쳐 든 채). 큰 원판(테)이 앞으로 와 고리 기어 둘레를 덮고, 받쳐 줘요.",
+        dict(cap=f"아래 {HR[1]}(작은 롤러)와 오른쪽 {HR[2]}(큰 롤러)에 롤러를 먼저 끼워요(고리 기어는 한 손으로 받쳐 든 채). 큰 원판(테)이 앞으로 와 고리 기어 둘레를 덮고 받쳐 줘요. 손을 떼도 돼요.",
              new=[rolls[1], rolls[2]] + [lips[1].buffer(0.01), lips[2].buffer(0.01)], old=[ring], sk_old=[H1, HR[0]],
              stack=ax + [(f"롤러 몸 {BODY_H:g}", BODY_H, "new"), (f"테 {LIP_T:g}", LIP_T, "new")], stack_title="롤러 옆모습"),
-        dict(cap=f"작은 기어({Z1}이)를 {H1} 꼬치에 끼워요. 고리 기어의 이 사이로 이가 들어가게 살짝 돌려 가며 밀어요.",
+        dict(cap=f"작은 기어(톱니 {Z1}개)를 {H1} 꼬치에 끼워요. 고리 기어의 톱니 사이로 톱니가 들어가게 살짝 돌려 가며 밀어요.",
              new=[p1, arm], old=[ring, rolls[1], rolls[2], lips[1], lips[2]], sk_old=[H1, HR[0]],
              stack=ax + [(f"작은 기어 {GT:g}", GT, "new"), (f"팔 {ARM_T:g}", ARM_T, "new")], stack_title="작은 기어 옆모습"),
         dict(cap=f"마지막으로 위 {HR[0]}(작은 롤러)에 롤러를 끼워요. 이제 고리 기어가 롤러 셋에 에워싸여요.",
@@ -535,12 +535,12 @@ def check():
     rows = []
     # 1 축 자리·축 사이 거리
     names = [K.name_of(*P1), K.name_of(*C2)] + [K.name_of(*p) for p in PR]
-    rows.append(K.row("축 자리가 뒤판 구멍 위(작은 기어·링 가운데·롤러 셋)", names == [H1, H_RING] + HR and abs(P1[1] - C2[1]) < 1e-9,
-                      f"{H1}({P1[0]:g}, {P1[1]:g}), {H_RING}({C2[0]:g}, {C2[1]:g}), " + ", ".join(f"{h}({p[0]:g}, {p[1]:g})" for h, p in zip(HR, PR))))
-    rows.append(K.row("축 사이 거리 = 모듈 × (링 이 − 피니언 이) ÷ 2 = 구멍 3칸", abs(M * (Z2 - Z1) / 2 - C_DIST) < 1e-9 and abs(C_DIST - 30.0) < 1e-9 and abs(RP2 - RP1 - C_DIST) < 1e-9,
-                      f"{M:g} × ({Z2} − {Z1}) ÷ 2 = {M * (Z2 - Z1) / 2:g} mm = 피치 반지름 {RP2:g} − {RP1:g} (3D 모델 {MODEL_C:g} mm = 2.25 × (48 − 20) ÷ 2)"))
-    rows.append(K.row("링 중심에는 꼬치가 없음(축 없이 롤러가 받침)", all(math.hypot(p[0] - C2[0], p[1] - C2[1]) > 1.0 for p in PR + [P1]),
-                      f"링 가운데 {H_RING} 는 비움, 롤러 {len(PR)}개가 둘레를 받쳐요"))
+    rows.append(K.row("축 자리가 뒤판 구멍 위(작은 기어·고리 기어 가운데·롤러 셋)", names == [H1, H_RING] + HR and abs(P1[1] - C2[1]) < 1e-9,
+                      f"작은 기어 축 {H1}, 고리 기어 가운데 {H_RING}(같은 높이), 롤러 꼬치 " + ", ".join(HR) + " 구멍이에요"))
+    rows.append(K.row("축 사이 거리 = 모듈 곱하기 (고리 기어 톱니 수 빼기 작은 기어 톱니 수) 나누기 2 = 구멍 3칸", abs(M * (Z2 - Z1) / 2 - C_DIST) < 1e-9 and abs(C_DIST - 30.0) < 1e-9 and abs(RP2 - RP1 - C_DIST) < 1e-9,
+                      f"모듈 {M:g} 곱하기 톱니 수 차이 {Z2 - Z1} 나누기 2 는 {M * (Z2 - Z1) / 2:g} mm 이고, 고리 기어 피치 반지름 {RP2:g} 에서 작은 기어 피치 반지름 {RP1:g} 을 뺀 값과 같아요(3D 모델은 같은 식으로 {MODEL_C:g} mm)"))
+    rows.append(K.row("고리 기어 가운데에는 꼬치가 없음(축 없이 롤러가 받침)", all(math.hypot(p[0] - C2[0], p[1] - C2[1]) > 1.0 for p in PR + [P1]),
+                      f"고리 기어 가운데 {H_RING} 는 비움, 롤러 {len(PR)}개가 둘레를 받쳐요"))
     # 2 한 바퀴 맞물림(내접 간섭: 이끝 걸림 없음)
     n = Z1 * 8
     ov, gmin = 0.0, 9e9
@@ -549,18 +549,18 @@ def check():
         g1, g2 = _pair(th)
         ov = max(ov, g1.intersection(g2).area)
         gmin = min(gmin, g1.distance(g2))
-    rows.append(K.row(f"작은 기어 한 바퀴({n} 자세) 두 기어 단면이 겹치지 않고 물림(이끝 걸림 없음)", ov < 1e-6,
+    rows.append(K.row(f"작은 기어 한 바퀴({n}곳에서 확인) 두 기어 단면이 겹치지 않고 물림(톱니 끝 걸림 없음)", ov < 1e-6,
                       f"겹친 넓이 최대 {ov:.6f} mm², 가장 가까운 거리 {gmin:.3f} mm"))
     # 이끝이 반대편 이뿌리 둥근 부분에 안 닿음(작은 기어 이끝이 링 이뿌리 원 안)
     far = C_DIST + RA1
-    rows.append(K.row("작은 기어 이끝이 링 이뿌리 원 안(내접 간섭 없음)", far <= RR2 - 0.3 and RA1 < RT2 + C_DIST + M,
-                      f"작은 기어 이끝이 링 중심에서 가장 멀 때 {far:.2f} mm, 링 이뿌리 반지름 {RR2:.2f} mm (여유 {RR2 - far:.2f})"))
+    rows.append(K.row("작은 기어 톱니 끝이 고리 기어 톱니 뿌리 원 안(걸림 없음)", far <= RR2 - 0.3 and RA1 < RT2 + C_DIST + M,
+                      f"작은 기어 톱니 끝이 고리 기어 중심에서 가장 멀 때 {far:.2f} mm, 고리 기어 톱니 뿌리 반지름 {RR2:.2f} mm 라서 여유가 {RR2 - far:.2f} mm 예요"))
     # 3 백래시
     fa = [free_arc(th) for th in [STEP1 * k / 12 + 0.31 for k in range(12)]]
     ok = all(a is not None for a in fa)
     arcs = [(b - a) * math.pi / 180 * RP2 for a, b in fa if a is not None]      # 링 피치원에서 노는 거리(양쪽 합)
-    rows.append(K.row("백래시(링 피치원에서 앞뒤 합) 0.5~0.7 mm", ok and 0.5 <= min(arcs) and max(arcs) <= 0.7,
-                      f"{min(arcs):.3f}~{max(arcs):.3f} mm (이 두께를 기어마다 {BL} mm 깎음, 이 한 칸 12 자세)" if ok else "겹침"))
+    rows.append(K.row("백래시(톱니 사이 틈, 고리 기어 피치원에서 앞뒤 합) 0.5~0.7 mm", ok and 0.5 <= min(arcs) and max(arcs) <= 0.7,
+                      f"{min(arcs):.3f}~{max(arcs):.3f} mm(톱니 두께를 기어마다 {BL} mm 깎았고, 톱니 한 칸 안 12곳에서 쟀어요)" if ok else "겹침"))
     # 4 축 둘레·롤러 틈 때문에 축 사이가 달라져도 안 겹침
     verts, mx = _shift_region()
     spread = mx + PLAY
@@ -582,7 +582,7 @@ def check():
             else:
                 bl_min = min(bl_min, (fr[1] - fr[0]) * math.pi / 180 * RP2)
     rows.append(K.row("롤러 틈·꼬치 헐거움 때문에 축 사이가 달라져도 안 걸림(16방향)", bl_min > 0.1,
-                      f"축 사이가 {min(dists):.2f}~{max(dists):.2f} mm 까지 달라져도({cnt} 자세), 가장 좁을 때 노는 거리 {bl_min:.3f} mm" + (f" (걸림 {bad})" if bad else "")))
+                      f"축 사이가 {min(dists):.2f}~{max(dists):.2f} mm 까지 달라져도({cnt}곳에서 확인), 가장 좁을 때 노는 거리 {bl_min:.3f} mm" + (" (걸리는 자세가 있어요)" if bad else "")))
     # 5 속도 비·같은 방향
     ths = [0.4 * k for k in range(16)]
     cs = []
@@ -590,17 +590,17 @@ def check():
         fr = free_arc(th)
         cs.append(ring_rot(th) + (fr[0] + fr[1]) / 2 if fr else float("nan"))
     slope = (cs[-1] - cs[0]) / (ths[-1] - ths[0])
-    rows.append(K.row("속도 비 = 잇수 비 16 : 40 = 0.4, 같은 방향(모델 +20/48)", abs(slope - Z1 / Z2) < 0.004 and slope > 0 and abs(RP1 / RP2 - Z1 / Z2) < 1e-9,
-                      f"맞물린 채 측정: 링 각 변화 / 작은 기어 각 변화 = {slope:+.4f} (잇수 비 {Z1 / Z2:+.4f}, 부호 + = 같은 방향), 작은 기어가 {Z2 / Z1:.1f} 배 빨리"))
-    rows.append(K.row("모델 잇수(20 : 48 = 0.417)와 가까운 속도 비", abs(Z1 / Z2 - MODEL_Z[0] / MODEL_Z[1]) < 0.02, f"{Z1 / Z2:.3f} (모델 {MODEL_Z[0] / MODEL_Z[1]:.3f})"))
+    rows.append(K.row("속도 비 = 톱니 수 비 16 : 40 = 0.4, 같은 방향(3D 모델은 20 : 48)", abs(slope - Z1 / Z2) < 0.004 and slope > 0 and abs(RP1 / RP2 - Z1 / Z2) < 1e-9,
+                      f"맞물린 채 재어 보니 고리 기어가 돈 각도는 작은 기어가 돈 각도의 {abs(slope):.4f}배예요(톱니 수 비 {Z1 / Z2:.4f}). 같은 방향으로 돌고, 작은 기어가 {Z2 / Z1:.1f}배 빨리 돌아요"))
+    rows.append(K.row("3D 모델의 톱니 수(20 : 48 = 0.417)와 가까운 속도 비", abs(Z1 / Z2 - MODEL_Z[0] / MODEL_Z[1]) < 0.02, f"{Z1 / Z2:.3f} (모델 {MODEL_Z[0] / MODEL_Z[1]:.3f})"))
     # 6 이 모양
     tip = K.CM.tip_thickness(Z1, M, s=math.pi * M / 2 - BL)
     rg = ring_plan()
     rr = RT2 + 0.05
     seg = rg.intersection(Point(0, 0).buffer(rr, 512).exterior.buffer(0.01)).area / 0.02          # 이끝 둘레 근처 이 두께(근사)
     tooth_w = seg / Z2
-    rows.append(K.row("이끝 두께 1.2 mm 이상(작은 기어), 링 이 두께", tip >= 1.2 and math.pi * M / 2 - BL >= 3.0 and tooth_w >= 1.2,
-                      f"작은 기어 이끝 {tip:.2f} mm, 링 이끝 근처 {tooth_w:.2f} mm, 피치원 이 두께 {math.pi * M / 2 - BL:.2f} mm, 이 높이 {M * 2.25:.2f} mm"))
+    rows.append(K.row("톱니 끝 두께 1.2 mm 이상(작은 기어), 고리 기어 톱니 두께", tip >= 1.2 and math.pi * M / 2 - BL >= 3.0 and tooth_w >= 1.2,
+                      f"작은 기어 톱니 끝 {tip:.2f} mm, 고리 기어 톱니 끝 근처 {tooth_w:.2f} mm, 피치원에서 톱니 두께 {math.pi * M / 2 - BL:.2f} mm, 톱니 높이 {M * 2.25:.2f} mm"))
     # 7 살 두께
     g1p = gear1_plan()
 
@@ -622,39 +622,39 @@ def check():
     pad_wall = PAD_R - K.FIT_D / 2
     ring_wall = R_OUT - RR2
     roll_wall = min(ROLL_UP["r"], ROLL_DN["r"]) - K.TURN_D / 2
-    rows.append(K.row("살 두께 2 mm 이상(피니언 테·바퀴살·허브, 팔 끝, 링 바깥 테, 롤러 몸)",
+    rows.append(K.row("살 두께 2 mm 이상(작은 기어 테·바퀴살·허브(가운데 굵은 부분), 팔 끝, 고리 기어 바깥 테, 롤러 몸)",
                       min(w1, pad_wall, ring_wall, roll_wall) >= K.MIN_WALL and RIM_W >= K.MIN_WALL and len(K.D.polys(arm_plan())) == 1 and len(K.D.polys(ring_plan())) == 1,
-                      f"작은 기어 {w1:.2f}, 팔 끝 {pad_wall:.2f}, 링 바깥 테 {ring_wall:.2f}, 롤러 몸 {roll_wall:.2f} mm"))
+                      f"작은 기어 {w1:.2f} mm, 팔 끝 {pad_wall:.2f} mm, 고리 기어 바깥 테 {ring_wall:.2f} mm, 롤러 몸 {roll_wall:.2f} mm"))
     # 8 손잡이
     rows.append(K.row("손잡이 꼬치 구멍이 축에서 18 mm 이상, 팔은 기어·고리보다 앞", ARM_L >= 18 and Z_RING1[0] >= Z_ARM1 + 0.3 and HANDLE_Z0 + HANDLE_LEN <= 60,
-                      f"축에서 {ARM_L:g} mm, 팔 z {GT:g}~{Z_ARM1:g}, 손잡이 꼬치 앞끝 z {HANDLE_Z0 + HANDLE_LEN:g}"))
+                      f"축에서 {ARM_L:g} mm, 팔은 뒤판 앞면에서 앞으로 {GT:g}~{Z_ARM1:g} mm, 손잡이 꼬치 앞끝은 {HANDLE_Z0 + HANDLE_LEN:g} mm"))
     reach = C_DIST + ARM_L + PAD_R
     lip_in = min(rd["d"] - rd["rl"] for rd in ROLL)
-    rows.append(K.row("손잡이 팔·꼬치가 한 바퀴 돌아도 롤러 테·링 둘레에 안 닿음", lip_in - reach >= 1.0,
-                      f"팔 끝이 링 중심에서 가장 멀 때 {reach:.1f} mm, 롤러 테 가장 안쪽 {lip_in:.1f} mm → 여유 {lip_in - reach:.1f} mm"))
-    rows.append(K.row("링 앞면(z 7.5) 위로 팔이 뜸(안 스침)", GT - RT >= 0.3 and HANDLE_Z0 - RT >= 0.3, f"링 앞면 z {RT:g}, 피니언 앞면 z {GT:g}, 팔·손잡이 뒤끝 z {HANDLE_Z0:g}"))
+    rows.append(K.row("손잡이 팔·꼬치가 한 바퀴 돌아도 롤러 테·고리 기어 둘레에 안 닿음", lip_in - reach >= 1.0,
+                      f"팔 끝이 고리 기어 중심에서 가장 멀 때 {reach:.1f} mm, 롤러 테 가장 안쪽 {lip_in:.1f} mm 라서 여유가 {lip_in - reach:.1f} mm 예요"))
+    rows.append(K.row("고리 기어 앞면 위로 팔이 떠 있음(안 스침)", GT - RT >= 0.3 and HANDLE_Z0 - RT >= 0.3, f"뒤판 앞면에서 앞으로 잰 거리로, 고리 기어 앞면 {RT:g} mm, 작은 기어 앞면 {GT:g} mm, 팔·손잡이 뒤끝 {HANDLE_Z0:g} mm"))
     # 롤러 받침
     angs = sorted(rd["ang"] % 360 for rd in ROLL)
     gaps_ = [angs[(i + 1) % 3] - angs[i] + (360 if i == 2 else 0) for i in range(3)]
     ok_r = all(abs(rd["d"] - rd["r"] - R_OUT - GAP_R) < 1e-9 for rd in ROLL) and max(gaps_) < 180.0
-    rows.append(K.row("롤러 셋이 링을 에워싸 받침(사이 각 모두 180° 미만), 틈 0.3 mm", ok_r,
-                      f"롤러 방향 " + ", ".join(f"{a:.0f}°" for a in angs) + f", 사이 각 최대 {max(gaps_):.0f}°, 롤러 반지름 {ROLL_UP['r']:.2f}/{ROLL_DN['r']:.2f} mm, 링 중심 최대 이동 {mx:.2f} mm"))
+    rows.append(K.row(f"롤러 셋이 고리 기어를 에워싸 받침(사이 각 모두 180° 미만), 틈 {GAP_R:g} mm", ok_r,
+                      f"고리 기어 중심에서 본 롤러 방향 " + ", ".join(f"{a:.0f}°" for a in angs) + f", 사이 각 최대 {max(gaps_):.0f}°, 롤러 몸 반지름 작은 것 {ROLL_UP['r']:.2f} mm·큰 것 {ROLL_DN['r']:.2f} mm, 고리 기어 중심이 틈 안에서 움직일 수 있는 거리 최대 {mx:.2f} mm"))
     lip_over = min(rd["rl"] - (rd["d"] - R_OUT) for rd in ROLL)
-    rows.append(K.row("롤러 테가 링 앞면을 2 mm 이상 덮음, 링 앞 틈 0.3 mm 이상", lip_over - GAP_R >= 2.0 and BODY_H - RT >= 0.3 and lip_over - OVER < 1e-9,
-                      f"테가 링 앞 둘레를 {lip_over - GAP_R:.1f} mm 덮음(링이 {GAP_R} mm 옮겨 가도), 링 앞면 {RT:g} ↔ 테 뒷면 {BODY_H:g}"))
+    rows.append(K.row("롤러 테가 고리 기어 앞면을 2 mm 이상 덮음, 고리 기어 앞쪽 틈 0.3 mm 이상", lip_over - GAP_R >= 2.0 and BODY_H - RT >= 0.3 and lip_over - OVER < 1e-9,
+                      f"테가 고리 기어 앞 둘레를 {lip_over - GAP_R:.1f} mm 덮음(고리 기어가 {GAP_R} mm 옮겨 가도), 고리 기어 앞면({RT:g} mm)과 테 뒷면({BODY_H:g} mm) 사이에 틈이 있어요"))
     # 9 뒤판 안·바닥판 위
     xs = [C2[0] - R_OUT, C2[0] + R_OUT] + [rd["x"] + s * rd["rl"] for rd in ROLL for s in (-1, 1)]
     ys = [C2[1] - R_OUT, C2[1] + R_OUT] + [rd["y"] + s * rd["rl"] for rd in ROLL for s in (-1, 1)]
-    rows.append(K.row("링·롤러가 뒤판 안(가로·세로)·바닥판 위", min(xs) > K.BOARD_X[0] + 5 and max(xs) < K.BOARD_X[1] - 5 and max(ys) < K.BOARD_Y[1] - 5 and min(ys) > K.BASE_TOP + 5,
-                      f"x {min(xs):.1f} ~ {max(xs):.1f}, y {min(ys):.1f} ~ {max(ys):.1f}(바닥판 윗면 {K.BASE_TOP:g})"))
+    rows.append(K.row("고리 기어·롤러가 뒤판 안(가로·세로)·바닥판 위", min(xs) > K.BOARD_X[0] + 5 and max(xs) < K.BOARD_X[1] - 5 and max(ys) < K.BOARD_Y[1] - 5 and min(ys) > K.BASE_TOP + 5,
+                      f"뒤판 가운데에서 왼쪽 {-min(xs):.1f} mm ~ 오른쪽 {max(xs):.1f} mm 안에 있고, 바닥판 윗면에서 {min(ys) - K.BASE_TOP:.1f} mm 위, 뒤판 위 끝에서 {K.BOARD_Y[1] - max(ys):.1f} mm 아래에 있어요"))
     # 10 층·고리·꼬치
     lens_ok = all(s["len"] % 5 == 0 for s in SKEWERS)
     f1, fr_ = SK1_Z[1], SKR_Z[1]
     rows.append(K.row("꼬치 길이(5 mm 단위)·고리 앞 여유·외팔", lens_ok and f1 - Z_RING1[1] >= 1.0 and fr_ - Z_RING_R[1] >= 1.0 and max(f1, fr_, HANDLE_Z0 + HANDLE_LEN) <= 40,
-                      f"{SK1_LEN} mm: 앞끝 z {f1:g}(작은 기어 고리 {Z_RING1[0]}~{Z_RING1[1]} 앞 {f1 - Z_RING1[1]:.1f}), 롤러 꼬치 {SKR_LEN} mm: 앞끝 z {fr_:g}(고리 {Z_RING_R[0]:.1f}~{Z_RING_R[1]:.1f} 앞 {fr_ - Z_RING_R[1]:.1f}), 손잡이 앞끝 z {HANDLE_Z0 + HANDLE_LEN:g}"))
-    gaps = dict(작은기어_고리=Z_RING1[0] - Z_ARM1, 롤러_고리=Z_RING_R[0] - ROLL_H)
-    rows.append(K.row("고리와 부품 사이 0.3 mm 이상(안 붙어 가볍게 돎)", min(gaps.values()) >= 0.3, ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + " mm"))
-    rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05 and abs(PLAY - 0.2) < 1e-9, f"도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}, 한쪽 여유 {PLAY:.2f}"))
+                      f"뒤판 앞면에서 앞으로 잰 꼬치 앞끝: 작은 기어 꼬치 {SK1_LEN} mm 는 {f1:g} mm(얇은 고리 {Z_RING1[0]}~{Z_RING1[1]} mm 앞으로 {f1 - Z_RING1[1]:.1f} mm 나옴), 롤러 꼬치 {SKR_LEN} mm 는 {fr_:g} mm(얇은 고리 {Z_RING_R[0]:.1f}~{Z_RING_R[1]:.1f} mm 앞으로 {fr_ - Z_RING_R[1]:.1f} mm 나옴), 손잡이는 {HANDLE_Z0 + HANDLE_LEN:g} mm"))
+    gaps = {"작은 기어 팔과 얇은 고리": Z_RING1[0] - Z_ARM1, "롤러와 얇은 고리": Z_RING_R[0] - ROLL_H}
+    rows.append(K.row("얇은 고리와 부품 사이 0.3 mm 이상(안 붙어 가볍게 돎)", min(gaps.values()) >= 0.3, ", ".join(f"{k} 사이 {v:.1f} mm" for k, v in gaps.items())))
+    rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05 and abs(PLAY - 0.2) < 1e-9, f"도는 구멍 지름 {K.TURN_D} mm, 꼭 끼는 구멍 지름 {K.FIT_D} mm, 꼬치 지름 {K.SKEWER_D} mm, 한쪽 여유 {PLAY:.2f} mm"))
     # 11 입체 겹침(여러 자세)
     def bx(x0, x1, y0, y1, z0, z1):
         return mf.Manifold.cube((x1 - x0, y1 - y0, z1 - z0)).translate((x0, y0, z0))
@@ -675,9 +675,9 @@ def check():
                     continue
                 v = vol(ma ^ mb)
                 if v > worst_v:
-                    worst_v, where = v, f"{a}↔{b} {th:g}°"
-    rows.append(K.row("부품 겹침 0 (10자세, 꼬치·고리·롤러·손잡이·뒤판 포함, 맞물림 포함)", worst_v < 0.5, f"가장 큰 겹침 {worst_v:.3f} mm³ {where}".rstrip()))
-    rows.append(K.row("링 이 두께·롤러 몸이 한 몸 아님(고리 기어 한 덩어리)", len(K.D.polys(ring_plan())) == 1, "링은 바깥 테로 이어진 한 덩어리"))
+                    worst_v, where = v, f"({a}와 {b}, {th:g}° 돌렸을 때)"
+    rows.append(K.row("부품 겹침 0 (10가지 각도에서, 꼬치·얇은 고리·롤러·손잡이·뒤판 포함, 맞물림 포함)", worst_v < 0.5, f"가장 큰 겹침 {worst_v:.3f} mm³" + (f" {where}" if worst_v >= 0.001 else "")))
+    rows.append(K.row("고리 기어가 한 덩어리", len(K.D.polys(ring_plan())) == 1, "고리 기어는 바깥 테로 이어진 한 덩어리예요"))
     return rows
 
 
@@ -694,12 +694,12 @@ def steps3d():
             dict(text=f"무대는 세워서 써요. 뒤판이 앞을 보고 바닥판이 아래에 깔려 있어요. 꼬치를 표대로 잘라요: {SK1_LEN} mm 4개, {HANDLE_LEN} mm 1개예요.", add=[]),
             dict(text=f"{H1}, {HR[0]}, {HR[1]}, {HR[2]} 구멍에 {SK1_LEN} mm 꼬치를 뒤에서 꽂아요. 뒤끝이 뒤판 뒷면에서 2 mm 쯤 나오게 꾹 눌러요. 가운데 {H_RING} 는 비워 둬요.",
                  add=sk1),
-            dict(text="고리 기어를 뒤판에 대고 놓아요. 작은 기어 꼬치가 고리 안에 들어오게 해요. 롤러 꼬치 셋은 고리 바깥에 있어요. 한 손으로 받쳐 들어요.",
+            dict(text="고리 기어를 뒤판에 대고 놓아요. 작은 기어 꼬치가 고리 안에 들어오게 해요. 롤러 꼬치 셋은 고리 바깥에 있어요. 롤러를 끼울 때까지 한 손으로 받쳐 들어요.",
                  add=[dict(kind="print", file="034-ring.stl", solid=ring_asm(th))]),
-            dict(text=f"아래 {HR[1]}(작은 롤러)와 오른쪽 {HR[2]}(큰 롤러) 꼬치에 롤러를 먼저 끼워요. 큰 원판(테)이 앞으로 와서 고리 기어 둘레를 덮고, 고리 기어를 받쳐 줘요.",
+            dict(text=f"아래 {HR[1]}(작은 롤러)와 오른쪽 {HR[2]}(큰 롤러) 꼬치에 롤러를 먼저 끼워요. 큰 원판(테)이 앞으로 와서 고리 기어 둘레를 덮고, 고리 기어를 받쳐 줘요. 이제 손을 떼도 돼요.",
                  add=[dict(kind="print", file="034-roller-small.stl", solid=roller_asm(ROLL[1])),
                       dict(kind="print", file="034-roller-large.stl", solid=roller_asm(ROLL[2]))]),
-            dict(text=f"작은 기어({Z1}이)를 {H1} 꼬치에 끼워요. 고리 기어의 이 사이로 이가 들어가게 살짝 돌려 가며 밀어요. 팔이 앞으로 와요.",
+            dict(text=f"작은 기어(톱니 {Z1}개)를 {H1} 꼬치에 끼워요. 고리 기어의 톱니 사이로 톱니가 들어가게 살짝 돌려 가며 밀어요. 팔이 앞으로 와요.",
                  add=[dict(kind="print", file="034-pinion.stl", solid=pinion_asm(th))]),
             dict(text=f"마지막으로 위 {HR[0]}(작은 롤러) 꼬치에 롤러를 끼워요. 이제 고리 기어가 롤러 셋에 에워싸여요.",
                  add=[dict(kind="print", file="034-roller-small.stl", solid=roller_asm(ROLL[0]))]),
@@ -708,5 +708,5 @@ def steps3d():
                      [dict(kind="ring", t=2, solid=ring_solid_k(rd["x"], rd["y"], Z_RING_R[0])) for rd in ROLL]),
             dict(text=f"{HANDLE_LEN} mm 꼬치를 작은 기어 팔 끝 구멍에 앞에서 꽂아 손잡이로 써요. 뒤끝이 작은 기어 앞면에 닿게 해요.",
                  add=[dict(kind="skewer", len=HANDLE_LEN, at="손잡이", solid=handle_solid(th))]),
-            dict(text="손잡이를 잡고 작은 기어를 돌려요. 고리 기어가 같은 방향으로 더 천천히 돌아요. 이를 세어 봐요.", add=[]),
+            dict(text="손잡이를 잡고 작은 기어를 돌려요. 고리 기어가 같은 방향으로 더 천천히 돌아요. 톱니를 세어 봐요.", add=[]),
         ])

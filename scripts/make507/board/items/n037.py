@@ -454,11 +454,11 @@ def movers(theta):
 
 # ═════════════════ 목록 ═════════════════
 PARTS = [
-    dict(file="037-left-cone.stl", label=f"왼쪽 홈 원뿔(구동, 홈 {ZF}개, 위가 넓음)", count=1, make=left_print,
-         pose="넓은 윗면을 바닥에 놓고 뒤집어 뽑아요. 옆면은 위로 갈수록 좁아지고 홈의 천장은 45° 비탈이라 서포트 없이 뽑혀요"),
-    dict(file="037-right-cone.stl", label=f"오른쪽 돌기 원뿔(피동, 돌기 {NS}개 + 위 굴대, 한 몸)", count=1, make=right_print,
+    dict(file="037-left-cone.stl", label=f"왼쪽 홈 원뿔(구동 = 손잡이가 직접 돌리는 쪽, 홈 {ZF}개 + 바닥 구멍, 위가 넓음)", count=1, make=left_print,
+         pose="넓은 윗면을 바닥에 놓고 뒤집어 뽑아요. 옆면은 위로 갈수록 좁아지고 홈의 천장은 45° 비탈이라 서포트(출력할 때 허공을 받쳐 주는 가는 기둥) 없이 뽑혀요"),
+    dict(file="037-right-cone.stl", label=f"오른쪽 돌기 원뿔(피동 = 왼쪽에 끌려 도는 쪽, 돌기 {NS}개 + 위 굴대 + 바닥 구멍, 한 몸)", count=1, make=right_print,
          pose="넓은 바닥을 바닥에 놓고 굴대가 위로 서게 뽑아요. 돌기 아래에 45° 받침이 붙어 있어 서포트 없이 뽑혀요"),
-    dict(file="037-lower.stl", label="아래 받침(선반 + 굴대 2개 + 뒤판에 붙는 판, 한 몸)", count=1, make=lower_print,
+    dict(file="037-lower.stl", label="아래 받침(수평 선반 + 굴대 2개 + 뒤판에 붙는 판, 한 몸)", count=1, make=lower_print,
          pose="선반 아랫면을 바닥에 놓아 판과 굴대가 위로 서게 뽑아요. 판 구멍은 위가 뾰족한 눈물 모양이라 서포트 없음"),
     dict(file="037-upper.stl", label="위 받침(팔 + 뒤판에 붙는 판, 한 몸)", count=1, make=upper_print,
          pose="팔 윗면을 바닥에 놓아(뒤집어) 판이 위로 서게 뽑아요. 서포트 없음"),
@@ -466,8 +466,8 @@ PARTS = [
          pose="손잡이 윗면을 바닥에 놓고 굴대가 위로 서게 뽑아요. 서포트 없음"),
 ]
 SKEWERS = [
-    dict(len=SK_PLATE, count=2, use="아래 받침 고정(뒤판 → 판, 앞으로 3 mm 나와요)", at=list(LO_HOLES)),
-    dict(len=SK_PLATE, count=2, use="위 받침 고정(뒤판 → 판, 앞으로 3 mm 나와요)", at=list(UP_HOLES)),
+    dict(len=SK_PLATE, count=2, use="아래 받침 고정(뒤판에서 판까지 꽂고, 앞으로 3 mm 나와요)", at=list(LO_HOLES)),
+    dict(len=SK_PLATE, count=2, use="위 받침 고정(뒤판에서 판까지 꽂고, 앞으로 3 mm 나와요)", at=list(UP_HOLES)),
     dict(len=KNOB_LEN, count=1, use="손잡이 꼬치(손잡이 끝 구멍에 위에서 꽂음)", at=[]),
 ]
 RINGS = {2: 0, 4: 0}
@@ -476,7 +476,7 @@ BUY = []
 _RMIN, _RMAX = min(RT), max(RT)
 GUIDE = dict(
     principle="두 원뿔이 마주 보고 서 있어요. 왼쪽 원뿔은 위가 넓고, 오른쪽 원뿔은 아래가 넓어서 두 원뿔 사이 틈이 위아래로 똑같아요. "
-              f"오른쪽 원뿔에는 돌기(스터드) {NS}개가 높이를 바꿔 가며 나선처럼 박혀 있고, 왼쪽 원뿔에는 돌기가 하나씩 들어가는 홈이 파여 있어요. "
+              f"오른쪽 원뿔에는 돌기(스터드) {NS}개가 높이를 바꿔 가며 나선처럼 박혀 있고(왼쪽은 돌리는 쪽이라 구동, 오른쪽은 끌려 도는 쪽이라 피동이라고 해요), 왼쪽 원뿔에는 돌기가 하나씩 들어가는 홈이 파여 있어요. "
               f"왼쪽을 일정하게 돌리면 돌기가 하나씩 차례로 홈에 물려 오른쪽이 따라 돌아요. 아래쪽 돌기가 물릴 때는 왼쪽이 가늘고 오른쪽이 굵은 곳이라 오른쪽이 천천히(왼쪽의 {_RMIN:.2f}배), "
               f"위쪽 돌기가 물릴 때는 빨리({_RMAX:.2f}배) 돌아요. 그래서 일정한 회전이 빨라졌다 느려졌다 하는 회전으로 바뀌어요. "
               "그래도 왼쪽이 한 바퀴 돌면 오른쪽도 꼭 한 바퀴 돌아요.",
@@ -484,7 +484,7 @@ GUIDE = dict(
         f"꼬치를 잘라요: {SK_PLATE} mm 4개, {KNOB_LEN} mm 1개. 자른 끝은 사포로 다듬어요.",
         f"아래 받침의 판을 뒤판 앞면에 대고 판 구멍을 {LO_HOLES[0]}·{LO_HOLES[1]} 에 맞춰요. {SK_PLATE} mm 꼬치 2개를 뒤에서 밀어 판을 지나 3 mm 나오게 해요.",
         "오른쪽 돌기 원뿔(아래가 넓은 것)과 왼쪽 홈 원뿔(위가 넓은 것)을 돌기가 홈에 들어가게 맞물려 두 손으로 함께 들어요. "
-        "그대로 똑바로 내려 두 원뿔 바닥 구멍을 선반의 굴대 두 개에 끼워요. 오른쪽이 오른쪽 굴대예요.",
+        "그대로 똑바로 내려 두 원뿔의 바닥 구멍을 아래 받침의 굴대 두 개에 끼워요. 오른쪽 원뿔이 오른쪽 굴대에 끼어요.",
         f"위 받침의 오른쪽 팔 구멍을 오른쪽 원뿔 꼭대기 굴대에 끼우며 내려놓고, 판 구멍을 {UP_HOLES[0]}·{UP_HOLES[1]} 에 맞춰 {SK_PLATE} mm 꼬치 2개를 뒤에서 밀어 넣어요.",
         "손잡이 굴대를 위에서 왼쪽 팔 구멍으로 꽂아, 굴대 끝의 평평한 두 면을 왼쪽 원뿔 꼭대기 구멍에 맞춰 끝까지 밀어 넣어요.",
         f"{KNOB_LEN} mm 꼬치를 손잡이 끝 구멍에 위에서 바닥까지 꽂아 손잡이로 써요. 오른쪽 원뿔 꼭대기에 펜으로 금을 하나 그어 두면 빠르기가 잘 보여요.",
@@ -502,11 +502,11 @@ GUIDE = dict(
         "그래서 홈이 돌기 높이에만 짧게 파여 있고, 돌기와 홈이 어느 각도에서도 겹치지 않으면서 늘 물려 있어요.",
         "돌기 아래에는 45° 받침 살이 붙어 있어요(서포트 없이 뽑으려고). 왼쪽 홈도 이 받침이 지나갈 자리까지 조금 더 파여 있어요.",
         f"3D 모델의 쇠 기둥·뒤판 막대 대신 뒤판에 꼬치로 붙인 아래 받침(굴대 2개)과 위 받침(구멍 2개)이 두 축을 정확히 {D:.2f} mm 떨어뜨려 잡아요. "
-        f"축은 꼬치가 아니라 한 몸 굴대(Ø{PIN_D:g}, 구멍과 한쪽 0.2 mm 틈)예요. 두 축은 뒤판 앞면에서 {ZC:g} mm 앞에 있어요(3D 모델을 1.2배 하면 36 mm, 원뿔이 받침 판에 닿지 않게 1 mm 더 앞으로).",
+        f"축은 꼬치가 아니라 한 몸 굴대(지름 {PIN_D:g} mm, 구멍과 한쪽 0.2 mm 틈)예요. 두 축은 뒤판 앞면에서 {ZC:g} mm 앞에 있어요(3D 모델을 1.2배 하면 36 mm, 원뿔이 받침 판에 닿지 않게 1 mm 더 앞으로).",
         "3D 모델에는 손잡이가 없어요. 왼쪽 원뿔 꼭대기에 손잡이를 끼워 위 받침 위에서 돌려요. 두 원뿔은 속을 비워(벽 2.5 mm 이상) 가볍게 했어요.",
     ],
-    note="다섯 부품 모두 서포트 없이 위 자세로 뽑아요. 돌기와 홈이 작으니 0.4 mm 노즐, 층 0.16~0.2 mm, 벽 3겹 이상을 권해요. "
-         "원뿔 속은 비어 있어요(채움을 따로 넣지 않아도 돼요). 굴대가 구멍에 빡빡하면 구멍을 줄로 살짝 다듬어요. "
+    note="다섯 부품 모두 서포트(출력할 때 허공을 받쳐 주는 가는 기둥) 없이 위 자세로 뽑아요. 돌기와 홈이 작으니 층 높이 0.16~0.2 mm, 벽(바깥 테두리) 3겹 이상을 권해요. "
+         "원뿔 속은 비어 있어요(속 채움 설정을 따로 넣지 않아도 돼요). 굴대가 구멍에 빡빡하면 구멍을 줄로 살짝 다듬어요. "
          "돌기 끝이 거칠면 사포로 다듬어야 홈에 부드럽게 들어가요.",
 )
 
@@ -564,7 +564,7 @@ def _drop(moving, still, top, n=24):
             for b, sm in still.items():
                 v = vol(mm ^ sm)
                 if v > worst:
-                    worst, where = v, f"{_NM[a]}↔{_NM[b]}, {dy:.1f} mm 위"
+                    worst, where = v, f"{_NM[a]}와 {_NM[b]}, {dy:.1f} mm 위에서"
     return worst, where
 
 
@@ -591,11 +591,11 @@ def check():
         txt1 = f"굴대 {len(pc)}개, 구멍 {len(bores)}개를 찾음"
     rows.append(K.row("두 축 자리: 받침의 굴대·팔 구멍을 잘라 잼", ok1, txt1))
     # 2. 속도 비(설계)
-    seq = " → ".join(f"{r:.2f}" for r in RT)
+    seq = ", ".join(f"{r:.2f}" for r in RT)
     tot = sum(RT)
-    rows.append(K.row("속도 비(돌기 높이에서 두 원뿔 피치 반지름의 비, 두 반지름 합은 늘 축 사이 거리)", abs(tot - ZF) < 1e-6 and _RMIN < 0.7 and _RMAX > 1.4 and all(abs(pL(y) + pR(y) - D) < 1e-9 for y in YS),
-                      f"돌기 1~{NS} 번 높이 {YS[0]:.1f} → {max(YS):.1f} → {YS[-1]:.1f} mm, 속도 비(오른쪽/왼쪽) {seq}. "
-                      f"가장 느림 {_RMIN:.2f} · 가장 빠름 {_RMAX:.2f}(빠르기 {_RMAX / _RMIN:.1f}배 차이). 합 {tot:.4f} = 홈 {ZF}개 → 왼쪽 한 바퀴에 오른쪽 꼭 한 바퀴"))
+    rows.append(K.row("속도 비(돌기 높이에서 두 원뿔 피치 반지름의 비; 피치 반지름 = 두 원뿔이 맞닿아 구르는 원의 반지름, 두 반지름의 합은 늘 축 사이 거리)", abs(tot - ZF) < 1e-6 and _RMIN < 0.7 and _RMAX > 1.4 and all(abs(pL(y) + pR(y) - D) < 1e-9 for y in YS),
+                      f"돌기 번호는 나선을 따라 아래에서부터 센 차례예요. 1번 돌기 높이 {YS[0]:.1f} mm 에서 가장 높은 {max(YS):.1f} mm 까지 올라갔다가 {NS}번 {YS[-1]:.1f} mm 로 내려와요. 1번부터 차례로 속도 비(오른쪽 빠르기 ÷ 왼쪽 빠르기)는 {seq}. "
+                      f"가장 느림 {_RMIN:.2f}, 가장 빠름 {_RMAX:.2f}(빠르기 {_RMAX / _RMIN:.1f}배 차이). 모두 더하면 {tot:.4f} 로 홈 수 {ZF}개와 같아서, 왼쪽 한 바퀴에 오른쪽도 꼭 한 바퀴"))
     # 3. 한 바퀴 내내 겹침 없음(0.5° 마다 720 자세)
     worst, gmin = 0.0, 9e9
     for k in range(720):
@@ -603,8 +603,8 @@ def check():
         worst = max(worst, mesh_vol(th))
     for k in range(0, 720, 10):
         gmin = min(gmin, left_local().min_gap(studs_in_left(0.5 * k), 2.0))
-    rows.append(K.row(f"한 바퀴(0.5° 마다 720 자세) 돌기 ↔ 홈 겹침 없음", worst < 1e-4 and gmin > 0.1,
-                      f"겹친 부피 최대 {worst:.5f} mm³, 돌기와 홈 사이 가장 가까운 틈 {gmin:.2f} mm(72 자세)"))
+    rows.append(K.row("한 바퀴(0.5° 마다 720곳에서 확인) 돌기와 홈이 겹치지 않음", worst < 1e-4 and gmin > 0.1,
+                      f"겹친 부피 최대 {worst:.5f} mm³, 돌기와 홈 사이 가장 가까운 틈 {gmin:.2f} mm(72곳에서 확인)"))
     # 4. 늘 물려 있음 + 실제 속도 비(왼쪽을 잡고 오른쪽만 돌려 본 노는 범위의 가운데로)
     plays, act, bad = [], [], 0
     for i in range(NS):
@@ -619,10 +619,10 @@ def check():
         act.append((m3 - m1) / (ths[3] - ths[1]))
     ok4 = bad == 0 and max(plays) < 6.0 and min(plays) > 0.2
     err = max(abs(a - r) for a, r in zip(act, RT)) if bad == 0 else 9
-    rows.append(K.row("늘 물려 있음(왼쪽을 잡고 오른쪽만 돌려 본 노는 각, 구간마다 4 자세 × 12)", ok4,
-                      f"노는 각 {min(plays):.2f}~{max(plays):.2f}°(구간이 바뀌는 곳 포함) — 0 이 아니라 걸리지 않고, 작아서 늘 어느 돌기가 홈에 물려 있어요" if ok4 else f"물리지 않거나 겹친 구간 {bad}개, 노는 각 {plays and max(plays)}"))
+    rows.append(K.row("늘 물려 있음(왼쪽을 잡고 오른쪽만 돌려 본 노는 각, 12구간에서 구간마다 4곳씩 확인)", ok4,
+                      f"노는 각 {min(plays):.2f}~{max(plays):.2f}°(구간이 바뀌는 곳 포함). 0 이 아니라서 걸리지 않고, 작아서 늘 어느 돌기가 홈에 물려 있어요" if ok4 else f"물리지 않거나 겹친 구간 {bad}개, 노는 각 {plays and max(plays)}"))
     rows.append(K.row("실제 속도 비(물린 모양으로 잼) = 설계 속도 비", bad == 0 and err < 0.03,
-                      "구간마다 " + " → ".join(f"{a:.2f}" for a in act) + f" (설계와 차이 최대 {err:.3f}). 처음 {act[0]:.2f} → 가장 빠름 {max(act):.2f} → 끝 {act[-1]:.2f}" if bad == 0 else "잴 수 없음"))
+                      "구간마다 " + ", ".join(f"{a:.2f}" for a in act) + f" (설계와 차이 최대 {err:.3f}). 처음 {act[0]:.2f}, 가장 빠를 때 {max(act):.2f}, 끝 {act[-1]:.2f}" if bad == 0 else "잴 수 없음"))
     # 5. 부품 겹침(손잡이 12 자세)
     Sx = statics()
     worst, where = 0.0, ""
@@ -634,12 +634,12 @@ def check():
             for b in names[a_i + 1:]:
                 v = vol(mv[a] ^ mv[b])
                 if v > worst:
-                    worst, where = v, f"{_NM[a]}↔{_NM[b]} {th:g}°"
+                    worst, where = v, f"{_NM[a]}와 {_NM[b]}, {th:g}°"
             for nm, s in Sx.items():
                 v = vol(mv[a] ^ s)
                 if v > worst:
-                    worst, where = v, f"{_NM[a]}↔{_NM[nm]} {th:g}°"
-    rows.append(K.row("부품 겹침 0 (손잡이 12 자세, 원뿔·손잡이·받침·꼬치·뒤판·바닥판)", worst < 1e-3, f"가장 큰 겹침 {worst:.4f} mm³ {where}".rstrip()))
+                    worst, where = v, f"{_NM[a]}와 {_NM[nm]}, {th:g}°"
+    rows.append(K.row("부품 겹침 0 (손잡이를 12가지 각도로 돌리며, 원뿔·손잡이·받침·꼬치·뒤판·바닥판)", worst < 1e-3, f"가장 큰 겹침 {worst:.4f} mm³ {where}".rstrip()))
     # 5-2. 조립 길(단계 순서대로 똑바로 내려 끼움)
     th = TH0
     base_st = {k: v for k, v in Sx.items() if k not in ("upper",) + tuple("sk" + h for h in UP_HOLES)}
@@ -653,7 +653,7 @@ def check():
     rows.append(K.row("조립 길: 맞물린 두 원뿔을 함께 내려 굴대에 끼우고, 위 받침·손잡이를 위에서 내려 끼울 때 아무것도 안 닿음",
                       worst_p < 1e-3 and w_alone > 1.0,
                       f"두 원뿔을 함께 {drop_top:g} mm 위에서 내림: 겹침 {w_c:.4f} mm³, 위 받침 {STUB_TOP - AR_Y0 + 1.0:g} mm: {w_up:.4f}, "
-                      f"손잡이 {CR_Y0 - SHAFT_Y0 + 1.0:g} mm: {w_cr:.4f} mm³. 오른쪽 원뿔만 따로 내리면 돌기가 왼쪽 원뿔에 걸려요(겹침 {w_alone:.0f} mm³) → 꼭 함께 내려요"))
+                      f"손잡이 {CR_Y0 - SHAFT_Y0 + 1.0:g} mm: {w_cr:.4f} mm³. 오른쪽 원뿔만 따로 내리면 돌기가 왼쪽 원뿔에 걸려요(겹침 {w_alone:.0f} mm³). 그래서 꼭 함께 내려요"))
     # 6. 틈
     mv0 = movers(7.0)
     body_gap = min(D - left_rim(h) - r_body(h) for h in np.linspace(0, H, 50))
@@ -664,8 +664,8 @@ def check():
     g_lplate = mv0["right"].min_gap(bx(*LO_PLATE[:2], LO_PLATE[2], LO_PLATE[3], 0.0, PL_T), 9.0)
     g_board = mv0["left"].min_gap(Sx["board"], 12.0)
     rows.append(K.row("움직이는 부품 사이 틈", body_gap >= C_BODY - 1e-9 and g_lr > 0.5 and g_lo > 0.19 and g_up > 0.19 and g_lplate >= 2.0 and g_board >= 2.0,
-                      f"왼쪽 테두리 ↔ 오른쪽 몸통 {body_gap:.2f} mm(재어 보면 {g_lr:.2f}). 원뿔을 0.2 mm 들면 아래 받침과 {g_lo:.2f}(돋을 윗면에만 얹히고 굴대와는 한쪽 0.2 틈), "
-                      f"원뿔 ↔ 위 받침 {g_up:.2f}(굴대 구멍 틈, 꼭대기와 팔은 {GAP_TOP:g}). 오른쪽 넓은 바닥 ↔ 아래 판 {g_lplate:.1f}, 왼쪽 넓은 위 ↔ 뒤판 {g_board:.1f} mm"))
+                      f"왼쪽 테두리와 오른쪽 몸통 사이 {body_gap:.2f} mm(재어 보면 {g_lr:.2f}). 원뿔을 0.2 mm 들면 아래 받침과 {g_lo:.2f} mm(굴대 밑동의 둥근 받침 윗면에만 얹히고 굴대와는 한쪽 0.2 mm 틈), "
+                      f"원뿔과 위 받침 {g_up:.2f} mm(굴대 구멍 틈, 꼭대기와 팔은 {GAP_TOP:g} mm). 오른쪽 넓은 바닥과 아래 판 {g_lplate:.1f} mm, 왼쪽 넓은 위와 뒤판 {g_board:.1f} mm"))
     # 7. 손잡이
     tops = [Sx["upper"].bounding_box()[4], mv0["left"].bounding_box()[4], mv0["right"].bounding_box()[4]]
     knob_tip_z = ZC + KNOB_R + K.SKEWER_D / 2
@@ -684,8 +684,8 @@ def check():
     stack_ok = (abs(SH_Y1 + BOSS_T - Y0) < 1e-9 and abs(AR_Y0 - Y_TOP - GAP_TOP) < 1e-9 and SOCK_DEPTH - PIN_H >= 0.5
                 and STUB_TOP < AR_Y1 and STUB_TOP - AR_Y0 >= 5 and KEY_TOP < AR_Y0 and Y_TOP - KEY_DEPTH < SHAFT_Y0)
     rows.append(K.row("위아래 쌓기", stack_ok,
-                      f"높이(mm): 선반 {SH_Y0:g}~{SH_Y1:g}, 돋을 ~{Y0:g}, 원뿔 {Y0:g}~{Y_TOP:g}(바닥 구멍 깊이 {SOCK_DEPTH:g} 이 굴대 {PIN_H:g} 보다 깊음), 틈 {GAP_TOP:g}, 위 팔 {AR_Y0:g}~{AR_Y1:g}, 손잡이 {CR_Y0:g}~{CR_Y1:g}. "
-                      f"오른쪽 위 굴대 끝 {STUB_TOP:g}(팔 속 {STUB_TOP - AR_Y0:g} mm). 손잡이 굴대 {a_shaft:g} mm: 끝 {SHAFT_Y0:g}(두 면 구멍 바닥 {Y_TOP - KEY_DEPTH:g} 에서 0.5 뜸), 두 면 깎음은 팔 아래 {KEY_TOP:g} 까지"))
+                      f"높이(mm): 선반(아래 받침의 수평 부분) {SH_Y0:g}~{SH_Y1:g}, 굴대 밑동의 둥근 받침은 {Y0:g} 까지, 원뿔 {Y0:g}~{Y_TOP:g}(바닥 구멍 깊이 {SOCK_DEPTH:g} 가 굴대 높이 {PIN_H:g} 보다 깊음), 틈 {GAP_TOP:g}, 위 팔 {AR_Y0:g}~{AR_Y1:g}, 손잡이 {CR_Y0:g}~{CR_Y1:g}. "
+                      f"오른쪽 위 굴대 끝은 {STUB_TOP:g}(팔 속 {STUB_TOP - AR_Y0:g} mm). 손잡이 굴대는 {a_shaft:g} mm 길이로 끝이 {SHAFT_Y0:g}(두 면 구멍 바닥 {Y_TOP - KEY_DEPTH:g} 에서 0.5 mm 떠 있음), 두 면 깎은 부분은 팔 아래 {KEY_TOP:g} 까지"))
     # 10. 살 두께
     walls = {}
     for h in list(np.linspace(14, 70, 29)) + YS:
@@ -705,7 +705,7 @@ def check():
                "위 판 구멍 옆": min(UP_PLATE[1] - K.hole(UP_HOLES[1])[0], K.hole(UP_HOLES[0])[0] - UP_PLATE[0]) - K.FIT_D / 2,
                "위 판 구멍 아래": K.hole(UP_HOLES[0])[1] - UP_PLATE[2] - K.FIT_D / 2 * math.sqrt(2),
                "팔 구멍 둘레": min(AR_X[1] - XR, XR - WIN_X[1], AR_Z1 - ZC) - BORE_D / 2, "선반 창 옆": min(WIN_Z[0], SH_Z1 - WIN_Z[1], XR - BOSS_R - WIN_X[1]),
-               "손잡이 돋을": PAD_R - K.FIT_D / 2, "손잡이 허브": CR_HUB_R - PIN_D / 2, "원뿔 가운데 기둥": HUB_R - SOCK_D / 2})
+               "손잡이 끝 둥근 부분": PAD_R - K.FIT_D / 2, "손잡이 허브": CR_HUB_R - PIN_D / 2, "원뿔 가운데 기둥": HUB_R - SOCK_D / 2})
     wmin = min(wl.values())
     wname = min(wl, key=wl.get)
     rows.append(K.row("살 두께 2 mm 이상(돌기 지름 3 mm 이상)", wmin >= K.MIN_WALL - 1e-9 and ltw < 0.5 and STUD_D >= 3.0,
@@ -716,16 +716,16 @@ def check():
         area, zmax = _overhang(p["make"]())
         rep.append(f"{_NM[p['file'][4:-4]]} {area:.0f} mm²")
         ok_ov &= area < 60.0
-    rows.append(K.row("서포트 없이 뽑음(수평에서 45° 보다 눕어 아래를 보는 면은 구멍 천장 다리뿐)", ok_ov,
+    rows.append(K.row("서포트 없이 뽑음(수평에서 45° 보다 눕어 아래를 보는 면은 구멍 천장 부분뿐)", ok_ov,
                       "뽑는 자세에서 그런 면 넓이: " + ", ".join(rep) + ". 돌기 아래·홈 천장·원뿔 속 지붕은 45°, 판 구멍은 눈물 모양"))
     # 12. 구멍·굴대
     rows.append(K.row("구멍 크기·굴대 여유", abs((SOCK_D - PIN_D) / 2 - 0.2) < 1e-9 and abs((BORE_D - STUB_D) / 2 - 0.2) < 1e-9 and 0.1 <= KEY_FIT <= 0.2,
-                      f"원뿔 바닥 구멍 Ø{SOCK_D:g} ↔ 굴대 Ø{PIN_D:g}, 위 팔 구멍 Ø{BORE_D:g} ↔ 오른쪽 굴대·손잡이 굴대 Ø{STUB_D:g}(한쪽 0.2). "
-                      f"받침 판·손잡이 꼬치 구멍 Ø{K.FIT_D}(꼬치 Ø{K.SKEWER_D}), 두 면 구멍 여유 {KEY_FIT:.2f}"))
+                      f"원뿔 바닥 구멍 지름 {SOCK_D:g} 과 굴대 지름 {PIN_D:g}, 위 팔 구멍 지름 {BORE_D:g} 과 오른쪽 굴대·손잡이 굴대 지름 {STUB_D:g}(한쪽 0.2 mm 틈). "
+                      f"받침 판·손잡이 꼬치 구멍 지름 {K.FIT_D}(꼬치 지름 {K.SKEWER_D}), 두 면 구멍 여유 {KEY_FIT:.2f} mm"))
     # 13. 무대 안
     xs = [XL - KNOB_R - PAD_R, LO_PLATE[1]]
     rows.append(K.row("무대 안(바닥판 위, 뒤판 가로 안)", SH_Y0 > K.BASE_TOP + 20 and xs[0] > K.BOARD_X[0] and xs[1] < K.BOARD_X[1],
-                      f"아래 받침 맨 아래 {SH_Y0:g} mm(바닥판 윗면 {K.BASE_TOP:g}), 가로 범위 {xs[0]:.1f}~{xs[1]:g}"))
+                      f"아래 받침 맨 아래 {SH_Y0:g} mm(바닥판 윗면 {K.BASE_TOP:g}), 가로 범위 {xs[0]:.1f}~{xs[1]:g} mm"))
     return rows
 
 
@@ -828,10 +828,10 @@ def draw_assembly():
     f.text(XL - 30, -ZC - 30, "왼쪽(일정)", "s", "middle")
     f.text(XR + 24, -ZC - 30, "오른쪽", "s", "middle")
     f.text(0, -ZC - 46, f"파란 점선 = 두 원뿔이 맞닿아 구르는 원(피치 원: 왼쪽 반지름 {pL(YS[i0]):.1f}, 오른쪽 {pR(YS[i0]):.1f}, 합 {D:.1f})", "s", "middle")
-    f.text(0, -ZC - 53, f"이 돌기가 물린 동안 속도 비 = {pL(YS[i0]):.1f} ÷ {pR(YS[i0]):.1f} = {RT[i0]:.2f}", "s", "middle")
+    f.text(0, -ZC - 53, f"이 돌기가 물린 동안 속도 비 = 왼쪽 반지름 {pL(YS[i0]):.1f} 나누기 오른쪽 반지름 {pR(YS[i0]):.1f} = {RT[i0]:.2f}", "s", "middle")
     # ── 속도 비 막대 그림 ──
     gx, gy, gw, gh = 600, 486, 420, 160
-    f.text(gx + gw / 2, gy - 34, "돌기마다 속도 비(오른쪽 ÷ 왼쪽) — 왼쪽 한 바퀴 동안", "t", px=True)
+    f.text(gx + gw / 2, gy - 34, "돌기마다 속도 비(왼쪽이 1일 때 오른쪽 빠르기) — 왼쪽 한 바퀴 동안", "t", px=True)
     f.raw(f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="#334155" stroke-width="1"/>')
     ym1 = gy + gh - gh / 1.8
     f.raw(f'<line x1="{gx}" y1="{ym1:.1f}" x2="{gx + gw}" y2="{ym1:.1f}" stroke="#94a3b8" stroke-dasharray="4 3"/>')
@@ -844,9 +844,9 @@ def draw_assembly():
         f.raw(f'<text x="{gx + i * bw + bw / 2:.1f}" y="{gy + gh - h - 4:.1f}" text-anchor="middle" font-size="10" fill="#334155">{r:.2f}</text>')
         f.raw(f'<text x="{gx + i * bw + bw / 2:.1f}" y="{gy + gh + 14:.1f}" text-anchor="middle" font-size="10.5" fill="#334155">{i + 1}</text>')
     f.raw(f'<text x="{gx + gw / 2:.1f}" y="{gy + gh + 32:.1f}" text-anchor="middle" font-size="11" fill="#475569">돌기 번호(1~{RISE * NS:.0f}번은 점점 높아지고, 그 뒤는 낮아져요) · 빨강 = 위 그림의 돌기</text>')
-    lines = [f"꼬치: {SK_PLATE} mm 4개 → {'·'.join(LO_HOLES)}(아래 받침), {'·'.join(UP_HOLES)}(위 받침), {KNOB_LEN} mm 1개 → 손잡이. 멈춤 고리는 안 써요.",
+    lines = [f"꼬치: {SK_PLATE} mm 4개는 {'·'.join(LO_HOLES)}(아래 받침)와 {'·'.join(UP_HOLES)}(위 받침)에 꽂고, {KNOB_LEN} mm 1개는 손잡이예요. 멈춤 고리는 안 써요.",
              f"왼쪽이 1/{ZF} 바퀴 도는 동안 돌기 하나가 물려요. 낮은 돌기는 오른쪽을 느리게({_RMIN:.2f}배), 높은 돌기는 빠르게({_RMAX:.2f}배) 돌려요. "
-             f"속도 비를 모두 더하면 {sum(RT):.0f} → 왼쪽 한 바퀴에 오른쪽도 한 바퀴."]
+             f"속도 비를 모두 더하면 {sum(RT):.0f} 이라서 왼쪽 한 바퀴에 오른쪽도 한 바퀴예요."]
     for i, ln in enumerate(lines):
         f.text(20, 750 + 22 * i, ln, "s", "start", px=True)
     return f.save(f"{NO:03d}-assembly.svg", f"{NO:03d} {NAME} 조립")
@@ -881,7 +881,7 @@ def draw_parts():
     f.dimension(r_body(0) + 6, 0, r_body(0) + 6, H, f"{H:g}", off=(16, 4))
     f.label(1, H + 5, 16, H + 12, f"위 굴대 Ø{STUB_D:g}", "start", "s")
     f.label(-r_body(YS[3]) - 2, YS[3], -38, YS[3] + 14, f"돌기 Ø{STUD_D:g}", "end", "s")
-    f.text(0, -17, "돌기 아래는 45° 받침(서포트 없음)", "s")
+    f.text(0, -17, "돌기 아래는 45° 받침 살(서포트 없음)", "s")
     # ── 손잡이 ──
     f.at(820, 170, 3.0)
     title(860, 66, "손잡이 + 굴대 (윗면이 아래, 1개)")
@@ -902,7 +902,7 @@ def draw_parts():
         f.path(circ(PIN_D / 2, 64, xc, -ZC), "#fdba74", "#9a3412", 1.0)
     f.dimension(XL, -SH_Z1 - 4, XR, -SH_Z1 - 4, f"굴대 사이 {D:.2f}", off=(0, 14))
     f.dimension(LO_PLATE[0], 4, LO_PLATE[1], 4, f"{LO_PLATE[1] - LO_PLATE[0]:g}", off=(0, -6))
-    f.text(0, -SH_Z1 - 18, f"굴대 Ø{PIN_D:g}·높이 {PIN_H:g}, 돋을 Ø{2 * BOSS_R:g}. 판 구멍 {'·'.join(LO_HOLES)}", "s")
+    f.text(0, -SH_Z1 - 18, f"굴대 지름 {PIN_D:g}, 높이 {PIN_H:g}, 굴대 밑동의 둥근 받침 지름 {2 * BOSS_R:g}. 판 구멍 {'·'.join(LO_HOLES)}", "s")
     f.at(375, 560, 2.6)
     f.printed(affinity.translate(_side(lower_asm()), 0, -SH_Y0))
     f.text(SH_Z1 / 2, -8, "옆모습(왼쪽이 뒤판)", "s")
@@ -912,15 +912,15 @@ def draw_parts():
     title(760, 430, "위 받침 — 위에서 본 모습과 옆모습, 1개")
     f.printed(_plan(upper_asm()))
     f.dimension(XL, -AR_Z1 - 4, XR, -AR_Z1 - 4, f"팔 구멍 사이 {D:.2f}", off=(0, 14))
-    f.text(8, -AR_Z1 - 18, f"팔 구멍 Ø{BORE_D:g} 2개(세로). 판 구멍 {'·'.join(UP_HOLES)}", "s")
+    f.text(8, -AR_Z1 - 18, f"팔 구멍 지름 {BORE_D:g} 2개(세로). 판 구멍 {'·'.join(UP_HOLES)}", "s")
     f.at(855, 560, 2.6)
     f.printed(affinity.translate(_side(upper_asm()), 0, -UP_PLATE[2]))
     f.text(AR_Z1 / 2, -8, "옆모습(왼쪽이 뒤판)", "s")
     # ── 표 ──
     y = 720
-    rows_ = [f"꼬치 자르기(지름 5 mm 대나무 꼬치): {SK_PLATE} mm × 4(받침 고정 {'·'.join(LO_HOLES + UP_HOLES)}), {KNOB_LEN} mm × 1(손잡이)",
+    rows_ = [f"꼬치 자르기(지름 5 mm 대나무 꼬치): {SK_PLATE} mm 4개(받침 고정 {'·'.join(LO_HOLES + UP_HOLES)}), {KNOB_LEN} mm 1개(손잡이)",
              "멈춤 고리: 안 써요. 더 살 것: 없음.",
-             "뽑을 부품: 왼쪽 원뿔·오른쪽 원뿔·아래 받침·위 받침·손잡이 각 1개. 모두 서포트 없이 뽑아요. 두 원뿔은 속이 비어 있어요."]
+             "뽑을 부품: 왼쪽 원뿔·오른쪽 원뿔·아래 받침·위 받침·손잡이 각 1개. 모두 서포트(받침 기둥) 없이 뽑아요. 두 원뿔은 속이 비어 있어요."]
     for i, ln in enumerate(rows_):
         f.text(30, y + 20 * i, ln, "s", "start", px=True)
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품")
@@ -935,7 +935,7 @@ def draw_steps():
     steps = [
         dict(cap=f"아래 받침 판을 {LO_HOLES[0]}·{LO_HOLES[1]} 에 대고 {SK_PLATE} mm 꼬치 2개를 뒤에서 밀어 넣어요.",
              new=[lo], old=[base], sk=sk_lo, stack=st, stack_title=f"{LO_HOLES[0]} 꼬치 옆모습({SK_PLATE} mm)"),
-        dict(cap="두 원뿔을 돌기가 홈에 들어가게 맞물려 함께 들고, 똑바로 내려 선반 굴대 두 개에 끼워요.",
+        dict(cap="두 원뿔을 돌기가 홈에 들어가게 맞물려 함께 들고, 똑바로 내려 아래 받침의 굴대 두 개에 끼워요.",
              new=[rc, lc], old=[base, lo], sk_old=sk_lo, arrows=[(XL - 30, Y_TOP + 20, XL - 30, Y_TOP + 4), (XR + 30, Y_TOP + 20, XR + 30, Y_TOP + 4)]),
         dict(cap=f"위 받침 오른쪽 팔 구멍을 오른쪽 원뿔 굴대에 끼우고 {UP_HOLES[0]}·{UP_HOLES[1]} 에 꼬치 2개를 밀어 넣어요.",
              new=[up], old=[base, lo, rc, lc], sk=sk_up, sk_old=sk_lo),
@@ -967,7 +967,7 @@ def steps3d():
             dict(text=f"아래 받침의 판을 뒤판 앞면에 대고 판 구멍을 {LO_HOLES[0]}·{LO_HOLES[1]} 에 맞춰요. {SK_PLATE} mm 꼬치 2개를 뒤에서 밀어 판을 지나 3 mm 나오게 해요.",
                  add=[dict(kind="print", file="037-lower.stl", solid=lower_asm())]
                  + [dict(kind="skewer", len=SK_PLATE, at=h, solid=plate_skewer(h)) for h in LO_HOLES]),
-            dict(text="오른쪽 돌기 원뿔과 왼쪽 홈 원뿔을 돌기가 홈에 들어가게 맞물려 두 손으로 함께 들어요. 그대로 똑바로 내려 바닥 구멍을 선반 굴대 두 개에 끼워요.",
+            dict(text="오른쪽 돌기 원뿔과 왼쪽 홈 원뿔을 돌기가 홈에 들어가게 맞물려 두 손으로 함께 들어요. 그대로 똑바로 내려 두 원뿔의 바닥 구멍을 아래 받침의 굴대 두 개에 끼워요.",
                  add=[dict(kind="print", file="037-right-cone.stl", solid=right_asm(th)),
                       dict(kind="print", file="037-left-cone.stl", solid=left_asm(th))]),
             dict(text=f"위 받침의 오른쪽 팔 구멍을 오른쪽 원뿔 꼭대기 굴대에 끼우며 내려놓고, 판 구멍을 {UP_HOLES[0]}·{UP_HOLES[1]} 에 맞춰 {SK_PLATE} mm 꼬치 2개를 뒤에서 밀어 넣어요.",
