@@ -488,12 +488,12 @@ GUIDE = dict(
         f"고정 축 셋을 만들어요. E9 에 {D_LEN} mm 꼬치, N15·S15 에 {B_LEN} mm 꼬치를 뒤판 뒷면과 끝이 같게 꼭 끼워요. 세 꼬치에 스페이서를 하나씩 뒤판 앞면까지 밀어 넣어요.",
         "A 미끄럼 꼬치(뒤 받침판 홈에 끼워 둔 것)에 차례로 끼워요: 뒤쪽 풀리 A, 걸이(눈이 위로), 앞쪽 풀리 A, 2 mm 고리. 걸이만 꼬치에 꼭 끼고, 두 풀리는 헐겁게 돌아야 해요. "
         "P 축에는 4 mm 고리 2개를 판 앞면에 붙여 밀어 넣고, 풀리 P 를 끼운 다음 2 mm 고리를 끼워요.",
-        f"A 앞 받침판 끼우기: 앞 받침판의 긴 다리 구멍 둘을 L6·L15 의 {MOUNT_A_LEN} mm 꼬치 끝에 맞추고, 홈에는 A 미끄럼 꼬치의 앞 끝이 들어가게 해서 다리가 뒤 받침판 앞면에 닿을 때까지 밀어요. "
+        f"A 앞 받침판 끼우기: 앞 받침판의 긴 다리 구멍 둘을 L6·L15 의 {MOUNT_A_LEN} mm 꼬치 끝에 맞춰요. 홈에는 A 미끄럼 꼬치의 앞 끝이 들어가게 해요. 다리가 뒤 받침판 앞면에 닿을 때까지 밀어요. "
         "다리 끝 앞에서 2 mm 고리를 1개씩 눌러 끼워요. 이제 A 꼬치가 앞뒤 두 판의 홈에서 잡혀요.",
         f"D 풀리는 팔이 앞으로 오게 끼우고 2 mm 고리를 끼워요. 팔 끝 구멍에 {HANDLE_LEN} mm 손잡이 꼬치를 앞에서 꽂아요. 안내 풀리 B 둘도 스페이서 앞에 끼우고 2 mm 고리를 끼워요.",
         f"추 바구니에 100원 동전 {N_COIN}개를 가로 막대 밑 틈으로 눕혀 넣어요.",
         "고무줄을 D 위쪽에서 A 뒤쪽 풀리 위를 넘겨 P 오른쪽 위로 감아요. P 를 한 바퀴 돌아 왼쪽에서 올라와 A 앞쪽 풀리를 넘고 D 아래로 돌아와요. "
-        "끈은 A 걸이 눈에서 위로 B1(N15) 위를 넘어 가로로 B2(S15) 위를 넘어 아래로 내려 바구니 줄 구멍에 매요. P 를 홈 한가운데에 놓고 A 도 홈 한가운데쯤 오게 한 뒤, 바구니 바닥이 바닥판 위 4~5 cm 에 오도록 끈 길이(눈구멍과 바구니 구멍 사이 약 18 cm)를 맞춰 매요.",
+        "끈은 A 걸이 눈에서 위로 올라가 안내 풀리 B 둘 중 N15 쪽 풀리 위를 넘고, 가로로 S15 쪽 풀리 위를 넘어 아래로 내려가 바구니 줄 구멍에 매요. P 를 홈 한가운데에 놓아요. A 도 홈 한가운데쯤 오게 해요. 바구니 바닥이 바닥판 위 4~5 cm 에 오도록 끈 길이를 맞춰 매요(눈구멍과 바구니 구멍 사이 약 18 cm).",
         "D 손잡이를 천천히 돌려요. 그 상태로 P 의 꼬치 끝을 잡고 위아래로 밀어 봐요. A 가 따라 오르내리고 추는 반대로 움직여요. 고무줄은 늘 팽팽해요.",
     ],
     ask=[
@@ -508,7 +508,7 @@ GUIDE = dict(
         "풀리 크기를 조금 키웠어요(D 37→40, P 30→32, A 19→21, B 9→15 mm, 지름). 고무줄이 둥근 줄이라 V 홈을 팠고, 줄을 거는 안내 풀리 B 도 같은 V 홈이에요.",
         "A 는 3D 모델처럼 한 축에 헐거운 풀리 2장이에요(서로 반대로 돌아요). 그 사이에 걸이를 끼워 줄을 매요. 풀리 폭은 모든 풀리 10 mm 로 같게 했어요.",
         "A 의 홈은 앞뒤 두 판에 있어요. 고무줄이 A 를 옆으로 당기는데, 홈이 한 판뿐이면 꼬치가 기울어 홈에 끼여서 추가 A 를 못 올려요. 풀리와 걸이를 두 판 사이에 두면 꼬치가 곧게 미끄러져요.",
-        "추는 3D 모델의 상자 대신 100원 동전을 담는 바구니예요(458번과 같은 모양). 3D 모델의 벨트 무늬 표시는 없어요.",
+        "추는 3D 모델의 상자 대신 100원 동전을 담는 바구니예요. 3D 모델의 벨트 무늬 표시는 없어요.",
     ],
     note="풀리는 뒷면을 바닥에 놓고 서서 뽑아요(홈이 45°라 받침이 필요 없어요). 받침판은 앞면을 바닥에 놓고 발이 위로 오게 뽑아요. 채움은 20% 이상, 벽은 3겹 이상. "
          "홈과 꼬치가 뻑뻑하면 홈 안쪽을 사포로 살짝 문질러요. 고무줄이 헛돌면 풀리 홈 바닥을 사포로 문질러요. "
@@ -672,20 +672,20 @@ def draw_assembly():
     f.arc_arrow(XD, YD, D_RO + 3.5, 150, 30)
     f.text(XD, YD + D_RO + 6.5, "시계 방향으로 돌려요", "s")
     f.line(XP + P_RO + 7, YP_LO, XP + P_RO + 7, YP_HI, "arr", True, True)
-    f.text(XP + P_RO + 9, (YP_LO + YP_HI) / 2 + 2.5, "손으로 밀어요", "s", "start")
-    f.text(XP + P_RO + 9, (YP_LO + YP_HI) / 2 - 2.5, f"위아래 {YP_HI - YP_LO:g} mm", "s", "start")
+    f.text(XP + P_RO + 9, 49.0, "손으로 밀어요", "s", "start")
+    f.text(XP + P_RO + 9, 44.5, f"위아래 {YP_HI - YP_LO:g} mm", "s", "start")
     ax_ = XA - PLATE_HW - 3
     f.line(ax_, a_lo_ := solve_yA(YP_LO), ax_, solve_yA(YP_HI), "arr", True, True)
     cx_ = XC + B_RO_TOP + 5
     f.line(cx_, yCe(solve_yA(YP_LO)), cx_, yCe(solve_yA(YP_HI)), "arr", True, True)
     # 이름표
     f.label(XD - D_RO * 0.7, YD - D_RO * 0.7, -92, 68, "구동 풀리 D(손잡이)", anchor="start")
-    f.label(XP + P_RO - 2, yP - 7, 66, 40, "움직이는 풀리 P", anchor="start")
+    f.label(XP + P_RO - 2, yP - 7, 66, 37, "움직이는 풀리 P", anchor="start")
     f.label(XA - A_RO + 1, yA - 6, 6, 80, "장력 풀리 A(2장)", anchor="end")
     f.label(XA, YA_HI + 2, -4, 138, "받침판 홈(A). 같은 판이 풀리 앞에도 있어요", anchor="end")
     f.label(XB1 - 6, YB + 7, 14, 169, "안내 풀리 B", anchor="end")
     f.label(XC + 3, yCe(yA) - 24, 98, 30, f"추 C(동전 {N_COIN}개)", anchor="end")
-    f.label(-20, YD + RHO_D + 0.5, -34, 140, "고무줄", anchor="end")
+    f.label(-20, YD + RHO_D + 0.5, -34, 126, "고무줄", anchor="end")
     f.label(XB1 + 25, YB + RHO_B, 52, 172, "끈", anchor="start")
     f.label(XP, 38, 6, 26, "받침판 홈(P)", anchor="end")
     # 옆모습: D 축·A 축(왼쪽이 뒤판, 가로 = 앞뒤)
@@ -937,8 +937,8 @@ def check():
     # 1. 자리
     names_ok = all(K.name_of(*K.hole(h)) == h for h in [H_D, H_B1, H_B2] + H_MA + H_MP)
     rows.append(K.row("꼬치 자리가 뒤판 구멍 위", names_ok,
-                      f"D {H_D}({XD:g}, {YD:g}), B {H_B1}·{H_B2}({XB1:g}·{XB2:g}, {YB:g}), 받침판 꼬치 {', '.join(H_MA + H_MP)}. "
-                      f"3D 모델 D(−65.5, 99)→{H_D}, B(21·69, 142.5)→(30·80, 160). A·P 는 받침판 홈(가로 {XA:.1f}·{XP:g})"))
+                      f"구동 풀리 D 축은 {H_D}, 안내 풀리 B 축은 {H_B1}·{H_B2}, 받침판 꼬치는 {', '.join(H_MA + H_MP)} 구멍에 꽂아요. "
+                      f"풀리 A·P 는 뒤판 구멍이 아니라 받침판 홈 위에 있어요."))
     # 2. 벨트: 감김각, 속도비, 방향
     _, ts, arcs = belt(YA_MID, YP_MID)
     ad = [a / DEG for a in arcs]
@@ -959,9 +959,9 @@ def check():
     straight = all(abs(perim(a, p) - L_MID) < 1e-6 for a, p in zip(yAs, yPs))
     rows.append(K.row("P 가 움직여도 고무줄 길이가 같게 A 가 따라 움직임", straight and a_lo >= YA_LO + 3 and a_hi <= YA_HI - 3,
                       f"P {YP_LO:g}~{YP_HI:g} mm 에서 A 높이 {a_lo:.1f}~{a_hi:.1f} mm(받침판 홈 {YA_LO:g}~{YA_HI:g} 안, 양쪽 {min(a_lo - YA_LO, YA_HI - a_hi):.1f} mm 여유). "
-                      f"P 가 1 mm 오르면 A 는 {(a_hi - a_lo) / (YP_HI - YP_LO):.2f} mm 오름. 벨트 길이 {L_MID:.0f} mm 일정"))
+                      f"P 가 1 mm 오르면 A 는 {(a_hi - a_lo) / (YP_HI - YP_LO):.2f} mm 오름. 고무줄이 두르는 길이 {L_MID:.0f} mm 는 늘 같아요"))
     rows.append(K.row("추가 고무줄을 늘 팽팽하게 당김", t_lo >= 0.12 and t_hi / t_lo <= 1.15,
-                      f"추 C = 바구니 {basket_mass():.0f} g + 동전 {N_COIN}개 {N_COIN * COIN_G:.0f} g = {Wc / G_ACC:.0f} g({Wc:.2f} N). "
+                      f"추 C = 바구니 {basket_mass():.0f} g + 동전 {N_COIN}개 {N_COIN * COIN_G:.0f} g = {Wc / G_ACC:.0f} g({Wc:.2f} N, N 은 힘의 단위 뉴턴). "
                       f"A 를 위로 당겨 고무줄 장력 {t_lo:.2f}~{t_hi:.2f} N(P 위치에 따라 {100 * (t_hi / t_lo - 1):.0f}% 만 달라요). 장력이 늘 0.12 N 이상이라 처지지 않아요"))
     # 고무줄 길이 허용 범위
     eps = (t_lo + t_hi) / 2 / EA_BAND
@@ -980,17 +980,17 @@ def check():
                       and all(abs(rope_len(a) - rope_len(YA_MID)) < 1e-6 for a in (YA_LO, YA_HI)),
                       f"A 가 {a_hi - a_lo:.1f} mm 오르면 C 는 {c_hi - c_lo:.1f} mm 내려와요. 줄 길이 {rope_len(YA_MID):.0f} mm 일정. "
                       f"A 가 홈 끝까지 가도 바구니 바닥은 바닥판 위 {bottom_clear:.1f} mm, 바구니 윗면은 B 아래 {top_clear:.1f} mm"))
-    rows.append(K.row("끈 길이", rope_len(YA_MID) + 80 <= 300, f"{rope_len(YA_MID):.0f} + 매듭 여유 80 = {rope_len(YA_MID) + 80:.0f} mm → 30 cm 사요"))
+    rows.append(K.row("끈 길이", rope_len(YA_MID) + 80 <= 300, f"{rope_len(YA_MID):.0f} + 매듭 여유 80 = {rope_len(YA_MID) + 80:.0f} mm 라서 30 cm 를 사요"))
     # 5. 줄이 곧게 올라감: A 걸이 눈 ↔ B1 왼쪽, 바구니 ↔ B2 오른쪽
     rows.append(K.row("줄이 A·바구니에서 곧게 오르내림", abs(XA - (XB1 - RHO_B)) < 1e-9 and abs(XC - (XB2 + RHO_B)) < 1e-9 and abs(rope_pts(YA_MID)[0][0] - rope_pts(YA_MID)[1][0]) < 1e-9,
-                      f"A 걸이 가로 {XA:.2f} = B1 왼쪽 가장자리({XB1:g} − {RHO_B:.2f}), 바구니 가로 {XC:.2f} = B2 오른쪽({XB2:g} + {RHO_B:.2f})"))
+                      f"뒤판 가운데에서 잰 가로 위치로 말하면, A 걸이({XA:.2f} mm)는 N15 쪽 안내 풀리의 왼쪽 가장자리와 같고, 바구니({XC:.2f} mm)는 S15 쪽 안내 풀리의 오른쪽 가장자리와 같아서 줄이 곧게 올라가요"))
     # 6. 헛돌지 않음
     mu_t = [math.exp(MU_BELT * ar) for ar in (arcs[0], arcs[2])]
     t_use = t_lo
     cap_force = t_use * (min(mu_t) - 1)
     need = 0.05
     rows.append(K.row("고무줄이 헛돌지 않음", cap_force >= 3 * need,
-                      f"마찰계수 {MU_BELT} 로 낮게 잡아도, 장력 {t_use:.2f} N 이면 D·P 홈에서 {cap_force:.2f} N 까지 끌어 줘요(풀리 돌리는 데 드는 힘은 0.05 N 도 안 돼요)"))
+                      f"마찰이 얼마나 센지 나타내는 수(마찰계수) {MU_BELT} 로 낮게 잡아도, 장력 {t_use:.2f} N 이면 D·P 홈에서 {cap_force:.2f} N 까지 끌어 줘요(풀리 돌리는 데 드는 힘은 0.05 N 도 안 돼요)"))
     # 7. 받침판 홈
     top_need = max(a for a in yAs)
     sl_len = (YA_HI - YA_LO) + K.TURN_D
@@ -1023,7 +1023,7 @@ def check():
                       f"홈 폭 {K.TURN_D:g}(꼬치 {K.SKEWER_D:g}), 고리 바깥 {K.RING_OD:g} 이 홈보다 넓어 앞으로 안 빠져요. 홈 옆 살 {min(slot_wall, p_wall):.1f} mm, "
                       f"A 홈 길이 {sl_len:.1f} mm(발 사이 {PLATE_A['y1'] - PLATE_A['y0']:g} mm 안), 고리 2 mm 가 틈 {FOOT:g} mm 안에서 움직임"))
     rows.append(K.row("홈 마찰이 추 무게보다 훨씬 작음(짐작)", fric <= 0.35,
-                      f"고무줄이 A 를 옆으로 끄는 힘 최대 {max(fx_n):.2f} N. 앞뒤 두 받침판 홈이 나눠 받으면 홈이 꼬치를 누르는 힘 합 {max(n_two):.2f} N × 마찰계수 {MU_SLOT} = {MU_SLOT * max(n_two):.2f} N → 추 무게의 {fric * 100:.0f}%. "
+                      f"고무줄이 A 를 옆으로 끄는 힘 최대 {max(fx_n):.2f} N. 앞뒤 두 받침판 홈이 나눠 받으면 홈이 꼬치를 누르는 힘 합 {max(n_two):.2f} N × 마찰이 얼마나 센지 나타내는 수(마찰계수) {MU_SLOT} = {MU_SLOT * max(n_two):.2f} N 이니 추 무게의 {fric * 100:.0f}%. "
                       f"(홈이 뒤 판 한 장뿐이면 꼬치가 기울어 누르는 힘이 {max(n_one):.2f} N 으로 늘어 마찰이 추 무게의 {fric_one * 100:.0f}% 라서 A 가 끼어 안 움직여요.) 홈 안쪽을 사포로 매끄럽게 하면 더 좋아요"))
     # 8. 홈이 줄을 잡는가
     ok_groove = True
@@ -1031,16 +1031,16 @@ def check():
     for nm, ro, rb, ds in (("D", D_RO, D_RB, (1.5, 2.2)), ("P", P_RO, P_RB, (1.5, 2.2)), ("A", A_RO, A_RB, (1.5, 2.2)), ("B", B_RO, B_RB, (1.0, 2.0))):
         top = max(seat(rb, d) + d / 2 for d in ds)
         ok_groove &= top <= ro - 0.3
-        txt.append(f"{nm} {top:.2f}<{ro:g}")
+        txt.append(f"{nm} {top:.2f} / {ro:g}")
     flange = (W - GW - 2 * DEPTH) / 2
     rows.append(K.row("홈이 고무줄·줄을 잡음", ok_groove and DEPTH >= 2.0 and flange >= 2.0,
-                      f"홈 깊이 {DEPTH:g} mm, 날 두께 {flange:g} mm, 줄 윗면이 바깥보다 낮음(고무줄 1.5~2.2·줄 1.0~2.0 mm 가능): " + ", ".join(txt)))
+                      f"홈 깊이 {DEPTH:g} mm, 날 두께 {flange:g} mm, 줄 윗면이 풀리 바깥 둘레보다 낮아요(고무줄 1.5~2.2·줄 1.0~2.0 mm 가능). 풀리마다 줄 윗면 높이 / 풀리 바깥 반지름(mm): " + ", ".join(txt)))
     # 9. 동전
     in_bot, leg_in = 2 * (B_RO_BOT - B_WALL), 2 * (B_RO_TOP - B_WALL)
     gap_in = (-HUB_R) - B_RIM
     depth = (B_RIM - B_BOT) - B_FLOOR
     rows.append(K.row("동전 넣는 자리", in_bot >= COIN_D + 0.8 and gap_in >= 5.0 and leg_in >= COIN_D + 1.5 and depth / COIN_T >= N_COIN + 2,
-                      f"통 바닥 안지름 {in_bot:.0f} ≥ 100원 Ø{COIN_D:g}+0.8, 가로 막대 밑 틈 {gap_in:.1f} mm, 다리 사이 {leg_in:.0f} mm, 깊이 {depth:.0f} mm 에 동전 {int(depth / COIN_T)}개까지"))
+                      f"통 바닥 안지름 {in_bot:.0f} mm 는 100원 Ø{COIN_D:g} 에 0.8 mm 를 더한 값 이상이에요. 가로 막대 밑 틈 {gap_in:.1f} mm, 다리 사이 {leg_in:.0f} mm, 깊이 {depth:.0f} mm 에 동전 {int(depth / COIN_T)}개까지"))
     # 10. 앞뒤(z) 쌓기
     belt_z = abs((ZA[0] + ZA[1]) / 2 - ZC) < 1e-9 and abs((YK_Z0 + YK_Z1) / 2 - ZC) < 1e-9
     stack_a = [(2.0, 4.0), (PL_Z0, PL_Z1), (A1_Z0, A1_Z1), (YK_Z0, YK_Z1), (A2_Z0, A2_Z1), (A2_Z1 + 0.5, A2_Z1 + 2.5), (FP_Z0, FP_Z1)]
@@ -1049,21 +1049,21 @@ def check():
     rows.append(K.row("앞뒤 쌓기(D·P·B 가운데 면 = 고무줄·줄 면)", belt_z and ordered and abs(Z0 - (SP_LEN + 0.5)) < 1e-9 and abs(Z0 - (PL_Z1 + 8.0 + 0.5)) < 1e-9
                       and FP_Z1 + 1.0 <= tip_a and Z1 + 2.5 <= tip_p - 1.0 and abs(FP_Z0 - (A2_Z1 + 2.5) - 0.5) < 1e-9
                       and abs((FP_Z0 - PL_Z1) - 29.0) < 1e-9,
-                      f"가운데 면 z {ZC:g}. D·P·B 풀리 z {Z0:g}~{Z1:g}(스페이서 {SP_LEN:g} 또는 P 는 판 앞 4 mm 고리 2개 뒤 0.5 띄움). A 뒤쪽 {A1_Z0:g}~{A1_Z1:g}, 걸이 {YK_Z0:g}~{YK_Z1:g}, "
+                      f"앞뒤 위치는 뒤판 앞면에서 잰 거리(mm)로 써요. 고무줄과 줄이 지나는 가운데 면은 뒤판 앞면에서 {ZC:g} mm 예요. D·P·B 풀리 {Z0:g}~{Z1:g}(스페이서 {SP_LEN:g} 또는 P 는 판 앞 4 mm 고리 2개 뒤 0.5 띄움). A 뒤쪽 {A1_Z0:g}~{A1_Z1:g}, 걸이 {YK_Z0:g}~{YK_Z1:g}, "
                       f"A 앞쪽 {A2_Z0:g}~{A2_Z1:g}(고무줄이 풀리 가운데 면 {ZA[0]:g}·{ZA[1]:g} 에 앉아요), 앞 고리 {A2_Z1 + 0.5:g}~{A2_Z1 + 2.5:g}, 앞 받침판 {FP_Z0:g}~{FP_Z1:g}(고리와 0.5 띄움, 다리 {FP_Z0 - PL_Z1:g} mm), A 꼬치 앞끝 {tip_a:g}"))
     # 11. 손잡이
     swing = ARM_R + K.SKEWER_D / 2
     gap_k = (ARM_R - K.SKEWER_D / 2) - K.RING_OD / 2
     rows.append(K.row("손잡이가 앞에 있고 안 부딪힘", ARM_R >= 18 and ARM_Z0 >= Z1 and KNOB_Z1 <= 60 and gap_k > 2.0,
-                      f"손잡이 꼬치가 축에서 {ARM_R:g} mm, 팔·손잡이는 풀리 앞({ARM_Z0:g}~), 꼬치 앞끝 z {KNOB_Z1:g}(60 이내), 돌림 반지름 {swing:.1f}, 앞 고리와 {gap_k:.1f} mm"))
+                      f"손잡이 꼬치가 축에서 {ARM_R:g} mm 떨어져 있고, 팔·손잡이는 풀리 앞쪽({ARM_Z0:g} mm 부터)에 있어요. 꼬치 앞끝은 뒤판 앞면에서 {KNOB_Z1:g} mm(60 mm 이내), 손잡이 끝이 도는 원의 반지름은 {swing:.1f} mm, 앞 고리와는 {gap_k:.1f} mm 떨어져 있어요"))
     # 12. 꼬치 길이·외팔
     tips = dict(D축=SK_BACK + D_LEN, B축=SK_BACK + B_LEN, 받침판꼬치=SK_BACK + MOUNT_LEN, 긴꼬치=SK_BACK + MOUNT_A_LEN, 미끄럼축=tip_a)
     ok_len = (all(l % 5 == 0 for l in (D_LEN, B_LEN, MOUNT_LEN, MOUNT_A_LEN, HANDLE_LEN, SLIDE_LEN, SLIDE_A_LEN)) and max(tips.values()) <= 60 and max(KNOB_Z1, *tips.values()) <= 60
               and tips["긴꼬치"] - (FP_Z1 + 2.0) >= 1.0)
-    rows.append(K.row("꼬치 길이·외팔 60 mm 이내", ok_len and SK_BACK + D_LEN - (ARM_Z1 + 2.5) >= 1.0 and SK_BACK + B_LEN - (Z1 + 2.5) >= 1.0,
-                      f"D 축 {D_LEN} mm: 앞끝 z {tips['D축']:g}, 고리 앞 {tips['D축'] - ARM_Z1 - 2.5:.1f} mm. B 축 {B_LEN} mm: 앞끝 {tips['B축']:g}(고리 앞 {tips['B축'] - Z1 - 2.5:.1f}). "
-                      f"P 받침판 꼬치 {MOUNT_LEN} mm: 앞끝 {tips['받침판꼬치']:g}. A 받침판 긴 꼬치 {MOUNT_A_LEN} mm: 앞끝 {tips['긴꼬치']:g}(앞 받침판 앞면 {FP_Z1:g} + 고리 2 = {FP_Z1 + 2:g}, 고리 앞 {tips['긴꼬치'] - FP_Z1 - 2:.0f} mm, 뒤판에서 {tips['긴꼬치']:g} mm 나와 40 mm 를 넘지만 앞 받침판만 들어서 힘은 적게 받아요). "
-                      f"미끄럼 축 A {SLIDE_A_LEN} mm: z {SLIDE_Z0:g}~{tip_a:g}(앞 받침판 앞으로 {tip_a - FP_Z1:g} mm), P {SLIDE_LEN} mm: z {SLIDE_Z0:g}~{tip_p:g}, 손으로 잡는 앞쪽이 고리 앞으로 {tip_p - Z1 - 2.5:.0f} mm"))
+    rows.append(K.row("꼬치 길이 5 mm 단위, 뒤판 밖으로 나온 길이(외팔) 60 mm 이내", ok_len and SK_BACK + D_LEN - (ARM_Z1 + 2.5) >= 1.0 and SK_BACK + B_LEN - (Z1 + 2.5) >= 1.0,
+                      f"D 축 {D_LEN} mm: 앞끝 {tips['D축']:g}, 고리 앞 {tips['D축'] - ARM_Z1 - 2.5:.1f} mm. B 축 {B_LEN} mm: 앞끝 {tips['B축']:g}(고리 앞 {tips['B축'] - Z1 - 2.5:.1f}). "
+                      f"P 받침판 꼬치 {MOUNT_LEN} mm: 앞끝 {tips['받침판꼬치']:g}. A 받침판 긴 꼬치 {MOUNT_A_LEN} mm: 앞끝 {tips['긴꼬치']:g}(앞 받침판 앞면 {FP_Z1:g} + 고리 2 = {FP_Z1 + 2:g}, 고리 앞 {tips['긴꼬치'] - FP_Z1 - 2:.0f} mm, 뒤판 밖으로 {tips['긴꼬치']:g} mm 나와요. 60 mm 기준 안이고, 앞 받침판만 들어서 힘은 적게 받아요). "
+                      f"미끄럼 축 A {SLIDE_A_LEN} mm: 뒤판 앞면에서 {SLIDE_Z0:g}~{tip_a:g} mm(앞 받침판 앞으로 {tip_a - FP_Z1:g} mm), P {SLIDE_LEN} mm: {SLIDE_Z0:g}~{tip_p:g} mm, 손으로 잡는 앞쪽이 고리 앞으로 {tip_p - Z1 - 2.5:.0f} mm"))
     # 13. 살 두께
     flange_d = flange
     plate_pl = K.min_wall(plate_plan(PLATE_A))
@@ -1074,6 +1074,9 @@ def check():
                  바구니_벽=B_WALL, 바구니_바닥=B_FLOOR, 바구니_구멍둘레=HUB_R - EYE_R * math.sqrt(2), 바구니_다리=B_WALL)
     wmin = min(walls.values())
     wname = min(walls, key=walls.get)
+    for _a, _b in (("D_", "풀리 D "), ("P_", "풀리 P "), ("A_", "풀리 A "), ("B_", "풀리 B "), ("걸이_", "A 걸이 "), ("받침판_", "받침판 "), ("바구니_", "추 바구니 "), ("팔_", "손잡이 팔 ")):
+        wname = wname.replace(_a, _b) if wname.startswith(_a) else wname
+    wname = wname.replace("_", " ").replace("허브", "가운데 굵은 부분")
     pl2 = K.min_wall(unary_union([face2d(D_RO, D_HUB, D_WIN, 4, 45.0), face2d(P_RO, P_HUB, P_WIN, 3, 90.0)]).difference(K.turn_hole()))
     rows.append(K.row("살 두께 2 mm 이상", wmin >= K.MIN_WALL and (plate_pl is None or plate_pl >= 2.0) and (pl2 is None or pl2 >= 2.0),
                       f"가장 얇은 곳 {wmin:.2f} mm({wname}). 풀리 바퀴살 {SPOKE_W:g}, 바퀴테 {D_RB - D_WIN:g}, 받침판 평면 {plate_pl:.1f}, 바퀴 평면 {pl2:.1f}"
@@ -1096,8 +1099,8 @@ def check():
                     continue
                 v = vol(s[a] ^ s[b])
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} P={yP:g} A={'자동' if yA is None else yA:} D={d}°"
-    rows.append(K.row(f"부품 겹침 0 ({len(poses)}자세: P 세 곳 × D 네 각, A 홈 양 끝)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
+                    worst, where = v, f"{a}과 {b}, 풀리 P 높이 {yP:g} mm, 풀리 D {d}° 돌렸을 때"
+    rows.append(K.row(f"부품 겹침 0 (풀리 P 세 곳 × 풀리 D 네 각도, A 홈 양 끝: 모두 {len(poses)}가지 모양)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³" + (f"({where})" if worst >= 0.5 else "")))
     # 15. 고무줄·줄이 다른 부품에 안 닿음
     worst_b, where_b = 0.0, ""
     for yP, yA in ((YP_LO, None), (YP_MID, None), (YP_HI, None), (YP_MID, YA_LO), (YP_MID, YA_HI)):
@@ -1117,7 +1120,7 @@ def check():
                     continue
                 v = vol(st ^ m)
                 if v > worst_b:
-                    worst_b, where_b = v, f"{n0}→{n1} 곧은 줄 ↔ {k} P={yP:g}"
+                    worst_b, where_b = v, f"{n0}에서 {n1}로 가는 곧은 줄과 {k}, 풀리 P 높이 {yP:g} mm"
         # 줄(끈)
         rp = rope_pts(yA_)
         for a, b in zip(rp, rp[1:]):
@@ -1130,8 +1133,8 @@ def check():
                     continue
                 v = vol(st ^ m)
                 if v > worst_b:
-                    worst_b, where_b = v, f"끈 ↔ {k} P={yP:g}"
-    rows.append(K.row("고무줄 곧은 줄·끈이 다른 부품에 안 닿음(5자세)", worst_b < 0.5, f"가장 큰 겹침 {worst_b:.3f} mm³ {where_b}".rstrip()))
+                    worst_b, where_b = v, f"끈과 {k}, 풀리 P 높이 {yP:g} mm"
+    rows.append(K.row("고무줄 곧은 줄·끈이 다른 부품에 안 닿음(5가지 모양)", worst_b < 0.5, f"가장 큰 겹침 {worst_b:.3f} mm³" + (f"({where_b})" if worst_b >= 0.5 else "")))
     # 16. 구멍·출력
     rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05, f"도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}"))
     rows.append(K.row("고리 개수", RINGS[2] == 11 and RINGS[4] == 2,
@@ -1184,8 +1187,8 @@ def steps3d():
                  add=[pc("print", file="023-pulley-d.stl", solid=s["D풀리"]), ring2("D앞고리"), skw(HANDLE_LEN, "손잡이", "손잡이꼬치"),
                       pc("print", file="023-pulley-b.stl", solid=s["B1풀리"]), ring2("B1앞고리"),
                       pc("print", file="023-pulley-b.stl", solid=s["B2풀리"]), ring2("B2앞고리")]),
-            dict(text=f"추 바구니를 놓고 100원 동전 {N_COIN}개를 가로 막대 밑 틈으로 눕혀 넣어요. 그다음 고무줄을 D 위쪽 → A 뒤쪽 풀리 위 → P 오른쪽 위 → P 한 바퀴 → A 앞쪽 풀리 → D 아래로 걸어요. "
-                      "끈은 A 걸이 눈에서 위로 B1, B2 를 넘어 바구니 줄 구멍에 매요(눈구멍과 바구니 구멍 사이 약 18 cm).",
+            dict(text=f"추 바구니를 놓고 100원 동전 {N_COIN}개를 가로 막대 밑 틈으로 눕혀 넣어요. 고무줄을 D 위쪽에서 A 뒤쪽 풀리 위로 넘겨요. 그다음 P 오른쪽 위로 감고, P 를 한 바퀴 돌아요. 이어서 A 앞쪽 풀리를 넘겨 D 아래로 내려요. "
+                      "끈은 A 걸이 눈에서 위로 올라가 안내 풀리 B 둘을 차례로 넘어 바구니 줄 구멍에 매요(눈구멍과 바구니 구멍 사이 약 18 cm).",
                  add=[pc("print", file="023-basket.stl", solid=s["바구니"])] + coin
                      + [pc("buy", label="둥근 고무줄(둘레 약 40 cm)", solid=band_solid), pc("buy", label="끈(지름 1.5 mm 면실) 30 cm", solid=rope_solid)]),
             dict(text="D 손잡이를 돌리면서 P 의 꼬치 끝을 위아래로 밀어 봐요. A 가 따라 오르내리고 추는 반대로 움직여요. 고무줄은 늘 팽팽해요.", add=[]),

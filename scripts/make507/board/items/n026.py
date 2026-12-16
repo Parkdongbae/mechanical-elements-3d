@@ -304,7 +304,7 @@ PARTS = [
     dict(file="026-crown.stl", label=f"크라운 기어({NC}이, 앞면에 이가 선 바퀴, 지름 {2 * R_OUT:g} mm)", count=1, make=crown_print,
          pose="뒷면(이가 없는 납작한 면)을 바닥에 놓고 이가 위로 서게 뽑아요. 이 옆면이 위로 갈수록 좁아져 받침(서포트) 없이 뽑혀요"),
     dict(file="026-pinion.stl", label=f"피니언({NP}이 평기어) + 굴대(한 몸)", count=1, make=pinion_print,
-         pose="기어 면을 바닥에 놓고 굴대가 위로 서게 뽑아요. 받침 없음(굴대가 길어 브림을 켜면 좋아요)"),
+         pose="기어 면을 바닥에 놓고 굴대가 위로 서게 뽑아요. 받침 없음(굴대가 길어 쓰러지지 않게, 출력할 때 바닥 둘레에 얇은 테두리(브림)를 켜면 좋아요)"),
     dict(file="026-bracket.stl", label="피니언 받침(뒤판에 붙는 판 + 두 팔)", count=1, make=bracket_print,
          pose="뒤판에 닿는 넓은 판을 바닥에 놓고 팔이 위로 서게 뽑아요. 팔 구멍은 위가 평평한 눈물 모양이라 받침 없음"),
     dict(file="026-crank.stl", label="손잡이(크랭크)", count=1, make=crank_print,
@@ -326,8 +326,8 @@ GUIDE = dict(
     steps=[
         f"꼬치를 잘라요: {SK_C} mm 1개, {SK_PIN} mm 4개, {KNOB_LEN} mm 1개. 자른 끝은 사포로 다듬어요.",
         f"크라운 축: {HOLE_C} 구멍에 {SK_C} mm 꼬치를 뒤에서 꽂아 뒤끝이 뒤판 뒷면과 같게 해요. 앞에서 2 mm 고리 1개를 뒤판 앞면까지 밀어 넣어요.",
-        "크라운 기어를 이가 앞을 보게 꼬치에 끼워 뒤 고리에 닿게 해요. 허브 앞에서 0.5 mm 띄워 2 mm 고리를 끼워요(꼬치 끝과 고리 앞면이 같아요). 크라운이 가볍게 도는지 봐요.",
-        "피니언: 받침을 손에 들고, 피니언 굴대를 아래 팔 구멍 → 위 팔 구멍 순서로 아래에서 끝까지 밀어 넣어요.",
+        "크라운 기어를 이가 앞을 보게 꼬치에 끼워 뒤 고리에 닿게 해요. 허브(크라운 가운데 솟은 부분) 앞에서 0.5 mm 띄워 2 mm 고리를 끼워요(꼬치 끝과 고리 앞면이 같아요). 크라운이 가볍게 도는지 봐요.",
+        "피니언: 받침을 손에 들고, 피니언 굴대를 아래 팔 구멍에 먼저, 그다음 위 팔 구멍에 아래에서 끝까지 밀어 넣어요.",
         f"손잡이: 손잡이 가운데 구멍(두 면이 평평해요)을 굴대 끝 평평한 면에 맞춰, 피니언을 아래에서 받친 채 꾹 눌러 끼워요. "
         f"손잡이 끝 구멍에 {KNOB_LEN} mm 꼬치를 위에서 꽂아 아래끝이 손잡이 아랫면과 같게 해요.",
         f"받침을 앞에서 뒤판으로 밀어 피니언 이를 크라운 윗부분의 이 사이에 넣어요(안 들어가면 손잡이를 조금 돌려요). "
@@ -339,13 +339,13 @@ GUIDE = dict(
         "손잡이를 반대로 돌리면 크라운은 어느 쪽으로 돌까요? 피니언을 크라운 아랫부분에 맞물리면 어떻게 될까요?",
     ],
     simplify=[
-        "3D 모델은 크라운 축이 옆(왼쪽·오른쪽)으로 누워 있어요. 구멍판에서는 크라운 축을 뒤판 구멍의 꼬치(앞뒤 방향)로 바꿔 크라운이 뒤판 앞에서 돌게 했어요. "
+        "3D 모델은 크라운 축이 옆(왼쪽·오른쪽)으로 누워 있어요. 뒤판에서는 크라운 축을 뒤판 구멍의 꼬치(앞뒤 방향)로 바꿔 크라운이 뒤판 앞에서 돌게 했어요. "
         "피니언 축이 세로이고 피니언이 크라운 윗부분의 이와 맞물리는 것은 모델과 같아요.",
         f"이 수(피니언 {NP} : 크라운 {NC})와 속도 비는 모델과 같아요. 이를 굵게 하려고 모듈(이 하나의 크기를 나타내는 수)을 모델의 1.4 mm 에서 {M:g} mm 로 키워 두 기어가 모델보다 약 1.8배 커요.",
         "모델의 크라운 이는 단순한 쐐기 모양이에요. 출력판은 피니언을 크라운에 대고 함께 돌린 자취로 이를 파서, 이가 고르게 맞물려요. "
         f"그래서 크라운 이는 안쪽과 바깥쪽 모양이 조금 달라요. 이가 너무 가늘어지지 않게 이가 서는 고리를 폭 {R2 - R1:g} mm 로 좁게 했어요.",
-        f"크라운 가운데는 모델의 (0, 75)에서 가장 가까운 구멍 {HOLE_C}(0, 70)로 5 mm 내렸어요. 피니언 축도 같은 세로줄(K)에 있어요.",
-        "모델의 축 받침(필로 블록·브래킷 2개) 대신 뒤판에 꼬치 못으로 붙인 출력 받침 하나가 피니언 굴대를 위·아래 두 팔로 잡아요. "
+        f"크라운 가운데는 모델의 위치에서 가장 가까운 구멍 {HOLE_C} 로 5 mm 내렸어요. 피니언 축도 같은 세로줄(K)에 있어요.",
+        "모델의 축을 받치는 받침 2개 대신 뒤판에 꼬치 못으로 붙인 출력 받침 하나가 피니언 굴대를 위·아래 두 팔로 잡아요. "
         "피니언은 정확한 자리에서 돌아야 해서 꼬치 대신 피니언과 한 몸인 굴대(Ø6, 구멍과 한쪽 0.2 mm 틈)를 써요.",
         "손잡이는 모델에 없어요. 피니언 굴대 맨 위에 손잡이를 끼워 받침 위에서 돌려요.",
     ],
@@ -711,18 +711,25 @@ def draw():
 
 
 # ═════════════════ 검사 ═════════════════
+_KO26 = dict(crown="크라운", pinion="피니언", crank="손잡이", knob="손잡이 꼬치", bracket="받침", cskew="크라운 꼬치", ringB="뒤 고리", ringF="앞 고리", board="뒤판", base="바닥판")
+
+
+def _k26(nm):
+    return _KO26.get(nm, "받침 못 " + nm[3:] if nm.startswith("pin") else nm)
+
+
 def check():
     rows = []
     # 1 축 자리
     holes = (HOLE_C,) + PINS
     ok_holes = all(K.name_of(*K.hole(h)) == h for h in holes)
     rows.append(K.row("축 자리가 뒤판 구멍 위(피니언 축은 받침이 정확히 잡음)", ok_holes and abs(CX - K.hole(PINS[0])[0] - 10) < 1e-9,
-                      f"크라운 {HOLE_C}({CX:g}, {CY:g}), 받침 못 {', '.join(PINS)}. 피니언 축은 같은 세로줄 x = {CX:g}, 뒤판에서 {Z_P:g} mm 앞(받침 팔 구멍)"))
+                      f"크라운 축은 {HOLE_C} 구멍, 받침 못은 {', '.join(PINS)} 구멍이에요. 피니언 축은 크라운 축과 같은 세로 줄에 있고, 뒤판 앞면에서 {Z_P:g} mm 앞(받침 팔 구멍)이에요"))
     # 2 속도 비
     ratio = NP / NC
     arc_p, arc_c = 2 * math.pi * RP / NP, 2 * math.pi * RM / NC
-    rows.append(K.row("속도 비(피니언 1바퀴 → 크라운 20/24 바퀴, 3D 모델과 같음)", abs(ratio - 20 / 24) < 1e-9 and abs(arc_p - arc_c) < 1e-9 and abs(RP / RM - ratio) < 1e-9,
-                      f"피니언 {NP}이 : 크라운 {NC}이 → 크라운/피니언 = {ratio:.3f}(모델 {20 / 24:.3f}). 이 사이 간격 피니언 {arc_p:.2f} = 크라운 {arc_c:.2f} mm, "
+    rows.append(K.row("속도 비(피니언 1바퀴에 크라운 20/24 바퀴, 3D 모델과 같음)", abs(ratio - 20 / 24) < 1e-9 and abs(arc_p - arc_c) < 1e-9 and abs(RP / RM - ratio) < 1e-9,
+                      f"피니언 {NP}이 : 크라운 {NC}이 라서 크라운/피니언 = {ratio:.3f}(모델 {20 / 24:.3f}). 이 사이 간격 피니언 {arc_p:.2f} = 크라운 {arc_c:.2f} mm, "
                       f"피치 반지름 {RP:g} : {RM:g}. 피니언 6바퀴에 크라운 5바퀴"))
     # 3 한 바퀴 내내 겹치지 않음
     n = 71
@@ -734,8 +741,8 @@ def check():
             v = mesh_overlap(ph, 0.0, dz)
             if v > worst[0]:
                 worst = (v, f"피니언 {th:.0f}° {tag}")
-    rows.append(K.row(f"피니언 한 바퀴({n} 자세) 크라운 이와 겹치지 않음(크라운이 앞으로 {FRONT_PLAY:g} + 굴대 틈 0.2 다가와도)", worst[0] < 1e-3,
-                      f"가장 큰 겹침 {worst[0]:.4f} mm³ {worst[1]}".rstrip()))
+    rows.append(K.row(f"피니언 한 바퀴({n}곳에서 확인) 크라운 이와 겹치지 않음(크라운이 앞으로 {FRONT_PLAY:g} + 굴대 틈 0.2 다가와도)", worst[0] < 1e-3,
+                      f"가장 큰 겹침 {worst[0]:.4f} mm³" + (f"({worst[1]})" if worst[0] >= 1e-3 else "")))
     # 4 늘 물려 있음(노는 각)
     p = 360.0 / NC
     plays = [free_play(p * k / 6) for k in range(6)]
@@ -749,9 +756,9 @@ def check():
     top = land_widths(Z_TIP - 0.05, radii)
     mid = land_widths(0.0, radii)
     tipt = K.CM.tip_thickness(NP, M)
-    rows.append(K.row("이 두께(크라운 이끝 면·피치 면, 피니언 이끝)", min(top) >= 1.2 and min(mid) >= 1.8 and tipt >= 1.2,
-                      "크라운 이 두께 — 이끝 면: " + ", ".join(f"{w:.1f}" for w in top) + " / 피치 면: " + ", ".join(f"{w:.1f}" for w in mid)
-                      + f" mm (반지름 {R1:g}→{R2:g}). 피니언 이끝 {tipt:.2f} mm"))
+    rows.append(K.row("이 두께(크라운 이끝·이 가운데 면, 피니언 이끝)", min(top) >= 1.2 and min(mid) >= 1.8 and tipt >= 1.2,
+                      f"크라운 이 두께를 반지름 {R1:g}~{R2:g} mm 구간 다섯 곳에서 쟀어요. 이끝(이의 맨 바깥) 두께 " + ", ".join(f"{w:.1f}" for w in top) + " / 이 가운데 면(피치 면) 두께 " + ", ".join(f"{w:.1f}" for w in mid)
+                      + f" mm. 피니언 이끝 {tipt:.2f} mm"))
     # 6 크라운 이 모양: 위로 갈수록 좁아져 받침 없이 뽑힘
     zs = [Z_ROOT + 0.05 + (Z_TIP - 0.1 - Z_ROOT) * k / 8 for k in range(9)]
     over = 0.0
@@ -772,12 +779,12 @@ def check():
             for b in names[i + 1:]:
                 v = vol(mov[a] ^ mov[b])
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} {th:.0f}°"
+                    worst, where = v, f"{_k26(a)}와 {_k26(b)}, {th:.0f}° 돌렸을 때"
             for nm, s in S.items():
                 v = vol(mov[a] ^ s)
                 if v > worst:
-                    worst, where = v, f"{a}↔{nm} {th:.0f}°"
-    rows.append(K.row("부품 겹침 0 (크라운·피니언·손잡이·손잡이 꼬치 12자세, 받침·꼬치·고리·뒤판 포함)", worst < 0.05, f"가장 큰 겹침 {worst:.4f} mm³ {where}".rstrip()))
+                    worst, where = v, f"{_k26(a)}와 {_k26(nm)}, {th:.0f}° 돌렸을 때"
+    rows.append(K.row("부품 겹침 0 (크라운·피니언·손잡이·손잡이 꼬치를 12가지 각도로 돌려 보며, 받침·꼬치·고리·뒤판 포함)", worst < 0.05, f"가장 큰 겹침 {worst:.4f} mm³" + (f"({where})" if worst >= 0.05 else "")))
     # 7b 조립 순서: 받침(피니언·손잡이를 끼운 채)을 앞에서 뒤판 쪽으로 밀어 맞물림 — 미는 길 내내 아무것도 안 닿음
     path_worst, path_where = 0.0, ""
     fixed = dict(crown=crown_asm(0.0), cskew=S["cskew"], ringB=S["ringB"], ringF=S["ringF"], board=S["board"], base=S["base"])
@@ -790,34 +797,34 @@ def check():
                 for b, mb in fixed.items():
                     v = vol(mt ^ mb)
                     if v > path_worst:
-                        path_worst, path_where = v, f"{a}↔{b} {dz:g} mm 앞"
+                        path_worst, path_where = v, f"{_k26(a)}와 {_k26(b)}, 제자리보다 {dz:g} mm 앞"
     rows.append(K.row("조립 순서: 피니언을 끼운 받침째 앞에서 밀어 넣으면 피니언 이가 크라운 이 사이로 걸리지 않고 들어감", path_worst < 0.05,
-                      f"뒤판에서 20 mm 앞부터 제자리까지 11 자리 × 손잡이 2 자세에서 가장 큰 겹침 {path_worst:.4f} mm³ {path_where}".rstrip()
-                      + ". 피니언 이가 크라운 이 사이에 똑바로 들어가는 자세에서 밀어요(안 들어가면 손잡이를 조금 돌려요)"))
+                      f"뒤판에서 20 mm 앞부터 제자리까지 11곳으로 나눠 밀고 손잡이 각도 2가지로 확인했을 때 가장 큰 겹침은 {path_worst:.4f} mm³" + (f"({path_where})" if path_worst >= 0.05 else "")
+                      + ". 피니언 이가 크라운 이 사이에 똑바로 들어가는 각도에서 밀어요(안 들어가면 손잡이를 조금 돌려요)"))
     # 8 틈
-    gaps = {"피니언 위 ↔ 아래 팔": ARM_LO[0] - (CY + YT), "크라운 위 ↔ 아래 팔": ARM_LO[0] - (CY + R_OUT), "피니언 이끝 ↔ 크라운 판": (RP - RA) - Z_ROOT,
-            "크라운 이끝 ↔ 피니언 이뿌리": (RP - RF) - Z_TIP, "받침 판 위 ↔ 손잡이": CR_Y0 + CR_BOSS - PLATE_Y[1], "손잡이 팔 ↔ 위 팔": CR_BOSS,
-            "굴대 ↔ 옆벽": SIDE_IN - SHAFT_R, "크라운 뒤 ↔ 뒤판": Z_CB, "받침 못 ↔ 팔 옆": K.hole(PINS[1])[0] - CX - K.SKEWER_D / 2 - ARM_HX}
-    rows.append(K.row("틈(닿지 않고 걸리지 않음) 0.5 mm 이상", min(gaps.values()) >= 0.5 - 1e-9, ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + " mm"))
+    gaps = {"피니언 위와 아래 팔 사이": ARM_LO[0] - (CY + YT), "크라운 위와 아래 팔 사이": ARM_LO[0] - (CY + R_OUT), "피니언 이끝과 크라운 판 사이": (RP - RA) - Z_ROOT,
+            "크라운 이끝과 피니언 이뿌리 사이": (RP - RF) - Z_TIP, "받침 판 위와 손잡이 사이": CR_Y0 + CR_BOSS - PLATE_Y[1], "손잡이 팔과 위 팔 사이": CR_BOSS,
+            "굴대와 옆벽 사이": SIDE_IN - SHAFT_R, "크라운 뒤와 뒤판 사이": Z_CB, "받침 못과 팔 옆 사이": K.hole(PINS[1])[0] - CX - K.SKEWER_D / 2 - ARM_HX}
+    rows.append(K.row("틈(닿지 않고 걸리지 않음) 0.5 mm 이상", min(gaps.values()) >= 0.5 - 1e-9, ", ".join(f"{k} {v:.1f} mm" for k, v in gaps.items())))
     # 9 손잡이
     tip_z = Z_P + KNOB_R + K.SKEWER_D / 2
     back_z = Z_P - KNOB_R - CR_PAD
     rows.append(K.row("손잡이(축에서 18 mm 이상, 맨 위·맨 앞, 어느 각도에서도 안 닿음)", KNOB_R >= 18.0 and tip_z <= 60.0 and back_z > 1.0 and CR_Y0 + CR_BOSS > PLATE_Y[1],
-                      f"꼬치 구멍이 축에서 {KNOB_R:g} mm. 손잡이는 받침 위 팔 위(y {CR_Y0:g}~{CR_Y1:g})에서 가로로 돌아 다른 부품보다 위에 있어요. "
-                      f"꼬치가 가장 앞에 올 때 뒤판 앞면에서 {tip_z:.1f} mm(60 이하), 가장 뒤에 올 때 손잡이 끝이 뒤판에서 {back_z:.1f} mm. 손잡이 꼬치 {KNOB_LEN} mm 는 위로 서요"))
+                      f"꼬치 구멍이 축에서 {KNOB_R:g} mm. 손잡이는 받침 위 팔 위(높이 {CR_Y0:g}~{CR_Y1:g} mm)에서 가로로 돌아 다른 부품보다 위에 있어요. "
+                      f"꼬치가 가장 앞에 올 때 뒤판 앞면에서 {tip_z:.1f} mm(60 mm 이하), 가장 뒤에 올 때 손잡이 끝이 뒤판에서 {back_z:.1f} mm. 손잡이 꼬치 {KNOB_LEN} mm 는 위로 서요"))
     # 10 앞뒤·위아래 쌓기
     sk_front = SK_C - K.BOARD_T
     rows.append(K.row("앞뒤 높이 쌓기(크라운 축)", abs(sk_front - RING_F[1]) < 1e-9 and Z_CB >= RING_T and Z_BOSS > Z_F + Z_TIP and FRONT_PLAY <= 0.5 + 1e-9,
                       f"뒤 고리 0~{RING_T:g} · 크라운 판 {Z_CB:g}~{Z_CB + PT:g} · 이 {Z_CB + PT:g}~{Z_F + Z_TIP:.1f}(피치 면 {Z_F:g}) · 허브 앞 {Z_BOSS:g} · 앞 고리 {RING_F[0]:g}~{RING_F[1]:g} = 꼬치 끝 {sk_front:g}. "
                       f"피니언 축 = 피치 면 + 피니언 반지름 {RP:g} = {Z_P:g}"))
     rows.append(K.row("위아래 쌓기(피니언 축)", ARM_LO[0] - (CY + YT) <= 0.5 + 1e-9 and YB <= R1 - 0.5 and YT >= R2 + 0.5,
-                      f"피니언 이 y {CY + YB:g}~{CY + YT:g}(크라운 이 고리 {CY + R1:g}~{CY + R2:g} 를 다 덮음) · 아래 팔 {ARM_LO[0]:g}~{ARM_LO[1]:g} · 위 팔 {ARM_HI[0]:g}~{ARM_HI[1]:g} · 손잡이 {CR_Y0:g}~{CR_Y1:g}(굴대 끝). "
+                      f"피니언 이는 높이 {CY + YB:g}~{CY + YT:g} mm 에 있어요(크라운 이 고리 {CY + R1:g}~{CY + R2:g} 를 다 덮음) · 아래 팔 {ARM_LO[0]:g}~{ARM_LO[1]:g} · 위 팔 {ARM_HI[0]:g}~{ARM_HI[1]:g} · 손잡이 {CR_Y0:g}~{CR_Y1:g}(굴대 끝). "
                       f"손잡이가 위 팔에 얹혀 피니언을 매달고, 피니언은 아래 팔에 0.5 mm 아래라 위로 거의 못 움직여요"))
     # 11 꼬치
     lens_ok = all(s["len"] % 5 == 0 for s in SKEWERS)
     over_pin = SK_PIN - K.BOARD_T - PLATE_T
     knob_top = CR_Y0 + CR_BOSS + KNOB_LEN
-    rows.append(K.row("꼬치 길이·외팔(5 mm 단위, 60 mm 이내)", lens_ok and sk_front <= 40 and 0 < over_pin <= 1.5 and knob_top < K.BOARD_Y[1] + 30 and tip_z <= 60,
+    rows.append(K.row("꼬치 길이 5 mm 단위, 뒤판 밖으로 나온 길이(외팔) 60 mm 이내", lens_ok and sk_front <= 40 and 0 < over_pin <= 1.5 and knob_top < K.BOARD_Y[1] + 30 and tip_z <= 60,
                       f"크라운 축 {SK_C} mm: 뒤판 앞으로 {sk_front:g} mm. 받침 못 {SK_PIN} mm = 뒤판 {K.BOARD_T:g} + 판 {PLATE_T:g} + 앞으로 {over_pin:g}. "
                       f"손잡이 꼬치 {KNOB_LEN} mm 는 손잡이에서 위로 {KNOB_LEN - CR_T:g} mm"))
     # 12 살 두께
@@ -835,14 +842,14 @@ def check():
     # 13 서포트 없이 뽑기·한 덩어리
     pieces = {p["file"]: len(p["make"]().decompose()) for p in PARTS}
     rows.append(K.row("부품마다 한 덩어리, 받침(서포트) 없이 뽑음", all(v == 1 for v in pieces.values()),
-                      "크라운 뒷면, 피니언 기어 면, 받침 판, 손잡이 윗면을 바닥에. 팔 구멍은 위가 평평한 눈물 모양(평평한 곳 폭 "
-                      f"{2 * (BORE_R * math.sqrt(2) - BORE_R):.1f} mm). 덩어리 수 " + ", ".join(f"{k.split('-')[1][:-4]} {v}" for k, v in pieces.items())))
+                      "크라운 뒷면, 피니언 기어 면, 받침 판, 손잡이 윗면을 바닥에 놓아요. 팔 구멍은 위가 평평한 눈물 모양(평평한 곳 폭 "
+                      f"{2 * (BORE_R * math.sqrt(2) - BORE_R):.1f} mm). 덩어리 수: " + ", ".join(f"{ {'crown': '크라운', 'pinion': '피니언', 'bracket': '받침', 'crank': '손잡이'}.get(k.split('-')[1][:-4], k) } {v}" for k, v in pieces.items())))
     # 14 구멍
     rows.append(K.row("구멍 크기·굴대 틈", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and abs(BORE_R - SHAFT_R - 0.2) < 1e-9 and 0.1 <= KEY_FIT <= 0.2,
-                      f"크라운 꼬치 구멍 Ø{K.TURN_D:g}(도는 구멍), 받침 못·손잡이 꼬치 구멍 Ø{K.FIT_D:g}(꼭 끼움), 피니언 굴대 Ø{2 * SHAFT_R:g} ↔ 팔 구멍 Ø{2 * BORE_R:g}(한쪽 0.2), 손잡이 구멍 여유 {KEY_FIT:.2f}"))
+                      f"크라운 꼬치 구멍 Ø{K.TURN_D:g}(도는 구멍), 받침 못·손잡이 꼬치 구멍 Ø{K.FIT_D:g}(꼭 끼움), 피니언 굴대 Ø{2 * SHAFT_R:g} 와 팔 구멍 Ø{2 * BORE_R:g} 사이(한쪽 0.2 mm), 손잡이 구멍 여유 {KEY_FIT:.2f}"))
     # 15 무대 안
     rows.append(K.row("뒤판 안·바닥판 위", CX - R_OUT > K.BOARD_X[0] and CY - R_OUT > K.BASE_TOP + 5 and knob_top < K.BOARD_Y[1] + 10,
-                      f"크라운 y {CY - R_OUT:g}~{CY + R_OUT:g}, 손잡이 꼬치 끝 y {knob_top:g}(뒤판 위끝 {K.BOARD_Y[1]:g})"))
+                      f"크라운은 높이 {CY - R_OUT:g}~{CY + R_OUT:g} mm 에 있고, 손잡이 꼬치 끝은 높이 {knob_top:g} mm 예요(뒤판 위끝 {K.BOARD_Y[1]:g} mm)"))
     return rows
 
 
@@ -863,10 +870,10 @@ def steps3d():
                  add=[dict(kind="skewer", len=SK_C, at=HOLE_C, solid=sk_c),
                       dict(kind="ring", t=2, solid=_ring(CX, CY, 0.0))]),
             dict(text="크라운 기어를 이가 앞을 보게 꼬치에 끼워 뒤 고리에 닿게 해요. "
-                      "허브 앞에서 0.5 mm 띄워 2 mm 고리를 끼워요. 크라운이 가볍게 도는지 봐요.",
+                      "허브(크라운 가운데 솟은 부분) 앞에서 0.5 mm 띄워 2 mm 고리를 끼워요. 크라운이 가볍게 도는지 봐요.",
                  add=[dict(kind="print", file="026-crown.stl", solid=crown_asm(ph)),
                       dict(kind="ring", t=2, solid=_ring(CX, CY, RING_F[0]))]),
-            dict(text="받침을 손에 들고 피니언 굴대를 아래에서 아래 팔 구멍, 위 팔 구멍 순서로 끝까지 밀어 넣어요. "
+            dict(text="받침을 손에 들고 피니언 굴대를 아래에서 끝까지 밀어 넣어요. 아래 팔 구멍을 먼저, 그다음 위 팔 구멍을 지나가요. "
                       "(그림은 끼운 뒤 놓일 자리예요.)",
                  add=[dict(kind="print", file="026-bracket.stl", solid=bracket_asm()),
                       dict(kind="print", file="026-pinion.stl", solid=pinion_asm(th))]),

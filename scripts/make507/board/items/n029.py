@@ -354,11 +354,11 @@ GUIDE = dict(
               "원판이 한 바퀴 돌면 능선이 이 하나 거리만큼 옮겨 가서, 이가 16개인 평기어는 1/16 바퀴만 돌아요. 아주 천천히 돌리는 장치예요.",
     steps=[
         f"꼬치를 잘라요. {SK_DISC} mm 1개, {SK_TAB} mm 4개, {SK_AX} mm 1개, {KNOB_LEN} mm 1개. 자른 끝은 사포로 다듬어요.",
-        f"원판 축: {HOLE_DISC} 구멍에 {SK_DISC} mm 꼬치를 뒤에서 꼭 끼워 끝이 뒤판 뒷면과 같게 해요. 2 mm 고리를 뒤판 앞면까지 밀어 넣고, 나선 원판을 굴대가 앞으로 오게 끼워요.",
+        f"원판 축: {HOLE_DISC} 구멍에 {SK_DISC} mm 꼬치를 뒤에서 꼭 끼워 끝이 뒤판 뒷면과 같게 해요. 2 mm 고리를 뒤판 앞면까지 밀어 넣고, 나선 원판을 가운데 축(굴대)이 앞으로 오게 끼워요.",
         f"아래 받침: 받침 판을 뒤판에 대고 판 구멍을 {BR_HOLES[0][0]}·{BR_HOLES[0][1]} 구멍에 맞춰 {SK_TAB} mm 꼬치 2개로 고정해요. "
         f"{SK_AX} mm 꼬치를 받침 기둥의 세로 구멍에 위에서 끝까지 꽂아 세워요.",
         "평기어를 관이 아래로 가게 세로 꼬치에 끼워 내려요. 원판의 능선이 기어 이 사이 홈으로 미끄러져 들어가게 원판을 살짝 돌려 가며 내려요. 관이 받침 기둥에 얹혀요.",
-        f"깃 달린 관을 육각 끝이 아래로 가게 꼬치에 끼워 기어 윗면 육각 홈에 맞춰 넣어요. 위 받침 기둥 구멍을 꼬치 끝에 끼우고 판을 {BR_HOLES[1][0]}·{BR_HOLES[1][1]} 구멍에 맞춰 {SK_TAB} mm 꼬치 2개로 고정해요.",
+        f"깃(기어와 함께 도는 바늘 모양 판)이 달린 관을 육각 끝이 아래로 가게 꼬치에 끼워 기어 윗면 육각 홈에 맞춰 넣어요. 위 받침 기둥 구멍을 꼬치 끝에 끼우고 판을 {BR_HOLES[1][0]}·{BR_HOLES[1][1]} 구멍에 맞춰 {SK_TAB} mm 꼬치 2개로 고정해요.",
         f"손잡이의 육각 구멍을 원판 굴대 끝 육각에 끼우고 앞에 2 mm 고리를 끼워요. 손잡이 끝 구멍에 {KNOB_LEN} mm 꼬치를 꽂아 손잡이로 써요.",
         "손잡이를 반시계 방향으로 천천히 돌려요. 원판이 한 바퀴 돌 때마다 깃이 이 하나만큼(1/16 바퀴) 돌아요.",
     ],
@@ -743,6 +743,13 @@ def draw():
 
 
 # ═════════════════ 검사 ═════════════════
+_KO29 = dict(disc="원판", crank="손잡이", knob="손잡이 꼬치", gear="기어", flag="깃", board="뒤판", base="바닥판", brL="아래 받침", brU="위 받침", dsk="원판 축 꼬치", ask="기어 세로 꼬치", ringB="뒤 고리", ringF="앞 고리")
+
+
+def _k29(nm):
+    return _KO29.get(nm, "받침 꼬치" if nm.startswith("tab") else nm)
+
+
 def check():
     rows = []
     # 1. 맞물림: 원판 한 바퀴(1° 마다 + 이음매 둘레 0.25° 마다) 능선 ↔ 기어 이 겹침 0
@@ -752,8 +759,8 @@ def check():
         v = mesh_overlap(t)
         if v > worst:
             worst, wt = v, t
-    rows.append(K.row("원판 한 바퀴 내내 능선 ↔ 평기어 이 겹침 0 (521 자세, 능선 끝 이음매 포함)", worst < 0.01,
-                      f"가장 큰 겹침 {worst:.4f} mm³" + (f" (원판 {wt:.2f}°)" if wt is not None else "")))
+    rows.append(K.row("원판 한 바퀴 내내 능선과 평기어 이가 겹치지 않음(521곳에서 확인, 능선 끝 이음매 포함)", worst < 0.01,
+                      f"가장 큰 겹침 {worst:.4f} mm³" + (f" (원판 {wt:.2f}° 돌렸을 때)" if worst >= 0.01 and wt is not None else "")))
     # 2. 늘 물려 있음: 기어를 두 쪽으로 돌려 볼 수 있는 각
     plays = []
     for t in list(range(0, 360, 15)) + [262.0, 268.0, 270.0, 272.0, 278.0]:
@@ -763,7 +770,7 @@ def check():
     bw = max(p[2] for p in plays)
     tot = max(p[1] + p[2] for p in plays)
     rows.append(K.row("능선이 늘 기어 이 홈에 물려 있음(기어가 노는 각)", fw < 4.0 and bw < 4.0,
-                      f"앞으로 최대 {fw:.2f}°, 뒤로 최대 {bw:.2f}°, 합 최대 {tot:.2f}° (피치원에서 {math.radians(tot) * RG:.2f} mm, 29 자세)"))
+                      f"앞으로 최대 {fw:.2f}°, 뒤로 최대 {bw:.2f}°, 합 최대 {tot:.2f}° (기어가 도는 기준 원(피치원)에서 {math.radians(tot) * RG:.2f} mm, 29곳에서 쟀어요)"))
     # 3. 속도 비: 원판 1바퀴 = 이 1개
     adv = r_spiral(BETA0) - r_spiral(BETA0 + 2 * math.pi)
     per_rev = phi_of(360.0) - phi_of(0.0)
@@ -771,8 +778,8 @@ def check():
     xs = [ridge_cross(t) for t in np.arange(0.0, 269.0, 1.0)]
     mono = all(b > a for a, b in zip(xs, xs[1:]))
     rows.append(K.row("속도 비: 원판 1바퀴 = 평기어 이 1개 = 1/16 바퀴(3D 모델 16 : 1)", abs(adv - P) < 1e-9 and abs(per_rev - tooth) < 1e-9 and abs(2 * math.pi * RG / NZ - P) < 1e-9 and mono,
-                      f"능선이 한 바퀴에 바깥으로 {adv:.3f} mm = 기어 피치 π×{M:g} = {P:.3f} mm. 기어 각 변화 {per_rev:.2f}° = 360°/{NZ}. "
-                      f"능선 자리 {xs[0]:.2f} → {xs[-1]:.2f} mm 로 한 방향으로만 옮겨 가고, 이음매에서 {R0:.2f} → {R0 - P:.2f} 로 이 하나 안쪽 홈이 이어받아요"))
+                      f"능선이 한 바퀴에 바깥으로 {adv:.3f} mm = 기어 이 한 칸 거리(피치) = 원주율 × 모듈 {M:g} = {P:.3f} mm. 기어 각 변화 {per_rev:.2f}° = 360°/{NZ}. "
+                      f"능선 위치가 {xs[0]:.2f} mm 에서 {xs[-1]:.2f} mm 로 한 방향으로만 옮겨 가고, 이음매에서는 {R0:.2f} mm 에서 {R0 - P:.2f} mm 로 이 하나 안쪽 홈이 이어받아요"))
     # 4. 부품 겹침(움직이는 부품 8자세)
     S = statics()
     worst, where = 0.0, ""
@@ -785,11 +792,11 @@ def check():
                     continue
                 v = vol(mv[a] ^ mv[b])
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} {t}°"
+                    worst, where = v, f"{_k29(a)}와 {_k29(b)}, 원판 {t}° 돌렸을 때"
             for nm, s in S.items():
                 v = vol(mv[a] ^ s)
                 if v > worst:
-                    worst, where = v, f"{a}↔{nm} {t}°"
+                    worst, where = v, f"{_k29(a)}와 {_k29(nm)}, 원판 {t}° 돌렸을 때"
         lift = (BR_Y[1] - PIL_HY - SLV_TOP) - 0.1                                 # 기어가 위로 떠서 깃 관이 위 받침에 거의 닿은 자세
         for nm_m, m_ in (("gear", gear_asm(phi_of(float(t)))), ("flag", flag_asm(phi_of(float(t))))):
             m_ = m_.translate((0.0, lift, 0.0))
@@ -798,8 +805,8 @@ def check():
                     continue                                   # 떠오르면 아래 받침에서 떨어져요
                 v = vol(m_ ^ s)
                 if v > worst:
-                    worst, where = v, f"{nm_m}(뜸)↔{nm} {t}°"
-    rows.append(K.row("부품 겹침 0 (원판·손잡이·기어·깃 8자세 + 기어가 뜬 자세, 받침·꼬치·고리·뒤판)", worst < 0.1, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
+                    worst, where = v, f"위로 뜬 {_k29(nm_m)}와 {_k29(nm)}, 원판 {t}° 돌렸을 때"
+    rows.append(K.row("부품 겹침 0 (원판·손잡이·기어·깃을 8가지 각도로 돌리고 기어가 위로 뜬 경우도 포함, 받침·꼬치·고리·뒤판)", worst < 0.1, f"가장 큰 겹침 {worst:.3f} mm³" + (f"({where})" if worst >= 0.1 else "")))
     # 5. 틈(움직이는 부품 사이)
     gear_front_z = ZG + RA
     tip_gap = (ZG - RA) - Z_F
@@ -808,26 +815,26 @@ def check():
     flag_gap = BR_Y[1] - PIL_HY - SLV_TOP
     flag_z = ZG - FLAG_L - FLAG_W / 2
     rows.append(K.row("앞뒤·옆 틈", Z_CR0 - gear_front_z >= 1.0 and tip_gap >= 0.5 and root_gap >= 0.5 and hub_gap >= 2.0 and flag_gap >= 0.5 and flag_z >= TAB_T + 0.5,
-                      f"(뒤판 앞면에서 잰 거리) 기어 앞끝 {gear_front_z:.2f} ↔ 손잡이 뒷면 {Z_CR0:g} ({Z_CR0 - gear_front_z:.2f}), 기어 이끝 ↔ 원판 앞면 {tip_gap:.2f}, "
-                      f"능선 윗면 ↔ 기어 이뿌리 {root_gap:.2f}, 원판 굴대 ↔ 기어 이끝 {hub_gap:.2f}, 깃 관 ↔ 위 받침 {flag_gap:.1f} mm(기어가 뜰 수 있는 높이), "
-                      f"깃 끝 {flag_z:.1f} > 위 받침 판 앞면 {TAB_T:g}(기어가 떠서 깃이 판 높이로 올라가도 안 닿아요)"))
+                      f"뒤판 앞면에서 잰 거리로 말해요. 기어 앞끝({gear_front_z:.2f} mm)과 손잡이 뒷면({Z_CR0:g} mm) 사이 {Z_CR0 - gear_front_z:.2f} mm, 기어 이끝과 원판 앞면 사이 {tip_gap:.2f} mm, "
+                      f"능선 윗면과 기어 이뿌리(이 사이 골짜기의 바닥) 사이 {root_gap:.2f} mm, 원판 굴대와 기어 이끝 사이 {hub_gap:.2f} mm, 깃 관과 위 받침 사이 {flag_gap:.1f} mm(기어가 뜰 수 있는 높이), "
+                      f"깃 끝({flag_z:.1f} mm)은 위 받침 판 앞면({TAB_T:g} mm)보다 앞으로 나와 있어서, 기어가 떠서 깃이 판 높이로 올라가도 안 닿아요"))
     # 6. 손잡이
     knob_tip = Z_CR0 + KNOB_LEN
     rows.append(K.row("손잡이(맨 앞, 축에서 18 mm 이상)", KNOB_R >= 18.0 and knob_tip <= 60.0 and Z_CR0 > gear_front_z and Z_CR0 > PIL_TOP,
                       f"꼬치 구멍이 원판 축에서 {KNOB_R:g} mm. 손잡이는 뒤판 앞면에서 {Z_CR0:g}~{Z_CR1:g} mm 로 평기어(앞끝 {gear_front_z:.1f})·받침(앞끝 {PIL_TOP:.1f})보다 앞이라 어느 각도에서도 안 닿아요. "
-                      f"손잡이 꼬치 끝은 뒤판 앞면에서 {knob_tip:.1f} mm(60 이하)"))
+                      f"손잡이 꼬치 끝은 뒤판 앞면에서 {knob_tip:.1f} mm(60 mm 이하)"))
     # 7. 꼬치
     disc_front_z = SK_DISC - K.BOARD_T
     lens_ok = all(s_["len"] % 5 == 0 for s_ in SKEWERS)
-    rows.append(K.row("꼬치 길이·외팔(5 mm 단위, 60 mm 이내)", lens_ok and disc_front_z <= 60 and disc_front_z >= Z_RING_F + RING_T and 0 <= SK_TAB - K.BOARD_T - TAB_T <= 1.5
+    rows.append(K.row("꼬치 길이 5 mm 단위, 뒤판 밖으로 나온 길이(외팔) 60 mm 이내", lens_ok and disc_front_z <= 60 and disc_front_z >= Z_RING_F + RING_T and 0 <= SK_TAB - K.BOARD_T - TAB_T <= 1.5
                       and AX_Y0 < BR_Y[0] - PIL_HY and AX_Y1 > BR_Y[1] + PIL_HY,
                       f"원판 축 {SK_DISC} mm: 뒤판 앞으로 {disc_front_z:g} mm(앞 고리 {Z_RING_F:g}~{Z_RING_F + RING_T:g} 지남, 원판 굴대가 꼬치를 따라 0~{Z_CR1:g} 를 받쳐요). "
                       f"받침 꼬치 {SK_TAB} mm = 뒤판 {K.BOARD_T:g} + 판 {TAB_T:g} + {SK_TAB - K.BOARD_T - TAB_T:g}. "
-                      f"세로 꼬치 {SK_AX} mm: 높이 {AX_Y0:g}~{AX_Y1:g}, 두 받침 기둥(높이 {BR_Y[0] - PIL_HY:g}~{BR_Y[0] + PIL_HY:g}, {BR_Y[1] - PIL_HY:g}~{BR_Y[1] + PIL_HY:g})에 양 끝이 꼭 끼어 외팔이 아니에요"))
+                      f"세로 꼬치 {SK_AX} mm: 높이 {AX_Y0:g}~{AX_Y1:g}, 두 받침 기둥(높이 {BR_Y[0] - PIL_HY:g}~{BR_Y[0] + PIL_HY:g}, {BR_Y[1] - PIL_HY:g}~{BR_Y[1] + PIL_HY:g})에 양 끝이 꼭 끼어 한쪽 끝만 잡힌 막대(외팔)가 아니에요"))
     # 8. 앞뒤 높이 쌓기
     rows.append(K.row("앞뒤 높이 쌓기", abs(ZG - (Z_F + H_P + RG + C_EX)) < 1e-9 and abs(TUBE_Y0 + TUBE_L - GY0) < 1e-9 and abs(GY0 + GW / 2 - YD) < 1e-9,
-                      f"원판 축: 뒤 고리 0~{RING_T:g}, 원판 {Z_DB:g}~{Z_F:g}, 능선 ~{Z_F + H_R:.1f}, 굴대 어깨 {Z_CR0:g}, 손잡이 {Z_CR0:g}~{Z_CR1:g}, 앞 고리 {Z_RING_F:g}~{Z_RING_F + RING_T:g}. "
-                      f"평기어 축은 뒤판 앞면에서 {ZG:.3f} = 원판 앞면 {Z_F:g} + 피치선 {H_P:.3f} + 피치 반지름 {RG:g} + 틈 {C_EX:g}. "
+                      f"뒤판 앞면에서 앞으로 잰 거리(mm)로 말해요. 원판 축: 뒤 고리 0~{RING_T:g}, 원판 {Z_DB:g}~{Z_F:g}, 능선 ~{Z_F + H_R:.1f}, 굴대 어깨 {Z_CR0:g}, 손잡이 {Z_CR0:g}~{Z_CR1:g}, 앞 고리 {Z_RING_F:g}~{Z_RING_F + RING_T:g}. "
+                      f"평기어 축은 뒤판 앞면에서 {ZG:.3f} = 원판 앞면 {Z_F:g} + 능선과 기어 이가 맞닿는 기준선(피치선)까지의 높이 {H_P:.3f} + 피치원 반지름 {RG:g} + 틈 {C_EX:g}. "
                       f"기어 높이: 아래 관(길이 {TUBE_L:g})이 아래 받침 윗면(높이 {TUBE_Y0:g})에 얹혀 기어 가운데가 원판 축 높이 {YD:g} mm 에 와요"))
     # 9. 축 자리
     names = [K.name_of(*K.hole(h)) for h in [HOLE_DISC] + list(BR_HOLES[0]) + list(BR_HOLES[1])]
@@ -852,10 +859,10 @@ def check():
     tipt = min(p.area / 0.05 for p in tips if p.area > 1e-4)
     rows.append(K.row("이·능선 모양(0.4 mm 노즐로 뽑을 수 있는 두께: 1.0 mm 이상)", tipt >= 1.0 and len(tips) == NZ and ridge_w(H_R) >= 1.2 and math.degrees(ALPHA) <= 45,
                       f"기어 이끝 두께 {tipt:.2f} mm(이끝을 반지름 {RA:g} 로 깎음, 이 {len(tips)}개), 능선 윗면 {ridge_w(H_R):.2f} mm·밑 {ridge_w(0):.2f} mm(옆면이 세로에서 20° 기울어 받침 없이 뽑혀요). "
-                      f"피치선 두께: 능선 {S_R:.3f} + 기어 이 {P / 2 - BL_G:.3f} → 틈 {P - S_R - (P / 2 - BL_G):.2f} mm"))
+                      f"기준선(피치선)에서 잰 두께는 능선 {S_R:.3f} mm, 기어 이 {P / 2 - BL_G:.3f} mm 이고, 한 칸 {P:.3f} mm 에서 빼면 틈이 {P - S_R - (P / 2 - BL_G):.2f} mm 예요"))
     # 12. 함께 도는 짝·구멍
     rows.append(K.row("함께 도는 부품은 한 몸 또는 육각으로 물림", HEX_AF / math.sqrt(3) < HUB_R and SOCKET_AF - HEX_AF >= 0.3 and REC_AF - HK >= 0.3 and KEY_L < REC_D,
-                      f"원판·굴대·육각 끝 한 몸, 손잡이 육각 구멍 {SOCKET_AF:g}(끝 {HEX_AF:g}), 깃 관 육각 {HK:.2f} → 기어 홈 {REC_AF:.2f}(깊이 {REC_D:g} > 끝 길이 {KEY_L:g}). 꼬치는 돌지 않아요"))
+                      f"원판·굴대·육각 끝 한 몸, 손잡이 육각 구멍 {SOCKET_AF:g}(끝 {HEX_AF:g}), 깃 관 육각 {HK:.2f} mm, 그보다 넓은 기어 홈 {REC_AF:.2f} mm. 홈 깊이 {REC_D:g} mm 는 끝 길이 {KEY_L:g} mm 보다 깊어요. 꼬치는 돌지 않아요"))
     rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05,
                       f"도는 구멍 Ø{K.TURN_D}(원판·기어·깃 관), 꼭 끼는 구멍 Ø{K.FIT_D}(받침·손잡이 끝), 꼬치 Ø{K.SKEWER_D}. 축 둘레 틈은 한쪽 {(K.TURN_D - K.SKEWER_D) / 2:.2f} mm"))
     # 13. 받침 없이 뽑음: 뽑는 자세 STL 에서 아래를 보는 가파른 면(수평에서 45° 보다 눕은 면)을 재어, 짧은 다리(천장)뿐인지 봐요
@@ -869,7 +876,7 @@ def check():
         on_br = bad & (np.abs(zc - br[0]) < 0.05) if br else np.zeros_like(bad)
         rest = float(ar[bad & ~on_br].sum())
         ok_ov &= rest < 2.0
-        rep.append(f"{p_['file'][4:-4]} {rest:.1f}" + (f"(+ 다리 {float(ar[on_br].sum()):.0f} mm², 건너는 폭 {br[1]:.1f})" if br else ""))
+        rep.append(f"{ {'disc': '원판', 'gear': '기어', 'flag': '깃', 'crank': '손잡이', 'bracket': '받침'}.get(p_['file'][4:-4], p_['file'][4:-4]) } {rest:.1f}" + (f"(+ 다리 {float(ar[on_br].sum()):.0f} mm², 건너는 폭 {br[1]:.1f})" if br else ""))
     rows.append(K.row("받침(서포트) 없이 뽑음(뽑는 자세에서 아래를 보는 가파른 면이 짧은 다리뿐)", ok_ov,
                       "다리 말고 아래를 보는 면 넓이(mm²): " + ", ".join(rep) + ". 기어 육각 홈 천장과 받침 기둥 구멍의 평평한 위끝만 짧게 건너요"))
     return rows
@@ -888,7 +895,7 @@ def steps3d():
             dict(text=f"{HOLE_DISC} 구멍에 {SK_DISC} mm 꼬치를 뒤에서 꼭 끼워 끝이 뒤판 뒷면과 같게 해요. 2 mm 고리를 뒤판 앞면까지 밀어 넣어요.",
                  add=[dict(kind="skewer", len=SK_DISC, at=HOLE_DISC, solid=disc_skewer()),
                       dict(kind="ring", t=2, solid=ring_at(DX, YD, 0.0))]),
-            dict(text="나선 원판을 굴대가 앞으로 오게 꼬치에 끼워요. 원판이 고리에 닿고 가볍게 도는지 봐요.",
+            dict(text="나선 원판을 가운데 축(굴대)이 앞으로 오게 꼬치에 끼워요. 원판이 고리에 닿고 가볍게 도는지 봐요.",
                  add=[dict(kind="print", file="029-disc.stl", solid=disc_asm(th))]),
             dict(text=f"아래 받침의 판을 {BR_HOLES[0][0]}·{BR_HOLES[0][1]} 구멍에 맞춰 대고, {SK_TAB} mm 꼬치 2개를 판 구멍으로 뒤판까지 눌러 끼워요.",
                  add=[dict(kind="print", file="029-bracket.stl", solid=bracket_asm(0))]
@@ -897,7 +904,7 @@ def steps3d():
                  add=[dict(kind="skewer", len=SK_AX, solid=axle_skewer())]),
             dict(text="평기어를 관이 아래로 가게 세로 꼬치에 끼워 내려요. 원판을 살짝 돌려 가며 능선이 기어 이 사이 홈으로 들어가게 해요. 관이 받침 기둥 위에 얹혀요.",
                  add=[dict(kind="print", file="029-gear.stl", solid=gear_asm(ph))]),
-            dict(text=f"깃 달린 관을 꼬치에 끼워 육각 끝을 기어 윗면 홈에 맞춰 넣어요. 위 받침 기둥 구멍을 꼬치 끝에 끼우고 판을 {BR_HOLES[1][0]}·{BR_HOLES[1][1]} 에 {SK_TAB} mm 꼬치 2개로 고정해요.",
+            dict(text=f"깃(기어와 함께 도는 바늘 모양 판)이 달린 관을 꼬치에 끼워 육각 끝을 기어 윗면 홈에 맞춰 넣어요. 위 받침 기둥 구멍을 꼬치 끝에 끼우고 판을 {BR_HOLES[1][0]}·{BR_HOLES[1][1]} 에 {SK_TAB} mm 꼬치 2개로 고정해요.",
                  add=[dict(kind="print", file="029-flag.stl", solid=flag_asm(ph)),
                       dict(kind="print", file="029-bracket.stl", solid=bracket_asm(1))]
                      + [dict(kind="skewer", len=SK_TAB, at=h, solid=tab_skewer(h)) for h in BR_HOLES[1]]),
