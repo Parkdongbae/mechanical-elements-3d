@@ -1,0 +1,125 @@
+{
+ "no": 89,
+ "steps": [
+  {
+   "img": "steps/089/step-01.webp",
+   "text": "무대를 똑바로 세워요. 꼬치 4개를 표대로 잘라 끝을 사포로 다듬어요(30 mm 3개, 40 mm 1개).",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/089/step-02.webp",
+   "text": "30 mm 꼬치 3개를 D8, Q8, S8 구멍에 앞쪽에서 꼭 끼워요. 뒤로 2 mm, 앞으로 22 mm 나오게 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 3,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/089/step-03.webp",
+   "text": "얇은 고리(2 mm)를 D8 꼬치에 끼워 뒤판 앞면에 붙여요. 그다음 편심 원판을 끼워요. 넓은 턱이 뒤판 쪽, 납작한 가운데 통이 앞쪽이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "편심 원판(뒤쪽 턱 + 속 빈 몸통 + 납작한 가운데 통, 한 몸)",
+     "n": 1,
+     "icon": "steps/089/part-sheave.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/089/step-04.webp",
+   "text": "띠(스트랩)를 앞에서 원판에 씌워요. 원판 몸통을 둘러 뒤쪽 턱 위에 앉고, 막대는 오른쪽으로 뻗어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "띠(스트랩) + 편심 막대(한 몸)",
+     "n": 1,
+     "icon": "steps/089/part-strap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/089/step-05.webp",
+   "text": "덮개 판을 납작한 가운데 통에 끼워요. 가운데 통과 덮개 구멍의 납작한 면을 맞추면 손잡이 돋을(꼬치를 꽂는 볼록한 자리)이 원판의 두꺼운 쪽에 와요. 얇은 고리(2 mm)를 앞에 끼워 덮개를 막아 줘요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개 판(손잡이 돋을 + 납작한 구멍)",
+     "n": 1,
+     "icon": "steps/089/part-cap.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/089/step-06.webp",
+   "text": "밸브 막대의 긴 홈을 Q8·S8 꼬치에 끼워 띠 막대 끝 눈 위에 얹어요. 막대 뒷면의 이음 돌기(뒤로 뻗은 동그란 기둥)를 끝 눈에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "밸브 막대(긴 홈 + 뒤로 뻗은 이음 돌기, 한 몸)",
+     "n": 1,
+     "icon": "steps/089/part-rod.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/089/step-07.webp",
+   "text": "얇은 고리(2 mm) 2개를 Q8·S8 꼬치 앞에 하나씩 끼워 밸브 막대가 빠지지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/089/step-08.webp",
+   "text": "40 mm 손잡이 꼬치를 덮개 판의 손잡이 돋을 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/089/step-09.webp",
+   "text": "손잡이를 돌려 봐요. 한 바퀴에 밸브 막대가 한 번 오갔다 와요. 반대로도 돌려 봐요. 밸브 막대가 곧게 가는 동안 띠 막대는 위아래로 조금 흔들려요. 손을 놓으면 원판의 무거운 쪽이 아래로 가도록 조금 돌아요. 고장이 아니에요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "no": 87,
+ "steps": [
+  {
+   "img": "steps/087/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 100 mm 1개, 75 mm 1개, 70 mm 1개, 55 mm 1개, 30 mm 1개, 25 mm 2개, 20 mm 2개, 15 mm 3개.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/087/step-02.webp",
+   "text": "받침의 넓은 판을 뒤판 앞면에 대고 E11·K8·D8·E3·J5 구멍을 맞춰요. 고정 꼬치(30·25·20 mm)를 뒤에서 밀어 받침 속까지 넣고, 75 mm 꼬치를 E3(흔들 축)로, 55 mm 꼬치를 L8(큰 바퀴 축)로 뒤판 뒷면과 같아지게 밀어 넣어요. J5 꼬치는 가로축을 단 뒤에 넣어요(피니언이 지나갈 자리).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판 + 기둥 셋 + 위 팔 + 돋을들, 한 몸)",
+     "n": 1,
+     "icon": "steps/087/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "75 mm 꼬치",
+     "n": 1,
+     "len": 75,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 1,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/087/step-03.webp",
+   "text": "도는 몸(구동 베벨·굴대·손잡이 한 몸)을 기어는 위 팔 아래, 손잡이는 위 팔 위로 오게 들고 앞에서 밀어 굴대를 홈 끝까지 넣어요. 15 mm 꼬치를 위 팔 옆 가로 구멍에 밀어 홈 앞을 막고, 25 mm 꼬치를 손잡이 끝 구멍에 위에서 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "구동 베벨 + 굴대 + 손잡이(한 몸, 「도는 몸」)",
+     "n": 1,
+     "icon": "steps/087/part-rotor.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/087/step-04.webp",
+   "text": "가로축 통의 왼끝으로 옆 베벨 하나(턱이 왼쪽, 곧 피니언 쪽 반대를 보게 — 이것이 오른쪽 베벨), 클러치(홈의 곧은 벽이 왼쪽), 다른 옆 베벨(턱이 오른쪽 — 왼쪽 베벨)을 차례로 끼워요. 통을 가로로 들고 오른쪽 받침판 아래 끝보다 낮게 앞에서 뒤로 넣은 다음, 곧게 올려 두 옆 베벨을 구동 베벨 양쪽에 맞물려요. 통은 오른쪽 받침판의 아래가 트인 홈에 들어가요. 100 mm 꼬치를 왼쪽 기둥 바깥에서 밀어 통 속을 지나 오른쪽 기둥 구멍 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "옆 베벨(이 18개 + 턱 6개, 왼쪽·오른쪽 같은 부품)",
+     "n": 2,
+     "icon": "steps/087/part-bevel-side.webp"
+    },
+    {
+     "kind": "print",
+     "label": "클러치(몸 + 홈 + 양 끝 턱, 한 몸)",
+     "n": 1,
+     "icon": "steps/087/part-clutch.webp"
+    },
+    {
+     "kind": "print",
+     "label": "가로축 통 + 피니언(한 몸)",
+     "n": 1,
+     "icon": "steps/087/part-tube.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "100 mm 꼬치",
+     "n": 1,
+     "len": 100,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/087/step-05.webp",
+   "text": "큰 바퀴를 이가 뒤를 보게 들고 L8 꼬치에 앞에서 끼워 피니언과 이가 맞물리게 밀어요(안 들어가면 바퀴를 조금 돌려요). 고리를 앞면 고리 자리 속 꼬치 끝에 끼우고, 20 mm 꼬치를 바퀴 앞면 구멍에 끝까지 꽂아요(스터드).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 바퀴(베벨 이 20개 + 뒤 통 + 앞면 스터드 구멍)",
+     "n": 1,
+     "icon": "steps/087/part-wheel.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/087/step-06.webp",
+   "text": "포크를 끝 핀이 위로 가게 들고 앞에서 E3 꼬치에 끼워 끝을 클러치 아래 홈에 넣어요. 연결 막대를 두 핀이 앞을 보게 포크 아래 원판 앞에 대고, 70 mm 꼬치를 뒤판 뒤에서 J5 로 밀어 받침 돋을까지 넣고, 꺾쇠를 그 꼬치에 앞에서 끼우며 아래 팔 구멍에 막대 오른쪽 핀을 넣어요. 꺾쇠 앞에 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "포크(끝 핀 + 앞으로 핀, 한 몸)",
+     "n": 1,
+     "icon": "steps/087/part-fork.webp"
+    },
+    {
+     "kind": "print",
+     "label": "연결 막대(양 끝 핀 한 몸)",
+     "n": 1,
+     "icon": "steps/087/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "70 mm 꼬치",
+     "n": 1,
+     "len": 70,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "꺾쇠(통 + 위 팔 + 아래 팔, 한 몸)",
+     "n": 1,
+     "icon": "steps/087/part-crank.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/087/step-07.webp",
+   "text": "E3 꼬치에 고리를 하나 밀어 포크 앞 9 mm 쯤에 두고(추 레버 뒤 고리), 추 레버를 주머니가 위로 가게 들고 앞에서 끼워요. 원호 홈에 포크 핀이, 아래 구멍에 막대 왼쪽 핀이 들어가요. 뒤 고리를 추 레버에 닿을 때까지 밀고, 앞에 고리를 끼워요. 100원 동전 12개를 쌓아 주머니에 넣고 뚜껑을 덮어요. 15 mm 꼬치 두 개를 뚜껑 구멍으로 끝까지 눌러 박아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "추 레버(동전 주머니 + 원호 홈, 한 몸)",
+     "n": 1,
+     "icon": "steps/087/part-lever.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전 12개(쌓아서)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "동전 주머니 뚜껑",
+     "n": 1,
+     "icon": "steps/087/part-lid.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/087/step-08.webp",
+   "text": "손잡이를 위에서 보아 반시계로만 돌려요. 큰 바퀴가 한쪽으로 돌다가 스터드가 꺾쇠를 밀어 추를 세우고, 추가 반대쪽으로 넘어가는 순간 「딸깍」 클러치가 옮겨 큰 바퀴가 거꾸로 돌아요. 손잡이를 약 두 바퀴 돌릴 때마다 한 번씩 뒤집혀요. 거꾸로(시계 방향) 돌리면 스터드가 꺾쇠를 반대로 밀어 걸리니 힘주어 돌리지 말아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
