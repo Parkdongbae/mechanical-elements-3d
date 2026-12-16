@@ -16,6 +16,7 @@ import './styles/lab-pump.css';
 import './styles/lab-link.css';
 import './styles/lab-mill.css';
 import './styles/lab-auto.css';
+import './styles/lab-rocket.css';
 import './styles/mm507.css';
 import './styles/modern100.css';
 import './styles/musk.css';
@@ -44,6 +45,7 @@ import { HandPump } from './labs/HandPump';
 import { Linkage } from './labs/Linkage';
 import { WaterMill } from './labs/WaterMill';
 import { AutoDrive } from './labs/AutoDrive';
+import { AirRocket } from './labs/AirRocket';
 import { clearMmSeen, Gallery } from './mm507/Gallery';
 import { clearMdSeen, ModernGallery } from './modern100/Gallery';
 import { Museum } from './musk/Museum';
@@ -613,7 +615,7 @@ function tick(): void {
 
 // ── 화면 전환 (해시 라우팅: #/ 홈, #/m/<id> 미션, #/enc 도감, #/quiz 퀴즈) ──
 
-type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'mm' | 'md' | 'musk' | 'chung';
+type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'lab/rocket' | 'mm' | 'md' | 'musk' | 'chung';
 type Screen = 'home' | 'mission' | ModeId;
 let screen: Screen = 'home';
 let activeMode: AppMode | null = null;
@@ -632,6 +634,7 @@ const modes: Record<ModeId, { name: string; mode: AppMode }> = {
   'lab/mill': { name: '물레방아', mode: new WaterMill() },
   'lab/clock': { name: '탈진기 시계', mode: new EscapementClock() },
   'lab/auto': { name: '자율주행 0~5단계', mode: new AutoDrive() },
+  'lab/rocket': { name: '에어로켓 설계·발사', mode: new AirRocket() },
   mm: { name: '507 기계 운동', mode: new Gallery() },
   md: { name: '요즘 기계 150', mode: new ModernGallery() },
   musk: { name: '일론 머스크 박물관', mode: new Museum(MUSK_DEF) },
