@@ -1,0 +1,145 @@
+{
+ "no": 78,
+ "steps": [
+  {
+   "img": "steps/078/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 표대로 잘라요(30 mm 4개, 25 mm 2개, 15 mm 1개). 이번에는 래칫(한쪽으로만 도는 톱니 바퀴)을, 레버에 매단 폴(톱니를 걸어 당기는 갈고리) 두 개가 번갈아 당겨 돌려요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/078/step-02.webp",
+   "text": "H5 구멍에 30 mm 꼬치를 뒤에서 꼭 끼워 앞으로 24 mm 나오게 해요. 얇은 고리를 뒤판까지 밀어 넣고 톱니 바퀴를 끼운 뒤, 바퀴 앞에 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "톱니 바퀴(톱니 28개)",
+     "n": 1,
+     "icon": "steps/078/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/078/step-03.webp",
+   "text": "E1·K1 구멍에 25 mm 꼬치를 하나씩 꼭 끼우고, 틀의 구멍 셋을 H5·E1·K1 세 꼬치에 한꺼번에 끼워요. H5 꼬치 앞에 얇은 고리를 끼워요. 15 mm 꼬치는 틀 꼭대기 돋움 구멍에 앞에서 바닥까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "틀(바퀴 축과 레버 받침점을 잡아요)",
+     "n": 1,
+     "icon": "steps/078/part-frame.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/078/step-04.webp",
+   "text": "작업대에서 레버의 두 폴 핀 구멍에 30 mm 꼬치를 뒤에서 꼭 끼워요. 손잡이 반대쪽 끝 꼬치에는 무게 혹이 달린 왼쪽 폴과 얇은 고리를, 받침점과 손잡이 사이 꼬치에는 오른쪽 폴과 두꺼운 고리를 끼워요(허브 목이 레버 쪽). 이 레버를 받침점 꼬치에 끼워 틀 돋움 앞에 닿게 밀어요. 두 폴 끝이 톱니 위에 얹혀요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "레버(손잡이 돋을 달림)",
+     "n": 1,
+     "icon": "steps/078/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "왼쪽 폴(무게 혹이 달리고 허브 목이 긴 것)",
+     "n": 1,
+     "icon": "steps/078/part-pawl1.webp"
+    },
+    {
+     "kind": "print",
+     "label": "오른쪽 폴(무게 혹이 없고 허브 목이 짧은 것)",
+     "n": 1,
+     "icon": "steps/078/part-pawl2.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/078/step-05.webp",
+   "text": "받침점 꼬치 앞에 얇은 고리를 끼워 레버가 빠지지 않게 해요. 30 mm 꼬치를 레버 손잡이 돋을 구멍에 바닥까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/078/step-06.webp",
+   "text": "손잡이를 위아래로 흔들어요. 한 번 오르내릴 때마다 톱니 바퀴가 톱니 2개씩 시계 방향으로 돌아요. 폴이 번갈아 당기는 것을 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

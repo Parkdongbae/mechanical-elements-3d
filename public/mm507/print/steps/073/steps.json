@@ -1,0 +1,118 @@
+{
+ "no": 73,
+ "steps": [
+  {
+   "img": "steps/073/step-01.webp",
+   "text": "무대를 똑바로 세워 둬요. 꼬치를 잘라 놓아요: 35 mm 1개, 20 mm 2개, 30 mm 1개.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/073/step-02.webp",
+   "text": "바퀴 축: L8 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워 뒤로 2 mm 만 나오게 해요. 2 mm 고리를 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/073/step-03.webp",
+   "text": "구동 원판을 판이 뒤판 쪽, 관이 앞으로 오게 끼워요. 걸쇠 머리가 축의 오른쪽에 오게 돌려 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "구동 원판(판스프링 + 걸쇠 머리 + 가운데 관 + 육각, 한 몸)",
+     "n": 1,
+     "icon": "steps/073/part-disc.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/073/step-04.webp",
+   "text": "래칫 바퀴를 원판의 관에 끼워요. 앞에서 볼 때 이의 곧게 선 면이 반시계 방향 쪽을 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "래칫 바퀴(이 10개)",
+     "n": 1,
+     "icon": "steps/073/part-ratchet.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/073/step-05.webp",
+   "text": "고정 받침: D3·E2 구멍에 20 mm 꼬치를 하나씩 뒤에서 꼭 끼워요. 센 스프링 끝을 손가락으로 바깥쪽(래칫에서 먼 쪽)으로 5 mm 쯤 벌린 채 고정 받침을 꼬치 둘에 맞춰 뒤판까지 밀어 넣고 손을 놓아요. 센 스프링 끝이 래칫 이 사이에 얹혀요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "고정 받침 + 센 스프링(한 몸)",
+     "n": 1,
+     "icon": "steps/073/part-spring.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/073/step-06.webp",
+   "text": "크랭크를 원판 관 앞끝의 육각에 끼워요. 육각 한쪽의 작은 턱이 크랭크 구멍의 홈에 맞아야 들어가요(방향은 하나뿐). 그러면 크랭크의 긴 홈에 걸쇠 머리 끝이 들어가요. 2 mm 고리를 꼬치 끝에 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 크랭크(육각 구멍)",
+     "n": 1,
+     "icon": "steps/073/part-crank.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/073/step-07.webp",
+   "text": "30 mm 꼬치를 크랭크 끝 구멍에 앞에서 끝까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/073/step-08.webp",
+   "text": "손잡이를 시계 방향으로 천천히 돌려요. 한 바퀴마다 래칫 바퀴가 이 하나만큼 돌고 멈춰요(맨 처음 한 바퀴만 조금 덜 또는 더 갈 수 있어요). 거꾸로 돌리면 325° 쯤 가다가 막히니 억지로 돌리지 말아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

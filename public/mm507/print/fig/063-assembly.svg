@@ -366,7 +366,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="134.8" y="140.5" class="t" font-size="14" text-anchor="end">폴(점선, 드롭 뒤)</text>
 <circle cx="531.2" cy="251.2" r="2.2" fill="#475569"/>
 <polyline points="531.2,251.2 891.2,208.0" class="lead"/>
-<text x="895.2" y="212.5" class="t" font-size="14" text-anchor="start">폴 받침 꼬치(쉴 때 폴이 못 들려요)</text>
+<text x="895.2" y="212.5" class="t" font-size="14" text-anchor="start">폴 받침 꼬치(폴이 조금만 들려요)</text>
 <circle cx="481.0" cy="535.4" r="2.2" fill="#475569"/>
 <polyline points="481.0,535.4 138.8,611.2" class="lead"/>
 <text x="134.8" y="615.7" class="t" font-size="14" text-anchor="end">동전 통(100원 4개)</text>

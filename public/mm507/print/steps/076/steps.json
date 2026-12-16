@@ -1,0 +1,157 @@
+{
+ "no": 76,
+ "steps": [
+  {
+   "img": "steps/076/step-01.webp",
+   "text": "무대는 세워서 써요. 꼬치를 35 mm, 15 mm, 20 mm, 15 mm, 15 mm, 45 mm 로 1개씩 잘라요. 얇은 고리 3개를 준비해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/076/step-02.webp",
+   "text": "K8 구멍에 35 mm 꼬치를 뒤로 2 mm 나오게, K6 구멍에 15 mm 꼬치를 뒤로 5 mm 나오게 꽂아요. 고정 축을 받침이 뒤로 가게 두 꼬치에 끼워 뒤판까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "고정 축(받침 + 둥근 목 + 육각 목, 돌지 않아요)",
+     "n": 1,
+     "icon": "steps/076/part-spindle.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/076/step-03.webp",
+   "text": "큰 바퀴를 스터드가 앞으로 오게 고정 축의 둥근 목에 끼워요. 스터드는 왼쪽 위에 둬요. 가볍게 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 바퀴(스터드 + 손잡이 기둥, 한 몸)",
+     "n": 1,
+     "icon": "steps/076/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/076/step-04.webp",
+   "text": "받침 팔의 두 핀 구멍에 20 mm 꼬치(받침 핀)와 15 mm 꼬치(멈춤 폴 핀)를 꼭 끼워 뒷면과 같게 맞추고, 바늘이 위로 오게 육각 목에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "받침 팔(바늘 + 멈춤 기둥, 한 몸)",
+     "n": 1,
+     "icon": "steps/076/part-arm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/076/step-05.webp",
+   "text": "숫자 톱니 바퀴를 숫자가 앞으로 오게 가운데 꼬치에, 멈춤 폴을 폴 핀에 끼워요. 두 꼬치 앞에 얇은 고리를 0.5 mm 띄워 끼우고, 숫자 바퀴를 반시계 방향으로 돌려 0 을 바늘 밑에 맞춰요(시계 방향은 멈춤 폴에 막혀요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "숫자 톱니 바퀴(이 20개, 셈 숫자 새김)",
+     "n": 1,
+     "icon": "steps/076/part-dial.webp"
+    },
+    {
+     "kind": "print",
+     "label": "멈춤 폴",
+     "n": 1,
+     "icon": "steps/076/part-pawl.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/076/step-06.webp",
+   "text": "15 mm 꼬치(이음 핀)를 탭핏 막대의 작은 구멍에 앞으로 5 mm 나오게 꼭 끼우고, 뒤로 나온 핀에 꺾이는 끝을 끼워 무게 혹이 막대의 무게 판 위에 얹히게 해요. 막대를 받침 핀에 꿰어 팔이 멈춤 기둥 밑에 닿게 하고, 앞에 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "꺾이는 끝(무게 혹, 한 몸)",
+     "n": 1,
+     "icon": "steps/076/part-nose.webp"
+    },
+    {
+     "kind": "print",
+     "label": "탭핏 막대",
+     "n": 1,
+     "icon": "steps/076/part-tappet.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/076/step-07.webp",
+   "text": "45 mm 꼬치를 큰 바퀴의 손잡이 기둥 구멍에 앞에서 끝까지 꽂아요. 앞으로 30.5 mm 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/076/step-08.webp",
+   "text": "손잡이를 잡고 큰 바퀴를 시계 방향으로 한 바퀴에 3초쯤 걸려 천천히 돌려요. 한 바퀴마다 숫자 톱니 바퀴가 이 하나만큼 돌아 바늘 밑 눈금이 하나씩 넘어가요. 숫자는 짝수만 있어서 4 와 6 사이 눈금은 5 예요. 거꾸로 돌리면 스터드가 막대 팔 밑에 걸려 멈춰요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

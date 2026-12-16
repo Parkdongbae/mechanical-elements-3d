@@ -109,15 +109,15 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="960.0" y="832.0" class="s" font-size="11" text-anchor="middle">22</text>
 <text x="960.0" y="610.0" class="t" font-size="14" text-anchor="middle">④ 걸림 받침판 1개(납작하게, 두께 4)</text>
 <text x="20.0" y="720.0" class="h" font-size="17" text-anchor="start">꼬치 자르기 표 (지름 5 mm 대나무 꼬치, 5 mm 단위)</text>
-<text x="28.0" y="748.0" class="t" font-size="14" text-anchor="start">55 mm × 1개   으로  K5</text>
+<text x="28.0" y="748.0" class="t" font-size="14" text-anchor="start">55 mm 1개  (K5)</text>
 <text x="28.0" y="765.0" class="s" font-size="11" text-anchor="start">원판 축(뒤로 2 mm 나오게, 앞쪽에 고리)</text>
-<text x="28.0" y="786.0" class="t" font-size="14" text-anchor="start">25 mm × 1개   으로  손잡이 구멍</text>
+<text x="28.0" y="786.0" class="t" font-size="14" text-anchor="start">25 mm 1개  (손잡이 구멍)</text>
 <text x="28.0" y="803.0" class="s" font-size="11" text-anchor="start">손잡이(구동 원판 가장자리 구멍에 뒷면과 같게 꽂음)</text>
-<text x="28.0" y="824.0" class="t" font-size="14" text-anchor="start">25 mm × 1개   으로  바닥 M1</text>
+<text x="28.0" y="824.0" class="t" font-size="14" text-anchor="start">25 mm 1개  (바닥 M1)</text>
 <text x="28.0" y="841.0" class="s" font-size="11" text-anchor="start">레버 받침점(바닥판 구멍에 세움, 밑면과 같게)</text>
-<text x="28.0" y="862.0" class="t" font-size="14" text-anchor="start">10 mm × 2개   으로  바닥 P1, 바닥 Q1</text>
+<text x="28.0" y="862.0" class="t" font-size="14" text-anchor="start">10 mm 2개  (바닥 P1, 바닥 Q1)</text>
 <text x="28.0" y="879.0" class="s" font-size="11" text-anchor="start">걸림 받침판 못(바닥판 구멍에 세움, 밑면과 같게)</text>
-<text x="20.0" y="908.0" class="t" font-size="14" text-anchor="start">멈춤 고리(공용): 얇은 것 2 mm × 2개(뒤 고리, 받침점 위), 두꺼운 것 4 mm × 2개(앞 고리, 받침점 아래). 더 살 것: 없음.</text>
+<text x="20.0" y="908.0" class="t" font-size="14" text-anchor="start">멈춤 고리(공용): 얇은 것 2 mm 2개(뒤 고리, 받침점 위), 두꺼운 것 4 mm 2개(앞 고리, 받침점 아래). 더 살 것: 없음.</text>
 <text x="20.0" y="930.0" class="s" font-size="11" text-anchor="start">모두 출력판 안에 들어가요(가장 큰 것: 구동 원판 지름 60 mm).</text>
 <text x="20.0" y="948.0" class="s" font-size="11" text-anchor="start">맞물림: 핀 2개(지름 5 mm)가 구멍 2개(지름 6.2 mm)에 들어가요. 노는 각 4.0도. 피동 원판은 앞뒤로 5 mm 움직여요.</text>
 </svg>

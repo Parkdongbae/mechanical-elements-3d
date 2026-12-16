@@ -1,0 +1,125 @@
+{
+ "no": 77,
+ "steps": [
+  {
+   "img": "steps/077/step-01.webp",
+   "text": "꼬치를 표대로 잘라요(20 mm 4개, 30 mm 1개). 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/077/step-02.webp",
+   "text": "H7 구멍에 20 mm 꼬치를 뒤에서 꼭 끼워 앞으로 14 mm 나오게 해요. 얇은 고리 1개를 뒤판까지 밀어 넣고 핀 바퀴를 끼운 뒤, 앞에 얇은 고리 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "핀 바퀴(테·살·허브 + 핀 24개, 한 몸)",
+     "n": 1,
+     "icon": "steps/077/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/077/step-03.webp",
+   "text": "P9 구멍에 20 mm 꼬치를 꼭 끼우고 얇은 고리, 레버, 얇은 고리 차례로 끼워요. 손잡이 기둥이 아래로 가고, 레버가 가볍게 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "레버(폴 꼬치 받침 둘 + 손잡이 기둥)",
+     "n": 1,
+     "icon": "steps/077/part-lever.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/077/step-04.webp",
+   "text": "20 mm 꼬치 2개를 레버의 위쪽 받침과 받침점 아래 받침 구멍에 앞에서 끝까지 밀어 넣어요. 꼭 끼어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/077/step-05.webp",
+   "text": "긴 폴을 위 꼬치에, 짧은 폴을 아래 꼬치에 끼워요. 오목한 끝이 바퀴를 보게 하고, 앞에 얇은 고리를 하나씩 끼워요. 폴 끝이 핀 위에 사뿐히 얹혀요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 폴(긴 폴)",
+     "n": 1,
+     "icon": "steps/077/part-pawl-up.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "아래 폴(짧은 폴)",
+     "n": 1,
+     "icon": "steps/077/part-pawl-low.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/077/step-06.webp",
+   "text": "30 mm 꼬치를 손잡이 기둥 구멍에 바닥에 닿을 때까지 꽂아요. 앞으로 20 mm 나와 손으로 잡아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/077/step-07.webp",
+   "text": "손잡이를 오른쪽 왼쪽으로 천천히 흔들어요. 한 번 오가면 핀이 2칸 가요. 바퀴는 늘 왼쪽(반시계)으로만 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

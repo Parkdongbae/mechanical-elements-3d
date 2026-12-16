@@ -1,0 +1,132 @@
+{
+ "no": 74,
+ "steps": [
+  {
+   "img": "steps/074/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 25 mm 3개, 35 mm 2개, 15 mm 1개, 30 mm 1개. 이번에는 이가 반쯤만 난 베벨(원뿔 모양 기어, 축이 직각으로 꺾여도 돌림을 전해요)이 옆의 두 베벨을 번갈아 돌려요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/074/step-02.webp",
+   "text": "받침의 넓은 판을 뒤판 앞면에 대고 기둥 구멍을 G8·O8, 아래 팔 구멍을 K5 에 맞춰요. 25 mm 꼬치 세 개를 뒤에서 밀어 받침 속까지 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(뒤판에 붙는 판 + 기둥 둘 + 아래 팔, 한 몸)",
+     "n": 1,
+     "icon": "steps/074/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 3,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/074/step-03.webp",
+   "text": "도는 몸을 아래 베벨은 아래 팔 위, 손잡이는 팔 아래로 오게 들고 앞에서 밀어 굴대(베벨과 손잡이를 잇는 굵은 막대)를 팔 홈 끝까지 넣어요. 베벨 밑의 볼록한 돋을이 팔 윗면에 얹혀요. 15 mm 꼬치를 팔 옆 가로 구멍에 끝까지 밀어 홈 앞을 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "도는 몸(이가 14개만 난 아래 베벨 + 굴대 + 손잡이, 한 몸)",
+     "n": 1,
+     "icon": "steps/074/part-rotor.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/074/step-04.webp",
+   "text": "30 mm 꼬치를 손잡이 끝 구멍에 아래에서 밀어 위로 2~3 mm 나오게 하고, 그 끝에 2 mm 고리를 끼워요. 꼬치가 아래로 늘어진 손잡이가 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/074/step-05.webp",
+   "text": "손잡이를 돌려 아래 베벨의 이가 난 쪽 한가운데가 왼쪽을 보게 해요. 옆 베벨 하나를 이가 가운데를 보게 들고 위에서 내려 아래 베벨 이 사이에 물려요. 35 mm 꼬치를 왼쪽 기둥 바깥에서 기둥과 베벨 가운데로 밀어 끝을 기둥 바깥 면에 맞추고, 가운데로 나온 끝에 고리를 끼워 베벨 허브 끝에서 종이 한 장만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "옆 베벨(이 24개, 가운데 꼬치 도는 구멍, 왼쪽·오른쪽 같은 부품)",
+     "n": 1,
+     "icon": "steps/074/part-bevel-side.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/074/step-06.webp",
+   "text": "손잡이를 위에서 보아 반시계로 반 바퀴 돌려 이가 난 쪽이 오른쪽을 보게 해요. 다른 옆 베벨을 이가 가운데를 보게 들고 위에서 내려 물려요. 두 번째 35 mm 꼬치를 오른쪽 기둥 바깥에서 밀어 넣어 끝을 기둥 바깥 면에 맞추고, 고리를 끼워 오른쪽 베벨 허브 끝에서 종이 한 장만큼 띄워요. 손잡이를 반 바퀴 더 돌리면 그림 자세예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "옆 베벨(이 24개, 가운데 꼬치 도는 구멍, 왼쪽·오른쪽 같은 부품)",
+     "n": 1,
+     "icon": "steps/074/part-bevel-side.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/074/step-07.webp",
+   "text": "손잡이를 위에서 보아 반시계로 돌려요. 반 바퀴는 왼쪽 베벨만, 다음 반 바퀴는 오른쪽 베벨만 돌고, 두 베벨은 서로 반대로 돌아요. 옆 베벨의 이 하나에 점을 찍고 아래 베벨 몇 바퀴에 점이 제자리로 오는지 세어 봐요. 막히면 쉬는 기어를 손으로 조금 돌려 맞춰요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

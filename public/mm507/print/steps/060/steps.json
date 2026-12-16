@@ -114,13 +114,13 @@
    "parts": [
     {
      "kind": "buy",
-     "label": "둥근 고무줄(큰 통 쪽, 둘레 약 25 cm)",
+     "label": "둥근 고무줄(큰 통 쪽, 한 바퀴 둘레 약 25 cm)",
      "n": 1,
      "icon": "steps/common/buy.svg"
     },
     {
      "kind": "buy",
-     "label": "둥근 고무줄(작은 통 쪽, 둘레 약 23 cm)",
+     "label": "둥근 고무줄(작은 통 쪽, 한 바퀴 둘레 약 23 cm)",
      "n": 1,
      "icon": "steps/common/buy.svg"
     }
