@@ -30,6 +30,12 @@ const TABLE_Y = 0.8;
 const AXIS_Y = TABLE_Y + STAND_H * DS; // 설계 화면 로켓 축 높이
 const SKY = 0xcfe3f5;
 const TASK_KEY = 'rk-tasks';
+// 만들기 단계 번호: 1 준비물 · 2 몸통 감기 · 3 테이프 · 4 머리 · 5 뽁 시험 · 6 날개 · 7 무게중심 · 8 발사
+const ST_POP = 5;
+const ST_FINS = 6;
+const ST_CG = 7;
+const ST_LAUNCH = 8;
+const POP_ANGLE = 82; // 뽁 시험: 발사관을 거의 세워 둔다(사진처럼)
 const WHIRL_T = 6;
 const WHIRL_R = 2.4;
 const TAXIS = 2.1; // 풍동에서 로켓 축(무게중심 핀) 높이
@@ -89,6 +95,8 @@ export class AirRocket implements AppMode {
     init: false
   };
   private tUiT = 0;
+  private tViewT = 0;
+  private tunnelViewKey = '';
   private aeroNow: AeroResult | null = null;
   private orbitMat: THREE.LineDashedMaterial | null = null;
 
@@ -122,7 +130,11 @@ export class AirRocket implements AppMode {
   private whirlPause = -1;
 
   // 뽑아 보기
-  private fitAnim: { fit: Fit; t: number } | null = null;
+  private fitAnim: { fit: Fit; t: number } | null = null; // 뽁 시험: 펌프를 살짝 밟은 뒤
+  private pressT = -1; // 발사: 펌프를 힘껏 밟는 움직임 시간
+  private puffs: THREE.Group | null = null;
+  private puffMat: THREE.MeshBasicMaterial | null = null;
+  private popBase = new THREE.Vector3();
 
   // 기록·과제
   private log: LogEntry[] = [];
@@ -159,10 +171,22 @@ export class AirRocket implements AppMode {
 
     this.bench = new Bench();
     sm.add(this.bench.root);
-    this.benchLauncher = new Launcher();
+    // 작업대 위 발사대(0.06 배 로켓과 같은 비율). 호스는 짧게 작업대 위로
+    this.benchLauncher = new Launcher({ hose: 0.3, dir: [-1, -0.25] });
     this.benchLauncher.root.scale.setScalar(DS * 100);
     this.benchLauncher.root.position.set(0.9, TABLE_Y, 0);
     this.bench.root.add(this.benchLauncher.root);
+    // 뽁 시험: 느슨할 때 몸통과 발사관 틈으로 새는 바람 자국(작은 흰 고리 셋)
+    this.puffMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0, depthWrite: false, depthTest: false });
+    this.puffs = new THREE.Group();
+    const pg = new THREE.TorusGeometry(0.09, 0.012, 6, 24);
+    for (let i = 0; i < 3; i++) {
+      const pm = new THREE.Mesh(pg, this.puffMat);
+      this.puffs.add(pm);
+    }
+    this.puffs.visible = false;
+    this.bench.root.add(this.puffs);
+    this.pressT = -1;
     this.field = new Field();
     this.field.root.visible = false;
     sm.add(this.field.root);
@@ -210,6 +234,7 @@ export class AirRocket implements AppMode {
         tab: (k) => this.setTab(k),
         stage: (i) => this.go(i),
         fitTest: (f) => this.fitTest(f),
+        stomp: () => this.stomp(),
         preset: (k) => this.applyPreset(k),
         design: (p) => this.setDesign(p),
         whirl: () => this.toggleWhirl(),
@@ -280,6 +305,13 @@ export class AirRocket implements AppMode {
     this.rocket = null;
     this.benchLauncher?.dispose();
     this.benchLauncher = null;
+    if (this.puffs) {
+      (this.puffs.children[0] as THREE.Mesh | undefined)?.geometry.dispose();
+      this.puffs.removeFromParent();
+    }
+    this.puffs = null;
+    this.puffMat?.dispose();
+    this.puffMat = null;
     this.bench?.dispose();
     this.bench = null;
     this.field?.dispose();
@@ -359,7 +391,7 @@ export class AirRocket implements AppMode {
     if (stage !== null && stage >= 1 && stage <= STAGES.length) {
       this.setTab('build', true);
       this.go(Math.round(stage));
-      const ft = q.get('rkfit');
+      const ft = q.get('rkfit'); // 뽁 시험: 조임 고르고 바로 밟기
       if (ft === 'tight' || ft === 'good' || ft === 'loose') this.fitTest(ft);
     } else if (tab === 'build' || tab === 'design' || tab === 'tunnel' || tab === 'launch' || tab === 'log') {
       this.setTab(tab, true);
@@ -460,6 +492,11 @@ export class AirRocket implements AppMode {
     this.forces?.setDesign(this.st.cg, this.st.total);
     this.forces?.setMarks(this.marks.map((m) => m.x));
     if (this.release) this.stopRelease();
+    // 풍동 크기: 로켓이 핀 둘레로 돌 수 있는 원보다 조금 크게
+    const rho = Math.max(this.st.cg, this.st.total - this.st.cg) * TS;
+    this.tunnel?.setSize(rho + 0.28, rho + 0.22);
+    this.tunnelViewKey = '';
+    if (this.sceneKind === 'tunnel') this.flyCurrent(false);
     this.panel?.setDesign(this.design);
     this.panel?.setStatics(this.st, verdictLabel(this.design, this.st));
     this.graph?.clear();
@@ -526,6 +563,7 @@ export class AirRocket implements AppMode {
     this.stageT = 0;
     this.fitAnim = null;
     this.panel?.setStage(this.stage);
+    if (this.stage === ST_POP) this.panel?.markFit(this.design.fit, true);
     if (!quiet && this.tab !== 'build') {
       this.setTab('build');
       return;
@@ -570,15 +608,20 @@ export class AirRocket implements AppMode {
         b.sector.visible = true;
         b.tube.visible = true;
         focus = ['nose'];
-      } else if (s === 5) {
+      } else if (s === ST_POP) {
+        // 머리까지 붙인 로켓(날개 없음)을 발사대에 끼운다
+        Object.assign(vis, { fins: false });
+        this.benchLauncher!.root.visible = true;
+      } else if (s === ST_FINS) {
         focus = ['fins'];
         b.tube.visible = true;
-      } else if (s === 6) {
+      } else if (s === ST_CG) {
         b.finger.visible = true;
         vis.markers = true;
       } else {
         this.benchLauncher!.root.visible = true;
       }
+      if (this.puffs) this.puffs.visible = false;
       b.block.visible = b.tube.visible;
       r.setParts(vis);
       r.setStandVisible(false);
@@ -615,10 +658,12 @@ export class AirRocket implements AppMode {
       this.startY = root.position.y;
       return;
     }
-    if (this.tab === 'build' && this.stage === 7) {
+    if (this.tab === 'build' && (this.stage === ST_LAUNCH || this.stage === ST_POP)) {
       const L = this.benchLauncher!;
-      L.setAngle(35);
-      const a = 35 * D2R;
+      const deg = this.stage === ST_POP ? POP_ANGLE : 35;
+      L.setAngle(deg);
+      L.press(0);
+      const a = deg * D2R;
       L.tipLocal(this.tmpV);
       const back = (s.cg - s.noseLen) / 100;
       const lx = this.tmpV.x - Math.cos(a) * back;
@@ -626,11 +671,12 @@ export class AirRocket implements AppMode {
       const sc = DS * 100;
       root.position.set(L.root.position.x + lx * sc, L.root.position.y + ly * sc, 0);
       root.rotation.z = a;
+      this.popBase.copy(root.position);
       return;
     }
     // 작업대 위: 무게중심이 받침 위(원점 근처)
     root.position.set(0, AXIS_Y, 0);
-    if (this.tab === 'build' && this.stage >= 2 && this.stage <= 5) {
+    if (this.tab === 'build' && ((this.stage >= 2 && this.stage <= 4) || this.stage === ST_FINS)) {
       // 발사관(40 cm)에 몸통을 끼운 모습: 발사관 앞 끝이 머리 밑면에 닿고, 뒤 끝은 나무 받침이 문다
       const b = this.bench!;
       const front = r.stationX(s.noseLen) * DS;
@@ -643,11 +689,19 @@ export class AirRocket implements AppMode {
 
   // ───────────────────────── 만들기 단계 동작 ─────────────────────────
 
+  /** 뽁 시험: 몸통 조임 고르기(설계 탭 「몸통 조임」과 같은 값) */
   private fitTest(f: Fit): void {
-    if (this.tab !== 'build' || this.stage !== 3) return;
-    this.fitAnim = { fit: f, t: 0 };
-    this.panel?.showFitTest(f);
-    this.panel?.note(FIT_TEST[f].sound, 1600);
+    if (this.tab !== 'build' || this.stage !== ST_POP) return;
+    this.fitAnim = null;
+    if (f !== this.design.fit) this.setDesign({ fit: f });
+    this.panel?.markFit(f, true);
+  }
+
+  /** 뽁 시험: 발로 펌프를 살짝 밟는다 */
+  private stomp(): void {
+    if (this.tab !== 'build' || this.stage !== ST_POP) return;
+    this.fitAnim = { fit: this.design.fit, t: 0 };
+    this.placeRocket();
   }
 
   private animateBuild(dt: number): void {
@@ -660,20 +714,62 @@ export class AirRocket implements AppMode {
       // 이면지가 먼저 감기고(1.4 초) 그 위에 필름이 감긴다(1.4 초) → 잠깐 멈춤
       const k = (t % 4) / 1.4;
       r.setWrap(Math.min(2, k));
-    } else if (this.stage === 3 && this.fitAnim) {
+    } else if (this.stage === ST_POP && this.fitAnim) {
+      // 발로 펌프를 살짝 밟는다 → 공기가 발사관으로 → 조임에 따라 뽁 / 픽 / 안 빠짐
       const fa = this.fitAnim;
+      const t0 = fa.t;
       fa.t += dt;
-      const len = this.design.bodyLen * DS;
-      let off = 0;
-      if (fa.fit === 'good') off = Math.min(1, fa.t / 0.7) ** 2 * len * 0.75;
-      else if (fa.fit === 'loose') off = Math.min(1, fa.t / 0.35) * len * 0.75;
-      else off = Math.min(0.04, fa.t * 0.08) + (fa.t < 1.2 ? Math.sin(fa.t * 40) * 0.006 : 0);
-      root.position.x = off;
-      if (fa.t > 2.6) {
-        this.fitAnim = null;
-        root.position.x = 0;
+      const L = this.benchLauncher!;
+      const pk = fa.t < 0.12 ? fa.t / 0.12 : fa.t < 0.4 ? 1 : Math.max(0, 1 - (fa.t - 0.4) / 0.25);
+      L.press(pk);
+      const a = POP_ANGLE * D2R;
+      const ax = Math.cos(a);
+      const ay = Math.sin(a);
+      const tau = Math.max(0, fa.t - 0.12);
+      let d = 0; // 발사관 방향으로 나온 거리(장면 단위)
+      let shake = 0;
+      if (fa.fit === 'good') {
+        const v = Math.sqrt(2 * 9 * 0.55);
+        d = Math.max(0, v * tau - 0.5 * 9 * tau * tau);
+      } else if (fa.fit === 'loose') {
+        d = 0.05 * Math.sin(Math.PI * Math.min(1, tau / 0.7));
+      } else if (tau < 0.7) {
+        shake = Math.sin(tau * 60) * 0.008 * (1 - tau / 0.7);
       }
-    } else if (this.stage === 6) {
+      root.position.set(this.popBase.x + ax * d - ay * shake, this.popBase.y + ay * d + ax * shake, 0);
+      root.rotation.z = a;
+      // 결과 글·소리 글은 공기가 닿는 순간에
+      if (t0 < 0.14 && fa.t >= 0.14) {
+        this.panel?.showFitTest(fa.fit);
+        this.panel?.note(FIT_TEST[fa.fit].sound, 1500);
+      }
+      // 느슨: 몸통 꼬리와 발사관 사이 틈에서 새는 바람 자국
+      const pf = this.puffs;
+      if (pf && this.puffMat) {
+        const on = fa.fit === 'loose' && tau > 0 && tau < 1.1;
+        pf.visible = on;
+        if (on) {
+          const back = (this.st.total - this.st.cg) * DS; // 무게중심 → 꼬리
+          const tx = root.position.x - ax * back - this.bench!.root.position.x;
+          const ty = root.position.y - ay * back - this.bench!.root.position.y;
+          pf.children.forEach((c, i) => {
+            const k = Math.min(1, Math.max(0, (tau - i * 0.12) / 0.6));
+            c.position.set(tx - ax * 0.05 * (1 + k), ty - ay * 0.05 * (1 + k), 0);
+            c.rotation.set(0, 0, a - Math.PI / 2);
+            c.rotation.x = Math.PI / 2;
+            c.rotation.order = 'ZXY';
+            c.scale.setScalar(0.5 + 1.6 * k);
+          });
+          this.puffMat.opacity = 0.75 * (1 - Math.min(1, tau / 1.1));
+        }
+      }
+      if (fa.t > 1.8) {
+        this.fitAnim = null;
+        L.press(0);
+        if (pf) pf.visible = false;
+        this.placeRocket();
+      }
+    } else if (this.stage === ST_CG) {
       // 받침이 뒤쪽에 있으면 머리 쪽이 내려가고, 무게중심 밑으로 옮기면 수평이 된다
       const cyc = t % 6;
       const wrongX = r.stationX(this.st.cg + this.design.bodyLen * 0.28) * DS; // 무게중심보다 뒤
@@ -703,10 +799,6 @@ export class AirRocket implements AppMode {
       const dy = AXIS_Y - pivotY;
       root.position.set(fx + dx * c - dy * s, pivotY + dx * s + dy * c, 0);
       root.rotation.z = tilt;
-    } else if (this.stage === 7) {
-      const k = (t % 4) / 4;
-      root.position.y += 0; // 자리는 placeRocket 이 정한다
-      void k;
     }
   }
 
@@ -805,6 +897,7 @@ export class AirRocket implements AppMode {
     this.paused = false;
     this.flying = true;
     this.stuckT = r.fail ? 0 : -1;
+    this.pressT = 0;
     this.panel?.setFlying(true);
     this.panel?.clearResult();
     this.field?.clearTrail();
@@ -958,7 +1051,7 @@ export class AirRocket implements AppMode {
     if (a.finMat !== d.finMat) out.push(FIN_MAT_NAME[d.finMat]);
     if (a.finCant !== d.finCant) out.push(`비뚤 ${d.finCant}°`);
     if (b.angle !== l.angle) out.push(`각도 ${l.angle}°`);
-    if (b.pressure !== l.pressure) out.push(`압력 ${PRESSURE_NAME[l.pressure]}`);
+    if (b.pressure !== l.pressure) out.push(`밟기 ${PRESSURE_NAME[l.pressure]}`);
     if (b.wind !== l.wind) out.push(l.wind === 0 ? '바람 없음' : l.wind < 0 ? `맞바람 ${n1(-l.wind)}` : `뒷바람 ${n1(l.wind)}`);
     if (!out.length) return '같은 설계 다시';
     return out.length > 3 ? `${out.slice(0, 3).join(', ')} 외 ${out.length - 3}` : out.join(', ');
@@ -1016,7 +1109,7 @@ export class AirRocket implements AppMode {
   private checkTasks(d: Design, l: Launch, s: Statics, r: FlightResult): void {
     const pass: string[] = [];
     if (s.verdict === 'good' && this.sawUnstable) pass.push('stable');
-    // 거리 과제는 중 압력·바람 없음일 때만(강 압력·뒷바람으로 쉽게 넘기지 않게)
+    // 거리 과제는 보통 세기(계산은 중 압력)·바람 없음일 때만(세게 밟기·뒷바람으로 쉽게 넘기지 않게)
     const fair = l.pressure === 'mid' && l.wind === 0;
     if (!r.fail && fair && r.range > 85) pass.push('m85');
     if (!r.fail && fair && Math.round(s.mass * 10) / 10 <= 12 && r.range > 90) pass.push('light90');
@@ -1105,11 +1198,10 @@ export class AirRocket implements AppMode {
     const rocketHalf = (s.total / 2) * DS + 0.12;
     let v: CameraView;
     if (this.sceneKind === 'tunnel') {
-      // 핀 둘레로 어느 쪽으로 돌아도 보이게(돌 수 있는 원 + 화살표·자 여유)
-      const rho = Math.max(s.cg, s.total - s.cg) * TS + 0.25;
-      v = this.fit([0, TAXIS, 0], Math.max(rho + 0.15, 2.0), rho, [0, 0.1, 1]);
+      v = this.tunnelView();
     } else if (this.sceneKind === 'field') {
-      v = this.fit([0.18, 0.22, 0], 0.55, 0.32, [-0.35, 0.28, 1]);
+      // 발사대 + 호스 + 발 펌프까지
+      v = this.fit([-0.38, 0.17, -0.22], 0.85, 0.3, [-0.15, 0.32, 1]);
       if (this.tab === 'log' && !this.flying) {
         // 기록 탭: 남은 길이 모두 보이게
         let range = 0;
@@ -1126,8 +1218,9 @@ export class AirRocket implements AppMode {
     } else if (this.tab === 'build') {
       const st = this.stage;
       if (st === 1) v = this.fit([0.15, TABLE_Y, 0.1], 1.75, 0.75, [0, 0.95, 1]);
-      else if (st === 7) v = this.fit([0.45, TABLE_Y + 1.1, 0], 2.4, 1.25, [0.05, 0.25, 1]);
-      else if (st >= 2 && st <= 5) {
+      else if (st === ST_LAUNCH) v = this.fit([0.1, TABLE_Y + 0.95, -0.2], 2.4, 1.2, [0.05, 0.3, 1]);
+      else if (st === ST_POP) v = this.fit([-0.4, TABLE_Y + 1.55, -0.2], 2.25, 1.7, [0.08, 0.22, 1]);
+      else if ((st >= 2 && st <= 4) || st === ST_FINS) {
         const left = Math.min(rocketCx - rocketHalf, this.bench!.block.position.x - 0.12);
         const right = st === 4 ? Math.max(rocketCx + rocketHalf, 1.4) : rocketCx + rocketHalf;
         v = this.fit([(left + right) / 2, AXIS_Y - 0.2, 0.05], (right - left) / 2, 0.55, [0.05, 0.35, 1]);
@@ -1136,6 +1229,40 @@ export class AirRocket implements AppMode {
       v = this.fit([rocketCx, AXIS_Y - 0.22, 0], rocketHalf, 0.62, [0.05, 0.28, 1]);
     }
     ctx.sceneMgr.flyTo(v, immediate);
+  }
+
+  /**
+   * 풍동 카메라: 가로는 송풍기~바람 나오는 곳까지 늘 보이게.
+   * 세로는 고정 상태면 지금 기울기의 로켓·화살표·자만 꼭 맞게(크게), 놓아 보기 중이면 돌 수 있는 원 전체.
+   */
+  private tunnelView(): CameraView {
+    const t = this.tunnel!;
+    const s = this.st;
+    let x0 = -t.half - 0.6;
+    const x1 = t.half + 0.1;
+    let y0: number;
+    let y1: number;
+    if (this.release) {
+      y0 = TAXIS - t.halfH - 0.05;
+      y1 = TAXIS + t.halfH + 0.05;
+    } else {
+      const a = this.tAlpha * D2R;
+      const ca = Math.cos(a);
+      const sa = Math.sin(a);
+      // 로켓 축 위 점과 축에 수직(화살표 쪽 +, 자 쪽 −) 여유
+      const pts: [number, number][] = [];
+      for (const st of [0, s.total]) {
+        const along = (s.cg - st) * TS;
+        for (const off of [0.95, -0.42]) pts.push([along * ca - off * sa, TAXIS + along * sa + off * ca]);
+      }
+      y0 = Math.min(...pts.map((p) => p[1])) - 0.05;
+      y1 = Math.max(...pts.map((p) => p[1])) + 0.08;
+      // 바닥·핀 받침이 조금은 보이게
+      y0 = Math.min(y0, TAXIS - 0.75);
+      // 좁은 화면: 로켓이 작아지지 않게 가로는 로켓(+바람 나오는 곳)만 담는다. 송풍기는 놓아 보기 때 물러나면 보인다
+      if (window.innerWidth < 820) x0 = Math.min(...pts.map((p) => p[0])) - 0.2;
+    }
+    return this.fit([(x0 + x1) / 2, (y0 + y1) / 2, 0], (x1 - x0) / 2, (y1 - y0) / 2, [0, 0.08, 1]);
   }
 
   private overview(r: FlightResult): CameraView {
@@ -1161,8 +1288,8 @@ export class AirRocket implements AppMode {
       specs.push(
         { key: 'cp', text: PART_NAME.cp, at: loc((o) => fz.anchorLocal('cp', this.disp.cp, o)), side: 'above', priority: 1, tone: 'warn' },
         { key: 'cg', text: '무게중심(핀)', at: loc((o) => fz.anchorLocal('cg', 0, o)), side: 'below', priority: 1, tone: 'accent' },
-        { key: 'inlet', text: '바람이 나오는 곳', at: worldAnchor(1.9, TAXIS + 0.85, 0), side: 'left', kind: 'info', priority: 2, tone: 'shaft' },
-        { key: 'fan', text: '송풍기', at: worldAnchor(-1.85, TAXIS - 0.95, 0), side: 'right', kind: 'info', priority: 3, tone: 'shaft' }
+        { key: 'inlet', text: '바람이 나오는 곳', at: (o) => { this.tunnel!.inletPoint(o); return true; }, side: 'left', kind: 'info', priority: 2, tone: 'shaft' },
+        { key: 'fan', text: '송풍기', at: (o) => { this.tunnel!.fanPoint(o); return true; }, side: 'right', kind: 'info', priority: 2, tone: 'shaft' }
       );
       this.marks.forEach((m, i) => {
         specs.push({ key: `mark-${i}`, text: m.name, at: loc((o) => fz.markLocal(m.x, o)), side: 'below', kind: 'info', priority: 2, tone: 'power' });
@@ -1184,9 +1311,9 @@ export class AirRocket implements AppMode {
         const st = this.tab === 'build' ? this.stage : 0;
         specs.push({ key: 'nose', text: PART_NAME.nose, at: rk('nose'), side: 'above', priority: st === 4 ? 1 : 2, tone: 'power' });
         specs.push({ key: 'body', text: PART_NAME.body, at: rk('body'), side: 'above', priority: st === 2 || st === 3 ? 1 : 2, tone: 'shaft' });
-        specs.push({ key: 'fins', text: PART_NAME.fins, at: rk('fins'), side: 'above', priority: st === 5 ? 1 : 2, tone: 'control' });
+        specs.push({ key: 'fins', text: PART_NAME.fins, at: rk('fins'), side: 'above', priority: st === ST_FINS ? 1 : 2, tone: 'control' });
         if (this.design.clay > 0) specs.push({ key: 'clay', text: PART_NAME.clay, at: rk('clay'), side: 'below', priority: 3, tone: 'power' });
-        if (this.tab === 'design' || st === 6) {
+        if (this.tab === 'design' || st === ST_CG) {
           specs.push({ key: 'cg', text: PART_NAME.cg, at: rk('cg'), side: 'below', priority: 1, tone: 'accent' });
           specs.push({ key: 'cp', text: PART_NAME.cp, at: rk('cp'), side: 'below', priority: 1, tone: 'warn' });
           if (this.tab === 'design' && !this.whirlA) specs.push({ key: 'rule', text: `여유: 지름의 ${this.st.margin.toFixed(1)} 배`, at: rk('rule'), side: 'below', kind: 'info', priority: 2, tone: this.st.margin < 0 ? 'warn' : 'ok' });
@@ -1209,9 +1336,10 @@ export class AirRocket implements AppMode {
             tone: 'accent'
           });
         }
-        if (this.tab === 'build' && st === 7) {
+        if (this.tab === 'build' && (st === ST_LAUNCH || st === ST_POP)) {
           const L = this.benchLauncher!;
-          specs.push({ key: 'tube', text: PART_NAME.tube, at: (out) => { out.set(0.0, PIVOT_H, 0.03); L.root.localToWorld(out); return L.root.visible; }, side: 'below', priority: 1, tone: 'accent' });
+          specs.push({ key: 'tube', text: PART_NAME.tube, at: (out) => { out.set(0.0, PIVOT_H, 0.03); L.root.localToWorld(out); return L.root.visible; }, side: 'right', priority: 1, tone: 'accent' });
+          specs.push({ key: 'pump', text: '발 펌프(밟는 곳)', at: (out) => { L.pumpLocal(out); L.root.localToWorld(out); return L.root.visible; }, side: 'above', priority: 1, tone: 'power' });
         }
       }
     } else {
@@ -1229,6 +1357,7 @@ export class AirRocket implements AppMode {
         priority: 1,
         tone: 'accent'
       });
+      specs.push({ key: 'pump', text: '발 펌프', at: (out) => { L.pumpLocal(out); L.root.localToWorld(out); return true; }, side: 'above', priority: 2, tone: 'power' });
     }
     labels.set(specs);
   }
@@ -1241,6 +1370,12 @@ export class AirRocket implements AppMode {
     void t;
     const sdt = Math.min(dt, 1 / 20);
     this.field?.update(t);
+    if (this.pressT >= 0 && this.field) {
+      this.pressT += sdt;
+      const p = this.pressT;
+      this.field.launcher.press(p < 0.1 ? p / 0.1 : p < 0.35 ? 1 : Math.max(0, 1 - (p - 0.35) / 0.3));
+      if (p > 0.7) this.pressT = -1;
+    }
     if (this.flying) this.stepFlight(sdt);
     if (this.whirlA) this.animateWhirl(sdt);
     else this.animateBuild(sdt);
@@ -1332,11 +1467,15 @@ export class AirRocket implements AppMode {
     this.release = { a: pinned(this.design, { V: WIND_V[this.tWind], a0: this.tAlpha, T: RELEASE_T }), t: 0, pause: -1 };
     this.panel?.setTunnel(this.tAlpha, this.tWind, true);
     this.panel?.note('핀을 풀었어요 — 실제보다 5배 느리게 보여 줘요', 2400);
+    this.tunnelViewKey = 'x';
+    this.ctx?.sceneMgr.flyTo(this.tunnelView(), false);
   }
 
   private stopRelease(): void {
     if (!this.release) return;
     this.release = null;
+    this.tunnelViewKey = 'x';
+    if (this.sceneKind === 'tunnel') this.ctx?.sceneMgr.flyTo(this.tunnelView(), false);
     this.panel?.setTunnel(this.tAlpha, this.tWind, false);
     this.placeRocket();
   }
@@ -1398,14 +1537,26 @@ export class AirRocket implements AppMode {
     const sa = Math.sin(alpha);
     const tip = new THREE.Vector2(ca * this.st.cg * TS, TAXIS + sa * this.st.cg * TS);
     const tail = new THREE.Vector2(-ca * (this.st.total - this.st.cg) * TS, TAXIS - sa * (this.st.total - this.st.cg) * TS);
-    t.update(dt, tip, tail, (K_R + 0.1) * TS);
+    t.update(dt, tip, tail, (K_R + 0.15 + (this.design.finN > 0 ? this.design.finSpan * 0.35 : 0)) * TS);
+    // 기울기·놓아 보기에 따라 카메라를 부드럽게 다시 잡는다(조금 바뀔 때는 그대로)
+    this.tViewT += dt;
+    if (this.tViewT > 0.25) {
+      this.tViewT = 0;
+      const v = this.tunnelView();
+      const key = v.pos.map((x) => Math.round(x * 6)).join(',');
+      if (key !== this.tunnelViewKey) {
+        const first = this.tunnelViewKey === '';
+        this.tunnelViewKey = key;
+        if (!first) this.ctx?.sceneMgr.flyTo(v, false);
+      }
+    }
     this.tUiT += dt;
     if (this.tUiT > 0.1) {
       this.tUiT = 0;
       const tot = a.parts.reduce((m, p) => m + Math.abs(p.cn), 0) || 1;
       const sh = (key: AeroKey): number => (zero ? 0 : Math.abs(a.parts.find((p) => p.key === key)?.cn ?? 0) / tot);
       this.panel?.setTunnelView({ cp: cpT, cg: this.st.cg, d: this.st.d, share: { nose: sh('nose'), body: sh('body'), fins: sh('fins') }, text: this.tunnelText(a, alpha / D2R), zero });
-      if (this.release) this.panel?.setTunnel(alpha / D2R, this.tWind, true);
+      if (this.release) this.panel?.setTunnel(Math.atan2(Math.sin(alpha), Math.cos(alpha)) / D2R, this.tWind, true); // −180~180° 로 보여 준다
     }
   }
 

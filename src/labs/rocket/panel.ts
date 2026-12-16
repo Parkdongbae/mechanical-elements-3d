@@ -26,7 +26,8 @@ export interface TunnelView {
 export interface PanelHandlers {
   tab(k: TabKey): void;
   stage(i: number): void;
-  fitTest(f: Fit): void;
+  fitTest(f: Fit): void; // 뽁 시험: 조임 고르기(설계 값과 같은 값)
+  stomp(): void; // 뽁 시험: 펌프 살짝 밟기
   preset(k: Preset['key']): void;
   design(p: Partial<Design>): void;
   whirl(): void;
@@ -405,8 +406,8 @@ export class RocketPanel {
     const ctl = el('div', 'rk-group');
     ctl.append(
       this.slider('angle', '발사 각도', 10, 85, 1, (v) => `${v}°`, (v) => this.h.launch({ angle: v }), ['10°', '85°']),
-      this.seg<Pressure>('pressure', '발사 압력', (['low', 'mid', 'high'] as Pressure[]).map((p) => [p, PRESSURE_NAME[p]]), (v) => this.h.launch({ pressure: v })),
-      el('p', 'rk-small', '반 전체가 같은 압력으로 발사해요. 로켓 설계만 바꿔 비교해요.'),
+      this.seg<Pressure>('pressure', '밟는 세기', (['low', 'mid', 'high'] as Pressure[]).map((p) => [p, PRESSURE_NAME[p]]), (v) => this.h.launch({ pressure: v })),
+      el('p', 'rk-small', '발로 펌프를 밟는 세기예요. 반 전체가 같은 세기로 밟는다고 보고 로켓 설계만 바꿔 비교해요.'),
       this.slider('wind', '바람', -5, 5, 0.5, (v) => (v === 0 ? '없음' : v < 0 ? `맞바람 ${f1(-v)} m/s` : `뒷바람 ${f1(v)} m/s`), (v) => this.h.launch({ wind: v }), ['맞바람 5', '뒷바람 5'])
     );
     const row = el('div', 'rk-firerow');
@@ -485,8 +486,8 @@ export class RocketPanel {
       this.guide.append(el('span', 'rk-eyebrow', `${i} / ${STAGES.length} 단계`), el('h3', 'rk-gtitle', st.title));
       for (const p of st.body) this.guide.append(el('p', 'rk-body', p));
       this.guide.append(el('p', 'rk-mistake', st.mistake));
-      if (i === 3) this.buildFitTest();
-      if (i === 5) this.extra.append(this.topView(this.finN));
+      if (i === 5) this.buildFitTest();
+      if (i === 6) this.extra.append(this.topView(this.finN));
     } else {
       this.guide.append(el('h3', 'rk-gtitle', '에어로켓 만들기'), el('p', 'rk-body', '「1단계 시작」을 누르면 만드는 순서를 한 단계씩 볼 수 있어요.'));
     }
@@ -496,7 +497,8 @@ export class RocketPanel {
 
   private buildFitTest(): void {
     const box = el('div', 'rk-fit');
-    box.append(el('span', 'rk-field-l', '뽑아 보기'));
+    box.append(el('span', 'rk-field-l', '몸통 조임(설계 탭과 같은 값)'));
+    const row = el('div', 'rk-fit-row');
     const g = el('div', 'rk-seg');
     for (const f of ['tight', 'good', 'loose'] as Fit[]) {
       const b = el('button', 'rk-seg-b', FIT_NAME[f]);
@@ -507,16 +509,28 @@ export class RocketPanel {
     }
     this.fitOut = el('p', 'rk-fit-out');
     this.fitOut.setAttribute('aria-live', 'polite');
-    this.fitOut.textContent = '세 단추 중 하나를 눌러 보세요.';
-    box.append(g, this.fitOut);
+    this.fitOut.textContent = '조임을 고르고 「살짝 밟기」를 눌러 보세요.';
+    const st = el('button', 'rk-btn is-primary rk-stomp', '살짝 밟기');
+    st.type = 'button';
+    st.dataset.act = 'stomp';
+    st.addEventListener('click', () => this.h.stomp());
+    row.append(g, st);
+    box.append(row, this.fitOut);
     this.extra.append(box);
   }
 
+  /** 밟은 뒤 결과 글 */
   showFitTest(f: Fit): void {
     if (!this.fitOut) return;
     const t = FIT_TEST[f];
     this.fitOut.replaceChildren(el('strong', `rk-sound is-${f}`, t.sound), document.createTextNode(` ${t.text}`));
+    this.markFit(f);
+  }
+
+  /** 고른 조임 표시(밟기 전 결과 글은 지운다) */
+  markFit(f: Fit, clear = false): void {
     this.extra.querySelectorAll<HTMLButtonElement>('.rk-fit .rk-seg-b').forEach((b) => b.classList.toggle('is-on', b.dataset.v === f));
+    if (clear && this.fitOut) this.fitOut.textContent = `「${FIT_NAME[f]}」 로 감았어요. 「살짝 밟기」를 눌러 보세요.`;
   }
 
   /** 위에서 본 날개 배치(N 개면 360/N 도 간격) */
@@ -597,7 +611,8 @@ export class RocketPanel {
     this.setSeg('fit', d.fit);
     this.setSeg('finShape', d.finShape);
     this.setSeg('finMat', d.finMat);
-    if (this.stage === 5) {
+    if (this.stage === 5) this.markFit(d.fit);
+    if (this.stage === 6) {
       const old = this.extra.querySelector('.rk-top');
       if (old) old.replaceWith(this.topView(d.finN));
     }
