@@ -1,0 +1,99 @@
+{
+ "no": 100,
+ "steps": [
+  {
+   "img": "steps/100/step-01.webp",
+   "text": "꼬치를 잘라요(15 mm 1개, 25 mm 1개, 30 mm 1개). 15 mm 꼬치를 I9 구멍에 뒤에서 꼭 끼워요. 뒤로 2 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/100/step-02.webp",
+   "text": "크랭크를 I9 꼬치에 끼워요. 핀과 머리가 앞으로 와요. 얇은 고리(2 mm)를 끼워 크랭크에 꼭 밀어 붙여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크(판 + 한 몸 핀 + 머리, 머리 위에 손잡이 꼬치 구멍)",
+     "n": 1,
+     "icon": "steps/100/part-crank.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/100/step-03.webp",
+   "text": "지레의 큰 구멍을 핀 머리에 내려놓고 홈 쪽으로 밀어 핀이 홈 안에 들어가게 해요. 지레 뒤로 튀어나온 둥근 통의 구멍이 N10 구멍 위에 오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 지레(긴 홈 + 끝의 큰 구멍 + 꼬리 막대, 한 몸)",
+     "n": 1,
+     "icon": "steps/100/part-lever.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/100/step-04.webp",
+   "text": "25 mm 꼬치를 앞에서 둥근 통의 구멍에 넣어 N10 구멍에 꼭 끼워요. 뒤로 2 mm 나오게 하고, 앞에 얇은 고리를 끼워 지레에 밀어 붙여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/100/step-05.webp",
+   "text": "30 mm 꼬치(손잡이)를 핀 머리 위의 구멍에 꼭 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/100/step-06.webp",
+   "text": "손잡이를 잡고 크랭크를 반시계 방향으로 천천히 돌려요. 지레 꼬리 끝이 R8과 R9 구멍 사이에서 Q13 구멍 근처까지 천천히 올라가고 빨리 내려와요. 뒤판 구멍 줄을 기준으로 꼬리 끝을 따라가 봐요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/100/step-07.webp",
+   "text": "시계 방향으로도 돌려 봐요. 이번에는 꼬리 끝이 빨리 올라가고 천천히 내려와요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

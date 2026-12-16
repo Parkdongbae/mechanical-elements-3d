@@ -1,0 +1,119 @@
+{
+ "no": 99,
+ "steps": [
+  {
+   "img": "steps/099/step-01.webp",
+   "text": "무대는 세워서 써요. 뒤판이 앞을 보고 바닥판이 아래에 깔려 있어요. 꼬치를 표대로 잘라요: 40 mm 2개, 30 mm 1개예요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/099/step-02.webp",
+   "text": "40 mm 꼬치를 뒤에서 K11 구멍에 꼭 끼워요. 앞으로 32 mm 나와요. 얇은 고리 1개를 꼬치에 끼워 뒤판까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/099/step-03.webp",
+   "text": "나선 홈 원판을 홈이 앞으로 오게 꼬치에 끼워 고리까지 밀어요. 원판이 가볍게 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "나선 홈 원판(원판 + 나선 홈 + 축 기둥 + 육각, 한 몸)",
+     "n": 1,
+     "icon": "steps/099/part-disk.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/099/step-04.webp",
+   "text": "30 mm 꼬치를 뒤에서 K5 구멍에 꼭 끼워요. 원판 바로 아래이고, 앞으로 22 mm 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/099/step-05.webp",
+   "text": "따름쇠를 앞에서 씌워요. 위쪽 긴 구멍은 가운데 기둥에, 막대의 긴 홈은 K5 꼬치에 끼우고 핀을 기둥 아래 홈에 넣어요. 핀이 안 맞으면 원판을 조금 돌려요. K5 꼬치 끝에 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "따름쇠(핀 + 긴 구멍 틀 + 긴 홈 난 막대, 한 몸)",
+     "n": 1,
+     "icon": "steps/099/part-follower.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/099/step-06.webp",
+   "text": "크랭크(손잡이를 단 짧은 팔)의 육각 구멍을 기둥 끝 육각에 끼워요. 크랭크가 따름쇠 앞을 덮어 핀이 빠지지 않아요. 꼬치 앞끝에 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크(육각 구멍 + 손잡이 구멍)",
+     "n": 1,
+     "icon": "steps/099/part-crank.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/099/step-07.webp",
+   "text": "40 mm 꼬치를 크랭크 끝의 작은 구멍에 8 mm 끝까지 꽂아요. 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/099/step-08.webp",
+   "text": "손잡이를 시계 반대 방향으로 돌리면 한 바퀴에 막대가 8 mm 내려가요. 4바퀴쯤에서 홈 끝에 닿아 멈추면 거꾸로 돌려 되돌려요. 방향을 바꾸면 처음 27도쯤은 핀이 홈 틈을 건너느라 막대가 서 있어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
