@@ -11,7 +11,7 @@ import { ICON } from './icons';
 
 export interface HomeCallbacks {
   onOpenMission: (id: string) => void;
-  onOpenMode: (mode: 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'mm' | 'md' | 'musk' | 'chung') => void;
+  onOpenMode: (mode: 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'lab/rocket' | 'mm' | 'md' | 'musk' | 'chung') => void;
   onOpenSettings: () => void;
   onToggleTheme: () => void;
 }
@@ -200,6 +200,10 @@ export class HomeScreen {
             <button type="button" class="mode-card lab-card" data-mode="lab/auto">
               <span class="mode-icon" style="background:color-mix(in srgb, var(--cat-power) 16%, transparent);color:var(--cat-power)">${ICON.auto}</span>
               <span class="mode-text"><strong>자율주행 0~5단계</strong><small>단계를 바꿔 가며 운전대·속도·감시·비상 대응을 누가 맡는지 직접 운전해 보기</small></span>
+            </button>
+            <button type="button" class="mode-card lab-card" data-mode="lab/rocket">
+              <span class="mode-icon" style="background:color-mix(in srgb, var(--cat-joining) 16%, transparent);color:var(--cat-joining)">${ICON.rocket}</span>
+              <span class="mode-text"><strong>에어로켓 설계·발사</strong><small>몸통·머리·날개를 바꿔 보고, 무게중심과 공력중심을 맞춰 멀리 날리기</small></span>
             </button>
           </div>
         </section>
