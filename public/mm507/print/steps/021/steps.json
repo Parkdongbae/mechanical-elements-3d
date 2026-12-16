@@ -1,0 +1,142 @@
+{
+ "no": 21,
+ "steps": [
+  {
+   "img": "steps/021/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 도르래와 두레박이 보이는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/021/step-02.webp",
+   "text": "고정 도르래 축부터 만들어요. K14 구멍에 35 mm 꼬치를 뒤에서 꼭 끼워요. 두꺼운 고리(4 mm) 3개와 얇은 고리(2 mm) 1개를 뒤판 앞면까지 붙여 차곡차곡 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 3,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/021/step-03.webp",
+   "text": "고정 도르래를 꼬치에 끼우고, 꼬치 끝에 얇은 고리(2 mm) 1개를 밀어 넣어요. 고리와 도르래 사이를 0.5 mm 씩 띄워 도르래가 잘 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "고정 도르래(큰 것, Ø28.9)",
+     "n": 1,
+     "icon": "steps/021/part-sheave-fixed.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/021/step-04.webp",
+   "text": "움직도르래는 손에 들고 만들어요. 틀의 두 판 사이에 움직도르래를 넣고 25 mm 꼬치를 꽂아요. 그림처럼 뒤판 구멍에 꽂지 않고 끈에 매달려 있게 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "움직도르래 틀(ㄇ자)",
+     "n": 1,
+     "icon": "steps/021/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "움직도르래(작은 것, Ø24.9)",
+     "n": 1,
+     "icon": "steps/021/part-sheave-move.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/021/step-05.webp",
+   "text": "두레박에 100원 동전 8개를 눕혀 넣어요. 손잡이 가로 막대 밑 틈으로 밀어 넣으면 바닥에 깔려요. 두레박은 바닥판 위에 놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "두레박(동전 통 + ㅠ 손잡이, 줄 구멍 둘)",
+     "n": 1,
+     "icon": "steps/021/part-bucket.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 8,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/021/step-06.webp",
+   "text": "끈 1(30 cm)로 두레박 오른쪽 구멍과 움직도르래 틀 윗 구멍을 이어요. 두레박에서 올라가 고정 도르래 위를 넘어 내려와요. 틀 구멍에는 위에서 아래로 꿰어 아래쪽에서 매듭지어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 1 (30 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/021/step-07.webp",
+   "text": "끈 2(25 cm)로 두레박 왼쪽 구멍과 당김 손잡이를 이어요. 두레박에서 올라가 움직도르래 위를 넘어 내려와 손잡이 윗 막대에 매요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 2 (25 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "당김 손잡이",
+     "n": 1,
+     "icon": "steps/021/part-handle.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/021/step-08.webp",
+   "text": "손잡이를 54 mm 아래로 천천히 당겨 봐요. 두레박은 18 mm 올라오고 움직도르래는 18 mm 내려와요. 힘은 3분의 1, 당기는 거리는 3배예요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
