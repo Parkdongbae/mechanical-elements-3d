@@ -1,0 +1,104 @@
+{
+ "no": 38,
+ "steps": [
+  {
+   "img": "steps/038/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 25 mm 2개, 30 mm 1개, 20 mm 1개로 잘라요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/038/step-02.webp",
+   "text": "받침판을 기둥이 앞으로 오게 뒤판에 대고, 기둥 구멍을 H8·N8 구멍에 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(기둥 2개 달림)",
+     "n": 1,
+     "icon": "steps/038/part-plate.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/038/step-03.webp",
+   "text": "25 mm 꼬치를 앞에서 두 기둥 구멍에 꽂아 뒤판까지 밀어요. 꼬치 뒤끝이 뒤판 뒷면과 같아지면 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/038/step-04.webp",
+   "text": "구동 기어(손잡이 구멍이 있는 것)를 구멍이 앞으로 오게 H8 기둥에 끼워요. 긴 부채꼴이 오른쪽을 보게 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "구동 기어(왼쪽, 손잡이 구멍 달림)",
+     "n": 1,
+     "icon": "steps/038/part-gear-drive.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/038/step-05.webp",
+   "text": "피동 기어를 N8 기둥에 끼워요. 짧은 이가 있는 오목한 곳이 긴 부채꼴을 감싸게 놓고, 이가 맞물리게 살짝 돌려 가며 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피동 기어(오른쪽, 표시 구멍 달림)",
+     "n": 1,
+     "icon": "steps/038/part-gear-driven.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/038/step-06.webp",
+   "text": "누름 와셔를 두 꼬치에 하나씩 끼워 기둥 끝에 닿을 때까지 밀어요. 기어가 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "누름 와셔(Ø18)",
+     "n": 2,
+     "icon": "steps/038/part-washer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/038/step-07.webp",
+   "text": "30 mm 꼬치를 구동 기어 손잡이 구멍에, 20 mm 꼬치를 피동 기어 표시 구멍에 앞에서 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/038/step-08.webp",
+   "text": "손잡이를 같은 빠르기로 천천히 돌려요. 표시 꼬치가 일정하게 돌다가 잠깐 3배 빨라지고, 잠깐 1/3 로 느려져요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

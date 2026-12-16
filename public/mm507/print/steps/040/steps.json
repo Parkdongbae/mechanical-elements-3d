@@ -1,0 +1,92 @@
+{
+ "no": 40,
+ "steps": [
+  {
+   "img": "steps/040/step-01.webp",
+   "text": "무대는 세워서 써요. 뒤판이 앞을 보고 바닥판이 아래에 깔려 있어요. 꼬치를 표대로 잘라요: 40 mm, 35 mm, 30 mm 각각 1개예요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/040/step-02.webp",
+   "text": "K10 구멍에 40 mm 꼬치를, K5 구멍에 35 mm 꼬치를 뒤에서 꽂아요. 뒤끝이 뒤판 뒷면에서 2 mm 쯤 나오게 꾹 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/040/step-03.webp",
+   "text": "아래 기어를 K5 꼬치에 끼워요. 뒤판에 닿을 때까지 밀어요. 가볍게 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 기어(24이, 반대로 비틀린 V자 이)",
+     "n": 1,
+     "icon": "steps/040/part-gear-bottom.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/040/step-04.webp",
+   "text": "위 기어를 K10 꼬치에 끼워요. 두 기어의 이가 맞물리게 살짝 돌려 가며 밀어요. 팔이 앞으로 와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 기어(24이, V자 이) + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/040/part-gear-top.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/040/step-05.webp",
+   "text": "두 꼬치 앞에 얇은 고리(2 mm)를 1개씩 밀어 넣어요. 기어와 0.5 mm 띄워 기어가 가볍게 돌게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/040/step-06.webp",
+   "text": "30 mm 꼬치를 위 기어 팔 끝 구멍에 앞에서 꽂아 손잡이로 써요. 뒤끝이 기어 앞면에 닿게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/040/step-07.webp",
+   "text": "손잡이를 잡고 위 기어를 돌려요. 아래 기어가 같은 빠르기로 반대로 돌아요. 이가 V자라서 옆으로 밀리지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
