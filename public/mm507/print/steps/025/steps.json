@@ -1,0 +1,105 @@
+{
+ "no": 25,
+ "steps": [
+  {
+   "img": "steps/025/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 30 mm 2개, 25 mm 1개, 15 mm 1개. 이번에는 원뿔 모양 기어 두 개가 직각으로 맞물려요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/025/step-02.webp",
+   "text": "받침의 넓은 판을 뒤판 앞면에 대고 판 구멍을 L6·L9 에 맞춰요. 25 mm 꼬치를 뒤에서 L9 구멍으로 밀어 받침 팔 속까지 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(뒤판에 붙는 판 + 앞으로 뻗은 팔, 한 몸)",
+     "n": 1,
+     "icon": "steps/025/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/025/step-03.webp",
+   "text": "30 mm 꼬치를 뒤에서 L6 구멍으로 밀어 받침 판을 지나게 해요. 뒤끝은 뒤판 뒷면과 같게 해요. 기어 B 의 축이 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/025/step-04.webp",
+   "text": "기어 B 를 이가 앞을 보게 L6 꼬치에 끼워 판의 돋을 고리에 닿게 해요. 앞에서 2 mm 고리를 끼워 종이 한 장만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 베벨기어 B(이 20개, 가운데 꼬치 구멍)",
+     "n": 1,
+     "icon": "steps/025/part-gear-b.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/025/step-05.webp",
+   "text": "도는 몸(기어 A·굴대·손잡이 한 몸)을 기어 A 는 받침 팔 아래, 손잡이는 팔 위로 오게 들고 앞에서 뒤로 밀어 굴대를 팔 홈 끝까지 넣어요. 기어 A 의 이가 B 의 이 사이로 들어가요. 손잡이가 팔 윗면에 얹혀 높이가 맞아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 베벨기어 A(이 20개) + 굴대 + 손잡이(한 몸, 「도는 몸」)",
+     "n": 1,
+     "icon": "steps/025/part-rotor.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/025/step-06.webp",
+   "text": "15 mm 꼬치를 받침 팔 옆의 가로 구멍에 끝까지 밀어 홈 앞을 막아요. 30 mm 꼬치는 손잡이 끝 구멍에 위에서 바닥까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/025/step-07.webp",
+   "text": "손잡이를 위에서 보아 반시계로 돌려요. 기어 B 가 앞에서 보아 반시계로 돌아요. 이 하나씩에 점을 찍어 A 한 바퀴에 B 가 몇 바퀴 도는지 세어 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

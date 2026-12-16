@@ -1,0 +1,111 @@
+{
+ "no": 26,
+ "steps": [
+  {
+   "img": "steps/026/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 20 mm 1개, 15 mm 4개, 30 mm 1개. 크라운은 뒤판 앞에서, 피니언은 그 위에서 세로 축으로 돌아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/026/step-02.webp",
+   "text": "K6 구멍에 20 mm 꼬치를 뒤에서 꽂아 뒤끝을 뒤판 뒷면과 같게 해요. 2 mm 고리를 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/026/step-03.webp",
+   "text": "크라운 기어를 이가 앞을 보게 꼬치에 끼워 뒤 고리에 닿게 해요. 허브 앞에서 0.5 mm 띄워 2 mm 고리를 끼워요. 크라운이 가볍게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크라운 기어(24이, 앞면에 이가 선 바퀴, 지름 69 mm)",
+     "n": 1,
+     "icon": "steps/026/part-crown.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/026/step-04.webp",
+   "text": "받침을 손에 들고 피니언 굴대를 아래에서 아래 팔 구멍, 위 팔 구멍 순서로 끝까지 밀어 넣어요. (그림은 끼운 뒤 놓일 자리예요.)",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피니언 받침(뒤판에 붙는 판 + 두 팔)",
+     "n": 1,
+     "icon": "steps/026/part-bracket.webp"
+    },
+    {
+     "kind": "print",
+     "label": "피니언(20이 평기어) + 굴대(한 몸)",
+     "n": 1,
+     "icon": "steps/026/part-pinion.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/026/step-05.webp",
+   "text": "손잡이 가운데 구멍을 굴대 끝 평평한 면에 맞춰 피니언을 아래에서 받친 채 눌러 끼워요. 손잡이 끝 구멍에 30 mm 꼬치를 위에서 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이(크랭크)",
+     "n": 1,
+     "icon": "steps/026/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/026/step-06.webp",
+   "text": "받침을 앞에서 뒤판까지 밀어 피니언 이를 크라운 윗부분 이 사이에 넣어요. 판 구멍을 J11·L11·J12·L12 에 맞추고 15 mm 꼬치 못 4개를 앞에서 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/026/step-07.webp",
+   "text": "손잡이 꼬치를 잡고 위에서 보아 시계 반대 방향으로 돌려요. 크라운이 앞에서 보아 시계 반대 방향으로 돌아요. 피니언 6바퀴에 크라운 5바퀴예요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "no": 28,
+ "steps": [
+  {
+   "img": "steps/028/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 이번에는 뒤판이 아니라 바닥판 앞쪽 구멍을 써요. 원판을 수평으로 놓고 그 위에 바퀴를 얹을 거예요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/028/step-02.webp",
+   "text": "바닥판의 바닥 K3 구멍에 45 mm 꼬치를 위에서 끝까지 꽂아 세워요. 그 위에서 2 mm 고리를 바닥판까지 밀어 내려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/028/step-03.webp",
+   "text": "원판의 밑 돌기 구멍에 30 mm 손잡이 꼬치를 바닥까지 꼭 끼워요. 원판의 허브 구멍을 세워 둔 꼬치에 끼워 고리 위에 내려놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원판 + 허브 + 손잡이 돌기(한 몸, 지름 56 mm)",
+     "n": 1,
+     "icon": "steps/028/part-disc.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/028/step-04.webp",
+   "text": "기둥 둘을 바닥 G2·바닥 G4 와 바닥 O2·바닥 O4 구멍에 대요. 구멍마다 15 mm 꼬치를 눌러 끼워 고정해요. 홈이 서로 마주 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "꼬치 받침 기둥(위에 홈)",
+     "n": 2,
+     "icon": "steps/028/part-pillar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/028/step-05.webp",
+   "text": "가는 고무줄을 바퀴 가운데 홈에 감아요. 바퀴를 95 mm 꼬치에 끼워(허브가 오른쪽) 꼬치 양 끝을 기둥 홈에 내려놓아요. 바퀴가 원판 위에 얹혀요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바퀴(고무줄 홈 + 허브, 지름 19 mm)",
+     "n": 1,
+     "icon": "steps/028/part-wheel.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "가는 고무줄(타이어, 둘레 40~50 mm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "skewer",
+     "label": "95 mm 꼬치",
+     "n": 1,
+     "len": 95,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/028/step-06.webp",
+   "text": "꼬치 양 끝 바깥에 2 mm 고리를 기둥 바깥 면까지 밀어 넣어 꼬치가 옆으로 빠지지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/028/step-07.webp",
+   "text": "손잡이 꼬치를 잡고 위에서 볼 때 시계 반대 방향으로 돌려요. 바퀴를 꼬치 위에서 밀어 원판의 줄에 맞추면 바퀴 빠르기가 달라져요. 가운데 위에서는 멈추고 반대쪽에서는 거꾸로 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

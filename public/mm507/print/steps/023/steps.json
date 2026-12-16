@@ -1,0 +1,235 @@
+{
+ "no": 23,
+ "steps": [
+  {
+   "img": "steps/023/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 풀리와 고무줄이 보이는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/023/step-02.webp",
+   "text": "A 뒤 받침판: 판 뒷면에서 45 mm 꼬치를 긴 홈에 끼우고 뒤끝 가까이에 2 mm 고리를 눌러 끼워요. L6·L15 에 꽂은 50 mm 긴 꼬치에 판을 걸어요. 앞 받침판은 풀리를 끼운 뒤에 달아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 2,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "A 뒤 받침판(위아래로 긴 홈 + 발 둘)",
+     "n": 1,
+     "icon": "steps/023/part-plate-a.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/023/step-03.webp",
+   "text": "P 받침판도 똑같이 해요. 홈에 40 mm 꼬치와 2 mm 고리를 끼우고, O2·O7 의 20 mm 꼬치에 걸어 2 mm 고리 2개로 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "P 받침판(위아래로 긴 홈 + 발 둘)",
+     "n": 1,
+     "icon": "steps/023/part-plate-p.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/023/step-04.webp",
+   "text": "고정 축 셋: E9 에 45 mm, N15·S15 에 40 mm 꼬치를 뒤에서 꼭 끼워요. 스페이서(16 mm 통)를 하나씩 뒤판 앞면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 2,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "스페이서(속 빈 통 16 mm)",
+     "n": 3,
+     "icon": "steps/023/part-spacer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/023/step-05.webp",
+   "text": "A 축에는 뒤쪽 풀리 A, 걸이(눈이 위로), 앞쪽 풀리 A, 2 mm 고리를 차례로 끼워요. 걸이만 꼬치에 꼭 끼고 풀리 둘은 헐겁게 돌아요. P 축에는 4 mm 고리 2개, 풀리 P, 2 mm 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "장력 풀리 A(같은 모양 2장)",
+     "n": 2,
+     "icon": "steps/023/part-pulley-a.webp"
+    },
+    {
+     "kind": "print",
+     "label": "A 걸이(줄 매는 눈이 달린 판)",
+     "n": 1,
+     "icon": "steps/023/part-yoke.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "움직이는 풀리 P",
+     "n": 1,
+     "icon": "steps/023/part-pulley-p.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/023/step-06.webp",
+   "text": "A 앞 받침판을 끼워요. 긴 다리 구멍 둘을 L6·L15 의 긴 꼬치 끝에, 홈을 A 꼬치의 앞 끝에 맞춰 뒤 받침판에 닿을 때까지 밀고, 앞에서 2 mm 고리를 1개씩 눌러 끼워요. 이제 A 꼬치가 앞뒤 두 판의 홈에서 잡혀서 옆으로 끌려도 기울지 않고 위아래로 잘 미끄러져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "A 앞 받침판(위아래로 긴 홈 + 긴 다리 둘)",
+     "n": 1,
+     "icon": "steps/023/part-plate-a-front.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/023/step-07.webp",
+   "text": "D 풀리는 팔이 앞으로 오게 끼우고 2 mm 고리로 막아요. 팔 끝 구멍에 25 mm 손잡이 꼬치를 꽂아요. 안내 풀리 B 둘도 끼우고 2 mm 고리로 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "구동 풀리 D + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/023/part-pulley-d.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안내 풀리 B(줄용, 2개)",
+     "n": 2,
+     "icon": "steps/023/part-pulley-b.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/023/step-08.webp",
+   "text": "추 바구니를 놓고 100원 동전 7개를 가로 막대 밑 틈으로 눕혀 넣어요. 그다음 고무줄을 D 위쪽 → A 뒤쪽 풀리 위 → P 오른쪽 위 → P 한 바퀴 → A 앞쪽 풀리 → D 아래로 걸어요. 끈은 A 걸이 눈에서 위로 B1, B2 를 넘어 바구니 줄 구멍에 매요(눈구멍과 바구니 구멍 사이 약 18 cm).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추 바구니 C(동전을 담는 통 + ㅠ 손잡이)",
+     "n": 1,
+     "icon": "steps/023/part-basket.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전 7개(쌓아서)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "둥근 고무줄(둘레 약 40 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 면실) 30 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/023/step-09.webp",
+   "text": "D 손잡이를 돌리면서 P 의 꼬치 끝을 위아래로 밀어 봐요. A 가 따라 오르내리고 추는 반대로 움직여요. 고무줄은 늘 팽팽해요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
