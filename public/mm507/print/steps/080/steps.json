@@ -1,0 +1,152 @@
+{
+ "no": 80,
+ "steps": [
+  {
+   "img": "steps/080/step-01.webp",
+   "text": "꼬치를 표대로 잘라요(30 mm 4개, 40 mm 2개, 20 mm 2개). 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/080/step-02.webp",
+   "text": "K11 구멍에 30 mm 꼬치를 꼭 끼워 앞으로 24 mm 나오게 하고 얇은 고리 1개를 뒤판까지 밀어요. K6 에도 30 mm 꼬치를 꽂고 두꺼운 고리 3개를 넣어요. I9·M9 에는 20 mm 멈춤 꼬치를 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 3,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/080/step-03.webp",
+   "text": "레버의 핀 구멍 2곳에 30 mm 꼬치를, 손잡이 돋을 2곳에 40 mm 꼬치를 꽂아요. 레버를 돋을이 앞으로 오게 K11 꼬치에 끼우고 레버 앞에 얇은 고리 1개를 끼워요. 아래 턱이 I9·M9 꼬치 사이에 와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "흔들 레버(핀 돋을 2개 + 손잡이 돋을 2개)",
+     "n": 1,
+     "icon": "steps/080/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 2,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/080/step-04.webp",
+   "text": "홈 랙 막대를 넓은 머리가 위로 오게 들고, 가운데 홈을 K11 과 K6 꼬치에 함께 끼워 고리에 닿게 밀어요. 홈 위 끝이 K11 꼬치에 얹혀요. 두 꼬치 끝에 얇은 고리를 1개씩 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 랙 막대(톱니 + 가운데 긴 홈)",
+     "n": 1,
+     "icon": "steps/080/part-rack.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/080/step-05.webp",
+   "text": "왼쪽 핀 폴(코가 오른쪽 아래)을 레버 왼쪽 핀에 끼워 돋을까지 밀어요. 폴이 막대 앞을 비스듬히 지나고, 갈고리 코가 막대 오른쪽 톱니 사이로 들어가요. 핀 끝에 얇은 고리 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 핀 폴(오른쪽 톱니에 걸림)",
+     "n": 1,
+     "icon": "steps/080/part-pawl-left.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/080/step-06.webp",
+   "text": "오른쪽 핀 폴을 레버 오른쪽 핀에 끼워요. 왼쪽 핀 폴 앞을 엇갈려 지나 갈고리 코가 막대 왼쪽 톱니 사이로 들어가요. 핀 끝에 얇은 고리 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른쪽 핀 폴(왼쪽 톱니에 걸림)",
+     "n": 1,
+     "icon": "steps/080/part-pawl-right.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/080/step-07.webp",
+   "text": "손잡이를 잡고 레버를 멈춤 꼬치에 닿을 때까지 천천히 흔들어요. 한 번 왕복할 때마다 막대가 톱니 4개(20 mm)씩 올라가요. 손을 놓으면 막대가 조금 내려앉다가 두 갈고리가 받쳐 멈춰요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/080/step-08.webp",
+   "text": "다시 내릴 때는 막대를 손으로 4 mm 쯤 들고, 두 갈고리 코를 엄지와 검지로 바깥으로 벌려 잡은 채 막대를 내려요. 홈 위 끝이 K11 꼬치에 얹히면 폴을 놓아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
