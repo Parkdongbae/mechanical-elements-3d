@@ -1,0 +1,125 @@
+{
+ "no": 97,
+ "steps": [
+  {
+   "img": "steps/097/step-01.webp",
+   "text": "무대는 세워서 써요. 뒤판이 앞을 보고 바닥판이 아래에 깔려 있어요. 꼬치를 표대로 잘라요: 40 mm 1개, 30 mm 2개, 35 mm 1개예요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/097/step-02.webp",
+   "text": "40 mm 꼬치를 뒤에서 G8 구멍에 꼭 끼워요. 앞으로 32.0 mm 나오고 뒤로 2 mm 남아요. 얇은 고리 1개를 뒤판에 닿게 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/097/step-03.webp",
+   "text": "캠을 홈이 앞을 보게 꼬치에 끼워요. 가운데에 기둥이 앞으로 솟아 있어요. 캠이 가볍게 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈이 파인 하트 캠(가운데 기둥·육각 돌기 한 몸)",
+     "n": 1,
+     "icon": "steps/097/part-disc.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/097/step-04.webp",
+   "text": "안내 받침을 막대 오른쪽 끝에 끼운 채, 막대의 긴 구멍을 캠 기둥에 씌우며 내려놓아요. 핀이 홈 속으로 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "핀 달린 가로 막대(긴 구멍 머리 + 핀)",
+     "n": 1,
+     "icon": "steps/097/part-bar.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안내 받침",
+     "n": 1,
+     "icon": "steps/097/part-guide.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/097/step-05.webp",
+   "text": "30 mm 꼬치 둘을 안내 받침의 구멍에 앞에서 끼워 O6, O10 뒤판 구멍까지 밀고, 끝마다 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/097/step-06.webp",
+   "text": "팔의 육각 구멍을 캠 기둥 위의 육각 돌기에 맞춰 끼워요. 팔이 막대보다 앞에 놓여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 팔(크랭크)",
+     "n": 1,
+     "icon": "steps/097/part-arm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/097/step-07.webp",
+   "text": "꼬치 앞끝에 얇은 고리 1개를 끼워 팔이 빠지지 않게 해요. 이어서 35 mm 꼬치를 팔 끝의 작은 구멍에 8 mm 끝까지 꽂아요. 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/097/step-08.webp",
+   "text": "손잡이를 잡고 천천히 돌려요. 핀이 홈을 따라가며 막대가 오가요. 반대 방향으로도 돌려 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

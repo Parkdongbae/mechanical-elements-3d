@@ -1,0 +1,118 @@
+{
+ "no": 94,
+ "steps": [
+  {
+   "img": "steps/094/step-01.webp",
+   "text": "무대는 세워서 써요. 꼬치를 55 mm, 50 mm, 25 mm 하나씩 잘라요. K8 구멍에 55 mm 꼬치를 뒤에서 꽂고, 뒤끝이 뒤판 뒷면에서 2 mm 쯤 나오게 꾹 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 1,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/094/step-02.webp",
+   "text": "K8 꼬치에 두꺼운 고리(4 mm)를 뒤판에 닿게 밀어 넣어요. 나선 홈 판을 홈과 굴대가 앞을 보게 꼬치에 끼워 고리에 닿게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "나선 홈 판(뒤): 나선 홈 + 잠금 구멍 12 + 굴대(앞쪽은 육각), 한 몸",
+     "n": 1,
+     "icon": "steps/094/part-spiral.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/094/step-03.webp",
+   "text": "크랭크 핀의 가는 꼬리를 나선 홈의 바깥쪽 바퀴(왼쪽 아래)에 넣어요. 테가 판 앞면에 얹혀요. 떨어지지 않게 손가락으로 살짝 받쳐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크 핀(꼬리·테·몸통)",
+     "n": 1,
+     "icon": "steps/094/part-pin.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/094/step-04.webp",
+   "text": "방사 홈 판을 평평한 면이 앞을 보게 들고, 핀 몸통이 방사 홈 하나를 지나게 맞춰 굴대에 끼워요. 굴대 앞쪽 육각도 가운데 구멍을 지나가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "방사 홈 판(앞): 방사 홈 6 + 창 6 + 손잡이 돋을 + 뒤 가장자리 돋을 테, 한 몸",
+     "n": 1,
+     "icon": "steps/094/part-slot.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/094/step-05.webp",
+   "text": "돌리개의 육각 구멍을 굴대 육각에 맞춰 끼우고(평평한 면이 앞), 앞에 얇은 고리(2 mm) 1개를 끼워요. 팔 끝 구멍에 25 mm 돌리개 꼬치를 막힐 때까지 꽂아요. 돌리개가 방사 홈 판을 막아 앞으로 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "돌리개: 육각 구멍 허브 + 팔 + 꼬치 구멍, 한 몸",
+     "n": 1,
+     "icon": "steps/094/part-knob.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/094/step-06.webp",
+   "text": "방사 홈 판의 손잡이 구멍에 50 mm 손잡이 꼬치를 꽂아요. 나선 홈 판을 살짝 돌려 가며 밀면 꼬치가 잠금 구멍에 쑥 들어가요. 이제 두 판이 잠겼어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/094/step-07.webp",
+   "text": "손잡이로 돌려요. 두 판과 핀, 돌리개가 함께 돌고, 핀이 큰 원을 그려요. 거꾸로 돌려도 똑같이 돌아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/094/step-08.webp",
+   "text": "반지름 바꾸기: 손잡이를 4 mm 쯤 당겨 잠금을 풀어요(뽑지는 않아요). 손잡이를 붙잡은 채 돌리개 꼬치를 잡고 시계 방향으로 돌리면 핀이 방사 홈을 따라 안쪽으로 와요. 다시 손잡이를 밀어 넣어 잠그고 돌리면 핀이 작은 원을 그려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

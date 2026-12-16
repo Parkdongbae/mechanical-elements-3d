@@ -1,0 +1,119 @@
+{
+ "no": 92,
+ "steps": [
+  {
+   "img": "steps/092/step-01.webp",
+   "text": "무대를 똑바로 세워요. 꼬치 4개를 표대로 잘라 끝을 사포로 다듬어요(20 mm 1개, 15 mm 2개, 50 mm 1개).",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/092/step-02.webp",
+   "text": "20 mm 꼬치를 C8 에, 15 mm 꼬치를 M8·Q8 구멍에 앞쪽에서 꼭 끼워요. 뒤끝을 뒤판 뒷면과 나란하게 맞춰요(앞으로 C8 는 14 mm, 나머지는 9 mm 나와요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/092/step-03.webp",
+   "text": "크랭크 바퀴를 C8 꼬치에 끼워요. 가운데 허브(꼬치를 길게 감싸는 통)와 높은 돋을(손잡이 꼬치 구멍)이 앞쪽이에요. 얇은 고리(2 mm)를 꼬치 끝에 끼워 바퀴를 막아 줘요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크 바퀴(살 6개 + 꼬치를 길게 감싸는 허브 + 손잡이 꼬치를 꽂는 돋을, 한 몸)",
+     "n": 1,
+     "icon": "steps/092/part-wheel.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/092/step-04.webp",
+   "text": "미끄럼 블록의 긴 홈을 M8·Q8 꼬치에 끼워요. 핀이 달린 쪽이 왼쪽이에요. 얇은 고리(2 mm) 2개를 꼬치 끝에 끼워 블록을 막아 줘요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "미끄럼 블록(긴 홈 + 한 몸 핀)",
+     "n": 1,
+     "icon": "steps/092/part-block.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/092/step-05.webp",
+   "text": "연결봉의 눈 하나를 블록 핀에 끼우고, 다른 눈은 바퀴의 높은 돋을 위에 얹어요. 얇은 고리(2 mm)를 블록 핀 끝에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결봉(양 끝에 눈)",
+     "n": 1,
+     "icon": "steps/092/part-rod.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/092/step-06.webp",
+   "text": "50 mm 손잡이 꼬치를 연결봉의 눈을 지나 바퀴 돋을 구멍에 바닥에 닿을 때까지 꽂아요. 얇은 고리(2 mm)를 연결봉 위에 끼워요. 종이 한 장 틈은 남겨요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/092/step-07.webp",
+   "text": "손잡이를 돌려 봐요. 바퀴가 한 바퀴 돌 때 블록이 한 번 오갔다 와요. 반대로도 돌려 봐요. 블록을 손으로 밀어서는 맨 끝(사점)에서 바퀴를 못 넘겨요. 그럴 땐 손잡이를 돌려 넘겨요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
