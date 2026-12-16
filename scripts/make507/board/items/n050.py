@@ -393,15 +393,29 @@ def movers(phi_deg):
 ONE_BODY = {("bodyIn", "knob")}     # 손잡이 꼬치는 손잡이에 꼭 끼워 한 몸(겹침 0 이지만 짝 표시)
 
 
+def _nm(k):
+    """검사 글에 쓰는 부품 이름"""
+    fixed = dict(board="뒤판", base="바닥판", blkIn="왼쪽 받침", blkOut="오른쪽 받침", cpIn="왼쪽 가로 꼬치", cpOut="오른쪽 가로 꼬치",
+                 bodyIn="입력 도는 몸", bodyOut="출력 도는 몸", knob="손잡이 꼬치", frame="8자 틀", crossIn="왼쪽 십자", crossOut="오른쪽 십자",
+                 pinIn="왼쪽 요크 쪽 핀", pinOut="오른쪽 요크 쪽 핀")
+    if k in fixed:
+        return fixed[k]
+    if k.startswith("stub"):
+        return "틀 쪽 핀"
+    if k.startswith("sk"):
+        return f"{k[2:]} 꼬치"
+    return k
+
+
 # ═════════════════ 목록 ═════════════════
 PARTS = [
     dict(file="050-input.stl", label="입력 도는 몸(요크 + 굴대 + 손잡이, 한 몸)", count=1, make=lambda: yoke_print("in"),
          pose="손잡이 바깥 면을 바닥에 놓고 굴대가 위로 서게, 맨 위에 요크 두 가지가 오게 뽑아요. 요크 두 가지를 잇는 판(가로대) 아래는 45° 비탈, 요크 눈 구멍은 위가 좁아지는 모양이라 서포트 없이 뽑혀요"),
     dict(file="050-output.stl", label="출력 도는 몸(요크 + 굴대 + 바늘, 한 몸)", count=1, make=lambda: yoke_print("out"),
          pose="바늘 바깥 면을 바닥에 놓고 입력 도는 몸과 같은 자세로 뽑아요. 서포트 없음"),
-    dict(file="050-frame.stl", label="8자 틀(가운데 틀, 고리 두 개)", count=1, make=frame_print,
+    dict(file="050-frame.stl", label="8자 틀(가운데 틀, 고리 두 개, 허리에 표시 홈)", count=1, make=frame_print,
          pose="넓은 면을 바닥에 눕혀 뽑아요. 귀의 핀 구멍은 위가 좁아지는 모양이라 서포트 없음"),
-    dict(file="050-cross.stl", label="십자(납작한 十 자, 긴 팔에 뚫린 구멍 + 짧은 팔 끝 막힌 구멍 둘)", count=2, make=cross_print,
+    dict(file="050-cross.stl", label="십자(납작한 더하기 모양, 긴 팔에 뚫린 구멍 + 짧은 팔 끝 막힌 구멍 둘)", count=2, make=cross_print,
          pose="납작하게 눕혀 뽑아요. 팔의 아래 모서리는 45° 로 깎였고 구멍은 위가 좁아지는 모양이라 서포트 없음"),
     dict(file="050-bearing.stl", label="축 받침(앞이 트인 홈, 왼쪽·오른쪽 같은 것)", count=2, make=block_print,
          pose="뒤판에 닿는 넓은 면을 바닥에 놓고 홈이 위로 트이게 뽑아요. 가로 꼬치 구멍은 위가 좁아지는 모양이라 서포트 없음"),
@@ -421,9 +435,9 @@ _HIN = "·".join(BLK_HOLES_IN)
 _HOUT = "·".join(BLK_HOLES_OUT)
 
 GUIDE = dict(
-    principle="유니버설 조인트는 꺾여 있는 두 축을 이어 돌림을 전하는 이음이에요. 축 끝의 두 갈래(요크라고 해요)가 열 십(十) 자 모양 핀(십자)을 잡고, "
-              "십자의 다른 두 팔은 가운데 8자 틀을 잡아요. 이렇게 이음이 두 곳(왼쪽 고리·오른쪽 고리)이라 이중 유니버설 조인트라고 해요. "
-              "이음 하나만 거치면 꺾인 각 때문에 빠르기가 한 바퀴에 두 번 빨라졌다 느려져요. 가운데 틀이 바로 그렇게 돌아요(입력의 0.7배~1.4배). "
+    principle="유니버설 조인트는 꺾여 있는 두 축을 이어 돌림을 전하는 이음이에요. 축 끝의 두 갈래(요크라고 해요)가 십자(가로세로로 팔이 네 개 나온 납작한 더하기 모양 부품)를 잡고, "
+              "십자의 다른 두 팔은 가운데 틀(고리 두 개가 이어진 8자 모양)을 잡아요. 이렇게 이음이 두 곳(왼쪽 고리·오른쪽 고리)이라 이중 유니버설 조인트라고 해요. "
+              "이음 하나만 거치면 꺾인 각 때문에 빠르기가 한 바퀴에 두 번 빨라졌다 느려져요. 가운데 틀이 바로 그렇게 돌아요(입력보다 0.7배에서 1.4배 빠르기로). "
               "그런데 두 번째 이음이 같은 만큼 거꾸로 바꿔 주어서, 출력축은 입력축과 늘 꼭 같은 빠르기로 돌아요. "
               "이렇게 되려면 두 축이 꺾인 각이 같아야 해요(여기서는 둘 다 45°). 손잡이를 한 바퀴 돌리는 동안 어느 순간을 보아도 바늘은 손잡이와 같은 각만큼 돌아 있어요.",
     steps=[
@@ -432,14 +446,14 @@ GUIDE = dict(
         f"입력 도는 몸(손잡이가 달린 것)을 손잡이가 앞을 보게 들고, 굴대(요크와 한 몸인 짧은 축)를 왼쪽 받침 홈에 앞에서 끝까지 넣어요. 손잡이 뿌리의 둥근 통이 받침 바깥 면에 닿아요. "
         f"{CROSSPIN_LEN} mm 꼬치를 받침 옆 가로 구멍에 밀어 넣어 홈 앞을 막고, {KNOB_LEN} mm 꼬치를 손잡이 끝 구멍에 꽂아요.",
         f"출력 도는 몸(바늘이 달린 것)도 바늘이 앞을 보게 오른쪽 받침 홈에 넣고 {CROSSPIN_LEN} mm 꼬치로 막아요.",
-        f"틀을 손에 들고, 고리마다 십자를 넣어요. 십자의 긴 팔을 고리 구멍에 꿰어 짧은 팔이 고리 안에 오게 하고, 짧은 팔 끝 구멍을 틀 귀의 구멍에 맞춰요. "
+        f"틀을 손에 들고, 고리(틀의 둥근 구멍 둘레)마다 십자를 넣어요. 십자의 긴 팔을 고리 구멍에 꿰어 짧은 팔이 고리 안에 오게 하고, 짧은 팔 끝 구멍을 틀 귀(고리 옆으로 튀어나온, 핀 구멍이 난 부분)의 구멍에 맞춰요. "
         f"{STUB_LEN} mm 꼬치를 귀 바깥에서 밀어 십자 구멍 바닥에 닿을 때까지 넣어요(꼬치 끝이 귀 끝과 같아져요). 십자가 틀 안에서 앞뒤로 끄덕여요.",
-        f"손잡이와 바늘이 앞을 보게 해서 두 요크의 가지를 앞뒤로 세워요. 틀을 뒤판과 나란하게 들고 위에서 두 요크의 앞뒤 가지 사이로 내려 넣어요. "
+        f"손잡이와 바늘이 앞을 보게 해서 두 요크의 갈래(가지)를 앞뒤로 세워요. 틀을 뒤판과 나란하게 들고 위에서 두 요크의 앞뒤 가지 사이로 내려 넣어요. "
         f"십자의 가로 구멍을 요크 눈에 맞추고 {PIN_P_LEN} mm 꼬치를 앞에서 밀어 앞 요크 눈, 십자, 뒤 요크 눈을 차례로 꿰어요(양쪽 두 곳).",
-        "손잡이를 천천히 돌려요. 바늘이 손잡이와 거울처럼 꼭 같은 각만큼 돌아요. 가운데 틀은 조금 앞서다 뒤처지다 하면서 돌아요.",
+        "손잡이를 천천히 돌려요. 바늘이 손잡이와 거울처럼 꼭 같은 각만큼 돌아요. 가운데 틀은 조금 앞서다 뒤처지다 하면서 돌아요. 틀 허리의 오목한 표시 홈을 눈으로 따라가면 잘 보여요.",
     ],
     ask=[
-        "가운데 틀의 표시 홈과 손잡이를 함께 보면서 돌려 봐요. 틀이 손잡이보다 빨라지는 곳은 한 바퀴에 몇 번일까요?",
+        "가운데 틀 허리의 표시 홈(오목하게 판 자리)과 손잡이를 함께 보면서 돌려 봐요. 틀이 손잡이보다 빨라지는 곳은 한 바퀴에 몇 번일까요?",
         "한쪽만 꺾고 다른 쪽을 곧게 펴면(이음 하나만 꺾이면) 바늘의 빠르기는 어떻게 될까요? 자동차 바퀴로 가는 축에 이음을 두 개 쓰는 까닭을 생각해 봐요.",
     ],
     simplify=[
@@ -454,8 +468,8 @@ GUIDE = dict(
         f"요크 가지는 모델(축에서 17 mm)보다 조금 벌려 안쪽 면이 {ARM_IN:g} mm 예요. 틀이 가장 기울어도 가지에 닿지 않아요.",
         "모델에는 손잡이가 없어서 입력축 끝에 손잡이를, 출력축 끝에 빠르기를 볼 바늘을, 틀 허리에 표시 홈을 달았어요.",
     ],
-    note="모든 부품을 서포트 없이 위 자세로 뽑아요. 꼬치 구멍이 많으니 벽 3겹, 채움 20% 이상을 권해요. "
-         "꼬치가 너무 빡빡하면 구멍을 드릴(5 mm)로 한 번 훑어요. 요크 눈에서 꼬치가 잘 돌아야 부드럽게 돌아요.",
+    note="모든 부품을 서포트(공중에 뜬 곳을 받치는 임시 기둥) 없이 뽑아요. 꼬치 구멍이 많으니 벽(바깥 둘레를 두르는 줄 수) 3겹, 채움(속을 채우는 비율) 20% 이상을 권해요. "
+         "꼬치가 너무 빡빡하면 꼬치 끝을 사포로 살짝 문질러 가늘게 해요. 구멍은 건드리지 않아요. 십자는 꼬치 핀 둘레를 잘 돌아야 부드럽게 돌아요.",
 )
 
 
@@ -522,13 +536,13 @@ def _overlap_all(poses):
                     continue
                 v = vol(mv[a] ^ mv[b])
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} {ph:g}°"
+                    worst, where = v, f"{_nm(a)} 및 {_nm(b)} {ph:g}°"
             for nm, s in S.items():
                 if not _bbox_hit(mv[a], s):
                     continue
                 v = vol(mv[a] ^ s)
                 if v > worst:
-                    worst, where = v, f"{a}↔{nm} {ph:g}°"
+                    worst, where = v, f"{_nm(a)} 및 {_nm(nm)} {ph:g}°"
     return worst, where
 
 
@@ -573,7 +587,7 @@ def check():
     rows.append(K.row("빠르기: 틀은 입력의 0.707~1.414 배(한 바퀴에 두 번 빨라짐), 출력은 입력과 같음 — 식과 핀 방향 자세가 같음",
                       abs(rmin - CB) < 2e-3 and abs(rmax - 1 / CB) < 2e-3 and n_fast == 2 and err_f < 1e-6 and abs(lead - lead_ex) < 0.02 and dout < 1e-6,
                       f"핀 방향(입력 요크 핀에 직각이고 틀 축에 직각인 틀 핀)으로 구한 틀 각과 책에 나오는 유니버설 조인트 식으로 구한 틀 각의 차이 최대 {err_f:.6f}°. "
-                      f"틀 빠르기는 입력의 {rmin:.3f}~{rmax:.3f} 배(꺾인 각 45° 로 정해지는 수 {CB:.3f} 과 1 ÷ {CB:.3f} = {1 / CB:.3f}), 빨라지는 곳 한 바퀴에 {n_fast}번, 가장 앞서고 뒤서는 각 {lead:.2f}°(식 {lead_ex:.2f}°, 손잡이 {math.degrees(f_star):.1f}° 쯤). "
+                      f"틀 빠르기는 입력의 {rmin:.3f}~{rmax:.3f} 배(꺾인 각 45° 로 정해지는 수 {CB:.3f} 과 그 거꾸로인 수 {1 / CB:.3f}), 빨라지는 곳 한 바퀴에 {n_fast}번, 가장 앞서고 뒤서는 각 {lead:.2f}°(식 {lead_ex:.2f}°, 손잡이 {math.degrees(f_star):.1f}° 쯤). "
                       f"출력 각과 입력 각의 차이 최대 {dout:.6f}° 라서 출력은 입력과 같은 빠르기"))
     # 4. 부품 입체에서 잰 각(손잡이 판·바늘 판·틀 판)
     worst_m = [0.0, 0.0, 0.0]
@@ -592,7 +606,7 @@ def check():
     # 5. 부품 겹침(한 바퀴)
     poses = [float(a) for a in range(0, 360, 10)] + [45.0, 135.0, 225.0, 315.0, 5.0, 87.0]
     worst, where = _overlap_all(poses)
-    rows.append(K.row(f"부품 겹침 0 (손잡이 {len(poses)} 자세, 도는 몸·틀·십자·꼬치 핀·받침·꼬치·뒤판·바닥판)", worst < 1e-3, f"가장 큰 겹침 {worst:.4f} mm³ {where}".rstrip()))
+    rows.append(K.row(f"부품 겹침 0 (손잡이 {len(poses)} 자세, 도는 몸·틀·십자·꼬치 핀·받침·꼬치·뒤판·바닥판)", worst < 1e-3, f"가장 큰 겹침 {worst:.4f}(세제곱 mm) {where}".rstrip()))
     # 6. 틈(한 바퀴 18 자세)
     g = dict(arm=9e9, bar=9e9, stop=9e9, cross=9e9, other=9e9, crank=9e9, needle=9e9)
     for ph in range(0, 360, 15):
@@ -655,23 +669,23 @@ def check():
             mt = body_asm(side, 0.0, (0.0, 0.0, dz))
             for b, mb in fixed.items():
                 if _bbox_hit(mt, mb) and vol(mt ^ mb) > pw:
-                    pw, pwhere = vol(mt ^ mb), f"{nm}↔{b} {dz:g} mm 앞"
+                    pw, pwhere = vol(mt ^ mb), f"{_nm(nm)} 및 {_nm(b)} {dz:g} mm 앞"
         fixed[nm] = body_asm(side, 0.0)
     fixed.update(cpIn=crosspin("in"), cpOut=crosspin("out"), knob=knob_skewer(0.0))
     for dy in (0.3, 1.0, 2.0, 3.5, 5.0, 7.0, 10.0, 14.0, 19.0, 25.0, 33.0, 45.0, 60.0):
         for a, ma in frame_group(0.0, (0.0, dy, 0.0)).items():
             for b, mb in fixed.items():
                 if _bbox_hit(ma, mb) and vol(ma ^ mb) > pw:
-                    pw, pwhere = vol(ma ^ mb), f"{a}↔{b} {dy:g} mm 위"
+                    pw, pwhere = vol(ma ^ mb), f"{_nm(a)} 및 {_nm(b)} {dy:g} mm 위"
     fixed.update(frame_group(0.0))
     for side in ("in", "out"):
         for sl in (2.0, 6.0, 12.0, 20.0, 30.0):
             mp = ppin_asm(side, 0.0, sl)
             for b, mb in fixed.items():
                 if _bbox_hit(mp, mb) and vol(mp ^ mb) > pw:
-                    pw, pwhere = vol(mp ^ mb), f"pin{side}↔{b} {sl:g} mm 덜 들어감"
+                    pw, pwhere = vol(mp ^ mb), f"{_nm('pin' + side.capitalize())} 및 {_nm(b)} {sl:g} mm 덜 들어감"
     rows.append(K.row("조립 순서: 도는 몸을 앞에서 홈에 넣고, 틀 묶음을 위에서 요크 가지 사이로 내리고, 45 mm 핀을 앞에서 밀어 넣음", pw < 1e-3,
-                      f"도는 몸 둘(40 mm 앞부터 10 자리), 틀 묶음(60 mm 위부터 13 자리), 요크 쪽 핀 둘(30 mm 덜 들어간 곳부터 5 자리)에서 가장 큰 겹침 {pw:.4f} mm³ {pwhere}".rstrip()
+                      f"도는 몸 둘(40 mm 앞부터 10 자리), 틀 묶음(60 mm 위부터 13 자리), 요크 쪽 핀 둘(30 mm 덜 들어간 곳부터 5 자리)에서 가장 큰 겹침 {pw:.4f}(세제곱 mm) {pwhere}".rstrip()
                       + ". 손잡이·바늘이 앞을 보면 요크 가지가 앞뒤로 서서 틀이 그 사이로 들어가요"))
     # 8. 손잡이(손잡이 꼬치 입체를 36 자세로 돌려 잼)
     kb = [knob_skewer(float(ph)).bounding_box() for ph in range(0, 360, 10)]
@@ -689,7 +703,7 @@ def check():
     rows.append(K.row("꼬치 길이(5 mm 단위)·끝이 부품 면과 같음·외팔", lens_ok and p_ok and SK_FIX - K.BOARD_T == FIX_DEPTH and FIX_DEPTH + 0.5 <= PIN_Z - K.FIT_D / 2 - 2.0
                       and KNOB_LEN - (PAD_H - KNOB_FLOOR) <= 40,
                       f"받침 고정 {SK_FIX} mm: 받침 속 {FIX_DEPTH:g} mm 까지(가로 꼬치 구멍과 {PIN_Z - K.FIT_D / 2 - FIX_DEPTH - 0.5:.1f} mm 떨어짐) — 매달린 곳 없음. "
-                      f"요크 쪽 핀 {PIN_P_LEN} mm = 두 가지 바깥 면 사이 {2 * ARM_OUT:g} + 양쪽으로 1 mm 씩 나옴, 틀 쪽 핀 {STUB_LEN} mm = 십자 구멍 바닥 ~ 귀 끝, 가로 꼬치 {CROSSPIN_LEN} mm = 받침 폭. "
+                      f"요크 쪽 핀 {PIN_P_LEN} mm = 두 가지 바깥 면 사이 {2 * ARM_OUT:g} mm 에 양쪽으로 1 mm 씩 더 나옴, 틀 쪽 핀 {STUB_LEN} mm = 십자 구멍 바닥에서 귀 끝까지, 가로 꼬치 {CROSSPIN_LEN} mm = 받침 폭. "
                       f"손잡이 꼬치 {KNOB_LEN} mm(구멍 속 {PAD_H - KNOB_FLOOR:g}, 밖으로 {KNOB_LEN - PAD_H + KNOB_FLOOR:g})"))
     # 10. 앞뒤 쌓기(축 방향)
     cone_end = LC + CONE0 - SHAFT_D / 2
@@ -718,9 +732,9 @@ def check():
     for p in PARTS:
         area, wmax = _down_faces(p["make"]())
         ok_ov &= wmax <= 6.0
-        rep.append(f"{SHORT[p['file']]} {area:.0f} mm²(가장 넓은 폭 {wmax:.1f})")
-    rows.append(K.row("서포트 없음: 아래를 보는 가파른 면은 폭 6 mm 이하 구멍 천장(다리)뿐", ok_ov,
-                      "뽑는 자세에서 수평에서 45° 보다 눕어 아래를 보는 면: " + ", ".join(rep) + ". 요크 두 가지를 잇는 판 아래는 45° 비탈, 가로 구멍은 위가 좁아지는 모양"))
+        rep.append(f"{SHORT[p['file']]} {area:.0f}(가장 넓은 폭 {wmax:.1f})")
+    rows.append(K.row("서포트(공중에 뜬 곳 받침) 없음: 아래를 보는 가파른 면은 폭 6 mm 이하 구멍 천장(다리)뿐", ok_ov,
+                      "뽑는 자세에서 수평에서 45° 보다 눕어 아래를 보는 면의 넓이(제곱 mm): " + ", ".join(rep) + ". 요크 두 가지를 잇는 판 아래는 45° 비탈, 가로 구멍은 위가 좁아지는 모양"))
     # 13. 구멍·굴대
     rows.append(K.row("구멍 크기·굴대 여유", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05 and abs((BORE_D - SHAFT_D) / 2 - 0.2) < 1e-9,
                       f"십자 구멍 Ø{K.TURN_D}(십자가 꼬치 핀 둘레를 돎), 요크 눈·틀 귀·받침·손잡이 구멍 Ø{K.FIT_D}(꼬치가 꼭 끼어 멈춤, 꼬치 Ø{K.SKEWER_D}). 굴대 Ø{SHAFT_D:g}, 받침 홈 폭 {BORE_D:g}(한쪽 0.2)"))
@@ -828,8 +842,8 @@ def draw_assembly():
     f.label(XJ, -ZA - ARM_OUT, R, -66, "요크 쪽 핀(45 mm 꼬치)", "start", "s")
     f.label(-XJ - 3, -ZA - ARM_IN - 1, L, -66, "요크 앞 가지", "end", "s")
     f.label(0, -ZA - FR_T / 2, L, -78, "8자 틀(옆에서 보면 띠)", "end", "s")
-    lines = [f"꼬치: {SK_FIX} mm × 4({_HIN}·{_HOUT}, 받침 고정), {CROSSPIN_LEN} mm × 2(받침 홈 막기), {PIN_P_LEN} mm × 2(요크 쪽 핀), {STUB_LEN} mm × 4(틀 쪽 핀), {KNOB_LEN} mm × 1(손잡이).",
-             "손잡이를 돌리면 바늘이 거울처럼 꼭 같은 각만큼 돌아요. 가운데 틀만 한 바퀴에 두 번 빨라졌다 느려져요(입력의 0.7~1.4배, 가장 많이 9.9° 앞섬·뒤처짐).",
+    lines = [f"꼬치: {SK_FIX} mm 4개({_HIN}·{_HOUT}, 받침 고정), {CROSSPIN_LEN} mm 2개(받침 홈 막기), {PIN_P_LEN} mm 2개(요크 쪽 핀), {STUB_LEN} mm 4개(틀 쪽 핀), {KNOB_LEN} mm 1개(손잡이).",
+             "손잡이를 돌리면 바늘이 거울처럼 꼭 같은 각만큼 돌아요. 가운데 틀만 한 바퀴에 두 번 빨라졌다 느려져요(입력의 0.7~1.4배 빠르기, 가장 많이 9.9° 앞서거나 뒤처져요).",
              f"두 축은 뒤판과 나란한 면(뒤판 앞 {ZA:g} mm)에서 틀 축과 45°씩 꺾여 있어요. 받침 하나가 축 하나를 홈과 가로 꼬치로 잡아요."]
     for i, ln in enumerate(lines):
         f.text(20, 932 + 22 * i, ln, "s", "start", px=True)
@@ -904,7 +918,7 @@ def draw_parts():
     f.label(BLK_X1 + xo - 3, PIN_Z, BLK_X1 + xo + 26, PIN_Z + 8, "가로 꼬치 구멍(옆으로 뚫림)", "start", "s")
     # ── 표 ──
     y = 846
-    rows_ = [f"꼬치 자르기(지름 5 mm 대나무 꼬치): {SK_FIX} mm × 4(받침 고정 {_HIN}·{_HOUT}), {CROSSPIN_LEN} mm × 2(받침 가로), {PIN_P_LEN} mm × 2(요크 쪽 핀), {STUB_LEN} mm × 4(틀 쪽 핀), {KNOB_LEN} mm × 1(손잡이)",
+    rows_ = [f"꼬치 자르기(지름 5 mm 대나무 꼬치): {SK_FIX} mm 4개(받침 고정 {_HIN}·{_HOUT}), {CROSSPIN_LEN} mm 2개(받침 가로), {PIN_P_LEN} mm 2개(요크 쪽 핀), {STUB_LEN} mm 4개(틀 쪽 핀), {KNOB_LEN} mm 1개(손잡이)",
              "멈춤 고리: 쓰지 않아요(꼬치 핀은 요크 눈·틀 귀·받침에 꼭 끼워 멈춰요). 더 살 것: 없음.",
              "뽑을 부품: 입력 도는 몸·출력 도는 몸·8자 틀 각 1개, 십자·축 받침 각 2개. 모두 서포트 없이 뽑아요."]
     for i, ln in enumerate(rows_):

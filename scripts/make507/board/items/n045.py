@@ -340,14 +340,14 @@ def state(ya=YA0, db=0.0, wheel_a=True, band=True, peg=True):
 # ═════════════════ 부품·준비물 ═════════════════
 PARTS = [
     dict(file="045-wheel-small.stl", label="작은 바퀴(V 홈 4줄)", count=1, make=wheel_small,
-         pose="뒷면(평평한 쪽)을 바닥에 놓고 서서 뽑아요. V 옆면이 45° 라 서포트 필요 없음"),
+         pose="뒷면(평평한 쪽)을 바닥에 놓고 서서 뽑아요. V 옆면이 45도라 서포트(받침 기둥) 필요 없음"),
     dict(file="045-wheel-big.stl", label="큰 바퀴(V 테 4줄) + 손잡이 팔(한 몸)", count=1, make=wheel_big,
-         pose="뒷면(손잡이 팔 반대쪽)을 바닥에 놓고 서서 뽑아요. V 옆면이 45° 라 서포트 필요 없음"),
+         pose="뒷면(손잡이 팔 반대쪽)을 바닥에 놓고 서서 뽑아요. V 옆면이 45도라 서포트 필요 없음"),
     dict(file="045-arm.stl", label="스윙 팔(작은 바퀴를 매달고 오르내리는 팔)", count=1, make=arm_print,
          pose="꼬치 쪽 평평한 면을 바닥에 놓아요. 긴 걸이 통이 위로 서요. 서포트 필요 없음"),
-    dict(file="045-tube-small.stl", label=f"통 {TUBE_A[1] - TUBE_A[0]:g} mm(작은 바퀴 축용, 고무줄이 감김)", count=1, make=tube_a, pose="서서 뽑아요"),
-    dict(file="045-tube-big.stl", label=f"턱 달린 통 {TUBE_B_LEN:g} mm(큰 바퀴 축용, 고무줄이 감김)", count=1, make=tube_b,
-         pose="턱 뒤쪽이 45° 로 넓어져요. 통 끝을 바닥에 놓고 서서 뽑아요"),
+    dict(file="045-tube-small.stl", label=f"작은 통(높이 {TUBE_A[1] - TUBE_A[0]:g} mm, 작은 바퀴 축용, 고무줄이 감김)", count=1, make=tube_a, pose="서서 뽑아요"),
+    dict(file="045-tube-big.stl", label=f"턱 달린 통(높이 {TUBE_B_LEN:g} mm, 큰 바퀴 축용, 고무줄이 감김)", count=1, make=tube_b,
+         pose="턱 뒤쪽이 45도로 넓어져요. 통 끝을 바닥에 놓고 서서 뽑아요"),
 ]
 SKEWERS = [
     dict(len=SK_B_LEN, count=1, use="큰 바퀴 축(뒤판 구멍에 꼭 끼움)", at=[H_B]),
@@ -359,36 +359,37 @@ RINGS = {2: 5, 4: 0}
 BUY = [(f"둥근 고무줄(굵기 {BAND_D:g} mm 안팎, 머리끈 고무줄처럼) — 펴서 한 바퀴 둘레 약 {BAND_NAT / 10:.0f} cm 짜리(12~14 cm 가능)", "1개")]
 
 GUIDE = dict(
-    principle="이가 없는 두 바퀴가 V 모양으로 맞닿아 마찰로만 돌아요. 큰 바퀴의 뾰족한 V 테 4줄이 작은 바퀴의 V 홈 4줄에 박혀 눌려요. "
-              "평평한 바퀴끼리 누르는 것보다 V 옆면이 비스듬해서 같은 힘으로 누르면 마찰이 약 1.4 배 커져요(쐐기 효과). "
+    principle="이가 없는 두 바퀴가 V 모양으로 맞닿아 마찰로만 돌아요. 큰 바퀴 둘레에는 뾰족하게 솟은 띠(V 테) 4줄이, 작은 바퀴 둘레에는 V 모양으로 파인 홈(V 홈) 4줄이 있어요. V 테가 V 홈에 박혀 눌려요. "
+              "V 면이 비스듬해서, 평평한 바퀴끼리 누를 때보다 같은 힘으로 눌러도 마찰이 약 1.4 배 커져요. 틈에 끼운 쐐기가 양옆을 더 세게 밀어내는 것과 같아서 쐐기 효과라고 해요. "
               "작은 바퀴(반지름 26 mm)가 큰 바퀴(반지름 36 mm)보다 작아서 큰 바퀴가 한 바퀴 돌 때 작은 바퀴는 약 1.4 바퀴 돌고, 서로 반대로 돌아요. "
-              "고무줄이 작은 바퀴를 큰 바퀴 쪽으로 잡아당겨서 늘 꽉 눌러 줘서 헛돌지 않아요.",
+              "작은 바퀴는 스윙 팔(시소처럼 조금 오르내리는 팔) 끝에 달려 있어요. 고무줄이 작은 바퀴를 큰 바퀴 쪽으로 늘 꽉 눌러 줘서, 바퀴가 미끄러져 제자리에서 도는 헛돎이 생기지 않아요.",
     steps=[
-        f"꼬치를 {SK_B_LEN} mm 1개, {SK_PIV_LEN} mm 1개, {PEG_LEN} mm 1개, {SK_A_LEN} mm 2개로 잘라요. 자른 끝은 사포로 다듬어요.",
-        f"{H_B} 구멍에 {SK_B_LEN} mm 꼬치를 꼭 끼워요(뒤끝은 뒤판 뒷면과 같게). 턱 달린 통을 꼬치에 끼워 뒤판 앞면까지 밀어 넣어요(턱이 뒤로 가요).",
-        f"{H_PIV} 구멍에 {SK_PIV_LEN} mm 꼬치를 꼭 끼우고 2 mm 고리를 뒤판 앞면 가까이 끼워 둬요. {H_PEG} 구멍에는 {PEG_LEN} mm 꼬치를 꼭 끼워요(팔이 너무 처지지 않게 받쳐 줘요).",
-        f"팔 만들기: 팔을 판 쪽이 위로 오게 놓고 {SK_A_LEN} mm 꼬치를 팔 끝 구멍에 앞에서 뒤로 끼워요. 뒤로 나온 끝에 2 mm 고리를 눌러 끼워요. "
-        f"팔의 긴 통 구멍을 {H_PIV} 꼬치에 끼우고 앞에서 2 mm 고리로 막아요. 팔은 받침 꼬치 위에 얹혀요.",
-        "작은 바퀴 축에 작은 통을 끼워요. 고무줄을 작은 통과 큰 통에 걸어요. 작은 통에서 큰 통까지 늘여서 두 가닥이 곧게 나란히 서게 해요.",
-        "큰 바퀴를 앞에서 꼬치에 끼워요(손잡이 팔이 앞으로 와요). 2 mm 고리를 앞 팔 앞에 끼워 막아요.",
-        "팔 끝을 손가락으로 살짝 들고 작은 바퀴를 앞에서 꼬치에 끼워요. 2 mm 고리를 앞에 끼워 막아요. 놓으면 고무줄이 팔을 당겨 V 테가 V 홈에 박혀요.",
-        f"{SK_A_LEN} mm 손잡이 꼬치를 큰 바퀴 팔 끝 구멍에 앞에서 끼워요. 손잡이를 돌리면 작은 바퀴가 반대로, 더 빨리 돌아요.",
+        f"꼬치를 {SK_B_LEN} mm 1개, {SK_PIV_LEN} mm 1개, {PEG_LEN} mm 1개, {SK_A_LEN} mm 2개로 잘라요. 자른 끝은 사포로 다듬어요. 멈춤 고리는 꼬치가 빠지지 않게 끝에 끼우는 얇은 고리예요.",
+        f"{H_B} 구멍에 {SK_B_LEN} mm 꼬치를 꼭 끼워요(뒤끝은 뒤판 뒷면과 같게). 턱 달린 통(가운데가 불룩 튀어나온 통)을 꼬치에 끼워 뒤판 앞면까지 밀어 넣어요. 튀어나온 턱이 뒤판 쪽으로 가요.",
+        f"{H_PIV} 구멍에 {SK_PIV_LEN} mm 꼬치를 꼭 끼우고 멈춤 고리를 뒤판 앞면 가까이 끼워 둬요. {H_PEG} 구멍에는 {PEG_LEN} mm 꼬치를 꼭 끼워요(팔이 너무 처지지 않게 받쳐 줘요).",
+        f"팔 만들기: 팔을 판 쪽이 위로 오게 놓고 {SK_A_LEN} mm 꼬치를 팔 끝 구멍에 앞에서 뒤로 끼워요. 뒤로 나온 끝에 멈춤 고리를 눌러 끼워요. "
+        f"팔의 걸이 통(팔 끝에 길게 선 통)을 {H_PIV} 꼬치에 끼우고 앞에서 멈춤 고리로 막아요. 팔은 받침 꼬치 위에 얹혀요.",
+        "작은 바퀴 축에 작은 통을 끼워요. 고무줄을 작은 통과 턱 달린 통에 걸어요. 작은 통에서 턱 달린 통까지 늘여서 두 가닥이 곧게 나란히 서게 해요. 고무줄은 턱 앞쪽에 앉아요.",
+        "큰 바퀴를 앞에서 꼬치에 끼워요(손잡이 팔이 앞으로 와요). 멈춤 고리를 손잡이 팔 앞에 끼워 막아요.",
+        "팔 끝을 손가락으로 살짝 들고 작은 바퀴를 앞에서 꼬치에 끼워요. 멈춤 고리를 앞에 끼워 막아요. 놓으면 고무줄이 팔을 당겨 V 테가 V 홈에 박혀요.",
+        f"{SK_A_LEN} mm 손잡이 꼬치를 큰 바퀴 팔 끝 구멍에 앞에서 끼워요.",
+        "손잡이를 돌려요. 작은 바퀴가 반대로, 더 빨리 돌아요. 작은 바퀴를 손가락으로 살짝 잡으면 큰 바퀴가 잘 안 돌아가요(세게 돌리면 미끄러져요).",
     ],
     ask=["큰 바퀴를 열 바퀴 돌리면 작은 바퀴는 몇 바퀴 돌까요? 두 바퀴는 같은 방향으로 돌까요, 반대로 돌까요?",
-         "고무줄을 빼고 작은 바퀴만 얹어 돌리면 어떻게 될까요? V 홈이 없는 평평한 바퀴였다면 같은 힘으로 눌렀을 때 마찰은 어떻게 달라질까요?"],
+         "고무줄을 빼고 작은 바퀴만 얹어 돌리면 어떻게 될까요? V 홈이 없는 평평한 바퀴였다면 같은 힘으로 눌렀을 때 마찰은 어떻게 달라질까요? (힌트: 쐐기를 떠올려 봐요.)"],
     simplify=[
-        "3D 모델은 작은 바퀴(반지름 17 mm)와 큰 바퀴(23.5 mm)에 V 줄이 5줄씩이에요. 여기서는 1.5 배쯤 키우고(맞닿는 반지름 26 mm·36 mm, 비 26 : 36 = 0.722, 모델 0.72) "
+        "책의 모델은 작은 바퀴(반지름 17 mm)와 큰 바퀴(23.5 mm)에 V 줄이 5줄씩이에요. 여기서는 1.5 배쯤 키우고(맞닿는 반지름 26 mm와 36 mm, 반지름의 비 0.722, 모델은 0.72) "
         "손으로 만들 수 있게 줄 수를 4줄로 줄였어요(작은 바퀴 V 홈 4줄·큰 바퀴 V 테 4줄).",
-        "V 옆면을 45° 로 했어요(모델 홈은 더 가팔라요). 그래야 서포트 없이 뽑혀요. 쐐기 효과는 1.41 배예요.",
+        "V 옆면을 45도로 했어요(모델 홈은 더 가팔라요). 그래야 서포트(받침 기둥) 없이 뽑혀요. 쐐기 효과는 1.41 배예요.",
         "3D 모델은 작은 바퀴를 손으로 돌리지만 여기서는 아래 큰 바퀴에 손잡이 팔을 달았어요(큰 바퀴 축이 뒤판 구멍 위라서 단단해요). 모델의 돌림 화살표와 이름표는 뺐어요.",
         "작은 바퀴 축은 뒤판 구멍 격자에 안 맞는 자리라서 「스윙 팔」(왼쪽 꼬치에 걸려 시소처럼 오르내리는 팔) 끝에 꼬치로 꿰었어요. 팔이 조금 돌아서 가로로 0.1 mm 도 안 움직여요.",
         "모델에 없는 고무줄 당김을 더했어요. 모델은 화면에서 면이 서로 딱 붙어 있지만 실제로는 눌러 주는 힘이 없으면 헛돌기 때문이에요.",
         "모델 오른쪽의 「확대 단면」 판은 만들지 않고, 부품 그림에 V 홈이 V 테를 물고 있는 모습을 크게 그렸어요.",
         "바퀴 안쪽은 재료를 아끼려고 창을 뚫었어요. 꼬치는 멈춰 있고 바퀴가 그 둘레를 돌아요(바퀴 구멍이 꼬치보다 한쪽 0.2 mm 헐거워요).",
     ],
-    note="바퀴는 뒷면을 바닥에 놓고 서서 뽑아요. V 옆면이 45° 라서 서포트가 필요 없어요. 채움 20% 이상, 벽 3겹 이상. "
-         "V 테 끝이 뾰족해서 깨지기 쉬우니 뽑은 뒤 칼로 실밥(스트링)을 조심해서 떼어요. 바퀴 둘레(V 면)는 기름기가 없어야 해요. 헛돌면 알코올 솜으로 닦아요. "
-         "고무줄이 너무 길면 한 번 더 감아 이중으로 걸어요. V 테가 V 홈에 안 박히면 고무줄이 약한 거예요. 줄이거나 두 겹으로 걸어요. "
+    note="바퀴는 뒷면을 바닥에 놓고 서서 뽑아요. V 옆면이 45도라서 서포트(공중에 뜬 부분을 받치는 임시 기둥)가 필요 없어요. 프린터 설정은 채움(속을 채우는 비율) 20퍼센트 이상, 벽(바깥 테두리 겹 수) 3겹 이상으로 해요. "
+         "V 테 끝이 뾰족해서 깨지기 쉬우니 뽑은 뒤 칼로 출력할 때 생긴 실 같은 찌꺼기를 조심해서 떼어요. 바퀴 둘레(V 면)는 기름기가 없어야 해요. 헛돌면 알코올 솜으로 닦아요. "
+         "고무줄이 너무 길어 늘어지면 통에 한 번 더 감아 이중으로 걸어요. V 테가 V 홈에 안 박히면 고무줄이 약한 거예요. 이때는 더 짧거나 더 탄탄한 고무줄로 바꾸거나 두 겹으로 걸어요. "
          "맞물릴 때 틈이 모자라 걸리면 바퀴 V 면을 고운 사포로 살짝 다듬어요.",
 )
 
@@ -501,7 +502,7 @@ def draw_assembly():
     f.text(SK_BACK + SK_B_LEN + 1.0, YB - 1.0, f"축 {SK_B_LEN}", "s", "start")
     base = oy + 30
     f.text(20, base, "주황 빗금 = 출력 부품, 빨간 띠 = 고무줄(바퀴 뒤쪽), 갈색 = 꼬치, 파란 글자 = 꽂는 구멍 이름, 점선 원 = V 홈 바닥.", "s", "start", px=True)
-    f.text(20, base + 18, f"꼬치: {H_B} 에 {SK_B_LEN} mm(큰 바퀴 축), {H_PIV} 에 {SK_PIV_LEN} mm(팔 걸이), {H_PEG} 에 {PEG_LEN} mm(팔 받침), 작은 바퀴 축 {SK_A_LEN} mm, 손잡이 {SK_A_LEN} mm. 2 mm 고리 5개, 고무줄 1개.", "s", "start", px=True)
+    f.text(20, base + 18, f"꼬치: {H_B} 에 {SK_B_LEN} mm(큰 바퀴 축), {H_PIV} 에 {SK_PIV_LEN} mm(팔 걸이), {H_PEG} 에 {PEG_LEN} mm(팔 받침), 작은 바퀴 축 {SK_A_LEN} mm, 손잡이 {SK_A_LEN} mm. 멈춤 고리 5개, 고무줄 1개.", "s", "start", px=True)
     f.text(20, base + 36, f"맞닿는 반지름 {RP_A:g} mm : {RP_B:g} mm = 26 : 36 이라서 큰 바퀴가 한 바퀴 돌 때 작은 바퀴는 {RP_B / RP_A:.2f} 바퀴 돌아요. 서로 반대로 돌아요.", "s", "start", px=True)
     f.h = base + 56
     return f.save(f"{NO:03d}-assembly.svg", f"{NO:03d} {NAME} 조립 그림")
@@ -563,9 +564,9 @@ def draw_parts():
     f.dimension(CEN_B[1], RR_B, CEN_B[1], RT_B, f"높이 {D_V:g}", (-26, 4))
     f.label(CEN_A[2], C_NOM - RT_A - CLR / 2, CEN_A[2] + 3.5, 39.3, f"틈 {CLR:g}", "start")
     f.label(CEN_B[2] + TIP / 2 + 0.5, RT_B - 0.5, CEN_B[2] + 4.8, 33.6, f"끝 {TIP:g}", "start")
-    f.text(560, Y3 - 50, f"옆면 {FLANK_DEG:g}°: 서포트 없이 서서 뽑아요", "t", "start", px=True)
+    f.text(560, Y3 - 50, f"옆면 {FLANK_DEG:g}도: 서포트 없이 서서 뽑아요", "t", "start", px=True)
     f.text(560, Y3 - 26, f"V 테 끝과 홈 바닥 사이에 {CLR:g} mm 틈을 남겨, 옆면끼리 눌려요", "s", "start", px=True)
-    f.text(560, Y3 - 6, f"평평한 바퀴보다 마찰이 약 {PN['wedge']:.1f} 배 커져요(쐐기 효과)", "s", "start", px=True)
+    f.text(560, Y3 - 6, f"평평한 바퀴보다 마찰이 약 {PN['wedge']:.1f} 배 커져요(쐐기 효과, 뉴턴(N)은 힘의 단위)", "s", "start", px=True)
     f.text(560, Y3 + 14, f"고무줄이 누르는 힘 {PN['press']:.1f} N 으로 낼 수 있는 마찰 {PN['fmax']:.2f} N", "s", "start", px=True)
     f.text(560, Y3 + 34, f"작은 바퀴를 돌리는 데 드는 힘 {PN['need']:.2f} N 의 {PN['fmax'] / PN['need']:.0f} 배라 헛돌지 않아요", "s", "start", px=True)
     # ④ 팔
@@ -578,10 +579,10 @@ def draw_parts():
     f.label(PV[0] - cx_, PV[1] - cy_ - 1.0, PV[0] - cx_ - 6, PV[1] - cy_ - 27, f"걸이 구멍 지름 {K.TURN_D:g}", "start")
     f.label(XA - cx_, YA0 - cy_ - 1.0, XA - cx_ - 40, YA0 - cy_ - 17, f"축 구멍 지름 {K.FIT_D:g}", "start")
     f.text(260, Y4 + 3.2 * 20 + 66, f"판 두께 {ARM_Z1 - ARM_Z0:g}, 폭 {2 * ARM_HW:g}.", "s", px=True)
-    f.text(260, Y4 + 3.2 * 20 + 84, f"걸이 구멍 쪽에 길이 {BOSS_Z1 - ARM_Z1:g} 인 긴 통이 앞으로 서요.", "s", px=True)
+    f.text(260, Y4 + 3.2 * 20 + 84, f"걸이 구멍 쪽에 길이 {BOSS_Z1 - ARM_Z1:g} 인 걸이 통이 앞으로 서요.", "s", px=True)
     # ⑤ 통
     X5, Y5 = 700, 760
-    f.text(X5 + 50, Y4 - 62, "⑤ 통 2개 (옆 단면, 속 구멍은 가운데 선)", "t", px=True)
+    f.text(X5 + 50, Y4 - 62, "⑤ 작은 통과 턱 달린 통 (옆 단면, 속 구멍은 가운데 선)", "t", px=True)
     f.at(X5, Y5, 7.0)
     la = TUBE_A[1] - TUBE_A[0]
     rh = K.RING_D / 2
@@ -593,7 +594,7 @@ def draw_parts():
         f.printed(affinity.translate(affinity.scale(prof, 1, sg, origin=(0, 0)), 6.0, 0.0), 0.95, sw=1.0)
     f.line(5, 0, 6.0 + TUBE_B_LEN + 1, 0, "dim")
     f.text(la / 2, -FL_R - 2.2, f"작은 통 {la:g}", "s")
-    f.text(6.0 + TUBE_B_LEN / 2, -FL_R - 2.2, f"큰 통 {TUBE_B_LEN:g}(턱 달림)", "s")
+    f.text(6.0 + TUBE_B_LEN / 2, -FL_R - 2.2, f"턱 달린 통 {TUBE_B_LEN:g}", "s")
     f.text(X5 + 70, Y5 + 7.0 * FL_R + 46, f"안쪽 지름 {K.RING_D:g}, 바깥 지름 {K.RING_OD:g}, 턱 지름 {2 * FL_R:g}", "s", px=True)
     f.text(X5 + 70, Y5 + 7.0 * FL_R + 64, "턱은 고무줄이 뒤로 밀려나지 않게 막아요(턱 쪽이 뒤판 쪽).", "s", px=True)
     # 표
@@ -603,7 +604,7 @@ def draw_parts():
         yy = y0 + 26 + 20 * i
         f.text(x0 + 8, yy, f"{sk['len']} mm {sk['count']}개" + (f"  : {', '.join(sk['at'])}" if sk["at"] else "") + f"   {sk['use']}", "t", "start", px=True)
     yy = y0 + 26 + 20 * len(SKEWERS) + 8
-    f.text(x0, yy, f"멈춤 고리(공용) 얇은 것 2 mm: {RINGS[2]}개(팔 걸이 앞뒤 2 + 작은 바퀴 축 뒤·앞 2 + 큰 바퀴 앞 1). 두꺼운 것 {RINGS[4]}개.", "t", "start", px=True)
+    f.text(x0, yy, f"멈춤 고리(공용) 2 mm: {RINGS[2]}개(팔 걸이 앞뒤 2개, 작은 바퀴 축 뒤·앞 2개, 큰 바퀴 앞 1개).", "t", "start", px=True)
     f.text(x0, yy + 22, f"고무줄: 굵기 {BAND_D:g} mm 안팎 둥근 것 1개, 펴서 한 바퀴 둘레 약 {BAND_NAT / 10:.0f} cm. 모두 256 mm 출력판 안에 들어가요(가장 큰 것 지름 {2 * RT_B:g} mm).", "t", "start", px=True)
     f.h = yy + 50
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품 그림")
@@ -624,29 +625,29 @@ def draw_steps():
     hc = handle_c().buffer(0.4)
     ba = big_arm_face()
     steps = [
-        dict(cap=f"{H_B} 에 {SK_B_LEN} mm 꼬치를 꼭 끼우고, 턱 달린 통을 뒤판 앞면까지 밀어 넣어요(턱이 뒤로).",
+        dict(cap=f"{H_B} 에 {SK_B_LEN} mm 꼬치를 꼭 끼우고, 턱 달린 통을 뒤판 앞면까지 밀어 넣어요(턱이 뒤판 쪽).",
              new=[tb, flange.difference(tb)], old=[base], sk=[H_B],
-             stack=[("뒤판", K.BOARD_T, "board"), ("통 12.5(턱 6.5~8.5)", TUBE_B_LEN, "new")], stack_title="큰 바퀴 축 옆모습"),
-        dict(cap=f"{H_PIV} 에 {SK_PIV_LEN} mm 꼬치를 꼭 끼우고 뒤 고리를 끼워요. {H_PEG} 에는 {PEG_LEN} mm 받침 꼬치를 꼭 끼워요.",
+             stack=[("뒤판", K.BOARD_T, "board"), ("턱 달린 통", TUBE_B_LEN, "new")], stack_title="큰 바퀴 축 옆모습"),
+        dict(cap=f"{H_PIV} 에 {SK_PIV_LEN} mm 꼬치를 꼭 끼우고 뒤쪽 멈춤 고리를 끼워요. {H_PEG} 에는 {PEG_LEN} mm 받침 꼬치를 꼭 끼워요.",
              new=[rg_piv], old=[base, tb, flange.difference(tb)], sk=[H_PIV, H_PEG], sk_old=[H_B],
-             stack=[("뒤판", K.BOARD_T, "board"), ("틈", BACK_RING[0], "gap"), ("고리 2", RING_T, "ring")], stack_title="팔 걸이 꼬치 옆모습"),
-        dict(cap=f"팔 끝 구멍에 {SK_A_LEN} mm 꼬치를 꽂고 뒤에 고리를 끼운 팔을 {H_PIV} 꼬치에 걸어요. 앞에서 고리로 막아요. 팔은 받침 꼬치 위에 얹혀요.",
+             stack=[("뒤판", K.BOARD_T, "board"), ("틈", BACK_RING[0], "gap"), ("고리", RING_T, "ring")], stack_title="팔 걸이 꼬치 옆모습"),
+        dict(cap=f"팔 끝 구멍에 {SK_A_LEN} mm 꼬치를 꽂고 뒤에 멈춤 고리를 끼운 팔을 {H_PIV} 꼬치에 걸어요. 앞에서 멈춤 고리로 막아요. 팔은 받침 꼬치 위에 얹혀요.",
              new=[arm_c, sk_a, rg_a_b], old=[base, tb, flange.difference(tb), rg_piv], sk_old=[H_B, H_PIV, H_PEG],
-             stack=[("고리", RING_T, "ring"), ("팔 6", ARM_Z1 - ARM_Z0, "new"), ("작은 통 자리", TUBE_A[1] - ARM_Z1, "gap")], stack_title="작은 바퀴 축 옆모습"),
-        dict(cap="작은 바퀴 축에 작은 통을 끼우고, 고무줄을 두 통에 걸어요. 곧은 두 가닥이 나란히 서야 해요.",
+             stack=[("멈춤 고리", RING_T, "ring"), ("팔", ARM_Z1 - ARM_Z0, "new"), ("작은 통 자리", TUBE_A[1] - ARM_Z1, "gap")], stack_title="작은 바퀴 축 옆모습"),
+        dict(cap="작은 바퀴 축에 작은 통을 끼우고, 고무줄을 작은 통과 턱 달린 통에 걸어요. 곧은 두 가닥이 나란히 서야 해요.",
              new=[ta, band], old=[base, tb, flange.difference(tb), rg_piv, arm_c, sk_a, rg_a_b], sk_old=[H_B, H_PIV, H_PEG],
-             stack=[("팔", ARM_Z1 - ARM_Z0, "old"), ("틈", 0.5, "gap"), ("통 3.5", TUBE_A[1] - TUBE_A[0], "new"), ("틈", 0.5, "gap")], stack_title="작은 통과 고무줄 옆모습", rod=False),
-        dict(cap="큰 바퀴를 앞에서 꼬치에 끼워요(손잡이 팔이 앞으로). 앞에서 고리로 막아요.",
+             stack=[("팔", ARM_Z1 - ARM_Z0, "old"), ("틈", 0.5, "gap"), ("작은 통", TUBE_A[1] - TUBE_A[0], "new"), ("틈", 0.5, "gap")], stack_title="작은 통과 고무줄 옆모습", rod=False),
+        dict(cap="큰 바퀴를 앞에서 꼬치에 끼워요(손잡이 팔이 앞으로). 앞에서 멈춤 고리로 막아요.",
              new=[wb, ba, ring_c(XB, YB)], old=[base, rg_piv, arm_c, sk_a, rg_a_b, ta, band], sk_old=[H_B, H_PIV, H_PEG],
-             stack=[("통", Z0 - 0.5, "old"), ("틈", 0.5, "gap"), (f"바퀴 {W:g}", W, "new"), (f"팔 {ARM_T:g}", ARM_T, "new"), ("틈", 0.5, "gap"), ("고리 2", RING_T, "ring")], stack_title="큰 바퀴 축 옆모습"),
-        dict(cap="팔 끝을 살짝 들고 작은 바퀴를 꼬치에 끼운 뒤 앞에서 고리로 막아요. 놓으면 고무줄이 당겨 V 테가 V 홈에 박혀요.",
+             stack=[("턱 달린 통", Z0 - 0.5, "old"), ("틈", 0.5, "gap"), (f"바퀴 {W:g}", W, "new"), (f"손잡이 팔 {ARM_T:g}", ARM_T, "new"), ("틈", 0.5, "gap"), ("멈춤 고리", RING_T, "ring")], stack_title="큰 바퀴 축 옆모습"),
+        dict(cap="팔 끝을 살짝 들고 작은 바퀴를 꼬치에 끼운 뒤 앞에서 멈춤 고리로 막아요. 놓으면 고무줄이 당겨 V 테가 V 홈에 박혀요.",
              new=[ws, ring_c(XA, YA0)], old=[base, rg_piv, arm_c, sk_a, rg_a_b, ta, band, wb, ba, ring_c(XB, YB), tb], sk_old=[H_B, H_PIV, H_PEG],
              arrows=[(XA + 36, YA0 + 8, XA + 36, YA0 - 6)],
-             stack=[("팔", ARM_Z1 - ARM_Z0, "old"), ("통", 3.5, "old"), ("틈", 0.5, "gap"), (f"바퀴 {W:g}", W, "new"), ("틈", 0.5, "gap"), ("고리 2", RING_T, "ring")], stack_title="작은 바퀴 축 옆모습"),
+             stack=[("팔", ARM_Z1 - ARM_Z0, "old"), ("작은 통", 3.5, "old"), ("틈", 0.5, "gap"), (f"바퀴 {W:g}", W, "new"), ("틈", 0.5, "gap"), ("멈춤 고리", RING_T, "ring")], stack_title="작은 바퀴 축 옆모습"),
         dict(cap=f"{SK_A_LEN} mm 손잡이 꼬치를 큰 바퀴 팔 끝 구멍에 앞에서 끼워요.",
              new=[hc], old=[base, rg_piv, arm_c, sk_a, rg_a_b, ta, band, wb, ba, ws, ring_c(XB, YB), ring_c(XA, YA0), tb], sk_old=[H_B, H_PIV, H_PEG],
              stack=[("바퀴+팔", Z1 + ARM_T - HANDLE_Z0, "old"), (f"손잡이 앞으로 {HANDLE_Z0 + HANDLE_LEN - B_ARM[1]:g}", HANDLE_Z0 + HANDLE_LEN - B_ARM[1], "new")], stack_title="손잡이 꼬치 옆모습", rod=False),
-        dict(cap="손잡이를 돌려요. 작은 바퀴가 반대로, 더 빨리 돌아요. 작은 바퀴를 손가락으로 잡으면 큰 바퀴도 멈춰요.",
+        dict(cap="손잡이를 돌려요. 작은 바퀴가 반대로, 더 빨리 돌아요. 작은 바퀴를 손가락으로 살짝 잡으면 큰 바퀴가 잘 안 돌아가요(세게 돌리면 미끄러져요).",
              old=[base, rg_piv, arm_c, sk_a, rg_a_b, ta, band, wb, ba, ws, hc, ring_c(XB, YB), ring_c(XA, YA0), tb], sk_old=[H_B, H_PIV, H_PEG],
              spin=[(XB, YB, RT_B + 5.0, 150, 215), (XA, YA0, RT_A + 5.0, 215, 150)]),
     ]
@@ -673,7 +674,7 @@ def check():
         arc_b = math.radians(th) * RP_B                       # 큰 바퀴 둘레에서 지나간 길이
         sim.append(-(arc_b / RP_A) / math.radians(th))        # 작은 바퀴가 돈 각 ÷ 큰 바퀴가 돈 각, 방향 반대
     ok_ratio = abs(ratio - MODEL_RATIO) < 0.02 and all(abs(r + RP_B / RP_A) < 1e-9 for r in sim)
-    rows.append(K.row("속도 비 = 지름 비, 방향 반대(모델 0.34 : 0.47)", ok_ratio,
+    rows.append(K.row("속도 비 = 지름 비, 방향 반대(책 속 모델의 비 0.34 : 0.47과 같음)", ok_ratio,
                       f"작은 : 큰 = {RP_A:g} : {RP_B:g} = {ratio:.4f}(모델 {MODEL_RATIO:.4f}, 어긋남 {abs(ratio - MODEL_RATIO):.4f}). "
                       f"큰 바퀴가 한 바퀴 돌 때 작은 바퀴 {RP_B / RP_A:.3f} 바퀴, 서로 반대로 돌아요"))
     # 3 V 줄 맞물림(기하)
@@ -691,8 +692,8 @@ def check():
                       f"큰 바퀴 V 테 {NB}줄이 작은 바퀴 V 홈 {NB}줄에 박혀요(가운데 어긋남 {align:.3f} mm). 줄 간격 {PITCH:g}, V 높이 {D_V:g}, 옆면 {flank_deg:.0f}도, "
                       f"테 끝 {TIP:g}·홈 바닥 {GRV:g}. 날 끝과 바닥 사이 {gap_tip:.2f} mm 남고, 박히는 깊이 {seat:g} mm. 두 축 사이 {C_NOM:g} mm"))
     # 4 쐐기 효과
-    rows.append(K.row("쐐기 효과 = 1 / sin(반각)", abs(PN["wedge"] - 1.0 / math.sin(math.radians(45.0))) < 1e-9 and 1.4 < PN["wedge"] < 1.43,
-                      f"반각 {FLANK_DEG:g}도 일 때 {PN['wedge']:.3f} 배. 같은 힘으로 눌러도 평평한 바퀴보다 마찰이 {PN['wedge']:.2f} 배 커요"))
+    rows.append(K.row("쐐기 효과(마찰이 1.4 배쯤 커짐)", abs(PN["wedge"] - 1.0 / math.sin(math.radians(45.0))) < 1e-9 and 1.4 < PN["wedge"] < 1.43,
+                      f"V 옆면이 {FLANK_DEG:g}도일 때 {PN['wedge']:.3f} 배. 같은 힘으로 눌러도 평평한 바퀴보다 마찰이 {PN['wedge']:.2f} 배 커요"))
     # 5 누르는 힘(고무줄)
     pr_lo = press_numbers(BAND_NAT_RANGE[1])
     pr_hi = press_numbers(BAND_NAT_RANGE[0])
@@ -701,7 +702,7 @@ def check():
                       f"당기는 힘 {PN['band']:.2f} N + 작은 바퀴 쪽 무게 {weight_on_a():.2f} N = 누르는 힘 {PN['press']:.2f} N. "
                       f"둘레 {BAND_NAT_RANGE[0]:g}~{BAND_NAT_RANGE[1]:g} mm 고무줄이면 {pr_lo['press']:.1f}~{pr_hi['press']:.1f} N"))
     # 6 헛돌지 않음
-    rows.append(K.row("눌러서 헛돌지 않음(여유 5 배 이상)", PN["fmax"] >= 5.0 * PN["need"],
+    rows.append(K.row("눌러서 헛돌지 않음(여유 5 배 이상, 헛돎 = 미끄러져 제자리에서 도는 것)", PN["fmax"] >= 5.0 * PN["need"],
                       f"마찰 계수 {MU_PLA}(낮게) 로 V 면이 낼 수 있는 힘 {PN['fmax']:.2f} N(평평하면 {PN['fmax_flat']:.2f} N), 작은 바퀴를 돌리는 데 드는 힘 {PN['need']:.3f} N"
                       f"(꼬치 구멍 마찰 계수 {MU_BORE} 로 높게 잡아) {PN['fmax'] / PN['need']:.0f} 배 여유"))
     # 7 팔 받침과 오르내림
@@ -759,7 +760,7 @@ def check():
                       and XB + RT_B <= K.BOARD_X[1] - 5 and PV[0] - ARM_HW >= K.BOARD_X[0] + 5,
                       f"큰 바퀴 아래 {YB - RT_B:.1f}(바닥판 윗면 {K.BASE_TOP:g}), 작은 바퀴 위 {YA0 + RT_A:.1f}(뒤판 위 {K.BOARD_Y[1]:g}), 가로 {XB - RT_B:.1f}~{XB + RT_B:.1f}, 팔 왼쪽 끝 {PV[0] - ARM_HW:g}"))
     # 13 출력 자세
-    rows.append(K.row("서포트 없이 뽑힘(V 옆면 45° 이하)", flank_deg <= 45.0 + 1e-9 and FL_CONE0 + (FL_R - K.RING_OD / 2) <= FL_Z0 + 1e-9,
+    rows.append(K.row("서포트 없이 뽑힘(V 옆면 45도 이하)", flank_deg <= 45.0 + 1e-9 and FL_CONE0 + (FL_R - K.RING_OD / 2) <= FL_Z0 + 1e-9,
                       f"V 옆면이 세운 방향에서 {flank_deg:.0f}도(45도 안), 턱 뒤쪽 45도 비탈, 바퀴·팔·통 모두 평평한 면이 바닥"))
     # 14 입체 겹침(여러 자세)
     stat_skip = {frozenset(("뒤판", "바닥판"))}
@@ -782,20 +783,20 @@ def check():
                     continue
                 v = vol(s[a] ^ s[b])
                 if v > worst:
-                    worst, where = v, f"{a}↔{b} 작은 바퀴 높이 {ya:.1f} 큰 바퀴 {db:g}도"
+                    worst, where = v, f"{a}·{b} 작은 바퀴 높이 {ya:.1f} 큰 바퀴 {db:g}도"
     rows.append(K.row(f"부품 겹침 0 ({len(poses)}자세: 작은 바퀴 높이 셋과 큰 바퀴 네 각을 짝지은 + 받침에 얹힌 자세, 꼬치·고리·통·고무줄·손잡이·뒤판 포함)", worst < 0.5,
-                      f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
+                      f"가장 큰 겹침 {worst:.3f} 세제곱 mm {where}".rstrip()))
     # 15 V 면이 서로 파고들지 않음(맞닿는 자리에서 0.02 mm 떼고 겹침 0, 0.1 mm 붙이면 겹침 생김 = 실제로 맞닿는 면)
     s_ok = state(YA0 + 0.02, 0.0)
     ov = vol(s_ok["작은바퀴"] ^ s_ok["큰바퀴"])
     s_in = state(YA0 - 0.15, 0.0)
     ov_in = vol(s_in["작은바퀴"] ^ s_in["큰바퀴"])
     rows.append(K.row("두 바퀴 V 면이 딱 맞닿음(0.02 mm 띄우면 겹침 0, 0.15 mm 파고들면 겹침 생김)", ov < 0.5 and ov_in > 5.0,
-                      f"축 사이 {C_NOM + 0.02:g} mm 에서 겹침 {ov:.3f} mm³, {C_NOM - 0.15:g} mm 에서 겹침 {ov_in:.1f} mm³"))
+                      f"축 사이 {C_NOM + 0.02:g} mm 에서 겹침 {ov:.3f} 세제곱 mm, {C_NOM - 0.15:g} mm 에서 겹침 {ov_in:.1f} 세제곱 mm"))
     # 16 구멍·고리·고무줄
     rows.append(K.row("구멍 크기·고리 개수·고무줄", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05 and RINGS[2] == 5 and RINGS[4] == 0
                       and band_ring_plan(XA, YA0).area > 0,
-                      f"도는 구멍 지름 {K.TURN_D}, 꼭 끼는 구멍 지름 {K.FIT_D}, 꼬치 지름 {K.SKEWER_D}. 2 mm 고리 5개(팔 걸이 앞뒤 2, 작은 바퀴 축 뒤·앞 2, 큰 바퀴 앞 1), "
+                      f"도는 구멍 지름 {K.TURN_D}, 꼭 끼는 구멍 지름 {K.FIT_D}, 꼬치 지름 {K.SKEWER_D}. 멈춤 고리 5개(팔 걸이 앞뒤 2, 작은 바퀴 축 뒤·앞 2, 큰 바퀴 앞 1), "
                       f"고무줄 굵기 {BAND_D:g} mm 가 통 둘레({K.RING_OD:g} mm)와 바퀴 사이 {Z0 - BAND_Z[1]:.2f} mm 틈에 앉아요"))
     return rows
 
@@ -817,18 +818,18 @@ def steps3d():
             dict(text="무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 앞쪽에서 만들어요.", add=[]),
             dict(text=f"{H_B} 구멍에 {SK_B_LEN} mm 꼬치를 뒤에서 꼭 끼워요. 턱 달린 통을 꼬치에 끼워 뒤판 앞면까지 밀어 넣어요. 턱이 뒤로 와요.",
                  add=[skw(SK_B_LEN, H_B, "큰꼬치"), pc("print", file="045-tube-big.stl", solid=s["큰통"])]),
-            dict(text=f"{H_PIV} 구멍에 {SK_PIV_LEN} mm 꼬치를 꼭 끼우고 뒤판 가까이에 2 mm 고리를 끼워요. {H_PEG} 구멍에는 {PEG_LEN} mm 받침 꼬치를 꼭 끼워요.",
+            dict(text=f"{H_PIV} 구멍에 {SK_PIV_LEN} mm 꼬치를 꼭 끼우고 뒤판 가까이에 멈춤 고리를 끼워요. {H_PEG} 구멍에는 {PEG_LEN} mm 받침 꼬치를 꼭 끼워요.",
                  add=[skw(SK_PIV_LEN, H_PIV, "걸이꼬치"), ring2("걸이뒤고리"), skw(PEG_LEN, H_PEG, "받침꼬치")]),
-            dict(text=f"팔 끝 구멍에 {SK_A_LEN} mm 꼬치를 앞에서 꽂고 뒤로 나온 끝에 2 mm 고리를 끼워요. 이 팔을 {H_PIV} 꼬치에 걸고 앞에서 2 mm 고리로 막아요.",
+            dict(text=f"팔 끝 구멍에 {SK_A_LEN} mm 꼬치를 앞에서 꽂고 뒤로 나온 끝에 멈춤 고리를 끼워요. 이 팔을 {H_PIV} 꼬치에 걸고 앞에서 멈춤 고리로 막아요.",
                  add=[pc("print", file="045-arm.stl", solid=s["팔"]), skw(SK_A_LEN, "팔 끝 구멍", "작은꼬치"), ring2("작은뒤고리"), ring2("걸이앞고리")]),
-            dict(text="작은 바퀴 축에 작은 통을 끼워요. 고무줄을 작은 통과 큰 바퀴 통에 걸어요. 곧은 두 가닥이 나란히 서야 해요.",
+            dict(text="작은 바퀴 축에 작은 통을 끼워요. 고무줄을 작은 통과 턱 달린 통에 걸어요. 곧은 두 가닥이 나란히 서야 해요.",
                  add=[pc("print", file="045-tube-small.stl", solid=s["작은통"]),
                       pc("buy", label=f"둥근 고무줄(굵기 {BAND_D:g} mm, 펴서 둘레 약 {BAND_NAT / 10:.0f} cm)", solid=s["고무줄"])]),
-            dict(text="큰 바퀴를 앞에서 꼬치에 끼워요. 손잡이 팔이 앞으로 와요. 앞에서 2 mm 고리로 막아요.",
+            dict(text="큰 바퀴를 앞에서 꼬치에 끼워요. 손잡이 팔이 앞으로 와요. 앞에서 멈춤 고리로 막아요.",
                  add=[pc("print", file="045-wheel-big.stl", solid=s["큰바퀴"]), ring2("큰앞고리")]),
-            dict(text="팔 끝을 손가락으로 살짝 들고 작은 바퀴를 앞에서 꼬치에 끼워요. 2 mm 고리로 막고 놓으면 고무줄이 당겨 V 테가 V 홈에 박혀요.",
+            dict(text="팔 끝을 손가락으로 살짝 들고 작은 바퀴를 앞에서 꼬치에 끼워요. 멈춤 고리로 막고 놓으면 고무줄이 당겨 V 테가 V 홈에 박혀요.",
                  add=[pc("print", file="045-wheel-small.stl", solid=s["작은바퀴"]), ring2("작은앞고리")]),
             dict(text=f"{SK_A_LEN} mm 손잡이 꼬치를 큰 바퀴 팔 끝 구멍에 앞에서 끼워요.",
                  add=[skw(SK_A_LEN, "손잡이", "손잡이꼬치")]),
-            dict(text="손잡이를 돌려요. 작은 바퀴가 반대로, 더 빨리 돌아요. 작은 바퀴를 손가락으로 잡으면 큰 바퀴도 멈춰요.", add=[]),
+            dict(text="손잡이를 돌려요. 작은 바퀴가 반대로, 더 빨리 돌아요. 작은 바퀴를 손가락으로 살짝 잡으면 큰 바퀴가 잘 안 돌아가요(세게 돌리면 미끄러져요).", add=[]),
         ])

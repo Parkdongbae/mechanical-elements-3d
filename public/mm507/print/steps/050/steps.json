@@ -81,13 +81,13 @@
    "parts": [
     {
      "kind": "print",
-     "label": "8자 틀(가운데 틀, 고리 두 개)",
+     "label": "8자 틀(가운데 틀, 고리 두 개, 허리에 표시 홈)",
      "n": 1,
      "icon": "steps/050/part-frame.webp"
     },
     {
      "kind": "print",
-     "label": "십자(납작한 十 자, 긴 팔에 뚫린 구멍 + 짧은 팔 끝 막힌 구멍 둘)",
+     "label": "십자(납작한 더하기 모양, 긴 팔에 뚫린 구멍 + 짧은 팔 끝 막힌 구멍 둘)",
      "n": 2,
      "icon": "steps/050/part-cross.webp"
     },

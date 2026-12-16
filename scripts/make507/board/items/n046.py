@@ -479,16 +479,16 @@ def post_asm():
 
 # ═════════════════ 목록 ═════════════════
 PARTS = [
-    dict(file="046-fusee.stl", label="퓨지(나선 홈 원뿔) + 손잡이 팔(한 몸)", count=1, make=fusee_print,
-         pose="손잡이 팔이 있는 넓은 면을 바닥에 놓고 뽑아요. 위로 갈수록 좁아지고 홈 윗벽이 45° 비탈이라 받침이 필요 없어요"),
-    dict(file="046-barrel.stl", label="태엽통(끈 북 + 고무줄 감개 + 걸이 핀 + 멈춤 턱, 한 몸)", count=1, make=barrel_print,
-         pose="멈춤 턱이 있는 뒷면(큰 북 쪽)을 바닥에 놓고 뽑아요. 테 아랫면이 45° 비탈이라 받침이 필요 없어요. 끈 구멍은 눈물 모양"),
+    dict(file="046-fusee.stl", label="퓨지(나선 홈이 파인 원뿔) + 손잡이 팔(한 몸)", count=1, make=fusee_print,
+         pose="손잡이 팔이 있는 넓은 면을 바닥에 놓고 뽑아요. 위로 갈수록 좁아지고 홈 윗벽이 45도 비탈이라 받침이 필요 없어요"),
+    dict(file="046-barrel.stl", label="태엽통(북 + 고무줄 감개 + 걸이 핀 + 멈춤 턱, 한 몸)", count=1, make=barrel_print,
+         pose="멈춤 턱이 있는 뒷면(북 쪽)을 바닥에 놓고 뽑아요. 테 아랫면이 45도 비탈이라 받침이 필요 없어요. 끈 구멍은 눈물 모양"),
     dict(file="046-post.stl", label="고무줄 걸이 기둥", count=1, make=post_print,
-         pose="굵은 발을 바닥에 놓고 세워 뽑아요. 위 턱 아랫면이 45° 비탈이라 받침이 필요 없어요"),
+         pose="굵은 발을 바닥에 놓고 세워 뽑아요. 위 턱 아랫면이 45도 비탈이라 받침이 필요 없어요"),
 ]
 SKEWERS = [
-    dict(len=SK_B, count=1, use="태엽통 축(뒤에 2 mm 고리, 앞에 2 mm 고리)", at=[HOLE_B]),
-    dict(len=SK_F, count=1, use="퓨지 축(뒤에 2 mm 고리, 앞에 2 mm 고리)", at=[HOLE_F]),
+    dict(len=SK_B, count=1, use="태엽통 축(뒤와 앞에 멈춤 고리 하나씩)", at=[HOLE_B]),
+    dict(len=SK_F, count=1, use="퓨지 축(뒤와 앞에 멈춤 고리 하나씩)", at=[HOLE_F]),
     dict(len=SK_A, count=1, use="고무줄 걸이 기둥 축", at=[HOLE_A]),
     dict(len=SK_S, count=1, use="멈춤 꼬치(태엽통 멈춤 턱을 막아요)", at=[HOLE_S]),
     dict(len=HANDLE_LEN, count=1, use="퓨지 손잡이(손잡이 팔 끝 구멍에 앞에서 꽂아요)", at=["손잡이 팔 끝"]),
@@ -514,22 +514,24 @@ def _turns_txt(rad):
 
 GUIDE = dict(
     principle="태엽은 많이 감을수록 세게 당기고, 풀릴수록 힘이 약해져요. 여기서는 고무줄이 태엽 노릇을 해요. "
-              "끈은 태엽통에서 퓨지로 건너가 퓨지의 나선 홈에 감겨요. 퓨지는 넓은 쪽부터 좁은 쪽까지 홈이 빙글빙글 이어진 원뿔이에요. "
+              "태엽통은 끈을 감는 북(큰 원통)과 고무줄을 감는 감개(앞쪽의 작은 원통)가 한 몸인 통이에요. "
+              "끈은 태엽통의 북에서 퓨지로 건너가 퓨지의 나선 홈에 감겨요. 퓨지는 넓은 쪽부터 좁은 쪽까지 홈이 빙글빙글 이어진 원뿔이에요. "
               "많이 감아서 고무줄이 셀 때는 끈이 퓨지의 가는 곳(작은 반지름)에 걸리고, 풀려서 고무줄이 약할 때는 굵은 곳(큰 반지름)에 걸려요. "
-              "돌림힘(돌리는 힘 = 끈이 당기는 힘 × 반지름)이 그래서 거의 늘 같아요. 시계가 처음부터 끝까지 고르게 가게 하는 장치예요. "
-              "퓨지 모양은 「고무줄은 늘어난 길이만큼 세게 당긴다」고 보고 계산해서 정했어요.",
+              "퓨지를 돌리는 힘(돌림힘)은 끈이 당기는 힘에 끈이 걸린 반지름을 곱한 만큼이에요. 세게 당길 때는 반지름이 작고 약하게 당길 때는 반지름이 커서, 돌림힘이 거의 늘 같아요. "
+              "시계가 처음부터 끝까지 고르게 가게 하는 장치예요. "
+              "퓨지 모양은 고무줄이 늘어난 길이만큼 세게 당긴다고 보고 계산해서 정했어요.",
     steps=[
         f"꼬치를 잘라요: {SK_B} mm 1개(태엽통), {SK_F} mm 1개(퓨지), {SK_A} mm 1개(걸이 기둥), {SK_S} mm 1개(멈춤 꼬치), {HANDLE_LEN} mm 1개(손잡이). 자른 끝은 사포로 다듬어요.",
-        f"B1 구멍에 {SK_A} mm 꼬치를 뒤에서 꼭 끼워 끝이 뒤판 뒷면과 같게 하고, 고무줄 걸이 기둥을 굵은 발이 뒤판 쪽으로 가게 끝까지 밀어 넣어요. "
+        f"B1 구멍에 {SK_A} mm 꼬치를 뒤에서 꼭 끼워 끝이 뒤판 뒷면과 같게 하고, 고무줄 걸이 기둥(고무줄을 걸어 두는 기둥)을 굵은 발이 뒤판 쪽으로 가게 끝까지 밀어 넣어요. "
         f"C10 구멍에는 {SK_S} mm 멈춤 꼬치를 꽂아요(앞으로 {SK_S - K.BOARD_T:g} mm).",
-        f"G10 구멍에 {SK_B} mm 꼬치를 끼우고 2 mm 고리 1개를 뒤판 앞면까지 밀어 넣어요. 고무줄 한쪽 고리를 태엽통 앞쪽의 걸이 핀에 걸어요. "
-        "태엽통을 큰 북이 뒤판 쪽으로 가게 꼬치에 끼우되, 뒤쪽 멈춤 턱의 빈 곳에 멈춤 꼬치가 들어가게 돌려 끼워요. 앞에 2 mm 고리 1개로 막아요.",
-        f"O10 구멍에 {SK_F} mm 꼬치를 끼우고 2 mm 고리 1개를 넣어요. 퓨지를 손잡이 팔이 앞으로 오게(좁은 쪽이 뒤판 쪽) 끼우고 앞에 2 mm 고리 1개로 막아요. "
+        f"G10 구멍에 {SK_B} mm 꼬치를 끼우고 멈춤 고리 1개를 뒤판 앞면까지 밀어 넣어요. 고무줄 한쪽 끝의 둥근 부분을 태엽통 앞쪽의 걸이 핀(감개 옆에 선 작은 기둥)에 걸어요. "
+        "태엽통을 북이 뒤판 쪽으로 가게 꼬치에 끼우되, 뒤쪽 멈춤 턱(북 뒤쪽에 튀어나온 조각)의 빈 곳에 멈춤 꼬치가 들어가게 돌려 끼워요. 앞에 멈춤 고리 1개로 막아요.",
+        f"O10 구멍에 {SK_F} mm 꼬치를 끼우고 멈춤 고리 1개를 뒤판 앞면까지 밀어 넣어요. 퓨지를 손잡이 팔이 앞으로 오게(좁은 쪽이 뒤판 쪽) 끼우고 앞에 멈춤 고리 1개로 막아요. "
         f"손잡이 팔 끝 구멍에 {HANDLE_LEN} mm 꼬치를 앞에서 꽂아 손잡이를 세워요.",
-        "고무줄의 다른 쪽 고리를 당겨, 걸이 핀에서 작은 감개의 위쪽을 조금 감아 돌린 뒤 B1 걸이 기둥의 홈에 걸어요. "
+        "고무줄의 다른 쪽 끝의 둥근 부분을 당겨, 걸이 핀에서 감개의 위쪽을 조금 감아 돌린 뒤 B1 걸이 기둥의 홈에 걸어요. "
         "태엽통이 반시계 방향으로 돌아가 멈춤 턱이 멈춤 꼬치에 닿아 멈춰요. 이때가 다 풀린 모습이에요.",
-        f"끈({ROPE_CUT // 10} cm)의 한쪽 끝을 퓨지 앞면의 작은 구멍에 앞에서 꿰어 뒤로 빼고, 앞면에 매듭을 지어요. "
-        "끈을 퓨지의 가장 넓은 홈에 조금 감고 위쪽으로 태엽통 북까지 건너가요. 북 위쪽에서 왼쪽으로 감아 내려 북의 작은 구멍에 꿰어 창 안쪽에서 매듭지어요. "
+        f"끈({ROPE_CUT // 10} cm)의 한쪽 끝을 퓨지 홈 쪽에서 앞면의 작은 구멍으로 꿰어 내고, 앞면에서 매듭을 지어요. "
+        "끈을 퓨지의 가장 넓은 홈에 조금 감고 위쪽으로 태엽통 북까지 건너가요. 북 위쪽에서 왼쪽으로 감아 내려 북의 작은 구멍에 꿰어, 북 안쪽에 뚫린 큰 구멍(창) 안에서 매듭지어요. "
         "끈은 느슨하지 않게, 멈춤 턱이 꼬치에 닿아 있는 채로 매요.",
         f"손잡이를 앞에서 보아 시계 방향으로 천천히 {TURNS}바퀴 돌려 감아요. 끈이 태엽통에서 풀려 퓨지 홈의 가는 쪽으로 감기고, 고무줄은 감개에 감기며 늘어나요. "
         "손잡이를 잡은 채 힘을 느껴 보고, 놓으면 고무줄이 태엽통을 되돌려 끈이 퓨지를 거꾸로 돌려요.",
@@ -544,13 +546,13 @@ GUIDE = dict(
         f"3D 모델은 두 축이 세로로 서 있지만, 구멍판에서는 두 축이 뒤판에서 앞으로 나와요. 태엽통은 모델 자리에서 {abs(XB - MODEL_XB):.1f} mm, 퓨지는 {abs(XF - MODEL_XF):.1f} mm 옮겨 G10·O10 에 두었어요(두 축 사이 {D_AX:g} mm, 모델 85 mm).",
         f"퓨지의 나선 홈은 모델의 3.6바퀴 대신 {TURNS}바퀴예요. 끈이 걸리는 반지름은 {R_MAX:g} mm 에서 {r_f(PSI_U):.1f} mm 까지 줄어요(모델과 같은 약 1.5배 차이). "
         "홈은 판화의 계단처럼 한쪽이 평평한 턱이고, 뽑기 쉽게 다른 쪽은 비스듬한 벽이에요.",
-        f"태엽통 북은 지름 {2 * R_B:g} mm 로 키웠어요(모델 약 41 mm). 그래야 태엽통이 한 바퀴보다 적게({THETA_MAX / DEG:.0f}°) 돌아, 고무줄이 감개 위에서 겹치지 않아요.",
+        f"태엽통 북은 지름 {2 * R_B:g} mm 로 키웠어요(모델 약 41 mm). 그래야 태엽통이 한 바퀴보다 적게({THETA_MAX / DEG:.0f}도) 돌아, 고무줄이 감개 위에서 겹치지 않아요.",
         "퓨지 위 네모 열쇠자리 대신 손잡이 팔과 꼬치 손잡이를 달았어요. 판화에 없는 멈춤 턱과 멈춤 꼬치를 더해, 다 풀린 곳과 다 감긴 곳에서 태엽통이 멈추게 했어요(실제 시계에도 감는 것을 막는 장치가 있어요).",
     ],
-    note="퓨지는 손잡이 팔이 있는 넓은 면을, 태엽통은 멈춤 턱이 있는 큰 북 쪽 면을, 걸이 기둥은 굵은 발을 바닥에 놓고 뽑아요. 셋 다 받침(서포트)이 필요 없어요. "
-         "채움은 20% 이상, 벽은 3겹 이상으로 해요. "
-         f"걸이 핀(지름 {2 * PIN_R:g} mm)은 층이 쌓인 방향으로 서 있어 옆으로 꺾이기 쉬워요. 고무줄을 걸 때 핀을 옆으로 세게 젖히지 않아요. "
-         "꼬치 구멍이 너무 꽉 끼거나 헐거우면 시험 조각으로 고른 값을 쓰세요.",
+    note="퓨지는 손잡이 팔이 있는 넓은 면을, 태엽통은 멈춤 턱이 있는 북 쪽 면을, 걸이 기둥은 굵은 발을 바닥에 놓고 뽑아요. 셋 다 서포트(공중에 뜬 부분을 받치는 임시 기둥)가 필요 없어요. "
+         "프린터 설정은 채움(속을 채우는 비율) 20퍼센트 이상, 벽(바깥 테두리 겹 수) 3겹 이상으로 해요. "
+         f"걸이 핀(지름 {2 * PIN_R:g} mm)은 출력할 때 쌓인 켜(층)가 가로로 끊어지기 쉬운 방향으로 서 있어서 옆으로 꺾이기 쉬워요. 고무줄을 걸 때 핀을 옆으로 세게 젖히지 않아요. "
+         "꼬치가 너무 빡빡하면 꼬치 끝을 사포로 살짝 문질러요. 헐거우면 꼬치에 종이테이프를 한 겹 감아요.",
 )
 
 
@@ -705,7 +707,7 @@ def draw_assembly():
     f.arc_arrow(XB, YB, 44, 120, 60)
     f.text(XB, YB + 49, "감을 때 태엽통도 시계 방향", "s")
     # 이름표
-    f.label(XB + R_B * math.cos(-75 * DEG), YB + R_B * math.sin(-75 * DEG), 0, 50, "태엽통 큰 북(끈이 감겨요)", anchor="start")
+    f.label(XB + R_B * math.cos(-75 * DEG), YB + R_B * math.sin(-75 * DEG), 0, 50, "태엽통의 북(끈이 감겨요)", anchor="start")
     f.label(XB + R_SF * 0.7, YB - R_SF * 0.7, -10, 66, "고무줄 감개와 걸이 핀", anchor="start")
     la = 140 * DEG
     f.label(XB + 37 * math.cos(la), YB + 37 * math.sin(la), -104, 162, "멈춤 턱", anchor="start")
@@ -717,8 +719,8 @@ def draw_assembly():
     f.label(XA + POST_LIP_R, YA, -66, 13, "걸이 기둥", anchor="start")
     # 범례(오른쪽)
     x0, y = 700, 80
-    for ln in ["꼬치 자르기", f"{SK_B} mm × 1 (G10 태엽통)", f"{SK_F} mm × 1 (O10 퓨지)", f"{SK_A} mm × 1 (B1 걸이 기둥)",
-               f"{SK_S} mm × 1 (C10 멈춤)", f"{HANDLE_LEN} mm × 1 (손잡이)", "", "고리: 2 mm × 4",
+    for ln in ["꼬치 자르기", f"{SK_B} mm 1개 (G10 태엽통)", f"{SK_F} mm 1개 (O10 퓨지)", f"{SK_A} mm 1개 (B1 걸이 기둥)",
+               f"{SK_S} mm 1개 (C10 멈춤)", f"{HANDLE_LEN} mm 1개 (손잡이)", "", "멈춤 고리: 2 mm 4개",
                "", f"끈 {ROPE_CUT // 10} cm 1줄, 고무줄 1개", f"(접은 길이 약 {BAND_FOLD // 10} cm)"]:
         f.text(x0, y, ln, "s", "start", px=True)
         y += 17
@@ -794,13 +796,13 @@ def draw_parts():
     arm_len = KNOB_R + ARM_W / 2
     f.printed(box(R_BASE - 0.01, 0, arm_len, H_ARM), sw=1.0, dash="3 2")
     f.path(box(KNOB_R - K.FIT_D / 2, 0, KNOB_R + K.FIT_D / 2, H_ARM), "#ffffff", "#9a3412", 0.8)
-    f.dimension(-R_BASE, -2.5, R_BASE, -2.5, f"Ø{2 * R_BASE:.1f}", off=(0, 13))
+    f.dimension(-R_BASE, -2.5, R_BASE, -2.5, f"지름 {2 * R_BASE:.1f}", off=(0, 13))
     f.dimension(0, -8.0, KNOB_R, -8.0, f"손잡이 {KNOB_R:g}", off=(0, 13))
     f.dimension(-R_BASE - 3.5, 0, -R_BASE - 3.5, H_F, f"{H_F:.1f}", off=(-20, 4))
     f.text(R_BASE + 2, zg(0.0) - 1, f"끈 반지름 {R_MAX:g}", "s", "start")
     f.text(R_BASE + 2, zg(PSI_U) - 1, f"끈 반지름 {r_f(PSI_U):.1f}", "s", "start")
     f.text(arm_len + 1, H_ARM / 2 - 1, "손잡이 팔", "s", "start")
-    f.text(0, -17.5, f"홈 깊이 {DG:g}, 홈 바닥 폭 {GW:g}, 피치 {P_F:g}. 끈 매는 구멍 Ø{2 * TIE_R:g}, 손잡이 구멍 Ø{K.FIT_D:g}", "s")
+    f.text(0, -17.5, f"홈 깊이 {DG:g}, 바닥 폭 {GW:g}, 피치 {P_F:g}. 끈 구멍 지름 {2 * TIE_R:g}, 손잡이 구멍 {K.FIT_D:g}", "s")
     # ── 퓨지 앞모습 ──
     f.at(450, 230, 3.6)
     title(450, 70, "퓨지 앞모습")
@@ -821,14 +823,14 @@ def draw_parts():
         f.printed(g, sw=1.0)
     f.printed(box(LUG_R0, 0, LUG_R1, LUG_H), sw=1.0, dash="3 2")
     f.printed(box(R_PIN - PIN_R, ZB_F1, R_PIN + PIN_R, ZB_S1 + 1.5), sw=1.0, dash="3 2")
-    f.dimension(-R_FD, -3, R_FD, -3, f"Ø{2 * R_FD:.1f}", off=(0, 13))
+    f.dimension(-R_FD, -3, R_FD, -3, f"지름 {2 * R_FD:.1f}", off=(0, 13))
     f.dimension(-R_FD - 4, 0, -R_FD - 4, ZB_TOP, f"{ZB_TOP:.1f}", off=(-22, 4))
-    f.text(0, -12.5, f"북 바닥 Ø{2 * R_DF:.1f}, 폭 {W_D:g}", "s")
+    f.text(0, -12.5, f"북 바닥 지름 {2 * R_DF:.1f}, 폭 {W_D:g}", "s")
     f.text(-(WEB_R + RING_IN) / 2, ZB_D0 + 4, "창", "s")
     f.text((WEB_R + RING_IN) / 2, ZB_D0 + 4, "창", "s")
     f.text(LUG_R1 + 1, LUG_H / 2, "멈춤 턱", "s", "start")
-    f.text(R_PIN + 3, ZB_S1 + 3, f"걸이 핀 Ø{2 * PIN_R:g}", "s", "start")
-    f.text(0, ZB_TOP + 2.5, f"감개 Ø{2 * R_C:.1f}", "s")
+    f.text(R_PIN + 3, ZB_S1 + 3, f"걸이 핀 지름 {2 * PIN_R:g}", "s", "start")
+    f.text(0, ZB_TOP + 2.5, f"감개 지름 {2 * R_C:.1f}", "s")
     # ── 태엽통 앞모습 ──
     f.at(560, 640, 3.2)
     title(560, 495, "태엽통 앞모습")
@@ -846,14 +848,14 @@ def draw_parts():
     pc = Polygon([(r, z) for r, z in post_profile()] + [(-r, z) for r, z in reversed(post_profile())]).buffer(0)
     f.printed(pc.difference(box(-K.FIT_D / 2, -1, K.FIT_D / 2, POST_H + 1)))
     f.dimension(-POST_FOOT_R - 3, 0, -POST_FOOT_R - 3, POST_H, f"{POST_H:.1f}", off=(-22, 4))
-    f.dimension(-POST_FOOT_R, -2.5, POST_FOOT_R, -2.5, f"Ø{2 * POST_FOOT_R:g}", off=(0, 13))
+    f.dimension(-POST_FOOT_R, -2.5, POST_FOOT_R, -2.5, f"지름 {2 * POST_FOOT_R:g}", off=(0, 13))
     f.text(POST_SEAT_R + 4, (POST_SEAT[0] + POST_SEAT[1]) / 2 - 1, "고무줄 자리", "s", "start")
     # ── 표 ──
     y = 800
     cols = [
-        (40, ["꼬치 자르기 (지름 5 mm 대나무 꼬치)", f"{SK_B} mm × 1  G10 태엽통 축", f"{SK_F} mm × 1  O10 퓨지 축",
-              f"{SK_A} mm × 1  B1 걸이 기둥", f"{SK_S} mm × 1  C10 멈춤 꼬치", f"{HANDLE_LEN} mm × 1  손잡이",
-              "멈춤 고리(공용): 2 mm × 4개"]),
+        (40, ["꼬치 자르기 (지름 5 mm 대나무 꼬치)", f"{SK_B} mm 1개  G10 태엽통 축", f"{SK_F} mm 1개  O10 퓨지 축",
+              f"{SK_A} mm 1개  B1 걸이 기둥", f"{SK_S} mm 1개  C10 멈춤 꼬치", f"{HANDLE_LEN} mm 1개  손잡이",
+              "멈춤 고리(공용): 2 mm 4개"]),
         (560, ["사서 쓰는 것", f"끈: 지름 1.5 mm 안팎 면실 끈 {ROPE_CUT // 10} cm 1줄", f"고무줄: 접은 길이 약 {BAND_FOLD // 10} cm 1개", "",
                "뽑을 부품(모두 받침 없이)", "퓨지 + 손잡이 팔 1, 태엽통 1, 걸이 기둥 1"]),
     ]
@@ -879,13 +881,13 @@ def draw_steps():
     steps = [
         dict(cap=f"B1 에 {SK_A} mm 꼬치를 꽂고 걸이 기둥을 끝까지 밀어요. C10 에 {SK_S} mm 멈춤 꼬치를 꽂아요.",
              new=[post_g], old=[base], sk=[HOLE_A, HOLE_S]),
-        dict(cap=f"G10 에 {SK_B} mm 꼬치와 2 mm 고리. 고무줄을 걸이 핀에 걸고 태엽통을 끼워요(멈춤 턱 빈 곳에 멈춤 꼬치). 앞 고리로 막아요.",
+        dict(cap=f"G10 에 {SK_B} mm 꼬치와 멈춤 고리. 고무줄을 걸이 핀에 걸고 태엽통을 끼워요(멈춤 턱 빈 곳에 멈춤 꼬치). 앞 멈춤 고리로 막아요.",
              new=[bar_g, ring_b], old=[base, post_g], sk=[HOLE_B], sk_old=[HOLE_A, HOLE_S]),
-        dict(cap=f"O10 에 {SK_F} mm 꼬치와 2 mm 고리, 퓨지(손잡이 팔이 앞), 앞 고리. 팔 끝에 {HANDLE_LEN} mm 손잡이 꼬치.",
+        dict(cap=f"O10 에 {SK_F} mm 꼬치와 멈춤 고리, 퓨지(손잡이 팔이 앞), 앞 멈춤 고리. 팔 끝에 {HANDLE_LEN} mm 손잡이 꼬치.",
              new=[fus_g, ring_f, handle_g], old=[base, post_g, bar_g, ring_b], sk=[HOLE_F], sk_old=[HOLE_A, HOLE_S, HOLE_B]),
         dict(cap="고무줄을 감개 위쪽으로 조금 감아 B1 기둥의 홈에 걸어요. 멈춤 턱이 꼬치에 닿아 멈춰요.",
              new=[band_g], old=[base, post_g, bar_g, ring_b, fus_g, ring_f, handle_g], sk_old=[HOLE_A, HOLE_S, HOLE_B, HOLE_F]),
-        dict(cap=f"끈 {ROPE_CUT // 10} cm: 퓨지 앞면 구멍에 매고 넓은 홈에 조금 감아, 위로 건너가 북 위쪽에서 왼쪽으로 감아 북 구멍에 매요.",
+        dict(cap=f"끈 {ROPE_CUT // 10} cm: 퓨지 앞면 구멍에서 매듭짓고 넓은 홈에 조금 감아, 위로 건너가 북 위쪽에서 왼쪽으로 감아 북 구멍에 매요.",
              new=[rope_g], old=[base, post_g, bar_g, ring_b, fus_g, ring_f, handle_g, band_g], sk_old=[HOLE_A, HOLE_S, HOLE_B, HOLE_F]),
         dict(cap=f"손잡이를 시계 방향으로 {TURNS}바퀴 감아요. 끈은 퓨지의 가는 쪽으로, 고무줄은 감개에 감겨요. 놓으면 되돌아가요.",
              old=[base, post_g, bar_g, ring_b, fus_g, ring_f, handle_g, band_w, rope_w], sk_old=[HOLE_A, HOLE_S, HOLE_B, HOLE_F],
@@ -1019,7 +1021,7 @@ def check():
     psis, r_m, rb_m, rs_m = measured()
     dev = max(abs(a - r_f(p)) for p, a in zip(psis, r_m))
     rows.append(K.row("STL 에서 잰 홈 반지름", dev <= 0.1 and abs(rb_m - R_B) <= 0.1 and abs(rs_m - R_S) <= 0.1,
-                      f"뽑을 퓨지 STL 을 끈이 지나는 높이마다 {len(psis)}번 잘라 잰 끈 반지름이 {r_m[0]:.2f} 에서 {r_m[-1]:.2f} mm, 설계와 가장 큰 차이 {dev:.3f} mm. "
+                      f"뽑을 퓨지 STL 을 끈이 지나는 높이마다 {len(psis)}번 잘라 잰 끈 반지름이 {r_m[0]:.2f} 에서 {r_m[-1]:.2f} mm(재는 구간이 홈 끝 여유까지 조금 더 길어요), 설계와 가장 큰 차이 {dev:.3f} mm. "
                       f"태엽통 STL 에서 잰 북 위 끈 반지름 {rb_m:.2f} mm, 감개 위 고무줄 반지름 {rs_m:.2f} mm"))
     fs, ts, pre, _, _ = torque_measured(80)
     r_t = max(ts) / min(ts)
@@ -1040,8 +1042,8 @@ def check():
     rows.append(K.row("고무줄 길이가 조금 달라도", worst <= 1.10, "접은 길이 " + f"{BAND_FOLD} mm 로 설계. " + ", ".join(txt)))
     ratio_model = 0.408 / 0.245
     rr = R_MAX / r_f(PSI_U)
-    rows.append(K.row("퓨지 반지름 비(모델과 비교)", 1.3 <= rr <= 1.8,
-                      f"끈이 걸리는 반지름 {R_MAX:g} 에서 {r_f(PSI_U):.2f} mm (비 {rr:.2f}). 3D 모델은 {0.408 * K.UNIT:.1f} 에서 {0.245 * K.UNIT:.1f} mm (비 {ratio_model:.2f}), 태엽 힘이 40% 줄어드는 것을 메워요"))
+    rows.append(K.row("퓨지 반지름 비(책 속 모델과 비교)", 1.3 <= rr <= 1.8,
+                      f"끈이 걸리는 반지름 {R_MAX:g} 에서 {r_f(PSI_U):.2f} mm (비 {rr:.2f}). 책 속 모델은 {0.408 * K.UNIT:.1f} 에서 {0.245 * K.UNIT:.1f} mm (비 {ratio_model:.2f}), 태엽 힘이 40퍼센트 줄어드는 것을 메워요"))
     # 2. 나선 홈
     tip = P_F - GW - DG
     side2 = min(r_fl(p - TAU) - r_fl(p) for p in np.linspace(0.0, PSI_1, 60)) + DG
@@ -1055,24 +1057,24 @@ def check():
     ang = math.atan2(dz, sp_min) / DEG
     rows.append(K.row("끈이 홈에서 벗어나지 않음", ang <= 20.0 and lane_lo <= zf_lo and zf_hi <= lane_hi,
                       f"퓨지에서 끈이 떠나는 높이 {zf_lo:.1f}~{zf_hi:.1f} mm 가 태엽통 북 {lane_lo:.1f}~{lane_hi:.1f} mm 안에 있어요. "
-                      f"끈이 북의 다른 끝에 있어도 기울기 {ang:.0f}° 로, 홈 벽(한쪽 평평한 턱, 다른 쪽 45° 비탈)을 넘지 않아요. 홈 깊이 {DG:g} mm"))
+                      f"끈이 북의 다른 끝에 있어도 기울기 {ang:.0f}도로, 홈 벽(한쪽 평평한 턱, 다른 쪽 45도 비탈)을 넘지 않아요. 홈 깊이 {DG:g} mm"))
     # 3. 끈 길이, 양 끝
     rows.append(K.row("끈 자를 길이", ROPE_PATH + 2 * KNOT <= ROPE_CUT,
-                      f"퓨지 구멍 {HOLE_LEN_F:.0f} + 홈 {ROPE_ON_F0:.0f} + 건너감 {span_len(R_MAX):.0f} + 북 {R_B * WRAP_B0:.0f} + 북 구멍 {R_DF - RING_IN:.0f} = {ROPE_PATH:.0f} mm, "
-                      f"매듭 여유 {KNOT:.0f} mm 씩 두 번을 더해 {ROPE_CUT // 10} cm 로 잘라요"))
+                      f"퓨지 구멍 {HOLE_LEN_F:.0f} + 홈 {ROPE_ON_F0:.0f} + 건너감 {span_len(R_MAX):.0f} + 북 {R_B * WRAP_B0:.0f} + 북 구멍 {R_DF - RING_IN:.0f} = {ROPE_PATH:.0f} mm 에 "
+                      f"매듭 여유 {KNOT:.0f} mm 씩 두 번을 더하면 {ROPE_PATH + 2 * KNOT:.0f} mm 이고, 50 mm 단위로 올려 {ROPE_CUT // 10} cm 로 잘라요"))
     win = windows2d()
     tie_pt = Point((RING_IN - 3.0) * math.cos(LAM_TIE), (RING_IN - 3.0) * math.sin(LAM_TIE)).buffer(2.0)
     in_win = win.buffer(1e-6).contains(tie_pt)
     hole_ok = r_f(PSI_TIE) - TIE_R >= r_fl(PSI_TIE) - 0.3 and r_f(PSI_TIE) + TIE_R <= R_BASE - 1.0
     rows.append(K.row("끈 양 끝 매는 자리", in_win and hole_ok and WB_MIN >= 20 * DEG and WRAP_B0 <= 330 * DEG,
-                      f"퓨지 쪽: 앞면에서 홈까지 뚫린 Ø{2 * TIE_R:g} 구멍(앞면에 매듭). 태엽통 쪽: 북 바닥에서 창으로 뚫린 눈물 구멍(창 안에 매듭, 매듭 자리 4 mm 있음). "
-                      f"북에 감긴 끈은 다 풀린 때 {WRAP_B0 / DEG:.0f}°, 다 감은 때 {WB_MIN / DEG:.0f}° 라 한 바퀴보다 적어 겹치지 않아요"))
+                      f"퓨지 쪽: 앞면에서 홈까지 뚫린 지름 {2 * TIE_R:g} 구멍(앞면에 매듭). 태엽통 쪽: 북 바닥에서 창으로 뚫린 눈물 구멍(창 안에 매듭, 매듭 자리 4 mm 있음). "
+                      f"북에 감긴 끈은 다 풀린 때 {WRAP_B0 / DEG:.0f}도, 다 감은 때 {WB_MIN / DEG:.0f}도라 한 바퀴보다 적어 겹치지 않아요"))
     # 4. 고무줄
     s_max = R_S * THETA_MAX
     stretch_ratio = (L0_BAND + L_PRE + s_max) / L0_BAND
     rows.append(K.row("고무줄 늘어남", L_PRE >= 30 and stretch_ratio <= 2.6,
                       f"접은 길이 {L0_BAND:.0f} mm 고무줄을 다 풀린 때 {L_PRE:.0f} mm, 다 감은 때 {L_PRE + s_max:.0f} mm 늘려요(원래의 {stretch_ratio:.2f}배 길이, 3배 이하). "
-                      f"태엽통은 {THETA_MAX / DEG:.0f}° 돌고 고무줄은 감개(반지름 {R_S:g})에 {s_max:.0f} mm 감겨요"))
+                      f"태엽통은 {THETA_MAX / DEG:.0f}도 돌고 고무줄은 감개(반지름 {R_S:g})에 {s_max:.0f} mm 감겨요"))
     worst_pin, worst_self = 1e9, 1e9
     for i in range(41):
         th = STOP_LO + (STOP_HI - STOP_LO) * i / 40
@@ -1086,7 +1088,7 @@ def check():
         T2c = (T2[0] + (P[0] - T2[0]) * kb, T2[1] + (P[1] - T2[1]) * kb)
         worst_self = min(worst_self, seg_seg(A, Tc, T2c, P) - BAND_T)
     rows.append(K.row("고무줄이 핀·자기 자신과 안 닿음", worst_pin >= 0.5 and worst_self >= 0.5,
-                      f"감개에 감긴 각 {W0 / DEG + STOP_LO / DEG:.0f}°~{(W0 + STOP_HI) / DEG:.0f}° (한 바퀴보다 적음). 걸이 핀과 늘어난 고무줄 사이 가장 가까운 틈 {worst_pin:.1f} mm, "
+                      f"감개에 감긴 각 {W0 / DEG + STOP_LO / DEG:.0f}도~{(W0 + STOP_HI) / DEG:.0f}도 (한 바퀴보다 적음). 걸이 핀과 늘어난 고무줄 사이 가장 가까운 틈 {worst_pin:.1f} mm, "
                       f"핀으로 가는 고무줄과 기둥으로 가는 고무줄 사이 {worst_self:.1f} mm"))
     z_face = Z_B_BACK + ZB_F1
     gap_face = (Z_BAND - BAND_T) - z_face
@@ -1101,9 +1103,9 @@ def check():
     sig = 32 * f_des * h_arm / (math.pi * (2 * PIN_R) ** 3)
     s_layer = 15.0                                # PLA 층 사이 당김 세기를 낮게 잡은 값(MPa)
     rows.append(K.row("걸이 핀이 고무줄 힘을 버팀", s_layer / sig >= 2.0 and 2 * PIN_R >= 4.0 - 1e-9,
-                      f"가정: 고무줄이 가장 세게 당길 때 {f_band:g} N 안팎(약 {f_band * 102:.0f} g 무게), 여유를 두어 {f_des:g} N. "
-                      f"지름 {2 * PIN_R:g} mm 핀의 뿌리에서 {h_arm:g} mm 떨어진 곳에 걸리면 뿌리 1 mm² 에 걸리는 힘 {sig:.1f} N, "
-                      f"층 사이가 버티는 힘을 낮게 잡은 1 mm² 에 {s_layer:g} N 의 {s_layer / sig:.1f}분의 1"))
+                      f"가정: 고무줄이 가장 세게 당길 때 {f_band:g} 뉴턴(N, 힘의 단위) 안팎(약 {f_band * 102:.0f} g 무게), 여유를 두어 {f_des:g} N. "
+                      f"지름 {2 * PIN_R:g} mm 핀의 뿌리에서 {h_arm:g} mm 떨어진 곳에 걸리면 뿌리 단면 1 제곱밀리미터에 걸리는 힘 {sig:.1f} N, "
+                      f"층 사이가 버티는 힘을 낮게 잡은 1 제곱밀리미터당 {s_layer:g} N 과 견주면 걸리는 힘이 그 {s_layer / sig:.1f}분의 1"))
     # 5. 멈춤 턱
     stud = Point(XS - XB, YS - YB).buffer(K.SKEWER_D / 2, 32)
     lug = lug2d()
@@ -1114,8 +1116,8 @@ def check():
     g_mid = min(lug_gap(STOP_LO + 0.02 + (STOP_HI - STOP_LO - 0.04) * i / 30) for i in range(31))
     eng = (SK_S - K.BOARD_T) - Z_B_BACK
     rows.append(K.row("멈춤 턱이 두 끝에서 멈춤", g_lo <= 0.6 and g_hi <= 0.6 and g_mid > 0.0 and STOP_HI > THETA_MAX and PSI_D_HI <= PSI_1 - 0.3 and eng >= 4.0,
-                      f"다 풀린 쪽 {STOP_LO / DEG:.0f}° 와 다 감긴 쪽 {STOP_HI / DEG:.0f}° 에서 멈춤 턱과 꼬치 틈 {g_lo:.2f}·{g_hi:.2f} mm, 그 사이에서는 {g_mid:.2f} mm 이상 떨어져 돌아요. "
-                      f"멈춤에서도 끈은 홈 안(홈 끝까지 {(PSI_1 - PSI_D_HI) / TAU * 360:.0f}° 남음), 꼬치가 턱에 {eng:.1f} mm 걸려요"))
+                      f"다 풀린 쪽 {STOP_LO / DEG:.0f}도와 다 감긴 쪽 {STOP_HI / DEG:.0f}도에서 멈춤 턱과 꼬치 틈 {g_lo:.2f}·{g_hi:.2f} mm, 그 사이에서는 {g_mid:.2f} mm 이상 떨어져 돌아요. "
+                      f"멈춤에서도 끈은 홈 안(홈 끝까지 {(PSI_1 - PSI_D_HI) / TAU * 360:.0f}도 남음), 꼬치가 턱에 {eng:.1f} mm 걸려요"))
     # 6. 앞뒤 쌓기
     mid_f = (z_rope(0.0) + z_rope(PSI_D_HI)) / 2
     mid_b = Z_B_BACK + (ZB_D0 + ZB_D1) / 2
@@ -1146,7 +1148,7 @@ def check():
         v = vol(barrel_asm(th) ^ st["멈춤꼬치"])
         if v > worst:
             worst, where = v, f"태엽통-멈춤꼬치 멈춤 {th / DEG:.0f}°"
-    rows.append(K.row("부품 겹침 0 (9자세 + 멈춤 둘)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} mm³ {where}".rstrip()))
+    rows.append(K.row("부품 겹침 0 (9자세 + 멈춤 둘)", worst < 0.5, f"가장 큰 겹침 {worst:.3f} 세제곱 mm {where}".rstrip()))
     # 8. 끈·고무줄이 부품과 안 닿음(끈 굵기를 0.3 mm 줄여 봄: 홈 바닥에 얹히는 것은 닿는 것이 맞음)
     worst_c, where_c = 0.0, ""
     for rho in [PSI_U * i / 8 for i in range(9)]:
@@ -1162,7 +1164,7 @@ def check():
         v = vol(rope ^ band)
         if v > worst_c:
             worst_c, where_c = v, "끈-고무줄"
-    rows.append(K.row("끈·고무줄이 다른 부품에 안 닿음", worst_c < 1.0, f"가장 큰 겹침 {worst_c:.3f} mm³ {where_c}".rstrip()))
+    rows.append(K.row("끈·고무줄이 다른 부품에 안 닿음", worst_c < 1.0, f"가장 큰 겹침 {worst_c:.3f} 세제곱 mm {where_c}".rstrip()))
     # 9. 살 두께
     walls = dict(퓨지_홈사이땅=tip, 퓨지_홈바닥안쪽=r_fl(PSI_1) - K.TURN_D / 2, 퓨지_뒤축통=R_HUB_TOP - K.TURN_D / 2,
                  퓨지_손잡이구멍둘레=ARM_W / 2 - K.FIT_D / 2, 퓨지_끈구멍밖=R_BASE - r_f(PSI_TIE) - TIE_R,
@@ -1202,7 +1204,7 @@ def check():
     rows.append(K.row("고무줄이 마찰을 이기고 되감음", bar_ratio >= 3.0 and fus_ratio >= 3.0,
                       f"꼬치 둘레 마찰(마찰계수 0.3)보다 고무줄이 태엽통을 돌리는 힘이 {bar_ratio:.1f}배, 끈이 퓨지를 돌리는 힘이 {fus_ratio:.1f}배 커요"))
     rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05,
-                      f"도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}"))
+                      f"도는 구멍 지름 {K.TURN_D}, 꼭 끼는 구멍 지름 {K.FIT_D}, 꼬치 지름 {K.SKEWER_D}"))
     return rows
 
 
@@ -1224,23 +1226,23 @@ def steps3d():
                  add=[dict(kind="skewer", len=SK_A, at=HOLE_A, solid=sk(HOLE_A, SK_A)),
                       dict(kind="print", file="046-post.stl", solid=post_asm()),
                       dict(kind="skewer", len=SK_S, at=HOLE_S, solid=sk(HOLE_S, SK_S))]),
-            dict(text=f"G10 구멍에 {SK_B} mm 꼬치를 꽂고 얇은 고리(2 mm) 1개를 뒤판 앞면까지 밀어 넣어요.",
+            dict(text=f"G10 구멍에 {SK_B} mm 꼬치를 꽂고 멈춤 고리 1개를 뒤판 앞면까지 밀어 넣어요.",
                  add=[dict(kind="skewer", len=SK_B, at=HOLE_B, solid=sk(HOLE_B, SK_B)),
                       dict(kind="ring", t=2, solid=ring_at(XB, YB, 0.0))]),
-            dict(text="고무줄 한쪽 고리를 태엽통 앞쪽 걸이 핀에 먼저 걸어 둬요. 태엽통을 큰 북이 뒤판 쪽으로 가게 꼬치에 끼워요. 뒤쪽 멈춤 턱의 빈 곳에 멈춤 꼬치가 들어가게 돌려 맞춰요. 앞에 얇은 고리 1개로 막아요.",
+            dict(text="고무줄 한쪽 끝의 둥근 부분을 태엽통 앞쪽 걸이 핀에 먼저 걸어 둬요. 태엽통을 북이 뒤판 쪽으로 가게 꼬치에 끼워요. 뒤쪽 멈춤 턱의 빈 곳에 멈춤 꼬치가 들어가게 돌려 맞춰요. 앞에 멈춤 고리 1개로 막아요.",
                  add=[dict(kind="print", file="046-barrel.stl", solid=barrel_asm(0.0)),
                       dict(kind="ring", t=2, solid=ring_at(XB, YB, Z_RB_F))]),
-            dict(text=f"O10 구멍에 {SK_F} mm 꼬치와 얇은 고리 1개. 퓨지를 손잡이 팔이 앞으로 오게 끼우고 얇은 고리로 막아요. "
+            dict(text=f"O10 구멍에 {SK_F} mm 꼬치와 멈춤 고리 1개. 퓨지를 손잡이 팔이 앞으로 오게 끼우고 앞에 멈춤 고리 1개로 막아요. "
                       f"팔 끝 구멍에 {HANDLE_LEN} mm 꼬치를 앞에서 꽂아 손잡이를 세워요.",
                  add=[dict(kind="skewer", len=SK_F, at=HOLE_F, solid=sk(HOLE_F, SK_F)),
                       dict(kind="ring", t=2, solid=ring_at(XF, YF, 0.0)),
                       dict(kind="print", file="046-fusee.stl", solid=fusee_asm(0.0)),
                       dict(kind="ring", t=2, solid=ring_at(XF, YF, Z_RF_F)),
                       dict(kind="skewer", len=HANDLE_LEN, solid=handle_asm(0.0))]),
-            dict(text="고무줄의 다른 쪽 고리를 당겨 작은 감개 위쪽을 조금 감아 돌리고, B1 걸이 기둥의 홈에 걸어요. 태엽통이 돌아가 멈춤 턱이 멈춤 꼬치에 닿으면 다 풀린 모습이에요.",
+            dict(text="고무줄의 다른 쪽 끝의 둥근 부분을 당겨 감개 위쪽을 조금 감아 돌리고, B1 걸이 기둥의 홈에 걸어요. 태엽통이 돌아가 멈춤 턱이 멈춤 꼬치에 닿으면 다 풀린 모습이에요.",
                  add=[dict(kind="buy", label=f"고무줄(접은 길이 약 {BAND_FOLD // 10} cm)", solid=band)]),
-            dict(text=f"끈({ROPE_CUT // 10} cm) 한쪽 끝을 퓨지 앞면 작은 구멍에 꿰어 앞에서 매듭지어요. 넓은 홈에 조금 감고 위로 건너가, "
-                      "태엽통 북 위쪽에서 왼쪽으로 감아 북 구멍에 꿰어 창 안에서 매요. 느슨하지 않게 매요.",
+            dict(text=f"끈({ROPE_CUT // 10} cm) 한쪽 끝을 퓨지 홈 쪽에서 앞면 작은 구멍으로 꿰어 내고 앞면에서 매듭지어요. 넓은 홈에 조금 감고 위로 건너가, "
+                      "태엽통 북 위쪽에서 왼쪽으로 감아 북 구멍에 꿰어 북 안쪽의 큰 구멍(창) 안에서 매요. 느슨하지 않게 매요.",
                  add=[dict(kind="buy", label=f"끈(지름 1.5 mm 면실) {ROPE_CUT // 10} cm", solid=rope)]),
             dict(text=f"손잡이를 시계 방향으로 천천히 {TURNS}바퀴 감아요. 끈이 퓨지의 가는 쪽으로 감기고 고무줄이 늘어나요. "
                       "손잡이를 잡은 힘이 처음과 끝이 비슷한지 느껴 보고, 놓아서 되돌아가는 것을 봐요.", add=[]),

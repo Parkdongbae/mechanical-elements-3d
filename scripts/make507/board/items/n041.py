@@ -251,12 +251,12 @@ def handle_solid(th1=TH_VIEW):
 
 # ═════════════════ 목록 ═════════════════
 PARTS = [
-    dict(file="041-gear-top.stl", label=f"위 기어({Z1}이, 비스듬한 이) + 육각 돌기(한 몸)", count=1, make=gear1_solid,
-         pose="기어 뒷면(돌기 반대쪽)을 바닥에 놓고 뽑아요. 이가 비스듬해도 위로 갈수록 한쪽으로만 조금씩 밀려서 받침 필요 없음"),
-    dict(file="041-gear-bottom.stl", label=f"아래 기어({Z2}이, 반대로 비스듬한 이)", count=1, make=gear2_solid,
-         pose="한쪽 면을 바닥에 놓고 뽑아요. 받침 필요 없음"),
+    dict(file="041-gear-top.stl", label=f"위 기어(이 {Z1}개, 비스듬한 이) + 육각 돌기(한 몸)", count=1, make=gear1_solid,
+         pose="기어 뒷면(돌기 반대쪽)을 바닥에 놓고 뽑아요. 이가 비스듬해도 위로 갈수록 한쪽으로만 조금씩 밀려서 서포트(공중에 뜬 곳을 받치는 임시 기둥) 필요 없음"),
+    dict(file="041-gear-bottom.stl", label=f"아래 기어(이 {Z2}개, 반대로 비스듬한 이)", count=1, make=gear2_solid,
+         pose="한쪽 면을 바닥에 놓고 뽑아요. 서포트 필요 없음"),
     dict(file="041-arm.stl", label="손잡이 팔(육각 홈 + 꼬치 구멍)", count=1, make=arm_print,
-         pose="육각 홈이 위로 열리게 뒤집어 눕혀서 뽑아요(바닥 쪽 2 mm 가 뚜껑). 받침 필요 없음"),
+         pose="육각 홈이 위로 열리게 뒤집어 눕혀서 뽑아요(바닥 쪽 2 mm 가 뚜껑). 서포트 필요 없음"),
 ]
 SKEWERS = [
     dict(len=SK1_LEN, count=1, use="위 기어 축 (뒤로 2 mm, 앞에 두꺼운 고리)", at=[H1]),
@@ -267,32 +267,33 @@ RINGS = {2: 0, 4: 2}
 BUY = []
 
 GUIDE = dict(
-    principle=f"기어의 이를 비스듬하게 기울이면 이가 한꺼번에 닿지 않고 조금씩 차례로 닿아서 조용하고 부드럽게 돌아요. "
+    principle=f"기어의 이(톱니)를 비스듬하게 기울이면 이가 한꺼번에 닿지 않고 조금씩 차례로 닿아서 조용하고 부드럽게 돌아요. "
               f"두 기어는 이가 서로 반대로 비스듬해야 맞물려요. 이가 {Z1}개인 작은 기어를 한 바퀴 돌리면 이가 {Z2}개인 큰 기어는 반대 방향으로 한 바퀴가 못 돼요. "
-              f"그런데 한쪽으로만 비스듬한 이는 돌릴 때 기어를 옆으로 밀어요. 이 밀림은 뒤판과 멈춤 고리가 받아 줘요. "
+              f"그런데 한쪽으로만 비스듬한 이는 돌릴 때 기어를 옆으로 밀어요. 이 밀림은 뒤판과 두꺼운 고리가 받아 줘요. "
               f"(말 풀이: 피치원 = 두 기어가 서로 굴러 닿는 가상의 원, 모듈 = 이의 크기를 나타내는 수, 백래시 = 이 사이의 헐거운 틈.)",
     steps=[
         f"꼬치를 {SK1_LEN} mm 1개, {SK2_LEN} mm 1개, {HANDLE_LEN} mm 1개로 잘라요. 자른 끝은 사포로 다듬어요.",
         f"뒤판 뒤에서 {H1} 구멍에 {SK1_LEN} mm 꼬치를, {H2} 구멍에 {SK2_LEN} mm 꼬치를 꼭 끼워요. 꼬치 뒤끝은 뒤판 뒷면에서 2 mm 나와요.",
         f"아래 기어(큰 것)를 {H2} 꼬치에 끼워요. 뒤판에 닿을 때까지 밀어요. 가볍게 돌아야 해요.",
-        f"위 기어(육각 돌기가 있는 작은 것)를 {H1} 꼬치에 끼워요. 육각 돌기가 앞으로 오게 하고, 두 기어의 이가 맞물리게 살짝 돌려 가며 밀어요. 두 기어의 이 줄무늬가 서로 반대 방향이면 맞게 낀 거예요.",
+        f"위 기어(육각 돌기가 있는 작은 것)를 {H1} 꼬치에 끼워요. 육각 돌기가 앞으로 오게 하고, 두 기어의 이가 맞물리게 살짝 돌려 가며 밀어요. 앞에서 볼 때 두 기어의 이가 기울어진 방향이 서로 반대(거울에 비친 모양)이면 맞게 낀 거예요.",
         f"손잡이 팔의 육각 홈을 위 기어의 육각 돌기에 끼워요. 팔 끝이 위를 보게 해요. 팔은 아래 기어 윗면에 안 닿고 조금 떠 있어요.",
-        "두 꼬치 앞에 두꺼운 고리(4 mm)를 1개씩 밀어 넣어요. 위 기어 쪽은 팔 앞에, 아래 기어 쪽은 기어 앞에 넣고, 기어와 0.3 mm 쯤 헐렁해야 가볍게 돌아요. 고리가 앞으로 밀려 나오지 않게 꼭 눌러 끼워요.",
+        "두 꼬치 앞에 두꺼운 고리(4 mm)를 1개씩 밀어 넣어요. 위 기어 쪽은 팔 앞에, 아래 기어 쪽은 기어 앞에 넣고, 기어와 고리 사이에 종이 두세 장 두께쯤 틈이 있어야 가볍게 돌아요. 고리가 앞으로 밀려 나오지 않게 꼭 눌러 끼워요.",
         f"{HANDLE_LEN} mm 꼬치를 팔 끝 구멍에 앞에서 꽂아요. 꼬치 뒤끝이 팔 뒷면과 나란하게 해요.",
         "손잡이를 잡고 위 기어를 시계 방향으로 돌려요. 아래 기어가 반대로, 더 느리게 돌아요.",
     ],
-    ask=[f"위 기어(이 {Z1}개)를 한 바퀴 돌리면 아래 기어(이 {Z2}개)는 어느 쪽으로 몇 바퀴쯤 돌까요? 곧은 이 기어(24번)와 비교하면 소리와 부드러움이 어떻게 다를까요?",
+    ask=[f"위 기어(이 {Z1}개)를 한 바퀴 돌리면 아래 기어(이 {Z2}개)는 어느 쪽으로 몇 바퀴쯤 돌까요? 곧은 이 기어(평기어)와 비교하면 소리와 부드러움이 어떻게 다를까요?",
          "손잡이를 놓고 아래 기어를 손가락으로 돌려 보세요. 두 기어가 옆으로 밀리는 느낌이 나는지, 돌리는 방향을 바꾸면 밀리는 쪽도 바뀌는지 살펴봐요."],
     simplify=[
-        f"3D 모델은 가로축 둘이 위아래로 놓였고(축 사이 {MODEL_DIST:.1f} mm), 여기서는 뒤판에 수직인 꼬치 둘에 기어를 끼워요(24번 평기어와 같은 방식). 위 {H1}, 아래 {H2}, 축 사이 {C_DIST:g} mm(4칸)로 맞췄어요. "
-        f"축 사이를 격자에 맞추려고 모듈을 모델의 {MODEL_MOD:.3f} 에서 {M:.3f} 로 키웠어요(기어 지름 약 1.4% 커짐). 잇수 {Z1} : {Z2}, 속도 비는 그대로예요.",
-        f"모델의 이 폭은 {F:g} mm, 이가 기울어진 각은 {BETA:g}° 예요. 같은 값으로 만들었어요. 기어마다 앞뒤 비틀림은 달라요(작은 기어 {A1_DEG:.0f}°, 큰 기어 {A2_DEG:.0f}°). 이가 기울어진 각이 같으려면 지름이 작은 기어를 더 비틀어야 해요.",
+        f"3D 모델은 가로축 둘이 위아래로 놓였고(축 사이 {MODEL_DIST:.1f} mm), 여기서는 뒤판에 수직인 꼬치 둘에 기어를 끼워요(평기어와 같은 방식). 위 {H1}, 아래 {H2}, 축 사이 {C_DIST:g} mm(구멍 4칸)로 맞췄어요. "
+        f"축 사이를 구멍 칸에 맞추려고 이의 크기(모듈)를 모델보다 조금 키웠어요(기어 지름이 1.4퍼센트쯤 커져요). 잇수는 {Z1}개와 {Z2}개 그대로라서 속도 비는 같아요.",
+        f"모델의 이 폭은 {F:g} mm, 이가 기울어진 각은 {BETA:g}° 예요. 같은 값으로 만들었어요. 기어마다 앞면과 뒷면의 비틀린 각은 달라요(작은 기어 {A1_DEG:.0f}°, 큰 기어 {A2_DEG:.0f}°). 이가 기울어진 각이 같으려면 지름이 작은 기어를 더 비틀어야 해요.",
         f"3D 모델의 기어는 속이 꽉 찬 판이에요. 출력할 때 재료가 많이 들어서 바퀴살과 창을 냈어요(창도 이와 같이 비틀려요). 이 모양은 그대로예요.",
         f"출력할 때 이 두께를 기어마다 {BL} mm 씩 깎아 이 사이에 틈(백래시)을 줬어요.",
         "모델에는 손잡이가 없어요. 손잡이 팔을 따로 뽑아 위 기어 앞 육각 돌기에 끼우고 거기에 꼬치 손잡이를 꽂아요. 팔을 기어에 한 몸으로 붙이면 큰 기어 윗면에 닿거나 받침 없이는 못 뽑아서 갈랐어요.",
         "모델은 기어가 축에 끼어 같이 돌지만, 여기서는 꼬치가 뒤판에 꼭 끼어 멈춰 있고 기어가 그 둘레를 돌아요. 모델의 받침 기둥·끝 고리·회전 화살표·이름표는 만들지 않았어요.",
     ],
-    note="두 기어 모두 뒷면을 바닥에 놓고 뽑아요(받침 없음, 이가 37° 쯤 기울어도 층이 조금씩 밀려 쌓여요). 이가 가늘어서 채움 20% 이상, 벽 3겹 이상을 권해요. "
+    note="두 기어 모두 뒷면을 바닥에 놓고 뽑아요. 프린터는 얇은 층(한 겹)을 위로 쌓는데, 이가 한쪽으로만 기울어 위 층이 아래 층에 조금씩 걸쳐 올라가니 서포트(공중에 뜬 곳을 받치는 임시 기둥) 없이 뽑혀요. "
+         "이가 가늘어서 출력 프로그램(슬라이서)에서 속 채우기를 20퍼센트 이상, 바깥벽을 3겹 이상으로 하길 권해요. "
          "두 기어는 같은 프린터·같은 설정으로 뽑아야 이가 잘 맞아요. 이 사이가 너무 빡빡하면 이 옆면을 사포로 살짝 문질러요. "
          "위 기어와 아래 기어는 비틀린 방향이 서로 반대(거울 모양)이니 바꿔 끼우지 않게 이름을 써 두세요.",
 )
@@ -376,15 +377,15 @@ def draw_assembly():
     f.skewer_end(P2[0], P2[1], H2, dy=-9.5)
     f.arc_arrow(P1[0], P1[1], RA1 + 4.5, 20, -50)
     f.arc_arrow(P2[0], P2[1], RA2 + 4.5, 160, 230)
-    f.text(P1[0] - 46, P1[1] + 26, f"위 기어 {Z1}이(시계)", "t")
-    f.text(P2[0] + 52, P2[1] - 22, f"아래 기어 {Z2}이(반시계)", "t")
+    f.text(P1[0] - 46, P1[1] + 26, f"위 기어 이 {Z1}개(시계)", "t")
+    f.text(P2[0] + 52, P2[1] - 22, f"아래 기어 이 {Z2}개(반시계)", "t")
     hx, hy = handle_pt()
     f.label(hx, hy, hx + 22, hy + 16, "손잡이 꼬치", "start")
     f.dimension(P1[0] + 38, P1[1], P2[0] + 38, P2[1], f"축 사이 {C_DIST:g} mm", (14, 0))
     base = oy - 13 * sc + 26
     f.text(20, base + 30, "주황 빗금 = 출력 부품(앞면 모양: 이가 곧게 선 단면), 갈색 원 = 꼬치 끝, 주황 점선 = 피치원, 파란 글자 = 꽂는 구멍 이름.", "s", "start", px=True)
     f.text(20, base + 48, f"꼬치: {H1} 에 {SK1_LEN} mm, {H2} 에 {SK2_LEN} mm, 손잡이 {HANDLE_LEN} mm. 두꺼운 고리(4 mm) 2개. 이는 앞뒤로 갈수록 비틀려요(위 {A1_DEG:.0f}°, 아래 {A2_DEG:.0f}°, 서로 반대 방향).", "s", "start", px=True)
-    f.text(20, base + 66, f"잇수 {Z1} : {Z2} 이라서 위 기어가 한 바퀴 돌면 아래 기어는 {Z1 / Z2:.2f} 바퀴, 반대로 돌아요.", "s", "start", px=True)
+    f.text(20, base + 66, f"잇수가 {Z1}개와 {Z2}개라서 위 기어가 한 바퀴 돌면 아래 기어는 {Z1 / Z2:.2f} 바퀴, 반대로 돌아요.", "s", "start", px=True)
     top = base + 100
     f.text(20, top, "옆모습: 축 자리를 지나는 자름면 (왼쪽이 뒤판, 갈색 선 = 피치원에서 이가 지나가는 길: 한쪽으로 비스듬)", "h", "start", px=True)
     sv = 4.0
@@ -419,27 +420,27 @@ def draw_parts():
     f.text(20, 30, f"{NO:03d} {NAME} — 뽑을 부품 3개와 꼬치 자르기 표", "h", "start", px=True)
     s1 = 3.0
     f.at(190, 190, s1)
-    f.text(190, 62, f"① 위 기어 1개 ({Z1}이)", "t", px=True)
+    f.text(190, 62, f"① 위 기어 1개 (이 {Z1}개)", "t", px=True)
     f.printed(plan_of(1), 0.95)
     f.path(boss_plan(), "none", "#9a3412", 1.0, 1.0)
     f.path(Point(0, 0).buffer(RP1, 128), "none", "#c2410c", 0.6, 1.0, dash="2 2")
     f.dimension(-RA1, -RA1 - 6, RA1, -RA1 - 6, f"이끝 지름 {2 * RA1:.1f}", (0, 14))
     f.label(HEX_AF / 2 * 0.7, HEX_AF / 2 * 0.5, RA1 + 4, 10, f"육각 돌기 {HEX_AF:g}", "start")
-    f.label(-HUB1 * 0.5, 0, -RA1 - 2, 6, f"꼬치 구멍 Ø{K.TURN_D:g}", "end")
-    f.text(190, 190 + s1 * RA1 + 62, f"앞면 모양. 기어 두께 {F:g} + 받침 {FLANGE_T:g} + 돌기 {HEX_H:g}. 모듈 {M:.3f}", "s", px=True)
+    f.label(-HUB1 * 0.5, 0, -RA1 - 2, 6, f"꼬치 구멍 지름 {K.TURN_D:g}", "end")
+    f.text(190, 190 + s1 * RA1 + 62, f"앞면 모양. 기어 두께 {F:g}, 받침 원판 {FLANGE_T:g}, 돌기 {HEX_H:g}. 모듈(이의 크기) {M:.3f}", "s", px=True)
     f.at(530, 190, s1)
-    f.text(530, 62, f"② 아래 기어 1개 ({Z2}이)", "t", px=True)
+    f.text(530, 62, f"② 아래 기어 1개 (이 {Z2}개)", "t", px=True)
     f.printed(plan_of(2), 0.95)
     f.path(Point(0, 0).buffer(RP2, 128), "none", "#c2410c", 0.6, 1.0, dash="2 2")
     f.dimension(-RA2, -RA2 - 6, RA2, -RA2 - 6, f"이끝 지름 {2 * RA2:.1f}", (0, 14))
-    f.label(-HUB2 * 0.5, 0, -RA2 - 2, 14, f"꼬치 구멍 Ø{K.TURN_D:g}", "end")
+    f.label(-HUB2 * 0.5, 0, -RA2 - 2, 14, f"꼬치 구멍 지름 {K.TURN_D:g}", "end")
     f.label(RF2 * 0.7, -RF2 * 0.3, RA2 + 3, -RA2 * 0.5, f"바퀴살 창(살 {SPOKE2:g})", "start")
     f.text(530, 190 + s1 * RA2 + 62, f"앞면 모양. 기어 두께 {F:g}. 모듈 {M:.3f}", "s", px=True)
     f.at(880, 190, 2.8)
     f.text(880, 62, "③ 손잡이 팔 1개", "t", px=True)
     f.printed(arm_plan().difference(K.hex_shape(across=SOCK_AF)), 1.0, "hp2", 1.0)
     f.path(K.hex_shape(across=SOCK_AF), "#ffffff", "#9a3412", 1.0)
-    f.label(0, ARM_L, 14, ARM_L + 14, f"손잡이 꼬치 구멍 Ø{K.FIT_D:g}(축에서 {ARM_L:g})", "end")
+    f.label(0, ARM_L, 14, ARM_L + 14, f"손잡이 꼬치 구멍 지름 {K.FIT_D:g}(축에서 {ARM_L:g})", "end")
     f.label(-5, -8, -22, -30, f"육각 홈 {SOCK_AF:g}, 깊이 {SOCK_D:g}", "end")
     f.text(880, 190 + 2.8 * 14 + 40, f"두께 {ARM_T:g}. 홈 위 뚜껑 {ARM_T - SOCK_D:g}", "s", px=True)
     # 펼친 이의 길
@@ -454,7 +455,7 @@ def draw_parts():
         f.text(x0 + 8, yy, f"{sk['len']} mm {sk['count']}개" + (f"  : {', '.join(sk['at'])}" if sk["at"] else "  (팔 끝 구멍)"), "t", "start", px=True)
         f.text(x0 + 8, yy + 17, sk["use"], "s", "start", px=True)
     yy = y0 + 28 + 36 * len(SKEWERS) + 6
-    f.text(x0, yy, f"멈춤 고리(공용) 두꺼운 것 4 mm: {RINGS[4]}개(꼬치마다 1개)", "t", "start", px=True)
+    f.text(x0, yy, f"고리 두꺼운 것(4 mm): {RINGS[4]}개(꼬치마다 1개)", "t", "start", px=True)
     f.text(x0, yy + 22, f"얇은 것(2 mm) {RINGS[2]}개. 더 살 것: 없음(고무줄·끈 안 써요).", "t", "start", px=True)
     f.text(x0, yy + 44, f"모두 256 mm 출력판 안에 들어가요(가장 큰 것 지름 {2 * RA2:.0f} mm).", "s", "start", px=True)
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품 그림")
@@ -467,7 +468,7 @@ def draw_steps():
     ax = [("뒤판", BOARD_T, "board")]
     steps = [
         dict(cap=f"{H1} 구멍에 꼬치 {SK1_LEN} mm, {H2} 구멍에 꼬치 {SK2_LEN} mm 를 뒤에서 꽂아요. 뒤끝은 뒤판 뒷면에서 2 mm 나와요.",
-             sk=[H1, H2], stack=ax + [(f"앞으로 {SK1_Z[1]:g} / {SK2_Z[1]:g}", 17, "gap")], stack_title="꼬치 옆모습"),
+             sk=[H1, H2], stack=ax + [(f"앞으로 {SK1_Z[1]:g}, {SK2_Z[1]:g}", 17, "gap")], stack_title="꼬치 옆모습"),
         dict(cap=f"아래 기어(큰 것)를 {H2} 꼬치에 끼워요. 뒤판에 닿게 밀어요.",
              new=[p2], sk_old=[H1, H2],
              stack=ax + [(f"아래 기어 {F:g}", F, "new")], stack_title="아래 기어 옆모습"),
@@ -521,16 +522,16 @@ def check():
     rows = []
     names = [K.name_of(*P1), K.name_of(*P2)]
     rows.append(K.row("축 자리가 뒤판 구멍 위", names == [H1, H2] and abs(P1[0] - P2[0]) < 1e-9, f"{H1}({P1[0]:g}, {P1[1]:g}), {H2}({P2[0]:g}, {P2[1]:g})"))
-    rows.append(K.row("축 사이 거리 = 두 피치 반지름 합 = 구멍 4칸, 잇수 20 : 28", abs(M * (Z1 + Z2) / 2 - C_DIST) < 1e-9 and abs(C_DIST - 40.0) < 1e-9 and (Z1, Z2) == (20, 28) and abs(RP1 + RP2 - C_DIST) < 1e-9,
+    rows.append(K.row("축 사이 거리 = 두 피치 반지름의 합 = 구멍 4칸, 잇수 20개와 28개", abs(M * (Z1 + Z2) / 2 - C_DIST) < 1e-9 and abs(C_DIST - 40.0) < 1e-9 and (Z1, Z2) == (20, 28) and abs(RP1 + RP2 - C_DIST) < 1e-9,
                       f"{M:.4f} 곱하기 {Z1 + Z2} 나누기 2 = {M * (Z1 + Z2) / 2:.2f} mm (3D 모델 축 사이 {MODEL_DIST:.1f} mm, 모듈 {MODEL_MOD:.3f} 에서 {M:.3f} 로)"))
     # 1 비틀림 각·방향
     b1, b2 = beta_at(1), beta_at(2)
     rows.append(K.row("피치원 이 기울기 35°(모델 35°), 두 기어가 같은 각, 이 폭 12.5 mm = 모델",
                       abs(abs(b1) - BETA) < 0.01 and abs(abs(b2) - BETA) < 0.01 and abs(F - MODEL_FACE) < 1e-9,
-                      f"위 기어 {b1:+.2f}° · 아래 기어 {b2:+.2f}° · 앞뒤 비틀림 위 {A1_DEG:.1f}° 아래 {A2_DEG:.1f}° · 이 폭 {F:g} mm"))
-    rows.append(K.row("두 기어의 비틀림 방향이 서로 반대, 비틀림 비 = 잇수 비 20 : 28",
+                      f"위 기어 {abs(b1):.2f}° · 아래 기어 {abs(b2):.2f}° · 앞뒤 비틀림 위 {A1_DEG:.1f}° 아래 {A2_DEG:.1f}° · 이 폭 {F:g} mm"))
+    rows.append(K.row("두 기어의 비틀림 방향이 서로 반대, 비틀림 크기의 비 = 잇수의 비(20 대 28)",
                       b1 * b2 < 0 and HAND1 == -HAND2 and abs(TW[1] / TW[2] + Z2 / Z1) < 1e-9 and abs(abs(TW[2] / TW[1]) - Z1 / Z2) < 1e-9,
-                      f"위 기어 앞면이 +{A1_DEG:.1f}°(반시계), 아래 기어 앞면이 −{A2_DEG:.1f}°(시계) 돌아가 있고, 두 비틀림의 비 {abs(TW[2] / TW[1]):.4f} = {Z1}/{Z2} = {Z1 / Z2:.4f}"))
+                      f"위 기어 앞면이 반시계로 {A1_DEG:.1f}°, 아래 기어 앞면이 시계로 {A2_DEG:.1f}° 돌아가 있고, 두 비틀림의 비 {abs(TW[2] / TW[1]):.4f} 는 잇수의 비({Z1} 대 {Z2}) {Z1 / Z2:.4f} 와 같음"))
     # 2 실제 입체의 단면이 이론대로 비틀렸나
     sg = {1: gear1_solid(), 2: gear2_solid()}
     worst_iou, detail = 1.0, ""
@@ -541,7 +542,7 @@ def check():
             iou = got.intersection(exp).area / got.union(exp).area
             if iou < worst_iou:
                 worst_iou, detail = iou, f"높이 {z:g} {'위' if g == 1 else '아래'} 기어"
-    rows.append(K.row("입체를 잘라 본 단면이 이론 단면(비틀린 평기어)과 99% 이상 같음", worst_iou > 0.99, f"가장 낮은 겹침비 {worst_iou:.4f} ({detail}), 층 {N_DIV}개"))
+    rows.append(K.row("입체를 잘라 본 단면이 이론 단면(비틀린 평기어)과 99퍼센트 이상 같음", worst_iou > 0.99, f"가장 낮은 겹침비 {worst_iou:.4f} ({detail}), 나눈 단면 {N_DIV}개"))
     # 3 여러 높이에서 한 바퀴 내내 겹치지 않고 물림
     n = Z1 * 8
     zs = (0.0, F / 4, F / 2, 3 * F / 4, F)
@@ -554,7 +555,7 @@ def check():
             g2 = affinity.translate(affinity.rotate(spur_outline(Z2, M, BL), th2_of(th) + p2, origin=(0, 0)), C_DIST, 0.0)
             ov = max(ov, g1.intersection(g2).area)
             gmin = min(gmin, g1.distance(g2))
-    rows.append(K.row(f"높이 {len(zs)}곳에서 위 기어 한 바퀴({n} 자세)에서 두 기어 단면이 겹치지 않고 물림", ov < 1e-6, f"겹친 넓이 최대 {ov:.6f} mm², 가장 가까운 거리 {gmin:.3f} mm"))
+    rows.append(K.row(f"높이 {len(zs)}곳에서 위 기어 한 바퀴({n} 자세)에서 두 기어 단면이 겹치지 않고 물림", ov < 1e-6, f"겹친 넓이 최대 {ov:.6f} 제곱밀리미터, 가장 가까운 거리 {gmin:.3f} mm"))
     # 4 백래시, 축이 놀아도
     fa = [free_arc(th + phi_deg(zz, 1)) for th in [STEP * k / 8 + 0.31 for k in range(8)] for zz in (0.0, F)]
     ok = all(a is not None for a in fa)
@@ -571,7 +572,7 @@ def check():
                 fr = free_arc(th, dc)
                 bl_min = min(bl_min, (fr[1] - fr[0]) * math.pi / 180 * RP2 / 2) if fr is not None else -1.0
     rows.append(K.row("꼬치 둘레 헐거움(한쪽 0.2) 때문에 축 사이가 아래위로 0.4 mm 달라도 높이 3곳에서 안 겹침", worst < 1e-6 and bl_min > 0.0,
-                      f"축 사이 {C_DIST - 2 * PLAY:.1f} / {C_DIST + 2 * PLAY:.1f} mm 에서 겹침 {worst:.6f} mm², 가장 좁을 때 노는 거리 {bl_min:.3f} mm"))
+                      f"축 사이 {C_DIST - 2 * PLAY:.1f} mm 와 {C_DIST + 2 * PLAY:.1f} mm 에서 겹침 {worst:.6f} 제곱밀리미터, 가장 좁을 때 노는 거리 {bl_min:.3f} mm"))
     # 5 속도 비
     ths = [0.4 * k for k in range(16)]
     cs = []
@@ -579,8 +580,8 @@ def check():
         fr = free_arc(th + phi_deg(F / 2, 1))
         cs.append(th2_of(th + phi_deg(F / 2, 1)) + (fr[0] + fr[1]) / 2 if fr else float("nan"))
     slope = (cs[-1] - cs[0]) / (ths[-1] - ths[0])
-    rows.append(K.row("속도 비 20 : 28(아래 기어는 0.714 배), 방향 반대(모델 −20/28)", abs(slope + Z1 / Z2) < 0.004,
-                      f"맞물린 채 측정: 아래 기어 / 위 기어 = {slope:.4f} (잇수 비 −{Z1}/{Z2} = {-Z1 / Z2:.4f}), 위 기어 한 바퀴에 아래 기어 {abs(slope):.3f} 바퀴"))
+    rows.append(K.row("속도 비 = 잇수의 비(아래 기어는 위 기어의 0.714 배), 방향 반대", abs(slope + Z1 / Z2) < 0.004,
+                      f"맞물린 채 잰 값 {slope:.4f}(음수는 반대 방향), 잇수로 구한 값 {-Z1 / Z2:.4f}, 위 기어 한 바퀴에 아래 기어 {abs(slope):.3f} 바퀴"))
     # 6 한 방향 비틀림 → 옆으로 미는 힘, 받는 곳
     ft = HAND_FORCE * ARM_L / RP1                                  # 작은 기어 피치원에서 이를 미는 힘(N)
     fz1 = axial_push(1, -1, True) * ft                             # 위 기어(시계 = −1, 구동)
@@ -596,8 +597,8 @@ def check():
                 and onsolid2 >= area_ring2 - 0.5 and onsolid1 >= area_ring2 - 0.5 and back1 > 300 and back2 > 500)
     rows.append(K.row("한 방향 비틀림이라 기어가 옆으로 밀려요: 밀리는 힘 = 이를 미는 힘의 0.70 배(이 기울기 35° 에서 나오는 값), 시계로 돌리면 위 기어는 뒤판 쪽, 아래 기어는 앞 고리 쪽",
                       ok_force,
-                      f"손으로 {HAND_FORCE:g} N 을 팔 끝({ARM_L:g} mm)에서 밀면 위 기어 이 힘 {ft:.1f} N, 옆 힘 {abs(fz1):.1f} N. 위 기어 {fz1:+.1f} N(뒤쪽, 뒤판에 눌려 받음 — 닿는 면 {back1:.0f} mm²), "
-                      f"아래 기어 {fz2:+.1f} N(앞쪽, 앞 고리가 받음 — 고리가 닿는 면 {onsolid2:.0f} mm², 고리와 0.3 mm 떨어져 있다 닿음). 반대로 돌리면 위 기어 {fz1r:+.1f} N 은 팔·앞 고리가, 아래 기어 {fz2r:+.1f} N 은 뒤판이 받음"))
+                      f"손으로 {HAND_FORCE:g} N 을 팔 끝({ARM_L:g} mm)에서 밀면 위 기어 이 힘 {ft:.1f} N, 옆 힘 {abs(fz1):.1f} N. 위 기어 {abs(fz1):.1f} N(뒤쪽, 뒤판에 눌려 받음 — 닿는 면 {back1:.0f} 제곱밀리미터), "
+                      f"아래 기어 {abs(fz2):.1f} N(앞쪽, 앞 고리가 받음 — 고리가 닿는 면 {onsolid2:.0f} 제곱밀리미터, 고리와 0.3 mm 떨어져 있다 닿음). 반대로 돌리면 위 기어 {abs(fz1r):.1f} N 은 팔·앞 고리가, 아래 기어 {abs(fz2r):.1f} N 은 뒤판이 받음"))
     # 겹침비
     pitch = math.pi * M
     eps_b = F * TANB / pitch
@@ -606,7 +607,7 @@ def check():
     tip1 = K.CM.tip_thickness(Z1, M, s=math.pi * M / 2 - BL)
     tip2 = K.CM.tip_thickness(Z2, M, s=math.pi * M / 2 - BL)
     rows.append(K.row("이끝 두께 0.8 mm 이상, 이뿌리 두께", min(tip1, tip2) >= 0.8 and pitch / 2 - BL >= 2.0,
-                      f"이끝 위 기어 {tip1:.2f} mm, 아래 기어 {tip2:.2f} mm, 피치원 이 두께 {pitch / 2 - BL:.2f} mm, 이 높이 {M * 2.25:.2f} mm, 이뿌리 반지름 {RF1:.2f} / {RF2:.2f}"))
+                      f"이끝 위 기어 {tip1:.2f} mm, 아래 기어 {tip2:.2f} mm, 피치원 이 두께 {pitch / 2 - BL:.2f} mm, 이 높이 {M * 2.25:.2f} mm, 이뿌리 반지름 위 {RF1:.2f}, 아래 {RF2:.2f}"))
 
     def wall_of(rf, g):
         hs = [Polygon(r) for p in K.D.polys(g) for r in p.interiors]
@@ -642,21 +643,21 @@ def check():
     rows.append(K.row("팔·손잡이 꼬치가 한 바퀴 돌아도 아래 기어·고리에 안 닿음", ok_h,
                       f"팔 뒷면 앞 {Z_ARM0:g} 에서 아래 기어 앞면 {F:g} 까지 {Z_ARM0 - F:.1f} mm 띄움, 손잡이 돌림 반지름 {reach:.1f} mm 는 아래 기어 이끝(축에서 {C_DIST - RA2:.0f} mm)보다 바깥이지만 기어 앞면보다 앞에서 돌아요"))
     rows.append(K.row("기어가 뒤판 안(가로·세로)·바닥판 위", P1[0] - RA2 > K.BOARD_X[0] + 5 and P1[0] + RA2 < K.BOARD_X[1] - 5 and P1[1] + ARM_L + PAD_R < K.BOARD_Y[1] - 5 and P2[1] - RA2 > K.BASE_TOP + 5,
-                      f"가로 {-RA2:.1f} ~ {RA2:.1f}, 세로 {P2[1] - RA2:.1f} ~ {P1[1] + ARM_L + PAD_R:.1f}(바닥판 윗면 {K.BASE_TOP:g})"))
+                      f"가로 {-RA2:.1f} 에서 {RA2:.1f}, 세로 {P2[1] - RA2:.1f} 에서 {P1[1] + ARM_L + PAD_R:.1f}(바닥판 윗면 {K.BASE_TOP:g})"))
     # 9 층·꼬치
     lens_ok = all(s["len"] % 5 == 0 for s in SKEWERS)
     f1, f2 = SK1_Z[1], SK2_Z[1]
     rows.append(K.row("꼬치 길이(5 mm 단위)·고리 앞 여유·외팔 40 이내", lens_ok and f1 - Z_RING1[1] >= 1.0 and f2 - Z_RING2[1] >= 1.0 and max(f1, f2) <= 40,
                       f"{SK1_LEN} mm: 앞끝 {f1:g}(고리 {Z_RING1[0]:g}~{Z_RING1[1]:g} 앞 {f1 - Z_RING1[1]:.1f}), {SK2_LEN} mm: 앞끝 {f2:g}(고리 {Z_RING2[0]:g}~{Z_RING2[1]:g} 앞 {f2 - Z_RING2[1]:.1f}), 손잡이 {HANDLE_LEN} mm"))
-    gaps = dict(위기어_팔_고리=Z_RING1[0] - Z_ARM1, 아래기어_고리=Z_RING2[0] - F)
+    gaps = {"위 기어 쪽 팔과 고리": Z_RING1[0] - Z_ARM1, "아래 기어와 고리": Z_RING2[0] - F}
     rows.append(K.row("고리와 기어·팔 사이 0.3 mm 이상(안 붙어 가볍게 돎)", min(gaps.values()) >= 0.3, ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()) + " mm"))
-    rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05 and abs(PLAY - 0.2) < 1e-9, f"도는 구멍 Ø{K.TURN_D}, 꼭 끼는 구멍 Ø{K.FIT_D}, 꼬치 Ø{K.SKEWER_D}, 한쪽 여유 {PLAY:.2f}"))
+    rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and K.FIT_D - K.SKEWER_D >= 0.05 and abs(PLAY - 0.2) < 1e-9, f"도는 구멍 지름 {K.TURN_D}, 꼭 끼는 구멍 지름 {K.FIT_D}, 꼬치 지름 {K.SKEWER_D}, 한쪽 여유 {PLAY:.2f}"))
     # 10 출력 자세(받침 없음)
     sh1 = RA1 * math.radians(A1_DEG) / F
     sh2 = RA2 * math.radians(A2_DEG) / F
     ang1, ang2 = math.degrees(math.atan(sh1)), math.degrees(math.atan(sh2))
-    rows.append(K.row("받침 없이 뽑힘: 이끝이 위로 1 mm 갈 때 옆으로 가는 거리가 45° 이내(이끝 기준), 팔·육각 돌기도 평평", max(ang1, ang2) <= 45.0,
-                      f"이끝 기울기 위 기어 {ang1:.1f}°, 아래 기어 {ang2:.1f}° (피치원 {BETA:g}°), 층당 비틀림 {A1_DEG / N_DIV:.2f}° / {A2_DEG / N_DIV:.2f}°. 팔은 눕혀 뽑고 돌기는 기어 앞면 위에 곧게 서요"))
+    rows.append(K.row("서포트 없이 뽑힘: 이끝이 위로 1 mm 갈 때 옆으로 가는 거리가 45° 이내(이끝 기준), 팔·육각 돌기도 평평", max(ang1, ang2) <= 45.0,
+                      f"이끝 기울기 위 기어 {ang1:.1f}°, 아래 기어 {ang2:.1f}° (피치원 {BETA:g}°), 단면 하나당 비틀림 위 {A1_DEG / N_DIV:.2f}°, 아래 {A2_DEG / N_DIV:.2f}°. 팔은 눕혀 뽑고 돌기는 기어 앞면 위에 곧게 서요"))
     # 11 앞뒤로 밀려도 맞물림
     worst_s, where_s = 0.0, ""
     worst_n = 0.0
@@ -669,30 +670,30 @@ def check():
             g2n = gear2_solid().rotate((0.0, 0.0, th2_of(th) + ROT)).translate((P2[0], P2[1], s))
             worst_n = max(worst_n, vol(g1_asm(th) ^ g2n))
     rows.append(K.row("옆 힘으로 기어가 고리 틈만큼 앞뒤로 밀려도 이가 안 겹침(각을 맞춘 경우와 그냥 민 경우 모두)", worst_s < 0.5 and worst_n < 0.5,
-                      f"밀릴 수 있는 거리: 큰 기어 앞으로 {SLACK_B:.1f} mm, 작은 기어 앞으로 {SLACK_A:.1f} mm. 가장 큰 겹침 {worst_s:.3f} mm³ {where_s}, 각을 안 맞추고 그냥 밀어도 {worst_n:.3f} mm³ "
+                      f"밀릴 수 있는 거리: 큰 기어 앞으로 {SLACK_B:.1f} mm, 작은 기어 앞으로 {SLACK_A:.1f} mm. 가장 큰 겹침 {worst_s:.3f} 세제곱밀리미터 {where_s}, 각을 안 맞추고 그냥 밀어도 {worst_n:.3f} 세제곱밀리미터 "
                       f"(틈이 0.5 mm 면 이가 비스듬해서 {0.5 * TANB:.2f} mm 어긋나 이 사이 틈 {BL} mm 보다 커서 걸려요. 그래서 고리 틈을 0.3 mm 로 했어요)".rstrip()))
     # 12 입체 겹침
     stat = dict(
-        board=bx(-115, 115, 3, 173, -BOARD_T, 0), base=bx(-120, 120, 0, K.BASE_TOP, -48, 48),
-        꼬치1=sk_solid(*P1, *SK1_Z), 꼬치2=sk_solid(*P2, *SK2_Z),
-        고리1=ring_solid(*P1, Z_RING1[0]), 고리2=ring_solid(*P2, Z_RING2[0]),
+        **{"뒤판": bx(-115, 115, 3, 173, -BOARD_T, 0), "바닥판": bx(-120, 120, 0, K.BASE_TOP, -48, 48)},
+        **{"위 꼬치": sk_solid(*P1, *SK1_Z), "아래 꼬치": sk_solid(*P2, *SK2_Z)},
+        **{"위 고리": ring_solid(*P1, Z_RING1[0]), "아래 고리": ring_solid(*P2, Z_RING2[0])},
     )
     worst_v, where = 0.0, ""
     for k in range(8):
         th = 45.0 * k + 5.0
-        mov = dict(위기어=g1_asm(th), 팔=arm_asm(th) + handle_solid(th), 아래기어=g2_asm(th))
+        mov = {"위 기어": g1_asm(th), "팔": arm_asm(th) + handle_solid(th), "아래 기어": g2_asm(th)}
         for a, ma in mov.items():
             for b, mb in list(stat.items()) + [(kk, vv) for kk, vv in mov.items() if kk != a]:
-                if (a, b) in (("팔", "위기어"), ("위기어", "팔")):
+                if (a, b) in (("팔", "위 기어"), ("위 기어", "팔")):
                     continue
                 v = vol(ma ^ mb)
                 if v > worst_v:
-                    worst_v, where = v, f"{a}↔{b} {th:g}°"
-    rows.append(K.row("부품 겹침 0 (8자세, 꼬치·고리·손잡이·뒤판 포함, 비스듬한 이 맞물림 포함)", worst_v < 0.5, f"가장 큰 겹침 {worst_v:.3f} mm³ {where}".rstrip()))
+                    worst_v, where = v, f"{a} 와 {b}, 위 기어를 {th:g}° 돌린 자세"
+    rows.append(K.row("부품 겹침 0 (8자세, 꼬치·고리·손잡이·뒤판 포함, 비스듬한 이 맞물림 포함)", worst_v < 0.5, f"가장 큰 겹침 {worst_v:.3f} 세제곱밀리미터 {where}".rstrip()))
     # 팔과 위 기어는 육각 돌기로만 물림(홈과 돌기 사이 틈)
     v_arm = vol(arm_asm(0.0) ^ g1_asm(0.0))
     rows.append(K.row("팔의 육각 홈과 기어의 육각 돌기가 끼워지고(틈 0.2 mm) 서로 안 겹침, 팔은 받침 원판 위에 얹힘", v_arm < 0.5 and abs(SOCK_AF - HEX_AF - 0.4) < 1e-9 and abs(Z_ARM0 - (F + FLANGE_T)) < 1e-9,
-                      f"겹침 {v_arm:.3f} mm³, 육각 홈 {SOCK_AF:g} / 돌기 {HEX_AF:g}, 돌기 높이 {HEX_H:g} 가 홈 깊이 {SOCK_D:g} 보다 {SOCK_D - HEX_H:.1f} mm 낮음"))
+                      f"겹침 {abs(v_arm):.3f} 세제곱밀리미터, 육각 홈 {SOCK_AF:g}, 돌기 {HEX_AF:g}, 돌기 높이 {HEX_H:g} 가 홈 깊이 {SOCK_D:g} 보다 {SOCK_D - HEX_H:.1f} mm 낮음"))
     return rows
 
 

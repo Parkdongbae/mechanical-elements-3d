@@ -1,7 +1,7 @@
 # 031 웜과 웜기어 — 출력만으로 만들기(구멍판). 3D 모델 src/mm507/models/m031.ts, 설계표 docs/mm507-sheets/031.md 를 따라 만듦.
 # 가로로 누운 웜(한 줄 왼나사)이 아래 웜기어(이 30개)의 꼭대기를 물고 돌린다. 웜 1바퀴 = 웜기어 이 1개(1 : 30).
 #   웜기어 — 뒤판 K6 꼬치 둘레를 돈다(축은 앞뒤 방향).
-#   웜 — 손잡이와 한 몸. 양 끝 굴대(Ø6)가 받침 두 팔의 반달 홈 위에 얹혀 돌고, 위에서 덮개가 덮는다(축은 옆 방향). 두 축은 직각.
+#   웜 — 손잡이와 한 몸. 양 끝 굴대(Ø8)가 받침 두 팔의 반달 홈 위에 얹혀 돌고, 위에서 덮개가 덮는다(축은 옆 방향). 두 축은 직각.
 #   받침 — 뒤판에 K6·K4 꼬치로 붙고, 웜기어 꼬치 구멍과 웜 굴대 홈을 한 판에서 잡아 두 축 사이 거리를 정확히 지킨다.
 #   덮개 둘 — 웜을 위에서 내려 얹은 뒤 홈을 덮는다. 뒤판 H12·N12 에서 나온 꼬치가 덮개 속까지 들어가 잡아 준다.
 # 이 모양은 이 파일 안에서 만든다: 웜(축 단면이 사다리꼴인 나사, 오른쪽 옆면 45°·왼쪽 옆면 20°)은 단면을 비틀어 밀어 만들고,
@@ -16,6 +16,7 @@ import manifold3d as mf
 import numpy as np
 from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
 import core as K
@@ -61,9 +62,9 @@ ARM_IN, ARM_OUT = 24.0, 36.0     # 받침 팔 안쪽·바깥 면 |x|
 AX_GAP = 0.3                     # 웜 ↔ 팔(축 방향 틈)
 XL = -(ARM_IN - AX_GAP)          # 웜 왼끝 면 −23.7
 XC = ARM_IN + RW_ROOT            # 오른쪽 45° 원뿔 꼭짓점 31.5: 반지름 ≤ XC − x(팔 안쪽 면에서 뿌리 7.5)
-J_R = 3.0                        # 굴대 반지름(Ø6)
+J_R = 4.0                        # 굴대 반지름(Ø8: 옆으로 밀 때 층 사이 응력 12 N/mm² 아래, shaft_stress 검사)
 BORE_R = J_R + 0.2               # 팔 홈 반지름(한쪽 0.2)
-X_JR0 = XC - J_R                 # 오른 굴대가 원뿔에서 시작하는 자리 28.5
+X_JR0 = XC - J_R                 # 오른 굴대가 원뿔에서 시작하는 자리 27.5
 X_LJ = -(ARM_OUT + 0.5)          # 왼 굴대 끝 −36.5
 
 # 받침
@@ -505,7 +506,7 @@ def movers(theta, wdy=0.0, gdy=0.0, gdz=0.0):
 
 # ═════════════════ 목록 ═════════════════
 PARTS = [
-    dict(file="031-worm.stl", label="웜 + 손잡이(한 몸, 양 끝 굴대 지름 6 mm)", count=1, make=worm_print,
+    dict(file="031-worm.stl", label="웜 + 손잡이(한 몸, 양 끝 굴대 지름 8 mm)", count=1, make=worm_print,
          pose="손잡이 바깥 면을 바닥에 놓고 웜을 똑바로 세워 뽑아요. 나사산의 아래를 보는 옆면이 45° 라 서포트(출력할 때 허공을 받쳐 주는 가는 기둥) 없이 뽑혀요. 높이 81.5 mm 로 가늘고 기니 브림(바닥에 넓게 깔리는 얇은 테두리)을 켜요"),
     dict(file="031-gear.stl", label="웜기어(이 30개, 가운데 꼬치 구멍)", count=1, make=gear_print,
          pose="앞면을 바닥에 놓고 허브(바퀴 가운데의 굵은 부분)가 위로 서게 뽑아요. 서포트 필요 없음"),
@@ -545,7 +546,7 @@ GUIDE = dict(
     ],
     simplify=[
         f"웜기어 축을 3D 모델의 자리에서 가장 가까운 구멍 {HOLE_G} 로 2.5 mm 올렸어요. 웜 축(웜의 가운데를 지나는 가로 막대 자리)은 웜기어 축보다 {CD:g} mm 위예요.",
-        f"웜을 모델보다 굵게 했어요(웜 가운데에서 웜기어 이와 맞물리는 곳까지의 거리를 6 mm 에서 {RW:g} mm 로). 가운데에 굴대(지름 6 mm)를 달 자리가 생기고, "
+        f"웜을 모델보다 굵게 했어요(웜 가운데에서 웜기어 이와 맞물리는 곳까지의 거리를 6 mm 에서 {RW:g} mm 로). 가운데에 굴대(지름 8 mm)를 달 자리가 생기고, "
         f"나사산이 더 눕게 감겨 스스로 잠김이 확실해져요(리드각 = 나사산이 옆으로 기운 각, 모델 11.8°에서 {math.degrees(LEAD):.1f}°로 바뀌었어요). "
         f"그래서 두 축 사이가 모델의 {0.87 * 50:g} mm 에서 {CD:g} mm 로 늘었어요. 웜기어의 이 수(30개)와 이 크기(이와 이 사이 거리 {P_AX:.2f} mm)는 모델과 같아요.",
         "웜 나사산의 두 옆면 기울기가 달라요(오른쪽 45°, 왼쪽 20°). 웜을 세워서 서포트(출력할 때 허공을 받쳐 주는 가는 기둥) 없이 뽑으려면 아래를 보는 오른쪽 옆면이 45° 보다 더 수직에 가까우면 안 되기 때문이에요. "
@@ -556,7 +557,7 @@ GUIDE = dict(
     ],
     note="웜은 세워서, 웜기어·받침·덮개는 넓은 면을 바닥에 놓고 모두 서포트(출력할 때 허공을 받쳐 주는 가는 기둥) 없이 뽑아요. 이가 작으니 층 높이를 0.12~0.16 mm 로 얇게, 벽은 3겹(바깥 테두리 3줄) 이상으로 권해요. "
          "웜은 높이가 81.5 mm 로 가늘어서 브림(바닥에 넓게 깔리는 얇은 테두리)을 켜고, 바깥 벽을 천천히 뽑으면 나사산이 깨끗해요. "
-         "웜이 뻑뻑하면 굴대에 연필심 가루를 조금 묻혀요. 덮개는 꼬치에 꼭 끼어야 웜이 들리지 않아요.",
+         "웜이 뻑뻑하면 굴대에 연필심 가루를 조금 묻혀요. 덮개는 꼬치에 꼭 끼어야 웜이 들리지 않아요. 손잡이는 돌리기만 하고 옆으로 밀지 않아요.",
 )
 
 
@@ -633,6 +634,46 @@ def _tip_widths():
 
 
 # ═════════════════ 검사 ═════════════════
+# ═════════════════ 손잡이를 옆으로 밀 때 굴대 층 사이 응력 ═════════════════
+PUSH_N = 10.0                    # 학생이 손잡이를 옆(굴대에 수직)으로 미는 힘(N) — 돌리기만 하라고 하지만 실수로 밀 수 있어요
+SHAFT_SIGMA_MAX = 12.0           # 층 사이 견딤(약 20 N/mm²)의 6할 아래만 허용
+HUB_X0 = CR_X0
+
+
+def _modulus(g):
+    """단면(shapely)의 굽힘 단면 계수 Z = I / c 의 최솟값(굽히는 방향을 15° 씩 돌려 가며). 단위 mm³"""
+    g = affinity.translate(g, -g.centroid.x, -g.centroid.y)
+    best = 1e9
+    for a in range(0, 180, 15):
+        r = affinity.rotate(g, a, origin=(0, 0))
+        I = 0.0
+        for p in getattr(r, "geoms", [r]):
+            p = orient(p)
+            for ring in [p.exterior] + list(p.interiors):
+                c = list(ring.coords)
+                for (x0, y0), (x1, y1) in zip(c, c[1:]):
+                    I += (x0 * y1 - x1 * y0) * (y0 * y0 + y0 * y1 + y1 * y1) / 12.0
+        best = min(best, I / max(abs(r.bounds[1]), abs(r.bounds[3])))
+    return best
+
+
+def shaft_stress():
+    """손잡이 꼬치 끝(손이 닿는 가장 먼 곳)을 옆으로 PUSH_N 밀 때, 받침 팔 바깥 면에서 손잡이 몸까지 드러난 굴대를
+    0.1 mm 마다 실제 입체에서 잘라 굽힘 응력(층이 굴대를 가로지르므로 층 사이 응력)을 재서 가장 큰 곳. 단위 N/mm²"""
+    tip = KNOB_X0 + KNOB_LEN
+    W = worm_local()
+    best = None
+    x = ARM_OUT
+    while x <= HUB_X0 - 0.05 + 1e-9:
+        s = K.D.man_slice(tf(W, [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, -x]]), 0.0)
+        z = _modulus(s)
+        sig = PUSH_N * (tip - x) / z
+        if best is None or sig > best["sigma"]:
+            best = dict(sigma=sig, x=x, d=s.bounds[2] - s.bounds[0], arm=tip - x, M=PUSH_N * (tip - x), Z=z)
+        x += 0.1
+    return best
+
+
 def check():
     rows = []
     # 1 축 자리
@@ -813,6 +854,13 @@ def check():
     rows.append(K.row("무대 안(뒤판 가로 안, 바닥판 위)", xs[0] > K.BOARD_X[0] and xs[1] < K.BOARD_X[1] and YG - RG_TIP > K.BASE_TOP + 10 and ytop < K.BOARD_Y[1],
                       f"뒤판 가운데에서 왼쪽 {-xs[0]:g} mm(웜 왼 굴대 끝) ~ 오른쪽 {xs[1]:g} mm(손잡이 꼬치 끝), 웜기어 맨 아래가 책상에서 {YG - RG_TIP:.1f} mm(바닥판 윗면 {K.BASE_TOP:g}), "
                       f"손잡이 맨 위 {ytop:g} mm(뒤판 위 끝 {K.BOARD_Y[1]:g})"))
+    # 손잡이를 옆으로 밀 때 굴대 층 사이 응력(실제 단면에서 잼)
+    sh = shaft_stress()
+    rows.append(K.row("손잡이를 옆으로 {n} N 밀 때 굴대 층 사이 응력이 {m} N/mm² 미만".replace("{n}", f"{PUSH_N:g}").replace("{m}", f"{SHAFT_SIGMA_MAX:g}"),
+                      sh["sigma"] < SHAFT_SIGMA_MAX,
+                      f"웜은 세워서 뽑아 층이 굴대를 가로질러요. 받침 팔 바깥 면에서 손잡이 몸까지 드러난 굴대를 입체에서 잘라 재면 가장 가는 곳은 팔 바깥 면에서 {sh['x'] - ARM_OUT:.1f} mm 떨어진 곳, 지름 {sh['d']:.2f} mm "
+                      f"(굽힘 단면 계수 {sh['Z']:.1f} mm³). 손이 닿는 꼬치 끝까지 {sh['arm']:.1f} mm 라서 {PUSH_N:g} N 으로 옆으로 밀면 굽힘 {sh['M']:.0f} N·mm, 응력 {sh['sigma']:.1f} N/mm² "
+                      f"(기준 {SHAFT_SIGMA_MAX:g} 미만, 층 사이 견딤 약 20)"))
     return rows
 
 

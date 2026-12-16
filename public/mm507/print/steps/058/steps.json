@@ -1,0 +1,130 @@
+{
+ "no": 58,
+ "steps": [
+  {
+   "img": "steps/058/step-01.webp",
+   "text": "무대는 세워서 써요. 꼬치를 표대로 잘라요: 50 mm 3개, 25 mm 1개예요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/058/step-02.webp",
+   "text": "K4 · K8 · K13 구멍에 50 mm 꼬치를 뒤에서 하나씩 꽂아요. 뒤끝이 뒤판 뒷면에서 2 mm 쯤 나오게 꾹 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 3,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/058/step-03.webp",
+   "text": "K8 꼬치에 뒤 풀리 기어(기어 25이)를 끼워요. 풀리가 뒤판 쪽이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 풀리 기어(빠른 단): 풀리 + 기어 25이(한 몸)",
+     "n": 1,
+     "icon": "steps/058/part-stage1.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/058/step-04.webp",
+   "text": "가운데 풀리 기어(기어 20이), 앞 풀리 기어(기어 15이)를 차례로 끼워요. 앞에 얇은 고리 1개를 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "가운데 풀리 기어(같은 단): 풀리 + 기어 20이(한 몸)",
+     "n": 1,
+     "icon": "steps/058/part-stage2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "앞 풀리 기어(느린 단): 풀리 + 기어 15이(한 몸)",
+     "n": 1,
+     "icon": "steps/058/part-stage3.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/058/step-05.webp",
+   "text": "K13 꼬치에 원동 드럼을 끼워요. 손잡이 팔이 앞이에요. 앞에 얇은 고리 1개를 끼우고, 팔 끝 구멍에 25 mm 손잡이 꼬치를 앞에서 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원동 드럼(홈 셋) + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/058/part-drum.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/058/step-06.webp",
+   "text": "고무줄을 드럼 가운데 홈과 가운데 풀리 홈에 걸어요. 아직 출력 기어가 없으니 늘려서 앞 기어 위로 넘기면 돼요. 고무줄이 홈의 곧은 벽 쪽에 끼여 앉게 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "둥근 고무줄(굵기 2 mm, 편 둘레 약 14 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/058/step-07.webp",
+   "text": "출력 계단 기어를 K4 꼬치에 앞에서 끼워요. 작은 기어가 뒤판 쪽이에요. 기어 세 쌍이 한꺼번에 맞물리니 받침 축 기어들을 손가락으로 살짝 돌려 이를 맞추며 밀어요. 앞에 얇은 고리 1개.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "출력 계단 기어: 기어 15이 · 20이 · 25이(한 몸)",
+     "n": 1,
+     "icon": "steps/058/part-output.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/058/step-08.webp",
+   "text": "손잡이를 돌려 출력 기어의 막힌 칸을 세어 봐요. 빠르기를 바꿀 때는 K4 의 고리와 출력 계단 기어를 앞으로 빼고, 고무줄을 앞 홈(느리게)이나 뒤 홈(빠르게)으로 옮겨요. 드럼 쪽도 같은 높이 홈으로 옮기고 출력 계단 기어를 다시 끼워요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

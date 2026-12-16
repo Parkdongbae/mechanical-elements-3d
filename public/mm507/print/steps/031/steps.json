@@ -68,7 +68,7 @@
    "parts": [
     {
      "kind": "print",
-     "label": "웜 + 손잡이(한 몸, 양 끝 굴대 지름 6 mm)",
+     "label": "웜 + 손잡이(한 몸, 양 끝 굴대 지름 8 mm)",
      "n": 1,
      "icon": "steps/031/part-worm.webp"
     }

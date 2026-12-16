@@ -63,9 +63,9 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <circle cx="202.5" cy="500.5" r="2.2" fill="#475569"/>
 <polyline points="202.5,500.5 258.0,541.0" class="lead"/>
 <text x="262.0" y="545.5" class="t" font-size="14" text-anchor="start">끝 1.2</text>
-<text x="560.0" y="455.0" class="t" font-size="14" text-anchor="start">옆면 45°: 서포트 없이 서서 뽑아요</text>
+<text x="560.0" y="455.0" class="t" font-size="14" text-anchor="start">옆면 45도: 서포트 없이 서서 뽑아요</text>
 <text x="560.0" y="479.0" class="s" font-size="11" text-anchor="start">V 테 끝과 홈 바닥 사이에 0.4 mm 틈을 남겨, 옆면끼리 눌려요</text>
-<text x="560.0" y="499.0" class="s" font-size="11" text-anchor="start">평평한 바퀴보다 마찰이 약 1.4 배 커져요(쐐기 효과)</text>
+<text x="560.0" y="499.0" class="s" font-size="11" text-anchor="start">평평한 바퀴보다 마찰이 약 1.4 배 커져요(쐐기 효과, 뉴턴(N)은 힘의 단위)</text>
 <text x="560.0" y="519.0" class="s" font-size="11" text-anchor="start">고무줄이 누르는 힘 2.7 N 으로 낼 수 있는 마찰 1.31 N</text>
 <text x="560.0" y="539.0" class="s" font-size="11" text-anchor="start">작은 바퀴를 돌리는 데 드는 힘 0.11 N 의 11 배라 헛돌지 않아요</text>
 <text x="260.0" y="678.0" class="t" font-size="14" text-anchor="middle">④ 스윙 팔 (1개, 앞모습)</text>
@@ -81,8 +81,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <polyline points="356.0,740.0 228.0,791.2" class="lead"/>
 <text x="232.0" y="795.7" class="t" font-size="14" text-anchor="start">축 구멍 지름 5.35</text>
 <text x="260.0" y="870.0" class="s" font-size="11" text-anchor="middle">판 두께 6, 폭 14.</text>
-<text x="260.0" y="888.0" class="s" font-size="11" text-anchor="middle">걸이 구멍 쪽에 길이 13.7 인 긴 통이 앞으로 서요.</text>
-<text x="750.0" y="678.0" class="t" font-size="14" text-anchor="middle">⑤ 통 2개 (옆 단면, 속 구멍은 가운데 선)</text>
+<text x="260.0" y="888.0" class="s" font-size="11" text-anchor="middle">걸이 구멍 쪽에 길이 13.7 인 걸이 통이 앞으로 서요.</text>
+<text x="750.0" y="678.0" class="t" font-size="14" text-anchor="middle">⑤ 작은 통과 턱 달린 통 (옆 단면, 속 구멍은 가운데 선)</text>
 <path d="M722.40,741.27 L722.40,725.00 L700.00,725.00 L700.00,741.27 L722.40,741.27Z" fill="#fb923c" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M722.40,741.27 L722.40,725.00 L700.00,725.00 L700.00,741.27 L722.40,741.27Z" fill="url(#hp)" fill-opacity="0.95" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M722.40,741.27 L722.40,725.00 L700.00,725.00 L700.00,741.27 L722.40,741.27Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.0" stroke-linejoin="round"/>
@@ -98,7 +98,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M742.00,778.73 L742.00,795.00 L766.50,795.00 L787.50,816.00 L801.50,816.00 L801.50,795.00 L829.50,795.00 L829.50,778.73 L742.00,778.73Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.0" stroke-linejoin="round"/>
 <line x1="735.0" y1="760.0" x2="836.5" y2="760.0" class="dim"/>
 <text x="711.2" y="831.4" class="s" font-size="11" text-anchor="middle">작은 통 3.2</text>
-<text x="785.8" y="831.4" class="s" font-size="11" text-anchor="middle">큰 통 12.5(턱 달림)</text>
+<text x="785.8" y="831.4" class="s" font-size="11" text-anchor="middle">턱 달린 통 12.5</text>
 <text x="770.0" y="862.0" class="s" font-size="11" text-anchor="middle">안쪽 지름 5.35, 바깥 지름 10, 턱 지름 16</text>
 <text x="770.0" y="880.0" class="s" font-size="11" text-anchor="middle">턱은 고무줄이 뒤로 밀려나지 않게 막아요(턱 쪽이 뒤판 쪽).</text>
 <text x="40.0" y="960.0" class="h" font-size="17" text-anchor="start">꼬치 자르기 표 (지름 5 mm 대나무 꼬치, 5 mm 단위)</text>
@@ -106,6 +106,6 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="48.0" y="1006.0" class="t" font-size="14" text-anchor="start">35 mm 1개  : E10   팔 걸이 꼬치(뒤판 구멍에 꼭 끼움, 팔이 이 둘레로 오르내려요)</text>
 <text x="48.0" y="1026.0" class="t" font-size="14" text-anchor="start">15 mm 1개  : H9   팔 받침 꼬치(뒤판 구멍에 꼭 끼움)</text>
 <text x="48.0" y="1046.0" class="t" font-size="14" text-anchor="start">40 mm 2개   작은 바퀴 축(팔 끝 구멍에 끼움) 1개 + 손잡이(큰 바퀴 팔 끝) 1개</text>
-<text x="40.0" y="1074.0" class="t" font-size="14" text-anchor="start">멈춤 고리(공용) 얇은 것 2 mm: 5개(팔 걸이 앞뒤 2 + 작은 바퀴 축 뒤·앞 2 + 큰 바퀴 앞 1). 두꺼운 것 0개.</text>
+<text x="40.0" y="1074.0" class="t" font-size="14" text-anchor="start">멈춤 고리(공용) 2 mm: 5개(팔 걸이 앞뒤 2개, 작은 바퀴 축 뒤·앞 2개, 큰 바퀴 앞 1개).</text>
 <text x="40.0" y="1096.0" class="t" font-size="14" text-anchor="start">고무줄: 굵기 2 mm 안팎 둥근 것 1개, 펴서 한 바퀴 둘레 약 13 cm. 모두 256 mm 출력판 안에 들어가요(가장 큰 것 지름 73.6 mm).</text>
 </svg>

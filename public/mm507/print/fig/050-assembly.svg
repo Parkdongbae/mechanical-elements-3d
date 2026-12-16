@@ -457,7 +457,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <circle cx="500.0" cy="768.0" r="2.2" fill="#475569"/>
 <polyline points="500.0,768.0 116.0,889.6" class="lead"/>
 <text x="112.0" y="894.1" class="s" font-size="11" text-anchor="end">8자 틀(옆에서 보면 띠)</text>
-<text x="20.0" y="932.0" class="s" font-size="11" text-anchor="start">꼬치: 30 mm × 4(F5·D7·P5·R7, 받침 고정), 40 mm × 2(받침 홈 막기), 45 mm × 2(요크 쪽 핀), 15 mm × 4(틀 쪽 핀), 25 mm × 1(손잡이).</text>
-<text x="20.0" y="954.0" class="s" font-size="11" text-anchor="start">손잡이를 돌리면 바늘이 거울처럼 꼭 같은 각만큼 돌아요. 가운데 틀만 한 바퀴에 두 번 빨라졌다 느려져요(입력의 0.7~1.4배, 가장 많이 9.9° 앞섬·뒤처짐).</text>
+<text x="20.0" y="932.0" class="s" font-size="11" text-anchor="start">꼬치: 30 mm 4개(F5·D7·P5·R7, 받침 고정), 40 mm 2개(받침 홈 막기), 45 mm 2개(요크 쪽 핀), 15 mm 4개(틀 쪽 핀), 25 mm 1개(손잡이).</text>
+<text x="20.0" y="954.0" class="s" font-size="11" text-anchor="start">손잡이를 돌리면 바늘이 거울처럼 꼭 같은 각만큼 돌아요. 가운데 틀만 한 바퀴에 두 번 빨라졌다 느려져요(입력의 0.7~1.4배 빠르기, 가장 많이 9.9° 앞서거나 뒤처져요).</text>
 <text x="20.0" y="976.0" class="s" font-size="11" text-anchor="start">두 축은 뒤판과 나란한 면(뒤판 앞 35 mm)에서 틀 축과 45°씩 꺾여 있어요. 받침 하나가 축 하나를 홈과 가로 꼬치로 잡아요.</text>
 </svg>

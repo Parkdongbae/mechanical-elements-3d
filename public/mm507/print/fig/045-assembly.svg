@@ -320,6 +320,6 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="1114.0" y="266.8" class="s" font-size="11" text-anchor="start">축 40</text>
 <text x="1158.0" y="539.6" class="s" font-size="11" text-anchor="start">축 50</text>
 <text x="20.0" y="785.2" class="s" font-size="11" text-anchor="start">주황 빗금 = 출력 부품, 빨간 띠 = 고무줄(바퀴 뒤쪽), 갈색 = 꼬치, 파란 글자 = 꽂는 구멍 이름, 점선 원 = V 홈 바닥.</text>
-<text x="20.0" y="803.2" class="s" font-size="11" text-anchor="start">꼬치: K4 에 50 mm(큰 바퀴 축), E10 에 35 mm(팔 걸이), H9 에 15 mm(팔 받침), 작은 바퀴 축 40 mm, 손잡이 40 mm. 2 mm 고리 5개, 고무줄 1개.</text>
+<text x="20.0" y="803.2" class="s" font-size="11" text-anchor="start">꼬치: K4 에 50 mm(큰 바퀴 축), E10 에 35 mm(팔 걸이), H9 에 15 mm(팔 받침), 작은 바퀴 축 40 mm, 손잡이 40 mm. 멈춤 고리 5개, 고무줄 1개.</text>
 <text x="20.0" y="821.2" class="s" font-size="11" text-anchor="start">맞닿는 반지름 26 mm : 36 mm = 26 : 36 이라서 큰 바퀴가 한 바퀴 돌 때 작은 바퀴는 1.38 바퀴 돌아요. 서로 반대로 돌아요.</text>
 </svg>

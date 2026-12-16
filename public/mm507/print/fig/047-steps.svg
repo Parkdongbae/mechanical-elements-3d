@@ -1062,8 +1062,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="763.5" y="809.2" text-anchor="middle" font-size="9" fill="#334155">틈</text>
 <rect x="765.0" y="813.1958762886597" width="12.0" height="24" fill="#dbe3ec" stroke="#64748b" stroke-width="0.8"/>
 <text x="771.0" y="849.2" text-anchor="middle" font-size="9" fill="#334155">고리</text>
-<text x="534" y="873.2" font-size="12.5" fill="#16202e">N2 에 40 mm 꼬치를 꽂고 통 18.5 mm 를 밀어 넣어요. 레버의 혀를 따라 도는 바퀴 목</text>
-<text x="534" y="888.2" font-size="12.5" fill="#16202e">홈 아래에 넣어 꼬치에 끼우고 2 mm 고리로 막아요.</text>
+<text x="534" y="873.2" font-size="12.5" fill="#16202e">N2 에 40 mm 꼬치를 꽂고 통 18.5 mm 를 밀어 넣어요. 레버의 혀를 따라 도는 바퀴</text>
+<text x="534" y="888.2" font-size="12.5" fill="#16202e">허브의 목 홈 아래에 넣어 꼬치에 끼우고 2 mm 고리로 막아요.</text>
 <rect x="12" y="917.1958762886597" width="500" height="416.5979381443299" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="30" cy="934.1958762886597" r="11" fill="#2563eb"/><text x="30" y="938.6958762886597" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">5</text>
 <clipPath id="stc4"><rect x="12" y="917.1958762886597" width="500" height="298.5979381443299"/></clipPath><g clip-path="url(#stc4)">

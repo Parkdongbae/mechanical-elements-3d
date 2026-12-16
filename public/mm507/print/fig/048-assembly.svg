@@ -205,16 +205,16 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="290.0" y="62.0" class="t" font-size="14" text-anchor="middle">앞에서 본 모습(물린 자리)</text>
 <circle cx="394.0" cy="366.0" r="2.2" fill="#475569"/>
 <polyline points="394.0,366.0 450.0,262.0" class="lead"/>
-<text x="454.0" y="266.5" class="t" font-size="14" text-anchor="start">구동 바퀴 D</text>
+<text x="454.0" y="266.5" class="t" font-size="14" text-anchor="start">구동 바퀴</text>
 <circle cx="252.0" cy="260.2" r="2.2" fill="#475569"/>
 <polyline points="252.0,260.2 146.0,198.0" class="lead"/>
 <text x="142.0" y="202.5" class="t" font-size="14" text-anchor="end">손잡이 꼬치</text>
 <circle cx="290.0" cy="194.0" r="2.2" fill="#475569"/>
 <polyline points="290.0,194.0 194.0,134.0" class="lead"/>
-<text x="190.0" y="138.5" class="t" font-size="14" text-anchor="end">표시 막대(F)</text>
+<text x="190.0" y="138.5" class="t" font-size="14" text-anchor="end">표시 막대</text>
 <circle cx="290.1" cy="470.0" r="2.2" fill="#475569"/>
 <polyline points="290.1,470.0 234.0,486.0" class="lead"/>
-<text x="230.0" y="490.5" class="t" font-size="14" text-anchor="end">레버 핀(F 홈에 걸림)</text>
+<text x="230.0" y="490.5" class="t" font-size="14" text-anchor="end">레버 핀(바퀴 홈에 걸림)</text>
 <circle cx="378.0" cy="478.0" r="2.2" fill="#475569"/>
 <polyline points="378.0,478.0 418.0,454.0" class="lead"/>
 <text x="422.0" y="458.5" class="t" font-size="14" text-anchor="start">받침점(M1)</text>
@@ -317,28 +317,28 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <path d="M1085.92,559.60 L1085.92,478.18 L1058.32,478.18 L1058.32,559.60 L1085.92,559.60Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a3412" stroke-width="1.4" stroke-linejoin="round"/>
 <path d="M1236.80,633.20 L1236.80,596.40 L942.40,596.40 L942.40,633.20 L1236.80,633.20Z" fill="#cdb18a" fill-opacity="0.8" fill-rule="evenodd" stroke="#9a7b4f" stroke-width="1.0" stroke-linejoin="round"/>
 <text x="1089.6" y="70.0" class="t" font-size="14" text-anchor="middle">물린 자리: 턱이 서로 틈에 들어가요</text>
-<text x="960.0" y="92.0" class="s" font-size="11" text-anchor="middle">옆에서 자른 모양(위 절반은 F 의 턱을, 아래 절반은 D 의 턱을 지나는 면)</text>
+<text x="960.0" y="92.0" class="s" font-size="11" text-anchor="middle">옆에서 자른 모양(위 절반은 따라 도는 바퀴의 턱을, 아래 절반은 구동 바퀴의 턱을 지나는 면)</text>
 <circle cx="719.6" cy="223.8" r="2.2" fill="#475569"/>
 <polyline points="719.6,223.8 686.0,118.0" class="lead"/>
-<text x="690.0" y="122.5" class="t" font-size="14" text-anchor="start">F 컵(턱 6개)</text>
+<text x="690.0" y="122.5" class="t" font-size="14" text-anchor="start">따라 도는 바퀴(턱 6개)</text>
 <circle cx="710.4" cy="481.4" r="2.2" fill="#475569"/>
 <polyline points="710.4,481.4 676.8,522.8" class="lead"/>
 <text x="680.8" y="527.3" class="t" font-size="14" text-anchor="start">둘레 홈</text>
 <circle cx="823.1" cy="288.2" r="2.2" fill="#475569"/>
 <polyline points="823.1,288.2 833.2,173.2" class="lead"/>
-<text x="837.2" y="177.7" class="t" font-size="14" text-anchor="start">D</text>
+<text x="837.2" y="177.7" class="t" font-size="14" text-anchor="start">구동 바퀴</text>
 <circle cx="719.1" cy="568.8" r="2.2" fill="#475569"/>
 <polyline points="719.1,568.8 658.4,605.6" class="lead"/>
 <text x="662.4" y="610.1" class="t" font-size="14" text-anchor="start">레버</text>
-<text x="20.0" y="728.0" class="t" font-size="14" text-anchor="start">위에서 본 모습: 레버가 받침점 꼬치 둘레로 돌아 핀이 F 를 5 mm 밀어요(진한 쪽 = 물린 자리, 옅은 점선 = 뺀 자리)</text>
+<text x="20.0" y="728.0" class="t" font-size="14" text-anchor="start">위에서 본 모습: 레버가 받침점 꼬치 둘레로 돌아 핀이 따라 도는 바퀴를 5 mm 밀어요(진한 쪽 = 물린 자리, 옅은 점선 = 뺀 자리)</text>
 <path d="M546.00,794.80 L546.00,767.20 L40.00,767.20 L40.00,794.80 L546.00,794.80Z" fill="#e8d3b0" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a7b4f" stroke-width="1.0" stroke-linejoin="round"/>
 <text x="49.2" y="787.4" class="s" font-size="11" text-anchor="start">뒤판</text>
 <path d="M546.00,1052.40 L546.00,794.80 L40.00,794.80 L40.00,1052.40 L546.00,1052.40Z" fill="#cdb18a" fill-opacity="0.55" fill-rule="evenodd" stroke="#9a7b4f" stroke-width="1.0" stroke-linejoin="round"/>
 <text x="536.8" y="1043.2" class="s" font-size="11" text-anchor="end">바닥판</text>
 <path d="M293.00,929.58 L293.00,819.18 L26.20,819.18 L26.20,929.58 L293.00,929.58Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#b45309" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="4 3"/>
 <path d="M302.20,968.68 L302.20,931.88 L17.00,931.88 L17.00,968.68 L302.20,968.68Z" fill="none" fill-opacity="1.0" fill-rule="evenodd" stroke="#b45309" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<text x="33.1" y="835.3" class="s" font-size="11" text-anchor="start">F(위에 있음)</text>
-<text x="23.9" y="948.0" class="s" font-size="11" text-anchor="start">D</text>
+<text x="33.1" y="835.3" class="s" font-size="11" text-anchor="start">따라 도는 바퀴</text>
+<text x="23.9" y="948.0" class="s" font-size="11" text-anchor="start">구동 바퀴</text>
 <path d="M171.56,1011.00 L171.56,758.00 L147.64,758.00 L147.64,1011.00 L171.56,1011.00Z" fill="#d9b47a" fill-opacity="1.0" fill-rule="evenodd" stroke="#6b4f2a" stroke-width="0.9" stroke-linejoin="round"/>
 <path d="M182.60,988.92 L182.60,970.52 L136.60,970.52 L136.60,988.92 L182.60,988.92Z" fill="#cbe4e0" fill-opacity="1.0" fill-rule="evenodd" stroke="#0f766e" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="159.6" y="1029.4" class="s" font-size="11" text-anchor="middle">K5 꼬치</text>
@@ -378,8 +378,8 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <circle cx="423.2" cy="897.0" r="2.2" fill="#475569"/>
 <polyline points="423.2,897.0 478.4,988.0" class="lead"/>
 <text x="482.4" y="992.5" class="s" font-size="11" text-anchor="start">혹</text>
-<text x="20.0" y="1074.0" class="s" font-size="11" text-anchor="start">주황 빗금 = 출력 부품(F, D, 레버, 받침판). 갈색 = 꼬치, 청록 = 멈춤 고리.</text>
-<text x="20.0" y="1096.0" class="s" font-size="11" text-anchor="start">뒤판 K5 에 55 mm 꼬치(뒤로 2, 앞으로 47): F(뒤판 쪽) → D → 앞 고리 4 mm. D 에 손잡이 꼬치 30 mm(축에서 19 mm).</text>
+<text x="20.0" y="1074.0" class="s" font-size="11" text-anchor="start">주황 빗금 = 출력 부품(따라 도는 바퀴, 구동 바퀴, 레버, 받침판). 갈색 = 꼬치, 청록 = 멈춤 고리.</text>
+<text x="20.0" y="1096.0" class="s" font-size="11" text-anchor="start">뒤판 K5 에 55 mm 꼬치(뒤로 2, 앞으로 47): 뒤판 쪽부터 따라 도는 바퀴, 구동 바퀴, 앞 고리 4 mm 순서. 구동 바퀴에 손잡이 꼬치 30 mm(축에서 19 mm).</text>
 <text x="20.0" y="1118.0" class="s" font-size="11" text-anchor="start">바닥판: M1 에 30 mm 꼬치(밑에서 밀어 올림, 받침점, 아래 고리 4 mm · 위 고리 2 mm), P1·Q1 에 10 mm 꼬치 2개로 받침판 고정.</text>
-<text x="20.0" y="1140.0" class="s" font-size="11" text-anchor="start">손잡이 기둥을 뒤판 쪽으로 밀면 F 가 앞으로 가서 턱이 물리고, 앞으로 당기면 빠져요. 레버 밑 홈 2개가 받침판 혹에 번갈아 앉아 제자리에 머물러요.</text>
+<text x="20.0" y="1140.0" class="s" font-size="11" text-anchor="start">손잡이 기둥을 뒤판 쪽으로 밀면 따라 도는 바퀴가 앞으로 가서 턱이 물리고, 앞으로 당기면 빠져요. 레버 밑 홈 2개가 받침판 혹에 번갈아 앉아 제자리에 머물러요.</text>
 </svg>

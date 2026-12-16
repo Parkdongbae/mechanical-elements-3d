@@ -632,9 +632,9 @@ PARTS = [
          pose="뒤판에 닿는 넓은 면을 바닥에 놓고 기둥과 팔이 위로 서게 뽑아요(구멍은 위가 좁아지는 모양이라 서포트 없음)"),
 ]
 SKEWERS = [
-    dict(len=SK_PED, count=2, use="받침 기둥 고정(뒤판 → 기둥 속)", at=list(PED_HOLES)),
-    dict(len=SK_FIX, count=1, use="받침 위 팔 고정(뒤판 → 팔 속)", at=[HOLE_FIX]),
-    dict(len=SK_AX, count=1, use="가로 축(왼쪽 기둥 → 폴 몸 둘 → 오른쪽 기둥, 양 끝이 기둥 바깥 면과 같게)", at=[]),
+    dict(len=SK_PED, count=2, use="받침 기둥 고정(뒤판 쪽에서 기둥 속으로)", at=list(PED_HOLES)),
+    dict(len=SK_FIX, count=1, use="받침 위 팔 고정(뒤판 쪽에서 팔 속으로)", at=[HOLE_FIX]),
+    dict(len=SK_AX, count=1, use="가로 축(왼쪽 기둥, 폴 몸 둘, 오른쪽 기둥을 차례로 꿰어요. 양 끝이 기둥 바깥 면과 같게)", at=[]),
     dict(len=PIN_LEN, count=1, use="위 팔 홈 앞을 막는 가로 꼬치", at=[]),
     dict(len=KNOB_LEN, count=1, use="레버 손잡이(레버 끝 구멍에 바깥에서 꽂음)", at=[]),
 ]
@@ -645,15 +645,16 @@ GUIDE = dict(
     principle="래칫은 한쪽으로만 걸리는 톱니바퀴예요. 톱니마다 한쪽은 곧게 서 있고 다른 쪽은 비탈이에요. 폴(멈춤쇠)이 곧은 면을 밀면 바퀴가 함께 돌고, 반대로 가면 폴이 비탈을 타고 넘어가 바퀴는 그대로예요. "
               "레버를 앞으로 밀면 왼쪽 폴이 왼쪽 래칫을 밀고, 뒤로 당기면 오른쪽 폴이 오른쪽 래칫을 밀어요. 두 래칫은 이가 서로 거꾸로 놓여 있어요. "
               "베벨 기어는 원뿔 모양 톱니바퀴라 축이 직각으로 꺾여도 힘을 전해요. 왼쪽과 오른쪽 베벨 기어는 서로 반대로 돌지만 위 기어의 왼쪽과 오른쪽을 물고 있어서, "
-              "위 기어는 레버를 밀 때도 당길 때도 같은 쪽(위에서 보아 반시계)으로만 돌아요.",
+              "위 기어는 레버를 밀 때도 당길 때도 같은 쪽(위에서 보아 반시계)으로만 돌아요. "
+              "폴 몸은 꼬치에 끼워 레버와 함께 앞뒤로 오가는 부품이에요. 가운데 가는 관, 관 끝의 둥근 판(허브), 얇게 휘는 팔(휨 팔) 끝에 달린 갈고리(폴)가 한 몸이에요. 휨 팔은 스프링처럼 휘었다 펴지며 갈고리를 래칫 이에 눌러 줘요.",
     steps=[
         f"꼬치를 잘라요. {SK_PED} mm 3개, {SK_AX} mm 1개, {PIN_LEN} mm 1개, {KNOB_LEN} mm 1개. 자른 끝은 사포로 다듬어요.",
         f"받침의 넓은 판을 뒤판 앞면에 대고 두 기둥의 구멍을 {PED_HOLES[0]}·{PED_HOLES[1]}, 위 팔 구멍을 {HOLE_FIX} 에 맞춰요. {SK_PED} mm 꼬치 세 개를 뒤에서 세 구멍으로 밀어 받침 속까지 끝까지 넣어요.",
-        "도는 몸(위 기어·굴대·바늘 한 몸)을 기어는 받침 팔 아래, 바늘은 팔 위로 오게 들고 앞에서 뒤로 밀어 굴대를 팔 홈 끝까지 넣어요. "
-        f"{PIN_LEN} mm 꼬치를 팔 옆 가로 구멍에 끝까지 밀어 홈 앞을 막아요.",
-        "베벨 기어 하나를 이가 관 끝 쪽을 보게 오른쪽 폴 몸의 관에 끼워 래칫 바퀴가 허브에 닿게 해요. 사이 관을 그 관에 이어 끼워요. "
-        "다른 베벨 기어도 같은 방법으로 왼쪽 폴 몸(레버가 있는 것)의 관에 끼워요.",
-        "두 관 끝의 돌기를 엇갈려 맞춰 끝까지 밀어 하나로 이어요. 이 가로 묶음을 레버가 위, 레버가 왼쪽에 오게 들고 두 기둥 사이 아래에서 위로 올려 "
+        "도는 몸(위 기어·굴대·바늘 한 몸, 굴대는 기어 가운데에서 나온 굵은 막대)을 기어는 받침 위 팔 아래, 바늘은 팔 위로 오게 들고 앞에서 뒤로 밀어 굴대를 팔 홈 끝까지 넣어요. "
+        f"{PIN_LEN} mm 꼬치를 위 팔 옆 가로 구멍에 끝까지 밀어 홈 앞을 막아요.",
+        "베벨 기어 하나를 이가 난 쪽이 관 끝(가운데 쪽)을 보게 오른쪽 폴 몸의 관에 끼워 래칫 바퀴가 허브에 닿게 해요. 사이 관을 그 관 끝에 이어 끼워요. "
+        "다른 베벨 기어도 같은 방법으로 왼쪽 폴 몸(레버가 있는 것)의 관에 끼워요. 베벨 기어와 래칫 바퀴는 한 몸이에요.",
+        "두 관 끝의 튀어나온 돌기를 엇갈려 맞춰 끝까지 밀어 하나로 이어요. 이 가로 묶음을 레버가 위, 레버가 왼쪽에 오게 들고 두 기둥 사이 아래에서 위로 올려 "
         "두 베벨 기어의 이가 위 기어 이 사이로 들어가게 해요.",
         f"{SK_AX} mm 꼬치를 왼쪽 기둥 바깥에서 기둥 구멍, 왼쪽 폴 몸, 오른쪽 폴 몸, 오른쪽 기둥 구멍으로 차례로 밀어 넣어요. 양 끝이 두 기둥 바깥 면과 같아지게 해요.",
         f"{KNOB_LEN} mm 꼬치를 레버 끝 구멍에 왼쪽 바깥에서 바닥까지 꽂아 손잡이로 써요. 꼬치를 위아래에서 손가락으로 집어 잡고, 레버가 위로 선 자리에서 앞으로 50° 밀었다가 "
@@ -667,16 +668,16 @@ GUIDE = dict(
         "베벨 기어와 래칫 바퀴는 원본처럼 한 몸이고, 폴 몸의 관 둘레를 헐겁게 돌아요(관과 구멍 사이 한쪽 0.2 mm).",
         "원본의 폴은 팔 끝 핀에 매달려 톱니를 타요. 출력한 핀 폴은 톱니에 눌러 줄 힘이 없어서, 폴 몸과 한 몸인 얇은 휨 팔(두께 1 mm) 끝에 갈고리를 달았어요. 팔이 휘었다 펴지는 힘으로 갈고리가 톱니에 눌려요.",
         "래칫 톱니의 곧은 면을 8° 기울여 톱니 끝이 이골 위를 살짝 덮게 했어요. 폴이 밀 때 갈고리가 이골 안으로 당겨져 빠지지 않아요.",
-        f"원본의 받침 기둥 둘과 세로축 받이 대신 받침 하나(판 + 기둥 둘 + 위 팔)가 가로 축과 세로 축을 함께 잡아요. 세 기어 원뿔의 꼭짓점은 {HOLE_C} 구멍 앞 {ZA:g} mm 한 점이에요(원본보다 2.5 mm 높고 1 mm 앞).",
-        f"베벨 기어는 셋 다 같은 크기(이 {ZT}개, 피치 지름 {2 * RP:g} mm)로 원본(이 24개, 피치 지름 48 mm)보다 조금 작게 했어요. 025 베벨기어와 같은 이 모양이에요. 세 기어가 같은 크기라 레버 쪽 기어와 바늘이 같은 각만큼 돌아요.",
+        f"원본의 받침 기둥 둘과 세로축 받이 대신 받침 하나(판 + 기둥 둘 + 위 팔)가 가로 축과 세로 축을 함께 잡아요. 세 기어 원뿔의 뾰족한 끝(꼭짓점)은 뒤판의 {HOLE_C} 구멍에서 앞으로 {ZA:g} mm 떨어진 한 점이에요(원본보다 2.5 mm 높고 1 mm 앞).",
+        f"베벨 기어는 셋 다 같은 크기(이 {ZT}개, 피치 지름 {2 * RP:g} mm)로 원본(이 24개, 피치 지름 48 mm)보다 조금 작게 했어요. 세 기어가 같은 크기라 레버 쪽 기어와 바늘이 같은 각만큼 돌아요.",
         f"래칫 바퀴는 원본처럼 이 {NTEETH}개지만 지름을 {2 * R_OUT:g} mm 로 키웠어요(원본 30 mm). 베벨 기어 뒷면을 래칫이 다 받쳐야 서포트 없이 뽑을 수 있어서예요.",
         f"레버를 뒤로 너무 젖히면 뒤판에 닿고 손가락이 끼일 수 있어서, 원본에 없는 멈추개를 받침 왼쪽 기둥 위에 붙여 {S_STOP:g}° 에서 멈추게 했어요. 앞으로는 막지 않아요.",
         "원본에서 위 기어 사이에 비어 있던 곳에 사이 관을 넣어 두 베벨 기어가 가운데로 밀려 들어가지 않게 했어요. 원본의 레버 끝 공 대신 꼬치 손잡이를, 세로축 끝 표시판 대신 바늘을 달았어요.",
         "원본은 레버를 앞뒤 50° 씩 오갈 때 폴이 10° 헛돌고 한 주기에 180° 돌게 맞춰 두었어요. 손으로 오가는 폭이 매번 달라지면 헛도는 각도 0~30° 사이에서 달라져요. 그래도 바늘이 거꾸로 도는 일은 없어요.",
     ],
-    note="베벨 기어 + 래칫(2개)·폴 몸 둘·사이 관·받침은 서포트 없이, 도는 몸만 서포트를 켜서(기어 뒷면 아래) 뽑아요. 기어 이가 작으니(모듈 1.9) 0.4 mm 노즐, 층 0.12~0.16 mm, 벽 3겹 이상을 권해요. "
+    note="베벨 기어 + 래칫(2개)·폴 몸 둘·사이 관·받침은 서포트 없이, 도는 몸만 서포트를 켜서(기어 뒷면 아래) 뽑아요. 기어 이가 작으니(이 크기를 나타내는 모듈이 1.9) 0.4 mm 노즐, 층 0.12~0.16 mm, 벽 3겹 이상을 권해요. 프린터 설정 말: 노즐은 재료가 나오는 끝, 층은 한 번에 쌓는 얇은 한 겹, 벽은 바깥 둘레를 두르는 줄 수, 서포트는 공중에 뜬 곳을 받치는 임시 기둥이에요. "
          "도는 몸의 서포트는 기어 뒷면 아래에만 생겨요. 떼어 낸 뒤 기어 뒷면을 사포로 매끈하게 갈아요(받침 위 팔 아래와 0.3 mm 떨어져 돌아요). "
-         "휨 팔(두께 1 mm)은 꼭 벽 2겹 이상으로 꽉 차게 뽑아야 잘 휘고 안 부러져요(PLA). 폴 몸은 관이 위로 서게 뽑으므로 휨 팔은 층과 나란하게 휘어 잘 버텨요. 폴 몸을 뽑은 뒤 휨 팔과 갈고리 둘레에 실 같은 찌꺼기가 있으면 칼로 떼어 내요. "
+         "휨 팔(두께 1 mm)은 벽 줄 사이가 꽉 차게 뽑아야 잘 휘고 안 부러져요(PLA 재료). 폴 몸은 관이 위로 서게 뽑으므로 휨 팔은 층과 나란하게 휘어 잘 버텨요. 폴 몸을 뽑은 뒤 휨 팔과 갈고리 둘레에 실 같은 찌꺼기가 있으면 칼로 떼어 내요. "
          "가로 꼬치는 곧은 것을 고르고, 관이 뻑뻑하면 꼬치를 사포로 조금 다듬어요.",
 )
 
@@ -772,8 +773,8 @@ def check():
     gb = T_R if (abs(r_below - R_OUT) < 0.1 and r_above < R_OUT - 2.0) else float("nan")
     apexL = -U_HUB0 + (gb + W_B)
     d3 = max(abs(apexL), abs(apexT - Y0))
-    rows.append(K.row("세 원뿔 꼭짓점이 한 점(옆 기어 둘은 래칫이 허브에 닿을 때, 위 기어는 바늘 허브가 팔 윗면에 얹힐 때)", d3 < 0.05,
-                      f"옆 기어를 잘라 재면 래칫 바깥 면에서 {T_R - 0.1:g} mm 높이는 래칫 이끝(반지름 {r_below:.1f}), {T_R + 0.1:g} mm 높이는 기어 뒷면(반지름 {r_above:.1f}) → 꼭짓점은 가운데에서 {abs(apexL):.3f} mm. "
+    rows.append(K.row("세 원뿔의 뾰족한 끝(꼭짓점)이 한 점(옆 기어 둘은 래칫이 허브에 닿을 때, 위 기어는 바늘 허브가 팔 윗면에 얹힐 때)", d3 < 0.05,
+                      f"옆 기어를 잘라 재면 래칫 바깥 면에서 {T_R - 0.1:g} mm 높이는 래칫 이끝(반지름 {r_below:.1f}), {T_R + 0.1:g} mm 높이는 기어 뒷면(반지름 {r_above:.1f}) 그래서 꼭짓점은 가운데에서 {abs(apexL):.3f} mm. "
                       f"위 기어 꼭짓점은 가로 축 높이와 {abs(apexT - Y0):.3f} mm 차이. 세 축이 한 점에서 직각으로 만나요"))
     # 3. 한 바퀴 맞물림
     worst, gmin = 0.0, 9e9
@@ -783,8 +784,8 @@ def check():
         for b_ in (bevel_L(al), bevel_R(al)):
             worst = max(worst, vol(t ^ b_))
             gmin = min(gmin, t.min_gap(b_, 3.0))
-    rows.append(K.row("한 바퀴(2° 마다 180 자세) 위 기어 ↔ 왼쪽·오른쪽 기어 이 겹침 없음", worst < 1e-4 and gmin > 0.05,
-                      f"겹친 부피 최대 {worst:.5f} mm³, 이 사이 가장 가까운 틈 {gmin:.2f} mm. 위 기어의 이 수 {ZT} 는 짝수라 왼쪽과 오른쪽 물림이 늘 같은 모양이에요"))
+    rows.append(K.row("한 바퀴(2° 마다 180 자세) 위 기어와 왼쪽·오른쪽 기어의 이가 겹치지 않음", worst < 1e-4 and gmin > 0.05,
+                      f"겹친 부피 최대 {worst:.5f}(세제곱 mm), 이 사이 가장 가까운 틈 {gmin:.2f} mm. 위 기어의 이 수 {ZT} 는 짝수라 왼쪽과 오른쪽 물림이 늘 같은 모양이에요"))
     # 4. 밀린 자세
     w2 = 0.0
     for lf, dx in [(GAP_A, (0.0, 0.0)), (0.0, (0.4, 0.4)), (GAP_A, (0.4, 0.4)), (0.0, (-0.4, -0.4))]:
@@ -793,7 +794,7 @@ def check():
             t = gear_T(al, lf)
             w2 = max(w2, vol(t ^ bevel_L(al).translate((dx[0], 0, 0))), vol(t ^ bevel_R(al).translate((-dx[1], 0, 0))))
     rows.append(K.row("밀린 자세에서도 겹침 없음(위 기어 0.3 들림, 옆 기어가 가운데로 0.4·바깥으로 0.4 밀림, 24 자세씩)", w2 < 1e-4,
-                      f"겹친 부피 최대 {w2:.5f} mm³. 옆 기어가 가운데로 밀릴 수 있는 틈은 사이 관 양쪽 0.2 mm 씩, 바깥으로는 기둥 틈 {PED_GAP:g} mm 씩이에요"))
+                      f"겹친 부피 최대 {w2:.5f}(세제곱 mm). 옆 기어가 가운데로 밀릴 수 있는 틈은 사이 관 양쪽 0.2 mm 씩, 바깥으로는 기둥 틈 {PED_GAP:g} mm 씩이에요"))
     # 5. 이 모양
     eps = (math.sqrt(RA_V ** 2 - RB_V ** 2) * 2 - 2 * RV * math.sin(ALPHA)) / (math.pi * MOD * math.cos(ALPHA))
     tip_h = 2 * RA_V * _psi(RA_V)
@@ -815,15 +816,15 @@ def check():
     ok6 = blocked > 1.0 and depth >= 2.5 and lam_max < depth + 0.6 and slope_deg < 45
     rows.append(K.row("래칫: 바로 가면 걸리고(곧은 면) 거꾸로 가면 비탈을 타고 미끄러짐", ok6,
                       f"톱니 {NTEETH}개(한 이 {QDEG:g}°), 이 깊이 {R_OUT - R_ROOT:.1f} mm, 곧은 면 기울기 {UNDERCUT:g}°(끝이 이골을 덮음), 비탈 기울기 {tooth_slope:.0f}°. "
-                      f"갈고리를 곧은 면 쪽으로 3° 더 밀면 {blocked:.1f} mm² 겹쳐 막혀요(걸린 깊이 {depth:.2f} mm). "
+                      f"갈고리를 곧은 면 쪽으로 3° 더 밀면 {blocked:.1f}(제곱 mm) 겹쳐 막혀요(걸린 깊이 {depth:.2f} mm). "
                       f"거꾸로 가면 갈고리가 비탈을 따라 가장 가파른 곳 {slope_deg:.0f}° 로 들리고 가장 높이 {lam_max:.2f} mm 들렸다가, 곧은 면을 {QDEG - drop:.1f}° 남기고 넘어가 다음 이골에 떨어져요"))
     b, I, phi, k_c = _flex()
     F = lam_max / k_c
     M = F * RA_C * (math.sin(phi) if phi < math.pi / 2 else 1.0)
     sig = M * (T_F / 2) / I
     rows.append(K.row("휨 팔 폴: 두께 0.8~1.2 mm, 휘는 양·누르는 힘·버티는 힘(계산)", 0.8 <= T_F <= 1.2 and sig <= SIG_OK and F >= 0.2,
-                      f"팔 두께 {T_F:g} mm, 폭 {b:.1f} mm, 반지름 {RA_C:.1f} mm 의 굽은 팔이 {math.degrees(phi):.0f}° 벌려 있어요. 끝을 1 N 으로 밀면 {k_c:.2f} mm 휘어요. "
-                      f"갈고리가 가장 높이({lam_max:.2f} mm) 들릴 때 누르는 힘 {F:.2f} N, 팔 뿌리 응력 {sig:.1f} N/mm²(PLA 출력물이 견디는 50 의 {sig / 50 * 100:.0f}%, 늘어남 {sig / E_PLA * 100:.2f}%). "
+                      f"팔 두께 {T_F:g} mm, 폭 {b:.1f} mm, 반지름 {RA_C:.1f} mm 의 굽은 팔이 {math.degrees(phi):.0f}° 벌려 있어요. 끝을 약 100 g 의 힘으로 밀면 {k_c:.2f} mm 휘어요. "
+                      f"갈고리가 가장 높이({lam_max:.2f} mm) 들릴 때 누르는 힘 약 {F * 101.97:.0f} g, 팔 뿌리가 받는 힘은 PLA 출력물이 견디는 한계의 {sig / 50 * 100:.0f}%, 늘어남 {sig / E_PLA * 100:.2f}%. "
                       "가만히 있을 때는 팔이 곧은 모양이라 힘이 들지 않아요(이골에 떨어질 때 팔이 펴지며 딸깍 소리가 나요)"))
     # 7. 한 방향
     tr = simulate([S_AMP, -S_AMP] * 3)
@@ -845,7 +846,7 @@ def check():
         c = (t3[-1][1] - t3[-1 - int(round(4 * S_AMP / 0.25))][1])
         cyc_min, cyc_max = min(cyc_min, c), max(cyc_max, c)
     ok7 = back >= -1e-9 and back2 >= -1e-9 and abs(cyc - 180.0) < 0.6 and abs(gains[0] - 90) < 0.6 and abs(gains[1] - 90) < 0.6 and abs(first_L - (-S_AMP + 10)) < 0.6
-    rows.append(K.row("한 방향 회전: 레버를 앞뒤 50° 씩 오가면 출력이 한 방향으로만 돎(원본: 한 주기 180°)", ok7,
+    rows.append(K.row("한 방향 회전: 레버를 앞뒤 50° 씩 오가면 바늘이 한 방향으로만 돎(원본: 한 번 오가면 180°)", ok7,
                       f"레버를 앞으로 밀 때 왼쪽 폴이 레버를 {_ang(first_L)} 에 두었을 때 걸려 출력 {gains[0]:.1f}°, 뒤로 당길 때 오른쪽 폴이 밀어 {gains[1]:.1f}° 더 돌아요(헛도는 각 {2 * S_AMP - gains[0]:.0f}°). "
                       f"세 주기 평균 한 주기 {cyc:.1f}°. 처음 위상을 바꿔 보면 한 주기 {cyc_min:.0f}~{cyc_max:.0f}°. "
                       f"오가는 폭을 15~60° 사이에서 마구 바꿔 300번 오가도 출력이 거꾸로 돈 각 {max(0.0, -back2):.3f}° (출력 모두 {tr2[-1][1]:.0f}°)"))
@@ -863,13 +864,13 @@ def check():
             for b_ in names[i + 1:]:
                 v = vol(mv[a] ^ mv[b_])
                 if v > worst:
-                    worst, where = v, f"{NM[a]}↔{NM[b_]}, 레버 {_ang(s)}"
+                    worst, where = v, f"{NM[a]} 및 {NM[b_]}, 레버 {_ang(s)}"
             for nm, st in S.items():
                 v = vol(mv[a] ^ st)
                 if v > worst:
-                    worst, where = v, f"{NM[a]}↔{NM[nm]}, 레버 {_ang(s)}"
+                    worst, where = v, f"{NM[a]} 및 {NM[nm]}, 레버 {_ang(s)}"
     rows.append(K.row(f"부품 겹침 0 (한 주기 24 자세 + 레버를 앞으로 {S_AMP + 5:g}°, 뒤로 멈추개까지 {S_STOP:g}° 젖힌 자세, 폴은 그때 들린 만큼)", worst < 2e-3,
-                      f"가장 큰 겹침 {worst:.4f} mm³ {where}. 폴이 가장 높이 들린 자세 {lam_seen:.2f} mm 포함".strip()))
+                      f"가장 큰 겹침 {worst:.4f}(세제곱 mm) {where}. 폴이 가장 높이 들린 자세 {lam_seen:.2f} mm 포함".strip()))
     # 9. 휨 팔이 들려도 제 몸(레버·돋을)에 안 닿음
     pf = pawl_poly(PSI_HL, lam_max + 0.3)
     lev = unary_union([LineString([(8.0, 0.0), (LEV_R, 0.0)]).buffer(LEV_W / 2, 16), circ(PAD_R, 48, LEV_R, 0.0)])
@@ -888,7 +889,7 @@ def check():
             for b_, mb in fixed.items():
                 v = vol(mt ^ mb)
                 if v > pw:
-                    pw, pwhere = v, f"도는 몸↔{NM[b_]} {dz:g} mm 앞"
+                    pw, pwhere = v, f"도는 몸 및 {NM[b_]} {dz:g} mm 앞"
     fixed2 = {k: v for k, v in S.items() if k not in ("skAx", "spacer")}
     for al in (0.0, 9.0):
         fixed2["rotor"] = rotor_asm(al)
@@ -900,9 +901,9 @@ def check():
                 for b_, mb in fixed2.items():
                     v = vol(mt ^ mb)
                     if v > pw:
-                        pw, pwhere = v, f"{NM[a]}↔{NM[b_]} {dy:g} mm 아래"
+                        pw, pwhere = v, f"{NM[a]} 및 {NM[b_]} {dy:g} mm 아래"
     rows.append(K.row("조립 순서: 도는 몸을 앞에서 밀어 넣고, 가로 묶음을 아래에서 올려 맞물림", pw < 1e-3,
-                      f"도는 몸은 25 mm 앞부터, 가로 묶음은 25 mm 아래부터 제자리까지 8 자리 × 2 자세에서 가장 큰 겹침 {pw:.4f} mm³ {pwhere}".strip()
+                      f"도는 몸은 25 mm 앞부터, 가로 묶음은 25 mm 아래부터 제자리까지 8 자리, 2 자세에서 가장 큰 겹침 {pw:.4f}(세제곱 mm) {pwhere}".strip()
                       + ". 옆 기어 이는 위 기어 이 사이로 아래에서 곧게 들어가요"))
     # 11. 손잡이
     sw = [(-S_AMP - 5) + i for i in range(int(2 * S_AMP + 11))]
@@ -921,7 +922,7 @@ def check():
     hit = vol(carrier_L(-S_STOP - 1.5, 0.0) ^ st_)
     z_lev = carrier_L(-S_STOP, 0.0).bounding_box()[2]
     rows.append(K.row(f"레버 멈추개: 뒤로 {S_STOP:g}° 에서 받침의 턱에 닿아 멈춤", g_ok >= 0.2 and hit > 5.0 and z_lev >= 2.0 and S_STOP >= S_AMP,
-                      f"{S_STOP:g}° 까지는 멈추개와 {g_ok:.2f} mm 떨어져 있고, {S_STOP + 1.5:g}° 로 더 젖히면 {hit:.0f} mm³ 겹쳐요(그 앞에서 막혀요). "
+                      f"{S_STOP:g}° 까지는 멈추개와 {g_ok:.2f} mm 떨어져 있고, {S_STOP + 1.5:g}° 로 더 젖히면 {hit:.0f}(세제곱 mm) 겹쳐요(그 앞에서 막혀요). "
                       f"멈춘 자리에서 레버 끝은 뒤판 앞면에서 {z_lev:.1f} mm. 멈추개는 왼쪽 기둥 위·안쪽에 붙은 받침의 한 부분이에요"))
     # 12. 꼬치
     rows.append(K.row("꼬치 길이(5 mm 단위)·외팔", all(s["len"] % 5 == 0 for s in SKEWERS) and SK_PED - K.BOARD_T == PED_FIX and SK_FIX - K.BOARD_T == FIX_DEPTH and SK_AX == 2 * U_PED1,
@@ -979,17 +980,17 @@ def check():
             on_back = bad & (np.abs(zc - z_back) < 0.05)
             rest = float(ar[bad & ~on_back].sum())
             ok_ov &= rest < 60.0 and "서포트를 켜서" in p["pose"]
-            rep.append(f"도는 몸: 기어 뒷면 {float(ar[on_back].sum()):.0f} mm²(서포트), 그 밖 {rest:.0f}")
+            rep.append(f"도는 몸: 기어 뒷면 {float(ar[on_back].sum()):.0f}(서포트), 그 밖 {rest:.0f}")
         else:
             area = float(ar[bad].sum())
             ok_ov &= area < 60.0
             rep.append(f"{PNAME[p['file']]} {area:.0f}")
-    rows.append(K.row("서포트: 도는 몸의 기어 뒷면만", ok_ov, "뽑는 자세에서 아래를 보는 가파른 면 넓이(mm²): " + ", ".join(rep)))
+    rows.append(K.row("서포트(공중에 뜬 곳 받침): 도는 몸의 기어 뒷면만", ok_ov, "뽑는 자세에서 아래를 보는 가파른 면 넓이(제곱 mm): " + ", ".join(rep)))
     wt = {PNAME[p["file"]]: _watertight(p["make"]()) for p in PARTS}
     rows.append(K.row("STL 이 물샐틈없음(STL 로 저장했다 다시 읽어 봄)", all(wt.values()), ", ".join(f"{k} {'예' if v else '아니오'}" for k, v in wt.items())))
     # 16. 구멍
     rows.append(K.row("구멍 크기·관 여유", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and abs((BORE_S - 2 * SL_R) / 2 - 0.2) < 1e-9 and abs((BORE_D - SHAFT_D) / 2 - 0.2) < 1e-9,
-                      f"폴 몸 꼬치 구멍 Ø{K.TURN_D}, 받침·레버 손잡이 구멍 Ø{K.FIT_D}(꼬치 Ø{K.SKEWER_D}). 관 Ø{2 * SL_R:g} ↔ 베벨·사이 관 구멍 Ø{BORE_S:g}, 굴대 Ø{SHAFT_D:g} ↔ 팔 홈 {BORE_D:g}(모두 한쪽 0.2)"))
+                      f"폴 몸 꼬치 구멍 Ø{K.TURN_D}, 받침·레버 손잡이 구멍 Ø{K.FIT_D}(꼬치 Ø{K.SKEWER_D}). 관 Ø{2 * SL_R:g} 에 베벨·사이 관 구멍 Ø{BORE_S:g}, 굴대 Ø{SHAFT_D:g} 에 팔 홈 {BORE_D:g}(모두 한쪽 0.2)"))
     # 17. 무대 안
     low = min(Y0 - TIP_R, Y0 - POST_R1)
     rows.append(K.row("무대 안", low > K.BASE_TOP + 20 and -U_PED1 - KNOB_LEN > K.BOARD_X[0],
@@ -1097,7 +1098,7 @@ def draw_assembly():
         f.text(ox + 150, 404, f"{'왼쪽' if side < 0 else '오른쪽'} 래칫을 잘라 왼쪽에서 본 모습", "t", px=True)
         _draw_cut(f, S, mv, side)
         f.text(-3, 30, "뒤판", "s")
-        f.text(ZA + 18, 30, "앞 →", "s", "start")
+        f.text(ZA + 18, 30, "앞쪽", "s", "start")
         ph = (PSI_HL + S_FIG) if side < 0 else (-PSI_HR + S_FIG)
         hp = (ZA + (R_ROOT + 2.0) * math.sin((ph - 6) * DEG), Y0 + (R_ROOT + 2.0) * math.cos((ph - 6) * DEG))
         if side < 0:
@@ -1114,9 +1115,9 @@ def draw_assembly():
             f.text(66, Y0 + 20, "미끄러져 넘어가요", "s", "start")
             f.label(ZA - 10, Y0 - 13, 66, Y0 - 22, "이 방향이 왼쪽과 거꾸로,", "start", "s")
             f.text(66, Y0 - 28, "래칫은 거꾸로 돌아요", "s", "start")
-    lines = [f"꼬치: {SK_PED} mm 3개 → {', '.join(PED_HOLES)}(기둥), {HOLE_FIX}(위 팔), {SK_AX} mm → 가로 축(두 기둥 사이), {PIN_LEN} mm → 팔 가로 구멍, {KNOB_LEN} mm → 손잡이.",
+    lines = [f"꼬치: {SK_PED} mm 3개는 {', '.join(PED_HOLES)}(기둥)·{HOLE_FIX}(위 팔), {SK_AX} mm 는 가로 축(두 기둥 사이), {PIN_LEN} mm 는 팔 가로 구멍, {KNOB_LEN} mm 는 손잡이.",
              "레버를 앞으로 밀면 왼쪽 폴이, 뒤로 당기면 오른쪽 폴이 걸려요. 두 베벨 기어는 서로 반대로 돌지만 위 기어는 늘 같은 쪽으로 돌아요.",
-             f"앞뒤 50° 씩 한 번 오가면 바늘이 180° 돌아요(폴이 헛도는 각 10° 씩). 세 기어 원뿔의 꼭짓점은 {HOLE_C} 앞 {ZA:g} mm 한 점이에요."]
+             f"앞뒤 50° 씩 한 번 오가면 바늘이 180° 돌아요(폴이 헛도는 각 10° 씩). 세 기어 원뿔의 뾰족한 끝은 {HOLE_C} 구멍에서 앞으로 {ZA:g} mm 한 점이에요."]
     for i, ln in enumerate(lines):
         f.text(20, 714 + 22 * i, ln, "s", "start", px=True)
     return f.save(f"{NO:03d}-assembly.svg", f"{NO:03d} 래칫 베벨 기어 전동 조립")
@@ -1175,7 +1176,7 @@ def draw_parts():
     htot = rp.bounding_box()[5]
     f.dimension(NEEDLE_L + 6, 0, NEEDLE_L + 6, htot, f"{htot:.1f}", off=(18, 4))
     f.text(-24, 15.0, f"굴대 Ø{SHAFT_D:g}", "s", "end")
-    f.text(-24, 21.0, "기어 뒷면 아래만 서포트 →", "s", "end")
+    f.text(-24, 21.0, "기어 뒷면 아래만 서포트", "s", "end")
     # ── 받침 ──
     f.at(280, 800, 2.6)
     title(280, 620, "받침 앞모습 (뒤판에 닿는 면이 바닥)")
@@ -1195,7 +1196,7 @@ def draw_parts():
     f.label(ZA + 2, Y0 - BAR_Y0, ZA + 22, Y0 - BAR_Y0 - 10, f"가로 꼬치 구멍 Ø{K.FIT_D:g}", "start", "s")
     f.dimension(0, -4, PED_Z1, -4, f"기둥 {PED_Z1:g}", off=(0, 14))
     f.dimension(0, ARM_Y1 - BAR_Y0 + 4, ARM_Z1, ARM_Y1 - BAR_Y0 + 4, f"팔 {ARM_Z1:.1f}", off=(0, -8))
-    rows_ = [f"꼬치 자르기(지름 5 mm 대나무 꼬치): {SK_PED} mm × 3({', '.join(PED_HOLES + (HOLE_FIX,))}), {SK_AX} mm × 1(가로 축), {PIN_LEN} mm × 1(팔 가로 구멍), {KNOB_LEN} mm × 1(손잡이)",
+    rows_ = [f"꼬치 자르기(지름 5 mm 대나무 꼬치): {SK_PED} mm 3개({', '.join(PED_HOLES + (HOLE_FIX,))}), {SK_AX} mm 1개(가로 축), {PIN_LEN} mm 1개(팔 가로 구멍), {KNOB_LEN} mm 1개(손잡이)",
              "멈춤 고리: 없음. 더 살 것: 없음(폴은 출력한 휨 팔이 눌러요).",
              "뽑을 부품: 베벨 + 래칫 2개, 왼쪽·오른쪽 폴 몸, 사이 관, 위 도는 몸, 받침 각 1개. 도는 몸만 서포트를 켜요."]
     for i, ln in enumerate(rows_):
@@ -1213,7 +1214,7 @@ def draw_steps():
              new=[fr["bracket"]], old=[base], sk=list(PED_HOLES + (HOLE_FIX,))),
         dict(cap=f"도는 몸을 앞에서 밀어 굴대를 위 팔 홈에 넣고 {PIN_LEN} mm 꼬치로 홈 앞을 막아요.",
              new=[fr["rotor"], fr["pin"]], old=[base, fr["bracket"]], sk_old=list(PED_HOLES + (HOLE_FIX,))),
-        dict(cap="책상 위에서 베벨 + 래칫을 두 폴 몸의 관에 끼우고 사이 관을 넣어 두 관 끝 돌기를 이어요.",
+        dict(cap="무대 옆 책상 위에서 베벨 + 래칫을 두 폴 몸의 관에 끼우고 사이 관을 넣어 두 관 끝 돌기를 이어요.",
              new=[fr["carL"], fr["carR"], fr["bevelL"], fr["bevelR"], fr["spacer"]], old=[base, fr["bracket"], fr["rotor"]], sk_old=list(PED_HOLES + (HOLE_FIX,)), arrows=up),
         dict(cap=f"묶음을 아래에서 올려 이를 맞물리고 {SK_AX} mm 꼬치를 왼쪽 기둥부터 끝까지 밀어 넣어요.",
              new=[fr["skAx"]], old=[base, fr["bracket"], fr["rotor"], fr["carL"], fr["carR"], fr["bevelL"], fr["bevelR"]], sk_old=list(PED_HOLES + (HOLE_FIX,)),
@@ -1240,16 +1241,16 @@ def steps3d():
         turn=0,
         view=dict(az=-35, el=22, zoom=1.6),
         steps=[
-            dict(text=f"무대를 세워 둬요. 꼬치를 잘라요: {SK_PED} mm 3개, {SK_AX} mm 1개, {PIN_LEN} mm 1개, {KNOB_LEN} mm 1개.", add=[]),
+            dict(text=f"무대(구멍판)를 세워 둬요. 꼬치를 잘라요: {SK_PED} mm 3개, {SK_AX} mm 1개, {PIN_LEN} mm 1개, {KNOB_LEN} mm 1개.", add=[]),
             dict(text=f"받침의 넓은 판을 뒤판 앞면에 대고 기둥 구멍을 {PED_HOLES[0]}·{PED_HOLES[1]}, 위 팔 구멍을 {HOLE_FIX} 에 맞춰요. {SK_PED} mm 꼬치 세 개를 뒤에서 밀어 받침 속까지 넣어요.",
                  add=[dict(kind="print", file="049-bracket.stl", solid=S["bracket"])]
                  + [dict(kind="skewer", len=SK_PED, at=nm, solid=S["sk" + nm]) for nm in PED_HOLES]
                  + [dict(kind="skewer", len=SK_FIX, at=HOLE_FIX, solid=S["skFix"])]),
-            dict(text="도는 몸(위 기어·굴대·바늘 한 몸)을 기어는 위 팔 아래, 바늘은 팔 위로 오게 들고 앞에서 밀어 굴대를 팔 홈 끝까지 넣어요.",
+            dict(text="도는 몸(위 기어·굴대·바늘 한 몸, 굴대는 기어 가운데에서 나온 굵은 막대)을 기어는 위 팔 아래, 바늘은 팔 위로 오게 들고 앞에서 밀어 굴대를 팔 홈 끝까지 넣어요.",
                  add=[dict(kind="print", file="049-rotor.stl", solid=mv["rotor"])]),
             dict(text=f"{PIN_LEN} mm 꼬치를 위 팔 옆의 가로 구멍에 끝까지 밀어 홈 앞을 막아요. 도는 몸이 빠지지 않아요.",
                  add=[dict(kind="skewer", len=PIN_LEN, solid=S["pin"])]),
-            dict(text="책상 위에서 베벨 + 래칫 하나를 이가 관 끝을 보게 오른쪽 폴 몸의 관에 끼워 래칫이 허브에 닿게 해요. 사이 관을 이어 끼워요.",
+            dict(text="무대 옆 책상 위에서 베벨 + 래칫 하나를 이가 난 쪽이 관 끝(가운데 쪽)을 보게 오른쪽 폴 몸의 관에 끼워 래칫이 허브(관 끝의 둥근 판)에 닿게 해요. 사이 관을 이어 끼워요.",
                  add=[dict(kind="print", file="049-carrier-r.stl", solid=mv["carR"]),
                       dict(kind="print", file="049-bevel-ratchet.stl", solid=mv["bevelR"]),
                       dict(kind="print", file="049-spacer.stl", solid=S["spacer"])]),
