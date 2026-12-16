@@ -1,0 +1,179 @@
+{
+ "no": 63,
+ "steps": [
+  {
+   "img": "steps/063/step-01.webp",
+   "text": "꼬치를 표대로 잘라요(45 mm 1개, 30 mm 2개, 25 mm 1개, 20 mm 2개, 15 mm 1개). 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/063/step-02.webp",
+   "text": "H5 구멍에 30 mm 꼬치를 뒤에서 꼭 끼워 앞으로 24 mm 나오게 해요. 별 바퀴를 가운데 돋을이 뒤판 쪽으로 가게 끼워 뒤판까지 밀고, 별 바퀴 앞에 얇은 고리 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "별 바퀴(이 10개)",
+     "n": 1,
+     "icon": "steps/063/part-star.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/063/step-03.webp",
+   "text": "C5 구멍에 20 mm 꼬치를 꽂고 걸쇠를 가운데 돋을이 뒤판 쪽으로 가게 끼운 뒤, 앞에 얇은 고리 1개를 끼워요. 걸쇠 끝이 별 바퀴 왼쪽 위 이골에 얹혀요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "걸쇠(거꾸로 막는 것)",
+     "n": 1,
+     "icon": "steps/063/part-catch.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/063/step-04.webp",
+   "text": "M5 구멍에 25 mm 꼬치를 꽂아요. 앞으로 19 mm 나와요. 드롭이 쉴 때 이 꼬치에 얹혀요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/063/step-05.webp",
+   "text": "드롭 위 팔 끝 구멍에 20 mm 꼬치를 앞에서 꽂아 드롭 뒷면으로 11 mm 나오게 하고(앞으로는 1 mm) 폴을 무게 혹이 위로 가게 끼워요. 동전 통에 100원 동전 4개를 위로 세워 넣어요. 드롭 가운데 구멍을 H5 꼬치에 끼워 별 바퀴 앞 고리까지 밀어요. 폴 끝은 별 바퀴 오른쪽 위 이골에, 아래 팔은 M5 꼬치 위에 얹혀요. 앞에 얇은 고리 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "드롭(동전 통이 붙은 레버)",
+     "n": 1,
+     "icon": "steps/063/part-drop.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "폴(드롭에 다는 것, 옆에 무게 혹)",
+     "n": 1,
+     "icon": "steps/063/part-pawl.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전",
+     "n": 4,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/063/step-06.webp",
+   "text": "드롭이 M5 꼬치에 얹힌 채로 J10 구멍에 15 mm 꼬치를 뒤에서 꽂아 앞으로 9 mm 나오게 해요. 이 꼬치(폴 받침)가 폴 막대 오른쪽 옆에 서서, 쉴 때 폴이 들리지 못하게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/063/step-07.webp",
+   "text": "O9 구멍에 45 mm 꼬치를 꽂아요. 핀 원판을 핀과 가운데 돋을이 뒤로 가게 끼워 뒤판까지 밀고, 앞에 얇은 고리 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "핀 원판(핀 3개 + 손잡이 구멍, 한 몸)",
+     "n": 1,
+     "icon": "steps/063/part-disc.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/063/step-08.webp",
+   "text": "30 mm 꼬치를 핀 원판의 손잡이 구멍에 앞에서 꽂아요. 꼬치 뒤끝이 손잡이 돋을 뒷면과 같게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/063/step-09.webp",
+   "text": "손잡이를 시계 방향으로 천천히 돌려요. 드롭이 올라갔다 탁 떨어질 때마다 별 바퀴가 한 칸(36°)씩 톡 뛰어요. 원판 한 바퀴에 세 칸이에요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

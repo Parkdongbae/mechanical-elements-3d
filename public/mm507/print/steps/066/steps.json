@@ -1,0 +1,150 @@
+{
+ "no": 66,
+ "steps": [
+  {
+   "img": "steps/066/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 65 mm 1개, 15 mm 1개, 50 mm 2개, 25 mm 1개, 15 mm 2개. 100원 동전 6개도 준비해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/066/step-02.webp",
+   "text": "받침의 넓은 판을 뒤판 앞면에 대고 판의 꼬치 구멍을 K9·K11 구멍에 맞춰요. 15 mm 꼬치를 뒤에서 K11 로, 65 mm 꼬치를 뒤에서 K9 로 끝까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(뒤판에 붙는 판 + 반달 홈 팔 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/066/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "65 mm 꼬치",
+     "n": 1,
+     "len": 65,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/066/step-03.webp",
+   "text": "웜기어를 핀 기둥이 앞으로 오게 꼬치에 끼워 받침의 둥근 기둥 끝에 닿게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "웜기어(이 24개) + 핀(앞으로 솟은 기둥)",
+     "n": 1,
+     "icon": "steps/066/part-gear.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/066/step-04.webp",
+   "text": "받침 팔의 반달 홈은 아래가 열려 있어 세운 무대에서는 웜이 빠져요. 무대를 뒤로 눕혀(뒤판 뒷면이 책상 쪽) 놓아요. 웜을 손잡이가 오른쪽에 오게 들고 바닥판 쪽에서 밀어 넣어, 양 끝의 굴대(웜 양 끝에 달린 가는 막대 부분)를 두 팔의 반달 홈에 넣어요. 나사산이 웜기어 이 사이로 들어가야 해요(안 들어가면 손잡이를 조금 돌려요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "웜 + 손잡이(한 몸, 양 끝 굴대 지름 7.8 mm)",
+     "n": 1,
+     "icon": "steps/066/part-worm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/066/step-05.webp",
+   "text": "무대를 눕힌 채 덮개 두 개를 반달 홈이 웜 굴대를 감싸게 두 팔의 바닥판 쪽에 대요. 50 mm 꼬치를 앞에서 덮개 구멍에 꽂아 뒤판의 H4·N4 구멍까지 눌러 넣어요(꼬치 앞끝이 덮개 앞면과 같게). 무대를 다시 세워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개(반달 홈을 덮음, 2개 같은 모양)",
+     "n": 2,
+     "icon": "steps/066/part-cap.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 2,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/066/step-06.webp",
+   "text": "25 mm 꼬치를 손잡이 끝 구멍에 바닥까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/066/step-07.webp",
+   "text": "추 팔을 주머니가 아래로 오게 들고 가운데 구멍을 꼬치에 끼워요. 웜기어의 핀 기둥이 팔 허브의 창 안으로 들어가요. 앞에서 2 mm 멈춤 고리를 끼워 팔이 앞으로 빠지지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추 팔(가운데 허브의 창 + 끝의 동전 주머니, 한 몸)",
+     "n": 1,
+     "icon": "steps/066/part-arm.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/066/step-08.webp",
+   "text": "100원 동전 6개를 쌓아 주머니에 넣고 뚜껑을 덮어요. 15 mm 꼬치 두 개를 뚜껑 구멍으로 끝까지 눌러 박아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "100원 동전 6개(쌓아서)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "동전 주머니 뚜껑",
+     "n": 1,
+     "icon": "steps/066/part-lid.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/066/step-09.webp",
+   "text": "손잡이를 오른쪽에서 보아 시계 방향으로 천천히 돌려요. 웜기어가 앞에서 보아 반시계로 돌고, 팔이 올라갔다가 꼭대기를 넘는 순간 툭 떨어져요. 손잡이를 24바퀴 돌리면 웜기어가 한 바퀴 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

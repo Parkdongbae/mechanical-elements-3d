@@ -1,0 +1,143 @@
+{
+ "no": 67,
+ "steps": [
+  {
+   "img": "steps/067/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 65 mm 1개, 15 mm 1개, 45 mm 2개, 25 mm 1개. 천천히 도는 바퀴가 무거운 추를 들어 올렸다가 놓쳐서, 추가 갑자기 뛰어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/067/step-02.webp",
+   "text": "받침의 넓은 판을 뒤판 앞면에 대요. 두 팔이 아래, 긴 기둥이 K9 에 와요. 15 mm 꼬치를 뒤에서 K11 로 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(뒤판에 붙는 판 + 반달 홈 팔 둘 + 긴 기둥, 한 몸)",
+     "n": 1,
+     "icon": "steps/067/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/067/step-03.webp",
+   "text": "65 mm 꼬치를 뒤에서 K9 로 밀어 받침의 긴 기둥을 지나게 해요. 뒤끝은 뒤판 뒷면과 같게 해요. 웜기어와 추의 축이 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "65 mm 꼬치",
+     "n": 1,
+     "len": 65,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/067/step-04.webp",
+   "text": "웜기어를 핀(축 목에서 튀어나온 쐐기)이 앞을 보게 꼬치에 끼워 받침 기둥 끝에 닿게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "웜기어 + 축 목 + 핀(한 몸, 이 24개)",
+     "n": 1,
+     "icon": "steps/067/part-gear.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/067/step-05.webp",
+   "text": "덮개를 반달 홈이 위를 보게 들고 웜 양 끝 굴대를 두 홈에 얹어요(손잡이가 왼쪽). 덮개를 밑에서 잡고 웜과 함께 들어 올려, 굴대를 두 팔의 반달 홈에 넣어요. 나사산이 웜기어 이 사이로 들어가야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "웜 + 손잡이(한 몸, 양 끝 굴대 지름 7.8 mm)",
+     "n": 1,
+     "icon": "steps/067/part-worm.webp"
+    },
+    {
+     "kind": "print",
+     "label": "덮개(웜 양 끝 굴대를 아래에서 받치는 두 덮개를 아래 막대로 이은 한 몸)",
+     "n": 1,
+     "icon": "steps/067/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/067/step-06.webp",
+   "text": "덮개를 받친 채 45 mm 꼬치를 뒤에서 H4·N4 로 밀어 덮개 속 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 2,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/067/step-07.webp",
+   "text": "25 mm 꼬치를 손잡이 끝 구멍에 바닥까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/067/step-08.webp",
+   "text": "동전 뚜껑 칸에 100원 동전을 2개씩 넣고 추를 덮어 육각 돌기에 끼워요. 둘을 함께 반원 벽이 뒤를 보게 K9 꼬치에 끼우고(핀은 벽이 없는 쪽), 2 mm 멈춤 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "반달 추(텀블러) + 반쯤 잘린 속 빈 축(한 몸)",
+     "n": 1,
+     "icon": "steps/067/part-tumbler.webp"
+    },
+    {
+     "kind": "print",
+     "label": "동전 뚜껑(100원 동전 칸 2개 + 육각 돌기)",
+     "n": 1,
+     "icon": "steps/067/part-lid.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전",
+     "n": 4,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/067/step-09.webp",
+   "text": "손잡이 꼬치가 위에서 내 쪽으로 넘어오게 천천히 돌려요. 핀이 추를 들어 올리다가 추가 꼭대기를 넘으면 혼자 「툭」 떨어져 반 바퀴 가까이 뛰어요. 24바퀴에 한 번이에요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

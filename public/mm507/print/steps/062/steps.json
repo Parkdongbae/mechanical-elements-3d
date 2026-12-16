@@ -1,0 +1,130 @@
+{
+ "no": 62,
+ "steps": [
+  {
+   "img": "steps/062/step-01.webp",
+   "text": "무대는 세워서 써요. 뒤판이 앞을 보고 바닥판이 아래에 깔려 있어요. 꼬치를 표대로 잘라요: 55 mm 2개, 20 mm 1개예요. K5 구멍과 K13 구멍에 55 mm 꼬치를 뒤에서 하나씩 꽂고, 뒤끝이 뒤판 뒷면에서 2 mm 쯤 나오게 꾹 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 2,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/062/step-02.webp",
+   "text": "뒤 기어 몸통을 K5 꼬치에 끼워요. 풀리가 뒤판 쪽, 기어 이가 앞을 봐요. 뒤판에 닿을 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 기어 몸통: 뒤 풀리 + 뒤 베벨 기어(16이), 한 몸",
+     "n": 1,
+     "icon": "steps/062/part-rear.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/062/step-03.webp",
+   "text": "가운데 기어를 운반 링 안쪽 핀에 끼워 둔 채로, 가운데 기어가 아래로 오게 링을 들고 꼬치에 끼워요. 가운데 기어의 이가 뒤 기어의 이 사이에 들어가게 살짝 돌려 가며 밀어요. 링 뒤쪽 끝이 뒤 기어 몸통 턱에 걸쳐져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "운반 링: 운반 풀리 + 링 + 가운데 기어 핀, 한 몸",
+     "n": 1,
+     "icon": "steps/062/part-ring.webp"
+    },
+    {
+     "kind": "print",
+     "label": "가운데 기어(베벨 16이)",
+     "n": 1,
+     "icon": "steps/062/part-planet.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/062/step-04.webp",
+   "text": "앞 기어 몸통을 K5 꼬치에 끼워요. 풀리가 앞, 기어 이가 뒤를 봐요. 앞 기어의 이가 가운데 기어의 이 사이에 들어가게 돌려 가며 밀고, 앞에 얇은 고리(2 mm) 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 기어 몸통(따라 도는 쪽): 앞 풀리 + 앞 베벨 기어(16이), 한 몸",
+     "n": 1,
+     "icon": "steps/062/part-front.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/062/step-05.webp",
+   "text": "원동 몸통을 K13 꼬치에 끼워요. 작은 풀리가 뒤판 쪽이에요. 앞에 얇은 고리 1개를 끼우고, 원동 몸통 앞판 구멍(축에서 18.5 mm)에 20 mm 손잡이 꼬치를 막힐 때까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원동 몸통: 작은 풀리 + 큰 드럼(홈 둘) + 앞판(손잡이 구멍), 한 몸",
+     "n": 1,
+     "icon": "steps/062/part-drum.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/062/step-06.webp",
+   "text": "작은 고무줄을 앞에서 씌워요. 늘려서 큰 드럼과 손잡이 위로 넘겨 작은 풀리의 넓은 홈에 걸고, 아래는 앞 기어 몸통 겉을 넘겨 뒤 풀리의 넓은 홈에 걸어요. 처음에는 꼬지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "작은 둥근 고무줄(굵기 2 mm, 한 바퀴 둘레 약 26 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/062/step-07.webp",
+   "text": "큰 고무줄을 앞에서 씌워요. 위는 큰 드럼의 앞쪽 홈에, 아래는 앞 풀리 홈에 걸어요. 손잡이를 시계 방향으로 돌리면 앞 기어 몸통이 같은 쪽으로 같은 빠르기로 돌아요(1배).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "큰 둥근 고무줄(굵기 2 mm, 한 바퀴 둘레 약 30 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/062/step-08.webp",
+   "text": "빠르기 바꾸기: 1.5배는 멈춘 채 큰 고무줄을 손가락으로 조금 벌려 뒤쪽으로 밀어, 위는 드럼 뒤쪽 홈에 아래는 운반 풀리 홈에 앉혀요. 2.5배는 거기에 더해 작은 고무줄 아래쪽을 뒤 풀리에서 벗겨 반 바퀴 비틀어 8자로 만든 뒤 다시 걸어요. 엇갈린 두 가닥은 넓은 홈 앞뒤로 비켜 앉아 스치지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

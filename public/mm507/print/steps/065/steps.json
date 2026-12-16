@@ -1,0 +1,138 @@
+{
+ "no": 65,
+ "steps": [
+  {
+   "img": "steps/065/step-01.webp",
+   "text": "무대를 똑바로 세워 둬요. 뒤판이 서고 바닥판이 바닥에 깔려요. 꼬치를 잘라 놓아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/065/step-02.webp",
+   "text": "스터드 바퀴 축: P9 구멍에 20 mm 꼬치를 뒤에서 꼭 끼워요. 스터드가 앞으로 나오게 스터드 바퀴를 끼우고 2 mm 고리를 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "스터드 바퀴(스터드 10개, 한 몸)",
+     "n": 1,
+     "icon": "steps/065/part-studwheel.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/065/step-03.webp",
+   "text": "정지 레버 받침: K4 구멍에 25 mm 꼬치를 꼭 끼우고 4 mm 고리를 뒤판까지 밀어 넣어요. 레버 꼬리의 동전 칸에 100원 동전 3개를 넣고, 칸 입구를 손가락으로 막은 채 칸이 뒤판 쪽으로 가게 레버를 끼워 밀어요. 뒤판이 칸의 뚜껑이 돼요. 2 mm 고리를 밀어 넣어요. 코가 스터드 두 개 사이에 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전 3개(꼬리 칸)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "정지 레버(꼬리 무게 덩어리 + 동전 칸, 한 몸)",
+     "n": 1,
+     "icon": "steps/065/part-lever.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/065/step-04.webp",
+   "text": "구동 바퀴 축: F9 구멍에 30 mm 꼬치를 꼭 끼우고 구동 바퀴를 납작면 돌기가 앞으로 오게 끼워요. 레버 꼬리는 테두리 바로 밑에 와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "구동 바퀴(테두리 홈 + 납작면 돌기, 한 몸)",
+     "n": 1,
+     "icon": "steps/065/part-drive.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/065/step-05.webp",
+   "text": "탭핏 + 손잡이 팔을 납작면 돌기에 끼워요. 평평한 면끼리 맞추면 한 방향으로만 들어가요. 그 앞에 2 mm 고리를 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "탭핏 + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/065/part-tappet.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/065/step-06.webp",
+   "text": "30 mm 꼬치를 손잡이 팔 끝 구멍에 앞에서 끝까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/065/step-07.webp",
+   "text": "손잡이를 시계 방향으로 천천히 돌려요. 한 바퀴에 탭핏이 스터드를 한 번 쳐서 스터드 바퀴가 한 칸 돌고 멈춰요. 거꾸로 돌려도 부서지지 않고 한 칸씩 거꾸로 가요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
