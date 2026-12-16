@@ -213,7 +213,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="20" y="415.85820895522386" width="156.0" height="5" fill="#d9b47a" stroke="#6b4f2a" stroke-width="0.7"/>
 <rect x="28.0" y="406.35820895522386" width="36.0" height="24" fill="#e8d3b0" stroke="#9a7b4f" stroke-width="0.8"/>
 <text x="46.0" y="442.4" text-anchor="middle" font-size="9" fill="#334155">뒤판</text>
-<text x="115.0" y="402.4" text-anchor="middle" font-size="9" fill="#334155">앞으로 27 / 22</text>
+<text x="115.0" y="402.4" text-anchor="middle" font-size="9" fill="#334155">앞으로 27, 22</text>
 <text x="22" y="466.4" font-size="12.5" fill="#16202e">K8 구멍에 꼬치 35 mm, K4 구멍에 꼬치 30 mm 를</text>
 <text x="22" y="481.4" font-size="12.5" fill="#16202e">뒤에서 꽂아요. 뒤끝은 뒤판 뒷면에서 2 mm 나와요.</text>
 <rect x="354" y="60" width="330" height="438.35820895522386" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>

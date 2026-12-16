@@ -70,7 +70,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <line x1="772.8" y1="560.0" x2="772.8" y2="476.0" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
 <text x="790.8" y="522.0" class="s" font-size="11" text-anchor="middle">32.3</text>
 <text x="637.6" y="521.0" class="s" font-size="11" text-anchor="end">굴대 Ø6</text>
-<text x="637.6" y="505.4" class="s" font-size="11" text-anchor="end">기어 뒷면 아래만 서포트 →</text>
+<text x="637.6" y="505.4" class="s" font-size="11" text-anchor="end">기어 뒷면 아래만 서포트</text>
 <text x="280.0" y="620.0" class="t" font-size="14" text-anchor="middle">받침 앞모습 (뒤판에 닿는 면이 바닥)</text>
 <path d="M397.00,800.00 L163.00,800.00 L163.00,757.10 L163.03,757.10 L163.03,714.20 L203.56,714.20 L203.56,757.10 L261.80,757.10 L261.80,684.82 L298.20,684.82 L298.20,757.10 L397.00,757.10 L397.00,800.00Z" fill="#fb923c" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <path d="M397.00,800.00 L163.00,800.00 L163.00,757.10 L163.03,757.10 L163.03,714.20 L203.56,714.20 L203.56,757.10 L261.80,757.10 L261.80,684.82 L298.20,684.82 L298.20,757.10 L397.00,757.10 L397.00,800.00Z" fill="url(#hp)" fill-opacity="1.0" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linejoin="round"/>
@@ -97,7 +97,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="686.1" y="824.4" class="s" font-size="11" text-anchor="middle">기둥 35.5</text>
 <line x1="640.0" y1="674.4" x2="746.5" y2="674.4" class="dim" marker-start="url(#ad)" marker-end="url(#ad)"/>
 <text x="693.3" y="666.4" class="s" font-size="11" text-anchor="middle">팔 41.0</text>
-<text x="30.0" y="846.0" class="s" font-size="11" text-anchor="start">꼬치 자르기(지름 5 mm 대나무 꼬치): 25 mm × 3(G5, O5, K8), 90 mm × 1(가로 축), 15 mm × 1(팔 가로 구멍), 30 mm × 1(손잡이)</text>
+<text x="30.0" y="846.0" class="s" font-size="11" text-anchor="start">꼬치 자르기(지름 5 mm 대나무 꼬치): 25 mm 3개(G5, O5, K8), 90 mm 1개(가로 축), 15 mm 1개(팔 가로 구멍), 30 mm 1개(손잡이)</text>
 <text x="30.0" y="864.0" class="s" font-size="11" text-anchor="start">멈춤 고리: 없음. 더 살 것: 없음(폴은 출력한 휨 팔이 눌러요).</text>
 <text x="30.0" y="882.0" class="s" font-size="11" text-anchor="start">뽑을 부품: 베벨 + 래칫 2개, 왼쪽·오른쪽 폴 몸, 사이 관, 위 도는 몸, 받침 각 1개. 도는 몸만 서포트를 켜요.</text>
 </svg>

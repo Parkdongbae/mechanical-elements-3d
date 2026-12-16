@@ -16,7 +16,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="20.0" y="30.0" class="h" font-size="17" text-anchor="start">042 엇각 기어 (1) — 조립한 모습</text>
-<text x="20.0" y="50.0" class="s" font-size="11" text-anchor="start">주황 빗금 = 출력 부품, 갈색 = 꼬치, 회청 = 멈춤 고리. 왼쪽은 앞에서, 오른쪽은 위에서 내려다본 모습이에요.</text>
+<text x="20.0" y="50.0" class="s" font-size="11" text-anchor="start">주황 빗금 = 출력 부품, 갈색 = 꼬치, 회청 = 고리. 왼쪽은 앞에서, 오른쪽은 위에서 내려다본 모습이에요.</text>
 <text x="215.0" y="80.0" class="t" font-size="14" text-anchor="middle">앞에서 본 모습</text>
 <path d="M406.40,560.80 L406.40,112.00 L23.60,112.00 L23.60,560.80 L406.40,560.80Z" fill="#e8d3b0" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a7b4f" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M58.83,534.40 L58.81,534.98 L58.75,535.55 L58.66,536.12 L58.53,536.68 L58.36,537.24 L58.16,537.78 L57.92,538.30 L57.64,538.81 L57.34,539.30 L57.00,539.77 L56.64,540.22 L56.24,540.64 L55.82,541.04 L55.37,541.40 L54.90,541.74 L54.41,542.04 L53.90,542.32 L53.38,542.56 L52.84,542.76 L52.28,542.93 L51.72,543.06 L51.15,543.15 L50.58,543.21 L50.00,543.23 L49.42,543.21 L48.85,543.15 L48.28,543.06 L47.72,542.93 L47.16,542.76 L46.62,542.56 L46.10,542.32 L45.59,542.04 L45.10,541.74 L44.63,541.40 L44.18,541.04 L43.76,540.64 L43.36,540.22 L43.00,539.77 L42.66,539.30 L42.36,538.81 L42.08,538.30 L41.84,537.78 L41.64,537.24 L41.47,536.68 L41.34,536.12 L41.25,535.55 L41.19,534.98 L41.17,534.40 L41.19,533.82 L41.25,533.25 L41.34,532.68 L41.47,532.12 L41.64,531.56 L41.84,531.02 L42.08,530.50 L42.36,529.99 L42.66,529.50 L43.00,529.03 L43.36,528.58 L43.76,528.16 L44.18,527.76 L44.63,527.40 L45.10,527.06 L45.59,526.76 L46.10,526.48 L46.62,526.24 L47.16,526.04 L47.72,525.87 L48.28,525.74 L48.85,525.65 L49.42,525.59 L50.00,525.57 L50.58,525.59 L51.15,525.65 L51.72,525.74 L52.28,525.87 L52.84,526.04 L53.38,526.24 L53.90,526.48 L54.41,526.76 L54.90,527.06 L55.37,527.40 L55.82,527.76 L56.24,528.16 L56.64,528.58 L57.00,529.03 L57.34,529.50 L57.64,529.99 L57.92,530.50 L58.16,531.02 L58.36,531.56 L58.53,532.12 L58.66,532.68 L58.75,533.25 L58.81,533.82 L58.83,534.40Z" fill="#fff8ec" fill-opacity="1.0" fill-rule="evenodd" stroke="#b08d5c" stroke-width="0.7" stroke-linejoin="round"/>
@@ -217,13 +217,13 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="423.6" y="142.9" class="s" font-size="11" text-anchor="start">손잡이 꼬치</text>
 <circle cx="267.8" cy="230.8" r="2.2" fill="#475569"/>
 <polyline points="267.8,230.8 419.6,184.6" class="lead"/>
-<text x="423.6" y="189.1" class="s" font-size="11" text-anchor="start">위 기어 A(18이)</text>
+<text x="423.6" y="189.1" class="s" font-size="11" text-anchor="start">위 기어(이 18개)</text>
 <circle cx="284.3" cy="290.2" r="2.2" fill="#475569"/>
 <polyline points="284.3,290.2 419.6,230.8" class="lead"/>
 <text x="423.6" y="235.3" class="s" font-size="11" text-anchor="start">이가 30° 기울어 있어요</text>
 <circle cx="257.9" cy="372.0" r="2.2" fill="#475569"/>
 <polyline points="257.9,372.0 419.6,310.0" class="lead"/>
-<text x="423.6" y="314.5" class="s" font-size="11" text-anchor="start">아래 기어 B(20이, 곧은 이)</text>
+<text x="423.6" y="314.5" class="s" font-size="11" text-anchor="start">아래 기어(이 20개, 곧은 이)</text>
 <circle cx="271.1" cy="418.2" r="2.2" fill="#475569"/>
 <polyline points="271.1,418.2 419.6,356.2" class="lead"/>
 <text x="423.6" y="360.7" class="s" font-size="11" text-anchor="start">축이 30° 돌아가 비스듬히 보여요</text>
@@ -256,16 +256,16 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="782.0" y="350.0" class="t" font-size="14" text-anchor="middle">30°</text>
 <circle cx="820.0" cy="368.0" r="2.2" fill="#475569"/>
 <polyline points="820.0,368.0 868.0,400.0" class="lead"/>
-<text x="872.0" y="404.5" class="s" font-size="11" text-anchor="start">A 축(파란 점선)</text>
+<text x="872.0" y="404.5" class="s" font-size="11" text-anchor="start">위 기어 축(파란 점선)</text>
 <circle cx="728.0" cy="349.3" r="2.2" fill="#475569"/>
 <polyline points="728.0,349.3 708.0,416.0" class="lead"/>
-<text x="704.0" y="420.5" class="s" font-size="11" text-anchor="end">B 축(빨간 점선)</text>
+<text x="704.0" y="420.5" class="s" font-size="11" text-anchor="end">아래 기어 축(빨간 점선)</text>
 <text x="972.0" y="112.8" class="s" font-size="11" text-anchor="end">뒤판</text>
 <text x="820.0" y="464.0" class="s" font-size="11" text-anchor="middle">위에서 보면 두 축이 30° 로 엇갈려요.</text>
 <text x="820.0" y="486.0" class="s" font-size="11" text-anchor="middle">두 축은 높이가 40.8 mm 달라 서로 만나지 않아요.</text>
-<text x="20.0" y="600.8" class="s" font-size="11" text-anchor="start">꼬치: 40 mm 는 K10(기어 A 축), 20 mm 2개는 K3·M3(받침 고정), 20 mm 하나는 받침 옆 가로 구멍, 25 mm 는 손잡이.</text>
-<text x="20.0" y="622.8" class="s" font-size="11" text-anchor="start">멈춤 고리: 두꺼운 것(4 mm) 3개를 K10 꼬치의 기어 뒤에, 얇은 것(2 mm) 1개를 기어 앞에 끼워요.</text>
-<text x="20.0" y="644.8" class="s" font-size="11" text-anchor="start">손잡이로 A 를 돌리면 B 가 반대 방향으로 돌아요. 이가 18개 : 20개라서 A 한 바퀴에 B 는 0.9 바퀴.</text>
-<text x="20.0" y="666.8" class="s" font-size="11" text-anchor="start">두 축은 평행하지도 만나지도 않아요(엇각). A 이의 기울기 30° 만큼 B 의 축을 돌려 놓아서, 맞닿는 곳에서 두 기어의 이 방향이 같아요.</text>
-<text x="20.0" y="688.8" class="s" font-size="11" text-anchor="start">앞에서 본 B 는 앞면(진한 빗금)과, 비스듬해서 옆으로 보이는 두께(옅은 색)를 함께 그렸어요.</text>
+<text x="20.0" y="600.8" class="s" font-size="11" text-anchor="start">꼬치: 40 mm 는 K10(위 기어 축), 20 mm 2개는 K3·M3(받침 고정), 20 mm 하나는 받침 옆 가로 구멍, 25 mm 는 손잡이.</text>
+<text x="20.0" y="622.8" class="s" font-size="11" text-anchor="start">고리: 두꺼운 것(4 mm) 3개를 K10 꼬치의 기어 뒤에, 얇은 것(2 mm) 1개를 기어 앞에 끼워요.</text>
+<text x="20.0" y="644.8" class="s" font-size="11" text-anchor="start">손잡이로 위 기어를 돌리면 아래 기어가 반대 방향으로 돌아요. 이가 18개와 20개라서 위 기어 한 바퀴에 아래 기어는 0.9 바퀴.</text>
+<text x="20.0" y="666.8" class="s" font-size="11" text-anchor="start">두 축은 평행하지도 만나지도 않아요(엇각). 위 기어 이의 기울기 30° 만큼 아래 기어의 축을 돌려 놓아서, 맞닿는 곳에서 두 기어의 이 방향이 같아요.</text>
+<text x="20.0" y="688.8" class="s" font-size="11" text-anchor="start">앞에서 본 아래 기어는 앞면(진한 빗금)과, 비스듬해서 옆으로 보이는 두께(옅은 색)를 함께 그렸어요.</text>
 </svg>

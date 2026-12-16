@@ -1,0 +1,136 @@
+{
+ "no": 60,
+ "steps": [
+  {
+   "img": "steps/060/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 뒤판이 똑바로 서고 바닥판이 바닥에 깔려요. 풀리와 고무줄이 보이는 앞쪽에서 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/060/step-02.webp",
+   "text": "아래 축: K4 구멍에 50 mm 꼬치를 뒤에서 꼭 끼워요. 출력 풀리 뒤쪽(긴 대롱이 달린 것)을 대롱이 앞으로 오게 끼워 뒤판 쪽에 붙여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "출력 풀리 뒤쪽(긴 대롱 + 육각 돌기 한 몸)",
+     "n": 1,
+     "icon": "steps/060/part-out-back.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/060/step-03.webp",
+   "text": "헐거운 풀리 둘을 대롱에 차례로 끼워요. 손으로 돌려서 헐거운 풀리가 대롱 위에서 따로 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "헐거운 풀리(같은 모양 2개)",
+     "n": 2,
+     "icon": "steps/060/part-loose.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/060/step-04.webp",
+   "text": "출력 풀리 앞쪽을 표시 홈이 위로 오게 대롱 끝 육각 돌기에 끝까지 눌러 끼우고, 앞에서 2 mm 고리를 눌러 끼워요. 앞뒤 출력 풀리가 한 몸으로 돌아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "출력 풀리 앞쪽(육각 구멍, 표시 홈 달림)",
+     "n": 1,
+     "icon": "steps/060/part-out-front.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/060/step-05.webp",
+   "text": "위 축: K12 구멍에 55 mm 꼬치를 뒤에서 꼭 끼우고, 돌림 통을 큰 통이 뒤판 쪽으로 오게 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 1,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "돌림 통(큰 통 + 작은 통 한 몸, 앞 끝 육각 돌기)",
+     "n": 1,
+     "icon": "steps/060/part-drum.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/060/step-06.webp",
+   "text": "손잡이 팔을 돌림 통 앞 끝 육각 돌기에 눌러 끼우고 2 mm 고리를 끼워요. 팔 끝 구멍에 20 mm 손잡이 꼬치를 앞에서 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 팔(육각 구멍 + 꼬치 구멍)",
+     "n": 1,
+     "icon": "steps/060/part-arm.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/060/step-07.webp",
+   "text": "고무줄 둘을 늘려서 손잡이 팔 위로 넘겨 느린 자리에 걸어요. 큰 통 고무줄은 2칸(헐거운 풀리), 작은 통 고무줄은 4칸(출력 풀리) 홈에 걸어요. 꼬이지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "둥근 고무줄(큰 통 쪽, 둘레 약 25 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "둥근 고무줄(작은 통 쪽, 둘레 약 23 cm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/060/step-08.webp",
+   "text": "손잡이를 돌려요. 출력 풀리 앞쪽의 표시 홈이 천천히 돌아요. 두 줄을 한 칸씩 뒤판 쪽으로 옮기면 표시 홈이 더 빨리 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

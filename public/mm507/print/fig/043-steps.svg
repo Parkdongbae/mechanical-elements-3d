@@ -548,7 +548,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="888.3" y="416.45614035087715" width="11.7" height="24" fill="#dbe3ec" stroke="#64748b" stroke-width="0.8"/>
 <text x="894.1" y="412.5" text-anchor="middle" font-size="9" fill="#334155">고리2</text>
 <text x="638" y="476.5" font-size="12.5" fill="#16202e">큰 기어를 이가 앞을 보게 끼우고 2 mm 고리를</text>
-<text x="638" y="491.5" font-size="12.5" fill="#16202e">0.2 mm 띄워 끼워요.</text>
+<text x="638" y="491.5" font-size="12.5" fill="#16202e">종이 한 장(0.2 mm)만큼 띄워 끼워요.</text>
 <rect x="12" y="520.4561403508771" width="296" height="389.45614035087715" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="30" cy="537.4561403508771" r="11" fill="#2563eb"/><text x="30" y="541.9561403508771" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">4</text>
 <clipPath id="stc3"><rect x="12" y="520.4561403508771" width="296" height="330.45614035087715"/></clipPath><g clip-path="url(#stc3)">

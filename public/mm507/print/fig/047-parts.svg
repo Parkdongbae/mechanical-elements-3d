@@ -132,6 +132,6 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="48.0" y="1146.0" class="t" font-size="14" text-anchor="start">30 mm 1개   구동 바퀴 손잡이(팔 끝 구멍에 꽂음)</text>
 <text x="48.0" y="1166.0" class="t" font-size="14" text-anchor="start">40 mm 1개   레버 손잡이 꼬치(레버 끝 구멍에 꽂음)</text>
 <text x="40.0" y="1194.0" class="t" font-size="14" text-anchor="start">멈춤 고리(공용) 얇은 것 2 mm: 8개(받침 거는 꼬치 넷, 멈춤 하나, 레버 둘레 셋). 두꺼운 것 4 mm: 1개(구동 바퀴 왼쪽).</text>
-<text x="40.0" y="1216.0" class="t" font-size="14" text-anchor="start">고무줄: 둥근 것(굵기 3 mm 안팎) 2개 — 작은 것(걸기 전 둘레 약 10 cm)은 따라 도는 바퀴 홈에, 큰 것(약 20 cm)은 레버 스프링에.</text>
+<text x="40.0" y="1216.0" class="t" font-size="14" text-anchor="start">고무줄: 둥근 것(굵기 3 mm 안팎) 2개 — 작은 것(걸기 전 둘레 약 9.6 cm)은 따라 도는 바퀴 홈에, 큰 것(약 20 cm)은 레버 스프링에.</text>
 <text x="40.0" y="1238.0" class="s" font-size="11" text-anchor="start">모두 256 mm 출력판 안에 들어가요(가장 큰 것 지름 50 mm, 레버 85 mm).</text>
 </svg>

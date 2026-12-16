@@ -368,14 +368,14 @@ def pieces(s=0.0, psi_d=0.0, psi_f=None, lever_tilt=0.0, lever_extra=None):
 
 
 PARTS = [
-    dict(file="048-follower.stl", label="따라 도는 바퀴 F (컵 + 턱 6개 + 둘레 홈 + 표시 막대, 한 몸)", count=1, make=follower_make,
-         pose="바닥판(표시 막대 달린 쪽)이 아래, 턱이 위로 서게 뽑아요. 서포트는 필요 없어요"),
-    dict(file="048-drive.stl", label="구동 바퀴 D (턱 6개 + 손잡이 꼬치 구멍)", count=1, make=drive_make,
-         pose="평평한 앞면이 아래, 턱이 위로 서게 뽑아요. 서포트는 필요 없어요"),
-    dict(file="048-lever.stl", label="레버 (막대 + 핀 + 손잡이 기둥 + 걸림 홈 2개)", count=1, make=lever_make,
-         pose="막대를 납작하게 눕히고 핀·기둥이 위로 서게 뽑아요. 서포트는 필요 없어요"),
-    dict(file="048-rail.stl", label="걸림 받침판 (혹 1개, 꼬치 못 구멍 2개)", count=1, make=rail_make,
-         pose="납작하게 놓고 혹이 위로 오게 뽑아요. 서포트는 필요 없어요"),
+    dict(file="048-follower.stl", label="따라 도는 바퀴 (컵 모양 통 + 턱 6개 + 둘레 홈 + 표시 막대, 한 몸)", count=1, make=follower_make,
+         pose="바닥판(표시 막대 달린 쪽)이 아래, 턱이 위로 서게 뽑아요. 받침은 필요 없어요"),
+    dict(file="048-drive.stl", label="구동 바퀴 (턱 6개 + 손잡이 꼬치 구멍)", count=1, make=drive_make,
+         pose="평평한 앞면이 아래, 턱이 위로 서게 뽑아요. 받침은 필요 없어요"),
+    dict(file="048-lever.stl", label="레버 (막대 + 핀 + 손잡이 기둥 + 밑면의 작은 홈 2개)", count=1, make=lever_make,
+         pose="막대를 납작하게 눕히고 핀·기둥이 위로 서게 뽑아요. 받침은 필요 없어요"),
+    dict(file="048-rail.stl", label="걸림 받침판 (혹 1개, 못 꼬치 구멍 2개)", count=1, make=rail_make,
+         pose="납작하게 놓고 혹이 위로 오게 뽑아요. 받침은 필요 없어요"),
 ]
 
 SKEWERS = [
@@ -390,7 +390,7 @@ BUY = []
 
 # ═════════════════ 검사 ═════════════════
 def _worst_overlap(pcs, skip=(("board", "base"),)):
-    """조립 입체 사이 겹친 부피 최대(mm³)와 그 쌍"""
+    """조립 입체 사이 겹친 부피 최대(세제곱 mm)와 그 쌍"""
     import itertools
     worst, who = 0.0, ""
     for a, b in itertools.combinations(list(pcs), 2):
@@ -432,7 +432,7 @@ def _slot_state():
 
 
 def _overhang(m, dz=0.2, lim=1.05):
-    """뽑는 자세 입체를 dz 마다 잘라, 바로 아래 층보다 lim mm 넘게 공중에 뜬 넓이의 가장 큰 값(mm²)"""
+    """뽑는 자세 입체를 dz 마다 잘라, 바로 아래 층보다 lim mm 넘게 공중에 뜬 넓이의 가장 큰 값(제곱 mm)"""
     top = float(m.bounding_box()[5])
     prev = None
     worst = 0.0
@@ -488,7 +488,7 @@ def check():
     pc_over = pieces(1.0, 0.0, psi_f=ang_play / 2 + 0.6)
     v_over = float((pc_over["F"] ^ pc_over["D"]).volume())
     rows.append(K.row("물렸을 때 턱이 서로 겹치지 않음(구동 각 여러 가지, 놀이 안의 각)", worst_in < 1e-3 and v_over > 1.0,
-                      f"겹친 부피 최대 {worst_in:.4f} mm³(자세 18개). 놀이 {ang_play / 2:.2f}도를 넘으면 닿아 힘이 전해져요(겹침 {v_over:.0f} mm³)"))
+                      f"겹친 부피 최대 {worst_in:.4f} 세제곱 mm(자세 18개). 놀이 {ang_play / 2:.2f}도를 넘으면 닿아 힘이 전해져요(겹침 {v_over:.0f} 세제곱 mm)"))
     # 밀려 들어가는 동안
     worst_mv = 0.0
     for sv in np.linspace(0.0, 1.0, 11):
@@ -501,20 +501,20 @@ def check():
         worst_out = max(worst_out, float((pc["F"] ^ pc["D"]).volume()))
         gap_out = min(gap_out, _gap(pc["F"], pc["D"], 6.0))
     rows.append(K.row("뺀 자리: 턱 끝 사이 틈, 어느 각에서도 안 겹침 · 들어가는 동안 겹침 0", worst_out < 1e-3 and gap_out >= GAP_OUT - 0.01 and worst_mv < 1e-3,
-                      f"턱 끝 사이 {gap_out:.2f} mm(설계 {GAP_OUT:g}), 겹침 {worst_out:.3f} mm³(각 8가지), 들어가는 11자세 겹침 {worst_mv:.3f} mm³"))
+                      f"턱 끝 사이 {gap_out:.2f} mm(설계 {GAP_OUT:g}), 겹침 {worst_out:.3f} 세제곱 mm(각 8가지), 들어가는 11자세 겹침 {worst_mv:.3f} 세제곱 mm"))
     # 물린 자리에서 턱 끝 ~ 바닥
     tip_floor = Z_D0 - (Z_F0 + STROKE + H_F)
     floor_tip = (Z_D0 - HJ) - (Z_F0 + STROKE + H_NOTCH)
     rows.append(K.row("물린 자리: 턱 끝과 마주 보는 바닥 사이 틈", abs(tip_floor - GAP_IN) < 1e-9 and abs(floor_tip - GAP_IN) < 1e-9,
-                      f"F 턱 끝 ~ D 바닥 {tip_floor:.2f} mm, D 턱 끝 ~ F 바닥 {floor_tip:.2f} mm, 높이 {HJ:g} mm 턱 가운데 {HJ - tip_floor:.1f} mm 가 서로 겹쳐 들어가요"))
+                      f"따라 도는 바퀴 턱 끝 ~ 구동 바퀴 바닥 {tip_floor:.2f} mm, 구동 바퀴 턱 끝 ~ 따라 도는 바퀴 바닥 {floor_tip:.2f} mm, 높이 {HJ:g} mm 턱 가운데 {HJ - tip_floor:.1f} mm 가 서로 겹쳐 들어가요"))
 
     # ── 레버 ──
     h_a = PZ + D2 * math.sin(PHI_A * DEG)
     h_b = PZ + D2 * math.sin(PHI_B * DEG)
     hand_move = h_a - h_b
     pin_move = (PZ - D1 * math.sin(PHI_B * DEG)) - (PZ - D1 * math.sin(PHI_A * DEG))
-    rows.append(K.row("레버가 F 를 미는 거리 5 mm, 지렛대 비 2 : 1", abs(pin_move - STROKE) < 1e-6 and abs(D2 / D1 - 2.0) < 1e-9,
-                      f"핀(받침점에서 {D1:g} mm)이 {pin_move:.2f} mm 가고 손잡이 기둥(받침점에서 {D2:g} mm)은 {hand_move:.1f} mm 가요 → 손은 {D2 / D1:g}배 움직이고 "
+    rows.append(K.row("레버가 따라 도는 바퀴를 미는 거리 5 mm, 지렛대 비 2배", abs(pin_move - STROKE) < 1e-6 and abs(D2 / D1 - 2.0) < 1e-9,
+                      f"핀(받침점에서 {D1:g} mm)이 {pin_move:.2f} mm 가고 손잡이 기둥(받침점에서 {D2:g} mm)은 {hand_move:.1f} mm 가요. 손은 {D2 / D1:g}배 움직이고 "
                       f"핀에는 손 힘의 {D2 / D1:g}배가 실려요. 레버가 도는 각 {PHI_A:.1f}도(뺀 자리) ~ {PHI_B:.1f}도(물린 자리), 모두 {PHI_A - PHI_B:.1f}도"))
     pin_clear = (ZG1 - ZG0 - 2 * PIN_R) / 2
     pen = (K.BASE_TOP - 8) + (AY - R_G - 0.3) - (AY - R_OUT)
@@ -529,7 +529,7 @@ def check():
     lag = (PIN_TOP_Y - LV_Y0) * math.tan(allow * DEG)
     rows.append(K.row("레버가 덜 흔들림: 받침점 통이 꼬치 둘레에서 기울어도 핀 끝이 1 mm 안쪽으로만 움직임", lag <= 1.0 and HUB_T >= 8.0,
                       f"받침점 통 길이 {HUB_T:g} mm(꼬치와 구멍 틈 {K.TURN_D - K.SKEWER_D:.1f} mm) → 레버가 {allow:.1f}도까지 기울어 핀 끝이 앞뒤로 {lag:.2f} mm 비켜요. "
-                      f"F 를 미는 {STROKE:g} mm 중 {STROKE - lag:.1f} mm 이상은 F 를 움직여요"))
+                      f"핀이 미는 {STROKE:g} mm 중 {STROKE - lag:.1f} mm 이상은 따라 도는 바퀴를 움직여요"))
 
     # ── 입체 겹침(여러 자세) ──
     worst, who, n = 0.0, "", 0
@@ -539,7 +539,7 @@ def check():
         n += 1
         if v > worst:
             worst, who = v, w
-    rows.append(K.row(f"입체 겹침 0(바퀴·꼬치·고리·레버·받침판·뒤판·바닥판, 자세 {n}개)", worst < 1e-3, f"겹친 부피 최대 {worst:.4f} mm³ {who}"))
+    rows.append(K.row(f"입체 겹침 0(바퀴·꼬치·고리·레버·받침판·뒤판·바닥판, 자세 {n}개)", worst < 1e-3, f"겹친 부피 최대 {worst:.4f} 세제곱 mm {who}"))
 
     # 가장 가까운 틈
     pc0 = pieces(0.0, 0.0)
@@ -548,9 +548,9 @@ def check():
     g_ring_f = Z_R4[0] - Z_D1
     g_lv_f = min(_gap(pc0["lever"], pc0["F"], 8.0), _gap(pc1["lever"], pc1["F"], 8.0))
     g_hand = min(_gap(d_world_pc["handle"], d_world_pc["lever"], 40.0) for d_world_pc in (pieces(0.0, p) for p in (0.0, 90.0, 180.0, 270.0)))
-    rows.append(K.row("틈: F 뒷면 ~ 뒤판(뺀 자리), D 앞면 ~ 앞 고리, 레버 ~ 바퀴", g_ring_b >= 0.25 and g_ring_f >= 0.35 and g_lv_f >= 0.25,
-                      f"F 뒷면 ~ 뒤판 앞면 {g_ring_b:.1f} mm(뺀 자리에서 F 는 서 있어서 뒤판에 닿아도 괜찮아요, 물린 자리에서는 {g_ring_b + STROKE:.1f} mm), "
-                      f"D 앞면 ~ 앞 고리 {g_ring_f:.1f} mm, 레버 ~ F(핀 말고) {g_lv_f:.2f} mm"))
+    rows.append(K.row("틈: 따라 도는 바퀴 뒷면 ~ 뒤판(뺀 자리), 구동 바퀴 앞면 ~ 앞 고리, 레버 ~ 바퀴", g_ring_b >= 0.25 and g_ring_f >= 0.35 and g_lv_f >= 0.25,
+                      f"따라 도는 바퀴 뒷면 ~ 뒤판 앞면 {g_ring_b:.1f} mm(뺀 자리에서 따라 도는 바퀴는 서 있어서 뒤판에 닿아도 괜찮아요, 물린 자리에서는 {g_ring_b + STROKE:.1f} mm), "
+                      f"D 앞면 ~ 앞 고리 {g_ring_f:.1f} mm, 레버 ~ 따라 도는 바퀴(핀 말고) {g_lv_f:.2f} mm"))
     z_top_gap = PIV_TOP_RING_Y - (LV_Y0 + HUB_T)
     rows.append(K.row("레버 위 고리 틈이 혹 높이보다 큼(레버가 살짝 들려야 넘어가요)", z_top_gap >= BUMP_H + 0.5,
                       f"받침점 통 위 ~ 위 고리 {z_top_gap:g} mm, 들리는 높이 {BUMP_H:g} mm"))
@@ -564,13 +564,13 @@ def check():
     w_hub = R_BOSS - K.TURN_D / 2
     w_hand = HAND_BOSS - K.FIT_D / 2
     dim_floor = LV_T - DIM_D
-    rows.append(K.row("살 두께 2 mm 이상(F 둘레 벽·턱 사이 쐐기·통, D 구멍 둘레, 레버 통·홈 바닥)",
+    rows.append(K.row("살 두께 2 mm 이상(따라 도는 바퀴 둘레 벽·턱 사이 쐐기·통, 구동 바퀴 구멍 둘레, 레버 통·홈 바닥)",
                       min(f_wall, wedge, w_hub, w_hand, dim_floor, R_HUB - K.TURN_D / 2) >= K.MIN_WALL and (w_f is None or w_f >= K.MIN_WALL) and (w_d is None or w_d >= K.MIN_WALL),
-                      f"F 홈 자리 벽 {f_wall:.1f}, 홈 위 쐐기 {wedge:.1f}, F 통 {w_hub:.1f}, 창 둘레 {w_f if w_f is None else round(w_f, 1)}; D 손잡이 구멍 둘레 {w_hand:.1f}, 창 둘레 {w_d if w_d is None else round(w_d, 1)}; "
+                      f"따라 도는 바퀴 홈 자리 벽 {f_wall:.1f}, 홈 위 쐐기 {wedge:.1f}, 따라 도는 바퀴 통 {w_hub:.1f}, 창 둘레 {w_f if w_f is None else round(w_f, 1)}; 구동 바퀴 손잡이 구멍 둘레 {w_hand:.1f}, 창 둘레 {w_d if w_d is None else round(w_d, 1)}; "
                       f"레버 통 {R_HUB - K.TURN_D / 2:.1f}, 홈 바닥 {dim_floor:.1f} mm"))
     from draw import thin_area
     thin = max(thin_area(f_disk2d()), thin_area(d_plan()), thin_area(lv_plan().difference(K.turn_hole())), thin_area(rail_plan_world()))
-    rows.append(K.row("2 mm 보다 얇은 곳 없음(넓이)", thin < 1.0, f"{thin:.2f} mm²"))
+    rows.append(K.row("2 mm 보다 얇은 곳 없음(넓이)", thin < 1.0, f"{thin:.2f} 제곱 mm"))
 
     # ── 끼임 ──
     # 핀은 축 아래 한쪽만 밀어 F 를 기울이려 하고, 통(꼬치 둘레 구멍) 두 끝이 꼬치에 걸려 버텨요. 두 끝의 마찰이 미는 힘보다 크면 끼어요:
@@ -581,10 +581,10 @@ def check():
     e_w = max(e_push, e_pull)
     jam = 2 * MU * e_w / H_F
     mu_jam = H_F / (2 * e_w)
-    rows.append(K.row("F 가 꼬치에서 기울어 끼지 않음(통 길이와 핀이 미는 자리)", jam <= 0.85,
-                      f"핀은 꼬치에서 {e_push:.1f} mm(밀 때)·{e_pull:.1f} mm(당길 때) 떨어진 곳을 밀어 F 를 기울이려 하고, F 의 통(꼬치 둘레 구멍) {H_F:g} mm 가 버텨요. "
+    rows.append(K.row("따라 도는 바퀴가 꼬치에서 기울어 끼지 않음(통 길이와 핀이 미는 자리)", jam <= 0.85,
+                      f"핀은 꼬치에서 {e_push:.1f} mm(밀 때)·{e_pull:.1f} mm(당길 때) 떨어진 곳을 밀어 따라 도는 바퀴를 기울이려 하고, 따라 도는 바퀴의 통(꼬치 둘레 구멍) {H_F:g} mm 가 버텨요. "
                       f"꼬치와 통 사이 마찰계수(미끄러지기 어려운 정도)가 {mu_jam:.2f} 보다 커야 끼어요. 플라스틱과 대나무는 0.3~0.4 쯤이에요. "
-                      f"마찰계수 {MU:g} 로 셈하면 2 × {MU:g} × {e_w:.1f} ÷ {H_F:g} = {jam:.2f}(1 보다 작으면 미끄러져요). 뻑뻑하면 꼬치에 연필심을 문질러요"))
+                      f"마찰계수 {MU:g} 로 셈하면 2 곱하기 {MU:g} 곱하기 {e_w:.1f} 나누기 {H_F:g} = {jam:.2f}(1 보다 작으면 미끄러져요). 뻑뻑하면 꼬치에 연필심을 문질러요"))
 
     # ── 손잡이 ──
     hand_tip = Z_D0 + HAND_LEN
@@ -599,12 +599,12 @@ def check():
     f_low = min(AY - math.sqrt(max(0.0, R_OUT ** 2 - (PX + dx) ** 2)) for dx in np.linspace(-K.SKEWER_D / 2, K.SKEWER_D / 2, 9))
     rows.append(K.row("받침점·못 꼬치 길이(밑면과 같게 꽂았을 때 끝이 고리를 지남)", SK_PIV >= pk + 2.0 and SK_PIV % 5 == 0 and 10.0 > K.BASE_TOP and 10.0 <= K.BASE_TOP + RAIL_T,
                       f"받침점 꼬치 {SK_PIV} mm: 위 고리 끝 높이 {pk:.1f}, 꼬치 끝 {SK_PIV}. 못 10 mm: 바닥판 {K.BASE_T:g} + 받침판 {RAIL_T:g} 안에 묻힘. "
-                      f"받침점 바로 위 {f_low:.0f} mm 높이에 F 가 있어 꼬치(위에서 넣으려면 끝이 {LV_Y0 + HUB_T + SK_PIV:g} 까지 올라가야 함)는 바닥판 밑에서 밀어 올려요"))
+                      f"받침점 바로 위 {f_low:.0f} mm 높이에 따라 도는 바퀴가 있어 꼬치(위에서 넣으려면 끝이 {LV_Y0 + HUB_T + SK_PIV:g} 까지 올라가야 함)는 바닥판 밑에서 밀어 올려요"))
     # 출력: 서포트 없이(층마다 잘라 아래 층보다 1 mm 넘게 튀어나온 곳이 있는지 잼)
     ov = {p["file"]: _overhang(p["make"]()) for p in PARTS}
-    rows.append(K.row("출력: 서포트 없이 뽑힘(뽑는 자세로 0.2 mm 마다 잘라, 아래 층보다 1 mm 넘게 공중에 뜬 넓이)", max(ov.values()) < 6.0,
-                      ", ".join(f"{k.replace('048-', '').replace('.stl', '')} {v:.1f} mm²" for k, v in ov.items())
-                      + f". F 둘레 홈 앞쪽 면은 1 mm 턱 + 0.5 mm 계단 {G_N}단(45도), 레버 밑 걸림 홈은 아래가 열린 원뿔이에요(꼭대기 작은 원만 다리처럼 건너요)"))
+    rows.append(K.row("출력: 받침 없이 뽑힘(뽑는 자세로 0.2 mm 마다 잘라, 아래 층보다 1 mm 넘게 공중에 뜬 넓이)", max(ov.values()) < 6.0,
+                      ", ".join(f"{k.replace('048-', '').replace('.stl', '')} {v:.1f} 제곱 mm" for k, v in ov.items())
+                      + f". 따라 도는 바퀴 둘레 홈 앞쪽 면은 1 mm 평평한 자리 + 0.5 mm 계단 {G_N}단(45도), 레버 밑 걸림 홈은 아래가 열린 원뿔이에요(꼭대기 작은 원만 다리처럼 건너요)"))
     wt = {p["file"]: _watertight(p["make"]()) for p in PARTS}
     rows.append(K.row("STL 이 물샐틈없음(STL 로 저장했다 다시 읽어 봄)", all(wt.values()),
                       ", ".join(f"{k.replace('048-', '').replace('.stl', '')} {'예' if v else '아니오'}" for k, v in wt.items())))
@@ -618,38 +618,39 @@ def check():
 
 # ═════════════════ 안내 글 ═════════════════
 GUIDE = dict(
-    principle="구동 바퀴 D(손잡이로 돌리는 바퀴)와 따라 도는 바퀴 F(표시 막대가 달린 바퀴)는 같은 꼬치에 헐겁게 끼워져 있어서 서로 따로 돌아요. "
-              "두 바퀴가 마주 보는 면에는 턱(솟은 조각) 6개씩이 있어요. 레버의 손잡이 기둥을 뒤판 쪽으로 밀면 F 가 앞으로 5 mm 나아가 두 바퀴의 턱이 서로의 틈에 쏙 들어가요. "
-              "그러면 D 를 돌릴 때 F 도 똑같이 따라 돌아요. 레버를 앞으로 당기면 턱이 빠져서 D 는 헛돌고 F 는 서 있어요. "
+    principle="구동 바퀴(손잡이로 돌리는 바퀴)와 따라 도는 바퀴(표시 막대가 달린 바퀴)는 같은 꼬치에 헐겁게 끼워져 있어서 서로 따로 돌아요. "
+              "두 바퀴가 마주 보는 면에는 턱(솟은 조각) 6개씩이 있어요. 레버는 바닥판에 세운 꼬치(받침점)를 중심으로 도는 납작한 막대예요. 한쪽 끝의 핀은 따라 도는 바퀴의 둘레 홈에 걸려 있고, 반대쪽 끝에는 손으로 미는 손잡이 기둥이 있어요. "
+              "손잡이 기둥을 뒤판 쪽으로 밀면 따라 도는 바퀴가 앞으로 5 mm 나아가 두 바퀴의 턱이 서로의 틈에 쏙 들어가요. "
+              "그러면 구동 바퀴를 돌릴 때 따라 도는 바퀴도 똑같이 따라 돌아요. 레버를 앞으로 당기면 턱이 빠져서 구동 바퀴는 힘을 전하지 못하고 혼자 돌고, 따라 도는 바퀴는 서 있어요. "
               "이렇게 힘을 이었다 끊는 장치를 클러치라고 해요. 자동차 변속기나 공작 기계가 이런 턱 클러치를 써요. "
-              "레버는 받침점에서 핀까지 20 mm, 손잡이까지 40 mm 라서 손은 2배 움직이고 핀에는 손 힘의 2배가 실려요.",
+              "레버는 받침점에서 핀까지 20 mm, 손잡이 기둥까지 40 mm 라서 손은 2배 움직이고 핀에는 손 힘의 2배가 실려요.",
     steps=[
         "꼬치 55 mm 1개, 30 mm 2개, 10 mm 2개를 잘라요. 자른 끝은 사포로 매끈하게 다듬어요.",
         "55 mm 꼬치를 뒤판 K5 구멍에 앞에서 꼭 끼워요. 뒤로 2 mm 나오게 해요.",
-        "따라 도는 바퀴 F 를 꼬치에 끼워요. 턱이 앞을 보게, 표시 막대는 위로 가게 해요. 뒤판 쪽으로 밀어 두어요. 가볍게 돌고 앞뒤로 미끄러져야 해요.",
-        "구동 바퀴 D 를 꼬치에 끼워요. 턱이 뒤(F 쪽)를 보게 해요. 두꺼운 고리(4 mm) 1개를 D 앞에 끼워 종이 한 장 틈만 남겨요. 앞으로 꼬치가 4 mm 정도 더 나와요.",
-        "손잡이 꼬치 30 mm 를 D 의 가장자리 작은 구멍에 앞에서 꼭 끼워요. 꼬치 뒤끝이 D 뒷면과 같아지게 밀어요(F 에 닿지 않게). 손잡이는 축에서 19 mm 떨어져 있어요.",
-        "걸림 받침판을 바닥판 앞쪽에 얹어요. 혹이 위로 오게, 받침판의 구멍 두 개를 바닥 P1·Q1 에 맞춰요. 10 mm 꼬치 2개를 위에서 꽂고 다른 꼬치 끝으로 눌러 바닥판 밑면과 같게 해요.",
-        "두꺼운 고리(4 mm)를 바닥 M1 구멍 위에 놓아요. 레버를 살짝 들어 올려 오른쪽에서 밀어 넣어요. 핀이 F 의 둘레 홈에 들어가고, 레버 밑의 홈이 받침판 위로, 받침점 통이 고리 위로 와야 해요. "
-        "M1 바로 위는 F 가 막고 있어서 꼬치를 위에서 꽂을 수 없어요. 무대를 책상 끝으로 조금 내밀고 30 mm 꼬치를 바닥판 밑에서 M1 구멍으로 밀어 올려 고리와 레버 통을 지나게 해요. "
+        "따라 도는 바퀴를 꼬치에 끼워요. 턱이 앞을 보게, 표시 막대는 위로 가게 해요. 뒤판 쪽으로 밀어 두어요. 가볍게 돌고 앞뒤로 미끄러져야 해요.",
+        "구동 바퀴를 꼬치에 끼워요. 턱이 뒤(따라 도는 바퀴 쪽)를 보게 해요. 두꺼운 고리(4 mm) 1개를 구동 바퀴 앞에 끼워 종이 한 장 틈만 남겨요. 고리 앞으로 꼬치가 5 mm 쯤 더 나와요.",
+        "구동 손잡이 꼬치 30 mm 를 구동 바퀴의 가장자리 작은 구멍에 앞에서 꼭 끼워요. 꼬치 뒤끝이 구동 바퀴 뒷면과 같아지게 밀어요(따라 도는 바퀴에 닿지 않게). 이 구멍은 바퀴 가운데 축에서 19 mm 떨어져 있어요.",
+        "걸림 받침판을 바닥판 앞쪽에 얹어요. 혹이 위로 오게, 받침판의 구멍 두 개를 바닥 P1·Q1 에 맞춰요. 10 mm 꼬치 2개를 위에서 꽂고 연필 뒤끝으로 눌러 바닥판 밑면과 같게 해요.",
+        "두꺼운 고리(4 mm)를 바닥 M1 구멍 위에 놓아요. 레버를 살짝 들어 올려 오른쪽에서 밀어 넣어요. 핀이 따라 도는 바퀴의 둘레 홈(바퀴 옆구리를 빙 두른 홈)에 들어가야 해요. 레버 밑의 작은 홈은 받침판의 혹(볼록한 돌기) 위로, 레버 가운데의 통(받침점 통)은 고리 위로 와야 해요. "
+        "M1 바로 위는 따라 도는 바퀴가 막고 있어서 꼬치를 위에서 꽂을 수 없어요. 바닥판 밑이 보이도록 무대 앞쪽을 책상 끝 밖으로 조금만 내밀고 다른 손(또는 친구)이 단단히 잡아 준 채, 30 mm 꼬치를 바닥판 밑에서 M1 구멍으로 밀어 올려 고리와 레버 통을 지나게 해요. "
         "꼬치 밑끝이 바닥판 밑면과 같아지면 위 끝에 얇은 고리(2 mm)를 끼워요. 레버가 위로 조금 들릴 틈이 남아야 해요.",
-        "손잡이 기둥을 뒤판 쪽으로 밀어 봐요. 딸깍 하고 멈추면 턱이 물린 거예요. 손잡이 꼬치를 돌리면 F 도 같이 돌아요. 기둥을 앞으로 당기면 빠져서 F 가 서요. "
-        "턱이 안 맞으면 손잡이를 살짝 흔들어 주면서 밀어요.",
+        "레버 손잡이 기둥을 뒤판 쪽으로 밀어 봐요. 레버가 혹을 넘으며 약하게 딸깍할 수 있어요(소리가 작아도 괜찮아요). 밀어서 멈추면 턱이 물린 거예요. 구동 손잡이 꼬치를 돌리면 따라 도는 바퀴도 같이 돌아요. 기둥을 앞으로 당기면 턱이 빠져서 따라 도는 바퀴가 서요. "
+        "턱이 안 맞으면 구동 손잡이 꼬치를 살짝 흔들어 주면서 밀어요.",
     ],
-    ask=["레버의 손잡이 기둥을 10 mm 밀면 F 는 몇 mm 움직일까요? 손은 많이 움직이고 핀에는 더 센 힘이 걸려요. 어느 쪽 힘이 더 클까요?",
+    ask=["레버의 손잡이 기둥을 10 mm 밀면 따라 도는 바퀴는 몇 mm 움직일까요? 손은 많이 움직이고 핀에는 더 센 힘이 걸려요. 손이 내는 힘과 핀에 걸리는 힘 중 어느 쪽이 더 클까요?",
          "손잡이를 돌리는 중에 레버를 밀면 어떻게 되나요? 손잡이를 멈추고 밀 때와 비교해 보고, 자동차 클러치 페달을 밟는 까닭을 생각해 봐요."],
     simplify=[
-        "3D 모델은 피니언(12개)이 기어(60개)를 1 : 5 로 돌리고 기어에 턱 반쪽이 붙어 있어요. 여기서는 피니언·기어를 빼고 손잡이로 구동 바퀴 D 를 바로 돌려요. "
+        "3D 모델은 작은 기어(피니언, 이 12개)가 큰 기어(이 60개)를 5분의 1 속도로 돌리고 큰 기어에 턱 반쪽이 붙어 있어요. 여기서는 두 기어를 빼고 손잡이로 구동 바퀴를 바로 돌려요. "
         "턱이 물렸다 빠지는 클러치 원리는 모델과 같아요.",
         "모델은 가로 축이에요. 여기서는 구멍판에 맞춰 축을 앞뒤 꼬치(K5)로 세웠어요. 높이는 모델의 85 mm 에서 60 mm 로 낮췄어요(레버가 바닥판 위에 놓이게).",
-        "모델에서 밀리는 턱 반쪽 B 는 축에 깃(키)으로 걸려 축과 함께 돌아요. 여기서는 따라 도는 바퀴 F 가 그 역할이고, 꼬치는 돌지 않으니 F 가 꼬치 둘레를 따로 돌아요. 표시 막대로 도는 것을 보여요.",
-        "턱은 모델처럼 6개예요. 높이는 모델 6 mm 쯤에서 4 mm 로 줄였고, 끝을 비스듬히 깎았어요(비껴 있어도 미끄러져 들어가요). 물렸을 때 옆 틈은 한쪽 0.3 mm 로, 노는 각이 1.5도예요.",
-        "모델의 꺾쇠 레버는 받침 기둥에 달린 포크예요. 여기서는 바닥판 위에서 받침점 꼬치 둘레로 도는 납작한 막대이고, 포크 대신 지름 6 mm 핀 하나가 F 의 둘레 홈에 걸려요. 지렛대는 2 : 1 이에요.",
-        "모델은 턱을 뺀 뒤 축이 관성으로 천천히 서요. 여기서는 F 가 꼬치 마찰로 곧 서요. 레버 밑 홈과 받침판 혹으로 된 걸림 턱은 모델에 없는데, 레버가 손을 놓아도 제자리에 있게 새로 만들었어요.",
+        "모델에서 밀리는 턱 반쪽은 축에 깃(축에 파 놓은 홈에 끼운 작은 쐐기)으로 걸려 축과 함께 돌아요. 여기서는 따라 도는 바퀴가 그 역할이고, 꼬치는 돌지 않으니 따라 도는 바퀴가 꼬치 둘레를 따로 돌아요. 표시 막대로 도는 것을 보여요.",
+        "턱은 모델처럼 6개예요. 높이는 모델 6 mm 쯤에서 4 mm 로 줄였고, 끝을 비스듬히 깎았어요(비껴 있어도 미끄러져 들어가요). 물렸을 때 옆 틈은 한쪽 0.3 mm 로, 노는 각이 1.5도쯤이에요.",
+        "모델의 꺾쇠 레버는 받침 기둥에 달린 포크예요. 여기서는 바닥판 위에서 받침점 꼬치 둘레로 도는 납작한 막대이고, 포크 대신 지름 6 mm 핀 하나가 따라 도는 바퀴의 둘레 홈에 걸려요. 손잡이 쪽 팔이 핀 쪽 팔보다 2배 길어요.",
+        "모델은 턱을 뺀 뒤 축이 관성(움직이던 것이 계속 가려는 성질)으로 천천히 서요. 여기서는 따라 도는 바퀴가 꼬치 마찰로 곧 서요. 레버 밑 홈과 받침판 혹으로 된 걸림 턱은 모델에 없는데, 레버가 손을 놓아도 제자리에 있게 새로 만들었어요.",
     ],
-    note="따라 도는 바퀴 F 는 바닥판이 아래, 턱이 위로 서게, 구동 바퀴 D 는 평평한 앞면이 아래로, 레버와 받침판은 납작하게 눕혀 뽑아요. 모두 서포트(받침)가 필요 없어요. "
-         "F 둘레 홈 위쪽은 1 mm 턱과 0.5 mm 계단(45도)이라 받침 없이 나와요. 채움 20% 이상, 벽 3줄 이상으로 뽑아요. 레버 핀(지름 6 mm)은 서서 뽑히니 천천히 뽑아요. "
-         "조립한 뒤 F 가 꼬치 위에서 가볍게 미끄러지는지, 핀이 홈에서 헐겁지 않은지, 레버가 혹을 넘을 때 딸깍하는지 확인해요. 너무 뻑뻑하면 꼬치를 사포로 문질러요.",
+    note="따라 도는 바퀴는 바닥판이 아래, 턱이 위로 서게, 구동 바퀴는 평평한 앞면이 아래로, 레버와 받침판은 납작하게 눕혀 뽑아요. 모두 받침(서포트, 공중에 뜬 곳을 받쳐 주는 임시 기둥)이 필요 없어요. "
+         "따라 도는 바퀴의 둘레 홈 위쪽은 계단 모양(한 단 0.5 mm, 45도)이라 받침 없이 나와요. 속을 채우는 정도(채움)는 20% 이상, 바깥 벽은 3겹 이상으로 뽑아요. 레버 핀(지름 6 mm)은 서서 뽑히니 천천히 뽑아요. "
+         "조립한 뒤 따라 도는 바퀴가 꼬치 위에서 가볍게 미끄러지는지, 핀이 홈에서 헐겁지 않은지, 레버가 혹을 넘을 때 약하게 걸리는 느낌이 나는지 확인해요(소리가 작아도 괜찮아요). 너무 뻑뻑하면 꼬치를 사포로 문질러요.",
 )
 
 
@@ -777,8 +778,8 @@ def _plan_scene(f):
     zf = Z_F0 + STROKE
     f.path(box(-R_OUT, -(zf + H_F), R_OUT, -zf), "none", "#b45309", 1.0, 1.0, "4 3")
     f.path(box(-R_D, -Z_D1, R_D, -Z_D0), "none", "#b45309", 1.0, 1.0, "4 3")
-    f.text(-R_OUT + 1.5, -(zf + 3.5), "F(위에 있음)", "s", "start")
-    f.text(-R_D + 1.5, -(Z_D0 + 3.5), "D", "s", "start")
+    f.text(-R_OUT + 1.5, -(zf + 3.5), "따라 도는 바퀴", "s", "start")
+    f.text(-R_D + 1.5, -(Z_D0 + 3.5), "구동 바퀴", "s", "start")
     f.path(box(-r_sk_w(), -SK_FRONT, r_sk_w(), 8), SK_FILL, SK_LINE, 0.9)
     f.path(box(-5, -Z_R4[1], 5, -Z_R4[0]), "#cbe4e0", "#0f766e", 0.9)
     f.text(0, -SK_FRONT - 4, "K5 꼬치", "s")
@@ -814,10 +815,10 @@ def draw():
     f.text(290, 62, "앞에서 본 모습(물린 자리)", "t", px=True)
     hx, hy = d_hand_world(210.0)
     pin, knob = _lever_pts(PHI_B)
-    f.label(26, 50, 40, 76, "구동 바퀴 D", "start")
+    f.label(26, 50, 40, 76, "구동 바퀴", "start")
     f.label(hx, hy, -36, 92, "손잡이 꼬치", "end")
-    f.label(0.0, AY + 33.0, -24, 108, "표시 막대(F)", "end")
-    f.label(pin[0], 24, -14, 20, "레버 핀(F 홈에 걸림)", "end")
+    f.label(0.0, AY + 33.0, -24, 108, "표시 막대", "end")
+    f.label(pin[0], 24, -14, 20, "레버 핀(바퀴 홈에 걸림)", "end")
     f.label(PX + 2, 22, PX + 12, 28, "받침점(M1)", "start")
     f.label(knob[0] + 2, 30, knob[0] - 6, 44, "손잡이 기둥", "start")
     f.label(BUMP_X, K.BASE_TOP + RAIL_T + 0.6, BUMP_X + 6, 4.0, "혹", "start")
@@ -829,15 +830,15 @@ def draw():
         f.at(ox + 6 * s2, 118 + s2 * 112, s2)
         _side_scene(f, s)
         f.text(ox + 6 * s2 + s2 * 20, 70, ttl, "t", px=True)
-    f.text(960, 92, "옆에서 자른 모양(위 절반은 F 의 턱을, 아래 절반은 D 의 턱을 지나는 면)", "s", px=True)
+    f.text(960, 92, "옆에서 자른 모양(위 절반은 따라 도는 바퀴의 턱을, 아래 절반은 구동 바퀴의 턱을 지나는 면)", "s", px=True)
     f.at(640 + 6 * s2, 118 + s2 * 112, s2)
-    f.label(Z_F0 + 11, AY + R_OUT, 4, 112, "F 컵(턱 6개)", "start")
+    f.label(Z_F0 + 11, AY + R_OUT, 4, 112, "따라 도는 바퀴(턱 6개)", "start")
     f.label(Z_F0 + 9.0, AY - R_G - 1, 2, 24, "둘레 홈", "start")
-    f.label(Z_D0 + 4, AY + 15, 36, 100, "D", "start")
+    f.label(Z_D0 + 4, AY + 15, 36, 100, "구동 바퀴", "start")
     f.label(Z_PIN0, LV_Y0 + 2, -2, 6, "레버", "start")
     # (4) 위에서 본 레버
     s3 = 4.6
-    f.text(20, 728, "위에서 본 모습: 레버가 받침점 꼬치 둘레로 돌아 핀이 F 를 5 mm 밀어요(진한 쪽 = 물린 자리, 옅은 점선 = 뺀 자리)", "t", "start", px=True)
+    f.text(20, 728, "위에서 본 모습: 레버가 받침점 꼬치 둘레로 돌아 핀이 따라 도는 바퀴를 5 mm 밀어요(진한 쪽 = 물린 자리, 옅은 점선 = 뺀 자리)", "t", "start", px=True)
     f.at(40 + 26 * s3, 758 + 8 * s3, s3)
     _plan_scene(f)
     pin_a, knob_a = _lever_pts(PHI_A)
@@ -850,10 +851,10 @@ def draw():
     f.label(BUMP_X, -BUMP_Z, BUMP_X + 12, -42, "혹", "start", "s")
     # 설명
     notes = [
-        "주황 빗금 = 출력 부품(F, D, 레버, 받침판). 갈색 = 꼬치, 청록 = 멈춤 고리.",
-        f"뒤판 K5 에 55 mm 꼬치(뒤로 2, 앞으로 {SK_FRONT:g}): F(뒤판 쪽) → D → 앞 고리 4 mm. D 에 손잡이 꼬치 30 mm(축에서 {HAND_R:g} mm).",
+        "주황 빗금 = 출력 부품(따라 도는 바퀴, 구동 바퀴, 레버, 받침판). 갈색 = 꼬치, 청록 = 멈춤 고리.",
+        f"뒤판 K5 에 55 mm 꼬치(뒤로 2, 앞으로 {SK_FRONT:g}): 뒤판 쪽부터 따라 도는 바퀴, 구동 바퀴, 앞 고리 4 mm 순서. 구동 바퀴에 손잡이 꼬치 30 mm(축에서 {HAND_R:g} mm).",
         f"바닥판: M1 에 {SK_PIV} mm 꼬치(밑에서 밀어 올림, 받침점, 아래 고리 4 mm · 위 고리 2 mm), P1·Q1 에 10 mm 꼬치 2개로 받침판 고정.",
-        "손잡이 기둥을 뒤판 쪽으로 밀면 F 가 앞으로 가서 턱이 물리고, 앞으로 당기면 빠져요. 레버 밑 홈 2개가 받침판 혹에 번갈아 앉아 제자리에 머물러요.",
+        "손잡이 기둥을 뒤판 쪽으로 밀면 따라 도는 바퀴가 앞으로 가서 턱이 물리고, 앞으로 당기면 빠져요. 레버 밑 홈 2개가 받침판 혹에 번갈아 앉아 제자리에 머물러요.",
     ]
     for i, t in enumerate(notes):
         f.text(20, 1074 + 22 * i, t, "s", "start", px=True)
@@ -876,7 +877,7 @@ def draw_parts():
     f.label(0, FIN_R1 - 2, 22, 40, f"표시 막대(밖으로 {FIN_R1 - R_OUT:g})", "start")
     f.label(-14, 15, -34, 36, "바퀴살 창 5개", "end")
     f.label(0, 0, -34, -10, f"꼬치 구멍 지름 {K.TURN_D:g}", "end")
-    f.text(250, 60, "① 따라 도는 바퀴 F 1개(위에서 본 모양)", "t", px=True)
+    f.text(250, 60, "① 따라 도는 바퀴 1개(위에서 본 모양)", "t", px=True)
     f.text(250, 220 + s * 36 + 30, f"바닥판이 아래, 턱이 위로 서게 뽑아요(점선 = 턱 띠 {R_IN:g} ~ {R_OUT:g})", "s", px=True)
     # F 옆 단면
     s = 4.0
@@ -900,7 +901,7 @@ def draw_parts():
     f.dimension(-R_D, -R_D - 7, R_D, -R_D - 7, f"지름 {2 * R_D:g}", off=(0, 12))
     f.label(hx, hy, 22, 40, f"손잡이 꼬치 구멍 지름 {K.FIT_D:g}", "start")
     f.label(-14, -14, -36, -34, "바퀴살 창 5개", "end")
-    f.text(900, 60, "② 구동 바퀴 D 1개(뒤에서 본 모양)", "t", px=True)
+    f.text(900, 60, "② 구동 바퀴 1개(뒤에서 본 모양)", "t", px=True)
     f.text(900, 220 + s * 36 + 30, f"앞면이 아래, 턱이 위로 서게 뽑아요(두께 {TD:g} + 턱 {HJ:g})", "s", px=True)
     # ③ 레버
     s = 4.4
@@ -934,12 +935,12 @@ def draw_parts():
     for i, sk in enumerate(SKEWERS):
         yy = y0 + 28 + 38 * i
         at = ", ".join(sk["at"]) if sk["at"] else "손잡이 구멍"
-        f.text(x0 + 8, yy, f"{sk['len']} mm × {sk['count']}개   →  {at}", "t", "start", px=True)
+        f.text(x0 + 8, yy, f"{sk['len']} mm {sk['count']}개   : {at}", "t", "start", px=True)
         f.text(x0 + 8, yy + 17, sk["use"], "s", "start", px=True)
     yy = y0 + 28 + 38 * len(SKEWERS) + 8
-    f.text(x0, yy, f"멈춤 고리(공용): 얇은 것 2 mm × {RINGS[2]}개(받침점 위), 두꺼운 것 4 mm × {RINGS[4]}개(바퀴 앞 고리, 받침점 아래). 더 살 것: 없음.", "t", "start", px=True)
+    f.text(x0, yy, f"멈춤 고리(공용): 얇은 것 2 mm {RINGS[2]}개(받침점 위), 두꺼운 것 4 mm {RINGS[4]}개(바퀴 앞 고리, 받침점 아래). 더 살 것: 없음.", "t", "start", px=True)
     f.text(x0, yy + 22, f"모두 출력판 안에 들어가요(가장 큰 것: 구동 바퀴 지름 {2 * R_D:g} mm).", "s", "start", px=True)
-    f.text(x0, yy + 40, f"맞물림: 턱 6개, 높이 {HJ:g} mm, 옆 틈 한쪽 {CL:g} mm(노는 각 {2 * 2 * (15.0 - H_HALF):.1f}도). F 는 앞뒤로 {STROKE:g} mm 움직여요.", "s", "start", px=True)
+    f.text(x0, yy + 40, f"맞물림: 턱 6개, 높이 {HJ:g} mm, 옆 틈 한쪽 {CL:g} mm(노는 각 {2 * 2 * (15.0 - H_HALF):.1f}도). 따라 도는 바퀴는 앞뒤로 {STROKE:g} mm 움직여요.", "s", "start", px=True)
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품 그림")
 
 
@@ -967,31 +968,31 @@ def draw_steps():
     pin_a, knob_a = _lever_pts(PHI_A)
     pin_b, knob_b = _lever_pts(PHI_B)
     st_base = [("뒤판", K.BOARD_T, "board")]
-    f_stack = lambda kind: [("", Z_F0, "gap"), (f"F {H_F:g}", H_F, kind)]   # noqa: E731
+    f_stack = lambda kind: [("", Z_F0, "gap"), (f"따라바퀴 {H_F:g}", H_F, kind)]   # noqa: E731
     steps = [
         dict(view="front", cap=f"꼬치를 잘라요: 55 mm 1개, 30 mm 2개, 10 mm 2개. 55 mm 꼬치를 K5 에 앞에서 꼭 끼우고 뒤로 2 mm 나오게 해요.",
              sk=[HOLE_AX], stack=st_base + [(f"꼬치 앞 {SK_FRONT:g}", SK_FRONT, "gap")]),
-        dict(view="front", cap="따라 도는 바퀴 F 를 끼워요. 턱이 앞을 보게, 표시 막대는 위로. 뒤판 쪽으로 밀어 두어요.",
+        dict(view="front", cap="따라 도는 바퀴를 끼워요. 턱이 앞을 보게, 표시 막대는 위로. 뒤판 쪽으로 밀어 두어요.",
              new=[fF], sk_old=[HOLE_AX], stack=st_base + f_stack("new")),
-        dict(view="front", cap="구동 바퀴 D 를 끼워요. 턱이 뒤(F 쪽)를 보게 해요. 앞에 두꺼운 고리(4 mm)를 끼워요.",
+        dict(view="front", cap="구동 바퀴를 끼워요. 턱이 뒤(따라 도는 바퀴 쪽)를 보게 해요. 앞에 두꺼운 고리(4 mm)를 끼워요.",
              new=[dD, ring_f], old=[fF], sk_old=[HOLE_AX],
-             stack=st_base + f_stack("old") + [("", GAP_OUT + HJ, "gap"), (f"D {TD:g}", TD, "new"), ("", 0.4, "gap"), ("고리4", 4, "ring")]),
-        dict(view="front", cap=f"손잡이 꼬치 {HAND_LEN} mm 를 D 의 가장자리 작은 구멍에 앞에서 꽂아요. 뒤끝은 D 뒷면과 같게 해요.",
+             stack=st_base + f_stack("old") + [("", GAP_OUT + HJ, "gap"), (f"구동바퀴 {TD:g}", TD, "new"), ("", 0.4, "gap"), ("고리4", 4, "ring")]),
+        dict(view="front", cap=f"구동 손잡이 꼬치 {HAND_LEN} mm 를 구동 바퀴의 가장자리 작은 구멍에 앞에서 꽂아요. 뒤끝은 구동 바퀴 뒷면과 같게 해요.",
              new=[hand], old=[fF, dD], sk_old=[HOLE_AX],
-             stack=[(f"D {TD:g}", TD, "old"), (f"손잡이 꼬치 앞으로 {HAND_LEN - TD:g}", HAND_LEN - TD, "gap")], stack_title="손잡이 꼬치 옆모습"),
-        dict(view="top", cap="위에서 본 모습이에요. 받침판을 바닥 P1·Q1 에 맞추고 10 mm 꼬치 2개를 꽂아 밑면과 같게 눌러요. 혹이 위로.",
+             stack=[(f"구동바퀴 {TD:g}", TD, "old"), (f"손잡이 꼬치 앞으로 {HAND_LEN - TD:g}", HAND_LEN - TD, "gap")], stack_title="손잡이 꼬치 옆모습"),
+        dict(view="top", cap="위에서 본 모습이에요. 받침판을 바닥 P1·Q1 에 맞추고 10 mm 꼬치 2개를 꽂아 밑면과 같게 눌러요. 혹(볼록한 돌기)이 위로 와요.",
              new=[rail, bump], ghost=wheels_top(0), old=[k5], sk=[(x, z, nm.replace("바닥 ", "")) for (x, z), nm in zip(pegs_xz, HOLE_PEGS)]),
-        dict(view="top", cap=f"고리(4 mm)를 M1 에 놓고 레버를 오른쪽에서 밀어 넣어 핀을 F 홈에 넣어요. {SK_PIV} mm 꼬치를 바닥판 밑에서 밀어 올리고 위에 고리(2 mm).",
+        dict(view="top", cap=f"고리(4 mm)를 M1 에 놓고 레버를 오른쪽에서 밀어 넣어 핀을 따라 도는 바퀴의 둘레 홈에 넣어요. {SK_PIV} mm 꼬치를 바닥판 밑에서 밀어 올리고 위에 고리(2 mm).",
              new=[ring_lo] + lever_top(PHI_A), ghost=wheels_top(0), old=[k5, rail, bump], sk=[(PX, PZ, "M1")], sk_old=pegs_xz,
              arrows=[(knob_a[0] + 22, knob_a[1], knob_a[0] + 9, knob_a[1])]),
-        dict(view="top", cap="손잡이 기둥을 뒤판 쪽으로 밀어 딸깍 하면 턱이 물려요. 손잡이 꼬치를 돌리면 F 도 돌아요. 앞으로 당기면 빠져요.",
+        dict(view="top", cap="레버 손잡이 기둥을 뒤판 쪽으로 밀면 턱이 물려요(약하게 딸깍할 수 있어요). 구동 손잡이 꼬치를 돌리면 따라 도는 바퀴도 돌아요. 앞으로 당기면 빠져요.",
              old=[k5, rail, bump] + lever_top(PHI_B), ghost=wheels_top(1), sk_old=pegs_xz + [(PX, PZ)],
              arrows=[(knob_a[0] + 8, knob_a[1], knob_b[0] + 8, knob_b[1]), (pin_a[0] - 8, pin_a[1], pin_b[0] - 8, pin_b[1])],
              text=[(knob_a[0] + 10, knob_a[1] + 9.5, f"기둥 {knob_a[1] - knob_b[1]:.0f} mm", "end"), (pin_a[0] - 10, (pin_a[1] + pin_b[1]) / 2 + 1.0, f"핀 {STROKE:g} mm", "end")]),
     ]
     return _step_sheet(f"{NO:03d}-steps.svg", f"{NO:03d} {NAME} — 만드는 순서", steps,
                        note=["주황 빗금 = 이번에 끼우는 부품, 회색 = 이미 끼운 부품, 점선 = 위에 있는 바퀴(위에서 본 그림), 갈색 점 = 이번에 꽂는 꼬치(파란 글자 = 구멍 이름).",
-                             "1~4 는 앞에서 본 모습, 5~7 은 바닥판을 위에서 본 모습(위쪽이 뒤판)이에요."])
+                             "1~4 는 앞에서 본 모습, 5~7 은 바닥판을 위에서 본 모습(위쪽이 뒤판)이에요. 글의 순서와 한 칸씩 다를 수 있어요(꼬치 자르기와 첫 꼬치 꽂기가 한 칸이에요)."])
 
 
 _FX = (K.hole("F1")[0] - 7.0, K.hole("R1")[0] + 7.0)          # 그릴 가로 범위(F~R)
@@ -1084,7 +1085,7 @@ def _step_sheet(fname, title, steps, per_row=3, pw=330, note=None):
         f.raw("</g>")
         yy = py + 26 + view_h
         if st.get("stack"):
-            f.raw(f'<text x="{px + 10}" y="{yy + 4}" font-size="10" fill="#475569">{st.get("stack_title", "꼬치 옆모습(왼쪽 뒤판 → 오른쪽 앞)")}</text>')
+            f.raw(f'<text x="{px + 10}" y="{yy + 4}" font-size="10" fill="#475569">{st.get("stack_title", "꼬치 옆모습(왼쪽이 뒤판, 오른쪽이 앞)")}</text>')
             tot = sum(t for _, t, _ in st["stack"])
             kx = min(6.0, (pw - 40) / max(tot, 1))
             x = px + 16
@@ -1132,11 +1133,11 @@ def steps3d():
     return dict(turn=0, view=dict(az=35, el=22, zoom=1.0), steps=[
         dict(text="바닥판과 뒤판을 준비해요. 꼬치 55 mm 1개, 30 mm 2개, 10 mm 2개를 잘라요.", add=[]),
         dict(text="55 mm 꼬치를 뒤판 K5 에 앞에서 꼭 끼우고 뒤로 2 mm 나오게 해요.", add=[s_ax]),
-        dict(text="따라 도는 바퀴 F 를 끼워요. 턱이 앞을 보게 하고 뒤판 쪽으로 밀어 두어요.", add=[f_part]),
-        dict(text="구동 바퀴 D 를 끼워요. 턱이 뒤(F 쪽)를 보게 해요. 앞에 두꺼운 고리(4 mm)를 끼워요.", add=[d_part, r_front]),
-        dict(text="손잡이 꼬치 30 mm 를 D 가장자리 작은 구멍에 꽂아요. 뒤끝이 D 뒷면과 같게 해요.", add=[hand]),
-        dict(text="받침판을 바닥판 구멍 P1·Q1 에 맞추고 10 mm 꼬치 2개를 꽂아 밑면과 같게 눌러요. 혹이 위로 오게 해요.", add=[rail] + peg),
-        dict(text=f"고리(4 mm)를 M1 에 놓고 레버를 오른쪽에서 밀어 넣어요. 핀이 F 의 둘레 홈에 들어가요. M1 위는 F 가 막고 있으니 {SK_PIV} mm 꼬치를 바닥판 밑에서 밀어 올리고, 위 끝에 얇은 고리(2 mm)를 끼워요.",
+        dict(text="따라 도는 바퀴를 끼워요. 턱이 앞을 보게 하고 뒤판 쪽으로 밀어 두어요.", add=[f_part]),
+        dict(text="구동 바퀴를 끼워요. 턱이 뒤(따라 도는 바퀴 쪽)를 보게 해요. 앞에 두꺼운 고리(4 mm)를 끼워요.", add=[d_part, r_front]),
+        dict(text="구동 손잡이 꼬치 30 mm 를 구동 바퀴 가장자리 작은 구멍에 꽂아요. 뒤끝이 구동 바퀴 뒷면과 같게 해요.", add=[hand]),
+        dict(text="받침판을 바닥판 구멍 P1·Q1 에 맞추고 10 mm 꼬치 2개를 꽂아 밑면과 같게 눌러요. 혹(볼록한 돌기)이 위로 오게 해요.", add=[rail] + peg),
+        dict(text=f"고리(4 mm)를 M1 에 놓고 레버를 오른쪽에서 밀어 넣어요. 핀이 따라 도는 바퀴의 둘레 홈에 들어가요. M1 위는 따라 도는 바퀴가 막고 있으니 {SK_PIV} mm 꼬치를 바닥판 밑에서 밀어 올리고, 위 끝에 얇은 고리(2 mm)를 끼워요.",
              add=[r_low, lever, piv, r_top]),
-        dict(text="손잡이 기둥을 뒤판 쪽으로 밀어 딸깍하면 턱이 물려요. 손잡이를 돌리면 F 도 돌아요. 앞으로 당기면 빠져요.", add=[]),
+        dict(text="레버 손잡이 기둥을 뒤판 쪽으로 밀면 턱이 물려요(약하게 딸깍할 수 있어요). 구동 손잡이 꼬치를 돌리면 따라 도는 바퀴도 돌아요. 앞으로 당기면 빠져요.", add=[]),
     ])

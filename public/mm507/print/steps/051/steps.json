@@ -1,0 +1,104 @@
+{
+ "no": 51,
+ "steps": [
+  {
+   "img": "steps/051/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 30 mm 4개, 55 mm 2개, 45 mm 2개, 25 mm 1개. 이번에는 꺾인 두 축을 서로 걸린 두 고리로 이어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/051/step-02.webp",
+   "text": "축 받침 두 개를 뒤판 앞면에 대요. 왼쪽은 E11·F7, 오른쪽은 Q11·P7 구멍에 맞추고 30 mm 꼬치를 뒤에서 밀어 받침 속까지 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 축 받침(앞이 트인 홈)",
+     "n": 1,
+     "icon": "steps/051/part-bearing-left.webp"
+    },
+    {
+     "kind": "print",
+     "label": "오른쪽 축 받침(왼쪽과 거울 모양)",
+     "n": 1,
+     "icon": "steps/051/part-bearing-right.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 4,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/051/step-03.webp",
+   "text": "손에서 두 도는 몸을 걸어요. 손잡이가 위, 고리 넓은 면이 앞을 보게 입력 도는 몸을 들고, 바늘이 위를 보게 든 출력 도는 몸의 고리 앞끝을 입력 고리의 트인 앞쪽으로 축을 따라 밀어 넣어요(그림은 다 넣은 자리예요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "입력 도는 몸(고리 + 굴대 + 손잡이, 한 몸)",
+     "n": 1,
+     "icon": "steps/051/part-input.webp"
+    },
+    {
+     "kind": "print",
+     "label": "출력 도는 몸(고리 + 굴대 + 바늘, 한 몸)",
+     "n": 1,
+     "icon": "steps/051/part-output.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/051/step-04.webp",
+   "text": "45 mm 꼬치 하나를 입력 고리 위쪽 눈에 위에서 넣어 출력 고리 두 팔 사이를 지나 아래쪽 눈까지 밀어요. 다른 45 mm 꼬치는 출력 고리 앞쪽 눈에 앞에서 넣어 입력 고리 구멍을 지나 뒤쪽 눈까지 밀어요. 이제 두 고리가 서로 걸렸어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 2,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/051/step-05.webp",
+   "text": "걸어 둔 두 도는 몸을 그대로 들고, 두 굴대를 함께 왼쪽·오른쪽 받침 홈에 앞에서 끝까지 넣어요. 55 mm 꼬치를 두 받침 옆 가로 구멍에 밀어 홈 앞을 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 2,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/051/step-06.webp",
+   "text": "25 mm 꼬치를 손잡이 끝 구멍에 꽂아 손잡이를 만들어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/051/step-07.webp",
+   "text": "손잡이를 천천히 돌려요. 입력 고리가 출력 고리를 밀어 바늘이 따라 돌아요. 한 바퀴에 두 번, 바늘이 잠깐 멈췄다가 휙 따라잡아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
