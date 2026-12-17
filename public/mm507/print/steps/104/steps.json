@@ -1,0 +1,138 @@
+{
+ "no": 104,
+ "steps": [
+  {
+   "img": "steps/104/step-01.webp",
+   "text": "꼬치를 잘라요. 50 mm 2개, 30 mm 2개, 25 mm 1개, 20 mm 2개, 15 mm 1개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/104/step-02.webp",
+   "text": "책상 위에서 미끄럼대를 틀의 레일(틀 판에 붙은 가로 막대 두 줄)에 끼워요. 미끄럼대의 좁은 홈 두 줄이 틀 판 쪽, 작은 꼬치 구멍이 오른쪽을 보게 들고, 틀 오른쪽 끝에서 레일 머리 두 개에 구멍을 맞춰 가운데까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "틀(뒤판에 붙는 판 + 웜 팔 둘 + 레일 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/104/part-frame.webp"
+    },
+    {
+     "kind": "print",
+     "label": "미끄럼대(바퀴 축 구멍, 레일 구멍 둘, 멈춤 꼬치 구멍)",
+     "n": 1,
+     "icon": "steps/104/part-carriage.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/104/step-03.webp",
+   "text": "미끄럼대가 끼워진 틀의 판을 뒤판 앞면에 대고, 판의 볼록한 기둥을 K11 에, 판의 작은 구멍 둘을 G7·O7 에 맞춰요. 15 mm 꼬치를 뒤에서 K11 로, 20 mm 꼬치 2개를 뒤에서 G7·O7 로 끝까지 밀어 넣어요. G7·O7 꼬치 끝은 판 앞으로 8 mm 나와 미끄럼대를 멈추는 막이가 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/104/step-04.webp",
+   "text": "바퀴 뒤의 굵은 축을 앞에서 미끄럼대 가운데 구멍에 끝까지 밀어 넣어요. 바퀴의 꼬치 구멍이 앞을 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바퀴(이 20개, 살 없는 민판, 뒤로 굵은 축 한 몸)",
+     "n": 1,
+     "icon": "steps/104/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/104/step-05.webp",
+   "text": "30 mm 꼬치 하나를 미끄럼대 오른쪽 면의 작은 구멍에 바닥까지 밀어 넣어요(끝이 1 mm 쯤 남아요). 이 꼬치가 바퀴 축 아래의 홈에 걸려 바퀴가 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/104/step-06.webp",
+   "text": "웜을 손잡이가 오른쪽에 오게 들고 위에서 내려, 양 끝의 굴대(웜 양 끝에 달린 가는 막대 부분)를 두 팔의 반달 홈에 얹어요. 나사산이 바퀴 이 사이에 들어가야 해요(안 들어가면 바퀴를 조금 돌려요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "웜 + 손잡이(한 몸, 한 줄 오른나사, 양 끝 굴대 지름 8 mm)",
+     "n": 1,
+     "icon": "steps/104/part-worm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/104/step-07.webp",
+   "text": "덮개를 반달 홈이 아래를 보고 뒤쪽 다리가 웜 뒤로 가게 하여 두 팔 위에 얹어요. 50 mm 꼬치 2개를 뒤에서 F14·P14 로 밀어 덮개 속 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개(두 팔 위 덩어리 둘 + 뒤쪽 다리, 한 몸)",
+     "n": 1,
+     "icon": "steps/104/part-cap.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 2,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/104/step-08.webp",
+   "text": "남은 30 mm 꼬치를 웜 손잡이 끝 구멍에, 25 mm 꼬치를 바퀴 앞면 구멍에 바닥까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/104/step-09.webp",
+   "text": "웜 손잡이를 오른쪽에서 보아 반시계 방향으로 돌리면 바퀴가 제자리에서 반시계 방향으로 돌아요. 이번에는 웜을 그대로 두고 바퀴 손잡이를 돌려 봐요. 바퀴가 나사산을 타고 굴러 미끄럼대가 옆으로 가다가 막이 꼬치에 닿아 멈춰요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

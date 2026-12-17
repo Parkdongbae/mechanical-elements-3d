@@ -1,0 +1,110 @@
+{
+ "no": 110,
+ "steps": [
+  {
+   "img": "steps/110/step-01.webp",
+   "text": "꼬치를 잘라요. 20 mm 4개, 30 mm 2개(하나는 덮개, 하나는 손잡이). 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/110/step-02.webp",
+   "text": "왼 옆판(위가 열린 반달 홈이 있는 판)의 아래 구멍에 흔들 막대의 왼쪽 굴대(가는 막대 끝)를 끼워요. 두 팔이 위로 서고 누름판이 앞을 보게 들어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼 옆판(위가 열린 반달 홈 + 아래 동그란 구멍)",
+     "n": 1,
+     "icon": "steps/110/part-plate-l.webp"
+    },
+    {
+     "kind": "print",
+     "label": "흔들 막대(한 몸: 굴대 지름 8 mm + 팔 둘 + 반너트 둘 + 누름판)",
+     "n": 1,
+     "icon": "steps/110/part-rocker.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/110/step-03.webp",
+   "text": "누름판을 똑바로 세워 두 반너트를 롤러 자리에서 벌려 두고, 손잡이가 왼쪽에 오게 롤러를 위에서 내려요. 롤러가 두 반너트 사이로 들어가고 왼쪽 굴대가 왼 옆판의 반달 홈에 얹혀요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "롤러 + 손잡이(한 몸: 왼쪽 반 왼나사, 오른쪽 반 오른나사, 양 끝 굴대 지름 8 mm)",
+     "n": 1,
+     "icon": "steps/110/part-roller.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/110/step-04.webp",
+   "text": "오른 옆판의 두 구멍을 롤러 오른쪽 굴대와 흔들 막대 오른쪽 굴대에 함께 맞추고 오른쪽에서 밀어 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른 옆판(동그란 구멍 둘)",
+     "n": 1,
+     "icon": "steps/110/part-plate-r.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/110/step-05.webp",
+   "text": "두 옆판을 뒤판 앞면에 대고 판의 꼬치 구멍을 D7·D9(왼쪽), O7·O9(오른쪽)에 맞춰요. 20 mm 꼬치 4개를 뒤에서 밀어 옆판 속 끝까지 넣어요. 뒤끝은 뒤판 뒷면과 같게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 4,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/110/step-06.webp",
+   "text": "덮개를 반달 홈이 아래를 보게 왼 옆판 위에 얹어 롤러 굴대를 덮고, 30 mm 꼬치를 뒤에서 D12 로 밀어 덮개 속 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개(왼 옆판 위, 롤러 굴대를 위에서 덮음)",
+     "n": 1,
+     "icon": "steps/110/part-cap.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/110/step-07.webp",
+   "text": "30 mm 꼬치를 손잡이 끝 구멍에 바닥까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/110/step-08.webp",
+   "text": "한 손으로 누름판을 뒤판 쪽으로 가볍게 밀고 있으면서, 다른 손으로 손잡이를 왼쪽에서 보아 시계 방향(맨 위가 앞으로 넘어오는 쪽)으로 고르게 돌려요. 막대가 오른쪽으로 고르게 가요. 막대 허브(굴대의 굵은 부분) 끝과 오른 옆판 사이가 연필 굵기쯤 남으면 누름판을 앞으로 당겨 넘기고 그대로 잡고 있어요. 손잡이는 같은 쪽으로 계속 돌리는데 막대가 왼쪽으로 가요. 왼쪽 끝에서도 허브와 왼 옆판 사이가 연필 굵기쯤 남으면 누름판을 다시 뒤로 밀어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

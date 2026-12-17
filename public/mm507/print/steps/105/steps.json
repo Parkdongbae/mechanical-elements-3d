@@ -1,0 +1,110 @@
+{
+ "no": 105,
+ "steps": [
+  {
+   "img": "steps/105/step-01.webp",
+   "text": "무대를 그대로 세워 둬요. 꼬치를 표대로 잘라요: 20 mm 2개, 35 mm 1개, 30 mm 1개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/105/step-02.webp",
+   "text": "몸체를 바닥판 위에 세우고 뒤판에 딱 붙여요. 뒤판 뒤에서 N2·N8 구멍에 20 mm 꼬치를 하나씩 꽂아 몸체 다리 속까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "몸체(거위목 틀, 너트 칸·안내 고리·모루 한 몸)",
+     "n": 1,
+     "icon": "steps/105/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/105/step-03.webp",
+   "text": "암나사 덩이(너트, 안쪽에 나사산이 파인 네모 덩이)를 몸체 위쪽 네모 칸에 앞에서 끝까지 밀어 넣어요. 가운데 구멍이 위아래 구멍과 맞게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "암나사 덩이(너트)",
+     "n": 1,
+     "icon": "steps/105/part-nut.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/105/step-04.webp",
+   "text": "나사를 손잡이 팔이 위로 오게 들고, 몸체 맨 위 구멍에 끝을 넣어요. 위에서 보아 시계 방향으로 돌리면 나사가 암나사 덩이를 지나 아래로 내려가요. 나사 끝 머리 아랫면이 안내 고리 위 끝보다 1 cm 안쪽만큼 위에 오면 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "세 줄 나사 + 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/105/part-screw.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/105/step-05.webp",
+   "text": "누름 머리(램, 아래로 찍는 네모 기둥)를 홈이 뒤로 가게 들고, 안내 고리의 네모 홈에 앞에서 밀어 넣어요. 이때 나사 끝 머리가 누름 머리 윗부분 홈에 쏙 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "누름 머리(램)",
+     "n": 1,
+     "icon": "steps/105/part-ram.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/105/step-06.webp",
+   "text": "35 mm 꼬치를 안내 고리 왼쪽 옆 구멍에 꽂아 누름 머리 앞을 지나 오른쪽 구멍 끝까지 밀어 넣어요. 누름 머리가 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/105/step-07.webp",
+   "text": "30 mm 꼬치를 손잡이 팔 끝의 구멍에 위에서 끝까지 꽂아요. 이것이 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/105/step-08.webp",
+   "text": "손잡이를 위에서 보아 시계 방향으로 돌려요. 거의 한 바퀴(300도) 돌리면 누름 머리가 15 mm 내려와 모루에 닿고, 조금 더 돌리면 꽉 눌러요. 손을 떼면 누름 머리가 그대로 있거나, 나사산이 미끄러우면 조금 되돌아 풀려요. 둘 다 고장이 아니에요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/105/step-09.webp",
+   "text": "이번에는 반대로(위에서 보아 시계 반대 방향) 돌려요. 처음 40도쯤은 누름 머리가 움직이지 않고 헛돌아요. 나사산 사이, 암나사 덩이와 칸 사이, 나사 머리와 누름 머리 홈 사이에 일부러 둔 틈 때문이에요. 그다음 누름 머리가 올라와요. 누름 머리 윗면이 위쪽 칸 밑에 닿으면 멈추고, 더 억지로 돌리지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

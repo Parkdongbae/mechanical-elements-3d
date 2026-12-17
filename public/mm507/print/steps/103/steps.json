@@ -1,0 +1,97 @@
+{
+ "no": 103,
+ "steps": [
+  {
+   "img": "steps/103/step-01.webp",
+   "text": "꼬치를 잘라요. 20 mm 4개, 25 mm 1개. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/103/step-02.webp",
+   "text": "틀의 뒷면을 뒤판 앞면에 대고 틀 뒤의 꼬치 구멍 세 개를 조립 그림의 E10·K2·Q2 구멍에 맞춰요. 20 mm 꼬치 세 개를 뒤판 뒤에서 밀어 틀 속 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "ㄴ자 틀(기둥 + 바닥판 + 레일 받침 벽 + 안내 레일 + 멈춤 턱, 한 몸)",
+     "n": 1,
+     "icon": "steps/103/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 3,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/103/step-03.webp",
+   "text": "슬라이드를 위에서 내려 발의 홈이 레일을 걸터타게 얹어요. 그리고 왼쪽으로 밀어 발이 기둥에 닿게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "슬라이드(너트를 겸함, 발에 레일 홈)",
+     "n": 1,
+     "icon": "steps/103/part-slide.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/103/step-04.webp",
+   "text": "나사의 네모 끝을 왼쪽으로 들고, 오른쪽에서 슬라이드의 구멍에 넣어 기둥의 두 판 구멍까지 밀어요. 나사산이 슬라이드에 닿으면 나사 오른쪽 끝을 보며 시계 방향으로 돌려, 나사산이 시작하는 턱이 기둥 오른쪽 판에 닿을 때까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "이송 나사(나사산 + 굴대 + 네모 끝, 한 몸)",
+     "n": 1,
+     "icon": "steps/103/part-screw.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/103/step-05.webp",
+   "text": "손잡이의 네모 구멍을 기둥 왼쪽으로 나온 네모 끝에 끼우고 기둥 쪽으로 끝까지 밀어요. 허브의 가로 구멍과 네모 끝의 구멍이 한 줄이 되게 맞추고 20 mm 꼬치를 끝까지 밀어 넣어요. 구멍이 조금 어긋나 꼬치가 안 들어가면 나사 오른쪽 끝을 왼쪽으로 살짝 밀면서 넣어요. 이 꼬치가 손잡이가 빠지지 않게 잠가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이(네모 구멍 + 가로 핀 구멍)",
+     "n": 1,
+     "icon": "steps/103/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/103/step-06.webp",
+   "text": "25 mm 꼬치를 손잡이 끝 구멍에 바닥까지 꽂아 손잡이로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/103/step-07.webp",
+   "text": "손잡이 꼬치가 맨 위에서 뒤판 쪽으로 넘어가게 돌리면 슬라이드가 오른쪽으로, 앞쪽으로 넘어오게 돌리면 왼쪽으로 가요. 슬라이드 옆에 자를 대고 한 바퀴에 얼마나 가는지 재 봐요. 돌리는 방향을 바꾸면 처음 70° 쯤은 슬라이드가 가만히 있어요. 나사와 슬라이드, 나사와 기둥, 네모 끝과 손잡이 사이에 잘 돌게 남긴 틈 때문이에요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
