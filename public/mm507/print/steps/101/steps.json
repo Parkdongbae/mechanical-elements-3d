@@ -1,0 +1,125 @@
+{
+ "no": 101,
+ "steps": [
+  {
+   "img": "steps/101/step-01.webp",
+   "text": "꼬치를 표대로 잘라요. 35 mm 6개예요. 자른 끝은 사포로 매끈하게 다듬고, 무대는 세워 놓아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/101/step-02.webp",
+   "text": "가로 막대의 한쪽 끝에 안내를 하나 끼워 막대를 따라 밀고, 다른 쪽 끝에도 안내를 하나 끼워요. 안내의 터널이 열린 면이 뒤로 가고 막대의 핀 기둥은 앞으로 와요. 막대 가운데의 위아래로 넓은 판(양 끝이 멈춤 턱)은 두 안내 사이에 남아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "가로 막대(핀 기둥·멈춤 턱 한 몸)",
+     "n": 1,
+     "icon": "steps/101/part-bar.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안내(막대가 지나는 터널 + 꼬치 구멍 둘)",
+     "n": 2,
+     "icon": "steps/101/part-guide.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/101/step-03.webp",
+   "text": "막대와 안내를 뒤판에 대요. 핀 기둥이 K11 구멍 바로 앞에 오고, 왼쪽 안내의 꼬치 구멍이 E10·E12, 오른쪽 안내의 꼬치 구멍이 Q10·Q12 구멍과 맞게 안내를 밀어요. 안내 구멍 네 곳에 35 mm 꼬치를 앞에서 꽂아 뒤판 구멍까지 꼭 밀어 넣고, 꼬치 앞 끝마다 얇은 고리(2 mm)를 하나씩 안내에 닿을 만큼 밀어 끼워요. 막대가 터널 속에서 매끄럽게 미끄러지는지 손으로 밀어 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 4,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 4,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/101/step-04.webp",
+   "text": "굴림 통을 핀 기둥에 끼워 막대 쪽으로 밀어요. 손가락으로 돌려서 핀 둘레를 가볍게 도는지 봐요. 빡빡하면 핀 기둥을 사포로 살짝 다듬어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "굴림 통(핀 기둥에 헐겁게 끼우는 고리)",
+     "n": 1,
+     "icon": "steps/101/part-roller.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/101/step-05.webp",
+   "text": "K15 구멍에 35 mm 꼬치를 앞에서 꼭 끼워 뒤판 구멍까지 밀어 넣어요. 팔이 매달리는 걸이 축이에요. 앞으로 27 mm 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/101/step-06.webp",
+   "text": "홈 팔의 눈(위쪽의 둥근 구멍)을 K15 걸이 축 꼬치에 끼우고, 팔 뒤쪽의 넓은 홈이 굴림 통을 덮고 앞쪽의 좁은 홈에 핀 기둥 끝이 들어가게 씌워서 팔을 뒤판 쪽으로 밀어요. 눈 뒤에 튀어나온 둥근 단이 뒤판에 닿고 팔이 곧게 늘어져요. 통은 좁은 홈 둘레의 턱에 막혀 앞으로 빠지지 않아요. 아래 끝의 작은 구멍은 손잡이 구멍이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 팔(눈 + 홈 + 꼬리 + 손잡이 구멍, 한 몸)",
+     "n": 1,
+     "icon": "steps/101/part-arm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/101/step-07.webp",
+   "text": "걸이 축 꼬치의 앞 끝에 두꺼운 고리(4 mm) 하나를 끼워 팔이 앞으로 빠지지 않게 해요. 팔이 가볍게 흔들려야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/101/step-08.webp",
+   "text": "꼬리 끝의 작은 구멍에 35 mm 꼬치를 바닥에 닿을 때까지 꽂아요(9.5 mm 가 들어가요). 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/101/step-09.webp",
+   "text": "손잡이를 잡고 좌우로 천천히 흔들어요. 팔이 기울면 막대가 곧게 옆으로 가요. 반대로 흔들어도 같아요. 손잡이가 가운데에서 양쪽으로 34 mm 쯤 가면 막대가 끝까지 간 거예요. 조금 더 밀면 막대의 멈춤 턱이 안내에 닿아 멈춰요. 거기서 더 세게 밀지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

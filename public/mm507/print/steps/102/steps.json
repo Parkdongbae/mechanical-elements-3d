@@ -1,0 +1,119 @@
+{
+ "no": 102,
+ "steps": [
+  {
+   "img": "steps/102/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 15 mm 2개, 20 mm 1개, 35 mm 1개, 45 mm 1개, 30 mm 1개. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/102/step-02.webp",
+   "text": "받침(볼트 머리를 얹는 선반이 달린 부품)의 넓은 뒷면을 뒤판 앞면에 대고 두 구멍을 K12·K13 에 맞춰요. 15 mm 꼬치 두 개를 뒤판 뒤에서 K12·K13 로 끝까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(볼트 머리를 얹는 선반 + 뒤 판, 한 몸)",
+     "n": 1,
+     "icon": "steps/102/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/102/step-03.webp",
+   "text": "20 mm 꼬치를 뒤판 뒤에서 K7 로 끝까지 밀어 넣어요. 너트가 볼트를 따라 돌지 못하게 잡아 주는 안내 꼬치예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/102/step-04.webp",
+   "text": "볼트를 머리가 위로 오게 세워 들어요. 너트를 볼트 끝(머리 반대쪽)에 대고, 위에서 내려다보아 시계 방향으로 돌려 올려요. 이 볼트는 왼나사(보통 나사와 거꾸로 감긴 나사)라서 보통 나사와 반대 방향이에요. 너트 아랫면이 볼트 끝에서 2 cm 쯤 올라오면 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "너트(육각 + 뒤 지느러미, 한 몸)",
+     "n": 1,
+     "icon": "steps/102/part-nut.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/102/step-05.webp",
+   "text": "너트 뒤의 지느러미(납작한 판)가 뒤판을 보게 볼트를 들고, 머리 바로 아래의 가는 목을 선반의 홈에 앞에서 밀어 넣어요. 머리는 선반 위, 턱(목 아래 굵어지는 곳)은 선반 아래에 와요. 지느러미의 긴 구멍에 K7 꼬치가 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "볼트(육각 머리·손잡이 귀·턱·나사, 한 몸, 왼나사)",
+     "n": 1,
+     "icon": "steps/102/part-bolt.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/102/step-06.webp",
+   "text": "45 mm 꼬치(문 꼬치)를 선반 옆 구멍에 끝까지 밀어 넣어 홈 입구를 막아요. 꼬치 양쪽 끝이 조금씩 삐져나와요. 이제 볼트는 제자리에서 돌기만 하고 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/102/step-07.webp",
+   "text": "볼트 끝 가까이에 옆으로 뚫린 구멍이 있어요. 너트는 구멍보다 위에 있어요. 30 mm 꼬치(멈춤 꼬치)를 이 구멍에 끝까지 꿰어요. 꼬치 양쪽이 같은 길이로 나와요. 너트가 아래로 내려오면 이 꼬치에 걸려 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/102/step-08.webp",
+   "text": "35 mm 꼬치를 볼트 머리 위 손잡이 구멍에 바닥까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/102/step-09.webp",
+   "text": "손잡이를 위에서 보아 시계 반대 방향으로 돌려요. 볼트 한 바퀴에 너트가 나사산 한 칸(10 mm)씩 곧게 올라가요. 세 바퀴 돌리면 볼트의 턱에 닿아 멈춰요. 거꾸로 돌리면 내려와서 멈춤 꼬치에 닿아 멈춰요. 방향을 바꿀 때 너트가 가볍게 따라오지 못하면 손잡이가 처음 35° 쯤은 너트를 움직이지 않고 헛돌 수 있어요(나사산 사이 틈 때문이에요).",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

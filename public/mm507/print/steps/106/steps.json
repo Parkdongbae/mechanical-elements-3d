@@ -1,0 +1,130 @@
+{
+ "no": 106,
+ "steps": [
+  {
+   "img": "steps/106/step-01.webp",
+   "text": "꼬치를 잘라요. 20 mm 4개(받침틀), 25 mm 1개(손잡이 고정), 45 mm 1개(손잡이)예요. 자른 끝은 사포로 다듬어요. 무대는 똑바로 세워 둬요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/106/step-02.webp",
+   "text": "원통 몸 가운데의 굵은 기둥(허브) 위쪽에 작은 돌기가 하나 있고, 원통 고리의 가운데 구멍에는 거기 맞는 홈이 있어요. 홈을 돌기에 맞추고, 원통 몸의 굴대(부품과 한 몸인 굵은 축) 쪽에서 고리를 끝까지 밀어 끼워요. 두 조각 사이에 지그재그 홈이 생겨요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원통 몸(왼쪽 홈 벽 + 홈 바닥 + 굴대, 한 몸)",
+     "n": 1,
+     "icon": "steps/106/part-drum.webp"
+    },
+    {
+     "kind": "print",
+     "label": "원통 고리(오른쪽 홈 벽)",
+     "n": 1,
+     "icon": "steps/106/part-ring.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/106/step-03.webp",
+   "text": "막대를 핀이 아래로 가게 들고, 핀을 원통 맨 위의 홈에 넣어 막대를 원통 위에 얹어요. 핀은 앞뒤로 길쭉해요. 막대 가운데의 파인 곳이 원통 위를 넘어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대(핀 한 몸)",
+     "n": 1,
+     "icon": "steps/106/part-bar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/106/step-04.webp",
+   "text": "왼쪽 받침틀의 짧은 굴대를 원통 몸 왼쪽 끝의 구멍에 꽂으면서, 막대 왼쪽 끝을 받침틀의 네모 구멍에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 받침틀(짧은 굴대 + 막대 안내)",
+     "n": 1,
+     "icon": "steps/106/part-frame-left.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/106/step-05.webp",
+   "text": "오른쪽 받침틀의 둥근 구멍을 원통 몸의 긴 굴대에 끼우면서, 막대 오른쪽 끝을 네모 구멍에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른쪽 받침틀(굴대 구멍 + 막대 안내)",
+     "n": 1,
+     "icon": "steps/106/part-frame-right.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/106/step-06.webp",
+   "text": "두 받침틀을 함께 잡고 뒤판 앞면에 대어, 꼬치 구멍을 H5·H8·N5·N8 구멍에 맞춰요. 20 mm 꼬치 4개를 뒤에서 받침틀 속 끝까지 밀어 넣어요. 꼬치가 뒤로 2 mm 남아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 4,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/106/step-07.webp",
+   "text": "원통을 오른쪽으로 끝까지 밀어 둬요. 손잡이의 육각(여섯 모) 구멍을 굴대 끝의 육각에 끼우고, 손잡이와 오른쪽 받침틀 사이에 종이 한 장을 끼운 채 손잡이를 받침틀 쪽으로 밀어요. 25 mm 꼬치를 손잡이 가운데 구멍으로 넣어 굴대 끝 구멍 바닥까지 꽂고, 2 mm 멈춤 고리를 손잡이에 꼭 붙여 끼운 뒤 종이를 빼요. 이렇게 하면 원통이 옆으로 거의 놀지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이(크랭크)",
+     "n": 1,
+     "icon": "steps/106/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/106/step-08.webp",
+   "text": "45 mm 꼬치를 손잡이 끝 구멍에 바닥까지 꽂아요. 8 mm 가 들어가요. 이것이 손잡이 꼬치예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/106/step-09.webp",
+   "text": "손잡이를 천천히 돌려요. 원통이 한 바퀴 돌 때 막대가 오른쪽으로 갔다가 같은 빠르기로 돌아와요. 반대로 돌려도 똑같이 움직여요. 방향을 바꾸면 처음 19도쯤은 막대가 가만히 있어요. 핀과 홈 사이 틈 때문이에요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
