@@ -1,0 +1,110 @@
+{
+ "no": 115,
+ "steps": [
+  {
+   "img": "steps/115/step-01.webp",
+   "text": "무대를 똑바로 세워요. 꼬치를 표대로 잘라요. 35 mm 2개예요. 자른 끝은 사포로 매끈하게 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/115/step-02.webp",
+   "text": "뒤판 뒤에서 D8·R8 구멍에 35 mm 꼬치를 꼭 끼워요. 꼬치 뒤끝이 뒤판 뒷면에서 2 mm 나오게 해요. 이 두 꼬치가 안내 꼬치예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 2,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/115/step-03.webp",
+   "text": "받침판의 양 끝 구멍을 두 안내 꼬치에 끼워 뒤판에 닿게 밀어요. 굴대(바퀴가 끼워져 도는 짧은 기둥) 두 개가 앞을 보고, 위아래로 줄지어 서요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(굴대 두 개와 한 몸 + 안내 꼬치 구멍 두 개)",
+     "n": 1,
+     "icon": "steps/115/part-plate.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/115/step-04.webp",
+   "text": "이중 랙 틀 양 끝 막대의 긴 홈을 두 안내 꼬치에 끼워 받침판 쪽으로 밀어요. 두 꼬치가 두 홈의 한가운데에 오게 놓아요. 틀이 좌우로 가볍게 미끄러지는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "이중 랙 틀(위 랙 이 8개 + 아래 랙 이 9개 + 양 끝 막대와 긴 홈)",
+     "n": 1,
+     "icon": "steps/115/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/115/step-05.webp",
+   "text": "아래 바퀴를 아래쪽 굴대에 끼워 뒤쪽으로 밀어요. 바퀴 이 사이(골)가 맨 아래 가운데를 보게 하면 아래 랙의 가운데 이가 그 골에 들어가 물려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 바퀴(이 14개, 앞에 작은 돋움)",
+     "n": 1,
+     "icon": "steps/115/part-gearB.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/115/step-06.webp",
+   "text": "위 바퀴를 위쪽 굴대에 끼워 뒤쪽으로 밀어요. 손잡이 팔이 똑바로 위를 보게 하면 맨 위의 이는 윗변 랙의 가운데 빈 자리로, 맨 아래의 이는 아래 바퀴의 골로 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 바퀴(이 14개) + 가운데 돋움 + 손잡이 팔 + 손잡이 기둥(한 몸)",
+     "n": 1,
+     "icon": "steps/115/part-gearA.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/115/step-07.webp",
+   "text": "누름 막대의 양 끝 구멍을 두 안내 꼬치에 끼워 바퀴 쪽으로 밀어요. 누름 막대가 두 바퀴가 맞닿는 곳과 틀 양 끝 막대의 앞을 가로질러 바퀴와 틀이 앞으로 빠지지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "누름 막대(두 안내 꼬치에 걸쳐요)",
+     "n": 1,
+     "icon": "steps/115/part-bridge.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/115/step-08.webp",
+   "text": "두 안내 꼬치 끝에 얇은 고리(2 mm)를 1개씩 끼워요. 누름 막대가 앞으로 빠지지 않아요. 꼬치 끝은 고리 앞으로 조금 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/115/step-09.webp",
+   "text": "손잡이 기둥을 엄지와 검지로 쥐고 천천히 왼쪽(시계 반대 방향)으로 돌려요. 틀이 왼쪽으로 가고 아래 바퀴가 반대로 돌아요. 오른쪽으로도 돌려 봐요. 방향을 바꿀 때 처음 조금 헛도는 건 이 사이 틈 때문이에요. 양쪽 끝에서 틀이 멈추면 더 돌리지 말아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

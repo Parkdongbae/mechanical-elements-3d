@@ -1649,7 +1649,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <line x1="752.4" y1="497.1" x2="752.4" y2="516.1" class="arr" marker-end="url(#ar)"/>
 </g>
 <text x="646" y="836.6" font-size="12.5" fill="#16202e">웜을 위에서 내려 양 끝 굴대를 두 팔의 반달 홈에</text>
-<text x="646" y="851.6" font-size="12.5" fill="#16202e">얹어요. 나사산이 바퀴 이 사이로 들어가요.</text>
+<text x="646" y="851.6" font-size="12.5" fill="#16202e">얹어요. 나사산이 바퀴 톱니 사이로 들어가요.</text>
 <rect x="12" y="880.5853658536586" width="300" height="398.2926829268293" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="30" cy="897.5853658536586" r="11" fill="#2563eb"/><text x="30" y="902.0853658536586" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">7</text>
 <clipPath id="stc6"><rect x="12" y="880.5853658536586" width="300" height="280.2926829268293"/></clipPath><g clip-path="url(#stc6)">
