@@ -1,0 +1,110 @@
+{
+ "no": 112,
+ "steps": [
+  {
+   "img": "steps/112/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 15 mm 2개, 20 mm 2개. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/112/step-02.webp",
+   "text": "15 mm 꼬치 두 개를 바닥판 앞쪽 4줄의 J·L 구멍(바닥 J4·바닥 L4)에 위에서 꽂아, 바닥판 밑면과 같아질 때까지 밀어요. 꼬치가 바닥판 위로 7 mm 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/112/step-03.webp",
+   "text": "받침 나무를 날 구멍이 위로 오게 들고, 밑면의 두 구멍을 두 꼬치에 맞춰 바닥판에 닿을 때까지 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침 나무(날이 들어가는 구멍)",
+     "n": 1,
+     "icon": "steps/112/part-block.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/112/step-04.webp",
+   "text": "드릴 몸통을 날이 아래로 오게 세워, 날을 받침 나무 구멍에 끝까지 넣어요. 날 끝이 구멍 바닥의 작은 돌기에 얹혀요. 몸통이 살짝 기울어 서 있어도 괜찮아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "드릴 몸통(날·네모 물림쇠·턱·급한 나사·위 굴대, 한 몸, 네 줄 오른나사)",
+     "n": 1,
+     "icon": "steps/112/part-stock.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/112/step-05.webp",
+   "text": "너트를 비스듬히 깎인 윗모서리가 위로 오게 들고, 서 있는 몸통 위 끝(가는 굴대)으로 끼워 내려요. 나사에 닿으면 너트를 조금 돌려 나사산 사이 골에 맞춘 뒤, 너트를 돌지 않게 쥐고 아래로 밀어요. 몸통이 돌면서 너트가 내려가요(나사가 아주 급해서 40 mm 내려가는 동안 몸통이 한 바퀴 돌아요). 몸통 가운데쯤에서 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 너트(실패 꼴, 속에 네 줄 암나사)",
+     "n": 1,
+     "icon": "steps/112/part-nut.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/112/step-06.webp",
+   "text": "머리를 코(아래로 내민 짧은 통)가 아래로 오게 들고, 몸통 위 굴대에 끼워 얹어요. 머리 윗면을 가로지르는 골이 뒤판과 나란하게(가로로) 돌려 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "머리(버섯 꼴, 아래 코 + 윗면을 가로지르는 골)",
+     "n": 1,
+     "icon": "steps/112/part-head.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/112/step-07.webp",
+   "text": "머리 걸이를 뒤판 위 끝에 위에서 걸쳐 내려요. 뒤 날개는 뒤판 뒤로, 앞판은 뒤판 앞으로 가고, 팔 아래의 혀가 머리 윗면 골에 쏙 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "머리 걸이(뒤판 위 끝에 거는 ㄷ자 + 팔 + 혀, 한 몸)",
+     "n": 1,
+     "icon": "steps/112/part-bracket.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/112/step-08.webp",
+   "text": "20 mm 꼬치 두 개를 앞에서 걸이 앞판의 두 구멍(I14·M14 자리, 팔 아래 양쪽)으로 밀어 넣어요. 앞판과 뒤판을 지나 뒤 날개 속 막힌 끝까지 들어가고, 앞판 앞으로 5 mm 쯤 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/112/step-09.webp",
+   "text": "너트를 손가락 여러 개로 빙 둘러 감싸 쥐고 곧게 위아래로 밀어요. 너트를 40 mm 밀면 몸통이 한 바퀴, 끝에서 끝(50 mm)까지 밀면 한 바퀴와 4분의 1 돌아요. 올릴 때는 위에서 보아 시계 방향, 내릴 때는 반대로 돌아요. 방향을 바꾸면 너트가 1.2 mm 쯤 헛움직인 뒤에 몸통이 돌아요(나사산 사이 틈 때문이에요). 손가락 하나로 테 한쪽만 밀면 너트가 기울어 나사에 끼어서 몸통이 잘 안 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "no": 120,
+ "steps": [
+  {
+   "img": "steps/120/step-01.webp",
+   "text": "꼬치를 잘라요. 45 mm 1개, 20 mm 1개, 25 mm 2개예요. 45 mm 꼬치를 K10 구멍에, 20 mm 꼬치를 Q1 구멍에 뒤에서 꼭 끼워요. 두 꼬치 모두 뒤로 2 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/120/step-02.webp",
+   "text": "받침판을 K10 꼬치와 Q1 꼬치에 앞에서 끼워 뒤판에 닿게 밀어 넣어요. K10 자리의 짧은 통이 앞을 보고, 굵은 기둥(굴대)이 아래쪽에, 짧은 말뚝이 굴대 위쪽에 서요. 얇은 고리(2 mm)를 Q1 꼬치에 끼워 받침판에 밀어 붙여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(꼬치 둘에 걸리는 판 + 한 몸 굴대 + 멈춤 말뚝 + K10 통)",
+     "n": 1,
+     "icon": "steps/120/part-plate.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/120/step-03.webp",
+   "text": "활 틀 조각의 가운데 구멍을 K10 꼬치에 끼워 받침판의 짧은 통 앞에 놓아요. 턱이 위로 오고, 안쪽에 이가 난 활 모양 틀이 아래로 와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "활 틀 조각(안쪽에 이가 난 활 모양 틀 + 오른쪽 턱 + 가운데 통)",
+     "n": 1,
+     "icon": "steps/120/part-ring.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/120/step-04.webp",
+   "text": "피니언 몸통을 굴대에 앞에서 끼워요. 큰 톱니바퀴(뒤쪽)가 활 틀의 이와 맞물리고, 말뚝이 큰 톱니바퀴의 호 모양 홈에 들어가 있어야 해요. 두 턱이 가장 많이 벌어진 자세로 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피니언 몸통(큰 피니언 + 비탈 + 작은 피니언 + 육각 밑동, 한 몸)",
+     "n": 1,
+     "icon": "steps/120/part-pinion.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/120/step-05.webp",
+   "text": "부채꼴 조각의 가운데 구멍을 K10 꼬치에 끼워요. 작은 톱니바퀴(앞쪽)와 부채꼴의 이가 맞물려야 해요. 얇은 고리(2 mm)를 꼬치 앞에 끼워 부채꼴 조각에 밀어 붙여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "부채꼴 조각(바깥 이 부채꼴 + 왼쪽 턱 + 가운데 통)",
+     "n": 1,
+     "icon": "steps/120/part-sector.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/120/step-06.webp",
+   "text": "손잡이 팔의 육각 홈을 피니언 몸통 앞의 육각 기둥에 끼워요. 먼저 팔 끝이 왼쪽 아래를 향하게 끼워요. 육각이라 60도씩 6가지 방향으로 끼울 수 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 팔(육각 홈 + 손잡이 꼬치 구멍)",
+     "n": 1,
+     "icon": "steps/120/part-arm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/120/step-07.webp",
+   "text": "25 mm 꼬치를 팔 가운데 구멍으로 넣어 굴대 속 구멍에 꼭 끼워요. 앞으로 나온 꼬치에 얇은 고리(2 mm)를 끼워 팔에 밀어 붙여요. 이제 피니언 몸통과 팔이 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/120/step-08.webp",
+   "text": "남은 25 mm 꼬치(손잡이)를 팔 끝의 구멍에 8 mm 가 들어가게 꼭 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/120/step-09.webp",
+   "text": "손잡이를 잡고 반시계 방향(시계 바늘이 도는 반대)으로 천천히 돌려요. 두 턱이 함께 닫히고 끝이 맞닿으면 멈춰요. 이번에는 시계 방향으로 돌려 턱이 벌어지다가 말뚝에 걸려 멈추는 것을 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

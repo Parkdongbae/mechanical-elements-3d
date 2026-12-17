@@ -1,0 +1,91 @@
+{
+ "no": 111,
+ "steps": [
+  {
+   "img": "steps/111/step-01.webp",
+   "text": "무대를 세워 둬요. 꼬치를 잘라요: 15 mm 2개, 50 mm 2개, 35 mm 1개. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/111/step-02.webp",
+   "text": "고정 너트 틀(가운데에 암나사 구멍이 있는 덩이)의 넓은 뒷면을 뒤판 앞면에 대고 두 구멍을 K9·K11 에 맞춰요. 15 mm 꼬치 두 개를 뒤판 뒤에서 K9·K11 로 끝까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "고정 너트 틀(고정 너트 + 뒤판 받침 + 안내 꼬치 귀, 한 몸)",
+     "n": 1,
+     "icon": "steps/111/part-fixed.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/111/step-03.webp",
+   "text": "나사를 가는 나사가 아래로 오게 들고 고정 너트 구멍에 위에서 넣어요. 가는 나사는 그냥 들어가고, 굵은 나사가 닿으면 위에서 보아 시계 방향으로 돌려 내려요. 머리가 고정 너트 윗면에 닿으면 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "나사(손잡이 막대·머리·굵은 나사·가는 나사, 한 몸)",
+     "n": 1,
+     "icon": "steps/111/part-screw.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/111/step-04.webp",
+   "text": "이동 너트를 출력판에 닿았던 면이 아래로 가게 들어요. 가는 나사 끝에 아래에서 대고, 위에서 보아 시계 반대 방향으로 돌려 올려요. 굵은 나사가 시작되는 턱에 닿으면 멈춰요. 이동 너트 양 끝 구멍이 고정 너트 아랫면의 두 구멍 바로 밑에 오게 해요. 어긋나 있으면 너트를 조금(반 바퀴보다 적게) 되돌려 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "이동 너트(가로대)",
+     "n": 1,
+     "icon": "steps/111/part-nut.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/111/step-05.webp",
+   "text": "50 mm 꼬치 두 개를 아래에서 이동 너트 양 끝 구멍에 하나씩 꿰어, 고정 너트 아랫면 구멍 끝까지 밀어 올려요. 이 안내 꼬치가 이동 너트를 돌지 못하게 잡아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 2,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/111/step-06.webp",
+   "text": "35 mm 꼬치를 손잡이 막대 끝 구멍에 바닥까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/111/step-07.webp",
+   "text": "손잡이를 위에서 보아 시계 반대 방향으로 돌려요. 나사는 한 바퀴에 10 mm 올라가는데 이동 너트는 5 mm 만 올라가요. 이동 너트가 고정 너트 아랫면에 닿으면 멈춰요. 거꾸로 돌리면 머리가 고정 너트 윗면에 닿아 멈춰요. 방향을 바꾸면 손잡이가 아주 조금(2° 쯤) 헛돌아요. 나사산 사이에는 잘 돌라고 틈이 조금 있어요. 그래서 이동 너트를 손가락으로 받쳐 올리면 너트가 이 틈만큼(1.6 mm 쯤) 들려서, 손잡이를 돌려도 처음 115° 쯤은 너트가 움직이지 않아요. 손을 떼면 너트가 제 무게로 내려앉아 다시 바로 따라와요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

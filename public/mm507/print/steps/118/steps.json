@@ -1,0 +1,125 @@
+{
+ "no": 118,
+ "steps": [
+  {
+   "img": "steps/118/step-01.webp",
+   "text": "꼬치를 표대로 잘라요. 20 mm 1개, 25 mm 4개, 40 mm 1개예요. 자른 끝은 사포로 매끈하게 다듬어요. 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/118/step-02.webp",
+   "text": "막대를 굴대가 앞으로, 굴대가 오른쪽에 오게 들고 뒤판에 대요. 막대의 긴 홈이 C6 과 I6 구멍 위를 지나게 맞춰요. C6 구멍에 20 mm 꼬치를 막대 홈을 지나 앞에서 꽂고, 앞 끝에 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대(피니언 굴대 + 손잡이 돋을 + 긴 홈)",
+     "n": 1,
+     "icon": "steps/118/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/118/step-03.webp",
+   "text": "받침대를 이가 위로 오게 들고, 위쪽 팔이 막대 앞을 덮게 뒤판에 대요. 팔 구멍과 막대 홈을 지나 I6 에 25 mm 꼬치를 꽂고, 받침대 오른쪽 아래 구멍으로 P3 에 25 mm 꼬치를 꽂아요. 받침대는 움직이지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침대(고정 랙 이 10개 + 창 3개 + 막대를 덮는 팔)",
+     "n": 1,
+     "icon": "steps/118/part-bed.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/118/step-04.webp",
+   "text": "L9 와 P9 구멍에 25 mm 꼬치를 앞에서 꽂아요. 윗랙을 꿸 꼬치예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/118/step-05.webp",
+   "text": "막대를 왼쪽 끝까지 밀어 두어요. 윗랙을 이가 아래로, 미는 혹이 위로 오게 들고 가로 홈을 L9·P9 꼬치에 끼워 뒤판까지 밀어요. 그다음 윗랙을 왼쪽 끝까지(홈 끝이 꼬치에 닿을 때까지) 밀어 두어요. 혹 꼭대기의 맞춤 홈이 K 줄(K 글자가 붙은 세로 구멍 줄)보다 조금 왼쪽에 와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "윗랙(이 10개 + 가로 홈 + 미는 혹과 맞춤 홈)",
+     "n": 1,
+     "icon": "steps/118/part-rack.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/118/step-06.webp",
+   "text": "피니언을 넓은 앞 테가 앞으로 오게 굴대에 끼워요. 피니언을 조금씩 돌리며 아래 받침대의 이와 위 윗랙의 이에 함께 맞물리게 밀어 넣어요. 잘 안 들어가면 윗랙을 오른쪽으로 아주 조금(이 반 칸보다 적게) 밀어요. 다 들어가면 맞춤 홈이 K 줄 바로 위에 와요. 굴대 끝에 얇은 고리를 끝까지 밀어 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피니언(이 14개 + 앞 테)",
+     "n": 1,
+     "icon": "steps/118/part-pinion.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/118/step-07.webp",
+   "text": "막대의 손잡이 구멍에 40 mm 꼬치를 끝까지 꽂아요. 이것이 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/118/step-08.webp",
+   "text": "손잡이를 잡고 막대를 오른쪽 끝까지 밀었다가 왼쪽 끝까지 당겨 봐요. 막대는 25 mm, 윗랙은 50 mm 를 가요. 방향을 바꾸는 순간 윗랙이 1.7 mm 쯤 늦게 따라와요(이와 이 사이 틈 때문이에요). 윗랙을 손으로 밀 때는 위쪽 혹을 밀어요. 끝을 비스듬히 밀면 홈이 꼬치에 걸려 멈출 수 있어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
