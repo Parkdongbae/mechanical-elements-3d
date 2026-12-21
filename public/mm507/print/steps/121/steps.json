@@ -1,0 +1,139 @@
+{
+ "no": 121,
+ "steps": [
+  {
+   "img": "steps/121/step-01.webp",
+   "text": "꼬치를 표대로 잘라요(45 mm 2개, 35 mm 2개, 30 mm 1개). J6 과 G3 구멍에 45 mm 꼬치를 앞에서 꽂아 뒤로 2 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 2,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/121/step-02.webp",
+   "text": "디스크를 뒷면(용수철 팔이 살짝 들어간 면)이 책상에 닿게 눕히고, 창 두 개 사이 구멍에 30 mm, 바깥쪽 구멍에 35 mm 꼬치를 책상에 닿을 때까지 밀어요. 디스크를 세워 가운데 구멍을 J6 꼬치에, 긴 홈을 G3 꼬치에 끼워 뒤판까지 밀어요. 디스크가 긴 홈 끝까지 흔들리는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "디스크(흔들 원판, 용수철 팔 둘 한 몸)",
+     "n": 1,
+     "icon": "steps/121/part-disk.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/121/step-03.webp",
+   "text": "J6 꼬치에 고리 하나를 끼워 디스크까지 밀었다가 종이 한 장 두께만큼 띄워요. 이 고리가 톱니바퀴를 디스크에서 떼어 받쳐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/121/step-04.webp",
+   "text": "톱니바퀴를 컵이 앞으로 오게 J6 꼬치에 끼워 고리까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "톱니바퀴(이 26개 + 컵 + 관)",
+     "n": 1,
+     "icon": "steps/121/part-cog.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/121/step-05.webp",
+   "text": "걸쇠를 돌기가 뒤로 가게 들고 30 mm 꼬치에 끼워요. 돌기를 오른쪽 창에 넣으며 밀면 돌기 끝이 창 속 혹을 밀어내며 들어가요. 손가락이 이 사이에 들어가게 톱니바퀴를 살짝 돌려 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "걸쇠(클릭, 뒤 돌기)",
+     "n": 1,
+     "icon": "steps/121/part-click.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/121/step-06.webp",
+   "text": "막대 위 끝을 책상에 눕히고 위 구멍에 남은 35 mm 꼬치(손잡이)를 책상에 닿을 때까지 밀어요. 막대를 손잡이가 위로 가게 들고, 아래 눈의 관을 막대 못 꼬치에 끼워 디스크까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대(아래 눈 관 + 위 손잡이 구멍)",
+     "n": 1,
+     "icon": "steps/121/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/121/step-07.webp",
+   "text": "걸쇠 못 꼬치와 막대 못 꼬치 끝에 고리를 1개씩 끼워요. 고리와 부품 사이에는 종이 한두 장 두께의 틈을 남겨요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/121/step-08.webp",
+   "text": "브레이크 덮개를 팔이 뒤로 가게 들고, 가운데 구멍을 J6 꼬치에, 막대 끝 구멍을 G3 꼬치에 맞춰 밀어요. 팔 끝의 혹이 컵 안쪽 비탈을 타고 저절로 오므라들며 들어가요. 꼬치 끝이 덮개 앞으로 2 mm 쯤 나오면 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "브레이크 덮개(휘는 팔 둘)",
+     "n": 1,
+     "icon": "steps/121/part-brake.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/121/step-09.webp",
+   "text": "손잡이를 잡고 막대를 끝까지 내렸다 올려요. 한 번 오갈 때마다 톱니바퀴가 시계 방향으로 이 2개씩 가요. 걸쇠를 빼서 왼쪽 창에 꽂으면 반대로 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
