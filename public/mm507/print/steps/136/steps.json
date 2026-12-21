@@ -1,0 +1,105 @@
+{
+ "no": 136,
+ "steps": [
+  {
+   "img": "steps/136/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 45 mm 1개, 20 mm 1개, 15 mm 5개예요. 자른 끝은 사포로 다듬어요. 무대는 세워 둬요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/136/step-02.webp",
+   "text": "막대 부품의 받침 덩이(아래쪽의 두꺼운 덩어리)를 뒤판 앞면 K1·N1 구멍에 맞춰 대요. 휘는 판 두 장이 위로 서고, 맨 위의 막대 끝이 왼쪽을 보게 해요. 15 mm 꼬치 두 개를 뒤에서 K1·N1 구멍에 꽂아 덩이까지 꼭 끼워요(뒤로 2 mm 남게). 휘는 판이 꺾이지 않게 살살 다뤄요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대 부품(막대 + 휘는 판 두 장 + 받침 덩이, 한 몸)",
+     "n": 1,
+     "icon": "steps/136/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/136/step-03.webp",
+   "text": "받침의 발(넓은 판)을 뒤판 앞면에 대고, 발의 세 구멍을 H6·H9·H11 구멍에 맞춰요. 굴대는 왼쪽을 보게 하고, 옆판 뒤쪽(뒤판 쪽)에 파인 홈 속으로 막대가 지나가게 해요. 15 mm 꼬치 세 개를 뒤에서 H6·H9·H11 구멍에 꽂아 발까지 꼭 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(뒤판에 대는 발 + 옆판 + 지름 10 mm 굴대, 한 몸)",
+     "n": 1,
+     "icon": "steps/136/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 3,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/136/step-04.webp",
+   "text": "막대 끝(왼쪽 끝)을 손가락으로 오른쪽으로 12 mm 쯤(꼬치 굵기의 2.5배쯤) 밀어 둬요. 그대로 바퀴를 톱니가 오른쪽을 보게 들고 가운데 구멍을 굴대에 끼워, 허브(가운데 솟은 통)가 옆판에 닿을 때까지 밀어요. 막대를 천천히 놓아 막대 끝이 바퀴 뒤쪽의 톱니 면에 닿게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "톱니 바퀴(옆면 톱니 12개 + 허브 + 손잡이 자리, 한 몸)",
+     "n": 1,
+     "icon": "steps/136/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/136/step-05.webp",
+   "text": "20 mm 꼬치를 바퀴 바깥면 가운데 구멍으로 넣어 굴대 끝 구멍에 꼭 끼우고(밖으로 7 mm 쯤 남게), 꼬치 끝에 얇은 고리(2 mm)를 끼워 바퀴와 종이 한 장 두께만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/136/step-06.webp",
+   "text": "45 mm 꼬치(손잡이)를 바퀴 바깥면의 손잡이 구멍에 왼쪽에서 꽂아, 구멍 바닥에 닿을 때까지(8 mm) 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/136/step-07.webp",
+   "text": "손잡이가 위에 있을 때 뒤판 쪽으로 밀어 돌려요(바퀴 바깥면 화살표 방향). 막대가 천천히 오른쪽으로 밀려났다가 탁 하고 왼쪽으로 돌아와요. 한 바퀴에 12번, 한 번에 약 5 mm 예요. 막대 끝이 톱니에 닿는 곳은 바퀴 뒤쪽이라, 오른쪽 위에서 비스듬히 내려다봐야 조금 보여요. 거꾸로 돌리면 아주 뻑뻑하거나 멈춰요. 그때는 힘주어 돌리지 말고 다시 앞으로 돌려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
