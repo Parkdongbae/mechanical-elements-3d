@@ -52,5 +52,5 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="20.0" y="500.0" class="s" font-size="11" text-anchor="start">핀 지름: 위 받침 12, 램 12, 무릎 14, 레버 받침 13, 짧은 팔 9. 링크·레버 구멍은 핀보다 지름이 0.4 더 커서 잘 돌아요. 링크 두께 4, 레버 5.</text>
 <text x="20.0" y="520.0" class="s" font-size="11" text-anchor="start">꼬치 자르기(지름 5 mm 대나무 꼬치): 15 mm 2개(틀 고정), 15 mm 2개(머리 고리), 25 mm 1개(손잡이). 자른 끝은 사포로 다듬어요. 더 살 것은 없어요.</text>
 <text x="20.0" y="540.0" class="s" font-size="11" text-anchor="start">위 받침 핀 끝의 작은 귀와 위 링크 눈 구멍의 홈이 열쇠처럼 맞아요. 위 링크를 왼쪽으로 눕혔을 때만 끼워지고 빠져요.</text>
-<text x="20.0" y="560.0" class="s" font-size="11" text-anchor="start">모두 받침 없이 뽑아요. 틀은 뒷면, 링크와 램은 납작하게, 가로 링크와 레버는 앞면을 바닥에 놓아요.</text>
+<text x="20.0" y="560.0" class="s" font-size="11" text-anchor="start">모두 서포트 없이 뽑아요. 틀은 뒷면, 링크와 램은 납작하게, 가로 링크와 레버는 앞면을 바닥에 놓아요.</text>
 </svg>

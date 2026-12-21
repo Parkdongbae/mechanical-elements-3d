@@ -68,5 +68,5 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="380.0" y="702.3" class="s" font-size="11" text-anchor="middle">57.4 곱하기 31.0, 높이 22.7</text>
 <text x="30.0" y="832.0" class="s" font-size="11" text-anchor="start">뒤 막대(핀이 위로 선 것): 핀 사이 25, 위·아래 줄 핀 지름 7, 가운데 줄 8, 고정 핀 10(뿌리는 2 더 굵음), 막대 폭 12, 두께 3.2. 핀 끝 귀 둘(폭 4, 높이 3.5, 밑은 45도 비탈).</text>
 <text x="30.0" y="852.0" class="s" font-size="11" text-anchor="start">앞 막대: 구멍 7.3·8.3·10.3(핀 틈 한쪽 0.15) + 귀가 지나는 긴 홈(폭 4.6). 꼬치 30 mm 1개, 15 mm 5개, 고리 2 mm 2개.</text>
-<text x="30.0" y="872.0" class="s" font-size="11" text-anchor="start">모두 받침(서포트) 없이 뽑아요. 왼쪽 다리는 뒤판에 닿는 면을, 오른쪽 다리는 앞면(홈 판 쪽)을, 끝 막대는 앞면을 바닥에 놓아요.</text>
+<text x="30.0" y="872.0" class="s" font-size="11" text-anchor="start">모두 서포트 없이 뽑아요. 왼쪽 다리는 뒤판에 닿는 면을, 오른쪽 다리는 앞면(홈 판 쪽)을, 끝 막대는 앞면을 바닥에 놓아요.</text>
 </svg>

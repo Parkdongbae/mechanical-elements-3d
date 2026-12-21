@@ -411,7 +411,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="68.0" y="284.5" class="t" font-size="14" text-anchor="start">손잡이 꼬치(크랭크 핀 속)</text>
 <circle cx="100.0" cy="376.0" r="2.2" fill="#475569"/>
 <polyline points="100.0,376.0 64.0,232.0" class="lead"/>
-<text x="68.0" y="236.5" class="t" font-size="14" text-anchor="start">플라이휠(살 넷)</text>
+<text x="68.0" y="236.5" class="t" font-size="14" text-anchor="start">플라이휠(바퀴살 넷)</text>
 <circle cx="190.0" cy="487.0" r="2.2" fill="#475569"/>
 <polyline points="190.0,487.0 64.0,568.0" class="lead"/>
 <text x="68.0" y="572.5" class="t" font-size="14" text-anchor="start">굴대 꼬치·고리(받침판 관 속)</text>

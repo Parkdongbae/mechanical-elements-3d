@@ -351,7 +351,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="58.4" y="320.1" class="t" font-size="14" text-anchor="start">주물 기둥(뒤판에 대는 판)</text>
 <circle cx="524.2" cy="582.0" r="2.2" fill="#475569"/>
 <polyline points="524.2,582.0 608.8,546.0" class="lead"/>
-<text x="612.8" y="550.5" class="t" font-size="14" text-anchor="start">받침 기둥·1/4 호 받침</text>
+<text x="612.8" y="550.5" class="t" font-size="14" text-anchor="start">받침 기둥·4분의 1 원 받침</text>
 <text x="760.0" y="76.0" class="t" font-size="14" text-anchor="start">오른쪽에서 본 모습(왼쪽이 뒤판, 오른쪽이 앞)</text>
 <path d="M860.00,679.80 L860.00,101.80 L839.60,101.80 L839.60,679.80 L860.00,679.80Z" fill="#e8d3b0" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a7b4f" stroke-width="1.0" stroke-linejoin="round"/>
 <path d="M1074.20,690.00 L1074.20,662.80 L747.80,662.80 L747.80,690.00 L1074.20,690.00Z" fill="#cdb18a" fill-opacity="1.0" fill-rule="evenodd" stroke="#9a7b4f" stroke-width="1.0" stroke-linejoin="round"/>

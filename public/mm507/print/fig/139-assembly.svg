@@ -421,7 +421,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <text x="320.0" y="404.5" class="t" font-size="14" text-anchor="end">랙 바퀴(틀 세로 홈 속)</text>
 <circle cx="681.0" cy="535.0" r="2.2" fill="#475569"/>
 <polyline points="681.0,535.0 1026.0,340.0" class="lead"/>
-<text x="1030.0" y="344.5" class="t" font-size="14" text-anchor="start">랙 뒤층 안내 홈</text>
+<text x="1030.0" y="344.5" class="t" font-size="14" text-anchor="start">랙 뒤쪽 층의 안내 홈</text>
 <circle cx="660.0" cy="556.0" r="2.2" fill="#475569"/>
 <polyline points="660.0,556.0 1026.0,670.0" class="lead"/>
 <text x="1030.0" y="674.5" class="t" font-size="14" text-anchor="start">홈 바퀴(피니언 뒤, 점선 원)</text>

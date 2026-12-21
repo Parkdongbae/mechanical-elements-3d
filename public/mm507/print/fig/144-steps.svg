@@ -1526,7 +1526,7 @@ text{font-family:sans-serif;fill:#1f2937;paint-order:stroke;stroke:#ffffff;strok
 <rect x="528.0" y="821.7009345794393" width="79.2" height="24" fill="#eef1f5" stroke="#94a3b8" stroke-width="0.8"/>
 <text x="567.6" y="857.7" text-anchor="middle" font-size="9" fill="#334155">고정 핀 막대</text>
 <text x="474" y="881.7" font-size="12.5" fill="#16202e">30 mm 꼬치를 뒤에서 O6 로 넣고 뒤 고리를 끼운 뒤 막대 묶음의 고정 핀을</text>
-<text x="474" y="896.7" font-size="12.5" fill="#16202e">꼬치에 끼워요.</text>
+<text x="474" y="896.7" font-size="12.5" fill="#16202e">꼬치에 끼워요. 묶음은 기울기 55도로 펴 둬요.</text>
 <rect x="12" y="925.7009345794393" width="440" height="383.85046728971963" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
 <circle cx="30" cy="942.7009345794393" r="11" fill="#2563eb"/><text x="30" y="947.2009345794393" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">5</text>
 <clipPath id="stc4"><rect x="12" y="925.7009345794393" width="440" height="339.85046728971963"/></clipPath><g clip-path="url(#stc4)">
