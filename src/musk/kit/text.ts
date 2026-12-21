@@ -10,20 +10,71 @@ export function css(color: number): string {
   return `#${color.toString(16).padStart(6, '0')}`;
 }
 
-/** 한글은 글자 단위로, 영문·숫자는 낱말 단위로 줄바꿈 */
+/** 글자 단위 줄바꿈(한글은 글자마다, 영문·숫자는 낱말마다) — 줄 수의 기준 */
+function wrapByChar(g: CanvasRenderingContext2D, para: string, maxW: number): string[] {
+  const out: string[] = [];
+  const tokens = para.match(/[A-Za-z0-9.,%·:/()'"!?~\-+]+\s*|\s+|./gu) ?? [];
+  let line = '';
+  for (const tk of tokens) {
+    const test = line + tk;
+    if (g.measureText(test).width > maxW && line.trim()) {
+      out.push(line.trimEnd());
+      line = tk.trimStart();
+    } else line = test;
+  }
+  out.push(line.trimEnd());
+  return out;
+}
+
+/** 띄어쓰기 단위 줄바꿈. 줄이 fill 비율보다 덜 찼는데 다음 낱말이 넘치면 그 낱말만 글자 단위로 자른다 */
+function wrapByWord(g: CanvasRenderingContext2D, para: string, maxW: number, fill: number): string[] {
+  const out: string[] = [];
+  let line = '';
+  for (const word of para.split(/\s+/).filter(Boolean)) {
+    const test = line ? `${line} ${word}` : word;
+    if (g.measureText(test).width <= maxW) {
+      line = test;
+      continue;
+    }
+    if (line && g.measureText(line).width >= maxW * fill && g.measureText(word).width <= maxW) {
+      out.push(line);
+      line = word;
+      continue;
+    }
+    // 낱말 가운데서 자른다(줄이 많이 비거나 낱말이 한 줄보다 길 때)
+    let cur = line ? `${line} ` : '';
+    for (const ch of Array.from(word)) {
+      if (g.measureText(cur + ch).width > maxW && cur.trim()) {
+        out.push(cur.trimEnd());
+        cur = ch;
+      } else cur += ch;
+    }
+    line = cur;
+  }
+  out.push(line);
+  return out;
+}
+
+/**
+ * 줄바꿈. 되도록 띄어쓰기 자리에서 끊는다(한글 낱말 가운데서 끊기지 않게).
+ * 줄 수가 글자 단위 줄바꿈보다 늘어나면 칸을 넘칠 수 있으므로, 줄 수가 늘지 않는 범위에서만
+ * 낱말 단위를 쓴다(늘어나면 덜 찬 줄에서만 낱말 가운데를 자르는 쪽으로 물러난다).
+ */
 export function wrapText(g: CanvasRenderingContext2D, text: string, maxW: number): string[] {
   const out: string[] = [];
   for (const para of text.split('\n')) {
-    const tokens = para.match(/[A-Za-z0-9.,%·:/()'"!?~\-+]+\s*|\s+|./gu) ?? [];
-    let line = '';
-    for (const tk of tokens) {
-      const test = line + tk;
-      if (g.measureText(test).width > maxW && line.trim()) {
-        out.push(line.trimEnd());
-        line = tk.trimStart();
-      } else line = test;
+    const base = wrapByChar(g, para, maxW);
+    let best = base;
+    if (base.length > 1) {
+      for (const fill of [0, 0.5, 0.7, 0.85]) {
+        const cand = wrapByWord(g, para, maxW, fill);
+        if (cand.length <= base.length) {
+          best = cand;
+          break;
+        }
+      }
     }
-    out.push(line.trimEnd());
+    out.push(...best);
   }
   return out;
 }
