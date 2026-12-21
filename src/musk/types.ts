@@ -1,4 +1,4 @@
-// 박물관 공통 인터페이스(일론 머스크 박물관·정주영 박물관) — 관 작업자는 이 파일의 형만 보고 관을 만든다(docs/musk-kit-guide.md).
+// 박물관 공통 인터페이스(일론 머스크 박물관·정주영 박물관·이병철·이건희 박물관) — 관 작업자는 이 파일의 형만 보고 관을 만든다(docs/musk-kit-guide.md).
 // 좌표 단위: 1 = 1 m. 바닥은 y = 0, 방 평면 좌표 [x, z].
 
 import type * as THREE from 'three';
@@ -11,8 +11,10 @@ import type { ProgressStore } from './progress';
 export type MuskHallId = 'tesla' | 'spacex' | 'starlink' | 'optimus' | 'neuralink' | 'boring' | 'energy';
 /** 정주영 박물관의 관 */
 export type ChungHallId = 'build' | 'ship' | 'car' | 'steel' | 'robot' | 'more';
+/** 이병철·이건희 박물관의 관(build·ship 은 정주영 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
+export type LeeHallId = 'life' | 'chip' | 'phone' | 'screen' | 'parts' | 'build' | 'ship';
 
-export type HallId = 'lobby' | MuskHallId | ChungHallId;
+export type HallId = 'lobby' | MuskHallId | ChungHallId | LeeHallId;
 
 /** 박물관 HUD 글(박물관마다 다른 것만) */
 export interface MuseumUiText {
@@ -27,8 +29,8 @@ export interface MuseumUiText {
  * 환경 모드 저장 키(musk-theme-v1)는 모든 박물관이 함께 쓴다.
  */
 export interface MuseumDef {
-  /** 라우트 앞머리(#/musk, #/chung), HUD 의 data-museum */
-  id: 'musk' | 'chung';
+  /** 라우트 앞머리(#/musk, #/chung, #/lee), HUD 의 data-museum */
+  id: 'musk' | 'chung' | 'lee';
   /** 「일론 머스크 박물관」 */
   title: string;
   /** 관 목록(로비 문·수첩·홈 카드) */

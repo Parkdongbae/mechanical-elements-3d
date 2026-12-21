@@ -1,11 +1,12 @@
-// 홈 화면 「기업인 박물관」 구역 — 「요즘 기계 150」 바로 위. 카드 두 장을 나란히(넓은 화면 2열, 좁은 화면 1열):
-// 정주영 박물관, 일론 머스크 박물관 순. 카드는 507 카드(home-mm)와 같은 모양.
+// 홈 화면 「기업인 박물관」 구역 — 「요즘 기계 150」 바로 위. 카드 세 장(넓은 화면 3열, 가운데 너비 2열 + 아래 한 장, 좁은 화면 1열):
+// 정주영 박물관, 이병철·이건희 박물관, 일론 머스크 박물관 순. 카드는 507 카드(home-mm)와 같은 모양.
 // 머스크 카드 그림 3칸은 실제 관 촬영 그림(public/musk/thumb/*.webp, 480×360 — scripts/musk-thumbs.mjs 로 다시 찍는다).
 
 import { museumStats } from './progress';
 import { HALLS, LOBBY_COLOR } from './registry';
 import { ICON } from '../ui/icons';
 import { chungHomeCard } from '../chung/homeCard';
+import { leeHomeCard } from '../lee/homeCard';
 
 const hex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
 
@@ -46,9 +47,9 @@ export function museumsHomeSection(): string {
           <header class="home-group-head">
             <h2>기업인 박물관</h2>
             <p>걸어 다니며 산업과 기술을 체험하는 3D 박물관</p>
-            <span class="home-group-count">2곳</span>
+            <span class="home-group-count">3곳</span>
           </header>
-          <div class="home-museums">${chungHomeCard()}${muskHomeCard()}
+          <div class="home-museums">${chungHomeCard()}${leeHomeCard()}${muskHomeCard()}
           </div>
         </section>`;
 }
