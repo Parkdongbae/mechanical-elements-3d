@@ -1,0 +1,130 @@
+{
+ "no": 131,
+ "steps": [
+  {
+   "img": "steps/131/step-01.webp",
+   "text": "꼬치를 표대로 잘라요. 45 mm 2개, 15 mm 2개, 40 mm 1개예요. 자른 끝은 사포로 매끈하게 다듬어요. 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/131/step-02.webp",
+   "text": "받침틀(굵은 기둥과 가는 기둥, 양옆에 작은 턱이 선 판)을 기둥이 앞으로 오게 뒤판에 대요. F2, P2 에 45 mm 꼬치를 앞에서 받침틀 너머 뒤판까지 꽂아 뒤로 1 mm 나오게 해요. G11, O11 에는 15 mm 꼬치를 받침틀 앞면과 같은 높이가 될 때까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(원판 굴대·팔 굴대 한 몸, 꼬치 구멍 넷 + 맞춤 구멍 하나 + 랙 들림 턱 둘)",
+     "n": 1,
+     "icon": "steps/131/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 2,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/131/step-03.webp",
+   "text": "크랭크 원판의 가운데 구멍을 위쪽 굵은 기둥에 끼워 끝까지 밀어요. 핀(원판에 선 굵은 기둥)이 앞으로 와요. 원판이 가볍게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크 원판 + 핀(손잡이 구멍) 한 몸",
+     "n": 1,
+     "icon": "steps/131/part-disc.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/131/step-04.webp",
+   "text": "롤러 둘을 넓은 턱이 뒤로 가게 F2, P2 꼬치에 하나씩 끼워 받침틀까지 밀어요. 손가락으로 돌려 잘 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "롤러(굴림통, 뒤에 넓은 턱)",
+     "n": 2,
+     "icon": "steps/131/part-roller.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/131/step-05.webp",
+   "text": "원판을 돌려 핀을 맨 위로 보내요. 팔의 구멍을 아래쪽 가는 기둥에, 긴 홈을 핀에 맞춰 씌워 뒤로 밀어요. 팔이 곧게 서요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 팔 + 이 부채꼴(이 11개) 한 몸",
+     "n": 1,
+     "icon": "steps/131/part-arm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/131/step-06.webp",
+   "text": "랙(가운데에 혀가 위로 솟은 톱니 막대)을 이가 위로, 혀가 있는 면이 앞으로 오게 들어요. 긴 홈 둘을 두 롤러에 맞추고, 랙의 이를 부채꼴의 이 사이에, 혀를 부채꼴 앞면의 얕은 홈에 맞춰 뒤로 밀어요. 랙을 롤러에 얹은 채로 밀어요. 위로 들면 받침틀 양옆의 턱에 걸려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "랙(이 10개 + 긴 홈 둘 + 맞춤 구멍 난 혀)",
+     "n": 1,
+     "icon": "steps/131/part-rack.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/131/step-07.webp",
+   "text": "40 mm 꼬치로 이가 바르게 물렸는지 봐요. 팔이 곧게 선 채로 꼬치를 랙 혀의 작은 구멍에 꽂아 그 뒤 부채꼴 가운데 살의 구멍을 지나 받침틀까지 밀어요. 끝까지 들어가면 바르게 물린 거예요. 안 들어가면 원판을 조금씩 돌려 보고, 그래도 안 되면 팔을 앞으로 빼서 이 하나만큼 옮겨 다시 물려요. 확인했으면 꼬치를 뽑아 둬요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/131/step-08.webp",
+   "text": "다리(브이 모양 판)를 F2, P2 꼬치와 가는 기둥 끝에 함께 끼워 밀고, F2, P2 꼬치 끝에 얇은 고리를 1개씩 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "다리(롤러 꼬치 둘과 팔 굴대 끝을 이어요)",
+     "n": 1,
+     "icon": "steps/131/part-bridge.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/131/step-09.webp",
+   "text": "뽑아 둔 40 mm 꼬치를 핀 끝의 작은 구멍에 바닥까지 꽂아 손잡이로 써요. 손잡이 끝 15 mm 쪽을 잡고 시계 반대 방향으로 천천히 돌려요. 랙이 오른쪽으로 천천히 갔다가 왼쪽으로 빨리 돌아와요. 반대로도 돌려 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  }
+ ]
+}
