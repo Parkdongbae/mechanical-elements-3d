@@ -1,0 +1,132 @@
+{
+ "no": 116,
+ "steps": [
+  {
+   "img": "steps/116/step-01.webp",
+   "text": "꼬치를 표대로 잘라요(45 mm 2개, 35 mm 2개). K8 구멍에 45 mm 꼬치를 앞에서 꽂아 뒤로 2 mm 나오게 하고, D8·R8 구멍에 35 mm 꼬치를 뒤로 1 mm 나오게 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 2,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/116/step-02.webp",
+   "text": "출력 몸통을 컵이 뒤판 쪽으로 오게 K8 꼬치에 끼워 뒤판까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "출력 몸통(컵 + 뒤 래칫 + 관 + 앞 육각)",
+     "n": 1,
+     "icon": "steps/116/part-output.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/116/step-03.webp",
+   "text": "브레이크 판을 휘는 팔 두 개가 위(출력 몸통 쪽)를 보게 들고, 양쪽 둥근 혹의 구멍을 D8·R8 꼬치에 끼워 뒤판까지 밀어요. 팔 끝의 혹이 컵 테두리의 비스듬한 모서리를 타고 저절로 벌어져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "브레이크 판(휘는 팔 둘)",
+     "n": 1,
+     "icon": "steps/116/part-brake.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/116/step-04.webp",
+   "text": "얇은 피니언을 휘는 팔이 있는 면이 뒤판 쪽으로 오게 출력 몸통의 관에 끼우고, 살짝 돌리면서 끝까지 밀어요. 폴 끝은 래칫 끝의 비스듬한 면을 타고 저절로 들려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 피니언(얇은 것, 폴 한 몸)",
+     "n": 1,
+     "icon": "steps/116/part-pinion-back.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/116/step-05.webp",
+   "text": "틀을 손잡이 구멍이 오른쪽에 오게 들고, 양쪽 막대의 긴 구멍을 D8·R8 꼬치에 끼워 뒤판 쪽으로 밀어요. 아랫랙이 얇은 피니언에 물리지 않으면 피니언을 조금 돌려 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "틀(아랫랙 + 윗랙 + 막대 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/116/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/116/step-06.webp",
+   "text": "두꺼운 피니언을 휘는 팔이 있는 면이 앞으로 오게 관에 끼우고, 윗랙에 물리도록 조금 돌려 맞추며 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 피니언(두꺼운 것, 폴 한 몸)",
+     "n": 1,
+     "icon": "steps/116/part-pinion-front.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/116/step-07.webp",
+   "text": "앞 부품을 래칫이 뒤로 오게 들고, 가운데 육각 구멍을 관 끝의 육각에 맞춰 밀어요. 이번에도 앞 폴 끝이 비스듬한 면을 타고 저절로 들려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 부품(앞 래칫 + 바늘 판)",
+     "n": 1,
+     "icon": "steps/116/part-front.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/116/step-08.webp",
+   "text": "K8·D8·R8 꼬치 끝에 얇은 고리를 1개씩 끼워요. 고리와 부품 사이에는 종이 한두 장 두께의 틈을 남겨요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/116/step-09.webp",
+   "text": "45 mm 손잡이 꼬치를 틀 오른쪽 막대의 구멍에 끝까지 꽂아요. 손잡이를 잡고 틀을 좌우로 밀고 당기면 바늘이 늘 시계 방향으로 돌아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  }
+ ]
+}
