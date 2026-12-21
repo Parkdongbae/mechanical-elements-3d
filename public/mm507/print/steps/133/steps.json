@@ -1,0 +1,125 @@
+{
+ "no": 133,
+ "steps": [
+  {
+   "img": "steps/133/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 35 mm 1개, 40 mm 2개, 20 mm 2개예요. 자른 끝은 사포로 매끈하게 다듬어요. 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/133/step-02.webp",
+   "text": "받침틀(판에 굴대 둘, 멈춤 턱, 기둥 둘이 한 몸으로 선 틀)의 구멍을 J1, N7, E15, O15 에 맞춰 뒤판에 붙여요. 위쪽 두 귀 구멍(E15, O15)에 20 mm 꼬치를 앞에서 꽂아 뒤로 2 mm 나오게 하고, 앞 끝에 얇은 고리를 하나씩 끼워요. N7 굴대 속에는 40 mm 꼬치를 꽂아 뒤로 2 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(판 + 부채꼴 굴대 + 피니언 굴대 + 멈춤 턱 + 마름모 기둥 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/133/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/133/step-03.webp",
+   "text": "누름판의 홈 둘을 두 기둥 위 끝에 맞춰 끼우고 아래로 밀어 내려요. 홈이 기둥의 마름모 머리를 뒤에서 감싸서 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "누름판(홈 둘 + 핀 한 몸)",
+     "n": 1,
+     "icon": "steps/133/part-platen.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/133/step-04.webp",
+   "text": "부채꼴을 J1 굴대에 끼워 맨 뒤까지 밀어요. 그다음 부채꼴을 손으로 돌려 크랭크 핀이 가장 높이(누름판 핀 쪽으로) 오게 잡고 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "부채꼴(이 17개, 굴대 구멍, 크랭크 핀·맞춤 구멍 한 몸)",
+     "n": 1,
+     "icon": "steps/133/part-sector.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/133/step-05.webp",
+   "text": "연결봉 양 끝의 큰 구멍을 부채꼴의 크랭크 핀 머리와 누름판의 핀 머리에 앞에서 씌워요(누름판을 조금 올려 맞춰요). 연결봉을 시계 반대 방향으로 살짝 돌리면 두 핀이 홈을 따라 작은 구멍으로 들어가 앉아요. 핀 머리가 연결봉을 앞에서 붙잡아요. 그다음 부채꼴을 천천히 내리면 누름판이 따라 내려와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결봉(양 끝 열쇠구멍)",
+     "n": 1,
+     "icon": "steps/133/part-rod.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/133/step-06.webp",
+   "text": "손잡이 꼬치(40 mm)를 손 크랭크 팔 끝의 구멍에 꿰어요. 팔 뒷면을 책상에 대고 꼬치를 끝까지 눌러 꼬치 끝이 팔 뒷면과 같게 해요. 피니언·팔의 가운데 구멍을 N7 꼬치에 씌우고 피니언 이를 부채꼴 이에 맞물리며 굴대 끝까지 밀어요. 손잡이를 천천히 돌려 팔의 작은 맞춤 구멍이 부채꼴 테두리의 맞춤 구멍 바로 위에 오게 하고, 35 mm 꼬치를 두 구멍에 꿰어 받침틀 판에 닿게 꽂아요. 어느 자리에서도 두 구멍이 안 맞으면 피니언 이가 한 칸 어긋난 거예요. 피니언·팔을 빼서 이 하나만큼 돌려 다시 물려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피니언(이 10개)과 손 크랭크 팔(손잡이 구멍·맞춤 구멍) 한 몸",
+     "n": 1,
+     "icon": "steps/133/part-pinion.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/133/step-07.webp",
+   "text": "맞춤 꼬치를 뽑아 부채꼴 앞의 작은 구멍으로 J1 굴대 속에 꽂아 뒤로 2 mm 나오게 해요. 두 굴대 꼬치 앞 끝에 얇은 고리를 하나씩 끼워요. 고리가 부채꼴과 피니언·팔이 앞으로 빠지지 않게 막아요. 손잡이 꼬치 끝 15 mm 쯤을 잡고 크랭크를 천천히 돌려요. 팔이 멈춤 턱에 닿으면 반대로 돌려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  }
+ ]
+}
