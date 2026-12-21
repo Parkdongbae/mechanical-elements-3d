@@ -12,7 +12,7 @@ export const LEE_HALLS: HallEntry[] = [
   { id: 'phone', name: '휴대전화관', short: '휴대전화관', color: 0x19b7a8, color2: 0x9ff0e6, blurb: '전화가 기지국을 따라 이어지는 길', mini: (c) => miniBarPhone(c), stations: 16, load: () => import('./halls/phone') },
   { id: 'screen', name: '화면·가전관', short: '화면·가전관', color: 0x4f7dff, color2: 0xff5a6e, blurb: '전자빔 한 줄에서 스스로 빛나는 화면까지', mini: (c) => miniBwTv(c), stations: 13, load: () => import('./halls/screen') },
   { id: 'parts', name: '전기·부품관', short: '전기·부품관', color: 0xc87533, color2: 0xf0b27a, blurb: '작은 콘덴서와 전지가 일하는 법', mini: (c) => miniCapacitor(c), stations: 12, load: () => import('./halls/parts') },
-  { id: 'build', name: '건설관', short: '건설관', color: 0x9aa8b6, color2: 0xd8dfe6, blurb: '하늘로 오르는 건물과 긴 다리', mini: (c) => miniTower(c), stations: 0, load: () => import('./halls/build') },
+  { id: 'build', name: '건설관', short: '건설관', color: 0x9aa8b6, color2: 0xd8dfe6, blurb: '하늘로 오르는 건물과 긴 다리', mini: (c) => miniTower(c), stations: 12, load: () => import('./halls/build') },
   { id: 'ship', name: '조선관', short: '조선관', color: 0x1f78a8, color2: 0xf07c2a, blurb: '차가운 가스를 싣는 배와 바다 위 공장', mini: (c) => miniLngShip(c), stations: 12, load: () => import('./halls/ship') }
 ];
 
