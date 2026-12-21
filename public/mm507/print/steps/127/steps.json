@@ -1,0 +1,123 @@
+{
+ "no": 127,
+ "steps": [
+  {
+   "img": "steps/127/step-01.webp",
+   "text": "꼬치를 표대로 잘라요. 45 mm 4개, 50 mm 2개예요. 자른 끝은 사포로 매끈하게 다듬어요. 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/127/step-02.webp",
+   "text": "H5, N5, H13, N13 구멍에 45 mm 꼬치를 앞에서 꽂아 뒤로 2 mm 나오게 해요(앞으로 37 mm). 랙을 곧게 안내하는 꼬치예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 4,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/127/step-03.webp",
+   "text": "받침틀(가운데에 굴대가 서 있고 아래에 앞이 뚫린 통 둘이 달린 판)을 네 꼬치에 끼워 뒤판까지 밀어요. 아래 끝이 바닥판에 닿아요. 굴대는 K9 자리에 와요. K9 에는 꼬치를 꽂지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(고정 굴대 + 꼬치 구멍 넷 + 멈춤 턱 둘 + 펌프 통 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/127/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/127/step-04.webp",
+   "text": "롤러 네 개를 네 꼬치에 하나씩 끼워 받침틀까지 밀어요. 손가락으로 돌려 잘 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "롤러(굴림통)",
+     "n": 4,
+     "icon": "steps/127/part-roller.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/127/step-05.webp",
+   "text": "피니언 가운데 구멍을 굴대에 끼워 끝까지 밀어요. 손잡이 막대를 가로로 눕히고, 막대 위의 작은 맞춤 구멍 둘에 50 mm 꼬치를 하나씩 꽂아 받침틀에 닿게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피니언(이 18개) + 손잡이 막대(맞춤 구멍 둘) + 손잡이 기둥 둘(한 몸), 가운데 굴대 구멍",
+     "n": 1,
+     "icon": "steps/127/part-pinion.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/127/step-06.webp",
+   "text": "두 랙의 가운데 작은 구멍을 맞춤 꼬치에 끼우면서 긴 홈을 롤러에 씌워 뒤로 밀어요. 랙이 꼬치에 걸려 안 들어가면 손잡이 막대가 가로인지 봐요. 피스톤이 통 안에 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른쪽 랙(이 13개 + 긴 홈 둘 + 가운데 맞춤 구멍 + 피스톤)",
+     "n": 1,
+     "icon": "steps/127/part-rack-r.webp"
+    },
+    {
+     "kind": "print",
+     "label": "왼쪽 랙(오른쪽 랙의 거울, 피스톤 포함)",
+     "n": 1,
+     "icon": "steps/127/part-rack-l.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/127/step-07.webp",
+   "text": "맞춤 꼬치 둘을 앞으로 뽑아, 손잡이 막대 양 끝의 둥근 기둥 구멍에 하나씩 끝까지 꽂아요. 이제 이 꼬치가 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 2,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/127/step-08.webp",
+   "text": "다리(H 모양 판)를 네 꼬치에 앞에서 끼워 밀고, 네 꼬치 끝에 얇은 고리를 1개씩 끼워요. 다리가 롤러와 랙, 피니언이 앞으로 빠지지 않게 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "다리(꼬치 구멍 넷, H 모양)",
+     "n": 1,
+     "icon": "steps/127/part-bridge.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 4,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/127/step-09.webp",
+   "text": "꼬치 끝 15 mm 쪽을 두 손으로 하나씩 잡고 한 손잡이를 올리고 다른 손잡이를 내려 보세요. 올린 쪽 랙은 올라가고 반대쪽 랙은 내려가요. 막대가 멈춤 턱에 닿으면 반대로 흔들어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
