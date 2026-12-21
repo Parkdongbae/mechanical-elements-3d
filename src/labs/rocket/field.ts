@@ -4,12 +4,13 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { K } from './data';
 import type { TrajPoint } from './types';
 
 const D2R = Math.PI / 180;
 export const PIVOT_H = 0.12; // 발사관이 꺾이는 빨간 이음쇠 높이 m
 export const TUBE_L = 0.3; // 발사관 길이 m
-const TUBE_R = 0.0105; // 발사관 반지름 m(몸통 안쪽보다 조금 가늘게)
+const TUBE_R = (K.d / 2 - 0.08) / 100; // 발사관 반지름 m(26 mm 파이프, 몸통 안쪽 이면지보다 조금 가늘게)
 
 /** 구멍 뚫린 다리 무늬(검정 + 투명 구멍) */
 function legTexture(): THREE.CanvasTexture {

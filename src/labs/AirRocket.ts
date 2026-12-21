@@ -11,8 +11,8 @@ import type { CameraView, EnvSnapshot } from '../scene/SceneSetup';
 import { readJson, writeJson } from '../modes/dom';
 import { LabLabels, worldAnchor, type LabelSpec } from './common/labels';
 import {
-  DEFAULT_DESIGN, DEFAULT_LAUNCH, DIAG_TEXT, FIN_MAT_NAME, FIN_SHAPE_NAME, FIT_NAME, FIT_TEST, NOSE_NAME, NOSE_RANGE,
-  PART_NAME, PRESETS, PRESSURE_NAME, STAGES, TASKS, type Preset
+  DEFAULT_DESIGN, DEFAULT_LAUNCH, DIAG_TEXT, FIN_MAT_NAME, K, FIN_SHAPE_NAME, FIT_NAME, FIT_TEST, NOSE_NAME, NOSE_RANGE,
+  PART_NAME, PRESETS, PRESSURE_NAME, STAGES, TASK_LIGHT_G, TASK_LIGHT_M, TASK_M85, TASKS, type Preset
 } from './rocket/data';
 import { aeroGeo, aeroParts, angleSweep, diagnose, fixDesign, pinned, simulate, statics, verdictLabel, whirl, type AeroGeo, type AeroKey, type AeroResult } from './rocket/physics';
 import { ForceViz, Tunnel, TS, type ForcePartView } from './rocket/tunnel';
@@ -23,7 +23,7 @@ import { SweepGraph } from './rocket/graph';
 import type { Design, Fit, FlightResult, Launch, Statics, TrajPoint } from './rocket/types';
 
 const D2R = Math.PI / 180;
-const K_R = 1.1; // 몸통 반지름 cm
+const K_R = K.d / 2; // 몸통 반지름 cm
 const DS = 0.06; // 작업대에서 로켓 크기(1 cm → 0.06)
 const FS = 0.01; // 운동장에서 로켓 크기(실제 크기, m)
 const TABLE_Y = 0.8;
@@ -179,7 +179,7 @@ export class AirRocket implements AppMode {
     // 뽁 시험: 느슨할 때 몸통과 발사관 틈으로 새는 바람 자국(작은 흰 고리 셋)
     this.puffMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0, depthWrite: false, depthTest: false });
     this.puffs = new THREE.Group();
-    const pg = new THREE.TorusGeometry(0.09, 0.012, 6, 24);
+    const pg = new THREE.TorusGeometry(K_R * 0.06 * 1.25, 0.012, 6, 24); // 몸통보다 조금 큰 고리
     for (let i = 0; i < 3; i++) {
       const pm = new THREE.Mesh(pg, this.puffMat);
       this.puffs.add(pm);
@@ -789,7 +789,7 @@ export class AirRocket implements AppMode {
         tilt = Math.sin((cyc - 3.6) * 6) * Math.exp(-(cyc - 3.6) * 2.5) * 2 * D2R;
       }
       // 받침 끝(몸통 밑)을 축으로 기울인다
-      const pivotY = AXIS_Y - (1.1 + 0.02) * DS;
+      const pivotY = AXIS_Y - (K_R + 0.02) * DS;
       finger.position.set(fx, TABLE_Y, 0);
       finger.scale.y = (pivotY - TABLE_Y) / 0.5;
       const c = Math.cos(tilt);
@@ -875,7 +875,7 @@ export class AirRocket implements AppMode {
     if (sl) {
       const p = sl.geometry.attributes.position as THREE.BufferAttribute;
       p.setXYZ(0, 0, y + 0.9, 0);
-      p.setXYZ(1, root.position.x, y + 1.1 * DS, root.position.z);
+      p.setXYZ(1, root.position.x, y + K_R * DS, root.position.z);
       p.needsUpdate = true;
     }
   }
@@ -1111,8 +1111,8 @@ export class AirRocket implements AppMode {
     if (s.verdict === 'good' && this.sawUnstable) pass.push('stable');
     // 거리 과제는 보통 세기(계산은 중 압력)·바람 없음일 때만(세게 밟기·뒷바람으로 쉽게 넘기지 않게)
     const fair = l.pressure === 'mid' && l.wind === 0;
-    if (!r.fail && fair && r.range > 85) pass.push('m85');
-    if (!r.fail && fair && Math.round(s.mass * 10) / 10 <= 12 && r.range > 90) pass.push('light90');
+    if (!r.fail && fair && r.range > TASK_M85) pass.push('m85');
+    if (!r.fail && fair && Math.round(s.mass * 10) / 10 <= TASK_LIGHT_G && r.range > TASK_LIGHT_M) pass.push('light90');
     const sb = this.sweepBest;
     if (!r.fail && Math.abs(l.wind + 4) < 0.01 && sb && Math.abs(sb.wind + 4) < 0.01 && sb.key === this.designKey(d) && sb.angle === l.angle && sb.pressure === l.pressure) pass.push('wind4');
     let changed = false;
