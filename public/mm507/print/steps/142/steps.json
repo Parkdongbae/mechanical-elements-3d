@@ -1,0 +1,137 @@
+{
+ "no": 142,
+ "steps": [
+  {
+   "img": "steps/142/step-01.webp",
+   "text": "무대를 똑바로 세워요. 지름 5 mm 꼬치를 표대로 잘라요(15 mm 5개, 30 mm 1개). 끝은 사포로 매끈하게 다듬어요. 15 mm 꼬치 5개를 뒤판 구멍 G2, O2, K13, O10, N15 에 앞쪽에서 꼭 끼우고 뒤끝을 뒤판 뒷면과 나란히 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/142/step-02.webp",
+   "text": "받침의 구멍 다섯 개를 그 꼬치에 맞추어 뒤판에 꼭 눌러 붙여요. 가운데 굴대(끝에 이 8개 피니언), 왼쪽 위 손잡이 바퀴 굴대, 아래 양쪽 안내 홈이 앞을 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(가운데 굴대 + 고정 피니언(이 8개, 앞쪽에는 이 하나만) + 손잡이 바퀴 굴대 + 안내 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/142/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/142/step-03.webp",
+   "text": "유성 굴대(굵은 원기둥)를 원판 앞면의 구멍에 끝까지 꼭 눌러 끼워요. 굴대 옆의 납작한 면을 구멍의 납작한 쪽에 맞춰야 들어가요. 원판의 가운데 구멍을 피니언 위로 넘겨 가운데 굴대에 끼워요. 유성 굴대가 위(12시)에 오게 돌려 두어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "유성 굴대(지름 11, 길이 18.4 원기둥, 한쪽이 조금 납작)",
+     "n": 1,
+     "icon": "steps/142/part-axle.webp"
+    },
+    {
+     "kind": "print",
+     "label": "원판(테에 이 31개 + 유성 굴대 구멍)",
+     "n": 1,
+     "icon": "steps/142/part-disk.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/142/step-04.webp",
+   "text": "손잡이 바퀴를 왼쪽 위 굴대에 끼워 원판 테의 이와 맞물려요. 손잡이 기둥이 바깥(왼쪽 위)을 보게 해요. 굴대 끝에 얇은 고리(2 mm)를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 바퀴(이 31개 + 손잡이 기둥, 한 몸)",
+     "n": 1,
+     "icon": "steps/142/part-wheel.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/142/step-05.webp",
+   "text": "안내 막대를 핀이 앞을 보게 하고, 양 끝 미끄럼 발이 안내 홈의 턱 위(빈 창)에 오도록 앞에서 넣어요. 그리고 아래로 밀어 내려 발을 턱 뒤로 넣어요. 막대가 홈을 따라 부드럽게 오르내리는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "안내 막대(양 끝 미끄럼 발 + 가운데 핀)",
+     "n": 1,
+     "icon": "steps/142/part-bar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/142/step-06.webp",
+   "text": "유성 굴대가 12시에 있는지 다시 봐요. 유성 기어를 크랭크 핀이 앞을 보고 위(12시)를 향하게 들고 유성 굴대에 끼워 피니언과 맞물려요. 피니언 앞쪽에는 이가 하나(위쪽)만 있고, 유성 기어 앞쪽에는 이 사이가 둘만 열려 있어요. 그 열린 이 사이에 피니언의 이가 들어가야만 끝까지 들어가요. 끝까지 안 들어가고 2~3 mm 떠 있으면 빼서 한 칸 돌려 다시 끼워요. 끝까지 들어가면 큰 막이 고리를 가운데 굴대 끝에 끼워 유성 기어가 빠지지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "유성 기어(이 16개 + 크랭크 핀, 앞쪽에는 이 사이 둘만 열림, 한 몸)",
+     "n": 1,
+     "icon": "steps/142/part-planet.webp"
+    },
+    {
+     "kind": "print",
+     "label": "가운데 막이 고리(보통 고리보다 큰 것)",
+     "n": 1,
+     "icon": "steps/142/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/142/step-07.webp",
+   "text": "연결 막대의 한 눈을 크랭크 핀에, 다른 눈을 안내 막대 핀에 끼우고 두 핀 끝에 얇은 고리를 하나씩 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결 막대(눈 둘)",
+     "n": 1,
+     "icon": "steps/142/part-rod.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/142/step-08.webp",
+   "text": "30 mm 꼬치를 손잡이 기둥 끝 구멍 바닥까지 꽂아요. 손잡이를 천천히 돌려 봐요. 첫 바퀴에는 막대가 36 mm 쯤, 다음 바퀴에는 26 mm 쯤 오르내려요. 두 바퀴마다 같은 움직임이 되풀이돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  }
+ ]
+}
