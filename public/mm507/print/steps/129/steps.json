@@ -1,0 +1,149 @@
+{
+ "no": 129,
+ "steps": [
+  {
+   "img": "steps/129/step-01.webp",
+   "text": "꼬치를 잘라요. 45 mm 1개, 20 mm 2개, 15 mm 3개예요. 자른 끝은 사포로 다듬어요. 무대는 세워 둬요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/129/step-02.webp",
+   "text": "받침의 발(넓은 판)을 뒤판 앞면에 대고, 발의 세 구멍을 L12·L15·N14 구멍에 맞춰요. 굴대는 왼쪽을 보게 해요. 15 mm 꼬치 세 개를 뒤에서 L12·L15·N14 구멍에 꽂아 발까지 꼭 끼워요(뒤로 2 mm 남게).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(뒤판에 대는 발 + 옆판 + 지름 10 mm 굴대, 한 몸)",
+     "n": 1,
+     "icon": "steps/129/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 3,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/129/step-03.webp",
+   "text": "끈 한쪽 끝에서 1 cm 쯤 되는 곳에 매듭을 두 번 겹쳐 지어요. 통의 오른쪽 끝(가운데가 볼록한 쪽) 뒤 턱의 작은 구멍에 다른 끝을 넣어 작은 통 쪽으로 빼요. 매듭이 뒤 턱에 닿을 때까지 당겨요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "두 통(가운데 돋을 + 뒤 턱 + 작은 통 + 가운데 턱 + 큰 통 + 손잡이 판, 한 몸)",
+     "n": 1,
+     "icon": "steps/129/part-barrel.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 면실) 85 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/129/step-04.webp",
+   "text": "통을 손잡이 판이 왼쪽에 오게 앞에 들고, 줄이 통 위를 뒤에서 내 쪽으로 넘어가게 작은 통에 4바퀴 감아요. 뒤 턱 쪽부터 왼쪽으로 한 줄씩 나란히 감아요. 다 감은 줄은 작은 통의 앞(내 쪽)에서 아래로 늘어뜨려요. 뒤에서 내려오면 반대로 감은 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈: 작은 통에 감기",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/129/step-05.webp",
+   "text": "통의 오른쪽 구멍을 받침 굴대에 끼워 가운데 돋을이 받침 옆판에 닿을 때까지 밀어요. 20 mm 꼬치를 손잡이 판 가운데 구멍에 넣어 굴대 끝 구멍에 꼭 끼우고(밖으로 7 mm 쯤 남게), 꼬치 끝에 얇은 고리(2 mm)를 끼워 손잡이 판과 종이 몇 장 두께만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/129/step-06.webp",
+   "text": "도르래 틀의 두 옆판 사이에 100원 동전 5개를 세워 넣어요. 늘어진 줄을 동전 위에 걸쳐 놓고, 바퀴를 옆판 사이에 넣어 줄이 바퀴 홈 밑으로 지나게 해요. 20 mm 꼬치를 옆판 구멍과 바퀴에 꿰어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "움직도르래 틀(옆판 둘 + 동전 칸, 한 몸)",
+     "n": 1,
+     "icon": "steps/129/part-block.webp"
+    },
+    {
+     "kind": "print",
+     "label": "움직도르래 바퀴(둘레에 줄 홈)",
+     "n": 1,
+     "icon": "steps/129/part-sheave.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전(추)",
+     "n": 5,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/129/step-07.webp",
+   "text": "줄의 남은 끝을 큰 통의 뒤(뒤판 쪽)로 올려, 통 위를 뒤에서 내 쪽으로 넘어가게 큰 통에 1.5바퀴 감아요(가운데 턱 쪽에서 손잡이 판 쪽으로). 끝을 손잡이 판 안쪽의 깔때기 구멍에 넣어 바깥면으로 빼요. 틀 밑에 100원 동전 한 개를 받쳐 놓고, 통이 돌지 않게 손잡이 판을 잡은 채 줄을 팽팽히 당겨 바깥면에서 매듭을 두 번 겹쳐 지어요. 받친 동전은 빼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈: 큰 통에 감고 매기",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/129/step-08.webp",
+   "text": "45 mm 꼬치(손잡이)를 손잡이 판 끝 구멍에 왼쪽에서 꽂아, 구멍 바닥에 닿을 때까지(8 mm) 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/129/step-09.webp",
+   "text": "손잡이가 위에 있을 때 내 쪽으로 오게(손잡이 판의 화살표 방향) 천천히 돌려요. 한 바퀴에 도르래가 약 24 mm(구멍 두 칸 반쯤) 올라가요. 2.5바퀴까지만 돌려요(약 59 mm). 손을 놓으면 그 자리에 멈추거나, 천천히 내려가기 시작해 점점 빨라져요. 내려가면 손잡이를 잡아 멈춰요. 거꾸로 돌려 내리되, 틀이 바닥에 닿으면 더 돌리지 않아요(줄이 느슨해져 통에서 흘러내려요).",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

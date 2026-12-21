@@ -1,0 +1,144 @@
+{
+ "no": 119,
+ "steps": [
+  {
+   "img": "steps/119/step-01.webp",
+   "text": "꼬치를 표대로 잘라(35 mm 2개, 25 mm 3개, 20 mm 1개, 30 mm 1개) 무대를 세우고, 뒤판 뒤에서 K15·K3 구멍에 35 mm 꼬치를, B15·T3 구멍에 25 mm 꼬치를 꼭 끼워요. 꼬치 뒤끝은 뒤판 뒷면에서 2 mm 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 2,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/119/step-02.webp",
+   "text": "랙 바퀴 2개를 랙의 두 굴대(왼쪽 위, 오른쪽 아래)에 끼워요. 랙을 이가 앞을 보게 들고 위아래 꼬치 사이에 넣어 뒤판에 대요. 랙 가운데 창이 K 줄에 오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "랙 바퀴(지름 15)",
+     "n": 2,
+     "icon": "steps/119/part-rack-roller.webp"
+    },
+    {
+     "kind": "print",
+     "label": "타원 무한 랙(이 34개 + 안내 홈 + 랙 판 + 바퀴 굴대 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/119/part-rack.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/119/step-03.webp",
+   "text": "레일 하나를 덮개가 앞을 보게 들고 B15·K15 꼬치에 끼워 뒤판까지 밀어요. 위 바퀴가 레일 홈 속에 들어가요. 다른 레일은 위아래를 뒤집어 K3·T3 꼬치에 끼워요. 랙을 좌우로 밀어 보면 바퀴가 레일 홈 속을 굴러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "레일(바퀴가 구르는 홈, 위·아래 같은 부품)",
+     "n": 2,
+     "icon": "steps/119/part-rail.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/119/step-04.webp",
+   "text": "20 mm 꼬치를 피니언 뒤쪽에서 가운데 구멍에 꼭 끼워요. 구멍 끝까지 밀면 피니언 뒷면 밖으로 4 mm 남아요. 남은 꼬치에 홈 바퀴를 끼워 꼬치 끝과 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "홈 바퀴(지름 12.4)",
+     "n": 1,
+     "icon": "steps/119/part-groove-roller.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/119/step-05.webp",
+   "text": "피니언을 굴대가 앞을 보게 들고, 홈 바퀴를 랙 아래쪽 홈 한가운데에 넣어요. 피니언 이가 랙 아래 변의 이와 맞물리게 살살 돌리며 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피니언(이 8개) + 앞 굴대 + D 꼴 끝(한 몸)",
+     "n": 1,
+     "icon": "steps/119/part-pinion.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/119/step-06.webp",
+   "text": "홈 막대의 세로 홈을 피니언 굴대에 꿰고, 위아래 구멍을 K15·K3 꼬치에 끼워 레일 앞면 가까이까지 밀어요. 홈 막대 앞면이 꼬치 끝과 맞아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 막대(세로 홈)",
+     "n": 1,
+     "icon": "steps/119/part-slotbar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/119/step-07.webp",
+   "text": "손잡이 팔 끝 구멍에 30 mm 꼬치를 꿰어 꼬치 뒤끝을 팔 뒷면과 맞춰요. 그다음 팔 가운데 D 꼴 구멍을 굴대 끝 D 꼴에 맞춰 끼워 끝까지 밀어요. 손잡이는 위를 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 팔(D 꼴 구멍 통 + 가로 꼬치 구멍)",
+     "n": 1,
+     "icon": "steps/119/part-arm.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/119/step-08.webp",
+   "text": "남은 25 mm 꼬치를 팔 가운데 통 옆 구멍에 꽂아 굴대 끝을 가로질러 반대쪽까지 밀어요. 꼬치 두 끝이 통 안에 숨으면 돼요. 이제 팔이 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/119/step-09.webp",
+   "text": "손잡이를 잡고 천천히 돌려요. 피니언이 아래 변 이를 물고 돌면 랙이 옆으로 가고, 랙 끝에서 피니언이 둥근 끝을 돌아 위 변으로 올라가면 랙이 거꾸로 와요. 피니언 축이 오르내리니 손잡이를 쥔 손도 원을 그리며 위아래로 48 mm 더 오르내려요. 손잡이는 가장 낮을 때 바닥판 위 23 mm, 가장 높을 때 뒤판 위 끝보다 4 mm 아래까지 가요. 손가락으로 손잡이 끝을 쥐고 손목을 따라 움직여요. 거꾸로 돌려도 똑같이 움직여요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
