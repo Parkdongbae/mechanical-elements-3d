@@ -1,0 +1,110 @@
+{
+ "no": 123,
+ "steps": [
+  {
+   "img": "steps/123/step-01.webp",
+   "text": "꼬치를 표대로 잘라요. 20 mm 2개, 50 mm 1개예요. 자른 끝은 사포로 매끈하게 다듬어요. 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/123/step-02.webp",
+   "text": "H10 과 N6 구멍에 20 mm 꼬치를 앞에서 꽂아 뒤로 2 mm 나오게 해요. 받침틀을 붙잡는 꼬치예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/123/step-03.webp",
+   "text": "받침틀(굴대 셋이 서 있는 판)을 두 꼬치에 끼워 뒤판까지 밀어요. 가운데 굴대가 K8 자리에 와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(굴대 셋 한 몸 + 꼬치 구멍 둘)",
+     "n": 1,
+     "icon": "steps/123/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/123/step-04.webp",
+   "text": "가운데 기어를 가운데 굴대에 끼워 끝까지 밀어요. 앞면의 둥근 돌기(걸림쇠)가 왼쪽 위(10시 반쯤)를 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "가운데 기어(이 20개) + 걸림쇠 돌기(한 몸)",
+     "n": 1,
+     "icon": "steps/123/part-center.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/123/step-05.webp",
+   "text": "부채꼴 둘을 위와 아래 굴대에 끼워요. 둘 다 이 난 쪽이 위를 보게 하고, 뒤의 평기어가 가운데 기어와 맞물리게 살살 돌려 가며 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "이 부채꼴(이 12개) + 목 + 평기어(이 20개) 한 몸",
+     "n": 2,
+     "icon": "steps/123/part-sector.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/123/step-06.webp",
+   "text": "랙을 넓은 안내 띠가 앞으로, 손잡이 구멍이 오른쪽으로 오게 들어요. 랙 가운데를 K8 앞에 대고 뒤로 밀면 아래 부채꼴의 이와 맞물려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "이중 랙(양쪽 이 12개씩) + 앞면 안내 띠 + 멈춤쇠 둘 + 손잡이 구멍",
+     "n": 1,
+     "icon": "steps/123/part-rack.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/123/step-07.webp",
+   "text": "앞틀의 두 구멍을 위·아래 부채꼴 굴대 끝에 끼워 끝까지 밀어요. 랙의 안내 띠가 두 안내 막대 사이로 지나가요. 랙과 부채꼴이 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞틀(안내 막대 둘 + 다리 둘, 굴대 끝 구멍 둘)",
+     "n": 1,
+     "icon": "steps/123/part-front.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/123/step-08.webp",
+   "text": "랙 오른쪽 끝의 손잡이 구멍에 50 mm 꼬치를 끝까지 꽂아요. 손잡이 꼬치 끝 15 mm 쪽을 손가락으로 잡아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/123/step-09.webp",
+   "text": "손잡이로 랙을 오른쪽 끝까지 밀고, 다시 왼쪽 끝까지 당겨요. 가운데 기어가 반시계 방향으로만 계속 돌아요. 끝에서는 꼭 멈출 때까지 민 다음 방향을 바꿔요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
