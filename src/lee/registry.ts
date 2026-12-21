@@ -8,12 +8,12 @@ import { miniBarPhone, miniBwTv, miniCapacitor, miniLngShip, miniMemChip, miniNo
 
 export const LEE_HALLS: HallEntry[] = [
   { id: 'life', name: '생활 산업관', short: '생활 산업관', color: 0xd9b26a, color2: 0xf4f1ea, blurb: '국수·설탕·옷감에서 바이오 의약품까지', mini: (c) => miniNoodles(c), stations: 0, load: () => import('./halls/life') },
-  { id: 'chip', name: '반도체관', short: '반도체관', color: 0xf5cf3a, color2: 0xf5f7fa, blurb: '웨이퍼에서 메모리 칩까지, 쌓는 메모리', mini: (c) => miniMemChip(c), stations: 0, load: () => import('./halls/chip') },
-  { id: 'phone', name: '휴대전화관', short: '휴대전화관', color: 0x19b7a8, color2: 0x9ff0e6, blurb: '첫 휴대전화에서 접히는 전화까지', mini: (c) => miniBarPhone(c), stations: 0, load: () => import('./halls/phone') },
-  { id: 'screen', name: '화면·가전관', short: '화면·가전관', color: 0x4f7dff, color2: 0xff5a6e, blurb: '흑백 텔레비전에서 스스로 빛나는 화면까지', mini: (c) => miniBwTv(c), stations: 0, load: () => import('./halls/screen') },
-  { id: 'parts', name: '전기·부품관', short: '전기·부품관', color: 0xc87533, color2: 0xf0b27a, blurb: '쌓는 콘덴서·카메라 부품·전지', mini: (c) => miniCapacitor(c), stations: 0, load: () => import('./halls/parts') },
-  { id: 'build', name: '건설관', short: '건설관', color: 0x9aa8b6, color2: 0xd8dfe6, blurb: '초고층 건물과 긴 다리', mini: (c) => miniTower(c), stations: 0, load: () => import('./halls/build') },
-  { id: 'ship', name: '조선관', short: '조선관', color: 0x1f78a8, color2: 0xf07c2a, blurb: '조선소와 액화 천연가스 운반선, 바다 위 공장', mini: (c) => miniLngShip(c), stations: 0, load: () => import('./halls/ship') }
+  { id: 'chip', name: '반도체관', short: '반도체관', color: 0xf5cf3a, color2: 0xf5f7fa, blurb: '모래에서 메모리 칩까지 만들어 봐요', mini: (c) => miniMemChip(c), stations: 16, load: () => import('./halls/chip') },
+  { id: 'phone', name: '휴대전화관', short: '휴대전화관', color: 0x19b7a8, color2: 0x9ff0e6, blurb: '전화가 기지국을 따라 이어지는 길', mini: (c) => miniBarPhone(c), stations: 0, load: () => import('./halls/phone') },
+  { id: 'screen', name: '화면·가전관', short: '화면·가전관', color: 0x4f7dff, color2: 0xff5a6e, blurb: '전자빔 한 줄에서 스스로 빛나는 화면까지', mini: (c) => miniBwTv(c), stations: 0, load: () => import('./halls/screen') },
+  { id: 'parts', name: '전기·부품관', short: '전기·부품관', color: 0xc87533, color2: 0xf0b27a, blurb: '작은 콘덴서와 전지가 일하는 법', mini: (c) => miniCapacitor(c), stations: 0, load: () => import('./halls/parts') },
+  { id: 'build', name: '건설관', short: '건설관', color: 0x9aa8b6, color2: 0xd8dfe6, blurb: '하늘로 오르는 건물과 긴 다리', mini: (c) => miniTower(c), stations: 0, load: () => import('./halls/build') },
+  { id: 'ship', name: '조선관', short: '조선관', color: 0x1f78a8, color2: 0xf07c2a, blurb: '차가운 가스를 싣는 배와 바다 위 공장', mini: (c) => miniLngShip(c), stations: 0, load: () => import('./halls/ship') }
 ];
 
 export function getLeeHall(id: string): HallEntry | undefined {
