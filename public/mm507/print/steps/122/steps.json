@@ -1,0 +1,176 @@
+{
+ "no": 122,
+ "steps": [
+  {
+   "img": "steps/122/step-01.webp",
+   "text": "꼬치를 표대로 잘라요(50 mm 1개, 45 mm 1개, 30 mm 1개, 25 mm 1개, 끝은 사포로). 받침틀을 뒤판에 대고 Q11 구멍 자리에 맞춘 뒤, 45 mm 꼬치를 앞에서 받침틀 오른쪽 기둥 구멍으로 꽂아 뒤판 뒤로 2 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(굴대 둘·기둥 한 몸)",
+     "n": 1,
+     "icon": "steps/122/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/122/step-02.webp",
+   "text": "작은 기어를 아래 굴대에, 큰 기어를 위 굴대에 끼워요. 두 기어 앞면의 세모 표시가 서로 마주 보게 맞물리고, 두 핀 기둥은 모두 위(살짝 왼쪽)를 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "작은 기어(이 25개, 핀 기둥 한 몸)",
+     "n": 1,
+     "icon": "steps/122/part-gear-small.webp"
+    },
+    {
+     "kind": "print",
+     "label": "큰 기어(이 30개, 핀 기둥 한 몸)",
+     "n": 1,
+     "icon": "steps/122/part-gear-big.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/122/step-03.webp",
+   "text": "30 mm 꼬치를 받침틀 왼쪽 기둥 구멍으로 A11 에 꽂아 뒤로 2 mm 나오게 하고, 누름판의 육각 홈을 그 기둥에 맞춰 끝까지 밀어 넣어요. 누름판 두 끝이 두 기어 왼쪽 가장자리를 덮어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "누름판(두 기어 앞을 막음)",
+     "n": 1,
+     "icon": "steps/122/part-retainer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/122/step-04.webp",
+   "text": "뜬 지레를 핀 둘이 앞을 보게 들고, 가운데 통이 받침틀 가운데 등뼈 위에 오게 얹어요. 그대로 손으로 잡고 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뜬 지레(앞으로 선 핀 둘 한 몸)",
+     "n": 1,
+     "icon": "steps/122/part-lever.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/122/step-05.webp",
+   "text": "안내틀의 네모 구멍을 받침틀 오른쪽 기둥 위의 네모 돌기에 맞춰 끝까지 눌러 끼워요. 지레 가운데 통이 안내틀 홈 속에 보여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "안내틀(굴림통이 구르는 홈)",
+     "n": 1,
+     "icon": "steps/122/part-rail.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/122/step-06.webp",
+   "text": "굴림통을 가로 막대의 핀에 끼운 뒤, 핀을 안내틀 홈으로 넣어 지레 가운데 구멍까지 꽂아요. 막대 오른쪽 긴 홈은 Q11 꼬치에 걸고 끝에 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "굴림통",
+     "n": 1,
+     "icon": "steps/122/part-roller.webp"
+    },
+    {
+     "kind": "print",
+     "label": "가로 막대(가운데 핀 한 몸 + 긴 홈)",
+     "n": 1,
+     "icon": "steps/122/part-bar.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/122/step-07.webp",
+   "text": "짧은 연결 막대를 작은 구멍의 넓은 쪽이 뒤로 가게 들고, 작은 구멍을 작은 기어 핀 기둥에, 큰 구멍을 지레 아래 핀에 끼워요. 25 mm 꼬치를 작은 구멍으로 핀 기둥에 끝까지 꽂고, 고리를 막대에 닿게 민 뒤 종이 한 장만큼 떼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "짧은 연결 막대(61 mm)",
+     "n": 1,
+     "icon": "steps/122/part-rod-short.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/122/step-08.webp",
+   "text": "긴 연결 막대도 같은 방향으로 큰 기어 핀 기둥과 지레 위 핀에 끼워요. 50 mm 꼬치(손잡이)를 작은 구멍으로 핀 기둥에 끝까지 꽂고, 고리를 막대에 닿게 민 뒤 종이 한 장만큼 떼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "긴 연결 막대(72 mm)",
+     "n": 1,
+     "icon": "steps/122/part-rod-long.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/122/step-09.webp",
+   "text": "손잡이 꼬치 끝 15 mm 쪽을 잡고 반시계로 천천히 돌려요. 가로 막대가 크게 갔다가 점점 작게, 다시 크게 왔다 갔다 해요. 큰 기어 5바퀴마다 되풀이돼요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
