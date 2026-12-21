@@ -1,0 +1,116 @@
+{
+ "no": 134,
+ "steps": [
+  {
+   "img": "steps/134/step-01.webp",
+   "text": "꼬치를 잘라요. 35 mm 1개, 15 mm 2개예요. 자른 끝은 사포로 다듬어요. 끈은 40 cm 로 잘라요. 무대는 세워 둬요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/134/step-02.webp",
+   "text": "받침의 넓은 판을 뒤판 앞면에 대고, 판의 두 구멍을 H6·N2 구멍에 맞춰요. 굴대(판에서 앞으로 튀어나온 둥근 기둥)와 멈춤 턱 둘(굴대 아래 작은 네모 기둥)은 앞을 보게 해요. 15 mm 꼬치 두 개를 뒤에서 H6·N2 구멍에 꽂아 판까지 꼭 끼워요(뒤로 2 mm 남게).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(뒤판에 대는 넓은 판 + 지름 10 mm 굴대 + 고리를 끼우는 가는 끝 + 멈춤 턱 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/134/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/134/step-03.webp",
+   "text": "미끄럼 막대를 바닥판 위에 놓아요. 끈 걸이 기둥이 위로 서고, 막대의 긴 홈이 바닥 J1 과 바닥 L1 구멍 위에 오게 해요. 안내 다리의 두 핀을 위에서 긴 홈에 넣어 바닥 J1·바닥 L1 구멍에 끝까지 꼭 꽂아요. 덮개가 막대 위에 종이 몇 장 두께만큼 떠 있어야 막대가 부드럽게 미끄러져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "미끄럼 막대(긴 막대 + 양 끝 끈 걸이 기둥 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/134/part-slider.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안내 다리(핀 둘 + 덮개, 한 몸)",
+     "n": 1,
+     "icon": "steps/134/part-guide.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/134/step-04.webp",
+   "text": "드럼의 가운데 구멍을 받침 굴대에 끼워 끝까지 밀어요. 손잡이 구멍이 위로 오게 해요. 굴대 끝의 가는 끝이 드럼 앞의 작은 구멍으로 나오면, 얇은 고리(2 mm)를 끼워 드럼 앞면과 종이 몇 장 두께만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "드럼(손잡이 판 + 통 + 뒤 턱 + 돋음, 한 몸)",
+     "n": 1,
+     "icon": "steps/134/part-drum.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/134/step-05.webp",
+   "text": "끈 한쪽 끝을 왼쪽 기둥의 좁은 틈(직각으로 꺾인 가는 틈)에 뒤에서 앞으로 끼우고, 기둥 뒤로 나온 끝에 매듭을 두 번 겹쳐 지어요. 끈을 위가 열린 홈에 눌러 넣어 드럼 쪽으로 빼요. 막대를 가운데에 두고 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 면실) 40 cm: 왼쪽 기둥 틈과 매듭",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/134/step-06.webp",
+   "text": "끈을 드럼 맨 아래에서 시작해 오른쪽으로 올라가 위·왼쪽을 지나 다시 맨 아래로 오게 한 바퀴 감아요(감은 끈이 손잡이 쪽으로 조금 비껴 두 가닥이 겹치지 않게). 오른쪽 기둥의 홈에 끈을 눌러 넣고, 끝을 손가락으로 살짝 당겨 처지지 않게 한 채 좁은 틈에 꾹 눌러 끼워요. 남는 끝은 1 cm 만 남기고 잘라요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈: 드럼에 한 바퀴 감고 오른쪽 기둥 틈에 끼움",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/134/step-07.webp",
+   "text": "35 mm 꼬치(손잡이)를 드럼 손잡이 판의 구멍에 앞에서 꽂아, 구멍 바닥에 닿을 때까지(8 mm) 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/134/step-08.webp",
+   "text": "손잡이를 천천히 돌려요. 막대 기둥이 멈춤 턱에 닿으면 멈추고 반대로 돌려요. 막대를 한쪽 끝에 대고 막대 자리를 표시한 뒤 손잡이를 꼭 한 바퀴 돌려 자로 재 봐요(약 80 mm). 끈이 처져 드럼이 헛돌면 오른쪽 기둥 틈에서 끈을 빼 다시 살짝 당겨 끼워요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
