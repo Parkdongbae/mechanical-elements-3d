@@ -1,0 +1,161 @@
+{
+ "no": 144,
+ "steps": [
+  {
+   "img": "steps/144/step-01.webp",
+   "text": "꼬치를 잘라요. 30 mm 1개(고정 핀), 15 mm 5개(다리 고정). 자른 끝은 사포로 다듬어요. 고리는 2 mm 짜리 2개를 써요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/144/step-02.webp",
+   "text": "책상 위에서 만들어요(뒤판에 걸기 전이에요). 뒤 막대 다섯 개를 핀이 위로 오게 놓아요. 왼쪽부터 짧은 것, 긴 것, 긴 것, 고정 핀 막대(가운데 핀에 구멍), 짧은 것이에요. 짧은 막대는 긴 핀(꼭지)이 가운데 줄 끝에 오게 놓아요. 그림처럼 아주 길게 편 모양(막대가 가로에서 20도쯤 기운 모양)으로 늘어놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 짧은 막대(긴 핀 하나 + 보통 핀 하나)",
+     "n": 2,
+     "icon": "steps/144/part-back-short.webp"
+    },
+    {
+     "kind": "print",
+     "label": "뒤 긴 막대(핀 셋이 한 몸, 둘째·셋째 칸)",
+     "n": 2,
+     "icon": "steps/144/part-back-long.webp"
+    },
+    {
+     "kind": "print",
+     "label": "고정 핀 막대(가운데 굵은 핀에 꼬치 구멍)",
+     "n": 1,
+     "icon": "steps/144/part-back-fixed.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/144/step-03.webp",
+   "text": "앞 막대 다섯 개(짧은 것 둘, 긴 것 둘, 가운데 구멍이 큰 앞 고정 핀 막대 하나)를 왼쪽부터 하나씩 위에서 내려 핀에 끼워요. 핀 끝의 귀(납작한 날개 둘)가 구멍의 긴 홈과 나란할 때만 들어가요. 막대를 하나 끼울 때마다 이미 끼운 막대가 함께 움직이니 길게 편 모양을 손으로 잡고 끼워요. 마지막 앞 짧은 막대는 핀 둘에 한꺼번에 들어가요. 다 끼우면 막대를 오므려 마름모 모양으로 접어요. 그러면 귀가 홈과 어긋나서 앞 막대가 핀에서 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 짧은 막대(긴 홈이 난 구멍 둘)",
+     "n": 2,
+     "icon": "steps/144/part-front-short.webp"
+    },
+    {
+     "kind": "print",
+     "label": "앞 긴 막대(긴 홈이 난 구멍 셋)",
+     "n": 2,
+     "icon": "steps/144/part-front-long.webp"
+    },
+    {
+     "kind": "print",
+     "label": "앞 고정 핀 막대(가운데 구멍이 큰 것)",
+     "n": 1,
+     "icon": "steps/144/part-front-fixed.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/144/step-04.webp",
+   "text": "30 mm 꼬치를 뒤판 뒤에서 O6 구멍으로 밀어 넣고 앞에서 2 mm 고리 하나를 뒤판까지 끼워요(뒤 고리). 접은 막대 묶음의 고정 핀(가운데에 구멍이 있는 굵은 핀)을 이 꼬치에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2.0,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/144/step-05.webp",
+   "text": "왼쪽 막대의 눈(구멍 고리)을 왼쪽 끝 가운데 핀에 끼워요. 막대를 위로 비스듬히(왼쪽 위로 75도쯤) 세워야 귀와 홈이 맞아 들어가요. 끼운 뒤 막대를 왼쪽 수평으로 눕혀요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 막대(출력, 3배로 움직임, 멈춤 턱이 한 몸)",
+     "n": 1,
+     "icon": "steps/144/part-rod-left.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/144/step-06.webp",
+   "text": "오른쪽 막대의 눈을 오른쪽 끝 가운데 핀(꼭지가 길게 솟은 핀)에 끼워요. 막대를 오른쪽 아래로 75도쯤 기울여야 들어가요. 끼운 뒤 막대를 오른쪽 수평으로 올려요. 그때 막대 묶음은 가장 편 모양으로 두어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른쪽 막대(입력, 손잡이 판이 한 몸)",
+     "n": 1,
+     "icon": "steps/144/part-rod-right.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/144/step-07.webp",
+   "text": "왼쪽 다리를 왼쪽에서 왼쪽 막대 끝에 꿰어 밀어 넣어요(왼쪽 막대가 다리의 터널 속으로 들어가요). 막대의 멈춤 턱은 다리 오른쪽에 남아요. 15 mm 꼬치 두 개를 뒤판 뒤에서 B5·B7 구멍으로 다리 속 끝까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 다리(지붕 있는 터널 + 홈 길)",
+     "n": 1,
+     "icon": "steps/144/part-guide-left.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/144/step-08.webp",
+   "text": "오른쪽 다리를 앞에서 오른쪽 막대 위에 덮어요. 오른쪽 끝 핀의 긴 꼭지가 다리 앞 홈 판의 긴 홈에 들어가게 맞춰요. 손잡이 판은 다리 오른쪽, 다리 발(오른쪽으로 내민 곳)은 손잡이 판 위쪽 옆에 와요. 15 mm 꼬치 세 개를 뒤에서 T5·T7·U7 구멍으로 다리 속 끝까지 밀어요. 고정 핀 꼬치 앞 끝에 2 mm 고리를 끼워요(꼬치가 고리 앞으로 5 mm 쯤 나와요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른쪽 다리(바닥 없는 터널 + 앞 홈 판)",
+     "n": 1,
+     "icon": "steps/144/part-guide-right.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 3,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2.0,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/144/step-09.webp",
+   "text": "손잡이 판 가운데를 손가락으로 밀고 당겨 봐요. 오른쪽 막대가 13.2 mm 가면 왼쪽 막대는 반대로 39.7 mm 가요. 손잡이 판이 오른쪽 다리에 닿으면 접힌 끝, 왼쪽 막대의 멈춤 턱이 왼쪽 다리에 닿으면 펴진 끝에서 멈춰요. 오른쪽 막대를 붙잡고 왼쪽 막대 끝을 흔들면 접힌 쪽에서 25 mm, 편 쪽에서 14 mm 쯤 흔들려요. 핀 틈이 쌓인 것이에요. 막대 사이와 다리 옆에 손가락을 넣지 않아요. 뻑뻑하면 핀에 연필심 가루를 문질러요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
