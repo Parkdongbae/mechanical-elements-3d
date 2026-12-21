@@ -1,0 +1,189 @@
+{
+ "no": 125,
+ "steps": [
+  {
+   "img": "steps/125/step-01.webp",
+   "text": "무대를 똑바로 세워요. 지름 5 mm 꼬치를 표대로 잘라요(15 mm 4개, 30 mm 1개). 끝은 사포로 매끈하게 다듬어요. 15 mm 꼬치 4개를 뒤판 구멍 B3, H1, L11, I15 에 앞쪽에서 꼭 끼우고 뒤끝을 뒤판 뒷면과 나란히 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/125/step-02.webp",
+   "text": "받침판의 구멍 네 개를 그 꼬치에 맞추어 뒤판에 꼭 눌러 붙여요. 굴대(기어가 도는 기둥) 넷과 세로 홈 기둥 둘이 앞을 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(굴대 넷 · 세로 홈 기둥 둘 · 걸이 돋을, 한 몸)",
+     "n": 1,
+     "icon": "steps/125/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/125/step-03.webp",
+   "text": "첫째 기어(이 18개)를 왼쪽 굴대에, 셋째 기어(이 30개)를 오른쪽 굴대에 끼워요. 두 기어 모두 핀이 왼쪽(9시)을 보게 놓아요. 얇은 고리(2 mm)를 두 굴대 끝에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "첫째 기어(이 18개 + 크랭크 핀, 앞쪽에 이 빠진 곳 셋, 한 몸)",
+     "n": 1,
+     "icon": "steps/125/part-gear18.webp"
+    },
+    {
+     "kind": "print",
+     "label": "셋째 기어(이 30개 + 크랭크 핀, 앞쪽에 이 빠진 곳 다섯, 한 몸)",
+     "n": 1,
+     "icon": "steps/125/part-gear30.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/125/step-04.webp",
+   "text": "둘째 기어(이 24개)를 가운데 굴대에 끼워 양쪽과 맞물려요. 둘째 기어 앞쪽에는 이 사이가 막힌 곳이 넷 있고, 첫째·셋째 기어 앞쪽에는 이가 빠진 곳이 있어요. 막힌 곳이 이 빠진 곳에 들어가야만 끝까지 들어가요. 핀이 왼쪽을 보게 하고 끝까지 눌러지는 자리를 찾아 끼운 뒤, 고리를 끼우고 세 기어를 손으로 한 바퀴 돌려 걸리지 않는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "둘째 기어(이 24개 + 크랭크 핀, 앞쪽에 막힌 이 사이 넷, 한 몸)",
+     "n": 1,
+     "icon": "steps/125/part-gear24.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/125/step-05.webp",
+   "text": "손잡이(기어와 팔이 한 몸)를 첫째 기어 왼쪽 위 굴대에 끼워 맞물려요. 팔은 왼쪽을 보게 해요. 팔 앞면 가운데 홈 속에 나온 굴대 끝에 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이(이 18개 기어 + 통 + 팔, 한 몸)",
+     "n": 1,
+     "icon": "steps/125/part-hgear.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/125/step-06.webp",
+   "text": "세 연결봉의 핀 없는 눈(구멍)을 세 크랭크 핀에 끼워요. 가장 긴 것이 첫째 기어, 나머지 둘은 길이가 거의 같아서 조금 긴 것(둘째 연결봉)이 둘째 기어예요. 핀은 앞쪽을 봐요. 얇은 고리를 세 크랭크 핀 끝에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "첫째 연결봉(가장 긴 것, 끝에 핀)",
+     "n": 1,
+     "icon": "steps/125/part-rod1.webp"
+    },
+    {
+     "kind": "print",
+     "label": "둘째 연결봉(끝에 핀)",
+     "n": 1,
+     "icon": "steps/125/part-rod2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "셋째 연결봉(끝에 핀)",
+     "n": 1,
+     "icon": "steps/125/part-rod3.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/125/step-07.webp",
+   "text": "링크의 큰 눈을 아래쪽 홈 기둥의 홈 앞에 대고, 핀은 앞쪽 위를 보게 놓아요. 출력 막대의 뒤 핀을 위쪽 홈 기둥의 홈에 넣고 둥근 눈이 홈 앞에 오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "링크(짧은 막대, 끝에 핀)",
+     "n": 1,
+     "icon": "steps/125/part-link.webp"
+    },
+    {
+     "kind": "print",
+     "label": "출력 막대(뒤에 핀)",
+     "n": 1,
+     "icon": "steps/125/part-bar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/125/step-08.webp",
+   "text": "아래 지레 가운데의 뒤로 뻗은 핀을 링크 큰 눈을 지나 아래 홈에 넣고, 두 끝 눈을 둘째·셋째 연결봉 핀에 끼워요. 위 지레는 가운데 핀을 막대 눈을 지나 위 홈에 넣고, 왼끝 눈은 첫째 연결봉 핀에, 오른끝 눈은 링크 핀에 끼워요. 얇은 고리 4개를 지레 앞에 나온 핀 끝에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 지레(끝 눈 둘 + 가운데 뒤로 뻗은 핀)",
+     "n": 1,
+     "icon": "steps/125/part-lower.webp"
+    },
+    {
+     "kind": "print",
+     "label": "위 지레(끝 눈 둘 + 가운데 뒤로 뻗은 핀)",
+     "n": 1,
+     "icon": "steps/125/part-upper.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 4,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/125/step-09.webp",
+   "text": "30 mm 꼬치를 손잡이 팔 끝 구멍 바닥까지 꽂아요. 손잡이를 천천히 돌려 봐요. 막대 끝은 가장 낮을 때와 가장 높을 때가 18 mm 차이 나요. 어떤 바퀴에서는 17 mm 쯤 크게, 어떤 바퀴에서는 6 mm 쯤 작게 오르내려요. 20 바퀴를 세어 돌리면 처음 움직임이 다시 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  }
+ ]
+}
