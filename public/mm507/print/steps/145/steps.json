@@ -1,0 +1,158 @@
+{
+ "no": 145,
+ "steps": [
+  {
+   "img": "steps/145/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 55 mm 1개, 25 mm 1개, 20 mm 2개, 15 mm 2개예요. 얇은 고리(2 mm) 3개도 준비해요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/145/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대고, 25 mm 꼬치를 받침판 굴대 관 속으로 넣어 D5 구멍에, 20 mm 꼬치 2개를 N4·Q6 구멍에, 15 mm 꼬치 1개를 O12 구멍에 받침판을 지나 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(플라이휠 굴대 관, 빔 굴대와 귀, 꼬치 구멍 넷, 한 몸)",
+     "n": 1,
+     "icon": "steps/145/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/145/step-03.webp",
+   "text": "플라이휠을 받침판 굴대 관에 끼우고, 굴대 꼬치 끝에 얇은 고리를 끼워 플라이휠 허브에 종이 두 장 두께만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "플라이휠(살 4개, 크랭크 핀과 손잡이 구멍 한 몸)",
+     "n": 1,
+     "icon": "steps/145/part-wheel.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/145/step-04.webp",
+   "text": "빔의 허브 구멍 옆 작은 홈(열쇠 홈)을 빔 굴대 위의 귀(작은 혀)에 맞추려면 빔 팔을 위로 세워야 해요. 그대로 굴대에 끼우고, 팔을 왼쪽으로 내려 눕혀요. 이제 빔은 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "빔(허브 열쇠 홈, 끝 핀과 마개 꼬치 구멍 한 몸)",
+     "n": 1,
+     "icon": "steps/145/part-beam.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/145/step-05.webp",
+   "text": "책상에서 연결봉 끝의 열쇠 홈 구멍을 지레 가운데 핀의 귀(작은 혀)에 맞춰(연결봉을 지레와 직각으로 아래로) 끼우고, 연결봉을 지레 끝(받침대 쪽) 위를 지나 위로 돌려 세워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "지레(크랭크 쪽 고리 받침 돋을, 받침대 쪽 열쇠 홈, 가운데 핀과 귀 한 몸)",
+     "n": 1,
+     "icon": "steps/145/part-lever.webp"
+    },
+    {
+     "kind": "print",
+     "label": "연결봉(아래 열쇠 홈 구멍, 위 고리 받침 돋을)",
+     "n": 1,
+     "icon": "steps/145/part-rod.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/145/step-06.webp",
+   "text": "책상에서 지레 끝의 열쇠 홈 구멍을 받침대 핀의 귀에 맞춰(지레를 받침대와 직각으로) 끼우고 지레를 받침대와 나란히 눕혀요. 플라이휠의 크랭크 핀이 오른쪽을 보게 돌려 놓고, 받침대의 긴 홈 두 개를 안내 꼬치에, 지레 끝 큰 구멍을 크랭크 핀에, 연결봉 위 큰 구멍을 빔 끝 핀에 한꺼번에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침대(긴 홈 둘, 핀과 귀 한 몸)",
+     "n": 1,
+     "icon": "steps/145/part-slider.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/145/step-07.webp",
+   "text": "55 mm 꼬치를 지레 돋을 구멍으로 크랭크 핀 속까지 끝까지 밀어 넣고(손잡이예요) 얇은 고리를 끼워 돋을 위에 종이 두 장 두께만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 1,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/145/step-08.webp",
+   "text": "15 mm 꼬치를 연결봉 위 돋을 구멍으로 빔 끝 핀 속까지 끝까지 밀어 넣고 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/145/step-09.webp",
+   "text": "손잡이 꼬치를 잡고 천천히 돌려요. 한 바퀴에 받침대는 29 mm 를 갔다 오고 빔은 한 번 오르내려요. 받침대와 플라이휠 사이에 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

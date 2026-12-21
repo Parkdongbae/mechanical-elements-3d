@@ -1,0 +1,118 @@
+{
+ "no": 148,
+ "steps": [
+  {
+   "img": "steps/148/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 45 mm 1개, 40 mm 1개, 35 mm 1개, 25 mm 1개예요. 자른 끝은 사포로 매끈하게 다듬어요. 무대는 똑바로 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/148/step-02.webp",
+   "text": "받침틀(판 하나에 굴대 셋, 낮은 턱, 막음 기둥이 한 몸으로 붙은 틀)의 왼쪽 두 굴대 속 구멍을 D6, K6 에 맞춰 뒤판에 붙여요. D6 굴대 속에 45 mm 꼬치를, K6 굴대 속에 25 mm 꼬치를 뒤판까지 꽂아 뒤로 나오게 해요(K6 꼬치 앞 끝은 굴대 속에 숨어요). 오른쪽 레버 굴대는 뒤판 구멍과 맞지 않아요. 그 굴대 속 막힌 구멍에는 35 mm 꼬치를 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(판 + 굴대 셋 + 물림 가리개, 한 몸)",
+     "n": 1,
+     "icon": "steps/148/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/148/step-03.webp",
+   "text": "큰 기어(이 48개, 타원 홈)를 K6 굴대에 씌워 끝까지 밀어요. 큰 기어에는 고리를 끼우지 않아요. 다음에 끼우는 피니언과 레버가 큰 기어를 앞에서 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 기어(이 48개, 타원 홈 리브 둘, 바퀴살 창, 앞이 덮인 굴대 통)",
+     "n": 1,
+     "icon": "steps/148/part-gear.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/148/step-04.webp",
+   "text": "피니언과 손잡이 팔(한 몸)을 D6 굴대에 씌우며 피니언 이를 큰 기어 이와 맞물려요. 이는 어느 자리에 물려도 돼요. 끝까지 밀고 꼬치 앞 끝에 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피니언과 손잡이 팔(이 12개 + 목 + 팔, 한 몸)",
+     "n": 1,
+     "icon": "steps/148/part-pinarm.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/148/step-05.webp",
+   "text": "손잡이 꼬치(40 mm)를 팔 끝 구멍에 앞에서 꿰어, 꼬치 뒤 끝이 팔 뒷면과 똑같아질 때까지 밀어요. 더 밀면 뒤의 큰 기어에 닿아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/148/step-06.webp",
+   "text": "레버의 눈 통을 오른쪽 레버 굴대에 씌우며 핀을 큰 기어 홈 위쪽 자리에 맞춰 눌러 넣어요. 레버 막대는 큰 기어 가운데보다 위로 가요(아래로 돌리면 막음 기둥에 얹혀 안 들어가요). 레버 굴대 꼬치 앞 끝에 얇은 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "굽은 레버(눈 통 + 핀 한 몸)",
+     "n": 1,
+     "icon": "steps/148/part-lever.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/148/step-07.webp",
+   "text": "손잡이 꼬치 끝 15 mm 쯤을 잡고 천천히 돌려 보세요. 큰 기어는 계속 돌고 레버는 왔다 갔다 해요. 맞물리는 이 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

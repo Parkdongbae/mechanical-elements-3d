@@ -55,14 +55,14 @@ PERIOD = 2 * A_ANG + 2 * B_ANG           # 한 주기(피니언 각) 32.99 = 5.2
 STROKE = 2 * (L / 2 + DC)                # 랙 행정 104.5
 
 # ═════════════════ 이 모양(출력용) ═════════════════
-P_ADD, P_DED, P_THICK = 0.9, 1.25, 0.88  # 피니언: 이끝 0.9 모듈(키트 1.0 — 이끝 두께 1.2 mm 넘게), 이뿌리 1.25, 피치원 이 두께 비 0.88(키트 0.96 — 홈 안쪽 벽까지 0.6 mm 파고들어도 이 틈이 남게)
-R_ADD, R_DED, R_THICK = 0.8, 1.45, 0.80  # 랙: 이끝 0.8(키트와 같음), 이뿌리 1.45(키트 1.25), 이 두께 0.80(키트 0.88) — 홈 안쪽 벽까지 0.6 mm 파고들어도 안 닿게
-RA_P = RP + P_ADD * M                    # 9.8
+P_ADD, P_DED, P_THICK = 0.75, 1.25, 0.88  # 피니언: 이끝 0.75 모듈(키트 1.0 — 이끝 두께 1.2 mm 넘게: 이끝 원에서 잰 호 1.45), 이뿌리 1.25, 피치원 이 두께 비 0.88(키트 0.96 — 홈 안쪽 벽까지 0.6 mm 파고들어도 이 틈이 남게)
+R_ADD, R_DED, R_THICK = 0.7, 1.45, 0.80  # 랙: 이끝 0.7(키트 0.8 — 끝 반원 이끝 두께 1.2 mm 넘게: 1.39), 이뿌리 1.45(키트 1.25), 이 두께 0.80(키트 0.88) — 홈 안쪽 벽까지 0.6 mm 파고들어도 안 닿게
+RA_P = RP + P_ADD * M                    # 9.5
 RF_P = RP - P_DED * M                    # 5.5
-RA_R = H + R_ADD * M                     # 랙 이끝 17.6(가운데선에서)
+RA_R = H + R_ADD * M                     # 랙 이끝 17.4(가운데선에서)
 
 # ═════════════════ 안내 홈·홈 바퀴 ═════════════════
-SR = 6.2                                 # 홈 바퀴 반지름(지름 12.4). 안쪽 끝(24 − 6.2 = 17.8)이 랙 이끝(17.6) 밖이라 앞에서 넣을 수 있음
+SR = 6.2                                 # 홈 바퀴 반지름(지름 12.4). 안쪽 끝(24 − 6.2 = 17.8)이 랙 이끝(17.4) 밖이라 앞에서 넣을 수 있음
 G_CL = 0.3                               # 홈 바퀴 ↔ 홈 틈(한쪽, 사포 없이 들어가게)
 G_OUT = RP + SR                          # 홈 바깥 벽: 피치 곡선에서 14.2(바퀴가 바깥 벽에 닿으면 꼭 제 물림)
 G_IN = RP - SR - 2 * G_CL                # 홈 안쪽 벽: 피치 곡선에서 1.2
@@ -105,7 +105,7 @@ RAIL_LOW_T = 4.2                         # 레일 안쪽 벽 두께(피니언 �
 RAIL_END_T = 2.0
 RAIL_OUT = 165.0 - CY                    # 레일 바깥 끝(랙 가운데선에서 65)
 Z_GR = (4.0, 7.4, 8.2)                   # 홈 바퀴: 테 4.0~7.4(홈 바닥 3.0 과 1.0), 앞 허리 ~8.2(피니언 뒷면과 0.3)
-Z_CHAMF = (7.5, 7.9)                     # 홈 안쪽 벽 위 끝을 45도로 넓혀(1.2 → 1.6 = 랙 이끝) 이층을 받침(서포트 없이)
+Z_CHAMF = (7.7, 7.9)                     # 홈 안쪽 벽 위 끝을 45도로 넓혀(1.2 → 1.4 = 랙 이끝) 이층을 받침(서포트 없이)
 SK_STUB = (20, Z_GR[0], Z_GR[0] + 20.0)  # 피니언 가운데 꼬치(홈 바퀴 축, 피니언 구멍에 꼭 낌)
 Z_STUB_TOP = SK_STUB[2]                  # 피니언 가운데 구멍 끝(꼬치를 끝까지 밀면 제자리, 그 위는 뾰족한 지붕)
 JOUR_R = 6.0                             # 앞 굴대 반지름(지름 12, 홈 막대 세로 홈 속을 오르내림)
@@ -1219,8 +1219,8 @@ def tooth_stress():
     b = Z_RT[1] - Z_PIN[0]                                       # 겹친 이 폭 7.0
     r = RF_P + 0.6
     ring = Point(0, 0).buffer(r, 512).exterior
-    seg = pinion_outline().intersection(ring.buffer(0.005))
-    s_p = max(g.length for g in getattr(seg, "geoms", [seg])) / 2   # 이뿌리 쪽 이 두께(어림: 띠 둘레 반)
+    seg = pinion_outline().intersection(ring)
+    s_p = max(g.length for g in getattr(seg, "geoms", [seg]))        # 이뿌리 쪽 이 두께(그 원 위에서 이 하나가 차지하는 호 길이)
     h_p = RP - r
     sig_p = 6 * F * math.cos(PA) * h_p / (b * s_p ** 2)
     p = math.pi * M
@@ -1923,13 +1923,14 @@ def check():
                       ", ".join(f"{k} 지름 {2 * a:.2f}" for k, (a, b) in hr.items()) + f" — 꼬치 지름 {K.SKEWER_D:g}, 랙 바퀴 굴대 {2 * PEG_R:g}. 세로 홈 폭 {2 * slot_r:.2f}(굴대 {2 * JOUR_R:g}, 한쪽 {S_CL:g}), "
                       f"D 꼴 구멍 틈 한쪽 {HEX_CL:g}, 홈 바퀴 ↔ 홈 벽 한쪽 {G_CL:g}, 랙 바퀴 ↔ 레일 홈 벽 한쪽 {RR_CL:g}(사포 없이 들어감)"))
     # 19 이 모양
-    ring = Point(0, 0).buffer(RA_P - 0.05, 256).exterior
-    tp = pinion_outline().intersection(ring.buffer(0.01))
+    # 이끝 원(이끝에서 0.05 안) 위에서 이 하나가 차지하는 호 길이. 원의 시작점이 이 0 가운데라 그 이는 두 조각이 되므로 최대값을 씀
+    ring = Point(0, 0).buffer(RA_P - 0.05, 512).exterior
+    tp = pinion_outline().intersection(ring)
     tip_p2 = max(g.length for g in getattr(tp, "geoms", [tp])) if not tp.is_empty else 0.0
     tip_r = 2 * (R_THICK * math.pi * M / 4 - R_ADD * M * math.tan(PA))
-    ringE = Point(L / 2, 0).buffer(RA_R - 0.05, 256).exterior
-    te = rack_outline().intersection(ringE.buffer(0.01)).intersection(box(L / 2 + 0.5, -40, 80, 40))
-    tip_e = max(g.length for g in getattr(te, "geoms", [te])) if not te.is_empty else 0.0
+    ringE = Point(L / 2, 0).buffer(RA_R - 0.05, 512).exterior
+    te = rack_outline().intersection(ringE).intersection(box(L / 2 + 0.5, -40, 80, 40))
+    tip_e = min(g.length for g in getattr(te, "geoms", [te])) if not te.is_empty else 0.0
     rows.append(K.row("이 모양: 이끝 두께 1.2 mm 이상(피니언·랙 곧은 변·둥근 끝)", min(tip_p2, tip_r, tip_e) >= 1.2,
                       f"피니언 이끝 {tip_p2:.2f} mm(이끝 높이 모듈의 {P_ADD:g}배), 랙 곧은 변 이끝 {tip_r:.2f} mm, 둥근 끝 이끝 {tip_e:.2f} mm. 실제 윤곽으로 잰 이 틈의 반 {half_backlash():.2f} mm"))
     # 20 살 두께

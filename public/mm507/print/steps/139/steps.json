@@ -1,0 +1,143 @@
+{
+ "no": 139,
+ "steps": [
+  {
+   "img": "steps/139/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요(35 mm 1개, 30 mm 1개, 25 mm 2개, 20 mm 1개, 15 mm 3개). 틀 아래 두 굴대(축 노릇을 하는 짧은 기둥)에 틀 바퀴를 하나씩 끼워요. 틀을 바닥판 위에 세워 뒤판에 대고 가운데에 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "직사각형 틀(창 + 랙 바퀴 홈 둘 + 바퀴 굴대 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/139/part-frame.webp"
+    },
+    {
+     "kind": "print",
+     "label": "틀 바퀴(지름 13)",
+     "n": 2,
+     "icon": "steps/139/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/139/step-02.webp",
+   "text": "랙 옆 귀 둘(왼쪽 위·오른쪽 아래)에 15 mm 꼬치를 앞에서 꼭 끼워 앞끝을 귀 앞면과 맞춰요. 꼬치가 뒤로 4.5 mm 나와요. 나온 꼬치에 랙 바퀴를 하나씩 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "랙 바퀴(지름 17)",
+     "n": 2,
+     "icon": "steps/139/part-rack-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/139/step-03.webp",
+   "text": "랙을 이가 앞을 보게 들고, 랙 바퀴 둘을 틀의 세로 홈에 넣으며 틀 앞에 대요. 랙을 위아래로 밀어 보면 바퀴가 홈 속을 굴러요. 랙을 가장 위로 올려 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "내부 랙(안둘레 이 41개 + 안내 홈 + 뒤판 + 귀 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/139/part-rack.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/139/step-04.webp",
+   "text": "15 mm 꼬치 하나를 피니언 뒤쪽에서 가운데 구멍에 꼭 끼워 뒤로 3.5 mm 나오게 하고, 나온 꼬치에 홈 바퀴를 끼워요. 피니언을 굴대가 앞을 보게 들고, 홈 바퀴를 랙 아래쪽 홈 가운데에 넣으며 피니언 이를 랙 아래 줄 이에 맞물려 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "홈 바퀴(지름 12)",
+     "n": 1,
+     "icon": "steps/139/part-groove-roller.webp"
+    },
+    {
+     "kind": "print",
+     "label": "피니언(이 12개) + 굴대 + D 꼴 끝(한 몸)",
+     "n": 1,
+     "icon": "steps/139/part-pinion.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/139/step-05.webp",
+   "text": "받침을 앞에서 대요. 발은 틀 창 아래쪽으로 뒤판까지 들어가고, 가운데 구멍이 피니언 굴대에 꿰이고, 길의 턱이 틀 바퀴 위를 덮어요. 25 mm 꼬치 둘을 길 위에서 G3·O3 바닥 구멍으로 꽂고, 35 mm 꼬치를 발 앞면 구멍으로 꽂아 뒤판 K2 구멍까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(바퀴 길 + 발 + 피니언 굴대 구멍 기둥, 한 몸)",
+     "n": 1,
+     "icon": "steps/139/part-support.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/139/step-06.webp",
+   "text": "손잡이 팔 끝 구멍에 남은 30 mm 꼬치를 꿰어 꼬치 뒤끝을 팔 뒷면과 맞추고, 팔 가운데 D 꼴(둥근 끝을 양쪽에서 깎아 평평하게 한 모양) 구멍을 굴대 끝에 끼워요. 남은 20 mm 꼬치를 팔 가운데 통 옆 구멍에 꽂아 굴대 끝을 가로질러 밀어요. 두 끝이 통 안에 숨으면 팔이 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 팔(D 꼴 구멍 통 + 가로 꼬치 구멍)",
+     "n": 1,
+     "icon": "steps/139/part-arm.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/139/step-07.webp",
+   "text": "손잡이를 잡고 천천히 돌려요. 피니언이 아래 줄 이를 밀면 틀이 옆으로 가고, 랙 끝에서 반원 이를 돌아 위 줄로 넘어가면 랙이 내려오며 틀이 거꾸로 와요. 거꾸로 돌려도 똑같이 움직여요. 틀을 손으로 붙잡은 채 손잡이를 억지로 돌리지는 말아요(이와 홈에 힘이 크게 걸려요).",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
