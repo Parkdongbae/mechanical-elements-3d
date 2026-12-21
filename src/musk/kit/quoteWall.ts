@@ -160,7 +160,9 @@ export function quoteWall(
   bright: boolean,
   QUOTES: MuseumQuote[],
   LOBBY_TEXT: QuoteWallText,
-  quoteColor: (q: MuseumQuote) => number
+  quoteColor: (q: MuseumQuote) => number,
+  /** 칸마다 다른 윗글(말한 사람이 둘인 박물관). 없으면 LOBBY_TEXT.wallKicker */
+  kickerOf?: (q: MuseumQuote) => string
 ): QuoteWall {
   const n = Math.min(angles.length, quotes.length, 8);
   const c = document.createElement('canvas');
@@ -178,7 +180,7 @@ export function quoteWall(
     const q = QUOTES[quotes[i]!]!;
     const cx = (i % 2) * TW;
     const cy = Math.floor(i / 2) * TH;
-    drawSlot(g, cx, cy, q, bright, LOBBY_TEXT, quoteColor(q));
+    drawSlot(g, cx, cy, q, bright, kickerOf ? { ...LOBBY_TEXT, wallKicker: kickerOf(q) } : LOBBY_TEXT, quoteColor(q));
     const a = angles[i]!;
     const yaw = Math.atan2(-Math.cos(a), -Math.sin(a));
     const m = new THREE.Matrix4().compose(new THREE.Vector3(Math.cos(a) * r, Y, Math.sin(a) * r), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw), new THREE.Vector3(1, 1, 1));

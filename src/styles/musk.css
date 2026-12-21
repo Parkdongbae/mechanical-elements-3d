@@ -1844,10 +1844,10 @@
   color: var(--mk-c);
 }
 
-/* ── 홈 「기업인 박물관」 줄: 두 카드 나란히(넓은 화면 2열, 좁은 화면 1열) ── */
+/* ── 홈 「기업인 박물관」 줄: 카드 세 장(넓은 화면 3열, 가운데 너비 2열 + 아래 한 장 넓게, 좁은 화면 1열) ── */
 .home-museums {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -1873,8 +1873,47 @@
   flex: 1 1 100%;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
+  .home-museums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-museums > .home-mm:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
   .home-museums {
     grid-template-columns: minmax(0, 1fr);
   }
+  .home-museums > .home-mm:nth-child(3) {
+    grid-column: auto;
+  }
+}
+
+/* ───────── 이병철·이건희 박물관(같은 HUD·키트, 색만 다르게: data-museum="lee" — 따뜻한 금색) ───────── */
+.mk-hud[data-museum='lee'] {
+  --mk-c: #e0b25a;
+}
+
+/* 세 탭 연표 창: 한 줄에 셋(연표 칸은 조금 좁게), 말 탭마다 그 탭의 말 점만 보인다 */
+.mk-tl-tabs.is-3 {
+  grid-template-columns: 0.72fr 1fr 1fr;
+}
+
+.mk-tl-tabs.is-3 button {
+  gap: 4px;
+  padding: 0 4px;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.mk-tl-tabs.is-3 .mk-tl-tabq {
+  width: 12px;
+}
+
+/* 세 탭 연표 창: 말 탭마다 그 탭의 말 점만 보인다 */
+.mk-q-dots button[hidden] {
+  display: none;
 }

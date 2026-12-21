@@ -1,4 +1,7 @@
-// 로비 「연표」 조작 칸(공용 부품): 두 탭(연표 / ○○가 한 말). 일론 머스크 박물관·정주영 박물관이 함께 쓴다.
+// 로비 「연표」 조작 칸(공용 부품): 두 탭(연표 / ○○가 한 말) 또는 세 탭(연표 / ○○가 한 말 / △△가 한 말).
+// 일론 머스크 박물관·정주영 박물관(두 탭), 이병철·이건희 박물관(세 탭)이 함께 쓴다.
+// 세 탭: text.tabs 에 이름 셋, text.quoteTabs 에 말 탭마다 윗글·소개, content.quoteTab(q) 로 말마다 들어갈 탭(1 또는 2)을 준다.
+//   말 탭에는 그 탭의 말만 점(넘기기)으로 보이고, 번호도 탭 안에서 센다. 넘기기 순서는 박물관 로비 코드가 정한다.
 // 연표 탭 = 사건 카드 + 「무엇이 달랐나」 세 줄(없으면 숨김) + 전해지는 이야기(있을 때) + 함께 알아 둘 것 + 관련 명언 한 줄 + 연도 막대(아래 고정).
 // 명언 탭 = 큰 따옴표 카드(말 + 영어 원문(있을 때) + 언제·어디서) + 이어지는 사건 꼬리표 + 넘기기(아래 고정).
 // 글은 모두 박물관의 lobbyData 에서 TimelineContent 로 넘겨받는다.
@@ -55,7 +58,10 @@ export interface MuseumQuote {
 /** 연표 창 글 */
 export interface TimelineText {
   timelineIntro: string[];
-  tabs: [string, string];
+  /** 탭 이름: [연표, 말] 또는 [연표, 말 1, 말 2] */
+  tabs: string[];
+  /** 말 탭이 둘 이상일 때 탭마다 다른 글(tabs[1] 부터 차례로). 없으면 quoteKicker·quoteIntro·quoteRef 를 쓴다 */
+  quoteTabs?: { kicker: string; intro: string; ref?: string }[];
   diffTitle: string;
   diffSub: string;
   didLabel: string;
@@ -81,6 +87,8 @@ export interface TimelineContent {
   quotes: MuseumQuote[];
   text: TimelineText;
   quoteColor(q: MuseumQuote): number;
+  /** 말이 들어갈 탭 번호(1부터). 없으면 모든 말이 1번 탭 */
+  quoteTab?(q: MuseumQuote): number;
 }
 
 export interface TimelineUIHandlers {
@@ -125,17 +133,25 @@ function navButton(svg: string, label: string, fn: () => void): HTMLButtonElemen
 
 export function buildTimelineUI(body: HTMLElement, content: TimelineContent, h: TimelineUIHandlers): TimelineUI {
   const { timeline: TIMELINE, quotes: QUOTES, text: LOBBY_TEXT, quoteColor } = content;
+  const tabOf = (q: MuseumQuote): number => content.quoteTab?.(q) ?? 1;
+  /** 말 탭 t(1부터)의 글 */
+  const qtText = (t: number): { kicker: string; intro: string; ref: string } => {
+    const o = LOBBY_TEXT.quoteTabs?.[t - 1];
+    return { kicker: o?.kicker ?? LOBBY_TEXT.quoteKicker, intro: o?.intro ?? LOBBY_TEXT.quoteIntro, ref: o?.ref ?? o?.kicker ?? LOBBY_TEXT.quoteRef };
+  };
+  let qt = 1;
   const root = el('div', 'mk-tl');
   body.appendChild(root);
 
   // ── 탭 ──
   const tabs = el('div', 'mk-tl-tabs');
   tabs.setAttribute('role', 'tablist');
+  if (LOBBY_TEXT.tabs.length > 2) tabs.classList.add('is-3');
   const tabBtns = LOBBY_TEXT.tabs.map((label, t) => {
     const b = el('button');
     b.type = 'button';
     b.setAttribute('role', 'tab');
-    if (t === 1) b.innerHTML = `<i class="mk-tl-tabq">${QUOTE_MARK}</i>`;
+    if (t >= 1) b.innerHTML = `<i class="mk-tl-tabq">${QUOTE_MARK}</i>`;
     b.append(document.createTextNode(label));
     b.addEventListener('click', () => h.tab(t));
     tabs.appendChild(b);
@@ -194,6 +210,7 @@ export function buildTimelineUI(body: HTMLElement, content: TimelineContent, h: 
   qrefMark.innerHTML = QUOTE_MARK;
   const qrefTxt = el('span');
   const qrefFoot = el('small', '', `${LOBBY_TEXT.quoteRef} · ${LOBBY_TEXT.quoteRefGo} ›`);
+  const qrefLabel = (q: MuseumQuote): string => `${LOBBY_TEXT.quoteTabs ? qtText(tabOf(q)).ref : LOBBY_TEXT.quoteRef} · ${LOBBY_TEXT.quoteRefGo} ›`;
   qref.append(qrefMark, qrefTxt, qrefFoot);
   p0.appendChild(qref);
   let qrefIdx = -1;
@@ -225,13 +242,15 @@ export function buildTimelineUI(body: HTMLElement, content: TimelineContent, h: 
 
   // ── 명언 탭 ──
   const p1 = el('div', 'mk-tl-pane');
-  p1.appendChild(el('p', 'mk-tl-intro', LOBBY_TEXT.quoteIntro));
+  const qIntro = el('p', 'mk-tl-intro', LOBBY_TEXT.quoteIntro);
+  p1.appendChild(qIntro);
   const fig = el('figure', 'mk-q');
   const mark = el('div', 'mk-q-mark');
   mark.innerHTML = QUOTE_MARK;
   const head = el('div', 'mk-q-head');
   const qNo = el('span', 'mk-q-no');
-  head.append(el('span', 'mk-q-kicker', LOBBY_TEXT.quoteKicker), el('span', 'mk-q-tag', LOBBY_TEXT.quoteTag), qNo);
+  const qKicker = el('span', 'mk-q-kicker', LOBBY_TEXT.quoteKicker);
+  head.append(qKicker, el('span', 'mk-q-tag', LOBBY_TEXT.quoteTag), qNo);
   const ko = el('blockquote', 'mk-q-ko');
   const ctx = el('p', 'mk-q-ctx');
   const enBox = el('div', 'mk-q-en');
@@ -275,7 +294,15 @@ export function buildTimelineUI(body: HTMLElement, content: TimelineContent, h: 
         b.setAttribute('aria-selected', String(k === t));
       });
       p0.hidden = t !== 0;
-      p1.hidden = t !== 1;
+      p1.hidden = t === 0;
+      if (t >= 1) {
+        qt = t;
+        if (LOBBY_TEXT.quoteTabs) {
+          qIntro.textContent = qtText(t).intro;
+          qKicker.textContent = qtText(t).kicker;
+        }
+        dotBtns.forEach((d, k) => (d.hidden = tabOf(QUOTES[k]!) !== qt));
+      }
       body.scrollTop = 0;
     },
     setEvent(i, goText, color) {
@@ -309,6 +336,7 @@ export function buildTimelineUI(body: HTMLElement, content: TimelineContent, h: 
         const q = QUOTES[qrefIdx]!;
         qref.style.setProperty('--q-c', css(quoteColor(q)));
         qrefTxt.textContent = `“${q.ko}”`;
+        qrefFoot.textContent = qrefLabel(q);
       }
       go.textContent = goText;
       range.value = String(i);
@@ -320,7 +348,9 @@ export function buildTimelineUI(body: HTMLElement, content: TimelineContent, h: 
     setQuote(q, onWall) {
       const it = QUOTES[q]!;
       fig.style.setProperty('--q-c', css(quoteColor(it)));
-      qNo.textContent = `${q + 1} / ${QUOTES.length}`;
+      const group = QUOTES.map((_, k) => k).filter((k) => tabOf(QUOTES[k]!) === tabOf(it));
+      qNo.textContent = `${group.indexOf(q) + 1} / ${group.length}`;
+      if (LOBBY_TEXT.quoteTabs) qKicker.textContent = qtText(tabOf(it)).kicker;
       ko.textContent = it.ko;
       ctx.hidden = !it.context;
       ctx.textContent = it.context ?? '';
