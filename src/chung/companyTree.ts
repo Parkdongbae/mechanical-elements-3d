@@ -16,6 +16,8 @@ export interface TreeDataCompany {
   year?: string;
   detail?: string;
   hall?: string;
+  /** 이 회사를 다루는 관이 여럿일 때(지도 꼴 전용 — 있으면 hall 대신 쓴다) */
+  halls?: string[];
 }
 
 export interface TreeDataGroup {
@@ -89,7 +91,11 @@ function drawTree(g: CanvasRenderingContext2D, halls: HallEntry[], lobbyColor: n
 
   // 그룹 상자 자리(회사가 많은 그룹은 넓게)
   const groups = TREE.groups;
-  const widths = groups.map((gr) => (gr.companies.length > 1 ? 560 : gr.companies.some((c) => c.hall) ? 500 : 470));
+  const hubMode = !TREE.root || !TREE.trunk;
+  // 지도 꼴은 그룹이 많아도 판 안에 들어오게 같은 너비로 나눈다(나무 꼴은 그대로)
+  const widths = hubMode
+    ? groups.map(() => Math.min(560, (CW - 120 - 40 * (groups.length - 1)) / groups.length))
+    : groups.map((gr) => (gr.companies.length > 1 ? 560 : gr.companies.some((c) => c.hall) ? 500 : 470));
   const total = widths.reduce((x, y) => x + y, 0);
   const GAP = groups.length > 1 ? (CW - 120 - total) / (groups.length - 1) : 0;
   const TOP = 290;
@@ -98,7 +104,7 @@ function drawTree(g: CanvasRenderingContext2D, halls: HallEntry[], lobbyColor: n
   let bx = 60;
   const boxes = groups.map((gr, i) => {
     const w = widths[i]!;
-    const rows = gr.companies.map((c) => (c.hall ? ROW : ROW - 34));
+    const rows = gr.companies.map((c) => (hallsOf(c).length > 1 ? ROW + 34 : hallsOf(c).length ? ROW : ROW - 34));
     const h = HEAD + rows.reduce((x, y) => x + y, 0) + 18;
     const b = { x: bx, y: TOP, w, h, gr, rows };
     bx += w + GAP;
@@ -107,7 +113,7 @@ function drawTree(g: CanvasRenderingContext2D, halls: HallEntry[], lobbyColor: n
 
   if (!TREE.root || !TREE.trunk) {
     drawHub(g, boxes, amber, TREE.hub ?? '');
-    boxes.forEach((b, gi) => drawGroup(g, b.x, b.y, b.w, b.h, b.gr, gi, halls, HEAD, b.rows, slots));
+    boxes.forEach((b, gi) => drawGroup(g, b.x, b.y, b.w, b.h, b.gr, gi, halls, HEAD, b.rows, slots, true));
     return slots;
   }
   const root = TREE.root;
@@ -255,7 +261,12 @@ function drawHub(g: CanvasRenderingContext2D, boxes: { x: number; y: number; w: 
   }
 }
 
-function drawGroup(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, gr: TreeDataGroup, gi: number, halls: HallEntry[], HEAD: number, rows: number[], slots: TreeSlot[]): void {
+/** 회사를 다루는 관 id 들(halls 가 있으면 halls, 없으면 hall) */
+function hallsOf(c: TreeDataCompany): string[] {
+  return c.halls ?? (c.hall ? [c.hall] : []);
+}
+
+function drawGroup(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, gr: TreeDataGroup, gi: number, halls: HallEntry[], HEAD: number, rows: number[], slots: TreeSlot[], fit = false): void {
   const col = css(gr.color);
   g.fillStyle = 'rgba(255,255,255,0.06)';
   roundRect(g, x, y, w, h, 26);
@@ -277,25 +288,50 @@ function drawGroup(g: CanvasRenderingContext2D, x: number, y: number, w: number,
   // 회사: 이름 / 연도 / 이 회사를 다루는 관(관 문과 같은 색)
   let cy = y + HEAD + 12;
   gr.companies.forEach((c, ci) => {
-    const hall = c.hall ? halls.find((hh) => hh.id === c.hall) : undefined;
+    const cHalls = hallsOf(c).map((id) => halls.find((hh) => hh.id === id)).filter((hh): hh is HallEntry => !!hh);
+    const hall = cHalls[0];
     g.fillStyle = hall ? css(hall.color) : 'rgba(255,255,255,0.4)';
     g.beginPath();
     g.arc(x + 36, cy + 30, 10, 0, Math.PI * 2);
     g.fill();
     g.textAlign = 'left';
     g.textBaseline = 'top';
-    g.font = `800 40px ${FONT}`;
+    // 지도 꼴: 이름이 칸보다 길면 글자 크기를 줄여 한 줄에 담는다(나무 꼴은 그대로)
+    let nameSize = 40;
+    if (fit) {
+      g.font = `800 ${nameSize}px ${FONT}`;
+      while (nameSize > 28 && g.measureText(c.name).width > w - 80) {
+        nameSize -= 2;
+        g.font = `800 ${nameSize}px ${FONT}`;
+      }
+    } else g.font = `800 ${nameSize}px ${FONT}`;
     g.fillStyle = '#ffffff';
-    g.fillText(wrapText(g, c.name, w - 80)[0] ?? c.name, x + 58, cy + 8);
+    g.fillText(fit ? c.name : (wrapText(g, c.name, w - 80)[0] ?? c.name), x + 58, cy + 8 + (40 - nameSize) / 2);
     if (c.year) {
       g.font = `500 26px ${FONT}`;
       g.fillStyle = '#aab6c8';
       g.fillText(wrapText(g, c.year, w - 80)[0] ?? '', x + 58, cy + 56);
     }
-    if (hall) {
+    if (cHalls.length === 1) {
       g.font = `800 25px ${FONT}`;
-      g.fillStyle = css(hall.color);
-      g.fillText(`→ ${hall.name}`, x + 58, cy + 90);
+      g.fillStyle = css(hall!.color);
+      g.fillText(`→ ${hall!.name}`, x + 58, cy + 90);
+    } else if (cHalls.length > 1) {
+      // 관이 여럿: 관 이름을 관 색으로 이어 쓰되 칸이 모자라면 다음 줄로
+      g.font = `800 25px ${FONT}`;
+      let lx = x + 58;
+      let ly = cy + 90;
+      cHalls.forEach((hh, k) => {
+        const label = (k === 0 ? '→ ' : '') + hh.name + (k < cHalls.length - 1 ? ' ·' : '');
+        const lw = g.measureText(label + ' ').width;
+        if (lx > x + 58 && lx + lw > x + w - 20) {
+          lx = x + 58;
+          ly += 32;
+        }
+        g.fillStyle = css(hh.color);
+        g.fillText(label, lx, ly);
+        lx += lw;
+      });
     }
     slots.push({ group: gi, company: ci, x: x + w / 2, y: cy + 50 });
     cy += rows[ci]!;

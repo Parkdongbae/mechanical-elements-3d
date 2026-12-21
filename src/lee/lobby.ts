@@ -108,7 +108,7 @@ function wallQuoteLines(): MuseumQuote[] {
       } else line = test;
     }
     if (line) lines.push(line);
-    return { ...q, ko: lines.join('\n') };
+    return { ...q, ko: lines.join('\n'), context: (q as LeeQuote).wallNote };
   });
 }
 
@@ -723,8 +723,8 @@ class TimelineExperience implements Experience {
 
 class MapExperience implements Experience {
   private group = new THREE.Group();
-  private path: FlowDots | null = null;
-  private pulse: THREE.Mesh | null = null;
+  private paths: FlowDots[] = [];
+  private pulses: THREE.Mesh[] = [];
   private x: ExperienceCtx | null = null;
 
   constructor(private lobby: LeeLobby) {}
@@ -745,18 +745,19 @@ class MapExperience implements Experience {
       head.textContent = gr.group;
       list.appendChild(head);
       for (const c of gr.companies) {
-        const hall = c.hall ? LEE_HALLS.find((h) => h.id === c.hall) : undefined;
+        const cHalls = (c.halls ?? (c.hall ? [c.hall] : [])).map((id) => LEE_HALLS.find((h) => h.id === id)).filter((h): h is HallEntry => !!h);
+        const hall = cHalls[0];
         const b = document.createElement('button');
         b.type = 'button';
         b.style.setProperty('--mk-hc', css(hall?.color ?? gr.color));
         b.innerHTML = '<strong></strong><small></small>';
         b.querySelector('strong')!.textContent = c.name;
-        b.querySelector('small')!.textContent = [c.detail ?? c.year, hall?.name].filter(Boolean).join(' · ');
+        b.querySelector('small')!.textContent = [c.detail ?? c.year, cHalls.map((h) => h.name).join('·')].filter(Boolean).join(' · ');
         b.addEventListener('click', () => {
           sfx('blip', 0.7);
           list.querySelectorAll('button').forEach((o) => o.classList.toggle('is-on', o === b));
-          go.textContent = hall ? MAP_TEXT.expGo(hall.name) : MAP_TEXT.expNoHall;
-          this.light(hall);
+          go.textContent = cHalls.length > 1 ? MAP_TEXT.expGoMany(cHalls.map((h) => h.name)) : hall ? MAP_TEXT.expGo(hall.name) : MAP_TEXT.expNoHall;
+          this.light(cHalls);
         });
         list.appendChild(b);
       }
@@ -777,36 +778,39 @@ class MapExperience implements Experience {
     x.focus({ pos: [Math.cos(a) * back, t.y - (narrow ? 0.9 : 0.4), Math.sin(a) * back], target: [Math.cos(a) * t.r, t.y - (narrow ? 0.6 : 0.1), Math.sin(a) * t.r] }, 1.0);
   }
 
-  private light(hall: HallEntry | undefined): void {
+  /** 회사가 다루는 관이 여럿이면 문마다 길을 비춘다 */
+  private light(halls: HallEntry[]): void {
     this.clear();
     const t = this.lobby.map;
-    if (!hall || !t) return;
-    const door = this.lobby.doors.find((d) => d.spec.to === hall.id);
-    if (!door) return;
+    if (!halls.length || !t) return;
     const from = new THREE.Vector3(Math.cos(t.angle) * (t.r - 1.2), 0.06, Math.sin(t.angle) * (t.r - 1.2));
-    const r = this.lobby.lightDoor(this.group, door, from, hall.color);
-    this.path = r.path;
-    this.pulse = r.pulse;
+    for (const hall of halls) {
+      const door = this.lobby.doors.find((d) => d.spec.to === hall.id);
+      if (!door) continue;
+      const r = this.lobby.lightDoor(this.group, door, from, hall.color);
+      this.paths.push(r.path);
+      this.pulses.push(r.pulse);
+    }
   }
 
   private clear(): void {
-    if (this.path) {
-      this.path.removeFromParent();
-      this.path.geometry.dispose();
-      (this.path.material as THREE.Material).dispose();
-      this.path = null;
+    for (const p of this.paths) {
+      p.removeFromParent();
+      p.geometry.dispose();
+      (p.material as THREE.Material).dispose();
     }
-    if (this.pulse) {
-      this.pulse.removeFromParent();
-      this.pulse.geometry.dispose();
-      (this.pulse.material as THREE.Material).dispose();
-      this.pulse = null;
+    this.paths = [];
+    for (const p of this.pulses) {
+      p.removeFromParent();
+      p.geometry.dispose();
+      (p.material as THREE.Material).dispose();
     }
+    this.pulses = [];
   }
 
   update(dt: number, t: number): void {
-    this.path?.update(dt);
-    if (this.pulse) (this.pulse.material as THREE.MeshBasicMaterial).opacity = 0.5 + 0.4 * Math.sin(t * 5);
+    for (const p of this.paths) p.update(dt);
+    for (const p of this.pulses) (p.material as THREE.MeshBasicMaterial).opacity = 0.5 + 0.4 * Math.sin(t * 5);
   }
 
   exit(): void {
@@ -844,6 +848,7 @@ class GuideExperience implements Experience {
       list.appendChild(b);
     }
     x.panel.body.appendChild(list);
+    x.panel.text(TEXT.robotTips, 'mk-exp-small');
     x.panel.text(TEXT.robotControls, 'mk-exp-small');
     const p = this.robot.position;
     const pp = x.kit.playerPos();
