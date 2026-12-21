@@ -87,18 +87,20 @@ export function finGeom(d: Design): { cr: number; ct: number; m: number; s: numb
 /** 머리 겉넓이(cm²)·머리 무게중심(머리 끝에서)·공력중심 자리 계수 */
 function noseGeom(d: Design, L: number): { area: number; xcg: number; xcpK: number; cn: number; cd: number } {
   const r = K.d / 2;
-  const fineness = L / K.d;
+  // 길이÷지름 대신 모양별 길이 범위 안 자리로 보간한다(지름이 바뀌어도 같은 길이 조작에 같은 값)
+  const [n0, n1] = NOSE_RANGE[d.nose];
+  const tL = n1 > n0 ? (L - n0) / (n1 - n0) : 0;
   switch (d.nose) {
     case 'flat':
       return { area: Math.PI * r * r, xcg: 0.05, xcpK: 0, cn: 0, cd: K.cdFlat };
     case 'hemi':
       return { area: 2 * Math.PI * r * r, xcg: r * 0.5, xcpK: 0.5, cn: K.cnNose, cd: K.cdHemi };
     case 'cone':
-      return { area: Math.PI * r * Math.hypot(r, L), xcg: (2 / 3) * L, xcpK: 2 / 3, cn: K.cnNose, cd: lerp(0.3, 0.22, (fineness - 0.9) / (2.7 - 0.9)) };
+      return { area: Math.PI * r * Math.hypot(r, L), xcg: (2 / 3) * L, xcpK: 2 / 3, cn: K.cnNose, cd: lerp(0.3, 0.22, tL) };
     case 'longcone':
-      return { area: Math.PI * r * Math.hypot(r, L), xcg: (2 / 3) * L, xcpK: 2 / 3, cn: K.cnNose, cd: lerp(0.18, 0.15, (fineness - 2.7) / (5.5 - 2.7)) };
+      return { area: Math.PI * r * Math.hypot(r, L), xcg: (2 / 3) * L, xcpK: 2 / 3, cn: K.cnNose, cd: lerp(0.18, 0.15, tL) };
     default: // 둥근 뾰족(오자이브): 겉넓이는 원뿔보다 조금 크다
-      return { area: Math.PI * r * Math.hypot(r, L) * 1.12, xcg: 0.6 * L, xcpK: 0.466, cn: K.cnNose, cd: lerp(0.16, 0.12, (fineness - 1.4) / (5.5 - 1.4)) };
+      return { area: Math.PI * r * Math.hypot(r, L) * 1.12, xcg: 0.6 * L, xcpK: 0.466, cn: K.cnNose, cd: lerp(0.16, 0.12, tL) };
   }
 }
 

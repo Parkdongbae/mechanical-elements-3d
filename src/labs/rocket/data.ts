@@ -3,14 +3,22 @@
 
 import type { Design, FinMat, FinShape, Fit, Launch, NoseShape, Pressure } from './types';
 
+/** 발사관 바깥지름 = 몸통 안지름 cm(학교 실물 26 mm PVC 파이프) */
+const DIA = 2.6;
+/** 몸통 벽 면밀도 g/cm²(OHP 필름 한 겹 반 0.021 + 이면지 0.008 + 전기테이프 0.014) */
+const BODY_SHEET = 0.0434;
+/** 둘레 1 cm 를 한 바퀴 감은 테이프 띠 무게 g(꼬리 끝 띠·머리 붙임 띠) */
+const TAIL_RING = 0.145;
+const NOSE_RING = 0.072;
+
 /** 계산 상수 */
 export const K = {
-  d: 2.2, // 발사관 바깥지름 = 몸통 안지름 cm
+  d: DIA,
   tubeLen: 30, // 발사관 길이 cm(미는 거리의 최대)
-  bodyLin: 0.3, // 몸통 길이 1 cm 당 무게 g(필름 한 겹 반 + 이면지 + 테이프)
-  bodyFix: 1.0, // 몸통 끝을 감은 테이프 g(꼬리 쪽)
+  bodyLin: Math.PI * DIA * BODY_SHEET, // 몸통 길이 1 cm 당 무게 g = 둘레 × 면밀도(26 mm 에서 약 0.35 g/cm)
+  bodyFix: Math.PI * DIA * TAIL_RING, // 몸통 끝을 감은 테이프 g(꼬리 쪽, 약 1.2 g)
   film: 0.014, // OHP 필름 면밀도 g/cm²
-  noseTape: 0.5, // 머리 붙임 테이프 g
+  noseTape: Math.PI * DIA * NOSE_RING, // 머리 붙임 테이프 g(약 0.6 g)
   clayDensity: 1.6, // 클레이 밀도 g/cm³(머리 끝부터 안쪽을 채운다)
   finTape: 0.3, // 날개 한 장 붙임 테이프 g
   finDensity: { ohp: 0.014, paper: 0.03, foam: 0.012 } as Record<FinMat, number>,
@@ -31,9 +39,10 @@ export const K = {
   finPlateK: 1.2, // 크게 기울었을 때 날개 평판 힘 계수
   // 발사
   pressure: { low: 100, mid: 160, high: 220 } as Record<Pressure, number>, // kPa(게이지)
-  eff: { good: 0.78, tight: 0.8, loose: 0.35 } as Record<Fit, number>,
-  fric0: { good: 2, tight: 12, loose: 0.5 } as Record<Fit, number>, // N
-  fricPerCm: { good: 0, tight: 1.1, loose: 0 } as Record<Fit, number>, // N/cm
+  // 26 mm 몸통에 맞춘 값: 단면적이 22 mm 의 1.4 배라 미는 힘도 커져 효율을 낮추고, 꽉 감은 마찰도 같은 비율로 키웠다
+  eff: { good: 0.68, tight: 0.8, loose: 0.31 } as Record<Fit, number>,
+  fric0: { good: 2.4, tight: 17, loose: 0.6 } as Record<Fit, number>, // N
+  fricPerCm: { good: 0, tight: 1.55, loose: 0 } as Record<Fit, number>, // N/cm
   // 비행
   rho: 1.2, // 공기 밀도 kg/m³
   g: 9.8,
@@ -45,7 +54,7 @@ export const K = {
   // 판정 띠(몸통 지름의 배수)
   bandLow: 0,
   bandGood: 1,
-  bandOver: 3.5
+  bandOver: 3 // 26 mm 로 굵어져 같은 날개도 「지름의 배수」가 작아지므로 3.5 → 3 으로 낮췄다(22 mm 의 3.5 배와 거의 같은 길이)
 };
 
 export const NOSE_NAME: Record<NoseShape, string> = {
@@ -58,7 +67,7 @@ export const NOSE_NAME: Record<NoseShape, string> = {
 /** 모양별 머리 길이 범위 cm(반구는 반지름으로 정해진다, 납작은 0) */
 export const NOSE_RANGE: Record<NoseShape, [number, number]> = {
   flat: [0, 0],
-  hemi: [1.1, 1.1],
+  hemi: [DIA / 2, DIA / 2],
   cone: [2, 6],
   longcone: [6, 12],
   ogive: [3, 12]
@@ -115,7 +124,7 @@ export interface BuildStage {
 export const STAGES: BuildStage[] = [
   {
     title: '준비물',
-    body: ['발사관(PVC 파이프), OHP 필름, 이면지, 전기테이프, 가위를 준비해요.', '머리와 날개는 OHP 필름이나 두꺼운 종이·우드락 같은 기술실 재료로 만들 수 있어요. 발사대는 삼발이 받침·발사관·호스·발 펌프로 되어 있어요.'],
+    body: ['발사관(바깥지름 26 mm PVC 파이프), OHP 필름, 이면지, 전기테이프, 가위를 준비해요.', '머리와 날개는 OHP 필름이나 두꺼운 종이·우드락 같은 기술실 재료로 만들 수 있어요. 발사대는 삼발이 받침·발사관·호스·발 펌프로 되어 있어요.'],
     mistake: '자주 하는 실수: 발사관 굵기를 확인하지 않고 필름부터 잘라요.'
   },
   {
@@ -182,6 +191,11 @@ export const DIAG_TEXT: Record<string, string> = {
 export const SIM_NOTE = '계산으로 흉내 낸 값이라 실제와 다를 수 있어요.';
 export const SAFETY_NOTE = '안전: 선생님 신호에 맞춰 한 사람씩 발사해요.';
 
+/** 도전 과제 문턱(26 mm 몸통 기준 — 기본 로켓 14.4 g·76.8 m 는 통과 못 함) */
+export const TASK_M85 = 85; // m
+export const TASK_LIGHT_G = 14; // g
+export const TASK_LIGHT_M = 90; // m
+
 /** 도전 과제 */
 export interface Task {
   id: 'stable' | 'm85' | 'light90' | 'wind4';
@@ -190,8 +204,8 @@ export interface Task {
 }
 export const TASKS: Task[] = [
   { id: 'stable', title: '안정 여유를 「알맞음」으로 만들기', hint: '날개 없는 로켓은 추만으로 안정시키기 어려워요. 날개와 추를 함께 바꿔 보세요.' },
-  { id: 'm85', title: '보통 세기·바람 없이 85 m 넘기기', hint: '기본 로켓은 80 m 가 안 돼요. 머리 모양과 날개 크기를 다듬어 공기저항을 줄여 보세요.' },
-  { id: 'light90', title: '보통 세기·바람 없이 12 g 이하로 90 m 넘기기', hint: '가볍고 공기저항이 작으면서도 곧게 나야 해요. 머리·날개 모양과 크기를 함께 다듬어 보세요.' },
+  { id: 'm85', title: `보통 세기·바람 없이 ${TASK_M85} m 넘기기`, hint: '기본 로켓은 80 m 가 안 돼요. 머리 모양과 날개 크기를 다듬어 공기저항을 줄여 보세요.' },
+  { id: 'light90', title: `보통 세기·바람 없이 ${TASK_LIGHT_G} g 이하로 ${TASK_LIGHT_M} m 넘기기`, hint: '가볍고 공기저항이 작으면서도 곧게 나야 해요. 머리·날개 모양과 크기를 함께 다듬어 보세요.' },
   { id: 'wind4', title: '맞바람 4 m/s 에서 가장 멀리 가는 각도 찾기', hint: '바람을 맞바람 4 m/s 로 놓고 「각도 한꺼번에 시험」을 누른 뒤, 그 각도로 발사해 보세요. 바람이 없을 때와 각도가 달라요.' }
 ];
 

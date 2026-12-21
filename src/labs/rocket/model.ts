@@ -466,9 +466,10 @@ export class Bench {
     const redM = m(new THREE.MeshStandardMaterial({ color: 0xd9433b, roughness: 0.5 }));
     const steelM = m(new THREE.MeshStandardMaterial({ color: 0xb8c0c8, roughness: 0.3, metalness: 0.9 }));
     const yTop = 0.8;
-    const sTube = new THREE.Mesh(new THREE.CylinderGeometry(0.063, 0.063, 1.8, 28), pvc);
+    const tubeR = (R - 0.1) * 0.06; // 발사관 반지름(26 mm 파이프를 0.06 배로 줄임, 몸통 안쪽 이면지보다 조금 가늘게)
+    const sTube = new THREE.Mesh(new THREE.CylinderGeometry(tubeR, tubeR, 1.8, 28), pvc);
     sTube.rotation.z = Math.PI / 2;
-    sTube.position.set(-0.4, yTop + 0.064, 0.55);
+    sTube.position.set(-0.4, yTop + tubeR + 0.001, 0.55);
     const paper = new THREE.Mesh(new THREE.PlaneGeometry(1.26, 0.9), paperM);
     paper.rotation.x = -Math.PI / 2;
     paper.position.set(-0.9, yTop + 0.003, -0.25);
@@ -499,7 +500,7 @@ export class Bench {
     this.root.add(this.supplies);
 
     // 감기·테이프 단계용 발사관(로켓 몸통 안쪽에 들어가는 굵기, 0.06 배 줄임 기준)
-    this.tube = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 28), pvc);
+    this.tube = new THREE.Mesh(new THREE.CylinderGeometry(tubeR, tubeR, 2.4, 28), pvc);
     this.tube.rotation.z = Math.PI / 2;
     this.tube.castShadow = true;
     this.root.add(this.tube);
