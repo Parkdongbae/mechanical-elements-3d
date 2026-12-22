@@ -70,10 +70,13 @@ function drawTime(g: CanvasRenderingContext2D, x: number, y: number, w: number, 
     label(g, e.y, cx, ly + 36, 28, '#ffffff', 'center');
     // 짧은 글(띄어쓰기로 줄바꿈)
     g.font = `700 19px ${FONT}`;
+    const words = e.t.split(' ');
+    // 한 낱말이 칸보다 넓으면 옆 칸 글과 겹치므로 글자를 줄인다
+    const widest = Math.max(...words.map((wd) => g.measureText(wd).width));
+    if (widest > step - 10) g.font = `700 ${Math.floor((19 * (step - 10)) / widest)}px ${FONT}`;
     g.fillStyle = '#c9d3e2';
     g.textAlign = 'center';
     g.textBaseline = 'top';
-    const words = e.t.split(' ');
     let line = '';
     let yy = ly + 62;
     for (const wd of words) {
@@ -106,7 +109,8 @@ function drawMix(g: CanvasRenderingContext2D, x: number, y: number, w: number, h
   };
   circ(0, -r * 0.55, '#ff0000');
   circ(-r * 0.55, r * 0.4, '#00ff00');
-  circ(r * 0.55, r * 0.4, '#0000ff');
+  // 순수한 파랑(#0000ff)은 어두운 전시장에서 검은 바탕에 묻혀서 조금 밝은 파랑(셋이 겹치면 여전히 흰색)
+  circ(r * 0.55, r * 0.4, '#2f5bff');
   g.restore();
   const N = PANEL.walls.mix.names;
   label(g, N[0]!, cx, cy - r * 1.15, 24, '#ffffff', 'center');

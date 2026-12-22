@@ -276,6 +276,9 @@ export function tagSheet(items: TagItem[], h: number): THREE.Mesh {
     g.fillStyle = '#ffffff';
     g.textBaseline = 'middle';
     g.textAlign = 'left';
+    // 칸 폭(그림 폭 1024 px)보다 긴 글은 잘리지 않게 글자를 줄인다
+    const tw = g.measureText(it.text).width;
+    if (tw > p.w - 32) g.font = `800 ${Math.floor((px * (p.w - 32)) / tw)}px ${FONT}`;
     g.fillText(it.text, p.x + 24, p.y + rowH / 2 + 2);
   });
   const tex = new THREE.CanvasTexture(cv);

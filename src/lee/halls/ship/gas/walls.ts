@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import type { Ctx } from '../common';
-import { canvasTex, scrubbedTexture, SHIP_COLOR, SHIP_COLOR2 } from '../common';
+import { canvasTex, SHIP_COLOR, SHIP_COLOR2 } from '../common';
 import { FONT } from '../../../../musk/kit/text';
 import { GAS } from '../data';
 import { WALL_E, WALL_N, WALL_S } from './util';
@@ -212,21 +212,14 @@ function backdrop(c: Ctx): void {
   const cz = -1.0;
   const y0 = 1.3;
   const mat = new THREE.MeshBasicMaterial({ color: c.bright ? 0x9fb8c8 : 0x2f3c48, fog: false });
-  // 그림 속 배 이름·마크처럼 보이는 영문 흉내 글자는 흐리게 지운다(한글만·로고 금지)
-  scrubbedTexture(
-    '/lee/bg/sea.jpg',
-    [
-      [306, 492, 372, 522],
-      [800, 448, 880, 484],
-      [1038, 488, 1102, 518],
-      [1810, 500, 1866, 527]
-    ],
-    (tex) => {
-      mat.map = tex;
-      mat.color.setScalar(c.bright ? 1.0 : 0.78);
-      mat.needsUpdate = true;
-    }
-  );
+  // 그림 속 영문 흉내 글자·마크는 그림 파일에서 이미 지웠다(한글만·로고 금지)
+  new THREE.TextureLoader().load('/lee/bg/sea.jpg', (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    mat.map = tex;
+    mat.color.setScalar(c.bright ? 1.0 : 0.78);
+    mat.needsUpdate = true;
+  });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
   m.rotation.y = -Math.PI / 2;
   m.position.set(WALL_E - 0.04, y0 + h / 2, cz);

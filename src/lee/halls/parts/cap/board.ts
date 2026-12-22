@@ -127,7 +127,8 @@ export function buildBoard(c: Ctx, tags: TagItem[]): { update(dt: number, t: num
     // 층 수가 늘면 아래 간격도 넓어지는 모양: 켜진 길의 아래 볼만 보이게 하고, 꺼진 길 볼은 작게
     for (let i = 0; i < N; i++) {
       const k = i < nLay ? 1 : 0.45;
-      balls.setMatrixAt(i, m4.makeScale(k, k, k).setPosition(xBot[i]!, BALL_Y, 0));
+      // 작아진 볼도 공중에 뜨지 않게 메인 보드 윗면(0.1)에 앉힌다(켜진 볼은 0.1~0.4 로 위아래에 함께 닿는다)
+      balls.setMatrixAt(i, m4.makeScale(k, k, k).setPosition(xBot[i]!, 0.1 + 0.15 * k, 0));
     }
     balls.instanceMatrix.needsUpdate = true;
     meter?.set(nLay / N, `${nLay}/${N}`);

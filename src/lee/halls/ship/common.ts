@@ -220,36 +220,6 @@ export function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext
 }
 
 /**
- * 배경 그림을 불러와 지정한 칸(그림 픽셀 [x0, y0, x1, y1])을 흐리게 지운 텍스처로 준다.
- * 생성 그림 속 배 이름·마크처럼 보이는 영문 흉내 글자를 지우는 데 쓴다(한글만·로고 금지 규칙). 불러오지 못하면 onReady 를 부르지 않는다.
- */
-export function scrubbedTexture(url: string, rects: [number, number, number, number][], onReady: (t: THREE.CanvasTexture) => void): void {
-  const img = new Image();
-  img.onload = () => {
-    const cv = document.createElement('canvas');
-    cv.width = img.naturalWidth;
-    cv.height = img.naturalHeight;
-    const g = cv.getContext('2d')!;
-    g.drawImage(img, 0, 0);
-    for (const [x0, y0, x1, y1] of rects) {
-      g.save();
-      g.beginPath();
-      g.rect(x0, y0, x1 - x0, y1 - y0);
-      g.clip();
-      g.filter = 'blur(9px)';
-      // 둘레 빛깔로 덮은 뒤 한 번 더 흐리게(글자 모양이 남지 않게)
-      for (let k = 0; k < 2; k++) g.drawImage(cv, x0 - 24, y0 - 24, x1 - x0 + 48, y1 - y0 + 48, x0 - 24, y0 - 24, x1 - x0 + 48, y1 - y0 + 48);
-      g.restore();
-    }
-    const t = new THREE.CanvasTexture(cv);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    onReady(t);
-  };
-  img.src = url;
-}
-
-/**
  * 작은 이름표(어두운 바탕 판 + 글자) — 밝은/어두운 두 모드에서 모두 읽힌다. 앞면 +z, 판 가운데가 원점. h: 글자 높이(m)
  */
 export function tag(text: string, h: number, color = SHIP_COLOR): THREE.Mesh {
@@ -323,6 +293,9 @@ export function tagSheet(items: TagItem[], h: number): THREE.Mesh {
     g.fillStyle = '#ffffff';
     g.textBaseline = 'middle';
     g.textAlign = 'left';
+    // 칸 폭(그림 폭 1024 px)보다 긴 글은 잘리지 않게 글자를 줄인다
+    const tw = g.measureText(it.text).width;
+    if (tw > p.w - 32) g.font = `800 ${Math.floor((px * (p.w - 32)) / tw)}px ${FONT}`;
     g.fillText(it.text, p.x + 24, p.y + rowH / 2 + 2);
   });
   const tex = new THREE.CanvasTexture(cv);

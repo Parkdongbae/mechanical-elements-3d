@@ -7,6 +7,7 @@ import type { Hall } from '../../../musk/types';
 import type { HallKit } from '../../../musk/kit/hallkit';
 import { mergeStatic } from '../../../musk/kit/merge';
 import { collapseStatics, mergeKitPanels, mergePedestals, mergeStationPools } from '../mergePanels';
+import { ceilingHider } from '../ceilingHide';
 import { buildCell } from './cell';
 import { buildNow } from './now';
 import { buildEarly } from './early';
@@ -71,6 +72,7 @@ export default function createHall(): Hall {
       mergePedestals(kit.root, 'phone:pedestals');
       mergeKitPanels(kit.root, 'phone:panels');
       updaters.push(mergeStationPools(kit.root, 'phone:pools'));
+      updaters.push(ceilingHider(kit, ROOM_H)); // 위에서 내려다볼 때 천장 것 숨기기
       kit.spawn(0, 12.5, Math.PI);
       myKit = kit;
       if (import.meta.env.DEV) (window as unknown as { __phonekit?: HallKit }).__phonekit = kit;

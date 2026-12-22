@@ -825,11 +825,22 @@ export function buildGame(c: Ctx, tags: TagItem[]): Disp {
   const placePop = (pop: HTMLElement): void => {
     const side = document.querySelector('.mk-exp')?.getBoundingClientRect();
     const W = window.innerWidth;
+    pop.style.bottom = 'auto';
+    pop.style.transform = 'translate(-50%,-50%)';
+    pop.style.maxHeight = '70vh';
     if (side && W >= 900 && side.left > W * 0.5) {
       const pw = Math.min(440, side.left - 32);
       pop.style.width = `${pw}px`;
       pop.style.left = `${side.left - 16 - pw / 2}px`;
       pop.style.top = '46%';
+    } else if (W < 700 && window.innerHeight > W) {
+      // 좁은 세로 화면(폰): 가운데에 뜨면 탑 모형을 가려서, 아래쪽(조작 칸 자리)에 붙인다 — 창 안에 다음 단추가 있어 조작 칸은 잠시 가려도 된다
+      pop.style.width = 'min(460px,94vw)';
+      pop.style.left = '50%';
+      pop.style.top = 'auto';
+      pop.style.bottom = '8px';
+      pop.style.transform = 'translate(-50%,0)';
+      pop.style.maxHeight = '46vh';
     } else {
       pop.style.width = 'min(460px,88vw)';
       pop.style.left = '50%';

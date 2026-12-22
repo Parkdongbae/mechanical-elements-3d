@@ -78,7 +78,7 @@ export function buildWhy(c: Ctx, tags: TagItem[]): { update(dt: number, t: numbe
       g.fillRect(Math.random() * 512, Math.random() * 256, 2 + Math.random() * 3, 2 + Math.random() * 3);
     }
   });
-  const bed = new THREE.Mesh(new THREE.PlaneGeometry(IX * 2, IZ * 2), new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.95 }));
+  const bed = new THREE.Mesh(new THREE.PlaneGeometry(IX * 2, IZ * 2), new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.95, color: 0x52707e })); // 전시 등빛이 세서 모래가 물빛을 덮어 버린다 — 물 밑 바닥이라 푸르스름하게 어둡힌다
   bed.rotation.x = -Math.PI / 2;
   bed.position.set(px, SEABED, pz);
   bed.receiveShadow = true;
@@ -124,7 +124,8 @@ export function buildWhy(c: Ctx, tags: TagItem[]): { update(dt: number, t: numbe
   }
 
   // ── 물: 부피(옅은 색) + 출렁이는 수면 ──
-  const vol = new THREE.Mesh(new THREE.BoxGeometry(IX * 2 - 0.02, WY - SEABED - 0.012, IZ * 2 - 0.02), new THREE.MeshStandardMaterial({ color: bright ? 0x0b4a73 : SEA_DEEP, transparent: true, opacity: bright ? 0.86 : 0.55, roughness: 0.6, envMapIntensity: bright ? 0.15 : 1, depthWrite: false }));
+  // 빛을 받는 재질은 위에서 내려다볼 때(센 전시 등빛을 정면으로 받음) 물빛이 하얗게 바래서, 물 부피는 빛과 상관없는 색으로 칠한다
+  const vol = new THREE.Mesh(new THREE.BoxGeometry(IX * 2 - 0.02, WY - SEABED - 0.012, IZ * 2 - 0.02), new THREE.MeshBasicMaterial({ color: bright ? 0x1c6894 : SEA_DEEP, transparent: true, opacity: 0.8, depthWrite: false }));
   vol.position.set(px, SEABED + (WY - SEABED) / 2, pz); // 윗면을 수면보다 6 mm 아래로(같은 평면 깜빡임 막기), 밑면도 바닥 판보다 6 mm 위
   vol.renderOrder = 3;
   c.kit.root.add(vol);

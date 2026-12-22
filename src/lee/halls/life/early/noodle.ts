@@ -409,7 +409,9 @@ export function buildNoodle(c: Ctx, tags: TagItem[]): { update(dt: number, t: nu
       refresh();
       setCard(T.cardStart, '1');
       applyGap();
-      focusEarly(x, { pos: [-8.6, 3.0, -6.0], target: [-10.4, 1.0, Z] }, [-9.5, 1.0, Z]);
+      // 좁은 세로 화면(폰): 옆에서 보면 롤러만 들어와서, 동쪽 끝에서 줄을 따라 비스듬히 보아 롤러 셋과 칼날 롤러(반죽 써는 곳)가 함께 보이게 한다
+      if (window.innerWidth / Math.max(1, window.innerHeight) < 0.9) x.focus({ pos: [-5.2, 3.4, -8.4], target: [-11.0, 0.9, Z] });
+      else focusEarly(x, { pos: [-8.6, 3.0, -6.0], target: [-10.4, 1.0, Z] }, [-9.5, 1.0, Z]);
       x.setOrbitLimits(2.2, 9);
     },
     update() {},
