@@ -82,7 +82,7 @@ export const TIMELINE: LeeEvent[] = [
       beforeLabel: '그때는',
       did: '1953년 제일제당을 세우고, 11월 5일 부산에서 설탕 시제품(처음 시험 삼아 만든 제품) 6,300 kg을 만들었어요.',
       after: '우리 손으로 만든 첫 설탕이 나왔어요.',
-      also: '제일제당은 지금 CJ제일제당이에요. 지금은 다른 그룹이에요.'
+      also: '제일제당은 지금 시제이제일제당이에요. 지금은 다른 그룹이에요.'
     },
     s: 0.08
   },
@@ -706,7 +706,7 @@ export const COMPANY_MAP: TreeData & { groups: MapGroup[] } & Record<string, unk
       group: '지금은 다른 그룹',
       color: 0x9aa3ad,
       companies: [
-        { name: 'CJ제일제당', year: OTHER_LABEL, detail: `옛 제일제당. 이병철이 세웠지만 ${OTHER_LABEL}`, hall: 'life' },
+        { name: '시제이제일제당', year: OTHER_LABEL, detail: `옛 제일제당. 이병철이 세웠지만 ${OTHER_LABEL}`, hall: 'life' },
         { name: '신세계', year: OTHER_LABEL, detail: `이병철이 세웠지만 ${OTHER_LABEL}` },
         { name: '한솔', year: OTHER_LABEL, detail: `이병철이 세웠지만 ${OTHER_LABEL}` }
       ]

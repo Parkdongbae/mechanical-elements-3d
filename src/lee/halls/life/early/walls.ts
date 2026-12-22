@@ -95,7 +95,7 @@ function drawStrip(s: StripSpec, bright: boolean): THREE.CanvasTexture {
 function hangStrip(c: Ctx, s: StripSpec): void {
   const tex = drawStrip(s, c.bright);
   const h = s.w * (s.lines ? 0.19 : 0.14);
-  const mat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.65, roughness: 0.45, transparent: true });
+  const mat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.65, roughness: 0.85, metalness: 0, transparent: true }); // 매끈하면 밝은 모드 높은 시점에서 등빛이 하얗게 번진다
   const geo = new THREE.PlaneGeometry(s.w, h);
   const f = new THREE.Mesh(geo, mat);
   f.position.set(s.x, s.y, s.z + 0.02);

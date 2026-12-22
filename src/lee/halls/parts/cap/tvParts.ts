@@ -183,8 +183,42 @@ export function buildTvParts(c: Ctx, tags: TagItem[]): { update(dt: number, t: n
   arrow.visible = false;
   root.add(arrow);
 
+  // ───────── 합쳐 놓은 모습(같은 크기의 완성품 한 대, 받침 앞 왼쪽 구석) — 벌린 부품이 원래 어떤 한 대였는지 견주어 보게 ─────────
+  {
+    const whole = new THREE.Group();
+    const WX = PX - 1.05;
+    const WZ = PZ + 1.0;
+    const legH = 0.36;
+    const cy = FLOOR + legH + oh; // 몸통 가운데 높이
+    whole.position.set(WX, 0, WZ);
+    whole.rotation.y = 0.35;
+    // 몸통(나무 상자)과 앞 테두리
+    whole.add(box(ow * 2, oh * 2, sd, wood, 0, cy, 0));
+    const bezel = box(ow * 2 - 0.02, oh * 2 - 0.02, 0.02, woodDark, 0, cy, sd / 2 + 0.006);
+    whole.add(bezel);
+    // 화면(어두운 유리, 가운데가 조금 부푼 꼴은 납작한 상자 둘로)
+    whole.add(box(iw * 2, ih * 2, 0.02, c.M.caseBlack, -0.04, cy + 0.01, sd / 2 + 0.018));
+    whole.add(box(iw * 2 - 0.04, ih * 2 - 0.04, 0.012, glass, -0.04, cy + 0.01, sd / 2 + 0.032));
+    // 오른쪽 조작 칸: 손잡이 둘 + 스피커 구멍 줄
+    whole.add(cyl(0.022, 0.03, c.M.caseSilver, ow - 0.05, cy + 0.12, sd / 2 + 0.025, 'z'));
+    whole.add(cyl(0.016, 0.03, c.M.caseSilver, ow - 0.05, cy + 0.04, sd / 2 + 0.025, 'z'));
+    for (let i = 0; i < 5; i++) whole.add(box(0.05, 0.006, 0.006, c.M.rubber, ow - 0.05, cy - 0.06 - i * 0.025, sd / 2 + 0.018));
+    // 다리 넷(조금 벌어진 나무 다리)
+    for (const [lx, lz] of [
+      [-ow + 0.06, sd / 2 - 0.08],
+      [ow - 0.06, sd / 2 - 0.08],
+      [-ow + 0.06, -sd / 2 + 0.08],
+      [ow - 0.06, -sd / 2 + 0.08]
+    ] as const) {
+      const leg = cyl(0.012, legH, woodDark, lx, FLOOR + legH / 2, lz, 'y', 0.02);
+      whole.add(leg);
+    }
+    c.statics.add(whole);
+  }
+
   // 고정 이름표(바닥 앞)
   tags.push(
+    { text: T.tagWhole, pos: [PX - 1.05, FLOOR + 1.3, PZ + 1.05], color: 0xc87533 },
     { text: T.tagTv, pos: [PX + 0.1, FLOOR + 0.02, PZ + 2.9], pitch: 0.6 },
     { text: T.tagRope, pos: [PX - 2.2, FLOOR + 0.02, PZ + 2.5], pitch: 0.6, color: 0x8a9aa0 },
     { text: T.tagScale, pos: [PX + 2.2, FLOOR + 0.02, PZ + 2.5], pitch: 0.6, color: 0x8a9aa0 }
@@ -201,12 +235,14 @@ export function buildTvParts(c: Ctx, tags: TagItem[]): { update(dt: number, t: n
   let card: { el: HTMLElement; set(big: string, title: string, note?: string): void } | null = null;
   let explodeBtn: HTMLButtonElement | null = null;
   let seg: { el: HTMLElement; set(i: number): void } | null = null;
-  const lit = (): boolean => removed !== 0 && removed !== 1 && removed !== 2 && removed !== 3;
+  // 빼면 화면이 꺼지는 것은 브라운관(1)·회로 기판(2)뿐. 틀(0)·스피커(4)는 빼도 켜지고, 콘덴서·저항(3)을 빼면 켜져도 화면이 흔들린다
+  const lit = (): boolean => removed !== 1 && removed !== 2;
+  const shaky = (): boolean => removed === 3;
   const refresh = (): void => {
     if (explodeBtn) explodeBtn.textContent = goal > 0.5 ? T.gather : T.explode;
     if (!card) return;
     const on = lit();
-    if (removed >= 0) card.set(on ? T.litOn : T.litOff, `${T.part[removed]!.name} 없이`, T.part[removed]!.without);
+    if (removed >= 0) card.set(shaky() ? T.litShaky : on ? T.litOn : T.litOff, `${T.part[removed]!.name} 없이`, T.part[removed]!.without);
     else if (sel >= 0) card.set(T.litOn, T.part[sel]!.name, T.part[sel]!.role);
     else card.set('○', T.cardNone, T.cardNoneNote);
   };
@@ -303,8 +339,9 @@ export function buildTvParts(c: Ctx, tags: TagItem[]): { update(dt: number, t: n
       if (sp) arrow.position.set(sp.g.position.x, sp.g.position.y + sp.top + 0.34 + Math.sin(t * 4) * 0.03, sp.g.position.z);
       // 켜짐: 관·기판·콘덴서·틀이 모두 있고 합쳐져 있을 때 화면이 빛난다(벌린 채로도 관이 있으면 약하게)
       const on = lit();
-      const target = on ? (e < 0.3 ? 1.5 : 0.5 * (1 - e) + 0.7) : 0;
-      faceMat.emissiveIntensity += (target - faceMat.emissiveIntensity) * Math.min(1, dt * 6);
+      let target = on ? (e < 0.3 ? 1.5 : 0.5 * (1 - e) + 0.7) : 0;
+      if (on && shaky()) target *= 0.45 + 0.55 * Math.abs(Math.sin(t * 17) * Math.sin(t * 5.3));
+      faceMat.emissiveIntensity += (target - faceMat.emissiveIntensity) * Math.min(1, dt * (on && shaky() ? 30 : 6));
       void faceMesh;
       void clamp01;
     }

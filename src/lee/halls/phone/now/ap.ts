@@ -114,15 +114,29 @@ export function buildAp(_c: Ctx): Disp {
   void sz;
 
   // ── 칩 몸통(기판 + 칩 + 윗면 무늬) ──
+  // 실제 칩 꼴: 납작한 네모 기판(패키지) 아래에 작은 땜납 볼이 바둑판처럼 붙고(볼 격자), 위에는 칩을 덮은 판과 작은 부품.
+  // 윗면 표식은 글자 없이 모서리의 1번 표시 점 하나만.
   const body = new Bag();
-  body.box(2.5, 0.12, 2.5, CHIP_X, PH, CHIP_Z, 0x1f4b3a);
-  body.box(2.58, 0.02, 2.58, CHIP_X, PH + 0.12, CHIP_Z, 0xc9a050);
-  body.box(2.3, 0.025, 2.3, CHIP_X, PH + 0.125, CHIP_Z, 0x1f4b3a);
-  for (let i = 0; i < 14; i++) {
-    body.box(0.1, 0.01, 0.07, CHIP_X - 1.2 + i * 0.185, PH + 0.146, CHIP_Z + 1.2, 0xe0b85a);
-    body.box(0.1, 0.01, 0.07, CHIP_X - 1.2 + i * 0.185, PH + 0.146, CHIP_Z - 1.2, 0xe0b85a);
-  }
-  body.box(1.7, 0.05, 1.7, CHIP_X, PH + 0.15, CHIP_Z, 0x3c4a5c);
+  const BALL_R = 0.042;
+  const SUB_Y = PH + BALL_R * 2 + 0.002; // 기판 아랫면(볼 위)
+  body.box(2.5, 0.15 - (SUB_Y - PH), 2.5, CHIP_X, SUB_Y, CHIP_Z, 0x1b3a2f);
+  for (let i = 0; i < 12; i++)
+    for (let k = 0; k < 12; k++) {
+      const ball = new THREE.SphereGeometry(BALL_R, 8, 6);
+      body.push(ball, 0xc9ccd2, new THREE.Matrix4().makeTranslation(CHIP_X - 1.1 + i * 0.2, PH + 0.002 + BALL_R, CHIP_Z - 1.1 + k * 0.2));
+    }
+  // 칩 둘레의 작은 부품(축전기 꼴: 몸통 + 양 끝 금속)
+  for (let i = 0; i < 6; i++)
+    for (const side of [-1, 1]) {
+      const x = CHIP_X - 0.75 + i * 0.3;
+      const z = CHIP_Z + side * 1.02;
+      body.box(0.1, 0.035, 0.05, x, PH + 0.15, z, 0x8a7a62);
+      body.box(0.022, 0.037, 0.052, x - 0.05, PH + 0.15, z, 0xb8bcc4);
+      body.box(0.022, 0.037, 0.052, x + 0.05, PH + 0.15, z, 0xb8bcc4);
+    }
+  // 1번 표시(모서리 작은 점)
+  body.push(new THREE.CylinderGeometry(0.045, 0.045, 0.006, 16), 0xd8dde4, new THREE.Matrix4().makeTranslation(CHIP_X - 1.08, PH + 0.153, CHIP_Z - 1.08));
+  body.box(1.7, 0.05, 1.7, CHIP_X, PH + 0.15, CHIP_Z, 0x2c333d);
   // 입력·출력 쟁반
   body.box(0.78, 0.04, 1.8, -2.25, PH, 0.0, 0x39434f);
   body.box(0.78, 0.04, 1.8, 2.3, PH, 0.0, 0x39434f);

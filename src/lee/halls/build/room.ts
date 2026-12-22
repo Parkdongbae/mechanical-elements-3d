@@ -41,6 +41,10 @@ export function buildRoomDecor(c: Ctx): { update(dt: number, t: number): void } 
 
 /** 천장 트러스 + 등. 구역마다 등 꼴과 빛 색이 다르다 */
 function ceiling(c: Ctx): void {
+  // 천장 것은 따로 묶어 합친다(위에서 내려다볼 때 통째로 숨길 수 있게 — ../ceilingHide)
+  const ceil = new THREE.Group();
+  ceil.name = 'build:ceiling';
+  c.kit.root.add(ceil);
   const truss = c.P.get('bd:truss', () => new THREE.MeshStandardMaterial({ color: c.bright ? 0x9aa1aa : 0x2a2f36, metalness: 0.7, roughness: 0.5 }));
   const lampWarm = c.P.get('bd:lampWarm', () => emissive(WARM, 3.2));
   const lampMid = c.P.get('bd:lampMid', () => emissive(MID, 3.2));
@@ -53,13 +57,13 @@ function ceiling(c: Ctx): void {
     for (const y of [yTop, yBot]) {
       const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, z1 - z0), truss);
       b.position.set(x, y, 0);
-      c.statics.add(b);
+      ceil.add(b);
     }
     for (let z = z0 + 0.6; z < z1 - 0.3; z += 1.6) {
       const dg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.95, 0.07), truss);
       dg.position.set(x, (yTop + yBot) / 2, z);
       dg.rotation.x = (Math.round((z - z0) / 1.6) % 2 ? 1 : -1) * 0.6;
-      c.statics.add(dg);
+      ceil.add(dg);
     }
     for (let z = -12; z <= 12; z += 8) {
       const lx = x + 3;
@@ -67,23 +71,23 @@ function ceiling(c: Ctx): void {
       if (lx > NOW_X) {
         const p = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.05, 0.4), lampCool);
         p.position.set(lx, yBot - 0.45, z);
-        c.statics.add(p);
+        ceil.add(p);
       } else if (lx > NEXT_X) {
         const p = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.05, 20), lampMid);
         p.position.set(lx, yBot - 0.45, z);
-        c.statics.add(p);
+        ceil.add(p);
       } else {
         const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.5, 0.3, 18, 1, true), truss);
         shade.position.set(lx, yBot - 0.55, z);
-        c.statics.add(shade);
+        ceil.add(shade);
         const bulb = new THREE.Mesh(new THREE.CircleGeometry(0.44, 18), lampWarm);
         bulb.rotation.x = Math.PI / 2;
         bulb.position.set(lx, yBot - 0.7, z);
-        c.statics.add(bulb);
+        ceil.add(bulb);
       }
       const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.4, 4), truss);
       cable.position.set(lx, yBot - 0.2, z);
-      c.statics.add(cable);
+      ceil.add(cable);
     }
   }
   // 실제 빛(넓게 은은히): 창업 세대 하나, 다음 세대 넷, 지금 하나
@@ -99,6 +103,7 @@ function ceiling(c: Ctx): void {
   add(MID, 560, 3, 8);
   add(MID, 520, 12, 0);
   add(COOL, 620, 21);
+  mergeStatic(ceil);
 }
 
 /** 천장 철골 보 + 갈고리에 매달린 I형 철골(공사장 느낌, 움직이지 않음) — 창업 세대 위 */

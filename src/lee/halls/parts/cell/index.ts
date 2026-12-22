@@ -43,11 +43,13 @@ export function buildCell(c: Ctx): Zone {
   const disps: Disp[] = [];
   let stations = 0;
   // front: 전시대를 알아보는 자리(가까움 판정·「가기」 자리)를 받침 앞쪽으로 당기는 거리. 모형은 제자리에 둔다.
-  const place = (id: string, T: { title: string; desc: string[] }, verb: string, pos: [number, number], make: () => Disp, reach: number, bubbleY: number, front = 0): void => {
+  // side: 알아보는 자리를 동쪽(+x)으로 옮기는 거리(모형은 제자리) — 「가기」 때 뒤따르는 카메라가 옆 전시 너머로 보지 않게
+  const place = (id: string, T: { title: string; desc: string[] }, verb: string, pos: [number, number], make: () => Disp, reach: number, bubbleY: number, front = 0, side = 0): void => {
     try {
       const d = make();
       d.object.position.z -= front;
-      kit.station({ id, title: T.title, pos: [pos[0], pos[1] + front], object: d.object, pedestal: 'none', collide: 0, spot: false, reach, bubbleY, verb, desc: T.desc, experience: d.experience });
+      d.object.position.x -= side;
+      kit.station({ id, title: T.title, pos: [pos[0] + side, pos[1] + front], object: d.object, pedestal: 'none', collide: 0, spot: false, reach, bubbleY, verb, desc: T.desc, experience: d.experience });
       disps.push(d);
       stations++;
     } catch (e) {
@@ -63,7 +65,8 @@ export function buildCell(c: Ctx): Zone {
   place('parts-battery-first', CELL.batteryFirst, V.play, FIRST_POS, () => buildFirst(c), 4.2, 1.9);
   // 큰 전지 단면은 받침이 넓어 가운데 자리가 사람이 서는 곳에서 멀다 — 알아보는 자리를 앞으로 2 m 당기고 거리를 줄여,
   // 앞에 선 사람에게 옆 전시(전지의 꼴)보다 먼저 잡히게 한다.
-  place('parts-battery-flow', CELL.batteryFlow, V.play, FLOW_POS, () => buildFlow(c), 2.6, 3.4, 2.0);
+  // 「가기」 자리는 받침 앞 조금 동쪽으로(서남쪽 「전지의 꼴」 전시의 검은 판이 카메라와 사람 사이에 끼지 않게)
+  place('parts-battery-flow', CELL.batteryFlow, V.play, FLOW_POS, () => buildFlow(c), 2.6, 3.4, 2.0, 1.2);
   place('parts-battery-shapes', CELL.batteryShapes, V.play, SHAPES_POS, () => buildShapes(c), 4.6, 1.9);
   place('parts-solid-state', CELL.solidState, V.look, SOLID_POS, () => buildSolid(c), 4.4, 2.2);
   try {

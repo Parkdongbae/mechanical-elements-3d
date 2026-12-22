@@ -180,6 +180,8 @@ export const CAP = {
     cardNoneNote: '위에서 부품을 고르면 하는 일이 나와요.',
     litOn: '켜짐',
     litOff: '안 켜져요',
+    litShaky: '화면이 흔들려요',
+    tagWhole: '합쳐 놓은 모습',
     tagTv: '1970년대 텔레비전의 부품 (형태만, 실물 크기)',
     tagRope: '줄로 매단 분해 전시',
     tagScale: '부품 개수와 자리는 줄여서 보였어요'

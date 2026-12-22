@@ -162,7 +162,7 @@ class WaferFace {
     return this.last;
   }
   material(): THREE.MeshStandardMaterial {
-    return new THREE.MeshStandardMaterial({ map: this.tex, emissive: 0xffffff, emissiveMap: this.tex, emissiveIntensity: this.bright ? 0.55 : 0.75, metalness: 0.2, roughness: 0.35, alphaTest: 0.5, side: THREE.DoubleSide });
+    return new THREE.MeshStandardMaterial({ map: this.tex, emissive: 0xffffff, emissiveMap: this.tex, color: this.bright ? 0xffffff : 0x2a2a2a, emissiveIntensity: this.bright ? 0.55 : 0.8, metalness: 0, roughness: this.bright ? 0.5 : 0.8, /* 어두운 모드는 웨이퍼를 비추는 센 등빛에 칩 칸이 하얗게 바래서, 빛 받는 몫을 줄이고 그림 제 색(자체 빛)으로 보이게 */ alphaTest: 0.5, side: THREE.DoubleSide });
   }
 }
 

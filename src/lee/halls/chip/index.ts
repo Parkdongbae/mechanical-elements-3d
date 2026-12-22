@@ -9,6 +9,7 @@ import type { Hall } from '../../../musk/types';
 import type { HallKit } from '../../../musk/kit/hallkit';
 import { mergeStatic } from '../../../musk/kit/merge';
 import { collapseStatics, mergeKitPanels, mergePedestals, mergeStationPools } from '../mergePanels';
+import { ceilingHider } from '../ceilingHide';
 import type { Zone } from './zone';
 import { ROOM_W, ROOM_D, ROOM_H, SPAWN } from './zone';
 import { TEXT } from './data';
@@ -81,6 +82,7 @@ export default function createHall(): Hall {
       // ── 관 전체: 받침·바닥 빛·판 ──
       mergePedestals(kit.root, 'chip:pedestals');
       updaters.push(mergeStationPools(kit.root, 'chip:pools'));
+      updaters.push(ceilingHider(kit, ROOM_H)); // 위에서 내려다볼 때 천장 것 숨기기
       singlePassFlat(kit.root);
       kit.spawn(SPAWN[0], SPAWN[1], Math.PI);
       myKit = kit;
