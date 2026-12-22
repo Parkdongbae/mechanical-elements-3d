@@ -1,0 +1,163 @@
+{
+ "no": 154,
+ "steps": [
+  {
+   "img": "steps/154/step-01.webp",
+   "text": "꼬치를 잘라요. 45 mm 2개, 40 mm 1개, 35 mm 1개, 15 mm 2개예요. 자른 끝은 사포로 다듬어요. 무대는 뒤판이 위를 보게 눕혀 놓아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/154/step-02.webp",
+   "text": "받침의 평평한 뒷면을 뒤판에 대요. 35 mm 꼬치는 F5, 40 mm 꼬치는 M4, 45 mm 꼬치는 R12 구멍에 꽂아요. 받침 기둥 속을 지나 뒤판까지 꼭 끼워요. 15 mm 꼬치 둘은 K1과 K9에 꽂아요. 다섯 꼬치가 받침을 붙잡아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(뒤판에 대는 판 + 굴대 둘 + 도르래 자리 기둥 + 멈춤 기둥 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/154/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/154/step-03.webp",
+   "text": "원판을 돌기가 앞을 보게 F5 기둥에 끼워요. 그 앞에 멈춤 고리 하나를 끼워요. 45 mm 꼬치를 원판의 구멍 난 기둥에 끝까지 꽂아요. 이것이 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원판(돌기 셋 + 손잡이 구멍 기둥, 한 몸)",
+     "n": 1,
+     "icon": "steps/154/part-disk.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/154/step-04.webp",
+   "text": "롤러를 원판 앞면의 오른쪽 아래에 올려놓아요. 레버의 큰 구멍을 M4 기둥에 맞춰 내리면서, 핀이 롤러 구멍에 들어가게 해요. 롤러가 돌기와 부딪치면 원판을 조금 돌려요. 위팔은 굵은 멈춤 기둥의 왼쪽, 아래팔은 가는 멈춤 기둥의 위쪽에 와야 해요. M4 꼬치에 멈춤 고리 하나를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "롤러(레버 끝에서 구르는 작은 바퀴)",
+     "n": 1,
+     "icon": "steps/154/part-roller.webp"
+    },
+    {
+     "kind": "print",
+     "label": "꺾인 레버(두 팔 + 허브 + 롤러 핀, 한 몸)",
+     "n": 1,
+     "icon": "steps/154/part-lever.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/154/step-05.webp",
+   "text": "도르래를 긴 통이 앞을 보게 R12 꼬치에 끼워요. 그 앞에 멈춤 고리 하나를 끼워요. 손으로 돌려 가볍게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "도르래(홈에 끈을 거는 바퀴)",
+     "n": 1,
+     "icon": "steps/154/part-pulley.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/154/step-06.webp",
+   "text": "추 주머니를 만들어요. 100원 동전 6개를 세워서 옆의 낮은 턱 위로 굴려 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추 주머니(100원 동전을 담는 통)",
+     "n": 1,
+     "icon": "steps/154/part-pouch.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전",
+     "n": 6,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/154/step-07.webp",
+   "text": "끈을 35 cm 로 잘라요. 한 끝을 레버 위팔 끝 구멍에 꿰어 두 번 묶어요. 무대를 일으켜 세워요. 끈을 도르래 위로 넘겨 홈에 걸어요. 다른 끝은 주머니 위의 가로 막대에 두 번 묶어요. 주머니 밑이 바닥판에서 손가락 두 개쯤(3 cm) 뜨게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 35 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/154/step-08.webp",
+   "text": "손잡이를 시계 방향으로 천천히 돌려요. 돌기가 롤러를 밀 때마다 추가 올라갔다 내려와요. 반대로 돌리면 돌기가 롤러에 걸려 멈춰요. 그때는 억지로 돌리지 말고 다시 시계 방향으로 돌려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
