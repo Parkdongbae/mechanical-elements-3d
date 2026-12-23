@@ -1,0 +1,137 @@
+{
+ "no": 206,
+ "steps": [
+  {
+   "img": "steps/206/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 50 mm 1개, 40 mm 1개, 30 mm 2개, 20 mm 1개, 15 mm 1개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/206/step-02.webp",
+   "text": "책상에서 해요. 받침판을 굴대 통(부품이 끼워져 도는 굵은 기둥)이 위로 서게 눕혀요. 톱니바퀴를 막힌 면이 위로 오게 들고 아래쪽 굴대 통에 끼워요. 바퀴 속에 누름 판(얇고 휘어지는 판)이 들어가요. 바퀴를 살살 돌리며 끝까지 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(굴대 통 둘, 멈춤 벽과 턱, 울타리 둘, 누름 판이 한 몸)",
+     "n": 1,
+     "icon": "steps/206/part-base.webp"
+    },
+    {
+     "kind": "print",
+     "label": "래칫 바퀴(톱니 40개)",
+     "n": 1,
+     "icon": "steps/206/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/206/step-03.webp",
+   "text": "짧은 미는 폴을 바퀴 오른쪽 위에 눕혀요. 뾰족한 코가 톱니 사이에 들어가야 해요. 그 위에 긴 갈고리 폴을 얹고 코를 바퀴 왼쪽 톱니에 걸어요. 두 폴의 구멍을 겹쳐 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "미는 폴(짧은 것)",
+     "n": 1,
+     "icon": "steps/206/part-push.webp"
+    },
+    {
+     "kind": "print",
+     "label": "갈고리 폴(긴 것)",
+     "n": 1,
+     "icon": "steps/206/part-hook.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/206/step-04.webp",
+   "text": "레버를 위쪽 굴대 통에 끼워요. 손잡이 턱(구멍이 있는 동그란 돋을)이 오른쪽에 오고 위를 봐야 해요. 레버의 작은 구멍을 두 폴의 구멍에 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "레버(흔드는 막대)",
+     "n": 1,
+     "icon": "steps/206/part-lever.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/206/step-05.webp",
+   "text": "20 mm 꼬치를 레버의 작은 구멍에 넣어요. 두 폴의 구멍까지 지나게 밀어요. 꼬치 끝이 레버 앞면과 나란해지면 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/206/step-06.webp",
+   "text": "빗장(문빗장처럼 가로질러 막는 작은 막대) 두 개를 굴대 통 끝의 홈에 오른쪽에서 하나씩 밀어 넣어요. 빗장 구멍이 굴대 통 가운데에 오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "빗장(문빗장처럼 가로질러 막는 작은 막대)",
+     "n": 2,
+     "icon": "steps/206/part-bar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/206/step-07.webp",
+   "text": "묶음을 들어 뒤판 앞에 대요. 30 mm 꼬치는 H5 구멍에, 50 mm 꼬치는 J12 구멍에 꽂아요. 둘 다 빗장과 굴대 통 속을 지나요. 또 하나의 30 mm 꼬치는 아래 울타리를 지나 L1 구멍에, 15 mm 꼬치는 받침판 왼쪽 팔을 지나 E12 구멍에 꽂아요. 네 꼬치 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/206/step-08.webp",
+   "text": "40 mm 꼬치를 손잡이 턱 구멍에 끝까지 밀어 넣어요. 이 꼬치가 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/206/step-09.webp",
+   "text": "손잡이를 두 손가락으로 쥐고 멈출 때까지 천천히 내렸다가 다시 올려요. 레버는 위쪽 멈춤 벽이나 아래쪽 멈춤 턱에 닿으면 멈춰요. 바퀴는 어느 쪽으로 흔들어도 시계 방향으로 돌아요. 끝에서 되돌릴 때는 폴이 다음 톱니에 닿을 때까지 손잡이가 헛가요. 내릴 때는 20 mm쯤, 올릴 때는 7 mm쯤이에요. 1초에 두 번보다 빠르게 흔들지 않아요. 톱니와 폴 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
