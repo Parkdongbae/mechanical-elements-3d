@@ -1,0 +1,145 @@
+{
+ "no": 208,
+ "steps": [
+  {
+   "img": "steps/208/step-01.webp",
+   "text": "꼬치를 잘라요. 30 mm 1개, 25 mm 6개, 15 mm 4개. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/208/step-02.webp",
+   "text": "받침을 뒤판 앞면에 대요. 굵은 기둥이 앞을 보고, 네모난 판이 왼쪽 위로 가요. 15 mm 꼬치 4개를 앞에서 E5·G5·P5·O10 구멍에 꽂아 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판, 휠 기둥, 울타리, 왼쪽 축받이 한 몸)",
+     "n": 1,
+     "icon": "steps/208/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/208/step-03.webp",
+   "text": "피니언을 기둥 왼쪽의 네모난 방에 앞에서 넣어요. 가운데 육각 구멍이 왼쪽과 오른쪽을 보게 하고, 비스듬히 깎인 끝이 왼쪽으로 가게 해요. 홈 바닥에 뚫린 작은 구멍 하나가 앞을 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 피니언(홈 10개)",
+     "n": 1,
+     "icon": "steps/208/part-pinion.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/208/step-04.webp",
+   "text": "축의 가는 끝을 받침 왼쪽의 둥근 구멍에 넣어요. 피니언의 육각 구멍을 꿰고 기둥 속까지 밀어요. 원판에 있는 작은 홈이 앞을 보게 돌려 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "축(둥근 원판 한 몸)",
+     "n": 1,
+     "icon": "steps/208/part-shaft.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/208/step-05.webp",
+   "text": "피니언과 축의 작은 구멍을 앞에서 한 줄로 맞춰요. 25 mm 꼬치를 넣고, 끝이 피니언의 홈 바닥보다 나오지 않게 밀어요. 이제 원판을 돌리면 피니언도 함께 돌아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/208/step-06.webp",
+   "text": "포크(축을 옆으로 옮기는 부품)의 둥근 통에 25 mm 꼬치를 끝까지 꽂아요. 이것이 포크 손잡이예요. 포크의 두 혀 사이에 원판이 끼이게 포크를 앞에서 받침 판에 대요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "포크",
+     "n": 1,
+     "icon": "steps/208/part-fork.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/208/step-07.webp",
+   "text": "25 mm 꼬치 3개를 포크의 빗 모양 구멍 세 개를 지나 D9·F14·O14 구멍에 꽂아, 뒤판 뒤로 2 mm 나오게 밀어요. 꼬치는 빗 모양 구멍의 맨 오른쪽 칸에 와야 해요. 세 꼬치에 모두 2 mm 고리를 끼워요. 고리와 포크 사이는 종이 세 장 두께만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 3,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/208/step-08.webp",
+   "text": "휠의 구멍에 25 mm 꼬치를 끝까지 꽂아 손잡이를 만들어요. 핀이 뒤로 가게 휠을 기둥에 끼워요. 핀이 걸리면 원판을 조금 돌려요. 기둥 끝의 옆 구멍에 30 mm 꼬치를 가로질러 꽂아 양쪽으로 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "핀 휠(핀 54개 한 몸)",
+     "n": 1,
+     "icon": "steps/208/part-wheel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/208/step-09.webp",
+   "text": "휠 손잡이를 돌리며 왼쪽 원판이 몇 바퀴 도는지 세어 봐요. 원판은 손잡이가 아니니 손으로 돌리지 않아요. 빠르기를 바꿀 때는 휠 둘레의 세모 홈 하나를 받침 왼쪽의 세모 화살표 끝에 맞춰 멈춰요. 포크를 살짝 들고 옆으로 한 칸 옮긴 뒤 내려놓아요. 안 밀리면 원판이나 휠을 아주 조금 움직이며 밀어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
