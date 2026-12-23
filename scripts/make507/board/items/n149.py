@@ -12,6 +12,11 @@
 #   · 두 캠은 따로 뽑아(받침 없이 뽑으려고) 뒤 캠 허브의 반달 꼴 끝이 앞 캠의 반달 꼴 홈에 끼워진다 — 반달 꼴이라 어긋난 각이 틀리게는 끼워질 수 없다. 손잡이는 앞 캠 앞면의 꼬치 구멍(판 뒤로 나온 돋움까지 10.5 깊이, 40 mm 꼬치 — 손가락 자리 13.2 mm 와 꼬치 끝 60 mm 를 함께 맞추려고).
 #   · 막대 안내는 모델의 뒤판 고리 둘 대신 뒤판 K6·L4 에 세운 꼬치가 막대의 긴 홈을 지난다(앞은 고리가 막음). 이 두 꼬치는 받침 발도 지나 받침을 함께 붙잡는다(row_peg).
 #   · 되돌림은 원본처럼 지레·막대의 무게(스프링 없음). 두 턱·옆면 턱과 귀·홈 캠 세 길이 안 되는 까닭은 row_weight·simplify 의 숫자.
+#   · 앞을 막는 것(앞으로 당겨도 안 빠짐, row_hold): 앞 캠은 캠 굴대 끝의 창(가로로 뚫린 네모 구멍)에 옆에서 끼운 납작한 축 빗장이 막고, 빗장은 가운데를 지나는 캠 축 꼬치가 잠금.
+#     (얇은 고리로 막으면 손 10 N 이 캠을 기울일 때 고리가 받는 힘이 꼬치 마찰 한계 13.6 N 을 넘음 — cam_loads 의 견줌 값.)
+#     앞 지레는 허브 앞 구멍을 6.6 으로 좁혀(50도 비탈) 고리가 막음. 긴 굴대 구멍이 먼저 버텨 고리는 곧게 당기는 10 N 만 받음. 앞 지레 판은 캠이 지나지 않는 곳을 두껍게.
+#     막대 둘의 아래 끝을 앞으로 당기는 손(row_rod_pull): 뒤 막대는 안내 꼬치 둘에 걸친 막대 덮개가, 앞 막대는 넓은 고리가 아래쪽까지 덮어 막음(얇은 고리는 막대가 지렛대가 되어 14~19 N 을 받음).
+#     뒤 지레도 캠·막대가 지나지 않는 곳을 두껍게. 앞 지레 굴대 구멍을 길게, 앞 캠 놀음을 작게 해 둘이 함께 가장 나쁘게 기울어도 안 스침(both_tilt_gap).
 import io
 import math
 from functools import lru_cache
@@ -65,7 +70,7 @@ BAR_T0, BAR_T1 = 88.0, 94.0        # 넓은 폭에서 끝 폭으로 좁아지는
 TC_B, TC_F = 4.5, 6.0              # 뒤·앞 캠 판 두께(앞 캠 손잡이 구멍은 판 뒤의 돋움까지 깊게 판다)
 TR = 2.8                           # 막대 판 두께
 CAM_R = RBASE + LIFT               # 캠 꼭대기 반지름 36
-HUB_F1 = 38.0                      # 앞 지레 허브 앞끝(앞 지레 굴대 구멍 길이를 길게 — 기울기를 줄이려고)
+HUB_F1 = 44.5                      # 앞 지레 허브 앞끝(앞 지레 굴대 구멍 길이를 길게 — 기울기를 줄이려고)
 LB0 = PAD_T + 0.4                  # 뒤 지레 판 뒤
 LB1 = LB0 + LV_T
 CB0 = 7.9                          # 뒤 캠 판 뒤(= 뒤 지레 앞 + 기울기 몫)
@@ -74,16 +79,16 @@ RBK0 = CB0 - 0.5                   # 뒤 막대 판(뒤 캠 곁을 지나 같은
 RBK1 = RBK0 + TR
 RFT0 = CB1 + 1.4                   # 앞 막대 판(뒤 캠 앞)
 RFT1 = RFT0 + TR
-LF0 = RFT1 + 1.7                   # 앞 지레 판 뒤
+LF0 = RFT1 + 0.4                   # 앞 지레 판 뒤
 LF1 = LF0 + LV_T
 HUB_B1 = LF0 - 0.4                 # 뒤 지레 허브 앞끝
 LBH = HUB_B1 - LB0                 # 뒤 지레 굴대 구멍 길이
 LFH = HUB_F1 - LF0                 # 앞 지레 굴대 구멍 길이
 DT_B = L_LEV * CLR / LBH / 2       # 뒤 지레 끝이 앞뒤로 움직일 수 있는 양(한쪽)
 DT_F = L_LEV * CLR / LFH / 2
-CF0 = LF1 + DT_F + CAM_R * CLR / TC_F / 2 + 0.6   # 앞 캠 판 뒤(= 앞 지레 앞 + 지레 끝·캠 테의 기울기 몫 + 여유 0.6)
+CF0 = 24.26                        # 앞 캠 판 뒤(앞 지레 판과의 틈은 둘이 함께 기울 때까지 both_tilt_gap 이 잼)
 CF1 = CF0 + TC_F                   # 앞 캠 앞면 = 손잡이 구멍 입구
-POST_B1 = CB0 + 1.8 + DT_B         # 뒤 기둥 앞끝(가장 뒤로 기운 때도 캠 판에 1.8 mm 걸림)
+POST_B1 = CB0 + 1.7 + DT_B         # 뒤 기둥 앞끝(가장 뒤로 기운 때도 캠 판에 1.7 mm 걸림)
 POST_F1 = CF0 + 1.8 + DT_F
 POST_BACK = 0.01
 PINHOLE_D = 8.4
@@ -108,11 +113,34 @@ KB = 0.0                           # 뒤 캠 반달 꼴 납작면 방향(캠 꼭
 KF = KB - OFFSET_DEG               # 앞 캠에서는 같은 세계 방향이 이만큼 돌아 있다
 COLLAR_R = 9.5                     # 캠 굴대 아래 받침 목(뒤 캠이 이 위에 얹혀 앞뒤 자리가 정해짐)
 COLLAR_TOP = CB0 - 0.2
-CJ_TIP = CF1 - 0.2                 # 캠 굴대 끝
+# 앞 캠을 막는 축 빗장: 캠 굴대 끝의 창(가로로 뚫린 네모 구멍)을 오른쪽에서 왼쪽으로 지나는 납작한 막대. 가운데 구멍으로 캠 축 꼬치가 지나 옆으로 못 빠짐
+BAR_T = 2.5                        # 빗장 두께
+BAR_HW = K.FIT_D / 2 + 2.05        # 빗장 반폭(가운데 구멍 옆 살 2 넘게)
+BAR_R = 9.0                        # 빗장 반길이(손가락 자리를 비우려고 짧게)
+WIN_HW = BAR_HW + 0.15             # 창 반폭
+WIN_Z0 = CF1 + 0.05                 # 창 바닥
+WIN_Z1 = WIN_Z0 + BAR_T + 0.25     # 창 천장
+BAR_Z0 = WIN_Z0 + 0.1
+ROOF_T = 2.5                       # 창 지붕 두께
+ROOF_HX = 5.0                      # 창 지붕 반폭(양쪽 기둥이 받치는 만큼만 — 공중에 뜬 곳 없이)
+HEAD_TOP = WIN_Z1 + ROOF_T         # 캠 굴대 끝
+HEAD_R = 5.4                       # 굴대 맨 끝 반지름(손가락 자리를 비우려고 비스듬히 깎음)
+BAR_UP = WIN_Z1 - BAR_T - BAR_Z0   # 빗장이 천장에 닿을 때까지 앞으로 노는 양
+CAM_FWD = BAR_Z0 - CF1 + BAR_UP    # 앞 캠이 빗장에 막힐 때까지 앞으로 노는 양
+# 앞 지레 허브의 앞 입술
+LIP_D = 6.6                        # 허브 앞 구멍(고리 바깥 지름 10 보다 좁음)
+LIP_FLAT = 1.0
+HUB_F2 = HUB_F1 + (BORE_D - LIP_D) / 2 * math.tan(math.radians(50.0)) + LIP_FLAT   # 앞 지레 허브의 실제 앞끝(굵은 구멍은 HUB_F1 까지, 그 앞은 50도로 좁아짐)
+PAD_LV = 3.2                       # 앞 지레 판에서 캠이 지나지 않는 곳을 더 두껍게 한 양(앞으로 당기는 손을 버티게)
+PAD_THIN = 1.2                     # 뒤 지레 판에서 뒤 막대가 앞을 지나는 곳을 더 두껍게 한 양(막대 판까지 0.3 남김)
+COVER_T = 2.7                      # 막대 덮개 두께(뒤 막대 앞, 앞 막대 뒤)
+COVER_R = 6.5
+WIDE_R, WIDE_T, WIDE_H = 15.0, 2.5, 5.0     # 넓은 고리(앞 막대 앞): 반지름, 판 두께, 가운데 통까지 높이
+PAD_CLR = 1.5                      # 두꺼운 곳과 캠 꼭대기가 도는 길 사이
 PJ_TIP = HUB_F1 - 0.2              # 지레 굴대 끝
-HUB_CB_TOP = CF0 + SOCK_D - 0.3    # 뒤 캠 반달 꼴 허브 앞끝
+HUB_CB_TOP = CF0 + SOCK_D - 0.2    # 뒤 캠 반달 꼴 허브 앞끝
 ROD_PIN_B0 = LB0 - 0.5             # 뒤 막대 핀 뒤끝(핀은 뒤로 뻗어 지레 판을 지남)
-ROD_PIN_F1 = LF1 + 0.5             # 앞 막대 핀 앞끝(핀은 앞으로 뻗어 지레 판을 지남)
+ROD_PIN_F1 = LF1 + 1.6             # 앞 막대 핀 앞끝(핀은 앞으로 뻗어 지레 판을 지남)
 FACE = CF1
 HANDLE_TIP = FACE - H_DEPTH + HANDLE_LEN
 HB_D0 = FACE - H_DEPTH - HB_FLOOR  # 손잡이 돋움 뒤끝
@@ -125,20 +153,19 @@ MU_LOCK = 0.77                     # 잠김 기준 마찰(이 값의 1.1배 넘�
 SK_LIMIT = 35.0
 E_BAMBOO, E_PLA = 15000.0, 2000.0
 
-C_RING0 = CF1 + RING_GAP
-P_RING0 = HUB_F1 + RING_GAP
+P_RING0 = HUB_F2 + RING_GAP
 GB_RING0 = RBK1 + RING_GAP
 GF_RING0 = RFT1 + RING_GAP
-SK_LEN = dict(c=45, p=55, gb=25, gf=35)
+SK_LEN = dict(c=45, p=65, gb=30, gf=35)
 
 SKEWERS = [
     dict(len=HANDLE_LEN, count=1, use="손잡이(앞 캠 앞면의 구멍에 꽂아요)", at=[]),
-    dict(len=SK_LEN["c"], count=1, use="캠 축 꼬치(캠 굴대 속을 지나 뒤판에 꽂히고, 앞 고리를 받쳐요)", at=[C_H]),
+    dict(len=SK_LEN["c"], count=1, use="캠 축 꼬치(축 빗장과 캠 굴대 속을 지나 뒤판에 꽂히고, 축 빗장을 잠가요)", at=[C_H]),
     dict(len=SK_LEN["p"], count=1, use="지레 축 꼬치(지레 굴대 속을 지나 뒤판에 꽂히고, 앞 고리를 받쳐요)", at=[P_H]),
-    dict(len=SK_LEN["gb"], count=1, use="뒤 막대 안내 꼬치(받침의 작은 발을 지나 뒤판에 꽂히고, 뒤 막대의 긴 홈을 지나요)", at=[GB_H]),
-    dict(len=SK_LEN["gf"], count=1, use="앞 막대 안내 꼬치(받침의 작은 발을 지나 뒤판에 꽂히고, 앞 막대의 긴 홈을 지나요)", at=[GF_H]),
+    dict(len=SK_LEN["gb"], count=1, use="뒤 막대 안내 꼬치(받침 발, 뒤 막대의 긴 홈, 막대 덮개를 지나요)", at=[GB_H]),
+    dict(len=SK_LEN["gf"], count=1, use="앞 막대 안내 꼬치(받침 발, 막대 덮개, 앞 막대의 긴 홈을 지나요)", at=[GF_H]),
 ]
-RINGS = {2: 4, 4: 0}
+RINGS = {2: 1, 4: 0}
 BUY = []
 
 
@@ -317,11 +344,39 @@ def base_plan():
 
 
 @lru_cache(None)
+def axle_c():
+    """캠 굴대(원점 = 축, 꼬치 구멍은 base_solid 에서 한 번에 뚫음): 끝에 빗장이 가로(x)로 지나는 창. 창 천장은 다리처럼 걸쳐 뽑히게 세 층으로 좁힘(긴 홈 0.25, 네모 0.25, 둥근 구멍)"""
+    fh = K.FIT_D / 2 + 0.03                                   # 둥근 구멍보다 조금 넓게(면이 겹쳐 STL 에 틈이 생기지 않게)
+    m = mf.Manifold.cylinder(HEAD_TOP - 1.6 - PAD_T + 0.01, JD / 2, JD / 2, 96).translate((0.0, 0.0, PAD_T - 0.01))
+    m = m + mf.Manifold.cylinder(1.6, JD / 2, HEAD_R, 96).translate((0.0, 0.0, HEAD_TOP - 1.6))
+    m = m - _box3(-9.0, 9.0, -WIN_HW, WIN_HW, WIN_Z0, WIN_Z1)
+    m = m - _box3(-fh, fh, -WIN_HW + 0.02, WIN_HW - 0.02, WIN_Z1 - 0.01, WIN_Z1 + 0.25) - _box3(-fh, fh, -fh, fh, WIN_Z1 + 0.24, WIN_Z1 + 0.5)
+    for sg in (1, -1):
+        x0, x1 = sorted((sg * ROOF_HX, sg * 9.0))
+        m = m - _box3(x0, x1, -9.0, 9.0, WIN_Z1 - 0.01, HEAD_TOP + 1.0)
+    return m
+
+
+def bar_plan():
+    """축 빗장 평면(원점 = 축, 길이가 x): 양 끝이 둥근 납작한 막대, 가운데에 캠 축 꼬치 구멍"""
+    return circ(BAR_R, 128).intersection(box(-20.0, -BAR_HW, 20.0, BAR_HW)).difference(K.fit_hole())
+
+
+@lru_cache(None)
+def bar_solid():
+    return K.prism(bar_plan(), BAR_Z0, BAR_Z0 + BAR_T).translate((C[0], C[1], 0.0))
+
+
+def bar_print():
+    return _flat_down(bar_solid())
+
+
+@lru_cache(None)
 def base_solid():
-    cj = K.prism(circ(JD / 2, 96, *C).difference(K.fit_hole(*C)), PAD_T - 0.01, CJ_TIP)
-    col = K.prism(circ(COLLAR_R, 96, *C).difference(K.fit_hole(*C)), PAD_T - 0.01, COLLAR_TOP)
+    cj = axle_c().translate((C[0], C[1], 0.0))
+    col = K.prism(circ(COLLAR_R, 96, *C), PAD_T - 0.01, COLLAR_TOP)
     pj = K.prism(circ(JD / 2, 96, *P).difference(K.fit_hole(*P)), PAD_T - 0.01, PJ_TIP)
-    return K.prism(base_plan(), 0.0, PAD_T) + cj + col + pj
+    return K.prism(base_plan().union(circ(5.0, 64, *C)), 0.0, PAD_T) + cj + col + pj - K.prism(K.fit_hole(*C), -1.0, HEAD_TOP + 1.0)
 
 
 def base_print():
@@ -413,16 +468,50 @@ def lever_plan(d_pin):
 
 @lru_cache(None)
 def lever_b_ref():
-    hub = K.prism(circ(HUB_R, 96, *P).difference(circ(BORE_D / 2, 96, *P)), LB1 - 0.01, HUB_B1)
-    post = K.prism(circ(RR, 96, *RC0), LB1 - 0.01, POST_B1)
-    return K.prism(lever_plan(PIN_B), LB0, LB1) + hub + post
+    m = K.prism(lever_plan(PIN_B).union(circ(HUB_R - 1.0, 96, *P)), LB0, LB1) + K.prism(circ(HUB_R, 96, *P), LB1 - 0.01, HUB_B1)
+    m = m + K.prism(circ(RR, 96, *RC0), LB1 - 0.01, POST_B1) + pads_b_ref()
+    return m - K.prism(circ(BORE_D / 2, 96, *P), LB0 - 1.0, HUB_B1 + 1.0)
+
+
+@lru_cache(None)
+def pad_plan(d_pin=PIN_F):
+    """지레 판을 더 두껍게 한 곳(지레 각 0도 자세): 지레가 흔들리는 내내 캠 꼭대기가 도는 원(+ PAD_CLR) 밖에 남는 곳만"""
+    lo, hi = -0.3, 10.8
+    sweep = unary_union([circ(CAM_R + PAD_CLR, 128, *_rotp(C, -(lo + (hi - lo) * k / 24.0), P)) for k in range(25)])
+    g = lever_plan(d_pin).union(circ(BORE_D / 2 + 0.5, 96, *P)).buffer(-0.3).intersection(box(P[0] - 20.0, P[1] - 30.0, P[0] + 92.0, P[1] + 30.0)).difference(sweep)
+    return max(_slices(g.buffer(-1.0).buffer(0.99).simplify(0.01)), key=lambda q: q.area)
+
+
+@lru_cache(None)
+def rod_zone_b():
+    """뒤 막대가 지레에서 볼 때 지나는 곳(지레 각 0도 자세로 돌려 모음, 여유 1 mm)"""
+    lo, hi = alpha_range()
+    out = []
+    for k in range(13):
+        al = lo + (hi - lo) * k / 12.0
+        e, th = rod_pose(PIN_B, GB, al)
+        g = LineString([(0.0, 0.0), (0.0, -(ROD_B - ROD_W / 2))]).buffer(ROD_W / 2 + 1.0, 32)
+        out.append(affinity.rotate(affinity.translate(affinity.rotate(g, th, origin=(0, 0)), e[0], e[1]), -al, origin=P))
+    return unary_union(out)
+
+
+@lru_cache(None)
+def pads_b_ref():
+    """뒤 지레의 두껍게 한 곳: 캠이 지나지 않는 곳 전체를 PAD_THIN, 그 가운데 뒤 막대도 지나지 않는 곳은 PAD_LV"""
+    full = pad_plan(PIN_B)
+    high = full.buffer(-0.2).difference(rod_zone_b()).buffer(-1.0).buffer(0.99).simplify(0.01)
+    return K.prism(full, LB1 - 0.01, LB1 + PAD_THIN) + K.prism(high, LB1 - 0.01, LB1 + PAD_LV)
 
 
 @lru_cache(None)
 def lever_f_ref():
-    hub = K.prism(circ(HUB_R, 96, *P).difference(circ(BORE_D / 2, 96, *P)), LF1 - 0.01, HUB_F1)
+    # 굴대 구멍은 회전체 하나로 파냄(굵은 구멍, 50도 비탈, 좁은 앞 구멍) — 겹친 면이 남아 STL 에 틈이 생기지 않게
+    hub = K.prism(circ(HUB_R, 96, *P), LF1 - 0.01, HUB_F2) + K.prism(pad_plan(), LF1 - 0.01, LF1 + PAD_LV)
+    rb, rl, zc = BORE_D / 2, LIP_D / 2, HUB_F2 - LIP_FLAT
+    bore = mf.Manifold.revolve(mf.CrossSection([[(0.0, LF0 - 1.0), (rb, LF0 - 1.0), (rb, HUB_F1), (rl, zc), (rl, HUB_F2 + 1.0), (0.0, HUB_F2 + 1.0)]]), 96)
+    hub = hub + K.prism(lever_plan(PIN_F).union(circ(HUB_R - 1.0, 96, *P)), LF0, LF1) - bore.translate((P[0], P[1], 0.0))
     post = K.prism(circ(RR, 96, *RC0), LF1 - 0.01, POST_F1)
-    return K.prism(lever_plan(PIN_F), LF0, LF1) + hub + post
+    return hub + post
 
 
 def lever_b_solid(alpha_deg):
@@ -530,20 +619,33 @@ def gf_skewer():
     return _sk(GF[0], GF[1], -SK_BACK, SK_LEN["gf"] - SK_BACK)
 
 
-def c_ring():
-    return _ring(C[0], C[1], C_RING0)
-
-
 def p_ring():
     return _ring(P[0], P[1], P_RING0)
 
 
-def gb_ring():
-    return _ring(GB[0], GB[1], GB_RING0)
+def cover_plan():
+    """막대 덮개 평면: 두 안내 꼬치에 걸치는 양 끝이 둥근 판"""
+    return LineString([GB, GF]).buffer(COVER_R, 32).difference(K.fit_hole(*GB)).difference(K.fit_hole(*GF))
 
 
-def gf_ring():
-    return _ring(GF[0], GF[1], GF_RING0)
+@lru_cache(None)
+def cover_solid():
+    return K.prism(cover_plan(), GB_RING0, GB_RING0 + COVER_T)
+
+
+@lru_cache(None)
+def wide_ring():
+    """앞 막대를 막는 넓은 고리: 넓은 판 + 가운데 통(꼬치를 길게 물어 비스듬히 밀려도 버팀)"""
+    m = K.prism(circ(WIDE_R, 128, *GF), GF_RING0, GF_RING0 + WIDE_T) + K.prism(circ(5.0, 96, *GF), GF_RING0 + WIDE_T - 0.01, GF_RING0 + WIDE_H)
+    return m - K.prism(K.fit_hole(*GF), GF_RING0 - 1.0, GF_RING0 + WIDE_H + 1.0)
+
+
+def cover_print():
+    return _flat_down(cover_solid())
+
+
+def wide_print():
+    return _flat_down(wide_ring())
 
 
 def board_slab():
@@ -556,8 +658,8 @@ def base_slab():
 
 def statics():
     return {"뒤판": board_slab(), "바닥판": base_slab(), "받침": base_solid(), "캠 축 꼬치": c_skewer(), "지레 축 꼬치": p_skewer(),
-            "뒤 안내 꼬치": gb_skewer(), "앞 안내 꼬치": gf_skewer(), "캠 앞 고리": c_ring(), "지레 앞 고리": p_ring(),
-            "뒤 안내 고리": gb_ring(), "앞 안내 고리": gf_ring()}
+            "뒤 안내 꼬치": gb_skewer(), "앞 안내 꼬치": gf_skewer(), "축 빗장": bar_solid(), "지레 앞 고리": p_ring(),
+            "막대 덮개": cover_solid(), "넓은 고리": wide_ring()}
 
 
 def dynamics(a_deg):
@@ -574,6 +676,12 @@ PARTS = [
          pose="달걀 판을 바닥에 놓고 허브가 위로 오게 뽑아요(서포트 없이 뽑혀요)"),
     dict(file="149-cam-front.stl", label="앞 캠(두꺼운 달걀 판 + 반달 꼴 홈 + 손잡이 구멍)", count=1, make=cam_f_print,
          pose="앞면(손잡이 구멍이 난 면)을 바닥에 놓고 반달 꼴 홈이 위로 오게 뽑아요(서포트 없이 뽑혀요)"),
+    dict(file="149-bar.stl", label="축 빗장(캠 굴대 끝을 가로질러 앞 캠을 막는 납작한 막대)", count=1, make=bar_print,
+         pose="납작하게 놓고 뽑아요(서포트 없이 뽑혀요)"),
+    dict(file="149-rod-cover.stl", label="막대 덮개(구멍 둘이 난 판, 뒤 막대가 앞으로 못 나오게 막아요)", count=1, make=cover_print,
+         pose="납작하게 놓고 뽑아요(서포트 없이 뽑혀요)"),
+    dict(file="149-bigring.stl", label="넓은 고리(앞 막대가 앞으로 못 나오게 막아요)", count=1, make=wide_print,
+         pose="넓은 면을 바닥에 놓고 가운데 통이 위로 오게 뽑아요(서포트 없이 뽑혀요)"),
     dict(file="149-lever-back.stl", label="뒤 지레(긴 막대 + 굴대 허브 + 캠에 닿는 기둥, 한 몸)", count=1, make=lever_b_print,
          pose="판의 뒷면을 바닥에 놓고 허브·기둥이 위로 서게 뽑아요(서포트 없이 뽑혀요)"),
     dict(file="149-lever-front.stl", label="앞 지레(긴 막대 + 굴대 허브 + 캠에 닿는 기둥, 한 몸)", count=1, make=lever_f_print,
@@ -1044,6 +1152,275 @@ def peg_pull_multi(poly, pegs, loads):
     return best
 
 
+# ═════════════════ 앞 캠·앞 지레가 앞으로 빠지지 않음: 힘이 지나가는 길 ═════════════════
+def portal_frame(P_, xs, h, span, A_leg, I_leg, A_roof, I_roof, E=E_PLA):
+    """아래가 박힌 두 기둥(높이 h, 사이 span)과 지붕 보의 틀에 위로 당기는 힘 P_ 를 xs 자리들에 똑같이 나눠 걸 때(보 이론, 굽힘 + 늘어남).
+    돌려줌: (기둥 [(당기는 힘, 굽힘)], 지붕 [(자리, 굽힘)], 바닥이 받는 힘의 합)"""
+    rx = np.unique(np.round(np.concatenate((np.linspace(-span / 2, span / 2, 21), np.asarray(xs, float))), 4))
+    n = len(rx)
+    ly = np.linspace(0.0, h, 7)[:-1]
+    pts = np.array([(x, h) for x in rx] + [(-span / 2, y) for y in ly] + [(span / 2, y) for y in ly])
+    lc, rc = list(range(n, n + 6)) + [0], list(range(n + 6, n + 12)) + [n - 1]
+    els = [(i, i + 1, A_roof, I_roof, 0) for i in range(n - 1)] + [(a, b, A_leg, I_leg, 1) for c in (lc, rc) for a, b in zip(c[:-1], c[1:])]
+    kk, f = np.zeros((3 * len(pts),) * 2), np.zeros(3 * len(pts))
+    for x in xs:
+        f[3 * int(np.argmin(abs(rx - x))) + 1] += P_ / len(xs)
+    recs = []
+    for a, b, ar, ii, leg in els:
+        d = pts[b] - pts[a]
+        le = float(np.hypot(*d))
+        c, s = d / le
+        b1, b2, b3, ea = 12 * E * ii / le ** 3, 6 * E * ii / le ** 2, 2 * E * ii / le, E * ar / le
+        k = np.array([[ea, 0, 0, -ea, 0, 0], [0, b1, b2, 0, -b1, b2], [0, b2, 2 * b3, 0, -b2, b3], [-ea, 0, 0, ea, 0, 0], [0, -b1, -b2, 0, b1, -b2], [0, b2, b3, 0, -b2, 2 * b3]])
+        t = np.kron(np.eye(2), np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.0]]))
+        dof = [3 * a, 3 * a + 1, 3 * a + 2, 3 * b, 3 * b + 1, 3 * b + 2]
+        kk[np.ix_(dof, dof)] += t.T @ k @ t
+        recs.append((a, b, leg, k @ t, dof))
+    fix = [3 * q + j for q in (n, n + 6) for j in range(3)]
+    free = np.setdiff1d(np.arange(len(f)), fix)
+    u = np.zeros(len(f))
+    u[free] = np.linalg.solve(kk[np.ix_(free, free)], f[free])
+    legs, roof = [], []
+    for a, b, leg, kt, dof in recs:
+        q = kt @ u[dof]
+        for nd, m in ((a, q[2]), (b, q[5])):
+            legs.append((abs(q[0]), abs(m))) if leg else roof.append((float(pts[nd][0]), abs(float(m))))
+    react = kk @ u - f
+    return legs, roof, float(react[3 * n + 1] + react[3 * (n + 6) + 1])
+
+
+def sec_inertia(poly):
+    """단면 다각형(여러 조각도)의 (넓이, 무게중심 가로, 세로줄 둘레 단면 2차 모멘트) — 가로 방향으로 굽는 단면"""
+    ar = sx = ixx = 0.0
+    for q in _slices(poly):
+        for ring, sg in [(q.exterior, 1.0)] + [(h_, -1.0) for h_ in q.interiors]:
+            c = np.asarray(ring.coords)
+            x, y, xn, yn = c[:-1, 0], c[:-1, 1], c[1:, 0], c[1:, 1]
+            cr = x * yn - xn * y
+            s = sg * (1.0 if cr.sum() > 0 else -1.0)
+            ar += s * cr.sum() / 2.0
+            sx += s * ((x + xn) * cr).sum() / 6.0
+            ixx += s * ((x * x + x * xn + xn * xn) * cr).sum() / 12.0
+    return ar, sx / ar, ixx - sx * sx / ar
+
+
+def sec_w(poly):
+    ar, cx, ii = sec_inertia(poly)
+    return ii / max(cx - poly.bounds[0], poly.bounds[2] - cx)
+
+
+@lru_cache(None)
+def cam_loads():
+    """손 10 뉴턴이 앞 캠을 가장 나쁘게 기울이며 앞으로 당길 때 앞을 막는 것이 받는 힘(뉴턴). 손은 손잡이(쥐는 자리, 앞으로 당기는 몫과 옆으로 미는 몫을 가장 나쁘게 섞음) 또는 캠 꼭대기 테.
+    뒤는 뒤 캠 반달 꼴 허브의 납작면(중심에서 9.2)에 닿아 받치고, 굴대는 옆으로만 버틴다고 봄(실제로는 굴대 구멍도 기울임을 나눠 받아 더 작음). 기우는 방향 1도마다.
+    돌려줌: (빗장이 받는 가장 큰 힘, 빗장 끝에만 걸릴 때의 힘, 견줌: 얇은 고리(반지름 5)로 막았다면 고리가 받을 힘, 캠을 굽히는 돌림힘)"""
+    pts = np.array(bar_plan().exterior.coords)
+    arm = hand_d() - (CF0 + CF1) / 2
+    num = lambda rb: max(HAND_N * math.hypot(HR + rb, arm), HAND_N * (CAM_R + rb))   # noqa: E731
+    rb = min(FLAT_DF, COLLAR_R)
+    fs = [(float((pts @ np.array([math.cos(math.radians(k)), math.sin(math.radians(k))])).max()), k) for k in range(180)]
+    return num(rb) / (rb + min(q[0] for q in fs)), num(rb) / (rb + BAR_R), num(rb) / (rb + K.RING_OD / 2), max(HAND_N * math.hypot(HR, arm), HAND_N * CAM_R)
+
+
+@lru_cache(None)
+def hold_stress():
+    """앞으로 당기는 손 10 뉴턴이 지나가는 곳마다 응력: {이름: (값, 한도)}"""
+    f, fe, _, mc = cam_loads()
+    lim_p, lim_v = 15.0 / 1.1, 10.0 / 1.1
+    out = {}
+    # 창 양쪽 기둥(세워 뽑음)과 지붕: 빗장이 옆 모서리로 한쪽 기둥 곁을 다 밀 때 ~ 두 쪽 똑같이 밀 때
+    leg = circ(JD / 2, 128).intersection(box(WIN_HW, -20.0, 20.0, 20.0))
+    a_l, cx, i_l = sec_inertia(leg)
+    w_l = i_l / max(cx - leg.bounds[0], leg.bounds[2] - cx)
+    hx = K.FIT_D / 2
+    strip = ROOF_HX - hx                                      # 구멍 옆 지붕 띠 한 줄의 폭
+    zm = WIN_Z1 + ROOF_T / 2
+    leg_s = roof_s = 0.0
+    for p_, xs, n_st in ((f, [BAR_HW], 2), (f, [-BAR_HW, BAR_HW], 2), (fe, list(np.linspace(-BAR_HW, BAR_HW, 9)), 1), (fe, [-hx, hx], 1)):
+        legs, roof, _ = portal_frame(p_, xs, zm - WIN_Z0, 2 * cx, a_l, i_l, n_st * strip * ROOF_T, n_st * strip * ROOF_T ** 3 / 12)
+        leg_s = max(leg_s, max(n / a_l + m / w_l for n, m in legs))
+        roof_s = max(roof_s, max(m for x, m in roof if abs(x) <= WIN_HW) * 6 / (n_st * strip * ROOF_T ** 2))
+    out["창 양쪽 기둥"] = (leg_s, lim_v)
+    out["창 지붕"] = (roof_s, lim_p)
+    # 빗장: 창 밖으로 나온 끝(지붕 가장자리에서 꺾임)과 가운데 구멍 자리(두 끝이 함께 밀릴 때 가운데 굽힘)
+    xc = math.sqrt(BAR_R ** 2 - BAR_HW ** 2)
+    m_end, m_mid = fe * (BAR_R - ROOF_HX), f / 2 * (xc - ROOF_HX)
+    out["축 빗장"] = (max(max(m_end, m_mid) * 6 / (2 * BAR_HW * BAR_T ** 2), max(m_mid, m_end / 2) * 6 / ((2 * BAR_HW - K.FIT_D) * BAR_T ** 2)), lim_p)
+    # 앞 캠: 축을 지나는 단면(꼭대기 방향에 수직, 실제 입체를 자름)에서 굽힘
+    sec = side_sec(cam_f_local(), 0.0)
+    out["앞 캠(축을 지나는 단면)"] = (1.5 * mc / sec_w(sec), lim_p)
+    out["캠 굴대 뿌리"] = ((HAND_N * math.hypot(HR, hand_d() - PAD_T)) / (math.pi * (JD ** 4 - K.FIT_D ** 4) / (32.0 * JD)) + HAND_N / (math.pi * (JD ** 2 - K.FIT_D ** 2) / 4), lim_v)
+    # 두 지레: 끝(기둥)을 앞으로 당길 때 받침점에서 1 mm 마다 자른 단면(캠 판이 거들지 않는다고 봄)
+    for nm, ref, dp in (("앞", lever_f_ref(), PIN_F), ("뒤", lever_b_ref(), PIN_B)):
+        best = (0.0, 0.0)
+        for k in range(11, 126):
+            sec = side_sec(ref, P[0] + k + 0.02)
+            kt = 2.0 if abs(k - dp) < PINHOLE_D / 2 + 2.0 else 1.5
+            best = max(best, (kt * HAND_N * (L_LEV + RR - k) / sec_w(sec), float(k)))
+        out[f"{nm} 지레 판(받침점에서 {best[1]:.0f} mm)"] = (best[0], lim_p)
+    m_l = HAND_N * (L_LEV + RR)
+    out["지레 굴대 뿌리"] = (m_l / (math.pi * (JD ** 4 - K.FIT_D ** 4) / (32.0 * JD)), lim_v)
+    out["앞 지레 허브 입술"] = (HAND_N * (HUB_R - K.RING_OD / 2 + 2.0) / (math.pi * K.RING_OD * LIP_FLAT ** 2 / 6.0) / 2.0 + HAND_N / (math.pi * LIP_D * LIP_FLAT), lim_v)
+    return out
+
+
+def lever_ring_play():
+    """앞 지레가 기울 때 굴대 구멍 벽에 먼저 닿는 기울기와, 고리와 뒤 허브에 앞뒤로 닿는 기울기(도). 앞이 작으면 기울이는 힘은 굴대가 받고 고리는 곧게 당기는 힘만 받음"""
+    return math.degrees(CLR / LFH), math.degrees((LF0 - HUB_B1) / (HUB_R + K.RING_OD / 2))
+
+
+def cam_play_deg():
+    """앞 캠이 빗장과 뒤 캠 사이에서 앞뒤로 노는 양 때문에 기울 수 있는 가장 큰 각(도)"""
+    return math.degrees((CAM_FWD + (CF0 + SOCK_D - HUB_CB_TOP) + (CB0 - COLLAR_TOP)) / (FLAT_DF + BAR_HW))
+
+
+@lru_cache(None)
+def hold_solid():
+    """입체를 실제로 앞으로 옮김(한 바퀴 15도마다). 겹친 부피(세제곱 mm).
+    free: 노는 양만큼만 갔을 때 가장 큰 겹침. cam: 앞 캠이 더 갔을 때(0.2~2 mm, 지나가야만 빠질 수 있는 구간) 천장에 붙은 빗장과 겹침의 가장 작은 값. bar_up: 빗장이 더 갔을 때 굴대와. bar_side: 빗장이 옆으로 갈 때 캠 축 꼬치와.
+    lever: 앞 지레가 고리 틈보다 더 갔을 때(0.2~2 mm) 고리와(고리는 꼬치에 꼭 끼워 그대로). seat: 제자리에서 빗장·받침·꼬치끼리 겹침"""
+    st = statics()
+    bar, base, sk, rg = st["축 빗장"], st["받침"], st["캠 축 꼬치"], st["지레 앞 고리"]
+    up = lambda m, z: m.translate((0.0, 0.0, float(z)))   # noqa: E731
+    more = (0.2, 0.5, 1.0, 2.0)
+    q = dict(seat=max(_vol(bar, base), _vol(bar, sk), _vol(sk, base), _vol(rg, st["지레 축 꼬치"])), free=_vol(up(bar, BAR_UP - 0.02), base), cam=9e9, lever=9e9)
+    q["bar_up"] = min(_vol(up(bar, BAR_UP + z), base) for z in more)
+    q["bar_side"] = min(_vol(bar.translate((sg * x, 0.0, 0.0)), sk) for sg in (1, -1) for x in (0.3, 1.0, 3.0, 5.0))
+    for k in range(24):
+        c = 15.0 * k
+        cam, lev = cam_f_solid(c), lever_f_solid(alphas(c)[1])
+        q["free"] = max(q["free"], _vol(up(cam, CAM_FWD - 0.02), up(bar, BAR_UP)), _vol(up(cam, CAM_FWD - 0.02), base), _vol(up(lev, RING_GAP - 0.02), rg))
+        q["cam"] = min([q["cam"]] + [_vol(up(cam, CAM_FWD + z), up(bar, BAR_UP)) for z in more])
+        q["lever"] = min([q["lever"]] + [_vol(up(lev, RING_GAP + z), rg) for z in more])
+    return q
+
+
+def pad_gap():
+    """지레의 두껍게 한 곳과 제 캠(손잡이 돋움 포함) 사이, 뒤 지레의 두껍게 한 곳과 뒤 막대 사이 가장 가까운 거리(한 바퀴 5도마다, 실제 입체): (앞, 뒤, 뒤 막대)"""
+    pf, pb = K.prism(pad_plan(), LF1, LF1 + PAD_LV), pads_b_ref()
+    out = [9.0] * 3
+    for k in range(72):
+        ab, af = alphas(5.0 * k)
+        b = _rot3(pb, ab, P)
+        for i, (p_, o) in enumerate(((_rot3(pf, af, P), cam_f_solid(5.0 * k)), (b, cam_b_solid(5.0 * k)), (b, rod_b_solid(ab)))):
+            out[i] = min(out[i], float(p_.min_gap(o, 9.0)))
+    return out
+
+
+@lru_cache(None)
+def both_tilt_gap():
+    """앞 캠과 앞 지레가 서로 다가가는 쪽으로 함께 가장 많이 기울고 앞뒤로도 가장 많이 다가갔을 때 두 판 사이 남는 틈(음수면 스침)과 그 캠 각.
+    위에서 보아 겹치는 자리의 모든 가장자리 점에서: 지레는 굴대 구멍 틈만큼 기움(점마다 받침점에서 먼 만큼) + 고리 틈만큼 앞으로,
+    캠은 뒤 캠 쪽으로 다 밀린 채 빗장에 닿을 때까지 기움(허브 납작면 9.2 밖으로 먼 만큼). 두 기울기의 방향은 점마다 가장 나쁜 쪽(실제보다 나쁘게 봄). 두껍게 한 곳은 캠 길 밖이라 pad_gap 이 봄"""
+    tl = CLR / LFH
+    tc = math.radians(cam_play_deg())
+    back = (CF0 + SOCK_D - HUB_CB_TOP) + (CB0 - COLLAR_TOP)
+    best = (9.0, 0.0)
+    for k in range(180):
+        a = 2.0 * k
+        g = affinity.rotate(_plan_cached(PIN_F), alphas(a)[1], origin=P).intersection(cam_at(NOSE_F0 + a))
+        for q in _slices(g):
+            if q.is_empty or q.geom_type != "Polygon":
+                continue
+            for x, y in q.segmentize(1.0).exterior.coords:
+                v = CF0 - LF1 - tl * math.dist((x, y), P) - RING_GAP - back - tc * max(0.0, math.dist((x, y), C) - FLAT_DF)
+                best = min(best, (v, a))
+    return best
+
+
+# ═════════════════ 막대 아래 끝을 앞으로 당길 때 ═════════════════
+@lru_cache(None)
+def rod_pull():
+    """막대 아래 끝을 손 10 뉴턴으로 앞으로 당김(지레 각 41곳). 막대는 덮개·넓은 고리의 가장 아래 닿는 점을 받침으로 지렛대처럼 돌고 위쪽은 뒤에 있는 것(뒤 막대: 지레 판, 앞 막대: 막대 덮개)에 기댐.
+    닿는 점은 실제 평면을 겹쳐 찾음. 돌려줌: {뒤/앞: dict(F 막는 것이 받는 힘, old 얇은 고리였다면(윗끝 받침은 눈), sk 꼬치 하나가 받는 뽑는 힘, brg 구멍 벽 누름, plate 덮개·고리 판 굽힘, rod 막대 굽힘, bend 꼬치 굽힘, pin 핀 구멍 비틀림, back 막대 눈이 뒤로 밀리는 양)}"""
+    lo, hi = alpha_range()
+    z_rod = 6.0 / ((ROD_W - SLOT_W) * TR ** 2)
+    w_sk = math.pi * K.SKEWER_D ** 3 / 32.0
+    out = {}
+    for who, d_pin, gd, ln, stop, zr in (("뒤", PIN_B, GB, ROD_B, cover_plan(), (RBK0 + RBK1) / 2), ("앞", PIN_F, GF, ROD_F, circ(WIDE_R, 128, *GF), (RFT0 + RFT1) / 2)):
+        q = dict.fromkeys(("F", "old", "sk", "brg", "plate", "rod", "bend", "pin", "back"), 0.0)
+        for k in range(41):
+            al = lo + (hi - lo) * k / 40.0
+            e, th = rod_pose(d_pin, gd, al)
+            body = affinity.translate(affinity.rotate(LineString([(0.0, 0.0), (0.0, -(ln - ROD_W / 2))]).buffer(ROD_W / 2, 32), th, origin=(0, 0)), e[0], e[1])
+            u = _unit((gd[0] - e[0], gd[1] - e[1]))
+            along = lambda g: [(((x - e[0]) * u[0] + (y - e[1]) * u[1]), x, y) for q_ in _slices(g) if q_.geom_type == "Polygon" for x, y in q_.segmentize(0.5).exterior.coords]   # noqa: E731
+            behind = affinity.rotate(_plan_cached(PIN_B), al, origin=P) if who == "뒤" else cover_plan()
+            top = min(along(body.intersection(behind)))[0]
+            low = max(along(body.intersection(stop)))
+            F = HAND_N * max(1.0, (ln - top) / (low[0] - top))
+            q["F"] = max(q["F"], F)
+            q["old"] = max(q["old"], HAND_N * ln / math.dist(e, gd))
+            q["rod"] = max(q["rod"], 1.5 * HAND_N * max(0.0, ln - low[0]) * z_rod)
+            side = HAND_N * ln / math.dist(e, gd) * (zr - PAD_T)                    # 손이 옆으로 밀 때 안내 꼬치 굽힘
+            if who == "뒤":
+                lx, ly = GF[0] - GB[0], GF[1] - GB[1]
+                sp = math.hypot(lx, ly)
+                t = ((low[1] - GB[0]) * lx + (low[2] - GB[1]) * ly) / sp / sp
+                off = abs((low[1] - GB[0]) * ly - (low[2] - GB[1]) * lx) / sp
+                share = max(abs(t), abs(1.0 - t))
+                q["sk"] = max(q["sk"], F * share)
+                m = F * off * max(share, 1.0)
+                q["brg"] = max(q["brg"], 6.0 * m / (K.FIT_D * COVER_T ** 2))
+                mb = F * sp * (t * (1.0 - t) if t < 1.0 else t - 1.0)
+                q["plate"] = max(q["plate"], (mb + m) * 6.0 / ((2 * COVER_R - K.FIT_D) * COVER_T ** 2))
+            else:
+                m = F * math.dist(low[1:], GF)
+                q["sk"] = max(q["sk"], F)
+                q["brg"] = max(q["brg"], 6.0 * m / (K.FIT_D * WIDE_H ** 2))
+                q["plate"] = max(q["plate"], F * (math.dist(low[1:], GF) - 5.0) * 6.0 / (2 * math.sqrt(WIDE_R ** 2 - 25.0) * WIDE_T ** 2))
+                q["back"] = max(q["back"], (RFT0 - GB_RING0 - COVER_T + RING_GAP) * low[0] / (low[0] - top))
+            q["bend"] = max(q["bend"], math.hypot(side, m) / w_sk)
+            q["pin"] = max(q["pin"], 6.0 * HAND_N * ROD_W / (PIN_D * LV_T ** 2))
+        out[who] = q
+    return out
+
+
+@lru_cache(None)
+def rod_hold_solid():
+    """막대를 실제로 앞으로 옮김(한 바퀴 15도마다): (노는 양만큼 갔을 때 가장 큰 겹침, 0.2~2 mm 더 갔을 때 뒤 막대·덮개와 앞 막대·넓은 고리 겹침의 가장 작은 값)"""
+    cv, wr = cover_solid(), wide_ring()
+    free, mb, mf_ = max(_vol(cv, gb_skewer()), _vol(cv, gf_skewer()), _vol(wr, gf_skewer()), _vol(cv, wr)), 9e9, 9e9
+    for k in range(24):
+        ab, af = alphas(15.0 * k)
+        rb, rf = rod_b_solid(ab), rod_f_solid(af)
+        up = lambda m, z: m.translate((0.0, 0.0, z))   # noqa: E731
+        free = max(free, _vol(up(rb, RING_GAP - 0.02), cv), _vol(up(rf, RING_GAP - 0.02), wr))
+        for z in (0.2, 0.5, 1.0, 2.0):
+            mb, mf_ = min(mb, _vol(up(rb, RING_GAP + z), cv)), min(mf_, _vol(up(rf, RING_GAP + z), wr))
+    return free, mb, mf_
+
+
+def row_rod_pull():
+    q = rod_pull()
+    fr, mb, mf_ = rod_hold_solid()
+    lim_p, lim_s = 15.0 / 1.1, SK_LIMIT / 1.1
+    eng = ROD_PIN_F1 - LF0 - q["앞"]["back"]
+    ok = (fr < 0.01 and min(mb, mf_) > 1.0 and eng >= 1.0 and all(v["sk"] < PEG_PULL / 1.1 and max(v["brg"], v["plate"], v["rod"], v["pin"]) < lim_p and v["bend"] < lim_s for v in q.values()))
+    tx = lambda v: (f"막는 것이 받는 힘 {v['F']:.1f} 뉴턴(얇은 고리였다면 {v['old']:.1f}), 꼬치 하나가 받는 뽑는 힘 {v['sk']:.1f}, 구멍 벽 누름 {v['brg']:.1f}, 막는 판 굽힘 {v['plate']:.1f}, "   # noqa: E731
+                    f"막대 굽힘 {v['rod']:.1f}, 핀 구멍 비틀림 {v['pin']:.1f}, 안내 꼬치 굽힘 {v['bend']:.1f}")
+    return K.row(f"막대 아래 끝을 손 10 뉴턴으로 앞으로(또는 옆으로) 당겨도 버팀(지레 각 전 범위 41곳): 뒤 막대는 막대 덮개가, 앞 막대는 넓은 고리가 막고, 꼬치 하나를 뽑는 힘이 {PEG_PULL / 1.1:.1f} 뉴턴 아래, "
+                 f"눕혀 뽑은 곳은 15의 1.1분의 1, 꼬치는 {SK_LIMIT:g}의 1.1분의 1 아래. 입체를 앞으로 옮기면 걸림(한 바퀴 15도마다)",
+                 ok, f"뒤 막대: {tx(q['뒤'])}. 앞 막대: {tx(q['앞'])}. 놀음만큼 갔을 때 겹침 {fr:.4f}, 0.2 mm 만 더 가도 뒤 {mb:.1f}·앞 {mf_:.1f} 세제곱 mm 넘게 걸림. "
+                 f"앞 막대 위쪽이 뒤로 가장 많이({q['앞']['back']:.1f} mm) 밀려도 핀이 앞 지레 구멍에 {eng:.1f} mm 남음")
+
+
+def row_hold():
+    q, st = hold_solid(), hold_stress()
+    f, fe, fr, _ = cam_loads()
+    t_b, t_r = lever_ring_play()
+    pg = pad_gap()
+    ok = (q["seat"] < 0.01 and q["free"] < 0.01 and min(q["cam"], q["lever"], q["bar_up"], q["bar_side"]) > 1.0 and t_b * 1.5 < t_r and HAND_N < PEG_PULL / 1.1
+          and all(v < lim for v, lim in st.values()) and min(pg[:2]) >= 1.0 and pg[2] >= 0.29)
+    return K.row("앞 캠과 앞 지레가 앞으로 빠지지 않음(입체를 실제로 앞으로 옮겨 봄, 한 바퀴 15도마다): 앞 캠은 축 빗장이, 빗장은 캠 굴대의 창과 캠 축 꼬치가, 앞 지레는 허브 앞의 좁은 구멍과 고리가 막음. "
+                 "손 10 뉴턴으로 손잡이·캠 꼭대기·두 지레 끝을 가장 나쁜 방향으로 당길 때 지나가는 곳이 모두 버팀(눕혀 뽑은 곳은 15의 1.1분의 1, 세워 뽑은 곳은 10의 1.1분의 1 아래)",
+                 ok, f"앞 캠은 앞으로 {CAM_FWD:.2f} mm, 앞 지레는 {RING_GAP:g} mm 만 놀고(그때 겹침 {q['free']:.4f}) 0.2 mm 만 더 가도 걸림: 앞 캠과 빗장 {q['cam']:.1f}, 빗장과 굴대 창 {q['bar_up']:.1f}, 빗장이 옆으로 갈 때 꼬치 {q['bar_side']:.1f}, "
+                 f"앞 지레와 고리 {q['lever']:.1f} 세제곱 mm 넘게 겹침(허브 앞 구멍 {LIP_D:g}, 고리 바깥 지름 {K.RING_OD:g}). "
+                 f"빗장이 받는 힘 {f:.0f} 뉴턴(모양으로 막음. 얇은 고리로 막았다면 고리가 {fr:.0f} 뉴턴을 받아 꼬치 마찰 한계 {PEG_PULL / 1.1:.1f} 뉴턴을 넘음). 캠 축 꼬치를 앞으로 당기는 부품은 없음. "
+                 f"앞 지레 고리는 곧게 당기는 {HAND_N:g} 뉴턴만 받음(한도 {PEG_PULL / 1.1:.1f}. 지레는 {t_b:.1f}도 기울면 굴대에 먼저 닿고, 고리에 기울임이 걸리려면 {t_r:.1f}도). "
+                 + ", ".join(f"{k} {v:.1f}" for k, (v, _) in st.items()) + f"(1 제곱밀리미터당 뉴턴). 지레의 두꺼운 곳과 제 캠 사이 앞 {pg[0]:.1f}·뒤 {pg[1]:.1f} mm, 뒤 지레의 두꺼운 곳과 뒤 막대 사이 {pg[2]:.2f} mm")
+
+
 def frame_load_cases():
     """받침과 그 위의 캠·지레를 한 덩어리로 볼 때 바깥에서 들어오는 힘 묶음.
     손: 손 10 뉴턴을 10 방향(앞으로 당기기·뒤로 밀기 포함)으로 손잡이 자리 12곳(30도마다) — 쥐는 곳은 꼬치 끝에서 7.5 mm. 막대 아래 끝을 손 10 뉴턴으로 10 방향.
@@ -1055,6 +1432,10 @@ def frame_load_cases():
         hx, hy = handle_xy(30.0 * k)
         for dv in dirs:
             yield "손잡이 손 10 뉴턴", [((hx, hy, hd), tuple(HAND_N * np.array(dv, float)))]
+    for a in alpha_range():
+        x, y = stud_center(a)
+        for dv in dirs:
+            yield "앞 지레 끝 손 10 뉴턴", [((x, y, LF1), tuple(HAND_N * np.array(dv, float)))]
     for who, d_pin, gd, ln, z in (("뒤", PIN_B, GB, ROD_B, (RBK0 + RBK1) / 2), ("앞", PIN_F, GF, ROD_F, (RFT0 + RFT1) / 2)):
         e, th = rod_pose(d_pin, gd, alpha_range()[0])
         bot = _rotp((e[0], e[1] - ln), th, e)
@@ -1101,10 +1482,10 @@ def peg_worst():
 def row_peg():
     (tp, te, tk), per = peg_worst()
     return K.row(f"받침이 뒤판에서 들뜨지 않음: 받침 판 둘레(볼록 껍질)의 어느 변을 축으로 앞이 들리려 해도 꼬치 하나가 받는 뽑는 힘이 {PEG_PULL / 1.1:.1f} 뉴턴({PEG_PULL:g} 뉴턴 나누기 1.1) 아래 — "
-                 "손잡이에 손 10 뉴턴을 10 방향(앞으로 당기기 포함)으로 12자리에서, 막대 아래 끝에 손 10 뉴턴을 10 방향으로, 막대를 붙잡고 손잡이를 억지로 돌릴 때(2도마다, 두 방향, 마찰 0.3·0.5)",
+                 "손잡이에 손 10 뉴턴을 10 방향(앞으로 당기기 포함)으로 12자리에서, 막대 아래 끝과 앞 지레 끝에 손 10 뉴턴을 10 방향으로, 막대를 붙잡고 손잡이를 억지로 돌릴 때(2도마다, 두 방향, 마찰 0.3·0.5)",
                  tp < PEG_PULL / 1.1,
                  f"받침을 잡는 꼬치 넷(지레 축 {P_H}·캠 축 {C_H} 는 굴대 속, 안내 {GB_H}·{GF_H} 는 받침 발 속, 모두 꼭 끼움). 가장 큰 뽑는 힘 {tp:.1f} 뉴턴({tk}, {te}). 묶음마다: "
-                 + ", ".join(f"{k} {v:.1f}" for k, v in per.items()) + " 뉴턴. 손잡이를 앞으로 당기면 앞 캠이 캠 앞 고리를 거쳐 캠 축 꼬치를 곧게 당겨요(10 뉴턴)")
+                 + ", ".join(f"{k} {v:.1f}" for k, v in per.items()) + " 뉴턴. 손잡이를 앞으로 당기는 힘은 앞 캠, 축 빗장, 캠 굴대의 창, 받침을 차례로 거쳐 이 꼬치 넷이 나눠 받아요. 캠 축 꼬치만 따로 당기는 부품은 없어요")
 
 
 # ═════════════════ 도구: 물샐틈·다리·기울임 ═════════════════
@@ -1248,7 +1629,7 @@ def row_overlap():
                 npair += 1
                 if v > worst:
                     worst, where = v, f"{_wa(a_)} {b_}({c:.0f}도)"
-    return K.row("부품끼리 겹침 0: 뒤·앞 캠, 손잡이 꼬치, 뒤·앞 지레(기둥 포함), 뒤·앞 막대(핀 포함)와 받침·꼬치 넷·고리 넷·뒤판·바닥판을 쌍마다 따로(한 바퀴 24자세, 기둥은 캠 테에 꼭 닿는 자세, "
+    return K.row("부품끼리 겹침 0: 뒤·앞 캠, 손잡이 꼬치, 뒤·앞 지레(기둥 포함), 뒤·앞 막대(핀 포함)와 받침·꼬치 넷·축 빗장·막대 덮개·넓은 고리·고리·뒤판·바닥판을 쌍마다 따로(한 바퀴 24자세, 기둥은 캠 테에 꼭 닿는 자세, "
                  f"{npair}쌍). 캠과 굴대, 허브와 굴대, 핀과 구멍, 막대 홈과 꼬치, 반달 꼴 끼움도 합치지 않고 따로 잼",
                  worst < 0.01, f"가장 큰 겹침 {worst:.4f} 세제곱 mm {where}")
 
@@ -1257,7 +1638,7 @@ ALLOWED = {frozenset(x) for x in [
     ("뒤 캠", "뒤 지레"), ("앞 캠", "앞 지레"), ("뒤 캠", "받침"), ("앞 캠", "받침"), ("뒤 지레", "받침"), ("앞 지레", "받침"),
     ("뒤 캠", "앞 캠"), ("뒤 지레", "뒤 막대"), ("앞 지레", "앞 막대"), ("뒤 막대", "뒤 안내 꼬치"), ("앞 막대", "앞 안내 꼬치"),
     ("손잡이 꼬치", "앞 캠"), ("뒤 지레", "지레 축 꼬치"), ("앞 지레", "지레 축 꼬치"), ("뒤 캠", "캠 축 꼬치"), ("앞 캠", "캠 축 꼬치"),
-    ("뒤 막대", "뒤 안내 고리"), ("앞 막대", "앞 안내 고리"), ("앞 캠", "캠 앞 고리"), ("앞 지레", "지레 앞 고리")]}
+    ("뒤 막대", "막대 덮개"), ("앞 막대", "넓은 고리"), ("앞 캠", "축 빗장"), ("앞 지레", "지레 앞 고리")]}
 
 
 def row_gaps():
@@ -1289,7 +1670,7 @@ def _tilt_parts(c):
     return [("뒤 지레", lever_b_solid(ab), (LB0 + HUB_B1) / 2, th(HUB_B1 - LB0), P),
             ("앞 지레", lever_f_solid(af), (LF0 + HUB_F1) / 2, th(HUB_F1 - LF0), P),
             ("뒤 캠", cam_b_solid(c), (CB0 + HUB_CB_TOP) / 2, th(HUB_CB_TOP - CB0), C),
-            ("앞 캠", cam_f_solid(c), (CF0 + CF1) / 2, th(TC_F), C)]
+            ("앞 캠", cam_f_solid(c), (CF0 + CF1) / 2, max(th(TC_F), cam_play_deg()), C)]
 
 
 def row_tilt():
@@ -1307,7 +1688,7 @@ def row_tilt():
                     for b, v in others:
                         if nm.endswith("캠") and b == "손잡이 꼬치" or nm == "앞 캠" and b == "뒤 캠" or nm == "뒤 캠" and b == "앞 캠":
                             continue
-                        if nm == "뒤 지레" and b == "뒤 막대" or nm == "앞 지레" and b == "앞 막대":
+                        if nm == "뒤 지레" and b == "뒤 막대" or nm == "앞 지레" and b == "앞 막대" or nm == "앞 캠" and b == "축 빗장":     # 빗장은 앞 캠이 기우는 것을 막는 곳(닿아야 막음)
                             continue
                         vol = _vol(t, v)
                         n_ += 1
@@ -1315,12 +1696,14 @@ def row_tilt():
                             worst, where = vol, f"{_wa(nm)} {b}({c:.0f}도)"
     eng_b, eng_f = POST_B1 - DT_B - CB0, POST_F1 - DT_F - CF0
     front_b, front_f = CB1 - (POST_B1 + DT_B), CF1 - (POST_F1 + DT_F)
-    ok = worst < 0.01 and min(eng_b, eng_f) >= 1.5 and min(front_b, front_f) >= 0.0
+    tg = both_tilt_gap()
+    ok = worst < 0.01 and min(eng_b, eng_f) >= 1.5 and min(front_b, front_f) >= 0.0 and tg[0] >= 0.3
     return K.row("기울어도 걸리지 않음(굴대 구멍 틈 0.3 나누기 구멍 길이만큼 입체를 네 방향으로 기울여 잼, 한 바퀴 8자세): 지레·캠이 막대·고리·꼬치·다른 지레·다른 캠에 안 닿음. 기둥은 가장 뒤로 기운 때도 캠 판에 1.5 mm 넘게 걸리고, "
-                 "가장 앞으로 기운 때도 캠 앞면을 넘지 않음",
+                 "가장 앞으로 기운 때도 캠 앞면을 넘지 않음. 앞 캠과 앞 지레가 서로 다가가는 쪽으로 함께 가장 많이 기울고 밀려도 두 판 사이 0.3 mm 이상",
                  ok, f"{n_}쌍 재어 겹친 부피 가장 큼 {worst:.4f} 세제곱 mm {where}. 기울기: 뒤 지레 {math.degrees(CLR / (HUB_B1 - LB0)):.2f}도(끝이 앞뒤로 {DT_B:.2f} mm), "
-                 f"앞 지레 {math.degrees(CLR / (HUB_F1 - LF0)):.2f}도(앞뒤로 {DT_F:.2f}), 뒤 캠 {math.degrees(CLR / (HUB_CB_TOP - CB0)):.2f}도, 앞 캠 {math.degrees(CLR / TC_F):.2f}도. "
-                 f"기둥이 캠 판에 걸린 길이 가장 짧을 때 뒤 {eng_b:.2f}·앞 {eng_f:.2f} mm, 가장 앞으로 기운 때 캠 앞면까지 남는 길이 {front_b:.2f}·{front_f:.2f} mm")
+                 f"앞 지레 {math.degrees(CLR / (HUB_F1 - LF0)):.2f}도(앞뒤로 {DT_F:.2f}), 뒤 캠 {math.degrees(CLR / (HUB_CB_TOP - CB0)):.2f}도, 앞 캠 {max(math.degrees(CLR / TC_F), cam_play_deg()):.2f}도(뒤 캠과 축 빗장 사이에서 기울 수 있는 만큼까지). "
+                 f"기둥이 캠 판에 걸린 길이 가장 짧을 때 뒤 {eng_b:.2f}·앞 {eng_f:.2f} mm, 가장 앞으로 기운 때 캠 앞면까지 남는 길이 {front_b:.2f}·{front_f:.2f} mm. "
+                 f"앞 캠과 앞 지레가 함께 가장 나쁘게 기울 때 두 판 사이 {tg[0]:.2f} mm(캠 {tg[1]:.0f}도)")
 
 
 def _tilt(m, cx, cy, cd, ax_deg, th_deg):
@@ -1387,13 +1770,14 @@ def row_stress():
 def row_stack():
     ring_front = lambda r0: r0 + RING_T
     sk = lambda k, r0: SK_LEN[k] - SK_BACK - ring_front(r0)
-    prot = [sk("c", C_RING0), sk("p", P_RING0), sk("gb", GB_RING0), sk("gf", GF_RING0)]
+    c_out = SK_LEN["c"] - SK_BACK - HEAD_TOP
+    prot = [sk("p", P_RING0), SK_LEN["gb"] - SK_BACK - GB_RING0 - COVER_T, SK_LEN["gf"] - SK_BACK - GF_RING0 - WIDE_H]
     gaps = dict(뒤지레_캠=CB0 - LB1, 뒤캠_앞막대=RFT0 - CB1, 앞막대_앞지레=LF0 - RFT1, 앞지레_앞캠=CF0 - LF1, 받침_뒤지레=LB0 - PAD_T, 뒤지레허브_앞지레=LF0 - HUB_B1)
-    ok = (all(4.5 <= v <= 9.0 for v in prot) and min(gaps.values()) >= 0.35 and CJ_TIP <= CF1 - 0.2 and PJ_TIP <= HUB_F1 - 0.2 and COLLAR_TOP <= CB0 - 0.1
-          and max(SK_LEN["c"], SK_LEN["p"], SK_LEN["gb"], SK_LEN["gf"]) - SK_BACK <= 60.0 and C_RING0 >= CF1 and P_RING0 >= HUB_F1 and GB_RING0 >= RBK1 and GF_RING0 >= RFT1)
-    return K.row("앞뒤 쌓기: 뒤에서 앞으로 받침 판, 뒤 지레, 뒤 캠(곁에 뒤 막대), 앞 막대, 앞 지레, 앞 캠. 고리 넷은 각 꼬치 앞에 있고 꼬치는 고리 앞으로 4.5~9 mm 나옴, 굴대 끝은 고리·막음보다 뒤, 꼬치 앞끝은 뒤판에서 60 mm 이내",
+    ok = (all(4.5 <= v <= 9.0 for v in prot) and min(gaps.values()) >= 0.35 and 1.0 <= c_out <= 5.0 and HEAD_TOP <= 60.0 and PJ_TIP <= HUB_F1 - 0.2 and COLLAR_TOP <= CB0 - 0.1
+          and max(SK_LEN["c"], SK_LEN["p"], SK_LEN["gb"], SK_LEN["gf"]) - SK_BACK <= 60.0 and BAR_Z0 >= CF1 + 0.1 - 1e-9 and P_RING0 >= HUB_F2 and GB_RING0 >= RBK1 and GF_RING0 >= RFT1)
+    return K.row("앞뒤 쌓기: 뒤에서 앞으로 받침 판, 뒤 지레, 뒤 캠(곁에 뒤 막대), 앞 막대, 앞 지레, 앞 캠, 축 빗장. 고리·막대 덮개·넓은 고리는 각 꼬치 앞에 있고 꼬치는 그 앞으로 4.5~9 mm 나옴, 지레 굴대 끝은 허브의 좁은 구멍보다 뒤, 캠 축 꼬치는 굴대 끝 앞으로 1~5 mm 나옴, 꼬치 앞끝은 뒤판에서 60 mm 이내",
                  ok, f"받침 0~{PAD_T:g}, 뒤 지레 {LB0:g}~{LB1:g}(허브 ~{HUB_B1:g}, 기둥 ~{POST_B1:.1f}), 뒤 캠 {CB0:g}~{CB1:g}(허브 ~{HUB_CB_TOP:.1f}), 뒤 막대 {RBK0:g}~{RBK1:g}, 앞 막대 {RFT0:g}~{RFT1:g}, "
-                 f"앞 지레 {LF0:g}~{LF1:g}(허브 ~{HUB_F1:g}, 기둥 ~{POST_F1:.1f}), 앞 캠 {CF0:.1f}~{CF1:.1f}. 꼬치가 고리 앞으로 나온 길이 캠 {prot[0]:.1f}, 지레 {prot[1]:.1f}, 뒤 안내 {prot[2]:.1f}, 앞 안내 {prot[3]:.1f}. "
+                 f"앞 지레 {LF0:g}~{LF1:g}(허브 ~{HUB_F2:.1f}, 기둥 ~{POST_F1:.1f}), 앞 캠 {CF0:.1f}~{CF1:.1f}, 축 빗장 {BAR_Z0:.1f}~{BAR_Z0 + BAR_T:.1f}, 캠 굴대 끝 {HEAD_TOP:.1f}(꼬치가 {c_out:.1f} 나옴). 꼬치가 고리 앞으로 나온 길이 지레 {prot[0]:.1f}, 뒤 안내 {prot[1]:.1f}, 앞 안내 {prot[2]:.1f}. "
                  "이웃 사이 틈: " + ", ".join(f"{k} {v:.1f}" for k, v in gaps.items()))
 
 
@@ -1441,19 +1825,20 @@ def row_path():
     c0 = 0.0
     dyn = dynamics(c0)
     st0 = statics()
-    sk = [gb_skewer(), gf_skewer(), c_skewer(), p_skewer()]
+    sk = [gb_skewer(), gf_skewer(), p_skewer()]
     base = [st0["받침"]] + sk
-    order = [("뒤 지레", ["뒤 지레"]), ("뒤 막대", ["뒤 막대", "뒤 안내 고리"]), ("뒤 캠", ["뒤 캠"]), ("앞 막대", ["앞 막대", "앞 안내 고리"]),
-             ("앞 지레", ["앞 지레", "지레 앞 고리"]), ("앞 캠", ["앞 캠", "캠 앞 고리"]), ("손잡이", ["손잡이 꼬치"])]
+    order = [("뒤 지레", ["뒤 지레"]), ("뒤 막대", ["뒤 막대", "막대 덮개"]), ("뒤 캠", ["뒤 캠"]), ("앞 막대", ["앞 막대", "넓은 고리"]),
+             ("앞 지레", ["앞 지레", "지레 앞 고리"]), ("앞 캠", ["앞 캠"]), ("축 빗장", ["축 빗장", "캠 축 꼬치"]), ("손잡이", ["손잡이 꼬치"])]
     placed = list(base)
     q = {}
     for nm, items in order:
         for it in items:
             m = dyn[it] if it in dyn else st0[it]
-            v = max(_vol(m.translate((0, 0, dz)), o) for dz in (40.0, 25.0, 12.0, 6.0, 3.0, 1.0, 0.0) for o in placed)
+            way = [(0.5 * j, 0.0, 0.0) for j in range(81)] if it == "축 빗장" else [(0.0, 0.0, dz) for dz in (40.0, 25.0, 12.0, 6.0, 3.0, 1.0, 0.0)]     # 빗장만 오른쪽에서 옆으로
+            v = max(_vol(m.translate(w_), o) for w_ in way for o in placed)
             q[it] = v
         placed += [dyn[it] if it in dyn else st0[it] for it in items]
-    return K.row("조립 순서가 입체 경로로 됨(무대를 뒤로 눕힌 채 모두 앞에서 넣음): 받침과 꼬치 넷, 뒤 지레(허브를 지레 굴대에), 뒤 막대(핀을 뒤 지레 구멍에, 긴 홈을 안내 꼬치에)와 고리, 뒤 캠(굴대에), 앞 막대와 고리, 앞 지레, 앞 캠(반달 꼴 홈을 허브에)과 고리, 손잡이",
+    return K.row("조립 순서가 입체 경로로 됨(무대를 뒤로 눕힌 채 앞에서 넣고, 축 빗장만 오른쪽에서 옆으로 밀어 넣음): 받침과 꼬치 셋, 뒤 지레(허브를 지레 굴대에), 뒤 막대(핀을 뒤 지레 구멍에, 긴 홈을 안내 꼬치에)와 고리, 뒤 캠(굴대에), 앞 막대와 고리, 앞 지레, 앞 캠(반달 꼴 홈을 허브에), 축 빗장(캠 굴대의 창에)과 캠 축 꼬치, 손잡이",
                  max(q.values()) < 0.01, "경로를 따라 겹친 부피 가장 큼 " + f"{max(q.values()):.4f} 세제곱 mm(" + ", ".join(f"{k_} {v_:.3f}" for k_, v_ in q.items()) + ")")
 
 
@@ -1468,7 +1853,7 @@ def row_pinch():
         rod_low[who] = _rotp((e[0], e[1] - ln), th, e)[1] - ROD_W / 2 - K.BASE_TOP
     st0 = statics()
     lv = {"뒤": lever_b_solid(lo), "앞": lever_f_solid(lo)}
-    under = {who: min(float(lv[who].min_gap(st0[nm], 30.0)) for nm in ("뒤 안내 꼬치", "앞 안내 꼬치", "뒤 안내 고리", "앞 안내 고리")) for who in lv}
+    under = {who: min(float(lv[who].min_gap(st0[nm], 30.0)) for nm in ("뒤 안내 꼬치", "앞 안내 꼬치", "막대 덮개", "넓은 고리")) for who in lv}
     cam_low = C[1] - CAM_R - K.BASE_TOP
     ok = min(rod_low.values()) > 0.0 and cam_low >= FINGER_GAP and min(under.values()) >= 0.3 and max(w.values()) < 0.2
     return K.row(f"닫히는 틈에 손가락이 끼어도 다치지 않음: 캠과 기둥 사이·지레와 안내 꼬치 사이는 지레와 막대 무게로만 닫히고(캠은 지레를 끌어 내리지 못함), 막대 아래 끝과 바닥판 사이도 무게로만 닫힘, 손으로 돌리는 캠은 바닥판에서 {FINGER_GAP:.1f} mm 넘게 떨어짐. "
@@ -1479,7 +1864,7 @@ def row_pinch():
 
 def plans_for_wall():
     return {"받침": base_plan(), "뒤 지레": lever_plan(PIN_B), "앞 지레": lever_plan(PIN_F), "뒤 캠": LOBE.difference(bore0()), "앞 캠": LOBE.difference(bore0()).difference(K.fit_hole(HR, 0.0)),
-            "뒤 막대": rod_plan(PIN_B, GB, ROD_B), "앞 막대": rod_plan(PIN_F, GF, ROD_F)}
+            "뒤 막대": rod_plan(PIN_B, GB, ROD_B), "앞 막대": rod_plan(PIN_F, GF, ROD_F), "축 빗장": bar_plan(), "막대 덮개": cover_plan()}
 
 
 def row_wall():
@@ -1488,7 +1873,8 @@ def row_wall():
     w_min = {k_: K.min_wall(v_) for k_, v_ in plans.items()}
     wl = {"캠 굴대 벽": JD / 2 - K.FIT_D / 2, "허브 벽": HUB_R - BORE_D / 2, "반달 꼴 허브 납작면 벽": FLAT_DF - BORE_D / 2, "앞 캠 반달 꼴 홈 둘레": RBASE - (HUB_R + 0.2),
           "막대 눈 벽": (ROD_W - PINHOLE_D) / 2, "막대 홈 옆 살": (ROD_W - SLOT_W) / 2, "손잡이 돋움 벽": HB_R - K.FIT_D / 2, "손잡이 돋움 바닥": HB_FLOOR, "받침 판": PAD_T, "받침 목 벽": COLLAR_R - JD / 2,
-          "지레 판": LV_T, "막대 판": TR, "뒤 캠 판": TC_B}
+          "지레 판": LV_T, "막대 판": TR, "뒤 캠 판": TC_B, "축 빗장": BAR_T, "굴대 창 옆 기둥": JD / 2 - WIN_HW, "굴대 창 지붕": ROOF_T, "굴대 창 지붕의 구멍 옆": ROOF_HX - K.FIT_D / 2, "막대 덮개": COVER_T, "넓은 고리 판": WIDE_T, "넓은 고리 통": 5.0 - K.FIT_D / 2, "앞 지레 허브 앞": HUB_R - LIP_D / 2,
+          "앞 캠 홈 바닥": TC_F - SOCK_D}
     return K.row("살 두께 2 mm 이상(받침 판·굴대·받침 목, 캠 판·허브·반달 꼴, 지레 판·막대·허브, 막대 눈·판·긴 홈 옆 살)",
                  min(wl.values()) >= 2.0 - 1e-9 and max(thin.values()) < 1.0 and min(w_min.values()) >= 2.0,
                  ", ".join(f"{k_} {v_:.1f}" for k_, v_ in wl.items()) + " mm. 가장 얇은 살(평면) " + ", ".join(f"{k_} {v_:.1f}" for k_, v_ in w_min.items())
@@ -1511,13 +1897,13 @@ def row_stl():
 
 
 def check():
-    rows = [row_holes(), row_original(), row_motion(), row_dkey(), row_overlap(), row_gaps(), row_tilt(), row_lock(), row_weight(), row_stress(), row_peg(), row_pinch(), row_stack(), row_handle(), row_path(), row_wall()]
+    rows = [row_holes(), row_original(), row_motion(), row_dkey(), row_overlap(), row_gaps(), row_tilt(), row_lock(), row_weight(), row_stress(), row_hold(), row_rod_pull(), row_peg(), row_pinch(), row_stack(), row_handle(), row_path(), row_wall()]
     rows += row_stl()
     lens_ok = all(s_["len"] % 5 == 0 and s_["len"] >= 15 for s_ in SKEWERS)
     sk_txt = GUIDE["steps"][0]
-    rows.append(K.row("꼬치 길이 5 mm 단위·15 mm 이상, 꼬치 자르기 글의 길이·개수가 표와 같음, 뒤판 뒤로 2 mm 나옴, 꼬치 5개·부품 7개·고리 4개",
+    rows.append(K.row("꼬치 길이 5 mm 단위·15 mm 이상, 꼬치 자르기 글의 길이·개수가 표와 같음, 뒤판 뒤로 2 mm 나옴, 꼬치 5개·부품 10개·고리 1개",
                       lens_ok and all(f"{ln} mm {n}개" in sk_txt for ln, n in _sk_totals().items()) and all(f"{ln} mm {n}개" in GUIDE_CAP0 for ln, n in _sk_totals().items())
-                      and sum(s_["count"] for s_ in SKEWERS) == 5 and len(PARTS) == 7 and RINGS[2] == 4,
+                      and sum(s_["count"] for s_ in SKEWERS) == 5 and len(PARTS) == 10 and RINGS[2] == 1,
                       f"손잡이 {HANDLE_LEN} mm(구멍 바닥 {FACE - H_DEPTH:.1f} 에서 끝 {HANDLE_TIP:.1f}), 캠 축 {SK_LEN['c']} mm, 지레 축 {SK_LEN['p']} mm, 뒤 안내 {SK_LEN['gb']} mm, 앞 안내 {SK_LEN['gf']} mm. 고리는 얇은 것 {RINGS[2]}개"))
     texts = [GUIDE["principle"], GUIDE["note"]] + GUIDE["steps"] + GUIDE["ask"] + GUIDE["simplify"] + [r_[0] + " " + r_[2] for r_ in rows]
     bad = [s for s in ("→", "↔", "×", "÷", "−", "Ø", "³", "²", "N/", "°", "±", "%", "≥", "≤", "mm3", "e-", "MPa") if any(s in t for t in texts)]
@@ -1554,17 +1940,19 @@ GUIDE = dict(
     steps=[
         f"꼬치 자르기 표대로 잘라요. {_SK_CNT}예요. {_SK_USE}. 자른 끝은 사포로 매끈하게 다듬어요. 무대는 뒤로 눕혀 뒤판이 위를 보게 놓아요.",
         f"받침의 평평한 뒷면을 뒤판에 대요. 받침에는 굴대(부품을 끼워 돌리는 둥근 기둥) 둘과 작은 발 둘이 있어요. 받침의 굴대를 {P_H}(지레)와 {C_H}(캠)에 맞춰요. "
-        f"{SK_LEN['p']} mm 꼬치를 {P_H} 굴대 구멍으로 뒤판까지 꼭 끼워요. {SK_LEN['c']} mm 꼬치를 {C_H} 굴대 구멍으로 뒤판까지 꼭 끼워요. "
-        f"{SK_LEN['gb']} mm 꼬치는 {GB_H} 발 구멍으로, {SK_LEN['gf']} mm 꼬치는 {GF_H} 발 구멍으로 뒤판까지 꼭 끼워요. 꼬치 넷이 받침을 뒤판에 붙잡아요.",
+        f"{SK_LEN['p']} mm 꼬치를 {P_H} 굴대 구멍으로 뒤판까지 꼭 끼워요. "
+        f"{SK_LEN['gb']} mm 꼬치는 {GB_H} 발 구멍으로, {SK_LEN['gf']} mm 꼬치는 {GF_H} 발 구멍으로 뒤판까지 꼭 끼워요. 꼬치 셋이 받침을 뒤판에 붙잡아요. {C_H} 굴대 구멍은 아직 비워 둬요.",
         f"뒤 지레의 허브(굴대에 끼우는 둥근 통)를 {P_H} 굴대에 끼워 끝까지 밀어요. 지레 끝의 둥근 기둥이 앞을 봐요. "
         f"뒤 막대의 핀을 뒤 지레의 둥근 구멍에 걸어요. 뒤 막대의 긴 홈을 {GB_H} 꼬치에 끼워요. "
-        f"멈춤 고리(꼬치에 끼워 부품이 빠지지 않게 막는 얇은 고리) 하나를 {GB_H} 꼬치에 끼워 막대 앞에 대요.",
+        f"막대 덮개(구멍 둘이 난 작은 판)를 {GB_H} 꼬치와 {GF_H} 꼬치에 함께 끼워요. 뒤 막대 앞에 종이 두 장 두께만큼 틈을 남겨요. 덮개는 뒤 막대가 앞으로 나오지 않게 막아요.",
         f"뒤 캠을 {C_H} 굴대에 끼워요. 굴대 뿌리의 굵은 곳(받침 목이라고 불러요)에 닿을 때까지 밀어요. 반달 꼴(한쪽이 납작한 둥근 꼴) 허브가 앞을 봐요. "
         "뒤 지레의 기둥이 캠 테두리 위에 얹혀요. 손으로 돌려 보아 가볍게 돌아야 해요.",
         f"앞 막대의 긴 홈을 {GF_H} 꼬치에 끼워요. 앞 지레의 허브를 {P_H} 굴대에 끼워요. 이때 앞 막대 핀이 앞 지레의 둥근 구멍에 들어가게 해요. "
-        f"멈춤 고리 하나를 {GF_H} 꼬치에 끼워요. 멈춤 고리 하나를 {P_H} 꼬치에 끼워요.",
-        f"앞 캠 뒷면의 반달 꼴 홈을 뒤 캠 허브의 납작한 면에 맞춰 {C_H} 굴대에 끼워요. 두 캠의 각이 맞아야 들어가요. 앞 지레의 기둥이 앞 캠 테두리 위에 얹혀요. "
-        f"멈춤 고리 하나를 {C_H} 꼬치에 끼워 앞 캠 앞에 대요.",
+        f"넓은 고리의 넓은 면이 막대를 보게 {GF_H} 꼬치에 끼워요. 앞 막대 앞에 종이 두 장 두께만큼 틈을 남겨요. "
+        f"멈춤 고리(꼬치에 끼워 부품이 빠지지 않게 막는 얇은 고리) 하나를 {P_H} 꼬치에 끼워 앞 지레 앞에 대요.",
+        f"앞 캠 뒷면의 반달 꼴 홈을 뒤 캠 허브의 납작한 면에 맞춰 {C_H} 굴대에 끼워요. 두 캠의 각이 맞아야 들어가요. 앞 지레의 기둥이 앞 캠 테두리 위에 얹혀요.",
+        f"굴대 끝에 네모난 창이 보여요. 축 빗장(문빗장처럼 가로질러 막는 납작한 막대)을 이 창에 오른쪽에서 밀어 넣어요. 빗장의 구멍이 굴대 가운데에 오면 {SK_LEN['c']} mm 꼬치를 {C_H} 굴대 구멍으로 넣어요. "
+        "꼬치가 빗장 구멍을 지나 뒤판까지 가게 꼭 끼워요. 이제 빗장도 앞 캠도 앞으로 빠지지 않아요. 앞 캠이 술술 도는지 돌려 봐요.",
         f"{HANDLE_LEN} mm 꼬치를 앞 캠 앞면의 구멍에 끝까지 꽂아요. 이 꼬치가 손잡이예요.",
         "무대를 일으켜 세우고 손잡이를 천천히 돌려요. 두 막대가 번갈아 오르내려요. 반대 방향으로도 돌려 봐요.",
     ],
@@ -1593,10 +1981,14 @@ GUIDE = dict(
         "그래서 오르내리는 길이는 줄지 않아요. 되돌릴 때 헛도는 양(막대가 따라오기 전에 헛도는 양)도 없어요.",
         f"받침점과 캠 축을 같이 옮겼어요. 오른쪽으로 5 mm, 위로 2.5 mm 옮겨 {P_H}와 {C_H} 에 정확히 앉혔어요(둘 사이 거리는 그대로예요). 막대 안내 구멍도 {GB_H}·{GF_H} 로 옮겼어요. "
         f"두 축은 꼬치가 아니라 받침과 한 몸인 지름 {JD:g} mm 굴대 위에서 돌아요. "
+        "앞 캠 앞에는 고리 대신 축 빗장을 넣었어요. 손잡이를 앞으로 당기면 앞 캠이 기울면서 가운데를 세게 밀어요. 얇은 고리는 꼬치에 끼운 뻑뻑함으로만 버텨서 밀려 빠질 수 있어요. 빗장은 굴대의 창에 걸려서 빠지지 않아요. "
+        "앞 지레는 허브 앞쪽 구멍이 좁아서 고리에 걸려요. "
+        "두 막대 앞도 얇은 고리 대신 막대 덮개와 넓은 고리로 막았어요. 막대 아래 끝을 앞으로 당기면 막대가 지렛대가 되어 얇은 고리를 세게 밀어요. 더 아래쪽까지 덮으면 미는 힘이 작아져요. "
         "받침에는 아래 띠와 안내 꼬치 자리 발을 더했어요. 막대를 붙잡고 손잡이를 억지로 돌려도 받침이 뒤판에서 들뜨지 않게 하려는 거예요.",
     ],
     note="받침은 뒷면을 바닥에 놓고 뽑아요. 뒤 캠은 달걀 판을 바닥에 놓고 뽑아요. 앞 캠은 앞면을 바닥에 놓고 뽑아요(손잡이 구멍 둘레의 볼록한 돋움이 위로 와요). "
-         "지레는 판의 뒷면을 바닥에 놓고 뽑아요. 막대는 핀이 위로 오게 눕혀 뽑아요. 모두 서포트(허공에 뜬 곳을 받치는 기둥) 없이 뽑혀요. "
+         "지레는 판의 뒷면을 바닥에 놓고 뽑아요. 막대는 핀이 위로 오게 눕혀 뽑아요. 축 빗장과 막대 덮개는 납작하게 놓고 뽑아요. 넓은 고리는 넓은 면을 바닥에 놓고 뽑아요. 모두 서포트(허공에 뜬 곳을 받치는 기둥) 없이 뽑혀요. "
+         "축 빗장이 굴대의 창에 안 들어가면 창 천장에 늘어진 실을 사포로 다듬어요. "
          "굴대 구멍이 굴대에 빡빡하면 사포로 살짝 다듬어요. 캠 테두리와 기둥은 매끈하게 다듬을수록 부드럽게 미끄러져요. "
          "채움(속을 채우는 정도)은 20퍼센트 이상, 바깥 벽은 3겹으로 해요. 굴대와 막대 핀은 세워 뽑혀서 벽 3겹이 꼭 필요해요.",
 )
@@ -1607,6 +1999,8 @@ C_CAM = ("#cfe5ff", "#1d4ed8")
 C_BASE = ("#d3f0da", "#15803d")
 C_SK = ("#d9b47a", "#6b4f2a")
 C_RING = ("#dbe3ec", "#64748b")
+C_BAR = ("#fecaca", "#b91c1c")
+C_STOP = ("#fbcfe8", "#be185d")
 C_ROD = ("#ede9fe", "#6d28d9")
 C_LEV = ("#ccfbf1", "#0f766e")
 PHI_FIG = 0.0                      # 그림 자세 = 판화 자세(모델 t = 1)
@@ -1619,6 +2013,21 @@ def base2d():
 
 def ring2d(x, y):
     return circ(K.RING_OD / 2, 48, x, y).difference(circ(K.RING_D / 2, 32, x, y))
+
+
+def wide2d():
+    return circ(WIDE_R, 96, *GF).difference(K.fit_hole(*GF))
+
+
+def bar2d():
+    return affinity.translate(bar_plan(), *C)
+
+
+def head2d():
+    """캠 굴대 끝(창 지붕과 양쪽 기둥) — 축 빗장을 앞에서 덮음"""
+    legs = circ(JD / 2, 96).difference(box(-9.0, -WIN_HW, 9.0, WIN_HW))
+    roof = circ(JD / 2, 96).intersection(box(-ROOF_HX, -9.0, ROOF_HX, 9.0))
+    return affinity.translate(unary_union([legs, roof]).difference(K.fit_hole()), *C)
 
 
 def lever2d(which, alpha):
@@ -1680,11 +2089,14 @@ def _front_stack(f, a, ab, af):
     f.path(lever2d("뒤", ab), C_LEV[0], C_LEV[1], 1.2, 0.85)
     f.path(rod2d("뒤", ab), C_ROD[0], C_ROD[1], 1.2, 0.85)
     f.path(cam2d("뒤", a), C_CAM[0], C_CAM[1], 1.2, 0.8)
+    f.path(cover_plan(), C_STOP[0], C_STOP[1], 1.0, 0.95)
     f.path(rod2d("앞", af), C_ROD[0], C_ROD[1], 1.2, 0.85)
     f.path(lever2d("앞", af), "#fde68a", "#b45309", 1.2, 0.85)
     f.path(cam2d("앞", a), "#bfdbfe", "#1e3a8a", 1.2, 0.8)
-    for x, y in (GB, GF, C, P):
-        f.path(ring2d(x, y), C_RING[0], C_RING[1], 1.0)
+    f.path(ring2d(*P), C_RING[0], C_RING[1], 1.0)
+    f.path(wide2d(), C_STOP[0], C_STOP[1], 1.0, 0.85)
+    f.path(bar2d(), C_BAR[0], C_BAR[1], 1.0)
+    f.path(head2d(), C_BASE[0], C_BASE[1], 1.0)
     f.path(post2d(ab), C_LEV[0], C_LEV[1], 1.0, 0.9)
     f.path(post2d(af), "#fde68a", "#b45309", 1.0, 0.9)
 
@@ -1695,7 +2107,7 @@ def draw():
     sc = 3.0
     f.text(20, 28, f"{NO:03d} {NAME} — 앞에서 본 모습(왼쪽)과 캠 축·지레 축 세로줄에서 자른 모습(오른쪽)", "h", "start", px=True)
     oy = 62 + 160.0 * sc
-    f.at(30 + 92 * sc, oy, sc)
+    f.at(42 + 92 * sc, oy, sc)
     f.board(cols=("B", "T"), rows=(1, 14))
     ab, af = alphas(PHI_FIG)
     _front_stack(f, PHI_FIG, ab, af)
@@ -1714,16 +2126,19 @@ def draw():
     f.label(GB[0] + 1, GB[1] + 24, -40, 56, "뒤 막대", "end")
     f.label(GF[0] + 3, GF[1] - 16, 34, 28, "앞 막대", "start")
     f.label(hx + 2.0, hy + 3.0, 78, 126, "손잡이", "start")
+    f.label(C[0] + 8.0, C[1] - 1.0, 78, 58, "축 빗장", "start")
+    f.label(GF[0] + 13.0, GF[1] - 2.0, 36, 40, "넓은 고리", "start")
+    f.label(GB[0] - 4.0, GB[1] - 2.0, -40, 46, "막대 덮개", "end")
     f.label(P[0] - 6, P[1] - 12, -86, 78, "받침", "end")
     # 옆 자름면 둘
     s2 = 2.4
     dyn = dynamics(PHI_FIG)
-    for k, (x0, ox, ttl) in enumerate(((C[0], 640, "캠 축 세로줄 자른 모습"), (P[0], 830, "지레 축 세로줄 자른 모습"))):
+    for k, (x0, ox, ttl) in enumerate(((C[0], 654, "캠 축 세로줄 자른 모습"), (P[0], 840, "지레 축 세로줄 자른 모습"))):
         f.at(ox, oy, s2)
         f.text(ox - 6, 70, ttl, "t", "start", px=True)
         f.path(box(-K.BOARD_T, K.BASE_TOP, 0.0, 150.0), "#e8d3b0", "#9a7b4f", 1.0)
         pieces = [(base_solid(), C_BASE), (dyn["뒤 지레"], C_LEV), (dyn["뒤 막대"], C_ROD), (dyn["뒤 캠"], C_CAM), (dyn["앞 막대"], C_ROD), (dyn["앞 지레"], ("#fde68a", "#b45309")),
-                  (dyn["앞 캠"], ("#bfdbfe", "#1e3a8a")), (c_ring() if k == 0 else p_ring(), C_RING)]
+                  (dyn["앞 캠"], ("#bfdbfe", "#1e3a8a")), (bar_solid(), C_BAR) if k == 0 else (p_ring(), C_RING)]
         if k == 0:
             pieces.append((dyn["손잡이 꼬치"], C_SK))
         for m, (fc, sc_) in pieces:
@@ -1732,7 +2147,7 @@ def draw():
         sk = c_skewer() if k == 0 else p_skewer()
         for g_ in _slices(side_sec(sk, x0)):
             f.path(g_, C_SK[0], C_SK[1], 1.0)
-    f.text(640, 88, "(왼쪽이 뒤판, 오른쪽이 앞)", "s", "start", px=True)
+    f.text(648, 88, "(왼쪽이 뒤판, 오른쪽이 앞)", "s", "start", px=True)
     # 막대 높이 곡선
     cv = curves()
     mc = model_curves()
@@ -1742,7 +2157,7 @@ def draw():
                 [(m[0], m[3][1]) for m in mc[::3]], [(m[0], m[4][1]) for m in mc[::3]])
     y_note = yc + 8 + 150 + 40
     K.notes(f, y_note, [
-        "초록 = 받침(굴대 둘과 띠, 한 몸), 청록 = 뒤 지레, 황토 = 앞 지레, 보라 = 막대 둘, 파랑 = 뒤 캠, 진한 파랑 = 앞 캠, 회색 동그라미 = 멈춤 고리, 갈색 = 꼬치.",
+        "초록 = 받침(굴대 둘과 띠, 한 몸), 청록 = 뒤 지레, 황토 = 앞 지레, 보라 = 막대 둘, 파랑 = 뒤 캠, 진한 파랑 = 앞 캠, 회색 동그라미 = 멈춤 고리, 빨강 = 축 빗장, 분홍 = 막대 덮개와 넓은 고리, 갈색 = 꼬치.",
         f"갈색 동그라미 = 꼬치 끝(파란 글자 = 꽂는 구멍): 지레 축 {P_H}({SK_LEN['p']} mm), 캠 축 {C_H}({SK_LEN['c']} mm), 뒤 막대 안내 {GB_H}({SK_LEN['gb']} mm), 앞 막대 안내 {GF_H}({SK_LEN['gf']} mm). 손잡이 꼬치({HANDLE_LEN} mm)는 앞 캠 앞면에 꽂아요.",
         f"그림은 판화 자세(뒤 캠 꼭대기 {NOSE_B0:g}도, 앞 캠 {NOSE_F0:g}도)예요. 점선 동그라미 = 손잡이가 도는 길(축에서 {HR:g} mm). 화살표 방향(앞에서 보아 시계 반대)으로 돌려요. 원본은 무게로 내려오므로 세워서 써요.",
         f"지레 각 {alpha_range()[0]:.2f}~{alpha_range()[1]:.2f}도, 뒤 막대 핀 {_SS['yb'][0]:.1f}~{_SS['yb'][1]:.1f}, 앞 막대 핀 {_SS['yf'][0]:.1f}~{_SS['yf'][1]:.1f} mm(실제 입체로 잼, 원본과 같음).",
@@ -1772,26 +2187,27 @@ def draw_parts():
     f.text(20, 28, f"{NO:03d} {NAME} — 뽑을 부품 {len(PARTS)}가지(모두 {sum(p['count'] for p in PARTS)}개)와 꼬치 자르기 표", "h", "start", px=True)
     f.text(20, 62, "① 받침 1개 (뒷면이 바닥, 굴대 둘이 위)", "t", "start", px=True)
     _plan_box(f, base2d(), 150, 136, 1.05, C_BASE[0], C_BASE[1])
-    f.text(20, 212, f"판 두께 {PAD_T:g}, 굴대 지름 {JD:g}, 캠 굴대 높이 {CJ_TIP:.1f}, 지레 굴대 높이 {PJ_TIP:.1f}", "s", "start", px=True)
+    f.text(20, 212, f"판 두께 {PAD_T:g}, 굴대 지름 {JD:g}", "s", "start", px=True)
+    f.text(20, 228, f"캠 굴대 높이 {HEAD_TOP:.1f}(끝에 창), 지레 굴대 높이 {PJ_TIP:.1f}", "s", "start", px=True)
     f.text(330, 62, "② 뒤 지레 1개 (판 뒷면이 바닥, 허브·기둥이 위)", "t", "start", px=True)
     _plan_box(f, unary_union([lever_plan(PIN_B), circ(RR, 64, *RC0)]), 480, 140, 1.6, C_LEV[0], C_LEV[1], [(circ(RR, 64, *RC0), "3 2")])
     f.text(340, 212, f"길이 {L_LEV:g}, 핀 구멍 받침점에서 {PIN_B:g}, 판 {LV_T:g}, 허브 길이 {HUB_B1 - LB0:.1f}", "s", "start", px=True)
     f.text(640, 250, "③ 앞 지레 1개 (판 뒷면이 바닥, 허브·기둥이 위)", "t", "start", px=True)
     _plan_box(f, unary_union([lever_plan(PIN_F), circ(RR, 64, *RC0)]), 790, 320, 1.6, "#fde68a", "#b45309", [(circ(RR, 64, *RC0), "3 2")])
-    f.text(640, 385, f"핀 구멍 받침점에서 {PIN_F:g}, 허브 길이 {HUB_F1 - LF0:.1f}(굴대 구멍을 길게)", "s", "start", px=True)
+    f.text(640, 385, f"핀 구멍 받침점에서 {PIN_F:g}, 허브 길이 {HUB_F2 - LF0:.1f}(앞 구멍 지름 {LIP_D:g})", "s", "start", px=True)
     f.text(20, 250, "④ 뒤 캠 1개 (달걀 판이 바닥, 허브가 위)", "t", "start", px=True)
     cb = LOBE.difference(bore0())
     f.at(120, 350, 3.0)
     f.path(cb, C_CAM[0], C_CAM[1], 1.0)
     f.path(d_plan(HUB_R, FLAT_DF, KB), "none", C_CAM[1], 1.0, 1.0, "3 2")
     f.dimension(-RBASE, -CAM_R - 3, CAM_R, -CAM_R - 3, f"바탕 원 {RBASE:g}, 꼭대기 {CAM_R:g}", (0, 14))
-    f.text(20, 350 + 3.0 * CAM_R + 34, f"판 {TC_B:g}, 허브 높이 {HUB_CB_TOP - CB0:.1f}, 구멍 지름 {BORE_D:g}", "s", "start", px=True)
+    f.text(20, 350 + 3.0 * CAM_R + 50, f"판 {TC_B:g}, 허브 높이 {HUB_CB_TOP - CB0:.1f}, 구멍 지름 {BORE_D:g}", "s", "start", px=True)
     f.text(330, 250, "⑤ 앞 캠 1개 (앞면이 바닥, 반달 꼴 홈이 위)", "t", "start", px=True)
     f.at(430, 350, 3.0)
     f.path(LOBE.difference(bore0()).difference(K.fit_hole(HR, 0.0)), "#bfdbfe", "#1e3a8a", 1.0)
     f.path(d_plan(HUB_R + 0.2, FLAT_DF + 0.2, 0.0), "none", "#1e3a8a", 1.0, 1.0, "3 2")
     f.path(K.fit_hole(HR, 0.0), "#ffffff", "#1e3a8a", 1.0)
-    f.text(330, 350 + 3.0 * CAM_R + 34, f"판 {TC_F:g}, 손잡이 구멍 축에서 {HR:g}(깊이 {H_DEPTH:g}), 홈 깊이 {SOCK_D:g}", "s", "start", px=True)
+    f.text(330, 350 + 3.0 * CAM_R + 50, f"판 {TC_F:g}, 손잡이 구멍 축에서 {HR:g}(깊이 {H_DEPTH:g}), 홈 깊이 {SOCK_D:g}", "s", "start", px=True)
     f.text(20, 540, "⑥ 뒤 막대 1개 (핀이 위로)", "t", "start", px=True)
     f.at(120, 600, 3.0)
     f.path(rod_plan(PIN_B, GB, ROD_B), C_ROD[0], C_ROD[1], 1.0)
@@ -1802,6 +2218,19 @@ def draw_parts():
     f.path(rod_plan(PIN_F, GF, ROD_F), C_ROD[0], C_ROD[1], 1.0)
     f.path(circ(PIN_D / 2, 64), "#ddd6fe", C_ROD[1], 1.0)
     f.text(430, 600 + 3.0 * ROD_F + 20, f"길이 {ROD_F:g}, 긴 홈 폭 {SLOT_W:g}", "s", "middle", px=True)
+    f.text(20, 860, "⑧ 축 빗장 1개 (납작하게)", "t", "start", px=True)
+    f.at(120, 905, 3.0)
+    f.path(bar_plan(), C_BAR[0], C_BAR[1], 1.0)
+    f.text(120, 950, f"길이 {2 * BAR_R:g}, 폭 {2 * BAR_HW:.1f}, 두께 {BAR_T:g}", "s", "middle", px=True)
+    f.text(330, 860, "⑨ 막대 덮개 1개 (납작하게)", "t", "start", px=True)
+    f.at(430, 905, 3.0)
+    f.path(affinity.rotate(affinity.translate(cover_plan(), -(GB[0] + GF[0]) / 2, -(GB[1] + GF[1]) / 2), math.degrees(math.atan2(GB[1] - GF[1], GF[0] - GB[0])), origin=(0, 0)), C_STOP[0], C_STOP[1], 1.0)
+    f.text(430, 950, f"구멍 사이 {math.dist(GB, GF):.1f}, 두께 {COVER_T:g}", "s", "middle", px=True)
+    f.text(640, 830, "⑩ 넓은 고리 1개 (넓은 면이 바닥, 통이 위)", "t", "start", px=True)
+    f.at(740, 890, 3.0)
+    f.path(affinity.translate(wide2d(), -GF[0], -GF[1]), C_STOP[0], C_STOP[1], 1.0)
+    f.path(circ(5.0, 64), "none", C_STOP[1], 1.0, 1.0, "3 2")
+    f.text(740, 953, f"지름 {2 * WIDE_R:g}, 판 {WIDE_T:g}, 통까지 높이 {WIDE_H:g}", "s", "middle", px=True)
     x0, y0 = 600, 440
     f.text(x0, y0, "꼬치 자르기 표 (지름 5 mm 대나무 꼬치, 5 mm 단위)", "h", "start", px=True)
     for i, sk in enumerate(SKEWERS):
@@ -1812,7 +2241,7 @@ def draw_parts():
     f.text(x0, yb, f"멈춤 고리 얇은 것 2 mm: {RINGS[2]}개. 두꺼운 것: 없음. 더 살 것: 없음.", "t", "start", px=True)
     big = max(max(p["make"]().bounding_box()[3] - p["make"]().bounding_box()[0], p["make"]().bounding_box()[4] - p["make"]().bounding_box()[1]) for p in PARTS)
     f.text(x0, yb + 24, f"모두 256 mm 출력판 안에 들어가요(가장 큰 것 {big:.0f} mm).", "s", "start", px=True)
-    f.h = max(yb + 50, 600 + 3.0 * ROD_F + 60)
+    f.h = max(yb + 50, 975)
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품 그림")
 
 
@@ -1821,23 +2250,26 @@ def draw_steps():
     ab, af = alphas(a)
     bs, lb, lf = base2d(), lever2d("뒤", ab), lever2d("앞", af)
     rb, rf, cb, cf = rod2d("뒤", ab), rod2d("앞", af), cam2d("뒤", a), cam2d("앞", a)
-    rg = lambda *hs: [ring2d(*h) for h in hs]
+    rg = lambda *hs: [cover_plan() if h == GB else wide2d() if h == GF else ring2d(*h) for h in hs]
     hx, hy = handle_xy(a)
     hand = circ(K.SKEWER_D / 2 + 0.4, 24, hx, hy)
-    allsk = [P_H, C_H, GB_H, GF_H]
+    allsk = [P_H, GB_H, GF_H]
     ttl = "캠 축 꼬치 옆모습(왼쪽이 뒤판, 오른쪽이 앞)"
     base_stack = [("뒤판", K.BOARD_T, "board"), ("받침 판", PAD_T, "old")]
     steps = [
         dict(cap=GUIDE_CAP0, text=[(-10.0, 100.0, "뒤판이 위를 봐요")]),
-        dict(cap=f"받침을 대고 꼬치 넷을 꽂아요: 지레 축 {P_H}({SK_LEN['p']}), 캠 축 {C_H}({SK_LEN['c']}), {GB_H}({SK_LEN['gb']}), {GF_H}({SK_LEN['gf']}).", new=[bs], sk=allsk),
-        dict(cap=f"뒤 지레를 {P_H} 굴대에, 뒤 막대 핀을 지레 구멍에, 긴 홈을 {GB_H} 꼬치에 끼워요. {GB_H} 에 멈춤 고리.", new=[lb, rb] + rg(GB), old=[bs], sk_old=allsk),
+        dict(cap=f"받침을 대고 꼬치 셋을 꽂아요: 지레 축 {P_H}({SK_LEN['p']}), {GB_H}({SK_LEN['gb']}), {GF_H}({SK_LEN['gf']}).", new=[bs], sk=allsk),
+        dict(cap=f"뒤 지레를 {P_H} 굴대에, 뒤 막대 핀을 지레 구멍에, 긴 홈을 {GB_H} 꼬치에 끼워요. 막대 덮개를 {GB_H}·{GF_H} 꼬치에.", new=[lb, rb] + rg(GB), old=[bs], sk_old=allsk),
         dict(cap="뒤 캠을 캠 굴대에 끼워 받침 목에 닿게 밀어요. 반달 꼴 허브가 앞이에요.", new=[cb], old=[bs, lb, rb] + rg(GB), sk_old=allsk,
              stack=base_stack + [("받침 목", CB0 - PAD_T, "old"), ("뒤 캠", HUB_CB_TOP - CB0, "new")], stack_title=ttl),
-        dict(cap=f"앞 막대 긴 홈을 {GF_H} 꼬치에, 앞 지레를 {P_H} 굴대에(막대 핀이 지레 구멍으로). {GF_H}·{P_H} 에 멈춤 고리.", new=[rf, lf] + rg(GF, P), old=[bs, lb, rb, cb] + rg(GB), sk_old=allsk),
-        dict(cap=f"앞 캠의 반달 꼴 홈을 뒤 캠 허브에 맞춰 끼우고 {C_H} 에 멈춤 고리. 각이 안 맞으면 안 들어가요.", new=[cf] + rg(C), old=[bs, lb, rb, cb, rf, lf] + rg(GB, GF, P), sk_old=allsk,
-             stack=base_stack + [("받침 목", CB0 - PAD_T, "old"), ("뒤 캠", CF0 - CB0, "old"), ("앞 캠", CF1 - CF0, "new"), ("", RING_GAP, "gap"), ("고리", RING_T, "ring")], stack_title=ttl),
-        dict(cap=f"{HANDLE_LEN} mm 손잡이 꼬치를 앞 캠 앞면 구멍에 끝까지 꽂아요.", new=[hand], old=[bs, lb, rb, cb, rf, lf, cf] + rg(GB, GF, P, C), sk_old=allsk),
-        dict(cap="무대를 세우고 손잡이를 돌려요. 두 막대가 번갈아 오르내려요.", old=[bs, lb, rb, cb, rf, lf, cf, hand] + rg(GB, GF, P, C), sk_old=allsk,
+        dict(cap=f"앞 막대 긴 홈을 {GF_H} 꼬치에, 앞 지레를 {P_H} 굴대에(막대 핀이 지레 구멍으로). {GF_H} 에 넓은 고리, {P_H} 에 멈춤 고리.", new=[rf, lf] + rg(GF, P), old=[bs, lb, rb, cb] + rg(GB), sk_old=allsk),
+        dict(cap="앞 캠의 반달 꼴 홈을 뒤 캠 허브에 맞춰 끼워요. 각이 안 맞으면 안 들어가요.", new=[cf], old=[bs, lb, rb, cb, rf, lf] + rg(GB, GF, P), sk_old=allsk,
+             stack=base_stack + [("받침 목", CB0 - PAD_T, "old"), ("뒤 캠", CF0 - CB0, "old"), ("앞 캠", CF1 - CF0, "new")], stack_title=ttl),
+        dict(cap=f"축 빗장을 굴대 끝의 창에 오른쪽에서 밀어 넣고, {SK_LEN['c']} mm 꼬치를 {C_H} 굴대 구멍으로 빗장까지 꿰어 꽂아요.", new=[bar2d()], old=[bs, lb, rb, cb, rf, lf, cf] + rg(GB, GF, P), sk=[C_H], sk_old=allsk,
+             arrows=[(C[0] + 34, C[1], C[0] + 14, C[1])],
+             stack=base_stack + [("받침 목", CB0 - PAD_T, "old"), ("뒤 캠", CF0 - CB0, "old"), ("앞 캠", CF1 - CF0, "old"), ("", BAR_Z0 - CF1, "gap"), ("빗장", BAR_T, "new")], stack_title=ttl),
+        dict(cap=f"{HANDLE_LEN} mm 손잡이 꼬치를 앞 캠 앞면 구멍에 끝까지 꽂아요.", new=[hand], old=[bs, lb, rb, cb, rf, lf, cf, bar2d()] + rg(GB, GF, P), sk_old=allsk + [C_H]),
+        dict(cap="무대를 세우고 손잡이를 돌려요. 두 막대가 번갈아 오르내려요.", old=[bs, lb, rb, cb, rf, lf, cf, bar2d(), hand] + rg(GB, GF, P), sk_old=allsk + [C_H],
              spin=[(C[0], C[1], 40.0, 120, 200)], arrows=[(GB[0] + 12, GB[1] + 12, GB[0] + 12, GB[1] + 26), (GF[0] + 12, GF[1] + 26, GF[0] + 12, GF[1] + 12)]),
     ]
     return K.step_sheet(f"{NO:03d}-steps.svg", f"{NO:03d} {NAME} — 만드는 순서(앞에서 본 모습)", steps,
@@ -1850,19 +2282,20 @@ def steps3d():
     a = PHI_FIG
     S = GUIDE["steps"]
     d = dynamics(a)
-    sk4 = [dict(kind="skewer", len=SK_LEN["p"], at=P_H, solid=p_skewer()), dict(kind="skewer", len=SK_LEN["c"], at=C_H, solid=c_skewer()),
+    sk3 = [dict(kind="skewer", len=SK_LEN["p"], at=P_H, solid=p_skewer()),
            dict(kind="skewer", len=SK_LEN["gb"], at=GB_H, solid=gb_skewer()), dict(kind="skewer", len=SK_LEN["gf"], at=GF_H, solid=gf_skewer())]
     return dict(
         turn=0,
         view=dict(az=-30, el=16, zoom=1.4),
         steps=[
             dict(text=S[0], add=[]),
-            dict(text=S[1], add=[dict(kind="print", file="149-base.stl", solid=base_solid())] + sk4),
-            dict(text=S[2], add=[dict(kind="print", file="149-lever-back.stl", solid=d["뒤 지레"]), dict(kind="print", file="149-rod-back.stl", solid=d["뒤 막대"]), dict(kind="ring", t=2, solid=gb_ring())]),
+            dict(text=S[1], add=[dict(kind="print", file="149-base.stl", solid=base_solid())] + sk3),
+            dict(text=S[2], add=[dict(kind="print", file="149-lever-back.stl", solid=d["뒤 지레"]), dict(kind="print", file="149-rod-back.stl", solid=d["뒤 막대"]), dict(kind="print", file="149-rod-cover.stl", solid=cover_solid())]),
             dict(text=S[3], add=[dict(kind="print", file="149-cam-back.stl", solid=d["뒤 캠"])]),
             dict(text=S[4], add=[dict(kind="print", file="149-rod-front.stl", solid=d["앞 막대"]), dict(kind="print", file="149-lever-front.stl", solid=d["앞 지레"]),
-                                 dict(kind="ring", t=2, solid=gf_ring()), dict(kind="ring", t=2, solid=p_ring())]),
-            dict(text=S[5], add=[dict(kind="print", file="149-cam-front.stl", solid=d["앞 캠"]), dict(kind="ring", t=2, solid=c_ring())]),
-            dict(text=S[6], add=[dict(kind="skewer", len=HANDLE_LEN, solid=d["손잡이 꼬치"])]),
-            dict(text=S[7], add=[]),
+                                 dict(kind="print", file="149-bigring.stl", solid=wide_ring()), dict(kind="ring", t=2, solid=p_ring())]),
+            dict(text=S[5], add=[dict(kind="print", file="149-cam-front.stl", solid=d["앞 캠"])]),
+            dict(text=S[6], add=[dict(kind="print", file="149-bar.stl", solid=bar_solid()), dict(kind="skewer", len=SK_LEN["c"], at=C_H, solid=c_skewer())]),
+            dict(text=S[7], add=[dict(kind="skewer", len=HANDLE_LEN, solid=d["손잡이 꼬치"])]),
+            dict(text=S[8], add=[]),
         ])
