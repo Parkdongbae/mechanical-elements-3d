@@ -1,0 +1,104 @@
+{
+ "no": 174,
+ "steps": [
+  {
+   "img": "steps/174/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 40 mm 2개, 15 mm 5개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/174/step-02.webp",
+   "text": "받침을 뒤판 앞에 대요. 가운데에 홈이 난 긴 턱이 작업대예요. 꼬치 구멍이 하나만 튀어나온 쪽이 왼쪽이에요. 15 mm 꼬치 5개를 받침 구멍을 지나 H13·H3·O12·O4·B8 구멍에 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요. J8 구멍은 아직 비워 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(홈 난 작업대, 턱 축 기둥 둘, 막는 기둥 둘 한 몸)",
+     "n": 1,
+     "icon": "steps/174/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/174/step-03.webp",
+   "text": "위 턱은 갈고리(둥글게 굽은 끝) 쪽이 얇고 창이 난 턱이에요. 갈고리가 오른쪽, 둥근 통이 앞쪽으로 오게 들어요. 갈고리를 작업대 위까지 깊이 내린 채 위쪽 기둥에 대요. 기둥 끝에는 귀(작은 혀) 두 개가 있어요. 턱 구멍의 홈을 귀에 맞춰 끝까지 밀어요. 그다음 갈고리를 위로 돌려 막는 기둥에 닿게 해요. 이제 귀에 걸려 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 턱",
+     "n": 1,
+     "icon": "steps/174/part-jaw-up.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/174/step-04.webp",
+   "text": "아래 턱은 꼬리 쪽이 얇고 창이 난 턱이에요. 갈고리가 오른쪽, 둥근 통이 뒤쪽으로 오게 들어요. 갈고리를 작업대 위까지 올린 채 아래쪽 기둥에 끼우고, 갈고리를 아래로 돌려요. 아래 턱의 꼬리가 위 턱의 꼬리 앞을 지나가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 턱",
+     "n": 1,
+     "icon": "steps/174/part-jaw-low.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/174/step-05.webp",
+   "text": "막대의 넓은 등줄기를 뒤로 가게 들어요. 앞코(가운데가 뾰족하게 나온 끝)가 왼쪽이에요. 등줄기를 작업대 홈의 오른쪽 끝에 맞춰 왼쪽으로 밀어 넣어요. 긴 구멍 속에 J8 구멍이 보이면 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "죔쇠 막대",
+     "n": 1,
+     "icon": "steps/174/part-bar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/174/step-06.webp",
+   "text": "40 mm 꼬치를 막대의 긴 구멍으로 넣어 J8 구멍에 꽂아요. 뒤판 뒤로 2 mm 나오게 밀어요. 이 꼬치는 막대가 홈에서 빠지지 않게 막아요. 막대가 있으면 턱도 끼우던 자리로 돌아가지 못해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/174/step-07.webp",
+   "text": "40 mm 꼬치를 막대 오른쪽 끝의 구멍에 위에서 아래로 밀어 넣어요. 위아래로 똑같이 나오게 해요. 이 꼬치가 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/174/step-08.webp",
+   "text": "손잡이의 위아래를 두 손가락으로 잡고 막대를 왼쪽으로 밀어요. 15 mm쯤 가면 막대 끝이 꼬리에 닿고, 거기서 13 mm쯤 더 밀면 갈고리가 막대를 물어요. 축 구멍에 틈이 있어서 꽉 물 때까지 1 mm쯤 더 들어가기도 해요. 막대를 오른쪽으로 빼면 두 턱이 제 무게로 벌어져요. 막대를 밀 때는 꼬리와 막대 끝 사이에 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

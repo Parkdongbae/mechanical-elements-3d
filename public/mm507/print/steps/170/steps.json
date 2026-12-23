@@ -1,0 +1,168 @@
+{
+ "no": 170,
+ "steps": [
+  {
+   "img": "steps/170/step-01.webp",
+   "text": "꼬치를 잘라요. 30 mm 1개, 25 mm 2개, 20 mm 4개, 15 mm 7개예요. 자른 끝은 사포로 다듬어요. 무대는 뒤판이 똑바로 서게 세워 두고 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/170/step-02.webp",
+   "text": "15 mm 꼬치 일곱을 뒤판 A1, B1, N1, A12, B12, N12, N7 구멍에 끝까지 꼭 끼워요. 받침틀(뒤판에 대는 판에 받침이 달린 부품)의 뒷면 구멍 일곱을 이 꼬치에 맞춰 앞에서 끼워요. 판이 뒤판에 닿고, 아래 선반이 바닥판에 닿게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 7,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "받침틀(뒤판에 대는 판 + 위 받침 + 구동 받침 + 아래 선반, 한 몸)",
+     "n": 1,
+     "icon": "steps/170/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/170/step-03.webp",
+   "text": "작은 기어의 가는 끝을 아래 선반 구멍에 세워요. 큰 기어를 이가 오른쪽을 보게 들고, 앞에서 작은 기어와 구동 받침(왼쪽에 선 판 둘) 사이에 넣어요. 오른쪽으로 밀어 두 기어의 이를 물려요. 크랭크(손잡이를 다는 팔)의 긴 축을 왼쪽에서 받침 구멍 둘에 밀어 넣어 큰 기어의 육각 구멍에 끝까지 꽂아요. 20 mm 꼬치를 큰 기어 바로 왼쪽의 축 구멍에 꽂아 가운데에 오게 해요. 이 꼬치가 큰 기어와 크랭크를 못 빠지게 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "작은 베벨 기어(굴대 아래 끝에 끼워요)",
+     "n": 1,
+     "icon": "steps/170/part-pinion.webp"
+    },
+    {
+     "kind": "print",
+     "label": "큰 베벨 기어(육각 구멍)",
+     "n": 1,
+     "icon": "steps/170/part-gear.webp"
+    },
+    {
+     "kind": "print",
+     "label": "크랭크 + 구동 굴대(한 몸, 손잡이 구멍 있음)",
+     "n": 1,
+     "icon": "steps/170/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/170/step-04.webp",
+   "text": "이번 단계와 다음 단계는 책상 위에서 해요. 그림에는 나중에 놓일 자리에 그려 두었어요. 굴대(세로로 도는 축)를 평평한 면이 앞을 보게 잡아요. 안쪽 팔(두 판 사이가 좁은 팔)을 오른쪽에서 머리에 끼워요. 바깥 팔(두 판 사이가 넓은 팔)은 왼쪽에서 끼워요. 두 팔이 가위처럼 엇갈려요. 팔 가운데 구멍을 곡선 막대 위의 굴대 구멍에 맞추고, 30 mm 꼬치를 앞에서 밀어 넣어요. 양 끝이 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "굴대 + 곡선 막대 + 홈 달린 머리(한 몸)",
+     "n": 1,
+     "icon": "steps/170/part-spindle.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안쪽 팔(두 갈래 팔 + 공, 한 몸)",
+     "n": 1,
+     "icon": "steps/170/part-arm-in.webp"
+    },
+    {
+     "kind": "print",
+     "label": "바깥 팔(두 갈래 사이가 더 넓은 팔 + 공, 한 몸)",
+     "n": 1,
+     "icon": "steps/170/part-arm-out.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/170/step-05.webp",
+   "text": "밸브 막대를 구멍이 아래로 가게 들고 굴대 꼭대기의 네모 통로에 위에서 넣어요. 안쪽 링크(폭이 좁은 짧은 막대)의 아래 구멍을 왼쪽 위로 솟은 팔 끝에 맞추고 20 mm 꼬치를 꿰어요. 바깥 링크(폭이 넓은 짧은 막대)는 오른쪽 위로 솟은 팔 끝에 25 mm 꼬치로 이어요. 두 링크의 위 구멍과 밸브 막대 구멍을 굴대의 홈에 맞추고 20 mm 꼬치를 꿰어요. 이 핀이 꼭짓점 핀이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "밸브 막대",
+     "n": 1,
+     "icon": "steps/170/part-rod.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안쪽 링크(폭이 좁은 ㄷ자)",
+     "n": 1,
+     "icon": "steps/170/part-link-in.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "바깥 링크(폭이 넓은 ㄷ자)",
+     "n": 1,
+     "icon": "steps/170/part-link-out.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/170/step-06.webp",
+   "text": "이은 묶음을 통째로 들고 굴대 아래 끝을 위 받침 고리에 위에서 꽂아요. 굴대의 평평한 면과 작은 기어 구멍의 평평한 쪽이 모두 앞을 보게 돌려 바닥까지 내려요. 20 mm 꼬치를 작은 기어 통 앞의 오른쪽 구멍에 밀어 넣어 굴대와 기어를 묶어요. 공을 손으로 벌렸다 놓아 가볍게 내려오는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/170/step-07.webp",
+   "text": "25 mm 꼬치를 크랭크 바깥 면의 구멍에 바닥까지 꽂아요. 손잡이예요. 꽂힌 깊이는 10 mm 예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/170/step-08.webp",
+   "text": "손잡이를 처음에는 천천히 돌려요. 공은 오므린 채로 돌아요. 점점 빨리 돌려 1초에 두 바퀴 가까이 되면 두 공이 벌어지고 밸브 막대가 내려가요. 느리게 돌리면 공이 내려오고 밸브 막대는 올라가요. 거꾸로 돌려도 똑같아요. 1초에 두 바퀴보다 빨리 돌리지 않아요. 벌어진 공은 바닥판 앞끝보다 앞으로 나와서 돌아요. 도는 공과 맞물린 기어에는 손과 얼굴을 가까이 대지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

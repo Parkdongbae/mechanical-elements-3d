@@ -1,0 +1,143 @@
+{
+ "no": 169,
+ "steps": [
+  {
+   "img": "steps/169/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 25 mm 2개, 20 mm 2개, 15 mm 1개예요. 얇은 고리(2 mm) 2개도 준비해요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/169/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 굵은 굴대 통(부품이 끼워져 도는 빈 기둥)이 오른쪽에 오게 해요. 15 mm 꼬치 1개를 받침판 아래쪽 구멍을 지나 K1 구멍에 꽂아요. 25 mm 꼬치 1개를 왼쪽 위 기둥 속으로 넣어 B15 구멍에 꽂아요. 두 꼬치 모두 뒤판 뒤로 2 mm 나오게 밀어요. 오른쪽 굴대 통은 아직 비워 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(주축 굴대 통, 둘째 크랭크 굴대, 위 축과 귀 한 몸)",
+     "n": 1,
+     "icon": "steps/169/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/169/step-03.webp",
+   "text": "주축 크랭크를 오른쪽 굴대 통에 끼워요. 핀이 맨 위에 오게 돌려 둬요. 굴대 빗장(문빗장처럼 가로질러 막는 막대)을 굴대 통 끝의 홈에 왼쪽에서 밀어 넣어요. 빗장 구멍이 가운데에 오면 25 mm 꼬치를 빗장과 굴대 통 속으로 넣어 R7 구멍에 꽂아요. 이제 빗장도 크랭크도 빠지지 않아요. 크랭크가 술술 도는지 돌려 봐요. 입체 그림은 크랭크를 조금 돌려 놓은 모습이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "주축 크랭크(부채꼴 판, 귀가 달린 핀)",
+     "n": 1,
+     "icon": "steps/169/part-crank1.webp"
+    },
+    {
+     "kind": "print",
+     "label": "굴대 빗장(문빗장처럼 가로질러 주축 크랭크를 막는 작은 막대)",
+     "n": 1,
+     "icon": "steps/169/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/169/step-04.webp",
+   "text": "주축 크랭크 핀 끝에는 귀(작은 혀)가 있어요. 링크 구멍에는 열쇠 홈(귀가 지나는 좁은 홈)이 있어요. 크랭크 핀이 맨 위에 있을 때 링크의 다른 끝을 오른쪽 위로 뻗어요. 그러면 귀와 홈이 맞아요. 링크를 끝까지 누르고 반시계 방향으로 반 바퀴쯤 돌려 왼쪽 아래로 접어요. 이제 링크는 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "링크(짧은 막대, 한쪽은 열쇠 홈 구멍, 한쪽은 핀)",
+     "n": 1,
+     "icon": "steps/169/part-link.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/169/step-05.webp",
+   "text": "흔들이 막대를 왼쪽 위 기둥에 끼워요. 막대의 아래 끝을 오른쪽으로 크게 들어 올리면 구멍의 홈이 기둥의 귀와 맞아요. 끝까지 누른 다음 막대를 아래로 내려요. 이제 막대는 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "흔들이 막대(한쪽은 열쇠 홈 구멍, 한쪽은 핀)",
+     "n": 1,
+     "icon": "steps/169/part-rocker.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/169/step-06.webp",
+   "text": "무대를 뒤로 눕혀요. 둘째 크랭크를 가운데 굴대에 끼워요. 손잡이가 앞을 보게 해요. 술술 도는지 돌려 보고, 손잡이가 굴대의 오른쪽 위에 오게 두어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "둘째 크랭크(긴 손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/169/part-crank2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/169/step-07.webp",
+   "text": "연결 막대는 큰 원판이 오른쪽에, 끝 구멍의 좁은 쪽이 앞에 오게 해요. 가운데 큰 구멍을 손잡이에 씌워 내려요. 왼쪽 구멍을 흔들이 막대 핀에 맞춰요. 주축 크랭크와 링크를 움직여 링크 핀을 오른쪽 구멍에 맞춰요. 셋이 다 맞으면 끝까지 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결 막대(구멍 셋, 한쪽 끝이 큰 원판)",
+     "n": 1,
+     "icon": "steps/169/part-pitman.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/169/step-08.webp",
+   "text": "20 mm 꼬치 2개를 연결 막대의 양 끝 구멍으로 끝까지 밀어 넣어요. 얇은 고리를 하나씩 끼워요. 고리와 연결 막대 사이는 종이 열 장 두께만큼 띄워요. 고리가 연결 막대를 막고, 연결 막대가 둘째 크랭크를 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/169/step-09.webp",
+   "text": "무대를 다시 세워요. 손잡이를 연결 막대 바로 앞에서 두 손가락으로 쥐고 천천히 돌려요. 손잡이 끝만 밀면 크랭크가 기울어서 더 뻑뻑해요. 어느 쪽으로 돌려도 돼요. 핀마다 틈이 있어서 방향을 바꿀 때 손잡이가 4도에서 8도쯤 헛돌아요. 움직이는 막대와 크랭크 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
