@@ -1,0 +1,136 @@
+{
+ "no": 172,
+ "steps": [
+  {
+   "img": "steps/172/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 40 mm 1개, 25 mm 2개, 20 mm 1개, 15 mm 2개예요. 얇은 고리(2 mm)도 1개 준비해요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/172/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 굵은 통 둘이 앞을 보고, 하나는 왼쪽 위에, 하나는 오른쪽 아래에 오게 해요. 달걀 모양 홈도 앞에 보여요. 통은 굴대(부품이 끼워져 도는 기둥)예요. 15 mm 꼬치 2개를 받침판 구멍을 지나 L14·J2 구멍에 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(굴대 통 둘과 달걀 홈이 있는 판)",
+     "n": 1,
+     "icon": "steps/172/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/172/step-03.webp",
+   "text": "크랭크를 왼쪽 통에 끼워요. 핀(짧은 기둥)이 앞을 보고 왼쪽에 오게 해요. 그러면 크랭크 옆의 트인 곳이 오른쪽을 봐요. 그리로 빗장(문빗장처럼 가로질러 막는 막대)을 통 끝의 홈에 밀어 넣어요. 25 mm 꼬치를 빗장 구멍과 D9 구멍에 꽂아요. 남은 꼬치로 눌러 뒤판 뒤로 2 mm 나오게 해요. 이제 크랭크가 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크(한 바퀴 도는 짧은 팔)",
+     "n": 1,
+     "icon": "steps/172/part-crank.webp"
+    },
+    {
+     "kind": "print",
+     "label": "빗장(문빗장처럼 가로질러 막는 작은 막대)",
+     "n": 1,
+     "icon": "steps/172/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/172/step-04.webp",
+   "text": "흔들이를 오른쪽 통에 끼워요. 핀이 앞을 보고 위쪽에 오게 해요. 남은 빗장을 오른쪽에서 똑같이 밀어 넣어요. 25 mm 꼬치를 빗장 구멍과 Q4 구멍에 꽂고 똑같이 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "흔들이(날개가 달린 팔)",
+     "n": 1,
+     "icon": "steps/172/part-rocker.webp"
+    },
+    {
+     "kind": "print",
+     "label": "빗장(문빗장처럼 가로질러 막는 작은 막대)",
+     "n": 1,
+     "icon": "steps/172/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/172/step-05.webp",
+   "text": "막대의 대롱(속이 빈 짧은 관)이 뒤를 보게 들어요. 대롱에 가까운 쪽 구멍은 크랭크 핀에, 먼 쪽 구멍은 흔들이 핀에 끼워요. 크랭크 핀은 막대를 뚫고 앞으로 나와요. 이때 흔들이 핀이 흔들이 통보다 위쪽에 있어야 해요. 아래쪽에 두면 다른 길을 그려요. 20 mm 꼬치를 오른쪽 구멍으로 끝까지 밀어 넣어요. 얇은 고리를 끼워요. 고리와 막대 사이는 종이 세 장 두께만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대(대롱이 달린 긴 연결 막대)",
+     "n": 1,
+     "icon": "steps/172/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/172/step-06.webp",
+   "text": "크랭크 핀 앞에 가는 기둥이 있어요. 손잡이 통의 넓은 구멍을 그 기둥에 씌우고 핀에 닿을 때까지 밀어요. 40 mm 꼬치를 손잡이 통의 앞 구멍으로 끝까지 밀어 넣어요. 남은 꼬치로 눌러 꼬치 끝이 통 속에 2 mm 쯤 숨게 해요. 이제 막대가 앞으로 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 통(크랭크의 가는 기둥에 씌우는 둥근 손잡이)",
+     "n": 1,
+     "icon": "steps/172/part-knob.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/172/step-07.webp",
+   "text": "손잡이를 막대 가까이에서 두 손가락으로 쥐고 천천히 돌려요. 손잡이 끝만 밀면 크랭크가 기울어 조금 더 뻑뻑해져요. 어느 쪽으로 돌려도 돼요. 구멍마다 틈이 있어서 손잡이는 3도쯤 헛돌고 나서 대롱을 움직여요. 앞에서 대롱 구멍을 들여다봐요. 구멍이 받침판의 달걀 홈 위를 따라가요. 도는 동안 막대와 팔 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
