@@ -1,0 +1,142 @@
+{
+ "no": 158,
+ "steps": [
+  {
+   "img": "steps/158/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 55 mm 1개, 40 mm 1개, 25 mm 1개, 20 mm 1개, 15 mm 3개예요. 자른 끝은 사포로 다듬어요. 100원 동전 10개도 준비해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/158/step-02.webp",
+   "text": "무대를 뒤로 눕혀요. 받침을 뒤판에 대요. 15 mm 꼬치 3개를 I1·P2·S3 구멍에 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요. 받침의 굵고 둥근 관 속은 아직 비워 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(종 모양 받침대, 원판 축 관, 발판 기둥, 가림턱, 한 몸)",
+     "n": 1,
+     "icon": "steps/158/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 3,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/158/step-03.webp",
+   "text": "원판을 받침 관에 끼워요. 크랭크 핀이 위를 봐요. 원판의 둥근 주머니 다섯 곳에 100원 동전을 2개씩 포개 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원판(동전 주머니 다섯, 크랭크 기둥과 핀, 손잡이 구멍, 한 몸)",
+     "n": 1,
+     "icon": "steps/158/part-disk.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전 2개",
+     "n": 5,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/158/step-04.webp",
+   "text": "큰 빗장판(문빗장처럼 가로질러 막는 판)을 원판 왼쪽에 놓아요. 트인 쪽이 오른쪽을 보고, 편평한 면이 원판을 보게 해요. 오른쪽으로 밀어 받침 관 끝의 홈에 끼워요. 가운데 구멍이 맞으면 25 mm 꼬치를 넣어 K10 구멍에 꽂아요. 뒤판 뒤로 2 mm 나오게 밀어요. 이제 빗장판도 원판도 동전도 빠지지 않아요. 원판이 가볍게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 빗장판(원판과 동전이 못 빠지게 막는 판)",
+     "n": 1,
+     "icon": "steps/158/part-cap.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/158/step-05.webp",
+   "text": "책상에서 해요. 발판을 허브(볼록한 통)가 위로 오게 놓아요. 40 mm 꼬치를 발판 끝 구멍에 책상에 닿을 때까지 꽂아요. 이제 연결봉을 끼워요. 발판을 허브가 오른쪽에 오게 놓고, 연결봉이 핀에서 아래로 뻗게 들어요. 이 방향에서만 연결봉의 열쇠 홈(열쇠 구멍처럼 옆으로 파인 홈)이 핀 끝의 귀(작은 혀)를 지나요. 끝까지 내린 다음, 연결봉을 허브 쪽을 지나 위로 돌려요. 이제 빠지지 않아요. 이 그림은 무대에 끼운 뒤의 모습이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "발판(허브, 봉 핀과 귀, 손잡이 구멍, 한 몸)",
+     "n": 1,
+     "icon": "steps/158/part-treadle.webp"
+    },
+    {
+     "kind": "print",
+     "label": "연결봉(한쪽 눈에 열쇠 홈)",
+     "n": 1,
+     "icon": "steps/158/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/158/step-06.webp",
+   "text": "발판과 연결봉을 함께 들어 무대로 옮겨요. 발판의 허브 구멍은 받침의 발판 기둥에, 연결봉의 위 구멍은 원판의 크랭크 핀에 맞춰요. 원판을 조금씩 돌리면 두 구멍이 함께 맞아요. 앞에서 뒤로 곧게 밀어 끼워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/158/step-07.webp",
+   "text": "20 mm 꼬치를 발판 기둥 끝의 옆 구멍에 오른쪽에서 밀어 넣어요. 기둥 양쪽으로 똑같이 나오게 해요. 이 꼬치가 빗장이 되어 발판이 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/158/step-08.webp",
+   "text": "55 mm 꼬치를 크랭크 핀 구멍에 끝까지 꽂아요. 작은 누름판을 끼워 핀 끝에 닿을 때까지 눌러요. 이 꼬치는 원판을 손으로 돌리는 손잡이예요. 무대를 다시 세워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 1,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "작은 누름판(크랭크 핀)",
+     "n": 1,
+     "icon": "steps/158/part-smallcap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/158/step-09.webp",
+   "text": "먼저 원판 손잡이를 작은 누름판 가까이에서 두 손가락으로 쥐고 천천히 돌려요. 꼬치 끝을 옆으로만 밀면 원판이 기울어 뻑뻑해요. 원판이 돌면 발판이 저절로 오르내려요. 이제 손잡이를 힘껏 돌려 놓고 손을 떼요. 곧바로 발판 끝 꼬치를 잡고 원판 움직임에 맞춰 위아래로 가볍게 밀어요. 맨 위와 맨 아래에서는 힘을 빼요. 1초에 1바퀴에서 2바퀴쯤으로 빠르게 돌아야 끊기지 않아요. 멈추면 원판 손잡이로 다시 돌려요. 도는 동안 발판과 연결봉과 원판 사이에 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "no": 160,
+ "steps": [
+  {
+   "img": "steps/160/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 45 mm 2개, 40 mm 2개, 35 mm 1개, 30 mm 1개, 20 mm 1개, 15 mm 2개예요. 자른 끝은 사포로 다듬어요. 끈은 49 cm 로 잘라요(매듭을 짓고 손으로 잡을 길이가 들어 있어요). 얇은 고리(2 mm) 2개도 준비해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/160/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대고 발을 바닥판에 얹어요. 굵은 굴대(축이 되는 둥근 기둥)가 앞을 봐요. 15 mm 꼬치 2개를 아래 두 구멍을 지나 H1·J1 구멍에, 35 mm 꼬치 1개를 굴대 속을 지나 I2 구멍에 꽂아요. 꼬치는 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(종 모양 받침대 + 굵은 굴대 + 바닥판에 얹히는 발, 한 몸)",
+     "n": 1,
+     "icon": "steps/160/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/160/step-03.webp",
+   "text": "발판의 큰 구멍을 굴대에 끼워요. 꼬치 끝에 얇은 고리를 끼우고, 발판과 종이 네댓 장 두께만큼 띄워요. 길잡이 기둥을 발판 앞에 대요. 둥근 멈춤 턱이 발판 위로 오게 해서 위에서 내려, 아래 핀을 바닥판의 R2 구멍에 꽂아요. 40 mm 꼬치를 기둥 위 구멍을 지나 R5 구멍에 꽂아요. 이제 발판은 멈춤 턱과 바닥판 사이에서만 움직여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "발판(막대 + 밟는 판 + 발, 한 몸)",
+     "n": 1,
+     "icon": "steps/160/part-treadle.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "길잡이 기둥(기둥 + 멈춤 턱 + 바닥 핀, 한 몸)",
+     "n": 1,
+     "icon": "steps/160/part-post.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/160/step-04.webp",
+   "text": "30 mm 꼬치를 N8 구멍에 꽂아요. 도르래를 눈금 줄이 앞을 보게 끼워요. 얇은 고리를 끼우고 종이 네댓 장 두께만큼 띄워요. 도르래가 술술 도는지 돌려 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "도르래(통 + 앞 턱 + 뒤 턱, 한 몸)",
+     "n": 1,
+     "icon": "steps/160/part-drum.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/160/step-05.webp",
+   "text": "스프링 틀을 뒤판 앞에 대요. 끈 홈(아래쪽에 앞이 열린 홈)이 오른쪽 아래, 도르래 위로 와요. 40 mm 꼬치를 왼쪽 구멍을 지나 A8 구멍에 꽂아요. 45 mm 꼬치 2개는 오른쪽 두 구멍을 지나 Q15·Q8 구멍에 꽂아요. 오른쪽 꼬치 둘은 틀 앞으로 조금 나와 있어야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "스프링 틀(활처럼 굽은 장대 스프링 + 그 둘레를 감싼 틀, 한 몸)",
+     "n": 1,
+     "icon": "steps/160/part-spring.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 2,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/160/step-06.webp",
+   "text": "끈 한쪽 끝에 매듭을 두 번 겹쳐 지어요. 다른 끝을 발판의 왼쪽 작은 구멍에 위에서 아래로 넣고, 막대 밑을 지나 오른쪽 작은 구멍으로 올려요. 끈을 도르래 오른쪽으로 올려 뒤 턱 가까이에 대고, 앞에서 보아 시계 반대 방향으로 꼭 한 바퀴 감아요. 감을수록 앞쪽으로 오게 해서 두 가닥이 겹치지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈(지름 1.5 mm 면실) 49 cm: 발판에 매고 도르래에 한 바퀴",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/160/step-07.webp",
+   "text": "끈을 틀의 홈으로 올려 장대 끝 덩이의 작은 구멍에 아래에서 위로 넣어요. 발판을 손으로 들어 멈춤 턱에 닿을락 말락 하게 두고 끈을 팽팽하게 당겨요. 그대로 덩이의 잘록한 목에 끈을 앞뒤로 두 번 감아요. 끝은 덩이 윗면의 좁은 틈에 눌러 끼우고, 덩이 오른쪽 끝에 바싹 붙여 매듭을 지어요. 남은 끈은 매듭 가까이에서 잘라요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈: 장대 끝 덩이의 목에 두 번 감고 틈에 끼움",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/160/step-08.webp",
+   "text": "20 mm 꼬치(길잡이 꼬치)를 끝 덩이 앞의 구멍에 바닥까지 10 mm 밀어 넣어요. 가림대의 긴 홈에 이 꼬치를 넣으면서, 가림대 두 구멍을 Q15·Q8 꼬치에 끼워 틀 앞까지 밀어요. 길잡이 꼬치가 홈 속에서 위아래로 걸리지 않고 움직여야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "가림대(가운데에 긴 홈이 있는 막대)",
+     "n": 1,
+     "icon": "steps/160/part-keeper.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/160/step-09.webp",
+   "text": "손가락으로 밟는 판을 눌러 발이 바닥판에 닿을 때까지 밟아요. 손가락이 36 mm쯤 내려가고, 도르래 눈금 줄이 81도쯤 돌아요. 손가락을 떼면 발판이 올라오고 도르래가 거꾸로 돌아요. 1초에 두 번까지 빠르게 밟아도 돼요. 발판을 위로 들거나 도르래를 손으로 돌리면 끈이 느슨해져요. 그때는 도르래에 한 바퀴가 그대로 감겨 있는지 보고, 풀렸으면 다시 감아요. 발이 바닥에 닿은 뒤에는 더 세게 누르지 않아요. 밟은 채로 며칠 두지 않아요. 장대가 휜 모양으로 조금 굳어서 발판이 6도쯤 덜 올라올 수 있어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
