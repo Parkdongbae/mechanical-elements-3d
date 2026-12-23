@@ -1,0 +1,129 @@
+{
+ "no": 168,
+ "steps": [
+  {
+   "img": "steps/168/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 40 mm 1개, 15 mm 7개예요. 자른 끝은 사포로 다듬어요. 멈춤 고리는 쓰지 않아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/168/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 굵은 통이 앞을 보고, 짧은 통이 왼쪽 아래에, 긴 통이 오른쪽 위에 오게 해요. 이 통들이 굴대(부품이 끼워져 도는 기둥)예요. 15 mm 꼬치 5개를 받침판 구멍을 지나 B1·K1·E14·K14·P15 구멍에 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(굴대 통 둘과 가는 굴대가 붙은 판)",
+     "n": 1,
+     "icon": "steps/168/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/168/step-03.webp",
+   "text": "둘째 크랭크를 가운데 가는 굴대에 끼워요. 핀이 앞을 보게 해요. 술술 도는지 돌려 보고, 핀이 굴대의 위쪽에 오게 두어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "둘째 크랭크(핀이 달린 두꺼운 토막)",
+     "n": 1,
+     "icon": "steps/168/part-drive.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/168/step-04.webp",
+   "text": "책상에서 해요. 홈 크랭크 끝에는 둥근 구멍이 있어요. 피트먼 왼쪽 끝 원판(둥근 판) 뒤에 핀이 있어요. 핀의 둥근 머리를 이 구멍에 넣어요. 그대로 홈을 따라 굵은 쪽으로 밀어요. 이제 머리가 홈 뒤에 걸려서 앞뒤로는 안 빠져요. 입체 그림은 받침판 앞에 놓일 자리에 그린 모습이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 크랭크(긴 홈이 뚫린 팔)",
+     "n": 1,
+     "icon": "steps/168/part-crank.webp"
+    },
+    {
+     "kind": "print",
+     "label": "피트먼(머리 달린 핀과 짧은 통 둘이 있는 긴 연결 막대)",
+     "n": 1,
+     "icon": "steps/168/part-pitman.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/168/step-05.webp",
+   "text": "피트먼과 홈 크랭크를 겹친 채로 들고, 홈 크랭크 끝이 위를 보게 돌려요. 홈 크랭크의 큰 구멍은 왼쪽 굴대 통에, 피트먼의 가운데 구멍은 둘째 크랭크 핀에 함께 끼워요. 빗장(문빗장처럼 가로질러 막는 막대)을 좁은 쪽부터 굴대 통 끝의 홈에 왼쪽에서 밀어 넣어요. 넓은 머리가 통에 닿으면 멈춰요. 15 mm 꼬치를 빗장 구멍에 넣고 통 끝과 나란해질 때까지 밀어요. 이제 홈 크랭크가 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "빗장(문빗장처럼 가로질러 막는, 한쪽 머리가 넓은 작은 막대)",
+     "n": 1,
+     "icon": "steps/168/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/168/step-06.webp",
+   "text": "흔들이 막대의 통을 오른쪽 위 굴대 통에 끼워요. 이때 아래 끝의 핀이 피트먼 오른쪽 구멍에 들어가게 해요. 남은 빗장도 좁은 쪽부터 왼쪽에서 밀어 넣고, 15 mm 꼬치를 똑같이 끝까지 밀어요. 이제 피트먼도 둘째 크랭크도 앞으로 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "흔들이 막대(긴 통과 핀이 달린 막대)",
+     "n": 1,
+     "icon": "steps/168/part-rocker.webp"
+    },
+    {
+     "kind": "print",
+     "label": "빗장(문빗장처럼 가로질러 막는, 한쪽 머리가 넓은 작은 막대)",
+     "n": 1,
+     "icon": "steps/168/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/168/step-07.webp",
+   "text": "40 mm 꼬치를 둘째 크랭크 핀의 구멍에 끝까지 밀어 넣어요. 이 꼬치가 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/168/step-08.webp",
+   "text": "손잡이를 피트먼 가까이에서 두 손가락으로 쥐고 천천히 돌려요. 꼬치 끝만 밀면 둘째 크랭크가 기울어 조금 뻑뻑해져요. 어느 쪽으로 돌려도 돼요. 구멍마다 틈이 있어서 손잡이는 6도쯤 헛돌고 나서 홈 크랭크를 움직여요. 피트먼 왼쪽 끝이 그리는 길쭉한 길을 눈으로 따라가 봐요. 도는 동안 막대와 받침판 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
