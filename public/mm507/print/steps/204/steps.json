@@ -1,0 +1,117 @@
+{
+ "no": 204,
+ "steps": [
+  {
+   "img": "steps/204/step-01.webp",
+   "text": "꼬치를 잘라요. 25 mm 5개, 20 mm 1개, 15 mm 4개.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/204/step-02.webp",
+   "text": "틀을 뒤판 앞면에 대요. 두 벽과 두 홈 벽이 앞으로 나오고, 넓은 벽이 오른쪽으로 와요. 15 mm 꼬치 4개를 앞에서 C3·P3·F11·P11 구멍에 꽂아 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "틀(뒤 판, 굴대를 받치는 두 벽, 위 롤러를 받치는 두 홈 벽이 한 몸)",
+     "n": 1,
+     "icon": "steps/204/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/204/step-03.webp",
+   "text": "책상에서 양 끝 구멍이 둥근 위 롤러에 25 mm 꼬치를 하나씩 끝까지 밀어 넣어요. 양쪽으로 똑같이 7 mm 쯤 나와요. 이 롤러를 앞에서 밀어, 나온 꼬치 두 끝을 두 홈 벽의 홈에 넣어요. 홈 바닥에 헐겁게 놓이면 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 롤러(양 끝 구멍이 둥긂)",
+     "n": 1,
+     "icon": "steps/204/part-roller-upper.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/204/step-04.webp",
+   "text": "25 mm 꼬치 두 개를 두 홈 벽의 위 구멍에 하나씩, 위에서 끝까지 꽂아요. 이 꼬치가 홈의 앞을 막아요. 위 롤러가 위아래로는 조금 움직이고 앞으로는 안 빠지는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/204/step-05.webp",
+   "text": "육각 구멍이 있는 아래 롤러를 위 롤러 밑으로 넣고 받쳐 올려, 위 롤러를 살짝 들어 올려요. 굴대를 오른쪽에서 벽의 구멍과 아래 롤러의 육각 구멍에 끝까지 밀어 넣어요. 안 들어가면 손잡이판을 조금 돌려 육각을 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 롤러(가운데 구멍이 육각)",
+     "n": 1,
+     "icon": "steps/204/part-roller-lower.webp"
+    },
+    {
+     "kind": "print",
+     "label": "굴대(둥근 손잡이판과 육각 막대 한 몸)",
+     "n": 1,
+     "icon": "steps/204/part-shaft.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/204/step-06.webp",
+   "text": "굴대 왼쪽 끝의 구멍에 20 mm 꼬치를 가로질러 꽂아 양쪽으로 똑같이 나오게 해요. 둥근 손잡이판의 구멍에 25 mm 꼬치 하나를 끝까지 꽂아요. 이것이 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/204/step-07.webp",
+   "text": "두 롤러에서 하나씩 있는 넓은 홈을 찾아요. 위 롤러를 살짝 들고 돌려 넓은 홈 둘이 맞닿게 하면, 두 홈이 처음부터 끝까지 한 줄로 겹쳐요. 이 줄이 두 롤러가 닿는 줄이에요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/204/step-08.webp",
+   "text": "손잡이를 천천히 돌려요. 위 롤러는 반대쪽으로 돌아요. 넓은 홈을 표시로 삼아 세면, 아래 롤러가 10바퀴 돌 때 위 롤러는 8.8바퀴쯤 돌아요. 위 롤러를 손가락으로 살짝 들면 멈추는 것도 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
