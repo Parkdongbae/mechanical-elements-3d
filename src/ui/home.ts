@@ -255,7 +255,7 @@ export class HomeScreen {
               <strong>507 출력만으로 만들기</strong>
               <small>레고가 없어도 괜찮아요. 3D 프린터로 뽑은 부품과 대나무 꼬치만으로 구멍판 위에 책 속 기계를 만들어 봐요.</small>
               <span class="home-mm-meta">
-                <span><strong>189</strong>가지 · 실제 출력 확인 <strong>5</strong> · 꼬치·고무줄·끈만 사요</span>
+                <span><strong>190</strong>가지 · 실제 출력 확인 <strong>5</strong> · 꼬치·고무줄·끈만 사요</span>
               </span>
             </span>
             <span class="home-mm-go">${ICON.play}<span>만들러 가기</span></span>
