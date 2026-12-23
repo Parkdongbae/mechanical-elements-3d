@@ -5,6 +5,7 @@
 # 머리가 센 스프링 끝을 지나면 판스프링이 펴지며 머리가 튀어나와 래칫은 서요. 센 스프링 끝은 래칫이 거꾸로 돌지 못하게 막아요.
 #   · 구동 원판 + 판스프링(휨 팔) + 걸쇠 머리 + 가운데 관이 한 몸이에요(판스프링은 원판 판에 낸 굽은 틈 속의 얇은 띠).
 #   · 래칫 바퀴는 원판의 관 둘레를 헐겁게 돌아요. 손잡이 크랭크는 관 앞끝 육각에 끼워 원판과 함께 돌아요.
+#     크랭크 앞쪽은 꼬치가 도는 구멍만 남기고 고깔처럼 좁혀요: 그래야 멈춤 고리(바깥 지름 10)가 육각 구멍(12.3)으로 지나가지 않고 크랭크를 막아요.
 #   · 센 스프링은 고정 받침과 한 몸(출력한 휨 팔)이에요. 받침은 뒤판 구멍 둘에 꽂은 꼬치에 끼워 고정해요.
 #
 # 좌표(mm): x 오른쪽 +, y 위 +, z 앞 +. 이 파일의 입체는 모두 조립 좌표: 뒤판 앞면 z = 0(뒤판은 z −6~0).
@@ -75,25 +76,31 @@ Z_PL1 = 6.5                         # 원판 판 앞면(두께 4)
 Z_B1 = 5.0                          # 판스프링 앞면(판스프링 폭 2.5 — 좁혀서 머리를 미는 힘을 줄여요. 응력은 폭과 상관없어요)
 Z_A = (9.0, 15.0)                   # 래칫 바퀴
 Z_C = (9.0, 15.0)                   # 센 스프링(래칫과 같은 층)
-Z_HEAD1 = 20.5                      # 걸쇠 머리 앞면(크랭크 홈 속까지 올라와요)
-Z_TUBE1 = 15.0                      # 관 둥근 부분 끝(그 앞은 육각)
-Z_K = (15.5, 20.5)                  # 크랭크 허브·팔
+Z_HEAD1 = 21.75                     # 걸쇠 머리 앞면(크랭크 홈 속까지 올라와요)
+Z_TUBE1 = 16.25                     # 관 둥근 부분 끝(그 앞은 육각)
+Z_K = (16.75, 21.75)                # 크랭크 허브·팔(기울어도 센 스프링을 덜 누르게 센 스프링 앞 1.75 mm)
 Z_HEX1 = Z_K[1]                     # 육각 끝 = 관 앞끝
-Z_PAD1 = 25.5                       # 손잡이 돋을 앞면
-Z_R2 = (21.0, 23.0)                 # 크랭크 앞 고리
+Z_PAD1 = 26.75                      # 손잡이 돋을 앞면
+CONE_R0 = 7.2                       # 크랭크 속 고깔이 시작하는 반지름(육각·턱 구멍을 다 덮어요)
+LIP_R, LIP_T = 6.0, 2.0             # 크랭크 앞 입술(고리가 닿는 좁은 구멍 둘레): 바깥 반지름, 두께
+CONE_WALL = 2.9                     # 고깔 벽 두께(가로로 재서, 벽에 곧게는 2.05)
+Z_CONE = (Z_HEX1 + 0.5, round(Z_HEX1 + 0.5 + CONE_R0 - K.TURN_D / 2, 3))   # 육각 구멍이 45도로 좁아져 꼬치가 도는 구멍이 되는 곳(받침 없이 뽑혀요)
+Z_LIP1 = round(Z_CONE[1] + LIP_T, 3)    # 입술 앞면
+Z_R2 = (Z_LIP1 + 0.5, Z_LIP1 + 2.5) # 크랭크 앞 첫째 고리
+Z_R3 = (Z_R2[1], Z_R2[1] + 2.0)     # 그 앞에 맞대어 끼우는 둘째 고리(당기는 힘을 둘이 나눠 버텨요)
 Z_POST = (0.0, 15.0)                # 고정 받침
 POST_DEPTH = 12.0                   # 받침 고정 꼬치 구멍 깊이(뒤에서, 바닥 3)
 
 # ═════════════════ 크랭크·꼬치 ═════════════════
 K_HUB_R = 10.0
 K_ARM_W = 10.0
-R_HANDLE = 22.0                     # 손잡이 꼬치 구멍이 축에서 떨어진 거리(18 이상)
+R_HANDLE = 26.0                     # 손잡이 꼬치 구멍이 축에서 떨어진 거리(18 이상. 앞으로 나온 입술·고리와 손가락 사이를 띄우려고 26)
 PAD_R = 6.5
 HANDLE_DEPTH = 8.0                  # 손잡이 꼬치가 물리는 깊이
 K_DEG = CATCH0 - 180.0              # 손잡이 팔의 원판 자기 각(걸쇠 머리 반대쪽)
 SLOT_GAP = 0.3                      # 크랭크 홈과 걸쇠 머리 사이(양쪽)
 SLOT_WALL = 2.5                     # 크랭크 홈 옆 살
-SK_O, SK_POST, SK_H = 35, 20, 30    # 꼬치 길이: 바퀴 축, 받침 고정(2개), 손잡이
+SK_O, SK_POST, SK_H = 45, 20, 30    # 꼬치 길이: 바퀴 축, 받침 고정(2개), 손잡이
 SK_BACK = 2.0
 
 # ═════════════════ 힘 계산 값 ═════════════════
@@ -102,6 +109,12 @@ SIG_OK = 20.0                       # 휨 팔 허용 응력 N/mm²
 MU = 0.4                            # 출력물끼리 마찰 계수(넉넉히)
 MU_SET = (0.3, 0.4, 0.5)            # 마찰에 기대는 검사는 이 셋 모두에서 재요
 RHO_PLA = 1.24e-3                   # g/mm³
+G_PLA = 1300.0                      # PLA 비트는 탄성 계수 N/mm²
+E_BAM = 10000.0                     # 대나무 꼬치 탄성 계수 N/mm²(낮은 쪽 — 꼬치가 더 휘는 것으로 봐요)
+HAND = 10.0                         # 손 힘 N
+PEG_PULL = 15.0                     # 꼭 끼운 꼬치·고리가 미끄러지기 시작하는 힘 N(n133·n145 와 같은 값)
+LIM_X, LIM_P = 10.0 / 1.1, 15.0 / 1.1   # 층을 가로지르는 곳, 층 안(n145 와 같은 값)
+FINGER_D, FINGER_LEN = 16.0, 15.0   # 손가락 굵기와 꼬치 끝을 감싸 쥐는 길이
 
 
 # ═════════════════ 도우미 ═════════════════
@@ -723,11 +736,34 @@ def crank_plan():
     return g.difference(slot_box()).difference(hex_key_plan(HEX_GAP / 2))
 
 
+def crank_nose():
+    """크랭크 앞 고깔과 입술(속을 파기 전)"""
+    r0 = K_HUB_R + 0.1                                        # 판의 둥근 허브를 살짝 감싸요(옆면이 똑같이 겹치지 않게)
+    z_a = Z_CONE[0] + CONE_R0 + CONE_WALL - r0                # 바깥이 좁아지기 시작하는 높이
+    z_b = z_a + r0 - LIP_R
+    prof = mf.CrossSection([[(0.0, Z_K[0]), (r0, Z_K[0]), (r0, z_a), (LIP_R, z_b), (LIP_R, Z_LIP1), (0.0, Z_LIP1)]])
+    return mf.Manifold.revolve(prof, 96)
+
+
+def crank_bore():
+    """크랭크 가운데 구멍: 뒤는 육각(+ 턱 홈), 그 앞은 45도로 좁아지는 고깔, 맨 앞은 꼬치가 도는 구멍"""
+    hx = hex_key_plan(HEX_GAP / 2)
+    rt, z0, z1 = K.TURN_D / 2, Z_K[0] - 1.0, Z_LIP1 + 1.0
+    prof = mf.CrossSection([[(0.0, z0), (K_HUB_R, z0), (K_HUB_R, Z_CONE[0]), (CONE_R0, Z_CONE[0]), (rt, Z_CONE[1]), (rt, z1), (0.0, z1)]])
+    return K.prism(hx, z0, z1) ^ rotz(mf.Manifold.revolve(prof, 96), 1.3)      # 고깔 모서리가 육각 모서리와 똑같이 겹치지 않게 조금 돌려요
+
+
+def crank_front_plan():
+    """앞에서 본 크랭크(육각 구멍은 입술에 가려요)"""
+    hp = pol(R_HANDLE, K_DEG)
+    return unary_union([crank_plan(), Point(0, 0).buffer(K_HUB_R, 96), Point(*hp).buffer(PAD_R, 64)]).difference(K.turn_hole()).difference(K.fit_hole(*hp))
+
+
 @lru_cache(None)
 def crank_local():
     hp = pol(R_HANDLE, K_DEG)
-    m = K.prism(crank_plan(), *Z_K)
-    m = m + K.prism(Point(*hp).buffer(PAD_R, 64), Z_K[0], Z_PAD1)
+    m = K.prism(crank_plan().union(Point(0, 0).buffer(K_HUB_R - 1.0, 96)), *Z_K)      # 가운데를 메워 두고 구멍은 아래에서 한 번에 파요
+    m = m + K.prism(Point(*hp).buffer(PAD_R, 64), Z_K[0], Z_PAD1) + crank_nose() - crank_bore()
     return m - K.prism(K.fit_hole(*hp), Z_PAD1 - HANDLE_DEPTH, Z_PAD1 + 1.0)
 
 
@@ -801,6 +837,8 @@ def statics():
         S["sk" + nm] = skewer_solid(x, y, zb, zb + SK_POST)
     S["ring1"] = ring_solid(OX, OY, Z_R1[0], Z_R1[1] - Z_R1[0])
     S["ring2"] = ring_solid(OX, OY, Z_R2[0], Z_R2[1] - Z_R2[0])
+    S["ring3"] = ring_solid(OX, OY, Z_R3[0], Z_R3[1] - Z_R3[0])
+    S["ring0"] = ring_solid(OX, OY, -K.BOARD_T - 2.0, 2.0)
     return S
 
 
@@ -852,21 +890,21 @@ PARTS = [
          pose="납작하게 바닥에 놓아요. 받침 필요 없음"),
     dict(file="073-spring.stl", label="고정 받침 + 센 스프링(한 몸)", count=1, make=make_post,
          pose="앞면(센 스프링과 받침이 함께 평평한 면)을 바닥에 놓아요. 센 스프링이 바닥에 눕고 꼬치 구멍 둘이 위로 열려요. 받침 필요 없음"),
-    dict(file="073-crank.stl", label="손잡이 크랭크(육각 구멍)", count=1, make=make_crank,
-         pose="뒤판 쪽 면을 바닥에 놓아요(손잡이 꼬치 구멍이 위로 열려요). 받침 필요 없음"),
+    dict(file="073-crank.stl", label="손잡이 크랭크(뒤쪽 육각 구멍, 앞쪽 좁은 구멍)", count=1, make=make_crank,
+         pose="뒤판 쪽 납작한 면을 바닥에 놓아요(육각 구멍이 아래, 손잡이 꼬치 구멍과 좁은 구멍이 위로 와요). 받침 필요 없음"),
 ]
 SKEWERS = [
-    dict(len=SK_O, count=1, use="바퀴 축(뒤에 2 mm 고리, 앞 끝에 2 mm 고리)", at=[HOLE_O]),
+    dict(len=SK_O, count=1, use="바퀴 축(2 mm 고리를 뒤판 뒤에 1개, 뒤판 앞에 1개, 크랭크 앞에 2개)", at=[HOLE_O]),
     dict(len=SK_POST, count=2, use="고정 받침을 거는 꼬치(뒤판 앞면에서 앞으로 12 mm 나와요)", at=list(POST_HOLES)),
     dict(len=SK_H, count=1, use="손잡이(크랭크 끝 구멍에 앞에서 꽂아요)", at=[]),
 ]
-RINGS = {2: 2, 4: 0}
+RINGS = {2: 4, 4: 0}
 BUY = []
 
 
 # ═════════════════ 움직이는 입체 ═════════════════
 NM = dict(D="구동 원판", A="래칫 바퀴", C="고정 받침 + 센 스프링", K="크랭크", H="손잡이 꼬치")
-SN = dict(board="뒤판", base="바닥판", skO=f"바퀴 축 꼬치({HOLE_O})", ring1="원판 뒤 고리", ring2="크랭크 앞 고리")
+SN = dict(board="뒤판", base="바닥판", skO=f"바퀴 축 꼬치({HOLE_O})", ring1="원판 뒤 고리", ring2="크랭크 앞 첫째 고리", ring3="크랭크 앞 둘째 고리", ring0="뒤판 뒤 고리")
 for _h in POST_HOLES:
     SN["sk" + _h] = f"받침 꼬치({_h})"
 
@@ -1018,6 +1056,121 @@ def key_ways():
     return [k for k in range(6) if rot2(hex_key_plan(), 60.0 * k).difference(hole).area < 1e-6]
 
 
+# ═════════════════ 크랭크가 앞으로 빠지지 않음 ═════════════════
+SHIFT = (K.TURN_D - K.SKEWER_D) / 2 + 0.01      # 크랭크가 꼬치 둘레에서 옆으로 비껴날 수 있는 양(입술 구멍이 막아요)
+
+
+@lru_cache(None)
+def crank_hold():
+    """입체를 실제로 앞으로 옮겨 봐요(원판 12자세, 옆으로 비껴난 9자리).
+    돌려줌: (놀음만큼만 갔을 때 고리와 겹침의 최댓값, 더 앞으로 갈 때 크랭크와 고리 겹침의 최솟값, 래칫이 크랭크 쪽으로 갈 때 겹침의 최솟값)"""
+    ring = statics()["ring2"]
+    gap = Z_R2[0] - Z_LIP1
+    offs = [(0.0, 0.0)] + [(SHIFT * math.cos(a * DEG), SHIFT * math.sin(a * DEG)) for a in range(0, 360, 45)]
+    free, stop, rat = 0.0, 1e9, 1e9
+    for th in range(0, 360, 30):
+        kr = crank_world(float(th))
+        for o in offs:
+            free = max(free, vol(kr.translate((*o, gap - 0.02)) ^ ring))
+            stop = min([stop] + [vol(kr.translate((*o, gap + d)) ^ ring) for d in (0.1, 0.3, 0.6, 1.0, 1.5, 2.0, 3.0)])
+        rat = min([rat] + [vol(a_world(A_REST).translate((0.0, 0.0, Z_K[0] - Z_A[1] + gap + d)) ^ kr.translate((0.0, 0.0, gap))) for d in (0.3, 1.0, 2.0, 4.0)])
+    return free, stop, rat
+
+
+def oop_compliance(pts, ts, b, P):
+    """굽은 띠의 P 점을 앞뒤(띠의 폭 방향)로 1 N 밀 때 (움직이는 양 mm, 가장 큰 응력 N/mm²): 굽힘 + 비틀림"""
+    pts, ts = np.asarray(pts, float), np.asarray(ts, float)
+    d = pts[1:] - pts[:-1]
+    ds = np.linalg.norm(d, axis=1)
+    tau = d / ds[:, None]
+    r = np.asarray(P) - (pts[1:] + pts[:-1]) / 2
+    t = (ts[1:] + ts[:-1]) / 2
+    mb = (r * tau).sum(axis=1)
+    mt = r[:, 0] * tau[:, 1] - r[:, 1] * tau[:, 0]
+    jt = b * t ** 3 / 3.0 * (1.0 - 0.63 * t / b)
+    sig = np.sqrt((np.abs(mb) * 6.0 / (t * b * b)) ** 2 + 3.0 * (3.0 * np.abs(mt) / (b * t * t)) ** 2)
+    return float(((mb ** 2 / (E_PLA * t * b ** 3 / 12.0) + mt ** 2 / (G_PLA * jt)) * ds).sum()), float(sig.max())
+
+
+@lru_cache(None)
+def crank_pull():
+    """손 10 N 으로 손잡이 꼬치 끝을 앞으로 당기거나 옆으로 밀 때 앞 고리가 받는 힘.
+    크랭크는 입술 구멍(꼬치)과 육각(원판 관)에서 놀음만큼 기울고, 꼬치도 휘어요. 그만큼 기울어 고리에 닿은 채 뒤쪽이 단단한 것에 닿으면 지렛대가 되어
+    고리가 받는 힘이 커져요. 그래서 다 기운 크랭크를 입체로 놓고 뒤에 무엇이 닿는지 봐요(원판은 뒤 고리까지, 래칫은 원판까지 물러난 채).
+    센 스프링에는 닿을 수 있어요: 되미는 힘은 지렛대로 셈한 값과 스프링이 휘는 만큼의 힘 중 작은 쪽이에요."""
+    tip = Z_PAD1 - HANDLE_DEPTH + SK_H
+    play = (2 * SHIFT + HEX_GAP / 2) / (Z_LIP1 - Z_K[0])
+    ei = E_BAM * math.pi * K.SKEWER_D ** 4 / 64
+    zs = np.linspace(0.0, Z_HEX1, 60)
+    bend = HAND * float(np.mean([math.hypot(tip - z, R_HANDLE) for z in zs])) * Z_HEX1 / ei
+    phi = play + bend
+    ring = ring_solid(0.0, 0.0, Z_R2[0], 2.0)
+    z_c = Z_LIP1
+    drop = (Z_D0 - Z_R1[1])
+    tube = cyl_z(0, 0, Z_D0, Z_TUBE1, TUBE_R, 96).translate((0.0, 0.0, -drop))
+    rat = a_solid_local().translate((0.0, 0.0, -(Z_A[0] - Z_PL1)))
+    post = K.prism(mv2(post_plan(), -OX, -OY), *Z_POST)
+    cpts, cts = c_line()
+    keep = [0] + [i for i in range(1, len(cpts)) if math.dist(cpts[i], cpts[i - 1]) > 1e-6]     # 이은 자리의 겹친 점은 빼요
+    cpts, cts = np.asarray([cpts[i] for i in keep]), [cts[i] for i in keep]
+    psi = psi_rest(A_REST)
+    comp = [oop_compliance(cpts[:i + 1], cts[:i + 1], C_WIDTH, cpts[i]) for i in range(2, len(cpts))]
+    ca, sa = math.cos(psi), math.sin(psi)
+    wp = np.array([(QX + (x - QX) * ca - (y - QY) * sa, QY + (x - QX) * sa + (y - QY) * ca) for x, y in cpts[2:]])
+    hard, n_sp, s_sp, dmax, n_ring = 0.0, 0.0, 0.0, 0.0, HAND
+    foot = crank_plan().union(Point(*pol(R_HANDLE, K_DEG)).buffer(PAD_R, 64)).buffer(max(C_T1, C_TQ) / 2)
+    h_side = tip - Z_CONE[1]                                              # 옆으로 미는 힘은 먼저 입술 구멍(꼬치)이 받아요
+    rf = K.RING_OD / 2
+
+    def tilt(m, k, dz=0.0):
+        """k 도 쪽이 앞으로 들리게 입술 가운데 둘레로 phi 만큼 기울임"""
+        return m.translate((0.0, 0.0, -z_c)).rotate((0.0, 0.0, -float(k))).rotate((0.0, -phi / DEG, 0.0)).rotate((0.0, 0.0, float(k))).translate((0.0, 0.0, z_c + dz))
+    lo, hi = -1.0, 1.5                                                    # 앞 고리에 닿을 때까지 앞으로(입술은 둥글어서 어느 쪽으로 기울어도 같아요)
+    for _ in range(12):
+        md = (lo + hi) / 2
+        if vol(tilt(crank_local(), 0, md) ^ ring) > 1e-3:
+            hi = md
+        else:
+            lo = md
+    for th in range(0, 360, 15):
+        kr, fp = rotz(crank_local(), -float(th)), rot2(foot, -float(th))
+        ids = [i for i, w in enumerate(wp) if fp.contains(Point(*w))]
+        hp = np.array(pol(R_HANDLE, K_DEG - th))
+        for k in range(0, 360, 15):
+            u = np.array((math.cos(k * DEG), math.sin(k * DEG)))
+            if th % 30 == 0:
+                m = tilt(kr, k, lo)
+                hard = max(hard, vol(m ^ tube), vol(m ^ rat), vol(m ^ post))
+            for i in ids:
+                q, (c, s1) = wp[i], comp[i]
+                back = z_c + lo - (z_c - Z_K[0]) * math.cos(phi) + float(q @ u) * math.sin(phi)      # 그 자리에서 크랭크 뒷면의 높이
+                d = Z_C[1] - back
+                if d <= 0:
+                    continue
+                # 앞으로 당기는 힘·옆으로 미는 힘, 고리(축에서 rf, u 쪽), 스프링(q)의 균형. 당기는 몫과 옆으로 미는 몫을 가장 나쁘게 섞어요
+                rq = float(np.linalg.norm(q))
+                e = -q / rq
+                ue, up = float(u @ e), abs(float(u[0] * e[1] - u[1] * e[0]))
+                A, B = (float(hp @ e) - rf * ue) / (rq + rf * ue), h_side / (rq + rf * ue)
+                F = HAND                                                  # 고리가 u 쪽 옆에서 받으니, 옆 힘의 한 몫(sp)은 그 비스듬한 몫을 맞추는 데 쓰여야 균형이 돼요
+                for _ in range(6):
+                    lev = F * math.hypot(A, B)
+                    sp = (F * abs(A) / math.hypot(A, B) + lev) * rf * up / h_side
+                    F = math.sqrt(max(0.0, HAND ** 2 - sp ** 2))
+                lev = F * math.hypot(A, B)
+                soft = d / (c + (rq + rf) ** 2 * Z_HEX1 / ei)          # 스프링과 휘는 꼬치가 나눠 휘어요
+                push = min(lev, soft)
+                n_sp, s_sp, dmax = max(n_sp, push), max(s_sp, push * s1), max(dmax, d)
+                n_ring = max(n_ring, min(F * math.hypot(1 + A, B), HAND + soft))
+    # 단단한 길의 응력: 손잡이 팔 뿌리(층 안), 원판 관 끝 육각 뿌리(층을 가로질러)
+    s_arm = HAND * math.hypot(R_HANDLE - K_HUB_R, 0.0) / (K_ARM_W * (Z_K[1] - Z_K[0]) ** 2 / 6.0)
+    w_hex = (0.06014 * HEX_AF ** 4 - math.pi * K.TURN_D ** 4 / 64) / (HEX_AF / math.sqrt(3))
+    s_hex = HAND * math.hypot(tip - Z_TUBE1, R_HANDLE) / w_hex
+    s_lip = n_ring / (math.pi * K.RING_OD * LIP_T)
+    s_sk = HAND * math.hypot(tip, R_HANDLE) / (math.pi * K.SKEWER_D ** 3 / 32)
+    return dict(phi=phi, play=play, hard=hard, spring=n_sp, spring_s=s_sp, spring_d=dmax, ring=n_ring, arm=s_arm, hex=s_hex, lip=s_lip, sk=s_sk)
+
+
 def eps_of(a):
     """래칫 각 a 에서 센 스프링 끝(각 TIP_DEG)이 바로 시계 쪽 절벽에서 떨어진 각"""
     return (TIP_DEG - a) % PITCH
@@ -1106,7 +1259,7 @@ def check():
     big = max(worst.items(), key=lambda kv: kv[1][0])
     rows.append(K.row("부품 겹침 0(실제 입체, 부품 쌍마다 따로, 한 바퀴)", not bad,
                       f"걸쇠 머리가 움직이는 원판 −80°~25° 쯤은 0.5° 마다, 나머지는 6° 마다 모두 {n_state[0]}자세에서 움직이는 다섯(원판, 래칫, 받침 + 센 스프링, 크랭크, 손잡이 꼬치)끼리 "
-                      f"그리고 뒤판·바닥판·꼬치 셋·고리 둘과 {len(worst)}쌍을 따로 쟀어요. 가장 큰 겹침 {big[1][0]:.5f} mm³({big[0]}, 원판 {big[1][1]:.1f}°)"
+                      f"그리고 뒤판·바닥판·꼬치 셋·고리 넷과 {len(worst)}쌍을 따로 쟀어요. 가장 큰 겹침 {big[1][0]:.5f} mm³({big[0]}, 원판 {big[1][1]:.1f}°)"
                       + ("" if not bad else ". 겹침: " + ", ".join(f"{k} {v[0]:.4f}" for k, v in bad.items()))))
     # ── 꼬치 놀이 ±0.3 ──
     offs = [(0.3, 0.0), (-0.3, 0.0), (0.0, 0.3), (0.0, -0.3)]
@@ -1210,7 +1363,7 @@ def check():
     thin = {k: K.D.thin_area(g, K.MIN_WALL) for k, g in plans.items()}
     mw = {k: K.min_wall(g) for k, g in plans.items()}
     walls = dict(머리폭=HEAD_W, 받침벽=WALL_W, 관벽=TUBE_R - K.TURN_D / 2, 래칫구멍둘레=A_WIN[0] - A_BORE_R, 래칫테=R_ROOT - A_WIN[1],
-                 육각구멍둘레=K_HUB_R - (HEX_AF + HEX_GAP) / math.sqrt(3), 손잡이바닥=Z_PAD1 - Z_K[0] - HANDLE_DEPTH, 받침구멍바닥=Z_POST[1] - POST_DEPTH,
+                 육각구멍둘레=K_HUB_R - (HEX_AF + HEX_GAP) / math.sqrt(3), 손잡이바닥=Z_PAD1 - Z_K[0] - HANDLE_DEPTH, 받침구멍바닥=Z_POST[1] - POST_DEPTH, 크랭크입술=LIP_T, 크랭크고깔벽=CONE_WALL * math.cos(45 * DEG),
                  손잡이구멍둘레=PAD_R - K.FIT_D / 2)
     wmin, wname = min(walls.values()), min(walls, key=walls.get)
     ok_w = wmin >= K.MIN_WALL and all(v < 2.0 for v in thin.values()) and all(v is None or v >= 2.0 for v in mw.values())
@@ -1231,7 +1384,7 @@ def check():
     grip = HANDLE_DEPTH
     h_end = Z_PAD1 - HANDLE_DEPTH + SK_H
     hand_bad, hand_gap = 0.0, 99.0
-    others = [S["board"], S["base"], S["skO"], S["ring2"]] + [S["sk" + h] for h in POST_HOLES]
+    others = [S["board"], S["base"], S["skO"], S["ring2"], S["ring3"]] + [S["sk" + h] for h in POST_HOLES]
     for t in range(0, 360, 10):
         st = min(tr, key=lambda s: abs(s[0] - t))
         H = handle_world(float(t))
@@ -1239,30 +1392,50 @@ def check():
         for m in others + [mv["D"], mv["A"], mv["C"]]:
             if _near(H, m):
                 hand_bad = max(hand_bad, vol(H ^ m))
+    fg = 99.0                                                    # 손가락 원기둥(지름 16, 꼬치 끝 15 mm)에서 다른 부품까지(입체로, 15도마다)
+    for t in range(0, 360, 15):
+        x, y = pol(R_HANDLE, K_DEG - t, OX, OY)
+        fing = cyl_z(x, y, h_end - FINGER_LEN, h_end, FINGER_D / 2, 48)
+        for m in [S["board"], S["base"], S["skO"], S["ring3"], d_world(float(t), RB_FREE), rotz(crank_nose(), -float(t)).translate((OX, OY, 0.0))]:      # 꼬치를 물고 있는 돋을 자신은 빼요
+            fg = min(fg, float(fing.min_gap(m, 60.0)))
     # 손가락 자리: 드러난 꼬치(z {Z_PAD1}~끝)에서 뒤판·바닥판·다른 부품까지
     exp0 = Z_PAD1
     lowest = OY - R_HANDLE - K.SKEWER_D / 2
     to_skO = R_HANDLE - K.SKEWER_D
     finger = min(exp0 - 0.0, lowest - K.BASE_TOP)
-    ok_h = R_HANDLE >= 18.0 and grip >= 8.0 and h_end <= 60.0 and finger >= 12.0 and hand_bad < 1e-3 and exp0 - max(Z_R2[1], Z_HEX1) >= 0.5 and to_skO >= 12.0
+    ok_h = R_HANDLE >= 18.0 and grip >= 8.0 and h_end <= 60.0 and finger >= 12.0 and hand_bad < 1e-3 and exp0 - max(Z_PL1, Z_HEX1) >= 0.5 and to_skO >= 12.0 and fg >= 12.0
     rows.append(K.row("손잡이 규칙(물림 8 mm, 축에서 18 mm 이상, 끝이 60 mm 안, 손가락 자리 12 mm)", ok_h,
                       f"손잡이 꼬치 구멍이 축에서 {R_HANDLE:g} mm, 꼬치가 크랭크 돋을에 {grip:g} mm 물려요(막힌 구멍, 바닥 {Z_PAD1 - Z_K[0] - HANDLE_DEPTH:g} mm). "
-                      f"꼬치 끝이 뒤판 앞면에서 {h_end:g} mm. 드러난 꼬치는 z {exp0:g} 부터라 뒤판에서 {exp0:g} mm, 가장 낮을 때 바닥판 윗면에서 {lowest - K.BASE_TOP:.0f} mm, 바퀴 축 꼬치 끝에서 {to_skO:.1f} mm(앞쪽에 다른 부품 없음). "
+                      f"꼬치 끝이 뒤판 앞면에서 {h_end:g} mm. 드러난 꼬치는 z {exp0:g} 부터라 뒤판에서 {exp0:g} mm, 가장 낮을 때 바닥판 윗면에서 {lowest - K.BASE_TOP:.0f} mm, 바퀴 축 꼬치 끝에서 {to_skO:.1f} mm. "
+                      f"꼬치 끝 15 mm 를 감싼 지름 16 mm 손가락은 한 바퀴 내내 크랭크 가운데·고리·축 꼬치·원판·뒤판·바닥판에서 {fg:.1f} mm 넘게 떨어져요. "
                       f"36자세로 돌려 손잡이 꼬치와 다른 부품의 겹침 {hand_bad:.4f} mm³"))
     # ── 꼬치 길이·쌓기 ──
     zb = -K.BOARD_T - SK_BACK
     endO = zb + SK_O
     endP = zb + SK_POST
-    ok_sk = all(x % 5 == 0 for x in (SK_O, SK_POST, SK_H)) and endO - Z_R2[1] >= 1.0 and endO <= 60.0 and endP <= POST_DEPTH + 1e-9 and POST_DEPTH - endP <= 1.0
+    ok_sk = all(x % 5 == 0 for x in (SK_O, SK_POST, SK_H)) and endO - Z_R3[1] >= 1.0 and endO <= 60.0 and endP <= POST_DEPTH + 1e-9 and POST_DEPTH - endP <= 1.0
     rows.append(K.row("꼬치 길이 5 mm 단위, 고리 앞으로 1 mm 이상", ok_sk,
-                      f"바퀴 축 {SK_O} mm: 뒤판 뒤로 {SK_BACK:g}, 앞으로 {endO:g} mm(앞 고리 앞 {endO - Z_R2[1]:g} mm). 받침 꼬치 {SK_POST} mm 둘: 뒤판 앞으로 {endP:g} mm(받침 구멍 깊이 {POST_DEPTH:g}), 손잡이 {SK_H} mm"))
-    gaps = dict(고리_원판=Z_D0 - Z_R1[1], 판스프링_래칫=Z_A[0] - Z_B1, 래칫_크랭크=Z_K[0] - Z_A[1], 받침_크랭크=Z_K[0] - Z_POST[1], 크랭크_앞고리=Z_R2[0] - Z_K[1])
+                      f"바퀴 축 {SK_O} mm: 뒤판 뒤로 {SK_BACK:g}, 앞으로 {endO:g} mm(앞 고리들 앞 {endO - Z_R3[1]:g} mm). 받침 꼬치 {SK_POST} mm 둘: 뒤판 앞으로 {endP:g} mm(받침 구멍 깊이 {POST_DEPTH:g}), 손잡이 {SK_H} mm"))
+    gaps = dict(고리_원판=Z_D0 - Z_R1[1], 판스프링_래칫=Z_A[0] - Z_B1, 래칫_크랭크=Z_K[0] - Z_A[1], 받침_크랭크=Z_K[0] - Z_POST[1], 크랭크_앞고리=Z_R2[0] - Z_LIP1, 육각끝_고깔=Z_CONE[0] - Z_HEX1)
     ov = dict(머리_래칫=min(Z_HEAD1, Z_A[1]) - max(Z_D0, Z_A[0]), 머리_센스프링=min(Z_HEAD1, Z_C[1]) - max(Z_D0, Z_C[0]), 센스프링_래칫=min(Z_C[1], Z_A[1]) - max(Z_C[0], Z_A[0]), 머리_크랭크홈=min(Z_HEAD1, Z_K[1]) - max(Z_D0, Z_K[0]))
     ok_z = all(v >= 0.5 - 1e-9 for v in gaps.values()) and all(v >= 5.0 for v in ov.values()) and Z_C[1] == Z_POST[1]
     rows.append(K.row("앞뒤 쌓기: 닿아 미는 곳은 같은 높이, 도는 면끼리는 0.5 mm 이상 띄움", ok_z,
-                      f"원판 판 z {Z_D0:g}~{Z_PL1:g}(판스프링 ~{Z_B1:g}, 머리·관 ~{Z_HEAD1:g}, 육각 ~{Z_HEX1:g}), 래칫 z {Z_A[0]:g}~{Z_A[1]:g}, 센 스프링 z {Z_C[0]:g}~{Z_C[1]:g}, 받침 z {Z_POST[0]:g}~{Z_POST[1]:g}, 크랭크 z {Z_K[0]:g}~{Z_K[1]:g}(돋을 ~{Z_PAD1:g}). "
+                      f"원판 판 z {Z_D0:g}~{Z_PL1:g}(판스프링 ~{Z_B1:g}, 머리·관 ~{Z_HEAD1:g}, 육각 ~{Z_HEX1:g}), 래칫 z {Z_A[0]:g}~{Z_A[1]:g}, 센 스프링 z {Z_C[0]:g}~{Z_C[1]:g}, 받침 z {Z_POST[0]:g}~{Z_POST[1]:g}, 크랭크 z {Z_K[0]:g}~{Z_K[1]:g}(돋을 ~{Z_PAD1:g}, 가운데 입술 ~{Z_LIP1:g}). "
                       f"같은 높이로 겹치는 두께: 머리와 래칫 {ov['머리_래칫']:g}, 머리와 센 스프링 {ov['머리_센스프링']:g}, 센 스프링과 래칫 {ov['센스프링_래칫']:g}, 머리와 크랭크 홈 {ov['머리_크랭크홈']:g} mm. 띄움: "
                       + ", ".join(f"{k.replace('_', '와 ')} {v:g}" for k, v in gaps.items()) + " mm"))
+    # ── 크랭크가 앞으로 안 빠짐 ──
+    fr, stp, rat_ = crank_hold()
+    cp = crank_pull()
+    catch = K.RING_OD / 2 - SHIFT - K.TURN_D / 2 - (K.TURN_D - K.SKEWER_D) / 2
+    rows.append(K.row("크랭크와 래칫이 앞으로 안 빠져요(입체를 앞으로 옮겨 봄: 크랭크는 고리에, 래칫은 크랭크에 걸려요)", fr <= 0.01 and stp > 0.3 and rat_ > 0.3 and catch >= 1.0,
+                      f"크랭크 앞 구멍 Ø{K.TURN_D:g} 이 고리 바깥 Ø{K.RING_OD:g} 보다 작아요. 크랭크는 고리까지 {Z_R2[0] - Z_LIP1:.1f} mm 만 놀고(그때 겹침 {fr:.4f} mm³), 0.1~3 mm 더 가면 12자세·옆으로 비껴난 9자리 모두에서 "
+                      f"고리와 {stp:.1f} mm³ 넘게 겹쳐요. 옆으로 다 비껴나도 고리가 입술을 {catch:.1f} mm 물어요. 래칫이 앞으로 가면 크랭크와 {rat_:.0f} mm³ 넘게 겹쳐요"))
+    rows.append(K.row(f"손잡이를 {HAND:g} N 으로 당기거나 밀어도 고리와 축 꼬치가 안 미끄러져요(끼운 자리 하나에 {PEG_PULL / 1.1:.1f} N, 앞 고리 둘 · 뒤판 구멍과 뒤 고리로 {2 * PEG_PULL / 1.1:.1f} N 아래), 힘이 지나는 곳도 버텨요",
+                      cp["ring"] <= 2 * PEG_PULL / 1.1 / 1.1 and cp["hard"] <= 0.01 and cp["arm"] < LIM_P and cp["hex"] < LIM_X and cp["lip"] < LIM_X and cp["spring_s"] < SIG_OK and cp["sk"] < 60.0 / 1.1,
+                      f"크랭크는 입술 구멍과 육각의 놀음({cp['play'] / DEG:.1f}°)에 꼬치 휨까지 더해 {cp['phi'] / DEG:.1f}° 까지 기울어요. 그렇게 기울어 고리에 닿은 입체를 원판 12자세·24방향으로 놓아 보면 뒤쪽은 원판 관·래칫·받침에 안 닿아서"
+                      f"(겹침 {cp['hard']:.4f} mm³) 단단한 지렛대가 되지 않아요. 센 스프링에는 닿아서 최대 {cp['spring']:.1f} N 으로 되밀려요(센 스프링 응력 {cp['spring_s']:.1f}). "
+                      f"그래서 앞 고리들이 받는 힘은 최대 {cp['ring']:.1f} N 이고 한 개의 한도를 넘어서 고리를 둘 끼웠어요. 이 힘은 축 꼬치를 앞으로 당기니 뒤판 뒤에도 고리를 끼웠어요. 응력: 손잡이 팔 뿌리 {cp['arm']:.1f}(한도 {LIM_P:.1f}), 관 끝 육각 뿌리 {cp['hex']:.1f}, 입술 {cp['lip']:.1f}(한도 {LIM_X:.1f}) N/mm². "
+                      f"축 꼬치 뿌리 휨 {cp['sk']:.0f} N/mm²(한도 {60.0 / 1.1:.0f}, n058 의 낮게 잡은 대나무 강도 60 나누기 1.1)"))
     # ── 조립: 센 스프링을 벌려 받침을 끼우기(받침은 앞에서 꼬치 둘을 따라 밀어 넣어요 — 센 스프링은 래칫·걸쇠 머리와 같은 앞뒤 높이를 지나요) ──
     a_list, p_ins, spread = ins_spread()
     C_ins = c_at(p_ins)
@@ -1289,7 +1462,7 @@ def check():
                       f"(크랭크 홈이 걸쇠 머리를 잡는 방향). 턱 끝은 축에서 {math.hypot(KEY_R, KEY_W / 2):.2f} mm 라 래칫 구멍(반지름 {A_BORE_R:g})을 지나 끼울 수 있어요"))
     rows.append(K.row("구멍 크기", K.TURN_D - K.SKEWER_D >= 0.4 - 1e-9 and A_BORE_R - TUBE_R >= 0.2 - 1e-9,
                       f"원판 축 구멍 Ø{K.TURN_D}(도는 구멍), 뒤판·받침·손잡이 구멍 Ø{K.FIT_D}(꼭 끼움), 꼬치 Ø{K.SKEWER_D}. 래칫 구멍 Ø{2 * A_BORE_R:g} 이 원판 관 Ø{2 * TUBE_R:g} 둘레를 돌아요. "
-                      f"크랭크 육각 구멍 {HEX_AF + HEX_GAP:g}(관 끝 육각 {HEX_AF:g})"))
+                      f"크랭크 뒤쪽 육각 구멍 {HEX_AF + HEX_GAP:g}(관 끝 육각 {HEX_AF:g}), 앞쪽 구멍 Ø{K.TURN_D}(고리 바깥 Ø{K.RING_OD:g} 보다 좁음)"))
     return rows
 
 
@@ -1297,6 +1470,10 @@ def check():
 _REV_DEG = reverse_jam()[0] or 0.0
 _REV_TXT = f"{5 * round(_REV_DEG / 5):.0f}"
 _SPREAD_TXT = f"{0.5 * math.ceil(ins_spread()[2] / 0.5 + 0.5):g}"   # 받침을 끼울 때 센 스프링 끝을 벌리는 양(mm, 0.5 단위로 넉넉히)
+
+RING_TXT = "크랭크 앞쪽 구멍은 고리보다 좁아서, 고리가 크랭크를 막아 빠지지 않아요. 첫째 고리와 크랭크 사이는 종이 다섯 장 두께만큼 띄우고, 둘째 고리는 첫째 고리에 꼭 붙여요."
+AX_TXT = (f"바퀴 축: {SK_O} mm 꼬치의 한쪽 끝에 2 mm 고리 1개를 끝까지 맞춰 끼워요. 이 꼬치를 {HOLE_O} 구멍에 뒤에서 앞으로 꼭 끼워 고리가 뒤판 뒷면에 닿게 해요. "
+          "고리는 손잡이를 당겨도 꼬치가 앞으로 끌려 나오지 않게 해요. 앞쪽에서 2 mm 고리 1개를 더 끼워 뒤판 앞면까지 밀어 넣어요.")
 
 GUIDE = dict(
     principle="손잡이로 구동 원판을 시계 방향으로 계속 돌리면, 래칫 바퀴는 원판이 한 바퀴 돌 때마다 이 하나(1/10 바퀴)만큼 툭 돌고 나머지 동안은 서 있어요. "
@@ -1309,14 +1486,14 @@ GUIDE = dict(
               "걸쇠 = 걸어서 끌고 가는 갈고리, 크랭크 = 축을 돌리는 손잡이 팔, 육각 = 여섯 모난 기둥이라 끼운 부품이 헛돌지 않아요. 이 육각에는 한쪽에 작은 턱이 있어서 크랭크가 한 방향으로만 끼워져요.)",
     steps=[
         f"꼬치를 잘라요: {SK_O} mm 1개, {SK_POST} mm 2개, {SK_H} mm 1개. 자른 끝은 사포로 다듬어요. 무대는 똑바로 세워 둬요.",
-        f"바퀴 축: {HOLE_O} 구멍에 {SK_O} mm 꼬치를 뒤에서 꼭 끼워 뒤판 뒤로 {SK_BACK:g} mm 만 나오게 해요. 2 mm 고리를 뒤판 앞면까지 밀어 넣어요.",
+        AX_TXT,
         "구동 원판을 판이 뒤판 쪽, 가운데 관이 앞으로 오게 꼬치에 끼워요. 걸쇠 머리가 축의 오른쪽에 오게 돌려 둬요.",
         "래칫 바퀴를 원판의 관에 끼워요. 앞에서 볼 때 이의 곧게 선 면이 반시계 방향 쪽을 보게 해요(그림처럼 비스듬한 등은 시계 방향 쪽으로 낮아져요).",
         f"고정 받침: {POST_HOLES[0]}·{POST_HOLES[1]} 구멍에 {SK_POST} mm 꼬치를 하나씩 뒤에서 꼭 끼워 뒤로 {SK_BACK:g} mm 나오게 해요. "
         f"고정 받침에는 꼬치 구멍이 둘 있어요.",
         f"센 스프링 끝을 손가락으로 바깥쪽(래칫에서 먼 쪽)으로 {_SPREAD_TXT} mm 쯤 벌린 채 고정 받침의 구멍 둘을 꼬치에 맞춰 뒤판까지 밀어 넣어요. 손을 놓으면 센 스프링 끝이 래칫의 이 사이 평평한 자리에 얹혀요.",
         "크랭크를 원판 관 앞끝의 육각에 끼워요. 육각 한쪽의 작은 턱이 크랭크 구멍의 홈에 맞아야 들어가서 방향은 하나뿐이에요. 그러면 크랭크의 긴 홈(크랭크를 뚫은 길쭉한 틈)에 걸쇠 머리 끝이 들어가요.",
-        "바퀴 축 꼬치 끝에 2 mm 고리를 밀어 넣어 크랭크가 빠지지 않게 해요.",
+        f"바퀴 축 꼬치 앞 끝에 2 mm 고리 2개를 차례로 밀어 넣어요. {RING_TXT}",
         f"{SK_H} mm 꼬치를 크랭크 끝 구멍에 앞에서 끝까지 꽂아 손잡이로 써요. 손잡이를 시계 방향으로 천천히 돌려요. 한 바퀴마다 걸쇠 머리가 센 스프링 밑으로 들어가 래칫 바퀴를 이 하나만큼 밀고 튀어나와요. "
         f"래칫 이 하나에 마커펜으로 점을 찍어 두면 세기 쉬워요. 처음 한 바퀴는 래칫이 자리를 잡느라 한 이가 안 맞을 수 있어요. 둘째 바퀴부터는 늘 한 이씩 가요. 거꾸로(반시계 방향) 돌리면 래칫 바퀴는 서 있고, 손잡이가 {_REV_TXT}° 쯤 가다가 걸쇠 머리가 센 스프링 바깥쪽에 걸려 막혀요. "
         "막히면 억지로 돌리지 말고 다시 시계 방향으로 돌려요.",
@@ -1332,7 +1509,7 @@ GUIDE = dict(
         "센 스프링 끝을 3D 모델보다 이 뿌리 가까이 내려 끝이 곧게 선 면을 깊게 막고, 받침에 물린 자리는 3D 모델과 같게 두었어요.",
         f"걸쇠 머리는 폭 {HEAD_W:g}, 높이 {HEAD_H:g} mm 로 3D 모델(폭 2.5, 높이 10.5)보다 낮게 했어요(센 스프링이 덜 휘게). 머리가 래칫을 밀 때 뒤로 밀리는 힘은 원판 판에 남긴 받침벽(머리 뒤를 받치는 작은 벽)이 받아요(3D 모델에는 없어요). 얇은 판스프링이 이 힘에 휘지 않게 하려고요.",
         f"래칫 이마다 곧게 선 면 뒤 {FLAT:g}° 를 이 뿌리 높이로 평평하게 했어요(3D 모델은 바로 비스듬해요). 쉬는 센 스프링 끝이 여기 얹혀서 래칫을 뒤로 밀지 않아, 걸쇠 머리가 걸리지 않고 깔끔하게 튀어나와요.",
-        "센 스프링을 붙잡는 고정 받침, 원판을 돌리는 크랭크와 육각(한 방향으로만 끼워지게 작은 턱), 바퀴와 원판의 창은 출력해서 만들려고 더했어요. 크랭크에는 걸쇠 머리 끝을 양옆에서 잡는 긴 홈이 있어서, 손잡이 힘이 얇은 판스프링을 거치지 않고 머리에 바로 가요(거꾸로 돌려 막혀도 판스프링이 꺾이지 않아요).",
+        "센 스프링을 붙잡는 고정 받침, 원판을 돌리는 크랭크와 육각(한 방향으로만 끼워지게 작은 턱), 바퀴와 원판의 창은 출력해서 만들려고 더했어요. 크랭크에는 걸쇠 머리 끝을 양옆에서 잡는 긴 홈이 있어서, 손잡이 힘이 얇은 판스프링을 거치지 않고 머리에 바로 가요(거꾸로 돌려 막혀도 판스프링이 꺾이지 않아요). 크랭크 앞쪽은 고깔처럼 좁혀서 멈춤 고리에 걸리게 했어요.",
     ],
     note="네 부품 모두 받침 없이 뽑아요. 채움은 20% 이상, 벽은 3겹 이상으로 해요. 판스프링과 센 스프링은 바닥에 누운 채 뽑혀 결이 팔을 따라가요. 출력 뒤 판스프링이 원판 틈에서 걸리지 않고 움직이는지 손가락으로 눌러 봐요. "
          "래칫 등과 걸쇠 머리, 센 스프링 안쪽 면은 사포로 매끈하게 해 주세요. 래칫 바퀴는 관 위에서 가볍게 돌아야 해요. "
@@ -1362,7 +1539,7 @@ def _world2d(st, crank=True):
     hexg = W(hex_key_plan().difference(K.turn_hole()))
     A = mv2(rot2(a_plan(), a), OX, OY)
     C = c_world_plan(psi).union(post_plan()).difference(unary_union([K.fit_hole(*K.hole(h)) for h in POST_HOLES]))
-    Kp = W(crank_plan().union(Point(*pol(R_HANDLE, K_DEG)).buffer(PAD_R, 64)).difference(K.fit_hole(*pol(R_HANDLE, K_DEG))))
+    Kp = W(crank_front_plan())
     hx, hy = pol(R_HANDLE, K_DEG - th, OX, OY)
     return dict(plate=plate, leaf=leaf, head=head, tube=tube, hex=hexg, A=A, C=C, K=Kp, handle=(hx, hy))
 
@@ -1420,7 +1597,7 @@ def draw_assembly():
     x0, y = 40, 730
     f.text(x0 - 20, y - 5, "꼬치 자르기 / 고리", "t", "start", px=True)
     for i, ln in enumerate([f"{SK_O} mm 1개 (바퀴 축, {HOLE_O})", f"{SK_POST} mm 2개 (고정 받침, {POST_HOLES[0]}·{POST_HOLES[1]})", f"{SK_H} mm 1개 (손잡이)",
-                            f"2 mm 고리 {RINGS[2]}개 (원판 뒤, 크랭크 앞)"]):
+                            f"2 mm 고리 {RINGS[2]}개 (뒤판 뒤, 원판 뒤, 크랭크 앞 둘)"]):
         f.text(x0 - 20, y + 16 + 18 * i, ln, "s", "start", px=True)
     x1 = 400
     f.text(x1, y - 5, "움직임", "t", "start", px=True)
@@ -1481,12 +1658,14 @@ def draw_parts():
     s3 = 3.0
     f.at(770 + 9.5 * s3, 690, s3)
     f.text(760, 500, "크랭크 앞모습", "t", "middle", px=True)
-    f.path(crank_plan().union(Point(*pol(R_HANDLE, K_DEG)).buffer(PAD_R, 64)).difference(K.fit_hole(*pol(R_HANDLE, K_DEG))), *COL["K"], 1.0)
+    f.path(crank_front_plan(), *COL["K"], 1.0)
+    f.path(hex_key_plan(HEX_GAP / 2), "none", COL["K"][1], 0.8, dash="3 2")
+    f.path(Point(0, 0).buffer(LIP_R, 48), "none", COL["K"][1], 0.8)
     f.dimension(0, -PAD_R - 6, R_HANDLE, -PAD_R - 6, f"{R_HANDLE:g}", off=(0, 13))
     sl = slot_box().centroid
     f.label(sl.x, sl.y, -40.0, 24.0, "걸쇠 머리가 드나드는 홈", anchor="start")
-    f.text(-9.5, -PAD_R - 28, f"육각 구멍 {HEX_AF + HEX_GAP:g}, 손잡이 구멍 Ø{K.FIT_D:g} 깊이 {HANDLE_DEPTH:g}", "s")
-    f.text(-9.5, -PAD_R - 40, f"판 두께 {Z_K[1] - Z_K[0]:g}, 손잡이 돋을 높이 {Z_PAD1 - Z_K[0]:g}", "s")
+    f.text(-9.5, -PAD_R - 28, f"뒤쪽 육각 구멍(점선) {HEX_AF + HEX_GAP:g}, 앞쪽 좁은 구멍 Ø{K.TURN_D:g}, 손잡이 구멍 Ø{K.FIT_D:g} 깊이 {HANDLE_DEPTH:g}", "s")
+    f.text(-9.5, -PAD_R - 40, f"판 두께 {Z_K[1] - Z_K[0]:g}, 손잡이 돋을 높이 {Z_PAD1 - Z_K[0]:g}, 가운데 높이 {Z_LIP1 - Z_K[0]:g}", "s")
     y = 930
     lines = ["꼬치 자르기 (지름 5 mm 대나무 꼬치)", f"{SK_O} mm 1개: 바퀴 축,  {SK_POST} mm 2개: 고정 받침,  {SK_H} mm 1개: 손잡이", "자른 끝은 사포로 다듬어요",
              f"멈춤 고리(공용): 2 mm {RINGS[2]}개", "뽑을 부품: 구동 원판, 래칫 바퀴, 고정 받침 + 센 스프링, 크랭크 각 1개 (모두 받침 필요 없음)"]
@@ -1510,17 +1689,17 @@ def draw_steps():
     D = unary_union([w["plate"], w["leaf"], w["head"], w["tube"]])
     ring = Point(OX, OY).buffer(K.RING_OD / 2, 48)
     ttl = "꼬치 옆모습(왼쪽이 뒤판, 오른쪽이 앞)"
-    ax = [("뒤판", K.BOARD_T, "board")]
+    ax = [("고리", 2, "ring"), ("뒤판", K.BOARD_T, "board")]
     steps = [
-        dict(stack_title=ttl, cap=f"{HOLE_O} 에 {SK_O} mm 꼬치를 뒤에서 꼭 끼우고 2 mm 고리를 뒤판까지 밀어 넣어요.", new=[ring], old=[base], sk=[HOLE_O],
-             stack=ax + [("고리", 2, "new")]),
+        dict(stack_title=ttl, cap=f"{SK_O} mm 꼬치 끝에 2 mm 고리를 끼워 {HOLE_O} 에 뒤에서 꼭 끼워요. 앞에서 고리를 하나 더 뒤판까지 밀어 넣어요.", new=[ring], old=[base], sk=[HOLE_O],
+             stack=[("고리", 2, "new"), ("뒤판", K.BOARD_T, "board"), ("고리", 2, "new")]),
         dict(stack_title=ttl, cap="구동 원판을 판이 뒤판 쪽으로 가게 끼워요. 걸쇠 머리를 축 오른쪽에 둬요.", new=[D], old=[base], sk_old=[HOLE_O],
              stack=ax + [("고리", 2, "ring"), ("", 0.5, "gap"), ("원판", Z_HEX1 - Z_D0, "new")]),
         dict(cap="래칫 바퀴를 관에 끼워요. 곧게 선 면이 반시계 쪽을 봐요.", new=[w["A"]], old=[base, D], sk_old=[HOLE_O]),
         dict(cap=f"{POST_HOLES[0]}·{POST_HOLES[1]} 에 {SK_POST} mm 꼬치를 꽂고, 센 스프링 끝을 {_SPREAD_TXT} mm 쯤 벌린 채 고정 받침을 밀어 넣어요.", new=[w["C"]], old=[base, D, w["A"]],
              sk=list(POST_HOLES), sk_old=[HOLE_O]),
-        dict(stack_title=ttl, cap="육각의 작은 턱에 크랭크 구멍의 홈을 맞춰 끼우고(걸쇠 머리가 크랭크 긴 홈에 들어가요) 2 mm 고리를 밀어 넣어요.", new=[w["K"], ring], old=[base, D, w["A"], w["C"]], sk_old=[HOLE_O] + list(POST_HOLES),
-             stack=ax + [("고리", 2, "ring"), ("", 0.5, "gap"), ("원판", Z_K[0] - Z_D0 - 0.5, "old"), ("", 0.5, "gap"), ("크랭크", Z_K[1] - Z_K[0], "new"), ("", 0.5, "gap"), ("고리", 2, "new")]),
+        dict(stack_title=ttl, cap="육각의 작은 턱에 크랭크 구멍의 홈을 맞춰 끼우고(걸쇠 머리가 크랭크 긴 홈에 들어가요) 2 mm 고리 2개를 밀어 넣어 막아요.", new=[w["K"], ring], old=[base, D, w["A"], w["C"]], sk_old=[HOLE_O] + list(POST_HOLES),
+             stack=ax + [("고리", 2, "ring"), ("", 0.5, "gap"), ("원판", Z_K[0] - Z_D0 - 0.5, "old"), ("", 0.5, "gap"), ("크랭크", Z_LIP1 - Z_K[0], "new"), ("", 0.5, "gap"), ("고리 둘", 4, "new")]),
         dict(cap=f"{SK_H} mm 꼬치를 크랭크 끝 구멍에 앞에서 꽂아요.", new=[Point(*w["handle"]).buffer(K.SKEWER_D / 2 + 0.4, 32)], old=[base, D, w["A"], w["C"], w["K"]],
              sk_old=[HOLE_O] + list(POST_HOLES)),
         dict(cap=f"시계 방향으로 돌려요. 한 바퀴에 래칫이 이 하나씩 가요. 거꾸로 돌리면 {_REV_TXT}° 쯤에서 막혀요.", old=[base, D, w["A"], w["C"], w["K"]],
@@ -1545,8 +1724,8 @@ def steps3d():
         view=dict(az=-28, el=20, zoom=1.15),
         steps=[
             dict(text=f"무대를 똑바로 세워 둬요. 꼬치를 잘라 놓아요: {SK_O} mm 1개, {SK_POST} mm 2개, {SK_H} mm 1개.", add=[]),
-            dict(text=f"바퀴 축: {HOLE_O} 구멍에 {SK_O} mm 꼬치를 뒤에서 꼭 끼워 뒤로 {SK_BACK:g} mm 만 나오게 해요. 2 mm 고리를 뒤판 앞면까지 밀어 넣어요.",
-                 add=[dict(kind="skewer", len=SK_O, at=HOLE_O, solid=S["skO"]), dict(kind="ring", t=2, solid=S["ring1"])]),
+            dict(text=AX_TXT,
+                 add=[dict(kind="skewer", len=SK_O, at=HOLE_O, solid=S["skO"]), dict(kind="ring", t=2, solid=S["ring0"]), dict(kind="ring", t=2, solid=S["ring1"])]),
             dict(text="구동 원판을 판이 뒤판 쪽, 관이 앞으로 오게 끼워요. 걸쇠 머리가 축의 오른쪽에 오게 돌려 둬요.",
                  add=[dict(kind="print", file="073-disc.stl", solid=mv["D"])]),
             dict(text="래칫 바퀴를 원판의 관에 끼워요. 앞에서 볼 때 이의 곧게 선 면이 반시계 방향 쪽을 보게 해요.",
@@ -1555,8 +1734,8 @@ def steps3d():
                  add=[dict(kind="skewer", len=SK_POST, at=POST_HOLES[0], solid=S["sk" + POST_HOLES[0]]),
                       dict(kind="skewer", len=SK_POST, at=POST_HOLES[1], solid=S["sk" + POST_HOLES[1]]),
                       dict(kind="print", file="073-spring.stl", solid=mv["C"])]),
-            dict(text="크랭크를 원판 관 앞끝의 육각에 끼워요. 육각 한쪽의 작은 턱이 크랭크 구멍의 홈에 맞아야 들어가요(방향은 하나뿐). 그러면 크랭크의 긴 홈(크랭크를 뚫은 길쭉한 틈)에 걸쇠 머리 끝이 들어가요. 2 mm 고리를 꼬치 끝에 밀어 넣어요.",
-                 add=[dict(kind="print", file="073-crank.stl", solid=mv["K"]), dict(kind="ring", t=2, solid=S["ring2"])]),
+            dict(text="크랭크를 원판 관 앞끝의 육각에 끼워요. 육각 한쪽의 작은 턱이 크랭크 구멍의 홈에 맞아야 들어가요(방향은 하나뿐). 그러면 크랭크의 긴 홈(크랭크를 뚫은 길쭉한 틈)에 걸쇠 머리 끝이 들어가요. 2 mm 고리 2개를 꼬치 끝에 차례로 밀어 넣어요. " + RING_TXT,
+                 add=[dict(kind="print", file="073-crank.stl", solid=mv["K"]), dict(kind="ring", t=2, solid=S["ring2"]), dict(kind="ring", t=2, solid=S["ring3"])]),
             dict(text=f"{SK_H} mm 꼬치를 크랭크 끝 구멍에 앞에서 끝까지 꽂아 손잡이로 써요.",
                  add=[dict(kind="skewer", len=SK_H, at="손잡이", solid=mv["H"])]),
             dict(text=f"손잡이를 시계 방향으로 천천히 돌려요. 한 바퀴마다 래칫 바퀴가 이 하나만큼 돌고 멈춰요(처음 한 바퀴는 한 이가 안 맞을 수 있어요). 거꾸로 돌리면 {_REV_TXT}° 쯤 가다가 막히니 억지로 돌리지 말아요.", add=[]),

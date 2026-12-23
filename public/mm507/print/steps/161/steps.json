@@ -1,0 +1,144 @@
+{
+ "no": 161,
+ "steps": [
+  {
+   "img": "steps/161/step-01.webp",
+   "text": "꼬치를 잘라요. 30 mm 1개, 25 mm 1개, 20 mm 2개, 15 mm 7개예요. 자른 끝은 사포로 다듬어요. 무대는 뒤판이 똑바로 서게 세워 두고 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/161/step-02.webp",
+   "text": "15 mm 꼬치 넷을 뒤판 H1, N1, H14, K14 구멍에 끝까지 꼭 끼워요. 받침틀(뒤판에 대는 판에 받침이 달린 부품)의 뒷면 구멍 넷을 이 꼬치에 맞춰 앞에서 끼워요. 판이 뒤판에 닿고, 아래 선반이 바닥판에 닿게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "받침틀(뒤판에 대는 판 + 위 받침 + 구동 받침 + 아래 선반과 밸브 지레, 한 몸)",
+     "n": 1,
+     "icon": "steps/161/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/161/step-03.webp",
+   "text": "책상 위에서 팔과 연결 막대를 이어요. 공에 난 홈에 연결 막대를 끼우고, 막대의 한쪽 구멍을 팔 가운데의 구멍에 맞춰요. 20 mm 꼬치를 팔, 연결 막대, 팔 차례로 꿰어요. 꼬치 양 끝이 똑같이 나오게 해요. 다른 팔도 똑같이 만들어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "공 달린 팔(두 갈래 팔 + 공, 한 몸)",
+     "n": 2,
+     "icon": "steps/161/part-arm.webp"
+    },
+    {
+     "kind": "print",
+     "label": "연결 막대(구멍 둘)",
+     "n": 2,
+     "icon": "steps/161/part-link.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/161/step-04.webp",
+   "text": "미끄럼 통(굴대를 따라 오르내리는 통)을 지레가 아래로 가게 세워요. 두 팔을 마주 보게 놓아요. 팔 위쪽의 좁은 갈래가 다른 팔의 넓은 갈래 안쪽에 들어가요. 연결 막대의 남은 구멍을 통 옆의 귀(구멍 난 판) 사이에 넣고 15 mm 꼬치를 꿰어요. 양쪽 모두 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "미끄럼 통 + 조절 지레(한 몸)",
+     "n": 1,
+     "icon": "steps/161/part-slide.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/161/step-05.webp",
+   "text": "이은 묶음을 앞에서 받침틀 안으로 넣어, 통을 아래 선반 구멍 위에 세워요. 두 공을 오므려 잡아요. 굴대(세로로 도는 축)를 작은 기어가 위로 가게 들고 위에서 꽂아요. 위 받침 구멍, 두 팔 사이, 통 구멍을 차례로 지나 선반 구멍 바닥까지 내려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "굴대 + 작은 베벨 기어(한 몸)",
+     "n": 1,
+     "icon": "steps/161/part-spindle.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/161/step-06.webp",
+   "text": "굴대를 돌려 옆으로 뚫린 구멍이 앞을 보게 해요. 묶음을 조금 들어 올려 두 팔 위쪽 구멍을 굴대 구멍에 맞춰요. 30 mm 꼬치를 앞에서 밀어 넣어요. 꼬치 양 끝이 앞뒤 팔 바깥으로 똑같이 조금씩 나오게 해요. 공을 손으로 벌렸다 놓아 가볍게 내려오는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/161/step-07.webp",
+   "text": "큰 기어의 긴 축을 오른쪽에서 구동 받침(왼쪽 위의 판 둘) 구멍에 밀어 넣어요. 기어 이가 부딪치면 굴대를 조금 돌려요. 축 왼쪽 끝의 구멍에 15 mm 꼬치를 꽂아 가운데에 오게 해요. 이 꼬치가 축이 빠지지 않게 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 베벨 기어 + 구동 굴대(한 몸, 손잡이 구멍 있음)",
+     "n": 1,
+     "icon": "steps/161/part-driver.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/161/step-08.webp",
+   "text": "25 mm 꼬치를 큰 기어 오른쪽 면의 구멍에 바닥까지 꽂아요. 손잡이예요. 꽂힌 깊이는 8 mm 예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/161/step-09.webp",
+   "text": "손잡이를 처음에는 천천히 돌려요. 공은 오므린 채로 돌아요. 점점 빨리 돌려 1초에 두 바퀴 가까이 되면 두 공이 바깥으로 벌어지고 미끄럼 통이 올라가요. 느리게 돌리면 공이 내려오고 통도 내려와요. 거꾸로 돌려도 똑같아요. 1초에 두 바퀴보다 빨리 돌리지 않아요. 벌어진 공은 바닥판 앞끝보다 앞으로 나와서 돌아요. 도는 공과 맞물린 기어에는 손과 얼굴을 가까이 대지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
