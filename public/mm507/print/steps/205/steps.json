@@ -1,0 +1,122 @@
+{
+ "no": 205,
+ "steps": [
+  {
+   "img": "steps/205/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 15 mm 8개예요. 자른 끝은 사포로 다듬어요. 앞 캠의 혀(가늘게 솟은 조각)를 뒤 캠의 긴 통에 난 홈에 앞에서 넣어 봐요. 뻑뻑하면 혀의 옆면을 사포로 조금 갈아요. 잘 맞으면 다시 빼 둬요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/205/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 15 mm 꼬치 6개를 받침판 구멍을 지나 F11·M11·G5·T7·S1·O1 구멍에 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요. 굵은 기둥이 왼쪽 위, 가는 기둥이 오른쪽 아래에 와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(두 기둥과 둥근 담 한 몸)",
+     "n": 1,
+     "icon": "steps/205/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 6,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/205/step-03.webp",
+   "text": "뒤 캠을 가는 기둥에 끝까지 끼워요. 긴 통이 앞을 봐요. 캠의 볼록한 쪽과 통의 홈이 모두 오른쪽 아래를 보게 돌려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 캠(긴 통 한 몸)",
+     "n": 1,
+     "icon": "steps/205/part-cam-back.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/205/step-04.webp",
+   "text": "바퀴 뒤짝을 굵은 기둥에 끝까지 끼워요. 이가 뒤를 봐요. 뒤 줄 이 하나가 뒤 캠의 통을 똑바로 가리키게 해요. 그래야 이가 캠에 안 걸리고 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바퀴 뒤짝(가운데 판과 뒤 줄 이 12개)",
+     "n": 1,
+     "icon": "steps/205/part-wheel-back.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/205/step-05.webp",
+   "text": "앞 캠을 뒤 캠의 긴 통에 앞에서 끼워요. 혀가 앞을 봐요. 혀를 통의 홈에 맞추고 끝까지 밀어요. 앞 캠의 볼록한 쪽은 바퀴 가운데를 봐요. 뒤 캠의 볼록한 쪽과 정반대예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 캠(홈에 끼우는 혀 한 몸)",
+     "n": 1,
+     "icon": "steps/205/part-cam-front.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/205/step-06.webp",
+   "text": "바퀴 앞짝을 굵은 기둥에 끼워요. 이가 뒤를 보고 덮개판이 앞을 봐요. 앞 캠의 볼록한 쪽이 앞 줄 이 두 개 사이에 들어가게 해요. 뒤쪽 돌기 4개를 뒤짝의 구멍 4개에 끝까지 넣어요. 앞에서 가장자리를 보면 두 줄의 이 끝이 반 칸씩 엇갈려 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바퀴 앞짝(덮개판과 앞 줄 이 12개)",
+     "n": 1,
+     "icon": "steps/205/part-wheel-front.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/205/step-07.webp",
+   "text": "손잡이 원판을 긴 통에 앞에서 끼워요. 원판 구멍 안쪽의 작은 돌기 2개를 통의 홈에 맞춰요. 돌기 사이에 앞 캠의 혀가 들어가요. 손잡이는 오른쪽 아래에 와요. 끝까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 원판",
+     "n": 1,
+     "icon": "steps/205/part-disc.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/205/step-08.webp",
+   "text": "빗장(말굽 모양의 작은 판) 2개로 두 기둥을 잠가요. 빗장의 비탈진 홈이 앞을 보게 해요. 바퀴 기둥에는 오른쪽 위에서, 캠 기둥에는 왼쪽 위에서 가는 목으로 밀어 넣어요. 빗장 구멍을 바퀴와 손잡이 원판의 구멍에 맞춰요. 15 mm 꼬치 2개를 하나씩 구멍 끝까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "빗장(말굽 모양의 작은 판)",
+     "n": 2,
+     "icon": "steps/205/part-clip.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/205/step-09.webp",
+   "text": "손잡이를 천천히 돌려요. 어느 쪽으로 돌려도 돼요. 원판의 창과 덮개판의 살창(가는 살을 나란히 세운 창) 사이로 앞 캠이 이 끝을 미는 것을 봐요. 도는 동안 손가락은 손잡이만 잡아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
