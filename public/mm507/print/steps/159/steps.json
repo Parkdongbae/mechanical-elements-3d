@@ -1,0 +1,139 @@
+{
+ "no": 159,
+ "steps": [
+  {
+   "img": "steps/159/step-01.webp",
+   "text": "꼬치를 잘라요. 15 mm 5개예요. 자른 끝은 사포로 다듬어요. 100원 동전 10개도 꺼내 놓아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/159/step-02.webp",
+   "text": "원판을 핀이 아래로 가게 뒤집어, 책 두 권 사이에 핀을 넣고 올려놓아요. 동전 자리 다섯에 동전을 두 개씩 포개 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "100원 동전",
+     "n": 10,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "원판(동전 자리 다섯 + 크랭크 핀, 한 몸)",
+     "n": 1,
+     "icon": "steps/159/part-disk.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/159/step-03.webp",
+   "text": "받침을 뒤집어 큰 원 가운데의 굴대(바퀴를 끼우는 기둥)를 원판 구멍에 끼워요. 그대로 둘을 꼭 잡고 함께 바로 뒤집어요. 굴대 끝 홈에 트인 고리 하나를 옆에서 딸깍 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판 + 굴대 셋 + 줄 지킴 기둥 셋 + 발판 멈춤 기둥 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/159/part-base.webp"
+    },
+    {
+     "kind": "print",
+     "label": "트인 고리(굴대 홈에 옆으로 끼우는 고리)",
+     "n": 1,
+     "icon": "steps/159/part-clip.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/159/step-04.webp",
+   "text": "무대의 뒤판이 위를 보게 눕혀요. 받침을 뒤판에 대고 짧은 꼬치 다섯을 B1, U1, J1, L15, I13 구멍에 꽂아요. 받침을 지나 뒤판까지 꼭 끼워요. 원판을 손으로 돌려 가볍게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/159/step-05.webp",
+   "text": "도르래를 K13 자리의 굴대에 끼워요. 굴대 끝 홈에 트인 고리 하나를 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "도르래(홈에 끈을 거는 바퀴)",
+     "n": 1,
+     "icon": "steps/159/part-pulley.webp"
+    },
+    {
+     "kind": "print",
+     "label": "트인 고리(굴대 홈에 옆으로 끼우는 고리)",
+     "n": 1,
+     "icon": "steps/159/part-clip.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/159/step-06.webp",
+   "text": "발판을 디딤턱(손가락으로 누르는 곳)이 앞을 보게 U4 자리의 굴대에 끼워요. 막대는 두 멈춤 기둥 사이에 와야 해요. 굴대 끝 홈에 트인 고리 하나를 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "발판(밟는 긴 막대 + 디딤턱, 한 몸)",
+     "n": 1,
+     "icon": "steps/159/part-treadle.webp"
+    },
+    {
+     "kind": "print",
+     "label": "트인 고리(굴대 홈에 옆으로 끼우는 고리)",
+     "n": 1,
+     "icon": "steps/159/part-clip.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/159/step-07.webp",
+   "text": "끈을 40 cm 로 잘라요. 한 끝을 줄 고리의 옆 구멍에 바깥에서 꿰어, 네모 창 안에서 두 번 겹쳐 묶어요. 줄 고리를 원판의 핀에 끼워요. 핀 끝 홈에 트인 고리 하나를 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "줄 고리(핀에 끼우고 끈을 묶는 고리)",
+     "n": 1,
+     "icon": "steps/159/part-eye.webp"
+    },
+    {
+     "kind": "print",
+     "label": "트인 고리(굴대 홈에 옆으로 끼우는 고리)",
+     "n": 1,
+     "icon": "steps/159/part-clip.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/159/step-08.webp",
+   "text": "무대를 일으켜 세워요. 끈을 도르래 홈에 걸고, 다른 끝을 발판의 구멍에 위에서 아래로 꿰어요. 원판을 돌려 핀이 도르래에 가장 가까이 오게 해요. 발판은 아래 멈춤 기둥에 내려놓아요. 끈을 팽팽하게 당겨 막대 바로 밑에서 두 번 겹쳐 묶어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 40 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/159/step-09.webp",
+   "text": "한 손으로 원판을 시계 반대 방향으로 돌려요. 발판이 맨 위를 지나 조금 내려온 곳에서 잡고 있어요. 다른 손 손가락으로 디딤턱을 빠르게 쑥 누르면서 원판을 놓아요. 발판이 다 내려가기 조금 전에 손을 떼요. 발판이 올라왔다가 다시 내려오기 시작하면 또 눌러요. 1초에 두 번쯤, 손뼉을 치는 박자로 누르면 원판이 계속 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
