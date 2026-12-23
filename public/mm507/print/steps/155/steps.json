@@ -1,0 +1,158 @@
+{
+ "no": 155,
+ "steps": [
+  {
+   "img": "steps/155/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 50 mm 1개, 40 mm 1개, 25 mm 1개, 20 mm 4개예요. 자른 끝은 사포로 매끈하게 다듬어요. 무대는 뒤로 눕혀 뒤판이 위를 보게 놓아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/155/step-02.webp",
+   "text": "받침의 평평한 뒷면을 뒤판에 대요. 굵은 굴대(부품을 끼워 돌리는 둥근 기둥)의 구멍을 J5 에 맞춰요. 50 mm 꼬치를 굴대 구멍에 넣어 뒤판까지 꼭 끼워요. 25 mm 꼬치는 O2 에, 20 mm 꼬치 둘은 안내틀 바닥의 구멍을 지나 O8 과 O15 에 꼭 끼워요. 꼬치 넷이 받침을 붙잡아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판 + 굵은 굴대 + 안내틀 + 휘는 멈춤 손가락, 한 몸)",
+     "n": 1,
+     "icon": "steps/155/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/155/step-03.webp",
+   "text": "톱니바퀴를 굴대에 끼워요. 가운데 도톰한 곳이 앞을 보게 해요. 바퀴를 살짝 돌려 맨 아래 톱니 사이에 멈춤 손가락의 코가 들어가게 해요. 바퀴를 돌리면 딸깍딸깍 한 칸씩 걸려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "톱니바퀴(네모 이 22개)",
+     "n": 1,
+     "icon": "steps/155/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/155/step-04.webp",
+   "text": "엘보 레버를 손에 들어요. 둥근 통이 앞을 보고, 한 팔은 위로, 한 팔은 오른쪽으로 가게 해요. 20 mm 꼬치를 위 팔 구멍에 앞에서 꽂아 뒤로 밀어요. 꼬치가 레버 앞으로 약 4 mm 남으면 멈춰요. 뒤로 나온 꼬치에 폴을 끼워요. 폴의 뾰족한 부리가 오른쪽 아래를 봐요. 폴은 건드리면 덜렁덜렁 가볍게 돌아야 해요. 그림은 다음 단계에서 끼울 자리에 놓고 그렸어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "엘보 레버(기역 자로 꺾인 두 팔 + 굴대에 끼우는 통, 한 몸)",
+     "n": 1,
+     "icon": "steps/155/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "폴(톱니를 미는 갈고리)",
+     "n": 1,
+     "icon": "steps/155/part-pawl.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/155/step-05.webp",
+   "text": "레버의 둥근 통을 굴대에 끼워요. 이때 폴의 부리를 톱니 사이에 내려놓아요. 멈춤 고리(부품이 빠지지 않게 꼬치에 끼우는 얇은 고리) 하나를 굴대 앞 꼬치에 끼워요. 고리와 레버 사이는 종이 두 장 두께만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/155/step-06.webp",
+   "text": "연결봉의 큰 구멍을 미끄럼 막대 뒤쪽 핀에 걸어요. 연결봉이 아래로 늘어지게 잡아요. 연결봉은 막대 아래쪽 두 다리 사이에 들어가요. 막대의 깎인 모서리가 앞을 보게 하고 안내틀 위에서 아래로 밀어 넣어요. 막대가 통로에서 부드럽게 미끄러져야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결봉(구멍 둘 난 짧은 막대)",
+     "n": 1,
+     "icon": "steps/155/part-rod.webp"
+    },
+    {
+     "kind": "print",
+     "label": "미끄럼 막대(오르내리는 막대 + 핀, 한 몸)",
+     "n": 1,
+     "icon": "steps/155/part-slider.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/155/step-07.webp",
+   "text": "연결봉의 작은 구멍을 레버 옆 팔 구멍에 맞춰요. 20 mm 꼬치를 앞에서 두 구멍에 꽂아요. 꼬치 뒤끝이 레버 뒷면과 나란해질 때까지만 밀어요. 멈춤 고리 하나를 연결봉 앞에 끼워요. 연결봉과의 사이는 종이 두 장 두께만큼 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/155/step-08.webp",
+   "text": "40 mm 꼬치를 미끄럼 막대 위쪽 구멍에 위에서 끝까지 꽂아요. 이 꼬치가 손잡이예요. 손잡이는 28.5 mm 쯤 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/155/step-09.webp",
+   "text": "무대를 일으켜 세워요. 손잡이 끝을 잡고 위아래로 곧게 움직여요. 멈출 때까지 끝에서 끝으로 움직여요. 한 번 왕복할 때마다 바퀴가 시계 방향으로 두 칸씩 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
