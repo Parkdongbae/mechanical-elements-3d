@@ -15,6 +15,8 @@
 #   · 틀 = 한 몸. 뒤 층(아랫랙)을 바닥에 놓고 뽑고, 앞 층 윗랙이 뒤 창 위로 뜨는 곳은 48° 비탈로 받쳐요.
 #     양쪽 막대의 긴 구멍이 꼬치 둘(D8·R8)에 끼워져 미끄러지고, 긴 구멍 끝이 꼬치에 닿아 행정 끝을 정해요.
 #   · 브레이크 판은 같은 꼬치 둘에 꽂고(틀 막대가 앞에서 막아 줘 고리가 필요 없음), 휘는 팔 둘이 출력 몸통의 컵 테두리를 눌러요.
+#   · 앞 부품은 K8 꼬치 끝에 꼭 끼우는 넓은 멈춤판(반지름 20)이 막아요. (앞서 쓴 멈춤 고리는 바깥 지름 10.0 이라 앞 부품의 육각 구멍(마주 보는 면 사이 10.4)을 그대로 지나갔어요.
+#     구멍만 좁혀 고리에 걸면 바늘 끝을 10 N 으로 당길 때 기우는 몫까지 고리가 20 N 넘게 받아 꼬치에 낀 마찰 한계 13.6 N 을 넘고, 넓은 멈춤판은 그 힘이 13.6 N 아래예요.)
 import io
 import math
 import random
@@ -139,7 +141,9 @@ Z_PTR = (Z_RAT_F[1], Z_RAT_F[1] + 2.0)   # 바늘 판(앞 원판 겸)
 HEX = 10.0
 HEX_CL = 0.2
 Z_HEX = (Z_PTR[0] - 0.1, Z_PTR[1] - 0.1)
-Z_RING8 = (Z_PTR[1] + 0.2, Z_PTR[1] + 2.2)
+STOP_R, STOP_HUB = 20.0, 6.5            # K8 멈춤판: 넓은 판 반지름, 가운데 통 반지름(꼬치에 꼭 끼움)
+STOP_T, STOP_L = 2.5, 6.0               # 판 두께, 꼬치를 무는 길이(판 + 통, 뒤판 두께와 같게)
+Z_STOP = (Z_PTR[1] + 0.2, Z_PTR[1] + 0.2 + STOP_L)
 Z_GRING = (Z_FF1 + FRAME_PLAY, Z_FF1 + FRAME_PLAY + 2.0)
 CUP_R = (23.4, 25.8)
 CUP_CH = 1.6                            # 컵 테두리 앞 바깥 모서리 비탈(브레이크 누름 끝이 타고 넘음)
@@ -734,6 +738,21 @@ def front_print():
     return _place(_flip(front_local()))
 
 
+@lru_cache(None)
+def stop_local():
+    """K8 멈춤판: 넓은 판(뒤) + 가운데 통(앞) − 꼬치 구멍(꼭 낌)"""
+    m = _cyl(STOP_R, Z_STOP[0], Z_STOP[0] + STOP_T, n=128) + _cyl(STOP_HUB, Z_STOP[0] + STOP_T - 0.1, Z_STOP[1], n=64)
+    return m - _cyl(K.FIT_D / 2, Z_STOP[0] - 1.0, Z_STOP[1] + 1.0, n=64)
+
+
+def stop_solid():
+    return stop_local().translate((AX[0], AX[1], 0.0))
+
+
+def stop_print():
+    return _place(stop_local())
+
+
 # ═════════════════ 브레이크 판(D8·R8 꼬치에 꽂음, 휨 팔 둘이 컵 테두리를 눌러 축이 거꾸로 끌려가지 않게) ═════════════════
 BRK_T = 2.0
 BRK_ZB = (0.0, 4.0)                      # 판 몸통
@@ -1058,7 +1077,7 @@ def knife_stats():
 
 
 # ═════════════════ 자리(입체) ═════════════════
-SK_K8 = (45, -K.BOARD_T - 2.0, 45 - K.BOARD_T - 2.0)               # −8 ~ 37
+SK_K8 = (50, -K.BOARD_T - 4.0, 50 - K.BOARD_T - 4.0)               # −10 ~ 40
 SK_GD = (35, -K.BOARD_T - 1.0, 35 - K.BOARD_T - 1.0)               # −7 ~ 28
 FINGER_D, FINGER_LEN = 16.0, 15.0
 
@@ -1075,7 +1094,7 @@ def base_solid():
 
 
 def statics(brake_dy=None):
-    s = [("K8 꼬치", _sk(*AX, SK_K8[1], SK_K8[2])), ("K8 고리", _ring(*AX, Z_RING8[0]))]
+    s = [("K8 꼬치", _sk(*AX, SK_K8[1], SK_K8[2])), ("K8 멈춤판", stop_solid())]
     for h, p in zip(GUIDE_H, GUIDE_P):
         s.append((f"{h} 꼬치", _sk(*p, SK_GD[1], SK_GD[2])))
         s.append((f"{h} 고리", _ring(*p, Z_GRING[0])))
@@ -1178,7 +1197,7 @@ def assembly_seq():
         ("앞 피니언", lambda d: [unit_solid("F", ph["F"], 0.0).translate((0, 0, d))], 45.0, None),
         ("앞 부품(앞 폴 끝이 래칫 들머리 비탈을 타고 들림)", lambda d: [front_solid(s).translate((0, 0, d))], 40.0,
          lambda d: {"unitF": unit_solid("F", ph["F"], unit_cam_lift("F", d) + 0.03)}),
-        ("고리 세 개", lambda d: [_ring(*AX, Z_RING8[0] + d)] + [_ring(*p, Z_GRING[0] + d) for p in GUIDE_P], 30.0, None),
+        ("멈춤판과 고리 두 개", lambda d: [stop_solid().translate((0, 0, d))] + [_ring(*p, Z_GRING[0] + d) for p in GUIDE_P], 30.0, None),
         ("손잡이 꼬치", lambda d: [handle_skewer(0.0).translate((0, 0, d))], 45.0, None),
     ], h0
 
@@ -1431,6 +1450,35 @@ def force_path():
     return out, T
 
 
+# ═════════════════ 앞 부품·앞 피니언이 앞으로 빠지지 않음 ═════════════════
+PEG_HOLD = 15.0 / 1.1                    # 꼭 낀 6 mm 가 꼬치에서 미끄러지기 시작하는 힘 15 N 의 1.1배 여유(n134 와 같은 기준)
+
+
+@lru_cache(None)
+def front_hold():
+    """입체를 실제로 앞으로 옮김(한 바퀴 12 자세). 돌려줌: (0.2 만큼 놀 때 겹침의 최댓값, 앞 부품이 0.3~8 mm 더 갈 때 멈춤판과 겹침의 최솟값, 앞 피니언이 앞 부품보다 더 갈 때의 최솟값, 출력 몸통이 더 갈 때 멈춤판과의 최솟값)"""
+    st = stop_solid()
+    up = lambda m, z: m.translate((0.0, 0.0, float(z)))   # noqa: E731
+    fwd = Z_STOP[0] - Z_PTR[1]
+    free, d1, d2, d3 = 0.0, 1e9, 1e9, 1e9
+    for a in range(0, 360, 30):
+        fr, ou = front_solid(a), output_solid(a)
+        pn = unit_solid("F", a + 17.0, h_tip())
+        free = max(free, vol(up(fr, fwd - 0.01) ^ st), vol(up(ou, fwd - 0.01) ^ st))
+        d1 = min([d1] + [vol(up(fr, fwd + z) ^ st) for z in (0.3, 1.0, 2.0, 4.0, 8.0)])
+        d2 = min([d2] + [vol(up(pn, fwd + G_AX + z) ^ up(fr, fwd)) for z in (0.3, 1.0, 2.0, 4.0)])
+        d3 = min([d3] + [vol(up(ou, fwd + 0.1 + z) ^ st) for z in (0.3, 1.0, 2.0, 4.0)])
+    return free, d1, d2, d3
+
+
+def stop_loads():
+    """손 10 N 이 앞을 막는 것들을 앞으로 미는 힘. 돌려줌: 바늘 끝을 당길 때 멈춤판, 견줌(반지름 5 고리였다면), 틀 손잡이를 당기고 옆으로 미는 몫이 가장 나쁘게 섞일 때 안내 고리 하나"""
+    a, off = PL_RI, (Z_PTR[1] - Z_PTR[0])                  # 뒤는 폴 층 고리의 안쪽 가장자리에 닿는다고 봄(가장 불리)
+    num = PUSH_N * math.hypot(PTR_R + a, off)
+    guide = PUSH_N * math.hypot(HANDLE_X + A_STOP + GX, SK_HAN[2] - (Z_FB0 + Z_FF1) / 2) / (2 * GX)
+    return num / (a + STOP_R), num / (a + K.RING_OD / 2), guide
+
+
 # ═════════════════ 헛걸음(방향을 바꾼 뒤 바늘이 가만히 있는 동안) ═════════════════
 def lost_cycle():
     """끝에서 끝까지 오갈 때: 한 행정에 피니언이 도는 각 P(놀음 뺌). 다음 행정 헛걸음 = (2P − 이번 헛걸음) 을 한 칸(45°)으로 나눈 나머지.
@@ -1446,6 +1494,8 @@ PARTS = [
          pose="컵 바닥을 바닥에 놓고 관이 위로 서게 뽑아요(받침(서포트, 허공에 뜬 곳을 받치는 기둥) 없음)"),
     dict(file="116-front.stl", label="앞 부품(앞 래칫 + 바늘 판)", count=1, make=front_print,
          pose="바늘 판(앞면)을 바닥에 놓고 래칫이 위로 서게 뽑아요(받침 없음)"),
+    dict(file="116-stop.stl", label="넓은 멈춤판(앞 부품이 빠지지 않게 K8 꼬치 끝에 꼭 끼우는 판)", count=1, make=stop_print,
+         pose="넓은 판을 바닥에 놓고 가운데 통이 위로 서게 뽑아요(받침 없음)"),
     dict(file="116-pinion-back.stl", label="뒤 피니언(얇은 것, 폴 한 몸)", count=1, make=unit_b_print,
          pose="휘는 팔이 있는 면을 바닥에 놓고 뽑아요(받침 없음, 피니언 밑의 빈 곳은 위가 비스듬한 천장)"),
     dict(file="116-pinion-front.stl", label="앞 피니언(두꺼운 것, 폴 한 몸)", count=1, make=unit_f_print,
@@ -1457,11 +1507,11 @@ PARTS = [
 ]
 
 SKEWERS = [
-    dict(len=SK_K8[0], count=1, use="출력 축(출력 몸통·피니언 둘·앞 부품이 이 둘레를 돌아요, 뒤로 2 mm)", at=[AX_H]),
+    dict(len=SK_K8[0], count=1, use="출력 축(출력 몸통·피니언 둘·앞 부품이 이 둘레를 돌아요, 뒤로 4 mm)", at=[AX_H]),
     dict(len=SK_GD[0], count=2, use="틀 안내 + 브레이크 판(뒤로 1 mm)", at=list(GUIDE_H)),
     dict(len=SK_HAN[0], count=1, use="손잡이(틀 오른쪽 막대 구멍에 끝까지 꽂아요)", at=[]),
 ]
-RINGS = {2: 3, 4: 0}                     # K8 하나 + 안내 꼬치 둘
+RINGS = {2: 2, 4: 0}                     # 안내 꼬치 둘
 BUY = []
 
 
@@ -1478,20 +1528,21 @@ GUIDE = dict(
               f"방향을 바꾸면 처음 얼마 동안은 피니언만 돌고 바늘은 가만히 있어요(헛걸음). 새로 밀 폴은 래칫 이 한 칸(바늘로 {PITCH:g}도) 안의 아무 데나 있어요. "
               "그래서 다음 이에 닿을 때까지는 그냥 지나가야 해요. 헛걸음은 0에서 한 칸까지 그때그때 다르고, 오래 오가면 평균 반 칸쯤이에요.",
     steps=[
-        "꼬치 자르기 표대로 잘라요(45 mm 2개, 35 mm 2개). K8 구멍에 45 mm 꼬치를 앞에서 꽂아 뒤로 2 mm 나오게 하고, D8·R8 구멍에 35 mm 꼬치를 뒤로 1 mm 나오게 꽂아요.",
+        "꼬치 자르기 표대로 잘라요(50 mm 1개, 45 mm 1개, 35 mm 2개). K8 구멍에 50 mm 꼬치를 앞에서 꽂아 뒤로 4 mm 나오게 하고, D8·R8 구멍에 35 mm 꼬치를 뒤로 1 mm 나오게 꽂아요.",
         "출력 몸통을 컵이 뒤판 쪽으로 오게 K8 꼬치에 끼워 뒤판까지 밀어요.",
         "브레이크 판을 휘는 팔 두 개가 위(출력 몸통 쪽)를 보게 들고, 양쪽 둥근 혹(볼록 나온 작은 돌기)의 구멍을 D8·R8 꼬치에 끼워 뒤판까지 밀어요. 팔 끝의 혹이 컵 테두리의 비스듬한 모서리를 타고 저절로 벌어져요.",
         "얇은 피니언을 휘는 팔이 있는 면이 뒤판 쪽으로 오게 출력 몸통의 관(가운데가 빈 기둥 모양 부분)에 끼우고, 살짝 돌리면서 끝까지 밀어요. 폴 끝은 래칫 끝의 비스듬한 면을 타고 저절로 들려요.",
         "틀을 손잡이 구멍이 오른쪽에 오게 들고, 양쪽 막대의 긴 구멍을 D8·R8 꼬치에 끼워 뒤판 쪽으로 밀어요. 아랫랙이 얇은 피니언에 물리지 않으면 피니언을 조금 돌려 맞춰요.",
         "두꺼운 피니언을 휘는 팔이 있는 면이 앞으로 오게 관에 끼우고, 윗랙에 물리도록 조금 돌려 맞추며 밀어요.",
         "앞 부품을 래칫이 뒤로 오게 들고, 가운데 육각 구멍을 관 끝의 육각에 맞춰 밀어요. 이번에도 앞 폴 끝이 비스듬한 면을 타고 저절로 들려요.",
-        "K8·D8·R8 꼬치 앞 끝에 얇은 고리를 1개씩 끼워요. 고리와 부품 사이에는 종이 한두 장 두께의 틈을 남겨요.",
+        "넓은 멈춤판을 넓은 쪽이 뒤로 오게 들고 K8 꼬치 끝에 꼭 끼워요. 이 판이 앞 부품을 막아서 앞 부품과 앞 피니언이 빠지지 않아요. "
+        "D8·R8 꼬치 앞 끝에는 얇은 고리를 1개씩 끼워요. 이 고리는 틀이 빠지지 않게 해요. 멈춤판과 앞 부품 사이, 고리와 틀 사이에는 종이 두 장 두께의 틈을 남겨요.",
         "45 mm 손잡이 꼬치를 틀 오른쪽 막대의 구멍에 끝까지 꽂아요. 손잡이를 잡고 틀을 좌우로 밀고 당기면 바늘이 늘 시계 방향으로 돌아요.",
     ],
     ask=["틀을 왼쪽 끝에서 오른쪽 끝까지 한 번 밀면 피니언은 몇 도 돌까요? 민 거리와 피니언 크기로 어림해 보고, 바늘이 실제로 돈 각과 견주어 봐요. 왜 바늘이 덜 돌까요?",
          "브레이크 판을 빼고 틀을 오가 보세요. 방향을 바꿀 때 바늘이 어떻게 움직이나요? 왜 그럴까요?"],
     simplify=[],
-    note="출력 몸통은 컵 바닥을, 앞 부품은 바늘 판을, 두 피니언은 휘는 팔이 있는 면을, 틀과 브레이크 판은 뒷면을 바닥에 놓고 뽑아요(모두 받침 없음). "
+    note="출력 몸통은 컵 바닥을, 앞 부품은 바늘 판을, 멈춤판은 넓은 판을, 두 피니언은 휘는 팔이 있는 면을, 틀과 브레이크 판은 뒷면을 바닥에 놓고 뽑아요(모두 받침 없음). "
          "채움(속을 채우는 비율) 20퍼센트 이상, 벽 3겹(바깥 테두리를 세 번 찍는 두께)으로 해요. 휘는 팔은 가늘어서 잘 휘어야 해요. 꼬치 굵기가 가게마다 달라서, 먼저 시험 조각으로 구멍을 골라요. "
          "틀이 뻑뻑하면 긴 구멍 안쪽을 사포로 다듬어요. 두 피니언은 두께가 달라요: 얇은 것이 뒤, 두꺼운 것이 앞이에요. "
          "한쪽 방향으로만 바늘이 안 돌면 그쪽 피니언을 뒤집어 끼운 거예요(휘는 팔이 있는 면이 얇은 것은 뒤판 쪽, 두꺼운 것은 앞쪽을 봐야 해요).",
@@ -1505,6 +1556,7 @@ GUIDE["simplify"] = [
     f"랙과 피니언의 간격을 {CX:g} mm 넓혔어요(꼬치와 구멍의 놀음(헐거운 틈)에도 이가 끼지 않게). 틀 한쪽 끝까지 {A_STOP:g} mm(모델 {M_A:.2f} mm)로 조금 늘렸어요.",
     "틀은 한 몸으로 뽑아요. 윗랙이 뒤쪽 창 위로 떠 있는 곳은 뒤쪽을 비탈로 깎아 받침 없이 뽑혀요. 모델의 안내 블록(미끄러져 이끄는 작은 덩이) 대신 양쪽 막대의 긴 구멍이 꼬치 두 개에 끼워져 미끄러지고, 긴 구멍 끝이 꼬치에 닿아 끝을 정해요.",
     "원본에는 없는 바늘을 앞에 달아 출력 축이 도는 것을 보이게 했고, 틀 오른쪽 막대에 손잡이 꼬치를 꽂아 손으로 틀을 밀고 당기게 했어요.",
+    f"앞 부품은 얇은 고리 대신 넓은 멈춤판(지름 {2 * STOP_R:g} mm)으로 막아요. 앞 부품 가운데의 육각 구멍이 고리보다 커서 고리로는 막을 수 없어요. 판이 넓으면 바늘 끝을 앞으로 당겨도 잘 밀려나지 않아요.",
 ]
 
 
@@ -1551,6 +1603,8 @@ def draw():
     f.printed(_plan_pinion("F", X_p), 0.95, hatch="hp2")
     f.printed(_plan_plate("F", X_p, s_p), 0.95)
     f.printed(_plan_front(s_p), 0.55, hatch="hp2")
+    f.path(circ(STOP_R, AX), "#dbe3ec", "#475569", 1.0, 0.45)
+    f.path(circ(STOP_HUB, AX), "#cbd5e1", "#475569", 1.0, 0.9)
     for p, h in zip(GUIDE_P, GUIDE_H):
         f.skewer_end(*p, name=h, dy=-9)
     f.skewer_end(*AX, name="")
@@ -1566,7 +1620,8 @@ def draw():
     f.label(-PAD_X - 14, AX[1] - 23.0, -LX, 70, "출력 몸통 컵", "end")
     f.label(-BRK_ROOT + 2, BRK_Y0, -LX, 46, "브레이크 판(휘는 팔 둘)", "end")
     f.label(AX[0] + 18, AX[1] + 28, LX, 150, "바늘은 늘 시계 방향", "start")
-    f.label(AX[0] + 13, AX[1] + 6, LX, 130, "앞 피니언 + 폴(한 몸)", "start")
+    f.label(AX[0] + ARM_R * 0.94, AX[1] + ARM_R * 0.4, LX, 130, "앞 피니언 + 폴(한 몸)", "start")
+    f.label(AX[0] - 12, AX[1] + 12, -LX, 122, "넓은 멈춤판(맨 앞)", "end")
     hx = handle_xy(X_p)
     f.label(hx[0] + 2, hx[1] + 2, LX, 112, "손잡이 꼬치(오른쪽 막대)", "start")
     f.label(GX + 1.5, AX[1] - SL_HW + 0.5, LX, 64, "긴 구멍(끝이 꼬치에 닿아 멈춤)", "start")
@@ -1579,7 +1634,7 @@ def draw():
 
     # ───── 부품 그림 ─────
     g = K.Fig(1200, 960)
-    g.text(20, 28, f"{NO:03d} 부품 — 출력 6가지(6개) + 꼬치 자르기 표", "h", "start", px=True)
+    g.text(20, 28, f"{NO:03d} 부품 — 출력 7가지(7개) + 꼬치 자르기 표", "h", "start", px=True)
     g.at(330, 170, 2.7)
     g.printed(_frame_plan(), 1.0)
     g.path(rack_teeth(False), "none", C_["part_s"], 1.0, 1.0, "3 2")
@@ -1608,6 +1663,10 @@ def draw():
     g.printed(ptr_plan().difference(circ(K.TURN_D / 2)), 0.7)
     g.printed(ratchet_plan(), 1.0, hatch="hp2")
     g.text(0, PTR_R + 5, "앞 부품 1개(바늘)", "s")
+    g.at(800, 730, 2.6)
+    g.printed(circ(STOP_R).difference(circ(K.FIT_D / 2)), 0.7)
+    g.printed(circ(STOP_HUB).difference(circ(K.FIT_D / 2)), 1.0, hatch="hp2")
+    g.text(0, STOP_R + 5, f"넓은 멈춤판 1개(지름 {2 * STOP_R:g}, 두께 {STOP_T:g}, 통까지 {STOP_L:g})", "s")
     y0 = 820
     g.text(20, y0, "꼬치 자르기 표 (지름 5 mm 대나무 꼬치, 길이 mm)", "t", "start", px=True)
     rows = [f"{s['len']} mm {s['count']}개 — {s['use']}" + (f"  ({', '.join(s['at'])})" if s["at"] else "") for s in SKEWERS]
@@ -1640,9 +1699,9 @@ def draw_steps():
              stack=base + [("얇은 피니언까지", Z_GB[1], "old"), ("두꺼운 피니언", Z_GF[1] - Z_GF[0], "new"), ("폴 층", T_PL, "new")], stack_title="K8 꼬치 옆모습"),
         dict(cap=st[6], new=[fp], old=[brk, fr, pF], sk_old=sk_all,
              stack=base + [("앞 폴 층까지", Z_PLF[1], "old"), ("앞 부품", Z_PTR[1] - Z_PLF[1], "new")], stack_title="K8 꼬치 옆모습"),
-        dict(cap=st[7], old=[brk, fr, fp], sk_old=sk_all,
-             stack=base + [("앞 부품까지", Z_PTR[1], "old"), ("", Z_RING8[0] - Z_PTR[1], "gap"), ("고리", 2, "ring")], stack_title="K8 꼬치 옆모습"),
-        dict(cap=st[8], old=[brk, _plan_frame(A_STOP / 2), fp], sk_old=sk_all, sk=[],
+        dict(cap=st[7], new=[circ(STOP_R, AX).difference(K.fit_hole(*AX))] + [circ(K.RING_OD / 2 - 0.3, p) for p in GUIDE_P], old=[brk, fr, fp], sk_old=sk_all,
+             stack=base + [("앞 부품까지", Z_PTR[1], "old"), ("", Z_STOP[0] - Z_PTR[1], "gap"), ("멈춤판", STOP_L, "new")], stack_title="K8 꼬치 옆모습"),
+        dict(cap=st[8], old=[brk, _plan_frame(A_STOP / 2), fp, circ(STOP_R, AX)], sk_old=sk_all, sk=[],
              arrows=[(AX[0] - 20, 150, AX[0] + 20, 150), (AX[0] + 20, 143, AX[0] - 20, 143)], spin=[(AX[0], AX[1], PTR_R + 4, 120, 60)]),
     ]
     return K.step_sheet(f"{NO:03d}-steps.svg", f"{NO:03d} 크랭크 대신 쓰는 이중 랙 — 만드는 순서", steps,
@@ -1753,7 +1812,7 @@ def check():
     # 10 겹침
     bad10, worst, n, ns = overlaps()
     rows.append(K.row(f"입체로 움직여 겹침 0({ns} 자세: 틀 다섯 자리 × 축 다섯 각, 폴은 실제 들림), 부품 쌍마다 따로", not bad10,
-                      "; ".join(bad10[:5]) if bad10 else f"{n}쌍 재어 겹친 부피 최대 {worst:.4f} 세제곱 mm(출력 몸통·앞 부품·피니언 둘·틀·손잡이·꼬치·고리·브레이크 판·뒤판·바닥판)"))
+                      "; ".join(bad10[:5]) if bad10 else f"{n}쌍 재어 겹친 부피 최대 {worst:.4f} 세제곱 mm(출력 몸통·앞 부품·피니언 둘·틀·손잡이·꼬치·멈춤판·고리·브레이크 판·뒤판·바닥판)"))
     # 11 조립 경로
     ap, lifts = assembly_paths()
     cs = cam_slope()
@@ -1787,12 +1846,12 @@ def check():
     gaps13 = {"뒤 폴 층-틀 뒷면": Z_FB0 - Z_PLB[1], "앞 폴 층-틀 앞면": Z_PLF[0] - Z_FF1,
               "뒤 피니언-윗랙 비탈": zu(REACH) - Z_GB[1], "앞 피니언-아랫랙": Z_GF[0] - Z_RB[1]}
     ok13 = all(gaps13[k_] >= 1.1 * needs[k_] for k_ in needs) and Z_CUP1 <= Z_FB0 - STACK_SLACK - 0.3 \
-        and SK_K8[2] - Z_RING8[1] >= 3 and SK_GD[2] - Z_GRING[1] >= 3 and BOSS_Z[1] < Z_FB0
-    rows.append(K.row("앞뒤(z) 쌓기: 도는 부품과 틀 사이가 (앞뒤 밀림 + 굴대 틈 기울기 + 틀 놀음)의 1.1배 넘음, 꼬치가 고리 앞으로 3 mm 넘게 나옴", ok13,
+        and SK_K8[2] - Z_STOP[1] >= 3 and SK_GD[2] - Z_GRING[1] >= 3 and BOSS_Z[1] < Z_FB0
+    rows.append(K.row("앞뒤(z) 쌓기: 도는 부품과 틀 사이가 (앞뒤 밀림 + 굴대 틈 기울기 + 틀 놀음)의 1.1배 넘음, 꼬치가 멈춤판·고리 앞으로 3 mm 넘게 나옴", ok13,
                       ", ".join(f"{k_} {gaps13[k_]:.2f}(필요 {needs[k_]:.2f})" for k_ in needs)
                       + f". 기울기 뒤 {math.degrees(tiltB):.2f}°·앞 {math.degrees(tiltF):.2f}°, 들린 팔 바깥 반지름 {r_arm:.1f}. 컵 앞 {Z_CUP1:.2f} < 틀 뒷면 {Z_FB0:.2f}, 브레이크 혹 앞 {BOSS_Z[1]:.2f}. "
                       f"뒤 원판 {Z_DISC_B[1]:g} · 뒤 폴 층 {Z_PLB[0]:g}~{Z_PLB[1]:g} · 뒤 피니언 ~{Z_GB[1]:.2f} · 앞 피니언 ~{Z_GF[1]:.2f} · 앞 폴 층 ~{Z_PLF[1]:.2f} · 바늘 판 ~{Z_PTR[1]:.2f} · "
-                      f"K8 고리 {Z_RING8[0]:.2f}~{Z_RING8[1]:.2f} · K8 꼬치 끝 {SK_K8[2]:g}, 안내 고리 {Z_GRING[0]:.2f}~{Z_GRING[1]:.2f} · 안내 꼬치 끝 {SK_GD[2]:g}"))
+                      f"K8 멈춤판 {Z_STOP[0]:.2f}~{Z_STOP[1]:.2f} · K8 꼬치 끝 {SK_K8[2]:g}, 안내 고리 {Z_GRING[0]:.2f}~{Z_GRING[1]:.2f} · 안내 꼬치 끝 {SK_GD[2]:g}"))
     # 14 꼬치 길이
     ok14 = all(s_["len"] % 5 == 0 and s_["len"] >= 15 for s_ in SKEWERS) and all(abs((z1 - z0) - Ln) < 1e-9 for Ln, z0, z1 in (SK_K8, SK_GD, SK_HAN)) \
         and max(SK_K8[2], SK_GD[2]) <= 40 and SK_HAN[2] <= 60 and SK_GD[1] < -K.BOARD_T and SK_K8[1] < -K.BOARD_T
@@ -1803,6 +1862,7 @@ def check():
     hr["출력 관(도는)"] = (_hole_r(output_local(), 10.0, (0.0, 0.0)), K.TURN_D / 2)
     hr["손잡이 구멍(꼭 낌)"] = (_hole_r(frame_local(), Z_FF1 - 3.0, (HANDLE_X, 0.0)), K.FIT_D / 2)
     hr["브레이크 혹(꼭 낌)"] = (_hole_r(brake_solid(0.0), 6.0, GUIDE_P[1]), K.FIT_D / 2)
+    hr["멈춤판(꼭 낌)"] = (_hole_r(stop_local(), Z_STOP[0] + 4.0, (0.0, 0.0)), K.FIT_D / 2)
     ok15 = all(abs(a - b) < 0.06 and a > K.SKEWER_D / 2 for a, b in hr.values())
     hb = _hole_r(frame_local(), Z_FF1 - HANDLE_DEPTH - 0.5, (HANDLE_X, 0.0))
     sl = K.D.man_slice(frame_local(), (Z_FB0 + Z_FF1) / 2)
@@ -1826,6 +1886,8 @@ def check():
     cav_top = K_SL * ((PL_RI + 0.1 - (HUB_RO - 0.1)) / 2)
     walls["피니언 빈 곳 천장 위 살(뒤)"] = (Z_GB[1] - Z_PLB[1]) - cav_top
     walls["바늘 판"] = K.min_wall(K.D.man_slice(front_local(), Z_PTR[0] + 1.0))
+    walls["멈춤판"] = STOP_T
+    walls["멈춤판 통(꼬치 구멍 둘레)"] = K.min_wall(K.D.man_slice(stop_local(), Z_STOP[1] - 1.0))
     walls["브레이크 판"] = K.min_wall(brake_plan(0.0).intersection(box(-120, 0, 120, BODY_Y[1] + 0.5)).union(brake_body_plan()).difference(unary_union([K.fit_hole(*p) for p in GUIDE_P])))
     walls["폴 끝 폭"] = FIN_W
     wmin = min(walls.values())
@@ -1841,6 +1903,16 @@ def check():
     rows.append(K.row("손 10 N 이 지나가는 길(바늘을 억지로 거꾸로, 틀을 끝 멈춤에 밀 때): 층 사이 10 아래, 판 방향 12 아래, 대나무 꼬치 30 아래(가장 가는 꼬치 4.8)", ok17,
                       f"바늘 끝에 10 N = 비틀림 {T:.0f} N·mm 를 한 폴이 다 받는다고 봄(폴 끝과 이 면이 온 두께로 닿는 길이 {FULL_C:.2f} mm): " + ", ".join(f"{k_} {v_:.1f}" for k_, v_ in fp_.items())
                       + f". 출력 관은 지름 {2 * TUBE_R:g} 로 굴대 기준 지름 8 보다 굵어요"))
+    # 17b 앞으로 빠지지 않음
+    fr0, d1, d2, d3 = front_hold()
+    v_st, v_rg, v_gd = stop_loads()
+    s_fl = v_st * (STOP_R - STOP_HUB) * 6 / (2 * math.sqrt(STOP_R ** 2 - STOP_HUB ** 2) * STOP_T ** 2)
+    s_sk = 32 * PUSH_N * PTR_R / (math.pi * 4.8 ** 3)
+    ok17b = fr0 <= 0.01 and min(d1, d2, d3) > 0.3 and max(v_st, v_gd) < PEG_HOLD and s_fl < 10.0 and s_sk < 30.0
+    rows.append(K.row(f"앞 부품과 앞 피니언이 앞으로 안 빠짐: 멈춤판이 모양으로 막고(입체를 12 자세로 실제로 당겨 봄), 손 10 N 이 가장 나쁘게 기울여도 꼬치에 낀 멈춤판·고리가 받는 힘이 {PEG_HOLD:.1f} N 아래", ok17b,
+                      f"앞 부품은 {Z_STOP[0] - Z_PTR[1]:.1f} mm 만 놀고(겹침 {fr0:.4f}) 0.3~8 mm 더 당기면 멈춤판에 늘 {d1:.0f} 세제곱 mm 넘게 걸림. 앞 피니언은 앞 부품에 {d2:.0f}, 출력 몸통은 멈춤판에 {d3:.0f} 넘게 걸림. "
+                      f"바늘 끝(축에서 {PTR_R:g} mm)을 10 N 으로 당기면 앞 부품이 기울어 멈춤판이 {v_st:.1f} N 을 받음(반지름 5 고리였다면 {v_rg:.1f}). 멈춤판은 꼬치를 {STOP_L:g} mm 물어 뒤판과 같은 길이로 버팀. 판 휨 {s_fl:.1f}, K8 꼬치 휨 {s_sk:.0f}(대나무 30 아래). "
+                      f"틀 손잡이를 가장 나쁜 쪽으로 당기면 D8·R8 고리 하나가 {v_gd:.1f} N"))
     # 18 서포트·물샐틈·크기
     rep, ok_ov = [], True
     for p in PARTS:
@@ -1899,6 +1971,6 @@ def steps3d():
             dict(text=st[4], add=[dict(kind="print", file="116-frame.stl", solid=frame_solid(0.0))]),
             dict(text=st[5], add=[dict(kind="print", file="116-pinion-front.stl", solid=unit_solid("F", ph["F"], h["F"]))]),
             dict(text=st[6], add=[dict(kind="print", file="116-front.stl", solid=front_solid(s0))]),
-            dict(text=st[7], add=[dict(kind="ring", t=2, solid=_ring(*AX, Z_RING8[0]))] + [dict(kind="ring", t=2, solid=_ring(*p, Z_GRING[0])) for p in GUIDE_P]),
+            dict(text=st[7], add=[dict(kind="print", file="116-stop.stl", solid=stop_solid())] + [dict(kind="ring", t=2, solid=_ring(*p, Z_GRING[0])) for p in GUIDE_P]),
             dict(text=st[8], add=[dict(kind="skewer", len=SK_HAN[0], at="손잡이", solid=handle_skewer(0.0))]),
         ])
