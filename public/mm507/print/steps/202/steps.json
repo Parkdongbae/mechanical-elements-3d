@@ -1,0 +1,118 @@
+{
+ "no": 202,
+ "steps": [
+  {
+   "img": "steps/202/step-01.webp",
+   "text": "꼬치를 잘라요. 35 mm 2개, 25 mm 2개, 15 mm 6개. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/202/step-02.webp",
+   "text": "받침을 뒤판 앞면에 대요. 굵은 기둥은 위로, 두 팔은 아래로 가요. 15 mm 꼬치 4개를 앞에서 D13·R13·D1·R1 구멍에 꽂아 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판, 휠 기둥, 웜을 받치는 팔 둘 한 몸)",
+     "n": 1,
+     "icon": "steps/202/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/202/step-03.webp",
+   "text": "웜 반쪽의 갈라진 면에 구멍이 두 개씩 있어요. 한쪽 구멍에 15 mm 꼬치 2개를 꽂고, 다른 반쪽을 꼭 맞대어 웜 하나로 만들어요. 맞댄 채로, 둥근 손잡이판이 오른쪽으로 가게 두 팔의 홈에 앞에서 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "웜 반쪽(손잡이 구멍 없는 쪽)",
+     "n": 1,
+     "icon": "steps/202/part-worm-plain.webp"
+    },
+    {
+     "kind": "print",
+     "label": "웜 반쪽(손잡이 구멍 있는 쪽)",
+     "n": 1,
+     "icon": "steps/202/part-worm-knob.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/202/step-04.webp",
+   "text": "두 팔의 윗면 앞쪽에 구멍이 하나씩 있어요. 35 mm 꼬치를 위에서 하나씩 끝까지 꽂아요. 이 꼬치가 굴대를 앞에서 막아요. 웜 반쪽도 이제 벌어지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 2,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/202/step-05.webp",
+   "text": "둥근 손잡이판의 구멍에 25 mm 꼬치를 끝까지 꽂아요. 이것이 손잡이예요. 손잡이를 돌려 웜이 부드럽게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/202/step-06.webp",
+   "text": "휠을 평평한 면이 앞으로 오게 하여 기둥에 끼우고 살살 뒤로 밀어요. 이가 웜에 걸리면 밀면서 손잡이를 이쪽저쪽으로 조금씩 돌려요. 그러면 휠이 쑥 들어가요. 억지로 누르지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "웜휠(이 50개)",
+     "n": 1,
+     "icon": "steps/202/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/202/step-07.webp",
+   "text": "기둥 끝의 옆 구멍에 25 mm 꼬치를 가로질러 꽂아, 양쪽으로 똑같이 나오게 해요. 이제 휠이 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/202/step-08.webp",
+   "text": "손잡이를 오른쪽에서 보아 시계 반대 방향으로 돌려요. 휠은 앞에서 보아 시계 방향으로 아주 천천히 돌아요. 휠의 작은 표시 구멍을 보며 몇 바퀴에 한 바퀴 도는지 세어 봐요. 도는 쪽을 바꾸면 처음 55도쯤은 이 사이 틈 때문에 헛돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
