@@ -7,8 +7,9 @@
 #   2) 앞뒤 순서: 연결 막대가 축 앞을 지나가므로, 앞에서 손으로 돌리려고 크랭크를 막대 앞에 두고 축을 앞 다리(축 다리)로 받침. 축이 원판 구멍을 지나지 않음.
 #   3) 크랭크 가운데를 반지름 26 으로 넓힘: 누름 테 안쪽과 크랭크 사이가 12 mm 로 천천히 닫히는 자리를 없앰(좁은 막대면 끼임 힘 100 뉴턴).
 #   4) 누름 테(원판이 앞으로 안 빠지게 가장자리를 덮음)를 더함. 원판 앞면을 테와 나란히 해 손가락이 걸릴 턱이 없음(턱이 있으면 테와 막대 사이가 28 뉴턴).
+#   5) 레일의 두 턱 사이를 9.1 mm 로 좁히고 슬라이드를 그만큼 좁고 길게 함: 16.6 mm 였을 때는 손가락이 턱 사이로 들어가 연결 막대와 턱에 50 뉴턴으로 눌림. 이제는 지름 10 손가락도 못 들어감.
 # 좌표(mm): x 오른쪽 +, y 위 +(바닥판 윗면 8), z 앞 +(뒤판 앞면 z = 0, 뒤판은 z -6~0).
-# 앞뒤(z) 쌓기: 받침 원판 0~5(기둥 ~10.9) · 누름 테 5~11.1 · 미끄럼 원판 5.3~11.1(가장자리 9.4, 핀 자리 11.6) · 연결 막대 11.85~15.7 · 홈 크랭크 16~21(핀 끝 19.2) · 축 다리 21.3~31.7 · 손잡이 팔 32.1~44.2 · 꼬치 끝 60 | 레일판 0~7.3(레일 ~11.1) · 슬라이드 7.6~11.6.
+# 앞뒤(z) 쌓기: 받침 원판 0~5(기둥 ~10.9) · 누름 테 5~11.1 · 미끄럼 원판 5.3~11.1(가장자리 9.4, 핀 자리 11.6) · 연결 막대 11.85~15.7 · 홈 크랭크 16~21(핀 끝 19.2) · 축 다리 21.3~31.7 · 손잡이 팔 32.1~44.2 · 꼬치 끝 60 | 레일판 0~7.8(레일 ~11.1) · 슬라이드 8.1~11.6.
 # 안 빠지게: 미끄럼 원판은 누름 테의 턱, 누름 테는 그 위에 얹힌 축 다리의 발, 연결 막대는 크랭크와 슬라이드 핀의 귀, 슬라이드는 레일 턱, 크랭크는 축 다리, 손잡이 팔은 축의 홈에 걸린 잠금 꼬치, 잠금 꼬치는 팔 속의 막힌 끝과 손잡이 꼬치.
 import io
 import itertools
@@ -55,7 +56,7 @@ C0, CP, C1 = 16.0, 20.6, 21.0                     # 홈 크랭크: 뒷면, 판 �
 B0, B1 = 21.3, 31.7                               # 축 다리
 A0, A1 = 32.1, 44.2                               # 손잡이 팔
 SHAFT_R1 = 31.9                                   # 둥근 축이 끝나고 네모가 시작하는 높이
-RAIL_Z, SL0, SLC, SL1, RAIL_TOP = 7.3, 7.6, 9.1, SH, 11.1   # 레일 바닥, 슬라이드 뒷면, 옆면이 기울기 시작하는 높이, 앞면, 레일 앞면(막대가 안 스치게 낮음)
+RAIL_Z, SL0, SLC, SL1, RAIL_TOP = 7.8, 8.1, 9.6, SH, 11.1   # 레일 바닥, 슬라이드 뒷면, 옆면이 기울기 시작하는 높이, 앞면, 레일 앞면(막대가 안 스치게 낮음)
 SK_BACK = -8.0
 SK_AN, SK_RING, SK_LEG, SK_HAN, SK_X = 15, 20, 40, 25, 40
 HB0 = 35.0                                        # 손잡이 꼬치 구멍 바닥
@@ -70,7 +71,7 @@ TC = math.tan(CONE * DEG)
 DISC_R = 43.5
 RIM = (44.1, 47.1)
 DISC_IN = DISC_R - LIP_IN - 0.4                   # 미끄럼 원판에서 앞면까지 두꺼운 곳의 반지름(누름 테의 턱 안쪽)
-PL, PU, PA = 4.1, 3.3, 3.6                        # 핀 굵은 곳(막대), 가는 곳(크랭크 홈), 슬라이드 핀 반지름
+PL, PU, PA = 4.1, 3.3, 3.2                        # 핀 굵은 곳(막대), 가는 곳(크랭크 홈), 슬라이드 핀 반지름
 PIN_BOSS = 6.1
 SHAFT = 5.5                                       # 축 반지름(가늘수록 손잡이 끝만 밀 때 덜 뻑뻑함)
 SQ, SQ_GAP = 4.0, 0.1                             # 축 끝 네모의 반폭(모서리는 축 둘레에서 잘림), 손잡이 팔과의 틈
@@ -82,8 +83,8 @@ AE_TOP = AE_Z + AE_OUT * TC + 0.6
 RH = 38.0                                         # 손잡이가 축에서 떨어진 거리
 ARM_HUB, ARM_BOSS = 12.6, 7.0
 LEG_W = 15.0
-SL_HW, SL_X, LIP, RG, RAIL_W = 9.8, (-31.0, 6.3), 46.0, 0.3, 5.0
-RAIL_X = (-115.0, -4.0)
+SL_HW, SL_X, LIP, RG, RAIL_W = 5.6, (-31.0, 14.3), 46.0, 0.3, 9.2      # 슬라이드가 좁아 젖혀지기 쉬운 만큼 오른쪽으로 8 mm 길게, 옆면은 막대 높이에 가깝게
+RAIL_X, RAIL_IN = (-115.0, 4.0), 3.0               # 레일의 두 끝, 레일 바닥이 시작하는 자리(가운데는 비움)
 # 잠금 꼬치: 손잡이 팔 속에 팔을 따라 누워, 축 옆의 홈에 반쯤 걸려 팔을 붙잡음. 안쪽 끝은 막혀 있고 바깥쪽 끝은 손잡이 꼬치가 막음
 LK_IN, LK_OFF = 1.8, 3.1                          # 축에 파고든 깊이, 손잡이 꼬치 가운데와 옆으로 떨어진 거리(두 반지름의 합보다 작아 길을 막음)
 XH = A1 - 2.1 - K.FIT_D / 2                       # 높이
@@ -260,9 +261,10 @@ def crank_local():
 
 @lru_cache(None)
 def disc_plan():
+    """미끄럼 원판의 앞모습. 살을 덜어 낸 구멍은 지름 9: 지름 10 손가락도 못 들어감(13 이면 가는 손가락이 들어가 앞을 지나는 크랭크와 팔에 36 뉴턴으로 눌림)"""
     g = circ(DISC_R, n=64).difference(circ(POST_R + CLR))
     for k in range(1, 10):
-        g = g.difference(circ(6.5, (28.0 * math.cos(k * 36 * DEG), 28.0 * math.sin(k * 36 * DEG)), 48))
+        g = g.difference(circ(4.5, (28.0 * math.cos(k * 36 * DEG), 28.0 * math.sin(k * 36 * DEG)), 48))
     return g
 
 
@@ -305,7 +307,7 @@ def along_x(prof, x0, x1):
     return K.prism(prof, x0, x1).rotate((90.0, 0.0, 90.0))
 
 
-TOOL = Polygon([(-9.4, 5.0), (-22.0, 5.0), (-31.0, 1.2), (-31.0, -1.2), (-22.0, -5.0), (-9.4, -5.0)])
+TOOL = Polygon([(-9.4, 3.6), (-22.0, 3.6), (-31.0, 1.2), (-31.0, -1.2), (-22.0, -3.6), (-9.4, -3.6)])      # 슬라이드 앞면(폭 7.3)보다 좁게
 TOOL_TOP = 17.0
 
 
@@ -401,14 +403,14 @@ def rail_base_plan():
         p = K.hole(h)
         x = min(max(p[0], RAIL_X[0] + 6.7), RAIL_X[1] - 6.7)
         g.append(_hull((6.7, p), (9.0, (min(max(p[0], RAIL_X[0] + 9.0), RAIL_X[1] - 9.0), C[1]))))
-    w = box(RAIL_X[0] + 9, C[1] - 4.0, RAIL_X[1] - 9, C[1] + 4.0)      # 가운데는 비움(레일 바닥 턱 사이)
+    w = box(RAIL_X[0] + 9, C[1] - RAIL_IN, RAIL_X[1] - 9, C[1] + RAIL_IN)      # 가운데는 비움(레일 바닥 턱 사이)
     return unary_union(g).buffer(3.0).buffer(-3.0).difference(unary_union([box(a, w.bounds[1], b, w.bounds[3]) for a, b in ((-104.0, -66.0), (-54.0, -13.0))]))
 
 
 @lru_cache(None)
 def rail_base_asm():
     m = K.prism(rail_base_plan(), 0.0, Z_BASE)
-    for a, b in ((5.0, SL_HW + RG + 0.1), (-SL_HW - RG - 0.1, -5.0)):
+    for a, b in ((RAIL_IN, SL_HW + RG + 0.1), (-SL_HW - RG - 0.1, -RAIL_IN)):
         m = m + along_x(box(a, Z_BASE - 0.05, b, RAIL_Z), *RAIL_X).translate((0.0, C[1], 0.0))
     m = m + (along_x(RAIL_U, *RAIL_X) + along_x(RAIL_D, *RAIL_X)).translate((0.0, C[1], 0.0))
     for h in H_RAIL:
@@ -886,15 +888,18 @@ def anchor_pull():
 
 
 # ═════════════════ 손가락 끼임(점마다) ═════════════════
-def nip_bodies():
-    """앞에서 손가락이 들어갈 때 만나는 것 모두(미끄럼 원판의 얇은 가장자리는 누름 테에 덮여 안 닿음): 이름 → (무엇과 함께 움직이나, 앞에서 본 윤곽, 앞면 높이). 레일은 두 턱 사이가 16 mm 보다 좁아 손가락이 못 들어가므로 통째 한 덩어리로 봄"""
+def nip_bodies(holes=False):
+    """앞에서 손가락이 들어갈 때 만나는 것 모두(미끄럼 원판의 얇은 가장자리는 누름 테에 덮여 안 닿음): 이름 → (무엇과 함께 움직이나, 앞에서 본 윤곽, 앞면 높이).
+    레일은 실제 입체를 레일 바닥 바로 위에서 잘라 앞에서 본 두 턱(그 사이 통로로 들어간 손가락과 연결 막대·슬라이드의 짝까지 셈). holes: 미끄럼 원판과 받침 원판의 구멍도 그대로(가는 손가락)"""
     skr = K.SKEWER_D / 2
     d = {"홈 크랭크": ("th", Polygon(crank_plan().exterior), C1), "미끄럼 원판": ("al", circ(DISC_IN), D1), "원판 핀 자리": ("al", circ(PIN_BOSS, (R, 0.0)), SH), "연결 막대": ("be", Polygon(rod_plan().exterior), M1),
          "슬라이드": ("X", box(SL_X[0], -SL_HW, SL_X[1], SL_HW), SL1), "공구": ("X", TOOL, TOOL_TOP), "슬라이드 핀": ("X", circ(PA + AE_OUT), AE_TOP), "손잡이 팔": ("th", arm_plan(), A1), "손잡이": ("th", circ(skr, (RH, 0.0)), HB0 + SK_HAN),
          "축 다리": ("fix", affinity.translate(Polygon(leg_plan().exterior), *S), B1), "누름 테": ("fix", ring_plan().difference(circ(DISC_R - LIP_IN, C)), RING_TOP), "받침 원판": ("fix", unary_union([Polygon(q.exterior) for q in getattr(disc_base_plan(), "geoms", [disc_base_plan()])]), Z_BASE),
-         "레일": ("fix", box(RAIL_X[0], C[1] - RAIL_YO, RAIL_X[1], C[1] + RAIL_YO), RAIL_TOP), "레일판": ("fix", Polygon(rail_base_plan().exterior), Z_BASE), "바닥판": ("fix", box(K.BOARD_X[0], -20.0, K.BOARD_X[1], K.BASE_TOP), 60.0)}
+         "레일": ("fix", K.D.man_project(rail_base_asm().trim_by_plane((0.0, 0.0, 1.0), RAIL_Z + 0.1)).buffer(0), RAIL_TOP), "레일판": ("fix", Polygon(rail_base_plan().exterior), Z_BASE), "바닥판": ("fix", box(K.BOARD_X[0], -20.0, K.BOARD_X[1], K.BASE_TOP), 60.0)}
     for h in H_RAIL + H_LEG:                              # 누름 테 꼬치는 축 다리의 발에 덮여 안 드러남
         d[PEG_NAMES[h]] = ("fix", circ(skr, K.hole(h)), SK_BACK + (SK_LEG if h in H_LEG else SK_AN))
+    if holes:
+        d["미끄럼 원판"], d["받침 원판"] = ("al", disc_plan().intersection(circ(DISC_IN)), D1), ("fix", disc_base_plan(), Z_BASE)
     return d
 
 
@@ -1057,9 +1062,11 @@ def pinch_ref(bodies, place, n, travel, step=1.0, cyclic=True, skip=(), cover=Tr
 PLACE = {"th": ("th", "S"), "al": ("al", "C"), "be": ("be", "A"), "X": (None, "X")}
 
 
-def pinch(n=720, step=1.0, grow=0.0, first=False, part=None):
+def pinch(n=720, step=1.0, grow=0.0, first=False, part=None, thin=False, audit=None):
     """모든 짝의 끼임. grow: 윤곽을 그만큼 부풀림(출력이 크거나 작게 나올 때). first=False 면 「다른 부품이 먼저 덮은 자리」도 빼지 않고 다 셈.
-    first=False 로 씀(덮인 자리 예외를 안 써도 한도 안). part = (i, m): 짝들을 m 몫으로 나눠 i 번째 몫만 셈(짝끼리는 서로 안 얽혀 결과가 같음)"""
+    first=False 로 씀(덮인 자리 예외를 안 써도 한도 안). part = (i, m): 짝들을 m 몫으로 나눠 i 번째 몫만 셈(짝끼리는 서로 안 얽혀 결과가 같음).
+    thin: 가는 손가락(들어가는 지름 10, 눌린 지름 7.5). 판정에 안 넣는 참고 값"""
+    global FING_D
     ts = [kin(2 * math.pi * k / n) for k in range(n)]
 
     def where(kd, k):
@@ -1067,11 +1074,21 @@ def pinch(n=720, step=1.0, grow=0.0, first=False, part=None):
             return 0.0, (0.0, 0.0)
         a, c = PLACE[kd]
         return ts[k][a] if a else 0.0, ts[k][c]
-    bod = {k: (g, p.buffer(grow) if grow else p, z) for k, (g, p, z) in nip_bodies().items()}
+    bod = {k: (g, p.buffer(grow) if grow else p, z) for k, (g, p, z) in nip_bodies(thin).items()}
     pairs = [frozenset(q) for q in itertools.combinations(bod, 2) if bod[q[0]][0] != bod[q[1]][0]]
     skip = {q for i, q in enumerate(pairs) if part and i % part[1] != part[0]}
-    out = pinch_ref(bod, where, n, lambda a, b: np.full(n, RH * 2 * math.pi / n), step=step, first=first, skip=skip)
+    keep, FING_D = FING_D, 10.0 if thin else FING_D
+    try:
+        out = pinch_ref(bod, where, n, lambda a, b: np.full(n, RH * 2 * math.pi / n), step=step, first=first, skip=skip, squeeze=7.5 if thin else SQUEEZE, audit=audit)
+    finally:
+        FING_D = keep
     return {k: {q: v[q] for q in ("F", "at", "pt", "ang")} for k, v in out.items()}
+
+
+def pinch_thin():
+    """참고 값: 가는 손가락(지름 10 → 7.5)으로 1도마다. (짝별 결과, 다른 부품이 먼저 덮어 뺀 자리 수, 그 가운데 가장 큰 걸음 값)"""
+    au = []
+    return pinch(n=360, first=True, thin=True, audit=au), len(au), max([q[6] for q in au] or [0.0])
 
 
 # ═════════════════ 빨리 돌리기 ═════════════════
@@ -1486,7 +1503,7 @@ def solid_kin_error():
 
 GROWS, NIP = (0.0, 0.3, -0.3), 3
 KEEP_PARTS = (tuple(range(0, 360, 60)), tuple(range(30, 360, 60)))
-JOBS = tuple((f"pinch(grow={g}, part=({i}, {NIP}))",) for g in GROWS for i in range(NIP)) + tuple((f"keeps({q})",) for q in KEEP_PARTS) + tuple((f"play_solid(({q},))",) for q in (1, -1)) + (
+JOBS = tuple((f"pinch(grow={g}, part=({i}, {NIP}))",) for g in GROWS for i in range(NIP)) + (("pinch_thin()",),) + tuple((f"keeps({q})",) for q in KEEP_PARTS) + tuple((f"play_solid(({q},))",) for q in (1, -1)) + (
     ("play_hits()", "tilt_gaps()"), ("nominal_overlaps()", "locks()"), ("peaks()", "stress_rows()", "anchor_pull()"), ("solid_kin_error()", "_walls()", "finger_scan()", "assembly_path()", "extent()"))
 
 
@@ -1567,11 +1584,13 @@ def check():
     fd, fw, ftip, fo = job["finger_scan()"]
     rows.append(K.row(f"손잡이: 축에서 18 mm 이상, 8 mm 이상 물림, 꼬치 끝 {TIP:g} mm 이내, 손가락(지름 16, 끝 15 mm)이 다른 것과 {FING_NEED:.1f} mm 이상", RH >= 18 and A1 - HB0 >= 8 and ftip <= TIP and fd >= FING_NEED,
                       f"축에서 {RH:.1f}, 물림 {A1 - HB0:.1f}(가운데 {K.FIT_D:.1f} mm 높이는 잠금 꼬치 길 쪽 둘레가 열려 있고 나머지 둘레가 잡음), 꼬치 끝 {ftip:.1f}, 한 바퀴(5도마다) 가장 가까운 것 {fw} {fd:.1f} mm. 함께 도는 손잡이 팔과는 {fo:.1f} mm"))
-    pns = {g: job[f"pinch {g}"] for g in GROWS}
+    pns, (thin, tn, tm) = {g: job[f"pinch {g}"] for g in GROWS}, job["pinch_thin()"]
+    tk, tv = max(thin.items(), key=lambda q: q[1]["F"])
     tell = lambda pn: "; ".join(f"{a}~{b} {v['F']:.1f}(크랭크 {v['at'][0] / 2:g}도, 자리 {v['pt'][0]:g}, {v['pt'][1]:g}, 벌어진 각 {v['ang']:.0f}도)" for (a, b), v in sorted(pn.items(), key=lambda q: -q[1]["F"])[:6]) or "닫히는 쌍 없음"   # noqa: E731
     rows.append(K.row(f"손가락 끼임(공통 셈법): 지름 16 손가락이 들어갔다가 12 mm 까지 눌릴 때의 힘 {PINCH_LIM:.1f} 뉴턴 아래, 부품이 0.3 mm 크거나 작게 나와도", all(v["F"] < PINCH_LIM for pn in pns.values() for v in pn.values()),
                       "한 바퀴 720자세, 두 방향, 모든 부품·받침·꼬치·바닥판 윤곽의 1 mm 마다(닫히는 경계와 가장 센 자리는 0.1 mm 마다). 다른 부품이 먼저 손가락을 덮은 자리도 빼지 않음(뺀 자리 0곳). 센 여섯 쌍: "
-                      + " / ".join({0.0: "제 크기", 0.3: "0.3 mm 크게", -0.3: "0.3 mm 작게"}[g] + f" {tell(pn)}" for g, pn in pns.items())))
+                      + " / ".join({0.0: "제 크기", 0.3: "0.3 mm 크게", -0.3: "0.3 mm 작게"}[g] + f" {tell(pn)}" for g, pn in pns.items())
+                      + f". 레일의 두 턱 사이 {2 * LIP_TIP:.1f} mm(지름 {FING_D:g} 손가락이 {'못 들어감' if 2 * LIP_TIP < FING_D - 0.6 else '들어감'}). 31.8 을 넘는 자리 {sum(v['F'] >= PINCH_LIM for pn in pns.values() for v in pn.values())}곳. 참고(판정에 안 넣음): 가는 손가락(지름 10 에서 7.5 까지, 1도마다) 최대 {tv['F']:.1f}({'~'.join(tk)}, 벌어진 각 {tv['ang']:.0f}도), 다른 부품이 먼저 덮어 뺀 자리 {tn}곳(걸음 값 최대 {tm:.0f})"))
     ap = job["assembly_path()"]
     w = max(v for _, v in ap)
     rows.append(K.row("조립 순서대로 끼울 때 걸리는 데 없음", w <= TOL_V, ", ".join(nm for nm, _ in ap) + f": 겹침 최대 {w:.4f} 세제곱 mm"))
@@ -1727,7 +1746,7 @@ def draw_parts():
     return _parts_sheet([
         (base_make(), "받침 원판", [f"기둥 지름 {2 * POST_R:g}, 판 두께 {Z_BASE:g}"]),
         (ring_make(), "누름 테", [f"안쪽 지름 {2 * RIM[0]:g}, 턱 자리 {2 * (DISC_R - LIP_IN):.1f}", f"두께 {RING_TOP - Z_BASE:.1f}"]),
-        (rail_make(), "레일판", [f"레일 사이 {2 * (SL_HW + RG):.1f}"]),
+        (rail_make(), "레일판", [f"레일 사이 {2 * (SL_HW + RG):.1f}, 앞쪽 턱 사이 {2 * LIP_TIP:.1f}"]),
         (disc_make(), "미끄럼 원판", [f"지름 {2 * DISC_R:g}(앞면 {2 * DISC_IN:.1f}), 가운데에서 핀까지 {R:g}", f"핀 지름 {2 * PL:g}와 {2 * PU:g}"]),
         (crank_make(), "홈 크랭크", [f"홈 폭 {2 * (PU + CLR):g}, 축 지름 {2 * SHAFT:g}", f"네모 폭 {2 * SQ:g}"]),
         (leg_make(), "축 다리", [f"가운데 구멍 지름 {2 * (SHAFT + CLR):.1f}"]),
