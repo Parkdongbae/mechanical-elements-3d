@@ -1,0 +1,265 @@
+{
+ "no": 163,
+ "steps": [
+  {
+   "img": "steps/163/step-01.webp",
+   "text": "꼬치를 잘라요. 15 mm 11개, 20 mm 2개, 30 mm 2개, 35 mm 1개, 50 mm 3개예요. 자른 끝은 사포로 매끈하게 다듬어요. 15 mm 꼬치 넷을 뒤판 E13, I13, E3, R4 구멍에 끝까지 꼭 끼워요. 받침틀(다른 부품을 모두 붙잡는 큰 판)의 구멍 넷을 이 꼬치에 맞춰요. 판이 뒤판에 닿을 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "받침틀(뒤판에 대는 판 + 선반 둘 + 지레 받침 통 + 수문 받침 기둥, 한 몸)",
+     "n": 1,
+     "icon": "steps/163/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/163/step-02.webp",
+   "text": "50 mm 꼬치 둘을 바닥 L3·바닥 L1 구멍에 끝까지 세워요. 고무줄이 벨트 노릇을 해요. 책상 위에서 벨트 갈래(벨트를 위아래로 옮기는 부품)의 앞 틈과 뒤 틈에 고무줄을 끼워요. 고무줄 고리 안에 갈래의 앞 구멍만 들어가고, 뒤 구멍은 고리 밖에 있어야 해요. 핀 구멍이 있는 쪽이 앞을 보게 해서, 고무줄을 끼운 채 두 꼬치에 위에서 끼워 내려요. 고무줄은 왼쪽으로 늘어뜨려 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 2,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "벨트 갈래",
+     "n": 1,
+     "icon": "steps/163/part-fork.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "가는 고무줄(눌러 편 길이 7.5~9 cm, 폭 1~2 mm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/163/step-03.webp",
+   "text": "꺾인 지레의 오른쪽 구멍 둘에 꼬치를 뒤에서 꽂아요. 곧은 팔 끝에는 20 mm, 위로 올라간 팔 끝에는 35 mm 꼬치예요. 꼬치 뒤끝이 지레 뒷면의 돋은 곳과 나란하면 돼요. 지레의 굵은 굴대를 받침틀의 받침 통에 앞에서 끝까지 넣어요. 20 mm 꼬치를 받침 통 윗면 구멍에 꽂아 지레를 잠가요. 지레 손잡이를 끝까지 올려요. 연결 막대를 왼쪽 아래로 비스듬히 들고 위 구멍을 지레 핀에 끼워요. 막대 아래끝을 벨트 갈래의 핀 자리 뒤로 돌려 내려요. 지레 핀 앞에 얇은 멈춤 고리(꼬치에 끼워 빠짐을 막는 고리)를 끼워요. 15 mm 꼬치를 벨트 갈래 앞 구멍에 넣어 막대 아래 구멍까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "꺾인 지레(집게 끝과 굴대, 한 몸)",
+     "n": 1,
+     "icon": "steps/163/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "연결 막대",
+     "n": 1,
+     "icon": "steps/163/part-link.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/163/step-04.webp",
+   "text": "30 mm 꼬치를 오른쪽 받침 기둥 구멍에 오른쪽에서 꽂아 왼쪽으로 조금 나오게 해요. 나온 끝에 수문 기어(깃발 원판이 붙은 기어)를 끼우고, 깃발 원판이 받침틀에 닿을 때까지 오른쪽으로 밀어 둬요. 50 mm 꼬치를 바닥 O3 구멍에 끝까지 세우고, 두꺼운 멈춤 고리를 바닥판까지 내려요. 풀리 달린 베벨 기어(원뿔 모양 기어) 하나를 이가 난 넓은 쪽이 아래로 가게 끼워요. 고무줄이 이 꼬치에 걸리지 않게 해요. 그림은 나중에 두 기어를 맞물린 모습이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "수문 기어(깃발 원판이 붙은 베벨 기어)",
+     "n": 1,
+     "icon": "steps/163/part-gate-gear.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "풀리 달린 베벨 기어",
+     "n": 1,
+     "icon": "steps/163/part-far-gear.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/163/step-05.webp",
+   "text": "책상 위에서 팔과 링크를 이어요. 링크(짧은 막대)의 한쪽 구멍을 팔 가운데 구멍에 맞춰요. 15 mm 꼬치를 링크 쪽부터 넣어 팔까지 꽂아요. 꼬치가 링크 바깥으로 2 mm 쯤 남게 해요. 두 벌 만들어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "공 달린 팔",
+     "n": 2,
+     "icon": "steps/163/part-arm.webp"
+    },
+    {
+     "kind": "print",
+     "label": "조속기 링크(짧은 막대)",
+     "n": 2,
+     "icon": "steps/163/part-glink.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/163/step-06.webp",
+   "text": "팔 위쪽 구멍을 조속기 머리(위에서 팔을 매다는 부품)의 틈에 넣고 15 mm 꼬치로 꿰어요. 두 팔 모두 해요. 링크 아래 구멍은 슬리브(굴대를 따라 오르내리는 긴 관)의 귀 틈에 넣고 15 mm 꼬치로 꿰어요. 다 만든 조속기를 앞에서 받침틀 가운데로 밀어 넣어요. 머리는 위 선반 밑에, 슬리브 아래 원판은 지레의 집게 사이에 들어가요. 머리 구멍의 평평한 쪽을 왼쪽에 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "조속기 머리",
+     "n": 1,
+     "icon": "steps/163/part-head.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "슬리브(원판과 귀 둘이 달린 긴 관)",
+     "n": 1,
+     "icon": "steps/163/part-sleeve.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/163/step-07.webp",
+   "text": "고정 풀리, 헐거운 풀리, 고정 풀리를 차례로 쌓아요. 고정 풀리는 구멍 한쪽이 평평해요. 평평한 쪽 둘을 모두 왼쪽에 맞춰요. 쌓은 셋에 고무줄 왼쪽 끝을 두르고, 앞에서 받침틀 아래 선반 위로 밀어 넣어요. 굴대를 위에서 꽂아요. 손잡이 팔이 오른쪽을 보게 하고 살살 돌리며 아래 선반까지 내려요. 지레 손잡이를 내리고, 조속기 머리를 위 선반까지 들어 올려요. 머리 밑에 보이는 굴대 홈에 멈춤 조각을 앞에서 끼워요. 머리를 내리면 멈춤 조각이 머리 밑에 숨어요. 굴대 손잡이 구멍에 30 mm 꼬치를 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "고정 풀리(구멍 한쪽이 평평함)",
+     "n": 2,
+     "icon": "steps/163/part-pulley-fix.webp"
+    },
+    {
+     "kind": "print",
+     "label": "헐거운 풀리(큰 둥근 구멍)",
+     "n": 1,
+     "icon": "steps/163/part-pulley-loose.webp"
+    },
+    {
+     "kind": "print",
+     "label": "굴대와 손잡이 팔(한 몸)",
+     "n": 1,
+     "icon": "steps/163/part-shaft.webp"
+    },
+    {
+     "kind": "print",
+     "label": "멈춤 조각(말굽 모양)",
+     "n": 1,
+     "icon": "steps/163/part-clip.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/163/step-08.webp",
+   "text": "지레의 곧은 팔을 수평으로 둬요. 고무줄 오른쪽 끝을 당겨 건너편 꼬치 위로 넘기고, 건너편 헐거운 풀리에 두른 채 꼬치를 따라 끼워 내려요. 두 번째 베벨 기어를 이가 난 넓은 쪽이 위로 가게 끼워요. 기둥 밖으로 나온 수문 꼬치를 왼쪽으로 밀어요. 꼬치가 기둥 밖으로 7 mm 쯤 남으면 기어 셋의 이가 맞물려요. 뻑뻑하면 꼬치를 오른쪽으로 종이 한두 장 두께만큼 물려요. 윗받침 판을 앞에서 가져와 꼬치 셋과 기둥 구멍에 맞춰 끝까지 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "건너편 헐거운 풀리(작은 둥근 구멍)",
+     "n": 1,
+     "icon": "steps/163/part-far-loose.webp"
+    },
+    {
+     "kind": "print",
+     "label": "풀리 달린 베벨 기어",
+     "n": 1,
+     "icon": "steps/163/part-far-gear.webp"
+    },
+    {
+     "kind": "print",
+     "label": "윗받침 판",
+     "n": 1,
+     "icon": "steps/163/part-cap.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "가는 고무줄(눌러 편 길이 7.5~9 cm, 폭 1~2 mm)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/163/step-09.webp",
+   "text": "한 손으로 지레 손잡이를 잡아요. 다른 손으로 굴대 손잡이를 위에서 보아 시계 반대 방향으로 천천히 돌려요. 지레의 곧은 팔이 수평이면 벨트가 가운데 풀리에 있고 수문 기어는 쉬어요. 돌리면서 지레 손잡이를 천천히 끝까지 내리고 두 바퀴쯤 더 돌려요. 공이 벌어지고, 벨트가 아래 풀리로 옮겨 가 수문 기어가 돌아요. 이번에는 지레 손잡이를 끝까지 올려요. 공이 처지고, 벨트가 위 풀리로 가서 수문 기어가 거꾸로 돌아요. 굴대가 멈춰 있을 때는 벨트가 잘 안 옮겨 가니 꼭 돌리면서 움직여요. 돌리는 동안 지레 손잡이에서 손을 떼지 말아요. 도는 공과 받침틀 사이, 지레와 윗받침 판 사이, 맞물린 기어 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
