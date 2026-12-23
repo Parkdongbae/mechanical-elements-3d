@@ -1,0 +1,129 @@
+{
+ "no": 175,
+ "steps": [
+  {
+   "img": "steps/175/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 45 mm 1개, 25 mm 1개, 20 mm 1개, 15 mm 3개예요. 자른 끝은 사포로 다듬어요. 넓은 고리 2개는 다른 부품과 함께 뽑아 두어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/175/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 굴대 통(크랭크가 끼워져 도는 굵은 기둥)이 왼쪽 아래에, 긴 레일이 오른쪽 위에 오게 해요. 15 mm 꼬치 3개를 받침판 구멍을 지나 D12·L15·U10 구멍에 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요. 굴대 통은 아직 비워 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(굴대 통과 레일이 붙은 판)",
+     "n": 1,
+     "icon": "steps/175/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 3,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/175/step-03.webp",
+   "text": "크랭크를 굴대 통에 끼워요. 크랭크 앞의 둥근 턱에 터진 곳이 하나 있어요. 그곳이 왼쪽을 보게 돌려요. 굴대 빗장(문빗장처럼 가로질러 막는 막대)을 터진 곳으로 넣어 굴대 통 끝의 홈에 밀어 넣어요. 구멍이 가운데에 오면 25 mm 꼬치를 빗장과 굴대 통 속으로 넣어 C5 구멍에 꽂아요. 꼬치 앞 끝이 굴대 통 끝과 거의 나란해질 때까지 밀어요. 이제 빗장도 크랭크도 빠지지 않아요. 크랭크가 술술 도는지 돌려 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크(핀과 손잡이 구멍 한 몸)",
+     "n": 1,
+     "icon": "steps/175/part-crank.webp"
+    },
+    {
+     "kind": "print",
+     "label": "굴대 빗장(문빗장처럼 가로질러 크랭크를 막는 작은 막대)",
+     "n": 1,
+     "icon": "steps/175/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/175/step-04.webp",
+   "text": "피스톤을 레일 오른쪽 끝에 끼워요. 핀이 앞을 보고 왼쪽 아래에 오게 해요. 그대로 왼쪽으로 밀어서 레일이 피스톤 속에 다 들어가게 해요. 피스톤이 레일을 감싸고 있어서 앞으로는 빠지지 않아요. 오른쪽으로는 아직 빠질 수 있으니 조심해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피스톤(레일을 감싸는 긴 몸과 핀 한 몸)",
+     "n": 1,
+     "icon": "steps/175/part-piston.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/175/step-05.webp",
+   "text": "크랭크 핀이 축의 오른쪽에서 조금 위에 오게 크랭크를 돌려요. 연결 막대의 한쪽 구멍을 크랭크 핀에, 다른 쪽 구멍을 피스톤 핀에 끼워요. 피스톤을 조금씩 움직이면 구멍이 맞아요. 막대는 앞뒤와 양쪽이 똑같아서 아무렇게나 끼워도 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결 막대(양쪽 끝이 같은 납작한 막대)",
+     "n": 1,
+     "icon": "steps/175/part-rod.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/175/step-06.webp",
+   "text": "20 mm 꼬치를 피스톤 핀의 구멍에 끝까지 밀어 넣어요. 넓은 고리를 꼬치에 끼우고 핀 끝에 닿을 때까지 밀어요. 핀이 막대보다 조금 높아서 막대는 끼이지 않고 헐겁게 돌아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "넓은 고리(연결 막대가 빠지지 않게 막는 고리)",
+     "n": 1,
+     "icon": "steps/175/part-ring.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/175/step-07.webp",
+   "text": "45 mm 꼬치를 크랭크 핀의 구멍에 끝까지 밀어 넣어요. 이 꼬치가 손잡이예요. 남은 넓은 고리를 끼우고 똑같이 핀 끝에 닿을 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "넓은 고리(연결 막대가 빠지지 않게 막는 고리)",
+     "n": 1,
+     "icon": "steps/175/part-ring.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/175/step-08.webp",
+   "text": "손잡이를 고리 바로 앞에서 두 손가락으로 쥐고 천천히 돌려요. 꼬치 끝만 밀면 크랭크가 기울어 뻑뻑해져요. 어느 쪽으로 돌려도 돼요. 크랭크가 한 바퀴 돌 때 피스톤이 오른쪽 끝과 왼쪽 끝에 한 번씩 가는지 봐요. 구멍마다 틈이 있어서 손잡이는 3도쯤 헛돌고 나서 피스톤을 움직여요. 도는 동안 막대와 크랭크, 막대와 피스톤 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
