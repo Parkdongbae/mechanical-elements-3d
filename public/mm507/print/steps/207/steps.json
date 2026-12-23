@@ -1,0 +1,117 @@
+{
+ "no": 207,
+ "steps": [
+  {
+   "img": "steps/207/step-01.webp",
+   "text": "꼬치를 잘라요. 25 mm 1개, 20 mm 8개, 15 mm 1개. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/207/step-02.webp",
+   "text": "받침을 뒤판 앞면에 대요. 굵은 기둥 둘이 위쪽, 팔 셋이 아래쪽에 와요. 20 mm 꼬치 6개를 앞에서 F12·K12·P12·D4·K4·R4 구멍에 꽂아 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판, 휠 기둥 둘, 굴대를 받치는 팔 셋, 휠 울타리, 웜 뒤 턱 한 몸)",
+     "n": 1,
+     "icon": "steps/207/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 6,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/207/step-03.webp",
+   "text": "굴대의 가는 끝을 오른쪽 팔의 구멍에 넣어요. 가운데 팔을 지나 왼쪽 팔 밖으로 가는 끝이 나올 때까지 왼쪽으로 쭉 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "굴대(오른나사 웜, 왼나사 웜, 둥근 손잡이판 한 몸)",
+     "n": 1,
+     "icon": "steps/207/part-shaft.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/207/step-04.webp",
+   "text": "굴대 왼쪽 끝의 작은 구멍이 앞을 보게 굴대를 돌려요. 앞에서 15 mm 꼬치를 꽂아 양쪽으로 똑같이 나오게 해요. 이제 굴대가 오른쪽으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/207/step-05.webp",
+   "text": "긴 구멍이 하나인 휠을 왼쪽 기둥에, 긴 구멍이 둘로 나뉜 휠을 오른쪽 기둥에 끼워요. 가운데 대롱이 뒤로 가고 긴 구멍이 맨 위에 오게 해요. 이가 웜에 닿으면 휠을 좌우로 살짝 돌리면서 밀어 넣어요. 두 휠을 서로 바꾸면 이가 기운 쪽이 달라서 안 맞아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 웜 휠(긴 구멍 하나)",
+     "n": 1,
+     "icon": "steps/207/part-wheel-left.webp"
+    },
+    {
+     "kind": "print",
+     "label": "오른쪽 웜 휠(긴 구멍이 둘로 나뉨)",
+     "n": 1,
+     "icon": "steps/207/part-wheel-right.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/207/step-06.webp",
+   "text": "두 기둥 끝의 옆 구멍에 20 mm 꼬치를 하나씩 가로질러 꽂아, 양쪽으로 똑같이 나오게 해요. 이제 휠이 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/207/step-07.webp",
+   "text": "둥근 손잡이판의 구멍에 25 mm 꼬치를 끝까지 꽂아요. 이것이 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/207/step-08.webp",
+   "text": "손잡이를 오른쪽에서 보아 시계 반대 방향으로 천천히 돌려요. 왼쪽 휠은 시계 방향, 오른쪽 휠은 시계 반대 방향으로 돌아요. 손잡이를 일곱 바퀴 돌리면 두 휠이 반의반 바퀴씩 돌아, 맨 위에 있던 긴 구멍이 서로 마주 봐요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/207/step-09.webp",
+   "text": "이번에는 손잡이를 거꾸로 돌려요. 처음 45도에서 80도쯤은 이 사이 틈 때문에 헛돌아요. 그다음부터 두 휠도 거꾸로 돌아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
