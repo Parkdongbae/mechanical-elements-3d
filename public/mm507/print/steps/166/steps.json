@@ -1,0 +1,123 @@
+{
+ "no": 166,
+ "steps": [
+  {
+   "img": "steps/166/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 45 mm 1개, 25 mm 1개, 15 mm 5개예요. 자른 끝은 사포로 다듬어요. 멈춤 고리는 쓰지 않아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/166/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 레일(틀이 미끄러지는 길)이 오른쪽에 오게 해요. 15 mm 꼬치 4개를 받침판 구멍을 지나 A2·A12·Q4·Q10 구멍에 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요. 왼쪽 굴대 통(원판이 끼워질 굵은 기둥)은 아직 비워 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(원판 굴대 통과 레일 둘 한 몸)",
+     "n": 1,
+     "icon": "steps/166/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/166/step-03.webp",
+   "text": "벽돌 틀을 레일 왼쪽 빈자리에 내려놓고 오른쪽으로 밀어 넣어요. 핀이 왼쪽에 오게 해요. 틀은 가볍게 미끄러져야 해요. 받침판의 멈춤 턱이 틀 밑의 홈에 들어가요. 그래서 틀이 오른쪽 밖으로 나가지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "벽돌 틀(핀 한 몸)",
+     "n": 1,
+     "icon": "steps/166/part-mold.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/166/step-04.webp",
+   "text": "원판을 굴대 통에 끼워요. 크랭크 핀이 축의 왼쪽에 오게 돌려 둬요. 굴대 빗장(문빗장처럼 가로질러 막는 막대)을 굴대 통 끝의 홈에 오른쪽에서 밀어 넣어요. 구멍이 가운데에 오면 25 mm 꼬치를 빗장과 굴대 통 속으로 넣어 E7 구멍에 꽂아요. 꼬치 앞 끝이 굴대 통 끝과 거의 나란해질 때까지 밀어요. 이제 빗장도 원판도 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원판(크랭크 핀 한 몸)",
+     "n": 1,
+     "icon": "steps/166/part-disc.webp"
+    },
+    {
+     "kind": "print",
+     "label": "굴대 빗장(문빗장처럼 가로질러 원판을 막는 작은 막대)",
+     "n": 1,
+     "icon": "steps/166/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/166/step-05.webp",
+   "text": "크랭크 핀이 축의 왼쪽에 수평으로 오게 해요. 연결봉의 볼록한 등줄기가 앞을 보게 들어요. 긴 홈은 크랭크 핀에, 둥근 구멍은 벽돌 틀의 핀에 맞춰요. 틀을 좌우로 조금 움직여 맞추고 연결봉을 뒤로 눌러 끼워요. 핀 끝의 귀(옆으로 나온 작은 혀)가 홈을 지나가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 연결봉(한쪽 끝에 긴 홈)",
+     "n": 1,
+     "icon": "steps/166/part-rod.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/166/step-06.webp",
+   "text": "누름 뚜껑 하나를 크랭크 핀 끝에 위에서 아래로 밀어 끼워요. 다른 하나는 벽돌 틀 핀 끝에 왼쪽에서 오른쪽으로 밀어 끼워요. 뚜껑 가운데 구멍과 핀 구멍이 겹쳐야 해요. 벽돌 틀 쪽 뚜껑 구멍에 15 mm 꼬치를 끝까지 넣어요. 이 꼬치가 뚜껑이 옆으로 빠지는 것을 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "누름 뚜껑(핀 끝에 옆으로 밀어 끼우는 둥근 뚜껑)",
+     "n": 2,
+     "icon": "steps/166/part-lid.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/166/step-07.webp",
+   "text": "크랭크 핀 쪽 뚜껑 구멍에 45 mm 꼬치를 끝까지 넣어요. 이 꼬치가 손잡이예요. 뚜껑이 빠지는 것도 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/166/step-08.webp",
+   "text": "손잡이를 뚜껑 가까이에서 두 손가락으로 쥐고 천천히 돌려요. 끝만 밀면 원판이 기울어 뻑뻑해져요. 어느 쪽으로 돌려도 돼요. 1초에 한 바퀴보다 빨리 돌리지는 않아요. 빨리 돌리면 틀이 달리던 기세로 더 미끄러져서 쉬는 시간이 짧아져요. 틀이 멈춘 동안 홈 속에서 핀이 어디로 가는지 봐요. 돌리는 동안 연결봉과 레일 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
