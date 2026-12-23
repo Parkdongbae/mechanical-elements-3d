@@ -1,0 +1,89 @@
+{
+ "no": 167,
+ "steps": [
+  {
+   "img": "steps/167/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 15 mm 7개예요. 자른 끝은 사포로 다듬어요. 멈춤 고리는 쓰지 않아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/167/step-02.webp",
+   "text": "바닥 틀을 바닥판에 올려요. 네모난 안내 기둥(막대가 타고 오르내릴 기둥)이 오른쪽에 오게 해요. 15 mm 꼬치 2개를 위에서 바닥 구멍 L2·L5에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바닥 틀(안내 기둥이 붙은 받침)",
+     "n": 1,
+     "icon": "steps/167/part-foot.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/167/step-03.webp",
+   "text": "책상에서 왕복 막대의 돌기를 홈 원통의 홈에 끼워요. 표시 홈이 있는 쪽이 원통의 위예요. 돌기는 막대의 아래쪽에 있어야 해요. 둘을 나란히 세워 한 손으로 함께 쥐어요. 입체 그림은 다음 단계까지 마친 모습이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 원통(끝없는 홈이 파인 기둥)",
+     "n": 1,
+     "icon": "steps/167/part-drum.webp"
+    },
+    {
+     "kind": "print",
+     "label": "왕복 막대(속이 빈 네모 막대)",
+     "n": 1,
+     "icon": "steps/167/part-rod.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/167/step-04.webp",
+   "text": "쥔 채로 함께 내려요. 왕복 막대의 네모 구멍은 안내 기둥에 씌우고, 홈 원통의 밑 구멍은 바닥 틀에 선 짧고 둥근 축에 씌워요. 다 내려가면 원통이 축의 꼭대기에 얹혀 가볍게 돌아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/167/step-05.webp",
+   "text": "위 받침판을 위에서 내려 씌워요. 둥근 구멍에는 원통 위의 가는 축이, 네모 구멍에는 안내 기둥 끝이 들어가요. 긴 다리가 왼쪽으로 내려오게 하고, 받침판의 뒷면을 뒤판에 붙여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 받침판",
+     "n": 1,
+     "icon": "steps/167/part-shelf.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/167/step-06.webp",
+   "text": "15 mm 꼬치 5개를 뒤판 뒤에서 H6·I6·I9·I14·N14 구멍에 밀어 넣어요. 뒤로 2 mm쯤 남겨요. 이제 모든 부품이 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/167/step-07.webp",
+   "text": "왕복 막대의 가운데 높이에서 오른쪽 가장자리를 앞뒤로 쥐어요. 더 안 올라갈 때까지 올리고, 더 안 내려갈 때까지 내려요. 원통이 위에서 보아 시계 반대쪽으로만 돌아요. 표시 홈을 보며 한 번 오르내릴 때 한 바퀴 도는지 세어 봐요. 끝에서 되돌릴 때는 막대가 10 mm쯤 헛가고 나서 원통이 돌아요. 막대의 위와 아래 틈에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
