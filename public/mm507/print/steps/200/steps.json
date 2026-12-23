@@ -1,0 +1,136 @@
+{
+ "no": 200,
+ "steps": [
+  {
+   "img": "steps/200/step-01.webp",
+   "text": "꼬치를 잘라요. 30 mm 1개, 25 mm 1개, 15 mm 9개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/200/step-02.webp",
+   "text": "15 mm 꼬치 일곱을 뒤판 D13, K13, D2, K2, N2, O7, H13 구멍에 끝까지 꼭 끼워요. 받침틀(뒤판에 대는 판에 받침이 달린 부품)의 뒷면 구멍 일곱을 이 꼬치에 맞춰 앞에서 끼워요. 판이 뒤판에 닿게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 7,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "받침틀(뒤판에 대는 판 + 위 받침 + 아래 선반 + 비스듬한 구동 받침 + 손가락 막이, 한 몸)",
+     "n": 1,
+     "icon": "steps/200/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/200/step-03.webp",
+   "text": "큰 베벨(원뿔 모양이라 비스듬한 축끼리 물리는 기어)을 이가 아래로 가게 들어요. 앞에서 위 받침 밑으로 넣고, 속 빈 축을 받침 구멍에 아래에서 끼워 끝까지 올려요. 한 손으로 계속 들고 있어요. 다른 손으로 작은 베벨을 이가 위로 가게 선반 위에 밀어 넣어요. 이제 큰 베벨을 놓으면 작은 베벨 위에 얹혀요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 베벨(이 24개, 속 빈 축과 한 몸)",
+     "n": 1,
+     "icon": "steps/200/part-big.webp"
+    },
+    {
+     "kind": "print",
+     "label": "작은 베벨(이 14개, 안쪽 축에 끼워요)",
+     "n": 1,
+     "icon": "steps/200/part-small.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/200/step-04.webp",
+   "text": "안쪽 축을 평평한 면이 앞을 보게 들고, 큰 베벨의 속 빈 축에 위에서 꽂아요. 작은 베벨을 돌려 구멍의 평평한 쪽도 앞을 보게 맞추면 바닥까지 내려가요. 15 mm 꼬치를 작은 베벨 통 오른쪽 구멍에 앞에서 밀어 넣어요. 이 가로 핀이 안쪽 축과 작은 베벨을 묶어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "안쪽 축(위에 넓은 머리)",
+     "n": 1,
+     "icon": "steps/200/part-shaft.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/200/step-05.webp",
+   "text": "구동 베벨(손잡이가 돌리는 기어)을 이가 왼쪽 위를 보게 들어요. 비스듬한 받침 판에 바짝 붙여 앞에서 넣고, 왼쪽 위로 밀어 두 베벨의 이에 함께 물려요. 이가 안 맞으면 두 베벨을 조금씩 돌려요. 구동 베벨과 받침 판 사이에 생긴 틈에 끼움 고리를 앞에서 넣어요. 고리의 도드라진 쪽이 받침 판을 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "구동 베벨(이 14개, 육각 구멍)",
+     "n": 1,
+     "icon": "steps/200/part-drive.webp"
+    },
+    {
+     "kind": "print",
+     "label": "끼움 고리(구동 베벨 뒤의 틈을 메우는 둥근 고리)",
+     "n": 1,
+     "icon": "steps/200/part-collar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/200/step-06.webp",
+   "text": "크랭크(손잡이를 다는 팔)의 긴 축을 오른쪽 아래에서 받침 구멍 둘과 끼움 고리에 꿰어요. 구동 베벨의 육각 구멍에 끝까지 꽂아요. 축 옆의 홈이 구동 베벨 통의 꼬치 구멍과 맞게 돌려 꽂아요. 15 mm 꼬치를 그 구멍에 밀어 넣어요. 이 멈춤 꼬치가 크랭크와 구동 베벨을 묶어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크(구동 축과 한 몸, 손잡이 구멍 있음)",
+     "n": 1,
+     "icon": "steps/200/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/200/step-07.webp",
+   "text": "30 mm 꼬치를 안쪽 축 머리의 구멍에 꿰어 양 끝이 똑같이 나오게 해요. 안쪽 축이 도는 것을 보여 주는 바늘이에요. 25 mm 꼬치를 크랭크 바깥 면의 구멍에 바닥까지 꽂아요. 손잡이예요. 꽂힌 깊이는 10 mm 예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/200/step-08.webp",
+   "text": "손잡이를 천천히 돌려요. 큰 베벨의 홈과 맨 위의 바늘을 함께 봐요. 둘은 서로 반대로 돌고, 바늘이 더 빨라요. 손잡이를 열두 바퀴 돌리면 바늘도 열두 바퀴, 큰 베벨은 일곱 바퀴 돌아요. 거꾸로 돌리면 둘 다 거꾸로 돌아요. 1초에 두 바퀴보다 빨리 돌리지 않아요. 이가 맞물리는 곳에는 손가락을 대지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
