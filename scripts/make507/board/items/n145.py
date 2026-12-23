@@ -4,15 +4,18 @@
 # 원본(모델 × 50 mm): 플라이휠 반지름 44(테 안 37, 살 4개), 크랭크 14.5, 지레 110(크랭크 핀 A ~ 받침대 핀 B, 연결봉 자리 M 은 A 에서 63),
 #   연결봉 82.5(M ~ 빔 끝 E), 빔 팔 62.5(받침 축 P ~ E)·꼬리 15, 두 축 사이 P − O = (111, 83). 받침대는 플라이휠 축 높이의 줄을 따라 가로로 29 mm 왕복.
 #   빔은 위아래로 6.2도씩 흔들려요(아래 kin 으로 잰 값). 크기·축 사이 거리는 모두 원본 그대로예요(축은 받침판 한 몸이라 구멍 격자에 맞출 까닭이 없어요).
-# 검토에서 다시 짠 것(Sonnet 설계 부품 8·꼬치 12·고리 6 → 부품 6·꼬치 6·고리 3):
+# 검토에서 다시 짠 것(Sonnet 설계 부품 8·꼬치 12·고리 6 → 부품 6·꼬치 7·고리 2):
 #   · 받침판 둘 + 터널 + 받침대 블록 → 한 몸 받침판(플라이휠 굴대 관, 빔 굴대, 받침대 바닥) 하나. 받침대는 n128·n135 처럼 뒤판에 꽂은 꼬치 둘(N4·Q6)을
 #     긴 홈 둘로 타고 가로로만 미끄러져요. 그 꼬치 둘과 굴대 꼬치(D5)·받침 꼬치(O12)가 받침판도 뒤판에 붙잡아요.
 #   · 핀은 모두 부품과 한 몸. 받침대 핀(B)·연결봉 아래 핀(M)·빔 굴대(P)는 돌려 거는 귀(일하는 각에서 멀리 떨어진 각에서만 빠짐)로 고리 없이 잡혀요.
-#     고리는 꼭 필요한 셋뿐: 플라이휠 굴대(한 바퀴 다 돌아 귀를 못 씀), 손잡이(크랭크 핀 A), 빔 끝 핀(E). 앞의 둘은 고리 둘레가 닫혀야 하는 마지막 마디라서.
+#     고리는 꼭 필요한 둘뿐: 손잡이(크랭크 핀 A), 빔 끝 핀(E) — 받침대·지레·연결봉 한 덩이를 끼울 때 함께 닫히는 마디라서.
+#   · 플라이휠은 한 바퀴 다 돌아 귀를 못 써요. 굴대 관 끝을 가로지르는 빗장 꼬치(15 mm)가 앞을 막아요. 빗장은 관의 위가 좁아지는 홈에 옆에서 들어가 앞으로는 못 나와요.
+#     (처음에는 굴대 꼬치 끝 고리로 막는다고 했지만 고리 반지름 5.0 이 바퀴 구멍 6.2 를 그대로 지나갔어요. 구멍을 고리보다 좁혀도 바퀴가 기울 때
+#      고리를 미는 힘이 32 N 까지 커져 꼬치 마찰 한계 13.6 N 을 넘어서, 마찰에 기대지 않는 빗장으로 바꿨어요.)
 #   · 손잡이 꼬치는 크랭크 핀(지름 10, 한 몸) 속 구멍에 꽂혀 손잡이로만 써요(힘은 출력 핀이 받아요).
 #   · 동전 칸·동전·빔 손잡이 꼬치(덤) 뺌: 빔으로 돌리려면 플라이휠이 1초에 7바퀴 넘게 돌아야 해서(check 의 계산) 손으로는 안 돼요.
 # 좌표(mm): x 오른쪽 +, y 위 +(바닥판 윗면 8), z 앞 +(뒤판 앞면 z = 0, 뒤판은 z −6~0).
-# 앞뒤(z) 쌓기: 받침판 0~3(빔 받침 자리 0~6) · 플라이휠 3.4~9.4(가운데 허브 ~13.4, 굴대 고리 13.6~15.6) · 받침대 3.4~12.4(돋을 ~18.6)
+# 앞뒤(z) 쌓기: 받침판 0~3(빔 받침 자리 0~6) · 플라이휠 3.4~9.4(가운데 허브 ~12.0, 빗장 꼬치 12.3~17.5, 굴대 관 끝 17.8) · 받침대 3.4~12.4(돋을 ~18.6)
 #   · 지레·빔 19~23 · 연결봉 23.4~27.4 · 고리: 손잡이 27.2~29.2, 빔 끝 31.6~33.6. 손잡이 꼬치 끝 59.8.
 import io
 import math
@@ -50,9 +53,11 @@ H_ANCHOR = "O12"                                                 # 빔 받침 �
 # ═════════════════ 앞뒤(z) ═════════════════
 Z_BASE, Z_PAD = 3.0, 6.0                # 받침판 두께, 빔 받침 둘레만 6
 W0, W1 = 3.4, 9.4                       # 플라이휠 판
-HUB_TOP, HUB_R = 13.4, 12.0             # 플라이휠 가운데 허브 윗면·반지름(= 굴대 관 윗면)
+BAR_Z, HEAD_TOP = 14.9, 17.8            # 빗장 꼬치 축 높이, 굴대 관 윗면(빗장 홈의 두 뿔 끝)
+HUB_TOP, HUB_R = round(BAR_Z - K.FIT_D / 2 - 0.2, 2), 12.0       # 플라이휠 허브 윗면(빗장 홈 바닥보다 0.2 아래)·반지름
 TUBE_R = 6.0                            # 플라이휠 굴대 관 반지름(속에 꼬치)
-RING_O = HUB_TOP + 0.2                  # 굴대 고리 아랫면
+BASE_R = 21.0                           # 받침판이 굴대 둘레에서 플라이휠 뒤를 받치는 반지름(넓을수록 빗장이 받는 힘이 작음)
+BOSS_CUT = 9.6                          # 크랭크 돋을에서 빗장 끝이 지나가게 깎은 반지름(플라이휠 축에서)
 SH = 18.6                               # 지레가 얹히는 어깨(크랭크 돋을 윗면·받침대 돋을 윗면)
 Z_L = (19.0, 23.0)                      # 지레·빔
 Z_R = (23.4, 27.4)                      # 연결봉
@@ -81,7 +86,7 @@ SPOKE_W = 10.0
 SL_HW = 15.8                            # 받침대 반폭(y)
 SL_X = (-30.3, 40.3)                    # 받침대 x 범위(핀 기준) — 아래 check 에서 홈 끝 살 확인
 H_SK_Y = 10.0                           # 안내 꼬치는 핀 줄에서 아래·위 10
-SK_HAN, SK_O, SK_GD, SK_AN, SK_CAP = 55, 25, 20, 15, 15
+SK_HAN, SK_O, SK_GD, SK_AN, SK_CAP, SK_BAR = 55, 20, 20, 15, 15, 15
 TIP = 60.0
 
 HAND = 10.0                             # 손 힘(N)
@@ -97,12 +102,13 @@ TOL_V = 0.01
 
 SKEWERS = [
     dict(len=SK_HAN, count=1, use="손잡이(크랭크 핀 속 구멍에 끝까지, 지레 돋을 구멍과 고리를 지나 앞으로)", at=[]),
-    dict(len=SK_O, count=1, use="플라이휠 굴대 꼬치(받침판 굴대 관 속을 지나 뒤판에, 앞끝에 고리)", at=[H_O]),
+    dict(len=SK_O, count=1, use="굴대 관 속 꼬치(받침판 굴대 관 속을 지나 뒤판에)", at=[H_O]),
+    dict(len=SK_BAR, count=1, use="빗장 꼬치(굴대 관 끝을 위아래로 가로질러 플라이휠을 막아요)", at=[]),
     dict(len=SK_GD, count=2, use="받침대 안내 꼬치(받침판을 지나 뒤판에, 받침대의 긴 홈이 타고 미끄러져요)", at=list(H_GUIDE)),
     dict(len=SK_AN, count=1, use="받침판 꼬치(빔 받침 옆, 받침판을 지나 뒤판에)", at=[H_ANCHOR]),
     dict(len=SK_CAP, count=1, use="빔 끝 핀 마개(핀 속 구멍에 끝까지, 연결봉 돋을 구멍과 고리를 지나)", at=[]),
 ]
-RINGS = {2: 3, 4: 0}
+RINGS = {2: 2, 4: 0}
 BUY = []
 
 
@@ -285,9 +291,10 @@ def wheel_plan():
 
 @lru_cache(None)
 def wheel_local():
-    """플라이휠: 원점 = 축, 크랭크 핀이 +x. 허브 위로 굴대 고리, 크랭크 돋을(어깨) 위로 핀(지름 10), 핀 속에 손잡이 꼬치 구멍"""
+    """플라이휠: 원점 = 축, 크랭크 핀이 +x. 허브 앞은 빗장 꼬치, 크랭크 돋을(어깨) 위로 핀(지름 10), 핀 속에 손잡이 꼬치 구멍"""
     m = K.prism(wheel_plan(), W0, W1) + _cyl(HUB_R, W1 - 0.01, HUB_TOP)
-    m = m + _cyl(BOSS_R, W1 - 0.01, SH, CR, 0.0) + _cyl(PIN_A, SH - 0.01, Z_L[1], CR, 0.0)
+    boss = _cyl(BOSS_R, W1 - 0.01, SH, CR, 0.0) - _cyl(BOSS_CUT, HUB_TOP - 0.01, 18.01, n=128) - _cone(BOSS_CUT, 9.45, 18.0, SH + 0.01, n=128)     # 멈춰 있는 빗장 끝이 지나갈 자리
+    m = m + boss + _cyl(PIN_A, SH - 0.01, Z_L[1], CR, 0.0)
     m = m - _cyl(TUBE_R + CLR, W0 - 1, HUB_TOP + 1)
     return m - _cyl(K.FIT_D / 2, HB0, Z_L[1] + 1, CR, 0.0, 32)
 
@@ -345,21 +352,39 @@ def beam_local():
 @lru_cache(None)
 def base_plan():
     xs0, xs1 = B_LO + SL_X[0] - 1.0, B_HI + SL_X[1] + 1.0
-    parts = [circ(11.0, O), box(O[0], O[1] - 7.0, xs0 + 2, O[1] + 7.0),
+    parts = [circ(BASE_R, O), box(O[0], O[1] - 7.0, xs0 + 2, O[1] + 7.0),
              box(xs0, O[1] - SL_HW - 0.7, xs1, O[1] + SL_HW + 0.7),
              box(P[0] - 11.0, O[1], P[0] + 11.0, P[1]), circ(14.0, P), circ(6.5, K.hole(H_ANCHOR))]
     return unary_union(parts).buffer(3.0).buffer(-3.0)
 
 
+def slot_plan():
+    """굴대 관 빗장 홈의 단면(가로, 앞뒤 높이 − BAR_Z): 아래는 꼭 끼는 둥근 구멍, 위는 50도 비탈로 좁아지다 열려 빗장이 앞으로 못 나옴"""
+    rh, a = K.FIT_D / 2, CONE * DEG
+    x, y, top = rh * math.sin(a), rh * math.cos(a), HEAD_TOP - BAR_Z + 1.0
+    w = max(0.3, x - (HEAD_TOP - BAR_Z - y) / math.tan(a))        # 관 윗면에서 열린 반폭
+    return unary_union([circ(rh, n=29), Polygon([(-x, y), (x, y), (w, HEAD_TOP - BAR_Z), (w, top), (-w, top), (-w, HEAD_TOP - BAR_Z)])])
+
+
+def bar_slot():
+    """빗장 홈(위아래로 관을 가로지름), 굴대 축이 원점"""
+    return K.prism(slot_plan(), -15.0, 15.0).rotate((90.0, 0.0, 0.0)).translate((0.0, 0.0, BAR_Z))
+
+
+# 빗장이 홈 안에서 비탈에 닿을 때까지 앞으로 노는 양, 그때까지 플라이휠이 앞으로 노는 양
+BAR_UP = (K.FIT_D - K.SKEWER_D) / 2 / math.cos(CONE * DEG)
+DISC_FWD = BAR_Z - K.SKEWER_D / 2 + BAR_UP - HUB_TOP
+
+
 @lru_cache(None)
 def base_asm():
-    """받침판(조립 좌표 그대로): 판 + 플라이휠 굴대 관 + 빔 받침 자리(두께 6)·밑동·굴대·귀. 꼬치 구멍 넷"""
+    """받침판(조립 좌표 그대로): 판 + 플라이휠 굴대 관(끝에 빗장 홈) + 빔 받침 자리(두께 6)·밑동·굴대·귀. 꼬치 구멍 넷"""
     m = K.prism(base_plan(), 0.0, Z_BASE)
     m = m + K.prism(unary_union([circ(14.0, P), circ(6.5, K.hole(H_ANCHOR))]).intersection(base_plan()), Z_BASE - 0.01, Z_PAD)
-    m = m + _cyl(TUBE_R, Z_BASE - 0.01, HUB_TOP, *O)
+    m = m + (_cyl(TUBE_R, Z_BASE - 0.01, HEAD_TOP, n=96) - bar_slot()).translate((*O, 0.0))
     m = m + _cyl(PED_R, Z_PAD - 0.01, SH, *P) + _cyl(SHAFT_P, SH - 0.01, ear_top(Z_EAR_P), *P) + ear(SHAFT_P, P_KEY, Z_EAR_P, *P)
     for h in (H_O,) + H_GUIDE + (H_ANCHOR,):
-        m = m - _cyl(K.FIT_D / 2, -1.0, HUB_TOP + 1, *K.hole(h), 32)
+        m = m - _cyl(K.FIT_D / 2, -1.0, BAR_Z - 0.4 if h == H_O else HUB_TOP, *K.hole(h), 32)
     return m
 
 
@@ -375,7 +400,7 @@ def base_floor():
 
 
 # ═════════════════ 조립(자세마다) ═════════════════
-STATIC = ("받침판", "굴대 꼬치", "안내 꼬치 1", "안내 꼬치 2", "받침 꼬치", "굴대 고리", "뒤판", "바닥판")
+STATIC = ("받침판", "굴대 꼬치", "안내 꼬치 1", "안내 꼬치 2", "받침 꼬치", "빗장 꼬치", "뒤판", "바닥판")
 
 
 @lru_cache(None)
@@ -384,7 +409,7 @@ def statics():
     for i, h in enumerate(H_GUIDE):
         d[f"안내 꼬치 {i + 1}"] = _sk(*K.hole(h), SK_BACK, SK_BACK + SK_GD)
     d["받침 꼬치"] = _sk(*K.hole(H_ANCHOR), SK_BACK, SK_BACK + SK_AN)
-    d["굴대 고리"] = _ring(*O, RING_O)
+    d["빗장 꼬치"] = _cyl(K.SKEWER_D / 2, -SK_BAR / 2, SK_BAR / 2, n=32).rotate((90.0, 0.0, 0.0)).translate((*O, BAR_Z))
     d["뒤판"] = board_solid()
     d["바닥판"] = base_floor()
     return d
@@ -412,9 +437,9 @@ def all_solids(t):
 
 # 맞닿아 움직이는 짝(마디·받침): 겹침이 아니라 놀음 틈으로 따로 확인
 JOINTS = {frozenset(p) for p in [
-    ("받침판", "굴대 꼬치"), ("받침판", "안내 꼬치 1"), ("받침판", "안내 꼬치 2"), ("받침판", "받침 꼬치"), ("굴대 꼬치", "굴대 고리"),
+    ("받침판", "굴대 꼬치"), ("받침판", "안내 꼬치 1"), ("받침판", "안내 꼬치 2"), ("받침판", "받침 꼬치"), ("받침판", "빗장 꼬치"), ("굴대 꼬치", "빗장 꼬치"),
     ("뒤판", "굴대 꼬치"), ("뒤판", "안내 꼬치 1"), ("뒤판", "안내 꼬치 2"), ("뒤판", "받침 꼬치"),
-    ("받침판", "플라이휠"), ("굴대 고리", "플라이휠"), ("받침판", "받침대"), ("안내 꼬치 1", "받침대"), ("안내 꼬치 2", "받침대"),
+    ("받침판", "플라이휠"), ("빗장 꼬치", "플라이휠"), ("받침판", "받침대"), ("안내 꼬치 1", "받침대"), ("안내 꼬치 2", "받침대"),
     ("플라이휠", "지레"), ("플라이휠", "손잡이 꼬치"), ("지레", "손잡이 꼬치"), ("지레", "손잡이 고리"), ("손잡이 꼬치", "손잡이 고리"),
     ("받침대", "지레"), ("지레", "연결봉"), ("연결봉", "빔"), ("받침판", "빔"), ("빔", "마개 꼬치"), ("연결봉", "마개 꼬치"),
     ("연결봉", "빔 끝 고리"), ("마개 꼬치", "빔 끝 고리"), ("받침판", "뒤판"), ("플라이휠", "손잡이 고리"), ("빔", "빔 끝 고리")]}
@@ -656,21 +681,27 @@ def backlash():
     return best
 
 
+def wheel_tilt():
+    return min(2 * CLR / (HUB_TOP - W0), (W0 - Z_BASE + DISC_FWD) / BASE_R)
+
+
 def _deltas():
     """부품마다 놀음으로 움직일 수 있는 가장 큰 거리(mm): (옆으로, 앞으로, 뒤로). 받치는 부품이 움직인 만큼 더해요(받치는 것과 따로 가장 나쁜 쪽).
-    플라이휠 기울기는 굴대 관 틈 ÷ 관 길이와, 테가 받침판·고리 쪽으로 닿을 때까지 중 작은 값. 빔 기울기는 허브 틈 ÷ 허브 길이"""
-    tw = min(2 * CLR / (HUB_TOP - W0), (W0 - Z_BASE + RING_O - HUB_TOP) / R_W)
+    플라이휠 기울기는 굴대 관 틈 ÷ 관 길이와, 받침판 가장자리(반지름 BASE_R)와 빗장에 앞뒤로 닿을 때까지 중 작은 값. 빔 기울기는 허브 틈 ÷ 허브 길이"""
+    tw = wheel_tilt()
     tb = 2 * CLR / (BHUB_TOP - Z_L[0])
     g = CLR_J["G"]
-    d = {k: (0.1, 0.1, 0.1) for k in ("받침판", "굴대 꼬치", "안내 꼬치 1", "안내 꼬치 2", "받침 꼬치", "굴대 고리")}
+    d = {k: (0.1, 0.1, 0.1) for k in ("받침판", "굴대 꼬치", "안내 꼬치 1", "안내 꼬치 2", "받침 꼬치", "빗장 꼬치")}
     d["뒤판"] = d["바닥판"] = (0.0, 0.0, 0.0)
-    d["플라이휠"] = (CLR + tw * (HUB_TOP - W0), (RING_O - HUB_TOP) + tw * R_W, W0 - Z_BASE)
-    d["손잡이 꼬치"] = (d["플라이휠"][0] + tw * (TIP - HUB_TOP), d["플라이휠"][1], d["플라이휠"][2])
+    back = W0 - Z_BASE
+    d["플라이휠"] = (CLR + tw * (HUB_TOP - W0), DISC_FWD + tw * R_W, back + tw * (R_W - BASE_R))
+    w_a = (d["플라이휠"][0] + tw * (Z_L[1] - HUB_TOP), DISC_FWD + tw * (CR + EYE_R), back + tw * max(0.0, CR + BOSS_R - BASE_R))    # 크랭크 핀 자리
+    d["손잡이 꼬치"] = (d["플라이휠"][0] + tw * (TIP - HUB_TOP), w_a[1], w_a[2])
     d["손잡이 고리"] = d["손잡이 꼬치"]
     d["받침대"] = (g + 2 * g / (2 * H_SK_Y + 10.0) * (L_SL / 2), 2 * 0.4, S0 - Z_BASE)
     roll = 2 * CLR / (Z_L[1] - Z_L[0])
-    d["지레"] = (CLR + max(d["플라이휠"][0], d["받침대"][0]), 0.4 + max(d["플라이휠"][1], d["받침대"][1]) + roll * LEV_W / 2,
-                 max(d["플라이휠"][2], d["받침대"][2]) + roll * (LEV_W / 2 - BOSS_R))
+    d["지레"] = (CLR + max(w_a[0], d["받침대"][0]), 0.4 + max(w_a[1], d["받침대"][1]) + roll * LEV_W / 2,
+                 max(w_a[2], d["받침대"][2]) + roll * (LEV_W / 2 - BOSS_R))
     d["빔"] = (CLR + tb * (BHUB_TOP - Z_L[0]), 0.4 + tb * (BEAM + 7.0), (Z_L[0] - SH) + tb * (BEAM + 7.0))
     d["마개 꼬치"] = d["빔 끝 고리"] = d["빔"]
     d["연결봉"] = (CLR + max(d["지레"][0], d["빔"][0]), 0.4 + max(d["지레"][1], d["빔"][1]), 0.4 + max(d["지레"][2], d["빔"][2]))
@@ -685,6 +716,7 @@ def play_margins():
     best = {}
     for a in range(0, 360, 10):
         d = all_solids(kin(math.radians(a)))
+        d["손잡이 꼬치"] = d["손잡이 꼬치"].trim_by_plane((0.0, 0.0, 1.0), Z_L[1])       # 크랭크 핀 속에 묻힌 부분은 플라이휠과 한 몸으로 움직임
         names = list(d)
         for i, p in enumerate(names):
             for q in names[i + 1:]:
@@ -707,6 +739,87 @@ def play_margins():
                 if m < best.get((p, q), (1e9,))[0]:
                     best[(p, q)] = (m, g, need, a)
     return sorted(best.items(), key=lambda kv: kv[1][0])[:3], dl
+
+
+# ═════════════════ 플라이휠이 앞으로 빠지지 않음 ═════════════════
+@lru_cache(None)
+def wheel_hold():
+    """지레·연결봉 없이 플라이휠만 끼운 채 입체를 실제로 옮김(한 바퀴 12자세).
+    돌려줌: (놀음만큼 앞으로 갔을 때 겹침, 플라이휠이 더 가서 5 mm 까지 갈 때 빗장과 겹침의 최솟값, 빗장이 더 가서 3 mm 까지 갈 때 굴대 관과의 최솟값,
+    빗장이 옆으로 0.4~3 갈 때 굴대 관과의 최솟값, 플라이휠이 놀음만큼 기울고 빗장이 길이 쪽으로 0.8 치우친 채 한 바퀴 돌 때 빗장 끝과 크랭크 돋을의 가장 가까운 거리)"""
+    st = statics()
+    bar, base = st["빗장 꼬치"], st["받침판"]
+    up = lambda m, z: m.translate((0.0, 0.0, float(z)))   # noqa: E731
+    free, d1 = hit(up(bar, BAR_UP - 0.02), base), 1e9
+    for a in range(0, 360, 30):
+        w = _place(wheel_local(), a, *O)
+        free = max(free, hit(up(w, DISC_FWD - 0.02), up(bar, BAR_UP)), hit(up(w, DISC_FWD - 0.02), base))
+        d1 = min([d1] + [hit(up(w, DISC_FWD + z), up(bar, BAR_UP)) for z in (0.3, 1.0, 2.0, 3.0, 5.0)])
+    d2 = min(hit(up(bar, BAR_UP + z), base) for z in (0.2, 0.6, 1.2, 2.0, 3.0))
+    d3 = min(hit(bar.translate((sg * x, 0.0, 0.0)), base) for sg in (1, -1) for x in (0.4, 1.0, 2.0, 3.0))
+    boss = wheel_local() ^ _cyl(BOSS_R + 0.01, HUB_TOP + 0.02, SH, CR, 0.0)
+    side = CLR + wheel_tilt() * (BAR_Z + K.SKEWER_D / 2 + BAR_UP - (W0 + HUB_TOP) / 2)
+    gap = 9.0
+    for a in range(0, 360, 5):
+        b = _place(boss.translate((-side, 0.0, 0.0)), a, *O)          # 돋을이 축 쪽으로 가장 많이 다가온 자리
+        for s_ in (0.8, -0.8):
+            gap = min(gap, float(b.min_gap(bar.translate((0.0, s_, 0.0)), 9.0)))
+    return free, d1, d2, d3, gap
+
+
+@lru_cache(None)
+def bar_loads():
+    """손 10 N 이 플라이휠을 가장 나쁘게 기울일 때 앞을 막는 것이 받는 힘. 뒤는 받침판 가장자리, 앞은 막는 것에 닿고 굴대 관은 옆으로만 버틴다고 봄(실제로는 관도 돌림을 나눠 받아 더 작음).
+    기우는 방향 5도마다, 크랭크는 가장 나쁜 자리, 앞으로 당기는 몫과 옆으로 미는 몫도 가장 나쁘게 섞음.
+    돌려줌: (빗장이 받는 힘, 빗장 끝(관 밖)에 걸리는 몫, 견줌: 구멍을 좁혀 반지름 5 고리로 막았다면 고리가 받을 힘)"""
+    g = affinity.translate(base_plan(), -O[0], -O[1]).intersection(circ(R_W))
+    pts = np.array(g.exterior.coords)
+    arm = Z_HAND - (W0 + HUB_TOP) / 2
+    best = tip = ring = 0.0
+    for k in range(0, 360, 5):
+        u = np.array([math.cos(k * DEG), math.sin(k * DEG)])
+        rb = float((pts @ u).max())
+        num = HAND * math.hypot(CR + rb, arm)
+        f = SK_BAR / 2 * abs(u[1])
+        best, ring = max(best, num / (rb + f)), max(ring, num / (rb + K.RING_OD / 2))
+        if f > TUBE_R:
+            tip = max(tip, num / (rb + f))
+    return best, tip, ring
+
+
+def section_props(poly):
+    """단면의 (넓이, 가운데 x, 왼쪽 끝(안쪽)의 단면 계수)"""
+    c = np.asarray(orient(poly).exterior.coords, dtype=float)
+    x, y, xn, yn = c[:-1, 0], c[:-1, 1], c[1:, 0], c[1:, 1]
+    cr = x * yn - xn * y
+    area = cr.sum() / 2.0
+    cx = ((x + xn) * cr).sum() / 6.0 / area
+    iyy = ((x * x + x * xn + xn * xn) * cr).sum() / 12.0 - area * cx * cx
+    return area, cx, iyy / (cx - x.min())
+
+
+@lru_cache(None)
+def bar_stress():
+    """(굴대 관 끝 빗장 홈의 한쪽 뿔 뿌리, 빗장 꼬치 휨). 두 비탈이 빗장을 마주 보고 막아 반씩 받되, 플라이휠이 빗장을 옆으로 끄는 마찰(0.5)만큼 한쪽이 더 받음.
+    뿔은 비탈이 바깥으로 벌리는 몫과 닿는 자리가 안쪽으로 치우친 몫을 더함. 뿌리는 홈이 가장 넓은 높이(관이 가장 얇은 곳)"""
+    f, tip, _ = bar_loads()
+    a = CONE * DEG
+    v = f * (0.5 + 0.5 / (2 * math.tan(a)))
+    ar, cx, wi = section_props(circ(TUBE_R).intersection(box(K.FIT_D / 2, -20.0, 20.0, 20.0)))
+    rs = K.SKEWER_D / 2
+    h, xc = rs * math.cos(a) + BAR_UP, rs * math.sin(a)
+    horn = v / ar + v * (math.tan(a) * h + cx - xc) / wi
+    # 빗장: 관 밖으로 나온 끝에 걸릴 때 관 가장자리에서 꺾임, 관 가운데에 걸릴 때 두 뿔 사이(가장자리끼리)에서 꺾임 중 큰 것
+    edge = math.sqrt(TUBE_R ** 2 - xc ** 2)
+    return horn, max(tip * (SK_BAR / 2 - edge), f * edge / 2) / _w(K.SKEWER_D), v
+
+
+def lever_slack():
+    """(크랭크 핀 자리가 앞으로 갈 수 있는 가장 큰 거리, 지레·연결봉·빔 끝 고리에 힘이 걸리기 시작하는 크랭크 핀 자리의 거리): 앞이 작으면 당기는 힘은 빗장이 받음.
+    지레는 받침대 핀을 끝으로 기울어 가운데 핀 자리는 (LV − LM)/LV 만큼만 앞으로 감"""
+    move = DISC_FWD + wheel_tilt() * (CR + BOSS_R)
+    slack = (Z_L[0] - SH) + ((Z_R[0] - Z_L[1]) + (RING_E - E_TOP)) * LV / (LV - LM)
+    return move, slack
 
 
 # ═════════════════ 귀(돌려 거는 고정) ═════════════════
@@ -781,7 +894,7 @@ def beam_make():
 
 
 PARTS = [
-    dict(file="145-base.stl", label="받침판(플라이휠 굴대 관(굴대가 들어가는 통), 빔 굴대와 귀, 꼬치 구멍 넷, 한 몸)", count=1, make=base_make,
+    dict(file="145-base.stl", label="받침판(플라이휠 굴대 관(바퀴가 도는 통, 끝에 빗장 홈), 빔 굴대와 귀, 꼬치 구멍 넷, 한 몸)", count=1, make=base_make,
          pose="뒤판에 닿는 면을 바닥에 놓고 굴대가 위로 서게 뽑아요(귀 밑면이 50도 비탈이라 서포트 없이 뽑혀요)"),
     dict(file="145-wheel.stl", label="플라이휠(바퀴살(가운데에서 테로 뻗은 살) 4개, 크랭크 핀과 손잡이 구멍 한 몸)", count=1, make=wheel_make,
          pose="뒷면을 바닥에 놓고 크랭크 핀이 위로 서게 뽑아요"),
@@ -893,6 +1006,29 @@ def _w(d, bore=0.0):
     return math.pi * (d ** 4 - bore ** 4) / (32 * d)
 
 
+def boss_cut_w():
+    """깎은 크랭크 돋을 단면(실제 입체를 자름)의 가장 작은 단면 계수(5도마다 도는 굽힘 방향)"""
+    sec = K.D.man_slice(wheel_local(), (HUB_TOP + SH) / 2)
+    out = 1e9
+    for k in range(0, 360, 5):
+        q = affinity.rotate(sec, k, origin=(0, 0))
+        full, hole_ = Polygon(q.exterior), Polygon(q.interiors[0])
+        a0, c0, _ = section_props(full)
+        a1, c1, _ = section_props(hole_)
+        i0 = _iyy(full)
+        i1 = _iyy(hole_)
+        cx = (a0 * c0 - a1 * c1) / (a0 - a1)
+        ii = i0 - i1 - (a0 - a1) * cx * cx
+        out = min(out, ii / max(cx - q.bounds[0], q.bounds[2] - cx))
+    return out
+
+
+def _iyy(poly):
+    """x = 0 줄에 대한 단면 2차 모멘트"""
+    a, cx, w = section_props(poly)
+    return w * (cx - poly.bounds[0]) + a * cx * cx
+
+
 @lru_cache(None)
 def stress_rows():
     """(이름, 응력 N/mm², 한계). 힘은 hold_forces 의 최댓값, 손잡이 손 10 N 은 손잡이 쥐는 자리 높이에서 더해요"""
@@ -904,6 +1040,8 @@ def stress_rows():
     rows = [
         ("플라이휠 굴대 관 뿌리(지름 12, 속 꼬치 구멍)", (h["O"] * (zw - Z_BASE) + HAND * (Z_HAND - Z_BASE)) / _w(2 * TUBE_R, fit), LIM_X),
         ("크랭크 돋을 뿌리(지름 14, 속 구멍)", (h["A"] * (zl - W1) + HAND * (Z_HAND - W1)) / _w(2 * BOSS_R, fit), LIM_X),
+        ("크랭크 돋을의 깎은 자리(빗장 끝이 지나는 곳, 속 구멍)", (h["A"] * (zl - HUB_TOP) + HAND * (Z_HAND - HUB_TOP)) / boss_cut_w(), LIM_X),
+        ("굴대 관 끝 빗장 홈의 뿔 뿌리", bar_stress()[0], LIM_X),
         ("크랭크 핀 뿌리(지름 10, 속 구멍)", (h["A"] * (zl - SH) + HAND * (Z_HAND - SH)) / _w(2 * PIN_A, fit), LIM_X),
         ("받침대 돋을 뿌리(지름 14)", h["B"] * (zl - S1) / _w(2 * BOSS_R), LIM_X),
         ("받침대 핀 뿌리(지름 10)", h["B"] * (zl - SH) / _w(2 * PIN_B), LIM_X),
@@ -920,6 +1058,7 @@ def stress_rows():
     rows.append(("빔 팔 가운데(손이 그 자리를 붙잡을 때)", HOLD * BEAM / 4 / ((Z_L[1] - Z_L[0]) * wid ** 2 / 6), LIM_P))
     zs = _w(K.SKEWER_D)
     rows.append(("손잡이 꼬치 휨(손가락 가운데 ~ 크랭크 핀 윗끝)", HAND * (Z_HAND - Z_L[1]) / zs, LIM_SK))
+    rows.append(("빗장 꼬치 휨", bar_stress()[1], LIM_SK))
     rows.append(("안내 꼬치 휨(받침대 가운데 ~ 받침판 윗면)", h["N"] * ((S0 + S1) / 2 - Z_BASE) / zs, LIM_SK))
     return rows
 
@@ -984,7 +1123,7 @@ def _front(t):
     fr = {"플라이휠": rot(pl["wheel"], t["phi"] / DEG, t["O"]), "받침대": affinity.translate(pl["slider"], *t["B"]),
           "지레": rot(pl["lever"], t["lev"] / DEG, t["A"]), "연결봉": rot(pl["rod"], t["rod"] / DEG, t["M"]), "빔": rot(pl["beam"], t["beam"] / DEG, t["P"]),
           "손잡이": affinity.translate(pl["ring"], *t["A"]), "빔 끝 고리": affinity.translate(pl["ring"], *t["E"]),
-          "굴대 고리": affinity.translate(pl["ring"], *O)}
+          "빗장 꼬치": affinity.translate(unary_union([circ(TUBE_R), box(-K.SKEWER_D / 2, -SK_BAR / 2, K.SKEWER_D / 2, SK_BAR / 2)]), *O)}
     for i, h in enumerate(H_GUIDE):
         fr[f"안내 꼬치 {i + 1}"] = affinity.translate(pl["skewer"], *K.hole(h))
     fr["받침 꼬치"] = affinity.translate(pl["skewer"], *K.hole(H_ANCHOR))
@@ -1003,10 +1142,10 @@ def pinch():
     ts = [kin(2 * math.pi * i / n) for i in range(n)]
     frames = [_front(t) for t in ts]
     mov = ["플라이휠", "받침대", "지레", "연결봉", "빔", "손잡이", "빔 끝 고리"]
-    fixed = ["안내 꼬치 1", "안내 꼬치 2", "받침 꼬치", "굴대 고리", "받침판 굴대"]
+    fixed = ["안내 꼬치 1", "안내 꼬치 2", "받침 꼬치", "빗장 꼬치", "받침판 굴대"]
     jr = 11.0
     jo = {("플라이휠", "지레"): "A", ("받침대", "지레"): "B", ("지레", "연결봉"): "M", ("연결봉", "빔"): "E", ("빔", "받침판 굴대"): "P",
-          ("플라이휠", "굴대 고리"): "O", ("지레", "손잡이"): "A", ("플라이휠", "손잡이"): "A", ("연결봉", "빔 끝 고리"): "E", ("빔", "빔 끝 고리"): "E",
+          ("플라이휠", "빗장 꼬치"): "O", ("지레", "손잡이"): "A", ("플라이휠", "손잡이"): "A", ("연결봉", "빔 끝 고리"): "E", ("빔", "빔 끝 고리"): "E",
           ("받침대", "안내 꼬치 1"): "S", ("받침대", "안내 꼬치 2"): "S"}
     pairs = []
     for i, a in enumerate(mov):
@@ -1068,8 +1207,9 @@ def assembly_path():
     cur["받침판"] = st["받침판"]
     out.append(("플라이휠", *_slide_clear(mv["플라이휠"], {k: v for k, v in cur.items() if k != "굴대 꼬치"}, 30.0)))
     cur["플라이휠"] = mv["플라이휠"]
-    out.append(("굴대 고리", *_slide_clear(st["굴대 고리"], {k: v for k, v in cur.items() if k != "굴대 꼬치"}, 10.0)))
-    cur["굴대 고리"] = st["굴대 고리"]
+    worst_b = max(hit(st["빗장 꼬치"].translate((0.0, float(y), 0.0)), o) for y in range(0, 41) for o in cur.values())
+    out.append(("빗장 꼬치(위에서 아래로)", worst_b, "위 40 mm 에서"))
+    cur["빗장 꼬치"] = st["빗장 꼬치"]
     # 빔: 귀 각(팔이 위)으로 끼우고 일하는 각까지 돌림
     bk = _place(beam_local(), P_KEY - P_NOTCH, *P)
     out.append(("빔(팔을 위로)", *_slide_clear(bk, cur, 30.0)))
@@ -1134,9 +1274,10 @@ GUIDE = dict(
               "받침대는 뒤판에 꽂은 꼬치 두 개를 긴 홈으로 타고 가로로만 미끄러져요.",
     steps=[
         f"꼬치 자르기 표대로 잘라요. {CUT_TXT}예요. 얇은 고리(2 mm) {RINGS[2]}개도 준비해요. 자른 끝은 사포로 다듬어요.",
-        f"받침판을 뒤판 앞에 대요. {SK_O} mm 꼬치를 받침판 굴대 관(굴대가 들어가는 통) 속으로 넣어 {H_O} 구멍에 꽂아요. {SK_GD} mm 꼬치 2개는 {H_GUIDE[0]}·{H_GUIDE[1]} 구멍에 꽂아요. "
+        f"받침판을 뒤판 앞에 대요. {SK_O} mm 꼬치를 받침판 굴대 관(바퀴가 끼워져 도는 통) 속으로 넣어 {H_O} 구멍에 꽂아요. {SK_GD} mm 꼬치 2개는 {H_GUIDE[0]}·{H_GUIDE[1]} 구멍에 꽂아요. "
         f"{SK_AN} mm 꼬치 1개는 {H_ANCHOR} 구멍에 꽂아요. 꼬치는 모두 받침판을 지나 뒤판에 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요.",
-        "플라이휠을 받침판 굴대 관에 끼워요. 굴대 꼬치 끝에 얇은 고리를 끼워요. 고리와 플라이휠 허브(바퀴 가운데 통) 사이는 종이 두 장 두께만큼 띄워요.",
+        f"플라이휠을 받침판 굴대 관에 끼워요. 크랭크 핀이 오른쪽을 보게 돌려요. {SK_BAR} mm 꼬치 1개가 빗장(문을 가로질러 잠그는 막대)이에요. 이 꼬치를 굴대 관 끝의 홈에 위에서 아래로 밀어 넣어요. "
+        "관의 위와 아래로 꼬치가 똑같이 조금씩 나오게 해요. 이제 플라이휠은 앞으로 빠지지 않아요. 플라이휠을 한 바퀴 돌려 빗장 끝에 안 닿는지 봐요.",
         "빔의 허브 구멍 옆에는 작은 홈(열쇠 홈, 열쇠처럼 생긴 좁은 홈)이 있어요. 이 홈을 빔 굴대 위의 귀(작은 혀)에 맞춰요. 그러려면 빔 팔을 위로 세워야 해요. 그대로 굴대에 끼워요. 그다음 팔을 왼쪽으로 내려 눕혀요. 이제 빔은 빠지지 않아요.",
         "책상에서 해요. 연결봉을 지레와 직각으로 아래로 놓아요. 연결봉 끝의 열쇠 홈 구멍을 지레 가운데 핀의 귀(작은 혀)에 맞춰 끼워요. 그다음 연결봉을 지레 끝(받침대 쪽) 위를 지나 위로 돌려 세워요.",
         "책상에서 해요. 지레를 받침대와 직각으로 놓아요. 지레 끝의 열쇠 홈 구멍을 받침대 핀의 귀에 맞춰 끼워요. 그다음 지레를 받침대와 나란히 눕혀요. 플라이휠의 크랭크 핀이 오른쪽을 보게 돌려 놓아요. "
@@ -1157,7 +1298,7 @@ GUIDE = dict(
         "손잡이는 크랭크 핀 속에 꽂은 꼬치예요. 축에서 14.5 mm 밖에 안 떨어져 있어요. 다른 번호의 손잡이는 보통 축에서 18 mm 떨어져 있어서, 이 손잡이는 그보다 짧아요. 더 멀리 달면 지레가 한 바퀴마다 손잡이를 가로질러서 달 수 없어요. "
         "대신 손잡이 끝을 앞으로 길게 빼서 손가락이 지레·고리에서 넉넉히 떨어지게 했어요.",
         "받침대 레일(미끄러지는 길) 대신 뒤판에 꽂은 꼬치 두 개를 받침대의 긴 홈이 타고 미끄러져요. 두 꼬치는 받침대 핀의 아래·위, 왼쪽·오른쪽에 엇갈려 있어요. 그래서 받침대가 비틀리지 않아요.",
-        "핀과 굴대는 모두 부품과 한 몸이에요. 받침대 핀·지레 가운데 핀·빔 굴대는 끝에 작은 귀가 있어요. 귀는 끼울 때만 쓰는 각에서만 빠져요. 일할 때는 절대 가지 않는 각이에요. 그래서 고리가 셋뿐이에요.",
+        "핀과 굴대는 모두 부품과 한 몸이에요. 받침대 핀·지레 가운데 핀·빔 굴대는 끝에 작은 귀가 있어요. 귀는 끼울 때만 쓰는 각에서만 빠져요. 일할 때는 절대 가지 않는 각이에요. 플라이휠은 한 바퀴를 다 돌아서 귀를 쓸 수 없어요. 그래서 굴대 관 끝에 빗장 꼬치를 가로질러 막았어요. 고리는 둘뿐이에요.",
     ],
     note="부품은 모두 뒷면을 바닥에 놓고 뽑아요. 서포트(허공에 뜬 곳을 받치는 기둥)가 필요 없어요. 귀 밑면과 돋을 속 천장이 50도 비탈이기 때문이에요. "
          "핀·굴대에는 손 힘이 걸려요. 그래서 벽 4겹(바깥 테두리를 네 번 찍는 두께) 이상, 채움(속을 채우는 비율) 30퍼센트 이상으로 해요. 꼬치 굵기가 가게마다 달라서 먼저 시험 조각으로 구멍을 골라요.",
@@ -1249,7 +1390,14 @@ def check():
                       "받침판 둘레(볼록 껍질)의 변마다 판이 들리려 할 때(판과 나란한 힘은 바깥쪽 성분 × 높이, 앞으로 당기는 힘은 변에서 거리 × 힘, 꼬치는 변에서 먼 만큼 나눠 받음) 꼬치 하나가 받는 가장 큰 힘: "
                       + ", ".join(f"{k} {v:.1f} N" for k, v in pall.items())
                       + f". 가) 는 120자세 × 마찰 셋 × 방향 둘 × 미는 쪽 둘의 실제 힘(굴대 관 높이 {(W0 + HUB_TOP) / 2:.1f}, 빔 굴대 높이 {(Z_L[0] + BHUB_TOP) / 2:.1f}), 손잡이 10 N 은 높이 {Z_HAND:.1f}. "
-                      "손잡이를 앞으로 당기는 10 N 은 굴대 고리를 거쳐 굴대 꼬치를 바로 당기기도 해요(10 N, 한계 아래)"))
+                      "손잡이를 앞으로 당기는 10 N 은 플라이휠, 빗장 꼬치, 굴대 관의 홈, 받침판을 차례로 거쳐 이 꼬치 넷이 나눠 받아요. 굴대 꼬치만 따로 앞으로 당기는 부품은 없어요"))
+    fr, d1, d2, d3, bg = wheel_hold()
+    bf, btip, bring = bar_loads()
+    mv_a, sl_a = lever_slack()
+    rows.append(K.row("플라이휠이 앞으로 안 빠짐: 지레·연결봉이 없어도 모양이 막음(입체를 움직여 봄), 당기는 힘은 빔 끝 고리에 안 감", fr <= TOL_V and min(d1, d2, d3) > 0.3 and bg >= 0.2 and mv_a * 1.1 < sl_a and HAND <= PEG_PULL / 1.1,
+                      f"플라이휠은 앞으로 {DISC_FWD:.2f} mm 만 놀고(그때 겹침 {fr:.4f}) 더 가면 빗장 꼬치에 {d1:.1f}, 빗장은 굴대 관의 위가 좁은 홈에 앞으로 {d2:.1f}, 옆으로 {d3:.1f} 세제곱 mm 넘게 걸림(12자세). "
+                      f"플라이휠이 기울고 빗장이 0.8 mm 치우쳐도 빗장 끝과 크랭크 돋을 사이 {bg:.2f} mm. 손 10 N 이 가장 나쁘게 걸려 바퀴가 기울 때 빗장이 받는 힘 {bf:.0f} N(마찰이 아니라 모양으로 받음. 구멍을 좁혀 고리로 막으면 고리가 {bring:.0f} N 을 받아 꼬치 마찰 {PEG_PULL / 1.1:.1f} N 을 넘음). "
+                      f"크랭크 핀 자리는 앞으로 {mv_a:.2f} mm 까지만 가고, 지레와 연결봉을 거쳐 빔 끝 고리에 닿으려면 {sl_a:.2f} mm 가야 해서 그 고리와 마개 꼬치는 안 당겨짐. 손잡이 꼬치만 잡아당기는 힘은 10 N(한계 {PEG_PULL / 1.1:.1f})"))
     # 10 손가락
     fd, fw, ftip = finger_scan()
     rows.append(K.row(f"손가락: 손잡이 끝(지름 {FING_D:g}·길이 {FING_L:g})이 다른 것과 {FING_NEED:.1f} mm 이상(12 × 1.1), 꼬치 끝 {TIP:g} 이내", fd >= FING_NEED and ftip <= TIP,
@@ -1276,14 +1424,14 @@ def check():
     rows.append(K.row("조립 순서대로 곧게 끼우고 귀를 돌릴 때 걸리는 데 없음", worst <= TOL_V,
                       " → ".join(f"{nm}{'' if v <= TOL_V else f'({v:.3f} {at})'}" for nm, v, at in ap) + f": 겹침 최대 {worst:.4f} 세제곱 mm(1 mm 씩 내리고, 귀는 20칸으로 나눠 돌림)"))
     # 14 꼬치·고리
-    tips = dict(손잡이=HB0 + SK_HAN, 굴대=SK_BACK + SK_O, 안내=SK_BACK + SK_GD, 받침=SK_BACK + SK_AN, 마개=EB0 + SK_CAP)
+    tips = dict(손잡이=HB0 + SK_HAN, 관속=SK_BACK + SK_O, 안내=SK_BACK + SK_GD, 받침=SK_BACK + SK_AN, 마개=EB0 + SK_CAP)
     n_rings = len([k for k in all_solids(kin(0.0)) if "고리" in k])
     ok14 = (max(tips.values()) <= TIP and n_rings == RINGS[2] and all(s_["len"] % 5 == 0 and s_["len"] >= 15 for s_ in SKEWERS)
-            and tips["굴대"] >= RING_O + 2.0 + 0.5 and tips["마개"] >= RING_E + 2.0 + 0.5 and tips["굴대"] <= Z_L[0] - 1.0
+            and tips["관속"] <= BAR_Z - K.SKEWER_D / 2 - 0.1 and tips["관속"] >= Z_BASE + 6.0 and HEAD_TOP <= Z_L[0] - 1.0 and tips["마개"] >= RING_E + 2.0 + 0.5
             and tips["안내"] <= S1 and tips["안내"] >= S0 + 6.0 and all(s_["len"] for s_ in SKEWERS if s_["at"]) and abs(-K.BOARD_T - SK_BACK - 2.0) < 1e-9)
     rows.append(K.row("꼬치 길이 5 mm 단위·15 이상, 뒤판에 꽂는 꼬치는 뒤로 2 mm, 끝은 뒤판 앞 60 이내, 고리 수", ok14,
                       f"{CUT_TXT}; 꼬치 앞끝: " + ", ".join(f"{k} {v:.1f}" for k, v in tips.items())
-                      + f". 굴대 꼬치는 고리({RING_O:.1f}~{RING_O + 2:.1f}) 위로 나오고 지레 뒷면 {Z_L[0]:g} 아래, 안내 꼬치는 받침대 판({S0:g}~{S1:g}) 안에서 끝남. 얇은 고리 {n_rings}개"))
+                      + f". 관 속 꼬치는 빗장({BAR_Z - K.SKEWER_D / 2:.1f}~{BAR_Z + K.SKEWER_D / 2:.1f}) 뒤에서 끝나고 굴대 관 윗면 {HEAD_TOP:g} 은 지레 뒷면 {Z_L[0]:g} 아래, 안내 꼬치는 받침대 판({S0:g}~{S1:g}) 안에서 끝남. 얇은 고리 {n_rings}개"))
     # 15 출력
     msgs, ok15 = [], True
     for p in PARTS:
@@ -1307,7 +1455,7 @@ def check():
     # 17 수
     n_sk = sum(s_["count"] for s_ in SKEWERS)
     rows.append(K.row("부품·꼬치·고리 수(검토 목표: 부품 5~6, 꼬치 6~7, 고리 3 이하)", len(PARTS) <= 6 and n_sk <= 7 and RINGS[2] <= 3,
-                      f"출력 {len(PARTS)}개, 꼬치 {n_sk}개, 얇은 고리 {RINGS[2]}개. 고리를 더 못 줄이는 까닭: 굴대 O 는 한 바퀴 다 돌아 귀를 쓸 수 없고, "
+                      f"출력 {len(PARTS)}개, 꼬치 {n_sk}개, 얇은 고리 {RINGS[2]}개. 플라이휠은 한 바퀴 다 돌아 귀를 쓸 수 없어 빗장 꼬치로 막고, "
                       "두 고리(크랭크 핀 A·빔 끝 E)는 받침대·지레·연결봉 한 덩이를 끼울 때 함께 닫히는 마디라 귀를 돌릴 수 없어요"))
     return rows
 
@@ -1352,7 +1500,7 @@ def draw_assembly():
         f.skewer_end(*K.hole(h_), h_, dy=-3.0)
     f.printed(front_proj(d["받침대"]), 0.9)
     f.printed(front_proj(d["플라이휠"]), 0.9)
-    f.path(front_proj(d["굴대 고리"], "ringO"), *RGC, 0.8, 0.95)
+    f.path(front_proj(d["빗장 꼬치"], "bar"), *SKC, 0.8)
     # 빔 끝 자리(맨 위·맨 아래)
     s = sweep()
     for tt in (max(s, key=lambda q: q["E"][1]), min(s, key=lambda q: q["E"][1])):
@@ -1368,7 +1516,7 @@ def draw_assembly():
     A, B, M, E = t["A"], t["B"], t["M"], t["E"]
     f.label(A[0], A[1], -112, 120, "손잡이 꼬치(크랭크 핀 속)", "start")
     f.label(O[0] - 30, O[1] + 28, -112, 136, "플라이휠(바퀴살 넷)", "start")
-    f.label(O[0], O[1] - 9, -112, 24, "굴대 꼬치·고리(받침판 관 속)", "start")
+    f.label(O[0], O[1] - 9, -112, 24, "굴대 관과 빗장 꼬치", "start")
     f.label((A[0] + B[0]) / 2 + 14, (A[1] + B[1]) / 2 + 2, -6, 100, "지레(긴 판)", "start")
     f.label(M[0], M[1] - 2, -20, 30, "지레 가운데 핀(귀)", "start")
     f.label((M[0] + E[0]) / 2, (M[1] + E[1]) / 2, -6, 120, "연결봉", "start")
@@ -1390,12 +1538,12 @@ def draw_assembly():
     f.path(side_proj(d["받침판"]), "#fde3c4", "#b45309", 0.9, 0.95)
     for k in ("받침대", "플라이휠", "빔", "지레", "연결봉"):
         f.printed(side_proj(d[k]), 0.85)
-    for k in ("굴대 꼬치", "안내 꼬치 1", "안내 꼬치 2", "받침 꼬치", "손잡이 꼬치", "마개 꼬치"):
+    for k in ("굴대 꼬치", "안내 꼬치 1", "안내 꼬치 2", "받침 꼬치", "빗장 꼬치", "손잡이 꼬치", "마개 꼬치"):
         f.path(side_proj(d[k]), *SKC, 0.8)
-    for k in ("굴대 고리", "손잡이 고리", "빔 끝 고리"):
+    for k in ("손잡이 고리", "빔 끝 고리"):
         f.path(side_proj(d[k]), *RGC, 0.8, 0.95)
     K.notes(f, 680, [f"● 손잡이를 돌리면 지레 한 끝이 받침대를 안내 꼬치 위에서 가로로 {_KS['stroke']:.0f} mm 오가게 하고, 가운데 핀이 연결봉을 거쳐 빔을 위아래로 {AMP:.1f}도씩 흔들어요.",
-                     "● 뒤에서 앞으로: 받침판, 플라이휠·받침대, 지레·빔, 연결봉. 고리는 셋(굴대, 손잡이, 빔 끝)이고 나머지 핀은 귀로 잡혀요."], x=20)
+                     "● 뒤에서 앞으로: 받침판, 플라이휠·받침대, 지레·빔, 연결봉. 플라이휠은 빗장 꼬치가, 손잡이와 빔 끝은 고리가, 나머지 핀은 귀가 잡아요."], x=20)
     return f.save(f"{NO:03d}-assembly.svg", f"{NO:03d} {NAME} 조립 그림")
 
 
@@ -1419,7 +1567,7 @@ def draw_parts():
         for i, tx in enumerate(lines):
             g.text(cx, cy + hh * S + 40 + 14 * i, tx, "s", "middle", px=True)
 
-    put(base_make(), 230, 230, "받침판(굴대 관·빔 굴대 한 몸)", [f"굴대 관 지름 {2 * TUBE_R:g}, 빔 굴대 지름 {2 * SHAFT_P:g}(끝에 귀)", "꼬치 구멍 넷"])
+    put(base_make(), 230, 230, "받침판(굴대 관·빔 굴대 한 몸)", [f"굴대 관 지름 {2 * TUBE_R:g}, 빔 굴대 지름 {2 * SHAFT_P:g}(끝에 귀)", "관 끝에 빗장 꼬치 홈, 꼬치 구멍 넷"])
     put(wheel_make(), 610, 200, "플라이휠(뒷면이 아래)", [f"지름 {2 * R_W:g}, 크랭크 핀 지름 {2 * PIN_A:g}(축에서 {CR:g})", "핀 속에 손잡이 꼬치 구멍"])
     put(slider_make(), 930, 200, "받침대(핀이 위로)", [f"긴 홈 둘(폭 {K.TURN_D:g}), 핀 지름 {2 * PIN_B:g}과 귀"])
     put(lever_make(), 330, 530, "지레", [f"구멍 사이 {LV:g}, 가운데 핀(지름 {2 * PIN_M:g}, 귀)은 크랭크 쪽에서 {LM:g}", "크랭크 쪽 돋을 속에 고리 받침 층"])
@@ -1439,7 +1587,7 @@ def draw_steps():
     t = kin(PHI_ASM)
     mv, st = movers(t), statics()
     P2 = front_proj
-    base, wh, rgo = P2(st["받침판"], "base"), P2(mv["플라이휠"]), P2(st["굴대 고리"], "ringO")
+    base, wh, bar = P2(st["받침판"], "base"), P2(mv["플라이휠"]), P2(st["빗장 꼬치"], "bar")
     sl, lv, rd, bm = P2(mv["받침대"]), P2(mv["지레"]), P2(mv["연결봉"]), P2(mv["빔"])
     bm_key = P2(_place(beam_local(), P_KEY - P_NOTCH, *P))
     hdl, rga, cap, rge = P2(mv["손잡이 꼬치"]), P2(mv["손잡이 고리"]), P2(mv["마개 꼬치"]), P2(mv["빔 끝 고리"])
@@ -1449,17 +1597,15 @@ def draw_steps():
     steps = [
         dict(cap=T[0]),
         dict(cap=T[1], new=[base], sk=sks),
-        dict(cap=T[2], new=[wh, rgo], old=old1, sk_old=sks,
-             stack=[("뒤판", 6.0, "board"), ("받침판", Z_BASE, "old"), ("틈", W0 - Z_BASE, "gap"), ("플라이휠", HUB_TOP - W0, "new"), ("틈", 0.2, "gap"), ("고리", 2.0, "ring")],
-             stack_title="굴대 꼬치 옆모습(왼쪽 뒤판, 오른쪽 앞)"),
-        dict(cap=T[3], new=[bm_key, bm], old=old1 + [wh, rgo], sk_old=sks, spin=[(P[0], P[1], 26, 90, 175)]),
-        dict(cap=T[4], new=[lv, rd], old=old1 + [wh, rgo, bm], sk_old=sks),
-        dict(cap=T[5], new=[sl], old=old1 + [wh, rgo, bm, lv, rd], sk_old=sks),
-        dict(cap=T[6], new=[hdl, rga], old=old1 + [wh, rgo, bm, sl, lv, rd], sk_old=sks,
+        dict(cap=T[2], new=[wh, bar], old=old1, sk_old=sks),
+        dict(cap=T[3], new=[bm_key, bm], old=old1 + [wh, bar], sk_old=sks, spin=[(P[0], P[1], 26, 90, 175)]),
+        dict(cap=T[4], new=[lv, rd], old=old1 + [wh, bar, bm], sk_old=sks),
+        dict(cap=T[5], new=[sl], old=old1 + [wh, bar, bm, lv, rd], sk_old=sks),
+        dict(cap=T[6], new=[hdl, rga], old=old1 + [wh, bar, bm, sl, lv, rd], sk_old=sks,
              stack=[("크랭크 핀", Z_L[1] - HB0, "old"), ("지레 돋을", A_TOP - Z_L[1] + 0.2, "old"), ("고리", 2.0, "ring"), ("손잡이", HB0 + SK_HAN - RING_A - 2.0, "gap")],
              stack_title="손잡이 꼬치 옆모습(왼쪽 뒤, 오른쪽 앞)"),
-        dict(cap=T[7], new=[cap, rge], old=old1 + [wh, rgo, bm, sl, lv, rd, hdl, rga], sk_old=sks),
-        dict(cap=T[8], old=old1 + [wh, rgo, bm, sl, lv, rd, hdl, rga, cap, rge], sk_old=sks, spin=[(O[0], O[1], CR + 22, 20, 120)]),
+        dict(cap=T[7], new=[cap, rge], old=old1 + [wh, bar, bm, sl, lv, rd, hdl, rga], sk_old=sks),
+        dict(cap=T[8], old=old1 + [wh, bar, bm, sl, lv, rd, hdl, rga, cap, rge], sk_old=sks, spin=[(O[0], O[1], CR + 22, 20, 120)]),
     ]
     return K.step_sheet(f"{NO:03d}-steps.svg", f"{NO:03d} {NAME} — 만드는 순서", steps, cols=STEP_COLS, rows=STEP_ROWS, per_row=3, pw=330,
                         note=["주황 빗금 = 이번에 하는 것, 회색 = 이미 끼운 부품, 갈색 점 = 이번에 꽂는 꼬치(파란 글자 = 구멍 이름). 모두 앞에서 본 모습이에요.",
@@ -1484,7 +1630,7 @@ def steps3d():
                                  dict(kind="skewer", len=SK_O, at=H_O, solid=st["굴대 꼬치"])]
                  + [dict(kind="skewer", len=SK_GD, at=h, solid=st[f"안내 꼬치 {i + 1}"]) for i, h in enumerate(H_GUIDE)]
                  + [dict(kind="skewer", len=SK_AN, at=H_ANCHOR, solid=st["받침 꼬치"])]),
-            dict(text=T[2], add=[dict(kind="print", file="145-wheel.stl", solid=mv["플라이휠"]), dict(kind="ring", t=2, solid=st["굴대 고리"])]),
+            dict(text=T[2], add=[dict(kind="print", file="145-wheel.stl", solid=mv["플라이휠"]), dict(kind="skewer", len=SK_BAR, at="빗장", solid=st["빗장 꼬치"])]),
             dict(text=T[3], add=[dict(kind="print", file="145-beam.stl", solid=mv["빔"])]),
             dict(text=T[4], add=[dict(kind="print", file="145-lever.stl", solid=mv["지레"]), dict(kind="print", file="145-rod.stl", solid=mv["연결봉"])]),
             dict(text=T[5], add=[dict(kind="print", file="145-slider.stl", solid=mv["받침대"])]),
