@@ -1,0 +1,103 @@
+{
+ "no": 164,
+ "steps": [
+  {
+   "img": "steps/164/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 40 mm 1개, 35 mm 1개, 15 mm 5개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/164/step-02.webp",
+   "text": "받침을 뒤판 앞에 대요. 레일(블록이 미끄러지는 길)이 아래로 오게 해요. 15 mm 꼬치 5개를 받침 구멍을 지나 G15·N15·N3·F3·L8 구멍에 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요. M12 구멍은 아직 비워 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(위 핀과 귀, 레일 둘, 모루 한 몸)",
+     "n": 1,
+     "icon": "steps/164/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/164/step-03.webp",
+   "text": "책상에서 해요. 압축 봉에는 큰 구멍과 작은 구멍이 있어요. 봉은 큰 구멍 가까이가 더 굵어요. 작은 구멍을 누름 블록의 핀에 끼워요. 봉이 블록의 골 사이로 나가게 놓아요. 입체 그림은 다음 단계까지 마친 모습이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "압축 봉(가운데 위쪽이 굵은 막대)",
+     "n": 1,
+     "icon": "steps/164/part-strut.webp"
+    },
+    {
+     "kind": "print",
+     "label": "누름 블록(핀 한 몸)",
+     "n": 1,
+     "icon": "steps/164/part-ram.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/164/step-04.webp",
+   "text": "무대를 뒤로 눕혀요. 누름 블록과 봉을 함께 쥐고, 봉이 받침 쪽을 보게 해요. 레일 위쪽 끝에서 아래로 밀어 넣어요. 봉의 위쪽을 왼쪽으로 조금 기울이면 위 핀을 비켜 가요. 블록 윗면이 레일 위끝보다 8 mm쯤 아래로 내려가면 멈춰요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/164/step-05.webp",
+   "text": "위 핀 끝에는 귀(작은 혀) 두 개가 있어요. 지레의 큰 구멍에는 열쇠 홈(귀가 지나는 좁은 홈)이 있어요. 지레의 긴 팔이 오른쪽 아래로 가파르게 내려가게 들어요. 홈을 귀에 맞춰요. 무릎 핀은 봉의 큰 구멍에 맞춰요. 안 맞으면 블록을 조금씩 움직여요. 지레를 끝까지 눌러 끼운 다음, 긴 팔을 수평까지 올려요. 이제 귀에 걸려 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "무릎 지레(긴 팔과 무릎 핀 한 몸)",
+     "n": 1,
+     "icon": "steps/164/part-lever.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/164/step-06.webp",
+   "text": "35 mm 꼬치를 지레의 활 모양 홈으로 넣어 M12 구멍에 꽂아요. 뒤판 뒤로 2 mm 나오게 밀어요. 이 꼬치는 팔이 너무 올라가거나 내려가지 않게 막아요. 지레가 열쇠 홈 자리로 돌아가지 못하게 하는 일도 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/164/step-07.webp",
+   "text": "40 mm 꼬치를 팔 끝 구멍에 끝까지 밀어 넣어요. 이 꼬치가 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/164/step-08.webp",
+   "text": "무대를 다시 세워요. 손잡이를 두 손가락으로 쥐고 천천히 올렸다 내려요. 올리면 블록이 먼저 모루에 내려앉아요. 핀마다 틈이 있어서 팔은 12도쯤 더 돌고 나서야 꾹 눌러요. 내리면 블록이 3 mm쯤 들려요. 손 힘이 몇 배로 커져서 부품에 걸려요. 온 힘으로 밀지 않아요. 블록 밑, 지레와 봉 둘레, 봉과 레일 위끝 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
