@@ -1,0 +1,116 @@
+{
+ "no": 182,
+ "steps": [
+  {
+   "img": "steps/182/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 15 mm 1개, 40 mm 2개, 45 mm 1개예요. 자른 끝은 사포로 다듬어요. 두께 2 mm 멈춤 고리(꼬치에 끼워 부품이 빠지지 않게 막는 고리)도 3개 준비해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/182/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 40 mm 꼬치 2개를 K11과 K5 구멍에, 45 mm 꼬치 1개를 K8 구멍에 꽂아요. 꼬치는 모두 받침판을 지나가요. 뒤판 뒤로 2 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(기둥과 밸브 상자가 한 몸)",
+     "n": 1,
+     "icon": "steps/182/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 2,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/182/step-03.webp",
+   "text": "피스톤 막대를 받침판의 두 레일(막대를 붙잡는 긴 턱) 사이에 위에서 아래로 밀어 넣어요. 네모난 턱 둘은 오른쪽에, 둥근 손잡이는 앞에 오게 해요. 막대의 긴 홈으로 G8 구멍이 보이면 15 mm 꼬치 1개를 꽂아요. 뒤판 뒤로 2 mm 나오게 해요. 막대가 스르르 움직이는지 보고 맨 아래로 내려 두어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피스톤 막대(턱 둘과 손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/182/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/182/step-04.webp",
+   "text": "아래 손잡이를 K5 꼬치에, 위 손잡이를 K11 꼬치에 끼워요. 두 손잡이의 긴 막대는 왼쪽을 보고, 핀은 앞을 봐요. 위 손잡이는 끝을 위 턱 밑에 넣으며 끼워서 왼쪽이 아래로 기울어요. 멈춤 고리를 하나씩 끼우고 종이 세 장쯤 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 손잡이(추와 핀이 한 몸)",
+     "n": 1,
+     "icon": "steps/182/part-lower.webp"
+    },
+    {
+     "kind": "print",
+     "label": "위 손잡이(뒷추와 핀이 한 몸)",
+     "n": 1,
+     "icon": "steps/182/part-upper.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/182/step-05.webp",
+   "text": "막대는 맨 아래에 그대로 둬요. 걸쇠를 K8 꼬치에 끼워요. 걸쇠 꼬리의 굽은 홈에 받침판의 기둥이 들어가게 해요. 손잡이의 핀은 저마다 갈고리의 두 갈래 사이에 넣어요. 멈춤 고리를 끼우고 종이 세 장쯤 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "걸쇠(갈고리 둘과 꼬리)",
+     "n": 1,
+     "icon": "steps/182/part-catch.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/182/step-06.webp",
+   "text": "막대의 둥근 손잡이를 쥐고 천천히 끝까지 올려요. 아래 턱이 아래 손잡이를 들면 걸쇠가 돌고, 위 손잡이가 툭 떨어져요. 이제 막대를 조금 내려 보세요. 아래 손잡이는 6도쯤 내려오다가 걸쇠의 턱에 앉아 멈춰요. 입체 그림은 막대를 올리기 바로 전의 모습이에요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/182/step-07.webp",
+   "text": "막대를 끝까지 내려요. 29 mm쯤은 아무 일도 없어요. 그다음 위 턱이 위 손잡이를 누르고, 아래 손잡이가 툭 떨어져요. 1초에 두 번보다 빠르게 오르내리지는 않아요. 움직이는 동안 손잡이와 막대 사이에 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
