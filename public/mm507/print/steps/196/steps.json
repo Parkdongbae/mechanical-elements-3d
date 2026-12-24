@@ -1,0 +1,123 @@
+{
+ "no": 196,
+ "steps": [
+  {
+   "img": "steps/196/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 35 mm 7개, 25 mm 1개, 15 mm 2개예요. 자른 끝은 사포로 다듬어요. 뒤판은 책상에 눕혀 놓아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/196/step-02.webp",
+   "text": "팔을 뒤판 위에 놓아요. 둥근 판이 왼쪽에, 핀과 통이 앞을 보게 해요. 통은 뒤판의 R8 구멍 위에 오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "팔(바퀴를 다는 핀과 둥근 판, 통 한 몸)",
+     "n": 1,
+     "icon": "steps/196/part-arm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/196/step-03.webp",
+   "text": "바퀴를 팔 위에 얹어요. 바퀴의 구멍을 팔 끝의 핀에 끼워요. 이가 앞을 보고, 바퀴의 긴 쪽이 오른쪽을 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바퀴(땅콩 모양 톱니바퀴, 테에 안내 홈)",
+     "n": 1,
+     "icon": "steps/196/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/196/step-04.webp",
+   "text": "15 mm 꼬치 1개를 팔 끝 핀의 옆구멍에 질러 넣어요. 핀 양쪽으로 똑같이 나오게 해요. 이 꼬치가 바퀴를 막아서 바퀴가 앞으로 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/196/step-05.webp",
+   "text": "책상에서 피니언 뒤 구멍에 15 mm 꼬치 1개를 끝까지 밀어 넣어요. 톱니 뒤로 2.4 mm 남아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피니언(작은 톱니바퀴와 굴대 한 몸)",
+     "n": 1,
+     "icon": "steps/196/part-pinion.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/196/step-06.webp",
+   "text": "피니언을 바퀴 아래쪽에 내려놓아요. 피니언의 꼬치 끝을 안내 홈에 넣고, 두 톱니바퀴의 이를 맞물려요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/196/step-07.webp",
+   "text": "앞틀을 덮어요. 앞틀의 축은 팔의 통으로, 피니언의 굴대는 앞틀의 둥근 구멍으로 들어가요. 35 mm 꼬치 7개를 A1, B1, I1, U1, R8, U12, U14 구멍에 꽂아요. 꼬치가 뒤판 뒤로 2 mm 나오게 밀어요. 앞은 앞틀과 같아져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞틀(팔의 축과 발 한 몸)",
+     "n": 1,
+     "icon": "steps/196/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 7,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/196/step-08.webp",
+   "text": "크랭크를 굴대 앞끝에 끼워요. 굴대의 납작한 두 면을 구멍에 맞춰요. 25 mm 꼬치 1개를 크랭크의 옆구멍에 질러 넣어요. 이 꼬치가 굴대의 파인 자리에 걸려서 크랭크가 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크(손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/196/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/196/step-09.webp",
+   "text": "뒤판을 세워요. 손잡이를 두 손가락으로 쥐고 천천히 돌려요. 두 바퀴 반을 돌리면 바퀴가 한 바퀴 돌아요. 팔 끝은 40 mm 쯤 오르내려요. 이와 이 사이에 틈이 있어서 손잡이는 3도쯤 헛돌아요. 바퀴가 도는 동안 바퀴와 팔을 손으로 붙잡지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
