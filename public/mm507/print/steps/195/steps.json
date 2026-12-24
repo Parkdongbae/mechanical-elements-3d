@@ -1,0 +1,118 @@
+{
+ "no": 195,
+ "steps": [
+  {
+   "img": "steps/195/step-01.webp",
+   "text": "꼬치를 잘라요. 25 mm 3개, 15 mm 5개. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/195/step-02.webp",
+   "text": "받침을 뒤판 앞면에 대요. 굵은 기둥 둘은 위아래로, 두꺼운 벽은 왼쪽에 와요. 15 mm 꼬치 4개를 앞에서 K14·K3·F10·F7 구멍에 꽂아요. 꼬치 앞 끝이 받침 판과 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판, 휠 기둥 둘, 웜을 받치는 팔과 벽, 막대 길, 휠 울타리 한 몸)",
+     "n": 1,
+     "icon": "steps/195/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/195/step-03.webp",
+   "text": "휠 두 개를 작은 이가 난 롤러가 뒤로 가게 하여, 울타리 안의 위아래 기둥에 하나씩 끼워요. 손으로 돌려 보아 가볍게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "웜 휠과 롤러(한 몸, 똑같은 것 2개)",
+     "n": 2,
+     "icon": "steps/195/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/195/step-04.webp",
+   "text": "위아래 기둥 끝의 옆 구멍에 25 mm 꼬치를 하나씩 가로질러 꽂아, 양쪽으로 똑같이 나오게 해요. 이제 휠이 앞으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/195/step-05.webp",
+   "text": "웜을 왼쪽에서 벽의 큰 구멍으로 넣어요. 두 휠에 닿으면 나사를 박듯 천천히 돌려 넣어요. 왼쪽에서 보아 시계 반대 방향이에요. 웜의 가는 끝이 오른쪽 팔 밖으로 나올 때까지 돌려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "웜(굵은 굴대와 둥근 손잡이판 한 몸)",
+     "n": 1,
+     "icon": "steps/195/part-worm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/195/step-06.webp",
+   "text": "웜 오른쪽 끝의 구멍이 앞을 보게 웜을 조금 돌려요. 앞에서 15 mm 꼬치를 꽂아 양쪽으로 똑같이 나오게 해요. 이제 웜이 왼쪽으로 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/195/step-07.webp",
+   "text": "둥근 손잡이판의 구멍에 25 mm 꼬치를 끝까지 꽂아요. 이것이 손잡이예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/195/step-08.webp",
+   "text": "막대 앞면에 길게 솟은 등마루가 있어요. 거기에 1 cm 마다 펜으로 줄을 그어요. 등마루가 앞을 보고 뒤의 긴 홈이 구멍 바닥의 턱에 끼게 하여, 홈이 뚫린 끝부터 오른쪽 팔 뒤쪽의 구멍에 넣어요. 롤러에 닿을 때까지 밀어요. 막대를 살짝 밀면서 손잡이를 왼쪽에서 보아 시계 반대 방향으로 돌리면 롤러가 막대를 끌어들여요. 막대가 왼쪽 벽에 닿으면 손잡이가 더 안 돌아요. 억지로 돌리지 말고 멈춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "이송 막대(위아래에 작은 이가 난 막대)",
+     "n": 1,
+     "icon": "steps/195/part-bar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/195/step-09.webp",
+   "text": "이번에는 왼쪽에서 보아 시계 방향으로 돌려요. 처음 45도쯤은 이 사이 틈 때문에 헛돌아요. 그다음부터 손잡이 한 바퀴마다 막대가 오른쪽으로 7 mm 쯤 가요. 펜으로 그은 줄로 재어 봐요. 손잡이를 열 바퀴 가까이 돌리면 막대가 롤러에서 벗어나요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
