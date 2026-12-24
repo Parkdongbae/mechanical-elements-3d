@@ -1,0 +1,103 @@
+{
+ "no": 215,
+ "steps": [
+  {
+   "img": "steps/215/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 45 mm 1개, 35 mm 1개, 15 mm 2개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/215/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 굵은 통 둘이 앞을 보고, 둥근 우물(얕게 파인 곳)이 왼쪽에 오게 해요. 통은 굴대(부품이 끼워져 도는 기둥)예요. 15 mm 꼬치 2개를 받침판 구멍을 지나 L12·L4 구멍에 꽂아요. 뒤판 뒤로 2 mm 나오게 밀면 앞 끝이 받침판 속에 살짝 숨어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(굴대 통 둘과 둥근 우물이 있는 판)",
+     "n": 1,
+     "icon": "steps/215/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/215/step-03.webp",
+   "text": "손잡이 원판을 왼쪽 통에 끼워요. 핀은 오른쪽에, 손잡이는 왼쪽에 오게 해요. 큰 원판이 우물 속에 쏙 들어가 받침판과 나란해져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 원판(큰 원판에 잠금 원판, 핀, 손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/215/part-driver.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/215/step-04.webp",
+   "text": "별 바퀴를 오른쪽 통에 끼워요. 넓은 홈이 열린 쪽이 뒤판을 보게 해요. 구멍이 칸막이로 나뉜 쪽이 볼록한 옆면이에요. 그쪽이 오른쪽 위를 보게 하고, 왼쪽 홈에 핀이 들어가게 맞춰 앞에서 곧게 밀어요. 잘 안 들어가면 손잡이를 조금씩 움직여 핀이 바로 오른쪽을 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "별 바퀴(뒤에 홈이 여섯, 앞에 오목한 옆면이 다섯인 바퀴)",
+     "n": 1,
+     "icon": "steps/215/part-star.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/215/step-05.webp",
+   "text": "빗장(문빗장처럼 가로질러 막는 막대) 하나를 오른쪽에서 오른쪽 통 끝의 홈에 밀어 넣어요. 35 mm 꼬치를 빗장 구멍과 O8 구멍에 꽂아요. 남은 꼬치로 눌러서 뒤판 뒤로 2 mm 나오게 해요. 이제 별 바퀴가 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "빗장(문빗장처럼 가로질러 막는 작은 막대)",
+     "n": 1,
+     "icon": "steps/215/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/215/step-06.webp",
+   "text": "나머지 빗장을 오른쪽에서 왼쪽 통 끝의 홈에 밀어 넣어요. 45 mm 꼬치를 빗장 구멍과 G8 구멍에 꽂고, 똑같이 뒤판 뒤로 2 mm 나오게 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "빗장(문빗장처럼 가로질러 막는 작은 막대)",
+     "n": 1,
+     "icon": "steps/215/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/215/step-07.webp",
+   "text": "손잡이를 쥐고 천천히 돌려요. 한 바퀴에 별 바퀴가 한 칸씩 움직여요. 시계 반대 방향으로 세 바퀴쯤 돌면 볼록한 옆면이 걸려서 멈춰요. 억지로 더 밀지 말고 반대로 돌려요. 반대쪽 끝까지 다섯 바퀴예요. 부품 사이에 틈이 넉넉해서 돌리는 쪽을 바꾸면 손잡이가 3도쯤 헛돌아요. 별 바퀴는 서 있을 때도 3도쯤 흔들리고, 핀이 드나들 때는 6도까지 흔들려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
