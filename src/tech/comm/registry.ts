@@ -8,7 +8,7 @@ import type { HallEntry } from '../../musk/registry';
 import { miniBongsu, miniComputer, miniRadio, miniSatellite, miniTelegraph, miniTelephone } from './minis';
 
 export const COMM_HALLS: HallEntry[] = [
-  { id: 'signal', name: '신호와 글의 관', short: '신호와 글', color: 0xd9823a, color2: 0xf3e6c4, blurb: '불과 말, 금속 활자와 완목 신호탑 — 전기를 쓰기 전의 소식', mini: (c) => miniBongsu(c), stations: 0, load: () => import('./halls/signal') },
+  { id: 'signal', name: '신호와 글의 관', short: '신호와 글', color: 0xd9823a, color2: 0xf3e6c4, blurb: '불과 말, 금속 활자와 완목 신호탑 — 전기를 쓰기 전의 소식', mini: (c) => miniBongsu(c), stations: 13, load: () => import('./halls/signal') },
   { id: 'telegraph', name: '전신관', short: '전신', color: 0xc9a24a, color2: 0xf3e6c4, blurb: '전건을 눌러 모스 부호를 보내고 바다 밑 케이블을 따라가요', mini: (c) => miniTelegraph(c), stations: 16, load: () => import('./halls/telegraph') },
   { id: 'phone', name: '전화관', short: '전화', color: 0xb8653a, color2: 0xf0d2b0, blurb: '목소리가 전류가 되는 길과 교환대로 사람을 잇는 일', mini: (c) => miniTelephone(c), stations: 12, load: () => import('./halls/phone') },
   { id: 'radio', name: '전파관', short: '전파', color: 0xe0903a, color2: 0xffd9a0, blurb: '선 없이 보내는 소리와 그림', mini: (c) => miniRadio(c), stations: 15, load: () => import('./halls/radio') },
