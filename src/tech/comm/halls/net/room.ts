@@ -100,14 +100,12 @@ function ceiling(c: Ctx): (t: number) => void {
   mergeStatic(ceil);
   collapseStatics(ceil);
   if (!c.bright) {
-    const add = (col: number, k: number, x: number, z: number): void => {
-      const p = new THREE.PointLight(col, k, 0, 1.4);
-      p.position.set(x, H - 1.8, z);
-      c.kit.root.add(p);
-    };
-    add(BITS_LAMP, Math.round(240 * 0.3), -18, 0);
-    add(GRID_LAMP, Math.round(260 * 0.3), 0, 0);
-    add(WEB_LAMP, Math.round(280 * 0.3), 18, 0);
+    // 어두운 방 채움 빛: 점광원은 반들거리는 바닥에 흰 점(반사)으로 비쳐 보여서, 반사점을 만들지 않는 반구 빛 하나로 바꿈
+    const fill = new THREE.HemisphereLight(GRID_LAMP, 0x0a120d, 0.9);
+    fill.position.set(0, H, 0);
+    c.kit.root.add(fill);
+    void BITS_LAMP;
+    void WEB_LAMP;
   }
   return () => {};
 }

@@ -414,7 +414,11 @@ export class Board {
     this.tex = new THREE.CanvasTexture(cv);
     this.tex.colorSpace = THREE.SRGBColorSpace;
     this.tex.anisotropy = 8;
-    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: this.tex, emissive: 0xffffff, emissiveMap: this.tex, emissiveIntensity: glow, roughness: 0.6 }));
+    // 밝은 방: 조명을 받는 판은 크림 바탕이 바래 선이 옅어진다 → 빛을 받지 않는 판(그린 색 그대로)
+    const mat = Board.bright
+      ? new THREE.MeshBasicMaterial({ map: this.tex, toneMapped: false })
+      : new THREE.MeshStandardMaterial({ map: this.tex, emissive: 0xffffff, emissiveMap: this.tex, emissiveIntensity: glow, roughness: 0.6 });
+    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
     this.redraw();
   }
   redraw(): void {

@@ -264,7 +264,7 @@ export function buildSubmarine(c: Ctx, tags: TagBag): Part {
   const exp = new Exp({
     title: S.title,
     line: S.line,
-    desc: [...S.desc, S.move, `${TEXT.ui.also} — ${S.also}`],
+    desc: [...S.desc, `${S.bookLen} (${S.bookNote.replace(/\.$/, '')})`, S.move, `${TEXT.ui.also} — ${S.also}`],
     get view() {
       return panelView(px, PH + 0.85, pz, SLOT.yaw, 4.4, 0.45, 0.12);
     },

@@ -474,6 +474,11 @@
   overscroll-behavior: contain;
 }
 
+/* 창 안의 칸은 줄어들지 않는다(글이 길어지면 창이 스크롤된다 — 칸이 눌려 아래 칸과 겹치지 않게) */
+.mk-exp-body > * {
+  flex-shrink: 0;
+}
+
 .mk-exp-text p {
   margin: 0 0 6px;
   font-size: 15px;

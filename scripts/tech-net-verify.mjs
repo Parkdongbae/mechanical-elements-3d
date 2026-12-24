@@ -10,6 +10,8 @@ import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
 const [prog = 'dump', size = '1280x800', env = 'bright'] = process.argv.slice(2);
+// HALL=<관 id> 로 다른 관에서도 같은 명령을 쓴다(기본 net). 그림 이름 앞머리는 <관>v-
+const HALL = process.env.HALL ?? 'net';
 const [W, H] = size.split('x').map(Number);
 const BASE = `http://localhost:${process.env.PORT ?? 5282}/`;
 mkdirSync('shots/tech', { recursive: true });
@@ -37,21 +39,21 @@ await page.addInitScript((t) => {
   localStorage.setItem('mech3d-settings-v1', JSON.stringify(s));
   localStorage.setItem('musk-theme-v1', t);
 }, env === 'dark' ? 'dark' : 'bright');
-await page.goto(BASE + '#/tech/comm/net', { waitUntil: 'load', timeout: 120000 });
-await page.waitForFunction(() => window.__museum && window.__museum.state().ready && window.__museum.state().hall === 'net' && !document.querySelector('.mk-fade.is-on'), null, { timeout: 90000 });
+await page.goto(BASE + '#/tech/comm/' + HALL, { waitUntil: 'load', timeout: 120000 });
+await page.waitForFunction((h) => window.__museum && window.__museum.state().ready && window.__museum.state().hall === h && !document.querySelector('.mk-fade.is-on'), HALL, { timeout: 90000 });
 await page.waitForTimeout(800);
 const tag = `${W}x${H}-${env}`;
 const wait = (ms) => page.waitForTimeout(ms);
 const statusText = () =>
   page.evaluate(() =>
-    [...document.querySelectorAll('.mk-exp [role=status], .mk-exp .net-status')]
+    [...document.querySelectorAll('.mk-exp [role=status], .mk-exp .net-status, .mk-exp .tg-res, .mk-exp .mk-exp-status')]
       .map((e) => e.textContent.trim())
       .filter(Boolean)
       .join(' / ')
   );
 const shot = async (name) => {
   const info = await page.evaluate(() => window.__museum.info());
-  const file = `shots/tech/netv-${name}-${tag}.png`;
+  const file = `shots/tech/${HALL}v-${name}-${tag}.png`;
   await page.screenshot({ path: file });
   console.log('shot', file, 'calls', info?.calls, '|', (await statusText()).slice(0, 220));
 };
@@ -81,6 +83,36 @@ try {
       const [t, n] = nth(arg);
       await page.locator(t).nth(n).click({ timeout: 8000 });
       await wait(350);
+    } else if (op === 'xclick') {
+      // 글이 꼭 같은 단추(앞뒤 빈칸 무시)
+      const [t, n] = nth(arg);
+      const esc = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const loc = page.locator('.mk-exp button:visible').filter({ hasText: new RegExp('^\\s*' + esc + '\\s*$') }).nth(n);
+      await loc.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+      await wait(250);
+      const bb = await loc.boundingBox();
+      await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2);
+      await wait(400);
+    } else if (op === 'eval') {
+      console.log('EVAL', JSON.stringify(await page.evaluate(arg)));
+    } else if (op === 'mclick') {
+      // 선택자 n번째를 창 안에서 보이게 굴린 뒤 그 가운데를 실제 마우스로 누른다
+      const [t, n] = nth(arg);
+      const r = await page.evaluate(([q, k]) => {
+        const e = document.querySelectorAll(q)[k];
+        if (!e) return null;
+        e.scrollIntoView({ block: 'center' });
+        const b = e.getBoundingClientRect();
+        return [b.left + b.width / 2, b.top + b.height / 2];
+      }, [t, n]);
+      if (!r) throw new Error('없음 ' + arg);
+      await wait(250);
+      const r2 = await page.evaluate(([q, k]) => {
+        const b = document.querySelectorAll(q)[k].getBoundingClientRect();
+        return [b.left + b.width / 2, b.top + b.height / 2];
+      }, [t, n]);
+      await page.mouse.click(r2[0], r2[1]);
+      await wait(300);
     } else if (op === 'seg') {
       await page.locator('.mk-exp-seg button', { hasText: arg }).first().click();
       await wait(500);

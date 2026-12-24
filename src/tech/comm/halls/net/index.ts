@@ -1,4 +1,4 @@
-// 통신기술 박물관 — 컴퓨터·인터넷관(net). 방 52×24×7, 가운데 [0,0]. 로비 문은 서쪽 벽 가운데, 이동 통신·위성관 문은 동쪽 벽 가운데.
+// 통신기술 박물관 — 컴퓨터·인터넷관(net). 방 52×24×7, 가운데 [0,0]. 전파관 문은 서쪽 벽 가운데, 이동 통신·위성관 문은 동쪽 벽 가운데.
 // 구역(서 → 동): 첫째 「0과 1」 bits/(x −26~−10) → 「1946」 띠 → 둘째 「그물을 잇다」 grid/ + ★ 패킷 길 찾기 quest/(x −10~10)
 //               → 「1982」 띠 → 셋째 「인터넷이 퍼지다」 web/(x 10~26, 퀴즈 포함). 꼴은 zone.ts, 글은 data.ts, 공통 도우미는 common.ts.
 // 주인(이 파일·room.ts·grid/·quest/)이 먼저 짓고 합친 뒤, 다른 작업자 구역(bits/·web/)을 짓고 그 정적 묶음을 따로 합친다.
@@ -14,6 +14,7 @@ import type { Zone } from './zone';
 import { ROOM_W, ROOM_D, ROOM_H, SPAWN, SPAWN_YAW } from './zone';
 import { TEXT } from './data';
 import { makeCtx, NET_COLOR, NET_COLOR2 } from './common';
+import { buildEraProps } from './props';
 import { buildRoom } from './room';
 import { buildGrid } from './grid';
 import { buildQuest } from './quest';
@@ -58,7 +59,7 @@ export default function createHall(): Hall {
         reflect: 0.32,
         tile: 1.2,
         doors: [
-          { to: 'lobby', label: TEXT.doorLobby, kicker: TEXT.doorLobbyKicker, wall: 'w', offset: 0 },
+          { to: 'radio', label: TEXT.doorPrev, kicker: TEXT.doorPrevKicker, wall: 'w', offset: 0, color: 0x6a5ad0 },
           { to: 'mobile', label: TEXT.doorNext, kicker: TEXT.doorNextKicker, wall: 'e', offset: 0, color: 0x4f9ad8 }
         ]
       });
@@ -73,6 +74,11 @@ export default function createHall(): Hall {
       // ── 주인 구역: 방 + 둘째 구역(★ 패킷 길 찾기 포함) ──
       const c = makeCtx(kit, 'net:statics');
       zones.push(safe(() => buildRoom(c), 'room'), safe(() => buildGrid(c), 'grid'), safe(() => buildQuest(c), 'quest'));
+      try {
+        buildEraProps(c); // 빈자리: 서버 선반·케이블 다발·옛 단말기 책상
+      } catch (e) {
+        console.error('[인터넷관] 소품을 짓지 못했어요', e);
+      }
       mergeStatic(c.statics);
       collapseStatics(c.statics);
       mergeKitPanels(kit.root, 'net:panels');

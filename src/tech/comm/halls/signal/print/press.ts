@@ -6,6 +6,7 @@ import { type Ctx, type TagBag, Board, B_COLOR, Demo, addNote, addStation, cream
 import { TEXT } from '../data';
 import { SLOTS } from '../zone';
 import { TX } from './text';
+import { testHook } from '../fire/play';
 import { PExp, statusTop, type Part, box, btnRow, cyl, easelAt, loc, mergePieces, mesh, panelView, stand } from './util';
 import { FONT } from '../../../../../musk/kit/text';
 import { sfx } from '../../../../../musk/kit/audio';
@@ -763,6 +764,27 @@ export function buildPress(c: Ctx, tags: TagBag): Part {
   };
   showIdle();
   addStation(c, { id: S.id, title: S.title, pos: [px, pz], exp, reach: 3.2, bubbleY: 2.3, verb: undefined });
+  // 검증 훅: 시범과 같은 순서로 판을 짜고 먹을 바른 뒤, 문지르기를 반쯤에서 멈추고 떼어 본다(「문지르기 덜 함」 실패)
+  testHook(S.id, {
+    rubShort: () => {
+      if (!ui) return;
+      fullReset();
+      const w = S.words[0]!;
+      const a = findPiece(w[0]!);
+      const b = findPiece(w[1]!);
+      demo.start([
+        { at: 0.2, run: () => (stt.sel = 1) },
+        { at: 0.3, run: () => place(a) },
+        { at: 0.6, run: () => place(b) },
+        { at: 0.9, run: () => fix() },
+        { at: 1.0, run: () => (stt.ink = 'good') },
+        { at: 1.1, run: () => doInk() },
+        { at: 3.2, run: () => paperOn() },
+        { at: 4.4, run: () => (stt.rubbing = true) },
+        { at: 5.5, run: () => ((stt.rubbing = false), peel()) }
+      ]);
+    }
+  });
   return {
     stations: 1,
     update() {}

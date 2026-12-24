@@ -27,7 +27,9 @@ export class ProgressStore {
   /** halls: 관 id 와 「한 번도 안 열었을 때 쓰는」 전시대 수(홈 카드 분모) */
   constructor(
     readonly key: string,
-    private halls: () => { id: string; stations: number }[]
+    private halls: () => { id: string; stations: number }[],
+    /** 기술 박물관: 로비를 합계에서 빼고, 관 분모는 관 목록의 전시대 수(기록이 비었거나 옛 기록이면 목록 값)로 센다 */
+    private opts: { hallsOnly?: boolean } = {}
   ) {}
 
   private empty(): MuskProgress {
@@ -122,8 +124,10 @@ export class ProgressStore {
     for (const h of halls) {
       const st = this.hallStats(h.id);
       seen += st.seen;
-      total += p.stations[h.id] ? st.total : h.stations;
+      if (this.opts.hallsOnly) total += st.total > 0 ? Math.max(st.total, h.stations) : h.stations;
+      else total += p.stations[h.id] ? st.total : h.stations;
     }
+    if (this.opts.hallsOnly) return { seen: Math.min(seen, total), total, badges: p.badges.filter((b) => halls.some((h) => h.id === b)).length };
     // 로비 전시(연표 조형물 등)도 본 전시에 넣는다 — 한 번도 안 들어갔으면 1개로 센다
     const lb = this.hallStats('lobby');
     seen += lb.seen;

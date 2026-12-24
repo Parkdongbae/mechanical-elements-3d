@@ -1,5 +1,6 @@
 // telegraph-morse-code 「점과 줄로 글자를 보내요(모스 부호)」 — 글자를 고르면 점·줄 블록이 시간 막대로 늘어서고(전시대 위 3D 블록 + 조작 칸 막대),
 // 소리(딸깍)와 불빛으로 재생. 도전(같은 글자 수 두 낱말 견주기), 과제(E 와 같은 길이의 글자 찾기), 시범.
+// 더 해 보기(cipher.ts): 한글 약속표로 낱말 풀기 — 「부호도 약속이에요」.
 
 import * as THREE from 'three';
 import type { Ctx } from '../common';
@@ -10,6 +11,7 @@ import { sixCard } from '../../../../shared/sixCard';
 import { noteEl } from '../../../../shared/note';
 import { ensureCss, el, letterPad, codeTable, drawBar, resultLine, clickDown, clickUp } from './ui';
 import { emissive } from '../../../../../musk/kit/mats';
+import { cipherBlock } from './cipher';
 
 const T = B.code;
 const MAX_BLOCKS = 120;
@@ -191,6 +193,7 @@ export function buildMorseCode(c: Ctx, pos: [number, number]): { update(dt: numb
       });
       p.body.appendChild(tk);
       p.body.appendChild(noteEl('exp'));
+      cipherBlock(p.body);
       refresh();
     },
     exit: () => {

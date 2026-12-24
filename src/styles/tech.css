@@ -528,6 +528,80 @@ a.tech-card:hover .gate-row-t > strong {
   text-decoration: underline;
 }
 
+/* 안내 로봇 창: 「정보 통신 기술이란」 + 보내기 → 전하기 → 받기 틀 */
+.tm-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(201, 162, 74, 0.1);
+  border: 1px solid rgba(201, 162, 74, 0.45);
+}
+
+.tm-frame-t {
+  font-size: 15px;
+  color: #f0d58a;
+}
+
+.tm-frame p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #e4ddcf;
+}
+
+.tm-frame-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tm-frame-row li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.tm-frame-row li + li::before {
+  content: '→';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #d8b260;
+  font-weight: 900;
+}
+
+.tm-frame-row strong {
+  font-size: 15px;
+  color: #f3e6c4;
+}
+
+.tm-frame-row small {
+  font-size: 11.5px;
+  color: #d8b260;
+}
+
+.tm-frame-row span {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--mk-dim);
+}
+
+.tm-frame p.tm-frame-ex {
+  font-size: 12.5px;
+  color: var(--mk-dim);
+}
+
 /* 견줌 벽 창: 칸마다 걸린 시간 막대(고르지 않은 눈금) */
 .tm-cmp {
   display: flex;
@@ -616,6 +690,41 @@ a.tech-card:hover .gate-row-t > strong {
 .tm-six-tabs button.is-on {
   background: color-mix(in srgb, var(--mk-c) 30%, transparent);
   color: #fff;
+}
+
+/* 탭·접이 이름 앞 번호: 글자와 붙지 않게 작은 동그라미 배지로 */
+.tm-six-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tm-six-tabs button i,
+.tm-six-fold summary i {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tm-six-tabs button.is-on i {
+  background: var(--mk-c);
+  color: #1a140c;
+}
+
+.tm-six-fold summary i {
+  margin-right: 6px;
+  vertical-align: 1px;
 }
 
 .tm-six-pane[hidden] {

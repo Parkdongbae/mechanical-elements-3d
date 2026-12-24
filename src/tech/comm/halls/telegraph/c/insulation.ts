@@ -259,8 +259,7 @@ export function buildInsulation(c: Ctx): { stations: number; update(dt: number, 
     if (rubBad && !gut) showMsg(I.exp.fail, false);
     else if (rubBad && gut) showMsg(`${I.exp.fail} ${I.exp.success}.`, true);
     else if (gut && timeV > 0.6) showMsg(`${I.exp.success}.`, true);
-    else if (rub && !rubBad) showMsg(CT.wait);
-    else showMsg(CT.wait);
+    else showMsg(I.exp.fresh);
   };
 
   const exp = new Exp({
@@ -298,7 +297,7 @@ export function buildInsulation(c: Ctx): { stations: number; update(dt: number, 
         p.choices(CT.level, (i) => {
           level = i;
           layout();
-          wrapSeg.el.hidden = level === 0;
+          wrapSeg.el.style.display = level === 0 ? 'none' : '';
           resetRun();
         }, level);
         const wrapSeg = p.choices([I.exp.rubber, I.exp.gutta], (i) => {
@@ -306,7 +305,8 @@ export function buildInsulation(c: Ctx): { stations: number; update(dt: number, 
           layout();
           resetRun();
         }, pick === 'rubber' ? 0 : 1);
-        wrapSeg.el.hidden = level === 0;
+        // hidden 속성은 고르기 칸의 display 에 덮여 안 먹는다 → style 로 숨김(쉬움에서는 두 재료가 나란히 나와 고를 것이 없다)
+        wrapSeg.el.style.display = level === 0 ? 'none' : '';
         p.slider({
           label: I.exp.time,
           min: 0,
@@ -317,6 +317,11 @@ export function buildInsulation(c: Ctx): { stations: number; update(dt: number, 
           format: (v) => `${v}%`,
           onInput: (v) => {
             timeV = v / 100;
+            // 시간을 바꾸면 앞서 낸 결과 글은 지운다(보내는 중이면 그대로)
+            if (flowT <= 0 && demoT < 0) {
+              sentOnce = false;
+              showMsg(CT.wait);
+            }
           }
         });
         p.button(I.exp.send, () => send(), true);

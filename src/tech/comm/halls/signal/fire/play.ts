@@ -380,6 +380,14 @@ class BeaconPlay implements Experience {
     this.say(B.hint, 'info');
   }
 
+  /** 검증용(개발 훅): 짝의 k번째 소식을 그 소식에 맞는 불의 수로 보낸다 */
+  testSendPair(k: number): void {
+    this.pairPick = k;
+    this.fires = this.pair[k]! + 1;
+    this.render();
+    this.userSend();
+  }
+
   private userSend(): void {
     this.stopDemo();
     this.send(this.lv === 0 ? this.card : this.pair[this.pairPick]!, this.fires);
@@ -566,7 +574,9 @@ export function buildBeaconPlay(c: Ctx, tags: TagBag): Part {
   const [X, Z] = SLOT.pos;
   addStation(c, { id: B.id, title: B.title, pos: [X, Z - 0.6], exp, reach: 3.2, bubbleY: 2.3, verb: B.verb });
   testHook(B.id, {
-    open: () => c.kit.open(B.id)
+    open: () => c.kit.open(B.id),
+    pair0: () => exp.testSendPair(0),
+    pair1: () => exp.testSendPair(1)
   });
   return {
     stations: 1,

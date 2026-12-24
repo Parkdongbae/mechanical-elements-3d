@@ -118,8 +118,8 @@ export function buildModulation(c: Ctx, tags: TagBag): Part {
         g.fillText(T.cols[col]!, x0, 48);
         for (let r = 0; r < 3; r++) {
           const y = rowY[r]!;
-          g.strokeStyle = 'rgba(127,127,127,0.35)';
-          g.lineWidth = 1.5;
+          g.strokeStyle = c.bright ? 'rgba(60,50,40,0.45)' : 'rgba(127,127,127,0.35)';
+          g.lineWidth = 2;
           g.beginPath();
           g.moveTo(x0, y + rowH / 2);
           g.lineTo(x0 + colW, y + rowH / 2);
@@ -136,15 +136,15 @@ export function buildModulation(c: Ctx, tags: TagBag): Part {
             continue;
           }
           const sim = st2.sim;
-          if (r === 0) plot(g, sim.msg, x0, y, colW, rowH, 1.3, c.bright ? '#c2681a' : '#e0903a', 6);
+          if (r === 0) plot(g, sim.msg, x0, y, colW, rowH, 1.3, c.bright ? '#a04c08' : '#e0903a', c.bright ? 9 : 6);
           else if (r === 1) {
             const arr = col === 0 ? sim.am : sim.fm;
-            plot(g, arr, x0, y, colW, rowH, 2.6, c.bright ? '#6a3cb0' : '#b48cf0', 3);
+            plot(g, arr, x0, y, colW, rowH, 2.6, c.bright ? '#4a1f96' : '#b48cf0', c.bright ? 5 : 3);
             // 높이로 싣기에서는 높이(위아래 둘레)를 점선으로 보인다
             if (col === 0) {
               g.setLineDash([8, 8]);
-              g.strokeStyle = 'rgba(224,144,58,0.9)';
-              g.lineWidth = 3;
+              g.strokeStyle = c.bright ? '#b0560a' : 'rgba(224,144,58,0.9)';
+              g.lineWidth = c.bright ? 4 : 3;
               for (const sgn of [1, -1]) {
                 g.beginPath();
                 for (let i = 0; i < NS; i += 2) {
@@ -159,8 +159,8 @@ export function buildModulation(c: Ctx, tags: TagBag): Part {
             }
           } else {
             // 원래 소리(옅게)와 되찾은 소리
-            plot(g, sim.msg, x0, y, colW, rowH, 1.3, 'rgba(224,144,58,0.35)', 6);
-            plot(g, col === 0 ? sim.amRec : sim.fmRec, x0, y, colW, rowH, 1.3, col === 0 ? '#c8302b' : '#1f9a58', 5);
+            plot(g, sim.msg, x0, y, colW, rowH, 1.3, c.bright ? 'rgba(176,86,10,0.4)' : 'rgba(224,144,58,0.35)', 6);
+            plot(g, col === 0 ? sim.amRec : sim.fmRec, x0, y, colW, rowH, 1.3, col === 0 ? '#c8302b' : '#1f9a58', c.bright ? 7 : 5);
           }
         }
         // 지직거림 막대
