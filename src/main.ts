@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import './styles/tokens.css';
 import './styles/app.css';
+import './styles/home.css';
 import './styles/modes.css';
 import './styles/lab-bike.css';
 import './styles/lab-car.css';
@@ -28,7 +29,7 @@ import { isDragMachine, isHuntMachine, type DraggableItem, type Machine, type Ma
 import { MACHINES, MACHINE_GROUPS, getMachineDef } from './data/machines';
 import { getPart, getCategory } from './data/elements';
 import { HUD } from './ui/hud';
-import { HomeScreen } from './ui/home';
+import { HomeScreen, type HomePage } from './ui/home';
 import { ICON } from './ui/icons';
 import type { AppMode } from './modes/types';
 import { Encyclopedia, getSeenCount } from './modes/Encyclopedia';
@@ -76,10 +77,10 @@ const hud = new HUD(
     onSelectPart: handleSelect,
     onHint: showHint,
     onReset: resetMission,
-    onHome: () => navigate(''),
+    onHome: () => navigate('class'),
     onNextMission: () => {
       const next = nextMissionId();
-      navigate(next ? `m/${next}` : '');
+      navigate(next ? `m/${next}` : 'class');
     },
     onSettingsChange: (s) => {
       settings = s;
@@ -614,11 +615,12 @@ function tick(): void {
   requestAnimationFrame(tick);
 }
 
-// ── 화면 전환 (해시 라우팅: #/ 홈, #/m/<id> 미션, #/enc 도감, #/quiz 퀴즈) ──
+// ── 화면 전환 (해시 라우팅: #/ 첫 화면, #/class 수업(미션), #/class/labs 수업(실험실), #/m/<id> 미션, #/enc 도감, #/quiz 퀴즈) ──
 
 type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'lab/rocket' | 'mm' | 'md' | 'musk' | 'chung' | 'lee';
 type Screen = 'home' | 'mission' | ModeId;
 let screen: Screen = 'home';
+let homePage: HomePage = 'home';
 let activeMode: AppMode | null = null;
 const modes: Record<ModeId, { name: string; mode: AppMode }> = {
   enc: { name: '기계요소 도감', mode: new Encyclopedia() },
@@ -644,8 +646,6 @@ const modes: Record<ModeId, { name: string; mode: AppMode }> = {
 };
 
 const home = new HomeScreen({
-  onOpenMission: (id) => navigate(`m/${id}`),
-  onOpenMode: (mode) => navigate(mode),
   onOpenSettings: () => hud.toggleSettings(),
   onToggleTheme: () => {
     settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
@@ -659,8 +659,13 @@ const home = new HomeScreen({
 const modeScreen = document.querySelector<HTMLElement>('#mode-screen')!;
 const modeRoot = document.querySelector<HTMLElement>('#mode-root')!;
 const modeHomeBtn = document.querySelector<HTMLElement>('#mode-home-btn')!;
-modeHomeBtn.innerHTML = ICON.home;
-modeHomeBtn.addEventListener('click', () => navigate(''));
+modeHomeBtn.addEventListener('click', () => navigate(parentOf(screen)));
+
+/** 왼쪽 위 단추로 돌아갈 곳: 도감·퀴즈는 수업, 실험실은 수업의 실험실 탭, 나머지는 첫 화면 */
+function parentOf(s: Screen): string {
+  if (s.startsWith('lab/')) return 'class/labs';
+  return s === 'enc' || s === 'quiz' || s === 'mission' ? 'class' : '';
+}
 
 function navigate(path: string): void {
   const target = `#/${path}`;
@@ -688,7 +693,7 @@ function leaveMode(): void {
 
 function showHome(): void {
   const quiz = getQuizBest();
-  home.show({ progress, seenParts: getSeenCount(), quizBest: quiz.best, quizPlays: quiz.plays, theme: settings.theme });
+  home.show({ progress, seenParts: getSeenCount(), quizBest: quiz.best, quizPlays: quiz.plays, theme: settings.theme }, homePage);
 }
 
 function route(): void {
@@ -717,6 +722,9 @@ function route(): void {
       sim = null;
     }
     document.querySelector<HTMLElement>('#mode-name')!.textContent = modes[modeId].name;
+    const inClass = parentOf(modeId) !== '';
+    modeHomeBtn.innerHTML = inClass ? ICON.back : ICON.home;
+    modeHomeBtn.setAttribute('aria-label', inClass ? '수업으로' : '홈으로');
     modeScreen.classList.remove('hidden');
     activeMode = modes[modeId].mode;
     activeMode.enter({
@@ -727,7 +735,7 @@ function route(): void {
       param: head === 'mm' || head === 'md' || head === 'musk' || head === 'chung' || head === 'lee' ? arg : undefined,
       navigate: (p) => navigate(p),
       toast: (m, kind, duration) => hud.toast(m, kind, duration),
-      goHome: () => navigate(''),
+      goHome: () => navigate(parentOf(modeId)),
       playSound: (kind) => {
         if (!settings.sound) return;
         if (kind === 'ok') playCorrectSound();
@@ -737,6 +745,7 @@ function route(): void {
     return;
   }
   screen = 'home';
+  homePage = head === 'class' ? (arg === 'labs' ? 'class/labs' : 'class') : 'home';
   leaveMission();
   showHome();
 }

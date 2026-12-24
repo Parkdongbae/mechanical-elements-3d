@@ -118,7 +118,7 @@ async function walkTo(p, id, ms = 12000) {
 
 if (homeMode) {
   const p = await open('');
-  await p.waitForSelector('.home-museums', { timeout: 20000 });
+  await p.waitForSelector('.gate-doors', { timeout: 20000 });
   const row = await p.evaluate(() => {
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
     const box = (s) => {
@@ -129,14 +129,14 @@ if (homeMode) {
     const l = r('.home-lee');
     const b = r('.home-musk');
     const md = r('.home-md');
-    const order = [...document.querySelectorAll('.home-museums > .home-mm')].map((e) => e.dataset.mode);
-    const count = document.querySelector('.home-museums-group .home-group-count')?.textContent;
+    const order = [...document.querySelectorAll('.gate-doors > a')].map((e) => e.dataset.mode);
+    const count = document.querySelector('.gate-museum h2')?.textContent;
     // 카드 안 글·그림이 카드 밖으로 넘치는지
-    const over = [...document.querySelectorAll('.home-museums > .home-mm, .home-museums > .home-mm *')].filter((e) => e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX === 'visible' && e.children.length === 0).length;
+    const over = [...document.querySelectorAll('.gate-doors > a, .gate-doors > a *')].filter((e) => e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX === 'visible' && e.children.length === 0).length;
     return { chung: box('.home-chung'), lee: box('.home-lee'), musk: box('.home-musk'), order, count, aboveMd: !!(a && md && a.y < md.y), sameRow: !!(a && l && b && Math.abs(a.y - b.y) < 2 && Math.abs(a.y - l.y) < 2), over };
   });
   console.log('home row', JSON.stringify(row));
-  await p.locator('.home-museums-group').scrollIntoViewIfNeeded();
+  await p.locator('.gate-museum').scrollIntoViewIfNeeded();
   await p.evaluate(() => window.scrollBy(0, -60));
   await p.waitForTimeout(600);
   await shot(p, `home-${tag}`);
