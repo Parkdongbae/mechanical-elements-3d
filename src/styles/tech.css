@@ -1,0 +1,700 @@
+/* 기술 박물관(src/tech/**) — 홈 「기술 박물관」 줄과 박물관 안 창(세 탭 연표·여섯 칸 카드·사진·꼬리표).
+   박물관 HUD·전시 창의 바탕은 musk.css 를 그대로 쓰고, 여기서는 색과 기술 박물관 전용 칸만 정한다. */
+
+/* ───────── 홈: 기술 박물관 줄(기업인 박물관 줄 위, 한 줄 전체) ───────── */
+
+.gate-tech {
+  grid-column: 1 / -1;
+  background: var(--panel-solid);
+  border: 1px solid rgba(201, 162, 74, 0.35);
+}
+
+.gate-tech-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gate-tech-head p {
+  color: var(--text-dim);
+  max-width: 60ch;
+}
+
+.gate-tech-count {
+  flex: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(201, 162, 74, 0.16);
+  color: #8a6a1f;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+:root[data-theme='dark'] .gate-tech-count {
+  color: #e6c67a;
+}
+
+.tech-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tech-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 12px 10px 10px;
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--tc) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc) 35%, transparent);
+  color: inherit;
+  transition: background 0.15s;
+}
+
+a.tech-card:hover {
+  background: color-mix(in srgb, var(--tc) 18%, transparent);
+}
+
+a.tech-card:hover .gate-row-t > strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tech-pic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tc2) 55%, #ffffff);
+  color: color-mix(in srgb, var(--tc) 85%, #000000);
+  overflow: hidden;
+}
+
+:root[data-theme='dark'] .tech-pic {
+  background: color-mix(in srgb, var(--tc) 22%, #15181c);
+  color: color-mix(in srgb, var(--tc) 55%, #ffffff);
+}
+
+.tech-pic svg {
+  width: 92%;
+  height: 92%;
+}
+
+.tech-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tech-card .gate-row-t {
+  min-width: 0;
+  flex: 1;
+}
+
+.tech-card .gate-row-t > span {
+  overflow-wrap: anywhere;
+}
+
+.tech-card.is-soon {
+  opacity: 0.55;
+  cursor: default;
+  filter: saturate(0.4);
+}
+
+.tech-soon {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+@media (max-width: 1080px) {
+  .tech-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .gate-tech-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tech-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ───────── 박물관 HUD 색(data-museum="tech-<분야>") ───────── */
+
+.mk-hud[data-museum='tech-comm'] {
+  --mk-c: #d8b260;
+}
+
+/* ───────── 세 탭 창(연표 / 발명가 / 사진 출처) ───────── */
+
+.mk-exp.tm-tabs-exp {
+  width: min(440px, calc(100% - 24px));
+}
+
+.tm-tabs-win {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tm-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(8, 10, 16, 0.92);
+  border: 1px solid var(--mk-line);
+}
+
+.tm-tabs button {
+  min-height: 38px;
+  border-radius: 10px;
+  color: var(--mk-dim);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tm-tabs button.is-on {
+  background: color-mix(in srgb, var(--tm-c) 28%, transparent);
+  color: #fff;
+}
+
+.tm-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tm-pane[hidden] {
+  display: none;
+}
+
+.tm-how {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mk-dim);
+}
+
+.tm-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tm-filter button {
+  --tm-hc: var(--tm-c);
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tm-hc) 55%, transparent);
+  color: #e8e2d4;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tm-filter button.is-on {
+  background: color-mix(in srgb, var(--tm-hc) 40%, transparent);
+  color: #fff;
+}
+
+.tm-ev {
+  --tm-hc: var(--tm-c);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tm-hc) 12%, rgba(255, 255, 255, 0.03));
+  border: 1px solid color-mix(in srgb, var(--tm-hc) 40%, transparent);
+}
+
+.tm-ev.pop {
+  animation: tm-pop 0.3s var(--ease, ease-out);
+}
+
+@keyframes tm-pop {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+}
+
+.tm-ev header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.tm-ev header strong {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--tm-hc);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-ev header b {
+  font-size: 17px;
+  color: #fff;
+}
+
+.tm-ev-korea {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-weight: 700;
+  color: #f3e6c4;
+}
+
+.tm-ev-korea[hidden] {
+  display: none;
+}
+
+.tm-ev-line {
+  font-size: 14px;
+  font-weight: 600;
+  color: #efe8da;
+}
+
+.tm-ev-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tm-ev-steps li {
+  position: relative;
+  padding: 8px 10px 8px 12px;
+  border-left: 3px solid color-mix(in srgb, var(--tm-hc) 60%, transparent);
+  border-radius: 0 10px 10px 0;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tm-ev-steps li.is-did {
+  border-left-color: var(--tm-hc);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.tm-ev-steps li[hidden] {
+  display: none;
+}
+
+.tm-ev-lab {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--tm-hc);
+}
+
+.tm-ev-steps p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #e4ddcf;
+}
+
+.tm-ev-also,
+.tm-six-also,
+.tm-six-next,
+.tm-inv-also {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  line-height: 1.55;
+  color: #d9d2c2;
+}
+
+.tm-ev-also[hidden] {
+  display: none;
+}
+
+.tm-ev-also b,
+.tm-six-also b,
+.tm-six-next b,
+.tm-inv-also b {
+  font-size: 12px;
+  color: #f3e6c4;
+}
+
+.tm-ev-go {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--tm-hc);
+}
+
+.tm-ev-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.tm-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.tm-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tm-years {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+
+.tm-years button {
+  --tm-hc: var(--tm-c);
+  flex: none;
+  min-height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border-bottom: 3px solid color-mix(in srgb, var(--tm-hc) 70%, transparent);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ddd5c4;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-years button.is-korea {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.tm-years button.is-on {
+  background: color-mix(in srgb, var(--tm-hc) 45%, transparent);
+  color: #fff;
+}
+
+.tm-years button[hidden] {
+  display: none;
+}
+
+.tm-inv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tm-inv-card {
+  --tm-hc: var(--tm-c);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border-left: 3px solid var(--tm-hc);
+  background: rgba(255, 255, 255, 0.05);
+  text-align: left;
+  color: inherit;
+}
+
+.tm-inv-card[hidden] {
+  display: none;
+}
+
+.tm-inv-card.is-on {
+  background: color-mix(in srgb, var(--tm-hc) 20%, transparent);
+}
+
+.tm-inv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+
+.tm-inv-head strong {
+  font-size: 15px;
+  color: #fff;
+}
+
+.tm-inv-head small {
+  font-size: 12px;
+  color: var(--tm-hc);
+  font-weight: 700;
+}
+
+.tm-inv-did {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #e0d9ca;
+}
+
+.tm-inv-hall {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tm-hc);
+}
+
+.tm-lic {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #d9d2c2;
+}
+
+.tm-photo-empty {
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  color: var(--mk-dim);
+  text-align: center;
+}
+
+.tm-ptable {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tm-prow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tm-pcell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 12.5px;
+  color: #e0d9ca;
+  overflow-wrap: anywhere;
+}
+
+.tm-pcell small {
+  font-size: 11px;
+  color: var(--mk-dim);
+}
+
+.tm-pcell.is-title,
+.tm-pcell.is-src {
+  grid-column: 1 / -1;
+}
+
+.tm-pcell.is-title span {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.tm-pcell a {
+  color: #f0d58a;
+  text-decoration: underline;
+}
+
+/* 견줌 벽 창: 칸마다 걸린 시간 막대(고르지 않은 눈금) */
+.tm-cmp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cmp;
+}
+
+.tm-cmp li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  counter-increment: cmp;
+}
+
+.tm-cmp b {
+  font-size: 14px;
+  color: #f3e6c4;
+}
+
+.tm-cmp b::before {
+  content: counter(cmp) '  ';
+  color: #d8b260;
+}
+
+.tm-cmp i {
+  display: block;
+  width: var(--k);
+  height: 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e9d9a8, #b8902f);
+}
+
+.tm-cmp p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #e0d9ca;
+}
+
+/* ───────── 꼬리표(note.ts) ───────── */
+
+.tm-note {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 6px 0 0;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: rgba(216, 178, 96, 0.22);
+  color: #f0d58a;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-style: normal;
+  vertical-align: 1px;
+}
+
+/* ───────── 여섯 칸 카드(sixCard.ts) ───────── */
+
+.tm-six {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tm-six-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.tm-six-tabs button {
+  min-height: 34px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--mk-dim);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tm-six-tabs button.is-on {
+  background: color-mix(in srgb, var(--mk-c) 30%, transparent);
+  color: #fff;
+}
+
+.tm-six-pane[hidden] {
+  display: none;
+}
+
+.tm-six-pane h4 {
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: var(--mk-c);
+}
+
+.tm-six-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tm-six-body p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #e4ddcf;
+}
+
+.tm-six-body p.is-unknown {
+  color: var(--mk-dim);
+  font-style: italic;
+}
+
+.tm-six-fold {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tm-six-fold summary {
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f3e6c4;
+  cursor: pointer;
+}
+
+.tm-six-fold .tm-six-body {
+  padding: 0 12px 10px;
+}
+
+/* ───────── 사진(photo.ts) ───────── */
+
+.tm-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.tm-photo img {
+  width: 100%;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tm-photo figcaption {
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+  color: #e0d9ca;
+}
+
+.tm-photo figcaption small {
+  font-size: 11px;
+  color: var(--mk-dim);
+}
+
+@media (max-width: 760px) {
+  .mk-exp.tm-tabs-exp {
+    width: auto;
+    max-height: 62%;
+  }
+  .tm-ev header strong {
+    font-size: 24px;
+  }
+}

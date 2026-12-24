@@ -21,6 +21,7 @@ import './styles/lab-rocket.css';
 import './styles/mm507.css';
 import './styles/modern100.css';
 import './styles/musk.css';
+import './styles/tech.css';
 import { SceneManager, DEFAULT_VIEW } from './scene/SceneSetup';
 import { buildPart, normalizePart, disposeObject } from './models/factory';
 import { ThumbnailFactory } from './models/thumbnails';
@@ -53,6 +54,7 @@ import { Museum } from './musk/Museum';
 import { MUSK_DEF } from './musk/def';
 import { CHUNG_DEF } from './chung/def';
 import { LEE_DEF } from './lee/def';
+import { TECH_DEFS } from './tech/defs';
 import { reloadForNewVersion } from './musk/kit/staleReload';
 import { loadProgress, saveProgress, clearMachineProgress, clearAllProgress, allMachinesCompleted, type ProgressData } from './state/progress';
 import { guessQuality, loadSettings, saveSettings, type AppSettings } from './state/settings';
@@ -617,7 +619,7 @@ function tick(): void {
 
 // ── 화면 전환 (해시 라우팅: #/ 첫 화면, #/class 수업(미션), #/class/labs 수업(실험실), #/m/<id> 미션, #/enc 도감, #/quiz 퀴즈) ──
 
-type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'lab/rocket' | 'mm' | 'md' | 'musk' | 'chung' | 'lee';
+type ModeId = 'enc' | 'quiz' | 'lab/bike' | 'lab/car' | 'lab/power' | 'lab/wind' | 'lab/cycle' | 'lab/engines' | 'lab/steam' | 'lab/pump' | 'lab/link' | 'lab/mill' | 'lab/clock' | 'lab/auto' | 'lab/rocket' | 'mm' | 'md' | 'musk' | 'chung' | 'lee' | `tech/${string}`;
 type Screen = 'home' | 'mission' | ModeId;
 let screen: Screen = 'home';
 let homePage: HomePage = 'home';
@@ -644,6 +646,8 @@ const modes: Record<ModeId, { name: string; mode: AppMode }> = {
   chung: { name: '정주영 박물관', mode: new Museum(CHUNG_DEF) },
   lee: { name: '이병철·이건희 박물관', mode: new Museum(LEE_DEF) }
 };
+// 기술 박물관(#/tech/<분야>, #/tech/<분야>/<관>): src/tech/defs.ts 에 등록된 분야만
+for (const [key, def] of Object.entries(TECH_DEFS)) if (def) modes[`tech/${key}`] = { name: def.title, mode: new Museum(def) };
 
 const home = new HomeScreen({
   onOpenSettings: () => hud.toggleSettings(),
@@ -698,7 +702,7 @@ function showHome(): void {
 
 function route(): void {
   const path = location.hash.replace(/^#\/?/, '');
-  const [head, arg] = path.split('/');
+  const [head, arg, sub] = path.split('/');
   leaveMode();
 
   if (head === 'm' && arg && MACHINES.some((m) => m.id === arg)) {
@@ -710,7 +714,7 @@ function route(): void {
     switchMachine(arg);
     return;
   }
-  const modeId = (head === 'lab' ? `lab/${arg ?? ''}` : head) as ModeId;
+  const modeId = (head === 'lab' || head === 'tech' ? `${head}/${arg ?? ''}` : head) as ModeId;
   if (modeId in modes) {
     screen = modeId;
     leaveMission();
@@ -721,18 +725,18 @@ function route(): void {
       current = null;
       sim = null;
     }
-    document.querySelector<HTMLElement>('#mode-name')!.textContent = modes[modeId].name;
+    document.querySelector<HTMLElement>('#mode-name')!.textContent = modes[modeId]!.name;
     const inClass = parentOf(modeId) !== '';
     modeHomeBtn.innerHTML = inClass ? ICON.back : ICON.home;
     modeHomeBtn.setAttribute('aria-label', inClass ? '수업으로' : '홈으로');
     modeScreen.classList.remove('hidden');
-    activeMode = modes[modeId].mode;
+    activeMode = modes[modeId]!.mode;
     activeMode.enter({
       sceneMgr,
       thumbs,
       root: modeRoot,
       settings,
-      param: head === 'mm' || head === 'md' || head === 'musk' || head === 'chung' || head === 'lee' ? arg : undefined,
+      param: head === 'mm' || head === 'md' || head === 'musk' || head === 'chung' || head === 'lee' ? arg : head === 'tech' ? sub : undefined,
       navigate: (p) => navigate(p),
       toast: (m, kind, duration) => hud.toast(m, kind, duration),
       goHome: () => navigate(parentOf(modeId)),

@@ -19,6 +19,8 @@ export interface PlaceholderText {
   soon: string;
   /** 로비 문 위 글(기본 「로비」) */
   lobby?: string;
+  /** 로비 문 위 작은 윗글(기본 'LOBBY' — 한글만 쓰는 박물관은 바꾼다) */
+  lobbyKicker?: string;
 }
 
 export function placeholderHall(entry: HallEntry, text: PlaceholderText): Hall {
@@ -37,7 +39,7 @@ export function placeholderHall(entry: HallEntry, text: PlaceholderText): Hall {
         height: 6.5,
         color: entry.color,
         color2: entry.color2,
-        doors: [{ to: 'lobby', label: text.lobby ?? '로비', kicker: 'LOBBY', wall: 's', offset: 0, color: 0xbfd6ff }]
+        doors: [{ to: 'lobby', label: text.lobby ?? '로비', kicker: text.lobbyKicker ?? 'LOBBY', wall: 's', offset: 0, color: 0xbfd6ff }]
       });
       mini = entry.mini ? entry.mini(entry.color) : miniFor(entry.icon ?? 'car', entry.color);
       mini.object.scale.multiplyScalar(entry.icon === 'rocket' ? 1.5 : 1.8);
