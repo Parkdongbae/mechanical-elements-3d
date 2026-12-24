@@ -1,0 +1,116 @@
+{
+ "no": 220,
+ "steps": [
+  {
+   "img": "steps/220/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 35 mm 4개, 25 mm 1개, 15 mm 3개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/220/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 기둥이 앞을 보고 굵은 눈금이 오른쪽으로 가게 해요. 15 mm 꼬치 2개를 받침판을 지나 H15·H3 구멍에 꽂아요. 뒤판 뒤로 2 mm 나오게 밀어요. 앞으로 3 mm쯤 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(짧은 기둥이 선 판)",
+     "n": 1,
+     "icon": "steps/220/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/220/step-03.webp",
+   "text": "홈 크랭크를 받침판 기둥에 끼워요. 둥근 구멍 둘레가 비스듬히 깎인 면이 뒤로 가게 해요. 손을 놓으면 긴 홈이 저절로 아래로 늘어져요. 뻑뻑하면 구멍 안을 사포로 다듬어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 크랭크(긴 홈이 뚫린 판)",
+     "n": 1,
+     "icon": "steps/220/part-link.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/220/step-04.webp",
+   "text": "핀 크랭크의 넓은 판에 있는 구멍에 핀의 긴 쪽을 뒤에서 넣어요. 굴대(가운데에서 도는 굵은 기둥)가 나온 쪽이 앞이에요. 핀의 납작한 옆이 굴대 쪽을 보게 하고, 테가 판 속으로 들어갈 때까지 눌러요. 뒤로 튀어나온 핀 끝을 홈 크랭크의 홈에 넣어요. 핀이 굴대보다 오른쪽 아래로 가요. 그대로 손으로 잡고 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "핀 크랭크(굵은 굴대가 선 판)",
+     "n": 1,
+     "icon": "steps/220/part-crank.webp"
+    },
+    {
+     "kind": "print",
+     "label": "핀(가운데에 테가 있는 짧은 기둥)",
+     "n": 1,
+     "icon": "steps/220/part-pin.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/220/step-05.webp",
+   "text": "앞틀의 큰 구멍을 굴대에 끼우고, 발 네 개를 받침판에 대요. 35 mm 꼬치 4개를 발의 구멍을 지나 E14·R15·E4·R3 구멍에 꽂아요. 남은 꼬치로 눌러서 뒤판 뒤로 2 mm 나오게 해요. 이제 핀 크랭크를 놓아도 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞틀(좁은 창이 많이 뚫린 덮개)",
+     "n": 1,
+     "icon": "steps/220/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 4,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/220/step-06.webp",
+   "text": "앞으로 나온 팔각 굴대에 손잡이 팔을 끼워요. 손잡이가 핀과 반대쪽에 오게 해요. 가운데 통의 옆 구멍에 25 mm 꼬치 1개를 넣고, 남은 꼬치로 눌러 끝까지 밀어요. 이제 통 앞면의 작은 구멍에 15 mm 꼬치 1개를 꽂아요. 이 꼬치가 빗장이 되어 가로 꼬치가 도로 못 나와요. 그래서 손잡이 팔도 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 팔(굵은 손잡이가 선 판)",
+     "n": 1,
+     "icon": "steps/220/part-arm.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/220/step-07.webp",
+   "text": "손잡이를 쥐고 천천히 돌려요. 앞틀의 창으로 핀이 홈 속을 오가는 것을 봐요. 손잡이가 왼쪽을 지날 때 홈 크랭크가 가장 빠르고, 오른쪽을 지날 때 가장 느려요. 손잡이를 30도씩 돌리면 홈 크랭크 끝이 눈금을 하나씩 지나요. 홈이 핀보다 넓어서 돌리는 쪽을 바꾸면 손잡이가 5도까지 헛돌아요. 손잡이를 붙잡고 있어도 홈 크랭크는 이쪽저쪽으로 6도까지 흔들려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
