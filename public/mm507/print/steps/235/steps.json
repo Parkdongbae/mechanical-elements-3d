@@ -1,0 +1,123 @@
+{
+ "no": 235,
+ "steps": [
+  {
+   "img": "steps/235/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 25 mm 2개, 20 mm 3개, 15 mm 11개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/235/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 기둥들이 앞을 봐야 해요. 가장 굵은 기둥이 오른쪽에 와요. 15 mm 꼬치 11개를 B8, D11, F4, H3, H13, J2, L13, N3, N12, O7, P10 구멍에 하나씩 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(기둥 일곱과 팔 멈춤 턱이 한 몸)",
+     "n": 1,
+     "icon": "steps/235/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 11,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/235/step-03.webp",
+   "text": "뒤판을 책상에 눕혀요. 멈춤 폴을 별 바퀴 기둥 바로 위의 가는 기둥에 끼워요. 동그란 홈이 앞을 봐야 해요. 그 왼쪽의 짧은 기둥에는 아무것도 안 끼워요. 불룩한 몸은 왼쪽에, 좁은 코는 아래에 와요. 별 바퀴는 왼쪽 가운데 기둥에 끼워요. 동그란 홈 세 개가 앞을 봐야 해요. 멈춤 폴의 코를 두 이 사이에 넣어요. 바퀴를 시계 방향으로 멈출 때까지 살살 돌려요. 코가 이뿌리의 턱에 걸리면 맞아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "멈춤 폴",
+     "n": 1,
+     "icon": "steps/235/part-click.webp"
+    },
+    {
+     "kind": "print",
+     "label": "별 바퀴(이 6개)",
+     "n": 1,
+     "icon": "steps/235/part-star.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/235/step-04.webp",
+   "text": "태핏을 별 바퀴 오른쪽에 눕혀요. 굵은 핀이 앞을 보고, 좁은 코가 바퀴의 이 사이로 가게 놓아요. 아직 기둥에 끼우지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "태핏(굵은 핀이 한 몸)",
+     "n": 1,
+     "icon": "steps/235/part-tappet.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/235/step-05.webp",
+   "text": "앞판을 기둥들에 끼워 끝까지 눌러요. 태핏의 코가 앞판 뒤로 들어가요. 25 mm 꼬치 하나를 별 바퀴 기둥의 옆 구멍에 밀어 넣어요. 20 mm 꼬치 3개를 나머지 세 기둥의 옆 구멍에 하나씩 밀어 넣어요. 모두 양쪽으로 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞판(긴 창이 뚫린 덮개)",
+     "n": 1,
+     "icon": "steps/235/part-cover.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 3,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/235/step-06.webp",
+   "text": "팔을 손잡이가 앞으로 오게 들어요. 큰 구멍은 오른쪽 굵은 기둥에, 손잡이 뒤쪽 구멍은 태핏의 굵은 핀에 맞춰요. 받침판의 턱은 팔 오른쪽 끝의 굽은 홈에, 태핏의 턱은 손잡이 둘레의 굽은 홈에 들어가요. 맞으면 끝까지 내려가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "태핏 팔(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/235/part-arm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/235/step-07.webp",
+   "text": "남은 25 mm 꼬치를 굵은 기둥의 옆 구멍에 오른쪽에서 밀어 넣어요. 양쪽으로 똑같이 나오게 해요. 팔과 태핏이 못 빠져요. 뒤판을 다시 세워요. 태핏을 위로 살짝 접었다 놓아 보세요. 제 무게로 펴지면 잘 된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/235/step-08.webp",
+   "text": "손잡이를 두 손가락으로 쥐고 맨 아래까지 내려요. 이제 멈출 때까지 천천히 올려요. 바퀴가 이 하나만큼 돌아요. 다시 맨 아래까지 내리면 태핏만 접히며 이를 타고 넘어요. 바퀴는 태핏에 끌려 조금 되돌아가다가 멈춤 폴에 걸려 멈춰요. 올리기 시작하면 처음 14~18 mm쯤은 손잡이가 헛가요. 태핏의 코가 이에 닿으러 가는 거리예요. 1초에 두 번보다 빠르게 흔들지 않아요. 바퀴와 태핏 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
