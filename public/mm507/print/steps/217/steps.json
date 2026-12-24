@@ -1,0 +1,117 @@
+{
+ "no": 217,
+ "steps": [
+  {
+   "img": "steps/217/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 35 mm 1개, 30 mm 4개, 20 mm 2개, 15 mm 1개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/217/step-02.webp",
+   "text": "35 mm 꼬치 1개를 뒤판 K8 구멍에 앞에서 꽂아요. 뒤로 종이 스무 장 두께쯤 나오게 해요. 캠을 하트 홈이 앞을 보게 꼬치에 끝까지 끼워요. 캠의 구멍은 앞이 막혀 있어서 꼬치 끝에 걸려 멈춰요. 캠과 뒤판 사이는 종이 열여덟 장 두께쯤 떠요. 캠이 가볍게 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "하트 홈 캠(굴대 한 몸)",
+     "n": 1,
+     "icon": "steps/217/part-cam.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/217/step-03.webp",
+   "text": "책상에서 지레를 준비해요. 15 mm 꼬치 1개를 지레의 납작한 뒷면에서 구멍 끝까지 밀어 넣어요. 이것이 하트 홈에 들어갈 핀이에요. 지레의 반대쪽 끝에는 귀(옆으로 나온 작은 혀)가 달린 기둥이 있어요. 걸쇠의 구멍을 귀에 맞춰 끼우고, 걸쇠 이가 지레의 굵은 구멍 바깥쪽으로 가게 돌려요. 그림은 뒤판에 끼운 뒤의 자리에 그렸어요. 책상에서 미리 끼워 두면 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "지레",
+     "n": 1,
+     "icon": "steps/217/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "걸쇠",
+     "n": 1,
+     "icon": "steps/217/part-catch.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/217/step-04.webp",
+   "text": "앞 받침을 납작한 면이 아래로 가게 책상에 놓아요. 20 mm 꼬치 1개를 굵은 통 가운데 구멍에 책상에 닿을 때까지 밀어 넣어요. 홈 바퀴를 눈금이 아래로 가게 굵은 통에 끼워요. 그다음 지레의 가운데 구멍을 굵은 통 속 꼬치에 끼워요. 걸쇠 이가 홈 바퀴의 홈 하나에 들어가게 맞추면서 끝까지 내려요. 이제 걸쇠는 지레의 귀에서 빠질 수 없어요. 그림은 뒤판에 끼운 뒤의 자리에 그렸어요. 책상에서 미리 끼워 두면 돼요. 앞 받침은 안이 가려지지 않게 다음 그림에서 그렸어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 바퀴",
+     "n": 1,
+     "icon": "steps/217/part-wheel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/217/step-05.webp",
+   "text": "손으로 지레를 받치고 묶음 전체를 뒤집어 캠 앞에 대요. 캠의 굴대가 앞 받침 가운데 구멍을 지나고, 지레 핀이 하트 홈에 들어가야 해요. 핀이 홈에 안 들어가면 캠을 천천히 돌려 맞춰요. 30 mm 꼬치 4개를 발 구멍을 지나 B8·B12·T6·T10 구멍에 꽂아요. 뒤로 종이 스무 장 두께쯤 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 받침(발과 굵은 통 한 몸)",
+     "n": 1,
+     "icon": "steps/217/part-plate.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 4,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/217/step-06.webp",
+   "text": "손잡이 팔의 육각 구멍을 캠 굴대의 육각 끝에 끼워요. 팔 옆의 구멍과 굴대의 파인 데가 한 줄로 맞아야 해요. 안 맞으면 팔을 빼서 한 모씩 돌려 끼워요. 20 mm 꼬치 1개를 옆 구멍에 끝까지 질러요. 양옆으로 조금씩 나오면 돼요. 이제 캠과 손잡이가 빠지지 않아요. 손잡이를 시계 방향으로 천천히 돌려요. 한 바퀴 돌 때마다 홈 바퀴가 두 칸 가고 한 칸 되돌아와요. 눈금을 보며 세어 보세요. 걸쇠가 돌기에 들려 옆 홈으로 옮겨 가는 때도 찾아보세요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 팔(손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/217/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  }
+ ]
+}

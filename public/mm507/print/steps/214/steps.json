@@ -1,0 +1,110 @@
+{
+ "no": 214,
+ "steps": [
+  {
+   "img": "steps/214/step-01.webp",
+   "text": "꼬치를 잘라요. 25 mm 1개, 15 mm 11개. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/214/step-02.webp",
+   "text": "받침을 뒤판 앞면에 대요. 둥근 홈이 파인 굵은 기둥이 왼쪽, 끝에 옆 구멍이 있는 기둥이 오른쪽에 와요. 15 mm 꼬치 10개를 D6·D9·E5·E10·J4·J11·Q5·Q10·R6·R9 구멍에 꽂아 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판과 기둥 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/214/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/214/step-03.webp",
+   "text": "손잡이가 달린 왼쪽 바퀴를 왼쪽 기둥에 끝까지 끼워요. 손가락이 왼쪽을, 손잡이가 오른쪽을 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 바퀴(이 12개 기어, 손가락, 손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/214/part-left.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/214/step-04.webp",
+   "text": "왼쪽 바퀴의 가운데 덩이에 옆 구멍이 있어요. 15 mm 꼬치를 위에서 꽂아, 위아래로 튀어나오지 않게 밀어 넣어요. 꼬치가 기둥의 홈에 걸려서 바퀴가 앞으로 빠지지 않아요. 바퀴가 가볍게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/214/step-05.webp",
+   "text": "왼쪽 손가락이 똑바로 왼쪽을 보게 붙잡고, 오른쪽 기어를 오른쪽 기둥에 끝까지 끼워요. 기어 앞의 네모 축이 비뚤지 않고 반듯해야 해요. 비뚤면 빼서 조금 돌려 다시 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른쪽 기어(이 10개, 네모 축 한 몸)",
+     "n": 1,
+     "icon": "steps/214/part-right.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/214/step-06.webp",
+   "text": "두 기어를 그대로 둔 채, 오른쪽 손가락의 네모 구멍을 네모 축에 끝까지 끼워요. 오른쪽 손가락도 똑바로 왼쪽을 보게 해요. 두 손가락이 모두 왼쪽을 보면 맞아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른쪽 손가락(네모 구멍 대롱 한 몸)",
+     "n": 1,
+     "icon": "steps/214/part-finger.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/214/step-07.webp",
+   "text": "오른쪽 기둥 끝의 옆 구멍에 25 mm 꼬치를 오른쪽에서 가로질러 꽂아, 양쪽으로 똑같이 나오게 해요. 이제 오른쪽 기어와 손가락이 빠지지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/214/step-08.webp",
+   "text": "두 손가락이 왼쪽을 보는 자세에서 시작해요. 손잡이를 시계 반대 방향으로 천천히 돌려요. 두 손가락이 서로 비켜 지나가다가, 2.4바퀴쯤에서 두 기어 사이 아래쪽에서 마주쳐 멈춰요. 그림은 돌리기 전의 모습이에요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/214/step-09.webp",
+   "text": "이번에는 시계 방향으로 돌리며 바퀴 수를 세요. 4.8바퀴쯤 돌면 두 기어 사이 위쪽에서 다시 마주쳐 멈춰요. 그림은 돌리기 전의 모습이에요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
