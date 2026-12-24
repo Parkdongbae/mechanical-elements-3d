@@ -1,0 +1,105 @@
+{
+ "no": 238,
+ "steps": [
+  {
+   "img": "steps/238/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 35 mm 2개, 25 mm 2개, 15 mm 12개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/238/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 가늘고 긴 기둥이 왼쪽 위에, 네모난 멈춤 턱이 아래에 와야 해요. 15 mm 꼬치 6개를 E3, K3, Q3, E15, K15, Q15 구멍에 하나씩 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(두 기둥과 멈춤 턱이 한 몸)",
+     "n": 1,
+     "icon": "steps/238/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 6,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/238/step-03.webp",
+   "text": "15 mm 꼬치 6개를 H3, N3, E9, Q9, H15, N15 구멍에도 똑같이 꽂아요. 받침판이 뒤판에 딱 붙어서 흔들리지 않아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 6,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/238/step-04.webp",
+   "text": "팔레트 틀을 손잡이가 앞을 보게 들어요. 가운데 큰 구멍을 굵은 기둥에 끼우고, 진자 막대의 네모 구멍에 멈춤 턱이 들어가게 해요. 끝까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "팔레트 틀(두 팔레트와 진자가 한 몸)",
+     "n": 1,
+     "icon": "steps/238/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/238/step-05.webp",
+   "text": "35 mm 꼬치 2개를 틀 오른쪽 아래의 두 구멍에 하나씩 밀어 넣어요. 왼쪽 위를 보고 비스듬히 끝까지 밀어요. 다 들어가면 아래 꼬치는 3 mm쯤, 위 꼬치는 5 mm쯤 밖에 남아요. 틀을 앞으로 살짝 당겨 보고, 안 빠지면 잘 끼운 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 2,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/238/step-06.webp",
+   "text": "탈진 바퀴를 긴 기둥에 끝까지 끼워요. 이 끝이 팔레트에 걸리면 바퀴를 조금 돌려서 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "탈진 바퀴(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/238/part-star.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/238/step-07.webp",
+   "text": "25 mm 꼬치 2개를 바퀴 손잡이 양옆의 두 구멍에 하나씩 밀어 넣어요. 양쪽으로 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/238/step-08.webp",
+   "text": "왼손으로 바퀴 손잡이를 시계 반대 방향으로 가볍게 밀고 있어요. 이 힘이 시계의 태엽 노릇을 해요. 오른손으로 진자 손잡이를 쥐고 턱에 닿을 때까지 좌우로 천천히 흔들어요. 바퀴가 툭, 툭 돌아요. 진자가 끝으로 갈 때는 바퀴가 조금 뒤로 밀려요. 왼손은 버티지 말고 함께 물러나요. 이 끝과 팔레트 끝이 딱 마주쳐서 진자가 안 움직이면, 바퀴를 살짝 뒤로 돌렸다가 다시 해요. 1초에 두 번보다 빠르게 흔들지 않아요. 바퀴와 팔레트 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

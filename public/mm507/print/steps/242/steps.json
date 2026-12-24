@@ -1,0 +1,110 @@
+{
+ "no": 242,
+ "steps": [
+  {
+   "img": "steps/242/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 25 mm 4개, 20 mm 4개, 15 mm 10개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/242/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 두 기둥이 앞을 보고, 둥근 울이 왼쪽에 와야 해요. 15 mm 꼬치 10개를 A6, A9, A12, C1, J1, J15, R1, S13, S15, T4 구멍에 하나씩 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(두 기둥과 울, 꼬치 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/242/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/242/step-03.webp",
+   "text": "뒤판을 책상에 눕혀요. 바퀴를 손잡이가 앞을 보게 들고 왼쪽 기둥에 끼워요. 20 mm 꼬치 2개를 기둥 끝의 나란한 두 구멍에 하나씩 밀어 넣어요. 양쪽으로 똑같이 나오게 해요. 바퀴가 술술 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "브레이크 바퀴(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/242/part-wheel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/242/step-04.webp",
+   "text": "띠와 이음 막대를 이어요. 띠의 위 끝에는 둥근 머리와 굽은 갓이 있어요. 이음 막대의 넓고 평평한 면이 앞을 보게 들어요. 입처럼 벌어진 고리를 띠의 둥근 머리에 뒤에서 끼워요. 머리의 넓은 쪽이 앞에 와야 해요. 이은 띠를 바퀴 둘레에 끼워요. 띠는 바퀴와 울 사이로 들어가요. 띠의 아래 고리는 오른쪽 기둥에 끼워요. 이음 막대는 오른쪽에 와요. 띠가 조금 벌어져 있으면 두 손으로 살짝 오므려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "띠(스스로 벌어지는 용수철이기도 해요)",
+     "n": 1,
+     "icon": "steps/242/part-band.webp"
+    },
+    {
+     "kind": "print",
+     "label": "이음 막대",
+     "n": 1,
+     "icon": "steps/242/part-link.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/242/step-05.webp",
+   "text": "레버를 손잡이가 앞을 보게 들어요. 큰 구멍을 오른쪽 기둥에, 뒤쪽의 둥근 홈을 이음 막대의 둥근 머리에 맞춰 끼워요. 레버는 둥근 멈춤 기둥 아래에 와야 해요. 이음 막대를 손으로 살짝 당기면 잘 맞아요. 20 mm 꼬치 2개를 기둥 끝의 두 구멍에 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "레버(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/242/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/242/step-06.webp",
+   "text": "25 mm 꼬치 4개를 네 꼬치 기둥의 구멍에 바깥쪽에서 하나씩 밀어 넣어요. 끝이 띠 앞을 지나 바퀴 가까이까지 가요. 바깥쪽 끝은 기둥 밖으로 조금 나와요. 뒤판을 다시 세워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 4,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/242/step-07.webp",
+   "text": "한 손으로 바퀴 손잡이를 쥐고 바퀴를 돌려요. 술술 돌아야 해요. 다른 손으로 레버 손잡이를 천천히 내려요. 10 mm쯤 내려가면 띠가 바퀴를 죄어서 바퀴가 멎어요. 레버를 놓으면 띠가 벌어지고 바퀴가 다시 돌아요. 레버가 끝까지 안 올라오면 손으로 살짝 올려 줘요. 바퀴와 띠 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
