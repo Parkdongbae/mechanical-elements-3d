@@ -13,7 +13,7 @@ export const COMM_HALLS: HallEntry[] = [
   { id: 'phone', name: '전화관', short: '전화', color: 0xb8653a, color2: 0xf0d2b0, blurb: '목소리가 전류가 되는 길과 교환대로 사람을 잇는 일', mini: (c) => miniTelephone(c), stations: 12, load: () => import('./halls/phone') },
   { id: 'radio', name: '전파관', short: '전파', color: 0xe0903a, color2: 0xffd9a0, blurb: '선 없이 보내는 소리와 그림', mini: (c) => miniRadio(c), stations: 15, load: () => import('./halls/radio') },
   { id: 'net', name: '컴퓨터·인터넷관', short: '컴퓨터·인터넷', color: 0x3fa877, color2: 0xbff0d8, blurb: '숫자로 바꾸어 조각내 보내는 길', mini: (c) => miniComputer(c), stations: 13, load: () => import('./halls/net') },
-  { id: 'mobile', name: '이동 통신·위성관', short: '이동 통신·위성', color: 0x4f9ad8, color2: 0xd4ecff, blurb: '걸어 다니는 전화와 하늘 위의 중계기', mini: (c) => miniSatellite(c), stations: 0, load: () => import('./halls/mobile') }
+  { id: 'mobile', name: '이동 통신·위성관', short: '이동 통신·위성', color: 0x4f9ad8, color2: 0xd4ecff, blurb: '걸어 다니는 전화와 하늘 위의 중계기', mini: (c) => miniSatellite(c), stations: 12, load: () => import('./halls/mobile') }
 ];
 
 export function getCommHall(id: string): HallEntry | undefined {
