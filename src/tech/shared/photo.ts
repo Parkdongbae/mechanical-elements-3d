@@ -51,7 +51,9 @@ export function licenseLabel(l: string): string {
 
 /** 「사진: 저작자, 라이선스」 */
 export function photoCredit(p: PhotoInfo): string {
-  return `사진: ${p.author}, ${licenseLabel(p.license)}`;
+  const lic = licenseLabel(p.license);
+  // 저작자가 비어 있거나 라이선스 이름과 같으면(공유 저작물) 한 번만 적는다
+  return !p.author || p.author === lic ? `사진: ${lic}` : `사진: ${p.author}, ${lic}`;
 }
 
 export function photoUrl(museum: string, p: PhotoInfo): string {

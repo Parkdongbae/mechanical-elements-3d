@@ -54,7 +54,7 @@ const docRows = new Set();
 if (existsSync(DOC)) {
   for (const line of readFileSync(DOC, 'utf8').split(/\r?\n/)) {
     if (!line.trim().startsWith('|')) continue;
-    for (const m of line.matchAll(/([a-z0-9_-]+\/)?([A-Za-z0-9_.-]+\.(?:webp|jpe?g|png))/gi)) docRows.add((m[1] ?? '') + m[2]);
+    for (const m of line.replace(/https?:\/\/\S+/g, ' ').matchAll(/([a-z0-9_-]+\/)?([A-Za-z0-9_.-]+\.(?:webp|jpe?g|png))/gi)) docRows.add((m[1] ?? '') + m[2]);
   }
 } else note.push(`${DOC} 가 아직 없어요(사진이 생기면 함께 만들어요)`);
 const inDoc = (key, file) => docRows.has(key) || docRows.has(file);
