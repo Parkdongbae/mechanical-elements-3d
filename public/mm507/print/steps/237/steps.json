@@ -1,0 +1,110 @@
+{
+ "no": 237,
+ "steps": [
+  {
+   "img": "steps/237/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 30 mm 2개, 25 mm 2개, 15 mm 11개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/237/step-02.webp",
+   "text": "뒤판을 바닥판에서 위로 빼요. 구멍판 앞면이 위를 보게 평평한 책상에 눕혀요. 이번에는 바닥판을 쓰지 않아요. 폴이 제 무게로 내려앉아야 하기 때문이에요. 입체 그림에는 뒤판이 서 있지만 실제로는 눕혀 놓고 해요. 받침판을 뒤판 위에 놓아요. 15 mm 꼬치 11개를 C8, E14, E5, E8, F3, I14, M14, O10, P3, P5, Q6 구멍에 하나씩 꽂아요. 꼬치 끝이 책상에 닿을 때까지 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(가운데 기둥, 멈춤 벽 둘, 폴 집이 한 몸)",
+     "n": 1,
+     "icon": "steps/237/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 11,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/237/step-03.webp",
+   "text": "왕관 바퀴를 톱니가 위로 오게 들고 가운데 기둥에 끼워요. 끝까지 내리고 손으로 돌려 보세요. 부드럽게 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왕관 바퀴(톱니 24개가 위로 솟아 있어요)",
+     "n": 1,
+     "icon": "steps/237/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/237/step-04.webp",
+   "text": "받침판에 솟은 작은 집이 폴 집이에요. 폴 하나를 코가 아래로 가게 들고 바퀴 위에서 이 집의 트인 쪽으로 밀어 넣어요. 폴의 구멍이 집의 옆 구멍과 맞으면 25 mm 꼬치를 바깥에서 끝까지 밀어 넣어요. 코를 톱니 사이에 내려놓아요. 이것이 멈춤 폴이에요. 바퀴가 거꾸로 못 돌게 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "폴(똑같은 것 두 개)",
+     "n": 1,
+     "icon": "steps/237/part-pawl.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/237/step-05.webp",
+   "text": "팔을 손잡이가 위로 오게 들고 가운데 기둥에 끼워요. 팔은 두 멈춤 벽 사이에 와요. 30 mm 꼬치 두 개를 기둥 위쪽의 두 구멍에 나란히 밀어 넣어요. 양쪽으로 똑같이 나오게 해요. 이제 팔과 바퀴가 위로 못 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "팔(손잡이와 폴 집이 한 몸)",
+     "n": 1,
+     "icon": "steps/237/part-arm.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/237/step-06.webp",
+   "text": "팔을 뒤쪽 벽에 닿을 때까지 밀어 놓아요. 팔의 폴 집 앞에는 코를 둘러싼 가리개가 있어요. 남은 폴의 코를 위로 들어 비스듬히 기울여요. 그대로 가리개 위로 넘겨 구멍 쪽부터 폴 집에 밀어 넣고 코를 내려요. 남은 25 mm 꼬치를 바깥에서 끝까지 밀어 넣어요. 두 폴의 코를 손으로 살짝 들었다 놓아 보세요. 제 무게로 툭 떨어지면 잘 된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "폴(똑같은 것 두 개)",
+     "n": 1,
+     "icon": "steps/237/part-pawl.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/237/step-07.webp",
+   "text": "손잡이를 두 손가락으로 쥐고 팔이 벽에 닿을 때까지 몸 쪽으로 천천히 당겨요. 바퀴가 톱니 하나만큼 돌아요. 이제 뒤쪽 벽에 닿을 때까지 밀어요. 폴만 톱니를 타고 넘고 바퀴는 멈춰 있어요. 다시 당기기 시작하면 처음 15 mm쯤은 손잡이가 헛가요. 폴의 코가 톱니에 닿으러 가는 거리예요. 1초에 두 번보다 빠르게 흔들지 않아요. 톱니와 폴 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
