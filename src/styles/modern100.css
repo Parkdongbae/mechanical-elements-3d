@@ -1,4 +1,4 @@
-/* 「요즘 기계 100」 갤러리(ModernGallery). 색·간격·그림자는 tokens.css 변수만 사용. 접두어 md- (첫 화면 카드는 home-md-) */
+/* 「요즘 기계 100」 갤러리(ModernGallery). 색·간격·그림자는 tokens.css 변수만 사용. 접두어 md- */
 
 /* ───────── 분류 색 — 아이콘·그림 자리에 쓴다 ───────── */
 [data-cat] {
@@ -1546,88 +1546,6 @@ select.md-lang {
 
   .md-tabbody {
     font-size: 13px;
-  }
-}
-
-/* ───────── 첫 화면 카드(507 카드와 같은 크기·모양: home-mm 를 함께 쓴다) ───────── */
-
-.home-md-figs {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: none;
-}
-
-.home-md-fig {
-  position: relative;
-  display: block;
-  flex: none;
-  width: 96px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--panel-sunken);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
-  pointer-events: none;
-}
-
-.home-md-fig + .home-md-fig {
-  margin-left: -26px;
-}
-
-.home-md-fig:nth-child(1) {
-  transform: rotate(-3deg);
-}
-
-.home-md-fig:nth-child(2) {
-  z-index: 1;
-}
-
-.home-md-fig:nth-child(3) {
-  transform: rotate(3deg);
-}
-
-.home-md-fig img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 4px;
-  background: var(--panel-sunken);
-}
-
-.home-md-fig-ico {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: var(--md-cb);
-  color: var(--md-cc);
-}
-
-.home-md-fig-ico .md-ico {
-  width: 40px;
-  height: 40px;
-}
-
-@media (max-width: 820px) {
-  /* 폰: 그림 줄 → 글 줄 → 단추 줄로 쌓는다(글 칸이 한 글자 폭으로 찌그러지지 않게) */
-  .home-md .home-mm-body {
-    flex: 1 1 100%;
-  }
-
-  .home-md-fig {
-    width: 72px;
-  }
-
-  .home-md-fig + .home-md-fig {
-    margin-left: -20px;
-  }
-
-  .home-md-fig-ico .md-ico {
-    width: 30px;
-    height: 30px;
   }
 }
 

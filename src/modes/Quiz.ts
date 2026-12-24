@@ -216,7 +216,7 @@ export class Quiz implements AppMode {
     box.append(stats);
     const actions = el('div', 'quiz-actions');
     const start = button('quiz-btn is-primary', '시작하기', () => this.begin());
-    actions.append(start, button('quiz-btn', '홈으로', () => this.ctx?.goHome()));
+    actions.append(start, button('quiz-btn', '수업으로', () => this.ctx?.goHome()));
     box.append(actions);
     this.setPanel(box);
     start.focus({ preventScroll: true });
@@ -370,7 +370,7 @@ export class Quiz implements AppMode {
 
     const actions = el('div', 'quiz-actions is-sticky');
     const again = button('quiz-btn is-primary', '다시 풀기', () => this.begin());
-    actions.append(again, button('quiz-btn', '홈으로', () => this.ctx?.goHome()));
+    actions.append(again, button('quiz-btn', '수업으로', () => this.ctx?.goHome()));
     this.setPanel(box, actions);
     again.focus({ preventScroll: true });
   }
