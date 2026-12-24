@@ -326,7 +326,8 @@ export class Museum implements AppMode {
       this.lastFrom = from;
       if (to === 'home') ctx.goHome();
       else {
-        const path = to === 'lobby' ? this.def.id : `${this.def.id}/${to}`;
+        const head = this.def.route ?? this.def.id;
+        const path = to === 'lobby' ? head : `${head}/${to}`;
         if (ctx.navigate) ctx.navigate(path);
         else location.hash = `#/${path}`;
       }

@@ -15,6 +15,8 @@ import { CHUNG_PROGRESS } from '../chung/progress';
 import { CHUNG_HALLS } from '../chung/registry';
 import { LEE_PROGRESS } from '../lee/progress';
 import { LEE_HALLS } from '../lee/registry';
+import { TECH_MUSEUMS } from '../tech/shared/museums';
+import { TECH_DEFS } from '../tech/defs';
 import { ICON } from './icons';
 
 export const SITE_NAME = '움직이는 기계 세상';
@@ -158,6 +160,7 @@ export class HomeScreen {
         <div class="gates">
 ${this.classGate(stats)}
 ${this.mmGate()}
+${this.techGate()}
 ${this.museumGate()}
 ${this.modernGate()}
         </div>
@@ -214,6 +217,45 @@ ${this.modernGate()}
                 <span class="gate-row-t"><strong>3D 프린터 출력만으로 만들기</strong>
                 <span><strong>208</strong>가지 · 실제 출력 확인 <strong>5</strong> · 꼬치·고무줄·끈만 사요</span></span>${ICON.next}
               </a>
+            </nav>
+          </section>`;
+  }
+
+  /** 기술 박물관 줄(기업인 박물관 줄 위): 일곱 곳 카드. 열린 곳은 src/tech/defs.ts 의 TECH_DEFS 에 있는 곳뿐 */
+  private techGate(): string {
+    const open = TECH_MUSEUMS.filter((m) => TECH_DEFS[m.key]).length;
+    const cards = TECH_MUSEUMS.map((m) => {
+      const def = TECH_DEFS[m.key];
+      const pic = m.img ? `<img src="/${m.img}" alt="" draggable="false" />` : (TECH_ICON[m.key] ?? '');
+      const style = `--tc:#${m.color.toString(16).padStart(6, '0')};--tc2:#${m.color2.toString(16).padStart(6, '0')}`;
+      if (!def) {
+        return `
+              <div class="tech-card is-soon" style="${style}" aria-disabled="true">
+                <span class="tech-pic" aria-hidden="true">${pic}</span>
+                <span class="gate-row-t"><strong>${m.name}</strong>
+                <span>${m.blurb}</span>
+                <span class="tech-soon">준비 중</span></span>
+              </div>`;
+      }
+      const st = def.progress.museumStats();
+      return `
+              <a class="tech-card home-tech-${m.key}" href="#/${def.route}" data-mode="${def.route}" style="${style}">
+                <span class="tech-pic" aria-hidden="true">${pic}</span>
+                <span class="gate-row-t"><strong>${m.name}</strong>
+                <span>${m.blurb}</span>
+                <span class="home-mm-meta">${def.halls.length}개 관 · 본 전시 ${st.seen} / ${st.total}</span></span>${ICON.next}
+              </a>`;
+    }).join('');
+    return `
+          <section class="gate gate-tech" aria-labelledby="gate-tech-t">
+            <div class="gate-tech-head">
+              <div>
+                <h2 id="gate-tech-t">기술 박물관</h2>
+                <p>통신·수송·제조·건설·생명기술과 로봇·인공지능이 어떻게 발달해 왔는지 걸어 다니며 알아보고 직접 해 봐요.</p>
+              </div>
+              <span class="gate-tech-count">7곳 가운데 ${open}곳 열림</span>
+            </div>
+            <nav class="tech-cards" aria-label="기술 박물관 고르기">${cards}
             </nav>
           </section>`;
   }
@@ -361,3 +403,22 @@ ${page === 'class' ? this.missionsHtml(progress) : this.labsHtml()}
       </a>`;
   }
 }
+
+/** 기술 박물관 카드 선 그림(글자·로고 없음). 그림 파일이 생기면 museums.ts 의 img 를 채우면 이 그림 대신 쓴다 */
+const TECH_SVG = (body: string): string => `<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const TECH_ICON: Record<string, string> = {
+  // 통신: 전신 누름쇠와 퍼지는 전파
+  comm: TECH_SVG('<path d="M14 66h56M20 66v-6h44v6"/><path d="M28 60l26-12"/><circle cx="56" cy="47" r="4"/><path d="M34 57v-5"/><path d="M80 34a12 12 0 0 1 0 18M88 27a22 22 0 0 1 0 32M96 20a32 32 0 0 1 0 46"/>'),
+  // 수송: 증기 기관차
+  trans: TECH_SVG('<path d="M14 62h92"/><path d="M22 54V36h26v18M48 54V28h14v26M62 54V42h34v12z"/><path d="M28 36V26h8v10"/><circle cx="34" cy="58" r="6"/><circle cx="58" cy="58" r="6"/><circle cx="84" cy="58" r="6"/><path d="M30 20c4-6 12-6 14-12"/>'),
+  // 제조: 톱니바퀴 둘
+  manu: TECH_SVG('<circle cx="46" cy="42" r="16"/><circle cx="46" cy="42" r="5"/><path d="M46 20v6M46 58v6M24 42h6M62 42h6M31 27l4 4M57 53l4 4M31 57l4-4M57 31l4-4"/><circle cx="84" cy="30" r="10"/><circle cx="84" cy="30" r="3"/><path d="M84 16v4M84 40v4M70 30h4M94 30h4"/>'),
+  // 건설: 아치 다리와 기둥
+  build: TECH_SVG('<path d="M10 36h100"/><path d="M14 36v30M106 36v30"/><path d="M14 66c10-20 36-20 46 0M60 66c10-20 36-20 46 0"/><path d="M60 36v30"/><path d="M26 36v-8h68v8"/>'),
+  // 생명: 잎과 이중 나선
+  bio: TECH_SVG('<path d="M24 64c0-26 18-40 36-42-2 20-14 38-36 42z"/><path d="M24 64l22-26"/><path d="M78 14c16 10 16 22 0 32s-16 22 0 32M98 14c-16 10-16 22 0 32s16 22 0 32"/><path d="M80 22h16M80 38h16M80 54h16M80 70h16"/>'),
+  // 로봇: 팔 로봇
+  robot: TECH_SVG('<path d="M24 68h40M30 68v-8h28v8"/><circle cx="44" cy="54" r="6"/><path d="M44 48l14-24"/><circle cx="60" cy="22" r="5"/><path d="M64 24l22 10"/><path d="M86 30l8-6M86 38l8 6"/>'),
+  // 인공지능: 이어진 마디(신경망 꼴)
+  ai: TECH_SVG('<circle cx="22" cy="22" r="5"/><circle cx="22" cy="40" r="5"/><circle cx="22" cy="58" r="5"/><circle cx="60" cy="30" r="5"/><circle cx="60" cy="50" r="5"/><circle cx="98" cy="40" r="5"/><path d="M27 22l28 8M27 22l28 28M27 40l28-10M27 40l28 10M27 58l28-28M27 58l28-8M65 30l28 10M65 50l28-10"/>')
+};
