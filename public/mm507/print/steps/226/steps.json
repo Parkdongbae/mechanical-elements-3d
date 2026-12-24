@@ -1,0 +1,174 @@
+{
+ "no": 226,
+ "steps": [
+  {
+   "img": "steps/226/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 15 mm 12개, 20 mm 1개, 25 mm 3개, 30 mm 1개, 60 mm 1개예요. 자른 끝은 사포로 다듬어요. 기어의 이 사이에 붙은 부스러기도 떼어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/226/step-02.webp",
+   "text": "받침 상자를 뒤판에 대요. 높은 탑이 위로 오게 해요. 15 mm 꼬치 11개를 A15·F15·L15·R15·T15·U15·A5·A4·F4·T4·U4 구멍에 꽂아요. 꼬치 끝이 상자의 도톰한 자리와 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침 상자(탑 한 몸)",
+     "n": 1,
+     "icon": "steps/226/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 11,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/226/step-03.webp",
+   "text": "손잡이 기어의 축을 상자 안쪽 아래에서 탑의 구멍으로 밀어 올려요. 위로 나온 축에 손잡이 원판을 끼워요. 20 mm 꼬치 1개를 손잡이 원판의 통 옆 구멍에 밀어 넣어 둘을 묶어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 기어(이 14개, 세로축 한 몸)",
+     "n": 1,
+     "icon": "steps/226/part-knobgear.webp"
+    },
+    {
+     "kind": "print",
+     "label": "손잡이 원판",
+     "n": 1,
+     "icon": "steps/226/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/226/step-04.webp",
+   "text": "틀을 손에 들어요. 바늘 기어의 가는 축을 두 팔 사이에서 틀의 구멍에 넣어요. 큰 원판 밖으로 나온 끝에 바늘 원판을 끼워요. 15 mm 꼬치 1개를 바늘 원판의 통 옆 구멍에 밀어 넣어요. 바늘 원판과 큰 원판의 홈이 나란한지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "틀(큰 원판과 두 팔 한 몸)",
+     "n": 1,
+     "icon": "steps/226/part-frame.webp"
+    },
+    {
+     "kind": "print",
+     "label": "바늘 기어(이 14개, 가는 축 한 몸)",
+     "n": 1,
+     "icon": "steps/226/part-needlegear.webp"
+    },
+    {
+     "kind": "print",
+     "label": "바늘 원판",
+     "n": 1,
+     "icon": "steps/226/part-pointer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/226/step-05.webp",
+   "text": "틀 기어의 긴 축에 속 빈 기어를 끼워요. 등이 평평한 기어가 축의 끝 쪽에 와요. 등이 비스듬한 기어는 틀 기어의 이를 마주 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "틀 기어(이 14개, 긴 축과 오른쪽 원판 한 몸)",
+     "n": 1,
+     "icon": "steps/226/part-framegear.webp"
+    },
+    {
+     "kind": "print",
+     "label": "속 빈 기어(이 14개짜리 두 기어 한 몸)",
+     "n": 1,
+     "icon": "steps/226/part-sleeve.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/226/step-06.webp",
+   "text": "틀의 두 팔 사이에 가운데 토막과 유성 기어를 넣어요. 토막의 굵은 쪽에 유성 기어가 와요. 유성 기어의 볼록한 통이 토막을 보게 해요. 긴 축의 끝을 토막의 구멍에 꽂아요. 큰 원판의 홈과 오른쪽 원판의 홈을 같은 쪽에 맞춰요. 60 mm 꼬치 1개를 팔, 유성 기어, 토막, 팔의 차례로 꿰어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "가운데 토막",
+     "n": 1,
+     "icon": "steps/226/part-block.webp"
+    },
+    {
+     "kind": "print",
+     "label": "유성 기어(이 14개)",
+     "n": 1,
+     "icon": "steps/226/part-planet.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "60 mm 꼬치",
+     "n": 1,
+     "len": 60,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/226/step-07.webp",
+   "text": "손잡이 원판을 위로 조금 들어 올린 채로 있어요. 다 꿴 가로축을 상자의 둥근 턱 셋에 얹어요. 홈은 모두 위를 봐요. 손잡이 원판을 내려 이를 맞물려요. 안 맞물리면 조금 돌려요. 30 mm 꼬치 1개를 탑의 왼쪽 옆구멍에 밀어 넣어요. 이제 손잡이가 위로 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/226/step-08.webp",
+   "text": "덮개를 앞에서 씌워요. 위의 고리 둘과 아래의 고리 하나가 상자의 고리 사이에 들어가요. 25 mm 꼬치 3개를 고리에 옆으로 밀어 넣어 잠가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개",
+     "n": 1,
+     "icon": "steps/226/part-cover.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 3,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/226/step-09.webp",
+   "text": "손잡이를 천천히 돌려요. 왼쪽의 두 원판이 다 움직이기 시작하면 멈춰요. 이의 틈이 메워진 거예요. 바늘 원판의 홈이 큰 원판의 홈에서 어느 쪽에 있는지 봐 두어요. 그 자리에서 손잡이를 같은 쪽으로 한 바퀴 더 돌려요. 바늘의 홈이 큰 원판의 홈을 몇 번 앞지르고 처음 자리로 돌아오는지 세어요. 거꾸로 돌려도 돌아가요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
