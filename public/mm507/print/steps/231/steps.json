@@ -1,0 +1,134 @@
+{
+ "no": 231,
+ "steps": [
+  {
+   "img": "steps/231/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 35 mm 12개, 20 mm 1개, 15 mm 1개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/231/step-02.webp",
+   "text": "7번까지는 책상에서 해요. 그림은 어디에 올지 보이게 뒤판 위에 그렸어요. 받침판을 책상에 눕혀요. 기둥이 위를 봐요. 따르는 크랭크를 기둥에 끼워요. 핀과 깃발이 위를 보고, 팔은 왼쪽 위로 가게 돌려 놓아요. 뻑뻑하면 구멍 안을 사포로 다듬어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(짧은 기둥이 선 판)",
+     "n": 1,
+     "icon": "steps/231/part-base.webp"
+    },
+    {
+     "kind": "print",
+     "label": "따르는 크랭크(핀과 깃발이 선 팔)",
+     "n": 1,
+     "icon": "steps/231/part-follower.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/231/step-03.webp",
+   "text": "드래그 링크를 올려요. 반쪽 통이 솟은 쪽 구멍을 따르는 크랭크의 핀에 끼워요. 통이 위를 봐요. 링크의 반대쪽 끝은 오른쪽 위로 가게 해요. 링크가 기둥의 왼쪽 위로 비켜 지나가면 맞아요. 핀을 링크의 그 남은 구멍에 세워 넣어요. 넓은 테가 링크에 얹혀요. 핀 끝에 옴폭한 네모 표시가 있는 쪽이 위예요. 테에서 더 긴 쪽이 링크 속으로 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "드래그 링크(한쪽에 반쪽 통이 솟은 막대)",
+     "n": 1,
+     "icon": "steps/231/part-link.webp"
+    },
+    {
+     "kind": "print",
+     "label": "핀(가운데에 테가 있는 짧은 기둥)",
+     "n": 1,
+     "icon": "steps/231/part-pin.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/231/step-04.webp",
+   "text": "돌리는 크랭크를 굴대(가운데에서 도는 굵은 기둥)가 위를 보게 들고, 팔 끝의 큰 구멍을 핀에 맞춰요. 구멍으로 핀이 보여요. 핀의 납작한 옆을 구멍의 납작한 옆에 맞추고, 테가 판 속으로 들어갈 때까지 눌러요. 돌리는 크랭크의 팔은 위쪽으로 가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "돌리는 크랭크(굵은 굴대가 선 팔)",
+     "n": 1,
+     "icon": "steps/231/part-crank.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/231/step-05.webp",
+   "text": "앞틀의 큰 구멍 한가운데로 굴대가 나오게 덮어요. 35 mm 꼬치 12개를 둘레의 작은 구멍에 하나씩 꽂아요. 받침판 뒷면까지만 밀어요. 앞으로 3 mm쯤 남아요. 이제 통째로 들어도 속이 안 쏟아져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞틀(좁은 창이 많이 뚫린 덮개)",
+     "n": 1,
+     "icon": "steps/231/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 12,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/231/step-06.webp",
+   "text": "축받이(굴대를 감싸는 통)를 굴대에 끼워 앞틀의 큰 구멍에 꽂아요. 넓은 테가 앞틀에 닿을 때까지 눌러요. 뻑뻑하면 통의 겉을 사포로 다듬어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "축받이(넓은 테가 달린 통)",
+     "n": 1,
+     "icon": "steps/231/part-bush.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/231/step-07.webp",
+   "text": "앞으로 나온 팔각 굴대에 손잡이 팔을 끼워요. 가운데 통의 뾰족한 바늘이 돌리는 크랭크의 핀 쪽을 가리키게 해요. 손잡이는 핀의 반대쪽이에요. 통의 옆 구멍에 20 mm 꼬치 1개를 넣고, 남은 꼬치로 눌러 끝까지 밀어요. 통에서 옆으로 튀어나온 귀의 앞 구멍에 15 mm 꼬치 1개를 꽂아요. 이 꼬치가 빗장이 되어 가로 꼬치가 도로 못 나와요. 그래서 손잡이 팔도 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 팔(굵은 손잡이가 선 판)",
+     "n": 1,
+     "icon": "steps/231/part-arm.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/231/step-08.webp",
+   "text": "통째로 들어 뒤판 앞에 대요. 꼬치를 E15·Q15·C13·S13·C10·S10·C6·S6·C3·S3·E1·Q1 구멍에 맞춰요. 남은 꼬치로 하나씩 눌러 뒤판 뒤로 2 mm 나오게 해요. 이제 앞틀을 살짝 당겨도 안 빠져요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/231/step-09.webp",
+   "text": "손잡이를 쥐고 천천히 돌려요. 바늘이 안쪽의 고른 눈금을 하나 지날 때마다 멈춰 봐요. 그때 깃발은 바깥쪽 눈금을 꼭 하나씩 지나요. 굵은 눈금이 서로 짝이에요. 손잡이가 맨 위를 지날 때 깃발이 가장 빠르고, 왼쪽을 지날 때 가장 느려요. 구멍이 핀보다 조금 커서 돌리는 쪽을 바꾸면 손잡이가 11도까지 헛돌아요. 손잡이를 붙잡고 있어도 깃발은 이쪽저쪽으로 6도까지 흔들려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
