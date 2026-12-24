@@ -1,0 +1,127 @@
+{
+ "no": 227,
+ "steps": [
+  {
+   "img": "steps/227/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 40 mm 12개, 20 mm 1개, 15 mm 1개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/227/step-02.webp",
+   "text": "5번까지는 책상에서 해요. 그림은 어디에 올지 보이게 뒤판 위에 그렸어요. 받침판을 책상에 눕혀요. 핀 고리 네 개를 골(움푹 파인 길)에 놓아요. 핀이 위를 봐요. 두 개는 둥근 데의 왼쪽 위와 오른쪽 위에, 두 개는 그 아래 왼쪽과 오른쪽의 곧은 골에 놓아요. 큰 짐 추는 왼쪽 골에, 작은 반대쪽 추는 오른쪽 골에 놓아요. 두 추는 핀이 위쪽 끝이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(체인이 지나는 골이 파인 상자)",
+     "n": 1,
+     "icon": "steps/227/part-base.webp"
+    },
+    {
+     "kind": "print",
+     "label": "핀 고리(핀이 둘 선 길쭉한 판)",
+     "n": 4,
+     "icon": "steps/227/part-loop.webp"
+    },
+    {
+     "kind": "print",
+     "label": "짐 추(핀이 하나 선 큰 토막)",
+     "n": 1,
+     "icon": "steps/227/part-load.webp"
+    },
+    {
+     "kind": "print",
+     "label": "반대쪽 추(핀이 하나 선 작은 토막)",
+     "n": 1,
+     "icon": "steps/227/part-balance.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/227/step-03.webp",
+   "text": "별 바퀴를 한가운데에 놓아요. 굴대(가운데에서 도는 굵은 기둥)가 위를 봐요. 받침판에 선 굽은 토막이 별 바퀴의 굽은 구멍 한가운데로 들어와야 해요. 이때 별 바퀴에 새겨진 짧은 줄이 맨 위에 와요. 이 토막이 나중에 바퀴를 두 끝에서 멈추게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "별 바퀴(이가 여섯인 체인 풀리와 굵은 굴대)",
+     "n": 1,
+     "icon": "steps/227/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/227/step-04.webp",
+   "text": "판 고리 다섯 개로 체인을 이어요. 하나는 맨 위 골에 눕히고 두 구멍을 양옆 핀에 끼워요. 두 개는 그 왼쪽과 오른쪽 골에 눕혀 끼워요. 남은 두 개는 아래쪽에 세워서 핀 고리와 추를 이어요. 핀이 구멍에 안 맞으면 핀 고리를 조금씩 밀어 맞춰요. 뻑뻑하면 구멍을 사포로 다듬어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "판 고리(구멍이 둘 난 길쭉한 판)",
+     "n": 5,
+     "icon": "steps/227/part-plate.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/227/step-05.webp",
+   "text": "앞판의 둥근 통에 굴대를 끼우며 앞판을 덮어요. 40 mm 꼬치 12개를 앞판의 작은 구멍에 하나씩 꽂아요. 받침판 뒷면까지만 밀어 넣어요. 그러면 앞으로 11 mm쯤 남아요. 이제 통째로 들어도 속이 안 쏟아져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞판(좁은 창이 많이 뚫린 덮개)",
+     "n": 1,
+     "icon": "steps/227/part-cover.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 12,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/227/step-06.webp",
+   "text": "통째로 들어 뒤판 앞에 대요. 꼬치를 G15·O15·F14·P14·E8·Q8·E5·Q5·E2·Q2·I1·M1 구멍에 맞춰요. 꼬치를 하나씩 밀어 뒤판 뒤로 2 mm 나오게 해요. 앞으로도 3 mm쯤 남아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/227/step-07.webp",
+   "text": "앞으로 나온 굴대에 손잡이 팔을 끼워요. 굴대는 여덟 면 가운데 한 면만 더 깎여 있어서 한 방향으로만 들어가요. 손잡이가 아래로 오면 맞아요. 가운데 통의 옆 구멍에 20 mm 꼬치 1개를 넣고, 남은 꼬치로 눌러 끝까지 밀어요. 통 앞면의 작은 구멍에 15 mm 꼬치 1개를 꽂아요. 이 꼬치가 빗장이 되어 가로 꼬치가 도로 못 나와요. 그래서 손잡이 팔도 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 팔(굵은 손잡이가 선 판)",
+     "n": 1,
+     "icon": "steps/227/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/227/step-08.webp",
+   "text": "손잡이를 시계 쪽으로 천천히 돌려요. 왼쪽의 짐 추가 올라가고 오른쪽의 반대쪽 추가 내려가요. 거꾸로 돌리면 짐 추가 내려가요. 끝에서 끝까지 120도 돌고, 짐 추는 83 mm쯤 오르내려요. 앞판의 창으로 이가 판 고리 사이에 들어갔다가 빠져나오는 것을 봐요. 돌리는 쪽을 바꾸면 틈 때문에 3도쯤 헛돌아요. 뻑뻑하면 억지로 돌리지 말고 앞판을 빼서 고리 구멍과 골을 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

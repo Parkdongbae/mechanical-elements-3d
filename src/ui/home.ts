@@ -212,7 +212,7 @@ ${this.modernGate()}
               </a>
               <a href="/mm507/print/index.html">
                 <span class="gate-row-t"><strong>3D 프린터 출력만으로 만들기</strong>
-                <span><strong>205</strong>가지 · 실제 출력 확인 <strong>5</strong> · 꼬치·고무줄·끈만 사요</span></span>${ICON.next}
+                <span><strong>207</strong>가지 · 실제 출력 확인 <strong>5</strong> · 꼬치·고무줄·끈만 사요</span></span>${ICON.next}
               </a>
             </nav>
           </section>`;
