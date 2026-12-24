@@ -1,4 +1,4 @@
-// 통신기술 박물관 — 전신관. 방 64×28×7, 가운데 [0,0], 로비 문은 서쪽 벽 가운데, 전화관 문은 동쪽 벽 가운데, 들어서는 자리 SPAWN(동쪽을 봄).
+// 통신기술 박물관 — 전신관. 방 64×28×7, 가운데 [0,0], 신호와 글의 관 문은 서쪽 벽 가운데, 전화관 문은 동쪽 벽 가운데, 들어서는 자리 SPAWN(동쪽을 봄).
 // 구역(서 → 동): 들어가는 곳(x −32~−27) → 「1800」 A 준비된 과학 a/(x −27~−14) → 「1840」 B 모스 전신기 b/ + ★ 전신국 office/(x −14~12)
 //               → 「1850」 C 바다를 건너다 c/(x 12~22) → 「1849」 D 퍼져 가는 전신 d/(x 22~32, 퀴즈 포함). 꼴은 zone.ts, 글은 data.ts, 공통 도우미는 common.ts.
 // 주인(이 파일·room.ts·b/·office/)이 먼저 짓고 합친 뒤, 다른 작업자 구역(a/·c/·d/)을 짓고 그 정적 묶음을 따로 합친다.
@@ -17,6 +17,7 @@ import { makeCtx, TG_COLOR, TG_CREAM } from './common';
 import { buildRoom } from './room';
 import { buildZoneA } from './a';
 import { buildZoneB } from './b';
+import { buildEraProps } from './b/props';
 import { buildZoneC } from './c';
 import { buildZoneD } from './d';
 
@@ -54,7 +55,7 @@ export default function createHall(): Hall {
         reflect: 0.3,
         tile: 2,
         doors: [
-          { to: 'lobby', label: TEXT.doorLobby, kicker: TEXT.doorKicker, wall: 'w', offset: 0 },
+          { to: 'signal', label: TEXT.doorPrev, kicker: TEXT.doorPrevKicker, wall: 'w', offset: 0, color: 0x8a6a3a },
           { to: 'phone', label: TEXT.doorPhone, kicker: TEXT.doorPhoneKicker, wall: 'e', offset: 0, color: 0xb8653a }
         ]
       });
@@ -69,6 +70,11 @@ export default function createHall(): Hall {
       // ── 주인 구역: 방 + B 모스 전신기(★ 전신국 포함) ──
       const c = makeCtx(kit, 'telegraph:statics');
       zones.push(safe(() => buildRoom(c), 'room'), safe(() => buildZoneB(c), 'B'));
+      try {
+        buildEraProps(c); // B 구역 빈자리: 전신주·전신국 책상·종이 띠 두루마리
+      } catch (e) {
+        console.error('[전신관] 소품을 짓지 못했어요', e);
+      }
       mergeStatic(c.statics);
       collapseStatics(c.statics);
       mergeKitPanels(kit.root, 'telegraph:panels');

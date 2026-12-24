@@ -54,6 +54,14 @@ const BG_NORMAL: Record<string, Record<number, number>> = {
   'S-R2': { 6: 1 }
 };
 
+/** 쉬움에만 더하는 혼잡: 깜박이는 길만 따라가도 2번 조각이 라우터 4에서 붐벼 기다리는 사이
+ *  3번 조각이 라우터 5 쪽 다른 길로 먼저 닿아 도착 순서가 뒤섞인다(순서 맞추기를 꼭 겪게 — 잃는 조각은 없다) */
+const BG_EASY: Record<string, Record<number, number>> = {
+  'R1-R3': { 1: 2 },
+  'R3-R5': { 5: 1 },
+  'R4-D': { 4: 1 }
+};
+
 export function linkOf(id: string): LinkDef {
   return LINKS.find((l) => l.id === id)!;
 }
@@ -123,7 +131,7 @@ export class PacketNet {
 
   bg(link: string, t: number): number {
     const a = BG_BASE[link]?.[t] ?? 0;
-    const b = this.level === 1 ? (BG_NORMAL[link]?.[t] ?? 0) : 0;
+    const b = this.level === 1 ? (BG_NORMAL[link]?.[t] ?? 0) : (BG_EASY[link]?.[t] ?? 0);
     return Math.min(CAP, a + b);
   }
 

@@ -353,6 +353,12 @@ export function buildFirst(c: Ctx, tags: TagBag): Part {
   });
   addStation(c, { id: S.id, title: S.title, pos: [X, Z + 1.6], exp, reach: 2.8, bubbleY: 2.4 });
   testHook(S.id, {
+    // 창이 거의 닫힐 때 누르기 → 카드 한 장(CARD_SEC)을 다 보내기 전에 위성이 지나가 끊김
+    cut: () => {
+      reset();
+      phi = WIN_B - 0.002;
+      press();
+    },
     miss: () => {
       phi = 0.25;
       press();

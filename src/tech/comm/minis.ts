@@ -1,5 +1,5 @@
 // 통신기술 박물관 미니어처(로비 나선 연표·문 옆·준비 중 관 가운데) — docs/tech-text/comm/lobby.md 2절.
-// 나선(아래 → 위): 봉수대 → 금속 활자 → 완목 신호탑 → 전신기 → 전화기 → 라디오 → 텔레비전 → 통신 위성 → 컴퓨터 → 스마트폰.
+// 나선(아래 → 위): 봉수대 → 금속 활자 → 완목 신호탑 → 전신기 → 전화기 → 라디오 → 텔레비전 → 컴퓨터 → 통신 위성 → 스마트폰.
 // 문 옆(관의 기둥 발명품): 봉수대(신호와 글) · 전신기(전신) · 전화기(전화) · 라디오(전파) · 컴퓨터(컴퓨터·인터넷) · 통신 위성(이동 통신·위성).
 // 로고·글자·사람 없이 실물의 비례와 구조만 살린 코드 모형(장난감처럼 보이지 않게 나무결·돌·황동·유리 재질). 크기는 로비가 맞춰 줄인다
 // — 미니어처의 크기는 실제와 다르다. 각 모형은 바닥 y = 0 에 서고 앞 = +x.
@@ -646,4 +646,4 @@ export function miniSmartphone(_color = 0x4f9ad8, P = new Pal()): Mini {
 }
 
 /** 나선 연표의 미니어처 열 개(아래 → 위, lobby.md 2절 순서) */
-export const SPIRAL_MINIS: ((c: number, P: Pal) => Mini)[] = [miniBongsu, miniType, miniSemaphore, miniTelegraph, miniTelephone, miniRadio, miniTv, miniSatellite, miniComputer, miniSmartphone];
+export const SPIRAL_MINIS: ((c: number, P: Pal) => Mini)[] = [miniBongsu, miniType, miniSemaphore, miniTelegraph, miniTelephone, miniRadio, miniTv, miniComputer, miniSatellite, miniSmartphone];

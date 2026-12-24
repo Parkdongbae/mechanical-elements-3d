@@ -222,7 +222,12 @@ export function buildSignal(c: Ctx): { stations: number; update(dt: number, t: n
   const ink = bright ? '#1c2a33' : '#e8f3f7';
   const paper = bright ? '#f2efe3' : '#0d1f2b';
   const faint = bright ? 'rgba(28,42,51,0.3)' : 'rgba(232,243,247,0.2)';
-  const board = new Board(BW, BH, 2.4, 1.2, (g, w, h) => drawBoard(g, w, h), bright ? 0.42 : 0.9);
+  const board = new Board(BW, BH, 2.4, 1.2, (g, w, h) => drawBoard(g, w, h), bright ? 0.08 : 0.9); // 밝은 방에서는 빛을 거의 빼야 글·선이 바래지 않는다
+  // 밝은 방에서는 조명에 종이색이 하얗게 바래 글·선이 옅어진다 → 빛을 받지 않는 판으로(그린 색 그대로)
+  if (bright) {
+    (board.mesh.material as THREE.Material).dispose();
+    board.mesh.material = new THREE.MeshBasicMaterial({ map: board.tex, toneMapped: false });
+  }
   board.mesh.position.set(0, 1.18, -0.5);
   board.mesh.rotation.x = -0.12;
   root.add(board.mesh);
@@ -380,7 +385,7 @@ export function buildSignal(c: Ctx): { stations: number; update(dt: number, t: n
     const syms = symbolsKo(on);
     const want = task === 0 ? 'R' : G.normalTask;
     const weak = !galvOn && mx < thr * 1.0 && !on.some((q) => q);
-    return { slots, r, s, A, thr, on, bad, weak, text, syms, ok: text === want && !bad.some((b) => b), dispGain: galvOn ? 1 / Math.max(0.02, mx) * 0.9 : 1 };
+    return { slots, r, s, A, thr, on, bad, weak, text, syms, ok: text === want /* 읽은 글이 과제와 같으면 성공(몇 칸이 흐려도 바르게 읽었으면 「읽은 글」과 결과가 어긋나지 않게) */, dispGain: galvOn ? 1 / Math.max(0.02, mx) * 0.9 : 1 };
   }
 
   // ── 상태·칸 ──
@@ -423,7 +428,7 @@ export function buildSignal(c: Ctx): { stations: number; update(dt: number, t: n
     setRead((task === 0 ? run.syms : run.text) || CT.nothing);
     if (run.ok) setMsg(`${G.exp.success}. ${revOn ? G.exp.reverseOk : ''}`.trim(), true);
     else if (run.weak) setMsg(CT.weak, false);
-    else setMsg(G.exp.failBlur, false);
+    else setMsg(spdV <= 0.05 && !revOn ? G.exp.failBlurSlow : G.exp.failBlur, false);
     board.redraw();
   };
 

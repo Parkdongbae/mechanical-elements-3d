@@ -1,5 +1,5 @@
 // 통신기술 박물관 로비(docs/tech-museum-prd.md 3-0, docs/tech-text/comm/lobby.md): 둥근 홀, 가운데 「다이얼 무대 위 나선 연표」 조형물
-// (나선 위 미니어처 열: 봉수대 → 금속 활자 → 완목 신호탑 → 전신기 → 전화기 → 라디오 → 텔레비전 → 통신 위성 → 컴퓨터 → 스마트폰),
+// (나선 위 미니어처 열: 봉수대 → 금속 활자 → 완목 신호탑 → 전신기 → 전화기 → 라디오 → 텔레비전 → 컴퓨터 → 통신 위성 → 스마트폰),
 // 둘레 문 6개(관 주제색) + 문 옆 미니어처·문패 옆 작은 판, 북쪽 벽 「같은 소식이 가는 데 걸린 시간」 견줌 벽, 박물관 안내 벽판, 문 안내 벽판,
 // 출구, 안내 로봇, 조작법 안내판. 인물상·초상·로고 없음. 주제색: 황동색 + 전신 종이 띠의 크림색.
 // 체험: 나선 앞 「연표 / 발명가 / 사진 출처」 세 탭 창(공용 부품 src/tech/shared/lobbyTabs.ts), 견줌 벽 창, 안내 로봇(관을 고르면 문까지 길).
@@ -24,7 +24,7 @@ import { buildLobbyTabs, type LobbyTabsUI } from '../shared/lobbyTabs';
 import { guideRobot } from '../shared/robot';
 import { NOTE, noteEl } from '../shared/note';
 import { COMM_CREAM, COMM_HALLS, COMM_LOBBY_COLOR } from './registry';
-import { COMPARE, EVENTS, INVENTORS, SPIRAL, TABS_TEXT, TEXT } from './lobbyData';
+import { COMPARE, DOOR_FRAME, EVENTS, INVENTORS, SPIRAL, TABS_TEXT, TEXT } from './lobbyData';
 import { COMM_PHOTOS } from './photos';
 import { Pal, SPIRAL_MINIS, miniBongsu, miniComputer, miniRadio, miniSatellite, miniTelegraph, miniTelephone } from './minis';
 
@@ -515,6 +515,138 @@ function compareWall(bright: boolean, width: number): THREE.Group {
   return g;
 }
 
+// ───────── 입구 「정보 통신 기술이란」 판(교과서 첫 틀: 보내기 → 전하기 → 받기) ─────────
+
+/** 1600 × 1000 px: 제목 · 뜻 세 줄 · 세 칸 틀 그림(화살표) · 보기 한 줄 */
+function frameTexture(bright: boolean): THREE.CanvasTexture {
+  const W = 1600;
+  const Hc = 1000;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = Hc;
+  const g = c.getContext('2d')!;
+  const F = TEXT.frame;
+  const ink = bright ? '#2a2112' : '#f6ecd4';
+  const dim = bright ? '#4a3c22' : '#cdbf9c';
+  const brass = '#b8902f';
+  const bg = g.createLinearGradient(0, 0, W, Hc);
+  bg.addColorStop(0, bright ? '#f7eed8' : '#1c160e');
+  bg.addColorStop(1, bright ? '#ecdcb6' : '#120e09');
+  g.fillStyle = bg;
+  roundRect(g, 0, 0, W, Hc, 30);
+  g.fill();
+  g.lineWidth = 6;
+  g.strokeStyle = brass;
+  roundRect(g, 4, 4, W - 8, Hc - 8, 28);
+  g.stroke();
+  g.textBaseline = 'top';
+  g.font = `800 30px ${FONT}`;
+  g.fillStyle = brass;
+  g.fillText(F.kicker, 70, 54);
+  g.font = `900 66px ${FONT}`;
+  g.fillStyle = ink;
+  g.fillText(F.title, 70, 96);
+  g.font = `600 31px ${FONT}`;
+  let y = 196;
+  for (const line of F.lines) {
+    for (const l of wrapText(g, line, W - 140)) {
+      g.fillStyle = ink;
+      g.fillText(l, 70, y);
+      y += 44;
+    }
+    y += 8;
+  }
+  // 세 칸 틀
+  const top = Math.max(y + 24, 500);
+  const bw = 400;
+  const gap = (W - 140 - bw * 3) / 2;
+  F.steps.forEach((st, i) => {
+    const x = 70 + i * (bw + gap);
+    g.fillStyle = bright ? 'rgba(184,144,47,0.16)' : 'rgba(201,162,74,0.16)';
+    roundRect(g, x, top, bw, 250, 24);
+    g.fill();
+    g.lineWidth = 4;
+    g.strokeStyle = brass;
+    roundRect(g, x, top, bw, 250, 24);
+    g.stroke();
+    g.textAlign = 'center';
+    g.font = `900 52px ${FONT}`;
+    g.fillStyle = ink;
+    g.fillText(st.verb, x + bw / 2, top + 30);
+    g.font = `800 28px ${FONT}`;
+    g.fillStyle = brass;
+    g.fillText(st.who, x + bw / 2, top + 104);
+    g.font = `600 27px ${FONT}`;
+    g.fillStyle = dim;
+    let yy = top + 154;
+    for (const l of wrapText(g, st.what, bw - 40)) {
+      g.fillText(l, x + bw / 2, yy);
+      yy += 36;
+    }
+    g.textAlign = 'left';
+    if (i < 2) {
+      // 화살표(왼쪽 → 오른쪽, 끝까지 잇기)
+      const ax = x + bw + 12;
+      const ay = top + 125;
+      const len = gap - 24;
+      g.fillStyle = brass;
+      g.fillRect(ax, ay - 7, len - 26, 14);
+      g.beginPath();
+      g.moveTo(ax + len, ay);
+      g.lineTo(ax + len - 34, ay - 24);
+      g.lineTo(ax + len - 34, ay + 24);
+      g.closePath();
+      g.fill();
+    }
+  });
+  g.font = `700 27px ${FONT}`;
+  g.fillStyle = dim;
+  y = top + 290;
+  for (const l of wrapText(g, F.example, W - 140)) {
+    g.fillText(l, 70, y);
+    y += 38;
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
+/** 안내 로봇 창의 틀 그림(HTML) */
+function frameEl(): HTMLElement {
+  const F = TEXT.frame;
+  const box = document.createElement('div');
+  box.className = 'tm-frame';
+  const h = document.createElement('b');
+  h.className = 'tm-frame-t';
+  h.textContent = F.title;
+  box.appendChild(h);
+  for (const l of F.lines) {
+    const p = document.createElement('p');
+    p.textContent = l;
+    box.appendChild(p);
+  }
+  const row = document.createElement('ol');
+  row.className = 'tm-frame-row';
+  for (const st of F.steps) {
+    const li = document.createElement('li');
+    const v = document.createElement('strong');
+    v.textContent = st.verb;
+    const w = document.createElement('small');
+    w.textContent = st.who;
+    const d = document.createElement('span');
+    d.textContent = st.what;
+    li.append(v, w, d);
+    row.appendChild(li);
+  }
+  box.appendChild(row);
+  const ex = document.createElement('p');
+  ex.className = 'tm-frame-ex';
+  ex.textContent = F.example;
+  box.appendChild(ex);
+  return box;
+}
+
 // ───────── 체험: 세 탭 창(연표 / 발명가 / 사진 출처) ─────────
 
 class TabsExperience implements Experience {
@@ -698,6 +830,7 @@ class GuideExperience implements Experience {
   ) {}
   enter(x: ExperienceCtx): void {
     x.panel.title(TEXT.robot.name, TEXT.museum);
+    x.panel.body.appendChild(frameEl());
     x.panel.text([TEXT.doors.first, TEXT.robot.pick]);
     const list = document.createElement('div');
     list.className = 'mk-exp-halls';
@@ -707,7 +840,8 @@ class GuideExperience implements Experience {
       b.style.setProperty('--mk-hc', css(h.color));
       b.innerHTML = `<strong></strong><small></small>`;
       b.querySelector('strong')!.textContent = `${i + 1}관 · ${h.name}`;
-      b.querySelector('small')!.textContent = h.blurb;
+      const sm = b.querySelector('small')!;
+      sm.append(h.blurb, document.createElement('br'), DOOR_FRAME[h.id as keyof typeof DOOR_FRAME]);
       b.addEventListener('click', () => {
         this.lobby.guideTo(h.id);
         x.kit.toast(TEXT.robot.guide(h.name), 'info', 3200);
@@ -854,7 +988,7 @@ export class CommLobby implements Hall {
       if (kit.quality === 'high') kit.spot({ target: [x, 1.2, z], from: [x * 0.86, H - 0.2, z * 0.86], color: 0xfff4e6, intensity: 55, angle: 0.24, cone: true, coneOpacity: 0.07 });
       // 문패 옆 작은 판(관 이름 + 한 줄)
       const pa = doorAngle(i) + 0.19;
-      kit.panel({ title: h.name, kicker: `${i + 1}관`, body: h.blurb, color: h.color, width: 1.5, ratio: 0.56, pos: [Math.cos(pa) * (R - 0.2), Math.sin(pa) * (R - 0.2)], rotY: faceIn(pa), y: 1.75 });
+      kit.panel({ title: h.name, kicker: `${i + 1}관`, body: `${h.blurb}\n${DOOR_FRAME[h.id as keyof typeof DOOR_FRAME]}`, color: h.color, width: 1.5, ratio: 0.62, pos: [Math.cos(pa) * (R - 0.2), Math.sin(pa) * (R - 0.2)], rotY: faceIn(pa), y: 1.75 });
     });
     mergeStatic(dm, keep);
     kit.root.add(dm);
@@ -910,6 +1044,35 @@ export class CommLobby implements Hall {
       k.rotation.y = rot;
       kit.root.add(k);
       kit.collider.addBox(x, z, 1.1, 0.15, rot);
+    }
+
+    // ── 입구 「정보 통신 기술이란」 판(조작법 판의 맞은편) ──
+    {
+      const k = new THREE.Group();
+      const bw = 2.5;
+      const bh = (bw * 1000) / 1600;
+      const tex = frameTexture(kit.bright);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: kit.bright ? 0.05 : 0.75, roughness: 0.6 }));
+      face.position.set(0, 0.95 + bh / 2, 0.03);
+      face.userData.noAO = true;
+      k.add(face);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.1, bh + 0.1, 0.04), new THREE.MeshStandardMaterial({ color: 0x8a6a2a, metalness: 0.9, roughness: 0.35 }));
+      back.position.set(0, 0.95 + bh / 2, 0);
+      k.add(back);
+      const legM = darkMetal();
+      for (const sx of [-1.0, 1.0]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.95, 0.06), legM);
+        leg.position.set(sx, 0.475, -0.03);
+        k.add(leg);
+      }
+      const x = 6.6;
+      const z = R - 6.4;
+      const rot = -0.95;
+      k.position.set(x, 0, z);
+      k.rotation.y = rot;
+      mergeStatic(k);
+      kit.root.add(k);
+      kit.collider.addBox(x, z, 1.3, 0.15, rot);
     }
 
     // ── 안내 로봇 ──

@@ -230,7 +230,7 @@ function floor(c: Ctx): void {
 // ───────── 연도 띠 넷(공용 yearBand) ─────────
 
 function bands(c: Ctx): void {
-  const list: [number, { year: string; text: string }, number][] = [
+  const list: [number, { year?: string; text: string }, number][] = [
     [X_A, T.bands.A, A_COLOR],
     [X_B, T.bands.B, B_COLOR],
     [X_C, T.bands.C, C_COLOR],

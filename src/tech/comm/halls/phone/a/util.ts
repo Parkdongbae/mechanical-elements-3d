@@ -84,6 +84,20 @@ export class Bendy {
  * 흐르는 그래프(그림판): 줄마다 최근 값들을 오른쪽에서 왼쪽으로 흘려 그린다. push 로 한 칸씩 넣고 draw 로 다시 그린다.
  * rows: [이름, 색]. target(선택) — 점선으로 함께 그리는 목표 모양.
  */
+/** 밝은 방에서 판이 조명에 하얗게 바래지 않게: 빛을 받지 않는 재질로 바꿔 그린 색 그대로 보이게 */
+export function unlit(b: Board): void {
+  (b.mesh.material as THREE.Material).dispose();
+  b.mesh.material = new THREE.MeshBasicMaterial({ map: b.tex, toneMapped: false });
+}
+
+/** 색을 40 % 어둡게(밝은 종이 위 선) */
+function deepen(col: number): string {
+  const r = Math.round(((col >> 16) & 255) * 0.6);
+  const g = Math.round(((col >> 8) & 255) * 0.6);
+  const b = Math.round((col & 255) * 0.6);
+  return `rgb(${r},${g},${b})`;
+}
+
 export class ScopeBoard {
   readonly board: Board;
   private data: number[][];
@@ -100,6 +114,7 @@ export class ScopeBoard {
     this.data = rows.map(() => new Array(len).fill(0));
     const ph = 128 + rows.length * 150;
     this.board = new Board(640, ph, w, h, (g, W, H) => this.paint(g, W, H), bright ? 0.4 : 0.7);
+    if (bright) unlit(this.board);
   }
   push(vals: number[]): void {
     vals.forEach((v, i) => {
@@ -156,8 +171,9 @@ export class ScopeBoard {
         g.setLineDash([]);
       }
       const d = this.data[i]!;
-      g.strokeStyle = css(col);
-      g.lineWidth = 5;
+      // 밝은 방의 크림색 종이 위에서는 물결 색을 진하게(옅은 소리 색이 바래 보이지 않게)
+      g.strokeStyle = this.bright ? deepen(col) : css(col);
+      g.lineWidth = this.bright ? 7 : 5;
       g.beginPath();
       d.forEach((v, k) => {
         const px = 26 + (k / (d.length - 1)) * (W - 52);

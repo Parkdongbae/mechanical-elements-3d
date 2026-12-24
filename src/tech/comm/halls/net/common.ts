@@ -14,7 +14,7 @@ import type { HallKit } from '../../../../musk/kit/hallkit';
 import type { Experience, ExperienceCtx } from '../../../../musk/types';
 import type { ExpPanel } from '../../../../musk/kit/ui';
 import { darkMetal, emissive } from '../../../../musk/kit/mats';
-import { BRIGHT } from '../../../../musk/kit/theme';
+import { BRIGHT, isBright } from '../../../../musk/kit/theme';
 import { FONT, css, roundRect } from '../../../../musk/kit/text';
 import { sixCard, type SixCardHandle, type SixKey, type SixSpec } from '../../../shared/sixCard';
 import { noteEl, type NoteKey } from '../../../shared/note';
@@ -392,7 +392,11 @@ export class Board {
     this.tex = new THREE.CanvasTexture(cv);
     this.tex.colorSpace = THREE.SRGBColorSpace;
     this.tex.anisotropy = 8;
-    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: this.tex, emissive: 0xffffff, emissiveMap: this.tex, emissiveIntensity: glow, roughness: 0.6 }));
+    // 밝은 방에서는 조명을 받으면 판이 하얗게 바래 옅은 글·선이 안 보인다 → 빛을 받지 않는 판(그린 색 그대로)
+    const mat = isBright()
+      ? new THREE.MeshBasicMaterial({ map: this.tex, toneMapped: false })
+      : new THREE.MeshStandardMaterial({ map: this.tex, emissive: 0xffffff, emissiveMap: this.tex, emissiveIntensity: glow, roughness: 0.6 });
+    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
     this.redraw();
   }
   redraw(): void {

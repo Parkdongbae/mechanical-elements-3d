@@ -39,7 +39,7 @@ import { TEXT } from '../data';
 import { SLOTS, ROOM_H } from '../zone';
 import { FONT, css, roundRect } from '../../../../../musk/kit/text';
 import { Explode, explodeSlider } from '../../../../shared/explode';
-import { SoundRings, ScopeBoard, FlowLoop, testHook } from './util';
+import { SoundRings, ScopeBoard, FlowLoop, testHook, unlit } from './util';
 import type { Part } from './index';
 
 const S = TEXT.build;
@@ -160,7 +160,9 @@ export function buildBuild(c: Ctx, _tags: TagBag): Part {
   let lit = 0;
   let broken = -1; // 끊긴 단계(그 뒤는 빨갛게)
   const strip = new Board(1400, 170, 2.9, 0.352, () => {}, c.bright ? 0.4 : 0.7);
-  strip.mesh.position.set(0, 2.08, -0.38);
+  if (c.bright) unlit(strip);
+  // 띠판은 그래프판(1.13~1.99) 위로 띄워 그래프 윗부분을 가리지 않게
+  strip.mesh.position.set(0, 2.21, -0.38);
   G.add(strip.mesh);
   const drawStrip = (): void =>
     strip.setDraw((g, w, h) => {
@@ -202,7 +204,7 @@ export function buildBuild(c: Ctx, _tags: TagBag): Part {
   back.position.set(0, 1.56, -0.48);
   st.add(back);
   st.add(rod([0, TOP, -0.48], [0, 1.1, -0.48], 0.02, c.M.brass, 8));
-  st.add(rod([-1.4, TOP, -0.4], [-1.4, 2.26, -0.4], 0.018, c.M.brass, 8), rod([1.4, TOP, -0.4], [1.4, 2.26, -0.4], 0.018, c.M.brass, 8));
+  st.add(rod([-1.4, TOP, -0.4], [-1.4, 2.4, -0.4], 0.018, c.M.brass, 8), rod([1.4, TOP, -0.4], [1.4, 2.4, -0.4], 0.018, c.M.brass, 8));
 
   // 이름표(쉬움: 켜 둠 / 보통: 끔) — 한 판
   const tagMesh = tagSheet(
@@ -213,7 +215,7 @@ export function buildBuild(c: Ctx, _tags: TagBag): Part {
       { text: S.tags.iron, pos: [CXS - 0.02, AY - 0.13, 0.14], color: A_COLOR },
       { text: S.tags.magnet, pos: [CXS + 0.12, AY + 0.1, 0.16], color: A_COLOR },
       { text: S.tags.battery, pos: [-0.05, TOP + 0.36, -0.2], color: A_COLOR },
-      { text: S.tags.line, pos: [0.4, 1.44, -0.1], color: A_COLOR }
+      { text: S.tags.line, pos: [0.78, 1.1, -0.1], color: A_COLOR } // 그래프판 아래(판을 가리지 않게)
     ],
     0.042
   );

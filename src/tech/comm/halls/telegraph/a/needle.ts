@@ -154,9 +154,10 @@ export function buildNeedle(c: Ctx, tags: TagBag): Part {
   }
   const ex = new Explode(
     [
-      { obj: plate, dir: [0, 0, 1], dist: 0.34, label: L.front, labelOffset: [0.4, 0.14, 0] },
+      // 앞판·축은 값 표·사진으로 이름이 확인되지 않아 이름표 없이 떼어 보기만
+      { obj: plate, dir: [0, 0, 1], dist: 0.34 },
       { obj: coils, label: L.coil, labelOffset: [0, -0.1, 0] },
-      { obj: axles, dir: [0, 0, 1], dist: 0.12, label: L.axle, labelOffset: [-0.38, 0.1, 0.06] },
+      { obj: axles, dir: [0, 0, 1], dist: 0.12 },
       { obj: needleMark, label: L.needles, labelOffset: [0, -0.2, 0] },
       { obj: boardMark, label: L.board, labelOffset: [0, 0, 0.03] },
       { obj: handleG, label: L.handle, labelOffset: [0, 0.3, 0] },

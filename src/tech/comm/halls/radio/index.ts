@@ -1,4 +1,4 @@
-// 통신기술 박물관 — 전파관(radio). 방 60×26×7, 가운데 [0,0]. 로비 문은 서쪽 벽 가운데, 컴퓨터·인터넷관 문은 동쪽 벽 가운데.
+// 통신기술 박물관 — 전파관(radio). 방 60×26×7, 가운데 [0,0]. 전화관 문은 서쪽 벽 가운데, 컴퓨터·인터넷관 문은 동쪽 벽 가운데.
 // 구역(서 → 동): 「1864」 보이지 않는 물결 a/(x −30~−13) → 「1896」 선 없이 보내는 글 b/(x −13~3)
 //               → 「소리를 싣다」 c/(x 3~18) → 「그림을 싣다」 d/(x 18~30, 퀴즈 포함). 꼴은 zone.ts, 글은 data.ts, 공통 도우미는 common.ts.
 // 주인(이 파일·room.ts·a/·b/)이 먼저 짓고 합친 뒤, 다른 작업자 구역(c/·d/)을 짓고 그 정적 묶음을 따로 합친다.
@@ -58,7 +58,7 @@ export default function createHall(): Hall {
         reflect: 0.3,
         tile: 1.5,
         doors: [
-          { to: 'lobby', label: TEXT.doorLobby, kicker: TEXT.doorLobbyKicker, wall: 'w', offset: 0 },
+          { to: 'phone', label: TEXT.doorPrev, kicker: TEXT.doorPrevKicker, wall: 'w', offset: 0, color: 0xb8653a },
           { to: 'net', label: TEXT.doorNext, kicker: TEXT.doorNextKicker, wall: 'e', offset: 0, color: 0x3fa877 }
         ]
       });

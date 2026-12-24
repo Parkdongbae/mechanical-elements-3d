@@ -34,10 +34,12 @@ const PATHS: { pts: Pt[]; block: boolean }[] = [
   { pts: [[-0.8, 0.5, 0.3], [-0.5, 0.42, 0.3], [-0.24, 0.34, 0.3]], block: true }
 ];
 /** 닿는가: [산 뒤, 먼 곳] — null 은 값 표에 없어 견주지 않음 */
+// 값 표(V2-126~128)에 있는 것만: 중파는 산 뒤 ○(V2-126), 단파는 먼 곳 ○(V2-128), 초단파는 산 뒤 ×(V2-127).
+// 「중파·초단파는 먼 곳에 닿지 않는다」는 값 표에 근거가 없어 보이지 않는다(null).
 const REACH: (boolean | null)[][] = [
-  [true, false],
+  [true, null],
   [null, true],
-  [false, false]
+  [false, null]
 ];
 
 export function buildBands(c: Ctx, tags: TagBag): Part {
@@ -287,7 +289,7 @@ export function buildBands(c: Ctx, tags: TagBag): Part {
       st2.farDone = true;
       setMsg(S.exp.okFar, 'ok');
     } else if (k === 0) setMsg(S.exp.badFar, 'bad');
-    else setMsg(`${T.kinds[2]}: ${T.reach[1]}`, 'info');
+    else setMsg(`${T.kinds[2]} — ${T.mountain}: ${T.reach[1]}`, 'info');
   };
 
   const buildAsk = (): void => {
@@ -441,8 +443,8 @@ export function buildBands(c: Ctx, tags: TagBag): Part {
       const blink = 0.5 + 0.5 * Math.sin(st2.pulse * 6);
       nearMat.emissive.setHex(rn ? 0x2fa860 : rn === false && st2.kind >= 0 ? 0x802020 : 0x000000);
       nearMat.emissiveIntensity = rn !== null && st2.kind >= 0 ? 0.5 + 0.5 * blink : 0;
-      farMat.emissive.setHex(rf ? 0x2fa860 : st2.kind >= 0 ? 0x802020 : 0x000000);
-      farMat.emissiveIntensity = st2.kind >= 0 ? 0.5 + 0.5 * blink : 0;
+      farMat.emissive.setHex(rf ? 0x2fa860 : rf === false && st2.kind >= 0 ? 0x802020 : 0x000000);
+      farMat.emissiveIntensity = rf !== null && st2.kind >= 0 ? 0.5 + 0.5 * blink : 0;
     },
     exit() {
       st2.active = false;

@@ -24,6 +24,34 @@ const K = 80; // 코어 반 너비(그림 칸)
 const LEN = (W - 2 * X0) / K;
 const RAD = Math.PI / 180;
 
+/** 광섬유 통신 과정 한 줄: 전기 신호 → 송신기 → 광섬유 → 수신기 → 전기 신호(가운데 광섬유 칸이 아래 체험) */
+function processRow(): HTMLElement {
+  const box0 = el('div', { margin: '10px 0 6px', padding: '8px 10px', borderRadius: '10px', border: '1px solid rgba(79,154,216,0.55)', background: 'rgba(79,154,216,0.10)' });
+  box0.appendChild(el('div', { fontWeight: '800', marginBottom: '6px' }, S.processTitle));
+  const row = el('div', { display: 'flex', alignItems: 'stretch', gap: '2px', flexWrap: 'nowrap' });
+  S.process.forEach((st, i) => {
+    if (i > 0) row.appendChild(el('div', { alignSelf: 'center', fontWeight: '800', color: '#d88a1e' }, '→'));
+    const fiber = i === 2;
+    const light = fiber;
+    const cell = el('div', {
+      flex: '1 1 0',
+      minWidth: '0',
+      padding: '5px 2px',
+      wordBreak: 'keep-all',
+      borderRadius: '8px',
+      textAlign: 'center',
+      border: fiber ? '2px solid #d88a1e' : '1px solid rgba(127,127,127,0.55)',
+      background: light ? 'rgba(255,214,90,0.22)' : i === 0 || i === 4 ? 'rgba(79,154,216,0.16)' : 'rgba(127,127,127,0.10)'
+    });
+    cell.appendChild(el('div', { fontWeight: '800', fontSize: '0.88em' }, st.t));
+    cell.appendChild(el('div', { fontSize: '0.72em', lineHeight: '1.25', marginTop: '2px' }, st.d));
+    row.appendChild(cell);
+  });
+  box0.appendChild(row);
+  box0.appendChild(el('div', { fontSize: '0.9em', lineHeight: '1.5', marginTop: '6px' }, S.processText));
+  return box0;
+}
+
 export function buildFiber(c: Ctx, tags: TagBag): Part {
   const [px, pz] = SLOT.pos;
   const PH = 0.8;
@@ -377,6 +405,7 @@ export function buildFiber(c: Ctx, tags: TagBag): Part {
             } }
         ]);
       });
+      p.body.appendChild(processRow());
       explodeSlider(p, ex);
       addNote(p, 'exp');
       addNote(p, 'simple');
