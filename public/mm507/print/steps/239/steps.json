@@ -1,0 +1,109 @@
+{
+ "no": 239,
+ "steps": [
+  {
+   "img": "steps/239/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 30 mm 3개, 15 mm 10개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/239/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 세 기둥이 앞을 보고, 기둥 두 개가 위에 와야 해요. 15 mm 꼬치 10개를 C4, C9, D3, J15, K15, M1, M15, O2, O3, T11 구멍에 하나씩 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(기둥 세 개와 위 턱 두 개가 한 몸)",
+     "n": 1,
+     "icon": "steps/239/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/239/step-03.webp",
+   "text": "기어를 손잡이가 앞으로 오게 들고 아래 기둥에 끝까지 끼워요. 손잡이는 왼쪽 아래에 두어요. 30 mm 꼬치 1개를 기어 가운데 굵은 통의 옆 구멍에 밀어 넣어요. 양쪽으로 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "기어(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/239/part-gear.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/239/step-04.webp",
+   "text": "왼쪽 멈추개를 왼쪽 위 기둥에 끝까지 끼워요. 뾰족한 코가 오른쪽에서 아래를 봐야 해요. 30 mm 꼬치 1개를 굵은 통의 옆 구멍에 위에서 밀어 넣어요. 양쪽으로 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 멈추개(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/239/part-left.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/239/step-05.webp",
+   "text": "오른쪽 멈추개를 오른쪽 위 기둥에 끝까지 끼워요. 뾰족한 코가 왼쪽에서 아래를 봐야 해요. 30 mm 꼬치 1개를 굵은 통의 옆 구멍에 위에서 밀어 넣어요. 양쪽으로 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른쪽 멈추개(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/239/part-right.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/239/step-06.webp",
+   "text": "두 멈추개를 살짝 들었다 놓아요. 코가 골에 떨어지지 않으면 기어를 조금 돌려요. 이제 기어 손잡이를 양쪽으로 밀어 봐요. 3 mm쯤 흔들리다가 걸리면 잘된 것이에요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/239/step-07.webp",
+   "text": "한 손으로 오른쪽 멈추개를 위 턱에 닿을 때까지 들고 있어요. 다른 손으로 기어 손잡이를 시계 방향으로 천천히 돌려요. 이 두 개를 넘긴 뒤 거꾸로 밀어 봐요. 왼쪽 코에 걸려 멈춰요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/239/step-08.webp",
+   "text": "오른쪽을 내려놓고 이번에는 왼쪽 멈추개를 들어요. 기어를 시계 반대 방향으로 천천히 돌려요. 거꾸로 밀면 오른쪽 코에 걸려요. 도는 이와 코 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

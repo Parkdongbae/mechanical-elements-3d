@@ -1,0 +1,136 @@
+{
+ "no": 233,
+ "steps": [
+  {
+   "img": "steps/233/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 35 mm 1개, 30 mm 1개, 25 mm 2개, 20 mm 14개, 15 mm 11개예요. 자른 끝은 사포로 다듬어요. 100원 동전 14개도 준비해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/233/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 세 기둥이 앞을 봐야 해요. 15 mm 꼬치 11개를 B8, E5, F4, G11, G12, H14, K15, L13, O5, Q6, R7 구멍에 하나씩 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(세 기둥과 막대 받침 턱, 두 막이가 한 몸)",
+     "n": 1,
+     "icon": "steps/233/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 11,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/233/step-03.webp",
+   "text": "뒤판을 책상에 눕혀요. 뒤 원판을 가운데 기둥에 끼워요. 통이 앞을 봐야 해요. 20 mm 꼬치 14개를 원판의 구멍에 하나씩 끝까지 꽂아요. 이 꼬치들이 바퀴의 핀이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 원판(가운데 통이 한 몸)",
+     "n": 1,
+     "icon": "steps/233/part-back.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 14,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/233/step-04.webp",
+   "text": "롤러를 롤러 레버의 짧은 핀에 끼워요. 레버의 큰 구멍을 왼쪽 기둥에 끼워요. 이때 원판을 살살 돌려서 롤러가 위쪽 두 핀 사이로 들어가게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "롤러 레버(동전 통이 한 몸)",
+     "n": 1,
+     "icon": "steps/233/part-lever.webp"
+    },
+    {
+     "kind": "print",
+     "label": "롤러",
+     "n": 1,
+     "icon": "steps/233/part-roller.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/233/step-05.webp",
+   "text": "막대 폴을 오른쪽 기둥에 끼워요. 뾰족한 끝이 두 핀 사이로 들어가고, 막대가 아래의 받침 턱에 얹혀야 해요. 25 mm 꼬치 두 개를 두 기둥의 옆 구멍에 하나씩 밀어 넣어요. 오른쪽 기둥은 위에서, 왼쪽 기둥은 왼쪽 위에서 비스듬히 넣어요. 양쪽으로 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대 폴",
+     "n": 1,
+     "icon": "steps/233/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/233/step-06.webp",
+   "text": "앞 창살판의 작은 구멍 14개를 핀에 맞춰요. 뒤 원판의 통에 닿을 때까지 고르게 눌러요. 30 mm 꼬치를 손잡이 옆의 홈으로 넣어 가운데 기둥의 구멍에 끼워요. 양쪽으로 똑같이 나오게 해요. 이제 바퀴가 못 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 창살판(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/233/part-front.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/233/step-07.webp",
+   "text": "동전 14개를 동전 통에 넣어요. 35 mm 꼬치를 통의 옆 구멍에 밀어 넣어 동전을 막아요. 양쪽으로 똑같이 나오게 해요. 뒤판을 다시 세워요. 막대를 손으로 살짝 들었다 놓아 보세요. 제 무게로 툭 떨어지면 잘 된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "100원 동전",
+     "n": 14,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/233/step-08.webp",
+   "text": "손잡이를 시계 반대 방향으로 천천히 돌려요. 롤러가 핀 하나를 넘고, 막대가 들렸다가 툭 떨어져요. 이제 손을 놓아 보세요. 롤러가 다음 홈에 앉으면서 바퀴를 되돌려요. 뻑뻑해서 안 돌아가면 손으로 조금 되돌려 주세요. 홈 가까이 오면 롤러가 마저 끌어요. 손잡이를 거꾸로 더 돌리면 막대 끝에 핀이 걸려 딱 멈춰요. 툭 떨어진 자리에서 7도쯤 되돌아간 자리예요. 멈춘 바퀴를 더 세게 비틀지 않아요. 두 원판 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
