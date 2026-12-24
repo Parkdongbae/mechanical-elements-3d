@@ -1,0 +1,131 @@
+{
+ "no": 225,
+ "steps": [
+  {
+   "img": "steps/225/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 50 mm 3개, 30 mm 2개, 25 mm 1개, 15 mm 10개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/225/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 두 기둥이 앞을 봐야 해요. 15 mm 꼬치 10개를 F2, F3, F6, G2, H2, J9, T13, T14, U13, U14 구멍에 하나씩 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(두 기둥과 양옆 벽, 누름 판, 멈춤 폴 홈이 한 몸)",
+     "n": 1,
+     "icon": "steps/225/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/225/step-03.webp",
+   "text": "뒤판을 책상에 눕혀요. 왼쪽 기둥 아래에 옆으로 트인 둥근 홈이 있어요. 멈춤 폴의 둥근 머리를 이 홈에 앞에서 넣어요. 비스듬히 깎인 코 끝은 오른쪽에 오고, 깎인 쪽이 앞을 봐야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "멈춤 폴(바퀴 속에 들어가요)",
+     "n": 1,
+     "icon": "steps/225/part-stop.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/225/step-04.webp",
+   "text": "톱니바퀴를 막힌 면이 앞으로 오게 들고 왼쪽 기둥에 끼워요. 멈춤 폴과 누름 판(얇고 휘어지는 판)이 바퀴 속으로 들어가요. 바퀴를 시계 반대 방향으로 살살 돌리며 끝까지 눌러요. 30 mm 꼬치 하나를 왼쪽 기둥의 옆 구멍에 왼쪽에서 밀어 넣어요. 양쪽으로 똑같이 나오게 해요. 이제 바퀴가 못 빠져요. 뒤판을 다시 세워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "래칫 바퀴(톱니 20개)",
+     "n": 1,
+     "icon": "steps/225/part-wheel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/225/step-05.webp",
+   "text": "팔을 두 벽 사이에 넣고 동그란 구멍을 오른쪽 기둥에 끼워요. 손잡이가 위에 오고 앞을 봐야 해요. 남은 30 mm 꼬치를 이 기둥의 옆 구멍에 오른쪽에서 밀어 넣어요. 양쪽으로 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "팔(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/225/part-arm.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/225/step-06.webp",
+   "text": "50 mm 꼬치 세 개를 오른쪽 높은 벽의 세 구멍에 하나씩 넣어요. 팔 앞을 지나 왼쪽 높은 벽 속 끝까지 밀어요. 이 꼬치들은 팔이 앞으로 못 나오게 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 3,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/225/step-07.webp",
+   "text": "폴의 동그란 구멍을 손잡이에 끼워 팔까지 밀어요. 창살이 있는 면이 앞을 봐야 해요. 폴의 뾰족한 코를 바퀴 위쪽 톱니 사이에 내려놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "폴(앞 가리개가 한 몸)",
+     "n": 1,
+     "icon": "steps/225/part-pawl.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/225/step-08.webp",
+   "text": "25 mm 꼬치를 손잡이의 옆 구멍에 위에서 밀어 넣어요. 위아래로 똑같이 나오게 해요. 폴이 앞으로 못 빠져요. 폴을 손으로 살짝 들었다 놓아 보세요. 제 무게로 떨어지면 잘 된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/225/step-09.webp",
+   "text": "손잡이를 두 손가락으로 쥐고 팔이 벽에 닿을 때까지 왼쪽으로 천천히 밀어요. 바퀴가 톱니 하나만큼 돌아요. 이제 오른쪽 벽에 닿을 때까지 되돌려요. 폴만 톱니를 타고 넘고 바퀴는 멈춰 있어요. 바퀴가 폴에 끌려 조금 되돌아가도 속의 멈춤 폴이 곧 붙잡아요. 다시 밀기 시작하면 처음 9 mm쯤은 손잡이가 헛가요. 폴의 코가 톱니에 닿으러 가는 거리예요. 1초에 두 번보다 빠르게 흔들지 않아요. 톱니와 폴 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

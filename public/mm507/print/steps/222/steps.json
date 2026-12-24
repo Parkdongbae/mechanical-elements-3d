@@ -1,0 +1,142 @@
+{
+ "no": 222,
+ "steps": [
+  {
+   "img": "steps/222/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 15 mm 11개, 20 mm 1개, 25 mm 2개예요. 자른 끝은 사포로 다듬어요. 이 사이를 손톱으로 훑어 부스러기를 떼어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/222/step-02.webp",
+   "text": "받침판을 뒤판에 대요. 목이 가는 높은 기둥이 오른쪽 아래에 와요. 15 mm 꼬치 11개를 받침판 구멍을 지나 E12·F15·F8·H11·H5·K15·K4·N12·N4·P9·Q5 구멍에 꽂아요. 꼬치 끝이 받침판 앞면과 나란해질 때까지 밀어요. 뒤판 뒤로 3 mm쯤 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(두 기둥 한 몸)",
+     "n": 1,
+     "icon": "steps/222/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 11,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/222/step-03.webp",
+   "text": "뒤 팔(둥근 끝이 작은 쪽)을 왼쪽 기둥에 끼워요. 둥근 턱이 앞을 보고, 작은 구멍이 오른쪽에 와요. 25 mm 꼬치 1개를 작은 구멍에 앞에서 밀어 넣어요. 꼬치 뒤 끝이 팔의 뒷면과 나란하면 돼요. 이 꼬치가 핀이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 팔(둥근 끝이 작은 막대)",
+     "n": 1,
+     "icon": "steps/222/part-arm-back.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/222/step-04.webp",
+   "text": "왼쪽 큰 바퀴를 왼쪽 기둥에 끼워요. 둥근 단이 앞을 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 큰 바퀴(이 24개)",
+     "n": 1,
+     "icon": "steps/222/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/222/step-05.webp",
+   "text": "작은 기어를 핀 꼬치에 끼워요. 얕은 홈이 뒤를 보게 해요. 이어서 손잡이 기어를 오른쪽 기둥에 끼워요. 둥근 턱이 앞을 보고, 기어의 넓은 쪽이 오른쪽에 와요. 바퀴를 조금씩 돌리면 이가 서로 물려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "작은 기어(이 18개)",
+     "n": 1,
+     "icon": "steps/222/part-small.webp"
+    },
+    {
+     "kind": "print",
+     "label": "손잡이 기어(이 24개, 구멍이 가운데에서 벗어남)",
+     "n": 1,
+     "icon": "steps/222/part-driver.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/222/step-06.webp",
+   "text": "링크의 큰 고리를 손잡이 기어의 둥근 턱에, 작은 구멍을 핀 꼬치에 끼워요. 얕은 홈이 앞을 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "링크(큰 고리가 달린 막대)",
+     "n": 1,
+     "icon": "steps/222/part-link.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/222/step-07.webp",
+   "text": "앞 팔(둥근 끝이 큰 쪽)을 둥근 턱이 뒤를 보게 해요. 큰 구멍은 왼쪽 기둥에, 작은 구멍은 핀 꼬치에 끼워요. 20 mm 꼬치 1개를 왼쪽 기둥 끝의 구멍에 옆으로 밀어 넣어요. 양쪽이 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 팔(둥근 끝이 큰 막대)",
+     "n": 1,
+     "icon": "steps/222/part-arm-front.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/222/step-08.webp",
+   "text": "손잡이 판을 오른쪽 기둥에 끼워요. 손잡이 기어의 돌기 둘이 손잡이 판의 구멍 둘에 들어가고, 손잡이가 오른쪽에 와요. 끝까지 누른 채 25 mm 꼬치 1개를 통의 옆 구멍에 아래에서 밀어 넣어요. 양쪽이 비슷하게 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 판(손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/222/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/222/step-09.webp",
+   "text": "손잡이를 잡고 시계 반대 방향으로 천천히 돌려요. 왼쪽 바퀴의 표시 홈을 보며 언제 빨라지고 언제 느려지는지 찾아봐요. 손가락은 손잡이만 잡아요. 거꾸로 돌려도 돌아가요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
