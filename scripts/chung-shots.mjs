@@ -117,7 +117,7 @@ async function walkTo(p, id, ms = 12000) {
 
 if (homeMode) {
   const p = await open('');
-  await p.waitForSelector('.home-museums', { timeout: 20000 });
+  await p.waitForSelector('.gate-doors', { timeout: 20000 });
   const row = await p.evaluate(() => {
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
     const a = r('.home-chung');
@@ -126,7 +126,7 @@ if (homeMode) {
     return { chung: a && [a.x, a.y, a.width, a.height].map(Math.round), musk: b && [b.x, b.y, b.width, b.height].map(Math.round), aboveMd: !!(a && md && a.y < md.y), sameRow: !!(a && b && Math.abs(a.y - b.y) < 2) };
   });
   console.log('home row', JSON.stringify(row));
-  await p.locator('.home-museums-group').scrollIntoViewIfNeeded();
+  await p.locator('.gate-museum').scrollIntoViewIfNeeded();
   await p.evaluate(() => window.scrollBy(0, -60));
   await p.waitForTimeout(600);
   await shot(p, `home-${tag}`);

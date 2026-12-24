@@ -1,4 +1,4 @@
-/* 「일론 머스크 박물관」 HUD — 접두어 mk- (홈 카드는 home-musk-). 전시장이 늘 어두워 HUD 도 테마와 상관없이 어두운 유리 */
+/* 「일론 머스크 박물관」 HUD — 접두어 mk-. 전시장이 늘 어두워 HUD 도 테마와 상관없이 어두운 유리 */
 
 .mk-hud {
   --mk-c: #6ea8ff;
@@ -1137,77 +1137,6 @@
   }
 }
 
-/* ── 홈 카드(507 카드와 같은 크기·모양: home-mm 을 함께 쓴다) ── */
-.home-musk-figs {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: none;
-}
-
-.home-musk-fig {
-  position: relative;
-  display: block;
-  flex: none;
-  width: 96px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
-  /* 그림이 오기 전·못 받았을 때: 어두운 전시장 색 + 관 주제색 빛 */
-  background: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--mk-fc) 55%, transparent), transparent 70%), linear-gradient(180deg, #121826, #070a10);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-
-.home-musk-fig img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* 아래 띠: 관 주제색 */
-.home-musk-fig::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--mk-fc);
-  opacity: 0.85;
-}
-
-.home-musk-fig + .home-musk-fig {
-  margin-left: -26px;
-}
-
-.home-musk-fig:nth-child(1) {
-  transform: rotate(-3deg);
-}
-
-.home-musk-fig:nth-child(2) {
-  z-index: 1;
-}
-
-.home-musk-fig:nth-child(3) {
-  transform: rotate(3deg);
-}
-
-@media (max-width: 820px) {
-  .home-musk .home-mm-body {
-    flex: 1 1 100%;
-  }
-  .home-musk-fig {
-    width: 72px;
-  }
-  .home-musk-fig + .home-musk-fig {
-    margin-left: -20px;
-  }
-}
-
 /* 관 안에서 앱 왼쪽 위 이름 「박물관 로비」도 누를 수 있게(Museum.syncNav) */
 #mode-name.mk-nav-link {
   cursor: pointer;
@@ -1842,53 +1771,6 @@
 
 .mk-exp .mk-tl-go {
   color: var(--mk-c);
-}
-
-/* ── 홈 「기업인 박물관」 줄: 카드 세 장(넓은 화면 3열, 가운데 너비 2열 + 아래 한 장 넓게, 좁은 화면 1열) ── */
-.home-museums {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.home-museums > .home-mm {
-  margin-top: 0;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 12px 14px;
-}
-
-/* 카드 안: 윗줄 = 그림 + 입장 단추, 아랫줄 = 글 */
-.home-museums .home-musk-figs {
-  order: 0;
-}
-
-.home-museums .home-mm-go {
-  order: 1;
-  margin-left: auto;
-}
-
-.home-museums .home-mm-body {
-  order: 2;
-  flex: 1 1 100%;
-}
-
-@media (max-width: 1180px) {
-  .home-museums {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .home-museums > .home-mm:nth-child(3) {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 720px) {
-  .home-museums {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .home-museums > .home-mm:nth-child(3) {
-    grid-column: auto;
-  }
 }
 
 /* ───────── 이병철·이건희 박물관(같은 HUD·키트, 색만 다르게: data-museum="lee" — 따뜻한 금색) ───────── */

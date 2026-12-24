@@ -61,7 +61,7 @@ export class HUD {
     this.renderSettings();
 
     const homeBtn = this.require('#home-btn');
-    homeBtn.innerHTML = ICON.home;
+    homeBtn.innerHTML = ICON.back;
     homeBtn.addEventListener('click', () => this.callbacks.onHome());
 
     const hintBtn = this.require('#hint-btn');
@@ -304,7 +304,7 @@ export class HUD {
     this.missionDone.classList.remove('hidden');
     this.missionDone.innerHTML = `
       <span class="done-text">${ICON.check}<span>완성! ${text}</span></span>
-      ${this.nextName ? `<button type="button" class="btn-primary btn-next"><span>다음 · ${this.nextName}</span>${ICON.next}</button>` : `<button type="button" class="btn-primary btn-next"><span>홈으로</span>${ICON.next}</button>`}`;
+      ${this.nextName ? `<button type="button" class="btn-primary btn-next"><span>다음 · ${this.nextName}</span>${ICON.next}</button>` : `<button type="button" class="btn-primary btn-next"><span>수업으로</span>${ICON.next}</button>`}`;
     this.missionDone.querySelector('.btn-next')?.addEventListener('click', () => {
       if (this.nextName) this.callbacks.onNextMission();
       else this.callbacks.onHome();
