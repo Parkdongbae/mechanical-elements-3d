@@ -77,7 +77,7 @@ const ROWS: ElecRow[] = [
     star: '저항 바꿔 밝기 견주기',
     mini: (c) => miniResistor(c),
     stations: 9,
-    hall: null
+    hall: () => import('./halls/parts')
   },
   {
     // E2-050

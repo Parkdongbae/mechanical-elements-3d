@@ -1,5 +1,5 @@
 // 전기·전자 박물관 — 전기를 다루기까지의 관. 방 52×24×7(나무 판 두른 실험실), 가운데 [0,0]. 서쪽 문 = 박물관 로비, 동쪽 문 = 전자의 시대 관
-// (그 관이 아직 닫혀 있으면 그 문도 박물관 로비로 간다). 들어서는 자리 SPAWN(동쪽을 봄).
+// (그 관이 아직 닫혀 있으면 부품 도감의 관, 그 관도 닫혀 있으면 박물관 로비로 간다). 들어서는 자리 SPAWN(동쪽을 봄).
 // 구역(서 → 동): 들어가는 곳 → A 모으고, 흘리고 a/ → B 전류의 힘 b/ → C 같은 짜임을 거꾸로 crank/(★) · c/ → D 켜고, 보내고 d/(퀴즈 포함).
 // 자리는 zone.ts, 글은 data.ts, 공통 도우미는 common.ts, 구역 약속은 README.md.
 // 전시대 하나가 짓다가 멈춰도 관은 열리게 하나씩 try/catch 로 감싼다. 정적인 것은 관을 다 지은 뒤 한 번에 합친다.
@@ -78,7 +78,9 @@ export default function createHall(): Hall {
           { to: 'lobby', label: TEXT.doorLobby, kicker: TEXT.doorLobbyKicker, wall: 'w', offset: 0, color: SPARK_COLOR },
           next
             ? { to: 'semi', label: TEXT.doorNext, kicker: TEXT.doorNextKicker, wall: 'e', offset: 0, color: 0x2a8fa8 }
-            : { to: 'lobby', label: TEXT.doorLobby, kicker: TEXT.doorLobbyKicker, wall: 'e', offset: 0, color: SPARK_COLOR }
+            : isElecHallOpen('parts')
+              ? { to: 'parts', label: TEXT.doorParts, kicker: TEXT.doorNextKicker, wall: 'e', offset: 0, color: 0x3f9a52 }
+              : { to: 'lobby', label: TEXT.doorLobby, kicker: TEXT.doorLobbyKicker, wall: 'e', offset: 0, color: SPARK_COLOR }
         ]
       });
       const c = makeCtx(kit);

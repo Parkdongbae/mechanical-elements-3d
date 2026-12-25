@@ -57,6 +57,8 @@ export const TEXT = {
   doorLobby: '박물관 로비',
   doorLobbyKicker: '로비',
   doorNext: '전자의 시대 관',
+  /** 전자의 시대 관이 닫혀 있는 동안 동쪽 문이 이어지는 관 */
+  doorParts: '부품 도감의 관',
   doorNextKicker: '다음 관',
   zones: [
     { k: '첫째 구역 · 1745 ~', t: '모으고, 흘리고' },
@@ -84,9 +86,11 @@ export const TEXT = {
   exit: {
     kicker: '나가는 길',
     title: '다음 관으로 — 전자의 시대 관',
+    titleParts: '다음 관으로 — 부품 도감의 관',
     titleLobby: '나가는 문 — 박물관 로비로',
     body: '전기를 멀리 보내고 불을 켜게 되자, 신호를 키우고 한쪽으로만 흘리는 부품이 필요해졌어요. {문}',
     go: '다음 관에서 진공관과 반도체를 만나요.',
+    goParts: '다음 관에서 회로에 쓰는 부품을 하나씩 만나요.',
     goLobby: '이 이야기는 전자의 시대 관에서 이어져요. 이 문은 박물관 로비로 가요.'
   },
   gates: {
