@@ -1,0 +1,96 @@
+{
+ "no": 249,
+ "steps": [
+  {
+   "img": "steps/249/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 15 mm 12개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/249/step-02.webp",
+   "text": "뒤판만 책상에 눕혀요. 바닥판은 쓰지 않아요. 입체 그림에는 뒤판이 서 있지만 실제로는 눕혀 놓고 해요. 받침을 뒤판 위에 세워요. 소켓의 창이 몸 쪽을 봐야 해요. 15 mm 꼬치 12개를 B3, C2, D1, B13, C14, D15, T3, S2, R1, T13, S14, R15 구멍에 하나씩 꽂아요. 꼬치 윗면이 받침 발과 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(아래 관과 소켓 아래 반쪽이 한 몸)",
+     "n": 1,
+     "icon": "steps/249/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 12,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/249/step-03.webp",
+   "text": "공 달린 위 관을 똑바로 세워 들어요. 공을 소켓 아래 반쪽에 내려놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "공 달린 위 관",
+     "n": 1,
+     "icon": "steps/249/part-ball.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/249/step-04.webp",
+   "text": "소켓 위 반쪽을 위 관 위에서 내려 씌워요. 넓은 귀가 아래로, 작은 창 넷이 앞으로 와야 해요. 두 귀의 오목한 자리에 받침의 볼록한 턱이 쏙 들어가면 맞아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "소켓 위 반쪽",
+     "n": 1,
+     "icon": "steps/249/part-top.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/249/step-05.webp",
+   "text": "두 귀의 구멍에 나비 볼트를 하나씩 넣어요. 위에서 볼 때 시계 방향으로 돌려요. 볼트 머리가 귀에 닿으면 멈춰요. 두 볼트를 번갈아 조금씩 죄어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "나비 볼트",
+     "n": 2,
+     "icon": "steps/249/part-bolt.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/249/step-06.webp",
+   "text": "위 관의 굵은 끝을 잡고 천천히 기울여요. 오른쪽, 왼쪽, 앞, 뒤로 꺾어 봐요. 어느 쪽이든 조금 가다가 멈춰요. 공 속의 턱이 소켓 속의 턱에 닿은 거예요. 멈춘 다음에는 더 세게 밀지 않아요. 옅은 그림은 곧게 섰을 때예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "공 달린 위 관",
+     "n": 1,
+     "icon": "steps/249/part-ball.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/249/step-07.webp",
+   "text": "위 관을 꺾은 채 손을 옆으로 빙 둘러 돌려요. 관 끝이 둥근 고리를 그려요. 앞의 창으로 공에 파인 금을 봐요. 금이 움직이면 공이 소켓 안에서 구르는 거예요. 관을 제 축 둘레로 돌려도 돌아가요. 옅은 그림은 지나온 자리예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "공 달린 위 관",
+     "n": 1,
+     "icon": "steps/249/part-ball.webp"
+    }
+   ]
+  }
+ ]
+}
