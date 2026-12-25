@@ -29,7 +29,7 @@ import { sfx } from '../../../../musk/kit/audio';
 import { sixCard } from '../../../shared/sixCard';
 import { photoFigure, photoFrame, photosFor } from '../../../shared/photo';
 import { ROBOT_PHOTOS } from '../../photos';
-import { ROOM_W, ROOM_D, type Slot } from './zone';
+import { ROOM_W, ROOM_D, ROOM_H, type Slot } from './zone';
 import { UI, type LinkText, type StationText } from './data';
 
 /** 관 주제색: 황동 갈색 + 옅은 황토(registry 의 elem 색과 같다) */
@@ -213,6 +213,11 @@ export function light(
   fix.lookAt(...to);
   fix.rotateX(-Math.PI / 2);
   c.statics.add(fix);
+  // 등 몸통을 천장에 매다는 봉(정적 묶음에 합쳐진다)
+  const y0 = from[1] + 0.1;
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, ROOM_H - y0, 8), c.M.can);
+  rod.position.set(from[0], (ROOM_H + y0) / 2, from[2]);
+  c.statics.add(rod);
   if (o.cone && !c.kit.bright) {
     const d = new THREE.Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
     const len = d.length();

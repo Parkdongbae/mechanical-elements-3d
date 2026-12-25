@@ -62,8 +62,8 @@ const ROWS: RobotRow[] = [
     what: '물레바퀴로 켜는 톱, 캠으로 움직이는 물시계 인형, 자격루, 글 쓰는 인형, 기계 오리, 구멍 카드로 짜는 무늬',
     star: '캠과 링크로 오토마타 움직이기',
     mini: (c) => miniCamDoll(c),
-    stations: 10,
-    hall: null
+    stations: 11,
+    hall: () => import('./halls/auto')
   },
   {
     // RV2-042, RV2-044
