@@ -76,8 +76,8 @@ const ROWS: EnergyRow[] = [
     what: '신에너지와 재생 에너지, 수소, 연료 전지, 원자력 발전, 에너지 모아 두기, 양수 발전, 전지, 효율, 아끼는 기술',
     star: '마을의 하루 전기 맞추기',
     mini: (c) => miniBattery(c),
-    stations: 9,
-    hall: null
+    stations: 10,
+    hall: () => import('./halls/future')
   },
   {
     // EV2-019, EV2-024
@@ -99,7 +99,7 @@ const ROWS: EnergyRow[] = [
 const SOON_INTRO: Record<EnergyHallId, string> = {
   fire: '불과 물과 바람의 힘이 증기 기관을 거쳐 전기가 되기까지, 에너지가 꼴을 바꾸는 길을 따라가요.',
   renew: '태양·물·바람·땅속 열처럼 다시 얻을 수 있는 에너지로 전기를 만드는 길을 살펴봐요.',
-  future: '수소와 원자력 같은 새 에너지를 알아보고, 남는 전기를 모아 두는 방법으로 마을의 하루를 맞춰 봐요.',
+  future: '수소 에너지와 원자력 발전을 알아보고, 남는 전기를 모아 두는 방법으로 마을의 하루를 맞춰 봐요.',
   lab: '「전기를 우리 손으로 만들 수 있을까?」라는 문제를 여섯 걸음으로 풀어 낮과 밤에 일하는 발전 장치를 만들어요.'
 };
 

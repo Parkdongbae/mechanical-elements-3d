@@ -49,8 +49,8 @@ const ROWS: FusionRow[] = [
     what: '스마트폰, 드론과 건강 관리, 사물 인터넷, 자연에서 빌려 온 생각, 웨어러블 로봇, 3D 바이오 프린팅, 협력 지능형 교통, 4차 산업 혁명',
     star: '기술 카드 합치기',
     mini: (c) => miniCardJoin(c),
-    stations: 10,
-    hall: null
+    stations: 11, // 전시대 10 + 퀴즈
+    hall: () => import('./halls/blend')
   },
   {
     // FV-033
