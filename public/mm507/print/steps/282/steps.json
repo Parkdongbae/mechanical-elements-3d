@@ -1,0 +1,155 @@
+{
+ "no": 282,
+ "steps": [
+  {
+   "img": "steps/282/step-01.webp",
+   "text": "꼬치를 잘라요. 15 mm 12개, 20 mm 3개, 25 mm 1개, 30 mm 1개, 45 mm 1개예요. 자른 끝은 사포로 다듬어요. 면실은 40 cm로 잘라요. 눈금을 색칠하면 더 잘 보여요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/282/step-02.webp",
+   "text": "뒤판에 15 mm 꼬치 12개를 꽂아요. 자리는 G1, K1, O1, C5, E6, R5, T8, N15, O15, P15, Q15과 K10이에요. 모두 뒤판 뒤로 2 mm 나오게 해요. K10 꼬치에 원판을 끼워요. 핀이 앞을 보고 위쪽에 오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 12,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "원판(핀이 한 몸)",
+     "n": 1,
+     "icon": "steps/282/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/282/step-03.webp",
+   "text": "이제 책상에서 해요. 받침판을 눈금이 위로 보게 놓아요. 막대의 둥근 구멍을 받침판의 구멍에 맞춰 놓고 곧게 세워요. 랙은 얇은 막이 위로 보게 들고, 막이 없는 가운데 골을 부채꼴의 키 큰 가운데 이에 맞춰 내려놓아요. 랙이 막대와 같은 높이로 눕지 않으면 잘못 끼운 것이에요. 도르래는 가는 통 쪽을 아래로 해서 작은 구멍에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(추의 눈금이 새겨짐)",
+     "n": 1,
+     "icon": "steps/282/part-base.webp"
+    },
+    {
+     "kind": "print",
+     "label": "흔들막대(톱니 부채꼴이 한 몸)",
+     "n": 1,
+     "icon": "steps/282/part-lever.webp"
+    },
+    {
+     "kind": "print",
+     "label": "랙(곧은 톱니 막대)",
+     "n": 1,
+     "icon": "steps/282/part-rack.webp"
+    },
+    {
+     "kind": "print",
+     "label": "도르래",
+     "n": 1,
+     "icon": "steps/282/part-pulley.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/282/step-04.webp",
+   "text": "막대 위 끝의 기둥에 가는 목이 있어요. 그 목에 실의 한 끝을 두 번 감고 풀리지 않게 묶어요. 실을 도르래의 홈 위로 넘겨 오른쪽 아래로 늘어뜨려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "면실 40 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/282/step-05.webp",
+   "text": "살창 덮개(가는 창이 줄지어 난 덮개)를 위에서 덮어요. 가운데 기둥이 막대의 둥근 구멍을 지나 받침판에 들어가요. 다리 다섯 개도 받침판의 구멍에 끝까지 넣어요. 실은 도르래 아래의 열린 데로 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 덮개(랙의 눈금이 새겨짐)",
+     "n": 1,
+     "icon": "steps/282/part-cover.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/282/step-06.webp",
+   "text": "덮개와 받침판을 함께 쥐고 뒤집어요. 다리마다 구멍이 있어요. 왼쪽 다리, 오른쪽 다리, 위쪽 다리에 20 mm 꼬치를 옆에서 끼워요. 도르래 옆의 다리 두 개에는 25 mm 꼬치 하나를 함께 꿰어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 3,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/282/step-07.webp",
+   "text": "묶음을 바로 들고 막대의 긴 홈에 원판의 핀이 들어가게 맞춰요. 받침판 뒤의 구멍을 꼬치들에 맞춰 뒤판에 닿을 때까지 밀어요. 그다음 덮개 앞의 둥근 구멍으로 45 mm 꼬치를 넣어요. 도르래를 지나 뒤판의 S14에 꽂아요. 이 꼬치도 뒤판 뒤로 2 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/282/step-08.webp",
+   "text": "추 상자를 열린 쪽이 위로 오게 놓고, 동전 8개를 한 줄로 겹쳐 넣어요. 상자 옆의 구멍에 30 mm 꼬치를 끼워 동전을 막아요. 원판을 돌려 막대를 오른쪽으로 끝까지 기울여요. 실의 끝을 상자 위의 구멍에 넣고, 상자의 밑면이 맨 아래 눈금에 오게 묶어요. 남는 실은 잘라요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추 상자",
+     "n": 1,
+     "icon": "steps/282/part-weight.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전 8개",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/282/step-09.webp",
+   "text": "왼쪽에 드러난 원판의 테를 손끝으로 밀어 천천히 돌려요. 테를 아래로 밀면 막대가 왼쪽으로 천천히 기울고 추가 올라가요. 계속 밀면 막대가 빨리 돌아오고 추가 내려와요. 랙의 끝과 추의 밑면이 눈금을 얼마나 지나가는지 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
