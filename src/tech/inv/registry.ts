@@ -52,7 +52,7 @@ const ROWS: InvRow[] = [
     pillar: '지우개 달린 연필, 찍찍이, 공기 방울 포장재, 주름 빨대(기법의 보기)',
     mini: (c) => miniPencil(c),
     stations: 11,
-    hall: null
+    hall: () => import('./halls/idea')
   },
   {
     // N1-090, N1-111, N1-135
@@ -82,7 +82,7 @@ const ROWS: InvRow[] = [
     pillar: '특허를 받는 길',
     mini: (c) => miniPatent(c),
     stations: 10,
-    hall: null
+    hall: () => import('./halls/right')
   }
 ];
 
