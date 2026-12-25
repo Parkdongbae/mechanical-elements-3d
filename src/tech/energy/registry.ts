@@ -48,8 +48,8 @@ const ROWS: EnergyRow[] = [
     what: '에너지와 1차·2차 에너지, 불, 물방아, 풍차, 증기, 석탄과 석유, 발전기, 전기를 나누어 주기, 우리나라의 전기, 화석 에너지의 문제',
     star: '손으로 돌리는 발전기',
     mini: (c) => miniHandGen(c),
-    stations: 10,
-    hall: null
+    stations: 11,
+    hall: () => import('./halls/fire')
   },
   {
     // EV2-003, EV2-012
@@ -62,7 +62,7 @@ const ROWS: EnergyRow[] = [
     what: '재생 에너지, 태양광, 태양열, 수력과 다목적 댐, 풍력, 바다의 에너지, 지열, 바이오와 폐기물, 우리나라의 신·재생 에너지',
     star: '태양 전지판 맞추기',
     mini: (c) => miniSolarPanel(c),
-    stations: 10,
+    stations: 11,
     hall: null
   },
   {
