@@ -1,0 +1,129 @@
+{
+ "no": 268,
+ "steps": [
+  {
+   "img": "steps/268/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 14 mm 2개, 16 mm 12개, 20 mm 1개예요. 자른 끝은 사포로 다듬어요. 받침판의 길 선과 도르래의 홈 하나를 색칠하면 더 잘 보여요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/268/step-02.webp",
+   "text": "뒤판에 16 mm 꼬치 12개를 꽂아요. 자리는 A4, A7, A10, I4, I10, N4, N10, S2, S12, T3, T11과 R7이에요. 모두 뒤판 뒤로 2 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "16 mm 꼬치",
+     "n": 12,
+     "len": 16,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/268/step-03.webp",
+   "text": "R7 꼬치에 원판을 끼워요. 핀이 앞을 보게 해요. 원판을 손으로 돌려서 핀이 위쪽에 오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원판(핀이 한 몸)",
+     "n": 1,
+     "icon": "steps/268/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/268/step-04.webp",
+   "text": "이제 책상에서 해요. 받침판을 길 선이 위로 보게 책상에 놓아요. 그 위에 막대를 상자가 위로 열리게 놓아요. 도르래를 홈 세 개가 위로 보게 상자에 넣어요. 도르래 못을 도르래 가운데로 넣어 받침판 뒤까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(먼 끝의 길 선이 새겨짐)",
+     "n": 1,
+     "icon": "steps/268/part-base.webp"
+    },
+    {
+     "kind": "print",
+     "label": "흔들막대(상자가 한 몸)",
+     "n": 1,
+     "icon": "steps/268/part-rod.webp"
+    },
+    {
+     "kind": "print",
+     "label": "받침 도르래",
+     "n": 1,
+     "icon": "steps/268/part-roller.webp"
+    },
+    {
+     "kind": "print",
+     "label": "도르래 못",
+     "n": 1,
+     "icon": "steps/268/part-stud.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/268/step-05.webp",
+   "text": "못 머리를 누른 채 받침판을 뒤집어요. 못 끝의 구멍에 20 mm 꼬치를 옆에서 밀어 넣어요. 꼬치가 못의 양옆으로 똑같이 나오게 해요. 이제 못이 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/268/step-06.webp",
+   "text": "받침판을 다시 바로 놓아요. 살창 덮개(가는 창이 줄지어 난 덮개)를 막대의 둥근 구멍 쪽에서 상자 홈에 끝까지 밀어 넣어요. 덮개의 둥근 구멍에 14 mm 꼬치를 눌러 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 덮개",
+     "n": 1,
+     "icon": "steps/268/part-cover.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "14 mm 꼬치",
+     "n": 1,
+     "len": 14,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/268/step-07.webp",
+   "text": "책상에서 만든 묶음을 들고 막대의 둥근 구멍을 원판의 핀에 맞춰요. 받침판 뒤의 구멍을 꼬치들에 맞춰 뒤판에 닿을 때까지 밀어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/268/step-08.webp",
+   "text": "핀을 감싼 고리의 옆면에 구멍이 있어요. 거기에 14 mm 꼬치를 끝까지 밀어 넣어요. 꼬치가 고리 밖으로 나오지 않게 해요. 꼬치가 핀의 가는 목에 걸려서 이제 막대가 핀에서 안 빠져요. 뺄 때는 다른 꼬치로 반대쪽에서 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "14 mm 꼬치",
+     "n": 1,
+     "len": 14,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/268/step-09.webp",
+   "text": "오른쪽에 드러난 원판의 테를 손끝으로 밀어 천천히 돌려요. 막대의 뾰족한 끝이 길 선을 따라가는지 봐요. 살창 속에서 도르래가 도는 것도 봐요. 돌리는 동안 막대가 지나는 자리에 손을 두지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
