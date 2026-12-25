@@ -145,6 +145,14 @@ a.tech-card:hover .gate-row-t > strong {
   --mk-c: #6fcf97;
 }
 
+.mk-hud[data-museum='tech-manu'] {
+  --mk-c: #f3a057;
+}
+
+.mk-hud[data-museum='tech-build'] {
+  --mk-c: #f2c230;
+}
+
 /* ───────── 세 탭 창(연표 / 발명가 / 사진 출처) ───────── */
 
 .mk-exp.tm-tabs-exp {

@@ -12,7 +12,7 @@ import { join, relative, extname } from 'node:path';
 const PHOTO_ROOT = 'public/tech/photo';
 const DOC = 'docs/tech-images.md';
 const IMG = new Set(['.webp', '.jpg', '.jpeg', '.png']);
-const LICENSE_OK = /^(PD|공유 저작물|CC0|CC BY \d\.\d|CC BY-SA \d\.\d)$/;
+const LICENSE_OK = /^(PD|공유 저작물|공공누리 제1유형|CC0|CC BY \d\.\d|CC BY-SA \d\.\d)$/;
 
 function walk(p, out) {
   if (!existsSync(p)) return out;
@@ -52,7 +52,7 @@ for (const m of existsSync(techDir) ? readdirSync(techDir) : []) {
 // ③ 출처 문서: 파일 이름(…/이름.webp 등)이 든 표 줄
 const docRows = new Set();
 if (existsSync(DOC)) {
-  for (const line of [DOC, 'docs/tech-images-trans.md'].filter((d) => existsSync(d)).flatMap((d) => readFileSync(d, 'utf8').split(/\r?\n/))) {
+  for (const line of [DOC, 'docs/tech-images-trans.md', 'docs/tech-images-manu.md', 'docs/tech-images-build.md'].filter((d) => existsSync(d)).flatMap((d) => readFileSync(d, 'utf8').split(/\r?\n/))) {
     if (!line.trim().startsWith('|')) continue;
     for (const m of line.replace(/https?:\/\/\S+/g, ' ').matchAll(/([a-z0-9_-]+\/)?([A-Za-z0-9_.-]+\.(?:webp|jpe?g|png))/gi)) docRows.add((m[1] ?? '') + m[2]);
   }

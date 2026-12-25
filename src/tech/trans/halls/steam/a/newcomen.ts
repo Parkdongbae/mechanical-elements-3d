@@ -33,7 +33,9 @@ export function build(c: Ctx, s: Slot, tags: TagBag): Part {
   model.group.position.set(x, top, z);
   model.group.rotation.y = s.yaw;
   c.kit.root.add(model.group);
-  const ex = new Explode(model.explodeParts(), { bright: c.bright, color: A_COLOR, labelH: 0.075 });
+  // 공용 Explode 는 첫 부품의 이름표 자리를 셀 때 부모의 세계 행렬이 묵은 값이면 엉뚱한 곳에 둔다 — 먼저 맞춰 둔다
+  model.group.updateMatrixWorld(true);
+  const ex = new Explode(model.explodeParts(), { bright: c.bright, color: A_COLOR, labelH: 0.15 });
   model.group.add(ex.labels);
   let inExp = false;
   tags.add(N.title, [x, top + 1.92, z - 0.05], { yaw: s.yaw, color: A_COLOR });
@@ -114,7 +116,7 @@ export function build(c: Ctx, s: Slot, tags: TagBag): Part {
     title: N.title,
     line: N.line,
     desc: N.desc,
-    view: { pos: [x, top + 1.45, z - 2.7], target: [x, top + 0.78, z] },
+    view: { pos: [x, top + 1.5, z - 3.3], target: [x, top + 0.72, z] },
     orbit: [1.4, 5],
     build: (_x: ExperienceCtx, p) => {
       ensureCss();

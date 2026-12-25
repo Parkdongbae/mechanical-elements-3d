@@ -4,10 +4,19 @@
 // 꼴로 짓고, 아래 BUILT 표에 넣는다(README.md 「구역 껍데기 약속」). 글은 data.ts 의 TREV·RAINHILL·RAILWAY·FLANGE.
 
 import { type Ctx, type Part, type StationBuilder, TagBag, shellStation, zoneOf } from '../common';
+import { build as trevithick } from './trevithick';
+import { build as rainhill } from './rainhill';
+import { build as railway } from './railway';
+import { build as flange } from './flange';
 import { slotsOf, type StationId, type Zone } from '../zone';
 
 /** 지은 전시대(없으면 껍데기) */
-const BUILT: Partial<Record<StationId, StationBuilder>> = {};
+const BUILT: Partial<Record<StationId, StationBuilder>> = {
+  'steam-trevithick': trevithick,
+  'steam-rainhill': rainhill,
+  'steam-railway': railway,
+  'steam-flange': flange
+};
 
 export function buildZoneB(c: Ctx): Zone {
   const tags = new TagBag(0.09);

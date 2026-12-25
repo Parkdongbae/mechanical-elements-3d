@@ -1,0 +1,64 @@
+# 사진 출처 표 (건설기술 박물관)
+
+위키미디어 공용(commons.wikimedia.org)에서 내려받은 사진. 모두 긴 변 1600px 이하 webp(품질 82, 한 장 300 KB 이하)로 줄여 저장했고 자르기는 하지 않았다. 라이선스는 공유 저작물(Public domain)·CC0·CC BY·CC BY-SA·공공누리 제1유형만 썼다. 작성: 2026-12-25. 저장 위치: public/tech/photo/build/. 쓸 관이 「로비」인 것의 station 칸은 로비 카드 번호(C-xx)다.
+
+공공누리 제1유형(출처 표시)도 씀 — 2026-12-25 사용자 허락. 공공누리 사진은 국립중앙박물관 e뮤지엄이 공용에 올린 『화성성역의궤』 쪽이다. (photos.ts 에서는 검사기·표시 함수가 공공누리 글자를 아직 허용하지 않으면 수송 박물관과 같은 방식으로 처리한다.)
+
+| 저장 파일 | 무엇을 찍은 것 | 공용 파일 쪽 주소 | 저작자(공용 표기) | 라이선스 | 고친 내용 | 화면 표시 문구 | 쓸 관 | station |
+|---|---|---|---|---|---|---|---|---|
+| stone-amsa-pithouse.webp | 서울 암사동 유적에 복원한 움집 | https://commons.wikimedia.org/wiki/File:Amsadong_IMG_2081.jpg | G41rn8 | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: G41rn8, CC BY-SA 4.0 | 흙과 돌의 관 | stone-pit-house |
+| stone-ganghwa-dolmen.webp | 강화도의 탁자식 고인돌 | https://commons.wikimedia.org/wiki/File:Example_of_a_northern-style_dolmen_at_Ganghwa_Island.jpg | Taewangkorea | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Taewangkorea, CC BY-SA 4.0 | 흙과 돌의 관 | stone-megalith |
+| stone-hwasun-quarry.webp | 바위에서 덮개돌을 떼어 내던 화순 채석 자리 | https://commons.wikimedia.org/wiki/File:Hwasun_Dolmen_(quarry)_IMG_20161001_142310.jpg | G41rn8 | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: G41rn8, CC BY-SA 4.0 | 흙과 돌의 관 | stone-quarry |
+| stone-giza-pyramid.webp | 기자의 큰 돌 건축물(피라미드) 한쪽 면 | https://commons.wikimedia.org/wiki/File:Giseh_13.jpg | Olaf Tausch | CC BY 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Olaf Tausch, CC BY 3.0 | 흙과 돌의 관 | stone-pyramid |
+| stone-adobe-bricks.webp | 땅 위에서 말리는 흙벽돌 | https://commons.wikimedia.org/wiki/File:Milyanfan-adobe-bricks-8041.jpg | Vmenkov | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Vmenkov, CC BY-SA 3.0 | 흙과 돌의 관 | stone-brick |
+| stone-parthenon-view.webp | 돌기둥 위에 돌 보를 얹은 신전의 모습 | https://commons.wikimedia.org/wiki/File:Acropolis_athens_01.jpg | Schminnte | Public domain | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 흙과 돌의 관 | stone-beam |
+| stone-uigwe-page.webp | 『화성성역의궤』에 실린 성곽 그림 쪽 | https://commons.wikimedia.org/wiki/File:Hwaseong_seongyeok_uigwe_06.jpg | 국립중앙박물관 e뮤지엄 | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 국립중앙박물관, 공공누리 제1유형 | 흙과 돌의 관 | stone-fortress |
+| arch-cheomseongdae.webp | 돌을 둥글게 층층이 쌓은 첨성대 | https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Cheomseongdae-04.jpg | Junho Jung | CC BY-SA 3.0 | 그림 파일 형식 바꿈 | 사진: Junho Jung, CC BY-SA 3.0 | 아치와 돔의 관 | arch-cheomseongdae |
+| arch-cheongun-baegun.webp | 청운교와 백운교 | https://commons.wikimedia.org/wiki/File:Cheongungyo_and_Baegungyo_stairways_at_Bulguksa.jpg | Christophe95 | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Christophe95, CC BY-SA 4.0 | 아치와 돔의 관 | arch-korea-bridge |
+| arch-dome-inside.webp | 돔 안쪽의 오목한 칸과 꼭대기 구멍 | https://commons.wikimedia.org/wiki/File:2002_Rome_Pantheon_ceiling_oculus.jpg | Nicholas Hartmann | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Nicholas Hartmann, CC BY-SA 4.0 | 아치와 돔의 관 | arch-dome |
+| arch-dome-drawing.webp | 돔의 쌓은 모습을 그린 옛 그림 | https://commons.wikimedia.org/wiki/File:Voute.Pantheon.Rome.png | Eugène Viollet le Duc | Public domain | 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 아치와 돔의 관 | arch-dome |
+| arch-hwahongmun.webp | 수원천 위에 놓인 화홍문의 홍예 | https://commons.wikimedia.org/wiki/File:Suwoncheon_passing_beneath_Hwahongmun_-_2008-11-02.JPG | Jpbarrass | Public domain | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 아치와 돔의 관 | arch-korea-bridge |
+| arch-pont-du-gard-river.webp | 강 위에 걸린 세 층 아치 수도교 | https://commons.wikimedia.org/wiki/File:Pont_Du_Gard_From_River.JPG | Chris0693 | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Chris0693, CC BY-SA 3.0 | 아치와 돔의 관 | arch-aqueduct |
+| arch-pont-underside.webp | 수도교 아치 아래에서 올려다본 쐐기 꼴 돌 | https://commons.wikimedia.org/wiki/File:Pont_du_Gard_arch_underside.JPG | BrokenSphere | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: BrokenSphere, CC BY-SA 3.0 | 아치와 돔의 관 | arch-why |
+| arch-seokbinggo-inside.webp | 석빙고 안쪽의 홍예 천장 | https://commons.wikimedia.org/wiki/File:Seokbinggo_Innen.JPG | Holger Ebermann | CC BY-SA 3.0 de | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Holger Ebermann, CC BY-SA 3.0 | 아치와 돔의 관 | arch-icehouse |
+| arch-buttress-section.webp | 높은 돌 건물의 버팀벽과 아치 단면 그림 | https://commons.wikimedia.org/wiki/File:Strebewerk-2.jpg | Rainer Zenz(독일어 위키백과 원본 올린이) | Public domain | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 아치와 돔의 관 | arch-buttress |
+| wood-baekje-ondol.webp | 복원한 백제 시대 구들 유적 | https://commons.wikimedia.org/wiki/File:Baekje_Ondol_site.jpg | Puzzlet Chung | Public domain | 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 나무 집의 관 | wood-gudeul-why |
+| wood-agungi-unhyeongung.webp | 한옥 아궁이 | https://commons.wikimedia.org/wiki/File:Ondol.JPG | Holger Ebermann, Leipzig | CC BY-SA 3.0 de | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Holger Ebermann, Leipzig, CC BY-SA 3.0 | 나무 집의 관 | wood-gudeul-build |
+| wood-gongpo-brackets.webp | 처마를 받치는 공포 | https://commons.wikimedia.org/wiki/File:Korea-Beoun-Beopjusa_1779-06.JPG | Steve46814 | CC BY-SA 3.0 | 그림 파일 형식 바꿈 | 사진: Steve46814, CC BY-SA 3.0 | 나무 집의 관 | wood-gongpo |
+| wood-uigwe-geojunggi.webp | 『화성성역의궤』에 실린 거중기 그림 쪽 | https://commons.wikimedia.org/wiki/File:Hwaseong_seongyeok_uigwe_22.jpg | 국립중앙박물관 e뮤지엄 | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 국립중앙박물관, 공공누리 제1유형 | 나무 집의 관 | wood-geojung-why |
+| wood-uigwe-nongno.webp | 『화성성역의궤』에 실린 녹로 그림 쪽 | https://commons.wikimedia.org/wiki/File:Hwaseong_seongyeok_uigwe_24.jpg | 국립중앙박물관 e뮤지엄 | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 국립중앙박물관, 공공누리 제1유형 | 나무 집의 관 | wood-hwaseong |
+| wood-hwaseong-walls.webp | 수원 화성의 성벽 | https://commons.wikimedia.org/wiki/File:Hwaseong_fortress_walls.jpg | Adil | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Adil, CC BY-SA 4.0 | 나무 집의 관 | wood-hwaseong |
+| steel-rotary-kiln-b.webp | 시멘트를 굽는 회전 가마 | https://commons.wikimedia.org/wiki/File:Rotační_pec(2).jpg | Chmee2 | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Chmee2, CC BY-SA 3.0 | 철과 콘크리트의 관 | steel-cement-build |
+| steel-slump-test.webp | 굳지 않은 콘크리트 시험 | https://commons.wikimedia.org/wiki/File:Essais_sur_béton_DSC_2154.jpeg | Habib M'henni | CC BY 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Habib M'henni, CC BY 4.0 | 철과 콘크리트의 관 | steel-mix |
+| steel-formwork.webp | 틀을 둔 채 굳은 콘크리트 | https://commons.wikimedia.org/wiki/File:Casted_2005_019.jpg | Riisipuuro | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Riisipuuro, CC BY-SA 3.0 | 철과 콘크리트의 관 | steel-formwork |
+| steel-rebar-cages.webp | 철근을 엮어 만든 철근 바구니 | https://commons.wikimedia.org/wiki/File:Bewehrungskörbe.JPG | Andi58456 | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Andi58456, CC BY-SA 4.0 | 철과 콘크리트의 관 | steel-beam |
+| steel-truss.webp | 다리 아래 철골 트러스 | https://commons.wikimedia.org/wiki/File:Below_Auckland_Harbour_Bridge_Hossen27.jpg | Hossen27 | Public domain | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 철과 콘크리트의 관 | steel-truss |
+| steel-frame-construction.webp | 철골 뼈대를 세운 공사 현장 | https://commons.wikimedia.org/wiki/File:Construction_of_Oaks_Medical_Centre_-_Shady_Lane_-_Great_Barr_01.jpg | Andy Mabbett | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Andy Mabbett, CC BY-SA 3.0 | 철과 콘크리트의 관 | steel-frame |
+| steel-curtain-wall.webp | 유리와 금속으로 된 커튼월 외벽 | https://commons.wikimedia.org/wiki/File:Frankfurt,_muros-cortina.jpg | LBM1948 | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: LBM1948, CC BY-SA 4.0 | 철과 콘크리트의 관 | steel-curtain |
+| steel-tower-crane.webp | 건설 현장의 타워 크레인 | https://commons.wikimedia.org/wiki/File:Crane_against_blue_sky.jpg | ProjectManhattan | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: ProjectManhattan, CC BY-SA 3.0 | 철과 콘크리트의 관 | steel-crane |
+| bridge-brooklyn-tower.webp | 현수교의 돌 주탑 | https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Tower_1.jpg | Chattus | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Chattus, CC BY-SA 4.0 | 다리와 터널의 관 | bridge-susp-why |
+| bridge-cable-stayed.webp | 주탑에서 비스듬히 케이블을 내린 사장교 | https://commons.wikimedia.org/wiki/File:Pylons_escaping_the_Sunshine_Skyway_Bridge_fog.jpg | Robert Neff | CC BY 2.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Robert Neff, CC BY 2.0 | 다리와 터널의 관 | bridge-cable-types |
+| bridge-arch-a.webp | 계곡을 가로지르는 아치 다리 | https://commons.wikimedia.org/wiki/File:Arch_P6160552.jpg | Chris Light | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Chris Light, CC BY-SA 4.0 | 다리와 터널의 관 | bridge-arch |
+| bridge-namhae.webp | 남해대교 | https://commons.wikimedia.org/wiki/File:Namhae_Bridge1.jpg | Glabb | Public domain | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 다리와 터널의 관 | bridge-susp-nam |
+| bridge-hangang-old.webp | 옛 한강 철교의 옛 사진 | https://commons.wikimedia.org/wiki/File:American_Bridge_across_the_Han,_c.1900.jpg | Homer Hulbert(『The Passing of Korea』) | Public domain | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 다리와 터널의 관 | bridge-korea |
+| bridge-thames-shield.webp | 강 밑 터널을 파던 방패(실드)의 축소 모형 | https://commons.wikimedia.org/wiki/File:Brunel-shield.JPG | Dunks58 | Public domain | 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 다리와 터널의 관 | bridge-tunnel-why |
+| bridge-tbm-model.webp | 터널 굴착 기계 모형 | https://commons.wikimedia.org/wiki/File:Distelrasen_Tunnelbohrmaschine_Modell_2.jpg | Reinhard Dietrich | Public domain | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 다리와 터널의 관 | bridge-tunnel-dig |
+| bridge-gravity-dam.webp | 돌을 쌓아 만든 중력식 댐의 아래쪽 면 | https://commons.wikimedia.org/wiki/File:Urftseestaumauer_Luftseite.jpg | ACBahn | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: ACBahn, CC BY-SA 3.0 | 다리와 터널의 관 | bridge-dam |
+| bridge-arch-dam-a.webp | 휜 벽으로 물을 막은 아치식 댐 | https://commons.wikimedia.org/wiki/File:Punt_dal_Gall_1.jpg | chrisaliv | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: chrisaliv, CC BY-SA 3.0 | 다리와 터널의 관 | bridge-dam |
+| bridge-soyang-a.webp | 소양강댐 | https://commons.wikimedia.org/wiki/File:Soyang_River_Dam_231207.jpg | Youngjin | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Youngjin, CC BY-SA 4.0 | 다리와 터널의 관 | bridge-korea |
+| city-slow-sand-room.webp | 완속 여과지가 있는 방 | https://commons.wikimedia.org/wiki/File:Slow_sand_filter_room.jpg | Z22 | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Z22, CC BY-SA 3.0 | 도시와 미래 건설의 관 | city-water-treat |
+| city-sedimentation-basin.webp | 정수장의 침전지 | https://commons.wikimedia.org/wiki/File:Decantação.jpg | zardeto | Public domain | 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 도시와 미래 건설의 관 | city-water-why |
+| city-base-isolators.webp | 건물 밑에 놓인 면진 받침 | https://commons.wikimedia.org/wiki/File:Base_isolators_under_the_Utah_State_Capitol.jpg | Mike Renlund | CC BY 2.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Mike Renlund, CC BY 2.0 | 도시와 미래 건설의 관 | city-quake-three |
+| city-shake-table.webp | 흔들림 시험대 위의 면진 받침 시험 | https://commons.wikimedia.org/wiki/File:FPB_testing-1.jpg | Shustov | CC BY-SA 3.0 | 그림 파일 형식 바꿈 | 사진: Shustov, CC BY-SA 3.0 | 도시와 미래 건설의 관 | city-quake-game |
+| city-mass-damper.webp | 흔들림을 줄이는 큰 추(진동 흡수 장치) | https://commons.wikimedia.org/wiki/File:Infinity_Bridge_tuned_mass_damper_on_small_arch-1632.jpg | JohnYeadon | CC BY 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: JohnYeadon, CC BY 3.0 | 도시와 미래 건설의 관 | city-quake-three |
+| city-3d-printed-house.webp | 건설용 3차원 프린터로 지은 집 | https://commons.wikimedia.org/wiki/File:White_3D_Printed_House_-_1.jpg | Kyu3 | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Kyu3, CC BY-SA 4.0 | 도시와 미래 건설의 관 | city-future-build |
+| lobby-amsa-pithouse.webp | 암사동 유적의 복원한 움집들 | https://commons.wikimedia.org/wiki/File:Amsadong_IMG_2084.jpg | G41rn8 | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: G41rn8, CC BY-SA 4.0 | 로비 | C-01 |
+| lobby-gochang-dolmen.webp | 고창 고인돌 유적의 고인돌 | https://commons.wikimedia.org/wiki/File:Gochang_Dolmens_IMG_20160930_114529.jpg | G41rn8 | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: G41rn8, CC BY-SA 4.0 | 로비 | C-02 |
+| lobby-dome-inside.webp | 돔 안쪽의 오목한 칸 | https://commons.wikimedia.org/wiki/File:Cúpula_Panteón_04.JPG | Miguel Hermoso Cuesta | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Miguel Hermoso Cuesta, CC BY-SA 3.0 | 로비 | C-06 |
+| lobby-golden-gate-top.webp | 현수교 주탑 위에서 본 케이블 | https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_view_from_top,_HAER_CA-31-30.jpg | Jet Lowe | Public domain | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 로비 | C-17 |
+| lobby-brooklyn-bridge.webp | 돌 주탑과 케이블로 이어진 현수교 | https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Postdlf.jpg | Postdlf | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Postdlf, CC BY-SA 3.0 | 로비 | C-16 |
+
+
+## 총지휘가 뺀 사진(2026-12-25)
+
+확인용 그림을 보고 뺐다: city-insulation-section, city-sewage-plant, wood-giwa-roof, wood-ondol-diagram, stone-namhan-wall, wood-eaves, stone-gochang-dolmen — 그림 위 화살표·영문 글자, 대상이 잘 안 보임, 사람이 보임, 저작자 표기가 누리집 주소뿐, 허용 목록에 없는 라이선스 판(2.1 jp).
