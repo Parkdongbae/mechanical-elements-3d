@@ -2,7 +2,7 @@
 // 재질 모으기(Palette, 합치기용), 정적 묶음(statics), 받침, 전시 조명, 이름표·이름표 묶음, 캔버스 텍스처, 사람 인형, 안내대.
 // 움직이지 않는 것은 c.statics 에 넣는다 — index.ts 가 구역을 다 지은 뒤 묶음마다 한 번 합친다(mergeStatic + collapseStatics).
 // 합친 뒤에는 재질 값을 바꿔도 겉모습이 바뀌지 않으므로, 색·투명도·위치가 바뀌는 것은 statics 밖(kit.root 아래)에 둔다.
-// (정주영 박물관 자동차관·제철관 common.ts 와 같은 방식.)
+// (현대 박물관 자동차관·제철관 common.ts 와 같은 방식.)
 
 import * as THREE from 'three';
 import type { HallKit } from '../../../musk/kit/hallkit';

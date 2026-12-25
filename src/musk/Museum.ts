@@ -1,5 +1,5 @@
 // 박물관 AppMode(공용) — 박물관 정의(MuseumDef) 하나를 받아 돈다.
-//  일론 머스크 박물관: #/musk(로비), #/musk/<관 id>   정주영 박물관: #/chung(로비), #/chung/<관 id>
+//  일론 머스크 박물관: #/musk(로비), #/musk/<관 id>   현대 박물관: #/chung(로비), #/chung/<관 id>
 // 관을 고르고(동적 import), 전시장 환경을 켜고/끄고, 걷기·체험·수첩·미니 지도·진행 저장을 맡는다.
 // 검증용 전역 훅 window.__museum(= window.__musk, 촬영 스크립트 scripts/musk-shots.mjs·chung-shots.mjs 가 쓴다).
 

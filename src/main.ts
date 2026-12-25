@@ -643,8 +643,8 @@ const modes: Record<ModeId, { name: string; mode: AppMode }> = {
   mm: { name: '507 기계 운동', mode: new Gallery() },
   md: { name: '요즘 기계 150', mode: new ModernGallery() },
   musk: { name: '일론 머스크 박물관', mode: new Museum(MUSK_DEF) },
-  chung: { name: '정주영 박물관', mode: new Museum(CHUNG_DEF) },
-  lee: { name: '이병철·이건희 박물관', mode: new Museum(LEE_DEF) }
+  chung: { name: '현대 박물관', mode: new Museum(CHUNG_DEF) },
+  lee: { name: '삼성 박물관', mode: new Museum(LEE_DEF) }
 };
 // 기술 박물관(#/tech/<분야>, #/tech/<분야>/<관>): src/tech/defs.ts 에 등록된 분야만
 for (const [key, def] of Object.entries(TECH_DEFS)) if (def) modes[`tech/${key}`] = { name: def.title, mode: new Museum(def) };

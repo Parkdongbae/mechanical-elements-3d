@@ -1,5 +1,5 @@
 // 박물관 진행(localStorage): 관별로 본 전시대, 관 전시대 수, 퀴즈 별, 배지.
-// 박물관마다 저장 키가 따로다 — 일론 머스크 박물관 'musk-progress-v1'(예전 그대로), 정주영 박물관 'chung-progress-v1'.
+// 박물관마다 저장 키가 따로다 — 일론 머스크 박물관 'musk-progress-v1'(예전 그대로), 현대 박물관 'chung-progress-v1'.
 // 전시대(kit/station)는 지금 들어가 있는 박물관의 진행(setActiveProgress)을 읽는다.
 
 import { HALLS } from './registry';

@@ -1,8 +1,8 @@
 // 로비 북쪽 벽의 「현대 회사 나무」: 둥근 벽을 따라 휜 큰 판(코드로 그린 그림).
 // 뿌리 1947 현대토건사 → 줄기 1950 현대건설 → 가지 끝에 지금의 그룹과 회사(이름·연도·지금 소속 그룹만 — docs/chung-values.md 4절).
 // 판은 벽 장식(WALL_DECOR_FRONT = 0.035 m)보다 앞(받침판 뒷면이 벽에서 0.05 m)에, 벽과 같은 곡률로 휘어 붙는다. 그리는 함수는 글자 기준선을 직접 정한다.
-// 다른 박물관도 쓴다(이병철·이건희 박물관 「삼성 회사 지도」): buildCompanyTree 에 data 를 넘긴다. data 에 root·trunk 가 없으면
-// 줄기·뿌리 대신 「하는 일로 묶은 지도」(그룹 상자를 가운데 마디에 잇는 꼴)로 그린다. data 를 안 넘기면 정주영 박물관의 TREE.
+// 다른 박물관도 쓴다(삼성 박물관 「삼성 회사 지도」): buildCompanyTree 에 data 를 넘긴다. data 에 root·trunk 가 없으면
+// 줄기·뿌리 대신 「하는 일로 묶은 지도」(그룹 상자를 가운데 마디에 잇는 꼴)로 그린다. data 를 안 넘기면 현대 박물관의 TREE.
 
 import * as THREE from 'three';
 import { FONT, css, roundRect, wrapText } from '../musk/kit/text';

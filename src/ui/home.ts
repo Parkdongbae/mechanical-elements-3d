@@ -1,4 +1,4 @@
-// 첫 화면(#/): 네 갈래 큰 문 — 수업 · 507 기계 운동 · 기업인 박물관 · 요즘 기계 150
+// 첫 화면(#/): 네 갈래 큰 문 — 수업 · 507 기계 운동 · 기업 박물관 · 요즘 기계 150
 // 수업 화면(#/class 조립 미션, #/class/labs 탐구 실험실): 진행도, 도감·퀴즈, 미션 카드, 실험실 카드
 // 이동은 모두 해시 링크(<a href="#/…">)라서 따로 누름 처리를 달지 않는다. data-mode·data-mission 은 촬영·점검 스크립트가 찾는 이름표.
 
@@ -221,7 +221,7 @@ ${this.modernGate()}
           </section>`;
   }
 
-  /** 기술 박물관 줄(기업인 박물관 줄 위): 일곱 곳 카드. 열린 곳은 src/tech/defs.ts 의 TECH_DEFS 에 있는 곳뿐 */
+  /** 기술 박물관 줄(기업 박물관 줄 위): 일곱 곳 카드. 열린 곳은 src/tech/defs.ts 의 TECH_DEFS 에 있는 곳뿐 */
   private techGate(): string {
     const open = TECH_MUSEUMS.filter((m) => TECH_DEFS[m.key]).length;
     const cards = TECH_MUSEUMS.map((m) => {
@@ -273,9 +273,9 @@ ${this.modernGate()}
               </a>`;
     return `
           <section class="gate gate-museum" aria-labelledby="gate-museum-t">
-            <h2 id="gate-museum-t">기업인 박물관</h2>
+            <h2 id="gate-museum-t">기업 박물관</h2>
             <p>전시관을 걸어 다니며 산업을 일으킨 기술을 체험해요.</p>
-            <nav class="gate-doors" aria-label="박물관 고르기">${door('chung', 'chung/thumb/map', '정주영 박물관', '고속도로·조선소·자동차·제철', CHUNG_HALLS.length, chung)}${door('lee', 'lee/thumb/spiral', '이병철·이건희 박물관', '국수·설탕에서 반도체·휴대전화까지', LEE_HALLS.length, lee)}${door('musk', 'musk/thumb/lobby', '일론 머스크 박물관', '전기차·로켓·위성 인터넷', HALLS.length, musk)}
+            <nav class="gate-doors" aria-label="박물관 고르기">${door('chung', 'chung/thumb/map', '현대 박물관', '고속도로·조선소·자동차·제철', CHUNG_HALLS.length, chung)}${door('lee', 'lee/thumb/spiral', '삼성 박물관', '국수·설탕에서 반도체·휴대전화까지', LEE_HALLS.length, lee)}${door('musk', 'musk/thumb/lobby', '일론 머스크 박물관', '전기차·로켓·위성 인터넷', HALLS.length, musk)}
             </nav>
           </section>`;
   }

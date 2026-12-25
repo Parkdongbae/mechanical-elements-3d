@@ -1,4 +1,4 @@
-// 박물관 공통 인터페이스(일론 머스크 박물관·정주영 박물관·이병철·이건희 박물관) — 관 작업자는 이 파일의 형만 보고 관을 만든다(docs/musk-kit-guide.md).
+// 박물관 공통 인터페이스(일론 머스크 박물관·현대 박물관·삼성 박물관) — 관 작업자는 이 파일의 형만 보고 관을 만든다(docs/musk-kit-guide.md).
 // 좌표 단위: 1 = 1 m. 바닥은 y = 0, 방 평면 좌표 [x, z].
 
 import type * as THREE from 'three';
@@ -9,16 +9,16 @@ import type { ProgressStore } from './progress';
 
 /** 일론 머스크 박물관의 관 */
 export type MuskHallId = 'tesla' | 'spacex' | 'starlink' | 'optimus' | 'neuralink' | 'boring' | 'energy';
-/** 정주영 박물관의 관 */
+/** 현대 박물관의 관 */
 export type ChungHallId = 'build' | 'ship' | 'car' | 'steel' | 'robot' | 'more';
-/** 이병철·이건희 박물관의 관(build·ship 은 정주영 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
+/** 삼성 박물관의 관(build·ship 은 현대 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
 export type LeeHallId = 'life' | 'chip' | 'phone' | 'screen' | 'parts' | 'build' | 'ship';
 
-/** 기술 박물관 — 통신기술 박물관의 관(phone 은 이병철·이건희 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
+/** 기술 박물관 — 통신기술 박물관의 관(phone 은 삼성 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
 export type CommHallId = 'signal' | 'telegraph' | 'phone' | 'radio' | 'net' | 'mobile';
-/** 기술 박물관 — 수송기술 박물관의 관(car 는 정주영 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
+/** 기술 박물관 — 수송기술 박물관의 관(car 는 현대 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
 export type TransHallId = 'wheel' | 'steam' | 'car' | 'sky' | 'space' | 'now';
-/** 기술 박물관 — 제조기술 박물관의 관(chip 은 이병철·이건희 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
+/** 기술 박물관 — 제조기술 박물관의 관(chip 은 삼성 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
 export type ManuHallId = 'fire' | 'craft' | 'machine' | 'mass' | 'chip' | 'new';
 /** 기술 박물관 — 건설기술 박물관의 관 */
 export type BuildHallId = 'stone' | 'arch' | 'wood' | 'steel' | 'bridge' | 'city';

@@ -15,7 +15,7 @@
 //     (본보기: src/lee/halls/chip/room.ts 의 quizStation, src/tech/comm/halls/phone/c/quiz.ts).
 // 글 묶음: ../data.ts 의 TEXT.scan·tvHistory·krTv·quiz 는 이 작업자 몫(묶음 안에서는 고쳐도 됨 — 글 초안 docs/tech-text/comm/radio.md 와
 //   판정 _rulings.md 안에서, 새 사실 금지). 공용 낱말은 TEXT.ui(읽기만), 다른 묶음은 고치지 않는다.
-//   8줄·16줄은 체험용 숫자(꼬리표 「체험용 숫자예요」). 브라운관 속은 이병철·이건희 박물관 화면·가전관으로 잇고 여기서 그리지 않는다.
+//   8줄·16줄은 체험용 숫자(꼬리표 「체험용 숫자예요」). 브라운관 속은 삼성 박물관 화면·가전관으로 잇고 여기서 그리지 않는다.
 //   사람 장면은 얼굴을 그리지 않는다(common 의 person 인형). 인물 초상 사진 금지.
 // 도우미: ../common 의 Exp·Part·testHook·hangPhoto·panelPhotos·addStation·statusLine·holdButton·levelChoice·subHead·addNote·Demo·pickOn·
 //   Board·creamBack·inkCss·TagBag·tagSheet·woodPlinth·roundPlinth·light·frontView·rod·ease·smooth·rng·person·beep·WaveRings·waveTex,
