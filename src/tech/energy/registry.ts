@@ -63,7 +63,7 @@ const ROWS: EnergyRow[] = [
     star: '태양 전지판 맞추기',
     mini: (c) => miniSolarPanel(c),
     stations: 11,
-    hall: null
+    hall: () => import('./halls/renew')
   },
   {
     // EV2-011, EV1-065
