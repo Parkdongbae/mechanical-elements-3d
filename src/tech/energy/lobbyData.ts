@@ -377,7 +377,7 @@ export const EVENTS: EnergyEvent[] = [
     tag: '리튬 이온 전지',
     title: '리튬 이온 전지가 시장에 나왔어요',
     line: '리튬 이온 전지는 1991년에 처음 시장에 나왔어요.',
-    did: '휘팅엄·구디너프·요시노 세 사람은 이 전지를 개발한 공로로 2019년 노벨 화학상을 함께 받았어요.',
+    did: '휘팅엄·구디너프·요시노 세 사람이 이 전지를 개발하는 데 이바지했어요.',
     also: '더 보기: 수송과 물류 박물관 전기와 물류의 관',
     hall: 'future',
     station: 'future-battery'
@@ -410,7 +410,6 @@ export const PEOPLE: (TechInventor & { hall: EnergyHallId })[] = [
   { name: '에드몽 베크렐', year: '1839', did: '빛을 받으면 전기가 생기는 현상을 실험으로 보였어요.', hall: 'renew' }, // EV1-041
   { name: '채핀·풀러·피어슨', year: '1954', did: '실리콘 태양 전지를 공개했어요.', hall: 'renew' }, // EV1-044
   { name: '윌리엄 그로브', year: '1839', did: '수소와 산소로 전기를 만드는 원리를 실험으로 보였어요.', hall: 'future' }, // EV1-055
-  { name: '휘팅엄·구디너프·요시노', year: '2019', did: '리튬 이온 전지를 개발한 공로로 노벨 화학상을 함께 받았어요.', hall: 'future' } // EV1-068
 ];
 
 /** 사람 판 머리(초안 5절 「함께 알아 둘 것」) */
