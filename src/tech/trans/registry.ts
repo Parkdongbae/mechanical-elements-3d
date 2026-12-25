@@ -37,7 +37,7 @@ interface TransRow {
 }
 
 const ROWS: TransRow[] = [
-  { id: 'wheel', name: '바퀴와 돛의 관', short: '바퀴와 돛', color: 0xb5803f, color2: 0xf2e6cf, blurb: '굴리고 바람을 받아 나아가요', power: '사람·짐승 → 바람', pillar: '바퀴, 돛', mini: (c) => miniCart(c), stations: 0, hall: null },
+  { id: 'wheel', name: '바퀴와 돛의 관', short: '바퀴와 돛', color: 0xb5803f, color2: 0xf2e6cf, blurb: '굴리고 바람을 받아 나아가요', power: '사람·짐승 → 바람', pillar: '바퀴, 돛', mini: (c) => miniCart(c), stations: 14, hall: () => import('./halls/wheel') },
   { id: 'steam', name: '증기와 철도의 관', short: '증기와 철도', color: 0x2f7d4f, color2: 0xf2f4f2, blurb: '증기의 힘으로 철길 위를 달려요', power: '바람 → 증기', pillar: '증기 기관, 기관차', mini: (c) => miniSteamLoco(c), stations: 14, hall: () => import('./halls/steam') },
   { id: 'car', name: '자동차의 관', short: '자동차', color: 0xc4553a, color2: 0xf6dccf, blurb: '기관 안에서 연료를 태워 바퀴를 굴려요', power: '증기 → 내연 기관', pillar: '4행정 기관, 자동차', mini: (c) => miniBenz(c), stations: 14, hall: () => import('./halls/car') },
   { id: 'sky', name: '하늘의 관', short: '하늘', color: 0x4f9ad8, color2: 0xd4ecff, blurb: '공기에 뜨고 공기를 가르며 날아요', power: '데운 공기 → 날개와 기관', pillar: '열기구, 비행기', mini: (c) => miniWrightFlyer(c), stations: 14, hall: () => import('./halls/sky') },
