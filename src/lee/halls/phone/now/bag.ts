@@ -1,4 +1,4 @@
-// 색 칠한 조각 모으기 → 한 메시(그리기 호출을 줄이려고). 이 구역 안에서만 쓴다(정주영 박물관 자동차관 now/bag.ts 와 같은 방식).
+// 색 칠한 조각 모으기 → 한 메시(그리기 호출을 줄이려고). 이 구역 안에서만 쓴다(현대 박물관 자동차관 now/bag.ts 와 같은 방식).
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';

@@ -1,4 +1,4 @@
-// 정주영 박물관 관 목록 — 관 코드는 동적 import 로 관마다 따로 쪼개 받는다.
+// 현대 박물관 관 목록 — 관 코드는 동적 import 로 관마다 따로 쪼개 받는다.
 // 관 작업자가 고칠 수 있는 것은 자기 줄의 `stations`(전시대 수, 홈 카드 「본 전시 n / 전체」용) 하나뿐이다.
 
 import type { HallEntry } from '../musk/registry';

@@ -1713,7 +1713,7 @@
   }
 }
 
-/* ───────── 정주영 박물관(같은 HUD·키트를 쓰고 색만 다르게: data-museum="chung") ───────── */
+/* ───────── 현대 박물관(같은 HUD·키트를 쓰고 색만 다르게: data-museum="chung") ───────── */
 .mk-hud[data-museum='chung'] {
   --mk-c: #f0a73a;
 }
@@ -1778,7 +1778,7 @@
   color: var(--mk-c);
 }
 
-/* ───────── 이병철·이건희 박물관(같은 HUD·키트, 색만 다르게: data-museum="lee" — 따뜻한 금색) ───────── */
+/* ───────── 삼성 박물관(같은 HUD·키트, 색만 다르게: data-museum="lee" — 따뜻한 금색) ───────── */
 .mk-hud[data-museum='lee'] {
   --mk-c: #e0b25a;
 }

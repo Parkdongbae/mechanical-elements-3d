@@ -1,5 +1,5 @@
 // 지금 구역 도우미 — 한글 낱말 줄바꿈 패널, 재질·메시 짧은 길, 선 그리기, 색 바꾸기.
-// (정주영 박물관 로보틱스관 common.ts 의 wordWrap/wordPanel 과 같은 방식 — 키트 wrapText 는 한글을 글자마다 자른다)
+// (현대 박물관 로보틱스관 common.ts 의 wordWrap/wordPanel 과 같은 방식 — 키트 wrapText 는 한글을 글자마다 자른다)
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';

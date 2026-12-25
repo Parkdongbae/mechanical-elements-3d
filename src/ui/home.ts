@@ -275,7 +275,7 @@ ${this.modernGate()}
           <section class="gate gate-museum" aria-labelledby="gate-museum-t">
             <h2 id="gate-museum-t">기업인 박물관</h2>
             <p>전시관을 걸어 다니며 산업을 일으킨 기술을 체험해요.</p>
-            <nav class="gate-doors" aria-label="박물관 고르기">${door('chung', 'chung/thumb/map', '정주영 박물관', '고속도로·조선소·자동차·제철', CHUNG_HALLS.length, chung)}${door('lee', 'lee/thumb/spiral', '이병철·이건희 박물관', '국수·설탕에서 반도체·휴대전화까지', LEE_HALLS.length, lee)}${door('musk', 'musk/thumb/lobby', '일론 머스크 박물관', '전기차·로켓·위성 인터넷', HALLS.length, musk)}
+            <nav class="gate-doors" aria-label="박물관 고르기">${door('chung', 'chung/thumb/map', '현대 박물관', '고속도로·조선소·자동차·제철', CHUNG_HALLS.length, chung)}${door('lee', 'lee/thumb/spiral', '삼성 박물관', '국수·설탕에서 반도체·휴대전화까지', LEE_HALLS.length, lee)}${door('musk', 'musk/thumb/lobby', '일론 머스크 박물관', '전기차·로켓·위성 인터넷', HALLS.length, musk)}
             </nav>
           </section>`;
   }

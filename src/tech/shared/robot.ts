@@ -1,6 +1,6 @@
 // 기술 박물관 로비 안내 로봇(일곱 박물관 공용) — 바퀴로 굴러다니는 작은 안내 로봇. 둥근 머리 화면, 주제색 띠. 특정 제품 모양·로고 없음.
 // 쓰는 법: const robot = guideRobot(COLOR); kit.talk({ id: 'guide', title, pos: [x, z], object: robot.object, … }); update 에서 robot.tick(t)
-// (이병철·이건희 박물관 로비의 안내 로봇과 같은 꼴에 색만 받는다)
+// (삼성 박물관 로비의 안내 로봇과 같은 꼴에 색만 받는다)
 
 import * as THREE from 'three';
 import type { Mini } from '../../musk/kit/minis';
