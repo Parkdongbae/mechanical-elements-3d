@@ -270,10 +270,7 @@ export function build(c: Ctx, s: Slot, tags: TagBag): Part {
     mesh = a.mesh;
     inner.add(model);
     // 이름표
-    if (labels) {
-      labels.geometry.dispose();
-      labels.removeFromParent();
-    }
+    if (labels) disposeTree(labels);
     const L = D.labels;
     const vy = ventY();
     const col = D_COLOR;

@@ -48,8 +48,8 @@ const ROWS: RobotRow[] = [
     what: '지레, 도르래, 나사, 축과 베어링, 스프링과 브레이크, 바다에서 건진 톱니바퀴, 벨트와 체인, 동력 전달 장치 고르기',
     star: '톱니바퀴로 빠르기와 힘 맞추기',
     mini: (c) => miniGearPair(c),
-    stations: 10,
-    hall: null
+    stations: 11,
+    hall: () => import('./halls/elem')
   },
   {
     // RV1-022, RV2-039

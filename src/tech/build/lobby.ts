@@ -1342,16 +1342,18 @@ export class BuildLobby implements Hall {
       addRod(statics, yellowM, 0.014, new THREE.Vector3(xo, S + 0.05, zs[1]!), new THREE.Vector3(xo, yt - 0.04, zs[0]!));
     }
     // 뼈대 동 밑 받침(낮은 턱) + 통로 쪽 노란 빛 줄 + 충돌
+    const kerbM = emissive(BUILD_SAFETY, bright ? 0.9 : 2.2);
     for (const s of [-1, 1]) {
       const xm = (s * (WING_IN + WING_OUT)) / 2;
       addBox(statics, slabM, WING_OUT - WING_IN + 0.1, 0.1, WING_S - WING_N + 0.1, xm, 0.05, 0);
-      const kerb = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, WING_S - WING_N), emissive(BUILD_SAFETY, bright ? 0.9 : 2.2));
+      const kerb = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, WING_S - WING_N), kerbM);
       kerb.position.set(s * WING_IN - s * 0.02, 0.115, 0);
-      kit.root.add(kerb);
+      statics.add(kerb);
       kit.collider.addBox(xm, 0, (WING_OUT - WING_IN) / 2 + 0.12, (WING_S - WING_N) / 2 + 0.1, 0);
     }
 
     // ── 사건: 카드(통로 쪽 면) + 바닥판 위 미니어처 + 바깥쪽 면 사진 ──
+    const rimM: THREE.Material[] = [];
     EVENTS.forEach((e, i) => {
       const k = floorOf(i);
       const s = wingOf(k);
@@ -1402,7 +1404,15 @@ export class BuildLobby implements Hall {
         fr.position.set(s * (WING_OUT + 0.06), py, eventZ(i));
         fr.rotation.y = s > 0 ? Math.PI / 2 : -Math.PI / 2;
         kit.root.add(fr);
-        addBox(statics, backM, 0.04, ph + 0.44, 1.36, s * (WING_OUT + 0.02), py - 0.03, eventZ(i), false);
+        // 액자 테·속 종이는 사진마다 같으니 재질을 나누어 쓰고 뼈대와 함께 합친다(그리기 호출 줄이기). 사진·출처 글은 그대로
+        (fr.children.slice(0, 2) as THREE.Mesh[]).forEach((m, j) => {
+          if (rimM[j]) (m.material as THREE.Material).dispose();
+          m.material = rimM[j] ??= m.material as THREE.Material;
+          statics.attach(m);
+        });
+        // 밝은 방에서는 제목·출처 글이 어두운 색이라 뒤판도 밝게(검은 판에서는 안 읽힌다)
+        const photoBackM = bright ? P.get('photoBack', () => new THREE.MeshStandardMaterial({ color: 0xece6d8, roughness: 0.8 })) : backM;
+        addBox(statics, photoBackM, 0.04, ph + 0.44, 1.36, s * (WING_OUT + 0.02), py - 0.03, eventZ(i), false);
         const tag = textPlane(BOARDS.photoTag(k + 1, e.title), 0.085, { size: 44, weight: 800, color: bright ? '#2a1d04' : '#ffe9a8', pad: 6 });
         tag.position.set(s * (WING_OUT + 0.065), py + ph / 2 + 0.13, eventZ(i));
         tag.rotation.y = fr.rotation.y;
@@ -1639,15 +1649,18 @@ export class BuildLobby implements Hall {
     const entranceBoard = (x: number, z: number, rot: number, makeFace: () => THREE.Object3D, bw: number, legY: number): void => {
       const k = new THREE.Group();
       k.add(makeFace());
-      const legM = darkMetal();
+      const legM = P.get('boardLeg', () => darkMetal());
+      const legs: THREE.Mesh[] = [];
       for (const sx of [-bw / 2 + 0.2, bw / 2 - 0.2]) {
         const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, legY, 0.06), legM);
         leg.position.set(sx, legY / 2, -0.03);
         k.add(leg);
+        legs.push(leg);
       }
       k.position.set(x, 0, z);
       k.rotation.y = rot;
       kit.root.add(k);
+      for (const l of legs) statics.attach(l); // 다리는 두 판 것을 뼈대와 함께 합친다
       kit.collider.addBox(x, z, bw / 2 + 0.05, 0.15, rot);
     };
     {
@@ -1714,6 +1727,8 @@ export class BuildLobby implements Hall {
       st.add(ff);
       addBox(st, backM, fw + 0.08, fh + 0.08, 0.03, 0, fy, -0.44, false);
       for (const sx of [-fw / 2 + 0.15, fw / 2 - 0.15]) addBox(st, postM, 0.05, fy - fh / 2, 0.05, sx, (fy - fh / 2) / 2, -0.47);
+      // 모형 넷은 움직이지 않는다 — 재질마다 한 메시로(합치지 않으면 화살표·보 조각만 호출 100 가까이)
+      mergeStatic(st);
       st.rotation.y = at.rot;
       kit.station({ id: 'force', title: TEXT.force.title, pos: [at.x, at.z], object: st, pedestal: 'none', size: 1.2, collide: 0, reach: 2.4, bubbleY: 2.2, spot: false, verb: TEXT.force.verb, experience: new ForceExperience(at) });
       kit.collider.addBox(at.x, at.z - 0.05, 1.35, 0.5, at.rot);
