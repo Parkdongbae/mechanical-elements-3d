@@ -11,7 +11,7 @@ import type { HallEntry } from '../../musk/registry';
 import { ProgressStore } from '../../musk/progress';
 import { techMuseum } from './museums';
 
-/** 기술 박물관 HUD 단추 글(일곱 곳 같음) */
+/** 기술 박물관 HUD 단추 글(열한 곳 같음) */
 export const TECH_UI: MuseumUiText = {
   toBright: '밝게',
   toDark: '어둡게',

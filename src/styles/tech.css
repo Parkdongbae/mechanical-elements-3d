@@ -102,6 +102,11 @@ a.tech-card:hover .gate-row-t > strong {
   overflow-wrap: anywhere;
 }
 
+/* 열한 칸의 긴 이름(「정보통신·인공지능 박물관」 등)이 낱말 가운데서 끊기지 않게 */
+.tech-card .gate-row-t {
+  word-break: keep-all;
+}
+
 .tech-card.is-soon {
   opacity: 0.55;
   cursor: default;
@@ -132,6 +137,14 @@ a.tech-card:hover .gate-row-t > strong {
   }
   .tech-cards {
     grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  /* 열한 칸이 한 줄씩 놓이므로 그림을 줄여 줄 높이를 낮춘다 */
+  .tech-pic {
+    width: 64px;
+  }
+  .tech-card {
+    padding: 8px 10px 8px 8px;
   }
 }
 
@@ -659,7 +672,7 @@ a.tech-card:hover .gate-row-t > strong {
   color: #e0d9ca;
 }
 
-/* 수송기술 박물관 견줌 벽 창(칸 안에서만 같은 눈금 막대) · 힘의 띠 창 */
+/* 수송과 물류 박물관 견줌 벽 창(칸 안에서만 같은 눈금 막대) · 힘의 띠 창 */
 .tt-cmp,
 .tt-pow {
   display: flex;

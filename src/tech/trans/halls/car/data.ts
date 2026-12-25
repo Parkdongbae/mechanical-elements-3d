@@ -565,7 +565,7 @@ export const CHASSIS = {
     pathHint: '쉬움: 칸마다 첫 글자가 보여요.',
     pathNormal: '보통: 칸이 비어 있어요.'
   },
-  more: '더 보기: 변속과 기어비, 차동 기어, 수송기술 박물관 로비의 자전거'
+  more: '더 보기: 변속과 기어비, 차동 기어, 수송과 물류 박물관 로비의 자전거'
 };
 
 export const GEAR = {
