@@ -1,0 +1,122 @@
+{
+ "no": 285,
+ "steps": [
+  {
+   "img": "steps/285/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 70 mm 4개, 50 mm 1개, 20 mm 12개, 15 mm 2개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/285/step-02.webp",
+   "text": "상자를 뒤판 앞에 대요. 열린 쪽이 앞이고, 둥근 방이 있는 쪽이 오른쪽이에요. 20 mm 꼬치 12개를 A15, A14, K14, O14, U14, U15, A6, U6, E3, K3, O3, U3 구멍에 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "상자(심압대 몸체)",
+     "n": 1,
+     "icon": "steps/285/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 12,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/285/step-03.webp",
+   "text": "나사의 한쪽 반을 가른 면이 위로 오게 놓아요. 구멍 2개에 15 mm 꼬치 2개를 하나씩 끝까지 꽂아요. 다른 반쪽을 위에서 맞춰 눌러요. 네모난 끝끼리 같은 쪽이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "나사 반쪽 하나",
+     "n": 1,
+     "icon": "steps/285/part-screw-a.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "나사 반쪽 둘",
+     "n": 1,
+     "icon": "steps/285/part-screw-b.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/285/step-04.webp",
+   "text": "뒤판을 책상에 눕혀요. 나사를 스핀들의 열린 쪽에 내려놓아요. 너트의 볼록한 줄이 나사의 골에 들어가게 나사를 조금씩 돌려요. 둘을 함께 상자에 내려놓아요. 센터가 왼쪽 벽을 보고, 네모난 끝이 오른쪽으로 나와요. 나사의 둥근 턱은 상자 오른쪽의 둥근 방에 앉아요. 안 앉으면 나사를 돌려 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "스핀들(미끄러지는 막대)",
+     "n": 1,
+     "icon": "steps/285/part-spindle.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/285/step-05.webp",
+   "text": "살창 뚜껑을 덮어요. 안쪽으로 튀어나온 턱이 스핀들의 긴 홈에 들어가요. 70 mm 꼬치 4개를 상자 윗면의 구멍 4개에 하나씩 밀어 넣어요. 꼬치 끝이 상자 윗면과 나란해지면 멈춰요. 뺄 때는 다른 꼬치로 아래에서 밀어 올려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 뚜껑",
+     "n": 1,
+     "icon": "steps/285/part-lid.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "70 mm 꼬치",
+     "n": 4,
+     "len": 70,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/285/step-06.webp",
+   "text": "뒤판을 세워요. 바퀴를 나사의 네모난 끝에 끼워요. 손잡이가 바깥쪽이에요. 바퀴 테의 구멍과 나사의 구멍이 한 줄이 되게 해요. 손잡이를 위로 두면 테의 구멍이 앞을 봐요. 50 mm 꼬치 1개를 테의 구멍에 끝까지 밀어 넣어요. 꼬치 끝이 테와 나란해지면 다 들어간 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 바퀴",
+     "n": 1,
+     "icon": "steps/285/part-wheel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/285/step-07.webp",
+   "text": "살창으로 스핀들 앞면의 눈금을 봐요. 긴 줄은 8 mm마다, 짧은 줄은 4 mm마다 있어요. 왼쪽에서 셋째 세로줄의 칸을 들여다보면 오른쪽에 뚜껑 안쪽 덩이의 모서리가 보여요. 긴 줄이 그 모서리에 오게 바퀴를 돌려요. 눈은 움직이지 않아요. 그 자리에서 같은 쪽으로 꼭 한 바퀴 더 돌려요. 다음 긴 줄이 같은 자리에 와요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/285/step-08.webp",
+   "text": "바퀴를 오른쪽 끝에서 보아 시계 반대 방향으로 돌리면 센터가 왼쪽으로 나와요. 시계 방향으로 돌리면 들어가요. 끝에서 끝까지 네 바퀴예요. 살창으로 들여다보면 나사는 돌기만 하고 스핀들은 가기만 해요. 끝에 닿으면 바퀴가 멈춰요. 멈추면 더 돌리지 말고 반대로 돌려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
