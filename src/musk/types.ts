@@ -14,16 +14,16 @@ export type ChungHallId = 'build' | 'ship' | 'car' | 'steel' | 'robot' | 'more';
 /** 삼성 박물관의 관(build·ship 은 현대 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
 export type LeeHallId = 'life' | 'chip' | 'phone' | 'screen' | 'parts' | 'build' | 'ship';
 
-/** 기술 박물관 — 통신기술 박물관의 관(phone 은 삼성 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
+/** 기술 박물관 — 정보통신·인공지능 박물관의 관(phone 은 삼성 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
 export type CommHallId = 'signal' | 'telegraph' | 'phone' | 'radio' | 'net' | 'mobile';
-/** 기술 박물관 — 수송기술 박물관의 관(car 는 현대 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
+/** 기술 박물관 — 수송과 물류 박물관의 관(car 는 현대 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
 export type TransHallId = 'wheel' | 'steam' | 'car' | 'sky' | 'space' | 'now';
-/** 기술 박물관 — 제조기술 박물관의 관(chip 은 삼성 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
+/** 기술 박물관 — 재료와 제조 박물관의 관(chip 은 삼성 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
 export type ManuHallId = 'fire' | 'craft' | 'machine' | 'mass' | 'chip' | 'new';
-/** 기술 박물관 — 건설기술 박물관의 관 */
+/** 기술 박물관 — 건설 박물관의 관 */
 export type BuildHallId = 'stone' | 'arch' | 'wood' | 'steel' | 'bridge' | 'city';
-/** 기술 박물관 일곱(라우트 #/tech/<key>, docs/tech-museum-prd.md 1절). 박물관을 더할 때 그 박물관의 관 id 형을 HallId 에 더한다 */
-export type TechMuseumKey = 'comm' | 'trans' | 'manu' | 'build' | 'bio' | 'robot' | 'ai';
+/** 기술 박물관 열하나(라우트 #/tech/<key>, docs/tech-museum-plan-v2.md). 박물관을 더할 때 그 박물관의 관 id 형을 HallId 에 더한다 */
+export type TechMuseumKey = 'soc' | 'inv' | 'manu' | 'energy' | 'trans' | 'build' | 'elec' | 'comm' | 'robot' | 'bio' | 'fusion';
 
 export type HallId = 'lobby' | MuskHallId | ChungHallId | LeeHallId | CommHallId | TransHallId | ManuHallId | BuildHallId;
 

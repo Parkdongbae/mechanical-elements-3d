@@ -221,7 +221,7 @@ ${this.modernGate()}
           </section>`;
   }
 
-  /** 기술 박물관 줄(기업 박물관 줄 위): 일곱 곳 카드. 열린 곳은 src/tech/defs.ts 의 TECH_DEFS 에 있는 곳뿐 */
+  /** 기술 박물관 줄(기업 박물관 줄 위): 열한 곳 카드(단원 08~18 차례). 열린 곳은 src/tech/defs.ts 의 TECH_DEFS 에 있는 곳뿐 */
   private techGate(): string {
     const open = TECH_MUSEUMS.filter((m) => TECH_DEFS[m.key]).length;
     const cards = TECH_MUSEUMS.map((m) => {
@@ -251,9 +251,9 @@ ${this.modernGate()}
             <div class="gate-tech-head">
               <div>
                 <h2 id="gate-tech-t">기술 박물관</h2>
-                <p>통신·수송·제조·건설·생명기술과 로봇·인공지능이 어떻게 발달해 왔는지 걸어 다니며 알아보고 직접 해 봐요.</p>
+                <p>중학교 기술 영역 열한 갈래를 걸어 다니며 알아보고 직접 해 봐요.</p>
               </div>
-              <span class="gate-tech-count">7곳 가운데 ${open}곳 열림</span>
+              <span class="gate-tech-count">${TECH_MUSEUMS.length}곳 가운데 ${open}곳 열림</span>
             </div>
             <nav class="tech-cards" aria-label="기술 박물관 고르기">${cards}
             </nav>
@@ -419,6 +419,14 @@ const TECH_ICON: Record<string, string> = {
   bio: TECH_SVG('<path d="M24 64c0-26 18-40 36-42-2 20-14 38-36 42z"/><path d="M24 64l22-26"/><path d="M78 14c16 10 16 22 0 32s-16 22 0 32M98 14c-16 10-16 22 0 32s16 22 0 32"/><path d="M80 22h16M80 38h16M80 54h16M80 70h16"/>'),
   // 로봇: 팔 로봇
   robot: TECH_SVG('<path d="M24 68h40M30 68v-8h28v8"/><circle cx="44" cy="54" r="6"/><path d="M44 48l14-24"/><circle cx="60" cy="22" r="5"/><path d="M64 24l22 10"/><path d="M86 30l8-6M86 38l8 6"/>'),
-  // 인공지능: 이어진 마디(신경망 꼴)
-  ai: TECH_SVG('<circle cx="22" cy="22" r="5"/><circle cx="22" cy="40" r="5"/><circle cx="22" cy="58" r="5"/><circle cx="60" cy="30" r="5"/><circle cx="60" cy="50" r="5"/><circle cx="98" cy="40" r="5"/><path d="M27 22l28 8M27 22l28 28M27 40l28-10M27 40l28 10M27 58l28-28M27 58l28-8M65 30l28 10M65 50l28-10"/>')
+  // 기술과 사회: 마을 집들과 톱니바퀴
+  soc: TECH_SVG('<path d="M12 68h96"/><path d="M18 68V46l12-10 12 10v22M42 68V40l14-12 14 12v28"/><path d="M27 68v-9h6v9M52 50h8"/><circle cx="90" cy="38" r="11"/><circle cx="90" cy="38" r="3.5"/><path d="M90 22v5M90 49v5M74 38h5M101 38h5M79 27l3 3M98 46l3 3M79 49l3-3M98 30l3-3"/>'),
+  // 발명: 전구와 번쩍이는 줄
+  inv: TECH_SVG('<path d="M48 52c-6-5-10-11-10-19a22 22 0 0 1 44 0c0 8-4 14-10 19v6H48z"/><path d="M50 64h20M53 70h14"/><path d="M54 42l6-8 6 8"/><path d="M60 4v6M30 14l4 4M90 14l-4 4M22 34h6M92 34h6"/>'),
+  // 에너지: 해와 풍력 발전기
+  energy: TECH_SVG('<circle cx="30" cy="28" r="9"/><path d="M30 10v5M30 41v5M12 28h5M43 28h5M17 15l4 4M39 37l4 4M17 41l4-4M39 19l4-4"/><path d="M80 70V32"/><path d="M72 70h16"/><circle cx="80" cy="30" r="3"/><path d="M80 27V8M82 32l16 10M78 32l-16 10"/>'),
+  // 전기·전자: 전지와 전구를 이은 회로
+  elec: TECH_SVG('<path d="M20 34V18h32M68 18h32v44H78l-3-6-6 12-6-12-6 12-3-6H20V44"/><path d="M10 34h20M14 44h12"/><circle cx="60" cy="18" r="8"/><path d="M55 13l10 10M65 13l-10 10"/>'),
+  // 융합: 겹친 두 고리와 잎
+  fusion: TECH_SVG('<circle cx="44" cy="40" r="20"/><circle cx="72" cy="40" r="20"/><path d="M90 70c0-14 8-22 20-24-1 12-8 22-20 24z"/><path d="M90 70l12-14"/>')
 };
