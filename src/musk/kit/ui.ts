@@ -257,7 +257,7 @@ export class MuskUI {
       <button type="button" class="mk-act" hidden><span></span></button>
       <div class="mk-layer"></div>
       <div class="mk-title"><small></small><strong></strong></div>
-      <div class="mk-fade is-on"><span class="mk-loading">불러오는 중…</span></div>`;
+      <div class="mk-fade is-on"><span class="mk-loading"><i aria-hidden="true"></i>여는 중…</span></div>`;
     root.appendChild(el);
     this.el = el;
     this.layer = el.querySelector('.mk-layer')!;
@@ -388,6 +388,11 @@ export class MuskUI {
   fade(on: boolean, loading = false): void {
     this.fadeEl.classList.toggle('is-on', on);
     this.fadeEl.classList.toggle('is-loading', loading);
+  }
+
+  /** 막 없이 「여는 중…」 표시만(밝게/어둡게 바꿔 같은 관을 다시 지을 때 — 그동안 화면은 앞 장면 그대로 서 있다) */
+  busy(on: boolean): void {
+    this.fadeEl.classList.toggle('is-busy', on);
   }
 
   showTitle(name: string, kicker: string, color: number): void {

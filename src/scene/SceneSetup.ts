@@ -466,7 +466,7 @@ export class SceneManager {
     }
     this.controls.update();
 
-    if (this.adaptive && this.quality === 'high' && document.visibilityState === 'visible') {
+    if (this.adaptive && !this.renderPaused && this.quality === 'high' && document.visibilityState === 'visible') {
       // 2초가량 연속으로 30fps 미만이면 저사양 기기로 보고 후처리를 끈다
       this.slowFrames = dt > 0.034 ? this.slowFrames + 1 : Math.max(0, this.slowFrames - 2);
       if (this.slowFrames > 90) {
@@ -483,7 +483,16 @@ export class SceneManager {
   /** 성능 저하로 품질이 자동 하향됐을 때 호출 (설정 UI 동기화용) */
   onAutoLowQuality: (() => void) | null = null;
 
+  /** true 면 그리기를 쉰다 — 셰이더를 뒤에서 엮는 동안 그리면 다 엮일 때까지 화면이 통째로 멈춘다(박물관 관 옮기기) */
+  renderPaused = false;
+
+  /** 본 그리기가 후처리용 그림판을 거치는가(셰이더를 미리 엮을 때 같은 꼴로 엮으려고) */
+  get offscreen(): boolean {
+    return !!this.composer && this.quality === 'high';
+  }
+
   render(): void {
+    if (this.renderPaused) return;
     if (this.composer && this.quality === 'high') this.composer.render();
     else this.renderer.render(this.scene, this.camera);
   }

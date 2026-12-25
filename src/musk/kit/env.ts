@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import type { SceneManager, EnvSnapshot } from '../../scene/SceneSetup';
 import { microNoise } from './mats';
 import { BRIGHT } from './theme';
+import { setLoopLights, watchShaders } from './lightLoop';
 
 /** 빛 원뿔처럼 반사에 넣지 않을 물체의 층 */
 export const LAYER_NO_REFLECT = 2;
@@ -112,6 +113,10 @@ export class MuseumEnv {
     sm.renderer.shadowMap.enabled = this.rnd.shadow;
     sm.setStageVisible(false);
     sm.setStudioLightsVisible(false);
+    setLoopLights(true);
+    watchShaders(sm.renderer, true);
+    // 밝은 전시장에서도 바깥 장면 체험(isolateLook)이 쓰는 어두운 환경 지도를 막 아래에서 미리 만들어 둔다
+    museumEnvMap(sm.renderer);
     this.opts = o;
     this.applyLook(this.bright);
     sm.camera.near = 0.08;
@@ -183,6 +188,8 @@ export class MuseumEnv {
   off(): void {
     if (!this.snap) return;
     const sm = this.sm;
+    setLoopLights(false);
+    watchShaders(sm.renderer, false);
     if (!this.camLayer2) sm.camera.layers.disable(LAYER_NO_REFLECT);
     sm.renderer.localClippingEnabled = this.rnd.clipping;
     sm.renderer.shadowMap.enabled = this.rnd.shadow;
