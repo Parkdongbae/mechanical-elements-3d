@@ -1,0 +1,117 @@
+{
+ "no": 286,
+ "steps": [
+  {
+   "img": "steps/286/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 45 mm 1개, 15 mm 17개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/286/step-02.webp",
+   "text": "받침을 뒤판 앞면에 대요. 높은 탑이 오른쪽 위로 가게 해요. 15 mm 꼬치 8개를 받침 구멍을 지나 D2, F2, H2, J2, C5, C7, F8, I9 구멍에 꽂아요. 꼬치 끝이 뒤판 뒷면과 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판과 통과 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/286/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 8,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/286/step-03.webp",
+   "text": "15 mm 꼬치 8개를 K10, L12, L15, Q1, Q3, Q6, Q10, Q15 구멍에 똑같이 꽂아요. 받침을 살짝 당겨 봐요. 흔들리지 않으면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 8,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/286/step-04.webp",
+   "text": "굽은 토를 받침의 굵은 기둥에 앞에서 끼워요. 긴 팔이 왼쪽으로, 볼록한 면이 위로 가게 해요. 목의 납작한 면은 아래를 봐요. 토가 기둥 둘레로 가볍게 흔들리면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "굽은 토(허브와 한 몸)",
+     "n": 1,
+     "icon": "steps/286/part-toe.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/286/step-05.webp",
+   "text": "막대를 앞에서 넣어요. 눈금이 앞을 보고, 옆으로 뻗은 들개가 왼쪽으로 가게 해요. 들개는 토 위에 와요. 밸브는 탑 꼭대기의 넓은 칸에 들어가요. 막대를 손으로 들었다 놓아서 제 무게로 내려오는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대(들개와 밸브가 한 몸)",
+     "n": 1,
+     "icon": "steps/286/part-rod.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/286/step-06.webp",
+   "text": "덮개를 탑 위에서 아래로 밀어 내려요. 덮개의 두 옆을 받침의 비스듬한 홈에 끼워요. 끝까지 내려가면 덮개가 굵은 기둥 위쪽의 턱 뒤로 들어가고, 덮개의 귀가 탑의 왼쪽에 와요. 귀의 구멍에 왼쪽에서 15 mm 꼬치 1개를 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개(살창)",
+     "n": 1,
+     "icon": "steps/286/part-cover.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/286/step-07.webp",
+   "text": "손잡이를 토의 목에 끼워요. 납작한 면끼리 맞추면 손잡이가 오른쪽을 봐요. 손잡이 위쪽의 구멍에 45 mm 꼬치 1개를 끝까지 꽂아요. 꼬치 끝이 위로 조금 남아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이",
+     "n": 1,
+     "icon": "steps/286/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/286/step-08.webp",
+   "text": "손잡이 끝을 천천히 눌렀다 올려요. 살창 안에서 토가 들개를 밀고 밸브가 떠요. 탑의 기준선에 맞는 눈금을 읽어요. 눈금 한 칸은 2 mm예요. 손잡이를 올리면 막대가 먼저 앉고, 그다음에 토와 들개 사이가 벌어져요. 1초에 두 번보다 빠르게는 흔들지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
