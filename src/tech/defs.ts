@@ -1,9 +1,11 @@
 // 열린 기술 박물관의 정의(main.ts 가 라우트 #/tech/<key> 로 등록하고, 홈 카드가 「열림」으로 그린다).
-// 박물관을 하나 더 열 때 여기에 한 줄: trans: TRANS_DEF.
+// 박물관을 하나 더 열 때 여기에 한 줄: manu: MANU_DEF.
 
 import type { MuseumDef, TechMuseumKey } from '../musk/types';
 import { COMM_DEF } from './comm/def';
+import { TRANS_DEF } from './trans/def';
 
 export const TECH_DEFS: Partial<Record<TechMuseumKey, MuseumDef>> = {
-  comm: COMM_DEF
+  comm: COMM_DEF,
+  trans: TRANS_DEF
 };
