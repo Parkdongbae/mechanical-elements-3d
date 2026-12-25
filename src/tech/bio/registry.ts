@@ -49,8 +49,8 @@ const ROWS: BioRow[] = [
     what: '농사와 품종 고르기, 김치와 장, 파스퇴르의 발효, 우장춘과 채소 씨앗, 유전자 변형 농산물, 생물로 에너지 얻기',
     star: '멘델의 완두 교배',
     mini: (c) => miniPea(c),
-    stations: 7,
-    hall: null
+    stations: 8,
+    hall: () => import('./halls/grow')
   },
   {
     // BV1-012, BV2-019
