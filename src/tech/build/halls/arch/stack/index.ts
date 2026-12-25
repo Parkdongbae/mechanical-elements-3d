@@ -9,13 +9,14 @@
 
 import * as THREE from 'three';
 import type { Experience, ExperienceCtx } from '../../../../../musk/types';
-import { type Ctx, type Part, ensureCss, el, resultLine, photosInto, holdLamp, light, wedgeGeo, tag, pushPair2d, pullPair2d, B_COLOR, PUSH } from '../common';
+import { type Ctx, type Part, ensureCss, el, resultLine, photosInto, light, wedgeGeo, tag, pushPair2d, pullPair2d, B_COLOR, PUSH } from '../common';
 import { STACK, UI, FORCE, fill } from '../data';
 import type { Slot } from '../zone';
 import { YARD_X, YARD_FRONT, YARD_W } from '../zone';
 import { buildStackScene, ORIGIN, type StackScene } from './scene';
 import { Y0, BEAM_X } from './models';
 import { N_STONES, KEY, R_IN, THICK, STEP, canPlace, nextSlot, outcome, gaugeOf, slotOf, stoneOf, type AbutKind, type Shape, type Brace, type Outcome } from './sim';
+import { warmIsolated } from '../../../../soc/halls/warm';
 import { noteEl } from '../../../../shared/note';
 import { FONT, css, roundRect } from '../../../../../musk/kit/text';
 
@@ -102,31 +103,20 @@ export function buildStackYard(c: Ctx, s: Slot): Part {
   const scene = buildStackScene(c);
   c.kit.root.add(scene.group);
   const exp = new StackExp(scene);
-  // 체험 장면의 빛이 켜진 상태의 그림 프로그램을 미리 지어 둔다(처음 열 때 멈칫하지 않게).
-  // compileAsync 는 그리기 차례를 막지 않는다. 그 사이 장면을 잠깐 보이게 두되 화면 밖(z 110)이라 보이지 않는다.
-  let warmed = false;
-  const warm = (): void => {
-    if (warmed || scene.group.visible) return;
-    warmed = true;
-    scene.group.visible = true;
-    const r = c.kit.renderer as THREE.WebGLRenderer & { compileAsync?: (o: THREE.Object3D, cam: THREE.Camera, s?: THREE.Object3D) => Promise<unknown> };
-    const done = (): void => {
-      if (!exp.isOpen()) scene.group.visible = false;
-    };
-    try {
-      if (r.compileAsync) r.compileAsync(c.kit.scene, c.kit.camera).then(done, done);
-      else done();
-    } catch {
-      done();
-    }
-  };
-  setTimeout(warm, 1800);
+  // 체험 장면의 그림 프로그램·그림·꼭짓점을 미리 올려 둔다(처음 열 때 멈칫하지 않게). 관이 그려지기 시작한 뒤 셋째 장면에서 한 번.
+  // 체험에 들어간 때와 같은 조명(방의 조명은 모두 숨음)으로 엮어야 듣는다 — warm.ts 가 한순간 그 상태를 만들고 곧바로 되돌린다.
+  let frames = 0;
+  let gone = false;
+  const warm = (): void =>
+    warmIsolated(c.kit, scene.group, { pos: [ORIGIN.x + 0.6, Y0 + 1.6, ORIGIN.z + 9], target: [ORIGIN.x + 0.6, Y0 + 0.4, ORIGIN.z] }, () => !gone && !exp.isOpen());
   c.kit.station({ id: F.id, title: F.title, pos: [s.pos[0], s.pos[1]], object: new THREE.Group(), pedestal: 'none', collide: 0, spot: false, reach: 2.8, bubbleY: 2.6, verb: F.verb, experience: exp, desc: F.desc });
   return {
     update(dt, tt) {
+      if (frames < 3 && ++frames === 3 && !exp.isOpen()) warm();
       if (scene.group.visible) scene.update(dt, tt);
     },
     dispose() {
+      gone = true;
       exp.exit();
     }
   };
@@ -212,7 +202,7 @@ class StackExp implements Experience {
   enter(x: ExperienceCtx): void {
     ensureCss();
     this.x = x;
-    holdLamp(x.kit.root, true);
+    // 빈 점 조명(holdLamp)은 켜지 않는다 — isolate 가 방의 조명을 모두 숨기고, 켜 둔 채 넘기면 나온 뒤에도 켜진 채 남아 방의 조명 수가 바뀐다
     x.isolate(this.s.group);
     this.s.group.visible = true;
     const p = x.panel;
@@ -278,7 +268,6 @@ class StackExp implements Experience {
 
   exit(): void {
     if (!this.x) return;
-    holdLamp(this.x.kit.root, false);
     this.s.group.visible = false;
     this.hudWrap?.remove();
     this.hudWrap = this.hud = null;

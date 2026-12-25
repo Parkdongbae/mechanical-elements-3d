@@ -347,6 +347,7 @@ export function tagSheet(items: TagItem[], h: number): THREE.Mesh {
   const merged = mergeIndexed(geos);
   const m = new THREE.Mesh(merged, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.FrontSide, toneMapped: false }));
   m.renderOrder = 3;
+  m.userData.ownMap = true; // 재질·그림을 이 이름표만 쓴다 — disposeTree 가 함께 버린다
   return m;
 }
 
@@ -471,11 +472,16 @@ export function placeRod(m: THREE.Object3D, a: THREE.Vector3, b: THREE.Vector3, 
   m.scale.set(1, len / len0, 1);
 }
 
-/** 버리기(체험 중 따로 만든 것) */
+/** 버리기(체험 중 따로 만든 것). 이름표(tag·tagSheet)는 저만 쓰는 재질과 그림까지 버린다 — 모형을 다시 지을 때마다 그림이 쌓이지 않게 */
 export function disposeTree(o: THREE.Object3D): void {
   o.traverse((n) => {
     const m = n as THREE.Mesh;
     if (m.geometry && m.geometry !== SHAFT && m.geometry !== HEAD) m.geometry.dispose();
+    if (m.userData.ownMap) {
+      const mat = m.material as THREE.MeshBasicMaterial;
+      mat.map?.dispose();
+      mat.dispose();
+    }
   });
   o.removeFromParent();
 }

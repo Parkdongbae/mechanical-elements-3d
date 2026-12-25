@@ -1,5 +1,5 @@
 // 기술과 사회 박물관 — 문제 해결의 관. 방 52×22×6, 가운데 [0,0]. 서쪽 벽 가운데 문 = 표준과 적정 기술의 관(닫혀 있으면 로비),
-// 동쪽 벽 가운데 문 = 박물관 로비(마지막 관). 들어서는 자리 SPAWN(동쪽을 봄).
+// 동쪽 벽 가운데 문 = 박물관 로비(마지막 관). 들어서는 자리 SPAWN(동쪽을 봄) — 로비에서 들어와도 여기(lobbyEntersWest).
 // 구역(서 → 동): 들어가는 곳(x −26~−22) → A 문제를 알아내요 a/(x −22~−10) → B 생각을 넓히고 좁혀요 b/(x −10~2)
 //   → C 그리고 만들고 돌아봐요 c/ + ★ 종이 다리 시험실 bridge/(x 2~19) → D 생각해 보기와 퀴즈 d/(x 19~26).
 // 꼴은 zone.ts, 글은 data.ts, 공통 도우미는 common.ts, 구역 약속은 README.md.
@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import type { Hall } from '../../../../musk/types';
 import type { HallKit } from '../../../../musk/kit/hallkit';
+import type { Door } from '../../../../musk/kit/room';
 import { mergeStatic } from '../../../../musk/kit/merge';
 import { collapseStatics, mergeKitPanels, mergePedestals, mergeStationPools } from '../../../comm/halls/mergePanels';
 import { ceilingHider } from '../../../comm/halls/ceilingHide';
@@ -69,6 +70,22 @@ function lampKeeper(root: THREE.Object3D): () => void {
   };
 }
 
+/**
+ * 로비에서 들어온 사람을 첫 구역 쪽(서쪽 문 앞)에 세운다. 공용 Museum 은 관을 지은 바로 뒤에 「온 곳으로 가는 문」의 앞자리(front)에 세우는데,
+ * 이 관의 로비 문은 동쪽(마지막 구역)이라 거꾸로 보게 된다. 그래서 세우는 그때만 동쪽 로비 문의 앞자리를 서쪽 문 것으로 두고, 첫 update 에서 되돌린다.
+ * 앞 관(표준과 적정 기술의 관)에서 문으로 넘어올 때는 서쪽 문 그대로다. 문 여닫기·말풍선·미니 지도는 지을 때의 자리를 따로 들고 있어 바뀌지 않는다.
+ */
+function lobbyEntersWest(doors: Door[]): () => void {
+  const west = doors[0];
+  const east = doors[1];
+  if (!west || !east) return () => undefined;
+  const own = east.front;
+  east.front = { ...west.front };
+  return () => {
+    east.front = own;
+  };
+}
+
 const EMPTY: Zone = { stations: 0, update() {}, dispose() {} };
 
 export default function createHall(): Hall {
@@ -81,7 +98,7 @@ export default function createHall(): Hall {
     color: SV_COLOR,
     build(kit: HallKit) {
       const prevOpen = isSocHallOpen('standard');
-      kit.room({
+      const room = kit.room({
         shape: 'rect',
         width: ROOM_W,
         depth: ROOM_D,
@@ -136,6 +153,7 @@ export default function createHall(): Hall {
       updaters.push(lampKeeper(kit.root)); // 체험을 열 때 점 조명 수가 바뀌어 셰이더를 다시 엮지 않게
       singlePassFlat(kit.root);
       kit.spawn(SPAWN[0], SPAWN[1], Math.PI / 2);
+      updaters.push(lobbyEntersWest(room.doors));
       myKit = kit;
       if (import.meta.env.DEV) (window as unknown as { __svkit?: HallKit }).__svkit = kit;
     },

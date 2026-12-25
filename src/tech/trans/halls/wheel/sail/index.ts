@@ -12,6 +12,7 @@ import { type Ctx, type Part, addStation, light, rigid, tagSheet, canvasTex, ens
 import { SAIL, UI, fill } from '../data';
 import { POOL_X, POOL_FRONT, POOL_W, ROOM_D, type Slot } from '../zone';
 import { FONT } from '../../../../../musk/kit/text';
+import { warmIsolated } from '../../../../soc/halls/warm';
 import { buildSailScene, ORIGIN, type SailScene } from './scene';
 import { SailSim, DEG, NO_GO, wrap } from './sim';
 
@@ -767,45 +768,6 @@ class SailExp implements Experience {
   }
 }
 
-/**
- * 바다 장면의 그림 프로그램을 미리 지어 둔다(처음 들어갈 때 화면이 1초 가까이 멈추지 않게).
- * 들어가면 x.isolate 가 방(과 방의 조명)을 모두 숨기므로, 그때와 같은 조명 구성을 한순간 만들어 엮기만 시키고 곧바로 되돌린다
- * (엮기를 시키는 일은 그리기 없이 끝나 화면에는 보이지 않는다). 그리기는 후처리용 그림판에 하므로 같은 꼴의 작은 그림판을 물려 둔다.
- */
-function warmSail(c: Ctx, scene: SailScene): void {
-  const r = c.kit.renderer;
-  const root = c.kit.root;
-  const world = c.kit.scene;
-  const saved: [THREE.Object3D, boolean][] = [];
-  const put = (o: THREE.Object3D, v: boolean): void => {
-    saved.push([o, o.visible]);
-    o.visible = v;
-  };
-  for (const o of root.children) put(o, o === scene.group);
-  // 걷는 사람이 든 보조 조명(체험 중에는 숨는다)
-  world.traverse((o) => {
-    if ((o as THREE.PointLight).isPointLight && o.visible) put(o, false);
-  });
-  const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
-  const prev = r.getRenderTarget();
-  try {
-    root.remove(scene.group); // compile 이 장면과 묶음의 조명을 따로 세므로 두 번 세지 않게
-    r.setRenderTarget(rt);
-    scene.group.traverse((o) => {
-      const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
-      if (m?.map) r.initTexture(m.map);
-    });
-    void r.compileAsync(scene.group, c.kit.camera, world).catch(() => undefined);
-  } catch (e) {
-    console.warn('[wheel] warm', e);
-  } finally {
-    r.setRenderTarget(prev);
-    rt.dispose();
-    root.add(scene.group);
-    for (const [o, v] of saved.reverse()) o.visible = v;
-  }
-}
-
 export function buildSailPool(c: Ctx, s: Slot): Part {
   const pool = buildPool(c);
   const scene = buildSailScene(c);
@@ -813,12 +775,18 @@ export function buildSailPool(c: Ctx, s: Slot): Part {
   const exp = new SailExp(scene);
   addStation(c, { id: SAIL.id, title: SAIL.title, pos: s.pos, exp, reach: 2.8, bubbleY: 2.4, verb: SAIL.verb, desc: SAIL.desc });
   let frames = 0;
+  let gone = false;
+  // 바다 장면을 미리 지어 둔다(처음 들어갈 때 화면이 멈추지 않게). 체험 중에는 관의 lampKeeper 가 빈 점 조명 하나를 켜 두므로
+  // 그 수까지 맞춰 엮고 한 번 그려 두는 공용 warmIsolated 를 쓴다(예전에는 그 조명을 빼고 엮어 들어갈 때 모두 다시 엮었다)
+  const alive = (): boolean => !gone && !scene.group.visible;
   return {
     update(dt, t) {
-      if (frames < 3 && ++frames === 3 && !scene.group.visible) warmSail(c, scene);
+      if (frames < 3 && ++frames === 3 && alive())
+        warmIsolated(c.kit, scene.group, { pos: [ORIGIN.x, ORIGIN.y + 31, ORIGIN.z + 15], target: [ORIGIN.x, ORIGIN.y, ORIGIN.z] }, alive);
       pool.update(dt, t); // 체험 장면은 키트가 체험의 update 로 돌린다
     },
     dispose() {
+      gone = true;
       exp.exit();
     }
   };

@@ -163,10 +163,7 @@ export function build(c: Ctx, s: Slot, tags: TagBag): Part {
     model = a.group;
     mesh = a.mesh;
     g.add(model);
-    if (labels) {
-      labels.geometry.dispose();
-      labels.removeFromParent();
-    }
+    if (labels) disposeTree(labels);
     const L = D.labels;
     const h = 0.05;
     const wd = (t: string): number => h * (0.9 + t.length * 0.95);

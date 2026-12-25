@@ -3,9 +3,9 @@
 // 다른 기술 박물관 로비와 같은 틀(네모 홀, 남쪽 = 입구)에 「밝은 공방·작업실」 꼴(나무 작업대, 도면 걸이, 따뜻한 빛)을 입혔다.
 //  - 가운데: **전구 꼴 큰 기둥**(바닥 받침 → 나사 꼴 쇠 받침 → 유리 구 안의 빛나는 필라멘트)과 그 둘레를 **두 바퀴 감아 오르는 띠 선반** = 연표(판정 16).
 //    띠 선반은 서쪽(가장 낮은 자리, 카드 1)에서 시작해 위에서 보아 시계 방향(서 → 북 → 동 → 남)으로 돌며 올라간다. 한 바퀴에 열 자리(36°),
-//    선반 윗면 높이 1.0 m(카드 1) → 2.29 m(카드 20). 자리마다 받침판 위 3D 소품 + 선반 앞 테 아래에 걸린 꼬리표(번호·연도·이름·이어지는 관),
+//    선반 윗면 높이 0.8 m(카드 1) → 2.51 m(카드 20), 앞 테 반지름 2.9 m. 자리마다 받침판 위 3D 소품 + 선반 앞 테 아래에 걸린 꼬리표(번호·연도·이름·이어지는 관),
 //    꼬리표는 높이마다 걷는 눈높이를 보도록 기울어 있다. 우리나라 사건은 앞 테가 붉은 띠 + 「우리나라」 꼬리표. 자리마다 작은 전구가 있고,
-//    카드를 고르면 그 전구에 불이 켜진다. 기둥 둘레(반지름 약 3 m)를 걸으며 자리마다 「연표 n」 말풍선으로 카드를 연다.
+//    카드를 고르면 그 전구에 불이 켜진다. 기둥 둘레(반지름 약 3.9 m)를 걸으며 자리마다 「연표 n」 말풍선으로 카드를 연다.
 //    띠의 높이는 때의 차례를 보이려는 꾸밈(연표 머리 판에 밝힘).
 //  - 입구: 「발명이란」 판(발명과 발견, 일곱 가지 질문, 세 관), 바닥 띠 「생각에서 권리까지」 세 칸, 조작법 판, 안내 로봇.
 //  - 문: 서쪽 벽 1관(발명 기법), 북쪽 벽 가운데 2관(발명 이야기), 동쪽 벽 3관(지식재산). 문마다 옆에 소품 받침과 요약 판.
@@ -70,33 +70,35 @@ const W = 24;
 const D = 34;
 const H = 7.5;
 /** 띠 선반: 안쪽·바깥쪽 반지름, 앞 테 반지름, 두께 */
-const R_IN = 0.86;
-const R_OUT = 2.14;
-const R_LIP = 2.18;
+const R_IN = 1.08;
+const R_OUT = 2.86;
+const R_LIP = 2.9;
 const SHELF_T = 0.05;
+/** 쇠 받침(나사 꼴) 원통 반지름 */
+const R_BASE = 0.96;
 /** 소품 받침판 가운데 반지름 */
-const R_ITEM = 1.8;
+const R_ITEM = 2.4;
 /** 걷는 둘레 반지름(말풍선 자리) */
-const R_WALK = 3.1;
+const R_WALK = 3.9;
 /** 기둥 충돌 반지름 */
-const R_BLOCK = 2.32;
+const R_BLOCK = 3.04;
 /** 첫 자리 각도(서쪽 = π)와 한 자리 각도(한 바퀴 열 자리) */
 const PHI0 = Math.PI;
 const STEP = (Math.PI * 2) / 10;
-/** 선반 윗면 높이: 카드 1 = 0.95 m, 한 자리마다 0.074 m(카드 20 = 2.36 m, 한 바퀴 0.74 m) */
-const Y0 = 0.95;
-const DY = 0.074;
+/** 선반 윗면 높이: 카드 1 = 0.8 m, 한 자리마다 0.09 m(카드 20 = 2.51 m, 한 바퀴 0.9 m — 멀리서도 감아 오르는 띠로 보이게) */
+const Y0 = 0.8;
+const DY = 0.09;
 /** 꼬리표가 바라보는 눈높이·거리 */
 const EYE_Y = 1.55;
-const EYE_D = 1.35;
+const EYE_D = 1.5;
 /** 꼬리표 크기(아틀라스 칸 640 × 300) */
-const TAG_W = 0.5;
+const TAG_W = 0.7;
 const TAG_H = (TAG_W * 300) / 640;
 /** 문 */
 const DOOR_W = 2.6;
 const DOOR_H = 3.6;
 /** 연표 머리 판 자리 */
-const GATE = { x: -3.45, z: 2.05, rot: 0.36 };
+const GATE = { x: -4.75, z: 2.9, rot: 0.36 };
 
 const slotPhi = (i: number): number => PHI0 + i * STEP;
 const slotY = (i: number): number => Y0 + i * DY;
@@ -298,6 +300,40 @@ function uvPlane(mat: THREE.Material, uvr: [number, number, number, number], w: 
   const m = new THREE.Mesh(geo, mat);
   m.userData.noAO = true;
   return m;
+}
+
+/** 글자 판(textPlane) 여럿을 제자리에 둔 채 그림 한 장·메시 하나로 모은다(그리기 호출 줄이기) */
+function gatherText(list: THREE.Mesh[], parent: THREE.Object3D): void {
+  if (!list.length) return;
+  const src = list.map((m) => (m.material as THREE.MeshBasicMaterial).map!);
+  const size = src.map((t) => t.image as HTMLCanvasElement);
+  const AW = Math.max(...size.map((c) => c.width));
+  const AH = size.reduce((a, c) => a + c.height, 0);
+  const cv = document.createElement('canvas');
+  cv.width = AW;
+  cv.height = AH;
+  const g = cv.getContext('2d')!;
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = src[0]!.colorSpace;
+  tex.anisotropy = src[0]!.anisotropy;
+  const mat = (list[0]!.material as THREE.MeshBasicMaterial).clone();
+  mat.map = tex;
+  const bag = new THREE.Group();
+  parent.add(bag);
+  let y = 0;
+  list.forEach((m, i) => {
+    const c = size[i]!;
+    g.drawImage(c, 0, y);
+    const uv = m.geometry.attributes.uv as THREE.BufferAttribute;
+    for (let k = 0; k < uv.count; k++) uv.setXY(k, (uv.getX(k) * c.width) / AW, 1 - (y + (1 - uv.getY(k)) * c.height) / AH);
+    y += c.height;
+    (m.material as THREE.Material).dispose();
+    src[i]!.dispose();
+    m.material = mat;
+    bag.attach(m);
+  });
+  mergeStatic(bag);
+  bag.traverse((o) => (o.userData.noAO = true));
 }
 
 // ───────── 띠 선반 꼴 ─────────
@@ -910,7 +946,7 @@ class TabsExperience implements Experience {
     this.marker.add(this.lamp);
     this.halo = glowSprite(0xffc46a, 0.55, 0.9);
     this.marker.add(this.halo);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.014, 8, 40), emissive(0xffffff, 4));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.41, 0.016, 8, 48), emissive(0xffffff, 4));
     ring.rotation.x = Math.PI / 2;
     ring.name = 'ring';
     this.marker.add(ring);
@@ -949,10 +985,10 @@ class TabsExperience implements Experience {
     const phi = slotPhi(i);
     const y = slotY(i);
     const narrow = x.layer.clientWidth < 760;
-    const r = narrow ? 4.1 : 3.45;
-    const cy = Math.max(1.2, Math.min(2.45, y + 0.12));
+    const r = narrow ? 5.3 : 4.75;
+    const cy = Math.max(1.1, Math.min(2.6, y + 0.15));
     const cam = polar(r, phi - 0.06, cy);
-    const tgt = polar(1.95, phi, y + 0.02);
+    const tgt = polar(2.6, phi, y + 0.02);
     x.focus({ pos: [cam.x, cam.y, cam.z], target: [tgt.x, tgt.y, tgt.z] }, first ? 1.1 : 0.8);
     const hc = hallColor(EVENTS[i]!.hall);
     const bp = bulbPos(i);
@@ -1244,18 +1280,18 @@ export class InvLobby implements Hall {
     // ── 전구 꼴 기둥 ──
     {
       // 바닥 받침(나무 원판 + 쇠 테)
-      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.28, 0.14, 48), darkWoodM);
+      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.6, 0.14, 56), darkWoodM);
       plinth.position.y = 0.07;
       plinth.receiveShadow = true;
       statics.add(plinth);
       // 아래 검은 유리 마디(전구 꼭지의 절연 부분)
-      const ins = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.7, 0.36, 40), blackGlassM);
+      const ins = new THREE.Mesh(new THREE.CylinderGeometry(R_BASE - 0.15, R_BASE - 0.05, 0.36, 40), blackGlassM);
       ins.position.y = 0.14 + 0.18;
       statics.add(ins);
       // 나사 꼴 쇠 받침(원통 + 나선 나사산)
       const b0 = 0.5;
       const b1 = 2.78;
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.76, b1 - b0, 48), brassM);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(R_BASE, R_BASE, b1 - b0, 56), brassM);
       base.position.y = (b0 + b1) / 2;
       base.castShadow = true;
       statics.add(base);
@@ -1263,7 +1299,7 @@ export class InvLobby implements Hall {
       const tp: THREE.Vector3[] = [];
       for (let k = 0; k <= turns * 40; k++) {
         const a = (k / 40) * Math.PI * 2;
-        tp.push(new THREE.Vector3(0.77 * Math.cos(a), b0 + 0.1 + (k / (turns * 40)) * (b1 - b0 - 0.2), 0.77 * Math.sin(a)));
+        tp.push(new THREE.Vector3((R_BASE + 0.01) * Math.cos(a), b0 + 0.1 + (k / (turns * 40)) * (b1 - b0 - 0.2), (R_BASE + 0.01) * Math.sin(a)));
       }
       const thread = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tp), turns * 40, 0.045, 8, false), brassM);
       statics.add(thread);
@@ -1271,10 +1307,10 @@ export class InvLobby implements Hall {
       const neck = new THREE.Mesh(
         new THREE.LatheGeometry(
           [
-            [0.74, b1 - 0.02],
-            [0.84, b1 + 0.04],
-            [0.86, b1 + 0.12],
-            [0.78, b1 + 0.16]
+            [R_BASE - 0.02, b1 - 0.02],
+            [R_BASE + 0.08, b1 + 0.04],
+            [R_BASE + 0.1, b1 + 0.12],
+            [R_BASE + 0.02, b1 + 0.16]
           ].map(([r, y]) => new THREE.Vector2(r, y)),
           48
         ),
@@ -1282,9 +1318,9 @@ export class InvLobby implements Hall {
       );
       statics.add(neck);
       // 유리 구(배 꼴)
-      const c = 4.75;
-      const R = 1.62;
-      const prof: THREE.Vector2[] = [new THREE.Vector2(0.78, b1 + 0.14), new THREE.Vector2(0.86, b1 + 0.36), new THREE.Vector2(0.98, b1 + 0.66)];
+      const c = 4.85;
+      const R = 1.9;
+      const prof: THREE.Vector2[] = [new THREE.Vector2(R_BASE + 0.02, b1 + 0.14), new THREE.Vector2(R_BASE + 0.07, b1 + 0.34)];
       for (let k = 0; k <= 24; k++) {
         const a = -0.95 + (k / 24) * (Math.PI / 2 + 0.95);
         prof.push(new THREE.Vector2(Math.max(0.001, R * Math.cos(a)), c + R * Math.sin(a)));
@@ -1341,7 +1377,14 @@ export class InvLobby implements Hall {
     statics.add(new THREE.Mesh(helixBand(R_IN, R_OUT, a0, a1, shelfY, SHELF_T, segs), woodM));
     // 앞 테(황동, 선반 앞면을 덮고 윗면보다 3 cm 높게)
     const lipTop = (a: number): number => shelfY(a) + 0.03;
-    statics.add(new THREE.Mesh(helixBand(R_OUT - 0.02, R_LIP - 0.015, a0, a1, lipTop, 0.03 + SHELF_T + 0.012, segs), brassM));
+    // 아래 바퀴는 어두운 나무, 위 바퀴는 황동 — 고리 두 개가 아니라 한 띠가 이어 감아 오르는 것이 멀리서도 보이게, 테 위에 빛 줄 하나를 처음부터 끝까지 잇는다
+    const aMid = slotPhi(10) - STEP / 2;
+    for (const [f, t, mat] of [
+      [a0, aMid, darkWoodM],
+      [aMid, a1, brassM]
+    ] as const)
+      statics.add(new THREE.Mesh(helixBand(R_OUT - 0.02, R_LIP - 0.015, f, t, lipTop, 0.03 + SHELF_T + 0.012, segs / 2), mat));
+    kit.root.add(new THREE.Mesh(helixBand(R_OUT - 0.005, R_LIP - 0.008, a0, a1, (a) => lipTop(a) + 0.014, 0.018, segs), emissive(0xffb648, bright ? 1.5 : 2.6)));
     // 안쪽 테(낮은 나무 테)
     statics.add(new THREE.Mesh(helixBand(R_IN, R_IN + 0.03, a0, a1, (a) => shelfY(a) + 0.04, 0.04, segs), darkWoodM));
     // 우리나라 자리: 앞 테 위 붉은 띠
@@ -1350,12 +1393,14 @@ export class InvLobby implements Hall {
       const p = slotPhi(i);
       statics.add(new THREE.Mesh(helixBand(R_LIP - 0.016, R_LIP - 0.004, p - STEP * 0.42, p + STEP * 0.42, (a) => shelfY(a) + 0.022, 0.06, 24), koreaM));
     });
-    // 받침 팔(기둥 → 선반 밑, 납작한 쇠띠): 자리 사이마다 하나 — 선반 밑에 붙어 옆에서는 거의 안 보인다
+    // 받침 팔(기둥 → 선반 밑, 어두운 나무 살): 자리 사이마다 하나 — 윗부분은 선반에 묻히고 끝은 앞 테보다 한참 안쪽이라 옆에서 막대로 튀어나와 보이지 않는다
+    const armIn = R_BASE - 0.05;
+    const armOut = R_OUT - 0.75;
     for (let i = 0; i <= EVENTS.length; i++) {
       const p = slotPhi(i) - STEP / 2 + (i === 0 ? STEP * 0.15 : i === EVENTS.length ? -STEP * 0.15 : 0);
-      const y = shelfY(p) - SHELF_T - 0.012;
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(R_OUT - 0.2 - 0.7, 0.024, 0.05), ironM);
-      arm.position.copy(polar((0.7 + R_OUT - 0.2) / 2, p, y));
+      const y = shelfY(p) - SHELF_T - 0.005;
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(armOut - armIn, 0.05, 0.06), darkWoodM);
+      arm.position.copy(polar((armIn + armOut) / 2, p, y));
       arm.rotation.y = -p;
       statics.add(arm);
     }
@@ -1366,7 +1411,7 @@ export class InvLobby implements Hall {
       const y = slotY(i);
       // 받침판(윗면 y + 0.025, 비탈에 조금 묻힘)
       const ip = polar(R_ITEM, phi, y + 0.025 - 0.0225);
-      const coaster = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.29, 0.045, 32), darkWoodM);
+      const coaster = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.395, 0.045, 36), darkWoodM);
       coaster.position.copy(ip);
       coaster.receiveShadow = true;
       statics.add(coaster);
@@ -1377,7 +1422,7 @@ export class InvLobby implements Hall {
       const bx = new THREE.Box3().setFromObject(m.object);
       const span = Math.max(bx.max.x - bx.min.x, bx.max.z - bx.min.z);
       const hgt = bx.max.y - bx.min.y;
-      m.object.scale.multiplyScalar(Math.min(0.5 / span, 0.38 / hgt));
+      m.object.scale.multiplyScalar(Math.min(0.68 / span, 0.5 / hgt));
       m.object.updateMatrixWorld(true);
       bx.setFromObject(m.object);
       const q = itemPos(i);
@@ -1475,7 +1520,7 @@ export class InvLobby implements Hall {
         kind: 'station',
         x: at.x,
         z: at.z,
-        reach: 0.95,
+        reach: 1.15,
         anchor: polar(R_LIP + 0.05, slotPhi(i), slotY(i) + 0.55),
         label: `연표 ${e.no} · ${e.year}`,
         action: () => {
@@ -1697,15 +1742,17 @@ export class InvLobby implements Hall {
       }
       {
         // 전등(팔 + 갓 + 켜진 전구)
-        const z = z0 + 10.6;
-        addBox(statics, ironM, 0.16, 0.02, 0.16, bx, top + 0.01, z);
-        addRod(statics, ironM, 0.012, new THREE.Vector3(bx, top + 0.02, z), new THREE.Vector3(bx - 0.1, top + 0.45, z));
-        addRod(statics, ironM, 0.012, new THREE.Vector3(bx - 0.1, top + 0.45, z), new THREE.Vector3(bx - 0.32, top + 0.38, z));
+        // 작업대 남쪽 끝에 낮게, 갓은 벽 쪽으로 — 작업대 앞에서 전구 기둥(연표)을 볼 때 갓이 앞을 가리지 않게
+        const z = z0 + 12.4;
+        const lx = bx + 0.34;
+        addBox(statics, ironM, 0.16, 0.02, 0.16, bx - 0.1, top + 0.01, z);
+        addRod(statics, ironM, 0.012, new THREE.Vector3(bx - 0.1, top + 0.02, z), new THREE.Vector3(bx, top + 0.3, z));
+        addRod(statics, ironM, 0.012, new THREE.Vector3(bx, top + 0.3, z), new THREE.Vector3(lx - 0.18, top + 0.24, z));
         const shade = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.12, 20, 1, true), P.get('lShade', () => new THREE.MeshStandardMaterial({ color: 0x2f5a4a, roughness: 0.5, side: THREE.DoubleSide })));
-        shade.position.set(bx - 0.34, top + 0.33, z);
+        shade.position.set(lx - 0.16, top + 0.2, z);
         statics.add(shade);
         const lampG = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), P.get('iGlow', () => new THREE.MeshStandardMaterial({ color: 0xffc46a, emissive: 0xffa640, emissiveIntensity: 2.4, roughness: 0.4 })));
-        lampG.position.set(bx - 0.34, top + 0.28, z);
+        lampG.position.set(lx - 0.16, top + 0.15, z);
         statics.add(lampG);
       }
       kit.collider.addBox(bx, zc, 0.45, len / 2 + 0.05, 0);
@@ -1726,6 +1773,8 @@ export class InvLobby implements Hall {
       for (const z of [z0 + 2.5, zc, z1 - 2.5]) kit.spot({ target: [W / 2 - 0.3, 1.6, z], from: [W / 2 - 4.0, H - 0.2, z], intensity: bright ? 45 : 70, angle: 0.6, color: 0xffe9c8, cone: false });
       // 로비 사진(연표 카드에 짝지은 것): 작업대 위 벽에 두 줄
       const lp = EVENTS.map((e) => ({ e, p: lobbyPhotoOf(this.photos, e) })).filter((x): x is { e: InvEvent; p: PhotoInfo } => !!x.p);
+      const rimM: THREE.Material[] = [];
+      const words: THREE.Mesh[] = [];
       const perRow = Math.min(9, Math.max(1, Math.ceil(lp.length / 2)));
       lp.forEach(({ e, p }, k) => {
         const row = Math.floor(k / perRow);
@@ -1747,7 +1796,16 @@ export class InvLobby implements Hall {
         const tw = (tag.geometry as THREE.PlaneGeometry).parameters.width;
         if (tw > 1.2) tag.scale.setScalar(1.2 / tw);
         kit.root.add(tag);
+        // 액자 테·속 종이는 재질을 나누어 쓰고 방 붙박이와 함께, 제목·출처 글은 그림 한 장으로 모은다. 사진만 낱장
+        const [frame, paper, , credit] = fr.children as THREE.Mesh[];
+        [frame!, paper!].forEach((m, j) => {
+          if (rimM[j]) (m.material as THREE.Material).dispose();
+          m.material = rimM[j] ??= m.material as THREE.Material;
+          statics.attach(m);
+        });
+        words.push(tag, credit!);
       });
+      gatherText(words, kit.root);
     }
 
     // ── 남쪽 벽: 출구 양옆 도면 걸이(종이 셋씩) ──
@@ -1774,10 +1832,11 @@ export class InvLobby implements Hall {
     const entranceBoard = (x: number, z: number, rot: number, makeFace: () => THREE.Object3D, bw: number, legY: number): void => {
       const k = new THREE.Group();
       k.add(makeFace());
-      for (const sx of [-bw / 2 + 0.2, bw / 2 - 0.2]) addBox(k, ironM, 0.06, legY, 0.06, sx, legY / 2, -0.03);
+      const legs = [-bw / 2 + 0.2, bw / 2 - 0.2].map((sx) => addBox(k, ironM, 0.06, legY, 0.06, sx, legY / 2, -0.03));
       k.position.set(x, 0, z);
       k.rotation.y = rot;
       kit.root.add(k);
+      for (const l of legs) statics.attach(l); // 다리는 방 붙박이와 함께 합친다
       kit.collider.addBox(x, z, bw / 2 + 0.05, 0.15, rot);
     };
     {
@@ -1837,8 +1896,8 @@ export class InvLobby implements Hall {
     // ── 조명: 띠 선반을 네 방향에서 비추는 빛 + 홀 ──
     for (let k = 0; k < 4; k++) {
       const a = Math.PI / 4 + (k * Math.PI) / 2;
-      const from = polar(6.2, a, H - 0.25);
-      const tg = polar(1.9, a, 1.6);
+      const from = polar(7.0, a, H - 0.25);
+      const tg = polar(2.5, a, 1.6);
       kit.spot({ target: [tg.x, tg.y, tg.z], from: [from.x, from.y, from.z], intensity: bright ? 70 : 120, angle: 0.55, color: 0xfff0dc, cone: false, shadow: k < 2 });
     }
     kit.spot({ target: [0, 0.5, 9], from: [0.5, H - 0.2, 12], intensity: 160, angle: 0.8, cone: false });
@@ -1846,6 +1905,22 @@ export class InvLobby implements Hall {
 
     kit.root.add(cards);
     mergeStatic(cards);
+    // 아주 작은 조각만 있는 재질은 그림자를 드리우지 않는다(그림자 조명 둘마다 호출이 하나씩 더 든다 — 이 크기의 그림자는 보이지 않는다)
+    {
+      statics.updateMatrixWorld(true);
+      const big = new Set<THREE.Material>();
+      const small: THREE.Mesh[] = [];
+      const s = new THREE.Vector3();
+      statics.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh || !m.castShadow) return;
+        if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+        const r = m.geometry.boundingSphere!.radius * Math.max(...m.getWorldScale(s).toArray());
+        if (r > 0.13) big.add(m.material as THREE.Material);
+        else small.push(m);
+      });
+      for (const m of small) if (!big.has(m.material as THREE.Material)) m.castShadow = false;
+    }
     mergeStatic(statics);
     mergeKitPanels(kit.root, 'lobby:panels');
     this.updaters.push(ceilingHider(kit, H));
