@@ -8,6 +8,11 @@ import { MANU_DEF } from './manu/def';
 import { BUILD_DEF } from './build/def';
 import { INV_DEF } from './inv/def';
 import { SOC_DEF } from './soc/def';
+import { BIO_DEF } from './bio/def';
+import { ENERGY_DEF } from './energy/def';
+import { ELEC_DEF } from './elec/def';
+import { ROBOT_DEF } from './robot/def';
+import { FUSION_DEF } from './fusion/def';
 
 export const TECH_DEFS: Partial<Record<TechMuseumKey, MuseumDef>> = {
   comm: COMM_DEF,
@@ -15,5 +20,10 @@ export const TECH_DEFS: Partial<Record<TechMuseumKey, MuseumDef>> = {
   manu: MANU_DEF,
   build: BUILD_DEF,
   inv: INV_DEF,
-  soc: SOC_DEF
+  soc: SOC_DEF,
+  energy: ENERGY_DEF,
+  bio: BIO_DEF,
+  elec: ELEC_DEF,
+  fusion: FUSION_DEF,
+  robot: ROBOT_DEF
 };
