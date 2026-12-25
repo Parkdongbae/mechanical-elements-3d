@@ -67,7 +67,7 @@ const ROWS: InvRow[] = [
     pillar: '지퍼, 붙였다 떼는 쪽지',
     mini: (c) => miniZipper(c),
     stations: 11,
-    hall: null
+    hall: () => import('./halls/story')
   },
   {
     // N2-003, N2-060, N2-087
