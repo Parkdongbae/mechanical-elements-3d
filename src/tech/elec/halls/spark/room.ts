@@ -481,11 +481,12 @@ function entrance(c: Ctx): void {
 }
 
 function exitPanel(c: Ctx): void {
-  const open = isElecHallOpen('semi');
+  // index.ts 의 동쪽 문과 같은 차례로 고른다
+  const [title, go] = isElecHallOpen('semi') ? [T.exit.title, T.exit.go] : isElecHallOpen('parts') ? [T.exit.titleParts, T.exit.goParts] : [T.exit.titleLobby, T.exit.goLobby];
   c.kit.panel({
-    title: open ? T.exit.title : T.exit.titleLobby,
+    title,
     kicker: T.exit.kicker,
-    body: fill(T.exit.body, { 문: open ? T.exit.go : T.exit.goLobby }),
+    body: fill(T.exit.body, { 문: go }),
     color: SPARK_COLOR,
     pos: [W / 2 - 0.16, 5.2],
     rotY: -Math.PI / 2,
