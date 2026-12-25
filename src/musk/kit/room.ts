@@ -254,7 +254,8 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
 
   const map = tex.map.clone();
   const rough = tex.rough.clone();
-  map.userData.keep = rough.userData.keep = false;
+  map.userData = {};
+  rough.userData = {};
 
   if (spec.shape === 'rect') {
     const W = spec.width ?? 14;
@@ -297,6 +298,7 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
       // 벽 면(+z 가 방 안쪽): 문 자리를 문틀 안쪽만큼 파낸 한 장(문 너머 통로가 보이게). 벽 무늬 1 장 = 2.4 m
       const wm = wallMat.clone();
       wm.map = wallMat.map!.clone();
+      wm.map.userData = {}; // 복제에 따라온 keep 표시를 지워야 관을 나갈 때 버려진다
       wm.map.repeat.set(1 / 2.4, 1 / 6);
       wm.map.offset.set(w.len / 2 / 2.4, 0);
       wm.map.needsUpdate = true;
@@ -378,6 +380,7 @@ export function buildRoom(kit: HallKit, spec: RoomSpec): Room {
 
     const wm = wallMat.clone();
     wm.map = wallMat.map!.clone();
+    wm.map.userData = {}; // 복제에 따라온 keep 표시를 지워야 관을 나갈 때 버려진다
     wm.map.needsUpdate = true;
     wm.side = THREE.BackSide;
     // 둥근 벽: 문 자리를 문틀 안쪽만큼 파낸 호 조각들 + 문 위 상인방 조각(무늬는 절대 각도로 이어지게 uv 를 직접 쓴다)

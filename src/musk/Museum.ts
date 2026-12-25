@@ -18,11 +18,20 @@ import { setActiveProgress, type ProgressStore } from './progress';
 import { saveSettings } from '../state/settings';
 import { isBright, reloadMuseumTheme, setMuseumTheme } from './kit/theme';
 import { isChunkLoadError, reloadForNewVersion } from './kit/staleReload';
+import { holdPrograms, precompile, programsReady, recoverShaders, releasePrograms } from './kit/lightLoop';
 import { ICON } from '../ui/icons';
 
 type Target = HallId | 'home';
 
 let sharedPlayer: Player | null = null;
+/** 박물관을 아주 떠났을 때(관 옮기기가 아니라) 붙잡아 둔 셰이더를 놓는 때맞춤 */
+let releaseTimer = 0;
+
+/** 개발 중 막 아래 단계별 시간 재기(scripts/tech-fade-verify.mjs) */
+const mark = (name: string): void => {
+  if (import.meta.env.DEV) (window as unknown as { __fadeMarks?: [string, number][] }).__fadeMarks?.push([name, performance.now()]);
+};
+const nextFrame = (): Promise<void> => new Promise((r) => requestAnimationFrame(() => r()));
 
 interface ExpState {
   exp: Experience;
@@ -86,6 +95,8 @@ export class Museum implements AppMode {
   private near: Interactable | null = null;
   private token = 0;
   private leaving = false;
+  /** 관을 짓고 셰이더를 엮는 중(막 아래) — 그리기와 매 프레임 일을 쉰다 */
+  private loading = false;
   private mapTimer = 0;
   private frameTimes: number[] = [];
   private offset = { x: 0, y: 0 };
@@ -145,6 +156,7 @@ export class Museum implements AppMode {
   enter(ctx: ModeContext): void {
     this.ctx = ctx;
     this.leaving = false;
+    window.clearTimeout(releaseTimer);
     const sm = ctx.sceneMgr;
     setMuskSoundOn(ctx.settings.sound);
     setActiveProgress(this.progress);
@@ -201,7 +213,10 @@ export class Museum implements AppMode {
     const ctx = this.ctx!;
     const sm = ctx.sceneMgr;
     const ui = this.ui!;
-    if (!keep) ui.fade(true, true);
+    if (keep) ui.busy(true);
+    else ui.fade(true, true);
+    this.loading = true;
+    sm.renderPaused = true;
     let hall: Hall;
     try {
       if (id === 'lobby') hall = this.def.createLobby();
@@ -213,16 +228,39 @@ export class Museum implements AppMode {
     } catch (err) {
       console.error(`관을 불러오지 못했어요(${id})`, err);
       if (token !== this.token) return;
+      this.loading = false;
+      sm.renderPaused = false;
+      ui.busy(false);
       // 낡은 탭(새 배포로 청크 이름이 바뀜): 같은 주소로 한 번만 다시 불러온다
       if (isChunkLoadError(err) && reloadForNewVersion((m) => ctx.toast(m, 'info', 3000))) return;
       ctx.toast('관을 불러오지 못했어요. 로비로 돌아갈게요.', 'warn');
       if (id !== 'lobby') this.goTo('lobby');
       return;
     }
+    mark('파일');
     const kit = new HallKit(id, hall.name, hall.color, sm.getQuality(), this.host());
-    hall.build(kit);
-    kit.finish();
+    try {
+      hall.build(kit);
+      kit.finish();
+    } catch (err) {
+      // 짓다가 멈추면 그리기를 쉰 채 검은 막에 갇힌다 → 풀고 로비로
+      console.error(`관을 짓지 못했어요(${id})`, err);
+      this.loading = false;
+      sm.renderPaused = false;
+      ui.busy(false);
+      try {
+        kit.dispose();
+        hall.dispose();
+      } catch (e) {
+        console.warn(e);
+      }
+      ctx.toast(id === 'lobby' ? '박물관을 열지 못했어요. 첫 화면으로 돌아갈게요.' : '관을 열지 못했어요. 로비로 돌아갈게요.', 'warn');
+      this.leaving = false;
+      this.goTo(id === 'lobby' ? 'home' : 'lobby');
+      return;
+    }
     sm.add(kit.root);
+    mark('짓기');
     const counted = kit.stations.filter((s) => !s.spec.extra);
     const quizTotal = counted.reduce((n, s) => n + (s.spec.quiz?.length ?? 0), 0);
     this.progress.registerStations(
@@ -241,7 +279,9 @@ export class Museum implements AppMode {
     let sp = kit.spawnPoint;
     let fromDoor = false;
     const lastFrom = this.lastFrom;
-    const via = lastFrom && lastFrom !== id ? doors.find((dd) => dd.spec.to === lastFrom) : undefined;
+    // 로비에서 관으로 온 사람은 관이 정한 첫 자리(첫 구역 쪽)에 선다 — 로비로 나가는 문이 끝 구역에 난 관도 처음부터 둘러보게.
+    // 관에서 로비로, 관에서 옆 관으로 넘어올 때는 지나온 문 앞
+    const via = lastFrom && lastFrom !== id && lastFrom !== 'lobby' ? doors.find((dd) => dd.spec.to === lastFrom) : undefined;
     if (via) {
       sp = inside(via);
       fromDoor = true;
@@ -270,17 +310,56 @@ export class Museum implements AppMode {
     this.kit = kit;
     this.hall = hall;
     this.hallId = id;
-    // 셰이더를 미리 만들어 첫 걸음이 끊기지 않게(막이 덮여 있는 동안)
+    // 셰이더를 미리 만들어 첫 걸음이 끊기지 않게(막이 덮여 있는 동안). 그동안 그리기를 쉰다 — 그리면 다 엮일 때까지 화면이 통째로 멈춘다
+    const alive = (): boolean => token === this.token;
+    const opts = { offscreen: sm.offscreen, alive };
     try {
-      await sm.renderer.compileAsync(sm.scene, sm.camera);
-    } catch {
-      void 0;
+      await precompile(sm.renderer, sm.scene, sm.camera, [sm.scene], { ...opts, visibleOnly: true, slice: 24 });
+      // 이 기기가 되풀이 꼴 빛 셈을 엮지 못했으면 원래 셰이더로 다시
+      if (alive() && recoverShaders(sm.renderer, sm.scene)) await precompile(sm.renderer, sm.scene, sm.camera, [sm.scene], { ...opts, visibleOnly: true, slice: 24 });
+    } catch (e) {
+      console.warn(e);
     }
     if (token !== this.token) return;
+    mark(`엮기(셰이더 ${sm.renderer.info.programs?.length ?? 0})`);
+    this.loading = false;
+    sm.renderPaused = false;
+    // 막 아래에서 몇 장면 그려 그림·꼭짓점을 올리고, 관이 첫 장면들에 하는 준비(전용 장면 미리 짓기)까지 덮는다
+    for (let i = 0; i < 8; i++) {
+      await nextFrame();
+      if (token !== this.token) return;
+      mark(`장면 ${i}(셰이더 ${sm.renderer.info.programs?.length ?? 0})`);
+    }
+    // 관이 첫 장면들에 전용 장면을 미리 엮기 시작했으면(warm…) 다 엮고 한 번 그릴 때까지 막을 덮어 둔다(길어야 6초) —
+    // 막을 걷은 뒤로 넘기면 첫 걸음에서 1초 넘게 멈춘다
+    if (!programsReady(sm.renderer)) {
+      const until = performance.now() + 6000;
+      while (!programsReady(sm.renderer) && performance.now() < until) {
+        await nextFrame();
+        if (token !== this.token) return;
+      }
+      for (let i = 0; i < 3; i++) {
+        await nextFrame();
+        if (token !== this.token) return;
+      }
+      mark('전용 장면');
+    }
+    // 숨어 있는 것(체험에서 나타나는 부품)의 셰이더는 막을 걷은 뒤 조금씩 엮어 둔다
+    window.setTimeout(() => {
+      if (!alive() || this.exp) return;
+      mark('숨은 것 엮기 시작');
+      precompile(sm.renderer, sm.scene, sm.camera, [kit.root], { ...opts, alive: () => alive() && !this.exp, visibleOnly: false, slice: 4 }).then(
+        () => mark('숨은 것 엮기 끝'),
+        () => undefined
+      );
+    }, 600);
     const color = id === 'lobby' ? this.lobbyColor : hall.color;
     ui.setHallName(hall.name, color);
     this.refreshBook();
-    if (keep) return;
+    if (keep) {
+      ui.busy(false);
+      return;
+    }
     ui.fade(false);
     ui.showTitle(hall.name, this.def.title, color);
     startHum(id === 'lobby' ? 55 : 49);
@@ -290,12 +369,23 @@ export class Museum implements AppMode {
     this.token++;
     this.unbindNav();
     if (this.exp) this.closeExp(true);
-    this.kit?.dispose();
-    this.hall?.dispose();
+    const sm = this.ctx?.sceneMgr;
+    // 아래에서 무엇이 잘못되어도 다음 화면이 그려지게 먼저 푼다
+    if (sm) sm.renderPaused = false;
+    if (sm) holdPrograms(sm.renderer);
+    try {
+      this.kit?.dispose();
+      this.hall?.dispose();
+    } catch (e) {
+      console.warn(e);
+    }
     this.kit = null;
     this.hall = null;
-    const sm = this.ctx?.sceneMgr;
+    this.loading = false;
     if (sm) {
+      // 곧바로 다른 관(박물관)으로 들어가면 enter 가 지운다
+      window.clearTimeout(releaseTimer);
+      releaseTimer = window.setTimeout(() => releasePrograms(sm.renderer), 1000);
       if (this.player) sm.remove(this.player.object);
       sm.camera.clearViewOffset();
     }
@@ -335,7 +425,7 @@ export class Museum implements AppMode {
   }
 
   private interact(): void {
-    if (!this.ui || this.ui.modalOpen || this.exp || this.leaving) return;
+    if (!this.ui || this.ui.modalOpen || this.exp || this.leaving || this.loading) return;
     this.near?.action();
   }
 
@@ -435,6 +525,8 @@ export class Museum implements AppMode {
     const st = this.exp;
     if (!st) return;
     this.exp = null;
+    // 방의 보임 값을 먼저 되돌리고 체험의 exit 를 부른다 — 거꾸로 하면 exit 가 끈 것(빈 점 조명·전용 장면)이 다시 켜진 채 남는다
+    if (st.isolated) for (const { obj, vis } of st.isolated) obj.visible = vis;
     try {
       st.exp.exit();
     } catch (e) {
@@ -442,10 +534,8 @@ export class Museum implements AppMode {
     }
     st.panel.remove();
     if (this.ui) this.ui.layer.innerHTML = '';
-    if (st.isolated) {
-      for (const { obj, vis } of st.isolated) obj.visible = vis;
-      this.env?.restoreLook();
-    }
+    // 배경·안개는 체험이 자기 값을 되돌린 다음에
+    if (st.isolated) this.env?.restoreLook();
     if (this.player) {
       this.player.object.visible = true;
       this.player.frozen = false;
@@ -509,7 +599,7 @@ export class Museum implements AppMode {
    */
   private toggleTheme(): void {
     const ctx = this.ctx;
-    if (!ctx || !this.kit || !this.hall || !this.player || this.leaving) return;
+    if (!ctx || !this.kit || !this.hall || !this.player || this.leaving || this.loading) return;
     const bright = !isBright();
     setMuseumTheme(bright ? 'bright' : 'dark');
     this.ui?.setTheme(bright);
@@ -519,6 +609,7 @@ export class Museum implements AppMode {
     const p = this.player;
     const keep = { x: p.pos.x, z: p.pos.z, yaw: p.yaw };
     this.token++;
+    holdPrograms(ctx.sceneMgr.renderer);
     this.kit.dispose();
     this.hall.dispose();
     this.kit = null;
@@ -536,9 +627,10 @@ export class Museum implements AppMode {
     if (this.frameTimes.length > 900) this.frameTimes.shift();
     const kit = this.kit;
     const ctx = this.ctx;
-    if (!kit || !this.hall || !ctx || !this.player || !this.rig || !this.input || !this.ui) return;
+    if (this.loading || !kit || !this.hall || !ctx || !this.player || !this.rig || !this.input || !this.ui) return;
     const sm = ctx.sceneMgr;
     const ui = this.ui;
+    recoverShaders(sm.renderer, sm.scene);
     this.input.enabled = !ui.modalOpen && !this.exp && !this.leaving;
     if (!this.exp) this.player.update(dt, this.input, this.rig.yaw, kit.collider);
     this.rig.update(dt, this.input, this.player, kit.collider);
@@ -727,7 +819,13 @@ export class Museum implements AppMode {
         // 본 장면 한 번을 따로 그려 그리기 호출 수를 센다(반사 바닥 렌더는 빼고)
         const r = sm.renderer.info;
         r.reset();
+        // 본 그리기와 같은 꼴(후처리 그림판)로 — 화면에 바로 그리면 셰이더를 모두 한 벌 더 엮는다
+        const rt = sm.offscreen ? new THREE.WebGLRenderTarget(sm.renderer.domElement.width, sm.renderer.domElement.height, { type: THREE.HalfFloatType, samples: 4 }) : null;
+        const prevRt = sm.renderer.getRenderTarget();
+        sm.renderer.setRenderTarget(rt);
         sm.renderer.render(sm.scene, sm.camera);
+        sm.renderer.setRenderTarget(prevRt);
+        rt?.dispose();
         const groups: Record<string, number> = {};
         self.kit?.root.children.forEach((c) => {
           let n = 0;

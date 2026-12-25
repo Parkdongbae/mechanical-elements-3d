@@ -305,6 +305,9 @@
 }
 
 .mk-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: 14px;
   font-weight: 700;
   color: #7f8da3;
@@ -312,8 +315,43 @@
   transition: opacity 0.3s 0.4s;
 }
 
+/* 도는 고리: transform 만 움직여 화면 계산이 바쁜 동안에도 멈추지 않는다 */
+.mk-loading i {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(159, 176, 198, 0.28);
+  border-top-color: #9fb0c6;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.mk-fade.is-loading .mk-loading i,
+.mk-fade.is-busy .mk-loading i {
+  animation: mk-spin 0.9s linear infinite;
+}
+
+@keyframes mk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .mk-fade.is-loading .mk-loading {
   opacity: 1;
+}
+
+.mk-fade.is-busy {
+  opacity: 1;
+  background: transparent;
+}
+
+.mk-fade.is-busy .mk-loading {
+  opacity: 1;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--mk-glass);
+  color: var(--mk-text);
+  transition: none;
 }
 
 .mk-title {
