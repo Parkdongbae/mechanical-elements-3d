@@ -58,13 +58,18 @@ export function buildEngineBooth(c: Ctx, s: Slot): Part {
   facade.add(rod([bobX, 3.0, front + 1.25], [bobX, 0.5, front + 1.25], 0.06, M.wood, 8));
   box(0.9, 0.5, 0.9, bobX, 0.25, front + 1.25, M.stone);
   // 창 안 불빛(따뜻한 빛) + 문 안 어둠 + 아궁이 빛
-  const glow = new THREE.MeshStandardMaterial({ color: 0x3a2814, emissive: 0xffb070, emissiveIntensity: c.bright ? 0.35 : 0.9, roughness: 0.6 });
+  // 창: 밝은 화면에서도 나무판으로 보이지 않게 어두운 유리 + 안쪽의 따뜻한 빛 조금 + 쇠 창틀과 가로·세로 창살(여러 칸 유리창)
+  const glow = new THREE.MeshStandardMaterial({ color: 0x1d2a33, emissive: c.bright ? 0x9fc2d8 : 0xffb070, emissiveIntensity: c.bright ? 0.32 : 0.85, metalness: 0.3, roughness: 0.15 });
   for (const sx of [-1, 1]) {
+    const wx = bx + sx * (dw / 2 + side / 2);
     const win = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.5), glow);
-    win.position.set(bx + sx * (dw / 2 + side / 2), 2.3, front + 0.005);
+    win.position.set(wx, 2.3, front + 0.005);
     facade.add(win);
-    for (let i = 1; i < 3; i++) box(0.04, 1.5, 0.05, bx + sx * (dw / 2 + side / 2) - 0.45 + (i * 0.9) / 3, 2.3, front + 0.02, M.ironDark);
-    box(1.0, 0.08, 0.12, bx + sx * (dw / 2 + side / 2), 1.52, front + 0.02, M.stone);
+    for (let i = 1; i < 3; i++) box(0.035, 1.5, 0.05, wx - 0.45 + (i * 0.9) / 3, 2.3, front + 0.02, M.ironDark);
+    for (let i = 1; i < 4; i++) box(0.9, 0.035, 0.05, wx, 1.55 + (i * 1.5) / 4, front + 0.02, M.ironDark);
+    for (const ey of [-1, 1]) box(1.0, 0.06, 0.07, wx, 2.3 + ey * 0.78, front + 0.025, M.ironDark);
+    for (const ex of [-1, 1]) box(0.06, 1.6, 0.07, wx + ex * 0.48, 2.3, front + 0.025, M.ironDark);
+    box(1.0, 0.08, 0.12, wx, 1.48, front + 0.02, M.stone);
   }
   const dark = new THREE.Mesh(new THREE.PlaneGeometry(dw, dh), new THREE.MeshStandardMaterial({ color: 0x120c08, roughness: 1 }));
   dark.position.set(bx, dh / 2, front - 0.29);
@@ -148,6 +153,8 @@ class EngineExp implements Experience {
   /** 검증용 시간 배속(개발 중만) */
   fast = 1;
   private lastLoad = 0.6;
+  /** 4단계 두 걸음: 조속기 없이 빨라짐·느려짐을 보고 → 조속기 달고 줄이기·늘리기 */
+  private s4 = { offFast: false, offSlow: false, onDown: false, onUp: false };
   private s4Ready = false;
   private ranOk = false;
 
@@ -356,6 +363,7 @@ class EngineExp implements Experience {
       this.gv.reset();
       this.lastLoad = 0.6;
       this.s4Ready = false;
+      this.s4 = { offFast: false, offSlow: false, onDown: false, onUp: false };
       const p = this.x.panel as ExpPanel;
       const cur = p.body;
       (p as unknown as { body: HTMLElement }).body = ctl;
@@ -378,6 +386,12 @@ class EngineExp implements Experience {
         this.gv.changedFrom = this.gv.load;
         this.gv.changedAt = -1;
         this.s4Ready = false;
+        if (!this.demo && this.ui && this.ui.res.kind() !== 'ok') {
+          const offDone = this.s4.offFast && this.s4.offSlow;
+          this.ui.res.set(this.gv.on && !offDone ? 'info' : '', this.gv.on && !offDone ? E.s4.needOff : '');
+          this.s.watt.mark(null);
+          this.failT = -1;
+        }
       }, ctl, 'mk-btn mk-btn-primary');
       btns.gov!.style.width = '100%';
     }
@@ -445,8 +459,13 @@ class EngineExp implements Experience {
     } else {
       if (B.gov) B.gov.textContent = this.gv.on ? E.s4.govOff : E.s4.govOn;
       onOff('gov', this.gv.on);
-      blink('gov', !this.gv.on);
-      u.count.textContent = '';
+      const q = this.s4;
+      const offDone = q.offFast && q.offSlow;
+      blink('gov', offDone ? !this.gv.on : this.gv.on);
+      const mark = (b: boolean, t: string): string => `${b ? '●' : '○'} ${t}`;
+      const C = E.s4.checks;
+      u.count.style.whiteSpace = 'pre-line';
+      u.count.textContent = `${E.s4.checkOff}: ${mark(q.offFast, C[0]!)} · ${mark(q.offSlow, C[1]!)}\n${E.s4.checkOn}: ${mark(q.onDown, C[2]!)} · ${mark(q.onUp, C[3]!)}`;
     }
   }
 
@@ -529,8 +548,8 @@ class EngineExp implements Experience {
       this.bubble(E.s3.demo[0]!);
     }
     if (this.stage === 3) {
-      this.gv.on = true;
-      this.bubble(E.s4.demo[0]!);
+      this.gv.on = false;
+      this.bubble(E.s4.demoOff[0]!);
     }
     if (this.stage === 0) this.bubble(`${E.s1.demo[0]} ${E.s1.speed}`);
     if (this.stage === 1) this.bubble(E.s2.demo[0]!);
@@ -611,19 +630,26 @@ class EngineExp implements Experience {
         this.demo = false;
       }
     } else {
+      // 첫째 걸음(조속기 없이 줄이기 → 늘리기) → 제자리 → 둘째 걸음(조속기 달고 줄이기 → 늘리기)
       const g = this.gv;
-      if (this.demoStep === 0 && this.demoT > 2) {
-        g.setLoad(0.25);
-        this.demoStep = 1;
-        this.demoT = 0;
-      }
-      if (this.demoStep === 1 && this.demoT > 6) {
-        g.setLoad(0.95);
-        this.bubble(E.s4.demo[1]!);
-        this.demoStep = 2;
-        this.demoT = 0;
-      }
-      if (this.demoStep === 2 && this.demoT > 6) {
+      const next = (t: number, f: () => void): void => {
+        if (this.demoT > t) {
+          f();
+          this.demoStep++;
+          this.demoT = 0;
+          this.paint();
+        }
+      };
+      if (this.demoStep === 0) next(1, () => g.setLoad(0.25));
+      // 시범도 두 걸음 확인 줄(●)을 차례로 채운다
+      else if (this.demoStep === 1) next(4, () => { this.s4.offFast = true; g.setLoad(0.95); this.bubble(E.s4.demoOff[1]!); });
+      else if (this.demoStep === 2) next(4.5, () => { this.s4.offSlow = true; g.setLoad(0.6); });
+      else if (this.demoStep === 3) next(3, () => { g.on = true; g.changedAt = -1; this.bubble(E.s4.demoOff[2]!); });
+      else if (this.demoStep === 4) next(1.5, () => { g.setLoad(0.25); this.bubble(E.s4.demo[0]!); });
+      else if (this.demoStep === 5) next(6, () => { this.s4.onDown = true; g.setLoad(0.95); this.bubble(E.s4.demo[1]!); });
+      else if (this.demoStep === 6 && this.demoT > 6) {
+        this.s4.onUp = true;
+        this.paint();
         this.bubble(E.s4.demo[2]!);
         this.succeed(E.s4.success);
         this.demo = false;
@@ -771,18 +797,37 @@ class EngineExp implements Experience {
     this.wPhi += g.w * dt * 1.6;
     const target = Governor.TARGET;
     if (!this.demo) {
-      if (g.on && g.bigChange && g.t - g.changedAt > 1 && g.steadyT > 1.5) this.succeed(E.s4.success);
+      const q = this.s4;
+      const before = `${q.offFast}${q.offSlow}${q.onDown}${q.onUp}`;
+      // 첫째 걸음: 조속기 없이 일을 줄이면 빨라지고(failOff), 늘리면 느려진다(failOffHeavy) — 빠르기를 지키지 못하는 실패 까닭을 보인다
       if (!g.on && g.changedAt >= 0) {
-        const diff = g.load - g.changedFrom;
-        if (diff <= -0.3 && g.w > target * 1.12 && u.res.kind() !== 'bad') this.fail(E.s4.failOff, 'governor');
-        if (diff >= 0.3 && g.w < target * 0.88 && u.res.kind() !== 'bad') this.fail(E.s4.failOffHeavy, 'governor');
+        if (g.load <= 0.45 && g.w > target * 1.12 && !q.offFast) {
+          q.offFast = true;
+          this.fail(E.s4.failOff, 'governor');
+        }
+        if (g.load >= 0.8 && g.w < target * 0.88 && !q.offSlow) {
+          q.offSlow = true;
+          this.fail(E.s4.failOffHeavy, 'governor');
+        }
       }
-      if (g.on && u.res.kind() === '' && Math.abs(this.lastLoad - g.load) > 0.01) u.res.set('info', E.s4.infoOn);
+      const offDone = q.offFast && q.offSlow;
+      // 둘째 걸음: 조속기를 단 채 일을 크게 바꾸고 빠르기가 한 값 둘레로 돌아오면 한 칸씩
+      if (g.on && offDone && g.changedAt >= 0 && g.t - g.changedAt > 1 && g.steadyT > 1.5) {
+        if (g.load <= 0.45 && !q.onDown) q.onDown = true;
+        if (g.load >= 0.8 && !q.onUp) q.onUp = true;
+        if (q.onDown && q.onUp) this.succeed(E.s4.success);
+        else if ((q.onDown || q.onUp) && u.res.kind() !== 'ok') u.res.set('info', E.s4.onHalf);
+      }
+      if (g.on && offDone && u.res.kind() !== 'ok' && Math.abs(this.lastLoad - g.load) > 0.01) {
+        u.res.set('info', E.s4.infoOn);
+        this.s.watt.mark(null);
+      }
       this.lastLoad = g.load;
+      if (`${q.offFast}${q.offSlow}${q.onDown}${q.onUp}` !== before) this.paint();
       if (this.easy) {
         const T = E.s4.tips;
-        u.tip.textContent = !g.on ? E.s4.hint : g.x > target * 1.03 ? T.fast : g.x < target * 0.97 ? T.slow : g.changedAt >= 0 ? T.steady : E.s4.hint;
-      } else u.tip.textContent = '';
+        u.tip.textContent = !g.on ? (offDone ? E.s4.nowOn : E.s4.hint) : !offDone ? E.s4.needOff : g.x > target * 1.03 ? T.fast : g.x < target * 0.97 ? T.slow : g.changedAt >= 0 ? T.steady : E.s4.hint;
+      } else u.tip.textContent = !g.on && offDone ? E.s4.nowOn : '';
     }
     void this.s4Ready;
     const up = Math.sin(this.wPhi) > 0;

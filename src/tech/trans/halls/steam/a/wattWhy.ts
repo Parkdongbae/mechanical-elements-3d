@@ -215,7 +215,13 @@ export function build(c: Ctx, s: Slot, tags: TagBag): Part {
           sel = -1;
           done++;
           r.set(done === pairs.length ? 'ok' : 'info', done === pairs.length ? M2.done : M2.ok);
-        } else r.set('bad', fill(M2.wrong, { 전시대: pr.station }));
+        } else {
+          // 왜 틀렸나: 고른 이름의 사람이 실제로 한 일을 한 줄로 보여 준다
+          const who = pairs[sel]!;
+          const last = who.name.charCodeAt(who.name.length - 1) - 0xac00;
+          const josa = last >= 0 && last < 11172 && last % 28 !== 0 ? '은' : '는';
+          r.set('bad', fill(M2.wrong, { 이름: who.name, 조사: josa, 한일: who.did, 전시대: pr.station }));
+        }
       });
       right.appendChild(b);
     }

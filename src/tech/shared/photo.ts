@@ -38,7 +38,7 @@ export interface PhotoInfo {
 }
 
 /** 쓸 수 있는 라이선스(PRD 0-4: 공유 저작물·CC0·CC BY·CC BY-SA). NC·ND 는 안 된다 */
-export const LICENSE_OK = /^(PD|공유 저작물|CC0( 1\.0)?|CC BY( [1-4]\.0)?|CC BY-SA( [1-4]\.0)?)$/;
+export const LICENSE_OK = /^(PD|공유 저작물|공공누리 제1유형|CC0( 1\.0)?|CC BY( [1-4]\.0)?|CC BY-SA( [1-4]\.0)?)$/;
 
 export function licenseOk(l: string): boolean {
   return LICENSE_OK.test(l.trim());

@@ -4,8 +4,12 @@
 import type { MuseumDef, TechMuseumKey } from '../musk/types';
 import { COMM_DEF } from './comm/def';
 import { TRANS_DEF } from './trans/def';
+import { MANU_DEF } from './manu/def';
+import { BUILD_DEF } from './build/def';
 
 export const TECH_DEFS: Partial<Record<TechMuseumKey, MuseumDef>> = {
   comm: COMM_DEF,
-  trans: TRANS_DEF
+  trans: TRANS_DEF,
+  manu: MANU_DEF,
+  build: BUILD_DEF
 };

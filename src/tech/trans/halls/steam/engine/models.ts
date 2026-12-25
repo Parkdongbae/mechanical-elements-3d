@@ -115,7 +115,7 @@ export class NewcomenModel {
     return this.beam;
   }
   /** 분해 보기에 쓰는 부품 묶음 */
-  parts!: Record<'boiler' | 'cylinder' | 'piston' | 'rod', THREE.Group>;
+  parts!: Record<'boiler' | 'cylinder' | 'piston' | 'rod' | 'jet', THREE.Group>;
   private s: NewcomenState = { p: 0, valve: false, jet: false, steam: 0, push: false, water: 0 };
 
   constructor(c: Ctx, k = 1, o: { labels?: boolean; tagH?: number } = {}) {
@@ -128,8 +128,10 @@ export class NewcomenModel {
     const pC = new THREE.Group();
     const pP = new THREE.Group();
     const pR = new THREE.Group();
-    g.add(pB, pC, pP, pR);
-    this.parts = { boiler: pB, cylinder: pC, piston: pP, rod: pR };
+    // 찬물 통·찬물 뿜는 관은 실린더와 따로 떼어진다(분해 보기에서 실린더와 함께 날아가지 않게)
+    const pJ = new THREE.Group();
+    g.add(pB, pC, pP, pR, pJ);
+    this.parts = { boiler: pB, cylinder: pC, piston: pP, rod: pR, jet: pJ };
     const { cx, pivot, R } = NC;
     // 아궁이(벽돌) + 불빛
     pB.add(mesh(new THREE.BoxGeometry(1.0, 0.34, 0.9), M.brick, cx, 0.17, 0));
@@ -200,15 +202,15 @@ export class NewcomenModel {
     pR.add(this.water);
     // 찬물 통(높은 곳) + 찬물 뿜는 관 + 꼭지 손잡이
     const jx = cx - 0.38;
-    pC.add(mesh(new THREE.BoxGeometry(0.28, 0.2, 0.28), M.iron, jx, 2.05, 0));
-    pC.add(mesh(new THREE.BoxGeometry(0.24, 0.02, 0.24), M.water, jx, 2.15, 0));
-    pC.add(rod([jx, 1.95, 0], [jx, 1.04, 0], 0.022, M.copper, 8));
-    pC.add(rod([jx, 1.04, 0], [cx - 0.12, 1.04, 0], 0.022, M.copper, 8));
-    pC.add(rod([jx, 1.95, 0], [jx, 0.0, 0.0], 0.01, M.ironDark, 4));
+    pJ.add(mesh(new THREE.BoxGeometry(0.28, 0.2, 0.28), M.iron, jx, 2.05, 0));
+    pJ.add(mesh(new THREE.BoxGeometry(0.24, 0.02, 0.24), M.water, jx, 2.15, 0));
+    pJ.add(rod([jx, 1.95, 0], [jx, 1.04, 0], 0.022, M.copper, 8));
+    pJ.add(rod([jx, 1.04, 0], [cx - 0.12, 1.04, 0], 0.022, M.copper, 8));
+    pJ.add(rod([jx, 1.95, 0], [jx, 0.0, 0.0], 0.01, M.ironDark, 4));
     this.jetH.position.set(jx, 1.45, 0.03);
     this.jetH.add(mesh(new THREE.BoxGeometry(0.16, 0.025, 0.025), M.green, 0.08, 0, 0.02), mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.05, 10), M.brassDark, 0, 0, 0));
     this.jetH.children[1]!.rotation.x = Math.PI / 2;
-    pC.add(this.jetH);
+    pJ.add(this.jetH);
     const sprayMat = new THREE.MeshStandardMaterial({ color: 0x6fb6ff, emissive: COOL, emissiveIntensity: 0.6, transparent: true, opacity: 0.9 });
     for (let i = 0; i < 10; i++) {
       const d = mesh(new THREE.SphereGeometry(0.018, 6, 4), sprayMat, cx, NC.cylBot + 0.05, 0);
@@ -226,7 +228,8 @@ export class NewcomenModel {
     for (const [grp, keep] of [
       [stat, []],
       [pB, [this.neckSteam, this.valveH]],
-      [pC, [this.steam, this.vac, this.jetH, this.arrows, cyl, ...this.spray]],
+      [pC, [this.steam, this.vac, this.arrows, cyl, ...this.spray]],
+      [pJ, [this.jetH]],
       [pP, [this.piston, this.chain]],
       [pR, [this.rodChain, this.pumpRod, this.water]]
     ] as [THREE.Group, THREE.Object3D[]][]) {
@@ -348,10 +351,11 @@ export class NewcomenModel {
   explodeParts(): ExplodePart[] {
     const L = NEWCOMEN.labels;
     return [
-      { obj: this.parts.boiler, dir: [-1, -0.25, 0.7], dist: 0.5, label: L.boiler },
-      { obj: this.parts.cylinder, dir: [-0.6, 0.15, 1], dist: 0.5, label: L.cylinder },
+      { obj: this.parts.boiler, dir: [-0.5, -0.05, 1], dist: 0.55, label: L.boiler, labelOffset: [0, 0.62, 0.25] },
+      { obj: this.parts.cylinder, dir: [-0.15, 0.1, 1], dist: 0.55, label: L.cylinder },
+      { obj: this.parts.jet, dir: [-1, 0.15, -0.2], dist: 0.45, label: L.jet },
       { obj: this.parts.piston, dir: [0, 0.5, 1], dist: 0.6, label: L.piston },
-      { obj: this.beam, dir: [0, 1, 0.3], dist: 0.45, label: L.beam },
+      { obj: this.beam, dir: [0, 1, 0.3], dist: 0.45, label: L.beam, labelOffset: [0.5, 0.2, 0.1] },
       { obj: this.parts.rod, dir: [1, 0, 0.7], dist: 0.5, label: L.rod }
     ];
   }
@@ -803,13 +807,24 @@ export class WattModel {
   /** 분해 보기 부품(steam.md: 조속기 → 플라이휠 → 태양·행성 톱니바퀴 → 평행 운동 장치 → 흔들보 → 공기 펌프 → 응축기 → 실린더) */
   explodeParts(): ExplodePart[] {
     const L = WATT_BUILD.labels;
+    // 조속기 묶음에는 나비 밸브까지 가는 긴 막대가 있어 가운데가 쇠공에서 멀다 — 이름표를 쇠공 위(모형 좌표 0.95, 2.12, 0.3)에 둔다
+    this.group.updateMatrixWorld(true);
+    const inv = this.group.matrixWorld.clone().invert();
+    /** 이름표를 모형 좌표 at 에 두는 labelOffset(부품 묶음 가운데에서 더하는 값) */
+    const at = (obj: THREE.Object3D, a: [number, number, number]): [number, number, number] => {
+      const b = new THREE.Box3().setFromObject(obj, true).applyMatrix4(inv);
+      if (b.isEmpty()) return [0, 0.1, 0];
+      const c = b.getCenter(new THREE.Vector3());
+      return [a[0] - c.x, a[1] - c.y, a[2] - c.z];
+    };
+    const pp = this.partPos('parallel');
     return [
-      { obj: this.gov, dir: [0, 0.6, 1], dist: 0.5, label: L.governor },
+      { obj: this.gov, dir: [0, 0.6, 1], dist: 0.5, label: L.governor, labelOffset: at(this.gov, [0.95, 2.12, 0.3]) },
       { obj: this.fly, dir: [1, 0.2, -1], dist: 0.5, label: L.flywheel },
       { obj: this.parts.sunPlanet, dir: [1, -0.2, 1], dist: 0.45, label: L.sunPlanet },
-      { obj: this.parts.parallel, dir: [-0.5, 1, 0.6], dist: 0.4, label: L.parallel },
-      { obj: this.beam, dir: [0, 1, 0], dist: 0.45, label: L.beam },
-      { obj: this.parts.airPump, dir: [0, 0, 1], dist: 0.5, label: L.airPump },
+      { obj: this.parts.parallel, dir: [-0.5, 1, 0.6], dist: 0.4, label: L.parallel, labelOffset: at(this.parts.parallel, [pp[0] - 0.25, pp[1] + 0.28, pp[2] + 0.15]) },
+      { obj: this.beam, dir: [0, 1, 0], dist: 0.45, label: L.beam, labelOffset: [-0.55, 0.16, 0.1] },
+      { obj: this.parts.airPump, dir: [0, 0, 1], dist: 0.5, label: L.airPump, labelOffset: [0, -0.15, 0.12] },
       { obj: this.parts.condenser, dir: [0.4, -0.1, 1], dist: 0.6, label: L.condenser },
       { obj: this.parts.cylinder, dir: [-0.4, 0, 1], dist: 0.5, label: L.cylinder }
     ];

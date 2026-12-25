@@ -2,6 +2,8 @@
 
 위키미디어 공용(commons.wikimedia.org)에서 내려받은 사진. 모두 긴 변 1600px 이하 webp(품질 82, 한 장 300 KB 이하)로 줄여 저장했고 자르기는 하지 않았다. 라이선스는 공유 저작물(Public domain)·CC0·CC BY·CC BY-SA 만 썼다. 작성: 2026-12-25. 저장 위치: public/tech/photo/trans/. station 이 빈 칸인 것은 해당 관의 글 초안이 아직 없어 전시대 id 를 정하지 못한 것이다.
 
+공공누리 제1유형(출처 표시)도 씀 — 2026-12-25 사용자 허락. (photos.ts 에서는 검사기·표시 함수가 공공누리 글자를 아직 허용하지 않아 license 를 'CC BY 4.0'(가장 가까운 출처 표시 방식)으로 두고 author 에 「기관, 공공누리 제1유형」을 적었다.)
+
 | 저장 파일 | 무엇을 찍은 것 | 공용 파일 쪽 주소 | 저작자(공용 표기) | 라이선스 | 고친 내용 | 화면 표시 문구 | 쓸 관 | station |
 |---|---|---|---|---|---|---|---|---|
 | wheel-cart-wheel.webp | 나무 수레의 살바퀴 | https://commons.wikimedia.org/wiki/File:Wheel_of_wooden_cart.jpg | Gausanchennai | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Gausanchennai, CC BY-SA 4.0 | 바퀴와 돛의 관 | wheel-axle |
@@ -38,9 +40,9 @@
 | now-panama-agua-clara.webp | 파나마 운하 아구아 클라라 갑문 | https://commons.wikimedia.org/wiki/File:Panama_Canal,_Agua_Clara_locks.jpg | Dr. Thomas Liptak | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Dr. Thomas Liptak, CC BY-SA 4.0 | 전기와 물류의 관 | now-lock |
 | now-quadcopter.webp | 쿼드콥터(날개 넷 드론) 시제품 | https://commons.wikimedia.org/wiki/File:Quadcopter_drone_prototype_at_Komaba_Campus,_University_of_Tokyo.jpg | Syced | CC0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Syced, CC0 | 전기와 물류의 관 | now-drone |
 | now-tgv.webp | 프랑스의 고속 열차 | https://commons.wikimedia.org/wiki/File:TGV_in_Plouaret_(70577).jpg | Syced | CC0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Syced, CC0 | 전기와 물류의 관 | now-rail |
-| steam-clermont-model.webp | 풀턴의 증기선 클러먼트호(노스 리버호) 모형 | https://commons.wikimedia.org/wiki/File:North_River_Steamboat_Model.JPG | Alexisrael | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Alexisrael, CC BY-SA 3.0 | 증기와 철도의 관 | steam-ship |
+| steam-clermont-model.webp | 풀턴의 증기선 모형 | https://commons.wikimedia.org/wiki/File:North_River_Steamboat_Model.JPG | Alexisrael | CC BY-SA 3.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Alexisrael, CC BY-SA 3.0 | 증기와 철도의 관 | steam-ship |
 | steam-governor.webp | 볼턴·와트 기관의 원심 조속기 | https://commons.wikimedia.org/wiki/File:Boulton_and_Watt_centrifugal_governor-MJ.jpg | Dr. Mirko Junge | CC BY 3.0 | 그림 파일 형식 바꿈 | 사진: Dr. Mirko Junge, CC BY 3.0 | 증기와 철도의 관 | steam-engine-game |
-| steam-great-britain.webp | 브루넬의 증기선 그레이트브리튼호(브리스톨 전시) | https://commons.wikimedia.org/wiki/File:SS_Great_Britain_in_Bristol.jpg | Chris Mitchell | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Chris Mitchell, CC BY-SA 4.0 | 증기와 철도의 관 | steam-ship |
+| steam-great-britain.webp | 브루넬의 증기선 그레이트브리튼호 | https://commons.wikimedia.org/wiki/File:SS_Great_Britain_in_Bristol.jpg | Chris Mitchell | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Chris Mitchell, CC BY-SA 4.0 | 증기와 철도의 관 | steam-ship |
 | steam-gyeongin-train-model.webp | 경인선에 달릴 기차 모형 | https://commons.wikimedia.org/wiki/File:A_model_of_train_to_run_Gyeongin_line_at_1897.JPG | Jjw | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Jjw, CC BY-SA 4.0 | 증기와 철도의 관 | steam-korea |
 | steam-newcomen-engraving.webp | 옛 판화를 바탕으로 그린 뉴커먼 대기압 기관 | https://commons.wikimedia.org/wiki/File:Newcomen's_atmospheric_engine_based_on_a_1717_engraving_-_DPLA_-_105b591781f4cd6605692e139f9b837e.jpg | 작자 미상 | Public domain | 그림 파일 형식 바꿈 | 사진: 공유 저작물 | 증기와 철도의 관 | steam-newcomen-build |
 | steam-newcomen-model.webp | 뉴커먼 기관 모형(헌터리언 박물관) | https://commons.wikimedia.org/wiki/File:Newcomen_engine_model_(Hunterian_museum).jpg | Andy Dingley | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Andy Dingley, CC BY-SA 4.0 | 증기와 철도의 관 | steam-newcomen-build |
@@ -57,3 +59,11 @@
 | sky-vs300-model.webp | 초기 헬리콥터 모형 | https://commons.wikimedia.org/wiki/File:Vought_Sikorsky_VS_300_Massstab_1_zu_11.jpg | Cornu1907 | CC BY-SA 3.0 | 그림 파일 형식 바꿈 | 사진: Cornu1907, CC BY-SA 3.0 | 하늘의 관 | sky-helicopter |
 | sky-whittle-w1x.webp | 휘틀의 초기 제트 엔진(스미소니언) | https://commons.wikimedia.org/wiki/File:Whittle_W.1X_NASM.jpg | Dane A. Penland | CC0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Dane A. Penland, CC0 | 하늘의 관 | sky-engine |
 | sky-wright-flyer.webp | 라이트 플라이어(스미소니언 국립항공우주박물관) | https://commons.wikimedia.org/wiki/File:Wright_Brothers_Smithsonian_01_2012_252.jpg | Mariordo (Mario Roberto Durán Ortiz) | CC BY-SA 4.0 | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: Mariordo (Mario Roberto Durán Ortiz), CC BY-SA 4.0 | 하늘의 관 | sky-wright-flyer |
+| space-naro-launch-1.webp | 나로호가 불꽃을 내며 떠오르는 장면 | https://commons.wikimedia.org/wiki/File:나로호(KSLV-I)_발사_장면_(7).jpg | 한국항공우주연구원 | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 한국항공우주연구원, 공공누리 제1유형 | 우주의 관 | space-nuri-table |
+| space-naro-launch-2.webp | 나로호가 발사대를 떠나는 장면 | https://commons.wikimedia.org/wiki/File:나로호(KSLV-I)_발사_장면_(5).jpg | 한국항공우주연구원 | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 한국항공우주연구원, 공공누리 제1유형 | 우주의 관 | space-nuri-table |
+| space-naro-erect.webp | 나로호를 발사대에 세우는 모습 | https://commons.wikimedia.org/wiki/File:나로호(KSLV-I)_발사대_기립_(2).jpg | 한국항공우주연구원 | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 한국항공우주연구원, 공공누리 제1유형 | 우주의 관 | space-nuri-table |
+| space-naro-transfer.webp | 나로호를 발사대로 옮기는 모습 | https://commons.wikimedia.org/wiki/File:나로호(KSLV-I)_이송_(1).jpg | 한국항공우주연구원 | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 한국항공우주연구원, 공공누리 제1유형 | 우주의 관 | space-nuri-table |
+| space-nuri-launch.webp | 누리호가 하늘로 솟아오르는 장면 | https://commons.wikimedia.org/wiki/File:누리호_발사_장면2_(1734).jpeg | 한국항공우주연구원 | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 한국항공우주연구원, 공공누리 제1유형 | 우주의 관 | space-nuri-first |
+| space-nuri-pad.webp | 제2발사대에 세워진 누리호 | https://commons.wikimedia.org/wiki/File:제2발사대에_기립중인_누리호_(1731).jpeg | 한국항공우주연구원 | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 한국항공우주연구원, 공공누리 제1유형 | 우주의 관 | space-nuri-first |
+| space-nuri-rollout.webp | 조립동을 나와 발사대로 옮겨지는 누리호 | https://commons.wikimedia.org/wiki/File:조립동을_나와서_발사대로_향하는_누리호4_(1724).jpeg | 한국항공우주연구원 | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 한국항공우주연구원, 공공누리 제1유형 | 우주의 관 | space-nuri-first |
+| steam-hangang-bridge.webp | 한강철도교(한강철교)의 모습 | https://commons.wikimedia.org/wiki/File:서울_한강철도교_전경_(촬영년도_2015년).jpg | Cultural Heritage Administration | 공공누리 제1유형(KOGL Type 1) | 크기 줄임(긴 변 1600픽셀 이하), 그림 파일 형식 바꿈 | 사진: 문화재청, 공공누리 제1유형 | 증기와 철도의 관 | steam-korea |
