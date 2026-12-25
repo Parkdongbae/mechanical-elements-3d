@@ -1,0 +1,130 @@
+{
+ "no": 255,
+ "steps": [
+  {
+   "img": "steps/255/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 60 mm 2개, 30 mm 1개, 20 mm 1개, 15 mm 10개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/255/step-02.webp",
+   "text": "받침판을 뒤판 앞에 대요. 두 기둥이 앞을 보고, 넓은 단 위의 조금 숙은 기둥이 위에 와야 해요. 15 mm 꼬치 10개를 E15, Q15, D9, R9, G1, O1, D4, R4, G15, O15 구멍에 하나씩 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(기둥 두 개가 한 몸)",
+     "n": 1,
+     "icon": "steps/255/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/255/step-03.webp",
+   "text": "작은 풀리를 아래 기둥에 끝까지 끼워요. 손잡이는 오른쪽에 두어요. 30 mm 꼬치 1개를 작은 풀리의 옆 구멍에 위에서 밀어 넣어요. 양쪽으로 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "작은 풀리(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/255/part-drive.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/255/step-04.webp",
+   "text": "20 mm 꼬치 1개를 위 기둥 끝의 구멍에 꽂아요. 8 mm쯤 나와 있게 해요. 큰 풀리를 위 기둥에 끝까지 끼워요. 넓은 턱이 뒤로 가야 해요. 앞 턱 고리는 아직 끼우지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "큰 풀리(뒤 턱이 한 몸)",
+     "n": 1,
+     "icon": "steps/255/part-pulley.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/255/step-05.webp",
+   "text": "두께 2 mm 멈춤 고리 1개를 가운데 꼬치에 끼워요. 꼬치 끝이 0.5 mm쯤 나올 때까지만 밀어서 풀리가 가볍게 돌게 해요. 60 mm 꼬치 2개를 뒤 턱의 옆 구멍 두 줄에 하나씩, 헐겁게 들어가는 쪽에서 밀어 넣어요. 양쪽 끝이 턱 밖으로 나오지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "60 mm 꼬치",
+     "n": 2,
+     "len": 60,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/255/step-06.webp",
+   "text": "넓적한 고무줄을 작은 풀리에 먼저 걸어요. 꼬이지 않게 위로 늘여서 큰 풀리에 걸고, 뒤 턱 쪽으로 붙여요. 놓치지 않게 두 손으로 천천히 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "넓적한 고무줄(폭 6 mm쯤)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/255/step-07.webp",
+   "text": "손잡이를 천천히 돌리면서 옆에서 봐요. 앞 턱이 없으니 고무줄이 앞으로 옮겨 가다가 큰 풀리에서 벗겨져요. 거꾸로 돌려도 앞으로 가요. 도는 고무줄과 풀리 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/255/step-08.webp",
+   "text": "이제 앞 턱을 끼워요. 옆 꼬치 두 개를 남은 꼬치 토막으로 반대쪽에서 밀어 빼요. 고무줄을 다시 걸고, 앞 턱 고리의 핀 네 개를 큰 풀리의 구멍 네 개에 맞춰 끝까지 끼워요. 옆 꼬치 두 개를 다시 끝까지 밀어 넣어요. 꼬치가 핀의 구멍도 꿰어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 턱 고리(핀 네 개가 한 몸)",
+     "n": 1,
+     "icon": "steps/255/part-lip.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/255/step-09.webp",
+   "text": "손잡이를 다시 돌려요. 고무줄이 앞으로 옮겨 가다가 앞 턱에 닿아 멈춰요. 앞 턱 뒷면의 골 사이로 닿은 자리가 보여요. 거꾸로 돌려도 앞 턱에 붙어 있어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
