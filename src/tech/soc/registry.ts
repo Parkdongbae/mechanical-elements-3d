@@ -49,7 +49,7 @@ const ROWS: SocRow[] = [
     star: '과학일까 기술일까 가려내기',
     mini: (c) => miniScope(c),
     stations: 9,
-    hall: null
+    hall: () => import('./halls/meaning')
   },
   {
     // V1-074, V1-170
@@ -63,7 +63,7 @@ const ROWS: SocRow[] = [
     star: '기술이 바꾼 사회 사슬 잇기',
     mini: (c) => miniSteamEngine(c),
     stations: 11,
-    hall: null
+    hall: () => import('./halls/change')
   },
   {
     // V2-001, V2-096
@@ -77,7 +77,7 @@ const ROWS: SocRow[] = [
     star: '그 마을에 맞는 기술 고르기',
     mini: (c) => miniBolt(c),
     stations: 10,
-    hall: null
+    hall: () => import('./halls/standard')
   },
   {
     // V2-147, V2-149
@@ -91,7 +91,7 @@ const ROWS: SocRow[] = [
     star: '문제 해결 과정 따라 만들기: 종이 다리',
     mini: (c) => miniPaperBridge(c),
     stations: 10,
-    hall: null
+    hall: () => import('./halls/solve')
   }
 ];
 
