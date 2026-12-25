@@ -6,10 +6,14 @@ import { COMM_DEF } from './comm/def';
 import { TRANS_DEF } from './trans/def';
 import { MANU_DEF } from './manu/def';
 import { BUILD_DEF } from './build/def';
+import { INV_DEF } from './inv/def';
+import { SOC_DEF } from './soc/def';
 
 export const TECH_DEFS: Partial<Record<TechMuseumKey, MuseumDef>> = {
   comm: COMM_DEF,
   trans: TRANS_DEF,
   manu: MANU_DEF,
-  build: BUILD_DEF
+  build: BUILD_DEF,
+  inv: INV_DEF,
+  soc: SOC_DEF
 };

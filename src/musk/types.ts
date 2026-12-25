@@ -22,10 +22,14 @@ export type TransHallId = 'wheel' | 'steam' | 'car' | 'sky' | 'space' | 'now';
 export type ManuHallId = 'fire' | 'craft' | 'machine' | 'mass' | 'chip' | 'new';
 /** 기술 박물관 — 건설 박물관의 관 */
 export type BuildHallId = 'stone' | 'arch' | 'wood' | 'steel' | 'bridge' | 'city';
+/** 기술 박물관 — 발명 박물관의 관 */
+export type InvHallId = 'idea' | 'story' | 'right';
+/** 기술 박물관 — 기술과 사회 박물관의 관 */
+export type SocHallId = 'meaning' | 'change' | 'standard' | 'solve';
 /** 기술 박물관 열하나(라우트 #/tech/<key>, docs/tech-museum-plan-v2.md). 박물관을 더할 때 그 박물관의 관 id 형을 HallId 에 더한다 */
 export type TechMuseumKey = 'soc' | 'inv' | 'manu' | 'energy' | 'trans' | 'build' | 'elec' | 'comm' | 'robot' | 'bio' | 'fusion';
 
-export type HallId = 'lobby' | MuskHallId | ChungHallId | LeeHallId | CommHallId | TransHallId | ManuHallId | BuildHallId;
+export type HallId = 'lobby' | MuskHallId | ChungHallId | LeeHallId | CommHallId | TransHallId | ManuHallId | BuildHallId | InvHallId | SocHallId;
 
 /** 박물관 HUD 글(박물관마다 다른 것만) */
 export interface MuseumUiText {
