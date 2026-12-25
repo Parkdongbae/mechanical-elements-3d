@@ -49,7 +49,7 @@ const ROWS: ElecRow[] = [
     star: '손으로 돌려 불 켜기',
     mini: (c) => miniCrank(c),
     stations: 10,
-    hall: null
+    hall: () => import('./halls/spark')
   },
   {
     // E2-019
