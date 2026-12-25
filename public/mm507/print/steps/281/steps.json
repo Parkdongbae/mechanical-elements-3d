@@ -1,0 +1,121 @@
+{
+ "no": 281,
+ "steps": [
+  {
+   "img": "steps/281/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 16 mm 12개, 20 mm 1개, 35 mm 2개예요. 자른 끝은 사포로 다듬어요. 원판의 짧은 홈과 받침판의 눈금을 색칠하면 더 잘 보여요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/281/step-02.webp",
+   "text": "뒤판에 16 mm 꼬치 12개를 꽂아요. 자리는 C2, C13, E1, E14, G1, H14, M4, M12, O2, P9, S3, T6예요. 모두 뒤판 뒤로 2 mm 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "16 mm 꼬치",
+     "n": 12,
+     "len": 16,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/281/step-03.webp",
+   "text": "이제 책상에서 해요. 레버를 뒤집어서 네모난 창을 가로지르는 긴 자리를 찾아요. 거기에 핀 조각을 눌러 넣어요. 핀이 레버 뒤로 나오게 해요. 한쪽 끝이 좁아서 거꾸로는 안 들어가요. 핀은 창 한가운데에 와요. 뻑뻑하면 자리를 사포로 다듬어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "레버",
+     "n": 1,
+     "icon": "steps/281/part-lever.webp"
+    },
+    {
+     "kind": "print",
+     "label": "핀 조각",
+     "n": 1,
+     "icon": "steps/281/part-pin.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/281/step-04.webp",
+   "text": "받침판을 눈금이 위로 보게 책상에 놓아요. 둥근 자리에 원판을 홈이 위로 보게 넣어요. 원판 가운데에 원판 못을 끝까지 넣어요. 원판의 색칠한 표시가 위쪽에 오게 돌려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(눈금이 새겨짐)",
+     "n": 1,
+     "icon": "steps/281/part-base.webp"
+    },
+    {
+     "kind": "print",
+     "label": "홈 원판",
+     "n": 1,
+     "icon": "steps/281/part-disc.webp"
+    },
+    {
+     "kind": "print",
+     "label": "원판 못",
+     "n": 1,
+     "icon": "steps/281/part-discstud.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/281/step-05.webp",
+   "text": "레버의 핀을 원판의 홈에 넣으면서 레버의 큰 구멍을 받침판의 큰 구멍에 맞춰 놓아요. 큰 구멍에 레버 못을 끝까지 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "레버 못",
+     "n": 1,
+     "icon": "steps/281/part-leverstud.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/281/step-06.webp",
+   "text": "못 머리 둘을 누른 채 묶음을 뒤집어요. 원판 못 끝의 구멍에 20 mm 꼬치를 옆에서 밀어 넣어요. 레버 못 끝의 구멍 두 개에는 35 mm 꼬치를 하나씩 밀어 넣어요. 꼬치가 못의 양옆으로 똑같이 나오게 해요. 이제 못이 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 2,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/281/step-07.webp",
+   "text": "묶음을 바로 들고 받침판 뒤의 구멍을 뒤판의 꼬치들에 맞춰요. 받침판이 뒤판에 닿을 때까지 밀어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/281/step-08.webp",
+   "text": "왼쪽에 드러난 원판의 테를 손끝으로 밀어 천천히 돌려요. 레버 끝이 어느 눈금 사이를 오가는지 봐요. 뻑뻑하면 홈 벽과 핀을 사포로 다듬어요. 돌리는 동안 레버가 지나는 자리와 홈에는 손가락을 두지 않아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/281/step-09.webp",
+   "text": "다른 손의 손끝으로 레버 끝을 살짝 막으면서 돌려요. 네모난 창으로 핀을 봐요. 레버가 바깥으로 갈 때는 핀이 홈의 안쪽 벽에 닿고, 안으로 올 때는 바깥 벽에 닿아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
