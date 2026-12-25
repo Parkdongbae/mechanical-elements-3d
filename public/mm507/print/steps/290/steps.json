@@ -1,0 +1,160 @@
+{
+ "no": 290,
+ "steps": [
+  {
+   "img": "steps/290/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 45 mm 15개, 35 mm 1개, 20 mm 1개예요. 자른 끝은 사포로 다듬어요. 면실은 50 cm로 2줄 잘라요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/290/step-02.webp",
+   "text": "바퀴의 감개 앞에 작은 웅덩이가 있어요. 웅덩이에서 감개의 앞쪽 홈과 뒤쪽 홈으로 구멍이 하나씩 나 있어요. 구멍마다 실을 1줄씩 꿰어요. 웅덩이 쪽 끝을 함께 묶고, 매듭을 두 번 더 지어 크게 만들어요. 당겨서 안 빠지면 잘된 거예요. 바퀴의 이 하나에는 둥근 구멍이 뚫려 있어요. 이 구멍 난 이를 눈금으로 써요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "탈진 바퀴(실 감개와 한 몸)",
+     "n": 1,
+     "icon": "steps/290/part-wheel.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "면실 50 cm(추의 실)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "면실 50 cm(되감는 실)",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/290/step-03.webp",
+   "text": "받침을 책상에 눕혀요. 받침 가운데 구멍에 35 mm 꼬치 1개를 꽂아요. 고리 틀은 긴 통이 앞을 보게 위쪽 굵은 기둥에 끼워요. 바퀴는 감개가 앞을 보게 꼬치에 끼워요. 두 팔레트가 바퀴의 이 사이로 들어가야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판과 벽과 진자 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/290/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "고리 틀(고리와 두 팔레트와 긴 통이 한 몸)",
+     "n": 1,
+     "icon": "steps/290/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/290/step-04.webp",
+   "text": "바퀴의 웅덩이가 오른쪽에 오게 해요. 앞쪽 홈의 실은 추를 다는 실이에요. 이 실을 홈의 아래, 왼쪽, 위로 돌려 한 바퀴 반쯤 감아요. 그다음 오른쪽 벽의 틈으로 빼서, 벽 밖으로 나온 팔의 홈에 걸쳐요. 뒤쪽 홈의 실은 되감는 실이에요. 이 실은 홈의 위로 돌려 왼쪽 벽의 틈으로 빼요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/290/step-05.webp",
+   "text": "덮개를 닫아요. 작은 발 두 개가 안쪽을 봐야 해요. 덮개와 받침을 함께 뒤판 앞면에 대요. 45 mm 꼬치 7개를 덮개와 받침을 지나 D1, D4, D6, D9, D14, E15, F15 구멍에 꽂아요. 꼬치 끝이 뒤판 뒷면과 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개(둥근 살창)",
+     "n": 1,
+     "icon": "steps/290/part-cover.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 7,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/290/step-06.webp",
+   "text": "45 mm 꼬치 7개를 R1, R4, R6, R10, R14, P15, Q15 구멍에 똑같이 꽂아요. 덮개를 살짝 당겨 봐요. 흔들리지 않으면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 7,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/290/step-07.webp",
+   "text": "앞 막대를 고리 틀의 통에 끼워요. 손잡이가 아래로 가요. 앞 막대 위쪽 옆의 구멍에 45 mm 꼬치 1개를 끝까지 밀어 넣어요. 앞 막대를 당겨도 안 빠지고 좌우로 가볍게 흔들리면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 막대(손잡이가 달림)",
+     "n": 1,
+     "icon": "steps/290/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/290/step-08.webp",
+   "text": "추 통에 100원 동전 6개를 넣어요. 오른쪽 실을 추 통의 두 구멍에 꿰어 묶어요. 추 통의 바닥이 뒤판의 9번 줄과 10번 줄 사이에 오게 해요. 왼쪽 실 끝에는 20 mm 꼬치 1개를 묶어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추 통(동전을 담아요)",
+     "n": 1,
+     "icon": "steps/290/part-cup.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전 6개",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "추 통에 묶은 실",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/290/step-09.webp",
+   "text": "앞 막대의 손잡이를 잡고 좌우로 천천히 흔들어요. 멈출 때까지 갔다가 돌아와요. 조금만 흔들면 이가 안 넘어가요. 손잡이가 진자예요. 한 번 갔다 올 때마다 구멍 난 이가 한 칸씩 가요. 추가 바닥에 닿을 때까지 7번쯤 할 수 있어요. 다 내려오면 왼쪽 실을 살살 당긴 채로 손잡이를 흔들어요. 그러면 이가 하나씩 되감겨요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
