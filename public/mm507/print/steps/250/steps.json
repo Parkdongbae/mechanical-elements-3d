@@ -1,0 +1,135 @@
+{
+ "no": 250,
+ "steps": [
+  {
+   "img": "steps/250/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 50 mm 2개, 40 mm 4개, 30 mm 8개, 20 mm 4개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/250/step-02.webp",
+   "text": "50 mm 꼬치 2개를 G7, O7 구멍에 하나씩 꽂아요. 40 mm 꼬치 4개를 F14, E13, P14, Q13 구멍에 하나씩 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요. 뒤판을 책상에 눕혀요. 뒤로 나온 꼬치 끝이 눌리지 않게 뒤판 양쪽 밑에 얇은 책을 받쳐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 2,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 4,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/250/step-03.webp",
+   "text": "받침 바퀴 하나를 납작한 면이 뒤판 쪽을 보게 오른쪽 꼬치에 끼워요. 받침 토막 한 장을 아래로 내려온 갈고리가 왼쪽에 오게 위쪽 꼬치 네 개에 끼워요. 다른 바퀴를 납작한 면이 앞을 보게 왼쪽 꼬치에 끼워요. 받침 토막 한 장을 더, 이번에는 뒤집어서 갈고리가 오른쪽에 오게 끼워요. 두 바퀴가 겹쳐 보이지만 서로 닿지 않아요. 손으로 돌려서 가볍게 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침 바퀴(네 개가 똑같아요)",
+     "n": 2,
+     "icon": "steps/250/part-wheel.webp"
+    },
+    {
+     "kind": "print",
+     "label": "받침 토막(네 장이 똑같아요)",
+     "n": 2,
+     "icon": "steps/250/part-block.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/250/step-04.webp",
+   "text": "뒤쪽 축 토막에서 한쪽 옆이 납작하게 깎인 끝을 원판의 구멍에 끝까지 넣어요. 납작한 쪽을 구멍의 납작한 쪽에 맞춰야 들어가요. 빡빡하면 사포로 조금 다듬어요. 축 토막이 뒤로 가게 들고 두 바퀴와 받침 토막 사이의 골짜기에 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤쪽 축 토막",
+     "n": 1,
+     "icon": "steps/250/part-stub.webp"
+    },
+    {
+     "kind": "print",
+     "label": "축과 원판(한 몸)",
+     "n": 1,
+     "icon": "steps/250/part-shaft.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/250/step-05.webp",
+   "text": "가운데 틀판을 발이 뒤로 가게 들고 꼬치 여섯 개와 축에 끼워요. 30 mm 꼬치 8개를 C2, B3, D1, D14, S2, T3, R1, R14 구멍에 하나씩 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "가운데 틀판",
+     "n": 1,
+     "icon": "steps/250/part-mid.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 8,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/250/step-06.webp",
+   "text": "앞쪽도 같은 차례로 끼워요. 이번에는 왼쪽 바퀴가 먼저예요. 납작한 면이 뒤를 보게 왼쪽 꼬치에 끼워요. 받침 토막 한 장을 갈고리가 오른쪽에 오게 끼워요. 다른 바퀴를 납작한 면이 앞을 보게 오른쪽 꼬치에 끼워요. 마지막 받침 토막은 갈고리가 왼쪽에 오게 끼워요. 갈고리가 바퀴에 걸리면 뒤집어 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침 바퀴(네 개가 똑같아요)",
+     "n": 2,
+     "icon": "steps/250/part-wheel.webp"
+    },
+    {
+     "kind": "print",
+     "label": "받침 토막(네 장이 똑같아요)",
+     "n": 2,
+     "icon": "steps/250/part-block.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/250/step-07.webp",
+   "text": "앞 틀의 기둥 네 개를 가운데 틀판의 큰 구멍 네 개에 끝까지 넣어요. 기둥 끝이 가운데 틀판 뒤로 나와요. 20 mm 꼬치 4개를 기둥 끝의 가로 구멍에 왼쪽과 오른쪽 바깥에서 하나씩 밀어 넣어요. 양쪽으로 똑같이 나오게 해요. 이 꼬치가 앞 틀을 잠가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 틀(기둥 네 개가 한 몸)",
+     "n": 1,
+     "icon": "steps/250/part-front.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 4,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/250/step-08.webp",
+   "text": "뒤판을 다시 세워요. 위로 나온 원판의 테를 손가락으로 살짝 튕겨요. 축이 돌면 앞 바퀴의 작은 구멍 두 개가 거꾸로 천천히 돌아요. 이번에는 친구가 양쪽에서 받침 바퀴 네 개를 모두 붙잡고 같은 세기로 튕겨 보세요. 축이 테 위에서 미끄러져서 금방 멈춰요. 바퀴가 구를 때는 5배쯤 오래 돌아요. 축과 바퀴가 조금 비뚤어져 있으면 두세 배쯤이에요. 1초에 두 바퀴보다 빠르게 돌리지 않아요. 도는 원판과 바퀴 옆 틈에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
