@@ -1,0 +1,109 @@
+{
+ "no": 252,
+ "steps": [
+  {
+   "img": "steps/252/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 15 mm 3개, 20 mm 14개, 30 mm 2개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/252/step-02.webp",
+   "text": "받침판을 레일이 앞을 보게 뒤판에 대요. 20 mm 꼬치 12개를 C2, C4, C6, C8, C10, C14, S2, S4, S6, S8, S10, S14 구멍에 꽂아요. 15 mm 꼬치 3개는 G2, O2, K14 구멍에 꽂아요. 모두 뒤판 뒤로 2 mm 나오게 밀어요. 15 mm 꼬치는 받침판 앞으로 튀어나오면 안 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(레일과 갈고리가 한 몸)",
+     "n": 1,
+     "icon": "steps/252/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 12,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 3,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/252/step-03.webp",
+   "text": "움직이는 판을 손잡이가 앞을 보게 들고, 두 레일의 위 끝에 끼워 끝까지 내려요. 위아래로 가볍게 움직여야 해요. 뻑뻑하면 레일을 사포로 문질러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "움직이는 판(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/252/part-plate.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/252/step-04.webp",
+   "text": "롤러 2개의 축을 앞 막대의 긴 홈에 앞에서 넣어요. 막대의 살이 솟은 쪽이 앞이에요. 막대 뒤로 나온 축에 롤러 통을 하나씩 끼워요. 뻑뻑하면 통의 가운데 구멍을 사포로 문질러요. 통의 옆 구멍을 축의 옆 홈과 맞춰요. 20 mm 꼬치 2개를 옆 구멍에 하나씩 끝까지 넣어요. 꼬치가 통 밖으로 나오면 안 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 막대",
+     "n": 1,
+     "icon": "steps/252/part-bar.webp"
+    },
+    {
+     "kind": "print",
+     "label": "롤러(축이 한 몸)",
+     "n": 2,
+     "icon": "steps/252/part-roller.webp"
+    },
+    {
+     "kind": "print",
+     "label": "롤러 통",
+     "n": 2,
+     "icon": "steps/252/part-drum.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/252/step-05.webp",
+   "text": "판을 맨 아래에 두어요. 막대를 오른쪽으로 23 mm쯤 비켜 들어요. 두 롤러 통을 비스듬한 홈에 하나씩 넣어요. 축의 가는 끝은 뒤쪽 가로 홈에 넣어요. 막대가 받침판에 닿으면 왼쪽으로 23 mm쯤 밀어요. 막대의 네 발이 갈고리 밑으로 들어가요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/252/step-06.webp",
+   "text": "앞 막대의 양 끝 구멍이 C12, S12 구멍과 겹치면 30 mm 꼬치 2개를 뒤판 뒤로 2 mm 나올 때까지 꽂아요. 막대를 옆으로 밀어도 안 움직이면 잘된 것이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/252/step-07.webp",
+   "text": "손잡이를 잡고 판을 천천히 올렸다 내려요. 두 롤러가 똑같이 벌어졌다 오므라들어요. 움직일 때 롤러와 막대 사이에는 손가락을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
