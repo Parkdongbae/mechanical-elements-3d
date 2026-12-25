@@ -1,0 +1,143 @@
+{
+ "no": 272,
+ "steps": [
+  {
+   "img": "steps/272/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 65 mm 2개, 20 mm 1개, 15 mm 12개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/272/step-02.webp",
+   "text": "받침을 뒤판 앞면에 대요. 통이 오른쪽 아래에 오게 해요. 15 mm 꼬치 5개를 받침 구멍을 지나 L1, L5, L7, L8, S2 구멍에 꽂아요. 꼬치 끝이 뒤판 뒷면과 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(판과 통과 베어링이 한 몸)",
+     "n": 1,
+     "icon": "steps/272/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/272/step-03.webp",
+   "text": "15 mm 꼬치 5개를 U2, U10, U11, U12, U13 구멍에 똑같이 꽂아요. 받침을 살짝 당겨 봐요. 흔들리지 않으면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/272/step-04.webp",
+   "text": "비스듬한 원판의 허브(가운데 굵은 통)가 오른쪽을 보게 통 안에 넣어요. 원판 구멍의 납작한 쪽이 앞을 보게 해요. 손잡이 축도 납작한 면이 앞을 보게 들고 오른쪽 구멍에서 끝까지 밀어 넣어요. 손잡이가 아래로 가요. 허브 앞의 작은 구멍에 20 mm 꼬치 1개를 꽂아요. 꼬치가 허브 앞뒤로 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "비스듬한 원판(허브와 한 몸)",
+     "n": 1,
+     "icon": "steps/272/part-disc.webp"
+    },
+    {
+     "kind": "print",
+     "label": "손잡이 축(축과 손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/272/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/272/step-05.webp",
+   "text": "안내 옆의 튀어나온 상자에 굴림대 2개를 달아요. 눈금 창이 있는 끝에서 좁은 홈으로 굴림대를 넣어요. 먼 쪽 작은 구멍에 15 mm 꼬치 1개, 가까운 쪽 작은 구멍에 15 mm 꼬치 1개를 꽂아 하나씩 꿰어요. 굴림대가 가볍게 돌면 안내를 왼쪽 위에서 비스듬히 밀어 내려요. 받침의 두 줄 사이 홈에 안내의 넓은 바닥을 끼워요. 눈금 창이 앞을 보고 위로 가게 해요. 안내가 턱에 닿아 멈출 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "안내(막대가 지나는 네모 관)",
+     "n": 1,
+     "icon": "steps/272/part-guide.webp"
+    },
+    {
+     "kind": "print",
+     "label": "굴림대(막대가 얹혀 구르는 작은 바퀴)",
+     "n": 2,
+     "icon": "steps/272/part-roller.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/272/step-06.webp",
+   "text": "막대를 안내의 위쪽 구멍에 넣어요. 눈금이 앞을 보고, 비스듬히 깎인 모서리가 뒤쪽 아래로 가게 해요. 방향이 틀리면 안 들어가요. 65 mm 꼬치 1개를 안내 앞면의 구멍에 넣고 막대의 긴 홈을 지나 P11 구멍까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대",
+     "n": 1,
+     "icon": "steps/272/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "65 mm 꼬치",
+     "n": 1,
+     "len": 65,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/272/step-07.webp",
+   "text": "덮개를 통 위에서 아래로 밀어 내려요. 덮개의 두 옆을 통 앞의 홈에 끼워요. 끝까지 내려가면 65 mm 꼬치 1개를 덮개 바로 위의 U9 구멍에 꽂아요. 덮개가 위로 안 빠지면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개(살창)",
+     "n": 1,
+     "icon": "steps/272/part-cover.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "65 mm 꼬치",
+     "n": 1,
+     "len": 65,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/272/step-08.webp",
+   "text": "손잡이를 천천히 돌려요. 살창 안에서 원판 가장자리가 흔들리고 막대가 오르내려요. 안내의 기준선에 맞는 눈금을 읽어요. 눈금 한 칸은 2 mm예요. 한 바퀴에 한 번 11 mm를 올라갔다 내려와요. 거꾸로 돌려도 똑같아요. 1초에 두 바퀴보다 빠르게는 돌리지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
