@@ -63,8 +63,8 @@ const ROWS: FusionRow[] = [
     what: '스마트 공장, 스마트 빌딩, 건물과 에너지, 풀필먼트 시스템, 스마트 팜, 인공지능으로 작물 살피기',
     star: '스마트 팜 온실 조절',
     mini: (c) => miniGreenhouse(c),
-    stations: 10,
-    hall: null
+    stations: 11, // 전시대 10 + 퀴즈
+    hall: () => import('./halls/smart')
   },
   {
     // FV-050

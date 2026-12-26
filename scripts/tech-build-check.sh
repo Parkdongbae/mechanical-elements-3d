@@ -27,7 +27,8 @@ cmd //c "mklink /J C:\\_tech_build\\node_modules E:\\mechanical-elements-3d-main
 echo "꺼내기 $(el)"
 
 cd "$BUILD" || exit 2
-npx tsc --noEmit > "$LOG/tsc.log" 2>&1 & T=$!
+# 앞 검사의 기록(파일 내용의 해시)을 이어 써서 바뀐 파일과 그 영향만 다시 셈한다. 기록이 없으면 전부 셈한다. 배포 때는 전체 tsc 가 다시 돈다.
+npx tsc --noEmit --incremental --tsBuildInfoFile "$LOG/tech-build.tsbuildinfo" > "$LOG/tsc.log" 2>&1 & T=$!
 npx vite build > "$LOG/vite.log" 2>&1 & V=$!
 wait $T; TS=$?; echo "tsc exit $TS ($(el))"; tail -5 "$LOG/tsc.log"
 wait $V; VS=$?; echo "vite exit $VS ($(el))"; tail -2 "$LOG/vite.log"
