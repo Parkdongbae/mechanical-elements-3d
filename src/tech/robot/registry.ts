@@ -90,8 +90,8 @@ const ROWS: RobotRow[] = [
     what: '「로봇」이라는 말, 로봇의 몸, 공장의 로봇 팔, 운반 로봇, 집과 가게의 로봇, 화성 탐사 로봇, 의사를 돕는 로봇 팔, 두 발로 걷는 로봇, 함께 일하는 로봇',
     star: '로봇 팔 관절로 상자 옮기기',
     mini: (c) => miniArmDoor(c),
-    stations: 10,
-    hall: null
+    stations: 11,
+    hall: () => import('./halls/bot')
   }
 ];
 
