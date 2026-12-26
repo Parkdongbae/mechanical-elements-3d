@@ -76,8 +76,8 @@ const ROWS: RobotRow[] = [
     what: '쇠공 조속기, 조속기가 흔들리는 까닭, 전기 모터, 센서, 순서대로 움직이기, 인식에서 피드백까지의 흐름',
     star: '선 따라가는 운반 차량 되먹임 맞추기',
     mini: (c) => miniGovernor(c),
-    stations: 8,
-    hall: null
+    stations: 9,
+    hall: () => import('./halls/ctrl')
   },
   {
     // RV2-052, RV2-053
