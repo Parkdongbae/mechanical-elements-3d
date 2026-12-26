@@ -77,8 +77,8 @@ const ROWS: BioRow[] = [
     what: '청진기, 엑스선 두 묶음, 영상 진단 넷 견주기, 인슐린, 인공 신장, 인공 장기, 인공 심장 모형, 수술 로봇과 의수·의족, 수명 연장',
     star: '혈액형과 수혈',
     mini: (c) => miniSteth(c),
-    stations: 11,
-    hall: null
+    stations: 12,
+    hall: () => import('./halls/body')
   },
   {
     // BV1-054, BV2-044
