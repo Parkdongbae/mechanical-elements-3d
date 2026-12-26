@@ -227,6 +227,9 @@ export function build(c: Ctx, s: Slot, tags: TagBag): Part {
         lamps.set(i, i <= at ? (blink ? (Math.sin(t * 6) > 0 ? 1 : 0.35) : 1) : 0, blink ? 0xff6a4a : 0x6df0a0);
       }
     },
-    dispose: () => lab.dispose()
+    dispose: () => {
+      lab.dispose();
+      for (const g of shapes) g.dispose(); // 바꿔 끼우는 꼴은 지금 달린 것 말고도 모두 버린다
+    }
   };
 }
