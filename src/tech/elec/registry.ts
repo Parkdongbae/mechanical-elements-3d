@@ -91,7 +91,7 @@ const ROWS: ElecRow[] = [
     star: '회로 잇고 센서로 자동 켜기',
     mini: (c) => miniBreadboard(c),
     stations: 9,
-    hall: null
+    hall: () => import('./halls/bench')
   }
 ];
 
