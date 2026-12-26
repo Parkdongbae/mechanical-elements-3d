@@ -12,6 +12,7 @@ import { noteEl } from '../../../../shared/note';
 import { type Bar, type Seg, addRow, bar, pickSeg } from '../kit';
 import { AY, Machine, ORIGIN, buildGenScene, type GenScene } from './scene';
 import { MAX_SPEED, gen, type GenOut } from './sim';
+import { compileThen } from '../../../../shared/compileThen';
 
 const T = STATIONS['fire-gen'];
 const HOLD = 5;
@@ -101,7 +102,7 @@ function warmScene(c: Ctx, scene: GenScene, alive: () => boolean): void {
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(scene.group, c.kit.camera, world).then(draw, () => undefined);
+      compileThen(r, scene.group, c.kit.camera, world, alive, draw);
     } finally {
       root.add(scene.group);
     }

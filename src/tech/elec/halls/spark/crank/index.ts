@@ -9,6 +9,7 @@ import { SLOTS, YARD_X, YARD_FRONT, YARD_W } from '../zone';
 import { type CrankScene, Rig, buildCrankScene, DESK, ORIGIN } from './scene';
 import { BULB_SEEN, MAX_RPS, V_LED, bulbGlow, ledGlow, motorRps, volts } from './sim';
 import { FONT, css, roundRect } from '../../../../../musk/kit/text';
+import { compileThen } from '../../../../shared/compileThen';
 
 /** 마당 겉모습 + 전시대 */
 export function buildCrank(c: Ctx): Part {
@@ -116,7 +117,7 @@ function warm(c: Ctx, scene: CrankScene, alive: () => boolean): void {
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(scene.group, c.kit.camera, world).then(draw, () => undefined);
+      compileThen(r, scene.group, c.kit.camera, world, alive, draw);
     } finally {
       root.add(scene.group);
     }

@@ -6,6 +6,7 @@
 
 import * as THREE from 'three';
 import type { HallKit } from '../../../musk/kit/hallkit';
+import { compileThen } from '../../shared/compileThen';
 
 export interface WarmView {
   pos: [number, number, number];
@@ -64,7 +65,7 @@ export function warmIsolated(kit: HallKit, group: THREE.Group, view: WarmView, a
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(group, kit.camera, world).then(draw, () => undefined);
+      compileThen(r, group, kit.camera, world, alive, draw);
     } finally {
       root.add(group);
     }

@@ -14,6 +14,7 @@ import { vaultY } from '../room';
 import { YARD_BACK, YARD_FRONT, YARD_W, YARD_X, type Slot } from '../zone';
 import { BT, CamBox, LabScene, ORIGIN, WingBoard, deskGeo } from './scene';
 import { BARS, HINT, camTurn, solve, swing, type Setup } from './sim';
+import { compileThen } from '../../../../shared/compileThen';
 
 /** 손잡이 한 바퀴에 걸리는 시간(초) */
 const TURN = 6;
@@ -121,7 +122,7 @@ function warm(c: Ctx, scene: LabScene, alive: () => boolean): void {
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(scene.group, c.kit.camera, world).then(draw, () => undefined);
+      compileThen(r, scene.group, c.kit.camera, world, alive, draw);
     } finally {
       root.add(scene.group);
     }

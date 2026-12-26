@@ -16,6 +16,7 @@ import { BARE, MAX_LOAD, capacity, castResult, type Mode, type Place } from './s
 import { noteEl } from '../../../../shared/note';
 import { FONT, css, roundRect } from '../../../../../musk/kit/text';
 import { sfx } from '../../../../../musk/kit/audio';
+import { compileThen } from '../../../../shared/compileThen';
 
 const F = BEAM;
 type Stage = 0 | 1 | 2 | 3;
@@ -157,7 +158,7 @@ function warmBeam(c: Ctx, scene: BeamScene, alive: () => boolean): void {
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(scene.group, c.kit.camera, world).then(draw, () => undefined);
+      compileThen(r, scene.group, c.kit.camera, world, alive, draw);
     } finally {
       root.add(scene.group);
     }

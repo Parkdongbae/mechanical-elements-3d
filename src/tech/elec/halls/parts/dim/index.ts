@@ -10,6 +10,7 @@ import { SLOTS, YARD_X, YARD_FRONT, YARD_W } from '../zone';
 import { type DimScene, Rig, buildDimScene, DESK, ORIGIN, rigTags } from './scene';
 import { CELLS, FIXED, I_MAX, V_ON, type Setup, current, mA, ohms, pct, percent, verdict, voltsOf } from './sim';
 import { FONT, css, roundRect } from '../../../../../musk/kit/text';
+import { compileThen } from '../../../../shared/compileThen';
 
 /** 마당 겉모습 + 전시대 */
 export function buildDim(c: Ctx): Part {
@@ -120,7 +121,7 @@ function warm(c: Ctx, scene: DimScene, alive: () => boolean): void {
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(scene.group, c.kit.camera, world).then(draw, () => undefined);
+      compileThen(r, scene.group, c.kit.camera, world, alive, draw);
     } finally {
       root.add(scene.group);
     }

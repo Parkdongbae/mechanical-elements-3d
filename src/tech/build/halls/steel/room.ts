@@ -123,7 +123,7 @@ function ceiling(c: Ctx): void {
     g.translate(0, BEAM_Y + 0.7, z);
     geos.push(g);
   }
-  ceil.add(new THREE.Mesh(mergeGeometries(geos.map((g) => g.toNonIndexed()), false)!, c.M.steel));
+  ceil.add(new THREE.Mesh(mergeGeometries(geos.map((g) => (g.index ? g.toNonIndexed() : g)), false)!, c.M.steel));
   mergeStatic(ceil);
   collapseStatics(ceil);
   // 천장 등(빛 띠) — 어두운 방은 점 조명도
