@@ -90,8 +90,8 @@ const ROWS: EnergyRow[] = [
     what: '문제 확인, 정보 수집, 해결 방안 고르기, 회로 잇기, 만들기와 작업 안전, 평가, 절약 카드 뉴스, 내일의 에너지',
     star: '낮·밤 발전 장치 회로 잇기',
     mini: (c) => miniCircuit(c),
-    stations: 8,
-    hall: null
+    stations: 9,
+    hall: () => import('./halls/lab')
   }
 ];
 

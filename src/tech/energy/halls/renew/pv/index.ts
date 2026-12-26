@@ -12,6 +12,7 @@ import { noteEl } from '../../../../shared/note';
 import { type Seg, addRow, pickSeg } from '../kit';
 import { ORIGIN, PY, Rig, buildPvScene, powerOf, type PvScene, type RigState } from './scene';
 import { BEST, GOAL, HOURS, STRAIGHT, dayRows, dayShare, facing, sunDir } from './sim';
+import { compileThen } from '../../../../shared/compileThen';
 
 const T = STATIONS['renew-pv'];
 
@@ -106,7 +107,7 @@ function warmScene(c: Ctx, scene: PvScene, alive: () => boolean): void {
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(scene.group, c.kit.camera, world).then(draw, () => undefined);
+      compileThen(r, scene.group, c.kit.camera, world, alive, draw);
     } finally {
       root.add(scene.group);
     }

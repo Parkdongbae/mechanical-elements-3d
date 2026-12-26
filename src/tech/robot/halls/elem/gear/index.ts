@@ -12,6 +12,7 @@ import { COL, gearG, meshAngle, meshErr, join, paint, cylZ, type V2 } from '../m
 import { YARD_BACK, YARD_FRONT, YARD_W, YARD_X, type Slot } from '../zone';
 import { AY, GearScene, ORIGIN, X0, benchGeo, wheelGeo } from './scene';
 import { DIAS, HINT, MOD, RPM, TEETH, solve, type Link, type Mid, type Result, type Setup } from './sim';
+import { compileThen } from '../../../../shared/compileThen';
 
 /** 화면 속 모터 빠르기(rad/s) — 실제 바퀴 수보다 천천히 */
 const VIS = Math.PI;
@@ -124,7 +125,7 @@ function warm(c: Ctx, scene: GearScene, alive: () => boolean): void {
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(scene.group, c.kit.camera, world).then(draw, () => undefined);
+      compileThen(r, scene.group, c.kit.camera, world, alive, draw);
     } finally {
       root.add(scene.group);
     }

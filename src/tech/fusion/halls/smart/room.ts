@@ -299,7 +299,7 @@ function floor(c: Ctx): void {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ map: tint, transparent: true, depthWrite: false }));
   m.rotation.x = -Math.PI / 2;
   m.position.y = 0.006;
-  m.renderOrder = 1;
+  m.renderOrder = -1;
   m.name = 'smart:floorTint';
   c.kit.root.add(m);
 }

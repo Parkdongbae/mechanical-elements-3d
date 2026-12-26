@@ -12,6 +12,7 @@ import { type Slot, YARD_X, YARD_FRONT, YARD_W } from '../zone';
 import { noteEl } from '../../../../shared/note';
 import { type Seg, addRow, pickSeg } from '../kit';
 import { CardRig, ORIGIN, buildCardScene, freshAtlas, type CardScene } from './scene';
+import { compileThen } from '../../../../shared/compileThen';
 
 const T = STATIONS['blend-card'];
 const FREE = 4;
@@ -112,7 +113,7 @@ function warmScene(c: Ctx, scene: CardScene, alive: () => boolean): void {
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(scene.group, c.kit.camera, world).then(draw, () => undefined);
+      compileThen(r, scene.group, c.kit.camera, world, alive, draw);
     } finally {
       root.add(scene.group);
     }

@@ -12,6 +12,7 @@ import { noteEl } from '../../../../shared/note';
 import { type Bar, FlowDots, LampSet, PROBES, type Pt, type Seg, addRow, bar, boxG, houseG, mergeGeos, pairG, pickSeg, rodG, shift } from '../kit';
 import { type DayScene, type DayView, ORIGIN, Pump, buildDayScene, pumpedParts, rowText } from './scene';
 import { BACK, CO2_PER, COST, KINDS, type Kind, LAND, MAX, type Mix, STORE_MAX, type SlotRow, WEATHERS, dayOf, empty, land, makes, num, okDay } from './sim';
+import { compileThen } from '../../../../shared/compileThen';
 
 const T = STATIONS['future-pumped'];
 /** 하루 한 칸이 걸리는 초 */
@@ -130,7 +131,7 @@ function warmScene(c: Ctx, scene: DayScene, alive: () => boolean): void {
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(scene.group, c.kit.camera, world).then(draw, () => undefined);
+      compileThen(r, scene.group, c.kit.camera, world, alive, draw);
     } finally {
       root.add(scene.group);
     }

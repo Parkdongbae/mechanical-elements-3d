@@ -12,6 +12,7 @@ import { noteEl } from '../../../../shared/note';
 import { type Bar, type Seg, SMALL, addRow, bar, chainRow, pickSeg, toggles } from '../kit';
 import { HouseRig, ORIGIN, buildHouseScene, type HouseScene } from './rig';
 import { PASS, STEPS, type Day, type Rules, isDay, runDay } from './sim';
+import { compileThen } from '../../../../shared/compileThen';
 
 const T = STATIONS['smart-house'];
 /** 시범과 쉬움에 맞춰 둔 기준. 낮은 두 기준을 2 ℃ 벌린다(1 ℃ 면 식히자마자 난방이 켜진다) */
@@ -132,7 +133,7 @@ function warmScene(c: Ctx, scene: HouseScene, alive: () => boolean): void {
         const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (m?.map) r.initTexture(m.map);
       });
-      void r.compileAsync(scene.group, c.kit.camera, world).then(draw, () => undefined);
+      compileThen(r, scene.group, c.kit.camera, world, alive, draw);
     } finally {
       root.add(scene.group);
     }
