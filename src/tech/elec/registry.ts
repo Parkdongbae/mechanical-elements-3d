@@ -63,7 +63,7 @@ const ROWS: ElecRow[] = [
     star: '한쪽으로만 흘러요',
     mini: (c) => miniTube(c),
     stations: 7,
-    hall: null
+    hall: () => import('./halls/semi')
   },
   {
     // E2-001, E2-040
