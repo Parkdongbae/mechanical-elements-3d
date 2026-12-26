@@ -63,8 +63,8 @@ const ROWS: BioRow[] = [
     what: '현미경, 병을 일으키는 세균, 소독, 종두법 세 묶음, 『동의보감』, 곰팡이에서 찾은 항생 물질, 백신의 세 종류',
     star: '유전자 증폭 검사(피시아르) 진단',
     mini: (c) => miniScope(c),
-    stations: 10,
-    hall: null
+    stations: 11,
+    hall: () => import('./halls/germ')
   },
   {
     // BV2-022, BV2-031
