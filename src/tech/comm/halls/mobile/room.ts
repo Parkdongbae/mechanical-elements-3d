@@ -344,7 +344,7 @@ function floor(c: Ctx): void {
   const tmesh = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ map: tint, transparent: true, depthWrite: false }));
   tmesh.rotation.x = -Math.PI / 2;
   tmesh.position.y = 0.006;
-  tmesh.renderOrder = 1;
+  tmesh.renderOrder = -1;
   tmesh.name = 'mobile:floorTint';
   c.kit.root.add(tmesh);
 
