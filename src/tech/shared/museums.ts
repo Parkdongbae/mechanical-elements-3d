@@ -29,7 +29,7 @@ export const TECH_MUSEUMS: TechMuseumInfo[] = [
   { key: 'trans', name: '수송과 물류 박물관', blurb: '바퀴와 돛에서 로켓·자율 주행까지', color: 0x2f7d4f, color2: 0xf2f4f2 },
   { key: 'build', name: '건설 박물관', blurb: '움집과 아치에서 긴 다리까지', color: 0xa3a19b, color2: 0xf2c230 },
   { key: 'elec', name: '전기·전자 박물관', blurb: '전기·전자 부품에서 회로 구성까지', color: 0x2f6fd0, color2: 0xe3eefc },
-  { key: 'comm', name: '정보통신·인공지능 박물관', blurb: '봉수와 전신에서 인터넷·위성까지', color: 0xc9a24a, color2: 0xf3e6c4 },
+  { key: 'comm', name: '정보통신·인공지능 박물관', blurb: '봉수와 전신에서 인터넷·위성·인공지능까지', color: 0xc9a24a, color2: 0xf3e6c4 },
   { key: 'robot', name: '기계·로봇 박물관', blurb: '기계요소와 동력 전달에서 로봇과 제어까지', color: 0xc0c6cc, color2: 0x1fb5a8 },
   { key: 'bio', name: '생명기술 박물관', blurb: '의료·생명기술에서 생명 윤리까지', color: 0x5aa84a, color2: 0xf4f7f2 },
   { key: 'fusion', name: '융합 기술 박물관', blurb: '융합 기술 사례에서 지속가능한 발전까지', color: 0x6f8f32, color2: 0xeef3e0 }

@@ -1,13 +1,14 @@
 // 통신기술 박물관 로비(docs/tech-museum-prd.md 3-0, docs/tech-text/comm/lobby.md): 둥근 홀, 가운데 「다이얼 무대 위 나선 연표」 조형물
 // (나선 위 미니어처 열: 봉수대 → 금속 활자 → 완목 신호탑 → 전신기 → 전화기 → 라디오 → 텔레비전 → 컴퓨터 → 통신 위성 → 스마트폰),
-// 둘레 문 6개(관 주제색) + 문 옆 미니어처·문패 옆 작은 판, 북쪽 벽 「같은 소식이 가는 데 걸린 시간」 견줌 벽, 박물관 안내 벽판, 문 안내 벽판,
+// 둘레 문 7개(관 주제색) + 문 옆 미니어처·문패 옆 작은 판, 북쪽 벽 「같은 소식이 가는 데 걸린 시간」 견줌 벽, 박물관 안내 벽판, 문 안내 벽판,
 // 출구, 안내 로봇, 조작법 안내판. 인물상·초상·로고 없음. 주제색: 황동색 + 전신 종이 띠의 크림색.
 // 체험: 나선 앞 「연표 / 발명가 / 사진 출처」 세 탭 창(공용 부품 src/tech/shared/lobbyTabs.ts), 견줌 벽 창, 안내 로봇(관을 고르면 문까지 길).
 //
-// 벽 둘레는 36°씩 10칸: 0 = 출구(남쪽, +z), 1·2·3 = 문 1~3(서쪽), 4 = 박물관 안내 벽판, 5 = 견줌 벽(북쪽), 6 = 문 안내 벽판, 7·8·9 = 문 4~6(동쪽).
+// 벽 둘레는 36°씩 10칸: 0 = 출구(남쪽, +z), 1·2·3 = 문 1~3(서쪽), 4 = 박물관 안내 벽판과 문 안내 벽판(나란히), 5 = 견줌 벽(북쪽), 6·7·8·9 = 문 4~7(동쪽).
 // 문 순서(시간 순서)대로 둘레를 한 바퀴 돈다. 그리기 호출을 줄이려고 가운데 조형물과 문 옆 미니어처는 재질 묶음(Pal)을 함께 쓰고 묶음마다 mergeStatic 한다.
 
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Experience, ExperienceCtx, Hall } from '../../musk/types';
 import type { HallKit } from '../../musk/kit/hallkit';
 import type { Door, DoorSpec } from '../../musk/kit/room';
@@ -26,17 +27,19 @@ import { NOTE, noteEl } from '../shared/note';
 import { COMM_CREAM, COMM_HALLS, COMM_LOBBY_COLOR } from './registry';
 import { COMPARE, DOOR_FRAME, EVENTS, INVENTORS, SPIRAL, TABS_TEXT, TEXT } from './lobbyData';
 import { COMM_PHOTOS } from './photos';
-import { Pal, SPIRAL_MINIS, miniBongsu, miniComputer, miniRadio, miniSatellite, miniTelegraph, miniTelephone } from './minis';
+import { Pal, SPIRAL_MINIS, miniBongsu, miniComputer, miniNeuron, miniRadio, miniSatellite, miniTelegraph, miniTelephone } from './minis';
 
 const R = 16;
 const H = 7.5;
 const EXIT_ANGLE = Math.PI / 2; // +z(남쪽) = 입구/출구
 const SLOT = (Math.PI * 2) / 10;
-/** 문 자리(출구에서 36°씩): 4 = 박물관 안내, 5 = 견줌 벽, 6 = 문 안내 */
-const DOOR_SLOTS = [1, 2, 3, 7, 8, 9];
-const SIGN_ANGLE = EXIT_ANGLE + 4 * SLOT;
+/** 문 자리(출구에서 36°씩): 4 = 박물관 안내와 문 안내(나란히), 5 = 견줌 벽 */
+const DOOR_SLOTS = [1, 2, 3, 6, 7, 8, 9];
+/** 4번 칸에 벽판 두 장(폭 3.2 m)이 나란히 선다: 칸 가운데에서 1.8 m 씩 */
+const BOARD_OFF = 0.1125;
+const SIGN_ANGLE = EXIT_ANGLE + 4 * SLOT - BOARD_OFF;
+const GUIDE_ANGLE = EXIT_ANGLE + 4 * SLOT + BOARD_OFF;
 const WALL_ANGLE = EXIT_ANGLE + 5 * SLOT; // 북쪽
-const GUIDE_ANGLE = EXIT_ANGLE + 6 * SLOT;
 
 // ── 가운데 조형물 치수 ──
 const STAGE_R = 3.7;
@@ -271,7 +274,7 @@ function buildSculpture(bright: boolean): Sculpture {
   stage.receiveShadow = true;
   g.add(stage);
   // 가운데 기둥(짙은 쇠) + 꼭대기·발 황동
-  const colM = darkMetal({ color: 0x2b2620, rough: 0.3 });
+  const colM = bright ? darkMetal({ color: 0x2b2620, rough: 0.3 }) : baseM; // 어두운 전시장에서는 거의 같은 짙은 쇠라 한 재질로 그린다(그리기 호출 줄이기)
   const colBot = STAGE_TOP + 0.04;
   const col = new THREE.Mesh(new THREE.CylinderGeometry(COL_R, COL_R * 1.15, COL_TOP - colBot, 48), colM);
   col.position.y = (COL_TOP + colBot) / 2;
@@ -867,6 +870,23 @@ class GuideExperience implements Experience {
 
 // ───────── 로비 ─────────
 
+/** 모양 하나에 한 가지 색(× mul)을 꼭짓점 색으로 칠한다 */
+function tinted(g: THREE.BufferGeometry, color: number, mul = 1): THREE.BufferGeometry {
+  const c = new THREE.Color(color).multiplyScalar(mul);
+  const n = g.getAttribute('position').count;
+  const a = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) c.toArray(a, i * 3);
+  g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+  return g;
+}
+
+/** tinted 모양들을 하나로 합치고 원래 것은 비운다 */
+function joinTinted(list: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  const out = mergeGeometries(list, false)!;
+  list.forEach((g) => g.dispose());
+  return out;
+}
+
 /** 문 옆 미니어처(관의 기둥 발명품) */
 const DOOR_MINI: Record<string, (c: number, P: Pal) => Mini> = {
   signal: miniBongsu,
@@ -874,7 +894,8 @@ const DOOR_MINI: Record<string, (c: number, P: Pal) => Mini> = {
   phone: miniTelephone,
   radio: miniRadio,
   net: miniComputer,
-  mobile: miniSatellite
+  mobile: miniSatellite,
+  ai: miniNeuron
 };
 
 export class CommLobby implements Hall {
@@ -949,6 +970,10 @@ export class CommLobby implements Hall {
     const P = new Pal();
     const pedM = kit.bright ? new THREE.MeshStandardMaterial({ color: BRIGHT.plinth, roughness: 0.5 }) : darkMetal({ color: 0x1c1710, rough: 0.25 });
     const keep: THREE.Object3D[] = [];
+    // 받침 테두리 빛과 바닥 빛 웅덩이는 관마다 색만 다르다: 꼭짓점 색으로 한 메시씩만 그린다
+    const rims: THREE.BufferGeometry[] = [];
+    const pools: THREE.BufferGeometry[] = [];
+    const cones: THREE.BufferGeometry[] = [];
     COMM_HALLS.forEach((h, i) => {
       const a = doorAngle(i) - 0.2;
       const rr = R - 1.25;
@@ -959,15 +984,10 @@ export class CommLobby implements Hall {
       base.position.y = 0.425;
       base.castShadow = base.receiveShadow = true;
       ped.add(base);
-      const glowM = emissive(h.color, 4);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.012, 6, 64), glowM);
-      rim.rotation.x = Math.PI / 2;
-      rim.position.y = 0.845;
-      ped.add(rim);
-      const foot = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.012, 6, 64), glowM);
-      foot.rotation.x = Math.PI / 2;
-      foot.position.y = 0.04;
-      ped.add(foot);
+      rims.push(
+        tinted(new THREE.TorusGeometry(0.62, 0.012, 6, 64).rotateX(Math.PI / 2).translate(x, 0.845, z), h.color, 4),
+        tinted(new THREE.TorusGeometry(0.6, 0.012, 6, 64).rotateX(Math.PI / 2).translate(x, 0.04, z), h.color, 4)
+      );
       const m = DOOR_MINI[h.id]!(h.color, P);
       const box = new THREE.Box3().setFromObject(m.object);
       const span = Math.max(box.max.x - box.min.x, box.max.z - box.min.z, (box.max.y - box.min.y) * 0.7);
@@ -982,16 +1002,37 @@ export class CommLobby implements Hall {
         if (o.name === 'mini:live') keep.push(o);
       });
       kit.collider.addCircle(x, z, 0.72);
-      const pool = lightPool(1.3, h.color, 0.35);
-      pool.position.set(x, 0.013, z);
-      kit.root.add(pool);
-      if (kit.quality === 'high') kit.spot({ target: [x, 1.2, z], from: [x * 0.86, H - 0.2, z * 0.86], color: 0xfff4e6, intensity: 55, angle: 0.24, cone: true, coneOpacity: 0.07 });
+      pools.push(tinted(new THREE.PlaneGeometry(2.6, 2.6).rotateX(-Math.PI / 2).translate(x, 0.013, z), h.color));
+      if (kit.quality === 'high') kit.spot({ target: [x, 1.2, z], from: [x * 0.86, H - 0.2, z * 0.86], color: 0xfff4e6, intensity: 55, angle: 0.24, cone: false });
+      // 보이는 빛 원뿔(어두운 전시장)은 색과 세기가 모두 같으므로 아래에서 한 메시로 그린다
+      if (kit.quality === 'high' && !kit.bright) {
+        const from = new THREE.Vector3(x * 0.86, H - 0.2, z * 0.86);
+        const dir = new THREE.Vector3(x, 1.2, z).sub(from);
+        const len = dir.length();
+        const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir.normalize());
+        cones.push(new THREE.CylinderGeometry(0.1, Math.tan(0.24) * len * 0.92, len, 40, 1, true).translate(0, -len / 2, 0).applyQuaternion(q).translate(from.x, from.y, from.z));
+      }
       // 문패 옆 작은 판(관 이름 + 한 줄)
       const pa = doorAngle(i) + 0.19;
       kit.panel({ title: h.name, kicker: `${i + 1}관`, body: `${h.blurb}\n${DOOR_FRAME[h.id as keyof typeof DOOR_FRAME]}`, color: h.color, width: 1.5, ratio: 0.62, pos: [Math.cos(pa) * (R - 0.2), Math.sin(pa) * (R - 0.2)], rotY: faceIn(pa), y: 1.75 });
     });
     mergeStatic(dm, keep);
     kit.root.add(dm);
+    kit.root.add(new THREE.Mesh(joinTinted(rims), new THREE.MeshBasicMaterial({ vertexColors: true })));
+    const pool = lightPool(1.3, 0xffffff, 0.35);
+    pool.geometry.dispose();
+    pool.geometry = joinTinted(pools);
+    pool.rotation.x = 0;
+    pool.position.y = 0;
+    (pool.material as THREE.MeshBasicMaterial).vertexColors = true;
+    kit.root.add(pool);
+    if (cones.length) {
+      const cone = lightCone(1, 1, 0xfff4e6, 0.07);
+      cone.geometry.dispose();
+      cone.geometry = joinTinted(cones);
+      cone.layers.set(LAYER_NO_REFLECT);
+      kit.root.add(cone);
+    }
 
     // ── 북쪽 벽: 「같은 소식이 가는 데 걸린 시간」 견줌 벽 ──
     {
@@ -1013,10 +1054,10 @@ export class CommLobby implements Hall {
       }
     }
 
-    // ── 4번 칸: 박물관 안내 벽판 / 6번 칸: 문 안내 벽판 ──
+    // ── 4번 칸: 박물관 안내 벽판과 문 안내 벽판 ──
     for (const [a, spec] of [
-      [SIGN_ANGLE, { title: TEXT.sign.title, body: TEXT.sign.body, kicker: TEXT.sign.kicker, ratio: 0.62 }],
-      [GUIDE_ANGLE, { title: COMM_HALLS.map((h, i) => `${i + 1} ${h.short}`).join(' · '), body: `${TEXT.doors.first}\n${TEXT.doors.back}`, kicker: '문 안내', ratio: 0.5 }]
+      [SIGN_ANGLE, { title: TEXT.sign.title, body: TEXT.sign.body, kicker: TEXT.sign.kicker, ratio: 0.92 }],
+      [GUIDE_ANGLE, { title: '일곱 관으로 가는 문', body: `${COMM_HALLS.map((h, i) => `${i + 1}관 ${h.short}`).join('\n')}\n${TEXT.doors.first}\n${TEXT.doors.back}`, kicker: '문 안내', ratio: 0.92 }]
     ] as [number, { title: string; body: string; kicker: string; ratio: number }][]) {
       const board = panelMesh({ ...spec, color: COMM_LOBBY_COLOR, width: 3.2 });
       board.position.set(Math.cos(a) * (R - 0.22), 2.7, Math.sin(a) * (R - 0.22));
@@ -1029,8 +1070,6 @@ export class CommLobby implements Hall {
     {
       const k = new THREE.Group();
       const board = panelMesh({ title: TEXT.controls.title, body: TEXT.controls.lines.slice(0, 3).concat(TEXT.controls.lines[6]!).join('\n'), kicker: TEXT.controls.kicker, color: COMM_LOBBY_COLOR, width: 2.1, ratio: 0.8 });
-      board.position.y = 1.65;
-      k.add(board);
       const legM = darkMetal();
       for (const sx of [-0.8, 0.8]) {
         const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.9, 0.06), legM);
@@ -1042,7 +1081,12 @@ export class CommLobby implements Hall {
       const rot = 0.95;
       k.position.set(x, 0, z);
       k.rotation.y = rot;
+      mergeStatic(k);
       kit.root.add(k);
+      // 판은 관 바로 아래에 달아 벽 판들과 한 그림판으로 묶인다(mergeKitPanels)
+      board.position.set(x, 1.65, z);
+      board.rotation.y = rot;
+      kit.root.add(board);
       kit.collider.addBox(x, z, 1.1, 0.15, rot);
     }
 
@@ -1089,7 +1133,7 @@ export class CommLobby implements Hall {
     this.dust.burst(90, 0.3);
     this.dust.visible = !kit.bright;
 
-    // 문패 옆 판 여섯을 한 그림판으로(그리기 호출 줄이기)
+    // 문패 옆 판 일곱을 한 그림판으로(그리기 호출 줄이기)
     mergeKitPanels(kit.root, 'lobby:panels');
     kit.spawn(0, R - 4.3, Math.PI);
   }

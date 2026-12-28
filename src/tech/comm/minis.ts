@@ -1,6 +1,6 @@
 // 통신기술 박물관 미니어처(로비 나선 연표·문 옆·준비 중 관 가운데) — docs/tech-text/comm/lobby.md 2절.
 // 나선(아래 → 위): 봉수대 → 금속 활자 → 완목 신호탑 → 전신기 → 전화기 → 라디오 → 텔레비전 → 컴퓨터 → 통신 위성 → 스마트폰.
-// 문 옆(관의 기둥 발명품): 봉수대(신호와 글) · 전신기(전신) · 전화기(전화) · 라디오(전파) · 컴퓨터(컴퓨터·인터넷) · 통신 위성(이동 통신·위성).
+// 문 옆(관의 기둥 발명품): 봉수대(신호와 글) · 전신기(전신) · 전화기(전화) · 라디오(전파) · 컴퓨터(컴퓨터·인터넷) · 통신 위성(이동 통신·위성) · 세 층 신경망(인공지능).
 // 로고·글자·사람 없이 실물의 비례와 구조만 살린 코드 모형(장난감처럼 보이지 않게 나무결·돌·황동·유리 재질). 크기는 로비가 맞춰 줄인다
 // — 미니어처의 크기는 실제와 다르다. 각 모형은 바닥 y = 0 에 서고 앞 = +x.
 // 그리기 호출을 줄이려고 재질을 Pal(재질 묶음, src/lee/minis.ts)에서 이름으로 꺼내 쓴다 — 같은 Pal 을 쓰는 모형을 한 묶음에 두고 mergeStatic 하면
@@ -144,7 +144,7 @@ export function miniType(_color = 0xc9a24a, P = new Pal()): Mini {
   tray.add(mesh(new THREE.BoxGeometry(0.04, 0.06, 0.58), w, -0.43, 0.07, 0));
   g.add(tray);
   const metal = P.get('type-metal', () => new THREE.MeshStandardMaterial({ color: 0x8a7a5e, metalness: 0.85, roughness: 0.38 }));
-  const ink = P.get('type-ink', () => new THREE.MeshStandardMaterial({ color: 0x141210, metalness: 0.3, roughness: 0.35 }));
+  const ink = blackPaint(P);
   // 세로줄로 짠 활자(옛 책은 세로쓰기) — 줄 7개 × 활자 9개
   const s = 0.07;
   for (let c = 0; c < 7; c++)
@@ -183,7 +183,7 @@ export function miniSemaphore(_color = 0xc9a24a, P = new Pal()): Mini {
   // 탑집(가로 0.46, 높이 0.42)
   g.add(mesh(new THREE.BoxGeometry(0.46, 0.42, 0.46), wall, 0, 0.21, 0));
   // 창(앞·옆 작은 어두운 창)
-  const glassM = P.get('window-dark', () => new THREE.MeshStandardMaterial({ color: 0x1c2026, roughness: 0.2, metalness: 0.5 }));
+  const glassM = blackPaint(P);
   g.add(mesh(new THREE.BoxGeometry(0.01, 0.1, 0.07), glassM, 0.232, 0.28, 0.1));
   g.add(mesh(new THREE.BoxGeometry(0.01, 0.1, 0.07), glassM, 0.232, 0.28, -0.1));
   g.add(mesh(new THREE.BoxGeometry(0.01, 0.16, 0.09), w, 0.232, 0.08, 0));
@@ -430,7 +430,7 @@ export function miniTv(_color = 0xe0903a, P = new Pal()): Mini {
   ] as [number, number][])
     g.add(mesh(new THREE.CylinderGeometry(0.015, 0.012, legH, 10), w, x, legH / 2, z));
   // 화면 둘레(검은 테) + 볼록 유리
-  const bezel = P.get('bezel', () => new THREE.MeshStandardMaterial({ color: 0x1e1a15, roughness: 0.5 }));
+  const bezel = blackPaint(P); // 검은 칠과 같은 재질(그리기 호출 줄이기)
   g.add(mesh(rbox(0.02, 0.34, 0.4, 0.04), bezel, D / 2 + 0.005, legH + 0.27, -0.08));
   const screen = P.get('crt', () => new THREE.MeshPhysicalMaterial({ color: 0x2a3330, metalness: 0.1, roughness: 0.15, clearcoat: 1, emissive: 0x0c1412, emissiveIntensity: 0.6 }));
   g.add(mesh(rbox(0.012, 0.28, 0.34, 0.05), screen, D / 2 + 0.014, legH + 0.27, -0.08));
@@ -478,7 +478,7 @@ export function miniSatellite(_color = 0x4f9ad8, P = new Pal()): Mini {
   const frame = P.get('sat-frame', () => new THREE.MeshStandardMaterial({ color: 0xc8ccd2, metalness: 0.9, roughness: 0.3, flatShading: true }));
   g.add(mesh(ball, frame, 0, cy, 0));
   // 면마다 전지판(면 가운데에 조금 작은 판)
-  const tmp = new THREE.IcosahedronGeometry(R, 1).toNonIndexed();
+  const tmp = new THREE.IcosahedronGeometry(R, 1); // 처음부터 색인이 없는 모양이라 toNonIndexed 를 부르지 않는다
   const pos = tmp.getAttribute('position');
   const cell = solarMat(P);
   for (let i = 0; i < pos.count; i += 3) {
@@ -583,7 +583,7 @@ export function miniComputer(_color = 0x3fa877, P = new Pal()): Mini {
     g.add(p);
   }
   // 늘어진 연결선(앞 판넬 사이)
-  const cable = P.get('cable', () => new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.7 }));
+  const cable = P.get('soot', () => new THREE.MeshStandardMaterial({ color: 0x15120f, roughness: 1 })); // 봉수대 그을음과 같은 재질(그리기 호출 줄이기)
   const cables: [THREE.Vector3, THREE.Vector3][] = [
     [new THREE.Vector3(-0.265, 0.3, -0.2), new THREE.Vector3(-0.265, 0.3, 0.05)],
     [new THREE.Vector3(-0.265, 0.25, 0.1), new THREE.Vector3(-0.1, 0.25, 0.33)],
@@ -601,7 +601,7 @@ export function miniComputer(_color = 0x3fa877, P = new Pal()): Mini {
 /** 스마트폰: 둥근 모서리 얇은 판(앞 유리 + 꺼진 듯 어두운 화면, 뒤 카메라 섬), 작은 받침대에 비스듬히 세움. 화면에 글자·그림 없음 */
 export function miniSmartphone(_color = 0x4f9ad8, P = new Pal()): Mini {
   const g = new THREE.Group();
-  const frameM = P.get('phone-frame', () => new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 0.95, roughness: 0.25 }));
+  const frameM = steel(P);
   const glassM = P.get('phone-glass', () => {
     const map = canvasTex(128, 256, (gg) => {
       const lg = gg.createLinearGradient(0, 0, 128, 256);
@@ -642,6 +642,34 @@ export function miniSmartphone(_color = 0x4f9ad8, P = new Pal()): Mini {
   back.rotation.z = 0.26;
   g.add(back);
   g.add(mesh(new THREE.BoxGeometry(0.05, 0.04, 0.3), standM, 0.12, 0.05, 0));
+  return { object: g };
+}
+
+// ───────── 인공지능 관 문 옆 ─────────
+
+/** 세 층 신경망: 받침 위에 구슬 세 줄(3·4·2)과 층 사이 이음줄. 구슬마다 황동 기둥이 받친다. 얼굴·글자 없음 */
+export function miniNeuron(color = 0x5b54c8, P = new Pal()): Mini {
+  const g = new THREE.Group();
+  const base = blackPaint(P);
+  const wire = brass(P);
+  const bead = P.get('neuron-bead', () => new THREE.MeshStandardMaterial({ color, metalness: 0.15, roughness: 0.25, emissive: color, emissiveIntensity: 0.25 }));
+  g.add(mesh(rbox(0.5, 0.06, 0.9, 0.02), base, 0, 0.03, 0));
+  // 앞(+x)에서 보면 왼쪽부터 세 줄
+  const layers = [3, 4, 2].map((n, k) => Array.from({ length: n }, (_, i) => new THREE.Vector3(0, 0.5 + (i - (n - 1) / 2) * 0.2, 0.3 - k * 0.3)));
+  for (const l of layers) {
+    const top = l[l.length - 1]!;
+    g.add(mesh(new THREE.CylinderGeometry(0.01, 0.01, top.y, 10), wire, 0, top.y / 2, top.z));
+    for (const p of l) g.add(mesh(new THREE.SphereGeometry(0.062, 24, 16), bead, p.x, p.y, p.z));
+  }
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let k = 0; k < 2; k++)
+    for (const a of layers[k]!)
+      for (const b of layers[k + 1]!) {
+        const d = b.clone().sub(a);
+        const m = mesh(new THREE.CylinderGeometry(0.006, 0.006, d.length(), 6), wire, 0, (a.y + b.y) / 2, (a.z + b.z) / 2);
+        m.quaternion.setFromUnitVectors(up, d.normalize());
+        g.add(m);
+      }
   return { object: g };
 }
 
