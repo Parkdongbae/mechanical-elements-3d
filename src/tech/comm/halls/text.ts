@@ -56,5 +56,13 @@ export const PLACEHOLDER: Record<CommHallId, PlaceholderText> = {
     soon: SOON,
     lobby: LOBBY,
     lobbyKicker: KICKER
+  },
+  ai: {
+    title: '인공지능 관',
+    intro: ['규칙을 받던 기계가 본보기로 배우기까지'],
+    panel: '규칙을 받던 기계가 본보기로 배우기까지',
+    soon: SOON,
+    lobby: LOBBY,
+    lobbyKicker: KICKER
   }
 };

@@ -1,5 +1,5 @@
-// 통신기술 박물관 — 이동 통신·위성관(mobile). 방 52×24×8, 가운데 [0,0]. 컴퓨터·인터넷관 문은 서쪽 벽 가운데, 로비 문은 동쪽 벽 가운데
-// (통신 박물관의 마지막 관 — 나가는 패널은 「처음의 봉수에서 여기까지」).
+// 통신기술 박물관 — 이동 통신·위성관(mobile). 방 52×24×8, 가운데 [0,0]. 컴퓨터·인터넷관 문은 서쪽 벽 가운데, 인공지능 관 문은 동쪽 벽 가운데
+// (다음 관은 일곱째 인공지능 관 — 나가는 패널은 「전하는 기술에서 헤아리는 기술로」).
 // 구역(서 → 동): A 셀과 세대 cell/(x −26~−12) → 「1945」 띠 → B 하늘 위의 중계기 sky/(x −12~10, ★ 정지 궤도)
 //               → 「2000」 띠 → C 하늘에서 길 찾기 nav/(x 10~17, ★ 내 자리 찾기) → 「1997」 띠 → D 가까운 무선과 앞으로 near/(x 17~26).
 // 꼴은 zone.ts, 글은 data.ts, 공통 도우미는 common.ts. 방 꾸밈(천장의 큰 지구 포함)은 room.ts.
@@ -61,7 +61,7 @@ export default function createHall(): Hall {
         tile: 1.5,
         doors: [
           { to: 'net', label: TEXT.doorPrev, kicker: TEXT.doorPrevKicker, wall: 'w', offset: 0, color: 0x3fa877 },
-          { to: 'lobby', label: TEXT.doorLobby, kicker: TEXT.doorLobbyKicker, wall: 'e', offset: 0 }
+          { to: 'ai', label: TEXT.doorNext, kicker: TEXT.doorNextKicker, wall: 'e', offset: 0, color: 0x5b54c8 }
         ]
       });
       const safe = (f: () => Zone, name: string): Zone => {

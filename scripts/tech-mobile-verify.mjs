@@ -466,7 +466,7 @@ S.walk = async () => {
     console.log(`${it.id} (${it.x},${it.z}) 쪽으로 밀기 → 멈춘 자리 ${s2.player.x.toFixed(2)},${s2.player.z.toFixed(2)} near=${s2.near}`);
   }
   console.log('문:', JSON.stringify(st.doors));
-  for (const d of ['net', 'lobby']) {
+  for (const d of ['net', 'ai']) {
     await page.evaluate((x) => window.__museum.goto('door:' + x), d);
     await wait(900);
     const s3 = await page.evaluate(() => window.__museum.state());

@@ -32,7 +32,7 @@ const stores = new Map<string, ProgressStore>();
 export function techProgress(key: TechMuseumKey, halls: () => { id: string; stations: number }[]): ProgressStore {
   let s = stores.get(key);
   if (!s) {
-    // 홈 카드·수첩 합계 = 관 전시대 합계(로비 제외, 통신은 81)
+    // 홈 카드·수첩 합계 = 관 전시대 합계(로비 제외, 통신은 95)
     s = new ProgressStore(`tech-${key}-progress-v1`, halls, { hallsOnly: true });
     stores.set(key, s);
   }
