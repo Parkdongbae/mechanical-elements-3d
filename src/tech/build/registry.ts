@@ -43,7 +43,7 @@ const ROWS: BuildRow[] = [
   // B1-105~107, B1-122, B1-125, B1-159, B1-168
   { id: 'arch', name: '아치와 돔의 관', short: '아치와 돔', color: 0xd08a3a, color2: 0xf8e4cc, blurb: '쐐기 꼴 돌을 둥글게 쌓아 넓게 걸쳐요', force: '아치는 짐을 누르는 힘으로 바꿔 양쪽 받침에 전하고, 받침과 버팀벽은 옆으로 미는 힘을 받쳐요', pillar: '아치(홍예), 로마 콘크리트와 돔', mini: (c) => miniCheomseongdae(c), stations: 14, hall: () => import('./halls/arch') },
   // B2-005, B2-011, B2-048, B2-081, B2-107
-  { id: 'wood', name: '나무 집의 관', short: '나무 집', color: 0x5e8c46, color2: 0xdcebd2, blurb: '나무를 짜 맞추고 줄로 힘을 덜어요', force: '기둥과 보가 지붕의 무게를 받아 주춧돌과 땅으로 내려보내고, 줄 가닥이 많을수록 드는 힘이 줄어요', pillar: '온돌(구들), 거중기', mini: (c) => miniHanokFrame(c), stations: 0, hall: null },
+  { id: 'wood', name: '나무 집의 관', short: '나무 집', color: 0x5e8c46, color2: 0xdcebd2, blurb: '나무를 짜 맞추고 줄로 힘을 덜어요', force: '기둥과 보가 지붕의 무게를 받아 주춧돌과 땅으로 내려보내고, 줄 가닥이 많을수록 드는 힘이 줄어요', pillar: '온돌(구들), 거중기', mini: (c) => miniHanokFrame(c), stations: 14, hall: () => import('./halls/wood') },
   // B2-110, B2-144, B2-160, B2-163, B2-172
   { id: 'steel', name: '철과 콘크리트의 관', short: '철과 콘크리트', color: 0x7d8894, color2: 0xe2e6ea, blurb: '가루를 돌처럼 굳히고 쇠로 당기는 힘을 맡겨요', force: '콘크리트는 누르는 힘을, 철근은 당기는 힘을 나눠 맡고, 철골은 기둥과 보가 건물 무게를 받아요', pillar: '포틀랜드 시멘트와 철근 콘크리트, 엘리베이터 안전 장치와 철골 건물', mini: (c) => miniSteelFrame(c), stations: 14, hall: () => import('./halls/steel') },
   // B3-004, B3-012, B3-015, B3-016, B3-067, B3-078
