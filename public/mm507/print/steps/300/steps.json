@@ -1,0 +1,130 @@
+{
+ "no": 300,
+ "steps": [
+  {
+   "img": "steps/300/step-01.webp",
+   "text": "꼬치를 자르기 표대로 잘라요. 65 mm 11개, 35 mm 1개, 15 mm 3개예요. 자른 끝은 사포로 다듬어요. 면실은 40 cm로 2줄 잘라요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/300/step-02.webp",
+   "text": "받침판을 뒤판 앞면에 대요. 둥근 기둥이 왼쪽에 오게 해요. 65 mm 꼬치 5개를 받침판 구멍을 지나 G1, I1, K1, M1, O1 구멍에 꽂아요. 꼬치 끝이 뒤판 뒷면과 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(두 귀와 실이 넘어가는 둥근 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/300/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "65 mm 꼬치",
+     "n": 5,
+     "len": 65,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/300/step-03.webp",
+   "text": "65 mm 꼬치 5개를 Q8, E12, Q12, G15, O15 구멍에 똑같이 꽂아요. 둥근 기둥에는 35 mm 꼬치 1개를 B10 구멍까지 꽂아요. 받침판의 팔과 두 날개에는 15 mm 꼬치 3개를 D10, E14, S1 구멍까지 꽂아요. 마지막으로 가운데에는 65 mm 꼬치 1개를 K10 구멍에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "65 mm 꼬치",
+     "n": 6,
+     "len": 65,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 3,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/300/step-04.webp",
+   "text": "뒤 바퀴의 통에는 작은 홈이 두 개 있어요. 실 끝에 매듭을 짓고 홈마다 실을 하나씩 끼워요. 한 실은 추의 실이에요. 추의 실 끝을 잡고 앞에서 볼 때 시곗바늘이 도는 반대쪽으로 통에 한 바퀴 감아요. 다른 실은 되감는 실이라 감지 않아요. 통이 앞을 보게 뒤 바퀴를 가운데 꼬치에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 바퀴(실이 감기는 통과 한 몸)",
+     "n": 1,
+     "icon": "steps/300/part-back.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/300/step-05.webp",
+   "text": "추의 실은 통의 위쪽에서 나와 왼쪽 둥근 기둥에 걸치고, 되감는 실은 오른쪽 위로 빼요. 팔레트의 가로축을 두 귀의 홈에 앞에서 밀어 넣어요. 가로축의 평평한 면이 위로, 손잡이가 오른쪽에서 앞을 보게 해요. 거꾸로 들면 홈 속의 턱에 걸려 안 들어가요. 뒤 바퀴의 이에 걸리면 바퀴를 조금 돌려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "팔레트(가로축과 손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/300/part-pallet.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/300/step-06.webp",
+   "text": "앞 바퀴를 가운데 꼬치에 끼우고, 가운데 구멍을 통 앞의 돌기에 맞춰 끝까지 밀어요. 돌기는 한쪽 모서리가 튀어나와 있어서 한 방향으로만 들어가요. 앞에서 보아 뒤 바퀴의 이가 앞 바퀴의 이 사이에 보이면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 바퀴",
+     "n": 1,
+     "icon": "steps/300/part-front.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/300/step-07.webp",
+   "text": "손잡이를 앞으로 곧게 두고, 덮개의 구멍을 꼬치들에 맞춰 끝까지 밀어 끼워요. 두 실이 덮개 양옆의 홈으로 나오게 해요. 덮개가 받침판에 딱 붙고 손잡이가 위아래로 가볍게 움직이면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 덮개",
+     "n": 1,
+     "icon": "steps/300/part-hood.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/300/step-08.webp",
+   "text": "추 통에 100원 동전 11개를 넣어요. 추의 실을 둥근 기둥 왼쪽으로 내리고, 추 통의 두 구멍에 꿰어 묶어요. 추 통의 바닥이 바닥판에서 60 mm쯤 위에 오게 해요. 되감는 실 끝에는 큰 매듭을 지어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추 통",
+     "n": 1,
+     "icon": "steps/300/part-cup.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/300/step-09.webp",
+   "text": "손잡이를 잡고 위아래로 천천히 끝까지 움직여요. 한 번 갔다 올 때마다 바퀴가 이 하나만큼 돌고 추가 7 mm쯤 내려가요. 덮개 왼쪽의 세모가 바늘이에요. 앞 바퀴의 홈은 이 네 개마다 하나씩 있어요. 네 번 갔다 오면 다음 홈이 바늘 앞에 와요. 추가 바닥에 닿으면 손잡이를 계속 움직이면서 오른쪽 실을 살살 당겨 다시 감아요. 손잡이를 세게 치지 않아요. 살창에는 손가락이나 다른 것을 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
