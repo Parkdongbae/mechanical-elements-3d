@@ -46,7 +46,7 @@ export const UI = {
 };
 
 const MUSK: LinkText = { route: '#/musk/spacex', name: '머스크 박물관 「스페이스X 관」' };
-const COMM: LinkText = { route: '#/tech/comm/mobile', name: '통신기술 박물관 「이동 통신·위성관」' };
+const COMM: LinkText = { route: '#/tech/comm/mobile', name: '정보통신·인공지능 박물관 「이동 통신·위성관」' };
 const SKY: LinkText = { route: '#/tech/trans/sky', name: '이 박물관 「하늘의 관」' };
 
 // ═════════════ 관 머리·방 ═════════════
