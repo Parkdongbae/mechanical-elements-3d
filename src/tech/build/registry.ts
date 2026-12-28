@@ -39,7 +39,7 @@ interface BuildRow {
 
 const ROWS: BuildRow[] = [
   // B1-001, B1-006~008, B1-068, B1-071, B1-022
-  { id: 'stone', name: '흙과 돌의 관', short: '흙과 돌', color: 0x9b7b55, color2: 0xeee2d0, blurb: '땅을 파고 흙과 돌을 쌓아 집과 큰 구조물을 지어요', force: '돌은 누르는 힘에는 강하지만 당기는 힘에는 약해서, 돌 보는 짧게 걸치고 기둥을 촘촘히 세워요', pillar: '움집, 큰 돌 쌓기', mini: (c) => miniDolmen(c), stations: 0, hall: null },
+  { id: 'stone', name: '흙과 돌의 관', short: '흙과 돌', color: 0x9b7b55, color2: 0xeee2d0, blurb: '땅을 파고 흙과 돌을 쌓아 집과 큰 구조물을 지어요', force: '돌은 누르는 힘에는 강하지만 당기는 힘에는 약해서, 돌 보는 짧게 걸치고 기둥을 촘촘히 세워요', pillar: '움집, 큰 돌 쌓기', mini: (c) => miniDolmen(c), stations: 14, hall: () => import('./halls/stone') },
   // B1-105~107, B1-122, B1-125, B1-159, B1-168
   { id: 'arch', name: '아치와 돔의 관', short: '아치와 돔', color: 0xd08a3a, color2: 0xf8e4cc, blurb: '쐐기 꼴 돌을 둥글게 쌓아 넓게 걸쳐요', force: '아치는 짐을 누르는 힘으로 바꿔 양쪽 받침에 전하고, 받침과 버팀벽은 옆으로 미는 힘을 받쳐요', pillar: '아치(홍예), 로마 콘크리트와 돔', mini: (c) => miniCheomseongdae(c), stations: 14, hall: () => import('./halls/arch') },
   // B2-005, B2-011, B2-048, B2-081, B2-107
