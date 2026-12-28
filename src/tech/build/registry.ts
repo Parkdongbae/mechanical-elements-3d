@@ -47,7 +47,7 @@ const ROWS: BuildRow[] = [
   // B2-110, B2-144, B2-160, B2-163, B2-172
   { id: 'steel', name: '철과 콘크리트의 관', short: '철과 콘크리트', color: 0x7d8894, color2: 0xe2e6ea, blurb: '가루를 돌처럼 굳히고 쇠로 당기는 힘을 맡겨요', force: '콘크리트는 누르는 힘을, 철근은 당기는 힘을 나눠 맡고, 철골은 기둥과 보가 건물 무게를 받아요', pillar: '포틀랜드 시멘트와 철근 콘크리트, 엘리베이터 안전 장치와 철골 건물', mini: (c) => miniSteelFrame(c), stations: 14, hall: () => import('./halls/steel') },
   // B3-004, B3-012, B3-015, B3-016, B3-067, B3-078
-  { id: 'bridge', name: '다리와 터널의 관', short: '다리와 터널', color: 0x2a9d8f, color2: 0xd2efeb, blurb: '더 멀리 건너고 땅속을 뚫어요', force: '보 다리는 위가 눌리고 아래가 당겨지고, 아치는 누르는 힘으로, 현수교는 케이블이 당기는 힘으로 건너요. 터널은 쇠틀과 터널 벽 조각이 땅을 받쳐요', pillar: '현수교(줄로 매단 다리), 터널', mini: (c) => miniCableStayed(c), stations: 0, hall: null },
+  { id: 'bridge', name: '다리와 터널의 관', short: '다리와 터널', color: 0x2a9d8f, color2: 0xd2efeb, blurb: '더 멀리 건너고 땅속을 뚫어요', force: '보 다리는 위가 눌리고 아래가 당겨지고, 아치는 누르는 힘으로, 현수교는 케이블이 당기는 힘으로 건너요. 터널은 쇠틀과 터널 벽 조각이 땅을 받쳐요', pillar: '현수교(줄로 매단 다리), 터널', mini: (c) => miniCableStayed(c), stations: 14, hall: () => import('./halls/bridge') },
   // B3-123, B3-165, B3-166, B3-172, B3-177
   { id: 'city', name: '도시와 미래 건설의 관', short: '도시와 미래 건설', color: 0x8a6fd0, color2: 0xe6defa, blurb: '물길을 잇고, 흔들려도 무너지지 않게 짓고, 새 방법을 써요', force: '내진은 버티기, 면진은 땅과 건물을 떼어 놓기, 제진은 흔들림을 줄이기예요. 정수와 하수는 더러운 물과 마시는 물이 섞이지 않게 길을 나눠요', pillar: '상하수도, 지진에 견디는 구조', mini: (c) => miniIsolated(c), stations: 0, hall: null }
 ];
