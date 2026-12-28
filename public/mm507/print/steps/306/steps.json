@@ -1,0 +1,102 @@
+{
+ "no": 306,
+ "steps": [
+  {
+   "img": "steps/306/step-01.webp",
+   "text": "꼬치를 잘라요. 35 mm 14개, 30 mm 2개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/306/step-02.webp",
+   "text": "받침을 책상에 놓아요. 벽이 위로 오고 좁은 쪽이 내 몸에서 먼 쪽이에요. 세 다리 바퀴를 아래 구멍에 맞춰 놓아요. 다리에 줄이 새겨진 면이 위예요. 바퀴 구멍의 벌어진 쪽이 받침의 고깔(끝이 좁아지는 돋은 곳)을 덮어야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(벽이 한 몸)",
+     "n": 1,
+     "icon": "steps/306/part-base.webp"
+    },
+    {
+     "kind": "print",
+     "label": "세 다리 바퀴",
+     "n": 1,
+     "icon": "steps/306/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/306/step-03.webp",
+   "text": "S자 판을 바퀴 위로 내려놓아요. 네모 구멍이 받침의 위 구멍에 오게 해요. 구멍 둘레의 돋은 면이 위예요. 다리가 턱에 걸리면 바퀴를 조금 돌려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "S자 판",
+     "n": 1,
+     "icon": "steps/306/part-plate.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/306/step-04.webp",
+   "text": "살창 덮개(작은 창이 줄지어 난 덮개)를 통 두 개가 위로 오게 덮어요. 진자의 네모 굴대를 위쪽 통에 넣어요. 네모의 한 귀가 비스듬히 깎여 있어서 진자가 아래로 늘어질 때만 끝까지 들어가요. 손잡이의 둥근 굴대는 아래쪽 통에 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 덮개(둥근 통 두 개가 한 몸)",
+     "n": 1,
+     "icon": "steps/306/part-cover.webp"
+    },
+    {
+     "kind": "print",
+     "label": "진자(네모 굴대가 한 몸)",
+     "n": 1,
+     "icon": "steps/306/part-pendulum.webp"
+    },
+    {
+     "kind": "print",
+     "label": "손잡이(둥근 굴대가 한 몸)",
+     "n": 1,
+     "icon": "steps/306/part-crank.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/306/step-05.webp",
+   "text": "덮개와 받침을 함께 꼭 쥐고 뒤집어요. 받침 뒤에 가는 홈이 두 개 있어요. 홈마다 30 mm 꼬치를 1개씩 눕혀요. 그다음 굴대 쪽으로 끝까지 밀어 넣어요. 이제 두 굴대가 앞으로 안 빠져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/306/step-06.webp",
+   "text": "묶음을 뒤판에 대요. 35 mm 꼬치 14개를 덮개의 앞에서 꽂아요. 자리는 E1, Q1, C2, S2, B3, T3, B7, T7, C10, S10, H12, N12, I14, M14 구멍이에요. 덮개와 받침과 뒤판을 모두 지나게 해요. 꼬치 끝이 뒤판 뒷면과 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 14,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/306/step-07.webp",
+   "text": "한 손으로 손잡이를 시곗바늘이 도는 쪽으로 천천히 계속 돌려요. 다른 손으로 진자를 좌우로 끝까지 천천히 흔들어요. 다리가 턱에 걸려 있는 동안에는 바퀴가 턱을 따라 조금씩만 움직이고 손잡이는 헛돌아요. 턱이 다리를 놓는 순간 바퀴가 휙 돌아요. 진자를 되돌리다가 걸리면 억지로 밀지 않아요. 가던 쪽으로 조금 더 보내면 풀려요. 진자를 세게 치거나 휘두르지 않아요. 창 속에는 아무것도 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
