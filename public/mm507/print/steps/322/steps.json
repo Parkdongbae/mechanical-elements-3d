@@ -1,0 +1,89 @@
+{
+ "no": 322,
+ "steps": [
+  {
+   "img": "steps/322/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 꼬치 자르기 표대로 15 mm 12개 잘라요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/322/step-02.webp",
+   "text": "뒤판을 바닥판에서 위로 빼서 구멍판 앞면이 위를 보게 평평한 책상에 눕혀요. 바닥판은 쓰지 않아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/322/step-03.webp",
+   "text": "A 의 긴 변 밑의 혀를 B 의 홈에 끼워요. B 의 오른쪽 위 끝에서 넣어 왼쪽 아래로 밀어요. 그림의 A 는 두 번 민 자리에 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "삼각자 B(홈·꼬치 구멍 열둘)",
+     "n": 1,
+     "icon": "steps/322/part-ruler-b.webp"
+    },
+    {
+     "kind": "print",
+     "label": "삼각자 A(손잡이·혀 한 몸)",
+     "n": 1,
+     "icon": "steps/322/part-ruler-a.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/322/step-04.webp",
+   "text": "두 삼각자를 뒤판에 올려놓고 B 의 구멍 열두 개를 뒤판의 J5, K5, L5, L6, M7, O8, P9, R10, S11, T9, T10, T11 구멍에 맞춰요. 15 mm 꼬치 12개를 책상에 닿을 때까지 눌러 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 12,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/322/step-05.webp",
+   "text": "평행선 막대 하나를 A 의 윗변 바로 위에 놓고 핀 둘을 H14, S14 구멍에 꽂아요. 윗변이 막대에 꼭 닿아요. 그림의 A 는 두 번 민 뒤의 자리예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "평행선 막대(핀 둘)",
+     "n": 1,
+     "icon": "steps/322/part-strip.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/322/step-06.webp",
+   "text": "A 의 손잡이를 잡고 B 쪽으로 살짝 누르며 왼쪽 아래로 조금 넉넉히 밀어요. 둘째 막대를 E12, P12 구멍에 꽂고, A 를 도로 밀어 올려 막대에 닿게 해요. 그림의 A 는 두 번 민 뒤의 자리예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "평행선 막대(핀 둘)",
+     "n": 1,
+     "icon": "steps/322/part-strip.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/322/step-07.webp",
+   "text": "한 번 더 밀고 셋째 막대를 B10, M10 구멍에 꽂아 A 를 맞춰요. 세 막대가 모두 평행하고, A 의 윗변이 막대 전체에 빈틈없이 닿는지 봐요. 그림의 A 는 두 번 민 뒤의 자리예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "평행선 막대(핀 둘)",
+     "n": 1,
+     "icon": "steps/322/part-strip.webp"
+    }
+   ]
+  }
+ ]
+}
