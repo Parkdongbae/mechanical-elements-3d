@@ -30,6 +30,7 @@ import { BRIGHT } from '../../musk/kit/theme';
 import { sfx } from '../../musk/kit/audio';
 import { mergeKitPanels } from '../../chung/halls/mergePanels';
 import { ceilingHider } from '../../lee/halls/ceilingHide';
+import { mergeLobbyDoors, mergeLobbyTexts } from '../shared/lobbyMerge';
 import { buildLobbyTabs, type LobbyTabsUI } from '../shared/lobbyTabs';
 import { guideRobot } from '../shared/robot';
 import { noteEl } from '../shared/note';
@@ -2115,7 +2116,7 @@ export class EnergyLobby implements Hall {
       kit.collider.addCircle(px, pz, 0.58);
       const pool = lightPool(1.5, h.color, 0.32);
       pool.position.set(dw.x + ix * 1.0, 0.013, dw.z + o * 1.6);
-      kit.root.add(pool);
+      facade.add(pool);
       const info = energyHallInfo(h.id);
       kit.panel({
         title: h.name,
@@ -2217,10 +2218,12 @@ export class EnergyLobby implements Hall {
         if (tw > slotW - 0.1) tag.scale.setScalar((slotW - 0.1) / tw);
         pics.add(tag);
       });
-      // 액자 테·속 종이는 사진마다 같으니 재질을 나누어 쓰고 한데 합친다(그리기 호출 줄이기). 사진·출처 글은 그대로
+      // 액자 테·속 종이는 사진마다 같으니 재질을 나누어 쓰고 한데 합친다(그리기 호출 줄이기). 꼬리표·출처 글은 그림 한 장으로, 사진은 그대로
       const rims = new THREE.Group();
       kit.root.add(rims);
       pics.updateMatrixWorld(true);
+      // 비율이 표에 없는 사진은 읽은 뒤 출처 글 자리가 바뀌므로 그런 사진이 있으면 합치지 않는다
+      if (shown.every(({ p }) => p.w && p.h)) mergeLobbyTexts(kit, pics.children.map((o) => (o.name.startsWith('photo:') ? o.children[3] : o) as THREE.Mesh));
       const shared: THREE.Material[] = [];
       for (const fr of pics.children.filter((o) => o.name.startsWith('photo:'))) {
         (fr.children.slice(0, 2) as THREE.Mesh[]).forEach((m, k) => {
@@ -2292,6 +2295,7 @@ export class EnergyLobby implements Hall {
     mergeStatic(cards);
     mergeStatic(statics);
     mergeKitPanels(kit.root, 'lobby:panels');
+    mergeLobbyDoors(kit, room.doors, [facade]);
     this.updaters.push(ceilingHider(kit, H));
     kit.spawn(0, D / 2 - 1.6, Math.PI);
     this.update(0, 0);

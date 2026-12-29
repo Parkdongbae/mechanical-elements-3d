@@ -24,6 +24,7 @@ import { BRIGHT } from '../../musk/kit/theme';
 import { sfx } from '../../musk/kit/audio';
 import { mergeKitPanels } from '../../chung/halls/mergePanels';
 import { ceilingHider } from '../../lee/halls/ceilingHide';
+import { mergeLobbyDoors } from '../shared/lobbyMerge';
 import { buildLobbyTabs, type LobbyTabsUI } from '../shared/lobbyTabs';
 import { guideRobot } from '../shared/robot';
 import { NOTE, noteEl } from '../shared/note';
@@ -1255,7 +1256,7 @@ export class ManuLobby implements Hall {
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.012, 6, 56), emissive(h.color, bright ? 2.5 : 4));
       rim.rotation.x = Math.PI / 2;
       rim.position.set(px, 0.85, pz);
-      kit.root.add(rim);
+      facade.add(rim);
       const mm = (DOOR_MINI[h.id] ?? M.miniLathe)(h.color, P);
       mm.object.rotation.y = dw.rotY + Math.PI / 2 + 0.5 * dw.inward;
       mm.object.updateMatrixWorld(true);
@@ -1270,7 +1271,7 @@ export class ManuLobby implements Hall {
       kit.collider.addCircle(px, pz, 0.66);
       const pool = lightPool(1.2, h.color, 0.3);
       pool.position.set(px, 0.013, pz);
-      kit.root.add(pool);
+      facade.add(pool);
       // 문 옆 요약 판(문의 남쪽 벽)
       const info = manuHallInfo(h.id);
       kit.panel({
@@ -1408,6 +1409,7 @@ export class ManuLobby implements Hall {
 
     mergeStatic(statics);
     mergeKitPanels(kit.root, 'lobby:panels');
+    mergeLobbyDoors(kit, room.doors, [facade]);
     this.updaters.push(ceilingHider(kit, H));
     kit.spawn(0, 18.3, Math.PI);
   }
