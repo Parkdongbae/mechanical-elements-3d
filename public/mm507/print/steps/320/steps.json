@@ -1,0 +1,200 @@
+{
+ "no": 320,
+ "steps": [
+  {
+   "img": "steps/320/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 45 mm 13개, 30 mm 2개, 15 mm 2개예요. 자른 끝은 사포로 다듬어요. 면실 59 cm를 잘라요. 47 cm 떨어진 두 곳에 사인펜으로 표시해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/320/step-02.webp",
+   "text": "뒤판의 H13 구멍에 45 mm 꼬치 1개를 뒤쪽 끝이 뒤판 뒷면과 나란해질 때까지 꽂아요. 긴 받침 통을 끼우고, 톱니 도르래를 톱니가 뒤로 가게 끼워요. N13 구멍에도 45 mm 꼬치 1개를 꽂고 짧은 받침 통, 가는 바퀴를 통이 앞으로 가게 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 2,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "긴 받침 통(왼쪽 바퀴 뒤)",
+     "n": 1,
+     "icon": "steps/320/part-sleeve-long.webp"
+    },
+    {
+     "kind": "print",
+     "label": "톱니 도르래(왼쪽 바퀴, 톱니와 한 몸)",
+     "n": 1,
+     "icon": "steps/320/part-ratchet.webp"
+    },
+    {
+     "kind": "print",
+     "label": "짧은 받침 통(오른쪽 바퀴 뒤)",
+     "n": 1,
+     "icon": "steps/320/part-sleeve-short.webp"
+    },
+    {
+     "kind": "print",
+     "label": "가는 바퀴(오른쪽 도르래, 앞 통과 한 몸)",
+     "n": 1,
+     "icon": "steps/320/part-going.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/320/step-03.webp",
+   "text": "L15 구멍에 45 mm 꼬치 1개를 꽂아요. 걸쇠를 통이 뒤로 가게 끼워요. 앞에 4 mm 멈춤 고리와 2 mm 멈춤 고리를 차례로 끼워요. 걸쇠 끝이 왼쪽 톱니 위에 얹혀야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "걸쇠(뒤 통과 한 몸)",
+     "n": 1,
+     "icon": "steps/320/part-click.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/320/step-04.webp",
+   "text": "큰 도르래와 작은 도르래를 도르래 틀의 두 팔 사이에 넣고 15 mm 꼬치 1개씩 꽂아요. 실을 왼쪽 바퀴 위, 왼쪽으로 내려 작은 도르래 밑, 올라가 오른쪽 바퀴 위, 오른쪽으로 내려 큰 도르래 밑, 다시 왼쪽 바퀴 위로 걸쳐요. 두 표시가 만나게 묶어 고리를 만들어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 아래 도르래",
+     "n": 1,
+     "icon": "steps/320/part-pulley-big.webp"
+    },
+    {
+     "kind": "print",
+     "label": "도르래 틀(마개와 두 팔이 한 몸)",
+     "n": 2,
+     "icon": "steps/320/part-fork.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "작은 아래 도르래",
+     "n": 1,
+     "icon": "steps/320/part-pulley-small.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "면실 59 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/320/step-05.webp",
+   "text": "큰 통에는 100원 동전 12개, 작은 통에는 6개를 넣어요. 통마다 도르래 틀의 마개를 넣고, 구멍을 맞춰 30 mm 꼬치 1개씩 옆으로 끝까지 밀어 넣어요. 그때까지 손으로 받쳐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "100원 동전 18개",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "큰 추 통",
+     "n": 1,
+     "icon": "steps/320/part-cup-big.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "작은 추 통",
+     "n": 1,
+     "icon": "steps/320/part-cup-small.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/320/step-06.webp",
+   "text": "앞 틀을 세 축 꼬치 끝에 끼워요. 옆 띠의 네모 기둥들가 뒤판에 닿게 눌러요. 줄이 도르래 홈에 그대로 있는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 틀(가로대와 옆 띠, 네모 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/320/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/320/step-07.webp",
+   "text": "45 mm 꼬치 5개를 앞에서 D15, D14, D9, D4, D3 구멍에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 5,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/320/step-08.webp",
+   "text": "45 mm 꼬치 5개를 R15, R14, R9, R4, R3 구멍에도 똑같이 꽂아요. 틀이 흔들리지 않으면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 5,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/320/step-09.webp",
+   "text": "오른쪽 바퀴의 아래쪽에 손가락을 살짝 대고 천천히 돌게 해요. 큰 추가 내려와요. 이제 다른 손으로 왼쪽 가닥을 잡고 아래로 당겨요. 왼쪽 바퀴는 걸쇠가 딸깍딸깍 넘어가며 돌고 큰 추가 올라가요. 손가락에 닿는 바퀴의 힘은 그대로예요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
