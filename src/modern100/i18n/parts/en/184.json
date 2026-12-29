@@ -1,0 +1,65 @@
+{
+  "n": 184,
+  "text": {
+    "title": "Snake robot",
+    "where": "In narrow gaps · on rough floors",
+    "principle": "Each segment bends with a little delay, sending a wave backward.",
+    "easy": "The eight segments bend one after another, a little at a time. Then the wave runs toward the tail, and while it does, the body crawls forward.",
+    "parts": [
+      "Eight segments",
+      "Links",
+      "Head"
+    ],
+    "aka": "Snake robot · travelling-wave robot",
+    "why": "In narrow gaps or sandy places where wheels cannot roll, it helps to bend the body like a wave and crawl. A snake robot gets anywhere with that method.",
+    "ask": [
+      {
+        "q": "Why does each segment bend late?",
+        "a": "If all the segments bent together, the body would just shake left and right. Only with a little delay does a wave form, and that force carries it forward."
+      },
+      {
+        "q": "Which way does the wave travel?",
+        "a": "From the head toward the tail — in other words, backward. As the wave pushes backward, the body moves forward."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "마디가 차례로 굽혀 파도가 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
+    "마디": "The segments",
+    "다음 마디는 조금 늦게 굽혀요.": "The next segment bends a little later.",
+    "물결": "The wave",
+    "파도가 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
+  },
+  "controls": {
+    "물결": "Wave",
+    "잔잔": "Gentle",
+    "보통": "Normal",
+    "큰 물결": "Big wave"
+  },
+  "tags": {
+    "마디": "Segment",
+    "물결": "Wave",
+    "물결 자리": "Wave position",
+    "뱀 로봇": "Snake robot",
+    "앞으로": "Forward",
+    "이음쇠": "Link"
+  },
+  "notes": {
+    "물결": "Wave",
+    "마디 지연": "Segment delay",
+    "꼭짓점": "Peak",
+    "방향": "Direction"
+  },
+  "phrases": {
+    "칸": "units",
+    "마디": "Segment",
+    "앞으로": "Forward",
+    "마디가 차례로 굽혀 파도가 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
+    "제자리에서 물결만 보여요(실제는 물결을 뒤로 보내 앞으로 기어가요).": "It shows only the wave in place (in real life it sends the wave backward and crawls forward).",
+    "마디를 상자 여덟으로 줄여 그렸어요.": "The segments are simplified into eight boxes.",
+    "바퀴를 생략했어요.": "The wheels are left out.",
+    "다음 마디는 조금 늦게 굽혀요.": "The next segment bends a little later.",
+    "파도가 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "n": 153,
+  "text": {
+    "title": "Ding-dong doorbell",
+    "where": "The doorbell chime on an entryway wall",
+    "principle": "An electromagnet pulls a steel rod to strike the short bar, and when the current stops a spring returns the rod to strike the long bar, making two tones.",
+    "easy": "When you press the button, current flows and the electromagnet pulls the steel rod to the right, striking the short bar. The short bar vibrates fast and makes a high tone (ding). When you let go of the button, the electromagnet loses its pull and the spring pushes the rod to strike the long bar. The long bar vibrates slowly and makes a low tone (dong).",
+    "parts": [
+      "Electromagnet",
+      "Steel rod",
+      "Spring",
+      "Long bar and short bar",
+      "Rubber stands"
+    ],
+    "aka": "Ding-dong chime",
+    "why": "An electromagnet alone can make only one sound. If a spring returns the rod when the current stops so it strikes a different bar, one press of the button makes two tones. Making the bars different lengths also makes the pitches different, turning it into “ding-dong.”",
+    "ask": [
+      {
+        "q": "Why is the short bar the higher note?",
+        "a": "The short bar vibrates faster than the long one. The faster something vibrates, the higher the note."
+      },
+      {
+        "q": "What sound do you hear if you keep holding the button?",
+        "a": "While you hold it, the rod stays pulled and rests on the short bar. Only when you let go does the spring return and strike the long bar."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "단추를 누르고 있으면 쇠막대가 당겨져 짧은 판이 울려요. 떼면 용수철이 되돌려 긴 판을 쳐요.": "While you hold the button, the rod is pulled and the short bar rings. Let go and the spring returns the rod to strike the long bar.",
+    "쇠막대와 자석": "The rod and the magnet",
+    "전자석에 전류가 흐르면 쇠막대가 끌려 오른쪽 망치가 짧은 판을 쳐요.": "When current flows through the electromagnet, the rod is pulled and the right hammer strikes the short bar.",
+    "힘과 전류": "Force and current",
+    "전류가 끊기면 용수철이 쇠막대를 밀어 왼 망치가 긴 판을 쳐요. 붉은 화살은 자기력, 초록은 용수철이에요.": "When the current stops, the spring pushes the rod and the left hammer strikes the long bar. The red arrow is the magnetic force and green is the spring."
+  },
+  "controls": {
+    "단추": "Button",
+    "누르기": "Press",
+    "놓기": "Release"
+  },
+  "tags": {
+    "긴 쇠판": "Long bar",
+    "긴 쇠판(낮은 음)": "Long bar (low note)",
+    "쇠막대": "Steel rod",
+    "용수철": "Spring",
+    "용수철이 되돌리는 힘": "Force returning the rod",
+    "전자석": "Electromagnet",
+    "전자석이 당기는 힘": "Pull of the electromagnet",
+    "짧은 쇠판": "Short bar",
+    "짧은 쇠판(높은 음)": "Short bar (high note)",
+    "짧은 쇠판(딩)": "Short bar (ding)",
+    "초인종 단추": "Doorbell button"
+  },
+  "notes": {
+    "단추": "Button",
+    "막대 위치(왼쪽=0)": "Rod position (left = 0)",
+    "용수철 길이": "Spring length",
+    "지금 울리는 판": "Bar ringing now"
+  },
+  "phrases": {
+    "긴 판(동)": "Long bar (dong)",
+    "단추를 누르면 전자석이 쇠막대를 당겨 짧은 판을 쳐 높은 음이 나요.": "Press the button and the electromagnet pulls the rod to strike the short bar, making a high note.",
+    "실제 챠임의 덮개를 뺐어요. 실제는 덮개 속에 쇠판이 들어 있어요.": "The cover of a real chime is left out. In real products the bars are inside a cover.",
+    "전류 점 대신 단추 불빛으로 켜짐을 보였어요.": "Instead of a current dot, the lit button shows that it is on.",
+    "당김 0.06 과 소리 세기는 보기 좋게 크게 그렸고, 쇠판 울림 진동은 생략했어요.": "The pull of 0.06 and the sound strength are drawn large for easy viewing, and the vibration of the ringing bars is left out.",
+    "짧은 판(딩)": "Short bar (ding)",
+    "전류가 끊기면 전자석이 힘을 잃고, 용수철이 쇠막대를 밀어 긴 판을 쳐요.": "When the current stops, the electromagnet loses its pull and the spring pushes the rod to strike the long bar.",
+    "쇠판은 짧을수록 빨리 진동해 높은 음이 나요. 긴 판은 낮은 음이에요.": "The shorter the bar, the faster it vibrates and the higher the note. The long bar makes a low note."
+  }
+}

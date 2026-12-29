@@ -1,0 +1,60 @@
+{
+  "n": 193,
+  "text": {
+    "title": "Bearings that cut off ground shaking",
+    "where": "Under big buildings · hospitals · data centers",
+    "principle": "Rubber bearings under the building bend sideways and pass on less of the shaking.",
+    "easy": "Under the very bottom of the building there are bearings layered with rubber and steel plates. When the ground shakes, the rubber bends sideways and soaks up the shaking, so the building only sways a little.",
+    "parts": ["Ground plate", "Layered bearing", "Building", "Shake arrows"],
+    "aka": "Seismic isolation bearing · laminated rubber bearing",
+    "why": "In an earthquake a building can shake and fall. If bending bearings sit between the building and the ground, the ground's shaking is not passed on fully, so the building survives.",
+    "ask": [
+      {
+        "q": "Wouldn't rubber alone do?",
+        "a": "Rubber alone cannot hold the building's weight. Thin steel plates are layered in so the bearing carries the weight and only bends sideways."
+      },
+      {
+        "q": "If the bearing bends, won't the building topple?",
+        "a": "Even while bending, the force holding the weight upward stays the same, so the building stands straight, and when the shaking ends the bearing returns to its shape."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "땅이 흔들려도 건물은 조금만 흔들려요.": "Even when the ground shakes, the building sways only a little.",
+    "받침 확대": "Bearing close-up",
+    "고무 층이 옆으로 휘어 흔들림을 먹어요.": "The rubber layers bend sideways and soak up the shaking.",
+    "흔들림 비교": "Shaking compared",
+    "전달되는 흔들림은 1/4이면 충분해요.": "Passing on only one quarter of the shaking is enough."
+  },
+  "controls": {
+    "진동": "Quake",
+    "잔잔": "Calm",
+    "강진": "Strong quake"
+  },
+  "tags": {
+    "건물": "Building",
+    "고무 층": "Rubber layer",
+    "땅판": "Ground plate",
+    "적층 받침": "Layered bearing",
+    "철판": "Steel plate",
+    "흔들림 비교": "Shake comparison"
+  },
+  "notes": {
+    "땅 흔들림": "Ground shake",
+    "건물 흔들림": "Building sway",
+    "흔들림 감쇠": "Shake damping",
+    "단계": "State"
+  },
+  "phrases": {
+    "칸": "units",
+    "진동 중": "Quaking",
+    "땅이 흔들려도 건물은 조금만 흔들려요.": "Even when the ground shakes, the building sways only a little.",
+    "건물 흔들림을 실제보다 크게 그렸어요(실제는 더 조금 흔들려요).": "The building's sway is drawn bigger than in real life (it actually sways even less).",
+    "고무와 철판을 각 4장으로 줄였어요.": "The rubber and steel plates are reduced to four each.",
+    "지진파를 화살표로만 그렸어요.": "The seismic wave is drawn only as arrows.",
+    "멈춤": "Stopped",
+    "고무 층이 옆으로 휘어 흔들림을 먹어요.": "The rubber layers bend sideways and soak up the shaking.",
+    "전달되는 흔들림은 1/4이면 충분해요.": "Passing on only one quarter of the shaking is enough."
+  }
+}

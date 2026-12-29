@@ -118,7 +118,7 @@ applyTheme();
 
 let allCompleteShown = false;
 
-/** 모든 기계의 진행도와 507·요즘 기계 150의 「본 것」 기록을 지우고 현재 화면을 초기 상태로 되돌린다 */
+/** 모든 기계의 진행도와 507·요즘 기계 200의 「본 것」 기록을 지우고 현재 화면을 초기 상태로 되돌린다 */
 function resetAllProgress(): void {
   if (flyTask) {
     sceneMgr.scene.remove(flyTask.model);
@@ -641,7 +641,7 @@ const modes: Record<ModeId, { name: string; mode: AppMode }> = {
   'lab/auto': { name: '자율주행 0~5단계', mode: new AutoDrive() },
   'lab/rocket': { name: '에어로켓 설계·발사', mode: new AirRocket() },
   mm: { name: '507 기계 운동', mode: new Gallery() },
-  md: { name: '요즘 기계 150', mode: new ModernGallery() },
+  md: { name: '요즘 기계 200', mode: new ModernGallery() },
   musk: { name: '일론 머스크 박물관', mode: new Museum(MUSK_DEF) },
   chung: { name: '현대 박물관', mode: new Museum(CHUNG_DEF) },
   lee: { name: '삼성 박물관', mode: new Museum(LEE_DEF) }

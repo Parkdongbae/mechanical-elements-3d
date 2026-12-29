@@ -1,0 +1,72 @@
+{
+  "n": 178,
+  "text": {
+    "title": "Hovercraft",
+    "where": "On rivers and the sea",
+    "principle": "The air the fan blows in is trapped inside the skirt, and it lifts the boat.",
+    "easy": "A fan on the deck pushes air down through a hole in the deck. The air is trapped inside the rubber skirt and floats the boat on the water, leaking out little by little under the skirt. With less water resistance it can run fast.",
+    "parts": [
+      "Fan",
+      "Skirt",
+      "Hull",
+      "Propeller arrow"
+    ],
+    "aka": "Hovercraft",
+    "why": "Boats are slow because of water resistance. Floating on an air cushion cuts the resistance, so it can run fast, and it can cross not only water but sandy beaches too.",
+    "ask": [
+      {
+        "q": "Why is the skirt needed?",
+        "a": "If the air just leaked away, there would not be enough force to float the boat. The skirt traps the air and gathers the pressure."
+      },
+      {
+        "q": "Where else can it go besides water?",
+        "a": "Since it floats above the water, it can cross sandy beaches, ice, and swamps too. That is why it is also used for rescue."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "선풍이 공기를 치마 속에 넣으면 배가 떠요.": "When the fan blows air into the skirt, the boat floats.",
+    "선풍": "The fan",
+    "덕트 날개가 공기를 갑판 구멍으로 밀어 내려요.": "The duct blades push air down through the hole in the deck.",
+    "치마": "The skirt",
+    "치마 밑 틈으로 공기가 새면서 압력이 유지돼요.": "Air leaks out under the skirt, which keeps the pressure steady."
+  },
+  "controls": {
+    "선풍": "Fan",
+    "내려": "Down",
+    "중간": "Middle",
+    "뜸": "Floating"
+  },
+  "tags": {
+    "갇힌 공기": "Trapped air",
+    "구멍": "Hole",
+    "날개": "Blades",
+    "덕트": "Duct",
+    "선체": "Hull",
+    "선풍": "Fan",
+    "치마": "Skirt",
+    "치마 밑": "Under the skirt",
+    "치마 벽": "Skirt wall"
+  },
+  "notes": {
+    "부상": "Lift",
+    "선풍": "Fan",
+    "선체": "Hull",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "units",
+    "뜨는 중": "Rising",
+    "선풍이 공기를 치마 속에 넣으면 배가 떠요.": "When the fan blows air into the skirt, the boat floats.",
+    "공기를 노란 화살표 몇 개로 줄여 그렸어요.": "The air is drawn as just a few yellow arrows.",
+    "치마 주머니를 각진 벽 네 장으로 단순하게 그렸어요.": "The skirt pocket is simplified into four flat cornered walls.",
+    "높이 변화를 실물보다 크게 그렸어요.": "The change in height is drawn larger than in real life.",
+    "뜸": "Floating",
+    "내려오는 중": "Coming down",
+    "선풍 조절 중": "Adjusting the fan",
+    "덕트 날개가 공기를 갑판 구멍으로 밀어 내려요.": "The duct blades push air down through the hole in the deck.",
+    "치마 밑 틈으로 공기가 새면서 압력이 유지돼요.": "Air leaks out under the skirt, which keeps the pressure steady.",
+    "치마 주머니를 각진 벽으로 단순하게 그리고 앞 벽은 숨겨 속을 보여요. 치마 밑은 물에 닿은 채로 그렸어요.": "The skirt pocket is simplified into cornered walls, and the front wall is hidden to show the inside. The bottom of the skirt is drawn touching the water."
+  }
+}

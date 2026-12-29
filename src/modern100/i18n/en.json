@@ -13801,6 +13801,3415 @@
         "닫는 힘은 조금 열릴 때 가장 크고, 사점에서 0 이 돼요. 그 꼭대기보다 세게 들면 풀려요.": "The closing force is biggest when the jaw is slightly open, and becomes 0 at the dead point. If you lift harder than that peak, it releases.",
         "초록 곡선은 용수철이 턱을 닫는 힘, 보라 선은 다리가 턱을 여는 힘, 빨간 점은 지금 턱이 열린 각이에요. 가로는 턱이 열린 각 0~40°(눈금 10°마다), 세로는 돌리는 힘(모멘트)이에요.": "The green curve is the force of the spring closing the jaw, the purple line is the force of the leg opening the jaw, and the red dot is the angle the jaw is open now. Across is the opening angle of the jaw, 0 to 40° (a mark every 10°), and up is the turning force (moment)."
       }
+    },
+    "151": {
+      "text": {
+        "title": "Step-on trash can",
+        "where": "A step-open trash can for the kitchen or entryway",
+        "principle": "The long tail of the pedal lever pushes the push-rod up through a connecting link and opens the lid.",
+        "easy": "When you step on the pedal, the pedal lever turns and its tail end rises. The tail is about 3.6 times farther from the pivot than the toe, so a small step lifts it a lot. When the tail end pushes the connecting link up, the push-rod inside the can holds up the lid support tube and the lid opens. When you take your foot off, the weight of the lid returns every part and the lid closes by itself.",
+        "aka": "Pedal trash can, step-open trash can (step bin)",
+        "why": "Opening the lid by hand means touching the lid with the hands that hold trash. With a pedal, you do not need your hands. Making the pedal tail long means a small step lifts the push-rod a lot, so the lid opens wide.",
+        "parts": [
+          "Pedal lever",
+          "Connecting link",
+          "Push-rod and cross roller",
+          "Lid and support tube",
+          "Hinge pin"
+        ],
+        "ask": [
+          {
+            "q": "Why does the tail end rise a lot even when the toe goes down a little?",
+            "a": "The tail is about 3.6 times farther from the pivot than the toe. Tilting by the same angle, the far end moves more."
+          },
+          {
+            "q": "Why does the lid close by itself when you take your foot off the pedal?",
+            "a": "The weight of the lid presses the push-rod, the connecting link, and the pedal in order and returns them. It closes without a separate spring."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "발판을 밟으면 통 속 밀대가 뚜껑을 밀어 올려요. 발판을 떼면 뚜껑이 저절로 내려와요.": "When you step on the pedal, the push-rod inside the can pushes the lid open. Take your foot off and the lid closes by itself.",
+        "속 보기": "Look inside",
+        "반으로 잘라 본 통: 꼬리 끝이 연결대를 밀면 밀대가 올라가 뚜껑 받이 통을 떠받쳐요.": "The can cut in half: when the tail end pushes the connecting link, the push-rod rises and holds up the lid support tube.",
+        "지레 비": "Lever ratio",
+        "파랑 막대(꼬리)가 주황(발끝)의 약 3.6배예요. 같이 기울어도 꼬리 끝이 3.6배 크게 움직여요.": "The blue bar (tail) is about 3.6 times the orange (toe). Tilting together, the tail end moves 3.6 times farther."
+      },
+      "controls": {
+        "밟기": "Press",
+        "살짝": "Light",
+        "끝까지": "All the way",
+        "놓기": "Release"
+      },
+      "tags": {
+        "경첩 핀": "Hinge pin",
+        "뚜껑": "Lid",
+        "밀대": "Push-rod",
+        "받이 통": "Support tube",
+        "발끝(디딘 곳)": "Toe (foot spot)",
+        "발판": "Pedal",
+        "발판 받침점": "Pedal pivot",
+        "연결대": "Connecting link",
+        "주황: 받침점→발끝": "Orange: pivot→toe",
+        "지레 꼬리": "Lever tail",
+        "지레 꼬리 끝": "Lever tail end",
+        "통 몸통": "Can body",
+        "파랑: 받침점→꼬리 끝": "Blue: pivot→tail end"
+      },
+      "notes": {
+        "밟기": "Press",
+        "발판 각": "Pedal angle",
+        "뚜껑 열림": "Lid opening",
+        "밀대 오름(모형)": "Push-rod lift (model)",
+        "지레 비(꼬리:발끝)": "Lever ratio (tail:toe)"
+      },
+      "phrases": {
+        "발판 지레의 꼬리가 발끝보다 3.6배 멀어서, 조금 밟아도 꼬리 끝이 크게 올라가요.": "The lever tail is 3.6 times farther from the pivot than the toe, so a small step raises the tail end a lot.",
+        "통 아래 연결 부품을 받침 상자에 숨기지 않고 보이게 배치했어요. 실제는 통 아래 상자 속에 들어 있는 제품이 많아요.": "The link parts under the can are placed in the open instead of hidden in a support box. Many real products have them inside a box under the can.",
+        "밀대 끝의 가로 롤러가 받이 통 홈을 미끄러지며 민다. 실제 제품도 밀대 끝이 홈에서 미끄러져요.": "The cross roller on the push-rod end slides along the groove of the support tube and pushes it. In real products the push-rod end also slides in a groove.",
+        "발판 각·뚜껑 각·빠르기는 보기 좋게 크게 그렸어요. 뚜껑이 최대 55.7° 까지 열리는 것도 이 모형의 값이에요.": "The pedal angle, lid angle, and speed are drawn large for easy viewing. The lid opening up to 55.7° is also this model's value.",
+        "연한 살구색 면은 1·2단계에서 통을 앞쪽 반을 잘라 본 잘린 면이에요. 실제 물건에는 없어요.": "The pale peach surface is the cut face of the can, cut open in the “Look inside” and “Lever ratio” steps. Real objects do not have it.",
+        "꼬리 끝이 연결대를 밀면 밀대가 올라가 뚜껑 받이 통을 떠받쳐요. 뚜껑은 뒤 경첩을 축으로 열려요.": "When the tail end pushes the connecting link, the push-rod rises and holds up the lid support tube. The lid opens around the rear hinge.",
+        "받침점에서 먼 쪽이 더 많이 움직이는 지레라서, 발끝 1 내려가면 꼬리 끝은 3.6 올라가요.": "It is a lever where the far side moves more, so when the toe goes down by 1, the tail end rises by 3.6."
+      }
+    },
+    "152": {
+      "text": {
+        "title": "Crescent window lock",
+        "where": "On the middle rail of a sliding window",
+        "principle": "The spiral edge of the crescent handle winds the latch and pulls the inner window frame toward the outer frame to clamp it shut.",
+        "easy": "You slide a sliding window shut and then turn the crescent handle to lock it. The curved edge of the handle plate changes thickness little by little like a spiral. When the handle turns, the edge winds the latch and presses the inner window frame toward the outer frame. Once locked, the latch is blocked by the plate edge, so the window will not open even if you push it.",
+        "aka": "Crescent lock, window cam lock",
+        "why": "Screwing the two frames together needs a tool every time. A crescent handle presses the rail shut with one turn, solving insulation and security at once. Making the edge a spiral means the amount of clamping changes with the turned angle, so you can adjust how hard you press it by hand.",
+        "parts": [
+          "Crescent handle (spiral plate)",
+          "Latch",
+          "Inner window frame",
+          "Outer frame and rail",
+          "Handle post"
+        ],
+        "ask": [
+          {
+            "q": "What happens if the handle edge were a straight plate instead of a curve?",
+            "a": "The window frame would jump suddenly the moment the plate touches the latch. A spiral tightens it slowly."
+          },
+          {
+            "q": "Why won't a locked window open even if you push it hard?",
+            "a": "The latch is blocked by the end edge of the plate, so the frame cannot move any further. You have to turn the handle to move the edge away from the latch."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "안쪽 창틀을 밀어 닫고 초승달 손잡이를 돌리면 두 창틀이 조여요.": "Slide the inner frame shut and turn the crescent handle — the two frames clamp together.",
+        "잠금 장치": "Locking mechanism",
+        "초승달 판의 곡선 모서리가 걸쇠를 감아 안쪽 창틀을 바깥 창틀 쪽으로 끌어당겨요.": "The curved edge of the crescent plate winds the latch and pulls the inner frame toward the outer frame.",
+        "나선 캠": "Spiral cam",
+        "모서리가 나선이라 돌아갈수록 걸쇠를 점점 축 쪽으로 밀어 창틀을 조여요.": "Because the edge is a spiral, the more you turn it, the more it pushes the latch toward the axle and tightens the frame."
+      },
+      "controls": {
+        "잠그기": "Lock",
+        "열기": "Open",
+        "반": "Half",
+        "잠금": "Locked"
+      },
+      "tags": {
+        "걸쇠": "Latch",
+        "나선 모서리": "Spiral edge",
+        "나선 모서리(접촉)": "Spiral edge (contact)",
+        "문지름": "Rail",
+        "바깥 창틀": "Outer frame",
+        "손잡이 돌리는 힘": "Turning force on the handle",
+        "안쪽 창틀": "Inner window frame",
+        "창틀 조이는 힘": "Frame clamping force",
+        "초승달 손잡이": "Crescent handle",
+        "축대": "Handle post"
+      },
+      "notes": {
+        "잠그기": "Lock",
+        "손잡이 각": "Handle angle",
+        "창틀 위치(닫힘=0)": "Frame position (closed = 0)",
+        "캠 당김(모형)": "Cam pull (model)",
+        "두 기둥 사이": "Between the two posts"
+      },
+      "phrases": {
+        "두 창틀이 겹쳐지고 초승달 손잡이가 돌아가면 잠겨요. 손잡이 모서리가 걸쇠를 감는 게 열쇠예요.": "The window locks when the two frames overlap and the crescent handle turns. The key is the handle edge winding the latch.",
+        "유리는 투명 재질을 쓰지 않기 위해 뺐어요.": "The glass is left out to avoid using a transparent material.",
+        "나선 모서리와 걸쇠의 접촉을 반지름 방향으로 단순하게 계산했어요. 당김 0.088 도 실제(≈0.003~0.004)보다 20배 이상 크게 그렸어요.": "The contact between the spiral edge and the latch is calculated simply in the radial direction. The pull of 0.088 is also drawn more than 20 times larger than the real one (≈0.003–0.004).",
+        "손잡이 모양·걸쇠 높이·돌아가는 각도는 제품마다 달라요. 이 모형은 초승달 모양에 160° 돌아가는 것을 골랐어요.": "Handle shape, latch height, and turning angle differ by product. This model uses a crescent shape that turns 160°.",
+        "초승달 판의 곡선 모서리는 나선이라, 돌아간 만큼 걸쇠를 밀어 안쪽 창틀을 끌어당겨요.": "The curved edge of the crescent plate is a spiral, so it pushes the latch by the turned amount and pulls the inner frame.",
+        "잠긴 자세에서는 걸쇠가 판 끝단 모서리에 막혀 창틀을 밀어도 열리지 않아요. 손잡이를 돌려야 모서리가 걸쇠를 놓아 줘요.": "In the locked pose the latch is blocked by the end edge of the plate, so pushing the window will not open it. You have to turn the handle so the edge lets the latch go."
+      }
+    },
+    "153": {
+      "text": {
+        "title": "Ding-dong doorbell",
+        "where": "The doorbell chime on an entryway wall",
+        "principle": "An electromagnet pulls a steel rod to strike the short bar, and when the current stops a spring returns the rod to strike the long bar, making two tones.",
+        "easy": "When you press the button, current flows and the electromagnet pulls the steel rod to the right, striking the short bar. The short bar vibrates fast and makes a high tone (ding). When you let go of the button, the electromagnet loses its pull and the spring pushes the rod to strike the long bar. The long bar vibrates slowly and makes a low tone (dong).",
+        "aka": "Ding-dong chime",
+        "why": "An electromagnet alone can make only one sound. If a spring returns the rod when the current stops so it strikes a different bar, one press of the button makes two tones. Making the bars different lengths also makes the pitches different, turning it into “ding-dong.”",
+        "parts": [
+          "Electromagnet",
+          "Steel rod",
+          "Spring",
+          "Long bar and short bar",
+          "Rubber stands"
+        ],
+        "ask": [
+          {
+            "q": "Why is the short bar the higher note?",
+            "a": "The short bar vibrates faster than the long one. The faster something vibrates, the higher the note."
+          },
+          {
+            "q": "What sound do you hear if you keep holding the button?",
+            "a": "While you hold it, the rod stays pulled and rests on the short bar. Only when you let go does the spring return and strike the long bar."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "단추를 누르고 있으면 쇠막대가 당겨져 짧은 판이 울려요. 떼면 용수철이 되돌려 긴 판을 쳐요.": "While you hold the button, the rod is pulled and the short bar rings. Let go and the spring returns the rod to strike the long bar.",
+        "쇠막대와 자석": "The rod and the magnet",
+        "전자석에 전류가 흐르면 쇠막대가 끌려 오른쪽 망치가 짧은 판을 쳐요.": "When current flows through the electromagnet, the rod is pulled and the right hammer strikes the short bar.",
+        "힘과 전류": "Force and current",
+        "전류가 끊기면 용수철이 쇠막대를 밀어 왼 망치가 긴 판을 쳐요. 붉은 화살은 자기력, 초록은 용수철이에요.": "When the current stops, the spring pushes the rod and the left hammer strikes the long bar. The red arrow is the magnetic force and green is the spring."
+      },
+      "controls": {
+        "단추": "Button",
+        "누르기": "Press",
+        "놓기": "Release"
+      },
+      "tags": {
+        "긴 쇠판": "Long bar",
+        "긴 쇠판(낮은 음)": "Long bar (low note)",
+        "쇠막대": "Steel rod",
+        "용수철": "Spring",
+        "용수철이 되돌리는 힘": "Force returning the rod",
+        "전자석": "Electromagnet",
+        "전자석이 당기는 힘": "Pull of the electromagnet",
+        "짧은 쇠판": "Short bar",
+        "짧은 쇠판(높은 음)": "Short bar (high note)",
+        "짧은 쇠판(딩)": "Short bar (ding)",
+        "초인종 단추": "Doorbell button"
+      },
+      "notes": {
+        "단추": "Button",
+        "막대 위치(왼쪽=0)": "Rod position (left = 0)",
+        "용수철 길이": "Spring length",
+        "지금 울리는 판": "Bar ringing now"
+      },
+      "phrases": {
+        "긴 판(동)": "Long bar (dong)",
+        "단추를 누르면 전자석이 쇠막대를 당겨 짧은 판을 쳐 높은 음이 나요.": "Press the button and the electromagnet pulls the rod to strike the short bar, making a high note.",
+        "실제 챠임의 덮개를 뺐어요. 실제는 덮개 속에 쇠판이 들어 있어요.": "The cover of a real chime is left out. In real products the bars are inside a cover.",
+        "전류 점 대신 단추 불빛으로 켜짐을 보였어요.": "Instead of a current dot, the lit button shows that it is on.",
+        "당김 0.06 과 소리 세기는 보기 좋게 크게 그렸고, 쇠판 울림 진동은 생략했어요.": "The pull of 0.06 and the sound strength are drawn large for easy viewing, and the vibration of the ringing bars is left out.",
+        "짧은 판(딩)": "Short bar (ding)",
+        "전류가 끊기면 전자석이 힘을 잃고, 용수철이 쇠막대를 밀어 긴 판을 쳐요.": "When the current stops, the electromagnet loses its pull and the spring pushes the rod to strike the long bar.",
+        "쇠판은 짧을수록 빨리 진동해 높은 음이 나요. 긴 판은 낮은 음이에요.": "The shorter the bar, the faster it vibrates and the higher the note. The long bar makes a low note."
+      }
+    },
+    "154": {
+      "text": {
+        "title": "Deadbolt of a digital door lock",
+        "where": "Inside the body of a digital door lock on the inside of an entry door",
+        "principle": "The small motor's rotation is reduced 3:1 by gears, and a cam pin on the big gear's face pushes the bolt slot (a Scotch yoke), sending the bolt into the door frame.",
+        "easy": "Press the button and a small motor inside the door turns. The motor's small pinion turns the big gear 3 times slower. A pin set in the big gear's face passes through the vertical slot of the bolt and pushes it out, so the bolt end goes into the frame slot and the door locks. Turning back pulls the bolt in and the door opens.",
+        "aka": "Opening bolt, Scotch yoke, deadbolt",
+        "why": "A motor by itself is fast and weak. Reducing the speed with gears lets the same motor push hard. When the bolt goes into the frame slot, pulling the door cannot open it — the bolt is blocked by the slot.",
+        "parts": [
+          "Small motor",
+          "Pinion",
+          "Big gear (cam pin)",
+          "Bolt (slotted plate)",
+          "Frame latch slot"
+        ],
+        "ask": [
+          {
+            "q": "Why is the pinion smaller than the big gear?",
+            "a": "A small gear driving a big gear makes the big gear turn slowly. In return the torque grows, so the bolt can be pushed hard."
+          },
+          {
+            "q": "Why is the bolt slot vertical?",
+            "a": "The pin also moves up and down as the gear turns. With a vertical slot, the pin passes up and down while pushing the bolt left and right."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "단추를 누르면 모터가 돌아 빗장이 문틀로 들어가 문이 잠겨요.": "Press the button and the motor turns, sending the bolt into the frame to lock the door.",
+        "기어와 핀": "Gear and pin",
+        "핀기어가 큰 기어를 3:1 로 돌리고, 그 면의 핀이 빗장 홈을 통과해요. 판 뒤에서 기어가 돕니다.": "The pinion turns the big gear 3:1, and the pin on its face passes through the bolt slot. The gear turns behind the plate.",
+        "요크와 걸쇠": "Yoke and latch",
+        "핀이 홈 안을 위아래로 지나면서 빗장을 좌우로 밀어요. 잠기면 끝단이 문틀 홈에 들어가요.": "The pin passes up and down in the slot, pushing the bolt left and right. When locked, the end block goes into the frame slot."
+      },
+      "controls": {
+        "잠그기": "Lock",
+        "열기": "Open",
+        "반": "Half",
+        "잠금": "Locked"
+      },
+      "tags": {
+        "걸쇠 홈": "Frame latch slot",
+        "도어락 기구": "Door lock mechanism",
+        "모터": "Motor",
+        "모터 회전 힘": "Motor turning force",
+        "문(단면)": "Door (cutaway)",
+        "문틀": "Door frame",
+        "빗장": "Bolt",
+        "빗장 밀리는 힘": "Force pushing the bolt",
+        "빗장 홈": "Bolt slot",
+        "빗장(홈 판)": "Bolt (slotted plate)",
+        "캠 핀": "Cam pin",
+        "큰 기어(캠)": "Big gear (cam)",
+        "핀기어": "Pinion"
+      },
+      "notes": {
+        "잠그기": "Lock",
+        "큰 기어 각": "Big gear angle",
+        "빗장 나간 거리": "Bolt travel out",
+        "잇수비": "Gear ratio",
+        "끝단-걸쇠 홈": "End block–frame slot"
+      },
+      "phrases": {
+        "3:1(감속)": "3:1 (reduction)",
+        "안 들어감": "Not in",
+        "모터가 돌면 기어가 빗장을 밀어 문틀로 내보내요.": "When the motor turns, the gear pushes the bolt out into the frame.",
+        "도어락 덮개를 뺐어요. 실제는 덮개 속에 기구가 있어요.": "The door lock cover is left out. In real products the mechanism is inside a cover.",
+        "기어 톱니와 회전 속도는 보기 좋게 크게 그렸어요.": "The gear teeth and turning speed are drawn large for easy viewing.",
+        "실제는 기어 둘 이상이 쓰이기도 하고, 빗장 대신 후크(걸쇠)가 달린 제품도 있어요.": "Real products sometimes use more than two gears, and some have a hook instead of a bolt.",
+        "모형의 빗장 판은 캠 핀에 매달려 바닥 위 0.04 로 떠 있어요(끝단 블록 바닥은 바닥에 닿아요).": "In the model the bolt plate hangs on the cam pin and floats 0.04 above the floor (the bottom of the end block touches the floor).",
+        "들어감": "In by",
+        "핀기어가 큰 기어를 3:1 로 돌려 토크를 키워요. 작은 모터로도 빗장을 밀 수 있어요.": "The pinion turns the big gear 3:1 to grow the torque. Even a small motor can push the bolt.",
+        "큰 기어 면의 핀이 빗장 홈 안을 위아래로 지나면서 빗장을 좌우로 밀어요(스카치 요크).": "The pin on the big gear's face passes up and down in the bolt slot, pushing the bolt left and right (a Scotch yoke)."
+      }
+    },
+    "155": {
+      "text": {
+        "title": "Door closer",
+        "where": "Above the doors of offices and shops",
+        "principle": "Opening the door compresses a spring and stores energy; when you let go, the spring extends, pushes the piston, and closes the door. A narrow oil passage slows the speed down.",
+        "easy": "When you open the door, the spring inside the closer is compressed. When you let go, the compressed spring extends, pushes the piston, and closes the door. As the oil passes through a narrow passage it makes resistance, so the door closes slowly.",
+        "aka": "Door closer, automatic door closer",
+        "why": "Closing a door by hand makes a bang, and it is easy to forget it open. A closer uses a spring and oil to close the door softly and automatically, and some have a device that removes the resistance for evacuation in a fire.",
+        "parts": [
+          "Closer body",
+          "Piston",
+          "Spring",
+          "Oil",
+          "Arm"
+        ],
+        "ask": [
+          {
+            "q": "What would you do to make the door stop while open?",
+            "a": "You could hold the spring or block the oil passage completely. Real closers have a separate device for this."
+          },
+          {
+            "q": "What happens if there is no oil?",
+            "a": "The spring would extend freely and the door would slam shut. The oil slows the speed down."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "문을 열면 클로저 안 용수철이 눌려요. 손을 떼면 용수철이 문을 천천히 닫아요.": "When you open the door, the spring inside the closer is compressed. Let go and the spring closes the door slowly.",
+        "클로저 속": "Inside the closer",
+        "피스톤이 오일이 든 칸을 밀면, 오일이 좁은 길을 지느러 천천히 움직여요.": "When the piston pushes the oil-filled chamber, the oil has to pass through a narrow passage, so it moves slowly.",
+        "힘과 저항": "Force and resistance",
+        "초록 화살은 용수철이 미는 힘, 빨강은 오일이 늦추는 저항이에요.": "The green arrow is the force the spring pushes with, and red is the resistance the oil makes."
+      },
+      "controls": {
+        "문 열기": "Open door",
+        "닫기": "Close",
+        "반": "Half",
+        "열기": "Open"
+      },
+      "tags": {
+        "문 여는 손": "Hand opening the door",
+        "문짝": "Door",
+        "문틀": "Door frame",
+        "오일": "Oil",
+        "오일 저항": "Oil resistance",
+        "용수철": "Spring",
+        "용수철이 미는 힘": "Force the spring pushes with",
+        "조절 나사": "Adjusting screw",
+        "클로저": "Closer",
+        "팔": "Arm",
+        "피스톤": "Piston"
+      },
+      "notes": {
+        "문 각": "Door angle",
+        "피스톤 위치": "Piston position",
+        "용수철 길이": "Spring length",
+        "단계": "Step"
+      },
+      "phrases": {
+        "멈춤": "Stopped",
+        "문을 열면 클로저 속 용수철이 눌려 에너지가 저장돼요.": "Opening the door compresses the spring in the closer and stores energy.",
+        "클로저 덮개와 문의 자물쇠를 뺐어요.": "The closer cover and the door lock are left out.",
+        "오일이 좁은 길을 지나는 모습 대신, 오일 기둥이 짧아지는 것과 저항 화살표로 보였어요.": "Instead of showing the oil passing through a narrow path, it is shown by the oil column getting shorter and a resistance arrow.",
+        "당김과 닫히는 시간은 모형 값이에요.": "The pull and the closing time are model values.",
+        "열리는 중": "Opening",
+        "닫히는 중": "Closing",
+        "손을 떼면 용수철이 펴지면서 피스톤을 밀어 문을 닫아요.": "When you let go, the spring extends, pushes the piston, and closes the door.",
+        "오일이 좁은 길을 지날 때 저항이 생겨 문이 천천히 닫혀요.": "The oil meets resistance passing through the narrow passage, so the door closes slowly."
+      }
+    },
+    "156": {
+      "text": {
+        "title": "Salad spinner",
+        "where": "Kitchen · home",
+        "principle": "The big gear on the handle meshes with the small gear and spins the basket 3 times faster than your hand. Spun fast, water is flung from the center straight out through the holes in the basket wall, runs down the outer-bowl wall, and collects on the bottom.",
+        "easy": "Turning the handle makes the big gear mesh with the small gear and spins the basket much faster. Spun fast, water drops are flung from the center and go straight out of the holes. The water that leaves runs down the outer-bowl wall and collects at the bottom, separated from the vegetables.",
+        "aka": "Salad spinner, water remover",
+        "why": "Spinning vegetables dry after washing keeps them fresh longer. Spinning fast sends the water out much better than shaking by hand. The gears turn the force of your hand into fast rotation.",
+        "parts": [
+          "Outer bowl",
+          "Basket",
+          "Big gear",
+          "Small gear",
+          "Handle"
+        ],
+        "ask": [
+          {
+            "q": "If the basket is full of vegetables, will the water still leave well?",
+            "a": "If the holes are clogged, the water cannot leave. In reality you fill it just right, and spin with the axle centered so it does not wobble."
+          },
+          {
+            "q": "Do you have to turn the handle backward to stop it?",
+            "a": "No. Take your hand off and the basket slowly stops on its own. There is no need to turn it backward."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "손잡이를 돌리면 바구니가 3배 빨리 돌아요. 물방울이 옆으로 곧게 날아가요.": "Turn the handle and the basket spins 3 times faster. Water drops fly sideways, straight out.",
+        "기어": "Gears",
+        "큰 기어 30니가 작은 기어 10니를 물면 바구니 축이 손보다 3배 빨라져요.": "When the 30-tooth big gear meshes with the 10-tooth small gear, the basket axle becomes 3 times faster than your hand.",
+        "물": "Water",
+        "빨리 돌 때 물은 중심에서 밀려나 구멍으로 나가고, 외통 벽을 타고 아래로 모여요.": "Spun fast, water is pushed from the center out of the holes and gathers downward along the outer-bowl wall."
+      },
+      "controls": {
+        "돌리기": "Spin",
+        "멈춤": "Stop",
+        "반": "Half",
+        "최고": "Max"
+      },
+      "tags": {
+        "뚜껑 팔": "Lid arm",
+        "모인 물": "Collected water",
+        "물방울": "Water drops",
+        "바구니": "Basket",
+        "바구니 구멍": "Basket holes",
+        "손잡이": "Handle",
+        "외통": "Outer bowl",
+        "작은 기어": "Small gear",
+        "큰 기어": "Big gear"
+      },
+      "notes": {
+        "손잡이 각": "Handle angle",
+        "바구니 빠르기": "Basket speed",
+        "잇수비": "Gear ratio",
+        "물방울": "Water drops",
+        "단계": "Step"
+      },
+      "phrases": {
+        "회전/초": "rev/s",
+        "돌리는 중": "Spinning",
+        "손잡이의 큰 기어가 작은 기어를 물아 바구니를 손보다 3배 빨리 돌려요.": "The big gear on the handle meshes with the small gear and spins the basket 3 times faster than your hand.",
+        "덮개는 테와 축 받이만 남겼어요 — 기어와 물이 보이게요.": "The lid keeps only its rim and axle rest — so the gears and water are visible.",
+        "바구니 구멍을 세로 홈 여섯으로 줄이고 바닥 구멍은 뺐어요.": "The basket holes are reduced to six vertical slots, and the bottom holes are left out.",
+        "구멍-외통 틈을 실물보다 넓게 0.14 로 그렸어요. 물방울은 구멍을 따라 나온 뒤 곧게 날아가요. 연한 파랑은 물이에요.": "The gap between the holes and the outer bowl is drawn wider than in reality, at 0.14. Water drops come out along the holes and then fly straight. The pale blue is water.",
+        "돌리는 법은 손잡이·줄·펌프가 있는데 손잡이를 골랐어요. 손을 떼면 실물은 손잡이가 멈추지만 모형은 기어가 맞물린 채 같이 돌아요. 빠르기는 모형 값이에요.": "Ways to spin it include a handle, a cord, and a pump; the handle was chosen. In a real one the handle stops when you let go, but in the model the meshed gears keep turning together. The speed is a model value.",
+        "최고 속도": "Top speed",
+        "감속": "Slowing down",
+        "멈춤": "Stopped",
+        "빨리 돌면 물은 중심에서 밀려나 벽 구멍으로 곧게 나가요.": "Spun fast, water is pushed from the center and goes straight out of the wall holes.",
+        "나간 물은 외통 벽을 타고 내려와 바닥에 모여요.": "The water that leaves runs down the outer-bowl wall and collects on the bottom."
+      }
+    },
+    "157": {
+      "text": {
+        "title": "Paper hole punch",
+        "where": "Desk · office",
+        "principle": "Pressing the handle turns the lever around the pivot and lowers the round knife to punch a hole in the paper. The knife is close to the pivot, so the force the knife presses with is 1.51 times the hand's. Releasing the handle, the spring lifts the lever.",
+        "easy": "Press the handle down and the lever turns, bringing the round knife down to cut into the paper. The knife is closer to the pivot than the handle, so even a small force reaches it enlarged. Take your hand off and the spring pushes the lever up, and the cut-out paper pieces pile up inside the base-plate hole.",
+        "aka": "Punch, one-hole punch",
+        "why": "You need holes to file documents. Stabbing with a sharp pencil tears the paper, but a round knife pressing on a firm plate cuts it cleanly. Thanks to the lever, the hand's force grows 1.51 times.",
+        "parts": [
+          "Lever",
+          "Round knife",
+          "Base plate",
+          "Spring",
+          "Pivot"
+        ],
+        "ask": [
+          {
+            "q": "What happens if you punch through many sheets stacked?",
+            "a": "If the knife's pressing force is not enough, the paper tears. Real ones punch two or three sheets at a time."
+          },
+          {
+            "q": "Why is it bad if the base-plate hole gets clogged?",
+            "a": "If the cut pieces fill the hole, the knife cannot go down further. You have to empty the pieces under the hole."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "손잡이를 누르면 지레가 돌아 둥근 칼이 내려와 종이에 구멍을 내요.": "Press the handle and the lever turns, bringing the round knife down to punch a hole in the paper.",
+        "지레": "Lever",
+        "손잡이가 받침점에서 칼보다 멀어요. 그래서 칼이 누르는 힘이 손보다 1.51배 커져요.": "The handle is farther from the pivot than the knife. So the force the knife presses with grows 1.51 times the hand's.",
+        "칼과 종이": "Knife and paper",
+        "손을 떼면 용수철이 지레를 밀어 올리고, 따낸 조각은 패 구멍 안에 쌓여요.": "Take your hand off and the spring pushes the lever up, and the cut pieces pile up inside the base-plate hole."
+      },
+      "controls": {
+        "누르기": "Press",
+        "놓기": "Release",
+        "반": "Half",
+        "끝까지": "All the way"
+      },
+      "tags": {
+        "구멍": "Hole",
+        "둥근 칼": "Round knife",
+        "받침 판": "Base plate",
+        "받침점": "Pivot",
+        "손잡이": "Handle",
+        "용수철": "Spring",
+        "종이": "Paper",
+        "종이 조각": "Paper pieces",
+        "지레": "Lever"
+      },
+      "notes": {
+        "손잡이 내려온 거리": "Handle travel down",
+        "칼 내려온 거리": "Knife travel down",
+        "지레 비": "Lever ratio",
+        "용수철 길이": "Spring length",
+        "단계": "Step"
+      },
+      "phrases": {
+        "1.51:1 (칼의 힘)": "1.51:1 (the knife's force)",
+        "누르는 중": "Pressing",
+        "손잡이를 누르면 지레가 받침점 두레 돌아 둥근 칼을 내려요.": "Pressing the handle turns the lever around the pivot and lowers the round knife.",
+        "종이 조각은 이미 뚫려 구멍 안에 있는 것으로 그렸어요.": "The paper pieces are drawn as already punched, inside the hole.",
+        "용수철을 실물보다 굵고 길게 그렸어요. 초록은 용수철이에요.": "The spring is drawn thicker and longer than the real one. Green is the spring.",
+        "종이 두 장만 깔았어요. 한 구멍 뚫개를 골랐어요. 각도와 용수철 길이는 모형 값이에요.": "Only two sheets of paper are laid. A one-hole punch was chosen. The angle and spring length are model values.",
+        "누른 상태": "Pressed",
+        "돌아오는 중": "Returning",
+        "쉼": "Rest",
+        "멈춤": "Stopped",
+        "칼이 받침점에서 가까워서 칼이 누르는 힘은 손의 1.51배예요.": "The knife is close to the pivot, so the force it presses with is 1.51 times the hand's.",
+        "손을 떼면 용수철이 지레를 밀어 올려 처음 자리로 돌아와요.": "Take your hand off and the spring pushes the lever back up to its original place."
+      }
+    },
+    "158": {
+      "text": {
+        "title": "Shoelace dial tightener",
+        "where": "Sneakers · boots",
+        "principle": "Turning the thumb screw winds the lace inside it and shortens it, and the shortened lace pulls the two tightening rails inward, narrowing the width of the shoe opening.",
+        "easy": "Twisting the thumb screw around winds the lace inside it and shortens it. The shortened lace pulls the two tightening rails inward, narrowing the width of the shoe opening. Even when you let go, the screw stays engaged, so it stays tight.",
+        "aka": "Dial closure, BOA-style lace tightening",
+        "why": "Tying the laces with both hands every time is a hassle. Just twisting the dial winds the lace and tightens it. The key to this device is that the screw stays engaged, so it doesn't loosen even when you let go.",
+        "parts": [
+          "Dial (thumb screw)",
+          "Lace",
+          "Tightening rails",
+          "Lace holes",
+          "Body frame"
+        ],
+        "ask": [
+          {
+            "q": "How do you loosen it?",
+            "a": "Lift the dial and the teeth come out of the groove, and the lace loosens all at once. The real dial is a handle you lift and press."
+          },
+          {
+            "q": "Why is the lace split into two?",
+            "a": "The two strands have to pull both rails together so the opening is evenly tightened without warping."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "엄지 나사를 돌리면 끈이 감겨 짧아지고, 신발 입구의 폭이 좁아져요.": "Turning the thumb screw winds the lace, shortening it and narrowing the shoe opening.",
+        "나사": "Screw",
+        "다이얼 옆 구멍으로 끈이 나와요. 돌리면 끈이 다이얼 안에 감겨요.": "The lace comes out through the hole beside the dial. Turning it winds the lace inside the dial.",
+        "폭": "Width",
+        "짧아진 끈이 레일 둘을 안쪽으로 당겨 폭이 좁아져요.": "The shortened lace pulls the two rails inward, narrowing the width."
+      },
+      "controls": {
+        "조이기": "Tighten",
+        "열기": "Open",
+        "반": "Half"
+      },
+      "tags": {
+        "끈": "Lace",
+        "끈 구멍": "Lace hole",
+        "몸통 테": "Body frame rim",
+        "엄지 나사": "Thumb screw",
+        "조임 레일": "Tightening rails",
+        "폭": "Width"
+      },
+      "notes": {
+        "폭": "Width",
+        "나사 각": "Screw angle",
+        "끈 길이": "Lace length",
+        "단계": "Step"
+      },
+      "phrases": {
+        "조여지는 중": "Tightening",
+        "다이얼을 돌리면 끈이 감겨 짧아져요.": "Turning the dial winds the lace and shortens it.",
+        "끈은 두 가닥만 그렸어요 — 실물은 한 줄로 여러 번 엮여요.": "Only two lace strands are drawn — a real one is woven in one line many times.",
+        "라체트 이·홈은 뺐어요 — 조임 유지는 다이얼이 멈추는 것으로 보였어요.": "The ratchet teeth and grooves are left out — the tightening staying is shown as the dial simply stopping.",
+        "다이얼 감김식을 골랐어요(레버·가위식 있음). 끈 감김비는 모형 값이고, 레일 안내 홈도 뺐어요.": "A dial-wind type was chosen (there are lever and scissor types). The lace winding ratio is a model value, and the rail guide grooves are left out too.",
+        "조인 상태": "Tightened",
+        "풀리는 중": "Loosening",
+        "열림": "Open",
+        "멈춤": "Stopped",
+        "짧아진 끈이 레일 둘을 안쪽으로 당겨 폭이 좁아져요.": "The shortened lace pulls the two rails inward, narrowing the width.",
+        "라체트 이가 홈에 걸려 손을 떼어도 조임이 유지돼요(모형에서는 회전 정지로 보였어요).": "The ratchet teeth catch in the groove, so the tightening stays even when you let go (shown in the model as the rotation simply stopping)."
+      }
+    },
+    "159": {
+      "text": {
+        "title": "Squeeze-powered flashlight",
+        "where": "Camping · emergency",
+        "principle": "Squeezing the handle makes the sector gear mesh with the pinion and spin the generator blades 4 times faster. Spun fast, the light brightens; when you let go, it dims slowly on inertia.",
+        "easy": "Squeezing the handle hard makes the big teeth inside mesh with the small teeth and spin the generator blades much faster. Spun fast, the light glows bright; when you let go, the blades keep turning slowly on inertia and the light dims little by little.",
+        "aka": "Hand-squeezed flashlight, dynamo light",
+        "why": "Even when the battery is dead, you can make light with just your hand. Meshing a big gear with a small one trades force for speed, so moving your fingers alone can spin the generator.",
+        "parts": [
+          "Handle",
+          "Sector gear",
+          "Pinion",
+          "Generator blades",
+          "Light"
+        ],
+        "ask": [
+          {
+            "q": "What if you squeeze quickly many times?",
+            "a": "The generator keeps spinning fast, so the light stays bright. Squeeze slowly once and it dims right away."
+          },
+          {
+            "q": "What if there were no gears?",
+            "a": "The generator would turn only as much as your fingers move, so it would be very slow. The light would barely come on."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "손잡이를 쥐면 지레가 돌아 발전기 날개가 빨리 돌고 빛이 밝아져요.": "Squeeze the handle and the lever turns, the generator blades spin fast, and the light brightens.",
+        "기어와 발전기": "Gears and generator",
+        "손잡이의 큰 이가 작은 핀기어를 물어 4배 빨리 돌려요.": "The big teeth on the handle mesh with the small pinion and spin it 4 times faster.",
+        "빛": "Light",
+        "손을 떼면 날개가 관성으로 느리게 돌다 빛도 어두워져요.": "When you let go, the blades keep turning slowly on inertia and the light dims too."
+      },
+      "controls": {
+        "쥐기": "Squeeze",
+        "평상": "Normal",
+        "반": "Half",
+        "끝까지": "All the way"
+      },
+      "tags": {
+        "몸통": "Body",
+        "받침점": "Pivot",
+        "발광부": "Lamp",
+        "발전기": "Generator",
+        "발전기 날개": "Generator blades",
+        "부채꼴 이": "Sector gear",
+        "빛": "Light",
+        "손잡이": "Handle",
+        "핀기어": "Pinion"
+      },
+      "notes": {
+        "빛 세기": "Light strength",
+        "발전기 속도": "Generator speed",
+        "기어 비": "Gear ratio",
+        "단계": "Step"
+      },
+      "phrases": {
+        "회전/초": "rev/s",
+        "쥐는 중": "Squeezing",
+        "손잡이를 쥐면 큰 이가 작은 이를 물어 발전기가 빨리 돌아요.": "Squeeze the handle and the big teeth mesh with the small teeth, spinning the generator fast.",
+        "발전기는 날개 달린 원판 하나로 줄였어요(코일·자석 생략).": "The generator is reduced to one disc with blades (coil and magnets left out).",
+        "부채꼴 이와 핀기어는 앞판·뒤판으로 층을 나눠 물림을 보였어요.": "The sector gear and the pinion are drawn on separate front and back layers to show the meshing.",
+        "복귀 용수철(비틀림)은 받침점 안에 있어 보이지 않아요. 손은 그리지 않았어요.": "The return spring (torsion) is inside the pivot and invisible. The hand is not drawn.",
+        "가장 밝음": "Brightest",
+        "돌아오는 중": "Returning",
+        "어두워지는 중": "Dimming",
+        "평상": "Normal",
+        "멈춤": "Stopped",
+        "빨리 돌면 빛이 밝아지고, 손을 떼면 관성으로 서서히 어두워져요.": "Spun fast the light brightens; when you let go, it dims slowly on inertia.",
+        "레버는 받침점 안의 용수철로 돌아와 다시 쥘 준비를 해요(용수철은 보이지 않아요).": "The lever returns by the spring inside the pivot, getting ready to be squeezed again (the spring is invisible)."
+      }
+    },
+    "160": {
+      "text": {
+        "title": "Adjustable wrench",
+        "where": "Toolbox · repairs",
+        "principle": "Turning the thumb screw makes the screw's teeth mesh with the lower jaw's teeth and push along the groove, so the gap between the jaws widens and narrows. The jaw face opens at 10.7° to lie parallel to the nut's face.",
+        "easy": "Turning the thumb screw makes the screw's teeth mesh with the lower jaw's teeth and slide along the groove. That widens or narrows the gap between the jaws, so one wrench can grip nuts of many sizes. Even when you let go, the jaws stay where they are.",
+        "aka": "Monkey wrench, adjustable wrench",
+        "why": "Nuts come in many sizes. If you can adjust the gap between the jaws, one wrench grips many nuts. The key to the adjustment is turning the screw's rotation into straight-line sliding.",
+        "parts": [
+          "Upper jaw",
+          "Lower jaw",
+          "Thumb screw",
+          "Rack",
+          "Handle"
+        ],
+        "ask": [
+          {
+            "q": "What happens if you turn the screw backward?",
+            "a": "The lower jaw slides the other way and the jaws open. Tightening and loosening are the two directions of the same screw."
+          },
+          {
+            "q": "Couldn't the lower jaw slip out of the groove?",
+            "a": "The rear end of the groove is closed, and the screw's teeth mesh with the jaw's teeth, so it cannot slide out toward the mouth."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "엄지 나사를 돌리면 아래턱이 홈 안을 미끄러져 턱 사이가 벌어지고 좁아져요.": "Turning the thumb screw slides the lower jaw along the groove — the jaws open and close.",
+        "나사": "Screw",
+        "나사의 이가 아래턱의 이를 물어요. 회전이 직선 미끄럼으로 바뀌는 거예요.": "The screw's teeth mesh with the lower jaw's teeth. Rotation turns into straight-line sliding.",
+        "턱과 너트": "Jaws and nut",
+        "턱 안면이 10.7° 비스듬히 벌어져 있어 너트의 엇갈린 면에 평행하게 닿아요.": "The jaw faces open at 10.7° and lie parallel to the nut's alternating faces."
+      },
+      "controls": {
+        "조이기": "Tighten",
+        "벌리기": "Widen",
+        "반": "Half"
+      },
+      "tags": {
+        "너트": "Nut",
+        "손잡이": "Handle",
+        "아래턱": "Lower jaw",
+        "엄지 나사": "Thumb screw",
+        "위턱": "Upper jaw",
+        "턱 사이": "Gap between the jaws",
+        "홈": "Groove"
+      },
+      "notes": {
+        "턱 사이": "Gap between the jaws",
+        "나사 각": "Screw angle",
+        "아래턱 밀린 거리": "Lower jaw travel",
+        "단계": "Step"
+      },
+      "phrases": {
+        "조여지는 중": "Tightening",
+        "엄지 나사의 이가 아래턱의 이를 물어 홈 안을 밀어요.": "The thumb screw's teeth mesh with the lower jaw's teeth and push along the groove.",
+        "너트는 입에 미리 물려 두었어요 — 넣고 빼는 장면은 뺐어요.": "The nut is already gripped in the mouth — the putting-in and taking-out scenes are left out.",
+        "rack 이 6개, 엄지 나사는 톱니 무늬 원판이에요(나사선 생략). 나사는 몸통 위 층에서 돌아요.": "There are 6 rack teeth, and the thumb screw is a disc with a knurled pattern (screw threads left out). The screw turns on the layer above the body.",
+        "턱 안면의 비스듬함(10.7°)은 실물보다 크게 그렸고, 홈 옆벽은 뺐어요. 슬라이드와 나사각은 모형 값이에요.": "The 10.7° slant of the jaw faces is drawn larger than in reality, and the groove's side walls are left out. The slide and screw angle are model values.",
+        "조인 상태": "Tightened",
+        "풀리는 중": "Loosening",
+        "열림": "Open",
+        "멈춤": "Stopped",
+        "회전이 직선 미끄럼으로 바뀌어 턱 사이가 벌어지고 좁아져요.": "Rotation turns into straight sliding, so the gap between the jaws opens and narrows.",
+        "턱 안면이 비스듬히 벌어져 너트 면에 평행하게 닿아 꽉 조여요.": "The jaw faces open at an angle and lie parallel to the nut's faces, gripping it tight."
+      }
+    },
+    "161": {
+      "text": {
+        "title": "Trigger sprayer",
+        "where": "Sprayers for cleaning, the garden, and personal care",
+        "principle": "Squeezing the trigger makes the lever press the piston and push the water in the cylinder out; when you let go, the return spring lifts the piston and the bottle's water is sucked up again.",
+        "easy": "Squeeze the trigger hard and the piston inside moves down, pushing the water out. Then the ball at the outlet hole opens and the water sprays. Take your hand off and the spring lifts the piston, so the inside of the tube falls below air pressure; the ball at the inlet hole opens, and the bottle's water fills up again. The two balls are doors that open only one way, so the water travels in one direction only.",
+        "aka": "Trigger spray, hand sprayer",
+        "why": "To move water you would have to tip the bottle every time. With just a piston pump and two one-way valves, you can spray with a finger while the bottle stands still. The lever presses the piston, so your finger needs less force, and on the way back everything gets ready for the next spray by itself.",
+        "parts": [
+          "Trigger",
+          "Piston",
+          "Return spring",
+          "Two ball valves",
+          "Nozzle"
+        ],
+        "ask": [
+          {
+            "q": "If no water comes out no matter how hard you squeeze the trigger, what is blocked?",
+            "a": "The outlet hole (the nozzle) is most likely blocked. Even if the ball opens, water cannot come out when the front is blocked."
+          },
+          {
+            "q": "What if the inlet ball gets stuck and does not rise?",
+            "a": "Even when the piston rises, the bottle's water cannot come in. On the next press, only air comes out instead of water."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "방아쇠를 쥐면 지레가 피스톤을 눌러 물이 나와요.": "When you squeeze the trigger, the lever presses the piston and water comes out.",
+        "속 보기": "Look inside",
+        "피스톤이 내려갈 때 나가는 구슬이, 올라갈 때 들어가는 구슬이 열려요.": "As the piston goes down, the outlet ball opens; as it rises, the inlet ball opens.",
+        "노즐": "Nozzle",
+        "구슬 둘이 한쪽으로만 열리는 문이라 물은 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes in one direction only."
+      },
+      "controls": {
+        "누름": "Press",
+        "안 누름": "Released",
+        "반": "Half",
+        "끝까지": "All the way"
+      },
+      "tags": {
+        "나가는 구슬": "Outlet ball",
+        "노즐": "Nozzle",
+        "들어가는 구슬": "Inlet ball",
+        "머리": "Head",
+        "물뿌리": "Spray tip",
+        "방아쇠": "Trigger",
+        "병": "Bottle",
+        "복귀 용수철": "Return spring",
+        "실린더": "Cylinder",
+        "피스톤": "Piston"
+      },
+      "notes": {
+        "행정": "Stroke",
+        "지레비": "Lever ratio",
+        "구슬 열림": "Ball opening",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "cells",
+        "0.83(힘 증폭)": "0.83 (force gain)",
+        "누르는 중": "Pressing",
+        "방아쇠를 쥐면 지레가 피스톤을 눌러 실린더 속 물이 밀려 나와요.": "When you squeeze the trigger, the lever presses the piston and the water in the cylinder is pushed out.",
+        "분무는 노즐 앞 좁은 물뿌리로 줄였어요(안개 알갱이 생략).": "The spray is reduced to the narrow spray tip in front of the nozzle (mist droplets left out).",
+        "병 속 물과 빨대는 보이는 구간만 그렸어요.": "The water in the bottle and the dip tube are drawn only over the part that is visible.",
+        "분사되는 물기둥 길이는 노즐을 가늘게 그린 모형 값이에요.": "The length of the sprayed water column is a model value from drawing the nozzle thin.",
+        "분사": "Spraying",
+        "복귀(흡입)": "Return (suction)",
+        "평상": "Idle",
+        "멈춤": "Stopped",
+        "피스톤이 내려갈 때 나가는 구슬이, 올라갈 때 들어가는 구슬이 열려요.": "As the piston goes down, the outlet ball opens; as it rises, the inlet ball opens.",
+        "구슬 둘이 한쪽으로만 열리는 문이라 물은 병 → 실린더 → 노즐 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes only one way: bottle → cylinder → nozzle."
+      }
+    },
+    "162": {
+      "text": {
+        "title": "Cable tie",
+        "where": "Bundling wires and cables",
+        "principle": "The strap's slanted teeth catch on the tongue inside the head and pass only toward the tightening side, so the loop shrinks by as much as you pull and grips the bundle.",
+        "easy": "Pull the tail and the strap passes through the head. The strap's slanted teeth then slide over a small tongue. Pulled the other way, the tongue's flat face blocks the teeth, so it does not come loose. Press the release lever and the tongue steps aside, so it can be undone backward too.",
+        "aka": "Cable bundle tie, zip tie",
+        "why": "Tying wires with string makes tying and untying hard every time. With a catch that passes only one way, just pulling pulls it tight. The tooth's slanted face slides while going in, and its flat face catches, so it holds all the time.",
+        "parts": [
+          "Head",
+          "Strap teeth",
+          "Tongue",
+          "Release lever",
+          "Loop"
+        ],
+        "ask": [
+          {
+            "q": "Why can't you undo a cable tie that has been tightened once?",
+            "a": "The tongue's flat face catches on the tooth's flat face, so it cannot pass backward. You have to cut it off or press the release lever."
+          },
+          {
+            "q": "What if the teeth were rounded like a crescent moon?",
+            "a": "There would be no face to catch on, so it would slide over even when pulled backward. The tooth's flat face is the heart of the lock."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "꼬리를 당기면 띠가 머리를 지나며 루프가 줄어들어요.": "Pull the tail and the strap passes through the head, and the loop shrinks.",
+        "머리 속": "Inside the head",
+        "띠의 이가 혀를 쓸려 넘어가고, 거꾸로는 곧은 면이 막아요.": "The strap's teeth slide over the tongue; backward, the flat face blocks them.",
+        "잠김": "Locked",
+        "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type)."
+      },
+      "controls": {
+        "조이기": "Tighten",
+        "느슨": "Loose",
+        "반": "Half",
+        "꽉": "Tight"
+      },
+      "tags": {
+        "꼬리": "Tail",
+        "루프": "Loop",
+        "머리": "Head",
+        "묶음": "Bundle",
+        "슬롯": "Slot",
+        "이(띠)": "Teeth (strap)",
+        "해제 레버": "Release lever",
+        "혀": "Tongue"
+      },
+      "notes": {
+        "루프 지름": "Loop diameter",
+        "빠진 끝": "Free end",
+        "걸린 이": "Engaged teeth",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "cells",
+        "잇수": "teeth",
+        "조이는 중": "Tightening",
+        "꼬리를 당기면 띠의 이가 혀를 쓸려 넘어가 루프가 줄어들어요.": "Pull the tail and the strap's teeth slide over the tongue, and the loop shrinks.",
+        "루프 줄어든 크기와 이 수는 보기 쉽게 과장했어요. 혀는 옆모습이라 꼬리보다 한 장 앞에 떼어 그렸어요.": "How much the loop shrinks and the number of teeth are exaggerated for easy viewing. The tongue is a side view, so it is drawn one layer in front of the tail.",
+        "묶음은 느슨해도 띠 안에 삼각형으로 붙어 있어요(반복 자세 단순화).": "Even when loose, the bundle stays inside the strap as a triangle (repeated pose simplified).",
+        "재사용형(해제 레버)을 골랐어요 — 일회용은 레버가 없어요.": "The reusable type (with a release lever) is chosen — disposable ones have no lever.",
+        "잡힘": "Caught",
+        "풀리는 중": "Loosening",
+        "평상": "Idle",
+        "풀리는 중(레버)": "Loosening (lever)",
+        "멈춤": "Stopped",
+        "거꾸로 당기면 혀의 곧은 면이 이를 막아 풀리지 않아요.": "Pulled backward, the tongue's flat face blocks the teeth, so it does not come loose.",
+        "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type)."
+      }
+    },
+    "163": {
+      "text": {
+        "title": "Laptop cooling fins",
+        "where": "Inside a thin laptop",
+        "principle": "The chip's heat travels along the heat pipe toward the fins, and the fan's breeze passes between the fins and carries the heat away sideways.",
+        "easy": "The chip inside a laptop gets hot when it works. A metal pipe (the heat pipe) carries the heat toward the fins. Many fins widen the area that cools the heat, and the fan's breeze passes between the fins and blows the hot air out sideways.",
+        "aka": "Heat sink, cooling fan, heat pipe",
+        "why": "The inside of a thin laptop is cramped, so a big fan cannot fit. Gather the heat to one side with a heat pipe and widen the cooling area with many fins, and even a thin body can shed its heat.",
+        "parts": [
+          "Chip",
+          "Heat pipe",
+          "Fins",
+          "Fan",
+          "Breeze"
+        ],
+        "ask": [
+          {
+            "q": "What happens if you replace the fins with one thick plate?",
+            "a": "The surface area shrinks, so the cooling weakens. Stack many thin plates and the air between them carries a lot of heat away."
+          },
+          {
+            "q": "If the fan stops, what gets hot first?",
+            "a": "The fins and the pipe get hot first, then the heat travels back to the chip and the chip gets even hotter."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "칩의 열이 파이프를 따라 날개 쪽으로 옮겨가요.": "The chip's heat travels along the pipe toward the fins.",
+        "속 보기": "Look inside",
+        "빨간 점은 칩의 열이 관을 따라 이동하는 모습이에요.": "The red dots show the chip's heat moving along the pipe.",
+        "팬과 날개": "Fan and fins",
+        "팬 바람이 날개 사이를 지나며 열을 옆으로 내보내요.": "The fan's breeze passes between the fins and carries the heat away sideways."
+      },
+      "controls": {},
+      "tags": {
+        "날개": "Fins",
+        "밑판": "Bottom plate",
+        "바람": "Breeze",
+        "열(점)": "Heat (dots)",
+        "칩": "Chip",
+        "팬": "Fan",
+        "히트파이프": "Heat pipe"
+      },
+      "notes": {
+        "팬": "Fan",
+        "열 점": "Heat dots",
+        "날개": "Fin count",
+        "단계": "Step"
+      },
+      "phrases": {
+        "3.00 회전/초": "3.00 rev/s",
+        "0.25 칸/초": "0.25 cells/s",
+        "7장": "7 fins",
+        "냉각 중": "Cooling",
+        "칩의 열이 파이프를 따라 날개 쪽으로 옮겨가요.": "The chip's heat travels along the pipe toward the fins.",
+        "팬을 정면을 보는 날개로 그렸어요(실물은 옆으로 누운 송풍기).": "The fan is drawn with its blades facing you (a real one is a blower lying on its side).",
+        "관 안의 증발·응축은 생략하고 관 위를 이동하는 점으로 줄였어요.": "The evaporation and condensation inside the pipe are left out and reduced to dots moving along the pipe.",
+        "노트북은 밑판 한 장만 그렸어요.": "The laptop is drawn as a single bottom plate.",
+        "여러 장의 날개가 열을 식히는 면적을 넓혀요.": "The many fins widen the area that cools the heat.",
+        "팬 바람이 날개 사이를 지나며 열을 옆으로 내보내요.": "The fan's breeze passes between the fins and carries the heat away sideways."
+      }
+    },
+    "164": {
+      "text": {
+        "title": "Scissor support under a laptop key",
+        "where": "Under one key of a laptop keyboard",
+        "principle": "An X-shaped support lowers the key straight down without tilting.",
+        "easy": "Press the key and the two X-shaped arms lie down and lower the key straight. The arm ends slide in grooves, so the key does not tilt to one side. Take your finger off and the rubber bump pushes the key back up.",
+        "aka": "Scissor switch, scissor mechanism",
+        "why": "A laptop keyboard is thin, so with a single plate the key would tilt when pressed. When the two X-shaped arms interlock and lie down together, neither side comes down first, so the key lowers level.",
+        "parts": [
+          "Key",
+          "X-support arms",
+          "Turning pin",
+          "Sliding bump",
+          "Rubber bump"
+        ],
+        "ask": [
+          {
+            "q": "What happens if you press only one end of the key?",
+            "a": "The X support lowers both ends together, so it does not tilt to one side. On a real keyboard too, the key lowers level wherever you press it."
+          },
+          {
+            "q": "Why are there two arms?",
+            "a": "With one plate the key would sag to one side. The two arms must lie down in opposite directions and interlock to hold up the whole key."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "글쇠를 누르면 X 받침이 접히며 글쇠가 곧게 내려와요.": "Press the key and the X support folds, and the key comes straight down.",
+        "X 연결": "X linkage",
+        "두 팔이 도는 핀을 중심으로 눕혀지며 글쇠를 내려요.": "The two arms lie down around the turning pin and lower the key.",
+        "홈 미끄럼": "Groove slide",
+        "팔 끝이 홈을 미끄러지기 때문에 글쇠가 기울지 않아요.": "Because the arm ends slide in grooves, the key does not tilt."
+      },
+      "controls": {
+        "글쇠": "Key",
+        "올림": "Up",
+        "반": "Half",
+        "누름": "Press"
+      },
+      "tags": {
+        "X받침": "X support",
+        "고무 돌기": "Rubber bump",
+        "고정 핀": "Fixed pin",
+        "글쇠": "Key",
+        "노트판": "Base plate",
+        "도는 핀": "Turning pin",
+        "미끄럼 돌기": "Sliding bump"
+      },
+      "notes": {
+        "내려온 깊이": "Press depth",
+        "팔 각": "Arm angle",
+        "팔 끝 이동": "Arm end travel",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "cells",
+        "누르는 중": "Pressing",
+        "글쇠를 누르면 X 받침이 접히며 글쇠가 곧게 내려와요.": "Press the key and the X support folds, and the key comes straight down.",
+        "팔 각과 스트로크는 보기 쉽게 크게 그렸어요. 실물은 작동 부분이 글쇠에 덮여 안 보여요.": "The arm angle and the stroke are drawn large for easy viewing. On a real keyboard, the working parts are hidden under the key and cannot be seen.",
+        "고무 돌기가 글쇠를 밀어 올리는 힘이에요.": "The rubber bump is the force that pushes the key back up.",
+        "실물의 널 판과 걸쇠는 뺐어요.": "The real switch's wide plate and catch are left out.",
+        "실물 가위 받침은 프레임 두 겹이 맞물리지만, 모형은 X 한 겹으로 줄였어요.": "A real scissor support has two interlocking frames, but the model is reduced to a single X.",
+        "누른 채": "Held down",
+        "올라오는 중": "Rising",
+        "쉼": "Pausing",
+        "멈춤": "Stopped",
+        "두 팔이 도는 핀을 중심으로 눕혀지며 글쇠를 내려요.": "The two arms lie down around the turning pin and lower the key.",
+        "팔 끝이 홈을 미끄러지기 때문에 글쇠가 기울지 않아요.": "Because the arm ends slide in grooves, the key does not tilt."
+      }
+    },
+    "165": {
+      "text": {
+        "title": "Electromagnet switch",
+        "where": "A small part inside the circuit boards of cars and washing machines",
+        "principle": "An electromagnet made by a small current pulls the iron plate and closes the contacts of a large current.",
+        "easy": "Close the switch and a small current flows through the coil, making it an electromagnet. The electromagnet pulls the iron plate down, and the metal piece on the plate connects the two fixed contacts. Then a large current flows and the bulb lights up. Open the switch and the spring lifts the iron plate, breaking the circuit again.",
+        "aka": "Relay, electromagnetic relay",
+        "why": "Cutting a large current by hand is dangerous. If a magnet made by a small current pulls the iron plate and connects the large current for you, you only have to handle the small switch.",
+        "parts": [
+          "Knife switch",
+          "Electromagnet coil",
+          "Iron plate",
+          "Two fixed contacts",
+          "Return spring",
+          "Bulb"
+        ],
+        "ask": [
+          {
+            "q": "What happens to the bulb when you open the switch?",
+            "a": "The current in the coil stops, the magnet force disappears, and the spring lifts the iron plate so the contacts open. The large current is cut too, and the bulb goes out."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "스위치를 닫으면 코일에 작은 전기가 흘러 전자석이 돼요.": "Close the switch and a small current flows through the coil, making an electromagnet.",
+        "코일": "Coil",
+        "전자석이 쇠판을 끌어내려 접점을 붙여요.": "The electromagnet pulls the iron plate down and closes the contacts.",
+        "접점": "Contacts",
+        "접점이 붙으면 큰 전기가 흘러 전구가 켜져요.": "When the contacts touch, the large current flows and the bulb lights up."
+      },
+      "controls": {
+        "스위치": "Switch",
+        "끄기": "Off",
+        "켜기": "On"
+      },
+      "tags": {
+        "나이프 스위치": "Knife switch",
+        "되돌림 용수철": "Return spring",
+        "쇠판": "Iron plate",
+        "전구": "Bulb",
+        "전자석 코일": "Electromagnet coil",
+        "접점": "Contacts",
+        "큰 전지": "Large battery"
+      },
+      "notes": {
+        "코일 전류": "Coil current",
+        "팔 각": "Arm angle",
+        "접점": "Contacts",
+        "전구": "Bulb",
+        "단계": "Step"
+      },
+      "phrases": {
+        "끊김": "Cut off",
+        "떼짐": "Apart",
+        "꺼짐": "Off",
+        "켜지는 중": "Turning on",
+        "스위치를 닫으면 코일에 작은 전기가 흘러 전자석이 돼요.": "Close the switch and a small current flows through the coil, making an electromagnet.",
+        "파란 점은 코일에 흐르는 작은 전기, 주황 점은 접점을 지나 전구로 가는 큰 전기예요.": "The blue dots are the small current flowing in the coil; the orange dots are the large current that passes the contacts and goes to the bulb.",
+        "실물의 케이스·거짓 접점은 뺐고, 코일 감선과 큰 전기의 돌아가는 전선은 단순하게 생략했어요.": "The real relay's case and dummy contact are left out, and the coil windings and the large current's return wire are simply omitted.",
+        "팔이 내려오는 각과 접점·자석 틈은 보기 쉽게 크게 그렸어요.": "The angle at which the arm comes down and the gaps between the contacts and the magnet are drawn large for easy viewing.",
+        "지나감": "Flowing",
+        "붙음": "Touching",
+        "켜짐": "On",
+        "켜진 채": "Held on",
+        "꺼지는 중": "Turning off",
+        "쉼": "Pausing",
+        "멈춤": "Stopped",
+        "전자석이 쇠판을 끌어내려 접점을 붙여요.": "The electromagnet pulls the iron plate down and closes the contacts.",
+        "접점이 붙으면 큰 전기가 흘러 전구가 켜져요.": "When the contacts touch, the large current flows and the bulb lights up."
+      }
+    },
+    "166": {
+      "text": {
+        "title": "Microphone",
+        "where": "Inside a karaoke microphone",
+        "principle": "A thin plate shaken by the sound moves a coil and makes an electric signal.",
+        "easy": "Speak in front of a microphone and the air ripples. That ripple shakes the thin diaphragm inside the microphone. When the coil attached to the diaphragm moves with it between the magnets, an electric signal appears in the coil. Make this signal bigger and you can send it out to a speaker.",
+        "aka": "Dynamic microphone, diaphragm",
+        "why": "Sound by itself is not electricity. When the diaphragm makes the coil move between the magnets, the sound turns into an electric signal, so it can be sent far away or made louder.",
+        "parts": [
+          "Diaphragm",
+          "Coil",
+          "Magnet",
+          "Guide rail",
+          "Amplifier"
+        ],
+        "ask": [
+          {
+            "q": "What happens to the signal when the sound is quiet?",
+            "a": "The diaphragm moves only a little, so the electric signal in the coil gets smaller too. That is why an amplifier is needed."
+          },
+          {
+            "q": "What if there were no diaphragm?",
+            "a": "There would be nothing to shake the coil, so no signal would appear. Sound is a ripple of air, so you have to catch it and move a plate."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "소리가 진동판을 흔들어요.": "The sound shakes the diaphragm.",
+        "떨림": "Vibration",
+        "진동판에 붙은 코일이 자석 사이에서 움직여요.": "The coil on the diaphragm moves between the magnets.",
+        "신호": "Signal",
+        "움직인 코일에 전기 신호가 생겨 증폭기로 나가요.": "The moving coil makes an electric signal, and the signal goes out to the amplifier."
+      },
+      "controls": {
+        "소리": "Sound",
+        "조용": "Quiet",
+        "보통": "Normal",
+        "크게": "Loud"
+      },
+      "tags": {
+        "N 극": "N pole",
+        "S 극": "S pole",
+        "소리": "Sound",
+        "증폭기": "Amplifier",
+        "진동판": "Diaphragm",
+        "출력 전선": "Output wire",
+        "코일": "Coil"
+      },
+      "notes": {
+        "소리 세기": "Sound level",
+        "떨림": "Vibration",
+        "신호": "Signal",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "cells",
+        "없음": "None",
+        "커지는 중": "Getting louder",
+        "소리가 진동판을 흔들어요.": "The sound shakes the diaphragm.",
+        "파란 세로 막은 소리(공기 압력)이에요.": "The blue vertical bar is the sound (air pressure).",
+        "몸통 앞부분을 잘라 내 속을 보였고, 오른쪽 상자는 마이크 밖의 증폭기예요.": "The front of the body is cut open to show the inside, and the box on the right is the amplifier outside the microphone.",
+        "실물의 떨림은 아주 작고 빠르지만 보기 쉽게 크고 천천히 그렸고, 가장자리가 고정된 진동판이 통째로 레일 사이에서 미끄러지는 것으로 그렸어요.": "A real diaphragm's vibration is very small and fast, but it is drawn large and slow for easy viewing; the diaphragm, fixed at its edge, is shown sliding as a whole between the rails.",
+        "나감": "Going out",
+        "큰 소리": "Loud sound",
+        "작아지는 중": "Getting quieter",
+        "쉼": "Pausing",
+        "소리 조절 중": "Adjusting the sound",
+        "진동판에 붙은 코일이 자석 사이에서 움직여요.": "The coil on the diaphragm moves between the magnets.",
+        "움직인 코일에 전기 신호가 생겨 증폭기로 나가요.": "The moving coil makes an electric signal, and the signal goes out to the amplifier."
+      }
+    },
+    "167": {
+      "text": {
+        "title": "Lens head that reads a disc",
+        "where": "Inside a disc drive",
+        "principle": "A screw shaft moves the head, and the lens rises and falls to focus.",
+        "easy": "On a disc, the data sits on tracks that go round and round. The reading head has to travel between the inside and the outside of the disc. When the motor turns the screw with its tightly packed ridges, the head slides straight to its place; then the lens rises and falls just a tiny bit to focus on the disc's surface.",
+        "aka": "Optical pickup, actuator",
+        "why": "Placing the head precisely and focusing are different movements. A screw is slow but good at moving things precisely, while the lens has to move a tiny amount, so they are made to move separately.",
+        "parts": [
+          "Lead screw",
+          "Moving carriage",
+          "Lens",
+          "Guide rod",
+          "Disc"
+        ],
+        "ask": [
+          {
+            "q": "How far does the head move when the screw turns once?",
+            "a": "It moves by the gap between one screw ridge and the next — that is, one cell at a time. So counting the turns tells you the position exactly."
+          },
+          {
+            "q": "Why doesn't the lens move a lot?",
+            "a": "Focus is set by very small differences in distance. Moving a lot would bump into the disc or pass the focus instead of stopping at it."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "모터가 나사를 돌리면 머리가 옮겨져요.": "When the motor turns the screw, the head is carried along.",
+        "나사": "Screw",
+        "나사가 돌면 이동대가 곧게 미끄러져요.": "When the screw turns, the moving carriage slides straight.",
+        "초점": "Focus",
+        "렌즈가 오르내리며 원판에 초점을 맞춰요.": "The lens rises and falls to focus on the disc."
+      },
+      "controls": {
+        "위치": "Position",
+        "안쪽": "Inner",
+        "가운데": "Middle",
+        "바깥": "Outer"
+      },
+      "tags": {
+        "레이저 불빛": "Laser beam",
+        "렌즈": "Lens",
+        "리드 나사": "Lead screw",
+        "모터": "Motor",
+        "안내 막대": "Guide rod",
+        "원판": "Disc",
+        "이동대": "Moving carriage"
+      },
+      "notes": {
+        "머리 자리": "Head position",
+        "나사 회전": "Screw turns",
+        "초점": "Focus",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "cells",
+        "바퀴": "rev",
+        "옮기는 중": "Moving",
+        "모터가 나사를 돌리면 머리가 옮겨져요.": "When the motor turns the screw, the head is carried along.",
+        "나사 산은 그리지 않고 나사에 박힌 노란 점이 도는 것으로 보였어요.": "The screw ridges are not drawn; instead, a yellow dot set into the screw shows the turning.",
+        "초점 맞춤 때 렌즈가 오르내리는 폭은 크게 그렸고, 렌즈를 움직이는 코일은 그리지 않았어요.": "The range in which the lens rises and falls during focusing is drawn large, and the coil that moves the lens is not drawn.",
+        "원판은 한 장의 판으로 그렸고 도는 것은 그리지 않았어요. 디스크의 레이저는 눈에 안 보이는 빛이라 빨간 줄로 그렸어요.": "The disc is drawn as a single plate, and its spinning is not shown. The disc's laser is a light invisible to the eye, so it is drawn as a red line.",
+        "초점 맞춤": "Focusing",
+        "돌아오는 중": "Returning",
+        "쉼": "Pausing",
+        "나사가 돌면 이동대가 곧게 미끄러져요.": "When the screw turns, the moving carriage slides straight.",
+        "렌즈가 오르내리며 원판에 초점을 맞춰요.": "The lens rises and falls to focus on the disc."
+      }
+    },
+    "168": {
+      "text": {
+        "title": "A scanner's reading bar",
+        "where": "Inside a flatbed scanner",
+        "principle": "A belt drags the bar along and reads line by line to build the picture.",
+        "easy": "Open a scanner's lid and there is one long bar. When the motor turns the pulley, the belt slowly drags this bar along under the paper. The bar's light shines on the paper line by line, and a sensor catches that light. Join the lines it has passed and you get the picture of the whole page.",
+        "aka": "Flatbed scanner, carriage",
+        "why": "A sensor as big as the paper would be very expensive. Move one narrow sensor and read line by line, and the whole page can be read cheaply.",
+        "parts": [
+          "Reading bar",
+          "Belt",
+          "Pulley",
+          "Light",
+          "Paper"
+        ],
+        "ask": [
+          {
+            "q": "What happens to the picture if the bar stops halfway?",
+            "a": "Only the lines up to where it stopped are read, so the picture stays cut off. The next line does not continue."
+          },
+          {
+            "q": "What if the bar passes too fast?",
+            "a": "There is less time to shine on each line, so less light is caught and the picture can come out dark or blurry."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "막대가 지나간 자리가 한 줄씩 읽혀요.": "The places the bar has passed are read line by line.",
+        "벨트": "Belt",
+        "도르래가 돌면 벨트가 막대를 끌어요.": "When the pulley turns, the belt drags the bar.",
+        "읽기": "Reading",
+        "막대의 빛이 종이를 비추고 그 줄이 그림이 돼요.": "The bar's light shines on the paper, and that line becomes the picture."
+      },
+      "controls": {
+        "막대": "Bar",
+        "왼쪽": "Left",
+        "가운데": "Middle",
+        "오른쪽": "Right"
+      },
+      "tags": {
+        "도르래": "Pulley",
+        "모터": "Motor",
+        "벨트": "Belt",
+        "불빛": "Light",
+        "유리판": "Glass plate",
+        "읽는 막대": "Reading bar",
+        "읽힌 그림": "Scanned image",
+        "종이": "Paper"
+      },
+      "notes": {
+        "막대 자리": "Bar position",
+        "읽힌 폭": "Read width",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "cells",
+        "읽는 중": "Reading",
+        "막대가 지나간 자리가 한 줄씩 읽혀요.": "The places the bar has passed are read line by line.",
+        "빛과 읽힌 그림은 보기 쉽게 빨간색으로 그렸어요(실물 빛은 흰색에 가까워요).": "The light and the scanned image are drawn red for easy viewing (a real scanner's light is close to white).",
+        "벨트가 도르래에 감기는 모습은 빼고 윗줄·아랫줄만 그렸어요.": "The belt winding around the pulleys is left out; only the top and bottom runs are drawn.",
+        "유리판은 반투명 대신 옅은 판으로 그렸어요.": "The glass plate is drawn as a pale plate instead of being translucent.",
+        "도르래 앞의 빨간 화살은 도르래가 도는 방향이에요(읽을 때 시계, 돌아올 때 반시계).": "The red arrow in front of the pulley shows the direction the pulley turns (clockwise while reading, counterclockwise on the way back).",
+        "읽힌 그림은 실제로는 눈에 보이지 않지만, 종이 위에 빨간 띠로 그렸어요. 막대가 돌아올 때도 그대로이고 새 바퀴가 시작하면 지워져 다시 읽어요.": "The scanned image is really invisible, but it is drawn as a red strip on the paper. It stays while the bar comes back, and when a new pass starts it is erased and read again.",
+        "쉼": "Pausing",
+        "돌아오는 중": "Returning",
+        "막대 옮기는 중": "Moving the bar",
+        "도르래가 돌면 벨트가 막대를 끌어요.": "When the pulley turns, the belt drags the bar.",
+        "막대의 빛이 종이를 비추고 그 줄이 그림이 돼요.": "The bar's light shines on the paper, and that line becomes the picture."
+      }
+    },
+    "169": {
+      "text": {
+        "title": "Car door latch",
+        "where": "At the inner edge of a car door",
+        "principle": "The claw bites the loop, and the stopper holds the claw.",
+        "easy": "At the edge of a car door a steel loop sticks out. When you close the door, this loop enters the latch. The loop pushes the half-moon claw around, and the claw hugs the loop. Then the stopper catches the claw's teeth, so the door will not open even when you pull it. Pull the inside handle and the stopper steps aside, and the door opens.",
+        "aka": "Door latch, latch",
+        "why": "If the door is just pushed shut, it can rattle open while driving. When the claw bites the loop and the stopper holds it, the door stays closed even when shaken. Locking in two stages means the door catches at least once even when it is not fully closed, which is safe.",
+        "parts": [
+          "Loop",
+          "Claw",
+          "Stopper",
+          "Release lever",
+          "Latch body"
+        ],
+        "ask": [
+          {
+            "q": "What happens if you close the door only gently?",
+            "a": "It only reaches the pre-lock, where the loop is caught on the claw. Close it fully and the stopper engages, making the full lock."
+          },
+          {
+            "q": "Can a locked door be opened from the outside?",
+            "a": "It can be opened if the lock has been released. While locked, it cannot be opened from the outside either."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "문을 닫으면 고리가 갈퀴 입으로 들어가요.": "When the door closes, the loop enters the claw's mouth.",
+        "갈퀴": "Claw",
+        "고리가 갈퀴를 밀어 돌리면 갈퀴가 고리를 삼켜요.": "When the loop pushes the claw around, the claw swallows the loop.",
+        "잠김": "Locked",
+        "멈춤쇠가 갈퀴의 이를 붙잡아 문을 당겨도 안 열려요.": "The stopper catches the claw's teeth, so the door will not open even when pulled."
+      },
+      "controls": {
+        "문": "Door",
+        "열기": "Open",
+        "반": "Half",
+        "닫기": "Close"
+      },
+      "tags": {
+        "갈퀴": "Claw",
+        "갈퀴 이": "Claw teeth",
+        "걸쇠 본체": "Latch body",
+        "고리": "Loop",
+        "멈춤쇠": "Stopper",
+        "문": "Door",
+        "문틀": "Door frame",
+        "해제 레버": "Release lever"
+      },
+      "notes": {
+        "문 각": "Door angle",
+        "갈퀴 각": "Claw angle",
+        "잠김": "Locked",
+        "단계": "Step"
+      },
+      "phrases": {
+        "안 잠김": "Not locked",
+        "닫히는 중": "Closing",
+        "문이 닫히면 고리가 갈퀴 입으로 들어가요.": "When the door closes, the loop enters the claw's mouth.",
+        "잠금 두 단계(예비 −13°, 완전 −35°)는 보기 쉽게 크게 그렸어요.": "The two lock stages (pre-lock −13°, full-lock −35°) are drawn large for easy viewing.",
+        "갈퀴를 본체 테 위에 얹혀 돌게 그렸고(실물은 하우징 안에 파묻힘), 갈퀴·멈춤쇠의 복귀 용수철은 생략했어요(돌아가는 것으로만 보여요).": "The claw is drawn sitting on the rim of the body so it can turn (in a real latch it is buried inside the housing), and the claw's and stopper's return springs are left out (you only see them swing back).",
+        "재사용형 잠금의 해제 레버를 그렸어요 — 일회용은 레버가 없어요.": "The release lever of the reusable lock is drawn — the one-shot type has no lever.",
+        "잠김": "Locked",
+        "풀리는 중": "Unlocking",
+        "열림": "Open",
+        "멈춤": "Stopped",
+        "고리가 갈퀴를 밀어 돌리면 갈퀴가 고리를 삼켜요.": "When the loop pushes the claw around, the claw swallows the loop.",
+        "멈춤쇠가 갈퀴의 이를 붙잡아 문을 당겨도 안 열려요.": "The stopper catches the claw's teeth, so the door will not open even when pulled."
+      }
+    },
+    "170": {
+      "text": {
+        "title": "Fuel injector",
+        "where": "In the intake passage of a car engine",
+        "principle": "Fuel sprays only while the electromagnet holds the needle up.",
+        "easy": "It is a small valve that sends fuel to the engine. Usually the spring presses the needle down and blocks the hole. When current flows, the coil becomes an electromagnet and lifts the needle for a moment. Then the hole opens and fuel squirts out as droplets. When the current stops, the needle comes back down and blocks it again.",
+        "aka": "Injector, fuel injection valve",
+        "why": "An engine needs different amounts of fuel at different times. Opening the hole with an electromagnet for only a very short time sends exactly as much fuel as is needed.",
+        "parts": [
+          "Needle",
+          "Coil",
+          "Spring",
+          "Nozzle",
+          "Fuel pipe"
+        ],
+        "ask": [
+          {
+            "q": "What happens if the electromagnet stays on?",
+            "a": "The hole stays open and too much fuel comes out. The engine gets soaked with fuel and cannot burn properly."
+          },
+          {
+            "q": "What if there were no spring?",
+            "a": "Even without current the needle would not come down, so the hole would stay open."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "전자석이 바늘을 들어 올리는 동안만 연료가 뿜어져요.": "Fuel squirts out only while the electromagnet holds the needle up.",
+        "코일": "Coil",
+        "코일에 전기가 흐르면 아마추어가 들려 용수철이 눌려요.": "When current flows through the coil, the armature rises and compresses the spring.",
+        "분사": "Injection",
+        "바늘이 노즐 구멍을 열면 연료가 물방울로 뿜어져요.": "When the needle opens the nozzle hole, fuel squirts out as droplets."
+      },
+      "controls": {
+        "분사": "Inject",
+        "멈춤": "Stop",
+        "반": "Half"
+      },
+      "tags": {
+        "노즐": "Nozzle",
+        "바늘": "Needle",
+        "분사": "Spray",
+        "연료 관": "Fuel pipe",
+        "용수철": "Spring",
+        "코일": "Coil"
+      },
+      "notes": {
+        "전류": "Current",
+        "바늘 들림": "Needle lift",
+        "분사": "Injection",
+        "단계": "Step"
+      },
+      "phrases": {
+        "멈춤": "Stopped",
+        "켜지는 중": "Turning on",
+        "전자석이 바늘을 들어 올리는 동안만 연료가 뿜어져요.": "Fuel squirts out only while the electromagnet holds the needle up.",
+        "바늘 들림과 물방울 크기는 보기 쉽게 크게 그렸어요(실물 들림은 0.1mm 안팎이에요).": "The needle lift and the droplet size are drawn large for easy viewing (a real lift is about 0.1 mm).",
+        "몸통은 앞면을 잘라 내 속을 보였어요.": "The body is cut open at the front to show the inside.",
+        "분무 부채꼴은 물방울 여섯으로 줄였어요.": "The spray fan is reduced to six droplets.",
+        "코일과 용수철은 굵은 고리·원기둥으로 줄여 그렸어요.": "The coil and the spring are drawn simplified, as a thick ring and a cylinder.",
+        "전류 점이 도는 방향은 실제 감김과 무관한 보기용이에요.": "The direction in which the current dots travel is just for viewing and has nothing to do with the real winding.",
+        "함": "Firing",
+        "분사 중": "Injecting",
+        "꺼지는 중": "Turning off",
+        "쉼": "Pausing",
+        "분사 조절 중": "Adjusting the injection",
+        "코일에 전기가 흐르면 아마추어가 들려 용수철이 눌려요.": "When current flows through the coil, the armature rises and compresses the spring.",
+        "바늘이 노즐 구멍을 열면 연료가 물방울로 뿜어져요.": "When the needle opens the nozzle hole, fuel squirts out as droplets."
+      }
+    },
+    "171": {
+      "text": {
+        "title": "Parking brake lever",
+        "where": "Beside the driver's seat floor",
+        "principle": "Pulling pulls a cable, and ratchet teeth and a pawl hold the lever in place.",
+        "easy": "Pull the lever up and the teeth below catch on the pawl, so the lever stays even after you let go. At the same time the cable pulls and locks the rear-wheel brakes. Press the release button and the pawl moves aside, letting the spring return the lever.",
+        "aka": "Parking brake, hand brake",
+        "why": "A car stopped on a hill can slide because gears alone cannot hold it. Ratchet teeth and a pawl remember how far you pulled, so it is safe.",
+        "parts": [
+          "Lever arm",
+          "Ratchet teeth",
+          "Pawl",
+          "Release button",
+          "Cable"
+        ],
+        "ask": [
+          {
+            "q": "On a steep hill, how far should you pull the lever?",
+            "a": "The steeper the hill, the farther you pull until all the teeth catch. A click at each tooth is the signal that it caught."
+          },
+          {
+            "q": "What happens if you pull without pressing the release button?",
+            "a": "The pawl blocks it, so an already pulled lever only pulls farther. To release it you must press the button."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "손잡이를 당기면 톱니가 걸쇠에 걸려 그 자리에 멈춰요.": "Pull the lever and the teeth catch on the pawl, holding it in place.",
+        "톱니": "Ratchet teeth",
+        "걸쇠가 톱니를 받쳐 손을 떼도 손잡이가 내려오지 않아요.": "The pawl supports the teeth, so the lever does not come down even after you let go.",
+        "케이블": "Cable",
+        "해제 단추를 누르면 걸쇠가 비켜 용수철이 손잡이를 되돌려요.": "Press the release button and the pawl moves aside, letting the spring return the lever."
+      },
+      "controls": {
+        "손잡이": "Lever",
+        "해제": "Release",
+        "안쪽": "Inner",
+        "당김": "Pulled"
+      },
+      "tags": {
+        "걸쇠": "Pawl",
+        "끝 단추": "End button",
+        "모터": "Motor",
+        "손잡이": "Lever",
+        "안내 관": "Guide tube",
+        "케이블": "Cable",
+        "톱니": "Ratchet teeth"
+      },
+      "notes": {
+        "당김 각": "Pull angle",
+        "물림 톱니": "Engaged teeth",
+        "케이블": "Cable",
+        "단계": "Step"
+      },
+      "phrases": {
+        "느슨": "Slack",
+        "당기는 중": "Pulling",
+        "손잡이를 당기면 톱니가 걸쇠에 걸려 그 자리에 멈춰요.": "Pull the lever and the teeth catch on the pawl, holding it in place.",
+        "톱니 4개와 각 11.25°는 보기 쉽게 크게 그렸어요.": "The 4 teeth and the 11.25° angle are drawn large for easy viewing.",
+        "케이블은 두 점을 잇는 굵은 줄 하나로 줄였어요.": "The cable is drawn as one thick line joining two points.",
+        "실물의 해제 연결 장치(로드)는 생략하고 단추가 걸쇠를 직접 드는 것으로 그렸어요.": "The real release linkage (rod) is omitted; the button lifts the pawl directly.",
+        "실물에서는 케이블이 안내 관 너머로 잡아당겨지지만, 모형은 두 점 사이 거리가 늘었다 줄어드는 것으로 그렸어요.": "In the real thing the cable pulls through a guide tube; the model draws it as the distance between two points stretching and shrinking.",
+        "손잡이를 되돌리는 용수철은 몸속에 숨어 있다고 보고 그리지 않았어요.": "The spring that returns the lever is hidden inside the body, so it is not drawn.",
+        "당겨짐": "Pulled",
+        "잠김": "Locked",
+        "놓는 중": "Releasing",
+        "쉼": "Rest",
+        "조작 중": "Operating",
+        "걸쇠가 톱니를 받쳐 손을 떼도 손잡이가 내려오지 않아요.": "The pawl supports the teeth, so the lever does not come down even after you let go.",
+        "해제 단추를 누르면 걸쇠가 비켜 용수철이 손잡이를 되돌려요.": "Press the release button and the pawl moves aside, letting the spring return the lever."
+      }
+    },
+    "172": {
+      "text": {
+        "title": "Scissor car jack",
+        "where": "On a vehicle-service floor",
+        "principle": "Turning the screw narrows the diamond and lifts the car.",
+        "easy": "Turn the crank and the screw inside turns. When the two sliders on the screw move inward, the scissor arms straighten and raise the stand, and the car on it rises too. Turning the other way folds the arms down.",
+        "aka": "Scissor jack",
+        "why": "To lift a heavy car by hand you must magnify a small force. The screw gathers the sliders little by little, and the scissor arms magnify that force to lift slowly and safely.",
+        "parts": [
+          "Crank",
+          "Lead screw",
+          "Scissor arms",
+          "Sliders",
+          "Stand"
+        ],
+        "ask": [
+          {
+            "q": "If you turn the screw one full turn, does the car rise a lot?",
+            "a": "It rises only a little. In return the force is magnified so even finger strength can lift a heavy car."
+          },
+          {
+            "q": "Which is higher, the arms folded or spread?",
+            "a": "The more the arms spread (the larger the flattening angle), the higher the crossing point and the stand. The folded state is the lowest."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms spread, lifting the car.",
+        "가위": "Scissor",
+        "나사가 돌면 미끄럼이 모여 팔이 펴져요.": "The screw turns, the sliders gather, and the arms spread.",
+        "받침대": "Stand",
+        "받침대가 차를 들어 올려요.": "The stand lifts the car."
+      },
+      "controls": {
+        "크랭크": "Crank",
+        "내림": "Lower",
+        "반": "Half",
+        "올림": "Raise"
+      },
+      "tags": {
+        "가위 팔": "Scissor arm",
+        "교차 핀": "Crossing pin",
+        "나사": "Screw",
+        "미끄럼": "Slider",
+        "받침대": "Stand",
+        "차": "Car",
+        "크랭크": "Crank"
+      },
+      "notes": {
+        "받침대 높이": "Stand height",
+        "팔 각": "Arm angle",
+        "미끄럼": "Slider",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "unit",
+        "올리는 중": "Raising",
+        "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms spread, lifting the car.",
+        "팔을 2개로 줄였어요(실물은 4개가 교차해요).": "The arms are drawn as two (real jacks have four crossing).",
+        "차는 판과 바퀴 실루엣으로 줄였어요.": "The car is drawn as a plate-and-wheel silhouette.",
+        "나사의 산은 표식 점이 도는 것으로 보였어요.": "The screw's thread is shown as a marker dot going around.",
+        "구멍은 생략하고 부품이 겹치는 것으로 맞물림을 보였어요.": "Holes are omitted; the meshing is shown by the parts overlapping.",
+        "들어 올린 채": "Held raised",
+        "내리는 중": "Lowering",
+        "쉼": "Rest",
+        "크랭크 조절 중": "Adjusting the crank",
+        "나사가 돌면 미끄럼이 모여 팔이 펴져요.": "The screw turns, the sliders gather, and the arms spread.",
+        "받침대가 차를 들어 올려요.": "The stand lifts the car."
+      }
+    },
+    "173": {
+      "text": {
+        "title": "Car horn",
+        "where": "Inside the front bumper",
+        "principle": "An electromagnet and contacts pull and release the diaphragm very fast.",
+        "easy": "Press the switch and current flows through the coil, making it an electromagnet that pulls the steel diaphragm. But the moment the diaphragm touches, the contacts open and the current stops; when the plate returns, current flows again. This repeats very fast, the plate vibrates, and the horn magnifies the sound.",
+        "aka": "Klaxon, horn",
+        "why": "Electricity alone can hardly make a loud sound. When an electromagnet and contacts shake the plate very fast, the air shakes hard and the sound carries far.",
+        "parts": [
+          "Diaphragm",
+          "Coil",
+          "Contacts",
+          "Horn",
+          "Battery"
+        ],
+        "ask": [
+          {
+            "q": "Why do the contacts open and close?",
+            "a": "When the diaphragm is pulled, the metal attached to it moves and opens the contacts. When the current stops, the plate returns and the contacts close again."
+          },
+          {
+            "q": "Why is the horn needed?",
+            "a": "The vibration of a small plate alone is quiet. The horn shakes the air strongly and sends the sound far away."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "스위치를 켜면 코일이 전자석이 되어 진동판을 끌어요.": "Turn on the switch and the coil becomes an electromagnet, pulling the diaphragm.",
+        "진동판": "Diaphragm",
+        "붙는 순간 접점이 열려 전류가 끊기고, 판은 다시 돌아와요 — 이것이 반복돼요.": "The instant it touches, the contacts open and the current stops, and the plate returns — this repeats.",
+        "나팔": "Horn",
+        "떨리는 판이 나팔의 공기를 흔들어 큰 소리가 나요.": "The vibrating plate shakes the horn's air, making a loud sound."
+      },
+      "controls": {
+        "소리": "Sound",
+        "조용": "Quiet",
+        "보통": "Normal",
+        "크게": "Loud"
+      },
+      "tags": {
+        "나팔": "Horn",
+        "소리": "Sound",
+        "쇠심": "Iron core",
+        "전류 점": "Current dot",
+        "접점": "Contacts",
+        "진동판": "Diaphragm",
+        "코일": "Coil"
+      },
+      "notes": {
+        "소리 세기": "Sound level",
+        "떨림": "Vibration",
+        "전류": "Current",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "unit",
+        "끊김": "Broken",
+        "커지는 중": "Growing",
+        "스위치를 켜면 코일이 전자석이 되어 진동판을 끌어요.": "Turn on the switch and the coil becomes an electromagnet, pulling the diaphragm.",
+        "떨림을 화면에서 볼 수 있게 아주 천천히 크게 그렸어요(실물은 초당 수백 번이에요).": "The vibration is drawn very slowly and large so you can see it (the real one shakes hundreds of times a second).",
+        "접점의 열림·닫힘은 판이 접점에서 떨어졌다 붙는 모습과 붉은 번쩍임으로 나타냈어요.": "The opening and closing of the contacts is shown by the plate leaving and touching the contact, with a red flash.",
+        "실물에서는 전자석·접점이 나팔 몸통 안에 들어 있지만, 모형에서는 몸통 밖에 따로 놓아 속이 보이게 그렸어요.": "In the real one the electromagnet and contacts sit inside the horn body; the model places them outside so you can see inside.",
+        "지나감": "Flowing",
+        "소리 남": "Sound remains",
+        "작아지는 중": "Shrinking",
+        "쉼": "Rest",
+        "소리 조절 중": "Adjusting the sound",
+        "붙는 순간 접점이 열려 전류가 끊기고, 판은 다시 돌아와요 — 이것이 반복돼요.": "The instant it touches, the contacts open and the current stops, and the plate returns — this repeats.",
+        "떨리는 판이 나팔의 공기를 흔들어 큰 소리가 나요.": "The vibrating plate shakes the horn's air, making a loud sound."
+      }
+    },
+    "174": {
+      "text": {
+        "title": "Fuel level float",
+        "where": "Inside a car's fuel tank",
+        "principle": "The float arm moves along a resistance strip to report how much is left.",
+        "easy": "A float is drifting in the fuel tank. When the fuel drops, the float sinks, the arm tilts, and the wiper on the arm slides down the resistance plate. The electric signal changes with the wiper's place, moving the fuel gauge on the dashboard.",
+        "aka": "Fuel gauge sensor, float sensor",
+        "why": "The fuel sits in a tank you cannot see into. Measuring what is left with a floating float lets the driver know from the dashboard.",
+        "parts": [
+          "Float",
+          "Arm",
+          "Resistance plate",
+          "Wiper",
+          "Fuel"
+        ],
+        "ask": [
+          {
+            "q": "What happens to the arm when the fuel is half left?",
+            "a": "The float drifts at a middle height, the arm tilts to a middle angle, and the wiper sits in the middle of the plate."
+          },
+          {
+            "q": "What if the wiper leaves the plate?",
+            "a": "The electric signal breaks and the fuel gauge stops moving. So the wiper is made to always touch the plate."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "연료가 빠지면 뜨개가 가라앉아요.": "When the fuel drains, the float sinks.",
+        "뜨개": "Float",
+        "뜨개 팔이 기울면서 문지르개가 저항 판 위를 내려가요.": "The float arm tilts and the wiper slides down the resistance plate.",
+        "신호": "Signal",
+        "문지르개 자리가 곧 남은 연료의 신호예요.": "The wiper's place is the signal for the fuel left."
+      },
+      "controls": {
+        "연료": "Fuel",
+        "빈 채": "Empty",
+        "반": "Half",
+        "가득": "Full"
+      },
+      "tags": {
+        "뜨개": "Float",
+        "문지르개": "Wiper",
+        "연료": "Fuel",
+        "저항 판": "Resistance plate",
+        "탱크": "Tank",
+        "팔": "Arm"
+      },
+      "notes": {
+        "연료": "Fuel",
+        "표면": "Surface",
+        "팔 각": "Arm angle",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "unit",
+        "빠지는 중": "Draining",
+        "연료가 빠지면 뜨개가 가라앉아요.": "When the fuel drains, the float sinks.",
+        "연료는 노란 기둥 하나로 줄였어요(기름 전체는 생략).": "The fuel is drawn as one yellow column (the whole oil is omitted).",
+        "저항 판은 실제의 코일 대신 단순 판 하나로 그렸어요. 연료가 찼을 때는 판 아래쪽이 연료 기둥 뒤에 가려져요.": "The resistance plate is drawn as one simple plate instead of the real coil. When the tank is full, the plate's lower part hides behind the fuel column.",
+        "뜨개는 실제보다 크게 그렸어요.": "The float is drawn larger than the real one.",
+        "빈 채": "Empty",
+        "채우는 중": "Filling",
+        "가득": "Full",
+        "연료 조절 중": "Adjusting the fuel",
+        "뜨개 팔이 기울면서 문지르개가 저항 판 위를 내려가요.": "The float arm tilts and the wiper slides down the resistance plate.",
+        "문지르개 자리가 곧 남은 연료의 신호예요.": "The wiper's place is the signal for the fuel left."
+      }
+    },
+    "175": {
+      "text": {
+        "title": "Variable-pitch propeller",
+        "where": "Inside an airplane's propeller shaft",
+        "principle": "A push rod in the center tube twists both blade roots together.",
+        "easy": "A push rod sits inside the propeller shaft. Push the rod back and forth and the slanted grooves on its head push the pins at the blade roots. The pins sit a little away from the blades' spin axis, so the pushing force twists the roots. Both blades' pins are pushed in the same groove, so both blades' angles always change together.",
+        "aka": "Variable-pitch propeller",
+        "why": "A plane needs different blade angles for takeoff and for high flight. Changing the blade angle with a push rod lets one blade do both jobs well.",
+        "parts": [
+          "Blades",
+          "Yoke",
+          "Push rod",
+          "Groove wall",
+          "Pins"
+        ],
+        "ask": [
+          {
+            "q": "Why do both blades' angles always stay equal?",
+            "a": "Because both pins are pushed together in grooves of the same slope, one blade alone cannot twist."
+          },
+          {
+            "q": "What happens when you pull the push rod?",
+            "a": "The opposite wall of the groove pushes the pins the other way, and the blade angle shrinks back."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "밀대가 앞뒤로 움직이며 두 날개의 각을 함께 바꿔요.": "The push rod moves back and forth, changing both blades' angles together.",
+        "뿌리": "Root",
+        "날개 뿌리가 도는 축을 두레 돌아요.": "It turns around the axis the blade roots spin on.",
+        "홈": "Groove",
+        "기울어진 홈 벽이 핀을 밀어 비틀어요.": "The slanted groove wall pushes the pin and twists it."
+      },
+      "controls": {
+        "피치": "Pitch",
+        "잘게": "Fine",
+        "중간": "Middle",
+        "굵게": "Coarse"
+      },
+      "tags": {
+        "날개": "Blade",
+        "도는 축": "Spin axis",
+        "밀대": "Push rod",
+        "뿌리": "Root",
+        "요크": "Yoke",
+        "핀": "Pin",
+        "허브": "Hub",
+        "홈 벽": "Groove wall"
+      },
+      "notes": {
+        "피치 각": "Pitch angle",
+        "밀대": "Push rod",
+        "밀대 이동": "Rod travel",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "unit",
+        "굵게 하는 중": "Making coarser",
+        "밀대가 앞뒤로 움직이며 두 날개의 각을 함께 바꿔요.": "The push rod moves back and forth, changing both blades' angles together.",
+        "허브를 앞쪽 절반 잘라 안이 보이게 그렸어요(실물은 둥근 통 안에 숨어 있어요).": "The hub is drawn with its front half cut away so you can see inside (the real one hides in a round tube).",
+        "프로펠러가 돌아가는 모습은 생략하고 날개 각이 바뀌는 장치만 그렸어요.": "The spinning of the propeller is omitted; only the blade-angle mechanism is drawn.",
+        "실물은 유압·전기로 밀지만 모형은 밀대 하나로 줄였어요.": "The real one pushes with hydraulics or electricity; the model is drawn as one push rod.",
+        "잘게로": "To fine",
+        "피치 조절 중": "Adjusting the pitch",
+        "날개 뿌리가 도는 축을 두레 돌아요.": "It turns around the axis the blade roots spin on.",
+        "기울어진 홈 벽이 핀을 밀어 비틀어요.": "The slanted groove wall pushes the pin and twists it."
+      }
+    },
+    "176": {
+      "text": {
+        "title": "Anchor windlass",
+        "where": "On the aft deck of a ship",
+        "principle": "The grooved wheel bites the chain and winds it in, and the pawl keeps it from running back.",
+        "easy": "Turn the crank, and the teeth of the grooved wheel bite the chain links one by one and wind the anchor up. The anchor hangs on the chain and rises little by little. Let go, and the anchor's weight tries to turn the wheel backward, but the pawl catches the teeth, so the wheel cannot turn back.",
+        "aka": "Windlass, anchor winch",
+        "why": "An anchor is far too heavy to lift by hand. With a wheel whose teeth bite the chain and a pawl that stops it from running back, even a small force can raise the anchor.",
+        "parts": [
+          "Grooved wheel",
+          "Chain",
+          "Crank",
+          "Pawl",
+          "Anchor"
+        ],
+        "ask": [
+          {
+            "q": "If you let go, why doesn't the anchor sink back down?",
+            "a": "The pawl catches the wheel's teeth and blocks it from turning back. The teeth pass in the winding direction, but they catch in the other direction."
+          },
+          {
+            "q": "Why does the wheel need teeth?",
+            "a": "A smooth wheel would let the chain slip. The teeth have to bite the links one by one for the force to carry through."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "크랭크가 바퀴를 돌리면 사슬을 물어 닻을 감아 올려요.": "When the crank turns the wheel, it bites the chain and winds the anchor up.",
+        "바퀴": "The wheel",
+        "바퀴의 이가 사슬 링크를 한 칸씩 물어요.": "The teeth of the wheel bite the chain links one by one.",
+        "멈춤쇠": "The pawl",
+        "손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep the wheel from running back."
+      },
+      "controls": {
+        "감기": "Winding",
+        "내려": "Lower",
+        "중간": "Middle",
+        "감음": "Wound"
+      },
+      "tags": {
+        "닻": "Anchor",
+        "멈춤쇠": "Pawl",
+        "사슬": "Chain",
+        "이끝": "Tooth tip",
+        "축": "Shaft",
+        "크랭크": "Crank",
+        "홈 바퀴": "Grooved wheel"
+      },
+      "notes": {
+        "닻 높이": "Anchor height",
+        "감은 양": "Amount wound",
+        "멈춤쇠": "Pawl",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "units",
+        "흔들림": "Rocking",
+        "감는 중": "Winding",
+        "크랭크가 바퀴를 돌리면 사슬을 물어 닻을 감아 올려요.": "When the crank turns the wheel, it bites the chain and winds the anchor up.",
+        "사슬을 링크 몇 개로 줄여 그렸어요(실물은 수십 미터예요).": "The chain is drawn with just a few links (the real one is tens of meters long).",
+        "배 안쪽 사슬 창고는 생략하고 뭉치 하나로 그렸어요.": "The chain locker inside the ship is left out and drawn as one bundle.",
+        "바퀴가 돌아가는 속도를 아주 느리게 그렸어요(실물은 크랭크로 빠르게 돌려요).": "The wheel is drawn turning very slowly (in real life you turn it fast with the crank).",
+        "멈춤쇠를 바퀴 이끝 앞면에 나란히 그렸어요(실물은 이 사이에 걸어요).": "The pawl is drawn beside the front face of the tooth tips (in real life it hooks between the teeth).",
+        "물림": "Engaged",
+        "멈춤쇠 버팀": "Pawl holding",
+        "버팀(떨림)": "Holding (shaking)",
+        "감기 조절 중": "Adjusting the winding",
+        "바퀴의 이가 사슬 링크를 한 칸씩 물어요.": "The teeth of the wheel bite the chain links one by one.",
+        "손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep it from running back."
+      }
+    },
+    "177": {
+      "text": {
+        "title": "Swiveling boat drive",
+        "where": "In the stern drive unit of a boat",
+        "principle": "Two pairs of bevel gears spin the blades, and the whole unit turns to change direction.",
+        "easy": "The engine's sideways rotation is bent twice by two pairs of bevel gears and carried down to the propeller. When the lower unit turns as a whole, the direction the propeller pushes changes, and the boat turns left or right.",
+        "aka": "Z-drive, stern drive",
+        "why": "Instead of a rudder, the boat turns by swiveling the direction of the propeller. If the whole lower unit, which carries the rotation through bevel gears, turns as one piece, a single device can do both pushing and steering.",
+        "parts": [
+          "Bevel gears",
+          "Vertical shaft",
+          "Lower unit",
+          "Propeller"
+        ],
+        "ask": [
+          {
+            "q": "Why does the propeller keep spinning even when the lower unit turns?",
+            "a": "The tips of the two bevel gears sit exactly on the steering axis, so the two gears stay meshed even while the unit turns."
+          },
+          {
+            "q": "Why are two pairs of bevel gears needed?",
+            "a": "The engine's sideways rotation has to be bent down to vertical and then bent again to horizontal to reach the propeller, so it turns twice."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "아래유닛이 통째로 돌아 프로펠러 방향이 바뀌어요.": "The lower unit turns as a whole, so the direction of the propeller changes.",
+        "꺾인 기어": "Bevel gears",
+        "꺾인 기어 두 쌍이 회전을 두 번 꺾어 전해요.": "Two pairs of bevel gears bend the rotation twice and carry it down.",
+        "조종": "Steering",
+        "세로축 아래 이가 도는 축의 이를 물어 함께 돌아요.": "The lower teeth of the vertical shaft mesh with the teeth of the turning shaft and turn with it."
+      },
+      "controls": {
+        "조종": "Steering",
+        "좌회전": "Turn left",
+        "직진": "Straight",
+        "우회전": "Turn right"
+      },
+      "tags": {
+        "가로축": "Horizontal shaft",
+        "꺾인 기어": "Bevel gears",
+        "세로축": "Vertical shaft",
+        "아래유닛": "Lower unit",
+        "엔진": "Engine",
+        "조종축": "Steering axis",
+        "프로펠러": "Propeller"
+      },
+      "notes": {
+        "조종각": "Steering angle",
+        "프로펠러": "Propeller",
+        "방향": "Direction",
+        "단계": "Step"
+      },
+      "phrases": {
+        "15 rpm(모형)": "15 rpm (model)",
+        "직진": "Straight",
+        "아래유닛이 통째로 돌아 프로펠러 방향이 바뀌어요.": "The lower unit turns as a whole, so the direction of the propeller changes.",
+        "아래유닛 앞면을 잘라 베벌이 보이게 그렸어요.": "The front face of the lower unit is cut away so the bevel gears show.",
+        "베벌의 이 모양을 단순하게 줄였어요.": "The shape of the bevel gear teeth is simplified.",
+        "회전 속도를 아주 느리게 그렸어요(실물은 엔진으로 빠르게 돌아요).": "The rotation is drawn very slowly (in real life the engine spins it fast).",
+        "우회전": "Turn right",
+        "돌아서는 중": "Turning",
+        "좌회전": "Turn left",
+        "조종 중": "Steering",
+        "꺾인 기어 두 쌍이 회전을 두 번 꺾어 전해요.": "Two pairs of bevel gears bend the rotation twice and carry it down.",
+        "세로축 아래 이가 도는 축의 이를 물어 함께 돌아요.": "The lower teeth of the vertical shaft mesh with the teeth of the turning shaft and turn with it."
+      }
+    },
+    "178": {
+      "text": {
+        "title": "Hovercraft",
+        "where": "On rivers and the sea",
+        "principle": "The air the fan blows in is trapped inside the skirt, and it lifts the boat.",
+        "easy": "A fan on the deck pushes air down through a hole in the deck. The air is trapped inside the rubber skirt and floats the boat on the water, leaking out little by little under the skirt. With less water resistance it can run fast.",
+        "aka": "Hovercraft",
+        "why": "Boats are slow because of water resistance. Floating on an air cushion cuts the resistance, so it can run fast, and it can cross not only water but sandy beaches too.",
+        "parts": [
+          "Fan",
+          "Skirt",
+          "Hull",
+          "Propeller arrow"
+        ],
+        "ask": [
+          {
+            "q": "Why is the skirt needed?",
+            "a": "If the air just leaked away, there would not be enough force to float the boat. The skirt traps the air and gathers the pressure."
+          },
+          {
+            "q": "Where else can it go besides water?",
+            "a": "Since it floats above the water, it can cross sandy beaches, ice, and swamps too. That is why it is also used for rescue."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "선풍이 공기를 치마 속에 넣으면 배가 떠요.": "When the fan blows air into the skirt, the boat floats.",
+        "선풍": "The fan",
+        "덕트 날개가 공기를 갑판 구멍으로 밀어 내려요.": "The duct blades push air down through the hole in the deck.",
+        "치마": "The skirt",
+        "치마 밑 틈으로 공기가 새면서 압력이 유지돼요.": "Air leaks out under the skirt, which keeps the pressure steady."
+      },
+      "controls": {
+        "선풍": "Fan",
+        "내려": "Down",
+        "중간": "Middle",
+        "뜸": "Floating"
+      },
+      "tags": {
+        "갇힌 공기": "Trapped air",
+        "구멍": "Hole",
+        "날개": "Blades",
+        "덕트": "Duct",
+        "선체": "Hull",
+        "선풍": "Fan",
+        "치마": "Skirt",
+        "치마 밑": "Under the skirt",
+        "치마 벽": "Skirt wall"
+      },
+      "notes": {
+        "부상": "Lift",
+        "선풍": "Fan",
+        "선체": "Hull",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "units",
+        "뜨는 중": "Rising",
+        "선풍이 공기를 치마 속에 넣으면 배가 떠요.": "When the fan blows air into the skirt, the boat floats.",
+        "공기를 노란 화살표 몇 개로 줄여 그렸어요.": "The air is drawn as just a few yellow arrows.",
+        "치마 주머니를 각진 벽 네 장으로 단순하게 그렸어요.": "The skirt pocket is simplified into four flat cornered walls.",
+        "높이 변화를 실물보다 크게 그렸어요.": "The change in height is drawn larger than in real life.",
+        "뜸": "Floating",
+        "내려오는 중": "Coming down",
+        "선풍 조절 중": "Adjusting the fan",
+        "덕트 날개가 공기를 갑판 구멍으로 밀어 내려요.": "The duct blades push air down through the hole in the deck.",
+        "치마 밑 틈으로 공기가 새면서 압력이 유지돼요.": "Air leaks out under the skirt, which keeps the pressure steady.",
+        "치마 주머니를 각진 벽으로 단순하게 그리고 앞 벽은 숨겨 속을 보여요. 치마 밑은 물에 닿은 채로 그렸어요.": "The skirt pocket is simplified into cornered walls, and the front wall is hidden to show the inside. The bottom of the skirt is drawn touching the water."
+      }
+    },
+    "179": {
+      "text": {
+        "title": "Ship stabilizer fins",
+        "where": "On both sides of a hull, below the water",
+        "principle": "By changing the fin angle, it makes a water force on the side opposite to the tilt.",
+        "easy": "When a wave tilts the boat, the fins under the water open at the opposite angle. Water force gathers on the tilted fins and pushes the hull to straighten the tilt. This keeps the boat from rocking hard.",
+        "aka": "Ship stabilizer",
+        "why": "When waves rock a boat hard, passengers get seasick and cargo spills. If the fins automatically correct the tilt, the boat rides comfortably.",
+        "parts": [
+          "Hull",
+          "Fin",
+          "Water force",
+          "Hinge pin"
+        ],
+        "ask": [
+          {
+            "q": "When do the fins open?",
+            "a": "When the boat tilts left, they open automatically toward the tilt's opposite side, pushing up and to the right."
+          },
+          {
+            "q": "Where does the water force come from?",
+            "a": "When a tilted blade pushes the water, the water pushes back on the blade. The bigger the fin angle, the bigger the force."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "선체가 파도에 기울면 지느러미가 반대로 열려요.": "When the hull tilts in a wave, the fins open the other way.",
+        "지느러미": "The fin",
+        "기울어진 지느러미에 물 힘이 몰려요.": "Water force gathers on the tilted fin.",
+        "물 힘": "Water force",
+        "물 힘이 선체를 밀어 기울기를 바로잡아요.": "The water force pushes the hull and straightens the tilt."
+      },
+      "controls": {
+        "파도": "Waves",
+        "잔잔": "Calm",
+        "보통": "Normal",
+        "큰 파도": "Big waves"
+      },
+      "tags": {
+        "물 힘": "Water force",
+        "물결선": "Water line",
+        "받침 핀": "Hinge pin",
+        "선체": "Hull",
+        "선체 각": "Hull angle",
+        "지느러미": "Fin"
+      },
+      "notes": {
+        "선체 각": "Hull angle",
+        "지느러미 각": "Fin angle",
+        "물 힘": "Water force",
+        "단계": "Step"
+      },
+      "phrases": {
+        "우회전 방향": "Toward turning right",
+        "바로잡힘": "Corrected",
+        "선체가 파도에 기울면 지느러미가 반대로 열려요.": "When the hull tilts in a wave, the fins open the other way.",
+        "파도를 시간 식으로 줄여 그렸어요(실제 파도는 불규칙해요).": "The waves are simplified into a formula in time (real waves are irregular).",
+        "물 힘을 화살표 한 개로 줄여 그렸어요.": "The water force is drawn as a single arrow.",
+        "선체를 단면 하나로 줄여 그렸어요(핀의 고정 받침은 생략).": "The hull is drawn as a single cross-section (the fixed mount of the pin is left out).",
+        "기울어짐": "Tilted",
+        "좌회전 방향": "Toward turning left",
+        "없음": "None",
+        "기울어진 지느러미에 물 힘이 몰려요.": "Water force gathers on the tilted fin.",
+        "물 힘이 선체를 밀어 기울기를 바로잡아요.": "The water force pushes the hull and straightens the tilt."
+      }
+    },
+    "180": {
+      "text": {
+        "title": "Six-wheel step-climbing robot",
+        "where": "Attached under the wheels of an exploration rover",
+        "principle": "A rocker arm and the wheel bogie pivot so that all six wheels stay on the ground.",
+        "easy": "When the six-wheel robot climbs a step, the rocker arm of the front wheels pivots. Then the wheel bogie pivots, and the middle and rear wheels climb while staying on the ground. This way it does not flip over even on rough ground.",
+        "aka": "Rocker-bogie suspension",
+        "why": "If the robot flips over among rocks and steps, it cannot move. All six wheels need to stay on the ground so it keeps its grip even when one side lifts off.",
+        "parts": [
+          "Body",
+          "Rocker arm",
+          "Wheel bogie",
+          "Six wheels"
+        ],
+        "ask": [
+          {
+            "q": "Why six wheels?",
+            "a": "With many wheels, if one lifts off or slips, the rest support the body. The links pivot so that all six try to stay in contact."
+          },
+          {
+            "q": "When does the rocker arm pivot?",
+            "a": "When the front wheel climbs the edge of a step, the wheel rises and the arm pivots. Coming down, it swings back the other way."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "바퀴 여섯이 턱을 넘어도 모두 땅에 붙아요.": "All six wheels stay on the ground even while crossing a step.",
+        "흔들 팔": "Rocker arm",
+        "앞바퀴가 오르면 흔들 팔이 젖혀져요.": "When the front wheel climbs, the rocker arm pivots.",
+        "바퀴 틀": "Wheel bogie",
+        "바퀴 틀이 젖혀져 중간·뒤 바퀴를 땅에 붙여요.": "The wheel bogie pivots to keep the middle and rear wheels on the ground."
+      },
+      "controls": {
+        "주행": "Drive",
+        "시작": "Start",
+        "턱 앞": "At the step",
+        "올라간 뒤": "After climbing"
+      },
+      "tags": {
+        "뒤 바퀴": "Rear wheel",
+        "몸체": "Body",
+        "바퀴 틀": "Wheel bogie",
+        "앞바퀴": "Front wheel",
+        "중간 바퀴": "Middle wheel",
+        "턱": "Step",
+        "흔들 팔": "Rocker arm"
+      },
+      "notes": {
+        "접촉 바퀴": "Wheels in contact",
+        "몸체": "Body",
+        "흔들 팔 각": "Rocker arm angle",
+        "주행": "Drive"
+      },
+      "phrases": {
+        "6개": "6 wheels",
+        "칸": "units",
+        "바퀴 여섯이 턱을 넘어도 모두 땅에 붙아요.": "All six wheels stay on the ground even while crossing a step.",
+        "연결 팔이 접힐 때 조금 늘어나고 줄어들게 줄여 그렸어요(실제는 강체 팔이에요).": "The links are drawn stretching and shrinking a little as they fold (in real life they are rigid arms).",
+        "차동 레버를 생략해 몸체를 수평 뜸으로 단순화했어요.": "The differential lever is left out, so the body is simplified to float level.",
+        "바퀴 여섯을 통 통 하나로 줄여 그렸어요.": "The six wheels are simplified into one cylinder shape.",
+        "앞바퀴가 오르면 흔들 팔이 젖혀져요.": "When the front wheel climbs, the rocker arm pivots.",
+        "바퀴 틀이 젖혀져 중간·뒤 바퀴를 땅에 붙여요.": "The wheel bogie pivots to keep the middle and rear wheels on the ground."
+      }
+    },
+    "181": {
+      "text": {
+        "title": "Camera hung on four cables",
+        "where": "In the air above a stadium or stage",
+        "principle": "Four corner winches change the cable lengths to move the camera.",
+        "easy": "When the four corner winches wind or release their cables, the cable lengths change. Four taut cables fix where the camera is, so it flies around in the sky.",
+        "aka": "CableCam · cable robot",
+        "why": "To film a huge stadium that a person cannot walk through carrying a camera, the camera has to fly in the sky. This structure is used so that changing only the cable lengths moves the camera smoothly.",
+        "parts": [
+          "Pole",
+          "Winch",
+          "Cable",
+          "Camera"
+        ],
+        "ask": [
+          {
+            "q": "Why are the cables always taut?",
+            "a": "The camera's weight pulls the cables down. The winches always wind the loose side, so the cables never sag."
+          },
+          {
+            "q": "How does the camera move to the left?",
+            "a": "The left winch winds its cable and the right winch releases it. Then the camera moves to the left."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "네 줄의 길이가 카메라 자리를 정해요.": "The lengths of the four cables decide where the camera is.",
+        "감개": "The winch",
+        "감개가 줄을 감으면 카메라가 그 쪽으로 옮겨가요.": "When a winch winds its cable, the camera moves toward it.",
+        "줄": "The cables",
+        "줄은 카메라 무게로 항상 팽팽해요.": "The cables are always taut under the camera's weight."
+      },
+      "controls": {
+        "자리": "Position",
+        "왼쪽": "Left",
+        "가운데": "Middle",
+        "오른쪽": "Right"
+      },
+      "tags": {
+        "감개": "Winch",
+        "기둥": "Pole",
+        "받침판": "Support plate",
+        "줄": "Cable",
+        "카메라": "Camera"
+      },
+      "notes": {
+        "카메라 x": "Camera x",
+        "받침 높이": "Support height",
+        "왼쪽 줄": "Left cable",
+        "오른쪽 줄": "Right cable"
+      },
+      "phrases": {
+        "칸": "units",
+        "네 줄의 길이가 카메라 자리를 정해요.": "The lengths of the four cables decide where the camera is.",
+        "줄을 한 가닥 선으로 줄여 그렸어요(실제는 감개에 여러 바퀴 감긴다).": "Each cable is drawn as a single line (in real life it wraps several turns around the winch).",
+        "카메라 경로를 시간 식으로 줄여 그렸어요(실제는 감개 넷이 서로 맞춰 돌아요).": "The camera path is simplified into a formula in time (in real life four winches turn in coordination).",
+        "카메라를 상자와 렌즈 하나로 줄여 그렸어요.": "The camera is simplified into a box and one lens.",
+        "감개가 줄을 감으면 카메라가 그 쪽으로 옮겨가요.": "When a winch winds its cable, the camera moves toward it.",
+        "줄은 카메라 무게로 항상 팽팽해요.": "The cables are always taut under the camera's weight."
+      }
+    },
+    "182": {
+      "text": {
+        "title": "Air muscle that pulls as it inflates",
+        "where": "Soft robot arms · prosthetic arms",
+        "principle": "When air goes into the mesh tube, it grows thick and shortens.",
+        "easy": "When air goes into the mesh tube, the tube swells, grows thick, and shortens. It pulls the hanging load by just as much as it shortens. Let the air out and it stretches again.",
+        "aka": "Pneumatic artificial muscle · McKibben muscle",
+        "why": "Instead of a stiff motor, an arm is needed that gives force softly. The air muscle swells and shrinks over and over, pulling like a human muscle.",
+        "parts": [
+          "Mesh tube",
+          "Cable",
+          "Weight",
+          "Air hose"
+        ],
+        "ask": [
+          {
+            "q": "Why does it shorten when it grows thick?",
+            "a": "As the mesh tube grows thick, its braided angles stand up. Then the length direction shrinks. It is the same principle as a rope twisting."
+          },
+          {
+            "q": "What happens when the air goes out?",
+            "a": "The tube gets thin and stretches again. The weight and the tube's elasticity bring it back to its place."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "공기가 들어오면 근육이 부풀어 짧아져요.": "When air comes in, the muscle swells and shortens.",
+        "그물 관": "The mesh tube",
+        "그물 관이 굵어지며 짧아져요.": "The mesh tube grows thick and shortens.",
+        "힘": "Force",
+        "짧아진 만큼 무게추를 당겨요.": "It pulls the weight by just as much as it shortens."
+      },
+      "controls": {
+        "공기": "Air",
+        "꺼짐": "Off",
+        "절반": "Half",
+        "가득": "Full"
+      },
+      "tags": {
+        "공기 호스": "Air hose",
+        "그물 관": "Mesh tube",
+        "근육": "Muscle",
+        "무게추": "Weight",
+        "케이블": "Cable"
+      },
+      "notes": {
+        "근육 길이": "Muscle length",
+        "굵기": "Thickness",
+        "당긴 거리": "Pull distance",
+        "공기": "Air"
+      },
+      "phrases": {
+        "칸": "units",
+        "공기가 들어오면 근육이 부풀어 짧아져요.": "When air comes in, the muscle swells and shortens.",
+        "그물 관을 두 가닥 감은 선으로 줄여 그렸어요.": "The mesh tube is simplified into two wrapped threads.",
+        "부풀음을 과장해 그렸어요(실제는 조금만 굵어져요).": "The swelling is drawn exaggerated (in real life it grows only a little thicker).",
+        "무게추를 상자 하나로 줄여 그렸어요.": "The weight is simplified into one box.",
+        "그물 관이 굵어지며 짧아져요.": "The mesh tube grows thick and shortens.",
+        "짧아진 만큼 무게추를 당겨요.": "It pulls the weight by just as much as it shortens."
+      }
+    },
+    "183": {
+      "text": {
+        "title": "Hole disc that reads the joint angle",
+        "where": "On a robot's joint shaft",
+        "principle": "It counts the light passing through the holes to know the angle and the direction.",
+        "easy": "When the arm turns, the hole disc turns with it. Every time light comes down through a hole, the sensor counts it and knows the angle. The two lights sit half a hole offset from each other, so the light that turns on first also tells the direction.",
+        "aka": "Rotary encoder",
+        "why": "A robot has to know by itself how many degrees its arm turned. Counting light through a hole disc tells that angle and direction very precisely.",
+        "parts": [
+          "Hole disc",
+          "Joint arm",
+          "Bulb",
+          "Sensor"
+        ],
+        "ask": [
+          {
+            "q": "Why are there two lights?",
+            "a": "One light only tells how far it turned. When the two lights sit half a hole offset, which one turns on first also tells the direction of rotation."
+          },
+          {
+            "q": "What happens when the light is blocked?",
+            "a": "When the disc body passes under the light, the light does not reach the sensor. It turns on only when a hole passes, so counting the blinks is enough."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "팔이 돌면 구멍이 빛 아래를 지나가요.": "When the arm turns, the holes pass under the light.",
+        "구멍 원판": "The hole disc",
+        "구멍을 지날 때마다 빛이 켜져 각도를 세어요.": "Every time a hole passes, the light turns on and the angle is counted.",
+        "방향": "Direction",
+        "두 빛 중 먼저 켜지는 쪽으로 방향을 알아요.": "The direction is known from which of the two lights turns on first."
+      },
+      "controls": {
+        "관절": "Joint",
+        "반시계": "Counter-clockwise",
+        "가운데": "Middle",
+        "시계": "Clockwise"
+      },
+      "tags": {
+        "관절 팔": "Joint arm",
+        "구멍 원판": "Hole disc",
+        "빛": "Light"
+      },
+      "notes": {
+        "관절 각": "Joint angle",
+        "빛 A": "Light A",
+        "빛 B": "Light B",
+        "방향": "Direction"
+      },
+      "phrases": {
+        "꺼짐": "Off",
+        "반시계": "Counter-clockwise",
+        "팔이 돌면 구멍이 빛 아래를 지나가요.": "When the arm turns, the holes pass under the light.",
+        "구멍을 24개(12+12)로 줄여 그렸어요(실제는 수백 개 슬릿이에요).": "The holes are simplified to 24 (12+12) (a real one has hundreds of slits).",
+        "빛을 전구와 선 하나로 줄여 그렸어요.": "The light is simplified into one bulb and one line.",
+        "관절 팔을 막대 하나로 줄여 그렸어요.": "The joint arm is simplified into a single bar.",
+        "켬": "On",
+        "멈춤": "Stopped",
+        "시계": "Clockwise",
+        "구멍을 지날 때마다 빛이 켜져 각도를 세어요.": "Every time a hole passes, the light turns on and the angle is counted.",
+        "두 빛 중 먼저 켜지는 쪽으로 방향을 알아요.": "The direction is known from which of the two lights turns on first."
+      }
+    },
+    "184": {
+      "text": {
+        "title": "Snake robot",
+        "where": "In narrow gaps · on rough floors",
+        "principle": "Each segment bends with a little delay, sending a wave backward.",
+        "easy": "The eight segments bend one after another, a little at a time. Then the wave runs toward the tail, and while it does, the body crawls forward.",
+        "aka": "Snake robot · travelling-wave robot",
+        "why": "In narrow gaps or sandy places where wheels cannot roll, it helps to bend the body like a wave and crawl. A snake robot gets anywhere with that method.",
+        "parts": [
+          "Eight segments",
+          "Links",
+          "Head"
+        ],
+        "ask": [
+          {
+            "q": "Why does each segment bend late?",
+            "a": "If all the segments bent together, the body would just shake left and right. Only with a little delay does a wave form, and that force carries it forward."
+          },
+          {
+            "q": "Which way does the wave travel?",
+            "a": "From the head toward the tail — in other words, backward. As the wave pushes backward, the body moves forward."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "마디가 차례로 굽혀 파도가 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
+        "마디": "The segments",
+        "다음 마디는 조금 늦게 굽혀요.": "The next segment bends a little later.",
+        "물결": "The wave",
+        "파도가 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
+      },
+      "controls": {
+        "물결": "Wave",
+        "잔잔": "Gentle",
+        "보통": "Normal",
+        "큰 물결": "Big wave"
+      },
+      "tags": {
+        "마디": "Segment",
+        "물결": "Wave",
+        "물결 자리": "Wave position",
+        "뱀 로봇": "Snake robot",
+        "앞으로": "Forward",
+        "이음쇠": "Link"
+      },
+      "notes": {
+        "물결": "Wave",
+        "마디 지연": "Segment delay",
+        "꼭짓점": "Peak",
+        "방향": "Direction"
+      },
+      "phrases": {
+        "칸": "units",
+        "마디": "Segment",
+        "앞으로": "Forward",
+        "마디가 차례로 굽혀 파도가 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
+        "제자리에서 물결만 보여요(실제는 물결을 뒤로 보내 앞으로 기어가요).": "It shows only the wave in place (in real life it sends the wave backward and crawls forward).",
+        "마디를 상자 여덟으로 줄여 그렸어요.": "The segments are simplified into eight boxes.",
+        "바퀴를 생략했어요.": "The wheels are left out.",
+        "다음 마디는 조금 늦게 굽혀요.": "The next segment bends a little later.",
+        "파도가 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
+      }
+    },
+    "185": {
+      "text": {
+        "title": "Rock-crushing jaw crusher",
+        "where": "Quarries · aggregate plants",
+        "principle": "An eccentric shaft shakes the moving jaw to crush the rocks.",
+        "easy": "When the eccentric shaft turns, the connecting rod pushes the moving jaw and shakes it. Rocks that come in between the two jaws get pressed and break, and the smaller pieces fall down.",
+        "aka": "Toggle crusher, jaw crusher",
+        "why": "A big rock cannot become road gravel or concrete material as it is. A jaw crusher breaks it down into a usable size.",
+        "parts": [
+          "Moving jaw",
+          "Fixed jaw",
+          "Eccentric shaft",
+          "Connecting rod"
+        ],
+        "ask": [
+          {
+            "q": "Why does the gap between the jaws get narrower toward the bottom?",
+            "a": "To take in rocks widely at the top, and at the bottom let through only the fully broken small pieces."
+          },
+          {
+            "q": "What does eccentric shaft mean?",
+            "a": "It means the center of the shaft and the center of the disc are offset. When it turns, the edge of the disc moves up and down and pushes the connecting rod."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "편심 축이 돌면 턱이 흔들려요.": "When the eccentric shaft turns, the jaw shakes.",
+        "턱": "The jaws",
+        "두 턱 사이에서 돌이 깨져요.": "Rocks break between the two jaws.",
+        "편심 축": "The eccentric shaft",
+        "치우친 축이 연결봉을 밀어요.": "The offset shaft pushes the connecting rod."
+      },
+      "controls": {
+        "턱": "Jaws",
+        "닫힘": "Closed",
+        "보통": "Normal",
+        "활짝": "Wide open"
+      },
+      "tags": {
+        "고정 턱": "Fixed jaw",
+        "돌": "Rock",
+        "연결봉": "Connecting rod",
+        "움직이는 턱": "Moving jaw",
+        "편심 축": "Eccentric shaft"
+      },
+      "notes": {
+        "턱 각": "Jaw angle",
+        "편심": "Eccentricity",
+        "분쇄압": "Crushing pressure",
+        "돌": "Rocks"
+      },
+      "phrases": {
+        "0.03칸": "0.03 units",
+        "열림": "Opening",
+        "3개": "3 rocks",
+        "편심 축이 돌면 턱이 흔들려요.": "When the eccentric shaft turns, the jaw shakes.",
+        "연결봉 길이가 조금 변하게 그렸어요(실제는 강체 연결이에요).": "The length of the connecting rod is drawn changing a little (in real life it is a rigid link).",
+        "돌이 깨지는 순간을 조각으로 바뀌는 것으로 줄였어요.": "The moment a rock breaks is simplified into it turning into pieces.",
+        "피급부(입구 깔때기)를 두 판으로 줄였어요.": "The toggle plate (the intake hopper) is simplified into two plates.",
+        "닫힘": "Closing",
+        "두 턱 사이에서 돌이 깨져요.": "Rocks break between the two jaws.",
+        "치우친 축이 연결봉을 밀어요.": "The offset shaft pushes the connecting rod."
+      }
+    },
+    "186": {
+      "text": {
+        "title": "Hydraulic jack",
+        "where": "Car repair · construction sites",
+        "principle": "Pressing a small piston many times raises the big piston a little at a time.",
+        "easy": "Every time the lever presses the small piston, oil is pushed into the big cylinder. The big piston's area is wide, so it rises only a little but with great force. Open the release valve and it comes down.",
+        "aka": "Hydraulic jack, hydraulic cylinder",
+        "why": "Lifting a car by hand needs more than human strength. A hydraulic jack carries the force through oil and turns a small force into a big one.",
+        "parts": [
+          "Lever",
+          "Small piston",
+          "Big piston",
+          "Check valve"
+        ],
+        "ask": [
+          {
+            "q": "Why do you have to press the small piston many times?",
+            "a": "Because the oil pushed out at once is only a little. Only after pressing many times does the big piston rise as much as needed."
+          },
+          {
+            "q": "How does a small force become big?",
+            "a": "The big piston's area is wider than the small piston's. The same pressure presses the whole wide area, so the force grows by the ratio of the areas."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "레버를 누를 때마다 큰 피스톤이 조금씩 올라가요.": "Every time you press the lever, the big piston rises a little.",
+        "펌프": "The pump",
+        "작은 피스톤이 기름을 밀어 보내요.": "The small piston pushes the oil out.",
+        "유압": "The hydraulics",
+        "릴리스 밸브를 열면 내려와요.": "Open the release valve and it comes down."
+      },
+      "controls": {},
+      "tags": {
+        "검출 밸브": "Check valve",
+        "기름 통": "Oil tank",
+        "레버": "Lever",
+        "릴리스": "Release",
+        "작은 피스톤": "Small piston",
+        "큰 피스톤": "Big piston"
+      },
+      "notes": {
+        "빅 피스톤": "Big piston",
+        "레버": "Lever",
+        "밸브": "Valve",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "units",
+        "누름": "Pressing",
+        "출구": "Outlet",
+        "올림": "Rising",
+        "레버를 누를 때마다 큰 피스톤이 조금씩 올라가요.": "Every time you press the lever, the big piston rises a little.",
+        "큰 피스톤의 올라감을 실제보다 크게 그렸어요.": "The big piston's rise is drawn larger than in real life.",
+        "검출 밸브를 공 하나로 줄여 그렸어요.": "The check valves are simplified into two balls.",
+        "릴리스 밸브 손잡이 회전을 간단히 그렸어요.": "The release valve's knob rotation is drawn simply.",
+        "입구": "Inlet",
+        "내림": "Lowering",
+        "작은 피스톤이 기름을 밀어 보내요.": "The small piston pushes the oil out.",
+        "릴리스 밸브를 열면 내려와요.": "Open the release valve and it comes down."
+      }
+    },
+    "187": {
+      "text": {
+        "title": "Concrete mixer drum",
+        "where": "At the back of a concrete mixer truck",
+        "principle": "The spiral blade inside the drum mixes when it turns one way and discharges when it turns the other.",
+        "easy": "When the drum turns one way, the spiral blade mixes the concrete. When it turns the other way, the spiral pushes the concrete out. A mixer truck keeps turning its drum while it drives.",
+        "aka": "Mixer drum，concrete drum",
+        "why": "Concrete hardens if it sits after mixing. The drum keeps turning on the way from the plant to the site to keep the concrete mixed, and at arrival it turns the other way to discharge.",
+        "parts": [
+          "Turning drum",
+          "Spiral blade",
+          "Saddles",
+          "Drive unit"
+        ],
+        "ask": [
+          {
+            "q": "Why is the drum tilted?",
+            "a": "So that at discharge, the concrete flows out naturally toward the lower side."
+          },
+          {
+            "q": "Why is the spiral blade needed?",
+            "a": "In one direction it draws the material deep in and mixes it; in the other direction the blade's slope pushes the material out. One blade does both jobs."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "통이 돌면 재료가 뒤섞여요.": "When the drum turns, the material mixes.",
+        "나선 날개": "The spiral blade",
+        "나선 날개가 재료를 안쪽으로 끌어당겨요.": "The spiral blade draws the material inward.",
+        "내보내기": "Discharge",
+        "반대로 돌면 재료가 밀려 나와요.": "Turning the other way pushes the material out."
+      },
+      "controls": {
+        "방향": "Direction",
+        "내보내기": "Discharge",
+        "섞기": "Mix"
+      },
+      "tags": {
+        "구동 장치": "Drive unit",
+        "나선 날개": "Spiral blade",
+        "도는 통": "Turning drum",
+        "받이": "Hopper",
+        "재료": "Material"
+      },
+      "notes": {
+        "회전": "Rotation",
+        "통 각": "Drum angle",
+        "재료": "Material",
+        "단계": "Step"
+      },
+      "phrases": {
+        "섞기": "Mixing",
+        "3덩어리": "3 lumps",
+        "통이 돌면 재료가 뒤섞여요.": "When the drum turns, the material mixes.",
+        "통을 위가 트인 반 관으로 그렸어요(실제는 둥근 통 전체).": "The drum is drawn as a half-pipe open at the top (a real one is a full round drum).",
+        "반 관은 고정하고 나선 날개의 회전으로 돌아감을 보여요.": "The half-pipe stays fixed, and the spin of the spiral blade shows the turning.",
+        "재료 덩어리를 세 개로 줄여 그렸어요.": "The material lumps are simplified into three.",
+        "내보내기": "Discharging",
+        "정지": "Stopped",
+        "나선 날개가 재료를 안쪽으로 끌어당겨요.": "The spiral blade draws the material inward.",
+        "반대로 돌면 재료가 밀려 나와요.": "Turning the other way pushes the material out."
+      }
+    },
+    "188": {
+      "text": {
+        "title": "Pill counting disc",
+        "where": "Pharmacies · medicine factories",
+        "principle": "A holed disc carries pills one by one and drops them down.",
+        "easy": "A disc with a hole turns. As the hole passes under the hopper, one pill drops into it, the disc carries it around, and at the bottom drops it into the slide. Count how many times the hole has passed, and that is the number of pills.",
+        "aka": "Pill counter，tablet counting disc",
+        "why": "Counting pills by hand is slow and easy to get wrong. With a disc where one hole holds one pill, you can count exactly by counting how many times the hole has passed.",
+        "parts": [
+          "Turning disc",
+          "Hopper",
+          "Slide",
+          "Receiving tray"
+        ],
+        "ask": [
+          {
+            "q": "Why is there only one hole?",
+            "a": "To make it clear that one turn carries one pill. Real counters use several holes to count many pills at once."
+          },
+          {
+            "q": "What if a pill falls out of the hole on the way?",
+            "a": "A real machine covers the holes with a plate so the pill cannot fall out halfway. The model draws the hole carrying the pill all the way around."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "원판이 돌면 구멍이 알약을 한 알씩 실어요.": "When the disc turns, the holes carry the pills one by one.",
+        "구멍과 알약": "The hole and the pill",
+        "구멍 하나에 알약 한 알만 들어가요.": "Only one pill fits in one hole.",
+        "내보내기": "Discharge",
+        "원판 아래에서 알약이 통으로 미끄러져 접시에 떨어져요.": "At the bottom of the disc, the pill slides down the slide into the tray."
+      },
+      "controls": {
+        "돌림": "Spin",
+        "정지": "Stop",
+        "빠르게": "Faster"
+      },
+      "tags": {
+        "구멍": "Hole",
+        "깔때기": "Hopper",
+        "내리는 통": "Slide",
+        "도는 원판": "Turning disc",
+        "받는 접시": "Receiving tray",
+        "알약": "Pill"
+      },
+      "notes": {
+        "원판 각": "Disc angle",
+        "나온 알": "Pills out",
+        "구멍": "Hole",
+        "단계": "Step"
+      },
+      "phrases": {
+        "알": "pills",
+        "실는 중": "Loading",
+        "원판이 돌면 구멍이 알약을 한 알씩 실어요.": "When the disc turns, the holes carry the pills one by one.",
+        "구멍이 알약을 끝까지 실어 나르는 것으로 그렸어요(실제는 덮개 판이 지켜요).": "The hole is drawn carrying the pill all the way around (in real life a cover plate guards it).",
+        "깔때기 속 알약을 두 알로 줄여 그렸어요.": "The pills in the hopper are simplified into two.",
+        "세어 나온 알약을 접시 위 두 알로 그렸어요(실제는 병에 쌓여요).": "The counted pills are drawn as two on the tray (in real life they pile up in a bottle).",
+        "나르는 중": "Carrying",
+        "배출": "Discharging",
+        "비었음": "Empty",
+        "구멍 하나에 알약 한 알만 들어가요.": "Only one pill fits in one hole.",
+        "원판 아래에서 알약이 통으로 미끄러져 접시에 떨어져요.": "At the bottom of the disc, the pill slides down the slide into the tray."
+      }
+    },
+    "189": {
+      "text": {
+        "title": "Stamping press",
+        "where": "Factories · metalworking",
+        "principle": "A heavy wheel and a crank stamp the ram down.",
+        "easy": "The heavy wheel spins around, gathering force. When the crank turns, the connecting rod stamps the ram down. At the moment of the stamp, the workpiece is pressed into shape.",
+        "aka": "Mechanical press，crank press",
+        "why": "Pressing metal firmly needs a big force for an instant. A press uses a heavy wheel because spending the force the wheel gathered slowly, all at one instant, gives a very big force.",
+        "parts": [
+          "Heavy wheel",
+          "Crank",
+          "Connecting rod",
+          "Ram"
+        ],
+        "ask": [
+          {
+            "q": "Why is the wheel made heavy?",
+            "a": "A heavy wheel, once it starts turning, does not like to stop. Thanks to that, the force it stored lets it give a very big push at the moment of pressing."
+          },
+          {
+            "q": "What does the crank do?",
+            "a": "It changes the wheel's round-and-round motion into the ram's up-and-down motion."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "무거운 바퀴가 돌면 크랭크가 누름대를 내리찍어요.": "When the heavy wheel turns, the crank stamps the ram down.",
+        "바퀴와 크랭크": "The wheel and crank",
+        "바퀴에 모인 힘이 한순간에 쓰여요.": "The force gathered in the wheel is spent in one instant.",
+        "누르는 순간": "The pressing moment",
+        "내리찍은 누름대가 물건을 눌러 만들어요.": "The stamped-down ram presses the workpiece into shape."
+      },
+      "controls": {
+        "돌림": "Spin",
+        "정지": "Stop",
+        "빠르게": "Faster"
+      },
+      "tags": {
+        "누름대": "Ram",
+        "도는 바퀴": "Turning wheel",
+        "물건": "Workpiece",
+        "연결봉": "Connecting rod",
+        "크랭크 핀": "Crank pin",
+        "하판 몰드": "Bottom die"
+      },
+      "notes": {
+        "바퀴": "Wheel",
+        "누름대 아래": "Under the ram",
+        "프레스": "Press",
+        "단계": "Step"
+      },
+      "phrases": {
+        "칸": "units",
+        "내려찍는 중": "Stamping down",
+        "무거운 바퀴가 돌면 크랭크가 누름대를 내리찍어요.": "When the heavy wheel turns, the crank stamps the ram down.",
+        "실제는 모터와 벨트가 바퀴를 돌려요(모형은 바퀴가 계속 돌아요).": "In real life a motor and belt turn the wheel (the model just keeps the wheel spinning).",
+        "누름대가 물건에 닿는 순간에만 물건이 살짝 눌려요.": "The workpiece squashes a little only at the instant the ram touches it.",
+        "프레스 몸통을 C형 등뼈·팔로 줄였어요.": "The press body is simplified into a C-shaped spine and arm.",
+        "올라오는 중": "Rising",
+        "바퀴에 모인 힘이 한순간에 쓰여요.": "The force gathered in the wheel is spent in one instant.",
+        "내리찍은 누름대가 물건을 눌러 만들어요.": "The stamped-down ram presses the workpiece into shape."
+      }
+    },
+    "190": {
+      "text": {
+        "title": "The two halves of an elevator door",
+        "where": "At an elevator landing",
+        "principle": "One door is hung on the belt's top run and one on the bottom run, so they open in opposite directions.",
+        "easy": "A belt runs above the door. The left door hangs on the belt's top run and the right door on the bottom run, so when the belt turns, both doors slide apart at the same time.",
+        "aka": "Elevator door，landing door",
+        "why": "Elevator doors must open at the same speed at the same time, so nobody gets pinched between them. The top and bottom runs of a belt naturally flow in opposite directions, so hanging one door on each opens them both at once in opposite directions.",
+        "parts": [
+          "Two door panels",
+          "Belt",
+          "Pulleys",
+          "Motor"
+        ],
+        "ask": [
+          {
+            "q": "Why does the belt flow opposite ways on the top and bottom?",
+            "a": "Because the belt is a loop wrapped around the pulleys, its direction of travel is exactly opposite on the top and bottom runs."
+          },
+          {
+            "q": "Why couldn't you draw the doors sliding into the wall?",
+            "a": "The door pockets are hidden inside the wall, so they cannot be seen from outside. The model shows the opening with the doors sliding across the wall's front face."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "벨트가 돌면 두 짝 문이 동시에 열려요.": "When the belt turns, both door panels open at once.",
+        "벨트와 풀리": "The belt and pulleys",
+        "위 줄과 아래 줄이 서로 반대로 흘러요.": "The top and bottom runs flow in opposite directions.",
+        "열리고 닫힘": "Opening and closing",
+        "왼문은 왼쪽으로, 오른문은 오른쪽으로 미끄러져요.": "The left door slides left and the right door slides right."
+      },
+      "controls": {
+        "문": "Door",
+        "닫기": "Close",
+        "열기": "Open"
+      },
+      "tags": {
+        "모터": "Motor",
+        "문틀": "Door frame",
+        "벨트": "Belt",
+        "엘리베이터 문": "Elevator door",
+        "오른쪽 문": "Right door",
+        "왼쪽 문": "Left door",
+        "풀리": "Pulley"
+      },
+      "notes": {
+        "문": "Door",
+        "열림 정도": "How open",
+        "벨트 각": "Belt angle",
+        "단계": "Step"
+      },
+      "phrases": {
+        "열리는 중": "Opening",
+        "벨트가 돌면 두 짝 문이 동시에 열려요.": "When the belt turns, both door panels open at once.",
+        "문이 벽 앞면을 미끄러지듯 열려요(실제는 문주머니로 들어가요).": "The doors open by sliding across the wall's front face (in real life they slide into door pockets).",
+        "벨트 반 바퀴로 문을 다 열어요.": "Half a turn of the belt opens the doors fully.",
+        "모터를 상자 하나로 줄였어요.": "The motor is simplified into one box.",
+        "열림": "Open",
+        "닫히는 중": "Closing",
+        "닫힘": "Closed",
+        "고정": "Held",
+        "위 줄과 아래 줄이 서로 반대로 흘러요.": "The top and bottom runs flow in opposite directions.",
+        "왼문은 왼쪽으로, 오른문은 오른쪽으로 미끄러져요.": "The left door slides left and the right door slides right."
+      }
+    },
+    "191": {
+      "text": {
+        "title": "Roll-up shop door",
+        "where": "Shop entrances · warehouses",
+        "principle": "A spring in the drum takes the door's weight and rolls the door up with ease.",
+        "easy": "Inside the drum above the door there is a tightly twisted spring. The spring carries the door's weight instead of you, so the door rolls up into the drum with just a small turn of the crank. When it comes down, the spring slowly uncoils and the door comes back down.",
+        "aka": "Rolling shutter · roller door",
+        "why": "A door that rolls upward takes no room while it opens. Even a heavy door becomes light because the spring carries its weight, so one hand can open and close it.",
+        "parts": [
+          "Door slats",
+          "Drum",
+          "Spring",
+          "Motor"
+        ],
+        "ask": [
+          {
+            "q": "What happens without the spring?",
+            "a": "The crank would have to carry the whole weight of the door, so it would be very heavy, and the door would just drop when coming down."
+          },
+          {
+            "q": "How does the door fit into the drum?",
+            "a": "The door is made of many slats, so when it rolls into the drum the slats join up and wind into the drum like a roll."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "통이 돌면 문이 감겨 올라가요.": "When the drum turns, the door rolls up.",
+        "통과 용수철": "Drum and spring",
+        "통 속 용수철이 문 무게를 덜어 줘요.": "The spring in the drum carries the door's weight.",
+        "문 살": "Door slats",
+        "살이 이어진 문이 하나로 감겨 올라가요.": "The slats join into one sheet and roll up together."
+      },
+      "controls": {
+        "문": "Door",
+        "닫힘": "Closed",
+        "열림": "Open"
+      },
+      "tags": {
+        "감아 올리는 문": "Roll-up door",
+        "모터": "Motor",
+        "문 살": "Door slats",
+        "문틀": "Door frame",
+        "아래 레일": "Bottom rail",
+        "용수철 끝": "Spring end",
+        "용수철 통": "Spring drum"
+      },
+      "notes": {
+        "문": "Door",
+        "열림 정도": "How open",
+        "통 각": "Drum angle",
+        "단계": "State"
+      },
+      "phrases": {
+        "열리는 중": "Opening",
+        "통이 돌면 문이 감겨 올라가요.": "When the drum turns, the door rolls up.",
+        "살이 위로 이동하며 상인방 뒤로 들어가는 것으로 그렸어요(실제는 통에 감겨요).": "The slats move up and slide behind the header (real doors roll into a drum).",
+        "통 속 용수철은 통 끝의 나선 표시로만 보여요.": "The spring in the drum is shown only as a spiral at the drum's end.",
+        "모터를 상자 하나로 줄였어요.": "The motor is simplified into one box.",
+        "열림": "Open",
+        "닫히는 중": "Closing",
+        "닫힘": "Closed",
+        "고정": "Held",
+        "통 속 용수철이 문 무게를 덜어 줘요.": "The spring in the drum carries the door's weight.",
+        "살이 이어진 문이 하나로 감겨 올라가요.": "The slats join into one sheet and roll up together."
+      }
+    },
+    "192": {
+      "text": {
+        "title": "Revolving door",
+        "where": "Building entrances · hotels",
+        "principle": "The wings always touch the wall, so outside air cannot rush straight in.",
+        "easy": "In a revolving door, several wings turn inside a round wall. The wing tips always touch the wall, so there is never an open gap, and people ride around in the turning rooms to get in and out. Outside wind cannot rush straight in either.",
+        "aka": "Revolving door",
+        "why": "If a building door is left wide open, wind and heated or cooled air all escape. A revolving door keeps the door always closed and only carries people around, so you can come and go while the indoor temperature stays put.",
+        "parts": [
+          "Turning wings",
+          "Center shaft",
+          "Round wall",
+          "Flow arrows"
+        ],
+        "ask": [
+          {
+            "q": "Why does a revolving door have to keep turning?",
+            "a": "If it stopped with a door open, the inside and the outside would connect straight away. Only while it turns do the wings and the wall keep blocking."
+          },
+          {
+            "q": "How many wings can there be?",
+            "a": "Usually three or four. More wings make the rooms smaller, and fewer wings make them bigger."
+          }
+        ]
+      },
+      "stages": {
+        "위에서": "From above",
+        "날개가 돌면 방이 돌아 사람을 실어 나르세요.": "When the wings turn, the rooms turn and carry people around.",
+        "날개와 축": "Wings and shaft",
+        "날개 끝은 항상 벽에 닿아 있어요.": "The wing tips always touch the wall.",
+        "벽과 출입문": "Wall and doors",
+        "벽과 날개가 막아 있어 바깥 공기가 곧장 들어오지 못해요.": "The wall and wings block the way, so outside air cannot rush straight in."
+      },
+      "controls": {
+        "회전": "Turn",
+        "정지": "Stop",
+        "빠르게": "Fast"
+      },
+      "tags": {
+        "날개": "Wing",
+        "날개 끝": "Wing tip",
+        "둥근 벽": "Round wall",
+        "중앙 축": "Center shaft",
+        "출입구": "Entrance",
+        "회전 날개": "Turning wing",
+        "흐름 화살표": "Flow arrow"
+      },
+      "notes": {
+        "회전 속도": "Turn speed",
+        "누적 각": "Total angle",
+        "날개": "Wings",
+        "단계": "State"
+      },
+      "phrases": {
+        "3개": "3 wings",
+        "회전 중": "Turning",
+        "날개가 돌면 방이 돌아 사람을 실어 나르세요.": "When the wings turn, the rooms turn and carry people around.",
+        "유리를 빼고 살(패널)만 그렸어요.": "Only the slats (panels) are drawn, without the glass.",
+        "회전 속도를 아주 느리게 그렸어요(실제는 사람 걸음 속도에 맞춰요).": "The turning speed is drawn very slowly (real doors match a person's walking pace).",
+        "천장과 바닥 무늬를 생략했어요.": "The ceiling and floor patterns are left out.",
+        "정지": "Stopped",
+        "날개 끝은 항상 벽에 닿아 있어요.": "The wing tips always touch the wall.",
+        "벽과 날개가 막아 있어 바깥 공기가 곧장 들어오지 못해요.": "The wall and wings block the way, so outside air cannot rush straight in."
+      }
+    },
+    "193": {
+      "text": {
+        "title": "Bearings that cut off ground shaking",
+        "where": "Under big buildings · hospitals · data centers",
+        "principle": "Rubber bearings under the building bend sideways and pass on less of the shaking.",
+        "easy": "Under the very bottom of the building there are bearings layered with rubber and steel plates. When the ground shakes, the rubber bends sideways and soaks up the shaking, so the building only sways a little.",
+        "aka": "Seismic isolation bearing · laminated rubber bearing",
+        "why": "In an earthquake a building can shake and fall. If bending bearings sit between the building and the ground, the ground's shaking is not passed on fully, so the building survives.",
+        "parts": [
+          "Ground plate",
+          "Layered bearing",
+          "Building",
+          "Shake arrows"
+        ],
+        "ask": [
+          {
+            "q": "Wouldn't rubber alone do?",
+            "a": "Rubber alone cannot hold the building's weight. Thin steel plates are layered in so the bearing carries the weight and only bends sideways."
+          },
+          {
+            "q": "If the bearing bends, won't the building topple?",
+            "a": "Even while bending, the force holding the weight upward stays the same, so the building stands straight, and when the shaking ends the bearing returns to its shape."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "땅이 흔들려도 건물은 조금만 흔들려요.": "Even when the ground shakes, the building sways only a little.",
+        "받침 확대": "Bearing close-up",
+        "고무 층이 옆으로 휘어 흔들림을 먹어요.": "The rubber layers bend sideways and soak up the shaking.",
+        "흔들림 비교": "Shaking compared",
+        "전달되는 흔들림은 1/4이면 충분해요.": "Passing on only one quarter of the shaking is enough."
+      },
+      "controls": {
+        "진동": "Quake",
+        "잔잔": "Calm",
+        "강진": "Strong quake"
+      },
+      "tags": {
+        "건물": "Building",
+        "고무 층": "Rubber layer",
+        "땅판": "Ground plate",
+        "적층 받침": "Layered bearing",
+        "철판": "Steel plate",
+        "흔들림 비교": "Shake comparison"
+      },
+      "notes": {
+        "땅 흔들림": "Ground shake",
+        "건물 흔들림": "Building sway",
+        "흔들림 감쇠": "Shake damping",
+        "단계": "State"
+      },
+      "phrases": {
+        "칸": "units",
+        "진동 중": "Quaking",
+        "땅이 흔들려도 건물은 조금만 흔들려요.": "Even when the ground shakes, the building sways only a little.",
+        "건물 흔들림을 실제보다 크게 그렸어요(실제는 더 조금 흔들려요).": "The building's sway is drawn bigger than in real life (it actually sways even less).",
+        "고무와 철판을 각 4장으로 줄였어요.": "The rubber and steel plates are reduced to four each.",
+        "지진파를 화살표로만 그렸어요.": "The seismic wave is drawn only as arrows.",
+        "멈춤": "Stopped",
+        "고무 층이 옆으로 휘어 흔들림을 먹어요.": "The rubber layers bend sideways and soak up the shaking.",
+        "전달되는 흔들림은 1/4이면 충분해요.": "Passing on only one quarter of the shaking is enough."
+      }
+    },
+    "194": {
+      "text": {
+        "title": "Syringe plunger pump",
+        "where": "Hospitals · labs · precise dosing",
+        "principle": "A motor and a screw push the plunger very slowly to give medicine.",
+        "easy": "When the motor turns the screw, the nut creeps forward a tiny bit at a time and pushes the syringe plunger slowly. The plunger moves only a little per turn of the screw, so the medicine can be given very precisely and slowly.",
+        "aka": "Syringe pump · precision infusion pump",
+        "why": "When medicine must be given in small, exact amounts, pushing by hand makes the amount wobble. If a screw pushes the plunger very slowly, the amount of medicine given per hour can be matched exactly.",
+        "parts": [
+          "Syringe",
+          "Screw",
+          "Nut",
+          "Motor"
+        ],
+        "ask": [
+          {
+            "q": "How can a screw push the plunger so slowly?",
+            "a": "One turn of the screw moves the nut forward only by the pitch. With a small pitch, even a fast spin moves the plunger very slowly."
+          },
+          {
+            "q": "Where is such a pump used?",
+            "a": "In hospitals to drip an IV slowly, or in labs to move an exact amount of liquid."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "모터가 나사를 돌면 밀대가 천천히 밀려요.": "When the motor turns the screw, the plunger is pushed slowly.",
+        "나사와 앞나사": "Screw and nut",
+        "나사 한 바퀴에 밀대는 조금씩만 앞으로 가요.": "One turn of the screw moves the plunger only a little.",
+        "배출": "Dispensing",
+        "바늘 끝에서 약방울이 떨어져 약병에 들어가요.": "Drops fall from the needle tip into the medicine vial."
+      },
+      "controls": {
+        "회전": "Turn",
+        "정지": "Stop",
+        "빠르게": "Fast"
+      },
+      "tags": {
+        "나사": "Screw",
+        "모터": "Motor",
+        "바늘": "Needle",
+        "앞나사": "Nut",
+        "약방울": "Medicine drop",
+        "약병": "Medicine vial",
+        "주사기": "Syringe"
+      },
+      "notes": {
+        "밀대 진행": "Plunger travel",
+        "나사 각": "Screw angle",
+        "약방울": "Drops",
+        "단계": "State"
+      },
+      "phrases": {
+        "방울": "drop(s)",
+        "밀어 넣는 중": "Pushing in",
+        "모터가 나사를 돌면 밀대가 천천히 밀려요.": "When the motor turns the screw, the plunger is pushed slowly.",
+        "다 쓴 주사기를 빠르게 되감아 반복해요(실제는 새 주사기로 바꿔요).": "The used syringe is rewound quickly to repeat (in real life you change to a new syringe).",
+        "나사의 나사산을 한 줄로 줄였어요.": "The screw thread is reduced to a single ridge.",
+        "약병과 약방울을 하나로 줄였어요.": "The medicine vial and drops are reduced to one.",
+        "대기": "Waiting",
+        "되감는 중": "Rewinding",
+        "닫힘": "Closed",
+        "나사 한 바퀴에 밀대는 조금씩만 앞으로 가요.": "One turn of the screw moves the plunger only a little.",
+        "바늘 끝에서 약방울이 떨어져 약병에 들어가요.": "Drops fall from the needle tip into the medicine vial."
+      }
+    },
+    "195": {
+      "text": {
+        "title": "Bicycle bell",
+        "where": "Bicycle handlebars",
+        "principle": "The lever spins a gear so a small striker hits the inside of the dome.",
+        "easy": "Tap the lever and the bell dome whips around. A striker hung inside the dome swings the other way and taps the inside again and again, making the “ring-ring” sound.",
+        "aka": "Bicycle bell · rotary bell",
+        "why": "A bicycle announces you with sound and prevents accidents. A bell must make a big sound with a tiny push, so the pushing force is gathered into the dome's spin and made to strike the dome.",
+        "parts": [
+          "Lever",
+          "Bell dome",
+          "Striker",
+          "Spring"
+        ],
+        "ask": [
+          {
+            "q": "Why does the “ring-ring” sound come twice in a row?",
+            "a": "While the dome spins, the striker taps the inside again and again. The taps come so fast that they sound like one long ring."
+          },
+          {
+            "q": "Why does the lever come back even after I let go?",
+            "a": "A spring pushes the lever back to its place, ready for the next press."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "손잡이를 누르면 벨이 띠링 울려요.": "Press the lever and the bell rings out.",
+        "벨 확대": "Bell close-up",
+        "돔이 돌 때 추가 반대로 흔들려 돔을 두드려요.": "As the dome turns, the striker swings the other way and taps it.",
+        "손잡이": "Lever",
+        "손을 떼면 스프링이 손잡이를 되돌려요.": "Let go and the spring returns the lever."
+      },
+      "controls": {
+        "누름": "Press",
+        "뗌": "Release"
+      },
+      "tags": {
+        "벨 돔": "Bell dome",
+        "손잡이": "Lever",
+        "스프링": "Spring",
+        "추": "Striker",
+        "핸들바": "Handlebar",
+        "핸들바 기둥": "Handlebar post"
+      },
+      "notes": {
+        "손잡이 각": "Lever angle",
+        "돔 각": "Dome angle",
+        "추 흔들림": "Striker swing",
+        "단계": "State"
+      },
+      "phrases": {
+        "기다림": "Waiting",
+        "손잡이를 누르면 벨이 띠링 울려요.": "Press the lever and the bell rings out.",
+        "랙 기어 물림을 레버-돔 연결로 줄였어요.": "The rack-gear mesh is simplified into a lever-to-dome link.",
+        "추를 매단 공 하나로 줄였어요.": "The striker is reduced to a single hanging ball.",
+        "핸들바를 기둥 하나로 줄였어요.": "The handlebar is reduced to one post.",
+        "누르는 중": "Pressing",
+        "울리는 중": "Ringing",
+        "돔이 돌 때 추가 반대로 흔들려 돔을 두드려요.": "As the dome turns, the striker swings the other way and taps it.",
+        "손을 떼면 스프링이 손잡이를 되돌려요.": "Let go and the spring returns the lever."
+      }
+    },
+    "196": {
+      "text": {
+        "title": "Pedal drum",
+        "where": "Performance stages · pungmul troupes",
+        "principle": "A pedal, a chain and a cam swing a beater to strike the drum.",
+        "easy": "Press the pedal and it tilts, pulling the chain. The chain turns the pulley on the beater's axle, so the beater swings forward and strikes the drumhead. Let go of the pedal and the beater comes back to its place.",
+        "aka": "Pedal drum · foot drum",
+        "why": "Striking a drum needs a stick, but sometimes your hands are busy dancing or playing, and you still need the drum sound. A pedal worked by the foot does that job for you.",
+        "parts": [
+          "Barrel drum",
+          "Beater",
+          "Chain",
+          "Pedal"
+        ],
+        "ask": [
+          {
+            "q": "Will the drum sound even with a light press?",
+            "a": "The chain pulls as deep as you press, and the beater moves that much too. Press hard enough to reach the drumhead for a loud sound."
+          },
+          {
+            "q": "Why does the beater return when the pedal is released?",
+            "a": "A real pedal has a spring wound on the axle that pulls the beater back. The model leaves that spring out and draws the beater returning on its own."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "발판을 밟으면 채가 휙 휘둘려 북을 쳐요.": "Press the pedal and the beater swings out to strike the drum.",
+        "채와 캠": "Beater and cam",
+        "발판이 기울면 사슬이 도르래를 당겨 채가 앞으로 쏠려요.": "Tilt the pedal and the chain pulls the pulley, so the beater leans forward.",
+        "발판": "Pedal",
+        "발판을 떼면 채가 제자리로 돌아와요.": "Let go and the beater returns to its place."
+      },
+      "controls": {
+        "밟음": "Press",
+        "뗌": "Release"
+      },
+      "tags": {
+        "발판": "Pedal",
+        "사슬": "Chain",
+        "채": "Beater",
+        "캠": "Cam",
+        "큰북": "Barrel drum"
+      },
+      "notes": {
+        "발판 각": "Pedal angle",
+        "채 각": "Beater angle",
+        "사슬": "Chain",
+        "단계": "State"
+      },
+      "phrases": {
+        "기다림": "Waiting",
+        "발판을 밟으면 채가 휙 휘둘려 북을 쳐요.": "Press the pedal and the beater swings out to strike the drum.",
+        "되돌아오는 스프링을 그리지 않았어요(채가 알아서 돌아와요).": "The return spring is not drawn (the beater comes back on its own).",
+        "북통의 장식 몇 개를 뺐어요.": "Some decorations of the drum shell are left out.",
+        "사슬을 한 줄로 줄였어요.": "The chain is reduced to a single strand.",
+        "밟는 중": "Pressing",
+        "돌아오는 중": "Returning",
+        "발판이 기울면 사슬이 도르래를 당겨 채가 앞으로 쏠려요.": "Tilt the pedal and the chain pulls the pulley, so the beater leans forward.",
+        "발판을 떼면 채가 제자리로 돌아와요.": "Let go and the beater returns to its place."
+      }
+    },
+    "197": {
+      "text": {
+        "title": "String-pull spinning-top launcher",
+        "where": "Toys · top spinning play",
+        "principle": "Pulling the toothed ribbon spins the top fast through a small gear.",
+        "easy": "Snap the toothed ribbon out and its teeth mesh with a small gear. The gear meshes with the teeth on the top's rim, so the top spins very fast for a moment and leaps up to launch.",
+        "aka": "Top launcher · string launcher",
+        "why": "Twisting a top with your fingers is weak. Pulling a long ribbon fast gathers a lot of force in a short time, so the top can spin much faster.",
+        "parts": [
+          "Toothed ribbon",
+          "Small gear",
+          "Spinning top",
+          "Launcher body"
+        ],
+        "ask": [
+          {
+            "q": "Why does the top spin slowly if I pull the ribbon slowly?",
+            "a": "The top's speed matches how fast you pull the ribbon. Over the same distance, only a fast pull gathers a big instant force and spins the top fast."
+          },
+          {
+            "q": "Why does the top keep spinning after the ribbon is let go?",
+            "a": "A spinning top has inertia. When the launcher's click release separates the gear, the top meets less resistance and keeps spinning for a long time."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.": "Snap the ribbon and the top spins fast and launches.",
+        "줄과 기어": "Ribbon and gear",
+        "줄 이빨이 작은 기어를 물고, 기어가 팽이 테를 물아요.": "The ribbon's teeth mesh the small gear, and the gear meshes the top's rim.",
+        "팽이": "Top",
+        "팽이는 한번 빨라지면 관성으로 한참 돌아요.": "Once fast, the top keeps spinning on inertia for a long time."
+      },
+      "controls": {
+        "당김": "Pull",
+        "놓음": "Let go",
+        "완전히": "Fully"
+      },
+      "tags": {
+        "발사기": "Launcher",
+        "작은 기어": "Small gear",
+        "줄": "Ribbon",
+        "팽이": "Top"
+      },
+      "notes": {
+        "줄 나온 길이": "Ribbon out",
+        "팽이 각": "Top angle",
+        "빠르기": "Speed",
+        "단계": "State"
+      },
+      "phrases": {
+        "칸": "units",
+        "기다림": "Waiting",
+        "줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.": "Snap the ribbon and the top spins fast and launches.",
+        "팽이를 떼어 던지는 장면을 뺐어요(제자리에서 떠올라 발사).": "Throwing the top out is left out (it rises and launches in place).",
+        "래칫(딸깍) 장치를 뺐어요.": "The ratchet (click) mechanism is left out.",
+        "줄 이빨을 6개만 그렸어요.": "Only 6 ribbon teeth are drawn.",
+        "당기는 중": "Pulling",
+        "발사": "Launch",
+        "빙빙": "Spinning",
+        "되감는 중": "Rewinding",
+        "줄 이빨이 작은 기어를 물고, 기어가 팽이 테를 물아요.": "The ribbon's teeth mesh the small gear, and the gear meshes the top's rim.",
+        "팽이는 한번 빨라지면 관성으로 한참 돌아요.": "Once fast, the top keeps spinning on inertia for a long time."
+      }
+    },
+    "198": {
+      "text": {
+        "title": "Metronome",
+        "where": "In front of sheet music · practice rooms",
+        "principle": "A mainspring and a pendulum tick, and the weight's height changes the tempo.",
+        "easy": "The mainspring keeps pushing the pendulum so it ticks back and forth. Slide the weight up the pendulum and the swinging part gets shorter, so the ticking speeds up; slide it down and it slows down.",
+        "aka": "Metronome · beat maker",
+        "why": "When the beat wanders while you play, the song goes off track. A mainspring pushes the pendulum steadily, better than counting yourself, so the beat stays exact.",
+        "parts": [
+          "Body",
+          "Pendulum",
+          "Weight",
+          "Winding key"
+        ],
+        "ask": [
+          {
+            "q": "Why does it tick faster when the weight goes up?",
+            "a": "With the weight high, the swinging part of the pendulum gets shorter. A short swing takes less time for one trip, so the ticking speeds up."
+          },
+          {
+            "q": "Why does the winding key turn?",
+            "a": "Turning the key winds the mainspring. The wound spring slowly unwinds and keeps pushing the pendulum, so the ticking never stops."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "추를 위로 올리면 똑딱이 빨라져요.": "Slide the weight up and the ticking speeds up.",
+        "흔들이": "Pendulum",
+        "추가 흔들이의 어디에 있느냐가 빠르기를 정해요.": "Where the weight sits on the pendulum decides the tempo.",
+        "태엽 키": "Winding key",
+        "태엽이 흔들을 계속 밀어 똑딱이 멈추지 않아요.": "The spring keeps pushing the pendulum, so the ticking never stops."
+      },
+      "controls": {
+        "추": "Weight",
+        "느리게": "Slow",
+        "빠르게": "Fast"
+      },
+      "tags": {
+        "감는 키": "Winding key",
+        "몸통": "Body",
+        "추": "Weight",
+        "흔들이": "Pendulum"
+      },
+      "notes": {
+        "빠르기": "Tempo",
+        "추 높이": "Weight height",
+        "흔들이 각": "Pendulum angle",
+        "단계": "State"
+      },
+      "phrases": {
+        "박/분": "beats/min",
+        "칸": "units",
+        "똑딱": "Tick-tock",
+        "추를 위로 올리면 똑딱이 빨라져요.": "Slide the weight up and the ticking speeds up.",
+        "태엽 기어 장치를 뺐어요(감는 키만 그렸어요).": "The spring gearwork is left out (only the winding key is drawn).",
+        "똑딱 소리 대신 흔들이로 보여요.": "Instead of a tick sound, you see the pendulum itself.",
+        "눈금을 5칸만 그렸어요.": "Only 5 scale marks are drawn.",
+        "추가 흔들이의 어디에 있느냐가 빠르기를 정해요.": "Where the weight sits on the pendulum decides the tempo.",
+        "태엽이 흔들을 계속 밀어 똑딱이 멈추지 않아요.": "The spring keeps pushing the pendulum, so the ticking never stops."
+      }
+    },
+    "199": {
+      "text": {
+        "title": "Weight stack exercise machine",
+        "where": "Gyms · exercise classes",
+        "principle": "A cable and pulleys lift exactly as many plates as the pin selects.",
+        "easy": "Pull the handle down and the cable runs over pulleys to lift the upper plates the pin has chosen. Stick the pin in lower, and more plates rise together.",
+        "aka": "Cable machine · weight machine",
+        "why": "Lifting an iron block directly makes it hard to get into position and can be dangerous. With a cable and pulleys changing the direction and a pin choosing the weight, anyone can do the same exercise safely.",
+        "parts": [
+          "Tower",
+          "Cable",
+          "Pulleys",
+          "Weight plates"
+        ],
+        "ask": [
+          {
+            "q": "Why does it get heavier when the pin goes lower?",
+            "a": "Every plate above the pin hangs on the cable and rises together. The lower the pin, the more plates come up, and the heavier it gets."
+          },
+          {
+            "q": "What do the pulleys do?",
+            "a": "They change the direction of the pull. They turn a lifting force into a downward pull so you can exercise comfortably while seated."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "손잡이를 당기면 고른 추가 쏙 올라가요.": "Pull the handle and the chosen plates rise.",
+        "추": "Plates",
+        "핀이 있는 자리 위의 추판만 같이 올라가요.": "Only the plates above the pin rise together.",
+        "손잡이": "Handle",
+        "손을 놓으면 추 무게가 손잡이를 다시 올려요.": "Let go and the plates' weight raises the handle again."
+      },
+      "controls": {
+        "당김": "Pull",
+        "놓음": "Let go",
+        "완전히": "Fully"
+      },
+      "tags": {
+        "기둥": "Tower",
+        "도르래": "Pulley",
+        "손잡이": "Handle",
+        "줄": "Cable",
+        "추": "Plates",
+        "핀": "Pin"
+      },
+      "notes": {
+        "들어올림": "Lift",
+        "손잡이": "Handle",
+        "고른 추": "Chosen plates",
+        "단계": "State"
+      },
+      "phrases": {
+        "칸": "units",
+        "칸 내려감": "units down",
+        "위 3칸": "top 3",
+        "기다림": "Waiting",
+        "손잡이를 당기면 고른 추가 쏙 올라가요.": "Pull the handle and the chosen plates rise.",
+        "고른 추 수를 위 3칸으로 고정했어요.": "The number of chosen plates is fixed to the top 3.",
+        "래칫·케이블 잠금을 뺐어요.": "The ratchet and cable lock are left out.",
+        "추판을 6장으로 줄였어요.": "The plates are reduced to six.",
+        "당기는 중": "Pulling",
+        "유지": "Holding",
+        "놓는 중": "Releasing",
+        "핀이 있는 자리 위의 추판만 같이 올라가요.": "Only the plates above the pin rise together.",
+        "손을 놓으면 추 무게가 손잡이를 다시 올려요.": "Let go and the plates' weight raises the handle again."
+      }
+    },
+    "200": {
+      "text": {
+        "title": "Jack-in-the-box",
+        "where": "Toys · playrooms",
+        "principle": "While you turn the handle, the latch lets go and a spring figure pops out.",
+        "easy": "Crank the handle and the spring inside the box gets squeezed. The moment the latch lets go, the spring stretches out all at once, the figure shoots up, and the lid flies open.",
+        "aka": "Jack-in-the-box · surprise toy",
+        "why": "Even the same figure is far more surprising when it pops out suddenly. A spring stores force slowly and releases it in an instant, which is just right for startling someone.",
+        "parts": [
+          "Box",
+          "Handle",
+          "Latch",
+          "Spring figure"
+        ],
+        "ask": [
+          {
+            "q": "How can a spring make the figure pop?",
+            "a": "Pressing the spring stores force as energy. When the latch lets go, the stored energy is released all at once and the figure shoots up fast."
+          },
+          {
+            "q": "Why does the lid open backward instead of forward?",
+            "a": "The hinge is placed at the back so the rising figure does not hit the lid. Opening backward clears the path for the figure."
+          }
+        ]
+      },
+      "stages": {
+        "겉모습": "Outside",
+        "손잡이를 돌리다 걸쇠가 풀리면 인형이 튀어나와요.": "Turning the handle, the latch lets go and the figure pops out.",
+        "인형": "Figure",
+        "감은 용수철이 펴지는 힘이 인형을 들어 올려요.": "The stretched spring's force lifts the figure up.",
+        "손잡이": "Handle",
+        "뚜껑은 경첩으로 뒤로 힙 열려요.": "The lid hinges at the back and swings open."
+      },
+      "controls": {
+        "감기": "Wind",
+        "놓음": "Let go",
+        "완전히": "Fully"
+      },
+      "tags": {
+        "걸쇠": "Latch",
+        "뚜껑": "Lid",
+        "상자": "Box",
+        "손잡이": "Handle",
+        "용수철": "Spring",
+        "인형": "Figure"
+      },
+      "notes": {
+        "감은 각": "Wound angle",
+        "뚜껑": "Lid",
+        "인형": "Figure",
+        "단계": "State"
+      },
+      "phrases": {
+        "닫힘": "Closed",
+        "안": "In",
+        "기다림": "Waiting",
+        "손잡이를 돌리다 걸쇠가 풀리면 인형이 튀어나와요.": "Turning the handle, the latch lets go and the figure pops out.",
+        "태엽 기어 장치를 뺐어요(손잡이만 그렸어요).": "The spring gearwork is left out (only the handle is drawn).",
+        "인형을 머리·몸통·나비넥타이로 줄였어요.": "The figure is reduced to a head, body and bow tie.",
+        "용수철을 5겹 나선으로 줄였어요.": "The spring is reduced to a 5-coil spiral.",
+        "감기는 중": "Winding",
+        "열림": "Open",
+        "튀어나옴": "Popping out",
+        "밖": "Out",
+        "나와 있음": "Out of the box",
+        "들어가는 중": "Going back in",
+        "감은 용수철이 펴지는 힘이 인형을 들어 올려요.": "The stretched spring's force lifts the figure up.",
+        "뚜껑은 경첩으로 뒤로 힙 열려요.": "The lid hinges at the back and swings open."
+      }
     }
   }
 }

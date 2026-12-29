@@ -1,0 +1,74 @@
+{
+  "n": 157,
+  "text": {
+    "title": "Paper hole punch",
+    "where": "Desk · office",
+    "principle": "Pressing the handle turns the lever around the pivot and lowers the round knife to punch a hole in the paper. The knife is close to the pivot, so the force the knife presses with is 1.51 times the hand's. Releasing the handle, the spring lifts the lever.",
+    "easy": "Press the handle down and the lever turns, bringing the round knife down to cut into the paper. The knife is closer to the pivot than the handle, so even a small force reaches it enlarged. Take your hand off and the spring pushes the lever up, and the cut-out paper pieces pile up inside the base-plate hole.",
+    "parts": [
+      "Lever",
+      "Round knife",
+      "Base plate",
+      "Spring",
+      "Pivot"
+    ],
+    "aka": "Punch, one-hole punch",
+    "why": "You need holes to file documents. Stabbing with a sharp pencil tears the paper, but a round knife pressing on a firm plate cuts it cleanly. Thanks to the lever, the hand's force grows 1.51 times.",
+    "ask": [
+      {
+        "q": "What happens if you punch through many sheets stacked?",
+        "a": "If the knife's pressing force is not enough, the paper tears. Real ones punch two or three sheets at a time."
+      },
+      {
+        "q": "Why is it bad if the base-plate hole gets clogged?",
+        "a": "If the cut pieces fill the hole, the knife cannot go down further. You have to empty the pieces under the hole."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "손잡이를 누르면 지레가 돌아 둥근 칼이 내려와 종이에 구멍을 내요.": "Press the handle and the lever turns, bringing the round knife down to punch a hole in the paper.",
+    "지레": "Lever",
+    "손잡이가 받침점에서 칼보다 멀어요. 그래서 칼이 누르는 힘이 손보다 1.51배 커져요.": "The handle is farther from the pivot than the knife. So the force the knife presses with grows 1.51 times the hand's.",
+    "칼과 종이": "Knife and paper",
+    "손을 떼면 용수철이 지레를 밀어 올리고, 따낸 조각은 패 구멍 안에 쌓여요.": "Take your hand off and the spring pushes the lever up, and the cut pieces pile up inside the base-plate hole."
+  },
+  "controls": {
+    "누르기": "Press",
+    "놓기": "Release",
+    "반": "Half",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "구멍": "Hole",
+    "둥근 칼": "Round knife",
+    "받침 판": "Base plate",
+    "받침점": "Pivot",
+    "손잡이": "Handle",
+    "용수철": "Spring",
+    "종이": "Paper",
+    "종이 조각": "Paper pieces",
+    "지레": "Lever"
+  },
+  "notes": {
+    "손잡이 내려온 거리": "Handle travel down",
+    "칼 내려온 거리": "Knife travel down",
+    "지레 비": "Lever ratio",
+    "용수철 길이": "Spring length",
+    "단계": "Step"
+  },
+  "phrases": {
+    "1.51:1 (칼의 힘)": "1.51:1 (the knife's force)",
+    "누르는 중": "Pressing",
+    "손잡이를 누르면 지레가 받침점 두레 돌아 둥근 칼을 내려요.": "Pressing the handle turns the lever around the pivot and lowers the round knife.",
+    "종이 조각은 이미 뚫려 구멍 안에 있는 것으로 그렸어요.": "The paper pieces are drawn as already punched, inside the hole.",
+    "용수철을 실물보다 굵고 길게 그렸어요. 초록은 용수철이에요.": "The spring is drawn thicker and longer than the real one. Green is the spring.",
+    "종이 두 장만 깔았어요. 한 구멍 뚫개를 골랐어요. 각도와 용수철 길이는 모형 값이에요.": "Only two sheets of paper are laid. A one-hole punch was chosen. The angle and spring length are model values.",
+    "누른 상태": "Pressed",
+    "돌아오는 중": "Returning",
+    "쉼": "Rest",
+    "멈춤": "Stopped",
+    "칼이 받침점에서 가까워서 칼이 누르는 힘은 손의 1.51배예요.": "The knife is close to the pivot, so the force it presses with is 1.51 times the hand's.",
+    "손을 떼면 용수철이 지레를 밀어 올려 처음 자리로 돌아와요.": "Take your hand off and the spring pushes the lever back up to its original place."
+  }
+}

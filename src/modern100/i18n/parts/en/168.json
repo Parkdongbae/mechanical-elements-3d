@@ -1,0 +1,72 @@
+{
+  "n": 168,
+  "text": {
+    "title": "A scanner's reading bar",
+    "where": "Inside a flatbed scanner",
+    "principle": "A belt drags the bar along and reads line by line to build the picture.",
+    "easy": "Open a scanner's lid and there is one long bar. When the motor turns the pulley, the belt slowly drags this bar along under the paper. The bar's light shines on the paper line by line, and a sensor catches that light. Join the lines it has passed and you get the picture of the whole page.",
+    "parts": [
+      "Reading bar",
+      "Belt",
+      "Pulley",
+      "Light",
+      "Paper"
+    ],
+    "aka": "Flatbed scanner, carriage",
+    "why": "A sensor as big as the paper would be very expensive. Move one narrow sensor and read line by line, and the whole page can be read cheaply.",
+    "ask": [
+      {
+        "q": "What happens to the picture if the bar stops halfway?",
+        "a": "Only the lines up to where it stopped are read, so the picture stays cut off. The next line does not continue."
+      },
+      {
+        "q": "What if the bar passes too fast?",
+        "a": "There is less time to shine on each line, so less light is caught and the picture can come out dark or blurry."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "막대가 지나간 자리가 한 줄씩 읽혀요.": "The places the bar has passed are read line by line.",
+    "벨트": "Belt",
+    "도르래가 돌면 벨트가 막대를 끌어요.": "When the pulley turns, the belt drags the bar.",
+    "읽기": "Reading",
+    "막대의 빛이 종이를 비추고 그 줄이 그림이 돼요.": "The bar's light shines on the paper, and that line becomes the picture."
+  },
+  "controls": {
+    "막대": "Bar",
+    "왼쪽": "Left",
+    "가운데": "Middle",
+    "오른쪽": "Right"
+  },
+  "tags": {
+    "도르래": "Pulley",
+    "모터": "Motor",
+    "벨트": "Belt",
+    "불빛": "Light",
+    "유리판": "Glass plate",
+    "읽는 막대": "Reading bar",
+    "읽힌 그림": "Scanned image",
+    "종이": "Paper"
+  },
+  "notes": {
+    "막대 자리": "Bar position",
+    "읽힌 폭": "Read width",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "cells",
+    "읽는 중": "Reading",
+    "막대가 지나간 자리가 한 줄씩 읽혀요.": "The places the bar has passed are read line by line.",
+    "빛과 읽힌 그림은 보기 쉽게 빨간색으로 그렸어요(실물 빛은 흰색에 가까워요).": "The light and the scanned image are drawn red for easy viewing (a real scanner's light is close to white).",
+    "벨트가 도르래에 감기는 모습은 빼고 윗줄·아랫줄만 그렸어요.": "The belt winding around the pulleys is left out; only the top and bottom runs are drawn.",
+    "유리판은 반투명 대신 옅은 판으로 그렸어요.": "The glass plate is drawn as a pale plate instead of being translucent.",
+    "도르래 앞의 빨간 화살은 도르래가 도는 방향이에요(읽을 때 시계, 돌아올 때 반시계).": "The red arrow in front of the pulley shows the direction the pulley turns (clockwise while reading, counterclockwise on the way back).",
+    "읽힌 그림은 실제로는 눈에 보이지 않지만, 종이 위에 빨간 띠로 그렸어요. 막대가 돌아올 때도 그대로이고 새 바퀴가 시작하면 지워져 다시 읽어요.": "The scanned image is really invisible, but it is drawn as a red strip on the paper. It stays while the bar comes back, and when a new pass starts it is erased and read again.",
+    "쉼": "Pausing",
+    "돌아오는 중": "Returning",
+    "막대 옮기는 중": "Moving the bar",
+    "도르래가 돌면 벨트가 막대를 끌어요.": "When the pulley turns, the belt drags the bar.",
+    "막대의 빛이 종이를 비추고 그 줄이 그림이 돼요.": "The bar's light shines on the paper, and that line becomes the picture."
+  }
+}

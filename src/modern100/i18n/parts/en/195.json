@@ -1,0 +1,59 @@
+{
+  "n": 195,
+  "text": {
+    "title": "Bicycle bell",
+    "where": "Bicycle handlebars",
+    "principle": "The lever spins a gear so a small striker hits the inside of the dome.",
+    "easy": "Tap the lever and the bell dome whips around. A striker hung inside the dome swings the other way and taps the inside again and again, making the “ring-ring” sound.",
+    "parts": ["Lever", "Bell dome", "Striker", "Spring"],
+    "aka": "Bicycle bell · rotary bell",
+    "why": "A bicycle announces you with sound and prevents accidents. A bell must make a big sound with a tiny push, so the pushing force is gathered into the dome's spin and made to strike the dome.",
+    "ask": [
+      {
+        "q": "Why does the “ring-ring” sound come twice in a row?",
+        "a": "While the dome spins, the striker taps the inside again and again. The taps come so fast that they sound like one long ring."
+      },
+      {
+        "q": "Why does the lever come back even after I let go?",
+        "a": "A spring pushes the lever back to its place, ready for the next press."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "손잡이를 누르면 벨이 띠링 울려요.": "Press the lever and the bell rings out.",
+    "벨 확대": "Bell close-up",
+    "돔이 돌 때 추가 반대로 흔들려 돔을 두드려요.": "As the dome turns, the striker swings the other way and taps it.",
+    "손잡이": "Lever",
+    "손을 떼면 스프링이 손잡이를 되돌려요.": "Let go and the spring returns the lever."
+  },
+  "controls": {
+    "누름": "Press",
+    "뗌": "Release"
+  },
+  "tags": {
+    "벨 돔": "Bell dome",
+    "손잡이": "Lever",
+    "스프링": "Spring",
+    "추": "Striker",
+    "핸들바": "Handlebar",
+    "핸들바 기둥": "Handlebar post"
+  },
+  "notes": {
+    "손잡이 각": "Lever angle",
+    "돔 각": "Dome angle",
+    "추 흔들림": "Striker swing",
+    "단계": "State"
+  },
+  "phrases": {
+    "기다림": "Waiting",
+    "손잡이를 누르면 벨이 띠링 울려요.": "Press the lever and the bell rings out.",
+    "랙 기어 물림을 레버-돔 연결로 줄였어요.": "The rack-gear mesh is simplified into a lever-to-dome link.",
+    "추를 매단 공 하나로 줄였어요.": "The striker is reduced to a single hanging ball.",
+    "핸들바를 기둥 하나로 줄였어요.": "The handlebar is reduced to one post.",
+    "누르는 중": "Pressing",
+    "울리는 중": "Ringing",
+    "돔이 돌 때 추가 반대로 흔들려 돔을 두드려요.": "As the dome turns, the striker swings the other way and taps it.",
+    "손을 떼면 스프링이 손잡이를 되돌려요.": "Let go and the spring returns the lever."
+  }
+}

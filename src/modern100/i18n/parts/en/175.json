@@ -1,0 +1,58 @@
+{
+  "n": 175,
+  "text": {
+    "title": "Variable-pitch propeller",
+    "where": "Inside an airplane's propeller shaft",
+    "principle": "A push rod in the center tube twists both blade roots together.",
+    "easy": "A push rod sits inside the propeller shaft. Push the rod back and forth and the slanted grooves on its head push the pins at the blade roots. The pins sit a little away from the blades' spin axis, so the pushing force twists the roots. Both blades' pins are pushed in the same groove, so both blades' angles always change together.",
+    "parts": ["Blades", "Yoke", "Push rod", "Groove wall", "Pins"],
+    "aka": "Variable-pitch propeller",
+    "why": "A plane needs different blade angles for takeoff and for high flight. Changing the blade angle with a push rod lets one blade do both jobs well.",
+    "ask": [
+      { "q": "Why do both blades' angles always stay equal?", "a": "Because both pins are pushed together in grooves of the same slope, one blade alone cannot twist." },
+      { "q": "What happens when you pull the push rod?", "a": "The opposite wall of the groove pushes the pins the other way, and the blade angle shrinks back." }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "밀대가 앞뒤로 움직이며 두 날개의 각을 함께 바꿔요.": "The push rod moves back and forth, changing both blades' angles together.",
+    "뿌리": "Root",
+    "날개 뿌리가 도는 축을 두레 돌아요.": "It turns around the axis the blade roots spin on.",
+    "홈": "Groove",
+    "기울어진 홈 벽이 핀을 밀어 비틀어요.": "The slanted groove wall pushes the pin and twists it."
+  },
+  "controls": {
+    "피치": "Pitch",
+    "잘게": "Fine",
+    "중간": "Middle",
+    "굵게": "Coarse"
+  },
+  "tags": {
+    "날개": "Blade",
+    "도는 축": "Spin axis",
+    "밀대": "Push rod",
+    "뿌리": "Root",
+    "요크": "Yoke",
+    "핀": "Pin",
+    "허브": "Hub",
+    "홈 벽": "Groove wall"
+  },
+  "notes": {
+    "피치 각": "Pitch angle",
+    "밀대": "Push rod",
+    "밀대 이동": "Rod travel",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "unit",
+    "굵게 하는 중": "Making coarser",
+    "밀대가 앞뒤로 움직이며 두 날개의 각을 함께 바꿔요.": "The push rod moves back and forth, changing both blades' angles together.",
+    "허브를 앞쪽 절반 잘라 안이 보이게 그렸어요(실물은 둥근 통 안에 숨어 있어요).": "The hub is drawn with its front half cut away so you can see inside (the real one hides in a round tube).",
+    "프로펠러가 돌아가는 모습은 생략하고 날개 각이 바뀌는 장치만 그렸어요.": "The spinning of the propeller is omitted; only the blade-angle mechanism is drawn.",
+    "실물은 유압·전기로 밀지만 모형은 밀대 하나로 줄였어요.": "The real one pushes with hydraulics or electricity; the model is drawn as one push rod.",
+    "잘게로": "To fine",
+    "피치 조절 중": "Adjusting the pitch",
+    "날개 뿌리가 도는 축을 두레 돌아요.": "It turns around the axis the blade roots spin on.",
+    "기울어진 홈 벽이 핀을 밀어 비틀어요.": "The slanted groove wall pushes the pin and twists it."
+  }
+}

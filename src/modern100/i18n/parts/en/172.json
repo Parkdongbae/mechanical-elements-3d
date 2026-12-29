@@ -1,0 +1,60 @@
+{
+  "n": 172,
+  "text": {
+    "title": "Scissor car jack",
+    "where": "On a vehicle-service floor",
+    "principle": "Turning the screw narrows the diamond and lifts the car.",
+    "easy": "Turn the crank and the screw inside turns. When the two sliders on the screw move inward, the scissor arms straighten and raise the stand, and the car on it rises too. Turning the other way folds the arms down.",
+    "parts": ["Crank", "Lead screw", "Scissor arms", "Sliders", "Stand"],
+    "aka": "Scissor jack",
+    "why": "To lift a heavy car by hand you must magnify a small force. The screw gathers the sliders little by little, and the scissor arms magnify that force to lift slowly and safely.",
+    "ask": [
+      { "q": "If you turn the screw one full turn, does the car rise a lot?", "a": "It rises only a little. In return the force is magnified so even finger strength can lift a heavy car." },
+      { "q": "Which is higher, the arms folded or spread?", "a": "The more the arms spread (the larger the flattening angle), the higher the crossing point and the stand. The folded state is the lowest." }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms spread, lifting the car.",
+    "가위": "Scissor",
+    "나사가 돌면 미끄럼이 모여 팔이 펴져요.": "The screw turns, the sliders gather, and the arms spread.",
+    "받침대": "Stand",
+    "받침대가 차를 들어 올려요.": "The stand lifts the car."
+  },
+  "controls": {
+    "크랭크": "Crank",
+    "내림": "Lower",
+    "반": "Half",
+    "올림": "Raise"
+  },
+  "tags": {
+    "가위 팔": "Scissor arm",
+    "교차 핀": "Crossing pin",
+    "나사": "Screw",
+    "미끄럼": "Slider",
+    "받침대": "Stand",
+    "차": "Car",
+    "크랭크": "Crank"
+  },
+  "notes": {
+    "받침대 높이": "Stand height",
+    "팔 각": "Arm angle",
+    "미끄럼": "Slider",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "unit",
+    "올리는 중": "Raising",
+    "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms spread, lifting the car.",
+    "팔을 2개로 줄였어요(실물은 4개가 교차해요).": "The arms are drawn as two (real jacks have four crossing).",
+    "차는 판과 바퀴 실루엣으로 줄였어요.": "The car is drawn as a plate-and-wheel silhouette.",
+    "나사의 산은 표식 점이 도는 것으로 보였어요.": "The screw's thread is shown as a marker dot going around.",
+    "구멍은 생략하고 부품이 겹치는 것으로 맞물림을 보였어요.": "Holes are omitted; the meshing is shown by the parts overlapping.",
+    "들어 올린 채": "Held raised",
+    "내리는 중": "Lowering",
+    "쉼": "Rest",
+    "크랭크 조절 중": "Adjusting the crank",
+    "나사가 돌면 미끄럼이 모여 팔이 펴져요.": "The screw turns, the sliders gather, and the arms spread.",
+    "받침대가 차를 들어 올려요.": "The stand lifts the car."
+  }
+}

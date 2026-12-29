@@ -1,0 +1,64 @@
+{
+  "n": 199,
+  "text": {
+    "title": "Weight stack exercise machine",
+    "where": "Gyms · exercise classes",
+    "principle": "A cable and pulleys lift exactly as many plates as the pin selects.",
+    "easy": "Pull the handle down and the cable runs over pulleys to lift the upper plates the pin has chosen. Stick the pin in lower, and more plates rise together.",
+    "parts": ["Tower", "Cable", "Pulleys", "Weight plates"],
+    "aka": "Cable machine · weight machine",
+    "why": "Lifting an iron block directly makes it hard to get into position and can be dangerous. With a cable and pulleys changing the direction and a pin choosing the weight, anyone can do the same exercise safely.",
+    "ask": [
+      {
+        "q": "Why does it get heavier when the pin goes lower?",
+        "a": "Every plate above the pin hangs on the cable and rises together. The lower the pin, the more plates come up, and the heavier it gets."
+      },
+      {
+        "q": "What do the pulleys do?",
+        "a": "They change the direction of the pull. They turn a lifting force into a downward pull so you can exercise comfortably while seated."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "손잡이를 당기면 고른 추가 쏙 올라가요.": "Pull the handle and the chosen plates rise.",
+    "추": "Plates",
+    "핀이 있는 자리 위의 추판만 같이 올라가요.": "Only the plates above the pin rise together.",
+    "손잡이": "Handle",
+    "손을 놓으면 추 무게가 손잡이를 다시 올려요.": "Let go and the plates' weight raises the handle again."
+  },
+  "controls": {
+    "당김": "Pull",
+    "놓음": "Let go",
+    "완전히": "Fully"
+  },
+  "tags": {
+    "기둥": "Tower",
+    "도르래": "Pulley",
+    "손잡이": "Handle",
+    "줄": "Cable",
+    "추": "Plates",
+    "핀": "Pin"
+  },
+  "notes": {
+    "들어올림": "Lift",
+    "손잡이": "Handle",
+    "고른 추": "Chosen plates",
+    "단계": "State"
+  },
+  "phrases": {
+    "칸": "units",
+    "칸 내려감": "units down",
+    "위 3칸": "top 3",
+    "기다림": "Waiting",
+    "손잡이를 당기면 고른 추가 쏙 올라가요.": "Pull the handle and the chosen plates rise.",
+    "고른 추 수를 위 3칸으로 고정했어요.": "The number of chosen plates is fixed to the top 3.",
+    "래칫·케이블 잠금을 뺐어요.": "The ratchet and cable lock are left out.",
+    "추판을 6장으로 줄였어요.": "The plates are reduced to six.",
+    "당기는 중": "Pulling",
+    "유지": "Holding",
+    "놓는 중": "Releasing",
+    "핀이 있는 자리 위의 추판만 같이 올라가요.": "Only the plates above the pin rise together.",
+    "손을 놓으면 추 무게가 손잡이를 다시 올려요.": "Let go and the plates' weight raises the handle again."
+  }
+}

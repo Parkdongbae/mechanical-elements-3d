@@ -1,0 +1,73 @@
+{
+  "n": 165,
+  "text": {
+    "title": "Electromagnet switch",
+    "where": "A small part inside the circuit boards of cars and washing machines",
+    "principle": "An electromagnet made by a small current pulls the iron plate and closes the contacts of a large current.",
+    "easy": "Close the switch and a small current flows through the coil, making it an electromagnet. The electromagnet pulls the iron plate down, and the metal piece on the plate connects the two fixed contacts. Then a large current flows and the bulb lights up. Open the switch and the spring lifts the iron plate, breaking the circuit again.",
+    "parts": [
+      "Knife switch",
+      "Electromagnet coil",
+      "Iron plate",
+      "Two fixed contacts",
+      "Return spring",
+      "Bulb"
+    ],
+    "aka": "Relay, electromagnetic relay",
+    "why": "Cutting a large current by hand is dangerous. If a magnet made by a small current pulls the iron plate and connects the large current for you, you only have to handle the small switch.",
+    "ask": [
+      {
+        "q": "What happens to the bulb when you open the switch?",
+        "a": "The current in the coil stops, the magnet force disappears, and the spring lifts the iron plate so the contacts open. The large current is cut too, and the bulb goes out."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "스위치를 닫으면 코일에 작은 전기가 흘러 전자석이 돼요.": "Close the switch and a small current flows through the coil, making an electromagnet.",
+    "코일": "Coil",
+    "전자석이 쇠판을 끌어내려 접점을 붙여요.": "The electromagnet pulls the iron plate down and closes the contacts.",
+    "접점": "Contacts",
+    "접점이 붙으면 큰 전기가 흘러 전구가 켜져요.": "When the contacts touch, the large current flows and the bulb lights up."
+  },
+  "controls": {
+    "스위치": "Switch",
+    "끄기": "Off",
+    "켜기": "On"
+  },
+  "tags": {
+    "나이프 스위치": "Knife switch",
+    "되돌림 용수철": "Return spring",
+    "쇠판": "Iron plate",
+    "전구": "Bulb",
+    "전자석 코일": "Electromagnet coil",
+    "접점": "Contacts",
+    "큰 전지": "Large battery"
+  },
+  "notes": {
+    "코일 전류": "Coil current",
+    "팔 각": "Arm angle",
+    "접점": "Contacts",
+    "전구": "Bulb",
+    "단계": "Step"
+  },
+  "phrases": {
+    "끊김": "Cut off",
+    "떼짐": "Apart",
+    "꺼짐": "Off",
+    "켜지는 중": "Turning on",
+    "스위치를 닫으면 코일에 작은 전기가 흘러 전자석이 돼요.": "Close the switch and a small current flows through the coil, making an electromagnet.",
+    "파란 점은 코일에 흐르는 작은 전기, 주황 점은 접점을 지나 전구로 가는 큰 전기예요.": "The blue dots are the small current flowing in the coil; the orange dots are the large current that passes the contacts and goes to the bulb.",
+    "실물의 케이스·거짓 접점은 뺐고, 코일 감선과 큰 전기의 돌아가는 전선은 단순하게 생략했어요.": "The real relay's case and dummy contact are left out, and the coil windings and the large current's return wire are simply omitted.",
+    "팔이 내려오는 각과 접점·자석 틈은 보기 쉽게 크게 그렸어요.": "The angle at which the arm comes down and the gaps between the contacts and the magnet are drawn large for easy viewing.",
+    "지나감": "Flowing",
+    "붙음": "Touching",
+    "켜짐": "On",
+    "켜진 채": "Held on",
+    "꺼지는 중": "Turning off",
+    "쉼": "Pausing",
+    "멈춤": "Stopped",
+    "전자석이 쇠판을 끌어내려 접점을 붙여요.": "The electromagnet pulls the iron plate down and closes the contacts.",
+    "접점이 붙으면 큰 전기가 흘러 전구가 켜져요.": "When the contacts touch, the large current flows and the bulb lights up."
+  }
+}

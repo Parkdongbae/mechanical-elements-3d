@@ -1,0 +1,68 @@
+{
+  "n": 179,
+  "text": {
+    "title": "Ship stabilizer fins",
+    "where": "On both sides of a hull, below the water",
+    "principle": "By changing the fin angle, it makes a water force on the side opposite to the tilt.",
+    "easy": "When a wave tilts the boat, the fins under the water open at the opposite angle. Water force gathers on the tilted fins and pushes the hull to straighten the tilt. This keeps the boat from rocking hard.",
+    "parts": [
+      "Hull",
+      "Fin",
+      "Water force",
+      "Hinge pin"
+    ],
+    "aka": "Ship stabilizer",
+    "why": "When waves rock a boat hard, passengers get seasick and cargo spills. If the fins automatically correct the tilt, the boat rides comfortably.",
+    "ask": [
+      {
+        "q": "When do the fins open?",
+        "a": "When the boat tilts left, they open automatically toward the tilt's opposite side, pushing up and to the right."
+      },
+      {
+        "q": "Where does the water force come from?",
+        "a": "When a tilted blade pushes the water, the water pushes back on the blade. The bigger the fin angle, the bigger the force."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "선체가 파도에 기울면 지느러미가 반대로 열려요.": "When the hull tilts in a wave, the fins open the other way.",
+    "지느러미": "The fin",
+    "기울어진 지느러미에 물 힘이 몰려요.": "Water force gathers on the tilted fin.",
+    "물 힘": "Water force",
+    "물 힘이 선체를 밀어 기울기를 바로잡아요.": "The water force pushes the hull and straightens the tilt."
+  },
+  "controls": {
+    "파도": "Waves",
+    "잔잔": "Calm",
+    "보통": "Normal",
+    "큰 파도": "Big waves"
+  },
+  "tags": {
+    "물 힘": "Water force",
+    "물결선": "Water line",
+    "받침 핀": "Hinge pin",
+    "선체": "Hull",
+    "선체 각": "Hull angle",
+    "지느러미": "Fin"
+  },
+  "notes": {
+    "선체 각": "Hull angle",
+    "지느러미 각": "Fin angle",
+    "물 힘": "Water force",
+    "단계": "Step"
+  },
+  "phrases": {
+    "우회전 방향": "Toward turning right",
+    "바로잡힘": "Corrected",
+    "선체가 파도에 기울면 지느러미가 반대로 열려요.": "When the hull tilts in a wave, the fins open the other way.",
+    "파도를 시간 식으로 줄여 그렸어요(실제 파도는 불규칙해요).": "The waves are simplified into a formula in time (real waves are irregular).",
+    "물 힘을 화살표 한 개로 줄여 그렸어요.": "The water force is drawn as a single arrow.",
+    "선체를 단면 하나로 줄여 그렸어요(핀의 고정 받침은 생략).": "The hull is drawn as a single cross-section (the fixed mount of the pin is left out).",
+    "기울어짐": "Tilted",
+    "좌회전 방향": "Toward turning left",
+    "없음": "None",
+    "기울어진 지느러미에 물 힘이 몰려요.": "Water force gathers on the tilted fin.",
+    "물 힘이 선체를 밀어 기울기를 바로잡아요.": "The water force pushes the hull and straightens the tilt."
+  }
+}

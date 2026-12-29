@@ -1,0 +1,72 @@
+{
+  "n": 164,
+  "text": {
+    "title": "Scissor support under a laptop key",
+    "where": "Under one key of a laptop keyboard",
+    "principle": "An X-shaped support lowers the key straight down without tilting.",
+    "easy": "Press the key and the two X-shaped arms lie down and lower the key straight. The arm ends slide in grooves, so the key does not tilt to one side. Take your finger off and the rubber bump pushes the key back up.",
+    "parts": [
+      "Key",
+      "X-support arms",
+      "Turning pin",
+      "Sliding bump",
+      "Rubber bump"
+    ],
+    "aka": "Scissor switch, scissor mechanism",
+    "why": "A laptop keyboard is thin, so with a single plate the key would tilt when pressed. When the two X-shaped arms interlock and lie down together, neither side comes down first, so the key lowers level.",
+    "ask": [
+      {
+        "q": "What happens if you press only one end of the key?",
+        "a": "The X support lowers both ends together, so it does not tilt to one side. On a real keyboard too, the key lowers level wherever you press it."
+      },
+      {
+        "q": "Why are there two arms?",
+        "a": "With one plate the key would sag to one side. The two arms must lie down in opposite directions and interlock to hold up the whole key."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "글쇠를 누르면 X 받침이 접히며 글쇠가 곧게 내려와요.": "Press the key and the X support folds, and the key comes straight down.",
+    "X 연결": "X linkage",
+    "두 팔이 도는 핀을 중심으로 눕혀지며 글쇠를 내려요.": "The two arms lie down around the turning pin and lower the key.",
+    "홈 미끄럼": "Groove slide",
+    "팔 끝이 홈을 미끄러지기 때문에 글쇠가 기울지 않아요.": "Because the arm ends slide in grooves, the key does not tilt."
+  },
+  "controls": {
+    "글쇠": "Key",
+    "올림": "Up",
+    "반": "Half",
+    "누름": "Press"
+  },
+  "tags": {
+    "X받침": "X support",
+    "고무 돌기": "Rubber bump",
+    "고정 핀": "Fixed pin",
+    "글쇠": "Key",
+    "노트판": "Base plate",
+    "도는 핀": "Turning pin",
+    "미끄럼 돌기": "Sliding bump"
+  },
+  "notes": {
+    "내려온 깊이": "Press depth",
+    "팔 각": "Arm angle",
+    "팔 끝 이동": "Arm end travel",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "cells",
+    "누르는 중": "Pressing",
+    "글쇠를 누르면 X 받침이 접히며 글쇠가 곧게 내려와요.": "Press the key and the X support folds, and the key comes straight down.",
+    "팔 각과 스트로크는 보기 쉽게 크게 그렸어요. 실물은 작동 부분이 글쇠에 덮여 안 보여요.": "The arm angle and the stroke are drawn large for easy viewing. On a real keyboard, the working parts are hidden under the key and cannot be seen.",
+    "고무 돌기가 글쇠를 밀어 올리는 힘이에요.": "The rubber bump is the force that pushes the key back up.",
+    "실물의 널 판과 걸쇠는 뺐어요.": "The real switch's wide plate and catch are left out.",
+    "실물 가위 받침은 프레임 두 겹이 맞물리지만, 모형은 X 한 겹으로 줄였어요.": "A real scissor support has two interlocking frames, but the model is reduced to a single X.",
+    "누른 채": "Held down",
+    "올라오는 중": "Rising",
+    "쉼": "Pausing",
+    "멈춤": "Stopped",
+    "두 팔이 도는 핀을 중심으로 눕혀지며 글쇠를 내려요.": "The two arms lie down around the turning pin and lower the key.",
+    "팔 끝이 홈을 미끄러지기 때문에 글쇠가 기울지 않아요.": "Because the arm ends slide in grooves, the key does not tilt."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "n": 176,
+  "text": {
+    "title": "Anchor windlass",
+    "where": "On the aft deck of a ship",
+    "principle": "The grooved wheel bites the chain and winds it in, and the pawl keeps it from running back.",
+    "easy": "Turn the crank, and the teeth of the grooved wheel bite the chain links one by one and wind the anchor up. The anchor hangs on the chain and rises little by little. Let go, and the anchor's weight tries to turn the wheel backward, but the pawl catches the teeth, so the wheel cannot turn back.",
+    "parts": [
+      "Grooved wheel",
+      "Chain",
+      "Crank",
+      "Pawl",
+      "Anchor"
+    ],
+    "aka": "Windlass, anchor winch",
+    "why": "An anchor is far too heavy to lift by hand. With a wheel whose teeth bite the chain and a pawl that stops it from running back, even a small force can raise the anchor.",
+    "ask": [
+      {
+        "q": "If you let go, why doesn't the anchor sink back down?",
+        "a": "The pawl catches the wheel's teeth and blocks it from turning back. The teeth pass in the winding direction, but they catch in the other direction."
+      },
+      {
+        "q": "Why does the wheel need teeth?",
+        "a": "A smooth wheel would let the chain slip. The teeth have to bite the links one by one for the force to carry through."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "크랭크가 바퀴를 돌리면 사슬을 물어 닻을 감아 올려요.": "When the crank turns the wheel, it bites the chain and winds the anchor up.",
+    "바퀴": "The wheel",
+    "바퀴의 이가 사슬 링크를 한 칸씩 물어요.": "The teeth of the wheel bite the chain links one by one.",
+    "멈춤쇠": "The pawl",
+    "손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep the wheel from running back."
+  },
+  "controls": {
+    "감기": "Winding",
+    "내려": "Lower",
+    "중간": "Middle",
+    "감음": "Wound"
+  },
+  "tags": {
+    "닻": "Anchor",
+    "멈춤쇠": "Pawl",
+    "사슬": "Chain",
+    "이끝": "Tooth tip",
+    "축": "Shaft",
+    "크랭크": "Crank",
+    "홈 바퀴": "Grooved wheel"
+  },
+  "notes": {
+    "닻 높이": "Anchor height",
+    "감은 양": "Amount wound",
+    "멈춤쇠": "Pawl",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "units",
+    "흔들림": "Rocking",
+    "감는 중": "Winding",
+    "크랭크가 바퀴를 돌리면 사슬을 물어 닻을 감아 올려요.": "When the crank turns the wheel, it bites the chain and winds the anchor up.",
+    "사슬을 링크 몇 개로 줄여 그렸어요(실물은 수십 미터예요).": "The chain is drawn with just a few links (the real one is tens of meters long).",
+    "배 안쪽 사슬 창고는 생략하고 뭉치 하나로 그렸어요.": "The chain locker inside the ship is left out and drawn as one bundle.",
+    "바퀴가 돌아가는 속도를 아주 느리게 그렸어요(실물은 크랭크로 빠르게 돌려요).": "The wheel is drawn turning very slowly (in real life you turn it fast with the crank).",
+    "멈춤쇠를 바퀴 이끝 앞면에 나란히 그렸어요(실물은 이 사이에 걸어요).": "The pawl is drawn beside the front face of the tooth tips (in real life it hooks between the teeth).",
+    "물림": "Engaged",
+    "멈춤쇠 버팀": "Pawl holding",
+    "버팀(떨림)": "Holding (shaking)",
+    "감기 조절 중": "Adjusting the winding",
+    "바퀴의 이가 사슬 링크를 한 칸씩 물어요.": "The teeth of the wheel bite the chain links one by one.",
+    "손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep it from running back."
+  }
+}

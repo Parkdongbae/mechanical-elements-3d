@@ -1,0 +1,75 @@
+{
+  "n": 161,
+  "text": {
+    "title": "Trigger sprayer",
+    "where": "Sprayers for cleaning, the garden, and personal care",
+    "principle": "Squeezing the trigger makes the lever press the piston and push the water in the cylinder out; when you let go, the return spring lifts the piston and the bottle's water is sucked up again.",
+    "easy": "Squeeze the trigger hard and the piston inside moves down, pushing the water out. Then the ball at the outlet hole opens and the water sprays. Take your hand off and the spring lifts the piston, so the inside of the tube falls below air pressure; the ball at the inlet hole opens, and the bottle's water fills up again. The two balls are doors that open only one way, so the water travels in one direction only.",
+    "parts": [
+      "Trigger",
+      "Piston",
+      "Return spring",
+      "Two ball valves",
+      "Nozzle"
+    ],
+    "aka": "Trigger spray, hand sprayer",
+    "why": "To move water you would have to tip the bottle every time. With just a piston pump and two one-way valves, you can spray with a finger while the bottle stands still. The lever presses the piston, so your finger needs less force, and on the way back everything gets ready for the next spray by itself.",
+    "ask": [
+      {
+        "q": "If no water comes out no matter how hard you squeeze the trigger, what is blocked?",
+        "a": "The outlet hole (the nozzle) is most likely blocked. Even if the ball opens, water cannot come out when the front is blocked."
+      },
+      {
+        "q": "What if the inlet ball gets stuck and does not rise?",
+        "a": "Even when the piston rises, the bottle's water cannot come in. On the next press, only air comes out instead of water."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "방아쇠를 쥐면 지레가 피스톤을 눌러 물이 나와요.": "When you squeeze the trigger, the lever presses the piston and water comes out.",
+    "속 보기": "Look inside",
+    "피스톤이 내려갈 때 나가는 구슬이, 올라갈 때 들어가는 구슬이 열려요.": "As the piston goes down, the outlet ball opens; as it rises, the inlet ball opens.",
+    "노즐": "Nozzle",
+    "구슬 둘이 한쪽으로만 열리는 문이라 물은 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes in one direction only."
+  },
+  "controls": {
+    "누름": "Press",
+    "안 누름": "Released",
+    "반": "Half",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "나가는 구슬": "Outlet ball",
+    "노즐": "Nozzle",
+    "들어가는 구슬": "Inlet ball",
+    "머리": "Head",
+    "물뿌리": "Spray tip",
+    "방아쇠": "Trigger",
+    "병": "Bottle",
+    "복귀 용수철": "Return spring",
+    "실린더": "Cylinder",
+    "피스톤": "Piston"
+  },
+  "notes": {
+    "행정": "Stroke",
+    "지레비": "Lever ratio",
+    "구슬 열림": "Ball opening",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "cells",
+    "0.83(힘 증폭)": "0.83 (force gain)",
+    "누르는 중": "Pressing",
+    "방아쇠를 쥐면 지레가 피스톤을 눌러 실린더 속 물이 밀려 나와요.": "When you squeeze the trigger, the lever presses the piston and the water in the cylinder is pushed out.",
+    "분무는 노즐 앞 좁은 물뿌리로 줄였어요(안개 알갱이 생략).": "The spray is reduced to the narrow spray tip in front of the nozzle (mist droplets left out).",
+    "병 속 물과 빨대는 보이는 구간만 그렸어요.": "The water in the bottle and the dip tube are drawn only over the part that is visible.",
+    "분사되는 물기둥 길이는 노즐을 가늘게 그린 모형 값이에요.": "The length of the sprayed water column is a model value from drawing the nozzle thin.",
+    "분사": "Spraying",
+    "복귀(흡입)": "Return (suction)",
+    "평상": "Idle",
+    "멈춤": "Stopped",
+    "피스톤이 내려갈 때 나가는 구슬이, 올라갈 때 들어가는 구슬이 열려요.": "As the piston goes down, the outlet ball opens; as it rises, the inlet ball opens.",
+    "구슬 둘이 한쪽으로만 열리는 문이라 물은 병 → 실린더 → 노즐 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes only one way: bottle → cylinder → nozzle."
+  }
+}

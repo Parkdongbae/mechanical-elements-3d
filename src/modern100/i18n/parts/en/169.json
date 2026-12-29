@@ -1,0 +1,72 @@
+{
+  "n": 169,
+  "text": {
+    "title": "Car door latch",
+    "where": "At the inner edge of a car door",
+    "principle": "The claw bites the loop, and the stopper holds the claw.",
+    "easy": "At the edge of a car door a steel loop sticks out. When you close the door, this loop enters the latch. The loop pushes the half-moon claw around, and the claw hugs the loop. Then the stopper catches the claw's teeth, so the door will not open even when you pull it. Pull the inside handle and the stopper steps aside, and the door opens.",
+    "parts": [
+      "Loop",
+      "Claw",
+      "Stopper",
+      "Release lever",
+      "Latch body"
+    ],
+    "aka": "Door latch, latch",
+    "why": "If the door is just pushed shut, it can rattle open while driving. When the claw bites the loop and the stopper holds it, the door stays closed even when shaken. Locking in two stages means the door catches at least once even when it is not fully closed, which is safe.",
+    "ask": [
+      {
+        "q": "What happens if you close the door only gently?",
+        "a": "It only reaches the pre-lock, where the loop is caught on the claw. Close it fully and the stopper engages, making the full lock."
+      },
+      {
+        "q": "Can a locked door be opened from the outside?",
+        "a": "It can be opened if the lock has been released. While locked, it cannot be opened from the outside either."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "문을 닫으면 고리가 갈퀴 입으로 들어가요.": "When the door closes, the loop enters the claw's mouth.",
+    "갈퀴": "Claw",
+    "고리가 갈퀴를 밀어 돌리면 갈퀴가 고리를 삼켜요.": "When the loop pushes the claw around, the claw swallows the loop.",
+    "잠김": "Locked",
+    "멈춤쇠가 갈퀴의 이를 붙잡아 문을 당겨도 안 열려요.": "The stopper catches the claw's teeth, so the door will not open even when pulled."
+  },
+  "controls": {
+    "문": "Door",
+    "열기": "Open",
+    "반": "Half",
+    "닫기": "Close"
+  },
+  "tags": {
+    "갈퀴": "Claw",
+    "갈퀴 이": "Claw teeth",
+    "걸쇠 본체": "Latch body",
+    "고리": "Loop",
+    "멈춤쇠": "Stopper",
+    "문": "Door",
+    "문틀": "Door frame",
+    "해제 레버": "Release lever"
+  },
+  "notes": {
+    "문 각": "Door angle",
+    "갈퀴 각": "Claw angle",
+    "잠김": "Locked",
+    "단계": "Step"
+  },
+  "phrases": {
+    "안 잠김": "Not locked",
+    "닫히는 중": "Closing",
+    "문이 닫히면 고리가 갈퀴 입으로 들어가요.": "When the door closes, the loop enters the claw's mouth.",
+    "잠금 두 단계(예비 −13°, 완전 −35°)는 보기 쉽게 크게 그렸어요.": "The two lock stages (pre-lock −13°, full-lock −35°) are drawn large for easy viewing.",
+    "갈퀴를 본체 테 위에 얹혀 돌게 그렸고(실물은 하우징 안에 파묻힘), 갈퀴·멈춤쇠의 복귀 용수철은 생략했어요(돌아가는 것으로만 보여요).": "The claw is drawn sitting on the rim of the body so it can turn (in a real latch it is buried inside the housing), and the claw's and stopper's return springs are left out (you only see them swing back).",
+    "재사용형 잠금의 해제 레버를 그렸어요 — 일회용은 레버가 없어요.": "The release lever of the reusable lock is drawn — the one-shot type has no lever.",
+    "잠김": "Locked",
+    "풀리는 중": "Unlocking",
+    "열림": "Open",
+    "멈춤": "Stopped",
+    "고리가 갈퀴를 밀어 돌리면 갈퀴가 고리를 삼켜요.": "When the loop pushes the claw around, the claw swallows the loop.",
+    "멈춤쇠가 갈퀴의 이를 붙잡아 문을 당겨도 안 열려요.": "The stopper catches the claw's teeth, so the door will not open even when pulled."
+  }
+}

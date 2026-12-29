@@ -1,0 +1,74 @@
+{
+  "n": 162,
+  "text": {
+    "title": "Cable tie",
+    "where": "Bundling wires and cables",
+    "principle": "The strap's slanted teeth catch on the tongue inside the head and pass only toward the tightening side, so the loop shrinks by as much as you pull and grips the bundle.",
+    "easy": "Pull the tail and the strap passes through the head. The strap's slanted teeth then slide over a small tongue. Pulled the other way, the tongue's flat face blocks the teeth, so it does not come loose. Press the release lever and the tongue steps aside, so it can be undone backward too.",
+    "parts": [
+      "Head",
+      "Strap teeth",
+      "Tongue",
+      "Release lever",
+      "Loop"
+    ],
+    "aka": "Cable bundle tie, zip tie",
+    "why": "Tying wires with string makes tying and untying hard every time. With a catch that passes only one way, just pulling pulls it tight. The tooth's slanted face slides while going in, and its flat face catches, so it holds all the time.",
+    "ask": [
+      {
+        "q": "Why can't you undo a cable tie that has been tightened once?",
+        "a": "The tongue's flat face catches on the tooth's flat face, so it cannot pass backward. You have to cut it off or press the release lever."
+      },
+      {
+        "q": "What if the teeth were rounded like a crescent moon?",
+        "a": "There would be no face to catch on, so it would slide over even when pulled backward. The tooth's flat face is the heart of the lock."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "꼬리를 당기면 띠가 머리를 지나며 루프가 줄어들어요.": "Pull the tail and the strap passes through the head, and the loop shrinks.",
+    "머리 속": "Inside the head",
+    "띠의 이가 혀를 쓸려 넘어가고, 거꾸로는 곧은 면이 막아요.": "The strap's teeth slide over the tongue; backward, the flat face blocks them.",
+    "잠김": "Locked",
+    "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type)."
+  },
+  "controls": {
+    "조이기": "Tighten",
+    "느슨": "Loose",
+    "반": "Half",
+    "꽉": "Tight"
+  },
+  "tags": {
+    "꼬리": "Tail",
+    "루프": "Loop",
+    "머리": "Head",
+    "묶음": "Bundle",
+    "슬롯": "Slot",
+    "이(띠)": "Teeth (strap)",
+    "해제 레버": "Release lever",
+    "혀": "Tongue"
+  },
+  "notes": {
+    "루프 지름": "Loop diameter",
+    "빠진 끝": "Free end",
+    "걸린 이": "Engaged teeth",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "cells",
+    "잇수": "teeth",
+    "조이는 중": "Tightening",
+    "꼬리를 당기면 띠의 이가 혀를 쓸려 넘어가 루프가 줄어들어요.": "Pull the tail and the strap's teeth slide over the tongue, and the loop shrinks.",
+    "루프 줄어든 크기와 이 수는 보기 쉽게 과장했어요. 혀는 옆모습이라 꼬리보다 한 장 앞에 떼어 그렸어요.": "How much the loop shrinks and the number of teeth are exaggerated for easy viewing. The tongue is a side view, so it is drawn one layer in front of the tail.",
+    "묶음은 느슨해도 띠 안에 삼각형으로 붙어 있어요(반복 자세 단순화).": "Even when loose, the bundle stays inside the strap as a triangle (repeated pose simplified).",
+    "재사용형(해제 레버)을 골랐어요 — 일회용은 레버가 없어요.": "The reusable type (with a release lever) is chosen — disposable ones have no lever.",
+    "잡힘": "Caught",
+    "풀리는 중": "Loosening",
+    "평상": "Idle",
+    "풀리는 중(레버)": "Loosening (lever)",
+    "멈춤": "Stopped",
+    "거꾸로 당기면 혀의 곧은 면이 이를 막아 풀리지 않아요.": "Pulled backward, the tongue's flat face blocks the teeth, so it does not come loose.",
+    "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type)."
+  }
+}

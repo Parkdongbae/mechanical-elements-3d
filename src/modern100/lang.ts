@@ -25,25 +25,28 @@ export interface ModernCat {
   /** 150으로 넓히며 더한 둘째 번호 범위(docs/modern150-plan.md 2절) */
   from2: number;
   to2: number;
+  /** 200으로 넓히며 더한 셋째 번호 범위(glm-PRD.md 4절) */
+  from3: number;
+  to3: number;
 }
 
-export const MD_TOTAL = 150;
+export const MD_TOTAL = 200;
 
 export const MD_CATS: ModernCat[] = [
-  { id: 'home', from: 1, to: 11, from2: 101, to2: 106 },
-  { id: 'daily', from: 12, to: 19, from2: 107, to2: 112 },
-  { id: 'device', from: 20, to: 33, from2: 113, to2: 118 },
-  { id: 'car', from: 34, to: 44, from2: 119, to2: 124 },
-  { id: 'transit', from: 45, to: 51, from2: 125, to2: 129 },
-  { id: 'robot', from: 52, to: 65, from2: 130, to2: 134 },
-  { id: 'factory', from: 66, to: 78, from2: 135, to2: 139 },
-  { id: 'building', from: 79, to: 90, from2: 140, to2: 144 },
-  { id: 'play', from: 91, to: 100, from2: 145, to2: 150 }
+  { id: 'home', from: 1, to: 11, from2: 101, to2: 106, from3: 151, to3: 156 },
+  { id: 'daily', from: 12, to: 19, from2: 107, to2: 112, from3: 157, to3: 162 },
+  { id: 'device', from: 20, to: 33, from2: 113, to2: 118, from3: 163, to3: 168 },
+  { id: 'car', from: 34, to: 44, from2: 119, to2: 124, from3: 169, to3: 174 },
+  { id: 'transit', from: 45, to: 51, from2: 125, to2: 129, from3: 175, to3: 179 },
+  { id: 'robot', from: 52, to: 65, from2: 130, to2: 134, from3: 180, to3: 184 },
+  { id: 'factory', from: 66, to: 78, from2: 135, to2: 139, from3: 185, to3: 189 },
+  { id: 'building', from: 79, to: 90, from2: 140, to2: 144, from3: 190, to3: 194 },
+  { id: 'play', from: 91, to: 100, from2: 145, to2: 150, from3: 195, to3: 200 }
 ];
 
 /** 번호 → 분류 id (목록을 불러오기 전에도 아이콘을 고를 수 있게) */
 export function catOfNumber(n: number): string {
-  return MD_CATS.find((c) => (n >= c.from && n <= c.to) || (n >= c.from2 && n <= c.to2))?.id ?? 'home';
+  return MD_CATS.find((c) => (n >= c.from && n <= c.to) || (n >= c.from2 && n <= c.to2) || (n >= c.from3 && n <= c.to3))?.id ?? 'home';
 }
 
 // ───────── 화면 문구 ─────────
@@ -140,8 +143,8 @@ export interface MdUiText {
 }
 
 const KO: MdUiText = {
-  appTitle: '요즘 기계 150',
-  navTitle: '요즘 기계 150',
+  appTitle: '요즘 기계 200',
+  navTitle: '요즘 기계 200',
   sub: (total, done3d, seen) => `휴대폰·로봇 청소기·전기차 속 움직임 ${total}가지 — 3D 완성 ${done3d} / ${total} · 본 것 ${seen} / ${total}`,
   all: '전체',
   catsAria: '분류 고르기',
@@ -167,8 +170,8 @@ const KO: MdUiText = {
   langTitle: '언어',
   langPending: '번역 준비 중 — 한국어로 보여 드려요',
   toList: ' 목록',
-  toListAria: '요즘 기계 150 목록으로',
-  toListTitle: '요즘 기계 150 목록으로',
+  toListAria: '요즘 기계 200 목록으로',
+  toListTitle: '요즘 기계 200 목록으로',
   fold: '접기',
   unfold: '펼치기',
   ctlMore: '조작 ▾',
@@ -238,7 +241,7 @@ const KO: MdUiText = {
 };
 
 const EN: MdUiText = {
-  appTitle: '150 Modern Machines',
+  appTitle: '200 Modern Machines',
   navTitle: 'Machines',
   sub: (total, done3d, seen) => `${total} ways things move in phones, robot vacuums and electric cars — 3D ready ${done3d} / ${total} · Viewed ${seen} / ${total}`,
   all: 'All',
@@ -265,8 +268,8 @@ const EN: MdUiText = {
   langTitle: 'Language',
   langPending: 'This page is not translated yet — shown in Korean',
   toList: ' List',
-  toListAria: 'Back to the 150 Modern Machines list',
-  toListTitle: 'Back to the 150 Modern Machines list',
+  toListAria: 'Back to the 200 Modern Machines list',
+  toListTitle: 'Back to the 200 Modern Machines list',
   fold: 'Collapse',
   unfold: 'Expand',
   ctlMore: 'Controls ▾',
@@ -336,7 +339,7 @@ const EN: MdUiText = {
 };
 
 const ZH: MdUiText = {
-  appTitle: '现代机器 150',
+  appTitle: '现代机器 200',
   navTitle: '现代机器',
   sub: (total, done3d, seen) => `手机、扫地机器人、电动车里的 ${total} 种运动 — 3D 完成 ${done3d} / ${total} · 已看 ${seen} / ${total}`,
   all: '全部',
@@ -363,8 +366,8 @@ const ZH: MdUiText = {
   langTitle: '语言',
   langPending: '本页尚未翻译 — 以韩语显示',
   toList: ' 列表',
-  toListAria: '返回现代机器 150 列表',
-  toListTitle: '返回现代机器 150 列表',
+  toListAria: '返回现代机器 200 列表',
+  toListTitle: '返回现代机器 200 列表',
   fold: '收起',
   unfold: '展开',
   ctlMore: '操作 ▾',
@@ -434,7 +437,7 @@ const ZH: MdUiText = {
 };
 
 const JA: MdUiText = {
-  appTitle: 'いまの機械 150',
+  appTitle: 'いまの機械 200',
   navTitle: 'いまの機械',
   sub: (total, done3d, seen) => `スマホ・ロボット掃除機・電気自動車の中の動き ${total} 種 — 3D 完成 ${done3d} / ${total} · 見た ${seen} / ${total}`,
   all: 'すべて',
@@ -461,8 +464,8 @@ const JA: MdUiText = {
   langTitle: '言語',
   langPending: 'このページは翻訳準備中 — 韓国語で表示します',
   toList: ' 一覧',
-  toListAria: 'いまの機械 150 の一覧へ',
-  toListTitle: 'いまの機械 150 の一覧へ',
+  toListAria: 'いまの機械 200 の一覧へ',
+  toListTitle: 'いまの機械 200 の一覧へ',
   fold: 'たたむ',
   unfold: 'ひらく',
   ctlMore: '操作 ▾',
@@ -532,7 +535,7 @@ const JA: MdUiText = {
 };
 
 const HI: MdUiText = {
-  appTitle: '150 आधुनिक मशीनें',
+  appTitle: '200 आधुनिक मशीनें',
   navTitle: 'मशीनें',
   sub: (total, done3d, seen) => `फ़ोन, रोबोट वैक्यूम और इलेक्ट्रिक कार में चलने के ${total} तरीके — 3D तैयार ${done3d} / ${total} · देखे ${seen} / ${total}`,
   all: 'सभी',
@@ -559,8 +562,8 @@ const HI: MdUiText = {
   langTitle: 'भाषा',
   langPending: 'यह पेज अभी अनुवादित नहीं है — कोरियाई में दिख रहा है',
   toList: ' सूची',
-  toListAria: '150 आधुनिक मशीनों की सूची पर लौटें',
-  toListTitle: '150 आधुनिक मशीनों की सूची पर लौटें',
+  toListAria: '200 आधुनिक मशीनों की सूची पर लौटें',
+  toListTitle: '200 आधुनिक मशीनों की सूची पर लौटें',
   fold: 'छोटा करें',
   unfold: 'खोलें',
   ctlMore: 'नियंत्रण ▾',
@@ -630,7 +633,7 @@ const HI: MdUiText = {
 };
 
 const AR: MdUiText = {
-  appTitle: '150 آلة حديثة',
+  appTitle: '200 آلة حديثة',
   navTitle: 'الآلات',
   // 「12 / 150」은 왼쪽→오른쪽 묶음(U+2066…U+2069)으로 감싸 오른쪽→왼쪽 글 속에서 「150 / 12」로 뒤집히지 않게
   sub: (total, done3d, seen) => `${total} طريقة للحركة في الهواتف والمكانس الروبوتية والسيارات الكهربائية — 3D جاهز ⁦${done3d} / ${total}⁩ · شوهد ⁦${seen} / ${total}⁩`,
@@ -658,8 +661,8 @@ const AR: MdUiText = {
   langTitle: 'اللغة',
   langPending: 'هذه الصفحة لم تُترجم بعد — تُعرض بالكورية',
   toList: ' القائمة',
-  toListAria: 'العودة إلى قائمة 150 آلة حديثة',
-  toListTitle: 'العودة إلى قائمة 150 آلة حديثة',
+  toListAria: 'العودة إلى قائمة 200 آلة حديثة',
+  toListTitle: 'العودة إلى قائمة 200 آلة حديثة',
   fold: 'طي',
   unfold: 'توسيع',
   ctlMore: 'التحكم ▾',

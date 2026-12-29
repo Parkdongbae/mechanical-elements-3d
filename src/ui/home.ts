@@ -1,4 +1,4 @@
-// 첫 화면(#/): 네 갈래 큰 문 — 수업 · 507 기계 운동 · 기업 박물관 · 요즘 기계 150
+// 첫 화면(#/): 네 갈래 큰 문 — 수업 · 507 기계 운동 · 기업 박물관 · 요즘 기계 200
 // 수업 화면(#/class 조립 미션, #/class/labs 탐구 실험실): 진행도, 도감·퀴즈, 미션 카드, 실험실 카드
 // 이동은 모두 해시 링크(<a href="#/…">)라서 따로 누름 처리를 달지 않는다. data-mode·data-mission 은 촬영·점검 스크립트가 찾는 이름표.
 
@@ -288,7 +288,7 @@ ${this.modernGate()}
     return `
           <section class="gate gate-modern" aria-labelledby="gate-modern-t">
             <div class="gate-modern-head">
-              <h2 id="gate-modern-t"><a href="#/md">요즘 기계 150</a></h2>
+              <h2 id="gate-modern-t"><a href="#/md">요즘 기계 200</a></h2>
               <p>휴대폰·로봇 청소기·전기차까지, 지금 쓰는 물건의 겉을 떼고 속을 움직여 봐요. 지금까지 ${mdSeenCount()} / ${MD_TOTAL} 봤어요.</p>
             </div>
             <a class="gate-all home-md" href="#/md" data-mode="md"><span>${MD_TOTAL}가지 모두 보기</span>${ICON.next}</a>

@@ -1,0 +1,62 @@
+{
+  "n": 171,
+  "text": {
+    "title": "Parking brake lever",
+    "where": "Beside the driver's seat floor",
+    "principle": "Pulling pulls a cable, and ratchet teeth and a pawl hold the lever in place.",
+    "easy": "Pull the lever up and the teeth below catch on the pawl, so the lever stays even after you let go. At the same time the cable pulls and locks the rear-wheel brakes. Press the release button and the pawl moves aside, letting the spring return the lever.",
+    "parts": ["Lever arm", "Ratchet teeth", "Pawl", "Release button", "Cable"],
+    "aka": "Parking brake, hand brake",
+    "why": "A car stopped on a hill can slide because gears alone cannot hold it. Ratchet teeth and a pawl remember how far you pulled, so it is safe.",
+    "ask": [
+      { "q": "On a steep hill, how far should you pull the lever?", "a": "The steeper the hill, the farther you pull until all the teeth catch. A click at each tooth is the signal that it caught." },
+      { "q": "What happens if you pull without pressing the release button?", "a": "The pawl blocks it, so an already pulled lever only pulls farther. To release it you must press the button." }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "손잡이를 당기면 톱니가 걸쇠에 걸려 그 자리에 멈춰요.": "Pull the lever and the teeth catch on the pawl, holding it in place.",
+    "톱니": "Ratchet teeth",
+    "걸쇠가 톱니를 받쳐 손을 떼도 손잡이가 내려오지 않아요.": "The pawl supports the teeth, so the lever does not come down even after you let go.",
+    "케이블": "Cable",
+    "해제 단추를 누르면 걸쇠가 비켜 용수철이 손잡이를 되돌려요.": "Press the release button and the pawl moves aside, letting the spring return the lever."
+  },
+  "controls": {
+    "손잡이": "Lever",
+    "해제": "Release",
+    "안쪽": "Inner",
+    "당김": "Pulled"
+  },
+  "tags": {
+    "걸쇠": "Pawl",
+    "끝 단추": "End button",
+    "모터": "Motor",
+    "손잡이": "Lever",
+    "안내 관": "Guide tube",
+    "케이블": "Cable",
+    "톱니": "Ratchet teeth"
+  },
+  "notes": {
+    "당김 각": "Pull angle",
+    "물림 톱니": "Engaged teeth",
+    "케이블": "Cable",
+    "단계": "Step"
+  },
+  "phrases": {
+    "느슨": "Slack",
+    "당기는 중": "Pulling",
+    "손잡이를 당기면 톱니가 걸쇠에 걸려 그 자리에 멈춰요.": "Pull the lever and the teeth catch on the pawl, holding it in place.",
+    "톱니 4개와 각 11.25°는 보기 쉽게 크게 그렸어요.": "The 4 teeth and the 11.25° angle are drawn large for easy viewing.",
+    "케이블은 두 점을 잇는 굵은 줄 하나로 줄였어요.": "The cable is drawn as one thick line joining two points.",
+    "실물의 해제 연결 장치(로드)는 생략하고 단추가 걸쇠를 직접 드는 것으로 그렸어요.": "The real release linkage (rod) is omitted; the button lifts the pawl directly.",
+    "실물에서는 케이블이 안내 관 너머로 잡아당겨지지만, 모형은 두 점 사이 거리가 늘었다 줄어드는 것으로 그렸어요.": "In the real thing the cable pulls through a guide tube; the model draws it as the distance between two points stretching and shrinking.",
+    "손잡이를 되돌리는 용수철은 몸속에 숨어 있다고 보고 그리지 않았어요.": "The spring that returns the lever is hidden inside the body, so it is not drawn.",
+    "당겨짐": "Pulled",
+    "잠김": "Locked",
+    "놓는 중": "Releasing",
+    "쉼": "Rest",
+    "조작 중": "Operating",
+    "걸쇠가 톱니를 받쳐 손을 떼도 손잡이가 내려오지 않아요.": "The pawl supports the teeth, so the lever does not come down even after you let go.",
+    "해제 단추를 누르면 걸쇠가 비켜 용수철이 손잡이를 되돌려요.": "Press the release button and the pawl moves aside, letting the spring return the lever."
+  }
+}

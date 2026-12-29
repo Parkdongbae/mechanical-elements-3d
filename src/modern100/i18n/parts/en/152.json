@@ -1,0 +1,69 @@
+{
+  "n": 152,
+  "text": {
+    "title": "Crescent window lock",
+    "where": "On the middle rail of a sliding window",
+    "principle": "The spiral edge of the crescent handle winds the latch and pulls the inner window frame toward the outer frame to clamp it shut.",
+    "easy": "You slide a sliding window shut and then turn the crescent handle to lock it. The curved edge of the handle plate changes thickness little by little like a spiral. When the handle turns, the edge winds the latch and presses the inner window frame toward the outer frame. Once locked, the latch is blocked by the plate edge, so the window will not open even if you push it.",
+    "parts": [
+      "Crescent handle (spiral plate)",
+      "Latch",
+      "Inner window frame",
+      "Outer frame and rail",
+      "Handle post"
+    ],
+    "aka": "Crescent lock, window cam lock",
+    "why": "Screwing the two frames together needs a tool every time. A crescent handle presses the rail shut with one turn, solving insulation and security at once. Making the edge a spiral means the amount of clamping changes with the turned angle, so you can adjust how hard you press it by hand.",
+    "ask": [
+      {
+        "q": "What happens if the handle edge were a straight plate instead of a curve?",
+        "a": "The window frame would jump suddenly the moment the plate touches the latch. A spiral tightens it slowly."
+      },
+      {
+        "q": "Why won't a locked window open even if you push it hard?",
+        "a": "The latch is blocked by the end edge of the plate, so the frame cannot move any further. You have to turn the handle to move the edge away from the latch."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "안쪽 창틀을 밀어 닫고 초승달 손잡이를 돌리면 두 창틀이 조여요.": "Slide the inner frame shut and turn the crescent handle — the two frames clamp together.",
+    "잠금 장치": "Locking mechanism",
+    "초승달 판의 곡선 모서리가 걸쇠를 감아 안쪽 창틀을 바깥 창틀 쪽으로 끌어당겨요.": "The curved edge of the crescent plate winds the latch and pulls the inner frame toward the outer frame.",
+    "나선 캠": "Spiral cam",
+    "모서리가 나선이라 돌아갈수록 걸쇠를 점점 축 쪽으로 밀어 창틀을 조여요.": "Because the edge is a spiral, the more you turn it, the more it pushes the latch toward the axle and tightens the frame."
+  },
+  "controls": {
+    "잠그기": "Lock",
+    "열기": "Open",
+    "반": "Half",
+    "잠금": "Locked"
+  },
+  "tags": {
+    "걸쇠": "Latch",
+    "나선 모서리": "Spiral edge",
+    "나선 모서리(접촉)": "Spiral edge (contact)",
+    "문지름": "Rail",
+    "바깥 창틀": "Outer frame",
+    "손잡이 돌리는 힘": "Turning force on the handle",
+    "안쪽 창틀": "Inner window frame",
+    "창틀 조이는 힘": "Frame clamping force",
+    "초승달 손잡이": "Crescent handle",
+    "축대": "Handle post"
+  },
+  "notes": {
+    "잠그기": "Lock",
+    "손잡이 각": "Handle angle",
+    "창틀 위치(닫힘=0)": "Frame position (closed = 0)",
+    "캠 당김(모형)": "Cam pull (model)",
+    "두 기둥 사이": "Between the two posts"
+  },
+  "phrases": {
+    "두 창틀이 겹쳐지고 초승달 손잡이가 돌아가면 잠겨요. 손잡이 모서리가 걸쇠를 감는 게 열쇠예요.": "The window locks when the two frames overlap and the crescent handle turns. The key is the handle edge winding the latch.",
+    "유리는 투명 재질을 쓰지 않기 위해 뺐어요.": "The glass is left out to avoid using a transparent material.",
+    "나선 모서리와 걸쇠의 접촉을 반지름 방향으로 단순하게 계산했어요. 당김 0.088 도 실제(≈0.003~0.004)보다 20배 이상 크게 그렸어요.": "The contact between the spiral edge and the latch is calculated simply in the radial direction. The pull of 0.088 is also drawn more than 20 times larger than the real one (≈0.003–0.004).",
+    "손잡이 모양·걸쇠 높이·돌아가는 각도는 제품마다 달라요. 이 모형은 초승달 모양에 160° 돌아가는 것을 골랐어요.": "Handle shape, latch height, and turning angle differ by product. This model uses a crescent shape that turns 160°.",
+    "초승달 판의 곡선 모서리는 나선이라, 돌아간 만큼 걸쇠를 밀어 안쪽 창틀을 끌어당겨요.": "The curved edge of the crescent plate is a spiral, so it pushes the latch by the turned amount and pulls the inner frame.",
+    "잠긴 자세에서는 걸쇠가 판 끝단 모서리에 막혀 창틀을 밀어도 열리지 않아요. 손잡이를 돌려야 모서리가 걸쇠를 놓아 줘요.": "In the locked pose the latch is blocked by the end edge of the plate, so pushing the window will not open it. You have to turn the handle so the edge lets the latch go."
+  }
+}

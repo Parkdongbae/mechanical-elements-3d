@@ -56,7 +56,7 @@ export function parseNums(args) {
       if (!m) continue;
       const a0 = Number(m[1]);
       const b0 = m[2] ? Number(m[2]) : a0;
-      for (let n = a0; n <= b0; n++) if (n >= 1 && n <= 150 && !out.includes(n)) out.push(n);
+      for (let n = a0; n <= b0; n++) if (n >= 1 && n <= 200 && !out.includes(n)) out.push(n);
     }
   }
   return out;

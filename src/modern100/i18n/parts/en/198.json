@@ -1,0 +1,58 @@
+{
+  "n": 198,
+  "text": {
+    "title": "Metronome",
+    "where": "In front of sheet music · practice rooms",
+    "principle": "A mainspring and a pendulum tick, and the weight's height changes the tempo.",
+    "easy": "The mainspring keeps pushing the pendulum so it ticks back and forth. Slide the weight up the pendulum and the swinging part gets shorter, so the ticking speeds up; slide it down and it slows down.",
+    "parts": ["Body", "Pendulum", "Weight", "Winding key"],
+    "aka": "Metronome · beat maker",
+    "why": "When the beat wanders while you play, the song goes off track. A mainspring pushes the pendulum steadily, better than counting yourself, so the beat stays exact.",
+    "ask": [
+      {
+        "q": "Why does it tick faster when the weight goes up?",
+        "a": "With the weight high, the swinging part of the pendulum gets shorter. A short swing takes less time for one trip, so the ticking speeds up."
+      },
+      {
+        "q": "Why does the winding key turn?",
+        "a": "Turning the key winds the mainspring. The wound spring slowly unwinds and keeps pushing the pendulum, so the ticking never stops."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "추를 위로 올리면 똑딱이 빨라져요.": "Slide the weight up and the ticking speeds up.",
+    "흔들이": "Pendulum",
+    "추가 흔들이의 어디에 있느냐가 빠르기를 정해요.": "Where the weight sits on the pendulum decides the tempo.",
+    "태엽 키": "Winding key",
+    "태엽이 흔들을 계속 밀어 똑딱이 멈추지 않아요.": "The spring keeps pushing the pendulum, so the ticking never stops."
+  },
+  "controls": {
+    "추": "Weight",
+    "느리게": "Slow",
+    "빠르게": "Fast"
+  },
+  "tags": {
+    "감는 키": "Winding key",
+    "몸통": "Body",
+    "추": "Weight",
+    "흔들이": "Pendulum"
+  },
+  "notes": {
+    "빠르기": "Tempo",
+    "추 높이": "Weight height",
+    "흔들이 각": "Pendulum angle",
+    "단계": "State"
+  },
+  "phrases": {
+    "박/분": "beats/min",
+    "칸": "units",
+    "똑딱": "Tick-tock",
+    "추를 위로 올리면 똑딱이 빨라져요.": "Slide the weight up and the ticking speeds up.",
+    "태엽 기어 장치를 뺐어요(감는 키만 그렸어요).": "The spring gearwork is left out (only the winding key is drawn).",
+    "똑딱 소리 대신 흔들이로 보여요.": "Instead of a tick sound, you see the pendulum itself.",
+    "눈금을 5칸만 그렸어요.": "Only 5 scale marks are drawn.",
+    "추가 흔들이의 어디에 있느냐가 빠르기를 정해요.": "Where the weight sits on the pendulum decides the tempo.",
+    "태엽이 흔들을 계속 밀어 똑딱이 멈추지 않아요.": "The spring keeps pushing the pendulum, so the ticking never stops."
+  }
+}

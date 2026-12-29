@@ -1,0 +1,70 @@
+{
+  "n": 177,
+  "text": {
+    "title": "Swiveling boat drive",
+    "where": "In the stern drive unit of a boat",
+    "principle": "Two pairs of bevel gears spin the blades, and the whole unit turns to change direction.",
+    "easy": "The engine's sideways rotation is bent twice by two pairs of bevel gears and carried down to the propeller. When the lower unit turns as a whole, the direction the propeller pushes changes, and the boat turns left or right.",
+    "parts": [
+      "Bevel gears",
+      "Vertical shaft",
+      "Lower unit",
+      "Propeller"
+    ],
+    "aka": "Z-drive, stern drive",
+    "why": "Instead of a rudder, the boat turns by swiveling the direction of the propeller. If the whole lower unit, which carries the rotation through bevel gears, turns as one piece, a single device can do both pushing and steering.",
+    "ask": [
+      {
+        "q": "Why does the propeller keep spinning even when the lower unit turns?",
+        "a": "The tips of the two bevel gears sit exactly on the steering axis, so the two gears stay meshed even while the unit turns."
+      },
+      {
+        "q": "Why are two pairs of bevel gears needed?",
+        "a": "The engine's sideways rotation has to be bent down to vertical and then bent again to horizontal to reach the propeller, so it turns twice."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "아래유닛이 통째로 돌아 프로펠러 방향이 바뀌어요.": "The lower unit turns as a whole, so the direction of the propeller changes.",
+    "꺾인 기어": "Bevel gears",
+    "꺾인 기어 두 쌍이 회전을 두 번 꺾어 전해요.": "Two pairs of bevel gears bend the rotation twice and carry it down.",
+    "조종": "Steering",
+    "세로축 아래 이가 도는 축의 이를 물어 함께 돌아요.": "The lower teeth of the vertical shaft mesh with the teeth of the turning shaft and turn with it."
+  },
+  "controls": {
+    "조종": "Steering",
+    "좌회전": "Turn left",
+    "직진": "Straight",
+    "우회전": "Turn right"
+  },
+  "tags": {
+    "가로축": "Horizontal shaft",
+    "꺾인 기어": "Bevel gears",
+    "세로축": "Vertical shaft",
+    "아래유닛": "Lower unit",
+    "엔진": "Engine",
+    "조종축": "Steering axis",
+    "프로펠러": "Propeller"
+  },
+  "notes": {
+    "조종각": "Steering angle",
+    "프로펠러": "Propeller",
+    "방향": "Direction",
+    "단계": "Step"
+  },
+  "phrases": {
+    "15 rpm(모형)": "15 rpm (model)",
+    "직진": "Straight",
+    "아래유닛이 통째로 돌아 프로펠러 방향이 바뀌어요.": "The lower unit turns as a whole, so the direction of the propeller changes.",
+    "아래유닛 앞면을 잘라 베벌이 보이게 그렸어요.": "The front face of the lower unit is cut away so the bevel gears show.",
+    "베벌의 이 모양을 단순하게 줄였어요.": "The shape of the bevel gear teeth is simplified.",
+    "회전 속도를 아주 느리게 그렸어요(실물은 엔진으로 빠르게 돌아요).": "The rotation is drawn very slowly (in real life the engine spins it fast).",
+    "우회전": "Turn right",
+    "돌아서는 중": "Turning",
+    "좌회전": "Turn left",
+    "조종 중": "Steering",
+    "꺾인 기어 두 쌍이 회전을 두 번 꺾어 전해요.": "Two pairs of bevel gears bend the rotation twice and carry it down.",
+    "세로축 아래 이가 도는 축의 이를 물어 함께 돌아요.": "The lower teeth of the vertical shaft mesh with the teeth of the turning shaft and turn with it."
+  }
+}

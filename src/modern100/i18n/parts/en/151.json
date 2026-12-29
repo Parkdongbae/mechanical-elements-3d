@@ -1,0 +1,73 @@
+{
+  "n": 151,
+  "text": {
+    "title": "Step-on trash can",
+    "where": "A step-open trash can for the kitchen or entryway",
+    "principle": "The long tail of the pedal lever pushes the push-rod up through a connecting link and opens the lid.",
+    "easy": "When you step on the pedal, the pedal lever turns and its tail end rises. The tail is about 3.6 times farther from the pivot than the toe, so a small step lifts it a lot. When the tail end pushes the connecting link up, the push-rod inside the can holds up the lid support tube and the lid opens. When you take your foot off, the weight of the lid returns every part and the lid closes by itself.",
+    "parts": [
+      "Pedal lever",
+      "Connecting link",
+      "Push-rod and cross roller",
+      "Lid and support tube",
+      "Hinge pin"
+    ],
+    "aka": "Pedal trash can, step-open trash can (step bin)",
+    "why": "Opening the lid by hand means touching the lid with the hands that hold trash. With a pedal, you do not need your hands. Making the pedal tail long means a small step lifts the push-rod a lot, so the lid opens wide.",
+    "ask": [
+      {
+        "q": "Why does the tail end rise a lot even when the toe goes down a little?",
+        "a": "The tail is about 3.6 times farther from the pivot than the toe. Tilting by the same angle, the far end moves more."
+      },
+      {
+        "q": "Why does the lid close by itself when you take your foot off the pedal?",
+        "a": "The weight of the lid presses the push-rod, the connecting link, and the pedal in order and returns them. It closes without a separate spring."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "발판을 밟으면 통 속 밀대가 뚜껑을 밀어 올려요. 발판을 떼면 뚜껑이 저절로 내려와요.": "When you step on the pedal, the push-rod inside the can pushes the lid open. Take your foot off and the lid closes by itself.",
+    "속 보기": "Look inside",
+    "반으로 잘라 본 통: 꼬리 끝이 연결대를 밀면 밀대가 올라가 뚜껑 받이 통을 떠받쳐요.": "The can cut in half: when the tail end pushes the connecting link, the push-rod rises and holds up the lid support tube.",
+    "지레 비": "Lever ratio",
+    "파랑 막대(꼬리)가 주황(발끝)의 약 3.6배예요. 같이 기울어도 꼬리 끝이 3.6배 크게 움직여요.": "The blue bar (tail) is about 3.6 times the orange (toe). Tilting together, the tail end moves 3.6 times farther."
+  },
+  "controls": {
+    "밟기": "Press",
+    "살짝": "Light",
+    "끝까지": "All the way",
+    "놓기": "Release"
+  },
+  "tags": {
+    "경첩 핀": "Hinge pin",
+    "뚜껑": "Lid",
+    "밀대": "Push-rod",
+    "받이 통": "Support tube",
+    "발끝(디딘 곳)": "Toe (foot spot)",
+    "발판": "Pedal",
+    "발판 받침점": "Pedal pivot",
+    "연결대": "Connecting link",
+    "주황: 받침점→발끝": "Orange: pivot→toe",
+    "지레 꼬리": "Lever tail",
+    "지레 꼬리 끝": "Lever tail end",
+    "통 몸통": "Can body",
+    "파랑: 받침점→꼬리 끝": "Blue: pivot→tail end"
+  },
+  "notes": {
+    "밟기": "Press",
+    "발판 각": "Pedal angle",
+    "뚜껑 열림": "Lid opening",
+    "밀대 오름(모형)": "Push-rod lift (model)",
+    "지레 비(꼬리:발끝)": "Lever ratio (tail:toe)"
+  },
+  "phrases": {
+    "발판 지레의 꼬리가 발끝보다 3.6배 멀어서, 조금 밟아도 꼬리 끝이 크게 올라가요.": "The lever tail is 3.6 times farther from the pivot than the toe, so a small step raises the tail end a lot.",
+    "통 아래 연결 부품을 받침 상자에 숨기지 않고 보이게 배치했어요. 실제는 통 아래 상자 속에 들어 있는 제품이 많아요.": "The link parts under the can are placed in the open instead of hidden in a support box. Many real products have them inside a box under the can.",
+    "밀대 끝의 가로 롤러가 받이 통 홈을 미끄러지며 민다. 실제 제품도 밀대 끝이 홈에서 미끄러져요.": "The cross roller on the push-rod end slides along the groove of the support tube and pushes it. In real products the push-rod end also slides in a groove.",
+    "발판 각·뚜껑 각·빠르기는 보기 좋게 크게 그렸어요. 뚜껑이 최대 55.7° 까지 열리는 것도 이 모형의 값이에요.": "The pedal angle, lid angle, and speed are drawn large for easy viewing. The lid opening up to 55.7° is also this model's value.",
+    "연한 살구색 면은 1·2단계에서 통을 앞쪽 반을 잘라 본 잘린 면이에요. 실제 물건에는 없어요.": "The pale peach surface is the cut face of the can, cut open in the “Look inside” and “Lever ratio” steps. Real objects do not have it.",
+    "꼬리 끝이 연결대를 밀면 밀대가 올라가 뚜껑 받이 통을 떠받쳐요. 뚜껑은 뒤 경첩을 축으로 열려요.": "When the tail end pushes the connecting link, the push-rod rises and holds up the lid support tube. The lid opens around the rear hinge.",
+    "받침점에서 먼 쪽이 더 많이 움직이는 지레라서, 발끝 1 내려가면 꼬리 끝은 3.6 올라가요.": "It is a lever where the far side moves more, so when the toe goes down by 1, the tail end rises by 3.6."
+  }
+}
