@@ -1,0 +1,63 @@
+{
+  "n": 194,
+  "text": {
+    "title": "Syringe plunger pump",
+    "where": "Hospitals · labs · precise dosing",
+    "principle": "A motor and a screw push the plunger very slowly to give medicine.",
+    "easy": "When the motor turns the screw, the nut creeps forward a tiny bit at a time and pushes the syringe plunger slowly. The plunger moves only a little per turn of the screw, so the medicine can be given very precisely and slowly.",
+    "parts": ["Syringe", "Screw", "Nut", "Motor"],
+    "aka": "Syringe pump · precision infusion pump",
+    "why": "When medicine must be given in small, exact amounts, pushing by hand makes the amount wobble. If a screw pushes the plunger very slowly, the amount of medicine given per hour can be matched exactly.",
+    "ask": [
+      {
+        "q": "How can a screw push the plunger so slowly?",
+        "a": "One turn of the screw moves the nut forward only by the pitch. With a small pitch, even a fast spin moves the plunger very slowly."
+      },
+      {
+        "q": "Where is such a pump used?",
+        "a": "In hospitals to drip an IV slowly, or in labs to move an exact amount of liquid."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "모터가 나사를 돌면 밀대가 천천히 밀려요.": "When the motor turns the screw, the plunger is pushed slowly.",
+    "나사와 앞나사": "Screw and nut",
+    "나사 한 바퀴에 밀대는 조금씩만 앞으로 가요.": "One turn of the screw moves the plunger only a little.",
+    "배출": "Dispensing",
+    "바늘 끝에서 약방울이 떨어져 약병에 들어가요.": "Drops fall from the needle tip into the medicine vial."
+  },
+  "controls": {
+    "회전": "Turn",
+    "정지": "Stop",
+    "빠르게": "Fast"
+  },
+  "tags": {
+    "나사": "Screw",
+    "모터": "Motor",
+    "바늘": "Needle",
+    "앞나사": "Nut",
+    "약방울": "Medicine drop",
+    "약병": "Medicine vial",
+    "주사기": "Syringe"
+  },
+  "notes": {
+    "밀대 진행": "Plunger travel",
+    "나사 각": "Screw angle",
+    "약방울": "Drops",
+    "단계": "State"
+  },
+  "phrases": {
+    "방울": "drop(s)",
+    "밀어 넣는 중": "Pushing in",
+    "모터가 나사를 돌면 밀대가 천천히 밀려요.": "When the motor turns the screw, the plunger is pushed slowly.",
+    "다 쓴 주사기를 빠르게 되감아 반복해요(실제는 새 주사기로 바꿔요).": "The used syringe is rewound quickly to repeat (in real life you change to a new syringe).",
+    "나사의 나사산을 한 줄로 줄였어요.": "The screw thread is reduced to a single ridge.",
+    "약병과 약방울을 하나로 줄였어요.": "The medicine vial and drops are reduced to one.",
+    "대기": "Waiting",
+    "되감는 중": "Rewinding",
+    "닫힘": "Closed",
+    "나사 한 바퀴에 밀대는 조금씩만 앞으로 가요.": "One turn of the screw moves the plunger only a little.",
+    "바늘 끝에서 약방울이 떨어져 약병에 들어가요.": "Drops fall from the needle tip into the medicine vial."
+  }
+}

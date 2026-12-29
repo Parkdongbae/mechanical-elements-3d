@@ -113,7 +113,7 @@ for (const lang of langs) {
   const out = { common, models: sorted };
   writeFileSync(target, JSON.stringify(out, null, 2) + '\n');
   const done = Object.values(sorted).filter((m) => m.text && m.text.title).length;
-  console.log(`${lang}.json: 조각 ${fromParts.size}개 합침 · 번역 끝난 번호(제목 있음) ${done} / 150${kept.length ? ` · 조각 없이 그대로 둔 번호 ${kept.join(',')}` : ''}`);
+  console.log(`${lang}.json: 조각 ${fromParts.size}개 합침 · 번역 끝난 번호(제목 있음) ${done} / 200${kept.length ? ` · 조각 없이 그대로 둔 번호 ${kept.join(',')}` : ''}`);
   if (skipped.length) console.log(`   한글이 남아 넣지 않은 칸 ${skipped.length}: ${skipped.slice(0, 12).join(', ')}${skipped.length > 12 ? ' …' : ''}`);
 }
 process.exit(failed ? 1 : 0);

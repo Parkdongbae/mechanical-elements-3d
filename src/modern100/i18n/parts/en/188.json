@@ -1,0 +1,67 @@
+{
+  "n": 188,
+  "text": {
+    "title": "Pill counting disc",
+    "where": "Pharmacies · medicine factories",
+    "principle": "A holed disc carries pills one by one and drops them down.",
+    "easy": "A disc with a hole turns. As the hole passes under the hopper, one pill drops into it, the disc carries it around, and at the bottom drops it into the slide. Count how many times the hole has passed, and that is the number of pills.",
+    "parts": [
+      "Turning disc",
+      "Hopper",
+      "Slide",
+      "Receiving tray"
+    ],
+    "aka": "Pill counter，tablet counting disc",
+    "why": "Counting pills by hand is slow and easy to get wrong. With a disc where one hole holds one pill, you can count exactly by counting how many times the hole has passed.",
+    "ask": [
+      {
+        "q": "Why is there only one hole?",
+        "a": "To make it clear that one turn carries one pill. Real counters use several holes to count many pills at once."
+      },
+      {
+        "q": "What if a pill falls out of the hole on the way?",
+        "a": "A real machine covers the holes with a plate so the pill cannot fall out halfway. The model draws the hole carrying the pill all the way around."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "원판이 돌면 구멍이 알약을 한 알씩 실어요.": "When the disc turns, the holes carry the pills one by one.",
+    "구멍과 알약": "The hole and the pill",
+    "구멍 하나에 알약 한 알만 들어가요.": "Only one pill fits in one hole.",
+    "내보내기": "Discharge",
+    "원판 아래에서 알약이 통으로 미끄러져 접시에 떨어져요.": "At the bottom of the disc, the pill slides down the slide into the tray."
+  },
+  "controls": {
+    "돌림": "Spin",
+    "정지": "Stop",
+    "빠르게": "Faster"
+  },
+  "tags": {
+    "구멍": "Hole",
+    "깔때기": "Hopper",
+    "내리는 통": "Slide",
+    "도는 원판": "Turning disc",
+    "받는 접시": "Receiving tray",
+    "알약": "Pill"
+  },
+  "notes": {
+    "원판 각": "Disc angle",
+    "나온 알": "Pills out",
+    "구멍": "Hole",
+    "단계": "Step"
+  },
+  "phrases": {
+    "알": "pills",
+    "실는 중": "Loading",
+    "원판이 돌면 구멍이 알약을 한 알씩 실어요.": "When the disc turns, the holes carry the pills one by one.",
+    "구멍이 알약을 끝까지 실어 나르는 것으로 그렸어요(실제는 덮개 판이 지켜요).": "The hole is drawn carrying the pill all the way around (in real life a cover plate guards it).",
+    "깔때기 속 알약을 두 알로 줄여 그렸어요.": "The pills in the hopper are simplified into two.",
+    "세어 나온 알약을 접시 위 두 알로 그렸어요(실제는 병에 쌓여요).": "The counted pills are drawn as two on the tray (in real life they pile up in a bottle).",
+    "나르는 중": "Carrying",
+    "배출": "Discharging",
+    "비었음": "Empty",
+    "구멍 하나에 알약 한 알만 들어가요.": "Only one pill fits in one hole.",
+    "원판 아래에서 알약이 통으로 미끄러져 접시에 떨어져요.": "At the bottom of the disc, the pill slides down the slide into the tray."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "n": 154,
+  "text": {
+    "title": "Deadbolt of a digital door lock",
+    "where": "Inside the body of a digital door lock on the inside of an entry door",
+    "principle": "The small motor's rotation is reduced 3:1 by gears, and a cam pin on the big gear's face pushes the bolt slot (a Scotch yoke), sending the bolt into the door frame.",
+    "easy": "Press the button and a small motor inside the door turns. The motor's small pinion turns the big gear 3 times slower. A pin set in the big gear's face passes through the vertical slot of the bolt and pushes it out, so the bolt end goes into the frame slot and the door locks. Turning back pulls the bolt in and the door opens.",
+    "parts": [
+      "Small motor",
+      "Pinion",
+      "Big gear (cam pin)",
+      "Bolt (slotted plate)",
+      "Frame latch slot"
+    ],
+    "aka": "Opening bolt, Scotch yoke, deadbolt",
+    "why": "A motor by itself is fast and weak. Reducing the speed with gears lets the same motor push hard. When the bolt goes into the frame slot, pulling the door cannot open it — the bolt is blocked by the slot.",
+    "ask": [
+      {
+        "q": "Why is the pinion smaller than the big gear?",
+        "a": "A small gear driving a big gear makes the big gear turn slowly. In return the torque grows, so the bolt can be pushed hard."
+      },
+      {
+        "q": "Why is the bolt slot vertical?",
+        "a": "The pin also moves up and down as the gear turns. With a vertical slot, the pin passes up and down while pushing the bolt left and right."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "단추를 누르면 모터가 돌아 빗장이 문틀로 들어가 문이 잠겨요.": "Press the button and the motor turns, sending the bolt into the frame to lock the door.",
+    "기어와 핀": "Gear and pin",
+    "핀기어가 큰 기어를 3:1 로 돌리고, 그 면의 핀이 빗장 홈을 통과해요. 판 뒤에서 기어가 돕니다.": "The pinion turns the big gear 3:1, and the pin on its face passes through the bolt slot. The gear turns behind the plate.",
+    "요크와 걸쇠": "Yoke and latch",
+    "핀이 홈 안을 위아래로 지나면서 빗장을 좌우로 밀어요. 잠기면 끝단이 문틀 홈에 들어가요.": "The pin passes up and down in the slot, pushing the bolt left and right. When locked, the end block goes into the frame slot."
+  },
+  "controls": {
+    "잠그기": "Lock",
+    "열기": "Open",
+    "반": "Half",
+    "잠금": "Locked"
+  },
+  "tags": {
+    "걸쇠 홈": "Frame latch slot",
+    "도어락 기구": "Door lock mechanism",
+    "모터": "Motor",
+    "모터 회전 힘": "Motor turning force",
+    "문(단면)": "Door (cutaway)",
+    "문틀": "Door frame",
+    "빗장": "Bolt",
+    "빗장 밀리는 힘": "Force pushing the bolt",
+    "빗장 홈": "Bolt slot",
+    "빗장(홈 판)": "Bolt (slotted plate)",
+    "캠 핀": "Cam pin",
+    "큰 기어(캠)": "Big gear (cam)",
+    "핀기어": "Pinion"
+  },
+  "notes": {
+    "잠그기": "Lock",
+    "큰 기어 각": "Big gear angle",
+    "빗장 나간 거리": "Bolt travel out",
+    "잇수비": "Gear ratio",
+    "끝단-걸쇠 홈": "End block–frame slot"
+  },
+  "phrases": {
+    "3:1(감속)": "3:1 (reduction)",
+    "안 들어감": "Not in",
+    "모터가 돌면 기어가 빗장을 밀어 문틀로 내보내요.": "When the motor turns, the gear pushes the bolt out into the frame.",
+    "도어락 덮개를 뺐어요. 실제는 덮개 속에 기구가 있어요.": "The door lock cover is left out. In real products the mechanism is inside a cover.",
+    "기어 톱니와 회전 속도는 보기 좋게 크게 그렸어요.": "The gear teeth and turning speed are drawn large for easy viewing.",
+    "실제는 기어 둘 이상이 쓰이기도 하고, 빗장 대신 후크(걸쇠)가 달린 제품도 있어요.": "Real products sometimes use more than two gears, and some have a hook instead of a bolt.",
+    "모형의 빗장 판은 캠 핀에 매달려 바닥 위 0.04 로 떠 있어요(끝단 블록 바닥은 바닥에 닿아요).": "In the model the bolt plate hangs on the cam pin and floats 0.04 above the floor (the bottom of the end block touches the floor).",
+    "들어감": "In by",
+    "핀기어가 큰 기어를 3:1 로 돌려 토크를 키워요. 작은 모터로도 빗장을 밀 수 있어요.": "The pinion turns the big gear 3:1 to grow the torque. Even a small motor can push the bolt.",
+    "큰 기어 면의 핀이 빗장 홈 안을 위아래로 지나면서 빗장을 좌우로 밀어요(스카치 요크).": "The pin on the big gear's face passes up and down in the bolt slot, pushing the bolt left and right (a Scotch yoke)."
+  }
+}

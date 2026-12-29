@@ -1,0 +1,71 @@
+{
+  "n": 167,
+  "text": {
+    "title": "Lens head that reads a disc",
+    "where": "Inside a disc drive",
+    "principle": "A screw shaft moves the head, and the lens rises and falls to focus.",
+    "easy": "On a disc, the data sits on tracks that go round and round. The reading head has to travel between the inside and the outside of the disc. When the motor turns the screw with its tightly packed ridges, the head slides straight to its place; then the lens rises and falls just a tiny bit to focus on the disc's surface.",
+    "parts": [
+      "Lead screw",
+      "Moving carriage",
+      "Lens",
+      "Guide rod",
+      "Disc"
+    ],
+    "aka": "Optical pickup, actuator",
+    "why": "Placing the head precisely and focusing are different movements. A screw is slow but good at moving things precisely, while the lens has to move a tiny amount, so they are made to move separately.",
+    "ask": [
+      {
+        "q": "How far does the head move when the screw turns once?",
+        "a": "It moves by the gap between one screw ridge and the next — that is, one cell at a time. So counting the turns tells you the position exactly."
+      },
+      {
+        "q": "Why doesn't the lens move a lot?",
+        "a": "Focus is set by very small differences in distance. Moving a lot would bump into the disc or pass the focus instead of stopping at it."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "모터가 나사를 돌리면 머리가 옮겨져요.": "When the motor turns the screw, the head is carried along.",
+    "나사": "Screw",
+    "나사가 돌면 이동대가 곧게 미끄러져요.": "When the screw turns, the moving carriage slides straight.",
+    "초점": "Focus",
+    "렌즈가 오르내리며 원판에 초점을 맞춰요.": "The lens rises and falls to focus on the disc."
+  },
+  "controls": {
+    "위치": "Position",
+    "안쪽": "Inner",
+    "가운데": "Middle",
+    "바깥": "Outer"
+  },
+  "tags": {
+    "레이저 불빛": "Laser beam",
+    "렌즈": "Lens",
+    "리드 나사": "Lead screw",
+    "모터": "Motor",
+    "안내 막대": "Guide rod",
+    "원판": "Disc",
+    "이동대": "Moving carriage"
+  },
+  "notes": {
+    "머리 자리": "Head position",
+    "나사 회전": "Screw turns",
+    "초점": "Focus",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "cells",
+    "바퀴": "rev",
+    "옮기는 중": "Moving",
+    "모터가 나사를 돌리면 머리가 옮겨져요.": "When the motor turns the screw, the head is carried along.",
+    "나사 산은 그리지 않고 나사에 박힌 노란 점이 도는 것으로 보였어요.": "The screw ridges are not drawn; instead, a yellow dot set into the screw shows the turning.",
+    "초점 맞춤 때 렌즈가 오르내리는 폭은 크게 그렸고, 렌즈를 움직이는 코일은 그리지 않았어요.": "The range in which the lens rises and falls during focusing is drawn large, and the coil that moves the lens is not drawn.",
+    "원판은 한 장의 판으로 그렸고 도는 것은 그리지 않았어요. 디스크의 레이저는 눈에 안 보이는 빛이라 빨간 줄로 그렸어요.": "The disc is drawn as a single plate, and its spinning is not shown. The disc's laser is a light invisible to the eye, so it is drawn as a red line.",
+    "초점 맞춤": "Focusing",
+    "돌아오는 중": "Returning",
+    "쉼": "Pausing",
+    "나사가 돌면 이동대가 곧게 미끄러져요.": "When the screw turns, the moving carriage slides straight.",
+    "렌즈가 오르내리며 원판에 초점을 맞춰요.": "The lens rises and falls to focus on the disc."
+  }
+}

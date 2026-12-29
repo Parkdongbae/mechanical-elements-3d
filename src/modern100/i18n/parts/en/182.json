@@ -1,0 +1,63 @@
+{
+  "n": 182,
+  "text": {
+    "title": "Air muscle that pulls as it inflates",
+    "where": "Soft robot arms · prosthetic arms",
+    "principle": "When air goes into the mesh tube, it grows thick and shortens.",
+    "easy": "When air goes into the mesh tube, the tube swells, grows thick, and shortens. It pulls the hanging load by just as much as it shortens. Let the air out and it stretches again.",
+    "parts": [
+      "Mesh tube",
+      "Cable",
+      "Weight",
+      "Air hose"
+    ],
+    "aka": "Pneumatic artificial muscle · McKibben muscle",
+    "why": "Instead of a stiff motor, an arm is needed that gives force softly. The air muscle swells and shrinks over and over, pulling like a human muscle.",
+    "ask": [
+      {
+        "q": "Why does it shorten when it grows thick?",
+        "a": "As the mesh tube grows thick, its braided angles stand up. Then the length direction shrinks. It is the same principle as a rope twisting."
+      },
+      {
+        "q": "What happens when the air goes out?",
+        "a": "The tube gets thin and stretches again. The weight and the tube's elasticity bring it back to its place."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "공기가 들어오면 근육이 부풀어 짧아져요.": "When air comes in, the muscle swells and shortens.",
+    "그물 관": "The mesh tube",
+    "그물 관이 굵어지며 짧아져요.": "The mesh tube grows thick and shortens.",
+    "힘": "Force",
+    "짧아진 만큼 무게추를 당겨요.": "It pulls the weight by just as much as it shortens."
+  },
+  "controls": {
+    "공기": "Air",
+    "꺼짐": "Off",
+    "절반": "Half",
+    "가득": "Full"
+  },
+  "tags": {
+    "공기 호스": "Air hose",
+    "그물 관": "Mesh tube",
+    "근육": "Muscle",
+    "무게추": "Weight",
+    "케이블": "Cable"
+  },
+  "notes": {
+    "근육 길이": "Muscle length",
+    "굵기": "Thickness",
+    "당긴 거리": "Pull distance",
+    "공기": "Air"
+  },
+  "phrases": {
+    "칸": "units",
+    "공기가 들어오면 근육이 부풀어 짧아져요.": "When air comes in, the muscle swells and shortens.",
+    "그물 관을 두 가닥 감은 선으로 줄여 그렸어요.": "The mesh tube is simplified into two wrapped threads.",
+    "부풀음을 과장해 그렸어요(실제는 조금만 굵어져요).": "The swelling is drawn exaggerated (in real life it grows only a little thicker).",
+    "무게추를 상자 하나로 줄여 그렸어요.": "The weight is simplified into one box.",
+    "그물 관이 굵어지며 짧아져요.": "The mesh tube grows thick and shortens.",
+    "짧아진 만큼 무게추를 당겨요.": "It pulls the weight by just as much as it shortens."
+  }
+}

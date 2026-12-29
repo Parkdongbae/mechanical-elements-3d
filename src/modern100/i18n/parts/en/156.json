@@ -1,0 +1,74 @@
+{
+  "n": 156,
+  "text": {
+    "title": "Salad spinner",
+    "where": "Kitchen · home",
+    "principle": "The big gear on the handle meshes with the small gear and spins the basket 3 times faster than your hand. Spun fast, water is flung from the center straight out through the holes in the basket wall, runs down the outer-bowl wall, and collects on the bottom.",
+    "easy": "Turning the handle makes the big gear mesh with the small gear and spins the basket much faster. Spun fast, water drops are flung from the center and go straight out of the holes. The water that leaves runs down the outer-bowl wall and collects at the bottom, separated from the vegetables.",
+    "parts": [
+      "Outer bowl",
+      "Basket",
+      "Big gear",
+      "Small gear",
+      "Handle"
+    ],
+    "aka": "Salad spinner, water remover",
+    "why": "Spinning vegetables dry after washing keeps them fresh longer. Spinning fast sends the water out much better than shaking by hand. The gears turn the force of your hand into fast rotation.",
+    "ask": [
+      {
+        "q": "If the basket is full of vegetables, will the water still leave well?",
+        "a": "If the holes are clogged, the water cannot leave. In reality you fill it just right, and spin with the axle centered so it does not wobble."
+      },
+      {
+        "q": "Do you have to turn the handle backward to stop it?",
+        "a": "No. Take your hand off and the basket slowly stops on its own. There is no need to turn it backward."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "손잡이를 돌리면 바구니가 3배 빨리 돌아요. 물방울이 옆으로 곧게 날아가요.": "Turn the handle and the basket spins 3 times faster. Water drops fly sideways, straight out.",
+    "기어": "Gears",
+    "큰 기어 30니가 작은 기어 10니를 물면 바구니 축이 손보다 3배 빨라져요.": "When the 30-tooth big gear meshes with the 10-tooth small gear, the basket axle becomes 3 times faster than your hand.",
+    "물": "Water",
+    "빨리 돌 때 물은 중심에서 밀려나 구멍으로 나가고, 외통 벽을 타고 아래로 모여요.": "Spun fast, water is pushed from the center out of the holes and gathers downward along the outer-bowl wall."
+  },
+  "controls": {
+    "돌리기": "Spin",
+    "멈춤": "Stop",
+    "반": "Half",
+    "최고": "Max"
+  },
+  "tags": {
+    "뚜껑 팔": "Lid arm",
+    "모인 물": "Collected water",
+    "물방울": "Water drops",
+    "바구니": "Basket",
+    "바구니 구멍": "Basket holes",
+    "손잡이": "Handle",
+    "외통": "Outer bowl",
+    "작은 기어": "Small gear",
+    "큰 기어": "Big gear"
+  },
+  "notes": {
+    "손잡이 각": "Handle angle",
+    "바구니 빠르기": "Basket speed",
+    "잇수비": "Gear ratio",
+    "물방울": "Water drops",
+    "단계": "Step"
+  },
+  "phrases": {
+    "회전/초": "rev/s",
+    "돌리는 중": "Spinning",
+    "손잡이의 큰 기어가 작은 기어를 물아 바구니를 손보다 3배 빨리 돌려요.": "The big gear on the handle meshes with the small gear and spins the basket 3 times faster than your hand.",
+    "덮개는 테와 축 받이만 남겼어요 — 기어와 물이 보이게요.": "The lid keeps only its rim and axle rest — so the gears and water are visible.",
+    "바구니 구멍을 세로 홈 여섯으로 줄이고 바닥 구멍은 뺐어요.": "The basket holes are reduced to six vertical slots, and the bottom holes are left out.",
+    "구멍-외통 틈을 실물보다 넓게 0.14 로 그렸어요. 물방울은 구멍을 따라 나온 뒤 곧게 날아가요. 연한 파랑은 물이에요.": "The gap between the holes and the outer bowl is drawn wider than in reality, at 0.14. Water drops come out along the holes and then fly straight. The pale blue is water.",
+    "돌리는 법은 손잡이·줄·펌프가 있는데 손잡이를 골랐어요. 손을 떼면 실물은 손잡이가 멈추지만 모형은 기어가 맞물린 채 같이 돌아요. 빠르기는 모형 값이에요.": "Ways to spin it include a handle, a cord, and a pump; the handle was chosen. In a real one the handle stops when you let go, but in the model the meshed gears keep turning together. The speed is a model value.",
+    "최고 속도": "Top speed",
+    "감속": "Slowing down",
+    "멈춤": "Stopped",
+    "빨리 돌면 물은 중심에서 밀려나 벽 구멍으로 곧게 나가요.": "Spun fast, water is pushed from the center and goes straight out of the wall holes.",
+    "나간 물은 외통 벽을 타고 내려와 바닥에 모여요.": "The water that leaves runs down the outer-bowl wall and collects on the bottom."
+  }
+}

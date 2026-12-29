@@ -1,0 +1,66 @@
+{
+  "n": 185,
+  "text": {
+    "title": "Rock-crushing jaw crusher",
+    "where": "Quarries · aggregate plants",
+    "principle": "An eccentric shaft shakes the moving jaw to crush the rocks.",
+    "easy": "When the eccentric shaft turns, the connecting rod pushes the moving jaw and shakes it. Rocks that come in between the two jaws get pressed and break, and the smaller pieces fall down.",
+    "parts": [
+      "Moving jaw",
+      "Fixed jaw",
+      "Eccentric shaft",
+      "Connecting rod"
+    ],
+    "aka": "Toggle crusher, jaw crusher",
+    "why": "A big rock cannot become road gravel or concrete material as it is. A jaw crusher breaks it down into a usable size.",
+    "ask": [
+      {
+        "q": "Why does the gap between the jaws get narrower toward the bottom?",
+        "a": "To take in rocks widely at the top, and at the bottom let through only the fully broken small pieces."
+      },
+      {
+        "q": "What does eccentric shaft mean?",
+        "a": "It means the center of the shaft and the center of the disc are offset. When it turns, the edge of the disc moves up and down and pushes the connecting rod."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "편심 축이 돌면 턱이 흔들려요.": "When the eccentric shaft turns, the jaw shakes.",
+    "턱": "The jaws",
+    "두 턱 사이에서 돌이 깨져요.": "Rocks break between the two jaws.",
+    "편심 축": "The eccentric shaft",
+    "치우친 축이 연결봉을 밀어요.": "The offset shaft pushes the connecting rod."
+  },
+  "controls": {
+    "턱": "Jaws",
+    "닫힘": "Closed",
+    "보통": "Normal",
+    "활짝": "Wide open"
+  },
+  "tags": {
+    "고정 턱": "Fixed jaw",
+    "돌": "Rock",
+    "연결봉": "Connecting rod",
+    "움직이는 턱": "Moving jaw",
+    "편심 축": "Eccentric shaft"
+  },
+  "notes": {
+    "턱 각": "Jaw angle",
+    "편심": "Eccentricity",
+    "분쇄압": "Crushing pressure",
+    "돌": "Rocks"
+  },
+  "phrases": {
+    "0.03칸": "0.03 units",
+    "열림": "Opening",
+    "3개": "3 rocks",
+    "편심 축이 돌면 턱이 흔들려요.": "When the eccentric shaft turns, the jaw shakes.",
+    "연결봉 길이가 조금 변하게 그렸어요(실제는 강체 연결이에요).": "The length of the connecting rod is drawn changing a little (in real life it is a rigid link).",
+    "돌이 깨지는 순간을 조각으로 바뀌는 것으로 줄였어요.": "The moment a rock breaks is simplified into it turning into pieces.",
+    "피급부(입구 깔때기)를 두 판으로 줄였어요.": "The toggle plate (the intake hopper) is simplified into two plates.",
+    "닫힘": "Closing",
+    "두 턱 사이에서 돌이 깨져요.": "Rocks break between the two jaws.",
+    "치우친 축이 연결봉을 밀어요.": "The offset shaft pushes the connecting rod."
+  }
+}

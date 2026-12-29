@@ -1,0 +1,58 @@
+{
+  "n": 196,
+  "text": {
+    "title": "Pedal drum",
+    "where": "Performance stages · pungmul troupes",
+    "principle": "A pedal, a chain and a cam swing a beater to strike the drum.",
+    "easy": "Press the pedal and it tilts, pulling the chain. The chain turns the pulley on the beater's axle, so the beater swings forward and strikes the drumhead. Let go of the pedal and the beater comes back to its place.",
+    "parts": ["Barrel drum", "Beater", "Chain", "Pedal"],
+    "aka": "Pedal drum · foot drum",
+    "why": "Striking a drum needs a stick, but sometimes your hands are busy dancing or playing, and you still need the drum sound. A pedal worked by the foot does that job for you.",
+    "ask": [
+      {
+        "q": "Will the drum sound even with a light press?",
+        "a": "The chain pulls as deep as you press, and the beater moves that much too. Press hard enough to reach the drumhead for a loud sound."
+      },
+      {
+        "q": "Why does the beater return when the pedal is released?",
+        "a": "A real pedal has a spring wound on the axle that pulls the beater back. The model leaves that spring out and draws the beater returning on its own."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "발판을 밟으면 채가 휙 휘둘려 북을 쳐요.": "Press the pedal and the beater swings out to strike the drum.",
+    "채와 캠": "Beater and cam",
+    "발판이 기울면 사슬이 도르래를 당겨 채가 앞으로 쏠려요.": "Tilt the pedal and the chain pulls the pulley, so the beater leans forward.",
+    "발판": "Pedal",
+    "발판을 떼면 채가 제자리로 돌아와요.": "Let go and the beater returns to its place."
+  },
+  "controls": {
+    "밟음": "Press",
+    "뗌": "Release"
+  },
+  "tags": {
+    "발판": "Pedal",
+    "사슬": "Chain",
+    "채": "Beater",
+    "캠": "Cam",
+    "큰북": "Barrel drum"
+  },
+  "notes": {
+    "발판 각": "Pedal angle",
+    "채 각": "Beater angle",
+    "사슬": "Chain",
+    "단계": "State"
+  },
+  "phrases": {
+    "기다림": "Waiting",
+    "발판을 밟으면 채가 휙 휘둘려 북을 쳐요.": "Press the pedal and the beater swings out to strike the drum.",
+    "되돌아오는 스프링을 그리지 않았어요(채가 알아서 돌아와요).": "The return spring is not drawn (the beater comes back on its own).",
+    "북통의 장식 몇 개를 뺐어요.": "Some decorations of the drum shell are left out.",
+    "사슬을 한 줄로 줄였어요.": "The chain is reduced to a single strand.",
+    "밟는 중": "Pressing",
+    "돌아오는 중": "Returning",
+    "발판이 기울면 사슬이 도르래를 당겨 채가 앞으로 쏠려요.": "Tilt the pedal and the chain pulls the pulley, so the beater leans forward.",
+    "발판을 떼면 채가 제자리로 돌아와요.": "Let go and the beater returns to its place."
+  }
+}

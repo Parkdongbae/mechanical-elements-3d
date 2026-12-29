@@ -1,0 +1,69 @@
+{
+  "n": 160,
+  "text": {
+    "title": "Adjustable wrench",
+    "where": "Toolbox · repairs",
+    "principle": "Turning the thumb screw makes the screw's teeth mesh with the lower jaw's teeth and push along the groove, so the gap between the jaws widens and narrows. The jaw face opens at 10.7° to lie parallel to the nut's face.",
+    "easy": "Turning the thumb screw makes the screw's teeth mesh with the lower jaw's teeth and slide along the groove. That widens or narrows the gap between the jaws, so one wrench can grip nuts of many sizes. Even when you let go, the jaws stay where they are.",
+    "parts": [
+      "Upper jaw",
+      "Lower jaw",
+      "Thumb screw",
+      "Rack",
+      "Handle"
+    ],
+    "aka": "Monkey wrench, adjustable wrench",
+    "why": "Nuts come in many sizes. If you can adjust the gap between the jaws, one wrench grips many nuts. The key to the adjustment is turning the screw's rotation into straight-line sliding.",
+    "ask": [
+      {
+        "q": "What happens if you turn the screw backward?",
+        "a": "The lower jaw slides the other way and the jaws open. Tightening and loosening are the two directions of the same screw."
+      },
+      {
+        "q": "Couldn't the lower jaw slip out of the groove?",
+        "a": "The rear end of the groove is closed, and the screw's teeth mesh with the jaw's teeth, so it cannot slide out toward the mouth."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "엄지 나사를 돌리면 아래턱이 홈 안을 미끄러져 턱 사이가 벌어지고 좁아져요.": "Turning the thumb screw slides the lower jaw along the groove — the jaws open and close.",
+    "나사": "Screw",
+    "나사의 이가 아래턱의 이를 물어요. 회전이 직선 미끄럼으로 바뀌는 거예요.": "The screw's teeth mesh with the lower jaw's teeth. Rotation turns into straight-line sliding.",
+    "턱과 너트": "Jaws and nut",
+    "턱 안면이 10.7° 비스듬히 벌어져 있어 너트의 엇갈린 면에 평행하게 닿아요.": "The jaw faces open at 10.7° and lie parallel to the nut's alternating faces."
+  },
+  "controls": {
+    "조이기": "Tighten",
+    "벌리기": "Widen",
+    "반": "Half"
+  },
+  "tags": {
+    "너트": "Nut",
+    "손잡이": "Handle",
+    "아래턱": "Lower jaw",
+    "엄지 나사": "Thumb screw",
+    "위턱": "Upper jaw",
+    "턱 사이": "Gap between the jaws",
+    "홈": "Groove"
+  },
+  "notes": {
+    "턱 사이": "Gap between the jaws",
+    "나사 각": "Screw angle",
+    "아래턱 밀린 거리": "Lower jaw travel",
+    "단계": "Step"
+  },
+  "phrases": {
+    "조여지는 중": "Tightening",
+    "엄지 나사의 이가 아래턱의 이를 물어 홈 안을 밀어요.": "The thumb screw's teeth mesh with the lower jaw's teeth and push along the groove.",
+    "너트는 입에 미리 물려 두었어요 — 넣고 빼는 장면은 뺐어요.": "The nut is already gripped in the mouth — the putting-in and taking-out scenes are left out.",
+    "rack 이 6개, 엄지 나사는 톱니 무늬 원판이에요(나사선 생략). 나사는 몸통 위 층에서 돌아요.": "There are 6 rack teeth, and the thumb screw is a disc with a knurled pattern (screw threads left out). The screw turns on the layer above the body.",
+    "턱 안면의 비스듬함(10.7°)은 실물보다 크게 그렸고, 홈 옆벽은 뺐어요. 슬라이드와 나사각은 모형 값이에요.": "The 10.7° slant of the jaw faces is drawn larger than in reality, and the groove's side walls are left out. The slide and screw angle are model values.",
+    "조인 상태": "Tightened",
+    "풀리는 중": "Loosening",
+    "열림": "Open",
+    "멈춤": "Stopped",
+    "회전이 직선 미끄럼으로 바뀌어 턱 사이가 벌어지고 좁아져요.": "Rotation turns into straight sliding, so the gap between the jaws opens and narrows.",
+    "턱 안면이 비스듬히 벌어져 너트 면에 평행하게 닿아 꽉 조여요.": "The jaw faces open at an angle and lie parallel to the nut's faces, gripping it tight."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "n": 187,
+  "text": {
+    "title": "Concrete mixer drum",
+    "where": "At the back of a concrete mixer truck",
+    "principle": "The spiral blade inside the drum mixes when it turns one way and discharges when it turns the other.",
+    "easy": "When the drum turns one way, the spiral blade mixes the concrete. When it turns the other way, the spiral pushes the concrete out. A mixer truck keeps turning its drum while it drives.",
+    "parts": [
+      "Turning drum",
+      "Spiral blade",
+      "Saddles",
+      "Drive unit"
+    ],
+    "aka": "Mixer drum，concrete drum",
+    "why": "Concrete hardens if it sits after mixing. The drum keeps turning on the way from the plant to the site to keep the concrete mixed, and at arrival it turns the other way to discharge.",
+    "ask": [
+      {
+        "q": "Why is the drum tilted?",
+        "a": "So that at discharge, the concrete flows out naturally toward the lower side."
+      },
+      {
+        "q": "Why is the spiral blade needed?",
+        "a": "In one direction it draws the material deep in and mixes it; in the other direction the blade's slope pushes the material out. One blade does both jobs."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "통이 돌면 재료가 뒤섞여요.": "When the drum turns, the material mixes.",
+    "나선 날개": "The spiral blade",
+    "나선 날개가 재료를 안쪽으로 끌어당겨요.": "The spiral blade draws the material inward.",
+    "내보내기": "Discharge",
+    "반대로 돌면 재료가 밀려 나와요.": "Turning the other way pushes the material out."
+  },
+  "controls": {
+    "방향": "Direction",
+    "내보내기": "Discharge",
+    "섞기": "Mix"
+  },
+  "tags": {
+    "구동 장치": "Drive unit",
+    "나선 날개": "Spiral blade",
+    "도는 통": "Turning drum",
+    "받이": "Hopper",
+    "재료": "Material"
+  },
+  "notes": {
+    "회전": "Rotation",
+    "통 각": "Drum angle",
+    "재료": "Material",
+    "단계": "Step"
+  },
+  "phrases": {
+    "섞기": "Mixing",
+    "3덩어리": "3 lumps",
+    "통이 돌면 재료가 뒤섞여요.": "When the drum turns, the material mixes.",
+    "통을 위가 트인 반 관으로 그렸어요(실제는 둥근 통 전체).": "The drum is drawn as a half-pipe open at the top (a real one is a full round drum).",
+    "반 관은 고정하고 나선 날개의 회전으로 돌아감을 보여요.": "The half-pipe stays fixed, and the spin of the spiral blade shows the turning.",
+    "재료 덩어리를 세 개로 줄여 그렸어요.": "The material lumps are simplified into three.",
+    "내보내기": "Discharging",
+    "정지": "Stopped",
+    "나선 날개가 재료를 안쪽으로 끌어당겨요.": "The spiral blade draws the material inward.",
+    "반대로 돌면 재료가 밀려 나와요.": "Turning the other way pushes the material out."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "n": 183,
+  "text": {
+    "title": "Hole disc that reads the joint angle",
+    "where": "On a robot's joint shaft",
+    "principle": "It counts the light passing through the holes to know the angle and the direction.",
+    "easy": "When the arm turns, the hole disc turns with it. Every time light comes down through a hole, the sensor counts it and knows the angle. The two lights sit half a hole offset from each other, so the light that turns on first also tells the direction.",
+    "parts": [
+      "Hole disc",
+      "Joint arm",
+      "Bulb",
+      "Sensor"
+    ],
+    "aka": "Rotary encoder",
+    "why": "A robot has to know by itself how many degrees its arm turned. Counting light through a hole disc tells that angle and direction very precisely.",
+    "ask": [
+      {
+        "q": "Why are there two lights?",
+        "a": "One light only tells how far it turned. When the two lights sit half a hole offset, which one turns on first also tells the direction of rotation."
+      },
+      {
+        "q": "What happens when the light is blocked?",
+        "a": "When the disc body passes under the light, the light does not reach the sensor. It turns on only when a hole passes, so counting the blinks is enough."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "팔이 돌면 구멍이 빛 아래를 지나가요.": "When the arm turns, the holes pass under the light.",
+    "구멍 원판": "The hole disc",
+    "구멍을 지날 때마다 빛이 켜져 각도를 세어요.": "Every time a hole passes, the light turns on and the angle is counted.",
+    "방향": "Direction",
+    "두 빛 중 먼저 켜지는 쪽으로 방향을 알아요.": "The direction is known from which of the two lights turns on first."
+  },
+  "controls": {
+    "관절": "Joint",
+    "반시계": "Counter-clockwise",
+    "가운데": "Middle",
+    "시계": "Clockwise"
+  },
+  "tags": {
+    "관절 팔": "Joint arm",
+    "구멍 원판": "Hole disc",
+    "빛": "Light"
+  },
+  "notes": {
+    "관절 각": "Joint angle",
+    "빛 A": "Light A",
+    "빛 B": "Light B",
+    "방향": "Direction"
+  },
+  "phrases": {
+    "꺼짐": "Off",
+    "반시계": "Counter-clockwise",
+    "팔이 돌면 구멍이 빛 아래를 지나가요.": "When the arm turns, the holes pass under the light.",
+    "구멍을 24개(12+12)로 줄여 그렸어요(실제는 수백 개 슬릿이에요).": "The holes are simplified to 24 (12+12) (a real one has hundreds of slits).",
+    "빛을 전구와 선 하나로 줄여 그렸어요.": "The light is simplified into one bulb and one line.",
+    "관절 팔을 막대 하나로 줄여 그렸어요.": "The joint arm is simplified into a single bar.",
+    "켬": "On",
+    "멈춤": "Stopped",
+    "시계": "Clockwise",
+    "구멍을 지날 때마다 빛이 켜져 각도를 세어요.": "Every time a hole passes, the light turns on and the angle is counted.",
+    "두 빛 중 먼저 켜지는 쪽으로 방향을 알아요.": "The direction is known from which of the two lights turns on first."
+  }
+}

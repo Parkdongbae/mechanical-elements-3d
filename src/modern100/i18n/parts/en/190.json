@@ -1,0 +1,68 @@
+{
+  "n": 190,
+  "text": {
+    "title": "The two halves of an elevator door",
+    "where": "At an elevator landing",
+    "principle": "One door is hung on the belt's top run and one on the bottom run, so they open in opposite directions.",
+    "easy": "A belt runs above the door. The left door hangs on the belt's top run and the right door on the bottom run, so when the belt turns, both doors slide apart at the same time.",
+    "parts": [
+      "Two door panels",
+      "Belt",
+      "Pulleys",
+      "Motor"
+    ],
+    "aka": "Elevator door，landing door",
+    "why": "Elevator doors must open at the same speed at the same time, so nobody gets pinched between them. The top and bottom runs of a belt naturally flow in opposite directions, so hanging one door on each opens them both at once in opposite directions.",
+    "ask": [
+      {
+        "q": "Why does the belt flow opposite ways on the top and bottom?",
+        "a": "Because the belt is a loop wrapped around the pulleys, its direction of travel is exactly opposite on the top and bottom runs."
+      },
+      {
+        "q": "Why couldn't you draw the doors sliding into the wall?",
+        "a": "The door pockets are hidden inside the wall, so they cannot be seen from outside. The model shows the opening with the doors sliding across the wall's front face."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "벨트가 돌면 두 짝 문이 동시에 열려요.": "When the belt turns, both door panels open at once.",
+    "벨트와 풀리": "The belt and pulleys",
+    "위 줄과 아래 줄이 서로 반대로 흘러요.": "The top and bottom runs flow in opposite directions.",
+    "열리고 닫힘": "Opening and closing",
+    "왼문은 왼쪽으로, 오른문은 오른쪽으로 미끄러져요.": "The left door slides left and the right door slides right."
+  },
+  "controls": {
+    "문": "Door",
+    "닫기": "Close",
+    "열기": "Open"
+  },
+  "tags": {
+    "모터": "Motor",
+    "문틀": "Door frame",
+    "벨트": "Belt",
+    "엘리베이터 문": "Elevator door",
+    "오른쪽 문": "Right door",
+    "왼쪽 문": "Left door",
+    "풀리": "Pulley"
+  },
+  "notes": {
+    "문": "Door",
+    "열림 정도": "How open",
+    "벨트 각": "Belt angle",
+    "단계": "Step"
+  },
+  "phrases": {
+    "열리는 중": "Opening",
+    "벨트가 돌면 두 짝 문이 동시에 열려요.": "When the belt turns, both door panels open at once.",
+    "문이 벽 앞면을 미끄러지듯 열려요(실제는 문주머니로 들어가요).": "The doors open by sliding across the wall's front face (in real life they slide into door pockets).",
+    "벨트 반 바퀴로 문을 다 열어요.": "Half a turn of the belt opens the doors fully.",
+    "모터를 상자 하나로 줄였어요.": "The motor is simplified into one box.",
+    "열림": "Open",
+    "닫히는 중": "Closing",
+    "닫힘": "Closed",
+    "고정": "Held",
+    "위 줄과 아래 줄이 서로 반대로 흘러요.": "The top and bottom runs flow in opposite directions.",
+    "왼문은 왼쪽으로, 오른문은 오른쪽으로 미끄러져요.": "The left door slides left and the right door slides right."
+  }
+}

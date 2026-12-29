@@ -1,0 +1,61 @@
+{
+  "n": 173,
+  "text": {
+    "title": "Car horn",
+    "where": "Inside the front bumper",
+    "principle": "An electromagnet and contacts pull and release the diaphragm very fast.",
+    "easy": "Press the switch and current flows through the coil, making it an electromagnet that pulls the steel diaphragm. But the moment the diaphragm touches, the contacts open and the current stops; when the plate returns, current flows again. This repeats very fast, the plate vibrates, and the horn magnifies the sound.",
+    "parts": ["Diaphragm", "Coil", "Contacts", "Horn", "Battery"],
+    "aka": "Klaxon, horn",
+    "why": "Electricity alone can hardly make a loud sound. When an electromagnet and contacts shake the plate very fast, the air shakes hard and the sound carries far.",
+    "ask": [
+      { "q": "Why do the contacts open and close?", "a": "When the diaphragm is pulled, the metal attached to it moves and opens the contacts. When the current stops, the plate returns and the contacts close again." },
+      { "q": "Why is the horn needed?", "a": "The vibration of a small plate alone is quiet. The horn shakes the air strongly and sends the sound far away." }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "스위치를 켜면 코일이 전자석이 되어 진동판을 끌어요.": "Turn on the switch and the coil becomes an electromagnet, pulling the diaphragm.",
+    "진동판": "Diaphragm",
+    "붙는 순간 접점이 열려 전류가 끊기고, 판은 다시 돌아와요 — 이것이 반복돼요.": "The instant it touches, the contacts open and the current stops, and the plate returns — this repeats.",
+    "나팔": "Horn",
+    "떨리는 판이 나팔의 공기를 흔들어 큰 소리가 나요.": "The vibrating plate shakes the horn's air, making a loud sound."
+  },
+  "controls": {
+    "소리": "Sound",
+    "조용": "Quiet",
+    "보통": "Normal",
+    "크게": "Loud"
+  },
+  "tags": {
+    "나팔": "Horn",
+    "소리": "Sound",
+    "쇠심": "Iron core",
+    "전류 점": "Current dot",
+    "접점": "Contacts",
+    "진동판": "Diaphragm",
+    "코일": "Coil"
+  },
+  "notes": {
+    "소리 세기": "Sound level",
+    "떨림": "Vibration",
+    "전류": "Current",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "unit",
+    "끊김": "Broken",
+    "커지는 중": "Growing",
+    "스위치를 켜면 코일이 전자석이 되어 진동판을 끌어요.": "Turn on the switch and the coil becomes an electromagnet, pulling the diaphragm.",
+    "떨림을 화면에서 볼 수 있게 아주 천천히 크게 그렸어요(실물은 초당 수백 번이에요).": "The vibration is drawn very slowly and large so you can see it (the real one shakes hundreds of times a second).",
+    "접점의 열림·닫힘은 판이 접점에서 떨어졌다 붙는 모습과 붉은 번쩍임으로 나타냈어요.": "The opening and closing of the contacts is shown by the plate leaving and touching the contact, with a red flash.",
+    "실물에서는 전자석·접점이 나팔 몸통 안에 들어 있지만, 모형에서는 몸통 밖에 따로 놓아 속이 보이게 그렸어요.": "In the real one the electromagnet and contacts sit inside the horn body; the model places them outside so you can see inside.",
+    "지나감": "Flowing",
+    "소리 남": "Sound remains",
+    "작아지는 중": "Shrinking",
+    "쉼": "Rest",
+    "소리 조절 중": "Adjusting the sound",
+    "붙는 순간 접점이 열려 전류가 끊기고, 판은 다시 돌아와요 — 이것이 반복돼요.": "The instant it touches, the contacts open and the current stops, and the plate returns — this repeats.",
+    "떨리는 판이 나팔의 공기를 흔들어 큰 소리가 나요.": "The vibrating plate shakes the horn's air, making a loud sound."
+  }
+}

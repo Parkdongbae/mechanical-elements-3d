@@ -1,0 +1,74 @@
+{
+  "n": 159,
+  "text": {
+    "title": "Squeeze-powered flashlight",
+    "where": "Camping · emergency",
+    "principle": "Squeezing the handle makes the sector gear mesh with the pinion and spin the generator blades 4 times faster. Spun fast, the light brightens; when you let go, it dims slowly on inertia.",
+    "easy": "Squeezing the handle hard makes the big teeth inside mesh with the small teeth and spin the generator blades much faster. Spun fast, the light glows bright; when you let go, the blades keep turning slowly on inertia and the light dims little by little.",
+    "parts": [
+      "Handle",
+      "Sector gear",
+      "Pinion",
+      "Generator blades",
+      "Light"
+    ],
+    "aka": "Hand-squeezed flashlight, dynamo light",
+    "why": "Even when the battery is dead, you can make light with just your hand. Meshing a big gear with a small one trades force for speed, so moving your fingers alone can spin the generator.",
+    "ask": [
+      {
+        "q": "What if you squeeze quickly many times?",
+        "a": "The generator keeps spinning fast, so the light stays bright. Squeeze slowly once and it dims right away."
+      },
+      {
+        "q": "What if there were no gears?",
+        "a": "The generator would turn only as much as your fingers move, so it would be very slow. The light would barely come on."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "손잡이를 쥐면 지레가 돌아 발전기 날개가 빨리 돌고 빛이 밝아져요.": "Squeeze the handle and the lever turns, the generator blades spin fast, and the light brightens.",
+    "기어와 발전기": "Gears and generator",
+    "손잡이의 큰 이가 작은 핀기어를 물어 4배 빨리 돌려요.": "The big teeth on the handle mesh with the small pinion and spin it 4 times faster.",
+    "빛": "Light",
+    "손을 떼면 날개가 관성으로 느리게 돌다 빛도 어두워져요.": "When you let go, the blades keep turning slowly on inertia and the light dims too."
+  },
+  "controls": {
+    "쥐기": "Squeeze",
+    "평상": "Normal",
+    "반": "Half",
+    "끝까지": "All the way"
+  },
+  "tags": {
+    "몸통": "Body",
+    "받침점": "Pivot",
+    "발광부": "Lamp",
+    "발전기": "Generator",
+    "발전기 날개": "Generator blades",
+    "부채꼴 이": "Sector gear",
+    "빛": "Light",
+    "손잡이": "Handle",
+    "핀기어": "Pinion"
+  },
+  "notes": {
+    "빛 세기": "Light strength",
+    "발전기 속도": "Generator speed",
+    "기어 비": "Gear ratio",
+    "단계": "Step"
+  },
+  "phrases": {
+    "회전/초": "rev/s",
+    "쥐는 중": "Squeezing",
+    "손잡이를 쥐면 큰 이가 작은 이를 물어 발전기가 빨리 돌아요.": "Squeeze the handle and the big teeth mesh with the small teeth, spinning the generator fast.",
+    "발전기는 날개 달린 원판 하나로 줄였어요(코일·자석 생략).": "The generator is reduced to one disc with blades (coil and magnets left out).",
+    "부채꼴 이와 핀기어는 앞판·뒤판으로 층을 나눠 물림을 보였어요.": "The sector gear and the pinion are drawn on separate front and back layers to show the meshing.",
+    "복귀 용수철(비틀림)은 받침점 안에 있어 보이지 않아요. 손은 그리지 않았어요.": "The return spring (torsion) is inside the pivot and invisible. The hand is not drawn.",
+    "가장 밝음": "Brightest",
+    "돌아오는 중": "Returning",
+    "어두워지는 중": "Dimming",
+    "평상": "Normal",
+    "멈춤": "Stopped",
+    "빨리 돌면 빛이 밝아지고, 손을 떼면 관성으로 서서히 어두워져요.": "Spun fast the light brightens; when you let go, it dims slowly on inertia.",
+    "레버는 받침점 안의 용수철로 돌아와 다시 쥘 준비를 해요(용수철은 보이지 않아요).": "The lever returns by the spring inside the pivot, getting ready to be squeezed again (the spring is invisible)."
+  }
+}

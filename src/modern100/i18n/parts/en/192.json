@@ -1,0 +1,61 @@
+{
+  "n": 192,
+  "text": {
+    "title": "Revolving door",
+    "where": "Building entrances · hotels",
+    "principle": "The wings always touch the wall, so outside air cannot rush straight in.",
+    "easy": "In a revolving door, several wings turn inside a round wall. The wing tips always touch the wall, so there is never an open gap, and people ride around in the turning rooms to get in and out. Outside wind cannot rush straight in either.",
+    "parts": ["Turning wings", "Center shaft", "Round wall", "Flow arrows"],
+    "aka": "Revolving door",
+    "why": "If a building door is left wide open, wind and heated or cooled air all escape. A revolving door keeps the door always closed and only carries people around, so you can come and go while the indoor temperature stays put.",
+    "ask": [
+      {
+        "q": "Why does a revolving door have to keep turning?",
+        "a": "If it stopped with a door open, the inside and the outside would connect straight away. Only while it turns do the wings and the wall keep blocking."
+      },
+      {
+        "q": "How many wings can there be?",
+        "a": "Usually three or four. More wings make the rooms smaller, and fewer wings make them bigger."
+      }
+    ]
+  },
+  "stages": {
+    "위에서": "From above",
+    "날개가 돌면 방이 돌아 사람을 실어 나르세요.": "When the wings turn, the rooms turn and carry people around.",
+    "날개와 축": "Wings and shaft",
+    "날개 끝은 항상 벽에 닿아 있어요.": "The wing tips always touch the wall.",
+    "벽과 출입문": "Wall and doors",
+    "벽과 날개가 막아 있어 바깥 공기가 곧장 들어오지 못해요.": "The wall and wings block the way, so outside air cannot rush straight in."
+  },
+  "controls": {
+    "회전": "Turn",
+    "정지": "Stop",
+    "빠르게": "Fast"
+  },
+  "tags": {
+    "날개": "Wing",
+    "날개 끝": "Wing tip",
+    "둥근 벽": "Round wall",
+    "중앙 축": "Center shaft",
+    "출입구": "Entrance",
+    "회전 날개": "Turning wing",
+    "흐름 화살표": "Flow arrow"
+  },
+  "notes": {
+    "회전 속도": "Turn speed",
+    "누적 각": "Total angle",
+    "날개": "Wings",
+    "단계": "State"
+  },
+  "phrases": {
+    "3개": "3 wings",
+    "회전 중": "Turning",
+    "날개가 돌면 방이 돌아 사람을 실어 나르세요.": "When the wings turn, the rooms turn and carry people around.",
+    "유리를 빼고 살(패널)만 그렸어요.": "Only the slats (panels) are drawn, without the glass.",
+    "회전 속도를 아주 느리게 그렸어요(실제는 사람 걸음 속도에 맞춰요).": "The turning speed is drawn very slowly (real doors match a person's walking pace).",
+    "천장과 바닥 무늬를 생략했어요.": "The ceiling and floor patterns are left out.",
+    "정지": "Stopped",
+    "날개 끝은 항상 벽에 닿아 있어요.": "The wing tips always touch the wall.",
+    "벽과 날개가 막아 있어 바깥 공기가 곧장 들어오지 못해요.": "The wall and wings block the way, so outside air cannot rush straight in."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "n": 181,
+  "text": {
+    "title": "Camera hung on four cables",
+    "where": "In the air above a stadium or stage",
+    "principle": "Four corner winches change the cable lengths to move the camera.",
+    "easy": "When the four corner winches wind or release their cables, the cable lengths change. Four taut cables fix where the camera is, so it flies around in the sky.",
+    "parts": [
+      "Pole",
+      "Winch",
+      "Cable",
+      "Camera"
+    ],
+    "aka": "CableCam · cable robot",
+    "why": "To film a huge stadium that a person cannot walk through carrying a camera, the camera has to fly in the sky. This structure is used so that changing only the cable lengths moves the camera smoothly.",
+    "ask": [
+      {
+        "q": "Why are the cables always taut?",
+        "a": "The camera's weight pulls the cables down. The winches always wind the loose side, so the cables never sag."
+      },
+      {
+        "q": "How does the camera move to the left?",
+        "a": "The left winch winds its cable and the right winch releases it. Then the camera moves to the left."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "네 줄의 길이가 카메라 자리를 정해요.": "The lengths of the four cables decide where the camera is.",
+    "감개": "The winch",
+    "감개가 줄을 감으면 카메라가 그 쪽으로 옮겨가요.": "When a winch winds its cable, the camera moves toward it.",
+    "줄": "The cables",
+    "줄은 카메라 무게로 항상 팽팽해요.": "The cables are always taut under the camera's weight."
+  },
+  "controls": {
+    "자리": "Position",
+    "왼쪽": "Left",
+    "가운데": "Middle",
+    "오른쪽": "Right"
+  },
+  "tags": {
+    "감개": "Winch",
+    "기둥": "Pole",
+    "받침판": "Support plate",
+    "줄": "Cable",
+    "카메라": "Camera"
+  },
+  "notes": {
+    "카메라 x": "Camera x",
+    "받침 높이": "Support height",
+    "왼쪽 줄": "Left cable",
+    "오른쪽 줄": "Right cable"
+  },
+  "phrases": {
+    "칸": "units",
+    "네 줄의 길이가 카메라 자리를 정해요.": "The lengths of the four cables decide where the camera is.",
+    "줄을 한 가닥 선으로 줄여 그렸어요(실제는 감개에 여러 바퀴 감긴다).": "Each cable is drawn as a single line (in real life it wraps several turns around the winch).",
+    "카메라 경로를 시간 식으로 줄여 그렸어요(실제는 감개 넷이 서로 맞춰 돌아요).": "The camera path is simplified into a formula in time (in real life four winches turn in coordination).",
+    "카메라를 상자와 렌즈 하나로 줄여 그렸어요.": "The camera is simplified into a box and one lens.",
+    "감개가 줄을 감으면 카메라가 그 쪽으로 옮겨가요.": "When a winch winds its cable, the camera moves toward it.",
+    "줄은 카메라 무게로 항상 팽팽해요.": "The cables are always taut under the camera's weight."
+  }
+}

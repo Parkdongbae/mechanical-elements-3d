@@ -1,0 +1,72 @@
+{
+  "n": 170,
+  "text": {
+    "title": "Fuel injector",
+    "where": "In the intake passage of a car engine",
+    "principle": "Fuel sprays only while the electromagnet holds the needle up.",
+    "easy": "It is a small valve that sends fuel to the engine. Usually the spring presses the needle down and blocks the hole. When current flows, the coil becomes an electromagnet and lifts the needle for a moment. Then the hole opens and fuel squirts out as droplets. When the current stops, the needle comes back down and blocks it again.",
+    "parts": [
+      "Needle",
+      "Coil",
+      "Spring",
+      "Nozzle",
+      "Fuel pipe"
+    ],
+    "aka": "Injector, fuel injection valve",
+    "why": "An engine needs different amounts of fuel at different times. Opening the hole with an electromagnet for only a very short time sends exactly as much fuel as is needed.",
+    "ask": [
+      {
+        "q": "What happens if the electromagnet stays on?",
+        "a": "The hole stays open and too much fuel comes out. The engine gets soaked with fuel and cannot burn properly."
+      },
+      {
+        "q": "What if there were no spring?",
+        "a": "Even without current the needle would not come down, so the hole would stay open."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "전자석이 바늘을 들어 올리는 동안만 연료가 뿜어져요.": "Fuel squirts out only while the electromagnet holds the needle up.",
+    "코일": "Coil",
+    "코일에 전기가 흐르면 아마추어가 들려 용수철이 눌려요.": "When current flows through the coil, the armature rises and compresses the spring.",
+    "분사": "Injection",
+    "바늘이 노즐 구멍을 열면 연료가 물방울로 뿜어져요.": "When the needle opens the nozzle hole, fuel squirts out as droplets."
+  },
+  "controls": {
+    "분사": "Inject",
+    "멈춤": "Stop",
+    "반": "Half"
+  },
+  "tags": {
+    "노즐": "Nozzle",
+    "바늘": "Needle",
+    "분사": "Spray",
+    "연료 관": "Fuel pipe",
+    "용수철": "Spring",
+    "코일": "Coil"
+  },
+  "notes": {
+    "전류": "Current",
+    "바늘 들림": "Needle lift",
+    "분사": "Injection",
+    "단계": "Step"
+  },
+  "phrases": {
+    "멈춤": "Stopped",
+    "켜지는 중": "Turning on",
+    "전자석이 바늘을 들어 올리는 동안만 연료가 뿜어져요.": "Fuel squirts out only while the electromagnet holds the needle up.",
+    "바늘 들림과 물방울 크기는 보기 쉽게 크게 그렸어요(실물 들림은 0.1mm 안팎이에요).": "The needle lift and the droplet size are drawn large for easy viewing (a real lift is about 0.1 mm).",
+    "몸통은 앞면을 잘라 내 속을 보였어요.": "The body is cut open at the front to show the inside.",
+    "분무 부채꼴은 물방울 여섯으로 줄였어요.": "The spray fan is reduced to six droplets.",
+    "코일과 용수철은 굵은 고리·원기둥으로 줄여 그렸어요.": "The coil and the spring are drawn simplified, as a thick ring and a cylinder.",
+    "전류 점이 도는 방향은 실제 감김과 무관한 보기용이에요.": "The direction in which the current dots travel is just for viewing and has nothing to do with the real winding.",
+    "함": "Firing",
+    "분사 중": "Injecting",
+    "꺼지는 중": "Turning off",
+    "쉼": "Pausing",
+    "분사 조절 중": "Adjusting the injection",
+    "코일에 전기가 흐르면 아마추어가 들려 용수철이 눌려요.": "When current flows through the coil, the armature rises and compresses the spring.",
+    "바늘이 노즐 구멍을 열면 연료가 물방울로 뿜어져요.": "When the needle opens the nozzle hole, fuel squirts out as droplets."
+  }
+}

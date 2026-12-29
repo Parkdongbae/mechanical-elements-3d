@@ -1,0 +1,68 @@
+{
+  "n": 158,
+  "text": {
+    "title": "Shoelace dial tightener",
+    "where": "Sneakers · boots",
+    "principle": "Turning the thumb screw winds the lace inside it and shortens it, and the shortened lace pulls the two tightening rails inward, narrowing the width of the shoe opening.",
+    "easy": "Twisting the thumb screw around winds the lace inside it and shortens it. The shortened lace pulls the two tightening rails inward, narrowing the width of the shoe opening. Even when you let go, the screw stays engaged, so it stays tight.",
+    "parts": [
+      "Dial (thumb screw)",
+      "Lace",
+      "Tightening rails",
+      "Lace holes",
+      "Body frame"
+    ],
+    "aka": "Dial closure, BOA-style lace tightening",
+    "why": "Tying the laces with both hands every time is a hassle. Just twisting the dial winds the lace and tightens it. The key to this device is that the screw stays engaged, so it doesn't loosen even when you let go.",
+    "ask": [
+      {
+        "q": "How do you loosen it?",
+        "a": "Lift the dial and the teeth come out of the groove, and the lace loosens all at once. The real dial is a handle you lift and press."
+      },
+      {
+        "q": "Why is the lace split into two?",
+        "a": "The two strands have to pull both rails together so the opening is evenly tightened without warping."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "엄지 나사를 돌리면 끈이 감겨 짧아지고, 신발 입구의 폭이 좁아져요.": "Turning the thumb screw winds the lace, shortening it and narrowing the shoe opening.",
+    "나사": "Screw",
+    "다이얼 옆 구멍으로 끈이 나와요. 돌리면 끈이 다이얼 안에 감겨요.": "The lace comes out through the hole beside the dial. Turning it winds the lace inside the dial.",
+    "폭": "Width",
+    "짧아진 끈이 레일 둘을 안쪽으로 당겨 폭이 좁아져요.": "The shortened lace pulls the two rails inward, narrowing the width."
+  },
+  "controls": {
+    "조이기": "Tighten",
+    "열기": "Open",
+    "반": "Half"
+  },
+  "tags": {
+    "끈": "Lace",
+    "끈 구멍": "Lace hole",
+    "몸통 테": "Body frame rim",
+    "엄지 나사": "Thumb screw",
+    "조임 레일": "Tightening rails",
+    "폭": "Width"
+  },
+  "notes": {
+    "폭": "Width",
+    "나사 각": "Screw angle",
+    "끈 길이": "Lace length",
+    "단계": "Step"
+  },
+  "phrases": {
+    "조여지는 중": "Tightening",
+    "다이얼을 돌리면 끈이 감겨 짧아져요.": "Turning the dial winds the lace and shortens it.",
+    "끈은 두 가닥만 그렸어요 — 실물은 한 줄로 여러 번 엮여요.": "Only two lace strands are drawn — a real one is woven in one line many times.",
+    "라체트 이·홈은 뺐어요 — 조임 유지는 다이얼이 멈추는 것으로 보였어요.": "The ratchet teeth and grooves are left out — the tightening staying is shown as the dial simply stopping.",
+    "다이얼 감김식을 골랐어요(레버·가위식 있음). 끈 감김비는 모형 값이고, 레일 안내 홈도 뺐어요.": "A dial-wind type was chosen (there are lever and scissor types). The lace winding ratio is a model value, and the rail guide grooves are left out too.",
+    "조인 상태": "Tightened",
+    "풀리는 중": "Loosening",
+    "열림": "Open",
+    "멈춤": "Stopped",
+    "짧아진 끈이 레일 둘을 안쪽으로 당겨 폭이 좁아져요.": "The shortened lace pulls the two rails inward, narrowing the width.",
+    "라체트 이가 홈에 걸려 손을 떼어도 조임이 유지돼요(모형에서는 회전 정지로 보였어요).": "The ratchet teeth catch in the groove, so the tightening stays even when you let go (shown in the model as the rotation simply stopping)."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "n": 186,
+  "text": {
+    "title": "Hydraulic jack",
+    "where": "Car repair · construction sites",
+    "principle": "Pressing a small piston many times raises the big piston a little at a time.",
+    "easy": "Every time the lever presses the small piston, oil is pushed into the big cylinder. The big piston's area is wide, so it rises only a little but with great force. Open the release valve and it comes down.",
+    "parts": [
+      "Lever",
+      "Small piston",
+      "Big piston",
+      "Check valve"
+    ],
+    "aka": "Hydraulic jack, hydraulic cylinder",
+    "why": "Lifting a car by hand needs more than human strength. A hydraulic jack carries the force through oil and turns a small force into a big one.",
+    "ask": [
+      {
+        "q": "Why do you have to press the small piston many times?",
+        "a": "Because the oil pushed out at once is only a little. Only after pressing many times does the big piston rise as much as needed."
+      },
+      {
+        "q": "How does a small force become big?",
+        "a": "The big piston's area is wider than the small piston's. The same pressure presses the whole wide area, so the force grows by the ratio of the areas."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "레버를 누를 때마다 큰 피스톤이 조금씩 올라가요.": "Every time you press the lever, the big piston rises a little.",
+    "펌프": "The pump",
+    "작은 피스톤이 기름을 밀어 보내요.": "The small piston pushes the oil out.",
+    "유압": "The hydraulics",
+    "릴리스 밸브를 열면 내려와요.": "Open the release valve and it comes down."
+  },
+  "controls": {},
+  "tags": {
+    "검출 밸브": "Check valve",
+    "기름 통": "Oil tank",
+    "레버": "Lever",
+    "릴리스": "Release",
+    "작은 피스톤": "Small piston",
+    "큰 피스톤": "Big piston"
+  },
+  "notes": {
+    "빅 피스톤": "Big piston",
+    "레버": "Lever",
+    "밸브": "Valve",
+    "단계": "Step"
+  },
+  "phrases": {
+    "칸": "units",
+    "누름": "Pressing",
+    "출구": "Outlet",
+    "올림": "Rising",
+    "레버를 누를 때마다 큰 피스톤이 조금씩 올라가요.": "Every time you press the lever, the big piston rises a little.",
+    "큰 피스톤의 올라감을 실제보다 크게 그렸어요.": "The big piston's rise is drawn larger than in real life.",
+    "검출 밸브를 공 하나로 줄여 그렸어요.": "The check valves are simplified into two balls.",
+    "릴리스 밸브 손잡이 회전을 간단히 그렸어요.": "The release valve's knob rotation is drawn simply.",
+    "입구": "Inlet",
+    "내림": "Lowering",
+    "작은 피스톤이 기름을 밀어 보내요.": "The small piston pushes the oil out.",
+    "릴리스 밸브를 열면 내려와요.": "Open the release valve and it comes down."
+  }
+}

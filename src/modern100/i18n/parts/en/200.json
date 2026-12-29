@@ -1,0 +1,66 @@
+{
+  "n": 200,
+  "text": {
+    "title": "Jack-in-the-box",
+    "where": "Toys · playrooms",
+    "principle": "While you turn the handle, the latch lets go and a spring figure pops out.",
+    "easy": "Crank the handle and the spring inside the box gets squeezed. The moment the latch lets go, the spring stretches out all at once, the figure shoots up, and the lid flies open.",
+    "parts": ["Box", "Handle", "Latch", "Spring figure"],
+    "aka": "Jack-in-the-box · surprise toy",
+    "why": "Even the same figure is far more surprising when it pops out suddenly. A spring stores force slowly and releases it in an instant, which is just right for startling someone.",
+    "ask": [
+      {
+        "q": "How can a spring make the figure pop?",
+        "a": "Pressing the spring stores force as energy. When the latch lets go, the stored energy is released all at once and the figure shoots up fast."
+      },
+      {
+        "q": "Why does the lid open backward instead of forward?",
+        "a": "The hinge is placed at the back so the rising figure does not hit the lid. Opening backward clears the path for the figure."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "손잡이를 돌리다 걸쇠가 풀리면 인형이 튀어나와요.": "Turning the handle, the latch lets go and the figure pops out.",
+    "인형": "Figure",
+    "감은 용수철이 펴지는 힘이 인형을 들어 올려요.": "The stretched spring's force lifts the figure up.",
+    "손잡이": "Handle",
+    "뚜껑은 경첩으로 뒤로 힙 열려요.": "The lid hinges at the back and swings open."
+  },
+  "controls": {
+    "감기": "Wind",
+    "놓음": "Let go",
+    "완전히": "Fully"
+  },
+  "tags": {
+    "걸쇠": "Latch",
+    "뚜껑": "Lid",
+    "상자": "Box",
+    "손잡이": "Handle",
+    "용수철": "Spring",
+    "인형": "Figure"
+  },
+  "notes": {
+    "감은 각": "Wound angle",
+    "뚜껑": "Lid",
+    "인형": "Figure",
+    "단계": "State"
+  },
+  "phrases": {
+    "닫힘": "Closed",
+    "안": "In",
+    "기다림": "Waiting",
+    "손잡이를 돌리다 걸쇠가 풀리면 인형이 튀어나와요.": "Turning the handle, the latch lets go and the figure pops out.",
+    "태엽 기어 장치를 뺐어요(손잡이만 그렸어요).": "The spring gearwork is left out (only the handle is drawn).",
+    "인형을 머리·몸통·나비넥타이로 줄였어요.": "The figure is reduced to a head, body and bow tie.",
+    "용수철을 5겹 나선으로 줄였어요.": "The spring is reduced to a 5-coil spiral.",
+    "감기는 중": "Winding",
+    "열림": "Open",
+    "튀어나옴": "Popping out",
+    "밖": "Out",
+    "나와 있음": "Out of the box",
+    "들어가는 중": "Going back in",
+    "감은 용수철이 펴지는 힘이 인형을 들어 올려요.": "The stretched spring's force lifts the figure up.",
+    "뚜껑은 경첩으로 뒤로 힙 열려요.": "The lid hinges at the back and swings open."
+  }
+}

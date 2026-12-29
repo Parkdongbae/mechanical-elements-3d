@@ -1,0 +1,61 @@
+{
+  "n": 197,
+  "text": {
+    "title": "String-pull spinning-top launcher",
+    "where": "Toys · top spinning play",
+    "principle": "Pulling the toothed ribbon spins the top fast through a small gear.",
+    "easy": "Snap the toothed ribbon out and its teeth mesh with a small gear. The gear meshes with the teeth on the top's rim, so the top spins very fast for a moment and leaps up to launch.",
+    "parts": ["Toothed ribbon", "Small gear", "Spinning top", "Launcher body"],
+    "aka": "Top launcher · string launcher",
+    "why": "Twisting a top with your fingers is weak. Pulling a long ribbon fast gathers a lot of force in a short time, so the top can spin much faster.",
+    "ask": [
+      {
+        "q": "Why does the top spin slowly if I pull the ribbon slowly?",
+        "a": "The top's speed matches how fast you pull the ribbon. Over the same distance, only a fast pull gathers a big instant force and spins the top fast."
+      },
+      {
+        "q": "Why does the top keep spinning after the ribbon is let go?",
+        "a": "A spinning top has inertia. When the launcher's click release separates the gear, the top meets less resistance and keeps spinning for a long time."
+      }
+    ]
+  },
+  "stages": {
+    "겉모습": "Outside",
+    "줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.": "Snap the ribbon and the top spins fast and launches.",
+    "줄과 기어": "Ribbon and gear",
+    "줄 이빨이 작은 기어를 물고, 기어가 팽이 테를 물아요.": "The ribbon's teeth mesh the small gear, and the gear meshes the top's rim.",
+    "팽이": "Top",
+    "팽이는 한번 빨라지면 관성으로 한참 돌아요.": "Once fast, the top keeps spinning on inertia for a long time."
+  },
+  "controls": {
+    "당김": "Pull",
+    "놓음": "Let go",
+    "완전히": "Fully"
+  },
+  "tags": {
+    "발사기": "Launcher",
+    "작은 기어": "Small gear",
+    "줄": "Ribbon",
+    "팽이": "Top"
+  },
+  "notes": {
+    "줄 나온 길이": "Ribbon out",
+    "팽이 각": "Top angle",
+    "빠르기": "Speed",
+    "단계": "State"
+  },
+  "phrases": {
+    "칸": "units",
+    "기다림": "Waiting",
+    "줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.": "Snap the ribbon and the top spins fast and launches.",
+    "팽이를 떼어 던지는 장면을 뺐어요(제자리에서 떠올라 발사).": "Throwing the top out is left out (it rises and launches in place).",
+    "래칫(딸깍) 장치를 뺐어요.": "The ratchet (click) mechanism is left out.",
+    "줄 이빨을 6개만 그렸어요.": "Only 6 ribbon teeth are drawn.",
+    "당기는 중": "Pulling",
+    "발사": "Launch",
+    "빙빙": "Spinning",
+    "되감는 중": "Rewinding",
+    "줄 이빨이 작은 기어를 물고, 기어가 팽이 테를 물아요.": "The ribbon's teeth mesh the small gear, and the gear meshes the top's rim.",
+    "팽이는 한번 빨라지면 관성으로 한참 돌아요.": "Once fast, the top keeps spinning on inertia for a long time."
+  }
+}
