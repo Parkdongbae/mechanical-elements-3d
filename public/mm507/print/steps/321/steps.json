@@ -1,0 +1,209 @@
+{
+ "no": 321,
+ "steps": [
+  {
+   "img": "steps/321/step-01.webp",
+   "text": "뒤판을 세우고 받침판을 뒤판에 대요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판과 기둥(한 몸)",
+     "n": 1,
+     "icon": "steps/321/part-base.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/321/step-02.webp",
+   "text": "K11 구멍에 60 mm, Q15 구멍에 30 mm, A1, U1, A15, U15, G15, O15 구멍에 15 mm 꼬치를 하나씩 꽂아 받침판을 붙들어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "60 mm 꼬치",
+     "n": 1,
+     "len": 60,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 6,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/321/step-03.webp",
+   "text": "큰 바퀴에 20 mm 꼬치(S' 핀)를 앞에서 꽂고 가운데 기둥에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 바퀴 G",
+     "n": 1,
+     "icon": "steps/321/part-great.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/321/step-04.webp",
+   "text": "큰 래칫에 15 mm 꼬치 1개와 20 mm 꼬치 2개를 앞에서 꽂고, 긴 홈에 S' 핀이 지나가게 기둥에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 래칫",
+     "n": 1,
+     "icon": "steps/321/part-ratchet.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/321/step-05.webp",
+   "text": "고무줄을 S' 핀과 S 핀에 걸고 4 mm 고리를 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "작은 고무줄",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/321/step-06.webp",
+   "text": "걸쇠 R 을 핀에 얹고 4 mm 고리로 눌러요. 얇은 꼬리는 멈춤 핀 바깥에 기대요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "걸쇠 R(꼬리 스프링 한 몸)",
+     "n": 1,
+     "icon": "steps/321/part-click-r.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/321/step-07.webp",
+   "text": "감는 통에 실을 묶어 끼운 뒤 손잡이 판과 큰 마개, 30 mm 손잡이 꼬치를 차례로 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "감는 통(작은 래칫 한 몸)",
+     "n": 1,
+     "icon": "steps/321/part-barrel.webp"
+    },
+    {
+     "kind": "print",
+     "label": "감는 손잡이 판",
+     "n": 1,
+     "icon": "steps/321/part-crank.webp"
+    },
+    {
+     "kind": "print",
+     "label": "큰 마개",
+     "n": 1,
+     "icon": "steps/321/part-cap.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "면실",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/321/step-08.webp",
+   "text": "걸쇠 T 를 기둥에 끼우고 작은 마개를 눌러요. 코는 큰 래칫 이에 얹어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "걸쇠 T",
+     "n": 1,
+     "icon": "steps/321/part-click-t.webp"
+    },
+    {
+     "kind": "print",
+     "label": "작은 마개",
+     "n": 1,
+     "icon": "steps/321/part-cap-t.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/321/step-09.webp",
+   "text": "동전을 9개씩 넣은 추 통에 실 끝을 묶어요. 손가락을 큰 바퀴에 살짝 대고 감아 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추 통(동전 칸 둘)",
+     "n": 1,
+     "icon": "steps/321/part-cup.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "100원 동전",
+     "n": 18,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  }
+ ]
+}
