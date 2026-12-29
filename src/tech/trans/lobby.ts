@@ -22,6 +22,7 @@ import { BRIGHT } from '../../musk/kit/theme';
 import { sfx } from '../../musk/kit/audio';
 import { mergeKitPanels } from '../../chung/halls/mergePanels';
 import { ceilingHider } from '../../lee/halls/ceilingHide';
+import { mergeLobbyDoors } from '../shared/lobbyMerge';
 import { buildLobbyTabs, type LobbyTabsUI } from '../shared/lobbyTabs';
 import { guideRobot } from '../shared/robot';
 import { NOTE, noteEl } from '../shared/note';
@@ -1142,7 +1143,7 @@ export class TransLobby implements Hall {
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.012, 6, 56), emissive(h.color, bright ? 2.5 : 4));
       rim.rotation.x = Math.PI / 2;
       rim.position.set(px, 0.85, pz);
-      kit.root.add(rim);
+      facade.add(rim);
       const m = h.mini!(h.color);
       // 문 옆 미니어처는 같은 재질 묶음(P)을 쓰도록 다시 만든다(그리기 호출 줄이기)
       const mm = (h.id === 'wheel' ? M.miniCart : h.id === 'steam' ? M.miniSteamLoco : h.id === 'car' ? M.miniBenz : h.id === 'sky' ? M.miniWrightFlyer : h.id === 'space' ? M.miniRocket : M.miniFastTrain)(h.color, P);
@@ -1163,7 +1164,7 @@ export class TransLobby implements Hall {
       kit.collider.addCircle(px, pz, 0.66);
       const pool = lightPool(1.2, h.color, 0.3);
       pool.position.set(px, 0.013, pz);
-      kit.root.add(pool);
+      facade.add(pool);
       // 문 옆 요약 판(문의 남쪽 벽)
       const info = transHallInfo(h.id);
       kit.panel({
@@ -1298,6 +1299,7 @@ export class TransLobby implements Hall {
 
     mergeStatic(statics);
     mergeKitPanels(kit.root, 'lobby:panels');
+    mergeLobbyDoors(kit, room.doors, [facade]);
     this.updaters.push(ceilingHider(kit, H));
     kit.spawn(0, 17.0, Math.PI);
   }

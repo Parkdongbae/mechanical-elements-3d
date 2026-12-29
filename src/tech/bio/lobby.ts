@@ -27,6 +27,7 @@ import { BRIGHT } from '../../musk/kit/theme';
 import { sfx } from '../../musk/kit/audio';
 import { mergeKitPanels } from '../../chung/halls/mergePanels';
 import { ceilingHider } from '../../lee/halls/ceilingHide';
+import { mergeLobbyDoors } from '../shared/lobbyMerge';
 import { buildLobbyTabs, type LobbyTabsUI } from '../shared/lobbyTabs';
 import { guideRobot } from '../shared/robot';
 import { noteEl } from '../shared/note';
@@ -1967,7 +1968,7 @@ export class BioLobby implements Hall {
       rug.rotation.x = -Math.PI / 2;
       rug.position.set(dw.x + ix * 0.85, 0.012, dw.z + iz * 0.85);
       rug.renderOrder = 1;
-      kit.root.add(rug);
+      facade.add(rug);
       // 문 옆 받침 + 소품: 같은 벽의 다른 문에서 먼 쪽
       const away = dw.z > 0 ? 1 : -1;
       const px = dw.x + ix * 1.25;
@@ -1994,7 +1995,7 @@ export class BioLobby implements Hall {
       kit.collider.addCircle(px, pz, 0.64);
       const pool = lightPool(1.2, h.color, 0.3);
       pool.position.set(px, 0.013, pz);
-      kit.root.add(pool);
+      facade.add(pool);
       kit.spot({ target: [dw.x + ix * 0.3, 2.2, dw.z + iz * 0.3], from: [dw.x + ix * 3.2, H - 0.3, dw.z + iz * 3.2], intensity: 60, angle: 0.6, color: 0xfff0dc, cone: false });
     });
     mergeStatic(facade);
@@ -2114,6 +2115,7 @@ export class BioLobby implements Hall {
     mergeStatic(cards);
     mergeStatic(statics);
     mergeKitPanels(kit.root, 'lobby:panels');
+    mergeLobbyDoors(kit, room.doors, [facade]);
     this.updaters.push(ceilingHider(kit, H));
     kit.spawn(0, D / 2 - 1.6, Math.PI);
     if (import.meta.env.DEV) (window as unknown as { __bioLobby?: () => unknown }).__bioLobby = () => this.report();

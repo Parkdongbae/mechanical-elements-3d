@@ -21,6 +21,7 @@ import { LAYER_NO_REFLECT } from '../../musk/kit/env';
 import { BRIGHT } from '../../musk/kit/theme';
 import { sfx } from '../../musk/kit/audio';
 import { mergeKitPanels } from './halls/mergePanels';
+import { mergeLobbyDoors } from '../shared/lobbyMerge';
 import { buildLobbyTabs, type LobbyTabsUI } from '../shared/lobbyTabs';
 import { guideRobot } from '../shared/robot';
 import { NOTE, noteEl } from '../shared/note';
@@ -1135,6 +1136,7 @@ export class CommLobby implements Hall {
 
     // 문패 옆 판 일곱을 한 그림판으로(그리기 호출 줄이기)
     mergeKitPanels(kit.root, 'lobby:panels');
+    mergeLobbyDoors(kit, room.doors);
     kit.spawn(0, R - 4.3, Math.PI);
   }
 
