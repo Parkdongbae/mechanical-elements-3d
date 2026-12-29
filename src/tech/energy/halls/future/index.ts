@@ -125,6 +125,7 @@ export default function createHall(): Hall {
       for (const p of parts) p.dispose?.();
       parts.length = 0;
       updaters.length = 0;
+      PROBES.list = []; // 점검 목록이 나간 관의 모형을 붙들지 않게
       const w = window as unknown as DevWin;
       if (import.meta.env.DEV && w.__futurekit === myKit) delete w.__futurekit;
     }

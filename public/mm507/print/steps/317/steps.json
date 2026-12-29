@@ -1,0 +1,117 @@
+{
+ "no": 317,
+ "steps": [
+  {
+   "img": "steps/317/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 55 mm 3개, 30 mm 1개, 15 mm 14개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/317/step-02.webp",
+   "text": "받침판을 뒤판 앞면에 대요. 굵은 축이 위로 가게 해요. 15 mm 꼬치 7개를 받침판 구멍을 지나 F1, P1, F5, P5, B8, T8, B11 구멍에 꽂아요. 15 mm 꼬치 7개는 T11, B14, T14, G8, O8, G14, O14 구멍에 똑같이 꽂아요. 꼬치 끝이 뒤판 뒷면과 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(진자를 거는 굵은 축과 한 몸)",
+     "n": 1,
+     "icon": "steps/317/part-stand.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 14,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/317/step-03.webp",
+   "text": "추 M을 글자가 책상을 보게 엎어 놓아요. 안쪽에 두 팔이 들어갈 움푹한 자리가 있어요. 두 팔을 하나씩 내려놓아요. 팔의 좁은 끝은 가운데 홈에 넣고, 작은 추는 바깥으로 가게 해요. 글자 W도 책상을 봐요. 좌우가 바뀌면 안 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추 M(큰 추와 앞판이 한 몸)",
+     "n": 1,
+     "icon": "steps/317/part-bob.webp"
+    },
+    {
+     "kind": "print",
+     "label": "오른팔(복합 막대의 오른쪽 반과 추 W)",
+     "n": 1,
+     "icon": "steps/317/part-arm-right.webp"
+    },
+    {
+     "kind": "print",
+     "label": "왼팔(복합 막대의 왼쪽 반과 추 W)",
+     "n": 1,
+     "icon": "steps/317/part-arm-left.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/317/step-04.webp",
+   "text": "막대판을 두 핀이 아래를 보게 들어요. 핀 두 개를 두 팔의 둥근 구멍에 하나씩 넣으며 추 M 위에 내려놓아요. 팔을 조금씩 움직여 구멍을 맞춰요. 고리는 글자 M에서 먼 쪽 끝으로 나와야 해요. 바닥까지 쑥 들어가면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대판(진자의 막대와 두 받침 핀이 한 몸)",
+     "n": 1,
+     "icon": "steps/317/part-rod.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/317/step-05.webp",
+   "text": "55 mm 꼬치 2개를 추 M의 옆 구멍에 하나씩 가로로 밀어 넣어요. 하나는 위쪽 구멍, 하나는 아래쪽 구멍이에요. 꼬치가 막대판 뒤를 지나가서 추 M이 막대판에서 안 빠져요. 세게 치지 않아요. 추 M이 막대를 따라 부드럽게 움직이는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 2,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/317/step-06.webp",
+   "text": "진자를 바로 세워 받침판 앞에서 걸어요. 고리를 굵은 축에 끼우고, 막대의 아래 끝을 두 옆벽 사이에 넣어요. 30 mm 꼬치 1개를 굵은 축의 옆 구멍에 가로로 꽂아 양쪽이 똑같이 나오게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/317/step-07.webp",
+   "text": "55 mm 꼬치 1개를 받침판 아래의 두 옆벽 구멍에 가로로 꽂아요. 막대의 아래 끝 앞을 지나가면 잘된 거예요. 진자를 살짝 밀어 흔들려 보아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 1,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/317/step-08.webp",
+   "text": "추 M의 양옆을 두 손가락으로 쥐어요. 천천히 아래로 내리면 더운 날이에요. 양 끝의 작은 추 W가 함께 올라가요. 위로 올리면 추운 날이에요. 막대판의 뾰족한 끝은 무게 중심의 높이예요. 받침판에 새긴 금과 늘 나란한지 봐요. 추 M이 내려가면 뾰족한 끝은 추 M에서 볼 때 점점 위로 가요. 두 끝에서는 손을 떼도 그대로 있어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

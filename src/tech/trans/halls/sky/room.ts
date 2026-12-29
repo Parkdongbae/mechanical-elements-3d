@@ -458,7 +458,7 @@ function floor(c: Ctx): void {
   const tmesh = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ map: tint, transparent: true, depthWrite: false }));
   tmesh.rotation.x = -Math.PI / 2;
   tmesh.position.y = 0.006;
-  tmesh.renderOrder = 1;
+  tmesh.renderOrder = -1;
   tmesh.name = 'sky:floorTint';
   c.kit.root.add(tmesh);
   // 활주로 가장자리 등(작은 빛 상자, 정적 묶음 — 재질 하나라 합치면 그리기 호출 1)

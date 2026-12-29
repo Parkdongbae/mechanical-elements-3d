@@ -1,0 +1,109 @@
+{
+ "no": 315,
+ "steps": [
+  {
+   "img": "steps/315/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 80 mm 15개, 40 mm 1개, 15 mm 12개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/315/step-02.webp",
+   "text": "뒤판을 눕혀 놓아요. 위 받침을 뒤판 앞면에 대요. 우묵한 방이 있는 쪽이 위로 가요. 15 mm 꼬치 12개를 F15, G15, M15, N15, F14, G14, M14, N14, F9, G9, M9, N9 구멍에 꽂아요. 꼬치 끝이 뒤판 뒷면과 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 받침",
+     "n": 1,
+     "icon": "steps/315/part-bracket.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 12,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/315/step-03.webp",
+   "text": "뒤 상자를 위 받침 아래에 대요. 긴 쪽이 오른쪽으로 가요. 80 mm 꼬치 15개를 G1, H1, S1, T1, U1, G3, H3, G4, H4, Q6, R6, T6, U6, G7, O7 구멍에 꽂아요. 꼬치 끝이 뒤판 뒷면과 나란해질 때까지 밀어요. 긴 꼬치들이 앞으로 똑바로 서요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 상자",
+     "n": 1,
+     "icon": "steps/315/part-rear.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "80 mm 꼬치",
+     "n": 15,
+     "len": 80,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/315/step-04.webp",
+   "text": "세운 축과 구동 축을 뒤 상자의 홈에 눕혀요. 세운 축은 팔이 위로 가고, 구동 축은 둥근 손잡이가 오른쪽 바깥으로 가요. 두 기어의 이가 서로 엇갈려 물리게 놓아요. 손으로 살짝 돌려 봐서 함께 돌면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "세운 축(베벨 기어와 팔이 한 몸)",
+     "n": 1,
+     "icon": "steps/315/part-spindle.webp"
+    },
+    {
+     "kind": "print",
+     "label": "구동 축(베벨 기어와 둥근 손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/315/part-drive.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/315/step-05.webp",
+   "text": "앞 상자를 긴 꼬치들에 맞춰 끝까지 밀어 끼워요. 두 상자가 딱 붙으면 잘된 거예요. 손잡이를 돌려 팔이 부드럽게 도는지 봐요. 이제 뒤판을 세워 바닥판에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 상자(살창이 있어요)",
+     "n": 1,
+     "icon": "steps/315/part-front.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/315/step-06.webp",
+   "text": "팔을 앞으로 돌려 놓아요. 진자의 가는 끝을 팔 끝의 고리에 넣어요. 공 머리를 조금 들고 위 받침의 방으로 밀어 넣은 다음 내려놓아요. 공이 우묵한 자리에 쏙 앉아요. 위 받침 오른쪽 옆의 구멍에 40 mm 꼬치 1개를 끝까지 밀어 넣어 공 앞을 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "진자(공 머리와 추가 한 몸)",
+     "n": 1,
+     "icon": "steps/315/part-pendulum.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/315/step-07.webp",
+   "text": "오른쪽의 둥근 손잡이를 손끝으로 쥐고 천천히 돌려요. 막대가 원뿔을 그리며 도는 것과 살창 속에서 두 기어가 물리는 것을 봐요. 세게 치지 않아요. 살창에 아무것도 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

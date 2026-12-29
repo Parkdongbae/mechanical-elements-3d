@@ -15,7 +15,7 @@ export type ChungHallId = 'build' | 'ship' | 'car' | 'steel' | 'robot' | 'more';
 export type LeeHallId = 'life' | 'chip' | 'phone' | 'screen' | 'parts' | 'build' | 'ship';
 
 /** 기술 박물관 — 정보통신·인공지능 박물관의 관(phone 은 삼성 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
-export type CommHallId = 'signal' | 'telegraph' | 'phone' | 'radio' | 'net' | 'mobile';
+export type CommHallId = 'signal' | 'telegraph' | 'phone' | 'radio' | 'net' | 'mobile' | 'ai';
 /** 기술 박물관 — 수송과 물류 박물관의 관(car 는 현대 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */
 export type TransHallId = 'wheel' | 'steam' | 'car' | 'sky' | 'space' | 'now';
 /** 기술 박물관 — 재료와 제조 박물관의 관(chip 은 삼성 박물관 관 id 와 글자가 같다 — 박물관마다 따로 불러 섞이지 않는다) */

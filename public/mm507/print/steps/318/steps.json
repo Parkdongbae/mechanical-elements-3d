@@ -1,0 +1,123 @@
+{
+ "no": 318,
+ "steps": [
+  {
+   "img": "steps/318/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 60 mm 22개, 25 mm 2개, 20 mm 7개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/318/step-02.webp",
+   "text": "받침을 뒤판 앞면에 대요. 눈금과 글자가 아래쪽 앞에 보이게 해요. 20 mm 꼬치 7개를 K1, F2, P2, B4, T4, B7, T7 구멍에 꽂아요. 25 mm 꼬치 2개를 E11, F11 구멍에 꽂아요. 60 mm 꼬치 1개를 K11 구멍에 꽂아요. 모두 뒤 끝이 뒤판 뒷면과 나란해질 때까지 밀어요. 세게 치지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(눈금 부채와 레버가 도는 가운데 통이 한 몸)",
+     "n": 1,
+     "icon": "steps/318/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 7,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "60 mm 꼬치",
+     "n": 1,
+     "len": 60,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/318/step-03.webp",
+   "text": "레버의 손잡이가 위로 가게 들고, 레버의 둥근 고리를 받침 가운데 통에 끼워 바닥까지 넣어요. 레버를 오른쪽으로 돌려 아래로 내려요. 레버의 넓은 발이 눈금 부채의 턱 밑으로 들어가요. 손잡이 구멍을 가운데 눈금에 맞추고 60 mm 꼬치 1개를 끝까지 꽂아요. 이것이 멈춤 꼬치예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "레버(두 핀 P와 손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/318/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "60 mm 꼬치",
+     "n": 1,
+     "len": 60,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/318/step-04.webp",
+   "text": "스프링을 끼워요. 네모난 스터드 R의 두 구멍을 E11과 F11 꼬치에, 가운데 통을 가운데 꼬치에 함께 끼워요. 그러면서 스프링의 바깥 띠가 레버의 두 핀 사이로 들어가게 해요. 얇은 띠를 잡아당기지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "소용돌이 스프링(스터드 R과 육각 통이 한 몸)",
+     "n": 1,
+     "icon": "steps/318/part-spring.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/318/step-05.webp",
+   "text": "균형 바퀴를 가운데 꼬치에 끼워요. 손잡이가 아래로 가게 하면 바퀴의 육각 구멍이 스프링의 육각 통에 쏙 들어가요. 안 들어가면 육각 통의 작은 턱과 구멍의 홈을 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "균형 바퀴(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/318/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/318/step-06.webp",
+   "text": "앞틀을 덮어요. 앞틀의 멈춤 기둥이 바퀴의 위쪽 두 살 사이로 들어가요. 앞틀의 가운데 구멍을 가운데 꼬치에 끼우고, 60 mm 꼬치 20개를 A11, U11, A12, U12, A13, U13, B14, T14, B15, T15, D15, R15, D13, R13, D14, R14, B13, T13, C13, S13 구멍에 꽂아요. 뒤 끝이 뒤판 뒷면과 나란해질 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞틀(바퀴를 앞에서 막고 멈춤 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/318/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "60 mm 꼬치",
+     "n": 20,
+     "len": 60,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/318/step-07.webp",
+   "text": "바퀴 손잡이를 옆으로 천천히 돌려 멈춤 기둥 가까이까지 갔다가 놓아요. 바퀴가 스스로 여러 번 흔들리면 잘된 거예요. 핀 바깥의 띠와 핀 안쪽의 띠 가운데 어느 쪽이 움직이는지 봐요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/318/step-08.webp",
+   "text": "멈춤 꼬치를 앞으로 빼고 레버를 느림(SLOW) 끝 눈금으로 옮겨 다시 꽂아요. 바퀴를 끝까지 돌렸다 놓고, 흔들릴 때마다 손뼉을 쳐요. 빠름(FAST) 끝 눈금에서도 똑같이 해요. 빠름 쪽의 손뼉이 더 빠르면 잘된 거예요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

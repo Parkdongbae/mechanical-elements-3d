@@ -1,0 +1,147 @@
+{
+ "no": 310,
+ "steps": [
+  {
+   "img": "steps/310/step-01.webp",
+   "text": "꼬치 자르기 표대로 잘라요. 35 mm 13개, 30 mm 1개, 25 mm 1개예요. 자른 끝은 사포로 다듬어요. 면실은 50 cm 2줄과 45 cm 1줄로 잘라요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/310/step-02.webp",
+   "text": "받침판을 뒤판 앞면에 대요. 넓게 튀어나온 쪽이 오른쪽에 오게 해요. 35 mm 꼬치 10개를 받침판 구멍을 지나 D1, D2, D3, D15, F15, R1, R2, R3, P15, R11 구멍에 꽂아요. 꼬치 끝이 뒤판 뒷면과 나란해질 때까지 밀어요. 35 mm 꼬치 3개는 J15, L15, T14 구멍에 똑같이 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(두 팔을 받치는 기둥 둘과 한 몸)",
+     "n": 1,
+     "icon": "steps/310/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 13,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/310/step-03.webp",
+   "text": "세 다리 바퀴의 통에는 작은 홈이 두 개 있어요. 실 끝에 매듭을 짓고 홈마다 실을 하나씩 끼워요. 하나는 50 cm 실이고 하나는 45 cm 실이에요. 긴 실은 앞에서 볼 때 시곗바늘이 도는 쪽으로 통에 세 바퀴 감아요. 짧은 실은 감지 않아요. 받침판 가운데 구멍에 25 mm 꼬치 1개를 꽂고 바퀴를 끼워요. 핀 셋이 앞을 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "세 다리 바퀴(핀 셋, 실이 감기는 통과 한 몸)",
+     "n": 1,
+     "icon": "steps/310/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/310/step-04.webp",
+   "text": "도르래의 큰 홈에는 바퀴에서 온 긴 실의 끝을 매듭으로 걸어요. 남은 50 cm 실은 작은 홈 옆의 구멍에 앞에서 꿰고 뒤에서 매듭을 지어요. 이 실을 작은 홈에 시곗바늘이 도는 쪽으로 두 바퀴 감아 오른쪽 아래로 늘어뜨려요. 도르래를 큰 홈이 뒤로 가게 T14 꼬치에 끼워요. 바퀴에서 온 실은 도르래의 위쪽에 닿게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "도르래(큰 홈과 작은 홈)",
+     "n": 1,
+     "icon": "steps/310/part-pulley.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/310/step-05.webp",
+   "text": "왼팔을 J15 꼬치에, 오른팔을 L15 꼬치에 끼워요. 부푼 쪽이 바깥에 오고 멈춤과 핀이 뒤를 보게 해요. 팔을 손으로 살짝 들었다 놓아 봐요. 스르르 내려와 기둥에 얹히면 잘된 거예요. 짧은 실은 왼쪽 위로 빼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼팔(팔레트 B와 멈춤 D가 한 몸)",
+     "n": 1,
+     "icon": "steps/310/part-arm-left.webp"
+    },
+    {
+     "kind": "print",
+     "label": "오른팔(팔레트 A와 멈춤 E가 한 몸)",
+     "n": 1,
+     "icon": "steps/310/part-arm-right.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/310/step-06.webp",
+   "text": "덮개의 구멍을 꼬치들에 맞춰 끝까지 밀어 끼워요. 짧은 실은 덮개 왼쪽의 홈으로, 추의 실은 오른쪽 아래의 홈으로 나오게 해요. 덮개가 받침판에 딱 붙으면 잘된 거예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 덮개",
+     "n": 1,
+     "icon": "steps/310/part-hood.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/310/step-07.webp",
+   "text": "손잡이를 진자의 큰 구멍에 뒤에서 앞으로 끼워요. 진자를 거꾸로 세워 긴 쪽이 위로 가게 하고, 굵은 축을 덮개 위쪽의 큰 구멍에 끝까지 밀어 넣어요. 긴 쪽이 아래로 오게 반 바퀴 돌리되 오른쪽으로 조금 기울여 세워요. 진자의 네모 구멍으로 덮개의 넓은 홈이 보이면 거기에 빗장(걸어 잠그는 작은 막대)을 끝까지 밀어 넣어요. 진자를 곧게 세우면 빗장이 덮개에 걸려 앞으로 안 빠져요. 이제 맨 아래 구멍에 30 mm 꼬치 1개를 끝까지 밀어 넣어요. 꼬치가 두 팔의 핀 사이로 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이",
+     "n": 1,
+     "icon": "steps/310/part-knob.webp"
+    },
+    {
+     "kind": "print",
+     "label": "진자(굵은 축과 한 몸)",
+     "n": 1,
+     "icon": "steps/310/part-lever.webp"
+    },
+    {
+     "kind": "print",
+     "label": "빗장(진자의 아래 끝을 덮개에 걸어요)",
+     "n": 1,
+     "icon": "steps/310/part-latch.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/310/step-08.webp",
+   "text": "추 통에 100원 동전 6개를 넣어요. 추의 실을 추 통의 두 구멍에 꿰어 묶어요. 추 통이 덮개의 오른쪽 날개 바로 아래에 매달리게 길이를 맞춰요. 짧은 실 끝에는 큰 매듭을 지어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추 통",
+     "n": 1,
+     "icon": "steps/310/part-cup.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/310/step-09.webp",
+   "text": "손잡이를 잡고 진자를 오른쪽 끝과 왼쪽 끝까지 천천히 흔들어요. 한 번 갔다 올 때마다 바퀴가 다리 하나만큼 시곗바늘이 도는 쪽으로 돌고 추가 10 mm쯤 내려가요. 다리 하나에는 작은 구멍이 있어서 몇 바퀴 돌았는지 셀 수 있어요. 추가 바닥에 닿으면 왼쪽 실을 살살 당겨 다시 감아요. 진자를 세게 치지 않아요. 살창 구멍에는 아무것도 넣지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

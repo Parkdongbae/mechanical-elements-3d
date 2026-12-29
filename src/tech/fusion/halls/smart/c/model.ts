@@ -318,7 +318,10 @@ export function build(c: Ctx, s: Slot, tags: TagBag): Part {
       const k = clamp01(Math.abs(val - 0.5) / 0.35);
       heatM.color.copy(OK).lerp(goal === 0 ? COLD : goal === 1 ? FOG : DRY, k);
     },
-    dispose: () => lab.dispose()
+    dispose: () => {
+      lab.dispose();
+      for (const g of [...gIn, ...gOut]) g.dispose(); // 바꿔 끼우는 전선은 지금 달린 것 말고도 모두 버린다
+    }
   };
 }
 

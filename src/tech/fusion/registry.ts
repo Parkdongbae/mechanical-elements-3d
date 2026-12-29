@@ -77,8 +77,8 @@ const ROWS: FusionRow[] = [
     what: '지속가능한 발전의 뜻, 지속가능발전목표, 줄이기, 다시 쓰기·고쳐 쓰기·재활용, 새활용, 적정 기술, 나의 융합 아이디어',
     star: '되돌려 쓰는 고리 잇기',
     mini: (c) => miniLoop(c),
-    stations: 10,
-    hall: null
+    stations: 11, // 전시대 10 + 퀴즈
+    hall: () => import('./halls/sustain')
   }
 ];
 

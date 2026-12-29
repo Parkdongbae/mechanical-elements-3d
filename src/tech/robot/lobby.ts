@@ -28,6 +28,7 @@ import { BRIGHT } from '../../musk/kit/theme';
 import { sfx } from '../../musk/kit/audio';
 import { mergeKitPanels } from '../../chung/halls/mergePanels';
 import { ceilingHider } from '../../lee/halls/ceilingHide';
+import { mergeLobbyDoors } from '../shared/lobbyMerge';
 import { buildLobbyTabs, type LobbyTabsUI } from '../shared/lobbyTabs';
 import { guideRobot } from '../shared/robot';
 import { note3d } from '../shared/note';
@@ -1733,7 +1734,7 @@ export class RobotLobby implements Hall {
       strip.rotation.x = -Math.PI / 2;
       strip.position.set(dw.x + ix * 0.9, 0.011, dw.z + o * 2.2);
       strip.renderOrder = 1;
-      kit.root.add(strip);
+      facade.add(strip);
       // 요약 판(벽, 받침 너머)
       const info = robotHallInfo(h.id);
       kit.panel({
@@ -1904,6 +1905,7 @@ export class RobotLobby implements Hall {
     mergeStatic(cards);
     mergeStatic(statics);
     mergeKitPanels(kit.root, 'lobby:panels');
+    mergeLobbyDoors(kit, room.doors, [facade]);
     // 천장 위 시점에서 등갓을 숨긴다 — kit 이 등기구를 합치는 일(finish)이 build 뒤라, 첫 걸음에 목록을 만든다
     let hider: ((dt: number, t: number) => void) | null = null;
     this.updaters.push((dt, t) => (hider ??= ceilingHider(kit, H))(dt, t));

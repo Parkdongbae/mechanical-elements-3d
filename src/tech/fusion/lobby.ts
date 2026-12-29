@@ -30,6 +30,7 @@ import { BRIGHT } from '../../musk/kit/theme';
 import { sfx } from '../../musk/kit/audio';
 import { mergeKitPanels } from '../../chung/halls/mergePanels';
 import { ceilingHider } from '../../lee/halls/ceilingHide';
+import { mergeLobbyDoors } from '../shared/lobbyMerge';
 import { buildLobbyTabs, type LobbyTabsUI } from '../shared/lobbyTabs';
 import { guideRobot } from '../shared/robot';
 import { noteEl } from '../shared/note';
@@ -1932,7 +1933,7 @@ export class FusionLobby implements Hall {
       kit.collider.addCircle(px, pz, 0.64);
       const pool = lightPool(1.2, h.color, 0.3);
       pool.position.set(px, 0.013, pz);
-      kit.root.add(pool);
+      facade.add(pool);
       const info = fusionHallInfo(h.id);
       kit.panel({
         title: h.name,
@@ -2130,6 +2131,7 @@ export class FusionLobby implements Hall {
     mergeStatic(cards);
     mergeStatic(statics);
     mergeKitPanels(kit.root, 'lobby:panels');
+    mergeLobbyDoors(kit, room.doors, [facade]);
     this.updaters.push(ceilingHider(kit, H));
     kit.spawn(0, D / 2 - 1.6, Math.PI);
     if (import.meta.env.DEV) (window as unknown as { __fusionBand?: () => unknown }).__fusionBand = () => this.report();

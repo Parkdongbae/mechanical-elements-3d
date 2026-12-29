@@ -1,0 +1,76 @@
+{
+ "no": 323,
+ "steps": [
+  {
+   "img": "steps/323/step-01.webp",
+   "text": "구멍판은 쓰지 않아요. 15 mm 꼬치 2개를 자르고, 책상에 A4 종이를 가로로 놓고 네 귀퉁이를 붙여요. 자 B를 손잡이가 위로 가게 놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "자 B(받침 기둥 둘과 가운데 손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/323/part-ruler.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/323/step-02.webp",
+   "text": "바퀴 A 두 개의 테 홈에 똑같은 고무줄을 한 개씩, 꼬이지 않게 한 바퀴 둘러요. 바퀴의 목이 가운데를 보게 네모 창의 바깥쪽에 내려놓고, 가운데 쪽으로 밀어 목을 끝 기둥 구멍에 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바퀴 A(테에 잔 홈과 고무줄 홈)",
+     "n": 2,
+     "icon": "steps/323/part-wheel.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "고무줄",
+     "n": 2,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/323/step-03.webp",
+   "text": "두 바퀴의 긴 구멍이 모두 위를 보게 맞춰요. 축 C를 한쪽 끝에서 바퀴, 가운데 손잡이 구멍, 반대쪽 바퀴 차례로 꿰어요. 축의 작은 구멍이 위아래를 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "축 C(네모 막대)",
+     "n": 1,
+     "icon": "steps/323/part-axle.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/323/step-04.webp",
+   "text": "15 mm 꼬치 2개를 축 C의 양 끝 구멍에 하나씩 꽂아요. 꼬치가 가운데까지 들어가게 눌러요. 바퀴를 들고 살살 굴려 잘 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/323/step-05.webp",
+   "text": "자를 종이의 먼 쪽에 놓고, 손잡이 양옆을 쥐어 살짝 누른 채 먼 쪽 가장자리를 따라 첫 선을 그어요. 가장자리가 종이에 닿게 살짝 기울여도 돼요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/323/step-06.webp",
+   "text": "바퀴의 긴 구멍이 4분의 1 바퀴 돌 때까지 자를 내 쪽으로 똑바로 굴리고 멈춰 선을 그어요. 네 번 되풀이한 뒤 선 사이를 왼쪽 끝과 오른쪽 끝에서 재어 견줘요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

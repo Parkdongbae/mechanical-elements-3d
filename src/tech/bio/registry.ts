@@ -91,8 +91,8 @@ const ROWS: BioRow[] = [
     what: '디엔에이 이중 나선, 미생물이 만드는 약, 세포 기르기와 줄기세포, 복제 양, 인간 유전체 프로젝트, 유전자 가위, 유전자 치료, 생명 윤리 쟁점 카드',
     star: '유전자 재조합 — 자르고 잇기',
     mini: (c) => miniScissors(c),
-    stations: 9,
-    hall: null
+    stations: 10,
+    hall: () => import('./halls/gene')
   }
 ];
 
