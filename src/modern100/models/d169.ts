@@ -989,7 +989,7 @@ export default function buildD169(): ModernModel {
   };
 
   // 겉모습: 차 안 앞쪽에서 문 안쪽 면을 비스듬히 본다
-  const VIEW0 = { pos: [-3.7, 2.24, 5.05] as V3, target: [-0.21, 1.53, 0.83] as V3 };
+  const VIEW0 = { pos: [-2.83, 2.06, 4.0] as V3, target: [-0.21, 1.53, 0.83] as V3 };
   return {
     group: g,
     stages: [

@@ -633,7 +633,7 @@ export default function buildD151(): ModernModel {
   return {
     group: g,
     stages: [
-      { id: 'look', label: '겉모습', hint: '발판을 밟으면 통 속 밀대가 뚜껑을 밀어 올려요. 발판을 떼면 뚜껑이 저절로 내려와요.', view: { pos: [2.55, 2.8, 4.1], target: [0.02, 1.28, 0] } },
+      { id: 'look', label: '겉모습', hint: '발판을 밟으면 통 속 밀대가 뚜껑을 밀어 올려요. 발판을 떼면 뚜껑이 저절로 내려와요.', view: { pos: [2.04, 2.5, 3.28], target: [0.02, 1.28, 0] } },
       { id: 'inside', label: '속 보기', hint: '반으로 잘라 본 통: 꼬리 끝이 연결대를 밀면 밀대가 올라가 뚜껑 받이 통을 떠받쳐요.', view: { pos: [1.55, 2.4, 4.35], target: [-0.12, 1.28, 0] } },
       { id: 'lever', label: '지레 비', hint: '파랑 막대(꼬리)가 주황(발끝)의 약 3.6배예요. 같이 기울어도 꼬리 끝이 3.6배 크게 움직여요.', view: { pos: [0.75, 1.4, 3.75], target: [-0.12, 0.7, 0] } }
     ],
@@ -670,7 +670,7 @@ export default function buildD151(): ModernModel {
       tm += dt * speed;
       apply();
     },
-    view: { pos: [2.55, 2.8, 4.1], target: [0.02, 1.28, 0] },
+    view: { pos: [2.04, 2.5, 3.28], target: [0.02, 1.28, 0] },
     dispose(): void {
       g.traverse((o) => {
         const s = o as THREE.Sprite;

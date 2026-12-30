@@ -729,7 +729,7 @@ export default function buildD176(): ModernModel {
     return out;
   };
 
-  const VIEW0 = { pos: [0.5, 1.6 + LIFT_Y, 3.75] as [number, number, number], target: [-0.1, 0.83 + LIFT_Y, 0] as [number, number, number] };
+  const VIEW0 = { pos: [0.57, 1.54 + LIFT_Y, 4.2] as [number, number, number], target: [-0.1, 0.68 + LIFT_Y, 0] as [number, number, number] };
   return {
     group: outer,
     stages: [

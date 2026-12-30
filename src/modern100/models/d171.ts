@@ -569,7 +569,7 @@ export default function buildD171(): ModernModel {
     { label: '메모', value: '케이블은 실제로 차 뒤까지 길게 가요. 여기서는 짧게 줄였어요.' }
   ];
 
-  const VIEW0 = { pos: [0.37, 1.68, 4.0] as [number, number, number], target: [0.05, 0.95, 0] as [number, number, number] };
+  const VIEW0 = { pos: [0.3, 1.52, 3.12] as [number, number, number], target: [0.05, 0.95, 0] as [number, number, number] };
   return {
     group: g,
     stages: [

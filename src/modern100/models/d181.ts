@@ -730,7 +730,7 @@ export default function buildD181(): ModernModel {
     return out;
   };
 
-  const VIEW0 = { pos: [0.45, 2.65, 4.6] as K.P3, target: [0, 1.0, -0.1] as K.P3 };
+  const VIEW0 = { pos: [0.38, 2.4, 3.9] as K.P3, target: [0, 1.0, -0.1] as K.P3 };
   const follow: K.P3 = [0, 0, 0];
   return {
     group: g,
