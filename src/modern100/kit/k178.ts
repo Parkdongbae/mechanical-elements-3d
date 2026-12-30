@@ -1,6 +1,6 @@
 // 178 공기 방석 배 — 식(three 없음). 설계표 docs/modern100-sheets/178.md
-// 쓰는 순서: 띄우는 선풍이 돈다 → 치마에 공기가 차 배가 뜬다 → 미는 선풍이 돌아 나아간다
-//            → 미는 선풍을 끄고 멈춘다 → 띄우는 선풍을 끄면 내려앉는다. 1 = 1 m, 주기 12초.
+// 쓰는 순서: 띄우는 송풍기가 돈다 → 치마에 공기가 차 배가 뜬다 → 미는 송풍기가 돌아 나아간다
+//            → 미는 송풍기를 끄고 멈춘다 → 띄우는 송풍기를 끄면 내려앉는다. 1 = 1 m, 주기 12초.
 export const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 export const mod = (a: number, b: number): number => ((a % b) + b) % b;
 export function smooth(u: number): number {
@@ -32,11 +32,11 @@ const pulseI = (t: number, a: number, b: number, p: number, q: number): number =
   return Math.floor(tt / T) * per + stepI(c, a, b) - stepI(c, p, q);
 };
 
-/** 띄우는 선풍 빠르기 0~1 */
+/** 띄우는 송풍기 빠르기 0~1 */
 export const liftSpeed = (t: number): number => pulse(mod(t, T), 0.8, 2.0, 10.0, 11.0);
-/** 선체가 뜬 정도 0~1 — 선풍보다 조금 늦게 */
+/** 선체가 뜬 정도 0~1 — 송풍기보다 조금 늦게 */
 export const liftU = (t: number): number => pulse(mod(t, T), 1.4, 3.4, 10.3, 11.8);
-/** 미는 선풍 빠르기 0~1 — 다 뜬 뒤에만 */
+/** 미는 송풍기 빠르기 0~1 — 다 뜬 뒤에만 */
 export const pushSpeed = (t: number): number => pulse(mod(t, T), 3.9, 5.0, 8.0, 9.0);
 /** 배가 나아가는 빠르기 0~1 */
 export const glideSpeed = (t: number): number => pulse(mod(t, T), 4.4, 6.0, 8.3, 9.9);
@@ -45,8 +45,8 @@ export const liftTurn = (t: number): number => pulseI(t, 0.8, 2.0, 10.0, 11.0);
 export const pushTurn = (t: number): number => pulseI(t, 3.9, 5.0, 8.0, 9.0);
 export const glideDist = (t: number): number => pulseI(t, 4.4, 6.0, 8.3, 9.9);
 
-export const LIFT_RATE = 13; // 띄우는 선풍 각속도(rad/s, 빠르기 1)
-export const PUSH_RATE = 17; // 미는 선풍 각속도
+export const LIFT_RATE = 13; // 띄우는 송풍기 각속도(rad/s, 빠르기 1)
+export const PUSH_RATE = 17; // 미는 송풍기 각속도
 
 /** 선체 밑면 y */
 export const hullH = (u: number): number => H0 + RISE * clamp(u, 0, 1);
