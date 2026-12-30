@@ -458,7 +458,7 @@ export default function buildD197(): ModernModel {
 
   // ───────────── 화면 문구 ─────────────
   const PRINCIPLE = [
-    '줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.',
+    '줄을 휙 당기면 팽이가 빨리 돌다가 떨어져 혼자 돌아요.',
     '줄 이빨이 작은 기어를 돌려요. 기어 아래 갈고리가 팽이를 함께 돌려요.',
     '줄이 빠지면 팽이가 갈고리를 벗어나 떨어지고, 관성으로 한참 돌아요.'
   ];
@@ -477,7 +477,7 @@ export default function buildD197(): ModernModel {
   return {
     group: g,
     stages: [
-      { id: 'look', label: '겉모습', hint: '줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.', view: VIEW0 },
+      { id: 'look', label: '겉모습', hint: '줄을 휙 당기면 팽이가 빨리 돌다가 떨어져 혼자 돌아요.', view: VIEW0 },
       { id: 'gear', label: '줄과 기어', hint: '줄 이빨이 작은 기어를 돌려요. 기어 아래 갈고리가 팽이를 함께 돌려요.', view: { pos: [CX + 0.12, 2.44, 0.68], target: [CX + 0.02, 1.14, 0.02] } },
       { id: 'spin', label: '팽이', hint: '줄이 빠지면 팽이가 갈고리를 벗어나 떨어지고, 관성으로 한참 돌아요.', view: { pos: [CX + 0.76, 1.5, 2.8], target: [CX + 0.18, 0.7, 0] } }
     ],

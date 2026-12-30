@@ -796,7 +796,7 @@ export default function buildD161(): ModernModel {
     out.push({ label: '지레비', value: `${(K.L_FINGER / K.L_PUSH).toFixed(0)} : 1` });
     out.push({ label: '단계', value: mode === 'auto' ? K.phaseOf(tm) : dir > 0 ? '누르는 중' : dir < 0 ? '되돌아오는 중' : u > 0.01 ? '멈춤' : '평상' });
     const principle = [
-      '방아쇠를 쥐면 지레가 피스톤을 눌러 실린더 속 물이 밀려 나와요.',
+      '방아쇠를 쥐면 지레가 피스톤을 밀어 실린더 속 물이 나가요.',
       '손을 놓으면 용수철이 피스톤을 되밀어 실린더 속이 넓어져요. 그러면 바깥 공기가 병 속 물을 빨대 관으로 밀어 올려요.',
       '구슬 둘이 한쪽으로만 열리는 문이라 물은 병 → 실린더 → 노즐 한 방향으로만 가요.'
     ];
@@ -814,7 +814,7 @@ export default function buildD161(): ModernModel {
   return {
     group: root,
     stages: [
-      { id: 'look', label: '겉모습', hint: '방아쇠를 쥐면 지레가 피스톤을 눌러 물이 나와요.', view: VIEW0 },
+      { id: 'look', label: '겉모습', hint: '방아쇠를 쥐면 지레가 피스톤을 밀어 물이 나와요.', view: VIEW0 },
       { id: 'pump', label: '속 보기', hint: '쥐면 나가는 구슬이 열리고, 놓으면 들어가는 구슬이 열려요. 파란 점을 따라가 보세요.', view: { pos: [0.98, 2.15, 5.3], target: [0.3, 1.72, 0] } },
       { id: 'nozzle', label: '펌프 확대', hint: '구슬 둘이 한쪽으로만 열리는 문이라 물은 한 방향으로만 가요.', view: { pos: [0.68, 2.91, 2.1], target: [0.38, 2.68, 0] } }
     ],

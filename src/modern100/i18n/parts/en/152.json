@@ -4,7 +4,7 @@
     "title": "Crescent window lock",
     "where": "On the middle rail of a sliding window",
     "principle": "The spiral edge of the crescent handle winds the latch and pulls the inner window frame toward the outer frame to clamp it shut.",
-    "easy": "You slide a sliding window shut and then turn the crescent handle to lock it. The curved edge of the handle plate changes thickness little by little like a spiral. When the handle turns, the edge winds the latch and presses the inner window frame toward the outer frame. Once locked, the latch is blocked by the plate edge, so the window will not open even if you push it.",
+    "easy": "You slide a sliding window shut and then turn the crescent handle to lock it. The curved edge of the handle plate changes thickness little by little like a spiral. When the handle turns, the edge winds the latch and presses the inner window frame toward the outer frame. Once locked, the tip of the latch catches on the raised outer lip of the plate, so the window will not open even if you push it.",
     "parts": [
       "Crescent handle (spiral plate)",
       "Latch",
@@ -21,7 +21,7 @@
       },
       {
         "q": "Why won't a locked window open even if you push it hard?",
-        "a": "The latch is blocked by the end edge of the plate, so the frame cannot move any further. You have to turn the handle to move the edge away from the latch."
+        "a": "The tip of the latch catches on the raised outer lip of the plate, so the frame cannot move any further. You have to turn the handle to move the lip out of the way."
       }
     ]
   },
@@ -66,6 +66,6 @@
     "창은 한눈에 보이도록 실제보다 작게 줄여 그렸어요. 보라 화살표는 손의 힘이에요.": "The window is drawn smaller than in reality so it fits in one view. The purple arrow is the force of the hand.",
     "손잡이 모양·걸쇠 높이·돌아가는 각도는 제품마다 달라요. 이 모형은 초승달 모양에 160° 돌아가는 것을 골랐어요.": "Handle shape, latch height, and turning angle differ by product. This model uses a crescent shape that turns 160°.",
     "초승달 판의 곡선 모서리는 나선이라, 돌아간 만큼 걸쇠를 밀어 안쪽 창틀을 끌어당겨요.": "The curved edge of the crescent plate is a spiral, so it pushes the latch by the turned amount and pulls the inner frame.",
-    "잠긴 자세에서는 걸쇠가 판 끝단 모서리에 막혀 창틀을 밀어도 열리지 않아요. 손잡이를 돌려야 모서리가 걸쇠를 놓아 줘요.": "In the locked pose the latch is blocked by the end edge of the plate, so pushing the window will not open it. You have to turn the handle so the edge lets the latch go."
+    "잠긴 자세에서는 걸쇠 끝이 판의 바깥 턱에 걸려 창틀을 밀어도 열리지 않아요. 손잡이를 돌려야 턱이 걸쇠를 놓아 줘요.": "In the locked pose the tip of the latch catches on the raised outer lip of the plate, so pushing the window will not open it. You have to turn the handle so the lip lets the latch go."
   }
 }

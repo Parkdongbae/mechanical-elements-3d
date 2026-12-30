@@ -5,7 +5,7 @@
     "where": "On rivers and the sea",
     "principle": "Air blown in by the fan blades is trapped inside the skirt and lifts the boat.",
     "easy": "A fan on the deck pushes air down through a hole in the deck. The air is trapped inside the rubber skirt and floats the boat on the water, leaking out little by little under the skirt. With less water resistance it can run fast.",
-    "parts": ["Fan", "Skirt", "Hull", "Thrust fan"],
+    "parts": ["Fan", "Skirt", "Hull", "Thrust propeller"],
     "aka": "Air-cushion vehicle",
     "why": "Boats are slow because of water resistance. Floating on an air cushion cuts the resistance, so it can run fast, and it can cross not only water but sandy beaches too.",
     "ask": [
@@ -27,14 +27,14 @@
     "구멍": "Hole",
     "날개": "Blades",
     "덕트": "Duct",
-    "미는 선풍": "Thrust fan",
+    "미는 프로펠러": "Thrust propeller",
     "선체": "Hull",
     "선풍": "Fan",
     "치마": "Skirt",
     "치마 밑": "Under the skirt",
     "치마 벽": "Skirt wall"
   },
-  "notes": { "부상": "Lift height", "선풍": "Fan", "단계": "Phase" },
+  "notes": { "뜬 높이": "Lift height", "선풍": "Fan", "단계": "Phase" },
   "phrases": {
     "칸": "units",
     "멈춤": "Stopped",

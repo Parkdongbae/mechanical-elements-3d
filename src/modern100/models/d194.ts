@@ -1,5 +1,5 @@
 // 194 주사기 밀대 펌프 — 납작한 펌프 상자 위에 주사기가 눕고, 왼쪽 밀개가 밀대 누름판을 민다.
-// 상자 속: 작은 모터 → 톱니 두 개(1:3) → 나사 → 반쪽 앞나사가 밀개를 끈다(안내 막대가 돌지 않게 잡는다).
+// 상자 속: 작은 모터 → 톱니 두 개(1:3) → 나사 → 반쪽 암나사가 밀개를 끈다(안내 막대가 돌지 않게 잡는다).
 // 오른쪽: 주사기 끝 → 가는 관 → 바늘 → 앞을 잘라 낸 약병. 설계표 docs/modern100-sheets/194.md · 식 kit/k194.ts.
 // 좌표: x 오른쪽 = 바늘, y 높이, z 카메라 쪽.
 import * as THREE from 'three';
@@ -378,7 +378,7 @@ export default function buildD194(): ModernModel {
     world.add(pinionG);
   }
 
-  // ───────────── 밀개 틀(밀개 머리 + 목 + 안내 통) · 반쪽 앞나사 ─────────────
+  // ───────────── 밀개 틀(밀개 머리 + 목 + 안내 통) · 반쪽 암나사 ─────────────
   const carriage = named(new THREE.Group(), 'carriage');
   {
     const frame = [
@@ -393,7 +393,7 @@ export default function buildD194(): ModernModel {
     setMM(carriage, { kind: 'block' });
     world.add(carriage);
   }
-  // 누르면 앞나사가 떨어지는 단추
+  // 누르면 암나사가 떨어지는 단추
   const relBtn = named(mesh(lathe([[0, 0.815], [0.028, 0.815], [0.03, 0.82], [0.03, 0.842], [0.022, 0.85], [0, 0.85]], 32), matNut), 'releaseButton');
   relBtn.position.set(-0.047, 0, 0.04);
   carriage.add(relBtn);
@@ -407,7 +407,7 @@ export default function buildD194(): ModernModel {
     carriage.add(c);
     claws.push(c);
   }
-  // 반쪽 앞나사(나사를 아래에서 감싼다) + 속 나사산 + 올림 기둥 둘
+  // 반쪽 암나사(나사를 아래에서 감싼다) + 속 나사산 + 올림 기둥 둘
   const nutG = named(new THREE.Group(), 'halfNut');
   {
     const half: V2[] = [];
@@ -672,7 +672,7 @@ export default function buildD194(): ModernModel {
     { st: 0, text: '시작 단추', target: tStart, k: 0.55, p: [-0.25, 0.25, 0.55] },
     { st: 0, text: '약병', target: tVial, k: 0.55, p: [1.02, 0.34, 0.4] },
     { st: 1, text: '나사', target: tScrew, k: 0.42, p: [0.0, 1.0, 0.1] },
-    { st: 1, text: '앞나사', target: tNut, k: 0.42, p: [-0.34, 0.2, 0.42] },
+    { st: 1, text: '암나사', target: tNut, k: 0.42, p: [-0.34, 0.2, 0.42] },
     { st: 1, text: '모터', target: tMotor, k: 0.42, p: [-0.93, 0.78, 0.0] },
     { st: 1, text: '톱니바퀴', target: tGear, k: 0.42, p: [-0.72, 0.9, 0.1] },
     { st: 1, text: '안내 막대', target: tGuide, k: 0.42, p: [0.12, 0.17, 0.42] },
@@ -795,7 +795,7 @@ export default function buildD194(): ModernModel {
       '바늘 끝에서 약방울이 떨어져 약병에 들어가요.'
     ];
     out.push({ label: '원리', value: principle[stage]! });
-    out.push({ label: '메모', value: '다 넣으면 단추로 앞나사를 떼고 밀개를 되돌린 뒤, 새 주사기와 약병으로 바꿔요. 보라색 화살표는 손으로 하는 일이에요.' });
+    out.push({ label: '메모', value: '다 넣으면 단추로 암나사를 떼고 밀개를 되돌린 뒤, 새 주사기와 약병으로 바꿔요. 보라색 화살표는 손으로 하는 일이에요.' });
     if (stage === 1) out.push({ label: '메모', value: '속이 보이게 앞판을 떼어 냈어요.' });
     out.push({ label: '메모', value: '속이 보이게 주사기와 약병의 앞쪽을 잘라 냈어요.' });
     out.push({ label: '메모', value: '나사산 간격과 관 굵기는 크게, 빠르기는 실제보다 훨씬 빠르게 그렸어요.' });
@@ -807,7 +807,7 @@ export default function buildD194(): ModernModel {
     group: g,
     stages: [
       { id: 'look', label: '겉모습', hint: '모터가 나사를 돌리면 밀대가 천천히 밀려요.', view: VIEW0 },
-      { id: 'screw', label: '나사와 앞나사', hint: '나사 한 바퀴에 밀대는 조금씩만 앞으로 가요.', view: { pos: [-0.57, 0.97, 2.0], target: [-0.31, 0.5, 0] } },
+      { id: 'screw', label: '나사와 암나사', hint: '나사 한 바퀴에 밀대는 조금씩만 앞으로 가요.', view: { pos: [-0.57, 0.97, 2.0], target: [-0.31, 0.5, 0] } },
       { id: 'drop', label: '배출', hint: '바늘 끝에서 약방울이 떨어져 약병에 들어가요.', view: { pos: [1.02, 0.9, 1.24], target: [0.8, 0.52, 0.02] } }
     ],
     setStage,

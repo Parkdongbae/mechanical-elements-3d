@@ -505,7 +505,7 @@ export default function buildD162(): ModernModel {
             : '평상';
     out.push({ label: '단계', value: phase });
     const principle = [
-      '꼬리를 당기면 띠의 이가 혀를 쓸려 넘어가 루프가 줄어들어요.',
+      '꼬리를 당기면 띠의 이가 혀를 밀며 넘어가 루프가 줄어들어요.',
       '거꾸로 당기면 혀의 곧은 면이 이를 막아 풀리지 않아요.',
       '해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).'
     ];

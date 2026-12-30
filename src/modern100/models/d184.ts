@@ -526,7 +526,7 @@ export default function buildD184(): ModernModel {
     out.push({ label: '마디 지연', value: `${K.DELAY}°` });
     if (stage === 1) out.push({ label: '이음쇠 각', value: `${Math.round(Math.abs(pose.th[4]! - pose.th[3]!) / RAD)}°` });
     else out.push({ label: '꼭짓점', value: waveT < 5 ? '없음' : `마디 ${Math.round(pose.ci)}` });
-    const principle = ['마디가 차례로 굽혀 파도가 꼬리로 가요.', '다음 마디는 조금 늦게 굽혀요.', dir < 0 ? '파도를 앞으로 보내면 몸은 뒤로 가요.' : '파도가 뒤로 가면 몸은 앞으로 가요.'];
+    const principle = ['마디가 차례로 굽혀 물결이 꼬리로 가요.', '다음 마디는 조금 늦게 굽혀요.', dir < 0 ? '물결을 앞으로 보내면 몸은 뒤로 가요.' : '물결이 뒤로 가면 몸은 앞으로 가요.'];
     out.push({ label: '원리', value: waveT < 5 ? '몸이 곧으면 바닥을 옆으로 밀 수 없어서 나아가지 못해요.' : principle[stage]! });
     if (K.gripOf(waveT) < 0.999) out.push({ label: '메모', value: '물결이 작으면 바퀴가 옆으로 미끄러져 조금밖에 나아가지 못해요.' });
     else if (stage === 1) out.push({ label: '메모', value: '모터가 작은 기어로 큰 기어를 돌리면, 이음쇠에 붙은 뒤 마디가 꺾여요.' });
@@ -541,9 +541,9 @@ export default function buildD184(): ModernModel {
   return {
     group: g,
     stages: [
-      { id: 'look', label: '겉모습', hint: '마디가 차례로 굽혀 파도가 꼬리로 가요.', view: VIEW0 },
+      { id: 'look', label: '겉모습', hint: '마디가 차례로 굽혀 물결이 꼬리로 가요.', view: VIEW0 },
       { id: 'seg', label: '마디', hint: '다음 마디는 조금 늦게 굽혀요.', view: { pos: [0.24, 0.8, 0.95], target: [-0.02, 0.28, 0] } },
-      { id: 'wave', label: '물결', hint: '파도가 뒤로 가면 몸은 앞으로 가요.', view: { pos: [0.08, 2.2, 1.4], target: [0, 0.2, 0.12] } }
+      { id: 'wave', label: '물결', hint: '물결이 뒤로 가면 몸은 앞으로 가요.', view: { pos: [0.08, 2.2, 1.4], target: [0, 0.2, 0.12] } }
     ],
     setStage,
     controls: [{ id: 'wave', label: '물결', min: 0, max: 100, step: 10, value: K.WAVE0, unit: '%' }],

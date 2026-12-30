@@ -13879,7 +13879,7 @@
         "title": "Crescent window lock",
         "where": "On the middle rail of a sliding window",
         "principle": "The spiral edge of the crescent handle winds the latch and pulls the inner window frame toward the outer frame to clamp it shut.",
-        "easy": "You slide a sliding window shut and then turn the crescent handle to lock it. The curved edge of the handle plate changes thickness little by little like a spiral. When the handle turns, the edge winds the latch and presses the inner window frame toward the outer frame. Once locked, the latch is blocked by the plate edge, so the window will not open even if you push it.",
+        "easy": "You slide a sliding window shut and then turn the crescent handle to lock it. The curved edge of the handle plate changes thickness little by little like a spiral. When the handle turns, the edge winds the latch and presses the inner window frame toward the outer frame. Once locked, the tip of the latch catches on the raised outer lip of the plate, so the window will not open even if you push it.",
         "aka": "Crescent lock, window cam lock",
         "why": "Screwing the two frames together needs a tool every time. A crescent handle presses the weatherstrip tight with one turn, solving insulation and security at once. Because the edge is a spiral, the frames are clamped a little tighter the further you turn the handle.",
         "parts": [
@@ -13896,7 +13896,7 @@
           },
           {
             "q": "Why won't a locked window open even if you push it hard?",
-            "a": "The latch is blocked by the end edge of the plate, so the frame cannot move any further. You have to turn the handle to move the edge away from the latch."
+            "a": "The tip of the latch catches on the raised outer lip of the plate, so the frame cannot move any further. You have to turn the handle to move the lip out of the way."
           }
         ]
       },
@@ -13941,7 +13941,7 @@
         "창은 한눈에 보이도록 실제보다 작게 줄여 그렸어요. 보라 화살표는 손의 힘이에요.": "The window is drawn smaller than in reality so it fits in one view. The purple arrow is the force of the hand.",
         "손잡이 모양·걸쇠 높이·돌아가는 각도는 제품마다 달라요. 이 모형은 초승달 모양에 160° 돌아가는 것을 골랐어요.": "Handle shape, latch height, and turning angle differ by product. This model uses a crescent shape that turns 160°.",
         "초승달 판의 곡선 모서리는 나선이라, 돌아간 만큼 걸쇠를 밀어 안쪽 창틀을 끌어당겨요.": "The curved edge of the crescent plate is a spiral, so it pushes the latch by the turned amount and pulls the inner frame.",
-        "잠긴 자세에서는 걸쇠가 판 끝단 모서리에 막혀 창틀을 밀어도 열리지 않아요. 손잡이를 돌려야 모서리가 걸쇠를 놓아 줘요.": "In the locked pose the latch is blocked by the end edge of the plate, so pushing the window will not open it. You have to turn the handle so the edge lets the latch go."
+        "잠긴 자세에서는 걸쇠 끝이 판의 바깥 턱에 걸려 창틀을 밀어도 열리지 않아요. 손잡이를 돌려야 턱이 걸쇠를 놓아 줘요.": "In the locked pose the tip of the latch catches on the raised outer lip of the plate, so pushing the window will not open it. You have to turn the handle so the lip lets the latch go."
       }
     },
     "153": {
@@ -14579,7 +14579,7 @@
       },
       "stages": {
         "겉모습": "Outside",
-        "방아쇠를 쥐면 지레가 피스톤을 눌러 물이 나와요.": "When you squeeze the trigger, the lever presses the piston and water comes out.",
+        "방아쇠를 쥐면 지레가 피스톤을 밀어 물이 나와요.": "When you squeeze the trigger, the lever pushes the piston and water comes out.",
         "속 보기": "Look inside",
         "구슬 둘이 한쪽으로만 열리는 문이라 물은 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes in one direction only.",
         "쥐면 나가는 구슬이 열리고, 놓으면 들어가는 구슬이 열려요. 파란 점을 따라가 보세요.": "Squeeze and the outlet ball opens; let go and the inlet ball opens. Follow the blue dots.",
@@ -14613,7 +14613,7 @@
       "phrases": {
         "칸": "cells",
         "누르는 중": "Pressing",
-        "방아쇠를 쥐면 지레가 피스톤을 눌러 실린더 속 물이 밀려 나와요.": "When you squeeze the trigger, the lever presses the piston and the water in the cylinder is pushed out.",
+        "방아쇠를 쥐면 지레가 피스톤을 밀어 실린더 속 물이 나가요.": "When you squeeze the trigger, the lever pushes the piston and the water in the cylinder goes out.",
         "평상": "Idle",
         "멈춤": "Stopped",
         "구슬 둘이 한쪽으로만 열리는 문이라 물은 병 → 실린더 → 노즐 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes only one way: bottle → cylinder → nozzle.",
@@ -14632,7 +14632,7 @@
         "principle": "The strap's slanted teeth catch on the tongue inside the head and pass only toward the tightening side, so the loop shrinks by as much as you pull and grips the bundle.",
         "easy": "Pull the tail and the strap passes through the head. The slanted teeth on the strap push past a small tongue. Pull the other way and the flat face of the tongue blocks the teeth, so it does not come loose. Flip the release lever and the tongue moves aside, so it can be undone backward.",
         "aka": "Cable bundle tie, zip tie",
-        "why": "Tying wires with string makes tying and untying hard every time. With a catch that passes only one way, just pulling pulls it tight. The tooth's slanted face slides while going in, and its flat face catches, so it holds all the time.",
+        "why": "Tying wires with string makes tying and untying hard every time. With a catch that passes only one way, just pulling pulls it tight. Going in, the slanted face of each tooth pushes past the tongue; pulled backward, its flat face catches, so it holds all the time.",
         "parts": [
           "Head",
           "Strap teeth",
@@ -14685,7 +14685,7 @@
         "칸": "cells",
         "잇수": "teeth",
         "조이는 중": "Tightening",
-        "꼬리를 당기면 띠의 이가 혀를 쓸려 넘어가 루프가 줄어들어요.": "Pull the tail and the strap's teeth slide over the tongue, and the loop shrinks.",
+        "꼬리를 당기면 띠의 이가 혀를 밀며 넘어가 루프가 줄어들어요.": "Pull the tail and the strap's teeth push past the tongue, and the loop shrinks.",
         "재사용형(해제 레버)을 골랐어요 — 일회용은 레버가 없어요.": "The reusable type (with a release lever) is chosen — disposable ones have no lever.",
         "잡힘": "Caught",
         "풀리는 중": "Loosening",
@@ -15713,7 +15713,7 @@
         "바퀴": "The wheel",
         "바퀴의 이가 사슬 링크를 한 칸씩 물어요.": "The teeth of the wheel bite the chain links one by one.",
         "멈춤쇠": "The pawl",
-        "손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep the wheel from running back."
+        "손을 놓으면 멈춤쇠가 톱니에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep the wheel from running back."
       },
       "controls": {
         "감기": "Winding",
@@ -15747,7 +15747,7 @@
         "멈춤쇠 버팀": "Pawl holding",
         "감기 조절 중": "Adjusting the winding",
         "바퀴의 이가 사슬 링크를 한 칸씩 물어요.": "The teeth of the wheel bite the chain links one by one.",
-        "손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep it from running back.",
+        "손을 놓으면 멈춤쇠가 톱니에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep it from running back.",
         "기다리는 중": "Waiting",
         "보라색 화살표 = 손이 크랭크를 돌리는 방향, 주황색 화살표 = 닻의 무게": "Purple arrow = the direction your hand turns the crank, orange arrow = the anchor's weight",
         "닻을 내릴 때는 크랭크를 잡은 채 멈춤쇠를 젖히고 천천히 되돌려요.": "To lower the anchor, hold the crank, flip the pawl back and turn slowly the other way.",
@@ -15842,7 +15842,7 @@
           "Fan",
           "Skirt",
           "Hull",
-          "Thrust fan"
+          "Thrust propeller"
         ],
         "ask": [
           {
@@ -15874,7 +15874,7 @@
         "구멍": "Hole",
         "날개": "Blades",
         "덕트": "Duct",
-        "미는 선풍": "Thrust fan",
+        "미는 프로펠러": "Thrust propeller",
         "선체": "Hull",
         "선풍": "Fan",
         "치마": "Skirt",
@@ -15882,7 +15882,7 @@
         "치마 벽": "Skirt wall"
       },
       "notes": {
-        "부상": "Lift height",
+        "뜬 높이": "Lift height",
         "선풍": "Fan",
         "단계": "Phase"
       },
@@ -16285,11 +16285,11 @@
       },
       "stages": {
         "겉모습": "Outside",
-        "마디가 차례로 굽혀 파도가 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
+        "마디가 차례로 굽혀 물결이 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
         "마디": "The segments",
         "다음 마디는 조금 늦게 굽혀요.": "The next segment bends a little later.",
         "물결": "The wave",
-        "파도가 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
+        "물결이 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
       },
       "controls": {
         "물결": "Wave",
@@ -16319,7 +16319,7 @@
       "phrases": {
         "멈춤": "Stopped",
         "마디": "Segment",
-        "마디가 차례로 굽혀 파도가 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
+        "마디가 차례로 굽혀 물결이 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
         "바퀴는 앞뒤로는 구르지만 옆으로는 버텨요. 그래서 굽은 몸이 바닥을 옆으로 밀면 몸이 앞으로 나가요.": "The wheels roll forward and back but resist moving sideways. So when the bent body pushes sideways on the floor, the body moves forward.",
         "되돌아올 때는 물결을 꼬리에서 머리로 거꾸로 보내요. 마디 수와 바퀴 모양은 로봇마다 달라요.": "To come back, the wave is sent the other way, from tail to head. The number of segments and the shape of the wheels differ between robots.",
         "앞으로": "Forward",
@@ -16331,9 +16331,9 @@
         "다음 마디는 조금 늦게 굽혀요.": "The next segment bends a little later.",
         "모터가 작은 기어로 큰 기어를 돌리면, 이음쇠에 붙은 뒤 마디가 꺾여요.": "The motor turns the large gear with a small gear, and the rear segment fixed to the joint bends.",
         "속을 보이려고 가운데 마디의 덮개를 벗겼어요. 마디 사이를 잇는 전선은 그리지 않았어요.": "The cover of the middle segment is removed to show the inside. The wires between segments are not drawn.",
-        "파도를 앞으로 보내면 몸은 뒤로 가요.": "When the wave is sent forward, the body moves backward.",
+        "물결을 앞으로 보내면 몸은 뒤로 가요.": "When the wave is sent forward, the body moves backward.",
         "하늘색 줄은 몸이 지나는 길, 노란 표시는 물결의 꼭짓점이에요.": "The light blue line is the path the body follows, and the yellow mark is the crest of the wave.",
-        "파도가 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
+        "물결이 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
       }
     },
     "185": {
@@ -17008,7 +17008,7 @@
       "stages": {
         "겉모습": "Outside",
         "모터가 나사를 돌리면 밀대가 천천히 밀려요.": "When the motor turns the screw, the plunger is pushed slowly.",
-        "나사와 앞나사": "Screw and nut",
+        "나사와 암나사": "Screw and nut",
         "나사 한 바퀴에 밀대는 조금씩만 앞으로 가요.": "One turn of the screw moves the plunger only a little.",
         "배출": "Dispensing",
         "바늘 끝에서 약방울이 떨어져 약병에 들어가요.": "Drops fall from the needle tip into the medicine vial."
@@ -17025,7 +17025,7 @@
         "바늘": "Needle",
         "시작 단추": "Start button",
         "안내 막대": "Guide rod",
-        "앞나사": "Nut",
+        "암나사": "Nut",
         "약방울": "Medicine drop",
         "약병": "Medicine vial",
         "주사기": "Syringe",
@@ -17041,7 +17041,7 @@
         "방울": "drop(s)",
         "밀어 넣는 중": "Pushing in",
         "모터가 나사를 돌리면 밀대가 천천히 밀려요.": "When the motor turns the screw, the plunger is pushed slowly.",
-        "다 넣으면 단추로 앞나사를 떼고 밀개를 되돌린 뒤, 새 주사기와 약병으로 바꿔요. 보라색 화살표는 손으로 하는 일이에요.": "When the dose is done, a button releases the nut, the pusher is slid back, and a new syringe and vial are fitted. Purple arrows show what is done by hand.",
+        "다 넣으면 단추로 암나사를 떼고 밀개를 되돌린 뒤, 새 주사기와 약병으로 바꿔요. 보라색 화살표는 손으로 하는 일이에요.": "When the dose is done, a button releases the nut, the pusher is slid back, and a new syringe and vial are fitted. Purple arrows show what is done by hand.",
         "속이 보이게 주사기와 약병의 앞쪽을 잘라 냈어요.": "The front of the syringe and vial is cut away to show the inside.",
         "나사산 간격과 관 굵기는 크게, 빠르기는 실제보다 훨씬 빠르게 그렸어요.": "The thread spacing and tube thickness are drawn larger, and everything moves much faster than in real life.",
         "대기": "Waiting",
@@ -17074,20 +17074,20 @@
           },
           {
             "q": "Why does the lever come back even after I let go?",
-            "a": "A spring pushes the lever back to its place, ready for the next press."
+            "a": "A spring pushes the lever back to its place, ready for the next push."
           }
         ]
       },
       "stages": {
         "겉모습": "Outside",
-        "손잡이를 누르면 벨이 띠링 울려요.": "Press the lever and the bell rings out.",
+        "손잡이를 밀면 벨이 띠링 울려요.": "Push the lever and the bell rings out.",
         "벨 확대": "Bell close-up",
         "손잡이가 기어로 추를 빠르게 돌리면, 추가 돔 안쪽 돌기를 잇달아 두드려요.": "The lever spins the striker fast through the gears, and it taps the bumps inside the dome one after another.",
         "손잡이": "Lever",
         "손을 떼면 스프링이 손잡이를 되돌려요.": "Let go and the spring returns the lever."
       },
       "controls": {
-        "누름": "Press",
+        "밀기": "Push",
         "뗌": "Release"
       },
       "tags": {
@@ -17109,10 +17109,10 @@
       },
       "phrases": {
         "기다림": "Waiting",
-        "손잡이를 누르면 벨이 띠링 울려요.": "Press the lever and the bell rings out.",
+        "손잡이를 밀면 벨이 띠링 울려요.": "Push the lever and the bell rings out.",
         "보라색 화살표 = 엄지로 미는 힘. 핸들바는 한쪽 끝만 잘라서 그렸어요.": "Purple arrow = the thumb's push. Only one end of the handlebar is drawn.",
         "실물보다 크고 느리게 그렸어요. 기어의 개수와 추의 모양은 제품마다 달라요.": "Drawn larger and slower than the real thing. The number of gears and the shape of the striker differ between products.",
-        "누르는 중": "Pressing",
+        "미는 중": "Pushing",
         "울리는 중": "Ringing",
         "손잡이가 기어로 추를 빠르게 돌리면, 추가 돔 안쪽 돌기를 잇달아 두드려요.": "The lever spins the striker fast through the gears, and it taps the bumps inside the dome one after another.",
         "보라색 화살표 = 엄지로 미는 힘, 노란 별 = 추가 돌기를 친 순간. 속을 보이려고 돔의 앞쪽 반을 잘라 냈어요.": "Purple arrow = the thumb's push, yellow star = the moment the striker hits a bump. The front half of the dome is cut away to show the inside.",
@@ -17214,7 +17214,7 @@
       },
       "stages": {
         "겉모습": "Outside",
-        "줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.": "Snap the strip out and the top spins fast and launches.",
+        "줄을 휙 당기면 팽이가 빨리 돌다가 떨어져 혼자 돌아요.": "Snap the strip out and the top spins fast, then drops off and spins on its own.",
         "줄과 기어": "Strip and gear",
         "줄 이빨이 작은 기어를 돌려요. 기어 아래 갈고리가 팽이를 함께 돌려요.": "The strip's teeth turn the small gear. Hooks under the gear turn the top with it.",
         "팽이": "Top",
@@ -17243,7 +17243,7 @@
       "phrases": {
         "칸": "units",
         "기다림": "Waiting",
-        "줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.": "Snap the strip out and the top spins fast and launches.",
+        "줄을 휙 당기면 팽이가 빨리 돌다가 떨어져 혼자 돌아요.": "Snap the strip out and the top spins fast, then drops off and spins on its own.",
         "보기 좋게 실제보다 훨씬 느리게 돌리고, 줄과 팽이판은 작게 그렸어요.": "To make it easy to see, it turns much slower than real, and the strip and dish are drawn small.",
         "발사기 속의 작은 용수철 장치는 그리지 않았어요.": "The small spring parts inside the launcher are not drawn.",
         "초록 화살표는 팽이가 도는 쪽, 보라 화살표는 손이 당기는 힘이에요.": "The green arrow shows which way the top turns; the purple arrow is the hand's pull.",

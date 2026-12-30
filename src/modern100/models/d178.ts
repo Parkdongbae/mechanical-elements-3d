@@ -1,5 +1,5 @@
 // 178 공기 방석 배(호버크라프트) — 갑판 앞쪽의 띄우는 선풍이 공기를 갑판 구멍으로 밀어 내려 고무 치마 속에 채워
-// 배를 띄우고, 뒤쪽의 큰 미는 선풍(덕트 프로펠러 + 방향타)이 배를 앞으로 민다.
+// 배를 띄우고, 뒤쪽의 큰 미는 프로펠러(덕트 프로펠러 + 방향타)이 배를 앞으로 민다.
 // 설계표 docs/modern100-sheets/178.md · 식 kit/k178.ts. 1 = 1 m. +x = 뱃머리, z = 옆. 소리 없음.
 // 「선풍」·「치마」 단계는 배의 앞쪽(+z) 절반을 잘라 속을 보인다(잘린 면 0xf2c79b).
 import * as THREE from 'three';
@@ -585,7 +585,7 @@ export default function buildD178(): ModernModel {
     // 이름표는 배를 둘러싼 상자 바깥(위·옆·앞)에 둔다
     { st: 0, text: '선체', target: tHull, k: 0.62, p: [-1.18, 0.92, 1.15] },
     { st: 0, text: '선풍', target: tLift, k: 0.62, p: [0.4, 1.9, 0.1] },
-    { st: 0, text: '미는 선풍', target: tPush, k: 0.62, p: [-0.35, 1.93, -0.3] },
+    { st: 0, text: '미는 프로펠러', target: tPush, k: 0.62, p: [-0.35, 1.93, -0.3] },
     { st: 0, text: '치마', target: tSkirt, k: 0.62, p: [-0.55, 0.12, 1.4] },
     { st: 1, text: '덕트', target: tDuct, k: 0.25, p: [1.13, 1.235, 0.86] },
     { st: 1, text: '날개', target: tBlade, k: 0.25, p: [0.67, 1.22, 0.86] },
@@ -724,7 +724,7 @@ export default function buildD178(): ModernModel {
   const notes = (): MovementNote[] => {
     const h = K.hullH(cur.u);
     const out2: MovementNote[] = [];
-    out2.push({ label: '부상', value: `${(h - K.H0).toFixed(2)}칸` });
+    out2.push({ label: '뜬 높이', value: `${(h - K.H0).toFixed(2)}칸` });
     out2.push({ label: '선풍', value: `${(cur.lift * 100).toFixed(0)}%` });
     out2.push({ label: '단계', value: manual ? '선풍 조절 중' : K.phase(tm) });
     out2.push({ label: '원리', value: HINTS[stage]! });
