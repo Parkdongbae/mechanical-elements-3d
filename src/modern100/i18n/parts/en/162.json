@@ -4,7 +4,7 @@
     "title": "Cable tie",
     "where": "Bundling wires and cables",
     "principle": "The strap's slanted teeth catch on the tongue inside the head and pass only toward the tightening side, so the loop shrinks by as much as you pull and grips the bundle.",
-    "easy": "Pull the tail and the strap passes through the head. The strap's slanted teeth then slide over a small tongue. Pulled the other way, the tongue's flat face blocks the teeth, so it does not come loose. Press the release lever and the tongue steps aside, so it can be undone backward too.",
+    "easy": "Pull the tail and the strap passes through the head. The slanted teeth on the strap push past a small tongue. Pull the other way and the flat face of the tongue blocks the teeth, so it does not come loose. Flip the release lever and the tongue moves aside, so it can be undone backward.",
     "parts": [
       "Head",
       "Strap teeth",
@@ -16,12 +16,12 @@
     "why": "Tying wires with string makes tying and untying hard every time. With a catch that passes only one way, just pulling pulls it tight. The tooth's slanted face slides while going in, and its flat face catches, so it holds all the time.",
     "ask": [
       {
-        "q": "Why can't you undo a cable tie that has been tightened once?",
-        "a": "The tongue's flat face catches on the tooth's flat face, so it cannot pass backward. You have to cut it off or press the release lever."
+        "q": "Why can't you undo a cable tie once it is tightened?",
+        "a": "The flat face of the tongue catches on the flat face of a tooth, so it cannot pass backward. You have to cut it off or flip the release lever."
       },
       {
-        "q": "What if the teeth were rounded like a crescent moon?",
-        "a": "There would be no face to catch on, so it would slide over even when pulled backward. The tooth's flat face is the heart of the lock."
+        "q": "What if the teeth were rounded half-moons?",
+        "a": "With no face to catch on, pulling backward would just push past the tongue. The flat face of the teeth is the key to the lock."
       }
     ]
   },
@@ -29,9 +29,9 @@
     "겉모습": "Outside",
     "꼬리를 당기면 띠가 머리를 지나며 루프가 줄어들어요.": "Pull the tail and the strap passes through the head, and the loop shrinks.",
     "머리 속": "Inside the head",
-    "띠의 이가 혀를 쓸려 넘어가고, 거꾸로는 곧은 면이 막아요.": "The strap's teeth slide over the tongue; backward, the flat face blocks them.",
     "잠김": "Locked",
-    "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type)."
+    "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type).",
+    "띠의 이가 혀를 밀며 넘어가고, 거꾸로는 곧은 면이 막아요.": "The strap teeth push past the tongue, and in reverse the flat face blocks them."
   },
   "controls": {
     "조이기": "Tighten",
@@ -60,8 +60,6 @@
     "잇수": "teeth",
     "조이는 중": "Tightening",
     "꼬리를 당기면 띠의 이가 혀를 쓸려 넘어가 루프가 줄어들어요.": "Pull the tail and the strap's teeth slide over the tongue, and the loop shrinks.",
-    "루프 줄어든 크기와 이 수는 보기 쉽게 과장했어요. 혀는 옆모습이라 꼬리보다 한 장 앞에 떼어 그렸어요.": "How much the loop shrinks and the number of teeth are exaggerated for easy viewing. The tongue is a side view, so it is drawn one layer in front of the tail.",
-    "묶음은 느슨해도 띠 안에 삼각형으로 붙어 있어요(반복 자세 단순화).": "Even when loose, the bundle stays inside the strap as a triangle (repeated pose simplified).",
     "재사용형(해제 레버)을 골랐어요 — 일회용은 레버가 없어요.": "The reusable type (with a release lever) is chosen — disposable ones have no lever.",
     "잡힘": "Caught",
     "풀리는 중": "Loosening",
@@ -69,6 +67,8 @@
     "풀리는 중(레버)": "Loosening (lever)",
     "멈춤": "Stopped",
     "거꾸로 당기면 혀의 곧은 면이 이를 막아 풀리지 않아요.": "Pulled backward, the tongue's flat face blocks the teeth, so it does not come loose.",
-    "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type)."
+    "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type).",
+    "루프가 줄어드는 크기와 이의 크기는 보기 쉽게 과장했어요. 속을 볼 때는 머리의 앞쪽 반을 잘라 냈어요.": "The amount the loop shrinks and the size of the teeth are exaggerated to be easy to see. The front half of the head is cut away to show the inside.",
+    "보라 화살표는 손이 미는 힘이에요. 조일 때는 꼬리를 당기고, 풀 때는 레버를 젖히고 꼬리를 도로 밀어 넣어요.": "The purple arrow is the force of your hand. To tighten, pull the tail; to release, flip the lever and push the tail back in."
   }
 }

@@ -3,25 +3,25 @@
   "text": {
     "title": "Adjustable wrench",
     "where": "Toolbox · repairs",
-    "principle": "Turning the thumb screw makes the screw's teeth mesh with the lower jaw's teeth and push along the groove, so the gap between the jaws widens and narrows. The jaw face opens at 10.7° to lie parallel to the nut's face.",
+    "principle": "Turning the thumb screw makes its thread catch the teeth of the lower jaw and push it along the groove, so the gap between the jaws widens or narrows. The faces of the two jaws are parallel, so they fit snugly against two opposite faces of a nut.",
     "easy": "Turning the thumb screw makes the screw's teeth mesh with the lower jaw's teeth and slide along the groove. That widens or narrows the gap between the jaws, so one wrench can grip nuts of many sizes. Even when you let go, the jaws stay where they are.",
     "parts": [
       "Upper jaw",
       "Lower jaw",
       "Thumb screw",
-      "Rack",
+      "Teeth on lower jaw",
       "Handle"
     ],
     "aka": "Monkey wrench, adjustable wrench",
     "why": "Nuts come in many sizes. If you can adjust the gap between the jaws, one wrench grips many nuts. The key to the adjustment is turning the screw's rotation into straight-line sliding.",
     "ask": [
       {
-        "q": "What happens if you turn the screw backward?",
-        "a": "The lower jaw slides the other way and the jaws open. Tightening and loosening are the two directions of the same screw."
+        "q": "What happens if you turn the screw the other way?",
+        "a": "The lower jaw is pushed the opposite way and the gap opens. Tightening and loosening are the two directions of the same screw."
       },
       {
-        "q": "Couldn't the lower jaw slip out of the groove?",
-        "a": "The rear end of the groove is closed, and the screw's teeth mesh with the jaw's teeth, so it cannot slide out toward the mouth."
+        "q": "Can't the lower jaw slip out of the groove?",
+        "a": "The back of the groove is closed, and the screw thread holds the teeth of the lower jaw, so it cannot slide out toward the mouth."
       }
     ]
   },
@@ -31,7 +31,7 @@
     "나사": "Screw",
     "나사의 이가 아래턱의 이를 물어요. 회전이 직선 미끄럼으로 바뀌는 거예요.": "The screw's teeth mesh with the lower jaw's teeth. Rotation turns into straight-line sliding.",
     "턱과 너트": "Jaws and nut",
-    "턱 안면이 10.7° 비스듬히 벌어져 있어 너트의 엇갈린 면에 평행하게 닿아요.": "The jaw faces open at 10.7° and lie parallel to the nut's alternating faces."
+    "두 턱의 면은 서로 나란해서 너트의 마주 보는 두 면에 딱 맞게 닿아요.": "The faces of the two jaws are parallel, so they fit snugly against two opposite faces of the nut."
   },
   "controls": {
     "조이기": "Tighten",
@@ -45,7 +45,8 @@
     "엄지 나사": "Thumb screw",
     "위턱": "Upper jaw",
     "턱 사이": "Gap between the jaws",
-    "홈": "Groove"
+    "홈": "Groove",
+    "아래턱의 이": "Teeth on lower jaw"
   },
   "notes": {
     "턱 사이": "Gap between the jaws",
@@ -57,13 +58,13 @@
     "조여지는 중": "Tightening",
     "엄지 나사의 이가 아래턱의 이를 물어 홈 안을 밀어요.": "The thumb screw's teeth mesh with the lower jaw's teeth and push along the groove.",
     "너트는 입에 미리 물려 두었어요 — 넣고 빼는 장면은 뺐어요.": "The nut is already gripped in the mouth — the putting-in and taking-out scenes are left out.",
-    "rack 이 6개, 엄지 나사는 톱니 무늬 원판이에요(나사선 생략). 나사는 몸통 위 층에서 돌아요.": "There are 6 rack teeth, and the thumb screw is a disc with a knurled pattern (screw threads left out). The screw turns on the layer above the body.",
-    "턱 안면의 비스듬함(10.7°)은 실물보다 크게 그렸고, 홈 옆벽은 뺐어요. 슬라이드와 나사각은 모형 값이에요.": "The 10.7° slant of the jaw faces is drawn larger than in reality, and the groove's side walls are left out. The slide and screw angle are model values.",
     "조인 상태": "Tightened",
     "풀리는 중": "Loosening",
     "열림": "Open",
     "멈춤": "Stopped",
     "회전이 직선 미끄럼으로 바뀌어 턱 사이가 벌어지고 좁아져요.": "Rotation turns into straight sliding, so the gap between the jaws opens and narrows.",
-    "턱 안면이 비스듬히 벌어져 너트 면에 평행하게 닿아 꽉 조여요.": "The jaw faces open at an angle and lie parallel to the nut's faces, gripping it tight."
+    "나사가 한 바퀴 돌면 아래턱이 톱니 한 칸만큼 움직여요. 나사 단계에서는 속을 보이려고 머리의 윗덮개를 치웠어요.": "Each full turn of the screw moves the lower jaw by one tooth. In the screw step, the top cover of the head is removed to show the inside.",
+    "스패너를 ≈15배로 크게 그렸어요. 톱니와 나사산은 크고 적게 그렸고, 움직이는 거리는 모형 값이에요.": "The wrench is drawn about 15 times larger. The teeth and threads are drawn big and few, and the travel distance is a model value.",
+    "두 턱의 면이 서로 나란해서 너트의 마주 보는 두 면에 넓게 닿아 꽉 조여요.": "The faces of the two jaws are parallel, so they rest broadly against two opposite faces of the nut and grip it tight."
   }
 }
