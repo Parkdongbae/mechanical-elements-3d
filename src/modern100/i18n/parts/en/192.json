@@ -3,29 +3,29 @@
   "text": {
     "title": "Revolving door",
     "where": "Building entrances · hotels",
-    "principle": "The wings always touch the wall, so outside air cannot rush straight in.",
-    "easy": "In a revolving door, several wings turn inside a round wall. The wing tips always touch the wall, so there is never an open gap, and people ride around in the turning rooms to get in and out. Outside wind cannot rush straight in either.",
-    "parts": ["Turning wings", "Center shaft", "Round wall", "Flow arrows"],
+    "principle": "A wing tip always touches each curved wall, so outside air cannot rush straight in.",
+    "easy": "In a revolving door, several wings turn inside curved walls. A wing tip always touches the wall on both sides, so the outside and the inside are never directly connected, and people ride around in the turning compartments to get in and out. Outside wind cannot rush straight in either.",
+    "parts": ["Turning wings", "Center shaft", "Curved wall", "Flow arrows"],
     "aka": "Revolving door",
-    "why": "If a building door is left wide open, wind and heated or cooled air all escape. A revolving door keeps the door always closed and only carries people around, so you can come and go while the indoor temperature stays put.",
+    "why": "If a building door is left wide open, wind and heated or cooled air all escape. A revolving door keeps the doorway always closed and only carries people around, so you can come and go while the indoor temperature stays put.",
     "ask": [
       {
-        "q": "Why does a revolving door have to keep turning?",
-        "a": "If it stopped with a door open, the inside and the outside would connect straight away. Only while it turns do the wings and the wall keep blocking."
+        "q": "Does a revolving door block the wind even when it is standing still?",
+        "a": "Yes. At whatever angle it stops, one wing touches each curved wall, so there is no straight path through."
       },
       {
         "q": "How many wings can there be?",
-        "a": "Usually three or four. More wings make the rooms smaller, and fewer wings make them bigger."
+        "a": "Usually three or four. More wings make the compartments smaller, and fewer wings make them bigger."
       }
     ]
   },
   "stages": {
     "위에서": "From above",
-    "날개가 돌면 방이 돌아 사람을 실어 나르세요.": "When the wings turn, the rooms turn and carry people around.",
+    "날개가 돌면 방이 돌아 사람을 실어 날라요.": "When the wings turn, the compartments turn and carry people around.",
     "날개와 축": "Wings and shaft",
-    "날개 끝은 항상 벽에 닿아 있어요.": "The wing tips always touch the wall.",
-    "벽과 출입문": "Wall and doors",
-    "벽과 날개가 막아 있어 바깥 공기가 곧장 들어오지 못해요.": "The wall and wings block the way, so outside air cannot rush straight in."
+    "양쪽 둥근 벽에는 언제나 날개 끝이 하나씩 닿아 있어요.": "A wing tip is always touching each of the two curved walls.",
+    "벽과 출입문": "Walls and doorways",
+    "벽과 날개가 막아 있어 바깥 공기가 곧장 들어오지 못해요.": "The walls and wings block the way, so outside air cannot rush straight in."
   },
   "controls": {
     "회전": "Turn",
@@ -35,9 +35,11 @@
   "tags": {
     "날개": "Wing",
     "날개 끝": "Wing tip",
-    "둥근 벽": "Round wall",
+    "둥근 벽": "Curved wall",
+    "미는 손잡이": "Push bar",
+    "바깥 공기": "Outside air",
     "중앙 축": "Center shaft",
-    "출입구": "Entrance",
+    "출입구": "Doorway",
     "회전 날개": "Turning wing",
     "흐름 화살표": "Flow arrow"
   },
@@ -50,12 +52,15 @@
   "phrases": {
     "3개": "3 wings",
     "회전 중": "Turning",
-    "날개가 돌면 방이 돌아 사람을 실어 나르세요.": "When the wings turn, the rooms turn and carry people around.",
-    "유리를 빼고 살(패널)만 그렸어요.": "Only the slats (panels) are drawn, without the glass.",
-    "회전 속도를 아주 느리게 그렸어요(실제는 사람 걸음 속도에 맞춰요).": "The turning speed is drawn very slowly (real doors match a person's walking pace).",
+    "날개가 돌면 방이 돌아 사람을 실어 날라요.": "When the wings turn, the compartments turn and carry people around.",
+    "초록 띠는 날개 끝이 둥근 벽에 닿은 곳, 보라 화살표는 손이 손잡이를 미는 힘이에요.": "Green strips mark where the wing tips touch the curved walls; purple arrows are the hands pushing the bars.",
+    "사람이 손을 놓은 잠깐 동안에도 문은 돌던 기세로 조금 더 돌아요.": "Even in the brief moment when no one is pushing, the door keeps turning a little on its own momentum.",
+    "유리를 빼고 살(패널)만 그렸어요.": "The glass is left out; only the frames (panels) are drawn.",
     "천장과 바닥 무늬를 생략했어요.": "The ceiling and floor patterns are left out.",
+    "같은 세 사람이 되풀이해 드나드는 것으로 그렸어요. 모터로 돌리는 문도 있어요.": "The same three people are shown going in and out again and again. Some doors are turned by a motor.",
     "정지": "Stopped",
-    "날개 끝은 항상 벽에 닿아 있어요.": "The wing tips always touch the wall.",
-    "벽과 날개가 막아 있어 바깥 공기가 곧장 들어오지 못해요.": "The wall and wings block the way, so outside air cannot rush straight in."
+    "양쪽 둥근 벽에는 언제나 날개 끝이 하나씩 닿아 있어요.": "A wing tip is always touching each of the two curved walls.",
+    "벽과 날개가 막아 있어 바깥 공기가 곧장 들어오지 못해요.": "The walls and wings block the way, so outside air cannot rush straight in.",
+    "파란 화살표는 바깥 바람이에요. 날개에 닿으면 더 가지 못해요. 문이 멈춰 있어도 마찬가지예요.": "Blue arrows are the outside wind. They go no farther once they hit a wing, even when the door is standing still."
   }
 }

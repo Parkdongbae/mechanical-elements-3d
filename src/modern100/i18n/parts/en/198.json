@@ -3,29 +3,29 @@
   "text": {
     "title": "Metronome",
     "where": "In front of sheet music · practice rooms",
-    "principle": "A mainspring and a pendulum tick, and the weight's height changes the tempo.",
-    "easy": "The mainspring keeps pushing the pendulum so it ticks back and forth. Slide the weight up the pendulum and the swinging part gets shorter, so the ticking speeds up; slide it down and it slows down.",
-    "parts": ["Body", "Pendulum", "Weight", "Winding key"],
+    "principle": "A mainspring gently pushes the pendulum so it ticks, and the weight's height sets the tempo.",
+    "easy": "The wound mainspring turns a toothed wheel that gives the pendulum small pushes. Slide the weight on the pendulum up and the ticking slows down; slide it down and it speeds up.",
+    "parts": ["Body", "Pendulum", "Weight", "Winding key", "Mainspring", "Toothed wheel"],
     "aka": "Metronome · beat maker",
-    "why": "When the beat wanders while you play, the song goes off track. A mainspring pushes the pendulum steadily, better than counting yourself, so the beat stays exact.",
+    "why": "When the beat wanders while you play, the music goes off. A pendulum takes almost the same time for every swing, so it gives a steadier beat than counting in your head.",
     "ask": [
       {
-        "q": "Why does it tick faster when the weight goes up?",
-        "a": "With the weight high, the swinging part of the pendulum gets shorter. A short swing takes less time for one trip, so the ticking speeds up."
+        "q": "Why does it slow down when the weight goes up?",
+        "a": "The farther the weight is from the pivot, the harder it is for the pendulum to change direction. So each swing back and forth takes longer."
       },
       {
-        "q": "Why does the winding key turn?",
-        "a": "Turning the key winds the mainspring. The wound spring slowly unwinds and keeps pushing the pendulum, so the ticking never stops."
+        "q": "Why does the spring need winding?",
+        "a": "Left alone, a pendulum swings less and less and stops. The wound mainspring pushes it a little at a time through the toothed wheel, so it keeps ticking."
       }
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "추를 위로 올리면 똑딱이 빨라져요.": "Slide the weight up and the ticking speeds up.",
+    "추를 위로 올리면 똑딱이 느려지고, 아래로 내리면 빨라져요.": "Slide the weight up and the ticking slows down; slide it down and it speeds up.",
     "흔들이": "Pendulum",
     "추가 흔들이의 어디에 있느냐가 빠르기를 정해요.": "Where the weight sits on the pendulum decides the tempo.",
     "태엽 키": "Winding key",
-    "태엽이 흔들을 계속 밀어 똑딱이 멈추지 않아요.": "The spring keeps pushing the pendulum, so the ticking never stops."
+    "감긴 태엽이 톱니바퀴를 돌려 흔들이를 톡톡 밀어 주니 똑딱이 멈추지 않아요.": "The wound mainspring turns the toothed wheel, which taps the pendulum along, so the ticking never stops."
   },
   "controls": {
     "추": "Weight",
@@ -34,9 +34,17 @@
   },
   "tags": {
     "감는 키": "Winding key",
+    "눈금": "Scale",
     "몸통": "Body",
-    "추": "Weight",
-    "흔들이": "Pendulum"
+    "아래쪽 무거운 추": "Heavy bottom weight",
+    "작은 기어": "Small gear",
+    "추": "Sliding weight",
+    "큰 기어": "Large gear",
+    "태엽": "Mainspring",
+    "톱니바퀴": "Toothed wheel",
+    "홈 파인 원판": "Notched disc",
+    "흔들이": "Pendulum",
+    "흔들이 축": "Pendulum pivot"
   },
   "notes": {
     "빠르기": "Tempo",
@@ -46,13 +54,19 @@
   },
   "phrases": {
     "박/분": "beats/min",
-    "칸": "units",
-    "똑딱": "Tick-tock",
-    "추를 위로 올리면 똑딱이 빨라져요.": "Slide the weight up and the ticking speeds up.",
-    "태엽 기어 장치를 뺐어요(감는 키만 그렸어요).": "The spring gearwork is left out (only the winding key is drawn).",
-    "똑딱 소리 대신 흔들이로 보여요.": "Instead of a tick sound, you see the pendulum itself.",
-    "눈금을 5칸만 그렸어요.": "Only 5 scale marks are drawn.",
-    "추가 흔들이의 어디에 있느냐가 빠르기를 정해요.": "Where the weight sits on the pendulum decides the tempo.",
-    "태엽이 흔들을 계속 밀어 똑딱이 멈추지 않아요.": "The spring keeps pushing the pendulum, so the ticking never stops."
+    "태엽 감기": "Winding the spring",
+    "추를 위로 올리면 똑딱이 느려지고, 아래로 내리면 빨라져요.": "Slide the weight up and the ticking slows down; slide it down and it speeds up.",
+    "보라색 화살표 = 손의 힘. 추 높이는 흔들이 축에서 잰 거리예요.": "Purple arrow = the hand's force. Weight height is the distance measured from the pendulum pivot.",
+    "앞 뚜껑을 떼고 쓰는 모습이에요. 추의 윗선이 가리키는 눈금이 1분에 똑딱이는 횟수예요.": "Shown in use with the front cover off. The mark at the top edge of the weight is the number of ticks per minute.",
+    "흔들이 밀기": "Starting the pendulum",
+    "느리게 똑딱": "Ticking slowly",
+    "추 내리기": "Lowering the weight",
+    "빠르게 똑딱": "Ticking fast",
+    "추 올리기": "Raising the weight",
+    "똑딱": "Ticking",
+    "추가 축에서 멀수록 흔들이가 돌아서는 데 오래 걸려 똑딱이 느려져요.": "The farther the weight is from the pivot, the longer the pendulum takes to turn back, so the ticking slows.",
+    "속을 보이려고 아래 앞판을 떼어 냈어요.": "The lower front panel is removed to show the inside.",
+    "감긴 태엽이 톱니바퀴를 돌리고, 톱니가 원판의 홈을 지날 때마다 흔들이를 톡톡 밀어 줘요.": "The wound mainspring turns the toothed wheel, and each time a tooth passes the notch in the disc it taps the pendulum along.",
+    "속을 보이려고 앞판과 눈금판, 오른쪽 벽을 떼어 냈어요. 실물은 기어가 더 천천히 돌아 한 번 감으면 훨씬 오래 가요.": "The front panel, scale plate and right wall are removed to show the inside. In a real one the gears turn more slowly, so one winding lasts much longer."
   }
 }

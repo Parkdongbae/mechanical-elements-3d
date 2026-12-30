@@ -5,23 +5,12 @@
     "where": "Car repair · construction sites",
     "principle": "Pressing a small piston many times raises the big piston a little at a time.",
     "easy": "Every time the lever presses the small piston, oil is pushed into the big cylinder. The big piston's area is wide, so it rises only a little but with great force. Open the release valve and it comes down.",
-    "parts": [
-      "Lever",
-      "Small piston",
-      "Big piston",
-      "Check valve"
-    ],
+    "parts": ["Lever", "Small piston", "Big piston", "One-way valve"],
     "aka": "Hydraulic jack, hydraulic cylinder",
     "why": "Lifting a car by hand needs more than human strength. A hydraulic jack carries the force through oil and turns a small force into a big one.",
     "ask": [
-      {
-        "q": "Why do you have to press the small piston many times?",
-        "a": "Because the oil pushed out at once is only a little. Only after pressing many times does the big piston rise as much as needed."
-      },
-      {
-        "q": "How does a small force become big?",
-        "a": "The big piston's area is wider than the small piston's. The same pressure presses the whole wide area, so the force grows by the ratio of the areas."
-      }
+      {"q": "Why do you have to press the small piston many times?", "a": "Because the oil pushed out at once is only a little. Only after pressing many times does the big piston rise as much as needed."},
+      {"q": "How does a small force become big?", "a": "The big piston's area is wider than the small piston's. The same pressure presses the whole wide area, so the force grows by the ratio of the areas."}
     ]
   },
   "stages": {
@@ -32,33 +21,39 @@
     "유압": "The hydraulics",
     "릴리스 밸브를 열면 내려와요.": "Open the release valve and it comes down."
   },
-  "controls": {},
+  "controls": {
+    "손잡이 누르기": "Press the handle",
+    "릴리스 열기": "Open the release",
+    "들기": "Lift",
+    "누르기": "Press",
+    "열기": "Open",
+    "잠그기": "Close"
+  },
   "tags": {
-    "검출 밸브": "Check valve",
-    "기름 통": "Oil tank",
+    "기름 통": "Oil reservoir",
+    "나가는 밸브": "Outlet valve",
+    "들어오는 밸브": "Inlet valve",
     "레버": "Lever",
     "릴리스": "Release",
     "작은 피스톤": "Small piston",
+    "차 밑 보": "Car underbody beam",
     "큰 피스톤": "Big piston"
   },
   "notes": {
-    "빅 피스톤": "Big piston",
-    "레버": "Lever",
-    "밸브": "Valve",
-    "단계": "Step"
+    "큰 피스톤이 오른 높이": "Big piston rise",
+    "손잡이 각": "Handle angle",
+    "밸브": "Valve"
   },
   "phrases": {
-    "칸": "units",
-    "누름": "Pressing",
-    "출구": "Outlet",
-    "올림": "Rising",
-    "레버를 누를 때마다 큰 피스톤이 조금씩 올라가요.": "Every time you press the lever, the big piston rises a little.",
-    "큰 피스톤의 올라감을 실제보다 크게 그렸어요.": "The big piston's rise is drawn larger than in real life.",
-    "검출 밸브를 공 하나로 줄여 그렸어요.": "The check valves are simplified into two balls.",
-    "릴리스 밸브 손잡이 회전을 간단히 그렸어요.": "The release valve's knob rotation is drawn simply.",
-    "입구": "Inlet",
-    "내림": "Lowering",
-    "작은 피스톤이 기름을 밀어 보내요.": "The small piston pushes the oil out.",
-    "릴리스 밸브를 열면 내려와요.": "Open the release valve and it comes down."
+    "모두 닫힘": "All closed",
+    "레버를 누를 때마다 큰 피스톤이 조금씩 올라가요. 손을 멈춰도 내려오지 않아요.": "Every press of the lever raises the big piston a little. It does not come down even if you stop.",
+    "손잡이는 실제보다 짧게, 속의 기름 길과 밸브는 크고 평평하게 그렸어요.": "The handle is drawn shorter than in real life, and the inner oil passages and valves large and flat.",
+    "릴리스 밸브를 열면 차 무게에 눌려 기름이 통으로 돌아가요.": "Opening the release valve lets the car's weight push the oil back into the reservoir.",
+    "들어오는 밸브 열림": "Inlet valve open",
+    "나가는 밸브 열림": "Outlet valve open",
+    "릴리스 열림": "Release open",
+    "올리면 통의 기름을 빨아들이고, 누르면 큰 실린더로 밀어 넣어요. 공 밸브가 거꾸로 가는 길을 막아요.": "Lifting the handle sucks oil from the reservoir; pressing it pushes the oil into the big cylinder. Ball valves block the way back.",
+    "속을 보려고 앞쪽 반을 잘라 냈어요. 살구색은 잘린 면, 파랑은 기름이에요.": "The front half is cut away to show the inside. Apricot marks the cut faces; blue is oil.",
+    "큰 피스톤은 작은 피스톤보다 지름이 2.5배라 넓이가 ≈6배예요. 그래서 ≈6배 큰 힘으로 조금씩 올라가요.": "The big piston is 2.5 times as wide as the small one, so its area is ≈6 times larger. So it rises a little at a time with ≈6 times the force."
   }
 }

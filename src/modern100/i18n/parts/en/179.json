@@ -3,66 +3,55 @@
   "text": {
     "title": "Ship stabilizer fins",
     "where": "On both sides of a hull, below the water",
-    "principle": "By changing the fin angle, it makes a water force on the side opposite to the tilt.",
-    "easy": "When a wave tilts the boat, the fins under the water open at the opposite angle. Water force gathers on the tilted fins and pushes the hull to straighten the tilt. This keeps the boat from rocking hard.",
-    "parts": [
-      "Hull",
-      "Fin",
-      "Water force",
-      "Hinge pin"
-    ],
+    "principle": "The two side fins are tilted in opposite directions, so the flowing water pushes the ship back upright.",
+    "easy": "As the ship moves ahead, water flows backward past the fins. When a wave rolls the ship, the fin on the side that is going down raises its front edge so the water pushes it up, and the other fin lowers its front edge so the water pushes it down. These two forces turn the ship back and reduce the rolling.",
+    "parts": ["Hull", "Fin", "Fin shaft", "Arm", "Hydraulic cylinder", "Tilt sensor"],
     "aka": "Ship stabilizer",
-    "why": "When waves rock a boat hard, passengers get seasick and cargo spills. If the fins automatically correct the tilt, the boat rides comfortably.",
+    "why": "When waves roll a ship hard, passengers get seasick and cargo topples. The fins use the force of water flowing past the moving ship, so even small fins can reduce the rolling of a big ship.",
     "ask": [
-      {
-        "q": "When do the fins open?",
-        "a": "When the boat tilts left, they open automatically toward the tilt's opposite side, pushing up and to the right."
-      },
-      {
-        "q": "Where does the water force come from?",
-        "a": "When a tilted blade pushes the water, the water pushes back on the blade. The bigger the fin angle, the bigger the force."
-      }
+      { "q": "Why do the two fins turn in opposite directions?", "a": "One has to push up and the other down to turn the ship back. If both pushed up, the ship would only be lifted and the tilt would stay." },
+      { "q": "What happens if the ship is standing still?", "a": "Hardly any water flows past the fins, so they make hardly any force. That is why this method works well while the ship is moving." }
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "선체가 파도에 기울면 지느러미가 반대로 열려요.": "When the hull tilts in a wave, the fins open the other way.",
+    "파도에 배가 기울면 물속의 지느러미가 저절로 돌아 흔들림을 줄여요.": "When a wave rolls the ship, the underwater fins turn automatically and reduce the rolling.",
     "지느러미": "The fin",
-    "기울어진 지느러미에 물 힘이 몰려요.": "Water force gathers on the tilted fin.",
+    "유압 실린더가 팔을 밀면 축이 돌고, 비스듬해진 지느러미가 흐르는 물을 꺾어요.": "The hydraulic cylinder pushes the arm, the shaft turns, and the angled fin deflects the flowing water.",
     "물 힘": "Water force",
-    "물 힘이 선체를 밀어 기울기를 바로잡아요.": "The water force pushes the hull and straightens the tilt."
+    "기우는 쪽은 위로, 반대쪽은 아래로 미는 두 물 힘이 배를 되돌려요.": "Two water forces, up on the sinking side and down on the other, turn the ship back."
   },
-  "controls": {
-    "파도": "Waves",
-    "잔잔": "Calm",
-    "보통": "Normal",
-    "큰 파도": "Big waves"
-  },
+  "controls": { "파도": "Waves", "지느러미": "Fins", "잔잔": "Calm", "보통": "Normal", "큰 파도": "Big waves" },
   "tags": {
+    "기울기 센서": "Tilt sensor",
     "물 힘": "Water force",
-    "물결선": "Water line",
-    "받침 핀": "Hinge pin",
     "선체": "Hull",
-    "선체 각": "Hull angle",
-    "지느러미": "Fin"
+    "유압 실린더": "Hydraulic cylinder",
+    "유압 펌프": "Hydraulic pump",
+    "지느러미": "Fin",
+    "지느러미 축": "Fin shaft",
+    "파도": "Wave",
+    "팔": "Arm",
+    "흐르는 물": "Flowing water"
   },
-  "notes": {
-    "선체 각": "Hull angle",
-    "지느러미 각": "Fin angle",
-    "물 힘": "Water force",
-    "단계": "Step"
-  },
+  "notes": { "선체 각": "Hull angle", "지느러미 각": "Fin angle", "물 힘": "Water force", "단계": "Phase" },
   "phrases": {
-    "우회전 방향": "Toward turning right",
-    "바로잡힘": "Corrected",
-    "선체가 파도에 기울면 지느러미가 반대로 열려요.": "When the hull tilts in a wave, the fins open the other way.",
-    "파도를 시간 식으로 줄여 그렸어요(실제 파도는 불규칙해요).": "The waves are simplified into a formula in time (real waves are irregular).",
-    "물 힘을 화살표 한 개로 줄여 그렸어요.": "The water force is drawn as a single arrow.",
-    "선체를 단면 하나로 줄여 그렸어요(핀의 고정 받침은 생략).": "The hull is drawn as a single cross-section (the fixed mount of the pin is left out).",
-    "기울어짐": "Tilted",
-    "좌회전 방향": "Toward turning left",
     "없음": "None",
-    "기울어진 지느러미에 물 힘이 몰려요.": "Water force gathers on the tilted fin.",
-    "물 힘이 선체를 밀어 기울기를 바로잡아요.": "The water force pushes the hull and straightens the tilt."
+    "지느러미 멈춤": "Fins stopped",
+    "파도에 배가 기울면 물속의 지느러미가 저절로 돌아 흔들림을 줄여요.": "When a wave rolls the ship, the underwater fins turn automatically and reduce the rolling.",
+    "자동 재생은 지느러미를 멈춘 때와 쓰는 때를 번갈아 보여 줘요. 지느러미를 멈추면 배가 훨씬 크게 흔들려요.": "Autoplay alternates between fins stopped and fins working. With the fins stopped, the ship rolls much more.",
+    "지느러미는 배의 양쪽에 하나씩 있어요. 잘 보이게 보는 쪽의 물을 잘라 냈고, 지느러미를 실물보다 조금 크게 그렸어요.": "There is one fin on each side of the ship. The water on the viewing side is cut away for a clear view, and the fins are drawn a little larger than in real life.",
+    "왼쪽은 위로, 오른쪽은 아래로": "Left up, right down",
+    "기우는 것을 막는 중": "Resisting the roll",
+    "바로 세우는 중": "Bringing it upright",
+    "왼쪽은 아래로, 오른쪽은 위로": "Left down, right up",
+    "반대로 넘어가는 것을 막는 중": "Preventing overshoot",
+    "잔잔함": "Calm water",
+    "유압 실린더가 팔을 밀면 축이 돌고, 비스듬해진 지느러미가 흐르는 물을 꺾어요.": "The hydraulic cylinder pushes the arm, the shaft turns, and the angled fin deflects the flowing water.",
+    "파란 점 = 배가 나아갈 때 뱃머리 쪽에서 뒤로 흐르는 물. 배가 멈추면 물이 흐르지 않아 이 힘도 거의 없어요.": "Blue dots = water flowing from the bow to the back as the ship moves. When the ship stops, the water does not flow and there is hardly any force.",
+    "속이 보이게 뱃머리 쪽을 잘라 냈어요. 실린더의 수와 놓인 방향은 제품마다 달라요.": "The bow end is cut away to show the inside. The number and direction of the cylinders differ by product.",
+    "기우는 쪽은 위로, 반대쪽은 아래로 미는 두 물 힘이 배를 되돌려요.": "Two water forces, up on the sinking side and down on the other, turn the ship back.",
+    "빨간 화살표 = 물이 지느러미를 미는 힘. 왼쪽과 오른쪽은 화면에서 본 쪽이에요.": "Red arrow = the force of the water on the fin. Left and right are as seen on the screen.",
+    "센서가 기우는 빠르기도 함께 재서, 지느러미가 기울기보다 조금 먼저 돌아요. 파도는 고르게 줄여 그렸어요.": "The sensor also measures how fast the ship is rolling, so the fins turn slightly ahead of the tilt. The waves are simplified into regular ones."
   }
 }

@@ -3,29 +3,29 @@
   "text": {
     "title": "String-pull spinning-top launcher",
     "where": "Toys · top spinning play",
-    "principle": "Pulling the toothed ribbon spins the top fast through a small gear.",
-    "easy": "Snap the toothed ribbon out and its teeth mesh with a small gear. The gear meshes with the teeth on the top's rim, so the top spins very fast for a moment and leaps up to launch.",
-    "parts": ["Toothed ribbon", "Small gear", "Spinning top", "Launcher body"],
+    "principle": "Pulling the toothed strip turns a small gear, and hooks joined to the gear spin the top fast.",
+    "easy": "Snap the toothed strip out and its teeth turn a small gear. Hooks under the gear turn the top along with it. When the strip runs out, the top gets free of the hooks, drops and keeps spinning on its own.",
+    "parts": ["Toothed strip", "Small gear", "Hooks", "Spinning top", "Launcher body", "Spinning dish"],
     "aka": "Top launcher · string launcher",
-    "why": "Twisting a top with your fingers is weak. Pulling a long ribbon fast gathers a lot of force in a short time, so the top can spin much faster.",
+    "why": "Twisting a top with your fingers only turns it a little. With a long toothed strip turning a small gear, one pull can spin the top many turns and much faster.",
     "ask": [
       {
-        "q": "Why does the top spin slowly if I pull the ribbon slowly?",
-        "a": "The top's speed matches how fast you pull the ribbon. Over the same distance, only a fast pull gathers a big instant force and spins the top fast."
+        "q": "Why does the top spin slowly if I pull the strip slowly?",
+        "a": "The small gear turns only as fast as the strip's teeth pass it. The faster you pull, the faster the top spins."
       },
       {
-        "q": "Why does the top keep spinning after the ribbon is let go?",
-        "a": "A spinning top has inertia. When the launcher's click release separates the gear, the top meets less resistance and keeps spinning for a long time."
+        "q": "Why does the top drop off the hooks when the strip runs out?",
+        "a": "Once nothing pushes the gear, the top still tries to keep turning and runs ahead of the hooks. Its catches then slip off the hooks and it falls."
       }
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.": "Snap the ribbon and the top spins fast and launches.",
-    "줄과 기어": "Ribbon and gear",
-    "줄 이빨이 작은 기어를 물고, 기어가 팽이 테를 물아요.": "The ribbon's teeth mesh the small gear, and the gear meshes the top's rim.",
+    "줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.": "Snap the strip out and the top spins fast and launches.",
+    "줄과 기어": "Strip and gear",
+    "줄 이빨이 작은 기어를 돌려요. 기어 아래 갈고리가 팽이를 함께 돌려요.": "The strip's teeth turn the small gear. Hooks under the gear turn the top with it.",
     "팽이": "Top",
-    "팽이는 한번 빨라지면 관성으로 한참 돌아요.": "Once fast, the top keeps spinning on inertia for a long time."
+    "줄이 빠지면 팽이가 갈고리를 벗어나 떨어지고, 관성으로 한참 돌아요.": "When the strip runs out, the top gets free of the hooks, drops and keeps spinning on inertia."
   },
   "controls": {
     "당김": "Pull",
@@ -33,13 +33,16 @@
     "완전히": "Fully"
   },
   "tags": {
+    "갈고리": "Hooks",
     "발사기": "Launcher",
+    "손잡이": "Pull ring",
     "작은 기어": "Small gear",
-    "줄": "Ribbon",
-    "팽이": "Top"
+    "줄": "Toothed strip",
+    "팽이": "Top",
+    "팽이판": "Spinning dish"
   },
   "notes": {
-    "줄 나온 길이": "Ribbon out",
+    "줄 나온 길이": "Strip pulled out",
     "팽이 각": "Top angle",
     "빠르기": "Speed",
     "단계": "State"
@@ -47,15 +50,16 @@
   "phrases": {
     "칸": "units",
     "기다림": "Waiting",
-    "줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.": "Snap the ribbon and the top spins fast and launches.",
-    "팽이를 떼어 던지는 장면을 뺐어요(제자리에서 떠올라 발사).": "Throwing the top out is left out (it rises and launches in place).",
-    "래칫(딸깍) 장치를 뺐어요.": "The ratchet (click) mechanism is left out.",
-    "줄 이빨을 6개만 그렸어요.": "Only 6 ribbon teeth are drawn.",
+    "줄을 휙 당기면 팽이가 빨리 돌아 발사돼요.": "Snap the strip out and the top spins fast and launches.",
+    "보기 좋게 실제보다 훨씬 느리게 돌리고, 줄과 팽이판은 작게 그렸어요.": "To make it easy to see, it turns much slower than real, and the strip and dish are drawn small.",
+    "발사기 속의 작은 용수철 장치는 그리지 않았어요.": "The small spring parts inside the launcher are not drawn.",
+    "초록 화살표는 팽이가 도는 쪽, 보라 화살표는 손이 당기는 힘이에요.": "The green arrow shows which way the top turns; the purple arrow is the hand's pull.",
     "당기는 중": "Pulling",
-    "발사": "Launch",
+    "발사": "Launched",
     "빙빙": "Spinning",
-    "되감는 중": "Rewinding",
-    "줄 이빨이 작은 기어를 물고, 기어가 팽이 테를 물아요.": "The ribbon's teeth mesh the small gear, and the gear meshes the top's rim.",
-    "팽이는 한번 빨라지면 관성으로 한참 돌아요.": "Once fast, the top keeps spinning on inertia for a long time."
+    "줄 끼우는 중": "Feeding the strip back in",
+    "다시 거는 중": "Hooking the top on again",
+    "줄 이빨이 작은 기어를 돌려요. 기어 아래 갈고리가 팽이를 함께 돌려요.": "The strip's teeth turn the small gear. Hooks under the gear turn the top with it.",
+    "줄이 빠지면 팽이가 갈고리를 벗어나 떨어지고, 관성으로 한참 돌아요.": "When the strip runs out, the top gets free of the hooks, drops and keeps spinning on inertia."
   }
 }

@@ -5,9 +5,9 @@
     "where": "Gyms · exercise classes",
     "principle": "A cable and pulleys lift exactly as many plates as the pin selects.",
     "easy": "Pull the handle down and the cable runs over pulleys to lift the upper plates the pin has chosen. Stick the pin in lower, and more plates rise together.",
-    "parts": ["Tower", "Cable", "Pulleys", "Weight plates"],
+    "parts": ["Frame", "Cable", "Pulleys", "Weight plates", "Pin", "Handle bar"],
     "aka": "Cable machine · weight machine",
-    "why": "Lifting an iron block directly makes it hard to get into position and can be dangerous. With a cable and pulleys changing the direction and a pin choosing the weight, anyone can do the same exercise safely.",
+    "why": "Lifting a lump of iron directly makes it hard to get into position and can be dangerous. With a cable and pulleys changing the direction and a pin choosing the weight, anyone can do the same exercise safely.",
     "ask": [
       {
         "q": "Why does it get heavier when the pin goes lower?",
@@ -15,50 +15,52 @@
       },
       {
         "q": "What do the pulleys do?",
-        "a": "They change the direction of the pull. They turn a lifting force into a downward pull so you can exercise comfortably while seated."
+        "a": "They change the direction of the pull. The weights have to go up, but you only pull the handle down, so it is comfortable even while sitting."
       }
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "손잡이를 당기면 고른 추가 쏙 올라가요.": "Pull the handle and the chosen plates rise.",
-    "추": "Plates",
+    "손잡이를 당기면 고른 추가 쏙 올라가요.": "Pull the handle and the chosen weights rise.",
+    "추": "Weights",
     "핀이 있는 자리 위의 추판만 같이 올라가요.": "Only the plates above the pin rise together.",
-    "손잡이": "Handle",
-    "손을 놓으면 추 무게가 손잡이를 다시 올려요.": "Let go and the plates' weight raises the handle again."
+    "손잡이": "Handle bar",
+    "손의 힘을 빼면 추 무게가 손잡이를 다시 올려요.": "Ease off and the weight of the plates raises the handle again."
   },
   "controls": {
     "당김": "Pull",
+    "핀 자리": "Pin position",
     "놓음": "Let go",
     "완전히": "Fully"
   },
   "tags": {
-    "기둥": "Tower",
+    "기둥": "Post",
     "도르래": "Pulley",
-    "손잡이": "Handle",
+    "손잡이": "Handle bar",
+    "심봉": "Selector rod",
     "줄": "Cable",
-    "추": "Plates",
+    "추": "Weight plates",
     "핀": "Pin"
   },
   "notes": {
-    "들어올림": "Lift",
-    "손잡이": "Handle",
     "고른 추": "Chosen plates",
+    "손잡이": "Handle bar",
+    "들어올림": "Lift",
     "단계": "State"
   },
   "phrases": {
-    "칸": "units",
-    "칸 내려감": "units down",
-    "위 3칸": "top 3",
+    "cm 내려감": "cm down",
     "기다림": "Waiting",
-    "손잡이를 당기면 고른 추가 쏙 올라가요.": "Pull the handle and the chosen plates rise.",
-    "고른 추 수를 위 3칸으로 고정했어요.": "The number of chosen plates is fixed to the top 3.",
-    "래칫·케이블 잠금을 뺐어요.": "The ratchet and cable lock are left out.",
-    "추판을 6장으로 줄였어요.": "The plates are reduced to six.",
+    "손잡이를 당기면 고른 추가 쏙 올라가요.": "Pull the handle and the chosen weights rise.",
+    "주황 추판 = 핀 위에 있어 함께 올라가요. 보라 화살표 = 손의 힘, 파랑 화살표 = 추의 무게.": "Orange plates = above the pin, so they rise together. Purple arrow = the hand's force, blue arrow = the weight of the plates.",
+    "추가 들려 있으면 핀을 뽑을 수 없어요. 먼저 내려놓고 옮겨 꽂아요.": "You can't pull the pin while the plates are raised. Set them down first, then move the pin.",
+    "추판은 10장만 그리고 실제보다 두껍게 그렸어요.": "Only 10 plates are drawn, and they are thicker than real ones.",
     "당기는 중": "Pulling",
     "유지": "Holding",
-    "놓는 중": "Releasing",
+    "놓는 중": "Lowering",
+    "핀 옮기는 중": "Moving the pin",
     "핀이 있는 자리 위의 추판만 같이 올라가요.": "Only the plates above the pin rise together.",
-    "손을 놓으면 추 무게가 손잡이를 다시 올려요.": "Let go and the plates' weight raises the handle again."
+    "속을 보이려고 추판의 왼쪽 앞을 잘라 내고 의자를 숨겼어요. 살구색이 잘린 면이에요.": "The front left of the plates is cut away and the seat is hidden to show the inside. The peach color marks the cut faces.",
+    "손의 힘을 빼면 추 무게가 손잡이를 다시 올려요.": "Ease off and the weight of the plates raises the handle again."
   }
 }

@@ -2,65 +2,45 @@
   "n": 180,
   "text": {
     "title": "Six-wheel step-climbing robot",
-    "where": "Attached under the wheels of an exploration rover",
-    "principle": "A rocker arm and the wheel bogie pivot so that all six wheels stay on the ground.",
-    "easy": "When the six-wheel robot climbs a step, the rocker arm of the front wheels pivots. Then the wheel bogie pivots, and the middle and rear wheels climb while staying on the ground. This way it does not flip over even on rough ground.",
-    "parts": [
-      "Body",
-      "Rocker arm",
-      "Wheel bogie",
-      "Six wheels"
-    ],
+    "where": "Wheel linkage of an exploration rover",
+    "principle": "The rocker arm and the wheel bogie pivot so that all six wheels stay on the ground.",
+    "easy": "When the six-wheel robot climbs a step, the rocker arm of the front wheel pivots. Then the wheel bogie pivots, and the middle and rear wheels climb while staying on the ground. A differential bar holds the body, so it tilts by only half the angle of the rocker arm.",
+    "parts": ["Body", "Rocker arm", "Wheel bogie", "Differential bar", "Six wheels"],
     "aka": "Rocker-bogie suspension",
-    "why": "If the robot flips over among rocks and steps, it cannot move. All six wheels need to stay on the ground so it keeps its grip even when one side lifts off.",
+    "why": "If the robot flips over where there are many rocks and steps, it cannot move. All six wheels need to stay on the ground so that no side lifts off and it can keep pushing.",
     "ask": [
-      {
-        "q": "Why six wheels?",
-        "a": "With many wheels, if one lifts off or slips, the rest support the body. The links pivot so that all six try to stay in contact."
-      },
-      {
-        "q": "When does the rocker arm pivot?",
-        "a": "When the front wheel climbs the edge of a step, the wheel rises and the arm pivots. Coming down, it swings back the other way."
-      }
+      { "q": "Why six wheels?", "a": "While one wheel climbs a step, the other five stay on the ground to support and push the robot." },
+      { "q": "When does the rocker arm pivot?", "a": "When the front wheel climbs the edge of a step, the wheel rises and the arm pivots. Coming down, it swings back the other way." }
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "바퀴 여섯이 턱을 넘어도 모두 땅에 붙아요.": "All six wheels stay on the ground even while crossing a step.",
+    "바퀴 여섯이 턱을 넘어도 모두 땅에 붙어요.": "All six wheels stay on the ground even while crossing a step.",
     "흔들 팔": "Rocker arm",
     "앞바퀴가 오르면 흔들 팔이 젖혀져요.": "When the front wheel climbs, the rocker arm pivots.",
     "바퀴 틀": "Wheel bogie",
     "바퀴 틀이 젖혀져 중간·뒤 바퀴를 땅에 붙여요.": "The wheel bogie pivots to keep the middle and rear wheels on the ground."
   },
-  "controls": {
-    "주행": "Drive",
-    "시작": "Start",
-    "턱 앞": "At the step",
-    "올라간 뒤": "After climbing"
-  },
+  "controls": { "주행": "Drive", "시작": "Start", "앞바퀴 오름": "Front wheel climbing", "중간 바퀴 오름": "Middle wheel climbing", "넘은 뒤": "Past the step" },
   "tags": {
     "뒤 바퀴": "Rear wheel",
     "몸체": "Body",
     "바퀴 틀": "Wheel bogie",
+    "바퀴 틀 축": "Bogie pivot",
     "앞바퀴": "Front wheel",
     "중간 바퀴": "Middle wheel",
+    "차동 막대": "Differential bar",
     "턱": "Step",
     "흔들 팔": "Rocker arm"
   },
-  "notes": {
-    "접촉 바퀴": "Wheels in contact",
-    "몸체": "Body",
-    "흔들 팔 각": "Rocker arm angle",
-    "주행": "Drive"
-  },
+  "notes": { "접촉 바퀴": "Wheels in contact", "흔들 팔 각": "Rocker arm angle", "바퀴 틀 각": "Bogie angle", "몸체 기울기": "Body tilt" },
   "phrases": {
     "6개": "6 wheels",
-    "칸": "units",
-    "바퀴 여섯이 턱을 넘어도 모두 땅에 붙아요.": "All six wheels stay on the ground even while crossing a step.",
-    "연결 팔이 접힐 때 조금 늘어나고 줄어들게 줄여 그렸어요(실제는 강체 팔이에요).": "The links are drawn stretching and shrinking a little as they fold (in real life they are rigid arms).",
-    "차동 레버를 생략해 몸체를 수평 뜸으로 단순화했어요.": "The differential lever is left out, so the body is simplified to float level.",
-    "바퀴 여섯을 통 통 하나로 줄여 그렸어요.": "The six wheels are simplified into one cylinder shape.",
-    "앞바퀴가 오르면 흔들 팔이 젖혀져요.": "When the front wheel climbs, the rocker arm pivots.",
+    "바퀴 여섯이 턱을 넘어도 모두 땅에 붙어요.": "All six wheels stay on the ground even while crossing a step.",
+    "초록 띠 = 바퀴가 땅에 닿은 곳. 바퀴마다 속에 든 모터가 바퀴를 돌려요.": "Green band = where a wheel touches the ground. A motor inside each wheel turns it.",
+    "턱은 앞쪽에 보이는 바퀴 길에만 놓았어요. 각은 앞쪽에 보이는 흔들 팔과 바퀴 틀의 각이고, −는 앞쪽이 내려간 거예요.": "The step is only on the near wheel track. The angles are those of the near rocker arm and bogie, and − means the front end is lowered.",
+    "턱을 넘은 뒤에는 뒤로 굴러 처음 자리로 돌아와요. 실물보다 작고 빠르게 그렸고, 바퀴 방향을 바꾸는 장치는 뺐어요.": "After crossing the step it rolls back to where it started. It is drawn smaller and faster than in real life, and the wheel steering mechanism is left out.",
+    "한쪽 흔들 팔만 젖혀지면 차동 막대가 돌아, 몸체는 그 절반만 기울어요.": "When only one rocker arm pivots, the differential bar turns and the body tilts by only half as much.",
     "바퀴 틀이 젖혀져 중간·뒤 바퀴를 땅에 붙여요.": "The wheel bogie pivots to keep the middle and rear wheels on the ground."
   }
 }

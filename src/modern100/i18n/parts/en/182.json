@@ -3,61 +3,46 @@
   "text": {
     "title": "Air muscle that pulls as it inflates",
     "where": "Soft robot arms · prosthetic arms",
-    "principle": "When air goes into the mesh tube, it grows thick and shortens.",
-    "easy": "When air goes into the mesh tube, the tube swells, grows thick, and shortens. It pulls the hanging load by just as much as it shortens. Let the air out and it stretches again.",
-    "parts": [
-      "Mesh tube",
-      "Cable",
-      "Weight",
-      "Air hose"
-    ],
+    "principle": "When air goes into the mesh tube, it grows thicker and shorter.",
+    "easy": "When air goes into the mesh tube, the tube swells, getting thicker and shorter. It pulls the hanging load by as much as it shortens. Let the air out and it stretches again.",
+    "parts": ["Mesh tube", "Cable", "Weight", "Air hose"],
     "aka": "Pneumatic artificial muscle · McKibben muscle",
-    "why": "Instead of a stiff motor, an arm is needed that gives force softly. The air muscle swells and shrinks over and over, pulling like a human muscle.",
+    "why": "Robots need arms that can apply force softly instead of with stiff motors. The air muscle swells and shrinks, pulling like a human muscle.",
     "ask": [
-      {
-        "q": "Why does it shorten when it grows thick?",
-        "a": "As the mesh tube grows thick, its braided angles stand up. Then the length direction shrinks. It is the same principle as a rope twisting."
-      },
-      {
-        "q": "What happens when the air goes out?",
-        "a": "The tube gets thin and stretches again. The weight and the tube's elasticity bring it back to its place."
-      }
+      { "q": "Why does it shorten when it gets thicker?", "a": "The strands of the mesh keep the same length. As the tube gets thicker, the strands lie more around the circumference, so the length along the tube shrinks." },
+      { "q": "What happens when the air goes out?", "a": "The tube gets thinner and longer again. The weight and the tube's elasticity bring it back to its original position." }
     ]
   },
   "stages": {
     "겉모습": "Outside",
     "공기가 들어오면 근육이 부풀어 짧아져요.": "When air comes in, the muscle swells and shortens.",
     "그물 관": "The mesh tube",
-    "그물 관이 굵어지며 짧아져요.": "The mesh tube grows thick and shortens.",
+    "그물 관이 굵어지며 짧아져요.": "The mesh tube gets thicker and shorter.",
     "힘": "Force",
-    "짧아진 만큼 무게추를 당겨요.": "It pulls the weight by just as much as it shortens."
+    "짧아진 만큼 무게추를 당겨요.": "It pulls the weight by as much as it shortens."
   },
-  "controls": {
-    "공기": "Air",
-    "꺼짐": "Off",
-    "절반": "Half",
-    "가득": "Full"
-  },
+  "controls": { "공기": "Air", "꺼짐": "Off", "절반": "Half", "가득": "Full" },
   "tags": {
+    "고무 주머니": "Rubber bladder",
+    "공기": "Air",
     "공기 호스": "Air hose",
     "그물 관": "Mesh tube",
     "근육": "Muscle",
     "무게추": "Weight",
+    "밸브": "Valve",
     "케이블": "Cable"
   },
-  "notes": {
-    "근육 길이": "Muscle length",
-    "굵기": "Thickness",
-    "당긴 거리": "Pull distance",
-    "공기": "Air"
-  },
+  "notes": { "근육 길이": "Muscle length", "굵기": "Thickness", "당긴 거리": "Pull distance", "공기": "Air" },
   "phrases": {
     "칸": "units",
     "공기가 들어오면 근육이 부풀어 짧아져요.": "When air comes in, the muscle swells and shortens.",
-    "그물 관을 두 가닥 감은 선으로 줄여 그렸어요.": "The mesh tube is simplified into two wrapped threads.",
-    "부풀음을 과장해 그렸어요(실제는 조금만 굵어져요).": "The swelling is drawn exaggerated (in real life it grows only a little thicker).",
-    "무게추를 상자 하나로 줄여 그렸어요.": "The weight is simplified into one box.",
-    "그물 관이 굵어지며 짧아져요.": "The mesh tube grows thick and shortens.",
-    "짧아진 만큼 무게추를 당겨요.": "It pulls the weight by just as much as it shortens."
+    "그물 가닥은 수를 줄이고 굵게 그렸어요.": "The mesh has fewer, thicker strands than in real life.",
+    "하늘색 점은 공기예요.": "The light blue dots are air.",
+    "그물 관이 굵어지며 짧아져요.": "The mesh tube gets thicker and shorter.",
+    "속이 보이게 근육 앞쪽을 잘라 냈어요.": "The front of the muscle is cut away to show the inside.",
+    "노란 가닥을 보면 감긴 각이 커지는 것이 보여요.": "Watch the yellow strand to see the braid angle grow.",
+    "짧아진 만큼 무게추를 당겨요.": "It pulls the weight by as much as it shortens.",
+    "주황 화살표는 근육이 당기는 힘, 초록 화살표는 추의 무게예요.": "The orange arrow is the pull of the muscle, and the green arrow is the weight.",
+    "공기를 빼면 추의 무게가 근육을 다시 늘여요.": "When the air is let out, the weight stretches the muscle again."
   }
 }
