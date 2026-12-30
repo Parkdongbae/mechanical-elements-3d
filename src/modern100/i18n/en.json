@@ -14258,25 +14258,26 @@
       "text": {
         "title": "Paper hole punch",
         "where": "Desk · office",
-        "principle": "Pressing the handle turns the lever around the pivot and lowers the round knife to punch a hole in the paper. The knife is close to the pivot, so the force the knife presses with is 1.51 times the hand's. Releasing the handle, the spring lifts the lever.",
-        "easy": "Press the handle down and the lever turns, bringing the round knife down to cut into the paper. The knife is closer to the pivot than the handle, so even a small force reaches it enlarged. Take your hand off and the spring pushes the lever up, and the cut-out paper pieces pile up inside the base-plate hole.",
-        "aka": "Punch, one-hole punch",
+        "principle": "Pressing the handle turns the lever about its pivot and lowers the round punches to make holes in the paper. The punches are close to the pivot, so they press with 1.51 times the force of your hand. Let go and the springs lift the lever.",
+        "easy": "Press the handle down and the lever turns, so the round punches cut into the paper. The punches are closer to the pivot than the handle, so even a small force reaches them enlarged. Take your hand off and the springs push the lever up, while the cut-out paper bits collect in the bottom tray.",
+        "aka": "Punch, two-hole punch",
         "why": "You need holes to file documents. Stabbing with a sharp pencil tears the paper, but a round knife pressing on a firm plate cuts it cleanly. Thanks to the lever, the hand's force grows 1.51 times.",
         "parts": [
           "Lever",
-          "Round knife",
+          "Round punch",
           "Base plate",
           "Spring",
-          "Pivot"
+          "Pivot",
+          "Bottom tray"
         ],
         "ask": [
           {
-            "q": "What happens if you punch through many sheets stacked?",
-            "a": "If the knife's pressing force is not enough, the paper tears. Real ones punch two or three sheets at a time."
+            "q": "What happens if you punch many sheets at once?",
+            "a": "It takes more force, so the handle may not go all the way down. In that case, punch a few sheets at a time."
           },
           {
-            "q": "Why is it bad if the base-plate hole gets clogged?",
-            "a": "If the cut pieces fill the hole, the knife cannot go down further. You have to empty the pieces under the hole."
+            "q": "Why should you empty the bottom tray now and then?",
+            "a": "If the cut bits fill the tray and block the holes, the punches cannot go all the way down."
           }
         ]
       },
@@ -14286,7 +14287,7 @@
         "지레": "Lever",
         "손잡이가 받침점에서 칼보다 멀어요. 그래서 칼이 누르는 힘이 손보다 1.51배 커져요.": "The handle is farther from the pivot than the knife. So the force the knife presses with grows 1.51 times the hand's.",
         "칼과 종이": "Knife and paper",
-        "손을 떼면 용수철이 지레를 밀어 올리고, 따낸 조각은 패 구멍 안에 쌓여요.": "Take your hand off and the spring pushes the lever up, and the cut pieces pile up inside the base-plate hole."
+        "손을 떼면 용수철이 지레를 밀어 올리고, 따낸 조각은 바닥 통에 쌓여요.": "Take your hand off and the springs push the lever up, while the cut bits collect in the bottom tray."
       },
       "controls": {
         "누르기": "Press",
@@ -14303,7 +14304,9 @@
         "용수철": "Spring",
         "종이": "Paper",
         "종이 조각": "Paper pieces",
-        "지레": "Lever"
+        "지레": "Lever",
+        "바닥 통": "Bottom tray",
+        "종이 맞춤 자": "Paper guide ruler"
       },
       "notes": {
         "손잡이 내려온 거리": "Handle travel down",
@@ -14315,51 +14318,52 @@
       "phrases": {
         "1.51:1 (칼의 힘)": "1.51:1 (the knife's force)",
         "누르는 중": "Pressing",
-        "손잡이를 누르면 지레가 받침점 두레 돌아 둥근 칼을 내려요.": "Pressing the handle turns the lever around the pivot and lowers the round knife.",
-        "종이 조각은 이미 뚫려 구멍 안에 있는 것으로 그렸어요.": "The paper pieces are drawn as already punched, inside the hole.",
         "용수철을 실물보다 굵고 길게 그렸어요. 초록은 용수철이에요.": "The spring is drawn thicker and longer than the real one. Green is the spring.",
-        "종이 두 장만 깔았어요. 한 구멍 뚫개를 골랐어요. 각도와 용수철 길이는 모형 값이에요.": "Only two sheets of paper are laid. A one-hole punch was chosen. The angle and spring length are model values.",
         "누른 상태": "Pressed",
         "돌아오는 중": "Returning",
         "쉼": "Rest",
         "멈춤": "Stopped",
         "칼이 받침점에서 가까워서 칼이 누르는 힘은 손의 1.51배예요.": "The knife is close to the pivot, so the force it presses with is 1.51 times the hand's.",
-        "손을 떼면 용수철이 지레를 밀어 올려 처음 자리로 돌아와요.": "Take your hand off and the spring pushes the lever back up to its original place."
+        "손을 떼면 용수철이 지레를 밀어 올려 처음 자리로 돌아와요.": "Take your hand off and the spring pushes the lever back up to its original place.",
+        "손잡이를 누르면 지레가 받침점 둘레로 돌아 둥근 칼을 내려요.": "Pressing the handle turns the lever about its pivot and lowers the round punches.",
+        "종이는 두 장만 그렸어요. 뚫은 종이는 빠지고 새 종이가 앞에서 들어와요.": "Only two sheets of paper are drawn. The punched sheet slides out and a new one comes in from the front.",
+        "속을 볼 때는 앞쪽을 잘라 냈어요(살구색 면). 각도와 용수철 길이는 모형 값이에요.": "To show the inside, the front is cut away (the apricot face). The angles and spring length are model values."
       }
     },
     "158": {
       "text": {
         "title": "Shoelace dial tightener",
         "where": "Sneakers · boots",
-        "principle": "Turning the thumb screw winds the lace inside it and shortens it, and the shortened lace pulls the two tightening rails inward, narrowing the width of the shoe opening.",
-        "easy": "Twisting the thumb screw around winds the lace inside it and shortens it. The shortened lace pulls the two tightening rails inward, narrowing the width of the shoe opening. Even when you let go, the screw stays engaged, so it stays tight.",
+        "principle": "Turning the dial winds a thin lace onto the spool inside, shortening it, and the lace pulls the two tightening rails inward to tighten the shoe. A pawl catches the toothed wheel so it cannot turn backward.",
+        "easy": "Twist the dial on top of the shoe and the spool inside winds up the lace, tightening the shoe. The pawl catches the teeth, so it stays tight even when you let go. Pull the dial up and the teeth come free of the pawl, loosening the lace.",
         "aka": "Dial closure, BOA-style lace tightening",
-        "why": "Tying the laces with both hands every time is a hassle. Just twisting the dial winds the lace and tightens it. The key to this device is that the screw stays engaged, so it doesn't loosen even when you let go.",
+        "why": "Tying a lace in a knot takes both hands, and it can come undone. A dial lets you tighten little by little with one hand, and the pawl keeps it from loosening by itself.",
         "parts": [
-          "Dial (thumb screw)",
+          "Dial",
           "Lace",
-          "Tightening rails",
-          "Lace holes",
-          "Body frame"
+          "Spool",
+          "Toothed wheel",
+          "Pawl",
+          "Tightening rails"
         ],
         "ask": [
           {
-            "q": "How do you loosen it?",
-            "a": "Lift the dial and the teeth come out of the groove, and the lace loosens all at once. The real dial is a handle you lift and press."
+            "q": "Why do you have to pull the dial up to release it?",
+            "a": "The pawl catches the teeth, so the wheel cannot turn backward. Pulling up lifts the toothed wheel above the pawl, and the spool unwinds."
           },
           {
-            "q": "Why is the lace split into two?",
-            "a": "The two strands have to pull both rails together so the opening is evenly tightened without warping."
+            "q": "Why does the lace zigzag through several guides?",
+            "a": "The pull of one lace is shared among several loops, so the shoe tightens evenly."
           }
         ]
       },
       "stages": {
         "겉모습": "Outside",
-        "엄지 나사를 돌리면 끈이 감겨 짧아지고, 신발 입구의 폭이 좁아져요.": "Turning the thumb screw winds the lace, shortening it and narrowing the shoe opening.",
-        "나사": "Screw",
         "다이얼 옆 구멍으로 끈이 나와요. 돌리면 끈이 다이얼 안에 감겨요.": "The lace comes out through the hole beside the dial. Turning it winds the lace inside the dial.",
         "폭": "Width",
-        "짧아진 끈이 레일 둘을 안쪽으로 당겨 폭이 좁아져요.": "The shortened lace pulls the two rails inward, narrowing the width."
+        "짧아진 끈이 레일 둘을 안쪽으로 당겨 폭이 좁아져요.": "The shortened lace pulls the two rails inward, narrowing the width.",
+        "다이얼을 돌리면 끈이 감겨 짧아지고, 신발 입구의 폭이 좁아져요.": "Turn the dial and the lace winds in and gets shorter, narrowing the shoe opening.",
+        "다이얼 속": "Inside the dial"
       },
       "controls": {
         "조이기": "Tighten",
@@ -14370,63 +14374,69 @@
         "끈": "Lace",
         "끈 구멍": "Lace hole",
         "몸통 테": "Body frame rim",
-        "엄지 나사": "Thumb screw",
         "조임 레일": "Tightening rails",
-        "폭": "Width"
+        "폭": "Width",
+        "감개": "Spool",
+        "다이얼": "Dial",
+        "멈춤쇠": "Pawl",
+        "톱니바퀴": "Toothed wheel"
       },
       "notes": {
         "폭": "Width",
-        "나사 각": "Screw angle",
         "끈 길이": "Lace length",
-        "단계": "Step"
+        "단계": "Step",
+        "다이얼 각": "Dial angle"
       },
       "phrases": {
         "조여지는 중": "Tightening",
         "다이얼을 돌리면 끈이 감겨 짧아져요.": "Turning the dial winds the lace and shortens it.",
-        "끈은 두 가닥만 그렸어요 — 실물은 한 줄로 여러 번 엮여요.": "Only two lace strands are drawn — a real one is woven in one line many times.",
-        "라체트 이·홈은 뺐어요 — 조임 유지는 다이얼이 멈추는 것으로 보였어요.": "The ratchet teeth and grooves are left out — the tightening staying is shown as the dial simply stopping.",
-        "다이얼 감김식을 골랐어요(레버·가위식 있음). 끈 감김비는 모형 값이고, 레일 안내 홈도 뺐어요.": "A dial-wind type was chosen (there are lever and scissor types). The lace winding ratio is a model value, and the rail guide grooves are left out too.",
         "조인 상태": "Tightened",
         "풀리는 중": "Loosening",
         "열림": "Open",
-        "멈춤": "Stopped",
         "짧아진 끈이 레일 둘을 안쪽으로 당겨 폭이 좁아져요.": "The shortened lace pulls the two rails inward, narrowing the width.",
-        "라체트 이가 홈에 걸려 손을 떼어도 조임이 유지돼요(모형에서는 회전 정지로 보였어요).": "The ratchet teeth catch in the groove, so the tightening stays even when you let go (shown in the model as the rotation simply stopping)."
+        "끈 한 줄의 두 끝이 감개에 함께 감겨요. 고리의 수와 자리는 제품마다 달라요.": "Both ends of a single lace wind onto the spool together. The number and position of the guides differ between products.",
+        "보라색 화살표는 손이 다이얼을 돌리거나 당기는 쪽, 파란 화살표는 레일이 움직이는 쪽이에요. 당겨 올려 풀면 발과 갑피가 벌어지며 끈을 다시 끌어내요.": "The purple arrow shows which way the hand turns or pulls the dial, and the blue arrows show which way the rails move. When you pull up to release, the foot and the shoe upper spread and draw the lace back out.",
+        "속 보기에서는 뚜껑을 치웠어요. 톱니 수와 벌어지는 폭은 모형 값이고 크게 그렸어요.": "The lid is removed in the inside view. The number of teeth and the amount of widening are model values, drawn large.",
+        "멈춤쇠가 붙잡고 있음": "Held by the pawl",
+        "다이얼을 당겨 올림": "Dial pulled up",
+        "다이얼을 눌러 넣음": "Dial pushed in",
+        "감개가 끈을 감아요. 멈춤쇠가 톱니에 걸려 거꾸로는 돌지 않아요.": "The spool winds up the lace. The pawl catches the teeth so it cannot turn backward."
       }
     },
     "159": {
       "text": {
         "title": "Squeeze-powered flashlight",
         "where": "Camping · emergency",
-        "principle": "Squeezing the handle makes the sector gear mesh with the pinion and spin the generator blades 4 times faster. Spun fast, the light brightens; when you let go, it dims slowly on inertia.",
-        "easy": "Squeezing the handle hard makes the big teeth inside mesh with the small teeth and spin the generator blades much faster. Spun fast, the light glows bright; when you let go, the blades keep turning slowly on inertia and the light dims little by little.",
-        "aka": "Hand-squeezed flashlight, dynamo light",
-        "why": "Even when the battery is dead, you can make light with just your hand. Meshing a big gear with a small one trades force for speed, so moving your fingers alone can spin the generator.",
+        "principle": "Squeezing the handle makes a sector gear drive the magnet wheel through two gear stages, 20 times faster. The magnet passing quickly by the coil makes electricity and lights the lamp, and a one-way catch lets the wheel keep spinning a while by inertia after you let go.",
+        "easy": "Squeeze the handle and the gears inside spin the magnet wheel much faster. When the magnet whizzes past the coil, electricity is made and the light comes on. Let go and the wheel coasts and slows down, and the light slowly dims.",
+        "aka": "Self-powered flashlight, dynamo light",
+        "why": "You can make light with just your hand, even without batteries. A big gear driving a small one needs more force but spins much faster, so the slow movement of your fingers can spin the generator quickly.",
         "parts": [
           "Handle",
           "Sector gear",
-          "Pinion",
-          "Generator blades",
-          "Light"
+          "Two-stage gears",
+          "Magnet wheel",
+          "Coil",
+          "One-way catch"
         ],
         "ask": [
           {
-            "q": "What if you squeeze quickly many times?",
-            "a": "The generator keeps spinning fast, so the light stays bright. Squeeze slowly once and it dims right away."
+            "q": "What happens if you squeeze quickly many times?",
+            "a": "The magnet wheel gets pushed again before it slows, so the light stays bright. Squeeze just once and the wheel slows, and the light soon fades."
           },
           {
-            "q": "What if there were no gears?",
-            "a": "The generator would turn only as much as your fingers move, so it would be very slow. The light would barely come on."
+            "q": "What if there were no one-way catch?",
+            "a": "When the handle returned, it would drag the magnet wheel backward with it. The wheel could not keep coasting, so the light would flicker."
           }
         ]
       },
       "stages": {
         "겉모습": "Outside",
-        "손잡이를 쥐면 지레가 돌아 발전기 날개가 빨리 돌고 빛이 밝아져요.": "Squeeze the handle and the lever turns, the generator blades spin fast, and the light brightens.",
         "기어와 발전기": "Gears and generator",
-        "손잡이의 큰 이가 작은 핀기어를 물어 4배 빨리 돌려요.": "The big teeth on the handle mesh with the small pinion and spin it 4 times faster.",
         "빛": "Light",
-        "손을 떼면 날개가 관성으로 느리게 돌다 빛도 어두워져요.": "When you let go, the blades keep turning slowly on inertia and the light dims too."
+        "손잡이를 쥐었다 놓기를 되풀이하면 건전지 없이도 불이 켜져요.": "Squeeze and release the handle again and again and the light comes on without any batteries.",
+        "손잡이의 부채꼴 이가 작은 기어를 돌리고, 큰 기어를 한 번 더 거쳐 자석 바퀴를 20배 빨리 돌려요.": "The sector gear on the handle turns a small gear, and after one more big gear the magnet wheel spins 20 times faster.",
+        "손을 떼면 자석 바퀴가 관성으로 돌다 느려지면서 빛도 어두워져요.": "Let go and the magnet wheel coasts and slows, and the light dims too."
       },
       "controls": {
         "쥐기": "Squeeze",
@@ -14438,12 +14448,16 @@
         "몸통": "Body",
         "받침점": "Pivot",
         "발광부": "Lamp",
-        "발전기": "Generator",
-        "발전기 날개": "Generator blades",
         "부채꼴 이": "Sector gear",
         "빛": "Light",
         "손잡이": "Handle",
-        "핀기어": "Pinion"
+        "되돌림 용수철": "Return spring",
+        "자석 바퀴": "Magnet wheel",
+        "작은 기어": "Small gear",
+        "전선": "Wire",
+        "코일": "Coil",
+        "큰 기어": "Big gear",
+        "한방향 걸쇠": "One-way catch"
       },
       "notes": {
         "빛 세기": "Light strength",
@@ -14454,24 +14468,25 @@
       "phrases": {
         "회전/초": "rev/s",
         "쥐는 중": "Squeezing",
-        "손잡이를 쥐면 큰 이가 작은 이를 물어 발전기가 빨리 돌아요.": "Squeeze the handle and the big teeth mesh with the small teeth, spinning the generator fast.",
-        "발전기는 날개 달린 원판 하나로 줄였어요(코일·자석 생략).": "The generator is reduced to one disc with blades (coil and magnets left out).",
-        "부채꼴 이와 핀기어는 앞판·뒤판으로 층을 나눠 물림을 보였어요.": "The sector gear and the pinion are drawn on separate front and back layers to show the meshing.",
-        "복귀 용수철(비틀림)은 받침점 안에 있어 보이지 않아요. 손은 그리지 않았어요.": "The return spring (torsion) is inside the pivot and invisible. The hand is not drawn.",
-        "가장 밝음": "Brightest",
         "돌아오는 중": "Returning",
         "어두워지는 중": "Dimming",
         "평상": "Normal",
         "멈춤": "Stopped",
-        "빨리 돌면 빛이 밝아지고, 손을 떼면 관성으로 서서히 어두워져요.": "Spun fast the light brightens; when you let go, it dims slowly on inertia.",
-        "레버는 받침점 안의 용수철로 돌아와 다시 쥘 준비를 해요(용수철은 보이지 않아요).": "The lever returns by the spring inside the pivot, getting ready to be squeezed again (the spring is invisible)."
+        "손잡이를 쥐면 속의 자석 바퀴가 빨리 돌아 전기가 생기고, 그 전기로 불이 켜져요.": "Squeeze the handle and the magnet wheel inside spins fast, making electricity that lights the lamp.",
+        "보라색 화살표 = 손가락으로 쥐는 힘. 손전등을 옆으로 눕혀 놓았고, 손과 앞 유리는 그리지 않았어요.": "Purple arrow = the force of your squeezing fingers. The flashlight is laid on its side, and the hand and front glass are not drawn.",
+        "실물보다 크고 느리게 그렸어요. 기어의 개수와 코일의 모양은 제품마다 달라요.": "Drawn larger and slower than the real thing. The number of gear teeth and the shape of the coil differ between products.",
+        "기어 두 단이 5배, 4배로 빠르기를 키워 모두 20배가 돼요. 한방향 걸쇠는 쥘 때만 자석 바퀴를 밀고, 손잡이가 돌아올 때는 미끄러져요.": "The two gear stages raise the speed 5 times and 4 times, 20 times in all. The one-way catch pushes the magnet wheel only while you squeeze, and slips while the handle returns.",
+        "속을 보이려고 위쪽 뚜껑을 떼어 냈어요. 빨강과 파랑은 자석의 N극과 S극, 노란 알갱이는 전기의 흐름이에요. 실제 전기는 방향이 빠르게 바뀌어요.": "The top cover is removed to show the inside. Red and blue are the magnet's N and S poles, and the yellow dots are the flow of electricity. Real electricity here changes direction rapidly.",
+        "걸쇠를 바깥으로 미는 아주 작은 용수철은 그리지 않았어요.": "The tiny spring that pushes the catch outward is not drawn.",
+        "자석이 코일 앞을 빨리 지날수록 전기가 많이 생겨 빛이 밝아져요. 바퀴가 느려지면 빛도 어두워져요.": "The faster the magnet passes the coil, the more electricity is made and the brighter the light. As the wheel slows, the light dims.",
+        "앞머리는 위쪽 반을 잘라 냈어요(살구색이 잘린 면). 발광부 뒤로 전선이 이어져요.": "The top half of the front head is cut away (apricot is the cut face). Wires run behind the lamp."
       }
     },
     "160": {
       "text": {
         "title": "Adjustable wrench",
         "where": "Toolbox · repairs",
-        "principle": "Turning the thumb screw makes the screw's teeth mesh with the lower jaw's teeth and push along the groove, so the gap between the jaws widens and narrows. The jaw face opens at 10.7° to lie parallel to the nut's face.",
+        "principle": "Turning the thumb screw makes its thread catch the teeth of the lower jaw and push it along the groove, so the gap between the jaws widens or narrows. The faces of the two jaws are parallel, so they fit snugly against two opposite faces of a nut.",
         "easy": "Turning the thumb screw makes the screw's teeth mesh with the lower jaw's teeth and slide along the groove. That widens or narrows the gap between the jaws, so one wrench can grip nuts of many sizes. Even when you let go, the jaws stay where they are.",
         "aka": "Monkey wrench, adjustable wrench",
         "why": "Nuts come in many sizes. If you can adjust the gap between the jaws, one wrench grips many nuts. The key to the adjustment is turning the screw's rotation into straight-line sliding.",
@@ -14479,17 +14494,17 @@
           "Upper jaw",
           "Lower jaw",
           "Thumb screw",
-          "Rack",
+          "Teeth on lower jaw",
           "Handle"
         ],
         "ask": [
           {
-            "q": "What happens if you turn the screw backward?",
-            "a": "The lower jaw slides the other way and the jaws open. Tightening and loosening are the two directions of the same screw."
+            "q": "What happens if you turn the screw the other way?",
+            "a": "The lower jaw is pushed the opposite way and the gap opens. Tightening and loosening are the two directions of the same screw."
           },
           {
-            "q": "Couldn't the lower jaw slip out of the groove?",
-            "a": "The rear end of the groove is closed, and the screw's teeth mesh with the jaw's teeth, so it cannot slide out toward the mouth."
+            "q": "Can't the lower jaw slip out of the groove?",
+            "a": "The back of the groove is closed, and the screw thread holds the teeth of the lower jaw, so it cannot slide out toward the mouth."
           }
         ]
       },
@@ -14499,7 +14514,7 @@
         "나사": "Screw",
         "나사의 이가 아래턱의 이를 물어요. 회전이 직선 미끄럼으로 바뀌는 거예요.": "The screw's teeth mesh with the lower jaw's teeth. Rotation turns into straight-line sliding.",
         "턱과 너트": "Jaws and nut",
-        "턱 안면이 10.7° 비스듬히 벌어져 있어 너트의 엇갈린 면에 평행하게 닿아요.": "The jaw faces open at 10.7° and lie parallel to the nut's alternating faces."
+        "두 턱의 면은 서로 나란해서 너트의 마주 보는 두 면에 딱 맞게 닿아요.": "The faces of the two jaws are parallel, so they fit snugly against two opposite faces of the nut."
       },
       "controls": {
         "조이기": "Tighten",
@@ -14513,7 +14528,8 @@
         "엄지 나사": "Thumb screw",
         "위턱": "Upper jaw",
         "턱 사이": "Gap between the jaws",
-        "홈": "Groove"
+        "홈": "Groove",
+        "아래턱의 이": "Teeth on lower jaw"
       },
       "notes": {
         "턱 사이": "Gap between the jaws",
@@ -14525,24 +14541,24 @@
         "조여지는 중": "Tightening",
         "엄지 나사의 이가 아래턱의 이를 물어 홈 안을 밀어요.": "The thumb screw's teeth mesh with the lower jaw's teeth and push along the groove.",
         "너트는 입에 미리 물려 두었어요 — 넣고 빼는 장면은 뺐어요.": "The nut is already gripped in the mouth — the putting-in and taking-out scenes are left out.",
-        "rack 이 6개, 엄지 나사는 톱니 무늬 원판이에요(나사선 생략). 나사는 몸통 위 층에서 돌아요.": "There are 6 rack teeth, and the thumb screw is a disc with a knurled pattern (screw threads left out). The screw turns on the layer above the body.",
-        "턱 안면의 비스듬함(10.7°)은 실물보다 크게 그렸고, 홈 옆벽은 뺐어요. 슬라이드와 나사각은 모형 값이에요.": "The 10.7° slant of the jaw faces is drawn larger than in reality, and the groove's side walls are left out. The slide and screw angle are model values.",
         "조인 상태": "Tightened",
         "풀리는 중": "Loosening",
         "열림": "Open",
         "멈춤": "Stopped",
         "회전이 직선 미끄럼으로 바뀌어 턱 사이가 벌어지고 좁아져요.": "Rotation turns into straight sliding, so the gap between the jaws opens and narrows.",
-        "턱 안면이 비스듬히 벌어져 너트 면에 평행하게 닿아 꽉 조여요.": "The jaw faces open at an angle and lie parallel to the nut's faces, gripping it tight."
+        "나사가 한 바퀴 돌면 아래턱이 톱니 한 칸만큼 움직여요. 나사 단계에서는 속을 보이려고 머리의 윗덮개를 치웠어요.": "Each full turn of the screw moves the lower jaw by one tooth. In the screw step, the top cover of the head is removed to show the inside.",
+        "스패너를 ≈15배로 크게 그렸어요. 톱니와 나사산은 크고 적게 그렸고, 움직이는 거리는 모형 값이에요.": "The wrench is drawn about 15 times larger. The teeth and threads are drawn big and few, and the travel distance is a model value.",
+        "두 턱의 면이 서로 나란해서 너트의 마주 보는 두 면에 넓게 닿아 꽉 조여요.": "The faces of the two jaws are parallel, so they rest broadly against two opposite faces of the nut and grip it tight."
       }
     },
     "161": {
       "text": {
         "title": "Trigger sprayer",
         "where": "Sprayers for cleaning, the garden, and personal care",
-        "principle": "Squeezing the trigger makes the lever press the piston and push the water in the cylinder out; when you let go, the return spring lifts the piston and the bottle's water is sucked up again.",
-        "easy": "Squeeze the trigger hard and the piston inside moves down, pushing the water out. Then the ball at the outlet hole opens and the water sprays. Take your hand off and the spring lifts the piston, so the inside of the tube falls below air pressure; the ball at the inlet hole opens, and the bottle's water fills up again. The two balls are doors that open only one way, so the water travels in one direction only.",
+        "principle": "Squeezing the trigger makes a lever push the piston, driving the water in the cylinder out through the nozzle. Let go and a spring pushes the piston back, and the outside air pushes water from the bottle up into the cylinder.",
+        "easy": "Squeeze the trigger and the piston, lying on its side, is pushed in and forces the water out. The outlet ball opens and water sprays out. Let go and the spring pushes the piston back, making the space in the cylinder bigger. Then the outside air pushes the water in the bottle up, the inlet ball opens and the cylinder fills again. The two balls are doors that open only one way, so water flows in one direction only.",
         "aka": "Trigger spray, hand sprayer",
-        "why": "To move water you would have to tip the bottle every time. With just a piston pump and two one-way valves, you can spray with a finger while the bottle stands still. The lever presses the piston, so your finger needs less force, and on the way back everything gets ready for the next spray by itself.",
+        "why": "Without it you would have to tip the bottle every time you wanted to move water. With just a piston pump and two one-way valves, you can spray with your fingers while the bottle stays upright. The lever pushes the piston so your fingers need less force, and on the way back it fills up for the next spray by itself.",
         "parts": [
           "Trigger",
           "Piston",
@@ -14552,12 +14568,12 @@
         ],
         "ask": [
           {
-            "q": "If no water comes out no matter how hard you squeeze the trigger, what is blocked?",
-            "a": "The outlet hole (the nozzle) is most likely blocked. Even if the ball opens, water cannot come out when the front is blocked."
+            "q": "If no water comes out however hard you squeeze, what is blocked?",
+            "a": "Most likely the outlet hole (nozzle). Even if the ball opens, water cannot get out if the front is blocked."
           },
           {
-            "q": "What if the inlet ball gets stuck and does not rise?",
-            "a": "Even when the piston rises, the bottle's water cannot come in. On the next press, only air comes out instead of water."
+            "q": "What if the inlet ball does not sit snugly in place?",
+            "a": "When you squeeze, the water goes back into the bottle instead of out of the nozzle. So the spray is weak or nothing comes out."
           }
         ]
       },
@@ -14565,9 +14581,9 @@
         "겉모습": "Outside",
         "방아쇠를 쥐면 지레가 피스톤을 눌러 물이 나와요.": "When you squeeze the trigger, the lever presses the piston and water comes out.",
         "속 보기": "Look inside",
-        "피스톤이 내려갈 때 나가는 구슬이, 올라갈 때 들어가는 구슬이 열려요.": "As the piston goes down, the outlet ball opens; as it rises, the inlet ball opens.",
-        "노즐": "Nozzle",
-        "구슬 둘이 한쪽으로만 열리는 문이라 물은 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes in one direction only."
+        "구슬 둘이 한쪽으로만 열리는 문이라 물은 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes in one direction only.",
+        "쥐면 나가는 구슬이 열리고, 놓으면 들어가는 구슬이 열려요. 파란 점을 따라가 보세요.": "Squeeze and the outlet ball opens; let go and the inlet ball opens. Follow the blue dots.",
+        "펌프 확대": "Pump close-up"
       },
       "controls": {
         "누름": "Press",
@@ -14580,33 +14596,33 @@
         "노즐": "Nozzle",
         "들어가는 구슬": "Inlet ball",
         "머리": "Head",
-        "물뿌리": "Spray tip",
         "방아쇠": "Trigger",
         "병": "Bottle",
         "복귀 용수철": "Return spring",
         "실린더": "Cylinder",
-        "피스톤": "Piston"
+        "피스톤": "Piston",
+        "공기 구멍": "Air vent",
+        "빨대 관": "Dip tube",
+        "뿜어 나온 물": "Sprayed water"
       },
       "notes": {
         "행정": "Stroke",
         "지레비": "Lever ratio",
-        "구슬 열림": "Ball opening",
         "단계": "Step"
       },
       "phrases": {
         "칸": "cells",
-        "0.83(힘 증폭)": "0.83 (force gain)",
         "누르는 중": "Pressing",
         "방아쇠를 쥐면 지레가 피스톤을 눌러 실린더 속 물이 밀려 나와요.": "When you squeeze the trigger, the lever presses the piston and the water in the cylinder is pushed out.",
-        "분무는 노즐 앞 좁은 물뿌리로 줄였어요(안개 알갱이 생략).": "The spray is reduced to the narrow spray tip in front of the nozzle (mist droplets left out).",
-        "병 속 물과 빨대는 보이는 구간만 그렸어요.": "The water in the bottle and the dip tube are drawn only over the part that is visible.",
-        "분사되는 물기둥 길이는 노즐을 가늘게 그린 모형 값이에요.": "The length of the sprayed water column is a model value from drawing the nozzle thin.",
-        "분사": "Spraying",
-        "복귀(흡입)": "Return (suction)",
         "평상": "Idle",
         "멈춤": "Stopped",
-        "피스톤이 내려갈 때 나가는 구슬이, 올라갈 때 들어가는 구슬이 열려요.": "As the piston goes down, the outlet ball opens; as it rises, the inlet ball opens.",
-        "구슬 둘이 한쪽으로만 열리는 문이라 물은 병 → 실린더 → 노즐 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes only one way: bottle → cylinder → nozzle."
+        "구슬 둘이 한쪽으로만 열리는 문이라 물은 병 → 실린더 → 노즐 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes only one way: bottle → cylinder → nozzle.",
+        "보라색 화살표 = 손가락이 미는 힘. 쥔 채로 멈추면 물도 멈춰요.": "Purple arrow = the force of your finger. Hold it squeezed and the water stops too.",
+        "실물보다 크고 느리게 그렸어요. 밸브의 모양과 공기 구멍의 자리는 제품마다 달라요.": "Drawn larger and slower than the real thing. The shape of the valves and the position of the air vent differ between products.",
+        "되돌아오는 중": "Returning",
+        "손을 놓으면 용수철이 피스톤을 되밀어 실린더 속이 넓어져요. 그러면 바깥 공기가 병 속 물을 빨대 관으로 밀어 올려요.": "Let go and the spring pushes the piston back, making the space in the cylinder bigger. Then the outside air pushes the water in the bottle up into the dip tube.",
+        "파란 점 = 물, 초록 점과 화살표 = 바깥 공기, 보라색 화살표 = 손가락이 미는 힘.": "Blue dots = water, green dots and arrow = outside air, purple arrow = the force of your finger.",
+        "속을 보이려고 병과 머리의 앞쪽 반을 잘라 냈어요. 물이 줄어드는 높이는 그리지 않았어요.": "The front half of the bottle and head is cut away to show the inside. The falling water level is not drawn."
       }
     },
     "162": {
@@ -14614,7 +14630,7 @@
         "title": "Cable tie",
         "where": "Bundling wires and cables",
         "principle": "The strap's slanted teeth catch on the tongue inside the head and pass only toward the tightening side, so the loop shrinks by as much as you pull and grips the bundle.",
-        "easy": "Pull the tail and the strap passes through the head. The strap's slanted teeth then slide over a small tongue. Pulled the other way, the tongue's flat face blocks the teeth, so it does not come loose. Press the release lever and the tongue steps aside, so it can be undone backward too.",
+        "easy": "Pull the tail and the strap passes through the head. The slanted teeth on the strap push past a small tongue. Pull the other way and the flat face of the tongue blocks the teeth, so it does not come loose. Flip the release lever and the tongue moves aside, so it can be undone backward.",
         "aka": "Cable bundle tie, zip tie",
         "why": "Tying wires with string makes tying and untying hard every time. With a catch that passes only one way, just pulling pulls it tight. The tooth's slanted face slides while going in, and its flat face catches, so it holds all the time.",
         "parts": [
@@ -14626,12 +14642,12 @@
         ],
         "ask": [
           {
-            "q": "Why can't you undo a cable tie that has been tightened once?",
-            "a": "The tongue's flat face catches on the tooth's flat face, so it cannot pass backward. You have to cut it off or press the release lever."
+            "q": "Why can't you undo a cable tie once it is tightened?",
+            "a": "The flat face of the tongue catches on the flat face of a tooth, so it cannot pass backward. You have to cut it off or flip the release lever."
           },
           {
-            "q": "What if the teeth were rounded like a crescent moon?",
-            "a": "There would be no face to catch on, so it would slide over even when pulled backward. The tooth's flat face is the heart of the lock."
+            "q": "What if the teeth were rounded half-moons?",
+            "a": "With no face to catch on, pulling backward would just push past the tongue. The flat face of the teeth is the key to the lock."
           }
         ]
       },
@@ -14639,9 +14655,9 @@
         "겉모습": "Outside",
         "꼬리를 당기면 띠가 머리를 지나며 루프가 줄어들어요.": "Pull the tail and the strap passes through the head, and the loop shrinks.",
         "머리 속": "Inside the head",
-        "띠의 이가 혀를 쓸려 넘어가고, 거꾸로는 곧은 면이 막아요.": "The strap's teeth slide over the tongue; backward, the flat face blocks them.",
         "잠김": "Locked",
-        "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type)."
+        "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type).",
+        "띠의 이가 혀를 밀며 넘어가고, 거꾸로는 곧은 면이 막아요.": "The strap teeth push past the tongue, and in reverse the flat face blocks them."
       },
       "controls": {
         "조이기": "Tighten",
@@ -14670,8 +14686,6 @@
         "잇수": "teeth",
         "조이는 중": "Tightening",
         "꼬리를 당기면 띠의 이가 혀를 쓸려 넘어가 루프가 줄어들어요.": "Pull the tail and the strap's teeth slide over the tongue, and the loop shrinks.",
-        "루프 줄어든 크기와 이 수는 보기 쉽게 과장했어요. 혀는 옆모습이라 꼬리보다 한 장 앞에 떼어 그렸어요.": "How much the loop shrinks and the number of teeth are exaggerated for easy viewing. The tongue is a side view, so it is drawn one layer in front of the tail.",
-        "묶음은 느슨해도 띠 안에 삼각형으로 붙어 있어요(반복 자세 단순화).": "Even when loose, the bundle stays inside the strap as a triangle (repeated pose simplified).",
         "재사용형(해제 레버)을 골랐어요 — 일회용은 레버가 없어요.": "The reusable type (with a release lever) is chosen — disposable ones have no lever.",
         "잡힘": "Caught",
         "풀리는 중": "Loosening",
@@ -14679,7 +14693,9 @@
         "풀리는 중(레버)": "Loosening (lever)",
         "멈춤": "Stopped",
         "거꾸로 당기면 혀의 곧은 면이 이를 막아 풀리지 않아요.": "Pulled backward, the tongue's flat face blocks the teeth, so it does not come loose.",
-        "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type)."
+        "해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).": "Lift the release lever and the tongue steps aside, so it can also be undone backward (reusable type).",
+        "루프가 줄어드는 크기와 이의 크기는 보기 쉽게 과장했어요. 속을 볼 때는 머리의 앞쪽 반을 잘라 냈어요.": "The amount the loop shrinks and the size of the teeth are exaggerated to be easy to see. The front half of the head is cut away to show the inside.",
+        "보라 화살표는 손이 미는 힘이에요. 조일 때는 꼬리를 당기고, 풀 때는 레버를 젖히고 꼬리를 도로 밀어 넣어요.": "The purple arrow is the force of your hand. To tighten, pull the tail; to release, flip the lever and push the tail back in."
       }
     },
     "163": {
@@ -14699,12 +14715,12 @@
         ],
         "ask": [
           {
-            "q": "What happens if you replace the fins with one thick plate?",
-            "a": "The surface area shrinks, so the cooling weakens. Stack many thin plates and the air between them carries a lot of heat away."
+            "q": "What if the many fins were replaced with one thick plate?",
+            "a": "The surface area would shrink and cooling would weaken. With many thin plates stacked, the air between them carries away a lot of heat."
           },
           {
-            "q": "If the fan stops, what gets hot first?",
-            "a": "The fins and the pipe get hot first, then the heat travels back to the chip and the chip gets even hotter."
+            "q": "What happens if the fan stops?",
+            "a": "With no wind to carry heat off the fins, heat builds up in the fins and pipe. The chip gets hotter and hotter too, and the computer may slow itself down."
           }
         ]
       },
@@ -14728,21 +14744,22 @@
       },
       "notes": {
         "팬": "Fan",
-        "열 점": "Heat dots",
         "날개": "Fin count",
-        "단계": "Step"
+        "칩": "Chip"
       },
       "phrases": {
-        "3.00 회전/초": "3.00 rev/s",
-        "0.25 칸/초": "0.25 cells/s",
-        "7장": "7 fins",
-        "냉각 중": "Cooling",
         "칩의 열이 파이프를 따라 날개 쪽으로 옮겨가요.": "The chip's heat travels along the pipe toward the fins.",
-        "팬을 정면을 보는 날개로 그렸어요(실물은 옆으로 누운 송풍기).": "The fan is drawn with its blades facing you (a real one is a blower lying on its side).",
         "관 안의 증발·응축은 생략하고 관 위를 이동하는 점으로 줄였어요.": "The evaporation and condensation inside the pipe are left out and reduced to dots moving along the pipe.",
-        "노트북은 밑판 한 장만 그렸어요.": "The laptop is drawn as a single bottom plate.",
         "여러 장의 날개가 열을 식히는 면적을 넓혀요.": "The many fins widen the area that cools the heat.",
-        "팬 바람이 날개 사이를 지나며 열을 옆으로 내보내요.": "The fan's breeze passes between the fins and carries the heat away sideways."
+        "팬 바람이 날개 사이를 지나며 열을 옆으로 내보내요.": "The fan's breeze passes between the fins and carries the heat away sideways.",
+        "쉬고 있어요": "Resting",
+        "천천히 돌아요": "Spinning slowly",
+        "23장": "23",
+        "파란 점은 팬이 위아래 구멍으로 받은 공기, 주황 점은 열을 받은 공기, 빨간 점은 열이에요.": "Blue dots are air the fan draws in through the top and bottom openings, orange dots are air that has picked up heat, and red dots are heat.",
+        "칩이 일하면 열이 생기고 팬이 빨라져요. 쉬면 팬이 다시 느려져요.": "When the chip works, heat is made and the fan speeds up. When it rests, the fan slows down again.",
+        "팬은 실제보다 훨씬 느리게 돌려요. 속 보기에서는 팬 윗덮개와 구리 판 앞쪽을 떼었어요.": "The fan turns much slower than a real one. In the inside view, the fan's top cover and the front of the copper plate are removed.",
+        "일하며 뜨거워져요": "Working and heating up",
+        "빠르게 돌아요": "Spinning fast"
       }
     },
     "164": {

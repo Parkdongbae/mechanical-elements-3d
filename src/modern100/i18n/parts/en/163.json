@@ -16,14 +16,15 @@
     "why": "The inside of a thin laptop is cramped, so a big fan cannot fit. Gather the heat to one side with a heat pipe and widen the cooling area with many fins, and even a thin body can shed its heat.",
     "ask": [
       {
-        "q": "What happens if you replace the fins with one thick plate?",
-        "a": "The surface area shrinks, so the cooling weakens. Stack many thin plates and the air between them carries a lot of heat away."
+        "q": "What if the many fins were replaced with one thick plate?",
+        "a": "The surface area would shrink and cooling would weaken. With many thin plates stacked, the air between them carries away a lot of heat."
       },
       {
-        "q": "If the fan stops, what gets hot first?",
-        "a": "The fins and the pipe get hot first, then the heat travels back to the chip and the chip gets even hotter."
+        "q": "What happens if the fan stops?",
+        "a": "With no wind to carry heat off the fins, heat builds up in the fins and pipe. The chip gets hotter and hotter too, and the computer may slow itself down."
       }
-    ]
+    ],
+    "motion": "When the chip works, heat travels along the heat pipe to the fins, and the fan speeds up to blow air between them. When the chip rests, the heat drains away and the fan slows down."
   },
   "stages": {
     "겉모습": "Outside",
@@ -45,20 +46,21 @@
   },
   "notes": {
     "팬": "Fan",
-    "열 점": "Heat dots",
     "날개": "Fin count",
-    "단계": "Step"
+    "칩": "Chip"
   },
   "phrases": {
-    "3.00 회전/초": "3.00 rev/s",
-    "0.25 칸/초": "0.25 cells/s",
-    "7장": "7 fins",
-    "냉각 중": "Cooling",
     "칩의 열이 파이프를 따라 날개 쪽으로 옮겨가요.": "The chip's heat travels along the pipe toward the fins.",
-    "팬을 정면을 보는 날개로 그렸어요(실물은 옆으로 누운 송풍기).": "The fan is drawn with its blades facing you (a real one is a blower lying on its side).",
     "관 안의 증발·응축은 생략하고 관 위를 이동하는 점으로 줄였어요.": "The evaporation and condensation inside the pipe are left out and reduced to dots moving along the pipe.",
-    "노트북은 밑판 한 장만 그렸어요.": "The laptop is drawn as a single bottom plate.",
     "여러 장의 날개가 열을 식히는 면적을 넓혀요.": "The many fins widen the area that cools the heat.",
-    "팬 바람이 날개 사이를 지나며 열을 옆으로 내보내요.": "The fan's breeze passes between the fins and carries the heat away sideways."
+    "팬 바람이 날개 사이를 지나며 열을 옆으로 내보내요.": "The fan's breeze passes between the fins and carries the heat away sideways.",
+    "쉬고 있어요": "Resting",
+    "천천히 돌아요": "Spinning slowly",
+    "23장": "23",
+    "파란 점은 팬이 위아래 구멍으로 받은 공기, 주황 점은 열을 받은 공기, 빨간 점은 열이에요.": "Blue dots are air the fan draws in through the top and bottom openings, orange dots are air that has picked up heat, and red dots are heat.",
+    "칩이 일하면 열이 생기고 팬이 빨라져요. 쉬면 팬이 다시 느려져요.": "When the chip works, heat is made and the fan speeds up. When it rests, the fan slows down again.",
+    "팬은 실제보다 훨씬 느리게 돌려요. 속 보기에서는 팬 윗덮개와 구리 판 앞쪽을 떼었어요.": "The fan turns much slower than a real one. In the inside view, the fan's top cover and the front of the copper plate are removed.",
+    "일하며 뜨거워져요": "Working and heating up",
+    "빠르게 돌아요": "Spinning fast"
   }
 }

@@ -1,19 +1,22 @@
-// 162 케이블 타이 — 꼬리를 당기면 띠가 머리 슬롯을 지나 루프가 줄어들고, 이가 혀에 걸려 한쪽으로만 지나간다.
-// 띠의 이는 머리 속 혀와 맞물린 것으로, 옆모습이라 혀·레버를 꼬리보다 한 장 앞(z 0.075~)에 떼어 그렸다. 풀림은 해제 레버가 열릴 때만(재사용형).
-// 설계표 docs/modern100-sheets/162.md · 식 kit/k162.ts. 머리는 잡는 손 대신 기둥에 고정. 소리 없음.
+// 162 케이블 타이 — 톱니가 난 띠가 전선 다발을 감고 네모 머리를 지난다. 머리 속의 휘는 혀가 톱니를 타 넘고 반대로는 걸린다.
+// 혀에 붙은 해제 레버를 바깥으로 젖혀 들면 혀가 비켜 풀린다(재사용형). 속 보기 단계는 머리의 앞쪽 반을 잘라 낸다.
+// 설계표 docs/modern100-sheets/162.md 「업그레이드 결과」 · 식 kit/k162.ts. 소리 없음.
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
-import { displayStand, leaderTo, setMM, tag } from '../../mm507/kit';
-import { glow, paint } from '../../models/materials';
-import { circlePath, circlePts, extrude, merge, mesh, shapeFrom } from '../../models/parts/geom';
-import { boxGeo, cylGeo, named } from '../kit/k001b';
+import { floorStand, leaderTo, setMM, tag } from '../../mm507/kit';
+import { copper, glow, paint, plastic } from '../../models/materials';
+import { extrude, lathe, merge, mesh, rodProfile, shapeFrom, sweep, type V2 } from '../../models/parts/geom';
+import { named } from '../kit/k001b';
 import type { ModernModel } from '../types';
 import * as K from '../kit/k162';
 
 const v3 = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
+const PURPLE = 0x7a4fd0;
+const HW = 0.18; // 머리 반 두께(전선 방향)
+const HI = 0.128; // 머리 속 반 너비(띠가 지나가는 곳)
 
-/** 지시선 끝의 보이지 않는 작은 삼각형(d107 과 같은 방법) */
-function addTip(name: string, parent: THREE.Object3D, x: number, y: number, z: number): THREE.Mesh {
+/** 지시선 끝의 보이지 않는 작은 삼각형 */
+function addTip(name: string, parent: THREE.Object3D, x = 0, y = 0, z = 0): THREE.Mesh {
   const t = named(
     new THREE.Mesh(
       new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0.002, 0, 0, 0, 0.002, 0], 3)),
@@ -26,172 +29,333 @@ function addTip(name: string, parent: THREE.Object3D, x: number, y: number, z: n
   return t;
 }
 
-/** 힘 화살표(d151 과 같은 모양) — dir 1 이면 위로, −1 이면 아래로 */
-function makeArrow(name: string, color: number, dir: 1 | -1): THREE.Group {
-  const grp = new THREE.Group();
-  grp.name = name;
+/** +y 를 향하는 힘 화살표(깊이 검사를 끄고 나중에 그린다) */
+function makeArrow(name: string, color: number, len: number): THREE.Group {
+  const grp = named(new THREE.Group(), name);
   const m = glow(color, 0.9);
   m.depthTest = false;
   m.depthWrite = false;
-  const shaft = named(mesh(new THREE.CylinderGeometry(0.013, 0.013, 1, 10), m), `${name}Shaft`);
-  const head = named(mesh(new THREE.ConeGeometry(0.036, 1, 12), m), `${name}Head`);
-  if (dir < 0) head.geometry.rotateX(Math.PI);
-  for (const me of [shaft, head]) {
-    me.castShadow = false;
-    me.receiveShadow = false;
-    me.renderOrder = 8;
-    grp.add(me);
-  }
+  const h = Math.min(0.09, len * 0.5);
+  const shaft = named(mesh(new THREE.CylinderGeometry(0.018, 0.018, len - h, 16).translate(0, (len - h) / 2, 0), m), `${name}Shaft`);
+  const head = named(mesh(new THREE.ConeGeometry(h * 0.6, h, 20).translate(0, len - h / 2, 0), m), `${name}Head`);
+  grp.add(shaft, head);
   grp.traverse((o) => {
+    o.castShadow = false;
+    o.receiveShadow = false;
+    o.renderOrder = 8;
     o.layers.set(1);
     o.userData.noAO = true;
   });
   setMM(grp, { kind: 'arrow' });
   return grp;
 }
-function setArrow(grp: THREE.Group, len: number, dir: 1 | -1): void {
-  const h = Math.min(0.07, Math.max(0.02, 0.5 * len));
-  const s = Math.max(0.001, len - h);
-  const shaft = grp.children[0] as THREE.Mesh;
-  const head = grp.children[1] as THREE.Mesh;
-  shaft.scale.set(1, s, 1);
-  shaft.position.y = dir * (s / 2);
-  head.scale.set(1, h, 1);
-  head.position.y = dir * (s + h / 2);
+
+/** 둥근 사각형의 점(겹친 점 없이) */
+function rrect(x0: number, y0: number, x1: number, y1: number, r: number): V2[] {
+  const pts: V2[] = [];
+  const corners: [number, number, number][] = [
+    [x1 - r, y0 + r, -90],
+    [x1 - r, y1 - r, 0],
+    [x0 + r, y1 - r, 90],
+    [x0 + r, y0 + r, 180]
+  ];
+  for (const [cx, cy, a0] of corners) {
+    for (let i = 0; i <= 8; i++) {
+      const a = (a0 + (90 * i) / 8) * K.DEG;
+      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+  }
+  return pts;
 }
 
-/** 꼬리 실루엣 — 왼쪽 모서리 곧음, 오른쪽 모서리에 이(피치 0.018, 골 x −0.038, 끝 x −0.032 → 돌기 0.006), 길이 0.26 (y 0 → −0.26) */
-function tailShape(): THREE.Shape {
-  const pts: [number, number][] = [[-0.062, 0], [-0.038, 0]];
-  const n = Math.floor(0.26 / K.PITCH);
-  for (let k = 0; k < n; k++) {
-    const y = -(k * K.PITCH);
-    pts.push([-0.032, y - 0.006], [-0.038, y - K.PITCH]);
+/** XY 모양을 z0 ~ z1 두께로 */
+function slab(pts: V2[], z0: number, z1: number, c = 0.006): THREE.BufferGeometry {
+  return extrude(shapeFrom(pts), z1 - z0, c, 8, 2).translate(0, 0, (z0 + z1) / 2);
+}
+
+/** 띠: 모따기한 네모 단면을 길을 따라 밀어낸 것. 정점 버퍼를 고쳐 써서 모양이 바뀐다 */
+function makeBand(material: THREE.Material): { mesh: THREE.Mesh; set: (path: (s: number) => [number, number, number, number]) => void } {
+  const a = K.BAND_T / 2;
+  const b = K.BAND_W / 2;
+  const c = 0.012;
+  const prof: V2[] = [
+    [a, -b + c],
+    [a, b - c],
+    [a - c, b],
+    [-a + c, b],
+    [-a, b - c],
+    [-a, -b + c],
+    [-a + c, -b],
+    [a - c, -b]
+  ];
+  const NS = 300;
+  const NP = prof.length;
+  const verts = NS * NP * 2 + NP + 1;
+  const pos = new Float32Array(verts * 3);
+  const idx: number[] = [];
+  for (let e = 0; e < NP; e++) {
+    for (let k = 0; k < NS - 1; k++) {
+      const v0 = (e * NS + k) * 2;
+      const v1 = v0 + 2;
+      idx.push(v0, v1 + 1, v1, v0, v0 + 1, v1 + 1);
+    }
   }
-  pts.push([-0.062, -0.26]);
-  return shapeFrom(pts);
+  const capBase = NS * NP * 2;
+  for (let m = 0; m < NP; m++) idx.push(capBase + NP, capBase + m, capBase + ((m + 1) % NP));
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setIndex(idx);
+  const msh = named(mesh(geo, material), 'bandStrap');
+  msh.frustumCulled = false;
+  const put = (i: number, x: number, y: number, z: number): void => {
+    pos[i * 3] = x;
+    pos[i * 3 + 1] = y;
+    pos[i * 3 + 2] = z;
+  };
+  const set = (path: (s: number) => [number, number, number, number]): void => {
+    for (let k = 0; k < NS; k++) {
+      const s = (K.TOTAL * k) / (NS - 1);
+      const [px, py, tx, ty] = path(s);
+      const tail = K.clamp((K.TOTAL - s) / 0.16, 0, 1); // 끝은 뾰족하게
+      const kn = 0.55 + 0.45 * tail;
+      const kb = 0.4 + 0.6 * tail;
+      for (let m = 0; m < NP; m++) {
+        const [n, z] = prof[m]!;
+        const x = px - ty * n * kn;
+        const y = py + tx * n * kn;
+        const [n2, z2] = prof[(m + 1) % NP]!;
+        put((m * NS + k) * 2, x, y, z * kb);
+        put((m * NS + k) * 2 + 1, px - ty * n2 * kn, py + tx * n2 * kn, z2 * kb);
+        if (k === NS - 1) put(capBase + m, x, y, z * kb);
+      }
+      if (k === NS - 1) put(capBase + NP, px, py, 0);
+    }
+    (geo.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true;
+    geo.computeVertexNormals();
+    geo.computeBoundingSphere();
+    geo.computeBoundingBox();
+  };
+  return { mesh: msh, set };
+}
+
+/** 전선 한 가닥(곧게 만든 뒤 droopGeo 로 끝을 바닥에 내려앉힌다): 껍질 + 양 끝에 드러난 구리선 */
+function cableGeos(): { jacket: THREE.BufferGeometry; wires: THREE.BufferGeometry } {
+  const Z = K.CABLE_Z;
+  const pts: THREE.Vector3[] = [];
+  const ns: THREE.Vector3[] = [];
+  const bs: THREE.Vector3[] = [];
+  for (let i = 0; i <= 48; i++) {
+    pts.push(v3(0, 0, -Z + (2 * Z * i) / 48));
+    ns.push(v3(1, 0, 0));
+    bs.push(v3(0, 1, 0));
+  }
+  const circle: V2[] = [];
+  for (let i = 0; i < 40; i++) {
+    const a = (i / 40) * Math.PI * 2;
+    circle.push([K.CABLE_R * Math.cos(a), K.CABLE_R * Math.sin(a)]);
+  }
+  const jacket = sweep(pts, ns, bs, circle, false, true);
+  const wires: THREE.BufferGeometry[] = [];
+  for (const end of [0, 48]) {
+    const sg = end === 0 ? -1 : 1;
+    const dir = (end === 0 ? pts[0]!.clone().sub(pts[1]!) : pts[48]!.clone().sub(pts[47]!)).normalize();
+    for (let k = 0; k < 7; k++) {
+      const a = ((k - 1) / 6) * Math.PI * 2 + sg;
+      const rr = k === 0 ? 0 : 0.062;
+      const g = lathe(rodProfile(0.029, 0, k === 0 ? 0.11 : 0.09, 0, 0.008), 16);
+      g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(v3(0, 1, 0), dir));
+      g.translate(pts[end]!.x + rr * Math.cos(a), pts[end]!.y + rr * Math.sin(a), pts[end]!.z - sg * 0.005);
+      wires.push(g);
+    }
+  }
+  return { jacket, wires: merge(wires) };
+}
+
+/** 자리 z 에 따라 정점을 drop 만큼 내린다(띠에서 멀어질수록 바닥에 눕는다) */
+function droopGeo(geo: THREE.BufferGeometry): (drop: number) => void {
+  const attr = geo.getAttribute('position') as THREE.BufferAttribute;
+  const base = Float32Array.from(attr.array as Float32Array);
+  const w = new Float32Array(attr.count);
+  for (let i = 0; i < attr.count; i++) w[i] = K.droop(base[i * 3 + 2]!);
+  return (drop: number): void => {
+    for (let i = 0; i < attr.count; i++) attr.setY(i, base[i * 3 + 1]! - drop * w[i]!);
+    attr.needsUpdate = true;
+    geo.computeBoundingBox(); // 기울기가 완만해 법선은 처음 것을 그대로 쓴다
+    geo.computeBoundingSphere();
+  };
 }
 
 export default function buildD162(): ModernModel {
   const g = new THREE.Group();
-  g.add(displayStand());
+  g.add(floorStand(2.6, 2.0));
 
   // ───────────── 재질 ─────────────
-  const matDark = paint(0x4a5560, { roughness: 0.55, metalness: 0.1 });
-  const matBand = paint(0xd9d9d9, { roughness: 0.4, metalness: 0 });
-  const matCable = paint(0x6b5b45, { roughness: 0.5, metalness: 0 });
-  const matPawl = paint(0xd8a24a, { roughness: 0.4, metalness: 0.1 });
-  const matLever = paint(0xd8362f, { roughness: 0.4, metalness: 0.1 });
+  const matBand = plastic(0x2f3947, { roughness: 0.32 });
+  const matTooth = plastic(0x4b5769, { roughness: 0.34 });
+  const matHead = plastic(0x3c4656, { roughness: 0.36 });
+  const matInner = plastic(0x79838f, { roughness: 0.6 });
+  const matCut = paint(0xf2c79b, { roughness: 0.75, metalness: 0 });
+  const matPawl = paint(0xf08c1e, { roughness: 0.35, metalness: 0.1 });
+  const matCopper = copper();
 
-  // ───────────── 머리(한 덩이: 두 벽 + 슬롯 탭 + 앞돌출판 + 축받침 다리) · 기둥(고정) ─────────────
-  const headGeo = merge([
-    boxGeo(-0.145, -0.095, 0.44, 0.58, -0.05, 0.05),
-    boxGeo(-0.005, 0.045, 0.44, 0.58, -0.05, 0.05),
-    boxGeo(-0.14, -0.06, 0.5, 0.58, 0.05, 0.075),
-    boxGeo(-0.06, -0.03, 0.53, 0.58, 0.05, 0.075), // 축받침 다리 — 혀·레버 축을 머리에 붙임
-    boxGeo(-0.03, -0.005, 0.447, 0.53, -0.02, 0.02) // 탭: 아래 0.447 — 느슨 루프 윗점 0.446에 닿지 않게
-  ]);
-  const head = named(mesh(headGeo, matDark), 'head');
-  const pillar = named(mesh(boxGeo(-0.165, -0.145, 0.18, 0.44, -0.08, -0.03), matDark), 'pillar');
-  g.add(head, pillar);
+  // ───────────── 머리(고리와 함께 오르내린다) ─────────────
+  const headG = named(new THREE.Group(), 'head');
+  g.add(headG);
+  const outline = rrect(K.HEAD_X0, 0, K.HEAD_X1, K.HEAD_H, 0.035);
+  const leftPiece: V2[] = [
+    [K.HEAD_X0, 0],
+    [-0.059, 0],
+    [-0.059, 0.043],
+    [-0.166, 0.043],
+    [-0.172, 0.1],
+    [K.HEAD_X0, 0.1]
+  ];
+  const rightPiece = rrect(0.029, 0, K.HEAD_X1, K.HEAD_H, 0.02);
+  headG.add(named(mesh(merge([slab(leftPiece, -HI, 0), slab(rightPiece, -HI, 0)]), matHead), 'headBack'));
+  headG.add(named(mesh(slab(outline, -HW, -HI, 0.01), matHead), 'headWallBack'));
+  // 뒷벽 안쪽 면(속을 볼 때 띠·혀가 또렷하게 보이도록 옅게)
+  const inner = named(mesh(new THREE.ShapeGeometry(shapeFrom(rrect(-0.17, 0.035, 0.035, 0.3, 0.012))), matInner), 'headInner');
+  inner.position.z = -HI + 0.001;
+  headG.add(inner);
+  const frontG = named(new THREE.Group(), 'headFront');
+  frontG.add(named(mesh(merge([slab(leftPiece, 0, HI), slab(rightPiece, 0, HI)]), matHead), 'headSides'));
+  frontG.add(named(mesh(slab(outline, HI, HW, 0.01), matHead), 'headWallFront'));
+  // 앞벽의 도드라진 테(실물 머리의 턱)
+  const rim = shapeFrom(rrect(K.HEAD_X0 + 0.018, 0.018, K.HEAD_X1 - 0.018, K.HEAD_H - 0.018, 0.025));
+  rim.holes.push(shapeFrom(rrect(K.HEAD_X0 + 0.042, 0.042, K.HEAD_X1 - 0.042, K.HEAD_H - 0.042, 0.015)));
+  frontG.add(named(mesh(extrude(rim, 0.016, 0.005, 8, 2).translate(0, 0, HW + 0.005), matHead), 'headRim'));
+  headG.add(frontG);
+  const cutG = named(new THREE.Group(), 'headCut');
+  cutG.add(named(mesh(new THREE.ShapeGeometry([shapeFrom(leftPiece), shapeFrom(rightPiece)]), matCut), 'headCutFace'));
+  cutG.children[0]!.position.z = 0.0015;
+  headG.add(cutG);
+  setMM(headG, { kind: 'block' });
 
-  // ───────────── 띠 묶음(bandG — 루프 + 꼬리 한 몸) ─────────────
+  // ───────────── 혀 + 해제 레버(한 몸, 머리에 붙은 뿌리가 휜다) ─────────────
+  const pawlG = named(new THREE.Group(), 'pawlG');
+  pawlG.position.set(K.HINGE[0], K.HINGE[1], 0);
+  headG.add(pawlG);
+  // 끝은 납작한 윗면 — 톱니의 곧은 면과 마주 댄다
+  const tongue: V2[] = [
+    [-0.02, -0.008],
+    [0.006, -0.006],
+    K.TIP,
+    [0.068, K.TIP[1]],
+    [-0.022, 0.035]
+  ];
+  // 뿌리의 휘는 목은 머리 양쪽 벽에 한 몸으로 붙어 있다
+  const hinge = new THREE.CylinderGeometry(0.02, 0.02, 2 * HI + 0.006, 24).rotateX(Math.PI / 2);
+  const pawl = named(mesh(merge([slab(tongue, -0.092, 0.092, 0.004), hinge]), matPawl), 'pawl');
+  const lever: V2[] = [
+    [-0.022, 0.0],
+    [0.006, 0.012],
+    [-0.006, 0.34],
+    [-0.012, 0.36],
+    [-0.034, 0.36],
+    [-0.03, 0.02]
+  ];
+  const ribs: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < 3; i++) ribs.push(slab(rrect(-0.052, 0.292 + i * 0.026, -0.022, 0.307 + i * 0.026, 0.006), -0.088, 0.088, 0.003));
+  const releaseLever = named(mesh(merge([slab(lever, -0.086, 0.086, 0.004), ...ribs]), matPawl), 'releaseLever');
+  pawlG.add(pawl, releaseLever);
+  setMM(pawlG, { kind: 'lever' });
+
+  // ───────────── 띠(고리 + 꼬리 한 줄) + 톱니 ─────────────
   const bandG = named(new THREE.Group(), 'bandG');
-  const ringSh = shapeFrom(circlePts(K.LOOP_R0, 64));
-  ringSh.holes.push(circlePath(0, 0, K.LOOP_R0 - K.BAND_T));
-  const bandLoop = named(mesh(extrude(ringSh, 0.04), matBand), 'bandLoop');
-  bandLoop.position.set(K.LC[0], K.LC[1], 0);
-  const bandTail = named(mesh(extrude(tailShape(), 0.04), matBand), 'bandTail');
-  bandG.add(bandLoop, bandTail);
-  setMM(bandG, { kind: 'block' });
   g.add(bandG);
+  const band = makeBand(matBand);
+  bandG.add(band.mesh);
+  // 톱니: x = 띠를 따라(0 = 곧은 아랫면), y = 띠 안쪽으로
+  const toothPts: V2[] = [
+    [0, -0.004],
+    [0, K.TOOTH_H - 0.003],
+    [0.003, K.TOOTH_H],
+    [0.012, K.TOOTH_H],
+    [K.PITCH - 0.006, 0],
+    [K.PITCH - 0.006, -0.004]
+  ];
+  const toothGeo = slab(toothPts, -0.082, 0.082, 0.002);
+  // 혀끝 높이에서 늘 곧은 아랫면이 혀를 막도록 톱니의 자리를 맞춘다
+  const phase = K.mod(K.L0 + K.TIP_Y + 0.003, K.PITCH);
+  const sList: number[] = [];
+  for (let s = phase; s < K.TOTAL - 0.17; s += K.PITCH) if (s > 0.16) sList.push(s);
+  const teeth = named(new THREE.InstancedMesh(toothGeo, matTooth, sList.length), 'teeth');
+  teeth.castShadow = true;
+  teeth.receiveShadow = true;
+  teeth.frustumCulled = false;
+  bandG.add(teeth);
+  setMM(bandG, { kind: 'block' });
 
-  // ───────────── 묶음(가닥 3 — 띠 안면에 내접) ─────────────
+  // ───────────── 전선 다발 ─────────────
   const bundleG = named(new THREE.Group(), 'bundleG');
-  const cables: THREE.Mesh[] = [];
-  for (let k = 0; k < 3; k++) {
-    const c = named(mesh(cylGeo('z', K.CABLE_R, -0.145, 0.145, 0, 0), matCable), `cable${k}`);
+  g.add(bundleG);
+  const jackets = [0xa9bccb, 0xd9c7a3, 0xa7bfa8];
+  const cables: THREE.Group[] = [];
+  const droops: ((drop: number) => void)[] = [];
+  jackets.forEach((color, k) => {
+    const c = named(new THREE.Group(), `cableG${k}`);
+    const geo = cableGeos();
+    c.add(named(mesh(geo.jacket, plastic(color, { roughness: 0.45 })), `cable${k}`));
+    c.add(named(mesh(geo.wires, matCopper), `cableCore${k}`));
+    droops.push(droopGeo(geo.jacket), droopGeo(geo.wires));
     bundleG.add(c);
     cables.push(c);
-  }
+  });
   setMM(bundleG, { kind: 'block' });
-  g.add(bundleG);
 
-  // ───────────── 혀(앞돌출판 축 두레) ─────────────
-  const pawlG = named(new THREE.Group(), 'pawlG');
-  pawlG.position.set(-0.03, 0.55, 0.075);
-  const pawlGeo = merge([boxGeo(-0.02, 0, -0.09, 0, 0, 0.02), cylGeo('z', 0.006, 0, 0.025, 0, 0)]);
-  const pawl = named(mesh(pawlGeo, matPawl), 'pawl');
-  pawlG.add(pawl);
-  setMM(pawlG, { kind: 'lever' });
-  g.add(pawlG);
-
-  // ───────────── 해제 레버(혀 앞 축 두레) ─────────────
-  const leverG = named(new THREE.Group(), 'leverG');
-  leverG.position.set(-0.03, 0.565, 0.095);
-  const leverGeo = merge([boxGeo(-0.012, 0, -0.085, 0, 0.005, 0.025), cylGeo('z', 0.006, -0.02, 0.025, 0, 0)]);
-  const releaseLever = named(mesh(leverGeo, matLever), 'releaseLever');
-  leverG.add(releaseLever);
-  setMM(leverG, { kind: 'lever' });
-  g.add(leverG);
-
-  // ───────────── 흐름 화살표 ─────────────
-  const pullArrow = makeArrow('pullArrow', 0x2f7fd8, 1); // 조임(위로)
-  pullArrow.position.set(0.02, 0.6, 0.3);
-  pullArrow.visible = false;
+  // ───────────── 힘 화살표 ─────────────
+  const pullArrow = makeArrow('pullArrow', PURPLE, 0.26); // 손이 꼬리를 당기는 힘
   g.add(pullArrow);
-  const clickArrow = makeArrow('clickArrow', 0xe08a2f, -1); // 걸림(혀 위, 아래로)
-  clickArrow.position.set(0.06, 0.58, 0.3);
-  clickArrow.visible = false;
-  g.add(clickArrow);
+  const clickArrow = makeArrow('clickArrow', 0xe0392e, 0.12); // 혀가 톱니 사이로 튕겨 드는 순간
+  clickArrow.rotation.z = Math.PI;
+  headG.add(clickArrow);
+  clickArrow.position.set(-0.07, K.TIP_Y + 0.14, 0.1);
+  const leverArrow = makeArrow('leverArrow', PURPLE, 0.17); // 손가락이 레버를 바깥으로 젖히는 힘
+  leverArrow.rotation.z = Math.PI / 2;
+  leverArrow.position.set(-0.275, 0.385, 0.05);
+  headG.add(leverArrow);
+  const pushArrow = makeArrow('pushArrow', PURPLE, 0.26); // 손이 꼬리를 도로 밀어 넣는 힘
+  g.add(pushArrow);
 
-  // ───────────── 지시선 끝 표식 ─────────────
-  const tHead = addTip('t_head', head, -0.08, 0.55, 0.05);
-  const tLoop = addTip('t_loop', bandLoop, -0.133, 0, 0);
-  const tTail = addTip('t_tail', bandTail, -0.045, -0.16, 0);
-  addTip('t_cable', cables[1]!, 0, 0, 0.145);
-  const tPawl = addTip('t_pawl', pawl, -0.01, -0.03, 0.01);
-  const tLever = addTip('t_lever', releaseLever, -0.006, -0.04, 0.01);
-  const tBundle = addTip('t_bundle', cables[0]!, 0, 0, -0.145);
+  // ───────────── 지시선 끝 ─────────────
+  const tHead = addTip('t_head', headG, 0.09, 0.22, HW + 0.008);
+  const tLoop = addTip('t_loop', g);
+  const tTail = addTip('t_tail', g);
+  const tTooth = addTip('t_tooth', g);
+  const tSlot = addTip('t_slot', headG, 0.075, 0.09, 0.004);
+  const tPawl = addTip('t_pawl', pawl, 0.04, 0.085, 0.094);
+  const tLever = addTip('t_lever', releaseLever, -0.035, 0.335, 0.09);
+  const tBundle = addTip('t_bundle', cables[0]!, 0.07, 0.158, 0.16);
 
   // ───────────── 이름표 ─────────────
   interface TagDef {
     st: number;
     text: string;
-    target: THREE.Object3D | null;
+    target: THREE.Object3D;
     k: number;
-    x: number;
-    y: number;
-    z: number;
+    /** 머리 아랫면에서 잰 높이 */
+    p: [number, number, number];
   }
   const TAGS: TagDef[] = [
-    { st: 0, text: '머리', target: tHead, k: 0.55, x: 0.34, y: 0.76, z: 0.5 },
-    { st: 0, text: '루프', target: tLoop, k: 0.55, x: -0.42, y: 0.42, z: 0.5 },
-    { st: 0, text: '꼬리', target: tTail, k: 0.55, x: 0.4, y: 0.6, z: 0.5 },
-    { st: 1, text: '이(띠)', target: tTail, k: 0.5, x: -0.2, y: 0.64, z: 0.45 },
-    { st: 1, text: '혀', target: tPawl, k: 0.5, x: 0.26, y: 0.44, z: 0.45 },
-    { st: 1, text: '슬롯', target: tHead, k: 0.5, x: -0.22, y: 0.5, z: 0.45 },
-    { st: 2, text: '혀', target: tPawl, k: 0.46, x: -0.12, y: 0.66, z: 0.12 },
-    { st: 2, text: '해제 레버', target: tLever, k: 0.46, x: 0.12, y: 0.7, z: 0.12 },
-    { st: 2, text: '묶음', target: tBundle, k: 0.46, x: -0.2, y: 0.44, z: 0.12 }
+    { st: 0, text: '머리', target: tHead, k: 0.62, p: [0.62, 0.02, 0.2] },
+    { st: 0, text: '루프', target: tLoop, k: 0.62, p: [0.82, -0.42, 0.2] },
+    { st: 0, text: '꼬리', target: tTail, k: 0.62, p: [-0.46, 0.66, 0] },
+    { st: 1, text: '이(띠)', target: tTooth, k: 0.48, p: [-0.42, 0.56, 0.1] },
+    { st: 1, text: '혀', target: tPawl, k: 0.48, p: [-0.5, 0.18, 0.2] },
+    { st: 1, text: '슬롯', target: tSlot, k: 0.48, p: [0.44, 0.1, 0.15] },
+    { st: 2, text: '혀', target: tPawl, k: 0.42, p: [-0.46, 0.08, 0.2] },
+    { st: 2, text: '해제 레버', target: tLever, k: 0.42, p: [-0.46, 0.46, 0.15] },
+    { st: 2, text: '묶음', target: tBundle, k: 0.42, p: [0.46, -0.07, 0.3] }
   ];
-  const tagRoot = new THREE.Group();
-  tagRoot.name = 'tags';
+  const tagRoot = named(new THREE.Group(), 'tags');
   g.add(tagRoot);
-  const noLeader = named(new THREE.Group(), 'noLeader162');
-  g.add(noLeader);
-  const wraps: THREE.Group[] = [];
-  for (const d of TAGS) {
-    const w = new THREE.Group();
-    w.name = `label_${d.st}_${d.text}`;
-    const sp = tag(d.text, v3(0, 0, 0));
-    const target = d.target ?? noLeader;
-    w.add(leaderTo(sp, target));
+  const wraps: THREE.Group[] = TAGS.map((d) => {
+    const w = named(new THREE.Group(), `label_${d.st}_${d.text}`);
+    w.add(leaderTo(tag(d.text, v3(0, 0, 0)), d.target));
     w.scale.set(d.k, d.k, 1);
-    w.position.set(d.x, d.y, d.z);
     tagRoot.add(w);
-    wraps.push(w);
-  }
+    return w;
+  });
 
   // ───────────── 상태와 그리기 ─────────────
   let tm = 0;
@@ -201,20 +365,68 @@ export default function buildD162(): ModernModel {
   let lastSpeed = 0;
   let lastUpd = -1e9;
   const stopped = (): boolean => lastSpeed <= 0 || performance.now() - lastUpd > 250;
-  interface Blend {
-    u: number;
-    t0: number;
-  }
-  let blend: Blend | null = null;
+  let blend: { u: number; t0: number } | null = null;
   let curU = 0;
   let curDu = 0;
+  let curRide = 0;
+  let shapeU = -1;
+  const mat4 = new THREE.Matrix4();
+  const tx3 = v3(0, 0, 0);
+  const ty3 = v3(0, 0, 0);
+  const tz3 = v3(0, 0, 1);
+
+  /** 고리 크기가 바뀌면 띠·톱니·전선·지시선 끝을 다시 놓는다 */
+  const shape = (u: number): void => {
+    if (u === shapeU) return;
+    shapeU = u;
+    const path = K.bandPath(u);
+    band.set(path);
+    for (let i = 0; i < sList.length; i++) {
+      const [px, py, dx, dy] = path(sList[i]!);
+      tx3.set(dx, dy, 0).normalize();
+      ty3.set(-tx3.y, tx3.x, 0);
+      mat4.makeBasis(tx3, ty3, tz3);
+      mat4.setPosition(px + ty3.x * (K.BAND_T / 2), py + ty3.y * (K.BAND_T / 2), 0);
+      teeth.setMatrixAt(i, mat4);
+    }
+    teeth.instanceMatrix.needsUpdate = true;
+    teeth.computeBoundingSphere();
+    teeth.computeBoundingBox();
+    const hy = K.headY(u);
+    headG.position.y = hy;
+    const centers = K.cableCenters(u);
+    cables.forEach((c, k) => c.position.set(centers[k]![0], centers[k]![1], 0));
+    const drop = centers[1]![1] - (0.182 + K.CABLE_R);
+    droops.forEach((f) => f(drop));
+    const r = K.loopR(u);
+    const a = 8 * K.DEG;
+    tLoop.position.set((r + K.BAND_T / 2) * Math.cos(a), K.loopCy(u) + (r + K.BAND_T / 2) * Math.sin(a), K.BAND_W / 2 - 0.02);
+    const back = path(K.TOTAL); // 꼬리 끝을 따라 머리 쪽으로
+    pushArrow.position.set(back[0] + back[2] * 0.3, back[1] + back[3] * 0.3, 0);
+    pushArrow.rotation.z = Math.atan2(-back[3], -back[2]) - Math.PI / 2;
+    const tail = path(K.TOTAL - 0.22);
+    tTail.position.set(tail[0], tail[1], K.BAND_W / 2);
+    // 머리 바로 위의 톱니 하나
+    const loop = K.loopLen(u);
+    const above = sList.find((s) => s > loop + K.HEAD_H + 0.05) ?? sList[sList.length - 1]!;
+    const tp = path(above + 0.006);
+    tTooth.position.set(tp[0] - tp[3] * 0.05, tp[1] + tp[2] * 0.05, 0.085);
+    // 당기는 화살표: 꼬리 끝에서 이어지는 쪽
+    const end = path(K.TOTAL);
+    pullArrow.position.set(end[0] + end[2] * 0.05, end[1] + end[3] * 0.05, 0);
+    pullArrow.rotation.z = Math.atan2(end[3], end[2]) - Math.PI / 2;
+  };
+
+  let changedAt = -1e9;
+  /** 조작을 방금 움직였는가(정지 중에는 마지막 동작을 그대로 보인다) */
+  const handOn = (): boolean => stopped() || performance.now() - changedAt < 700;
 
   const apply = (): void => {
     let u: number;
     let v: number;
     if (manual) {
       u = tightenV / 100;
-      v = curDu < -1e-4 ? 1 : 0; // 조작으로 줄일 때는 해제 레버를 연 것으로 그린다
+      v = 0;
     } else if (blend === null) {
       u = K.uAt(tm);
       v = K.vAt(tm);
@@ -229,30 +441,34 @@ export default function buildD162(): ModernModel {
         v = K.vAt(tm) * k;
       }
     }
-    curDu = u - curU;
-    curU = u;
-    const r = K.loopR(u);
-    const free = K.freeLen(u);
-    const saw = K.pawlSaw(u);
-
-    bandLoop.scale.set(r / K.LOOP_R0, r / K.LOOP_R0, 1);
-    bandTail.position.y = 0.58 + free; // 단면이 윗점(로컬 y 0)에서 아래로 0.26 늘어지므로 윗면 = 머리 윗면 + 빠진 끝
-    const centers = K.cableCenters(u);
-    for (let k = 0; k < cables.length; k++) {
-      cables[k]!.position.set(centers[k]![0], centers[k]![1], 0);
+    // 조작 중에는 값이 바뀔 때만 「조이는 중/풀리는 중」을 새로 정한다
+    if (!manual || u !== curU) {
+      curDu = u - curU;
+      if (manual) changedAt = performance.now();
     }
-    const lifting = v * K.PAWL_BACK; // 레버가 열린 만큼 혀가 비켜든다(시트 식 −14°·v)
-    pawlG.rotation.z = (curDu > 1e-4 ? saw : lifting) * K.DEG;
-    leverG.rotation.z = -K.LEV_MAX * v * K.DEG;
+    // 조작으로 줄일 때는 손가락이 해제 레버를 젖히고, 손을 떼면 0.3초 만에 제자리로 튕겨 온다
+    if (manual && curDu < -1e-4) v = stopped() ? 1 : 1 - K.smooth((performance.now() - changedAt - 700) / 300);
+    curU = u;
+    shape(u);
+    curRide = K.pawlRide(u);
+    pawlG.rotation.z = K.pawlDeg(u, v) * K.DEG;
 
-    const tightening = curDu > 1e-4;
+    const active = !manual || handOn();
+    const tightening = curDu > 1e-4 && active;
+    const c = K.mod(tm, K.T);
     pullArrow.visible = tightening;
-    if (pullArrow.visible) setArrow(pullArrow, 0.1, 1);
-    clickArrow.visible = tightening && saw > 0.75 * K.PAWL_MAX;
-    if (clickArrow.visible) setArrow(clickArrow, 0.07, -1);
+    clickArrow.visible = tightening && v < 0.01 && curRide > 4;
+    leverArrow.visible = v > 0.05 && (manual ? active : c >= 2.1 && c < 3.6);
+    pushArrow.visible = curDu < -1e-4 && active;
 
+    frontG.visible = stage === 0;
+    cutG.visible = stage !== 0;
+    inner.visible = stage !== 0;
+    const hy = headG.position.y;
     for (let i = 0; i < TAGS.length; i++) {
       wraps[i]!.visible = TAGS[i]!.st === stage;
+      const p = TAGS[i]!.p;
+      wraps[i]!.position.set(p[0], hy + p[1], p[2]);
     }
   };
 
@@ -267,13 +483,13 @@ export default function buildD162(): ModernModel {
     const u = curU;
     const c = K.mod(tm, K.T);
     const out: MovementNote[] = [];
-    out.push({ label: '루프 지름', value: `${(2 * K.loopR(u)).toFixed(3)}칸` });
-    out.push({ label: '빠진 끝', value: `${K.freeLen(u).toFixed(3)}칸` });
+    out.push({ label: '루프 지름', value: `${(2 * K.loopR(u)).toFixed(2)}칸` });
+    out.push({ label: '빠진 끝', value: `${K.freeLen(u).toFixed(2)}칸` });
     out.push({ label: '걸린 이', value: `${(K.travel(u) / K.PITCH).toFixed(1)} 잇수` });
     const phase = manual
-      ? curDu > 1e-4
+      ? curDu > 1e-4 && handOn()
         ? '조이는 중'
-        : curDu < -1e-4
+        : curDu < -1e-4 && handOn()
           ? '풀리는 중(레버)'
           : u > 0.98
             ? '잡힘'
@@ -294,18 +510,19 @@ export default function buildD162(): ModernModel {
       '해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).'
     ];
     out.push({ label: '원리', value: principle[stage]! });
-    out.push({ label: '메모', value: '루프 줄어든 크기와 이 수는 보기 쉽게 과장했어요. 혀는 옆모습이라 꼬리보다 한 장 앞에 떼어 그렸어요.' });
-    out.push({ label: '메모', value: '묶음은 느슨해도 띠 안에 삼각형으로 붙어 있어요(반복 자세 단순화).' });
+    out.push({ label: '메모', value: '루프가 줄어드는 크기와 이의 크기는 보기 쉽게 과장했어요. 속을 볼 때는 머리의 앞쪽 반을 잘라 냈어요.' });
+    out.push({ label: '메모', value: '보라 화살표는 손이 미는 힘이에요. 조일 때는 꼬리를 당기고, 풀 때는 레버를 젖히고 꼬리를 도로 밀어 넣어요.' });
     out.push({ label: '메모', value: '재사용형(해제 레버)을 골랐어요 — 일회용은 레버가 없어요.' });
     return out;
   };
 
+  const VIEW0 = { pos: [1.37, 1.8, 2.6] as [number, number, number], target: [0.04, 1.07, 0] as [number, number, number] };
   return {
     group: g,
     stages: [
-      { id: 'look', label: '겉모습', hint: '꼬리를 당기면 띠가 머리를 지나며 루프가 줄어들어요.', view: { pos: [0.0, 0.5, 1.9], target: [-0.03, 0.38, 0] } },
-      { id: 'head', label: '머리 속', hint: '띠의 이가 혀를 쓸려 넘어가고, 거꾸로는 곧은 면이 막아요.', view: { pos: [0.25, 0.62, 0.9], target: [-0.02, 0.5, 0] } },
-      { id: 'lock', label: '잠김', hint: '해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).', view: { pos: [0.2, 0.62, 0.6], target: [-0.045, 0.52, 0] } }
+      { id: 'look', label: '겉모습', hint: '꼬리를 당기면 띠가 머리를 지나며 루프가 줄어들어요.', view: VIEW0 },
+      { id: 'head', label: '머리 속', hint: '띠의 이가 혀를 밀며 넘어가고, 거꾸로는 곧은 면이 막아요.', view: { pos: [-0.32, 1.82, 2.35], target: [-0.02, 1.47, 0] } },
+      { id: 'lock', label: '잠김', hint: '해제 레버를 들면 혀가 비켜서 거꾸로도 풀려요(재사용형).', view: { pos: [-0.17, 1.77, 1.8], target: [-0.08, 1.5, 0] } }
     ],
     setStage,
     controls: [{ id: 'tighten', label: '조이기', min: 0, max: 100, step: 5, value: 0, unit: '%' }],
@@ -340,7 +557,7 @@ export default function buildD162(): ModernModel {
       tm += dt * speed;
       apply();
     },
-    view: { pos: [0.0, 0.5, 1.9], target: [-0.03, 0.38, 0] },
+    view: VIEW0,
     dispose(): void {
       g.traverse((o) => {
         const s = o as THREE.Sprite;
