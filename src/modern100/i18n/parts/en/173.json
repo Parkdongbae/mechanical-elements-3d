@@ -4,12 +4,12 @@
     "title": "Car horn",
     "where": "Inside the front bumper",
     "principle": "An electromagnet and contacts pull and release the diaphragm very fast.",
-    "easy": "Press the switch and current flows through the coil, making it an electromagnet that pulls the steel diaphragm. But the moment the diaphragm touches, the contacts open and the current stops; when the plate returns, current flows again. This repeats very fast, the plate vibrates, and the horn magnifies the sound.",
+    "easy": "Press the switch and current flows through the coil, making it an electromagnet that pulls the steel diaphragm. But as the diaphragm is drawn in, the contacts open and the current stops; when the plate springs back, current flows again. This repeats very fast, the plate vibrates, and the horn magnifies the sound.",
     "parts": ["Diaphragm", "Coil", "Contacts", "Horn", "Battery"],
     "aka": "Klaxon, horn",
-    "why": "Electricity alone can hardly make a loud sound. When an electromagnet and contacts shake the plate very fast, the air shakes hard and the sound carries far.",
+    "why": "Electricity alone can hardly make a loud sound. When an electromagnet and contacts make the plate vibrate very fast, the air shakes hard and the sound carries far.",
     "ask": [
-      { "q": "Why do the contacts open and close?", "a": "When the diaphragm is pulled, the metal attached to it moves and opens the contacts. When the current stops, the plate returns and the contacts close again." },
+      { "q": "Why do the contacts open and close?", "a": "A pusher on the diaphragm pushes the contact leaf spring, so the contacts part. When the current stops, the diaphragm springs back and the contacts close again." },
       { "q": "Why is the horn needed?", "a": "The vibration of a small plate alone is quiet. The horn shakes the air strongly and sends the sound far away." }
     ]
   },
@@ -17,45 +17,53 @@
     "겉모습": "Outside",
     "스위치를 켜면 코일이 전자석이 되어 진동판을 끌어요.": "Turn on the switch and the coil becomes an electromagnet, pulling the diaphragm.",
     "진동판": "Diaphragm",
-    "붙는 순간 접점이 열려 전류가 끊기고, 판은 다시 돌아와요 — 이것이 반복돼요.": "The instant it touches, the contacts open and the current stops, and the plate returns — this repeats.",
+    "판이 끌려오면 접점이 열려 전류가 끊기고, 판은 다시 튕겨 돌아와요 — 이것이 반복돼요.": "As the plate is pulled in, the contacts open and the current stops, and the plate springs back — this repeats.",
     "나팔": "Horn",
     "떨리는 판이 나팔의 공기를 흔들어 큰 소리가 나요.": "The vibrating plate shakes the horn's air, making a loud sound."
   },
   "controls": {
-    "소리": "Sound",
-    "조용": "Quiet",
-    "보통": "Normal",
-    "크게": "Loud"
+    "스위치": "Switch",
+    "끔": "Off",
+    "켬": "On"
   },
   "tags": {
     "나팔": "Horn",
     "소리": "Sound",
     "쇠심": "Iron core",
-    "전류 점": "Current dot",
     "접점": "Contacts",
     "진동판": "Diaphragm",
-    "코일": "Coil"
+    "코일": "Coil",
+    "공기 떨림": "Air vibration",
+    "넓은 입": "Wide mouth",
+    "스위치": "Switch",
+    "전지": "Battery",
+    "좁은 입구": "Narrow throat"
   },
   "notes": {
-    "소리 세기": "Sound level",
-    "떨림": "Vibration",
+    "스위치": "Switch",
+    "접점": "Contacts",
     "전류": "Current",
     "단계": "Step"
   },
   "phrases": {
-    "칸": "unit",
-    "끊김": "Broken",
-    "커지는 중": "Growing",
+    "끊김": "Cut off",
     "스위치를 켜면 코일이 전자석이 되어 진동판을 끌어요.": "Turn on the switch and the coil becomes an electromagnet, pulling the diaphragm.",
-    "떨림을 화면에서 볼 수 있게 아주 천천히 크게 그렸어요(실물은 초당 수백 번이에요).": "The vibration is drawn very slowly and large so you can see it (the real one shakes hundreds of times a second).",
-    "접점의 열림·닫힘은 판이 접점에서 떨어졌다 붙는 모습과 붉은 번쩍임으로 나타냈어요.": "The opening and closing of the contacts is shown by the plate leaving and touching the contact, with a red flash.",
-    "실물에서는 전자석·접점이 나팔 몸통 안에 들어 있지만, 모형에서는 몸통 밖에 따로 놓아 속이 보이게 그렸어요.": "In the real one the electromagnet and contacts sit inside the horn body; the model places them outside so you can see inside.",
-    "지나감": "Flowing",
-    "소리 남": "Sound remains",
-    "작아지는 중": "Shrinking",
-    "쉼": "Rest",
-    "소리 조절 중": "Adjusting the sound",
-    "붙는 순간 접점이 열려 전류가 끊기고, 판은 다시 돌아와요 — 이것이 반복돼요.": "The instant it touches, the contacts open and the current stops, and the plate returns — this repeats.",
-    "떨리는 판이 나팔의 공기를 흔들어 큰 소리가 나요.": "The vibrating plate shakes the horn's air, making a loud sound."
+    "떨리는 판이 나팔의 공기를 흔들어 큰 소리가 나요.": "The vibrating plate shakes the horn's air, making a loud sound.",
+    "끔": "Off",
+    "닫힘": "Closed",
+    "쉬는 중": "Idle",
+    "보라색 화살표 = 누르는 힘, 파란 점 = 전기. 전지는 실제보다 훨씬 작게 그렸어요.": "Purple arrow = the pressing force, blue dots = electricity. The battery is drawn much smaller than the real one.",
+    "실물은 1초에 수백 번 떨려요. 화면에서는 아주 느리게, 움직임과 접점 틈은 크게 그렸어요.": "The real one vibrates hundreds of times a second. On screen it is very slow, and the motion and contact gap are drawn large.",
+    "스위치를 눌러요": "Press the switch",
+    "켬": "On",
+    "흐름": "Flowing",
+    "전자석이 판을 당겨요": "The electromagnet pulls the plate",
+    "열림": "Open",
+    "접점이 열렸어요": "The contacts have opened",
+    "판이 되튕겨 돌아와요": "The plate springs back",
+    "손을 떼요": "Let go",
+    "판이 끌려오면 접점이 열려 전류가 끊기고, 판은 다시 튕겨 돌아와요 — 이것이 반복돼요.": "As the plate is pulled in, the contacts open and the current stops, and the plate springs back — this repeats.",
+    "주황 화살표 = 전자석이 당기는 힘, 초록 화살표 = 판이 되튕기는 힘. 속을 보이려고 앞쪽 반과 나팔을 떼어 냈어요.": "Orange arrow = the electromagnet's pull, green arrow = the plate springing back. The front half and the horn are removed to show the inside.",
+    "나팔 덮개를 떼어 소용돌이 길을 보였어요. 하늘색 띠는 나아가는 공기의 떨림이에요.": "The horn cover is removed to show the spiral path. The sky-blue bands are air vibrations moving outward."
   }
 }

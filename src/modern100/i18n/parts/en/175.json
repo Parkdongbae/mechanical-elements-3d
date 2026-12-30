@@ -3,23 +3,23 @@
   "text": {
     "title": "Variable-pitch propeller",
     "where": "Inside an airplane's propeller shaft",
-    "principle": "A push rod in the center tube twists both blade roots together.",
-    "easy": "A push rod sits inside the propeller shaft. Push the rod back and forth and the slanted grooves on its head push the pins at the blade roots. The pins sit a little away from the blades' spin axis, so the pushing force twists the roots. Both blades' pins are pushed in the same groove, so both blades' angles always change together.",
-    "parts": ["Blades", "Yoke", "Push rod", "Groove wall", "Pins"],
+    "principle": "A push rod in the hub twists the roots of both blades together.",
+    "easy": "Inside the hub at the center of the propeller are a piston and a push rod. When oil pushes the piston back, the groove on the push rod pushes the pins on the blade roots. The pins sit a little off the axis the blades turn about, so even a straight push turns the roots. When the oil drains, the spring pushes the piston back and the blade angle gets smaller again.",
+    "parts": ["Blades", "Piston", "Push rod", "Pins", "Spring"],
     "aka": "Variable-pitch propeller",
-    "why": "A plane needs different blade angles for takeoff and for high flight. Changing the blade angle with a push rod lets one blade do both jobs well.",
+    "why": "A plane needs different blade angles for takeoff and for fast flight. Changing the blade angle with a push rod lets one propeller do both jobs well.",
     "ask": [
-      { "q": "Why do both blades' angles always stay equal?", "a": "Because both pins are pushed together in grooves of the same slope, one blade alone cannot twist." },
-      { "q": "What happens when you pull the push rod?", "a": "The opposite wall of the groove pushes the pins the other way, and the blade angle shrinks back." }
+      { "q": "Why do both blades' angles always stay equal?", "a": "Both pins sit in grooves on the same push rod. When the rod moves, both pins are pushed by the same amount." },
+      { "q": "What happens to the blades when the oil drains?", "a": "The compressed spring pushes the piston forward again. The other wall of the groove pushes the pins, and the blade angle gets smaller again." }
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "밀대가 앞뒤로 움직이며 두 날개의 각을 함께 바꿔요.": "The push rod moves back and forth, changing both blades' angles together.",
-    "뿌리": "Root",
-    "날개 뿌리가 도는 축을 두레 돌아요.": "It turns around the axis the blade roots spin on.",
+    "도는 동안 두 날개가 함께 비틀려요. 이륙할 때는 잘게, 빠르게 날 때는 굵게 해요.": "While spinning, both blades twist together: fine pitch for takeoff, coarse pitch for fast flight.",
+    "통 속": "Inside the hub",
+    "기름이 피스톤을 뒤로 밀면 밀대가 두 날개의 핀을 함께 밀어요. 기름이 빠지면 용수철이 되밀어요.": "When oil pushes the piston back, the push rod pushes both blades' pins together. When the oil drains, the spring pushes back.",
     "홈": "Groove",
-    "기울어진 홈 벽이 핀을 밀어 비틀어요.": "The slanted groove wall pushes the pin and twists it."
+    "홈 벽이 핀을 밀면 날개 밑동이 도는 축 둘레로 돌아요.": "When the groove wall pushes the pin, the blade root turns about its axis."
   },
   "controls": {
     "피치": "Pitch",
@@ -29,30 +29,39 @@
   },
   "tags": {
     "날개": "Blade",
-    "도는 축": "Spin axis",
+    "도는 축": "Blade turning axis",
     "밀대": "Push rod",
-    "뿌리": "Root",
-    "요크": "Yoke",
     "핀": "Pin",
     "허브": "Hub",
-    "홈 벽": "Groove wall"
+    "홈 벽": "Groove wall",
+    "기름": "Oil",
+    "날개 밑동": "Blade root",
+    "엔진 덮개": "Engine cowling",
+    "용수철": "Spring",
+    "코 덮개": "Spinner",
+    "피스톤": "Piston"
   },
   "notes": {
     "피치 각": "Pitch angle",
-    "밀대": "Push rod",
     "밀대 이동": "Rod travel",
     "단계": "Step"
   },
   "phrases": {
-    "칸": "unit",
-    "굵게 하는 중": "Making coarser",
+    "굵게 하는 중": "Coarsening pitch",
     "밀대가 앞뒤로 움직이며 두 날개의 각을 함께 바꿔요.": "The push rod moves back and forth, changing both blades' angles together.",
-    "허브를 앞쪽 절반 잘라 안이 보이게 그렸어요(실물은 둥근 통 안에 숨어 있어요).": "The hub is drawn with its front half cut away so you can see inside (the real one hides in a round tube).",
-    "프로펠러가 돌아가는 모습은 생략하고 날개 각이 바뀌는 장치만 그렸어요.": "The spinning of the propeller is omitted; only the blade-angle mechanism is drawn.",
-    "실물은 유압·전기로 밀지만 모형은 밀대 하나로 줄였어요.": "The real one pushes with hydraulics or electricity; the model is drawn as one push rod.",
-    "잘게로": "To fine",
+    "잘게로": "Toward fine",
     "피치 조절 중": "Adjusting the pitch",
-    "날개 뿌리가 도는 축을 두레 돌아요.": "It turns around the axis the blade roots spin on.",
-    "기울어진 홈 벽이 핀을 밀어 비틀어요.": "The slanted groove wall pushes the pin and twists it."
+    "잘게 둠(이륙할 때)": "Held fine (takeoff)",
+    "비행기는 앞부분만 잘라 그렸어요.": "Only the front part of the airplane is drawn.",
+    "지름 190cm 프로펠러로 잡은 모형 값이고, 도는 모습과 바람은 아주 느리게 그렸어요.": "Values are model values for a 190 cm propeller; the spinning and the air flow are drawn very slowly.",
+    "하늘색 줄은 맞바람이에요. 비행기가 빨라지면 맞바람도 빨라져서 날개를 굵게 비틀어요.": "The sky-blue lines are the oncoming air. As the plane speeds up, the air comes faster, so the blades are twisted to a coarse pitch.",
+    "굵게 둠(빠르게 날 때)": "Held coarse (fast flight)",
+    "기름이 피스톤을 뒤로 밀면 밀대가 핀을 끌고 가서 두 날개가 함께 비틀려요. 기름이 빠지면 용수철이 되밀어요.": "When oil pushes the piston back, the push rod carries the pins along and both blades twist together. When the oil drains, the spring pushes back.",
+    "앞쪽 반을 잘라 속을 보였어요. 살구색이 잘린 면이고, 날개는 밑동만 남기고 도는 모습은 멈췄어요.": "The front half is cut away to show the inside. Apricot marks the cut faces; only the blade roots are kept and the spinning is stopped.",
+    "갈색 화살표는 기름이 미는 힘, 초록 화살표는 용수철이 미는 힘이에요. 보라색 화살표는 날개가 비틀리는 쪽인데, 두 날개가 마주 보고 있어서 앞에서 보면 서로 반대로 보여요.": "The brown arrow is the oil's push and the green arrow is the spring's push. The purple arrows show which way the blades twist; since the two blades face opposite ways, they look opposite from the front.",
+    "제품마다 미는 방법이 달라요. 여기서는 기름과 용수철을 쓰는 것을 골랐고, 기름을 보내는 조절 장치는 그리지 않았어요.": "Products differ in how they push. This one uses oil and a spring; the governor that sends the oil is not drawn.",
+    "핀이 날개가 도는 축에서 비켜나 있어요. 그래서 홈 벽이 핀을 곧게 밀어도 날개 밑동은 돌아요.": "The pin sits off the axis the blade turns about. So even when the groove wall pushes it straight, the blade root turns.",
+    "위 날개는 떼어 놓고 아래 날개의 핀을 위에서 봐요. 빈 홈은 위 날개의 핀 자리예요.": "The upper blade is removed and you look down on the lower blade's pin. The empty groove is where the upper blade's pin goes.",
+    "보라색 화살표는 밀대와 날개 밑동이 움직이는 쪽이에요.": "The purple arrows show which way the push rod and blade root move."
   }
 }

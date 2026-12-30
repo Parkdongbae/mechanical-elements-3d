@@ -3,13 +3,13 @@
   "text": {
     "title": "Fuel level float",
     "where": "Inside a car's fuel tank",
-    "principle": "The float arm moves along a resistance strip to report how much is left.",
+    "principle": "A wiper on the float arm moves over a resistance plate to report how much is left.",
     "easy": "A float is drifting in the fuel tank. When the fuel drops, the float sinks, the arm tilts, and the wiper on the arm slides down the resistance plate. The electric signal changes with the wiper's place, moving the fuel gauge on the dashboard.",
     "parts": ["Float", "Arm", "Resistance plate", "Wiper", "Fuel"],
     "aka": "Fuel gauge sensor, float sensor",
     "why": "The fuel sits in a tank you cannot see into. Measuring what is left with a floating float lets the driver know from the dashboard.",
     "ask": [
-      { "q": "What happens to the arm when the fuel is half left?", "a": "The float drifts at a middle height, the arm tilts to a middle angle, and the wiper sits in the middle of the plate." },
+      { "q": "What happens to the arm when the fuel is half left?", "a": "The float drifts at a middle height, the arm is nearly level, and the wiper sits in the middle of the plate." },
       { "q": "What if the wiper leaves the plate?", "a": "The electric signal breaks and the fuel gauge stops moving. So the wiper is made to always touch the plate." }
     ]
   },
@@ -33,7 +33,10 @@
     "연료": "Fuel",
     "저항 판": "Resistance plate",
     "탱크": "Tank",
-    "팔": "Arm"
+    "팔": "Arm",
+    "연료 나가는 관": "Fuel supply pipe",
+    "연료계": "Fuel gauge",
+    "주유구": "Filler neck"
   },
   "notes": {
     "연료": "Fuel",
@@ -45,14 +48,14 @@
     "칸": "unit",
     "빠지는 중": "Draining",
     "연료가 빠지면 뜨개가 가라앉아요.": "When the fuel drains, the float sinks.",
-    "연료는 노란 기둥 하나로 줄였어요(기름 전체는 생략).": "The fuel is drawn as one yellow column (the whole oil is omitted).",
-    "저항 판은 실제의 코일 대신 단순 판 하나로 그렸어요. 연료가 찼을 때는 판 아래쪽이 연료 기둥 뒤에 가려져요.": "The resistance plate is drawn as one simple plate instead of the real coil. When the tank is full, the plate's lower part hides behind the fuel column.",
-    "뜨개는 실제보다 크게 그렸어요.": "The float is drawn larger than the real one.",
     "빈 채": "Empty",
     "채우는 중": "Filling",
     "가득": "Full",
     "연료 조절 중": "Adjusting the fuel",
     "뜨개 팔이 기울면서 문지르개가 저항 판 위를 내려가요.": "The float arm tilts and the wiper slides down the resistance plate.",
-    "문지르개 자리가 곧 남은 연료의 신호예요.": "The wiper's place is the signal for the fuel left."
+    "문지르개 자리가 곧 남은 연료의 신호예요.": "The wiper's place is the signal for the fuel left.",
+    "속이 보이게 탱크 앞쪽 반을 잘라 내고, 연료는 안쪽 면까지만 그렸어요.": "The front half of the tank is cut away to show the inside, and the fuel is drawn only up to the inner faces.",
+    "이 모형은 연료가 많을수록 저항이 작아 전류가 많이 흘러요. 반대로 만든 차도 있어요.": "In this model, more fuel means less resistance and more current. Some cars are built the other way round.",
+    "연료계는 잘 보이게 실제보다 훨씬 크게 그려 탱크 옆에 세웠고, 팔과 전선, 전류 점은 굵게 그렸어요.": "The fuel gauge is drawn much larger than real and stood beside the tank, and the arm, wires and current dots are drawn thick."
   }
 }
