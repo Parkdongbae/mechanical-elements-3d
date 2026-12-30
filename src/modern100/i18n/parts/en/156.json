@@ -3,8 +3,8 @@
   "text": {
     "title": "Salad spinner",
     "where": "Kitchen · home",
-    "principle": "The big gear on the handle meshes with the small gear and spins the basket 3 times faster than your hand. Spun fast, water is flung from the center straight out through the holes in the basket wall, runs down the outer-bowl wall, and collects on the bottom.",
-    "easy": "Turning the handle makes the big gear mesh with the small gear and spins the basket much faster. Spun fast, water drops are flung from the center and go straight out of the holes. The water that leaves runs down the outer-bowl wall and collects at the bottom, separated from the vegetables.",
+    "principle": "The big gear on the handle meshes with the small gear and spins the basket 3 times faster than your hand. Water drops try to keep going straight, so they slip out through the holes in the wall of the fast-spinning basket, fly straight, run down the outer-bowl wall, and collect on the bottom.",
+    "easy": "Turning the handle makes the big gear mesh with the small gear and spins the basket much faster. Water drops try to keep going straight, so they slip out of the holes and fly straight. The water that leaves runs down the outer-bowl wall and collects at the bottom, separated from the vegetables.",
     "parts": [
       "Outer bowl",
       "Basket",
@@ -13,15 +13,15 @@
       "Handle"
     ],
     "aka": "Salad spinner, water remover",
-    "why": "Spinning vegetables dry after washing keeps them fresh longer. Spinning fast sends the water out much better than shaking by hand. The gears turn the force of your hand into fast rotation.",
+    "why": "Spinning vegetables dry after washing keeps them fresh longer. Spinning fast sends the water out much better than shaking by hand. The gears turn the slow turning of your hand into fast turning of the basket.",
     "ask": [
       {
         "q": "If the basket is full of vegetables, will the water still leave well?",
-        "a": "If the holes are clogged, the water cannot leave. In reality you fill it just right, and spin with the axle centered so it does not wobble."
+        "a": "If the holes are clogged, the water cannot leave. In reality you fill it just right, spread evenly so it does not wobble."
       },
       {
         "q": "Do you have to turn the handle backward to stop it?",
-        "a": "No. Take your hand off and the basket slowly stops on its own. There is no need to turn it backward."
+        "a": "No. Slow the handle down gently, and the basket joined by the gears slows with it and stops. There is no need to turn it backward."
       }
     ]
   },
@@ -31,7 +31,7 @@
     "기어": "Gears",
     "큰 기어 30니가 작은 기어 10니를 물면 바구니 축이 손보다 3배 빨라져요.": "When the 30-tooth big gear meshes with the 10-tooth small gear, the basket axle becomes 3 times faster than your hand.",
     "물": "Water",
-    "빨리 돌 때 물은 중심에서 밀려나 구멍으로 나가고, 외통 벽을 타고 아래로 모여요.": "Spun fast, water is pushed from the center out of the holes and gathers downward along the outer-bowl wall."
+    "바구니가 빨리 돌면 물방울은 곧게 가려다 구멍으로 빠져나가요. 외통 벽에 닿아 아래로 모여요.": "When the basket spins fast, the drops try to go straight and slip out of the holes. They hit the outer-bowl wall and gather below."
   },
   "controls": {
     "돌리기": "Spin",
@@ -60,15 +60,16 @@
   "phrases": {
     "회전/초": "rev/s",
     "돌리는 중": "Spinning",
-    "손잡이의 큰 기어가 작은 기어를 물아 바구니를 손보다 3배 빨리 돌려요.": "The big gear on the handle meshes with the small gear and spins the basket 3 times faster than your hand.",
-    "덮개는 테와 축 받이만 남겼어요 — 기어와 물이 보이게요.": "The lid keeps only its rim and axle rest — so the gears and water are visible.",
-    "바구니 구멍을 세로 홈 여섯으로 줄이고 바닥 구멍은 뺐어요.": "The basket holes are reduced to six vertical slots, and the bottom holes are left out.",
-    "구멍-외통 틈을 실물보다 넓게 0.14 로 그렸어요. 물방울은 구멍을 따라 나온 뒤 곧게 날아가요. 연한 파랑은 물이에요.": "The gap between the holes and the outer bowl is drawn wider than in reality, at 0.14. Water drops come out along the holes and then fly straight. The pale blue is water.",
-    "돌리는 법은 손잡이·줄·펌프가 있는데 손잡이를 골랐어요. 손을 떼면 실물은 손잡이가 멈추지만 모형은 기어가 맞물린 채 같이 돌아요. 빠르기는 모형 값이에요.": "Ways to spin it include a handle, a cord, and a pump; the handle was chosen. In a real one the handle stops when you let go, but in the model the meshed gears keep turning together. The speed is a model value.",
+    "손잡이의 큰 기어가 작은 기어를 물려 바구니를 손보다 3배 빨리 돌려요.": "The big gear on the handle meshes with the small gear and spins the basket 3 times faster than your hand.",
+    "물방울은 곧게 가려고 해요. 그래서 바구니가 빨리 돌면 벽 구멍으로 빠져나가 곧게 날아가요.": "Water drops try to keep going straight. So when the basket spins fast, they slip out of the holes in the wall and fly straight.",
+    "속이 보이게 외통의 앞쪽을 잘라 냈어요. 기어 단계에서는 뚜껑 앞쪽과 기어 덮개와 손을, 물 단계에서는 기어 덮개와 뚜껑 앞쪽 반을 뺐어요.": "The front of the outer bowl is cut away so you can see inside. In the “Gears” step the front of the lid, the gear cover, and the hand are removed; in the “Water” step, the gear cover and the front half of the lid.",
+    "바구니 구멍은 세로 홈으로, 바닥 구멍은 큰 틈으로 간단히 그렸어요.": "The basket holes are simply drawn as vertical slots, and the bottom holes as large gaps.",
+    "물방울은 크고 느리게 그렸어요. 물방울은 구멍에서 나온 뒤 곧게 날아가요. 파란색은 물이에요.": "The water drops are drawn large and slow. After leaving a hole, a drop flies straight. Blue is water.",
+    "자동 화면이 처음으로 돌아갈 때는 모인 물을 버리고 새로 씻은 채소를 담은 거예요. 직접 오래 돌려 채소가 다 마르면 물방울이 더 나오지 않아요.": "When the automatic view returns to the start, the collected water has been poured out and freshly washed vegetables put in. If you spin it yourself long enough that the vegetables are dry, no more drops come out.",
+    "돌리는 법은 손잡이·줄·펌프가 있는데 손잡이를 골랐어요. 모형은 기어가 늘 맞물려 있어 손이 늦추면 바구니도 같이 느려져요. 빠르기는 모형 값이에요.": "Ways to spin it include a handle, a cord, and a pump; the handle was chosen. In the model the gears are always meshed, so when the hand slows, the basket slows too. The speed is a model value.",
     "최고 속도": "Top speed",
     "감속": "Slowing down",
     "멈춤": "Stopped",
-    "빨리 돌면 물은 중심에서 밀려나 벽 구멍으로 곧게 나가요.": "Spun fast, water is pushed from the center and goes straight out of the wall holes.",
     "나간 물은 외통 벽을 타고 내려와 바닥에 모여요.": "The water that leaves runs down the outer-bowl wall and collects on the bottom."
   }
 }

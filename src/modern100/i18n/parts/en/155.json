@@ -4,20 +4,21 @@
     "title": "Door closer",
     "where": "Above the doors of offices and shops",
     "principle": "Opening the door compresses a spring and stores energy; when you let go, the spring extends, pushes the piston, and closes the door. A narrow oil passage slows the speed down.",
-    "easy": "When you open the door, the spring inside the closer is compressed. When you let go, the compressed spring extends, pushes the piston, and closes the door. As the oil passes through a narrow passage it makes resistance, so the door closes slowly.",
+    "easy": "When you open the door, the arm turns a gear inside the closer, which pushes the toothed piston and compresses the spring. When you let go, the compressed spring extends, pushes the piston, and closes the door. As the oil passes through a narrow passage it makes resistance, so the door closes slowly.",
     "parts": [
       "Closer body",
+      "Pinion gear",
       "Piston",
       "Spring",
       "Oil",
       "Arm"
     ],
     "aka": "Door closer, automatic door closer",
-    "why": "Closing a door by hand makes a bang, and it is easy to forget it open. A closer uses a spring and oil to close the door softly and automatically, and some have a device that removes the resistance for evacuation in a fire.",
+    "why": "Closing a door by hand makes a bang, and it is easy to forget it open. A closer uses a spring and oil to close the door softly and automatically. It is also fitted to fire doors, which hold back flames and smoke, so they shut by themselves.",
     "ask": [
       {
         "q": "What would you do to make the door stop while open?",
-        "a": "You could hold the spring or block the oil passage completely. Real closers have a separate device for this."
+        "a": "Use a device that holds the arm at a set angle. Fire doors use one that lets go by itself in a fire so the door closes."
       },
       {
         "q": "What happens if there is no oil?",
@@ -29,7 +30,7 @@
     "겉모습": "Outside",
     "문을 열면 클로저 안 용수철이 눌려요. 손을 떼면 용수철이 문을 천천히 닫아요.": "When you open the door, the spring inside the closer is compressed. Let go and the spring closes the door slowly.",
     "클로저 속": "Inside the closer",
-    "피스톤이 오일이 든 칸을 밀면, 오일이 좁은 길을 지느러 천천히 움직여요.": "When the piston pushes the oil-filled chamber, the oil has to pass through a narrow passage, so it moves slowly.",
+    "피스톤이 오일이 든 칸을 밀면, 오일이 좁은 길을 지나느라 천천히 움직여요.": "When the piston pushes on the oil chamber, the oil has to squeeze through a narrow passage, so it moves slowly.",
     "힘과 저항": "Force and resistance",
     "초록 화살은 용수철이 미는 힘, 빨강은 오일이 늦추는 저항이에요.": "The green arrow is the force the spring pushes with, and red is the resistance the oil makes."
   },
@@ -48,9 +49,12 @@
     "용수철": "Spring",
     "용수철이 미는 힘": "Force the spring pushes with",
     "조절 나사": "Adjusting screw",
+    "좁은 길": "Narrow passage",
     "클로저": "Closer",
+    "톱니바퀴": "Pinion gear",
     "팔": "Arm",
-    "피스톤": "Piston"
+    "피스톤": "Piston",
+    "한 방향 밸브": "One-way valve"
   },
   "notes": {
     "문 각": "Door angle",
@@ -61,8 +65,10 @@
   "phrases": {
     "멈춤": "Stopped",
     "문을 열면 클로저 속 용수철이 눌려 에너지가 저장돼요.": "Opening the door compresses the spring in the closer and stores energy.",
-    "클로저 덮개와 문의 자물쇠를 뺐어요.": "The closer cover and the door lock are left out.",
-    "오일이 좁은 길을 지나는 모습 대신, 오일 기둥이 짧아지는 것과 저항 화살표로 보였어요.": "Instead of showing the oil passing through a narrow path, it is shown by the oil column getting shorter and a resistance arrow.",
+    "문이 거의 닫히면 피스톤이 첫째 구멍을 지나쳐, 오일이 더 좁은 구멍으로만 빠져 더 느려져요.": "When the door is almost shut, the piston passes the first hole, and the oil can only leave through a narrower hole, so it slows even more.",
+    "열 때는 피스톤의 한 방향 밸브가 열려 오일이 쉽게 넘어가요.": "When opening, the one-way valve in the piston opens and the oil passes through easily.",
+    "속을 보이는 단계에서는 클로저 몸통의 윗부분을 잘라 냈어요. 문의 자물쇠는 뺐어요.": "In the steps that show the inside, the top of the closer body is cut away. The door lock is left out.",
+    "닫힐 때 오일이 옆의 좁은 길을 지나 반대쪽 칸으로 가는 것을 점으로 보였어요. 용수철 쪽 칸의 오일은 그리지 않았어요.": "When closing, dots show the oil going through the narrow side passage to the opposite chamber. The oil in the spring-side chamber is not drawn.",
     "당김과 닫히는 시간은 모형 값이에요.": "The pull and the closing time are model values.",
     "열리는 중": "Opening",
     "닫히는 중": "Closing",
