@@ -40,10 +40,16 @@
     "오른쪽": "Right"
   },
   "tags": {
+    "납작 전선": "Flat cable",
     "도르래": "Pulley",
+    "뚜껑": "Lid",
+    "렌즈": "Lens",
     "모터": "Motor",
     "벨트": "Belt",
+    "벨트 집게": "Belt clamp",
     "불빛": "Light",
+    "센서": "Sensor",
+    "안내 막대": "Guide rod",
     "유리판": "Glass plate",
     "읽는 막대": "Reading bar",
     "읽힌 그림": "Scanned image",
@@ -55,18 +61,22 @@
     "단계": "Step"
   },
   "phrases": {
-    "칸": "cells",
-    "읽는 중": "Reading",
-    "막대가 지나간 자리가 한 줄씩 읽혀요.": "The places the bar has passed are read line by line.",
-    "빛과 읽힌 그림은 보기 쉽게 빨간색으로 그렸어요(실물 빛은 흰색에 가까워요).": "The light and the scanned image are drawn red for easy viewing (a real scanner's light is close to white).",
-    "벨트가 도르래에 감기는 모습은 빼고 윗줄·아랫줄만 그렸어요.": "The belt winding around the pulleys is left out; only the top and bottom runs are drawn.",
-    "유리판은 반투명 대신 옅은 판으로 그렸어요.": "The glass plate is drawn as a pale plate instead of being translucent.",
-    "도르래 앞의 빨간 화살은 도르래가 도는 방향이에요(읽을 때 시계, 돌아올 때 반시계).": "The red arrow in front of the pulley shows the direction the pulley turns (clockwise while reading, counterclockwise on the way back).",
-    "읽힌 그림은 실제로는 눈에 보이지 않지만, 종이 위에 빨간 띠로 그렸어요. 막대가 돌아올 때도 그대로이고 새 바퀴가 시작하면 지워져 다시 읽어요.": "The scanned image is really invisible, but it is drawn as a red strip on the paper. It stays while the bar comes back, and when a new pass starts it is erased and read again.",
     "쉼": "Pausing",
+    "막대가 지나간 자리가 한 줄씩 읽혀요.": "The places the bar has passed are read line by line.",
+    "종이는 그림 면을 아래로 놓아서 위에서는 그림이 안 보여요. 읽은 그림은 옆 화면에 나타나요.": "The paper lies picture side down, so you cannot see the picture from above. The picture that has been read appears on the screen beside it.",
+    "화면의 그림은 단추를 눌러 새로 읽기 시작하면 지워지고 다시 차올라요.": "The picture on the screen is erased when you press the button to start a new scan, and fills up again.",
+    "보라 화살표는 스캔 단추를 누르는 힘이에요.": "The purple arrow is the push on the scan button.",
+    "유리판은 반투명 대신 테두리와 비침 줄만 그렸어요.": "Instead of see-through glass, only the rim and shine lines of the glass plate are drawn.",
+    "단추 누름": "Button press",
+    "읽는 중": "Reading",
     "돌아오는 중": "Returning",
     "막대 옮기는 중": "Moving the bar",
     "도르래가 돌면 벨트가 막대를 끌어요.": "When the pulley turns, the belt drags the bar.",
-    "막대의 빛이 종이를 비추고 그 줄이 그림이 돼요.": "The bar's light shines on the paper, and that line becomes the picture."
+    "속을 보이려고 뚜껑과 윗면, 유리판, 종이를 치웠어요.": "To show the inside, the lid, the top cover, the glass plate and the paper are taken away.",
+    "모터의 작은 기어가 큰 기어를 돌려, 느리지만 힘 있게 도르래를 돌려요.": "The motor's small gear turns a big gear, which turns the pulley slowly but with force.",
+    "파란 점은 읽은 신호가 전선을 따라 가는 것을 나타내요.": "The blue dots show the read signal travelling along the wire.",
+    "막대의 빛이 종이를 비추고 그 줄이 그림이 돼요.": "The bar's light shines on the paper, and that line becomes the picture.",
+    "읽는 막대를 가운데에서 잘라 속을 보였어요(살구색이 잘린 면).": "The reading bar is cut in the middle to show the inside (the peach color is the cut face).",
+    "빛은 보기 쉽게 연두색으로 그렸어요(실물 빛은 흰색에 가까워요).": "The light is drawn light green for easy viewing (the real light is close to white)."
   }
 }
