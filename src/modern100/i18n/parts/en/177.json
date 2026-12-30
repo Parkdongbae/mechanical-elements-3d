@@ -2,26 +2,15 @@
   "n": 177,
   "text": {
     "title": "Swiveling boat drive",
-    "where": "In the stern drive unit of a boat",
+    "where": "Under the stern of a harbor tugboat",
     "principle": "Two pairs of bevel gears spin the blades, and the whole unit turns to change direction.",
-    "easy": "The engine's sideways rotation is bent twice by two pairs of bevel gears and carried down to the propeller. When the lower unit turns as a whole, the direction the propeller pushes changes, and the boat turns left or right.",
-    "parts": [
-      "Bevel gears",
-      "Vertical shaft",
-      "Lower unit",
-      "Propeller"
-    ],
-    "aka": "Z-drive, stern drive",
+    "easy": "The engine's horizontal rotation is turned twice by two pairs of bevel gears and carried down to the propeller. When the lower unit turns as a whole, the direction in which the propeller pushes the water changes, and the boat turns left or right.",
+    "parts": ["Bevel gears", "Vertical shaft", "Lower unit", "Propeller"],
+    "aka": "Azimuth thruster, Z-drive",
     "why": "Instead of a rudder, the boat turns by swiveling the direction of the propeller. If the whole lower unit, which carries the rotation through bevel gears, turns as one piece, a single device can do both pushing and steering.",
     "ask": [
-      {
-        "q": "Why does the propeller keep spinning even when the lower unit turns?",
-        "a": "The tips of the two bevel gears sit exactly on the steering axis, so the two gears stay meshed even while the unit turns."
-      },
-      {
-        "q": "Why are two pairs of bevel gears needed?",
-        "a": "The engine's sideways rotation has to be bent down to vertical and then bent again to horizontal to reach the propeller, so it turns twice."
-      }
+      { "q": "Why does the propeller keep spinning even when the lower unit turns?", "a": "The tips of the two bevel gears sit exactly on the steering axis, so the two gears stay meshed even while the unit turns." },
+      { "q": "Why are two pairs of bevel gears needed?", "a": "The engine's horizontal rotation has to be bent down to vertical and then bent again to horizontal to reach the propeller, so it turns twice." }
     ]
   },
   "stages": {
@@ -30,7 +19,7 @@
     "꺾인 기어": "Bevel gears",
     "꺾인 기어 두 쌍이 회전을 두 번 꺾어 전해요.": "Two pairs of bevel gears bend the rotation twice and carry it down.",
     "조종": "Steering",
-    "세로축 아래 이가 도는 축의 이를 물어 함께 돌아요.": "The lower teeth of the vertical shaft mesh with the teeth of the turning shaft and turn with it."
+    "조종 모터의 작은 기어가 큰 기어 고리를 돌리면, 거기 붙은 아래유닛이 통째로 돌아요.": "When the steering motor's small gear turns the large gear ring, the lower unit fixed to it turns as a whole."
   },
   "controls": {
     "조종": "Steering",
@@ -44,27 +33,30 @@
     "세로축": "Vertical shaft",
     "아래유닛": "Lower unit",
     "엔진": "Engine",
-    "조종축": "Steering axis",
-    "프로펠러": "Propeller"
+    "프로펠러": "Propeller",
+    "밀려 나가는 물": "Water pushed out",
+    "배를 미는 힘": "Force pushing the boat",
+    "작은 기어": "Small gear",
+    "조종 모터": "Steering motor",
+    "큰 기어 고리": "Large gear ring"
   },
   "notes": {
     "조종각": "Steering angle",
     "프로펠러": "Propeller",
-    "방향": "Direction",
-    "단계": "Step"
+    "방향": "Direction"
   },
   "phrases": {
-    "15 rpm(모형)": "15 rpm (model)",
     "직진": "Straight",
     "아래유닛이 통째로 돌아 프로펠러 방향이 바뀌어요.": "The lower unit turns as a whole, so the direction of the propeller changes.",
-    "아래유닛 앞면을 잘라 베벌이 보이게 그렸어요.": "The front face of the lower unit is cut away so the bevel gears show.",
-    "베벌의 이 모양을 단순하게 줄였어요.": "The shape of the bevel gear teeth is simplified.",
     "회전 속도를 아주 느리게 그렸어요(실물은 엔진으로 빠르게 돌아요).": "The rotation is drawn very slowly (in real life the engine spins it fast).",
     "우회전": "Turn right",
-    "돌아서는 중": "Turning",
     "좌회전": "Turn left",
-    "조종 중": "Steering",
     "꺾인 기어 두 쌍이 회전을 두 번 꺾어 전해요.": "Two pairs of bevel gears bend the rotation twice and carry it down.",
-    "세로축 아래 이가 도는 축의 이를 물어 함께 돌아요.": "The lower teeth of the vertical shaft mesh with the teeth of the turning shaft and turn with it."
+    "18 rpm(모형)": "18 rpm (model)",
+    "파란 점과 화살표 = 프로펠러가 뒤로 미는 물, 빨간 화살표 = 그 물이 되밀어 배를 미는 힘.": "Blue dots and arrows = water the propeller pushes backward; red arrow = the water pushing back, which drives the boat.",
+    "추진기가 보이게 배꼬리 둘레의 물은 잘라 냈어요. 추진기는 배에 견주어 조금 크게, 배는 조금만 돌게 그렸어요.": "The water around the stern is cut away to show the thruster. The thruster is drawn a bit large for the boat, and the boat turns only a little.",
+    "속이 보이게 배와 기어 상자의 앞쪽 반을 잘라 냈어요. 같은 색은 한 몸으로 도는 부품이에요.": "The front half of the boat and gearbox is cut away to show the inside. Parts in the same color turn as one piece.",
+    "조종 모터의 작은 기어가 큰 기어 고리를 돌리면, 거기 붙은 아래유닛이 통째로 돌아요.": "When the steering motor's small gear turns the large gear ring, the lower unit fixed to it turns as a whole.",
+    "배의 앞쪽 반을 잘라 냈어요. 실물에는 한 바퀴 빙 돌 수 있는 것이 많지만 여기서는 40°까지만 돌려요.": "The front half of the boat is cut away. Many real units can turn all the way around, but here it turns only up to 40°."
   }
 }

@@ -15304,7 +15304,7 @@
       "text": {
         "title": "Parking brake lever",
         "where": "Beside the driver's seat floor",
-        "principle": "Pulling pulls a cable, and ratchet teeth and a pawl hold the lever in place.",
+        "principle": "Pulling the lever pulls a cable, and ratchet teeth and a pawl hold it in place.",
         "easy": "Pull the lever up and the teeth below catch on the pawl, so the lever stays even after you let go. At the same time the cable pulls and locks the rear-wheel brakes. Press the release button and the pawl moves aside, letting the spring return the lever.",
         "aka": "Parking brake, hand brake",
         "why": "A car stopped on a hill can slide because gears alone cannot hold it. Ratchet teeth and a pawl remember how far you pulled, so it is safe.",
@@ -15318,7 +15318,7 @@
         "ask": [
           {
             "q": "On a steep hill, how far should you pull the lever?",
-            "a": "The steeper the hill, the farther you pull until all the teeth catch. A click at each tooth is the signal that it caught."
+            "a": "On a steep hill, pull hard so the pawl catches a higher notch. The click each time it passes a tooth tells you it is catching."
           },
           {
             "q": "What happens if you pull without pressing the release button?",
@@ -15337,40 +15337,46 @@
       "controls": {
         "손잡이": "Lever",
         "해제": "Release",
-        "안쪽": "Inner",
         "당김": "Pulled"
       },
       "tags": {
         "걸쇠": "Pawl",
-        "끝 단추": "End button",
-        "모터": "Motor",
         "손잡이": "Lever",
-        "안내 관": "Guide tube",
         "케이블": "Cable",
-        "톱니": "Ratchet teeth"
+        "톱니": "Ratchet teeth",
+        "단추 용수철": "Button spring",
+        "되돌림 용수철": "Return spring",
+        "뒷바퀴 브레이크": "Rear-wheel brake",
+        "브레이크 드럼": "Brake drum",
+        "브레이크 슈": "Brake shoe",
+        "톱니판": "Toothed plate",
+        "해제 단추": "Release button",
+        "해제 막대": "Release rod"
       },
       "notes": {
         "당김 각": "Pull angle",
         "물림 톱니": "Engaged teeth",
-        "케이블": "Cable",
+        "뒷바퀴 브레이크": "Rear-wheel brake",
         "단계": "Step"
       },
       "phrases": {
-        "느슨": "Slack",
         "당기는 중": "Pulling",
         "손잡이를 당기면 톱니가 걸쇠에 걸려 그 자리에 멈춰요.": "Pull the lever and the teeth catch on the pawl, holding it in place.",
-        "톱니 4개와 각 11.25°는 보기 쉽게 크게 그렸어요.": "The 4 teeth and the 11.25° angle are drawn large for easy viewing.",
-        "케이블은 두 점을 잇는 굵은 줄 하나로 줄였어요.": "The cable is drawn as one thick line joining two points.",
-        "실물의 해제 연결 장치(로드)는 생략하고 단추가 걸쇠를 직접 드는 것으로 그렸어요.": "The real release linkage (rod) is omitted; the button lifts the pawl directly.",
-        "실물에서는 케이블이 안내 관 너머로 잡아당겨지지만, 모형은 두 점 사이 거리가 늘었다 줄어드는 것으로 그렸어요.": "In the real thing the cable pulls through a guide tube; the model draws it as the distance between two points stretching and shrinking.",
-        "손잡이를 되돌리는 용수철은 몸속에 숨어 있다고 보고 그리지 않았어요.": "The spring that returns the lever is hidden inside the body, so it is not drawn.",
-        "당겨짐": "Pulled",
         "잠김": "Locked",
         "놓는 중": "Releasing",
         "쉼": "Rest",
         "조작 중": "Operating",
         "걸쇠가 톱니를 받쳐 손을 떼도 손잡이가 내려오지 않아요.": "The pawl supports the teeth, so the lever does not come down even after you let go.",
-        "해제 단추를 누르면 걸쇠가 비켜 용수철이 손잡이를 되돌려요.": "Press the release button and the pawl moves aside, letting the spring return the lever."
+        "해제 단추를 누르면 걸쇠가 비켜 용수철이 손잡이를 되돌려요.": "Press the release button and the pawl moves aside, letting the spring return the lever.",
+        "풀림": "Released",
+        "잡음": "Applied",
+        "걸쇠가 막는 중": "Held by the pawl",
+        "내릴 때는 살짝 더 당겨 걸쇠의 힘을 뺀 뒤 단추를 눌러요.": "To lower it, pull up a little to take the load off the pawl, then press the button.",
+        "보라 화살표는 손의 힘, 빨간 화살표는 브레이크 슈가 드럼을 누르는 힘이에요.": "The purple arrow is the force of your hand; the red arrows are the brake shoes pushing on the drum.",
+        "속을 보려고 브레이크 드럼의 앞면을 잘라 냈어요. 살구색이 잘린 면이에요.": "The front of the brake drum is cut away to show the inside. The apricot color marks the cut faces.",
+        "속을 보려고 손잡이와 드럼의 앞쪽을 잘라 냈어요. 살구색이 잘린 면이에요.": "The front of the lever and the drum is cut away to show the inside. The apricot color marks the cut faces.",
+        "톱니 8칸과 한 칸 4°는 보기 쉽게 크게 그렸어요.": "The 8 notches, 4° each, are drawn large so they are easy to see.",
+        "케이블은 실제로 차 뒤까지 길게 가요. 여기서는 짧게 줄였어요.": "The real cable runs a long way to the back of the car. Here it is shortened."
       }
     },
     "172": {
@@ -15378,34 +15384,35 @@
         "title": "Scissor car jack",
         "where": "On a vehicle-service floor",
         "principle": "Turning the screw narrows the diamond and lifts the car.",
-        "easy": "Turn the crank and the screw inside turns. When the two sliders on the screw move inward, the scissor arms straighten and raise the stand, and the car on it rises too. Turning the other way folds the arms down.",
+        "easy": "Turn the crank and the long horizontal screw turns. As the screw pulls the two side joints of the diamond toward the middle, the four arms stand up, raising the saddle and the car on it. Turning the other way lays the arms flat and lowers it.",
         "aka": "Scissor jack",
-        "why": "To lift a heavy car by hand you must magnify a small force. The screw gathers the sliders little by little, and the scissor arms magnify that force to lift slowly and safely.",
+        "why": "To lift a heavy car by hand you must magnify a small force. Turning the crank many times makes the screw pull little by little, so you can lift slowly with little force, and the screw does not unwind by itself when you let go.",
         "parts": [
           "Crank",
-          "Lead screw",
+          "Screw",
+          "Screw nut",
           "Scissor arms",
-          "Sliders",
-          "Stand"
+          "Saddle",
+          "Base plate"
         ],
         "ask": [
           {
-            "q": "If you turn the screw one full turn, does the car rise a lot?",
-            "a": "It rises only a little. In return the force is magnified so even finger strength can lift a heavy car."
+            "q": "If you turn the crank one full turn, does the car rise a lot?",
+            "a": "It rises only a little. In return, because you turn it many times, you can lift a heavy car with little force."
           },
           {
-            "q": "Which is higher, the arms folded or spread?",
-            "a": "The more the arms spread (the larger the flattening angle), the higher the crossing point and the stand. The folded state is the lowest."
+            "q": "Which is higher: the diamond squashed flat sideways, or stretched tall?",
+            "a": "Stretched tall. The closer the two side joints get, the more the arms stand up and the higher the saddle goes."
           }
         ]
       },
       "stages": {
         "겉모습": "Outside",
-        "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms spread, lifting the car.",
+        "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms open, lifting the car.",
         "가위": "Scissor",
-        "나사가 돌면 미끄럼이 모여 팔이 펴져요.": "The screw turns, the sliders gather, and the arms spread.",
-        "받침대": "Stand",
-        "받침대가 차를 들어 올려요.": "The stand lifts the car."
+        "나사가 돌면 양옆 이음이 모여 팔이 일어서요.": "The screw turns, the two side joints draw together, and the arms stand up.",
+        "받침대": "Saddle",
+        "받침대가 차를 들어 올려요.": "The saddle lifts the car."
       },
       "controls": {
         "크랭크": "Crank",
@@ -15415,33 +15422,33 @@
       },
       "tags": {
         "가위 팔": "Scissor arm",
-        "교차 핀": "Crossing pin",
         "나사": "Screw",
-        "미끄럼": "Slider",
-        "받침대": "Stand",
-        "차": "Car",
-        "크랭크": "Crank"
+        "받침대": "Saddle",
+        "크랭크": "Crank",
+        "나사 너트": "Screw nut",
+        "차 문턱": "Car sill",
+        "톱니": "Gear teeth"
       },
       "notes": {
-        "받침대 높이": "Stand height",
+        "받침대 높이": "Saddle height",
         "팔 각": "Arm angle",
-        "미끄럼": "Slider",
+        "옆 이음 이동": "Side joint travel",
         "단계": "Step"
       },
       "phrases": {
         "칸": "unit",
         "올리는 중": "Raising",
-        "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms spread, lifting the car.",
-        "팔을 2개로 줄였어요(실물은 4개가 교차해요).": "The arms are drawn as two (real jacks have four crossing).",
-        "차는 판과 바퀴 실루엣으로 줄였어요.": "The car is drawn as a plate-and-wheel silhouette.",
-        "나사의 산은 표식 점이 도는 것으로 보였어요.": "The screw's thread is shown as a marker dot going around.",
-        "구멍은 생략하고 부품이 겹치는 것으로 맞물림을 보였어요.": "Holes are omitted; the meshing is shown by the parts overlapping.",
+        "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms open, lifting the car.",
         "들어 올린 채": "Held raised",
         "내리는 중": "Lowering",
-        "쉼": "Rest",
         "크랭크 조절 중": "Adjusting the crank",
-        "나사가 돌면 미끄럼이 모여 팔이 펴져요.": "The screw turns, the sliders gather, and the arms spread.",
-        "받침대가 차를 들어 올려요.": "The stand lifts the car."
+        "받침대가 차를 들어 올려요.": "The saddle lifts the car.",
+        "기다리는 중": "Waiting",
+        "팔 끝의 톱니가 맞물려 두 팔이 똑같이 일어서요.": "The teeth at the arm ends mesh, so both arms stand up by the same amount.",
+        "차는 바퀴 하나와 문턱이 있는 옆 아랫부분만 잘라 그렸어요.": "Only the lower side of the car is drawn, cut out with one wheel and the sill.",
+        "나사산은 굵게, 크랭크 손잡이는 짧게 그렸어요.": "The screw thread is drawn coarse and the crank handle short.",
+        "나사가 돌면 양옆 이음이 모여 팔이 일어서요.": "The screw turns, the two side joints draw together, and the arms stand up.",
+        "차는 문턱 한 토막만 그렸어요.": "Only a short piece of the car sill is drawn."
       }
     },
     "173": {
@@ -15449,9 +15456,9 @@
         "title": "Car horn",
         "where": "Inside the front bumper",
         "principle": "An electromagnet and contacts pull and release the diaphragm very fast.",
-        "easy": "Press the switch and current flows through the coil, making it an electromagnet that pulls the steel diaphragm. But the moment the diaphragm touches, the contacts open and the current stops; when the plate returns, current flows again. This repeats very fast, the plate vibrates, and the horn magnifies the sound.",
+        "easy": "Press the switch and current flows through the coil, making it an electromagnet that pulls the steel diaphragm. But as the diaphragm is drawn in, the contacts open and the current stops; when the plate springs back, current flows again. This repeats very fast, the plate vibrates, and the horn magnifies the sound.",
         "aka": "Klaxon, horn",
-        "why": "Electricity alone can hardly make a loud sound. When an electromagnet and contacts shake the plate very fast, the air shakes hard and the sound carries far.",
+        "why": "Electricity alone can hardly make a loud sound. When an electromagnet and contacts make the plate vibrate very fast, the air shakes hard and the sound carries far.",
         "parts": [
           "Diaphragm",
           "Coil",
@@ -15462,7 +15469,7 @@
         "ask": [
           {
             "q": "Why do the contacts open and close?",
-            "a": "When the diaphragm is pulled, the metal attached to it moves and opens the contacts. When the current stops, the plate returns and the contacts close again."
+            "a": "A pusher on the diaphragm pushes the contact leaf spring, so the contacts part. When the current stops, the diaphragm springs back and the contacts close again."
           },
           {
             "q": "Why is the horn needed?",
@@ -15474,53 +15481,61 @@
         "겉모습": "Outside",
         "스위치를 켜면 코일이 전자석이 되어 진동판을 끌어요.": "Turn on the switch and the coil becomes an electromagnet, pulling the diaphragm.",
         "진동판": "Diaphragm",
-        "붙는 순간 접점이 열려 전류가 끊기고, 판은 다시 돌아와요 — 이것이 반복돼요.": "The instant it touches, the contacts open and the current stops, and the plate returns — this repeats.",
+        "판이 끌려오면 접점이 열려 전류가 끊기고, 판은 다시 튕겨 돌아와요 — 이것이 반복돼요.": "As the plate is pulled in, the contacts open and the current stops, and the plate springs back — this repeats.",
         "나팔": "Horn",
         "떨리는 판이 나팔의 공기를 흔들어 큰 소리가 나요.": "The vibrating plate shakes the horn's air, making a loud sound."
       },
       "controls": {
-        "소리": "Sound",
-        "조용": "Quiet",
-        "보통": "Normal",
-        "크게": "Loud"
+        "스위치": "Switch",
+        "끔": "Off",
+        "켬": "On"
       },
       "tags": {
         "나팔": "Horn",
         "소리": "Sound",
         "쇠심": "Iron core",
-        "전류 점": "Current dot",
         "접점": "Contacts",
         "진동판": "Diaphragm",
-        "코일": "Coil"
+        "코일": "Coil",
+        "공기 떨림": "Air vibration",
+        "넓은 입": "Wide mouth",
+        "스위치": "Switch",
+        "전지": "Battery",
+        "좁은 입구": "Narrow throat"
       },
       "notes": {
-        "소리 세기": "Sound level",
-        "떨림": "Vibration",
+        "스위치": "Switch",
+        "접점": "Contacts",
         "전류": "Current",
         "단계": "Step"
       },
       "phrases": {
-        "칸": "unit",
-        "끊김": "Broken",
-        "커지는 중": "Growing",
+        "끊김": "Cut off",
         "스위치를 켜면 코일이 전자석이 되어 진동판을 끌어요.": "Turn on the switch and the coil becomes an electromagnet, pulling the diaphragm.",
-        "떨림을 화면에서 볼 수 있게 아주 천천히 크게 그렸어요(실물은 초당 수백 번이에요).": "The vibration is drawn very slowly and large so you can see it (the real one shakes hundreds of times a second).",
-        "접점의 열림·닫힘은 판이 접점에서 떨어졌다 붙는 모습과 붉은 번쩍임으로 나타냈어요.": "The opening and closing of the contacts is shown by the plate leaving and touching the contact, with a red flash.",
-        "실물에서는 전자석·접점이 나팔 몸통 안에 들어 있지만, 모형에서는 몸통 밖에 따로 놓아 속이 보이게 그렸어요.": "In the real one the electromagnet and contacts sit inside the horn body; the model places them outside so you can see inside.",
-        "지나감": "Flowing",
-        "소리 남": "Sound remains",
-        "작아지는 중": "Shrinking",
-        "쉼": "Rest",
-        "소리 조절 중": "Adjusting the sound",
-        "붙는 순간 접점이 열려 전류가 끊기고, 판은 다시 돌아와요 — 이것이 반복돼요.": "The instant it touches, the contacts open and the current stops, and the plate returns — this repeats.",
-        "떨리는 판이 나팔의 공기를 흔들어 큰 소리가 나요.": "The vibrating plate shakes the horn's air, making a loud sound."
+        "떨리는 판이 나팔의 공기를 흔들어 큰 소리가 나요.": "The vibrating plate shakes the horn's air, making a loud sound.",
+        "끔": "Off",
+        "닫힘": "Closed",
+        "쉬는 중": "Idle",
+        "보라색 화살표 = 누르는 힘, 파란 점 = 전기. 전지는 실제보다 훨씬 작게 그렸어요.": "Purple arrow = the pressing force, blue dots = electricity. The battery is drawn much smaller than the real one.",
+        "실물은 1초에 수백 번 떨려요. 화면에서는 아주 느리게, 움직임과 접점 틈은 크게 그렸어요.": "The real one vibrates hundreds of times a second. On screen it is very slow, and the motion and contact gap are drawn large.",
+        "스위치를 눌러요": "Press the switch",
+        "켬": "On",
+        "흐름": "Flowing",
+        "전자석이 판을 당겨요": "The electromagnet pulls the plate",
+        "열림": "Open",
+        "접점이 열렸어요": "The contacts have opened",
+        "판이 되튕겨 돌아와요": "The plate springs back",
+        "손을 떼요": "Let go",
+        "판이 끌려오면 접점이 열려 전류가 끊기고, 판은 다시 튕겨 돌아와요 — 이것이 반복돼요.": "As the plate is pulled in, the contacts open and the current stops, and the plate springs back — this repeats.",
+        "주황 화살표 = 전자석이 당기는 힘, 초록 화살표 = 판이 되튕기는 힘. 속을 보이려고 앞쪽 반과 나팔을 떼어 냈어요.": "Orange arrow = the electromagnet's pull, green arrow = the plate springing back. The front half and the horn are removed to show the inside.",
+        "나팔 덮개를 떼어 소용돌이 길을 보였어요. 하늘색 띠는 나아가는 공기의 떨림이에요.": "The horn cover is removed to show the spiral path. The sky-blue bands are air vibrations moving outward."
       }
     },
     "174": {
       "text": {
         "title": "Fuel level float",
         "where": "Inside a car's fuel tank",
-        "principle": "The float arm moves along a resistance strip to report how much is left.",
+        "principle": "A wiper on the float arm moves over a resistance plate to report how much is left.",
         "easy": "A float is drifting in the fuel tank. When the fuel drops, the float sinks, the arm tilts, and the wiper on the arm slides down the resistance plate. The electric signal changes with the wiper's place, moving the fuel gauge on the dashboard.",
         "aka": "Fuel gauge sensor, float sensor",
         "why": "The fuel sits in a tank you cannot see into. Measuring what is left with a floating float lets the driver know from the dashboard.",
@@ -15534,7 +15549,7 @@
         "ask": [
           {
             "q": "What happens to the arm when the fuel is half left?",
-            "a": "The float drifts at a middle height, the arm tilts to a middle angle, and the wiper sits in the middle of the plate."
+            "a": "The float drifts at a middle height, the arm is nearly level, and the wiper sits in the middle of the plate."
           },
           {
             "q": "What if the wiper leaves the plate?",
@@ -15562,7 +15577,10 @@
         "연료": "Fuel",
         "저항 판": "Resistance plate",
         "탱크": "Tank",
-        "팔": "Arm"
+        "팔": "Arm",
+        "연료 나가는 관": "Fuel supply pipe",
+        "연료계": "Fuel gauge",
+        "주유구": "Filler neck"
       },
       "notes": {
         "연료": "Fuel",
@@ -15574,50 +15592,50 @@
         "칸": "unit",
         "빠지는 중": "Draining",
         "연료가 빠지면 뜨개가 가라앉아요.": "When the fuel drains, the float sinks.",
-        "연료는 노란 기둥 하나로 줄였어요(기름 전체는 생략).": "The fuel is drawn as one yellow column (the whole oil is omitted).",
-        "저항 판은 실제의 코일 대신 단순 판 하나로 그렸어요. 연료가 찼을 때는 판 아래쪽이 연료 기둥 뒤에 가려져요.": "The resistance plate is drawn as one simple plate instead of the real coil. When the tank is full, the plate's lower part hides behind the fuel column.",
-        "뜨개는 실제보다 크게 그렸어요.": "The float is drawn larger than the real one.",
         "빈 채": "Empty",
         "채우는 중": "Filling",
         "가득": "Full",
         "연료 조절 중": "Adjusting the fuel",
         "뜨개 팔이 기울면서 문지르개가 저항 판 위를 내려가요.": "The float arm tilts and the wiper slides down the resistance plate.",
-        "문지르개 자리가 곧 남은 연료의 신호예요.": "The wiper's place is the signal for the fuel left."
+        "문지르개 자리가 곧 남은 연료의 신호예요.": "The wiper's place is the signal for the fuel left.",
+        "속이 보이게 탱크 앞쪽 반을 잘라 내고, 연료는 안쪽 면까지만 그렸어요.": "The front half of the tank is cut away to show the inside, and the fuel is drawn only up to the inner faces.",
+        "이 모형은 연료가 많을수록 저항이 작아 전류가 많이 흘러요. 반대로 만든 차도 있어요.": "In this model, more fuel means less resistance and more current. Some cars are built the other way round.",
+        "연료계는 잘 보이게 실제보다 훨씬 크게 그려 탱크 옆에 세웠고, 팔과 전선, 전류 점은 굵게 그렸어요.": "The fuel gauge is drawn much larger than real and stood beside the tank, and the arm, wires and current dots are drawn thick."
       }
     },
     "175": {
       "text": {
         "title": "Variable-pitch propeller",
         "where": "Inside an airplane's propeller shaft",
-        "principle": "A push rod in the center tube twists both blade roots together.",
-        "easy": "A push rod sits inside the propeller shaft. Push the rod back and forth and the slanted grooves on its head push the pins at the blade roots. The pins sit a little away from the blades' spin axis, so the pushing force twists the roots. Both blades' pins are pushed in the same groove, so both blades' angles always change together.",
+        "principle": "A push rod in the hub twists the roots of both blades together.",
+        "easy": "Inside the hub at the center of the propeller are a piston and a push rod. When oil pushes the piston back, the groove on the push rod pushes the pins on the blade roots. The pins sit a little off the axis the blades turn about, so even a straight push turns the roots. When the oil drains, the spring pushes the piston back and the blade angle gets smaller again.",
         "aka": "Variable-pitch propeller",
-        "why": "A plane needs different blade angles for takeoff and for high flight. Changing the blade angle with a push rod lets one blade do both jobs well.",
+        "why": "A plane needs different blade angles for takeoff and for fast flight. Changing the blade angle with a push rod lets one propeller do both jobs well.",
         "parts": [
           "Blades",
-          "Yoke",
+          "Piston",
           "Push rod",
-          "Groove wall",
-          "Pins"
+          "Pins",
+          "Spring"
         ],
         "ask": [
           {
             "q": "Why do both blades' angles always stay equal?",
-            "a": "Because both pins are pushed together in grooves of the same slope, one blade alone cannot twist."
+            "a": "Both pins sit in grooves on the same push rod. When the rod moves, both pins are pushed by the same amount."
           },
           {
-            "q": "What happens when you pull the push rod?",
-            "a": "The opposite wall of the groove pushes the pins the other way, and the blade angle shrinks back."
+            "q": "What happens to the blades when the oil drains?",
+            "a": "The compressed spring pushes the piston forward again. The other wall of the groove pushes the pins, and the blade angle gets smaller again."
           }
         ]
       },
       "stages": {
         "겉모습": "Outside",
-        "밀대가 앞뒤로 움직이며 두 날개의 각을 함께 바꿔요.": "The push rod moves back and forth, changing both blades' angles together.",
-        "뿌리": "Root",
-        "날개 뿌리가 도는 축을 두레 돌아요.": "It turns around the axis the blade roots spin on.",
+        "도는 동안 두 날개가 함께 비틀려요. 이륙할 때는 잘게, 빠르게 날 때는 굵게 해요.": "While spinning, both blades twist together: fine pitch for takeoff, coarse pitch for fast flight.",
+        "통 속": "Inside the hub",
+        "기름이 피스톤을 뒤로 밀면 밀대가 두 날개의 핀을 함께 밀어요. 기름이 빠지면 용수철이 되밀어요.": "When oil pushes the piston back, the push rod pushes both blades' pins together. When the oil drains, the spring pushes back.",
         "홈": "Groove",
-        "기울어진 홈 벽이 핀을 밀어 비틀어요.": "The slanted groove wall pushes the pin and twists it."
+        "홈 벽이 핀을 밀면 날개 밑동이 도는 축 둘레로 돌아요.": "When the groove wall pushes the pin, the blade root turns about its axis."
       },
       "controls": {
         "피치": "Pitch",
@@ -15627,31 +15645,40 @@
       },
       "tags": {
         "날개": "Blade",
-        "도는 축": "Spin axis",
+        "도는 축": "Blade turning axis",
         "밀대": "Push rod",
-        "뿌리": "Root",
-        "요크": "Yoke",
         "핀": "Pin",
         "허브": "Hub",
-        "홈 벽": "Groove wall"
+        "홈 벽": "Groove wall",
+        "기름": "Oil",
+        "날개 밑동": "Blade root",
+        "엔진 덮개": "Engine cowling",
+        "용수철": "Spring",
+        "코 덮개": "Spinner",
+        "피스톤": "Piston"
       },
       "notes": {
         "피치 각": "Pitch angle",
-        "밀대": "Push rod",
         "밀대 이동": "Rod travel",
         "단계": "Step"
       },
       "phrases": {
-        "칸": "unit",
-        "굵게 하는 중": "Making coarser",
+        "굵게 하는 중": "Coarsening pitch",
         "밀대가 앞뒤로 움직이며 두 날개의 각을 함께 바꿔요.": "The push rod moves back and forth, changing both blades' angles together.",
-        "허브를 앞쪽 절반 잘라 안이 보이게 그렸어요(실물은 둥근 통 안에 숨어 있어요).": "The hub is drawn with its front half cut away so you can see inside (the real one hides in a round tube).",
-        "프로펠러가 돌아가는 모습은 생략하고 날개 각이 바뀌는 장치만 그렸어요.": "The spinning of the propeller is omitted; only the blade-angle mechanism is drawn.",
-        "실물은 유압·전기로 밀지만 모형은 밀대 하나로 줄였어요.": "The real one pushes with hydraulics or electricity; the model is drawn as one push rod.",
-        "잘게로": "To fine",
+        "잘게로": "Toward fine",
         "피치 조절 중": "Adjusting the pitch",
-        "날개 뿌리가 도는 축을 두레 돌아요.": "It turns around the axis the blade roots spin on.",
-        "기울어진 홈 벽이 핀을 밀어 비틀어요.": "The slanted groove wall pushes the pin and twists it."
+        "잘게 둠(이륙할 때)": "Held fine (takeoff)",
+        "비행기는 앞부분만 잘라 그렸어요.": "Only the front part of the airplane is drawn.",
+        "지름 190cm 프로펠러로 잡은 모형 값이고, 도는 모습과 바람은 아주 느리게 그렸어요.": "Values are model values for a 190 cm propeller; the spinning and the air flow are drawn very slowly.",
+        "하늘색 줄은 맞바람이에요. 비행기가 빨라지면 맞바람도 빨라져서 날개를 굵게 비틀어요.": "The sky-blue lines are the oncoming air. As the plane speeds up, the air comes faster, so the blades are twisted to a coarse pitch.",
+        "굵게 둠(빠르게 날 때)": "Held coarse (fast flight)",
+        "기름이 피스톤을 뒤로 밀면 밀대가 핀을 끌고 가서 두 날개가 함께 비틀려요. 기름이 빠지면 용수철이 되밀어요.": "When oil pushes the piston back, the push rod carries the pins along and both blades twist together. When the oil drains, the spring pushes back.",
+        "앞쪽 반을 잘라 속을 보였어요. 살구색이 잘린 면이고, 날개는 밑동만 남기고 도는 모습은 멈췄어요.": "The front half is cut away to show the inside. Apricot marks the cut faces; only the blade roots are kept and the spinning is stopped.",
+        "갈색 화살표는 기름이 미는 힘, 초록 화살표는 용수철이 미는 힘이에요. 보라색 화살표는 날개가 비틀리는 쪽인데, 두 날개가 마주 보고 있어서 앞에서 보면 서로 반대로 보여요.": "The brown arrow is the oil's push and the green arrow is the spring's push. The purple arrows show which way the blades twist; since the two blades face opposite ways, they look opposite from the front.",
+        "제품마다 미는 방법이 달라요. 여기서는 기름과 용수철을 쓰는 것을 골랐고, 기름을 보내는 조절 장치는 그리지 않았어요.": "Products differ in how they push. This one uses oil and a spring; the governor that sends the oil is not drawn.",
+        "핀이 날개가 도는 축에서 비켜나 있어요. 그래서 홈 벽이 핀을 곧게 밀어도 날개 밑동은 돌아요.": "The pin sits off the axis the blade turns about. So even when the groove wall pushes it straight, the blade root turns.",
+        "위 날개는 떼어 놓고 아래 날개의 핀을 위에서 봐요. 빈 홈은 위 날개의 핀 자리예요.": "The upper blade is removed and you look down on the lower blade's pin. The empty groove is where the upper blade's pin goes.",
+        "보라색 화살표는 밀대와 날개 밑동이 움직이는 쪽이에요.": "The purple arrows show which way the push rod and blade root move."
       }
     },
     "176": {
@@ -15659,9 +15686,9 @@
         "title": "Anchor windlass",
         "where": "On the aft deck of a ship",
         "principle": "The grooved wheel bites the chain and winds it in, and the pawl keeps it from running back.",
-        "easy": "Turn the crank, and the teeth of the grooved wheel bite the chain links one by one and wind the anchor up. The anchor hangs on the chain and rises little by little. Let go, and the anchor's weight tries to turn the wheel backward, but the pawl catches the teeth, so the wheel cannot turn back.",
+        "easy": "Turn the crank, and the teeth of the grooved wheel bite the chain links one by one and wind the anchor up. The anchor hangs on the chain and rises little by little. Let go, and the anchor's weight tries to turn the wheel backward, but the pawl catches the ratchet teeth, so the wheel cannot turn back.",
         "aka": "Windlass, anchor winch",
-        "why": "An anchor is far too heavy to lift by hand. With a wheel whose teeth bite the chain and a pawl that stops it from running back, even a small force can raise the anchor.",
+        "why": "An anchor and its chain are too heavy to keep pulling by hand. Turning a small wheel with a long crank lets a small force wind them in, and with a pawl nothing runs back even if you let go partway.",
         "parts": [
           "Grooved wheel",
           "Chain",
@@ -15672,11 +15699,11 @@
         "ask": [
           {
             "q": "If you let go, why doesn't the anchor sink back down?",
-            "a": "The pawl catches the wheel's teeth and blocks it from turning back. The teeth pass in the winding direction, but they catch in the other direction."
+            "a": "The pawl catches on the straight face of the ratchet wheel and stops it from turning backward. In the winding direction it rides over the sloped face."
           },
           {
             "q": "Why does the wheel need teeth?",
-            "a": "A smooth wheel would let the chain slip. The teeth have to bite the links one by one for the force to carry through."
+            "a": "A smooth wheel would let the chain slip. The teeth have to hook the links one by one for the force to carry through."
           }
         ]
       },
@@ -15701,38 +15728,43 @@
         "이끝": "Tooth tip",
         "축": "Shaft",
         "크랭크": "Crank",
-        "홈 바퀴": "Grooved wheel"
+        "홈 바퀴": "Grooved wheel",
+        "멈춤 톱니바퀴": "Ratchet wheel"
       },
       "notes": {
         "닻 높이": "Anchor height",
         "감은 양": "Amount wound",
         "멈춤쇠": "Pawl",
+        "색과 화살표": "Colors and arrows",
         "단계": "Step"
       },
       "phrases": {
-        "칸": "units",
+        "칸": "notches",
         "흔들림": "Rocking",
         "감는 중": "Winding",
         "크랭크가 바퀴를 돌리면 사슬을 물어 닻을 감아 올려요.": "When the crank turns the wheel, it bites the chain and winds the anchor up.",
-        "사슬을 링크 몇 개로 줄여 그렸어요(실물은 수십 미터예요).": "The chain is drawn with just a few links (the real one is tens of meters long).",
-        "배 안쪽 사슬 창고는 생략하고 뭉치 하나로 그렸어요.": "The chain locker inside the ship is left out and drawn as one bundle.",
-        "바퀴가 돌아가는 속도를 아주 느리게 그렸어요(실물은 크랭크로 빠르게 돌려요).": "The wheel is drawn turning very slowly (in real life you turn it fast with the crank).",
-        "멈춤쇠를 바퀴 이끝 앞면에 나란히 그렸어요(실물은 이 사이에 걸어요).": "The pawl is drawn beside the front face of the tooth tips (in real life it hooks between the teeth).",
         "물림": "Engaged",
         "멈춤쇠 버팀": "Pawl holding",
-        "버팀(떨림)": "Holding (shaking)",
         "감기 조절 중": "Adjusting the winding",
         "바퀴의 이가 사슬 링크를 한 칸씩 물어요.": "The teeth of the wheel bite the chain links one by one.",
-        "손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep it from running back."
+        "손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep it from running back.",
+        "기다리는 중": "Waiting",
+        "보라색 화살표 = 손이 크랭크를 돌리는 방향, 주황색 화살표 = 닻의 무게": "Purple arrow = the direction your hand turns the crank, orange arrow = the anchor's weight",
+        "닻을 내릴 때는 크랭크를 잡은 채 멈춤쇠를 젖히고 천천히 되돌려요.": "To lower the anchor, hold the crank, flip the pawl back and turn slowly the other way.",
+        "사슬은 짧고 굵게, 닻은 조금 작게 그렸어요(실물은 사슬이 수십 미터예요). 배는 뒤끝만 잘라 그렸어요.": "The chain is drawn short and thick and the anchor a bit small (a real chain is tens of meters long). Only the stern end of the ship is drawn.",
+        "배 뒤끝과 사슬 창고는 앞을 잘라 속이 보이게 그렸어요.": "The front of the stern and chain locker is cut away to show the inside.",
+        "내리는 중": "Lowering",
+        "젖힘": "Flipped back",
+        "홈과 이가 보이도록 앞 받침과 톱니바퀴를 치웠어요.": "The front support and ratchet wheel are removed so the pockets and teeth can be seen."
       }
     },
     "177": {
       "text": {
         "title": "Swiveling boat drive",
-        "where": "In the stern drive unit of a boat",
+        "where": "Under the stern of a harbor tugboat",
         "principle": "Two pairs of bevel gears spin the blades, and the whole unit turns to change direction.",
-        "easy": "The engine's sideways rotation is bent twice by two pairs of bevel gears and carried down to the propeller. When the lower unit turns as a whole, the direction the propeller pushes changes, and the boat turns left or right.",
-        "aka": "Z-drive, stern drive",
+        "easy": "The engine's horizontal rotation is turned twice by two pairs of bevel gears and carried down to the propeller. When the lower unit turns as a whole, the direction in which the propeller pushes the water changes, and the boat turns left or right.",
+        "aka": "Azimuth thruster, Z-drive",
         "why": "Instead of a rudder, the boat turns by swiveling the direction of the propeller. If the whole lower unit, which carries the rotation through bevel gears, turns as one piece, a single device can do both pushing and steering.",
         "parts": [
           "Bevel gears",
@@ -15747,7 +15779,7 @@
           },
           {
             "q": "Why are two pairs of bevel gears needed?",
-            "a": "The engine's sideways rotation has to be bent down to vertical and then bent again to horizontal to reach the propeller, so it turns twice."
+            "a": "The engine's horizontal rotation has to be bent down to vertical and then bent again to horizontal to reach the propeller, so it turns twice."
           }
         ]
       },
@@ -15757,7 +15789,7 @@
         "꺾인 기어": "Bevel gears",
         "꺾인 기어 두 쌍이 회전을 두 번 꺾어 전해요.": "Two pairs of bevel gears bend the rotation twice and carry it down.",
         "조종": "Steering",
-        "세로축 아래 이가 도는 축의 이를 물어 함께 돌아요.": "The lower teeth of the vertical shaft mesh with the teeth of the turning shaft and turn with it."
+        "조종 모터의 작은 기어가 큰 기어 고리를 돌리면, 거기 붙은 아래유닛이 통째로 돌아요.": "When the steering motor's small gear turns the large gear ring, the lower unit fixed to it turns as a whole."
       },
       "controls": {
         "조종": "Steering",
@@ -15771,28 +15803,31 @@
         "세로축": "Vertical shaft",
         "아래유닛": "Lower unit",
         "엔진": "Engine",
-        "조종축": "Steering axis",
-        "프로펠러": "Propeller"
+        "프로펠러": "Propeller",
+        "밀려 나가는 물": "Water pushed out",
+        "배를 미는 힘": "Force pushing the boat",
+        "작은 기어": "Small gear",
+        "조종 모터": "Steering motor",
+        "큰 기어 고리": "Large gear ring"
       },
       "notes": {
         "조종각": "Steering angle",
         "프로펠러": "Propeller",
-        "방향": "Direction",
-        "단계": "Step"
+        "방향": "Direction"
       },
       "phrases": {
-        "15 rpm(모형)": "15 rpm (model)",
         "직진": "Straight",
         "아래유닛이 통째로 돌아 프로펠러 방향이 바뀌어요.": "The lower unit turns as a whole, so the direction of the propeller changes.",
-        "아래유닛 앞면을 잘라 베벌이 보이게 그렸어요.": "The front face of the lower unit is cut away so the bevel gears show.",
-        "베벌의 이 모양을 단순하게 줄였어요.": "The shape of the bevel gear teeth is simplified.",
         "회전 속도를 아주 느리게 그렸어요(실물은 엔진으로 빠르게 돌아요).": "The rotation is drawn very slowly (in real life the engine spins it fast).",
         "우회전": "Turn right",
-        "돌아서는 중": "Turning",
         "좌회전": "Turn left",
-        "조종 중": "Steering",
         "꺾인 기어 두 쌍이 회전을 두 번 꺾어 전해요.": "Two pairs of bevel gears bend the rotation twice and carry it down.",
-        "세로축 아래 이가 도는 축의 이를 물어 함께 돌아요.": "The lower teeth of the vertical shaft mesh with the teeth of the turning shaft and turn with it."
+        "18 rpm(모형)": "18 rpm (model)",
+        "파란 점과 화살표 = 프로펠러가 뒤로 미는 물, 빨간 화살표 = 그 물이 되밀어 배를 미는 힘.": "Blue dots and arrows = water the propeller pushes backward; red arrow = the water pushing back, which drives the boat.",
+        "추진기가 보이게 배꼬리 둘레의 물은 잘라 냈어요. 추진기는 배에 견주어 조금 크게, 배는 조금만 돌게 그렸어요.": "The water around the stern is cut away to show the thruster. The thruster is drawn a bit large for the boat, and the boat turns only a little.",
+        "속이 보이게 배와 기어 상자의 앞쪽 반을 잘라 냈어요. 같은 색은 한 몸으로 도는 부품이에요.": "The front half of the boat and gearbox is cut away to show the inside. Parts in the same color turn as one piece.",
+        "조종 모터의 작은 기어가 큰 기어 고리를 돌리면, 거기 붙은 아래유닛이 통째로 돌아요.": "When the steering motor's small gear turns the large gear ring, the lower unit fixed to it turns as a whole.",
+        "배의 앞쪽 반을 잘라 냈어요. 실물에는 한 바퀴 빙 돌 수 있는 것이 많지만 여기서는 40°까지만 돌려요.": "The front half of the boat is cut away. Many real units can turn all the way around, but here it turns only up to 40°."
       }
     },
     "178": {

@@ -4,22 +4,22 @@
     "title": "Scissor car jack",
     "where": "On a vehicle-service floor",
     "principle": "Turning the screw narrows the diamond and lifts the car.",
-    "easy": "Turn the crank and the screw inside turns. When the two sliders on the screw move inward, the scissor arms straighten and raise the stand, and the car on it rises too. Turning the other way folds the arms down.",
-    "parts": ["Crank", "Lead screw", "Scissor arms", "Sliders", "Stand"],
+    "easy": "Turn the crank and the long horizontal screw turns. As the screw pulls the two side joints of the diamond toward the middle, the four arms stand up, raising the saddle and the car on it. Turning the other way lays the arms flat and lowers it.",
+    "parts": ["Crank", "Screw", "Screw nut", "Scissor arms", "Saddle", "Base plate"],
     "aka": "Scissor jack",
-    "why": "To lift a heavy car by hand you must magnify a small force. The screw gathers the sliders little by little, and the scissor arms magnify that force to lift slowly and safely.",
+    "why": "To lift a heavy car by hand you must magnify a small force. Turning the crank many times makes the screw pull little by little, so you can lift slowly with little force, and the screw does not unwind by itself when you let go.",
     "ask": [
-      { "q": "If you turn the screw one full turn, does the car rise a lot?", "a": "It rises only a little. In return the force is magnified so even finger strength can lift a heavy car." },
-      { "q": "Which is higher, the arms folded or spread?", "a": "The more the arms spread (the larger the flattening angle), the higher the crossing point and the stand. The folded state is the lowest." }
+      { "q": "If you turn the crank one full turn, does the car rise a lot?", "a": "It rises only a little. In return, because you turn it many times, you can lift a heavy car with little force." },
+      { "q": "Which is higher: the diamond squashed flat sideways, or stretched tall?", "a": "Stretched tall. The closer the two side joints get, the more the arms stand up and the higher the saddle goes." }
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms spread, lifting the car.",
+    "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms open, lifting the car.",
     "가위": "Scissor",
-    "나사가 돌면 미끄럼이 모여 팔이 펴져요.": "The screw turns, the sliders gather, and the arms spread.",
-    "받침대": "Stand",
-    "받침대가 차를 들어 올려요.": "The stand lifts the car."
+    "나사가 돌면 양옆 이음이 모여 팔이 일어서요.": "The screw turns, the two side joints draw together, and the arms stand up.",
+    "받침대": "Saddle",
+    "받침대가 차를 들어 올려요.": "The saddle lifts the car."
   },
   "controls": {
     "크랭크": "Crank",
@@ -29,32 +29,32 @@
   },
   "tags": {
     "가위 팔": "Scissor arm",
-    "교차 핀": "Crossing pin",
     "나사": "Screw",
-    "미끄럼": "Slider",
-    "받침대": "Stand",
-    "차": "Car",
-    "크랭크": "Crank"
+    "받침대": "Saddle",
+    "크랭크": "Crank",
+    "나사 너트": "Screw nut",
+    "차 문턱": "Car sill",
+    "톱니": "Gear teeth"
   },
   "notes": {
-    "받침대 높이": "Stand height",
+    "받침대 높이": "Saddle height",
     "팔 각": "Arm angle",
-    "미끄럼": "Slider",
+    "옆 이음 이동": "Side joint travel",
     "단계": "Step"
   },
   "phrases": {
     "칸": "unit",
     "올리는 중": "Raising",
-    "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms spread, lifting the car.",
-    "팔을 2개로 줄였어요(실물은 4개가 교차해요).": "The arms are drawn as two (real jacks have four crossing).",
-    "차는 판과 바퀴 실루엣으로 줄였어요.": "The car is drawn as a plate-and-wheel silhouette.",
-    "나사의 산은 표식 점이 도는 것으로 보였어요.": "The screw's thread is shown as a marker dot going around.",
-    "구멍은 생략하고 부품이 겹치는 것으로 맞물림을 보였어요.": "Holes are omitted; the meshing is shown by the parts overlapping.",
+    "크랭크를 돌리면 가위가 펴지며 차가 올라가요.": "Turn the crank and the scissor arms open, lifting the car.",
     "들어 올린 채": "Held raised",
     "내리는 중": "Lowering",
-    "쉼": "Rest",
     "크랭크 조절 중": "Adjusting the crank",
-    "나사가 돌면 미끄럼이 모여 팔이 펴져요.": "The screw turns, the sliders gather, and the arms spread.",
-    "받침대가 차를 들어 올려요.": "The stand lifts the car."
+    "받침대가 차를 들어 올려요.": "The saddle lifts the car.",
+    "기다리는 중": "Waiting",
+    "팔 끝의 톱니가 맞물려 두 팔이 똑같이 일어서요.": "The teeth at the arm ends mesh, so both arms stand up by the same amount.",
+    "차는 바퀴 하나와 문턱이 있는 옆 아랫부분만 잘라 그렸어요.": "Only the lower side of the car is drawn, cut out with one wheel and the sill.",
+    "나사산은 굵게, 크랭크 손잡이는 짧게 그렸어요.": "The screw thread is drawn coarse and the crank handle short.",
+    "나사가 돌면 양옆 이음이 모여 팔이 일어서요.": "The screw turns, the two side joints draw together, and the arms stand up.",
+    "차는 문턱 한 토막만 그렸어요.": "Only a short piece of the car sill is drawn."
   }
 }

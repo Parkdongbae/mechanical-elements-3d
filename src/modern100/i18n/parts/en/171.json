@@ -3,13 +3,13 @@
   "text": {
     "title": "Parking brake lever",
     "where": "Beside the driver's seat floor",
-    "principle": "Pulling pulls a cable, and ratchet teeth and a pawl hold the lever in place.",
+    "principle": "Pulling the lever pulls a cable, and ratchet teeth and a pawl hold it in place.",
     "easy": "Pull the lever up and the teeth below catch on the pawl, so the lever stays even after you let go. At the same time the cable pulls and locks the rear-wheel brakes. Press the release button and the pawl moves aside, letting the spring return the lever.",
     "parts": ["Lever arm", "Ratchet teeth", "Pawl", "Release button", "Cable"],
     "aka": "Parking brake, hand brake",
     "why": "A car stopped on a hill can slide because gears alone cannot hold it. Ratchet teeth and a pawl remember how far you pulled, so it is safe.",
     "ask": [
-      { "q": "On a steep hill, how far should you pull the lever?", "a": "The steeper the hill, the farther you pull until all the teeth catch. A click at each tooth is the signal that it caught." },
+      { "q": "On a steep hill, how far should you pull the lever?", "a": "On a steep hill, pull hard so the pawl catches a higher notch. The click each time it passes a tooth tells you it is catching." },
       { "q": "What happens if you pull without pressing the release button?", "a": "The pawl blocks it, so an already pulled lever only pulls farther. To release it you must press the button." }
     ]
   },
@@ -24,39 +24,45 @@
   "controls": {
     "손잡이": "Lever",
     "해제": "Release",
-    "안쪽": "Inner",
     "당김": "Pulled"
   },
   "tags": {
     "걸쇠": "Pawl",
-    "끝 단추": "End button",
-    "모터": "Motor",
     "손잡이": "Lever",
-    "안내 관": "Guide tube",
     "케이블": "Cable",
-    "톱니": "Ratchet teeth"
+    "톱니": "Ratchet teeth",
+    "단추 용수철": "Button spring",
+    "되돌림 용수철": "Return spring",
+    "뒷바퀴 브레이크": "Rear-wheel brake",
+    "브레이크 드럼": "Brake drum",
+    "브레이크 슈": "Brake shoe",
+    "톱니판": "Toothed plate",
+    "해제 단추": "Release button",
+    "해제 막대": "Release rod"
   },
   "notes": {
     "당김 각": "Pull angle",
     "물림 톱니": "Engaged teeth",
-    "케이블": "Cable",
+    "뒷바퀴 브레이크": "Rear-wheel brake",
     "단계": "Step"
   },
   "phrases": {
-    "느슨": "Slack",
     "당기는 중": "Pulling",
     "손잡이를 당기면 톱니가 걸쇠에 걸려 그 자리에 멈춰요.": "Pull the lever and the teeth catch on the pawl, holding it in place.",
-    "톱니 4개와 각 11.25°는 보기 쉽게 크게 그렸어요.": "The 4 teeth and the 11.25° angle are drawn large for easy viewing.",
-    "케이블은 두 점을 잇는 굵은 줄 하나로 줄였어요.": "The cable is drawn as one thick line joining two points.",
-    "실물의 해제 연결 장치(로드)는 생략하고 단추가 걸쇠를 직접 드는 것으로 그렸어요.": "The real release linkage (rod) is omitted; the button lifts the pawl directly.",
-    "실물에서는 케이블이 안내 관 너머로 잡아당겨지지만, 모형은 두 점 사이 거리가 늘었다 줄어드는 것으로 그렸어요.": "In the real thing the cable pulls through a guide tube; the model draws it as the distance between two points stretching and shrinking.",
-    "손잡이를 되돌리는 용수철은 몸속에 숨어 있다고 보고 그리지 않았어요.": "The spring that returns the lever is hidden inside the body, so it is not drawn.",
-    "당겨짐": "Pulled",
     "잠김": "Locked",
     "놓는 중": "Releasing",
     "쉼": "Rest",
     "조작 중": "Operating",
     "걸쇠가 톱니를 받쳐 손을 떼도 손잡이가 내려오지 않아요.": "The pawl supports the teeth, so the lever does not come down even after you let go.",
-    "해제 단추를 누르면 걸쇠가 비켜 용수철이 손잡이를 되돌려요.": "Press the release button and the pawl moves aside, letting the spring return the lever."
+    "해제 단추를 누르면 걸쇠가 비켜 용수철이 손잡이를 되돌려요.": "Press the release button and the pawl moves aside, letting the spring return the lever.",
+    "풀림": "Released",
+    "잡음": "Applied",
+    "걸쇠가 막는 중": "Held by the pawl",
+    "내릴 때는 살짝 더 당겨 걸쇠의 힘을 뺀 뒤 단추를 눌러요.": "To lower it, pull up a little to take the load off the pawl, then press the button.",
+    "보라 화살표는 손의 힘, 빨간 화살표는 브레이크 슈가 드럼을 누르는 힘이에요.": "The purple arrow is the force of your hand; the red arrows are the brake shoes pushing on the drum.",
+    "속을 보려고 브레이크 드럼의 앞면을 잘라 냈어요. 살구색이 잘린 면이에요.": "The front of the brake drum is cut away to show the inside. The apricot color marks the cut faces.",
+    "속을 보려고 손잡이와 드럼의 앞쪽을 잘라 냈어요. 살구색이 잘린 면이에요.": "The front of the lever and the drum is cut away to show the inside. The apricot color marks the cut faces.",
+    "톱니 8칸과 한 칸 4°는 보기 쉽게 크게 그렸어요.": "The 8 notches, 4° each, are drawn large so they are easy to see.",
+    "케이블은 실제로 차 뒤까지 길게 가요. 여기서는 짧게 줄였어요.": "The real cable runs a long way to the back of the car. Here it is shortened."
   }
 }
