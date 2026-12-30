@@ -716,7 +716,7 @@ export default function buildD176(): ModernModel {
     const principle = [
       '크랭크가 바퀴를 돌리면 사슬을 물어 닻을 감아 올려요.',
       '바퀴의 이가 사슬 링크를 한 칸씩 물어요.',
-      '손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.'
+      '손을 놓으면 멈춤쇠가 톱니에 걸려 되돌림을 막아요.'
     ];
     out.push({ label: '원리', value: principle[stage]! });
     out.push({ label: '색과 화살표', value: '보라색 화살표 = 손이 크랭크를 돌리는 방향, 주황색 화살표 = 닻의 무게' });
@@ -735,7 +735,7 @@ export default function buildD176(): ModernModel {
     stages: [
       { id: 'look', label: '겉모습', hint: '크랭크가 바퀴를 돌리면 사슬을 물어 닻을 감아 올려요.', view: VIEW0 },
       { id: 'wheel', label: '바퀴', hint: '바퀴의 이가 사슬 링크를 한 칸씩 물어요.', view: { pos: [-0.56, 1.84 + LIFT_Y, 1.1], target: [K.CX - 0.02, 1.68 + LIFT_Y, 0] } },
-      { id: 'pawl', label: '멈춤쇠', hint: '손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.', view: { pos: [-0.24, 1.86 + LIFT_Y, 1.05], target: [K.CX + 0.01, 1.71 + LIFT_Y, 0.12] } }
+      { id: 'pawl', label: '멈춤쇠', hint: '손을 놓으면 멈춤쇠가 톱니에 걸려 되돌림을 막아요.', view: { pos: [-0.24, 1.86 + LIFT_Y, 1.05], target: [K.CX + 0.01, 1.71 + LIFT_Y, 0.12] } }
     ],
     setStage,
     controls: [{ id: 'wind', label: '감기', min: 0, max: 100, step: 5, value: 0, unit: '%' }],

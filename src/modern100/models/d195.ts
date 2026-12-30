@@ -575,9 +575,9 @@ export default function buildD195(): ModernModel {
     const out: MovementNote[] = [];
     out.push({ label: '손잡이 각', value: `${Math.round(K.leverDeg(p))}°` });
     out.push({ label: '추가 돈 각', value: `${Math.round(K.carrierDeg(p))}°` });
-    out.push({ label: '단계', value: mode === 'auto' ? K.phaseOf(tm) : p > 0.01 ? '누르는 중' : '기다림' });
+    out.push({ label: '단계', value: mode === 'auto' ? K.phaseOf(tm) : p > 0.01 ? '미는 중' : '기다림' });
     const principle = [
-      '손잡이를 누르면 벨이 띠링 울려요.',
+      '손잡이를 밀면 벨이 띠링 울려요.',
       '손잡이가 기어로 추를 빠르게 돌리면, 추가 돔 안쪽 돌기를 잇달아 두드려요.',
       '손을 떼면 스프링이 손잡이를 되돌려요.'
     ];
@@ -592,7 +592,7 @@ export default function buildD195(): ModernModel {
   return {
     group: g,
     stages: [
-      { id: 'look', label: '겉모습', hint: '손잡이를 누르면 벨이 띠링 울려요.', view: VIEW0 },
+      { id: 'look', label: '겉모습', hint: '손잡이를 밀면 벨이 띠링 울려요.', view: VIEW0 },
       {
         id: 'bell',
         label: '벨 확대',
@@ -602,10 +602,10 @@ export default function buildD195(): ModernModel {
       { id: 'lever', label: '손잡이', hint: '손을 떼면 스프링이 손잡이를 되돌려요.', view: { pos: [0.78, 2.7, 1.9], target: [0.42, 1.4, 0.24] } }
     ],
     setStage,
-    controls: [{ id: 'press', label: '누름', min: 0, max: 100, step: 25, value: 0, unit: '%' }],
+    controls: [{ id: 'press', label: '밀기', min: 0, max: 100, step: 25, value: 0, unit: '%' }],
     presets: [
       { label: '뗌', values: { press: 0 } },
-      { label: '누름', values: { press: 100 } }
+      { label: '밀기', values: { press: 100 } }
     ],
     setControl(id: string, v: number): void {
       if (id !== 'press') return;

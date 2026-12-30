@@ -28,7 +28,7 @@
   },
   "stages": {
     "겉모습": "Outside",
-    "방아쇠를 쥐면 지레가 피스톤을 눌러 물이 나와요.": "When you squeeze the trigger, the lever presses the piston and water comes out.",
+    "방아쇠를 쥐면 지레가 피스톤을 밀어 물이 나와요.": "When you squeeze the trigger, the lever pushes the piston and water comes out.",
     "속 보기": "Look inside",
     "구슬 둘이 한쪽으로만 열리는 문이라 물은 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes in one direction only.",
     "쥐면 나가는 구슬이 열리고, 놓으면 들어가는 구슬이 열려요. 파란 점을 따라가 보세요.": "Squeeze and the outlet ball opens; let go and the inlet ball opens. Follow the blue dots.",
@@ -62,7 +62,7 @@
   "phrases": {
     "칸": "cells",
     "누르는 중": "Pressing",
-    "방아쇠를 쥐면 지레가 피스톤을 눌러 실린더 속 물이 밀려 나와요.": "When you squeeze the trigger, the lever presses the piston and the water in the cylinder is pushed out.",
+    "방아쇠를 쥐면 지레가 피스톤을 밀어 실린더 속 물이 나가요.": "When you squeeze the trigger, the lever pushes the piston and the water in the cylinder goes out.",
     "평상": "Idle",
     "멈춤": "Stopped",
     "구슬 둘이 한쪽으로만 열리는 문이라 물은 병 → 실린더 → 노즐 한 방향으로만 가요.": "The two balls are doors that open only one way, so the water goes only one way: bottle → cylinder → nozzle.",

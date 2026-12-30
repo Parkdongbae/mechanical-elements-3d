@@ -138,8 +138,8 @@ export function hitGlow(press: number, s: number, dir: number): number {
 }
 
 /** 단계 이름 */
-export function phaseOf(t: number): '누르는 중' | '울리는 중' | '기다림' {
-  if (pushing(t)) return '누르는 중';
+export function phaseOf(t: number): '미는 중' | '울리는 중' | '기다림' {
+  if (pushing(t)) return '미는 중';
   const { p, t0 } = local(t);
   const d = p - t0 - PUSH_T - HOLD_T;
   return d >= 0 && d < RING_T ? '울리는 중' : '기다림';
@@ -149,7 +149,7 @@ export interface Pose195 {
   press: number;
   leverDeg: number;
   carrierDeg: number;
-  phase: '누르는 중' | '울리는 중' | '기다림';
+  phase: '미는 중' | '울리는 중' | '기다림';
 }
 
 /** 자동 시연 t초 → 자세 */

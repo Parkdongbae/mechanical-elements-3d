@@ -22,7 +22,7 @@
   "stages": {
     "겉모습": "Outside",
     "모터가 나사를 돌리면 밀대가 천천히 밀려요.": "When the motor turns the screw, the plunger is pushed slowly.",
-    "나사와 앞나사": "Screw and nut",
+    "나사와 암나사": "Screw and nut",
     "나사 한 바퀴에 밀대는 조금씩만 앞으로 가요.": "One turn of the screw moves the plunger only a little.",
     "배출": "Dispensing",
     "바늘 끝에서 약방울이 떨어져 약병에 들어가요.": "Drops fall from the needle tip into the medicine vial."
@@ -39,7 +39,7 @@
     "바늘": "Needle",
     "시작 단추": "Start button",
     "안내 막대": "Guide rod",
-    "앞나사": "Nut",
+    "암나사": "Nut",
     "약방울": "Medicine drop",
     "약병": "Medicine vial",
     "주사기": "Syringe",
@@ -55,7 +55,7 @@
     "방울": "drop(s)",
     "밀어 넣는 중": "Pushing in",
     "모터가 나사를 돌리면 밀대가 천천히 밀려요.": "When the motor turns the screw, the plunger is pushed slowly.",
-    "다 넣으면 단추로 앞나사를 떼고 밀개를 되돌린 뒤, 새 주사기와 약병으로 바꿔요. 보라색 화살표는 손으로 하는 일이에요.": "When the dose is done, a button releases the nut, the pusher is slid back, and a new syringe and vial are fitted. Purple arrows show what is done by hand.",
+    "다 넣으면 단추로 암나사를 떼고 밀개를 되돌린 뒤, 새 주사기와 약병으로 바꿔요. 보라색 화살표는 손으로 하는 일이에요.": "When the dose is done, a button releases the nut, the pusher is slid back, and a new syringe and vial are fitted. Purple arrows show what is done by hand.",
     "속이 보이게 주사기와 약병의 앞쪽을 잘라 냈어요.": "The front of the syringe and vial is cut away to show the inside.",
     "나사산 간격과 관 굵기는 크게, 빠르기는 실제보다 훨씬 빠르게 그렸어요.": "The thread spacing and tube thickness are drawn larger, and everything moves much faster than in real life.",
     "대기": "Waiting",

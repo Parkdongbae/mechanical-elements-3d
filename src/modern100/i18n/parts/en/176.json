@@ -19,7 +19,7 @@
     "바퀴": "The wheel",
     "바퀴의 이가 사슬 링크를 한 칸씩 물어요.": "The teeth of the wheel bite the chain links one by one.",
     "멈춤쇠": "The pawl",
-    "손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep the wheel from running back."
+    "손을 놓으면 멈춤쇠가 톱니에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep the wheel from running back."
   },
   "controls": {
     "감기": "Winding",
@@ -53,7 +53,7 @@
     "멈춤쇠 버팀": "Pawl holding",
     "감기 조절 중": "Adjusting the winding",
     "바퀴의 이가 사슬 링크를 한 칸씩 물어요.": "The teeth of the wheel bite the chain links one by one.",
-    "손을 놓으면 멈춤쇠가 이빨에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep it from running back.",
+    "손을 놓으면 멈춤쇠가 톱니에 걸려 되돌림을 막아요.": "Let go, and the pawl catches the teeth to keep it from running back.",
     "기다리는 중": "Waiting",
     "보라색 화살표 = 손이 크랭크를 돌리는 방향, 주황색 화살표 = 닻의 무게": "Purple arrow = the direction your hand turns the crank, orange arrow = the anchor's weight",
     "닻을 내릴 때는 크랭크를 잡은 채 멈춤쇠를 젖히고 천천히 되돌려요.": "To lower the anchor, hold the crank, flip the pawl back and turn slowly the other way.",

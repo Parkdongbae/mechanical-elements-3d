@@ -15,11 +15,11 @@
   },
   "stages": {
     "겉모습": "Outside",
-    "마디가 차례로 굽혀 파도가 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
+    "마디가 차례로 굽혀 물결이 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
     "마디": "The segments",
     "다음 마디는 조금 늦게 굽혀요.": "The next segment bends a little later.",
     "물결": "The wave",
-    "파도가 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
+    "물결이 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
   },
   "controls": { "물결": "Wave", "잔잔": "Gentle", "보통": "Normal", "큰 물결": "Big wave" },
   "tags": {
@@ -39,7 +39,7 @@
   "phrases": {
     "멈춤": "Stopped",
     "마디": "Segment",
-    "마디가 차례로 굽혀 파도가 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
+    "마디가 차례로 굽혀 물결이 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
     "바퀴는 앞뒤로는 구르지만 옆으로는 버텨요. 그래서 굽은 몸이 바닥을 옆으로 밀면 몸이 앞으로 나가요.": "The wheels roll forward and back but resist moving sideways. So when the bent body pushes sideways on the floor, the body moves forward.",
     "되돌아올 때는 물결을 꼬리에서 머리로 거꾸로 보내요. 마디 수와 바퀴 모양은 로봇마다 달라요.": "To come back, the wave is sent the other way, from tail to head. The number of segments and the shape of the wheels differ between robots.",
     "앞으로": "Forward",
@@ -51,8 +51,8 @@
     "다음 마디는 조금 늦게 굽혀요.": "The next segment bends a little later.",
     "모터가 작은 기어로 큰 기어를 돌리면, 이음쇠에 붙은 뒤 마디가 꺾여요.": "The motor turns the large gear with a small gear, and the rear segment fixed to the joint bends.",
     "속을 보이려고 가운데 마디의 덮개를 벗겼어요. 마디 사이를 잇는 전선은 그리지 않았어요.": "The cover of the middle segment is removed to show the inside. The wires between segments are not drawn.",
-    "파도를 앞으로 보내면 몸은 뒤로 가요.": "When the wave is sent forward, the body moves backward.",
+    "물결을 앞으로 보내면 몸은 뒤로 가요.": "When the wave is sent forward, the body moves backward.",
     "하늘색 줄은 몸이 지나는 길, 노란 표시는 물결의 꼭짓점이에요.": "The light blue line is the path the body follows, and the yellow mark is the crest of the wave.",
-    "파도가 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
+    "물결이 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
   }
 }
