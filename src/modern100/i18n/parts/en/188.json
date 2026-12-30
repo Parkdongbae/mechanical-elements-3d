@@ -4,33 +4,22 @@
     "title": "Pill counting disc",
     "where": "Pharmacies · medicine factories",
     "principle": "A holed disc carries pills one by one and drops them down.",
-    "easy": "A disc with a hole turns. As the hole passes under the hopper, one pill drops into it, the disc carries it around, and at the bottom drops it into the slide. Count how many times the hole has passed, and that is the number of pills.",
-    "parts": [
-      "Turning disc",
-      "Hopper",
-      "Slide",
-      "Receiving tray"
-    ],
-    "aka": "Pill counter，tablet counting disc",
-    "why": "Counting pills by hand is slow and easy to get wrong. With a disc where one hole holds one pill, you can count exactly by counting how many times the hole has passed.",
+    "easy": "A tilted disc with holes turns. Pills gathered at the low side drop into the holes one by one, ride up on the backing plate underneath, and fall into a bottle where the plate is open. When one group of holes has passed, a set number of pills is in the bottle.",
+    "parts": ["Turning disc", "Backing plate", "Brush", "Hopper", "Chute", "Pill bottle"],
+    "aka": "Pill counter, tablet counting disc",
+    "why": "Counting pills by hand is slow and easy to get wrong. With a disc where one hole holds just one pill, exactly as many pills as there are holes go into the bottle.",
     "ask": [
-      {
-        "q": "Why is there only one hole?",
-        "a": "To make it clear that one turn carries one pill. Real counters use several holes to count many pills at once."
-      },
-      {
-        "q": "What if a pill falls out of the hole on the way?",
-        "a": "A real machine covers the holes with a plate so the pill cannot fall out halfway. The model draws the hole carrying the pill all the way around."
-      }
+      {"q": "Why is there a brush?", "a": "If an extra pill rides on top of a hole, the count goes wrong. The brush stops the extra pill and sends it back to the low side."},
+      {"q": "Why is there a blank area with no holes on the disc?", "a": "No pills fall while the blank area passes. In that time the full bottle is moved away and an empty one is set in place."}
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "원판이 돌면 구멍이 알약을 한 알씩 실어요.": "When the disc turns, the holes carry the pills one by one.",
-    "구멍과 알약": "The hole and the pill",
+    "원판이 돌면 구멍이 알약을 한 알씩 실어요.": "When the disc turns, the holes pick up pills one by one.",
+    "구멍과 알약": "Holes and pills",
     "구멍 하나에 알약 한 알만 들어가요.": "Only one pill fits in one hole.",
     "내보내기": "Discharge",
-    "원판 아래에서 알약이 통으로 미끄러져 접시에 떨어져요.": "At the bottom of the disc, the pill slides down the slide into the tray."
+    "받침판이 뚫린 곳에서 알약이 통으로 떨어져 약병에 담겨요.": "Where the backing plate is open, pills fall into the chute and drop into the bottle."
   },
   "controls": {
     "돌림": "Spin",
@@ -40,28 +29,29 @@
   "tags": {
     "구멍": "Hole",
     "깔때기": "Hopper",
-    "내리는 통": "Slide",
+    "내리는 통": "Chute",
     "도는 원판": "Turning disc",
-    "받는 접시": "Receiving tray",
-    "알약": "Pill"
+    "모터": "Motor",
+    "받침판": "Backing plate",
+    "솔": "Brush",
+    "알약": "Pill",
+    "약병": "Pill bottle"
   },
   "notes": {
     "원판 각": "Disc angle",
+    "병 속 알": "Pills in the bottle",
     "나온 알": "Pills out",
-    "구멍": "Hole",
     "단계": "Step"
   },
   "phrases": {
     "알": "pills",
-    "실는 중": "Loading",
-    "원판이 돌면 구멍이 알약을 한 알씩 실어요.": "When the disc turns, the holes carry the pills one by one.",
-    "구멍이 알약을 끝까지 실어 나르는 것으로 그렸어요(실제는 덮개 판이 지켜요).": "The hole is drawn carrying the pill all the way around (in real life a cover plate guards it).",
-    "깔때기 속 알약을 두 알로 줄여 그렸어요.": "The pills in the hopper are simplified into two.",
-    "세어 나온 알약을 접시 위 두 알로 그렸어요(실제는 병에 쌓여요).": "The counted pills are drawn as two on the tray (in real life they pile up in a bottle).",
-    "나르는 중": "Carrying",
-    "배출": "Discharging",
-    "비었음": "Empty",
+    "담는 중": "Filling",
+    "원판이 돌면 구멍이 알약을 한 알씩 실어요.": "When the disc turns, the holes pick up pills one by one.",
+    "구멍은 한 묶음에 8개로 줄였어요. 실제 원판은 구멍이 훨씬 많아요.": "Each group is reduced to 8 holes. A real disc has many more.",
+    "깔때기와 약병, 몸통은 앞쪽을 잘라 속을 보였어요.": "The front of the hopper, bottle and body is cut away to show the inside.",
+    "다 찬 병은 띠가 앞으로 나르고, 빈 병이 뒤에서 들어와요. 병을 놓고 치우는 일은 띠 끝에서 병이 커지고 작아지는 것으로 줄여 그렸어요.": "A belt carries the full bottle forward and an empty one comes in from behind. Placing and removing bottles is simplified to a bottle growing and shrinking at the ends of the belt.",
+    "병 바꾸는 중": "Changing bottles",
     "구멍 하나에 알약 한 알만 들어가요.": "Only one pill fits in one hole.",
-    "원판 아래에서 알약이 통으로 미끄러져 접시에 떨어져요.": "At the bottom of the disc, the pill slides down the slide into the tray."
+    "받침판이 뚫린 곳에서 알약이 통으로 떨어져 약병에 담겨요.": "Where the backing plate is open, pills fall into the chute and drop into the bottle."
   }
 }

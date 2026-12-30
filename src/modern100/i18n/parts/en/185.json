@@ -3,34 +3,23 @@
   "text": {
     "title": "Rock-crushing jaw crusher",
     "where": "Quarries · aggregate plants",
-    "principle": "An eccentric shaft shakes the moving jaw to crush the rocks.",
-    "easy": "When the eccentric shaft turns, the connecting rod pushes the moving jaw and shakes it. Rocks that come in between the two jaws get pressed and break, and the smaller pieces fall down.",
-    "parts": [
-      "Moving jaw",
-      "Fixed jaw",
-      "Eccentric shaft",
-      "Connecting rod"
-    ],
-    "aka": "Toggle crusher, jaw crusher",
+    "principle": "An eccentric shaft rocks the moving jaw to crush the rocks.",
+    "easy": "As the eccentric shaft turns, the connecting rod rises and falls, straightening and folding two toggle plates that rock the moving jaw. Rocks between the two jaws are squeezed and broken when the jaws close, and move down when the jaws open.",
+    "parts": ["Moving jaw", "Fixed jaw", "Eccentric shaft", "Connecting rod", "Toggle plates"],
+    "aka": "Jaw crusher, toggle crusher",
     "why": "A big rock cannot become road gravel or concrete material as it is. A jaw crusher breaks it down into a usable size.",
     "ask": [
-      {
-        "q": "Why does the gap between the jaws get narrower toward the bottom?",
-        "a": "To take in rocks widely at the top, and at the bottom let through only the fully broken small pieces."
-      },
-      {
-        "q": "What does eccentric shaft mean?",
-        "a": "It means the center of the shaft and the center of the disc are offset. When it turns, the edge of the disc moves up and down and pushes the connecting rod."
-      }
+      {"q": "Why does the gap between the jaws get narrower toward the bottom?", "a": "So that the top can take in big rocks, while the bottom lets out only the small, fully broken pieces."},
+      {"q": "What does eccentric shaft mean?", "a": "It means the center of rotation and the center of the disc are offset. As it turns, the disc moves up and down, lifting and lowering the connecting rod."}
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "편심 축이 돌면 턱이 흔들려요.": "When the eccentric shaft turns, the jaw shakes.",
+    "모터가 편심 축을 돌리면 턱이 흔들려요. 큰 돌이 들어가 자갈이 되어 나와요.": "The motor turns the eccentric shaft and the jaw rocks. Big rocks go in and come out as gravel.",
     "턱": "The jaws",
-    "두 턱 사이에서 돌이 깨져요.": "Rocks break between the two jaws.",
+    "두 턱 사이에서 돌이 깨져요. 닫힐 때 깨지고, 벌어질 때 아래로 내려가요.": "Rocks break between the two jaws. They break as the jaws close and drop as the jaws open.",
     "편심 축": "The eccentric shaft",
-    "치우친 축이 연결봉을 밀어요.": "The offset shaft pushes the connecting rod."
+    "치우친 축이 연결봉을 올리면 두 밀판이 펴지며 턱을 밀어요.": "When the offset shaft lifts the connecting rod, the two toggle plates straighten and push the jaw."
   },
   "controls": {
     "턱": "Jaws",
@@ -40,27 +29,33 @@
   },
   "tags": {
     "고정 턱": "Fixed jaw",
+    "당김 용수철": "Tension spring",
     "돌": "Rock",
+    "모터": "Motor",
+    "무거운 바퀴": "Heavy wheel",
+    "밀판": "Toggle plate",
     "연결봉": "Connecting rod",
     "움직이는 턱": "Moving jaw",
+    "자갈": "Gravel",
     "편심 축": "Eccentric shaft"
   },
   "notes": {
     "턱 각": "Jaw angle",
+    "배출 틈": "Discharge gap",
     "편심": "Eccentricity",
-    "분쇄압": "Crushing pressure",
-    "돌": "Rocks"
+    "움직임": "Motion"
   },
   "phrases": {
-    "0.03칸": "0.03 units",
-    "열림": "Opening",
-    "3개": "3 rocks",
-    "편심 축이 돌면 턱이 흔들려요.": "When the eccentric shaft turns, the jaw shakes.",
-    "연결봉 길이가 조금 변하게 그렸어요(실제는 강체 연결이에요).": "The length of the connecting rod is drawn changing a little (in real life it is a rigid link).",
-    "돌이 깨지는 순간을 조각으로 바뀌는 것으로 줄였어요.": "The moment a rock breaks is simplified into it turning into pieces.",
-    "피급부(입구 깔때기)를 두 판으로 줄였어요.": "The toggle plate (the intake hopper) is simplified into two plates.",
-    "닫힘": "Closing",
-    "두 턱 사이에서 돌이 깨져요.": "Rocks break between the two jaws.",
-    "치우친 축이 연결봉을 밀어요.": "The offset shaft pushes the connecting rod."
+    "칸": "units",
+    "가장 닫힘": "Fully closed",
+    "모터가 벨트로 편심 축을 돌리면, 도는 힘이 턱을 앞뒤로 흔드는 힘으로 바뀌어요.": "The motor drives the eccentric shaft through a belt, and the turning force becomes a force that rocks the jaw back and forth.",
+    "턱이 흔들리는 폭을 실물보다 몇 배 크게, 도는 빠르기는 훨씬 느리게 그렸어요.": "The jaw swing is drawn several times larger than in real life, and the rotation much slower.",
+    "속을 보려고 턱·편심 축 단계에서는 앞쪽 옆판과 바퀴, 앞 받침 기둥, 모터를 떼어 냈어요. 살구색은 잘린 면이에요.": "To show the inside, the front side plate, the wheel, the front support posts and the motor are removed in the jaws and eccentric shaft steps. Apricot marks the cut faces.",
+    "돌이 깨지는 순간은 미리 만든 조각으로 바꾸어 보여요. 받이의 돌과 자갈 더미는 양이 변하지 않게 그렸어요.": "At the moment a rock breaks it is swapped for ready-made pieces. The rocks in the feeder and the gravel pile are drawn without changing in amount.",
+    "벌어지며 돌이 내려가요": "Opening, the rocks drop",
+    "가장 벌어짐": "Fully open",
+    "닫히며 돌을 깨요": "Closing, crushing the rock",
+    "턱이 닫힐 때 돌이 눌려 깨지고, 벌어질 때 조각이 더 좁은 아래로 내려가 다시 깨져요.": "The rock is crushed as the jaws close; as they open, the pieces drop to the narrower lower part and are broken again.",
+    "연결봉이 올라가면 꺾인 두 밀판이 펴지며 턱을 아주 세게 밀어요. 내려가면 용수철이 턱을 되돌려요.": "When the connecting rod rises, the two bent toggle plates straighten and push the jaw very hard. When it falls, the spring pulls the jaw back."
   }
 }

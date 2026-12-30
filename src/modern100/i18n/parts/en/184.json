@@ -2,25 +2,15 @@
   "n": 184,
   "text": {
     "title": "Snake robot",
-    "where": "In narrow gaps · on rough floors",
-    "principle": "Each segment bends with a little delay, sending a wave backward.",
-    "easy": "The eight segments bend one after another, a little at a time. Then the wave runs toward the tail, and while it does, the body crawls forward.",
-    "parts": [
-      "Eight segments",
-      "Links",
-      "Head"
-    ],
-    "aka": "Snake robot · travelling-wave robot",
-    "why": "In narrow gaps or sandy places where wheels cannot roll, it helps to bend the body like a wave and crawl. A snake robot gets anywhere with that method.",
+    "where": "Narrow gaps · rough floors",
+    "principle": "Each segment bends a little later than the one before, sending a wave backward.",
+    "easy": "The eight segments bend a little, one after another. Then the wave runs toward the tail, and meanwhile the body crawls forward.",
+    "parts": ["Eight segments", "Joints", "Motors and gears", "Wheels", "Head"],
+    "aka": "Serpentine robot · traveling-wave robot",
+    "why": "Its long, thin body can get into narrow gaps that large robots cannot enter. By bending the segments in turn, it moves forward without any motor turning the wheels.",
     "ask": [
-      {
-        "q": "Why does each segment bend late?",
-        "a": "If all the segments bent together, the body would just shake left and right. Only with a little delay does a wave form, and that force carries it forward."
-      },
-      {
-        "q": "Which way does the wave travel?",
-        "a": "From the head toward the tail — in other words, backward. As the wave pushes backward, the body moves forward."
-      }
+      { "q": "Why does each segment bend late?", "a": "If all the segments bent together, no wave would travel backward and it could not move forward. Each must bend a little later so that the wave goes toward the tail." },
+      { "q": "The wheels have no motors, so how does it move forward?", "a": "The wheels roll easily forward and back but resist moving sideways. So when the bent body pushes sideways on the floor, the body moves forward." }
     ]
   },
   "stages": {
@@ -31,35 +21,38 @@
     "물결": "The wave",
     "파도가 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
   },
-  "controls": {
-    "물결": "Wave",
-    "잔잔": "Gentle",
-    "보통": "Normal",
-    "큰 물결": "Big wave"
-  },
+  "controls": { "물결": "Wave", "잔잔": "Gentle", "보통": "Normal", "큰 물결": "Big wave" },
   "tags": {
+    "뒤로": "Backward",
     "마디": "Segment",
+    "머리": "Head",
+    "모터": "Motor",
     "물결": "Wave",
-    "물결 자리": "Wave position",
+    "물결 자리": "Wave crest",
+    "바퀴": "Wheel",
     "뱀 로봇": "Snake robot",
     "앞으로": "Forward",
-    "이음쇠": "Link"
+    "이음쇠": "Joint",
+    "큰 기어": "Large gear"
   },
-  "notes": {
-    "물결": "Wave",
-    "마디 지연": "Segment delay",
-    "꼭짓점": "Peak",
-    "방향": "Direction"
-  },
+  "notes": { "방향": "Direction", "마디 지연": "Segment delay", "꼭짓점": "Crest", "이음쇠 각": "Joint angle" },
   "phrases": {
-    "칸": "units",
+    "멈춤": "Stopped",
     "마디": "Segment",
-    "앞으로": "Forward",
     "마디가 차례로 굽혀 파도가 꼬리로 가요.": "The segments bend one by one, and the wave runs to the tail.",
-    "제자리에서 물결만 보여요(실제는 물결을 뒤로 보내 앞으로 기어가요).": "It shows only the wave in place (in real life it sends the wave backward and crawls forward).",
-    "마디를 상자 여덟으로 줄여 그렸어요.": "The segments are simplified into eight boxes.",
-    "바퀴를 생략했어요.": "The wheels are left out.",
+    "바퀴는 앞뒤로는 구르지만 옆으로는 버텨요. 그래서 굽은 몸이 바닥을 옆으로 밀면 몸이 앞으로 나가요.": "The wheels roll forward and back but resist moving sideways. So when the bent body pushes sideways on the floor, the body moves forward.",
+    "되돌아올 때는 물결을 꼬리에서 머리로 거꾸로 보내요. 마디 수와 바퀴 모양은 로봇마다 달라요.": "To come back, the wave is sent the other way, from tail to head. The number of segments and the shape of the wheels differ between robots.",
+    "앞으로": "Forward",
+    "뒤로": "Backward",
+    "제자리": "Staying in place",
+    "없음": "None",
+    "몸이 곧으면 바닥을 옆으로 밀 수 없어서 나아가지 못해요.": "A straight body cannot push sideways on the floor, so it does not move.",
+    "물결이 작으면 바퀴가 옆으로 미끄러져 조금밖에 나아가지 못해요.": "When the wave is small, the wheels slip sideways and it moves only a little.",
     "다음 마디는 조금 늦게 굽혀요.": "The next segment bends a little later.",
+    "모터가 작은 기어로 큰 기어를 돌리면, 이음쇠에 붙은 뒤 마디가 꺾여요.": "The motor turns the large gear with a small gear, and the rear segment fixed to the joint bends.",
+    "속을 보이려고 가운데 마디의 덮개를 벗겼어요. 마디 사이를 잇는 전선은 그리지 않았어요.": "The cover of the middle segment is removed to show the inside. The wires between segments are not drawn.",
+    "파도를 앞으로 보내면 몸은 뒤로 가요.": "When the wave is sent forward, the body moves backward.",
+    "하늘색 줄은 몸이 지나는 길, 노란 표시는 물결의 꼭짓점이에요.": "The light blue line is the path the body follows, and the yellow mark is the crest of the wave.",
     "파도가 뒤로 가면 몸은 앞으로 가요.": "As the wave goes backward, the body moves forward."
   }
 }

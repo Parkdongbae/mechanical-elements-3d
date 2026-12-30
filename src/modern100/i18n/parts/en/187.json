@@ -2,26 +2,15 @@
   "n": 187,
   "text": {
     "title": "Concrete mixer drum",
-    "where": "At the back of a concrete mixer truck",
+    "where": "Concrete mixer trucks that deliver concrete to building sites",
     "principle": "The spiral blade inside the drum mixes when it turns one way and discharges when it turns the other.",
     "easy": "When the drum turns one way, the spiral blade mixes the concrete. When it turns the other way, the spiral pushes the concrete out. A mixer truck keeps turning its drum while it drives.",
-    "parts": [
-      "Turning drum",
-      "Spiral blade",
-      "Saddles",
-      "Drive unit"
-    ],
-    "aka": "Mixer drum，concrete drum",
-    "why": "Concrete hardens if it sits after mixing. The drum keeps turning on the way from the plant to the site to keep the concrete mixed, and at arrival it turns the other way to discharge.",
+    "parts": ["Turning drum", "Spiral blade", "Support frame", "Drive unit"],
+    "aka": "Mixer drum, concrete drum",
+    "why": "Concrete hardens if it sits after mixing. The drum keeps turning on the way from the plant to the site to keep the concrete mixed, and on arrival it turns the other way to discharge.",
     "ask": [
-      {
-        "q": "Why is the drum tilted?",
-        "a": "So that at discharge, the concrete flows out naturally toward the lower side."
-      },
-      {
-        "q": "Why is the spiral blade needed?",
-        "a": "In one direction it draws the material deep in and mixes it; in the other direction the blade's slope pushes the material out. One blade does both jobs."
-      }
+      {"q": "Why is the drum tilted?", "a": "The opening at the back is raised so that the concrete gathers toward the front and does not spill while driving. When discharging, the spiral blade carries the concrete up to the opening."},
+      {"q": "Why is the spiral blade needed?", "a": "In one direction it draws the material deep in and mixes it; in the other direction the blade's slope pushes the material out. One blade does both jobs."}
     ]
   },
   "stages": {
@@ -40,26 +29,33 @@
   "tags": {
     "구동 장치": "Drive unit",
     "나선 날개": "Spiral blade",
+    "넣는 깔때기": "Loading funnel",
     "도는 통": "Turning drum",
-    "받이": "Hopper",
-    "재료": "Material"
+    "받이": "Discharge hopper",
+    "받침 대": "Support frame",
+    "재료": "Material",
+    "홈통": "Chute"
   },
   "notes": {
     "회전": "Rotation",
     "통 각": "Drum angle",
-    "재료": "Material",
-    "단계": "Step"
+    "재료": "Material"
   },
   "phrases": {
     "섞기": "Mixing",
-    "3덩어리": "3 lumps",
+    "다 나옴": "All out",
     "통이 돌면 재료가 뒤섞여요.": "When the drum turns, the material mixes.",
-    "통을 위가 트인 반 관으로 그렸어요(실제는 둥근 통 전체).": "The drum is drawn as a half-pipe open at the top (a real one is a full round drum).",
-    "반 관은 고정하고 나선 날개의 회전으로 돌아감을 보여요.": "The half-pipe stays fixed, and the spin of the spiral blade shows the turning.",
-    "재료 덩어리를 세 개로 줄여 그렸어요.": "The material lumps are simplified into three.",
-    "내보내기": "Discharging",
+    "겉의 주황 줄무늬는 속의 나선 날개가 붙은 자리예요.": "The orange stripes outside show where the spiral blade is fixed inside.",
+    "달릴 때는 홈통을 세워 두고, 내보낼 때 내려요. 여기서는 차를 세워 놓고 보여 줘요.": "The chute is folded up while driving and lowered to discharge. Here the truck is shown parked.",
+    "재료를 넣는 공장 설비는 그리지 않았고, 시간은 줄였어요. 거푸집에 받은 콘크리트는 다음 번 전에 치워요.": "The plant equipment that loads the material is not drawn, and time is shortened. The concrete in the formwork is cleared before the next round.",
+    "싣는 중": "Loading",
+    "통 안": "In the drum",
     "정지": "Stopped",
+    "내보내기": "Discharging",
+    "나오는 중": "Coming out",
     "나선 날개가 재료를 안쪽으로 끌어당겨요.": "The spiral blade draws the material inward.",
+    "속이 보이게 통의 앞쪽 반을 잘라 냈어요. 살구색이 잘린 면이에요.": "The front half of the drum is cut away to show the inside. Apricot marks the cut faces.",
+    "통 입구가 위로 들려 있어서 섞는 동안에는 콘크리트가 쏟아지지 않아요.": "The drum's opening is tipped upward, so concrete does not spill while mixing.",
     "반대로 돌면 재료가 밀려 나와요.": "Turning the other way pushes the material out."
   }
 }

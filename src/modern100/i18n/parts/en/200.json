@@ -3,64 +3,69 @@
   "text": {
     "title": "Jack-in-the-box",
     "where": "Toys · playrooms",
-    "principle": "While you turn the handle, the latch lets go and a spring figure pops out.",
-    "easy": "Crank the handle and the spring inside the box gets squeezed. The moment the latch lets go, the spring stretches out all at once, the figure shoots up, and the lid flies open.",
-    "parts": ["Box", "Handle", "Latch", "Spring figure"],
+    "principle": "Turning the crank releases the latch, and the squeezed spring stretches and throws the figure out.",
+    "easy": "When you push the figure in by hand and close the lid, the latch holds it with the spring squeezed. As you turn the crank, a bump on a toothed wheel slowly comes round and pushes the latch. Once the latch lets go, the spring stretches and the figure pops up, opening the lid.",
+    "parts": ["Box", "Crank", "Toothed wheel", "Latch", "Spring figure"],
     "aka": "Jack-in-the-box · surprise toy",
-    "why": "Even the same figure is far more surprising when it pops out suddenly. A spring stores force slowly and releases it in an instant, which is just right for startling someone.",
+    "why": "Because it only lets go after several turns of the crank, you never quite know when it will pop, which makes it more surprising. A spring is just right for releasing stored energy all at once.",
     "ask": [
       {
-        "q": "How can a spring make the figure pop?",
-        "a": "Pressing the spring stores force as energy. When the latch lets go, the stored energy is released all at once and the figure shoots up fast."
+        "q": "Where does the energy that makes the figure pop out come from?",
+        "a": "It was stored in the spring when you pushed the figure in by hand. The crank only releases the latch."
       },
       {
-        "q": "Why does the lid open backward instead of forward?",
-        "a": "The hinge is placed at the back so the rising figure does not hit the lid. Opening backward clears the path for the figure."
+        "q": "Why does the crank have to turn several times before it opens?",
+        "a": "A small toothed wheel turns one three times its size, so the bump approaches slowly. The box opens only when the bump reaches the latch."
       }
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "손잡이를 돌리다 걸쇠가 풀리면 인형이 튀어나와요.": "Turning the handle, the latch lets go and the figure pops out.",
+    "손잡이를 여러 바퀴 돌리면 갑자기 뚜껑이 열리고 인형이 튀어나와요.": "Turn the crank a few times and suddenly the lid opens and the figure pops out.",
     "인형": "Figure",
-    "감은 용수철이 펴지는 힘이 인형을 들어 올려요.": "The stretched spring's force lifts the figure up.",
-    "손잡이": "Handle",
-    "뚜껑은 경첩으로 뒤로 힙 열려요.": "The lid hinges at the back and swings open."
+    "눌려 있던 용수철이 펴지며 인형을 밀어 올려요. 손으로 눌러 넣으면 다시 눌려요.": "The squeezed spring stretches and pushes the figure up. Pushing it back in by hand squeezes it again.",
+    "손잡이": "Crank",
+    "손잡이가 톱니바퀴를 돌리고, 톱니바퀴의 돌기가 걸쇠를 밀어 뚜껑 고리에서 빼요.": "The crank turns the toothed wheel, and the bump on the wheel pushes the latch out of the lid catch."
   },
   "controls": {
-    "감기": "Wind",
-    "놓음": "Let go",
-    "완전히": "Fully"
+    "손잡이 돌리기": "Turn the crank",
+    "닫힘": "Closed",
+    "튀어나옴": "Popped out"
   },
   "tags": {
     "걸쇠": "Latch",
+    "돌기": "Bump",
     "뚜껑": "Lid",
+    "뚜껑 고리": "Lid catch",
     "상자": "Box",
-    "손잡이": "Handle",
+    "손잡이": "Crank",
     "용수철": "Spring",
-    "인형": "Figure"
+    "인형": "Figure",
+    "톱니바퀴": "Toothed wheel"
   },
   "notes": {
-    "감은 각": "Wound angle",
+    "손잡이가 돈 각": "Crank turned",
     "뚜껑": "Lid",
     "인형": "Figure",
     "단계": "State"
   },
   "phrases": {
     "닫힘": "Closed",
-    "안": "In",
+    "안": "Inside",
     "기다림": "Waiting",
-    "손잡이를 돌리다 걸쇠가 풀리면 인형이 튀어나와요.": "Turning the handle, the latch lets go and the figure pops out.",
-    "태엽 기어 장치를 뺐어요(손잡이만 그렸어요).": "The spring gearwork is left out (only the handle is drawn).",
-    "인형을 머리·몸통·나비넥타이로 줄였어요.": "The figure is reduced to a head, body and bow tie.",
-    "용수철을 5겹 나선으로 줄였어요.": "The spring is reduced to a 5-coil spiral.",
-    "감기는 중": "Winding",
+    "손잡이를 여러 바퀴 돌리면 갑자기 뚜껑이 열리고 인형이 튀어나와요.": "Turn the crank a few times and suddenly the lid opens and the figure pops out.",
+    "손잡이는 용수철을 감지 않아요. 용수철은 인형을 눌러 넣고 뚜껑을 닫을 때 눌려요.": "The crank does not wind the spring. The spring is squeezed when you push the figure in and close the lid.",
+    "음악 통이 함께 든 것도 많지만 여기서는 뺐어요. 톱니 수와 돌리는 바퀴 수는 제품마다 달라요.": "Many boxes also have a music drum, but it is left out here. The number of teeth and of turns differs from product to product.",
+    "손잡이 돌리기": "Turning the crank",
     "열림": "Open",
+    "밖": "Outside",
     "튀어나옴": "Popping out",
-    "밖": "Out",
     "나와 있음": "Out of the box",
-    "들어가는 중": "Going back in",
-    "감은 용수철이 펴지는 힘이 인형을 들어 올려요.": "The stretched spring's force lifts the figure up.",
-    "뚜껑은 경첩으로 뒤로 힙 열려요.": "The lid hinges at the back and swings open."
+    "눌러 넣기": "Pushing it back in",
+    "뚜껑 닫기": "Closing the lid",
+    "눌려 있던 용수철이 펴지며 인형을 밀어 올려요. 손으로 눌러 넣으면 다시 눌려요.": "The squeezed spring stretches and pushes the figure up. Pushing it back in by hand squeezes it again.",
+    "속을 보이려고 상자 앞판을 잘라 냈어요. 초록 화살표는 용수철이 미는 힘, 보라색 화살표는 손의 힘이에요.": "The front of the box is cut away to show the inside. The green arrow is the spring's push, the purple arrow is the hand's force.",
+    "손잡이가 톱니바퀴를 돌리고, 톱니바퀴의 돌기가 걸쇠를 밀어 뚜껑 고리에서 빼요.": "The crank turns the toothed wheel, and the bump on the wheel pushes the latch out of the lid catch.",
+    "속을 보이려고 오른쪽 판을 잘라 내고 축을 받치는 살만 남겼어요. 보라색 화살표는 손의 힘이에요.": "The right side is cut away to show the inside, leaving only the struts that hold the axles. The purple arrow is the hand's force."
   }
 }

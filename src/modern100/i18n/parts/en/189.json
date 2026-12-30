@@ -4,62 +4,64 @@
     "title": "Stamping press",
     "where": "Factories · metalworking",
     "principle": "A heavy wheel and a crank stamp the ram down.",
-    "easy": "The heavy wheel spins around, gathering force. When the crank turns, the connecting rod stamps the ram down. At the moment of the stamp, the workpiece is pressed into shape.",
-    "parts": [
-      "Heavy wheel",
-      "Crank",
-      "Connecting rod",
-      "Ram"
-    ],
-    "aka": "Mechanical press，crank press",
-    "why": "Pressing metal firmly needs a big force for an instant. A press uses a heavy wheel because spending the force the wheel gathered slowly, all at one instant, gives a very big force.",
+    "easy": "A motor spins the heavy wheel to store energy. When the crank turns, the connecting rod slams the ram down. At that moment the sheet metal is pressed in the die into a dish shape.",
+    "parts": ["Heavy wheel", "Crank", "Connecting rod", "Ram"],
+    "aka": "Mechanical press, crank press",
+    "why": "Pressing metal firmly needs a big force for a very short moment. By spending the energy the heavy wheel stored slowly all at once, even a small motor can deliver a large force.",
     "ask": [
-      {
-        "q": "Why is the wheel made heavy?",
-        "a": "A heavy wheel, once it starts turning, does not like to stop. Thanks to that, the force it stored lets it give a very big push at the moment of pressing."
-      },
-      {
-        "q": "What does the crank do?",
-        "a": "It changes the wheel's round-and-round motion into the ram's up-and-down motion."
-      }
+      {"q": "Why is the wheel made heavy?", "a": "Once a heavy wheel starts turning, it does not stop easily. The energy stored while turning is used at the moment of pressing to deliver a very large force."},
+      {"q": "What does the crank do?", "a": "It changes the wheel's round-and-round motion into the ram's up-and-down motion."}
     ]
   },
   "stages": {
     "겉모습": "Outside",
-    "무거운 바퀴가 돌면 크랭크가 누름대를 내리찍어요.": "When the heavy wheel turns, the crank stamps the ram down.",
+    "무거운 바퀴가 돌면 크랭크가 누름대를 내리찍어요.": "When the heavy wheel turns, the crank slams the ram down.",
     "바퀴와 크랭크": "The wheel and crank",
-    "바퀴에 모인 힘이 한순간에 쓰여요.": "The force gathered in the wheel is spent in one instant.",
+    "무거운 바퀴에 모인 에너지가 누르는 한순간에 쓰여요.": "The energy stored in the heavy wheel is spent in the single instant of pressing.",
     "누르는 순간": "The pressing moment",
-    "내리찍은 누름대가 물건을 눌러 만들어요.": "The stamped-down ram presses the workpiece into shape."
+    "내리찍은 누름대가 물건을 눌러 만들어요.": "The slammed-down ram presses the workpiece into shape."
   },
   "controls": {
-    "돌림": "Spin",
-    "정지": "Stop",
-    "빠르게": "Faster"
+    "돌림": "Turn",
+    "맨 위": "Top",
+    "누르기": "Press",
+    "맨 아래": "Bottom"
   },
   "tags": {
+    "금속판 두루마리": "Sheet metal coil",
     "누름대": "Ram",
     "도는 바퀴": "Turning wheel",
+    "모터": "Motor",
     "물건": "Workpiece",
+    "벨트": "Belt",
+    "아래 틀": "Lower die",
     "연결봉": "Connecting rod",
-    "크랭크 핀": "Crank pin",
-    "하판 몰드": "Bottom die"
+    "완성품 상자": "Finished parts box",
+    "위 틀": "Upper die",
+    "잘린 조각": "Cut blank",
+    "크랭크": "Crank",
+    "크랭크 핀": "Crank pin"
   },
   "notes": {
     "바퀴": "Wheel",
-    "누름대 아래": "Under the ram",
+    "누름대 높이": "Ram height",
     "프레스": "Press",
-    "단계": "Step"
+    "금속판": "Sheet metal",
+    "바퀴 빠르기": "Wheel speed"
   },
   "phrases": {
-    "칸": "units",
     "내려찍는 중": "Stamping down",
-    "무거운 바퀴가 돌면 크랭크가 누름대를 내리찍어요.": "When the heavy wheel turns, the crank stamps the ram down.",
-    "실제는 모터와 벨트가 바퀴를 돌려요(모형은 바퀴가 계속 돌아요).": "In real life a motor and belt turn the wheel (the model just keeps the wheel spinning).",
-    "누름대가 물건에 닿는 순간에만 물건이 살짝 눌려요.": "The workpiece squashes a little only at the instant the ram touches it.",
-    "프레스 몸통을 C형 등뼈·팔로 줄였어요.": "The press body is simplified into a C-shaped spine and arm.",
+    "기다리는 중": "Waiting",
+    "무거운 바퀴가 돌면 크랭크가 누름대를 내리찍어요.": "When the heavy wheel turns, the crank slams the ram down.",
+    "모터가 벨트로 바퀴를 돌려요. 누를 때 에너지를 내주어 바퀴가 조금 느려지고, 모터가 다시 빠르게 해요.": "The motor drives the wheel with a belt. The wheel gives up energy while pressing and slows a little, then the motor speeds it up again.",
+    "누름대가 올라가 있는 동안 굴림대가 금속판을 한 칸 밀어 넣어요. 완성품은 상자에 떨어진 뒤 사라지게 그렸어요.": "While the ram is up, feed rollers push the sheet in by one step. Finished parts are drawn vanishing after they fall into the box.",
+    "크랭크는 실제보다 크게, 움직임은 천천히 그렸어요. 손을 막는 안전 덮개와, 바퀴와 축을 잇고 끊는 장치는 뺐어요.": "The crank is drawn larger than in real life and the motion slower. The hand guard and the clutch that connects and disconnects the wheel and shaft are left out.",
+    "눌리는 중": "Being pressed",
     "올라오는 중": "Rising",
-    "바퀴에 모인 힘이 한순간에 쓰여요.": "The force gathered in the wheel is spent in one instant.",
-    "내리찍은 누름대가 물건을 눌러 만들어요.": "The stamped-down ram presses the workpiece into shape."
+    "접시 모양이 됨": "Dish shape formed",
+    "한 칸 들어가는 중": "Feeding one step",
+    "크랭크는 도는 움직임을 연결봉으로 전해 누름대의 위아래 움직임으로 바꿔요.": "The crank passes its turning motion through the connecting rod and turns it into the ram's up-and-down motion.",
+    "내리찍은 누름대가 물건을 눌러 만들어요.": "The slammed-down ram presses the workpiece into shape.",
+    "속이 보이게 틀과 금속판의 앞쪽 반을 잘라 냈어요. 살구색이 틀의 잘린 면이에요.": "The front half of the die and sheet is cut away to show the inside. Apricot marks the cut faces of the die."
   }
 }

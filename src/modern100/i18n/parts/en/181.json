@@ -3,25 +3,14 @@
   "text": {
     "title": "Camera hung on four cables",
     "where": "In the air above a stadium or stage",
-    "principle": "Four corner winches change the cable lengths to move the camera.",
-    "easy": "When the four corner winches wind or release their cables, the cable lengths change. Four taut cables fix where the camera is, so it flies around in the sky.",
-    "parts": [
-      "Pole",
-      "Winch",
-      "Cable",
-      "Camera"
-    ],
-    "aka": "CableCam · cable robot",
-    "why": "To film a huge stadium that a person cannot walk through carrying a camera, the camera has to fly in the sky. This structure is used so that changing only the cable lengths moves the camera smoothly.",
+    "principle": "Winches at the four corners change the cable lengths to move the camera.",
+    "easy": "When the winches at the four corners wind or release their cables, the cable lengths change. Four taut cables fix where the camera is, so it flies around in the air.",
+    "parts": ["Pole", "Winch", "Pulley", "Cable", "Camera"],
+    "aka": "Cable camera · cable robot",
+    "why": "To film a huge stadium that a person cannot cover while carrying a camera, the camera has to fly in the air. This structure moves the camera smoothly just by changing the cable lengths.",
     "ask": [
-      {
-        "q": "Why are the cables always taut?",
-        "a": "The camera's weight pulls the cables down. The winches always wind the loose side, so the cables never sag."
-      },
-      {
-        "q": "How does the camera move to the left?",
-        "a": "The left winch winds its cable and the right winch releases it. Then the camera moves to the left."
-      }
+      { "q": "Why are the cables always taut?", "a": "The camera's weight pulls the cables down. The four winches wind and release in step with each other, so the cables do not sag." },
+      { "q": "How does the camera move to the left?", "a": "The left winches wind their cables and the right winches release theirs. Then the camera moves to the left." }
     ]
   },
   "stages": {
@@ -32,32 +21,28 @@
     "줄": "The cables",
     "줄은 카메라 무게로 항상 팽팽해요.": "The cables are always taut under the camera's weight."
   },
-  "controls": {
-    "자리": "Position",
-    "왼쪽": "Left",
-    "가운데": "Middle",
-    "오른쪽": "Right"
-  },
+  "controls": { "자리": "Position", "높이": "Height", "왼쪽": "Left", "가운데": "Middle", "오른쪽": "Right" },
   "tags": {
     "감개": "Winch",
+    "감는 중": "Winding",
     "기둥": "Pole",
-    "받침판": "Support plate",
+    "도르래": "Pulley",
+    "모터": "Motor",
+    "무게": "Weight",
+    "받침판": "Base plate",
+    "조종대": "Control desk",
     "줄": "Cable",
-    "카메라": "Camera"
+    "카메라": "Camera",
+    "푸는 중": "Releasing"
   },
-  "notes": {
-    "카메라 x": "Camera x",
-    "받침 높이": "Support height",
-    "왼쪽 줄": "Left cable",
-    "오른쪽 줄": "Right cable"
-  },
+  "notes": { "앞 왼쪽 줄": "Front-left cable", "앞 오른쪽 줄": "Front-right cable", "뒤 왼쪽 줄": "Rear-left cable", "뒤 오른쪽 줄": "Rear-right cable" },
   "phrases": {
-    "칸": "units",
     "네 줄의 길이가 카메라 자리를 정해요.": "The lengths of the four cables decide where the camera is.",
-    "줄을 한 가닥 선으로 줄여 그렸어요(실제는 감개에 여러 바퀴 감긴다).": "Each cable is drawn as a single line (in real life it wraps several turns around the winch).",
-    "카메라 경로를 시간 식으로 줄여 그렸어요(실제는 감개 넷이 서로 맞춰 돌아요).": "The camera path is simplified into a formula in time (in real life four winches turn in coordination).",
-    "카메라를 상자와 렌즈 하나로 줄여 그렸어요.": "The camera is simplified into a box and one lens.",
+    "파란 줄 = 감겨서 짧아지는 줄, 주황 줄 = 풀려서 길어지는 줄. 넷이 함께 감으면 카메라가 위로 올라가요.": "Blue cable = being wound and getting shorter, orange cable = being released and getting longer. When all four wind together, the camera goes up.",
+    "보라색 화살표 = 조종 막대를 미는 손의 힘. 컴퓨터가 네 감개를 얼마나 돌릴지 셈해요.": "Purple arrow = the hand pushing the joystick. A computer works out how far to turn the four winches.",
+    "작은 경기장으로 치고 셈한 길이예요. 감개·도르래·카메라는 잘 보이게 실물보다 훨씬 크게 그렸어요.": "The lengths are calculated for a small stadium. The winches, pulleys, and camera are drawn much larger than in real life so they can be seen.",
     "감개가 줄을 감으면 카메라가 그 쪽으로 옮겨가요.": "When a winch winds its cable, the camera moves toward it.",
-    "줄은 카메라 무게로 항상 팽팽해요.": "The cables are always taut under the camera's weight."
+    "줄은 카메라 무게로 항상 팽팽해요.": "The cables are always taut under the camera's weight.",
+    "초록 화살표 = 카메라의 무게. 보라색 화살표 = 조종 막대를 미는 손의 힘.": "Green arrow = the weight of the camera. Purple arrow = the hand pushing the joystick."
   }
 }

@@ -4,28 +4,22 @@
     "title": "Roll-up shop door",
     "where": "Shop entrances · warehouses",
     "principle": "A spring in the drum takes the door's weight and rolls the door up with ease.",
-    "easy": "Inside the drum above the door there is a tightly twisted spring. The spring carries the door's weight instead of you, so the door rolls up into the drum with just a small turn of the crank. When it comes down, the spring slowly uncoils and the door comes back down.",
+    "easy": "Inside the box above the door is a long drum, and inside the drum is a twisted spring. As the door comes down, its weight winds the spring; when it goes up, the spring unwinds and helps turn the drum. So even a small motor can roll a heavy door up onto the drum.",
     "parts": ["Door slats", "Drum", "Spring", "Motor"],
-    "aka": "Rolling shutter · roller door",
-    "why": "A door that rolls upward takes no room while it opens. Even a heavy door becomes light because the spring carries its weight, so one hand can open and close it.",
+    "aka": "Shutter, rolling shutter",
+    "why": "A door that rolls upward needs no room to swing open in front or behind. Even a heavy door can be opened by a small motor because the spring takes its weight, and a small door with a well-adjusted spring can even be raised by hand.",
     "ask": [
-      {
-        "q": "What happens without the spring?",
-        "a": "The crank would have to carry the whole weight of the door, so it would be very heavy, and the door would just drop when coming down."
-      },
-      {
-        "q": "How does the door fit into the drum?",
-        "a": "The door is made of many slats, so when it rolls into the drum the slats join up and wind into the drum like a roll."
-      }
+      {"q": "What happens without the spring?", "a": "The motor would have to lift the whole weight of the door and would need much more force, and there would be less to hold the door back as it comes down."},
+      {"q": "How can a hard steel door curl into a roll?", "a": "Many long, narrow slats are hooked together. Each joint bends a little, so they wind around the drum in layers."}
     ]
   },
   "stages": {
     "겉모습": "Outside",
     "통이 돌면 문이 감겨 올라가요.": "When the drum turns, the door rolls up.",
     "통과 용수철": "Drum and spring",
-    "통 속 용수철이 문 무게를 덜어 줘요.": "The spring in the drum carries the door's weight.",
+    "통 속 용수철이 문 무게를 덜어 줘요.": "The spring in the drum takes the door's weight.",
     "문 살": "Door slats",
-    "살이 이어진 문이 하나로 감겨 올라가요.": "The slats join into one sheet and roll up together."
+    "살이 이어진 문이 하나로 감겨 올라가요.": "The linked slats roll up as one sheet."
   },
   "controls": {
     "문": "Door",
@@ -33,31 +27,47 @@
     "열림": "Open"
   },
   "tags": {
+    "갈고리 이음": "Hook joint",
+    "감긴 문": "Rolled-up door",
     "감아 올리는 문": "Roll-up door",
+    "단추": "Buttons",
+    "멈춘 축": "Fixed shaft",
     "모터": "Motor",
+    "문 무게": "Door weight",
     "문 살": "Door slats",
-    "문틀": "Door frame",
-    "아래 레일": "Bottom rail",
-    "용수철 끝": "Spring end",
-    "용수철 통": "Spring drum"
+    "셔터 상자": "Shutter box",
+    "아래 레일": "Bottom bar",
+    "옆 레일": "Side rail",
+    "용수철": "Spring",
+    "용수철 통": "Spring drum",
+    "용수철이 돌리는 힘": "Spring's turning force",
+    "체인": "Chain"
   },
   "notes": {
     "문": "Door",
     "열림 정도": "How open",
     "통 각": "Drum angle",
-    "단계": "State"
+    "용수철": "Spring"
   },
   "phrases": {
-    "열리는 중": "Opening",
-    "통이 돌면 문이 감겨 올라가요.": "When the drum turns, the door rolls up.",
-    "살이 위로 이동하며 상인방 뒤로 들어가는 것으로 그렸어요(실제는 통에 감겨요).": "The slats move up and slide behind the header (real doors roll into a drum).",
-    "통 속 용수철은 통 끝의 나선 표시로만 보여요.": "The spring in the drum is shown only as a spiral at the drum's end.",
-    "모터를 상자 하나로 줄였어요.": "The motor is simplified into one box.",
-    "열림": "Open",
-    "닫히는 중": "Closing",
     "닫힘": "Closed",
-    "고정": "Held",
-    "통 속 용수철이 문 무게를 덜어 줘요.": "The spring in the drum carries the door's weight.",
-    "살이 이어진 문이 하나로 감겨 올라가요.": "The slats join into one sheet and roll up together."
+    "가장 많이 감겨 있어요": "Wound the most",
+    "통이 돌면 문이 감겨 올라가요.": "When the drum turns, the door rolls up.",
+    "초록 단추를 누르면 상자 속 모터가 돌아요. 문이 끝까지 가면 모터가 저절로 멈춰요.": "Pressing the green button starts the motor in the box. The motor stops by itself when the door reaches the end.",
+    "손이나 크랭크로 돌리는 문도 있어요. 여기서는 모터로 돌리는 문을 그렸고, 움직이는 시간은 짧게 줄였어요.": "Some doors are worked by hand or with a crank. A motor-driven door is drawn here, and the travel time is shortened.",
+    "열리는 중": "Opening",
+    "풀리면서 통을 돌려 줘요": "Unwinding, helping turn the drum",
+    "열림": "Open",
+    "조금만 감겨 있어요": "Wound only a little",
+    "닫히는 중": "Closing",
+    "문 무게에 다시 감겨요": "Winding again under the door's weight",
+    "멈춤": "Stopped",
+    "감긴 채 문을 받쳐요": "Stays wound, holding the door",
+    "통 속 용수철이 문 무게를 덜어 줘요.": "The spring in the drum takes the door's weight.",
+    "용수철의 왼쪽 끝은 멈춘 축에, 오른쪽 끝은 통에 붙어 있어요. 주황 화살표는 용수철이 통을 돌리는 힘, 파랑 화살표는 매달린 문의 무게예요.": "The spring's left end is fixed to the still shaft and its right end to the drum. The orange arrow is the spring's force turning the drum; the blue arrow is the weight of the hanging door.",
+    "속을 보이려고 상자 앞을 떼고, 오른쪽 반은 문을 치우고 통의 앞쪽을 잘라 냈어요. 살구색이 잘린 면이에요.": "To show the inside, the front of the box is removed, and on the right half the door is taken away and the front of the drum cut off. Apricot marks the cut faces.",
+    "살이 이어진 문이 하나로 감겨 올라가요.": "The linked slats roll up as one sheet.",
+    "문의 가운데를 잘라 옆에서 봐요. 살구색이 잘린 면이고, 오른쪽 반과 모터는 치웠어요.": "The door is cut through the middle and seen from the side. Apricot marks the cut faces; the right half and the motor are removed.",
+    "살의 철판은 잘 보이게 실제보다 두껍게 그렸어요.": "The slats' steel sheet is drawn thicker than in real life so it shows well."
   }
 }

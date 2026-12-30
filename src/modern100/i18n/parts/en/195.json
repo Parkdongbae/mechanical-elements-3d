@@ -3,15 +3,15 @@
   "text": {
     "title": "Bicycle bell",
     "where": "Bicycle handlebars",
-    "principle": "The lever spins a gear so a small striker hits the inside of the dome.",
-    "easy": "Tap the lever and the bell dome whips around. A striker hung inside the dome swings the other way and taps the inside again and again, making the “ring-ring” sound.",
+    "principle": "The thumb lever turns gears so a small striker hits the inside of the bell.",
+    "easy": "Flick the lever and the gears inside whirl an arm carrying weights. The weights swing outward and tap the bumps inside the dome one after another, making the “ring-ring” sound.",
     "parts": ["Lever", "Bell dome", "Striker", "Spring"],
-    "aka": "Bicycle bell · rotary bell",
-    "why": "A bicycle announces you with sound and prevents accidents. A bell must make a big sound with a tiny push, so the pushing force is gathered into the dome's spin and made to strike the dome.",
+    "aka": "Bicycle bell",
+    "why": "A bicycle announces you with sound and prevents accidents. A bell must make a big sound with a tiny push, so even a small push on the lever makes the gears spin the striker fast and hit the dome.",
     "ask": [
       {
         "q": "Why does the “ring-ring” sound come twice in a row?",
-        "a": "While the dome spins, the striker taps the inside again and again. The taps come so fast that they sound like one long ring."
+        "a": "While the striker goes around, it taps the bumps inside the dome again and again. The taps come so fast that they sound like one long ring."
       },
       {
         "q": "Why does the lever come back even after I let go?",
@@ -23,7 +23,7 @@
     "겉모습": "Outside",
     "손잡이를 누르면 벨이 띠링 울려요.": "Press the lever and the bell rings out.",
     "벨 확대": "Bell close-up",
-    "돔이 돌 때 추가 반대로 흔들려 돔을 두드려요.": "As the dome turns, the striker swings the other way and taps it.",
+    "손잡이가 기어로 추를 빠르게 돌리면, 추가 돔 안쪽 돌기를 잇달아 두드려요.": "The lever spins the striker fast through the gears, and it taps the bumps inside the dome one after another.",
     "손잡이": "Lever",
     "손을 떼면 스프링이 손잡이를 되돌려요.": "Let go and the spring returns the lever."
   },
@@ -32,28 +32,31 @@
     "뗌": "Release"
   },
   "tags": {
+    "돔 안쪽 돌기": "Bump inside dome",
     "벨 돔": "Bell dome",
+    "부채꼴 기어": "Sector gear",
     "손잡이": "Lever",
     "스프링": "Spring",
+    "작은 기어": "Small gear",
     "추": "Striker",
+    "큰 기어": "Large gear",
     "핸들바": "Handlebar",
-    "핸들바 기둥": "Handlebar post"
+    "핸들바 기둥": "Handlebar stem"
   },
   "notes": {
     "손잡이 각": "Lever angle",
-    "돔 각": "Dome angle",
-    "추 흔들림": "Striker swing",
+    "추가 돈 각": "Striker turn angle",
     "단계": "State"
   },
   "phrases": {
     "기다림": "Waiting",
     "손잡이를 누르면 벨이 띠링 울려요.": "Press the lever and the bell rings out.",
-    "랙 기어 물림을 레버-돔 연결로 줄였어요.": "The rack-gear mesh is simplified into a lever-to-dome link.",
-    "추를 매단 공 하나로 줄였어요.": "The striker is reduced to a single hanging ball.",
-    "핸들바를 기둥 하나로 줄였어요.": "The handlebar is reduced to one post.",
+    "보라색 화살표 = 엄지로 미는 힘. 핸들바는 한쪽 끝만 잘라서 그렸어요.": "Purple arrow = the thumb's push. Only one end of the handlebar is drawn.",
+    "실물보다 크고 느리게 그렸어요. 기어의 개수와 추의 모양은 제품마다 달라요.": "Drawn larger and slower than the real thing. The number of gears and the shape of the striker differ between products.",
     "누르는 중": "Pressing",
     "울리는 중": "Ringing",
-    "돔이 돌 때 추가 반대로 흔들려 돔을 두드려요.": "As the dome turns, the striker swings the other way and taps it.",
+    "손잡이가 기어로 추를 빠르게 돌리면, 추가 돔 안쪽 돌기를 잇달아 두드려요.": "The lever spins the striker fast through the gears, and it taps the bumps inside the dome one after another.",
+    "보라색 화살표 = 엄지로 미는 힘, 노란 별 = 추가 돌기를 친 순간. 속을 보이려고 돔의 앞쪽 반을 잘라 냈어요.": "Purple arrow = the thumb's push, yellow star = the moment the striker hits a bump. The front half of the dome is cut away to show the inside.",
     "손을 떼면 스프링이 손잡이를 되돌려요.": "Let go and the spring returns the lever."
   }
 }
