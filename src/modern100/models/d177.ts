@@ -1044,7 +1044,7 @@ export default function buildD177(): ModernModel {
     return out;
   };
 
-  const VIEW0 = { pos: [2.65, 1.25, 3.5] as V3, target: [0.54, 1.29, 0] as V3 };
+  const VIEW0 = { pos: [2.97, 1.09, 4.03] as V3, target: [0.54, 1.14, 0] as V3 };
   return {
     group: g,
     stages: [

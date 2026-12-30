@@ -609,7 +609,7 @@ export default function buildD199(): ModernModel {
     ];
   };
 
-  const VIEW0 = { pos: [-2.62, 2.05, 3.25] as [number, number, number], target: [-0.04, 1.42, 0] as [number, number, number] };
+  const VIEW0 = { pos: [-2.31, 1.97, 2.86] as [number, number, number], target: [-0.04, 1.42, 0] as [number, number, number] };
   return {
     group: g,
     stages: [

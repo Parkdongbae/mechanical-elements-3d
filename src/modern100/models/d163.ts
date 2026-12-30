@@ -590,7 +590,7 @@ export default function buildD163(): ModernModel {
   return {
     group: g,
     stages: [
-      { id: 'look', label: '겉모습', hint: '칩의 열이 파이프를 따라 날개 쪽으로 옮겨가요.', view: { pos: [-0.06, 2.95, 2.42], target: [0.06, 0.3, 0.05] } },
+      { id: 'look', label: '겉모습', hint: '칩의 열이 파이프를 따라 날개 쪽으로 옮겨가요.', view: { pos: [-0.1, 3.75, 3.13], target: [0.06, 0.3, 0.05] } },
       { id: 'pipe', label: '속 보기', hint: '빨간 점은 칩의 열이 관을 따라 이동하는 모습이에요.', view: { pos: [0.1, 2.76, 1.82], target: [0.11, 0.36, -0.05] } },
       { id: 'fan', label: '팬과 날개', hint: '팬 바람이 날개 사이를 지나며 열을 옆으로 내보내요.', view: { pos: [0.5, 1.9, 1.2], target: [0.6, 0.36, 0.08] } }
     ],
@@ -602,7 +602,7 @@ export default function buildD163(): ModernModel {
       tm += _dt * _speed;
       apply();
     },
-    view: { pos: [-0.06, 2.95, 2.42], target: [0.06, 0.3, 0.05] },
+    view: { pos: [-0.1, 3.75, 3.13], target: [0.06, 0.3, 0.05] },
     dispose(): void {
       g.traverse((o) => {
         const s = o as THREE.Sprite;
