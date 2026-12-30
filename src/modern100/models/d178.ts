@@ -1,7 +1,7 @@
-// 178 공기 방석 배(호버크라프트) — 갑판 앞쪽의 띄우는 선풍이 공기를 갑판 구멍으로 밀어 내려 고무 치마 속에 채워
+// 178 공기 방석 배(호버크라프트) — 갑판 앞쪽의 띄우는 송풍기가 공기를 갑판 구멍으로 밀어 내려 고무 치마 속에 채워
 // 배를 띄우고, 뒤쪽의 큰 미는 프로펠러(덕트 프로펠러 + 방향타)이 배를 앞으로 민다.
 // 설계표 docs/modern100-sheets/178.md · 식 kit/k178.ts. 1 = 1 m. +x = 뱃머리, z = 옆. 소리 없음.
-// 「선풍」·「치마」 단계는 배의 앞쪽(+z) 절반을 잘라 속을 보인다(잘린 면 0xf2c79b).
+// 「송풍기」·「치마」 단계는 배의 앞쪽(+z) 절반을 잘라 속을 보인다(잘린 면 0xf2c79b).
 import * as THREE from 'three';
 import type { MovementNote } from '../../mm507/types';
 import { leaderTo, setMM, tag } from '../../mm507/kit';
@@ -16,10 +16,10 @@ const v3 = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3
 
 const HH = 0.2; // 선체 몸통 두께
 const DK = HH + 0.02; // 갑판 윗면(선체 밑면 기준)
-const LX = 0.75; // 띄우는 선풍 축 x
+const LX = 0.75; // 띄우는 송풍기 축 x
 const HOLE = 0.36; // 갑판 구멍 반지름
-const TX = -1.12; // 미는 선풍 x
-const TY = DK + 0.6; // 미는 선풍 축 높이(선체 밑면 기준)
+const TX = -1.12; // 미는 송풍기 x
+const TY = DK + 0.6; // 미는 송풍기 축 높이(선체 밑면 기준)
 
 function addTip(name: string, parent: THREE.Object3D, x: number, y: number, z: number): THREE.Mesh {
   const t = named(
@@ -59,7 +59,7 @@ function halfOutline(N: number): V2[] {
   return out;
 }
 
-/** 반쪽 판(윤곽 − 선풍 구멍 반원). side = +1(앞, z>0) / −1(뒤). inset 만큼 안쪽, y0~y1 */
+/** 반쪽 판(윤곽 − 송풍기 구멍 반원). side = +1(앞, z>0) / −1(뒤). inset 만큼 안쪽, y0~y1 */
 function halfSlab(out: V2[], side: number, inset: number, y0: number, y1: number, hole: number): THREE.BufferGeometry {
   const pts: V2[] = out.map(([x, z], i) => {
     const [nx, nz] = normalAt(out, i);
@@ -208,8 +208,8 @@ function makeSkirt(out: V2[], side: number, mat: THREE.Material, cut: THREE.Mate
   return { mesh: m, set };
 }
 
-// ───────────── 선풍 날개·덕트 ─────────────
-/** 비틀린 날개 하나: 뿌리 r0 → 끝 r1 (+z 방향), 선풍 축은 y */
+// ───────────── 송풍기 날개·덕트 ─────────────
+/** 비틀린 날개 하나: 뿌리 r0 → 끝 r1 (+z 방향), 송풍기 축은 y */
 function bladeGeo(r0: number, r1: number, chord: number, tipChord: number, twist0: number, twist1: number): THREE.BufferGeometry {
   const sec: V2[] = [];
   for (let i = 0; i < 16; i++) {
@@ -346,7 +346,7 @@ export default function buildD178(): ModernModel {
     }
     bolts.name = `bolts${tagName}`;
     grp.add(bolts);
-    // 띄우는 선풍 덕트(반쪽)
+    // 띄우는 송풍기 덕트(반쪽)
     const duct = lathe(ductProfile(HOLE, HOLE + 0.07, DK - 0.004, DK + 0.17), 32, side > 0 ? -Math.PI / 2 : Math.PI / 2, Math.PI);
     duct.translate(LX, 0, 0);
     grp.add(named(mesh(duct, mDuct), `liftDuct${tagName}`));
@@ -367,7 +367,7 @@ export default function buildD178(): ModernModel {
     cutG.add(mesh(new THREE.CircleGeometry(0.028, 24).translate(x, HH - 0.015, 0.004), mBlack), mesh(new THREE.CircleGeometry(0.012, 16).translate(x, 0.1, 0.004), mDeck));
   }
 
-  // ───────────── 띄우는 선풍(갑판 구멍 속) ─────────────
+  // ───────────── 띄우는 송풍기(갑판 구멍 속) ─────────────
   const motorG = named(new THREE.Group(), 'liftMotor');
   const motor = lathe(
     [
@@ -432,7 +432,7 @@ export default function buildD178(): ModernModel {
   cab.add(named(mesh(slabXY(-0.74, -0.64, DK + 0.14, DK + 0.34, -0.11, 0.11, 0.045, 0.025), mBlack), 'seatBack'));
   hullG.add(cab);
 
-  // ───────────── 미는 선풍(덕트 프로펠러 + 방향타) ─────────────
+  // ───────────── 미는 송풍기(덕트 프로펠러 + 방향타) ─────────────
   const pushG = named(new THREE.Group(), 'pushG');
   const ringGeo = lathe(
     [
@@ -558,7 +558,7 @@ export default function buildD178(): ModernModel {
       leaks.push({ m: arrow(sGeo, v3(nx, 0, side * nz)), x, z, nx, nz, side, ph: (k * 0.137 + (side > 0 ? 0.4 : 0)) % 1 });
     }
   }
-  // 미는 선풍 뒤로 나가는 바람
+  // 미는 송풍기 뒤로 나가는 바람
   const washes = [-0.34, 0, 0.34].flatMap((dy, i) => [0, 0.5].map((ph) => ({ m: arrow(aGeo, v3(-1, 0, 0)), dy, dz: dy === 0 ? 0.38 : 0, ph: ph + i * 0.17 })));
 
   // ───────────── 지시선 끝 표식 ─────────────
@@ -584,7 +584,7 @@ export default function buildD178(): ModernModel {
   const TAGS: TagDef[] = [
     // 이름표는 배를 둘러싼 상자 바깥(위·옆·앞)에 둔다
     { st: 0, text: '선체', target: tHull, k: 0.62, p: [-1.18, 0.92, 1.15] },
-    { st: 0, text: '선풍', target: tLift, k: 0.62, p: [0.4, 1.9, 0.1] },
+    { st: 0, text: '송풍기', target: tLift, k: 0.62, p: [0.4, 1.9, 0.1] },
     { st: 0, text: '미는 프로펠러', target: tPush, k: 0.62, p: [-0.35, 1.93, -0.3] },
     { st: 0, text: '치마', target: tSkirt, k: 0.62, p: [-0.55, 0.12, 1.4] },
     { st: 1, text: '덕트', target: tDuct, k: 0.25, p: [1.13, 1.235, 0.86] },
@@ -616,7 +616,7 @@ export default function buildD178(): ModernModel {
   let lastSpeed = 0;
   let lastUpd = -1e9;
   let liftOff = 0; // 조작 때문에 생긴 날개 각 차이
-  let pushOff = 0; // 조작 중에 미는 선풍이 서 있던 몫
+  let pushOff = 0; // 조작 중에 미는 송풍기가 서 있던 몫
   let distOff = 0; // 조작 중에 배가 서 있던 몫(물결)
   const stopped = (): boolean => lastSpeed <= 0 || performance.now() - lastUpd > 250;
   let blend: { u: number; t0: number } | null = null;
@@ -717,16 +717,16 @@ export default function buildD178(): ModernModel {
 
   // ───────────── 화면 문구 ─────────────
   const HINTS = [
-    '선풍이 공기를 치마 속에 넣으면 배가 떠요.',
+    '송풍기가 공기를 치마 속에 넣으면 배가 떠요.',
     '덕트 날개가 공기를 갑판 구멍으로 밀어 내려요.',
-    '치마 밑으로 공기가 새는 만큼 선풍이 계속 채워 줘요.'
+    '치마 밑으로 공기가 새는 만큼 송풍기가 계속 채워 줘요.'
   ];
   const notes = (): MovementNote[] => {
     const h = K.hullH(cur.u);
     const out2: MovementNote[] = [];
     out2.push({ label: '뜬 높이', value: `${(h - K.H0).toFixed(2)}칸` });
-    out2.push({ label: '선풍', value: `${(cur.lift * 100).toFixed(0)}%` });
-    out2.push({ label: '단계', value: manual ? '선풍 조절 중' : K.phase(tm) });
+    out2.push({ label: '송풍기', value: `${(cur.lift * 100).toFixed(0)}%` });
+    out2.push({ label: '단계', value: manual ? '송풍기 조절 중' : K.phase(tm) });
     out2.push({ label: '원리', value: HINTS[stage]! });
     out2.push({ label: '메모', value: '공기를 노란 화살표 몇 개로 줄여 그렸어요.' });
     out2.push({ label: '메모', value: '고무 치마는 단순하게 그리고, 치마 밑은 물에 닿은 채로 그렸어요.' });
@@ -738,11 +738,11 @@ export default function buildD178(): ModernModel {
     group: g,
     stages: [
       { id: 'look', label: '겉모습', hint: HINTS[0]!, view: { pos: [2.25, 1.86, 3.1], target: [0.05, 0.68, 0] } },
-      { id: 'fan', label: '선풍', hint: HINTS[1]!, view: { pos: [1.03, 1.44, 1.93], target: [0.72, 0.62, 0] } },
+      { id: 'fan', label: '송풍기', hint: HINTS[1]!, view: { pos: [1.03, 1.44, 1.93], target: [0.72, 0.62, 0] } },
       { id: 'skirt', label: '치마', hint: HINTS[2]!, view: { pos: [0.1, 1.2, 3.85], target: [0.02, 0.62, 0] } }
     ],
     setStage,
-    controls: [{ id: 'lift', label: '선풍', min: 0, max: 100, step: 5, value: 0, unit: '%' }],
+    controls: [{ id: 'lift', label: '송풍기', min: 0, max: 100, step: 5, value: 0, unit: '%' }],
     presets: [
       { label: '내려', values: { lift: 0 } },
       { label: '중간', values: { lift: 50 } },
@@ -770,7 +770,7 @@ export default function buildD178(): ModernModel {
       const pushBefore = K.pushTurn(tm);
       const distBefore = K.glideDist(tm);
       tm += dt * speed;
-      // 조작 중에는 띄우는 선풍만 조작한 빠르기로 돌고, 미는 선풍과 배는 서 있다
+      // 조작 중에는 띄우는 송풍기만 조작한 빠르기로 돌고, 미는 송풍기와 배는 서 있다
       if (manual) {
         liftOff += K.LIFT_RATE * ((liftV / 100) * dt * speed - (K.liftTurn(tm) - before));
         pushOff -= K.PUSH_RATE * (K.pushTurn(tm) - pushBefore);
