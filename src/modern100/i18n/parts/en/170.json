@@ -42,6 +42,8 @@
     "노즐": "Nozzle",
     "바늘": "Needle",
     "분사": "Spray",
+    "쇠심": "Iron core",
+    "아마추어": "Armature",
     "연료 관": "Fuel pipe",
     "용수철": "Spring",
     "코일": "Coil"
@@ -54,19 +56,19 @@
   },
   "phrases": {
     "멈춤": "Stopped",
-    "켜지는 중": "Turning on",
+    "쉼": "Pausing",
     "전자석이 바늘을 들어 올리는 동안만 연료가 뿜어져요.": "Fuel squirts out only while the electromagnet holds the needle up.",
     "바늘 들림과 물방울 크기는 보기 쉽게 크게 그렸어요(실물 들림은 0.1mm 안팎이에요).": "The needle lift and the droplet size are drawn large for easy viewing (a real lift is about 0.1 mm).",
-    "몸통은 앞면을 잘라 내 속을 보였어요.": "The body is cut open at the front to show the inside.",
-    "분무 부채꼴은 물방울 여섯으로 줄였어요.": "The spray fan is reduced to six droplets.",
-    "코일과 용수철은 굵은 고리·원기둥으로 줄여 그렸어요.": "The coil and the spring are drawn simplified, as a thick ring and a cylinder.",
-    "전류 점이 도는 방향은 실제 감김과 무관한 보기용이에요.": "The direction in which the current dots travel is just for viewing and has nothing to do with the real winding.",
+    "노란 물방울은 연료, 파란 점은 전선에 흐르는 전류예요. 흡기 통로는 앞쪽 반을 잘라 냈어요.": "The yellow droplets are fuel, and the blue dots are the current in the wire. The front half of the intake passage is cut away.",
+    "코일은 실물보다 굵은 줄로 적게 감고, 전선은 중간에서 잘라 그렸어요.": "The coil has fewer turns of thicker wire than a real one, and the cable is drawn cut off partway.",
+    "켜지는 중": "Turning on",
     "함": "Firing",
     "분사 중": "Injecting",
     "꺼지는 중": "Turning off",
-    "쉼": "Pausing",
     "분사 조절 중": "Adjusting the injection",
+    "전류가 약하면 전자석이 용수철을 못 이겨 바늘이 안 들려요.": "If the current is weak, the electromagnet cannot beat the spring and the needle does not lift.",
     "코일에 전기가 흐르면 아마추어가 들려 용수철이 눌려요.": "When current flows through the coil, the armature rises and compresses the spring.",
+    "노란색은 연료, 파란색은 전류와 자석이 끄는 힘이에요. 속을 보이려고 앞쪽 반을 잘라 냈어요.": "Yellow is fuel; blue is the current and the pull of the magnet. The front half is cut away to show the inside.",
     "바늘이 노즐 구멍을 열면 연료가 물방울로 뿜어져요.": "When the needle opens the nozzle hole, fuel squirts out as droplets."
   }
 }

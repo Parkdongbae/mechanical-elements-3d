@@ -14767,7 +14767,7 @@
         "title": "Scissor support under a laptop key",
         "where": "Under one key of a laptop keyboard",
         "principle": "An X-shaped support lowers the key straight down without tilting.",
-        "easy": "Press the key and the two X-shaped arms lie down and lower the key straight. The arm ends slide in grooves, so the key does not tilt to one side. Take your finger off and the rubber bump pushes the key back up.",
+        "easy": "Press the key and the two X-shaped arms lie down and lower the key straight. The two arms are joined by a middle pin, so the key does not tilt to one side, and one end of an arm slides in a groove. Take your finger off and the rubber bump pushes the key back up.",
         "aka": "Scissor switch, scissor mechanism",
         "why": "A laptop keyboard is thin, so with a single plate the key would tilt when pressed. When the two X-shaped arms interlock and lie down together, neither side comes down first, so the key lowers level.",
         "parts": [
@@ -14775,7 +14775,8 @@
           "X-support arms",
           "Turning pin",
           "Sliding bump",
-          "Rubber bump"
+          "Rubber bump",
+          "Contact sheet"
         ],
         "ask": [
           {
@@ -14784,7 +14785,7 @@
           },
           {
             "q": "Why are there two arms?",
-            "a": "With one plate the key would sag to one side. The two arms must lie down in opposite directions and interlock to hold up the whole key."
+            "a": "With one plate the key would sag to one side. The two arms are joined by a middle pin and lie down together, so both sides of the key go down by the same amount."
           }
         ]
       },
@@ -14794,7 +14795,7 @@
         "X 연결": "X linkage",
         "두 팔이 도는 핀을 중심으로 눕혀지며 글쇠를 내려요.": "The two arms lie down around the turning pin and lower the key.",
         "홈 미끄럼": "Groove slide",
-        "팔 끝이 홈을 미끄러지기 때문에 글쇠가 기울지 않아요.": "Because the arm ends slide in grooves, the key does not tilt."
+        "한쪽 팔 끝이 홈을 미끄러져서 두 팔이 납작하게 누울 수 있어요.": "The end of one arm slides in a groove, so the two arms can lie down flat."
       },
       "controls": {
         "글쇠": "Key",
@@ -14807,30 +14808,34 @@
         "고무 돌기": "Rubber bump",
         "고정 핀": "Fixed pin",
         "글쇠": "Key",
+        "노트북 몸체": "Laptop body",
         "노트판": "Base plate",
         "도는 핀": "Turning pin",
-        "미끄럼 돌기": "Sliding bump"
+        "미끄럼 돌기": "Sliding bump",
+        "접점 막": "Contact sheet"
       },
       "notes": {
         "내려온 깊이": "Press depth",
         "팔 각": "Arm angle",
         "팔 끝 이동": "Arm end travel",
+        "접점": "Contact",
         "단계": "Step"
       },
       "phrases": {
-        "칸": "cells",
+        "떨어짐": "Open",
         "누르는 중": "Pressing",
         "글쇠를 누르면 X 받침이 접히며 글쇠가 곧게 내려와요.": "Press the key and the X support folds, and the key comes straight down.",
-        "팔 각과 스트로크는 보기 쉽게 크게 그렸어요. 실물은 작동 부분이 글쇠에 덮여 안 보여요.": "The arm angle and the stroke are drawn large for easy viewing. On a real keyboard, the working parts are hidden under the key and cannot be seen.",
+        "팔 각과 눌리는 깊이는 보기 쉽게 실물의 두 배쯤으로 크게 그렸어요. 실물은 작동 부분이 글쇠에 덮여 안 보여요.": "The arm angle and the press depth are drawn about twice the real size for easy viewing. On a real keyboard, the working parts are hidden under the key.",
         "고무 돌기가 글쇠를 밀어 올리는 힘이에요.": "The rubber bump is the force that pushes the key back up.",
-        "실물의 널 판과 걸쇠는 뺐어요.": "The real switch's wide plate and catch are left out.",
-        "실물 가위 받침은 프레임 두 겹이 맞물리지만, 모형은 X 한 겹으로 줄였어요.": "A real scissor support has two interlocking frames, but the model is reduced to a single X.",
+        "다 누르면 접점 막의 두 접점이 닿아 글자가 입력돼요. 막은 앞쪽 반을 잘라 보였어요.": "Press all the way and the two contacts on the contact sheet touch, so the letter is typed. The front half of the sheet is cut away to show it.",
+        "바깥 팔과 안쪽 팔, 두 틀이 가운데 핀으로 이어져 X 모양이 돼요.": "Two frames, the outer arm and the inner arm, are joined by a middle pin to make an X shape.",
+        "닿음": "Touching",
         "누른 채": "Held down",
         "올라오는 중": "Rising",
         "쉼": "Pausing",
         "멈춤": "Stopped",
         "두 팔이 도는 핀을 중심으로 눕혀지며 글쇠를 내려요.": "The two arms lie down around the turning pin and lower the key.",
-        "팔 끝이 홈을 미끄러지기 때문에 글쇠가 기울지 않아요.": "Because the arm ends slide in grooves, the key does not tilt."
+        "한쪽 팔 끝이 홈을 미끄러져서 두 팔이 납작하게 누울 수 있어요.": "The end of one arm slides in a groove, so the two arms can lie down flat."
       }
     },
     "165": {
@@ -14873,6 +14878,7 @@
         "나이프 스위치": "Knife switch",
         "되돌림 용수철": "Return spring",
         "쇠판": "Iron plate",
+        "작은 전지": "Small battery",
         "전구": "Bulb",
         "전자석 코일": "Electromagnet coil",
         "접점": "Contacts",
@@ -14880,7 +14886,7 @@
       },
       "notes": {
         "코일 전류": "Coil current",
-        "팔 각": "Arm angle",
+        "쇠판 각": "Plate angle",
         "접점": "Contacts",
         "전구": "Bulb",
         "단계": "Step"
@@ -14889,18 +14895,17 @@
         "끊김": "Cut off",
         "떼짐": "Apart",
         "꺼짐": "Off",
-        "켜지는 중": "Turning on",
+        "쉼": "Pausing",
         "스위치를 닫으면 코일에 작은 전기가 흘러 전자석이 돼요.": "Close the switch and a small current flows through the coil, making an electromagnet.",
         "파란 점은 코일에 흐르는 작은 전기, 주황 점은 접점을 지나 전구로 가는 큰 전기예요.": "The blue dots are the small current flowing in the coil; the orange dots are the large current that passes the contacts and goes to the bulb.",
-        "실물의 케이스·거짓 접점은 뺐고, 코일 감선과 큰 전기의 돌아가는 전선은 단순하게 생략했어요.": "The real relay's case and dummy contact are left out, and the coil windings and the large current's return wire are simply omitted.",
-        "팔이 내려오는 각과 접점·자석 틈은 보기 쉽게 크게 그렸어요.": "The angle at which the arm comes down and the gaps between the contacts and the magnet are drawn large for easy viewing.",
+        "초록 화살표는 자석이, 노란 화살표는 용수철이, 보라 화살표는 손이 주는 힘이에요.": "The green arrow is the pull of the magnet, the yellow arrow the pull of the spring, and the purple arrow the push of the hand.",
+        "차나 세탁기에 든 실물은 훨씬 작고 덮개 속에 있어요. 크게 그리고 덮개와 다른 접점은 뺐어요. 코일의 감은 수와 쇠판이 도는 각은 실물과 달라요.": "The real one in a car or washing machine is much smaller and sits under a cover. It is drawn large, without the cover and the other contacts. The number of coil turns and the angle the iron plate turns differ from the real thing.",
+        "켜지는 중": "Turning on",
         "지나감": "Flowing",
         "붙음": "Touching",
         "켜짐": "On",
         "켜진 채": "Held on",
         "꺼지는 중": "Turning off",
-        "쉼": "Pausing",
-        "멈춤": "Stopped",
         "전자석이 쇠판을 끌어내려 접점을 붙여요.": "The electromagnet pulls the iron plate down and closes the contacts.",
         "접점이 붙으면 큰 전기가 흘러 전구가 켜져요.": "When the contacts touch, the large current flows and the bulb lights up."
       }
@@ -14914,10 +14919,10 @@
         "aka": "Dynamic microphone, diaphragm",
         "why": "Sound by itself is not electricity. When the diaphragm makes the coil move between the magnets, the sound turns into an electric signal, so it can be sent far away or made louder.",
         "parts": [
+          "Mic mesh",
           "Diaphragm",
           "Coil",
           "Magnet",
-          "Guide rail",
           "Amplifier"
         ],
         "ask": [
@@ -14933,7 +14938,7 @@
       },
       "stages": {
         "겉모습": "Outside",
-        "소리가 진동판을 흔들어요.": "The sound shakes the diaphragm.",
+        "소리가 둥근 망을 지나 마이크 속으로 들어가요.": "The sound passes through the round mesh into the microphone.",
         "떨림": "Vibration",
         "진동판에 붙은 코일이 자석 사이에서 움직여요.": "The coil on the diaphragm moves between the magnets.",
         "신호": "Signal",
@@ -14948,6 +14953,7 @@
       "tags": {
         "N 극": "N pole",
         "S 극": "S pole",
+        "마이크 망": "Mic mesh",
         "소리": "Sound",
         "증폭기": "Amplifier",
         "진동판": "Diaphragm",
@@ -14961,13 +14967,12 @@
         "단계": "Step"
       },
       "phrases": {
-        "칸": "cells",
         "없음": "None",
         "커지는 중": "Getting louder",
-        "소리가 진동판을 흔들어요.": "The sound shakes the diaphragm.",
-        "파란 세로 막은 소리(공기 압력)이에요.": "The blue vertical bar is the sound (air pressure).",
-        "몸통 앞부분을 잘라 내 속을 보였고, 오른쪽 상자는 마이크 밖의 증폭기예요.": "The front of the body is cut open to show the inside, and the box on the right is the amplifier outside the microphone.",
-        "실물의 떨림은 아주 작고 빠르지만 보기 쉽게 크고 천천히 그렸고, 가장자리가 고정된 진동판이 통째로 레일 사이에서 미끄러지는 것으로 그렸어요.": "A real diaphragm's vibration is very small and fast, but it is drawn large and slow for easy viewing; the diaphragm, fixed at its edge, is shown sliding as a whole between the rails.",
+        "소리가 둥근 망을 지나 마이크 속으로 들어가요.": "The sound passes through the round mesh into the microphone.",
+        "파란 띠는 소리(공기 압력), 주황 점 물결은 전기 신호를 그려 본 거예요.": "The blue rings are the sound (air pressure), and the wave of orange dots pictures the electric signal.",
+        "속을 볼 때는 앞쪽 반을 잘라 내고 스펀지를 뺐어요. 오른쪽 상자는 증폭기가 든 스피커예요.": "In the inside views, the front half is cut away and the foam is taken out. The box on the right is a speaker with a built-in amplifier.",
+        "실물의 떨림은 아주 작고 빨라서 크고 천천히 그렸어요. 진동판은 가장자리가 고정되고 가운데가 코일과 함께 움직여요.": "A real vibration is very small and fast, so it is drawn large and slow. The diaphragm is fixed at its edge, and its middle moves together with the coil.",
         "나감": "Going out",
         "큰 소리": "Loud sound",
         "작아지는 중": "Getting quieter",
@@ -14982,24 +14987,25 @@
         "title": "Lens head that reads a disc",
         "where": "Inside a disc drive",
         "principle": "A screw shaft moves the head, and the lens rises and falls to focus.",
-        "easy": "On a disc, the data sits on tracks that go round and round. The reading head has to travel between the inside and the outside of the disc. When the motor turns the screw with its tightly packed ridges, the head slides straight to its place; then the lens rises and falls just a tiny bit to focus on the disc's surface.",
+        "easy": "On a disc, the data sits on tracks that go round and round. The reading head has to travel between the inside and the outside of the disc. When the motor turns the screw, the head slides straight to find its place. The disc moves up and down a little as it spins, so the lens moves up and down with it to stay focused on the disc surface.",
         "aka": "Optical pickup, actuator",
-        "why": "Placing the head precisely and focusing are different movements. A screw is slow but good at moving things precisely, while the lens has to move a tiny amount, so they are made to move separately.",
+        "why": "Finding the right place and keeping focus are different movements. A screw is good at moving the head precisely over a long distance, while the lens has to move very little and very fast, so only the light lens is moved separately by a coil and magnets.",
         "parts": [
           "Lead screw",
           "Moving carriage",
           "Lens",
           "Guide rod",
-          "Disc"
+          "Disc",
+          "Coil and magnets"
         ],
         "ask": [
           {
             "q": "How far does the head move when the screw turns once?",
-            "a": "It moves by the gap between one screw ridge and the next — that is, one cell at a time. So counting the turns tells you the position exactly."
+            "a": "It moves by the gap between one screw thread and the next. So counting the turns tells you how far the head has moved."
           },
           {
-            "q": "Why doesn't the lens move a lot?",
-            "a": "Focus is set by very small differences in distance. Moving a lot would bump into the disc or pass the focus instead of stopping at it."
+            "q": "Why does the lens have to move up and down with the disc?",
+            "a": "The disc moves up and down a little as it spins. The lens must keep the same distance so that the light always gathers into one point on the data layer."
           }
         ]
       },
@@ -15018,13 +15024,19 @@
         "바깥": "Outer"
       },
       "tags": {
+        "거울": "Mirror",
+        "나사에 물린 이": "Teeth on the screw",
         "레이저 불빛": "Laser beam",
         "렌즈": "Lens",
         "리드 나사": "Lead screw",
         "모터": "Motor",
+        "빛 감지기": "Light detector",
         "안내 막대": "Guide rod",
         "원판": "Disc",
-        "이동대": "Moving carriage"
+        "원판 돌리는 모터": "Disc motor",
+        "이동대": "Moving carriage",
+        "자석": "Magnet",
+        "코일": "Coil"
       },
       "notes": {
         "머리 자리": "Head position",
@@ -15033,18 +15045,25 @@
         "단계": "Step"
       },
       "phrases": {
-        "칸": "cells",
         "바퀴": "rev",
-        "옮기는 중": "Moving",
-        "모터가 나사를 돌리면 머리가 옮겨져요.": "When the motor turns the screw, the head is carried along.",
-        "나사 산은 그리지 않고 나사에 박힌 노란 점이 도는 것으로 보였어요.": "The screw ridges are not drawn; instead, a yellow dot set into the screw shows the turning.",
-        "초점 맞춤 때 렌즈가 오르내리는 폭은 크게 그렸고, 렌즈를 움직이는 코일은 그리지 않았어요.": "The range in which the lens rises and falls during focusing is drawn large, and the coil that moves the lens is not drawn.",
-        "원판은 한 장의 판으로 그렸고 도는 것은 그리지 않았어요. 디스크의 레이저는 눈에 안 보이는 빛이라 빨간 줄로 그렸어요.": "The disc is drawn as a single plate, and its spinning is not shown. The disc's laser is a light invisible to the eye, so it is drawn as a red line.",
-        "초점 맞춤": "Focusing",
-        "돌아오는 중": "Returning",
+        "꺼짐": "Off",
         "쉼": "Pausing",
+        "모터가 나사를 돌리면 머리가 옮겨져요.": "When the motor turns the screw, the head is carried along.",
+        "속이 보이게 드라이브의 뚜껑을 빼고 원판의 앞쪽 4분의 1을 잘라 냈어요. 머리 자리는 원판 가운데에서 잰 거리예요.": "To show the inside, the drive lid is removed and the front quarter of the disc is cut away. The head position is the distance measured from the center of the disc.",
+        "초록 화살표 = 나사가 도는 쪽. 머리와 모터로 가는 전선은 그리지 않았어요.": "Green arrow = the way the screw turns. The wires to the head and the motors are not drawn.",
+        "실물의 원판은 훨씬 빨리 돌아요. 원판이 기운 정도, 렌즈가 오르내리는 폭, 렌즈와 원판 사이는 크게 그렸어요.": "A real disc spins much faster. The tilt of the disc, how far the lens rises and falls, and the gap between the lens and the disc are drawn large.",
+        "원판이 돌기 시작": "Disc starting to spin",
+        "초점 맞춤": "Focusing",
+        "찾는 중": "Searching",
+        "맞음": "In focus",
+        "읽는 중": "Reading",
+        "옮기는 중": "Moving",
+        "돌아오는 중": "Returning",
+        "멈추는 중": "Stopping",
         "나사가 돌면 이동대가 곧게 미끄러져요.": "When the screw turns, the moving carriage slides straight.",
-        "렌즈가 오르내리며 원판에 초점을 맞춰요.": "The lens rises and falls to focus on the disc."
+        "렌즈가 오르내리며 원판에 초점을 맞춰요.": "The lens rises and falls to focus on the disc.",
+        "원판은 돌면서 조금씩 오르내려요. 코일에 전기가 흐르면 자석이 코일을 밀어 렌즈가 원판을 따라가고, 빛이 늘 자료 면(보라색 줄)에 모여요.": "The disc moves up and down a little as it spins. When current flows in the coil, the magnets push the coil so the lens follows the disc, and the light always gathers on the data layer (purple line).",
+        "빨간 줄 = 나가는 레이저 불빛, 주황 줄 = 원판에 되비쳐 빛 감지기로 가는 빛. 속을 보이려고 머리의 앞쪽 반을 잘라 냈어요.": "Red line = outgoing laser light; orange line = light reflected by the disc and going to the light detector. The front half of the head is cut away to show the inside."
       }
     },
     "168": {
@@ -15088,10 +15107,16 @@
         "오른쪽": "Right"
       },
       "tags": {
+        "납작 전선": "Flat cable",
         "도르래": "Pulley",
+        "뚜껑": "Lid",
+        "렌즈": "Lens",
         "모터": "Motor",
         "벨트": "Belt",
+        "벨트 집게": "Belt clamp",
         "불빛": "Light",
+        "센서": "Sensor",
+        "안내 막대": "Guide rod",
         "유리판": "Glass plate",
         "읽는 막대": "Reading bar",
         "읽힌 그림": "Scanned image",
@@ -15103,19 +15128,23 @@
         "단계": "Step"
       },
       "phrases": {
-        "칸": "cells",
-        "읽는 중": "Reading",
-        "막대가 지나간 자리가 한 줄씩 읽혀요.": "The places the bar has passed are read line by line.",
-        "빛과 읽힌 그림은 보기 쉽게 빨간색으로 그렸어요(실물 빛은 흰색에 가까워요).": "The light and the scanned image are drawn red for easy viewing (a real scanner's light is close to white).",
-        "벨트가 도르래에 감기는 모습은 빼고 윗줄·아랫줄만 그렸어요.": "The belt winding around the pulleys is left out; only the top and bottom runs are drawn.",
-        "유리판은 반투명 대신 옅은 판으로 그렸어요.": "The glass plate is drawn as a pale plate instead of being translucent.",
-        "도르래 앞의 빨간 화살은 도르래가 도는 방향이에요(읽을 때 시계, 돌아올 때 반시계).": "The red arrow in front of the pulley shows the direction the pulley turns (clockwise while reading, counterclockwise on the way back).",
-        "읽힌 그림은 실제로는 눈에 보이지 않지만, 종이 위에 빨간 띠로 그렸어요. 막대가 돌아올 때도 그대로이고 새 바퀴가 시작하면 지워져 다시 읽어요.": "The scanned image is really invisible, but it is drawn as a red strip on the paper. It stays while the bar comes back, and when a new pass starts it is erased and read again.",
         "쉼": "Pausing",
+        "막대가 지나간 자리가 한 줄씩 읽혀요.": "The places the bar has passed are read line by line.",
+        "종이는 그림 면을 아래로 놓아서 위에서는 그림이 안 보여요. 읽은 그림은 옆 화면에 나타나요.": "The paper lies picture side down, so you cannot see the picture from above. The picture that has been read appears on the screen beside it.",
+        "화면의 그림은 단추를 눌러 새로 읽기 시작하면 지워지고 다시 차올라요.": "The picture on the screen is erased when you press the button to start a new scan, and fills up again.",
+        "보라 화살표는 스캔 단추를 누르는 힘이에요.": "The purple arrow is the push on the scan button.",
+        "유리판은 반투명 대신 테두리와 비침 줄만 그렸어요.": "Instead of see-through glass, only the rim and shine lines of the glass plate are drawn.",
+        "단추 누름": "Button press",
+        "읽는 중": "Reading",
         "돌아오는 중": "Returning",
         "막대 옮기는 중": "Moving the bar",
         "도르래가 돌면 벨트가 막대를 끌어요.": "When the pulley turns, the belt drags the bar.",
-        "막대의 빛이 종이를 비추고 그 줄이 그림이 돼요.": "The bar's light shines on the paper, and that line becomes the picture."
+        "속을 보이려고 뚜껑과 윗면, 유리판, 종이를 치웠어요.": "To show the inside, the lid, the top cover, the glass plate and the paper are taken away.",
+        "모터의 작은 기어가 큰 기어를 돌려, 느리지만 힘 있게 도르래를 돌려요.": "The motor's small gear turns a big gear, which turns the pulley slowly but with force.",
+        "파란 점은 읽은 신호가 전선을 따라 가는 것을 나타내요.": "The blue dots show the read signal travelling along the wire.",
+        "막대의 빛이 종이를 비추고 그 줄이 그림이 돼요.": "The bar's light shines on the paper, and that line becomes the picture.",
+        "읽는 막대를 가운데에서 잘라 속을 보였어요(살구색이 잘린 면).": "The reading bar is cut in the middle to show the inside (the peach color is the cut face).",
+        "빛은 보기 쉽게 연두색으로 그렸어요(실물 빛은 흰색에 가까워요).": "The light is drawn light green for easy viewing (the real light is close to white)."
       }
     },
     "169": {
@@ -15123,7 +15152,7 @@
         "title": "Car door latch",
         "where": "At the inner edge of a car door",
         "principle": "The claw bites the loop, and the stopper holds the claw.",
-        "easy": "At the edge of a car door a steel loop sticks out. When you close the door, this loop enters the latch. The loop pushes the half-moon claw around, and the claw hugs the loop. Then the stopper catches the claw's teeth, so the door will not open even when you pull it. Pull the inside handle and the stopper steps aside, and the door opens.",
+        "easy": "A steel loop sticks out from the body pillar that the car door meets. When you close the door, this loop enters the latch at the end of the door. The loop pushes around a claw with an open mouth, and the claw wraps around the loop. Then the stopper catches the tooth of the claw, so the door will not open even when you pull it. Pull the inside handle and the stopper moves aside, and the door opens.",
         "aka": "Door latch, latch",
         "why": "If the door is just pushed shut, it can rattle open while driving. When the claw bites the loop and the stopper holds it, the door stays closed even when shaken. Locking in two stages means the door catches at least once even when it is not fully closed, which is safe.",
         "parts": [
@@ -15136,7 +15165,7 @@
         "ask": [
           {
             "q": "What happens if you close the door only gently?",
-            "a": "It only reaches the pre-lock, where the loop is caught on the claw. Close it fully and the stopper engages, making the full lock."
+            "a": "You get the pre-lock, where the stopper catches only the first tooth of the claw. Close it all the way and it catches the second tooth, making the full lock."
           },
           {
             "q": "Can a locked door be opened from the outside?",
@@ -15154,37 +15183,46 @@
       },
       "controls": {
         "문": "Door",
+        "손잡이": "Handle",
         "열기": "Open",
-        "반": "Half",
+        "살짝 닫기": "Close gently",
         "닫기": "Close"
       },
       "tags": {
         "갈퀴": "Claw",
+        "갈퀴 용수철": "Claw spring",
         "갈퀴 이": "Claw teeth",
         "걸쇠 본체": "Latch body",
         "고리": "Loop",
         "멈춤쇠": "Stopper",
         "문": "Door",
         "문틀": "Door frame",
+        "손잡이 줄": "Handle cable",
+        "안쪽 손잡이": "Inside handle",
         "해제 레버": "Release lever"
       },
       "notes": {
-        "문 각": "Door angle",
+        "문 틈": "Door gap",
         "갈퀴 각": "Claw angle",
         "잠김": "Locked",
         "단계": "Step"
       },
       "phrases": {
         "안 잠김": "Not locked",
-        "닫히는 중": "Closing",
-        "문이 닫히면 고리가 갈퀴 입으로 들어가요.": "When the door closes, the loop enters the claw's mouth.",
-        "잠금 두 단계(예비 −13°, 완전 −35°)는 보기 쉽게 크게 그렸어요.": "The two lock stages (pre-lock −13°, full-lock −35°) are drawn large for easy viewing.",
-        "갈퀴를 본체 테 위에 얹혀 돌게 그렸고(실물은 하우징 안에 파묻힘), 갈퀴·멈춤쇠의 복귀 용수철은 생략했어요(돌아가는 것으로만 보여요).": "The claw is drawn sitting on the rim of the body so it can turn (in a real latch it is buried inside the housing), and the claw's and stopper's return springs are left out (you only see them swing back).",
-        "재사용형 잠금의 해제 레버를 그렸어요 — 일회용은 레버가 없어요.": "The release lever of the reusable lock is drawn — the one-shot type has no lever.",
-        "잠김": "Locked",
-        "풀리는 중": "Unlocking",
         "열림": "Open",
-        "멈춤": "Stopped",
+        "문이 닫히면 고리가 갈퀴 입으로 들어가요.": "When the door closes, the loop enters the claw's mouth.",
+        "문의 뒤쪽 끝을 잘라 차 앞쪽에서 들여다본 모습이에요. 문은 1m쯤 앞의 경첩에 매달려 있고, 걸쇠의 앞 덮개는 떼어 냈어요.": "The back end of the door is cut off, and you look in from the front of the car. The door hangs on hinges about 1m ahead, and the front cover of the latch is removed.",
+        "보라 화살표는 손의 힘, 주황 화살표는 멈춤쇠가 갈퀴를 받치는 힘이에요. 고리가 빠져나가면 용수철이 갈퀴를 처음 자리로 돌려요.": "The purple arrow is the force of the hand, and the orange arrow is the force of the stopper holding the claw. When the loop slips out, the spring turns the claw back to where it started.",
+        "손잡이는 걸쇠 가까이로 옮겨 그렸고, 문의 위아래 길이는 줄였어요. 문은 8cm만 열어요. 바깥 손잡이와 잠금 단추의 연결은 뺐어요.": "The handle is drawn moved close to the latch, and the height of the door is shortened. The door opens only 8cm. The links to the outside handle and the lock button are left out.",
+        "닫히는 중": "Closing",
+        "예비잠금": "Pre-lock",
+        "완전잠금": "Full lock",
+        "잠김": "Locked",
+        "당겨도 안 열림": "Pulled, but stays shut",
+        "손잡이 당김": "Handle pulled",
+        "열리는 중": "Opening",
+        "잠겨서 안 열림": "Locked, will not open",
+        "덜 닫힘": "Not fully closed",
         "고리가 갈퀴를 밀어 돌리면 갈퀴가 고리를 삼켜요.": "When the loop pushes the claw around, the claw swallows the loop.",
         "멈춤쇠가 갈퀴의 이를 붙잡아 문을 당겨도 안 열려요.": "The stopper catches the claw's teeth, so the door will not open even when pulled."
       }
@@ -15232,6 +15270,8 @@
         "노즐": "Nozzle",
         "바늘": "Needle",
         "분사": "Spray",
+        "쇠심": "Iron core",
+        "아마추어": "Armature",
         "연료 관": "Fuel pipe",
         "용수철": "Spring",
         "코일": "Coil"
@@ -15244,19 +15284,19 @@
       },
       "phrases": {
         "멈춤": "Stopped",
-        "켜지는 중": "Turning on",
+        "쉼": "Pausing",
         "전자석이 바늘을 들어 올리는 동안만 연료가 뿜어져요.": "Fuel squirts out only while the electromagnet holds the needle up.",
         "바늘 들림과 물방울 크기는 보기 쉽게 크게 그렸어요(실물 들림은 0.1mm 안팎이에요).": "The needle lift and the droplet size are drawn large for easy viewing (a real lift is about 0.1 mm).",
-        "몸통은 앞면을 잘라 내 속을 보였어요.": "The body is cut open at the front to show the inside.",
-        "분무 부채꼴은 물방울 여섯으로 줄였어요.": "The spray fan is reduced to six droplets.",
-        "코일과 용수철은 굵은 고리·원기둥으로 줄여 그렸어요.": "The coil and the spring are drawn simplified, as a thick ring and a cylinder.",
-        "전류 점이 도는 방향은 실제 감김과 무관한 보기용이에요.": "The direction in which the current dots travel is just for viewing and has nothing to do with the real winding.",
+        "노란 물방울은 연료, 파란 점은 전선에 흐르는 전류예요. 흡기 통로는 앞쪽 반을 잘라 냈어요.": "The yellow droplets are fuel, and the blue dots are the current in the wire. The front half of the intake passage is cut away.",
+        "코일은 실물보다 굵은 줄로 적게 감고, 전선은 중간에서 잘라 그렸어요.": "The coil has fewer turns of thicker wire than a real one, and the cable is drawn cut off partway.",
+        "켜지는 중": "Turning on",
         "함": "Firing",
         "분사 중": "Injecting",
         "꺼지는 중": "Turning off",
-        "쉼": "Pausing",
         "분사 조절 중": "Adjusting the injection",
+        "전류가 약하면 전자석이 용수철을 못 이겨 바늘이 안 들려요.": "If the current is weak, the electromagnet cannot beat the spring and the needle does not lift.",
         "코일에 전기가 흐르면 아마추어가 들려 용수철이 눌려요.": "When current flows through the coil, the armature rises and compresses the spring.",
+        "노란색은 연료, 파란색은 전류와 자석이 끄는 힘이에요. 속을 보이려고 앞쪽 반을 잘라 냈어요.": "Yellow is fuel; blue is the current and the pull of the magnet. The front half is cut away to show the inside.",
         "바늘이 노즐 구멍을 열면 연료가 물방울로 뿜어져요.": "When the needle opens the nozzle hole, fuel squirts out as droplets."
       }
     },

@@ -1,5 +1,5 @@
 // 168 스캐너의 읽는 막대 — 식(three 없음). 설계표 docs/modern100-sheets/168.md
-// 모터가 돌린 도르래·벨트가 읽는 막대를 끌고, 막대가 지나간 만큼 그림 띠가 자란다. 소리 없음.
+// 단추를 누르면 모터가 작은 기어·큰 기어를 거쳐 도르래를 돌리고, 벨트가 읽는 막대를 끈다. 소리 없음.
 export const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 export const mod = (a: number, b: number): number => ((a % b) + b) % b;
 export function smooth(u: number): number {
@@ -7,25 +7,61 @@ export function smooth(u: number): number {
   return x * x * (3 - 2 * x);
 }
 
-export const T = 4;       // 자동 주기(초)
-export const XA = -0.3;   // 막대 왼쪽 끝 자리(그림 띠도 여기서부터)
-export const TRAVEL = 0.6;
-export const R = 0.04;    // 도르래 반지름
+// 1cm = 0.075. 본체 38×25×5cm, 읽는 막대 21cm, 이동 25cm
+export const CM = 0.075;
+export const T = 8; // 자동 주기(초)
+export const XA = -0.93; // 막대 왼쪽 끝(쉬는 자리)
+export const XB = 0.93; // 막대 오른쪽 끝
+export const R = 0.07; // 도르래의 벨트 피치 반지름
+export const PX = 1.23; // 도르래 축 x(왼쪽 −PX)
+export const PZ = 0.4; // 도르래 축 z
+export const GEAR_M = 0.0075; // 감속 기어 모듈
+export const GEAR_N = 36;
+export const PINION_N = 12;
+export const RIBBON_L = 1.0; // 납작 전선의 곧은 길이 합(굽은 곳 제외)
 
-/** 막대 x — c 0~1.6 오른쪽으로(S) · 1.6~2 쉼 · 2~3.6 왼쪽으로(S) · 3.6~4 쉼 */
+/** 구간 */
+export const PRESS0 = 0.3;
+export const PRESS1 = 1.0;
+export const READ0 = 1.0;
+export const READ1 = 5.0;
+export const BACK0 = 5.6;
+export const BACK1 = 7.6;
+
+/** 모터의 빠르기 — 처음과 끝 10%만 서서히, 가운데는 일정 */
+function ramp(u: number): number {
+  const x = clamp(u, 0, 1);
+  const a = 0.1;
+  const v = 1 / (1 - a);
+  if (x < a) return (v * x * x) / (2 * a);
+  if (x > 1 - a) return 1 - (v * (1 - x) * (1 - x)) / (2 * a);
+  return v * (x - a / 2);
+}
+
+/** 막대 가운데 x */
 export function barX(t: number): number {
   const c = mod(t, T);
-  if (c < 1.6) return XA + TRAVEL * smooth(c / 1.6);
-  if (c < 2) return XA + TRAVEL;
-  return XA + TRAVEL * (1 - smooth((c - 2) / 1.6));
+  if (c < READ0) return XA;
+  if (c < READ1) return XA + (XB - XA) * ramp((c - READ0) / (READ1 - READ0));
+  if (c < BACK0) return XB;
+  return XB - (XB - XA) * ramp((c - BACK0) / (BACK1 - BACK0));
 }
-/** 도르래 회전(라디안) — 이동 거리 / 반지름. 앞에서 볼 때 시계 방향(rotation.z 음수) */
-export const pulleyAngle = (x: number): number => (x - XA) / R;
-/** 그림 띠 폭(자동) — 읽는 동안에만 자라고 쉼·돌아옴·쉼에는 0.6 그대로(그림은 지워지지 않음) */
-export function stripAuto(c: number): number {
-  return c < 1.6 ? Math.max(0.001, TRAVEL * smooth(c / 1.6)) : TRAVEL;
+
+/** 스캔 단추가 눌린 정도 0~1 */
+export function press(c: number): number {
+  return smooth((c - PRESS0 - 0.1) / 0.2) * (1 - smooth((c - PRESS1 + 0.3) / 0.2));
 }
-/** 그림 띠 폭(조작) — 막대가 간 만큼 */
-export const stripManual = (barV: number): number => Math.max(0.001, TRAVEL * (barV / 100));
-/** 벨트 점 흐름 매개(0~1 한 바퀴) */
-export const beltS = (x: number): number => (x - XA) / 0.8;
+
+/** 읽는 중(불이 켜짐) */
+export const reading = (c: number): boolean => c >= PRESS0 + 0.3 && c < READ1;
+
+/** 화면에 나타난 그림의 비율 0~1 — 새 바퀴에 단추를 누르면 지워진다 */
+export function reveal(t: number): number {
+  const c = mod(t, T);
+  if (c < PRESS0 + 0.3) return 1;
+  if (c < READ1) return (barX(t) - XA) / (XB - XA);
+  return 1;
+}
+
+/** 도르래(와 큰 기어) 회전각 — +y 둘레. 뒤쪽 벨트 줄이 +x 로 가면 음수 */
+export const pulleyRot = (x: number): number => -(x - XA) / R;
