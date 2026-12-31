@@ -26,7 +26,7 @@ DEG = math.pi / 180
 
 # ═════════════════ 자리 ═════════════════
 H_C = "K14"                                            # 크랭크 축
-H_FR = ["F1", "F2", "F3", "F7", "F8", "G8", "P1", "P2", "P3", "P7", "P8", "O8"]   # 틀 다리(왼쪽 여섯, 오른쪽 여섯)
+H_FR = ["E1", "E2", "E3", "E7", "E8", "F8", "Q1", "Q2", "Q3", "Q7", "Q8", "P8"]   # 틀 다리(왼쪽 여섯, 오른쪽 여섯)
 CC = K.hole(H_C)
 R = 18.0                                               # 크랭크 반지름(손잡이가 핀에 서므로 18 이상)
 L = 60.0                                               # 연결 막대의 두 핀 사이
@@ -35,14 +35,14 @@ RD = 26.0                                              # 크랭크 원판 반지
 # 롤러(제 핀이 원점)
 RR = 8.0                                               # 굴러가는 둥근 면의 반지름
 RF = 10.0                                              # 앞 테(턱)의 반지름
-AX = 16.0                                              # 가운데 핀에서 롤러 핀까지
+AX = 29.0                                              # 가운데 핀에서 롤러 핀까지
 RG = 0.3                                               # 롤러와 안내 면 사이 틈(한쪽)
 MARK = (7.9, 11.0, 3.0)                                # 앞 테 가장자리의 파인 자리(안쪽 반지름, 바깥 반지름, 폭): 구르는 것이 보이게
 
 # 십자머리(가운데 핀이 원점)
-BW = 28.0                                              # 뒤 가로 막대의 반폭
+BW = 41.0                                              # 뒤 가로 막대의 반폭
 BH = 8.0                                               # 뒤 가로 막대의 반높이
-EAR_X, EAR_LO, EAR_HI = 16.0, 30.0, 21.0               # 양 끝 귀의 안쪽 끝, 핀에서 아래 끝과 위 끝까지
+EAR_X, EAR_LO, EAR_HI = 29.0, 30.0, 24.0               # 양 끝 귀의 안쪽 끝, 핀에서 아래 끝과 위 끝까지
 SW = 10.0                                              # 가운데 통(앞으로 솟은 곳)의 폭
 NW = 10.0                                              # 목(롤러 사이로 내려가 피스톤에 이어지는 곳)의 폭
 PH = 6.0                                               # 피스톤 높이
@@ -53,11 +53,11 @@ RIB_G, RIB_W = 0.4, 4.0                                # 뒤 받침: 십자머�
 
 # 틀(앞에서 본 것)
 SLOT_HW = AX + RR + RG                                 # 안내 면(A)까지의 반폭
-FR_Y0, FR_Y1 = K.BASE_TOP, 101.0                       # FR_Y1: 틀과 안내 면의 위 끝
-FLOOR = 10.5                                           # 틀 아래 이음의 윗면
-RAIL0 = 74.0                                           # 안내 면 A 의 아래 끝. 그 아래는 넓게 비움
-BAY_HW = 38.4                                          # 안내 면 아래 빈 곳의 반폭(롤러가 와도 손가락이 안 낌)
-FR_W = 57.0                                            # 틀의 반폭
+FR_Y0, FR_Y1 = K.BASE_TOP, 100.2                       # FR_Y1: 틀과 안내 면의 위 끝
+FLOOR = 11.0                                           # 틀 아래 이음의 윗면
+RAIL0 = 76.0                                           # 안내 면 A 의 아래 끝. 그 아래는 넓게 비움
+BAY_HW = 51.4                                          # 안내 면 아래 빈 곳의 반폭(롤러가 와도 손가락이 안 낌)
+FR_W = 70.0                                            # 틀의 반폭
 
 # ═════════════════ 앞뒤(뒤판 앞면이 0) ═════════════════
 Z_D0, Z_D1 = 2.1, 10.0                                 # 크랭크 원판
@@ -340,7 +340,7 @@ GUIDE = dict(
         f"크랭크 축은 모델 자리(높이 114.5 mm)에서 {H_C} 구멍(150 mm)으로 올렸고, 원판 윗부분은 뒤판보다 3 mm 올라가요.",
     ],
     note="모든 부품이 서포트(허공에 뜬 곳을 받치는 기둥) 없이 뽑혀요. 벽 4겹(바깥 테두리를 네 번 찍는 두께), 채움(속을 채우는 비율) 15퍼센트로 해요. "
-         "틀의 두 기둥은 아래의 얇은 이음(두께 2.5 mm)으로만 이어져 있으니 뒤판에 달기 전에는 벌리거나 비틀지 말아요. "
+         "틀의 두 기둥은 아래의 얇은 이음(두께 3 mm)으로만 이어져 있으니 뒤판에 달기 전에는 벌리거나 비틀지 말아요. "
          "롤러가 뻑뻑하면 구멍과 둥근 면의 거친 곳을 사포로 살살 문질러요. 첫 층이 옆으로 퍼졌으면 그 테두리를 꼭 깎아요. 롤러의 파인 자리 둘레를 사인펜으로 칠하면 도는 것이 잘 보여요. "
          "꼬치 굵기가 가게마다 달라서 먼저 시험 조각으로 구멍을 골라요.",
 )
@@ -436,45 +436,45 @@ def pinch_bodies(e):
             "바닥판": ("fix", fat(box(K.BOARD_X[0], 0, K.BOARD_X[1], K.BASE_TOP)), 63.0)}
 
 
+PIN_R = 11.0                                           # 핀으로 이어진 짝에서 도려내는 핀 둘레 반지름
+
+
 def pinch_skip():
-    face = "틀의 앞면(14)보다 앞에서 지나가고 그 자리에 틀에서 튀어나온 벽이 없음"
-    ahead = "원판의 앞면에서 8 mm 넘게 앞을 지나가 손가락(지름 10)이 사이에 못 들어감"
-    joint = "핀으로 이어진 관절"
-    out = {frozenset(("롤러 고리", "틀")): face, frozenset(("가운데 고리", "틀")): face, frozenset(("연결 막대", "틀")): face,
-           frozenset(("연결 막대", "크랭크 원판")): ahead, frozenset(("연결 막대", "축 꼬치")): "앞뒤 틈이 4.2 mm 라 손가락이 못 들어감",
-           frozenset(("연결 막대", "피스톤")): joint, frozenset(("연결 막대", "핀 고리")): joint, frozenset(("연결 막대", "손잡이 꼬치")): joint,
-           frozenset(("연결 막대", "가운데 고리")): joint, frozenset(("연결 막대", "롤러 고리")): "옆 틈이 4 mm 넘어 손가락이 못 들어감",
-           frozenset(("피스톤", "바닥판")): "사이에 틀의 아래 이음이 있고 피스톤은 바닥판에서 19 mm 넘게 위에 있음(이음과의 사이는 아래 줄에서 따로 셈)"}
-    return out
+    return {frozenset(("연결 막대", "피스톤")): "핀으로 이어진 짝: 따로 셈(핀 둘레 반지름 11 만 뺌)"}
+
+
+def finger_solids(path, t, e):
+    return [*statics().values(), *movers(t).values()]
+
+
+def crank_path():
+    def fn(t, e):
+        _, sy, beta = state(t)
+        return {"W": (t, CC), "R": (beta, (0.0, sy)), "S": (0.0, (0.0, sy))}
+    return X.Path("손잡이를 한 바퀴 돌림", fn, 0.0, 360.0, "loop", hand=[("W", (R, 0.0))], same="크랭크 반지름과 막대 길이로 정해지고 뽑기 오차에 안 바뀜")
+
+
+def plays():
+    a = rib_hold()[1]                                       # 십자머리는 옆으로 롤러 틈만큼 놀고, 받침 틈만큼 기움
+    return {"S": [(a, 0.0, 0.0), (-a, 0.0, 0.0), (0.0, RG, 0.0), (0.0, -RG, 0.0)]}
+
+
+WHY_PLAY = "놀음은 0.3 mm 아래라 윤곽 오차 0.3 mm 안에 듦"
 
 
 @lru_cache(None)
 def nip():
-    def fn(t, e):
-        _, sy, beta = state(t)
-        return {"W": (t, CC), "R": (beta, (0.0, sy)), "S": (0.0, (0.0, sy))}
-    path = X.Path("손잡이를 한 바퀴 돌림", fn, 0.0, 360.0, "loop", hand=[("W", (R, 0.0))], same="크랭크 반지름과 막대 길이로 정해지고 뽑기 오차에 안 바뀜")
-    why = "놀음은 0.3 mm 아래라 윤곽 오차 0.3 mm 안에 듦"
-    a = rib_hold()[1]                                       # 십자머리는 옆으로 롤러 틈만큼 놀고, 받침 틈만큼 기움
-    play = [(a, 0.0, 0.0), (-a, 0.0, 0.0), (0.0, RG, 0.0), (0.0, -RG, 0.0)]
-    return X.Pinch(pinch_bodies, [path], skip=pinch_skip(), plays={"S": play}, no_play={"W": why, "R": why})
+    return X.Pinch(pinch_bodies, [crank_path()], skip=pinch_skip(), plays=plays(), no_play={"W": WHY_PLAY, "R": WHY_PLAY}, rules=True, confirm=X.no_finger(finger_solids))
 
 
 @lru_cache(None)
-def nip_floor():
-    """피스톤 아래 면과 틀 아래 이음 사이만"""
+def pin_pinch():
+    """연결 막대와 십자머리(가운데 핀): 두 몸에서 핀 둘레만 도려내고 셈"""
     def bodies(e):
-        fat = lambda g: g.buffer(e, 8) if e else g                             # noqa: E731
-        return {"피스톤": ("S", fat(rounded(-PHW, -DP - PH, PHW, -DP, 0.8)), Z_F1),
-                "손잡이": ("W", fat(circ(K.SKEWER_D / 2, (R, 0.0))), Z_PIN0 + SK_PIN),           # 손이 간 거리를 재는 곳
-                "틀 바닥": ("fix", fat(box(-BAY_HW, FR_Y0, BAY_HW, FLOOR)), Z_F1)}
-
-    def fn(t, e):
-        return {"W": (t, CC), "S": (0.0, (0.0, state(t)[1]))}
-    path = X.Path("손잡이를 한 바퀴 돌림", fn, 0.0, 360.0, "loop", hand=[("W", (R, 0.0))], same="크랭크 반지름과 막대 길이로 정해지고 뽑기 오차에 안 바뀜")
-    why = "놀음은 0.3 mm 아래라 윤곽 오차 0.3 mm 안에 듦"
-    return X.Pinch(bodies, [path], no_play={"S": why, "W": why}, skip={frozenset(("손잡이", "틀 바닥")): "틀에서 앞으로 16 mm 넘게 떨어져 지나감",
-                                                                        frozenset(("손잡이", "피스톤")): "앞뒤로 16 mm 넘게 떨어짐"})
+        all_ = pinch_bodies(e)
+        return {n: (all_[n][0], all_[n][1].difference(circ(PIN_R)), all_[n][2]) for n in ("연결 막대", "피스톤")} | {"손잡이 꼬치": all_["손잡이 꼬치"]}
+    skip = {frozenset(("손잡이 꼬치", n)): "손이 간 거리를 재는 몸: 위 셈에서 봄" for n in ("연결 막대", "피스톤")}
+    return X.Pinch(bodies, [crank_path()], skip=skip, plays=plays(), no_play={"W": WHY_PLAY, "R": WHY_PLAY}, rules=True, confirm=X.no_finger(finger_solids))
 
 
 # ═════════════════ 검사 ═════════════════
@@ -537,9 +537,9 @@ def check():
              f"잠기기 시작하는 마찰 계수 {mu_lock():.2f}(2도마다 셈, 막대 앞뒤 거리 {ARM_Z:.1f} mm, 좌우 받침 거리 {ARM_X:.1f} mm, 위아래 받침 거리 {min(arm_y(s) for s in sys_):.1f} mm 이상)")
     need = {m: {"바로": float(hand_need(m, 0.0)), "15도 비스듬히": float(hand_need(m, 15.0))} for m in X.MUS}
     rows.add(*X.hand_row({"손잡이 돌리기": need}))
-    J, cpu = X.run_jobs(__file__, [*X.pinch_jobs("nip()", 4), *X.pinch_jobs("nip_floor()", 2)])
-    rows.pinch(nip().merge([J[j] for j in X.pinch_jobs("nip()", 4)]), "손가락 끼임: 원판과 틀, 손잡이, 바닥판")
-    rows.pinch(nip_floor().merge([J[j] for j in X.pinch_jobs("nip_floor()", 2)]), "손가락 끼임: 피스톤 아래 면과 틀 바닥")
+    J, cpu = X.run_jobs(__file__, [*X.pinch_jobs("nip()", 4), *X.pinch_jobs("pin_pinch()", 2)])
+    rows.pinch(nip().merge([J[j] for j in X.pinch_jobs("nip()", 4)]), "손가락 끼임: 모든 짝(틀, 롤러, 고리, 막대, 원판, 바닥판)")
+    rows.pinch(pin_pinch().merge([J[j] for j in X.pinch_jobs("pin_pinch()", 2)]), "손가락 끼임: 가운데 핀으로 이어진 연결 막대와 십자머리(핀 둘레만 도려냄)")
     rows.stress(stress_rows(), note="손으로 돌리는 힘은 10 뉴턴, 잡고 누르는 힘은 50 뉴턴")
     rows.pegs(pull(), len(H_FR))
     v, who, n = X.overlap(statics(), movers, POSES)
@@ -611,9 +611,9 @@ def draw_assembly():
     f = K.Fig(1300, 900)
     f.text(20, 28, f"{NO:03d} {NAME} — 앞에서 본 모습", "h", "start", px=True)
     f.text(20, 48, "크랭크를 돌리면 연결 막대는 기울고, 롤러가 안내 면 A를 굴러 십자머리와 피스톤은 곧게 오르내려요", "s", "start", px=True)
-    s = 4.0
+    s = 3.6
     f.at(400, 850, s)
-    f.board(cols=("E", "Q"), rows=(1, 15))
+    f.board(cols=("D", "R"), rows=(1, 15))
     f.path(box(-75, 0, 75, K.BASE_TOP), "#d9b98a", "#9a7b4f", 1.2)
     th = 30.0
     g = front(th)
@@ -626,21 +626,21 @@ def draw_assembly():
     for h in H_FR:                                                      # 꼬치가 붙어 있어 이름은 옆에 적음
         c = K.hole(h)
         f.skewer_end(*c, name="")
-        f.text(c[0] + (-3.6 if h[0] == "F" else 3.6 if h[0] == "P" else 0.0), c[1] - (1.0 if h[0] in "FP" else 5.5), h, "s", "end" if h[0] == "F" else "start" if h[0] == "P" else "middle")
+        f.text(c[0] + (-3.6 if h[0] == "E" else 3.6 if h[0] == "Q" else 0.0), c[1] - (1.0 if h[0] in "EQ" else 5.5), h, "s", "end" if h[0] == "E" else "start" if h[0] == "Q" else "middle")
     for c in (P, (0.0, sy), (-AX, sy), (AX, sy)):
         f.skewer_end(*c, name="")
     f.arc_arrow(CC[0], CC[1], 30.0, 50, 130)
     f.arc_arrow(-AX, sy, 13.0, 200, 250)
-    f.line(-63.0, sy - 14, -63.0, sy + 14, "arr", True, True)
-    f.label(P[0] + 1, P[1] + 1, 66, 180, "손잡이(크랭크 핀)", "start")
-    f.label(CC[0] - 18, CC[1] - 8, -78, 145, "크랭크 원판", "end")
-    f.label(*pol(30, 90 + beta, (0.0, sy)), 66, 128, "연결 막대", "start")
-    f.label(SLOT_HW, 98.0, 66, 108, "안내 면 A", "start")
-    f.label(-SLOT_HW, 98.0, -78, 115, "안내 면 A", "end")
-    f.label(AX + 6, sy - 5, 66, 85, "롤러", "start")
-    f.label(-BW + 2, sy - EAR_LO + 9, -78, 75, "십자머리", "end")
-    f.label(3.0, sy - 30, 66, 55, "피스톤 막대", "start")
-    f.label(8.0, sy - DP - 4, 66, 35, "피스톤", "start")
+    f.line(-76.0, sy - 14, -76.0, sy + 14, "arr", True, True)
+    f.label(P[0] + 1, P[1] + 1, 80, 190, "손잡이(크랭크 핀)", "start")
+    f.label(CC[0] - 18, CC[1] - 8, -90, 145, "크랭크 원판", "end")
+    f.label(*pol(30, 90 + beta, (0.0, sy)), 80, 128, "연결 막대", "start")
+    f.label(SLOT_HW, 98.0, 80, 108, "안내 면 A", "start")
+    f.label(-SLOT_HW, 98.0, -90, 115, "안내 면 A", "end")
+    f.label(AX + 6, sy - 5, 80, 85, "롤러", "start")
+    f.label(-BW + 2, sy - EAR_LO + 9, -90, 75, "십자머리", "end")
+    f.label(3.0, sy - 30, 80, 55, "피스톤 막대", "start")
+    f.label(8.0, sy - DP - 4, 80, 35, "피스톤", "start")
     # 옆에서 본 앞뒤 차례
     f.text(860, 70, "앞뒤 차례(왼쪽이 뒤판)", "t", "start", px=True)
     k = 9.0
@@ -666,7 +666,7 @@ def draw_assembly():
 def draw_parts():
     g = K.Fig(1240, 760)
     g.text(20, 28, f"{NO:03d} {NAME} — 뽑을 부품 {len(PARTS)}가지(뽑는 자세를 위에서 본 모습)와 치수(mm)", "h", "start", px=True)
-    at = {"frame": (195, 340, 3.0), "crosshead": (490, 340, 4.0), "roller": (668, 340, 5.0), "crank": (845, 340, 4.0), "rod": (1080, 340, 4.2)}
+    at = {"frame": (200, 340, 2.6), "crosshead": (525, 340, 3.2), "roller": (710, 340, 4.0), "crank": (865, 340, 3.2), "rod": (1080, 340, 4.2)}
     more = {"frame": [f"안내 면 사이 {2 * SLOT_HW:g}", f"아래 바닥 두께 {FLOOR - FR_Y0:g}"], "crosshead": [f"롤러 핀 사이 {2 * AX:g}", f"피스톤 폭 {2 * PHW:g}"],
             "roller": [f"2개, 지름 {2 * RR:g}", f"앞 테 지름 {2 * RF:g}"], "crank": [f"핀 구멍은 가운데에서 {R:g}"], "rod": [f"두 구멍 사이 {L:g}"]}
     for p in PARTS:
@@ -706,9 +706,9 @@ def draw_steps():
         dict(cap=T[5], old=full, sk=[H_C], sk_old=H_FR),
         dict(cap=T[6], new=[dkh], old=full, sk_old=H_FR),
         dict(cap=T[7], new=[rd], old=full + [dk], sk_old=H_FR),
-        dict(cap=T[8], old=full + [dk, rd], sk_old=H_FR, spin=[(CC[0], CC[1], 30.0, 40, 140), (-AX, sy, 13.0, 190, 260), (AX, sy, 13.0, -10, -80)], arrows=[(-63, sy - 14, -63, sy + 14)]),
+        dict(cap=T[8], old=full + [dk, rd], sk_old=H_FR, spin=[(CC[0], CC[1], 30.0, 40, 140), (-AX, sy, 13.0, 190, 260), (AX, sy, 13.0, -10, -80)], arrows=[(-75, sy - 14, -75, sy + 14)]),
     ]
-    return K.step_sheet(f"{NO:03d}-steps.svg", f"{NO:03d} {NAME} — 만드는 순서", steps, cols=("E", "Q"), rows=(1, 15), per_row=4, pw=300,
+    return K.step_sheet(f"{NO:03d}-steps.svg", f"{NO:03d} {NAME} — 만드는 순서", steps, cols=("D", "R"), rows=(1, 15), per_row=4, pw=300,
                         note=["주황 빗금 = 이번에 끼우는 부품, 회색 = 이미 끼운 부품, 갈색 점 = 이번에 꽂는 꼬치(파란 글자 = 구멍 이름)."])
 
 
