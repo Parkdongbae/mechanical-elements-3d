@@ -31,23 +31,27 @@ H_FR_R = ["N1", "N2", "N7", "N9", "N10"]                  # 틀의 오른쪽 다
 H_FR = H_FR_L + H_FR_R
 CC = K.hole(H_C)
 R = 18.0                                               # 크랭크 반지름(손잡이가 핀에 서므로 18 이상)
-L = 60.0                                               # 연결 막대의 두 핀 사이
+L = 61.0                                               # 연결 막대의 두 핀 사이
 RD = 26.0                                              # 크랭크 원판 반지름
 
 # 미끄럼쇠(핀 가운데가 원점)
-SW, SH = 10.0, 16.0                                    # 홈 속 몸의 폭, 높이
+SW, SH = 10.0, 14.0                                    # 홈 속 몸의 폭, 높이
+SH_LO = 6.0                                            # 핀에서 몸 아래 끝까지(위는 SH - SH_LO = 8): 가장 낮을 때도 몸이 실린더 창 위에 있음
 FW = 18.0                                              # 뒤 날개와 앞 덮개의 폭
 PR_W = 6.0                                             # 피스톤 막대 폭
-PW, PH = 24.0, 6.0                                     # 피스톤 폭, 높이
-DP = 46.0                                              # 핀에서 피스톤 윗면까지
-SLOT_GAP, BORE_GAP = 0.25, 0.6                         # 홈과 실린더의 한쪽 틈
+PW, PH = 24.0, 3.8                                     # 피스톤 폭, 높이
+CV_R, CV_CUT = 10.5, -6.0                              # 앞 덮개: 핀이 가운데인 둥근 판의 아래를 평평하게 자름(창 위 끝보다 늘 위)
+KEY_W, KEY_Y0, KEY_Y1, KEY_GAP = 5.0, 5.0, 7.8, 0.15     # 미끄럼쇠의 네모 돌기: 덮개가 꼬치 둘레로 돌지 못하게 함(틈은 한쪽)
+DP = 43.0                                              # 핀에서 피스톤 윗면까지
+SLOT_GAP, BORE_GAP = 0.25, 0.5                         # 홈과 실린더의 한쪽 틈
 
 # 틀(앞에서 본 것)
 SLOT_HW = SW / 2 + SLOT_GAP
 BORE_HW = PW / 2 + BORE_GAP
-BORE_Y0, BORE_Y1 = 18.8, 63.2                          # 실린더 자리(뚫린 창)
+BORE_Y0, BORE_Y1 = 23.4, 64.5                          # 실린더 자리(뚫린 창)
 SLOT_Y1 = 117.0
-FR_Y0, FR_Y1 = K.BASE_TOP, 121.0
+FR_Y0, FR_Y1 = K.BASE_TOP, 123.0
+FR_FLAT, FR_SH = 5.5, 115.8                            # 틀 윗변: 가운데 평평한 곳의 반폭, 비스듬히 내려온 어깨 높이(연결 막대와 만나는 각을 벌림)
 FR_W0, FR_W1 = 38.0, 36.0                              # 아래, 위의 반폭
 
 # ═════════════════ 앞뒤(뒤판 앞면이 0) ═════════════════
@@ -98,7 +102,7 @@ POSES = [float(a) for a in range(0, 360, 15)]
 
 # ═════════════════ 평면 윤곽 ═════════════════
 def frame_outline():
-    return Polygon([(-FR_W0, FR_Y0), (FR_W0, FR_Y0), (FR_W1, FR_Y1 - 4), (FR_W1 - 4, FR_Y1), (-FR_W1 + 4, FR_Y1), (-FR_W1, FR_Y1 - 4)])
+    return Polygon([(-FR_W0, FR_Y0), (FR_W0, FR_Y0), (FR_W1, FR_SH), (FR_FLAT, FR_Y1), (-FR_FLAT, FR_Y1), (-FR_W1, FR_SH)])
 
 
 def window_plan():
@@ -125,16 +129,16 @@ def feet_plan():
 
 def slide_main():
     """홈 앞쪽 층(핀이 원점): 몸 + 피스톤 막대 + 피스톤"""
-    return unary_union([box(-SW / 2, -SH / 2, SW / 2, SH / 2), box(-PR_W / 2, -DP - 0.5, PR_W / 2, 0), rounded(-PW / 2, -DP - PH, PW / 2, -DP, 3.0)])
+    return unary_union([box(-SW / 2, -SH_LO, SW / 2, SH - SH_LO), box(-PR_W / 2, -DP - 0.5, PR_W / 2, 0), rounded(-PW / 2, -DP - PH, PW / 2, -DP, 1.8)])
 
 
 def slide_back():
     """뒤 층: 날개 + 피스톤 막대 + 피스톤"""
-    return unary_union([rounded(-FW / 2, -SH / 2, FW / 2, SH / 2), slide_main()])
+    return unary_union([rounded(-FW / 2, -SH_LO, FW / 2, SH - SH_LO), slide_main()])
 
 
 def cover_plan():
-    return rounded(-FW / 2, -SH / 2, FW / 2, SH / 2, 2.0)
+    return circ(CV_R, n=128).intersection(box(-CV_R, CV_CUT, CV_R, CV_R)).difference(box(-KEY_W / 2 - KEY_GAP, KEY_Y0 - KEY_GAP, KEY_W / 2 + KEY_GAP, KEY_Y1 + KEY_GAP))
 
 
 def rod_plan():
@@ -160,7 +164,8 @@ def frame_asm():
 @lru_cache(None)
 def slider_local():
     m = K.prism(slide_back(), Z_S0, Z_FL) + K.prism(slide_main(), Z_FL - 0.01, Z_F1)
-    m += K.prism(box(-SW / 2, -SH / 2, SW / 2, SH / 2), Z_F1 - 0.01, Z_S1)
+    m += K.prism(box(-SW / 2, -SH_LO, SW / 2, SH - SH_LO), Z_F1 - 0.01, Z_S1)
+    m += K.prism(box(-KEY_W / 2, KEY_Y0, KEY_W / 2, KEY_Y1), Z_S1 - 0.01, Z_CV1)
     return m - cyl(K.FIT_D / 2, -1, 60)
 
 
@@ -220,7 +225,7 @@ def flat_make(m):
 PARTS = [
     dict(file="326-frame.stl", label="세로 홈 틀(홈, 실린더 창, 네모 다리가 한 몸)", count=1, make=lambda: flat_make(frame_asm().rotate((180, 0, 0))), pose="넓은 앞면을 바닥에 놓고 네모 다리가 위로 서게 뽑아요(서포트 없이)"),
     dict(file="326-slider.stl", label="미끄럼쇠 A(피스톤 막대, 피스톤과 한 몸)", count=1, make=lambda: flat_make(slider_local()), pose="날개가 있는 넓은 뒷면을 바닥에 놓고 뽑아요(서포트 없이)"),
-    dict(file="326-cover.stl", label="미끄럼쇠 덮개(네모 판)", count=1, make=lambda: flat_make(cover_local()), pose="눕혀서 뽑아요(서포트 없이)"),
+    dict(file="326-cover.stl", label="미끄럼쇠 덮개(아래가 평평한 둥근 판)", count=1, make=lambda: flat_make(cover_local()), pose="눕혀서 뽑아요(서포트 없이)"),
     dict(file="326-crank.stl", label="크랭크 원판(바퀴)", count=1, make=lambda: flat_make(disk_local()), pose="오목한 무늬가 위로 가게 눕혀 뽑아요(서포트 없이)"),
     dict(file="326-rod.stl", label="연결 막대", count=1, make=lambda: flat_make(rod_local()), pose="눕혀서 뽑아요(서포트 없이)"),
 ]
@@ -249,7 +254,7 @@ GUIDE = dict(
               "하지만 막대 끝의 미끄럼쇠 A는 곧은 세로 홈 속에 있어서 위아래로만 움직여요. 그래서 한 몸인 피스톤 막대와 피스톤도 곧게 오르내려요.",
     steps=[
         f"꼬치를 잘라요. {CUT_TXT}예요. 자른 끝은 사포로 다듬어요. 틀 뒤에서 미끄럼쇠를 홈과 창에 맞춰 끼워요. 넓은 날개는 틀 뒤에 남아요.",
-        f"틀 앞에 덮개를 대고, {SK_SL} mm 꼬치 1개를 뒤에서 밀어 날개 뒷면과 나란하게 해요. 미끄럼쇠가 홈에서 위아래로 잘 움직이는지 밀어 봐요.",
+        f"틀 앞에 덮개를 평평한 쪽이 아래로 가게 대고 미끄럼쇠의 네모 돌기를 덮개의 네모 구멍에 끼운 다음, {SK_SL} mm 꼬치 1개를 뒤에서 밀어 날개 뒷면과 나란하게 해요. 미끄럼쇠가 홈에서 위아래로 잘 움직이는지 밀어 봐요.",
         f"틀의 네모 다리를 뒤판에 대요. 틀 밑은 바닥판에 닿아요. {SK_AX} mm 꼬치 5개를 왼쪽 {', '.join(H_FR_L)} 구멍에 끝이 틀 앞면과 나란해질 때까지 꽂아요.",
         f"{SK_AX} mm 꼬치 5개를 오른쪽 {', '.join(H_FR_R)} 구멍에도 똑같이 꽂아요. 틀이 흔들리지 않으면 잘된 거예요.",
         f"{H_C} 구멍에 {SK_AX} mm 꼬치 1개를 뒤판 뒷면과 나란하게 꽂고 2 mm 멈춤 고리를 끼워요. 고리는 뒤판에 닿게 밀어요.",
@@ -266,6 +271,7 @@ GUIDE = dict(
         f"모델(책의 기계를 본뜬 3D 설계)의 크랭크 반지름은 12.5 mm인데 손잡이가 잘 돌게 {R:g} mm로 키웠어요. 연결 막대는 크랭크의 3.8배에서 {L / R:.1f}배가 되어 {BETA_MAX:.0f}도까지 기울어요. 오르내리는 높이는 {STROKE:g} mm예요.",
         f"크랭크 축은 모델 자리(높이 114.5 mm)에서 {H_C} 구멍(150 mm)으로 올렸고, 원판 윗부분은 뒤판보다 3 mm 올라가요.",
         "책과 모델의 홈 면은 따로 붙인 쇠판이지만 여기서는 틀에 뚫은 홈 자체예요. 뒤 날개와 앞 덮개가 미끄럼쇠가 빠지지 않게 해요.",
+        "틀의 윗변을 산처럼 비스듬히 깎고 덮개를 둥글게 한 것은 움직이는 부품 사이에 손가락이 세게 끼지 않게 하려는 거예요.",
         "홈과 미끄럼쇠 사이에 한쪽 0.25 mm 틈이 있어서 피스톤 끝은 조금 흔들릴 수 있고, 그때는 창의 옆벽이 함께 받쳐 줘요.",
     ],
     note="모든 부품이 서포트(허공에 뜬 곳을 받치는 기둥) 없이 뽑혀요. 벽 4겹(바깥 테두리를 네 번 찍는 두께), 채움(속을 채우는 비율) 15퍼센트로 해요. "
@@ -322,7 +328,7 @@ def stress_rows():
            ("크랭크 핀(막대 가운데를 50 뉴턴으로 눌러 두 핀이 나눠 받을 때)", X.skewer(H / 2, (Z_R0 + Z_R1) / 2 - Z_D1, d, "외팔"), X.LIM_SK),
            ("미끄럼쇠 핀(같은 힘)", X.skewer(H / 2, (Z_R0 + Z_R1) / 2 - Z_CV1, d, "외팔"), X.LIM_SK)]
     # 피스톤 막대: 옆으로는 창의 벽이 0.6 mm 에서 받침
-    arm, th = DP - SH / 2, Z_F1 - Z_S0
+    arm, th = DP - SH_LO, Z_F1 - Z_S0
     inert = th * PR_W ** 3 / 12
     push = min(H, 3 * 3500.0 * inert * BORE_GAP / arm ** 3)
     out.append(("피스톤 막대 옆 굽힘(창의 벽에 닿을 때까지 밀 때)", push * arm / (th * PR_W ** 2 / 6), X.LIM_P))
@@ -334,12 +340,20 @@ def stress_rows():
 
 
 def pull():
-    front = [(x, y, Z_F1) for x in (-FR_W1, 0.0, FR_W1) for y in (FR_Y0 + 5, 65.0, FR_Y1) if abs(x) > 1]
+    front = [(x, y, Z_F1) for x in (-FR_W1, 0.0, FR_W1) for y in (FR_Y0 + 5, 65.0, FR_SH) if abs(x) > 1] + [(0.0, FR_Y1, Z_F1)]
     foot = unary_union([foot_plan(c) for c in pegs_xy()])
     return X.anchor_pull(foot, pegs_xy(), {"틀의 앞면": front})
 
 
 # ═════════════════ 끼임 ═════════════════
+PIN_R = 11.0                                           # 핀으로 이어진 짝은 핀 가운데에서 이 반지름 안만 뺌
+WHY_PLAY = "놀음은 0.3 mm 아래라 윤곽 오차 0.3 mm 안에 듦"
+# 핀으로 이어진 짝: (몸, 그 좌표의 핀 자리) 둘
+PINNED = [(("연결 막대", (0.0, 0.0)), ("피스톤", (0.0, 0.0)))]
+# 한쪽 몸의 윤곽이 통째로 핀 둘레 PIN_R 안인 핀 짝: 도려내면 남는 것이 없음(검사 「핀 둘레」에서 확인)
+INSIDE = [("덮개", cover_plan), ("미끄럼쇠 고리", lambda: circ(K.RING_OD / 2))]
+
+
 def pinch_bodies(e):
     fat = lambda g: g.buffer(e, 8) if e else g                                 # noqa: E731
     return {"크랭크 원판": ("W", fat(circ(RD, n=160)), Z_D1),
@@ -349,30 +363,37 @@ def pinch_bodies(e):
             "덮개": ("S", fat(cover_plan()), Z_CV1),
             "피스톤": ("S", fat(slide_main()), Z_F1),
             "미끄럼쇠 고리": ("S", fat(circ(K.RING_OD / 2)), Z_END),
-            "틀": ("fix", frame_outline().difference(window_plan()).buffer(e, 8) if e else frame_outline().difference(window_plan()), Z_F1),
+            "틀": ("fix", fat(frame_outline().difference(window_plan())), Z_F1),
             "축 꼬치": ("fix", fat(circ(K.SKEWER_D / 2, CC)), -K.BOARD_T + SK_AX),
             "바닥판": ("fix", fat(box(K.BOARD_X[0], 0, K.BOARD_X[1], K.BASE_TOP)), 63.0)}
 
 
-def pinch_skip():
-    face = "틀의 앞면(14)보다 앞에서 지나가고 그 자리에 틀에서 튀어나온 벽이 없음"
-    ahead = "원판의 앞면에서 8 mm 넘게 앞을 지나가 손가락(지름 10)이 사이에 못 들어감"
-    out = {frozenset(("덮개", "틀")): face, frozenset(("미끄럼쇠 고리", "틀")): face, frozenset(("연결 막대", "틀")): face,
-           frozenset(("연결 막대", "크랭크 원판")): ahead, frozenset(("연결 막대", "축 꼬치")): "앞뒤 틈이 4.2 mm 라 손가락이 못 들어감",
-           frozenset(("연결 막대", "덮개")): "1.4 mm 앞뒤 틈을 두고 핀으로 이어진 관절", frozenset(("연결 막대", "피스톤")): "핀으로 이어진 관절",
-           frozenset(("연결 막대", "핀 고리")): "핀으로 이어진 관절", frozenset(("연결 막대", "손잡이 꼬치")): "핀으로 이어진 관절", frozenset(("연결 막대", "미끄럼쇠 고리")): "핀으로 이어진 관절",
-           frozenset(("피스톤", "바닥판")): "사이에 틀의 아래 벽(창 밑에서 바닥판까지 11 mm)이 있고 피스톤은 창 밖으로 안 나와 손가락이 두 몸 사이에 못 들어감"}
-    return out
+def turn_path():
+    def fn(t, e):
+        _, sy, beta = state(t)
+        return {"W": (t, CC), "R": (beta, (0.0, sy)), "S": (0.0, (0.0, sy))}
+    return X.Path("손잡이를 한 바퀴 돌림", fn, 0.0, 360.0, "loop", hand=[("W", (R, 0.0))], same="크랭크 반지름과 막대 길이로 정해지고 뽑기 오차에 안 바뀜")
+
+
+def solids_for_finger(path, t, e):
+    return [*statics().values(), *movers(t).values()]
 
 
 @lru_cache(None)
 def nip():
-    def fn(t, e):
-        _, sy, beta = state(t)
-        return {"W": (t, CC), "R": (beta, (0.0, sy)), "S": (0.0, (0.0, sy))}
-    path = X.Path("손잡이를 한 바퀴 돌림", fn, 0.0, 360.0, "loop", hand=[("W", (R, 0.0))], same="크랭크 반지름과 막대 길이로 정해지고 뽑기 오차에 안 바뀜")
-    why = "놀음은 0.3 mm 아래라 윤곽 오차 0.3 mm 안에 듦"
-    return X.Pinch(pinch_bodies, [path], skip=pinch_skip(), no_play={"W": why, "R": why, "S": why})
+    skip = {frozenset((a, b)): "핀으로 이어진 짝: 따로 셈(핀 둘레 반지름 11 만 뺌)" for (a, _), (b, _) in PINNED}
+    skip.update({frozenset(("연결 막대", n)): "같은 핀으로 이어진 짝이고 이 몸의 윤곽이 모두 핀 둘레 반지름 11 안이라 도려내면 남는 것이 없음" for n, _ in INSIDE})
+    return X.Pinch(pinch_bodies, [turn_path()], skip=skip, no_play={g: WHY_PLAY for g in "WRS"}, rules=True, confirm=X.no_finger(solids_for_finger))
+
+
+@lru_cache(None)
+def pin_pinch(i):
+    (a, pa), (b, pb) = PINNED[i]
+
+    def bodies(e):
+        all_ = pinch_bodies(e)
+        return {n: (all_[n][0], all_[n][1].difference(circ(PIN_R, p)), all_[n][2]) for n, p in ((a, pa), (b, pb))}
+    return X.Pinch(bodies, [turn_path()], no_play={g: WHY_PLAY for g in "RS"}, rules=True, confirm=X.no_finger(solids_for_finger))
 
 
 # ═════════════════ 검사 ═════════════════
@@ -416,15 +437,23 @@ def check():
              abs(stroke - 2 * R) < 0.01 and max(px) - min(px) > 2 * R - 0.01 and max(abs(d - L) for d in dist) < 1e-6 and link < 1e-6,
              f"크랭크 핀 좌우 {max(px) - min(px):.1f} mm, 미끄럼쇠 좌우 0 mm(홈의 한쪽 틈 {SLOT_GAP:g}), 오르내림 {stroke:.1f} mm, 막대 기울기 {BETA_MAX:.1f}도까지(원본 15.3), 막대 길이 {L:g}이 늘 같음")
     rows.add("미끄럼쇠는 늘 홈 안, 피스톤은 늘 실린더 창 안(끝에서 0.5 mm 넘게 남음)",
-             SY_LO - SH / 2 >= BORE_Y1 + 0.5 and SY_HI + SH / 2 <= SLOT_Y1 - 0.5 and SY_LO - DP - PH >= BORE_Y0 + 0.5 and SY_HI - DP <= BORE_Y1 - 0.5,
-             f"미끄럼쇠 {SY_LO - SH / 2:g}에서 {SY_HI + SH / 2:g}(홈 {BORE_Y1:g}에서 {SLOT_Y1:g}), 피스톤 {SY_LO - DP - PH:g}에서 {SY_HI - DP:g}(창 {BORE_Y0:g}에서 {BORE_Y1:g})")
+             SY_LO - SH_LO >= BORE_Y1 + 0.5 - 1e-9 and SY_HI + SH - SH_LO <= SLOT_Y1 - 0.5 and SY_LO - DP - PH >= BORE_Y0 + 0.5 and SY_HI - DP <= BORE_Y1 - 0.5,
+             f"미끄럼쇠 {SY_LO - SH_LO:g}에서 {SY_HI + SH - SH_LO:g}(홈 {BORE_Y1:g}에서 {SLOT_Y1:g}), 피스톤 {SY_LO - DP - PH:g}에서 {SY_HI - DP:g}(창 {BORE_Y0:g}에서 {BORE_Y1:g})")
     rows.add("손잡이가 축에서 18 mm 이상이고 맨 앞", R >= 18 and Z_PIN0 + SK_PIN >= Z_END + 15, f"반지름 {R:g} mm, 앞 고리 앞으로 {Z_PIN0 + SK_PIN - Z_END:g} mm 나옴")
     rows.add("홈이 안 잠김: 옆 힘과 앞뒤 비틀림의 마찰을 넣어 잠기는 마찰 계수가 0.847 넘음", mu_lock() >= X.LOCK_NEED,
              f"잠기기 시작하는 마찰 계수 {mu_lock():.2f}(막대 {BETA_MAX:.1f}도, 막대가 홈 가운데보다 {ARM_Z:.1f} mm 앞, 비틀림은 옆 거리 {ARM_X:.1f} mm 로 받는다고 봄)")
     need = {m: {"바로": float(hand_need(m, 0.0)), "15도 비스듬히": float(hand_need(m, 15.0))} for m in X.MUS}
     rows.add(*X.hand_row({"손잡이 돌리기": need}))
-    J, cpu = X.run_jobs(__file__, [*X.pinch_jobs("nip()", 4)])
-    rows.pinch(nip().merge([J[j] for j in X.pinch_jobs("nip()", 4)]), "손가락 끼임: 피스톤과 실린더 창, 원판과 틀")
+    pj = [f"pin_pinch({i}).run(0, 1)" for i in range(len(PINNED))]
+    J, cpu = X.run_jobs(__file__, [*X.pinch_jobs("nip()", 4), *pj])
+    rows.pinch(nip().merge([J[j] for j in X.pinch_jobs("nip()", 4)]), "손가락 끼임: 피스톤과 실린더 창, 연결 막대와 틀, 덮개와 틀")
+    for i, ((a, _), (b, _)) in enumerate(PINNED):
+        rows.pinch(pin_pinch(i).merge([J[pj[i]]]), f"손가락 끼임(핀 관절): {a}와 {b}, 핀 둘레 반지름 {PIN_R:g} 밖")
+    reach = {n: max(math.hypot(*c) for c in f().exterior.coords) + 0.3 for n, f in INSIDE}
+    rows.add("핀 둘레: 연결 막대와 따로 빼는 덮개, 미끄럼쇠 고리는 통째로 핀 둘레 안", max(reach.values()) <= PIN_R,
+             ", ".join(f"{n}의 가장 먼 점 {v:.1f} mm(윤곽이 0.3 mm 클 때)" for n, v in reach.items()) + f", 빼는 반지름 {PIN_R:g}")
+    turned = min(X.hit(cover_local().rotate((0, 0, a)), slider_local()) for a in (-12.0, 12.0))
+    rows.add("덮개가 안 돎: 네모 돌기가 막음(12도 돌려 봄)", turned > 0.5, f"양쪽으로 12도 돌리면 돌기와 겹침 {turned:.1f} 세제곱 mm")
     rows.stress(stress_rows(), note="손으로 돌리는 힘은 10 뉴턴, 잡고 누르는 힘은 50 뉴턴")
     rows.pegs(pull(), len(H_FR))
     v, who, n = X.overlap(statics(), movers, POSES)
@@ -537,7 +566,7 @@ def draw_parts():
     g = K.Fig(1200, 760)
     g.text(20, 28, f"{NO:03d} {NAME} — 뽑을 부품 {len(PARTS)}가지(뽑는 자세를 위에서 본 모습)와 치수(mm)", "h", "start", px=True)
     at = {"frame": (170, 340, 3.4), "slider": (430, 340, 4.2), "cover": (610, 340, 4.2), "crank": (790, 340, 4.2), "rod": (1030, 340, 4.2)}
-    more = {"frame": [f"홈 폭 {2 * SLOT_HW:g}, 창 폭 {2 * BORE_HW:g}"], "slider": [f"피스톤 폭 {PW:g}", f"홈 속 몸 폭 {SW:g}"], "cover": ["가운데에 꼬치 구멍"],
+    more = {"frame": [f"홈 폭 {2 * SLOT_HW:g}, 창 폭 {2 * BORE_HW:g}"], "slider": [f"피스톤 폭 {PW:g}", f"홈 속 몸 폭 {SW:g}"], "cover": ["꼬치 구멍과 네모 구멍", "평평한 쪽이 아래"],
             "crank": [f"핀 구멍은 가운데에서 {R:g}"], "rod": [f"두 구멍 사이 {L:g}"]}
     for p in PARTS:
         k = p["file"][4:-4]
