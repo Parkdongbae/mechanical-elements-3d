@@ -1,0 +1,91 @@
+{
+ "no": 425,
+ "steps": [
+  {
+   "img": "steps/425/step-01.webp",
+   "text": "꼬치를 잘라요. 25 mm 1개, 15 mm 11개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/425/step-02.webp",
+   "text": "통 판을 뒤판에 대고 15 mm 꼬치 10개를 G3, J3, L3, O3, G9, O9, I13, M13, I15, M15 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "통 판(새긴 통 벽 A, 두 길, 칸막이 레일이 한 몸)",
+     "n": 1,
+     "icon": "steps/425/part-plate.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/425/step-03.webp",
+   "text": "칸막이 D 의 뒤 홈을 레일 아래쪽에서 맞춰 위로 밀어 올려요. D 를 잡은 채 15 mm 꼬치 1개를 D 위쪽 구멍에 앞에서 끝까지 꽂아 마개로 해요. 손을 놓으면 핀이 레일 위에 걸려요. 그다음 25 mm 꼬치 1개를 K6 구멍에 끝까지 꽂아요. 이것이 바퀴의 축이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "칸막이 D(뒤에 레일 홈)",
+     "n": 1,
+     "icon": "steps/425/part-slide.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/425/step-04.webp",
+   "text": "D 를 손가락으로 살짝 들고, 편심 바퀴를 손잡이가 아래로 가게 축에 끼워요. D 를 바퀴 위에 내려놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "편심 바퀴 C(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/425/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/425/step-05.webp",
+   "text": "멈춤 고리 2 mm 1개를 축 꼬치에 끼워 손잡이 살의 둥근 자리에 넣어요. 바퀴가 부드럽게 돌도록 아주 조금 틈을 남겨요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/425/step-06.webp",
+   "text": "손잡이를 잡고 바퀴를 화살표 쪽(시계 방향)으로 천천히 돌려요. D 가 언제 올라가고 내려오는지, D 양쪽의 빈 곳이 어떻게 커지고 작아지는지 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
