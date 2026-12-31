@@ -1,0 +1,127 @@
+{
+ "no": 491,
+ "steps": [
+  {
+   "img": "steps/491/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 60 mm 1개, 10 mm 20개로 잘라 끝을 사포로 다듬어요. 끈 75 cm 와 10 cm 를 준비해요. 뒤판은 바닥판에서 빼서 구멍 면이 위를 보게 책상에 눕혀요(이 기계는 눕힌 뒤판에서 써요).",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/491/step-02.webp",
+   "text": "받침을 뒤판에 올리고 10 mm 꼬치 12개를 A8, O8, H1, H15, B5, N5, B11, N11, E2, K2, E14, K14 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침(안쪽 톱니 고리와 축 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/491/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 12,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/491/step-03.webp",
+   "text": "끈 턱을 둥근 쪽이 오른쪽 끝 밖을 보게 올리고 10 mm 꼬치 8개를 S3, U2, S5, U4, S7, U7, S9, U9 구멍에 꽂아요. 60 mm 꼬치 1개는 H8 구멍의 둥근 기둥 속에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "끈 턱(책상 끝에서 끈이 넘어가는 둥근 턱)",
+     "n": 1,
+     "icon": "steps/491/part-lip.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 8,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "60 mm 꼬치",
+     "n": 1,
+     "len": 60,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/491/step-04.webp",
+   "text": "통을 기둥에 끼워요. 걸쇠 끝을 손톱으로 살짝 안으로 밀면서 톱니 고리 안으로 내려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "캡스턴 통(탄력 걸쇠와 막대 구멍이 한 몸)",
+     "n": 1,
+     "icon": "steps/491/part-barrel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/491/step-05.webp",
+   "text": "막대 2개를 통 머리의 양쪽 구멍에 끝까지 밀어 넣고, 마개를 꼬치에 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "긴 막대(손가락 홈 두 곳)",
+     "n": 2,
+     "icon": "steps/491/part-bar.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개",
+     "n": 1,
+     "icon": "steps/491/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/491/step-06.webp",
+   "text": "끈 75 cm 의 한 끝을 통 허리에 한 바퀴 둘러 두 번 매듭지어요. 끈은 통의 아래쪽(구멍 번호가 작은 쪽)에서 오른쪽 턱의 홈으로 지나가게 하고, 다른 끝에 닻 1개를 묶어요. 둘째 닻은 10 cm 끈으로 첫 닻 아래에 달아요. 입체 그림은 뒤판을 세운 모습이라 닻이 뒤로 뻗어 보이지만 눕히면 아래로 매달려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 75 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "닻(추)",
+     "n": 2,
+     "icon": "steps/491/part-anchor.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/491/step-07.webp",
+   "text": "뒤판의 오른쪽 끝이 책상 밖으로 1.5 cm 넘게 나오게 놓아 닻이 매달리게 해요. 닻이 잘 보이게 오른쪽에서 보면서, 한 손으로 뒤판을 누르고 막대의 바깥 홈을 밀어 위에서 보아 시계 방향으로 돌려요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/491/step-08.webp",
+   "text": "손을 살짝 놓아 걸쇠가 톱니에 걸려 멈추는 것을 봐요. 안쪽 홈을 밀 때와 힘을 견줘요. 닻이 턱에 닿기 전에 멈춰요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/491/step-09.webp",
+   "text": "닻을 내릴 때는 한 손으로 막대를 잡고, 걸쇠 위의 작은 돌기를 통 가운데 쪽으로 밀어 톱니에서 뺀 채 천천히 풀어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
