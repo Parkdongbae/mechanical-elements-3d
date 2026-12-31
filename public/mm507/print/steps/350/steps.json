@@ -1,0 +1,119 @@
+{
+ "no": 350,
+ "steps": [
+  {
+   "img": "steps/350/step-01.webp",
+   "text": "꼬치를 잘라요. 25 mm 1개, 20 mm 1개, 15 mm 10개예요. 자른 끝은 사포로 다듬어요. 20 mm 꼬치 1개를 가로 막대 기둥의 구멍에 뒤에서 꽂아 뒷면과 나란하게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "가로 막대(축 기둥과 한 몸)",
+     "n": 1,
+     "icon": "steps/350/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/350/step-02.webp",
+   "text": "안내판을 뒤 턱이 위로 가게 책 두 권 사이에 걸쳐 놓아요(아래로 나올 핀과 꼬치 자리를 비워요). 가로 막대를 눈금이 아래로 가게 위쪽 홈에 넣고 꼬치를 좁은 틈으로 빼요. 미끄럼 토막은 손잡이 핀이 아래쪽 긴 틈으로 나가게 아래 홈에 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "안내판 a(좌우 안내 홈과 틈, 뒤 턱이 한 몸)",
+     "n": 1,
+     "icon": "steps/350/part-guide.webp"
+    },
+    {
+     "kind": "print",
+     "label": "미끄럼 토막(손잡이 핀과 한 몸)",
+     "n": 1,
+     "icon": "steps/350/part-slider.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/350/step-03.webp",
+   "text": "막대와 토막이 빠지지 않게 잡고 안내판을 뒤판에 대요. 안내판 밑은 바닥판에 닿아요. 15 mm 꼬치 5개를 왼쪽 D1, D6, D14, F2, F14 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/350/step-04.webp",
+   "text": "15 mm 꼬치 5개를 오른쪽 P2, P14, R1, R6, R14 구멍에도 꽂아요. 토막과 막대가 좌우로 가볍게 움직이는지 밀어 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/350/step-05.webp",
+   "text": "25 mm 꼬치 1개를 안내판 위쪽 가운데 구멍을 지나 K13 구멍에 뒤판 뒷면까지 꽂아요. 이것이 움직이지 않는 위 핀이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/350/step-06.webp",
+   "text": "홈 레버를 긴 아래 홈이 아래로 가게 들어요. 위 홈은 위 핀에, 가운데 구멍은 축 꼬치에, 아래 홈은 손잡이 핀에 함께 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 레버",
+     "n": 1,
+     "icon": "steps/350/part-lever.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/350/step-07.webp",
+   "text": "위 핀과 축 꼬치 앞에 2 mm 멈춤 고리를 1개씩 끼워요. 고리는 레버에 살짝 닿을 만큼만 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/350/step-08.webp",
+   "text": "아래 손잡이 끝을 잡고 옆으로 천천히 밀었다 당겨요. 레버가 기우는 모습과 양 끝으로 나온 막대가 얼마나 움직이는지 살펴봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
