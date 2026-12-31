@@ -1,0 +1,186 @@
+{
+ "no": 333,
+ "steps": [
+  {
+   "img": "steps/333/step-01.webp",
+   "text": "꼬치를 잘라요. 45 mm 1개, 20 mm 3개, 15 mm 3개, 10 mm 3개예요. 자른 끝은 사포로 다듬어요. 곧은 자로 쓸 10 mm 꼬치 3개를 C13, C14, C15 구멍에 뒤판 뒷면과 나란하게 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 3,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/333/step-02.webp",
+   "text": "20 mm 꼬치 2개를 D8, O2 구멍에 뒤판 뒷면과 나란하게 꽂아요. 두 꼬치에 2 mm 멈춤 고리를 1개씩 끼워 뒤판에 닿게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/333/step-03.webp",
+   "text": "손에 들고 해요. 15 mm 꼬치 1개를 아래 링크의 돌기 구멍에 뒤에서 꽂아요. 그 꼬치에 세로 링크의 끝을 끼우고 2 mm 멈춤 고리를 끼워요. 아래 링크와 세로 링크가 ㄱ자로 이어져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 링크(한쪽에 돌기)",
+     "n": 1,
+     "icon": "steps/333/part-plow.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "세로 링크",
+     "n": 1,
+     "icon": "steps/333/part-plink.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/333/step-04.webp",
+   "text": "빔 가운데 구멍에 20 mm 꼬치 1개를 뒤에서 꽂아요. 빔 뒤로 나온 꼬치에 반지름 막대, 세로 링크의 남은 끝, 2 mm 멈춤 고리를 끼워요. 빔 오른쪽 끝에는 45 mm 꼬치 1개를 뒤에서 손잡이 속까지 꽂고 흔들 막대와 2 mm 멈춤 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "빔(오른쪽 끝에 손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/333/part-beam.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "반지름 막대(고정 축 쪽에 돌기)",
+     "n": 1,
+     "icon": "steps/333/part-radius.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "흔들 막대(긴 홈과 돌기 두 개)",
+     "n": 1,
+     "icon": "steps/333/part-rocker.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/333/step-05.webp",
+   "text": "이어진 링크를 앞에서 두 축에 끼워요. 흔들 막대와 아래 링크는 O2, 반지름 막대의 돌기는 D8 축이에요. D8에는 2 mm 멈춤 고리를, O2에는 넓은 마개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개(넓은 고리)",
+     "n": 1,
+     "icon": "steps/333/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/333/step-06.webp",
+   "text": "15 mm 꼬치 1개를 흔들 막대의 긴 홈을 지나 O6 구멍에 꽂아요. 흔들 막대가 홈만큼만 움직여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/333/step-07.webp",
+   "text": "곧은 막대의 위 눈을 빔 왼쪽 끝 앞에 대요. 15 mm 꼬치 1개를 앞에서 꽂고 2 mm 멈춤 고리를 끼워요. 막대는 아래로 늘어져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "곧은 막대",
+     "n": 1,
+     "icon": "steps/333/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/333/step-08.webp",
+   "text": "빔 오른쪽 끝의 손잡이를 좌우로 천천히 밀어요. 왼쪽 끝의 둥근 눈과 C 줄 꼬치 사이의 틈이 늘 같은지 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
