@@ -1,0 +1,90 @@
+{
+ "no": 409,
+ "steps": [
+  {
+   "img": "steps/409/step-01.webp",
+   "text": "이 기계는 눕힌 뒤판에서 써요. 지름 5 mm 대나무 꼬치를 30 mm 1개, 15 mm 10개로 잘라 자른 끝을 사포로 다듬고, 뒤판은 바닥판에서 빼서 구멍 면이 위를 보게 책상에 눕혀요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/409/step-02.webp",
+   "text": "눕힌 뒤판에 눈금판을 올려 구멍을 맞춰요. 15 mm 꼬치 10개를 A2, A14, E2, E14, K2, K14, P2, P14, T2, T14 구멍에 꽂고, 30 mm 꼬치 1개를 둥근 축 기둥 속 I8 구멍에 꽂아 끝까지 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "눈금판(축 기둥과 멈춤 기둥 한 몸)",
+     "n": 1,
+     "icon": "steps/409/part-plate.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/409/step-03.webp",
+   "text": "발이 없는 다리 A 가운데 점 두 개인 것을 골라, 큰 구멍을 축 기둥에 끼워요. 점 두 개가 있는 끝(짧은 쪽)이 왼쪽, 점 하나가 있는 끝(긴 쪽)이 오른쪽이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "다리 A 점 두 개(아래, 2배)",
+     "n": 1,
+     "icon": "steps/409/part-leg-a2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/409/step-04.webp",
+   "text": "다리 B(발이 있는 것)를 발이 아래로 가게, 점 두 개 옆 구멍을 축 기둥에 끼워, 이번에도 점 두 개 끝이 왼쪽에 오게 X 모양으로 엇갈리게 놓아요. 2 mm 멈춤 고리 1개를 축 꼬치 끝에 다리가 잘 돌 만큼만 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "다리 B(위, 받침 발 한 몸)",
+     "n": 1,
+     "icon": "steps/409/part-leg-b.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/409/step-05.webp",
+   "text": "눈금 줄은 가운데 축에서 가까운 것부터 20, 30, 40, 60 이고 위아래가 짝이에요. 왼쪽 짧은 끝 두 개를 20 짝에 맞춰요. 긴 끝은 어느 짝에 왔나요? 30 짝에 맞추고 또 읽어 봐요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/409/step-06.webp",
+   "text": "고리를 빼고 두 다리를 들어, 점 하나 다리 A 로 바꿔 끼우고 다리 B 는 점 하나 옆 구멍으로 옮겨요. 고리를 다시 눌러요. 짧은 끝을 30 짝에 맞추면 긴 끝은 어디에 올까요?",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "다리 A 점 하나(아래, 1배)",
+     "n": 1,
+     "icon": "steps/409/part-leg-a1.webp"
+    }
+   ]
+  }
+ ]
+}
