@@ -1,0 +1,138 @@
+{
+ "no": 410,
+ "steps": [
+  {
+   "img": "steps/410/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 15 mm 16개, 20 mm 1개, 25 mm 2개로 잘라요. 자른 끝은 사포로 다듬고, 25 mm 하나는 한쪽 끝을 뾰족하게 깎아요. 뒤판은 바닥판에서 빼서 구멍 면이 위를 보게 책상에 눕혀요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/410/step-02.webp",
+   "text": "붙박이 뺨(긴 가로대가 달린 ㄴ 자)을 올려 15 mm 꼬치 14개를 C1, D1, H1, I1, K1, L1, M1, N1, O1, C8, C9, D9, C10, D10 구멍에 꽂아 끝까지 눌러요. 뺨의 작은 구멍에는 20 mm 꼬치 1개를 바닥까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "붙박이 뺨(가로대 한 몸)",
+     "n": 1,
+     "icon": "steps/410/part-fixed.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 14,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/410/step-03.webp",
+   "text": "움직이는 뺨(손잡이가 있는 판)을 긴 홈이 H10, H13 구멍 위에 오게 놓고, 15 mm 꼬치 2개를 홈을 지나 끝까지 눌러요. 솟은 턱의 구멍에는 25 mm 꼬치 1개를 바닥까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "움직이는 뺨(손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/410/part-move.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/410/step-04.webp",
+   "text": "두 팔을 마디에서 먼저 이어요. 뾰족하게 깎은 25 mm 꼬치에 2 mm 고리 1개를 뾰족한 끝에서 2 mm 위까지 끼우고, 뾰족한 끝이 아래로 가게 두 팔의 한쪽 구멍을 지나게 한 뒤 위에도 고리 1개를 눌러요. 팔이 잘 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "팔(길이가 같은 둘)",
+     "n": 2,
+     "icon": "steps/410/part-arm.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/410/step-05.webp",
+   "text": "아래 팔의 남은 구멍은 붙박이 뺨의 꼬치에, 위 팔의 남은 구멍은 움직이는 뺨의 꼬치에 걸어요. 뺨을 조금 밀고 당기면서 맞춰요. 두 꼬치 끝에도 2 mm 고리를 하나씩 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/410/step-06.webp",
+   "text": "토막 하나를 두 뺨 사이에 놓고, 손잡이로 움직이는 뺨을 토막에 살짝 닿게 밀어요. 마디의 뾰족 끝이 토막의 가운데 금 바로 위에 있는지 위에서 내려다봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "재어 볼 토막(너비 65)",
+     "n": 1,
+     "icon": "steps/410/part-block65.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/410/step-07.webp",
+   "text": "토막을 왼쪽, 오른쪽으로 밀어 봐요. 뾰족 끝이 금을 따라가요. 너비가 다른 토막으로 바꿔도 끝이 여전히 금 위에 있는지 살펴봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "재어 볼 토막(너비 55)",
+     "n": 1,
+     "icon": "steps/410/part-block55.webp"
+    },
+    {
+     "kind": "print",
+     "label": "재어 볼 토막(너비 75)",
+     "n": 1,
+     "icon": "steps/410/part-block75.webp"
+    }
+   ]
+  }
+ ]
+}
