@@ -1,0 +1,180 @@
+{
+ "no": 340,
+ "steps": [
+  {
+   "img": "steps/340/step-01.webp",
+   "text": "꼬치를 잘라요. 30 mm 2개, 20 mm 3개, 15 mm 20개예요. 15 mm 꼬치 6개를 P4, R4, P6, R6, P7, R7 구멍에, 20 mm 꼬치 2개를 F13, F9 구멍에 뒤판 뒷면과 나란하게 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 6,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/340/step-02.webp",
+   "text": "15 mm 꼬치 1개를 J1 구멍에 꽂고 2 mm 멈춤 고리를 1개 끼워요. 벽 귀 E를 대고 30 mm 꼬치 1개를 T11 구멍에, 15 mm 꼬치 11개를 S5, S6, S7, S8, S14, S15, U6, U7, U8, U14, U15 구멍에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 12,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "벽 귀 E(판과 둥근 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/340/part-ear.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/340/step-03.webp",
+   "text": "책상에서 B를 이어요. 20 mm 꼬치 1개에 2 mm 멈춤 고리, 흔들 기둥의 위 구멍, 2 mm 멈춤 고리, 빔의 큰 둥근 곳 구멍, 2 mm 멈춤 고리를 차례로 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "흔들 기둥 B·F",
+     "n": 1,
+     "icon": "steps/340/part-pillar.webp"
+    },
+    {
+     "kind": "print",
+     "label": "빔 D·C(손잡이 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/340/part-beam.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/340/step-04.webp",
+   "text": "A를 이어요. 15 mm 꼬치 1개를 반지름 막대의 끝 구멍에 앞으로 1 mm쯤만 나오게 꼭 끼우고, 뒤로 나온 꼬치에 2 mm 멈춤 고리, 빔의 가운데 작은 구멍, 2 mm 멈춤 고리 순서가 되게 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "반지름 막대 E·A",
+     "n": 1,
+     "icon": "steps/340/part-rbar.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/340/step-05.webp",
+   "text": "30 mm 꼬치 1개를 손잡이 기둥에 끝까지 꽂아요. 15 mm 꼬치 1개에 2 mm 멈춤 고리(꼬치 끝에 맞춰요), 피스톤 막대, 2 mm 멈춤 고리를 끼우고, 빔 뒤에서 C 끝 구멍에 꼭 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "피스톤 막대(피스톤이 한 몸)",
+     "n": 1,
+     "icon": "steps/340/part-piston.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/340/step-06.webp",
+   "text": "이어 놓은 것을 앞에서 걸어요. 기둥 아래는 J1 꼬치에, 반지름 막대는 T11 꼬치에 끼우고, 피스톤은 곧은 자 두 줄 사이에, 빔은 두 멈춤 꼬치 사이에 넣어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/340/step-07.webp",
+   "text": "T11 꼬치 앞에 2 mm 멈춤 고리를 1개 끼워요. J1 꼬치의 기둥 앞에도 2 mm 멈춤 고리를 1개 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/340/step-08.webp",
+   "text": "왼쪽 손잡이를 잡고 천천히 올렸다 내렸다 해요. 기둥이 살짝 흔들리고, 피스톤은 꼬치 두 줄과 같은 틈을 지키며 곧게 오르내려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

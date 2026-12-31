@@ -1,0 +1,171 @@
+{
+ "no": 342,
+ "steps": [
+  {
+   "img": "steps/342/step-01.webp",
+   "text": "꼬치를 잘라요. 35 mm 11개, 30 mm 8개, 25 mm 1개, 15 mm 1개예요. 자른 끝은 사포로 다듬어요. 면실 30 cm를 준비해 반으로 잘라요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/342/step-02.webp",
+   "text": "틀을 뒤판 앞에 대고 30 mm 꼬치 4개를 B1, F1, B4, F4 구멍에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "틀(실린더, 펌프 통, 가운데 벽, 멈춤 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/342/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 4,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/342/step-03.webp",
+   "text": "30 mm 꼬치 4개를 P1, T1, P4, T4 구멍에 더 꽂아요. 가운데 벽 아래 K2 구멍에는 15 mm 꼬치 1개를 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 4,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/342/step-04.webp",
+   "text": "K12 구멍에 35 mm 꼬치 1개를 가운데 벽을 지나 뒤판까지 꽂아요. 4 mm 멈춤 고리, 빔, 2 mm 멈춤 고리를 차례로 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "빔(활꼴 머리 두 개와 손잡이 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/342/part-beam.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/342/step-05.webp",
+   "text": "앞 받침을 K12 꼬치 끝에 끼우고, 35 mm 꼬치 6개를 J3, L3, J7, L7, J9, L9 구멍에 앞에서 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 받침(빔 축의 앞 끝을 붙드는 다리 셋 판)",
+     "n": 1,
+     "icon": "steps/342/part-bearing.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 6,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/342/step-06.webp",
+   "text": "35 mm 꼬치 4개를 J10, L10, K14, K15 구멍에 더 꽂아요. 25 mm 꼬치 1개는 손잡이 기둥에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 4,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/342/step-07.webp",
+   "text": "빔 왼쪽 끝을 들고 피스톤 토막을 왼쪽 통에 위에서 넣어요. 실 끝에 매듭을 두 번 지어 왼쪽 활꼴의 작은 구멍 뒤에서 앞으로 빼고 테 홈에 걸어요. 빔을 12번 줄과 나란하게 잡고, 머리의 실 구멍이 D6 구멍 앞에 겹치게 팽팽하게 묶어요. 친구가 빔을 잡아 주면 쉬워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피스톤 토막(피스톤, 막대, 머리가 한 몸)",
+     "n": 1,
+     "icon": "steps/342/part-piston.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "면실 30 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/342/step-08.webp",
+   "text": "빔 오른쪽 끝을 들고 펌프 막대를 오른쪽 통에 넣어요. 오른쪽 실도 같은 방법으로 걸고, 빔을 수평으로 잡은 채 막대의 실 구멍이 R8 구멍 앞에 겹치게 팽팽하게 묶어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "펌프 막대(물 푸는 판, 막대, 추가 한 몸)",
+     "n": 1,
+     "icon": "steps/342/part-pump.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "면실 30 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/342/step-09.webp",
+   "text": "손을 놓으면 무거운 펌프 막대가 내려가고 피스톤이 올라가요. 왼쪽 손잡이를 천천히 눌러 대기압이 피스톤을 누르는 것처럼 펌프 막대를 들어 올려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
