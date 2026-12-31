@@ -1,0 +1,91 @@
+{
+ "no": 363,
+ "steps": [
+  {
+   "img": "steps/363/step-01.webp",
+   "text": "꼬치를 잘라요. 35 mm 1개, 15 mm 13개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/363/step-02.webp",
+   "text": "받침틀을 뒤판에 대요. 밑은 바닥판에 닿아요. 15 mm 꼬치 8개를 아래 가로대의 B1, D1, H1, J1, L1, N1, R1, T1 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(기둥, 버팀, 멈춤 기둥, 굴대가 한 몸)",
+     "n": 1,
+     "icon": "steps/363/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 8,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/363/step-03.webp",
+   "text": "15 mm 꼬치 5개를 둥근 판 위쪽의 I10, J11, K10, L11, M10 구멍에 끝까지 꽂아요. 꼬치 끝이 판 앞면보다 튀어나오면 사포로 갈아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/363/step-04.webp",
+   "text": "35 mm 꼬치 1개를 가운데 굴대 속으로 K8 구멍에 뒤판 뒷면까지 꽂아요. 굴대 앞으로 꼬치가 조금 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/363/step-05.webp",
+   "text": "널판을 좌석의 등받이가 위로 가게 들고 가운데 큰 구멍을 굴대에 끼워요. 얕게 파인 쪽이 앞이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "널판(양 끝 좌석, 손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/363/part-plank.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/363/step-06.webp",
+   "text": "마개를 굴대 앞의 꼬치 끝에 눌러 끼워요. 널판에 살짝 닿을 만큼만 밀어요. 헐거우면 꼬치 끝에 종이테이프를 한 겹 감아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "마개(앞이 막힌 고리)",
+     "n": 1,
+     "icon": "steps/363/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/363/step-07.webp",
+   "text": "한쪽 손잡이를 잡고 천천히 눌렀다 놓아요. 반대쪽이 얼마나 올라가는지, 어디에서 멈추는지 살펴봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
