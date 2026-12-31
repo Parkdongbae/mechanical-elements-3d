@@ -1,0 +1,98 @@
+{
+ "no": 411,
+ "steps": [
+  {
+   "img": "steps/411/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 15 mm 5개로 잘라 자른 끝을 사포로 다듬어요. 뒤판은 바닥판에 세워요. 틀을 종이에 눕히고 두 바퀴 가운데 구멍으로 점을 찍은 뒤, 둥근 바퀴 조각의 금을 한 점에 맞춰 다른 점까지 굴려요. 꼭 한 바퀴예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "둥근 바퀴 조각(바퀴와 같은 크기)",
+     "n": 1,
+     "icon": "steps/411/part-roll.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/411/step-02.webp",
+   "text": "꼬치 1개의 한쪽 끝에 고리 2 mm 1개를 끝이 맞게 끼워요. 틀의 뒤 바퀴 구멍을 F6 에 대고, 고리 끼운 꼬치를 고리가 바퀴의 둥근 턱에 들어갈 때까지 눌러 꽂아요. 틀은 잘 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "수레 틀(세모 판, 두 바퀴, 눈금 한 몸)",
+     "n": 1,
+     "icon": "steps/411/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/411/step-03.webp",
+   "text": "다른 꼬치에도 고리 1개를 끝이 맞게 끼워요. 진자의 위 구멍을 통해 틀 꼭대기의 막힌 구멍에 바닥까지 눌러 꽂아요. 진자가 두 작은 턱 사이에서 저절로 흔들흔들해야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "진자(추와 뾰족 끝 한 몸)",
+     "n": 1,
+     "icon": "steps/411/part-pendulum.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/411/step-04.webp",
+   "text": "앞바퀴를 살짝 들고 꼬치 1개를 Q4 에 꽂은 뒤 앞바퀴를 그 위에 내려놓고, 남은 2개는 뒤쪽 빗변 옆 G11 과 앞바퀴 아래 Q1 에 꽂아 멈춤으로 삼아요. 뒤판을 톡톡 두드리면 진자 끝이 눈금 0을 가리켜요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 3,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/411/step-05.webp",
+   "text": "앞바퀴를 살짝 들고 Q4 의 받침 꼬치를 빼서 Q5, 다음에 Q6 으로 옮겨요. 앞바퀴가 뒤보다 높아지면 진자 끝이 어느 쪽 눈금 몇을 가리키는지 읽어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/411/step-06.webp",
+   "text": "이번에는 Q3, Q2 로 옮겨 내리막을 읽어요. 진자 끝이 반대쪽으로 옮겨 가요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
