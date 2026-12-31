@@ -1,0 +1,104 @@
+{
+ "no": 378,
+ "steps": [
+  {
+   "img": "steps/378/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 20 mm 3개, 15 mm 12개로 잘라요. 자른 끝은 사포로 다듬어요. 뒤판을 바닥판 홈에 세워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/378/step-02.webp",
+   "text": "통나무를 바닥판 위에 얹어 뒤판에 대고, 15 mm 꼬치 10개를 통나무 구멍을 지나 O1, O2, O3, O4, P4, Q4, R4, R3, R2, R1 구멍에 꽂아요. 꼬치 끝이 통나무 앞면과 같아질 때까지 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "통나무(나이테 새김)",
+     "n": 1,
+     "icon": "steps/378/part-log.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/378/step-03.webp",
+   "text": "20 mm 꼬치 3개를 D15, O8, Q8 구멍에 꽂아 끝까지 눌러요. D15 는 진자의 축이고 O8, Q8 는 톱을 거는 꼬치예요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 3,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/378/step-04.webp",
+   "text": "진자와 톱의 막힌 구멍에 15 mm 꼬치 2개를 바닥까지 꽂아요. 진자는 축 꼬치에 걸고, 톱은 긴 홈을 꼬치 둘에 걸어요. 축과 두 꼬치에 2 mm 고리를 3개 끼워 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "진자(추와 손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/378/part-pendulum.webp"
+    },
+    {
+     "kind": "print",
+     "label": "톱(톱니와 긴 홈 한 몸)",
+     "n": 1,
+     "icon": "steps/378/part-saw.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/378/step-05.webp",
+   "text": "연결 막대를 진자의 꼬치와 톱의 꼬치에 걸고, 두 꼬치 끝에 2 mm 고리 2개를 눌러요. 고리는 막대가 잘 돌 만큼만 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결 막대",
+     "n": 1,
+     "icon": "steps/378/part-link.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/378/step-06.webp",
+   "text": "추의 손잡이를 잡고 좌우로 흔들어 봐요. 추가 오른쪽으로 가면 톱도 오른쪽으로, 왼쪽으로 가면 왼쪽으로 가는지, 톱니가 통나무 윗면을 따라 오가는지 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
