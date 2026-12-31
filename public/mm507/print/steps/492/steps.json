@@ -1,0 +1,133 @@
+{
+ "no": 492,
+ "steps": [
+  {
+   "img": "steps/492/step-01.webp",
+   "text": "꼬치를 잘라요. 30 mm 2개, 10 mm 11개예요. 자른 끝은 사포로 다듬어요. 끈은 15 cm와 20 cm 두 줄로 잘라요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/492/step-02.webp",
+   "text": "받침틀을 뒤판에 대고 10 mm 꼬치 11개를 F8, H8, N8, P8, F12, P12, F15, G15, K15, N15, P15 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(판 + 축 기둥 둘, 멈춤 혹, 한 몸)",
+     "n": 1,
+     "icon": "steps/492/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 11,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/492/step-03.webp",
+   "text": "30 mm 꼬치 2개를 K9, K13 구멍의 기둥 속에 뒤판 뒷면까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/492/step-04.webp",
+   "text": "파란 지렛대를 눈이 왼쪽 아래로 가게 위 기둥에 끼워요. 둥근 긴 홈이 받침틀의 혹에 들어가야 해요. 마개를 눌러 끼워요. 20 cm 끈을 팔 끝 구멍에 묶고, 다른 끝에는 손가락 고리를 묶어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "지렛대(눈과 팔이 한 몸)",
+     "n": 1,
+     "icon": "steps/492/part-lever.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개",
+     "n": 1,
+     "icon": "steps/492/part-cap.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "당김 끈 20 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/492/step-05.webp",
+   "text": "지렛대 끈을 오른쪽으로 당겨 눈을 열어 둔 채, 빨간 혀를 아래 기둥에 끼우고 마개를 눌러 끼워요. 혀를 들어 끝을 그림 자리에 두고 끈을 살살 놓으면 눈이 혀끝을 감싸요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "혀(빨간 갈고리 막대)",
+     "n": 1,
+     "icon": "steps/492/part-tongue.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개",
+     "n": 1,
+     "icon": "steps/492/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/492/step-06.webp",
+   "text": "받이를 혀 바로 아래 바닥판에 놓고 뒤판에 붙여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받이(보트가 내려앉는 물통)",
+     "n": 1,
+     "icon": "steps/492/part-tray.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/492/step-07.webp",
+   "text": "15 cm 끈을 보트 구멍에 꿰어 고리로 묶어요. 혀 뒤의 틈으로 넘겨 혀의 오목한 곳에 걸어요. 보트가 받이 위에 매달려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "보트 추",
+     "n": 1,
+     "icon": "steps/492/part-boat.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "보트 고리 끈 15 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/492/step-08.webp",
+   "text": "지렛대 끈을 오른쪽으로 당겨 보세요. 눈이 빠지는 순간 혀가 어떻게 되고 보트가 어디로 가는지 살펴봐요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/492/step-09.webp",
+   "text": "다시 걸 때는 끈을 당겨 눈을 열고, 보트 고리를 혀에 걸고, 혀를 들어 올린 다음 끈을 놓아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
