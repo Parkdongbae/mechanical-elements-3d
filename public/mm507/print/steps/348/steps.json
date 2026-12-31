@@ -1,0 +1,136 @@
+{
+ "no": 348,
+ "steps": [
+  {
+   "img": "steps/348/step-01.webp",
+   "text": "꼬치를 잘라요. 20 mm 13개, 15 mm 17개예요. 자른 끝은 사포로 다듬어요. 받침판을 뒤판에 대고 15 mm 꼬치 10개를 D1, E1, Q1, R1, D5, R5, D9, E9, Q9, R9 구멍에 끝이 받침판 두꺼운 곳 앞면과 나란해질 때까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(둥근 굴대와 한 몸)",
+     "n": 1,
+     "icon": "steps/348/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/348/step-02.webp",
+   "text": "뒤판을 눕혀 놓고 해요. 원판 뒤 고리 반쪽 2개를 위와 아래에서 굴대에 끼워 맞대요. 비스듬히 파인 쪽이 앞이에요. 그 위에 홈 원판을 홈이 앞으로 오게 네 구멍을 맞춰 얹어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원판 뒤 고리 반쪽",
+     "n": 2,
+     "icon": "steps/348/part-half.webp"
+    },
+    {
+     "kind": "print",
+     "label": "홈 원판(홈 세 줄)",
+     "n": 1,
+     "icon": "steps/348/part-disk.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/348/step-03.webp",
+   "text": "홈 세 줄에 굴림쇠를 하나씩, 서로 다른 홈에 넣고 덮개를 점 표시가 앞으로 오게 덮어요. 15 mm 꼬치 4개를 네 구멍에 앞에서 밀어 덮개 앞면과 나란하게 해요. 원판이 잘 도는지 돌려 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "굴림쇠",
+     "n": 3,
+     "icon": "steps/348/part-roller.webp"
+    },
+    {
+     "kind": "print",
+     "label": "원판 덮개(틈 세 줄)",
+     "n": 1,
+     "icon": "steps/348/part-cover.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/348/step-04.webp",
+   "text": "20 mm 꼬치 1개의 뒤 끝에 2 mm 멈춤 고리를 끼우고 안내 판의 곧은 틈에 뒤에서 앞으로 넣어요. 안내 판의 다리를 뒤판에 대고 20 mm 꼬치 12개를 G11, G13, G15, H11, H13, H15, N11, N13, N15, O11, O13, O15 구멍에 뒤판 뒷면과 나란해질 때까지 꽂아요. 꼬치 끝은 판 속에 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 13,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안내 판(뒤의 다리와 한 몸)",
+     "n": 1,
+     "icon": "steps/348/part-guide.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/348/step-05.webp",
+   "text": "연결 막대의 긴 쪽 끝 구멍을 안내 판에서 나온 꼬치에 눌러 끼우고, 바늘대 단추를 꼭 끼워요. 점 하나, 둘, 셋 홈의 굴림쇠 구멍이 막대의 세 구멍 뒤에 오게 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결 막대",
+     "n": 1,
+     "icon": "steps/348/part-rod.webp"
+    },
+    {
+     "kind": "print",
+     "label": "바늘대 단추",
+     "n": 1,
+     "icon": "steps/348/part-button.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/348/step-06.webp",
+   "text": "15 mm 꼬치 3개를 막대 앞에서 세 구멍에 꼭 끼워 밀어요. 꼬치는 덮개의 틈을 지나 굴림쇠 구멍에 들어가요. 끝이 막대 앞면과 나란하면 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 3,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/348/step-07.webp",
+   "text": "원판 왼쪽과 오른쪽 테두리를 손가락으로 잡고 천천히 돌려요. 세모 표시가 한 바퀴 도는 동안 바늘대 단추가 눈금 사이를 몇 번 오르내리는지 세어 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
