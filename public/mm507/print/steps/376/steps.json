@@ -1,0 +1,104 @@
+{
+ "no": 376,
+ "steps": [
+  {
+   "img": "steps/376/step-01.webp",
+   "text": "꼬치를 잘라요. 35 mm 1개, 15 mm 12개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/376/step-02.webp",
+   "text": "받침판을 뒤판 가운데에 대고 15 mm 꼬치 6개를 E9, Q9, K3, K15, F6, P6 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(둥근 판과 굴대가 한 몸)",
+     "n": 1,
+     "icon": "steps/376/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 6,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/376/step-03.webp",
+   "text": "15 mm 꼬치 6개를 F12, P12, H4, N4, H14, N14 구멍에 끝까지 꽂아요. 꼬치 끝이 판 앞면보다 튀어나오면 사포로 갈아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 6,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/376/step-04.webp",
+   "text": "35 mm 꼬치 1개를 가운데 굴대 속으로 K9 구멍에 뒤판 뒷면까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/376/step-05.webp",
+   "text": "바퀴를 바큇살이 뒤쪽으로 가게 들고 가운데 구멍을 굴대에 끼워요. 손으로 돌려 잘 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "밟개 바퀴(테, 발판 턱, 바큇살이 한 몸)",
+     "n": 1,
+     "icon": "steps/376/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/376/step-06.webp",
+   "text": "마개를 굴대 앞의 꼬치 끝에 눌러 끼워요. 바퀴가 눌리지 않고 돌 만큼만 밀어요. 헐거우면 꼬치 끝에 종이테이프를 한 겹 감아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "마개(앞이 막힌 고리)",
+     "n": 1,
+     "icon": "steps/376/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/376/step-07.webp",
+   "text": "말을 머리가 왼쪽에 가게 앞에서 넣어, 두 발의 홈을 맨 아래 턱 두 개에 씌워요. 바퀴가 흔들리다 멈출 때까지 기다려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "말(두 발에 홈)",
+     "n": 1,
+     "icon": "steps/376/part-horse.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/376/step-08.webp",
+   "text": "말을 빼서 왼쪽으로 한 칸 올라간 턱 두 개에 씌우고, 손을 살짝 놓아요. 바퀴가 어느 쪽으로 도는지, 말이 어디에서 멈추는지 봐요. 몇 번이고 되풀이해요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
