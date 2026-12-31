@@ -1,0 +1,103 @@
+{
+ "no": 377,
+ "steps": [
+  {
+   "img": "steps/377/step-01.webp",
+   "text": "꼬치를 잘라요. 30 mm 1개, 15 mm 12개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/377/step-02.webp",
+   "text": "받침판의 굵은 굴대가 K9 구멍 앞에 오게 뒤판에 대고 15 mm 꼬치 6개를 G7, G9, G11, I13, K13, M13 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(둥근 판과 굴대가 한 몸)",
+     "n": 1,
+     "icon": "steps/377/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 6,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/377/step-03.webp",
+   "text": "15 mm 꼬치 6개를 O11, O9, O7, M5, K5, I5 구멍에 끝까지 꽂아요. 꼬치 끝이 판 앞면보다 튀어나오면 사포로 갈아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 6,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/377/step-04.webp",
+   "text": "밟개 바퀴를 큰 톱니가 앞으로 오게 굴대에 끼워요. 손으로 돌려 잘 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "밟개 바퀴(통, 디딤판, 큰 톱니가 한 몸)",
+     "n": 1,
+     "icon": "steps/377/part-drum.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/377/step-05.webp",
+   "text": "팔의 작은 굴대에 작은 톱니바퀴를 끼운 채, 팔의 네모 구멍을 굴대의 네모 끝에 끝까지 눌러 끼워요. 작은 톱니가 왼쪽 아래에 가게 하고 톱니를 맞물려요. 헐거우면 네모 끝에 종이테이프를 한 겹 감아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "작은 톱니바퀴(방아 톱니)",
+     "n": 1,
+     "icon": "steps/377/part-pinion.webp"
+    },
+    {
+     "kind": "print",
+     "label": "팔(네모 구멍과 작은 굴대가 한 몸)",
+     "n": 1,
+     "icon": "steps/377/part-arm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/377/step-06.webp",
+   "text": "사람 추의 발 홈을 3시 쪽 디딤판에 바깥에서 끼우고, 30 mm 꼬치 못 1개를 앞에서 디딤판과 추의 뒷벽까지 밀어 넣은 뒤 손을 놓아요. 통과 두 톱니가 어느 쪽으로 도는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "사람 추(발에 홈과 못 구멍)",
+     "n": 1,
+     "icon": "steps/377/part-person.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/377/step-07.webp",
+   "text": "추가 아래까지 내려가면 못을 빼고, 추를 다시 3시 쪽 디딤판에 걸어요. 사람이 계단을 한 칸씩 밟아 오르는 것과 같아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
