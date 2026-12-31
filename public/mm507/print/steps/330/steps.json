@@ -1,0 +1,159 @@
+{
+ "no": 330,
+ "steps": [
+  {
+   "img": "steps/330/step-01.webp",
+   "text": "꼬치를 잘라요. 35 mm 1개, 30 mm 10개, 25 mm 1개, 20 mm 1개, 15 mm 1개예요. 자른 끝은 사포로 다듬어요. K15 구멍에 15 mm 꼬치 1개를 뒤판 뒷면과 나란하게 꽂고 2 mm 멈춤 고리를 끼워 뒤판에 닿게 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/330/step-02.webp",
+   "text": "35 mm 꼬치 1개를 크랭크 원판의 손잡이 기둥 구멍에 끝까지 꽂아요. 원판의 가운데 구멍을 축 꼬치에 끼우고, 앞의 오목한 자리에 2 mm 멈춤 고리를 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "크랭크 원판(바퀴와 손잡이 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/330/part-crank.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/330/step-03.webp",
+   "text": "연결 막대의 큰 구멍을 손잡이 기둥에 끼워요. 네모 덩어리는 앞을 보게 해요. 마개를 끼워 막대 가까이 밀어요. 막대는 아래로 늘어져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결 막대(뒤 갈래와 크라운이 한 몸)",
+     "n": 1,
+     "icon": "steps/330/part-rod.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개(동그란 고리)",
+     "n": 1,
+     "icon": "steps/330/part-collar.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/330/step-04.webp",
+   "text": "피스톤 막대를 틀 뒤에서 끼워요(피스톤은 아래 실린더에, 늘인 쪽은 위의 안내 A 홈에). 그대로 틀을 뒤판에 대고 30 mm 꼬치 4개를 G1, G2, O1, O2 구멍에 앞에서 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "틀(실린더, 두 기둥, 안내 A가 한 몸)",
+     "n": 1,
+     "icon": "steps/330/part-frame.webp"
+    },
+    {
+     "kind": "print",
+     "label": "피스톤 막대(늘인 막대와 피스톤이 한 몸)",
+     "n": 1,
+     "icon": "steps/330/part-slider.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 4,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/330/step-05.webp",
+   "text": "30 mm 꼬치 6개를 G5, G10, G11, O5, O10, O11 구멍에도 앞에서 꽂아요. 틀 앞면과 거의 나란하면 돼요. 피스톤 막대가 위아래로 잘 움직이는지 밀어 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 6,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/330/step-06.webp",
+   "text": "앞 갈래를 대고 25 mm 꼬치 1개를 아래 구멍, 피스톤 막대의 구멍, 뒤 갈래 차례로 꽂아 뒤 갈래 뒷면까지 밀어요. 앞에 2 mm 멈춤 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 갈래(가운데에 창)",
+     "n": 1,
+     "icon": "steps/330/part-fork.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/330/step-07.webp",
+   "text": "20 mm 꼬치 1개를 앞 갈래의 위 구멍, 네모 덩어리, 뒤 갈래 차례로 꽂아 앞 갈래 앞면과 나란하게 밀어요. 이제 두 갈래가 안내 A와 그 속의 피스톤 막대를 앞뒤로 끼고 있어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/330/step-08.webp",
+   "text": "앞으로 길게 나온 손잡이 기둥의 끝을 잡고 천천히 돌려요. 연결 막대는 기울고, 늘인 막대는 두 갈래 사이에 있는 안내 A 속에서 곧게 오르내려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
