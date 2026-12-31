@@ -1,0 +1,99 @@
+{
+ "no": 422,
+ "steps": [
+  {
+   "img": "steps/422/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 25 mm 2개, 15 mm 13개로 잘라요. 자른 끝은 사포로 다듬어요. 실린더를 그린 본을 뒤판에 대고 15 mm 꼬치 12개를 A1, B1, C1, N1, O1, P1, A10, P10, A15, B15, O15, P15 구멍에 뒤판 뒷면과 나란하게 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "실린더 본(부채꼴 A 를 새긴 판)",
+     "n": 1,
+     "icon": "steps/422/part-panel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 12,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/422/step-02.webp",
+   "text": "25 mm 꼬치 2개를 H10, H5 구멍에 뒤판 뒷면과 나란하게 꽂아요. H10 는 흔들이 축 C, H5 는 크랭크 축이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/422/step-03.webp",
+   "text": "피스톤 B 를 H10 꼬치에 끼워요. 넓은 팔의 굽은 창으로 H5 꼬치가 지나가게 해요. H10 꼬치에 2 mm 고리를 1개 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피스톤 B(홈이 있는 넓은 팔과 한 몸)",
+     "n": 1,
+     "icon": "steps/422/part-piston.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/422/step-04.webp",
+   "text": "크랭크의 작은 구멍에 뒤에서 15 mm 꼬치 1개를 꼭 끼워, 앞 끝이 크랭크 앞면에서 1 mm 안쪽에 오게 해요. 이것이 크랭크 핀이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/422/step-05.webp",
+   "text": "크랭크 핀을 넓은 팔의 곧은 홈에 넣으면서 크랭크를 H5 꼬치에 끼워요. 앞면 가운데 오목한 곳에 2 mm 고리를 1개 눌러 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크",
+     "n": 1,
+     "icon": "steps/422/part-crank.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/422/step-06.webp",
+   "text": "크랭크의 양 끝을 손끝으로 잡고 천천히 돌려요. B 가 왼쪽, 오른쪽으로 흔들리는지, 핀이 홈 속을 오르내리는지 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
