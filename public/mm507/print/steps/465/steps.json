@@ -1,0 +1,117 @@
+{
+ "no": 465,
+ "steps": [
+  {
+   "img": "steps/465/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 25 mm 2개, 20 mm 4개, 10 mm 10개로 잘라요. 자른 끝은 사포로 다듬어요. 본을 뒤판에 대고 10 mm 꼬치 10개를 A2, A8, A15, F15, P15, U2, U8, U15, F1, P1 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "본(펌프 통, 관, 눈금을 새긴 판, 축 기둥 둘과 멈춤 기둥 하나가 한 몸)",
+     "n": 1,
+     "icon": "steps/465/part-panel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 10,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/465/step-02.webp",
+   "text": "25 mm 꼬치 2개를 K12(위), K6(아래) 구멍의 둥근 기둥 속에 뒤판 뒷면까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/465/step-03.webp",
+   "text": "짝 막대를 K6 기둥에 끼우고, 긴 막대를 K12 기둥에 끼워요. 긴 막대 위쪽의 둥근 홈에는 작은 멈춤 기둥이 들어가요. 두 기둥 끝에 마개를 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "짝 막대(피스톤을 곧게 세워 주는 아래 막대)",
+     "n": 1,
+     "icon": "steps/465/part-link.webp"
+    },
+    {
+     "kind": "print",
+     "label": "긴 막대(공 끼우는 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/465/part-beam.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개",
+     "n": 2,
+     "icon": "steps/465/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/465/step-04.webp",
+   "text": "긴 막대와 짝 막대의 작은 구멍 4곳에 20 mm 꼬치 4개를 바닥까지 꽂아요. 이것이 네 핀이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 4,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/465/step-05.webp",
+   "text": "피스톤의 두 구멍을 한쪽의 위 핀과 아래 핀에 함께 끼우고, 핀마다 2 mm 고리를 1개씩 눌러요. 반대쪽 피스톤도 똑같이 해요. 고리는 잘 돌 만큼만 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피스톤(막대와 머리가 한 몸, 왼쪽 오른쪽 같은 것)",
+     "n": 2,
+     "icon": "steps/465/part-piston.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 4,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/465/step-06.webp",
+   "text": "공 추를 긴 막대의 두 끝 기둥에 하나씩 끼워요. 공 옆의 화살표를 손끝으로 번갈아 눌러 시소처럼 흔들어요. 한 피스톤이 올라갈 때 다른 피스톤은 내려가는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "공 추(뺐다 끼웠다 해요)",
+     "n": 2,
+     "icon": "steps/465/part-ball.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/465/step-07.webp",
+   "text": "막대를 여러 자리에서 멈추고, 두 피스톤 뾰족한 끝이 가리키는 눈금 수를 읽어 더해 보세요. 공을 빼고 같은 세기로 톡 밀어, 공을 끼웠을 때와 움직이는 느낌을 견주어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
