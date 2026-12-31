@@ -1,0 +1,186 @@
+{
+ "no": 336,
+ "steps": [
+  {
+   "img": "steps/336/step-01.webp",
+   "text": "꼬치를 잘라요. 35 mm 13개, 25 mm 3개, 20 mm 2개, 15 mm 3개예요. 자른 끝은 사포로 다듬어요. 뒤판 E5 구멍에 20 mm 꼬치를 뒤로 1.4 mm 나오게, N14 구멍에 20 mm 꼬치를 뒷면과 나란하게 꽂고 2 mm 멈춤 고리를 1개씩 밀어 넣어요. L7 구멍에는 15 mm 꼬치를 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/336/step-02.webp",
+   "text": "책상에서 핀을 심어요. 15 mm 꼬치를 레버의 좁은 구멍 둘에 뒷면과 나란하게 꽂아요. 25 mm 꼬치는 세로 막대의 좁은 구멍에 뒤로 7 mm, 평행 막대의 좁은 구멍에 뒤로 10 mm 나오게 꽂고, 25 mm 꼬치 1개는 손잡이 기둥에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "측면 레버(손잡이 기둥과 축 통이 한 몸)",
+     "n": 1,
+     "icon": "steps/336/part-lever.webp"
+    },
+    {
+     "kind": "print",
+     "label": "세로 막대(위 구멍이 좁은 것)",
+     "n": 1,
+     "icon": "steps/336/part-vrod.webp"
+    },
+    {
+     "kind": "print",
+     "label": "평행 막대(짧은 막대)",
+     "n": 1,
+     "icon": "steps/336/part-pbar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 3,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/336/step-03.webp",
+   "text": "레버를 E5 꼬치에 끼우고 앞에 2 mm 멈춤 고리를 끼워요. 레버의 두 핀에도 2 mm 멈춤 고리를 1개씩 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/336/step-04.webp",
+   "text": "흔들 축 팔을 둥근 통이 앞으로 오게 N14 꼬치에 끼우고 앞에 2 mm 멈춤 고리를 끼워요. 세로 막대 핀의 뒤쪽에 2 mm 멈춤 고리 1개를 끼워 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "흔들 축 팔(둥근 흔들 축 통이 한 몸)",
+     "n": 1,
+     "icon": "steps/336/part-arm.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/336/step-05.webp",
+   "text": "세로 막대의 뒤로 나온 핀을 팔 끝 구멍에 넣고, 아래 구멍은 레버 가운데 핀에 끼워요. 측면 막대의 아래 구멍은 레버 끝 핀에 끼우고, 두 핀에 2 mm 멈춤 고리를 1개씩 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "측면 막대(두 구멍이 넓은 긴 막대)",
+     "n": 1,
+     "icon": "steps/336/part-srod.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/336/step-06.webp",
+   "text": "세로 막대의 핀과 평행 막대의 뒤로 나온 핀에 2 mm 멈춤 고리를 1개씩 끼워요. 평행 막대의 뒤 핀을 측면 막대 위 구멍에, 넓은 구멍을 세로 막대 핀에 끼우고, 그 핀 앞에 2 mm 멈춤 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/336/step-07.webp",
+   "text": "평행 막대 핀의 앞쪽에 2 mm 멈춤 고리, 십자머리, 2 mm 멈춤 고리를 차례로 끼워요. 피스톤이 아래로 늘어져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "십자머리(피스톤 막대와 피스톤이 한 몸)",
+     "n": 1,
+     "icon": "steps/336/part-head.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/336/step-08.webp",
+   "text": "안내틀의 실린더 속에 피스톤이 오게 대고 35 mm 꼬치 13개를 L8, M8, K8, K9, Q3, Q5, S3, S6, T1, T4, Q12, Q13, S13 구멍에 앞에서 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "안내틀(실린더와 곧은 자, 받침 다리가 한 몸)",
+     "n": 1,
+     "icon": "steps/336/part-guide.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 13,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/336/step-09.webp",
+   "text": "왼쪽 손잡이 기둥을 앞쪽 끝에서 잡고 천천히 올렸다 내렸다 해요. 십자머리가 오른쪽 긴 벽(곧은 자)과 같은 틈을 지키며 곧게 오르내려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
