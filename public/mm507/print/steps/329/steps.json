@@ -1,0 +1,214 @@
+{
+ "no": 329,
+ "steps": [
+  {
+   "img": "steps/329/step-01.webp",
+   "text": "뒤판을 세워요. K11 구멍에 15 mm 꼬치를 뒤 끝이 뒤판 뒷면과 나란하게 꽂고 고리를 끼워요. 판 C 를 끼우고 가운데에 고리를 눌러 넣은 다음, 굴대가 왼쪽 끝(9시)에 오게 돌려 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "판 C(35이 톱니바퀴 + 굴대·덮개 기둥 한 몸)",
+     "n": 1,
+     "icon": "steps/329/part-carrier.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-02.webp",
+   "text": "R11 구멍에 20 mm 꼬치를 뒤판 뒤로 2 mm 나오게 꽂아요. 손잡이 기둥이 왼쪽을 보게 손잡이 톱니바퀴를 판 C 와 맞물려 뒤판까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "손잡이 톱니바퀴(35이 + 원판·손잡이 기둥 한 몸)",
+     "n": 1,
+     "icon": "steps/329/part-drive.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-03.webp",
+   "text": "H15, N15, G15, O15, H7, N7 구멍에 20 mm 꼬치를 뒤판 뒤로 2 mm 나오게 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 6,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-04.webp",
+   "text": "G6, O6, F6, P6, G4, O4 구멍에도 20 mm 꼬치를 같은 방법으로 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 6,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-05.webp",
+   "text": "고리 D 의 구멍 열두 개를 꼬치에 맞춰 뒤 기둥이 뒤판에 닿을 때까지 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "안쪽 톱니 고리 D(40이, 날개 판 한 몸)",
+     "n": 1,
+     "icon": "steps/329/part-ring.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-06.webp",
+   "text": "톱니바퀴 B 를 판 C 의 굴대에 끼워 고리 D 의 이에 물려요. 작은 핀 하나는 B 의 오른쪽(3시)에 오게 해요. 돌아가는 덮개를 둥근 테가 앞으로 오게 씌워 판 C 의 기둥 핀에 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "톱니바퀴 B(20이, 작은 핀 둘)",
+     "n": 1,
+     "icon": "steps/329/part-gear-b.webp"
+    },
+    {
+     "kind": "print",
+     "label": "돌아가는 덮개(살창 원판)",
+     "n": 1,
+     "icon": "steps/329/part-lid.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-07.webp",
+   "text": "H15, N15, G15, O15, H7, N7 꼬치의 둥근 홈 속에 4 mm 고리를 끝까지 눌러 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 6,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-08.webp",
+   "text": "G6, O6, F6, P6, G4, O4 꼬치의 홈에도 4 mm 고리를 눌러 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 6,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-09.webp",
+   "text": "H15, N15, G15, O15, H7, N7 꼬치에 2 mm 고리를 하나씩 더 눌러 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 6,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-10.webp",
+   "text": "G6, O6, F6, P6, G4, O4 꼬치에도 2 mm 고리를 하나씩 더 눌러 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 6,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-11.webp",
+   "text": "손목 팔을 작은 핀 둘에 눌러 끼우고 굴대 끝에 고리를 눌러 끼워요. 손목 핀이 고리 한가운데에 왔는지 꼭 확인해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손목 팔(손목 핀 한 몸)",
+     "n": 1,
+     "icon": "steps/329/part-wrist-arm.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-12.webp",
+   "text": "피스톤 막대의 둥근 구멍을 손목 핀에 걸고 핀 끝에 고리를 눌러 끼워요. 막대가 저절로 아래로 늘어져요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "피스톤 막대 A(피스톤 한 몸)",
+     "n": 1,
+     "icon": "steps/329/part-rod.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/329/step-13.webp",
+   "text": "손잡이 기둥을 잡고 천천히 돌려요. 손목 핀과 피스톤이 곧게만 오르내리는지 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
