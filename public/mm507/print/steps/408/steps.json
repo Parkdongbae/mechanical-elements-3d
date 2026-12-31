@@ -1,0 +1,70 @@
+{
+ "no": 408,
+ "steps": [
+  {
+   "img": "steps/408/step-01.webp",
+   "text": "눕힌 뒤판에서 써요. 지름 5 mm 대나무 꼬치를 25 mm 2개, 15 mm 8개로 잘라 끝을 사포로 다듬고, 뒤판은 바닥판에서 빼서 구멍 면이 위를 보게 책상에 눕혀요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/408/step-02.webp",
+   "text": "받침판을 금이 위로, 금이 좁아지는 쪽이 왼쪽으로 가게 올려 구멍을 맞춰요. 25 mm 꼬치 2개를 K4, K12 구멍에, 15 mm 꼬치 8개를 B3, F3, B13, F13, R1, U1, R14, U14 구멍에 끝까지 눌러 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(먼 점을 향한 금 다섯 줄을 새기고 핀 기둥 둘이 선 판)",
+     "n": 1,
+     "icon": "steps/408/part-plate.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 8,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/408/step-03.webp",
+   "text": "틀을 손잡이가 위로, 날이 오른쪽으로 가게 들고 두 홈을 K4 와 K12 의 핀 기둥에 끼워 받침판 위에 얹어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "틀(두 다리와 날과 손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/408/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/408/step-04.webp",
+   "text": "넓은 고리 2개를 K4 와 K12 꼬치 끝에 눌러요. 틀이 뻑뻑하지 않게 틀 위에 살짝 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "넓은 고리(틀이 들리지 않게)",
+     "n": 2,
+     "icon": "steps/408/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/408/step-05.webp",
+   "text": "손잡이를 잡고 먼 쪽과 가까운 쪽으로 밀어요. 날의 먼 쪽 가장자리가 새긴 금 다섯 줄에 차례로 딱 겹치는지 살펴봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
