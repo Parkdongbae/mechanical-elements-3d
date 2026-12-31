@@ -1,0 +1,167 @@
+{
+ "no": 365,
+ "steps": [
+  {
+   "img": "steps/365/step-01.webp",
+   "text": "꼬치를 잘라요. 55 mm 12개, 25 mm 9개, 20 mm 2개예요. 자른 끝은 사포로 다듬어요. 둥근 고무줄 2개는 두 바퀴 테의 홈에 감아요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/365/step-02.webp",
+   "text": "뒤판을 눕혀 놓고 고정틀을 대요. 고정틀 왼쪽 아래의 작은 걸이에 당김 고무줄의 한쪽을 걸어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "고정틀(뒤판, 아래 바퀴 굴대, 안내 기둥, 팔 핀이 한 몸)",
+     "n": 1,
+     "icon": "steps/365/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/365/step-03.webp",
+   "text": "아래 바퀴를 손잡이가 아래로 가게 굴대에 끼우고, 20 mm 꼬치 1개를 굴대 속에 넣은 뒤 마개를 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아래 바퀴(손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/365/part-wheel-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개(앞이 막힌 고리)",
+     "n": 1,
+     "icon": "steps/365/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/365/step-04.webp",
+   "text": "막대의 턱이 없는 끝(가는 돌기)에 막대 끝 턱을 눌러 끼워요. 막대를 앞에서 두 안내 홈에 넣어 아래 바퀴 위에 얹어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대(나선 홈 두 줄, 한쪽 끝에 턱)",
+     "n": 1,
+     "icon": "steps/365/part-rod.webp"
+    },
+    {
+     "kind": "print",
+     "label": "막대 끝 턱(눌러 끼우는 것)",
+     "n": 1,
+     "icon": "steps/365/part-rod-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/365/step-05.webp",
+   "text": "안내 앞판 2개를 대고 55 mm 꼬치 12개를 G1, G2, G3, G4, G5, G6, O1, O2, O3, O4, O5, O6 구멍에 끝까지 꽂아요. 이 꼬치가 고정틀도 뒤판에 붙잡아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "안내 앞판",
+     "n": 2,
+     "icon": "steps/365/part-guide.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "55 mm 꼬치",
+     "n": 12,
+     "len": 55,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/365/step-06.webp",
+   "text": "누름 팔의 왼쪽 구멍을 팔 핀에 끼우고 누름쇠 2개를 팔 앞에 대요. 25 mm 꼬치 8개를 F10, F15, G10, G15, O10, O15, P10, P15 구멍에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "누름 팔(위 바퀴 굴대, 고무줄 걸이가 한 몸)",
+     "n": 1,
+     "icon": "steps/365/part-arm.webp"
+    },
+    {
+     "kind": "print",
+     "label": "팔 누름쇠",
+     "n": 2,
+     "icon": "steps/365/part-keeper.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 8,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/365/step-07.webp",
+   "text": "25 mm 꼬치 1개를 팔 핀 속의 C12 구멍에 꽂고 마개를 끼워요. 당김 고무줄의 다른 쪽을 팔의 걸이에 걸어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개(앞이 막힌 고리)",
+     "n": 1,
+     "icon": "steps/365/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/365/step-08.webp",
+   "text": "위 바퀴를 눈금 홈이 앞으로 오게 팔의 굴대에 끼우고, 20 mm 꼬치 1개를 넣은 뒤 마개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 바퀴(앞면에 눈금 홈)",
+     "n": 1,
+     "icon": "steps/365/part-wheel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개(앞이 막힌 고리)",
+     "n": 1,
+     "icon": "steps/365/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/365/step-09.webp",
+   "text": "뒤판을 세우고 막대의 두 홈을 색 펜으로 칠해요. 손잡이를 아래쪽에서 좌우로 천천히 돌리면서 막대가 어떻게 움직이는지 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
