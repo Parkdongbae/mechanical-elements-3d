@@ -1,0 +1,109 @@
+{
+ "no": 353,
+ "steps": [
+  {
+   "img": "steps/353/step-01.webp",
+   "text": "꼬치를 잘라요. 25 mm 5개, 15 mm 5개예요. 자른 끝은 사포로 매끈하게 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/353/step-02.webp",
+   "text": "받침틀을 뒤판에 대요. 밑은 바닥판에 닿아요. 모루의 A2, A3, C3 구멍에는 25 mm 꼬치 3개를, 얇은 판의 E2, I2, Q2, S6, O10 구멍에는 15 mm 꼬치 5개를 뒤판 뒷면까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(모루, 굴대 두 개가 한 몸)",
+     "n": 1,
+     "icon": "steps/353/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 3,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 5,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/353/step-03.webp",
+   "text": "25 mm 꼬치 2개를 받침틀의 굴대 속 구멍을 지나 I6 구멍과 O6 구멍에 뒤판 뒷면까지 꽂아요. 굴대 앞으로 끝이 조금 남아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/353/step-04.webp",
+   "text": "해머를 왼쪽 굴대에 끼워요. 머리가 모루 위에 얹혀야 해요. 굴대 끝 꼬치에 마개를 끼워요. 해머가 가볍게 까딱여야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "해머(자루, 누름쇠, 머리가 한 몸)",
+     "n": 1,
+     "icon": "steps/353/part-hammer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개(굴대 끝 납작 고리)",
+     "n": 1,
+     "icon": "steps/353/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/353/step-05.webp",
+   "text": "돌기 바퀴를 육각 돌기가 앞으로 오게 오른쪽 굴대에 끼워요. 시계 반대 방향으로 돌릴 때 돌기의 긴 비탈이 먼저 누름쇠에 닿아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "돌기 바퀴(돌기 넷, 육각 돌기)",
+     "n": 1,
+     "icon": "steps/353/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/353/step-06.webp",
+   "text": "손잡이 크랭크를 바퀴의 육각 돌기에 꼭 끼워요. 그다음 꼬치 끝에 마개를 끼워 크랭크와 바퀴가 빠지지 않게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 크랭크(손잡이 기둥과 한 몸)",
+     "n": 1,
+     "icon": "steps/353/part-crank.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개(굴대 끝 납작 고리)",
+     "n": 1,
+     "icon": "steps/353/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/353/step-07.webp",
+   "text": "손잡이를 잡고 시계 반대 방향으로만 천천히 돌려요. 해머가 올라갔다가 떨어져 모루를 탁 쳐요. 한 바퀴에 네 번이에요. 반대로 돌리면 돌기가 누름쇠에 걸려 안 돌아가요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
