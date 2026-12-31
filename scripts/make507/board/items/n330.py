@@ -1,5 +1,6 @@
 # 330 연장 피스톤 막대 안내 — 출력만으로 만들기
-# 피스톤 막대를 연결 막대의 핀 위로 길게 늘여 그 끝을 안내 A 속에 넣는다. 아래 피스톤(실린더)과 위 안내 A, 두 곳이 막대를 곧게 잡는다.
+# 피스톤 막대를 연결 막대의 핀 위로 길게 늘여 그 끝을 떨어진 안내 A 에 넣는다. 아래 피스톤(실린더)과 위 안내 A, 두 곳이 막대를 곧게 잡는다.
+# 틀 앞은 좁은 세로 창이 난 판 한 장이 덮는다(갈래는 그 앞과 뒤를 지나므로 걸려 끼일 모서리가 없다).
 # 늘인 막대가 올라온 자리에는 연결 막대가 지나가야 하므로, 연결 막대 아래쪽은 뒤 갈래와 앞 갈래 둘로 벌어져 막대를 사이에 낀다.
 # 원본(src/mm507/models/m330.ts, kit/k330.ts, docs/mm507-sheets/330.md)과 다르게 한 것은 GUIDE.simplify.
 # 좌표(mm): 뒤판 앞면이 z = 0, 앞이 +z, 위가 +y. 크랭크 각은 반시계가 +, 0도는 크랭크 핀이 오른쪽, 270도는 아래.
@@ -28,46 +29,49 @@ DEG = math.pi / 180
 # ═════════════════ 자리 ═════════════════
 H_C = "K15"                                            # 크랭크 축
 H_FR_A = ["G1", "G2", "O1", "O2"]                      # 틀 아래쪽 꼬치(양쪽 기둥의 아래)
-H_FR_B = ["G5", "G10", "G11", "O5", "O10", "O11"]        # 틀 위쪽 꼬치
+H_FR_B = ["G5", "G8", "G9", "O5", "O8", "O9"]          # 틀 위쪽 꼬치
 H_FR = H_FR_A + H_FR_B
 CC = K.hole(H_C)
 R = 18.0                                               # 크랭크 반지름(손잡이가 핀에 서므로 18 이상)
-L = 102.0                                               # 연결 막대의 두 핀 사이
+L = 110.0                                               # 연결 막대의 두 핀 사이
 RD = 26.0                                              # 크랭크 원판 반지름
 
 # 미끄럼 막대(가운데 핀이 원점)
 ROD_W = 10.0                                           # 피스톤 막대 폭(처음부터 끝까지 같음. 튀어나온 턱이 없어야 손가락이 안 낌)
-E_UP = 28.0                                            # 핀에서 늘인 막대 위 끝까지
+E_UP = 40.0                                            # 핀에서 늘인 막대 위 끝까지
 PW, PH = 24.0, 7.0                                     # 피스톤 폭, 높이
-DP = 22.5                                              # 핀에서 피스톤 윗면까지
+DP = 14.5                                              # 핀에서 피스톤 윗면까지
 
 # 연결 막대(아래 핀이 원점, 위 핀이 (0, L))
-W_R = 14.0                                             # 뒤 갈래 폭
+W_R = 24.0                                             # 뒤 갈래 폭: 뒤에서 늘인 막대가 갈래 밖으로 안 나올 만큼 넓게(벌어진 틈이 안 생김)
+W_CR = 14.0                                            # 크라운 폭(위쪽 폭)
+WIDE_Y0 = 32.0                                         # 뒤 갈래가 넓어지는 높이
+WIDE_Y = 55.0                                          # 뒤 갈래를 넓게 두는 높이
 W_F = 18.0                                             # 앞 갈래 폭(창 양옆에 줄기가 남게)
 EYE_R = 7.5                                            # 크랭크 핀 눈의 반지름
 H_D, H_D2 = 10.0, 9.6                                  # 손잡이 기둥(크랭크 핀) 지름: 마개가 물리는 아래, 그 위
 H_TURN, H_FIT = H_D + 0.4, H_D + 0.15                  # 연결 막대가 도는 구멍, 마개가 꼭 끼는 구멍
 COL_OD = 14.4                                          # 마개 바깥 지름
-F_IN, F_TOP = 84.0, 94.0                               # 크라운(갈래를 잇는 덩어리)의 아래, 위
+F_IN, F_TOP = 92.0, 102.0                               # 크라운(갈래를 잇는 덩어리)의 아래, 위
 Y_CR = (F_IN + F_TOP) / 2                              # 크라운 꼬치 높이
-WIN_HW, WIN_Y0, WIN_Y1 = 6.9, 8.0, 78.0               # 앞 갈래의 창
+WIN_HW, WIN_Y0, WIN_Y1 = 6.9, 8.0, 86.0               # 앞 갈래의 창
 
-# 틀
+# 틀: 앞판 한 장(좁은 세로 창) + 그 뒤의 실린더 벽, 안내 A 벽, 두 기둥
 GAP = 0.25                                             # 피스톤, 안내 A 의 한쪽 틈
 BORE_HW = PW / 2 + GAP
 CH_HALF = ROD_W / 2 + GAP
-CYL_Y0, CYL_Y1 = 10.05, 54.5                            # 실린더 속 아래, 벽 윗끝
-GA_Y0, GA_Y1 = 98.0, 108.0                            # 안내 A
-GA_HW = 8.5
-BAR_X0, BAR_X1 = 3.4, 5.6                               # 앞 창살(좌우 대칭): 실린더 앞과 안내 A 앞을 덮고, 가운데 틈으로 핀이 지남
+CYL_Y0, CYL_Y1 = 10.05, 54.5                           # 실린더 속 아래, 벽 윗끝
+CYL_WALL, GA_HW = 10.0, 8.5
+CYL_SLOPE = 0.45                                       # 실린더 벽 윗면의 기울기(약 24도)                            # 실린더 벽 두께, 안내 A 벽 바깥 반폭
+PT = 111.0                                             # 앞판과 기둥의 위 끝(크랭크 핀 기둥, 마개, 원판은 그 위)
+GA_Y0, GA_Y1 = 62.0, PT                                # 안내 A 벽(실린더와 떨어진 위쪽)
 SLOT_Y1 = GA_Y1 - 2.5                                  # 안내 홈의 위 끝(위는 막힘)
-TIE_Y0, TIE_Y1 = 31.0, 33.2                            # 창살을 벽에 묶는 가로살(부러지지 않게)
-PED_Y1 = 30.0                                          # 실린더 뒤 받침의 위 끝
-COL_X0, COL_X1 = 34.0, 46.0                            # 오른쪽 기둥
-ARM_Y0, ARM_X1 = 86.0, 11.0                             # 팔 뿌리의 아래 끝, 비스듬한 보강이 시작하는 곳
-FR_X0 = -46.0
-POST_X1 = -34.0                                        # 왼쪽 기둥의 안쪽 면
-POST_Y1 = 126.0                                        # 두 기둥의 위 끝
+SLOT_C = 3.4                                           # 가운데 창의 반폭(가운데 핀 꼬치가 지남)
+SIDE = (5.6, 12.25)                                    # 옆 창(안쪽, 바깥쪽 |x|)
+TIES = (28.0, 50.0, 72.0, 92.0)                        # 옆 창을 끊는 가로살의 가운데 높이
+TIE_H = 2.2
+FR_X0, FR_X1 = -46.0, 46.0
+POST_X1, COL_X0 = -34.0, 34.0                          # 두 기둥의 안쪽 면
 
 # ═════════════════ 앞뒤(뒤판 앞면이 0) ═════════════════
 Z_D0, Z_D1 = 2.1, 9.0                                  # 크랭크 원판
@@ -128,47 +132,44 @@ def peg_holes():
     return unary_union([K.fit_hole(*c) for c in pegs_xy()])
 
 
-def cyl_plan():
-    """실린더(위가 열린 U 꼴)와 기둥 아래"""
-    return box(FR_X0, K.BASE_TOP, COL_X1, CYL_Y1 + 3.0).difference(box(-BORE_HW, CYL_Y0, BORE_HW, CYL_Y1 + 4.0))
-
-
-def column_plan():
-    return box(COL_X0, K.BASE_TOP, COL_X1, POST_Y1)
-
-
-def post_plan():
-    """왼쪽 기둥(틀이 안 젖혀지게 뒤판에 넓게 붙음)"""
-    return box(FR_X0, K.BASE_TOP, POST_X1, POST_Y1)
-
-
-def guide_plan():
-    """안내 A(실린더 뚜껑에서 위로 긴 홈)와 오른쪽 기둥으로 가는 팔(앞에서 본 모양)"""
-    lid = box(-BORE_HW - 0.5, CYL_Y1, BORE_HW + 0.5, CYL_Y1 + 3.0)
-    arm = Polygon([(0.0, GA_Y0), (ARM_X1, GA_Y0), (COL_X0, ARM_Y0), (COL_X0 + 1, ARM_Y0), (COL_X0 + 1, GA_Y1), (0.0, GA_Y1)])
-    return unary_union([lid, box(-GA_HW, CYL_Y1, GA_HW, GA_Y1), arm])
+def slots():
+    """앞판의 창(사각형 목록). 모두 폭이 가는 손가락보다 좁음"""
+    out = [box(-SLOT_C, CYL_Y0, SLOT_C, SLOT_Y1)]
+    for (a, b), y0, y1 in ((SIDE, CYL_Y0, 106.0),):
+        cuts = [y0, *(v for t in TIES if y0 < t < y1 for v in (t - TIE_H / 2, t + TIE_H / 2)), y1]
+        for lo, hi in zip(cuts[::2], cuts[1::2]):
+            win = box(a, lo, b, hi)
+            # 안내 A 벽이 얹히는 자리는 앞판을 남김(벽이 창 위에 뜨지 않게)
+            win = win.difference(box(0.0, GA_Y0, GA_HW, PT))
+            out += [w for q in getattr(win, "geoms", [win]) if q.area > 1.0 for w in (q, affinity.scale(q, -1.0, 1.0, origin=(0, 0)))]
+    return out
 
 
 def front_plan():
-    return unary_union([cyl_plan(), column_plan(), post_plan(), guide_plan()])
+    """틀의 앞판(앞에서 본 모양)"""
+    return box(FR_X0, K.BASE_TOP, FR_X1, PT).difference(unary_union(slots()))
+
+
+def cyl_plan():
+    """앞판 뒤의 실린더 벽(두 옆벽과 바닥)"""
+    right = Polygon([(BORE_HW, K.BASE_TOP), (BORE_HW + CYL_WALL, K.BASE_TOP), (BORE_HW + CYL_WALL, CYL_Y1 - CYL_WALL * CYL_SLOPE), (BORE_HW, CYL_Y1)])   # 윗면은 바깥으로 비탈: 갈래 옆에서 손가락이 밀려 나옴
+    return unary_union([right, affinity.scale(right, -1.0, 1.0, origin=(0, 0)),
+                        box(-BORE_HW - CYL_WALL, K.BASE_TOP, BORE_HW + CYL_WALL, CYL_Y0)])
+
+
+def guide_plan():
+    """앞판 뒤의 안내 A 벽(두 옆벽과 위를 막은 곳)"""
+    return unary_union([box(-GA_HW, GA_Y0, -CH_HALF, PT), box(CH_HALF, GA_Y0, GA_HW, PT), box(-GA_HW, SLOT_Y1, GA_HW, PT)])
 
 
 def ped_plan():
-    """틀 뒤의 받침(뒤판에 닿는 곳): 연결 막대가 지나는 곳은 비움"""
-    g = unary_union([box(FR_X0, K.BASE_TOP, -BORE_HW, PED_Y1), box(BORE_HW, K.BASE_TOP, COL_X1, PED_Y1),
-                     box(FR_X0, K.BASE_TOP, COL_X1, CYL_Y0), column_plan(), post_plan()])
-    return g
-
-
-def bars_plan():
-    """실린더 앞의 창살: 손가락이 피스톤 밑으로 못 들어가고, 창살 사이로 피스톤이 보임. 가운데 틈은 핀이 지나는 길"""
-    return unary_union([box(BAR_X0, CYL_Y0 - 0.5, BAR_X1, CYL_Y1 + 0.5), box(-BAR_X1, CYL_Y0 - 0.5, -BAR_X0, CYL_Y1 + 0.5),
-                        box(BAR_X1 - 0.1, TIE_Y0, BORE_HW + 0.5, TIE_Y1), box(-BORE_HW - 0.5, TIE_Y0, -BAR_X1 + 0.1, TIE_Y1)])
+    """틀 뒤의 받침(뒤판에 닿는 곳): 두 기둥과 바닥 띠. 연결 막대가 지나는 가운데는 비움"""
+    return unary_union([box(FR_X0, K.BASE_TOP, POST_X1, PT), box(COL_X0, K.BASE_TOP, FR_X1, PT), box(FR_X0, K.BASE_TOP, FR_X1, CYL_Y0)])
 
 
 def openings():
-    """앞에서 손가락이 막대 쪽으로 들어갈 수 있는 빈 곳(창살 사이, 안내 홈의 앞 틈)마다 가장 굵은 손가락의 지름"""
-    g = unary_union([box(-BORE_HW, CYL_Y0, BORE_HW, CYL_Y1).difference(bars_plan()), box(-BAR_X0, CYL_Y1, BAR_X0, SLOT_Y1)])
+    """앞판의 창마다 들어갈 수 있는 가장 굵은 손가락의 지름"""
+    g = unary_union(slots())
     out = []
     for q in getattr(g, "geoms", [g]):
         lo, hi = 0.0, 40.0
@@ -186,17 +187,18 @@ def slider_plan():
 
 def back_plan():
     """연결 막대 뒤 갈래: 아래 핀에서 크랭크 핀까지"""
-    g = unary_union([K.stadium((0, 0), (0, L), W_R), circ(W_R / 2), circ(EYE_R, (0, L))])
+    wide = unary_union([circ(W_CR / 2, (0.0, WIDE_Y0 - 14.0)), circ(W_R / 2, (0.0, WIDE_Y0)), circ(W_R / 2, (0.0, WIDE_Y)), circ(W_CR / 2, (0.0, WIDE_Y + 20.0))]).convex_hull     # 늘인 막대 끝이 오가는 높이만 넓게(아래는 좁게: 실린더 벽 모서리와 안 만남)
+    g = unary_union([K.stadium((0, 0), (0, L), W_CR), wide, circ(EYE_R, (0, L))])
     return g.difference(unary_union([K.turn_hole(0, 0), circ(H_TURN / 2, (0, L), 128), K.fit_hole(0, Y_CR)]))
 
 
 def crown_plan():
-    return box(-W_R / 2, F_IN, W_R / 2, F_TOP).difference(K.fit_hole(0, Y_CR))
+    return box(-W_CR / 2, F_IN, W_CR / 2, F_TOP).difference(K.fit_hole(0, Y_CR))
 
 
 def fork_plan():
     """앞 갈래: 가운데에 창을 내어 늘인 막대가 보이게"""
-    g = unary_union([K.stadium((0, 0), (0, F_TOP - W_F / 2), W_F), circ(W_F / 2), box(-W_R / 2, F_IN, W_R / 2, F_TOP)])
+    g = unary_union([K.stadium((0, 0), (0, F_TOP - W_F / 2), W_F), circ(W_F / 2), box(-W_CR / 2, F_IN, W_CR / 2, F_TOP)])
     win = rounded(-WIN_HW, WIN_Y0, WIN_HW, WIN_Y1, 2.0)
     return g.difference(unary_union([K.turn_hole(0, 0), K.fit_hole(0, Y_CR), win]))
 
@@ -211,9 +213,7 @@ def disk_recess():
 # ═════════════════ 입체(조립 좌표, 축이나 핀이 원점) ═════════════════
 @lru_cache(None)
 def frame_asm():
-    m = K.prism(front_plan(), Z_F0, Z_F1) + K.prism(ped_plan(), 0.0, Z_F0 + 0.01) + K.prism(bars_plan(), Z_CHN, Z_F1)
-    m -= K.prism(box(-CH_HALF, CYL_Y1 - 1, CH_HALF, SLOT_Y1), Z_F0 - 0.5, Z_CHN)   # 뒤가 열린 안내 홈
-    m -= K.prism(box(-BAR_X0, CYL_Y1 - 1, BAR_X0, SLOT_Y1), Z_CHN - 0.5, Z_F1 + 1)  # 홈 앞의 좁은 틈(핀이 지나고 막대가 보임)
+    m = K.prism(front_plan(), Z_CHN, Z_F1) + K.prism(unary_union([cyl_plan(), guide_plan()]), Z_F0, Z_CHN + 0.01) + K.prism(ped_plan(), 0.0, Z_CHN + 0.01)
     return m - K.prism(peg_holes(), -1.0, Z_F1 + 1.0)
 
 
@@ -293,7 +293,7 @@ def flat_make(m):
 
 
 PARTS = [
-    dict(file="330-frame.stl", label="틀(실린더, 두 기둥, 안내 A가 한 몸)", count=1, make=lambda: flat_make(frame_asm().rotate((180, 0, 0))), pose="넓은 앞면을 바닥에 놓고 뒤의 받침이 위로 서게 뽑아요(서포트 없이)"),
+    dict(file="330-frame.stl", label="틀(앞판, 실린더, 안내 A, 두 기둥이 한 몸)", count=1, make=lambda: flat_make(frame_asm().rotate((180, 0, 0))), pose="넓은 앞면을 바닥에 놓고 뒤의 벽과 기둥이 위로 서게 뽑아요(서포트 없이)"),
     dict(file="330-slider.stl", label="피스톤 막대(늘인 막대와 피스톤이 한 몸)", count=1, make=lambda: flat_make(slider_local()), pose="평평한 뒷면을 바닥에 놓고 뽑아요(서포트 없이)"),
     dict(file="330-rod.stl", label="연결 막대(뒤 갈래와 크라운이 한 몸)", count=1, make=lambda: flat_make(rod_local()), pose="평평한 뒷면을 바닥에 놓고 네모 덩어리가 위로 서게 뽑아요(서포트 없이)"),
     dict(file="330-fork.stl", label="앞 갈래(가운데에 창)", count=1, make=lambda: flat_make(fork_local()), pose="눕혀서 뽑아요(서포트 없이)"),
@@ -321,36 +321,36 @@ def _cut_text():
 CUT_TXT = _cut_text()
 
 GUIDE = dict(
-    principle="피스톤 막대를 연결 막대의 핀보다 위로 더 늘여 그 끝을 안내 A 속에 넣었어요. 아래의 피스톤과 위의 안내 A, 두 곳이 잡아 주니 막대는 곧게만 오르내려요. "
-              "늘인 막대와 안내 A가 있는 자리를 지나려고 연결 막대 아래는 앞뒤 두 갈래로 벌어졌어요.",
+    principle="피스톤 막대를 연결 막대의 핀보다 위로 더 늘여, 그 끝을 실린더에서 떨어진 위쪽 안내 A에 넣었어요. 아래의 피스톤과 위의 안내 A, 두 곳이 잡아 주니 막대는 곧게만 오르내려요. "
+              "늘인 막대가 있는 자리를 지나려고 연결 막대 아래는 앞뒤 두 갈래로 벌어졌어요.",
     steps=[
         f"꼬치를 잘라요. {CUT_TXT}예요. 자른 끝은 사포로 다듬어요. {H_C} 구멍에 {SK_AX} mm 꼬치 1개를 뒤판 뒷면과 나란하게 꽂고 2 mm 멈춤 고리를 끼워 뒤판에 닿게 밀어요.",
         f"{SK_HA} mm 꼬치 1개를 크랭크 원판의 손잡이 기둥 구멍에 끝까지 꽂아요. 원판의 가운데 구멍을 축 꼬치에 끼우고, 앞의 오목한 자리에 2 mm 멈춤 고리를 넣어요.",
         "연결 막대의 큰 구멍을 손잡이 기둥에 끼워요. 네모 덩어리는 앞을 보게 해요. 마개를 끼워 막대 가까이 밀어요. 막대는 아래로 늘어져요.",
-        f"피스톤 막대를 틀 뒤에서 끼워요(피스톤은 아래 실린더에, 늘인 쪽은 위의 안내 A 홈에). 그대로 틀을 뒤판에 대고 {SK_FR} mm 꼬치 4개를 {', '.join(H_FR_A)} 구멍에 앞에서 꽂아요.",
+        f"피스톤 막대를 틀 뒤에서 끼워요(피스톤은 아래 실린더에, 늘인 끝은 위의 안내 A 벽 사이에). 그대로 틀을 뒤판에 대고 {SK_FR} mm 꼬치 4개를 {', '.join(H_FR_A)} 구멍에 앞에서 꽂아요.",
         f"{SK_FR} mm 꼬치 6개를 {', '.join(H_FR_B)} 구멍에도 앞에서 꽂아요. 틀 앞면과 거의 나란하면 돼요. 피스톤 막대가 위아래로 잘 움직이는지 밀어 봐요.",
         f"앞 갈래를 대고 {SK_XH} mm 꼬치 1개를 아래 구멍, 피스톤 막대의 구멍, 뒤 갈래 차례로 꽂아 뒤 갈래 뒷면까지 밀어요. 앞에 2 mm 멈춤 고리를 끼워요.",
-        f"{SK_CR} mm 꼬치 1개를 앞 갈래의 위 구멍, 네모 덩어리, 뒤 갈래 차례로 꽂아 앞 갈래 앞면과 나란하게 밀어요. 이제 두 갈래가 안내 A와 그 속의 피스톤 막대를 앞뒤로 끼고 있어요.",
-        "앞으로 길게 나온 손잡이 기둥의 끝을 잡고 천천히 돌려요. 연결 막대는 기울고, 늘인 막대는 두 갈래 사이에 있는 안내 A 속에서 곧게 오르내려요.",
+        f"{SK_CR} mm 꼬치 1개를 앞 갈래의 위 구멍, 네모 덩어리, 뒤 갈래 차례로 꽂아 앞 갈래 앞면과 나란하게 밀어요. 이제 두 갈래가 틀의 앞판과 그 뒤의 피스톤 막대를 앞뒤로 끼고 있어요.",
+        "앞으로 길게 나온 손잡이 기둥의 끝을 잡고 천천히 돌려요. 연결 막대는 기울고, 늘인 막대의 끝은 두 갈래 사이에 있는 안내 A 속에서 곧게 오르내려요. 앞판의 창으로 들여다봐요.",
     ],
     ask=["안내 A가 없다면 피스톤 막대의 위쪽은 어떻게 움직일까요? 두 곳에서 잡으면 왜 곧아질까요?",
          "연결 막대의 아래쪽을 두 갈래로 벌리지 않고 한 장으로 만들면 어디에서 부딪힐까요?"],
     simplify=[
         "김(증기)은 넣지 않아요. 진짜 기관에서는 김이 피스톤을 밀지만 여기서는 손잡이를 돌려 피스톤을 움직여요.",
-        "실린더는 둥근 통 대신 앞이 트인 네모 홈이에요. 피스톤이 앞에서 보여요. 막대가 지나는 누르개(뚜껑의 고리)는 빼고, 피스톤이 아래에서 잡아 주는 일을 맡아요.",
-        "손가락이 끼지 않게 실린더와 안내 A의 앞을 창살 두 줄로 막았어요. 창살 사이로 피스톤과 막대가 보여요.",
+        "실린더는 둥근 통 대신 네모 벽이에요. 피스톤은 앞판의 창으로 보여요. 막대가 지나는 누르개(뚜껑의 고리)는 빼고, 피스톤이 아래에서 잡아 주는 일을 맡아요.",
+        "손가락이 끼지 않게 틀 앞을 좁은 세로 창이 난 판으로 막았어요. 그 창으로 피스톤, 막대 끝, 뒤 갈래가 보여요. 안내 A의 벽은 앞판 뒤에 붙어 있어서 앞에서는 잘 안 보여요.",
         "뒤의 큰 바퀴(플라이휠)는 작은 원판 하나로 줄였어요. 무거운 바퀴처럼 힘을 모아 두지는 않아요.",
         f"모델(책의 기계를 본뜬 3D 설계)의 크랭크 반지름은 11 mm인데 손잡이가 잘 돌게 {R:g} mm로 키웠어요. 연결 막대는 {L:g} mm라 {BETA_MAX:.0f}도까지 기울어요(모델 12도). 오르내리는 높이는 {STROKE:g} mm예요. 늘인 막대는 핀 위로 {E_UP:g} mm예요.",
         f"크랭크 축은 모델 자리(높이 112 mm)에서 {H_C} 구멍(160 mm)으로 올렸고, 원판 윗부분은 뒤판보다 13 mm 올라가요.",
-        "갈래는 모델처럼 앞뒤로 벌렸어요. 앞 갈래에는 창을 내어 늘인 막대가 보이게 했고, 두 갈래는 네모 덩어리와 꼬치로 이어요.",
-        "안내 A는 둥근 구멍 대신 실린더 뚜껑에서 위로 긴 네모 홈이에요. 막대 끝이 홈 위로 튀어나오지 않아 끼일 데가 없어요. 오른쪽 기둥에서 나온 팔이 두 갈래 사이를 지나 안내 A를 받치는 것은 모델과 같아요.",
-        "모델에 없는 왼쪽 기둥을 더했어요. 틀이 뒤판에서 젖혀지지 않게 꼬치를 넓게 꽂으려는 것이에요.",
+        "갈래는 모델처럼 앞뒤로 벌렸어요. 앞 갈래에는 창을 내어 늘인 막대가 보이게 했고, 두 갈래는 네모 덩어리와 꼬치로 이어요. 뒤 갈래는 늘인 막대 끝이 지나는 높이에서 넓게 해서 사이에 틈이 안 생기게 했어요.",
+        "안내 A는 둥근 구멍 대신 위가 막힌 네모 홈이에요. 막대 끝이 홈 위로 튀어나오지 않아 끼일 데가 없어요. 모델은 오른쪽 기둥의 팔이 안내 A를 받치지만 여기서는 앞판이 받쳐요.",
+        "모델에 없는 왼쪽 기둥을 더했어요. 앞판을 양쪽에서 받치고 꼬치를 넓게 꽂으려는 것이에요.",
         "크랭크 핀과 손잡이는 원판과 한 몸인 동그란 기둥이에요. 속에는 꼬치를 심어 튼튼하게 하고, 연결 막대는 마개로 잡아요.",
         f"홈과 막대 사이에 한쪽 {GAP:g} mm 틈이 있어서 막대 끝은 아주 조금 흔들릴 수 있어요.",
     ],
     note="모든 부품이 서포트(허공에 뜬 곳을 받치는 기둥) 없이 뽑혀요. 벽 4겹(바깥 테두리를 네 번 찍는 두께), 채움(속을 채우는 비율) 15퍼센트로 해요. "
          "피스톤이나 막대가 뻑뻑하면 홈 안쪽과 옆면의 거친 곳을 사포로 살살 문질러요. 첫 층이 옆으로 퍼졌으면 그 테두리를 꼭 깎아요. "
-         "돌릴 때는 갈래 사이와 안내 A 둘레에 손가락을 넣지 않아요. 꼬치 굵기가 가게마다 달라서 먼저 시험 조각으로 구멍을 골라요.",
+         "돌릴 때는 갈래 사이와 뒤판 가까운 틈에 손가락을 넣지 않아요. 꼬치 굵기가 가게마다 달라서 먼저 시험 조각으로 구멍을 골라요.",
 )
 
 
@@ -367,11 +367,9 @@ def mass_g(m):
 
 ARM_Z = abs((Z_B0 + Z_B1) / 2 - (Z_S0 + Z_S1) / 2)      # 뒤 갈래 가운데에서 미끄럼 막대 가운데까지(힘이 한쪽 갈래로만 온다고 봄)
 def _span(th):
-    """미끄럼 막대를 잡는 두 곳(안내 홈에 물린 길이의 가운데, 피스톤의 가운데) 사이의 높이"""
+    """미끄럼 막대를 잡는 두 곳(안내 A 벽에 물린 길이의 가운데, 피스톤의 가운데) 사이의 높이"""
     sy = state(th)[1]
-    return (CYL_Y1 + sy + E_UP) / 2 - (sy - DP - PH / 2)
-
-
+    return (GA_Y0 + sy + E_UP) / 2 - (sy - DP - PH / 2)
 
 
 ARM_Y = min(_span(a) for a in range(0, 360, 5))
@@ -415,25 +413,26 @@ def stress_rows():
            ("가운데 핀(연결 막대를 50 뉴턴으로 누를 때, 뒤 갈래만 받는다고 봄)", X.skewer(H / 2, Z_S0 - (Z_B0 + Z_B1) / 2, d, "외팔"), X.LIM_SK)]
     th = Z_S1 - Z_S0
     # 늘인 막대와 아래 막대: 창을 지나 손가락이 10 N 으로 앞뒤, 옆으로 누를 때
-    for nm, arm in (("늘인 막대", SY_HI - SY_LO), ("아래 막대", DP)):
+    for nm, arm in (("늘인 막대", E_UP), ("아래 막대", DP)):
         out.append((f"{nm} 앞뒤 굽힘(손가락이 가운데를 10 뉴턴으로 누를 때)", 10.0 * arm / 4 / (ROD_W * th ** 2 / 6), X.LIM_P))
         out.append((f"{nm} 옆 굽힘(같은 힘)", 10.0 * arm / 4 / (th * ROD_W ** 2 / 6), X.LIM_P))
     out.append(("앞 갈래의 창 옆 두 줄기(50 뉴턴으로 당길 때)", H / (2 * (W_F / 2 - WIN_HW) * (Z_FF1 - Z_FF0)), X.LIM_P))
-    out.append(("연결 막대(50 뉴턴으로 당길 때 핀 구멍 둘레)", X.KT_HOLE * H / ((W_R - K.TURN_D) * (Z_B1 - Z_B0)), X.LIM_P))
-    out.append(("안내 A 팔(안내 A를 앞에서 50 뉴턴으로 밀 때)", H * COL_X0 / ((GA_Y1 - ARM_Y0) * (Z_F1 - Z_F0) ** 2 / 6), X.LIM_P))
-    out.append(("안내 A 팔(아래로 50 뉴턴으로 누를 때)", H * COL_X0 / ((Z_F1 - Z_F0) * (GA_Y1 - ARM_Y0) ** 2 / 6), X.LIM_P))
-    out.append(("안내 A 팔의 가는 쪽(안내 A 옆, 아래로 50 뉴턴)", H * ARM_X1 / ((Z_F1 - Z_F0) * (GA_Y1 - GA_Y0) ** 2 / 6), X.LIM_P))
-    wz = (BAR_X1 - BAR_X0) * (Z_F1 - Z_CHN) ** 2 / 6
-    out.append(("실린더 앞 창살(가로살 사이 가운데를 손가락이 10 뉴턴으로 누를 때)", 10.0 * max(TIE_Y0 - CYL_Y0, CYL_Y1 - TIE_Y1) / 8 / wz, X.LIM_P))
+    out.append(("연결 막대(50 뉴턴으로 당길 때 핀 구멍 둘레)", X.KT_HOLE * H / ((W_CR - K.TURN_D) * (Z_B1 - Z_B0)), X.LIM_P))
+    span = max(b - a for a, b in zip((CYL_Y0, *TIES), (*TIES, 106.0))) - TIE_H
+    wz = (SIDE[0] - SLOT_C) * (Z_F1 - Z_CHN) ** 2 / 6
+    out.append(("앞판의 창살(가로살 사이 가운데를 손가락이 10 뉴턴으로 누를 때)", 10.0 * span / 8 / wz, X.LIM_P))
     return out
 
 
 def pull():
-    front = [(x, y, Z_F1) for x, y in ((FR_X0, K.BASE_TOP + 4), (FR_X0, POST_Y1), (0.0, (GA_Y0 + GA_Y1) / 2), (-GA_HW, GA_Y1), (COL_X1, POST_Y1), (COL_X1, K.BASE_TOP + 4))]
+    front = [(x, y, Z_F1) for x in (FR_X0, FR_X1) for y in (K.BASE_TOP + 4, PT)]
     return X.anchor_pull(ped_plan(), pegs_xy(), {"틀의 앞면": front})
 
 
 # ═════════════════ 끼임 ═════════════════
+PIN_R = 11.0                                           # 핀으로 이어진 짝은 핀 가운데에서 이 반지름 안만 뺌
+
+
 def pinch_bodies(e):
     fat = lambda g: g.buffer(e, 8) if e else g                                 # noqa: E731
     return {"크랭크 원판": ("W", fat(circ(RD, n=160)), Z_D1),
@@ -445,46 +444,64 @@ def pinch_bodies(e):
             "크라운 꼬치": ("R", fat(circ(K.SKEWER_D / 2, (0.0, Y_CR))), Z_XH0 + SK_CR),
             "피스톤 막대": ("S", fat(slider_plan()), Z_S1),
             "가운데 핀 고리": ("S", fat(circ(K.RING_OD / 2)), Z_FF1 + 2.0),
-            "실린더": ("fix", fat(cyl_plan()), Z_F1),
-            "기둥": ("fix", fat(column_plan()), Z_F1),
-            "왼쪽 기둥": ("fix", fat(post_plan()), Z_F1),
-            "안내 A": ("fix", fat(guide_plan()), Z_F1),
+            "틀 앞판": ("fix", fat(front_plan()), Z_F1),
+            "틀 뒤 벽": ("fix", fat(unary_union([cyl_plan(), guide_plan(), ped_plan()])), Z_CHN),   # 실린더 벽, 안내 A 벽, 기둥
             "축 꼬치": ("fix", fat(circ(K.SKEWER_D / 2, CC)), -K.BOARD_T + SK_AX),
             "바닥판": ("fix", fat(box(K.BOARD_X[0], 0, K.BOARD_X[1], K.BASE_TOP)), 63.0)}
 
 
+# 핀으로 이어진 짝: (핀 이름, (몸, 그 좌표의 핀 자리) 둘). 핀 둘레 반지름 PIN_R 안을 두 몸에서 도려내고 따로 셈
+PINNED = [("가운데 핀", ("뒤 갈래", (0.0, 0.0)), ("피스톤 막대", (0.0, 0.0))),
+          ("가운데 핀", ("앞 갈래", (0.0, 0.0)), ("피스톤 막대", (0.0, 0.0)))]
+WHY_PLAY = "놀음은 0.4 mm 아래라 윤곽 오차 0.3 mm 와 비슷함"
+
+
 def pinch_skip():
-    behind = "뒤 갈래는 틀 앞판보다 뒤(9.3에서 14.3)를 지나 앞뒤로 어긋남(앞뒤 틈 0.5)"
-    before = "앞 갈래는 틀 앞면보다 앞(24.1부터)을 지나 앞뒤로 어긋남(틈 0.6)"
-    out = {}
-    for fix in ("실린더", "안내 A"):
-        out[frozenset(("뒤 갈래", fix))] = behind
-        out[frozenset(("앞 갈래", fix))] = before
-    out[frozenset(("앞 갈래", "기둥"))] = before
-    out[frozenset(("앞 갈래", "왼쪽 기둥"))] = before
-    out.update({frozenset(("뒤 갈래", "크랭크 원판")): "원판 앞면에서 0.3 mm 앞을 겹쳐 지나가 손가락이 사이에 못 들어감",
-                frozenset(("뒤 갈래", "축 꼬치")): "축 꼬치 끝이 원판 앞면과 나란해 갈래보다 뒤에 있음",
-                frozenset(("피스톤 막대", "축 꼬치")): "축 꼬치 끝(9)이 막대 뒷면(14.7)보다 5.7 mm 뒤라 손가락이 사이에 못 들어감",
-                frozenset(("뒤 갈래", "손잡이 기둥")): "핀으로 이어진 관절", frozenset(("뒤 갈래", "마개")): "핀으로 이어진 관절",
-                frozenset(("뒤 갈래", "피스톤 막대")): "핀으로 이어진 관절(앞뒤 틈 0.4)",
-                frozenset(("뒤 갈래", "가운데 핀 고리")): "핀으로 이어진 관절",
-                frozenset(("앞 갈래", "피스톤 막대")): "앞뒤 틈이 3.4 mm 라 손가락이 못 들어감",
-                frozenset(("앞 갈래", "가운데 핀 고리")): "핀으로 이어진 관절"})
-    cage = "실린더와 안내 A의 앞은 창살이 막아 손가락이 막대와 피스톤에 못 닿음(창살 사이를 따로 검사)"
-    out.update({frozenset(("피스톤 막대", "실린더")): cage, frozenset(("피스톤 막대", "바닥판")): cage, frozenset(("피스톤 막대", "안내 A")): cage,
-                frozenset(("가운데 핀 고리", "실린더")): "핀 고리는 틀 앞면보다 5.6 mm 앞을 지나 손가락이 사이에 못 들어감",
-                frozenset(("가운데 핀 고리", "안내 A")): "핀 고리는 틀 앞면보다 5.6 mm 앞을 지나 손가락이 사이에 못 들어감"})
+    out = {frozenset(q[1:][i][0] for i in (0, 1)): "핀으로 이어진 짝: 따로 셈(핀 둘레 반지름 11 만 뺌)" for q in PINNED}
+    own = "제 핀에 끼운 통과 고리"
+    for q in (("뒤 갈래", "손잡이 기둥"), ("뒤 갈래", "마개"), ("뒤 갈래", "가운데 핀 고리"), ("앞 갈래", "가운데 핀 고리")):
+        out[frozenset(q)] = own
     return out
+
+
+def loop_path():
+    def fn(t, e):
+        _, sy, beta = state(t)
+        return {"W": (t, CC), "R": (beta, (0.0, sy)), "S": (0.0, (0.0, sy))}
+    return X.Path("손잡이를 한 바퀴 돌림", fn, 0.0, 360.0, "loop", hand=[("W", (R, 0.0))], same="크랭크 반지름과 막대 길이로 정해지고 뽑기 오차에 안 바뀜")
+
+
+@lru_cache(None)
+def still_solids():
+    """안 움직이는 것. 틀은 겹치지 않는 조각으로 나눔(합치면 틀 그대로라 결과는 같고, 손가락 넣어 보기가 빨라짐)"""
+    F, xs, ys = frame_asm(), (-50.0, -30.0, -8.0, 8.0, 30.0, 50.0), (-10.0, 57.0, 220.0)
+    pieces = [F ^ K.prism(box(a, c, b, d), -5.0, 60.0) for a, b in zip(xs, xs[1:]) for c, d in zip(ys, ys[1:])]
+    assert abs(sum(q.volume() for q in pieces) - F.volume()) < 0.01
+    return [v for k, v in statics().items() if k != "틀"] + [q for q in pieces if not q.is_empty()]
+
+
+def solids_for_finger(path, t, e):
+    return [*still_solids(), *movers(t).values()]
 
 
 @lru_cache(None)
 def nip():
-    def fn(t, e):
-        _, sy, beta = state(t)
-        return {"W": (t, CC), "R": (beta, (0.0, sy)), "S": (0.0, (0.0, sy))}
-    path = X.Path("손잡이를 한 바퀴 돌림", fn, 0.0, 360.0, "loop", hand=[("W", (R, 0.0))], same="크랭크 반지름과 막대 길이로 정해지고 뽑기 오차에 안 바뀜")
-    why = "놀음은 0.4 mm 아래라 윤곽 오차 0.3 mm 와 비슷함"
-    return X.Pinch(pinch_bodies, [path], skip=pinch_skip(), no_play={"W": why, "R": why, "S": why})
+    return X.Pinch(pinch_bodies, [loop_path()], skip=pinch_skip(), no_play={g: WHY_PLAY for g in "WRS"}, rules=True, confirm=X.no_finger(solids_for_finger))
+
+
+@lru_cache(None)
+def pin_pinch(i):
+    _, (a, pa), (b, pb) = PINNED[i]
+
+    def bodies(e):
+        all_ = pinch_bodies(e)
+        cut = {a: (all_[a][0], all_[a][1].difference(circ(PIN_R, pa)), all_[a][2]), b: (all_[b][0], all_[b][1].difference(circ(PIN_R, pb)), all_[b][2])}
+        # 가림을 만드는 다른 몸들도 함께(셈하는 짝은 핀으로 이어진 둘만)
+        return {**all_, **cut}
+    P = X.Pinch(bodies, [loop_path()], no_play={g: WHY_PLAY for g in "WRS"}, rules=True, confirm=X.no_finger(solids_for_finger))
+    every = P.units
+    P.units = lambda: [u for u in every() if {u[3], u[4]} == {a, b}]     # 이 벌은 핀으로 이어진 한 짝만 셈(다른 짝은 nip() 이 셈)
+    return P
 
 
 # ═════════════════ 검사 ═════════════════
@@ -499,7 +516,7 @@ def seen():
         return [np.array([*rot(x, y), Z_FF1 + 0.05]) for x in (-8.0, 8.0) for y in np.arange(14.0, 45.0, 5.0)]
 
     def guide_(th):
-        return [np.array([x, y, Z_F1 + 0.05]) for x in (-7.0, -4.5, 4.5, 7.0) for y in np.arange(62.0, GA_Y1, 6.0)]
+        return [np.array([x, y, Z_F1 + 0.05]) for x in (-7.4, -4.6, 4.6, 7.4) for y in np.arange(GA_Y0 + 2.0, SLOT_Y1, 3.0)]
 
     def piston_(th):
         sy = state(th)[1]
@@ -508,7 +525,7 @@ def seen():
     def solids(th):
         return [m for k, m in {**statics(), **movers(th)}.items() if k not in ("뒤판", "바닥판")]
     eye = X.model_eye((2.4, 2.1, 4.5), (0.05, 1.65, 0.0), (0.0, 95.0, 18.0), 50.0)
-    return X.seen({"늘인 막대": rod_, "앞 갈래": fork_, "안내 A": guide_, "피스톤": piston_}, solids, [float(a) for a in range(0, 360, 45)], eye)
+    return X.seen({"늘인 막대": rod_, "앞 갈래": fork_, "안내 A가 붙은 앞판 자리": guide_, "피스톤": piston_}, solids, [float(a) for a in range(0, 360, 45)], eye)
 
 
 def check():
@@ -526,23 +543,27 @@ def check():
     px = [p[0] - CC[0] for p, _, _ in st]
     rows.add("요점: 크랭크 핀은 좌우로 오가는데 피스톤 막대는 곧게만 오르내림, 오르내림이 크랭크 지름", abs(stroke - 2 * R) < 0.01 and max(px) - min(px) > 2 * R - 0.01 and link < 1e-6,
              f"크랭크 핀 좌우 {max(px) - min(px):.1f} mm, 막대 좌우 0 mm(한쪽 틈 {GAP:g}), 오르내림 {stroke:.1f} mm, 연결 막대 기울기 {BETA_MAX:.1f}도까지(원본 12.1)")
-    rows.add("요점: 늘인 막대는 늘 안내 A 홈 속(10 mm 넘게 물림)이고 위 끝에 안 닿음, 피스톤은 늘 실린더 안, 두 잡는 곳이 25 mm 넘게 떨어짐",
-             SY_LO + E_UP >= CYL_Y1 + 10 and SY_HI + E_UP <= SLOT_Y1 - 0.4 and SY_LO - DP - PH >= CYL_Y0 + 0.4 and SY_HI - DP <= CYL_Y1 - 0.5 and ARM_Y >= 25,
-             f"늘인 막대 위 끝 {SY_LO + E_UP:g}에서 {SY_HI + E_UP:g}(안내 홈 {CYL_Y1:g}에서 {SLOT_Y1:g}), 가운데 핀 {SY_LO:g}에서 {SY_HI:g}, 피스톤 {SY_LO - DP - PH:g}에서 {SY_HI - DP:g}(실린더 {CYL_Y0:g}에서 {CYL_Y1:g}), 두 잡는 곳 높이 차 {ARM_Y:g} mm 넘음")
+    rows.add("요점: 늘인 막대 끝이 실린더에서 떨어진 안내 A에 늘 10 mm 넘게 물림, 위 끝에 안 닿음, 피스톤은 늘 실린더 안",
+             SY_LO + E_UP >= GA_Y0 + 10 and SY_HI + E_UP <= SLOT_Y1 - 0.4 and GA_Y0 >= CYL_Y1 + 5 and SY_LO - DP - PH >= CYL_Y0 + 0.4 and SY_HI - DP <= CYL_Y1 - 0.5 and ARM_Y >= 25,
+             f"늘인 막대 위 끝 {SY_LO + E_UP:g}에서 {SY_HI + E_UP:g}(안내 A {GA_Y0:g}에서 {SLOT_Y1:g}), 실린더 위 끝 {CYL_Y1:g}과 안내 A 사이 {GA_Y0 - CYL_Y1:g} mm, 피스톤 {SY_LO - DP - PH:g}에서 {SY_HI - DP:g}(실린더 {CYL_Y0:g}에서 {CYL_Y1:g}), 두 잡는 곳 높이 차 {ARM_Y:.0f} mm 넘음")
     op = openings()
-    rows.add("손가락이 막대와 피스톤 둘레로 못 들어감: 앞의 창살 사이와 안내 홈 틈에 들어갈 수 있는 손가락 지름이 가는 손가락(지름 10에서 0.3 눌림)보다 작고, 홈의 위 끝은 막힘",
+    rows.add("앞판의 창으로 손가락이 못 들어감: 창마다 들어갈 수 있는 손가락 지름이 가는 손가락(지름 10에서 0.3 눌림)보다 작음",
              max(op) < 9.7 and Z_CHN - Z_S1 >= 0.29 and SY_HI + E_UP < SLOT_Y1,
-             f"빈 곳 {len(op)}곳, 가장 굵게 들어가는 지름 {max(op):.1f} mm(필요 9.7 아래). 창살은 피스톤 막대 앞 {Z_CHN - Z_S1:g} mm")
+             f"창 {len(op)}개, 가장 굵게 들어가는 지름 {max(op):.1f} mm(필요 9.7 아래). 앞판은 피스톤 막대 앞 {Z_CHN - Z_S1:g} mm")
+    under = min(affinity.translate(affinity.rotate(crown_plan(), state(a)[2], origin=(0, 0)), 0.0, state(a)[1]).bounds[1] for a in fine) - PT
+    post = CC[1] - R - COL_OD / 2 - PT
+    rows.add("앞판 위 끝과 위에서 다니는 크라운, 손잡이 기둥 사이가 늘 손가락이 눌리지 않을 만큼 뜸", under >= 12.5 and post >= 16,
+             f"크라운 아래 끝과 {under:.1f} mm, 손잡이 마개 자리와 {post:.1f} mm 넘게")
     top = []
     for th in fine:
         _, sy, beta = state(th)
         rz = affinity.translate(affinity.rotate(crown_plan(), beta, origin=(0, 0)), 0.0, sy)
         top.append(rz.distance(affinity.translate(slider_plan(), 0.0, sy)))
     crown_guide = min(affinity.translate(affinity.rotate(crown_plan(), state(a)[2], origin=(0, 0)), 0.0, state(a)[1]).distance(guide_plan()) for a in fine)
-    z_ok = Z_B1 < Z_S0 and Z_S1 < Z_FF0 and Z_F0 > Z_B1 and Z_F1 < Z_FF0
+    z_ok = Z_B1 < Z_S0 and Z_S1 < Z_CHN and Z_F0 > Z_B1 and Z_F1 < Z_FF0
     both = max(affinity.translate(affinity.rotate(back_plan(), state(a)[2], origin=(0, 0)), 0.0, state(a)[1]).intersection(box(-ROD_W / 2, state(a)[1] + 8.0, ROD_W / 2, state(a)[1] + E_UP)).area for a in fine)
     rows.add("요점: 늘인 막대가 두 갈래 사이를 지나감(갈래가 아니면 부딪힘), 크라운은 막대 끝과 안내 A에 안 닿음", z_ok and min(top) >= 1.5 and crown_guide >= 2.0 and both > 100,
-             f"앞뒤 차례: 뒤 갈래 {Z_B0:g}에서 {Z_B1:g}, 막대 {Z_S0:g}에서 {Z_S1:g}, 앞 갈래 {Z_FF0:g}에서 {Z_FF1:g}. 앞에서 볼 때 뒤 갈래와 늘인 막대가 겹치는 넓이 최대 {both:.0f} 제곱 mm(한 장이면 부딪힘), 크라운과 막대 끝 틈 {min(top):.1f} mm, 크라운과 안내 A 틈 {crown_guide:.1f} mm")
+             f"앞뒤 차례: 뒤 갈래 {Z_B0:g}에서 {Z_B1:g}, 막대 {Z_S0:g}에서 {Z_S1:g}, 앞판 {Z_CHN:g}에서 {Z_F1:g}, 앞 갈래 {Z_FF0:g}에서 {Z_FF1:g}. 앞에서 볼 때 뒤 갈래와 늘인 막대가 겹치는 넓이 최대 {both:.0f} 제곱 mm(한 장이면 부딪힘), 크라운과 막대 끝 틈 {min(top):.1f} mm, 크라운과 안내 A 틈 {crown_guide:.1f} mm")
     front_most = max(Z_FF1 + 2.0, Z_XH0 + SK_XH, Z_CR0 + SK_CR)
     rows.add("손잡이가 축에서 18 mm 이상이고 맨 앞", R >= 18 and Z_HEND >= front_most + 15, f"반지름 {R:g} mm, 가장 앞으로 나온 다른 것({front_most:g})보다 {Z_HEND - front_most:.1f} mm 앞")
     S0 = statics()
@@ -558,8 +579,11 @@ def check():
              f"잠기기 시작하는 마찰 계수 {mu_lock():.2f}(기울기 {BETA_MAX:.1f}도, 앞뒤 어긋남 {ARM_Z:.1f} mm, 두 잡는 곳 높이 차 {ARM_Y:.0f} mm)")
     need = {m: {"바로": float(hand_need(m, 0.0)), "15도 비스듬히": float(hand_need(m, 15.0))} for m in X.MUS}
     rows.add(*X.hand_row({"손잡이 돌리기": need}))
-    J, cpu = X.run_jobs(__file__, [*X.pinch_jobs("nip()", 4)])
-    rows.pinch(nip().merge([J[j] for j in X.pinch_jobs("nip()", 4)]), "손가락 끼임: 갈래와 기둥, 크라운과 안내 A, 피스톤과 실린더, 크라운과 기둥")
+    pj = [f"pin_pinch({i}).run(0, 1)" for i in range(len(PINNED))]
+    J, cpu = X.run_jobs(__file__, [*X.pinch_jobs("nip()", 4), *pj])
+    rows.pinch(nip().merge([J[j] for j in X.pinch_jobs("nip()", 4)]), "손가락 끼임: 갈래, 크라운, 원판, 막대, 앞판과 벽, 바닥판")
+    for i, (pin_, (a_, _), (b_, _)) in enumerate(PINNED):
+        rows.pinch(pin_pinch(i).merge([J[pj[i]]]), f"손가락 끼임, {pin_}으로 이어진 {a_}와 {b_}(핀 둘레 반지름 {PIN_R:g} 만 뺌)")
     rows.stress(stress_rows(), note="손으로 돌리는 힘은 10 뉴턴, 잡고 누르는 힘은 50 뉴턴")
     rows.pegs(pull(), len(H_FR))
     v, who, n = X.overlap(statics(), movers, POSES)
@@ -571,8 +595,8 @@ def check():
             "연결 막대가 앞으로": X.first_stop(m0["연결 막대"], [m0["마개"]], (0, 0, 1)), "앞 갈래가 앞으로": X.first_stop(m9["앞 갈래"], [m9["가운데 핀 고리"]], (0, 0, 1))}
     rows.add("안 빠짐: 모양이 막음(0.05 mm 씩 옮겨 봄)", all(w > 0.05 and t < 0.8 for t, w in stop.values()), ", ".join(f"{k} {t:.2f} mm 에서 막힘" for k, (t, w) in stop.items()))
     # 두 곳에서 잡는지: 위 안내 A 만, 아래 실린더만 따로
-    upper = frame_asm() ^ K.prism(box(-GA_HW, CYL_Y1 + 0.5, GA_HW, GA_Y1 + 0.5), 0, 40)
-    lower = frame_asm() ^ K.prism(box(POST_X1 + 0.5, K.BASE_TOP, BORE_HW + 2, CYL_Y1), 0, 40)
+    upper = frame_asm() ^ K.prism(guide_plan(), Z_F0, Z_CHN)
+    lower = frame_asm() ^ K.prism(cyl_plan(), Z_F0, Z_CHN)
     two = {f"{nm} {d}": X.first_stop(m9["미끄럼 막대"], [sol], (s, 0, 0)) for nm, sol in (("안내 A", upper), ("실린더", lower)) for d, s in (("왼쪽", -1), ("오른쪽", 1))}
     rows.add("요점: 막대가 아래 실린더와 위 안내 A 두 곳에서 따로 좌우가 막힘", all(w > 0.05 and t < 0.5 for t, w in two.values()), ", ".join(f"{k} {t:.2f} mm 에서 막힘" for k, (t, w) in two.items()))
     z = (0, 0, 1)
@@ -624,7 +648,7 @@ def front(th):
 def draw_assembly():
     f = K.Fig(1300, 900)
     f.text(20, 28, f"{NO:03d} {NAME} — 앞에서 본 모습", "h", "start", px=True)
-    f.text(20, 48, "늘인 피스톤 막대는 두 갈래 사이에 있는 안내 A 속을 곧게 오르내려요. 아래 피스톤과 위 안내 A, 두 곳이 잡아 줘요", "s", "start", px=True)
+    f.text(20, 48, "늘인 피스톤 막대의 끝은 위의 안내 A, 아래의 피스톤은 실린더가 잡아 줘요. 연결 막대는 두 갈래로 벌어져 막대를 비켜 가요(그림의 앞판은 비쳐 보이게 그렸어요)", "s", "start", px=True)
     s = 4.2
     f.at(370, 840, s)
     f.board(cols=("E", "Q"), rows=(1, 15))
@@ -632,10 +656,10 @@ def draw_assembly():
     th = 30.0
     g = front(th)
     P, sy, beta = state(th)
-    for k in ("원판", "뒤", "틀", "막대", "앞"):
-        f.path(g[k], *COL[k], 1.0, 0.92)
-        if k == "막대":
-            f.path(bars_plan(), COL["틀"][0], COL["틀"][1], 1.0, 0.96)     # 창살은 막대 앞, 앞 갈래 뒤
+    for k in ("원판", "뒤", "막대", "틀", "앞"):
+        f.path(g[k], *COL[k], 1.0, 0.6 if k == "틀" else 0.92)     # 앞판은 반투명하게: 뒤의 막대와 뒤 갈래가 보이게
+    f.path(guide_plan(), "none", "#475569", 1.2)                # 앞판 뒤의 안내 A 벽
+    f.path(cyl_plan(), "none", "#475569", 1.2)
     f.skewer_end(*CC, name=H_C)
     for h in H_FR:
         x, y = K.hole(h)
@@ -646,18 +670,18 @@ def draw_assembly():
     c = pol(Y_CR, 90 + beta, (0.0, sy))
     f.skewer_end(*c, name="")
     f.arc_arrow(CC[0], CC[1], 30.0, 50, 130)
-    f.line(-17.0, sy - 14, -17.0, sy + 14, "arr", True, True)
+    f.line(-30.0, sy - 14, -30.0, sy + 14, "arr", True, True)
     f.label(P[0] + 1, P[1] + 1, 52, 165, "손잡이(크랭크 핀)", "start")
-    f.label(CC[0] - 18, CC[1] - 8, -46, 154, "크랭크 원판", "end")
-    f.label(c[0] - 6, c[1], -46, 135, "크라운(네모 덩어리)", "end")
-    f.label(1.0, sy + E_UP - 2, 56, 112, "늘인 피스톤 막대", "start")
-    f.label(6.0, 103.0, 56, 132, "안내 A(긴 홈)", "start")
-    f.label(*pol(62, 90 + beta, (8.0, sy)), 56, 92, "앞 갈래(뒤에도 갈래)", "start")
-    f.label(-2.0, sy, -46, 100, "가운데 핀", "end")
-    f.label(-9.0, sy - DP - 4, -46, 44, "피스톤", "end")
-    f.label(-BORE_HW - 4, 16.0, -53, 24, "실린더", "end")
-    f.label(-(BAR_X0 + BAR_X1) / 2, 20.0, -53, 37, "창살(손가락 막이)", "end")
-    f.label(COL_X1 - 4, 80.0, 56, 72, "기둥", "start")
+    f.label(CC[0] - 18, CC[1] - 8, -53, 154, "크랭크 원판", "end")
+    f.label(c[0] - 6, c[1], -53, 130, "크라운(네모 덩어리)", "end")
+    f.label(1.0, sy + E_UP - 2, 56, 104, "늘인 피스톤 막대 끝", "start")
+    f.label(7.0, 80.0, 56, 84, "안내 A(뒤의 벽)", "start")
+    f.label(*pol(62, 90 + beta, (8.0, sy)), 56, 132, "앞 갈래(뒤에도 갈래)", "start")
+    f.label(-2.0, sy, -53, 100, "가운데 핀", "end")
+    f.label(-9.0, sy - DP - 4, -53, 48, "피스톤", "end")
+    f.label(-9.0, 72.0, -49, 74, "틀 앞판(창살)", "end")
+    f.label(-BORE_HW - 1.5, 16.0, -49, 25, "실린더(뒤의 벽)", "end")
+    f.label(FR_X1 - 6, 45.0, 56, 45, "기둥", "start")
     # 옆에서 본 앞뒤 차례
     f.text(860, 90, "앞뒤 차례(왼쪽이 뒤판)", "t", "start", px=True)
     k = 6.2
@@ -710,16 +734,15 @@ def draw_steps():
     P, sy, beta = state(ASM)
     fr, sl, ff, dk, rd = q["틀"], q["막대"], q["앞"], q["원판"], q["뒤"]
     dkh = dk.difference(K.fit_hole(*P))
-    bars = bars_plan()                                        # 틀의 창살은 막대 앞에 있어 따로 덧그림
     steps = [
         dict(cap=T[0], sk=[H_C]),
         dict(cap=T[1], new=[dkh], sk_old=[H_C]),
         dict(cap=T[2], new=[rd], old=[dkh], sk_old=[H_C]),
-        dict(cap=T[3], new=[fr, sl, bars], old=[dk, rd], sk=H_FR_A, sk_old=[H_C]),
-        dict(cap=T[4], old=[dk, rd, fr, sl, bars], sk=H_FR_B, sk_old=[H_C, *H_FR_A]),
-        dict(cap=T[5], new=[ff], old=[dk, rd, fr, sl, bars], sk_old=H_FR),
-        dict(cap=T[6], old=[dk, rd, fr, sl, bars, ff], sk_old=H_FR),
-        dict(cap=T[7], old=[dk, rd, fr, sl, bars, ff], sk_old=H_FR, spin=[(CC[0], CC[1], 12.0, 30, 150)], arrows=[(-18, sy - 4, -18, sy + 24)]),
+        dict(cap=T[3], new=[sl, fr], old=[dk, rd], sk=H_FR_A, sk_old=[H_C]),
+        dict(cap=T[4], old=[dk, rd, sl, fr], sk=H_FR_B, sk_old=[H_C, *H_FR_A]),
+        dict(cap=T[5], new=[ff], old=[dk, rd, sl, fr], sk_old=H_FR),
+        dict(cap=T[6], old=[dk, rd, sl, fr, ff], sk_old=H_FR),
+        dict(cap=T[7], old=[dk, rd, sl, fr, ff], sk_old=H_FR, spin=[(CC[0], CC[1], 12.0, 30, 150)], arrows=[(-18, sy - 4, -18, sy + 24)]),
     ]
     return K.step_sheet(f"{NO:03d}-steps.svg", f"{NO:03d} {NAME} — 만드는 순서", steps, cols=("F", "P"), rows=(1, 15), per_row=4, pw=300,
                         note=["주황 빗금 = 이번에 끼우는 부품, 회색 = 이미 끼운 부품, 갈색 점 = 이번에 꽂는 꼬치(파란 글자 = 구멍 이름)."])
