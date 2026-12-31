@@ -1,0 +1,90 @@
+{
+ "no": 386,
+ "steps": [
+  {
+   "img": "steps/386/step-01.webp",
+   "text": "이 기계는 눕힌 뒤판에서 써요. 지름 5 mm 대나무 꼬치를 25 mm 4개, 20 mm 4개, 15 mm 10개로 잘라 자른 끝을 사포로 다듬고, 뒤판은 바닥판에서 빼서 구멍 면이 위를 보게 책상에 눕혀요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/386/step-02.webp",
+   "text": "눕힌 뒤판에 붙박이 틀을 올려 구멍을 맞춰요. 25 mm 꼬치 4개를 D4, H4, L4, P4 구멍에, 15 mm 꼬치 10개를 D1, F1, J1, N1, P1, A1, A9, A10, A11, A12 구멍에 꽂아 끝까지 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "붙박이 틀(옆판과 멈춤 팔 한 몸)",
+     "n": 1,
+     "icon": "steps/386/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 4,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/386/step-03.webp",
+   "text": "움직이는 옆판의 네 구멍에 20 mm 꼬치 4개를 바닥까지 꽂아요. 손잡이 귀가 바깥(먼 쪽)에 오게, 접은 자리인 붙박이 옆판에 맞붙여 놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "움직이는 옆판(손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/386/part-side.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 4,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/386/step-04.webp",
+   "text": "접은 자리에서 가로대 네 개를 붙박이 꼬치와 옆판의 꼬치에 차례로 걸어요. 2 mm 멈춤 고리 8개를 여덟 꼬치 끝에 가로대가 잘 돌 만큼만 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "가로대(길이가 같은 넷)",
+     "n": 4,
+     "icon": "steps/386/part-rung.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 8,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/386/step-05.webp",
+   "text": "이것이 접은 모습이에요. 두 옆판이 맞붙고 가로대 넷이 함께 비스듬히 누워 있어요. 가로대끼리 나란한지 위에서 살펴봐요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/386/step-06.webp",
+   "text": "손잡이(또는 움직이는 옆판)를 왼쪽 먼 쪽으로 밀어 펴고, 다시 당겨 접어요. 옆판의 왼쪽 끝이 틀의 긴 팔에 닿으면 다 편 거예요. 그동안 움직이는 옆판이 기울어지는지 살펴봐요(그림은 접은 모습).",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
