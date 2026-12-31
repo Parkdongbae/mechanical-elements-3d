@@ -1,0 +1,102 @@
+{
+ "no": 369,
+ "steps": [
+  {
+   "img": "steps/369/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 10 mm 9개, 30 mm 2개, 15 mm 1개로 잘라요. 자른 끝은 사포로 다듬어요. 끈 25 cm 도 준비해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/369/step-02.webp",
+   "text": "본을 뒤판에 대고 10 mm 꼬치 9개를 A1, K1, U1, A8, U8, A15, F15, P15, U15 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤의 본(사이클로이드 금과 원 금을 새기고, 매단 토막과 레일이 한 몸)",
+     "n": 1,
+     "icon": "steps/369/part-panel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 9,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/369/step-03.webp",
+   "text": "오른 뺨의 뒷면 홈을 오른쪽 레일 끝에 맞추고 왼쪽으로 끝까지 밀어 넣어요. 30 mm 꼬치 1개를 P11 구멍에 뒤판 뒷면까지 꽂아 붙들어요. 왼 뺨도 왼쪽에서 밀어 넣고 30 mm 꼬치 1개를 F11 구멍에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "오른 뺨(사이클로이드 꼴)",
+     "n": 1,
+     "icon": "steps/369/part-cheek-right.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 2,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "왼 뺨(사이클로이드 꼴)",
+     "n": 1,
+     "icon": "steps/369/part-cheek-left.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/369/step-04.webp",
+   "text": "15 mm 꼬치 1개를 N15 구멍에 끝까지 꽂아요. 끈 25 cm의 한 끝에 굵은 매듭을 짓고, 추의 작은 둥근 자리에 매듭을 넣고 끈은 홈으로 빼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "추(가운데 들여다보는 구멍)",
+     "n": 1,
+     "icon": "steps/369/part-bob.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/369/step-05.webp",
+   "text": "끈의 다른 끝을 두 뺨 사이로 올려 매단 토막의 좁은 홈에 앞에서 끼우고, 오른쪽의 꼬치에 감아 둬요. 추 아래 끝이 본의 맨 아래 짧은 금에 오게 감는 길이를 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 25 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/369/step-06.webp",
+   "text": "큰 눈금 40에서 추를 놓아 뒤의 사이클로이드 금을 따라가는지 보고, 20번 오가는 시간을 재요. 작은 눈금 10에서도 재서 견줘요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/369/step-07.webp",
+   "text": "두 뺨의 꼬치를 뽑고 뺨을 옆으로 밀어 빼요. 이제 보통 진자예요. 눈금 10과 60에서 놓아 20번 오가는 시간을 다시 재요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
