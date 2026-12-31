@@ -1,0 +1,162 @@
+{
+ "no": 494,
+ "steps": [
+  {
+   "img": "steps/494/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 40 mm 1개, 25 mm 1개, 20 mm 2개, 10 mm 16개로 잘라요. 자른 끝은 사포로 다듬어요. 끈은 30 cm 한 줄이에요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/494/step-02.webp",
+   "text": "받침틀을 뒤판에 대고 10 mm 꼬치 16개를 I15, L15, O15, R15, U15, I13, L13, O13, R13, U13, P10, P6, Q6, S6, U6, U7 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(끈 기둥 둘과 걸이 못이 한 몸)",
+     "n": 1,
+     "icon": "steps/494/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 16,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/494/step-03.webp",
+   "text": "책상 위에서 집게를 맞춰요. 오른쪽 링크, 주황 뒤 팔, 파란 앞 팔의 차례로 겹쳐요. 뒤 팔의 둥근 혹이 앞 팔의 굽은 홈에 들어가야 해요. 뒤끝에 2 mm 고리를 먼저 끼운 25 mm 꼬치 1개를 두 팔 가운데 구멍(가위 핀)에 뒤에서 앞으로 꿰고, 앞에도 2 mm 고리를 1개 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "링크",
+     "n": 1,
+     "icon": "steps/494/part-link.webp"
+    },
+    {
+     "kind": "print",
+     "label": "뒤 팔(주황, 멈춤 혹)",
+     "n": 1,
+     "icon": "steps/494/part-arm-back.webp"
+    },
+    {
+     "kind": "print",
+     "label": "앞 팔(파랑, 멈춤 홈)",
+     "n": 1,
+     "icon": "steps/494/part-arm-front.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/494/step-04.webp",
+   "text": "20 mm 꼬치 1개로 오른쪽 링크와 뒤 팔의 위 끝을, 20 mm 꼬치 1개로 앞 팔의 위 끝과 왼쪽 링크를 이어요. 이번에도 꼬치마다 2 mm 고리를 뒤에 1개, 앞에 1개 끼워요. 고리는 잘 돌 만큼만 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "링크",
+     "n": 1,
+     "icon": "steps/494/part-link.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 4,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/494/step-05.webp",
+   "text": "뒤끝에 2 mm 고리를 끼운 40 mm 꼬치 1개에 오른쪽 링크, 고리 쇠, 왼쪽 링크를 차례로 꿰고(위 핀), 앞에 2 mm 고리를 1개 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "고리 쇠(무거운 추 노릇)",
+     "n": 1,
+     "icon": "steps/494/part-shackle.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/494/step-06.webp",
+   "text": "끈 한쪽 끝을 고리 쇠 위의 작은 구멍에 묶어요. 두 기둥의 홈 위로 넘기고 다른 끝에 손잡이 고리를 묶어요. 매듭은 다음에 길이를 맞춘 뒤 꼭 조여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 고리",
+     "n": 1,
+     "icon": "steps/494/part-handle.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "끈 30 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/494/step-07.webp",
+   "text": "돌을 집게 바로 아래 바닥판에 놓고 끈을 늦춰요. 가위 핀의 둥근 판이 돌 위에 얹히고 발톱이 벌어져요. 이때 손잡이 고리의 가운데가 10번 줄 높이에 오게 끈 길이를 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "돌(옆에 홈)",
+     "n": 1,
+     "icon": "steps/494/part-stone.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/494/step-08.webp",
+   "text": "손잡이를 잡아 천천히 내려요. 발톱이 먼저 홈을 물고 그 다음에 돌이 들려요. 손잡이를 앞으로 조금 빼서 옆의 둥근 못에 걸면 돌이 매달린 채 있어요. 다시 천천히 올려 돌을 내려놓고 발톱이 벌어지는지 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
