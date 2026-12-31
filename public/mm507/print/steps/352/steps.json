@@ -1,0 +1,168 @@
+{
+ "no": 352,
+ "steps": [
+  {
+   "img": "steps/352/step-01.webp",
+   "text": "꼬치를 잘라요. 30 mm 1개, 25 mm 1개, 15 mm 10개예요. 자른 끝은 사포로 다듬어요. 면실 90 cm를 준비하고 한쪽 끝에 매듭을 두 번 겹쳐 지어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/352/step-02.webp",
+   "text": "틀을 굴대가 앞으로 나오게 뒤판에 대고, 15 mm 꼬치 8개를 G2, O2, G3, O3, G7, O7, H14, N14 구멍에 앞에서 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "틀(A 자 모양 판과 굴대가 한 몸)",
+     "n": 1,
+     "icon": "steps/352/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 8,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/352/step-03.webp",
+   "text": "실의 매듭을 두 통의 뒤 턱 홈에 걸어요. 매듭은 뒤 턱 뒤에 두고, 실은 홈을 지나 넓은 뒤 턱 바로 앞의 굵은 통으로 나와요. 두 통을 굴대에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "두 통(굵은 통과 가는 통, 육각 돌기가 한 몸)",
+     "n": 1,
+     "icon": "steps/352/part-drum.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "면실 90 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/352/step-04.webp",
+   "text": "손잡이를 육각 돌기에 끼워요. 누름 원판을 굴대 끝에 대고 15 mm 꼬치 1개를 원판을 지나 굴대 구멍에 꼭 끼워요. 두 통이 가볍게 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이(팔과 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/352/part-crank.webp"
+    },
+    {
+     "kind": "print",
+     "label": "누름 원판",
+     "n": 1,
+     "icon": "steps/352/part-cap.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/352/step-05.webp",
+   "text": "I15 구멍에 25 mm 꼬치 1개를 꽂고 4 mm 고리, 고정 도르래, 2 mm 고리를 차례로 끼워요. M15 구멍에는 30 mm 꼬치 1개를 꽂고 4 mm 고리 2개와 2 mm 고리 1개, 고정 도르래, 2 mm 고리를 차례로 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 3,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "고정 도르래 바퀴",
+     "n": 2,
+     "icon": "steps/352/part-pulley.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/352/step-06.webp",
+   "text": "손잡이를 위로 둬요. 실을 굵은 통에 시계 방향으로 1바퀴 감아 왼쪽에서 위로 올려, 왼쪽 도르래를 넘겨 안쪽으로 내려요. 추의 두 옆판 사이에 움직도르래 바퀴를 넣고 실을 바퀴 밑에 건 뒤 15 mm 꼬치 1개를 꿰어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "면실 90 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "추(움직도르래 틀과 한 몸)",
+     "n": 1,
+     "icon": "steps/352/part-weight.webp"
+    },
+    {
+     "kind": "print",
+     "label": "움직도르래 바퀴",
+     "n": 1,
+     "icon": "steps/352/part-sheave.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/352/step-07.webp",
+   "text": "실을 오른쪽 도르래 안쪽에서 위로 넘겨 바깥으로 내리고, 가는 통에 반시계 방향으로 2바퀴 감아요(오른쪽에서 위로 올라가는 모양). 끝을 앞 턱의 홈으로 빼요. 움직도르래 꼬치 끝이 틀의 십자 표시 앞에 오게 당기고 앞에서 매듭을 두 번 지어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "면실 90 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/352/step-08.webp",
+   "text": "손잡이 기둥 끝을 잡고 반시계 방향으로 천천히 1바퀴까지만 돌려 보고, 다시 시계 방향으로 돌려 처음 자리로 내려요. 손잡이가 한 바퀴 도는 동안 추가 얼마나 올라가는지 재어 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
