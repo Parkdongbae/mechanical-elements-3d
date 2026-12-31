@@ -1,0 +1,70 @@
+{
+ "no": 403,
+ "steps": [
+  {
+   "img": "steps/403/step-01.webp",
+   "text": "이 기계는 눕힌 뒤판에서 써요. 지름 5 mm 대나무 꼬치를 20 mm 2개, 15 mm 7개로 잘라 자른 끝을 사포로 다듬고, 뒤판은 바닥판에서 빼서 구멍 면이 위를 보게 책상에 눕혀요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/403/step-02.webp",
+   "text": "눕힌 뒤판에 호 본을 금이 위로 보이게 올려 구멍을 맞춰요. 20 mm 꼬치 2개를 G8, O8 구멍에, 15 mm 꼬치 7개를 G3, K3, O3, I5, M5, D12, R12 구멍에 호 본을 지나 끝까지 눌러 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "호 본(원호와 현과 화살을 새기고 핀 기둥 둘이 선 판)",
+     "n": 1,
+     "icon": "steps/403/part-plate.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 7,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/403/step-03.webp",
+   "text": "각 틀을 손잡이가 위로, 꼭짓점이 먼 쪽을 보게 들고 두 홈을 G8 과 O8 의 핀 기둥에 끼워 호 본 위에 얹어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "각 틀(두 비스듬한 자와 손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/403/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/403/step-04.webp",
+   "text": "넓은 고리 2개를 G8 과 O8 꼬치 끝에 눌러요. 틀이 뻑뻑하지 않게 틀 위에 살짝 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "넓은 고리(틀이 들리지 않게)",
+     "n": 2,
+     "icon": "steps/403/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/403/step-05.webp",
+   "text": "손잡이나 틀의 아무 곳을 잡고 왼쪽과 오른쪽으로 밀어요. 홈 끝에 핀이 닿으면 멈춰요. 꼭짓점 구멍 속에 호 본의 둥근 금이 늘 보이는지 살펴봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
