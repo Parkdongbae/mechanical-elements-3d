@@ -1,0 +1,200 @@
+{
+ "no": 335,
+ "steps": [
+  {
+   "img": "steps/335/step-01.webp",
+   "text": "꼬치를 잘라요. 30 mm 12개, 25 mm 2개, 20 mm 2개, 15 mm 4개예요. R12 구멍에 25 mm, C7 구멍에 20 mm 꼬치를 뒤판 뒷면과 나란하게 꽂고 2 mm 멈춤 고리를 1개씩 끼워 뒤판까지 밀어요. J9 구멍과 K15 구멍에는 15 mm 꼬치를 1개씩 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/335/step-02.webp",
+   "text": "책상에서 핀을 뒷면과 나란하게 심어요. 빔의 끝 구멍(E)과 가운데 구멍(P)에 15 mm, 반지름 막대의 큰 눈 구멍(N)에 30 mm, 넓은 주 링크의 큰 눈 구멍(M)에 20 mm 꼬치를 꽂아요. 25 mm 꼬치는 손잡이 기둥에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "빔(손잡이 기둥과 축 통이 한 몸)",
+     "n": 1,
+     "icon": "steps/335/part-beam.webp"
+    },
+    {
+     "kind": "print",
+     "label": "반지름 막대 G·N(가장 긴 막대)",
+     "n": 1,
+     "icon": "steps/335/part-rbar.webp"
+    },
+    {
+     "kind": "print",
+     "label": "주 링크 E·M(넓은 링크)",
+     "n": 1,
+     "icon": "steps/335/part-main.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/335/step-03.webp",
+   "text": "빔을 R12 꼬치에, 반지름 막대를 C7 꼬치에 끼우고 앞에 2 mm 멈춤 고리를 1개씩 끼워요. E, P, N 핀에도 2 mm 멈춤 고리를 1개씩 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 5,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/335/step-04.webp",
+   "text": "빔을 수평으로 잡고 주 링크를 E 핀에 걸어 아래로 늘어뜨려요. 좁은 뒤 링크는 작은 눈을 P 핀에, 큰 눈을 N 핀에 끼워요. E, P 앞에 2 mm 고리, N 핀에 4 mm 고리 2개, M 핀에 2 mm 고리 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 링크 P·N(좁은 링크)",
+     "n": 1,
+     "icon": "steps/335/part-back.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/335/step-05.webp",
+   "text": "M 핀에 십자머리를 끼워 피스톤이 아래로 늘어지게 하고 2 mm 멈춤 고리 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "십자머리(피스톤 막대와 피스톤이 한 몸)",
+     "n": 1,
+     "icon": "steps/335/part-head.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/335/step-06.webp",
+   "text": "평행 막대의 작은 눈을 M 핀에, 큰 눈을 N 핀에 한꺼번에 끼우고 앞에 2 mm 멈춤 고리를 1개씩 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "평행 막대 M·N(짧은 막대)",
+     "n": 1,
+     "icon": "steps/335/part-pbar.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/335/step-07.webp",
+   "text": "안내틀의 곧은 자가 십자머리 왼쪽에, 실린더 벽이 피스톤 오른쪽에 오게 대고 30 mm 꼬치 11개를 C12, D11, E4, F1, F2, F3, F4, F10, F11, F12, F13 구멍에 앞에서 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "안내틀(곧은 자와 실린더가 한 몸)",
+     "n": 1,
+     "icon": "steps/335/part-guide.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 11,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/335/step-08.webp",
+   "text": "오른쪽 손잡이 기둥을 잡고 천천히 올렸다 내렸다 해요. 십자머리와 곧은 자 사이 틈은 그대로인데, 빔 끝과의 틈은 벌어졌다 좁아졌다 해요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
