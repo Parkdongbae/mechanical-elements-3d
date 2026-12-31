@@ -26,18 +26,18 @@ MODEL = "m332"
 DEG = math.pi / 180
 
 # ═════════════════ 자리 ═════════════════
-H_A, H_F, H_ST = "F3", "S11", "M6"                     # 레버 축, 반지름 막대 고정점, 레버가 올라가다 멈추는 꼬치
-H_FR = ["L7", "L8", "L9", "Q3", "Q4", "Q5", "S6", "S14", "S15", "Q15", "T14"]                 # 안내틀 꼬치
+H_A, H_F, H_ST = "F3", "T11", "M6"                     # 레버 축, 반지름 막대 고정점, 레버가 올라가다 멈추는 꼬치
+H_FR = ["M7", "M8", "M9", "Q3", "Q4", "Q5", "S6", "S14", "S15", "Q15", "T14"]                 # 안내틀 꼬치
 AA, FF, ST = K.hole(H_A), K.hole(H_F), K.hole(H_ST)
 AP1 = 45.0                                             # 레버 축에서 가운데 핀까지
 AP2 = 90.0                                             # 레버 축에서 끝 핀까지
-BF = FF[0] - AA[0] - AP1                               # 반지름 막대 길이(85)
+BF = FF[0] - AA[0] - AP1                               # 반지름 막대 길이(95)
 CL = FF[1] - AA[1]                                     # C·D 막대의 가운데 핀에서 C까지(80)
 KK = AP2 / AP1                                         # 평행사변형이 키우는 배수(2)
-LL = KK * CL * BF / (AP1 + BF)                         # 측면 막대 길이 = C·D 막대의 가운데 핀에서 D까지(104.6)
+LL = KK * CL * BF / (AP1 + BF)                         # 측면 막대 길이 = C·D 막대의 가운데 핀에서 D까지(108.6)
 EX = AA[0] + AP2                                       # 십자머리가 지나는 곧은 선의 x(40)
 PHI_M = 12.0                                           # 흔드는 각(양쪽)
-HAND_X, HAND_Y = -42.0, 14.0                            # 손잡이 기둥(레버 좌표): 바닥에 손가락이 안 닿게 꼬리를 위로 올림
+HAND_X, HAND_Y = -40.0, 14.0                            # 손잡이 기둥(레버 좌표): 바닥에 손가락이 안 닿게 꼬리를 위로 올림
 HAND_R = math.hypot(HAND_X, HAND_Y)                    # 레버 축에서
 
 # 레버
@@ -51,6 +51,11 @@ W_RB, R_RB = 8.0, 6.0                                  # 반지름 막대, 평�
 R_E = 5.5                                              # 평행 막대 E 눈
 W_CD, R_CD = 10.0, 6.0                                 # C·D 막대
 W_SR, R_SR = 13.0, 7.0                                 # 측면 막대
+# 관절 둥근 판(손가락 끼임 막기): 핀과 가운데가 같은 둥근 테는 돌아도 모양이 그대로라, 두 막대 사이 모서리에 손가락이 못 닿음
+R_DE = 15.0                                            # 측면 막대의 E 둥근 판 반지름
+PAD_CD, PAD_CD_D = 19.5, 10.0                          # C·D 막대 넓은 판: C 쪽 반폭, D 쪽 반폭(차츰 좁아짐)
+PAD_RB, PAD_RBL = 9.0, 18.0                            # 반지름 막대의 C 끝 넓은 판의 반폭, 길이
+E_CUT = 11.0                                           # E 둥근 판은 오른쪽을 여기서 잘라 냄(긴 벽 앞)
 # 십자머리와 피스톤(E가 원점)
 XH_HW, XH_HH = 11.0, 7.0                               # 십자머리 반폭, 반높이
 ROD_W, ROD_T = 7.0, 3.0                                # 피스톤 막대 폭과 두께(얇게: 뒤로 눌려도 안 부러지게)
@@ -60,10 +65,10 @@ WALL_L, WALL_R = EX - XH_HW - GAP, EX + XH_HW + GAP     # 27.5, 52.5
 
 # 안내틀(앞에서 본 모양)
 LW_X0 = 16.5                                           # 왼쪽 벽의 바깥
-RW_X1 = 62.0                                           # 오른쪽 긴 벽(곧은 자)의 바깥
+RW_X1 = 58.0                                           # 오른쪽 긴 벽(곧은 자)의 바깥
 CAP_Y0, CAP_Y1 = 47.0, 52.0                            # 실린더 바닥
 LW_Y1, RW_Y1 = 96.0, 166.0
-P_L = (4.0, 74.0, WALL_L, 105.0)                       # 왼쪽 받침 다리(C·D 막대 오른쪽, 반지름 막대 아래)
+P_L = (15.2, 74.0, WALL_L, 105.0)                    # 왼쪽 받침 다리(C·D 막대 오른쪽, 반지름 막대 아래)
 P_R1 = (55.0, 33.0, 106.0, 76.0)                       # 오른쪽 아래 받침 다리(넓게: 안 뽑히게)
 P_R2 = (55.0, 144.0, 96.0, 166.0)                      # 오른쪽 위 받침 다리
 
@@ -139,9 +144,21 @@ def lever_plan(holes=True):
     return g.difference(unary_union([K.turn_hole(0, 0), K.fit_hole(AP1, 0), K.fit_hole(AP2, 0)]))
 
 
+def rbar_outline():
+    return unary_union([bar(BF, W_RB, R_RB), box(BF - PAD_RBL, -PAD_RB, BF, PAD_RB), circ(PAD_RB, (BF, 0.0))])
+
+
+def cd_outline():
+    return unary_union([bar(LL, W_CD, R_CD, True), circ(R_CD, (0.0, CL)), unary_union([circ(PAD_CD, (0.0, CL)), circ(PAD_CD_D, (0.0, LL))]).convex_hull])
+
+
+def side_outline():
+    return unary_union([bar(LL, W_SR, R_SR, True), circ(R_DE, (0.0, LL)).intersection(box(-R_DE - 1, 0.0, E_CUT, LL + R_DE + 1))])
+
+
 def rbar_plan():
-    """반지름 막대(F가 원점, +x가 C)"""
-    return bar(BF, W_RB, R_RB).difference(unary_union([K.turn_hole(0, 0), K.fit_hole(BF, 0)]))
+    """반지름 막대(F가 원점, +x가 C). F 둘레의 둥근 판이 긴 벽과의 사이에 손가락이 못 닿게 함"""
+    return rbar_outline().difference(unary_union([K.turn_hole(0, 0), K.fit_hole(BF, 0)]))
 
 
 def pbar_plan():
@@ -152,13 +169,12 @@ def pbar_plan():
 
 def cd_plan():
     """C·D 막대(레버 가운데 핀이 원점, +y가 위)"""
-    g = unary_union([bar(LL, W_CD, R_CD, True), circ(R_CD, (0.0, CL))])
-    return g.difference(unary_union([K.turn_hole(0, y) for y in (0.0, CL, LL)]))
+    return cd_outline().difference(unary_union([K.turn_hole(0, y) for y in (0.0, CL, LL)]))
 
 
 def side_plan():
     """측면 막대(레버 끝 핀이 원점, +y가 위)"""
-    return bar(LL, W_SR, R_SR, True).difference(unary_union([K.turn_hole(0, 0), K.turn_hole(0, LL)]))
+    return side_outline().difference(unary_union([K.turn_hole(0, 0), K.turn_hole(0, LL)]))
 
 
 def head_plan():
@@ -290,10 +306,10 @@ def flat_make(m):
 FLAT = "눕혀서 뽑아요(서포트 없이)"
 PARTS = [
     dict(file="332-lever.stl", label="측면 레버(손잡이 기둥과 축 통이 한 몸)", count=1, make=lambda: flat_make(lever_local()), pose="평평한 뒷면을 바닥에 놓고 손잡이 기둥이 위로 서게 뽑아요(서포트 없이)"),
-    dict(file="332-rbar.stl", label="반지름 막대 F·C", count=1, make=lambda: flat_make(rbar_local()), pose=FLAT),
+    dict(file="332-rbar.stl", label="반지름 막대 F·C(C 끝이 넓음)", count=1, make=lambda: flat_make(rbar_local()), pose=FLAT),
     dict(file="332-pbar.stl", label="평행 막대 E·D(가장 짧은 막대)", count=1, make=lambda: flat_make(pbar_local()), pose=FLAT),
-    dict(file="332-cd.stl", label="C·D 막대(구멍 셋)", count=1, make=lambda: flat_make(cd_local()), pose=FLAT),
-    dict(file="332-side.stl", label="측면 막대(넓은 긴 막대)", count=1, make=lambda: flat_make(side_local()), pose=FLAT),
+    dict(file="332-cd.stl", label="C·D 막대(C 쪽이 넓은 판, 구멍 셋)", count=1, make=lambda: flat_make(cd_local()), pose=FLAT),
+    dict(file="332-side.stl", label="측면 막대(위 끝이 둥근 판)", count=1, make=lambda: flat_make(side_local()), pose=FLAT),
     dict(file="332-head.stl", label="십자머리(피스톤 막대와 피스톤이 한 몸)", count=1, make=lambda: flat_make(head_local()), pose=FLAT),
     dict(file="332-guide.stl", label="안내틀(실린더와 곧은 자, 받침 다리가 한 몸)", count=1, make=lambda: flat_make(guide_asm().rotate((180, 0, 0))), pose="평평한 앞면을 바닥에 놓고 받침 다리가 위로 서게 뽑아요(서포트 없이)"),
 ]
@@ -344,6 +360,7 @@ GUIDE = dict(
         "실린더는 둥근 통 대신 앞이 트인 두 벽과 바닥이에요. 누르개는 뺐어요. 벽은 피스톤에 닿지 않아요(한쪽 틈 1.5 mm). 곧게 움직이게 하는 것은 벽이 아니라 막대들이에요.",
         "오른쪽 긴 벽(곧은 자)은 모델에 없어요. 십자머리가 곧게 가는지 눈으로 견주려고 더했어요.",
         "앞뒤 차례를 바꿨어요. 십자머리와 피스톤 막대를 측면 막대 앞에 두어 곧게 움직이는 것이 잘 보이게 했어요.",
+        "C·D 막대의 넓은 판, 반지름 막대의 넓은 C 끝, 측면 막대 위 끝의 둥근 판은 모델에 없어요. 막대 사이 모서리에 손가락이 끼지 않게 더했어요. 핀 사이 길이는 그대로라 움직임은 같아요.",
         "핀 구멍에는 조금씩 놀이가 있어 십자머리가 1 mm 안쪽으로 흔들릴 수 있어요.",
     ],
     note="모든 부품이 서포트(허공에 뜬 곳을 받치는 기둥) 없이 뽑혀요. 벽 4겹(바깥 테두리를 네 번 찍는 두께), 채움(속을 채우는 비율) 15퍼센트로 해요. "
@@ -494,11 +511,11 @@ def pinch_bodies(e):
     return {"측면 레버": ("W", fat(lever_plan(False)), Z11),
             "레버 축 통": ("W", fat(circ(HUB_R)), Z_HUB),
             "손잡이 기둥": ("W", fat(circ(H_POST / 2, (HAND_X, HAND_Y))), Z_HEND),
-            "반지름 막대": ("R", fat(bar(BF, W_RB, R_RB)), Z11),
+            "반지름 막대": ("R", fat(rbar_outline()), Z11),
             "평행 막대": ("B", fat(unary_union([K.stadium((0, 0), (AP2 - AP1, 0), W_RB), circ(R_RB), circ(R_E, (AP2 - AP1, 0.0))])), Z11),
-            "C·D 막대": ("Q", fat(unary_union([bar(LL, W_CD, R_CD, True), circ(R_CD, (0.0, CL))])), Z21),
+            "C·D 막대": ("Q", fat(cd_outline()), Z21),
             "C·D 막대의 고리": ("Q", fat(unary_union([at(0.0), at(CL), at(LL)])), ZS[1] + 2.0),
-            "측면 막대": ("S", fat(bar(LL, W_SR, R_SR, True)), Z21),
+            "측면 막대": ("S", fat(side_outline()), Z21),
             "끝 핀 고리": ("S", fat(at(0.0)), ZS[1] + 2.0),
             "십자머리": ("H", fat(head_plan()), Z31),
             "E 핀 고리": ("H", fat(r_), Z31 + 2.2),
@@ -513,30 +530,74 @@ def pinch_bodies(e):
             "바닥판": ("fix", fat(box(K.BOARD_X[0], 0, K.BOARD_X[1], K.BASE_TOP)), 63.0)}
 
 
-def pinch_skip():
-    pin = "핀으로 이어진 관절"
-    out = {frozenset(q): pin for q in (("측면 레버", "C·D 막대"), ("측면 레버", "C·D 막대의 고리"), ("측면 레버", "측면 막대"), ("측면 레버", "끝 핀 고리"),
-                                       ("반지름 막대", "C·D 막대"), ("반지름 막대", "C·D 막대의 고리"), ("반지름 막대", "고정점 고리"),
-                                       ("평행 막대", "C·D 막대"), ("평행 막대", "C·D 막대의 고리"), ("평행 막대", "측면 막대"), ("평행 막대", "십자머리"), ("평행 막대", "E 핀 고리"),
-                                       ("측면 막대", "십자머리"), ("측면 막대", "E 핀 고리"))}
-    gap = f"십자머리와 피스톤의 뒷면(z {Z30:g})이 뒤 막대의 앞면(z {Z21:g})보다 {Z30 - Z21:.1f} mm 앞이라 손가락이 사이에 못 들어감"
-    out[frozenset(("십자머리", "C·D 막대"))] = gap
-    out[frozenset(("십자머리", "끝 핀 고리"))] = f"앞뒤 틈 {Z30 - ZS[1] - 2:.2f} mm 라 손가락이 못 들어감"
-    out[frozenset(("십자머리", "오른쪽 긴 벽"))] = f"늘 {GAP:g} mm 틈(곧게만 움직임)이라 손가락이 못 들어감"
-    out[frozenset(("십자머리", "실린더 왼쪽 벽"))] = f"늘 {GAP:g} mm 틈(곧게만 움직임)이라 손가락이 못 들어감"
-    low = f"긴 벽의 뒷면(z {ZR:g})이 {{}}의 앞면(z {Z11:g})보다 {ZR - Z11:.1f} mm 앞일 뿐이라 앞뒤로 어긋나고 손가락이 사이에 못 들어감"
-    out[frozenset(("반지름 막대", "오른쪽 긴 벽"))] = low.format("반지름 막대")
+PIN_R = 11.0                                          # 핀으로 이어진 짝에서 빼는 핀 가운데 둘레 반지름(n336 과 같음)
+
+
+def joints():
+    """핀으로 이어진 짝 [(가, 나, 핀 이름, 가의 제 좌표에서 핀 자리, 나의 제 좌표에서 핀 자리)]"""
+    p1, p2, c0 = (AP1, 0.0), (AP2, 0.0), (0.0, 0.0)
+    out = [("측면 레버", n, "가운데", p1, c0) for n in ("C·D 막대", "C·D 막대의 고리")]
+    out += [("측면 레버", n, "끝", p2, c0) for n in ("측면 막대", "끝 핀 고리")]
+    out += [("반지름 막대", n, "C", (BF, 0.0), (0.0, CL)) for n in ("C·D 막대", "C·D 막대의 고리")]
+    out += [("평행 막대", n, "D", c0, (0.0, LL)) for n in ("C·D 막대", "C·D 막대의 고리")]
+    out += [("평행 막대", "측면 막대", "E", (AP2 - AP1, 0.0), (0.0, LL))]
+    out += [(a, b, "E", c0, (AP2 - AP1, 0.0)) for a in ("십자머리", "E 핀 고리") for b in ("평행 막대",)]
+    out += [(a, "측면 막대", "E", c0, (0.0, LL)) for a in ("십자머리", "E 핀 고리")]
     return out
+
+
+def cut_bodies(k, e):
+    """k 번째 핀 짝: 두 몸에서 핀 가운데 둘레 반지름 PIN_R 만 잘라 낸 것"""
+    a, b, _, pa, pb = joints()[k]
+    B = pinch_bodies(e)
+    return {n: (B[n][0], B[n][1].difference(circ(PIN_R, p, 96)), B[n][2]) for n, p in ((a, pa), (b, pb))}
+
+
+def joint_list():
+    """잘라 내고도 남는 살이 있는 핀 짝의 번호(고리가 통째로 핀 둘레 안이면 남는 것이 없음)"""
+    return [k for k in range(len(joints())) if all(g.area > 1.0 for _, g, _ in cut_bodies(k, 0.0).values())]
+
+
+def pinch_skip():
+    out = {frozenset((a, b)): "핀 둘레만 빼고 따로 셈" for a, b, *_ in joints()}
+    out[frozenset(("반지름 막대", "고정점 고리"))] = "제 축의 멈춤 고리"
+    return out
+
+
+def _fn(t, e):
+    s = state(t)
+    return {"W": (t, AA), "R": (s["rb"], FF), "B": (t, s["D"]), "Q": (s["up"], s["P1"]), "S": (s["up"], s["P2"]), "H": (0.0, s["E"])}
+
+
+def finger_solids(path, tt, e):
+    return [*statics().values(), *movers(tt).values()]
+
+
+def _pinch(bodies, skip, groups):
+    path = X.Path("손잡이를 끝에서 끝까지 흔듦", _fn, -PHI_M, PHI_M, "swing", hand=[("W", (HAND_X, HAND_Y))], same="막대 길이(핀 사이)로 정해지고 뽑기 오차에 안 바뀜")
+    why = "핀 구멍 놀음 0.2 mm 는 윤곽 오차 0.3 mm 안"
+    return X.Pinch(bodies, [path], skip=skip, no_play={g: why for g in groups}, rules=True, confirm=X.no_finger(finger_solids))
 
 
 @lru_cache(None)
 def nip():
-    def fn(t, e):
-        s = state(t)
-        return {"W": (t, AA), "R": (s["rb"], FF), "B": (t, s["D"]), "Q": (s["up"], s["P1"]), "S": (s["up"], s["P2"]), "H": (0.0, s["E"])}
-    path = X.Path("손잡이를 끝에서 끝까지 흔듦", fn, -PHI_M, PHI_M, "swing", hand=[("W", (HAND_X, HAND_Y))], same="막대 길이(핀 사이)로 정해지고 뽑기 오차에 안 바뀜")
-    why = "핀 구멍 놀음 0.2 mm 는 윤곽 오차 0.3 mm 안"
-    return X.Pinch(pinch_bodies, [path], skip=pinch_skip(), no_play={g: why for g in "WRBQSH"})
+    return _pinch(pinch_bodies, pinch_skip(), "WRBQSH")
+
+
+@lru_cache(None)
+def joint_nip(k):
+    groups = [g for g, _, _ in cut_bodies(k, 0.0).values()]
+    return _pinch(lambda e: cut_bodies(k, e), {}, [g for g in groups if g != "fix"])
+
+
+def joint_values(J):
+    """핀 짝마다 (이름, 지름 16 의 가장 센 힘, 가는 손가락의 가장 센 힘, 통과, 글, 규칙으로 뺀 자리)"""
+    out = []
+    for k in joint_list():
+        r = joint_nip(k).merge([J[f"joint_nip({k}).run(0, 1)"]])
+        a, b, pin = joints()[k][:3]
+        out.append((f"{a}~{b}({pin} 핀)", r["F16"], r["F10"], r["ok"], r["text"]))
+    return out
 
 
 # ═════════════════ 검사 ═════════════════
@@ -629,8 +690,12 @@ def check():
     hv = hands()
     rows.add(*X.lock_row({"측면 레버": X.turn_lock(J_A, hv)}))
     rows.add(*X.hand_row({"손잡이 흔들기(1 뉴턴 짐은 십자머리에)": hand_table()}))
-    J, cpu = X.run_jobs(__file__, [*X.pinch_jobs("nip()", 4)])
+    jj = [f"joint_nip({k}).run(0, 1)" for k in joint_list()]
+    J, cpu = X.run_jobs(__file__, [*X.pinch_jobs("nip()", 4), *jj])
     rows.pinch(nip().merge([J[j] for j in X.pinch_jobs("nip()", 4)]), "손가락 끼임: 레버와 바닥, 막대와 막대, 피스톤과 실린더 바닥")
+    jv = joint_values(J)
+    rows.add(f"핀으로 이어진 짝의 손가락 끼임(핀 가운데 둘레 {PIN_R:g} mm 만 빼고, 공통 셈): 누르는 힘 {X.PINCH_LIM:.1f} 뉴턴 아래", all(v[3] for v in jv),
+             "; ".join(f"{n} 지름 16 {a:.1f}, 가는 손가락 {b:.1f} 뉴턴" + ("" if ok else " 넘음(" + t[:300] + ")") for n, a, b, ok, t in jv))
     rows.stress(stress_rows(), note="손잡이를 흔드는 힘은 10 뉴턴, 잡고 누르는 힘은 50 뉴턴, 가는 막대를 손가락으로 누르는 힘은 10 뉴턴")
     rows.pegs(pull(), len(H_FR))
     v, who, n = X.overlap(statics(), movers, POSES)
