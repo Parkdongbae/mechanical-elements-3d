@@ -1,0 +1,118 @@
+{
+ "no": 460,
+ "steps": [
+  {
+   "img": "steps/460/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 20 mm 4개, 15 mm 11개로 잘라요. 자른 끝은 사포로 다듬어요. 땅과 물을 새긴 본을 뒤판에 대고 15 mm 꼬치 10개를 A1, A8, A15, C1, C15, P1, R1, R9, T8, T15 구멍에 뒤판 뒷면과 나란하게 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "본(땅, 웅덩이, 물길을 새긴 판)",
+     "n": 1,
+     "icon": "steps/460/part-panel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/460/step-02.webp",
+   "text": "20 mm 꼬치 2개를 E5(돌쩌귀), M14(지렛대 축) 구멍에, 15 mm 꼬치 1개를 O14(멈춤) 구멍에 뒤판 뒷면과 나란하게 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/460/step-03.webp",
+   "text": "물푸개를 E5 꼬치에 끼워요. 지렛대는 둥근 홈이 O14 꼬치에 들어가게 M14 꼬치에 끼워요. 두 축에 2 mm 고리를 1개씩 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "물푸개(핀 기둥이 한 몸)",
+     "n": 1,
+     "icon": "steps/460/part-scoop.webp"
+    },
+    {
+     "kind": "print",
+     "label": "지렛대(홈 둘, 손잡이가 한 몸)",
+     "n": 1,
+     "icon": "steps/460/part-lever.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/460/step-04.webp",
+   "text": "물푸개 기둥 끝의 구멍에 20 mm 꼬치 1개를, 지렛대의 1번 홈(안쪽)에 20 mm 꼬치 1개를 바닥까지 꽂아요. 이것이 두 핀이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/460/step-05.webp",
+   "text": "연결봉의 두 구멍을 두 핀에 끼우고, 핀마다 2 mm 고리를 1개씩 눌러요. 고리는 연결봉이 잘 돌 만큼만 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결봉",
+     "n": 1,
+     "icon": "steps/460/part-pitman.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/460/step-06.webp",
+   "text": "손잡이를 눌렀다 들었다 해요. 물푸개가 낮은 물에 잠겼다가 올라와 돌쩌귀 쪽이 낮아지는지 봐요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/460/step-07.webp",
+   "text": "지렛대 핀의 고리를 빼고 연결봉을 들어 낸 뒤, 핀 꼬치를 뽑아 2번 홈(바깥)에 꽂아요. 연결봉과 고리를 다시 끼우고, 흔들리는 크기를 1번 홈과 견주어요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
