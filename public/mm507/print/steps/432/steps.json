@@ -1,0 +1,116 @@
+{
+ "no": 432,
+ "steps": [
+  {
+   "img": "steps/432/step-01.webp",
+   "text": "꼬치를 잘라요. 25 mm 1개, 15 mm 10개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/432/step-02.webp",
+   "text": "홈통 틀을 뒤판에 대고 15 mm 꼬치 10개를 A4, A8, A14, B14, P14, R15, R7, U8, Q3, U1 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈통 틀(홈통과 바퀴 뒤 받침이 한 몸)",
+     "n": 1,
+     "icon": "steps/432/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/432/step-03.webp",
+   "text": "25 mm 꼬치 1개를 I9 구멍에 끝까지 꽂아요. 이것이 바퀴의 축이에요. 꼬치에 비누나 양초를 살짝 문지르면 바퀴가 더 잘 돌아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/432/step-04.webp",
+   "text": "물레바퀴를 축에 끼워요. 그다음 멈춤 고리 2 mm 1개를 끼우되 바퀴에 닿지 않게 아주 조금 띄워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "물레바퀴(널판 10장)",
+     "n": 1,
+     "icon": "steps/432/part-wheel.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/432/step-05.webp",
+   "text": "가슴 벽을 받이의 튀어나온 이에 맞춰 얹어요. 둘을 함께 바퀴 아래에 밀어 넣어 뒤판에 붙여요. 받이 왼쪽 끝은 바닥판 왼쪽 끝에 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "아랫물길 받이",
+     "n": 1,
+     "icon": "steps/432/part-tray.webp"
+    },
+    {
+     "kind": "print",
+     "label": "가슴 벽(바퀴 아래를 감싸는 둥근 벽, 다리가 한 몸)",
+     "n": 1,
+     "icon": "steps/432/part-wall.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/432/step-06.webp",
+   "text": "추 1개를 홈통 오른쪽에 올려놓고 손을 떼요. 추가 굴러가 널판에 얹히면 바퀴가 어느 쪽으로 도는지, 추가 어디까지 실려 가는지 봐요. 추가 널판 끝에 걸쳐 멈추면 바퀴를 살짝 밀어 줘요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "물 추(짧은 원기둥)",
+     "n": 1,
+     "icon": "steps/432/part-weight.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/432/step-07.webp",
+   "text": "추를 하나씩 이어서 올려 보고, 받이에 모인 추를 다시 홈통으로 옮겨요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "물 추(짧은 원기둥)",
+     "n": 3,
+     "icon": "steps/432/part-weight.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/432/step-08.webp",
+   "text": "견주어 보기: 받이는 그대로 두고 가슴 벽만 앞으로 빼낸 다음 다시 추를 올려요. 추가 어디에서 빠지고 바퀴가 얼마나 도는지 견주어 봐요. 다 보면 벽을 도로 끼워요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
