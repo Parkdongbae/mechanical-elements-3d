@@ -9,15 +9,22 @@
   },
   {
    "img": "steps/328/step-02.webp",
-   "text": "15 mm 꼬치 2개를 J5·L5 구멍에 뒷면과 같게 꽂아요. 두 꼬치 사이로 피스톤 막대의 두꺼운 살이 오르내려요.",
+   "text": "17 mm 꼬치를 K5 구멍에 뒷면과 같게 꽂고 2 mm 고리를 끼워요. 이 꼬치 하나가 가운데 판의 긴 구멍 속에서 누르개 노릇을 해요.",
    "optional": false,
    "parts": [
     {
      "kind": "skewer",
-     "label": "15 mm 꼬치",
-     "n": 2,
-     "len": 15,
+     "label": "17 mm 꼬치",
+     "n": 1,
+     "len": 17,
      "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
     }
    ]
   },
@@ -69,13 +76,13 @@
    "parts": [
     {
      "kind": "print",
-     "label": "톱니바퀴 왼쪽(크랭크 한 몸, 이가 크랭크 쪽)",
+     "label": "톱니바퀴 왼쪽(핀 턱 한 몸, 이가 핀 쪽)",
      "n": 1,
      "icon": "steps/328/part-gear-left.webp"
     },
     {
      "kind": "print",
-     "label": "톱니바퀴 오른쪽(크랭크 한 몸, 골이 크랭크 쪽)",
+     "label": "톱니바퀴 오른쪽(핀 턱 한 몸, 골이 핀 쪽)",
      "n": 1,
      "icon": "steps/328/part-gear-right.webp"
     },
@@ -97,20 +104,14 @@
   },
   {
    "img": "steps/328/step-06.webp",
-   "text": "가로대 핀 15 mm 꼬치 2개에 2 mm 고리를 뒤끝에서 1 mm 남기고 끼운 뒤 막대를 하나씩 끼우고, 가로대 구멍에 뒤에서 앞면까지 밀어 넣어요. 막대가 가볍게 돌아야 해요.",
+   "text": "가로대 양 끝 구멍에 15 mm 꼬치 2개를 뒷면과 같게 꽂아요. 긴 구멍을 K5 꼬치에 끼우고 2 mm 고리로 막아요.",
    "optional": false,
    "parts": [
     {
      "kind": "print",
-     "label": "가로대 + 피스톤 막대 + 피스톤(한 몸)",
+     "label": "가로대 + 피스톤 막대(가운데 판, 한 몸)",
      "n": 1,
      "icon": "steps/328/part-crosshead.webp"
-    },
-    {
-     "kind": "print",
-     "label": "연결 막대(같은 길이 2개)",
-     "n": 2,
-     "icon": "steps/328/part-rod.webp"
     },
     {
      "kind": "skewer",
@@ -122,7 +123,7 @@
     {
      "kind": "ring",
      "label": "멈춤 고리 2 mm",
-     "n": 2,
+     "n": 1,
      "t": 2,
      "icon": "steps/common/ring2.webp"
     }
@@ -130,13 +131,19 @@
   },
   {
    "img": "steps/328/step-07.webp",
-   "text": "피스톤 막대를 앞에서 두 안내 꼬치 사이에 넣고, 두 막대의 위 구멍을 크랭크 핀에 끼운 뒤 2 mm 고리로 막아요.",
+   "text": "두 막대의 위 구멍은 크랭크 핀에, 아래 구멍은 가로대 핀에 끼우고 2 mm 고리 4개로 막아요. 막대가 가볍게 돌아야 해요.",
    "optional": false,
    "parts": [
     {
+     "kind": "print",
+     "label": "연결 막대(같은 길이 2개)",
+     "n": 2,
+     "icon": "steps/328/part-rod.webp"
+    },
+    {
      "kind": "ring",
      "label": "멈춤 고리 2 mm",
-     "n": 2,
+     "n": 4,
      "t": 2,
      "icon": "steps/common/ring2.webp"
     }
@@ -171,7 +178,7 @@
   },
   {
    "img": "steps/328/step-09.webp",
-   "text": "손잡이를 천천히 돌려요. 두 크랭크가 거울처럼 움직이고 피스톤 막대가 두 꼬치 가운데에서 곧게 오르내리는지 봐요. 막대나 톱니를 세게 밀지 않아요.",
+   "text": "손잡이를 천천히 돌려요. 두 크랭크가 거울처럼 움직이고 가운데 판이 옆으로 흔들리지 않고 곧게 오르내리는지 봐요. 막대나 톱니를 세게 밀지 않아요.",
    "optional": false,
    "parts": []
   }

@@ -1,0 +1,181 @@
+{
+ "no": 346,
+ "steps": [
+  {
+   "img": "steps/346/step-01.webp",
+   "text": "꼬치를 잘라요. 40 mm 2개, 30 mm 12개, 25 mm 1개, 15 mm 1개예요. 자른 끝은 사포로 다듬어요. 뒤 크랭크 원판의 굴대를 뒤 판의 둥근 구멍에 뒤에서 앞으로 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 판(앞 판과 짝)",
+     "n": 1,
+     "icon": "steps/346/part-back.webp"
+    },
+    {
+     "kind": "print",
+     "label": "뒤 크랭크 원판(굴대와 한 몸)",
+     "n": 1,
+     "icon": "steps/346/part-crank-back.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/346/step-02.webp",
+   "text": "뒤 판의 홈에 십자머리 막대를 홈 두 줄이 앞으로, 구멍이 위로 가게 눕혀 넣고 앞 판을 덮어요. 굴대에 와셔를 끼우고, 앞 원판을 굴대 끝의 납작한 면에 맞춰 끼워요. 25 mm 꼬치 1개를 앞에서 가운데 구멍에 끝이 2 mm 남게 꽂고 축 마개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "십자머리 막대(피스톤 막대, 피스톤과 한 몸)",
+     "n": 1,
+     "icon": "steps/346/part-slide.webp"
+    },
+    {
+     "kind": "print",
+     "label": "앞 판(탁자, 실린더, 홈 안내)",
+     "n": 1,
+     "icon": "steps/346/part-front.webp"
+    },
+    {
+     "kind": "print",
+     "label": "굴대 와셔(얇은 큰 고리)",
+     "n": 1,
+     "icon": "steps/346/part-washer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "앞 크랭크 원판",
+     "n": 1,
+     "icon": "steps/346/part-crank-front.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "축 마개(두꺼운 작은 고리)",
+     "n": 1,
+     "icon": "steps/346/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/346/step-03.webp",
+   "text": "40 mm 꼬치 1개에 2 mm 멈춤 고리, 연결 막대의 위 구멍, 4 mm 멈춤 고리 2개를 차례로 끼워요. 15 mm 꼬치 1개에는 2 mm 멈춤 고리, 같은 연결 막대의 아래 구멍, 2 mm 멈춤 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 3,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "연결 막대",
+     "n": 1,
+     "icon": "steps/346/part-rod.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/346/step-04.webp",
+   "text": "두 꼬치를 함께 뒤에서 앞으로 밀어요. 긴 꼬치는 뒤 판의 좁은 틈, 막대의 구멍, 앞 판의 좁은 틈을 지나고, 짧은 꼬치는 뒤 원판의 옆 구멍에 앞면까지 꽂아요. 긴 꼬치 뒤 끝은 뒤에 끼운 멈춤 고리와 나란해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/346/step-05.webp",
+   "text": "앞에 나온 긴 꼬치에 4 mm 멈춤 고리 2개를 끼워요. 40 mm 꼬치 1개를 앞 원판의 작은 통 구멍에 원판 뒷면까지 꽂아요. 앞 연결 막대의 두 구멍을 두 꼬치에 끼운 뒤, 긴 꼬치에는 십자머리 단추를 꼭 끼우고 손잡이 꼬치에는 2 mm 멈춤 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "연결 막대",
+     "n": 1,
+     "icon": "steps/346/part-rod.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "십자머리 단추",
+     "n": 1,
+     "icon": "steps/346/part-button.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/346/step-06.webp",
+   "text": "받침 통 12개를 뒤 판 뒤에 대고 뒤판의 F2, F4, F6, F9, F12, F14, P2, P4, P6, P9, P12, P14 구멍 앞에 세워요. 30 mm 꼬치 12개를 앞에서 두 판과 받침 통을 지나 뒤판 뒷면까지 꽂아요. 틀 밑은 바닥판에 닿아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침 통(판과 뒤판 사이)",
+     "n": 12,
+     "icon": "steps/346/part-spacer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 12,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/346/step-07.webp",
+   "text": "앞으로 길게 나온 손잡이를 잡고 천천히 돌려요. 두 원판이 함께 도는지, 십자머리 단추가 좌우로 흔들리지 않고 곧게 오르내리는지 살펴봐요. 옆에서 보면 뒤 연결 막대도 똑같이 움직여요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}

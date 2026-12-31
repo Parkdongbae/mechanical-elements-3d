@@ -1,17 +1,18 @@
 # 328 카트라이트의 평행 운동 — 출력만으로 만들기(구멍판)
-# 크기와 잇수가 같은 두 톱니바퀴가 맞물려 거꾸로 돌고, 거울처럼 달린 두 크랭크의 같은 길이 막대 둘이 가로대 양 끝을 잡아
-# 가로대 가운데의 피스톤 막대가 옆으로 밀리지 않고 곧게 오르내려요.
+# 크기와 잇수가 같은 두 톱니바퀴가 맞물려 거꾸로 돌고, 거울처럼 달린 두 크랭크 핀의 같은 길이 막대 둘이 가로대 양 끝을 잡아
+# 가로대 가운데의 피스톤 막대(가운데 판)가 옆으로 밀리지 않고 곧게 오르내려요.
 # 원본: src/mm507/models/m328.ts, 키트 kit/k328.ts, 설계표 docs/mm507-sheets/328.md.
-# 원본과 같은 것: 30 이 톱니바퀴 둘, 거울 크랭크, 같은 길이 막대 둘, 가로대 + 피스톤 막대 + 피스톤, 오른쪽 바퀴에 물린 피니언과 플라이휠, 축 사이 거리(원본 39 mm 를 40 mm).
-# 다르게 한 것(까닭은 GUIDE.simplify): 피니언 15 이를 오른쪽 옆에 두고 플라이휠을 작게, 손잡이는 피니언 축, 기둥·들보 없이 뒤판 꼬치, 실린더는 빼고 누르개는 꼬치 둘.
+# 원본과 같은 것: 30 이 톱니바퀴 둘의 거꾸로 돌기, 거울 크랭크, 같은 길이 막대 둘, 가운데 막대의 곧은 움직임, 오른쪽 바퀴에 물린 피니언과 플라이휠.
+# 다르게 한 것(까닭은 GUIDE.simplify): 손가락 끼임 때문에 가로대를 U 자 가로대 + 긴 구멍 난 가운데 판 하나로, 안내는 긴 구멍 속 꼬치 하나, 크랭크 팔 없이 바퀴에 핀 턱.
 # 좌표(mm): 뒤판 좌표 x, y. z 는 뒤판 앞면에서 앞으로. 자세 a = 왼쪽 크랭크 각(도, 반시계).
-# 앞뒤(z): 뒤 고리 0~6 · 플라이휠 2~4.5 · 톱니 6~12 · 크랭크 팔 12~16 · 손잡이 팔 16~24 · 막대 16.4~20.4 · 가로대·피스톤 20.8~26.8.
+# 앞뒤(z): 뒤 고리 0~2 · 플라이휠 0.1~2.1 · 톱니바퀴와 가로대 2.3~8.3 · 핀 턱 8.3~11.3 · 막대 11.5~15.5 · 앞 고리 15.7~17.7.
 import math
 import os
 import sys
 from functools import lru_cache
 
 import manifold3d as mf
+import numpy as np
 from shapely import affinity
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
@@ -30,36 +31,32 @@ M_GEAR_X, M_YG, M_CRANK, M_ROD, M_HALF = 19.5, 126.5, 16.5, 50.0, 18.5
 
 # ═════════════════ 자리와 치수 ═════════════════
 H_L, H_R, H_P = "G12", "O12", "T12"                     # 왼쪽 바퀴, 오른쪽 바퀴, 피니언 축
-H_G = ("J5", "L5")                                      # 피스톤 막대를 사이에 끼워 곧게 잡는 안내 꼬치(원본의 누르개)
+H_G = "K5"                                              # 가운데 판의 긴 구멍 속을 지나는 안내 꼬치 하나(원본의 누르개)
 CL, CR, CP = K.hole(H_L), K.hole(H_R), K.hole(H_P)
 Z_T, Z_N = 60, 15                                       # 바퀴 잇수, 피니언 잇수
 MOD = 4.0 / 3.0                                         # 바퀴 피치 반지름 40(두 크랭크가 서로 닿지 않게), 피니언 10
 THIN = 0.15                                             # 이 두께에서 뺀 틈
-RC = 13.5                                               # 크랭크 반지름(원본 16.5, 핀 구멍과 이뿌리 사이 살 2 mm 때문)
-L = 50.0                                                # 연결 막대 길이
-HW = 39.0                                               # 가로대 반폭(축 반거리 40 보다 1 작게, 원본과 같은 막대 기울기)
+RC = 10.0                                               # 크랭크 반지름(원본 16.5, 바닥판과 톱니바퀴 사이에 손가락이 끼지 않을 자리 때문)
+L = 74.0                                                # 연결 막대 길이
+HW = 39.0                                               # 가로대 핀 반거리(축 반거리 40 보다 1 작게, 원본과 같은 막대 기울기)
 HANDLE_R = 18.0                                         # 손잡이 꼬치가 도는 반지름
-BOSS_R, HUB_R, CBORE_R = 4.8, 7.8, 5.3                  # 크랭크 핀 둘레, 바퀴 가운데, 고리 자리
-ROD_EYE, ROD_W = 5.0, 9.0
-FW_R, FW_IN, DISC_R = 23.0, 17.0, 11.4                  # 플라이휠 바깥·안쪽, 가운데 판
+BOSS_R, CBORE_R = 4.8, 5.25                             # 크랭크 핀 턱, 바퀴 가운데 고리 자리
+ROD_EYE, ROD_W = 5.5, 11.0
+FW_R, FW_IN, DISC_R = 20.0, 14.0, 11.4                  # 플라이휠 바깥·안쪽, 가운데 판
 HEX = 10.0                                              # 피니언 앞 육각(마주 보는 변)
 HEX_FIT = 0.3
-PISTON_W, PISTON_H = 24.0, 5.0                          # 피스톤 폭·높이
-PISTON_DROP = 37.0                                      # 가로대 가운데에서 피스톤 윗면까지
-GUIDE_GAP = 0.5                                         # 안내 꼬치와 피스톤 막대의 한쪽 틈
-G_Y = K.hole(H_G[0])[1]                                 # 안내 꼬치 높이
-ROD_SQ = round(K.hole(H_G[1])[0] - K.hole(H_G[0])[0] - K.SKEWER_D - 2 * GUIDE_GAP, 3)   # 피스톤 막대 폭
+DROP, PIN_EYE = 13.0, 5.0                               # 가로대가 핀에서 내려온 높이, 핀 둘레·기둥·가로대 반폭
+PL_HW, SLOT_W, END_M = 6.0, 5.9, 5.6                    # 가운데 판 반폭, 긴 구멍 폭, 긴 구멍 끝(꼬치 가운데)에서 판 끝까지
+G_Y = K.hole(H_G)[1]                                    # 안내 꼬치 높이
+PIN_R = 11.0                                            # 핀으로 이어진 짝은 핀 가운데에서 이 반지름 안만 빼고 따로 셈
 
 Z_FW0, Z_FW1 = 0.1, 2.1                                   # 플라이휠(오른쪽 바퀴 뒤)
 Z_GEAR0, Z_GEAR1, Z_ARM1 = 2.3, 8.3, 11.3
 Z_ROD0, Z_ROD1 = 11.5, 15.5
-Z_HEAD0, Z_HEAD1 = 17.5, 23.5
-Z_BOSS = 15.7                                             # 가로대 핀 구멍 둘레 턱의 뒤 끝(막대를 눌러 줌)
-Z_TONGUE = 3.0                                            # 피스톤 막대 뒤 끝(안내 꼬치에 닿는 살)
 Z_A0, Z_HEX1, Z_HANDLE1 = 9.0, 13.0, 15.0                  # 손잡이 팔 뒤, 육각 머리 앞, 손잡이 팔 앞
 CB_Z = 6.3                                                # 바퀴 앞 고리 뒷면
 Z_CB = 6.3                                                # 바퀴 앞 고리 자리의 바닥
-SK_AXLE, SK_P, SK_PIN, SK_HEAD, SK_G, SK_HANDLE = 15, 25, 15, 15, 15, 40
+SK_AXLE, SK_P, SK_PIN, SK_HEAD, SK_G, SK_HANDLE = 15, 25, 15, 15, 17, 40
 ASM = 180.0                                             # 조립할 때 자세: 두 크랭크가 바깥, 손잡이 오른쪽
 
 
@@ -109,13 +106,13 @@ PHASE = (((MESH - HALF) * Z_T + (MESH + 180.0) * Z_N - 180.0) / Z_N) % (360.0 / 
 
 
 def gear_plan(deg):
-    """바퀴 이 층(크랭크 = +x). deg: 이의 돌림 각(왼쪽 0, 오른쪽 반 피치). 손가락이 걸리지 않게 창 없이 꽉 찬 원판"""
+    """바퀴 이 층(크랭크 핀 = +x). deg: 이의 돌림 각(왼쪽 0, 오른쪽 반 피치). 손가락이 걸리지 않게 창 없이 꽉 찬 원판"""
     return teeth(Z_T, deg).difference(K.turn_hole()).difference(K.fit_hole(RC, 0))
 
 
-def crank_plan():
-    g = unary_union([circ(HUB_R), circ(BOSS_R, (RC, 0))]).convex_hull
-    return g.difference(circ(CBORE_R)).difference(K.fit_hole(RC, 0))
+def boss_plan():
+    """크랭크 핀 둘레의 턱(바퀴와 한 몸)"""
+    return circ(BOSS_R, (RC, 0)).difference(circ(CBORE_R)).difference(K.fit_hole(RC, 0))
 
 
 def hex_at(deg=30.0, grow=0.0):
@@ -146,17 +143,23 @@ def rod_plan():
 
 
 def head_plan():
-    """가로대 + 피스톤 막대 + 피스톤(원점 = 가로대 가운데)"""
-    g = unary_union([box(-HW, -5.0, HW, 5.0), circ(5.0, (-HW, 0)), circ(5.0, (HW, 0)), box(-ROD_SQ / 2, -5, ROD_SQ / 2, 4),
-                     box(-ROD_SQ / 2, -PISTON_DROP, ROD_SQ / 2, 0), box(-PISTON_W / 2, -PISTON_DROP - PISTON_H, PISTON_W / 2, -PISTON_DROP)])
-    return g.difference(K.fit_hole(-HW, 0)).difference(K.fit_hole(HW, 0))
+    """가로대 핀 둘에서 곧게 내려오는 기둥 둘 + 그 아래를 잇는 가로대 + 긴 구멍 난 가운데 판(원점 = 두 핀의 가운데).
+    기둥이 핀에서 곧게 내려가 막대와 늘 거의 일자(가위처럼 닫히지 않음). 가로대는 핀에서 DROP 아래라 막대와 사이가 16 mm 넘게 벌어짐.
+    안내 꼬치와 앞 고리는 늘 판 안(긴 구멍 위)에 있음"""
+    bot, top = G_Y - Y_MAX - END_M, G_Y - Y_MIN + END_M
+    g = [LineString([(0, bot + PL_HW), (0, top - PL_HW)]).buffer(PL_HW, 16)]
+    for s_ in (-1, 1):
+        g.append(LineString([(s_ * HW, 0), (s_ * HW, -DROP)]).buffer(PIN_EYE, 16))
+    g.append(LineString([(-HW, -DROP), (HW, -DROP)]).buffer(PIN_EYE, 16))
+    slot = LineString([(0, G_Y - Y_MAX), (0, G_Y - Y_MIN)]).buffer(SLOT_W / 2, 16)
+    return unary_union(g).buffer(4.0, 16).buffer(-4.0, 16).difference(slot).difference(K.fit_hole(-HW, 0)).difference(K.fit_hole(HW, 0))
 
 
 # ═════════════════ 입체 ═════════════════
 def gear_local(deg):
     g = gear_plan(deg)
     return K.layers([(g, 0, Z_CB - Z_GEAR0), (g.difference(circ(CBORE_R)), Z_CB - Z_GEAR0, Z_GEAR1 - Z_GEAR0),
-                     (crank_plan(), Z_GEAR1 - Z_GEAR0, Z_ARM1 - Z_GEAR0)])
+                     (boss_plan(), Z_GEAR1 - Z_GEAR0, Z_ARM1 - Z_GEAR0)])
 
 
 def gear_l():
@@ -187,20 +190,10 @@ def rod_local():
     return K.prism(rod_plan(), 0, Z_ROD1 - Z_ROD0)
 
 
-def tongue_plan():
-    """피스톤 막대의 뒤쪽 살(원점 = 가로대 가운데)"""
-    return box(-ROD_SQ / 2, -PISTON_DROP, ROD_SQ / 2, 0.0)
-
-
 def head_local():
-    """z = 0 이 피스톤 막대 뒤 끝. 앞의 6 mm 는 가로대·피스톤 판"""
-    boss = unary_union([circ(5.0, (s_ * HW, 0)).difference(K.fit_hole(s_ * HW, 0)) for s_ in (-1, 1)])
-    t = tongue_plan()
-    return K.layers([(t, 0, Z_BOSS - Z_TONGUE), (unary_union([t, boss]), Z_BOSS - Z_TONGUE, Z_HEAD0 - Z_TONGUE), (head_plan(), Z_HEAD0 - Z_TONGUE, Z_HEAD1 - Z_TONGUE)])
-
-
-def head_print():
-    return head_local().rotate((180.0, 0.0, 0.0)).translate((0.0, 5.0, Z_HEAD1 - Z_TONGUE))
+    """z = 0 이 뒷면. 앞으로 핀 둘레 턱(막대를 받침)"""
+    boss = unary_union([circ(PIN_EYE, (s_ * HW, 0)).difference(K.fit_hole(s_ * HW, 0)) for s_ in (-1, 1)])
+    return K.layers([(head_plan(), 0, Z_GEAR1 - Z_GEAR0), (boss, Z_GEAR1 - Z_GEAR0, Z_ARM1 - Z_GEAR0)])
 
 
 def sk_solid(p, z0, length):
@@ -222,8 +215,10 @@ def _locals():
 
 def statics():
     s = {}
-    for h in H_G:
-        s[f"sk_{h}"] = sk_solid(K.hole(h), -K.BOARD_T, SK_G)
+    g = K.hole(H_G)
+    s[f"sk_{H_G}"] = sk_solid(g, -K.BOARD_T, SK_G)
+    s[f"r2_{H_G}"] = ring_solid(g, 0.0)
+    s[f"rf_{H_G}"] = ring_solid(g, Z_GEAR1 + 0.2)
     for h, c in ((H_L, CL), (H_R, CR)):
         s[f"sk_{h}"] = sk_solid(c, -K.BOARD_T, SK_AXLE)
         s[f"r2_{h}"] = ring_solid(c, 0.0)
@@ -246,66 +241,66 @@ def movers(a, off=0.0):
     out = {"gearL": place(m["gl"], a, CL, Z_GEAR0), "gearR": place(m["gr"], 180.0 - a, CR, Z_GEAR0),
            "pinion": place(m["pn"], psi(a), CP, Z_FW0), "arm": place(m["arm"], psi(a) + off, CP, 0.0),
            "handle": sk_solid(handle_xy(a, off), Z_A0, SK_HANDLE), "rodL": rod_at(a, -1), "rodR": rod_at(a, 1),
-           "head": place(m["head"], 0.0, (0.0, head_y(a)), Z_TONGUE)}
+           "head": place(m["head"], 0.0, (0.0, head_y(a)), Z_GEAR0)}
     for nm, p in (("L", pin_l(a)), ("R", pin_r(a))):
         out[f"pin{nm}"] = sk_solid(p, Z_GEAR0, SK_PIN)
         out[f"ringpin{nm}"] = ring_solid(p, Z_ROD1 + 0.2)
     for nm, s in (("L", -1), ("R", 1)):
         q = (s * HW, head_y(a))
-        out[f"hpin{nm}"] = sk_solid(q, Z_HEAD1 - SK_HEAD, SK_HEAD)
-        out[f"ringh{nm}"] = ring_solid(q, Z_ROD0 - 2.2)
+        out[f"hpin{nm}"] = sk_solid(q, Z_GEAR0, SK_HEAD)
+        out[f"ringh{nm}"] = ring_solid(q, Z_ROD1 + 0.2)
     return out
 
 
 # ═════════════════ 부품 ═════════════════
 PARTS = [
-    dict(file="328-gear-left.stl", label="톱니바퀴 왼쪽(크랭크 한 몸, 이가 크랭크 쪽)", count=1, make=gear_l, pose="톱니바퀴가 바닥, 크랭크가 위로 가게 눕혀 뽑아요"),
-    dict(file="328-gear-right.stl", label="톱니바퀴 오른쪽(크랭크 한 몸, 골이 크랭크 쪽)", count=1, make=gear_r, pose="톱니바퀴가 바닥, 크랭크가 위로 가게 눕혀 뽑아요"),
+    dict(file="328-gear-left.stl", label="톱니바퀴 왼쪽(핀 턱 한 몸, 이가 핀 쪽)", count=1, make=gear_l, pose="톱니바퀴가 바닥, 핀 턱이 위로 가게 눕혀 뽑아요"),
+    dict(file="328-gear-right.stl", label="톱니바퀴 오른쪽(핀 턱 한 몸, 골이 핀 쪽)", count=1, make=gear_r, pose="톱니바퀴가 바닥, 핀 턱이 위로 가게 눕혀 뽑아요"),
     dict(file="328-pinion.stl", label="피니언 + 플라이휠(육각 머리, 한 몸)", count=1, make=pinion_local, pose="플라이휠이 바닥, 육각 기둥이 위로 가게 뽑아요"),
     dict(file="328-handle.stl", label="손잡이 팔", count=1, make=arm_print, pose="앞면이 바닥, 육각 홈이 위를 보게 뽑아요"),
     dict(file="328-rod.stl", label="연결 막대(같은 길이 2개)", count=2, make=rod_local, pose="납작하게 눕혀 뽑아요"),
-    dict(file="328-crosshead.stl", label="가로대 + 피스톤 막대 + 피스톤(한 몸)", count=1, make=head_print, pose="가로대 앞면을 바닥에 놓고, 피스톤 막대 뒤의 두꺼운 살과 핀 둘레 턱이 위를 보게 뽑아요"),
+    dict(file="328-crosshead.stl", label="가로대 + 피스톤 막대(가운데 판, 한 몸)", count=1, make=head_local, pose="평평한 뒷면이 바닥, 핀 턱이 위를 보게 눕혀 뽑아요"),
 ]
 
 SKEWERS = [
     dict(len=SK_AXLE, count=2, use="톱니바퀴 축(뒤판 뒷면과 같게)", at=[H_L, H_R]),
     dict(len=SK_PIN, count=2, use="크랭크 핀(톱니바퀴 뒷면과 같게)", at=[]),
-    dict(len=SK_HEAD, count=2, use="가로대 핀(가로대 앞면과 같게)", at=[]),
-    dict(len=SK_G, count=2, use="피스톤 막대 안내(뒤판 뒷면과 같게)", at=list(H_G)),
+    dict(len=SK_HEAD, count=2, use="가로대 핀(가로대 뒷면과 같게)", at=[]),
+    dict(len=SK_G, count=1, use="가운데 판 안내(뒤판 뒷면과 같게)", at=[H_G]),
     dict(len=SK_P, count=1, use="피니언 축(뒤판 뒷면과 같게)", at=[H_P]),
     dict(len=SK_HANDLE, count=1, use="손잡이(손잡이 팔에 꽂음)", at=[]),
 ]
-RINGS = {2: 9, 4: 0}
+RINGS = {2: 11, 4: 0}
 BUY = []
 
-CUT_TXT = f"{SK_AXLE} mm 8개, {SK_P} mm 1개, {SK_HANDLE} mm 1개"
+CUT_TXT = f"{SK_AXLE} mm 6개, {SK_G} mm 1개, {SK_P} mm 1개, {SK_HANDLE} mm 1개"
 
 
 # ═════════════════ 안내 글 ═════════════════
 GUIDE = dict(
-    principle="크기와 톱니 수가 같은 두 톱니바퀴가 맞물려서 서로 거꾸로 돌아요. 두 크랭크가 거울처럼 달려서 길이가 같은 두 막대가 늘 똑같이 기울어요. "
-              "그래서 왼쪽 막대가 옆으로 당기는 힘과 오른쪽 막대가 당기는 힘이 서로 지워지고, 가로대 가운데의 피스톤 막대는 곧게 오르내려요.",
+    principle="크기와 톱니 수가 같은 두 톱니바퀴가 맞물려서 서로 거꾸로 돌아요. 두 크랭크 핀이 거울처럼 달려서 길이가 같은 두 막대가 늘 똑같이 기울어요. "
+              "그래서 왼쪽 막대가 옆으로 당기는 힘과 오른쪽 막대가 당기는 힘이 서로 지워지고, 가로대 가운데의 피스톤 막대(가운데 판)는 곧게 오르내려요.",
     steps=[
-        f"{SK_G} mm 꼬치 2개를 {H_G[0]}·{H_G[1]} 구멍에 뒷면과 같게 꽂아요. 두 꼬치 사이로 피스톤 막대의 두꺼운 살이 오르내려요.",
+        f"{SK_G} mm 꼬치를 {H_G} 구멍에 뒷면과 같게 꽂고 2 mm 고리를 끼워요. 이 꼬치 하나가 가운데 판의 긴 구멍 속에서 누르개 노릇을 해요.",
         f"{SK_AXLE} mm 꼬치 2개를 {H_L}·{H_R} 에, {SK_P} mm 꼬치 1개를 {H_P} 에 뒷면과 같게 꽂아요. {H_L}·{H_R} 에는 2 mm 고리를 하나씩 끼워요.",
         f"피니언 + 플라이휠을 {H_P} 에 끼워요. 플라이휠이 뒤, 작은 톱니가 앞이에요.",
         f"두 톱니바퀴의 핀 구멍에 {SK_PIN} mm 꼬치 2개를 뒷면과 같게 꽂아요. 크랭크 핀이 왼쪽 바퀴는 왼쪽, 오른쪽 바퀴는 오른쪽(바깥)을 보게 하고 서로와 피니언에 이를 맞물려 {H_L}·{H_R} 에 끼워요. 가운데 홈 속에 2 mm 고리를 하나씩 연필 끝으로 밀어 넣어요.",
-        f"가로대 핀 {SK_HEAD} mm 꼬치 2개에 2 mm 고리를 뒤끝에서 1 mm 남기고 끼운 뒤 막대를 하나씩 끼우고, 가로대 구멍에 뒤에서 앞면까지 밀어 넣어요. 막대가 가볍게 돌아야 해요.",
-        "피스톤 막대를 앞에서 두 안내 꼬치 사이에 넣고, 두 막대의 위 구멍을 크랭크 핀에 끼운 뒤 2 mm 고리로 막아요.",
+        f"가로대 양 끝 구멍에 {SK_HEAD} mm 꼬치 2개를 뒷면과 같게 꽂아요. 긴 구멍을 {H_G} 꼬치에 끼우고 2 mm 고리로 막아요.",
+        "두 막대의 위 구멍은 크랭크 핀에, 아래 구멍은 가로대 핀에 끼우고 2 mm 고리 4개로 막아요. 막대가 가볍게 돌아야 해요.",
         f"손잡이 팔을 육각 기둥에 손잡이 구멍이 가장 오른쪽을 보게 육각 방향을 골라 끼우고 2 mm 고리로 막아요. {SK_HANDLE} mm 꼬치를 손잡이 팔 구멍에 꽂아요.",
-        "손잡이를 천천히 돌려요. 두 크랭크가 거울처럼 움직이고 피스톤 막대가 두 꼬치 가운데에서 곧게 오르내리는지 봐요. 막대나 톱니를 세게 밀지 않아요.",
+        "손잡이를 천천히 돌려요. 두 크랭크가 거울처럼 움직이고 가운데 판이 옆으로 흔들리지 않고 곧게 오르내리는지 봐요. 막대나 톱니를 세게 밀지 않아요.",
     ],
-    ask=["두 톱니바퀴는 왜 서로 반대로 돌까요? 두 크랭크의 모습이 늘 거울처럼 보이는지 확인해 봐요.",
-         "오른쪽 톱니바퀴를 한 칸(톱니 하나) 어긋나게 끼우면 피스톤 막대는 어떻게 될까요? 왜 그럴까요?"],
+    ask=["두 톱니바퀴는 왜 서로 반대로 돌까요? 두 크랭크 핀의 모습이 늘 거울처럼 보이는지 확인해 봐요.",
+         "오른쪽 톱니바퀴를 한 칸(톱니 하나) 어긋나게 끼우면 가운데 판은 어떻게 될까요? 왜 그럴까요?"],
     simplify=[
-        "톱니바퀴 축 사이를 원본 39 mm 에서 80 mm(G12·O12)로 벌리고 톱니를 30개에서 60개로 늘렸어요. 두 크랭크와 막대가 서로에게 손가락을 끼우지 않게 하려는 거예요. 높이는 126.5 mm 에서 130 mm 가 됐어요.",
-        "그래서 가로대 반폭도 18.5 mm 에서 39 mm 로 넓혔어요. 막대 길이 50 mm 는 원본과 같아서 막대가 기우는 정도가 비슷해요.",
-        "크랭크 반지름은 16.5 mm 에서 13.5 mm 로 줄였어요. 피스톤이 오르내리는 길이는 원본 33 mm 에서 27 mm 예요.",
-        "피니언은 오른쪽 바퀴 아래 12개 이 대신, 구멍에 맞게 오른쪽 옆(T12) 15개 이로 했어요. 플라이휠 속도가 바퀴의 2.5배에서 4배가 돼요. 플라이휠 지름은 110 mm 에서 46 mm 로 줄여 바퀴 뒤에 두었어요.",
+        "톱니바퀴 축 사이를 원본 39 mm 에서 80 mm(G12·O12)로 벌리고 톱니를 30개에서 60개로 늘렸어요. 두 크랭크와 막대에 손가락이 끼지 않게 하려는 거예요. 높이는 126.5 mm 에서 130 mm 가 됐어요.",
+        "그래서 가로대 핀 사이도 37 mm 에서 78 mm 로 넓혔고, 막대 길이는 50 mm 에서 74 mm 로 늘렸어요. 막대는 원본보다 덜 기울어요.",
+        "크랭크 반지름은 16.5 mm 에서 10 mm 로 줄였어요. 피스톤이 오르내리는 길이는 원본 33 mm 에서 20 mm 예요. 크랭크 팔은 없애고 톱니바퀴에 핀 턱을 붙였어요.",
+        "피니언은 오른쪽 바퀴 아래 12개 이 대신, 구멍에 맞게 오른쪽 옆(T12) 15개 이로 했어요. 플라이휠 속도가 바퀴의 2.5배에서 4배가 돼요. 플라이휠 지름은 110 mm 에서 40 mm 로 줄여 바퀴 뒤에 두었어요(막대와 사이에 손가락이 끼지 않게).",
         "원본은 증기의 힘으로 피스톤이 바퀴를 돌려요. 여기서는 거꾸로 피니언 축의 손잡이로 바퀴를 돌려 움직임만 봐요.",
-        "기둥과 들보는 빼고 톱니바퀴 축을 뒤판 꼬치로 받쳤어요. 톱니바퀴는 창이 없는 꽉 찬 원판으로 했어요.",
-        f"실린더는 뺐어요. 누르개 대신 짧은 꼬치 2개 사이로 피스톤 막대 뒤의 두꺼운 살이 지나가요. 피스톤 막대를 넓게({ROD_SQ:g} mm), 피스톤을 24 mm 로 했고, 막대 길이(가로대에서 피스톤까지)는 원본 41 mm 에서 {PISTON_DROP:g} mm 로 줄였어요.",
-        "연결 막대는 폭 9 mm 로 굵게 했어요.",
+        "기둥과 들보, 실린더와 둥근 피스톤은 빼고 뒤판 꼬치로 받쳤어요. 피스톤 막대는 긴 구멍이 난 납작한 가운데 판이에요.",
+        "가로대는 두 핀에서 짧은 기둥으로 13 mm 내려온 곳에 있는 U 자 꼴이에요. 연결 막대와 가로대가 가위처럼 닫혀 손가락이 끼지 않게 하려는 거예요.",
+        "연결 막대는 폭 11 mm 로 굵게 했어요.",
     ],
     note="서포트 없이 뽑아요. 두 톱니바퀴는 두 크랭크 핀이 똑같이 바깥을 보게(거울처럼) 맞물려 끼워야 해요. 한 톱니라도 어긋나면 막대가 걸려요. 톱니바퀴는 두 가지가 모양이 조금 달라요(톱니 위치). 하나씩 뽑아요. 벽 4겹, 채움 20% 이상을 권해요.",
 )
@@ -314,21 +309,25 @@ GUIDE = dict(
 # ═════════════════ 손가락 끼임 ═════════════════
 def pinch_bodies(e):
     fat = lambda g: g.buffer(e, 8) if e else g                                # noqa: E731
+    r_ = circ(K.RING_OD / 2)
+    at = lambda x, y=0.0: affinity.translate(r_, x, y)                        # noqa: E731
     b = {}
-    for g, gp in (("L", gear_plan(0.0)), ("R", gear_plan(HALF))):
+    for g, deg in (("L", 0.0), ("R", HALF)):
         nm = "왼쪽" if g == "L" else "오른쪽"
-        b[f"{nm} 톱니바퀴"] = (g, fat(gp), Z_GEAR1)
-        b[f"{nm} 크랭크"] = (g, fat(crank_plan()), Z_ARM1)
-        b[f"{nm} 크랭크 핀 고리"] = (g, fat(circ(K.RING_OD / 2, (RC, 0))), Z_ROD1 + 2.2)
+        b[f"{nm} 톱니바퀴"] = (g, fat(gear_plan(deg)), Z_GEAR1)
+        b[f"{nm} 크랭크 핀 고리"] = (g, fat(at(RC)), Z_ROD1 + 2.2)
     b["피니언"] = ("P", fat(pinion_plan()), Z_GEAR1)
     b["플라이휠"] = ("P", fat(fly_plan()), Z_FW1)
     b["손잡이 팔"] = ("P", fat(arm_outline()), Z_HANDLE1)
     b["손잡이 꼬치"] = ("P", fat(circ(K.SKEWER_D / 2, (HANDLE_R, 0))), Z_A0 + SK_HANDLE)
     b["왼쪽 막대"] = ("A", fat(rod_plan()), Z_ROD1)
     b["오른쪽 막대"] = ("B", fat(rod_plan()), Z_ROD1)
-    b["가로대와 피스톤"] = ("H", fat(head_plan()), Z_HEAD1)
-    for h in H_G:
-        b[f"{h} 안내 꼬치"] = ("fix", fat(circ(K.SKEWER_D / 2, K.hole(h))), SK_G - K.BOARD_T)
+    b["가로대"] = ("H", fat(head_plan()), Z_GEAR1)
+    b["왼쪽 가로대 핀 고리"] = ("H", fat(at(-HW)), Z_ROD1 + 2.2)
+    b["오른쪽 가로대 핀 고리"] = ("H", fat(at(HW)), Z_ROD1 + 2.2)
+    g = K.hole(H_G)
+    b["안내 꼬치"] = ("fix", fat(circ(K.SKEWER_D / 2, g)), SK_G - K.BOARD_T)
+    b["안내 꼬치 앞 고리"] = ("fix", fat(circ(K.RING_OD / 2, g)), Z_GEAR1 + 2.2)
     for h, c in ((H_L, CL), (H_R, CR)):
         b[f"{h} 앞 고리"] = ("fix", fat(circ(K.RING_OD / 2, c)), CB_Z + 2.0)
     b["피니언 축 고리"] = ("fix", fat(circ(K.RING_OD / 2, CP)), Z_HANDLE1 + 2.2)
@@ -336,26 +335,26 @@ def pinch_bodies(e):
     return b
 
 
+# 핀으로 이어진 짝: (몸, 그 좌표의 핀 자리) 둘. 핀 둘레 반지름 PIN_R 안을 두 몸에서 도려내고 따로 셈
+PINNED = [("왼쪽 크랭크 핀", ("왼쪽 톱니바퀴", (RC, 0.0)), ("왼쪽 막대", (0.0, 0.0))),
+          ("오른쪽 크랭크 핀", ("오른쪽 톱니바퀴", (RC, 0.0)), ("오른쪽 막대", (0.0, 0.0))),
+          ("왼쪽 가로대 핀", ("가로대", (-HW, 0.0)), ("왼쪽 막대", (L, 0.0))),
+          ("오른쪽 가로대 핀", ("가로대", (HW, 0.0)), ("오른쪽 막대", (L, 0.0)))]
+
+
+# 바퀴 축 앞 고리 위를 지나는 막대와 핀 고리: 벌어진 각이 90도를 넘는 자리가 있어 규칙 셈(PINCH-APPLY 의 예외)으로 따로 셈
+RINGED = [("왼쪽", H_L), ("오른쪽", H_R)]
+
+
 def pinch_skip():
-    """셈 안 하는 짝과 까닭. 셈은 앞에서 본 윤곽만 보므로, 앞뒤 높이로 손가락이 못 끼는 자리와 핀 관절을 뺌"""
-    out, pair = {}, lambda a, b, why: out.__setitem__(frozenset((a, b)), why)
-    pin_joint = "핀으로 이어진 관절"
-    bar = "핀으로 이어진 관절, 막대와 가로대 사이 각은 73도에서 107도 사이라 쐐기가 닫히지 않음"
-    flush = "앞 고리는 바퀴 앞면의 홈에 들어가 앞면과 높이가 같아 걸릴 턱이 없음"
-    behind = "플라이휠은 그 자리에서 오른쪽 톱니바퀴 판 뒤에 가려 손가락이 함께 닿지 못함"
-    face = f"바퀴 앞면과 가로대 뒷면이 앞뒤로 {Z_BOSS - Z_GEAR1:.1f} mm 떨어진 채 나란히 지나가고, 바퀴 앞면은 평평해 마주 누를 턱이 없음"
-    guide = f"안내 꼬치 끝과 가로대 판 뒷면이 앞뒤로 {Z_HEAD0 - (SK_G - K.BOARD_T):.1f} mm 떨어져 다 눌린 가는 손가락(지름 7.5)보다 넓고, 판은 꼬치 앞을 지나갈 뿐 마주 누르는 턱이 아님"
-    for nm, h, rod in (("왼쪽", H_L, "왼쪽 막대"), ("오른쪽", H_R, "오른쪽 막대")):
-        pair(f"{nm} 크랭크", rod, pin_joint)
-        pair(f"{nm} 크랭크 핀 고리", rod, pin_joint)
-        pair(rod, "가로대와 피스톤", bar)
-        pair(f"{nm} 크랭크 핀 고리", f"{h} 앞 고리", flush)
-        pair(rod, f"{h} 앞 고리", flush)
-        pair(f"{nm} 톱니바퀴", "가로대와 피스톤", face)
-    for h in H_G:
-        pair("가로대와 피스톤", f"{h} 안내 꼬치", guide)
-    for a in ("오른쪽 크랭크", "오른쪽 크랭크 핀 고리", "오른쪽 막대"):
-        pair(a, "플라이휠", behind)
+    out = {frozenset((a, b)): "핀으로 이어진 짝: 따로 셈(핀 둘레 반지름 11 만 뺌)" for _, (a, _a), (b, _b) in PINNED}
+    for nm, h in RINGED:
+        for a in (f"{nm} 막대", f"{nm} 크랭크 핀 고리"):
+            out[frozenset((a, f"{h} 앞 고리"))] = "규칙 셈으로 따로 셈(다음 줄)"
+    own = "그 막대를 끼운 핀의 멈춤 고리(제 축에 끼운 고리라 사이에 손가락이 들 자리가 없음)"
+    for nm in ("왼쪽", "오른쪽"):
+        out[frozenset((f"{nm} 막대", f"{nm} 크랭크 핀 고리"))] = own
+        out[frozenset((f"{nm} 막대", f"{nm} 가로대 핀 고리"))] = own
     return out
 
 
@@ -367,12 +366,69 @@ def nip_pose(a, e):
     return out
 
 
+def loop_path():
+    return X.Path("손잡이를 네 바퀴 돌려 톱니바퀴가 한 바퀴 돎", nip_pose, 0.0, 360.0, "loop", hand=[("P", (HANDLE_R, 0.0))],
+                  same="톱니 비와 크랭크 반지름, 막대 길이로 정해지고 뽑기 오차에 안 바뀜")
+
+
+WHY_PLAY = "구멍과 톱니의 놀음은 0.3 mm 아래라 윤곽 오차 0.3 mm 안에 듦"
+
+
+def solids_for_finger(path, t, e):
+    """끼임 자리 둘레의 입체만(빼는 것이 많을수록 손가락이 들어가기 쉬워 판정이 더 엄해짐)"""
+    st, mv = statics(), movers(t)
+    return [st[f"rf_{H_L}"], st[f"rf_{H_R}"], st[f"sk_{H_L}"], st[f"sk_{H_R}"],
+            *[mv[k] for k in ("gearL", "gearR", "rodL", "rodR", "head", "ringpinL", "ringpinR", "ringhL", "ringhR", "pinL", "pinR")]]
+
+
+def near_side(nm):
+    """한쪽 크랭크 둘레의 입체(축 꼬치와 앞 고리, 톱니바퀴, 막대, 핀 꼬치와 핀 고리)만. 입체가 적을수록 손가락이 들어가기 쉬워 판정이 더 엄해짐.
+    뺀 자리가 많아 자리마다 새로 만들지 않고 한 번 만든 것을 옮겨 씀"""
+    left = nm == "왼쪽"
+    h, c, side = (H_L, CL, -1) if left else (H_R, CR, 1)
+
+    @lru_cache(None)
+    def fixed():
+        st = statics()
+        return st[f"rf_{h}"], st[f"sk_{h}"], ring_solid((0.0, 0.0), Z_ROD1 + 0.2), sk_solid((0.0, 0.0), Z_GEAR0, SK_PIN)
+
+    def solids(path, t, e):
+        rf, sk, ring_, pin = fixed()
+        p = pin_l(t) if left else pin_r(t)
+        gear = place(_locals()["gl" if left else "gr"], t if left else 180.0 - t, c, Z_GEAR0)
+        return [rf, sk, gear, rod_at(t, side), ring_.translate((p[0], p[1], 0.0)), pin.translate((p[0], p[1], 0.0))]
+    return solids
+
+
 @lru_cache(None)
 def nip():
-    path = X.Path("손잡이를 네 바퀴 돌려 톱니바퀴가 한 바퀴 돎", nip_pose, 0.0, 360.0, "loop", hand=[("P", (HANDLE_R, 0.0))],
-                  same="톱니 비와 크랭크 반지름, 막대 길이로 정해지고 뽑기 오차에 안 바뀜")
-    why = "구멍과 톱니의 놀음은 0.3 mm 아래라 윤곽 오차 0.3 mm 안에 듦"
-    return X.Pinch(pinch_bodies, [path], skip=pinch_skip(), no_play={g: why for g in ("L", "R", "P", "A", "B", "H")})
+    return X.Pinch(pinch_bodies, [loop_path()], skip=pinch_skip(), no_play={g: WHY_PLAY for g in "LRPABH"})
+
+
+@lru_cache(None)
+def ring_pinch(i):
+    nm, h = RINGED[i]
+    rod, ring_, front, gear = f"{nm} 막대", f"{nm} 크랭크 핀 고리", f"{h} 앞 고리", f"{nm} 톱니바퀴"
+
+    def bodies(e):
+        all_ = pinch_bodies(e)
+        return {n: all_[n] for n in (rod, ring_, front, gear)}          # 톱니바퀴는 앞 고리를 둘러싼 면(가림 판정에 씀)
+    skip = {frozenset((rod, ring_)): "그 막대를 끼운 핀의 멈춤 고리", frozenset((rod, gear)): "핀으로 이어진 짝(위에서 따로 셈)",
+            frozenset((front, gear)): "톱니바퀴를 끼운 축의 고리(바퀴 홈 속)"}
+    return X.Pinch(bodies, [loop_path()], skip=skip, no_play={g: WHY_PLAY for g in "LRPABH"},
+                   rules=True, confirm=X.no_finger(near_side(nm)))
+
+
+@lru_cache(None)
+def pin_pinch(i):
+    _, (a, pa), (b, pb) = PINNED[i]
+
+    def bodies(e):
+        all_ = pinch_bodies(e)
+        return {n: (all_[n][0], all_[n][1].difference(circ(PIN_R, p)), all_[n][2]) for n, p in ((a, pa), (b, pb))}
+    nm = PINNED[i][0].split()[0]
+    conf = near_side(nm) if "크랭크" in PINNED[i][0] else solids_for_finger
+    return X.Pinch(bodies, [loop_path()], no_play={g: WHY_PLAY for g in "LRPABH"}, rules=True, confirm=X.no_finger(conf))
 
 
 # ═════════════════ 손 힘 ═════════════════
@@ -459,28 +515,34 @@ def tooth_fe():
     return X.plane_fe(g, [("edge", p, (F * u[0], F * u[1]), 0.6)], [(circ(K.TURN_D / 2 + 1.0), True, True)], Z_GEAR1 - Z_GEAR0, h=0.2)
 
 
+def head_fe(load_xy, force):
+    """가로대를 두 핀 구멍에서 붙들고 가운데 판의 한 곳을 50 뉴턴으로 밈(평면 응력)"""
+    hold = [(circ(PIN_EYE - 0.8, (s_ * HW, 0)), True, True) for s_ in (-1, 1)]
+    return X.plane_fe(head_plan(), [("edge", load_xy, force, 4.0)], hold, Z_GEAR1 - Z_GEAR0)
+
+
 def stress_rows():
     d, H = K.SKEWER_D, X.HOLD
     mid_rod = (Z_ROD0 + Z_ROD1) / 2
     z_in = (Z_GEAR0 + Z_CB) / 2
+    mid_head = (Z_GEAR0 + Z_GEAR1) / 2
     grip = (Z_HANDLE1 + Z_A0 + SK_HANDLE) / 2
     rod_sec = box(-ROD_W / 2, 0, ROD_W / 2, Z_ROD1 - Z_ROD0)
-    bar_sec = box(-5.0, 0, 5.0, Z_HEAD1 - Z_HEAD0)
-    mid_tongue = (Z_TONGUE + SK_G - K.BOARD_T) / 2
-    arm_len = G_Y - (min(Y_ALL) - PISTON_DROP - PISTON_H)
+    bot, top = head_plan().bounds[1], G_Y - Y_MIN + END_M
     return [("톱니바퀴 축 꼬치(바퀴를 50 뉴턴으로 누를 때)", X.skewer(H, z_in, d, "외팔"), X.LIM_SK),
             ("톱니바퀴 축 꼬치(막대 가운데를 50 뉴턴으로 밀어 두 축이 나눠 받을 때)", X.skewer(H / 2, mid_rod, d, "외팔"), X.LIM_SK),
             ("크랭크 핀 뿌리(같은 힘)", X.skewer(H / 2, mid_rod - Z_ARM1, d, "외팔"), X.LIM_SK),
-            ("가로대 핀(같은 힘)", X.skewer(H / 2, Z_BOSS - mid_rod, d, "외팔"), X.LIM_SK),
-            ("안내 꼬치(피스톤 막대를 옆으로 50 뉴턴으로 밀 때, 한 꼬치가 다 받음)", X.skewer(H, mid_tongue, d, "외팔"), X.LIM_SK),
+            ("가로대 핀 뿌리(같은 힘)", X.skewer(H / 2, mid_rod - Z_ARM1, d, "외팔"), X.LIM_SK),
+            ("안내 꼬치(가운데 판을 옆으로 50 뉴턴으로 밀 때, 이 꼬치가 다 받음)", X.skewer(H, mid_head, d, "외팔"), X.LIM_SK),
             ("손잡이 꼬치(손잡이 가운데를 10 뉴턴으로 밀 때)", X.skewer(10.0, grip - Z_HANDLE1, d, "외팔"), X.LIM_SK),
             ("피니언 축 꼬치(같은 힘이 젖히는 것)", X.skewer(10.0, grip, d, "외팔"), X.LIM_SK),
             ("연결 막대 구멍 둘레(50 뉴턴으로 당길 때)", X.KT_HOLE * H / ((2 * ROD_EYE - K.TURN_D) * (Z_ROD1 - Z_ROD0)), X.LIM_P),
             ("연결 막대 옆 굽힘(가운데를 50 뉴턴으로 밀 때)", H * L / 4 / X.zmod_axis(X.shell(rod_sec), 90.0), X.LIM_P),
             ("연결 막대 앞뒤 굽힘(가운데를 손가락 10 뉴턴으로 누를 때)", 10.0 * L / 4 / X.slab(ROD_W, Z_ROD1 - Z_ROD0), X.LIM_P),
-            ("가로대 핀 구멍 둘레(50 뉴턴으로 당길 때)", X.KT_HOLE * H / ((10.0 - K.FIT_D) * (Z_HEAD1 - Z_BOSS)), X.LIM_P),
-            ("가로대 굽힘(가운데를 50 뉴턴으로 위아래로 밀고 두 핀이 버틸 때)", H * 2 * HW / 4 / X.zmod_axis(X.shell(bar_sec), 90.0), X.LIM_P),
-            ("피스톤 막대 옆 굽힘(밑 끝을 50 뉴턴으로 밀 때)", H * arm_len / ((Z_HEAD1 - Z_TONGUE) * ROD_SQ ** 2 / 6 * 0.5), X.LIM_P),
+            ("가로대 핀 구멍 둘레(50 뉴턴으로 당길 때)", X.KT_HOLE * H / ((2 * PIN_EYE - K.FIT_D) * (Z_ARM1 - Z_GEAR0)), X.LIM_P),
+            ("가로대와 기둥(가운데 판 아래 끝을 50 뉴턴으로 누를 때, 두 핀이 버팀)", head_fe((0.0, bot), (0.0, H))),
+            ("가로대와 기둥(가운데 판 위 끝을 50 뉴턴으로 누를 때)", head_fe((0.0, top), (0.0, -H))),
+            ("가운데 판 옆 밀기(아래 끝을 50 뉴턴으로 밀 때)", head_fe((-PL_HW + 0.5, bot + PL_HW), (H, 0.0))),
             ("피니언 이 뿌리(바퀴가 붙들린 채 손잡이를 10 뉴턴으로 밀 때, 이 하나가 다 받음)", tooth_fe())]
 
 
@@ -490,6 +552,17 @@ def lag_span(a, delta):
     p = pin_r(a, delta)
     yr = p[1] - math.sqrt(L * L - (p[0] - HW) ** 2)
     return abs(yr - head_y(a))
+
+
+def head_singular(a):
+    """가로대 (x, y, 돌림·HW)가 조금 움직일 때 두 막대 길이와 긴 구멍 조건이 얼마나 바뀌는지의 가장 작은 특이값"""
+    y = head_y(a)
+    J = []
+    for s_, p in ((-1, pin_l(a)), (1, pin_r(a))):
+        u = ((s_ * HW - p[0]) / L, (y - p[1]) / L)
+        J.append([u[0], u[1], u[1] * s_])                        # 돌림 δ 는 핀을 위아래로 s·HW·δ 옮김
+    J.append([1.0, 0.0, (G_Y - y) / HW])                        # 안내 꼬치 자리에서 옆으로 못 감
+    return float(np.linalg.svd(np.array(J), compute_uv=False)[-1])
 
 
 def check():
@@ -512,10 +585,10 @@ def check():
 
     err = max(max(abs(math.dist(pin_l(a), (-HW, head_y(a))) - L), abs(math.dist(pin_r(a), (HW, head_y(a))) - L)) for a in range(360))
     mir = max(abs(pin_l(a)[0] + pin_r(a)[0]) + abs(pin_l(a)[1] - pin_r(a)[1]) for a in range(360))
-    rows.add("크랭크가 거울이고 두 막대 길이가 늘 같음, 가로대는 수평인 채 가운데가 x 0", err < 1e-9 and mir < 1e-9, f"길이 어긋남 {err:.1e}, 거울 어긋남 {mir:.1e} mm, 피스톤 막대 x 0")
+    rows.add("크랭크 핀이 거울이고 두 막대 길이가 늘 같음, 가로대는 수평인 채 가운데가 x 0", err < 1e-9 and mir < 1e-9, f"길이 어긋남 {err:.1e}, 거울 어긋남 {mir:.1e} mm, 가운데 판 x 0")
     tilt = [math.degrees(math.asin((pin_l(a)[0] + HW) / L)) for a in range(360)]
     stroke = Y_MAX - Y_MIN
-    rows.add("움직임이 원본과 비슷함(속도 비 바퀴끼리 빼기 1, 피니언 4배, 막대 기울기, 왕복)", 25.0 <= stroke <= 36.0 and max(abs(t) for t in tilt) <= 22.0,
+    rows.add("움직임이 원본과 비슷함(속도 비 바퀴끼리 빼기 1, 피니언 4배, 막대 기울기, 왕복)", 18.0 <= stroke <= 36.0 and max(abs(t) for t in tilt) <= 22.0,
              f"왕복 {stroke:.1f} mm(원본 33.0), 막대 기울기 {min(tilt):.1f}에서 {max(tilt):.1f}도(원본 20.2까지), 가로대 높이 {Y_MIN:.1f}에서 {Y_MAX:.1f}")
 
     delta = p1[1] / 2
@@ -523,14 +596,18 @@ def check():
     slack = 4 * (K.TURN_D - K.SKEWER_D) / 2
     rows.add("톱니 헐거움으로 생기는 좌우 어긋남이 핀 구멍 틈 안", span <= slack, f"바퀴가 {delta:.2f}도 처지면 가로대 두 끝 높이 차 {span:.2f} mm, 도는 구멍 네 곳의 틈 합 {slack:.2f} mm")
 
-    bot = min(Y_ALL) - PISTON_DROP - PISTON_H
-    rod_lo, rod_hi = max(Y_ALL) - PISTON_DROP, min(Y_ALL)
-    rows.add("피스톤 막대 뒤의 살이 늘 안내 꼬치에 걸쳐 있고, 피스톤 밑은 바닥판과 16 mm 넘게 떨어짐", rod_lo <= G_Y - K.SKEWER_D / 2 and rod_hi >= G_Y + K.SKEWER_D / 2 and bot - K.BASE_TOP >= 16.0,
-             f"살은 {rod_lo:.1f}에서 {rod_hi:.1f} 사이에 늘 있음(꼬치 {G_Y:g}), 바닥판까지 {bot - K.BASE_TOP:.1f} mm")
-    gap = (K.hole(H_G[1])[0] - K.hole(H_G[0])[0] - K.SKEWER_D - ROD_SQ) / 2
-    end_g = SK_G - K.BOARD_T
-    rows.add("피스톤 막대가 두 안내 꼬치 사이를 지나고 꼬치 끝은 가로대 판보다 뒤", 0.3 <= gap <= 0.8 and end_g - Z_TONGUE >= 4.0 and end_g <= Z_HEAD0 - 4.0,
-             f"살 폭 {ROD_SQ:.1f}, 한쪽 틈 {gap:.2f} mm, 꼬치 {end_g:g}에서 끝남(살 {Z_TONGUE:g}부터 {end_g - Z_TONGUE:g} mm 닿음, 가로대 판 {Z_HEAD0:g}부터)")
+    lo_end, hi_end = G_Y - Y_MAX - END_M, G_Y - Y_MIN + END_M          # 가운데 판 끝(두 핀 가운데에서)
+    bot = min(Y_MIN + lo_end, Y_MIN - DROP - PIN_EYE)
+    ring_in = min(END_M - K.RING_OD / 2, PL_HW - K.RING_OD / 2)
+    rows.add("안내 꼬치가 늘 긴 구멍 속이고 앞 고리는 늘 판 안에 있음, 가로대 밑은 바닥판과 16 mm 넘게 떨어짐",
+             0.3 <= (SLOT_W - K.SKEWER_D) / 2 <= 0.8 and ring_in >= 0.5 and bot - K.BASE_TOP >= 16.0,
+             f"긴 구멍 {SLOT_W:g}에 꼬치 {K.SKEWER_D:g}(한쪽 틈 {(SLOT_W - K.SKEWER_D) / 2:.2f}), 고리가 판 가장자리에서 {ring_in:.1f} mm 안, 바닥판까지 {bot - K.BASE_TOP:.1f} mm")
+    low = min(head_singular(a) for a in range(0, 360, 3))
+    rows.add("가로대 자리가 한 가지로 정해짐(두 막대 길이와 안내 꼬치 하나, 잠기는 자세 없음)", low >= 0.3,
+             f"세 조건의 가장 작은 특이값 {low:.2f}(0 이면 흔들림, 돌림은 1 라디안을 {HW:g} mm 로 셈)")
+    gtop = max(Y_ALL) + hi_end
+    reach = math.dist((0.0, gtop - PL_HW), CL) - PL_HW - (MOD * Z_T / 2 + MOD)
+    rows.add("가운데 판 윗끝이 톱니바퀴와 떨어짐", reach >= 10.0, f"가장 가까울 때 {reach:.1f} mm")
 
     # 손잡이를 어느 각에 끼워도 걸리지 않는가(이 24도와 육각 60도의 조합은 12도 간격)
     hit_off = []
@@ -552,16 +629,22 @@ def check():
 
     stick = {"바퀴 축": SK_AXLE - K.BOARD_T, "피니언 축": SK_P - K.BOARD_T, "안내 꼬치": SK_G - K.BOARD_T, "손잡이(팔 앞으로)": Z_A0 + SK_HANDLE - Z_HANDLE1}
     rows.add("꼬치가 뒤판(손잡이는 팔) 앞으로 40 mm 이내", max(stick.values()) <= 40.0, ", ".join(f"{k} {v:.0f}" for k, v in stick.items()))
-    stack = [("플라이휠", Z_FW0, Z_FW1), ("바퀴 톱니", Z_GEAR0, Z_GEAR1), ("크랭크 팔", Z_GEAR1, Z_ARM1), ("막대", Z_ROD0, Z_ROD1), ("가로대(핀 둘레 턱부터)", Z_BOSS, Z_HEAD1)]
+    stack = [("플라이휠", Z_FW0, Z_FW1), ("바퀴 톱니", Z_GEAR0, Z_GEAR1), ("핀 턱", Z_GEAR1, Z_ARM1), ("막대", Z_ROD0, Z_ROD1)]
     gaps = [stack[i + 1][1] - stack[i][2] for i in range(len(stack) - 1)]
-    rows.add("앞뒤 층이 겹치지 않고 이어짐, 핀 꼬치가 물리는 길이", min(gaps) >= -1e-9 and max(gaps) <= 0.5 and Z_GEAR0 + SK_PIN >= Z_ROD1 + 1.5 and Z_HEAD1 - SK_HEAD <= Z_ROD0 - 2.2,
-             ", ".join(f"{n} {a:g}에서 {b:g}" for n, a, b in stack) + f"; 크랭크 핀 물림 {Z_ARM1 - Z_GEAR0:g}, 가로대 핀 물림 {Z_HEAD1 - Z_BOSS:g} mm")
+    rows.add("앞뒤 층이 겹치지 않고 이어짐, 핀 꼬치가 물리는 길이", min(gaps) >= -1e-9 and max(gaps) <= 0.5 and Z_GEAR0 + min(SK_PIN, SK_HEAD) >= Z_ROD1 + 1.5 and SK_G - K.BOARD_T >= Z_GEAR1 + 1.8,
+             ", ".join(f"{n} {a:g}에서 {b:g}" for n, a, b in stack) + f"; 크랭크 핀과 가로대 핀 물림 {Z_ARM1 - Z_GEAR0:g} mm, 가로대는 톱니바퀴 층")
 
     need = {m: {"바로": hand_need(m, 0.0), "15도 비스듬히": hand_need(m, 15.0)} for m in X.MUS}
     rows.add(*X.hand_row({"손잡이 돌리기(가로대를 1 뉴턴으로 버티고 무게와 관절, 톱니 마찰 포함)": need}))
     rows.add(*X.lock_row({"손잡이 돌리기": {"바로": mu_lock(0.0), "15도 비스듬히": mu_lock(15.0)}}))
-    J, cpu = X.run_jobs(__file__, [*X.pinch_jobs("nip()", 4)])
-    rows.pinch(nip().merge([J[j] for j in X.pinch_jobs("nip()", 4)]), "손가락 끼임: 톱니 맞물림 자리, 크랭크와 막대와 가로대, 피스톤과 안내 꼬치와 바닥판")
+    jobs = [*X.pinch_jobs("nip()", 4), *[j for i in range(len(PINNED)) for j in X.pinch_jobs(f"pin_pinch({i})", 1)],
+            *[j for i in range(len(RINGED)) for j in X.pinch_jobs(f"ring_pinch({i})", 1)]]
+    J, cpu = X.run_jobs(__file__, jobs)
+    rows.pinch(nip().merge([J[j] for j in X.pinch_jobs("nip()", 4)]), "손가락 끼임: 톱니 맞물림 자리, 바퀴와 막대와 가로대와 바닥판(핀으로 이어진 짝과 축 앞 고리 짝은 다음 줄)")
+    for i, (nm, h) in enumerate(RINGED):
+        rows.pinch(ring_pinch(i).merge([J[j] for j in X.pinch_jobs(f"ring_pinch({i})", 1)]), f"손가락 끼임: {nm} 막대와 핀 고리가 {h} 앞 고리 위를 지남")
+    for i, (nm, *_q) in enumerate(PINNED):
+        rows.pinch(pin_pinch(i).merge([J[j] for j in X.pinch_jobs(f"pin_pinch({i})", 1)]), f"손가락 끼임: {nm}으로 이어진 짝(핀 둘레 반지름 11 만 뺌)")
     rows.stress(stress_rows(), note="손으로 돌리거나 손가락으로 막대를 누르는 힘은 10 뉴턴, 잡고 밀거나 당기는 힘은 50 뉴턴")
     rows.build(cpu)
     return rows.rows
@@ -577,7 +660,7 @@ def plans(a):
     for s in (-1, 1):
         p = pin_l(a) if s < 0 else pin_r(a)
         rods.append(put(rod_plan(), math.degrees(math.atan2(y - p[1], s * HW - p[0])), p))
-    return dict(gl=put(gear_plan(0.0), a, CL), cl=put(crank_plan(), a, CL), gr=put(gear_plan(HALF), 180.0 - a, CR), cr=put(crank_plan(), 180.0 - a, CR),
+    return dict(gl=put(gear_plan(0.0), a, CL), cl=put(boss_plan(), a, CL), gr=put(gear_plan(HALF), 180.0 - a, CR), cr=put(boss_plan(), 180.0 - a, CR),
                 fly=put(fly_plan(), psi(a), CP), pin=put(pinion_plan(), psi(a), CP), arm=put(arm_outline(), psi(a), CP),
                 rods=rods, head=put(head_plan(), 0.0, (0.0, y)))
 
@@ -592,29 +675,28 @@ def draw_assembly():
     f.printed(p["fly"], 0.45)
     for k in ("gl", "gr", "pin"):
         f.printed(p[k], 0.75)
+    f.printed(p["head"], 0.95, "hp2")
     for k in ("cl", "cr", "arm"):
         f.printed(p[k], 1.0, "hp2")
     for r in p["rods"]:
         f.printed(r, 0.8)
-    f.printed(p["head"], 0.95, "hp2")
-    for h in (H_L, H_R, H_P, *H_G):
+    for h in (H_L, H_R, H_P, H_G):
         f.skewer_end(*K.hole(h), name=h, dy=6.5)
     for q in (pin_l(a), pin_r(a), (-HW, head_y(a)), (HW, head_y(a)), handle_xy(a)):
         f.skewer_end(q[0], q[1], name="")
     f.arc_arrow(CL[0], CL[1], 25, 70, 130)
     f.arc_arrow(CR[0], CR[1], 25, 110, 50)
     y = head_y(a)
-    f.line(20, y - 34, 20, y - 18, "arr", True, True)
+    f.line(12, G_Y - 18, 12, G_Y + 10, "arr", True, True)
     f.label(CL[0], CL[1] + 34, -70, 185, "톱니바퀴(60개 이) 둘", "end", "s")
     f.label(*pin_l(a), -84, 108, "크랭크 핀", "end", "s")
     f.label((pin_l(a)[0] - HW) / 2, (pin_l(a)[1] + y) / 2, -84, 84, "같은 길이 막대 둘", "end", "s")
-    f.label(-24, y, -68, 62, "가로대", "end", "s")
-    f.label(-4, y - 20, -68, 46, "피스톤 막대", "end", "s")
-    f.label(K.hole(H_G[0])[0] - 1, G_Y, -68, 30, "안내 꼬치(누르개)", "end", "s")
-    f.label(-10, y - 40, -68, 14, "피스톤", "end", "s")
+    f.label(-24, y - 11, -68, 46, "가로대(U 자 꼴)", "end", "s")
+    f.label(0, G_Y - Y_MAX - 1 + y, -68, 28, "피스톤 막대(가운데 판)", "end", "s")
+    f.label(*K.hole(H_G), 52, 26, "안내 꼬치(누르개)", "start", "s")
     f.label(*handle_xy(a), 84, 66, "손잡이(돌려요)", "start", "s")
-    f.label(CP[0] - 8, CP[1] - 20, 58, 46, "플라이휠·피니언", "start", "s")
-    f.text(20, 935, "파란 글자 = 꼬치를 꽂는 구멍. 회색 갈색 원 = 꼬치 끝. 피스톤 막대는 옆으로 흔들리지 않고 위아래로만 움직여요.", "s", "start", px=True)
+    f.label(CP[0] - 6, CP[1] - 17, 58, 46, "플라이휠·피니언", "start", "s")
+    f.text(20, 935, "파란 글자 = 꼬치를 꽂는 구멍. 회색 갈색 원 = 꼬치 끝. 가운데 판은 옆으로 흔들리지 않고 위아래로만 움직여요.", "s", "start", px=True)
     return f.save(f"{NO:03d}-assembly.svg", f"{NO:03d} {NAME} 조립 그림")
 
 
@@ -625,15 +707,15 @@ def draw_parts():
     def title(x, y, s):
         f.text(x, y, s, "t", "middle", px=True)
 
-    title(190, 70, "톱니바퀴 왼쪽(이가 크랭크 쪽)")
+    title(190, 70, "톱니바퀴 왼쪽(이가 핀 쪽)")
     f.at(170, 200, 2.3)
     f.printed(gear_plan(0.0))
-    f.printed(crank_plan(), 1.0, "hp2")
+    f.printed(boss_plan(), 1.0, "hp2")
     f.dimension(0, -12, RC, -12, f"{RC:g}", off=(0, 14))
-    title(520, 70, "톱니바퀴 오른쪽(골이 크랭크 쪽)")
+    title(520, 70, "톱니바퀴 오른쪽(골이 핀 쪽)")
     f.at(500, 200, 2.3)
     f.printed(gear_plan(HALF))
-    f.printed(crank_plan(), 1.0, "hp2")
+    f.printed(boss_plan(), 1.0, "hp2")
     f.dimension(-MOD * Z_T / 2, -46, MOD * Z_T / 2, -46, f"피치 지름 {MOD * Z_T:g}", off=(0, 14))
     title(880, 70, "피니언 + 플라이휠")
     f.at(880, 200, 4.0)
@@ -651,11 +733,11 @@ def draw_parts():
     f.at(430, 420, 4.4)
     f.printed(rod_plan())
     f.dimension(0, -11, L, -11, f"{L:g}", off=(0, 14))
-    title(190, 530, "가로대 + 피스톤 막대 + 피스톤")
-    f.at(190, 600, 3.6)
+    title(190, 530, "가로대 + 피스톤 막대(가운데 판)")
+    f.at(190, 610, 3.6)
     f.printed(head_plan())
-    f.dimension(-HW, 10, HW, 10, f"{2 * HW:g}", off=(0, -8))
-    f.dimension(20, 0, 20, -PISTON_DROP, f"{PISTON_DROP:g}", off=(16, 0))
+    f.dimension(-HW, -DROP - PIN_EYE - 3, HW, -DROP - PIN_EYE - 3, f"{2 * HW:g}", off=(0, 14))
+    f.dimension(HW + 12, G_Y - Y_MAX - END_M, HW + 12, G_Y - Y_MIN + END_M, f"{Y_MAX - Y_MIN + 2 * END_M:.1f}", off=(16, 0))
     K.notes(f, 500, [f"꼬치 자르기(지름 5 mm):", f"  {CUT_TXT}", "멈춤 고리:", f"  2 mm {RINGS[2]}개"], x=520)
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품 그림")
 
@@ -664,20 +746,20 @@ def draw_steps():
     Tx = GUIDE["steps"]
     p = plans(ASM)
     wheels = [p["gl"], p["cl"], p["gr"], p["cr"]]
-    rodset = [*p["rods"], p["head"]]
+    fp = [p["fly"], p["pin"]]
     ax = [H_L, H_R, H_P]
     steps = [
-        dict(cap=Tx[0], sk=list(H_G)),
-        dict(cap=Tx[1], sk_old=list(H_G), sk=ax),
-        dict(cap=Tx[2], new=[p["fly"], p["pin"]], sk_old=ax + list(H_G)),
-        dict(cap=Tx[3], old=[p["fly"], p["pin"]], new=wheels, sk_old=ax + list(H_G)),
-        dict(cap=Tx[4], sk_old=list(H_G), new=rodset, text=[(40, 30, "먼저 손에서 조립")]),
-        dict(cap=Tx[5], old=[p["fly"], p["pin"]] + wheels, new=rodset, sk_old=list(H_G)),
-        dict(cap=Tx[6], old=[p["fly"], p["pin"]] + wheels + rodset, new=[p["arm"]], sk_old=list(H_G)),
-        dict(cap=Tx[7], old=[p["fly"], p["pin"]] + wheels + rodset + [p["arm"]], sk_old=list(H_G), spin=[(CP[0], CP[1], 18, 40, 140)], arrows=[(20, 30, 20, 56)]),
+        dict(cap=Tx[0], sk=[H_G]),
+        dict(cap=Tx[1], sk_old=[H_G], sk=ax),
+        dict(cap=Tx[2], new=fp, sk_old=ax + [H_G]),
+        dict(cap=Tx[3], old=fp, new=wheels, sk_old=ax + [H_G]),
+        dict(cap=Tx[4], old=fp + wheels, new=[p["head"]], sk_old=[H_G]),
+        dict(cap=Tx[5], old=fp + wheels + [p["head"]], new=p["rods"], sk_old=[H_G]),
+        dict(cap=Tx[6], old=fp + wheels + [p["head"], *p["rods"]], new=[p["arm"]], sk_old=[H_G]),
+        dict(cap=Tx[7], old=fp + wheels + [p["head"], *p["rods"], p["arm"]], sk_old=[H_G], spin=[(CP[0], CP[1], 18, 40, 140)], arrows=[(12, 32, 12, 64)]),
     ]
     return K.step_sheet(f"{NO:03d}-steps.svg", f"{NO:03d} {NAME} — 만드는 순서", steps, cols=("A", "U"), rows=(1, 15), per_row=2, pw=520,
-                        note=["주황 빗금 = 이번에 하는 것, 회색 = 이미 놓은 것, 파란 글자 = 꽂는 구멍 이름. 두 크랭크가 바깥, 손잡이가 오른쪽인 자세로 그렸어요."])
+                        note=["주황 빗금 = 이번에 하는 것, 회색 = 이미 놓은 것, 파란 글자 = 꽂는 구멍 이름. 두 크랭크 핀이 바깥, 손잡이가 오른쪽인 자세로 그렸어요."])
 
 
 def draw():
@@ -694,15 +776,14 @@ def steps3d():
     rg = lambda m, t=2: dict(kind="ring", t=t, solid=m)                              # noqa: E731
     return dict(turn=0, view=dict(az=-24, el=18, zoom=1.15), steps=[
         dict(text="무대를 바로 세워요. 두 톱니바퀴, 손잡이, 안내 꼬치의 자리를 구멍 이름으로 찾아 둬요.", add=[]),
-        dict(text=Tx[0], add=[sk(SK_G, st[f"sk_{h}"], h) for h in H_G]),
+        dict(text=Tx[0], add=[sk(SK_G, st[f"sk_{H_G}"], H_G), rg(st[f"r2_{H_G}"])]),
         dict(text=Tx[1], add=[sk(SK_AXLE, st[f"sk_{H_L}"], H_L), sk(SK_AXLE, st[f"sk_{H_R}"], H_R), sk(SK_P, st["sk_P"], H_P),
                               rg(st[f"r2_{H_L}"]), rg(st[f"r2_{H_R}"])]),
         dict(text=Tx[2], add=[pr("pinion", mv["pinion"])]),
         dict(text=Tx[3], add=[pr("gear-left", mv["gearL"]), pr("gear-right", mv["gearR"]), sk(SK_PIN, mv["pinL"]), sk(SK_PIN, mv["pinR"]),
                               rg(st[f"rf_{H_L}"]), rg(st[f"rf_{H_R}"])]),
-        dict(text=Tx[4], add=[pr("crosshead", mv["head"]), pr("rod", mv["rodL"]), pr("rod", mv["rodR"]),
-                              sk(SK_HEAD, mv["hpinL"]), sk(SK_HEAD, mv["hpinR"]), rg(mv["ringhL"]), rg(mv["ringhR"])]),
-        dict(text=Tx[5], add=[rg(mv["ringpinL"]), rg(mv["ringpinR"])]),
+        dict(text=Tx[4], add=[pr("crosshead", mv["head"]), sk(SK_HEAD, mv["hpinL"]), sk(SK_HEAD, mv["hpinR"]), rg(st[f"rf_{H_G}"])]),
+        dict(text=Tx[5], add=[pr("rod", mv["rodL"]), pr("rod", mv["rodR"]), rg(mv["ringpinL"]), rg(mv["ringpinR"]), rg(mv["ringhL"]), rg(mv["ringhR"])]),
         dict(text=Tx[6], add=[pr("handle", mv["arm"]), rg(st["r_Pf"]), sk(SK_HANDLE, mv["handle"])]),
         dict(text=Tx[7], add=[]),
     ])
