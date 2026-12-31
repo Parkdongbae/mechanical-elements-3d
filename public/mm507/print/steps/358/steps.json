@@ -1,0 +1,136 @@
+{
+ "no": 358,
+ "steps": [
+  {
+   "img": "steps/358/step-01.webp",
+   "text": "꼬치를 잘라요. 50 mm 1개, 40 mm 1개, 15 mm 22개예요. 자른 끝은 사포로 다듬어요. 면실 35 cm를 준비해 한쪽 끝에 매듭을 두 번 겹쳐 지어요(크기 3 mm 안팎).",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/358/step-02.webp",
+   "text": "원뿔 받침판을 뒤판에 대고 15 mm 꼬치 6개를 A2, E2, A3, E3, A4, E4 구멍에 끝까지 꽂아요. 15 mm 꼬치 6개를 A10, E10, A11, E11, A12, E12 구멍에도 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원뿔 받침판(둥근 축과 한 몸)",
+     "n": 1,
+     "icon": "steps/358/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 12,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/358/step-03.webp",
+   "text": "레일을 눈금 판이 아래로 가게 뒤판에 대고 15 mm 꼬치 6개를 I9, K9, M9, Q9, S9, U9 구멍에 꽂아요. 15 mm 꼬치 4개는 눈금 판의 I6, K6, S6, U6 구멍에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "레일(눈금 판과 한 몸)",
+     "n": 1,
+     "icon": "steps/358/part-rail.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/358/step-04.webp",
+   "text": "수레를 실 구멍이 앞쪽에 오게 잡고 레일 오른쪽 끝에서 끼워 밀어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "수레",
+     "n": 1,
+     "icon": "steps/358/part-carriage.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/358/step-05.webp",
+   "text": "실을 원뿔의 굵은 테에 난 가는 틈에 걸어 매듭이 테 뒤에 오게 해요. 원뿔을 받침판의 둥근 축에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "원뿔(나선 홈과 육각 돌기가 한 몸)",
+     "n": 1,
+     "icon": "steps/358/part-cone.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/358/step-06.webp",
+   "text": "40 mm 꼬치 1개를 크랭크 팔 끝 구멍에 뒷면까지 꽂아 손잡이를 만들어요. 팔의 육각 홈을 원뿔의 육각 돌기에 끼워요. 50 mm 꼬치 1개를 가운데에 꽂아 C7 구멍에 뒤판 뒷면까지 밀고 2 mm 멈춤 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "크랭크 팔",
+     "n": 1,
+     "icon": "steps/358/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/358/step-07.webp",
+   "text": "원뿔의 틈이 시계의 12시 바로 왼쪽에 오게 돌려요. 수레는 오른쪽 끝에 두어 왼쪽 면을 첫 눈금에 맞춰요. 실을 틈에서 오른쪽으로 홈을 따라 넘겨 수레 구멍에 꿰고, 팽팽하게 당겨 오른쪽 면에 매듭을 지어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "면실 35 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/358/step-08.webp",
+   "text": "손잡이를 시계 반대 방향으로 천천히, 같은 빠르기로 한 바퀴 돌려요. 8분의 1바퀴마다 수레 왼쪽 면이 어느 눈금에 있는지 살펴봐요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/358/step-09.webp",
+   "text": "다시 하려면 수레를 잡고 오른쪽으로 천천히 당겨요. 원뿔이 거꾸로 돌며 실이 풀려요. 수레가 첫 눈금에 오면 멈춰요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
