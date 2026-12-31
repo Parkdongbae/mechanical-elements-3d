@@ -20,6 +20,7 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import core as K  # noqa: E402
 import checks as X  # noqa: E402
+import checks_pinch as CP  # noqa: E402
 import stroke_font as SF  # noqa: E402
 
 NO = 324
@@ -31,9 +32,8 @@ M_L, M_LEN, M_HMIN, M_HMAX = 1.70, 2.0, 0.28, 0.64
 
 # ═════════════════ 크기와 자리 ═════════════════
 L = 150.0                                             # 팔의 핀 사이
-H_MIN, H_MAX = 40.0, 90.0                             # 두 자 가운데 줄 사이의 양 끝(가까운 끝은 자 A 의 턱, 먼 끝은 첫째 막대)
+H_MIN, H_MAX = 40.0, 90.0                             # 두 자 가운데 줄 사이의 양 끝(가까운 끝은 자 A 의 윗 가장자리, 먼 끝은 첫째 막대)
 H_MID, H_NEAR = 70.0, 50.0                            # 둘째, 셋째 막대 자리
-LUG_IN = 44.0                                         # 자 A 양 끝의 넓은 멈춤 턱(안쪽 x). 자 B 가 사이 H_MIN 에서 닿고, 위쪽 꼬치 줄이 여기에
 YLO = 14.0                                            # 자 A 의 아래 가장자리(아래 꼬치 줄까지 넓힘)
 XP = 75.0                                             # 꼬치 핀(두 자 같은 x)
 RX = 90.0                                             # 자의 반 길이
@@ -49,21 +49,23 @@ SLOT_Z = 4.0                                          # 홈 바닥 높이
 PIN_Z = 5.0                                           # 핀 끝 높이
 BOSS = 10.0                                           # 팔 2 의 핀 위 턱 지름(자 A 윗면에 얹힘)
 SINK = 2.0                                            # 핀 꼬치가 박히는 막힌 구멍의 바닥 높이
-KX = 3.0                                              # 손잡이 x(자 B 위)
+KX, KD = 0.0, 11.0                                    # 손잡이 자리: 자 B 의 윗 가장자리에서 내민 귀 위(팔은 자 B 의 가운데 줄 아래로만 지나감)
+TAB = 9.0                                             # 손잡이 귀의 반 폭
+NOTCH, BEND = TAB + 0.4, 6.0                          # 막대가 귀를 비켜 가는 ㄷ자: 안쪽 반 폭, 테의 폭
 KNOB_R, KNOB_TOP = 7.0, 52.0                         # 손가락(끝에서 15 mm)이 꼬치·고리 위로 지남
 
 A_LOW = ("C1", "D1", "E1", "Q1", "R1", "S1")            # 자 A 를 뒤판에 붙드는 꼬치: 아래 줄
-A_HIGH = ("C5", "E5", "F5", "P5", "Q5", "S5")           # 위 줄(턱)
+A_HIGH = ("C5", "E5", "F5", "P5", "Q5", "S5")           # 위 줄
 A_HOLES = A_LOW + A_HIGH
 SK_A = 15                                             # 뒤판 6 + 자 속 9(자 윗면 아래 1)
 SK_P1, SK_C, SK_P2 = 15, 15, 20
 Z_P1 = (SINK, SINK + SK_P1)
-Z_C = (RT - 4.0, RT - 4.0 + SK_C)                     # 가운데 핀: 아래 고리 바닥에서
+Z_C = (RT, RT + SK_C)                                 # 가운데 핀: 팔 1 에 꼭 끼워 밑면을 맞춤(밑에 고리 없음. 자 A 의 윗면이 바로 아래를 지남)
 Z_P2 = (SINK, SINK + SK_P2)
 
 SKEWERS = [dict(len=15, count=len(A_HOLES) + 2, use="자 A 붙들기 12개 + 자 A 의 핀 1개 + 가운데 핀 1개", at=list(A_HOLES)),
            dict(len=20, count=1, use="자 B 의 핀", at=[])]
-RINGS = {2: 3, 4: 2}
+RINGS = {2: 3, 4: 1}
 BUY = []
 
 # 평행선 막대
@@ -71,7 +73,7 @@ STRIP_W, STRIP_T = 9.6, 3.0
 PIN_D = round(K.SKEWER_D - 0.4, 3)
 PIN_L = 5.0
 STRIP_GAP = 0.3
-STRIP_HOLES = (("C13", "K13", "S13"), ("C11", "K11", "S11"), ("C9", "K9", "S9"))
+STRIP_HOLES = (("C13", "G13", "S13"), ("C11", "G11", "S11"), ("C9", "G9", "S9"))
 STRIP_H = (H_MAX, H_MID, H_NEAR)
 STRIP_END = 6.0
 
@@ -98,15 +100,14 @@ XS0, XS1 = XP - lx(H_MIN - 1.0), XP - lx(H_MAX + 1.0)   # 홈의 양 끝(턱·�
 
 # ═════════════════ 평면 윤곽 ═════════════════
 def ruler_plan(y):
-    return box(-RX, y - RW / 2, RX, y + RW / 2).buffer(-2.0).buffer(2.0, 16)
+    """자 B: 긴 자와 윗 가장자리의 손잡이 귀"""
+    body = box(-RX, y - RW / 2, RX, y + RW / 2).buffer(-2.0).buffer(2.0, 16)
+    return unary_union([body, box(KX - TAB, y, KX + TAB, y + KD + TAB).buffer(-2.0).buffer(2.0, 16), box(KX - TAB, y, KX + TAB, y + RW / 2)])
 
 
 def a_plan():
-    """자 A: 긴 자를 아래로 넓히고 양 끝에 넓은 멈춤 턱 둘"""
-    top = YA + H_MIN - RW / 2
-    body = box(-RX, YLO, RX, YA + RW / 2).buffer(-2.0).buffer(2.0, 16)
-    lugs = [box(a, YA, b, top).buffer(-2.0).buffer(2.0, 16) for a, b in ((-RX, -LUG_IN), (LUG_IN, RX))]
-    return unary_union([body, box(-RX, YA, -LUG_IN, YA + RW / 2), box(LUG_IN, YA, RX, YA + RW / 2), *lugs])
+    """자 A: 넓은 자. 윗 가장자리 전체에 자 B 가 닿아 멈춤(팔이 엇갈려 지나는 모서리가 없음)"""
+    return box(-RX, YLO, RX, YA + H_MIN - RW / 2).buffer(-2.0).buffer(2.0, 16)
 
 
 def slot_plan(y):
@@ -138,8 +139,13 @@ def arm_plan(which, h):
 
 
 def strip_plan(k):
+    """평행선 막대: 가운데는 자 B 의 손잡이 귀를 비켜 가는 ㄷ자"""
     a, b = K.hole(STRIP_HOLES[k][0]), K.hole(STRIP_HOLES[k][-1])
-    return box(a[0] - STRIP_END, a[1] - STRIP_W / 2, b[0] + STRIP_END, a[1] + STRIP_W / 2)
+    y0 = a[1] - STRIP_W / 2
+    top = y0 + KD + TAB - RW / 2 + 0.4                 # 귀 끝보다 0.4 위
+    bar = box(a[0] - STRIP_END, y0, b[0] + STRIP_END, a[1] + STRIP_W / 2)
+    hoop = box(KX - NOTCH - BEND, y0, KX + NOTCH + BEND, top + BEND)
+    return unary_union([bar, hoop]).difference(box(KX - NOTCH, y0 - 1.0, KX + NOTCH, top))
 
 
 # ═════════════════ 입체 ═════════════════
@@ -168,7 +174,7 @@ def fix_solid():
 @lru_cache(None)
 def move0():
     """자 B(가운데 줄이 자 A 자리, h = 0)"""
-    return ruler_common(ruler_plan(YA), YA, LET_B) + knob_solid(KX, YA)
+    return ruler_common(ruler_plan(YA), YA, LET_B) + knob_solid(KX, YA + KD)
 
 
 def move_solid(h):
@@ -234,7 +240,7 @@ def hardware(h):
     """h 자세의 꼬치·고리(자 A 를 붙드는 것 빼고)"""
     p = pts(h)
     return {"P1 꼬치": stick(*p["P1"], *Z_P1), "가운데 꼬치": stick(*p["C"], *Z_C), "P2 꼬치": stick(*p["P2"], *Z_P2),
-            "P1 고리": ring_at(2.0, *p["P1"], Z1[1]), "가운데 아래 고리": ring_at(4.0, *p["C"], RT - 4.0), "가운데 위 고리": ring_at(2.0, *p["C"], Z2[1]),
+            "P1 고리": ring_at(2.0, *p["P1"], Z1[1]), "가운데 위 고리": ring_at(2.0, *p["C"], Z2[1]),
             "P2 아래 고리": ring_at(4.0, *p["P2"], RT), "P2 위 고리": ring_at(2.0, *p["P2"], Z2[1])}
 
 
@@ -254,7 +260,7 @@ def forces(h, mu, s, tilt=0.0, kx=KX, load=1.0):
     """자 B 를 밀(s = -1)거나 당길(s = +1) 때의 정역학. 홈 두 곳의 마찰 mu, 손잡이를 tilt 도 비스듬히. 자 B 에 짐 load N.
     돌려줌 None(잠김) 또는 (손 힘, 핀마다의 힘 dict). 꼬치 둘레의 마찰은 뺌"""
     p = {k: np.array([x, y - YA]) for k, (x, y) in pts(h).items()}
-    kp = np.array([kx, h])
+    kp = np.array([kx, h + KD])
     tn = math.tan(math.radians(tilt))
     R = load + B_DRAG
     best = None
@@ -331,7 +337,7 @@ def hand_table():
 def side_push(h, F=X.HOLD, kx=KX):
     """손잡이를 옆(x)으로 F 로 밀 때(자 B 는 x 로 못 감, y 는 손이 받침): 핀마다의 힘 N 과 팔의 가운데 굽힘 N mm. 마찰 0"""
     p = {k: np.array([x, y - YA]) for k, (x, y) in pts(h).items()}
-    kp = np.array([kx, h])
+    kp = np.array([kx, h + KD])
     PX, PY, M1, M2, CX, CY, QX, QY, FY = range(9)
     M, rhs = np.zeros((9, 9)), np.zeros(9)
 
@@ -397,44 +403,85 @@ def rect_err(h):
         # 입체의 팔에 뚫린 구멍이 실제로 그 자리에 있는가(그 자리의 꼬치와 안 겹침)
         out.append(float((g ^ stick(*p["C"], -10.0, 40.0)).volume()) if w == 2 else 0.0)
     bb, fb = move_solid(h).bounding_box(), fix_solid().bounding_box()
-    out += [abs(bb[0] - fb[0]), abs(bb[3] - fb[3]), abs((bb[1] + bb[4]) / 2 - YA - h)]        # 자 B 의 가운데 줄이 자 A 의 핀 줄에서 h
+    out += [abs(bb[0] - fb[0]), abs(bb[3] - fb[3]), abs(bb[1] - (YA + h - RW / 2))]           # 자 B 의 아래 가장자리가 자 A 의 핀 줄에서 h 만큼 감
     return max(out)
 
 
 # ═════════════════ 끼임 ═════════════════
-def nip():
-    def bodies(e):
-        fat = lambda g: g.buffer(e) if e else g                                  # noqa: E731
-        out = {"자 A": ("fix", fat(a_plan()), RT), "자 B": ("b", fat(ruler_plan(YA)), RT), "손잡이": ("b", fat(Point(KX, YA).buffer(KNOB_R, 32)), KNOB_TOP),
-               "팔 1": ("a1", fat(arm_local()), Z1[1]), "팔 2": ("a2", fat(arm_local()), Z2[1])}
-        return out
+def pinch_bodies(e):
+    fat = lambda g: g.buffer(e) if e else g                                      # noqa: E731
+    return {"자 A": ("fix", fat(a_plan()), RT), "자 B": ("b", fat(ruler_plan(YA)), RT), "손잡이": ("b", fat(Point(KX, YA + KD).buffer(KNOB_R, 32)), KNOB_TOP),
+            "팔 1": ("a1", fat(arm_local()), Z1[1]), "팔 2": ("a2", fat(arm_local()), Z2[1])}
 
+
+def slide_path():
     def fn(t, e):
         p = pts(t)
         a1, a2 = ang(t)
         return {"b": (0.0, (0.0, t)), "a1": (a1, p["S1"]), "a2": (a2, p["S2"])}
-    path = X.Path("자 B 를 가까이 멀리", fn, H_MIN, H_MAX, "swing", hand=[("b", (KX, YA))], same="팔의 길이와 꼬치 자리가 같아 뽑기 오차로 길이 안 바뀜")
+    return X.Path("자 B 를 가까이 멀리", fn, H_MIN, H_MAX, "swing", hand=[("b", (KX, YA + KD))], same="팔의 길이와 꼬치 자리가 같아 뽑기 오차로 길이 안 바뀜")
+
+
+def pinch_plays():
     g = 0.2
-    plays = {w: [(0.0, g, 0.0), (0.0, -g, 0.0), (0.0, 0.0, g), (0.0, 0.0, -g)] for w in ("b", "a1", "a2")}
-    skip = {frozenset(("팔 1", "팔 2")): "두 팔은 위아래 층이 맞닿아 겹쳐 돌 뿐",
-            frozenset(("팔 1", "자 A")): "팔은 자 윗면 위를 지남", frozenset(("팔 1", "자 B")): "팔은 자 윗면 위를 지남",
-            frozenset(("팔 2", "자 A")): "팔은 자 윗면 위를 지남", frozenset(("팔 2", "자 B")): "팔은 자 윗면 위를 지남",
-            frozenset(("팔 1", "손잡이")): "팔이 손잡이에 안 닿음(겹침 검사)", frozenset(("팔 2", "손잡이")): "팔이 손잡이에 안 닿음(겹침 검사)"}
-    return X.Pinch(bodies, [path], plays=plays, skip=skip)
+    return {w: [(0.0, g, 0.0), (0.0, -g, 0.0), (0.0, 0.0, g), (0.0, 0.0, -g)] for w in ("b", "a1", "a2")}
 
 
-def nip_result():
-    p = nip()
-    return p.merge([p.run(0, 1)])
+# 핀 관절인 자 B 와 팔 2: 핀 둘레 반지름 PIN_R 에 붙는 손가락 자리만 뺌. 윤곽을 그냥 도려내면 자 B 가 둘로 갈라지며 없던 모서리가 생기므로,
+# 손가락이 붙는 둘레는 온 윤곽으로 두고 핀 둘레의 자리를 빼며, 누르는 거리는 도려낸 윤곽으로 잼
+PIN_R = 11.0
+PINNED = {"팔 2": (L, 0.0), "자 B": (XP, YA)}           # 제 좌표의 핀 자리
+
+
+class PinShape(CP.Shape):
+    def __init__(self, g, pin):
+        self.pin, self.full = pin, g.simplify(0.01)
+        super().__init__(g.difference(Point(*pin).buffer(PIN_R, 48)))
+
+    def rim(self, h, squeeze):
+        if (h, squeeze) not in self._rim:
+            self._rim[h, squeeze] = CP.rim(self.full, h, squeeze)
+        return self._rim[h, squeeze]
+
+    def fits(self, h, finger):
+        k = "fit", h, finger
+        if k not in self._rim:
+            P, N = self.rim(h, finger[1])
+            far = np.hypot(*(P - np.array(self.pin)).T) >= PIN_R
+            self._rim[k] = far & (self.dist(P + finger[0] / 2 * N) >= finger[0] / 2 - 0.3)
+        return self._rim[k]
+
+
+def pinch_solids(path, t, e):
+    return [*statics().values(), *movers(min(max(t, H_MIN), H_MAX)).values()]
+
+
+@lru_cache(None)
+def nip():
+    skip = {frozenset(PINNED): "핀으로 이어진 짝: 따로 셈(핀 둘레 반지름 11 만 뺌)"}
+    return X.Pinch(pinch_bodies, [slide_path()], plays=pinch_plays(), skip=skip, rules=True, confirm=X.no_finger(pinch_solids))
+
+
+@lru_cache(None)
+def pin_pinch():
+    def bodies(e):
+        all_ = pinch_bodies(e)
+        return {n: all_[n] for n in PINNED}
+    plays = {g: v for g, v in pinch_plays().items() if g in ("b", "a2")}
+    P = X.Pinch(bodies, [slide_path()], plays=plays, rules=True, confirm=X.no_finger(pinch_solids))
+    for e in P.errors:
+        for nm, pin in PINNED.items():
+            P._S[nm, e] = PinShape(P.body(e)[nm][1], pin)
+    return P
 
 
 def v_gap():
-    """손가락이 끼일 수 있는 곳: 두 자 사이의 가장 좁은 빈틈과, 팔과 손잡이의 가장 가까운 거리"""
+    """팔과 손잡이의 가장 가까운 거리"""
     knob = 99.0
     for h in np.linspace(H_MIN, H_MAX, 61):
-        k = Point(KX, YA + h).buffer(KNOB_R, 32)
+        k = Point(KX, YA + h + KD).buffer(KNOB_R, 32)
         knob = min(knob, k.distance(arm_plan(1, h)), k.distance(arm_plan(2, h)))
-    return H_MIN - RW, knob
+    return knob
 
 
 # ═════════════════ 학생 글 ═════════════════
@@ -445,21 +492,21 @@ GUIDE = dict(
               "직사각형 모양이 바뀔 수 있게 팔의 한 끝씩은 자의 홈 속을 미끄러져요.",
     steps=[
         "지름 5 mm 대나무 꼬치를 15 mm 14개, 20 mm 1개 잘라요. 자른 끝은 사포로 다듬어요.",
-        "뒤판을 바닥판에서 빼서 평평한 책상에 눕혀요. 자 A(턱이 있는 것)를 아래 줄 C1, D1, E1, Q1, R1, S1 과 윗줄 C5, E5, F5, P5, Q5, S5 구멍에 맞추고 15 mm 꼬치 12개를 꽂아요. 자 A 의 핀 구멍에도 15 mm 꼬치 1개를 바닥까지 꽂아요.",
+        "뒤판을 바닥판에서 빼서 평평한 책상에 눕혀요. 자 A(넓은 자)를 아래 줄 C1, D1, E1, Q1, R1, S1 과 윗줄 C5, E5, F5, P5, Q5, S5 구멍에 맞추고 15 mm 꼬치 12개를 꽂아요. 자 A 의 핀 구멍에도 15 mm 꼬치 1개를 바닥까지 꽂아요.",
         "자 B(손잡이 있는 것)를 자 A 너머에 나란히 놓아요. 자 B 의 핀 구멍에 20 mm 꼬치를 바닥까지 꽂고 4 mm 고리를 끼워요.",
-        "팔 1(턱이 없는 팔)의 가운데 구멍에 15 mm 꼬치를 꽂고 팔 밑으로 나온 곳에 4 mm 고리를 끼워요. 팔 밑의 핀을 자 B 의 홈에 넣고, 끝 구멍을 자 A 의 꼬치에 끼워요.",
+        "팔 1(턱이 없는 팔)의 가운데 구멍에 15 mm 꼬치를 팔 밑면과 나란해지게 꽂아요. 팔 밑의 핀을 자 B 의 홈에 넣고, 끝 구멍을 자 A 의 꼬치에 끼워요.",
         "팔 2(핀에 둥근 턱이 있는 팔)의 핀을 자 A 의 홈에 넣고, 구멍 둘을 가운데 꼬치와 자 B 의 꼬치에 끼워요. 세 꼬치 위에 2 mm 고리를 하나씩 눌러 끼워요.",
-        "손잡이로 자 B 를 멀리 보내고 첫째 막대를 C13, K13, S13 구멍에 꽂아 자 B 를 대요. 이 막대는 계속 꽂아 둬요. 자 B 를 가까이 당겨 둘째 막대를 C11, K11, S11 에 꽂고 자 B 를 살짝 대요.",
-        "자 B 를 더 당겨 셋째 막대를 C9, K9, S9 구멍에 꽂고 대요. 세 자리에서 자 B 가 막대에 빈틈없이 닿는지, 두 자의 양 끝이 나란한지 봐요. 턱에 닿을 때까지도 당겨 봐요.",
+        "손잡이로 자 B 를 멀리 보내고 첫째 막대(가운데가 ㄷ자로 솟은 것은 손잡이를 비켜 가요)를 C13, G13, S13 구멍에 꽂아 자 B 를 대요. 이 막대는 계속 꽂아 둬요. 자 B 를 가까이 당겨 둘째 막대를 C11, G11, S11 에 꽂고 자 B 를 살짝 대요.",
+        "자 B 를 더 당겨 셋째 막대를 C9, G9, S9 구멍에 꽂고 대요. 세 자리에서 자 B 가 막대에 빈틈없이 닿는지, 두 자의 양 끝이 나란한지 봐요. 자 A 에 닿을 때까지도 당겨 봐요.",
     ],
     ask=["자 B 를 멀리 보낼 때 두 팔이 만드는 모양은 어떻게 바뀌나요? 홈 속의 핀은 어느 쪽으로 움직이나요?",
          "만약 두 팔의 길이가 서로 다르거나 가운데 핀이 팔의 한가운데에 있지 않으면, 두 자는 여전히 평행할까요?"],
     simplify=[
         "원본 그림의 크기를 약 1.8배(팔의 핀 사이 150 mm, 자 길이 180 mm)로 했어요. 팔과 자 길이의 비는 거의 같아요.",
         "두 자 사이를 원본보다 더 많이(가운데 줄 40 mm 에서 90 mm 까지) 벌려 가위처럼 접히는 모습이 잘 보이게 했어요. 그만큼 홈도 원본 설계보다 길게 팠어요.",
-        "자 A 는 뒤판에서 뜯기지 않게 아래로 넓히고 꼬치 12개로 붙들어요. 홈 끝의 핀이 부러지지 않게, 가장 가까이에서는 자 A 양 끝의 넓은 턱에, 가장 멀리서는 첫째 막대에 자 B 가 닿아 멈춰요. 원본에는 없는 턱이에요.",
+        "자 A 는 뒤판에서 뜯기지 않고 팔에 손가락이 끼지 않게 넓은 판 모양으로 하고 꼬치 12개로 붙들어요. 홈 끝의 핀이 부러지지 않게, 가장 가까이에서는 자 A 의 윗 가장자리에, 가장 멀리서는 첫째 막대에 자 B 가 닿아 멈춰요. 원본의 자 A 는 더 좁아요.",
         "박힌 핀 두 개와 가운데 핀은 꼬치로, 홈 속을 미끄러지는 핀 두 개는 팔과 한 몸으로 뽑아요. 자 A 는 손으로 누르는 대신 꼬치 열두 개로 뒤판에 붙들어요.",
-        "종이에 긋는 선 대신 구멍에 꽂는 평행선 막대 셋을 놓아요. 자 B 에는 미는 손잡이를 더했어요.",
+        "종이에 긋는 선 대신 구멍에 꽂는 평행선 막대 셋을 놓아요. 자 B 에는 미는 손잡이를 팔이 지나지 않는 바깥쪽에 더하고, 막대는 손잡이를 비켜 가게 가운데를 ㄷ자로 했어요.",
     ],
     note="자 A, 자 B 는 눕힌 채 홈이 위로 가게 뽑아요(받침 없이). 팔 두 개는 뒤집어 핀이 위로 서게 뽑아요. 핀이 홈에서 뻑뻑하면 핀을 사포로 살살 다듬어요. 막대는 핀이 위로 서게 뽑아요.",
 )
@@ -506,7 +553,7 @@ def check():
     gaps = [strip_plan(k).bounds[1] - (YA + h + RW / 2) for k, h in enumerate(STRIP_H)]
     lug = (YA + H_MIN - RW / 2) - a_plan().bounds[3]
     rows.add("평행선 막대 셋이 자 B 의 세 자리와 맞음", max(gaps) - min(gaps) < 1e-6 and abs(lug) < 1e-6 and 0.1 <= gaps[0] <= 0.5 and abs((STRIP_H[0] - STRIP_H[1]) - (STRIP_H[1] - STRIP_H[2])) < 1e-9,
-             f"자 사이 {', '.join(f'{h:g}' for h in STRIP_H)} mm 에서 막대와 자 틈 모두 {gaps[0]:.2f} mm. 자 A 의 턱은 자 사이 {H_MIN:g} mm 에서 자 B 에 닿음")
+             f"자 사이 {', '.join(f'{h:g}' for h in STRIP_H)} mm 에서 막대와 자 틈 모두 {gaps[0]:.2f} mm. 자 A 의 윗 가장자리는 자 사이 {H_MIN:g} mm 에서 자 B 에 닿음")
     pe = [parallel_err(h) for h in (H_MIN, H_MID, H_MAX)]
     rows.add("헐거움이 모두 한쪽으로 쏠려도 두 자 끝의 벌어짐 차이 3 mm 아래", max(q[1] for q in pe) <= 3.0,
              "; ".join(f"자 사이 {h:g} mm 에서 기울기 {a:.2f}도, 180 mm 끝 차이 {d:.2f} mm, 옆 어긋남 {x:.2f} mm" for h, (a, d, x) in zip((H_MIN, H_MID, H_MAX), pe))
@@ -524,23 +571,26 @@ def check():
     near = float((move_solid(H_MIN - 0.5) ^ fix_solid()).volume())
     far = float((move_solid(H_MAX + 1.0) ^ strip_solid(0)).volume())
     slot_in = min(float((arm_solid(1, h) ^ move_solid(h)).volume() + (arm_solid(2, h) ^ fix_solid()).volume()) for h in (H_MIN - 1.0, H_MAX + 1.0))
-    rows.add("멈춤: 가까이는 자 A 의 턱, 멀리는 첫째 막대가 홈 끝보다 먼저 막음", near > 1.0 and far > 1.0 and slot_in <= X.TOL_V,
-             f"0.5 mm 더 당기면 턱에 막힌 부피 {near:.1f}, 1 mm 더 보내면 막대에 막힌 부피 {far:.1f} 세제곱 mm. 홈 끝은 1 mm 더 뒤에 있어 핀에는 멈추는 힘이 안 걸림")
+    rows.add("멈춤: 가까이는 자 A 의 윗 가장자리, 멀리는 첫째 막대가 홈 끝보다 먼저 막음", near > 1.0 and far > 1.0 and slot_in <= X.TOL_V,
+             f"0.5 mm 더 당기면 자 A 에 막힌 부피 {near:.1f}, 1 mm 더 보내면 막대에 막힌 부피 {far:.1f} 세제곱 mm. 홈 끝은 1 mm 더 뒤에 있어 핀에는 멈추는 힘이 안 걸림")
     side_gap = (SW - PIN) / 2
     rows.add("스치는 짝의 옆 틈: 홈과 핀, 꼬치와 팔, 막대 핀과 뒤판", side_gap >= 0.2 - 1e-9 and (K.TURN_D - K.SKEWER_D) / 2 >= 0.2 - 1e-9 and (K.FIT_D - PIN_D) / 2 >= 0.2,
              f"홈 폭 {SW:g}에 핀 {PIN:g}(한쪽 {side_gap:.2f}), 도는 구멍 한쪽 {(K.TURN_D - K.SKEWER_D) / 2:.2f}, 막대 핀 한쪽 {(K.FIT_D - PIN_D) / 2:.2f} mm. 홈과 핀이 뻑뻑하게 뽑히면 핀을 다듬어야 함")
-    rows.pinch(nip_result())
-    gap_r, gap_k = v_gap()
-    rows.add("손가락: 두 자 사이 빈틈이 지름 16 보다 넓고, 손잡이가 팔과 떨어짐", gap_r >= 16.0 and gap_k >= 3.0, f"가장 좁혀도 두 자 사이 {gap_r:g} mm, 손잡이와 팔 {gap_k:.1f} mm")
+    pj = "pin_pinch().run(0, 1)"
+    J, cpu = X.run_jobs(__file__, [*X.pinch_jobs("nip()", 4), pj])
+    rows.pinch(nip().merge([J[j] for j in X.pinch_jobs("nip()", 4)]), "손가락 끼임: 두 자, 손잡이, 팔(위아래 층도 모두)")
+    rows.pinch(pin_pinch().merge([J[pj]]), f"손가락 끼임, 자 B 의 핀으로 이어진 팔 2와 자 B(핀 둘레 반지름 {PIN_R:g} 만 뺌)")
+    gap_k = v_gap()
+    rows.add("손가락: 손잡이가 팔과 떨어짐(자 B 가 자 A 에 닿아 멈출 때의 누름은 위 끼임 셈에 듦)", gap_k >= 3.0, f"손잡이와 팔 {gap_k:.1f} mm")
     fg = (99.0, "")
     for h in np.linspace(H_MIN, H_MAX, 11):
         others = {"팔 1": arm_solid(1, h), "팔 2": arm_solid(2, h), **hardware(h), "자 A": fix_solid()}
-        fg = min(fg, X.finger_gap((KX, YA + h), KNOB_R, KNOB_TOP, others))
+        fg = min(fg, X.finger_gap((KX, YA + h + KD), KNOB_R, KNOB_TOP, others))
     rows.add(f"손잡이: 쥔 손가락(지름 16, 앞 끝에서 15 mm)이 다른 것과 {X.FING_NEED:.1f} mm 이상, 앞 끝 60 mm 이내", fg[0] >= X.FING_NEED and KNOB_TOP <= 60.0,
              f"가장 가까운 것 {fg[1] or '없음'} {fg[0]:.1f} mm, 손잡이 끝 높이 {KNOB_TOP:g} mm")
     rows.add(*X.hand_row(hand_table(), "손 힘(홈 두 곳의 마찰, 자 B 에 1 뉴턴 짐과 책상 마찰)"))
     rows.add(*X.lock_row(lock_table()))
-    # 부러짐: 끝에서는 자 B 가 턱과 막대에 바로 닿음. 팔과 핀에 힘이 걸리는 것은 손잡이를 옆(x)으로 밀 때(자 B 는 x 로 못 감)
+    # 부러짐: 끝에서는 자 B 가 자 A 와 막대에 바로 닿음. 팔과 핀에 힘이 걸리는 것은 손잡이를 옆(x)으로 밀 때(자 B 는 x 로 못 감)
     worst = {}
     for h in np.linspace(H_MIN, H_MAX, 11):
         q = side_push(float(h))
@@ -558,7 +608,7 @@ def check():
                 note=f"손잡이를 옆으로 밀 때 핀 하나가 받는 힘 최대 홈 {worst['홈']:.0f}, 가운데 {worst['C']:.0f} 뉴턴. 멀리 끝까지 더 밀 때 힘은 막대가 고르게 받는다고 봄")
     foot = a_plan()
     top = YA + H_MIN - RW / 2
-    pts_ = {"턱 끝(자 B 가 누름)": [(x, top, RT / 2) for x in (-RX + 2.0, -LUG_IN - 2.0, LUG_IN + 2.0, RX - 2.0)],
+    pts_ = {"윗 가장자리(자 B 가 누름)": [(x, top, RT / 2) for x in (-RX + 2.0, -46.0, 46.0, RX - 2.0)],
             "팔의 핀": [(XP, YA, Z1[1]), (XS0, YA, RT), (XS1, YA, RT)],
             "자 A 윗면": [(x, y, RT) for x in (-RX, 0.0, RX) for y in (YLO, YA)]}
     rows.pegs(X.anchor_pull(foot, [K.hole(h) for h in A_HOLES], pts_), len(A_HOLES))
@@ -571,7 +621,7 @@ def check():
     built = [board_solid(), fix_solid(), *(a_stick(q) for q in A_HOLES)]
     path += X.assembly(built, [("P1 꼬치", hw["P1 꼬치"], (0.0, 0.0, 1.0), 20.0), ("자 B", move_solid(h), (0.0, 0.0, 1.0), 30.0),
                                ("P2 꼬치", hw["P2 꼬치"], (0.0, 0.0, 1.0), 25.0), ("P2 아래 고리", hw["P2 아래 고리"], (0.0, 0.0, 1.0), 25.0),
-                               ("팔 1과 가운데 꼬치", arm_solid(1, h) + hw["가운데 꼬치"] + hw["가운데 아래 고리"], (0.0, 0.0, 1.0), 30.0),
+                               ("팔 1과 가운데 꼬치", arm_solid(1, h) + hw["가운데 꼬치"], (0.0, 0.0, 1.0), 30.0),
                                ("팔 2", arm_solid(2, h), (0.0, 0.0, 1.0), 30.0), ("P1 고리", hw["P1 고리"], (0.0, 0.0, 1.0), 20.0),
                                ("가운데 위 고리", hw["가운데 위 고리"], (0.0, 0.0, 1.0), 20.0), ("P2 위 고리", hw["P2 위 고리"], (0.0, 0.0, 1.0), 20.0)])
     for k in range(3):
@@ -591,9 +641,9 @@ def check():
     got = X.seen(items, lambda h: [*movers(h).values(), fix_solid()], [float(v) for v in np.linspace(H_MIN, H_MAX, 5)], eye)
     X.seen_row(rows, got)
     X.print_rows(rows, PARTS)
-    rows.add("꼬치 길이 5 mm 단위·15 이상, 외팔 40 mm 이내, 고리 개수", all(q["len"] % 5 == 0 and q["len"] >= 15 for q in SKEWERS) and Z_P2[1] <= 40 and RINGS == {2: 3, 4: 2}
+    rows.add("꼬치 길이 5 mm 단위·15 이상, 외팔 40 mm 이내, 고리 개수", all(q["len"] % 5 == 0 and q["len"] >= 15 for q in SKEWERS) and Z_P2[1] <= 40 and RINGS == {2: 3, 4: 1}
              and Z_P1[1] >= Z1[1] + 2.0 and Z_P2[1] >= Z2[1] + 2.0 and Z_C[1] >= Z2[1] + 2.0 and -K.BOARD_T + SK_A <= RT,
-             f"{CUT_TXT}. 핀 꼬치 앞 끝 높이 {Z_P1[1]:g}, {Z_C[1]:g}, {Z_P2[1]:g} mm. 자 A 를 붙든 꼬치는 자 윗면 아래 {RT - (SK_A - K.BOARD_T):g} mm. 고리 2 mm 3개, 4 mm 2개")
+             f"{CUT_TXT}. 핀 꼬치 앞 끝 높이 {Z_P1[1]:g}, {Z_C[1]:g}, {Z_P2[1]:g} mm. 자 A 를 붙든 꼬치는 자 윗면 아래 {RT - (SK_A - K.BOARD_T):g} mm. 고리 2 mm 3개, 4 mm 1개")
     used = {15: 0, 20: 0}
     for t_ in Tx[1:]:
         for n_ in re.findall(r"(15|20) mm 꼬치 (\d+)개", t_):
@@ -619,7 +669,7 @@ def draw_rulers(f, h, knob=True):
         f.path(slot_plan(y), "#ffffff", "#334155", 0.8)
         f.path(letter(*let), "#334155", "none", 0)
     if knob:
-        f.path(Point(KX, YA + h).buffer(KNOB_R, 32), "#fde68a", "#b45309", 1.2)
+        f.path(Point(KX, YA + h + KD).buffer(KNOB_R, 32), "#fde68a", "#b45309", 1.2)
 
 
 def draw_assembly():
@@ -650,13 +700,13 @@ def draw_assembly():
             x, y = K.hole(q)
             f.path(Point(x, y).buffer(PIN_D / 2, 16), "#475569", "none", 0)
             f.text(x, y + 6.5, q, "hn")
-    f.arc_arrow(KX + 32, YA + h, 13, 60, 120)
+    f.arc_arrow(KX + 32, YA + h + KD, 13, 60, 120)
     f.label(-30, YA - 14, -70, 6, "자 A(꼬치 열둘로 붙들어요)", "start", "s")
     f.label(45, YA + h + 4, 52, YA + h + 17, "자 B(손잡이로 밀고 당겨요)", "start", "s")
     f.label(*p["C"], p["C"][0] + 34, p["C"][1] - 13, "가운데 핀", "start", "s")
     f.label(p["S1"][0], p["S1"][1], -100, YA + h + 17, "홈 속 핀", "start", "s")
     f.label(p["P1"][0], p["P1"][1], 80, 8, "돌기만 하는 핀", "start", "s")
-    f.label(-60, strip_plan(0).bounds[3] - 2, -100, 164, "평행선 막대 1, 2, 3(위에서부터)", "start", "s")
+    f.label(-60, K.hole(STRIP_HOLES[0][0])[1], -100, 164, "평행선 막대 1, 2, 3(위에서부터)", "start", "s")
     f.text(0, -6, f"셋째 막대 자리의 모습. 회색 선 = 자 B 를 가장 멀리 보낸 모습. 두 팔이 펴졌다 접히며 자 사이가 {H_MIN:g}~{H_MAX:g} mm 로 바뀌어도 두 자는 평행해요.", "s")
     return f.save(f"{NO:03d}-assembly.svg", f"{NO:03d} {NAME} 조립 그림")
 
@@ -668,7 +718,7 @@ def draw_parts():
 
     def ruler(cx, cy, title, fixed):
         f.at(cx, cy, s)
-        f.text(cx, cy - (105 if fixed else 40), title, "t", "middle", px=True)
+        f.text(cx, cy - (105 if fixed else 72), title, "t", "middle", px=True)
         g = affinity.translate(a_plan() if fixed else ruler_plan(YA), 0, -YA)
         f.printed(g, 1.0)
         f.path(affinity.translate(slot_plan(YA), 0, -YA), "#ffffff", "#334155", 0.8)
@@ -678,11 +728,11 @@ def draw_parts():
             for q in A_HOLES:
                 f.path(Point(K.hole(q)[0], K.hole(q)[1] - YA).buffer(K.FIT_D / 2, 24), "#ffffff", "#334155", 0.8)
         else:
-            f.path(Point(KX, 0).buffer(KNOB_R, 32), "#fde68a", "#b45309", 1.2)
+            f.path(Point(KX, KD).buffer(KNOB_R, 32), "#fde68a", "#b45309", 1.2)
         low = YLO - YA if fixed else -RW / 2
         f.dimension(-RX, low - 4, RX, low - 4, f"{2 * RX:g}(두께 {RT:g}, 폭 {RW / 2 - low:g})", (0, 14))
 
-    ruler(300, 170, "자 A(아래로 넓고 양 끝에 멈춤 턱)", True)
+    ruler(300, 170, "자 A(넓은 자, 윗 가장자리가 멈춤)", True)
     ruler(880, 190, "자 B(손잡이 한 몸)", False)
     for which, cy in ((1, 300), (2, 402)):
         f.at(300 - L / 2 * 3.0 + 80, cy, 3.0)
@@ -695,8 +745,8 @@ def draw_parts():
         f.dimension(0, -ARM_W / 2 - 3, L, -ARM_W / 2 - 3, f"{L:g}(핀 사이)", (0, 12))
     a, b = strip_plan(0).bounds[0], strip_plan(0).bounds[2]
     mx, my = (a + b) / 2, K.hole(STRIP_HOLES[0][0])[1]
-    f.at(400, 500, 3.0)
-    f.text(400, 468, f"평행선 막대 3개(핀 셋, 두께 {STRIP_T:g}, 핀 지름 {PIN_D:g}, 핀 길이 {PIN_L:g})", "t", "middle", px=True)
+    f.at(400, 532, 3.0)
+    f.text(400, 480, f"평행선 막대 3개(핀 셋, 두께 {STRIP_T:g}, 핀 지름 {PIN_D:g}, 핀 길이 {PIN_L:g})", "t", "middle", px=True)
     f.printed(affinity.translate(strip_plan(0), -mx, -my), 1.0)
     for q in STRIP_HOLES[0]:
         f.path(Point(K.hole(q)[0] - mx, 0).buffer(PIN_D / 2, 24), "#475569", "none", 0)
@@ -704,12 +754,12 @@ def draw_parts():
     # 옆모습: 가운데 핀의 층
     f.at(960, 500, 7.0)
     f.text(960, 290, "가운데 핀을 옆에서 본 층(아래가 책상 쪽)", "t", "middle", px=True)
-    for z0, z1, w, fill, lab in ((RT - 4, RT, K.RING_OD, "#99d6cc", "4 mm 고리"), (Z1[0], Z1[1], 16.0, "#fbbf77", "팔 1"), (Z2[0], Z2[1], 16.0, "#fde68a", "팔 2"), (Z2[1], Z2[1] + 2, K.RING_OD, "#99d6cc", "2 mm 고리")):
+    for z0, z1, w, fill, lab in ((Z1[0], Z1[1], 16.0, "#fbbf77", "팔 1"), (Z2[0], Z2[1], 16.0, "#fde68a", "팔 2"), (Z2[1], Z2[1] + 2, K.RING_OD, "#99d6cc", "2 mm 고리")):
         f.path(box(-w / 2, z0, w / 2, z1), fill, "#334155", 0.9)
         f.text(w / 2 + 2, (z0 + z1) / 2 - 0.8, lab, "s", "start")
     f.path(box(-K.SKEWER_D / 2, Z_C[0], K.SKEWER_D / 2, Z_C[1]), "#c8a165", "#6b4f2a", 0.9)
     f.text(0, Z_C[0] - 4, "15 mm 꼬치", "s")
-    K.notes(f, 600, [f"꼬치 자르기(지름 5 mm 대나무 꼬치): {CUT_TXT}.   멈춤 고리: 2 mm 3개, 4 mm 2개.",
+    K.notes(f, 600, [f"꼬치 자르기(지름 5 mm 대나무 꼬치): {CUT_TXT}.   멈춤 고리: 2 mm 3개, 4 mm 1개.",
                      "뽑을 부품: " + ", ".join(f"{q['label'].split('(')[0]} {q['count']}개" for q in PARTS)])
     return f.save(f"{NO:03d}-parts.svg", f"{NO:03d} {NAME} 부품 그림")
 
@@ -718,9 +768,9 @@ def draw_steps():
     Tx = GUIDE["steps"]
     h = H_MID
     p = pts(h)
-    a, b = a_plan(), unary_union([ruler_plan(YA + h), Point(KX, YA + h).buffer(KNOB_R, 32)])
+    a, b = a_plan(), unary_union([ruler_plan(YA + h), Point(KX, YA + h + KD).buffer(KNOB_R, 32)])
     s = [strip_plan(k) for k in range(3)]
-    b_at = lambda q: unary_union([ruler_plan(YA + q), Point(KX, YA + q).buffer(KNOB_R, 32), arm_plan(1, q), arm_plan(2, q)])     # noqa: E731
+    b_at = lambda q: unary_union([ruler_plan(YA + q), Point(KX, YA + q + KD).buffer(KNOB_R, 32), arm_plan(1, q), arm_plan(2, q)])     # noqa: E731
     cap3 = Tx[2]
     sk_a = list(A_HOLES)
     pin = lambda k: Point(*p[k]).buffer(K.SKEWER_D / 2 + 1.0, 16)        # noqa: E731
@@ -730,8 +780,8 @@ def draw_steps():
         dict(cap=cap3, old=[a], sk_old=sk_a, new=[b, pin("P2")], text=[(75, YA + h + 16, "20 mm 핀, 4 mm 고리")]),
         dict(cap=Tx[3], old=[a, b], sk_old=sk_a, new=[arm_plan(1, h), pin("C")], text=[(p["C"][0], p["C"][1] + 20, "가운데 15 mm 꼬치")]),
         dict(cap=Tx[4], old=[a, b, arm_plan(1, h)], sk_old=sk_a, new=[arm_plan(2, h)], text=[(p["C"][0], p["C"][1] + 20, "2 mm 고리 셋")]),
-        dict(cap=Tx[5], old=[a, b_at(H_MID)], sk_old=sk_a, new=[s[0], s[1]], text=[(30, 147, "C13, K13, S13"), (30, 108, "C11, K11, S11")]),
-        dict(cap=Tx[6], old=[a, b_at(H_NEAR), s[0], s[1]], sk_old=sk_a, new=[s[2]], arrows=[(40, 134, 40, 108)], text=[(30, 92, "C9, K9, S9")]),
+        dict(cap=Tx[5], old=[a, b_at(H_MID)], sk_old=sk_a, new=[s[0], s[1]], text=[(30, 147, "C13, G13, S13"), (30, 108, "C11, G11, S11")]),
+        dict(cap=Tx[6], old=[a, b_at(H_NEAR), s[0], s[1]], sk_old=sk_a, new=[s[2]], arrows=[(40, 134, 40, 108)], text=[(30, 92, "C9, G9, S9")]),
     ]
     return K.step_sheet(f"{NO:03d}-steps.svg", f"{NO:03d} {NAME} — 만드는 순서", steps, cols=("A", "U"), rows=(1, 15), per_row=2, pw=520,
                         note=["주황 빗금 = 이번에 하는 것, 회색 = 이미 놓은 것, 갈색 점 = 이번에 꽂는 꼬치(파란 글자 = 구멍 이름). 모두 눕힌 뒤판을 위에서 본 모습이에요."])
@@ -753,10 +803,10 @@ def steps3d():
     nm = lambda k: K.name_of(*p[k]) or ""                                                       # noqa: E731
     return dict(turn=0, view=dict(az=-14, el=14, zoom=1.15), steps=[
         dict(text=Tx[0], add=[]),
-        dict(text=f"뒤판을 눕혀요. 자 A(턱이 있는 것)를 올리고 아래 줄 {', '.join(A_LOW)} 구멍에 15 mm 꼬치 6개를 꽂아요.", add=[pr("ruler-a", fix_solid()), *[sk(SK_A, q, a_stick(q)) for q in A_LOW]]),
+        dict(text=f"뒤판을 눕혀요. 자 A(넓은 자)를 올리고 아래 줄 {', '.join(A_LOW)} 구멍에 15 mm 꼬치 6개를 꽂아요.", add=[pr("ruler-a", fix_solid()), *[sk(SK_A, q, a_stick(q)) for q in A_LOW]]),
         dict(text=f"윗줄 {', '.join(A_HIGH)} 구멍에도 15 mm 꼬치 6개를 꽂아요. 자 A 의 핀 구멍에는 15 mm 꼬치 1개를 바닥까지 꽂아요.", add=[*[sk(SK_A, q, a_stick(q)) for q in A_HIGH], sk(SK_P1, "자 A 핀", hw["P1 꼬치"])]),
         dict(text=Tx[2], add=[pr("ruler-b", move_solid(h)), sk(SK_P2, "자 B 핀", hw["P2 꼬치"]), rg(4, hw["P2 아래 고리"])]),
-        dict(text=Tx[3], add=[sk(SK_C, "가운데", hw["가운데 꼬치"]), rg(4, hw["가운데 아래 고리"]), pr("arm-1", arm_solid(1, h))]),
+        dict(text=Tx[3], add=[sk(SK_C, "가운데", hw["가운데 꼬치"]), pr("arm-1", arm_solid(1, h))]),
         dict(text=Tx[4], add=[pr("arm-2", arm_solid(2, h)), rg(2, hw["P1 고리"]), rg(2, hw["가운데 위 고리"]), rg(2, hw["P2 위 고리"])]),
         dict(text=Tx[5] + " 그림의 자 B 는 셋째 막대 자리에 있어요.", add=[pr("strip", strip_solid(0)), pr("strip", strip_solid(1))]),
         dict(text=Tx[6], add=[pr("strip", strip_solid(2))]),
