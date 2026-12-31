@@ -1,0 +1,117 @@
+{
+ "no": 367,
+ "steps": [
+  {
+   "img": "steps/367/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 25 mm 14개, 15 mm 10개로 잘라요. 자른 끝은 사포로 다듬어요. 뒤판은 바닥판에서 빼서 구멍 면이 위를 보게 책상에 눕혀요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/367/step-02.webp",
+   "text": "자 B(턱이 있는 자)를 올려 구멍을 맞춰요. 25 mm 꼬치 2개를 G3, U3 구멍에, 15 mm 꼬치 8개를 F2, M2, T2, F4, I4, L4, R4, T4 구멍에 꽂아 끝까지 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "자 B(붙박이, 턱 한 몸)",
+     "n": 1,
+     "icon": "steps/367/part-ruler-b.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 8,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/367/step-03.webp",
+   "text": "자 A(손잡이와 눈금이 있는 자)의 두 구멍에 15 mm 꼬치 2개를 바닥까지 꽂아, 눈금이 자 B 쪽에 오게 자 B 너머에 놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "자 A(눈금·손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/367/part-ruler-a.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/367/step-04.webp",
+   "text": "팔 두 개를 자 A 의 꼬치와 자 B 의 꼬치에 걸어요. 2 mm 멈춤 고리 4개를 네 꼬치 끝에 팔이 잘 돌 만큼만 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "팔(길이가 같은 둘)",
+     "n": 2,
+     "icon": "steps/367/part-arm.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 4,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/367/step-05.webp",
+   "text": "굽은 호를 자 A 위로 건너 얹어요. 한 끝은 자 B 위에, 다리는 자 A 너머의 뒤판에 놓여요. 25 mm 꼬치 6개를 N2, P2, N3, P3, N4, P4 구멍에, 25 mm 꼬치 6개를 I12, J12, L12, I13, J13, L13 구멍에 꽂아 끝까지 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "굽은 호(두 끝 다리 한 몸)",
+     "n": 1,
+     "icon": "steps/367/part-arc.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 12,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/367/step-06.webp",
+   "text": "손잡이(자 A 에서 먼 쪽으로 내민 귀 위)로 자 A 를 턱에 닿을 때까지 당겼다가 천천히 밀어요. 호의 바깥(오른쪽 볼록한 쪽) 가장자리가 자 A 가장자리를 지나는 곳의 눈금을 10, 20, 30 에 맞춰 봐요. 두 팔이 같이 눕고 서는 것도 봐요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/367/step-07.webp",
+   "text": "간격 토막을 두 자 사이에 넣어 봐요. 눈금이 10, 20, 30 일 때 토막의 그 길이가 두 자의 왼쪽과 오른쪽에 모두 꼭 맞는지 확인해요. 토막은 빼고 자 A 를 움직여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "간격 토막(10, 20, 30)",
+     "n": 1,
+     "icon": "steps/367/part-gauge.webp"
+    }
+   ]
+  }
+ ]
+}
