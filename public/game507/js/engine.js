@@ -35,19 +35,26 @@ window.G507 = window.G507 || {};
    * ===================================================================== */
   var KIND = { rot: '회전', recip: '왕복 직선 운동', lin: '한 방향 직선 운동', interm: '멈췄다 도는 회전', osc: '흔들리는 회전', flow: '물·공기의 흐름', steam: '증기', heat: '열', none: '멈춤' };
   var TRAIT = {
-    held: { fail: '밀어 올린 것을 붙잡아 주는 부품이 없어 물(짐)이 도로 되돌아와요.', show: 'leak' },
-    oneWay: { fail: '손을 놓으면 거꾸로 돌아가 버려요. 한 방향으로만 돌게 막아 주는 부품이 필요해요.', show: 'leak' },
-    selfLock: { fail: '손을 놓으면 저절로 풀려 버려요. 스스로 잠기는 부품이 필요해요.', show: 'leak' },
+    held: { fail: '들어 올린 것을 붙잡아 주는 부품이 없어 도로 내려와요.', show: 'leak', bubble: '도로 내려와요!' },
+    oneWay: { fail: '손을 놓으면 거꾸로 돌아가 버려요. 한 방향으로만 돌게 막아 주는 부품이 필요해요.', show: 'leak', bubble: '거꾸로 돌아가요!' },
+    selfLock: { fail: '손을 놓으면 저절로 풀려 버려요. 스스로 잠기는 부품이 필요해요.', show: 'leak', bubble: '저절로 풀려요!' },
     noSlip: { fail: '힘을 받자 미끄러져 제대로 전달되지 않아요. 톱니나 고리로 꽉 물리는 부품이 필요해요.', show: 'slip' },
     smooth: { fail: '힘이 0이 되는 사점(죽은 점)에서 멈칫하거나 덜컥거려요. 움직임을 고르게 이어 주는 부품이 필요해요.', show: 'jam' },
     valved: { fail: '증기가 한쪽으로만 들어가 한 번 밀고 멈춰요. 증기를 번갈아 넣어 줄 부품이 필요해요.', show: 'idle' },
-    safe: { fail: '증기 압력이 너무 높아질 때 빼내 줄 안전장치가 없어 위험해요.', show: 'leak' },
+    safe: { fail: '증기 압력이 너무 높아질 때 빼내 줄 안전장치가 없어 위험해요.', show: 'leak', bubble: '압력이 위험해요!' },
     switchable: { fail: '모터를 켜 둔 채로 기계만 멈출 수가 없어요. 힘을 이었다 끊었다 하는 부품이 필요해요.', show: 'run' },
     steady: { fail: '빠르기가 들쭉날쭉해요. 빠르기를 일정하게 지켜 주는 부품이 필요해요.', show: 'run' },
     drop: { fail: '천천히 올렸다가 뚝 떨어뜨려야 하는데, 올라갈 때와 내려올 때가 똑같아 쾅 내려치지 못해요.', show: 'run' },
     uniform: { fail: '움직이는 빠르기가 일정하지 않아 결과가 고르지 않아요.', show: 'run' },
     quickReturn: { fail: '돌아올 때도 천천히 움직여 시간이 낭비돼요. 빨리 되돌아오는 부품이 필요해요.', show: 'run' },
     short: { fail: '움직이는 폭이 너무 커요. 짧게 떨리는 왕복 운동이 필요해요.', show: 'run' }
+  };
+  // '붙잡기(held)' 실패는 무엇을 들고 있었는지에 맞춰 말한다
+  var HELD_FAIL = {
+    crane_hook: '손을 놓으면 매단 짐이 도로 내려와요. 들어 올린 채로 붙잡아 주는 부품이 필요해요.',
+    water_tank: '밀어 올린 물이 도로 내려와요. 물이 거꾸로 흐르지 않게 붙잡아 주는 부품이 필요해요.',
+    jack_car: '손을 놓으면 들어 올린 자동차가 도로 내려와요. 그 높이에서 붙잡아 주는 부품이 필요해요.',
+    elevator: '모터가 멈추면 승강기가 도로 내려와요. 그 자리에 붙잡아 주는 부품이 필요해요.'
   };
   function copy(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
   // 신호 만들기: G507.sig(받은 신호, { speed: sig.speed / 4, traits: { smooth: true } }) — 적지 않은 값과 traits 는 이어받는다
@@ -83,7 +90,7 @@ window.G507 = window.G507 || {};
     return n;
   }
   // 부하 공통 검사기: 통과하면 null, 아니면 { fail, show }
-  function checkNeed(s, need, name) {
+  function checkNeed(s, need, name, loadId) {
     var it = josa(name, '은', '는'), kinds = arr(need.kind), k;
     if (kinds.length && kinds.indexOf(s.kind) < 0)
       return { fail: '운동의 종류가 달라요. ' + it + ' ' + josa(KIND[kinds[0]], '이', '가') + ' 있어야 움직이는데, ' + josa(KIND[s.kind], '이', '가') + ' 들어왔어요.', show: 'idle' };
@@ -103,7 +110,7 @@ window.G507 = window.G507 || {};
     var ts = arr(need.traits);
     for (k = 0; k < ts.length; k++) {
       if (s.traits[ts[k]] || (ts[k] === 'held' && s.traits.selfLock)) continue;
-      return TRAIT[ts[k]] ? { fail: TRAIT[ts[k]].fail, show: TRAIT[ts[k]].show } : { fail: josa(name, '이', '가') + ' 제대로 일하는 데 필요한 성질이 하나 빠져 있어요.', show: 'run' };
+      return TRAIT[ts[k]] ? { fail: (ts[k] === 'held' && HELD_FAIL[loadId]) || TRAIT[ts[k]].fail, show: TRAIT[ts[k]].show, bubble: TRAIT[ts[k]].bubble } : { fail: josa(name, '이', '가') + ' 제대로 일하는 데 필요한 성질이 하나 빠져 있어요.', show: 'run' };
     }
     return null;
   }
@@ -116,7 +123,7 @@ window.G507 = window.G507 || {};
     s = sig(src.signal, level.sourceSignal);
     arr(level.sourceTraits).forEach(function (t) { s.traits[t] = true; });
     signals.push(s);
-    function bad(at, f) { return { ok: false, signals: signals, failAt: at, fail: f.fail, show: f.show || 'idle', mismatch: !!f.mismatch }; }
+    function bad(at, f) { return { ok: false, signals: signals, failAt: at, fail: f.fail, show: f.show || 'idle', bubble: f.bubble || '', mismatch: !!f.mismatch }; }
     for (i = 0; i < n; i++) {
       var id = partAt(level, assignment, i), P = id && G507.parts[id];
       if (!id) return bad(i, { fail: '빈칸이 있어 힘이 이어지지 않아요.', mismatch: true });
@@ -129,7 +136,7 @@ window.G507 = window.G507 || {};
       s = sig(r); signals.push(s);
     }
     var need = needOf(level);
-    r = checkNeed(s, need, load.name);
+    r = checkNeed(s, need, load.name, level.load);
     if (!r && load.check) { var q = load.check(s, need); if (q && !q.ok) r = q; }
     if (r) { var f = bad(n, r); f.mismatch = (arr(need.kind).length && arr(need.kind).indexOf(s.kind) < 0) || !!(need.axis && need.axis !== s.axis); return f; }
     return { ok: true, signals: signals, failAt: -1, fail: '', show: '' };
@@ -531,6 +538,13 @@ window.G507 = window.G507 || {};
     if (ROTARY[s.kind] || s.kind === 'recip' || s.kind === 'lin') return v;
     return s.kind === 'flow' ? '물·공기 흐름' : s.kind === 'steam' ? '증기' : s.kind === 'heat' ? '열' : '';
   }
+  // 칩 글씨가 칸 너비를 넘지 않게 글자를 줄인다. 반환: 줄인 뒤의 길이
+  function fitText(node, max) {
+    node.style.fontSize = '';
+    var len = node.getComputedTextLength();
+    if (len > max) { node.style.fontSize = f(parseFloat(getComputedStyle(node).fontSize) * max / len) + 'px'; len = node.getComputedTextLength(); }
+    return len;
+  }
   // 칩 앞의 작은 화살표(회전 방향·왕복·직선)
   function chipMark(p, x, y, s) {
     var g = group(p, x, y), w = { stroke: '#fff', 'stroke-width': 3 }, d = s.dir > 0 ? 1 : -1, r = 7;
@@ -686,7 +700,7 @@ window.G507 = window.G507 || {};
       for (i = 0; i < n; i++) add(G507.parts[partAt(level, a, i)], L.cells[i], CW, 200, i + 1);
       add(load, L.load, LW, 300, n + 1);
       // 연결부
-      var links = [];
+      var links = [], bentShown = false;
       for (i = 0; i <= n; i++) {
         var A = st[i], B = st[i + 1], pa = A.ports ? A.ports.out : { x: 160, y: 100 }, pb = B.ports ? B.ports.in : { x: 40, y: 100 }, s = A.def && known[i] ? known[i] : null;
         var qa = { x: A.pos.x + pa.x, y: A.pos.y + pa.y, link: pa.link, gutter: 0, top: !!A.top, cell: A.pos.y, edge: A.pos.x + CW - 5 }, qb = { x: B.pos.x + pb.x, y: B.pos.y + pb.y, link: pb.link, top: !!B.top, cell: B.pos.y, edge: B.pos.x + 5 }, wrap = A.pos.row !== B.pos.row;
@@ -702,7 +716,7 @@ window.G507 = window.G507 || {};
           links.push(drawLink(lg, qa, e, show, false, L.W));
           var xg = group(fx, mx, my); circle(xg, 0, 0, 15, '#fff', { stroke: C.bad, 'stroke-width': 3 }); path(xg, 'M-6 -6L6 6M6 -6L-6 6', 'none', { stroke: C.bad, 'stroke-width': 5 });
         } else links.push(drawLink(lg, qa, qb, show, wrap, L.W));
-        if (show && show.traits.bent && !wrap) label(front, (qa.x + qb.x) / 2, qa.y - 26, '꺾인 축!', { fill: C.bad });
+        if (show && show.traits.bent && !wrap && !bentShown) { bentShown = true; label(front, B.pos.x + 105, B.pos.y + 20, '꺾인 축!', { fill: C.bad }); }
       }
       // 작업대 앞면 글씨: 이름, 작동 중에는 신호 칩
       var names = [];
@@ -710,6 +724,7 @@ window.G507 = window.G507 || {};
         if (k > n || !o.def) { names.push(null); return; }
         var fixed = k > 0 && level.chain[k - 1].part;
         names.push(label(chips, o.pos.x + o.w / 2, tableY(o), k === 0 ? src.name : fixed ? '🔒 ' + o.def.name : o.def.name, { 'class': 'eng-chip' }));
+        fitText(names[k], o.w - 10);
       });
       V = { L: L, st: st, links: links, sim: sim, disp: disp, names: names, assign: a, rest: makeDrive(level, a, disp, n).step(0) };
       if (!noFrame) frame(0, 0);
@@ -771,11 +786,15 @@ window.G507 = window.G507 || {};
       var sim = V.sim, last = sim.ok ? n : sim.failAt;
       while (D.chip <= n + 1 && t > 0.3 * D.chip) {
         var k = D.chip++, o = V.st[k];
-        if (k <= last && k <= n && sim.signals[k]) { V.names[k].textContent = chipText(sim.signals[k]); V.names[k].setAttribute('class', 'eng-chip eng-chip-on'); var ms = sim.signals[k]; if (ROTARY[ms.kind] || ms.kind === 'lin' || ms.kind === 'recip') { V.names[k].setAttribute('x', o.pos.x + o.w / 2 + 11); chipMark(V.names[k].parentNode, o.pos.x + o.w / 2 - V.names[k].getComputedTextLength() / 2 - 3, tableY(o) - 6, ms); } }
+        if (k <= last && k <= n && sim.signals[k]) {
+          V.names[k].textContent = chipText(sim.signals[k]); V.names[k].setAttribute('class', 'eng-chip eng-chip-on');
+          var ms = sim.signals[k], marked = ROTARY[ms.kind] || ms.kind === 'lin' || ms.kind === 'recip', len = fitText(V.names[k], o.w - (marked ? 30 : 10));
+          if (marked) { V.names[k].setAttribute('x', o.pos.x + o.w / 2 + 11); chipMark(V.names[k].parentNode, o.pos.x + o.w / 2 - len / 2 - 3, tableY(o) - 6, ms); }
+        }
         if (sim.ok ? k <= n + 1 : k - 1 < sim.failAt) { if (o.w) rect(fx, o.pos.x + 4, o.pos.y + (k > n ? 2 : 0), o.w - 8, o.h - 4, 'none', 18, { stroke: C.green, 'stroke-width': 5, 'class': 'eng-wave' }); }
         if (!sim.ok && k - 1 === sim.failAt) {
           rect(fx, o.pos.x + 5, o.pos.y + 1, o.w - 10, o.h - 4, 'none', 18, { stroke: C.bad, 'stroke-width': 5, 'class': 'eng-badbox' });
-          var text = BUBBLE[sim.show] || BUBBLE.idle, bw = text.length * 21 + 34, cx = clamp(o.pos.x + o.w / 2, bw / 2 + 6, V.L.W - bw / 2 - 6), cy = o.pos.y + (k > n ? 22 : 4), b = el('g', { 'class': 'eng-bubble' }, fx);
+          var text = sim.bubble || BUBBLE[sim.show] || BUBBLE.idle, bw = text.length * 21 + 34, cx = clamp(o.pos.x + o.w / 2, bw / 2 + 6, V.L.W - bw / 2 - 6), cy = o.pos.y + (k > n ? 22 : 4), b = el('g', { 'class': 'eng-bubble' }, fx);
           rect(b, cx - bw / 2, cy - 14, bw, 38, '#fff', 12, { stroke: C.bad, 'stroke-width': 3 }); label(b, cx, cy + 13, text, { 'class': 'eng-label eng-label-big', fill: C.bad });
         }
       }
@@ -816,8 +835,8 @@ window.G507 = window.G507 || {};
       S.raf = requestAnimationFrame(loop);
     }
     function celebrate() {
-      var b = h('div', 'eng-cheer', stage), col = ['#f2bd4e', '#e2604a', '#46ab9f', '#4a8fd0']; h('span', 'eng-cheer-text', b, '성공!');
-      var L = V.L; b.style.left = clamp((L.load.x + LW / 2) / L.W * 100, 18, 84) + '%'; b.style.top = (L.load.y + 26) / L.H * 100 + '%';
+      var b = h('div', 'eng-cheer', stage), col = ['#f2bd4e', '#e2604a', '#46ab9f', '#4a8fd0']; h('span', 'eng-cheer-text', h('div', 'eng-toast', stage), '성공!');
+      var L = V.L; b.style.left = clamp((L.load.x + LW / 2) / L.W * 100, 18, 84) + '%'; b.style.top = (L.load.y + 40) / L.H * 100 + '%';
       for (var i = 0; i < 22; i++) {
         var c = h('i', 'eng-confetti', b), a = i / 22 * TAU, d = 110 + (i * 37 % 90);
         c.style.background = col[i % 4]; c.style.setProperty('--dx', Math.cos(a) * d * 1.4 + 'px'); c.style.setProperty('--dy', Math.sin(a) * d * 0.8 + 'px');
