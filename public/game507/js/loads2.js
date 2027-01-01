@@ -200,12 +200,12 @@
     } });
 
   /* ---------- 압착기: 아주 센 힘으로 눌러 무늬를 찍는다 ---------- */
-  add({ id: 'press_plate', name: '압착 프레스', looks: { can: '압착 프레스' }, need: { kind: ['lin', 'recip'], forceMin: 16 }, travel: 70, ports: { in: { x: 20, y: 150 } },
+  add({ id: 'press_plate', name: '압착 프레스', looks: { can: '압착 프레스', steel: '압착 프레스' }, need: { kind: ['lin', 'recip'], forceMin: 16 }, travel: 70, ports: { in: { x: 20, y: 150 } },
     draw: function (c) {
       var g = c.g, X = 188, STAR = 'M0 -20l5.6 12.4 13.6 1.5-10.2 9.2 2.8 13.4L0 9.6l-11.8 6.9 2.8-13.4-10.2-9.2 13.6-1.5Z';
       K.rect(g, 118, 24, 18, 276, C.teal, 3); K.rect(g, 292, 24, 18, 276, C.teal, 3); K.rect(g, 106, 18, 216, 30, C.tealD, 6);
       K.rect(g, 124, 262, 180, 38, C.steelD, 5);
-      var pl = K.group(g); K.rect(pl, -54, 240, 108, 22, C.brass, 6); var mark = K.path(pl, STAR, C.red, { 'stroke-width': 1.5, transform: 'translate(0 251) scale(1.1 .5)' });
+      var pl = K.group(g); K.rect(pl, -54, 240, 108, 22, lookOf(c) === 'steel' ? C.steel : C.brass, 6); var mark = K.path(pl, STAR, C.red, { 'stroke-width': 1.5, transform: 'translate(0 251) scale(1.1 .5)' });
       var can = lookOf(c) === 'can', cans = null, low = 0;
       if (can) { // 빈 깡통 더미(누른 만큼 찌그러진다)
         pl.setAttribute('opacity', 0); cans = K.group(g);
