@@ -1,0 +1,140 @@
+{
+ "no": 267,
+ "steps": [
+  {
+   "img": "steps/267/step-01.webp",
+   "text": "꼬치를 15 mm 6개, 25 mm 1개로 잘라 끝을 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/267/step-02.webp",
+   "text": "15 mm 꼬치 6개로 둥근 축 받침대를 F12, P12, F4, P4, K2, K14 구멍에 꽂아 붙여요. 축은 K8 자리에 서요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "축 받침대(둥근 판, 꼬치 기둥, 고무줄 걸이와 한 몸)",
+     "n": 1,
+     "icon": "steps/267/part-stand.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 6,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/267/step-03.webp",
+   "text": "고무줄 두 개를 받침대 아래 걸이의 홈에 걸고, 위쪽은 축에 헐겁게 걸쳐 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "노란 고무줄",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/267/step-04.webp",
+   "text": "허브 축통의 둥근 목에 테를 뒤판 쪽에서 끼우고 뒤로 나온 육각에 끌림 도르래를 눌러 끼워요. 걸쳐 둔 고무줄을 도르래 홈에 옮겨 걸며 이 묶음을 축에 끝까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "허브 축통",
+     "n": 1,
+     "icon": "steps/267/part-axle.webp"
+    },
+    {
+     "kind": "print",
+     "label": "테(뒤판 달린 통)",
+     "n": 1,
+     "icon": "steps/267/part-drum.webp"
+    },
+    {
+     "kind": "print",
+     "label": "끌림 도르래",
+     "n": 1,
+     "icon": "steps/267/part-pulley.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/267/step-05.webp",
+   "text": "앞 육각에 허브 판을 핀이 앞으로 가게 끼우고, 팔 넷을 핀에 얹어요. 팔마다 얇은 살의 끝을 같은 쪽 스프링 기둥 바깥에 걸어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "허브 판(피벗 핀과 스프링 기둥)",
+     "n": 1,
+     "icon": "steps/267/part-disc.webp"
+    },
+    {
+     "kind": "print",
+     "label": "편심 팔(스프링 살과 한 몸)",
+     "n": 4,
+     "icon": "steps/267/part-arm.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/267/step-06.webp",
+   "text": "빨간 바늘을 앞 육각에 끼워 허브 판의 작은 기둥 둘에 앉혀요. 테를 한 바퀴씩 양쪽으로 돌려 팔이 걸리지 않는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바늘",
+     "n": 1,
+     "icon": "steps/267/part-needle.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/267/step-07.webp",
+   "text": "살창 덮개의 걸림 조각 넷을 테의 홈에 맞춰 씌워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 덮개",
+     "n": 1,
+     "icon": "steps/267/part-lid.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/267/step-08.webp",
+   "text": "앞 마개를 축 끝에 씌우고 25 mm 꼬치 1개를 마개와 축의 옆 구멍에 꿰어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 마개",
+     "n": 1,
+     "icon": "steps/267/part-cap.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 1,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/267/step-09.webp",
+   "text": "테의 바깥 둘레를 잡고 화살표 쪽으로 돌려 바늘을 보고, 반대로도 돌려 견주어 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
