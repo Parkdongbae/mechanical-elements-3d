@@ -1,0 +1,123 @@
+{
+ "no": 246,
+ "steps": [
+  {
+   "img": "steps/246/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 30 mm 1개, 20 mm 4개, 15 mm 1개, 10 mm 12개로 잘라 끝을 사포로 다듬어요. 뒤판은 바닥판에서 빼서 구멍 면이 위를 보게 책상에 눕혀요(입체 그림은 뒤판을 세운 모습이에요). 본을 놓고 10 mm 꼬치 12개를 A1, F1, P1, U1, U5, U10, U15, P15, F15, A15, A10, A5 구멍에 끝까지 꽂아요. 꼬치는 본 속에 숨어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "본(작은 별과 두 배 큰 별을 새긴 판, C 축 기둥과 멈춤 웅덩이)",
+     "n": 1,
+     "icon": "steps/246/part-panel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 12,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/246/step-02.webp",
+   "text": "30 mm 꼬치 1개를 B13 구멍의 둥근 기둥 속에 뒤판 뒷면까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/246/step-03.webp",
+   "text": "긴 팔 CF 의 큰 구멍을 C 기둥에 끼우고, 끝에 마개를 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "긴 팔 CF(핀 기둥 D, F 가 한 몸)",
+     "n": 1,
+     "icon": "steps/246/part-arm-cf.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개",
+     "n": 1,
+     "icon": "steps/246/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/246/step-04.webp",
+   "text": "짧은 막대 BE 를 본 위에 놓고, 작은 구멍에 15 mm 꼬치 1개를 넣어 본의 웅덩이 바닥에 닿을 때까지 밀어요(윗면보다 조금 들어가요).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "짧은 막대 BE(핀 기둥 B, E 가 한 몸)",
+     "n": 1,
+     "icon": "steps/246/part-link-be.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/246/step-05.webp",
+   "text": "긴 팔 CF 의 기둥 둘과 짧은 막대 BE 의 기둥 둘의 구멍에 20 mm 꼬치 4개를 바닥까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 4,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/246/step-06.webp",
+   "text": "짧은 막대 DB 의 두 구멍을 CF 의 가운데 기둥과 BE 의 한쪽 기둥에, 긴 팔 AF 의 두 구멍을 CF 의 끝 기둥과 BE 의 다른 기둥에 끼워요. 뾰족한 원뿔이 아래로 가요. 네 기둥에 마개를 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "짧은 막대 DB(가리킴 끝 B 가 한 몸)",
+     "n": 1,
+     "icon": "steps/246/part-link-db.webp"
+    },
+    {
+     "kind": "print",
+     "label": "긴 팔 AF(가리킴 끝 A 가 한 몸)",
+     "n": 1,
+     "icon": "steps/246/part-arm-af.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개",
+     "n": 4,
+     "icon": "steps/246/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/246/step-07.webp",
+   "text": "B 코 끝의 오목한 점을 작은 별의 1 번 꼭짓점 위에 맞추고(점 바로 아래의 뾰족한 원뿔이 그 자리를 가리켜요) A 코 끝이 어디에 있는지 봐요. 2, 3, 4, 5 번도 맞춰 보고, B 를 작은 별의 금을 따라 천천히 한 바퀴 움직여요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
