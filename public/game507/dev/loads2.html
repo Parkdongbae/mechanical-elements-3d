@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개발용: 부하 묶음 2</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/engine.css">
+  <style>body{margin:0;padding:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:8px}iframe{width:100%;height:420px;border:1px solid #999}.one .eng-bench,.one .eng-story{display:none}</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="../js/parts/gear.js"></script>
+  <script src="../js/parts/belt.js"></script>
+  <script src="../js/parts/pulley.js"></script>
+  <script src="../js/parts/crank.js"></script>
+  <script src="../js/parts/cam.js"></script>
+  <script src="../js/parts/ratchet.js"></script>
+  <script src="../js/parts/screw.js"></script>
+  <script src="../js/parts/pump.js"></script>
+  <script src="../js/parts/steam.js"></script>
+  <script src="../js/parts/tool.js"></script>
+  <script src="../js/sources.js"></script>
+  <script src="../js/loads.js"></script>
+  <script src="../js/loads2.js"></script>
+  <script>
+  /* loads2.html            → 전체 (성공 / 실패 나란히)
+     loads2.html?load=vise&mode=ok|fail  → 하나만 */
+  (function (G) {
+    var CASES = {
+      lathe:       { ok: { kind: 'rot', speed: 8 }, fail: { kind: 'rot', speed: 1 } },
+      mill_stone:  { ok: { kind: 'rot', axis: 'v', speed: 1, force: 4 }, fail: { kind: 'rot', axis: 'v', speed: 8, force: 4 } },
+      shaper:      { ok: { kind: 'recip', speed: 0.6, traits: { quickReturn: true } }, fail: { kind: 'recip', speed: 1 } },
+      sieve:       { ok: { kind: 'recip', speed: 8, traits: { short: true } }, fail: { kind: 'recip', speed: 8 } },
+      loom:        { ok: { kind: 'recip', speed: 2, traits: { uniform: true } }, fail: { kind: 'recip', speed: 2 } },
+      press_plate: { ok: { kind: 'lin', force: 20 }, fail: { kind: 'lin', force: 2 } },
+      punch:       { ok: { kind: 'recip', speed: 1, force: 10 }, fail: { kind: 'recip', speed: 1, force: 1 } },
+      shears:      { ok: { kind: 'recip', speed: 1.5, force: 4 }, fail: { kind: 'recip', speed: 1, force: 1 } },
+      vise:        { ok: { kind: 'lin', force: 10, traits: { selfLock: true } }, fail: { kind: 'lin', force: 10 } }
+    };
+    var q = new URLSearchParams(location.search), root = document.getElementById('root'), id = q.get('load'), mode = q.get('mode') || 'ok';
+    if (!id) {
+      root.className = 'grid';
+      Object.keys(CASES).forEach(function (k) { ['ok', 'fail'].forEach(function (m) { var f = document.createElement('iframe'); f.src = '?load=' + k + '&mode=' + m; f.title = k + ' ' + m; root.appendChild(f); }); });
+      return;
+    }
+    var want = CASES[id][mode];
+    // 시험용 동력원: 원하는 신호를 바로 낸다(짧은 왕복·빨리 돌아오기 파형 포함)
+    var spec = { id: 'dev_src', name: '시험 동력', signal: { kind: want.kind, dir: 1, speed: 1, force: 1, axis: 'h' }, ports: { out: { x: 124, y: 100 } },
+      draw: function (c) { G.kit.circle(c.g, 100, 100, 24, '#93a7b8'); return { update: function () {} }; } };
+    var tr = want.traits || {};
+    if (want.kind === 'recip') spec.motion = function (clock) {
+      var ph = want.speed * clock, u = ((ph / (Math.PI * 2)) % 1 + 1) % 1, A = tr.short ? 9 : 28, x;
+      if (tr.quickReturn) x = u < 0.72 ? -A + 2 * A * u / 0.72 : A - 2 * A * (u - 0.72) / 0.28;
+      else x = -A * Math.cos(ph);
+      return { x: x, phase: ph };
+    };
+    G.registerSource(spec);
+    G.registerPart({ id: 'dev_pass', name: '연결', desc: '시험용', cat: 'tool', accepts: [want.kind], transform: function (s) { return G.sig(s); },
+      draw: function (c) { G.kit.path(c.g, 'M40 100H160', 'none', { 'stroke-width': 4 }); return { update: function () {} }; } });
+    var level = { id: 'dev', title: id + ' — ' + (mode === 'ok' ? '성공 신호' : '실패 신호'), goal: G.loads[id].name, story: '', source: 'dev_src', sourceSignal: want, chain: [{ part: 'dev_pass' }], load: id, tray: [], solution: {}, hint: '', explain: '' };
+    var r = G.simulate(level, {});
+    document.body.className = 'one'; window.devResult = r;
+    if (r.ok !== (mode === 'ok')) console.error(id + ' ' + mode + ': 판정이 예상과 달라요', r.fail);
+    G.engine.mount(root, level, {});
+    if (!q.has('idle')) {
+      var run = root.querySelector('.eng-btn-run'); run.click();
+      if (mode === 'fail') setInterval(function () { if (!root.querySelector('.eng-stage-bad') && !root.querySelector('.eng-msg').textContent.match('작동하는')) run.click(); }, 800);
+    }
+  })(window.G507);
+  </script>
+</body>
+</html>

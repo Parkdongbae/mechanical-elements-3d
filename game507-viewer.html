@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>507 기계 운동 보기</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #dde5ee; color: #223044;
+      font-family: 'Pretendard Variable', Pretendard, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+    html[data-theme='dark'], html[data-theme='dark'] body { background: #151a22; color: #e6ecf5; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .pill { position: fixed; box-sizing: border-box; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.85); box-shadow: 0 2px 8px rgba(20, 30, 50, 0.14); }
+    html[data-theme='dark'] .pill { background: rgba(30, 38, 52, 0.85); }
+    #caption { left: 10px; top: 10px; max-width: calc(100% - 20px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
+    #status { left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 32px);
+      text-align: center; line-height: 1.5; border-radius: 14px; padding: 12px 18px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-label="기계 운동 3D 모형"></canvas>
+  <div id="caption" class="pill" hidden></div>
+  <div id="status" class="pill" role="status">3D 모형을 불러오는 중…</div>
+  <script type="module" src="/src/game507/viewer.ts"></script>
+</body>
+</html>

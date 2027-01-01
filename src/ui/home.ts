@@ -221,6 +221,10 @@ ${this.modernGate()}
                 <span class="gate-row-t"><strong>오토마타 만들기</strong>
                 <span>움직임 <strong>2</strong>가지를 골라 · 제미나이와 설계 · 공방에서 점검</span></span>${ICON.next}
               </a>
+              <a href="/game507/index.html">
+                <span class="gate-row-t"><strong>기계공방 507 게임</strong>
+                <span>부품을 골라 기계를 움직이는 퍼즐 · 점수와 칭호 · 랭킹</span></span>${ICON.next}
+              </a>
             </nav>
           </section>`;
   }

@@ -1,0 +1,37 @@
+# 기계공방 507 — Supabase 무료 프로젝트가 7일 미사용으로 일시 중지되지 않도록 주 2회 접속한다.
+# 주소와 anon(public) 키는 public/game507/js/config.js 에서 읽는다. 값이 비어 있으면 아무것도 하지 않는다.
+# 예약 실행(schedule)은 기본 브랜치(main)에 이 파일이 있을 때만 동작한다.
+name: supabase-keepalive
+
+on:
+  schedule:
+    - cron: '17 21 * * 0,3'   # 매주 월·목 06:17 (한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: public/game507/js/config.js
+          sparse-checkout-cone-mode: false
+      - name: Ping Supabase
+        run: |
+          cfg=public/game507/js/config.js
+          url=$(sed -n "s/.*SUPABASE_URL: *'\([^']*\)'.*/\1/p" "$cfg")
+          key=$(sed -n "s/.*SUPABASE_ANON_KEY: *'\([^']*\)'.*/\1/p" "$cfg")
+          if [ -z "$url" ] || [ -z "$key" ]; then
+            echo "Supabase 설정이 비어 있어 건너뜁니다."
+            exit 0
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -m 30 \
+            -X POST "$url/rest/v1/rpc/ping" \
+            -H "apikey: $key" -H "Authorization: Bearer $key" \
+            -H 'Content-Type: application/json' -d "{}")
+          echo "HTTP $code"
+          # 200 이 아니면 실패로 처리한다.
+          [ "$code" = 200 ]

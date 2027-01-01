@@ -11,6 +11,10 @@ export default defineConfig({
   },
   build: {
     target: 'es2020',
-    chunkSizeWarningLimit: 1200
+    chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      // game507-viewer.html: 게임이 iframe 으로 띄우는 507 임베드 뷰어
+      input: { index: 'index.html', game507Viewer: 'game507-viewer.html' }
+    }
   }
 });

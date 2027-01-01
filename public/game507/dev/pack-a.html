@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>부품 묶음 A 점검</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../css/app.css"><link rel="stylesheet" href="../css/engine.css">
+<style>body{margin:0;padding:8px;background:#eef4f7;font-family:sans-serif}nav a{margin-right:10px}#box{max-width:900px;margin:auto}</style></head>
+<body><nav id="nav"></nav><div id="box"></div><div id="icons"></div>
+<script src="../js/config.js"></script><script src="../js/engine.js"></script>
+<script src="../js/parts/gear.js"></script><script src="../js/parts/belt.js"></script><script src="../js/parts/pulley.js"></script><script src="../js/parts/crank.js"></script><script src="../js/parts/cam.js"></script><script src="../js/parts/ratchet.js"></script><script src="../js/parts/screw.js"></script><script src="../js/parts/pump.js"></script><script src="../js/parts/steam.js"></script><script src="../js/parts/tool.js"></script>
+<script src="../js/sources.js"></script><script src="../js/loads.js"></script><script src="../js/loads2.js"></script><script src="../js/loads3.js"></script>
+<script>
+// pack-a.html#이름 : 아래 작은 레벨 하나를 띄우고 자동으로 부품을 끼워 작동시킨다. [동력원, 앞 부품들, 시험할 부품, 부하]
+// 부하 대신 '시험 막대'를 쓴다: 받은 직선/왕복/회전을 그대로 보여 주기만 한다.
+(function (G) {
+  var K = G.kit;
+  G.registerLoad({ id: 'probe', name: '시험 막대', need: {}, travel: 110, ports: { in: { x: 30, y: 150 } }, draw: function (c) {
+    var g = c.g, s = c.inSig || {}, rot = s.kind === 'rot' || s.kind === 'interm', m, i; K.rect(g, 20, 190, 300, 8, '#93a7b8');
+    if (rot) { m = K.gear(g, { x: 150, y: 120, m: 6, N: 20 }); return { update: function (t, a, b, q) { m.turn(q.in); } }; }
+    for (i = 0; i < 15; i++) K.path(g, 'M' + (30 + i * 20) + ' 190v-' + (i % 5 ? 6 : 14), 'none'); m = K.group(g); K.path(m, 'M-10 -8H10V20L0 36L-10 20Z', '#e2604a');
+    return { update: function (t, a, b, q) { if (s.axis === 'v') K.place(m, 60, 150 - q.in); else K.place(m, 150 + q.in, 150); } };
+  } });
+  var T = {
+    fixed_pulley: ['hand_pull', [], 'bucket_well'], fixed_pulley_push: ['hand_crank', ['rack_pinion'], 'probe'],
+    movable_pulley: ['hand_pull', [], 'probe'], movable_pulley_push: ['hand_crank', ['rack_pinion'], 'probe'],
+    block_tackle: ['hand_pull', [], 'crane_hook'], block_tackle_push: ['hand_crank', ['rack_pinion'], 'probe'],
+    winch_drum: ['hand_crank', [], 'bucket_well'], winch_drum_ccw: ['hand_crank', ['spur_pair'], 'probe'],
+    cam_snail: ['hand_crank', [], 'stamp_hammer'], cam_snail_ccw: ['motor', ['gear_reduce'], 'stamp_hammer'], cam_heart: ['hand_crank', [], 'probe'], eccentric: ['hand_crank', [], 'probe'], scotch_yoke: ['hand_crank', [], 'probe'],
+    quick_return: ['hand_crank', [], 'probe'], quick_return_ccw: ['hand_crank', ['spur_pair'], 'probe'],
+    ratchet: ['hand_crank', [], 'probe'], ratchet_rev: ['hand_crank', ['spur_pair'], 'probe'],
+    screw_nut: ['hand_crank', [], 'probe'], screw_nut_ccw: ['hand_crank', ['spur_pair'], 'probe'],
+    winch_drum_worm: ['hand_crank', ['worm'], 'crane_hook'], movable_pulley_chain: ['hand_crank', ['worm', 'winch_drum', 'fixed_pulley'], 'probe'],
+    cam_snail_top: ['hand_crank', ['bevel'], 'probe'],
+    lever: ['foot_treadle', [], 'probe'], lever_lin: ['hand_pull', [], 'crane_hook'],
+    bell_crank: ['hand_pull', [], 'probe'], bell_crank_recip: ['foot_treadle', [], 'probe'], bell_crank_v: ['foot_treadle', ['bell_crank'], 'probe'],
+    toggle_joint: ['foot_treadle', [], 'probe'], toggle_joint_lin: ['hand_crank', ['rack_pinion'], 'probe'], toggle_joint_pull: ['hand_pull', [], 'probe']
+  };
+  G.packA = Object.keys(T); var nav = document.getElementById('nav');
+  G.packA.forEach(function (k) { var a = document.createElement('a'); a.href = '#' + k; a.textContent = k; nav.appendChild(a); });
+  function show() {
+    var k = location.hash.slice(1); if (!T[k]) k = G.packA[0]; var id = Object.keys(G.parts).filter(function (p) { return k.indexOf(p) === 0; })[0], q = T[k];
+    G.engine.mount(document.getElementById('box'), { id: 0, title: k, goal: G.parts[id].desc, source: q[0], chain: q[1].map(function (p) { return { part: p }; }).concat([{ slot: 'a' }]), load: q[2], tray: [id], solution: { a: id }, hint: '-', explain: '-' }, {});
+    document.querySelector('.eng-part').click(); document.querySelector('.eng-slot').dispatchEvent(new MouseEvent('click', { bubbles: true })); document.querySelector('.eng-btn-run').click();
+  }
+  Object.keys(G.parts).filter(function (p) { return G.packA.indexOf(p) >= 0; }).forEach(function (p) { var d = document.createElement('div'); d.style.cssText = 'display:inline-block;width:150px;text-align:center'; d.innerHTML = G.parts[p].icon + '<br>' + G.parts[p].name; document.getElementById('icons').appendChild(d); });
+  addEventListener('hashchange', show); show();
+})(window.G507);
+</script></body></html>

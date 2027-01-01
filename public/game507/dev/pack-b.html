@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>부품 묶음 B 시험(펌프·증기)</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../css/app.css"><link rel="stylesheet" href="../css/engine.css">
+<style>#nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px}#nav a{font-size:14px;padding:4px 8px;background:#fff;border-radius:6px;color:#123}</style></head>
+<body><div id="nav"></div><main id="app"></main>
+<script src="../js/config.js"></script><script src="../js/engine.js"></script>
+<script src="../js/parts/gear.js"></script><script src="../js/parts/belt.js"></script><script src="../js/parts/pulley.js"></script><script src="../js/parts/crank.js"></script><script src="../js/parts/cam.js"></script><script src="../js/parts/ratchet.js"></script><script src="../js/parts/screw.js"></script><script src="../js/parts/pump.js"></script><script src="../js/parts/steam.js"></script><script src="../js/parts/tool.js"></script>
+<script src="../js/sources.js"></script><script src="../js/loads.js"></script><script src="../js/loads2.js"></script><script src="../js/loads3.js"></script>
+<script>
+/* 시험 이름: [동력원, [부품…], 부하, 부하 조건, 동력원 신호 바꾸기]. 주소 뒤 #이름 으로 연다. 각 시험은 fixed chain 이므로 [작동!] 만 누르면 된다 */
+var T = {
+  piston_pump: ['foot_treadle', ['piston_pump'], 'water_tank'], check_valve: ['foot_treadle', ['piston_pump', 'check_valve'], 'water_tank'],
+  archimedes_screw: ['hand_crank', ['archimedes_screw'], 'water_tank'], archimedes_v: ['hand_crank', ['bevel', 'archimedes_screw'], 'water_tank'], archimedes_rev: ['hand_crank', ['spur_pair', 'archimedes_screw'], 'water_tank'],
+  archimedes_top: ['windmill', ['bevel', 'gear_reduce', 'archimedes_screw'], 'water_tank'],
+  chain_pump: ['hand_crank', ['chain_pump'], 'water_tank'], chain_v: ['windmill', ['bevel', 'gear_reduce', 'chain_pump', 'check_valve'], 'water_tank'], chain_rev: ['motor', ['gear_reduce', 'chain_pump'], 'water_tank'],
+  centrifugal_pump: ['motor', ['centrifugal_pump'], 'fountain'], centrifugal_slow: ['hand_crank', ['centrifugal_pump'], 'fountain'], centrifugal_rev: ['motor', ['spur_pair', 'centrifugal_pump'], 'fountain'], centrifugal_v: ['motor', ['bevel', 'centrifugal_pump'], 'fountain'],
+  water_wheel: ['river', ['water_wheel'], 'grindstone'],
+  hydraulic_press: ['hand_pull', ['hydraulic_press'], 'press_plate'], hydraulic_recip: ['foot_treadle', ['hydraulic_press'], 'press_plate'], hydraulic_push: ['hand_crank', ['rack_pinion', 'hydraulic_press'], 'press_plate'], hydraulic_v: ['foot_treadle', ['hydraulic_press'], 'press_plate', {}, { axis: 'v' }], hydraulic_pv: ['hand_pull', ['hydraulic_press'], 'press_plate', {}, { axis: 'v' }],
+  bellows: ['foot_treadle', ['bellows'], 'forge_fire'], bellows_v: ['foot_treadle', ['bellows'], 'forge_fire', {}, { axis: 'v' }], piston_v: ['foot_treadle', ['piston_pump', 'check_valve'], 'water_tank', {}, { axis: 'v' }],
+  boiler: ['fire', ['boiler'], 'whistle'], safety_valve: ['steam_supply', ['safety_valve'], 'whistle'], slide_valve: ['steam_supply', ['slide_valve'], 'whistle'],
+  steam_cylinder: ['steam_supply', ['slide_valve', 'steam_cylinder'], 'stamp_hammer'], steam_novalve: ['steam_supply', ['steam_cylinder'], 'stamp_hammer'],
+  steam_engine: ['fire', ['boiler', 'safety_valve', 'slide_valve', 'steam_cylinder', 'crank_flywheel'], 'grindstone'],
+  governor: ['motor', ['governor'], 'grindstone', { traits: ['steady'] }], governor_slow: ['hand_crank', ['governor'], 'grindstone'], governor_v: ['motor', ['bevel', 'governor'], 'turntable', { speedMax: null }]
+};
+var nav = document.getElementById('nav');
+Object.keys(T).forEach(function (k) { var a = document.createElement('a'); a.href = '#' + k; a.textContent = k; nav.appendChild(a); });
+function open_() {
+  var k = location.hash.slice(1) || 'piston_pump', c = T[k]; if (!c) return;
+  G507.engine.unmount(); document.getElementById('app').textContent = '';
+  G507.engine.mount(document.getElementById('app'), { id: 999, band: 1, title: '시험: ' + k, category: '시험', story: '', goal: k, source: c[0], sourceSignal: c[4], chain: c[1].map(function (p) { return { part: p }; }), load: c[2], need: c[3] || {}, tray: [], solution: {}, hint: '', explain: '', baseScore: 0 }, { onResult: function () {} });
+}
+window.addEventListener('hashchange', open_); open_();
+</script></body></html>
