@@ -9,7 +9,7 @@ body.admin #app { max-width: 1180px; }
 .admin .login h1 { margin: 0; font-size: 1.6rem; }
 
 .dash-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-.dash-bar .tabs { flex: 1; max-width: 420px; margin: 0; }
+.dash-bar .tabs { flex: 1; max-width: 520px; margin: 0; }
 .dash-bar .tab { white-space: nowrap; }
 .notice { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; font-weight: 700; }
 .notice.error { background: #fdeceb; color: #8f1c17; }
@@ -74,6 +74,30 @@ dialog#detail::backdrop { background: rgba(5, 12, 32, .7); }
 .action.danger { border-color: #e7b3b0; background: #fffafa; }
 .btn-danger { background: #b4231d; color: #fff; }
 .btn-danger:disabled { opacity: .45; cursor: not-allowed; }
+
+/* 게임 설정 */
+#settings-fields { min-width: 0; margin: 0; padding: 0; border: 0; }
+#settings-form h3 { margin: 16px 0 8px; font-size: 1.05rem; }
+.mode-list { display: grid; gap: 8px; }
+.mode { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; }
+.mode:has(input:checked) { border-color: var(--orange); background: #fff0dd; }
+.mode input { flex: none; width: 18px; height: 18px; margin-top: 3px; }
+.mode strong { display: block; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-band { margin-top: 16px; }
+.pick-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pick-head h4 { flex: 1; margin: 0; font-size: 1rem; white-space: nowrap; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; margin-top: 8px; }
+.pick { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 10px;
+  font-size: .9rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
+.pick:has(input:checked) { background: #f3f6fc; border-color: #9fb2dc; }
+.pick input { flex: none; width: 18px; height: 18px; }
+.pick small { display: block; color: var(--muted); font-weight: 500; }
+.save-bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 16px; padding: 10px 0;
+  background: var(--paper); border-top: 3px solid var(--orange); }
+.save-bar p { margin: 0; min-height: 0; }
+.save-bar .btn { min-width: 140px; margin-left: auto; }
+.save-bar .btn:disabled { cursor: not-allowed; }
 
 /* 좁은 화면: 표의 각 행을 카드처럼 보여 줍니다 */
 @media (max-width: 760px) {

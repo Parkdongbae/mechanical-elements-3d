@@ -58,3 +58,20 @@ html[data-g507-quality="low"] .gear, html[data-g507-quality="low"] .levelup, htm
 html[data-g507-quality="low"] .eng-slot-ready .eng-slot-ring { stroke-width: 7; }
 html[data-g507-quality="low"] .g507-switch input::before { transition: none; }
 @media (prefers-reduced-motion: reduce) { .g507-switch input::before { transition: none; } }
+
+/* 영어 화면: 머리글 글씨가 길어 한 줄이 더 생기지 않게 줄인다 */
+html[lang="en"] .topbar { column-gap: 8px; }
+html[lang="en"] .topbar .g507-home-long { display: none; }
+html[lang="en"] .topbar .g507-home-short { display: inline; }
+html[lang="en"] .topbar .nav a { padding-left: 7px; padding-right: 7px; white-space: nowrap; }
+html[lang="en"] .topbar .g507-tool span { display: none; }
+html[lang="en"] .topbar .brand-long { display: none; }
+@media (max-width: 420px) {
+  html[lang="en"] .topbar { padding-left: 8px; padding-right: 8px; column-gap: 4px; }
+  html[lang="en"] .topbar .nav a { padding-left: 3px; padding-right: 3px; font-size: .88rem; }
+  html[lang="en"] .topbar .nav { gap: 0; }
+  html[lang="en"] .topbar .g507-home { padding: 0 6px; font-size: .8rem; }
+  html[lang="en"] .topbar .teacher-link { width: 48px; font-size: .58rem; padding: 1px 2px; text-align: center; }
+  html[lang="en"] .topbar .g507-tools { gap: 3px; }
+  html[lang="en"] .topbar .g507-tool { min-width: 36px; padding: 0 5px; }
+}

@@ -105,6 +105,7 @@
     state.loaded = false;
     state.students = [];
     state.stats = {};
+    resetSettings();
     if ($('detail').open) $('detail').close();
     put($('student-table'));
     put($('level-table'));
@@ -137,6 +138,7 @@
     $('who').textContent = user.email;
     $('who').hidden = false;
     selectTab('students');
+    loadSettings();
     await load();
   }
 
@@ -469,9 +471,137 @@
     }, function (r) { return { class: hard[r.id] ? 'hard' : null }; }, 'levels'));
   }
 
+  /* ───────── 게임 설정 ───────── */
+  var TABS = ['students', 'levels', 'settings', 'account'];
+  var setting = { dirty: false, ask: 0, ready: false };
+
+  function range(from, to) {
+    var out = [];
+    for (var i = from; i <= to; i++) out.push(i);
+    return out;
+  }
+  var PRESETS = {
+    all: range(1, 100),
+    first50: range(1, 50),
+    ten: [0, 20, 40, 60, 80].reduce(function (all, base) { return all.concat(range(base + 1, base + 10)); }, []),
+    basic: range(1, 40)
+  };
+  function boxes() { return Array.from($('pick-bands').querySelectorAll('input[data-level]')); }
+  function picked() {
+    return boxes().filter(function (c) { return c.checked; }).map(function (c) { return Number(c.dataset.level); });
+  }
+  function choose(ids) {
+    var on = {};
+    ids.forEach(function (id) { on[id] = true; });
+    boxes().forEach(function (c) { c.checked = !!on[c.dataset.level]; });
+    countPicked();
+  }
+  function countPicked() {
+    var n = picked().length;
+    $('pick-count').textContent = '선택 ' + n + ' / 100';
+    BANDS.forEach(function (name, b) {
+      var on = boxes().slice(b * 20, b * 20 + 20).filter(function (c) { return c.checked; }).length;
+      $('pick-n-' + b).textContent = on + ' / 20';
+    });
+    $('settings-save').disabled = !setting.ready || !n;
+    $('settings-error').textContent = setting.ready && !n ? '레벨을 하나 이상 골라야 저장할 수 있습니다.' : '';
+  }
+  function changed() {
+    setting.dirty = true;
+    $('settings-ok').textContent = '';
+    countPicked();
+  }
+  function buildPicker() {
+    put($('pick-bands'), BANDS.map(function (name, b) {
+      var first = b * 20 + 1, last = first + 19;
+      function all(on) {
+        boxes().slice(b * 20, b * 20 + 20).forEach(function (c) { c.checked = on; });
+        changed();
+      }
+      return h('div', { class: 'pick-band' },
+        h('div', { class: 'pick-head' },
+          h('h4', null, name + ' ' + first + '–' + last, ' ', h('span', { id: 'pick-n-' + b, class: 'muted' })),
+          h('button', { type: 'button', class: 'btn btn-ghost btn-small', 'aria-label': name + ' 모두 선택', onclick: function () { all(true); } }, '모두 선택'),
+          h('button', { type: 'button', class: 'btn btn-ghost btn-small', 'aria-label': name + ' 모두 해제', onclick: function () { all(false); } }, '해제')),
+        h('div', { class: 'pick-grid' }, range(first, last).map(function (id) {
+          var l = LEVELS[id] || {};
+          return h('label', { class: 'pick' },
+            h('input', { type: 'checkbox', 'data-level': id, checked: true }),
+            h('span', null, id + '. ' + levelTitle(id), l.category ? h('small', null, l.category) : null));
+        })));
+    }));
+  }
+  function showSaved(at) {
+    $('settings-info').textContent = at ? '마지막 저장: ' + ymdhm(at) : '';
+  }
+  function resetSettings() {
+    setting.ask++;
+    setting.dirty = setting.ready = false;
+    $('settings-fields').disabled = true;
+    $('settings-save').disabled = true;
+    showSaved(null);
+    $('settings-ok').textContent = $('settings-error').textContent = $('pick-count').textContent = '';
+  }
+  /* 저장하지 않은 변경이 있으면 새로고침해도 화면의 선택을 덮어쓰지 않습니다 */
+  async function loadSettings() {
+    if (setting.dirty) return;
+    var ask = ++setting.ask;
+    $('settings-error').textContent = '';
+    try {
+      var row = check(await sb.from('game_settings').select('levels,mode,updated_at').eq('id', 1).maybeSingle());
+      if (ask !== setting.ask || setting.dirty || !state.signedIn) return;
+      if (!row) throw new Error('게임 설정 줄이 없습니다. schema-settings.sql 적용 여부를 확인해 주세요.');
+      setting.ready = true;
+      $('settings-fields').disabled = false;
+      var radio = document.querySelector('input[name="mode"][value="' + row.mode + '"]');
+      if (radio) radio.checked = true;
+      choose(row.levels || PRESETS.all);
+      showSaved(row.updated_at);
+    } catch (e) {
+      if (ask !== setting.ask || !state.signedIn) return;
+      $('settings-error').textContent = '설정을 불러오지 못했습니다. ' + message(e) + ' 새로고침을 눌러 주세요.';
+    }
+  }
+  async function saveSettings(e) {
+    e.preventDefault();
+    var ids = picked(), button = $('settings-save');
+    var error = $('settings-error'), ok = $('settings-ok');
+    ok.textContent = '';
+    if (!setting.ready || !ids.length) { countPicked(); return; }
+    error.textContent = '';
+    button.disabled = true;
+    button.textContent = '저장하는 중…';
+    $('settings-fields').disabled = true;
+    var ask = setting.ask;
+    try {
+      var user = check(await sb.auth.getSession()).session;
+      var rows = check(await sb.from('game_settings').update({
+        levels: ids.length === 100 ? null : ids,
+        mode: document.querySelector('input[name="mode"]:checked').value,
+        updated_at: new Date().toISOString(),
+        updated_by: user ? user.user.id : null
+      }).eq('id', 1).select('updated_at'));
+      if (ask !== setting.ask) return;
+      /* 권한이 없으면 서버는 오류 없이 0줄을 바꿉니다 */
+      if (!rows.length) throw new Error('교사 계정만 저장할 수 있습니다. 다시 로그인해 주세요.');
+      setting.dirty = false;
+      showSaved(rows[0].updated_at);
+      ok.textContent = '저장했습니다. 학생이 레벨 지도에 다시 들어오면 적용됩니다.';
+    } catch (err) {
+      if (ask !== setting.ask) return;
+      error.textContent = '저장하지 못했습니다. ' + message(err);
+    } finally {
+      button.textContent = '저장';
+      if (ask === setting.ask) {
+        button.disabled = false;
+        $('settings-fields').disabled = false;
+      }
+    }
+  }
+
   /* ───────── 탭·이벤트 ───────── */
   function selectTab(name) {
-    ['students', 'levels', 'account'].forEach(function (t) {
+    TABS.forEach(function (t) {
       var on = t === name;
       $('tab-' + t).classList.toggle('active', on);
       $('tab-' + t).setAttribute('aria-selected', String(on));
@@ -499,8 +629,14 @@
       button.textContent = '로그인';
     });
     $('logout').addEventListener('click', async function () { await signOut(); showLogin(); });
-    $('refresh').addEventListener('click', load);
-    ['students', 'levels', 'account'].forEach(function (t) {
+    $('refresh').addEventListener('click', function () { loadSettings(); load(); });
+    buildPicker();
+    $('settings-form').addEventListener('submit', saveSettings);
+    $('settings-form').addEventListener('change', changed);
+    document.querySelectorAll('[data-preset]').forEach(function (b) {
+      b.addEventListener('click', function () { choose(PRESETS[b.dataset.preset]); changed(); });
+    });
+    TABS.forEach(function (t) {
       $('tab-' + t).addEventListener('click', function () { notice(null); selectTab(t); });
     });
     $('search').addEventListener('input', renderStudents);
