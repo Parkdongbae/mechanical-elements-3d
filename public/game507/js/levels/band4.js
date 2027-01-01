@@ -106,7 +106,7 @@ window.G507 = window.G507 || {};
       hint: '곧게 내려가는 움직임을 회전으로 바꾸는 것이 먼저예요. 무거운 바퀴는 한번 돌기 시작하면 쉽게 느려지거나 빨라지지 않아요.',
       explain: '추가 내려가며 톱니 막대인 랙을 끌면, 맞물린 피니언이 돌아 직선 운동이 회전으로 바뀝니다. 증속 기어는 그 회전을 4배 빠르게 만들고 방향을 시계 방향으로 뒤집어요. 무거운 플라이휠은 관성이 커서 빠르기가 갑자기 변하는 것을 막아 주므로 돌림판이 고르게 돕니다.', movementNo: 113, baseScore: 250 },
 
-    { id: 78, band: 4, title: '전동 나사 프레스', category: '나사', source: 'motor', chain: [{ part: 'belt_cross' }, { slot: 'a' }, { slot: 'b' }], load: 'press_plate', need: { kind: 'lin', dir: 1, forceMin: 64 },
+    { id: 78, band: 4, title: '전동 나사 프레스', category: '나사', source: 'motor', chain: [{ part: 'belt_cross' }, { slot: 'a' }, { slot: 'b' }], load: 'press_plate', look: 'steel', need: { kind: 'lin', dir: 1, forceMin: 64 },
       story: '별 무늬를 쇠판에 선명하게 찍으려면 모터 힘의 64배가 필요해요. 빠르지 않아도 괜찮아요.', goal: '모터의 힘을 64배로 키워 무늬를 꾹 눌러 찍으세요.',
       tray: ['rack_pinion', 'gear_reduce', 'crank_slider', 'screw_nut', 'gear_increase', 'belt_open'], solution: { a: 'gear_reduce', b: 'screw_nut' },
       hint: '64는 4 × 16이에요. 한 바퀴 돌 때 아주 조금만 나아가는 부품을 찾아보세요.',
