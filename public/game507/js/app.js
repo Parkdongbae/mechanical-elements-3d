@@ -11,6 +11,7 @@
   var state = freshState();
   var renderSeq = 0;
   var mounted = false;
+  var loginNotice = false;   // 이번 로그인 화면에서 안내문을 이미 띄웠는가
 
   /* ───── 도우미 ───── */
   function h(tag, attrs) {
@@ -80,7 +81,8 @@
     if (header.hidden) return;
     var t = total();
     append(header, [
-      h('a', { class: 'brand', href: '#/map' }, gear('gear brand-gear'), h('span', null, '기계공방 507')),
+      G.options.homeLink(),
+      h('a', { class: 'brand', href: '#/map' }, gear('gear brand-gear'), h('span', { class: 'brand-name' }, h('span', { class: 'brand-long' }, '기계공방 '), '507')),
       h('nav', { class: 'nav' },
         h('a', { href: '#/map', class: route === 'map' ? 'active' : null }, '레벨 지도'),
         h('a', { href: '#/ranking', class: route === 'ranking' ? 'active' : null }, '랭킹')),
@@ -88,12 +90,14 @@
         h('span', { class: 'me-name' }, state.user.name),
         h('span', { class: 'badge' }, score.titleFor(t).name),
         h('span', { class: 'me-score' }, fmt(t) + '점'),
-        h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: logout }, '로그아웃'))
+        h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: logout }, '로그아웃')),
+      G.options.tools()
     ]);
   }
   async function logout() {
     try { await db.signOut(); } catch (e) { console.warn(e); }
     state = freshState();
+    loginNotice = false;     // 다음 학생에게도 안내문을 보여 준다
     go('#/login');
   }
 
@@ -156,6 +160,7 @@
     setMode(false);
 
     return h('section', { class: 'login' },
+      h('div', { class: 'login-tools' }, G.options.homeLink(), G.options.tools()),
       h('div', { class: 'hero' },
         h('div', { class: 'hero-gears' }, gear('gear g1'), gear('gear g2'), gear('gear g3')),
         G.config && G.config.TITLE_IMAGE ? h('img', { class: 'hero-img', src: G.config.TITLE_IMAGE, alt: '',
@@ -302,7 +307,8 @@
       h('div', { class: 'play-bar' },
         h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: function () { go('#/map'); } }, '← 지도'),
         h('h2', null, h('small', null, 'Lv.' + level.id), ' ', level.title),
-        h('span', { class: 'me-score' }, fmt(total()) + '점')),
+        h('span', { class: 'me-score' }, fmt(total()) + '점'),
+        G.options.tools()),
       stage);
     return { view: view, start: function () {
       var seq = renderSeq, handled = false;
@@ -333,6 +339,8 @@
     catch (e) { res.saveError = errorText(e); }
     state.result = res;
     go('#/result');
+    G.emit('stars', { n: calc.stars });
+    if (score.titleFor(total()).index > score.titleFor(before).index) G.emit('title');
   }
 
   /* ───── 결과 ───── */
@@ -450,6 +458,10 @@
       app.appendChild(play.view);
       play.start();
     }
+
+    /* 시작 전 안내문: 로그인 화면이 나올 때마다, 바로 입장한 때는 접속할 때 한 번 */
+    if (route !== 'login') G.options.noticeOnce('2d');
+    else if (!loginNotice) { loginNotice = true; G.options.showNotice('2d'); }
   }
 
   async function start() {

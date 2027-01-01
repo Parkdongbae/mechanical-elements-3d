@@ -593,6 +593,8 @@ window.G507 = window.G507 || {};
     var bHint = h('button', 'eng-btn eng-btn-hint', btns, '힌트'), bReset = h('button', 'eng-btn', btns, '다시'), bRun = h('button', 'eng-btn eng-btn-run', btns, '작동!');
     [bHint, bReset, bRun].forEach(function (b) { b.type = 'button'; });
     var panel = h('div', 'eng-panel', root); panel.hidden = true;
+    function emit(type, data) { if (G507.emit) G507.emit(type, data); } // 소리 등 바깥 기능에 알림(settings.js)
+    function lowFx() { return !!G507.settings && G507.settings.get().quality === 'low'; }
     function say(text, kind) { msg.textContent = text; msg.className = 'eng-msg' + (kind ? ' eng-msg-' + kind : ''); }
 
     /* --- 부품 상자 --- */
@@ -614,7 +616,7 @@ window.G507 = window.G507 || {};
           else { S.selected = i; say('빈칸이 없어요. 바꿀 칸을 눌러 이 부품으로 바꾸세요.'); paint(); }
           return;
         }
-        stopFail(); S.selected = S.selected === i ? null : i;
+        stopFail(); S.selected = S.selected === i ? null : i; if (S.selected !== null) emit('pick');
         if (S.selected !== null) say(P.name + ': ' + P.desc + ' — 빈칸을 눌러 끼우세요.'); else say('부품을 골라 빈칸에 끼우세요.');
         paint();
       });
@@ -638,7 +640,7 @@ window.G507 = window.G507 || {};
       var P = G507.parts[pid(drag.i)];
       if (!drag.ghost) {
         if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
-        stopFail(); drag.ghost = h('div', 'eng-ghost', root); drag.ghost.innerHTML = P.icon; S.selected = drag.i; say(P.name + ': ' + P.desc); paint();
+        stopFail(); drag.ghost = h('div', 'eng-ghost', root); drag.ghost.innerHTML = P.icon; S.selected = drag.i; say(P.name + ': ' + P.desc); paint(); emit('pick');
       }
       drag.ghost.style.transform = 'translate(' + (e.clientX - 40) + 'px,' + (e.clientY - 40) + 'px)';
       var o = slotAt(e.clientX, e.clientY);
@@ -672,7 +674,7 @@ window.G507 = window.G507 || {};
           if (S.mode === 'success') return;
           stopFail();
           if (S.selected !== null) put(s, S.selected);
-          else if (S.slots[s] !== null) { S.slots[s] = null; say('부품을 뺐어요. 다른 부품을 골라 보세요.'); rebuild(); }
+          else if (S.slots[s] !== null) { S.slots[s] = null; say('부품을 뺐어요. 다른 부품을 골라 보세요.'); rebuild(); emit('remove'); }
           else say('먼저 아래 상자에서 부품을 고르세요.');
         }
         g.addEventListener('click', act);
@@ -684,7 +686,7 @@ window.G507 = window.G507 || {};
       S.slots[slot] = i; S.selected = null;
       var left = slots.filter(function (s) { return S.slots[s] === null; }).length;
       say(josa(G507.parts[pid(i)].name, '을', '를') + ' 끼웠어요. ' + (left ? '남은 빈칸도 채워 보세요.' : '작동! 버튼을 눌러 확인해 보세요.'));
-      rebuild();
+      rebuild(); emit('place');
     }
 
     function rebuild(noFrame) {
@@ -826,30 +828,31 @@ window.G507 = window.G507 || {};
     }
 
     /* --- 작동 --- */
-    function stopFail() { if (S.mode === 'fail') { S.mode = 'idle'; cancelAnimationFrame(S.raf); stage.classList.remove('eng-stage-bad'); rebuild(); } }
+    function stopFail() { if (S.mode === 'fail') { S.mode = 'idle'; cancelAnimationFrame(S.raf); stage.classList.remove('eng-stage-bad'); rebuild(); emit('stop'); } }
     on(bRun, 'click', function () {
       if (S.mode === 'success') return;
       stopFail();
-      if (slots.some(function (s) { return S.slots[s] === null; })) { say('빈칸에 부품을 모두 끼운 다음 작동해 보세요.', 'warn'); return; }
+      if (slots.some(function (s) { return S.slots[s] === null; })) { say('빈칸에 부품을 모두 끼운 다음 작동해 보세요.', 'warn'); emit('warn'); return; }
       S.attempts++; S.selected = null;
       var sim = simulate(level, assignment());
       S.mode = sim.ok ? 'success' : 'fail';
       if (sim.ok) { S.timeSec = Math.round((performance.now() - S.start) / 1000); [bHint, bReset, bRun].forEach(function (b) { b.disabled = true; }); }
       S.t = 0; S.last = 0; S.shown = false; say('기계를 작동하는 중…');
-      start();
+      start(); emit('run');
       if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
     // 작동 장면을 새로 그리고 시작(화면 폭이 바뀔 때도 다시 부른다)
     function start() { D = null; rebuild(true); prepare(); frame(0, 0); cancelAnimationFrame(S.raf); S.raf = requestAnimationFrame(loop); }
     function loop(now) {
+      if (S.last && now - S.last < 30 && lowFx()) { S.raf = requestAnimationFrame(loop); return; } // 그래픽 '낮음': 초당 30장쯤만 그린다
       var dt = S.last ? Math.min(0.05, (now - S.last) / 1000) : 0, sim = V.sim; S.last = now; S.t += dt;
       frame(S.t, dt);
       if (S.mode === 'fail') {
         var at = 1 + 0.3 * sim.failAt;
-        if (!S.shown && S.t > at) { S.shown = true; stage.classList.add('eng-stage-bad'); say(sim.fail, 'bad'); }
-        if (S.t > at + 4.2) { S.mode = 'idle'; stage.classList.remove('eng-stage-bad'); rebuild(); return; }
+        if (!S.shown && S.t > at) { S.shown = true; stage.classList.add('eng-stage-bad'); say(sim.fail, 'bad'); emit('fail', { stuck: (sim.show === 'jam' || sim.show === 'weak') && !sim.mismatch }); }
+        if (S.t > at + 4.2) { S.mode = 'idle'; stage.classList.remove('eng-stage-bad'); rebuild(); emit('stop'); return; }
       } else {
-        if (!S.shown && S.t > 3.2) { S.shown = true; celebrate(); say('성공! 기계가 제대로 움직여요.', 'good'); }
+        if (!S.shown && S.t > 3.2) { S.shown = true; celebrate(); say('성공! 기계가 제대로 움직여요.', 'good'); emit('success'); }
         if (panel.hidden && S.t > 5.8) explain();
       }
       S.raf = requestAnimationFrame(loop);
@@ -857,7 +860,7 @@ window.G507 = window.G507 || {};
     function celebrate() {
       var b = h('div', 'eng-cheer', stage), col = ['#f2bd4e', '#e2604a', '#46ab9f', '#4a8fd0']; h('span', 'eng-cheer-text', h('div', 'eng-toast', stage), '성공!');
       var L = V.L; b.style.left = clamp((L.load.x + LW / 2) / L.W * 100, 18, 84) + '%'; b.style.top = (L.load.y + 40) / L.H * 100 + '%';
-      for (var i = 0; i < 22; i++) {
+      for (var i = 0; i < (lowFx() ? 0 : 22); i++) {
         var c = h('i', 'eng-confetti', b), a = i / 22 * TAU, d = 110 + (i * 37 % 90);
         c.style.background = col[i % 4]; c.style.setProperty('--dx', Math.cos(a) * d * 1.4 + 'px'); c.style.setProperty('--dy', Math.sin(a) * d * 0.8 + 'px');
       }
@@ -901,8 +904,8 @@ window.G507 = window.G507 || {};
         a.href = base + level.movementNo; a.target = '_blank'; a.rel = 'noopener';
       }
     }
-    on(bHint, 'click', function () { if (S.mode === 'success') return; stopFail(); S.hints = 1; say('힌트: ' + level.hint, 'hint'); });
-    on(bReset, 'click', function () { if (S.mode === 'success') return; stopFail(); for (var k in S.slots) S.slots[k] = null; S.selected = null; say('부품을 골라 빈칸에 끼우세요.'); rebuild(); });
+    on(bHint, 'click', function () { if (S.mode === 'success') return; stopFail(); S.hints = 1; say('힌트: ' + level.hint, 'hint'); emit('hint'); });
+    on(bReset, 'click', function () { if (S.mode === 'success') return; stopFail(); for (var k in S.slots) S.slots[k] = null; S.selected = null; say('부품을 골라 빈칸에 끼우세요.'); rebuild(); emit('reset'); });
 
     /* --- 화면 폭에 따라 한 줄 / 여러 줄 배치 --- */
     var ro = null;
@@ -916,7 +919,7 @@ window.G507 = window.G507 || {};
 
     say('부품을 골라 빈칸에 끼우세요. 두 번 누르거나 끌어다 놓아도 돼요.');
     rebuild();
-    cur = { root: root, stop: function () { cancelAnimationFrame(S.raf); S.mode = 'dead'; if (ro) ro.disconnect(); offs.forEach(function (fn) { fn(); }); container.textContent = ''; } };
+    cur = { root: root, stop: function () { cancelAnimationFrame(S.raf); S.mode = 'dead'; emit('stop'); if (ro) ro.disconnect(); offs.forEach(function (fn) { fn(); }); container.textContent = ''; } };
   }
   function unmount() { if (cur) { var c = cur; cur = null; c.stop(); } }
 

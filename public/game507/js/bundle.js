@@ -300,6 +300,416 @@
   G.score = { calc: calc, titles: titles, titleFor: titleFor };
 })();
 ;
+/* ── js/settings.js ── */
+/* 기계공방 507 — 공용 설정과 작은 이벤트 통로. 2D 게임과 3D 샘플이 같은 파일을 쓴다.
+ * 설정: localStorage 'g507.settings' = { quality:'auto'|'low'|'high', muted, music, sfx, volume(0~100) }
+ *   G507.settings.get() / set({ ... })   바뀌면 window 에 'g507-settings' 이벤트가 난다.
+ *   3D 뷰어 iframe 은 같은 저장값을 직접 읽는다(src/game507/quality.ts).
+ * 이벤트: G507.emit(이름, 자료) → G507.onEvent(fn) 으로 등록한 함수들이 (이름, 자료) 를 받는다.
+ *   엔진은 소리를 모른다. pick place remove reset hint warn run stop success fail · 앱은 stars title 을 낸다.
+ * 레벨 검사기(node)에서도 불러오므로 화면이 없어도 오류가 나지 않아야 한다. */
+window.G507 = window.G507 || {};
+(function (G507) {
+  'use strict';
+  var KEY = 'g507.settings', DEF = { quality: 'auto', muted: false, music: true, sfx: true, volume: 60 };
+  var hasDom = typeof document !== 'undefined';
+
+  function clean(o) {
+    o = o && typeof o === 'object' ? o : {};
+    var v = typeof o.volume === 'number' && isFinite(o.volume) ? Math.max(0, Math.min(100, Math.round(o.volume))) : DEF.volume;
+    function flag(k) { return typeof o[k] === 'boolean' ? o[k] : DEF[k]; }
+    return { quality: o.quality === 'low' || o.quality === 'high' ? o.quality : 'auto', muted: flag('muted'), music: flag('music'), sfx: flag('sfx'), volume: v };
+  }
+  function load() {
+    try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clean(null); }
+  }
+  var now = hasDom ? load() : clean(null);
+
+  function apply() {
+    document.documentElement.setAttribute('data-g507-quality', now.quality);
+    window.dispatchEvent(new Event('g507-settings'));
+  }
+  G507.settings = {
+    get: function () { return Object.assign({}, now); },
+    set: function (patch) {
+      now = clean(Object.assign({}, now, patch));
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) { /* 저장을 못 해도 이번 화면에서는 적용한다 */ }
+      apply();
+    }
+  };
+  if (hasDom) {
+    apply();
+    window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) { now = load(); apply(); } });
+  }
+
+  var subs = [];
+  G507.onEvent = function (fn) { subs.push(fn); };
+  G507.emit = function (type, data) {
+    subs.forEach(function (fn) { try { fn(type, data || {}); } catch (e) { console.warn(e); } });
+  };
+})(window.G507);
+;
+/* ── js/sound.js ── */
+/* 기계공방 507 — 소리. 소리 파일 없이 Web Audio 로 모두 그때그때 만든다. 2D 게임과 3D 샘플이 같은 파일을 쓴다.
+ *   효과음·기계 소리 → fx ┐
+ *   배경음악 → music ─────┴→ 압축기(리미터) → volume → 스피커     (볼륨은 리미터 뒤라 여러 소리가 겹쳐도 깨지지 않는다)
+ * 언제 낼지는 G507.onEvent 로 듣고 정한다(settings.js 의 이벤트 목록). 소리를 쓸 수 없는 기기에서는 조용히 넘어간다.
+ * 배경음악은 이 게임을 위해 새로 쓴 32마디(G장조) 곡이다. */
+window.G507 = window.G507 || {};
+(function (G507) {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  var settings = G507.settings, MUSIC = 0.2, FXGAIN = 0.5;
+
+  /* ───── 음이름 → 주파수 ───── */
+  var SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  function hz(name) {
+    var m = /^([A-G])(#?)(\d)$/.exec(name);
+    return 440 * Math.pow(2, (SEMI[m[1]] + (m[2] ? 1 : 0) - 9) / 12 + (+m[3] - 4));
+  }
+
+  /* ───── 악보: 한 마디 = 8분음표 8칸. '-' 는 앞 음을 이어 감, '.' 는 쉼 ───── */
+  var A1 = ['B4 - D5 G5 - F#5 D5 -', 'E5 - B4 . G4 - B4 -', 'C5 E5 - D5 C5 - A4 -', 'D5 - - . A4 D5 F#5 -'];
+  var MELODY = [].concat(
+    A1, ['G5 - D5 B4 - D5 G5 -', 'F#5 - D5 . B4 - D5 -', 'E5 D5 C5 - D5 C5 A4 -', 'B4 - G4 - - - . .'],
+    A1.slice(0, 3), ['F#5 - E5 D5 - - A4 -', 'G5 - E5 . B4 - E5 -', 'E5 - C5 G4 - C5 E5 -', 'D5 C5 A4 - F#4 A4 C5 -', 'B4 - D5 - G5 - . .'],
+    ['E5 - - G5 - E5 C5 -', 'D5 - - B4 - - . .', 'C5 - - E5 - C5 A4 -', 'B4 - - G4 - - . .', 'G4 C5 E5 - G5 - E5 -', 'F#5 - D5 - B4 - - .', 'C5 B4 A4 - C5 - E5 -', 'D5 - F#5 - A5 - - .'],
+    A1, ['G5 - E5 - C5 - E5 -', 'D5 - B4 - G4 - B4 -', 'C5 - A4 - D5 - F#4 -', 'G4 - - - . . . .']
+  ).map(function (bar) { return bar.split(' '); });
+  /* 마디마다 앞 절반 / 뒤 절반의 화음 */
+  var CHORDS = ('G G|Em Em|C C|D D|G G|Bm Bm|C D|G G|' + 'G G|Em Em|C C|D D|Em Em|C C|Am D|G G|' +
+    'C C|G G|Am Am|Em Em|C C|Bm Bm|Am Am|D D|' + 'G G|Em Em|C C|D D|Em C|G G|Am D|G G').split('|').map(function (b) { return b.split(' '); });
+  var TONES = { G: ['G2', 'D3', 'B3', 'D4'], Em: ['E2', 'B2', 'G3', 'B3'], C: ['C3', 'G2', 'E3', 'G3'], D: ['D3', 'A2', 'F#3', 'A3'], Bm: ['B2', 'F#2', 'D3', 'F#3'], Am: ['A2', 'E2', 'C4', 'E4'] };
+  var STEP = 60 / 92 / 2, STEPS = MELODY.length * 8;
+
+  /* ───── 악기 한 벌. ctx 는 실제 출력이든 OfflineAudioContext(점검용)든 상관없다 ───── */
+  function createRig(ctx) {
+    var volume = ctx.createGain(), comp = ctx.createDynamicsCompressor(), fx = ctx.createGain(), music = ctx.createGain();
+    comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 14; comp.attack.value = 0.002; comp.release.value = 0.18;
+    fx.connect(comp); music.connect(comp); comp.connect(volume); volume.connect(ctx.destination);
+    fx.gain.value = FXGAIN; music.gain.value = MUSIC;
+
+    var noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), nd = noise.getChannelData(0);
+    for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+
+    function env(t, peak, attack, decay, out) {
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+      g.connect(out); return g;
+    }
+    // 음 하나: type 파형, f0 → f1 로 미끄러짐
+    function tone(out, t, type, f0, f1, peak, attack, decay) {
+      var o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t);
+      if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + attack + decay);
+      o.connect(env(t, peak, attack, decay, out)); o.start(t); o.stop(t + attack + decay + 0.03);
+    }
+    function hiss(out, t, kind, freq, peak, decay) {
+      var s = ctx.createBufferSource(), b = ctx.createBiquadFilter(); s.buffer = noise; b.type = kind; b.frequency.value = freq;
+      s.connect(b); b.connect(env(t, peak, 0.003, decay, out)); s.start(t, (t * 7.3) % 0.7); s.stop(t + decay + 0.04);
+    }
+    function bell(out, t, f, peak, decay) { // 오르골 소리
+      tone(out, t, 'sine', f, f, peak, 0.004, decay);
+      tone(out, t, 'sine', f * 2, f * 2, peak * 0.25, 0.003, decay * 0.5);
+      tone(out, t, 'sine', f * 4.02, f * 4.02, peak * 0.1, 0.002, decay * 0.16);
+    }
+
+    var FX = {
+      tap: function (t) { tone(fx, t, 'sine', 900, 700, 0.16, 0.003, 0.05); },
+      pick: function (t) { tone(fx, t, 'triangle', 620, 930, 0.3, 0.004, 0.09); hiss(fx, t, 'bandpass', 2600, 0.1, 0.03); },
+      place: function (t) { tone(fx, t, 'sine', 210, 110, 0.65, 0.003, 0.14); hiss(fx, t, 'bandpass', 1500, 0.35, 0.05); tone(fx, t + 0.05, 'triangle', 1180, 1180, 0.16, 0.003, 0.16); },
+      remove: function (t) { tone(fx, t, 'triangle', 560, 270, 0.3, 0.004, 0.14); hiss(fx, t, 'bandpass', 1100, 0.14, 0.05); },
+      hint: function (t) { bell(fx, t, hz('E5'), 0.24, 0.3); bell(fx, t + 0.11, hz('A5'), 0.24, 0.4); },
+      warn: function (t) { tone(fx, t, 'triangle', 392, 392, 0.24, 0.006, 0.1); tone(fx, t + 0.15, 'triangle', 392, 392, 0.24, 0.006, 0.12); },
+      run: function (t) { hiss(fx, t, 'lowpass', 900, 0.5, 0.07); tone(fx, t, 'sine', 170, 90, 0.5, 0.003, 0.1); tone(fx, t + 0.07, 'triangle', 130, 340, 0.24, 0.05, 0.3); },
+      success: function (t) {
+        ['G4', 'B4', 'D5', 'G5'].forEach(function (k, j) { bell(fx, t + j * 0.1, hz(k), 0.4, 0.55); });
+        ['B4', 'D5', 'G5', 'B5'].forEach(function (k) { bell(fx, t + 0.46, hz(k), 0.26, 1.1); });
+      },
+      fail: function (t) { // 놀라지 않게 둥글고 낮은 두 음
+        tone(fx, t, 'triangle', hz('D#4'), hz('D#4'), 0.42, 0.012, 0.22); tone(fx, t + 0.24, 'triangle', hz('A3'), hz('G#3'), 0.46, 0.012, 0.42);
+        tone(fx, t + 0.24, 'sine', hz('A2'), hz('G#2'), 0.34, 0.012, 0.42);
+      },
+      stars: function (t, n) {
+        ['D5', 'G5', 'B5'].slice(0, n).forEach(function (k, j) { bell(fx, t + j * 0.24, hz(k), 0.42, 0.7); hiss(fx, t + j * 0.24, 'highpass', 6000, 0.05, 0.12); });
+      },
+      title: function (t) {
+        [['G4', 0], ['G4', 0.14], ['C5', 0.28], ['E5', 0.52], ['D5', 0.76]].forEach(function (k) { tone(fx, t + k[1], 'triangle', hz(k[0]), hz(k[0]), 0.38, 0.01, 0.26); bell(fx, t + k[1], hz(k[0]) * 2, 0.12, 0.3); });
+        ['G4', 'B4', 'D5', 'G5'].forEach(function (k) { tone(fx, t + 1, 'triangle', hz(k), hz(k), 0.22, 0.02, 1.2); bell(fx, t + 1, hz(k) * 2, 0.08, 1.1); });
+      }
+    };
+
+    // 기계 도는 소리: 1초짜리 무늬(낮은 울림 + 톱니 똑딱 8번)를 끊김 없이 되풀이한다. 정수 Hz 라 이음매가 맞는다
+    var motorBuf = null;
+    function motorPattern() {
+      var R = ctx.sampleRate, b = ctx.createBuffer(1, R, R), d = b.getChannelData(0), P2 = Math.PI * 2, k, j;
+      for (k = 0; k < R; k++) { var s = k / R; d[k] = (0.3 * Math.sin(P2 * 84 * s) + 0.2 * Math.sin(P2 * 126 * s) + 0.14 * Math.sin(P2 * 210 * s)) * (0.85 + 0.15 * Math.sin(P2 * 4 * s)); }
+      for (j = 0; j < 8; j++) {
+        var at = Math.floor(R * j / 8), amp = j % 2 ? 0.16 : 0.26, f = j % 2 ? 760 : 620;
+        for (k = 0; k < R * 0.1; k++) { var u = k / R; d[at + k] += amp * Math.min(1, u * 1000) * Math.exp(-u * 90) * Math.sin(P2 * f * u); }
+      }
+      return b;
+    }
+    function motor(t) {
+      motorBuf = motorBuf || motorPattern();
+      var s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = motorBuf; s.loop = true;
+      s.playbackRate.setValueAtTime(0.5, t); s.playbackRate.setTargetAtTime(1, t, 0.25);
+      g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(0.26, t, 0.12);
+      s.connect(g); g.connect(fx); s.start(t);
+      return {
+        soften: function (at) { g.gain.setTargetAtTime(0.12, at, 0.5); }, // 결과가 나온 뒤에는 설명을 읽기 좋게 작게
+        stop: function (at) { g.gain.setTargetAtTime(0, at, 0.09); s.playbackRate.setTargetAtTime(0.4, at, 0.2); s.stop(at + 0.9); }
+      };
+    }
+
+    // 배경음악의 k 번째 8분음표
+    function musicStep(k, t) {
+      var bar = Math.floor(k / 8), at = k % 8, line = MELODY[bar], n = line[at], ch = TONES[CHORDS[bar][at < 4 ? 0 : 1]];
+      if (n !== '-' && n !== '.') {
+        var len = 1; while (at + len < 8 && line[at + len] === '-') len++;
+        bell(music, t, hz(n), at === 0 ? 0.46 : 0.38, 0.45 + len * 0.22);
+      }
+      if (at === 0 || at === 4) { var f = hz(ch[at ? 1 : 0]); tone(music, t, 'triangle', f, f, 0.42, 0.012, 0.55); tone(music, t, 'sine', f * 2, f * 2, 0.1, 0.01, 0.3); }
+      if (at % 2 === 1) { var c = hz(ch[at % 4 === 1 ? 2 : 3]) * 2; tone(music, t, 'sine', c, c, 0.1, 0.004, 0.24); hiss(music, t, 'highpass', 7000, 0.025, 0.03); }
+      if (at === 2 || at === 6) tone(music, t, 'sine', 420, 300, 0.12, 0.002, 0.05); // 나무 망치 톡
+    }
+
+    return { volume: volume, fx: fx, music: music, FX: FX, motor: motor, musicStep: musicStep, STEP: STEP, STEPS: STEPS };
+  }
+
+  /* ───── 실제 출력 ───── */
+  var ctx = null, rig = null, dead = false, timer = 0, step = 0, nextAt = 0, motorOn = null, lastFx = 0, log = [];
+  function level(s) { return s.muted ? 0 : 0.8 * Math.pow(s.volume / 100, 1.5); }
+  function glide(p, v, tau) { p.cancelScheduledValues(ctx.currentTime); p.setTargetAtTime(v, ctx.currentTime, tau || 0.05); }
+  function silent(s) { return s.muted || s.volume === 0 || (!s.music && !s.sfx); }
+
+  // 브라우저는 누르기 전에는 소리를 막는다. 첫 누름에서 만들고, 멈춰 있으면 다시 깨운다
+  function wake() {
+    var s = settings.get();
+    if (dead || document.hidden || silent(s)) return;
+    if (!ctx) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { dead = true; return; }
+        ctx = new AC(); rig = createRig(ctx); rig.volume.gain.value = level(s); sync();
+      } catch (e) { dead = true; ctx = null; console.warn('소리를 쓸 수 없어요.', e); return; }
+    }
+    if (ctx.state !== 'running') resume();
+  }
+  function resume() { try { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); return p; } catch (e) { return null; } }
+  function sync() {
+    if (!ctx) return;
+    var s = settings.get();
+    glide(rig.volume.gain, level(s)); glide(rig.fx.gain, s.sfx ? FXGAIN : 0); glide(rig.music.gain, s.music ? MUSIC : 0, 0.25);
+    var want = s.music && !s.muted && s.volume > 0;
+    if (want && !timer) { nextAt = ctx.currentTime + 0.15; timer = setInterval(schedule, 120); schedule(); }
+    else if (!want && timer) { clearInterval(timer); timer = 0; }
+  }
+  // 앞으로 0.6초 안에 울릴 음만 미리 걸어 둔다. 끝까지 가면 박자를 이어서 처음으로 돌아간다
+  function schedule() {
+    if (ctx.state !== 'running') return;
+    if (nextAt < ctx.currentTime) nextAt = ctx.currentTime + 0.05;
+    while (nextAt < ctx.currentTime + 0.6) { rig.musicStep(step, nextAt); step = (step + 1) % STEPS; nextAt += STEP; }
+  }
+  function duck(sec) { // 정답·오답 소리가 잘 들리게 음악을 잠깐 줄인다
+    if (!settings.get().music) return;
+    glide(rig.music.gain, MUSIC * 0.3, 0.04); rig.music.gain.setTargetAtTime(MUSIC, ctx.currentTime + sec, 0.4);
+  }
+
+  function play(name, arg, delay) {
+    lastFx = performance.now();
+    var t0 = lastFx, entry = { name: name, at: Math.round(t0), played: false }; log.push(entry); if (log.length > 200) log.shift();
+    var s = settings.get();
+    if (!s.sfx || silent(s)) return;
+    wake(); if (!ctx) return;
+    function go() {
+      try {
+        if (name === 'success' || name === 'fail' || name === 'stars') duck(1.2); else if (name === 'title') duck(3);
+        rig.FX[name](ctx.currentTime + 0.01 + (delay || 0), arg); entry.played = true;
+      } catch (e) { console.warn(e); }
+    }
+    if (ctx.state === 'running') go();
+    else { var p = resume(); if (p && p.then) p.then(function () { if (performance.now() - t0 < 400) go(); }, function () {}); } // 늦게 깨어나면 밀린 소리는 내지 않는다
+  }
+  function motorStart() { motorStop(); if (!ctx) return; try { motorOn = rig.motor(ctx.currentTime + 0.12); } catch (e) { console.warn(e); } }
+  function motorStop() { if (!motorOn) return; try { motorOn.stop(ctx.currentTime); } catch (e) { console.warn(e); } motorOn = null; }
+
+  G507.onEvent(function (type, d) {
+    if (type === 'run') { play('run'); motorStart(); }
+    else if (type === 'stop') motorStop();
+    else if (type === 'success') { play('success'); if (motorOn) motorOn.soften(ctx.currentTime); }
+    else if (type === 'fail') { play('fail'); if (d.stuck) motorStop(); else if (motorOn) motorOn.soften(ctx.currentTime); }
+    else if (type === 'stars') play('stars', d.n);
+    else if (type === 'title') play('title', null, 1.1);
+    else if (type === 'reset') play('remove');
+    else if (/^(pick|place|remove|hint|warn|tap)$/.test(type)) play(type);
+  });
+
+  ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'].forEach(function (k) { window.addEventListener(k, wake, { capture: true, passive: true }); });
+  // 보통 단추: 그 누름으로 다른 효과음이 이미 났으면 겹쳐 내지 않는다
+  var clickAt = 0;
+  window.addEventListener('click', function () { clickAt = performance.now(); }, true);
+  window.addEventListener('click', function (e) {
+    if (lastFx >= clickAt || !e.target || !e.target.closest || !e.target.closest('button, a[href]')) return;
+    play('tap');
+  });
+  window.addEventListener('g507-settings', function () { sync(); if (ctx) wake(); });
+  document.addEventListener('visibilitychange', function () {
+    if (!ctx) return;
+    if (document.hidden) { try { var p = ctx.suspend(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* 무시 */ } } else wake();
+  });
+
+  G507.sound = {
+    play: play, createRig: createRig, log: log,
+    state: function () {
+      return { ctx: ctx ? ctx.state : dead ? 'unavailable' : 'none', music: !!timer, motor: !!motorOn, step: step,
+        gains: rig ? { volume: rig.volume.gain.value, fx: rig.fx.gain.value, music: rig.music.gain.value } : null };
+    }
+  };
+})(window.G507);
+;
+/* ── js/options.js ── */
+/* 기계공방 507 — 설정 창, 시작 전 안내문, 머리글의 홈 링크·소리·설정 단추. 2D 게임과 3D 샘플이 같은 파일을 쓴다(모양은 css/options.css).
+ *   G507.options.homeLink()         본 사이트로 가는 링크(config.js 의 HOME_URL, 비우면 null)
+ *   G507.options.tools()            소리 끄기 + 설정 단추 묶음(넣고 싶은 곳에 붙인다)
+ *   G507.options.openSettings()
+ *   G507.options.showNotice(page)   확인을 눌러야 닫히는 안내문
+ *   G507.options.noticeOnce(page)   이번 접속에서 그 화면의 안내문을 아직 확인하지 않았을 때만 띄운다 */
+window.G507 = window.G507 || {};
+(function (G507) {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  var settings = G507.settings;
+  var WAVE = ' fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>', teeth = '';
+  for (var i = 0; i < 8; i++) teeth += '<rect x="10" y="1" width="4" height="5" rx="1" transform="rotate(' + i * 45 + ' 12 12)"/>';
+  var ICON = {
+    gear: teeth + '<circle cx="12" cy="12" r="5.7" fill="none" stroke="currentColor" stroke-width="4"/>',
+    on: '<path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"' + WAVE,
+    off: '<path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16.5 9l5.5 6M22 9l-5.5 6"' + WAVE
+  };
+  function svg(k) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">' + ICON[k] + '</svg>'; }
+  function h(tag, cls, parent, text) {
+    var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e;
+  }
+  function button(cls, parent, text, fn) { var b = h('button', cls, parent, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
+  function say(p, text) { p.appendChild(document.createTextNode(text)); }
+
+  /* ───── 창 공통: 배경은 눌리지 않고, Tab 은 창 안에서만 돈다 ───── */
+  function modal(cls, titleText, canEscape, onClose) {
+    var d = h('dialog', 'g507-dialog ' + cls, document.body), title = h('h2', 'g507-dialog-title', d, titleText), back = document.activeElement, done = false;
+    title.id = cls + '-title'; d.setAttribute('aria-labelledby', title.id); d.setAttribute('aria-modal', 'true');
+    function open() { if (d.showModal) d.showModal(); else { d.setAttribute('open', ''); d.classList.add('g507-dialog-plain'); } }
+    function close() {
+      if (done) return; done = true;
+      if (d.close && d.open) d.close();
+      d.remove(); onClose();
+      if (back && back.isConnected && back !== document.body) back.focus({ preventScroll: true });
+    }
+    d.addEventListener('cancel', function (e) { e.preventDefault(); if (canEscape) close(); });
+    d.addEventListener('close', function () { if (done) return; if (canEscape) close(); else open(); }); // Esc 를 거듭 눌러도 확인 전에는 닫히지 않는다
+    d.addEventListener('keydown', function (e) {
+      e.stopPropagation();
+      if (e.key === 'Escape') { e.preventDefault(); if (canEscape) close(); return; }
+      if (e.key !== 'Tab') return;
+      var f = [].filter.call(d.querySelectorAll('button, input'), function (x) { return !x.disabled && (x.type !== 'radio' || x.checked); });
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    return { el: d, open: open, close: close };
+  }
+
+  /* ───── 안내문 ───── */
+  var notice = null, seen = {};
+  function wasSeen(page) {
+    try { return seen[page] || sessionStorage.getItem('g507.notice.' + page) === '1'; } catch (e) { return !!seen[page]; }
+  }
+  function markSeen(page) {
+    seen[page] = true; try { sessionStorage.setItem('g507.notice.' + page, '1'); } catch (e) { /* 이번 화면에서만 기억 */ }
+  }
+  function showNotice(page, canEscape) {
+    if (notice) return;
+    notice = modal('g507-notice', '시작하기 전에 꼭 읽어 주세요', !!canEscape, function () { notice = null; });
+    var d = notice.el, body = h('div', 'g507-notice-body', d), p; body.id = 'g507-notice-body'; d.setAttribute('aria-describedby', body.id);
+    h('p', '', body, '이 게임에 나오는 기계 장치 가운데에는 실제로 쓰이는 것도 있어요.');
+    p = h('p', '', body, '하지만 이 게임은 '); h('strong', '', p, '기계의 움직임을 배우기 위한 교육용'); say(p, '이라서 실제 기계와 다른 점이 있어요. 모양, 크기, 빠르기, 힘을 알아보기 쉽게 간단히 바꾸었어요.');
+    p = h('p', 'g507-notice-warn', body); h('strong', '', p, '주의! '); say(p, '이 게임을 보고 실제 기계를 만들거나 작동하지 마세요. 실제 기계는 꼭 선생님이나 전문가와 함께 안전하게 다루어야 해요.');
+    var ok = button('g507-btn g507-btn-main g507-notice-ok', d, '확인', function () { if (page) markSeen(page); notice.close(); });
+    notice.open(); ok.focus({ preventScroll: true });
+  }
+
+  /* ───── 설정 ───── */
+  var panel = null;
+  function openSettings() {
+    if (panel) return;
+    panel = modal('g507-settings', '설정', true, function () { panel = null; });
+    var d = panel.el, s = settings.get(), close = panel.close;
+    button('g507-x', d, '✕', close).setAttribute('aria-label', '설정 닫기');
+
+    var q = h('fieldset', 'g507-set', d); h('legend', '', q, '그래픽 품질');
+    var seg = h('div', 'g507-seg', q), help = h('p', 'g507-help', q), HELP = { auto: '기기에 맞추어 알아서 정해요.', low: '움직임이 끊길 때 골라요. 그림자와 꾸밈 효과를 줄여요.', high: '가장 또렷하게 보여요. 느린 기기에서는 끊길 수 있어요.' };
+    help.setAttribute('aria-live', 'polite');
+    [['auto', '자동'], ['low', '낮음'], ['high', '높음']].forEach(function (o) {
+      var l = h('label', 'g507-opt', seg), r = h('input', '', l); r.type = 'radio'; r.name = 'g507-quality'; r.value = o[0]; r.checked = s.quality === o[0]; h('span', '', l, o[1]);
+      r.addEventListener('change', function () { settings.set({ quality: o[0] }); help.textContent = HELP[o[0]]; G507.emit('tap'); });
+    });
+    help.textContent = HELP[s.quality];
+
+    var a = h('fieldset', 'g507-set', d); h('legend', '', a, '소리');
+    function toggle(name, text, get, put) {
+      var l = h('label', 'g507-switch', a); h('span', '', l, text); var c = h('input', '', l); c.type = 'checkbox'; c.name = name; c.setAttribute('role', 'switch');
+      c.addEventListener('change', function () { settings.set(put(c.checked)); paint(); G507.emit('tap'); });
+      return { el: c, get: get };
+    }
+    var list = [
+      toggle('sound', '전체 소리', function (v) { return !v.muted; }, function (on) { return { muted: !on }; }),
+      toggle('music', '배경음악', function (v) { return v.music; }, function (on) { return { music: on }; }),
+      toggle('sfx', '효과음', function (v) { return v.sfx; }, function (on) { return { sfx: on }; })
+    ];
+    var vl = h('label', 'g507-vol', a); h('span', '', vl, '음량'); var vol = h('input', '', vl), out = h('output', '', vl); vol.type = 'range'; vol.name = 'volume'; vol.min = 0; vol.max = 100; vol.step = 5;
+    vol.addEventListener('input', function () { settings.set({ volume: +vol.value }); out.textContent = vol.value; });
+    vol.addEventListener('change', function () { G507.emit('tap'); });
+    function paint() {
+      var v = settings.get(); list.forEach(function (t) { t.el.checked = t.get(v); });
+      vol.value = v.volume; out.textContent = v.volume;
+      list[1].el.disabled = list[2].el.disabled = vol.disabled = v.muted;
+    }
+    paint();
+
+    var acts = h('div', 'g507-acts', d);
+    button('g507-btn g507-btn-sub', acts, '안내문 다시 보기', function () { showNotice(null, true); });
+    button('g507-btn g507-btn-main', acts, '닫기', close);
+    panel.open(); seg.querySelector('input:checked').focus({ preventScroll: true });
+  }
+
+  /* ───── 머리글 ───── */
+  function homeLink() {
+    var url = G507.config && G507.config.HOME_URL !== undefined ? G507.config.HOME_URL : '/';
+    if (!url) return null;
+    var a = h('a', 'g507-home'); a.href = url; a.setAttribute('aria-label', '움직이는 기계 세상 홈으로');
+    h('span', 'g507-home-long', a, '← 움직이는 기계 세상'); h('span', 'g507-home-short', a, '← 홈');
+    return a;
+  }
+  function isOff(s) { return s.muted || s.volume === 0 || (!s.music && !s.sfx); }
+  function paintMute(b) {
+    var off = isOff(settings.get());
+    b.innerHTML = svg(off ? 'off' : 'on'); b.title = off ? '소리 켜기' : '소리 끄기'; b.setAttribute('aria-label', b.title);
+  }
+  function tools() {
+    var box = h('div', 'g507-tools');
+    paintMute(button('g507-tool g507-mute', box, '', function () {
+      var s = settings.get(), none = !s.music && !s.sfx;
+      settings.set(isOff(s) ? { muted: false, volume: s.volume || 60, music: s.music || none, sfx: s.sfx || none } : { muted: true });
+    }));
+    var b = button('g507-tool g507-open-settings', box, '', openSettings); b.innerHTML = svg('gear') + '<span>설정</span>'; b.setAttribute('aria-label', '설정'); b.setAttribute('aria-haspopup', 'dialog');
+    return box;
+  }
+  window.addEventListener('g507-settings', function () { document.querySelectorAll('.g507-mute').forEach(paintMute); });
+
+  G507.options = { homeLink: homeLink, tools: tools, openSettings: openSettings, showNotice: showNotice, noticeOnce: function (page) { if (!wasSeen(page)) showNotice(page); } };
+})(window.G507);
+;
 /* ── js/engine.js ── */
 /* 기계공방 507 — 조합형(체인) 퍼즐 엔진 v2
  * 명세: docs/game507/engine-spec.md · 부품/부하/레벨 만드는 법(예제 포함): docs/game507/part-authoring.md
@@ -896,6 +1306,8 @@ window.G507 = window.G507 || {};
     var bHint = h('button', 'eng-btn eng-btn-hint', btns, '힌트'), bReset = h('button', 'eng-btn', btns, '다시'), bRun = h('button', 'eng-btn eng-btn-run', btns, '작동!');
     [bHint, bReset, bRun].forEach(function (b) { b.type = 'button'; });
     var panel = h('div', 'eng-panel', root); panel.hidden = true;
+    function emit(type, data) { if (G507.emit) G507.emit(type, data); } // 소리 등 바깥 기능에 알림(settings.js)
+    function lowFx() { return !!G507.settings && G507.settings.get().quality === 'low'; }
     function say(text, kind) { msg.textContent = text; msg.className = 'eng-msg' + (kind ? ' eng-msg-' + kind : ''); }
 
     /* --- 부품 상자 --- */
@@ -917,7 +1329,7 @@ window.G507 = window.G507 || {};
           else { S.selected = i; say('빈칸이 없어요. 바꿀 칸을 눌러 이 부품으로 바꾸세요.'); paint(); }
           return;
         }
-        stopFail(); S.selected = S.selected === i ? null : i;
+        stopFail(); S.selected = S.selected === i ? null : i; if (S.selected !== null) emit('pick');
         if (S.selected !== null) say(P.name + ': ' + P.desc + ' — 빈칸을 눌러 끼우세요.'); else say('부품을 골라 빈칸에 끼우세요.');
         paint();
       });
@@ -941,7 +1353,7 @@ window.G507 = window.G507 || {};
       var P = G507.parts[pid(drag.i)];
       if (!drag.ghost) {
         if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
-        stopFail(); drag.ghost = h('div', 'eng-ghost', root); drag.ghost.innerHTML = P.icon; S.selected = drag.i; say(P.name + ': ' + P.desc); paint();
+        stopFail(); drag.ghost = h('div', 'eng-ghost', root); drag.ghost.innerHTML = P.icon; S.selected = drag.i; say(P.name + ': ' + P.desc); paint(); emit('pick');
       }
       drag.ghost.style.transform = 'translate(' + (e.clientX - 40) + 'px,' + (e.clientY - 40) + 'px)';
       var o = slotAt(e.clientX, e.clientY);
@@ -975,7 +1387,7 @@ window.G507 = window.G507 || {};
           if (S.mode === 'success') return;
           stopFail();
           if (S.selected !== null) put(s, S.selected);
-          else if (S.slots[s] !== null) { S.slots[s] = null; say('부품을 뺐어요. 다른 부품을 골라 보세요.'); rebuild(); }
+          else if (S.slots[s] !== null) { S.slots[s] = null; say('부품을 뺐어요. 다른 부품을 골라 보세요.'); rebuild(); emit('remove'); }
           else say('먼저 아래 상자에서 부품을 고르세요.');
         }
         g.addEventListener('click', act);
@@ -987,7 +1399,7 @@ window.G507 = window.G507 || {};
       S.slots[slot] = i; S.selected = null;
       var left = slots.filter(function (s) { return S.slots[s] === null; }).length;
       say(josa(G507.parts[pid(i)].name, '을', '를') + ' 끼웠어요. ' + (left ? '남은 빈칸도 채워 보세요.' : '작동! 버튼을 눌러 확인해 보세요.'));
-      rebuild();
+      rebuild(); emit('place');
     }
 
     function rebuild(noFrame) {
@@ -1129,30 +1541,31 @@ window.G507 = window.G507 || {};
     }
 
     /* --- 작동 --- */
-    function stopFail() { if (S.mode === 'fail') { S.mode = 'idle'; cancelAnimationFrame(S.raf); stage.classList.remove('eng-stage-bad'); rebuild(); } }
+    function stopFail() { if (S.mode === 'fail') { S.mode = 'idle'; cancelAnimationFrame(S.raf); stage.classList.remove('eng-stage-bad'); rebuild(); emit('stop'); } }
     on(bRun, 'click', function () {
       if (S.mode === 'success') return;
       stopFail();
-      if (slots.some(function (s) { return S.slots[s] === null; })) { say('빈칸에 부품을 모두 끼운 다음 작동해 보세요.', 'warn'); return; }
+      if (slots.some(function (s) { return S.slots[s] === null; })) { say('빈칸에 부품을 모두 끼운 다음 작동해 보세요.', 'warn'); emit('warn'); return; }
       S.attempts++; S.selected = null;
       var sim = simulate(level, assignment());
       S.mode = sim.ok ? 'success' : 'fail';
       if (sim.ok) { S.timeSec = Math.round((performance.now() - S.start) / 1000); [bHint, bReset, bRun].forEach(function (b) { b.disabled = true; }); }
       S.t = 0; S.last = 0; S.shown = false; say('기계를 작동하는 중…');
-      start();
+      start(); emit('run');
       if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
     // 작동 장면을 새로 그리고 시작(화면 폭이 바뀔 때도 다시 부른다)
     function start() { D = null; rebuild(true); prepare(); frame(0, 0); cancelAnimationFrame(S.raf); S.raf = requestAnimationFrame(loop); }
     function loop(now) {
+      if (S.last && now - S.last < 30 && lowFx()) { S.raf = requestAnimationFrame(loop); return; } // 그래픽 '낮음': 초당 30장쯤만 그린다
       var dt = S.last ? Math.min(0.05, (now - S.last) / 1000) : 0, sim = V.sim; S.last = now; S.t += dt;
       frame(S.t, dt);
       if (S.mode === 'fail') {
         var at = 1 + 0.3 * sim.failAt;
-        if (!S.shown && S.t > at) { S.shown = true; stage.classList.add('eng-stage-bad'); say(sim.fail, 'bad'); }
-        if (S.t > at + 4.2) { S.mode = 'idle'; stage.classList.remove('eng-stage-bad'); rebuild(); return; }
+        if (!S.shown && S.t > at) { S.shown = true; stage.classList.add('eng-stage-bad'); say(sim.fail, 'bad'); emit('fail', { stuck: (sim.show === 'jam' || sim.show === 'weak') && !sim.mismatch }); }
+        if (S.t > at + 4.2) { S.mode = 'idle'; stage.classList.remove('eng-stage-bad'); rebuild(); emit('stop'); return; }
       } else {
-        if (!S.shown && S.t > 3.2) { S.shown = true; celebrate(); say('성공! 기계가 제대로 움직여요.', 'good'); }
+        if (!S.shown && S.t > 3.2) { S.shown = true; celebrate(); say('성공! 기계가 제대로 움직여요.', 'good'); emit('success'); }
         if (panel.hidden && S.t > 5.8) explain();
       }
       S.raf = requestAnimationFrame(loop);
@@ -1160,7 +1573,7 @@ window.G507 = window.G507 || {};
     function celebrate() {
       var b = h('div', 'eng-cheer', stage), col = ['#f2bd4e', '#e2604a', '#46ab9f', '#4a8fd0']; h('span', 'eng-cheer-text', h('div', 'eng-toast', stage), '성공!');
       var L = V.L; b.style.left = clamp((L.load.x + LW / 2) / L.W * 100, 18, 84) + '%'; b.style.top = (L.load.y + 40) / L.H * 100 + '%';
-      for (var i = 0; i < 22; i++) {
+      for (var i = 0; i < (lowFx() ? 0 : 22); i++) {
         var c = h('i', 'eng-confetti', b), a = i / 22 * TAU, d = 110 + (i * 37 % 90);
         c.style.background = col[i % 4]; c.style.setProperty('--dx', Math.cos(a) * d * 1.4 + 'px'); c.style.setProperty('--dy', Math.sin(a) * d * 0.8 + 'px');
       }
@@ -1204,8 +1617,8 @@ window.G507 = window.G507 || {};
         a.href = base + level.movementNo; a.target = '_blank'; a.rel = 'noopener';
       }
     }
-    on(bHint, 'click', function () { if (S.mode === 'success') return; stopFail(); S.hints = 1; say('힌트: ' + level.hint, 'hint'); });
-    on(bReset, 'click', function () { if (S.mode === 'success') return; stopFail(); for (var k in S.slots) S.slots[k] = null; S.selected = null; say('부품을 골라 빈칸에 끼우세요.'); rebuild(); });
+    on(bHint, 'click', function () { if (S.mode === 'success') return; stopFail(); S.hints = 1; say('힌트: ' + level.hint, 'hint'); emit('hint'); });
+    on(bReset, 'click', function () { if (S.mode === 'success') return; stopFail(); for (var k in S.slots) S.slots[k] = null; S.selected = null; say('부품을 골라 빈칸에 끼우세요.'); rebuild(); emit('reset'); });
 
     /* --- 화면 폭에 따라 한 줄 / 여러 줄 배치 --- */
     var ro = null;
@@ -1219,7 +1632,7 @@ window.G507 = window.G507 || {};
 
     say('부품을 골라 빈칸에 끼우세요. 두 번 누르거나 끌어다 놓아도 돼요.');
     rebuild();
-    cur = { root: root, stop: function () { cancelAnimationFrame(S.raf); S.mode = 'dead'; if (ro) ro.disconnect(); offs.forEach(function (fn) { fn(); }); container.textContent = ''; } };
+    cur = { root: root, stop: function () { cancelAnimationFrame(S.raf); S.mode = 'dead'; emit('stop'); if (ro) ro.disconnect(); offs.forEach(function (fn) { fn(); }); container.textContent = ''; } };
   }
   function unmount() { if (cur) { var c = cur; cur = null; c.stop(); } }
 
@@ -4076,6 +4489,7 @@ window.G507 = window.G507 || {};
   var state = freshState();
   var renderSeq = 0;
   var mounted = false;
+  var loginNotice = false;   // 이번 로그인 화면에서 안내문을 이미 띄웠는가
 
   /* ───── 도우미 ───── */
   function h(tag, attrs) {
@@ -4145,7 +4559,8 @@ window.G507 = window.G507 || {};
     if (header.hidden) return;
     var t = total();
     append(header, [
-      h('a', { class: 'brand', href: '#/map' }, gear('gear brand-gear'), h('span', null, '기계공방 507')),
+      G.options.homeLink(),
+      h('a', { class: 'brand', href: '#/map' }, gear('gear brand-gear'), h('span', { class: 'brand-name' }, h('span', { class: 'brand-long' }, '기계공방 '), '507')),
       h('nav', { class: 'nav' },
         h('a', { href: '#/map', class: route === 'map' ? 'active' : null }, '레벨 지도'),
         h('a', { href: '#/ranking', class: route === 'ranking' ? 'active' : null }, '랭킹')),
@@ -4153,12 +4568,14 @@ window.G507 = window.G507 || {};
         h('span', { class: 'me-name' }, state.user.name),
         h('span', { class: 'badge' }, score.titleFor(t).name),
         h('span', { class: 'me-score' }, fmt(t) + '점'),
-        h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: logout }, '로그아웃'))
+        h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: logout }, '로그아웃')),
+      G.options.tools()
     ]);
   }
   async function logout() {
     try { await db.signOut(); } catch (e) { console.warn(e); }
     state = freshState();
+    loginNotice = false;     // 다음 학생에게도 안내문을 보여 준다
     go('#/login');
   }
 
@@ -4221,6 +4638,7 @@ window.G507 = window.G507 || {};
     setMode(false);
 
     return h('section', { class: 'login' },
+      h('div', { class: 'login-tools' }, G.options.homeLink(), G.options.tools()),
       h('div', { class: 'hero' },
         h('div', { class: 'hero-gears' }, gear('gear g1'), gear('gear g2'), gear('gear g3')),
         G.config && G.config.TITLE_IMAGE ? h('img', { class: 'hero-img', src: G.config.TITLE_IMAGE, alt: '',
@@ -4367,7 +4785,8 @@ window.G507 = window.G507 || {};
       h('div', { class: 'play-bar' },
         h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: function () { go('#/map'); } }, '← 지도'),
         h('h2', null, h('small', null, 'Lv.' + level.id), ' ', level.title),
-        h('span', { class: 'me-score' }, fmt(total()) + '점')),
+        h('span', { class: 'me-score' }, fmt(total()) + '점'),
+        G.options.tools()),
       stage);
     return { view: view, start: function () {
       var seq = renderSeq, handled = false;
@@ -4398,6 +4817,8 @@ window.G507 = window.G507 || {};
     catch (e) { res.saveError = errorText(e); }
     state.result = res;
     go('#/result');
+    G.emit('stars', { n: calc.stars });
+    if (score.titleFor(total()).index > score.titleFor(before).index) G.emit('title');
   }
 
   /* ───── 결과 ───── */
@@ -4515,6 +4936,10 @@ window.G507 = window.G507 || {};
       app.appendChild(play.view);
       play.start();
     }
+
+    /* 시작 전 안내문: 로그인 화면이 나올 때마다, 바로 입장한 때는 접속할 때 한 번 */
+    if (route !== 'login') G.options.noticeOnce('2d');
+    else if (!loginNotice) { loginNotice = true; G.options.showNotice('2d'); }
   }
 
   async function start() {

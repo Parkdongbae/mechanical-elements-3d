@@ -7,6 +7,7 @@ import { g507, type Assignment, type G507Api, type Level, type SimResult } from 
 import { buildPart3D } from './3d/parts';
 import { Rig, type RigSpec } from './3d/rig';
 import { disposeTree } from './3d/util';
+import { bindQuality } from './quality';
 
 const SPECS: Record<number, RigSpec> = {
   3: { D: 3.2, Y: 1.75, az: 17, el: 13 },
@@ -22,6 +23,7 @@ const canvas = document.querySelector<HTMLCanvasElement>('#scene')!;
 
 function main(G: G507Api): void {
   const mgr = new SceneManager(canvas, { theme: 'light', quality: guessQuality() });
+  bindQuality(mgr);
   mgr.setFovOverride(32);
   mgr.controls.maxDistance = 45;
   mgr.controls.minDistance = 3;
@@ -204,6 +206,7 @@ function main(G: G507Api): void {
     if (target) { putPart(target, id); return; }
     const free = slots().filter((s) => !assign[s]);
     picked = picked === id ? null : id;
+    if (picked) G.emit?.('pick');
     say(picked ? `${G.parts[id]!.desc} ${free.length ? '빛나는 칸을 눌러 놓아 보세요.' : '먼저 놓인 부품을 눌러 빼 주세요.'}` : guide());
     changed();
   }
@@ -215,6 +218,7 @@ function main(G: G507Api): void {
       if (picked) { putPart(slot, picked); return; }
       say(`‘${G.parts[id]!.name}’을(를) 뺐어요. 다른 부품을 골라 보세요.`);
       changed();
+      G.emit?.('remove');
     } else if (picked) putPart(slot, picked);
     else {
       target = target === slot ? null : slot;
@@ -228,6 +232,7 @@ function main(G: G507Api): void {
     target = null;
     say(full() ? '준비됐어요! [작동!]을 눌러 보세요.' : '좋아요! 남은 칸도 채워 주세요.');
     changed();
+    G.emit?.('place');
   }
   const guide = (): string => '부품을 누르고, 빛나는 칸을 누르면 놓여요. 화면을 끌면 기계를 돌려 볼 수 있어요.';
 
@@ -246,7 +251,7 @@ function main(G: G507Api): void {
   function run(): void {
     if (!rig) return;
     if (sim) { reset(guide()); return; }
-    if (!full()) { say('아직 빈칸이 있어요. 부품을 모두 놓은 다음 작동해 보세요.'); return; }
+    if (!full()) { say('아직 빈칸이 있어요. 부품을 모두 놓은 다음 작동해 보세요.'); G.emit?.('warn'); return; }
     picked = null;
     target = null;
     rig.setAssignment(assign);
@@ -256,8 +261,10 @@ function main(G: G507Api): void {
     shown = false;
     say('기계가 움직여요. 어디까지 힘이 이어지는지 살펴보세요!');
     changed();
+    G.emit?.('run');
   }
   function reset(text: string): void {
+    if (sim) G.emit?.('stop');
     sim = null;
     shown = false;
     rig?.stop();
@@ -283,6 +290,7 @@ function main(G: G507Api): void {
       stopEl.textContent = '!';
       marks.append(stopEl);
     }
+    G.emit?.(r.ok ? 'success' : 'fail', { stuck: !r.mismatch && (r.show === 'jam' || r.show === 'weak') });
   }
 
   // ───── 카메라: 위·아래 판 사이 빈자리에 기계가 꼭 맞게 ─────
@@ -405,6 +413,10 @@ function main(G: G507Api): void {
   $('play').hidden = false;
   load(ORDER.includes(want) ? want : ORDER[0]!);
   $('loading').hidden = true;
+  const home = G.options?.homeLink();
+  if (home) $('home').append(home);
+  if (G.options) $('tools').append(G.options.tools());
+  G.options?.noticeOnce('3d');
   sync();
   if (import.meta.env.DEV) Object.assign(window, { __s3d: { rig: () => rig, mgr } });
 }

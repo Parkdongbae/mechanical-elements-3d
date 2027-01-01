@@ -9,6 +9,7 @@ import { hasModel, loadModel } from '../mm507/registry';
 import type { MovementModel } from '../mm507/types';
 import { DEFAULT_VIEW, SceneManager, type ThemeId } from '../scene/SceneSetup';
 import { guessQuality } from '../state/settings';
+import { bindQuality } from './quality';
 
 const TOTAL = 507;
 const MAX_SPEED = 3; // MovementModel.update 의 속도 범위
@@ -55,6 +56,8 @@ async function showCaption(n: number): Promise<void> {
 
 async function start(n: number): Promise<void> {
   const sceneMgr = new SceneManager(canvas, { theme, quality: guessQuality() });
+  const unbindQuality = bindQuality(sceneMgr);
+  if (import.meta.env.DEV) Object.assign(window, { __v507: sceneMgr });
   let model: MovementModel | null = null;
   let leaders: TagLeaders | null = null;
   let frame = 0;
@@ -97,6 +100,7 @@ async function start(n: number): Promise<void> {
     syncLoop();
     observer.disconnect();
     document.removeEventListener('visibilitychange', syncLoop);
+    unbindQuality();
     leaders?.dispose();
     if (model) {
       sceneMgr.remove(model.group);

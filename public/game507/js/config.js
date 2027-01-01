@@ -6,5 +6,6 @@ G507.config = {
   SUPABASE_ANON_KEY: 'sb_publishable_Y1g3JgbYQRAQL6Ora4BKgA_LxRzXHj0', // 공개용(publishable) 키
   VIEWER_URL: '/game507-viewer.html', // 성공 후 보여 주는 3D 뷰어 주소. 비우면 3D 칸을 숨깁니다.
   MM_URL: '/#/mm/',                   // 본 사이트의 507 기계 운동 페이지 주소(뒤에 번호가 붙음). 비우면 링크를 숨깁니다.
+  HOME_URL: '/',                      // 왼쪽 위 '← 움직이는 기계 세상' 링크 주소. 비우면 링크를 숨깁니다.
   TITLE_IMAGE: ''                    // 로그인 화면 그림(예: 'assets/title.png'). 비우면 표시하지 않습니다.
 };

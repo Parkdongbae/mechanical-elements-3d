@@ -14,6 +14,10 @@ body {
   font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
   line-height: 1.5; word-break: keep-all; -webkit-text-size-adjust: 100%;
 }
+/* 글자를 입력하지 않는 곳에는 깜빡이는 글자 커서(브라우저의 커서 탐색 F7 포함)와 글자 선택이 나타나지 않게 한다. 이야기·설명 글은 선택할 수 있다 */
+html { caret-color: transparent; }
+input, textarea, [contenteditable] { caret-color: auto; }
+button, a, nav, header, summary, [role="button"] { user-select: none; -webkit-user-select: none; }
 button, input { font: inherit; }
 #app { max-width: 1100px; margin: 0 auto; padding: 16px 12px 48px; }
 .loading { text-align: center; padding: 32px 0; }
@@ -69,6 +73,10 @@ button, input { font: inherit; }
 .field input { width: 100%; min-height: 48px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
 .form-error { color: #b4231d; font-weight: 700; margin: 6px 0 10px; min-height: 1.2em; }
 .mode-badge { display: inline-block; margin: 14px 0 0; padding: 4px 12px; border: 1px dashed #ffc48c; border-radius: 999px; color: #ffc48c; font-size: .85rem; }
+
+.login-tools { display: flex; align-items: center; margin-bottom: 6px; }
+.login-tools .g507-tools { margin-left: auto; }
+@media (min-width: 701px) { .login-tools { position: fixed; left: 16px; right: 16px; top: 12px; margin: 0; } }
 
 /* 지도 */
 .summary { margin-bottom: 14px; }
@@ -159,6 +167,7 @@ button.tile.current { outline: 3px solid #6fd3ff; outline-offset: 1px; }
   .nav { margin-left: auto; }
   .me { width: 100%; margin-left: 0; gap: 8px; }
   .me .btn { margin-left: auto; }
+  .topbar .me { order: 3; }
   .ranking { padding: 14px 8px; }
   .ranking table { font-size: .82rem; }
   .ranking th, .ranking td { padding: 8px 3px; }
@@ -166,6 +175,11 @@ button.tile.current { outline: 3px solid #6fd3ff; outline-offset: 1px; }
 
 /* 퍼즐 엔진은 밝은 배경 기준이라 작업대를 흰 판 위에 올립니다 */
 #stage { background: #f6f9fd; color: var(--ink); border-radius: 18px; padding: 14px; box-shadow: 0 10px 28px rgba(0,0,0,.28); }
+/* 좁은 화면: 머리글 첫 줄에 홈·지도·랭킹·소리·설정이 모두 들어가게 줄인다 */
+@media (max-width: 480px) { .topbar { gap: 6px; } .brand { gap: 4px; } .brand-long { display: none; } .nav { gap: 0; } .nav a { padding: 8px 6px; } }
+@media (max-width: 385px) { .brand-name { display: none; } }
+/* 플레이 머리글은 제목을 둘째 줄로 내려 단추 자리를 낸다 */
+@media (max-width: 600px) { .play-bar { flex-wrap: wrap; gap: 6px 8px; } .play-bar .me-score { margin-left: auto; } .play-bar h2 { order: 3; flex: 1 0 100%; } }
 @media (max-width: 600px) { #app { padding-left: 8px; padding-right: 8px; } #stage { padding: 8px; } .play-bar h2 { font-size: 1rem; } }
 /* 넓은 화면에서는 부품 상자가 한눈에 보이도록 작업대 너비를 화면 높이에 맞춥니다 */
 @media (min-width: 701px) { .play { max-width: 900px; margin: 0 auto; } body[data-route="play"] #app { padding-bottom: 12px; } }
