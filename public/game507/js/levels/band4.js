@@ -10,7 +10,7 @@ window.G507 = window.G507 || {};
       hint: '증기를 번갈아 보내기 → 밀고 당기기 → 빙글빙글 돌리기, 이렇게 세 단계로 나눠 생각해 보세요.',
       explain: '보일러의 증기를 미끄럼 밸브가 실린더의 양쪽에 번갈아 넣어 줍니다. 그러면 피스톤이 앞뒤로 계속 왕복해요. 마지막으로 크랭크가 이 왕복을 회전으로 바꾸고, 무거운 플라이휠의 관성이 힘이 0이 되는 사점을 넘겨 주어 바퀴가 고르게 굴러갑니다.', movementNo: 145, baseScore: 250 },
 
-    { id: 62, band: 4, title: '옥상 물탱크 양수기', category: '펌프', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'check_valve' }], load: 'water_tank', need: { speedMax: 2, forceMin: 4 },
+    { id: 62, band: 4, title: '옥상 물탱크 양수기', category: '펌프', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'check_valve' }], load: 'water_tank', look: 'roof', need: { speedMax: 2, forceMin: 4 },
       story: '학교 옥상 물탱크가 비었어요. 모터는 빠르지만 힘이 약해서 물을 그대로 밀어 올리지 못해요.', goal: '빠른 모터로 펌프를 천천히, 힘 있게 움직여 물탱크를 채우세요.',
       tray: ['piston_pump', 'gear_increase', 'rack_pinion', 'gear_reduce', 'archimedes_screw', 'crank_slider'], solution: { a: 'gear_reduce', b: 'crank_slider', c: 'piston_pump' },
       hint: '이 펌프는 왕복 운동으로 물을 밀어요. 모터의 회전을 먼저 알맞은 세기로 바꾼 다음, 왕복으로 바꿔 보세요.',
@@ -28,7 +28,7 @@ window.G507 = window.G507 || {};
       hint: '짐이 거꾸로 축을 돌리려 해도 꿈쩍하지 않는 기어가 있어요. 줄을 당기는 방향과 승강기가 가는 방향도 비교해 보세요.',
       explain: '웜기어는 모터의 회전을 16배 느리고 16배 세게 만듭니다. 게다가 이런 웜기어는 짐의 무게가 거꾸로 웜을 돌릴 수 없어서 스스로 잠겨요. 드럼이 밧줄을 감아 당기면, 고정 도르래가 당기는 방향을 반대로 바꾸어 승강기가 올라갑니다. 실제 승강기에는 안전을 위해 브레이크도 따로 달아요.', movementNo: 31, baseScore: 250 },
 
-    { id: 65, band: 4, title: '아주 무거운 돌 들기', category: '도르래', source: 'hand_crank', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'crane_hook', need: { forceMin: 16 },
+    { id: 65, band: 4, title: '아주 무거운 돌 들기', category: '도르래', source: 'hand_crank', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'crane_hook', look: 'stone', need: { forceMin: 16 },
       story: '돌탑을 쌓으려면 내 힘의 16배나 되는 무거운 돌을 들어야 해요. 가진 것은 손 크랭크 하나뿐이에요.', goal: '손의 힘을 16배로 키워 무거운 짐을 위로 들어 올리세요.',
       tray: ['movable_pulley', 'winch_drum', 'gear_increase', 'block_tackle', 'fixed_pulley', 'gear_reduce'], solution: { a: 'gear_reduce', b: 'winch_drum', c: 'block_tackle' },
       hint: '한 번에 16배를 만들 수 없다면 4배를 두 번 만들어 보세요. 회전을 키우는 부품과 줄의 힘을 키우는 부품이 따로 있어요.',
@@ -88,7 +88,7 @@ window.G507 = window.G507 || {};
       hint: '주름진 바람통은 눌렀다 벌렸다 해야 바람이 나와요. 물의 흐름을 그런 움직임으로 바꾸려면 두 단계가 필요해요.',
       explain: '물레방아가 강물의 흐름을 느리고 힘센 회전으로 바꿉니다. 크랭크와 연결봉은 그 회전을 밀고 당기는 왕복 운동으로 바꿔요. 풀무가 벌어질 때는 공기가 들어오고, 눌릴 때는 공기가 화로로 나가 산소를 많이 보내 주기 때문에 불이 세게 타오릅니다.', movementNo: 453, baseScore: 250 },
 
-    { id: 75, band: 4, title: '한 칸씩 도는 작업대', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'turntable', need: { kind: 'interm', axis: 'v', dir: 1, speedMax: 0.25 },
+    { id: 75, band: 4, title: '한 칸씩 도는 작업대', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'turntable', look: 'dolls', need: { kind: 'interm', axis: 'v', dir: 1, speedMax: 0.25 },
       story: '둥근 작업대가 돌다가 잠깐 멈추면, 그 사이에 인형에 색을 칠해요. 계속 돌기만 하면 칠할 수가 없어요.', goal: '세로축 작업대가 아주 천천히, 돌다 멈추다를 되풀이하며 시계 방향으로 돌게 하세요.',
       tray: ['ratchet', 'gear_reduce', 'belt_open', 'intermittent_gear', 'gear_increase', 'bevel'], solution: { a: 'gear_reduce', b: 'intermittent_gear', c: 'bevel' },
       hint: '이가 거의 없는 기어가 다른 기어를 돌리면 어떻게 될까요? 작업대의 축이 어느 쪽으로 서 있는지도 살펴보세요.',
@@ -112,7 +112,7 @@ window.G507 = window.G507 || {};
       hint: '64는 4 × 16이에요. 한 바퀴 돌 때 아주 조금만 나아가는 부품을 찾아보세요.',
       explain: '엇걸이 벨트가 방향을 뒤집고, 감속 기어가 회전을 4배 느리고 세게 만들면서 방향을 다시 바로잡습니다. 나사는 한 바퀴 돌 때 나사산 한 칸만 나아가요. 빙 둘러 감긴 긴 빗면을 따라 조금씩 미는 셈이라 힘이 16배로 커집니다. 모두 4 × 16 = 64배의 힘이에요. 실제로는 마찰 때문에 이보다 조금 약해집니다.', movementNo: 102, baseScore: 250 },
 
-    { id: 79, band: 4, title: '안전한 증기 망치', category: '증기', source: 'fire', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'steam_cylinder' }], load: 'stamp_hammer', need: { traits: ['safe'] },
+    { id: 79, band: 4, title: '안전한 증기 망치', category: '증기', source: 'fire', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'steam_cylinder' }], load: 'stamp_hammer', look: 'forge', need: { traits: ['safe'] },
       story: '증기 망치로 쇠를 두드리는 대장간이에요. 불을 너무 세게 때면 보일러 속 압력이 위험할 만큼 높아질 수 있어요.', goal: '불로 만든 증기로 망치를 계속 움직이되, 압력이 너무 높아지면 증기가 빠져나가게 하세요.',
       tray: ['slide_valve', 'check_valve', 'boiler', 'crank_flywheel', 'safety_valve', 'piston_pump'], solution: { a: 'boiler', b: 'safety_valve', c: 'slide_valve' },
       hint: '열을 증기로 바꾸고, 위험한 압력을 막고, 피스톤의 양쪽에 번갈아 보내는 일이 모두 필요해요.',

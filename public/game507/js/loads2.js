@@ -3,6 +3,7 @@
   'use strict';
   var K = G.kit, C = K.C, PI = Math.PI, TAU = PI * 2;
   function add(d) { G.registerLoad(d); }
+  function lookOf(c) { return (c.level && c.level.look) || ''; } // 레벨의 그림 변형 이름
 
   /* ---------- 공통 ---------- */
   function mid(s) { return (s.hi + s.lo) / 2; }
@@ -150,13 +151,13 @@
       var g = c.g, i;
       K.rect(g, 66, 18, 262, 14, C.wood, 4); K.rect(g, 312, 28, 14, 272, C.wood, 2);
       var ropes = K.path(g, '', 'none', { stroke: C.rope, 'stroke-width': 5 }), bar = K.rod(g, { w: 12 });
-      K.path(g, 'M104 252H292L276 298H120Z', C.woodD); var heap = K.path(g, '', C.paper, { 'stroke-width': 2 });
-      var fine = K.particles(g, 24, '#fff', 3.4, function (u, i) { return [118 + (i * 53 % 160), 182 + 86 * u * u]; }, 1.7);
+      K.path(g, 'M104 252H292L276 298H120Z', C.woodD); var heap = K.path(g, '', '#f0d9a0', { 'stroke-width': 2 });
+      var fine = K.particles(g, 24, '#f0d9a0', 3.4, function (u, i) { return [118 + (i * 53 % 160), 182 + 86 * u * u]; }, 1.7);
       var tray = K.group(g);
-      var grains = []; for (i = 0; i < 24; i++) grains.push(K.circle(tray, 0, 0, i % 3 ? 5 : 7, i % 3 ? '#e9b949' : '#c98d54', { 'stroke-width': 1.5 }));
+      var grains = []; for (i = 0; i < 24; i++) grains.push(K.circle(tray, 0, 0, i % 3 ? 5 : 7, i % 3 ? '#d9b77a' : '#9c9a92', { 'stroke-width': 1.5 }));
       K.path(tray, 'M88 132L110 178H286L308 132', 'none', { 'stroke-width': 13 }); K.path(tray, 'M88 132L110 178H286L308 132', 'none', { stroke: C.brass, 'stroke-width': 8 });
       K.path(tray, 'M114 178H282', 'none', { stroke: C.paper, 'stroke-width': 4, 'stroke-dasharray': '3 5' });
-      var spill = K.particles(g, 10, '#e9b949', 5, function (u, i) { var k = i % 2 ? 1 : -1; return [198 + k * (110 + 24 * u), 132 - 40 * u + 190 * u * u]; }, 1.2);
+      var spill = K.particles(g, 10, '#d9b77a', 5, function (u, i) { var k = i % 2 ? 1 : -1; return [198 + k * (110 + 24 * u), 132 - 40 * u + 190 * u * u]; }, 1.2);
       var marks = K.path(g, 'M74 196l-16 8M76 176H56M322 196l16 8M320 176h18', 'none', { stroke: C.red, 'stroke-width': 4 });
       return { update: function (t, a, o, s) {
         var x = K.clamp(s.in - mid(s), -44, 44), run = s.mode === 'run', live = run && Math.abs(s.in) > 0.01;
@@ -199,13 +200,18 @@
     } });
 
   /* ---------- 압착기: 아주 센 힘으로 눌러 무늬를 찍는다 ---------- */
-  add({ id: 'press_plate', name: '압착 프레스', need: { kind: ['lin', 'recip'], forceMin: 16 }, travel: 70, ports: { in: { x: 20, y: 150 } },
+  add({ id: 'press_plate', name: '압착 프레스', looks: { can: '압착 프레스' }, need: { kind: ['lin', 'recip'], forceMin: 16 }, travel: 70, ports: { in: { x: 20, y: 150 } },
     draw: function (c) {
       var g = c.g, X = 188, STAR = 'M0 -20l5.6 12.4 13.6 1.5-10.2 9.2 2.8 13.4L0 9.6l-11.8 6.9 2.8-13.4-10.2-9.2 13.6-1.5Z';
       K.rect(g, 118, 24, 18, 276, C.teal, 3); K.rect(g, 292, 24, 18, 276, C.teal, 3); K.rect(g, 106, 18, 216, 30, C.tealD, 6);
       K.rect(g, 124, 262, 180, 38, C.steelD, 5);
       var pl = K.group(g); K.rect(pl, -54, 240, 108, 22, C.brass, 6); var mark = K.path(pl, STAR, C.red, { 'stroke-width': 1.5, transform: 'translate(0 251) scale(1.1 .5)' });
-      var ram = K.group(g); K.rect(ram, X - 12, 40, 24, 104, C.steel, 2); K.rect(ram, X - 58, 138, 116, 40, C.red, 7); K.path(ram, STAR, '#ffe08a', { 'stroke-width': 2, transform: 'translate(' + X + ' 158) scale(.8)' }); K.rect(ram, X - 40, 178, 80, 12, C.steelD, 3);
+      var can = lookOf(c) === 'can', cans = null, low = 0;
+      if (can) { // 빈 깡통 더미(누른 만큼 찌그러진다)
+        pl.setAttribute('opacity', 0); cans = K.group(g);
+        [[-30, 0], [0, 0], [30, 0], [-15, -33], [15, -33]].forEach(function (q, i) { var n = K.group(cans, q[0], q[1]); K.rect(n, -13, -32, 26, 32, C.steel, 4, { 'stroke-width': 2 }); K.rect(n, -13, -24, 26, 16, [C.red, C.teal, C.brass, '#4a8fd0', '#8fbf78'][i], 0, { 'stroke-width': 1.5 }); K.path(n, 'M-10 -28H10M-10 -4H10', 'none', { 'stroke-width': 1.5 }); });
+      }
+      var ram = K.group(g); K.rect(ram, X - 12, 40, 24, 104, C.steel, 2); K.rect(ram, X - 58, 138, 116, 40, C.red, 7); if (!can) K.path(ram, STAR, '#ffe08a', { 'stroke-width': 2, transform: 'translate(' + X + ' 158) scale(.8)' }); K.rect(ram, X - 40, 178, 80, 12, C.steelD, 3);
       var lever = bellCrank(g);
       K.label(g, 292, 88, '힘 ' + (c.need.forceMin || 1), { 'font-size': 18 });
       var bang = burst(g, X, 238), count = counter();
@@ -214,19 +220,28 @@
         lever(push(c, s), X, 66 + y); K.place(ram, 0, y);
         var since = t - h.at, lin = c.inSig && c.inSig.kind === 'lin', next = !lin && h.n > 0 && since > 0.25 && d < 0.3;
         K.place(pl, X, 0); mark.setAttribute('opacity', h.n > 0 && !next ? 1 : 0);
+        if (can) { // 깡통은 한번 찌그러지면 그대로. 램 아랫면(190 + y) 아래로 납작해진다
+          if (t === 0) low = 0;
+          low = Math.max(low, y);
+          cans.setAttribute('transform', 'translate(' + X + ' 262) scale(1 ' + Math.min(1, (262 - 190 - low) / 66).toFixed(3) + ')');
+        }
         bang(h.n > 0 && since < 0.25);
       } };
     } });
 
   /* ---------- 펀치: 쇠띠에 구멍을 뚫는다 ---------- */
-  add({ id: 'punch', name: '펀치 기계', need: { kind: ['recip', 'lin'], forceMin: 8 }, travel: 60, ports: { in: { x: 20, y: 150 } },
+  add({ id: 'punch', name: '펀치 기계', looks: { leather: '펀치 기계' }, need: { kind: ['recip', 'lin'], forceMin: 8 }, travel: 60, ports: { in: { x: 20, y: 150 } },
     draw: function (c) {
-      var g = c.g, i, X = 188, GAP = 40;
+      var g = c.g, i, X = 188, GAP = 40, hide = lookOf(c) === 'leather', body = hide ? '#a9643a' : C.steel;
       K.rect(g, 150, 250, 76, 50, C.steelD, 3); K.rect(g, 176, 248, 24, 52, '#34526c');
-      var view = K.clip(g, 100, 190, 236, 110), strip = K.group(view); K.rect(view, 90, 228, 260, 22, C.steel, 0);
+      var view = K.clip(g, 100, 190, 236, 110), strip = K.group(view); K.rect(view, 90, 228, 260, 22, body, hide ? 8 : 0);
+      if (hide) { // 가죽 허리띠: 바느질 선과 버클
+        K.path(view, 'M104 232H332M104 246H332', 'none', { stroke: '#f3d7a8', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' });
+        K.rect(view, 104, 222, 30, 34, 'none', 5, { stroke: C.ink, 'stroke-width': 9 }); K.rect(view, 104, 222, 30, 34, 'none', 5, { stroke: C.brass, 'stroke-width': 5 }); K.path(view, 'M104 239H138', 'none', { 'stroke-width': 4 });
+      }
       view.appendChild(strip);
       var holes = []; for (i = 0; i < 8; i++) holes.push(K.ellipse(strip, 0, 239, 13, 7, '#34526c', { 'stroke-width': 2.5 }));
-      var slug = K.ellipse(g, X, 260, 12, 6, C.steel, { 'stroke-width': 2, opacity: 0 });
+      var slug = K.ellipse(g, X, 260, 12, 6, body, { 'stroke-width': 2, opacity: 0 });
       K.rect(g, 138, 20, 184, 28, C.tealD, 6); K.rect(g, 300, 44, 18, 184, C.teal, 2); K.rect(g, 150, 96, 22, 20, C.teal, 3); K.rect(g, 204, 96, 100, 20, C.teal, 3);
       var ram = K.group(g); K.rect(ram, X - 11, 40, 22, 118, C.steel, 2); K.rect(ram, X - 28, 142, 56, 34, C.red, 6); K.path(ram, 'M' + (X - 13) + ' 176H' + (X + 13) + 'V216L' + X + ' 222L' + (X - 13) + ' 216Z', C.steelD);
       var lever = bellCrank(g), bang = burst(g, X, 222), count = counter();

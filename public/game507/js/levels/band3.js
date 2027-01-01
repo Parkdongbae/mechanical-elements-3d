@@ -22,7 +22,7 @@
       explain: '웜이 한 바퀴 돌 때 웜기어는 이 한 개만큼만 돌아서 16배 느려지고 힘은 16배 커집니다. 웜의 나사산은 경사가 완만해 웜기어가 거꾸로 웜을 돌리지 못하므로(자동 잠금) 손을 놓아도 짐이 버텨요. 그 회전을 드럼이 받아 밧줄을 감으면 상자가 올라갑니다.', movementNo: 31, baseScore: 200 },
 
     { id: 44, band: 3, title: '저절로 찧는 도장 망치', category: '캠', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'stamp_hammer', need: { traits: ['drop'] },
-      story: '도장을 수백 장 찍어야 해요. 망치가 천천히 올라갔다가 뚝 떨어지면 좋겠어요.', goal: '모터로 망치를 알맞은 빠르기로 들어 올렸다가 뚝 떨어뜨리기를 되풀이하세요.',
+      story: '도장을 수백 번 찍어야 해요. 망치가 천천히 올라갔다가 뚝 떨어지면 좋겠어요.', goal: '모터로 망치를 알맞은 빠르기로 들어 올렸다가 뚝 떨어뜨리기를 되풀이하세요.',
       tray: ['crank_slider', 'gear_reduce', 'cam_heart', 'cam_snail', 'gear_increase'], solution: { a: 'gear_reduce', b: 'cam_snail' },
       hint: '먼저 속도를 늦추세요. 그다음에는 올라갈 때와 내려올 때의 모양이 전혀 다른 바퀴가 필요해요.',
       explain: '감속 기어가 모터의 회전을 4배 느리게 하고 힘을 키웁니다. 달팽이 모양의 낙하 캠은 반지름이 서서히 커지며 막대를 밀어 올리다가, 턱에 이르면 반지름이 갑자기 줄어 망치가 중력으로 뚝 떨어져요. 크랭크나 하트 캠은 올라갈 때와 내려올 때가 비슷해 내려치는 힘이 생기지 않습니다.', movementNo: 85, baseScore: 200 },
@@ -45,7 +45,7 @@
       hint: '흐르는 물은 먼저 회전으로 바꿔야 해요. 톱질은 갔다가 돌아오는 운동이에요.',
       explain: '물레방아는 물의 무게와 흐름을 받아 느리지만 힘센 회전을 만듭니다. 바퀴 축의 크랭크가 연결봉을 밀고 당기면 회전이 왕복 운동으로 바뀌어 톱날이 통나무를 켜요. 옛날의 수력 제재소가 바로 이 원리였습니다.', movementNo: 430, baseScore: 200 },
 
-    { id: 48, band: 3, title: '물레방아 쿵덕 방아', category: '캠', source: 'river', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'stamp_hammer', need: { traits: ['drop'] },
+    { id: 48, band: 3, title: '물레방아 쿵덕 방아', category: '캠', source: 'river', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'stamp_hammer', look: 'mortar', need: { traits: ['drop'] },
       story: '사람 대신 강물이 방아를 찧게 만들고 싶어요.', goal: '강물의 힘으로 방앗공이를 천천히 들어 올렸다가 뚝 떨어뜨리세요.',
       tray: ['crank_slider', 'cam_heart', 'water_wheel', 'piston_pump', 'cam_snail'], solution: { a: 'water_wheel', b: 'cam_snail' },
       hint: '물로 축을 돌린 다음, 그 축에 어떤 모양의 바퀴를 달면 "천천히 올리고 뚝 떨어뜨리기"가 될까요?',
@@ -87,7 +87,7 @@
       hint: '먼저 열로 증기를 만들어야 해요. 그다음에는 압력이 지나치면 스스로 열리는 장치를 찾아보세요.',
       explain: '보일러는 불의 열로 물을 끓여 증기를 만듭니다. 갇힌 증기는 압력이 계속 높아지기 때문에, 안전 밸브가 정해진 압력을 넘으면 저절로 열려 남는 증기를 내보내요. 이 장치 덕분에 보일러가 폭발하지 않고 기적을 울릴 수 있습니다.', movementNo: 474, baseScore: 200 },
 
-    { id: 55, band: 3, title: '대장간 증기 해머', category: '증기', source: 'steam_supply', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'stamp_hammer',
+    { id: 55, band: 3, title: '대장간 증기 해머', category: '증기', source: 'steam_supply', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'stamp_hammer', look: 'forge',
       story: '증기 탱크에는 증기가 가득해요. 이 힘으로 망치가 계속 쿵쿵 내려치게 만들어 봐요.', goal: '증기의 힘으로 망치를 계속 오르내리게 하세요.',
       tray: ['steam_cylinder', 'safety_valve', 'cam_snail', 'slide_valve', 'crank_slider'], solution: { a: 'slide_valve', b: 'steam_cylinder' },
       hint: '피스톤이 한 번 밀리고 멈추지 않으려면 증기가 어느 쪽으로 들어가야 할까요? 순서도 중요해요.',
@@ -105,7 +105,7 @@
       hint: '힘을 가장 많이 키우는 회전→직선 부품을 먼저 고르고, 그 힘을 한 번 더 키워 보세요.',
       explain: '나사는 한 바퀴 돌 때 나사산 한 칸만 나아가므로, 움직임이 16분의 1이 되는 대신 힘이 16배가 됩니다. 이어지는 지레가 힘을 다시 3배로 키워 모두 48배가 돼요. 힘이 커진 만큼 누르는 부분이 움직이는 거리는 아주 작아지는데, 이것이 일의 원리입니다.', movementNo: 102, baseScore: 200 },
 
-    { id: 58, band: 3, title: '한 칸씩 도는 작업대', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { part: 'bevel' }], load: 'turntable', need: { kind: 'interm', speedMax: 0.5 },
+    { id: 58, band: 3, title: '한 칸씩 도는 작업대', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { part: 'bevel' }], load: 'turntable', look: 'paint', need: { kind: 'interm', speedMax: 0.5 },
       story: '장난감에 색칠하는 작업대예요. 칠하는 동안은 멈추고, 다 칠하면 다음 칸으로 돌아야 해요.', goal: '작업대가 천천히, 돌다 멈추다를 되풀이하게 하세요. (축을 세우는 베벨기어는 이미 놓여 있어요.)',
       tray: ['idler_train', 'intermittent_gear', 'crank_slider', 'gear_increase', 'gear_reduce'], solution: { a: 'gear_reduce', b: 'intermittent_gear' },
       hint: '속도를 줄이는 부품과, 계속 도는 회전을 "한 칸씩"으로 바꾸는 부품이 필요해요.',
