@@ -225,7 +225,11 @@ window.G507 = window.G507 || {};
       var h0 = o.hub || (r > 34 ? 11 : 8), n = r > 70 ? 6 : 5, rr = (rim + h0 + 2) / 2, hr = Math.min((rim - h0 - 2) / 2 - 3, rr * Math.sin(PI / n) - 3);
       if (hr > 3.5) for (var i = 0; i < n; i++) circle(g, rr * Math.cos(i * TAU / n), rr * Math.sin(i * TAU / n), hr, C.hole, { 'stroke-width': 2 });
     }
-    hub(g, o.hub || (r > 34 ? 11 : Math.min(8, r * 0.5)));
+    var hb = o.hub || (r > 34 ? 11 : Math.min(8, r * 0.5));
+    // 회전 표시: 한 바퀴를 눈으로 셀 수 있게 중심에서 이뿌리까지 흰 줄을 긋는다(큰 기어와 작은 기어의 빠르기 비교용)
+    path(g, 'M0 ' + f(-hb) + 'V' + f(-(r - 1.3 * m)), 'none', { stroke: '#1d2b4f', 'stroke-width': 6, 'stroke-linecap': 'round' });
+    path(g, 'M0 ' + f(-hb) + 'V' + f(-(r - 1.3 * m)), 'none', { stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round' });
+    hub(g, hb);
     var G = { g: g, r: r, N: N, x: o.x, y: o.y, turn: function (a) { place(g, o.x, o.y, a); } };
     G.turn(o.a || 0); return G;
   }
@@ -443,7 +447,7 @@ window.G507 = window.G507 || {};
   function plan(level, assignment, sim, upto) {
     var vmax = 0, vmin = 1e9, load = G507.loads[level.load], n = level.chain.length, toLoad = upto === n, lin = false, i;
     for (i = 0; i <= upto; i++) { var s = sim.signals[i]; if (s.kind === 'lin') lin = true; if (ROTARY[s.kind] || s.kind === 'recip') { vmax = Math.max(vmax, s.speed); vmin = Math.min(vmin, s.speed); } }
-    var w = vmax ? Math.min(10 / vmax, Math.max(2.4, 0.6 / vmin)) : 2.4; w = Math.min(w, 7);
+    var w = vmax ? Math.min(7 / vmax, Math.max(2.4, 0.6 / vmin)) : 2.4; w = Math.min(w, 7);
     var d = makeDrive(level, assignment, sim, upto), r = { w: w, lin: lin, end: Infinity, lo: 0, hi: 0, limit: 0 }, lims = [];
     for (i = 0; i < upto; i++) lims.push(maxInOf(G507.parts[partAt(level, assignment, i)], sim.signals[i]));
     lims.push(toLoad ? load.travel || Infinity : Infinity);
