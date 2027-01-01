@@ -79,6 +79,8 @@ button, input { font: inherit; }
 .resume { margin: 0 -4px 8px; padding: 8px 4px 10px; }
 .resume.sticky { position: sticky; top: 0; z-index: 5; background: var(--navy); }
 .resume .btn { min-height: 54px; font-size: 1.2rem; }
+.sample3d { margin: 0 0 14px; text-align: center; }
+.sample3d a { display: inline-block; padding: 8px 12px; color: #ffc48f; font-weight: 700; }
 .all-clear { margin: 0; text-align: center; font-weight: 800; color: #ffc48c; }
 .band { margin-bottom: 12px; padding: 14px; scroll-margin-top: 76px; }
 .band h3 { margin: 0; font-size: 1.1rem; }

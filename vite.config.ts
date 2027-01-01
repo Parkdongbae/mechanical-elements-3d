@@ -14,7 +14,8 @@ export default defineConfig({
     chunkSizeWarningLimit: 1200,
     rollupOptions: {
       // game507-viewer.html: 게임이 iframe 으로 띄우는 507 임베드 뷰어
-      input: { index: 'index.html', game507Viewer: 'game507-viewer.html' }
+      // game507-3d.html: 기계공방 507 의 3D 비교 샘플(3레벨)
+      input: { index: 'index.html', game507Viewer: 'game507-viewer.html', game507Sample3d: 'game507-3d.html' }
     }
   }
 });
