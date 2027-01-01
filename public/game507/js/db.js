@@ -35,7 +35,7 @@
       ? raw.levels.map(Number).filter(function (n, i, all) { return n >= 1 && n % 1 === 0 && all.indexOf(n) === i; })
         .sort(function (a, b) { return a - b; })
       : [];
-    return { levels: levels.length ? levels : null, mode: raw && /^(2d|3d|2d3d)$/.test(raw.mode) ? raw.mode : '2d' };
+    return { levels: levels.length ? levels : null, mode: raw && /^(2d|3d|2d3d)$/.test(raw.mode) ? raw.mode : '2d3d' };
   }
 
   /* ───────── 로컬 모드 ───────── */

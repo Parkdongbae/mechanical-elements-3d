@@ -9,7 +9,7 @@
 create table if not exists public.game_settings (
   id         int primary key default 1 check (id = 1),
   levels     int[],
-  mode       text not null default '2d' check (mode in ('2d', '3d', '2d3d')),
+  mode       text not null default '2d3d' check (mode in ('2d', '3d', '2d3d')),
   updated_at timestamptz not null default now(),
   updated_by uuid references auth.users (id) on delete set null
 );
