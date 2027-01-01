@@ -1246,20 +1246,24 @@ window.G507 = window.G507 || {};
       return { update: function (t, a, b, s) { pin.turn(s.in); ring.turn(K.innerMesh(pin, s.in, ring)); } };
     } });
 
-  add({ id: 'planetary', name: '유성 기어', movementNo: 505, desc: '가운데 태양 기어를 돌리면 유성 기어 세 개가 둘레를 돌며 팔을 끌고 가요. 같은 축에서 4배 느리고 4배 세져요.',
-    transform: ratio(1 / 4, 1), ports: { in: { x: 100, y: 100 }, out: { x: 100, y: 100, behind: true } },
+  add({ id: 'planetary', name: '유성 기어', movementNo: 505, desc: '가운데 태양 기어를 돌리면 유성 기어 세 개가 둘레를 돌며 팔을 끌고 가요. 4배 느리고 4배 세져요. 팔의 회전은 청록색 바퀴로 나와요.',
+    transform: ratio(1 / 4, 1), ports: { in: { x: 100, y: 100 }, out: { x: 178, y: 176 } },
     draw: function (c) {
-      var g = c.g, m = 4.2, d = m * 12, i, carrier, sun, pl = [];
+      var g = c.g, m = 4.2, d = m * 12, i, carrier, sun, pl = [], hubP, outP, outMv;
       K.path(g, 'M50 160L36 200H164L150 160Z', C.steelD);
       K.circle(g, 100, 100, 76, '#dfe8ee', { 'stroke-width': 2 });
       var ring = K.ringGear(g, { x: 100, y: 100, m: m, N: 36, rim: 8, fill: C.steel });
+      // 출력: 청록색 팔(캐리어)의 축에서 같은 색 벨트로 오른쪽 아래 출력 바퀴까지 1:1 로 꺼낸다 — 다음 부품은 이 바퀴에 이어진다
+      K.stand(g, 178, 176, 200);
+      hubP = K.pulley(g, { x: 100, y: 100, r: 15, fill: C.tealL, dark: C.teal }); outP = K.pulley(g, { x: 178, y: 176, r: 15, fill: C.tealL, dark: C.teal });
+      outMv = K.belt(g, hubP, outP, {});
       carrier = K.group(g);
       for (i = 0; i < 3; i++) K.path(carrier, 'M0 0L' + d * Math.cos(i * TAU / 3) + ' ' + d * Math.sin(i * TAU / 3), 'none', { 'stroke-width': 21 });
       for (i = 0; i < 3; i++) K.path(carrier, 'M0 0L' + d * Math.cos(i * TAU / 3) + ' ' + d * Math.sin(i * TAU / 3), 'none', { stroke: C.teal, 'stroke-width': 16 });
       for (i = 0; i < 3; i++) pl.push(K.gear(g, { x: 0, y: 0, m: m, N: 12, hub: 7 }));
       sun = K.gear(g, { x: 100, y: 100, m: m, N: 12, fill: C.redL, dark: C.red });
       return { update: function (t, a, b, s) {
-        var ca = s.in / 4; sun.turn(s.in); K.place(carrier, 100, 100, ca);
+        var ca = s.in / 4; sun.turn(s.in); K.place(carrier, 100, 100, ca); hubP.turn(ca); outP.turn(ca); outMv(ca * 15);
         pl.forEach(function (p, i) {
           var q = ca + i * TAU / 3, me = { x: 100 + d * Math.cos(q), y: 100 + d * Math.sin(q), N: 12 }, pa = q + PI - PI / 12 + (q - s.in);
           K.place(p.g, me.x, me.y, pa);
