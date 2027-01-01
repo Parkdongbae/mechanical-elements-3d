@@ -339,13 +339,18 @@ function latheMachine(Y: number): Load3D {
   wg.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const wm = wood(0xffffff);
   wm.vertexColors = true;
+  wm.side = THREE.DoubleSide;
   const stock = mesh(wg, wm);
   stock.frustumCulled = false;
   spin.add(stock);
   const capM = wood(0xd7a468);
-  const cap = mesh(new THREE.CircleGeometry(0.29, segs), capM);
+  capM.side = THREE.DoubleSide; // 어느 쪽에서 봐도 막힌 단면으로 보이게
+  const cap = mesh(new THREE.CircleGeometry(1, segs), capM); // 끝 단면: 깎인 반지름에 맞춰 크기를 바꾼다
   cap.position.z = zB;
   spin.add(cap);
+  const cap0 = mesh(new THREE.CircleGeometry(1, segs), capM); // 척 쪽 단면
+  cap0.position.z = zA;
+  spin.add(cap0);
   g.add(spin);
   const R0 = 0.3;
   const shape = (u: number): number => { // 완성 모양: 촛대 같은 곡선(u 0 = 척 쪽)
@@ -369,10 +374,11 @@ function latheMachine(Y: number): Load3D {
         const a = (j / segs) * TAU;
         pos.setXYZ(i * (segs + 1) + j, Math.cos(a) * r, Math.sin(a) * r, zA + (zB - zA) * u);
       }
+      if (i === 0) cap0.scale.set(r, r, 1);
+      if (i === rows) cap.scale.set(r, r, 1);
     }
     pos.needsUpdate = true;
     wg.computeVertexNormals();
-    cap.scale.setScalar((R0 + (shape(1) - R0) * Math.min(1, p * 21)) / 0.29);
   };
   // 심압대
   const ts = mesh(extrude(shapeFrom([[-0.32, -0.55], [0.32, -0.55], [0.18, 0.16], [-0.18, 0.16]]), 0.34, 0.02), body);
