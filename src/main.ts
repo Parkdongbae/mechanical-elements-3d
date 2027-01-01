@@ -663,11 +663,12 @@ const home = new HomeScreen({
 const modeScreen = document.querySelector<HTMLElement>('#mode-screen')!;
 const modeRoot = document.querySelector<HTMLElement>('#mode-root')!;
 const modeHomeBtn = document.querySelector<HTMLElement>('#mode-home-btn')!;
-modeHomeBtn.addEventListener('click', () => navigate(mdDetailOpen() ? 'md' : parentOf(screen)));
+modeHomeBtn.addEventListener('click', () => navigate(detailListOf() ?? parentOf(screen)));
 
-/** 요즘 기계에서 기계 하나를 보는 중인가(#/md/<번호>) — 왼쪽 위 단추가 첫 화면이 아니라 목록으로 돌아간다 */
-function mdDetailOpen(): boolean {
-  return /^#\/md\/\d+/.test(location.hash);
+/** 요즘 기계·507 에서 하나를 보는 중이면(#/md/<번호>, #/mm/<번호>) 그 목록 — 왼쪽 위 단추가 첫 화면이 아니라 목록으로 돌아간다 */
+function detailListOf(): 'md' | 'mm' | null {
+  const m = /^#\/(md|mm)\/\d+/.exec(location.hash);
+  return m ? (m[1] as 'md' | 'mm') : null;
 }
 
 /** 왼쪽 위 단추로 돌아갈 곳: 도감·퀴즈는 수업, 실험실은 수업의 실험실 탭, 나머지는 첫 화면 */
@@ -732,7 +733,7 @@ function route(): void {
     }
     document.querySelector<HTMLElement>('#mode-name')!.textContent = modes[modeId]!.name;
     const inClass = parentOf(modeId) !== '';
-    const toMdList = mdDetailOpen();
+    const toMdList = detailListOf() !== null;
     modeHomeBtn.innerHTML = inClass || toMdList ? ICON.back : ICON.home;
     modeHomeBtn.setAttribute('aria-label', toMdList ? '목록으로' : inClass ? '수업으로' : '홈으로');
     modeScreen.classList.remove('hidden');

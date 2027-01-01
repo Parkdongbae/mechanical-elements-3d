@@ -14,6 +14,7 @@ import { MM_LANGS, isMmLang, loadDict, translateNote, uiText, type MmLang, type 
 import { guessQuality, saveSettings } from '../state/settings';
 import { catTip } from './catTips';
 import { ICON } from '../ui/icons';
+import { mdLinksFor } from './mdLinks';
 
 const TOTAL = 507;
 const RANGE_SIZE = 100;
@@ -652,9 +653,25 @@ export class Gallery implements AppMode {
     next.disabled = this.cur >= TOTAL;
     nav.append(prev, next);
 
-    side.append(tabs, this.tabBody, this.notesEl, nav);
-    wrap.append(fig, side);
+    // 이 번호에서 이어 만든 「요즘 기계 200」 — 넓은 화면은 왼쪽 아래, 폰은 설명 시트 안
+    const mdFloat = el('aside', 'mm-md is-float');
+    const mdSheet = el('div', 'mm-md is-sheet');
+    side.append(tabs, this.tabBody, mdSheet, this.notesEl, nav);
+    wrap.append(fig, mdFloat, side);
     ctx.root.append(wrap);
+    void mdLinksFor(this.cur, this.lang).then(({ head, links }) => {
+      if (ep !== this.epoch || links.length === 0) return;
+      for (const box of [mdFloat, mdSheet]) {
+        box.append(el('p', 'mm-md-head', head));
+        for (const x of links) {
+          const b = button('mm-md-btn', '', () => ctx.navigate?.(`md/${x.n}`));
+          b.append(el('span', 'mm-md-n', String(x.n)), el('span', 'mm-md-name', x.title));
+          b.dataset.mm = 'md-link';
+          b.setAttribute('aria-label', `${head} ${x.n} ${x.title}`);
+          box.append(b);
+        }
+      }
+    });
 
     if (this.model) {
       // 언어 전환으로 화면만 다시 만든 경우 — 모델은 그대로 쓴다
