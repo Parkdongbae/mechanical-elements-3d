@@ -540,8 +540,6 @@ async function main(G: G507Api): Promise<void> {
   $('play').hidden = false;
   load(byId(want) ? want : 3);
   $('loading').hidden = true;
-  const home = G.options?.homeLink();
-  if (home) $('home').append(home);
   if (G.options) $('tools').append(G.options.tools());
   G.options?.noticeOnce('3d');
   sync();
