@@ -489,6 +489,8 @@ window.G507 = window.G507 || {};
   function rect(p, x, y, w, h, fill, rx, extra) { return set(el('rect', { x: x, y: y, width: w, height: h, rx: rx || 0, fill: fill || 'none', stroke: C.ink, 'stroke-width': 2.5 }, p), extra || {}); }
   function path(p, d, fill, extra) { return set(el('path', { d: d, fill: fill || 'none', stroke: C.ink, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, p), extra || {}); }
   function label(p, x, y, text, extra) { var n = el('text', { x: x, y: y, 'class': 'eng-label', 'text-anchor': 'middle' }, p); n.textContent = text; return set(n, extra || {}); }
+  // 클러치 시연: 정답으로 돌아가는 동안 '이음 4.2초 → 끊음 2.1초' 를 되풀이한다. 1 = 붙음, 0 = 떨어짐
+  function clutchGain(t) { var u = mod(t, 7); return u < 4.2 ? 1 : u < 4.55 ? 1 - ease((u - 4.2) / 0.35) : u < 6.65 ? 0 : ease((u - 6.65) / 0.35); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function ease(u) { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }
   function mod(a, n) { return ((a % n) + n) % n; }
@@ -674,7 +676,7 @@ window.G507 = window.G507 || {};
     return function (t, on) { a.forEach(function (c, i) { var u = mod(t * (rate || 1.3) + i / n, 1), q = fn(u, i); set(c, { cx: f(q[0]), cy: f(q[1]), opacity: on ? f(1 - u) : 0 }); }); };
   }
   G507.kit = { C: C, PI: PI, TAU: TAU, FLAT: FLAT, el: el, set: set, group: group, place: place, circle: circle, ellipse: ellipse, rect: rect, path: path, label: label,
-    clamp: clamp, ease: ease, mod: mod, toPath: toPath, gearPoints: gearPoints, hub: hub, gear: gear, mesh: mesh, ringGear: ringGear, innerMesh: innerMesh, pulley: pulley, belt: belt,
+    clamp: clamp, ease: ease, mod: mod, toPath: toPath, gearPoints: gearPoints, hub: hub, gear: gear, mesh: mesh, ringGear: ringGear, clutchGain: clutchGain, innerMesh: innerMesh, pulley: pulley, belt: belt,
     flatPulley: flatPulley, flatGear: flatGear, bevelSide: bevelSide, rack: rack, rod: rod, shaft: shaft, spinShaft: spinShaft, pipe: pipe, rope: rope, rotArrow: rotArrow, flatArrow: flatArrow, arrow: arrow,
     stand: stand, person: person, arm: arm, clip: clip, particles: particles };
 
@@ -697,8 +699,9 @@ window.G507 = window.G507 || {};
     function reset() { T = { mems: [{}], clock: 0 }; for (var i = 0; i < n; i++) T.mems.push({}); }
     reset();
     // 기준 각 q(속도 1 짜리가 돈 각)를 dq 만큼 진행시키고 각 단계의 위치를 돌려준다
-    function step(dq) {
+    function step(dq, t) {
       T.clock += dq;
+      var clk = T.clock, d = dq; // 클러치 뒤쪽은 따로 가는 시계를 쓴다(끊긴 동안 멈춤)
       var s = sim.signals[0], out = [], r, x, ph;
       if (src.motion) r = src.motion(T.clock, { out: s, dt: dq, mem: T.mems[0] });
       else if (ROTARY[s.kind]) r = s.dir * s.speed * T.clock;
@@ -711,11 +714,15 @@ window.G507 = window.G507 || {};
         if (sim.rej && sim.rej[i]) r = { x: 0, phase: 0 };
         var a = sim.rej && sim.rej[i] ? sig({ kind: G507.parts[partAt(level, assignment, i)].accepts[0] }) : sim.signals[i], b = sim.signals[i + 1], P = G507.parts[partAt(level, assignment, i)], m = T.mems[i + 1];
         x = r.x; ph = r.phase;
-        if (P.motion) r = P.motion(x, { in: a, out: b, phase: ph, dt: dq, mem: m });
+        if (P.clutch && sim.ok && t !== undefined) { // 붙은 만큼만 회전을 넘긴다
+          var cg = clutchGain(t); m.y = (m.y || 0) + (x - (m.px === undefined ? x : m.px)) * cg; m.px = x; r = m.y;
+          T.cb = (T.cb === undefined ? clk - d : T.cb) + d * cg; clk = T.cb; d = d * cg;
+        }
+        else if (P.motion) r = P.motion(x, { in: a, out: b, phase: ph, dt: d, mem: m });
         else if (ROTARY[a.kind] && ROTARY[b.kind]) r = x * (b.speed * b.dir) / (a.speed * a.dir);
         else if (a.kind === b.kind) r = { x: x * (b.speed / a.speed) * (b.kind === 'lin' ? b.dir * a.dir : 1), phase: ph };
-        else if (b.kind === 'recip') { ph = b.speed * T.clock - PI / 2; r = { x: AMP * Math.cos(ph), phase: ph }; }
-        else r = (ROTARY[b.kind] ? b.dir : b.kind === 'lin' ? b.dir * LINPX : LINPX) * b.speed * T.clock;
+        else if (b.kind === 'recip') { ph = b.speed * clk - PI / 2; r = { x: AMP * Math.cos(ph), phase: ph }; }
+        else r = (ROTARY[b.kind] ? b.dir : b.kind === 'lin' ? b.dir * LINPX : LINPX) * b.speed * clk;
         if (typeof r === 'number') r = { x: r, phase: ROTARY[b.kind] ? r : ROTARY[a.kind] ? x : ph };
         out.push(r);
       }
@@ -1076,7 +1083,7 @@ window.G507 = window.G507 || {};
           if (D.q + dq >= D.plan.end) { dq = D.plan.end - D.q; D.hold += dt; }
           if (D.hold > 1.5) { D.drive.reset(); D.q = 0; D.hold = 0; dq = 0; D.fade = 0.5; }
         }
-        D.q += dq; D.pos = D.drive.step(dq);
+        D.q += dq; D.pos = D.drive.step(dq, t);
         for (i = 0; i <= upto; i++) pos[i] = D.pos[i];
         D.fade = Math.max(0, (D.fade || 0) - dt); scene.setAttribute('opacity', D.fade > 0 ? f(1 - 0.7 * Math.sin(D.fade / 0.5 * PI)) : 1);
       } else scene.setAttribute('opacity', 1);
@@ -1165,7 +1172,12 @@ window.G507 = window.G507 || {};
       return '507 기계 운동 #' + level.movementNo;
     }
     function explain() {
-      bench.hidden = true; panel.hidden = false;
+      // 보기는 남겨 둔다: 내가 끼운 부품의 이름을 다시 확인할 수 있게 표시한다
+      bench.classList.add('eng-bench-done'); btns.hidden = true; panel.hidden = false;
+      items.forEach(function (b, i) {
+        var at = slots.filter(function (k) { return S.slots[k] === i; })[0]; b.disabled = true;
+        if (at) { b.classList.add('eng-part-ok'); h('span', 'eng-part-badge', b, (slots.length > 1 && slotName(at) ? slotName(at) + ' · ' : '') + '내가 고른 정답'); }
+      });
       h('h3', 'eng-panel-title', panel, '왜 움직였을까요?'); h('p', 'eng-panel-text', panel, level.explain);
       model3d();
       var row = h('div', 'eng-panel-row', panel);
@@ -1452,7 +1464,7 @@ window.G507 = window.G507 || {};
       return { update: function (t, x, y, s) { ta(s.in); tb(s.in); var p = prongs(da, Math.cos(s.in + 0.5)), q = prongs(db, Math.sin(s.in + 0.5)); fa(p.d); fb(q.d); cr.setAttribute('d', p.c + q.c); } };
     } });
 
-  add({ id: 'clutch', name: '마찰 클러치', cat: 'tool', movementNo: 47, desc: '마주 보는 두 원판을 붙이면 함께 돌고, 떼면 헛돌아요. 모터를 끄지 않고도 기계를 켜고 끌 수 있어요.',
+  add({ id: 'clutch', name: '마찰 클러치', clutch: true, cat: 'tool', movementNo: 47, desc: '마주 보는 두 원판을 붙이면 함께 돌고, 떼면 헛돌아요. 모터를 끄지 않고도 기계를 켜고 끌 수 있어요.',
     transform: function (s) { return sig(s, { traits: { switchable: true } }); }, ports: { in: { x: 34, y: 134 }, out: { x: 170, y: 62 } },
     draw: function (c) {
       var g = c.g, ux = 0.884, uy = -0.468; // 축 방향(앞 → 뒤)
@@ -1461,9 +1473,13 @@ window.G507 = window.G507 || {};
       function disc(f, d, n) { var q = K.group(g), i; K.circle(q, 7 * ux, 7 * uy, 41, d); K.circle(q, 0, 0, 41, f); var m = K.group(q); K.circle(m, 0, 0, 29, d, { 'stroke-width': 2 }); for (i = 0; i < n; i++) K.circle(m, 20 * Math.cos(i * TAU / n), 20 * Math.sin(i * TAU / n), 5.5, C.hole, { 'stroke-width': 2 }); return { g: q, m: m }; }
       var b = disc(C.brass, C.brassD, 4), a = disc(C.redL, C.red, 4), ta = K.spinShaft(g, 34, 134, 74, 113, 14);
       var lever = K.group(g); K.path(lever, 'M0 0L0 64', 'none', { 'stroke-width': 11 }); K.path(lever, 'M0 0L0 64', 'none', { stroke: C.teal, 'stroke-width': 6 }); K.circle(lever, 0, 0, 9, C.teal);
+      var tag = K.label(g, 100, 186, '', { 'font-size': 17 });
       return { update: function (t, x, y, s) {
-        var gap = s.mode === 'run' ? 22 * (1 - K.ease(t / 0.35)) : 22, px = 105 - 9 * ux - gap * ux, py = 97 - 9 * uy - gap * uy;
-        K.place(b.g, 105, 97); K.place(a.g, px, py); K.place(a.m, 0, 0, s.in); K.place(b.m, 0, 0, s.in); ta(s.in); tb(s.in); lever.setAttribute('transform', 'translate(' + (px - 30).toFixed(1) + ' 36) rotate(' + (gap * 0.5 - 14).toFixed(1) + ')');
+        var on = s.mode === 'run' ? (s.ok ? K.clutchGain(t) : 1) * K.ease(t / 0.35) : 0, gap = 22 * (1 - on),
+            word = s.mode === 'run' && s.ok ? (on > 0.5 ? '이음 → 돌아요' : '끊음 → 멈춰요') : '';
+        if (tag.textContent !== word) { tag.textContent = word; tag.setAttribute('fill', on > 0.5 ? C.green : C.bad); }
+        var px = 105 - 9 * ux - gap * ux, py = 97 - 9 * uy - gap * uy;
+        K.place(b.g, 105, 97); K.place(a.g, px, py); K.place(a.m, 0, 0, s.in); K.place(b.m, 0, 0, s.out); ta(s.in); tb(s.out); lever.setAttribute('transform', 'translate(' + (px - 30).toFixed(1) + ' 36) rotate(' + (gap * 0.5 - 14).toFixed(1) + ')');
       } };
     } });
 
@@ -2618,8 +2634,10 @@ window.G507 = window.G507 || {};
       K.path(saw, d + 'Z', C.steel, { 'stroke-width': 2 }); K.rect(saw, 10, 144, 78, 12, C.steel, 2);
       var dust = K.particles(g, 10, C.woodD, 3, function (u, i) { return [LX + (i % 2 ? 1 : -1) * (36 + 24 * u + i * 2), 162 + 120 * u * u]; });
       return { update: function (t, a, o, s) {
-        K.place(saw, s.in, 0); var cut = s.ok ? K.clamp((t - 0.5) * (thin ? 3.5 : 7), 0, CUT) : 0, cy = 164 + R - cut, h = Math.sqrt(Math.max(0, R * R - Math.pow(cy - 164, 2)));
-        K.place(log, 0, cy); kerf.setAttribute('d', cut <= 0 ? '' : thin ? 'M' + (LX - 78) + ' ' + (164 - cut) + 'h156v' + cut + 'h-156Z' : 'M' + (LX - h) + ' 164A' + R + ' ' + R + ' 0 0 1 ' + (LX + h) + ' 164Z'); dust(t, cut > 0 && cut < CUT);
+        K.place(saw, s.in, 0); var m = s.mem, going = m.px !== undefined && Math.abs(s.in - m.px) > 0.02; m.px = s.in; // 톱날이 움직일 때만 잘린다
+        if (!s.ok || t < 0.05) m.cut = 0; else if (going && t > 0.5) m.cut = Math.min(CUT, (m.cut || 0) + s.dt * (thin ? 3.5 : 7));
+        var cut = s.ok ? m.cut || 0 : 0, cy = 164 + R - cut, h = Math.sqrt(Math.max(0, R * R - Math.pow(cy - 164, 2)));
+        K.place(log, 0, cy); kerf.setAttribute('d', cut <= 0 ? '' : thin ? 'M' + (LX - 78) + ' ' + (164 - cut) + 'h156v' + cut + 'h-156Z' : 'M' + (LX - h) + ' 164A' + R + ' ' + R + ' 0 0 1 ' + (LX + h) + ' 164Z'); dust(t, going && cut > 0 && cut < CUT);
       } };
     } });
 
