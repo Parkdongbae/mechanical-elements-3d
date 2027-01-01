@@ -237,7 +237,8 @@
       h('div', { class: 'resume' + (resume ? ' sticky' : '') },
         resume ? h('button', { type: 'button', class: 'btn btn-primary btn-block', id: 'resume',
           onclick: function () { go('#/play/' + resume.id); } }, '▶ 이어서 하기 · Lv.' + resume.id)
-          : h('p', { class: 'all-clear' }, list.length ? '모든 레벨을 완료했어요! 원하는 레벨을 다시 풀어 보세요.' : '레벨을 준비하고 있어요.')));
+          : h('p', { class: 'all-clear' }, list.length ? '모든 레벨을 완료했어요! 원하는 레벨을 다시 풀어 보세요.' : '레벨을 준비하고 있어요.')),
+      h('p', { class: 'sample3d' }, h('a', { href: '/game507-3d.html' }, '3D 샘플 체험해 보기 (3레벨)')));
 
     BANDS.forEach(function (name, b) {
       var first = b * BAND_SIZE + 1, last = first + BAND_SIZE - 1;

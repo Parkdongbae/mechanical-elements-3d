@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f2044" />
+  <title>기계공방 507 · 3D 샘플</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root { --navy: #0f2044; --orange: #ff8a2a; --orange-dark: #d96a0c; --ink: #172545; --muted: #5b6885; --line: #dbe2f1; --bad: #c93a2b; --good: #1f8a4c; }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #dde5ee; color: var(--ink); word-break: keep-all; line-height: 1.5;
+      font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif; -webkit-text-size-adjust: 100%; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #3b7dd8; outline-offset: 2px; }
+    canvas { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+    #top { position: fixed; left: 0; right: 0; top: 0; pointer-events: none; }
+    #top > * { pointer-events: auto; }
+    .bar { display: flex; align-items: center; gap: 8px 14px; padding: 6px 12px; background: var(--navy); color: #eef3ff; }
+    .bar a { color: inherit; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; }
+    .bar h1 { font-size: 1rem; margin: 0; white-space: nowrap; }
+    #tabs { margin-left: auto; display: flex; gap: 6px; }
+    #tabs button { min-height: 40px; min-width: 58px; padding: 0 12px; border-radius: 10px; border: 2px solid rgba(255,255,255,.35); background: transparent; font-weight: 700; }
+    #tabs button[aria-pressed='true'] { background: var(--orange); border-color: var(--orange); color: #221000; }
+    .mission { margin: 10px 12px 0; max-width: 400px; background: rgba(255,255,255,.93); border-radius: 14px; padding: 10px 14px; box-shadow: 0 4px 14px rgba(20,30,50,.14); }
+    .mission h2 { margin: 0; font-size: 1.05rem; }
+    .mission p { margin: 2px 0 0; font-size: .95rem; }
+    .mission .story { color: var(--muted); font-size: .88rem; }
+    #bottom { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 980px); padding: 0 10px calc(10px + env(safe-area-inset-bottom)); pointer-events: none; }
+    .panel { pointer-events: auto; background: rgba(255,255,255,.96); border-radius: 18px; padding: 10px 12px 12px; box-shadow: 0 8px 26px rgba(20,30,50,.2); }
+    #msg { margin: 0 0 8px; font-size: .95rem; min-height: 1.5em; }
+    .row { display: flex; gap: 10px; align-items: stretch; }
+    #tray { display: flex; gap: 8px; flex: 1; overflow-x: auto; padding: 3px 3px 5px; scrollbar-width: thin; }
+    .part { flex: 0 0 auto; width: 128px; padding: 0 0 6px; border: 2px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; text-align: center; font-weight: 700; font-size: .92rem; line-height: 1.25; }
+    .part img { display: block; width: 100%; height: 74px; object-fit: cover; margin-bottom: 4px; }
+    .part[aria-pressed='true'] { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,138,42,.35); }
+    .part:disabled { opacity: .42; cursor: default; }
+    .btn { min-height: 48px; padding: 8px 20px; border-radius: 12px; border: 2px solid transparent; font-weight: 800; white-space: nowrap; }
+    .btn-main { background: var(--orange); color: #221000; box-shadow: 0 4px 0 var(--orange-dark); }
+    .btn-main:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--orange-dark); }
+    .btn-sub { background: #fff; border-color: #b9c4da; }
+    #run { align-self: center; font-size: 1.15rem; min-width: 112px; min-height: 60px; }
+    #result h3 { margin: 0 0 2px; font-size: 1.3rem; }
+    #result.good h3 { color: var(--good); font-size: 1.6rem; }
+    #result.bad h3 { color: var(--bad); }
+    #result p { margin: 0 0 10px; }
+    #resultText { max-height: 26vh; overflow-y: auto; }
+    .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+    #marks { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    #marks > * { position: absolute; left: 0; top: 0; white-space: nowrap; }
+    .slot { pointer-events: auto; min-height: 40px; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: .9rem; border: 2px solid #fff; background: rgba(15,32,68,.86); color: #fff; }
+    .slot.empty { background: var(--orange); color: #221000; }
+    .slot.pick { box-shadow: 0 0 0 4px rgba(255,138,42,.45); }
+    .slot:disabled { opacity: 1; cursor: default; }
+    .chip { background: rgba(255,255,255,.94); border: 2px solid #3b7dd8; border-radius: 10px; padding: 1px 8px; font-weight: 700; font-size: .84rem; }
+    .stop { width: 38px; height: 38px; border-radius: 50%; background: var(--bad); color: #fff; font-weight: 900; font-size: 1.4rem; display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+    #loading { position: fixed; inset: 0; margin: auto; width: max-content; max-width: calc(100% - 32px); height: max-content; padding: 14px 20px; background: #fff; border-radius: 14px; font-weight: 600; text-align: center; }
+    @media (max-width: 600px) {
+      .bar { flex-wrap: wrap; padding: 4px 10px 8px; row-gap: 2px; }
+      .bar h1 { margin-left: auto; font-size: .95rem; }
+      #tabs { width: 100%; margin: 0; }
+      #tabs button { flex: 1; }
+      .mission { margin: 8px 10px 0; padding: 8px 12px; }
+      .mission .story { display: none; }
+      .mission p { font-size: .9rem; }
+      .row { flex-direction: column; gap: 6px; }
+      .part { width: 94px; font-size: .84rem; }
+      .part img { height: 60px; }
+      #run { width: 100%; min-height: 50px; }
+      .slot { font-size: .84rem; padding: 3px 10px; }
+      .chip { font-size: .76rem; padding: 0 6px; }
+    }
+    @media (max-height: 560px) { .mission .story { display: none; } .part img { height: 44px; } }
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-label="기계 3D 장면. 끌어서 돌려 보고, 휠이나 두 손가락으로 크게 볼 수 있어요."></canvas>
+  <div id="marks"></div>
+  <div id="top">
+    <header class="bar">
+      <a href="/game507/index.html">← 게임으로</a>
+      <h1>3D 샘플</h1>
+      <nav id="tabs" aria-label="레벨 고르기"></nav>
+    </header>
+    <section class="mission" aria-live="polite">
+      <h2 id="title"></h2>
+      <p id="story" class="story"></p>
+      <p id="goal"></p>
+    </section>
+  </div>
+  <div id="bottom">
+    <section id="play" class="panel" hidden>
+      <p id="msg" role="status"></p>
+      <div class="row">
+        <div id="tray" role="group" aria-label="부품 상자"></div>
+        <button id="run" type="button" class="btn btn-main">작동!</button>
+      </div>
+    </section>
+    <section id="result" class="panel" role="status" hidden>
+      <h3 id="resultTitle"></h3>
+      <p id="resultText"></p>
+      <div class="acts">
+        <button id="again" type="button" class="btn btn-main"></button>
+        <button id="next" type="button" class="btn btn-main">다음 샘플 →</button>
+      </div>
+    </section>
+  </div>
+  <div id="loading" role="status">3D 기계를 준비하는 중…</div>
+  <noscript>이 샘플은 자바스크립트를 켜야 실행돼요.</noscript>
+
+  <!-- 2D 게임의 판정 엔진·부품 정의·레벨 데이터를 그대로 쓴다 (그림은 쓰지 않는다) -->
+  <script src="/game507/js/engine.js"></script>
+  <script src="/game507/js/parts/gear.js"></script>
+  <script src="/game507/js/parts/belt.js"></script>
+  <script src="/game507/js/parts/pulley.js"></script>
+  <script src="/game507/js/parts/crank.js"></script>
+  <script src="/game507/js/parts/cam.js"></script>
+  <script src="/game507/js/parts/ratchet.js"></script>
+  <script src="/game507/js/parts/screw.js"></script>
+  <script src="/game507/js/parts/pump.js"></script>
+  <script src="/game507/js/parts/steam.js"></script>
+  <script src="/game507/js/parts/tool.js"></script>
+  <script src="/game507/js/sources.js"></script>
+  <script src="/game507/js/loads.js"></script>
+  <script src="/game507/js/loads2.js"></script>
+  <script src="/game507/js/loads3.js"></script>
+  <script src="/game507/js/levels.js"></script>
+  <script src="/game507/js/levels/band1.js"></script>
+  <script src="/game507/js/levels/band2.js"></script>
+  <script src="/game507/js/levels/band3.js"></script>
+  <script src="/game507/js/levels/band4.js"></script>
+  <script src="/game507/js/levels/band5.js"></script>
+  <script type="module" src="/src/game507/sample3d.ts"></script>
+</body>
+</html>
