@@ -1,0 +1,159 @@
+{
+ "no": 258,
+ "steps": [
+  {
+   "img": "steps/258/step-01.webp",
+   "text": "꼬치를 잘라요. 35 mm 1개, 30 mm 1개, 10 mm 9개예요. 자른 끝은 사포로 다듬어요. 둥근 고무줄은 32 cm 를 잘라 둘레가 25 cm 인 고리가 되게 작고 단단하게 묶어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/258/step-02.webp",
+   "text": "받침틀을 뒤판에 대요. 10 mm 꼬치 9개를 G2, I2, M2, O2, G9, O9, G15, K15, O15 구멍에 끝까지 꽂아요. 끝이 판보다 튀어나오면 사포로 갈아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침틀(넓은 판 + 축 기둥 둘, 한 몸)",
+     "n": 1,
+     "icon": "steps/258/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 9,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/258/step-03.webp",
+   "text": "30 mm 꼬치 1개를 위 기둥 속으로 K12 구멍에, 35 mm 꼬치 1개를 아래 기둥 속으로 K3 구멍에 뒤판 뒷면까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/258/step-04.webp",
+   "text": "큰 V홈 풀리의 뒤 반쪽을 위 기둥에 턱이 앞을 보게 끼우고, 앞 반쪽(테의 표시 홈 하나)을 턱에 맞춰 덮어요. 마개를 꼬치 끝에 눌러 끼워요. 표시 홈은 펜으로 칠해 두면 잘 보여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "큰 V홈 풀리 뒤 반쪽",
+     "n": 1,
+     "icon": "steps/258/part-big-back.webp"
+    },
+    {
+     "kind": "print",
+     "label": "큰 V홈 풀리 앞 반쪽(테에 표시 홈 하나)",
+     "n": 1,
+     "icon": "steps/258/part-big-front.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개",
+     "n": 1,
+     "icon": "steps/258/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/258/step-05.webp",
+   "text": "작은 V홈 풀리도 뒤 반쪽, 돌림 바퀴가 달린 앞 반쪽 차례로 아래 기둥에 끼우고 마개를 바퀴 속에 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "작은 V홈 풀리 뒤 반쪽",
+     "n": 1,
+     "icon": "steps/258/part-drive-back.webp"
+    },
+    {
+     "kind": "print",
+     "label": "작은 V홈 풀리 앞 반쪽(돌림 바퀴와 한 몸)",
+     "n": 1,
+     "icon": "steps/258/part-drive-front.webp"
+    },
+    {
+     "kind": "print",
+     "label": "마개",
+     "n": 1,
+     "icon": "steps/258/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/258/step-06.webp",
+   "text": "고무줄 고리를 큰 풀리의 V홈에 걸고, 아래로 늘려 작은 풀리의 테를 넘겨 V홈에 넣어요. 손가락을 줄 밑에 두지 않아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "둥근 고무줄",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/258/step-07.webp",
+   "text": "돌림 바퀴를 돌려요. 큰 풀리의 표시 홈이 위의 눈금에 다시 올 때까지 돌림 바퀴의 표시 홈이 아래 눈금을 몇 번 지나는지 세어요. 두 홈 견본에 고무줄 한 토막을 올려놓고 줄이 어디에 닿는지 옆에서 들여다봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "V홈 견본(테를 잘라 본 모양)",
+     "n": 1,
+     "icon": "steps/258/part-sample-v.webp"
+    },
+    {
+     "kind": "print",
+     "label": "평평한 홈 견본(작은 구멍 하나)",
+     "n": 1,
+     "icon": "steps/258/part-sample-flat.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/258/step-08.webp",
+   "text": "돌림 바퀴를 돌리면서 큰 풀리의 앞면에 손끝을 살짝 대어 조금씩 세게 막아요. 어느 만큼 막아야 줄이 헛돌기 시작하는지 손끝으로 느껴요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/258/step-09.webp",
+   "text": "고무줄과 마개를 빼고 큰 풀리를 평평한 바닥 홈 풀리(표시 홈 둘)로 바꿔 끼워요. 같은 고무줄을 걸고 똑같이 막아 보고 V홈과 견줘요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "평평한 바닥 홈 풀리 뒤 반쪽(견줌용)",
+     "n": 1,
+     "icon": "steps/258/part-flat-back.webp"
+    },
+    {
+     "kind": "print",
+     "label": "평평한 바닥 홈 풀리 앞 반쪽(견줌용, 표시 홈 둘)",
+     "n": 1,
+     "icon": "steps/258/part-flat-front.webp"
+    }
+   ]
+  }
+ ]
+}
