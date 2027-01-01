@@ -322,7 +322,7 @@
 ;
 /* ── js/settings.js ── */
 /* 기계공방 507 — 공용 설정과 작은 이벤트 통로. 2D 게임과 3D 샘플이 같은 파일을 쓴다.
- * 설정: localStorage 'g507.settings' = { quality:'auto'|'low'|'high', muted, music, sfx, volume(0~100), lang:'ko'|'en' }
+ * 설정: localStorage 'g507.settings' = { quality:'auto'|'low'|'high', muted, music, sfx, volume(0~100), lang:'ko'|'en', labels(빠르기·힘 이름표 보이기) }
  *   G507.settings.get() / set({ ... })   바뀌면 window 에 'g507-settings' 이벤트가 난다.
  *   3D 뷰어 iframe 은 같은 저장값을 직접 읽는다(src/game507/quality.ts).
  * 이벤트: G507.emit(이름, 자료) → G507.onEvent(fn) 으로 등록한 함수들이 (이름, 자료) 를 받는다.
@@ -331,14 +331,14 @@
 window.G507 = window.G507 || {};
 (function (G507) {
   'use strict';
-  var KEY = 'g507.settings', DEF = { quality: 'auto', muted: false, music: true, sfx: true, volume: 60, lang: 'ko' };
+  var KEY = 'g507.settings', DEF = { quality: 'auto', muted: false, music: true, sfx: true, volume: 60, lang: 'ko', labels: true };
   var hasDom = typeof document !== 'undefined';
 
   function clean(o) {
     o = o && typeof o === 'object' ? o : {};
     var v = typeof o.volume === 'number' && isFinite(o.volume) ? Math.max(0, Math.min(100, Math.round(o.volume))) : DEF.volume;
     function flag(k) { return typeof o[k] === 'boolean' ? o[k] : DEF[k]; }
-    return { quality: o.quality === 'low' || o.quality === 'high' ? o.quality : 'auto', muted: flag('muted'), music: flag('music'), sfx: flag('sfx'), volume: v, lang: o.lang === 'en' ? 'en' : 'ko' };
+    return { quality: o.quality === 'low' || o.quality === 'high' ? o.quality : 'auto', muted: flag('muted'), music: flag('music'), sfx: flag('sfx'), volume: v, lang: o.lang === 'en' ? 'en' : 'ko', labels: flag('labels') };
   }
   function load() {
     try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clean(null); }
@@ -347,6 +347,7 @@ window.G507 = window.G507 || {};
 
   function apply() {
     document.documentElement.setAttribute('data-g507-quality', now.quality);
+    document.documentElement.setAttribute('data-g507-labels', now.labels ? 'on' : 'off');
     window.dispatchEvent(new Event('g507-settings'));
   }
   G507.settings = {
@@ -615,6 +616,8 @@ window.G507 = window.G507 || {};
     "높음": "High",
     "소리": "Sound",
     "전체 소리": "All sounds",
+    "화면": "Display",
+    "빠르기·힘 이름표 보이기": "Show speed and force labels",
     "배경음악": "Background music",
     "효과음": "Sound effects",
     "음량": "Volume",
@@ -1266,6 +1269,12 @@ window.G507 = window.G507 || {};
       list[1].el.disabled = list[2].el.disabled = vol.disabled = v.muted;
     }
     paint();
+
+    // 화면 표시: 작동 중에 뜨는 '빠르기 · 힘' 이름표
+    var sh = h('fieldset', 'g507-set', d); h('legend', '', sh, T('화면'));
+    var ll = h('label', 'g507-switch', sh); h('span', '', ll, T('빠르기·힘 이름표 보이기')); var lc = h('input', '', ll); lc.type = 'checkbox'; lc.name = 'labels'; lc.setAttribute('role', 'switch');
+    lc.checked = settings.get().labels;
+    lc.addEventListener('change', function () { settings.set({ labels: lc.checked }); G507.emit('tap'); });
 
     var acts = h('div', 'g507-acts', d);
     button('g507-btn g507-btn-sub', acts, T('안내문 다시 보기'), function () { showNotice(null, true); });
@@ -2124,7 +2133,7 @@ window.G507 = window.G507 || {};
       var sim = V.sim, last = sim.ok ? n : sim.failAt;
       while (D.chip <= n + 1 && t > 0.3 * D.chip) {
         var k = D.chip++, o = V.st[k];
-        if (k <= last && k <= n && sim.signals[k]) {
+        if (k <= last && k <= n && sim.signals[k] && (!G507.settings || G507.settings.get().labels)) { // 설정에서 끄면 부품 이름을 그대로 둔다
           V.names[k].textContent = chipText(sim.signals[k]); V.names[k].setAttribute('class', 'eng-chip eng-chip-on');
           var ms = sim.signals[k], marked = ROTARY[ms.kind] || ms.kind === 'lin' || ms.kind === 'recip', len = fitText(V.names[k], o.w - (marked ? 30 : 10));
           if (marked) { V.names[k].setAttribute('x', o.pos.x + o.w / 2 + 11); chipMark(V.names[k].parentNode, o.pos.x + o.w / 2 - len / 2 - 3, tableY(o) - 6, ms); }

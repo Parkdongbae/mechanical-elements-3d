@@ -151,6 +151,8 @@
     "높음": "High",
     "소리": "Sound",
     "전체 소리": "All sounds",
+    "화면": "Display",
+    "빠르기·힘 이름표 보이기": "Show speed and force labels",
     "배경음악": "Background music",
     "효과음": "Sound effects",
     "음량": "Volume",

@@ -75,3 +75,6 @@ html[lang="en"] .topbar .brand-long { display: none; }
   html[lang="en"] .topbar .g507-tools { gap: 3px; }
   html[lang="en"] .topbar .g507-tool { min-width: 36px; padding: 0 5px; }
 }
+
+/* 설정 '빠르기·힘 이름표 보이기' 를 끄면: 3D 의 이름표를 감춘다(2D 는 엔진이 수치 대신 부품 이름을 그대로 둔다) */
+[data-g507-labels="off"] #marks .chip { display: none !important; }

@@ -116,6 +116,12 @@ window.G507 = window.G507 || {};
     }
     paint();
 
+    // 화면 표시: 작동 중에 뜨는 '빠르기 · 힘' 이름표
+    var sh = h('fieldset', 'g507-set', d); h('legend', '', sh, T('화면'));
+    var ll = h('label', 'g507-switch', sh); h('span', '', ll, T('빠르기·힘 이름표 보이기')); var lc = h('input', '', ll); lc.type = 'checkbox'; lc.name = 'labels'; lc.setAttribute('role', 'switch');
+    lc.checked = settings.get().labels;
+    lc.addEventListener('change', function () { settings.set({ labels: lc.checked }); G507.emit('tap'); });
+
     var acts = h('div', 'g507-acts', d);
     button('g507-btn g507-btn-sub', acts, T('안내문 다시 보기'), function () { showNotice(null, true); });
     button('g507-btn g507-btn-main', acts, T('닫기'), close);
