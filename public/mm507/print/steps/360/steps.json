@@ -1,0 +1,159 @@
+{
+ "no": 360,
+ "steps": [
+  {
+   "img": "steps/360/step-01.webp",
+   "text": "꼬치를 35 mm 13개, 30 mm 1개로 잘라 끝을 사포로 다듬어요. 플라이휠 원판의 홈, 드럼 앞면의 홈을 사인펜으로 칠해 눈금을 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/360/step-02.webp",
+   "text": "35 mm 꼬치 1개를 I7 구멍에 끝까지 꽂고 플라이휠을 원판이 뒤로 가게 끼워요. 축 통에 드럼을 핀이 앞으로 가게 헐겁게 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "플라이휠(원판과 축 통이 한 몸)",
+     "n": 1,
+     "icon": "steps/360/part-flywheel.webp"
+    },
+    {
+     "kind": "print",
+     "label": "드럼(폴 핀과 한 몸)",
+     "n": 1,
+     "icon": "steps/360/part-drum.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/360/step-03.webp",
+   "text": "끈 25 cm 두 가닥을 드럼의 두 틈에 하나씩 끼우고 드럼 앞면 쪽에 매듭을 지어 걸어요. 주 끈은 뒤쪽 홈에 시계 쪽으로 반 바퀴 감아 오른쪽 위로, 되감기 끈은 앞쪽 홈에 반시계 쪽으로 반 바퀴 감아 오른쪽 아래로 빼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 25 cm",
+     "n": 2,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/360/step-04.webp",
+   "text": "축 통 끝의 육각에 래칫 바퀴를 곧은 면이 그림처럼 가게 눌러 끼워요. 빨간 폴을 드럼 핀에 끼우고 코가 이에 얹히게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "래칫 바퀴",
+     "n": 1,
+     "icon": "steps/360/part-ratchet.webp"
+    },
+    {
+     "kind": "print",
+     "label": "폴(걸쇠)",
+     "n": 1,
+     "icon": "steps/360/part-pawl.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/360/step-05.webp",
+   "text": "살창 덮개를 앞에서 씌워요. 끈 두 가닥은 덮개 벽의 틈으로 빼요. 35 mm 꼬치 12개를 E10, D10, E11, N10, O10, N11, D4, E4, D3, O3, P3, O2 구멍에 덮개 발을 지나 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 덮개(발 넷과 한 몸)",
+     "n": 1,
+     "icon": "steps/360/part-lid.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 12,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/360/step-06.webp",
+   "text": "30 mm 꼬치 1개를 F14 구멍에 꽂고 받침 통, 흔들 빔(돌기가 뒤로), 빔 마개 순서로 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "받침 통(빔 뒤)",
+     "n": 1,
+     "icon": "steps/360/part-boss.webp"
+    },
+    {
+     "kind": "print",
+     "label": "흔들 빔(활 머리 둘)",
+     "n": 1,
+     "icon": "steps/360/part-beam.webp"
+    },
+    {
+     "kind": "print",
+     "label": "빔 마개",
+     "n": 1,
+     "icon": "steps/360/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/360/step-07.webp",
+   "text": "주 끈을 빔 오른쪽 활 머리 홈을 따라 올려 머리의 작은 구멍에 묶어요. 되감기 끈 끝에는 추를 꿰어 매듭지어요. 빔을 왼쪽 끝이 올라간 자세로 두면 추가 바닥판에 살짝 앉게 길이를 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "되감기 추",
+     "n": 1,
+     "icon": "steps/360/part-weight.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/360/step-08.webp",
+   "text": "남은 끈을 빔 왼쪽 활 머리의 구멍에 묶고 홈을 따라 내려 구슬을 꿰어 매듭지어요. 구슬을 바닥판까지 당겼을 때 추가 가장 높이 올라가면 길이가 맞아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 30 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "print",
+     "label": "손잡이 구슬",
+     "n": 1,
+     "icon": "steps/360/part-ball.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/360/step-09.webp",
+   "text": "구슬을 잡고 바닥판까지 천천히 당겼다가 살며시 놓기를 되풀이해요. 빔, 드럼 눈금, 플라이휠 눈금이 어느 쪽으로 움직이는지 견주어 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
