@@ -1,0 +1,122 @@
+{
+ "no": 383,
+ "steps": [
+  {
+   "img": "steps/383/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 20 mm 3개, 10 mm 16개로 잘라 끝을 사포로 다듬어요. 멈춤 고리(2 mm) 3개를 뽑고, 끈 65 cm 를 준비해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/383/step-02.webp",
+   "text": "A 자 틀을 뒤판에 대고 10 mm 꼬치 16개를 J15, L15, J13, L13, I13, M13, H8, N8, G3, O3, G1, O1, H1, N1, J1, L1 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "A 자 틀(축 받침 기둥 셋이 한 몸)",
+     "n": 1,
+     "icon": "steps/383/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 16,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/383/step-03.webp",
+   "text": "20 mm 꼬치 3개를 틀의 세 기둥 구멍에 뒤판에 닿을 때까지 곧게 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 3,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/383/step-04.webp",
+   "text": "원통을 가운데 꼬치에 끼워요(원뿔 홈이 뒤쪽). 고리 1개를 앞의 둥근 홈에 넣되 원통이 잘 돌게 살짝 틈을 둬요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "가운데 원통(갈퀴와 턱이 한 몸)",
+     "n": 1,
+     "icon": "steps/383/part-cylinder.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/383/step-05.webp",
+   "text": "끈의 한 끝에 큰 매듭을 지어요. 롤러 몸 뒤 턱의 좁은 틈에 끈을 끼워 매듭은 턱 뒤에 걸리고 끈은 홈 쪽으로 나오게 해요. 다른 끝도 둘째 롤러 몸에 똑같이 해요. 두 매듭 사이는 54 cm 예요. 매듭이 빠지지 않는지 당겨 본 뒤 돌림 바퀴를 육각 심에 눌러 끼워요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/383/step-06.webp",
+   "text": "바퀴 쪽에서 보며, 위 롤러가 될 것의 홈에 끈을 시계 방향으로 둘러 한 겹씩 겹쳐 감아요(두 바퀴 반쯤). 아래 롤러가 될 것에는 감지 않고 틈에서 나온 끈을 그대로 둬요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/383/step-07.webp",
+   "text": "위 롤러를 위 꼬치에 끼우고, 끈을 롤러의 오른쪽 아래에서 빼 원통의 왼쪽을 감아 아래 롤러의 오른쪽 위로 보낸 뒤 아래 롤러를 아래 꼬치에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "롤러 몸(뒤 턱, 감는 심, 육각 심)",
+     "n": 2,
+     "icon": "steps/383/part-roller.webp"
+    },
+    {
+     "kind": "print",
+     "label": "돌림 바퀴(끈 겹이 보이는 창)",
+     "n": 2,
+     "icon": "steps/383/part-wheel.webp"
+    },
+    {
+     "kind": "buy",
+     "label": "끈 65 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/383/step-08.webp",
+   "text": "두 롤러 앞에 고리를 하나씩 밀어 넣어요. 돌릴 때 조금 뻑뻑할 만큼만 눌러 끈이 늘 팽팽하게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/383/step-09.webp",
+   "text": "아래 바퀴의 둘레를 잡고 시계 방향으로 천천히 돌려요. 되감을 때는 위 바퀴를 시계 반대 방향으로 돌려요. 끈이 다 풀리면 더 돌리지 않아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
