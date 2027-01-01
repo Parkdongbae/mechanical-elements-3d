@@ -1,0 +1,4 @@
+// npm run check -- "설계도.json" : 제미나이가 쓴 설계도 하나를 점검
+import path from 'path';const files=process.argv.slice(2).map(f=>path.resolve(process.env.INIT_CWD||process.cwd(),f));
+const {json}=await import('./root.mjs');const {build,check,hidden,missing507,fitFigures}=await import('../dist/core.mjs');
+for(const f of files){try{const J=json(f),M=build(J),c=check(M,72);console.log('==',J.title);c.hits.forEach(h=>console.log(h.fig?'그림 걸림':'부딪침',h.a,'↔',h.b,h.at.slice(0,5).join('° ')+'°'));[...c.out,...c.low,...missing507(J).map(x=>x.text),...hidden(M).map(h=>`가려짐 ${h.name} ${Math.round(h.frac*100)}%`),...M.warn.map(w=>'안내 '+w)].forEach(x=>console.log(x));if(c.hits.some(h=>h.fig))console.log('자동 맞추기:',JSON.stringify(fitFigures(J).log));if(!c.hits.length&&!c.out.length&&!c.low.length)console.log('겹침 없음')}catch(e){console.log(f,'오류:',e.message)}}

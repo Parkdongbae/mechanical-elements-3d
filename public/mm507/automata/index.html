@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오토마타 만들기</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#e6ecf2;--panel:#fff;--sunk:#f1f4f8;--line:rgba(20,35,60,.12);--text:#16202e;--dim:#5a6779;--accent:#2563eb;--soft:rgba(37,99,235,.1);--warn:#c2410c;--r:18px;--rm:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 'Pretendard Variable',Pretendard,-apple-system,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 56px}
+header a.back{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700}
+h1{font-size:28px;margin:16px 0 4px;letter-spacing:-.02em}
+.lead{color:var(--dim);margin:0 0 20px}
+h2{font-size:20px;margin:30px 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 12px;box-shadow:0 1px 3px rgba(20,35,60,.06)}
+.card h3{margin:0 0 6px;font-size:18px}
+.no{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 9px;margin-right:8px;font-variant-numeric:tabular-nums}
+.card p{margin:4px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:15px}
+.btn.alt{background:var(--soft);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.say{background:var(--sunk);border-radius:var(--rm);padding:10px 14px;margin:8px 0;font-weight:700}
+.note{background:#fff6e0;border-radius:var(--rm);padding:12px 16px}
+.note b{color:var(--warn)}
+ul{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+small{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="back" href="/">← 처음으로</a></header>
+<h1>오토마타 만들기</h1>
+<p class="lead">507 기계 운동에서 마음에 드는 움직임 두 가지를 골라, 나만의 이야기가 있는 오토마타를 만들어요. 캠과 기어만 쓰지 않아도 돼요.</p>
+
+<div class="card">
+<h3><span class="no">1</span>움직임 고르기</h3>
+<p>507 기계 운동을 둘러보고, 재미있게 움직이는 번호를 두 개 골라요. 그대로 베끼지 않고 <b>움직임만</b> 빌려요.</p>
+<div class="row"><a class="btn alt" href="/#/mm">507 기계 운동 보기</a></div>
+</div>
+
+<div class="card">
+<h3><span class="no">2</span>제미나이에게 설계도 부탁하기</h3>
+<p>아래 파일을 받아서 제미나이(Gemini) 새 대화에 첨부하고, 이렇게 말해요.</p>
+<p class="say">507의 45번과 144번을 조합해서 혀가 긴 카멜레온을 만들어 줘</p>
+<p>제미나이가 설계도를 써 주면, 설계도 상자 <b>오른쪽 위의 복사 단추</b>를 눌러요. 글자를 끌어서 복사하면 안 돼요.</p>
+<div class="row"><a class="btn" href="gemini.md" download="제미나이에 첨부할 파일.md">제미나이에 첨부할 파일 받기</a></div>
+</div>
+
+<div class="card">
+<h3><span class="no">3</span>오토마타 공방에서 움직여 보기</h3>
+<p>공방에 설계도를 붙여넣고 <b>만들어 보기</b>를 눌러요. 3D로 움직이고, 부품이 서로 부딪치는지 점검해 줘요.</p>
+<ul>
+<li>그림만 걸리면 <b>그림 자동으로 맞추기</b>를 눌러요.</li>
+<li>그래도 안 되면 <b>제미나이에게 보낼 글 복사</b>를 눌러 제미나이에게 다시 물어봐요.</li>
+</ul>
+<div class="row"><a class="btn" href="workshop.html">오토마타 공방 열기</a></div>
+</div>
+
+<div class="card">
+<h3><span class="no">4</span>파일 받아서 만들기</h3>
+<p>공방의 <b>부품과 파일</b>에서 모든 파일을 받아요. STL은 3D 프린터로, DXF는 레이저 커터나 Onshape에서 써요. <b>조립</b>에 만드는 순서가 나와요.</p>
+</div>
+
+<div class="note">
+<b>꼭 알아 두기</b>
+<ul>
+<li>공방은 부품이 <b>겹치는지만</b> 계산해요. 힘, 마찰, 출력 오차는 계산하지 않았어요.</li>
+<li>그래서 손잡이 쪽 바퀴부터 먼저 만들어 돌려 보고, 잘 돌면 나머지를 만들어요.</li>
+<li>레이저 커터, 톱, 글루건은 선생님과 함께 써요.</li>
+</ul>
+</div>
+
+<h2>예시: 물고기 낚아채는 고양이</h2>
+<div class="card">
+<p>손잡이 한 바퀴에 접시가 한 칸 돌고, 고양이 팔이 천천히 갔다가 휙 돌아와요. 507의 68번과 100번을 빌렸어요.</p>
+<p><small>공방의 "예시 불러오기"에서도 다른 예시 다섯 가지를 볼 수 있어요.</small></p>
+<div class="row"><a class="btn alt" href="https://claude.ai/artifact/RRHSUy4dHi75NFNhnpauBA" target="_blank" rel="noopener">고양이 오토마타 3D 보기</a></div>
+</div>
+</div>
+</body>
+</html>
