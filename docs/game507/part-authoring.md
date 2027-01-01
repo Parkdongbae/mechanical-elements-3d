@@ -199,11 +199,24 @@ G.registerPart({
   story: '…', goal: '…',
   source: 'motor',                                   // sourceTraits: ['bent'] → 꺾인 축, sourceSignal: { speed: 4 } → 값 바꾸기(선택)
   chain: [{ slot: 'a' }, { part: 'flywheel' }, { slot: 'b' }],   // 칸 1~5개
-  load: 'saw', need: { forceMin: 3 },                // 부하 기본 need 에 항목별로 덮어쓴다. 없애려면 null: { dir: null }
+  load: 'saw', look: 'board',                          // (선택) 부하의 그림 변형. 아래 설명
+  need: { forceMin: 3 },                // 부하 기본 need 에 항목별로 덮어쓴다. 없애려면 null: { dir: null }
   tray: ['gear_reduce', 'crank_slider', 'gear_increase'],         // 같은 부품이 2번 필요하면 2번 적는다
   solution: { a: 'gear_reduce', b: 'crank_slider' },
   hint: '…', explain: '…', movementNo: 92, baseScore: 200 }
 ```
+
+**부하 그림 변형 `look`**: 같은 부하를 여러 이야기에 쓸 때 레벨에 `look` 을 적으면 부하의 `draw` 가 `cell.level.look` 을 읽어 장식만 바꿔 그린다(움직임·포트·목표 화살표·판정은 같다). 아이콘처럼 `level` 이 `null` 이면 기본 그림이다. 부하 정의의 `looks: { 이름: '표시 이름' }` 은 작업대 이름표와 실패 메시지에 쓰는 이름을 바꾼다. 이야기와 그림이 어긋나지 않게 새 레벨을 만들 때 확인한다.
+
+| 부하 | 쓸 수 있는 `look` |
+|---|---|
+| `turntable` (세로축) | `carousel`(기본 그림) · `pottery` 도자기 진열대 · `cake` · `choco` 초콜릿 틀 · `paint` 곰 인형 색칠 · `dolls` 인형 색칠 |
+| `fan` | `desk` 선풍기(기본 그림) · `vent` 벽 환풍기 |
+| `crane_hook` | `piano` · `stone` |
+| `stamp_hammer` | `mortar` 곡식 방아 · `tteok` 떡방아 · `forge` 모루 · `wheel` 기차 바퀴 단조 |
+| `saw` / `drill` | `board` 얇은 나무판 / `steel` 쇠판 |
+| `press_plate` / `punch` | `can` 깡통 / `leather` 가죽 허리띠 |
+| `water_tank` / `elevator` | `roof` 옥상 / `mine` 광산 · `cargo` 화물 |
 
 검사: `node scripts/game507/check-levels.mjs` (`-v` 모든 실패 이유와 부품 번호, `--level=42` 하나만). 대표 정답이 아닌 조합이 통과하면 그것도 정답이다 — 의도와 다르면 `need` 를 조이거나 `tray` 를 바꾼다.
 

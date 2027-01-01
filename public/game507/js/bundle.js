@@ -418,6 +418,8 @@ window.G507 = window.G507 || {};
     return null;
   }
 
+  // 부하의 이름: 레벨의 look(그림 변형)에 맞는 이름이 있으면 그것을 쓴다
+  function loadName(level) { var L = G507.loads[level.load]; return (L.looks && L.looks[level.look]) || L.name; }
   function partAt(level, assignment, i) { var c = level.chain[i]; return c.part || (assignment && assignment[c.slot]) || null; }
   function simulate(level, assignment) {
     var src = G507.sources[level.source], load = G507.loads[level.load], signals = [], i, n = level.chain.length, s, r;
@@ -439,7 +441,7 @@ window.G507 = window.G507 || {};
       s = sig(r); signals.push(s);
     }
     var need = needOf(level);
-    r = checkNeed(s, need, load.name, level.load);
+    r = checkNeed(s, need, loadName(level), level.load);
     if (!r && load.check) { var q = load.check(s, need); if (q && !q.ok) r = q; }
     if (r) { var f = bad(n, r); f.mismatch = (arr(need.kind).length && arr(need.kind).indexOf(s.kind) < 0) || !!(need.axis && need.axis !== s.axis); return f; }
     return { ok: true, signals: signals, failAt: -1, fail: '', show: '' };
@@ -1026,7 +1028,7 @@ window.G507 = window.G507 || {};
       st.forEach(function (o, k) {
         if (k > n || !o.def) { names.push(null); return; }
         var fixed = k > 0 && level.chain[k - 1].part;
-        names.push(label(chips, o.pos.x + o.w / 2, tableY(o), k === 0 ? src.name : fixed ? '🔒 ' + o.def.name : o.def.name, { 'class': 'eng-chip' }));
+        names.push(label(chips, o.pos.x + o.w / 2, tableY(o), k === 0 ? src.name : fixed ? '🔒 ' + o.def.name : k > n ? loadName(level) : o.def.name, { 'class': 'eng-chip' }));
         fitText(names[k], o.w - 10);
       });
       V = { L: L, st: st, links: links, sim: sim, disp: disp, names: names, assign: a, rest: makeDrive(level, a, disp, n).step(0) };
@@ -2437,6 +2439,7 @@ window.G507 = window.G507 || {};
 (function (G) {
   'use strict';
   var K = G.kit, C = K.C, PI = Math.PI, TAU = PI * 2;
+  function lookOf(c) { return (c.level && c.level.look) || ''; } // 레벨의 그림 변형 이름
   function add(d) { G.registerLoad(d); }
   // 목표 방향 화살표(need.dir 이 있을 때만)
   function goal(c, x, y, r, flat) {
@@ -2444,10 +2447,16 @@ window.G507 = window.G507 || {};
     if (flat) K.flatArrow(c.g, x, y, r, d, C.green, true); else K.rotArrow(c.g, x, y, r, d > 0 ? -62 : -118, 52 * d, C.green, true);
   }
 
-  add({ id: 'fan', name: '환풍기', need: { kind: 'rot', axis: 'h', dir: 1, speedMin: 4 }, ports: { in: { x: 176, y: 138 } },
+  add({ id: 'fan', name: '환풍기', looks: { desk: '선풍기', vent: '환풍기' }, need: { kind: 'rot', axis: 'h', dir: 1, speedMin: 4 }, ports: { in: { x: 176, y: 138 } },
     draw: function (c) {
       var g = c.g, i, b, wind = [];
-      K.path(g, 'M166 138L148 292H204L186 138Z', C.steel); K.rect(g, 128, 284, 96, 14, C.steelD, 4);
+      if (lookOf(c) === 'vent') { // 벽에 뚫어 단 환풍기
+        K.rect(g, 52, 10, 250, 290, '#f3e6cf', 0, { 'stroke-width': 2 });
+        var tile = ''; for (i = 0; i < 6; i++) tile += 'M52 ' + (52 + i * 44) + 'H302'; for (i = 1; i < 5; i++) tile += 'M' + (52 + i * 50) + ' 10V300';
+        K.path(g, tile, 'none', { stroke: '#d9c7a6', 'stroke-width': 1.5 });
+        K.rect(g, 62, 24, 228, 228, C.steel, 20, { 'stroke-width': 5 });
+        [[78, 40], [274, 40], [78, 236], [274, 236]].forEach(function (q) { K.circle(g, q[0], q[1], 6, C.steelD, { 'stroke-width': 2 }); });
+      } else { K.path(g, 'M166 138L148 292H204L186 138Z', C.steel); K.rect(g, 128, 284, 96, 14, C.steelD, 4); }
       K.circle(g, 176, 138, 112, '#e3f1f4', { 'stroke-width': 5 });
       b = K.group(g); for (i = 0; i < 4; i++) K.path(b, 'M0 0C24 -36 50 -74 18 -102C-10 -104 -22 -74 0 0Z', C.teal, { transform: 'rotate(' + i * 90 + ')' });
       K.circle(g, 176, 138, 82, 'none', { 'stroke-width': 1.5, opacity: 0.5 }); K.circle(b, 0, 0, 17, C.tealD);
@@ -2490,7 +2499,7 @@ window.G507 = window.G507 || {};
       return { update: function (t, a, o, s) { var up = lift(s), y = 226 - up + 56; drops.forEach(function (n, i) { var u = K.mod(t * 1.4 + i / 3, 1); K.set(n, { cx: 236 + i * 10, cy: y + u * (270 - y), opacity: s.mode === 'run' && up > 30 ? 1 - u : 0 }); }); } };
     } });
 
-  add({ id: 'crane_hook', name: '크레인', need: { kind: 'lin', dir: 1, forceMin: 4 }, travel: 110, ports: liftPort,
+  add({ id: 'crane_hook', name: '크레인', looks: { piano: '크레인', stone: '크레인' }, need: { kind: 'lin', dir: 1, forceMin: 4 }, travel: 110, ports: liftPort,
     draw: function (c) {
       var g = c.g, i, d = '', w = c.need.forceMin || 1;
       for (i = 0; i < 9; i++) d += 'M' + (84 + (i % 2) * 24) + ' ' + (52 + i * 27) + 'L' + (84 + ((i + 1) % 2) * 24) + ' ' + (79 + i * 27);
@@ -2498,7 +2507,21 @@ window.G507 = window.G507 || {};
       K.path(g, 'M20 12H316V30H20Z', C.brass); d = 'M20 30'; for (i = 0; i < 15; i++) d += 'L' + (30 + i * 20) + ' ' + (i % 2 ? 30 : 12); K.path(g, d, 'none', { 'stroke-width': 2 });
       K.rect(g, 66, 290, 62, 10, C.steelD, 2);
       var b = K.group(g), box = 54; K.path(b, 'M0 0V8M-5 8h10v6c0 12 -16 10 -14 0', 'none', { stroke: C.ink, 'stroke-width': 5 }); K.path(b, 'M0 20L-' + box / 2 + ' 42M0 20L' + box / 2 + ' 42', 'none', { 'stroke-width': 3 });
-      K.rect(b, -38, 42, 76, 52, C.wood, 3); K.path(b, 'M-38 54H38M-38 82H38M-22 42V94M22 42V94', 'none', { 'stroke-width': 2, stroke: C.woodD }); K.rect(b, -24, 56, 48, 24, C.paper, 4, { 'stroke-width': 2 }); K.label(b, 0, 74, '힘 ' + Math.round(w * 10) / 10, { 'font-size': 16 }).setAttribute('style', 'font-size:16px');
+      var look = lookOf(c), ty = 56;
+      if (look === 'piano') { // 업라이트 피아노
+        ty = 46;
+        K.rect(b, -40, 42, 80, 48, '#3d2b2b', 5); K.rect(b, -42, 40, 84, 7, '#5a3f38', 2);
+        K.rect(b, -43, 72, 86, 14, '#fff', 2, { 'stroke-width': 2 });
+        var keys = ''; for (i = 1; i < 12; i++) keys += 'M' + (-43 + i * 7.17).toFixed(1) + ' 73V85'; K.path(b, keys, 'none', { 'stroke-width': 1 });
+        [-34, -27, -13, -6, 1, 15, 22, 35].forEach(function (x) { K.rect(b, x - 2, 72, 4, 8, C.ink, 0, { stroke: 'none' }); });
+        K.path(b, 'M-35 90V96M35 90V96', 'none', { 'stroke-width': 7 });
+      } else if (look === 'stone') { // 커다란 돌덩이
+        ty = 60;
+        K.path(b, 'M-36 45L-8 40L24 43L40 54L43 80L32 95L-6 93L-32 96L-43 78L-42 58Z', C.stone);
+        K.path(b, 'M-36 45L-24 55L-42 58M24 43L28 55L40 54M32 95L26 84L43 80M-32 96L-26 85', 'none', { stroke: C.stoneD, 'stroke-width': 2.5 });
+        [[-30, 70], [30, 68], [-12, 88], [14, 49]].forEach(function (q) { K.circle(b, q[0], q[1], 2.5, C.stoneD, { stroke: 'none' }); });
+      } else { K.rect(b, -38, 42, 76, 52, C.wood, 3); K.path(b, 'M-38 54H38M-38 82H38M-22 42V94M22 42V94', 'none', { 'stroke-width': 2, stroke: C.woodD }); }
+      K.rect(b, -24, ty, 48, 24, C.paper, 4, { 'stroke-width': 2 }); K.label(b, 0, ty + 18, '힘 ' + Math.round(w * 10) / 10, { 'font-size': 16 }).setAttribute('style', 'font-size:16px');
       var lift = ropeLift(c, { top: 46, x: 246, load: b, y0: 204, travel: 110 });
       if (c.need.dir) K.arrow(g, 308, 250, 308, 190, C.green, true);
       return { update: function (t, a, o, s) { lift(s); } };
@@ -2521,15 +2544,36 @@ window.G507 = window.G507 || {};
       } };
     } });
 
-  add({ id: 'stamp_hammer', name: '도장 망치', need: { kind: 'recip', speedMax: 4 }, ports: { in: { x: 74, y: 150 } },
+  add({ id: 'stamp_hammer', name: '도장 망치', looks: { mortar: '방아', tteok: '떡방아', forge: '증기 해머', wheel: '증기 해머' }, need: { kind: 'recip', speedMax: 4 }, ports: { in: { x: 74, y: 150 } },
     draw: function (c) {
-      var g = c.g, PX = 74, PY = 62, HX = 184, i; // 홈이 파인 ㄱ자 지레: 막대가 오른쪽으로 밀면 망치가 올라간다
+      var g = c.g, PX = 74, PY = 62, HX = 184, i, look = lookOf(c), pound = look === 'mortar' || look === 'tteok', smith = look === 'forge' || look === 'wheel'; // 홈이 파인 ㄱ자 지레: 막대가 오른쪽으로 밀면 망치가 올라간다
       K.path(g, 'M60 300V44H88V300Z', C.wood); K.rect(g, 52, 20, 250, 22, C.wood, 4); K.rect(g, 262, 40, 20, 260, C.wood); K.rect(g, HX - 24, 96, 48, 14, C.woodD, 2); K.path(g, 'M88 103H' + (HX - 24) + 'M' + (HX + 24) + ' 103H262', 'none', { 'stroke-width': 9, stroke: C.woodD });
-      K.rect(g, 110, 262, 226, 14, C.steelD, 7); K.rect(g, HX - 30, 274, 60, 26, C.steel);
-      var plates = [0, 1, 2, 3].map(function () { var q = K.group(g); K.rect(q, -25, 244, 50, 18, C.steel, 3); var st = K.path(q, 'M0 -9l2.6 5.8 6.3 .7-4.7 4.2 1.3 6.2L0 3.8l-5.5 3.1 1.3-6.2-4.7-4.2 6.3-.7Z', C.red, { 'stroke-width': 1, transform: 'translate(0 254)' }); return { g: q, st: st }; });
-      var ram = K.group(g); K.rect(ram, HX - 7, 40, 14, 130, C.steel, 2); K.rect(ram, HX - 32, 166, 64, 52, C.red, 6); K.rect(ram, HX - 22, 218, 44, 14, C.steelD, 3); K.label(ram, HX, 200, '쿵!').setAttribute('fill', '#fff');
+      if (!pound && !smith) { K.rect(g, 110, 262, 226, 14, C.steelD, 7); K.rect(g, HX - 30, 274, 60, 26, C.steel); }
+      var plates = (pound || smith ? [] : [0, 1, 2, 3]).map(function () { var q = K.group(g); K.rect(q, -25, 244, 50, 18, C.steel, 3); var st = K.path(q, 'M0 -9l2.6 5.8 6.3 .7-4.7 4.2 1.3 6.2L0 3.8l-5.5 3.1 1.3-6.2-4.7-4.2 6.3-.7Z', C.red, { 'stroke-width': 1, transform: 'translate(0 254)' }); return { g: q, st: st }; });
+      var ram = K.group(g); K.rect(ram, HX - 7, 40, 14, 130, C.steel, 2);
+      if (pound) { // 나무 방앗공이
+        K.rect(ram, HX - 24, 166, 48, 40, C.wood, 7); K.rect(ram, HX - 18, 204, 36, 28, C.wood, 14); K.path(ram, 'M' + (HX - 24) + ' 178H' + (HX + 24), 'none', { stroke: C.woodD, 'stroke-width': 5 });
+      } else if (smith) { // 쇠망치 머리
+        K.rect(ram, HX - 38, 166, 76, 52, '#56636e', 6); K.rect(ram, HX - 26, 218, 52, 14, C.steelD, 3); K.path(ram, 'M' + (HX - 38) + ' 176H' + (HX + 38), 'none', { stroke: C.steel, 'stroke-width': 4 });
+      } else { K.rect(ram, HX - 32, 166, 64, 52, C.red, 6); K.rect(ram, HX - 22, 218, 44, 14, C.steelD, 3); }
+      K.label(ram, HX, 200, '쿵!').setAttribute('fill', '#fff');
       var lev = K.group(g); K.path(lev, 'M-9 -9H122V9H9V104H-9Z', C.brass); K.rect(lev, 84, -4, 34, 8, C.paper, 4, { 'stroke-width': 2 }); K.rect(lev, -4, 72, 8, 28, C.paper, 4, { 'stroke-width': 2 }); K.circle(lev, 0, 0, 8, C.paper);
       var p1 = K.circle(g, 0, 0, 6, C.steel, { 'stroke-width': 2 }), p2 = K.circle(ram, HX, PY, 6, C.steel, { 'stroke-width': 2 }), bang = K.group(g, HX, 242), bar = K.rod(g, { w: 11 }); K.path(bang, 'M-38 -4L-58 -14M-40 8H-62M38 -4L58 -14M40 8H62', 'none', { stroke: C.red, 'stroke-width': 5 });
+      var work = null, bits = null;
+      if (pound) { // 절구(공이가 속으로 들어가게 맨 앞에 그린다)
+        var grain = look === 'tteok' ? null : [0, 1, 2, 3, 4, 5, 6].map(function (k) { return K.ellipse(g, HX - 36 + k * 12, 236, 4, 5.5, '#e9b949', { 'stroke-width': 1.5 }); });
+        if (!grain) work = K.path(g, '', '#fffdf6');
+        bits = grain;
+        K.path(g, 'M' + (HX - 54) + ' 238Q' + (HX - 54) + ' 276 ' + (HX - 24) + ' 282L' + (HX - 34) + ' 298H' + (HX + 34) + 'L' + (HX + 24) + ' 282Q' + (HX + 54) + ' 276 ' + (HX + 54) + ' 238Z', look === 'tteok' ? C.stone : C.woodD);
+        K.path(g, 'M' + (HX - 53) + ' 250H' + (HX + 53), 'none', { 'stroke-width': 3 });
+      } else if (smith) { // 모루와 벌겋게 달군 쇠
+        K.path(g, 'M' + (HX - 56) + ' 256H' + (HX + 40) + 'Q' + (HX + 76) + ' 258 ' + (HX + 78) + ' 262Q' + (HX + 54) + ' 272 ' + (HX + 22) + ' 272L' + (HX + 30) + ' 298H' + (HX - 30) + 'L' + (HX - 22) + ' 272Q' + (HX - 46) + ' 270 ' + (HX - 56) + ' 256Z', C.steelD);
+        if (look === 'wheel') { // 눕혀 놓은 기차 바퀴
+          work = K.group(g); K.ellipse(work, 0, 0, 52, 10, '#ff9a2e'); K.ellipse(work, 0, 0, 36, 6, '#ffd24d', { 'stroke-width': 2 });
+          K.path(work, 'M-36 0H36M-18 -5L18 5M-18 5L18 -5', 'none', { stroke: '#e2604a', 'stroke-width': 3 }); K.ellipse(work, 0, 0, 9, 3, C.steelD, { 'stroke-width': 2 });
+        } else { work = K.group(g); K.rect(work, -46, -6, 92, 12, '#ff9a2e', 4); K.path(work, 'M-30 -1H30', 'none', { stroke: '#ffd24d', 'stroke-width': 4 }); K.path(g, 'M' + (HX + 46) + ' 250L' + (HX + 110) + ' 236', 'none', { 'stroke-width': 6 }); }
+        bits = K.particles(g, 12, '#ffb020', 3.2, function (u, i) { var k = i % 2 ? 1 : -1; return [HX + k * (44 + 50 * u), 250 - (20 + i * 3) * u + 60 * u * u]; }, 2.4);
+      }
       var hits = 0, hi = false, at = -9;
       return { update: function (t, a, o, s) {
         // 지레 팔의 홈: 막대가 x 만큼 밀면 망치 핀은 110·x/88 만큼 올라간다. 가장 낮은 자세(lo)에서 판에 닿는다
@@ -2538,36 +2582,45 @@ window.G507 = window.G507 || {};
         K.place(lev, PX, PY, -Math.atan(f)); K.place(ram, 0, 12 - lift); K.set(p2, { cy: PY - 12 - 110 * low }); K.set(p1, { cx: PX + s.in, cy: 150 }); bar(PX - 24 + s.in, 150, PX + s.in, 150);
         if (s.mode === 'run') { if (lift > 25) hi = true; if (hi && lift < 4) { hi = false; hits++; at = t; } }
         bang.setAttribute('opacity', t - at < 0.2 ? 1 : 0);
+        var q2 = t - at < 0.18 ? 1 : 0;
+        if (pound) { // 찧을 때 곡식이 튀고, 떡은 납작해진다
+          if (bits) bits.forEach(function (n, k) { n.setAttribute('cy', 236 - (q2 ? 10 + (k % 3) * 7 : (k % 2) * 3)); });
+          else { var w2 = q2 ? 50 : 42, h2 = q2 ? 6 : 14; work.setAttribute('d', 'M' + (HX - w2) + ' 238Q' + (HX - w2) + ' ' + (238 - h2) + ' ' + HX + ' ' + (238 - h2) + 'Q' + (HX + w2) + ' ' + (238 - h2) + ' ' + (HX + w2) + ' 238Z'); }
+        } else if (smith) { K.place(work, HX, 250); bits(t, s.mode === 'run' && hits > 0 && t - at < 0.25); }
         var sh = hits ? hits - 1 + K.ease((t - at - 0.12) / 0.4) : 0; first = Math.floor(sh) - 1;
         plates.forEach(function (q, i) { var k = first + i, X = HX + (sh - k) * 72; K.place(q.g, X, 0); q.g.setAttribute('opacity', K.clamp(Math.min(X - 116, 334 - X) / 22, 0, 1)); q.st.setAttribute('opacity', k < hits ? 1 : 0); });
       } };
     } });
 
-  add({ id: 'saw', name: '통나무 톱', need: { kind: 'recip', speedMax: 4, forceMin: 2 }, ports: { in: { x: 24, y: 150 } },
+  add({ id: 'saw', name: '통나무 톱', looks: { board: '실톱' }, need: { kind: 'recip', speedMax: 4, forceMin: 2 }, ports: { in: { x: 24, y: 150 } },
     draw: function (c) {
-      var g = c.g, i, LX = 192, R = 50, CUT = 46, d = 'M0 0';
-      var log = K.group(K.clip(g, 90, 40, 210, 252)); K.rect(log, LX - 8, 60, 16, 60, C.steel); K.path(log, 'M' + (LX - 64) + ' 62H' + (LX + 64) + 'L' + (LX + 48) + ' 40H' + (LX - 48) + 'Z', C.woodD); K.circle(log, LX, 0, R, C.woodD); K.circle(log, LX, 0, R - 8, '#eec48f', { 'stroke-width': 2 }); [30, 19, 9].forEach(function (q) { K.circle(log, LX, 0, q, 'none', { 'stroke-width': 1.5, stroke: C.wood }); });
+      var g = c.g, i, LX = 192, thin = lookOf(c) === 'board', R = thin ? 13 : 50, CUT = thin ? 22 : 46, d = 'M0 0';
+      var log = K.group(K.clip(g, 90, 40, 210, 252));
+      if (thin) { // 받침대 위에 올린 얇은 나무판
+        K.rect(log, LX - 8, 40, 16, 60, C.steel); K.rect(log, LX - 66, 13, 132, 12, C.woodD, 2); K.rect(log, LX - 56, 25, 12, 30, C.woodD, 2); K.rect(log, LX + 44, 25, 12, 30, C.woodD, 2);
+        K.rect(log, LX - 78, -13, 156, 26, '#eec48f', 2); K.path(log, 'M' + (LX - 66) + ' -4q30 -5 62 0t70 1M' + (LX - 60) + ' 5q40 4 74 0t50 0', 'none', { 'stroke-width': 1.5, stroke: C.wood });
+      } else { K.rect(log, LX - 8, 60, 16, 60, C.steel); K.path(log, 'M' + (LX - 64) + ' 62H' + (LX + 64) + 'L' + (LX + 48) + ' 40H' + (LX - 48) + 'Z', C.woodD); K.circle(log, LX, 0, R, C.woodD); K.circle(log, LX, 0, R - 8, '#eec48f', { 'stroke-width': 2 }); [30, 19, 9].forEach(function (q) { K.circle(log, LX, 0, q, 'none', { 'stroke-width': 1.5, stroke: C.wood }); }); }
       var kerf = K.path(g, '', '#5b3d22', { 'stroke-width': 1.5, 'fill-opacity': 0.45 }); K.rect(g, LX - 34, 286, 68, 14, C.wood, 3);
       K.rect(g, 34, 136, 34, 28, C.steelD, 4); K.rect(g, 45, 164, 12, 136, C.steel);
-      var saw = K.group(g); d = 'M82 146H302V157'; for (i = 0; i < 22; i++) d += 'l-5 8l-5 -8';
+      var saw = K.group(g); d = thin ? 'M82 146H302V151' : 'M82 146H302V157'; for (i = 0; i < (thin ? 44 : 22); i++) d += thin ? 'l-2.5 4l-2.5 -4' : 'l-5 8l-5 -8';
       [[13, C.ink], [8, C.teal]].forEach(function (q) { K.path(saw, 'M84 150V104Q192 72 300 104V150', 'none', { 'stroke-width': q[0], stroke: q[1] }); });
       K.path(saw, d + 'Z', C.steel, { 'stroke-width': 2 }); K.rect(saw, 10, 144, 78, 12, C.steel, 2);
       var dust = K.particles(g, 10, C.woodD, 3, function (u, i) { return [LX + (i % 2 ? 1 : -1) * (36 + 24 * u + i * 2), 162 + 120 * u * u]; });
       return { update: function (t, a, o, s) {
-        K.place(saw, s.in, 0); var cut = s.ok ? K.clamp((t - 0.5) * 7, 0, CUT) : 0, cy = 164 + R - cut, h = Math.sqrt(Math.max(0, R * R - Math.pow(cy - 164, 2)));
-        K.place(log, 0, cy); kerf.setAttribute('d', cut > 0 ? 'M' + (LX - h) + ' 164A' + R + ' ' + R + ' 0 0 1 ' + (LX + h) + ' 164Z' : ''); dust(t, cut > 0 && cut < CUT);
+        K.place(saw, s.in, 0); var cut = s.ok ? K.clamp((t - 0.5) * (thin ? 3.5 : 7), 0, CUT) : 0, cy = 164 + R - cut, h = Math.sqrt(Math.max(0, R * R - Math.pow(cy - 164, 2)));
+        K.place(log, 0, cy); kerf.setAttribute('d', cut <= 0 ? '' : thin ? 'M' + (LX - 78) + ' ' + (164 - cut) + 'h156v' + cut + 'h-156Z' : 'M' + (LX - h) + ' 164A' + R + ' ' + R + ' 0 0 1 ' + (LX + h) + ' 164Z'); dust(t, cut > 0 && cut < CUT);
       } };
     } });
 
-  add({ id: 'drill', name: '드릴 기계', need: { kind: 'rot', axis: 'v', dir: 1, speedMin: 1 },
+  add({ id: 'drill', name: '드릴 기계', looks: { steel: '드릴 기계' }, need: { kind: 'rot', axis: 'v', dir: 1, speedMin: 1 },
     ports: function (s, need) { return { in: (s ? s.axis : need.axis) === 'h' ? { x: 150, y: 46 } : { x: 150, y: 58 } }; },
     draw: function (c) {
-      var g = c.g, i, X = 150, h = c.inSig && c.inSig.axis === 'h', marks = [], hi = null, lo = null;
+      var g = c.g, i, X = 150, iron = lookOf(c) === 'steel', h = c.inSig && c.inSig.axis === 'h', marks = [], hi = null, lo = null;
       K.rect(g, 232, 30, 30, 262, C.steel, 3); K.rect(g, 110, 282, 190, 16, C.steelD, 4); K.rect(g, 82, 236, 160, 14, C.steelD, 4); K.path(g, 'M200 250L232 276V250Z', C.steel);
-      var chips = K.particles(g, 8, C.wood, 3.5, function (u, i) { var k = i % 2 ? 1 : -1; return [X + k * (12 + 40 * u), 190 - 50 * u + 90 * u * u]; }, 1.5);
+      var chips = K.particles(g, 8, iron ? '#eef3f6' : C.wood, 3.5, function (u, i) { var k = i % 2 ? 1 : -1; return [X + k * (12 + 40 * u), 190 - 50 * u + 90 * u * u]; }, 1.5);
       var spin = K.group(g); K.rect(spin, X - 8, 30, 16, 110, C.steel, 2); K.path(spin, 'M' + (X - 17) + ' 132H' + (X + 17) + 'L' + (X + 9) + ' 154H' + (X - 9) + 'Z', C.brass); K.path(spin, 'M' + (X - 6) + ' 154H' + (X + 6) + 'V196L' + X + ' 206L' + (X - 6) + ' 196Z', C.steelD, { 'stroke-width': 2 });
       var cl = K.clip(spin, X - 7, 154, 14, 48); for (i = 0; i < 6; i++) marks.push(K.path(cl, '', 'none', { 'stroke-width': 3.5 }));
-      var wood = K.group(g); K.rect(wood, X - 52, 196, 104, 40, C.wood, 3); K.path(wood, 'M' + (X - 44) + ' 210h30M' + (X + 12) + ' 222h32', 'none', { stroke: C.woodD, 'stroke-width': 2.5 }); var hole = K.rect(g, X - 6, 197, 12, 1, '#5b3d22', 0, { 'stroke-width': 1.5 });
+      var wood = K.group(g); K.rect(wood, X - 52, 196, 104, 40, iron ? '#8c9aa6' : C.wood, 3); K.path(wood, 'M' + (X - 44) + ' 210h30M' + (X + 12) + ' 222h32', 'none', { stroke: iron ? '#eef3f6' : C.woodD, 'stroke-width': 2.5 }); var hole = K.rect(g, X - 6, 197, 12, 1, iron ? '#34526c' : '#5b3d22', 0, { 'stroke-width': 1.5 });
       K.rect(g, X - 38, 76, 150, 34, C.red, 8); K.label(g, X + 32, 100, '드릴').setAttribute('style', 'font-size:18px'); K.rect(g, X - 14, 110, 28, 12, C.steelD, 2);
       var top; if (h) { lo = K.bevelSide(g, { x: X, y: 70, r: 24, h: 9, N: 12 }); hi = K.gear(g, { x: X, y: 46, m: 4, N: 12, fill: C.redL, dark: C.red }); } else top = K.flatPulley(g, { x: X, y: 58, r: 24, h: 14 });
       if (c.need.dir) K.flatArrow(g, X, 26, 38, c.need.dir, C.green, true);
@@ -2613,8 +2666,87 @@ window.G507 = window.G507 || {};
       } };
     } });
 
+  /* ---------- 세로축 회전판: 레벨의 look 에 따라 올려놓는 것만 달라진다 ----------
+   * '' / 'carousel' 회전목마, 'pottery' 박물관 도자기 진열대, 'cake' 케이크 돌림판,
+   * 'choco' 초콜릿 틀 작업대, 'paint' 장난감 색칠 작업대, 'dolls' 인형 색칠 작업대 */
+  function standTable(c, col) {
+    var g = c.g, i, look = lookOf(c), work = look === 'choco' || look === 'paint' || look === 'dolls', merry = look === '' || look === 'carousel';
+    K.rect(g, 90, 284, 160, 14, C.steelD, 4); K.path(g, 'M110 284V206M230 284V206', 'none', { 'stroke-width': 9, stroke: C.woodD }); K.shaft(g, 170, 190, 170, 284, 16);
+    K.path(g, 'M50 170V188A120 38.4 0 0 0 290 188V170Z', look === 'pottery' ? '#7d2f3a' : look === 'cake' ? C.steelD : C.woodD);
+    K.ellipse(g, 170, 170, 120, 38.4, look === 'pottery' ? '#a8434f' : look === 'cake' ? C.steel : C.wood);
+    K.ellipse(g, 170, 170, 106, 33, look === 'pottery' ? '#c25a64' : look === 'cake' ? '#eef6fb' : '#e6b27d', { 'stroke-width': 1.5 });
+    if (merry) { K.path(g, 'M170 170V60', 'none', { 'stroke-width': 10 }); K.path(g, 'M170 170V60', 'none', { stroke: C.brass, 'stroke-width': 5 }); }
+    var marks = []; // 판이 도는 것이 보이는 바닥 표시
+    if (!merry) for (i = 0; i < 8; i++) marks.push(K.ellipse(g, 0, 0, work ? 22 : 4, work ? 8 : 2, work ? C.paper : C.ink, { 'stroke-width': work ? 2 : 0 }));
+    var layer = K.group(g), items = [], face = !(c.inSig && c.inSig.dir < 0); // 목마는 도는 쪽을 바라본다
+    function item(a, rx, ry, flip) { var d = K.group(layer), s1 = K.group(d); items.push({ g: d, a: a, rx: rx, ry: ry, flip: flip }); return s1; }
+    var pour = null, tool = null, paints = [];
+    if (merry) {
+      for (i = 0; i < 5; i++) { var s1 = item(i * TAU / 5, 88, 28, true); K.path(s1, 'M0 4V-94', 'none', { 'stroke-width': 3 });
+        K.path(s1, 'M-22 -12V2M-12 -12V2M10 -12V2M19 -12V2', 'none', { 'stroke-width': 5 }); K.path(s1, 'M-26 -26Q-4 -20 8 -28L16 -48L32 -40L30 -32L22 -32L24 -12Q0 -4 -24 -10Z', col[i]); K.circle(s1, 22, -39, 1.8, C.ink); K.path(s1, 'M-26 -24q-10 4 -8 16', 'none', { 'stroke-width': 4 }); }
+    } else if (look === 'pottery') { // 모양이 다른 도자기 네 점
+      var shapes = [
+        ['M-10 -58H10L7 -48Q26 -36 22 -18Q18 -2 10 0H-10Q-18 -2 -22 -18Q-26 -36 -7 -48Z', '#8fc4b2', 'M-21 -24Q0 -16 21 -24'],
+        ['M-13 -74H13L8 -64V-48Q24 -34 16 -12L11 0H-11L-16 -12Q-24 -34 -8 -48V-64Z', '#f4efe2', 'M-19 -30Q0 -22 19 -30M-17 -20Q0 -12 17 -20'],
+        ['M-26 -34H26Q26 -6 10 -4L12 0H-12L-10 -4Q-26 -6 -26 -34Z', '#c98d54', 'M-23 -24l8 6 8 -6 7 6 8 -6 8 6 7 -6'],
+        ['M-7 -54H7L5 -46Q30 -34 24 -18Q20 -2 8 0H-8Q-20 -2 -24 -18Q-30 -34 -5 -46Z', '#6f9fd0', 'M-25 -25H25']];
+      shapes.forEach(function (q, i) { var s1 = item(i * TAU / 4 + 0.5, 78, 25); K.path(s1, q[0], q[1]); K.path(s1, q[2], 'none', { stroke: i === 1 ? '#3d6ea8' : '#fff8e6', 'stroke-width': 3.5 }); K.path(s1, 'M-9 -38q-6 8 -4 18', 'none', { stroke: '#fff', 'stroke-width': 3, opacity: 0.7 }); });
+    } else if (look === 'cake') {
+      K.path(g, 'M98 120V166A72 22 0 0 0 242 166V120Z', '#f2c98c'); K.path(g, 'M98 142A72 22 0 0 0 242 142', 'none', { stroke: '#e2604a', 'stroke-width': 7 });
+      K.ellipse(g, 170, 120, 72, 22, '#fff8ee');
+      K.path(g, 'M98 120V130q6 12 13 2q5 22 15 6q6 14 16 5q8 22 19 4q8 12 17 1q8 20 19 2q8 14 16 -1q7 16 15 -5q8 6 12 -12V120A72 22 0 0 1 98 120Z', '#fff8ee', { 'stroke-width': 2 });
+      for (i = 0; i < 6; i++) { var b = item(i * TAU / 6, 52, 15); K.ellipse(b, 0, -45, 10, 4, '#fff', { 'stroke-width': 1.5 }); K.path(b, 'M-8 -54Q-9 -62 0 -62Q9 -62 8 -54Q5 -46 0 -44Q-5 -46 -8 -54Z', C.red, { 'stroke-width': 2 }); K.path(b, 'M-5 -62L0 -58L5 -62', 'none', { stroke: '#3f8f4f', 'stroke-width': 3 }); }
+      // 크림을 바르는 주걱
+      tool = K.group(g); K.path(tool, 'M244 118L252 116L254 172L246 174Z', C.steel, { 'stroke-width': 2 }); K.path(tool, 'M250 116L272 82', 'none', { 'stroke-width': 13 }); K.path(tool, 'M250 116L272 82', 'none', { stroke: C.woodD, 'stroke-width': 8 });
+    } else { // 여덟 칸 작업대: 멈춘 칸 위에서 일한다(간헐 기어 한 칸 = 45°)
+      for (i = 0; i < 8; i++) {
+        var w = item(i * TAU / 8 + TAU / 16, 88, 29), fill = [];
+        if (look === 'choco') { K.path(w, 'M-19 -9H19L15 4H-15Z', C.steel, { 'stroke-width': 2 }); var ch = K.path(w, 'M-15 -9Q-14 -19 0 -19Q14 -19 15 -9Z', '#6b3f28', { 'stroke-width': 2, opacity: 0 }); fill.push(ch); }
+        else if (look === 'paint') { // 장난감 오리·자동차 대신 알아보기 쉬운 곰 인형
+          fill.push(K.circle(w, -8, -31, 5, '#e8e4da', { 'stroke-width': 2 }), K.circle(w, 8, -31, 5, '#e8e4da', { 'stroke-width': 2 }), K.ellipse(w, 0, -8, 11, 11, '#e8e4da', { 'stroke-width': 2 }), K.circle(w, 0, -24, 10, '#e8e4da', { 'stroke-width': 2 }));
+          K.circle(w, -3.5, -25, 1.5, C.ink, { stroke: 'none' }); K.circle(w, 3.5, -25, 1.5, C.ink, { stroke: 'none' }); K.ellipse(w, 0, -20, 3.5, 2.5, '#fff', { 'stroke-width': 1 });
+        } else { // 인형
+          fill.push(K.path(w, 'M-11 0L-5 -20H5L11 0Z', '#e8e4da', { 'stroke-width': 2 }));
+          K.circle(w, 0, -27, 9, C.skin, { 'stroke-width': 2 }); K.path(w, 'M-9 -27C-10 -41 10 -41 9 -27C4 -33 -4 -33 -9 -27Z', '#4b3528', { 'stroke-width': 1.5 }); K.circle(w, -3, -26, 1.4, C.ink, { stroke: 'none' }); K.circle(w, 3, -26, 1.4, C.ink, { stroke: 'none' });
+        }
+        paints.push({ fill: fill, col: col[i % 6], on: false });
+      }
+      K.path(g, 'M318 300V44Q318 34 308 34H178', 'none', { 'stroke-width': 11 }); K.path(g, 'M318 300V44Q318 34 308 34H178', 'none', { stroke: C.steel, 'stroke-width': 6 });
+      if (look === 'choco') {
+        pour = K.path(g, '', 'none', { stroke: '#6b3f28', 'stroke-width': 8 });
+        K.path(g, 'M171 34V68', 'none', { 'stroke-width': 10 }); K.path(g, 'M171 34V68', 'none', { stroke: C.steel, 'stroke-width': 5 });
+        K.path(g, 'M152 66H190L182 102H160Z', C.brass); K.ellipse(g, 171, 66, 19, 5, '#6b3f28', { 'stroke-width': 2 }); K.rect(g, 164, 102, 14, 12, C.steelD, 2);
+      } else {
+        tool = K.group(g); K.path(tool, 'M170 34V116', 'none', { 'stroke-width': 10 }); K.path(tool, 'M170 34V116', 'none', { stroke: C.woodD, 'stroke-width': 5 });
+        K.rect(tool, 163, 112, 14, 12, C.steel, 2); var tip = K.path(tool, 'M163 124Q160 138 170 146Q180 138 177 124Z', C.red, { 'stroke-width': 2 });
+      }
+    }
+    if (merry) { K.path(g, 'M60 66Q170 4 280 66Q264 82 246 68Q226 84 208 69Q188 86 170 70Q152 86 132 69Q114 84 94 68Q76 82 60 66Z', C.red); K.circle(g, 170, 30, 7, C.brass); }
+    if (look === 'pottery') { // 전시 조명
+      K.path(g, 'M170 2V18', 'none', { 'stroke-width': 5 }); K.path(g, 'M148 40Q150 18 170 18Q190 18 192 40Z', C.teal); K.ellipse(g, 170, 40, 22, 5, '#ffe08a', { 'stroke-width': 2 });
+      K.path(g, 'M150 46L126 96M170 49V92M190 46L214 96', 'none', { stroke: '#f2c14e', 'stroke-width': 3, 'stroke-dasharray': '6 9', opacity: 0.8 });
+      K.rect(g, 238, 250, 60, 24, C.paper, 4, { 'stroke-width': 2 }); var pl = K.label(g, 268, 268, '도자기'); pl.setAttribute('style', 'font-size:15px');
+    }
+    goal(c, 170, 196, 134, true);
+    var prev = null, prevT = 0, idle = 1;
+    return { update: function (t, a, o, s) {
+      if (t === 0 || t < prevT) { paints.forEach(function (p) { p.on = false; }); prev = null; idle = 0; }
+      var moved = prev === null ? 1 : Math.abs(s.in - prev); idle = moved < 0.002 ? idle + Math.max(0, t - prevT) : 0; prev = s.in; prevT = t;
+      marks.forEach(function (m, i) { var q = s.in + i * TAU / 8 + (work ? TAU / 16 : 0); K.set(m, { cx: (170 + (work ? 88 : 96) * Math.cos(q)).toFixed(1), cy: (170 + (work ? 29 : 30) * Math.sin(q)).toFixed(1) }); });
+      var l = items.map(function (d, i) { var q = s.in + d.a; return { d: d, i: i, x: 170 + d.rx * Math.cos(q), y: 170 + d.ry * Math.sin(q), z: Math.sin(q) }; });
+      // 작업: 간헐 운동이 멈춘 동안 앞쪽 칸에 붓거나 칠한다
+      var busy = false;
+      if (work && s.mode === 'run' && s.ok && idle > 0.05) l.forEach(function (p) { if (p.z > 0.97) { busy = true; paints[p.i].on = true; } });
+      paints.forEach(function (p) { p.fill.forEach(function (n) { if (look === 'choco') n.setAttribute('opacity', p.on ? 1 : 0); else n.setAttribute('fill', p.on ? p.col : '#e8e4da'); }); });
+      if (pour) pour.setAttribute('d', busy ? 'M171 114V187' : '');
+      if (look === 'paint' || look === 'dolls') K.place(tool, busy ? Math.sin(t * 16) * 6 : 0, busy ? 22 : 0);
+      if (look === 'cake') K.place(tool, s.mode === 'run' && s.ok ? Math.sin(t * 5) * 2 : 0, 0);
+      l.sort(function (p, q) { return p.z - q.z; }).forEach(function (o, i) { var k = 0.86 + 0.14 * o.z; o.d.g.setAttribute('transform', 'translate(' + o.x.toFixed(1) + ' ' + o.y.toFixed(1) + ') scale(' + (o.d.flip && (o.z < 0) !== face ? -k : k).toFixed(3) + ' ' + k.toFixed(3) + ')'); if (layer.children[i] !== o.d.g) layer.insertBefore(o.d.g, layer.children[i]); });
+    } };
+  }
+
   /* 세로축이면 눕힌 회전 무대, 가로축이면 정면으로 보이는 회전판 */
-  add({ id: 'turntable', name: '회전판', need: { kind: 'rot', axis: 'v', speedMax: 2 },
+  add({ id: 'turntable', name: '회전판', looks: { carousel: '회전 무대', pottery: '진열대', cake: '케이크 돌림판', choco: '작업대', paint: '작업대', dolls: '작업대', wheel: '돌림판' }, need: { kind: 'rot', axis: 'v', speedMax: 2 },
     ports: function (s, need) { return { in: (s ? s.axis : need.axis) === 'h' ? { x: 170, y: 142 } : { x: 170, y: 246 } }; },
     draw: function (c) {
       var g = c.g, i, h = c.inSig && c.inSig.axis === 'h', col = [C.red, C.brass, C.teal, '#4a8fd0', '#b58bd6', '#8fbf78'];
@@ -2624,16 +2756,7 @@ window.G507 = window.G507 || {};
         K.circle(w, 0, 0, 20, C.steel); K.hub(w, 10); K.path(g, 'M170 22L158 4H182Z', C.ink); goal(c, 170, 142, 127);
         return { update: function (t, a, o, s) { K.place(w, 170, 142, s.in); } };
       }
-      K.rect(g, 90, 284, 160, 14, C.steelD, 4); K.path(g, 'M110 284V206M230 284V206', 'none', { 'stroke-width': 9, stroke: C.woodD }); K.shaft(g, 170, 190, 170, 284, 16);
-      K.path(g, 'M50 170V188A120 38.4 0 0 0 290 188V170Z', C.woodD); K.ellipse(g, 170, 170, 120, 38.4, C.wood); K.ellipse(g, 170, 170, 106, 33, '#e6b27d', { 'stroke-width': 1.5 }); K.path(g, 'M170 170V60', 'none', { 'stroke-width': 10 }); K.path(g, 'M170 170V60', 'none', { stroke: C.brass, 'stroke-width': 5 });
-      var layer = K.group(g), dolls = [], face = !(c.inSig && c.inSig.dir < 0); // 목마는 도는 쪽을 바라본다
-      for (i = 0; i < 5; i++) { var d = K.group(layer), s1 = K.group(d); K.path(s1, 'M0 4V-94', 'none', { 'stroke-width': 3 }); // 목마
-        K.path(s1, 'M-22 -12V2M-12 -12V2M10 -12V2M19 -12V2', 'none', { 'stroke-width': 5 }); K.path(s1, 'M-26 -26Q-4 -20 8 -28L16 -48L32 -40L30 -32L22 -32L24 -12Q0 -4 -24 -10Z', col[i]); K.circle(s1, 22, -39, 1.8, C.ink); K.path(s1, 'M-26 -24q-10 4 -8 16', 'none', { 'stroke-width': 4 }); dolls.push({ g: d, s: s1 }); }
-      K.path(g, 'M60 66Q170 4 280 66Q264 82 246 68Q226 84 208 69Q188 86 170 70Q152 86 132 69Q114 84 94 68Q76 82 60 66Z', C.red); K.circle(g, 170, 30, 7, C.brass); goal(c, 170, 196, 134, true);
-      return { update: function (t, a, o, s) {
-        var l = dolls.map(function (d, i) { var q = s.in + i * TAU / 5; return { d: d, x: 170 + 88 * Math.cos(q), y: 170 + 28 * Math.sin(q), z: Math.sin(q) }; });
-        l.sort(function (p, q) { return p.z - q.z; }).forEach(function (o, i) { var k = 0.86 + 0.14 * o.z; o.d.g.setAttribute('transform', 'translate(' + o.x.toFixed(1) + ' ' + o.y.toFixed(1) + ') scale(' + ((o.z < 0) === face ? k : -k).toFixed(3) + ' ' + k.toFixed(3) + ')'); if (layer.children[i] !== o.d.g) layer.insertBefore(o.d.g, layer.children[i]); });
-      } };
+      return standTable(c, col);
     } });
 })(window.G507);
 ;
@@ -2643,6 +2766,7 @@ window.G507 = window.G507 || {};
   'use strict';
   var K = G.kit, C = K.C, PI = Math.PI, TAU = PI * 2;
   function add(d) { G.registerLoad(d); }
+  function lookOf(c) { return (c.level && c.level.look) || ''; } // 레벨의 그림 변형 이름
 
   /* ---------- 공통 ---------- */
   function mid(s) { return (s.hi + s.lo) / 2; }
@@ -2790,13 +2914,13 @@ window.G507 = window.G507 || {};
       var g = c.g, i;
       K.rect(g, 66, 18, 262, 14, C.wood, 4); K.rect(g, 312, 28, 14, 272, C.wood, 2);
       var ropes = K.path(g, '', 'none', { stroke: C.rope, 'stroke-width': 5 }), bar = K.rod(g, { w: 12 });
-      K.path(g, 'M104 252H292L276 298H120Z', C.woodD); var heap = K.path(g, '', C.paper, { 'stroke-width': 2 });
-      var fine = K.particles(g, 24, '#fff', 3.4, function (u, i) { return [118 + (i * 53 % 160), 182 + 86 * u * u]; }, 1.7);
+      K.path(g, 'M104 252H292L276 298H120Z', C.woodD); var heap = K.path(g, '', '#f0d9a0', { 'stroke-width': 2 });
+      var fine = K.particles(g, 24, '#f0d9a0', 3.4, function (u, i) { return [118 + (i * 53 % 160), 182 + 86 * u * u]; }, 1.7);
       var tray = K.group(g);
-      var grains = []; for (i = 0; i < 24; i++) grains.push(K.circle(tray, 0, 0, i % 3 ? 5 : 7, i % 3 ? '#e9b949' : '#c98d54', { 'stroke-width': 1.5 }));
+      var grains = []; for (i = 0; i < 24; i++) grains.push(K.circle(tray, 0, 0, i % 3 ? 5 : 7, i % 3 ? '#d9b77a' : '#9c9a92', { 'stroke-width': 1.5 }));
       K.path(tray, 'M88 132L110 178H286L308 132', 'none', { 'stroke-width': 13 }); K.path(tray, 'M88 132L110 178H286L308 132', 'none', { stroke: C.brass, 'stroke-width': 8 });
       K.path(tray, 'M114 178H282', 'none', { stroke: C.paper, 'stroke-width': 4, 'stroke-dasharray': '3 5' });
-      var spill = K.particles(g, 10, '#e9b949', 5, function (u, i) { var k = i % 2 ? 1 : -1; return [198 + k * (110 + 24 * u), 132 - 40 * u + 190 * u * u]; }, 1.2);
+      var spill = K.particles(g, 10, '#d9b77a', 5, function (u, i) { var k = i % 2 ? 1 : -1; return [198 + k * (110 + 24 * u), 132 - 40 * u + 190 * u * u]; }, 1.2);
       var marks = K.path(g, 'M74 196l-16 8M76 176H56M322 196l16 8M320 176h18', 'none', { stroke: C.red, 'stroke-width': 4 });
       return { update: function (t, a, o, s) {
         var x = K.clamp(s.in - mid(s), -44, 44), run = s.mode === 'run', live = run && Math.abs(s.in) > 0.01;
@@ -2839,13 +2963,18 @@ window.G507 = window.G507 || {};
     } });
 
   /* ---------- 압착기: 아주 센 힘으로 눌러 무늬를 찍는다 ---------- */
-  add({ id: 'press_plate', name: '압착 프레스', need: { kind: ['lin', 'recip'], forceMin: 16 }, travel: 70, ports: { in: { x: 20, y: 150 } },
+  add({ id: 'press_plate', name: '압착 프레스', looks: { can: '압착 프레스' }, need: { kind: ['lin', 'recip'], forceMin: 16 }, travel: 70, ports: { in: { x: 20, y: 150 } },
     draw: function (c) {
       var g = c.g, X = 188, STAR = 'M0 -20l5.6 12.4 13.6 1.5-10.2 9.2 2.8 13.4L0 9.6l-11.8 6.9 2.8-13.4-10.2-9.2 13.6-1.5Z';
       K.rect(g, 118, 24, 18, 276, C.teal, 3); K.rect(g, 292, 24, 18, 276, C.teal, 3); K.rect(g, 106, 18, 216, 30, C.tealD, 6);
       K.rect(g, 124, 262, 180, 38, C.steelD, 5);
       var pl = K.group(g); K.rect(pl, -54, 240, 108, 22, C.brass, 6); var mark = K.path(pl, STAR, C.red, { 'stroke-width': 1.5, transform: 'translate(0 251) scale(1.1 .5)' });
-      var ram = K.group(g); K.rect(ram, X - 12, 40, 24, 104, C.steel, 2); K.rect(ram, X - 58, 138, 116, 40, C.red, 7); K.path(ram, STAR, '#ffe08a', { 'stroke-width': 2, transform: 'translate(' + X + ' 158) scale(.8)' }); K.rect(ram, X - 40, 178, 80, 12, C.steelD, 3);
+      var can = lookOf(c) === 'can', cans = null, low = 0;
+      if (can) { // 빈 깡통 더미(누른 만큼 찌그러진다)
+        pl.setAttribute('opacity', 0); cans = K.group(g);
+        [[-30, 0], [0, 0], [30, 0], [-15, -33], [15, -33]].forEach(function (q, i) { var n = K.group(cans, q[0], q[1]); K.rect(n, -13, -32, 26, 32, C.steel, 4, { 'stroke-width': 2 }); K.rect(n, -13, -24, 26, 16, [C.red, C.teal, C.brass, '#4a8fd0', '#8fbf78'][i], 0, { 'stroke-width': 1.5 }); K.path(n, 'M-10 -28H10M-10 -4H10', 'none', { 'stroke-width': 1.5 }); });
+      }
+      var ram = K.group(g); K.rect(ram, X - 12, 40, 24, 104, C.steel, 2); K.rect(ram, X - 58, 138, 116, 40, C.red, 7); if (!can) K.path(ram, STAR, '#ffe08a', { 'stroke-width': 2, transform: 'translate(' + X + ' 158) scale(.8)' }); K.rect(ram, X - 40, 178, 80, 12, C.steelD, 3);
       var lever = bellCrank(g);
       K.label(g, 292, 88, '힘 ' + (c.need.forceMin || 1), { 'font-size': 18 });
       var bang = burst(g, X, 238), count = counter();
@@ -2854,19 +2983,28 @@ window.G507 = window.G507 || {};
         lever(push(c, s), X, 66 + y); K.place(ram, 0, y);
         var since = t - h.at, lin = c.inSig && c.inSig.kind === 'lin', next = !lin && h.n > 0 && since > 0.25 && d < 0.3;
         K.place(pl, X, 0); mark.setAttribute('opacity', h.n > 0 && !next ? 1 : 0);
+        if (can) { // 깡통은 한번 찌그러지면 그대로. 램 아랫면(190 + y) 아래로 납작해진다
+          if (t === 0) low = 0;
+          low = Math.max(low, y);
+          cans.setAttribute('transform', 'translate(' + X + ' 262) scale(1 ' + Math.min(1, (262 - 190 - low) / 66).toFixed(3) + ')');
+        }
         bang(h.n > 0 && since < 0.25);
       } };
     } });
 
   /* ---------- 펀치: 쇠띠에 구멍을 뚫는다 ---------- */
-  add({ id: 'punch', name: '펀치 기계', need: { kind: ['recip', 'lin'], forceMin: 8 }, travel: 60, ports: { in: { x: 20, y: 150 } },
+  add({ id: 'punch', name: '펀치 기계', looks: { leather: '펀치 기계' }, need: { kind: ['recip', 'lin'], forceMin: 8 }, travel: 60, ports: { in: { x: 20, y: 150 } },
     draw: function (c) {
-      var g = c.g, i, X = 188, GAP = 40;
+      var g = c.g, i, X = 188, GAP = 40, hide = lookOf(c) === 'leather', body = hide ? '#a9643a' : C.steel;
       K.rect(g, 150, 250, 76, 50, C.steelD, 3); K.rect(g, 176, 248, 24, 52, '#34526c');
-      var view = K.clip(g, 100, 190, 236, 110), strip = K.group(view); K.rect(view, 90, 228, 260, 22, C.steel, 0);
+      var view = K.clip(g, 100, 190, 236, 110), strip = K.group(view); K.rect(view, 90, 228, 260, 22, body, hide ? 8 : 0);
+      if (hide) { // 가죽 허리띠: 바느질 선과 버클
+        K.path(view, 'M104 232H332M104 246H332', 'none', { stroke: '#f3d7a8', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' });
+        K.rect(view, 104, 222, 30, 34, 'none', 5, { stroke: C.ink, 'stroke-width': 9 }); K.rect(view, 104, 222, 30, 34, 'none', 5, { stroke: C.brass, 'stroke-width': 5 }); K.path(view, 'M104 239H138', 'none', { 'stroke-width': 4 });
+      }
       view.appendChild(strip);
       var holes = []; for (i = 0; i < 8; i++) holes.push(K.ellipse(strip, 0, 239, 13, 7, '#34526c', { 'stroke-width': 2.5 }));
-      var slug = K.ellipse(g, X, 260, 12, 6, C.steel, { 'stroke-width': 2, opacity: 0 });
+      var slug = K.ellipse(g, X, 260, 12, 6, body, { 'stroke-width': 2, opacity: 0 });
       K.rect(g, 138, 20, 184, 28, C.tealD, 6); K.rect(g, 300, 44, 18, 184, C.teal, 2); K.rect(g, 150, 96, 22, 20, C.teal, 3); K.rect(g, 204, 96, 100, 20, C.teal, 3);
       var ram = K.group(g); K.rect(ram, X - 11, 40, 22, 118, C.steel, 2); K.rect(ram, X - 28, 142, 56, 34, C.red, 6); K.path(ram, 'M' + (X - 13) + ' 176H' + (X + 13) + 'V216L' + X + ' 222L' + (X - 13) + ' 216Z', C.steelD);
       var lever = bellCrank(g), bang = burst(g, X, 222), count = counter();
@@ -2937,6 +3075,7 @@ window.G507 = window.G507 || {};
   'use strict';
   var K = G.kit, C = K.C, PI = Math.PI, TAU = PI * 2;
   function add(d) { G.registerLoad(d); }
+  function lookOf(c) { return (c.level && c.level.look) || ''; } // 레벨의 그림 변형 이름
   function goal(c, x, y, r) { var d = c.need && c.need.dir; if (d) K.rotArrow(c.g, x, y, r, d > 0 ? -62 : -118, 52 * d, C.green, true); }
   function n1(v) { return v.toFixed(1); }
   function show(n, v) { n.setAttribute('opacity', K.clamp(v, 0, 1).toFixed(2)); }
@@ -2946,11 +3085,17 @@ window.G507 = window.G507 || {};
   function back(t) { var u = K.mod(t, 2.2) / 2.2; return 0.55 * (u < 0.5 ? K.ease(u * 2) : 1 - K.ease(u * 2 - 1)); }
   function falling(t) { return K.mod(t, 2.2) >= 1.1; }
 
-  add({ id: 'water_tank', name: '물탱크', need: { kind: 'flow', dir: 1, traits: ['held'] }, ports: { in: { x: 20, y: 150 } },
+  add({ id: 'water_tank', name: '물탱크', looks: { roof: '옥상 물탱크' }, need: { kind: 'flow', dir: 1, traits: ['held'] }, ports: { in: { x: 20, y: 150 } },
     draw: function (c) {
       var g = c.g, i, TOP = 52, BOT = 152;
-      K.path(g, 'M150 166L126 298M274 166L298 298', 'none', { 'stroke-width': 13, stroke: C.woodD });
-      K.path(g, 'M143 202L288 252M281 202L136 252M136 252H288M143 202H281', 'none', { 'stroke-width': 4, stroke: C.woodD });
+      if (lookOf(c) === 'roof') { // 건물 옥상 위의 탱크
+        K.rect(g, 108, 176, 216, 124, '#d98f74');
+        for (i = 0; i < 8; i++) K.rect(g, 122 + (i % 4) * 50, i < 4 ? 226 : 266, 34, 26, '#cfeaf7', 2, { 'stroke-width': 2 });
+        K.rect(g, 100, 166, 232, 14, C.steel, 3);
+      } else {
+        K.path(g, 'M150 166L126 298M274 166L298 298', 'none', { 'stroke-width': 13, stroke: C.woodD });
+        K.path(g, 'M143 202L288 252M281 202L136 252M136 252H288M143 202H281', 'none', { 'stroke-width': 4, stroke: C.woodD });
+      }
       K.rect(g, 132, 154, 160, 14, C.wood, 3);
       K.rect(g, 142, TOP - 4, 140, BOT - TOP + 6, '#eef7fb', 6);
       var water = K.rect(g, 145, BOT, 134, 0, C.water, 0, { stroke: 'none' }), wave = K.path(g, '', 'none', { stroke: '#fff', 'stroke-width': 3.5 });
@@ -3100,18 +3245,30 @@ window.G507 = window.G507 || {};
       } };
     } });
 
-  add({ id: 'elevator', name: '승강기', need: { kind: 'lin', dir: 1, forceMin: 2, traits: ['held'] }, travel: 130, ports: { in: { x: 20, y: 150 } },
+  add({ id: 'elevator', name: '승강기', looks: { mine: '광산 승강기', cargo: '화물 승강기' }, need: { kind: 'lin', dir: 1, forceMin: 2, traits: ['held'] }, travel: 130, ports: { in: { x: 20, y: 150 } },
     draw: function (c) {
-      var g = c.g, r = 17, PXL = 46, TOP = 36, X = 246, Y0 = 188;
-      K.rect(g, 190, 24, 112, 276, '#dfe8ee', 2); K.path(g, 'M200 24V300M292 24V300', 'none', { 'stroke-width': 3, stroke: C.steelD });
-      [[294, '1'], [229, '2'], [164, '3']].forEach(function (q) { K.rect(g, 302, q[0], 36, 10, C.stone, 1); word(g, 320, q[0] - 8, q[1] + '층', 16); });
+      var g = c.g, r = 17, PXL = 46, TOP = 36, X = 246, Y0 = 188, look = lookOf(c), mine = look === 'mine';
+      var FL = mine ? ['지하2', '지하1', '지상'] : ['1층', '2층', '3층'];
+      if (mine) { // 땅속 갱도: 흙과 돌, 버팀목
+        K.path(g, 'M160 64L190 52H302L338 66V300H160L172 250L156 200L170 150L154 104Z', '#a8876a');
+        [[172, 120], [176, 230], [322, 96], [318, 272], [180, 282]].forEach(function (q) { K.ellipse(g, q[0], q[1], 9, 6, C.stone, { 'stroke-width': 2 }); });
+      }
+      K.rect(g, 190, 24, 112, 276, mine ? '#5f4a3a' : '#dfe8ee', 2);
+      if (mine) K.path(g, 'M190 100H302M190 176H302', 'none', { stroke: C.woodD, 'stroke-width': 7 }); K.path(g, 'M200 24V300M292 24V300', 'none', { 'stroke-width': 3, stroke: C.steelD });
+      [294, 229, 164].forEach(function (y, i) { K.rect(g, 302, y, 36, 10, C.stone, 1); word(g, 320, y - 8, FL[i], mine ? 13 : 16); });
       K.rect(g, 14, 6, 310, 12, C.steelD, 3);
       var bar = K.rod(g, { w: 12 }), ps = [K.pulley(g, { x: PXL, y: 150 - r, r: r - 3 }), K.pulley(g, { x: PXL, y: TOP, r: r - 3 }), K.pulley(g, { x: X - r, y: TOP, r: r - 3 })];
       var rp = K.rope(g), lug = K.circle(g, 0, 0, 5, C.red, { 'stroke-width': 2 });
       var car = K.group(g); K.rect(car, -40, 14, 80, 98, C.brass, 6); K.rect(car, -30, 30, 60, 70, '#fff8e6', 3, { 'stroke-width': 2 }); K.rect(car, -12, 2, 24, 14, C.brassD, 3);
-      var who = K.group(car); K.person(who, -2, 100, C.teal, 0.4); var hand = K.path(car, '', 'none', { stroke: C.skin, 'stroke-width': 6 });
+      var who = K.group(car);
+      if (look === 'cargo') { // 짐 상자
+        [[-27, 72, 28, 28], [1, 74, 26, 26], [-14, 46, 28, 26]].forEach(function (q) { K.rect(who, q[0], q[1], q[2], q[3], C.wood, 2, { 'stroke-width': 2 }); K.path(who, 'M' + q[0] + ' ' + (q[1] + 9) + 'h' + q[2] + 'M' + (q[0] + q[2] / 2) + ' ' + q[1] + 'v9', 'none', { stroke: C.woodD, 'stroke-width': 2 }); });
+      } else if (mine) { // 안전모를 쓴 광부들
+        [[-13, C.teal], [13, '#4a8fd0']].forEach(function (q) { K.person(who, q[0], 100, q[1], 0.38); K.path(who, 'M' + (q[0] - 10) + ' 42Q' + (q[0] - 10) + ' 30 ' + q[0] + ' 30Q' + (q[0] + 10) + ' 30 ' + (q[0] + 10) + ' 42Z', C.brass, { 'stroke-width': 2 }); K.circle(who, q[0], 36, 3, '#fff', { 'stroke-width': 1.5 }); });
+      } else K.person(who, -2, 100, C.teal, 0.4);
+      var hand = K.path(car, '', 'none', { stroke: C.skin, 'stroke-width': 6 });
       K.rect(car, -30, 30, 60, 70, 'none', 3, { 'stroke-width': 2 }); var doorL = K.rect(car, -30, 30, 14, 70, C.tealL, 1, { 'stroke-width': 2, 'fill-opacity': 0.5 }), doorR = K.rect(car, 16, 30, 14, 70, C.tealL, 1, { 'stroke-width': 2, 'fill-opacity': 0.5 });
-      var disp = K.group(g); K.rect(disp, 100, 44, 76, 44, C.ink, 8); var num = word(disp, 138, 75, '1층', 24);
+      var disp = K.group(g); K.rect(disp, 100, 44, 76, 44, C.ink, 8); var num = word(disp, 138, 75, FL[0], mine ? 20 : 24);
       var arr = K.arrow(g, 138, 140, 138, 102, C.green, true), down = K.arrow(g, 138, 102, 138, 140, C.bad);
       var ding = word(g, 120, 260, '띵! 도착', 22, '#2e9e5b');
       return { update: function (t, a, o, s) {
@@ -3122,9 +3279,9 @@ window.G507 = window.G507 || {};
         K.place(car, X, y);
         var arrived = s.ok && s.p > 0.96, gap = arrived ? 1 : K.clamp(1 - s.p * 5, 0, 1); // 문: 아래층에서 타고, 도착하면 열린다
         K.set(doorL, { x: -30, width: n1(30 - 20 * gap) }); K.set(doorR, { x: n1(20 * gap), width: n1(30 - 20 * gap) });
-        hand.setAttribute('d', arrived ? 'M4 66L12 58L' + n1(14 + 5 * Math.sin(t * 12)) + ' 46' : '');
+        hand.setAttribute('d', arrived && look !== 'cargo' ? 'M4 66L12 58L' + n1(14 + 5 * Math.sin(t * 12)) + ' 46' : '');
         var slip = s.show === 'leak' && falling(t);
-        num.textContent = (s.p > 0.75 ? 3 : s.p > 0.3 ? 2 : 1) + '층'; num.style.fill = '#ffd24d'; num.style.stroke = 'none';
+        num.textContent = FL[s.p > 0.75 ? 2 : s.p > 0.3 ? 1 : 0]; num.style.fill = '#ffd24d'; num.style.stroke = 'none';
         show(arr, run && !slip && (s.ok || s.show === 'leak') ? 1 : !run ? 0.6 : 0); show(down, slip || s.show === 'reverse' ? 1 : 0); show(ding, arrived ? 1 : 0);
       } };
     } });
@@ -3247,12 +3404,12 @@ G507.levels = [];
       tray: ['fixed_pulley', 'movable_pulley', 'rack_pinion'], solution: { a: 'fixed_pulley' },
       hint: '줄이 가는 방향만 거꾸로 바꿔 주면 돼요. 바퀴가 제자리에 있는지, 짐과 함께 움직이는지 살펴보세요.',
       explain: '고정 도르래는 바퀴의 축이 한자리에 박혀 있어요. 힘의 크기는 줄여 주지 않지만, 줄이 바퀴를 넘어가면서 힘의 방향이 바뀌어요. 그래서 아래로 당기면 두레박이 위로 올라오고, 내 몸무게를 실을 수 있어 편해요.', movementNo: 12, baseScore: 100 },
-    { id: 2, band: 1, title: '멀리 있는 환풍기', category: '벨트', source: 'motor', chain: [{ slot: 'a' }], load: 'fan',
+    { id: 2, band: 1, title: '멀리 있는 환풍기', category: '벨트', source: 'motor', chain: [{ slot: 'a' }], load: 'fan', look: 'vent',
       story: '모터는 바닥에 있고 환풍기는 멀리 떨어져 있어요. 환풍기는 모터와 같은 방향(시계 방향)으로 돌아야 해요.', goal: '멀리 떨어진 환풍기를 시계 방향으로 빠르게 돌리세요.',
       tray: ['belt_open', 'belt_cross', 'spur_pair'], solution: { a: 'belt_open' },
       hint: '두 바퀴에 끈을 둥글게 걸면 두 바퀴의 같은 쪽이 같은 방향으로 끌려가요.',
       explain: '벨트는 멀리 떨어진 두 축 사이에 힘을 전해요. 벨트를 꼬지 않고 둥글게 걸면(열린 벨트) 두 바퀴가 같은 방향으로 돌아요. 두 바퀴의 크기가 같으면 빠르기도 그대로예요.', movementNo: 1, baseScore: 100 },
-    { id: 3, band: 1, title: '냄새 빼는 환풍기', category: '벨트', source: 'motor', chain: [{ slot: 'a' }], load: 'fan', need: { dir: -1 },
+    { id: 3, band: 1, title: '냄새 빼는 환풍기', category: '벨트', source: 'motor', chain: [{ slot: 'a' }], load: 'fan', look: 'vent', need: { dir: -1 },
       story: '급식실 환풍기는 시계 반대 방향으로 돌아야 냄새가 밖으로 나가요. 그런데 모터는 시계 방향으로 돌고, 환풍기는 멀리 있어요.', goal: '멀리 떨어진 환풍기를 모터와 반대 방향으로 돌리세요.',
       tray: ['belt_open', 'belt_cross', 'chain_drive'], solution: { a: 'belt_cross' },
       hint: '벨트를 거는 모양을 바꾸면 받는 바퀴가 끌려가는 쪽도 달라져요.',
@@ -3262,7 +3419,7 @@ G507.levels = [];
       tray: ['spur_pair', 'idler_train', 'belt_open'], solution: { a: 'spur_pair' },
       hint: '톱니바퀴의 이가 서로 밀 때, 맞닿은 곳은 같은 쪽으로 움직여요. 그러면 두 바퀴는 어느 방향으로 돌까요?',
       explain: '맞물린 두 기어는 맞닿은 곳의 이가 함께 움직이기 때문에 항상 서로 반대 방향으로 돌아요. 두 기어의 잇수가 같으면 빠르기와 힘은 변하지 않고 방향만 바뀌어요.', movementNo: 24, baseScore: 100 },
-    { id: 5, band: 1, title: '손잡이 선풍기', category: '기어', source: 'hand_crank', chain: [{ slot: 'a' }], load: 'fan', need: { speedMin: null },
+    { id: 5, band: 1, title: '손잡이 선풍기', category: '기어', source: 'hand_crank', chain: [{ slot: 'a' }], load: 'fan', look: 'desk', need: { speedMin: null },
       story: '정전된 교실에서 손잡이로 선풍기를 돌려요. 날개가 손잡이와 같은 시계 방향으로 돌아야 바람이 앞으로 와요.', goal: '기어를 이용해 선풍기를 손잡이와 같은 방향으로 돌리세요.',
       tray: ['idler_train', 'spur_pair', 'belt_cross'], solution: { a: 'idler_train' },
       hint: '맞물린 기어는 서로 반대로 돌아요. 방향이 몇 번 바뀌어야 처음과 같아질까요?',
@@ -3282,8 +3439,8 @@ G507.levels = [];
       tray: ['gear_reduce', 'gear_increase', 'spur_pair'], solution: { a: 'gear_reduce' },
       hint: '작은 기어와 큰 기어 중 어느 쪽이 어느 쪽을 돌려야 느려질까요?',
       explain: '작은 기어가 4배 큰 기어를 돌리면, 작은 기어가 네 바퀴 돌 때 큰 기어는 한 바퀴만 돌아요. 빠르기가 4분의 1이 되는 대신 돌리는 힘(토크)은 4배가 돼요. 이것을 감속 기어라고 해요.', movementNo: 24, baseScore: 100 },
-    { id: 9, band: 1, title: '씽씽 손풍기', category: '기어', source: 'hand_crank', chain: [{ slot: 'a' }], load: 'fan', need: { dir: null },
-      story: '손으로는 천천히밖에 못 돌리는데, 손풍기 날개는 빨리 돌아야 시원해요.', goal: '손잡이보다 4배 빠르게 날개를 돌리세요.',
+    { id: 9, band: 1, title: '씽씽 선풍기', category: '기어', source: 'hand_crank', chain: [{ slot: 'a' }], load: 'fan', look: 'desk', need: { dir: null },
+      story: '손으로는 천천히밖에 못 돌리는데, 선풍기 날개는 빨리 돌아야 시원해요.', goal: '손잡이보다 4배 빠르게 날개를 돌리세요.',
       tray: ['gear_increase', 'gear_reduce', 'idler_train'], solution: { a: 'gear_increase' },
       hint: '한 바퀴를 돌릴 때 상대편이 여러 바퀴 돌게 하려면 두 기어의 크기가 어떠해야 할까요?',
       explain: '큰 기어가 4분의 1 크기의 작은 기어를 돌리면, 큰 기어가 한 바퀴 돌 때 작은 기어는 네 바퀴 돌아요. 빨라지는 만큼 돌리는 힘은 4분의 1로 약해지고, 맞물렸으므로 방향은 반대가 돼요.', movementNo: 24, baseScore: 100 },
@@ -3313,7 +3470,7 @@ G507.levels = [];
       hint: '시소에서 가벼운 친구가 무거운 친구를 올리려면 어디에 앉아야 할까요?',
       explain: '지레는 받침점에서 먼 곳에 힘을 주고 가까운 곳에 짐을 걸어요. 거리의 비가 3대 1이면 힘은 3배가 되고 짐이 움직이는 거리는 3분의 1이 돼요. 받침점이 가운데에 있어 미는 방향과 짐의 방향은 반대예요.', movementNo: 457, baseScore: 100 },
     { id: 15, band: 1, title: '꽉 잡는 바이스', category: '나사', source: 'hand_crank', chain: [{ slot: 'a' }], load: 'vise',
-      story: '쇠막대를 다듬으려면 바이스가 아주 세게 물고 있어야 해요. 손을 놓아도 풀리면 안 돼요.', goal: '손잡이를 돌려 바이스를 세게 조이고, 풀리지 않게 하세요.',
+      story: '나무토막을 다듬으려면 바이스가 아주 세게 물고 있어야 해요. 손을 놓아도 풀리면 안 돼요.', goal: '손잡이를 돌려 바이스를 세게 조이고, 풀리지 않게 하세요.',
       tray: ['screw_nut', 'rack_pinion', 'worm'], solution: { a: 'screw_nut' },
       hint: '한 바퀴를 돌려도 아주 조금만 나아가는 것은 힘이 아주 세요. 병뚜껑을 떠올려 보세요.',
       explain: '나사는 비탈면을 둥글게 감은 것이에요. 한 바퀴 돌려도 나사산 한 칸만 나아가므로 그만큼 힘이 아주 커져요. 또 나사면의 마찰 때문에 짐이 밀어도 저절로 거꾸로 돌지 않아요.', movementNo: 102, baseScore: 100 },
@@ -3350,13 +3507,13 @@ G507.levels = [];
 (function (G507) {
   'use strict';
   G507.levels.push(
-    { id: 21, band: 2, title: '아주 천천히 도는 진열대', category: '기어', source: 'motor', chain: [{ slot: 'a' }], load: 'turntable', need: { speedMax: 0.5 },
+    { id: 21, band: 2, title: '아주 천천히 도는 진열대', category: '기어', source: 'motor', chain: [{ slot: 'a' }], load: 'turntable', look: 'pottery', need: { speedMax: 0.5 },
       story: '박물관 진열대의 도자기는 아주아주 천천히 돌아야 해요. 그런데 가진 건 빠른 모터뿐이에요.', goal: '세로로 선 진열대 축을 모터보다 16배 느리게 돌리세요.',
       tray: ['bevel', 'worm', 'gear_reduce', 'planetary'], solution: { a: 'worm' },
       hint: '축의 방향을 90° 꺾는 것과 아주 크게 감속하는 것을 한 번에 해야 해요.',
       explain: '웜은 나사 모양의 축이고, 웜이 한 바퀴 돌 때 웜기어는 톱니 한 칸(나사산이 한 줄일 때)만 넘어갑니다. 그래서 톱니가 16개면 속도는 16분의 1, 돌리는 힘(토크)은 이론상 16배가 돼요. 두 축은 서로 직각이라 누운 모터 축이 선 진열대 축으로 바뀝니다.', movementNo: 31, baseScore: 150 },
 
-    { id: 22, band: 2, title: '피아노 끌어 올리기', category: '도르래', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'crane_hook',
+    { id: 22, band: 2, title: '피아노 끌어 올리기', category: '도르래', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'crane_hook', look: 'piano',
       story: '2층 창문으로 피아노를 올려야 하는데, 혼자 당기는 힘으로는 어림도 없어요.', goal: '줄을 당기는 힘의 4배로 짐을 위로 들어 올리세요.',
       tray: ['fixed_pulley', 'movable_pulley', 'block_tackle', 'lever'], solution: { a: 'block_tackle' },
       hint: '짐의 무게를 여러 가닥의 줄이 나누어 들면 한 가닥이 받는 힘은 어떻게 될까요?',
@@ -3368,19 +3525,19 @@ G507.levels = [];
       hint: '벨트로 이어진 두 바퀴의 지름이 다르면 빠르기가 어떻게 달라질까요?',
       explain: '벨트가 지나가는 길이는 두 바퀴에서 같아요. 그래서 지름이 2배인 바퀴는 절반만 돌고, 돌리는 힘은 2배가 됩니다. 계단 풀리는 여러 지름의 바퀴를 겹쳐 두어 벨트를 옮겨 걸면 속도를 바꿀 수 있고, 벨트를 곧게 걸었으므로 방향은 그대로예요.', movementNo: 8, baseScore: 150 },
 
-    { id: 24, band: 2, title: '케이크 장식 돌림판', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { part: 'bevel' }], load: 'turntable', need: { dir: 1, speedMin: 4, speedMax: 4 },
+    { id: 24, band: 2, title: '케이크 장식 돌림판', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { part: 'bevel' }], load: 'turntable', look: 'cake', need: { dir: 1, speedMin: 4, speedMax: 4 },
       story: '크림을 예쁘게 바르려면 돌림판이 너무 빨라도, 너무 느려도 안 돼요.', goal: '돌림판을 모터와 같은 방향(시계 방향)으로, 절반 빠르기로 돌리세요.',
       tray: ['spur_pair', 'internal_gear', 'planetary', 'idler_train'], solution: { a: 'internal_gear' },
       hint: '작은 기어가 큰 고리의 안쪽 톱니에 맞물리면 두 기어는 같은 쪽으로 돌까요, 반대쪽으로 돌까요?',
       explain: '내접 기어는 톱니가 안쪽에 난 큰 고리 속에서 작은 기어가 맞물립니다. 바깥끼리 맞물리는 기어와 달리 두 기어가 같은 방향으로 돌아요. 고리의 톱니가 2배이므로 빠르기는 절반, 힘은 2배가 되고, 뒤의 베벨기어가 축을 세로로 꺾어 줍니다.', movementNo: 34, baseScore: 150 },
 
-    { id: 25, band: 2, title: '힘센 탁상 드릴', category: '기어', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }, { part: 'bevel' }], load: 'drill', need: { dir: -1, speedMin: 0.5, speedMax: 0.5, forceMin: 16 },
+    { id: 25, band: 2, title: '힘센 탁상 드릴', category: '기어', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }, { part: 'bevel' }], load: 'drill', look: 'steel', need: { dir: -1, speedMin: 0.5, speedMax: 0.5, forceMin: 16 },
       story: '감속 기어를 하나 달았지만, 두꺼운 쇠판을 뚫기에는 아직 힘이 모자라요.', goal: '첫 감속 기어가 만든 회전 방향(시계 반대 방향)을 지키면서, 4배 더 느리고 4배 더 세게 만드세요.',
       tray: ['internal_gear', 'gear_reduce', 'planetary', 'step_pulley'], solution: { a: 'planetary' },
       hint: '들어가는 축과 나오는 축이 한 줄에 있고, 여러 개의 작은 기어가 힘을 나눠 받는 장치를 떠올려 보세요.',
       explain: '먼저 감속 기어가 속도를 4분의 1로 줄이고 방향을 뒤집습니다. 유성 기어는 고리 기어를 고정하고 가운데 태양 기어를 돌리면, 유성 기어들을 잡은 팔이 같은 방향으로 4배 느리게 돌아요. 감속비는 곱해지므로 모두 16배 느리고 16배 센 회전이 되고, 베벨기어가 이를 세로 드릴 축에 전합니다.', movementNo: 505, baseScore: 150 },
 
-    { id: 26, band: 2, title: '꺾인 축의 환풍기', category: '공구', source: 'motor', sourceTraits: ['bent'], chain: [{ slot: 'a' }], load: 'fan',
+    { id: 26, band: 2, title: '꺾인 축의 환풍기', category: '공구', source: 'motor', sourceTraits: ['bent'], chain: [{ slot: 'a' }], load: 'fan', look: 'vent',
       story: '모터를 달 자리가 비좁아서 모터 축과 환풍기 축이 비스듬히 어긋났어요.', goal: '비스듬히 꺾인 두 축을 이어 환풍기를 시계 방향으로 빠르게 돌리세요.',
       tray: ['belt_open', 'universal_joint', 'idler_train', 'bevel'], solution: { a: 'universal_joint' },
       hint: '두 축 사이가 꺾여 있어도 돌면서 각도를 따라 움직일 수 있는 관절이 필요해요.',
@@ -3392,13 +3549,13 @@ G507.levels = [];
       hint: '두 원판을 꾹 붙이면 함께 돌고, 떼면 한쪽만 도는 장치를 생각해 보세요.',
       explain: '클러치는 마주 보는 두 원판을 붙이거나 떼는 장치예요. 붙이면 마찰력으로 함께 돌아 힘이 전달되고, 떼면 모터만 헛돌고 기계는 멈춥니다. 뒤에 있는 유성 기어가 속도를 4분의 1로 줄여 상자를 알맞은 빠르기로 옮겨요.', movementNo: 47, baseScore: 150 },
 
-    { id: 28, band: 2, title: '한 칸씩 도는 초콜릿 작업대', category: '기어', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }, { part: 'bevel' }], load: 'turntable', need: { kind: 'interm' },
+    { id: 28, band: 2, title: '한 칸씩 도는 초콜릿 작업대', category: '기어', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }, { part: 'bevel' }], load: 'turntable', look: 'choco', need: { kind: 'interm' },
       story: '초콜릿을 틀에 붓는 동안에는 작업대가 멈춰 있어야 해요.', goal: '작업대가 돌다가 멈추고, 다시 돌다가 멈추기를 되풀이하게 하세요.',
       tray: ['clutch', 'intermittent_gear', 'ratchet', 'step_pulley'], solution: { a: 'intermittent_gear' },
       hint: '톱니가 아주 조금만 있는 기어가 돌면, 맞물리지 않는 동안에는 어떤 일이 생길까요?',
       explain: '감속 기어로 먼저 느리게 만든 회전이 한 톱니 간헐 기어로 들어갑니다. 톱니가 닿는 동안에만 상대 기어가 한 칸 돌고, 나머지 시간에는 둥근 테두리가 상대를 붙잡아 멈춰 있어요. 이 끊어졌다 이어지는 회전을 베벨기어가 세로 작업대에 전합니다.', movementNo: 68, baseScore: 150 },
 
-    { id: 29, band: 2, title: '부드럽게 켜는 실톱', category: '크랭크', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }], load: 'saw', need: { traits: ['smooth'] },
+    { id: 29, band: 2, title: '부드럽게 켜는 실톱', category: '크랭크', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }], load: 'saw', look: 'board', need: { traits: ['smooth'] },
       story: '얇은 나무판은 톱날이 조금만 덜컥거려도 갈라져 버려요.', goal: '톱날을 덜컥거림 없이 고르고 부드럽게 앞뒤로 움직이세요.',
       tray: ['crank_slider', 'scotch_yoke', 'quick_return', 'rack_pinion'], solution: { a: 'scotch_yoke' },
       hint: '연결봉 대신, 긴 홈 안에서 핀이 미끄러지며 막대를 밀어 주는 방법이 있어요.',
@@ -3422,19 +3579,19 @@ G507.levels = [];
       hint: '캠의 테두리 모양이 막대의 빠르기를 정해요. 같은 각도를 돌 때마다 같은 거리를 밀어 주는 모양을 찾아보세요.',
       explain: '하트 캠은 테두리까지의 거리가 회전한 각도에 비례해 늘었다가 줄어드는 모양이에요. 그래서 캠이 일정하게 돌면 막대도 일정한 빠르기로 갔다가 돌아옵니다. 크랭크는 양 끝에서 느려지고 가운데에서 빨라지는 점이 달라요.', movementNo: 96, baseScore: 150 },
 
-    { id: 33, band: 2, title: '줄로 울리는 현관 종', category: '공구', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'bell',
-      story: '대문 밖에서 줄을 옆으로 당기면, 집 안의 종은 위아래로 흔들려야 울려요.', goal: '옆으로 당기는 움직임을 위아래 움직임으로 꺾어 종을 울리세요.',
+    { id: 33, band: 2, title: '줄로 울리는 대문 종', category: '공구', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'bell',
+      story: '대문 밖에서 줄을 옆으로 당기면, 지붕 아래 매달린 종은 위아래로 흔들려야 울려요.', goal: '옆으로 당기는 움직임을 위아래 움직임으로 꺾어 종을 울리세요.',
       tray: ['fixed_pulley', 'lever', 'bell_crank', 'movable_pulley'], solution: { a: 'bell_crank' },
       hint: '가운데를 핀으로 고정한 ㄱ자 모양 막대의 한쪽 끝을 당기면, 다른 끝은 어느 쪽으로 움직일까요?',
       explain: '벨 크랭크는 꺾인 곳을 축으로 도는 ㄱ자 모양의 지레예요. 한 팔을 좌우로 당기면 다른 팔은 위아래로 움직여 힘의 방향이 90° 바뀝니다. 옛날 집의 줄 초인종에 실제로 쓰여서 이런 이름이 붙었어요.', movementNo: 126, baseScore: 150 },
 
-    { id: 34, band: 2, title: '가죽에 구멍 뚫기', category: '공구', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'punch', need: { forceMin: 10 },
+    { id: 34, band: 2, title: '가죽에 구멍 뚫기', category: '공구', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'punch', look: 'leather', need: { forceMin: 10 },
       story: '두꺼운 가죽 허리띠에 구멍을 뚫으려면 손 힘의 10배가 필요해요.', goal: '당기는 힘을 10배로 키워 펀치를 누르세요.',
       tray: ['lever', 'block_tackle', 'toggle_joint', 'movable_pulley'], solution: { a: 'toggle_joint' },
       hint: '무릎처럼 꺾인 두 막대가 거의 일직선으로 펴지는 순간을 떠올려 보세요.',
       explain: '토글 조인트는 무릎처럼 이어진 두 막대의 가운데를 밀어 곧게 펴는 장치예요. 거의 일직선이 될수록 가운데가 많이 움직여도 끝은 아주 조금 움직이고, 그만큼 끝에 걸리는 힘이 크게 늘어납니다. 펀치나 압착기처럼 마지막 순간에 큰 힘이 필요한 곳에 써요.', movementNo: 140, baseScore: 150 },
 
-    { id: 35, band: 2, title: '발판 물 펌프', category: '펌프', source: 'foot_treadle', chain: [{ slot: 'a' }, { part: 'check_valve' }], load: 'water_tank',
+    { id: 35, band: 2, title: '발판 물 펌프', category: '펌프', source: 'foot_treadle', chain: [{ slot: 'a' }, { part: 'check_valve' }], load: 'water_tank', look: 'roof',
       story: '옥상 물탱크가 비었는데 전기가 없어요. 발판은 앞뒤로 까딱거릴 뿐이에요.', goal: '발판의 왕복 운동으로 물을 위쪽 탱크에 밀어 올리세요.',
       tray: ['archimedes_screw', 'piston_pump', 'crank_flywheel', 'hydraulic_press'], solution: { a: 'piston_pump' },
       hint: '왕복 운동을 그대로 받아 통 속의 물을 밀어내는 장치가 필요해요.',
@@ -3458,7 +3615,7 @@ G507.levels = [];
       hint: '펌프는 회전으로 물을 움직여요. 이번에는 거꾸로, 움직이는 물로 회전을 만들어야 해요.',
       explain: '물레방아는 흐르는 물이 날개를 밀어 바퀴를 돌립니다. 큰 바퀴라서 느리지만 돌리는 힘이 세요. 그 축에 이어진 커다란 맷돌 바퀴가 돌 통 안을 굴러가며 곡식을 갈아요. 옛 방앗간은 이렇게 전기 없이 물의 힘만으로 일했습니다.', movementNo: 430, baseScore: 150 },
 
-    { id: 39, band: 2, title: '손으로 누르는 수압 프레스', category: '펌프', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'press_plate', need: { forceMin: 20 },
+    { id: 39, band: 2, title: '손으로 누르는 수압 프레스', category: '펌프', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'press_plate', look: 'can', need: { forceMin: 20 },
       story: '빈 깡통 더미를 납작하게 누르려면 손 힘의 20배가 필요해요.', goal: '작은 힘을 20배로 키워 프레스를 누르세요.',
       tray: ['toggle_joint', 'block_tackle', 'hydraulic_press', 'lever'], solution: { a: 'hydraulic_press' },
       hint: '갇힌 액체는 누른 압력을 모든 곳에 똑같이 전해요. 좁은 통과 넓은 통을 이으면 어떻게 될까요?',
@@ -3497,7 +3654,7 @@ G507.levels = [];
       explain: '웜이 한 바퀴 돌 때 웜기어는 이 한 개만큼만 돌아서 16배 느려지고 힘은 16배 커집니다. 웜의 나사산은 경사가 완만해 웜기어가 거꾸로 웜을 돌리지 못하므로(자동 잠금) 손을 놓아도 짐이 버텨요. 그 회전을 드럼이 받아 밧줄을 감으면 상자가 올라갑니다.', movementNo: 31, baseScore: 200 },
 
     { id: 44, band: 3, title: '저절로 찧는 도장 망치', category: '캠', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'stamp_hammer', need: { traits: ['drop'] },
-      story: '도장을 수백 장 찍어야 해요. 망치가 천천히 올라갔다가 뚝 떨어지면 좋겠어요.', goal: '모터로 망치를 알맞은 빠르기로 들어 올렸다가 뚝 떨어뜨리기를 되풀이하세요.',
+      story: '도장을 수백 번 찍어야 해요. 망치가 천천히 올라갔다가 뚝 떨어지면 좋겠어요.', goal: '모터로 망치를 알맞은 빠르기로 들어 올렸다가 뚝 떨어뜨리기를 되풀이하세요.',
       tray: ['crank_slider', 'gear_reduce', 'cam_heart', 'cam_snail', 'gear_increase'], solution: { a: 'gear_reduce', b: 'cam_snail' },
       hint: '먼저 속도를 늦추세요. 그다음에는 올라갈 때와 내려올 때의 모양이 전혀 다른 바퀴가 필요해요.',
       explain: '감속 기어가 모터의 회전을 4배 느리게 하고 힘을 키웁니다. 달팽이 모양의 낙하 캠은 반지름이 서서히 커지며 막대를 밀어 올리다가, 턱에 이르면 반지름이 갑자기 줄어 망치가 중력으로 뚝 떨어져요. 크랭크나 하트 캠은 올라갈 때와 내려올 때가 비슷해 내려치는 힘이 생기지 않습니다.', movementNo: 85, baseScore: 200 },
@@ -3520,7 +3677,7 @@ G507.levels = [];
       hint: '흐르는 물은 먼저 회전으로 바꿔야 해요. 톱질은 갔다가 돌아오는 운동이에요.',
       explain: '물레방아는 물의 무게와 흐름을 받아 느리지만 힘센 회전을 만듭니다. 바퀴 축의 크랭크가 연결봉을 밀고 당기면 회전이 왕복 운동으로 바뀌어 톱날이 통나무를 켜요. 옛날의 수력 제재소가 바로 이 원리였습니다.', movementNo: 430, baseScore: 200 },
 
-    { id: 48, band: 3, title: '물레방아 쿵덕 방아', category: '캠', source: 'river', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'stamp_hammer', need: { traits: ['drop'] },
+    { id: 48, band: 3, title: '물레방아 쿵덕 방아', category: '캠', source: 'river', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'stamp_hammer', look: 'mortar', need: { traits: ['drop'] },
       story: '사람 대신 강물이 방아를 찧게 만들고 싶어요.', goal: '강물의 힘으로 방앗공이를 천천히 들어 올렸다가 뚝 떨어뜨리세요.',
       tray: ['crank_slider', 'cam_heart', 'water_wheel', 'piston_pump', 'cam_snail'], solution: { a: 'water_wheel', b: 'cam_snail' },
       hint: '물로 축을 돌린 다음, 그 축에 어떤 모양의 바퀴를 달면 "천천히 올리고 뚝 떨어뜨리기"가 될까요?',
@@ -3562,7 +3719,7 @@ G507.levels = [];
       hint: '먼저 열로 증기를 만들어야 해요. 그다음에는 압력이 지나치면 스스로 열리는 장치를 찾아보세요.',
       explain: '보일러는 불의 열로 물을 끓여 증기를 만듭니다. 갇힌 증기는 압력이 계속 높아지기 때문에, 안전 밸브가 정해진 압력을 넘으면 저절로 열려 남는 증기를 내보내요. 이 장치 덕분에 보일러가 폭발하지 않고 기적을 울릴 수 있습니다.', movementNo: 474, baseScore: 200 },
 
-    { id: 55, band: 3, title: '대장간 증기 해머', category: '증기', source: 'steam_supply', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'stamp_hammer',
+    { id: 55, band: 3, title: '대장간 증기 해머', category: '증기', source: 'steam_supply', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'stamp_hammer', look: 'forge',
       story: '증기 탱크에는 증기가 가득해요. 이 힘으로 망치가 계속 쿵쿵 내려치게 만들어 봐요.', goal: '증기의 힘으로 망치를 계속 오르내리게 하세요.',
       tray: ['steam_cylinder', 'safety_valve', 'cam_snail', 'slide_valve', 'crank_slider'], solution: { a: 'slide_valve', b: 'steam_cylinder' },
       hint: '피스톤이 한 번 밀리고 멈추지 않으려면 증기가 어느 쪽으로 들어가야 할까요? 순서도 중요해요.',
@@ -3580,7 +3737,7 @@ G507.levels = [];
       hint: '힘을 가장 많이 키우는 회전→직선 부품을 먼저 고르고, 그 힘을 한 번 더 키워 보세요.',
       explain: '나사는 한 바퀴 돌 때 나사산 한 칸만 나아가므로, 움직임이 16분의 1이 되는 대신 힘이 16배가 됩니다. 이어지는 지레가 힘을 다시 3배로 키워 모두 48배가 돼요. 힘이 커진 만큼 누르는 부분이 움직이는 거리는 아주 작아지는데, 이것이 일의 원리입니다.', movementNo: 102, baseScore: 200 },
 
-    { id: 58, band: 3, title: '한 칸씩 도는 작업대', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { part: 'bevel' }], load: 'turntable', need: { kind: 'interm', speedMax: 0.5 },
+    { id: 58, band: 3, title: '한 칸씩 도는 작업대', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { part: 'bevel' }], load: 'turntable', look: 'paint', need: { kind: 'interm', speedMax: 0.5 },
       story: '장난감에 색칠하는 작업대예요. 칠하는 동안은 멈추고, 다 칠하면 다음 칸으로 돌아야 해요.', goal: '작업대가 천천히, 돌다 멈추다를 되풀이하게 하세요. (축을 세우는 베벨기어는 이미 놓여 있어요.)',
       tray: ['idler_train', 'intermittent_gear', 'crank_slider', 'gear_increase', 'gear_reduce'], solution: { a: 'gear_reduce', b: 'intermittent_gear' },
       hint: '속도를 줄이는 부품과, 계속 도는 회전을 "한 칸씩"으로 바꾸는 부품이 필요해요.',
@@ -3613,7 +3770,7 @@ window.G507 = window.G507 || {};
       hint: '증기를 번갈아 보내기 → 밀고 당기기 → 빙글빙글 돌리기, 이렇게 세 단계로 나눠 생각해 보세요.',
       explain: '보일러의 증기를 미끄럼 밸브가 실린더의 양쪽에 번갈아 넣어 줍니다. 그러면 피스톤이 앞뒤로 계속 왕복해요. 마지막으로 크랭크가 이 왕복을 회전으로 바꾸고, 무거운 플라이휠의 관성이 힘이 0이 되는 사점을 넘겨 주어 바퀴가 고르게 굴러갑니다.', movementNo: 145, baseScore: 250 },
 
-    { id: 62, band: 4, title: '옥상 물탱크 양수기', category: '펌프', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'check_valve' }], load: 'water_tank', need: { speedMax: 2, forceMin: 4 },
+    { id: 62, band: 4, title: '옥상 물탱크 양수기', category: '펌프', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'check_valve' }], load: 'water_tank', look: 'roof', need: { speedMax: 2, forceMin: 4 },
       story: '학교 옥상 물탱크가 비었어요. 모터는 빠르지만 힘이 약해서 물을 그대로 밀어 올리지 못해요.', goal: '빠른 모터로 펌프를 천천히, 힘 있게 움직여 물탱크를 채우세요.',
       tray: ['piston_pump', 'gear_increase', 'rack_pinion', 'gear_reduce', 'archimedes_screw', 'crank_slider'], solution: { a: 'gear_reduce', b: 'crank_slider', c: 'piston_pump' },
       hint: '이 펌프는 왕복 운동으로 물을 밀어요. 모터의 회전을 먼저 알맞은 세기로 바꾼 다음, 왕복으로 바꿔 보세요.',
@@ -3631,7 +3788,7 @@ window.G507 = window.G507 || {};
       hint: '짐이 거꾸로 축을 돌리려 해도 꿈쩍하지 않는 기어가 있어요. 줄을 당기는 방향과 승강기가 가는 방향도 비교해 보세요.',
       explain: '웜기어는 모터의 회전을 16배 느리고 16배 세게 만듭니다. 게다가 이런 웜기어는 짐의 무게가 거꾸로 웜을 돌릴 수 없어서 스스로 잠겨요. 드럼이 밧줄을 감아 당기면, 고정 도르래가 당기는 방향을 반대로 바꾸어 승강기가 올라갑니다. 실제 승강기에는 안전을 위해 브레이크도 따로 달아요.', movementNo: 31, baseScore: 250 },
 
-    { id: 65, band: 4, title: '아주 무거운 돌 들기', category: '도르래', source: 'hand_crank', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'crane_hook', need: { forceMin: 16 },
+    { id: 65, band: 4, title: '아주 무거운 돌 들기', category: '도르래', source: 'hand_crank', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'crane_hook', look: 'stone', need: { forceMin: 16 },
       story: '돌탑을 쌓으려면 내 힘의 16배나 되는 무거운 돌을 들어야 해요. 가진 것은 손 크랭크 하나뿐이에요.', goal: '손의 힘을 16배로 키워 무거운 짐을 위로 들어 올리세요.',
       tray: ['movable_pulley', 'winch_drum', 'gear_increase', 'block_tackle', 'fixed_pulley', 'gear_reduce'], solution: { a: 'gear_reduce', b: 'winch_drum', c: 'block_tackle' },
       hint: '한 번에 16배를 만들 수 없다면 4배를 두 번 만들어 보세요. 회전을 키우는 부품과 줄의 힘을 키우는 부품이 따로 있어요.',
@@ -3691,7 +3848,7 @@ window.G507 = window.G507 || {};
       hint: '주름진 바람통은 눌렀다 벌렸다 해야 바람이 나와요. 물의 흐름을 그런 움직임으로 바꾸려면 두 단계가 필요해요.',
       explain: '물레방아가 강물의 흐름을 느리고 힘센 회전으로 바꿉니다. 크랭크와 연결봉은 그 회전을 밀고 당기는 왕복 운동으로 바꿔요. 풀무가 벌어질 때는 공기가 들어오고, 눌릴 때는 공기가 화로로 나가 산소를 많이 보내 주기 때문에 불이 세게 타오릅니다.', movementNo: 453, baseScore: 250 },
 
-    { id: 75, band: 4, title: '한 칸씩 도는 작업대', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'turntable', need: { kind: 'interm', axis: 'v', dir: 1, speedMax: 0.25 },
+    { id: 75, band: 4, title: '한 칸씩 도는 작업대', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'turntable', look: 'dolls', need: { kind: 'interm', axis: 'v', dir: 1, speedMax: 0.25 },
       story: '둥근 작업대가 돌다가 잠깐 멈추면, 그 사이에 인형에 색을 칠해요. 계속 돌기만 하면 칠할 수가 없어요.', goal: '세로축 작업대가 아주 천천히, 돌다 멈추다를 되풀이하며 시계 방향으로 돌게 하세요.',
       tray: ['ratchet', 'gear_reduce', 'belt_open', 'intermittent_gear', 'gear_increase', 'bevel'], solution: { a: 'gear_reduce', b: 'intermittent_gear', c: 'bevel' },
       hint: '이가 거의 없는 기어가 다른 기어를 돌리면 어떻게 될까요? 작업대의 축이 어느 쪽으로 서 있는지도 살펴보세요.',
@@ -3715,7 +3872,7 @@ window.G507 = window.G507 || {};
       hint: '64는 4 × 16이에요. 한 바퀴 돌 때 아주 조금만 나아가는 부품을 찾아보세요.',
       explain: '엇걸이 벨트가 방향을 뒤집고, 감속 기어가 회전을 4배 느리고 세게 만들면서 방향을 다시 바로잡습니다. 나사는 한 바퀴 돌 때 나사산 한 칸만 나아가요. 빙 둘러 감긴 긴 빗면을 따라 조금씩 미는 셈이라 힘이 16배로 커집니다. 모두 4 × 16 = 64배의 힘이에요. 실제로는 마찰 때문에 이보다 조금 약해집니다.', movementNo: 102, baseScore: 250 },
 
-    { id: 79, band: 4, title: '안전한 증기 망치', category: '증기', source: 'fire', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'steam_cylinder' }], load: 'stamp_hammer', need: { traits: ['safe'] },
+    { id: 79, band: 4, title: '안전한 증기 망치', category: '증기', source: 'fire', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'steam_cylinder' }], load: 'stamp_hammer', look: 'forge', need: { traits: ['safe'] },
       story: '증기 망치로 쇠를 두드리는 대장간이에요. 불을 너무 세게 때면 보일러 속 압력이 위험할 만큼 높아질 수 있어요.', goal: '불로 만든 증기로 망치를 계속 움직이되, 압력이 너무 높아지면 증기가 빠져나가게 하세요.',
       tray: ['slide_valve', 'check_valve', 'boiler', 'crank_flywheel', 'safety_valve', 'piston_pump'], solution: { a: 'boiler', b: 'safety_valve', c: 'slide_valve' },
       hint: '열을 증기로 바꾸고, 위험한 압력을 막고, 피스톤의 양쪽에 번갈아 보내는 일이 모두 필요해요.',
@@ -3742,7 +3899,7 @@ window.G507 = window.G507 || {};
       explain: '보일러가 불의 열로 물을 끓여 증기를 만듭니다. 미끄럼 밸브가 증기를 피스톤의 양쪽에 번갈아 넣어 주면 실린더 속 피스톤이 쉬지 않고 왕복해요. 크랭크가 이 왕복을 회전으로 바꾸고, 무거운 플라이휠의 관성이 힘이 0이 되는 사점을 넘겨 바퀴가 고르게 돕니다.', movementNo: 418, baseScore: 300 },
 
     { id: 82, band: 5, title: '광산 승강기 감아올리기', category: '증기', source: 'steam_supply',
-      chain: [{ part: 'slide_valve' }, { part: 'steam_cylinder' }, { slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'fixed_pulley' }], load: 'elevator', need: { forceMin: 12, speedMin: 0.2, traits: null },
+      chain: [{ part: 'slide_valve' }, { part: 'steam_cylinder' }, { slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'fixed_pulley' }], load: 'elevator', look: 'mine', need: { forceMin: 12, speedMin: 0.2, traits: null },
       story: '깊은 광산에서 일을 마친 광부들이 승강기에 탔어요. 피스톤은 왕복하는데, 밧줄은 계속 감아야 해요.', goal: '증기 피스톤의 힘을 키워 무거운 승강기를 위로 끌어 올리세요.',
       tray: ['gear_increase', 'winch_drum', 'crank_flywheel', 'belt_cross', 'planetary', 'gear_reduce', 'crank_slider'], solution: { a: 'crank_flywheel', b: 'gear_reduce', c: 'winch_drum' },
       hint: '먼저 왕복을 회전으로 바꾸고, 느리지만 센 회전으로 만든 다음, 줄을 감아 보세요. 마지막 도르래에서 방향이 한 번 뒤집히는 것도 잊지 마세요.',
@@ -3757,7 +3914,7 @@ window.G507 = window.G507 || {};
 
     { id: 84, band: 5, title: '증기로 물 퍼 올리기', category: '펌프', source: 'steam_supply',
       chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'water_tank',
-      story: '탄광 바닥에 물이 차올라요! 증기 기관은 원래 이런 물을 퍼내려고 만들어졌어요.', goal: '증기의 힘으로 물을 퍼 올리고, 올린 물이 도로 내려오지 않게 하세요.',
+      story: '탄광 바닥에 물이 차올라요! 증기 기관은 원래 이런 물을 퍼내려고 만들어졌어요.', goal: '증기의 힘으로 물을 위쪽 물탱크로 퍼 올리고, 올린 물이 도로 내려오지 않게 하세요.',
       tray: ['check_valve', 'centrifugal_pump', 'steam_cylinder', 'crank_flywheel', 'piston_pump', 'safety_valve', 'slide_valve'], solution: { a: 'slide_valve', b: 'steam_cylinder', c: 'piston_pump', d: 'check_valve' },
       hint: '피스톤의 왕복을 굳이 회전으로 바꾸지 않아도 물을 밀 수 있어요. 밸브마다 맡은 일이 다르니 설명을 잘 읽어 보세요.',
       explain: '미끄럼 밸브가 증기를 양쪽에 번갈아 넣어 실린더의 피스톤을 왕복시킵니다. 그 막대가 펌프의 피스톤을 곧바로 밀고 당겨 물을 내보내요. 체크 밸브는 물이 앞으로 갈 때만 열리고 되돌아오려 하면 닫혀서, 올라간 물이 내려오지 않습니다. 이렇게 왕복을 왕복 그대로 쓰면 부품이 줄어들어요.', movementNo: 450, baseScore: 300 },
@@ -3784,7 +3941,7 @@ window.G507 = window.G507 || {};
       explain: '크랭크와 플라이휠이 발판의 왕복을 회전으로 바꿉니다. 증속 기어가 4배 빠르게 하면서 방향을 뒤집고, 평기어 한 쌍이 방향을 다시 되돌려 놓아요. 열린 벨트는 방향을 바꾸지 않고 멀리까지 회전을 전하고, 베벨기어가 축을 세로로 꺾어 드릴을 돌립니다. 빨라진 만큼 힘은 약해지므로 가는 구멍을 뚫기에 알맞아요.', movementNo: 25, baseScore: 300 },
 
     { id: 88, band: 5, title: '멈출 수 있는 자동 방아', category: '캠', source: 'motor',
-      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'stamp_hammer', need: { speedMax: 2, forceMin: 4, traits: ['switchable', 'drop'] },
+      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'stamp_hammer', look: 'tteok', need: { speedMax: 2, forceMin: 4, traits: ['switchable', 'drop'] },
       story: '떡방앗간의 모터는 하루 종일 돌아요. 떡을 뒤집을 때만 방아를 잠깐 멈추고 싶어요.', goal: '방아를 천천히 들어 올렸다 뚝 떨어뜨리고, 모터를 끄지 않고도 멈출 수 있게 하세요.',
       tray: ['cam_heart', 'gear_reduce', 'belt_open', 'cam_snail', 'crank_slider', 'clutch', 'gear_increase'], solution: { a: 'clutch', b: 'gear_reduce', c: 'cam_snail' },
       hint: '해야 할 일이 세 가지예요. 이었다 끊기, 느리고 세게 하기, 그리고 올렸다가 갑자기 놓아 버리기.',
@@ -3798,7 +3955,7 @@ window.G507 = window.G507 || {};
       explain: '감속 기어가 힘을 4배로 키우고, 크랭크와 연결봉이 회전을 왕복으로 바꿉니다. 지레가 3배, 토글 조인트가 10배를 더해 4 × 3 × 10 = 120배의 힘이 돼요. 토글 조인트는 굽은 두 팔이 곧게 펴지기 직전에 아주 큰 힘을 냅니다. 대신 움직이는 거리와 빠르기는 그만큼 줄어들어, 일의 양은 늘어나지 않아요.', movementNo: 140, baseScore: 300 },
 
     { id: 90, band: 5, title: '손으로 돌리는 기중기', category: '도르래', source: 'hand_crank', sourceSignal: { dir: -1 },
-      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'crane_hook', need: { forceMin: 30, speedMin: 0.03, traits: ['held'] },
+      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'crane_hook', look: 'stone', need: { forceMin: 30, speedMin: 0.03, traits: ['held'] },
       story: '돌다리를 쌓는 공사장이에요. 혼자서 커다란 돌을 들어 올리고, 잠깐 손을 놓고 쉬기도 해야 해요.', goal: '손 크랭크의 힘을 30배 넘게 키워 돌을 위로 올리고, 손을 놓아도 내려오지 않게 하세요.',
       tray: ['ratchet', 'movable_pulley', 'worm', 'block_tackle', 'gear_reduce', 'fixed_pulley', 'winch_drum'], solution: { a: 'worm', b: 'winch_drum', c: 'fixed_pulley', d: 'movable_pulley' },
       hint: '손을 놓아도 거꾸로 돌지 않는 기어로 시작해 줄을 감아요. 그다음 당기는 방향을 바꾸는 바퀴와 힘을 2배로 만드는 바퀴를 떠올려 보세요.',
@@ -3847,7 +4004,7 @@ window.G507 = window.G507 || {};
       explain: '추가 줄을 당기면 랙이 곧게 움직이며 피니언을 돌려, 직선 운동이 회전 운동으로 바뀝니다. 증속 기어가 회전을 4배 빠르게 하고 방향을 반대로 바꿔요. 플라이휠은 무거운 관성으로 회전을 고르게 하고, 베벨기어가 누운 축을 세로로 꺾어 무대를 돌립니다. 높은 곳에 있던 추의 위치 에너지가 무대의 운동 에너지로 바뀌는 거예요.', movementNo: 113, baseScore: 300 },
 
     { id: 97, band: 5, title: '대형 증기 해머', category: '증기', source: 'fire',
-      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'stamp_hammer', need: { forceMin: 12, speedMax: 1 },
+      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'stamp_hammer', look: 'wheel', need: { forceMin: 12, speedMax: 1 },
       story: '기차 바퀴를 두드려 만들 커다란 해머예요. 너무 무거워서 피스톤의 힘만으로는 꿈쩍도 안 해요.', goal: '증기 피스톤의 힘을 3배로 키워 대형 해머를 계속 오르내리게 하세요.',
       tray: ['block_tackle', 'slide_valve', 'bell_crank', 'boiler', 'lever', 'safety_valve', 'steam_cylinder'], solution: { a: 'boiler', b: 'slide_valve', c: 'steam_cylinder', d: 'lever' },
       hint: '줄은 당길 수만 있고 밀 수는 없어요. 왕복하는 막대의 힘은 받침점을 가진 부품으로 키워 보세요.',
@@ -3855,13 +4012,13 @@ window.G507 = window.G507 || {};
 
     { id: 98, band: 5, title: '풍차로 퍼 올리는 체인 물펌프', category: '펌프', source: 'windmill',
       chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'water_tank', need: { forceMin: 8 },
-      story: '바다보다 낮은 마을에 물이 고였어요. 바람이 약해질 때도 퍼 올린 물이 되돌아오면 안 돼요.', goal: '풍차의 회전을 느리고 세게 바꿔 많은 물을 올리고, 물이 되돌아오지 않게 하세요.',
+      story: '바다보다 낮은 마을에 물이 고였어요. 바람이 약해질 때도 퍼 올린 물이 되돌아오면 안 돼요.', goal: '풍차의 회전을 느리고 세게 바꿔 많은 물을 물탱크로 올리고, 물이 되돌아오지 않게 하세요.',
       tray: ['centrifugal_pump', 'gear_reduce', 'piston_pump', 'check_valve', 'bevel', 'gear_increase', 'chain_pump'], solution: { a: 'bevel', b: 'gear_reduce', c: 'chain_pump', d: 'check_valve' },
       hint: '물을 올리는 방법마다 필요한 운동이 달라요. 느리게 돌아도 괜찮은 것을 고르고, 되돌아오는 길은 막아 주세요.',
       explain: '베벨기어가 풍차의 누운 축을 세워 탑 아래로 회전을 내려보냅니다. 감속 기어가 4배 느리고 4배 세게 만들어 많은 물의 무게를 이겨 내요. 체인 펌프는 사슬에 달린 판들이 관 속의 물을 가두어 끌어 올리므로 천천히 돌아도 물이 올라옵니다. 체크 밸브는 바람이 멎었을 때 물이 거꾸로 흐르는 것을 한 번 더 막아 줘요.', movementNo: 462, baseScore: 300 },
 
     { id: 99, band: 5, title: '안전한 화물 승강기', category: '복합', source: 'motor',
-      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'elevator', need: { forceMin: 12, traits: ['held', 'switchable'] },
+      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'elevator', look: 'cargo', need: { forceMin: 12, traits: ['held', 'switchable'] },
       story: '모터는 건물 반대편에서 계속 돌고 있어요. 승강기는 층마다 멈춰야 하고, 멈춘 뒤에 떨어지면 절대 안 돼요.', goal: '멀리 있는 모터로 승강기를 올리되, 원할 때 멈추고 멈춘 자리에서 떨어지지 않게 하세요.',
       tray: ['gear_reduce', 'winch_drum', 'clutch', 'belt_cross', 'worm', 'fixed_pulley', 'belt_open'], solution: { a: 'belt_open', b: 'clutch', c: 'worm', d: 'winch_drum' },
       hint: '멀리 보내기, 이었다 끊기, 세게 하면서 거꾸로 돌지 않게 하기, 줄 감기가 하나씩 필요해요. 줄이 감기는 방향도 확인하세요.',

@@ -115,6 +115,8 @@ window.G507 = window.G507 || {};
     return null;
   }
 
+  // 부하의 이름: 레벨의 look(그림 변형)에 맞는 이름이 있으면 그것을 쓴다
+  function loadName(level) { var L = G507.loads[level.load]; return (L.looks && L.looks[level.look]) || L.name; }
   function partAt(level, assignment, i) { var c = level.chain[i]; return c.part || (assignment && assignment[c.slot]) || null; }
   function simulate(level, assignment) {
     var src = G507.sources[level.source], load = G507.loads[level.load], signals = [], i, n = level.chain.length, s, r;
@@ -136,7 +138,7 @@ window.G507 = window.G507 || {};
       s = sig(r); signals.push(s);
     }
     var need = needOf(level);
-    r = checkNeed(s, need, load.name, level.load);
+    r = checkNeed(s, need, loadName(level), level.load);
     if (!r && load.check) { var q = load.check(s, need); if (q && !q.ok) r = q; }
     if (r) { var f = bad(n, r); f.mismatch = (arr(need.kind).length && arr(need.kind).indexOf(s.kind) < 0) || !!(need.axis && need.axis !== s.axis); return f; }
     return { ok: true, signals: signals, failAt: -1, fail: '', show: '' };
@@ -723,7 +725,7 @@ window.G507 = window.G507 || {};
       st.forEach(function (o, k) {
         if (k > n || !o.def) { names.push(null); return; }
         var fixed = k > 0 && level.chain[k - 1].part;
-        names.push(label(chips, o.pos.x + o.w / 2, tableY(o), k === 0 ? src.name : fixed ? '🔒 ' + o.def.name : o.def.name, { 'class': 'eng-chip' }));
+        names.push(label(chips, o.pos.x + o.w / 2, tableY(o), k === 0 ? src.name : fixed ? '🔒 ' + o.def.name : k > n ? loadName(level) : o.def.name, { 'class': 'eng-chip' }));
         fitText(names[k], o.w - 10);
       });
       V = { L: L, st: st, links: links, sim: sim, disp: disp, names: names, assign: a, rest: makeDrive(level, a, disp, n).step(0) };

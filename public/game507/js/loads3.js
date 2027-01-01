@@ -4,6 +4,7 @@
   'use strict';
   var K = G.kit, C = K.C, PI = Math.PI, TAU = PI * 2;
   function add(d) { G.registerLoad(d); }
+  function lookOf(c) { return (c.level && c.level.look) || ''; } // 레벨의 그림 변형 이름
   function goal(c, x, y, r) { var d = c.need && c.need.dir; if (d) K.rotArrow(c.g, x, y, r, d > 0 ? -62 : -118, 52 * d, C.green, true); }
   function n1(v) { return v.toFixed(1); }
   function show(n, v) { n.setAttribute('opacity', K.clamp(v, 0, 1).toFixed(2)); }
@@ -13,11 +14,17 @@
   function back(t) { var u = K.mod(t, 2.2) / 2.2; return 0.55 * (u < 0.5 ? K.ease(u * 2) : 1 - K.ease(u * 2 - 1)); }
   function falling(t) { return K.mod(t, 2.2) >= 1.1; }
 
-  add({ id: 'water_tank', name: '물탱크', need: { kind: 'flow', dir: 1, traits: ['held'] }, ports: { in: { x: 20, y: 150 } },
+  add({ id: 'water_tank', name: '물탱크', looks: { roof: '옥상 물탱크' }, need: { kind: 'flow', dir: 1, traits: ['held'] }, ports: { in: { x: 20, y: 150 } },
     draw: function (c) {
       var g = c.g, i, TOP = 52, BOT = 152;
-      K.path(g, 'M150 166L126 298M274 166L298 298', 'none', { 'stroke-width': 13, stroke: C.woodD });
-      K.path(g, 'M143 202L288 252M281 202L136 252M136 252H288M143 202H281', 'none', { 'stroke-width': 4, stroke: C.woodD });
+      if (lookOf(c) === 'roof') { // 건물 옥상 위의 탱크
+        K.rect(g, 108, 176, 216, 124, '#d98f74');
+        for (i = 0; i < 8; i++) K.rect(g, 122 + (i % 4) * 50, i < 4 ? 226 : 266, 34, 26, '#cfeaf7', 2, { 'stroke-width': 2 });
+        K.rect(g, 100, 166, 232, 14, C.steel, 3);
+      } else {
+        K.path(g, 'M150 166L126 298M274 166L298 298', 'none', { 'stroke-width': 13, stroke: C.woodD });
+        K.path(g, 'M143 202L288 252M281 202L136 252M136 252H288M143 202H281', 'none', { 'stroke-width': 4, stroke: C.woodD });
+      }
       K.rect(g, 132, 154, 160, 14, C.wood, 3);
       K.rect(g, 142, TOP - 4, 140, BOT - TOP + 6, '#eef7fb', 6);
       var water = K.rect(g, 145, BOT, 134, 0, C.water, 0, { stroke: 'none' }), wave = K.path(g, '', 'none', { stroke: '#fff', 'stroke-width': 3.5 });
@@ -167,18 +174,30 @@
       } };
     } });
 
-  add({ id: 'elevator', name: '승강기', need: { kind: 'lin', dir: 1, forceMin: 2, traits: ['held'] }, travel: 130, ports: { in: { x: 20, y: 150 } },
+  add({ id: 'elevator', name: '승강기', looks: { mine: '광산 승강기', cargo: '화물 승강기' }, need: { kind: 'lin', dir: 1, forceMin: 2, traits: ['held'] }, travel: 130, ports: { in: { x: 20, y: 150 } },
     draw: function (c) {
-      var g = c.g, r = 17, PXL = 46, TOP = 36, X = 246, Y0 = 188;
-      K.rect(g, 190, 24, 112, 276, '#dfe8ee', 2); K.path(g, 'M200 24V300M292 24V300', 'none', { 'stroke-width': 3, stroke: C.steelD });
-      [[294, '1'], [229, '2'], [164, '3']].forEach(function (q) { K.rect(g, 302, q[0], 36, 10, C.stone, 1); word(g, 320, q[0] - 8, q[1] + '층', 16); });
+      var g = c.g, r = 17, PXL = 46, TOP = 36, X = 246, Y0 = 188, look = lookOf(c), mine = look === 'mine';
+      var FL = mine ? ['지하2', '지하1', '지상'] : ['1층', '2층', '3층'];
+      if (mine) { // 땅속 갱도: 흙과 돌, 버팀목
+        K.path(g, 'M160 64L190 52H302L338 66V300H160L172 250L156 200L170 150L154 104Z', '#a8876a');
+        [[172, 120], [176, 230], [322, 96], [318, 272], [180, 282]].forEach(function (q) { K.ellipse(g, q[0], q[1], 9, 6, C.stone, { 'stroke-width': 2 }); });
+      }
+      K.rect(g, 190, 24, 112, 276, mine ? '#5f4a3a' : '#dfe8ee', 2);
+      if (mine) K.path(g, 'M190 100H302M190 176H302', 'none', { stroke: C.woodD, 'stroke-width': 7 }); K.path(g, 'M200 24V300M292 24V300', 'none', { 'stroke-width': 3, stroke: C.steelD });
+      [294, 229, 164].forEach(function (y, i) { K.rect(g, 302, y, 36, 10, C.stone, 1); word(g, 320, y - 8, FL[i], mine ? 13 : 16); });
       K.rect(g, 14, 6, 310, 12, C.steelD, 3);
       var bar = K.rod(g, { w: 12 }), ps = [K.pulley(g, { x: PXL, y: 150 - r, r: r - 3 }), K.pulley(g, { x: PXL, y: TOP, r: r - 3 }), K.pulley(g, { x: X - r, y: TOP, r: r - 3 })];
       var rp = K.rope(g), lug = K.circle(g, 0, 0, 5, C.red, { 'stroke-width': 2 });
       var car = K.group(g); K.rect(car, -40, 14, 80, 98, C.brass, 6); K.rect(car, -30, 30, 60, 70, '#fff8e6', 3, { 'stroke-width': 2 }); K.rect(car, -12, 2, 24, 14, C.brassD, 3);
-      var who = K.group(car); K.person(who, -2, 100, C.teal, 0.4); var hand = K.path(car, '', 'none', { stroke: C.skin, 'stroke-width': 6 });
+      var who = K.group(car);
+      if (look === 'cargo') { // 짐 상자
+        [[-27, 72, 28, 28], [1, 74, 26, 26], [-14, 46, 28, 26]].forEach(function (q) { K.rect(who, q[0], q[1], q[2], q[3], C.wood, 2, { 'stroke-width': 2 }); K.path(who, 'M' + q[0] + ' ' + (q[1] + 9) + 'h' + q[2] + 'M' + (q[0] + q[2] / 2) + ' ' + q[1] + 'v9', 'none', { stroke: C.woodD, 'stroke-width': 2 }); });
+      } else if (mine) { // 안전모를 쓴 광부들
+        [[-13, C.teal], [13, '#4a8fd0']].forEach(function (q) { K.person(who, q[0], 100, q[1], 0.38); K.path(who, 'M' + (q[0] - 10) + ' 42Q' + (q[0] - 10) + ' 30 ' + q[0] + ' 30Q' + (q[0] + 10) + ' 30 ' + (q[0] + 10) + ' 42Z', C.brass, { 'stroke-width': 2 }); K.circle(who, q[0], 36, 3, '#fff', { 'stroke-width': 1.5 }); });
+      } else K.person(who, -2, 100, C.teal, 0.4);
+      var hand = K.path(car, '', 'none', { stroke: C.skin, 'stroke-width': 6 });
       K.rect(car, -30, 30, 60, 70, 'none', 3, { 'stroke-width': 2 }); var doorL = K.rect(car, -30, 30, 14, 70, C.tealL, 1, { 'stroke-width': 2, 'fill-opacity': 0.5 }), doorR = K.rect(car, 16, 30, 14, 70, C.tealL, 1, { 'stroke-width': 2, 'fill-opacity': 0.5 });
-      var disp = K.group(g); K.rect(disp, 100, 44, 76, 44, C.ink, 8); var num = word(disp, 138, 75, '1층', 24);
+      var disp = K.group(g); K.rect(disp, 100, 44, 76, 44, C.ink, 8); var num = word(disp, 138, 75, FL[0], mine ? 20 : 24);
       var arr = K.arrow(g, 138, 140, 138, 102, C.green, true), down = K.arrow(g, 138, 102, 138, 140, C.bad);
       var ding = word(g, 120, 260, '띵! 도착', 22, '#2e9e5b');
       return { update: function (t, a, o, s) {
@@ -189,9 +208,9 @@
         K.place(car, X, y);
         var arrived = s.ok && s.p > 0.96, gap = arrived ? 1 : K.clamp(1 - s.p * 5, 0, 1); // 문: 아래층에서 타고, 도착하면 열린다
         K.set(doorL, { x: -30, width: n1(30 - 20 * gap) }); K.set(doorR, { x: n1(20 * gap), width: n1(30 - 20 * gap) });
-        hand.setAttribute('d', arrived ? 'M4 66L12 58L' + n1(14 + 5 * Math.sin(t * 12)) + ' 46' : '');
+        hand.setAttribute('d', arrived && look !== 'cargo' ? 'M4 66L12 58L' + n1(14 + 5 * Math.sin(t * 12)) + ' 46' : '');
         var slip = s.show === 'leak' && falling(t);
-        num.textContent = (s.p > 0.75 ? 3 : s.p > 0.3 ? 2 : 1) + '층'; num.style.fill = '#ffd24d'; num.style.stroke = 'none';
+        num.textContent = FL[s.p > 0.75 ? 2 : s.p > 0.3 ? 1 : 0]; num.style.fill = '#ffd24d'; num.style.stroke = 'none';
         show(arr, run && !slip && (s.ok || s.show === 'leak') ? 1 : !run ? 0.6 : 0); show(down, slip || s.show === 'reverse' ? 1 : 0); show(ding, arrived ? 1 : 0);
       } };
     } });

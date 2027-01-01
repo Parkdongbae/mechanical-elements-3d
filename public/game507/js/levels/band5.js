@@ -10,7 +10,7 @@
       explain: '보일러가 불의 열로 물을 끓여 증기를 만듭니다. 미끄럼 밸브가 증기를 피스톤의 양쪽에 번갈아 넣어 주면 실린더 속 피스톤이 쉬지 않고 왕복해요. 크랭크가 이 왕복을 회전으로 바꾸고, 무거운 플라이휠의 관성이 힘이 0이 되는 사점을 넘겨 바퀴가 고르게 돕니다.', movementNo: 418, baseScore: 300 },
 
     { id: 82, band: 5, title: '광산 승강기 감아올리기', category: '증기', source: 'steam_supply',
-      chain: [{ part: 'slide_valve' }, { part: 'steam_cylinder' }, { slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'fixed_pulley' }], load: 'elevator', need: { forceMin: 12, speedMin: 0.2, traits: null },
+      chain: [{ part: 'slide_valve' }, { part: 'steam_cylinder' }, { slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { part: 'fixed_pulley' }], load: 'elevator', look: 'mine', need: { forceMin: 12, speedMin: 0.2, traits: null },
       story: '깊은 광산에서 일을 마친 광부들이 승강기에 탔어요. 피스톤은 왕복하는데, 밧줄은 계속 감아야 해요.', goal: '증기 피스톤의 힘을 키워 무거운 승강기를 위로 끌어 올리세요.',
       tray: ['gear_increase', 'winch_drum', 'crank_flywheel', 'belt_cross', 'planetary', 'gear_reduce', 'crank_slider'], solution: { a: 'crank_flywheel', b: 'gear_reduce', c: 'winch_drum' },
       hint: '먼저 왕복을 회전으로 바꾸고, 느리지만 센 회전으로 만든 다음, 줄을 감아 보세요. 마지막 도르래에서 방향이 한 번 뒤집히는 것도 잊지 마세요.',
@@ -25,7 +25,7 @@
 
     { id: 84, band: 5, title: '증기로 물 퍼 올리기', category: '펌프', source: 'steam_supply',
       chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'water_tank',
-      story: '탄광 바닥에 물이 차올라요! 증기 기관은 원래 이런 물을 퍼내려고 만들어졌어요.', goal: '증기의 힘으로 물을 퍼 올리고, 올린 물이 도로 내려오지 않게 하세요.',
+      story: '탄광 바닥에 물이 차올라요! 증기 기관은 원래 이런 물을 퍼내려고 만들어졌어요.', goal: '증기의 힘으로 물을 위쪽 물탱크로 퍼 올리고, 올린 물이 도로 내려오지 않게 하세요.',
       tray: ['check_valve', 'centrifugal_pump', 'steam_cylinder', 'crank_flywheel', 'piston_pump', 'safety_valve', 'slide_valve'], solution: { a: 'slide_valve', b: 'steam_cylinder', c: 'piston_pump', d: 'check_valve' },
       hint: '피스톤의 왕복을 굳이 회전으로 바꾸지 않아도 물을 밀 수 있어요. 밸브마다 맡은 일이 다르니 설명을 잘 읽어 보세요.',
       explain: '미끄럼 밸브가 증기를 양쪽에 번갈아 넣어 실린더의 피스톤을 왕복시킵니다. 그 막대가 펌프의 피스톤을 곧바로 밀고 당겨 물을 내보내요. 체크 밸브는 물이 앞으로 갈 때만 열리고 되돌아오려 하면 닫혀서, 올라간 물이 내려오지 않습니다. 이렇게 왕복을 왕복 그대로 쓰면 부품이 줄어들어요.', movementNo: 450, baseScore: 300 },
@@ -52,7 +52,7 @@
       explain: '크랭크와 플라이휠이 발판의 왕복을 회전으로 바꿉니다. 증속 기어가 4배 빠르게 하면서 방향을 뒤집고, 평기어 한 쌍이 방향을 다시 되돌려 놓아요. 열린 벨트는 방향을 바꾸지 않고 멀리까지 회전을 전하고, 베벨기어가 축을 세로로 꺾어 드릴을 돌립니다. 빨라진 만큼 힘은 약해지므로 가는 구멍을 뚫기에 알맞아요.', movementNo: 25, baseScore: 300 },
 
     { id: 88, band: 5, title: '멈출 수 있는 자동 방아', category: '캠', source: 'motor',
-      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'stamp_hammer', need: { speedMax: 2, forceMin: 4, traits: ['switchable', 'drop'] },
+      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'stamp_hammer', look: 'tteok', need: { speedMax: 2, forceMin: 4, traits: ['switchable', 'drop'] },
       story: '떡방앗간의 모터는 하루 종일 돌아요. 떡을 뒤집을 때만 방아를 잠깐 멈추고 싶어요.', goal: '방아를 천천히 들어 올렸다 뚝 떨어뜨리고, 모터를 끄지 않고도 멈출 수 있게 하세요.',
       tray: ['cam_heart', 'gear_reduce', 'belt_open', 'cam_snail', 'crank_slider', 'clutch', 'gear_increase'], solution: { a: 'clutch', b: 'gear_reduce', c: 'cam_snail' },
       hint: '해야 할 일이 세 가지예요. 이었다 끊기, 느리고 세게 하기, 그리고 올렸다가 갑자기 놓아 버리기.',
@@ -66,7 +66,7 @@
       explain: '감속 기어가 힘을 4배로 키우고, 크랭크와 연결봉이 회전을 왕복으로 바꿉니다. 지레가 3배, 토글 조인트가 10배를 더해 4 × 3 × 10 = 120배의 힘이 돼요. 토글 조인트는 굽은 두 팔이 곧게 펴지기 직전에 아주 큰 힘을 냅니다. 대신 움직이는 거리와 빠르기는 그만큼 줄어들어, 일의 양은 늘어나지 않아요.', movementNo: 140, baseScore: 300 },
 
     { id: 90, band: 5, title: '손으로 돌리는 기중기', category: '도르래', source: 'hand_crank', sourceSignal: { dir: -1 },
-      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'crane_hook', need: { forceMin: 30, speedMin: 0.03, traits: ['held'] },
+      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'crane_hook', look: 'stone', need: { forceMin: 30, speedMin: 0.03, traits: ['held'] },
       story: '돌다리를 쌓는 공사장이에요. 혼자서 커다란 돌을 들어 올리고, 잠깐 손을 놓고 쉬기도 해야 해요.', goal: '손 크랭크의 힘을 30배 넘게 키워 돌을 위로 올리고, 손을 놓아도 내려오지 않게 하세요.',
       tray: ['ratchet', 'movable_pulley', 'worm', 'block_tackle', 'gear_reduce', 'fixed_pulley', 'winch_drum'], solution: { a: 'worm', b: 'winch_drum', c: 'fixed_pulley', d: 'movable_pulley' },
       hint: '손을 놓아도 거꾸로 돌지 않는 기어로 시작해 줄을 감아요. 그다음 당기는 방향을 바꾸는 바퀴와 힘을 2배로 만드는 바퀴를 떠올려 보세요.',
@@ -115,7 +115,7 @@
       explain: '추가 줄을 당기면 랙이 곧게 움직이며 피니언을 돌려, 직선 운동이 회전 운동으로 바뀝니다. 증속 기어가 회전을 4배 빠르게 하고 방향을 반대로 바꿔요. 플라이휠은 무거운 관성으로 회전을 고르게 하고, 베벨기어가 누운 축을 세로로 꺾어 무대를 돌립니다. 높은 곳에 있던 추의 위치 에너지가 무대의 운동 에너지로 바뀌는 거예요.', movementNo: 113, baseScore: 300 },
 
     { id: 97, band: 5, title: '대형 증기 해머', category: '증기', source: 'fire',
-      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'stamp_hammer', need: { forceMin: 12, speedMax: 1 },
+      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'stamp_hammer', look: 'wheel', need: { forceMin: 12, speedMax: 1 },
       story: '기차 바퀴를 두드려 만들 커다란 해머예요. 너무 무거워서 피스톤의 힘만으로는 꿈쩍도 안 해요.', goal: '증기 피스톤의 힘을 3배로 키워 대형 해머를 계속 오르내리게 하세요.',
       tray: ['block_tackle', 'slide_valve', 'bell_crank', 'boiler', 'lever', 'safety_valve', 'steam_cylinder'], solution: { a: 'boiler', b: 'slide_valve', c: 'steam_cylinder', d: 'lever' },
       hint: '줄은 당길 수만 있고 밀 수는 없어요. 왕복하는 막대의 힘은 받침점을 가진 부품으로 키워 보세요.',
@@ -123,13 +123,13 @@
 
     { id: 98, band: 5, title: '풍차로 퍼 올리는 체인 물펌프', category: '펌프', source: 'windmill',
       chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'water_tank', need: { forceMin: 8 },
-      story: '바다보다 낮은 마을에 물이 고였어요. 바람이 약해질 때도 퍼 올린 물이 되돌아오면 안 돼요.', goal: '풍차의 회전을 느리고 세게 바꿔 많은 물을 올리고, 물이 되돌아오지 않게 하세요.',
+      story: '바다보다 낮은 마을에 물이 고였어요. 바람이 약해질 때도 퍼 올린 물이 되돌아오면 안 돼요.', goal: '풍차의 회전을 느리고 세게 바꿔 많은 물을 물탱크로 올리고, 물이 되돌아오지 않게 하세요.',
       tray: ['centrifugal_pump', 'gear_reduce', 'piston_pump', 'check_valve', 'bevel', 'gear_increase', 'chain_pump'], solution: { a: 'bevel', b: 'gear_reduce', c: 'chain_pump', d: 'check_valve' },
       hint: '물을 올리는 방법마다 필요한 운동이 달라요. 느리게 돌아도 괜찮은 것을 고르고, 되돌아오는 길은 막아 주세요.',
       explain: '베벨기어가 풍차의 누운 축을 세워 탑 아래로 회전을 내려보냅니다. 감속 기어가 4배 느리고 4배 세게 만들어 많은 물의 무게를 이겨 내요. 체인 펌프는 사슬에 달린 판들이 관 속의 물을 가두어 끌어 올리므로 천천히 돌아도 물이 올라옵니다. 체크 밸브는 바람이 멎었을 때 물이 거꾸로 흐르는 것을 한 번 더 막아 줘요.', movementNo: 462, baseScore: 300 },
 
     { id: 99, band: 5, title: '안전한 화물 승강기', category: '복합', source: 'motor',
-      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'elevator', need: { forceMin: 12, traits: ['held', 'switchable'] },
+      chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }, { slot: 'd' }], load: 'elevator', look: 'cargo', need: { forceMin: 12, traits: ['held', 'switchable'] },
       story: '모터는 건물 반대편에서 계속 돌고 있어요. 승강기는 층마다 멈춰야 하고, 멈춘 뒤에 떨어지면 절대 안 돼요.', goal: '멀리 있는 모터로 승강기를 올리되, 원할 때 멈추고 멈춘 자리에서 떨어지지 않게 하세요.',
       tray: ['gear_reduce', 'winch_drum', 'clutch', 'belt_cross', 'worm', 'fixed_pulley', 'belt_open'], solution: { a: 'belt_open', b: 'clutch', c: 'worm', d: 'winch_drum' },
       hint: '멀리 보내기, 이었다 끊기, 세게 하면서 거꾸로 돌지 않게 하기, 줄 감기가 하나씩 필요해요. 줄이 감기는 방향도 확인하세요.',

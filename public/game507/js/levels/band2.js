@@ -2,13 +2,13 @@
 (function (G507) {
   'use strict';
   G507.levels.push(
-    { id: 21, band: 2, title: '아주 천천히 도는 진열대', category: '기어', source: 'motor', chain: [{ slot: 'a' }], load: 'turntable', need: { speedMax: 0.5 },
+    { id: 21, band: 2, title: '아주 천천히 도는 진열대', category: '기어', source: 'motor', chain: [{ slot: 'a' }], load: 'turntable', look: 'pottery', need: { speedMax: 0.5 },
       story: '박물관 진열대의 도자기는 아주아주 천천히 돌아야 해요. 그런데 가진 건 빠른 모터뿐이에요.', goal: '세로로 선 진열대 축을 모터보다 16배 느리게 돌리세요.',
       tray: ['bevel', 'worm', 'gear_reduce', 'planetary'], solution: { a: 'worm' },
       hint: '축의 방향을 90° 꺾는 것과 아주 크게 감속하는 것을 한 번에 해야 해요.',
       explain: '웜은 나사 모양의 축이고, 웜이 한 바퀴 돌 때 웜기어는 톱니 한 칸(나사산이 한 줄일 때)만 넘어갑니다. 그래서 톱니가 16개면 속도는 16분의 1, 돌리는 힘(토크)은 이론상 16배가 돼요. 두 축은 서로 직각이라 누운 모터 축이 선 진열대 축으로 바뀝니다.', movementNo: 31, baseScore: 150 },
 
-    { id: 22, band: 2, title: '피아노 끌어 올리기', category: '도르래', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'crane_hook',
+    { id: 22, band: 2, title: '피아노 끌어 올리기', category: '도르래', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'crane_hook', look: 'piano',
       story: '2층 창문으로 피아노를 올려야 하는데, 혼자 당기는 힘으로는 어림도 없어요.', goal: '줄을 당기는 힘의 4배로 짐을 위로 들어 올리세요.',
       tray: ['fixed_pulley', 'movable_pulley', 'block_tackle', 'lever'], solution: { a: 'block_tackle' },
       hint: '짐의 무게를 여러 가닥의 줄이 나누어 들면 한 가닥이 받는 힘은 어떻게 될까요?',
@@ -20,19 +20,19 @@
       hint: '벨트로 이어진 두 바퀴의 지름이 다르면 빠르기가 어떻게 달라질까요?',
       explain: '벨트가 지나가는 길이는 두 바퀴에서 같아요. 그래서 지름이 2배인 바퀴는 절반만 돌고, 돌리는 힘은 2배가 됩니다. 계단 풀리는 여러 지름의 바퀴를 겹쳐 두어 벨트를 옮겨 걸면 속도를 바꿀 수 있고, 벨트를 곧게 걸었으므로 방향은 그대로예요.', movementNo: 8, baseScore: 150 },
 
-    { id: 24, band: 2, title: '케이크 장식 돌림판', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { part: 'bevel' }], load: 'turntable', need: { dir: 1, speedMin: 4, speedMax: 4 },
+    { id: 24, band: 2, title: '케이크 장식 돌림판', category: '기어', source: 'motor', chain: [{ slot: 'a' }, { part: 'bevel' }], load: 'turntable', look: 'cake', need: { dir: 1, speedMin: 4, speedMax: 4 },
       story: '크림을 예쁘게 바르려면 돌림판이 너무 빨라도, 너무 느려도 안 돼요.', goal: '돌림판을 모터와 같은 방향(시계 방향)으로, 절반 빠르기로 돌리세요.',
       tray: ['spur_pair', 'internal_gear', 'planetary', 'idler_train'], solution: { a: 'internal_gear' },
       hint: '작은 기어가 큰 고리의 안쪽 톱니에 맞물리면 두 기어는 같은 쪽으로 돌까요, 반대쪽으로 돌까요?',
       explain: '내접 기어는 톱니가 안쪽에 난 큰 고리 속에서 작은 기어가 맞물립니다. 바깥끼리 맞물리는 기어와 달리 두 기어가 같은 방향으로 돌아요. 고리의 톱니가 2배이므로 빠르기는 절반, 힘은 2배가 되고, 뒤의 베벨기어가 축을 세로로 꺾어 줍니다.', movementNo: 34, baseScore: 150 },
 
-    { id: 25, band: 2, title: '힘센 탁상 드릴', category: '기어', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }, { part: 'bevel' }], load: 'drill', need: { dir: -1, speedMin: 0.5, speedMax: 0.5, forceMin: 16 },
+    { id: 25, band: 2, title: '힘센 탁상 드릴', category: '기어', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }, { part: 'bevel' }], load: 'drill', look: 'steel', need: { dir: -1, speedMin: 0.5, speedMax: 0.5, forceMin: 16 },
       story: '감속 기어를 하나 달았지만, 두꺼운 쇠판을 뚫기에는 아직 힘이 모자라요.', goal: '첫 감속 기어가 만든 회전 방향(시계 반대 방향)을 지키면서, 4배 더 느리고 4배 더 세게 만드세요.',
       tray: ['internal_gear', 'gear_reduce', 'planetary', 'step_pulley'], solution: { a: 'planetary' },
       hint: '들어가는 축과 나오는 축이 한 줄에 있고, 여러 개의 작은 기어가 힘을 나눠 받는 장치를 떠올려 보세요.',
       explain: '먼저 감속 기어가 속도를 4분의 1로 줄이고 방향을 뒤집습니다. 유성 기어는 고리 기어를 고정하고 가운데 태양 기어를 돌리면, 유성 기어들을 잡은 팔이 같은 방향으로 4배 느리게 돌아요. 감속비는 곱해지므로 모두 16배 느리고 16배 센 회전이 되고, 베벨기어가 이를 세로 드릴 축에 전합니다.', movementNo: 505, baseScore: 150 },
 
-    { id: 26, band: 2, title: '꺾인 축의 환풍기', category: '공구', source: 'motor', sourceTraits: ['bent'], chain: [{ slot: 'a' }], load: 'fan',
+    { id: 26, band: 2, title: '꺾인 축의 환풍기', category: '공구', source: 'motor', sourceTraits: ['bent'], chain: [{ slot: 'a' }], load: 'fan', look: 'vent',
       story: '모터를 달 자리가 비좁아서 모터 축과 환풍기 축이 비스듬히 어긋났어요.', goal: '비스듬히 꺾인 두 축을 이어 환풍기를 시계 방향으로 빠르게 돌리세요.',
       tray: ['belt_open', 'universal_joint', 'idler_train', 'bevel'], solution: { a: 'universal_joint' },
       hint: '두 축 사이가 꺾여 있어도 돌면서 각도를 따라 움직일 수 있는 관절이 필요해요.',
@@ -44,13 +44,13 @@
       hint: '두 원판을 꾹 붙이면 함께 돌고, 떼면 한쪽만 도는 장치를 생각해 보세요.',
       explain: '클러치는 마주 보는 두 원판을 붙이거나 떼는 장치예요. 붙이면 마찰력으로 함께 돌아 힘이 전달되고, 떼면 모터만 헛돌고 기계는 멈춥니다. 뒤에 있는 유성 기어가 속도를 4분의 1로 줄여 상자를 알맞은 빠르기로 옮겨요.', movementNo: 47, baseScore: 150 },
 
-    { id: 28, band: 2, title: '한 칸씩 도는 초콜릿 작업대', category: '기어', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }, { part: 'bevel' }], load: 'turntable', need: { kind: 'interm' },
+    { id: 28, band: 2, title: '한 칸씩 도는 초콜릿 작업대', category: '기어', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }, { part: 'bevel' }], load: 'turntable', look: 'choco', need: { kind: 'interm' },
       story: '초콜릿을 틀에 붓는 동안에는 작업대가 멈춰 있어야 해요.', goal: '작업대가 돌다가 멈추고, 다시 돌다가 멈추기를 되풀이하게 하세요.',
       tray: ['clutch', 'intermittent_gear', 'ratchet', 'step_pulley'], solution: { a: 'intermittent_gear' },
       hint: '톱니가 아주 조금만 있는 기어가 돌면, 맞물리지 않는 동안에는 어떤 일이 생길까요?',
       explain: '감속 기어로 먼저 느리게 만든 회전이 한 톱니 간헐 기어로 들어갑니다. 톱니가 닿는 동안에만 상대 기어가 한 칸 돌고, 나머지 시간에는 둥근 테두리가 상대를 붙잡아 멈춰 있어요. 이 끊어졌다 이어지는 회전을 베벨기어가 세로 작업대에 전합니다.', movementNo: 68, baseScore: 150 },
 
-    { id: 29, band: 2, title: '부드럽게 켜는 실톱', category: '크랭크', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }], load: 'saw', need: { traits: ['smooth'] },
+    { id: 29, band: 2, title: '부드럽게 켜는 실톱', category: '크랭크', source: 'motor', chain: [{ part: 'gear_reduce' }, { slot: 'a' }], load: 'saw', look: 'board', need: { traits: ['smooth'] },
       story: '얇은 나무판은 톱날이 조금만 덜컥거려도 갈라져 버려요.', goal: '톱날을 덜컥거림 없이 고르고 부드럽게 앞뒤로 움직이세요.',
       tray: ['crank_slider', 'scotch_yoke', 'quick_return', 'rack_pinion'], solution: { a: 'scotch_yoke' },
       hint: '연결봉 대신, 긴 홈 안에서 핀이 미끄러지며 막대를 밀어 주는 방법이 있어요.',
@@ -74,19 +74,19 @@
       hint: '캠의 테두리 모양이 막대의 빠르기를 정해요. 같은 각도를 돌 때마다 같은 거리를 밀어 주는 모양을 찾아보세요.',
       explain: '하트 캠은 테두리까지의 거리가 회전한 각도에 비례해 늘었다가 줄어드는 모양이에요. 그래서 캠이 일정하게 돌면 막대도 일정한 빠르기로 갔다가 돌아옵니다. 크랭크는 양 끝에서 느려지고 가운데에서 빨라지는 점이 달라요.', movementNo: 96, baseScore: 150 },
 
-    { id: 33, band: 2, title: '줄로 울리는 현관 종', category: '공구', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'bell',
-      story: '대문 밖에서 줄을 옆으로 당기면, 집 안의 종은 위아래로 흔들려야 울려요.', goal: '옆으로 당기는 움직임을 위아래 움직임으로 꺾어 종을 울리세요.',
+    { id: 33, band: 2, title: '줄로 울리는 대문 종', category: '공구', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'bell',
+      story: '대문 밖에서 줄을 옆으로 당기면, 지붕 아래 매달린 종은 위아래로 흔들려야 울려요.', goal: '옆으로 당기는 움직임을 위아래 움직임으로 꺾어 종을 울리세요.',
       tray: ['fixed_pulley', 'lever', 'bell_crank', 'movable_pulley'], solution: { a: 'bell_crank' },
       hint: '가운데를 핀으로 고정한 ㄱ자 모양 막대의 한쪽 끝을 당기면, 다른 끝은 어느 쪽으로 움직일까요?',
       explain: '벨 크랭크는 꺾인 곳을 축으로 도는 ㄱ자 모양의 지레예요. 한 팔을 좌우로 당기면 다른 팔은 위아래로 움직여 힘의 방향이 90° 바뀝니다. 옛날 집의 줄 초인종에 실제로 쓰여서 이런 이름이 붙었어요.', movementNo: 126, baseScore: 150 },
 
-    { id: 34, band: 2, title: '가죽에 구멍 뚫기', category: '공구', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'punch', need: { forceMin: 10 },
+    { id: 34, band: 2, title: '가죽에 구멍 뚫기', category: '공구', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'punch', look: 'leather', need: { forceMin: 10 },
       story: '두꺼운 가죽 허리띠에 구멍을 뚫으려면 손 힘의 10배가 필요해요.', goal: '당기는 힘을 10배로 키워 펀치를 누르세요.',
       tray: ['lever', 'block_tackle', 'toggle_joint', 'movable_pulley'], solution: { a: 'toggle_joint' },
       hint: '무릎처럼 꺾인 두 막대가 거의 일직선으로 펴지는 순간을 떠올려 보세요.',
       explain: '토글 조인트는 무릎처럼 이어진 두 막대의 가운데를 밀어 곧게 펴는 장치예요. 거의 일직선이 될수록 가운데가 많이 움직여도 끝은 아주 조금 움직이고, 그만큼 끝에 걸리는 힘이 크게 늘어납니다. 펀치나 압착기처럼 마지막 순간에 큰 힘이 필요한 곳에 써요.', movementNo: 140, baseScore: 150 },
 
-    { id: 35, band: 2, title: '발판 물 펌프', category: '펌프', source: 'foot_treadle', chain: [{ slot: 'a' }, { part: 'check_valve' }], load: 'water_tank',
+    { id: 35, band: 2, title: '발판 물 펌프', category: '펌프', source: 'foot_treadle', chain: [{ slot: 'a' }, { part: 'check_valve' }], load: 'water_tank', look: 'roof',
       story: '옥상 물탱크가 비었는데 전기가 없어요. 발판은 앞뒤로 까딱거릴 뿐이에요.', goal: '발판의 왕복 운동으로 물을 위쪽 탱크에 밀어 올리세요.',
       tray: ['archimedes_screw', 'piston_pump', 'crank_flywheel', 'hydraulic_press'], solution: { a: 'piston_pump' },
       hint: '왕복 운동을 그대로 받아 통 속의 물을 밀어내는 장치가 필요해요.',
@@ -110,7 +110,7 @@
       hint: '펌프는 회전으로 물을 움직여요. 이번에는 거꾸로, 움직이는 물로 회전을 만들어야 해요.',
       explain: '물레방아는 흐르는 물이 날개를 밀어 바퀴를 돌립니다. 큰 바퀴라서 느리지만 돌리는 힘이 세요. 그 축에 이어진 커다란 맷돌 바퀴가 돌 통 안을 굴러가며 곡식을 갈아요. 옛 방앗간은 이렇게 전기 없이 물의 힘만으로 일했습니다.', movementNo: 430, baseScore: 150 },
 
-    { id: 39, band: 2, title: '손으로 누르는 수압 프레스', category: '펌프', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'press_plate', need: { forceMin: 20 },
+    { id: 39, band: 2, title: '손으로 누르는 수압 프레스', category: '펌프', source: 'hand_pull', chain: [{ slot: 'a' }], load: 'press_plate', look: 'can', need: { forceMin: 20 },
       story: '빈 깡통 더미를 납작하게 누르려면 손 힘의 20배가 필요해요.', goal: '작은 힘을 20배로 키워 프레스를 누르세요.',
       tray: ['toggle_joint', 'block_tackle', 'hydraulic_press', 'lever'], solution: { a: 'hydraulic_press' },
       hint: '갇힌 액체는 누른 압력을 모든 곳에 똑같이 전해요. 좁은 통과 넓은 통을 이으면 어떻게 될까요?',
