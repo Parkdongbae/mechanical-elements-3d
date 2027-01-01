@@ -821,7 +821,7 @@ window.G507 = window.G507 || {};
       var sim = V.sim, last = sim.ok ? n : sim.failAt;
       while (D.chip <= n + 1 && t > 0.3 * D.chip) {
         var k = D.chip++, o = V.st[k];
-        if (k <= last && k <= n && sim.signals[k]) {
+        if (k <= last && k <= n && sim.signals[k] && (!G507.settings || G507.settings.get().labels)) { // 설정에서 끄면 부품 이름을 그대로 둔다
           V.names[k].textContent = chipText(sim.signals[k]); V.names[k].setAttribute('class', 'eng-chip eng-chip-on');
           var ms = sim.signals[k], marked = ROTARY[ms.kind] || ms.kind === 'lin' || ms.kind === 'recip', len = fitText(V.names[k], o.w - (marked ? 30 : 10));
           if (marked) { V.names[k].setAttribute('x', o.pos.x + o.w / 2 + 11); chipMark(V.names[k].parentNode, o.pos.x + o.w / 2 - len / 2 - 3, tableY(o) - 6, ms); }
