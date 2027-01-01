@@ -69,6 +69,8 @@
 .eng-model-title { margin: 0 0 6px; font-size: 16px; line-height: 1.4; }
 .eng-model-frame { display: block; width: 100%; aspect-ratio: 16 / 10; border: 2.5px solid var(--eng-ink); border-radius: 12px; background: #dde5ee; }
 .eng-model-caption { margin: 4px 0 0; font-size: 13px; text-align: center; color: #48607a; }
+.eng-model-link { display: block; width: fit-content; margin: 8px auto 0; padding: 8px 16px; border: 2px solid #1d2b45; border-radius: 999px; background: #fff; color: #1d2b45; font-weight: 700; font-size: 14px; text-decoration: none; }
+.eng-model-link:hover, .eng-model-link:focus-visible { background: #ffe9d4; }
 /* 넓은 화면: 부품 상자와 작동! 버튼이 한 화면에 들어오도록 그림 높이를 줄인다 */
 @media (min-width: 701px) { .eng-stage { width: min(100%, max(520px, calc((100vh - 440px) * var(--eng-ratio, 2)))); } }
 
