@@ -1,0 +1,112 @@
+{
+ "no": 279,
+ "steps": [
+  {
+   "img": "steps/279/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 35 mm 꼬치 4개, 25 mm 꼬치 2개, 15 mm 꼬치 2개, 10 mm 꼬치 1개로 잘라요. 자른 끝은 사포로 다듬어요. 15 mm 꼬치 1개를 K7 구멍(바퀴 축)에, 10 mm 꼬치를 O11 구멍(가리킴)에 뒤판 뒷면까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 1,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/279/step-02.webp",
+   "text": "남은 15 mm 꼬치를 돌림 바퀴의 작은 구멍에 뒷면과 꼭 맞게 끼워 핀을 만들어요. 바퀴를 K7 꼬치에 끼우고, 2 mm 고리를 바퀴 앞의 오목한 자리에 눌러 넣어요. 바퀴가 술술 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "돌림 바퀴(눈금 줄과 손끝 홈)",
+     "n": 1,
+     "icon": "steps/279/part-disc.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/279/step-03.webp",
+   "text": "35 mm 꼬치 4개를 E6, E8, Q6, Q8 구멍에, 25 mm 꼬치 2개를 E7, Q7 구멍에 뒤판 뒷면까지 꽂아요. 양쪽에 셋씩 위아래로 나란히 서요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 4,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/279/step-04.webp",
+   "text": "상자의 구멍을 핀에 끼워요. 비스듬한 새김이 앞을 보고, 세로로 길게 세워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "미끄럼 상자",
+     "n": 1,
+     "icon": "steps/279/part-box.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/279/step-05.webp",
+   "text": "십자머리를 앞에서 끼워요. 양 끝의 긴 홈 셋은 꼬치 셋에, 창살 뒤의 세로 홈은 상자에 씌워요. 위아래 꼬치 끝에 안내 마개를 눌러요. 십자머리가 술술 움직일 만큼만 눌러요. 오른쪽 위 마개는 옆의 홈이 위를 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "십자머리(창살 달린 틀과 좌우 막대)",
+     "n": 1,
+     "icon": "steps/279/part-head.webp"
+    },
+    {
+     "kind": "print",
+     "label": "안내 마개(옆에 홈)",
+     "n": 4,
+     "icon": "steps/279/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/279/step-06.webp",
+   "text": "바퀴의 가장 굵은 줄을 가리킴 꼬치에 맞추면 오른쪽 위 마개의 홈에 오른쪽 막대의 가장 안쪽 눈금이 와요. 손끝 홈에 손가락을 대고 바퀴를 줄 하나(30도)씩 돌리며 마개의 홈이 어느 눈금에 오는지 견줘 봐요. 줄 세 개를 돌리면 굵은 눈금(가운데)이 와요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
