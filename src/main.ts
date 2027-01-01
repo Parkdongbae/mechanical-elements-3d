@@ -734,7 +734,8 @@ function route(): void {
     document.querySelector<HTMLElement>('#mode-name')!.textContent = modes[modeId]!.name;
     const inClass = parentOf(modeId) !== '';
     const toMdList = detailListOf() !== null;
-    modeHomeBtn.innerHTML = inClass || toMdList ? ICON.back : ICON.home;
+    // 507 상세는 집 모양을 그대로 둔다(사용자 지시 2027-01-01) — 가는 곳만 507 목록
+    modeHomeBtn.innerHTML = inClass || detailListOf() === 'md' ? ICON.back : ICON.home;
     modeHomeBtn.setAttribute('aria-label', toMdList ? '목록으로' : inClass ? '수업으로' : '홈으로');
     modeScreen.classList.remove('hidden');
     activeMode = modes[modeId]!.mode;
