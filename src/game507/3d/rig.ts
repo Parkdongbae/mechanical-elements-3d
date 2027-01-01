@@ -1,337 +1,436 @@
-// 한 레벨의 3D 장면: 모터 → 칸들 → 부하를 작업대 위에 놓고, simulate() 신호의 빠르기·방향대로 움직인다.
-// 이웃한 칸은 축(노드)을 함께 쓴다: 노드 i = i번째 칸의 입력축, 노드 n = 부하의 입력축.
+// 한 레벨의 3D 장면: 동력원 → 칸들 → 부하를 작업대 위에 차례로 이어 놓고, 2D 와 같은 위치 값(drive.ts)으로 움직인다.
+// 이웃한 두 모형은 이음매(노드)를 함께 쓴다. 노드 i = i번째 칸으로 들어가는 곳, 노드 n = 부하로 들어가는 곳.
+// 모형은 저마다 '들어오는 포트 = 원점, 나가는 포트 = out' 만 정하면 되고, 축·받침·이음쇠는 여기서 그린다.
 import * as THREE from 'three';
-import type { Assignment, Level, Signal, SimResult } from './g507';
-import { buildBench, buildLoad3D, buildMotor, type Load3D, type LoadMode } from './machines';
-import { buildPart3D, type Part3D } from './parts';
-import { bearingPost, disposeTree, shaft, turnArrow } from './util';
+import { displayChain, isRod, isRot, partAt, restPose, Runner } from './drive';
+import { fallback } from './fallback';
+import type { Assignment, G507Api, Level, Pos, Signal, SimResult } from './g507';
+import { B, C, flange, grp, M, T, V } from './kit';
+import { modelOf } from './registry';
+import type { Ctx, Model, State } from './types';
+import { disposeTree, turnArrow } from './util';
 
-export interface RigSpec {
-  /** 축 사이 거리 */
-  D: number;
-  /** 작업대에서 축까지 높이 */
-  Y: number;
-  /** 카메라 방위·올려본 각(도) */
-  az: number;
-  el: number;
-  /** 놓일 수 있는 가장 큰 바퀴 반지름(카메라 맞춤용) */
-  wheel?: number;
+interface Placed { m: Model; root: THREE.Group; stands: [number, number, number, 'post' | 'leg', number][]; turned: boolean; box: THREE.Box3; key: string; mem: Record<string, number>; kind: 'sources' | 'parts' | 'loads' }
+interface Node { at: THREE.Vector3; to: THREE.Vector3; axis: 'h' | 'v'; spins: THREE.Object3D[]; spinsIn: THREE.Object3D[]; bead: THREE.Object3D | null; gap: boolean; top: number }
+const SLOT_W = 2.1;
+const SPIN_V = -Math.PI / 2; // 눕힌 부품: 모형의 앞(z)이 위(y)가 된다
+
+/** 모형 하나만 만든다(부품 카드 그림·개발용) */
+export function buildModel(G: G507Api, kind: 'sources' | 'parts' | 'loads', id: string, c: Ctx): { m: Model; aware: boolean; real: boolean } {
+  const def = modelOf(kind, id);
+  const d = def ?? fallback(kind, G[kind][id]!.icon);
+  return { m: d.build(c), aware: d.axisAware === true || kind !== 'parts', real: !!def };
 }
-
-const LINEAR: Partial<Record<string, true>> = { lin: true, recip: true };
 
 export class Rig {
   readonly group = new THREE.Group();
   readonly n: number;
   /** 카메라에 꼭 들어와야 하는 점들(월드) */
-  readonly focus: THREE.Vector3[] = [];
-  readonly hits: { slot: string; mesh: THREE.Mesh }[] = [];
-  private readonly stage = new THREE.Group();
-  private readonly parts: (Part3D | null)[];
-  private readonly ids: (string | null)[];
-  private readonly ghosts: (THREE.Group | null)[] = [];
-  private readonly shafts: THREE.Group[] = [];
-  private readonly load: Load3D;
+  focus: THREE.Vector3[] = [];
+  hits: { slot: string; mesh: THREE.Mesh }[] = [];
+  /** 모형이 자리 잡은 상자(월드): 0 = 동력원, 1..n = 칸, n+1 = 부하 */
+  boxes: THREE.Box3[] = [];
+  private stage = new THREE.Group();
+  private deco = new THREE.Group();
+  private readonly cache = new Map<string, Placed>();
+  private cells: (Placed | null)[] = [];
+  private nodes: Node[] = [];
+  private ghosts: { slot: string; mat: THREE.MeshBasicMaterial; hot: boolean }[] = [];
   private arrows: THREE.Group[] = [];
-  private benchBox: [number, number, number, number];
-  private bench: THREE.Group | null = null;
-  private benchLen = 0;
-
-  private sim: SimResult | null = null;
-  private q = 0;
-  private w = 1;
-  private qEnd = Infinity;
-  private t = 0;
+  private assign: Assignment = {};
+  private rest: Pos[] = [];
+  private ins: Signal[] = [];
+  private outs: (Signal | null)[] = [];
+  private runner: Runner | null = null;
   private pulse = 0;
+  private hot: { slot: string | null; all: boolean } = { slot: null, all: false };
+  private bench = 1.9;
+  private sizeKey = '';
 
-  constructor(readonly level: Level, readonly spec: RigSpec) {
-    const { D, Y } = spec;
+  constructor(private readonly G: G507Api, readonly level: Level) {
     this.n = level.chain.length;
-    this.parts = level.chain.map(() => null);
-    this.ids = level.chain.map(() => null);
-    this.load = buildLoad3D(level.load, Y);
-    this.load.group.position.set(this.n * D, 0, this.z(this.n - 1));
-    const e = this.load.ext;
-    const x0 = -0.95;
-    const x1 = this.n * D + e.x1;
-    const cx = (x0 + x1) / 2;
-    this.stage.position.set(-cx, Y + 1, 0); // 축 높이가 원점
     this.group.add(this.stage);
-    this.stage.add(buildMotor(Y), this.load.group);
-    const z0 = Math.min(-2.1, e.z0 - 0.3);
-    const z1 = Math.max(1.25, e.z1 + 0.25);
-    this.benchBox = [x0 - 0.35, x1 + 0.35, z0, z1];
-    this.layBench();
+    this.stage.add(this.deco);
+    this.layout();
+  }
 
-    for (let i = 0; i <= this.n; i++) {
-      const g = new THREE.Group();
-      const spin = new THREE.Group();
-      const front = this.z(this.n - 1) + 0.3;
-      const isFan = i === this.n && level.load === 'fan';
-      const isLathe = i === this.n && level.load === 'lathe';
-      spin.add(shaft(i === 0 ? -0.6 : isFan ? -1.2 : -0.5, isFan || (i === 0 && this.n === 1 && level.load === 'fan') ? 0.16 : isLathe ? 0.6 : front));
-      g.add(spin);
-      if (i > 0 && !isFan && !isLathe) g.add(bearingPost(Y, -0.42));
-      g.position.x = i * D;
-      g.userData.spin = spin;
-      this.shafts.push(g);
-      this.stage.add(g);
+  // ───── 만들기 ─────
+  private make(kind: Placed['kind'], id: string, slot: number, inSig: Signal, outSig: Signal | null, ropeIn: boolean): Placed {
+    const need = this.G.needOf(this.level);
+    const key = [kind, id, slot, inSig.kind, inSig.axis, inSig.dir, outSig?.dir ?? '', ropeIn, JSON.stringify(inSig.traits), inSig.speed].join('|');
+    const old = this.cache.get(key);
+    if (old) return old;
+    const stands: Placed['stands'] = [];
+    const c: Ctx = { inSig, outSig, need, look: this.level.look ?? '', ropeIn, thumb: false, stand: (x, y, z, k = 'post', w = 0.16) => { stands.push([x, y, z, k, w]); } };
+    const { m, aware } = buildModel(this.G, kind, id, c);
+    const turned = !aware && isRot(inSig) && inSig.axis === 'v';
+    const root = grp();
+    root.add(m.group);
+    if (turned) m.group.rotation.x = SPIN_V;
+    const p: Placed = { m, root, stands, turned, box: new THREE.Box3(), key, mem: {}, kind };
+    const pos0 = { in: 0, out: 0, phase: 0, outPhase: 0, dt: 0, mem: p.mem, p: 0, lo: 0, hi: 0, mode: 'idle' as const, ok: false, show: '' };
+    m.update(0, pos0);
+    p.box = boxOf(root);
+    this.cache.set(key, p);
+    return p;
+  }
+  private local(p: Placed, v: [number, number, number]): THREE.Vector3 { return p.turned ? V(v[0], v[2], -v[1]) : V(...v); }
+
+  /** 부품이 바뀔 때마다 처음부터 끝까지 다시 늘어놓는다(모형은 다시 쓴다) */
+  private layout(): void {
+    const { G, level, n } = this;
+    const d = displayChain(G, level, this.assign);
+    this.ins = d.ins;
+    this.outs = d.outs;
+    this.rest = restPose(G, level, this.assign, d);
+    for (const c of this.cells) if (c) this.stage.remove(c.root);
+    disposeTree(this.deco);
+    this.deco.clear();
+    this.cells = [];
+    this.nodes = [];
+    this.hits = [];
+    this.ghosts = [];
+
+    const src = this.make('sources', level.source, -1, d.outs[0]!, d.outs[0]!, false);
+    this.cells.push(src);
+    this.stage.add(src.root);
+    const at = V();
+    let prev: Placed | null = src;
+    let from = V(); // 앞 모형의 나가는 포트(자리)
+    let y0 = Math.max(1.5, this.need(src));
+    const need = G.needOf(level);
+    for (let i = 0; i <= n; i++) {
+      const id = i < n ? partAt(level, this.assign, i) : level.load;
+      const sOut = d.outs[i] ?? null;
+      const needKind = Array.isArray(need.kind) ? need.kind[0] : need.kind;
+      const inSig: Signal = i < n ? d.ins[i]! : sOut ?? G.sig({ kind: needKind ?? 'rot', axis: need.axis ?? 'h', dir: need.dir ?? 1 });
+      const cur: Placed | null = id ? this.make(i < n ? 'parts' : 'loads', id, i, inSig, d.outs[i + 1] ?? null, isRod(sOut) && prev?.m.ropeOut === true) : null;
+      const kinds = Array.isArray(need.kind) ? need.kind : need.kind ? [need.kind] : [];
+      const loadBad = i === n && !!sOut && ((kinds.length > 0 && !kinds.includes(sOut.kind)) || (!!need.axis && isRot(sOut) && need.axis !== sOut.axis && !this.bothAxes(level.load)));
+      const gap = !!cur && !!prev && ((i < n && d.rej[i] === true) || loadBad);
+      const axis = (sOut ?? inSig).axis;
+      const node: Node = { at: from.clone(), to: from.clone(), axis, spins: [], spinsIn: [], bead: null, gap, top: 0 };
+      at.copy(from);
+      const spinning = isRot(sOut);
+      const depth = (prev?.m.front ?? (i === 0 ? 0.3 : 0.28)) + (cur?.m.back ?? 0.28);
+      if (spinning || (!sOut && isRot(inSig))) { if (axis === 'v') at.y += depth; else at.z += depth; }
+      if (gap) at.x += 0.75;
+      node.to.copy(at);
+      this.nodes.push(node);
+      if (cur) {
+        cur.root.position.copy(at);
+        this.stage.add(cur.root);
+        cur.mem = {};
+        y0 = Math.max(y0, this.need(cur) - at.y);
+        const out = cur.m.out ? this.local(cur, cur.m.out) : V(2, 0, 0);
+        from = at.clone().add(out);
+      } else {
+        this.ghost(level.chain[i]!.slot!, at);
+        y0 = Math.max(y0, 0.85 - at.y);
+        from = at.clone().add(V(SLOT_W, 0, 0));
+      }
+      this.cells.push(cur);
+      this.join(i, node, prev, cur, sOut, inSig);
+      prev = cur;
     }
-    level.chain.forEach((c, i) => {
-      if (c.part) { this.ghosts.push(null); this.place(i, c.part); return; }
-      const gh = this.ghost(D);
-      gh.position.set((i + 0.5) * D, -0.05, this.z(i));
-      this.ghosts.push(gh);
-      this.stage.add(gh);
-      this.hits.push({ slot: c.slot!, mesh: gh.userData.box as THREE.Mesh });
-    });
-    this.refresh();
+    this.bench = y0;
+    this.ground();
     this.measure();
+    this.idle();
+  }
+  private bothAxes(load: string): boolean { return ['turntable', 'mill_stone', 'grindstone', 'drill'].includes(load); }
+  private need(p: Placed): number { return p.m.floor ?? Math.max(0.6, 0.06 - p.box.min.y); }
+
+  // ───── 이음매 ─────
+  private join(i: number, nd: Node, prev: Placed | null, cur: Placed | null, sOut: Signal | null, inSig: Signal): void {
+    const g = this.deco;
+    const shaftAt = (o: THREE.Vector3, a: number, b: number, axis: 'h' | 'v'): THREE.Group => {
+      const q = grp(g, o.x, o.y, o.z);
+      const s = grp(q);
+      if (axis === 'v') q.rotation.x = SPIN_V;
+      s.add(C('z', 0.055, b - a, M.steel(), 0, 0, (a + b) / 2), B(0.03, 0.022, Math.min(0.22, (b - a) * 0.4), M.yellow(), 0, 0.052, b - 0.13));
+      return s;
+    };
+    if (isRot(sOut) && i === 0 && sOut?.traits.bent && !nd.gap && isRot(inSig)) { // 비스듬히 놓인 모터: 축은 모터가 그린다
+      nd.spinsIn.push(shaftAt(nd.to, -0.1, cur?.m.nose ?? 0.2, inSig.axis));
+      if (cur && cur.m.nose === undefined) { const s = nd.spinsIn.pop()!; s.parent!.removeFromParent(); }
+    } else if (isRot(sOut) && prev) {
+      const both = !!cur && !nd.gap && isRot(inSig);
+      const len = nd.axis === 'v' ? nd.to.y - nd.at.y : nd.to.z - nd.at.z;
+      const tail = prev.m === this.cells[0]?.m ? 0 : 0.3;
+      const s = shaftAt(nd.at, -tail, both ? len + (cur!.m.nose ?? 0.2) : 0.34, nd.axis);
+      nd.spins.push(s);
+      if (i > 0 && !prev.m.ownShaft) this.support(nd.at, nd.axis, tail);
+      if (nd.gap && isRot(inSig)) nd.spinsIn.push(shaftAt(nd.to, -0.32, cur?.m.nose ?? 0.2, inSig.axis));
+    } else if (cur && isRot(inSig)) { // 앞 칸이 비었거나 종류가 다를 때: 이 모형의 축만
+      nd.spinsIn.push(shaftAt(nd.to, -0.32, cur.m.nose ?? 0.2, inSig.axis));
+      if (!cur.m.ownShaft) this.support(nd.to, inSig.axis, 0.3);
+    }
+    if (isRod(sOut) && prev) {
+      if (!prev.m.ropeOut && (nd.gap || !cur?.m.ropeIn)) { // 막대끼리는 이음쇠로
+        const b = grp(g, nd.at.x, nd.at.y, nd.at.z);
+        b.add(T('x', 0.05, 0.1, 0.2, M.brass()), C('y', 0.028, 0.26, M.steelD()));
+        nd.bead = b;
+      }
+    } else if (sOut && prev && !isRot(sOut)) g.add(put3(flange('x', 0.13, 0, 0), nd.at));
+    if (nd.gap) {
+      const q = grp(g, (nd.at.x + nd.to.x) / 2, Math.max(nd.at.y, nd.to.y) + 0.05, Math.max(nd.at.z, nd.to.z) + 0.2);
+      for (const a of [1, -1]) { const b = B(0.42, 0.09, 0.06, M.red()); b.rotation.z = (a * Math.PI) / 4; q.add(b); }
+    }
+  }
+  /** 축 받침: 가로축은 뒤쪽 기둥, 세로축은 바닥까지 내려가는 축과 발받침. 높이는 ground() 에서 정한다 */
+  private supports: { at: THREE.Vector3; axis: 'h' | 'v'; tail: number }[] = [];
+  private support(at: THREE.Vector3, axis: 'h' | 'v', tail: number): void { this.supports.push({ at: at.clone(), axis, tail }); }
+
+  private ground(): void {
+    const g = this.deco;
+    const Y = this.bench;
+    for (const s of this.supports) {
+      const H = s.at.y + Y;
+      if (s.axis === 'h') g.add(put3(post(H), V(s.at.x, s.at.y, s.at.z - s.tail - 0.08)));
+      else g.add(C('y', 0.055, H - s.tail, M.steel(), s.at.x, s.at.y - s.tail - (H - s.tail) / 2, s.at.z), C('y', 0.2, 0.1, M.iron(), s.at.x, -Y + 0.05, s.at.z), C('y', 0.11, 0.24, M.steelD(), s.at.x, -Y + 0.12, s.at.z));
+    }
+    this.supports = [];
+    const all = new THREE.Box3();
+    for (const c of this.cells) {
+      if (!c) continue;
+      const p = c.root.position;
+      const b = c.box.clone().translate(p);
+      all.union(b);
+      for (const [lx, ly, lz, kind, w] of c.stands) {
+        const { x, y, z } = this.local(c, [lx, ly, lz]);
+        const k = c.turned ? 'leg' : kind;
+        const H = p.y + y + Y;
+        if (H < 0.05) continue;
+        g.add(k === 'post' ? put3(post(H), V(p.x + x, p.y + y, p.z + z)) : B(w, H, w, M.iron(), p.x + x, p.y + y - H / 2, p.z + z));
+        if (k === 'leg') g.add(B(w * 1.8, 0.06, w * 1.8, M.iron(), p.x + x, -Y + 0.03, p.z + z));
+      }
+      const lift = Y + p.y - (c.m.floor ?? 1e9);
+      if (c.m.floor !== undefined && lift > 0.02) g.add(B(c.box.max.x - c.box.min.x, lift, c.box.max.z - c.box.min.z, M.woodD(), p.x + (c.box.max.x + c.box.min.x) / 2, -Y + lift / 2, p.z + (c.box.max.z + c.box.min.z) / 2));
+    }
+    for (const h of this.hits) all.union(boxOf(h.mesh, this.stage));
+    const x0 = all.min.x - 0.3;
+    const x1 = all.max.x + 0.3;
+    const z0 = Math.min(all.min.z, -0.6) - 0.25;
+    const z1 = Math.max(all.max.z, 0.6) + 0.25;
+    // 작업대
+    const w = x1 - x0;
+    const dz = z1 - z0;
+    g.add(B(w, 0.14, dz, M.woodL(), (x0 + x1) / 2, -Y - 0.07, (z0 + z1) / 2), B(w - 0.3, 0.16, dz - 0.3, M.woodD(), (x0 + x1) / 2, -Y - 0.2, (z0 + z1) / 2));
+    for (const x of [x0 + 0.3, x1 - 0.3]) for (const z of [z0 + 0.25, z1 - 0.25]) g.add(B(0.2, 0.75, 0.2, M.woodD(), x, -Y - 0.6, z));
+    this.stage.position.set(-(x0 + x1) / 2, Y + 1, -(z0 + z1) / 2);
   }
 
-  /** 부하가 비켜선 만큼 작업대도 길게 깐다 */
-  private layBench(): void {
-    const len = this.loadShift;
-    if (this.bench && this.benchLen === len) return;
-    if (this.bench) { this.stage.remove(this.bench); disposeTree(this.bench); }
-    const [x0, x1, z0, z1] = this.benchBox;
-    this.bench = buildBench(x0, x1 + len, z0, z1);
-    this.benchLen = len;
-    this.bench.position.y = -this.spec.Y;
-    this.stage.add(this.bench);
-  }
-
-  /** 부하가 옆으로 비켜선 거리 */
-  get loadShift(): number {
-    return this.load.group.position.x - this.n * this.spec.D;
-  }
-
-  /** 기계 전체의 꼭짓점 상자를 모은다. 나중에 놓일 큰 바퀴 자리도 미리 넣어 부품을 놓을 때 화면이 흔들리지 않게 한다 */
   private measure(): void {
     this.group.updateMatrixWorld(true);
-    const { D, Y, wheel } = this.spec;
-    const at = (x: number, y: number, z: number): void => { this.focus.push(this.stage.localToWorld(new THREE.Vector3(x, y, z))); };
-    for (let i = 1; i <= this.n && wheel; i++) for (const s of [-1, 1]) { at(i * D, s * wheel, 0); if (i === 1) at(i * D + s * wheel, 0, 0); }
-    at(-0.9, -Y, 0.5);
-    this.stage.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (!m.isMesh || (o as THREE.InstancedMesh).isInstancedMesh || !m.visible) return;
-      for (let p: THREE.Object3D | null = o; p; p = p.parent) if (p === this.bench) return;
-      m.geometry.computeBoundingBox();
-      const b = m.geometry.boundingBox!;
-      for (let k = 0; k < 8; k++) this.focus.push(new THREE.Vector3(k & 1 ? b.max.x : b.min.x, k & 2 ? b.max.y : b.min.y, k & 4 ? b.max.z : b.min.z).applyMatrix4(m.matrixWorld));
+    this.focus = [];
+    this.boxes = [];
+    const o = this.stage.position;
+    const add = (b: THREE.Box3): void => { for (let k = 0; k < 8; k++) this.focus.push(V(k & 1 ? b.max.x : b.min.x, k & 2 ? b.max.y : b.min.y, k & 4 ? b.max.z : b.min.z)); };
+    let g = 0;
+    this.cells.forEach((c) => {
+      const b = c ? c.box.clone().translate(c.root.position) : boxOf(this.hits[g++]!.mesh, this.stage);
+      b.translate(o);
+      if (c) b.min.y = Math.max(b.min.y, 1);
+      this.boxes.push(b);
+      const f = b.clone();
+      f.min.y = 1;
+      add(f);
     });
+    this.nodes.forEach((nd, i) => { nd.top = Math.max(0.45, i > 0 && this.cells[i] ? Math.min(1.7, this.nearTop(this.cells[i]!, nd.at)) : 0, this.cells[i + 1] ? Math.min(1.7, this.nearTop(this.cells[i + 1]!, nd.at)) : 0); });
+    const b = new THREE.Box3().setFromPoints(this.focus);
+    this.sizeKey = [b.min, b.max].map((p) => p.toArray().map((q) => q.toFixed(1)).join()).join();
+  }
+  /** 마지막 이음이 가로축 회전인지(부하가 앞으로 쌓인다) */
+  get stacked(): boolean { const q = this.G.needOf(this.level); return [q.kind].flat()[0] === 'rot' && q.axis === 'h'; }
+  get length(): number { const b = this.boxes; return b[b.length - 1]!.max.x - b[0]!.min.x; }
+  /** 장면의 크기가 달라졌는지 화면 쪽에서 비교할 값 */
+  get size(): string { return this.sizeKey; }
+  /** 노드 자리 위로 모형이 얼마나 솟아 있는지 */
+  private nearTop(c: Placed, at: THREE.Vector3): number {
+    let top = 0;
+    const o = c.root.position;
+    c.root.updateMatrixWorld(true);
+    c.root.traverse((q) => {
+      const m = q as THREE.Mesh;
+      if (!m.isMesh || (q as THREE.InstancedMesh).isInstancedMesh) return;
+      const b = boxOf(m, c.root).translate(o);
+      if (b.min.x < at.x + 0.35 && b.max.x > at.x - 0.35) top = Math.max(top, b.max.y - at.y);
+    });
+    return top;
   }
 
-  /** 칸 i 가 놓이는 깊이. 이웃 칸의 큰 바퀴끼리 부딪히지 않게 번갈아 앞으로 나온다 */
-  private z(i: number): number {
-    return Math.max(0, i) * 0.56;
+  private ghost(slot: string, at: THREE.Vector3): void {
+    const q = grp(this.deco, at.x + SLOT_W / 2, at.y, at.z);
+    const geo = new THREE.BoxGeometry(SLOT_W - 0.3, 1.5, 0.5);
+    const mat = new THREE.MeshBasicMaterial({ color: 0xff9a3c, transparent: true, opacity: 0.25, depthWrite: false });
+    const box = new THREE.Mesh(geo, mat);
+    q.add(box, new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xff7a1a })), question());
+    this.hits.push({ slot, mesh: box });
+    this.ghosts.push({ slot, mat, hot: this.hot.all || this.hot.slot === slot });
   }
 
-  private ghost(D: number): THREE.Group {
-    const g = new THREE.Group();
-    const geo = new THREE.BoxGeometry(D - 0.35, 1.5, 0.5);
-    const box = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xff9a3c, transparent: true, opacity: 0.25, depthWrite: false }));
-    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xff7a1a }));
-    const c = document.createElement('canvas');
-    c.width = c.height = 128;
-    const x = c.getContext('2d')!;
-    x.font = 'bold 110px sans-serif';
-    x.textAlign = 'center';
-    x.textBaseline = 'middle';
-    x.lineWidth = 12;
-    x.strokeStyle = '#fff';
-    x.fillStyle = '#e8660a';
-    x.strokeText('?', 64, 70);
-    x.fillText('?', 64, 70);
-    const map = new THREE.CanvasTexture(c);
-    map.colorSpace = THREE.SRGBColorSpace;
-    const sm = new THREE.SpriteMaterial({ map, depthTest: false, toneMapped: false });
-    sm.userData.ownMap = true;
-    const s = new THREE.Sprite(sm);
-    s.scale.setScalar(0.9);
-    g.add(box, edge, s);
-    g.userData.box = box;
-    g.userData.deco = [edge, s];
-    return g;
-  }
-
-  partId(i: number): string | null {
-    return this.ids[i] ?? null;
-  }
-
-  place(i: number, id: string | null): void {
-    if (this.ids[i] === id) return;
-    const old = this.parts[i];
-    if (old) { this.stage.remove(old.group); disposeTree(old.group); }
-    this.ids[i] = id;
-    this.parts[i] = null;
-    if (id) {
-      const p = buildPart3D(id, this.spec.D, this.spec.Y);
-      p.group.position.set(i * this.spec.D, 0, this.z(i));
-      this.parts[i] = p;
-      this.stage.add(p.group);
-    }
-    this.refresh();
-  }
-
+  // ───── 밖에서 쓰는 것 ─────
+  partId(i: number): string | null { return partAt(this.level, this.assign, i); }
   setAssignment(a: Assignment): void {
-    this.level.chain.forEach((c, i) => { if (c.slot) this.place(i, a[c.slot] ?? null); });
-  }
-
-  highlight(slot: string | null, all: boolean): void {
+    const next = { ...a };
+    const same = this.level.chain.every((c) => !c.slot || (next[c.slot] ?? null) === (this.assign[c.slot] ?? null));
+    this.assign = next;
+    if (same) return; // 바뀐 것이 없으면 돌고 있는 기계도 그대로 둔다
+    this.clearRun();
+    this.layout();
+    // 채운 칸도 눌러 뺄 수 있게 한다
+    this.hits = this.hits.filter((h) => !h.mesh.userData.filled);
     this.level.chain.forEach((c, i) => {
-      const g = this.ghosts[i];
-      if (g) g.userData.hot = all || c.slot === slot;
+      if (!c.slot || !next[c.slot]) return;
+      const cell = this.cells[i + 1]!;
+      cell.root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !(o as THREE.InstancedMesh).isInstancedMesh) { m.userData.filled = true; this.hits.push({ slot: c.slot!, mesh: m }); } });
     });
   }
+  highlight(slot: string | null, all: boolean): void { this.hot = { slot, all }; for (const g of this.ghosts) g.hot = all || g.slot === slot; }
+  get running(): boolean { return this.runner !== null; }
 
-  /** 부품을 바꾼 뒤: 자리표시·축·부하 위치를 다시 맞추고 작동 전 자세로 */
-  private refresh(): void {
-    this.ghosts.forEach((g, i) => {
-      if (!g) return;
-      const empty = !this.parts[i];
-      (g.userData.deco as THREE.Object3D[]).forEach((o) => { o.visible = empty; });
-      ((g.userData.box as THREE.Mesh).material as THREE.Material).visible = empty; // 채운 칸도 눌러 뺄 수 있게 상자는 남긴다
-    });
-    for (let i = 1; i <= this.n; i++) {
-      const prev = this.parts[i - 1];
-      const next = this.parts[i];
-      this.shafts[i]!.visible = this.level.load === 'saw' && i === this.n ? !!prev && !prev.linear : !(prev?.linear && !next);
-    }
-    const last = this.parts[this.n - 1];
-    const good = this.level.load === 'saw' ? !last || this.ids[this.n - 1] === 'crank_slider' : true;
-    this.load.group.position.x = this.n * this.spec.D + (good || !last ? 0 : this.load.clear(last.outR, last.linear));
-    this.layBench();
-    this.stop();
-  }
-
-  /** simulate() 결과대로 움직이기 시작 */
   start(sim: SimResult): void {
-    this.stop();
-    this.sim = sim;
-    const reach = this.reach();
-    let vmax = 0;
-    for (let i = 0; i <= reach; i++) vmax = Math.max(vmax, sim.signals[i]!.speed);
-    this.w = 10 / vmax; // 가장 빠른 축이 1초에 1.6바퀴
-    this.qEnd = Infinity;
-    for (let i = 0; i < reach; i++) {
+    this.clearRun();
+    for (const c of this.cells) if (c) for (const k of Object.keys(c.mem)) delete c.mem[k];
+    this.runner = new Runner(this.G, this.level, this.assign, sim);
+    for (let i = 0; i <= this.runner.upto; i++) {
       const s = sim.signals[i]!;
-      const lim = this.parts[i]?.maxIn?.(s.dir);
-      if (lim !== undefined) this.qEnd = Math.min(this.qEnd, lim / s.speed);
-    }
-    if (this.qEnd < Infinity) this.w = Math.min(this.w, this.qEnd / 1.8);
-    for (let i = 0; i <= reach; i++) {
-      const s = sim.signals[i]!;
-      if (s.kind !== 'rot') continue;
+      if (!isRot(s)) continue;
       const a = turnArrow(0.3, s.dir < 0);
-      a.position.set(i * this.spec.D, 0, this.z(this.n - 1) + (this.level.load === 'lathe' ? 0.48 : 0.42));
-      if (i === this.n && this.level.load === 'lathe') a.position.y = 0.72; // 선반은 주축대가 가리므로 위로
-      this.arrows.push(a);
-      this.stage.add(a);
+      const nd = this.nodes[i]!;
+      const hold = grp(this.stage, nd.to.x, nd.to.y, nd.to.z);
+      if (nd.gap) hold.position.copy(nd.at);
+      if (nd.axis === 'v') { hold.rotation.x = SPIN_V; a.position.z = 0.3; } else a.position.z = nd.gap ? 0.4 : 0.34;
+      hold.add(a);
+      this.arrows.push(hold);
     }
+    this.pose(0);
   }
-
-  stop(): void {
-    this.sim = null;
-    this.q = 0;
-    this.t = 0;
+  private clearRun(): void {
+    this.runner = null;
     for (const a of this.arrows) { this.stage.remove(a); disposeTree(a); }
     this.arrows = [];
-    this.pose(0, 0);
+  }
+  stop(): void { this.clearRun(); this.idle(); }
+
+  private idle(): void {
+    for (const c of this.cells) if (c) for (const k of Object.keys(c.mem)) delete c.mem[k];
+    this.cells.forEach((c, i) => c?.m.update(0, this.idleState(i, c)));
+    this.nodes.forEach((nd, i) => this.poseNode(nd, this.rest[i]?.x ?? 0, nd.gap ? 0 : this.rest[i]?.x ?? 0));
+  }
+  private idleState(i: number, c: Placed): State {
+    const z: Pos = { x: 0, phase: 0 };
+    const bad = i > 0 && this.nodes[i - 1]!.gap;
+    const a = i === 0 ? this.rest[0]! : bad ? z : this.rest[i - 1] ?? z;
+    const b = this.rest[i] ?? z;
+    const rec = i === this.n + 1 && this.loadSig.kind === 'recip';
+    return { in: a.x, out: b.x, phase: a.phase, outPhase: b.phase, dt: 0, mem: c.mem, p: 0, lo: rec ? -28 : 0, hi: rec ? 28 : 0, mode: 'idle', ok: false, show: '' };
+  }
+  private get loadSig(): Signal { return this.outs[this.n] ?? this.ins[this.n - 1]!; }
+
+  private poseNode(nd: Node, x: number, xin: number): void {
+    for (const s of nd.spins) s.rotation.z = -x;
+    for (const s of nd.spinsIn) s.rotation.z = -xin;
+    if (nd.bead) nd.bead.position.x = nd.at.x + x * 0.0125;
   }
 
-  get running(): boolean {
-    return this.sim !== null;
-  }
-
-  /** 힘이 닿는 마지막 노드 번호 */
-  private reach(): number {
-    return !this.sim ? 0 : this.sim.ok ? this.n : this.sim.failAt;
-  }
-
-  private loadMode(): LoadMode {
-    const s = this.sim;
-    if (!s) return 'idle';
-    if (s.ok) return 'ok';
-    if (s.failAt < this.n || s.mismatch) return 'idle';
-    return s.show === 'reverse' || s.show === 'fast' || s.show === 'slow' || s.show === 'weak' ? s.show : 'run';
+  private pose(dt: number): void {
+    const r = this.runner!;
+    const t = r.t;
+    this.cells.forEach((c, i) => {
+      if (!c) return;
+      const s = r.state(i, dt, c.mem, i === this.n + 1 && this.loadSig.kind === 'recip', this.rest);
+      c.m.update(t, s);
+      const bad = !r.sim.ok && r.sim.failAt === i - 1 && !r.sim.mismatch && i > 0; // 막힌 곳은 덜덜 떤다
+      const a = bad && ((r.sim.show === 'fast') || ((r.sim.show === 'jam' || r.sim.show === 'weak') && t < 2.6)) ? 0.022 : 0;
+      c.root.position.x = this.nodes[i - 1] && i > 0 ? this.nodes[i - 1]!.to.x + a * Math.sin(t * 47) : c.root.position.x;
+      c.m.group.position.y = a && r.sim.show === 'fast' ? a * Math.cos(t * 41) : 0;
+    });
+    this.nodes.forEach((nd, i) => {
+      const x = (i <= r.upto ? r.pos[i] : this.rest[i])?.x ?? 0;
+      this.poseNode(nd, x, nd.gap ? 0 : x);
+    });
   }
 
   update(dt: number): void {
     this.pulse += dt;
-    for (const g of this.ghosts) {
-      if (!g) continue;
-      const m = (g.userData.box as THREE.Mesh).material as THREE.MeshBasicMaterial;
-      m.opacity = (g.userData.hot ? 0.42 : 0.22) + 0.1 * Math.sin(this.pulse * 3.5);
-    }
-    if (!this.sim) { this.load.update({ dt, t: 0, mode: 'idle', th: 0, x: this.restX() }); return; }
-    this.t += dt;
-    const ramp = Math.min(1, this.t / 0.6);
-    let dq = this.w * dt * ramp;
-    if (this.loadMode() === 'weak' && this.t > 1.1) dq = Math.cos(this.t * 38) * dt * 38 * (0.05 / this.sim.signals[this.n]!.speed); // 톱날이 박혀 제자리에서 덜덜
-    this.q = Math.min(this.qEnd, this.q + dq);
-    this.pose(this.q, dt);
+    for (const g of this.ghosts) g.mat.opacity = (g.hot ? 0.42 : 0.22) + 0.1 * Math.sin(this.pulse * 3.5);
+    if (!this.runner) return;
+    this.runner.step(dt);
+    this.pose(dt);
   }
 
-  private restX(): number {
-    return this.parts[this.n - 1]?.linear ? (this.parts[this.n - 1]!.group.userData.x as number ?? 0) : 0;
-  }
-
-  private angle(s: Signal | undefined, q: number): number {
-    return s && !LINEAR[s.kind] ? -s.dir * s.speed * q : 0;
-  }
-
-  private pose(q: number, dt: number): void {
-    const reach = this.reach();
-    const th = (i: number): number => (this.sim && i <= reach ? this.angle(this.sim.signals[i], q) : 0);
-    for (let i = 0; i <= this.n; i++) (this.shafts[i]!.userData.spin as THREE.Group).rotation.z = th(i);
-    let x = 0;
-    this.parts.forEach((p, i) => {
-      if (!p) return;
-      const moving = i < reach;
-      const d = p.update(moving ? th(i) : 0, moving ? th(i + 1) : 0);
-      p.group.userData.x = d;
-      if (i === this.n - 1) x = d;
-    });
-    const mode = this.loadMode();
-    const last = this.parts[this.n - 1];
-    const joined = this.ids[this.n - 1] === 'crank_slider';
-    this.load.update({ dt, t: this.t, mode, th: mode === 'idle' ? 0 : th(this.n), x: last?.linear && joined ? x : 0 });
-  }
-
-  /** 화면 표시를 붙일 자리(월드). node: 축 위 · slot: 칸 아래 앞쪽 */
+  // ───── 화면 표시를 붙일 자리(월드) ─────
   nodeAnchor(i: number, out: THREE.Vector3): THREE.Vector3 {
-    const inPart = this.parts[i];
-    const outPart = this.parts[i - 1];
-    const r = Math.max(0.45, outPart?.outR ?? 0, inPart && this.ids[i] === 'gear_increase' ? (this.spec.D * 4) / 5 : 0, i === 0 && this.ids[0] === 'planetary' ? 1.1 : 0, outPart?.linear ? 0.75 : 0);
-    const top = i === this.n && this.level.load === 'fan' ? 1.5 : r;
-    out.set(i * this.spec.D, top + 0.14, this.z(this.n - 1));
+    const nd = this.nodes[i]!;
+    out.set((nd.at.x + nd.to.x) / 2, nd.at.y + nd.top + 0.16, nd.to.z);
     return this.stage.localToWorld(out);
   }
-
   slotAnchor(i: number, out: THREE.Vector3): THREE.Vector3 {
-    out.set((i + 0.5) * this.spec.D, this.parts[i] ? -this.spec.Y + 0.12 : this.level.load === 'lathe' ? 0.9 : -0.62, this.z(i) + 0.55);
-    return this.stage.localToWorld(out);
+    const b = this.boxes[i + 1]!;
+    return out.set((b.min.x + b.max.x) / 2, 1.02, b.max.z + 0.15);
   }
-
-  failAnchor(out: THREE.Vector3): THREE.Vector3 {
-    const i = this.sim?.failAt ?? 0;
-    if (i < this.n) out.set((i + 0.5) * this.spec.D, 0.55, this.z(i) + 0.3);
-    else out.set(this.load.group.position.x + (this.load.ext.x0 + this.load.ext.x1) / 2, this.load.ext.y1 * 0.55, this.z(this.n - 1) + (this.load.ext.z0 + this.load.ext.z1) / 2 + 0.2);
-    return this.stage.localToWorld(out);
+  failAnchor(i: number, out: THREE.Vector3): THREE.Vector3 {
+    const nd = this.nodes[i]!;
+    if (nd.gap) { out.copy(nd.at).add(nd.to).multiplyScalar(0.5); out.y += 0.55; return this.stage.localToWorld(out); }
+    const b = this.boxes[i + 1]!;
+    return b.getCenter(out).setZ(b.max.z);
   }
 
   /** 개발용 점검 값 */
   debug(): Record<string, unknown> {
-    return {
-      q: this.q, t: this.t, mode: this.loadMode(), signals: this.sim?.signals.map((s) => `${s.kind}${s.dir}x${s.speed}`),
-      parts: this.parts.map((p, i) => p && { id: this.ids[i], x: p.group.userData.x, thOut: p.group.userData.thOut, sigOut: p.group.userData.sigOut })
-    };
+    return { t: this.runner?.t, pos: this.runner?.pos.map((p) => +p.x.toFixed(2)), upto: this.runner?.upto, rest: this.rest.map((p) => +p.x.toFixed(2)), gaps: this.nodes.map((q) => q.gap), bench: this.bench };
   }
-
   dispose(): void {
+    for (const c of this.cache.values()) disposeTree(c.root);
+    this.cache.clear();
     disposeTree(this.group);
     this.group.removeFromParent();
   }
+}
+
+const put3 = <T extends THREE.Object3D>(o: T, p: THREE.Vector3): T => { o.position.copy(p); return o; };
+
+/** 축(y=0)에서 바닥(y=-H)까지 받치는 기둥 */
+function post(H: number): THREE.Group {
+  const g = grp();
+  g.add(T('z', 0.056, 0.13, 0.16, M.iron()));
+  if (H > 0.16) g.add(B(0.15, H - 0.1, 0.13, M.iron(), 0, -0.1 - (H - 0.1) / 2), B(0.46, 0.08, 0.26, M.iron(), 0, -H + 0.04));
+  return g;
+}
+
+function boxOf(o: THREE.Object3D, rel?: THREE.Object3D): THREE.Box3 {
+  const b = new THREE.Box3();
+  (rel ?? o).updateMatrixWorld(true);
+  const inv = (rel ?? o).matrixWorld.clone().invert();
+  const one = new THREE.Box3();
+  o.traverse((q) => {
+    const m = q as THREE.Mesh;
+    if (!m.isMesh || (q as THREE.InstancedMesh).isInstancedMesh || !m.visible || q.userData.noBox) return;
+    m.geometry.computeBoundingBox();
+    b.union(one.copy(m.geometry.boundingBox!).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)));
+  });
+  return b;
+}
+
+function question(): THREE.Sprite {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const x = c.getContext('2d')!;
+  x.font = 'bold 110px sans-serif';
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.lineWidth = 12;
+  x.strokeStyle = '#fff';
+  x.fillStyle = '#e8660a';
+  x.strokeText('?', 64, 70);
+  x.fillText('?', 64, 70);
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const sm = new THREE.SpriteMaterial({ map, depthTest: false, toneMapped: false });
+  sm.userData.ownMap = true;
+  const s = new THREE.Sprite(sm);
+  s.scale.setScalar(0.9);
+  return s;
 }

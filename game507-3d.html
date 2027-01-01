@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f2044" />
-  <title>기계공방 507 · 3D 샘플</title>
+  <title>기계공방 507 · 3D</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/game507/css/options.css" />
   <style>
@@ -25,9 +25,14 @@
     .bar { display: flex; align-items: center; gap: 8px 14px; padding: 6px 12px; background: var(--navy); color: #eef3ff; }
     .bar > a { color: inherit; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; }
     .bar h1 { font-size: 1rem; margin: 0; white-space: nowrap; }
-    #tabs { margin-left: auto; display: flex; gap: 6px; }
-    #tabs button { min-height: 40px; min-width: 58px; padding: 0 12px; border-radius: 10px; border: 2px solid rgba(255,255,255,.35); background: transparent; font-weight: 700; }
-    #tabs button[aria-pressed='true'] { background: var(--orange); border-color: var(--orange); color: #221000; }
+    #levels { margin-left: auto; display: flex; gap: 6px; min-width: 0; }
+    #levels button, #levels select, #view button { min-height: 40px; min-width: 40px; padding: 0 10px; border-radius: 10px; border: 2px solid rgba(255,255,255,.35); background: transparent; font-weight: 700; font-size: 1rem; }
+    #levels select { background: #fff; color: var(--ink); max-width: 280px; min-width: 0; flex: 1; font-family: inherit; }
+    #levels button:disabled { opacity: .35; }
+    #tools { margin-left: 4px; }
+    #levels[hidden] + #tools { margin-left: auto; }
+    #view { pointer-events: none; display: flex; justify-content: flex-end; gap: 4px; margin: 0 2px 8px; }
+    #view button { pointer-events: auto; background: rgba(255,255,255,.94); border-color: var(--line); color: var(--ink); font-size: .9rem; }
     .mission { margin: 10px 12px 0; max-width: 400px; background: rgba(255,255,255,.93); border-radius: 14px; padding: 10px 14px; box-shadow: 0 4px 14px rgba(20,30,50,.14); }
     .mission h2 { margin: 0; font-size: 1.05rem; }
     .mission p { margin: 2px 0 0; font-size: .95rem; }
@@ -41,6 +46,18 @@
     .part img { display: block; width: 100%; height: 74px; object-fit: cover; margin-bottom: 4px; }
     .part[aria-pressed='true'] { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,138,42,.35); }
     .part:disabled { opacity: .42; cursor: default; }
+    .part.mine { opacity: 1; border-color: var(--good); box-shadow: 0 0 0 3px rgba(31,138,76,.25); }
+    .part.mine small { display: block; color: var(--good); font-size: .78rem; }
+    #trayHome { display: flex; flex: 1; min-width: 0; }
+    #resultTray { display: flex; margin-bottom: 8px; }
+    .go { display: flex; flex-direction: column; gap: 6px; align-self: center; }
+    #hint { min-height: 40px; padding: 4px 12px; }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .btn.wait { opacity: .6; }
+    #record { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 0 0 8px; }
+    #stars { color: #e79a00; font-size: 1.5rem; letter-spacing: 2px; line-height: 1; }
+    #score { font-size: 1.2rem; }
+    #saveState { color: var(--muted); font-size: .9rem; }
     .btn { min-height: 48px; padding: 8px 20px; border-radius: 12px; border: 2px solid transparent; font-weight: 800; white-space: nowrap; }
     .btn-main { background: var(--orange); color: #221000; box-shadow: 0 4px 0 var(--orange-dark); }
     .btn-main:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--orange-dark); }
@@ -50,7 +67,7 @@
     #result.good h3 { color: var(--good); font-size: 1.6rem; }
     #result.bad h3 { color: var(--bad); }
     #result p { margin: 0 0 10px; }
-    #resultText { max-height: 26vh; overflow-y: auto; }
+    #resultText { max-height: 20vh; overflow-y: auto; }
     .acts { display: flex; gap: 10px; flex-wrap: wrap; }
     #marks { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
     #marks > * { position: absolute; left: 0; top: 0; white-space: nowrap; }
@@ -63,16 +80,19 @@
     #loading { position: fixed; inset: 0; margin: auto; width: max-content; max-width: calc(100% - 32px); height: max-content; padding: 14px 20px; background: #fff; border-radius: 14px; font-weight: 600; text-align: center; }
     @media (max-width: 600px) {
       .bar { flex-wrap: wrap; padding: 4px 10px 8px; row-gap: 2px; }
-      .bar h1 { margin-left: auto; font-size: .95rem; }
-      #tabs { width: 100%; margin: 0; order: 3; }
-      #tabs button { flex: 1; }
+      .bar h1 { display: none; }
+      #tools { margin-left: auto; }
+      #levels { width: 100%; margin: 0; order: 3; }
+      #levels select { max-width: none; }
+      .go { flex-direction: row; align-self: stretch; }
+      #view { margin-bottom: 5px; }
       .mission { margin: 8px 10px 0; padding: 8px 12px; }
       .mission .story { display: none; }
       .mission p { font-size: .9rem; }
       .row { flex-direction: column; gap: 6px; }
       .part { width: 94px; font-size: .84rem; }
       .part img { height: 60px; }
-      #run { width: 100%; min-height: 50px; }
+      #run { flex: 1; min-height: 50px; }
       .slot { font-size: .84rem; padding: 3px 10px; }
       .chip { font-size: .76rem; padding: 0 6px; }
     }
@@ -85,9 +105,13 @@
   <div id="top">
     <header class="bar">
       <span id="home"></span>
-      <a href="/game507/index.html">← 게임으로</a>
-      <h1>3D 샘플</h1>
-      <nav id="tabs" aria-label="레벨 고르기"></nav>
+      <a id="back" href="/game507/index.html">← 게임으로</a>
+      <h1>기계공방 507 · 3D</h1>
+      <nav id="levels" aria-label="레벨 고르기">
+        <button id="prevLevel" type="button" aria-label="이전 레벨">‹</button>
+        <select id="picker" aria-label="레벨"></select>
+        <button id="nextLevel" type="button" aria-label="다음 레벨">›</button>
+      </nav>
       <div id="tools"></div>
     </header>
     <section class="mission" aria-live="polite">
@@ -97,29 +121,43 @@
     </section>
   </div>
   <div id="bottom">
+    <div id="view" role="group" aria-label="가까이 보기">
+      <button id="viewPrev" type="button" aria-label="앞 칸 가까이 보기">◀</button>
+      <button id="viewName" type="button" title="전체 보기로 돌아가기">전체 보기</button>
+      <button id="viewNext" type="button" aria-label="다음 칸 가까이 보기">▶</button>
+    </div>
     <section id="play" class="panel" hidden>
       <p id="msg" role="status"></p>
       <div class="row">
-        <div id="tray" role="group" aria-label="부품 상자"></div>
-        <button id="run" type="button" class="btn btn-main">작동!</button>
+        <div id="trayHome"><div id="tray" role="group" aria-label="부품 상자"></div></div>
+        <div class="go">
+          <button id="run" type="button" class="btn btn-main">작동!</button>
+          <button id="hint" type="button" class="btn btn-sub">💡 힌트</button>
+        </div>
       </div>
     </section>
     <section id="result" class="panel" role="status" hidden>
       <h3 id="resultTitle"></h3>
+      <div id="record" hidden><span id="stars" role="img"></span><strong id="score"></strong><span id="saveState" role="status"></span><button id="retry" type="button" class="btn btn-sub" hidden>다시 저장</button></div>
       <p id="resultText"></p>
+      <div id="resultTray"></div>
       <div class="acts">
         <button id="again" type="button" class="btn btn-main"></button>
-        <button id="next" type="button" class="btn btn-main">다음 샘플 →</button>
+        <button id="next" type="button" class="btn btn-main">다음 레벨 →</button>
       </div>
     </section>
   </div>
   <div id="loading" role="status">3D 기계를 준비하는 중…</div>
-  <noscript>이 샘플은 자바스크립트를 켜야 실행돼요.</noscript>
+  <noscript>이 화면은 자바스크립트를 켜야 실행돼요.</noscript>
 
   <!-- 2D 게임의 판정 엔진·부품 정의·레벨 데이터를 그대로 쓴다 (그림은 쓰지 않는다) -->
   <script src="/game507/js/config.js"></script>
   <script src="/game507/js/settings.js"></script>
+  <script src="/game507/js/i18n.js"></script>
+  <script src="/game507/js/i18n/en.js"></script>
   <script src="/game507/js/sound.js"></script>
+  <script src="/game507/js/score.js"></script>
+  <script src="/game507/js/db.js"></script>
   <script src="/game507/js/options.js"></script>
   <script src="/game507/js/engine.js"></script>
   <script src="/game507/js/parts/gear.js"></script>
@@ -142,6 +180,7 @@
   <script src="/game507/js/levels/band3.js"></script>
   <script src="/game507/js/levels/band4.js"></script>
   <script src="/game507/js/levels/band5.js"></script>
+  <script src="/game507/js/i18n/apply.js"></script>
   <script type="module" src="/src/game507/sample3d.ts"></script>
 </body>
 </html>
