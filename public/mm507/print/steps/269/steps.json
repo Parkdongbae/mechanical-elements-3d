@@ -1,0 +1,97 @@
+{
+ "no": 269,
+ "steps": [
+  {
+   "img": "steps/269/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 25 mm 14개와 20 mm 1개로 잘라요. 자른 끝은 사포로 다듬어요. 긴 꼬치는 I11, M5, A3, F3, K3, P3, S3, U3, A13, F13, K13, P13, S13, U13 구멍에, 짧은 꼬치는 I8 구멍에 앞에서 꽂아 뒤판 뒷면까지 밀어 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 14,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/269/step-02.webp",
+   "text": "덮개 받침 통 12개를 위아래 줄의 꼬치에 끼워 뒤판에 붙여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개 받침 통",
+     "n": 12,
+     "icon": "steps/269/part-spacer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/269/step-03.webp",
+   "text": "톱니바퀴를 짧은 꼬치에 끼워요. 통의 깎은 면이 아래를 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "톱니바퀴(이 20개, 바늘 원판을 끼우는 통 한 몸)",
+     "n": 1,
+     "icon": "steps/269/part-gear.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/269/step-04.webp",
+   "text": "랙 틀의 긴 홈 두 개를 가운데 쪽 꼬치 두 개에 걸어요. 틀을 오른쪽 끝까지 둔 채, 위쪽 첫 이가 톱니바퀴 맨 위의 빈자리에 들어가게 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "랙 틀(위아래 이, 긴 홈, 손잡이 기둥 한 몸)",
+     "n": 1,
+     "icon": "steps/269/part-frame.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/269/step-05.webp",
+   "text": "살창 덮개의 손잡이 길에 손잡이 기둥을 넣으면서, 덮개를 꼬치에 맞추어 받침 통에 닿을 때까지 고르게 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 덮개(눈금을 새긴 앞판)",
+     "n": 1,
+     "icon": "steps/269/part-cover.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/269/step-06.webp",
+   "text": "바늘 원판의 D 모양 구멍을 통의 깎은 면에 맞추어 끼워요. 화살표가 아래의 점 하나 금을 가리켜요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바늘 원판(화살표를 새긴 것)",
+     "n": 1,
+     "icon": "steps/269/part-dial.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/269/step-07.webp",
+   "text": "손잡이 기둥을 잡고 왼쪽 끝까지 천천히 밀어요. 기둥의 가운데 금이 점 하나, 둘, 셋, 넷 눈금에 올 때 바늘이 같은 점 수의 금을 가리키는지 보고, 다시 오른쪽으로 밀어 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
