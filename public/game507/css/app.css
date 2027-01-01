@@ -145,3 +145,20 @@ button.tile.locked { color: #6d7894; cursor: not-allowed; }
 @media (max-width: 600px) { #app { padding-left: 8px; padding-right: 8px; } #stage { padding: 8px; } .play-bar h2 { font-size: 1rem; } }
 /* 넓은 화면에서는 부품 상자가 한눈에 보이도록 작업대 너비를 화면 높이에 맞춥니다 */
 @media (min-width: 701px) { .play { max-width: 900px; margin: 0 auto; } body[data-route="play"] #app { padding-bottom: 12px; } }
+
+/* 첫 화면(로그인) 배경 그림 — assets/title.webp */
+body[data-route="login"]::before {
+  content: ''; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(13, 27, 62, .78) 0%, rgba(13, 27, 62, .35) 55%, rgba(13, 27, 62, .1) 100%),
+    url('../assets/title.webp') right center / cover no-repeat;
+}
+body[data-route="login"] .hero-gears { display: none; }
+@media (min-width: 1000px) {
+  body[data-route="login"] #app { max-width: none; padding-left: 7vw; }
+  body[data-route="login"] .login { margin: 6vh 0 0; }
+}
+@media (max-width: 700px) {
+  body[data-route="login"]::before {
+    background: linear-gradient(rgba(13, 27, 62, .72), rgba(13, 27, 62, .72)), url('../assets/title.webp') 72% center / cover no-repeat;
+  }
+}
