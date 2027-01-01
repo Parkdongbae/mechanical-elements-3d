@@ -73,9 +73,10 @@
 @media (min-width: 701px) { .eng-stage { width: min(100%, max(520px, calc((100vh - 440px) * var(--eng-ratio, 2)))); } }
 
 .eng-cheer { position: absolute; left: 83%; top: 14%; width: 0; height: 0; pointer-events: none; animation: eng-fade 2.2s forwards; }
-.eng-cheer-text { position: absolute; transform: translate(-50%, -50%); padding: 6px 26px; border: 3px solid var(--eng-ink); border-radius: 12px; background: #ffd75e; font-size: clamp(26px, 5vw, 44px); font-weight: 900; white-space: nowrap; animation: eng-pop .4s ease-out; }
+.eng-toast { position: fixed; left: 0; right: 0; bottom: 14px; z-index: 9998; display: flex; justify-content: center; pointer-events: none; animation: eng-fade 2.2s forwards; }
+.eng-cheer-text { padding: 2px 28px; border: 3px solid var(--eng-ink); border-radius: 12px; background: #ffd75e; box-shadow: 0 4px 14px rgba(0,0,0,.3); font-size: clamp(26px, 5vw, 38px); font-weight: 900; white-space: nowrap; animation: eng-pop .4s ease-out; }
 .eng-confetti { position: absolute; width: 10px; height: 14px; animation: eng-fly 1.5s ease-out forwards; }
-@keyframes eng-pop { from { transform: translate(-50%, -50%) scale(.3); } 70% { transform: translate(-50%, -50%) scale(1.12); } }
+@keyframes eng-pop { from { transform: scale(.3); } 70% { transform: scale(1.12); } }
 @keyframes eng-fly { to { transform: translate(var(--dx), calc(var(--dy) + 60px)) rotate(400deg); opacity: 0; } }
 @keyframes eng-fade { 75% { opacity: 1; } to { opacity: 0; } }
 
