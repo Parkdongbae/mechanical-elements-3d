@@ -14,7 +14,7 @@
   var mounted = false;
   var loginNotice = false;   // 이번 로그인 화면에서 안내문을 이미 띄웠는가
   var PLAY3D_URL = (G.config && G.config.PLAY3D_URL) || '/game507-3d.html';
-  G.gameSettings = { levels: null, mode: '2d' };   // 교사가 정한 설정(읽기 전까지는 기본값)
+  G.gameSettings = { levels: null, mode: '2d3d' };   // 교사가 정한 설정(읽기 전까지는 기본값)
 
   /* ───── 도우미 ───── */
   function h(tag, attrs) {

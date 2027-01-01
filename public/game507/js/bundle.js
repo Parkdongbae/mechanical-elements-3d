@@ -37,7 +37,7 @@
       ? raw.levels.map(Number).filter(function (n, i, all) { return n >= 1 && n % 1 === 0 && all.indexOf(n) === i; })
         .sort(function (a, b) { return a - b; })
       : [];
-    return { levels: levels.length ? levels : null, mode: raw && /^(2d|3d|2d3d)$/.test(raw.mode) ? raw.mode : '2d' };
+    return { levels: levels.length ? levels : null, mode: raw && /^(2d|3d|2d3d)$/.test(raw.mode) ? raw.mode : '2d3d' };
   }
 
   /* ───────── 로컬 모드 ───────── */
@@ -5102,7 +5102,7 @@ window.G507.i18n.apply();
   var mounted = false;
   var loginNotice = false;   // 이번 로그인 화면에서 안내문을 이미 띄웠는가
   var PLAY3D_URL = (G.config && G.config.PLAY3D_URL) || '/game507-3d.html';
-  G.gameSettings = { levels: null, mode: '2d' };   // 교사가 정한 설정(읽기 전까지는 기본값)
+  G.gameSettings = { levels: null, mode: '2d3d' };   // 교사가 정한 설정(읽기 전까지는 기본값)
 
   /* ───── 도우미 ───── */
   function h(tag, attrs) {
