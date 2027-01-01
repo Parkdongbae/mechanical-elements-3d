@@ -100,3 +100,12 @@ grant execute on function public.ranking(int) to authenticated;
 
 -- 참고: 점수는 학생의 브라우저에서 계산해 저장합니다. 개발자 도구를 잘 아는 학생은
 -- 자기 점수를 바꿀 수 있으므로, 성적에 반영하려면 별도의 확인이 필요합니다.
+
+-- 주기적 접속용: 로그인 없이 호출해도 되는 가장 작은 함수.
+-- .github/workflows/supabase-keepalive.yml 이 주 2회 호출해 무료 프로젝트의 일시 중지를 막습니다.
+create or replace function public.ping()
+returns int
+language sql stable set search_path = ''
+as $$ select 1 $$;
+
+grant execute on function public.ping() to anon, authenticated;
