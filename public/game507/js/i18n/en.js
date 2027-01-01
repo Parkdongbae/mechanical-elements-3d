@@ -232,7 +232,7 @@
     "▶ 이어서 하기 · Lv.{n}": "▶ Continue · Lv.{n}",
     "모든 레벨을 완료했어요! 원하는 레벨을 다시 풀어 보세요.": "You finished all the levels! Try any level again.",
     "레벨을 준비하고 있어요.": "We are getting the levels ready.",
-    "3D 샘플 체험해 보기 (3레벨)": "Try the 3D sample (3 levels)",
+    "3D로 자유롭게 해 보기 (100레벨)": "Free play in 3D (100 levels)",
     "준비 중": "Coming soon",
     "{name} 진행률": "{name} progress",
     "{n}레벨 준비 중": "Level {n} coming soon",

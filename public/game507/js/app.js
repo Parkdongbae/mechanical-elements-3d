@@ -288,7 +288,7 @@
         resume ? h('button', { type: 'button', class: 'btn btn-primary btn-block', id: 'resume',
           onclick: function () { openLevel(resume); } }, T('▶ 이어서 하기 · Lv.{n}', { n: resume.id }))
           : h('p', { class: 'all-clear' }, T(list.length ? '모든 레벨을 완료했어요! 원하는 레벨을 다시 풀어 보세요.' : '레벨을 준비하고 있어요.'))),
-      h('p', { class: 'sample3d' }, h('a', { href: '/game507-3d.html' }, T('3D 샘플 체험해 보기 (3레벨)'))));
+      h('p', { class: 'sample3d' }, h('a', { href: '/game507-3d.html' }, T('3D로 자유롭게 해 보기 (100레벨)'))));
 
     BANDS.forEach(function (ko, b) {
       var name = T(ko);

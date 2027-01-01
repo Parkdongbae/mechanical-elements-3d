@@ -138,6 +138,7 @@ export function disposeTree(root: THREE.Object3D): void {
     if (!m.material) return;
     m.geometry?.dispose();
     for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+      if (mat.userData.shared) continue; // kit.ts 의 M: 모든 모형이 함께 쓴다
       if (mat.userData.ownMap) (mat as THREE.MeshStandardMaterial).map?.dispose();
       mat.dispose();
     }
