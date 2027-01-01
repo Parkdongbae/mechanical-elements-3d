@@ -1,0 +1,91 @@
+{
+ "no": 276,
+ "steps": [
+  {
+   "img": "steps/276/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 10 mm 10개, 35 mm 1개, 25 mm 2개로 잘라요. 자른 끝은 사포로 다듬어요. 본을 뒤판에 대고 10 mm 꼬치 10개를 J5, K5, L5, E7, I7, M7, Q7, J9, K9, L9 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "본(캠 축 기둥이 한 몸인 판)",
+     "n": 1,
+     "icon": "steps/276/part-panel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 10,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/276/step-02.webp",
+   "text": "35 mm 꼬치 1개를 K7 구멍의 가운데 기둥 속에, 25 mm 꼬치 2개를 C7, S7 구멍에 뒤판 뒷면까지 꽂아요. 옆의 두 꼬치가 막대를 걸어 둘 곳이에요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 2,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/276/step-03.webp",
+   "text": "왕복 막대를 앞에서 끼워요. 가운데 긴 창은 가운데 기둥에, 두 끝의 긴 홈은 옆의 두 꼬치에 걸어요. 두 꼬치 끝에 2 mm 고리를 1개씩 눌러요. 막대가 좌우로 술술 미끄러질 만큼만 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왕복 막대(둥근 돋움 롤러 둘이 한 몸)",
+     "n": 1,
+     "icon": "steps/276/part-bar.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/276/step-04.webp",
+   "text": "캠의 가운데 구멍을 가운데 기둥에 끼워 두 돋움 사이에 넣어요. 잘 안 들어가면 막대를 좌우로 조금 움직여 맞춰요. 축 끝에 마개를 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "세 갈래 캠",
+     "n": 1,
+     "icon": "steps/276/part-cam.webp"
+    },
+    {
+     "kind": "print",
+     "label": "축 마개",
+     "n": 1,
+     "icon": "steps/276/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/276/step-05.webp",
+   "text": "캠의 튀어나온 갈래를 손끝으로 잡고 천천히 돌려요. 표시 홈이 한 바퀴 도는 동안 막대가 몇 번 오가는지 세어 보고, 두 돋움이 캠에 붙어 있는지 살펴봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
