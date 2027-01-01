@@ -1172,6 +1172,12 @@ window.G507 = window.G507 || {};
       h('h4', 'eng-model-title', box, '실제 3D 모델로 보기 — ' + name);
       var fr = h('iframe', 'eng-model-frame', box); fr.title = name + ' 3D 모델'; fr.setAttribute('loading', 'lazy'); fr.src = url + '?n=' + level.movementNo;
       h('p', 'eng-model-caption', box, '드래그하면 돌려 볼 수 있어요');
+      // 본 사이트의 해당 507 기계 운동 페이지로 가는 링크(새 탭)
+      var base = G507.config && G507.config.MM_URL !== undefined ? G507.config.MM_URL : '/#/mm/';
+      if (base) {
+        var a = h('a', 'eng-model-link', box, '507 기계 운동 #' + level.movementNo + ' 자세히 보기 ↗');
+        a.href = base + level.movementNo; a.target = '_blank'; a.rel = 'noopener';
+      }
     }
     on(bHint, 'click', function () { if (S.mode === 'success') return; stopFail(); S.hints = 1; say('힌트: ' + level.hint, 'hint'); });
     on(bReset, 'click', function () { if (S.mode === 'success') return; stopFail(); for (var k in S.slots) S.slots[k] = null; S.selected = null; say('부품을 골라 빈칸에 끼우세요.'); rebuild(); });
