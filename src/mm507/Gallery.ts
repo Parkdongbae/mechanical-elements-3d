@@ -664,7 +664,8 @@ export class Gallery implements AppMode {
       for (const box of [mdFloat, mdSheet]) {
         box.append(el('p', 'mm-md-head', head));
         for (const x of links) {
-          const b = button('mm-md-btn', '', () => ctx.navigate?.(`md/${x.n}`));
+          // 새 탭에서 연다 — 보던 507 화면은 그대로 남는다
+          const b = button('mm-md-btn', '', () => window.open(`${location.pathname}${location.search}#/md/${x.n}`, '_blank', 'noopener'));
           b.append(el('span', 'mm-md-n', String(x.n)), el('span', 'mm-md-name', x.title));
           b.dataset.mm = 'md-link';
           b.setAttribute('aria-label', `${head} ${x.n} ${x.title}`);
