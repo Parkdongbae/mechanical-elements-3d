@@ -1,0 +1,179 @@
+{
+ "no": 390,
+ "steps": [
+  {
+   "img": "steps/390/step-01.webp",
+   "text": "꼬치를 50 mm 12개, 40 mm 1개, 35 mm 1개, 30 mm 1개, 15 mm 14개로 잘라 끝을 사포로 다듬어요. 플라이휠 원판의 홈과 두 도르래 앞면의 홈을 사인펜으로 칠해 눈금을 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/390/step-02.webp",
+   "text": "40 mm 꼬치 1개를 K4 구멍에 끝까지 꽂고 플라이휠을 원판이 뒤로 가게 끼워요. 끈 30 cm 두 가닥(끈 D)의 끝에 매듭을 지어 뒤 도르래의 두 틈에 하나씩 걸고, 뒤 도르래를 핀이 앞으로 가게 축 통에 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "40 mm 꼬치",
+     "n": 1,
+     "len": 40,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "플라이휠(원판, 축 통, 육각 축이 한 몸)",
+     "n": 1,
+     "icon": "steps/390/part-flywheel.webp"
+    },
+    {
+     "kind": "print",
+     "label": "뒤 도르래(홈 둘, 걸쇠 핀과 한 몸)",
+     "n": 1,
+     "icon": "steps/390/part-drum2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/390/step-03.webp",
+   "text": "육각 축에 큰 래칫 바퀴를 끼우고, 긴 빨간 걸쇠를 뒤 도르래 핀에 끼워 코가 이에 얹히게 해요. 이어서 사이 통을 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "뒤 래칫 바퀴(큰 것)",
+     "n": 1,
+     "icon": "steps/390/part-ratchet2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "뒤 걸쇠(긴 것)",
+     "n": 1,
+     "icon": "steps/390/part-pawl2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "사이 통",
+     "n": 1,
+     "icon": "steps/390/part-bush.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/390/step-04.webp",
+   "text": "끈 40 cm(끈 C)의 가운데에 매듭을 지어 앞 도르래 아래 틈에 매듭이 앞으로 오게 걸어요. 앞 도르래를 사이 통에 끼우고, 짧은 걸쇠를 앞 핀에 끼운 뒤 작은 래칫 바퀴를 육각 축에 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "앞 도르래(살 둘, 걸쇠 핀과 한 몸)",
+     "n": 1,
+     "icon": "steps/390/part-drum1.webp"
+    },
+    {
+     "kind": "print",
+     "label": "앞 걸쇠(짧은 것)",
+     "n": 1,
+     "icon": "steps/390/part-pawl1.webp"
+    },
+    {
+     "kind": "print",
+     "label": "앞 래칫 바퀴(작은 것)",
+     "n": 1,
+     "icon": "steps/390/part-ratchet1.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/390/step-05.webp",
+   "text": "살창 덮개를 앞에서 씌우며 끈을 덮개 벽의 틈으로 빼요. 축 끝이 덮개 가운데 구멍에 들어가요. 50 mm 꼬치 12개를 F7, E7, F8, P7, Q7, P8, F2, E2, F1, P2, Q2, P1 구멍에 덮개 발을 지나 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 덮개(발 넷과 한 몸)",
+     "n": 1,
+     "icon": "steps/390/part-lid.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 12,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/390/step-06.webp",
+   "text": "받침판을 통이 K15 구멍에 맞게 대고 15 mm 꼬치 14개를 D15, R15, D14, R14, H15, N15, G14, O14, H13, N13, I12, M12, K13, K11 구멍에 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "받침판(받침점 통과 한 몸)",
+     "n": 1,
+     "icon": "steps/390/part-base.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 14,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/390/step-07.webp",
+   "text": "35 mm 꼬치 1개를 받침판 통 가운데로 K15 구멍에 끝까지 꽂아요. 레버를 통에 끼우고, 30 mm 꼬치 1개를 통의 가로 구멍에 양쪽이 같게 나오도록 꽂아 레버를 막아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "레버와 반원 A(한 몸)",
+     "n": 1,
+     "icon": "steps/390/part-lever.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/390/step-08.webp",
+   "text": "끈 D 는 도르래 오른쪽에서 나온 가닥을 반원의 왼쪽 끝에, 도르래 왼쪽에서 나온 가닥을 오른쪽 끝에 매서 앞뒤로 엇갈리게 해요(반원의 뒤 홈). 끈 C 는 왼쪽 가닥을 왼쪽 끝에, 오른쪽 가닥을 오른쪽 끝에 매요(앞 홈). 레버를 수평으로 두고 모두 팽팽하게 매요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "끈 D 30 cm",
+     "n": 2,
+     "icon": "steps/common/buy.svg"
+    },
+    {
+     "kind": "buy",
+     "label": "끈 C 40 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/390/step-09.webp",
+   "text": "레버의 양쪽 끝을 번갈아 천천히 눌러 살짝 흔들어요. 앞 도르래와 뒤 도르래 눈금이 서로 반대로 가고, 플라이휠 눈금이 늘 같은 쪽으로 가는지 봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
