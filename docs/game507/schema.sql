@@ -27,7 +27,7 @@ create table if not exists public.profiles (
 -- 레벨별 최고 기록
 create table if not exists public.results (
   user_id     uuid not null references auth.users (id) on delete cascade,
-  level_id    int  not null check (level_id between 1 and 50),
+  level_id    int  not null check (level_id between 1 and 100),
   score       int  not null check (score between 0 and 1000),
   stars       int  not null check (stars between 1 and 3),
   attempts    int  not null default 1 check (attempts >= 1),
