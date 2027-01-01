@@ -1,0 +1,83 @@
+/* 기계공방 507 — 퍼즐 엔진 전용 (모든 클래스는 eng- 접두사) */
+.eng-root { --eng-ink: #22384d; --eng-line: #b9c9d6; box-sizing: border-box; width: 100%; max-width: 1100px; margin: 0 auto; color: var(--eng-ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; }
+.eng-root *, .eng-root *::before { box-sizing: border-box; }
+.eng-root [hidden] { display: none; }
+.eng-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
+.eng-tag { padding: 2px 10px; border-radius: 6px; background: var(--eng-ink); color: #fff; font-size: 14px; font-weight: 700; }
+.eng-title { margin: 0; font-size: 22px; line-height: 1.3; }
+.eng-story { flex-basis: 100%; margin: 0; font-size: 15px; color: #48607a; }
+.eng-goal { flex-basis: 100%; margin: 2px 0 0; font-size: 17px; font-weight: 700; }
+.eng-goal-tag { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 6px; background: #2e9e5b; color: #fff; font-size: 14px; }
+
+.eng-stage { position: relative; width: min(100%, max(320px, calc(62vh * 16 / 9))); margin: 0 auto; overflow: hidden; border: 3px solid var(--eng-ink); border-radius: 14px; background-color: #eaf3f9;
+  background-image: linear-gradient(#cfe0ec 1px, transparent 1px), linear-gradient(90deg, #cfe0ec 1px, transparent 1px); background-size: 25px 25px; }
+.eng-stage-bad { border-color: #d23f31; }
+.eng-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.eng-label { font-size: 19px; font-weight: 700; fill: #22384d; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.eng-label[fill="#d23f31"] { fill: #d23f31; } .eng-label[fill="#2e9e5b"] { fill: #1f7f45; }
+.eng-label-big { font-size: 25px; }
+.eng-narrow .eng-label { font-size: 26px; } .eng-narrow .eng-label-big { font-size: 32px; }
+
+.eng-slot { cursor: pointer; outline: none; }
+.eng-slot-ring { fill: rgba(255,255,255,.72); stroke: #2f7fc4; stroke-width: 4; stroke-dasharray: 11 8; }
+.eng-slot-text { font-size: 40px; font-weight: 800; fill: #2f7fc4; pointer-events: none; }
+.eng-slot-hit { fill: transparent; }
+.eng-slot-filled .eng-slot-text { display: none; }
+.eng-slot-filled .eng-slot-ring { fill: none; opacity: .55; }
+.eng-slot-run .eng-slot-ring { display: none; }
+.eng-slot-ready .eng-slot-ring { stroke: #e07a1f; opacity: 1; animation: eng-pulse .9s ease-in-out infinite alternate; }
+.eng-slot-over .eng-slot-ring { fill: rgba(242,189,78,.55); }
+.eng-slot:focus-visible .eng-slot-ring { display: inline; opacity: 1; stroke: #e07a1f; stroke-width: 6; }
+@keyframes eng-pulse { to { stroke-width: 8; } }
+
+.eng-msg { min-height: 48px; margin: 10px 0; padding: 10px 14px; border-radius: 10px; background: #fff; border: 2px solid var(--eng-line); font-size: 16px; white-space: pre-line; }
+.eng-msg-bad { background: #fdecea; border-color: #d23f31; } .eng-msg-good { background: #e6f6ec; border-color: #2e9e5b; font-weight: 700; }
+.eng-msg-warn, .eng-msg-hint { background: #fff6dd; border-color: #e0a92e; }
+
+.eng-bench { display: flex; gap: 14px; align-items: stretch; padding: 14px; border: 3px solid var(--eng-ink); border-radius: 14px;
+  background: repeating-linear-gradient(0deg, #d9a56c 0 30px, #cf995f 30px 32px); }
+.eng-tray { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; }
+.eng-part { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; margin: 0; padding: 8px 4px; border: 2.5px solid var(--eng-ink); border-radius: 12px;
+  background: #fffdf7; color: inherit; font: inherit; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.eng-part-icon { display: block; width: 64px; height: 64px; pointer-events: none; } .eng-part-icon svg { display: block; width: 100%; height: 100%; }
+.eng-part-name { font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center; }
+.eng-part-sel { background: #ffe9b8; border-color: #c9640f; box-shadow: 0 0 0 3px #e07a1f; }
+.eng-part-used { opacity: .5; }
+.eng-part:focus-visible, .eng-btn:focus-visible { outline: 3px solid #1f6fb5; outline-offset: 2px; }
+.eng-ghost { position: fixed; left: 0; top: 0; z-index: 9999; width: 80px; height: 80px; pointer-events: none; } .eng-ghost svg { width: 100%; height: 100%; }
+
+.eng-btns { display: flex; flex-direction: column; gap: 8px; width: 132px; }
+.eng-btn { flex: 1; min-height: 46px; margin: 0; padding: 6px 14px; border: 2.5px solid var(--eng-ink); border-radius: 10px; background: #fffdf7; color: var(--eng-ink); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.eng-btn-hint { background: #ffe9b8; } .eng-btn-run { background: #c8402c; color: #fff; font-size: 20px; }
+.eng-btn:active { transform: translateY(2px); } .eng-btn:disabled { opacity: .55; cursor: default; }
+
+.eng-panel { padding: 16px 18px; border: 3px solid #2e9e5b; border-radius: 14px; background: #fffdf7; }
+.eng-panel-title { margin: 0 0 6px; font-size: 19px; } .eng-panel-text { margin: 0 0 12px; font-size: 16px; line-height: 1.65; }
+.eng-panel-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .eng-panel-ref { font-size: 14px; color: #48607a; }
+.eng-next { flex: 0 0 130px; margin-left: auto; }
+/* 패널이 화면보다 길어도 '다음' 버튼은 항상 화면 아래에 보이게 한다 */
+.eng-panel-row { position: sticky; bottom: 0; z-index: 2; margin: 0 -18px -16px; padding: 10px 18px 12px; border-radius: 0 0 11px 11px; background: #fffdf7; box-shadow: 0 -4px 8px -6px rgba(34,56,77,.45); }
+
+.eng-model { max-width: 640px; margin: 0 auto 10px; }
+.eng-model-title { margin: 0 0 6px; font-size: 16px; line-height: 1.4; }
+.eng-model-frame { display: block; width: 100%; aspect-ratio: 16 / 10; border: 2.5px solid var(--eng-ink); border-radius: 12px; background: #dde5ee; }
+.eng-model-caption { margin: 4px 0 0; font-size: 13px; text-align: center; color: #48607a; }
+/* 넓은 화면: 부품 상자와 작동! 버튼이 한 화면에 들어오도록 그림 높이를 줄인다 */
+@media (min-width: 701px) { .eng-stage { width: min(100%, max(480px, calc((100vh - 440px) * 16 / 9))); } }
+
+.eng-cheer { position: absolute; left: 83%; top: 14%; width: 0; height: 0; pointer-events: none; animation: eng-fade 2.2s forwards; }
+.eng-cheer-text { position: absolute; transform: translate(-50%, -50%); padding: 6px 26px; border: 3px solid var(--eng-ink); border-radius: 12px; background: #ffd75e; font-size: clamp(26px, 5vw, 44px); font-weight: 900; white-space: nowrap; animation: eng-pop .4s ease-out; }
+.eng-confetti { position: absolute; width: 10px; height: 14px; animation: eng-fly 1.5s ease-out forwards; }
+@keyframes eng-pop { from { transform: translate(-50%, -50%) scale(.3); } 70% { transform: translate(-50%, -50%) scale(1.12); } }
+@keyframes eng-fly { to { transform: translate(var(--dx), calc(var(--dy) + 60px)) rotate(400deg); opacity: 0; } }
+@keyframes eng-fade { 75% { opacity: 1; } to { opacity: 0; } }
+
+@media (max-width: 680px) {
+  .eng-bench { flex-direction: column; padding: 10px; }
+  .eng-tray { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .eng-btns { flex-direction: row; width: 100%; }
+  .eng-part-icon { width: 52px; height: 52px; } .eng-part-name { font-size: 14px; }
+  .eng-title { font-size: 20px; } .eng-goal { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .eng-confetti { display: none; } .eng-slot-ready .eng-slot-ring, .eng-cheer-text { animation: none; } }
