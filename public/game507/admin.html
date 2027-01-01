@@ -40,6 +40,7 @@
         <div class="tabs" role="tablist">
           <button type="button" class="tab active" role="tab" id="tab-students" aria-selected="true" aria-controls="pane-students">학생</button>
           <button type="button" class="tab" role="tab" id="tab-levels" aria-selected="false" aria-controls="pane-levels">레벨 통계</button>
+          <button type="button" class="tab" role="tab" id="tab-settings" aria-selected="false" aria-controls="pane-settings">게임 설정</button>
           <button type="button" class="tab" role="tab" id="tab-account" aria-selected="false" aria-controls="pane-account">내 계정</button>
         </div>
         <button type="button" id="refresh" class="btn btn-ghost btn-small">새로고침</button>
@@ -72,6 +73,36 @@
           <p class="muted">테스트 계정은 제외합니다. <span class="hard-mark">어려움</span> 표시는 3명 이상 완료한 레벨 가운데 평균 시도가 가장 많은 10개입니다.</p>
           <div id="level-table"></div>
         </div>
+      </div>
+
+      <div id="pane-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <form id="settings-form" class="card" novalidate>
+          <h2>게임 설정</h2>
+          <p class="muted">학생 게임에 보일 레벨과 진행 방식을 정합니다. 숨긴 레벨의 지난 기록과 점수는 지워지지 않습니다.</p>
+          <p id="settings-info" class="muted" role="status"></p>
+          <fieldset id="settings-fields" disabled>
+            <h3>진행 방식</h3>
+            <div class="mode-list">
+              <label class="mode"><input type="radio" name="mode" value="2d" checked><span><strong>2D만</strong>평면 그림으로 부품을 골라 문제를 풉니다.</span></label>
+              <label class="mode"><input type="radio" name="mode" value="3d"><span><strong>3D만</strong>레벨을 누르면 바로 3D 화면에서 문제를 풉니다.</span></label>
+              <label class="mode"><input type="radio" name="mode" value="2d3d"><span><strong>2D를 맞히면 바로 3D</strong>2D 문제를 맞힌 뒤 같은 레벨을 3D로 한 번 더 풉니다.</span></label>
+            </div>
+            <h3>레벨 선택</h3>
+            <div class="presets">
+              <button type="button" class="btn btn-ghost btn-small" data-preset="all">전체 100</button>
+              <button type="button" class="btn btn-ghost btn-small" data-preset="first50">앞 50</button>
+              <button type="button" class="btn btn-ghost btn-small" data-preset="ten">각 단계 앞 10개 (50)</button>
+              <button type="button" class="btn btn-ghost btn-small" data-preset="basic">입문+기초만 (40)</button>
+            </div>
+            <div id="pick-bands"></div>
+          </fieldset>
+          <div class="save-bar">
+            <strong id="pick-count" role="status"></strong>
+            <p id="settings-error" class="form-error" role="alert"></p>
+            <p id="settings-ok" class="form-ok" role="status"></p>
+            <button type="submit" id="settings-save" class="btn btn-primary" disabled>저장</button>
+          </div>
+        </form>
       </div>
 
       <div id="pane-account" role="tabpanel" aria-labelledby="tab-account" hidden>

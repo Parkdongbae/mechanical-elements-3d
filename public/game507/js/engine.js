@@ -28,6 +28,9 @@ window.G507 = window.G507 || {};
   var C = { ink: '#22384d', brass: '#f2bd4e', brassD: '#d99a2b', steel: '#c3d0db', steelD: '#93a7b8', wood: '#c98d54', woodD: '#a9713f',
     red: '#e2604a', redL: '#f0907e', teal: '#46ab9f', tealL: '#8fd3ca', tealD: '#2f8379', paper: '#fffdf7', rope: '#a9713f', green: '#2e9e5b', bad: '#d23f31',
     water: '#5fb0e0', waterL: '#bfe3f7', stone: '#b9b4aa', stoneD: '#8f8a80', skin: '#ffd9b3', hole: '#f3f8fb', belt: '#3b4652', fire: '#f08a2c', steam: '#e6edf2' };
+  // 화면 글씨의 언어(js/i18n.js). i18n 이 없는 화면(3D 샘플·검사기)에서는 한국어 그대로다.
+  function en() { return !!G507.i18n && G507.i18n.lang === 'en'; }
+  function T(ko, vars) { return G507.i18n ? G507.i18n.t(ko, vars) : ko.replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; }); }
   var FLAT = 0.32; // 세로축 바퀴를 살짝 위에서 본 납작한 비율
 
   /* =====================================================================
@@ -82,7 +85,7 @@ window.G507 = window.G507 || {};
   function times(r) { return String(r >= 9.95 ? Math.round(r) : Math.round(r * 10) / 10); }
   function arr(v) { return v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]; }
   var ROTARY = { rot: 1, interm: 1, osc: 1 };
-  function dirText(s, d) { return ROTARY[s.kind] ? (d > 0 ? '시계 방향' : '시계 반대 방향') : s.kind === 'lin' ? (d > 0 ? '앞(위)쪽' : '뒤(아래)쪽') : (d > 0 ? '위쪽' : '아래쪽'); }
+  function dirText(s, d) { return T(ROTARY[s.kind] ? (d > 0 ? '시계 방향' : '시계 반대 방향') : s.kind === 'lin' ? (d > 0 ? '앞(위)쪽' : '뒤(아래)쪽') : (d > 0 ? '위쪽' : '아래쪽')); }
 
   function needOf(level) {
     var L = G507.loads[level.load], n = copy((L && L.need) || {}, level.need || {});
@@ -93,24 +96,31 @@ window.G507 = window.G507 || {};
   function checkNeed(s, need, name, loadId) {
     var it = josa(name, '은', '는'), kinds = arr(need.kind), k;
     if (kinds.length && kinds.indexOf(s.kind) < 0)
-      return { fail: '운동의 종류가 달라요. ' + it + ' ' + josa(KIND[kinds[0]], '이', '가') + ' 있어야 움직이는데, ' + josa(KIND[s.kind], '이', '가') + ' 들어왔어요.', show: 'idle' };
-    if (s.traits.bent) return { fail: '축이 비스듬히 꺾여 있어 회전이 ' + name + '까지 이어지지 않아요. 꺾인 축도 이어 주는 부품이 필요해요.', show: 'jam' };
+      return { fail: en() ? T('운동의 종류가 달라요. {name}은(는) {need}이(가) 있어야 움직이는데, {got}이(가) 들어왔어요.', { name: name, need: T(KIND[kinds[0]]), got: T(KIND[s.kind]) })
+        : '운동의 종류가 달라요. ' + it + ' ' + josa(KIND[kinds[0]], '이', '가') + ' 있어야 움직이는데, ' + josa(KIND[s.kind], '이', '가') + ' 들어왔어요.', show: 'idle' };
+    if (s.traits.bent) return { fail: T('축이 비스듬히 꺾여 있어 회전이 {name}까지 이어지지 않아요. 꺾인 축도 이어 주는 부품이 필요해요.', { name: name }), show: 'jam' };
     if (need.axis && s.axis !== need.axis && !ROTARY[s.kind])
-      return { fail: '움직이는 방향이 달라요. ' + it + ' ' + (need.axis === 'v' ? '위아래' : '좌우') + '로 움직여 줘야 하는데, ' + (s.axis === 'v' ? '위아래' : '좌우') + '로 움직였어요. 방향을 90° 꺾어 줘야 해요.', show: 'idle' };
+      return { fail: en() ? T('움직이는 방향이 달라요. {name}은(는) {need}로 움직여 줘야 하는데, {got}로 움직였어요. 방향을 90° 꺾어 줘야 해요.', { name: name, need: T(need.axis === 'v' ? '위아래' : '좌우'), got: T(s.axis === 'v' ? '위아래' : '좌우') })
+        : '움직이는 방향이 달라요. ' + it + ' ' + (need.axis === 'v' ? '위아래' : '좌우') + '로 움직여 줘야 하는데, ' + (s.axis === 'v' ? '위아래' : '좌우') + '로 움직였어요. 방향을 90° 꺾어 줘야 해요.', show: 'idle' };
     if (need.axis && s.axis !== need.axis)
-      return { fail: '축의 방향이 달라요. ' + it + ' ' + (need.axis === 'v' ? '세로로 선 축' : '가로로 누운 축') + '이 필요한데, ' + (s.axis === 'v' ? '세로로 선 축' : '가로로 누운 축') + '이 왔어요. 축을 90° 꺾어 줘야 해요.', show: 'idle' };
+      return { fail: en() ? T('축의 방향이 달라요. {name}은(는) {need}이 필요한데, {got}이 왔어요. 축을 90° 꺾어 줘야 해요.', { name: name, need: T(need.axis === 'v' ? '세로로 선 축' : '가로로 누운 축'), got: T(s.axis === 'v' ? '세로로 선 축' : '가로로 누운 축') })
+        : '축의 방향이 달라요. ' + it + ' ' + (need.axis === 'v' ? '세로로 선 축' : '가로로 누운 축') + '이 필요한데, ' + (s.axis === 'v' ? '세로로 선 축' : '가로로 누운 축') + '이 왔어요. 축을 90° 꺾어 줘야 해요.', show: 'idle' };
     if (need.dir && s.kind !== 'recip' && s.kind !== 'osc' && s.dir !== need.dir)
-      return { fail: '반대 방향이에요! ' + it + ' ' + dirText(s, need.dir) + '으로 ' + (ROTARY[s.kind] ? '돌아야' : '움직여야') + ' 하는데, ' + dirText(s, s.dir) + '으로 ' + (ROTARY[s.kind] ? '돌았어요.' : '움직였어요.'), show: 'reverse' };
+      return { fail: en() ? T(ROTARY[s.kind] ? '반대 방향이에요! {name}은(는) {want}으로 돌아야 하는데, {got}으로 돌았어요.' : '반대 방향이에요! {name}은(는) {want}으로 움직여야 하는데, {got}으로 움직였어요.', { name: name, want: dirText(s, need.dir), got: dirText(s, s.dir) })
+        : '반대 방향이에요! ' + it + ' ' + dirText(s, need.dir) + '으로 ' + (ROTARY[s.kind] ? '돌아야' : '움직여야') + ' 하는데, ' + dirText(s, s.dir) + '으로 ' + (ROTARY[s.kind] ? '돌았어요.' : '움직였어요.'), show: 'reverse' };
     if (need.forceMin && s.force < need.forceMin * 0.999)
-      return { fail: '힘이 모자라요. ' + it + ' 힘이 ' + num(need.forceMin) + ' 이상 필요한데 ' + num(s.force) + '밖에 안 돼요. (' + times(need.forceMin / s.force) + '배 더 세야 해요)', show: 'weak' };
+      return { fail: en() ? T('힘이 모자라요. {name}은(는) 힘이 {need} 이상 필요한데 {got}밖에 안 돼요. ({times}배 더 세야 해요)', { name: name, need: num(need.forceMin), got: num(s.force), times: times(need.forceMin / s.force) })
+        : '힘이 모자라요. ' + it + ' 힘이 ' + num(need.forceMin) + ' 이상 필요한데 ' + num(s.force) + '밖에 안 돼요. (' + times(need.forceMin / s.force) + '배 더 세야 해요)', show: 'weak' };
     if (need.speedMax && s.speed > need.speedMax * 1.001)
-      return { fail: '너무 빨라요. 알맞은 빠르기는 ' + num(need.speedMax) + ' 이하인데 ' + '지금은 ' + num(s.speed) + ' 정도라서 ' + times(s.speed / need.speedMax) + '배나 빨라요.', show: 'fast' };
+      return { fail: en() ? T('너무 빨라요. 알맞은 빠르기는 {max} 이하인데 지금은 {got} 정도라서 {times}배나 빨라요.', { max: num(need.speedMax), got: num(s.speed), times: times(s.speed / need.speedMax) })
+        : '너무 빨라요. 알맞은 빠르기는 ' + num(need.speedMax) + ' 이하인데 ' + '지금은 ' + num(s.speed) + ' 정도라서 ' + times(s.speed / need.speedMax) + '배나 빨라요.', show: 'fast' };
     if (need.speedMin && s.speed < need.speedMin * 0.999)
-      return { fail: '너무 느려요. 빠르기가 ' + num(need.speedMin) + ' 이상이어야 하는데 ' + num(s.speed) + '뿐이라 ' + times(need.speedMin / s.speed) + '배 더 빨라야 해요.', show: 'slow' };
+      return { fail: en() ? T('너무 느려요. 빠르기가 {min} 이상이어야 하는데 {got}뿐이라 {times}배 더 빨라야 해요.', { min: num(need.speedMin), got: num(s.speed), times: times(need.speedMin / s.speed) })
+        : '너무 느려요. 빠르기가 ' + num(need.speedMin) + ' 이상이어야 하는데 ' + num(s.speed) + '뿐이라 ' + times(need.speedMin / s.speed) + '배 더 빨라야 해요.', show: 'slow' };
     var ts = arr(need.traits);
     for (k = 0; k < ts.length; k++) {
       if (s.traits[ts[k]] || (ts[k] === 'held' && s.traits.selfLock)) continue;
-      return TRAIT[ts[k]] ? { fail: (ts[k] === 'held' && HELD_FAIL[loadId]) || TRAIT[ts[k]].fail, show: TRAIT[ts[k]].show, bubble: TRAIT[ts[k]].bubble } : { fail: josa(name, '이', '가') + ' 제대로 일하는 데 필요한 성질이 하나 빠져 있어요.', show: 'run' };
+      return TRAIT[ts[k]] ? { fail: (ts[k] === 'held' && HELD_FAIL[loadId]) || TRAIT[ts[k]].fail, show: TRAIT[ts[k]].show, bubble: TRAIT[ts[k]].bubble } : { fail: en() ? T('{name}이(가) 제대로 일하는 데 필요한 성질이 하나 빠져 있어요.', { name: name }) : josa(name, '이', '가') + ' 제대로 일하는 데 필요한 성질이 하나 빠져 있어요.', show: 'run' };
     }
     return null;
   }
@@ -131,10 +141,11 @@ window.G507 = window.G507 || {};
       if (!id) return bad(i, { fail: '빈칸이 있어 힘이 이어지지 않아요.', mismatch: true });
       if (!P) throw new Error('등록되지 않은 부품: ' + id);
       if (P.accepts.indexOf(s.kind) < 0) {
-        return bad(i, { fail: '‘' + P.name + '’에는 ' + josa(KIND[P.accepts[0]], '이', '가') + ' 들어와야 하는데, ' + josa(KIND[s.kind], '이', '가') + ' 들어왔어요.', mismatch: true });
+        return bad(i, { fail: en() ? T('‘{part}’에는 {need}이(가) 들어와야 하는데, {got}이(가) 들어왔어요.', { part: P.name, need: T(KIND[P.accepts[0]]), got: T(KIND[s.kind]) })
+          : '‘' + P.name + '’에는 ' + josa(KIND[P.accepts[0]], '이', '가') + ' 들어와야 하는데, ' + josa(KIND[s.kind], '이', '가') + ' 들어왔어요.', mismatch: true });
       }
       r = P.transform(s, { level: level, index: i });
-      if (!r || r.fail) return bad(i, r || { fail: '‘' + P.name + '’에서 힘이 끊겼어요.' });
+      if (!r || r.fail) return bad(i, r || { fail: T('‘{part}’에서 힘이 끊겼어요.', { part: P.name }) });
       s = sig(r); signals.push(s);
     }
     var need = needOf(level);
@@ -185,7 +196,7 @@ window.G507 = window.G507 || {};
   function ellipse(p, x, y, rx, ry, fill, extra) { return set(el('ellipse', { cx: x, cy: y, rx: rx, ry: ry, fill: fill || 'none', stroke: C.ink, 'stroke-width': 2.5 }, p), extra || {}); }
   function rect(p, x, y, w, h, fill, rx, extra) { return set(el('rect', { x: x, y: y, width: w, height: h, rx: rx || 0, fill: fill || 'none', stroke: C.ink, 'stroke-width': 2.5 }, p), extra || {}); }
   function path(p, d, fill, extra) { return set(el('path', { d: d, fill: fill || 'none', stroke: C.ink, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, p), extra || {}); }
-  function label(p, x, y, text, extra) { var n = el('text', { x: x, y: y, 'class': 'eng-label', 'text-anchor': 'middle' }, p); n.textContent = text; return set(n, extra || {}); }
+  function label(p, x, y, text, extra) { var n = el('text', { x: x, y: y, 'class': 'eng-label', 'text-anchor': 'middle' }, p); if (en()) G507.i18n.bind(n); n.textContent = text; return set(n, extra || {}); }
   // 클러치 시연: 정답으로 돌아가는 동안 '이음 4.2초 → 끊음 2.1초' 를 되풀이한다. 1 = 붙음, 0 = 떨어짐
   function clutchGain(t) { var u = mod(t, 7); return u < 4.2 ? 1 : u < 4.55 ? 1 - ease((u - 4.2) / 0.35) : u < 6.65 ? 0 : ease((u - 6.65) / 0.35); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -534,7 +545,8 @@ window.G507 = window.G507 || {};
     if (!ROTARY[s.kind] && s.kind !== 'lin' && s.kind !== 'recip') return pipe(p, d, { w: 17, fluid: s.kind === 'flow' ? C.water : s.kind === 'steam' ? C.steam : C.fire, mark: s.kind === 'steam' ? C.steelD : '#fff' });
     path(p, d, 'none', { 'stroke-width': 14 }); path(p, d, 'none', { stroke: '#5d6f80', 'stroke-width': 9 });
     var m = path(p, d, 'none', { stroke: '#e8eef3', 'stroke-width': 5, 'stroke-dasharray': '5 9', 'stroke-linecap': 'butt' });
-    var tx = ROTARY[s.kind] ? '유연 축(구부러지는 축)' : '와이어', tw = ROTARY[s.kind] ? 232 : 92; rect(p, W / 2 - tw / 2, y - 15, tw, 30, '#fff', 15, { 'stroke-width': 2 }); label(p, W / 2, y + 7, tx, { 'class': 'eng-label eng-label-tube' });
+    var tx = ROTARY[s.kind] ? '유연 축(구부러지는 축)' : '와이어', tw = ROTARY[s.kind] ? 232 : 92, tr = rect(p, W / 2 - tw / 2, y - 15, tw, 30, '#fff', 15, { 'stroke-width': 2 }), tl = label(p, W / 2, y + 7, tx, { 'class': 'eng-label eng-label-tube' });
+    if (en()) { var tn = tl.getComputedTextLength(); if (tn) set(tr, { x: f(W / 2 - tn / 2 - 14), width: f(tn + 28) }); }
     var e = [A, B].map(function (q) { var g = group(p); circle(g, 0, 0, 10, C.steel, { 'stroke-width': 2 }); if (ROTARY[s.kind]) path(g, 'M0 0V-10', 'none', { 'stroke-width': 2.5 }); return { g: g, q: q }; });
     return function (x) {
       m.setAttribute('stroke-dashoffset', f(ROTARY[s.kind] ? -x * 9 : -x));
@@ -543,9 +555,9 @@ window.G507 = window.G507 || {};
   }
 
   function chipText(s) {
-    var v = '빠르기 ' + num(s.speed) + ' · 힘 ' + num(s.force);
+    var v = T('빠르기 {speed} · 힘 {force}', { speed: num(s.speed), force: num(s.force) });
     if (ROTARY[s.kind] || s.kind === 'recip' || s.kind === 'lin') return v;
-    return s.kind === 'flow' ? '물·공기 흐름' : s.kind === 'steam' ? '증기' : s.kind === 'heat' ? '열' : '';
+    return s.kind === 'flow' ? T('물·공기 흐름') : s.kind === 'steam' ? T('증기') : s.kind === 'heat' ? T('열') : '';
   }
   // 칩 글씨가 칸 너비를 넘지 않게 글자를 줄인다. 반환: 줄인 뒤의 길이
   function fitText(node, max) {
@@ -585,12 +597,12 @@ window.G507 = window.G507 || {};
     var root = h('div', 'eng-root', container), head = h('div', 'eng-head', root);
     if (level.category) h('span', 'eng-tag', head, level.category);
     h('h2', 'eng-title', head, level.title); h('p', 'eng-story', head, level.story || '');
-    var goal = h('p', 'eng-goal', head); h('b', 'eng-goal-tag', goal, '목표'); goal.appendChild(document.createTextNode(level.goal));
-    var stage = h('div', 'eng-stage', root), svg = el('svg', { 'class': 'eng-svg', role: 'group', 'aria-label': level.title + ' 기계 그림' }, stage);
+    var goal = h('p', 'eng-goal', head); h('b', 'eng-goal-tag', goal, T('목표')); goal.appendChild(document.createTextNode(level.goal));
+    var stage = h('div', 'eng-stage', root), svg = el('svg', { 'class': 'eng-svg', role: 'group', 'aria-label': T('{title} 기계 그림', { title: level.title }) }, stage);
     var scene = el('g', {}, svg), over = el('g', {}, svg), fx = el('g', { 'class': 'eng-fx' }, svg);
     var msg = h('div', 'eng-msg', root); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
     var bench = h('div', 'eng-bench', root), tray = h('div', 'eng-tray', bench), btns = h('div', 'eng-btns', bench);
-    var bHint = h('button', 'eng-btn eng-btn-hint', btns, '힌트'), bReset = h('button', 'eng-btn', btns, '다시'), bRun = h('button', 'eng-btn eng-btn-run', btns, '작동!');
+    var bHint = h('button', 'eng-btn eng-btn-hint', btns, T('힌트')), bReset = h('button', 'eng-btn', btns, T('다시')), bRun = h('button', 'eng-btn eng-btn-run', btns, T('작동!'));
     [bHint, bReset, bRun].forEach(function (b) { b.type = 'button'; });
     var panel = h('div', 'eng-panel', root); panel.hidden = true;
     function emit(type, data) { if (G507.emit) G507.emit(type, data); } // 소리 등 바깥 기능에 알림(settings.js)
@@ -610,14 +622,14 @@ window.G507 = window.G507 || {};
         if (dbl) {
           stopFail();
           var free = slots.filter(function (k) { return S.slots[k] === null; }), at = slots.filter(function (k) { return S.slots[k] === i; })[0];
-          if (at) { S.selected = null; say('이미 끼운 부품이에요. 작동! 버튼을 눌러 확인해 보세요.'); paint(); }
+          if (at) { S.selected = null; say(T('이미 끼운 부품이에요. 작동! 버튼을 눌러 확인해 보세요.')); paint(); }
           else if (free.length) put(free[0], i);
           else if (slots.length === 1) put(slots[0], i);
-          else { S.selected = i; say('빈칸이 없어요. 바꿀 칸을 눌러 이 부품으로 바꾸세요.'); paint(); }
+          else { S.selected = i; say(T('빈칸이 없어요. 바꿀 칸을 눌러 이 부품으로 바꾸세요.')); paint(); }
           return;
         }
         stopFail(); S.selected = S.selected === i ? null : i; if (S.selected !== null) emit('pick');
-        if (S.selected !== null) say(P.name + ': ' + P.desc + ' — 빈칸을 눌러 끼우세요.'); else say('부품을 골라 빈칸에 끼우세요.');
+        if (S.selected !== null) say(T('{name}: {desc} — 빈칸을 눌러 끼우세요.', { name: P.name, desc: P.desc })); else say(T('부품을 골라 빈칸에 끼우세요.'));
         paint();
       });
       on(b, 'pointerdown', function (e) {
@@ -674,8 +686,8 @@ window.G507 = window.G507 || {};
           if (S.mode === 'success') return;
           stopFail();
           if (S.selected !== null) put(s, S.selected);
-          else if (S.slots[s] !== null) { S.slots[s] = null; say('부품을 뺐어요. 다른 부품을 골라 보세요.'); rebuild(); emit('remove'); }
-          else say('먼저 아래 상자에서 부품을 고르세요.');
+          else if (S.slots[s] !== null) { S.slots[s] = null; say(T('부품을 뺐어요. 다른 부품을 골라 보세요.')); rebuild(); emit('remove'); }
+          else say(T('먼저 아래 상자에서 부품을 고르세요.'));
         }
         g.addEventListener('click', act);
         g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
@@ -685,7 +697,8 @@ window.G507 = window.G507 || {};
       for (var k in S.slots) if (S.slots[k] === i) S.slots[k] = null;
       S.slots[slot] = i; S.selected = null;
       var left = slots.filter(function (s) { return S.slots[s] === null; }).length;
-      say(josa(G507.parts[pid(i)].name, '을', '를') + ' 끼웠어요. ' + (left ? '남은 빈칸도 채워 보세요.' : '작동! 버튼을 눌러 확인해 보세요.'));
+      var nm = G507.parts[pid(i)].name;
+      say((en() ? T('{name}을(를) 끼웠어요. ', { name: nm }) : josa(nm, '을', '를') + ' 끼웠어요. ') + T(left ? '남은 빈칸도 채워 보세요.' : '작동! 버튼을 눌러 확인해 보세요.'));
       rebuild(); emit('place');
     }
 
@@ -758,7 +771,7 @@ window.G507 = window.G507 || {};
       slots.forEach(function (s) {
         var i = S.slots[s]; if (i !== null) used[i] = 1;
         slotEls[s].g.setAttribute('class', 'eng-slot' + (i !== null ? ' eng-slot-filled' : '') + (S.selected !== null ? ' eng-slot-ready' : '') + (S.mode !== 'idle' ? ' eng-slot-run' : ''));
-        slotEls[s].g.setAttribute('aria-label', '빈칸 ' + slotName(s) + (i !== null ? ': ' + G507.parts[pid(i)].name : ''));
+        slotEls[s].g.setAttribute('aria-label', T('빈칸 {slot}', { slot: slotName(s) }) + (i !== null ? ': ' + G507.parts[pid(i)].name : ''));
       });
       items.forEach(function (b, i) { b.classList.toggle('eng-part-sel', S.selected === i); b.classList.toggle('eng-part-used', !!used[i]); b.setAttribute('aria-pressed', S.selected === i); });
     }
@@ -816,8 +829,11 @@ window.G507 = window.G507 || {};
         if (sim.ok ? k <= n + 1 : k - 1 < sim.failAt) { if (o.w) rect(fx, o.pos.x + 4, o.pos.y + (k > n ? 2 : 0), o.w - 8, o.h - 4, 'none', 18, { stroke: C.green, 'stroke-width': 5, 'class': 'eng-wave' }); }
         if (!sim.ok && k - 1 === sim.failAt) {
           rect(fx, o.pos.x + 5, o.pos.y + 1, o.w - 10, o.h - 4, 'none', 18, { stroke: C.bad, 'stroke-width': 5, 'class': 'eng-badbox' });
-          var text = sim.bubble || BUBBLE[sim.show] || BUBBLE.idle, bw = text.length * 21 + 34, cx = clamp(o.pos.x + o.w / 2, bw / 2 + 6, V.L.W - bw / 2 - 6), cy = o.pos.y + (k > n ? 22 : 4), b = el('g', { 'class': 'eng-bubble' }, fx);
-          rect(b, cx - bw / 2, cy - 14, bw, 38, '#fff', 12, { stroke: C.bad, 'stroke-width': 3 }); label(b, cx, cy + 13, text, { 'class': 'eng-label eng-label-big', fill: C.bad });
+          var text = T(sim.bubble || BUBBLE[sim.show] || BUBBLE.idle), bw = text.length * 21 + 34, cx = clamp(o.pos.x + o.w / 2, bw / 2 + 6, V.L.W - bw / 2 - 6), cy = o.pos.y + (k > n ? 22 : 4), b = el('g', { 'class': 'eng-bubble' }, fx);
+          var br = rect(b, cx - bw / 2, cy - 14, bw, 38, '#fff', 12, { stroke: C.bad, 'stroke-width': 3 }), bl = label(b, cx, cy + 13, text, { 'class': 'eng-label eng-label-big', fill: C.bad });
+          if (en()) { // 영어는 글자 너비를 재서 말풍선을 맞춘다
+            bw = fitText(bl, V.L.W - 46) + 34; cx = clamp(o.pos.x + o.w / 2, bw / 2 + 6, V.L.W - bw / 2 - 6); set(br, { x: f(cx - bw / 2), width: f(bw) }); bl.setAttribute('x', f(cx));
+          }
         }
       }
       var bad = V.st[sim.failAt + 1];
@@ -832,12 +848,12 @@ window.G507 = window.G507 || {};
     on(bRun, 'click', function () {
       if (S.mode === 'success') return;
       stopFail();
-      if (slots.some(function (s) { return S.slots[s] === null; })) { say('빈칸에 부품을 모두 끼운 다음 작동해 보세요.', 'warn'); emit('warn'); return; }
+      if (slots.some(function (s) { return S.slots[s] === null; })) { say(T('빈칸에 부품을 모두 끼운 다음 작동해 보세요.'), 'warn'); emit('warn'); return; }
       S.attempts++; S.selected = null;
       var sim = simulate(level, assignment());
       S.mode = sim.ok ? 'success' : 'fail';
       if (sim.ok) { S.timeSec = Math.round((performance.now() - S.start) / 1000); [bHint, bReset, bRun].forEach(function (b) { b.disabled = true; }); }
-      S.t = 0; S.last = 0; S.shown = false; say('기계를 작동하는 중…');
+      S.t = 0; S.last = 0; S.shown = false; say(T('기계를 작동하는 중…'));
       start(); emit('run');
       if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
@@ -849,16 +865,16 @@ window.G507 = window.G507 || {};
       frame(S.t, dt);
       if (S.mode === 'fail') {
         var at = 1 + 0.3 * sim.failAt;
-        if (!S.shown && S.t > at) { S.shown = true; stage.classList.add('eng-stage-bad'); say(sim.fail, 'bad'); emit('fail', { stuck: (sim.show === 'jam' || sim.show === 'weak') && !sim.mismatch }); }
+        if (!S.shown && S.t > at) { S.shown = true; stage.classList.add('eng-stage-bad'); say(T(sim.fail), 'bad'); emit('fail', { stuck: (sim.show === 'jam' || sim.show === 'weak') && !sim.mismatch }); }
         if (S.t > at + 4.2) { S.mode = 'idle'; stage.classList.remove('eng-stage-bad'); rebuild(); emit('stop'); return; }
       } else {
-        if (!S.shown && S.t > 3.2) { S.shown = true; celebrate(); say('성공! 기계가 제대로 움직여요.', 'good'); emit('success'); }
+        if (!S.shown && S.t > 3.2) { S.shown = true; celebrate(); say(T('성공! 기계가 제대로 움직여요.'), 'good'); emit('success'); }
         if (panel.hidden && S.t > 5.8) explain();
       }
       S.raf = requestAnimationFrame(loop);
     }
     function celebrate() {
-      var b = h('div', 'eng-cheer', stage), col = ['#f2bd4e', '#e2604a', '#46ab9f', '#4a8fd0']; h('span', 'eng-cheer-text', h('div', 'eng-toast', stage), '성공!');
+      var b = h('div', 'eng-cheer', stage), col = ['#f2bd4e', '#e2604a', '#46ab9f', '#4a8fd0']; h('span', 'eng-cheer-text', h('div', 'eng-toast', stage), T('성공!'));
       var L = V.L; b.style.left = clamp((L.load.x + LW / 2) / L.W * 100, 18, 84) + '%'; b.style.top = (L.load.y + 40) / L.H * 100 + '%';
       for (var i = 0; i < (lowFx() ? 0 : 22); i++) {
         var c = h('i', 'eng-confetti', b), a = i / 22 * TAU, d = 110 + (i * 37 % 90);
@@ -867,22 +883,22 @@ window.G507 = window.G507 || {};
     }
     function refName() {
       if (level.movementRef) return level.movementRef;
-      for (var s in level.solution) { var P = G507.parts[level.solution[s]]; if (P && P.movementNo === level.movementNo) return '507 기계 운동 #' + level.movementNo + ' ' + P.name; }
-      for (var k in G507.parts) if (G507.parts[k].movementNo === level.movementNo) return '507 기계 운동 #' + level.movementNo + ' ' + G507.parts[k].name;
-      return '507 기계 운동 #' + level.movementNo;
+      for (var s in level.solution) { var P = G507.parts[level.solution[s]]; if (P && P.movementNo === level.movementNo) return T('507 기계 운동 #{no} {name}', { no: level.movementNo, name: P.name }); }
+      for (var k in G507.parts) if (G507.parts[k].movementNo === level.movementNo) return T('507 기계 운동 #{no} {name}', { no: level.movementNo, name: G507.parts[k].name });
+      return T('507 기계 운동 #{no}', { no: level.movementNo });
     }
     function explain() {
       // 보기는 남겨 둔다: 내가 끼운 부품의 이름을 다시 확인할 수 있게 표시한다
       bench.classList.add('eng-bench-done'); btns.hidden = true; panel.hidden = false;
       items.forEach(function (b, i) {
         var at = slots.filter(function (k) { return S.slots[k] === i; })[0]; b.disabled = true;
-        if (at) { b.classList.add('eng-part-ok'); h('span', 'eng-part-badge', b, (slots.length > 1 && slotName(at) ? slotName(at) + ' · ' : '') + '내가 고른 정답'); }
+        if (at) { b.classList.add('eng-part-ok'); h('span', 'eng-part-badge', b, (slots.length > 1 && slotName(at) ? slotName(at) + ' · ' : '') + T('내가 고른 정답')); }
       });
-      h('h3', 'eng-panel-title', panel, '왜 움직였을까요?'); h('p', 'eng-panel-text', panel, level.explain);
+      h('h3', 'eng-panel-title', panel, T('왜 움직였을까요?')); h('p', 'eng-panel-text', panel, level.explain);
       model3d();
       var row = h('div', 'eng-panel-row', panel);
       h('span', 'eng-panel-ref', row, panel.querySelector('.eng-model') || !level.movementNo ? '' : refName());
-      var nx = h('button', 'eng-btn eng-btn-run eng-next', row, '다음'); nx.type = 'button';
+      var nx = h('button', 'eng-btn eng-btn-run eng-next', row, T('다음')); nx.type = 'button';
       on(nx, 'click', function () {
         if (S.sent) return; S.sent = true; nx.disabled = true;
         if (opts && opts.onResult) opts.onResult({ levelId: level.id, correct: true, attempts: S.attempts, hintsUsed: S.hints, timeSec: S.timeSec });
@@ -894,18 +910,18 @@ window.G507 = window.G507 || {};
       var url = G507.config && G507.config.VIEWER_URL;
       if (!url || !level.movementNo) return;
       var name = refName(), box = h('div', 'eng-model', panel);
-      h('h4', 'eng-model-title', box, '실제 3D 모델로 보기 — ' + name);
-      var fr = h('iframe', 'eng-model-frame', box); fr.title = name + ' 3D 모델'; fr.setAttribute('loading', 'lazy'); fr.src = url + '?n=' + level.movementNo;
-      h('p', 'eng-model-caption', box, '드래그하면 돌려 볼 수 있어요');
+      h('h4', 'eng-model-title', box, T('실제 3D 모델로 보기 — {name}', { name: name }));
+      var fr = h('iframe', 'eng-model-frame', box); fr.title = T('{name} 3D 모델', { name: name }); fr.setAttribute('loading', 'lazy'); fr.src = url + '?n=' + level.movementNo;
+      h('p', 'eng-model-caption', box, T('드래그하면 돌려 볼 수 있어요'));
       // 본 사이트의 해당 507 기계 운동 페이지로 가는 링크(새 탭)
       var base = G507.config && G507.config.MM_URL !== undefined ? G507.config.MM_URL : '/#/mm/';
       if (base) {
-        var a = h('a', 'eng-model-link', box, '507 기계 운동 #' + level.movementNo + ' 자세히 보기 ↗');
+        var a = h('a', 'eng-model-link', box, T('507 기계 운동 #{no} 자세히 보기 ↗', { no: level.movementNo }));
         a.href = base + level.movementNo; a.target = '_blank'; a.rel = 'noopener';
       }
     }
-    on(bHint, 'click', function () { if (S.mode === 'success') return; stopFail(); S.hints = 1; say('힌트: ' + level.hint, 'hint'); emit('hint'); });
-    on(bReset, 'click', function () { if (S.mode === 'success') return; stopFail(); for (var k in S.slots) S.slots[k] = null; S.selected = null; say('부품을 골라 빈칸에 끼우세요.'); rebuild(); emit('reset'); });
+    on(bHint, 'click', function () { if (S.mode === 'success') return; stopFail(); S.hints = 1; say(T('힌트: {hint}', { hint: level.hint }), 'hint'); emit('hint'); });
+    on(bReset, 'click', function () { if (S.mode === 'success') return; stopFail(); for (var k in S.slots) S.slots[k] = null; S.selected = null; say(T('부품을 골라 빈칸에 끼우세요.')); rebuild(); emit('reset'); });
 
     /* --- 화면 폭에 따라 한 줄 / 여러 줄 배치 --- */
     var ro = null;
@@ -917,7 +933,7 @@ window.G507 = window.G507 || {};
     S.narrow = root.clientWidth > 0 && root.clientWidth < 600; root.classList.toggle('eng-narrow', S.narrow); root.classList.toggle('eng-long', n > 2);
     if (window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(root); } else on(window, 'resize', fit);
 
-    say('부품을 골라 빈칸에 끼우세요. 두 번 누르거나 끌어다 놓아도 돼요.');
+    say(T('부품을 골라 빈칸에 끼우세요. 두 번 누르거나 끌어다 놓아도 돼요.'));
     rebuild();
     cur = { root: root, stop: function () { cancelAnimationFrame(S.raf); S.mode = 'dead'; emit('stop'); if (ro) ro.disconnect(); offs.forEach(function (fn) { fn(); }); container.textContent = ''; } };
   }

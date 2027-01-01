@@ -75,7 +75,12 @@ button, input { font: inherit; }
 .mode-badge { display: inline-block; margin: 14px 0 0; padding: 4px 12px; border: 1px dashed #ffc48c; border-radius: 999px; color: #ffc48c; font-size: .85rem; }
 
 .login-tools { display: flex; align-items: center; margin-bottom: 6px; }
-.login-tools .g507-tools { margin-left: auto; }
+.login-tools-right { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.teacher-link { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 9px; border: 2px solid rgba(255,255,255,.38);
+  border-radius: 10px; background: #172d5c; color: #eef3ff; font-size: .9rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.teacher-link img { width: 28px; height: 28px; border-radius: 6px; background: #fff; }
+.teacher-link:focus-visible { outline: 3px solid #6fd3ff; outline-offset: 2px; }
+.flash { margin: 0 0 12px; padding: 12px; border-radius: 12px; background: #fff0dd; color: var(--ink); font-weight: 800; text-align: center; }
 @media (min-width: 701px) { .login-tools { position: fixed; left: 16px; right: 16px; top: 12px; margin: 0; } }
 
 /* 지도 */
@@ -165,6 +170,9 @@ button.tile.current { outline: 3px solid #6fd3ff; outline-offset: 1px; }
   .band { padding: 12px 10px; }
   .topbar { gap: 6px 10px; }
   .nav { margin-left: auto; }
+  /* 좁은 화면: 그림 위에 작은 글자로 */
+  .teacher-link { flex-direction: column; justify-content: center; gap: 0; padding: 1px 4px; font-size: .65rem; line-height: 1.15; }
+  .teacher-link img { width: 22px; height: 22px; }
   .me { width: 100%; margin-left: 0; gap: 8px; }
   .me .btn { margin-left: auto; }
   .topbar .me { order: 3; }
@@ -177,7 +185,7 @@ button.tile.current { outline: 3px solid #6fd3ff; outline-offset: 1px; }
 #stage { background: #f6f9fd; color: var(--ink); border-radius: 18px; padding: 14px; box-shadow: 0 10px 28px rgba(0,0,0,.28); }
 /* 좁은 화면: 머리글 첫 줄에 홈·지도·랭킹·소리·설정이 모두 들어가게 줄인다 */
 @media (max-width: 480px) { .topbar { gap: 6px; } .brand { gap: 4px; } .brand-long { display: none; } .nav { gap: 0; } .nav a { padding: 8px 6px; } }
-@media (max-width: 385px) { .brand-name { display: none; } }
+@media (max-width: 420px) { .brand-name { display: none; } }
 /* 플레이 머리글은 제목을 둘째 줄로 내려 단추 자리를 낸다 */
 @media (max-width: 600px) { .play-bar { flex-wrap: wrap; gap: 6px 8px; } .play-bar .me-score { margin-left: auto; } .play-bar h2 { order: 3; flex: 1 0 100%; } }
 @media (max-width: 600px) { #app { padding-left: 8px; padding-right: 8px; } #stage { padding: 8px; } .play-bar h2 { font-size: 1rem; } }

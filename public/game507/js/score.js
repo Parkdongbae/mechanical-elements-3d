@@ -30,7 +30,8 @@
     var i = 0;
     while (i + 1 < titles.length && total >= titles[i + 1].min) i++;
     var next = titles[i + 1] || null;
-    return { name: titles[i].name, index: i, next: next ? next.name : null, toNext: next ? next.min - total : 0 };
+    var tr = G.i18n ? G.i18n.t : function (s) { return s; }; // 영어 화면에서는 칭호도 영어(관리 화면은 한국어)
+    return { name: tr(titles[i].name), index: i, next: next ? tr(next.name) : null, toNext: next ? next.min - total : 0 };
   }
 
   G.score = { calc: calc, titles: titles, titleFor: titleFor };

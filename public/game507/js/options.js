@@ -9,6 +9,8 @@ window.G507 = window.G507 || {};
   'use strict';
   if (typeof document === 'undefined') return;
   var settings = G507.settings;
+  // 화면 글씨의 언어(js/i18n.js). i18n 이 없는 화면(3D 샘플)에서는 한국어 그대로다.
+  function T(ko) { return G507.i18n ? G507.i18n.t(ko) : ko; }
   var WAVE = ' fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>', teeth = '';
   for (var i = 0; i < 8; i++) teeth += '<rect x="10" y="1" width="4" height="5" rx="1" transform="rotate(' + i * 45 + ' 12 12)"/>';
   var ICON = {
@@ -58,12 +60,12 @@ window.G507 = window.G507 || {};
   }
   function showNotice(page, canEscape) {
     if (notice) return;
-    notice = modal('g507-notice', '시작하기 전에 꼭 읽어 주세요', !!canEscape, function () { notice = null; });
+    notice = modal('g507-notice', T('시작하기 전에 꼭 읽어 주세요'), !!canEscape, function () { notice = null; });
     var d = notice.el, body = h('div', 'g507-notice-body', d), p; body.id = 'g507-notice-body'; d.setAttribute('aria-describedby', body.id);
-    h('p', '', body, '이 게임에 나오는 기계 장치 가운데에는 실제로 쓰이는 것도 있어요.');
-    p = h('p', '', body, '하지만 이 게임은 '); h('strong', '', p, '기계의 움직임을 배우기 위한 교육용'); say(p, '이라서 실제 기계와 다른 점이 있어요. 모양, 크기, 빠르기, 힘을 알아보기 쉽게 간단히 바꾸었어요.');
-    p = h('p', 'g507-notice-warn', body); h('strong', '', p, '주의! '); say(p, '이 게임을 보고 실제 기계를 만들거나 작동하지 마세요. 실제 기계는 꼭 선생님이나 전문가와 함께 안전하게 다루어야 해요.');
-    var ok = button('g507-btn g507-btn-main g507-notice-ok', d, '확인', function () { if (page) markSeen(page); notice.close(); });
+    h('p', '', body, T('이 게임에 나오는 기계 장치 가운데에는 실제로 쓰이는 것도 있어요.'));
+    p = h('p', '', body, T('하지만 이 게임은 ')); h('strong', '', p, T('기계의 움직임을 배우기 위한 교육용')); say(p, T('이라서 실제 기계와 다른 점이 있어요. 모양, 크기, 빠르기, 힘을 알아보기 쉽게 간단히 바꾸었어요.'));
+    p = h('p', 'g507-notice-warn', body); h('strong', '', p, T('주의! ')); say(p, T('이 게임을 보고 실제 기계를 만들거나 작동하지 마세요. 실제 기계는 꼭 선생님이나 전문가와 함께 안전하게 다루어야 해요.'));
+    var ok = button('g507-btn g507-btn-main g507-notice-ok', d, T('확인'), function () { if (page) markSeen(page); notice.close(); });
     notice.open(); ok.focus({ preventScroll: true });
   }
 
@@ -71,31 +73,40 @@ window.G507 = window.G507 || {};
   var panel = null;
   function openSettings() {
     if (panel) return;
-    panel = modal('g507-settings', '설정', true, function () { panel = null; });
+    panel = modal('g507-settings', T('설정'), true, function () { panel = null; });
     var d = panel.el, s = settings.get(), close = panel.close;
-    button('g507-x', d, '✕', close).setAttribute('aria-label', '설정 닫기');
+    button('g507-x', d, '✕', close).setAttribute('aria-label', T('설정 닫기'));
 
-    var q = h('fieldset', 'g507-set', d); h('legend', '', q, '그래픽 품질');
+    if (G507.i18n) { // 언어: 고르면 저장하고 화면을 다시 불러온다
+      var lg = h('fieldset', 'g507-set', d); h('legend', '', lg, '언어 / Language');
+      var ls = h('div', 'g507-seg', lg);
+      [['ko', '한국어'], ['en', 'English']].forEach(function (o) {
+        var l = h('label', 'g507-opt', ls), r = h('input', '', l); r.type = 'radio'; r.name = 'g507-lang'; r.value = o[0]; r.checked = G507.i18n.lang === o[0]; h('span', '', l, o[1]).lang = o[0];
+        r.addEventListener('change', function () { G507.i18n.setLang(o[0]); });
+      });
+    }
+
+    var q = h('fieldset', 'g507-set', d); h('legend', '', q, T('그래픽 품질'));
     var seg = h('div', 'g507-seg', q), help = h('p', 'g507-help', q), HELP = { auto: '기기에 맞추어 알아서 정해요.', low: '움직임이 끊길 때 골라요. 그림자와 꾸밈 효과를 줄여요.', high: '가장 또렷하게 보여요. 느린 기기에서는 끊길 수 있어요.' };
     help.setAttribute('aria-live', 'polite');
-    [['auto', '자동'], ['low', '낮음'], ['high', '높음']].forEach(function (o) {
+    [['auto', T('자동')], ['low', T('낮음')], ['high', T('높음')]].forEach(function (o) {
       var l = h('label', 'g507-opt', seg), r = h('input', '', l); r.type = 'radio'; r.name = 'g507-quality'; r.value = o[0]; r.checked = s.quality === o[0]; h('span', '', l, o[1]);
-      r.addEventListener('change', function () { settings.set({ quality: o[0] }); help.textContent = HELP[o[0]]; G507.emit('tap'); });
+      r.addEventListener('change', function () { settings.set({ quality: o[0] }); help.textContent = T(HELP[o[0]]); G507.emit('tap'); });
     });
-    help.textContent = HELP[s.quality];
+    help.textContent = T(HELP[s.quality]);
 
-    var a = h('fieldset', 'g507-set', d); h('legend', '', a, '소리');
+    var a = h('fieldset', 'g507-set', d); h('legend', '', a, T('소리'));
     function toggle(name, text, get, put) {
       var l = h('label', 'g507-switch', a); h('span', '', l, text); var c = h('input', '', l); c.type = 'checkbox'; c.name = name; c.setAttribute('role', 'switch');
       c.addEventListener('change', function () { settings.set(put(c.checked)); paint(); G507.emit('tap'); });
       return { el: c, get: get };
     }
     var list = [
-      toggle('sound', '전체 소리', function (v) { return !v.muted; }, function (on) { return { muted: !on }; }),
-      toggle('music', '배경음악', function (v) { return v.music; }, function (on) { return { music: on }; }),
-      toggle('sfx', '효과음', function (v) { return v.sfx; }, function (on) { return { sfx: on }; })
+      toggle('sound', T('전체 소리'), function (v) { return !v.muted; }, function (on) { return { muted: !on }; }),
+      toggle('music', T('배경음악'), function (v) { return v.music; }, function (on) { return { music: on }; }),
+      toggle('sfx', T('효과음'), function (v) { return v.sfx; }, function (on) { return { sfx: on }; })
     ];
-    var vl = h('label', 'g507-vol', a); h('span', '', vl, '음량'); var vol = h('input', '', vl), out = h('output', '', vl); vol.type = 'range'; vol.name = 'volume'; vol.min = 0; vol.max = 100; vol.step = 5;
+    var vl = h('label', 'g507-vol', a); h('span', '', vl, T('음량')); var vol = h('input', '', vl), out = h('output', '', vl); vol.type = 'range'; vol.name = 'volume'; vol.min = 0; vol.max = 100; vol.step = 5;
     vol.addEventListener('input', function () { settings.set({ volume: +vol.value }); out.textContent = vol.value; });
     vol.addEventListener('change', function () { G507.emit('tap'); });
     function paint() {
@@ -106,8 +117,8 @@ window.G507 = window.G507 || {};
     paint();
 
     var acts = h('div', 'g507-acts', d);
-    button('g507-btn g507-btn-sub', acts, '안내문 다시 보기', function () { showNotice(null, true); });
-    button('g507-btn g507-btn-main', acts, '닫기', close);
+    button('g507-btn g507-btn-sub', acts, T('안내문 다시 보기'), function () { showNotice(null, true); });
+    button('g507-btn g507-btn-main', acts, T('닫기'), close);
     panel.open(); seg.querySelector('input:checked').focus({ preventScroll: true });
   }
 
@@ -115,14 +126,14 @@ window.G507 = window.G507 || {};
   function homeLink() {
     var url = G507.config && G507.config.HOME_URL !== undefined ? G507.config.HOME_URL : '/';
     if (!url) return null;
-    var a = h('a', 'g507-home'); a.href = url; a.setAttribute('aria-label', '움직이는 기계 세상 홈으로');
-    h('span', 'g507-home-long', a, '← 움직이는 기계 세상'); h('span', 'g507-home-short', a, '← 홈');
+    var a = h('a', 'g507-home'); a.href = url; a.setAttribute('aria-label', T('움직이는 기계 세상 홈으로'));
+    h('span', 'g507-home-long', a, T('← 움직이는 기계 세상')); h('span', 'g507-home-short', a, T('← 홈'));
     return a;
   }
   function isOff(s) { return s.muted || s.volume === 0 || (!s.music && !s.sfx); }
   function paintMute(b) {
     var off = isOff(settings.get());
-    b.innerHTML = svg(off ? 'off' : 'on'); b.title = off ? '소리 켜기' : '소리 끄기'; b.setAttribute('aria-label', b.title);
+    b.innerHTML = svg(off ? 'off' : 'on'); b.title = T(off ? '소리 켜기' : '소리 끄기'); b.setAttribute('aria-label', b.title);
   }
   function tools() {
     var box = h('div', 'g507-tools');
@@ -130,7 +141,7 @@ window.G507 = window.G507 || {};
       var s = settings.get(), none = !s.music && !s.sfx;
       settings.set(isOff(s) ? { muted: false, volume: s.volume || 60, music: s.music || none, sfx: s.sfx || none } : { muted: true });
     }));
-    var b = button('g507-tool g507-open-settings', box, '', openSettings); b.innerHTML = svg('gear') + '<span>설정</span>'; b.setAttribute('aria-label', '설정'); b.setAttribute('aria-haspopup', 'dialog');
+    var b = button('g507-tool g507-open-settings', box, '', openSettings); b.innerHTML = svg('gear'); h('span', '', b, T('설정')); b.setAttribute('aria-label', T('설정')); b.setAttribute('aria-haspopup', 'dialog');
     return box;
   }
   window.addEventListener('g507-settings', function () { document.querySelectorAll('.g507-mute').forEach(paintMute); });

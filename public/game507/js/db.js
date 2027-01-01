@@ -29,6 +29,15 @@
     return out;
   }
 
+  /* 교사가 정한 게임 설정. levels: 보일 레벨 번호(null 이면 전부), mode: '2d' | '3d' | '2d3d' */
+  function settingsOf(raw) {
+    var levels = raw && Array.isArray(raw.levels)
+      ? raw.levels.map(Number).filter(function (n, i, all) { return n >= 1 && n % 1 === 0 && all.indexOf(n) === i; })
+        .sort(function (a, b) { return a - b; })
+      : [];
+    return { levels: levels.length ? levels : null, mode: raw && /^(2d|3d|2d3d)$/.test(raw.mode) ? raw.mode : '2d' };
+  }
+
   /* ───────── 로컬 모드 ───────── */
   function localBackend() {
     /* results.v2: 100레벨용. 5레벨 샘플의 기록(g507.results)은 레벨 번호 뜻이 달라져 버리고, 계정은 그대로 둡니다 */
@@ -94,6 +103,11 @@
 
     return {
       mode: 'local',
+      async getSettings() {
+        var raw = null;
+        try { raw = JSON.parse(localStorage.getItem('g507.gameSettings')); } catch (e) { /* 기본값 */ }
+        return settingsOf(raw);
+      },
       async signUp(args) {
         await ready();
         var a = clean(args); validate(a);
@@ -190,6 +204,11 @@
 
     var api = {
       mode: 'supabase',
+      /* 로그인 전에도 읽을 수 있습니다(anon 읽기 허용) */
+      async getSettings() {
+        var sb = await getClient();
+        return settingsOf(check(await sb.from('game_settings').select('levels,mode').eq('id', 1).maybeSingle()));
+      },
       async signUp(args) {
         var a = clean(args); validate(a);
         var sb = await getClient();

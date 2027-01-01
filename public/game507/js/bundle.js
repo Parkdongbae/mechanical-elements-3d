@@ -31,6 +31,15 @@
     return out;
   }
 
+  /* 교사가 정한 게임 설정. levels: 보일 레벨 번호(null 이면 전부), mode: '2d' | '3d' | '2d3d' */
+  function settingsOf(raw) {
+    var levels = raw && Array.isArray(raw.levels)
+      ? raw.levels.map(Number).filter(function (n, i, all) { return n >= 1 && n % 1 === 0 && all.indexOf(n) === i; })
+        .sort(function (a, b) { return a - b; })
+      : [];
+    return { levels: levels.length ? levels : null, mode: raw && /^(2d|3d|2d3d)$/.test(raw.mode) ? raw.mode : '2d' };
+  }
+
   /* ───────── 로컬 모드 ───────── */
   function localBackend() {
     /* results.v2: 100레벨용. 5레벨 샘플의 기록(g507.results)은 레벨 번호 뜻이 달라져 버리고, 계정은 그대로 둡니다 */
@@ -96,6 +105,11 @@
 
     return {
       mode: 'local',
+      async getSettings() {
+        var raw = null;
+        try { raw = JSON.parse(localStorage.getItem('g507.gameSettings')); } catch (e) { /* 기본값 */ }
+        return settingsOf(raw);
+      },
       async signUp(args) {
         await ready();
         var a = clean(args); validate(a);
@@ -192,6 +206,11 @@
 
     var api = {
       mode: 'supabase',
+      /* 로그인 전에도 읽을 수 있습니다(anon 읽기 허용) */
+      async getSettings() {
+        var sb = await getClient();
+        return settingsOf(check(await sb.from('game_settings').select('levels,mode').eq('id', 1).maybeSingle()));
+      },
       async signUp(args) {
         var a = clean(args); validate(a);
         var sb = await getClient();
@@ -294,7 +313,8 @@
     var i = 0;
     while (i + 1 < titles.length && total >= titles[i + 1].min) i++;
     var next = titles[i + 1] || null;
-    return { name: titles[i].name, index: i, next: next ? next.name : null, toNext: next ? next.min - total : 0 };
+    var tr = G.i18n ? G.i18n.t : function (s) { return s; }; // 영어 화면에서는 칭호도 영어(관리 화면은 한국어)
+    return { name: tr(titles[i].name), index: i, next: next ? tr(next.name) : null, toNext: next ? next.min - total : 0 };
   }
 
   G.score = { calc: calc, titles: titles, titleFor: titleFor };
@@ -302,7 +322,7 @@
 ;
 /* ── js/settings.js ── */
 /* 기계공방 507 — 공용 설정과 작은 이벤트 통로. 2D 게임과 3D 샘플이 같은 파일을 쓴다.
- * 설정: localStorage 'g507.settings' = { quality:'auto'|'low'|'high', muted, music, sfx, volume(0~100) }
+ * 설정: localStorage 'g507.settings' = { quality:'auto'|'low'|'high', muted, music, sfx, volume(0~100), lang:'ko'|'en' }
  *   G507.settings.get() / set({ ... })   바뀌면 window 에 'g507-settings' 이벤트가 난다.
  *   3D 뷰어 iframe 은 같은 저장값을 직접 읽는다(src/game507/quality.ts).
  * 이벤트: G507.emit(이름, 자료) → G507.onEvent(fn) 으로 등록한 함수들이 (이름, 자료) 를 받는다.
@@ -311,14 +331,14 @@
 window.G507 = window.G507 || {};
 (function (G507) {
   'use strict';
-  var KEY = 'g507.settings', DEF = { quality: 'auto', muted: false, music: true, sfx: true, volume: 60 };
+  var KEY = 'g507.settings', DEF = { quality: 'auto', muted: false, music: true, sfx: true, volume: 60, lang: 'ko' };
   var hasDom = typeof document !== 'undefined';
 
   function clean(o) {
     o = o && typeof o === 'object' ? o : {};
     var v = typeof o.volume === 'number' && isFinite(o.volume) ? Math.max(0, Math.min(100, Math.round(o.volume))) : DEF.volume;
     function flag(k) { return typeof o[k] === 'boolean' ? o[k] : DEF[k]; }
-    return { quality: o.quality === 'low' || o.quality === 'high' ? o.quality : 'auto', muted: flag('muted'), music: flag('music'), sfx: flag('sfx'), volume: v };
+    return { quality: o.quality === 'low' || o.quality === 'high' ? o.quality : 'auto', muted: flag('muted'), music: flag('music'), sfx: flag('sfx'), volume: v, lang: o.lang === 'en' ? 'en' : 'ko' };
   }
   function load() {
     try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clean(null); }
@@ -348,6 +368,565 @@ window.G507 = window.G507 || {};
     subs.forEach(function (fn) { try { fn(type, data || {}); } catch (e) { console.warn(e); } });
   };
 })(window.G507);
+;
+/* ── js/i18n.js ── */
+/* 기계공방 507 — 다국어(한국어 원문 / 영어).
+ *   G507.i18n.lang            'ko' | 'en'  (설정 'g507.settings' 의 lang, 주소의 ?lang=en 이 우선)
+ *   G507.i18n.t(원문, 값?)    영어 화면이면 data.ui[원문] 을, 아니면 원문을 돌려준다. {이름} 자리는 값으로 채운다.
+ *                             영어가 없는 원문은 그대로 쓰고 G507.i18n.missing 에 모은다.
+ *   G507.i18n.setLang(l)      저장하고 화면을 다시 불러온다(자료를 한 번만 덮어쓰면 되어 가장 안전하다).
+ *   G507.i18n.apply()         영어 화면이면 레벨·부품·동력원·부하 자료에 data 를 덮어쓴다(js/i18n/apply.js 가 부른다).
+ * 영어 글은 js/i18n/en.js (GLM 번역, 검수본). 레벨 검사기(node)에서도 불러오므로 화면이 없어도 오류가 나지 않아야 한다. */
+window.G507 = window.G507 || {};
+(function (G507) {
+  'use strict';
+  var HANGUL = /[ㄱ-ㆎ가-힣]/;
+  var hasDom = typeof document !== 'undefined';
+
+  function fromUrl() {
+    try { var q = new URLSearchParams(window.location.search).get('lang'); return q === 'en' || q === 'ko' ? q : null; } catch (e) { return null; }
+  }
+  var lang = (hasDom && fromUrl()) || (G507.settings && G507.settings.get().lang) || 'ko';
+
+  // 숫자가 끼어드는 글: 원문 모양 → 사전의 틀
+  var PATTERNS = [
+    [/^힘 ([\d./]+)$/, '힘 {n}'],
+    [/^서버 오류가 발생했어요: ([\s\S]*)$/, '서버 오류가 발생했어요: {n}']
+  ];
+  function fill(s, vars) {
+    return vars ? s.replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(vars, k) ? vars[k] : m; }) : s;
+  }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function t(ko, vars) {
+    if (i18n.lang !== 'en' || typeof ko !== 'string') return typeof ko === 'string' ? fill(ko, vars) : ko;
+    var ui = i18n.data.ui;
+    if (has(ui, ko)) return fill(ui[ko], vars);
+    for (var i = 0; i < PATTERNS.length; i++) {
+      var m = PATTERNS[i][0].exec(ko);
+      if (m && has(ui, PATTERNS[i][1])) return fill(ui[PATTERNS[i][1]], { n: m[1] });
+    }
+    if (HANGUL.test(ko)) i18n.missing[ko] = true;
+    return fill(ko, vars);
+  }
+
+  /* 그림 속 글씨(SVG <text>): 넣는 글은 번역해서 보여 주고, 읽을 때는 넣은 원문을 돌려준다
+     (부품 코드가 '글이 바뀌었는지'를 원문으로 비교하므로). */
+  function bind(node) {
+    var real = Object.getOwnPropertyDescriptor(window.Node.prototype, 'textContent'), src = '';
+    Object.defineProperty(node, 'textContent', {
+      configurable: true,
+      get: function () { return src; },
+      set: function (v) { src = v === null || v === undefined ? '' : String(v); real.set.call(node, t(src)); }
+    });
+  }
+
+  function overlay(target, en) {
+    if (!target || !en) return;
+    Object.keys(en).forEach(function (k) {
+      if (k === 'looks') target.looks = Object.assign({}, target.looks, en.looks);
+      else target[k] = en[k];
+    });
+  }
+  var applied = false;
+  function apply() {
+    if (applied || i18n.lang !== 'en') return;
+    applied = true;
+    var d = i18n.data;
+    (G507.levels || []).forEach(function (l) {
+      overlay(l, d.levels[l.id]);
+      if (l.category && has(d.ui, '분류:' + l.category)) l.category = d.ui['분류:' + l.category];
+    });
+    ['parts', 'sources', 'loads'].forEach(function (kind) {
+      Object.keys(G507[kind] || {}).forEach(function (id) { overlay(G507[kind][id], d[kind][id]); });
+    });
+    if (!hasDom) return;
+    document.documentElement.lang = 'en';
+    document.title = t('기계공방 507');
+    var loading = document.querySelector('#app > .loading');
+    if (loading) loading.textContent = t('불러오는 중…');
+  }
+
+  function setLang(l) {
+    l = l === 'en' ? 'en' : 'ko';
+    if (G507.settings) G507.settings.set({ lang: l });
+    if (!hasDom) { i18n.lang = l; return; }
+    var url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) { url.searchParams.delete('lang'); window.history.replaceState(null, '', url.href); }
+    window.location.reload();
+  }
+
+  var i18n = G507.i18n = {
+    lang: lang, t: t, setLang: setLang, apply: apply, bind: bind, missing: {},
+    data: { ui: {}, levels: {}, parts: {}, sources: {}, loads: {} }
+  };
+})(window.G507);
+;
+/* ── js/i18n/en.js ── */
+/* 영어 글 — GLM(glm-5.3-flash)이 번역한 것을 검수해 만든 파일. 키는 한국어 원문(ui) 또는 자료 id. 영어를 고칠 때는 여기를 고친다. */
+(function (d) {
+  'use strict';
+  d.ui = {
+    "회전": "rotation",
+    "왕복 직선 운동": "back-and-forth motion",
+    "한 방향 직선 운동": "one-way straight-line motion",
+    "멈췄다 도는 회전": "stop-and-go rotation",
+    "흔들리는 회전": "rocking (swinging) motion",
+    "물·공기의 흐름": "flow of water and air",
+    "증기": "steam",
+    "열": "heat",
+    "멈춤": "stop",
+    "들어 올린 것을 붙잡아 주는 부품이 없어 도로 내려와요.": "There is no part to hold up the lifted thing, so it comes back down.",
+    "손을 놓으면 거꾸로 돌아가 버려요. 한 방향으로만 돌게 막아 주는 부품이 필요해요.": "When you let go, it turns backward. You need a part that keeps it turning in only one direction.",
+    "손을 놓으면 저절로 풀려 버려요. 스스로 잠기는 부품이 필요해요.": "When you let go, it comes loose by itself. You need a part that locks by itself.",
+    "힘을 받자 미끄러져 제대로 전달되지 않아요. 톱니나 고리로 꽉 물리는 부품이 필요해요.": "As soon as it gets force, it slips and the force does not get through well. You need a part that grips tight with teeth or hooks.",
+    "힘이 0이 되는 사점(죽은 점)에서 멈칫하거나 덜컥거려요. 움직임을 고르게 이어 주는 부품이 필요해요.": "It hesitates or jolts at the dead point, where the force becomes 0. You need a part that keeps the movement going evenly.",
+    "증기가 한쪽으로만 들어가 한 번 밀고 멈춰요. 증기를 번갈아 넣어 줄 부품이 필요해요.": "Steam goes in only one side, pushes once, and stops. You need a part that sends steam in on alternating sides.",
+    "증기 압력이 너무 높아질 때 빼내 줄 안전장치가 없어 위험해요.": "It is dangerous because there is no safety device to let steam out when the pressure gets too high.",
+    "모터를 켜 둔 채로 기계만 멈출 수가 없어요. 힘을 이었다 끊었다 하는 부품이 필요해요.": "You cannot stop just the machine while the motor keeps running. You need a part that connects and cuts the force.",
+    "빠르기가 들쭉날쭉해요. 빠르기를 일정하게 지켜 주는 부품이 필요해요.": "The speed goes up and down. You need a part that keeps the speed steady.",
+    "천천히 올렸다가 뚝 떨어뜨려야 하는데, 올라갈 때와 내려올 때가 똑같아 쾅 내려치지 못해요.": "It should rise slowly and then drop suddenly, but going up and coming down are the same, so it cannot slam down hard.",
+    "움직이는 빠르기가 일정하지 않아 결과가 고르지 않아요.": "The speed of movement is not steady, so the result is not even.",
+    "돌아올 때도 천천히 움직여 시간이 낭비돼요. 빨리 되돌아오는 부품이 필요해요.": "It also moves slowly on the way back, so time is wasted. You need a part that returns fast.",
+    "움직이는 폭이 너무 커요. 짧게 떨리는 왕복 운동이 필요해요.": "The range of motion is too big. You need a short, shaking back-and-forth motion.",
+    "손을 놓으면 매단 짐이 도로 내려와요. 들어 올린 채로 붙잡아 주는 부품이 필요해요.": "When you let go, the hanging load comes back down. You need a part that holds it up while it is lifted.",
+    "밀어 올린 물이 도로 내려와요. 물이 거꾸로 흐르지 않게 붙잡아 주는 부품이 필요해요.": "The water you pushed up comes back down. You need a part that stops the water from flowing backward.",
+    "손을 놓으면 들어 올린 자동차가 도로 내려와요. 그 높이에서 붙잡아 주는 부품이 필요해요.": "When you let go, the lifted car comes back down. You need a part that holds it at that height.",
+    "모터가 멈추면 승강기가 도로 내려와요. 그 자리에 붙잡아 주는 부품이 필요해요.": "When the motor stops, the elevator comes back down. You need a part that holds it in place.",
+    "마찰 바퀴가 큰 힘을 견디지 못하고 미끄러졌어요. 톱니나 체인처럼 꽉 물리는 부품이 필요해요.": "The friction wheel could not stand the big force and slipped. You need a part that grips tight like teeth or a chain.",
+    "날개바퀴가 너무 느리게 돌아 물을 바깥으로 밀어내지 못해요. 원심 펌프는 빠르기가 8 이상이어야 해요.": "The blade wheel turns too slowly, so it cannot push the water out. A centrifugal pump needs a speed of 8 or more.",
+    "폴(걸쇠)이 톱니에 걸려 꼼짝하지 않아요. 이 래칫은 시계 방향으로만 돌 수 있는데, 시계 반대 방향 회전이 들어왔어요.": "The pawl is caught on the teeth, so it cannot move. This ratchet can only turn clockwise, but a counterclockwise rotation came in.",
+    "증기가 피스톤의 한쪽으로만 들어가 한 번 밀고 멈췄어요. 증기를 양쪽에 번갈아 넣어 주는 밸브가 먼저 있어야 해요.": "Steam went into only one side of the piston, pushed once, and stopped. You first need a valve that sends steam to both sides in turn.",
+    "빈칸이 있어 힘이 이어지지 않아요.": "There is an empty slot, so the force does not carry through.",
+    "도로 내려와요!": "It comes back down!",
+    "거꾸로 돌아가요!": "It turns backward!",
+    "저절로 풀려요!": "It loosens by itself!",
+    "압력이 위험해요!": "The pressure is dangerous!",
+    "덜컥!": "Clunk!",
+    "꼼짝도 안 해요": "It won't budge!",
+    "반대로 움직여요!": "It moves backward!",
+    "미끌미끌~": "It's slipping~",
+    "도로 되돌아와요!": "It comes right back!",
+    "너무 빨라요!": "It's too fast!",
+    "너무 느려요…": "It's too slow…",
+    "끙… 힘이 모자라요": "Ugh… not enough force",
+    "음… 뭔가 부족해요": "Hmm… something is missing",
+    "시계 방향": "clockwise",
+    "시계 반대 방향": "counterclockwise",
+    "앞(위)쪽": "forward (up)",
+    "뒤(아래)쪽": "backward (down)",
+    "위쪽": "up",
+    "아래쪽": "down",
+    "운동의 종류가 달라요. {name}은(는) {need}이(가) 있어야 움직이는데, {got}이(가) 들어왔어요.": "The type of motion is different. {name} needs {need} to move, but {got} came in.",
+    "축이 비스듬히 꺾여 있어 회전이 {name}까지 이어지지 않아요. 꺾인 축도 이어 주는 부품이 필요해요.": "The shaft is bent at an angle, so the rotation does not reach {name}. A bent shaft also needs a part to connect it.",
+    "{name}이(가) 제대로 일하는 데 필요한 성질이 하나 빠져 있어요.": "One property {name} needs to work properly is missing.",
+    "움직이는 방향이 달라요. {name}은(는) {need}로 움직여 줘야 하는데, {got}로 움직였어요. 방향을 90° 꺾어 줘야 해요.": "The direction of movement is different. {name} must move {need}, but it moved {got}. You need to bend the direction 90°.",
+    "위아래": "up and down",
+    "좌우": "left and right",
+    "축의 방향이 달라요. {name}은(는) {need}이 필요한데, {got}이 왔어요. 축을 90° 꺾어 줘야 해요.": "The shaft direction is different. {name} needs {need}, but {got} came. You need to bend the shaft 90°.",
+    "세로로 선 축": "an upright shaft",
+    "가로로 누운 축": "a horizontal shaft",
+    "반대 방향이에요! {name}은(는) {want}으로 돌아야 하는데, {got}으로 돌았어요.": "It's the opposite direction! {name} must turn {want}, but it turned {got}.",
+    "반대 방향이에요! {name}은(는) {want}으로 움직여야 하는데, {got}으로 움직였어요.": "It's the opposite direction! {name} must move {want}, but it moved {got}.",
+    "힘이 모자라요. {name}은(는) 힘이 {need} 이상 필요한데 {got}밖에 안 돼요. ({times}배 더 세야 해요)": "Not enough force. {name} needs a force of {need} or more, but it only gets {got}. (It must be {times} times stronger)",
+    "너무 빨라요. 알맞은 빠르기는 {max} 이하인데 지금은 {got} 정도라서 {times}배나 빨라요.": "It's too fast. The right speed is {max} or less, but now it's about {got}, so it's {times} times faster.",
+    "너무 느려요. 빠르기가 {min} 이상이어야 하는데 {got}뿐이라 {times}배 더 빨라야 해요.": "It's too slow. The speed must be {min} or more, but it is only {got}, so it must be {times} times faster.",
+    "‘{part}’에는 {need}이(가) 들어와야 하는데, {got}이(가) 들어왔어요.": "'{part}' needs {need}, but {got} came in.",
+    "‘{part}’에서 힘이 끊겼어요.": "The force is cut off at '{part}'.",
+    "유연 축(구부러지는 축)": "Flexible shaft (bendable shaft)",
+    "와이어": "Wire",
+    "이음 → 돌아요": "Connect → it turns",
+    "끊음 → 멈춰요": "Disconnect → it stops",
+    "추": "Weight",
+    "쿵!": "Thud!",
+    "실톱": "Coping saw",
+    "드릴": "Drill",
+    "도자기": "Pottery",
+    "천천히 깎기": "Carve slowly",
+    "빨리 돌아오기!": "Come back fast!",
+    "싹둑!": "Snip!",
+    "꽉!": "Clamp!",
+    "가득!": "Full!",
+    "와!": "Wow!",
+    "삐—익!": "Squeeeak!",
+    "위험!": "Danger!",
+    "댕—!": "Ding—!",
+    "지하2": "B2",
+    "지하1": "B1",
+    "지상": "Ground",
+    "1층": "1F",
+    "2층": "2F",
+    "3층": "3F",
+    "띵! 도착": "Ding! Arrived",
+    "번쩍 들었다!": "Lifted in a flash!",
+    "칙칙폭폭!": "Choo choo!",
+    "출발~!": "Off we go!",
+    "위에서 본 모습": "Top view",
+    "꺾인 축!": "Bent shaft!",
+    "힘 {n}": "Force {n}",
+    "빠르기 {speed} · 힘 {force}": "Speed {speed} · Force {force}",
+    "물·공기 흐름": "Water/air flow",
+    "목표": "Goal",
+    "힌트": "Hint",
+    "다시": "Retry",
+    "작동!": "Run!",
+    "성공!": "Success!",
+    "다음": "Next",
+    "확인": "OK",
+    "닫기": "Close",
+    "설정": "Settings",
+    "설정 닫기": "Close settings",
+    "내가 고른 정답": "My answer",
+    "왜 움직였을까요?": "Why did it move?",
+    "{title} 기계 그림": "Picture of the {title} machine",
+    "이미 끼운 부품이에요. 작동! 버튼을 눌러 확인해 보세요.": "This part is already in place. Press the Run! button to check.",
+    "빈칸이 없어요. 바꿀 칸을 눌러 이 부품으로 바꾸세요.": "There are no empty slots. Tap the slot you want to change and put this part in.",
+    "{name}: {desc} — 빈칸을 눌러 끼우세요.": "{name}: {desc} — tap an empty slot to fit it.",
+    "부품을 골라 빈칸에 끼우세요.": "Pick a part and fit it into an empty slot.",
+    "부품을 뺐어요. 다른 부품을 골라 보세요.": "You removed the part. Try picking another part.",
+    "먼저 아래 상자에서 부품을 고르세요.": "First pick a part from the box below.",
+    "빈칸에 부품을 모두 끼운 다음 작동해 보세요.": "Fit parts into all the empty slots, then run the machine.",
+    "기계를 작동하는 중…": "Running the machine…",
+    "성공! 기계가 제대로 움직여요.": "Success! The machine moves correctly.",
+    "부품을 골라 빈칸에 끼우세요. 두 번 누르거나 끌어다 놓아도 돼요.": "Pick a part and fit it into an empty slot. You can also double-tap or drag and drop.",
+    "힌트: {hint}": "Hint: {hint}",
+    "{name}을(를) 끼웠어요. ": "You fitted {name}. ",
+    "남은 빈칸도 채워 보세요.": "Now fill the remaining empty slots too.",
+    "작동! 버튼을 눌러 확인해 보세요.": "Press the Run! button to check.",
+    "빈칸 {slot}": "Empty slot {slot}",
+    "507 기계 운동 #{no} {name}": "507 Mechanical Movements #{no} {name}",
+    "507 기계 운동 #{no}": "507 Mechanical Movements #{no}",
+    "507 기계 운동 #{no} 자세히 보기 ↗": "507 Mechanical Movements #{no} View details ↗",
+    "실제 3D 모델로 보기 — {name}": "View the real 3D model — {name}",
+    "{name} 3D 모델": "{name} 3D model",
+    "드래그하면 돌려 볼 수 있어요": "Drag to spin it around",
+    "시작하기 전에 꼭 읽어 주세요": "Please read this before you start",
+    "이 게임에 나오는 기계 장치 가운데에는 실제로 쓰이는 것도 있어요.": "Some machines in this game are actually used in real life.",
+    "하지만 이 게임은 ": "But this game is ",
+    "기계의 움직임을 배우기 위한 교육용": "an educational game for learning how machines move",
+    "이라서 실제 기계와 다른 점이 있어요. 모양, 크기, 빠르기, 힘을 알아보기 쉽게 간단히 바꾸었어요.": ", so some things are different from real machines. We made the shapes, sizes, speeds, and forces simple and easy to see.",
+    "주의! ": "Warning! ",
+    "이 게임을 보고 실제 기계를 만들거나 작동하지 마세요. 실제 기계는 꼭 선생님이나 전문가와 함께 안전하게 다루어야 해요.": "Do not build or run real machines based on this game. Always handle real machines safely with a teacher or an expert.",
+    "그래픽 품질": "Graphics quality",
+    "기기에 맞추어 알아서 정해요.": "It adjusts automatically to fit your device.",
+    "움직임이 끊길 때 골라요. 그림자와 꾸밈 효과를 줄여요.": "Pick this if the motion stutters. It lowers shadows and fancy effects.",
+    "가장 또렷하게 보여요. 느린 기기에서는 끊길 수 있어요.": "This looks the clearest. It may stutter on slow devices.",
+    "자동": "Auto",
+    "낮음": "Low",
+    "높음": "High",
+    "소리": "Sound",
+    "전체 소리": "All sounds",
+    "배경음악": "Background music",
+    "효과음": "Sound effects",
+    "음량": "Volume",
+    "안내문 다시 보기": "Show guide again",
+    "소리 켜기": "Turn sound on",
+    "소리 끄기": "Turn sound off",
+    "움직이는 기계 세상 홈으로": "World of Moving Machines home",
+    "← 움직이는 기계 세상": "← World of Moving Machines",
+    "← 홈": "← Home",
+    "기계공방 507": "Machine Workshop 507",
+    "기계공방 ": "Machine Workshop ",
+    "불러오는 중…": "Loading…",
+    "견습생": "Apprentice",
+    "조수": "Assistant",
+    "테크니션": "Technician",
+    "숙련공": "Skilled Worker",
+    "기능장": "Master Craftsman",
+    "엔지니어": "Engineer",
+    "수석 엔지니어": "Chief Engineer",
+    "설계 마스터": "Design Master",
+    "발명가": "Inventor",
+    "기계의 거장": "Master of Machines",
+    "입문": "Starter",
+    "기초": "Basics",
+    "응용": "Applied",
+    "심화": "Advanced",
+    "마스터": "Master",
+    "분류:공구": "Tools",
+    "분류:기어": "Gear",
+    "분류:나사": "Screw",
+    "분류:도르래": "Pulley",
+    "분류:래칫": "Ratchet",
+    "분류:벨트": "Belt",
+    "분류:복합": "Combined",
+    "분류:증기": "Steam",
+    "분류:캠": "Cam",
+    "분류:크랭크": "Crank",
+    "분류:펌프": "Pump",
+    "별 {n}개": "Stars: {n}",
+    "문제가 생겼어요. 잠시 후 다시 시도해 주세요.": "Something went wrong. Please try again later.",
+    "학번은 숫자 4~6자리로 입력해 주세요.": "Please enter your student ID as 4 to 6 digits.",
+    "이름을 입력해 주세요.": "Please enter your name.",
+    "비밀번호는 4자 이상이어야 해요.": "Your password must be at least 4 characters.",
+    "비밀번호 확인이 서로 달라요.": "The passwords do not match.",
+    "학번, 이름 또는 비밀번호가 일치하지 않아요.": "Your student ID, name, or password does not match.",
+    "이미 가입된 학번이에요. 로그인해 주세요.": "This student ID is already signed up. Please log in.",
+    "서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.": "Could not connect to the server. Check your internet connection and try again.",
+    "이름을 20자 이내로 입력해 주세요.": "Please enter a name of 20 characters or fewer.",
+    "이 브라우저에 저장할 수 없어요. 저장 공간이나 개인정보 보호 모드를 확인해 주세요.": "Can't save in this browser. Check your storage or private browsing mode.",
+    "보안 연결(https 또는 localhost)에서만 로그인할 수 있어요.": "You can log in only on a secure connection (https or localhost).",
+    "로그인이 필요해요.": "You need to log in.",
+    "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.": "Too many requests. Please try again later.",
+    "Supabase의 이메일 확인(Confirm email) 설정을 꺼야 해요. 선생님께 알려 주세요.": "The Confirm email setting in Supabase must be turned off. Please tell your teacher.",
+    "서버 오류가 발생했어요: {n}": "Server error: {n}",
+    "로그인이 만료됐어요. 다시 로그인해 주세요.": "Your login has expired. Please log in again.",
+    "가입할 수 없어요. 이미 가입한 학번이거나, Supabase의 이메일 확인 설정이 켜져 있어요.": "Cannot sign up. The student ID is already signed up, or the Confirm email setting in Supabase is on.",
+    "프로필이 만들어지지 않았어요. schema.sql 적용 여부를 확인해 주세요.": "Your profile was not created. Please check whether schema.sql has been applied.",
+    "레벨 지도": "Level map",
+    "랭킹": "Ranking",
+    "로그아웃": "Log out",
+    "점": " pts",
+    "학번": "Student ID",
+    "이름": "Name",
+    "비밀번호": "Password",
+    "비밀번호 확인": "Confirm password",
+    "로그인": "Log in",
+    "회원가입": "Sign up",
+    "가입하고 시작하기": "Sign up and start",
+    "공방 입장하기": "Enter the workshop",
+    "4자 이상": "4 characters or more",
+    "한 번 더 입력": "Enter it again",
+    "예: 20315": "e.g. 20315",
+    "예: 홍길동": "e.g. Hong Gildong",
+    "알맞은 부품을 골라 멈춰 있는 기계를 움직여 보세요!": "Pick the right parts and make the stopped machines move!",
+    "로컬 저장 모드 (DB 미연결)": "Local save mode (DB not connected)",
+    "‘{next}’까지 {n}점": "{n} points to ‘{next}’",
+    "최고 칭호 달성!": "Top title earned!",
+    "완료 {done} / {total} 레벨": "{done} / {total} levels done",
+    "▶ 이어서 하기 · Lv.{n}": "▶ Continue · Lv.{n}",
+    "모든 레벨을 완료했어요! 원하는 레벨을 다시 풀어 보세요.": "You finished all the levels! Try any level again.",
+    "레벨을 준비하고 있어요.": "We are getting the levels ready.",
+    "3D 샘플 체험해 보기 (3레벨)": "Try the 3D sample (3 levels)",
+    "준비 중": "Coming soon",
+    "{name} 진행률": "{name} progress",
+    "{n}레벨 준비 중": "Level {n} coming soon",
+    "{n}레벨 {title}": "Level {n} {title}",
+    "도전!": "Go for it!",
+    "잠김": "Locked",
+    " 별 {n}개": " {n} stars",
+    " 잠김": " Locked",
+    "← 지도": "← Map",
+    "점수가 아직 저장되지 않았어요. {error}": "Your score has not been saved yet. {error}",
+    "다시 저장": "Save again",
+    "기계가 움직였어요!": "The machine moved!",
+    "기본 점수": "Base score",
+    "다시 도전 {n}회": "Retries: {n}",
+    "힌트 {n}회": "Hints used: {n}",
+    "빠른 해결 보너스 ({n}초)": "Fast solve bonus ({n} seconds)",
+    "최고 기록을 새로 세웠어요! (이전 {n}점)": "You set a new high score! (Previous: {n} points)",
+    "이 레벨의 최고 점수 {n}점은 그대로 유지돼요.": "This level's best score of {n} points stays the same.",
+    "{band} 단계 완료!": "{band} stage complete!",
+    "다음 단계에 도전해 보세요.": "Try the next stage!",
+    "마지막 문제까지 해냈어요.": "You made it all the way to the last puzzle!",
+    "칭호 승급!": "Title promoted!",
+    "다음 레벨 →": "Next level →",
+    "다시 풀기": "Solve again",
+    "지도로": "To map",
+    "총점 ": "Total score ",
+    "랭킹 TOP 20": "Ranking Top 20",
+    "아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!": "No records yet. Be the first hero!",
+    "순위": "Rank",
+    "칭호": "Title",
+    "총점": "Total score",
+    "교사용 관리 페이지": "Teacher admin page",
+    "교사용": "For teachers",
+    "다음: 3D로 풀기 →": "Next: Solve in 3D →",
+    "마지막 레벨까지 왔어요! 아직 남은 레벨도 풀어 보세요.": "You made it to the last level! Try solving the remaining levels too.",
+    "🏁 모두 완료! 모든 레벨을 해냈어요.": "🏁 All done! You finished every level."
+  };
+  d.levels = {
+    "1": {"title":"Raising the Well Bucket","story":"You need to draw water from a well. It is easy to pull the rope down, but the well bucket has to come up.","goal":"Make the well bucket rise when you pull the rope.","hint":"You only need to flip the direction the rope travels. Check if the wheel stays in one place or moves with the load.","explain":"In a fixed pulley, the wheel's axle is fixed in one spot. It does not reduce the force, but the rope changes the direction of the force as it goes over the wheel. So when you pull down, the well bucket goes up, and you can hang your body weight on the rope. That makes it easy."},
+    "2": {"title":"Faraway Vent Fan","story":"The motor is on the floor, and the vent fan is far away. The vent fan must spin the same way as the motor (clockwise).","goal":"Spin the faraway vent fan clockwise and fast.","hint":"If you loop the string around the two wheels, the same side of both wheels gets pulled in the same direction.","explain":"A belt carries force between two shafts that are far apart. If you loop the belt without twisting it (an open belt), both wheels spin the same way. If the two wheels are the same size, the speed stays the same."},
+    "3": {"title":"Vent Fan for Smells","story":"The cafeteria vent fan must spin counterclockwise so the smell goes outside. But the motor spins clockwise, and the vent fan is far away.","goal":"Spin the faraway vent fan in the opposite direction from the motor.","hint":"If you change the way you put on the belt, the side that pulls the receiving wheel changes too.","explain":"If you cross the belt in a figure 8 (a crossed belt), the opposite side of the receiving wheel gets pulled. So the two wheels spin in opposite directions. An open belt and a chain only spin in the same direction."},
+    "4": {"title":"Backward-Spinning Turntable","story":"You turn a display turntable with a handle. You turn the handle clockwise, but the turntable must spin the other way.","goal":"Spin the turntable in the opposite direction from the handle.","hint":"When the teeth of the gears push against each other, the touching spots move in the same direction. So which way will the two wheels spin?","explain":"Two meshed gears always spin in opposite directions, because the teeth at the touching spot move together. If the two gears have the same number of teeth, the speed and force do not change, and only the direction changes."},
+    "5": {"title":"Hand-Crank Fan","story":"The power is out in the classroom, so you turn the fan with a handle. The blades must spin clockwise, the same way as the handle, so the breeze comes forward.","goal":"Use gears to spin the fan in the same direction as the handle.","hint":"Meshed gears spin opposite to each other. How many times must the direction change to get back to the first direction?","explain":"Two meshed gears always spin in opposite directions. If you add one idler gear in the middle, the direction changes twice, so it goes back to the first direction. An idler gear only changes the direction. It does not change the speed ratio between the first and last gears."},
+    "6": {"title":"Crane with 2 Times the Force","story":"The box does not budge when you pull alone. You need at least 2 times the force.","goal":"Make the pulling force 2 times bigger and lift the box.","hint":"What if two strands of rope share the load's weight and lift it up together?","explain":"In a movable pulley, the wheel moves with the load. Two strands of rope hold up the load together, so you can lift it with half the force (2 times the force). But you have to pull the rope by 2 to raise the load by 1, so the amount of work does not get smaller."},
+    "7": {"title":"Grindstone with a Sideways Handle","story":"The handle's shaft lies on its side, but this grindstone's shaft stands upright.","goal":"Turn the grindstone's upright shaft while keeping the handle's speed.","hint":"Look for a gear that bends the shaft 90° without slowing it down.","explain":"In a bevel gear, two cone-shaped gears mesh at a right angle and bend the shaft 90°. If the two gears have the same number of teeth, the speed does not change. A worm wheel also bends the shaft, but it gets very slow."},
+    "8": {"title":"Slow-Moving Conveyor","story":"If you connect the motor as it is, the box will fly off! The motor is fast but its force is weak.","goal":"Move the conveyor slowly, with force.","hint":"Between the small gear and the big gear, which one should turn which one to make it slower?","explain":"If a small gear turns a gear 4 times bigger, the big gear makes only one turn while the small gear makes four turns. The speed becomes 1/4, but in return the turning force (torque) becomes 4 times. This is called a reduction gear."},
+    "9": {"title":"Whizzing Fan","story":"Your hand can only turn it slowly, but the fan blades must spin fast so it feels cool.","goal":"Spin the blades 4 times faster than the handle.","hint":"To make the other side turn several turns for one turn, how should the two gears compare in size?","explain":"If a big gear turns a small gear that is 1/4 its size, the small gear makes four turns while the big gear makes one turn. As it gets faster, the turning force weakens to 1/4. And since the gears mesh, the direction is opposite."},
+    "10": {"title":"Windmill Millstone","story":"The wind blows hard, so the windmill spins with power. The millstone is heavy, so the parts must not slip while carrying the force.","goal":"Pass the windmill's force to the faraway millstone without slipping.","hint":"Which slips less: passing force by surfaces rubbing together, or passing force with teeth catching on links?","explain":"A friction wheel and a belt pass force by the friction of their surfaces, so they can slip when the force is big. A chain does not slip, because its links catch on the sprocket's teeth one by one. The two wheels spin the same way, and a bicycle uses this method too."},
+    "11": {"title":"Opening a Sliding Gate","story":"I want to slide a heavy gate open smoothly just by turning a handle.","goal":"Turn the handle to push the gate sideways and open it.","hint":"If you straighten a round gear out into a long bar shape, how will it move?","explain":"A rack is a toothed bar made by straightening out a gear, and a pinion is a small gear that meshes with it. When the pinion turns, the rack is pushed straight in one direction, so rotation changes into straight-line motion. Unlike a crank, it does not come back; it keeps going one way."},
+    "12": {"title":"Handle Log Saw","story":"The handle only spins round and round, but the saw blade must move back and forth to cut the wood.","goal":"Use the handle's rotation to move the saw blade back and forth.","hint":"If you attach a pin to the edge of a disc and connect a rod, how does the end of the rod move while the pin turns?","explain":"A crank is a pin set off-center from the shaft, and a connecting rod is the bar that joins that pin to the saw. While the pin makes one full turn, the saw blade goes out once and comes back. This changes rotation into back-and-forth motion."},
+    "13": {"title":"Well with a Handle","story":"Pulling the rope by hand is hard. I want to turn a handle to pull up the well bucket.","goal":"Turn the handle to pull up the well bucket.","hint":"Like winding thread on a spool, you need something that keeps winding up the rope as it turns.","explain":"When the drum turns, the rope winds around it and gets shorter, so the well bucket keeps rising. This changes rotation into the straight-line motion of pulling a rope. A winch on a well or a crane works this way."},
+    "14": {"title":"Lever Crane","story":"To lift the heavy box, you need 3 times the pulling force. On top of that, the box has to go up.","goal":"Make the force 3 times bigger, change its direction, and lift the box up.","hint":"On a seesaw, where should the lighter friend sit to lift the heavier friend?","explain":"A lever applies force far from the fulcrum and hangs the load close to it. If the ratio of the distances is 3 to 1, the force becomes 3 times bigger, and the distance the load moves becomes 1/3. The fulcrum is in the middle, so the push direction and the load direction are opposite."},
+    "15": {"title":"Tight-Gripping Vise","story":"To shape a block of wood, the vise must grip it very tightly. It must not come loose even if you let go.","goal":"Turn the handle to tighten the vise hard, and keep it from coming loose.","hint":"Something that moves forward only a tiny bit even in one full turn has very strong force. Think of a bottle cap.","explain":"A screw is a slope wound around in a circle. One full turn moves it forward only one thread, so the force becomes that much bigger. Also, friction on the screw's surface keeps it from turning backward on its own, even when the load pushes it."},
+    "16": {"title":"Thumping Stamp Hammer","story":"To stamp clearly, you must lift the hammer slowly and then drop it in one instant.","goal":"Make the hammer rise slowly and then drop suddenly.","hint":"Think about the shape of a plate that pushes a bar up as it turns. Where should the cliff be?","explain":"A reduction gear makes the motor slow and strong. A drop cam is snail-shaped: its radius grows slowly and then suddenly gets small. The bar is pushed up slowly, and when it reaches the cliff, it drops by its own weight and strikes with a bang."},
+    "17": {"title":"Crane That Won't Come Down","story":"I was winding up a light box, but when I let go for a moment, it slid back down.","goal":"Wind up the box so that it does not come down even when you let go.","hint":"You need a device that turns smoothly one way, but catches when you try to turn it the other way.","explain":"A ratchet is a gear wheel with teeth slanted to one side, and a pawl is a catch that rests on those teeth. In the winding direction, the pawl rides over the teeth, but if you try to turn backward, it catches and stops. The drum behind it winds the rope to lift the box, and even when you let go, the box stays hanging."},
+    "18": {"title":"Foot-Powered Grindstone","story":"Both hands must hold the knife, so you must turn the grindstone with your foot. The foot pedal only rocks back and forth.","goal":"Use the pedal's back-and-forth motion to spin the grindstone round and round.","hint":"What you need now is a device that takes in back-and-forth motion and puts out rotation. It also helps to have something heavy to get past the moment it hesitates.","explain":"When the back-and-forth bar pushes and pulls the crank, the wheel turns. At the dead point, where the bar and the crank line up straight, the turning force becomes 0. But the heavy flywheel wants to keep turning (inertia), and that carries you through that moment."},
+    "19": {"title":"Lift Water by Turning","story":"You must fill a water tank that sits higher than the rice field. The handle can only be turned slowly.","goal":"Turn the handle to lift the water up, and keep it from flowing back down.","hint":"Picture a shape that scoops up a little water at a time and carries it upward, even when turned slowly.","explain":"An Archimedes screw has a spiral blade inside a slanted tube. When you turn it, the water caught between the blades moves up step by step, so the water rises even when you turn slowly. A centrifugal pump must spin very fast to work, and a piston pump needs back-and-forth motion."},
+    "20": {"title":"Blowing the Steam Whistle","story":"The train is leaving! The fire is lit in the firebox, but the whistle needs steam to sound.","goal":"Use the heat of the fire to make steam and sound the whistle.","hint":"Think about why a kettle whistles when the water boils. You need a vessel that lets the fire and the water meet.","explain":"A boiler uses the heat of the fire to boil the water inside it. When water becomes steam, it tries to expand a lot, so the pressure of the trapped steam rises. That steam blasts out through a narrow gap and sounds the whistle.","movementRef":"507 Machine Motion #474 Heron's Steam Ball"},
+    "21": {"title":"The Display That Turns Very Slowly","story":"The pottery on the museum display must turn very, very slowly. But all you have is a fast motor.","goal":"Turn the upright display shaft 16 times slower than the motor.","hint":"You need to bend the shaft direction by 90° and slow it down a lot, both at once.","explain":"A worm is a screw-shaped shaft. When the worm turns one time, the worm wheel moves only one tooth (when the screw has one thread). So with 16 teeth, the speed becomes 1/16, and the torque (turning force) becomes 16 times stronger in theory. The two shafts are at right angles, so the motor shaft lying down changes into the display shaft standing up."},
+    "22": {"title":"Hoisting the Piano","story":"You must lift a piano in through a 2nd-floor window, but your pulling strength alone is not even close to enough.","goal":"Lift the load upward with 4 times the force of your pull.","hint":"If several strands of rope share the weight of the load, what force does each strand carry?","explain":"A block and tackle is a device that ties together several fixed pulleys and movable pulleys. If four strands of rope share the load, your pulling force only needs to be 1/4. But you must pull the rope 4 times as far, so the amount of work does not get smaller."},
+    "23": {"title":"The Right Speed for the Wood Lathe","story":"I carved the wood at the motor's speed just as it was, and the wood burned up.","goal":"Turn the lathe in the same direction as the motor, at exactly half the speed.","hint":"If two wheels connected by a belt have different diameters, how does their speed change?","explain":"The length the belt passes over is the same on both wheels. So a wheel with a diameter 2 times bigger turns only half as fast, and its turning force becomes 2 times stronger. A stepped pulley stacks pulley wheels of several diameters, and moving the belt to a different wheel changes the speed. Since the belt is fitted straight, the direction stays the same."},
+    "24": {"title":"The Cake Decorating Turntable","story":"To spread the cream nicely, the turntable must not be too fast or too slow.","goal":"Turn the turntable in the same direction as the motor (clockwise), at half the speed.","hint":"If a small gear meshes with the inside teeth of a big ring, do the two gears turn the same way or opposite ways?","explain":"In an internal gear, a small gear meshes inside a big ring with teeth on the inside. Unlike gears that mesh on the outside, the two gears turn in the same direction. The ring has 2 times as many teeth, so the speed is half and the force is 2 times stronger. The bevel gear behind bends the shaft upright."},
+    "25": {"title":"The Powerful Bench Drill","story":"I attached one reduction gear, but there is still not enough force to drill through a thick steel plate.","goal":"Keep the rotation direction made by the first reduction gear (counterclockwise), and make it 4 times slower and 4 times stronger.","hint":"Think of a device where the shaft going in and the shaft coming out are in one line, and several small gears share the force.","explain":"First, the reduction gear cuts the speed to 1/4 and flips the direction. In a planetary gear, when the ring gear is fixed and the sun gear in the middle turns, the arm holding the planetary gears turns 4 times slower in the same direction. The reduction ratios multiply, so the rotation is 16 times slower and 16 times stronger in total. The bevel gear passes this to the upright drill shaft."},
+    "26": {"title":"The Fan with a Bent Shaft","story":"There was only a small space to mount the motor, so the motor shaft and the fan shaft are tilted out of line.","goal":"Connect the two tilted shafts and turn the fan fast, clockwise.","hint":"You need a joint that can turn while moving along the angle, even when the two shafts are bent.","explain":"A universal joint is a joint that connects the forks at the ends of two shafts with a cross-shaped pin. The pin can bend in two directions, so rotation is passed on even when the shafts are tilted. If you use only one, the outgoing speed gets a little faster and slower over and over, so people often use two as a pair, like a car's drive shaft."},
+    "27": {"title":"The Conveyor That Stops for a Moment","story":"You must stop the belt every time you put a name tag on a box. But if you keep switching the motor off and on, it will break soon.","goal":"Keep the motor running all the time, and make it so only the conveyor can be connected and disconnected at any time.","hint":"Think of a device where two disks turn together when pressed tightly, and only one side turns when they are apart.","explain":"A clutch is a device that presses together or separates two disks facing each other. When pressed, friction makes them turn together and the force is passed on. When apart, only the motor spins freely and the machine stops. The planetary gear behind cuts the speed to 1/4 and moves the boxes at the right speed."},
+    "28": {"title":"The Chocolate Table That Turns One Step at a Time","story":"The work table must stay still while the chocolate is poured into the mold.","goal":"Make the table turn and stop, then turn and stop again, over and over.","hint":"If a gear with only a very few teeth turns, what happens while it is not meshing?","explain":"The rotation, first made slow by the reduction gear, goes into a one-tooth intermittent gear. Only while the tooth touches does the other gear turn one step. The rest of the time, the round rim holds the other gear and keeps it still. The bevel gear passes this stop-and-start rotation to the upright work table."},
+    "29": {"title":"The Smooth-Cutting Saw","story":"A thin wooden board splits even when the saw blade jolts just a little.","goal":"Move the saw blade back and forth evenly and smoothly, without jolting.","hint":"Instead of a connecting rod, there is a way where a pin slides inside a long slot and pushes the bar.","explain":"In a Scotch yoke, a turning pin slides up and down inside the long slot of the bar and pushes the bar left and right. There is no connecting rod, so the bar's position makes a smooth sine curve, and the movement going out and coming back is the same. The reduction gear in front lets the saw move with force."},
+    "30": {"title":"The Metal Shaper","story":"A shaper cuts metal only when going forward, and does nothing on the way back.","goal":"Make it move back and forth: slowly when cutting, quickly when returning.","hint":"The crank turns the same all the time, but what if the turning angle used to go is different from the one used to come back?","explain":"In a quick-return mechanism, the crank pin, which turns at a constant speed, moves a swinging slotted bar. The big angle of the crank is used for the cutting stroke, and the small angle for the return stroke, so the return is faster. The time spent not working gets shorter, so the work goes faster."},
+    "31": {"title":"The Sand Sifting Sieve","story":"To sift out only the fine sand, you have to shake the sieve in tiny, fast shakes.","goal":"Make the sieve shake fast with a narrow range.","hint":"If you put the shaft in a spot just a tiny bit off the disc's center, how will the disc move?","explain":"An eccentric is a disc fitted on a shaft slightly off its center. When the disc turns, its center draws a small circle, so the rod around it moves back and forth a short distance. The back-and-forth width is 2 times the distance between the shaft and the disc center, so it is just right for making small, fast shaking."},
+    "32": {"title":"The Loom That Carries Thread Evenly","story":"If the thread guide on the loom speeds up and slows down, the pattern of the cloth gets bumpy.","goal":"Make the thread guide move back and forth at the same speed.","hint":"The shape of the cam's edge decides the speed of the rod. Look for a shape that pushes the same distance every time it turns the same angle.","explain":"A heart cam is a shape whose distance to its edge grows and shrinks in proportion to the turned angle. So when the cam turns at a steady rate, the rod goes and comes back at a steady speed too. A crank is different: it slows down at both ends and speeds up in the middle."},
+    "33": {"title":"The Gate Bell Rung by a Cord","story":"When you pull the cord sideways from outside the gate, the bell hanging under the roof has to swing up and down to ring.","goal":"Bend the sideways pulling motion into up-and-down motion to ring the bell.","hint":"If you pull one end of an L-shaped rod fixed at its middle with a pin, which way will the other end move?","explain":"A bell crank is an L-shaped lever that turns on a shaft at its bend. When one arm is pulled left and right, the other arm moves up and down, so the direction of the force turns 90°. It was really used in the cord doorbells of old houses, which is how it got this name."},
+    "34": {"title":"Punching a Hole in Leather","story":"To punch a hole in a thick leather belt, you need 10 times your hand force.","goal":"Make the pulling force 10 times bigger and press the punch.","hint":"Picture the moment when two rods bent like a knee almost straighten into one line.","explain":"A toggle joint is a device that pushes the middle of two rods joined like a knee to straighten them. The closer they get to one straight line, the more the middle can move while the ends move only a tiny bit, and the force on the ends grows by that much. It is used in places that need a big force at the last moment, like punches or presses."},
+    "35": {"title":"The Foot Pedal Water Pump","story":"The rooftop water tank is empty, and there is no electricity. The pedal only rocks back and forth.","goal":"Use the pedal's back-and-forth motion to push water up into the top tank.","hint":"You need a device that takes the back-and-forth motion as it is and pushes the water out of the cylinder.","explain":"In a piston pump, a piston moves back and forth inside a cylinder and changes the volume. When the piston pulls back, it sucks in water; when it pushes in, it sends the water out. The check valve behind lets water pass in only one direction, so the water that went up does not come back."},
+    "36": {"title":"Stopping the Water from Coming Back","story":"When you step on the pump, the water rises, but when you move your foot back, it slides right back down.","goal":"Keep the water that went up from coming back and fill the tank.","hint":"It would be nice to have a door on the water's path that opens when pushed forward and closes when pushed backward.","explain":"A check valve is a valve whose flap opens when pushed from one side and closes when pushed from the other side. When the piston pushes, water passes through; when it pulls back, the valve closes and holds the water that went up. The valves in our heart work the same way, sending blood in one direction."},
+    "37": {"title":"Turning On the Plaza Fountain","story":"The fountain in the plaza has stopped. There is one motor that spins fast.","goal":"Use the motor's fast rotation to spray water up with force.","hint":"If you spin a blade wheel fast inside a tub of water, which way will the water be pushed?","explain":"A centrifugal pump spins a blade wheel fast and throws the water that comes into the middle out toward the side. As the sped-up water passes through the spiral-shaped case, its pressure rises, and it shoots up as a fountain. If you turn it slowly, the pressure drops a lot, so fast rotation is a must."},
+    "38": {"title":"The Water Mill by the Stream","story":"The grain is piled up, but there is no one to turn the millstone. A stream flows beside it.","goal":"Use the force of the flowing stream water to turn the shaft of the big millstone wheel.","hint":"A pump moves water with rotation. This time it is the other way around: make rotation with moving water.","explain":"A waterwheel turns because flowing water pushes its blades. It is a big wheel, so it is slow, but its turning force is strong. The big millstone wheel connected to that shaft rolls around inside the stone tub and grinds the grain. Old mills worked like this, with only the force of water and no electricity."},
+    "39": {"title":"The Hand-Pressed Hydraulic Press","story":"To flatten a pile of empty cans, you need 20 times your hand force.","goal":"Make the small force 20 times bigger and press the press.","hint":"Trapped liquid carries the pressure you push with equally to every place. What happens if you connect a narrow cylinder and a wide one?","explain":"By Pascal's principle, the pressure given to trapped liquid is carried equally to every place. Force is pressure × area, so the big piston with 20 times the area gets 20 times the force. Instead, the big piston moves only 1/20 of the distance the small piston moves."},
+    "40": {"title":"The Nonstop Steam Punch","story":"When steam was sent straight into the cylinder, the punch went thump one time and then stopped.","goal":"Make the punch keep moving back and forth and punch holes.","hint":"For the piston to come back, which side should the steam enter?","explain":"A slide valve slides left and right and opens the steam holes one after another. Steam enters on the left of the piston and pushes it; next it enters on the right and pushes it back, while the spent steam on the other side escapes. So the piston in the cylinder keeps moving back and forth without resting, driving the punch."},
+    "41": {"title":"Foot Pedal Wood Lathe","story":"This is a woodworking shop from a time without electricity. You want to carve wood by just pressing the foot pedal.","goal":"Change the foot pedal's back-and-forth motion into fast rotation and spin the lathe.","hint":"First change the back-and-forth motion into rotation, then try to raise the speed. Which one should you turn, the big gear or the small gear?","explain":"The crank takes the rod that the foot pedal pushes and changes it into rotation. The inertia of the heavy flywheel carries the motion past the dead point, where the force becomes 0. Then the big gear turns the small gear, so it becomes 4 times faster and you can carve the wood. As much as it gets faster, the torque (turning force) drops to 1/4."},
+    "42": {"title":"Electric Log Saw","story":"The motor is very fast but its turning force is weak, so the saw blade gets stuck in the log.","goal":"Move the saw blade slowly and strongly back and forth to cut the log.","hint":"Give up speed and you gain force. After you make the force bigger, try changing the shape of the motion.","explain":"When the small gear turns the big gear, the rotation becomes 4 times slower, but the torque becomes 4 times bigger. The crank takes that rotation and pushes and pulls the connecting rod, so the saw blade moves back and forth. A rack and pinion only pushes out in one direction, so it cannot do the sawing."},
+    "43": {"title":"Crane Safe When You Let Go","story":"You must lift a heavy box with only hand force. The box must not fall even if you let go halfway.","goal":"Make the force much bigger to lift the box, and make it stay hanging even when you let go.","hint":"There is a gear that moves only from the side that turns it and cannot be turned backward from the load side.","explain":"When the worm turns one full turn, the worm wheel turns by only one tooth, so it becomes 16 times slower and the force becomes 16 times bigger. The worm's thread has a gentle slope, so the worm wheel cannot turn the worm backward (self-locking). The load holds even when you let go. When the drum takes that rotation and winds the rope, the box goes up."},
+    "44": {"title":"Self-Striking Stamp Hammer","story":"You must stamp hundreds of times. It would be nice if the hammer rose slowly and then dropped with a thud.","goal":"Use the motor to lift the hammer at the right speed and drop it with a thud, and repeat this.","hint":"First slow the speed down. Then you need a wheel whose shape is completely different when going up and when coming down.","explain":"The reduction gear makes the motor's rotation 4 times slower and makes the force bigger. The snail-shaped drop cam has a radius that slowly grows as it pushes the rod up. When it reaches the step, the radius suddenly shrinks, and the hammer drops with a thud by gravity. A crank or a heart cam is similar going up and coming down, so it makes no striking force."},
+    "45": {"title":"Screw Pump Watering the Field","story":"The handle is attached to a shaft lying on its side. You must bend the shaft's direction to turn the slanted water lifter.","goal":"Bend the handle shaft by 90° to pass it on, and lift the water up to the tank above.","hint":"First try placing a gear that changes only the shaft's direction and keeps the speed the same. The water must not flow back.","explain":"In a bevel gear, two cone-shaped gears mesh at a right angle, so it keeps the speed the same and bends the rotation shaft by 90°. The Archimedes screw turns the screw inside a slanted tube and moves the water held in each screw chamber up one chamber at a time. A worm wheel also bends the shaft, but it becomes 16 times slower, so almost no water goes up."},
+    "46": {"title":"Blacksmith's Hand Bellows","story":"The charcoal fire in the blacksmith's shop has grown weak. You must turn the handle and blow air in.","goal":"Use the handle's rotation to send air to the furnace and make the fire blaze up.","hint":"The air bag must open and squeeze shut to push the air out. What should you change the turning motion into?","explain":"The crank and connecting rod change the handle's rotation into back-and-forth motion that moves forward and back. The bellows sucks in air through a valve when it opens and pushes it out hard through the narrow nozzle when it is squeezed. When a lot of oxygen gets into the fire, the charcoal burns hotter."},
+    "47": {"title":"Waterwheel Sawmill","story":"We built a sawmill by the river. You want to try cutting logs with the power of the flowing river.","goal":"Use the river's flow to move the saw blade back and forth and cut the log.","hint":"You must first change the flowing water into rotation. Sawing is a motion that goes out and comes back.","explain":"The waterwheel receives the water's weight and flow and makes a slow but strong rotation. When the crank on the wheel's shaft pushes and pulls the connecting rod, the rotation changes into back-and-forth motion, and the saw blade cuts the log. Old water-powered sawmills used exactly this principle."},
+    "48": {"title":"Waterwheel Grain Pounder","story":"You want the river to work the pounder instead of a person.","goal":"Use the river's force to lift the pounder's pestle slowly and then drop it with a thud.","hint":"After you turn the shaft with water, what shape of wheel on that shaft would make it \"lift slowly and drop with a thud\"?","explain":"The waterwheel changes the water's flow into a strong rotation. The drop cam on that shaft slowly pushes the pounder's pestle up, lets it go at the step, and the pestle falls with gravity and pounds the grain. The potential energy built up while lifting is what gets used when it strikes down."},
+    "49": {"title":"Slow-Opening Automatic Door","story":"You want to attach a motor and make the school gate an automatic door. If it opens too fast, people could get hurt.","goal":"Open the school gate by pushing it to the right at the right speed. (The spur gear at the very front is already placed.)","hint":"Meshed gears reverse the direction. Count how many times the direction changes, then lower the speed and change the motion into straight-line motion.","explain":"The motor's rotation changes direction once at the spur gear and once again at the reduction gear, so it is back to the original direction and 4 times slower. Finally, the pinion pushes the rack, a bar with teeth, and changes the rotation into straight-line motion. The planetary gear does not change direction, so here the door would move the opposite way."},
+    "50": {"title":"Car Jack That Won't Come Down","story":"To change a tire, you must lift the car. It is very dangerous if the car sinks when you let go.","goal":"Turn the handle to lift the car, and make sure it does not come down even when you let go.","hint":"You need a device that turns one way but locks and cannot turn the other way. And the car must go straight up.","explain":"The ratchet's pawl hops over the teeth in one direction but catches in the other direction, so it does not turn backward even when you let go. The planetary gear in the middle makes a rotation in the same direction that is 4 times slower and 4 times stronger. Finally, the rack and pinion changes this rotation into straight-line motion and pushes the car up."},
+    "51": {"title":"Far-Away Conveyor","story":"The motor is at the far side of the warehouse, and the conveyor is far away. You must send the box slowly so it does not fly away.","goal":"Send power far away and make the conveyor move slowly, strongly, and to the right. (The flat gear at the end is already in place.)","hint":"You need a part that carries power to a far place and a part that makes it slow. Don't forget that the flat gear at the end flips the direction once.","explain":"An open belt sends rotation to a shaft far away with the same direction and the same speed. The reduction gear makes the rotation 4 times slower and 4 times stronger while flipping the direction, and the last flat gear flips it again, so the box goes to the right. If you use a crossed belt, the number of flips goes up by one, so it moves the opposite way."},
+    "52": {"title":"Breezy Windmill Mill","story":"A big windmill is turning slowly but powerfully. The millstone lies flat on the floor, so it must be turned by a vertical shaft.","goal":"Bend the windmill's shaft to vertical, make it faster, and turn the millstone.","hint":"You need two things: standing up the lying shaft and raising the speed.","explain":"The bevel gear bends the rotation of the windmill's horizontal shaft 90° into the millstone's vertical shaft. The speed-up gear has a big gear turn a small gear, making it 4 times faster. The force becomes 1/4, but the big windmill has enough force, so the millstone turns. Real windmill mills also use right-angle gears and speed-up gears together like this."},
+    "53": {"title":"Windmill Water Pump","story":"You must pump up water from low ground. Try to make the pump work on its own while the wind blows.","goal":"Use the windmill's rotation to move the pump and lift water up to the tank.","hint":"The piston must go back and forth to push out the water. But the windmill only spins around and around.","explain":"The crank and connecting rod change the windmill's rotation into back-and-forth motion, and the piston pump pushes out water with that back-and-forth motion. The check valve placed in advance opens only when the water moves forward, so it blocks the water from flowing backward when the piston comes back. A centrifugal pump cannot push out water with this windmill's slow rotation."},
+    "54": {"title":"Safe Steam Whistle","story":"Let's make a steam whistle that announces lunchtime. If the pressure gets too high, the boiler can burst.","goal":"Use fire to make steam and blow the whistle, but let the steam escape if the pressure gets too high.","hint":"First you must make steam with heat. Then look for a device that opens by itself when the pressure is too much.","explain":"The boiler boils water with the heat of the fire to make steam. Trapped steam keeps raising its pressure, so the safety valve opens by itself when the pressure passes the set pressure and lets out the extra steam. Thanks to this device, the boiler can blow the whistle without exploding."},
+    "55": {"title":"Blacksmith Steam Hammer","story":"The steam tank is full of steam. Try to make the hammer keep pounding down with this force.","goal":"Use the force of the steam to make the hammer keep going up and down.","hint":"For the piston to be pushed once and not stop, which side should the steam go into? The order matters too.","explain":"The slide valve moves left and right, opening the steam paths in turn to send steam into each side of the piston. So the piston in the cylinder keeps moving back and forth without stopping after being pushed once. That back-and-forth motion lifts the hammer up and strikes it down."},
+    "56": {"title":"Big Scissors for Sheet Metal","story":"A thick sheet of metal will not cut with a reduction gear alone.","goal":"Make back-and-forth motion and add more force to cut the thick sheet metal. (The reduction gear is already in place.)","hint":"The scissors must move back and forth. Think of a rod device that makes the force of a moving rod several times bigger.","explain":"The reduction gear makes the motor's rotation 4 times slower and 4 times stronger, and the crank and connecting rod change it into back-and-forth motion. The lever moves the near side by pushing the far side from the fulcrum, so the moving distance becomes 1/3, but the force becomes 3 times. The force becomes 12 times in total, so the sheet metal is cut."},
+    "57": {"title":"Handle Screw Press","story":"You must stamp a star pattern on the metal plate using only the force of your hand. You need a very, very big force.","goal":"Make the force of your hand 48 times or more and press the metal plate down hard.","hint":"First pick the rotation→straight-line part that raises force the most, then raise that force one more time.","explain":"The screw moves forward only one thread step in one turn, so the movement becomes 1/16, but the force becomes 16 times. The lever after it raises the force 3 times again, so the total becomes 48 times. As the force gets bigger, the distance the pressing part moves gets very small. This is the principle of work."},
+    "58": {"title":"One-Step-at-a-Time Worktable","story":"This is a worktable for painting toys. It must stop while painting, then turn to the next slot when the painting is done.","goal":"Make the worktable turn slowly, stopping and starting again and again. (The bevel gear that stands the shaft up is already in place.)","hint":"You need a part that lowers the speed and a part that changes continuous rotation into \"one step at a time\".","explain":"The reduction gear makes the motor's fast rotation 4 times slower. The intermittent gear with only one tooth turns the wheel beside it exactly one step per turn, and the wheel beside it stays still the rest of the time. Finally, the bevel gear bends the shaft to vertical and turns the worktable."},
+    "59": {"title":"Two-Pulley Crane","story":"You want to lift the box up by pulling the rope down. But the box is too heavy to lift with your strength alone.","goal":"Change the pulling direction and make the force 2 times to lift the box up.","hint":"One pulley handles direction, and the other handles force. Two of the same kind cannot do both.","explain":"The fixed pulley keeps the size of the force the same and changes only the pulling direction to the opposite. With the movable pulley, two strands of rope hold the load together, so the force becomes 2 times, but the load rises only half the length you pull. If you use both together, you can pull down and lift the load with half the force."},
+    "60": {"title":"On-and-Off Conveyor","story":"You want to stop the conveyor for a short time while loading a box. The motor will stay on the whole time.","goal":"Make a conveyor that can stop at any time and moves slowly to the right. (The flat gear at the end is already in place.)","hint":"You need a part that connects and cuts the power and a part that lowers the speed. Also figure out the direction flip by the flat gear at the end.","explain":"When the two discs of a friction clutch are pressed together, they spin together; when they are apart, they spin freely. So you can stop the machine without turning off the motor. The reduction gear makes rotation 4 times slower and 4 times stronger and flips the direction, and the last flat gear flips it again, so the box goes to the right."},
+    "61": {"title":"Steam Locomotive Wheels","story":"Steam is already hissing out of the boiler. But the locomotive wheels are not moving at all.","goal":"Use the power of steam to roll the locomotive wheels smoothly, without jerking.","hint":"Think of it in three steps: sending steam alternately → pushing and pulling → spinning around and around.","explain":"A slide valve sends the boiler's steam alternately to both sides of the cylinder. Then the piston keeps moving back and forth. Finally, the crank turns this back-and-forth motion into rotation, and the inertia of the heavy flywheel carries the wheels past the dead point where the force becomes 0, so they roll smoothly."},
+    "62": {"title":"Rooftop Water Tank Pump","story":"The water tank on the school roof is empty. The motor is fast but weak, so it cannot push the water up by itself.","goal":"Use the fast motor to move the pump slowly and strongly, and fill the water tank.","hint":"This pump pushes the water with back-and-forth motion. First change the motor's rotation to the right strength, then change it to back-and-forth motion.","explain":"The reduction gear makes the motor's rotation 4 times slower and 4 times stronger, and the crank and connecting rod change that rotation into back-and-forth motion. The piston pump pushes the water up as it moves back and forth. The check valve at the end lets the water go only one way, so even when the piston pulls back, the lifted water does not flow back."},
+    "63": {"title":"Waterwheel Lathe","story":"There is a woodworking shop a little way from the stream. You want to carve wooden bowls with the power of water, but the waterwheel is very slow, though strong.","goal":"Use the river's power to turn the faraway lathe 4 times faster, counterclockwise.","hint":"First change the flow of water into rotation. Then count how many times the direction flips.","explain":"The waterwheel changes the river's flow into a slow but strong rotation. When a big gear turns a small gear, the speed becomes 4 times faster, and the force drops to 1/4. At this point, the rotation direction flips once. The open belt carries the rotation all the way to the faraway lathe without changing the direction or the speed."},
+    "64": {"title":"Elevator That Won't Fall","story":"A person got into the elevator. If the motor stops in a power cut, the elevator must never fall down!","goal":"Lift the elevator with the person inside slowly, and make it stay in place even when the motor stops.","hint":"There is a gear that will not budge even when the load tries to turn the shaft backward. Also compare the direction you pull the rope with the direction the elevator moves.","explain":"The worm wheel makes the motor's rotation 16 times slower and 16 times stronger. On top of that, this kind of worm wheel locks by itself, because the load's weight cannot turn the worm backward. When the drum winds up and pulls the rope, the fixed pulley flips the pulling direction, so the elevator goes up. Real elevators also have a separate brake for safety."},
+    "65": {"title":"Lifting a Very Heavy Stone","story":"To build a stone tower, you must lift a heavy stone that takes 16 times your strength. All you have is a single hand crank.","goal":"Make your hand force 16 times stronger and lift the heavy load up.","hint":"If you cannot make 16 times in one step, try making 4 times twice. There is one part that boosts the rotation and a separate part that boosts the force of the rope.","explain":"The reduction gear makes your hand force 4 times stronger, and the drum uses that rotation to wind up and pull the rope. In the block and tackle, several strands of rope share the load's weight, so the force becomes 4 times stronger again. In exchange for getting a force of 4 × 4 = 16 times, your hand must move 16 times farther than the load."},
+    "66": {"title":"Metal-Cutting Shaper","story":"The shaper's blade cuts metal only when it moves forward. On the way back it does nothing, so that time is wasted.","goal":"Make the blade cut slowly and strongly, and return quickly on the way back.","hint":"There are many parts that make back-and-forth motion. Find one that takes a different time going out and coming back.","explain":"First, the reduction gear makes the motor's rotation 4 times slower and 4 times stronger. In a quick-return crank, the crank turns through a bigger angle on the way forward and through only a smaller angle on the way back. The crank spins at a steady speed, but the blade moves slowly while cutting and quickly while returning, so the time spent not working shrinks."},
+    "67": {"title":"Foot-Powered Drill","story":"This is a workshop from the days without electricity. You want to hold the wood firmly with both hands and turn the drill with your foot to drill a hole.","goal":"Use the pedal's force to turn the upright drill 4 times faster, clockwise.","hint":"Try giving each job to a different part: turning back-and-forth motion into rotation, standing the shaft upright, and making it faster.","explain":"The crank and flywheel change the pedal's back-and-forth motion into smooth, unbroken rotation, and the crossed belt flips the direction and passes it on. The bevel gear bends the lying shaft by 90° and stands it upright like the drill. Finally, in the speed-up gear, a big gear turns a small gear, so it becomes 4 times faster and the direction flips again, and the drill drills its hole clockwise."},
+    "68": {"title":"Pumping Water with a Windmill","story":"On land lower than the sea, people pump water up with windmills. You must send the power of the blades spinning up high down to the ground.","goal":"Change the windmill's rotation into a slow, strong rotation, and lift the water all the way to the high water tank.","hint":"Bend the lying blade shaft into a vertical shaft and send the power down to the ground. Think of a way to keep the water from flowing back even without a valve.","explain":"The bevel gear bends the rotation of the blade shaft lying up high into a vertical shaft and sends it down. The reduction gear makes the rotation 4 times slower and 4 times stronger. The Archimedes screw spins inside a slanted tube and lifts the water pooled between the screw's grooves up one step at a time. That is why it can lift water even when it turns slowly."},
+    "69": {"title":"Lathe That Turns Backward","story":"The lathe's blade is mounted backward, so the wood has to spin the other way to get cut. The wood is also hard, so it will burn if it spins too fast.","goal":"Turn the lathe at half the motor's speed, counterclockwise.","hint":"How should the wheel sizes be different to make it half as fast? What happens if you run the belt in a figure 8?","explain":"On a stepped pulley, when a small wheel turns a wheel 2 times bigger, the speed becomes half and the force becomes 2 times. If you put the belt on straight, the two wheels turn the same way. If you cross it in a figure 8, they turn in opposite ways. So the motor turns clockwise, but the lathe turns counterclockwise."},
+    "70": {"title":"Loom That Spreads Thread Evenly","story":"If the loom's thread guide speeds up and slows down, the cloth comes out bumpy. This guide is heavy, so it also takes a lot of force.","goal":"Move the heavy thread guide back and forth slowly, at the same speed from start to finish.","hint":"The back-and-forth speed can be set by the shape of a part's edge. Boost the force once during rotation, and once more during back-and-forth motion.","explain":"The reduction gear makes the rotation 4 times slower and stronger. The heart cam is shaped so that its distance from the center to the edge grows and shrinks evenly as it turns, and it moves the rod back and forth at a steady speed. Finally, the lever cuts the moving distance to 1/3 but makes the force 3 times stronger, and it moves the heavy guide."},
+    "71": {"title":"Steam Punch","story":"The steam tank is full of strong steam. But the piston's force alone cannot punch a hole in the thick steel plate.","goal":"Make the steam force 3 times stronger and keep punching holes in the steel plate.","hint":"If steam goes into only one side, the piston moves once and stops. When you make the force bigger, think about where the fulcrum sits.","explain":"A slide valve sends steam into both sides of the cylinder in turn, so the piston moves back and forth without stopping. When that back-and-forth motion moves the long arm of the lever, the short arm moves only 1/3 as far, but the force becomes 3 times bigger. The punch uses this strong force to pierce the steel plate."},
+    "72": {"title":"Hydraulic Jack That Lifts a Car","story":"A hole has formed in the car's tire. To lift the car, we need a force 60 times as big as the force I pull with!","goal":"Make the pulling force of your hand 60 times bigger and lift the car up.","hint":"60 is 3 × 20. If you connect a narrow tank and a wide tank with liquid, what happens to the force?","explain":"The lever makes the hand's force 3 times bigger and pushes down the small piston of the hydraulic press. The trapped liquid sends the pressure equally to every place (Pascal's principle), so the big piston, with 20 times the area, receives 20 times the force. So in all it becomes 3 × 20 = 60 times the force. In return, the car rises only 1/60 of the distance your hand moves."},
+    "73": {"title":"Machine Saw That Can Stop Right Away","story":"Turning the motor off and on every time we change a log is a bother. We must be able to stop only the saw while the motor stays on.","goal":"Move the saw back and forth, slowly and strongly, and make it possible to stop only the saw when needed.","hint":"When the two discs are pressed together, the force connects; when they are apart, it cuts off. The other two parts must change the force and the kind of motion.","explain":"The clutch presses the two discs together tightly and sends rotation through friction. When they are pulled apart, it cuts the rotation. So you can stop only the saw without turning off the motor. Then the reduction gear makes the rotation 4 times slower and stronger, and the crank and connecting rod change that rotation into the back-and-forth motion of the saw blade."},
+    "74": {"title":"Waterwheel Bellows","story":"My arms hurt from blowing air into the forge all day long. A river flows beside the smithy.","goal":"Use the force of the river water to blow air into the forge and make the fire blaze.","hint":"The folded bellows must be squeezed and opened to push air out. To change the water's flow into that kind of motion, you need two steps.","explain":"The waterwheel changes the river's flow into slow, strong rotation. The crank and connecting rod change that rotation into a back-and-forth motion of pushing and pulling. When the bellows opens, air comes in. When it is squeezed, air goes out to the forge and sends lots of oxygen, so the fire burns strongly."},
+    "75": {"title":"Work Table That Turns One Step at a Time","story":"When the round work table turns and then stops for a moment, we paint the dolls during that time. If it only keeps turning, we cannot paint.","goal":"Make the vertical-axis work table turn clockwise, very slowly, repeating stop-and-go rotation.","hint":"What happens when a gear with almost no teeth turns another gear? Also look at which way the shaft of the work table stands.","explain":"The reduction gear makes the motor's rotation 4 times slower. The intermittent gear has only one tooth, so the other gear turns one step only when that tooth passes, and stays still the rest of the time. When the bevel gear bends this motion to the vertical shaft, the work table repeats turning one step and stopping. It meshed twice, so the direction changed twice. That means it turns clockwise, the same as at the start."},
+    "76": {"title":"Hand-Cranked Fountain","story":"We are making a hand-cranked fountain for the school festival. But this pump sprays water only when it turns very fast.","goal":"Make the rotation of the hand crank fast enough to spray the fountain up.","hint":"With your hand, the speed is only 1, but the pump needs 8 or more. What can you do if one step is not enough?","explain":"When a big gear turns a small gear, it becomes 4 times faster. Connect this once more and it becomes 4 × 4 = 16 times faster. A centrifugal pump is a pump whose blade wheel spins fast and pushes the water outward, so speed is important. As it gets faster, the turning force weakens to 1/16. So with your hand you can make only a small fountain."},
+    "77": {"title":"Spinning Wheel Turned by a Weight","story":"We are making a spinning wheel for the festival. Instead of electricity, we want to turn it with the force of a heavy weight going down. But it will be no fun if it jerks, right?","goal":"While the weight goes down slowly, turn the spinning wheel 4 times faster, evenly, and clockwise.","hint":"First, change the straight-down motion into rotation. Once a heavy wheel starts to turn, it does not easily slow down or speed up.","explain":"As the weight goes down, it pulls the rack, a bar with teeth. The pinion meshed with it turns, so the straight-line motion changes into rotation. The speed-up gear makes that rotation 4 times faster and flips the direction to clockwise. The heavy flywheel has big inertia, so it stops the speed from changing suddenly, and the spinning wheel turns evenly."},
+    "78": {"title":"Electric Screw Press","story":"To stamp a star pattern clearly on the steel plate, we need 64 times the motor's force. It is okay if it is not fast.","goal":"Make the motor's force 64 times bigger and press the pattern firmly into the plate.","hint":"64 is 4 × 16. Look for a part that moves forward only a tiny bit in one turn.","explain":"The crossed belt flips the direction, and the reduction gear makes the rotation 4 times slower and stronger, putting the direction right again. The screw moves forward only one thread per turn. It is like pushing little by little along a long slope wrapped around, so the force becomes 16 times bigger. In all, it is 4 × 16 = 64 times the force. In real life, friction makes it a little weaker than this."},
+    "79": {"title":"Safe Steam Hammer","story":"This is a smithy that pounds iron with a steam hammer. If the fire is made too strong, the pressure in the boiler can rise high enough to be dangerous.","goal":"Keep the hammer moving with steam made by the fire, and let the steam escape when the pressure gets too high.","hint":"You need all of these: change heat into steam, guard against dangerous pressure, and send steam to both sides of the piston in turn.","explain":"The boiler boils water with the heat of the fire to make steam. The safety valve is normally pressed shut by the weight's push. When the pressure rises above the set value, it is pushed open and lets steam out. The slide valve sends steam into both sides of the cylinder in turn, and the piston moves back and forth, lifting the hammer and striking it down."},
+    "80": {"title":"Watering the Rice Field with a Chain Pump","story":"In the drought, we must pump up water to send to the rice field. If the chain turns too fast, all the water splashes away.","goal":"Change the fast motor to slow and strong, and pump the water up to the water tank.","hint":"The way that lifts water one scoop at a time must not be rushed. Try making the motor's speed 1/4.","explain":"The reduction gear makes the motor's rotation 4 times slower and 4 times stronger. In a chain pump, plates hung in a row on the chain pass through the pipe and push the water up one step at a time. Because the plates keep coming up one after another, the water in the pipe cannot easily flow back. So even when it turns slowly, the water keeps coming up steadily."},
+    "81": {"title":"Completing the Steam Engine","story":"The museum's steam locomotive is standing there empty inside. The fire is already blazing!","goal":"Use the fire's heat to turn the locomotive's wheels evenly, without jerking.","hint":"It must change in the order heat → steam → back-and-forth → rotation. For the piston to come back, steam must push it from both sides in turns.","explain":"The boiler uses the fire's heat to boil water and make steam. When the slide valve sends steam to both sides of the piston in turns, the piston in the cylinder keeps moving back and forth without rest. The crank changes this back-and-forth into rotation, and the heavy flywheel's inertia carries it over the dead point where the force becomes 0, so the wheels turn evenly."},
+    "82": {"title":"Winding Up the Mine Elevator","story":"Miners finished work in the deep mine and got on the elevator. The piston moves back and forth, but the rope must keep winding.","goal":"Increase the steam piston's force to pull the heavy elevator up.","hint":"First change the back-and-forth into rotation, make it slow but strong rotation, then wind the rope. Don't forget that the direction flips once at the last pulley.","explain":"The crank and flywheel change the piston's back-and-forth into even rotation. The reduction gear makes the rotation 4 times slower, but makes the force 4 times stronger and flips the direction. The drum uses that force to wind the rope, and the fixed pulley changes the pull direction so the elevator goes up. Old mines lifted people and coal with steam winders like this."},
+    "83": {"title":"The Wood Lathe in the Steam Factory","story":"100 years ago, factories had no motors. One big steam engine turned a faraway lathe to carve wooden bowls.","goal":"Send the steam's power to the faraway lathe, and turn the lathe fast in the direction of the green arrow.","hint":"Change steam into back-and-forth, then back-and-forth into rotation, and send it far away. The direction flips once at the last gear, so before that the direction must stay the same.","explain":"The slide valve sends steam in turns to move the piston back and forth, and the crank and flywheel change that into even rotation. An open belt turns the faraway shaft in the same direction. The last speed-up gear makes the rotation 4 times faster and flips the direction, so the lathe carves the wood. If you cross the belt in a figure 8, the direction flips one more time and the lathe turns the other way."},
+    "84": {"title":"Pumping Water Up with Steam","story":"Water is rising at the bottom of the coal mine! The steam engine was first made to pump out water like this.","goal":"Use the steam's force to pump water up to the top water tank, and keep the lifted water from coming back down.","hint":"You can push the water without changing the piston's back-and-forth into rotation. Each valve has a different job, so read the descriptions carefully.","explain":"The slide valve sends steam to both sides in turns to move the cylinder's piston back and forth. That rod directly pushes and pulls the pump's piston to send water out. The check valve opens only when the water moves forward and closes when it tries to come back, so the lifted water does not come down. Using the back-and-forth just as back-and-forth like this saves parts."},
+    "85": {"title":"The Waterwheel's Strong Bellows","story":"To melt iron, you must blow air very strongly into the forge. Next to the smithy, river water flows slowly.","goal":"Use the river water's force to make the bellows work 4 times faster and heat the forge up hot.","hint":"The wheel turned by the river has strong force but is slow. Can you trade the extra force for speed?","explain":"The waterwheel changes the river's flow into slow but strong rotation. The speed-up gear cuts the force to 1/4 but makes the rotation 4 times faster. The crank and connecting rod change this rotation into back-and-forth, folding and opening the bellows, so air comes out often and strong. A centrifugal blower also makes wind, but at this speed it makes almost no wind."},
+    "86": {"title":"Drawing Deep Well Water with a Windmill","story":"The well at the ranch is very deep, so pushing water up takes a big force. The windmill is turning at the top of the tower.","goal":"Send the windmill's rotation down below the tower and raise the force to 8, to push deep well water up into the water tank.","hint":"Stand the lying shaft upright and send it down the tower, make it slow but strong, then try pushing the water with back-and-forth motion.","explain":"The windmill's shaft is lying down, so you must bend it 90° with bevel gears to turn the vertical shaft that runs down the tower. The reduction gear makes the rotation 4 times slower and the force 4 times stronger. The crank and connecting rod change the rotation into back-and-forth to move the piston pump, and the check valve stops the water from coming back. The bevel gears and the reduction gear give the same result even if you swap the order."},
+    "87": {"title":"The Far Drill Turned by a Foot Pedal","story":"The electricity is out at the carpentry shop. The foot pedal is by the window, and the drill is on the workbench at the back of the room.","goal":"Send the foot pedal's force far away, and turn the upright drill 4 times faster, clockwise when seen from above.","hint":"First comes turning the back-and-forth into rotation. Then you need one each of speeding up, sending it far, and bending the shaft. Also count how many times the direction changes.","explain":"The crank and flywheel change the foot pedal's back-and-forth into rotation. The speed-up gear makes it 4 times faster and flips the direction, and a pair of spur gears sets the direction back again. An open belt carries the rotation far without changing the direction, and the bevel gear bends the shaft upright to turn the drill. As it gets faster, the force gets weaker, so it is just right for drilling thin holes."},
+    "88": {"title":"An Automatic Pounder You Can Stop","story":"The motor at the rice cake mill runs all day long. You want to stop the pounder for a moment only when flipping the rice cake.","goal":"Lift the pounder slowly and then drop it suddenly, and make it able to stop without turning off the motor.","hint":"There are three things to do. Join and cut, make it slow and strong, and lift it up then suddenly let go.","explain":"The friction clutch joins and separates two disks, so the machine can stop even while the motor runs. The reduction gear makes the rotation 4 times slower and the force 4 times stronger. The drop cam has a shape that rises little by little and then suddenly gets low, so it lifts the pounder slowly and drops it in an instant. The cam's shape is the shape of the motion."},
+    "89": {"title":"Punching Holes in Thick Steel Plate","story":"You must punch holes in the thick steel plate for building a ship. The motor's force is only 1, but the force needed is over 100!","goal":"Raise the motor's force to over 100 times, and move the punch up and down over and over.","hint":"If you connect several parts that raise force, their times-numbers multiply together. Which times what must you multiply to get over 100?","explain":"The reduction gear raises the force 4 times, and the crank and connecting rod change the rotation into back-and-forth. The lever adds 3 times and the toggle joint adds 10 times, making 4 × 3 × 10 = 120 times the force. The toggle joint makes a very large force just before the two bent arms straighten out. Instead, the moving distance and speed shrink by the same amount, so the amount of work does not grow."},
+    "90": {"title":"Hand-Cranked Crane","story":"This is a site building a stone bridge. You must lift a huge stone by yourself, and sometimes let go and rest for a moment.","goal":"Raise the hand crank's force to over 30 times to lift the stone up, and keep it from coming down even when you let go.","hint":"Start with a gear that does not spin backward even when you let go, and wind the rope. Then think of the wheel that changes the pull direction and the wheel that makes the force 2 times.","explain":"The worm and worm wheel makes the rotation 16 times slower and the force 16 times stronger, and the load's weight cannot spin it backward. The drum winds and pulls the rope, and the fixed pulley changes the pull direction. The movable pulley lets two strands of rope share the load, raising the force another 2 times. In all it is 16 × 2 = 32 times the force, but you must turn the handle that many more times."},
+    "91": {"title":"Safe Steamship Departure","story":"Long ago, boilers exploded a lot. The captain says he will not sail the ship without a safety device.","goal":"Keep it safe even when the steam pressure gets too high. Use the power of fire to turn the ship's paddle wheel.","hint":"You need two valves on the steam path, each with a different job. One stops accidents, and one makes the piston move back and forth.","explain":"The boiler uses the heat of the fire to make steam. When the pressure gets too high, the safety valve opens by itself and lets out the extra steam. This stops an explosion. When the slide valve sends steam to each side of the piston in turn, the rod of the cylinder moves back and forth. The crank and flywheel change this into smooth rotation and spin the paddle wheel. When the wheel pushes the water backward, the ship moves forward by that push-back."},
+    "92": {"title":"Loom with Steady Speed","story":"Every time the steam pressure went up and down, the loom sped up and slowed down. The cloth came out bumpy.","goal":"Send the rotation of the steam engine to the far loom, slowly and always at a steady speed.","hint":"It would be good to have a device that cuts the steam by itself when it gets too fast. And you need one part to send it far and one part to slow it down.","explain":"In the centrifugal governor, when the rotation speeds up, the two balls spread apart and narrow the steam valve. When it slows down, they open it again. This keeps the speed steady. The open belt sends that rotation to the far loom, and the reduction gear makes it 4 times slower and 4 times stronger. Finally, the heart cam changes the rotation into back-and-forth motion at a steady speed and guides the thread evenly. This way of checking the result and adjusting by itself is called feedback."},
+    "93": {"title":"Evenly Turning Watermill","story":"To make fine flour, the millstone must turn fast and evenly. But the waterwheel is slow, and the current keeps changing.","goal":"Use the power of the river to turn the vertical-shaft millstone 4 times faster, evenly without jerking.","hint":"After you change the flow into rotation, three jobs are left. Stand the shaft up, make it faster, and make it even.","explain":"The waterwheel changes the river water into slow, strong rotation. The bevel gear bends the horizontal shaft to vertical, and the speed-up gear makes the rotation 4 times faster. But the force drops to 1/4. The heavy flywheel has big inertia. Once it spins, it wants to keep spinning. So even when the current gets strong and weak, the millstone turns evenly. The three parts after the rotation comes in give the same result even if you change their order."},
+    "94": {"title":"Hard Metal Shaper","story":"The shaper that used to cut soft metal must now cut very hard metal. If you do not lower the speed more, the blade will break.","goal":"Change the motor to 8 times slower and 8 times stronger to cut slowly, and make the return stroke fast.","hint":"4 times is not enough. Multiply by 2 more, and you get 8 times. At the end, you need back-and-forth motion with different speeds going out and coming back.","explain":"The stepped pulley runs the belt from the small wheel to the big wheel, making it 2 times slower and 2 times stronger. The reduction gear multiplies this by 4, for 8 times in all. The quick-return crank moves slowly when the blade cuts forward, and fast when it returns without cutting anything. This saves time. If you move the belt to a different step, you can change the speed to match the material."},
+    "95": {"title":"Hand-Cranked Fire Pump","story":"You must fill the water tank fast to put out the fire, but there is no electricity! It is hard to turn the handle even 1 turn per second.","goal":"Change the hand crank into a very fast rotation to fill the water tank quickly, and keep the water from flowing back.","hint":"4 times is not enough. If you do the same thing one more time, how many times will it be? You must also stop the water from coming back after it is lifted.","explain":"Connect two speed-up gears and it becomes 4 × 4 = 16 times faster. The direction flips twice, so it is the same as at the start. The centrifugal pump pushes water outward when the blade wheel spins fast. If you turn it slowly, no water comes out. The check valve stops the lifted water from going back into the pump when your hand stops. Also remember: when the speed becomes 16 times, the force drops to 1/16."},
+    "96": {"title":"Weight-Driven Rotating Stage","story":"You are making a merry-go-round toy that turns without electricity. You can only use the force of a heavy weight slowly going down.","goal":"Use the force of the falling weight to turn the vertical-shaft stage clockwise, 4 times faster and evenly.","hint":"The weight moves in only one direction. It does not go back and forth. Change the straight line into rotation, then make it faster, make it even, and stand the shaft up.","explain":"When the weight pulls the rope, the rack moves straight and turns the pinion. The straight-line motion becomes rotation. The speed-up gear makes the rotation 4 times faster and flips the direction. The flywheel makes the rotation even with its heavy inertia, and the bevel gear bends the horizontal shaft to vertical to spin the stage. The potential energy of the weight that was up high becomes the motion energy of the stage."},
+    "97": {"title":"Large Steam Hammer","story":"This huge hammer will shape train wheels by striking them. It is so heavy that the piston's force alone cannot move it at all.","goal":"Make the force of the steam piston 3 times bigger to keep the large hammer moving up and down.","hint":"A rope can only pull. It cannot push. Try growing the force of the back-and-forth rod with a part that has a fulcrum.","explain":"When the slide valve sends the steam made by the boiler to each side in turn, the piston of the cylinder moves back and forth with force 4. With the lever, when you push the side far from the fulcrum, the near side moves with a force 3 times stronger. So the force becomes 4 × 3 = 12. But the moving distance shrinks to 1/3. A block and tackle also grows force, but it is a device that pulls with a rope. So you cannot use it for back-and-forth push-and-pull motion."},
+    "98": {"title":"Windmill Chain Pump","story":"Water has pooled in a village lower than the sea. Even when the wind weakens, the pumped-up water must not flow back.","goal":"Change the windmill's rotation to slow and strong to lift lots of water up to the tank, and keep the water from flowing back.","hint":"Each way of lifting water needs a different kind of motion. Choose one that works even when it turns slowly, and block the way back.","explain":"The bevel gear stands up the windmill's horizontal shaft and sends the rotation down below the tower. The reduction gear makes it 4 times slower and 4 times stronger, so it can beat the weight of lots of water. In the chain pump, plates on the chain trap the water in the pipe and lift it up. So the water rises even when it turns slowly. The check valve blocks the water from flowing backward one more time when the wind stops."},
+    "99": {"title":"Safe Freight Elevator","story":"The motor keeps turning on the other side of the building. The elevator must stop at each floor. After it stops, it must never fall.","goal":"Lift the elevator with the far motor. Stop it when you want, and keep it from falling from where it stopped.","hint":"You need one of each: sending far, connect and cut, making it strong while it does not turn backward, and winding the rope. Also check which way the rope winds.","explain":"The open belt sends the rotation of the far motor in the same direction. When you release the friction clutch, the elevator stops even though the motor keeps turning. The worm and worm wheel make the rotation 16 times slower and 16 times stronger. The elevator's weight cannot turn it backward, so it does not fall even when you release the clutch. That is why a real elevator must put the clutch before the worm wheel to be safe. Finally, the drum winds the rope and pulls the elevator up."},
+    "100": {"title":"Steam Factory Complete","story":"Finally, the last task! Move the whole factory with one fire and load the boxes onto the cart.","goal":"Use the power of steam to move the conveyor slowly, strongly, and to the right.","hint":"The order is steam → back-and-forth → rotation → slow and strong rotation. Also look closely: the last belt is crossed in a figure 8.","explain":"The boiler makes steam from heat, and the safety valve keeps the pressure safe. When the slide valve sends the steam to each side in turn, the piston moves back and forth, and the crank and flywheel change it into smooth rotation. The reduction gear makes it 4 times slower and 4 times stronger and flips the direction, and the crossed belt flips the direction back, so the conveyor moves to the right. The heat energy has passed through many parts and become the work of carrying boxes. Congratulations, master of the machine workshop!"}
+  };
+  d.parts = {
+    "spur_pair": {"name":"2 spur gears","desc":"Two identical gears mesh and turn. The speed stays the same, and the direction reverses."},
+    "idler_train": {"name":"Idler gear","desc":"Three gears mesh in a row. The direction changes twice, so it turns the same way as at the start."},
+    "gear_reduce": {"name":"Reduction gear","desc":"A small gear turns a big gear. It becomes 4 times slower, but the force becomes 4 times stronger, and the direction reverses."},
+    "gear_increase": {"name":"Speed-up gear","desc":"A big gear turns a small gear. It becomes 4 times faster, but the force becomes 4 times weaker, and the direction reverses."},
+    "internal_gear": {"name":"Internal gear","desc":"A small gear meshes with the teeth inside a big ring. They turn in the same direction, 2 times slower and 2 times stronger."},
+    "planetary": {"name":"Planetary gear","desc":"Turn the sun gear in the middle, and three planet gears go around it, pulling the arm along. It becomes 4 times slower and 4 times stronger. The arm's rotation comes out at the teal wheel."},
+    "bevel": {"name":"Bevel gear","desc":"Two cone-shaped gears mesh at a right angle and bend the turning shaft by 90°. The speed stays the same."},
+    "worm": {"name":"Worm and worm wheel","desc":"When the screw-shaped worm turns one full turn, the worm wheel moves by just one tooth. It becomes 16 times slower and 16 times stronger, the shaft bends by 90°, and it will not turn backwards."},
+    "rack_pinion": {"name":"Rack and pinion","desc":"When the round gear (pinion) turns, the straight toothed bar (rack) is pushed along. It changes rotation into straight-line motion (or the other way)."},
+    "intermittent_gear": {"name":"One-tooth intermittent gear","desc":"Each time the one-tooth wheel makes a full turn, it turns the wheel next to it by just one step. It repeats turning and stopping, and the direction is opposite."},
+    "belt_open": {"name":"Open belt","desc":"A belt loops around two wheels that are far apart. They turn in the same direction at the same speed."},
+    "belt_cross": {"name":"Crossed belt","desc":"The belt is twisted like a figure 8. It turns wheels that are far apart in opposite directions."},
+    "step_pulley": {"name":"Stepped pulley","desc":"A stepped pulley is a pulley wheel with steps of different sizes. Put the belt from the small one to the big one: it turns 2 times slower and 2 times stronger, in the same direction."},
+    "chain_drive": {"name":"Chain and sprocket","desc":"The sprocket teeth catch the chain links. It does not slip even with strong force, and it turns wheels far away in the same direction."},
+    "friction_wheel": {"name":"Friction wheel","desc":"Two wheels touch with no teeth and turn by friction. The direction is opposite. If the force is bigger than 2, they slip."},
+    "universal_joint": {"name":"Universal joint","desc":"A cross-shaped joint. It passes rotation right along even when the two shafts are tilted."},
+    "clutch": {"name":"Friction clutch","desc":"Press the two facing discs together and they turn as one. Pull them apart and they just slip. You can turn the machine on and off without turning off the motor."},
+    "flywheel": {"name":"Flywheel","desc":"A big, heavy wheel. Once it spins, it wants to keep spinning, so it makes jerky rotation smooth."},
+    "fixed_pulley": {"name":"Fixed pulley","desc":"A rope runs over a wheel that is fixed in place. The force stays the same, and only the direction of the pull is reversed."},
+    "movable_pulley": {"name":"Movable pulley","desc":"The wheel moves with the load. Two strands of rope share the pull, so the force is 2 times as strong, and the load moves at half the rope's speed."},
+    "block_tackle": {"name":"Block and tackle","desc":"It combines several fixed pulleys and movable pulleys. Four strands of rope pull together, so the force is 4 times as strong! But it is 4 times slower, and the direction is reversed."},
+    "winch_drum": {"name":"Drum and rope","desc":"A round drum spins and winds up the rope. It changes rotation into a straight-line pulling motion."},
+    "crank_slider": {"name":"Crank and connecting rod","desc":"A pin on the spinning disk pushes and pulls the connecting rod. It changes rotation into back-and-forth motion."},
+    "crank_flywheel": {"name":"Crank and flywheel","desc":"A rod moving back and forth pushes the crank and spins the heavy wheel. The wheel's inertia carries it past the dead point, so it keeps turning smoothly."},
+    "cam_snail": {"name":"Drop cam","desc":"It is a snail-shaped cam. It slowly pushes a rod up, then suddenly drops it at the ledge. It changes rotation into back-and-forth motion."},
+    "cam_heart": {"name":"Heart cam","desc":"It is a heart-shaped cam. It makes the rod move back and forth at the same speed from start to end. It changes rotation into back-and-forth motion."},
+    "eccentric": {"name":"Eccentric","desc":"A disk with its shaft slightly off center. When it turns, the rod moves back and forth a very short distance."},
+    "scotch_yoke": {"name":"Scotch yoke","desc":"A turning pin slides inside a vertical slot and pushes the frame. The frame moves smoothly back and forth, without jerking."},
+    "quick_return": {"name":"Quick-return crank","desc":"The crank pin rides along a slot in a swinging arm. It moves slowly going forward and 2 times faster coming back."},
+    "ratchet": {"name":"Ratchet and pawl","desc":"The pawl clicks as it catches on the slanted teeth. It turns only clockwise, so it does not spin backward even when you let go."},
+    "screw_nut": {"name":"Screw and nut","desc":"When the screw turns one full turn, the nut moves forward only one thread space. It is 16 times slower, but 16 times stronger, and it does not come loose even if you let go."},
+    "piston_pump": {"name":"Piston pump","desc":"The piston moves back and forth and pushes water out. When it pushes, the water goes out. But if there is no valve on the outlet side, the water comes back in when you pull."},
+    "check_valve": {"name":"Check valve","desc":"It is a door that opens only when water moves forward. If the water tries to come back, it pushes the door shut and stops it."},
+    "archimedes_screw": {"name":"Archimedes screw","desc":"When you turn the screw inside a slanted tube, the water caught in the screw spaces goes up one space at a time. You can lift water even when you turn it slowly."},
+    "chain_pump": {"name":"Chain pump","desc":"A chain with round plates attached passes through a tube and pulls up the water trapped between the plates. If you keep turning the wheel slowly, the water keeps coming up."},
+    "centrifugal_pump": {"name":"Centrifugal pump","desc":"When the blade wheel spins fast, water (air) gets pushed outward and sprays into the pipe. The speed must be 8 or higher for it to come out with force."},
+    "water_wheel": {"name":"Waterwheel","desc":"When water fills the spaces of the wheel, the weight of the water turns the wheel. It changes flowing water into slow but strong rotation (speed 1, force 6)."},
+    "hydraulic_press": {"name":"Hydraulic press","desc":"When you press the small piston, the water pressure pushes the big piston, which is 20 times wider. It becomes 20 times stronger, but the distance it moves becomes 1/20."},
+    "bellows": {"name":"Bellows","desc":"When you open the folded bag, air comes in. When you press it, air blows out hard through the narrow opening."},
+    "boiler": {"name":"Boiler","desc":"The heat of the fire boils the water in the tank to make steam. Trapped steam pushes hard to get out."},
+    "safety_valve": {"name":"Safety valve","desc":"When the steam pressure gets too high, it pushes up the weight and opens by itself to let out the extra steam. It keeps the boiler from exploding."},
+    "slide_valve": {"name":"Slide valve","desc":"The valve inside the box slides left and right and opens the steam paths in turns. It lets steam into both sides of the piston one after the other, so the piston moves back and forth."},
+    "steam_cylinder": {"name":"Cylinder and piston","desc":"Steam pushes the piston and moves the rod. Steam must come in from both sides in turn so it can keep moving back and forth."},
+    "governor": {"name":"Centrifugal governor","desc":"The faster it spins, the more the balls spread outward and rise. Then the valve gets narrower and things slow down. When they slow down, it opens again. This keeps the speed steady."},
+    "lever": {"name":"Lever","desc":"When you push the end far from the pivot, the end near the pivot moves the opposite way. It moves 3 times less, but the force becomes 3 times stronger."},
+    "bell_crank": {"name":"Bell crank","desc":"A lever bent like an L. It turns a sideways push or pull into an up-and-down motion (or the other way) at 90°."},
+    "toggle_joint": {"name":"Toggle joint","desc":"It pushes as two arms bent like a knee straighten out. The motion becomes 10 times smaller, but the force becomes 10 times stronger."}
+  };
+  d.sources = {
+    "hand_crank": {"name":"Hand crank"},
+    "motor": {"name":"Motor"},
+    "hand_pull": {"name":"Hand pull"},
+    "foot_treadle": {"name":"Foot pedal"},
+    "weight": {"name":"Heavy weight"},
+    "river": {"name":"River water"},
+    "fire": {"name":"Fire"},
+    "steam_supply": {"name":"Steam tank"},
+    "windmill": {"name":"Windmill"}
+  };
+  d.loads = {
+    "fan": {"name":"Vent fan","looks":{"desk":"Desk fan","vent":"Vent fan"}},
+    "bucket_well": {"name":"Well bucket"},
+    "crane_hook": {"name":"Crane","looks":{"piano":"Crane","stone":"Crane"}},
+    "sliding_gate": {"name":"Sliding school gate"},
+    "stamp_hammer": {"name":"Stamping hammer","looks":{"mortar":"Pounder (mortar and pestle)","tteok":"Rice cake pounder","forge":"Steam hammer","wheel":"Steam hammer"}},
+    "saw": {"name":"Log saw","looks":{"board":"Coping saw"}},
+    "drill": {"name":"Drill machine","looks":{"steel":"Drill machine"}},
+    "grindstone": {"name":"Grindstone"},
+    "conveyor": {"name":"Conveyor"},
+    "turntable": {"name":"Turntable","looks":{"carousel":"Rotating stage","pottery":"Display stand","cake":"Cake turntable","choco":"Workbench","paint":"Workbench","dolls":"Workbench","wheel":"Spinning plate"}},
+    "lathe": {"name":"Lathe"},
+    "mill_stone": {"name":"Millstone and pounder"},
+    "shaper": {"name":"Shaper"},
+    "sieve": {"name":"Sieve"},
+    "loom": {"name":"Loom"},
+    "press_plate": {"name":"Compression press","looks":{"can":"Compression press","steel":"Compression press"}},
+    "punch": {"name":"Punch machine","looks":{"leather":"Punch machine"}},
+    "shears": {"name":"Sheet metal shears"},
+    "vise": {"name":"Vise"},
+    "water_tank": {"name":"Water tank","looks":{"roof":"Rooftop water tank"}},
+    "fountain": {"name":"Fountain"},
+    "forge_fire": {"name":"Blacksmith forge"},
+    "whistle": {"name":"Steam whistle"},
+    "bell": {"name":"Bell"},
+    "elevator": {"name":"Elevator","looks":{"mine":"Mine elevator","cargo":"Cargo elevator"}},
+    "jack_car": {"name":"Car jack"},
+    "train_wheel": {"name":"Steam locomotive"},
+    "paddle_boat": {"name":"Paddle boat"}
+  };
+})(window.G507.i18n.data);
 ;
 /* ── js/sound.js ── */
 /* 기계공방 507 — 소리. 소리 파일 없이 Web Audio 로 모두 그때그때 만든다. 2D 게임과 3D 샘플이 같은 파일을 쓴다.
@@ -581,6 +1160,8 @@ window.G507 = window.G507 || {};
   'use strict';
   if (typeof document === 'undefined') return;
   var settings = G507.settings;
+  // 화면 글씨의 언어(js/i18n.js). i18n 이 없는 화면(3D 샘플)에서는 한국어 그대로다.
+  function T(ko) { return G507.i18n ? G507.i18n.t(ko) : ko; }
   var WAVE = ' fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>', teeth = '';
   for (var i = 0; i < 8; i++) teeth += '<rect x="10" y="1" width="4" height="5" rx="1" transform="rotate(' + i * 45 + ' 12 12)"/>';
   var ICON = {
@@ -630,12 +1211,12 @@ window.G507 = window.G507 || {};
   }
   function showNotice(page, canEscape) {
     if (notice) return;
-    notice = modal('g507-notice', '시작하기 전에 꼭 읽어 주세요', !!canEscape, function () { notice = null; });
+    notice = modal('g507-notice', T('시작하기 전에 꼭 읽어 주세요'), !!canEscape, function () { notice = null; });
     var d = notice.el, body = h('div', 'g507-notice-body', d), p; body.id = 'g507-notice-body'; d.setAttribute('aria-describedby', body.id);
-    h('p', '', body, '이 게임에 나오는 기계 장치 가운데에는 실제로 쓰이는 것도 있어요.');
-    p = h('p', '', body, '하지만 이 게임은 '); h('strong', '', p, '기계의 움직임을 배우기 위한 교육용'); say(p, '이라서 실제 기계와 다른 점이 있어요. 모양, 크기, 빠르기, 힘을 알아보기 쉽게 간단히 바꾸었어요.');
-    p = h('p', 'g507-notice-warn', body); h('strong', '', p, '주의! '); say(p, '이 게임을 보고 실제 기계를 만들거나 작동하지 마세요. 실제 기계는 꼭 선생님이나 전문가와 함께 안전하게 다루어야 해요.');
-    var ok = button('g507-btn g507-btn-main g507-notice-ok', d, '확인', function () { if (page) markSeen(page); notice.close(); });
+    h('p', '', body, T('이 게임에 나오는 기계 장치 가운데에는 실제로 쓰이는 것도 있어요.'));
+    p = h('p', '', body, T('하지만 이 게임은 ')); h('strong', '', p, T('기계의 움직임을 배우기 위한 교육용')); say(p, T('이라서 실제 기계와 다른 점이 있어요. 모양, 크기, 빠르기, 힘을 알아보기 쉽게 간단히 바꾸었어요.'));
+    p = h('p', 'g507-notice-warn', body); h('strong', '', p, T('주의! ')); say(p, T('이 게임을 보고 실제 기계를 만들거나 작동하지 마세요. 실제 기계는 꼭 선생님이나 전문가와 함께 안전하게 다루어야 해요.'));
+    var ok = button('g507-btn g507-btn-main g507-notice-ok', d, T('확인'), function () { if (page) markSeen(page); notice.close(); });
     notice.open(); ok.focus({ preventScroll: true });
   }
 
@@ -643,31 +1224,40 @@ window.G507 = window.G507 || {};
   var panel = null;
   function openSettings() {
     if (panel) return;
-    panel = modal('g507-settings', '설정', true, function () { panel = null; });
+    panel = modal('g507-settings', T('설정'), true, function () { panel = null; });
     var d = panel.el, s = settings.get(), close = panel.close;
-    button('g507-x', d, '✕', close).setAttribute('aria-label', '설정 닫기');
+    button('g507-x', d, '✕', close).setAttribute('aria-label', T('설정 닫기'));
 
-    var q = h('fieldset', 'g507-set', d); h('legend', '', q, '그래픽 품질');
+    if (G507.i18n) { // 언어: 고르면 저장하고 화면을 다시 불러온다
+      var lg = h('fieldset', 'g507-set', d); h('legend', '', lg, '언어 / Language');
+      var ls = h('div', 'g507-seg', lg);
+      [['ko', '한국어'], ['en', 'English']].forEach(function (o) {
+        var l = h('label', 'g507-opt', ls), r = h('input', '', l); r.type = 'radio'; r.name = 'g507-lang'; r.value = o[0]; r.checked = G507.i18n.lang === o[0]; h('span', '', l, o[1]).lang = o[0];
+        r.addEventListener('change', function () { G507.i18n.setLang(o[0]); });
+      });
+    }
+
+    var q = h('fieldset', 'g507-set', d); h('legend', '', q, T('그래픽 품질'));
     var seg = h('div', 'g507-seg', q), help = h('p', 'g507-help', q), HELP = { auto: '기기에 맞추어 알아서 정해요.', low: '움직임이 끊길 때 골라요. 그림자와 꾸밈 효과를 줄여요.', high: '가장 또렷하게 보여요. 느린 기기에서는 끊길 수 있어요.' };
     help.setAttribute('aria-live', 'polite');
-    [['auto', '자동'], ['low', '낮음'], ['high', '높음']].forEach(function (o) {
+    [['auto', T('자동')], ['low', T('낮음')], ['high', T('높음')]].forEach(function (o) {
       var l = h('label', 'g507-opt', seg), r = h('input', '', l); r.type = 'radio'; r.name = 'g507-quality'; r.value = o[0]; r.checked = s.quality === o[0]; h('span', '', l, o[1]);
-      r.addEventListener('change', function () { settings.set({ quality: o[0] }); help.textContent = HELP[o[0]]; G507.emit('tap'); });
+      r.addEventListener('change', function () { settings.set({ quality: o[0] }); help.textContent = T(HELP[o[0]]); G507.emit('tap'); });
     });
-    help.textContent = HELP[s.quality];
+    help.textContent = T(HELP[s.quality]);
 
-    var a = h('fieldset', 'g507-set', d); h('legend', '', a, '소리');
+    var a = h('fieldset', 'g507-set', d); h('legend', '', a, T('소리'));
     function toggle(name, text, get, put) {
       var l = h('label', 'g507-switch', a); h('span', '', l, text); var c = h('input', '', l); c.type = 'checkbox'; c.name = name; c.setAttribute('role', 'switch');
       c.addEventListener('change', function () { settings.set(put(c.checked)); paint(); G507.emit('tap'); });
       return { el: c, get: get };
     }
     var list = [
-      toggle('sound', '전체 소리', function (v) { return !v.muted; }, function (on) { return { muted: !on }; }),
-      toggle('music', '배경음악', function (v) { return v.music; }, function (on) { return { music: on }; }),
-      toggle('sfx', '효과음', function (v) { return v.sfx; }, function (on) { return { sfx: on }; })
+      toggle('sound', T('전체 소리'), function (v) { return !v.muted; }, function (on) { return { muted: !on }; }),
+      toggle('music', T('배경음악'), function (v) { return v.music; }, function (on) { return { music: on }; }),
+      toggle('sfx', T('효과음'), function (v) { return v.sfx; }, function (on) { return { sfx: on }; })
     ];
-    var vl = h('label', 'g507-vol', a); h('span', '', vl, '음량'); var vol = h('input', '', vl), out = h('output', '', vl); vol.type = 'range'; vol.name = 'volume'; vol.min = 0; vol.max = 100; vol.step = 5;
+    var vl = h('label', 'g507-vol', a); h('span', '', vl, T('음량')); var vol = h('input', '', vl), out = h('output', '', vl); vol.type = 'range'; vol.name = 'volume'; vol.min = 0; vol.max = 100; vol.step = 5;
     vol.addEventListener('input', function () { settings.set({ volume: +vol.value }); out.textContent = vol.value; });
     vol.addEventListener('change', function () { G507.emit('tap'); });
     function paint() {
@@ -678,8 +1268,8 @@ window.G507 = window.G507 || {};
     paint();
 
     var acts = h('div', 'g507-acts', d);
-    button('g507-btn g507-btn-sub', acts, '안내문 다시 보기', function () { showNotice(null, true); });
-    button('g507-btn g507-btn-main', acts, '닫기', close);
+    button('g507-btn g507-btn-sub', acts, T('안내문 다시 보기'), function () { showNotice(null, true); });
+    button('g507-btn g507-btn-main', acts, T('닫기'), close);
     panel.open(); seg.querySelector('input:checked').focus({ preventScroll: true });
   }
 
@@ -687,14 +1277,14 @@ window.G507 = window.G507 || {};
   function homeLink() {
     var url = G507.config && G507.config.HOME_URL !== undefined ? G507.config.HOME_URL : '/';
     if (!url) return null;
-    var a = h('a', 'g507-home'); a.href = url; a.setAttribute('aria-label', '움직이는 기계 세상 홈으로');
-    h('span', 'g507-home-long', a, '← 움직이는 기계 세상'); h('span', 'g507-home-short', a, '← 홈');
+    var a = h('a', 'g507-home'); a.href = url; a.setAttribute('aria-label', T('움직이는 기계 세상 홈으로'));
+    h('span', 'g507-home-long', a, T('← 움직이는 기계 세상')); h('span', 'g507-home-short', a, T('← 홈'));
     return a;
   }
   function isOff(s) { return s.muted || s.volume === 0 || (!s.music && !s.sfx); }
   function paintMute(b) {
     var off = isOff(settings.get());
-    b.innerHTML = svg(off ? 'off' : 'on'); b.title = off ? '소리 켜기' : '소리 끄기'; b.setAttribute('aria-label', b.title);
+    b.innerHTML = svg(off ? 'off' : 'on'); b.title = T(off ? '소리 켜기' : '소리 끄기'); b.setAttribute('aria-label', b.title);
   }
   function tools() {
     var box = h('div', 'g507-tools');
@@ -702,7 +1292,7 @@ window.G507 = window.G507 || {};
       var s = settings.get(), none = !s.music && !s.sfx;
       settings.set(isOff(s) ? { muted: false, volume: s.volume || 60, music: s.music || none, sfx: s.sfx || none } : { muted: true });
     }));
-    var b = button('g507-tool g507-open-settings', box, '', openSettings); b.innerHTML = svg('gear') + '<span>설정</span>'; b.setAttribute('aria-label', '설정'); b.setAttribute('aria-haspopup', 'dialog');
+    var b = button('g507-tool g507-open-settings', box, '', openSettings); b.innerHTML = svg('gear'); h('span', '', b, T('설정')); b.setAttribute('aria-label', T('설정')); b.setAttribute('aria-haspopup', 'dialog');
     return box;
   }
   window.addEventListener('g507-settings', function () { document.querySelectorAll('.g507-mute').forEach(paintMute); });
@@ -741,6 +1331,9 @@ window.G507 = window.G507 || {};
   var C = { ink: '#22384d', brass: '#f2bd4e', brassD: '#d99a2b', steel: '#c3d0db', steelD: '#93a7b8', wood: '#c98d54', woodD: '#a9713f',
     red: '#e2604a', redL: '#f0907e', teal: '#46ab9f', tealL: '#8fd3ca', tealD: '#2f8379', paper: '#fffdf7', rope: '#a9713f', green: '#2e9e5b', bad: '#d23f31',
     water: '#5fb0e0', waterL: '#bfe3f7', stone: '#b9b4aa', stoneD: '#8f8a80', skin: '#ffd9b3', hole: '#f3f8fb', belt: '#3b4652', fire: '#f08a2c', steam: '#e6edf2' };
+  // 화면 글씨의 언어(js/i18n.js). i18n 이 없는 화면(3D 샘플·검사기)에서는 한국어 그대로다.
+  function en() { return !!G507.i18n && G507.i18n.lang === 'en'; }
+  function T(ko, vars) { return G507.i18n ? G507.i18n.t(ko, vars) : ko.replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; }); }
   var FLAT = 0.32; // 세로축 바퀴를 살짝 위에서 본 납작한 비율
 
   /* =====================================================================
@@ -795,7 +1388,7 @@ window.G507 = window.G507 || {};
   function times(r) { return String(r >= 9.95 ? Math.round(r) : Math.round(r * 10) / 10); }
   function arr(v) { return v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]; }
   var ROTARY = { rot: 1, interm: 1, osc: 1 };
-  function dirText(s, d) { return ROTARY[s.kind] ? (d > 0 ? '시계 방향' : '시계 반대 방향') : s.kind === 'lin' ? (d > 0 ? '앞(위)쪽' : '뒤(아래)쪽') : (d > 0 ? '위쪽' : '아래쪽'); }
+  function dirText(s, d) { return T(ROTARY[s.kind] ? (d > 0 ? '시계 방향' : '시계 반대 방향') : s.kind === 'lin' ? (d > 0 ? '앞(위)쪽' : '뒤(아래)쪽') : (d > 0 ? '위쪽' : '아래쪽')); }
 
   function needOf(level) {
     var L = G507.loads[level.load], n = copy((L && L.need) || {}, level.need || {});
@@ -806,24 +1399,31 @@ window.G507 = window.G507 || {};
   function checkNeed(s, need, name, loadId) {
     var it = josa(name, '은', '는'), kinds = arr(need.kind), k;
     if (kinds.length && kinds.indexOf(s.kind) < 0)
-      return { fail: '운동의 종류가 달라요. ' + it + ' ' + josa(KIND[kinds[0]], '이', '가') + ' 있어야 움직이는데, ' + josa(KIND[s.kind], '이', '가') + ' 들어왔어요.', show: 'idle' };
-    if (s.traits.bent) return { fail: '축이 비스듬히 꺾여 있어 회전이 ' + name + '까지 이어지지 않아요. 꺾인 축도 이어 주는 부품이 필요해요.', show: 'jam' };
+      return { fail: en() ? T('운동의 종류가 달라요. {name}은(는) {need}이(가) 있어야 움직이는데, {got}이(가) 들어왔어요.', { name: name, need: T(KIND[kinds[0]]), got: T(KIND[s.kind]) })
+        : '운동의 종류가 달라요. ' + it + ' ' + josa(KIND[kinds[0]], '이', '가') + ' 있어야 움직이는데, ' + josa(KIND[s.kind], '이', '가') + ' 들어왔어요.', show: 'idle' };
+    if (s.traits.bent) return { fail: T('축이 비스듬히 꺾여 있어 회전이 {name}까지 이어지지 않아요. 꺾인 축도 이어 주는 부품이 필요해요.', { name: name }), show: 'jam' };
     if (need.axis && s.axis !== need.axis && !ROTARY[s.kind])
-      return { fail: '움직이는 방향이 달라요. ' + it + ' ' + (need.axis === 'v' ? '위아래' : '좌우') + '로 움직여 줘야 하는데, ' + (s.axis === 'v' ? '위아래' : '좌우') + '로 움직였어요. 방향을 90° 꺾어 줘야 해요.', show: 'idle' };
+      return { fail: en() ? T('움직이는 방향이 달라요. {name}은(는) {need}로 움직여 줘야 하는데, {got}로 움직였어요. 방향을 90° 꺾어 줘야 해요.', { name: name, need: T(need.axis === 'v' ? '위아래' : '좌우'), got: T(s.axis === 'v' ? '위아래' : '좌우') })
+        : '움직이는 방향이 달라요. ' + it + ' ' + (need.axis === 'v' ? '위아래' : '좌우') + '로 움직여 줘야 하는데, ' + (s.axis === 'v' ? '위아래' : '좌우') + '로 움직였어요. 방향을 90° 꺾어 줘야 해요.', show: 'idle' };
     if (need.axis && s.axis !== need.axis)
-      return { fail: '축의 방향이 달라요. ' + it + ' ' + (need.axis === 'v' ? '세로로 선 축' : '가로로 누운 축') + '이 필요한데, ' + (s.axis === 'v' ? '세로로 선 축' : '가로로 누운 축') + '이 왔어요. 축을 90° 꺾어 줘야 해요.', show: 'idle' };
+      return { fail: en() ? T('축의 방향이 달라요. {name}은(는) {need}이 필요한데, {got}이 왔어요. 축을 90° 꺾어 줘야 해요.', { name: name, need: T(need.axis === 'v' ? '세로로 선 축' : '가로로 누운 축'), got: T(s.axis === 'v' ? '세로로 선 축' : '가로로 누운 축') })
+        : '축의 방향이 달라요. ' + it + ' ' + (need.axis === 'v' ? '세로로 선 축' : '가로로 누운 축') + '이 필요한데, ' + (s.axis === 'v' ? '세로로 선 축' : '가로로 누운 축') + '이 왔어요. 축을 90° 꺾어 줘야 해요.', show: 'idle' };
     if (need.dir && s.kind !== 'recip' && s.kind !== 'osc' && s.dir !== need.dir)
-      return { fail: '반대 방향이에요! ' + it + ' ' + dirText(s, need.dir) + '으로 ' + (ROTARY[s.kind] ? '돌아야' : '움직여야') + ' 하는데, ' + dirText(s, s.dir) + '으로 ' + (ROTARY[s.kind] ? '돌았어요.' : '움직였어요.'), show: 'reverse' };
+      return { fail: en() ? T(ROTARY[s.kind] ? '반대 방향이에요! {name}은(는) {want}으로 돌아야 하는데, {got}으로 돌았어요.' : '반대 방향이에요! {name}은(는) {want}으로 움직여야 하는데, {got}으로 움직였어요.', { name: name, want: dirText(s, need.dir), got: dirText(s, s.dir) })
+        : '반대 방향이에요! ' + it + ' ' + dirText(s, need.dir) + '으로 ' + (ROTARY[s.kind] ? '돌아야' : '움직여야') + ' 하는데, ' + dirText(s, s.dir) + '으로 ' + (ROTARY[s.kind] ? '돌았어요.' : '움직였어요.'), show: 'reverse' };
     if (need.forceMin && s.force < need.forceMin * 0.999)
-      return { fail: '힘이 모자라요. ' + it + ' 힘이 ' + num(need.forceMin) + ' 이상 필요한데 ' + num(s.force) + '밖에 안 돼요. (' + times(need.forceMin / s.force) + '배 더 세야 해요)', show: 'weak' };
+      return { fail: en() ? T('힘이 모자라요. {name}은(는) 힘이 {need} 이상 필요한데 {got}밖에 안 돼요. ({times}배 더 세야 해요)', { name: name, need: num(need.forceMin), got: num(s.force), times: times(need.forceMin / s.force) })
+        : '힘이 모자라요. ' + it + ' 힘이 ' + num(need.forceMin) + ' 이상 필요한데 ' + num(s.force) + '밖에 안 돼요. (' + times(need.forceMin / s.force) + '배 더 세야 해요)', show: 'weak' };
     if (need.speedMax && s.speed > need.speedMax * 1.001)
-      return { fail: '너무 빨라요. 알맞은 빠르기는 ' + num(need.speedMax) + ' 이하인데 ' + '지금은 ' + num(s.speed) + ' 정도라서 ' + times(s.speed / need.speedMax) + '배나 빨라요.', show: 'fast' };
+      return { fail: en() ? T('너무 빨라요. 알맞은 빠르기는 {max} 이하인데 지금은 {got} 정도라서 {times}배나 빨라요.', { max: num(need.speedMax), got: num(s.speed), times: times(s.speed / need.speedMax) })
+        : '너무 빨라요. 알맞은 빠르기는 ' + num(need.speedMax) + ' 이하인데 ' + '지금은 ' + num(s.speed) + ' 정도라서 ' + times(s.speed / need.speedMax) + '배나 빨라요.', show: 'fast' };
     if (need.speedMin && s.speed < need.speedMin * 0.999)
-      return { fail: '너무 느려요. 빠르기가 ' + num(need.speedMin) + ' 이상이어야 하는데 ' + num(s.speed) + '뿐이라 ' + times(need.speedMin / s.speed) + '배 더 빨라야 해요.', show: 'slow' };
+      return { fail: en() ? T('너무 느려요. 빠르기가 {min} 이상이어야 하는데 {got}뿐이라 {times}배 더 빨라야 해요.', { min: num(need.speedMin), got: num(s.speed), times: times(need.speedMin / s.speed) })
+        : '너무 느려요. 빠르기가 ' + num(need.speedMin) + ' 이상이어야 하는데 ' + num(s.speed) + '뿐이라 ' + times(need.speedMin / s.speed) + '배 더 빨라야 해요.', show: 'slow' };
     var ts = arr(need.traits);
     for (k = 0; k < ts.length; k++) {
       if (s.traits[ts[k]] || (ts[k] === 'held' && s.traits.selfLock)) continue;
-      return TRAIT[ts[k]] ? { fail: (ts[k] === 'held' && HELD_FAIL[loadId]) || TRAIT[ts[k]].fail, show: TRAIT[ts[k]].show, bubble: TRAIT[ts[k]].bubble } : { fail: josa(name, '이', '가') + ' 제대로 일하는 데 필요한 성질이 하나 빠져 있어요.', show: 'run' };
+      return TRAIT[ts[k]] ? { fail: (ts[k] === 'held' && HELD_FAIL[loadId]) || TRAIT[ts[k]].fail, show: TRAIT[ts[k]].show, bubble: TRAIT[ts[k]].bubble } : { fail: en() ? T('{name}이(가) 제대로 일하는 데 필요한 성질이 하나 빠져 있어요.', { name: name }) : josa(name, '이', '가') + ' 제대로 일하는 데 필요한 성질이 하나 빠져 있어요.', show: 'run' };
     }
     return null;
   }
@@ -844,10 +1444,11 @@ window.G507 = window.G507 || {};
       if (!id) return bad(i, { fail: '빈칸이 있어 힘이 이어지지 않아요.', mismatch: true });
       if (!P) throw new Error('등록되지 않은 부품: ' + id);
       if (P.accepts.indexOf(s.kind) < 0) {
-        return bad(i, { fail: '‘' + P.name + '’에는 ' + josa(KIND[P.accepts[0]], '이', '가') + ' 들어와야 하는데, ' + josa(KIND[s.kind], '이', '가') + ' 들어왔어요.', mismatch: true });
+        return bad(i, { fail: en() ? T('‘{part}’에는 {need}이(가) 들어와야 하는데, {got}이(가) 들어왔어요.', { part: P.name, need: T(KIND[P.accepts[0]]), got: T(KIND[s.kind]) })
+          : '‘' + P.name + '’에는 ' + josa(KIND[P.accepts[0]], '이', '가') + ' 들어와야 하는데, ' + josa(KIND[s.kind], '이', '가') + ' 들어왔어요.', mismatch: true });
       }
       r = P.transform(s, { level: level, index: i });
-      if (!r || r.fail) return bad(i, r || { fail: '‘' + P.name + '’에서 힘이 끊겼어요.' });
+      if (!r || r.fail) return bad(i, r || { fail: T('‘{part}’에서 힘이 끊겼어요.', { part: P.name }) });
       s = sig(r); signals.push(s);
     }
     var need = needOf(level);
@@ -898,7 +1499,7 @@ window.G507 = window.G507 || {};
   function ellipse(p, x, y, rx, ry, fill, extra) { return set(el('ellipse', { cx: x, cy: y, rx: rx, ry: ry, fill: fill || 'none', stroke: C.ink, 'stroke-width': 2.5 }, p), extra || {}); }
   function rect(p, x, y, w, h, fill, rx, extra) { return set(el('rect', { x: x, y: y, width: w, height: h, rx: rx || 0, fill: fill || 'none', stroke: C.ink, 'stroke-width': 2.5 }, p), extra || {}); }
   function path(p, d, fill, extra) { return set(el('path', { d: d, fill: fill || 'none', stroke: C.ink, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, p), extra || {}); }
-  function label(p, x, y, text, extra) { var n = el('text', { x: x, y: y, 'class': 'eng-label', 'text-anchor': 'middle' }, p); n.textContent = text; return set(n, extra || {}); }
+  function label(p, x, y, text, extra) { var n = el('text', { x: x, y: y, 'class': 'eng-label', 'text-anchor': 'middle' }, p); if (en()) G507.i18n.bind(n); n.textContent = text; return set(n, extra || {}); }
   // 클러치 시연: 정답으로 돌아가는 동안 '이음 4.2초 → 끊음 2.1초' 를 되풀이한다. 1 = 붙음, 0 = 떨어짐
   function clutchGain(t) { var u = mod(t, 7); return u < 4.2 ? 1 : u < 4.55 ? 1 - ease((u - 4.2) / 0.35) : u < 6.65 ? 0 : ease((u - 6.65) / 0.35); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -1247,7 +1848,8 @@ window.G507 = window.G507 || {};
     if (!ROTARY[s.kind] && s.kind !== 'lin' && s.kind !== 'recip') return pipe(p, d, { w: 17, fluid: s.kind === 'flow' ? C.water : s.kind === 'steam' ? C.steam : C.fire, mark: s.kind === 'steam' ? C.steelD : '#fff' });
     path(p, d, 'none', { 'stroke-width': 14 }); path(p, d, 'none', { stroke: '#5d6f80', 'stroke-width': 9 });
     var m = path(p, d, 'none', { stroke: '#e8eef3', 'stroke-width': 5, 'stroke-dasharray': '5 9', 'stroke-linecap': 'butt' });
-    var tx = ROTARY[s.kind] ? '유연 축(구부러지는 축)' : '와이어', tw = ROTARY[s.kind] ? 232 : 92; rect(p, W / 2 - tw / 2, y - 15, tw, 30, '#fff', 15, { 'stroke-width': 2 }); label(p, W / 2, y + 7, tx, { 'class': 'eng-label eng-label-tube' });
+    var tx = ROTARY[s.kind] ? '유연 축(구부러지는 축)' : '와이어', tw = ROTARY[s.kind] ? 232 : 92, tr = rect(p, W / 2 - tw / 2, y - 15, tw, 30, '#fff', 15, { 'stroke-width': 2 }), tl = label(p, W / 2, y + 7, tx, { 'class': 'eng-label eng-label-tube' });
+    if (en()) { var tn = tl.getComputedTextLength(); if (tn) set(tr, { x: f(W / 2 - tn / 2 - 14), width: f(tn + 28) }); }
     var e = [A, B].map(function (q) { var g = group(p); circle(g, 0, 0, 10, C.steel, { 'stroke-width': 2 }); if (ROTARY[s.kind]) path(g, 'M0 0V-10', 'none', { 'stroke-width': 2.5 }); return { g: g, q: q }; });
     return function (x) {
       m.setAttribute('stroke-dashoffset', f(ROTARY[s.kind] ? -x * 9 : -x));
@@ -1256,9 +1858,9 @@ window.G507 = window.G507 || {};
   }
 
   function chipText(s) {
-    var v = '빠르기 ' + num(s.speed) + ' · 힘 ' + num(s.force);
+    var v = T('빠르기 {speed} · 힘 {force}', { speed: num(s.speed), force: num(s.force) });
     if (ROTARY[s.kind] || s.kind === 'recip' || s.kind === 'lin') return v;
-    return s.kind === 'flow' ? '물·공기 흐름' : s.kind === 'steam' ? '증기' : s.kind === 'heat' ? '열' : '';
+    return s.kind === 'flow' ? T('물·공기 흐름') : s.kind === 'steam' ? T('증기') : s.kind === 'heat' ? T('열') : '';
   }
   // 칩 글씨가 칸 너비를 넘지 않게 글자를 줄인다. 반환: 줄인 뒤의 길이
   function fitText(node, max) {
@@ -1298,12 +1900,12 @@ window.G507 = window.G507 || {};
     var root = h('div', 'eng-root', container), head = h('div', 'eng-head', root);
     if (level.category) h('span', 'eng-tag', head, level.category);
     h('h2', 'eng-title', head, level.title); h('p', 'eng-story', head, level.story || '');
-    var goal = h('p', 'eng-goal', head); h('b', 'eng-goal-tag', goal, '목표'); goal.appendChild(document.createTextNode(level.goal));
-    var stage = h('div', 'eng-stage', root), svg = el('svg', { 'class': 'eng-svg', role: 'group', 'aria-label': level.title + ' 기계 그림' }, stage);
+    var goal = h('p', 'eng-goal', head); h('b', 'eng-goal-tag', goal, T('목표')); goal.appendChild(document.createTextNode(level.goal));
+    var stage = h('div', 'eng-stage', root), svg = el('svg', { 'class': 'eng-svg', role: 'group', 'aria-label': T('{title} 기계 그림', { title: level.title }) }, stage);
     var scene = el('g', {}, svg), over = el('g', {}, svg), fx = el('g', { 'class': 'eng-fx' }, svg);
     var msg = h('div', 'eng-msg', root); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
     var bench = h('div', 'eng-bench', root), tray = h('div', 'eng-tray', bench), btns = h('div', 'eng-btns', bench);
-    var bHint = h('button', 'eng-btn eng-btn-hint', btns, '힌트'), bReset = h('button', 'eng-btn', btns, '다시'), bRun = h('button', 'eng-btn eng-btn-run', btns, '작동!');
+    var bHint = h('button', 'eng-btn eng-btn-hint', btns, T('힌트')), bReset = h('button', 'eng-btn', btns, T('다시')), bRun = h('button', 'eng-btn eng-btn-run', btns, T('작동!'));
     [bHint, bReset, bRun].forEach(function (b) { b.type = 'button'; });
     var panel = h('div', 'eng-panel', root); panel.hidden = true;
     function emit(type, data) { if (G507.emit) G507.emit(type, data); } // 소리 등 바깥 기능에 알림(settings.js)
@@ -1323,14 +1925,14 @@ window.G507 = window.G507 || {};
         if (dbl) {
           stopFail();
           var free = slots.filter(function (k) { return S.slots[k] === null; }), at = slots.filter(function (k) { return S.slots[k] === i; })[0];
-          if (at) { S.selected = null; say('이미 끼운 부품이에요. 작동! 버튼을 눌러 확인해 보세요.'); paint(); }
+          if (at) { S.selected = null; say(T('이미 끼운 부품이에요. 작동! 버튼을 눌러 확인해 보세요.')); paint(); }
           else if (free.length) put(free[0], i);
           else if (slots.length === 1) put(slots[0], i);
-          else { S.selected = i; say('빈칸이 없어요. 바꿀 칸을 눌러 이 부품으로 바꾸세요.'); paint(); }
+          else { S.selected = i; say(T('빈칸이 없어요. 바꿀 칸을 눌러 이 부품으로 바꾸세요.')); paint(); }
           return;
         }
         stopFail(); S.selected = S.selected === i ? null : i; if (S.selected !== null) emit('pick');
-        if (S.selected !== null) say(P.name + ': ' + P.desc + ' — 빈칸을 눌러 끼우세요.'); else say('부품을 골라 빈칸에 끼우세요.');
+        if (S.selected !== null) say(T('{name}: {desc} — 빈칸을 눌러 끼우세요.', { name: P.name, desc: P.desc })); else say(T('부품을 골라 빈칸에 끼우세요.'));
         paint();
       });
       on(b, 'pointerdown', function (e) {
@@ -1387,8 +1989,8 @@ window.G507 = window.G507 || {};
           if (S.mode === 'success') return;
           stopFail();
           if (S.selected !== null) put(s, S.selected);
-          else if (S.slots[s] !== null) { S.slots[s] = null; say('부품을 뺐어요. 다른 부품을 골라 보세요.'); rebuild(); emit('remove'); }
-          else say('먼저 아래 상자에서 부품을 고르세요.');
+          else if (S.slots[s] !== null) { S.slots[s] = null; say(T('부품을 뺐어요. 다른 부품을 골라 보세요.')); rebuild(); emit('remove'); }
+          else say(T('먼저 아래 상자에서 부품을 고르세요.'));
         }
         g.addEventListener('click', act);
         g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
@@ -1398,7 +2000,8 @@ window.G507 = window.G507 || {};
       for (var k in S.slots) if (S.slots[k] === i) S.slots[k] = null;
       S.slots[slot] = i; S.selected = null;
       var left = slots.filter(function (s) { return S.slots[s] === null; }).length;
-      say(josa(G507.parts[pid(i)].name, '을', '를') + ' 끼웠어요. ' + (left ? '남은 빈칸도 채워 보세요.' : '작동! 버튼을 눌러 확인해 보세요.'));
+      var nm = G507.parts[pid(i)].name;
+      say((en() ? T('{name}을(를) 끼웠어요. ', { name: nm }) : josa(nm, '을', '를') + ' 끼웠어요. ') + T(left ? '남은 빈칸도 채워 보세요.' : '작동! 버튼을 눌러 확인해 보세요.'));
       rebuild(); emit('place');
     }
 
@@ -1471,7 +2074,7 @@ window.G507 = window.G507 || {};
       slots.forEach(function (s) {
         var i = S.slots[s]; if (i !== null) used[i] = 1;
         slotEls[s].g.setAttribute('class', 'eng-slot' + (i !== null ? ' eng-slot-filled' : '') + (S.selected !== null ? ' eng-slot-ready' : '') + (S.mode !== 'idle' ? ' eng-slot-run' : ''));
-        slotEls[s].g.setAttribute('aria-label', '빈칸 ' + slotName(s) + (i !== null ? ': ' + G507.parts[pid(i)].name : ''));
+        slotEls[s].g.setAttribute('aria-label', T('빈칸 {slot}', { slot: slotName(s) }) + (i !== null ? ': ' + G507.parts[pid(i)].name : ''));
       });
       items.forEach(function (b, i) { b.classList.toggle('eng-part-sel', S.selected === i); b.classList.toggle('eng-part-used', !!used[i]); b.setAttribute('aria-pressed', S.selected === i); });
     }
@@ -1529,8 +2132,11 @@ window.G507 = window.G507 || {};
         if (sim.ok ? k <= n + 1 : k - 1 < sim.failAt) { if (o.w) rect(fx, o.pos.x + 4, o.pos.y + (k > n ? 2 : 0), o.w - 8, o.h - 4, 'none', 18, { stroke: C.green, 'stroke-width': 5, 'class': 'eng-wave' }); }
         if (!sim.ok && k - 1 === sim.failAt) {
           rect(fx, o.pos.x + 5, o.pos.y + 1, o.w - 10, o.h - 4, 'none', 18, { stroke: C.bad, 'stroke-width': 5, 'class': 'eng-badbox' });
-          var text = sim.bubble || BUBBLE[sim.show] || BUBBLE.idle, bw = text.length * 21 + 34, cx = clamp(o.pos.x + o.w / 2, bw / 2 + 6, V.L.W - bw / 2 - 6), cy = o.pos.y + (k > n ? 22 : 4), b = el('g', { 'class': 'eng-bubble' }, fx);
-          rect(b, cx - bw / 2, cy - 14, bw, 38, '#fff', 12, { stroke: C.bad, 'stroke-width': 3 }); label(b, cx, cy + 13, text, { 'class': 'eng-label eng-label-big', fill: C.bad });
+          var text = T(sim.bubble || BUBBLE[sim.show] || BUBBLE.idle), bw = text.length * 21 + 34, cx = clamp(o.pos.x + o.w / 2, bw / 2 + 6, V.L.W - bw / 2 - 6), cy = o.pos.y + (k > n ? 22 : 4), b = el('g', { 'class': 'eng-bubble' }, fx);
+          var br = rect(b, cx - bw / 2, cy - 14, bw, 38, '#fff', 12, { stroke: C.bad, 'stroke-width': 3 }), bl = label(b, cx, cy + 13, text, { 'class': 'eng-label eng-label-big', fill: C.bad });
+          if (en()) { // 영어는 글자 너비를 재서 말풍선을 맞춘다
+            bw = fitText(bl, V.L.W - 46) + 34; cx = clamp(o.pos.x + o.w / 2, bw / 2 + 6, V.L.W - bw / 2 - 6); set(br, { x: f(cx - bw / 2), width: f(bw) }); bl.setAttribute('x', f(cx));
+          }
         }
       }
       var bad = V.st[sim.failAt + 1];
@@ -1545,12 +2151,12 @@ window.G507 = window.G507 || {};
     on(bRun, 'click', function () {
       if (S.mode === 'success') return;
       stopFail();
-      if (slots.some(function (s) { return S.slots[s] === null; })) { say('빈칸에 부품을 모두 끼운 다음 작동해 보세요.', 'warn'); emit('warn'); return; }
+      if (slots.some(function (s) { return S.slots[s] === null; })) { say(T('빈칸에 부품을 모두 끼운 다음 작동해 보세요.'), 'warn'); emit('warn'); return; }
       S.attempts++; S.selected = null;
       var sim = simulate(level, assignment());
       S.mode = sim.ok ? 'success' : 'fail';
       if (sim.ok) { S.timeSec = Math.round((performance.now() - S.start) / 1000); [bHint, bReset, bRun].forEach(function (b) { b.disabled = true; }); }
-      S.t = 0; S.last = 0; S.shown = false; say('기계를 작동하는 중…');
+      S.t = 0; S.last = 0; S.shown = false; say(T('기계를 작동하는 중…'));
       start(); emit('run');
       if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
@@ -1562,16 +2168,16 @@ window.G507 = window.G507 || {};
       frame(S.t, dt);
       if (S.mode === 'fail') {
         var at = 1 + 0.3 * sim.failAt;
-        if (!S.shown && S.t > at) { S.shown = true; stage.classList.add('eng-stage-bad'); say(sim.fail, 'bad'); emit('fail', { stuck: (sim.show === 'jam' || sim.show === 'weak') && !sim.mismatch }); }
+        if (!S.shown && S.t > at) { S.shown = true; stage.classList.add('eng-stage-bad'); say(T(sim.fail), 'bad'); emit('fail', { stuck: (sim.show === 'jam' || sim.show === 'weak') && !sim.mismatch }); }
         if (S.t > at + 4.2) { S.mode = 'idle'; stage.classList.remove('eng-stage-bad'); rebuild(); emit('stop'); return; }
       } else {
-        if (!S.shown && S.t > 3.2) { S.shown = true; celebrate(); say('성공! 기계가 제대로 움직여요.', 'good'); emit('success'); }
+        if (!S.shown && S.t > 3.2) { S.shown = true; celebrate(); say(T('성공! 기계가 제대로 움직여요.'), 'good'); emit('success'); }
         if (panel.hidden && S.t > 5.8) explain();
       }
       S.raf = requestAnimationFrame(loop);
     }
     function celebrate() {
-      var b = h('div', 'eng-cheer', stage), col = ['#f2bd4e', '#e2604a', '#46ab9f', '#4a8fd0']; h('span', 'eng-cheer-text', h('div', 'eng-toast', stage), '성공!');
+      var b = h('div', 'eng-cheer', stage), col = ['#f2bd4e', '#e2604a', '#46ab9f', '#4a8fd0']; h('span', 'eng-cheer-text', h('div', 'eng-toast', stage), T('성공!'));
       var L = V.L; b.style.left = clamp((L.load.x + LW / 2) / L.W * 100, 18, 84) + '%'; b.style.top = (L.load.y + 40) / L.H * 100 + '%';
       for (var i = 0; i < (lowFx() ? 0 : 22); i++) {
         var c = h('i', 'eng-confetti', b), a = i / 22 * TAU, d = 110 + (i * 37 % 90);
@@ -1580,22 +2186,22 @@ window.G507 = window.G507 || {};
     }
     function refName() {
       if (level.movementRef) return level.movementRef;
-      for (var s in level.solution) { var P = G507.parts[level.solution[s]]; if (P && P.movementNo === level.movementNo) return '507 기계 운동 #' + level.movementNo + ' ' + P.name; }
-      for (var k in G507.parts) if (G507.parts[k].movementNo === level.movementNo) return '507 기계 운동 #' + level.movementNo + ' ' + G507.parts[k].name;
-      return '507 기계 운동 #' + level.movementNo;
+      for (var s in level.solution) { var P = G507.parts[level.solution[s]]; if (P && P.movementNo === level.movementNo) return T('507 기계 운동 #{no} {name}', { no: level.movementNo, name: P.name }); }
+      for (var k in G507.parts) if (G507.parts[k].movementNo === level.movementNo) return T('507 기계 운동 #{no} {name}', { no: level.movementNo, name: G507.parts[k].name });
+      return T('507 기계 운동 #{no}', { no: level.movementNo });
     }
     function explain() {
       // 보기는 남겨 둔다: 내가 끼운 부품의 이름을 다시 확인할 수 있게 표시한다
       bench.classList.add('eng-bench-done'); btns.hidden = true; panel.hidden = false;
       items.forEach(function (b, i) {
         var at = slots.filter(function (k) { return S.slots[k] === i; })[0]; b.disabled = true;
-        if (at) { b.classList.add('eng-part-ok'); h('span', 'eng-part-badge', b, (slots.length > 1 && slotName(at) ? slotName(at) + ' · ' : '') + '내가 고른 정답'); }
+        if (at) { b.classList.add('eng-part-ok'); h('span', 'eng-part-badge', b, (slots.length > 1 && slotName(at) ? slotName(at) + ' · ' : '') + T('내가 고른 정답')); }
       });
-      h('h3', 'eng-panel-title', panel, '왜 움직였을까요?'); h('p', 'eng-panel-text', panel, level.explain);
+      h('h3', 'eng-panel-title', panel, T('왜 움직였을까요?')); h('p', 'eng-panel-text', panel, level.explain);
       model3d();
       var row = h('div', 'eng-panel-row', panel);
       h('span', 'eng-panel-ref', row, panel.querySelector('.eng-model') || !level.movementNo ? '' : refName());
-      var nx = h('button', 'eng-btn eng-btn-run eng-next', row, '다음'); nx.type = 'button';
+      var nx = h('button', 'eng-btn eng-btn-run eng-next', row, T('다음')); nx.type = 'button';
       on(nx, 'click', function () {
         if (S.sent) return; S.sent = true; nx.disabled = true;
         if (opts && opts.onResult) opts.onResult({ levelId: level.id, correct: true, attempts: S.attempts, hintsUsed: S.hints, timeSec: S.timeSec });
@@ -1607,18 +2213,18 @@ window.G507 = window.G507 || {};
       var url = G507.config && G507.config.VIEWER_URL;
       if (!url || !level.movementNo) return;
       var name = refName(), box = h('div', 'eng-model', panel);
-      h('h4', 'eng-model-title', box, '실제 3D 모델로 보기 — ' + name);
-      var fr = h('iframe', 'eng-model-frame', box); fr.title = name + ' 3D 모델'; fr.setAttribute('loading', 'lazy'); fr.src = url + '?n=' + level.movementNo;
-      h('p', 'eng-model-caption', box, '드래그하면 돌려 볼 수 있어요');
+      h('h4', 'eng-model-title', box, T('실제 3D 모델로 보기 — {name}', { name: name }));
+      var fr = h('iframe', 'eng-model-frame', box); fr.title = T('{name} 3D 모델', { name: name }); fr.setAttribute('loading', 'lazy'); fr.src = url + '?n=' + level.movementNo;
+      h('p', 'eng-model-caption', box, T('드래그하면 돌려 볼 수 있어요'));
       // 본 사이트의 해당 507 기계 운동 페이지로 가는 링크(새 탭)
       var base = G507.config && G507.config.MM_URL !== undefined ? G507.config.MM_URL : '/#/mm/';
       if (base) {
-        var a = h('a', 'eng-model-link', box, '507 기계 운동 #' + level.movementNo + ' 자세히 보기 ↗');
+        var a = h('a', 'eng-model-link', box, T('507 기계 운동 #{no} 자세히 보기 ↗', { no: level.movementNo }));
         a.href = base + level.movementNo; a.target = '_blank'; a.rel = 'noopener';
       }
     }
-    on(bHint, 'click', function () { if (S.mode === 'success') return; stopFail(); S.hints = 1; say('힌트: ' + level.hint, 'hint'); emit('hint'); });
-    on(bReset, 'click', function () { if (S.mode === 'success') return; stopFail(); for (var k in S.slots) S.slots[k] = null; S.selected = null; say('부품을 골라 빈칸에 끼우세요.'); rebuild(); emit('reset'); });
+    on(bHint, 'click', function () { if (S.mode === 'success') return; stopFail(); S.hints = 1; say(T('힌트: {hint}', { hint: level.hint }), 'hint'); emit('hint'); });
+    on(bReset, 'click', function () { if (S.mode === 'success') return; stopFail(); for (var k in S.slots) S.slots[k] = null; S.selected = null; say(T('부품을 골라 빈칸에 끼우세요.')); rebuild(); emit('reset'); });
 
     /* --- 화면 폭에 따라 한 줄 / 여러 줄 배치 --- */
     var ro = null;
@@ -1630,7 +2236,7 @@ window.G507 = window.G507 || {};
     S.narrow = root.clientWidth > 0 && root.clientWidth < 600; root.classList.toggle('eng-narrow', S.narrow); root.classList.toggle('eng-long', n > 2);
     if (window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(root); } else on(window, 'resize', fit);
 
-    say('부품을 골라 빈칸에 끼우세요. 두 번 누르거나 끌어다 놓아도 돼요.');
+    say(T('부품을 골라 빈칸에 끼우세요. 두 번 누르거나 끌어다 놓아도 돼요.'));
     rebuild();
     cur = { root: root, stop: function () { cancelAnimationFrame(S.raf); S.mode = 'dead'; emit('stop'); if (ro) ro.disconnect(); offs.forEach(function (fn) { fn(); }); container.textContent = ''; } };
   }
@@ -4475,21 +5081,28 @@ window.G507 = window.G507 || {};
   );
 })(window.G507);
 ;
+/* ── js/i18n/apply.js ── */
+/* 자료(부품·부하·레벨)를 모두 불러온 뒤, app.js 보다 먼저: 영어 화면이면 영어 글을 덮어쓴다. */
+window.G507.i18n.apply();
+;
 /* ── js/app.js ── */
 /* 화면 전환과 UI. 주소의 # 값으로 화면을 나눕니다. */
 (function () {
   var G = window.G507;
   var db = G.db, score = G.score;
+  var T = G.i18n.t;   // 화면 글씨: 영어 설정이면 영어로(js/i18n.js). 한국어는 원문 그대로
   var app = document.getElementById('app');
   var header = document.getElementById('header');
 
   var BANDS = ['입문', '기초', '응용', '심화', '마스터'];
   var BAND_SIZE = 20;
-  function freshState() { return { user: null, progress: {}, result: null, openBands: {} }; }
+  function freshState() { return { user: null, progress: {}, result: null, openBands: {}, flash: '' }; }
   var state = freshState();
   var renderSeq = 0;
   var mounted = false;
   var loginNotice = false;   // 이번 로그인 화면에서 안내문을 이미 띄웠는가
+  var PLAY3D_URL = (G.config && G.config.PLAY3D_URL) || '/game507-3d.html';
+  G.gameSettings = { levels: null, mode: '2d' };   // 교사가 정한 설정(읽기 전까지는 기본값)
 
   /* ───── 도우미 ───── */
   function h(tag, attrs) {
@@ -4518,19 +5131,28 @@ window.G507 = window.G507 || {};
   }
   function gear(cls) { return h('span', { class: 'gear-wrap', html: gearSvg(cls) }); }
   function stars(n, cls) {
-    var el = h('span', { class: 'stars ' + (cls || ''), role: 'img', 'aria-label': '별 ' + n + '개' });
+    var el = h('span', { class: 'stars ' + (cls || ''), role: 'img', 'aria-label': T('별 {n}개', { n: n }) });
     for (var i = 0; i < 3; i++) el.appendChild(h('span', { class: i < n ? 'on' : 'off' }, '★'));
     return el;
   }
   function total() {
     return Object.values(state.progress).reduce(function (s, r) { return s + r.score; }, 0);
   }
+  /* 학생에게 보이는 레벨만. 지도·이어서 하기·완료 수·다음 레벨이 모두 이 목록을 씁니다 */
   function levels() {
-    return (G.levels || []).slice().sort(function (a, b) { return a.id - b.id; });
+    var all = (G.levels || []).slice().sort(function (a, b) { return a.id - b.id; });
+    var pick = G.gameSettings.levels;
+    if (!pick) return all;
+    var shown = all.filter(function (l) { return pick.indexOf(l.id) >= 0; });
+    return shown.length ? shown : all;
   }
   function unlocked(level) {
     var list = levels(), i = list.indexOf(level);
-    return i === 0 || !!state.progress[level.id] || !!(i > 0 && state.progress[list[i - 1].id]);
+    if (i < 0) return false;
+    return i === 0 || !!state.progress[level.id] || !!state.progress[list[i - 1].id];
+  }
+  function nextAfter(id) {
+    return levels().filter(function (l) { return l.id > id; })[0];
   }
   /* 아직 못 깬 첫 레벨(앞 레벨을 모두 깼으므로 항상 열려 있음). 다 깼으면 undefined */
   function nextLevel() {
@@ -4547,9 +5169,37 @@ window.G507 = window.G507 || {};
     else location.hash = hash;
   }
   function errorText(e) {
-    if (e && e.friendly) return e.message;
+    if (e && e.friendly) return T(e.message);
     console.warn(e);
-    return '문제가 생겼어요. 잠시 후 다시 시도해 주세요.';
+    return T('문제가 생겼어요. 잠시 후 다시 시도해 주세요.');
+  }
+
+  /* ───── 게임 설정(교사) ───── */
+  var settingsAsk = 0;
+  /* 새로 읽어 G.gameSettings 에 담습니다. 달라졌으면 true. 못 읽으면 지금 값을 그대로 씁니다 */
+  async function loadSettings() {
+    var ask = ++settingsAsk;
+    try {
+      var next = await db.getSettings();
+      if (ask !== settingsAsk || JSON.stringify(next) === JSON.stringify(G.gameSettings)) return false;
+      G.gameSettings = next;
+      return true;
+    } catch (e) {
+      console.warn(e);
+      return false;
+    }
+  }
+  function url3d(level) { return PLAY3D_URL + (PLAY3D_URL.indexOf('?') < 0 ? '?' : '&') + 'level=' + level.id + '&play=1'; }
+  /* 레벨 열기: '3D만'이면 3D 화면으로, 나머지는 2D 풀이 화면으로 */
+  function openLevel(level) {
+    if (G.gameSettings.mode === '3d') location.assign(url3d(level));
+    else go('#/play/' + level.id);
+  }
+  function teacherLink() {
+    return h('a', { class: 'teacher-link', href: 'admin.html', title: T('교사용 관리 페이지') },
+      h('img', { src: 'assets/teacher-icon.png', alt: '', width: 28, height: 28,
+        onerror: function () { this.hidden = true; } }),
+      h('span', null, T('교사용')));
   }
 
   /* ───── 머리글 ───── */
@@ -4560,15 +5210,16 @@ window.G507 = window.G507 || {};
     var t = total();
     append(header, [
       G.options.homeLink(),
-      h('a', { class: 'brand', href: '#/map' }, gear('gear brand-gear'), h('span', { class: 'brand-name' }, h('span', { class: 'brand-long' }, '기계공방 '), '507')),
+      h('a', { class: 'brand', href: '#/map' }, gear('gear brand-gear'), h('span', { class: 'brand-name' }, h('span', { class: 'brand-long' }, T('기계공방 ')), '507')),
       h('nav', { class: 'nav' },
-        h('a', { href: '#/map', class: route === 'map' ? 'active' : null }, '레벨 지도'),
-        h('a', { href: '#/ranking', class: route === 'ranking' ? 'active' : null }, '랭킹')),
+        h('a', { href: '#/map', class: route === 'map' ? 'active' : null }, T('레벨 지도')),
+        h('a', { href: '#/ranking', class: route === 'ranking' ? 'active' : null }, T('랭킹'))),
       h('div', { class: 'me' },
         h('span', { class: 'me-name' }, state.user.name),
         h('span', { class: 'badge' }, score.titleFor(t).name),
-        h('span', { class: 'me-score' }, fmt(t) + '점'),
-        h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: logout }, '로그아웃')),
+        h('span', { class: 'me-score' }, fmt(t) + T('점')),
+        h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: logout }, T('로그아웃'))),
+      teacherLink(),
       G.options.tools()
     ]);
   }
@@ -4588,13 +5239,13 @@ window.G507 = window.G507 || {};
       var input = h('input', Object.assign({ name: name, required: true }, attrs));
       return h('label', { class: 'field' }, h('span', null, label), input);
     }
-    var sid = field('학번', 'studentId', { inputmode: 'numeric', maxlength: 6, autocomplete: 'username', placeholder: '예: 20315' });
-    var name = field('이름', 'name', { maxlength: 20, autocomplete: 'name', placeholder: '예: 홍길동' });
-    var pw = field('비밀번호', 'password', { type: 'password', maxlength: 64, autocomplete: 'current-password', placeholder: '4자 이상' });
-    var pw2 = field('비밀번호 확인', 'password2', { type: 'password', maxlength: 64, autocomplete: 'new-password', placeholder: '한 번 더 입력' });
+    var sid = field(T('학번'), 'studentId', { inputmode: 'numeric', maxlength: 6, autocomplete: 'username', placeholder: T('예: 20315') });
+    var name = field(T('이름'), 'name', { maxlength: 20, autocomplete: 'name', placeholder: T('예: 홍길동') });
+    var pw = field(T('비밀번호'), 'password', { type: 'password', maxlength: 64, autocomplete: 'current-password', placeholder: T('4자 이상') });
+    var pw2 = field(T('비밀번호 확인'), 'password2', { type: 'password', maxlength: 64, autocomplete: 'new-password', placeholder: T('한 번 더 입력') });
     var submit = h('button', { type: 'submit', class: 'btn btn-primary btn-block' });
-    var tabIn = h('button', { type: 'button', class: 'tab', onclick: function () { setMode(false); } }, '로그인');
-    var tabUp = h('button', { type: 'button', class: 'tab', onclick: function () { setMode(true); } }, '회원가입');
+    var tabIn = h('button', { type: 'button', class: 'tab', onclick: function () { setMode(false); } }, T('로그인'));
+    var tabUp = h('button', { type: 'button', class: 'tab', onclick: function () { setMode(true); } }, T('회원가입'));
 
     function setMode(v) {
       signup = v;
@@ -4606,7 +5257,7 @@ window.G507 = window.G507 || {};
       pw2.lastChild.required = v;
       pw2.lastChild.disabled = !v;
       pw.lastChild.setAttribute('autocomplete', v ? 'new-password' : 'current-password');
-      submit.textContent = v ? '가입하고 시작하기' : '공방 입장하기';
+      submit.textContent = T(v ? '가입하고 시작하기' : '공방 입장하기');
       msg.textContent = '';
     }
 
@@ -4619,10 +5270,10 @@ window.G507 = window.G507 || {};
         password: pw.lastChild.value
       };
       var problem =
-        !/^\d{4,6}$/.test(data.studentId) ? '학번은 숫자 4~6자리로 입력해 주세요.' :
-        !data.name ? '이름을 입력해 주세요.' :
-        data.password.length < 4 ? '비밀번호는 4자 이상이어야 해요.' :
-        signup && data.password !== pw2.lastChild.value ? '비밀번호 확인이 서로 달라요.' : '';
+        !/^\d{4,6}$/.test(data.studentId) ? T('학번은 숫자 4~6자리로 입력해 주세요.') :
+        !data.name ? T('이름을 입력해 주세요.') :
+        data.password.length < 4 ? T('비밀번호는 4자 이상이어야 해요.') :
+        signup && data.password !== pw2.lastChild.value ? T('비밀번호 확인이 서로 달라요.') : '';
       if (problem) { msg.textContent = problem; return; }
       submit.disabled = true;
       try {
@@ -4638,15 +5289,16 @@ window.G507 = window.G507 || {};
     setMode(false);
 
     return h('section', { class: 'login' },
-      h('div', { class: 'login-tools' }, G.options.homeLink(), G.options.tools()),
+      h('div', { class: 'login-tools' }, G.options.homeLink(),
+        h('div', { class: 'login-tools-right' }, teacherLink(), G.options.tools())),
       h('div', { class: 'hero' },
         h('div', { class: 'hero-gears' }, gear('gear g1'), gear('gear g2'), gear('gear g3')),
         G.config && G.config.TITLE_IMAGE ? h('img', { class: 'hero-img', src: G.config.TITLE_IMAGE, alt: '',
           onerror: function () { this.style.display = 'none'; } }) : null,
-        h('h1', null, '기계공방 ', h('em', null, '507')),
-        h('p', null, '알맞은 부품을 골라 멈춰 있는 기계를 움직여 보세요!')),
+        h('h1', null, T('기계공방 '), h('em', null, '507')),
+        h('p', null, T('알맞은 부품을 골라 멈춰 있는 기계를 움직여 보세요!'))),
       form,
-      db.mode === 'local' ? h('p', { class: 'mode-badge' }, '로컬 저장 모드 (DB 미연결)') : null);
+      db.mode === 'local' ? h('p', { class: 'mode-badge' }, T('로컬 저장 모드 (DB 미연결)')) : null);
   }
 
   /* ───── 레벨 지도 ───── */
@@ -4657,7 +5309,7 @@ window.G507 = window.G507 || {};
     return h('div', { class: 'title-progress' },
       h('div', { class: 'title-row' },
         h('span', { class: 'badge' }, info.name),
-        h('span', { class: 'muted' }, info.next ? '‘' + info.next + '’까지 ' + fmt(info.toNext) + '점' : '최고 칭호 달성!')),
+        h('span', { class: 'muted' }, info.next ? T('‘{next}’까지 {n}점', { next: info.next, n: fmt(info.toNext) }) : T('최고 칭호 달성!'))),
       h('div', { class: 'bar', role: 'progressbar', 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100 },
         h('div', { class: 'bar-fill', style: 'width:' + pct + '%' })));
   }
@@ -4709,26 +5361,32 @@ window.G507 = window.G507 || {};
     list.forEach(function (l) { byId[l.id] = l; });
     var cleared = list.filter(function (l) { return state.progress[l.id]; }).length;
     var resume = nextLevel();
-    var focusBand = resume ? bandOf(resume) : 0;
+    var picked = !!G.gameSettings.levels;   // 교사가 일부 레벨만 고른 경우
+    var firstBand = picked && list.length ? bandOf(list[0]) : 0;
+    var focusBand = resume ? bandOf(resume) : firstBand;
     var focusEl = null;
 
     var root = h('section', { class: 'map' },
+      state.flash ? h('p', { class: 'flash', role: 'status' }, state.flash) : null,
       h('div', { class: 'card summary' },
-        h('h2', null, '레벨 지도'),
-        h('p', { class: 'muted' }, '완료 ' + cleared + ' / ' + list.length + ' 레벨'),
+        h('h2', null, T('레벨 지도')),
+        h('p', { class: 'muted' }, T('완료 {done} / {total} 레벨', { done: cleared, total: list.length })),
         titleProgress(total())),
       h('div', { class: 'resume' + (resume ? ' sticky' : '') },
         resume ? h('button', { type: 'button', class: 'btn btn-primary btn-block', id: 'resume',
-          onclick: function () { go('#/play/' + resume.id); } }, '▶ 이어서 하기 · Lv.' + resume.id)
-          : h('p', { class: 'all-clear' }, list.length ? '모든 레벨을 완료했어요! 원하는 레벨을 다시 풀어 보세요.' : '레벨을 준비하고 있어요.')),
-      h('p', { class: 'sample3d' }, h('a', { href: '/game507-3d.html' }, '3D 샘플 체험해 보기 (3레벨)')));
+          onclick: function () { openLevel(resume); } }, T('▶ 이어서 하기 · Lv.{n}', { n: resume.id }))
+          : h('p', { class: 'all-clear' }, T(list.length ? '모든 레벨을 완료했어요! 원하는 레벨을 다시 풀어 보세요.' : '레벨을 준비하고 있어요.'))),
+      h('p', { class: 'sample3d' }, h('a', { href: '/game507-3d.html' }, T('3D 샘플 체험해 보기 (3레벨)'))));
 
-    BANDS.forEach(function (name, b) {
+    BANDS.forEach(function (ko, b) {
+      var name = T(ko);
       var first = b * BAND_SIZE + 1, last = first + BAND_SIZE - 1;
       var have = list.filter(function (l) { return bandOf(l) === b; });
+      if (picked && !have.length) return;   // 보이는 레벨이 없는 단계는 숨김
       var done = have.filter(function (l) { return state.progress[l.id]; }).length;
       var grid = h('div', { class: 'tiles', id: 'band-' + (b + 1) });
-      for (var n = first; n <= last; n++) grid.appendChild(tile(n, byId[n]));
+      if (picked) have.forEach(function (l) { grid.appendChild(tile(l.id, l)); });
+      else for (var n = first; n <= last; n++) grid.appendChild(tile(n, byId[n]));
       /* 직접 접거나 편 단계는 그대로, 나머지는 이어서 할 단계만 펼침 */
       grid.hidden = !(b in state.openBands ? state.openBands[b] : b === focusBand);
 
@@ -4741,22 +5399,22 @@ window.G507 = window.G507 || {};
         } },
         h('span', { class: 'band-arrow', 'aria-hidden': 'true' }),
         h('span', { class: 'band-name' }, name, h('small', null, first + '~' + last)),
-        h('span', { class: 'band-count' }, have.length ? done + ' / ' + have.length : '준비 중'),
-        bar(have.length ? Math.round(done / have.length * 100) : 0, name + ' 진행률', 'band-bar'));
+        h('span', { class: 'band-count' }, have.length ? done + ' / ' + have.length : T('준비 중')),
+        bar(have.length ? Math.round(done / have.length * 100) : 0, T('{name} 진행률', { name: name }), 'band-bar'));
 
       var box = h('div', { class: 'band card' }, h('h3', null, head), grid);
       if (b === focusBand) focusEl = box;
       root.appendChild(box);
     });
     return { view: root, start: function () {
-      if (focusBand > 0) focusEl.scrollIntoView({ block: 'start' });
+      if (focusBand > firstBand && focusEl && !state.flash) focusEl.scrollIntoView({ block: 'start' });
     } };
 
     function tile(n, level) {
       var num = h('span', { class: 'tile-num' }, n);
       if (!level) {
-        return h('div', { class: 'tile soon', 'aria-label': n + '레벨 준비 중' },
-          num, h('span', { class: 'lock', 'aria-hidden': 'true' }), h('span', { class: 'tile-sub' }, '준비 중'));
+        return h('div', { class: 'tile soon', 'aria-label': T('{n}레벨 준비 중', { n: n }) },
+          num, h('span', { class: 'lock', 'aria-hidden': 'true' }), h('span', { class: 'tile-sub' }, T('준비 중')));
       }
       var done = state.progress[level.id];
       var open = unlocked(level);
@@ -4765,14 +5423,14 @@ window.G507 = window.G507 || {};
         class: 'tile ' + (done ? 'done' : open ? 'open' : 'locked') + (level === resume ? ' current' : ''),
         'data-level': level.id,
         'aria-disabled': open ? null : 'true',
-        'aria-label': n + '레벨 ' + level.title + (done ? ' 별 ' + done.stars + '개' : open ? '' : ' 잠김')
+        'aria-label': T('{n}레벨 {title}', { n: n, title: level.title }) + (done ? T(' 별 {n}개', { n: done.stars }) : open ? '' : T(' 잠김'))
       }, num,
-        done ? stars(done.stars) : open ? h('span', { class: 'tile-sub' }, '도전!')
-          : [h('span', { class: 'lock', 'aria-hidden': 'true' }), h('span', { class: 'tile-sub' }, '잠김')]);
+        done ? stars(done.stars) : open ? h('span', { class: 'tile-sub' }, T('도전!'))
+          : [h('span', { class: 'lock', 'aria-hidden': 'true' }), h('span', { class: 'tile-sub' }, T('잠김'))]);
       var wasHeld = bindTip(el, level.title);
       el.addEventListener('click', function () {
         if (wasHeld() || !open) return;
-        go('#/play/' + level.id);
+        openLevel(level);
       });
       return el;
     }
@@ -4783,9 +5441,9 @@ window.G507 = window.G507 || {};
     var stage = h('div', { id: 'stage' });
     var view = h('section', { class: 'play' },
       h('div', { class: 'play-bar' },
-        h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: function () { go('#/map'); } }, '← 지도'),
+        h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: function () { go('#/map'); } }, T('← 지도')),
         h('h2', null, h('small', null, 'Lv.' + level.id), ' ', level.title),
-        h('span', { class: 'me-score' }, fmt(total()) + '점'),
+        h('span', { class: 'me-score' }, fmt(total()) + T('점')),
         G.options.tools()),
       stage);
     return { view: view, start: function () {
@@ -4825,61 +5483,64 @@ window.G507 = window.G507 || {};
   function resultView(res) {
     var b = res.calc.breakdown, t = total();
     var nowTitle = score.titleFor(t), oldTitle = score.titleFor(res.before);
-    var list = levels(), next = list[list.indexOf(res.level) + 1];
+    var list = levels(), next = nextAfter(res.level.id);
+    var then3d = G.gameSettings.mode === '2d3d';   // 2D를 맞혔으니 같은 레벨을 3D로
     var band = bandOf(res.level);
-    var bandDone = res.previous === null && list.every(function (l) { return bandOf(l) !== band || !!state.progress[l.id]; });
+    var bandDone = res.previous === null && list.indexOf(res.level) >= 0 && list.every(function (l) { return bandOf(l) !== band || !!state.progress[l.id]; });
 
     function row(label, value, cls) {
       return h('div', { class: 'row ' + (cls || '') }, h('dt', null, label), h('dd', null, value));
     }
     var saveBox = null;
     if (res.saveError) {
-      var text = h('span', null, '점수가 아직 저장되지 않았어요. ' + res.saveError);
+      var text = h('span', null, T('점수가 아직 저장되지 않았어요. {error}', { error: res.saveError }));
       saveBox = h('div', { class: 'form-error' }, text, ' ',
         h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: async function () {
           try { await db.saveResult(res.record); res.saveError = ''; render(); }
           catch (e) { text.textContent = errorText(e); }
-        } }, '다시 저장'));
+        } }, T('다시 저장')));
     }
 
     return h('section', { class: 'result card' },
       h('p', { class: 'muted' }, 'Lv.' + res.level.id + ' ' + res.level.title),
-      h('h2', null, '기계가 움직였어요!'),
+      h('h2', null, T('기계가 움직였어요!')),
       stars(res.calc.stars, 'big'),
-      h('p', { class: 'result-score' }, h('strong', { id: 'result-score' }, res.calc.score), '점'),
+      h('p', { class: 'result-score' }, h('strong', { id: 'result-score' }, res.calc.score), T('점')),
       h('dl', { class: 'breakdown' },
-        row('기본 점수', '+' + b.base),
-        row('다시 도전 ' + (res.run.attempts - 1) + '회', '−' + b.attemptPenalty, b.attemptPenalty ? 'minus' : ''),
-        row('힌트 ' + res.run.hintsUsed + '회', '−' + b.hintPenalty, b.hintPenalty ? 'minus' : ''),
-        row('빠른 해결 보너스 (' + Math.round(res.run.timeSec) + '초)', '+' + b.timeBonus, b.timeBonus ? 'plus' : '')),
+        row(T('기본 점수'), '+' + b.base),
+        row(T('다시 도전 {n}회', { n: res.run.attempts - 1 }), '−' + b.attemptPenalty, b.attemptPenalty ? 'minus' : ''),
+        row(T('힌트 {n}회', { n: res.run.hintsUsed }), '−' + b.hintPenalty, b.hintPenalty ? 'minus' : ''),
+        row(T('빠른 해결 보너스 ({n}초)', { n: Math.round(res.run.timeSec) }), '+' + b.timeBonus, b.timeBonus ? 'plus' : '')),
       res.previous !== null ? h('p', { class: 'muted' },
-        res.calc.score > res.previous ? '최고 기록을 새로 세웠어요! (이전 ' + res.previous + '점)'
-          : '이 레벨의 최고 점수 ' + res.previous + '점은 그대로 유지돼요.') : null,
+        T(res.calc.score > res.previous ? '최고 기록을 새로 세웠어요! (이전 {n}점)'
+          : '이 레벨의 최고 점수 {n}점은 그대로 유지돼요.', { n: res.previous })) : null,
       bandDone ? h('div', { class: 'band-done', role: 'status' },
-        h('strong', null, '🏁 ' + BANDS[band] + ' 단계 완료!'),
-        h('span', null, next ? '다음 단계에 도전해 보세요.' : '마지막 문제까지 해냈어요.')) : null,
+        h('strong', null, '🏁 ' + T('{band} 단계 완료!', { band: T(BANDS[band]) })),
+        h('span', null, T(next ? '다음 단계에 도전해 보세요.' : '마지막 문제까지 해냈어요.'))) : null,
       nowTitle.index > oldTitle.index ? h('div', { class: 'levelup', role: 'status' },
         h('div', { class: 'levelup-gears', 'aria-hidden': 'true' }, gear('gear'), gear('gear'), gear('gear')),
-        h('strong', null, '칭호 승급!'),
+        h('strong', null, T('칭호 승급!')),
         h('span', null, '‘' + oldTitle.name + '’ → ‘' + nowTitle.name + '’')) : null,
-      h('p', { class: 'total' }, '총점 ', h('strong', null, fmt(t)), '점'),
+      h('p', { class: 'total' }, T('총점 '), h('strong', null, fmt(t)), T('점')),
       titleProgress(t),
       saveBox,
       h('div', { class: 'actions' },
-        next ? h('button', { type: 'button', class: 'btn btn-primary', onclick: function () { go('#/play/' + next.id); } }, '다음 레벨 →') : null,
-        h('button', { type: 'button', class: 'btn btn-ghost', onclick: function () { go('#/play/' + res.level.id); } }, '다시 풀기'),
-        h('button', { type: 'button', class: next ? 'btn btn-ghost' : 'btn btn-primary', onclick: function () { go('#/map'); } }, '지도로')));
+        then3d ? h('button', { type: 'button', class: 'btn btn-primary', id: 'next',
+          onclick: function () { location.assign(url3d(res.level)); } }, T('다음: 3D로 풀기 →'))
+          : next ? h('button', { type: 'button', class: 'btn btn-primary', id: 'next', onclick: function () { openLevel(next); } }, T('다음 레벨 →')) : null,
+        h('button', { type: 'button', class: 'btn btn-ghost', onclick: function () { openLevel(res.level); } }, T('다시 풀기')),
+        h('button', { type: 'button', class: then3d || next ? 'btn btn-ghost' : 'btn btn-primary', onclick: function () { go('#/map'); } }, T('지도로'))));
   }
 
   /* ───── 랭킹 ───── */
   function rankingView() {
-    var body = h('div', null, h('p', { class: 'loading' }, '불러오는 중…'));
-    var view = h('section', { class: 'ranking card' }, h('h2', null, '랭킹 TOP 20'), body);
+    var body = h('div', null, h('p', { class: 'loading' }, T('불러오는 중…')));
+    var view = h('section', { class: 'ranking card' }, h('h2', null, T('랭킹 TOP 20')), body);
     db.getRanking(20).then(function (rows) {
       body.textContent = '';
-      if (!rows.length) { body.appendChild(h('p', { class: 'muted' }, '아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!')); return; }
+      if (!rows.length) { body.appendChild(h('p', { class: 'muted' }, T('아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!'))); return; }
       body.appendChild(h('table', null,
-        h('thead', null, h('tr', null, ['순위', '학번', '이름', '칭호', '총점'].map(function (x) { return h('th', { scope: 'col' }, x); }))),
+        h('thead', null, h('tr', null, ['순위', '학번', '이름', '칭호', '총점'].map(function (x) { return h('th', { scope: 'col' }, T(x)); }))),
         h('tbody', null, rows.map(function (r, i) {
           return h('tr', { class: String(r.studentId) === state.user.studentId ? 'mine' : null },
             h('td', { class: 'rank r' + (i + 1) }, i + 1),
@@ -4908,9 +5569,20 @@ window.G507 = window.G507 || {};
     var level = null;
 
     if (!state.user) route = 'login';
-    else if (route === 'play') {
+    else if (route === 'next') {
+      /* 3D 화면의 '다음' → #/next/N : 보이는 레벨 가운데 N 다음으로 */
+      var from = Number(parts[1]) || 0, target = from ? nextAfter(from) : null;
+      route = 'map';
+      if (target && unlocked(target)) {
+        if (G.gameSettings.mode === '3d') { location.replace(url3d(target)); return; }
+        if (G.engine) { route = 'play'; level = target; }
+      } else if (from && !target) {
+        state.flash = T(nextLevel() ? '마지막 레벨까지 왔어요! 아직 남은 레벨도 풀어 보세요.' : '🏁 모두 완료! 모든 레벨을 해냈어요.');
+      }
+    } else if (route === 'play') {
       level = levels().filter(function (l) { return String(l.id) === parts[1]; })[0];
       if (!level || !G.engine || !unlocked(level)) route = 'map';
+      else if (G.gameSettings.mode === '3d') { location.replace(url3d(level)); return; }
     } else if (route === 'result') {
       if (!state.result) route = 'map';
     } else if (route !== 'ranking') route = 'map';
@@ -4918,6 +5590,7 @@ window.G507 = window.G507 || {};
     var wanted = route === 'play' ? '#/play/' + level.id : '#/' + route;
     if (location.hash !== wanted) history.replaceState(null, '', wanted);
 
+    if (route !== 'map') state.flash = '';
     document.body.dataset.route = route;
     drawHeader(route);
     app.textContent = '';
@@ -4928,6 +5601,9 @@ window.G507 = window.G507 || {};
       var map = mapView();
       app.appendChild(map.view);
       map.start();
+      /* 지도에 올 때마다 설정을 다시 읽고, 달라졌으면 다시 그립니다 */
+      var seq = renderSeq;
+      loadSettings().then(function (changed) { if (changed && seq === renderSeq) render(); });
     }
     else if (route === 'result') app.appendChild(resultView(state.result));
     else if (route === 'ranking') app.appendChild(rankingView());
@@ -4943,6 +5619,8 @@ window.G507 = window.G507 || {};
   }
 
   async function start() {
+    /* 첫 화면 전에 설정을 읽되, 서버가 느리면 5초 뒤에는 그냥 시작합니다(늦게 오면 다음 화면부터 반영) */
+    var settingsReady = Promise.race([loadSettings(), new Promise(function (ok) { setTimeout(ok, 5000); })]);
     try {
       state.user = await db.currentUser();
       if (state.user) state.progress = await db.getProgress();
@@ -4950,7 +5628,15 @@ window.G507 = window.G507 || {};
       state.user = null;
       console.warn(e);
     }
+    await settingsReady;
     window.addEventListener('hashchange', render);
+    /* 3D 화면에서 '뒤로' 돌아와 화면이 그대로 되살아난 경우: 기록과 설정을 새로 읽습니다 */
+    window.addEventListener('pageshow', async function (e) {
+      if (!e.persisted || !state.user) return;
+      await loadSettings();
+      try { state.progress = await db.getProgress(); } catch (err) { console.warn(err); }
+      render();
+    });
     render();
   }
   start();
