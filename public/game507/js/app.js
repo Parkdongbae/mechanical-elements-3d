@@ -125,7 +125,8 @@
       h('a', { class: 'brand', href: '#/map' }, gear('gear brand-gear'), h('span', { class: 'brand-name' }, h('span', { class: 'brand-long' }, T('기계공방 ')), '507')),
       h('nav', { class: 'nav' },
         h('a', { href: '#/map', class: route === 'map' ? 'active' : null }, T('레벨 지도')),
-        h('a', { href: '#/ranking', class: route === 'ranking' ? 'active' : null }, T('랭킹'))),
+        h('a', { href: '#/ranking', class: route === 'ranking' ? 'active' : null }, T('랭킹')),
+        h('a', { href: '/game507-3d.html', title: T('3D로 자유롭게 해 보기 (100레벨)') }, T('3D 연습'))),
       h('div', { class: 'me' },
         h('span', { class: 'me-name' }, state.user.name),
         h('span', { class: 'badge' }, score.titleFor(t).name),
@@ -287,8 +288,7 @@
       h('div', { class: 'resume' + (resume ? ' sticky' : '') },
         resume ? h('button', { type: 'button', class: 'btn btn-primary btn-block', id: 'resume',
           onclick: function () { openLevel(resume); } }, T('▶ 이어서 하기 · Lv.{n}', { n: resume.id }))
-          : h('p', { class: 'all-clear' }, T(list.length ? '모든 레벨을 완료했어요! 원하는 레벨을 다시 풀어 보세요.' : '레벨을 준비하고 있어요.'))),
-      h('p', { class: 'sample3d' }, h('a', { href: '/game507-3d.html' }, T('3D로 자유롭게 해 보기 (100레벨)'))));
+          : h('p', { class: 'all-clear' }, T(list.length ? '모든 레벨을 완료했어요! 원하는 레벨을 다시 풀어 보세요.' : '레벨을 준비하고 있어요.'))));
 
     BANDS.forEach(function (ko, b) {
       var name = T(ko);
