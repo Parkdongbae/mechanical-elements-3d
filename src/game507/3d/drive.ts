@@ -112,7 +112,7 @@ export class Runner {
       if (s.kind === 'lin') lin = true;
       if (isRot(s) || s.kind === 'recip') { vmax = Math.max(vmax, s.speed); vmin = Math.min(vmin, s.speed); }
     }
-    this.w = Math.min(vmax ? Math.min(10 / vmax, Math.max(2.4, 0.6 / vmin)) : 2.4, 7);
+    this.w = Math.min(vmax ? Math.min(7 / vmax, Math.max(2.4, 0.6 / vmin)) : 2.4, 7);
     const d = (this.drive = new Drive(G, level, a, sim, upto));
     const lims: number[] = [];
     for (let i = 0; i < upto; i++) { const m = G.parts[partAt(level, a, i)!]!.maxIn; lims.push((typeof m === 'function' ? m(sg[i]!) : m) || Infinity); }

@@ -106,8 +106,9 @@ export function pressLever(g: THREE.Group, c: Ctx, hit: number, head: (ram: THRE
   const tool = grp(ram, 0, -len, 0);
   head(tool);
   // 지레 상자: 작은 움직임을 크게 바꾼다
-  const bx = grp(g, 0.2, 0, 0.02);
-  bx.add(B(0.3, 0.34, 0.34, M.iron()), C('z', 0.07, 0.02, M.yellow(), 0, 0, 0.18));
+  // 상자는 얇게 뒤쪽에 둔다: 지레 팔(z 0.095~0.185)이 흔들릴 때 상자 앞을 지나가며 파고들지 않게
+  const bx = grp(g, 0.2, 0, -0.03);
+  bx.add(B(0.3, 0.34, 0.16, M.iron()), C('z', 0.07, 0.02, M.yellow(), 0, 0, 0.09));
   c.stand(0.2, -0.15, 0, 'leg', 0.12);
   const i1 = C('x', 0.05, 0.5, M.steel(), 0, 0);
   const i2 = strut(0.045, M.steel());
@@ -124,7 +125,7 @@ export function pressLever(g: THREE.Group, c: Ctx, hit: number, head: (ram: THRE
       const ex = X + side * A * Math.sin(a); const ey = PY + side * A * Math.cos(a);
       pn.position.set(ex, ey, 0.14);
       i1.position.x = s.in * U - 0.05 + 0.0; i1.scale.x = 0.6;
-      i2.set(V(0.24, 0, 0.1), V(ex, ey, 0.1));
+      i2.set(V(0.24, 0, 0.1), V(ex, ey, 0.1)); i2.o.visible = Math.abs(ex - 0.24) > 0.05;
       ram.position.y = yPin(a);
       return d;
     }
