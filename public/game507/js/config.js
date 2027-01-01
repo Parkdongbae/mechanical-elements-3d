@@ -2,8 +2,8 @@
    anon(public) 키만 넣으세요. service_role 키는 절대 넣으면 안 됩니다. */
 window.G507 = window.G507 || {};
 G507.config = {
-  SUPABASE_URL: '',       // 예: 'https://xxxx.supabase.co'
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_URL: 'https://fuimplpiywlsddanypcv.supabase.co',      // 예: 'https://xxxx.supabase.co'
+  SUPABASE_ANON_KEY: 'sb_publishable_Y1g3JgbYQRAQL6Ora4BKgA_LxRzXHj0', // 공개용(publishable) 키
   VIEWER_URL: '/game507-viewer.html', // 성공 후 보여 주는 3D 뷰어 주소. 비우면 3D 칸을 숨깁니다.
   TITLE_IMAGE: ''                    // 로그인 화면 그림(예: 'assets/title.png'). 비우면 표시하지 않습니다.
 };

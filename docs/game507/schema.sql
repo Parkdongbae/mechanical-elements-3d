@@ -9,8 +9,9 @@
 --     학생 계정은 s{학번}@gear507.example 형태의 가짜 주소라서 확인 메일을 받을 수 없습니다.
 --  4) Project Settings → API 의 Project URL 과 anon public 키를 public/game507/js/config.js 에 넣습니다.
 --     (service_role 키는 절대 넣지 마세요.)
---  5) 테스트 계정(99901 테스트학생 / 99902 테스트교사, 비밀번호 test1234)은
+--  5) 테스트 계정(99901 테스트학생 / 99902 테스트교사 / 99903 전체열기, 비밀번호 test1234)은
 --     SQL 로 만들지 않고, 게임의 회원가입 화면에서 직접 만들면 됩니다.
+--     학번이 999 로 시작하는 계정은 랭킹에서 본인에게만 보입니다.
 --
 -- 비밀번호를 잊은 학생은 Authentication → Users 에서 해당 계정을 삭제한 뒤
 -- 다시 가입하게 합니다. (삭제하면 점수도 함께 지워집니다.)
@@ -90,6 +91,7 @@ as $$
          sum(r.score)::bigint
     from public.profiles p
     join public.results r on r.user_id = p.id
+   where p.student_id !~ '^999' or p.id = auth.uid()   -- 테스트 계정(999xx)은 본인에게만 보입니다
    group by p.id
    order by 3 desc, p.student_id
    limit least(greatest(p_limit, 1), 100);
