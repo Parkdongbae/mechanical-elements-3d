@@ -1,0 +1,89 @@
+{
+ "no": 283,
+ "steps": [
+  {
+   "img": "steps/283/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 25 mm 16개로 잘라요. 자른 끝은 사포로 다듬어요. 본을 뒤판에 대고 꼬치 16개를 G8, G12, O8, O12, D3, D8, D12, D14, D15, R3, R8, R12, R14, R15, K3, K15 구멍의 돋움과 판을 지나 뒤판 뒷면까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "본(실린더를 새긴 뒤쪽 판, 톱니 굴대와 받침 돋움 한 몸)",
+     "n": 1,
+     "icon": "steps/283/part-panel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 16,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/283/step-02.webp",
+   "text": "톱니바퀴를 본 가운데의 굵은 기둥에 끼워요. 통의 깎은 면이 위를 보게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "톱니바퀴(이 18개, 손잡이를 끼우는 통 한 몸)",
+     "n": 1,
+     "icon": "steps/283/part-pinion.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/283/step-03.webp",
+   "text": "왼쪽 랙과 오른쪽 랙을 톱니바퀴 양옆에 앞에서 끼워요. 긴 홈 하나를 꼬치 두 개에 걸어요. 두 랙의 아래 끝 높이가 같게, 톱니가 물리게 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 랙(막대와 피스톤 한 몸)",
+     "n": 1,
+     "icon": "steps/283/part-rack-left.webp"
+    },
+    {
+     "kind": "print",
+     "label": "오른쪽 랙(막대와 피스톤 한 몸)",
+     "n": 1,
+     "icon": "steps/283/part-rack-right.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/283/step-04.webp",
+   "text": "살창 덮개를 꼬치 16개에 맞추어 돋움에 닿을 때까지 고르게 눌러요. 덮개 가운데 구멍으로 톱니바퀴의 통이 나와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "살창 덮개(멈춤 기둥 둘과 꼬치 돋움 한 몸)",
+     "n": 1,
+     "icon": "steps/283/part-cover.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/283/step-05.webp",
+   "text": "손잡이의 D 모양 구멍을 통의 깎은 면에 맞추어 끼워요. 알이 왼쪽 위를 보고, 바늘이 가운데 긴 금을 가리키면 두 랙의 눈금이 덮개 위로 3개씩 보여요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이(바늘과 알 한 몸)",
+     "n": 1,
+     "icon": "steps/283/part-handle.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/283/step-06.webp",
+   "text": "손잡이 알을 잡고 앞뒤(좌우)로 흔들어요. 덮개 위로 보이는 눈금 수를 왼쪽과 오른쪽에서 세어 더해 보고, 아래 피스톤이 어떻게 움직이는지 살펴봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
