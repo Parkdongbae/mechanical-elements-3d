@@ -6,7 +6,9 @@
   var header = document.getElementById('header');
 
   var BANDS = ['입문', '기초', '응용', '심화', '마스터'];
-  var state = { user: null, progress: {}, result: null };
+  var BAND_SIZE = 20;
+  function freshState() { return { user: null, progress: {}, result: null, openBands: {} }; }
+  var state = freshState();
   var renderSeq = 0;
   var mounted = false;
 
@@ -51,6 +53,12 @@
     var list = levels(), i = list.indexOf(level);
     return i === 0 || !!state.progress[level.id] || !!(i > 0 && state.progress[list[i - 1].id]);
   }
+  /* 아직 못 깬 첫 레벨(앞 레벨을 모두 깼으므로 항상 열려 있음). 다 깼으면 undefined */
+  function nextLevel() {
+    return levels().filter(function (l) { return !state.progress[l.id]; })[0];
+  }
+  function bandOf(level) { return Math.ceil(level.id / BAND_SIZE) - 1; }
+  function fmt(n) { return n.toLocaleString('ko-KR'); }
   function maskId(id) {
     id = String(id);
     return id.charAt(0) + '**' + id.slice(3);
@@ -79,13 +87,13 @@
       h('div', { class: 'me' },
         h('span', { class: 'me-name' }, state.user.name),
         h('span', { class: 'badge' }, score.titleFor(t).name),
-        h('span', { class: 'me-score' }, t.toLocaleString('ko-KR') + '점'),
+        h('span', { class: 'me-score' }, fmt(t) + '점'),
         h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: logout }, '로그아웃'))
     ]);
   }
   async function logout() {
     try { await db.signOut(); } catch (e) { console.warn(e); }
-    state = { user: null, progress: {}, result: null };
+    state = freshState();
     go('#/login');
   }
 
@@ -166,31 +174,99 @@
     return h('div', { class: 'title-progress' },
       h('div', { class: 'title-row' },
         h('span', { class: 'badge' }, info.name),
-        h('span', { class: 'muted' }, info.next ? '‘' + info.next + '’까지 ' + info.toNext + '점' : '최고 칭호 달성!')),
+        h('span', { class: 'muted' }, info.next ? '‘' + info.next + '’까지 ' + fmt(info.toNext) + '점' : '최고 칭호 달성!')),
       h('div', { class: 'bar', role: 'progressbar', 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100 },
         h('div', { class: 'bar-fill', style: 'width:' + pct + '%' })));
   }
 
+  function bar(pct, label, cls) {
+    return h('div', { class: 'bar ' + (cls || ''), role: 'progressbar', 'aria-label': label,
+      'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100 },
+      h('div', { class: 'bar-fill', style: 'width:' + pct + '%' }));
+  }
+
+  /* 타일 제목 말풍선: 마우스를 올리거나, 손가락으로 길게 누르면 보입니다 */
+  var tip = null;
+  function hideTip() { if (tip) { tip.remove(); tip = null; } }
+  function showTip(el, text) {
+    hideTip();
+    tip = h('div', { class: 'tile-tip', role: 'tooltip' }, text);
+    document.body.appendChild(tip);
+    var r = el.getBoundingClientRect(), w = tip.offsetWidth;
+    var x = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 8));
+    var y = r.top - tip.offsetHeight - 8;
+    tip.style.left = x + 'px';
+    tip.style.top = (y < 8 ? r.bottom + 8 : y) + 'px';
+  }
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  function bindTip(el, text) {
+    var timer = 0, held = false;
+    function cancel() { clearTimeout(timer); }
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') showTip(el, text); });
+    el.addEventListener('pointerleave', function () { cancel(); hideTip(); });
+    el.addEventListener('pointerdown', function (e) {
+      held = false;
+      if (e.pointerType === 'mouse') return;
+      cancel();
+      timer = setTimeout(function () { held = true; showTip(el, text); }, 450);
+    });
+    el.addEventListener('pointerup', cancel);
+    el.addEventListener('pointercancel', function () { cancel(); hideTip(); });
+    el.addEventListener('focus', function () { if (el.matches(':focus-visible')) showTip(el, text); });
+    el.addEventListener('blur', hideTip);
+    el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    /* 길게 누른 뒤 손을 뗄 때는 레벨로 들어가지 않음 */
+    return function wasHeld() { var v = held; held = false; return v; };
+  }
+
   function mapView() {
     var list = levels();
-    var byFull = {};
-    list.forEach(function (l) { byFull[l.fullLevel] = l; });
+    var byId = {};
+    list.forEach(function (l) { byId[l.id] = l; });
     var cleared = list.filter(function (l) { return state.progress[l.id]; }).length;
+    var resume = nextLevel();
+    var focusBand = resume ? bandOf(resume) : 0;
+    var focusEl = null;
 
     var root = h('section', { class: 'map' },
       h('div', { class: 'card summary' },
         h('h2', null, '레벨 지도'),
-        h('p', { class: 'muted' }, '지금은 샘플 ' + list.length + '개 레벨을 할 수 있어요. 완료 ' + cleared + '/' + list.length),
-        titleProgress(total())));
+        h('p', { class: 'muted' }, '완료 ' + cleared + ' / ' + list.length + ' 레벨'),
+        titleProgress(total())),
+      h('div', { class: 'resume' + (resume ? ' sticky' : '') },
+        resume ? h('button', { type: 'button', class: 'btn btn-primary btn-block', id: 'resume',
+          onclick: function () { go('#/play/' + resume.id); } }, '▶ 이어서 하기 · Lv.' + resume.id)
+          : h('p', { class: 'all-clear' }, list.length ? '모든 레벨을 완료했어요! 원하는 레벨을 다시 풀어 보세요.' : '레벨을 준비하고 있어요.')));
 
-    BANDS.forEach(function (band, b) {
-      var grid = h('div', { class: 'tiles' });
-      for (var n = b * 10 + 1; n <= b * 10 + 10; n++) grid.appendChild(tile(n, byFull[n]));
-      root.appendChild(h('div', { class: 'band card' },
-        h('h3', null, band, h('small', null, (b * 10 + 1) + '~' + (b * 10 + 10))),
-        grid));
+    BANDS.forEach(function (name, b) {
+      var first = b * BAND_SIZE + 1, last = first + BAND_SIZE - 1;
+      var have = list.filter(function (l) { return bandOf(l) === b; });
+      var done = have.filter(function (l) { return state.progress[l.id]; }).length;
+      var grid = h('div', { class: 'tiles', id: 'band-' + (b + 1) });
+      for (var n = first; n <= last; n++) grid.appendChild(tile(n, byId[n]));
+      /* 직접 접거나 편 단계는 그대로, 나머지는 이어서 할 단계만 펼침 */
+      grid.hidden = !(b in state.openBands ? state.openBands[b] : b === focusBand);
+
+      var head = h('button', { type: 'button', class: 'band-head', 'aria-expanded': String(!grid.hidden), 'aria-controls': grid.id,
+        onclick: function () {
+          hideTip();
+          grid.hidden = !grid.hidden;
+          state.openBands[b] = !grid.hidden;
+          head.setAttribute('aria-expanded', String(!grid.hidden));
+        } },
+        h('span', { class: 'band-arrow', 'aria-hidden': 'true' }),
+        h('span', { class: 'band-name' }, name, h('small', null, first + '~' + last)),
+        h('span', { class: 'band-count' }, have.length ? done + ' / ' + have.length : '준비 중'),
+        bar(have.length ? Math.round(done / have.length * 100) : 0, name + ' 진행률', 'band-bar'));
+
+      var box = h('div', { class: 'band card' }, h('h3', null, head), grid);
+      if (b === focusBand) focusEl = box;
+      root.appendChild(box);
     });
-    return root;
+    return { view: root, start: function () {
+      if (focusBand > 0) focusEl.scrollIntoView({ block: 'start' });
+    } };
 
     function tile(n, level) {
       var num = h('span', { class: 'tile-num' }, n);
@@ -200,17 +276,21 @@
       }
       var done = state.progress[level.id];
       var open = unlocked(level);
-      return h('button', {
+      var el = h('button', {
         type: 'button',
-        class: 'tile ' + (done ? 'done' : open ? 'open' : 'locked'),
+        class: 'tile ' + (done ? 'done' : open ? 'open' : 'locked') + (level === resume ? ' current' : ''),
         'data-level': level.id,
-        disabled: !open,
-        title: level.title,
-        'aria-label': n + '레벨 ' + level.title + (open ? '' : ' 잠김'),
-        onclick: function () { go('#/play/' + level.id); }
+        'aria-disabled': open ? null : 'true',
+        'aria-label': n + '레벨 ' + level.title + (done ? ' 별 ' + done.stars + '개' : open ? '' : ' 잠김')
       }, num,
         done ? stars(done.stars) : open ? h('span', { class: 'tile-sub' }, '도전!')
           : [h('span', { class: 'lock', 'aria-hidden': 'true' }), h('span', { class: 'tile-sub' }, '잠김')]);
+      var wasHeld = bindTip(el, level.title);
+      el.addEventListener('click', function () {
+        if (wasHeld() || !open) return;
+        go('#/play/' + level.id);
+      });
+      return el;
     }
   }
 
@@ -220,8 +300,8 @@
     var view = h('section', { class: 'play' },
       h('div', { class: 'play-bar' },
         h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: function () { go('#/map'); } }, '← 지도'),
-        h('h2', null, h('small', null, 'Lv.' + level.fullLevel), ' ', level.title),
-        h('span', { class: 'me-score' }, total().toLocaleString('ko-KR') + '점')),
+        h('h2', null, h('small', null, 'Lv.' + level.id), ' ', level.title),
+        h('span', { class: 'me-score' }, fmt(total()) + '점')),
       stage);
     return { view: view, start: function () {
       var seq = renderSeq, handled = false;
@@ -259,6 +339,8 @@
     var b = res.calc.breakdown, t = total();
     var nowTitle = score.titleFor(t), oldTitle = score.titleFor(res.before);
     var list = levels(), next = list[list.indexOf(res.level) + 1];
+    var band = bandOf(res.level);
+    var bandDone = res.previous === null && list.every(function (l) { return bandOf(l) !== band || !!state.progress[l.id]; });
 
     function row(label, value, cls) {
       return h('div', { class: 'row ' + (cls || '') }, h('dt', null, label), h('dd', null, value));
@@ -274,7 +356,7 @@
     }
 
     return h('section', { class: 'result card' },
-      h('p', { class: 'muted' }, 'Lv.' + res.level.fullLevel + ' ' + res.level.title),
+      h('p', { class: 'muted' }, 'Lv.' + res.level.id + ' ' + res.level.title),
       h('h2', null, '기계가 움직였어요!'),
       stars(res.calc.stars, 'big'),
       h('p', { class: 'result-score' }, h('strong', { id: 'result-score' }, res.calc.score), '점'),
@@ -286,8 +368,14 @@
       res.previous !== null ? h('p', { class: 'muted' },
         res.calc.score > res.previous ? '최고 기록을 새로 세웠어요! (이전 ' + res.previous + '점)'
           : '이 레벨의 최고 점수 ' + res.previous + '점은 그대로 유지돼요.') : null,
-      nowTitle.index > oldTitle.index ? h('p', { class: 'levelup' }, '칭호 승급! 이제 당신은 ‘' + nowTitle.name + '’') : null,
-      h('p', { class: 'total' }, '총점 ', h('strong', null, t.toLocaleString('ko-KR')), '점'),
+      bandDone ? h('div', { class: 'band-done', role: 'status' },
+        h('strong', null, '🏁 ' + BANDS[band] + ' 단계 완료!'),
+        h('span', null, next ? '다음 단계에 도전해 보세요.' : '마지막 문제까지 해냈어요.')) : null,
+      nowTitle.index > oldTitle.index ? h('div', { class: 'levelup', role: 'status' },
+        h('div', { class: 'levelup-gears', 'aria-hidden': 'true' }, gear('gear'), gear('gear'), gear('gear')),
+        h('strong', null, '칭호 승급!'),
+        h('span', null, '‘' + oldTitle.name + '’ → ‘' + nowTitle.name + '’')) : null,
+      h('p', { class: 'total' }, '총점 ', h('strong', null, fmt(t)), '점'),
       titleProgress(t),
       saveBox,
       h('div', { class: 'actions' },
@@ -311,7 +399,7 @@
             h('td', null, maskId(r.studentId)),
             h('td', { class: 'nm' }, r.name),
             h('td', { class: 'tt' }, score.titleFor(r.total).name),
-            h('td', { class: 'num' }, r.total.toLocaleString('ko-KR')));
+            h('td', { class: 'num' }, fmt(r.total)));
         }))));
     }).catch(function (e) {
       body.textContent = '';
@@ -323,6 +411,7 @@
   /* ───── 라우터 ───── */
   function render() {
     renderSeq++;
+    hideTip();
     if (mounted) {
       mounted = false;
       try { G.engine.unmount(); } catch (e) { console.warn(e); }
@@ -348,7 +437,11 @@
     window.scrollTo(0, 0);
 
     if (route === 'login') app.appendChild(loginView());
-    else if (route === 'map') app.appendChild(mapView());
+    else if (route === 'map') {
+      var map = mapView();
+      app.appendChild(map.view);
+      map.start();
+    }
     else if (route === 'result') app.appendChild(resultView(state.result));
     else if (route === 'ranking') app.appendChild(rankingView());
     else {

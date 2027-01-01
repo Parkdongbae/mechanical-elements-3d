@@ -31,7 +31,9 @@
 
   /* ───────── 로컬 모드 ───────── */
   function localBackend() {
-    var K = { users: 'g507.users', results: 'g507.results', session: 'g507.session' };
+    /* results.v2: 100레벨용. 5레벨 샘플의 기록(g507.results)은 레벨 번호 뜻이 달라져 버리고, 계정은 그대로 둡니다 */
+    var K = { users: 'g507.users', results: 'g507.results.v2', session: 'g507.session' };
+    var OLD_RESULTS = 'g507.results';
     function read(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
     function write(key, v) {
       try { localStorage.setItem(key, JSON.stringify(v)); }
@@ -49,21 +51,33 @@
       return { name: name, salt: salt, hash: await hash(password, salt) };
     }
 
-    /* 테스트 계정 2개를 처음 한 번 만듭니다 */
+    /* 테스트 계정: 99901(빈 계정), 99902(점수 몇 개), 99903(모든 레벨 열림) */
     var seeding = null;
     function ready() {
       if (!seeding) seeding = (async function () {
-        var users = read(K.users);
-        if (users['99901'] && users['99902']) return;
+        localStorage.removeItem(OLD_RESULTS);
         if (!window.crypto || !crypto.subtle) return;
-        if (!users['99901']) users['99901'] = await makeUser('테스트학생', 'test1234');
-        if (!users['99902']) {
-          users['99902'] = await makeUser('테스트교사', 'test1234');
-          var results = read(K.results);
+        var added = {};
+        var existing = read(K.users);
+        if (!existing['99901']) added['99901'] = await makeUser('테스트학생', 'test1234');
+        if (!existing['99902']) added['99902'] = await makeUser('테스트교사', 'test1234');
+        if (!existing['99903']) {
+          added['99903'] = await makeUser('전체열기', 'test1234');
+          added['99903'].openAll = true;
+        }
+        /* 비밀번호 해시를 만드는 동안 다른 탭이 저장했을 수 있어 다시 읽습니다 */
+        var users = Object.assign(added, read(K.users));
+        var results = read(K.results);
+        if (users['99902'].name === '테스트교사' && !results['99902']) {
           results['99902'] = { 1: { score: 112, stars: 3 }, 2: { score: 105, stars: 2 }, 3: { score: 90, stars: 2 } };
-          write(K.results, results);
+        }
+        /* 전체열기 계정은 지금 있는 모든 레벨을 별 1개·낮은 점수로 완료 처리(직접 푼 기록은 유지) */
+        if (users['99903'].openAll) {
+          var mine = results['99903'] || (results['99903'] = {});
+          (G.levels || []).forEach(function (l) { if (!mine[l.id]) mine[l.id] = { score: 10, stars: 1 }; });
         }
         write(K.users, users);
+        write(K.results, results);
       })().catch(function (e) { seeding = null; throw e; });
       return seeding;
     }

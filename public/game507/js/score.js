@@ -3,10 +3,10 @@
   var G = window.G507 = window.G507 || {};
 
   var titles = [
-    { min: 0, name: '견습생' }, { min: 150, name: '조수' }, { min: 400, name: '테크니션' },
-    { min: 800, name: '숙련공' }, { min: 1400, name: '기능장' }, { min: 2200, name: '엔지니어' },
-    { min: 3200, name: '수석 엔지니어' }, { min: 4400, name: '설계 마스터' },
-    { min: 5800, name: '발명가' }, { min: 7500, name: '기계의 거장' }
+    { min: 0, name: '견습생' }, { min: 500, name: '조수' }, { min: 1500, name: '테크니션' },
+    { min: 3000, name: '숙련공' }, { min: 5000, name: '기능장' }, { min: 7500, name: '엔지니어' },
+    { min: 10500, name: '수석 엔지니어' }, { min: 14000, name: '설계 마스터' },
+    { min: 18000, name: '발명가' }, { min: 22000, name: '기계의 거장' }
   ];
 
   function calc(r) {

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>loads3 개발 확인</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/engine.css">
+  <style>
+    body { margin: 8px; font-family: sans-serif; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid iframe { width: 100%; height: 620px; border: 1px solid #ccc; }
+    .grid p { margin: 0 0 2px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="../js/parts/gear.js"></script>
+  <script src="../js/parts/belt.js"></script>
+  <script src="../js/parts/pulley.js"></script>
+  <script src="../js/parts/crank.js"></script>
+  <script src="../js/parts/cam.js"></script>
+  <script src="../js/parts/ratchet.js"></script>
+  <script src="../js/parts/screw.js"></script>
+  <script src="../js/parts/pump.js"></script>
+  <script src="../js/parts/steam.js"></script>
+  <script src="../js/parts/tool.js"></script>
+  <script src="../js/sources.js"></script>
+  <script src="../js/loads.js"></script>
+  <script src="../js/loads3.js"></script>
+  <script>
+  /* 부품 없이 '동력원 → 부하' 로 바로 잇는다. ?case=번호 이면 한 장면만, 없으면 전부(iframe). */
+  (function (G) {
+    var CASES = [
+      ['water_tank', '성공', { kind: 'flow', traits: { held: true } }],
+      ['water_tank', '실패: 붙잡는 부품 없음', { kind: 'flow' }],
+      ['fountain', '성공(빠르기 8)', { kind: 'flow', speed: 8 }],
+      ['fountain', '실패: 느림', { kind: 'flow' }],
+      ['forge_fire', '성공', { kind: 'flow' }],
+      ['forge_fire', '실패: 회전이 들어옴', { kind: 'rot' }],
+      ['whistle', '성공', { kind: 'steam', traits: { safe: true } }, { traits: ['safe'] }],
+      ['whistle', '실패: 안전장치 없음', { kind: 'steam' }, { traits: ['safe'] }],
+      ['bell', '성공(한 번 당김)', { kind: 'lin', axis: 'v' }],
+      ['bell', '성공(왕복)', { kind: 'recip', axis: 'v' }],
+      ['bell', '실패: 좌우 운동', { kind: 'lin', axis: 'h' }],
+      ['elevator', '성공', { kind: 'lin', force: 16, speed: 0.25, traits: { held: true } }],
+      ['elevator', '실패: 안 잠김', { kind: 'lin', force: 4 }],
+      ['jack_car', '성공', { kind: 'lin', force: 16, traits: { selfLock: true } }],
+      ['jack_car', '실패: 힘 부족', { kind: 'lin', traits: { held: true } }],
+      ['train_wheel', '성공', { kind: 'rot', traits: { smooth: true } }],
+      ['train_wheel', '실패: 사점', { kind: 'rot' }],
+      ['paddle_boat', '성공', { kind: 'rot', traits: { smooth: true } }],
+      ['paddle_boat', '실패: 너무 빠름', { kind: 'rot', speed: 8, traits: { smooth: true } }]
+    ];
+    var root = document.getElementById('root'), q = new URLSearchParams(location.search).get('case');
+    if (q === null) {
+      root.className = 'grid';
+      CASES.forEach(function (c, i) {
+        var d = document.createElement('div');
+        d.innerHTML = '<p>' + c[0] + ' — ' + c[1] + '</p><iframe src="?case=' + i + '" title="' + c[0] + '"></iframe>';
+        root.appendChild(d);
+      });
+      return;
+    }
+    var c = CASES[+q];
+    G.registerSource({ id: 'dev_src', name: '시험 신호', signal: G.sig(c[2]), draw: function (cell) {
+      cell.kit.rect(cell.g, 40, 70, 80, 60, cell.kit.C.steel, 8); cell.kit.label(cell.g, 80, 107, '신호');
+    } });
+    G.engine.mount(root, { id: 'dev', title: G.loads[c[0]].name + ' — ' + c[1], goal: '부하 그림 확인', source: 'dev_src', chain: [], load: c[0], need: c[3] || {}, tray: [], solution: {}, explain: '개발 확인용', hint: '' }, {});
+    document.querySelector('.eng-btn-run').click();
+  })(window.G507);
+  </script>
+</body>
+</html>
