@@ -43,6 +43,10 @@ export interface G507Api {
   sources: Record<string, { name: string }>;
   loads: Record<string, { name: string }>;
   simulate(level: Level, assignment: Assignment): SimResult;
+  /** 소리 모듈(sound.js)로 가는 이벤트. 이름은 settings.js 참고 */
+  emit?(type: string, data?: Record<string, unknown>): void;
+  /** 홈 링크·설정·안내문(options.js) */
+  options?: { homeLink(): HTMLElement | null; tools(): HTMLElement; noticeOnce(page: string): void };
 }
 
 export const g507 = (): G507Api | undefined => (window as unknown as { G507?: G507Api }).G507;
