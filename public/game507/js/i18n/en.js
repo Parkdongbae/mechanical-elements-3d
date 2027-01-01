@@ -269,7 +269,7 @@
     "총점": "Total score",
     "교사용 관리 페이지": "Teacher admin page",
     "교사용": "For teachers",
-    "3D로 보기 →": "See it in 3D →",
+    "3D로 보기": "See it in 3D",
     "마지막 레벨까지 왔어요! 아직 남은 레벨도 풀어 보세요.": "You made it to the last level! Try solving the remaining levels too.",
     "🏁 모두 완료! 모든 레벨을 해냈어요.": "🏁 All done! You finished every level."
   };

@@ -734,7 +734,7 @@ window.G507 = window.G507 || {};
     "총점": "Total score",
     "교사용 관리 페이지": "Teacher admin page",
     "교사용": "For teachers",
-    "3D로 보기 →": "See it in 3D →",
+    "3D로 보기": "See it in 3D",
     "마지막 레벨까지 왔어요! 아직 남은 레벨도 풀어 보세요.": "You made it to the last level! Try solving the remaining levels too.",
     "🏁 모두 완료! 모든 레벨을 해냈어요.": "🏁 All done! You finished every level."
   };
@@ -5541,11 +5541,12 @@ window.G507.i18n.apply();
       titleProgress(t),
       saveBox,
       h('div', { class: 'actions' },
-        then3d ? h('button', { type: 'button', class: 'btn btn-primary', id: 'next',
-          onclick: function () { location.assign(url3dWatch(res.level)); } }, T('3D로 보기 →'))
-          : next ? h('button', { type: 'button', class: 'btn btn-primary', id: 'next', onclick: function () { openLevel(next); } }, T('다음 레벨 →')) : null,
+        next ? h('button', { type: 'button', class: 'btn btn-primary', id: 'next', onclick: function () { openLevel(next); } }, T('다음 레벨 →')) : null,
+        // 3D 는 보고 싶을 때만: 다음 레벨로 바로 갈 수 있다
+        then3d ? h('button', { type: 'button', class: 'btn btn-ghost', id: 'see3d',
+          onclick: function () { location.assign(url3dWatch(res.level)); } }, T('3D로 보기')) : null,
         h('button', { type: 'button', class: 'btn btn-ghost', onclick: function () { openLevel(res.level); } }, T('다시 풀기')),
-        h('button', { type: 'button', class: then3d || next ? 'btn btn-ghost' : 'btn btn-primary', onclick: function () { go('#/map'); } }, T('지도로'))));
+        h('button', { type: 'button', class: next ? 'btn btn-ghost' : 'btn btn-primary', onclick: function () { go('#/map'); } }, T('지도로'))));
   }
 
   /* ───── 랭킹 ───── */
