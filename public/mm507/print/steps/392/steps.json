@@ -1,0 +1,146 @@
+{
+ "no": 392,
+ "steps": [
+  {
+   "img": "steps/392/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 35 mm 꼬치 1개, 30 mm 꼬치 1개, 20 mm 꼬치 1개, 15 mm 꼬치 14개로 잘라요. 자른 끝은 사포로 다듬어요. 본판을 뒤판에 대고 15 mm 꼬치 12개를 G5, O5, H5, N5, G7, O7, G14, O14, G15, O15, J15, L15 구멍에 앞 끝이 판과 나란해지게 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "본판(위 팔, 걸이 못, 작업대 선반과 자를 나무가 한 몸)",
+     "n": 1,
+     "icon": "steps/392/part-panel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 12,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/392/step-02.webp",
+   "text": "35 mm 꼬치 1개를 K14 구멍에, 20 mm 꼬치 1개를 K10 구멍에 뒤판 뒷면까지 꽂아요. 이 두 꼬치가 톱의 긴 홈에 들어가 톱을 곧게 이끌어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/392/step-03.webp",
+   "text": "15 mm 꼬치 1개를 K4 구멍(바퀴 축)에 꽂아요. 30 mm 꼬치 1개를 바퀴의 돌기 구멍에 뒷면과 꼭 맞게 끼워 크랭크 핀을 만들어요. 바퀴를 축에 끼우고 2 mm 고리를 가운데의 오목한 자리에 눌러 넣어요. 바퀴가 술술 돌아야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "크랭크 바퀴(돌림 바퀴)",
+     "n": 1,
+     "icon": "steps/392/part-wheel.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/392/step-04.webp",
+   "text": "톱 막대의 아래 막힌 구멍에 15 mm 꼬치 1개를 바닥까지 꽂아요. 톱 막대의 위아래 긴 홈을 두 안내 꼬치에 걸어 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "톱 막대(새긴 톱니, 긴 홈, 고무줄 못이 한 몸)",
+     "n": 1,
+     "icon": "steps/392/part-saw.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/392/step-05.webp",
+   "text": "위 안내 꼬치 끝에 마개를 눌러 끼워요. 톱이 술술 움직일 만큼만 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "위 안내 마개",
+     "n": 1,
+     "icon": "steps/392/part-cap.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/392/step-06.webp",
+   "text": "연결 막대를 크랭크 핀과 톱의 핀에 걸어요. 두 핀에 2 mm 멈춤 고리를 하나씩 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "연결 막대",
+     "n": 1,
+     "icon": "steps/392/part-rod.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/392/step-07.webp",
+   "text": "고무줄의 한쪽 끝을 톱 막대 위의 못에, 다른 쪽 끝을 위 팔의 못에 걸어요. 바퀴 아래쪽 둘레에 손가락을 대고 천천히 밀어 돌리면 톱이 작업대 사이를 지나 오르내려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "고무줄",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  }
+ ]
+}
