@@ -892,13 +892,24 @@ window.G507 = window.G507 || {};
     function say(text, kind) { msg.textContent = text; msg.className = 'eng-msg' + (kind ? ' eng-msg-' + kind : ''); }
 
     /* --- 부품 상자 --- */
-    var items = [];
+    var items = [], lastTap = { i: -1, t: 0 };
     level.tray.forEach(function (id, i) {
       var P = G507.parts[id], b = h('button', 'eng-part', tray); b.type = 'button'; b.dataset.part = id;
       h('span', 'eng-part-icon', b).innerHTML = P.icon; h('span', 'eng-part-name', b, P.name); items.push(b);
       on(b, 'click', function () {
         if (dragged) { dragged = false; return; }
         if (S.mode === 'success') return;
+        // 같은 부품을 빠르게 두 번 누르면(더블 클릭·더블 탭) 빈칸에 바로 끼운다
+        var now = Date.now(), dbl = lastTap.i === i && now - lastTap.t < 450; lastTap = { i: dbl ? -1 : i, t: now };
+        if (dbl) {
+          stopFail();
+          var free = slots.filter(function (k) { return S.slots[k] === null; }), at = slots.filter(function (k) { return S.slots[k] === i; })[0];
+          if (at) { S.selected = null; say('이미 끼운 부품이에요. 작동! 버튼을 눌러 확인해 보세요.'); paint(); }
+          else if (free.length) put(free[0], i);
+          else if (slots.length === 1) put(slots[0], i);
+          else { S.selected = i; say('빈칸이 없어요. 바꿀 칸을 눌러 이 부품으로 바꾸세요.'); paint(); }
+          return;
+        }
         stopFail(); S.selected = S.selected === i ? null : i;
         if (S.selected !== null) say(P.name + ': ' + P.desc + ' — 빈칸을 눌러 끼우세요.'); else say('부품을 골라 빈칸에 끼우세요.');
         paint();
@@ -1194,7 +1205,7 @@ window.G507 = window.G507 || {};
     S.narrow = root.clientWidth > 0 && root.clientWidth < 600; root.classList.toggle('eng-narrow', S.narrow); root.classList.toggle('eng-long', n > 2);
     if (window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(root); } else on(window, 'resize', fit);
 
-    say('부품을 골라 빈칸에 끼우세요. 끌어다 놓아도 돼요.');
+    say('부품을 골라 빈칸에 끼우세요. 두 번 누르거나 끌어다 놓아도 돼요.');
     rebuild();
     cur = { root: root, stop: function () { cancelAnimationFrame(S.raf); S.mode = 'dead'; if (ro) ro.disconnect(); offs.forEach(function (fn) { fn(); }); container.textContent = ''; } };
   }
