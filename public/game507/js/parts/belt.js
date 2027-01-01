@@ -75,7 +75,7 @@
       return { update: function (t, x, y, s) { ta(s.in); tb(s.in); var p = prongs(da, Math.cos(s.in + 0.5)), q = prongs(db, Math.sin(s.in + 0.5)); fa(p.d); fb(q.d); cr.setAttribute('d', p.c + q.c); } };
     } });
 
-  add({ id: 'clutch', name: '마찰 클러치', cat: 'tool', movementNo: 47, desc: '마주 보는 두 원판을 붙이면 함께 돌고, 떼면 헛돌아요. 모터를 끄지 않고도 기계를 켜고 끌 수 있어요.',
+  add({ id: 'clutch', name: '마찰 클러치', clutch: true, cat: 'tool', movementNo: 47, desc: '마주 보는 두 원판을 붙이면 함께 돌고, 떼면 헛돌아요. 모터를 끄지 않고도 기계를 켜고 끌 수 있어요.',
     transform: function (s) { return sig(s, { traits: { switchable: true } }); }, ports: { in: { x: 34, y: 134 }, out: { x: 170, y: 62 } },
     draw: function (c) {
       var g = c.g, ux = 0.884, uy = -0.468; // 축 방향(앞 → 뒤)
@@ -84,9 +84,13 @@
       function disc(f, d, n) { var q = K.group(g), i; K.circle(q, 7 * ux, 7 * uy, 41, d); K.circle(q, 0, 0, 41, f); var m = K.group(q); K.circle(m, 0, 0, 29, d, { 'stroke-width': 2 }); for (i = 0; i < n; i++) K.circle(m, 20 * Math.cos(i * TAU / n), 20 * Math.sin(i * TAU / n), 5.5, C.hole, { 'stroke-width': 2 }); return { g: q, m: m }; }
       var b = disc(C.brass, C.brassD, 4), a = disc(C.redL, C.red, 4), ta = K.spinShaft(g, 34, 134, 74, 113, 14);
       var lever = K.group(g); K.path(lever, 'M0 0L0 64', 'none', { 'stroke-width': 11 }); K.path(lever, 'M0 0L0 64', 'none', { stroke: C.teal, 'stroke-width': 6 }); K.circle(lever, 0, 0, 9, C.teal);
+      var tag = K.label(g, 100, 186, '', { 'font-size': 17 });
       return { update: function (t, x, y, s) {
-        var gap = s.mode === 'run' ? 22 * (1 - K.ease(t / 0.35)) : 22, px = 105 - 9 * ux - gap * ux, py = 97 - 9 * uy - gap * uy;
-        K.place(b.g, 105, 97); K.place(a.g, px, py); K.place(a.m, 0, 0, s.in); K.place(b.m, 0, 0, s.in); ta(s.in); tb(s.in); lever.setAttribute('transform', 'translate(' + (px - 30).toFixed(1) + ' 36) rotate(' + (gap * 0.5 - 14).toFixed(1) + ')');
+        var on = s.mode === 'run' ? (s.ok ? K.clutchGain(t) : 1) * K.ease(t / 0.35) : 0, gap = 22 * (1 - on),
+            word = s.mode === 'run' && s.ok ? (on > 0.5 ? '이음 → 돌아요' : '끊음 → 멈춰요') : '';
+        if (tag.textContent !== word) { tag.textContent = word; tag.setAttribute('fill', on > 0.5 ? C.green : C.bad); }
+        var px = 105 - 9 * ux - gap * ux, py = 97 - 9 * uy - gap * uy;
+        K.place(b.g, 105, 97); K.place(a.g, px, py); K.place(a.m, 0, 0, s.in); K.place(b.m, 0, 0, s.out); ta(s.in); tb(s.out); lever.setAttribute('transform', 'translate(' + (px - 30).toFixed(1) + ' 36) rotate(' + (gap * 0.5 - 14).toFixed(1) + ')');
       } };
     } });
 

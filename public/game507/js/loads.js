@@ -170,8 +170,10 @@
       K.path(saw, d + 'Z', C.steel, { 'stroke-width': 2 }); K.rect(saw, 10, 144, 78, 12, C.steel, 2);
       var dust = K.particles(g, 10, C.woodD, 3, function (u, i) { return [LX + (i % 2 ? 1 : -1) * (36 + 24 * u + i * 2), 162 + 120 * u * u]; });
       return { update: function (t, a, o, s) {
-        K.place(saw, s.in, 0); var cut = s.ok ? K.clamp((t - 0.5) * (thin ? 3.5 : 7), 0, CUT) : 0, cy = 164 + R - cut, h = Math.sqrt(Math.max(0, R * R - Math.pow(cy - 164, 2)));
-        K.place(log, 0, cy); kerf.setAttribute('d', cut <= 0 ? '' : thin ? 'M' + (LX - 78) + ' ' + (164 - cut) + 'h156v' + cut + 'h-156Z' : 'M' + (LX - h) + ' 164A' + R + ' ' + R + ' 0 0 1 ' + (LX + h) + ' 164Z'); dust(t, cut > 0 && cut < CUT);
+        K.place(saw, s.in, 0); var m = s.mem, going = m.px !== undefined && Math.abs(s.in - m.px) > 0.02; m.px = s.in; // 톱날이 움직일 때만 잘린다
+        if (!s.ok || t < 0.05) m.cut = 0; else if (going && t > 0.5) m.cut = Math.min(CUT, (m.cut || 0) + s.dt * (thin ? 3.5 : 7));
+        var cut = s.ok ? m.cut || 0 : 0, cy = 164 + R - cut, h = Math.sqrt(Math.max(0, R * R - Math.pow(cy - 164, 2)));
+        K.place(log, 0, cy); kerf.setAttribute('d', cut <= 0 ? '' : thin ? 'M' + (LX - 78) + ' ' + (164 - cut) + 'h156v' + cut + 'h-156Z' : 'M' + (LX - h) + ' 164A' + R + ' ' + R + ' 0 0 1 ' + (LX + h) + ' 164Z'); dust(t, going && cut > 0 && cut < CUT);
       } };
     } });
 
