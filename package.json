@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/game507/bundle.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
     "dev:check": "vite --config vite.check.config.ts",
     "mm:check": "node scripts/mm507/autocheck.mjs"

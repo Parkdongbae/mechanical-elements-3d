@@ -11,8 +11,8 @@ const verbose = process.argv.includes('--verbose') || process.argv.includes('-v'
 const only = arg('level', '');
 const dir = path.resolve(root, arg('dir', 'public/game507'));
 
-/* 게임 파일을 index.html 의 순서 그대로 불러온다(화면 코드는 제외) */
-const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+/* 게임 파일을 dev.html 의 순서 그대로 불러온다(화면 코드는 제외) */
+const html = fs.readFileSync(path.join(dir, 'dev.html'), 'utf8');
 const skip = /(config|db|score|app)\.js$/;
 const files = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).filter((f) => !/^https?:/.test(f) && !skip.test(f));
 const ctx = vm.createContext({ console, performance });
