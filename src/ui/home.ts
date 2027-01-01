@@ -217,6 +217,10 @@ ${this.modernGate()}
                 <span class="gate-row-t"><strong>3D 프린터 출력만으로 만들기</strong>
                 <span><strong>254</strong>가지 · 실제 출력 확인 <strong>5</strong> · 꼬치·고무줄·끈만 사요</span></span>${ICON.next}
               </a>
+              <a href="/mm507/automata/index.html">
+                <span class="gate-row-t"><strong>오토마타 만들기</strong>
+                <span>움직임 <strong>2</strong>가지를 골라 · 제미나이와 설계 · 공방에서 점검</span></span>${ICON.next}
+              </a>
             </nav>
           </section>`;
   }
