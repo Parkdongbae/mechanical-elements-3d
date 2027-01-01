@@ -6,6 +6,7 @@ const EN: Record<string, string> = {
   "← 게임으로": "← Back to game",
   "전체 보기": "Whole machine",
   "💡 힌트": "💡 Hint",
+  "3D로 보면 이렇게 움직여요": "Here it is moving in 3D",
   "3D 기계를 준비하는 중…": "Getting the 3D machine ready…",
   "기계 3D 장면. 끌어서 돌려 보고, 휠이나 두 손가락으로 크게 볼 수 있어요.": "3D view of the machine. Drag to turn it, and use the wheel or two fingers to zoom.",
   "레벨 고르기": "Choose a level",

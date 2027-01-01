@@ -734,7 +734,7 @@ window.G507 = window.G507 || {};
     "총점": "Total score",
     "교사용 관리 페이지": "Teacher admin page",
     "교사용": "For teachers",
-    "다음: 3D로 풀기 →": "Next: Solve in 3D →",
+    "3D로 보기 →": "See it in 3D →",
     "마지막 레벨까지 왔어요! 아직 남은 레벨도 풀어 보세요.": "You made it to the last level! Try solving the remaining levels too.",
     "🏁 모두 완료! 모든 레벨을 해냈어요.": "🏁 All done! You finished every level."
   };
@@ -5200,6 +5200,8 @@ window.G507.i18n.apply();
     }
   }
   function url3d(level) { return PLAY3D_URL + (PLAY3D_URL.indexOf('?') < 0 ? '?' : '&') + 'level=' + level.id + '&play=1'; }
+  /* '2D로 풀고 3D로 보기': 다시 풀지 않고 완성된 기계가 움직이는 모습만 본다 */
+  function url3dWatch(level) { return url3d(level) + '&watch=1'; }
   /* 레벨 열기: '3D만'이면 3D 화면으로, 나머지는 2D 풀이 화면으로 */
   function openLevel(level) {
     if (G.gameSettings.mode === '3d') location.assign(url3d(level));
@@ -5494,7 +5496,7 @@ window.G507.i18n.apply();
     var b = res.calc.breakdown, t = total();
     var nowTitle = score.titleFor(t), oldTitle = score.titleFor(res.before);
     var list = levels(), next = nextAfter(res.level.id);
-    var then3d = G.gameSettings.mode === '2d3d';   // 2D를 맞혔으니 같은 레벨을 3D로
+    var then3d = G.gameSettings.mode === '2d3d';   // 2D를 맞혔으니 같은 기계를 3D로 본다(다시 풀지 않는다)
     var band = bandOf(res.level);
     var bandDone = res.previous === null && list.indexOf(res.level) >= 0 && list.every(function (l) { return bandOf(l) !== band || !!state.progress[l.id]; });
 
@@ -5536,7 +5538,7 @@ window.G507.i18n.apply();
       saveBox,
       h('div', { class: 'actions' },
         then3d ? h('button', { type: 'button', class: 'btn btn-primary', id: 'next',
-          onclick: function () { location.assign(url3d(res.level)); } }, T('다음: 3D로 풀기 →'))
+          onclick: function () { location.assign(url3dWatch(res.level)); } }, T('3D로 보기 →'))
           : next ? h('button', { type: 'button', class: 'btn btn-primary', id: 'next', onclick: function () { openLevel(next); } }, T('다음 레벨 →')) : null,
         h('button', { type: 'button', class: 'btn btn-ghost', onclick: function () { openLevel(res.level); } }, T('다시 풀기')),
         h('button', { type: 'button', class: then3d || next ? 'btn btn-ghost' : 'btn btn-primary', onclick: function () { go('#/map'); } }, T('지도로'))));

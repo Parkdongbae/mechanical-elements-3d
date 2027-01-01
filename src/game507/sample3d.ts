@@ -18,6 +18,8 @@ const FAIL_WAIT = 2.6; // 기계가 막히는 모습을 먼저 보여 준 뒤 �
 const OK_WAIT: Record<string, number> = { saw: 7, lathe: 6, water_tank: 5.5 };
 const query = new URLSearchParams(location.search);
 const PLAY = query.get('play') === '1';
+/** 2D 로 풀고 3D 로 보기: 정답을 놓은 채로 바로 돌린다. 다시 풀지 않고 점수도 저장하지 않는다 */
+const WATCH = PLAY && query.get('watch') === '1';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 const canvas = document.querySelector<HTMLCanvasElement>('#scene')!;
@@ -310,7 +312,7 @@ async function main(G: G507Api): Promise<void> {
     shown = true;
     const box = $('result');
     box.className = `panel ${r.ok ? 'good' : 'bad'}`;
-    $('resultTitle').textContent = r.ok ? tr('성공!') : tr('앗, 아직이에요');
+    $('resultTitle').textContent = r.ok ? (WATCH ? tr('3D로 보면 이렇게 움직여요') : tr('성공!')) : tr('앗, 아직이에요');
     $('resultText').textContent = r.ok ? level.explain : r.fail;
     $('again').textContent = r.ok ? tr('다시 해 보기') : tr('고쳐서 다시 해 보기');
     $('again').className = r.ok ? 'btn btn-sub' : 'btn btn-main';
@@ -326,8 +328,8 @@ async function main(G: G507Api): Promise<void> {
       stopEl.textContent = '!';
       marks.append(stopEl);
     }
-    G.emit?.(r.ok ? 'success' : 'fail', { stuck: !r.mismatch && (r.show === 'jam' || r.show === 'weak') });
-    if (r.ok && PLAY) void record();
+    if (!WATCH) G.emit?.(r.ok ? 'success' : 'fail', { stuck: !r.mismatch && (r.show === 'jam' || r.show === 'weak') });
+    if (r.ok && PLAY && !WATCH) void record();
     refit();
   }
 
@@ -460,6 +462,11 @@ async function main(G: G507Api): Promise<void> {
     reset(guide());
     $('tray').scrollLeft = 0;
     frameView(true);
+    if (WATCH) { // 정답 부품을 놓고 바로 작동
+      for (const [s, id] of Object.entries(l.solution)) assign[s] = l.tray.findIndex((t, k) => t === id && !Object.values(assign).includes(k));
+      changed();
+      run();
+    }
   }
   const step = (d: number): void => { const l = levels[levels.indexOf(level) + d]; if (l) load(l.id); };
 
