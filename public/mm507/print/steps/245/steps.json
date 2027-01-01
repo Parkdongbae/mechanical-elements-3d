@@ -1,0 +1,82 @@
+{
+ "no": 245,
+ "steps": [
+  {
+   "img": "steps/245/step-01.webp",
+   "text": "꼬치를 잘라요. 20 mm 1개, 10 mm 12개예요. 자른 끝은 사포로 다듬어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/245/step-02.webp",
+   "text": "밑통을 홈 고리 아래에서 끼워 올려요. 밑통의 튀어나온 혀가 홈 고리의 틈에 들어가게 돌려 맞춰요. 긴 금과 짧은 금이 앞으로 와요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 고리(L 자 홈 + 뒤 날개)",
+     "n": 1,
+     "icon": "steps/245/part-collar.webp"
+    },
+    {
+     "kind": "print",
+     "label": "밑통(소켓 아래 덩이)",
+     "n": 1,
+     "icon": "steps/245/part-body.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/245/step-03.webp",
+   "text": "끼운 소켓을 뒤판 가운데 앞 바닥판에 세우고, 뒤 날개를 뒤판에 붙여 구멍을 맞춰요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/245/step-04.webp",
+   "text": "뒤판 뒤에서 10 mm 꼬치 12개를 F1, G1, O1, P1, F4, G4, O4, P4, F5, G5, O5, P5 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 12,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/245/step-05.webp",
+   "text": "20 mm 꼬치 1개를 막대 옆 구멍에 끝까지 눌러 박아요. 이것이 핀이에요. 핀을 왼쪽 앞의 세로 홈에 맞추고 막대를 끝까지 내려요. 막대의 금이 짧은 금 두 개와 줄이 맞아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "막대 A",
+     "n": 1,
+     "icon": "steps/245/part-rod.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/245/step-06.webp",
+   "text": "막대를 오른쪽으로 돌려 긴 금에 맞추고 위로 당겨 보세요. 핀이 턱에 걸려 안 빠져요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/245/step-07.webp",
+   "text": "왼쪽으로 돌려 짧은 금에 맞춘 뒤 당기면 쑥 빠져요. 넣고, 돌려 잠그고, 당겨 보기를 되풀이해요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
