@@ -112,7 +112,7 @@ export class Runner {
       if (s.kind === 'lin') lin = true;
       if (isRot(s) || s.kind === 'recip') { vmax = Math.max(vmax, s.speed); vmin = Math.min(vmin, s.speed); }
     }
-    this.w = Math.min(vmax ? Math.min(7 / vmax, Math.max(2.4, 0.6 / vmin)) : 2.4, 7);
+    this.w = Math.min(vmax ? Math.min(5 / vmax, Math.max(2.4, 0.6 / vmin)) : 2.4, 7);
     const d = (this.drive = new Drive(G, level, a, sim, upto));
     const lims: number[] = [];
     for (let i = 0; i < upto; i++) { const m = G.parts[partAt(level, a, i)!]!.maxIn; lims.push((typeof m === 'function' ? m(sg[i]!) : m) || Infinity); }
@@ -127,7 +127,7 @@ export class Runner {
         x = d.step(0.02);
         for (let i = 0; i <= upto; i++) if (sg[i]!.kind !== 'recip' && Math.abs(x[i]!.x - x0[i]!) >= lims[i]!) hit = true;
       }
-      this.w = vmax ? clamp(q / 3.4, 0.3, 11 / vmax) : clamp(q / 3.4, 0.3, 6);
+      this.w = vmax ? clamp(q / 3.4, 0.3, 5 / vmax) : clamp(q / 3.4, 0.3, 6);
       if (q / this.w > 5.5) { d.reset(); d.step(0); q = 5.5 * this.w; x = d.step(q); }
       this.end = q;
       this.limit = Math.abs(x[upto]!.x - x0[upto]!) || 1;
