@@ -790,6 +790,10 @@ export class AutoTour {
       if (!(e instanceof Skip)) throw e;
     }
     const list = hall.stations ?? [];
+    if (this.fast && id !== 'lobby') {
+      // 점검: 해설이 없는 전시대
+      for (const s of this.host.kit()?.stations ?? []) if (!s.spec.extra && !list.some((x) => x.id === s.spec.id)) this.misses.push(`${id} 해설 없는 전시대: ${s.spec.id}`);
+    }
     for (let n = 0; n < list.length; n++) {
       this.check(gen);
       const st = list[n]!;
@@ -800,7 +804,10 @@ export class AutoTour {
       const kit = this.host.kit();
       const h = kit?.stations.find((s) => s.spec.id === st.id);
       const it = kit?.interactables.find((i) => i.id === `station:${st.id}`);
-      if (!kit || !h || !it) continue;
+      if (!kit || !h || !it) {
+        this.misses.push(`${id} 전시대가 없어요: ${st.id}`);
+        continue;
+      }
       const skip = this.skipGen;
       const kicker = `${name} · ${n + 1}/${list.length} · ${h.spec.title}`;
       try {

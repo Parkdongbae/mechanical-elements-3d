@@ -5,4 +5,4 @@ import { defineTechMuseum } from '../shared/define';
 import { ROBOT_HALLS, ROBOT_LOBBY_COLOR } from './registry';
 import { createRobotLobby } from './lobby';
 
-export const ROBOT_DEF = defineTechMuseum({ key: 'robot', halls: ROBOT_HALLS, lobbyColor: ROBOT_LOBBY_COLOR, createLobby: createRobotLobby });
+export const ROBOT_DEF = defineTechMuseum({ key: 'robot', halls: ROBOT_HALLS, lobbyColor: ROBOT_LOBBY_COLOR, createLobby: createRobotLobby, tour: true });

@@ -5,4 +5,4 @@ import { defineTechMuseum } from '../shared/define';
 import { TRANS_HALLS, TRANS_LOBBY_COLOR } from './registry';
 import { createTransLobby } from './lobby';
 
-export const TRANS_DEF = defineTechMuseum({ key: 'trans', halls: TRANS_HALLS, lobbyColor: TRANS_LOBBY_COLOR, createLobby: createTransLobby });
+export const TRANS_DEF = defineTechMuseum({ key: 'trans', halls: TRANS_HALLS, lobbyColor: TRANS_LOBBY_COLOR, createLobby: createTransLobby, tour: true });

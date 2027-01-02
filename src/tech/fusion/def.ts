@@ -5,4 +5,4 @@ import { defineTechMuseum } from '../shared/define';
 import { FUSION_HALLS, FUSION_LOBBY_COLOR } from './registry';
 import { createFusionLobby } from './lobby';
 
-export const FUSION_DEF = defineTechMuseum({ key: 'fusion', halls: FUSION_HALLS, lobbyColor: FUSION_LOBBY_COLOR, createLobby: createFusionLobby });
+export const FUSION_DEF = defineTechMuseum({ key: 'fusion', halls: FUSION_HALLS, lobbyColor: FUSION_LOBBY_COLOR, createLobby: createFusionLobby, tour: true });
