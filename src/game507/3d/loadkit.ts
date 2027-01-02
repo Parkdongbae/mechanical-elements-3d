@@ -91,7 +91,7 @@ export function ropeLift(g: THREE.Group, c: Ctx, o: { top: number; x: number; y0
 
 /** 미는(당기는) 막대로 공구를 내리누르는 지레. 입력이 아무리 작아도 지레 상자가 키워서 공구는 끝까지 내려간다.
  * hit = 공구 끝이 닿는 높이(원점 기준), tool = 공구 밑면에서 연결 핀까지의 길이는 여기서 맞춘다 */
-export function pressLever(g: THREE.Group, c: Ctx, hit: number, head: (ram: THREE.Group) => void): { x: number; set(s: State): number } {
+export function pressLever(g: THREE.Group, c: Ctx, hit: number, head: (ram: THREE.Group, len: number) => void): { x: number; set(s: State): number } {
   const side = c.ropeIn || (c.inSig.kind === 'lin' && c.inSig.dir < 0) ? -1 : 1;
   const A = 0.72; const L2 = 0.74; const X = 0.52;
   const PY = -side * A;
@@ -105,7 +105,7 @@ export function pressLever(g: THREE.Group, c: Ctx, hit: number, head: (ram: THRE
   const len = yPin(a1) - hit; // 연결 핀 → 공구 밑면
   ram.add(C('y', 0.07, len + 0.1, M.chrome(), 0, -len / 2 + 0.1), B(0.2, 0.16, 0.16, M.steelD(), 0, 0), C('z', 0.04, 0.26, M.steel(), 0, 0, 0.1));
   const tool = grp(ram, 0, -len, 0);
-  head(tool);
+  head(tool, len); // len: 공구 밑면에서 연결 핀까지의 높이(공구 머리가 핀·팔과 겹치지 않게 쓰라고 넘긴다)
   // 지레 상자: 작은 움직임을 크게 바꾼다
   // 상자는 얇게 뒤쪽에 둔다: 지레 팔(z 0.095~0.185)이 흔들릴 때 상자 앞을 지나가며 파고들지 않게
   const bx = grp(g, 0.2, 0, -0.03);

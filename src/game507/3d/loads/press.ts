@@ -118,7 +118,7 @@ export default {
       const fl = 2.15; const bed = -1.72;
       const body = hide ? M.paint(0xa9643a) : M.steel();
       const top = bed + 0.1;
-      const L = pressLever(g, c, top - 0.05, (q) => { q.add(C('y', 0.085, 0.34, M.chrome(), 0, 0.17), B(0.36, 0.3, 0.36, M.red(), 0, 0.48)); });
+      const L = pressLever(g, c, top - 0.05, (q, len) => { q.add(C('y', 0.085, 0.34, M.chrome(), 0, 0.17), B(0.36, 0.3, 0.36, M.red(), 0, Math.min(0.48, len - 0.3))); });
       const X = L.x;
       frame(g, X, 0.75, fl, M.teal(), M.tealD(), -0.72);
       g.add(B(0.9, bed + fl, 0.9, M.iron(), X, (bed - fl) / 2, -0.1)); for (const k of [-1, 1]) { g.add(B(1.1, 0.06, 0.5, M.steelD(), X + k * 0.95, bed - 0.03)); c.stand(X + k * 1.35, bed - 0.04, 0, 'leg', 0.1); }
