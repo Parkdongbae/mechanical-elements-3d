@@ -68,6 +68,11 @@
     #result.bad h3 { color: var(--bad); }
     #result p { margin: 0 0 10px; }
     #resultText { max-height: 20vh; overflow-y: auto; }
+    .resultHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    #fold { min-height: 36px; padding: 2px 10px; font-size: .9rem; flex: none; }
+    /* 설명 숨기기: 제목과 버튼만 남겨 기계를 넓게 본다 */
+    #result.folded #resultText, #result.folded #resultTray, #result.folded #record { display: none; }
+    #result.folded .acts { margin-top: 6px; }
     .acts { display: flex; gap: 10px; flex-wrap: wrap; }
     #marks { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
     #marks > * { position: absolute; left: 0; top: 0; white-space: nowrap; }
@@ -136,7 +141,7 @@
       </div>
     </section>
     <section id="result" class="panel" role="status" hidden>
-      <h3 id="resultTitle"></h3>
+      <div class="resultHead"><h3 id="resultTitle"></h3><button id="fold" type="button" class="btn btn-sub" aria-expanded="true">설명 숨기기 ▾</button></div>
       <div id="record" hidden><span id="stars" role="img"></span><strong id="score"></strong><span id="saveState" role="status"></span><button id="retry" type="button" class="btn btn-sub" hidden>다시 저장</button></div>
       <p id="resultText"></p>
       <div id="resultTray"></div>
