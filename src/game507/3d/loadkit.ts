@@ -83,7 +83,7 @@ export function ropeLift(g: THREE.Group, c: Ctx, o: { top: number; x: number; y0
         bar!.position.x = s.in * U;
         path.to(px + 14 + s.in, 150).arc(px, 150 - r, r, 90, 180).arc(px, o.top, r, 180, 270).arc(o.x - r, o.top, r, 270, 360).to(o.x, y);
       }
-      rope.set(path.pts, up * U);
+      rope.set(path.pts, c.ropeIn ? -up * U : 0); // 표식은 줄과 함께 간다: 줄 시작점이 막대에 묶여 같이 움직이면 그대로, 시작점이 고정(앞 칸의 줄)이면 짐이 오를 때 시작점 쪽으로
       const q = up / r;
       p1.rotation.z = pull ? q : -q; p3.rotation.z = -up / R; if (p2) p2.rotation.z = -q;
       const w = P.at(o.x, y); o.load.position.set(w.x, w.y, 0);
