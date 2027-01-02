@@ -1,0 +1,183 @@
+{
+ "no": 188,
+ "steps": [
+  {
+   "img": "steps/188/step-01.webp",
+   "text": "꼬치를 35 mm 10개, 45 mm 2개, 20 mm 1개, 10 mm 3개로 잘라 끝을 사포로 다듬고, 4 mm 고리 3개와 2 mm 고리 1개를 뽑아 둬요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/188/step-02.webp",
+   "text": "20 mm 꼬치 1개를 G9 구멍에 끝까지 꽂고, 4 mm 고리와 2 mm 고리를 차례로 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/188/step-03.webp",
+   "text": "10 mm 꼬치 1개를 팔 아래 구멍에 뒤 끝이 맞게 눌러 끼워 팔 핀을 만들어요. 45 mm 꼬치 1개를 R15 구멍에 끝까지 꽂고 팔을 통이 앞으로 오게 걸어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "팔",
+     "n": 1,
+     "icon": "steps/188/part-arm.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 1,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/188/step-04.webp",
+   "text": "편심 막대의 오른쪽 홈을 팔 핀 위에 얹고, 왼쪽은 받침 꼬치 위에 올려요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "편심 막대",
+     "n": 1,
+     "icon": "steps/188/part-rod.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/188/step-05.webp",
+   "text": "45 mm 꼬치 1개를 L8 구멍에 끝까지 꽂고, 레버 뒤쪽을 짧은 팔이 왼쪽 위(막대 아래)로 가게 걸어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 1,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "레버 뒤쪽(짧은 팔)",
+     "n": 1,
+     "icon": "steps/188/part-lever.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/188/step-06.webp",
+   "text": "책상에서 덮개 뒤에 크랭크(통이 왼쪽 큰 구멍으로)를 넣고 앞에서 돌림 손잡이 원판을 눌러 끼워요. 10 mm 꼬치 1개는 크랭크 뒤 구멍에, 또 1개는 덮개 앞의 작은 구멍에 눌러 끼우고 받침대를 앞 끝에 맞춰 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "크랭크",
+     "n": 1,
+     "icon": "steps/188/part-crank.webp"
+    },
+    {
+     "kind": "print",
+     "label": "덮개(창, 턱, 벽, 크랭크 통 한 몸)",
+     "n": 1,
+     "icon": "steps/188/part-cover.webp"
+    },
+    {
+     "kind": "print",
+     "label": "돌림 손잡이 원판",
+     "n": 1,
+     "icon": "steps/188/part-disc.webp"
+    },
+    {
+     "kind": "print",
+     "label": "손잡이 받침대",
+     "n": 1,
+     "icon": "steps/188/part-stud.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 2,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/188/step-07.webp",
+   "text": "덮개를 뒤판에 대면서 크랭크 핀을 막대의 세로 홈에 넣어요. 35 mm 꼬치 10개를 A5, E5, H5, P5, T5, A15, E15, H15, M15, T15 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 10,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/188/step-08.webp",
+   "text": "팔 통의 육각 돌기에는 바늘을 아래로, 레버의 육각 돌기에는 고리 손잡이를 끝이 받침대에 놓이게 끼우고, 4 mm 고리를 하나씩 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바늘(팔이 어디를 향하는지 보임)",
+     "n": 1,
+     "icon": "steps/188/part-needle.webp"
+    },
+    {
+     "kind": "print",
+     "label": "고리 손잡이(레버의 긴 팔)",
+     "n": 1,
+     "icon": "steps/188/part-handle.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/188/step-09.webp",
+   "text": "돌림 손잡이를 돌려 바늘이 흔들리는지 봐요. 고리 손잡이를 오른쪽으로 끝까지 당기고 놓은 뒤 다시 돌리면 막대만 움직여요. 손잡이를 왼쪽으로 되돌려 받침대에 놓으면 다시 물려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
