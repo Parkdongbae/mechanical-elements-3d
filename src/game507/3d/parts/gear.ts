@@ -71,8 +71,8 @@ function rackPinion(c: Ctx): Model {
   const pinion = gear(N, m, M.red(), W);
   pinion.position.set(px, py, 0);
   const rack = grp(g, 0, py + RP);
-  // 맨 위(90°)에 피니언 이가 오므로(16이) 랙의 이골을 그 자리에 둔다
-  rack.add(rackBar(x0, x1, m, px));
+  // kit 의 기어는 +x(0°)에 이골이 온다. 16이면 맨 위(90°)도 이골이므로 랙의 이를 그 자리에 둔다(이골은 반 피치 옆)
+  rack.add(rackBar(x0, x1, m, px + (Math.PI * m) / 2));
   rack.add(C('x', 0.045, Math.abs(end - (lin ? x0 : x1)) + 0.1, M.steel(), (end + (lin ? x0 : x1)) / 2, 0.12));
   if (!lin) rack.children[1]!.position.y = 0.12;
   g.add(pinion);
@@ -106,18 +106,21 @@ export default {
   gear_reduce: { build: () => train(1.9, [12, 48]) },
   gear_increase: { build: () => train(1.9, [48, 12]) },
   internal_gear: {
-    build() {
+    build(c) {
       const g = grp();
       const m = 0.065;
       const D = m * 8;
       const p = gear(16, m, M.red(), W);
       const r = grp(g, D);
       r.add(ring(32, m, 0.14, M.brass()));
-      for (let i = 0; i < 3; i++) { const a = B(16 * m + 0.1, 0.13, 0.07, M.brassD(), 8 * m, 0, W / 2 + 0.05); const q = grp(r); q.rotation.z = (i * TAU) / 3 + 0.5; q.add(a); }
-      r.add(C('z', 0.15, 0.16, M.steelD(), 0, 0, W / 2 + 0.07), C('z', 0.04, 0.02, M.yellow(), 16 * m + 0.07, 0, W / 2 + 0.01));
+      // 고리의 살은 작은 기어의 허브(z ≤ .14)와 들어오는 축 끝보다 앞(z ≥ .175)에서 돈다. 고리와는 받침 조각으로 잇는다
+      for (let i = 0; i < 3; i++) { const q = grp(r); q.rotation.z = (i * TAU) / 3 + 0.5; q.add(B(16 * m + 0.19, 0.13, 0.07, M.brassD(), 8 * m + 0.045, 0, 0.21), B(0.07, 0.13, 0.09, M.brassD(), 16 * m + 0.105, 0, 0.135)); }
+      r.add(C('z', 0.15, 0.13, M.steelD(), 0, 0, 0.225), C('z', 0.04, 0.02, M.yellow(), 16 * m + 0.07, 0, W / 2 + 0.01));
       g.add(p);
-      // 안쪽 기어의 이(0번 = +x)가 고리의 이골(+x)에 물린다: 같은 쪽으로 반만큼 돈다
-      return { group: g, out: [D, 0, 0.2], update(_t, s) { p.rotation.z = -s.in; r.rotation.z = -s.in / 2; } };
+      // 고리의 축은 작은 기어 앞에서 시작해야 하므로(뒤로 가면 작은 기어를 뚫는다) 받침 기둥을 직접 앞에 세운다
+      c.stand(D, 0, 0.38);
+      // 안쪽 기어의 이골(+x)에 고리의 이(+x)가 물린다: 같은 쪽으로 반만큼 돈다
+      return { group: g, out: [D, 0, 0.46], nose: 0.13, ownShaft: true, update(_t, s) { p.rotation.z = -s.in; r.rotation.z = -s.in / 2; } };
     }
   },
   planetary: {

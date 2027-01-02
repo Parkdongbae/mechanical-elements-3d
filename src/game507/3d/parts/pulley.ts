@@ -40,7 +40,7 @@ export default {
       const w = wheelAt(g, c, p, X, Y, R);
       const rope = new Rope();
       const sled = grp(g);
-      sled.add(B(0.24, 0.46, 0.2, M.red(), 0, (o[1] - 100) * U), C('x', 0.055, 1.62, M.steel(), s0 * 0.82, (o[1] - yb) * U));
+      sled.add(B(0.16, 0.4, 0.2, M.red(), 0, (o[1] - 102) * U), C('x', 0.055, 1.62, M.steel(), s0 * 0.82, (o[1] - yb) * U)); // 위 끝 86px: 가장 가까이 가도 바퀴 테두리 아래를 지난다
       g.add(rope.group);
       return {
         group: g, out: d ? [166 * U, -2 * U, 0] : [166 * U, 4 * U, 0], ropeIn: d, ropeOut: !d,
@@ -64,8 +64,8 @@ export default {
         const p = new PxPath(10, 104);
         rail(g, c, p, 42, 190, 150);
         const post = p.at(24, 60);
-        g.add(B(0.2, 0.28, 0.24, M.red(), post.x, post.y));
-        c.stand(post.x, post.y, 0, 'leg', 0.12);
+        g.add(B(0.2, 0.28, 0.38, M.red(), post.x, post.y, -0.07)); // 기둥은 뒤로 비켜 세운다: 아래 줄이 그 앞을 지나간다
+        c.stand(post.x, post.y, -0.18, 'leg', 0.12);
         const cart = grp(g, 0, p.at(0, Y).y);
         cart.add(B(0.76, 0.1, 0.34, M.teal(), 0.15, -0.68), B(0.12, 0.7, 0.08, M.teal(), 0, -0.33, -0.16), B(0.12, 0.7, 0.08, M.teal(), 0, -0.33, 0.16), B(0.1, 0.5, 0.2, M.teal(), 0.55, -0.42), C('z', 0.045, 0.44, M.steelD()));
         for (const x of [-0.1, 0.42]) for (const z of [-0.14, 0.14]) cart.add(C('z', 0.085, 0.05, M.steelD(), x, -0.76, z));
@@ -85,13 +85,12 @@ export default {
         };
       }
       const p = new PxPath(20, 124); // 막대가 줄 끝을 밀고 나간다: 줄은 기둥에 묶여 있고 바퀴는 절반만 나아간다
-      const post = p.at(182, 60);
+      const post = p.at(192, 60);
       g.add(B(0.24, 0.3, 0.24, M.red(), post.x, post.y));
       c.stand(post.x, post.y, 0, 'leg', 0.13);
-      g.add(T('x', 0.06, 0.15, 0.2, M.iron(), 0.12, 0));
-      c.stand(0.12, -0.1, 0, 'leg', 0.1);
+      rail(g, c, p, 74, 182, 134.4); // 줄 끝을 잡은 물림쇠가 미끄러지는 길(포트 이음쇠가 지나는 자리에는 받침을 두지 않는다)
       const rod = grp(g);
-      rod.add(C('x', 0.055, 64 * U, M.steel(), 32 * U, 0), B(0.18, 0.42, 0.16, M.red(), 64 * U, 10 * U));
+      rod.add(C('x', 0.055, 64 * U, M.steel(), 32 * U, 0), B(0.18, 0.475, 0.16, M.red(), 64 * U, 0.0975));
       const mv = grp(g, 0, p.at(0, Y).y);
       const w = sheave(R * U, M.brass());
       mv.add(w, C('z', 0.05, 0.4, M.steelD()), B(0.12, 0.14, 0.05, M.teal(), 0, 0, 0.17), C('x', 0.05, 138 * U, M.teal(), 69 * U, 0, 0.17));
@@ -104,7 +103,7 @@ export default {
           mv.position.x = p.at(x, 0).x;
           w.rotation.z = -s.in / 2 / R;
           rod.position.x = s.in * U;
-          rope.set(new PxPath(20, 124).to(174, 60).arc(x, Y, R, -90, -270).to(f, 104).pts);
+          rope.set(new PxPath(20, 124).to(184, 60).arc(x, Y, R, -90, -270).to(f, 104).pts);
         }
       };
     }
@@ -173,20 +172,24 @@ export default {
       const back = 0.38;
       if (!d) return { group: g, out: [134 * U, DR, 0], ropeOut: true, front: back, back, update(_t, s) { drum.rotation.z = -s.in; rope.set(new PxPath(52, 124).to(186, 100).to(52, 100).pts, -s.out * U); } };
       const p = new PxPath(38, 92);
-      const w = sheave(14 * U, M.steel()); at(w, p.at(158, 102)); g.add(w); c.stand(p.at(158, 102).x, p.at(158, 102).y, -0.2);
+      const SX = 168; // 돌림 도르래: 물림쇠가 끝까지 와도 닿지 않는 자리
+      const w = sheave(14 * U, M.steel()); at(w, p.at(SX, 102)); g.add(w); c.stand(p.at(SX, 102).x, p.at(SX, 102).y, -0.2);
       const sled = grp(g, 0, 20 * U);
-      sled.add(B(0.2, 0.42, 0.16, M.red(), 0, -0.06), C('x', 0.055, 98 * U, M.steel(), 49 * U, 0));
-      g.add(T('x', 0.06, 0.17, 0.2, M.iron(), p.at(176, 0).x - 0.06, 20 * U, 0), B(80 * U, 0.06, 0.24, M.iron(), p.at(112, 0).x, 20 * U - 0.34 + 0.02, 0));
-      c.stand(p.at(112, 0).x, 20 * U - 0.34, 0, 'leg', 0.1);
-      c.stand(p.at(176, 0).x - 0.06, 20 * U - 0.16, 0, 'leg', 0.1);
+      // 물림쇠 몸은 줄(88px) 바로 위까지만 내려오고, 줄 양옆의 발이 레일을 탄다
+      sled.add(B(0.16, 0.32, 0.16, M.red(), 0, -0.025), C('x', 0.055, 134 * U, M.steel(), 67 * U, 0));
+      for (const z of [-0.06, 0.06]) sled.add(B(0.1, 0.13, 0.04, M.red(), 0, -0.225, z));
+      const bx = p.at(194, 0).x; // 막대 받침은 도르래보다 오른쪽, 포트 이음쇠보다 왼쪽
+      g.add(T('x', 0.06, 0.15, 0.2, M.iron(), bx, 20 * U, 0), B(76 * U, 0.06, 0.36, M.iron(), p.at(110, 0).x, 20 * U - 0.34 + 0.02, -0.06));
+      c.stand(p.at(110, 0).x, 20 * U - 0.34, -0.18, 'leg', 0.1); // 돌아오는 아래 줄이 다리 앞을 지나간다
+      c.stand(bx, 20 * U - 0.14, 0, 'leg', 0.1);
       return {
-        group: g, out: [140 * U, 20 * U, 0], front: back, back,
+        group: g, out: [176 * U, 20 * U, 0], front: back, back,
         update(_t, s) {
           const x = s.out;
           drum.rotation.z = -s.in;
           w.rotation.z = -x / 14;
           sled.position.x = (80 - 38 + x) * U;
-          rope.set(new PxPath(38, 92).to(80 + x, 88).arc(158, 102, 14, -90, 90).to(38, 116).pts);
+          rope.set(new PxPath(38, 92).to(80 + x, 88).arc(SX, 102, 14, -90, 90).to(38, 116).pts);
         }
       };
     }

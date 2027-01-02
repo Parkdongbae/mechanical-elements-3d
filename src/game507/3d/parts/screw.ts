@@ -29,8 +29,8 @@ export default {
       const nut = grp(g, 0, 0, R);
       nut.add(B(0.28, 0.58, 0.44, M.brass()), B(0.3, 0.24, 0.46, M.brassD()));
       const tube = T('x', 0.17, 0.21, 1, M.glass(), 0, 0, R);
-      g.add(a, tube, B(1.6, 0.06, 0.1, M.iron(), 1.1, -0.36, R));
-      c.stand(0.42, -0.1, R, 'leg', 0.1);
+      g.add(a, tube, B(1.34, 0.06, 0.1, M.iron(), 1.25, -0.36, R)); // 너트가 돌지 않게 잡는 길(베벨기어 오른쪽에서 시작)
+      c.stand(0.7, -0.39, R, 'leg', 0.1);
       bushing(g, c, 1.88, 0, R, 0.215);
       const x0 = ((d > 0 ? 106 : 134) - 32) * U;
       return {
@@ -38,7 +38,7 @@ export default {
         update(_t, s) {
           const m = s.in * LEAD * U;
           a.rotation.z = -s.in;
-          b.rotation.z = -s.in + Math.PI / N;
+          b.rotation.z = s.in + Math.PI / N; // 눕힌 바퀴는 제 축(왼쪽을 본다)에서 보면 반대로 돌아야 이가 함께 내려간다
           spin.rotation.y = -s.in;
           nut.position.x = x0 + m;
           const x1 = 148 * U + 0.2 + m;

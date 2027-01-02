@@ -2,18 +2,20 @@
 import * as THREE from 'three';
 import { mesh } from '../../../models/parts/geom';
 import { bevelGear } from '../../../mm507/kit/gear';
-import { B, C, clamp, ease, flames, flange, grp, M, mod, type P2, type P3, Pipe, plate, S, sign, spray, spun, strut, T, TAU, tr, U, V } from '../kit';
+import { B, C, clamp, ease, flange, grp, M, mod, type P2, type P3, Pipe, plate, S, sign, spray, spun, strut, T, TAU, tr, U, V } from '../kit';
 import { transfer } from '../shared';
 import type { ModelMap } from '../types';
 
 const LIVE = 0xffffff;
-const USED = 0x6f8291;
+const USED = 0x8e6ad8; // 일을 마치고 나가는 증기(배기): 새 증기(흰색)와 헷갈리지 않게 보라색
+const LIVE_DOT = 0xf4f8fb;
+const USED_DOT = 0x6a3fc0;
 /** 산 증기와 폐증기가 번갈아 지나는 길 */
 function duct(g: THREE.Group, pts: P3[], r = 0.075): (live: boolean, dpx: number) => void {
   const p = new Pipe(pts, 'steam', r);
   g.add(p.group);
   let q = 0;
-  return (live, d) => { q += live ? d : -d; p.set(q); p.tint(live ? LIVE : USED); };
+  return (live, d) => { q += live ? d : -d; p.set(q); p.tint(live ? LIVE : USED, live ? LIVE_DOT : USED_DOT); };
 }
 /** 늘어났다 줄었다 하는 방 안의 증기(축 x) */
 function chamber(r: number): { o: THREE.Mesh; set(x0: number, x1: number, live: boolean): void } {
@@ -30,9 +32,7 @@ export default {
       const X = 0.85; const Y = 0.78; const R = 0.46;
       // 벽돌 아궁이
       g.add(B(1.72, 0.1, 0.98, M.brick(), X, 0.37, 0), B(1.72, 0.86, 0.1, M.brick(), X, -0.06, -0.44), B(0.14, 0.86, 0.98, M.brick(), X - 0.79, -0.06, 0), B(0.14, 0.86, 0.98, M.brick(), X + 0.79, -0.06, 0), B(1.72, 0.1, 0.98, M.stoneD(), X, -0.45, 0), B(1.44, 0.03, 0.8, M.black(), X, -0.38, 0));
-      for (let i = 0; i < 9; i++) g.add(C('z', 0.025, 0.86, M.steelD(), 0.25 + i * 0.15, -0.26, 0));
       for (let k = 0; k < 4; k++) for (let i = 0; i < 2; i++) g.add(B(0.02, 0.18, 0.02, M.cream(), i ? 1.66 : 0.05, -0.38 + k * 0.22, 0.485));
-      const fl = [0, 1, 2, 3, 4].map((i) => { const f = flames(4, 0.95); f.o.position.set(0.3 + i * 0.28, -0.24, 0.05); g.add(f.o); return f; });
       // 물이 든 통: 앞이 비쳐 보인다
       const shell = mesh(new THREE.CylinderGeometry(R, R, 1.4, 44, 1, true).rotateZ(Math.PI / 2), M.glass());
       shell.position.set(X, Y, 0); shell.castShadow = false;
@@ -46,7 +46,8 @@ export default {
       g.add(water, shell, e1, e2, T('x', R, R + 0.03, 0.08, M.brass(), X - 0.28, Y), T('x', R, R + 0.03, 0.08, M.brass(), X + 0.28, Y));
       g.add(C('y', 0.19, 0.2, M.brass(), X, Y + R + 0.05), S(0.19, M.brass(), X, Y + R + 0.15, 0, 0.5));
       const out = new Pipe([[X, Y + R + 0.15, 0], [X, 1.66, 0], [1.84, 1.66, 0], [1.84, 60 * U, 0], [2, 60 * U, 0]], 'steam', 0.11);
-      const heat = new Pipe([[0, 0, 0], [0.24, 0, 0]], 'heat', 0.13);
+      // 불은 동력원(불)에만 있다. 아궁이 안에는 불에서 온 열기가 지나가는 관만 둔다
+      const heat = new Pipe([[0, 0, 0], [0.35, 0, 0], [0.35, -0.22, 0], [0.7, -0.22, 0], [0.7, 0.12, 0], [1.05, 0.12, 0], [1.05, -0.22, 0], [1.4, -0.22, 0], [1.4, 0.12, 0]], 'heat', 0.1);
       g.add(out.group, heat.group);
       const bub = spray(22, 0xffffff, 1, (u, k, p) => { p.set(X - 0.6 + k * 1.2, Y - 0.34 + u * 0.38, 0.24 * Math.sin(k * 40)); return 0.02 + 0.03 * u; }, 0.9);
       const vap = spray(18, 0xffffff, 0.7, (u, k, p) => { p.set(X + (k - 0.5) * 1.2 * (1 - u * u), Y + 0.1 + u * 0.5, 0.2 * Math.sin(k * 50) * (1 - u)); return 0.035 + 0.05 * u * (1 - u); }, 0.55);
@@ -54,9 +55,8 @@ export default {
       void c;
       return {
         group: g, out: [160 * U, 60 * U, 0], floor: 0.5,
-        update(t, q) {
+        update(_t, q) {
           const run = q.mode === 'run';
-          fl.forEach((f, i) => f.set(t + i, run ? 1 : 0.55));
           out.set(q.out); heat.set(q.in);
           bub.set(q.dt, run); vap.set(q.dt, run);
         }
@@ -130,6 +130,7 @@ export default {
       const A = duct(g, [P(60, 98, 0.02), P(60, 162, 0.02), P(158, 162, 0.1), [o[0] - 0.2, o[1] - 0.02, 0.09], [o[0], o[1], 0.06]], 0.085);
       const Bd = duct(g, [P(116, 98, 0.02), P(116, 136, 0.02), P(150, 136, -0.08), [o[0] - 0.22, o[1], -0.09], [o[0], o[1], -0.06]], 0.085);
       const E = duct(g, [P(88, 98, -0.02), P(88, 186, -0.02)], 0.08);
+      { const q = sign(tr('배기'), 0.3, 0.17, '#fffdf7', '#6a3fc0'); q.position.set(...P(88, 176, 0.13)); g.add(q); }
       const inn = new Pipe([[0, 0, 0], [0.2, 0, 0]], 'steam', 0.13);
       g.add(inn.group, flange('x', 0.13, 0.1, 0), T('x', 0.1, 0.2, 0.08, M.steelD(), o[0] - 0.03, o[1], 0));
       for (const [t, x, y] of [['A', 60, 150], ['B', 116, 122]] as [string, number, number][]) { const q = sign(t, 0.17, 0.17, '#fffdf7', '#c93a2b'); q.position.set(...P(x, y, 0.13)); g.add(q); }
@@ -138,7 +139,7 @@ export default {
       ([[-35, 0], [-35, 30], [-27, 38], [27, 38], [35, 30], [35, 0], [20, 0], [20, 16], [14, 22], [-14, 22], [-20, 16], [-20, 0]] as P2[]).forEach(([x, y], i) => (i ? s.lineTo(x * U, y * U) : s.moveTo(x * U, y * U)));
       s.closePath();
       const val = grp(g, X, yS);
-      val.add(plate(s, 0.4, M.red(), 0, 0, 0.02), C('x', 0.045, 1.0, M.chrome(), 0.9, 0.3, 0));
+      val.add(plate(s, 0.4, M.red(), 0, 0, 0.02), C('x', 0.045, 0.6, M.chrome(), 0.7, 0.3, 0)); // 밸브 막대: 가장 멀리 나와도 다음 칸의 관에 닿지 않는 길이
       g.add(T('x', 0.05, 0.11, 0.14, M.brass(), X + 0.78, yS + 0.3, 0));
       let left = true;
       const puff = spray(16, 0xffffff, 1.1, (u, k, p) => { const tx = P(left ? 54 : 122, 0)[0]; const a = Math.min(1, u * 1.35); p.set(0.22 + (tx - 0.22) * a, u < 0.74 ? 0.2 + 0.14 * k : 0.2 + 0.14 * k - ((u - 0.74) / 0.26) * (0.6 + 0.14 * k), 0.12 * Math.sin(k * 30)); return 0.045; }, 0.8);
@@ -173,17 +174,17 @@ export default {
       const shell = mesh(new THREE.CylinderGeometry(R + 0.02, R + 0.02, x1 - x0, 44, 1, true).rotateZ(Math.PI / 2), M.glass());
       shell.position.set((x0 + x1) / 2, Y, 0); shell.castShadow = false;
       const pis = grp(g, 0, Y);
-      pis.add(C('x', R, 16 * U, M.brass()), T('x', R - 0.02, R + 0.005, 0.03, M.steelD(), -0.04), T('x', R - 0.02, R + 0.005, 0.03, M.steelD(), 0.04), C('x', 0.065, 78 * U, M.chrome(), 39 * U, 0), B(0.16, 0.42, 0.2, M.steel(), 82 * U, 0.12), C('x', 0.055, 0.1, M.steel(), 82 * U + 0.05, -Y));
+      pis.add(C('x', R, 16 * U, M.brass()), T('x', R - 0.02, R + 0.005, 0.03, M.steelD(), -0.04), T('x', R - 0.02, R + 0.005, 0.03, M.steelD(), 0.04), C('x', 0.065, 100 * U, M.chrome(), 50 * U, 0), B(0.16, 0.42, 0.2, M.steel(), 104 * U, 0.12), C('x', 0.055, 0.125, M.steel(), 109 * U, -Y)); // 크로스헤드는 가장 깊이 들어와도 패킹 밖에 머문다
       g.add(L.o, Rr.o, shell, C('x', R + 0.1, 0.1, M.steelD(), x0 - 0.05, Y), T('x', 0.07, R + 0.1, 0.1, M.steelD(), x1 + 0.05, Y), T('x', 0.07, 0.16, 0.18, M.brassD(), x1 + 0.16, Y), C('y', 0.11, 0.1, M.steelD(), 40 * U, Y + R + 0.05), C('y', 0.11, 0.1, M.steelD(), 104 * U, Y + R + 0.05));
       for (const a of [0.8, 2.4, 3.9, 5.5]) g.add(C('x', 0.028, x1 - x0 + 0.24, M.steelD(), (x0 + x1) / 2, Y + Math.sin(a) * (R + 0.06), Math.cos(a) * (R + 0.06)));
-      for (const x of [x0 + 0.08, x1 - 0.08]) { g.add(B(0.16, 0.2, 0.5, M.iron(), x, Y - R - 0.06)); c.stand(x, Y - R - 0.1, 0, 'leg', 0.16); }
+      for (const x of [x0 + 0.08, x1 - 0.08]) { g.add(B(0.16, 0.2, 0.5, M.iron(), x, Y - R - 0.13)); c.stand(x, Y - R - 0.2, 0, 'leg', 0.16); } // 받침은 실린더 통 아래에만
       let left = true;
       let px = 0;
       const dots = spray(16, 0xffffff, 1.3, (u, k, p) => { const a = left ? x0 + 0.05 : x1 - 0.05; const b = px + (left ? -1 : 1) * 0.14; p.set(a + (b - a) * u, Y + R * 0.75 * Math.sin(k * 40), R * 0.75 * Math.cos(k * 40)); return 0.035; }, 0.95);
       g.add(dots.o);
       let last = 0;
       return {
-        group: g, out: [158 * U, 0, 0],
+        group: g, out: [186 * U, 0, 0],
         update(_t, s) {
           const run = s.mode === 'run';
           const x = valved ? s.out : run ? 28 * Math.sin(Math.min(s.phase, Math.PI / 2)) : 0;
@@ -222,7 +223,7 @@ export default {
       }
       const T0 = 1.72; const A = 62 * U; const K = 38 * U;
       spin.add(C('y', 0.05, T0 - (v ? 0 : r) + 0.1, M.steel(), 0, (T0 + (v ? 0 : r) + 0.1) / 2), C('y', 0.12, 0.14, M.brassD(), 0, T0 + 0.06), B(0.3, 0.07, 0.12, M.brassD(), 0, T0));
-      const arms = [1, -1].map((d) => { const u = strut(0.035, M.brass()); const l = strut(0.03, M.steel()); const b = S(0.17, M.brass()); spin.add(u.o, l.o, b); return { d, u, l, b }; });
+      const arms = [1, -1].map((d) => { const u = strut(0.035, M.brass()); const l = strut(0.03, M.steel()); const b = S(0.15, M.brass()); spin.add(u.o, l.o, b); return { d, u, l, b }; });
       const sl = grp(spin);
       sl.add(C('y', 0.15, 0.2, M.teal()), T('y', 0.06, 0.19, 0.05, M.tealD(), 0, 0.1), T('y', 0.06, 0.19, 0.05, M.tealD(), 0, -0.1), B(0.03, 0.14, 0.02, M.yellow(), 0, 0, 0.15));
       // 축을 잡아 주는 팔
@@ -231,22 +232,26 @@ export default {
       // 공이 벌어질수록 닫히는 증기 관의 문
       const vx = 1.02;
       const vz = Z - 0.3;
-      const pipe = new Pipe([[vx - 0.45, 0.42, vz], [vx + 0.45, 0.42, vz]], 'steam', 0.16);
+      const yP = 0.3; // 증기 관 높이
+      const py = 0.8; // 지레 받침점: 공이 도는 길 아래로 지레가 지나가도록 낮게 둔다
+      const pipe = new Pipe([[vx - 0.45, yP, vz], [vx + 0.45, yP, vz]], 'steam', 0.16);
       const gate = grp(g, vx, 0, vz);
-      gate.add(C('y', 0.03, 0.5, M.steelD(), 0, -0.25), B(0.05, 0.3, 0.3, M.red(), 0, -0.62));
+      gate.add(C('y', 0.03, 0.1, M.steelD(), 0, -0.045), B(0.05, 0.3, 0.3, M.red(), 0, -0.233));
       const lev = strut(0.035, M.teal());
-      g.add(pipe.group, lev.o, T('y', 0.04, 0.1, 0.1, M.brassD(), vx, 0.62, vz), C('y', 0.05, 0.7, M.steelD(), 0.62, 0.72, vz - 0.05));
-      c.stand(0.62, 0.4, vz - 0.05, 'leg', 0.1); c.stand(vx + 0.38, 0.28, vz, 'leg', 0.12);
-      g.add(T('x', 0.16, 0.21, 0.07, M.steelD(), vx - 0.42, 0.42, vz), T('x', 0.16, 0.21, 0.07, M.steelD(), vx + 0.42, 0.42, vz));
+      g.add(pipe.group, lev.o, C('y', 0.05, py - 0.34, M.steelD(), 0.62, (py + 0.38) / 2, vz - 0.05), C('z', 0.03, 0.3, M.steelD(), 0.62, py, (Z + vz) / 2 - 0.06));
+      for (const z of [-0.175, 0.175]) g.add(B(0.05, 0.36, 0.03, M.brassD(), vx, yP + 0.32, vz + z)); // 문이 오르내리는 길잡이
+      c.stand(0.62, 0.4, vz - 0.05, 'leg', 0.1); c.stand(vx + 0.38, yP - 0.14, vz, 'leg', 0.12);
+      g.add(T('x', 0.16, 0.21, 0.07, M.steelD(), vx - 0.42, yP, vz), T('x', 0.16, 0.21, 0.07, M.steelD(), vx + 0.42, yP, vz));
       const sp = c.inSig.speed || 1;
-      const goal = 0.34 + (0.72 * sp) / (sp + 2);
+      const TH0 = 0.4; // 멈췄을 때 팔이 벌어진 각: 아래 막대가 공 옆을 지나갈 만큼은 벌려 둔다
+      const goal = TH0 + 0.04 + (0.62 * sp) / (sp + 2);
       let open = 0;
       return {
         group: g, out: v ? [1.5, 0.3, 0] : [1.5, 0, 0.82], front: 0.2, nose: 0.3,
         update(_t, s) {
           const run = s.mode === 'run';
           if (!run) open = 0; else open += (1 + 0.05 * Math.sin(s.in / 5) - open) * Math.min(1, s.dt * 2.2);
-          const th = 0.3 + (goal - 0.3) * open;
+          const th = TH0 + (goal - TH0) * open;
           if (a) a.rotation.z = -s.in;
           spin.rotation.y = -s.in;
           set(s.in);
@@ -255,13 +260,12 @@ export default {
             const x = m.d * A * Math.sin(th);
             const y = T0 - A * Math.cos(th);
             m.u.set(V(m.d * 0.06, T0, 0), V(x, y, 0));
-            m.l.set(V((x * 38) / 62, T0 - K * Math.cos(th), 0), V(m.d * 0.14, sy + 0.08, 0));
+            m.l.set(V((x * 38) / 62, T0 - K * Math.cos(th), 0), V(m.d * 0.07, sy + 0.08, 0));
             m.b.position.set(x, y, 0);
           }
           sl.position.y = sy;
-          const up = clamp((sy - (T0 - 2 * K * Math.cos(0.3) - 0.1)) / 0.42);
-          const py = 1.07; // 지레 받침점
-          const gy = py - ((sy - py) * 0.4) / 0.62 - 0.08;
+          const up = clamp((sy - (T0 - 2 * K * Math.cos(TH0) - 0.1)) / 0.42);
+          const gy = py - ((sy - py) * (vx - 0.62)) / 0.46; // 지레는 받침점을 지나는 곧은 막대
           lev.set(V(0.16, sy, Z), V(vx, gy, vz));
           gate.position.y = gy - 0.02 * up;
           pipe.set(Math.abs(s.in) * 10);

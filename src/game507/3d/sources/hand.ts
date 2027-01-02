@@ -9,20 +9,22 @@ export default {
       const g = grp();
       const z = -0.5; // 손잡이가 도는 면
       const R = 34 * U;
-      const p = person(M.teal(), 0.95, 1.55);
-      p.o.position.set(-0.72, -FLOOR, z - 0.5);
-      g.add(p.o);
+      // 사람은 손잡이 뒤에서 앞(+z)을 보고 선다. 오른쪽 어깨가 축과 같은 높이·같은 줄에 오게 발판에 올라서면 한 바퀴 내내 손이 손잡이에 닿는다
+      const k = 1.55 / 1.5;
+      const lift = FLOOR - 0.98 * k; // 어깨 높이 = 축 높이
+      const px = -0.19 * k; const py = -FLOOR + lift; const pz = z - 0.15 - 0.39 - 0.02 * k;
+      const p = person(M.teal(), 0, 1.55);
+      p.o.position.set(px, py, pz);
+      g.add(p.o, B(0.62, lift, 0.5, M.wood(), px, -FLOOR + lift / 2, pz));
       const w = grp(g, 0, 0, z);
-      w.add(B(0.13, R + 0.16, 0.07, M.red(), 0, R / 2), C('z', 0.16, 0.11, M.red()), C('z', 0.07, 0.5, M.steelD(), 0, 0, 0.22), C('z', 0.05, 0.3, M.wood(), 0, R, -0.16), S(0.055, M.woodD(), 0, R, -0.32));
+      w.add(B(0.13, R + 0.16, 0.07, M.red(), 0, R / 2), C('z', 0.16, 0.11, M.red()), C('z', 0.07, 0.5, M.steelD(), 0, 0, 0.22), C('z', 0.05, 0.26, M.wood(), 0, R, -0.14), S(0.055, M.woodD(), 0, R, -0.27));
       g.add(T('z', 0.06, 0.15, 0.16, M.iron(), 0, 0, -0.14)); c.stand(0, -0.1, -0.14, 'leg', 0.17);
+      p.hand(1, -0.27 * k, 0.62 * k, 0.1); // 왼손은 허리 옆에
       return {
         group: g, floor: FLOOR,
         update(_t, s) {
           w.rotation.z = -s.out;
-          const a = s.out - Math.PI / 2;
-          const x = R * Math.cos(a) + 0.72;
-          const y = -R * Math.sin(a) + FLOOR;
-          p.hand(1, x, y, 0.5 - 0.14); p.hand(0, x - 0.02, y, 0.5 - 0.27);
+          p.hand(0, R * Math.sin(s.out) - px, R * Math.cos(s.out) - py, z - 0.15 - pz);
         }
       };
     }
@@ -55,7 +57,7 @@ export default {
       const b2 = base.clone(); b2.position.z = -0.16; g.add(base, b2, C('z', 0.045, 0.5, M.steelD(), X, -H, 0));
       const r = grp(g, X, -H);
       r.add(plate([[-0.06, 0], [-0.05, H + 0.07], [0.05, H + 0.07], [0.06, 0]], 0.09, M.steel()), B(1.02, 0.07, 0.3, M.wood(), -0.28, 0.02), B(0.3, 0.03, 0.26, M.rubber(), -0.58, 0.07), C('z', 0.04, 0.2, M.steelD(), 0, H, 0.06));
-      const p = person(M.teal(), Math.PI / 2, 1.5);
+      const p = person(M.teal(), Math.PI / 2, 1.5, -1); // 오른 다리는 발판을 밟는 다리로 따로 그린다
       const sx = -104 * U - 0.12;
       p.o.position.set(sx - 0.1, -FLOOR - 0.0, 0.3);
       g.add(p.o);
@@ -64,15 +66,15 @@ export default {
       const shoe = B(0.26, 0.08, 0.13, M.red());
       g.add(th.o, sh.o, shoe);
       const bar = C('x', 0.05, 1, M.steel(), 0, 0, 0.0);
-      g.add(bar, T('x', 0.06, 0.14, 0.12, M.iron(), -0.06, 0)); c.stand(-0.06, -0.1, 0, 'leg', 0.09);
-      p.hand(0, 0.28, 0.72, -0.28); p.hand(1, 0.28, 0.72, 0.26);
+      g.add(bar, B(0.1, 0.03, 0.12, M.iron(), -0.06, -0.09)); c.stand(-0.06, -0.1, 0, 'leg', 0.09); // 막대 밑 받침(이음쇠가 지나가도 닿지 않는 높이)
+      p.hand(0, 0.1, 0.62, -0.27); p.hand(1, 0.1, 0.62, 0.27); // 두 손은 허리 옆에
       return {
         group: g, floor: FLOOR,
         update(_t, s) {
           const q = Math.asin(clamp(s.out / 66, -1, 1));
           r.rotation.z = -q;
           const fx = X - 48 * U * Math.cos(q); const fy = -H + 48 * U * Math.sin(q) + 0.14;
-          const hip = V(sx + 0.02, -FLOOR + 0.62, 0.2); const ft = V(fx, fy, 0.04);
+          const hip = V(sx - 0.08, -FLOOR + 0.6, 0.21); const ft = V(fx, fy, 0.04);
           const kn = hip.clone().add(ft).multiplyScalar(0.5); kn.y += 0.2; kn.x += 0.08;
           th.set(hip, kn); sh.set(kn, ft);
           shoe.position.set(fx + 0.06, fy - 0.01, 0.04); shoe.rotation.z = -q;

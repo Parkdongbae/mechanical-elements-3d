@@ -188,9 +188,11 @@ export default {
       const a = disc(M.red(), 1);
       const b = disc(M.brass(), -1);
       b.position.z = Z;
-      const lever = grp(g, -0.05, -0.62, 0);
-      lever.add(B(0.07, 1.5, 0.06, M.teal(), -0.6, 0.62), C('z', 0.05, 0.05, M.steelD(), -0.6, 0), C('y', 0.06, 0.16, M.yellow(), -0.6, 1.42), B(0.5, 0.07, 0.06, M.teal(), -0.38, 0.62));
-      c.stand(-0.65, -0.62, 0, 'leg', 0.1);
+      // 갈래 지레: 아래 핀을 받침점으로 앞뒤로 까딱이며 들어오는 원판을 밀고 당긴다
+      const LZ = Z - 0.44; // 받침점의 z (원판이 오가는 가운데)
+      const lever = grp(g, -0.05, -0.62, LZ);
+      lever.add(B(0.07, 1.42, 0.06, M.teal(), -0.6, 0.665), C('x', 0.05, 0.2, M.steelD(), -0.6, 0), C('y', 0.06, 0.16, M.yellow(), -0.6, 1.42), B(0.5, 0.07, 0.06, M.teal(), -0.38, 0.62));
+      c.stand(-0.65, -0.675, LZ, 'leg', 0.1);
       const on = sign(tr('이음 → 돌아요'), 1.15, 0.26, '#fffdf7', '#1f7a45');
       const off = sign(tr('끊음 → 멈춰요'), 1.15, 0.26, '#fffdf7', '#c93a2b');
       for (const q of [on, off]) { q.position.set(0.1, 0.86, Z); g.add(q); }
@@ -203,9 +205,7 @@ export default {
           a.position.z = Z - 0.18 - 0.24 * (1 - clamp(k));
           a.rotation.z = -s.in;
           b.rotation.z = -s.out;
-          lever.rotation.y = 0;
-          lever.position.z = a.position.z - 0.14;
-          lever.children[2]!.position.z = 0;
+          lever.rotation.x = Math.asin(clamp((a.position.z - 0.14 - LZ) / 0.62, -0.5, 0.5));
           on.visible = s.mode === 'run' && s.ok && k > 0.5;
           off.visible = s.mode === 'run' && s.ok && k <= 0.5;
           out(s.out);

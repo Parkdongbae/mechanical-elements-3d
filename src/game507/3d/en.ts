@@ -6,6 +6,7 @@ const EN: Record<string, string> = {
   "← 게임으로": "← Back to game",
   "전체 보기": "Whole machine",
   "💡 힌트": "💡 Hint",
+  "배기": "Exhaust",
   "설명 숨기기 ▾": "Hide text ▾",
   "설명 보기 ▴": "Show text ▴",
   "3D로 보면 이렇게 움직여요": "Here it is moving in 3D",

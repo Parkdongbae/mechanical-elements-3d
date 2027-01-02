@@ -37,7 +37,8 @@ export default {
       const p2 = pin(0, PY + L2 * U, 0.06, 0.055, 0.3);
       g.add(a, b, p1, p2);
       for (const z of [-0.2]) c.stand(PX, PY, z);
-      bushing(g, c, 0.12, 0, 0.12); bushing(g, c, 136 * U, PY + L2 * U, 0.12);
+      // 받침은 지레 머리(≤ 1.23)와 포트 이음쇠가 가장 들어오는 자리(≥ 1.6) 사이에만 둔다. 들어오는 쪽은 이음쇠가 지나다니므로 비운다
+      bushing(g, c, 122 * U, PY + L2 * U, 0.12); // 아래 핀(≤ 1.41)이 받침 다리에 닿지 않는 자리
       const len = (m: THREE.Mesh, x1: number, x2: number): void => { m.scale.x = x2 - x1; m.position.x = (x1 + x2) / 2; };
       return {
         group: g, out: [156 * U, PY + L2 * U, 0.12], back: 0.28,
@@ -75,15 +76,19 @@ export default {
       c.stand(cr.position.x, cr.position.y, -0.2);
       const lx = (x1: number, x2: number, y: number): void => { h.scale.x = x2 - x1; h.position.set((x1 + x2) / 2, y, 0.12); };
       const ly = (y1: number, y2: number, x: number): void => { u.scale.y = y2 - y1; u.position.set(x, (y1 + y2) / 2, 0.12); };
+      // 나가는 포트의 이음쇠가 오가는 거리(앞·뒤). 받침은 그 바깥에 둔다
+      const lin = c.inSig.kind === 'lin';
+      const fwd = lin ? (c.inSig.dir < 0 ? 0 : 56 * U) : 28 * U;
+      const bwd = lin ? (c.inSig.dir < 0 ? 56 * U : 0) : 28 * U;
       if (v) {
-        bushing(g, c, 2 * A, 0, 0.12);
-        return { group: g, out: [1.8, 0, 0.12], update(_t, s) { const x = (x0 + s.in) * U; cr.rotation.z = -Math.atan(x / A); p1.position.y = x; p2.position.set(A + x, 0, 0.06); ly(s.in * U, x, 0); lx(A + x, 1.8 + s.in * U, 0); } };
+        const OX = 1.42 + 0.34 + bwd;
+        bushing(g, c, 1.42, 0, 0.12);
+        return { group: g, out: [OX, 0, 0.12], update(_t, s) { const x = (x0 + s.in) * U; cr.rotation.z = -Math.atan(x / A); p1.position.y = x; p2.position.set(A + x, 0, 0.06); ly(s.in * U, x, 0); lx(A + x, OX + s.in * U, 0); } };
       }
-      bushing(g, c, 0.1, 0, 0.12);
       const X = 102 * U;
-      const down = 0.9; // 세로 막대는 팔 끝에서 아래로 내려간다
-      g.add(T('y', 0.06, 0.16, 0.16, M.iron(), X, A - 0.75, 0.12));
-      c.stand(X + 0.18, A - 0.75, 0.12, 'leg', 0.1);
+      const down = 0.9 + fwd; // 세로 막대는 팔 끝에서 아래로 내려간다
+      g.add(T('y', 0.06, 0.16, 0.16, M.iron(), X, 0, 0.12));
+      c.stand(X + 0.18, 0, 0.12, 'leg', 0.1);
       return {
         group: g, out: [X, A - down, 0.12],
         update(_t, s) { const x = (x0 + s.in) * U; const y0 = x0 * U; cr.rotation.z = Math.atan(x / A); p1.position.set(X - A + x, 0, 0.06); p2.position.set(X, A + x, 0.06); lx(s.in * U, X - A + x, 0); ly(A - down + x - y0, A + x, X); }
@@ -109,15 +114,17 @@ export default {
       const l2 = link(TL * U, 0.17, 0.08, M.brassD(), 0.14);
       const knee = pin(0, 0, 0, 0.075, 0.42, M.steelD());
       const head = grp(g, 0, Y, 0.05);
-      head.add(B(0.3, 0.38, 0.28, M.teal()), pin(0, 0, 0.08, 0.06, 0.3), C('x', 0.075, 0.6, M.teal(), 0.35));
+      // 머리 블록은 홈판(뒤)과 오른팔(앞) 사이에만 있고, 가장 나와도 받침(1.77~)에 닿지 않는다
+      head.add(B(0.24, 0.38, 0.16, M.teal(), -0.03, 0, -0.04), pin(0, 0, 0.06, 0.06, 0.26), C('x', 0.075, 0.63, M.teal(), 0.365));
       const inb = C('x', 0.055, 1, M.steel(), 0, 0, -0.12);
-      g.add(l1.o, l2.o, knee, inb, B(0.24, 0.3, 0.34, M.iron(), AX - 0.04, Y, -0.02), B(2, 0.08, 0.3, M.iron(), 1.05, -0.2, -0.12));
-      c.stand(AX - 0.05, Y - 0.1, -0.3, 'leg', 0.16); c.stand(0.5, -0.22, -0.12, 'leg', 0.1); c.stand(1.9, -0.22, -0.12, 'leg', 0.1);
-      bushing(g, c, 166 * U - 0.28, Y, 0.05, 0.085);
+      // 왼쪽 팔의 고정 블록: 홈판이 그 뒤로 지나가므로, 뒤 기둥에서 홈판 위를 넘어 온 팔에 매단다
+      g.add(l1.o, l2.o, knee, inb, B(0.24, 0.56, 0.07, M.iron(), AX - 0.04, Y + 0.13, -0.035), pin(AX, Y, 0.03, 0.06, 0.2), B(0.16, 0.1, 0.46, M.iron(), AX - 0.05, Y + 0.38, -0.15), B(2, 0.08, 0.3, M.iron(), 1.05, -0.2, -0.12));
+      c.stand(AX - 0.05, Y + 0.38, -0.3, 'leg', 0.16); c.stand(0.5, -0.22, -0.12, 'leg', 0.1); c.stand(1.9, -0.22, -0.12, 'leg', 0.1);
+      bushing(g, c, 186 * U - 0.28, Y, 0.05, 0.085); // 홈판의 오른쪽 끝(≤ 1.90)이 닿지 않는 자리
       const tag = sign('×10', 0.5, 0.26, '#fffdf7', '#c93a2b');
       tag.position.set(1.1, Y + 0.48, 0.05); g.add(tag);
       return {
-        group: g, out: [166 * U, Y, 0.05], back: 0.3,
+        group: g, out: [186 * U, Y, 0.05], back: 0.3,
         update(_t, s) {
           const x = x0 + s.in;
           const b = bend(x);
