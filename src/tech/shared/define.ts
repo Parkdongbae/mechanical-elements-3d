@@ -25,6 +25,8 @@ export interface TechMuseumSpec {
   createLobby(): Hall;
   /** 박물관 이름을 museums.ts 와 다르게 쓸 때만 */
   title?: string;
+  /** 자동 관람(해설)이 준비된 박물관 — 대본·소리는 public/tech/narr/<key>/ */
+  tour?: boolean;
 }
 
 /** 진행 저장소(박물관마다 하나). 같은 key 로 두 번 부르면 같은 저장소를 돌려준다(홈 카드와 박물관이 함께 쓴다) */
@@ -49,6 +51,7 @@ export function defineTechMuseum(spec: TechMuseumSpec): MuseumDef {
     lobbyColor: spec.lobbyColor,
     createLobby: spec.createLobby,
     ui: TECH_UI,
-    progress: techProgress(spec.key, () => spec.halls)
+    progress: techProgress(spec.key, () => spec.halls),
+    tour: spec.tour ? `${import.meta.env.BASE_URL}tech/narr/${spec.key}/` : undefined
   };
 }

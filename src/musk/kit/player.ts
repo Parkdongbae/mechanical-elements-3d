@@ -356,6 +356,8 @@ export class Player {
   yaw = 0;
   speed = 0;
   frozen = false;
+  /** 자동 관람이 걷게 할 때: 월드 방향(길이 1)과 빠르기(m/s). null 이면 입력대로 */
+  auto: { x: number; z: number; speed: number } | null = null;
   private vel = { x: 0, z: 0 };
   private phase = 0;
   private stepPhase = 0;
@@ -403,8 +405,9 @@ export class Player {
     const fz = -Math.cos(cameraYaw);
     const rx = -fz;
     const rz = fx;
-    const wantX = (fx * mv.y + rx * mv.x) * (mv.run ? RUN : WALK);
-    const wantZ = (fz * mv.y + rz * mv.x) * (mv.run ? RUN : WALK);
+    const au = this.frozen ? null : this.auto;
+    const wantX = au ? au.x * au.speed : (fx * mv.y + rx * mv.x) * (mv.run ? RUN : WALK);
+    const wantZ = au ? au.z * au.speed : (fz * mv.y + rz * mv.x) * (mv.run ? RUN : WALK);
     const acc = Math.min(1, dt * (Math.hypot(wantX, wantZ) > 0.01 ? 9 : 12));
     this.vel.x += (wantX - this.vel.x) * acc;
     this.vel.z += (wantZ - this.vel.z) * acc;

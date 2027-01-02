@@ -5,4 +5,4 @@ import { defineTechMuseum } from '../shared/define';
 import { SOC_HALLS, SOC_LOBBY_COLOR } from './registry';
 import { createSocLobby } from './lobby';
 
-export const SOC_DEF = defineTechMuseum({ key: 'soc', halls: SOC_HALLS, lobbyColor: SOC_LOBBY_COLOR, createLobby: createSocLobby });
+export const SOC_DEF = defineTechMuseum({ key: 'soc', halls: SOC_HALLS, lobbyColor: SOC_LOBBY_COLOR, createLobby: createSocLobby, tour: true });

@@ -12,6 +12,7 @@ import { MuseumEnv } from './kit/env';
 import { CameraRig, Input, Player } from './kit/player';
 import { ExpPanel, MuskUI, type NotebookHall } from './kit/ui';
 import type { StationHandle } from './kit/station';
+import { AutoTour } from './kit/tour';
 import { setFxQuality } from './kit/fx';
 import { setMuskSoundOn, sfx, startHum, stopHum } from './kit/audio';
 import { setActiveProgress, type ProgressStore } from './progress';
@@ -103,6 +104,8 @@ export class Museum implements AppMode {
   private tmpV = new THREE.Vector3();
   /** 지금 들어가 있거나 들어가는 중인 곳(왼쪽 위 단추가 어디로 갈지 정한다) */
   private navHall: HallId = 'lobby';
+  /** 자동 관람(해설) — 대본이 있는 박물관만 */
+  private tour: AutoTour | null = null;
   private nav: { btn: HTMLElement; name: HTMLElement; html: string; aria: string; text: string } | null = null;
 
   /**
@@ -189,9 +192,36 @@ export class Museum implements AppMode {
     const param = ctx.param ?? '';
     const id: HallId = this.getHall(param) ? (param as HallId) : 'lobby';
     this.navHall = id;
+    if (this.def.tour) {
+      this.tour ??= this.makeTour(this.def.tour);
+      this.tour.resume(id);
+      this.tour.attach();
+      if (import.meta.env.DEV) (window as unknown as { __tour?: AutoTour }).__tour = this.tour;
+    }
     this.bindNav();
     void this.load(id);
     this.installHook();
+  }
+
+  private makeTour(base: string): AutoTour {
+    return new AutoTour({
+      base,
+      hallIds: () => this.halls.filter((h) => h.stations > 0).map((h) => h.id),
+      hallName: (id) => this.getHall(id)?.name ?? id,
+      hallId: () => this.hallId,
+      ready: () => !!this.kit && !this.loading && !this.leaving && !!this.ui && !this.ui.modalOpen,
+      kit: () => this.kit,
+      player: () => this.player,
+      expId: () => this.exp?.h.spec.id ?? null,
+      open: (h) => this.openStation(h),
+      close: () => {
+        this.ui?.closeModal();
+        this.closeExp();
+      },
+      goTo: (id) => this.goTo(id as HallId),
+      hud: () => this.ui?.el ?? null,
+      toast: (m) => this.ctx?.toast(m, 'info', 5000)
+    });
   }
 
   private host(): KitHost {
@@ -368,6 +398,8 @@ export class Museum implements AppMode {
   exit(): void {
     this.token++;
     this.unbindNav();
+    this.tour?.detach();
+    if (this.player) this.player.auto = null;
     if (this.exp) this.closeExp(true);
     const sm = this.ctx?.sceneMgr;
     // 아래에서 무엇이 잘못되어도 다음 화면이 그려지게 먼저 푼다
@@ -425,7 +457,7 @@ export class Museum implements AppMode {
   }
 
   private interact(): void {
-    if (!this.ui || this.ui.modalOpen || this.exp || this.leaving || this.loading) return;
+    if (!this.ui || this.ui.modalOpen || this.exp || this.leaving || this.loading || this.tour?.owning) return;
     this.near?.action();
   }
 
@@ -631,7 +663,8 @@ export class Museum implements AppMode {
     const sm = ctx.sceneMgr;
     const ui = this.ui;
     recoverShaders(sm.renderer, sm.scene);
-    this.input.enabled = !ui.modalOpen && !this.exp && !this.leaving;
+    this.input.enabled = !ui.modalOpen && !this.exp && !this.leaving && !this.tour?.owning;
+    this.tour?.update(dt);
     if (!this.exp) this.player.update(dt, this.input, this.rig.yaw, kit.collider);
     this.rig.update(dt, this.input, this.player, kit.collider);
     kit.runUpdaters(dt, t);
@@ -640,7 +673,10 @@ export class Museum implements AppMode {
     this.updateViewOffset(dt);
 
     // 가까운 전시대·문 → 말풍선
-    if (!this.exp && !this.leaving) {
+    if (this.tour?.owning) {
+      this.near = null;
+      ui.setBubble(null);
+    } else if (!this.exp && !this.leaving) {
       const p = this.player.pos;
       let best: Interactable | null = null;
       let bd = Infinity;

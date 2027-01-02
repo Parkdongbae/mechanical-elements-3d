@@ -69,6 +69,8 @@ export interface MuseumDef {
   ui: MuseumUiText;
   /** 진행 저장(localStorage 키는 store.key) */
   progress: ProgressStore;
+  /** 자동 관람(해설) 대본·소리 폴더 주소(끝에 /). 없으면 「자동 관람」 단추가 없다 */
+  tour?: string;
 }
 
 /** 관 하나. registry 의 로더가 `default` 로 돌려주는 함수가 새 Hall 을 만든다 */
