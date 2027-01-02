@@ -5,4 +5,4 @@ import { defineTechMuseum } from '../shared/define';
 import { MANU_HALLS, MANU_LOBBY_COLOR } from './registry';
 import { createManuLobby } from './lobby';
 
-export const MANU_DEF = defineTechMuseum({ key: 'manu', halls: MANU_HALLS, lobbyColor: MANU_LOBBY_COLOR, createLobby: createManuLobby });
+export const MANU_DEF = defineTechMuseum({ key: 'manu', halls: MANU_HALLS, lobbyColor: MANU_LOBBY_COLOR, createLobby: createManuLobby, tour: true });
