@@ -1,7 +1,7 @@
 // 부하 모형이 함께 쓰는 것 (공통 도구 — 모형이 아니므로 기본 내보내기가 없다)
 import * as THREE from 'three';
 import { mesh } from '../../models/parts/geom';
-import { B, C, clamp, ease, grp, M, type Mat, mod, pin, Rope, S, sheave, sign, spray, strut, T, TAU, tr, U, V } from './kit';
+import { B, C, clamp, ease, grp, M, type Mat, mod, plate, Rope, S, sheave, sign, spray, strut, T, TAU, tr, U, V } from './kit';
 import { PxPath, transfer } from './shared';
 import type { Ctx, State } from './types';
 
@@ -51,82 +51,115 @@ export function doll(m: Mat): THREE.Group {
 }
 
 /** 막대나 줄의 직선 운동 → 도르래를 거쳐 짐이 위로. 2D loads.js 의 ropeLift 와 같은 길(px) */
-export function ropeLift(g: THREE.Group, c: Ctx, o: { top: number; x: number; y0: number; travel: number; load: THREE.Group }): { oy: number; pull: boolean; set(s: State): number } {
+/** half = 짐의 반폭(px). 당기는 줄일 때 올라가는 줄이 짐 옆을 비켜 가도록 위 도르래를 그만큼 크게 잡는다. tops = 위 도르래들의 x(px) */
+export function ropeLift(g: THREE.Group, c: Ctx, o: { top: number; x: number; y0: number; travel: number; load: THREE.Group; half?: number }): { oy: number; pull: boolean; tops: number[]; set(s: State): number } {
   const pull = c.ropeIn || (c.inSig.dir < 0 && c.need.dir !== 1);
   const oy = pull ? 150 : 156;
   const r = 17;
   const px = 46;
   const P = new PxPath(20, oy);
-  const at = (x: number, y: number): THREE.Group => { const s = sheave((r - 1) * U, M.brass(), 0.12); s.position.copy(P.at(x, y)); g.add(s, C('z', 0.04, 0.36, M.steelD(), P.at(x, y).x, P.at(x, y).y, -0.1)); return s; };
-  const p1 = at(pull ? o.x - 3 * r : px, 150 - r);
-  const p3 = at(o.x - r, o.top);
+  // 당길 때: 아래 도르래(a)에서 곧게 올라가는 줄이 짐의 왼쪽 끝보다 바깥에 오게 한다(짐이 올라오며 줄·도르래를 파고들지 않게)
+  const a0 = pull ? Math.min(o.x - 3 * r, o.x - (o.half ?? 0) - 8 - r) : px;
+  const R = pull ? (o.x - a0 - r) / 2 : r; // 위 도르래의 반지름
+  const at = (x: number, y: number, rr = r): THREE.Group => { const s = sheave((rr - 1) * U, M.brass(), 0.12); s.position.copy(P.at(x, y)); g.add(s, C('z', 0.04, 0.36, M.steelD(), P.at(x, y).x, P.at(x, y).y, -0.1)); return s; };
+  const p1 = at(a0, 150 - r);
+  const p3 = at(o.x - R, o.top, R);
   const p2 = pull ? null : at(px, o.top);
-  for (const [x, y] of [[pull ? o.x - 3 * r : px, 150 - r], ...(pull ? [] : [[px, o.top]])] as [number, number][]) c.stand(P.at(x, y).x, P.at(x, y).y, -0.24, 'leg', 0.1);
+  for (const [x, y] of [[a0, 150 - r], ...(pull ? [] : [[px, o.top]])] as [number, number][]) c.stand(P.at(x, y).x, P.at(x, y).y, -0.24, 'leg', 0.1);
   const rope = new Rope();
   g.add(rope.group);
   let bar: THREE.Group | null = null;
   if (!pull) { bar = grp(g); bar.add(C('x', 0.055, 0.5, M.steel(), 0.25, 0), B(0.12, 0.3, 0.14, M.red(), 0.5, 0.05)); }
   return {
-    oy, pull,
+    oy, pull, tops: pull ? [o.x - R] : [px, o.x - r],
     set(s) {
       const up = o.travel * s.p;
       const y = o.y0 - up;
       const path = new PxPath(20, oy);
       if (pull) {
         const x = 20 + (c.ropeIn ? 0 : s.in);
-        const a = o.x - 3 * r;
-        path.to(x, 150).arc(a, 150 - r, r, 90, 0).arc(o.x - r, o.top, r, 180, 360).to(o.x, y);
+        path.to(x, 150).arc(a0, 150 - r, r, 90, 0).arc(o.x - R, o.top, R, 180, 360).to(o.x, y);
       } else {
         bar!.position.x = s.in * U;
         path.to(px + 14 + s.in, 150).arc(px, 150 - r, r, 90, 180).arc(px, o.top, r, 180, 270).arc(o.x - r, o.top, r, 270, 360).to(o.x, y);
       }
       rope.set(path.pts, up * U);
       const q = up / r;
-      p1.rotation.z = pull ? q : -q; p3.rotation.z = -q; if (p2) p2.rotation.z = -q;
+      p1.rotation.z = pull ? q : -q; p3.rotation.z = -up / R; if (p2) p2.rotation.z = -q;
       const w = P.at(o.x, y); o.load.position.set(w.x, w.y, 0);
       return up;
     }
   };
 }
 
-/** 미는(당기는) 막대로 공구를 내리누르는 지레. 입력이 아무리 작아도 지레 상자가 키워서 공구는 끝까지 내려간다.
- * hit = 공구 끝이 닿는 높이(원점 기준), tool = 공구 밑면에서 연결 핀까지의 길이는 여기서 맞춘다 */
-export function pressLever(g: THREE.Group, c: Ctx, hit: number, head: (ram: THREE.Group, len: number) => void): { x: number; set(s: State): number } {
-  const side = c.ropeIn || (c.inSig.kind === 'lin' && c.inSig.dir < 0) ? -1 : 1;
-  const A = 0.72; const L2 = 0.74; const X = 0.52;
+/** 미는(당기는) 막대로 공구를 내리누르는 ㄱ자 지레.
+ * 차례: 들어오는 막대 → 지레 상자(작은 움직임을 키운다) → 미는 막대(끝의 핀이 지레 팔의 긴 홈에 끼워져 있다) → ㄱ자 지레 → 공구 막대(핀이 다른 팔의 홈에).
+ * 두 막대는 곧게만 움직이고 지레는 돌기만 하므로, 핀은 홈을 따라 미끄러지며 언제나 끼워진 채로 있다.
+ * 밀 때(side +1)는 받침점이 막대 아래, 당길 때(side -1)는 받침점이 막대 위: 어느 쪽이든 공구 쪽 팔이 내려간다.
+ * hit = 공구 밑면이 닿는 높이(원점 기준), headTop = 공구 머리의 높이(밑면에서 윗면까지). head 는 밑면을 y = 0 에 놓고 그린다 */
+export function pressLever(g: THREE.Group, c: Ctx, hit: number, headTop: number, head: (tool: THREE.Group) => void): { x: number; guides: number[]; set(s: State): number } {
+  const pullLin = c.ropeIn || (c.inSig.kind === 'lin' && c.inSig.dir < 0);
+  const side = pullLin ? -1 : 1;
+  const a1 = 0.33; // 지레가 기우는 각(±)
+  const t1 = Math.tan(a1);
+  const L2 = 0.78; // 받침점 → 공구 막대
+  const S = 2 * L2 * t1; // 공구가 오르내리는 거리
+  const clr = 0.3; // 공구 머리 윗면 → 연결 핀: 팔이 기울어도 머리에 닿지 않는 틈
+    // 밀 때: 머리가 핀 바로 아래 매달리도록 받침점 높이를 맞춘다. 당길 때: 받침점은 위쪽 정해진 자리
+  const A = side > 0 ? clamp(-(hit + headTop + clr + S / 2), 0.45, 0.8) : 0.62; // 받침점 → 미는 막대
   const PY = -side * A;
-  const a1 = 0.46; // 지레가 기우는 각(±)
+  const w = A * t1; // 미는 막대 핀이 좌우로 움직이는 거리(±)
+  // 지레 상자: 들어오는 막대의 이음쇠가 오가는 자리(밀 때 +0.6 까지)를 비워 두고 놓는다
+  const BX0 = pullLin ? 0.16 : 0.62; const BL = 2 * w + 0.08; const BX1 = BX0 + BL;
+  const X = BX1 + 0.24 + w; // 받침점
+  const RX = X + L2; // 공구 막대
+  const AW = 0.075; const zL = 0.14; // 팔 너비의 절반, 지레 판의 z (막대·고리는 z 0 쪽, 판은 그 앞을 지나간다)
+  // 지레: 홈 두 개가 뚫린 ㄱ자 판
   const lev = grp(g, X, PY);
-  lev.add(B(0.13, A + 0.14, 0.09, M.brass(), 0, (side * (A + 0.02)) / 2, 0.14), B(0.98, 0.13, 0.09, M.brass(), 0.43, 0, 0.14), B(0.24, 0.05, 0.012, M.black(), L2 + 0.03, 0, 0.186), C('z', 0.11, 0.2, M.red(), 0, 0, 0.14), C('z', 0.05, 0.5, M.steelD(), 0, 0, 0));
-  c.stand(X, PY, -0.2);
-  const ram = grp(g, X + L2, 0, 0);
-  // 막대는 곧게만 오르내리므로, 막대의 핀은 팔의 긴 홈을 따라 미끄러진다: 팔의 선이 막대 자리(x = X + L2)를 지나는 높이
+  const e1 = A / Math.cos(a1) + 0.12; const e2 = L2 / Math.cos(a1) + 0.12;
+  const sh = new THREE.Shape();
+  ([[-AW, -side * AW], [e2, -side * AW], [e2, side * AW], [AW, side * AW], [AW, side * e1], [-AW, side * e1]] as [number, number][]).forEach(([x, y], i) => (i ? sh.lineTo(x, y) : sh.moveTo(x, y)));
+  sh.closePath();
+  const slot = (x0: number, y0: number, x1: number, y1: number): void => { const h = new THREE.Path(); h.moveTo(x0, y0); h.lineTo(x1, y0); h.lineTo(x1, y1); h.lineTo(x0, y1); h.closePath(); sh.holes.push(h); };
+  slot(L2 - 0.055, -0.046, e2 - 0.065, 0.046);
+  slot(-0.046, side * (A - 0.055), 0.046, side * (e1 - 0.065));
+  lev.add(plate(sh, 0.09, M.brass(), 0, 0, zL), C('z', 0.11, 0.2, M.red(), 0, 0, zL), C('z', 0.05, 0.72, M.steelD(), 0, 0, -0.1));
+  c.stand(X, PY, -0.36); // 받침 기둥은 뒤쪽: 작업대 위의 판·띠와 겹치지 않는다
+  // 고리(막대 끝의 네모 쇠) + 핀: 핀이 지레 홈을 지난다
+  const clevis = (q: THREE.Group): void => { q.add(B(0.2, 0.16, 0.16, M.steelD()), C('z', 0.04, 0.27, M.steel(), 0, 0, 0.105), C('z', 0.06, 0.03, M.steel(), 0, 0, 0.215)); };
+  // 공구 막대
   const yPin = (a: number): number => PY - L2 * Math.tan(a);
-  const len = yPin(a1) - hit; // 연결 핀 → 공구 밑면
-  ram.add(C('y', 0.07, len + 0.1, M.chrome(), 0, -len / 2 + 0.1), B(0.2, 0.16, 0.16, M.steelD(), 0, 0), C('z', 0.04, 0.26, M.steel(), 0, 0, 0.1));
-  const tool = grp(ram, 0, -len, 0);
-  head(tool, len); // len: 공구 밑면에서 연결 핀까지의 높이(공구 머리가 핀·팔과 겹치지 않게 쓰라고 넘긴다)
-  // 지레 상자: 작은 움직임을 크게 바꾼다
-  // 상자는 얇게 뒤쪽에 둔다: 지레 팔(z 0.095~0.185)이 흔들릴 때 상자 앞을 지나가며 파고들지 않게
-  const bx = grp(g, 0.2, 0, -0.03);
-  bx.add(B(0.3, 0.34, 0.16, M.iron()), C('z', 0.07, 0.02, M.yellow(), 0, 0, 0.09));
-  c.stand(0.2, -0.15, 0, 'leg', 0.12);
-  const i1 = C('x', 0.05, 0.5, M.steel(), 0, 0);
-  const i2 = strut(0.045, M.steel());
-  const pn = pin(0, 0, 0.14, 0.045, 0.16);
-  g.add(i1, i2.o, pn);
+  const LEN = yPin(a1) - hit; // 연결 핀 → 공구 밑면
+  const ram = grp(g, RX, 0, 0);
+  clevis(ram);
+  const guides: number[] = [];
+  let rodTop = 0.1;
+  if (side > 0) { const gy = yPin(-a1) + 0.3; guides.push(gy); rodTop = gy + 0.16 - yPin(a1); } // 안내 고리는 핀 위쪽: 막대가 핀 위로 길게 올라가 고리에 끼워진다
+  else guides.push(hit + headTop + S + 0.16, Math.min(yPin(a1) - 0.32, 0.1)); // 안내 고리 둘은 머리와 핀 사이
+  ram.add(C('y', 0.07, LEN - headTop + rodTop + 0.04, M.chrome(), 0, (rodTop - LEN + headTop - 0.04) / 2));
+  const tool = grp(ram, 0, -LEN, 0);
+  head(tool);
+  // 지레 상자
+  const bx = grp(g, (BX0 + BX1) / 2, 0, -0.13);
+  bx.add(B(BL, 0.34, 0.5, M.iron()), B(BL - 0.1, 0.03, 0.4, M.steelD(), 0, 0.18, 0), C('z', 0.07, 0.02, M.yellow(), 0, 0, 0.255), T('x', 0.055, 0.1, 0.07, M.brass(), -BL / 2 - 0.02, 0, 0.13), T('x', 0.055, 0.1, 0.07, M.brass(), BL / 2 + 0.02, 0, 0.13));
+  c.stand((BX0 + BX1) / 2, -0.15, -0.32, 'leg', 0.12);
+  const i1 = strut(0.05, M.steel()); // 들어오는 막대: 이음쇠 → 상자 속
+  const Lo = X - w - BX0 - 0.04; // 미는 막대: 상자 속 → 고리. 길이가 변하지 않는다
+  const out = grp(g, X, 0, 0);
+  out.add(C('x', 0.05, Lo, M.steel(), -Lo / 2, 0));
+  clevis(out);
+  g.add(i1.o);
+  const o0 = V(); const o1 = V((BX0 + BX1) / 2, 0, 0);
   return {
-    x: X + L2,
+    x: RX, guides,
     set(s) {
       const lin = c.inSig.kind === 'lin';
       let d = lin ? clamp(s.p, 0, 1) : s.mode !== 'run' ? 0 : (swing(s) + 1) / 2;
       if (s.show === 'weak') d *= lin ? 1 : 0.4;
       const a = -a1 + 2 * a1 * d; // d = 1 일 때 공구가 바닥에 닿는다
       lev.rotation.z = -a;
-      const ex = X + side * A * Math.sin(a); const ey = PY + side * A * Math.cos(a);
-      pn.position.set(ex, ey, 0.14);
-      i1.position.x = s.in * U - 0.05 + 0.0; i1.scale.x = 0.6;
-      i2.set(V(0.24, 0, 0.1), V(ex, ey, 0.1)); i2.o.visible = Math.abs(ex - 0.24) > 0.05;
+      out.position.x = X + side * A * Math.tan(a);
+      i1.set(o0.set(Math.min(s.in * U, BX0 - 0.02), 0, 0), o1);
       ram.position.y = yPin(a);
       return d;
     }

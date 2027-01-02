@@ -123,7 +123,7 @@ function latheMachine(): Model {
       const active = f.mode !== 'idle';
       const p = f.mode === 'ok' ? Math.min(1, Math.max(0, f.t - 0.5) / 5) : f.mode === 'slow' ? Math.min(0.1, f.t * 0.02) : 0;
       carve(p);
-      const u = p > 0 ? Math.max(0.06, 1 - p) : 0.97;
+      const u = p > 0 ? Math.max(0.11, 1 - p) : 0.97; // 0.11: 이송대가 주축대(z ≤ 1.1)에 닿지 않는 끝
       const tz = zA + (zB - zA) * u;
       tool.position.z = tz;
       const r = p > 0 ? shape(Math.min(1, u + 0.03)) : R0;

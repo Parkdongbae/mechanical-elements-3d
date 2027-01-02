@@ -71,13 +71,16 @@ export default {
   jack_car: {
     build(c): Model { // 가로 작은 실린더가 기름을 밀어 세로 큰 실린더가 차 앞을 든다
       const g = grp();
-      const fl = 1.875; const JX = 1.2; const AX = JX + 176 * U; const ground = -fl + 0.02; const jy = -1.44;
-      g.add(C('x', 0.055, 0.5, M.steel(), 0, 0));
-      const bar = g.children[0]!; const cx0 = 0.25; const cx1 = 0.85;
+      const fl = 1.875; const JX = 2.45; const AX = JX + 176 * U; const ground = -fl + 0.02; const jy = -1.44;
+      // 작은 실린더: 막대와 피스톤은 들어오는 막대와 똑같이(1:1) 움직인다. 이음쇠가 오가는 자리(0~0.83)를 비우고 그 오른쪽에 놓는다
+      const cx0 = 1.0; const cx1 = 2.1; const RL = cx0 + 0.16; // RL: 막대 길이(이음쇠 → 피스톤)
+      g.add(C('x', 0.055, RL, M.steel(), RL / 2, 0));
+      const bar = g.children[0]!;
       const gl = mesh(new THREE.CylinderGeometry(0.24, 0.24, cx1 - cx0, 36, 1, true).rotateZ(PI / 2), M.glass()); gl.position.x = (cx0 + cx1) / 2; gl.castShadow = false;
       const oil = C('x', 0.215, 1, M.paint(0xe9b94f)); const pis = C('x', 0.22, 0.09, M.steelD());
       g.add(gl, oil, pis, T('x', 0.07, 0.3, 0.08, M.red(), cx0), C('x', 0.3, 0.08, M.red(), cx1)); c.stand((cx0 + cx1) / 2, -0.22, 0, 'leg', 0.16);
-      const pipe = new Pipe([[0.72, -0.2, 0.0], [0.72, -0.44, 0.0], [0.72, -0.44, 0.42], [0.72, ground + 0.1, 0.42], [0.72, ground + 0.1, 0], [JX - 0.2, ground + 0.1, 0]], 'water', 0.06); pipe.tint(0xe9b94f); g.add(pipe.group);
+      const px = cx1 - 0.13;
+      const pipe = new Pipe([[px, -0.2, 0.0], [px, -0.44, 0.0], [px, -0.44, 0.42], [px, ground + 0.1, 0.42], [px, ground + 0.1, 0], [JX - 0.2, ground + 0.1, 0]], 'water', 0.06); pipe.tint(0xe9b94f); g.add(pipe.group);
       g.add(T('y', 0.13, 0.26, jy - 0.08 - ground, M.red(), JX, (ground + jy - 0.08) / 2), C('y', 0.34, 0.08, M.redD(), JX, ground + 0.04));
       const post = C('y', 0.125, 1, M.chrome(), JX); const head = C('y', 0.2, 0.08, M.steelD(), JX); g.add(post, head);
       const car = grp(g, AX, ground + 24 * U);
@@ -90,15 +93,15 @@ export default {
       const ws = B(0.03, 0.44, CW - 0.2, M.paint(0xcfeaf7), -115.5 * U, 72 * U); ws.rotation.z = -Math.atan2(28, 32); car.add(ws);
       for (const z of [-0.42, 0.42]) car.add(C('x', 0.1, 0.05, M.glowY(), -191.5 * U, 34 * U, z)); car.add(B(0.1, 0.12, CW + 0.1, M.steelD(), -191 * U, 11 * U));
       for (const x of [-139, 0]) for (const z of [-0.52, 0.52]) car.add(T('z', 0.16, 24 * U, 0.24, M.rubber(), x * U, 0, z), C('z', 0.17, 0.2, M.steel(), x * U, 0, z), B(0.24, 0.04, 0.26, M.steelD(), x * U, 0, z));
-      const p = person(M.teal(), PI / 2, 1.3); p.o.position.set(0.35, -fl, -0.95); g.add(p.o);
-      const ok = shout('번쩍 들었다!', 1.5, 2.3, 1.0); g.add(ok);
+      const p = person(M.teal(), PI / 2, 1.3); p.o.position.set(JX - 0.85, -fl, -0.95); g.add(p.o);
+      const ok = shout('번쩍 들었다!', 1.5, JX + 1.1, 1.0); g.add(ok);
       const h0 = ground + 24 * U + 4 * U - 0.03; // 차 바닥 높이
       return {
         group: g, floor: fl,
         update(_t, st) {
           const rise = 66 * st.p * U; const a = Math.asin(clamp(rise / (176 * U), 0, 0.6));
           car.rotation.z = -a;
-          const x = clamp(st.in, -10, 66) * 0.32 * U; bar.position.x = 0.2 + x; pis.position.x = cx0 + 0.16 + x; oil.scale.x = cx1 - 0.04 - (pis.position.x + 0.045); oil.position.x = (cx1 - 0.04 + pis.position.x + 0.045) / 2;
+          const x = clamp(st.in, -10, 66) * U; bar.position.x = RL / 2 + x; pis.position.x = cx0 + 0.16 + x; oil.scale.x = cx1 - 0.04 - (pis.position.x + 0.045); oil.position.x = (cx1 - 0.04 + pis.position.x + 0.045) / 2;
           pipe.set(st.in * 3 * (st.p < 0 ? -1 : 1));
           const hy = h0 + rise - 0.06; head.position.y = hy; post.scale.y = Math.max(0.05, hy - ground - 0.14); post.position.y = (hy + ground + 0.14) / 2;
           const held = st.ok && st.p > 0.96; ok.visible = held; p.hand(1, held ? 0.1 : 0.15, held ? 1.35 : 0.5, 0.25);

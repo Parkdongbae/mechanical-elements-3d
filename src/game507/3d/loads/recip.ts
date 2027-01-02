@@ -1,7 +1,7 @@
 // 오가며 일하는 부하: 형삭기·체·베틀 (2D: public/game507/js/loads2.js)
 import * as THREE from 'three';
 import { mesh } from '../../../models/parts/geom';
-import { B, C, clamp, grp, M, mod, type P2, plate, S, sign, spray, strut, tr, U, V } from '../kit';
+import { B, C, clamp, grp, M, mod, type P2, plate, S, sign, spray, strut, T, tr, U, V } from '../kit';
 import { COLORS, live, swing } from '../loadkit';
 import type { Model, ModelMap } from '../types';
 
@@ -16,7 +16,8 @@ export default {
       const mw = 1.7; const mh = 0.5;
       g.add(B(mw, mh, 0.62, M.steel(), 2.3, ty + mh / 2)); for (const k of [-1, 1]) g.add(B(0.12, 0.3, 0.8, M.iron(), 2.3 + k * (mw / 2 + 0.06), ty + 0.15));
       const ram = grp(g);
-      ram.add(C('x', 0.055, 0.5, M.steel(), 0.2, 0), B(1.7, 0.3, 0.42, M.red(), 1.05, 0), B(0.3, 0.52, 0.46, M.brass(), 1.98, -0.06), B(0.14, 0.24, 0.16, M.steelD(), 1.98, -0.38), plate([[-0.07, 0], [0.07, 0], [0.07, -0.05], [-0.03, -0.14], [-0.07, -0.05]], 0.14, M.chrome(), 1.98, ty + mh + 0.13));
+      // 빨간 램은 안내 틀(x 0.21~1.15) 안에서 시작한다: 뒤로 끝까지 가도 틀 왼쪽으로 튀어나와 앞 부품의 축받침을 파고들지 않는다
+      ram.add(C('x', 0.055, 0.75, M.steel(), 0.325, 0), B(1.3, 0.3, 0.42, M.red(), 1.25, 0), B(0.3, 0.52, 0.46, M.brass(), 1.98, -0.06), B(0.14, 0.24, 0.16, M.steelD(), 1.98, -0.38), plate([[-0.07, 0], [0.07, 0], [0.07, -0.05], [-0.03, -0.14], [-0.07, -0.05]], 0.14, M.chrome(), 1.98, ty + mh + 0.13));
       const cut = B(1, 0.012, 0.3, M.yellow(), 0, ty + mh + 0.004, 0); g.add(cut);
       const chips = spray(14, 0x9fb0be, 2, (u, k, p) => { p.set(tx + dir * (0.08 + 0.35 * u), ty + mh + 0.05 + 0.5 * u - 0.9 * u * u, (k - 0.5) * 0.4); return 0.028; }); g.add(chips.o);
       const t1 = sign(tr('천천히 깎기'), 1.3, 0.32); const t2 = sign(tr('빨리 돌아오기!'), 1.3, 0.32, '#fffdf7', '#d23f31');
@@ -76,7 +77,7 @@ export default {
     build(c): Model { // 북이 고르게 오가며 천을 짠다
       const g = grp();
       const fl = 188 * U;
-      const X = 2.1; const W = 1.7; const ys = -26 * U; // 북이 지나는 높이
+      const X = 2.5; const W = 1.7; const ys = -26 * U; // 북이 지나는 높이 (X: 들어오는 막대의 이음쇠가 오가는 자리와 밀대 상자가 베틀 앞에 들어가게 띄운다)
       const top = 0.95; const beam = -1.9;
       for (const k of [-1, 1]) g.add(B(0.16, top + fl, 0.3, M.wood(), X + k * (W / 2 + 0.28), (top - fl) / 2, -0.05), B(0.24, 0.1, 0.9, M.woodD(), X + k * (W / 2 + 0.28), -fl + 0.05, 0));
       g.add(B(W + 1.0, 0.2, 0.34, M.woodD(), X, top, -0.05), C('x', 0.12, W + 0.5, M.woodD(), X, beam, 0), C('x', 0.08, W + 0.5, M.wood(), X, top - 0.28, 0));
@@ -91,8 +92,9 @@ export default {
       const tmat = new THREE.MeshStandardMaterial({ roughness: 0.8 });
       const t1 = strut(0.012, tmat); const t2 = strut(0.012, tmat); g.add(t1.o, t2.o);
       // 밀대: 입력 막대와 북을 잇는 상자(입력이 작으면 키워 준다)
-      const bx = grp(g, 0.24, -0.1, 0.06); bx.add(B(0.34, 0.62, 0.36, M.iron()), C('z', 0.07, 0.02, M.yellow(), 0, 0.1, 0.19)); c.stand(0.24, -0.4, 0.05, 'leg', 0.13);
-      const i1 = C('x', 0.05, 0.4, M.steel()); const rod = C('x', 0.035, 1, M.steel(), 0, ys, 0.17); g.add(i1, rod);
+      const BX = 0.82; // 상자 가운데. 왼쪽 면(0.62)까지는 이음쇠가 오가는 자리
+      const bx = grp(g, BX, -0.1, 0.06); bx.add(B(0.4, 0.62, 0.36, M.iron()), C('z', 0.07, 0.02, M.yellow(), 0, 0.1, 0.19), T('x', 0.055, 0.1, 0.07, M.brass(), -0.22, 0.1, -0.06), T('x', 0.04, 0.08, 0.07, M.brass(), 0.22, ys + 0.1, 0.11)); c.stand(BX, -0.4, 0.05, 'leg', 0.13);
+      const i1 = strut(0.05, M.steel()); const rod = C('x', 0.035, 1, M.steel(), 0, ys, 0.17); g.add(i1.o, rod);
       let n = 0; let side = 0;
       const amp = W / 2 - 0.3;
       return {
@@ -102,8 +104,8 @@ export default {
           if (t === 0 || s.mode !== 'run') { n = 0; side = 0; }
           if (live(s)) { const e = u > 0.9 ? 1 : u < -0.9 ? -1 : 0; if (e && e !== side) { if (side) n++; side = e; } }
           const x = X + u * amp;
-          sh.position.x = x; i1.position.x = s.in * U;
-          rod.scale.x = x - 0.3 - 0.3; rod.position.x = (x - 0.3 + 0.3) / 2;
+          sh.position.x = x; i1.set(V(Math.min(s.in * U, 0.6), 0, 0), V(BX, 0, 0));
+          rod.scale.x = x - 0.3 - BX; rod.position.x = (x - 0.3 + BX) / 2;
           spool.rotation.z = -s.in / 14;
           const col = (k: number): number => COLORS[mod(Math.floor(k / 2), 4)]!;
           const fell = beam + 0.17 + Math.min(n, 10) * 0.1;

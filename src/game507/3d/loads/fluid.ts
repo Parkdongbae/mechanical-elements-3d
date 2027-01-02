@@ -13,30 +13,36 @@ export default {
   water_tank: {
     build(c): Model {
       const g = grp();
-      const fl = 1.875; const X = 2.5; const W = 1.75; const H = 1.25; const D = 1.15; const y0 = 0; // 탱크 바닥
+      const fl = 1.875; const X = 2.5; const W = 1.75; const D = 1.15;
       const roof = c.look === 'roof';
-      if (roof) {
+      // low: 압력 없이 물을 흘려보내는 장치(나사 펌프)용. 탱크가 물 나오는 곳보다 아래에 있어 물이 흘러 내려간다
+      const low = c.look === 'low';
+      const H = low ? 1.1 : 1.25;
+      const y0 = low ? -1.62 : 0; // 탱크 바닥
+      const rim = y0 + H;
+      if (low) g.add(B(W + 0.7, fl + y0 - 0.16, D + 0.5, M.paint(0x9c7a4f), X, (y0 - 0.16 - fl) / 2));
+      else if (roof) {
         g.add(B(2.5, fl - 0.24, 1.5, M.brick(), X, (-0.24 - fl) / 2), B(2.7, 0.16, 1.7, M.steel(), X, -0.24), B(0.4, 0.62, 0.04, M.woodD(), X - 0.02, -fl + 0.31, 0.76));
         for (let i = 0; i < 7; i++) { const r = i < 4 ? 0 : 1; const x = r ? [-0.9, 0.45, 0.93][i - 4]! : -0.9 + i * 0.6; const y = r ? -1.35 : -0.75; g.add(B(0.38, 0.34, 0.04, M.white(), X + x, y, 0.755), B(0.3, 0.26, 0.05, M.paint(0x9fd2ee), X + x, y, 0.76)); }
       } else {
         for (const x of [-1, 1]) for (const z of [-1, 1]) { const q = strut(0.075, M.woodD()); q.set(V(X + x * 0.72, -0.14, z * 0.42), V(X + x * 0.98, -fl, z * 0.62)); g.add(q.o); }
         for (const z of [-0.5, 0.5]) for (const k of [-1, 1]) { const q = strut(0.028, M.wood()); q.set(V(X - k * 0.8, -0.55, z), V(X + k * 0.92, -1.45, z * 1.12)); g.add(q.o); }
       }
-      g.add(B(W + 0.25, 0.14, D + 0.2, M.wood(), X, -0.09));
+      g.add(B(W + 0.25, 0.14, D + 0.2, M.wood(), X, y0 - 0.09));
       const gl = M.glass();
       for (const z of [-D / 2, D / 2]) g.add(B(W, H, 0.025, gl, X, y0 + H / 2, z)); for (const x of [-W / 2, W / 2]) g.add(B(0.025, H, D, gl, X + x, y0 + H / 2));
       for (const x of [-W / 2, W / 2]) { for (const z of [-D / 2, D / 2]) g.add(B(0.05, H, 0.05, M.steelD(), X + x, y0 + H / 2, z)); g.add(B(0.05, 0.05, D, M.steelD(), X + x, y0 + H)); } for (const z of [-D / 2, D / 2]) g.add(B(W, 0.05, 0.05, M.steelD(), X, y0 + H, z));
       const wm = new THREE.MeshStandardMaterial({ color: 0x4fa8e0, roughness: 0.15, transparent: true, opacity: 0.78, depthWrite: false });
       const water = B(W - 0.05, 1, D - 0.05, wm, X); water.castShadow = false; g.add(water);
       const px = X - 0.4; const top = H + 0.42;
-      const pipe = elbowed([[0, 0, 0], [0.68, 0, 0], [0.68, top, 0], [px, top, 0], [px, H + 0.08, 0]], 'water', 0.13);
-      g.add(pipe.group, flange('x', 0.13, 0.12, 0), flange('y', 0.13, px, H + 0.12), flange('y', 0.13, 0.68, 0.5)); c.stand(0.68, -0.14, 0, 'leg', 0.12);
+      const pipe = elbowed(low ? [[0, 0, 0], [px, 0, 0], [px, rim + 0.08, 0]] : [[0, 0, 0], [0.68, 0, 0], [0.68, top, 0], [px, top, 0], [px, H + 0.08, 0]], 'water', 0.13);
+      g.add(pipe.group, flange('x', 0.13, 0.12, 0), flange('y', 0.13, px, rim + 0.12)); if (!low) g.add(flange('y', 0.13, 0.68, 0.5)); c.stand(low ? 0.95 : 0.68, -0.14, 0, 'leg', 0.12);
       const pour = C('y', 0.085, 1, M.waterSolid(), px); pour.castShadow = false; g.add(pour);
       const duck = grp(g); const ym = M.paint(0xffd84d); const bd = S(0.14, ym, 0, 0.05, 0, 0.72); bd.scale.x = 1.35; const bk = C('x', 0.035, 0.09, M.paint(0xff8a2e), 0.22, 0.2, 0, 0.012); duck.add(bd, S(0.085, ym, 0.11, 0.21), bk, S(0.014, M.black(), 0.16, 0.24, 0.06), S(0.014, M.black(), 0.16, 0.24, -0.06));
       const splash = spray(12, 0xe9f6ff, 1.6, (u, k, p) => { const a = k * TAU * 5; p.set(px + 0.24 * u * Math.cos(a), lvY + 0.5 * u * (1 - u), 0.24 * u * Math.sin(a)); return 0.03; }); g.add(splash.o);
       // 눈금: 탱크 앞면의 막대가 물 높이만큼 찬다
       for (let i = 1; i < 4; i++) g.add(B(0.14, 0.016, 0.01, M.steelD(), X + W / 2 - 0.1, y0 + (H * 0.92 * i) / 4, D / 2 + 0.02));
-      const full = shout('가득!', 0.8, X + 0.45, H + 0.42); g.add(full);
+      const full = shout('가득!', 0.8, X + 0.45, rim + 0.42); g.add(full);
       let lvY = 0;
       return {
         group: g, floor: fl,
@@ -50,7 +56,7 @@ export default {
           duck.position.set(X + 0.42 + Math.sin(s.in / 60) * 0.12, lvY + 0.02 + Math.sin(s.in / 17) * 0.015, 0.15); duck.rotation.y = 0.4 + 0.3 * Math.sin(s.in / 50);
           pipe.set(x);
           const on = run && !down && Math.abs(s.in) > 2 && (s.ok || leak);
-          pour.visible = on; const L = H + 0.08 - lvY; pour.scale.y = Math.max(0.01, L); pour.position.y = lvY + L / 2;
+          pour.visible = on; const L = rim + 0.08 - lvY; pour.scale.y = Math.max(0.01, L); pour.position.y = lvY + L / 2;
           splash.set(s.dt, on); full.visible = live(s) && lv > 0.98;
         }
       };
