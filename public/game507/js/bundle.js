@@ -3187,13 +3187,12 @@ window.G507 = window.G507 || {};
     transform: function (s) { return sig(s, { kind: 'steam', axis: 'h', dir: 1, speed: 1, force: 4 }); },
     ports: { in: { x: 22, y: 160 }, out: { x: 182, y: 100 } },
     draw: function (c) {
-      var g = c.g, i, fl = [], bub = [], vap = [];
+      var g = c.g, i, bub = [], vap = [];
       var out = steamPipe(g, 'M90 52V24H168V100H182');
       K.path(g, 'M20 200V132H156V200Z', '#c77b5c'); K.path(g, 'M20 150H156M20 168H156M20 186H156M50 132V150M110 132V150M140 150V168M140 168V186M128 186V200', 'none', { 'stroke-width': 1.5, opacity: 0.4 });
       K.path(g, 'M38 194V144H132V194Z', '#3a2a26');
-      for (i = 0; i < 4; i++) fl.push(K.path(g, 'M0 0C-15 -10 -12 -24 -2 -42C2 -30 15 -26 12 -10C10 -3 5 0 0 0Z', i % 2 ? '#ffd24d' : C.fire, { 'stroke-width': 2 }));
-      K.path(g, 'M34 194H136', 'none', { 'stroke-width': 7 }); K.path(g, 'M34 194H136', 'none', { stroke: C.steelD, 'stroke-width': 3 });
-      var heat = K.pipe(g, 'M22 160H40', { w: 20, fluid: C.fire, mark: '#ffe08a' });
+      // 불은 동력원(불)에만 있다. 보일러 밑에는 불에서 온 뜨거운 열기가 지나가는 관만 둔다
+      var heat = K.pipe(g, 'M22 160H54V182H78V154H102V182H126V158', { w: 18, fluid: C.fire, mark: '#ffe08a' });
       K.rect(g, 72, 42, 36, 24, C.brass, 6);
       K.rect(g, 14, 58, 148, 82, C.steel, 36); K.rect(g, 23, 67, 130, 64, C.steam, 28, { 'stroke-width': 2 }); K.rect(g, 81, 52, 18, 18, C.steam, 0, NOLINE);
       var wat = K.path(g, '', C.water, { 'stroke-width': 1.5 });
@@ -3201,7 +3200,6 @@ window.G507 = window.G507 || {};
       for (i = 0; i < 6; i++) vap.push(K.path(g, 'M0 0q-4 -4 0 -8t0 -8', 'none', { stroke: C.steelD, 'stroke-width': 2.5 }));
       return { update: function (t, a, b, s) {
         var run = s.mode === 'run', q = s.in, d = '', x; out(s.out); heat(s.in);
-        fl.forEach(function (n, j) { n.setAttribute('transform', 'translate(' + (52 + j * 22) + ' 192) scale(1 ' + (0.9 + 0.16 * Math.sin(t * 10 + j * 2.1)).toFixed(3) + ')'); });
         for (x = 27; x <= 149; x += 6.1) d += (d ? 'L' : 'M') + f(x) + ' ' + f(98 + (run ? 2.2 : 0.8) * Math.sin(x / 7 + q / 9));
         wat.setAttribute('d', d + 'V100Q151 129.500 124 129.500H52Q25 129.500 27 100Z');
         bub.forEach(function (n, j) { var u = K.mod(q / 70 + j * 0.37, 1); K.set(n, { cx: f(42 + j * 11.5 + 3 * Math.sin(u * 9)), cy: f(126 - 26 * u), opacity: run ? f(Math.min(1, 4 * (1 - u))) : 0 }); });
