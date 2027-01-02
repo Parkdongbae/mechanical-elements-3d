@@ -11,6 +11,9 @@ import { MerryGoRound } from '../machines/MerryGoRound';
 import { DrivetrainFF } from '../machines/DrivetrainFF';
 import { DrivetrainFR } from '../machines/DrivetrainFR';
 import { DrivetrainAWD } from '../machines/DrivetrainAWD';
+import { DrivetrainHEV } from '../machines/DrivetrainHEV';
+import { DrivetrainPHEV } from '../machines/DrivetrainPHEV';
+import { DrivetrainEREV } from '../machines/DrivetrainEREV';
 import { DrivetrainEVSingle } from '../machines/DrivetrainEVSingle';
 import { DrivetrainEVDual } from '../machines/DrivetrainEVDual';
 import { CamAutomata } from '../machines/CamAutomata';
@@ -234,6 +237,57 @@ export const MACHINES: MachineDef[] = [
       { partId: 'driveShaft', label: '구동축' }
     ],
     create: () => new DrivetrainAWD()
+  },
+  {
+    id: 'hev',
+    view: { pos: [2.1, 2.15, 2.55], target: [0.05, 0.36, 0] },
+    group: 'drivetrain',
+    summary: '엔진과 모터가 힘을 합쳐요',
+    name: '하이브리드(HEV)',
+    icon: '🔋',
+    missionText: '하이브리드(HEV) 자동차예요! 엔진과 모터의 동력을 앞바퀴에 전달하는 축과, 바퀴를 받쳐 주는 축을 순서대로 찾아 선택하세요!',
+    hint: '엔진·모터와 이어져 회전하며 동력을 전달하는 축은 구동축, 바퀴의 회전 중심을 받쳐 주는 축은 차축이에요! 구동축을 먼저 찾으세요.',
+    completeText: '엔진과 모터가 번갈아, 또 함께 앞바퀴를 굴려요 🔋⛽',
+    nameOverrides: { driveShaft: '구동축' },
+    steps: [
+      { partId: 'driveShaft', label: '구동축' },
+      { partId: 'axle', label: '차축' }
+    ],
+    create: () => new DrivetrainHEV()
+  },
+  {
+    id: 'phev',
+    view: { pos: [2.1, 2.15, 2.55], target: [0.05, 0.36, 0] },
+    group: 'drivetrain',
+    summary: '충전해서 전기로 더 멀리',
+    name: '플러그인 하이브리드(PHEV)',
+    icon: '🔌',
+    missionText: '플러그인 하이브리드(PHEV) 자동차예요! 충전한 전기와 엔진의 힘을 앞바퀴에 전달하는 축과, 바퀴를 받쳐 주는 축을 순서대로 찾아 선택하세요!',
+    hint: '엔진·모터와 이어져 회전하며 동력을 전달하는 축은 구동축, 바퀴의 회전 중심을 받쳐 주는 축은 차축이에요! 구동축을 먼저 찾으세요.',
+    completeText: '충전한 전기로 먼저 달리고, 전지가 줄면 엔진이 도와요 🔌⛽',
+    nameOverrides: { driveShaft: '구동축' },
+    steps: [
+      { partId: 'driveShaft', label: '구동축' },
+      { partId: 'axle', label: '차축' }
+    ],
+    create: () => new DrivetrainPHEV()
+  },
+  {
+    id: 'erev',
+    view: { pos: [2.1, 2.15, 2.55], target: [0.05, 0.36, 0] },
+    group: 'drivetrain',
+    summary: '엔진은 전기만 만들어요',
+    name: '주행거리 연장형(EREV)',
+    icon: '🔋',
+    missionText: '주행거리 연장형 전기차(EREV)예요! 바퀴는 모터만 굴려요. 모터의 동력을 앞바퀴에 전달하는 축과, 바퀴를 받쳐 주는 축을 순서대로 찾아 선택하세요!',
+    hint: '엔진은 바퀴와 이어져 있지 않아요. 바퀴를 굴리는 것은 모터예요! 모터의 동력을 전달하는 축은 구동축, 바퀴의 회전 중심을 받쳐 주는 축은 차축이에요. 구동축을 먼저 찾으세요.',
+    completeText: '바퀴는 모터가 굴리고, 엔진은 전기를 만들어 전지를 채워요 🔋',
+    nameOverrides: { driveShaft: '구동축' },
+    steps: [
+      { partId: 'driveShaft', label: '구동축' },
+      { partId: 'axle', label: '차축' }
+    ],
+    create: () => new DrivetrainEREV()
   },
   {
     id: 'ev-single',
