@@ -51,7 +51,8 @@ const LABS: { id: string; icon: string; color: string; name: string; desc: strin
   { id: 'lab/link', icon: ICON.link, color: '--cat-power', name: '링크 장치', desc: '와이퍼·피스톤·걷는 다리까지, 막대와 핀으로 만드는 여러 가지 움직임' },
   { id: 'lab/clock', icon: ICON.clock, color: '--cat-control', name: '탈진기 시계', desc: '진자 벽시계와 회중시계를 태엽 감기부터 바늘까지 한 단계씩 살펴보기' },
   { id: 'lab/auto', icon: ICON.auto, color: '--cat-power', name: '자율주행 0~5단계', desc: '단계를 바꿔 가며 운전대·속도·감시·비상 대응을 누가 맡는지 직접 운전해 보기' },
-  { id: 'lab/rocket', icon: ICON.rocket, color: '--cat-joining', name: '에어로켓 설계·발사', desc: '몸통·머리·날개를 바꿔 보고, 무게중심과 공력중심을 맞춰 멀리 날리기' }
+  { id: 'lab/rocket', icon: ICON.rocket, color: '--cat-joining', name: '에어로켓 설계·발사', desc: '몸통·머리·날개를 바꿔 보고, 무게중심과 공력중심을 맞춰 멀리 날리기' },
+  { id: 'lab/motor', icon: ICON.motor, color: '--cat-control', name: '모터의 원리', desc: '자석 사이 코일이 힘을 받아 도는 까닭, 정류자가 하는 일, 브러시 없는 모터까지' }
 ];
 
 /** 첫 화면에 그림으로 거는 요즘 기계(public/modern100/thumb/NNN.webp) */
