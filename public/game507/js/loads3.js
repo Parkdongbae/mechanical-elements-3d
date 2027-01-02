@@ -14,10 +14,13 @@
   function back(t) { var u = K.mod(t, 2.2) / 2.2; return 0.55 * (u < 0.5 ? K.ease(u * 2) : 1 - K.ease(u * 2 - 1)); }
   function falling(t) { return K.mod(t, 2.2) >= 1.1; }
 
-  add({ id: 'water_tank', name: '물탱크', looks: { roof: '옥상 물탱크' }, need: { kind: 'flow', dir: 1, traits: ['held'] }, ports: { in: { x: 20, y: 150 } },
+  add({ id: 'water_tank', name: '물탱크', looks: { roof: '옥상 물탱크', low: '물탱크' }, need: { kind: 'flow', dir: 1, traits: ['held'] }, ports: { in: { x: 20, y: 150 } },
     draw: function (c) {
-      var g = c.g, i, TOP = 52, BOT = 152;
-      if (lookOf(c) === 'roof') { // 건물 옥상 위의 탱크
+      var g0 = c.g, i, TOP = 52, BOT = 152, low = lookOf(c) === 'low';
+      // low: 압력 없이 물을 흘려보내는 장치(나사 펌프)용. 탱크가 물 나오는 곳보다 아래에 있어 물이 흘러 내려간다
+      var g = low ? K.group(g0, 0, 122) : g0;
+      if (low) { K.rect(g0, 112, 290, 200, 12, '#9c7a4f', 4); K.rect(g, 150, 166, 16, 4, C.woodD); K.rect(g, 258, 166, 16, 4, C.woodD); }
+      else if (lookOf(c) === 'roof') { // 건물 옥상 위의 탱크
         K.rect(g, 108, 176, 216, 124, '#d98f74');
         for (i = 0; i < 8; i++) K.rect(g, 122 + (i % 4) * 50, i < 4 ? 226 : 266, 34, 26, '#cfeaf7', 2, { 'stroke-width': 2 });
         K.rect(g, 100, 166, 232, 14, C.steel, 3);
@@ -31,11 +34,11 @@
       var duck = K.group(g); K.path(duck, 'M-18 -8Q-20 6 0 6Q20 6 20 -9Q10 -3 4 -9Q8 -26 -6 -26Q-18 -24 -14 -13L-24 -12Z', '#ffd84d', { 'stroke-width': 2 }); K.circle(duck, -8, -19, 2, C.ink, { stroke: 'none' }); K.path(duck, 'M-15 -19L-27 -17L-15 -13Z', C.fire, { 'stroke-width': 1.5 });
       K.rect(g, 142, TOP - 4, 140, BOT - TOP + 6, 'none', 6, { 'stroke-width': 4 });
       K.path(g, 'M142 86H154M142 118H154M268 86H282M268 118H282', 'none', { 'stroke-width': 3 });
-      var flow = K.pipe(g, 'M20 150H62Q74 150 74 138V34Q74 22 86 22H182Q194 22 194 34V50', { w: 22 });
+      var flow = K.pipe(g0, low ? 'M20 150H182Q194 150 194 162V172' : 'M20 150H62Q74 150 74 138V34Q74 22 86 22H182Q194 22 194 34V50', { w: 22 });
       var pour = K.path(g, '', 'none', { stroke: C.water, 'stroke-width': 10 });
-      var tag = K.group(g); K.rect(tag, 170, 184, 86, 32, C.paper, 8, { 'stroke-width': 2 }); var pct = word(tag, 213, 207, '0%', 18);
-      var full = word(g, 300, 30, '가득!', 22, '#2e9e5b');
-      var up = K.arrow(g, 46, 112, 46, 62, C.green, true), dn = K.arrow(g, 46, 62, 46, 112, C.bad);
+      var tag = K.group(g0, 0, low ? -76 : 0); K.rect(tag, 170, 184, 86, 32, C.paper, 8, { 'stroke-width': 2 }); var pct = word(tag, 213, 207, '0%', 18);
+      var full = word(g0, 300, low ? 128 : 30, '가득!', 22, '#2e9e5b');
+      var up = low ? K.arrow(g0, 50, 124, 104, 124, C.green, true) : K.arrow(g, 46, 112, 46, 62, C.green, true), dn = low ? K.arrow(g0, 104, 124, 50, 124, C.bad) : K.arrow(g, 46, 62, 46, 112, C.bad);
       var spill = K.particles(g, 8, C.water, 4, function (u, i) { var k = i % 2 ? 1 : -1; return [212 + k * (70 + 34 * u), 50 - 22 * u + 120 * u * u]; }, 1.2);
       return { update: function (t, a, o, s) {
         var run = s.mode === 'run', lv = 0, x = s.in, leak = s.show === 'leak', down = false;

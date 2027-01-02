@@ -46,8 +46,8 @@ window.G507 = window.G507 || {};
       hint: '왕복을 회전으로 바꾸는 일, 축을 세우는 일, 빠르게 하는 일을 하나씩 맡겨 보세요.',
       explain: '크랭크와 플라이휠이 발판의 왕복을 끊김 없는 회전으로 바꾸고, 엇걸이 벨트가 그 방향을 뒤집어 전합니다. 베벨기어는 누워 있는 축을 90° 꺾어 드릴처럼 세로로 세워요. 마지막으로 증속 기어에서 큰 기어가 작은 기어를 돌려 4배 빨라지면서 방향이 다시 바뀌어, 드릴이 시계 방향으로 구멍을 뚫습니다.', movementNo: 25, baseScore: 250 },
 
-    { id: 68, band: 4, title: '풍차로 물 퍼 올리기', category: '펌프', source: 'windmill', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'water_tank', need: { speedMax: 0.5, forceMin: 8 },
-      story: '바닷물보다 낮은 땅에서는 풍차로 물을 퍼 올려요. 높은 곳에서 도는 날개의 힘을 땅까지 내려보내야 해요.', goal: '풍차의 회전을 느리고 힘센 회전으로 바꿔, 물을 높은 물탱크까지 끌어 올리세요.',
+    { id: 68, band: 4, title: '풍차로 물 퍼 올리기', category: '펌프', source: 'windmill', chain: [{ slot: 'a' }, { slot: 'b' }, { slot: 'c' }], load: 'water_tank', look: 'low', need: { speedMax: 0.5, forceMin: 8 },
+      story: '바닷물보다 낮은 땅에서는 풍차로 물을 퍼 올려요. 높은 곳에서 도는 날개의 힘을 땅까지 내려보내야 해요.', goal: '풍차의 회전을 느리고 힘센 회전으로 바꿔, 물을 퍼 올려 물탱크를 채우세요.',
       tray: ['archimedes_screw', 'gear_increase', 'piston_pump', 'bevel', 'crank_slider', 'gear_reduce'], solution: { a: 'bevel', b: 'gear_reduce', c: 'archimedes_screw' },
       hint: '누운 날개축을 세로축으로 꺾어 땅으로 내려보내요. 밸브가 없어도 물이 되돌아오지 않는 방법을 생각해 보세요.',
       explain: '베벨기어가 높은 곳에 누워 있는 날개축의 회전을 세로축으로 꺾어 아래로 내려보냅니다. 감속 기어는 회전을 4배 느리고 4배 세게 만들어요. 아르키메데스 나사는 비스듬한 통 속에서 돌면서 나사 사이에 고인 물을 한 칸씩 위로 옮깁니다. 그래서 천천히 돌아도 물을 올릴 수 있어요.', movementNo: 443, baseScore: 250 },

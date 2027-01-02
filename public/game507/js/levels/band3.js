@@ -27,8 +27,8 @@
       hint: '먼저 속도를 늦추세요. 그다음에는 올라갈 때와 내려올 때의 모양이 전혀 다른 바퀴가 필요해요.',
       explain: '감속 기어가 모터의 회전을 4배 느리게 하고 힘을 키웁니다. 달팽이 모양의 낙하 캠은 반지름이 서서히 커지며 막대를 밀어 올리다가, 턱에 이르면 반지름이 갑자기 줄어 망치가 중력으로 뚝 떨어져요. 크랭크나 하트 캠은 올라갈 때와 내려올 때가 비슷해 내려치는 힘이 생기지 않습니다.', movementNo: 85, baseScore: 200 },
 
-    { id: 45, band: 3, title: '밭에 물 대는 나사 펌프', category: '펌프', source: 'hand_crank', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'water_tank', need: { speedMin: 0.5 },
-      story: '손잡이는 옆으로 누운 축에 달려 있어요. 축의 방향을 꺾어 비스듬한 물 올리개를 돌려야 해요.', goal: '손잡이 축을 90° 꺾어 전달하고, 물을 위의 탱크까지 올리세요.',
+    { id: 45, band: 3, title: '밭에 물 대는 나사 펌프', category: '펌프', source: 'hand_crank', chain: [{ slot: 'a' }, { slot: 'b' }], load: 'water_tank', look: 'low', need: { speedMin: 0.5 },
+      story: '손잡이는 옆으로 누운 축에 달려 있어요. 축의 방향을 꺾어 비스듬한 물 올리개를 돌려야 해요.', goal: '손잡이 축을 90° 꺾어 전달하고, 물을 퍼 올려 탱크를 채우세요.',
       tray: ['worm', 'archimedes_screw', 'crank_slider', 'bevel', 'piston_pump'], solution: { a: 'bevel', b: 'archimedes_screw' },
       hint: '축의 방향만 바꾸고 빠르기는 그대로 두는 기어를 먼저 놓아 보세요. 물은 되돌아오면 안 돼요.',
       explain: '베벨기어는 원뿔 모양 기어 두 개가 직각으로 맞물려 빠르기는 그대로 두고 회전축만 90° 꺾어 줍니다. 아르키메데스 나사는 비스듬한 통 속의 나사를 돌려 나사 칸에 담긴 물을 한 칸씩 위로 옮겨요. 웜기어도 축을 꺾지만 16배나 느려져 물이 거의 올라가지 않습니다.', movementNo: 443, baseScore: 200 },
