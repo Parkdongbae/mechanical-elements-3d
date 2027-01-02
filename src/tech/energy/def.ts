@@ -5,4 +5,4 @@ import { defineTechMuseum } from '../shared/define';
 import { ENERGY_HALLS, ENERGY_LOBBY_COLOR } from './registry';
 import { createEnergyLobby } from './lobby';
 
-export const ENERGY_DEF = defineTechMuseum({ key: 'energy', halls: ENERGY_HALLS, lobbyColor: ENERGY_LOBBY_COLOR, createLobby: createEnergyLobby });
+export const ENERGY_DEF = defineTechMuseum({ key: 'energy', halls: ENERGY_HALLS, lobbyColor: ENERGY_LOBBY_COLOR, createLobby: createEnergyLobby, tour: true });
