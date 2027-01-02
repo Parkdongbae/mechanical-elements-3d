@@ -55,19 +55,19 @@
   grid-auto-columns: 1fr;
   gap: 3px;
   padding: 4px;
-  width: min(340px, calc(100% - 480px));
-  min-width: 260px;
+  width: min(560px, calc(100% - 680px));
+  min-width: 420px;
 }
 
 .mt-seg-b {
   min-height: 44px;
-  padding: 0 var(--space-3);
+  padding: 0 4px;
   border: 0;
   border-radius: var(--radius-m);
   background: transparent;
   color: var(--text-dim);
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: clamp(13px, 1.02vw, 14.5px);
   white-space: nowrap;
 }
 
@@ -905,6 +905,254 @@
   display: none;
 }
 
+/* ───────── 전기차 모터 탭 ───────── */
+
+.mt-pick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.mt-pick-b {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 52px;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--panel-solid);
+  font-weight: 750;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.mt-pick-b small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.mt-pick-b:hover {
+  border-color: var(--accent);
+}
+
+.mt-pick-b.is-on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mt-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--panel-sunken);
+}
+
+.mt-card p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.mt-pros {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.mt-pros-c {
+  padding: var(--space-2);
+  border-radius: var(--radius-s);
+  border: 1px solid var(--ok);
+  background: var(--ok-soft);
+}
+
+.mt-pros-c.is-bad {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.mt-pros-h {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ok);
+}
+
+.mt-pros-c.is-bad .mt-pros-h {
+  color: var(--warn);
+}
+
+.mt-pros-c ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mt-pros-c li {
+  display: grid;
+  grid-template-columns: 1.4em minmax(0, 1fr);
+  gap: 2px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.mt-gap {
+  margin: 0;
+  padding: 6px var(--space-2);
+  border-radius: var(--radius-s);
+  background: var(--accent-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-g-line.is-p0,
+.mt-g-line.is-p1,
+.mt-g-line.is-p2 {
+  stroke: var(--ph);
+}
+
+.mt-g-ph {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mt-g-ph,
+.mt-g-dot.is-p0,
+.mt-g-dot.is-p1,
+.mt-g-dot.is-p2 {
+  fill: var(--ph);
+}
+
+/* 3D 의 코일 색과 같은 값(data.ts 의 phaseU·V·W) */
+.mt-graph .is-p0 {
+  --ph: #e0a100;
+}
+
+.mt-graph .is-p1 {
+  --ph: #1fa7c4;
+}
+
+.mt-graph .is-p2 {
+  --ph: #9fb51c;
+}
+
+.mt-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-s);
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+}
+
+.mt-pic text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.mt-pic .is-on-bar {
+  fill: #ffffff;
+}
+
+.mt-pic .is-dim {
+  fill: var(--text-dim);
+  font-weight: 600;
+}
+
+.mt-pic-car {
+  fill: var(--panel-sunken);
+  stroke: var(--line-strong);
+}
+
+.mt-pic-axle {
+  stroke: var(--text-dim);
+  stroke-width: 5;
+}
+
+.mt-pic-wheel {
+  fill: #374151;
+}
+
+.mt-pic-tread {
+  stroke: #cbd5e1;
+  stroke-width: 12;
+  stroke-dasharray: 2 6;
+  animation: mt-tread 0.5s linear infinite;
+}
+
+.mt-pic-motor {
+  fill: var(--accent);
+}
+
+.mt-pic-motor.is-off {
+  fill: var(--text-faint);
+}
+
+.mt-pic-spoke {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mt-pic-spoke.is-spin {
+  animation: mt-turn 1.2s linear infinite;
+}
+
+.mt-pic-clutch {
+  fill: var(--ok);
+}
+
+.mt-pic-clutch.is-off {
+  fill: var(--warn);
+}
+
+.mt-pic-wire {
+  stroke: #d8362f;
+  transition: stroke-width 0.35s var(--ease);
+}
+
+.mt-pic-bar {
+  fill: var(--warn);
+  transition: width 0.35s var(--ease);
+}
+
+.mt-pic-rail {
+  fill: var(--panel-sunken);
+  stroke: var(--line);
+}
+
+@keyframes mt-tread {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+
+@keyframes mt-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-pic-tread,
+  .mt-pic-spoke.is-spin {
+    animation: none;
+  }
+}
+
 /* ───────── 중간 폭·좁은 화면: 하단 시트 ───────── */
 
 @media (max-width: 1099px) {
@@ -985,6 +1233,19 @@
   }
 }
 
+@media (max-width: 619px) {
+  /* 탭 네 개는 두 줄 두 칸으로 접는다 */
+  .mt-dock > .mt-seg {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mt-seg-b {
+    min-height: 40px;
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 819px) {
   .mt-dock {
     grid-template-columns: minmax(0, 1fr);
@@ -1039,6 +1300,13 @@
   .mt-strokes[style*='--n: 4'] .mt-stroke-l {
     white-space: normal;
     font-size: 12px;
+    line-height: 1.25;
+  }
+
+  /* 전기차 탭의 세 단계는 글이 길어 두 줄까지 쓴다 */
+  .mt-strokes.is-ev .mt-stroke-l {
+    white-space: normal;
+    font-size: 12.5px;
     line-height: 1.25;
   }
 

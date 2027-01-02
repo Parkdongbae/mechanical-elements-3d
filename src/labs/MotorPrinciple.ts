@@ -1,4 +1,4 @@
-// 탐구 실험 — 모터의 원리(#/lab/motor): 직류 모터와 브러시 없는 모터
+// 탐구 실험 — 모터의 원리(#/lab/motor): 직류 모터, 브러시 없는 모터, 전기차 구동 모터(테슬라·현대모비스)
 // 단계 단추를 누르면 그 단계만 천천히 재생하고 멈춘다. 각도 스크러버로 직접 돌려 보거나 계속 돌릴 수 있다.
 // 전류·자기장·힘의 방향과 회전력은 모두 motor/physics.ts 의 계산에서 나온다. window.__mt 는 검사용.
 
@@ -8,28 +8,41 @@ import { el, button } from '../modes/dom';
 import { LabLabels, type LabelSpec } from './common/labels';
 import { DcModel } from './motor/dcModel';
 import { BlModel } from './motor/blModel';
-import { buildGraph, type Graph } from './motor/graph';
+import { EvModel, type EvView } from './motor/evModel';
+import { awdCard, compareTable, evPicker, prosCard, voltCard, wayCard } from './motor/evCards';
+import { buildEvGraph, buildGraph, type Graph } from './motor/graph';
 import {
   COMPARE_ROWS,
+  EV_COMPARE,
+  EV_COMPARE_NOTE,
+  EV_ROTOR_NAME,
+  EV_VIEW_TEXT,
   KEY_LINE,
   LEGEND,
   MOTOR_NAME,
   NOTE,
   NO_COMM_LINE,
-  QUIZ,
   STAGE_EDGES,
   STAGE_SHORT,
   blStage,
   dcStage,
+  evKey,
+  evLegend,
+  evLoop,
+  evNote,
+  evStage,
+  isEv,
   loopText,
+  quizOf,
   stageShort,
+  type EvRotor,
   type MotorKind,
   type StageText
 } from './motor/data';
-import { BL_STEPS, D2R, DC_DEFAULT, blSpin, blState, blStepFor, dcDirection, dcState, dcStep, mod360, type CoilCount, type DcConfig, type MagnetLevel, type Turns } from './motor/physics';
+import { BL_STEPS, D2R, DC_DEFAULT, EV_SLIP, evLagStep, evSyncRotor, blSpin, blState, blStepFor, dcDirection, dcState, dcStep, mod360, type CoilCount, type DcConfig, type MagnetLevel, type Turns } from './motor/physics';
 
 type PlayMode = 'idle' | 'stage' | 'loop';
-type ViewId = 'all' | 'near' | 'side';
+type ViewId = 'all' | 'near' | 'side' | EvView;
 type SpeedId = 'slow' | 'mid' | 'fast';
 
 const STAGE_SPEED = 38; // °/s
@@ -39,6 +52,9 @@ const SPEED: Record<SpeedId, { name: string; stage: number; loop: number }> = {
   mid: { name: '보통', stage: 1, loop: 1 },
   fast: { name: '빠르게', stage: 2, loop: 2 }
 };
+/** 전기차 모터를 계속 돌릴 때 자기장의 빠르기(1초에 몇 바퀴, 보통) */
+const EV_REV = 0.35;
+const KINDS: MotorKind[] = ['dc', 'bl', 'tesla', 'mobis'];
 const DOT_SPEED = 0.62; // 3 V 전류일 때 전류 점이 1초에 가는 거리
 const VIEWS: Record<MotorKind, [ViewId, string][]> = {
   dc: [
@@ -50,6 +66,17 @@ const VIEWS: Record<MotorKind, [ViewId, string][]> = {
     ['all', '전체'],
     ['near', '자석 가까이'],
     ['side', '옆에서']
+  ],
+  tesla: [
+    ['all', '전체'],
+    ['wire', '감은 선'],
+    ['oil', '기름 식히기']
+  ],
+  mobis: [
+    ['all', '전체'],
+    ['wire', '머리핀 선'],
+    ['oil', '기름 식히기'],
+    ['body', '한 몸 구조']
   ]
 };
 
@@ -63,6 +90,11 @@ export class MotorPrinciple implements AppMode {
   private ctx: ModeContext | null = null;
   private dc: DcModel | null = null;
   private bl: BlModel | null = null;
+  private ev: EvModel | null = null;
+  private evRotor: EvRotor = 'pm';
+  /** 유도 모터 회전자가 자기장보다 뒤처진 각(°) */
+  private lag = 0;
+  private evGap: HTMLElement | null = null;
   private kind: MotorKind = 'dc';
   private cfg: DcConfig = { ...DC_DEFAULT };
   private blReverse = false;
@@ -133,6 +165,8 @@ export class MotorPrinciple implements AppMode {
     this.ctx = ctx;
     this.cfg = { ...DC_DEFAULT };
     this.blReverse = false;
+    this.evRotor = 'pm';
+    this.lag = 0;
     this.speed = 'mid';
     this.view = 'all';
     this.hand = false;
@@ -143,7 +177,8 @@ export class MotorPrinciple implements AppMode {
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('resize', this.onResize);
     const q = new URLSearchParams(location.search);
-    this.setKind(q.get('mtkind') === 'bl' ? 'bl' : 'dc', true);
+    if (q.get('mtrotor') === 'im') this.evRotor = 'im';
+    this.setKind(KINDS.find((k) => k === q.get('mtkind')) ?? 'dc', true);
     this.applyQuery(q);
     this.install();
   }
@@ -166,6 +201,7 @@ export class MotorPrinciple implements AppMode {
     this.status.clear();
     this.graph = null;
     this.graphBox = null;
+    this.evGap = null;
     this.loopBtn = null;
     this.viewSeg = null;
     this.syncTune = null;
@@ -180,13 +216,33 @@ export class MotorPrinciple implements AppMode {
   }
 
   private dropModel(): void {
-    for (const m of [this.dc, this.bl]) {
+    for (const m of [this.dc, this.bl, this.ev]) {
       if (!m) continue;
       this.ctx?.sceneMgr.remove(m.root);
       m.dispose();
     }
     this.dc = null;
     this.bl = null;
+    this.ev = null;
+  }
+
+  /** 지금 탭의 회전자(모비스는 자석 묻은 모터 한 가지) */
+  private get rotorKind(): EvRotor {
+    return this.kind === 'mobis' ? 'pm' : this.evRotor;
+  }
+
+  /** 전지 전압이 0 이면 멈춘다(전기차 탭에는 전압 조절이 없다) */
+  private get powered(): boolean {
+    return isEv(this.kind) || this.cfg.volt > 0;
+  }
+
+  /** 테슬라 탭에서 회전자 종류 바꾸기 */
+  private setRotor(r: EvRotor): void {
+    if (r === this.evRotor || this.kind !== 'tesla') return;
+    this.evRotor = r;
+    const v = this.view;
+    this.setKind('tesla', true);
+    if (v !== 'all') this.setView(v);
   }
 
   private setKind(kind: MotorKind, first = false): void {
@@ -198,13 +254,16 @@ export class MotorPrinciple implements AppMode {
       this.dc = new DcModel(this.cfg);
       this.dc.setHand(this.hand);
       ctx.sceneMgr.add(this.dc.root);
+    } else if (isEv(kind)) {
+      this.ev = new EvModel(kind, this.rotorKind);
+      ctx.sceneMgr.add(this.ev.root);
     } else {
       this.bl = new BlModel();
       this.bl.configure(this.cfg.volt, this.blReverse);
       ctx.sceneMgr.add(this.bl.root);
     }
     this.segBtns.forEach((b, i) => {
-      const on = (i === 0) === (kind === 'dc');
+      const on = KINDS[i] === kind;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-checked', String(on));
     });
@@ -221,7 +280,7 @@ export class MotorPrinciple implements AppMode {
   // ───────────────────────── 각도 ─────────────────────────
 
   private dir(): 1 | -1 {
-    return this.kind === 'dc' ? dcDirection(this.cfg) : this.blReverse ? -1 : 1;
+    return isEv(this.kind) ? 1 : this.kind === 'dc' ? dcDirection(this.cfg) : this.blReverse ? -1 : 1;
   }
 
   /** 도는 방향으로 잰 "돌아간 각도" 0~360 */
@@ -232,6 +291,7 @@ export class MotorPrinciple implements AppMode {
   private setP(p: number): void {
     this.th = this.dir() * p;
     this.om = 0;
+    this.lag = evLagStep(0, p, EV_SLIP[this.speed]);
   }
 
   private stageAt(p: number): number {
@@ -269,7 +329,7 @@ export class MotorPrinciple implements AppMode {
     const seg = el('div', 'mt-seg mt-panel');
     seg.setAttribute('role', 'radiogroup');
     seg.setAttribute('aria-label', '모터 종류');
-    for (const k of ['dc', 'bl'] as MotorKind[]) {
+    for (const k of KINDS) {
       const b = el('button', 'mt-seg-b', MOTOR_NAME[k]);
       b.type = 'button';
       b.setAttribute('role', 'radio');
@@ -328,6 +388,7 @@ export class MotorPrinciple implements AppMode {
     this.speedSeg = this.segmented<SpeedId>('재생 속도', (Object.keys(SPEED) as SpeedId[]).map((k) => [k, SPEED[k].name]), this.speed, (v) => {
       this.speed = v;
       this.speedSeg.set(v);
+      if (this.play !== 'loop') this.lag = evLagStep(0, this.p, EV_SLIP[v]);
     });
     sp.append(el('span', 'mt-field-l', '속도'), this.speedSeg.el);
     this.viewBox = el('div', 'mt-speed mt-views');
@@ -338,7 +399,10 @@ export class MotorPrinciple implements AppMode {
   }
 
   private buildViews(): void {
-    const s = this.segmented<ViewId>('보기', VIEWS[this.kind], this.view, (v) => this.setView(v));
+    const s = this.segmented<ViewId>('보기', VIEWS[this.kind], this.view, (v) => {
+      this.setView(v);
+      if (v === 'oil' || v === 'body') this.setLoop(true); // 도는 동안에만 뿌려지고 맞물려 도는 모습이 보인다
+    });
     this.viewSeg = s;
     this.viewBox.replaceChildren(el('span', 'mt-field-l', '보기'), s.el);
   }
@@ -346,13 +410,15 @@ export class MotorPrinciple implements AppMode {
   private setView(v: ViewId): void {
     this.view = v;
     this.viewSeg?.set(v);
+    this.shown = '';
     this.fly(false);
   }
 
   private buildStages(): void {
-    const list = stageShort(this.kind, this.cfg);
+    const list = stageShort(this.kind, this.cfg, this.rotorKind);
     this.stageWrap.replaceChildren();
     this.stageWrap.style.setProperty('--n', String(list.length));
+    this.stageWrap.classList.toggle('is-ev', isEv(this.kind));
     this.stageBtns = list.map((s, i) => {
       const b = el('button', 'mt-stroke');
       b.type = 'button';
@@ -367,19 +433,17 @@ export class MotorPrinciple implements AppMode {
   private buildSide(): void {
     const s = this.side;
     s.replaceChildren();
+    this.evGap = null;
+    if (isEv(this.kind)) {
+      this.buildEvSide(this.kind);
+      return;
+    }
     const key = el('div', 'mt-key');
     const k = KEY_LINE[this.kind];
     key.append(el('strong', 'mt-key-s', k.strong), el('span', 'mt-key-r', k.rest));
     s.append(key, this.buildTune());
 
-    const lg = el('div', 'mt-legend');
-    for (const it of LEGEND[this.kind]) {
-      const row = el('span', 'mt-legend-i');
-      const dot = el('span', 'mt-dot');
-      dot.style.background = `#${it.color.toString(16).padStart(6, '0')}`;
-      row.append(dot, el('span', undefined, it.text));
-      lg.append(row);
-    }
+    const lg = this.legend(LEGEND[this.kind]);
     this.graphBox = el('div', 'mt-graph-box');
     s.append(this.graphBox, lg);
     this.buildGraphBox();
@@ -404,9 +468,48 @@ export class MotorPrinciple implements AppMode {
     s.append(cmp, button('mt-btn mt-quiz-b', '확인 문제 풀기', () => this.startQuiz()), el('p', 'mt-note', NOTE[this.kind]));
   }
 
+  private legend(items: { color: number; text: string }[]): HTMLElement {
+    const lg = el('div', 'mt-legend');
+    for (const it of items) {
+      const row = el('span', 'mt-legend-i');
+      const dot = el('span', 'mt-dot');
+      dot.style.background = `#${it.color.toString(16).padStart(6, '0')}`;
+      row.append(dot, el('span', undefined, it.text));
+      lg.append(row);
+    }
+    return lg;
+  }
+
+  /** 전기차 탭의 오른쪽 패널 */
+  private buildEvSide(kind: 'tesla' | 'mobis'): void {
+    const s = this.side;
+    const rotor = this.rotorKind;
+    const key = el('div', 'mt-key');
+    const k = evKey(kind, rotor);
+    key.append(el('strong', 'mt-key-s', k.strong), el('span', 'mt-key-r', k.rest));
+    if (kind === 'tesla') s.append(evPicker(rotor, (r) => this.setRotor(r)));
+    this.syncTune = null;
+    this.graphBox = el('div', 'mt-graph-box');
+    const marks = el('p', 'mt-note', '코일 위 표시: 점은 앞으로 나오는 전류, ×는 뒤로 들어가는 전류예요.');
+    s.append(key, prosCard(kind, rotor), this.graphBox, this.legend(evLegend(rotor)), marks, awdCard(kind));
+    if (kind === 'mobis') s.append(voltCard());
+    s.append(wayCard(kind), compareTable(kind, EV_COMPARE, EV_COMPARE_NOTE, window.innerWidth >= 1100));
+    s.append(button('mt-btn mt-quiz-b', '확인 문제 풀기', () => this.startQuiz()), el('p', 'mt-note', evNote(rotor)));
+    this.buildGraphBox();
+    s.scrollTop = 0;
+  }
+
   private buildGraphBox(): void {
     const b = this.graphBox;
     if (!b) return;
+    if (isEv(this.kind)) {
+      this.graph = buildEvGraph();
+      const h = el('div', 'mt-h-row');
+      h.append(el('h3', 'mt-h3', '세 갈래 전류'), el('span', 'mt-pill', '자기장이 120° 도는 동안'));
+      this.evGap = el('p', 'mt-gap');
+      b.replaceChildren(h, this.graph.el, el('p', 'mt-note', '세 전류가 차례로 가장 세져요. 자기장이 120° 돌 때마다 같은 모양이 되풀이돼요.'), this.evGap);
+      return;
+    }
     const dc = this.kind === 'dc';
     this.graph = buildGraph({ kind: this.kind, dc: this.cfg, dir: this.dir(), reverse: this.blReverse });
     const h = el('div', 'mt-h-row');
@@ -546,7 +649,8 @@ export class MotorPrinciple implements AppMode {
     this.stageIdx = k;
     this.setP(STAGE_EDGES[this.kind][k]!);
     this.shown = '';
-    if (this.cfg.volt > 0) this.play = 'stage';
+    if (this.ev && this.view !== 'all') this.setView('all');
+    if (this.powered) this.play = 'stage';
     else {
       this.play = 'idle';
       this.ctx?.toast('전압이 0 V라서 돌지 않아요. 전압을 올려 보세요.', 'info');
@@ -584,6 +688,7 @@ export class MotorPrinciple implements AppMode {
 
   private stageText(i: number): StageText {
     if (this.kind === 'dc') return dcStage(i, { dir: this.dir(), coils: this.cfg.coils, commutator: this.cfg.commutator });
+    if (isEv(this.kind)) return evStage(i, this.kind, this.rotorKind);
     const poles = BL_STEPS[blStepFor(this.th - 90, this.blReverse)]!;
     return blStage(i, { reverse: this.blReverse, s: poles.indexOf(-1) + 1, n: poles.indexOf(1) + 1 });
   }
@@ -603,11 +708,13 @@ export class MotorPrinciple implements AppMode {
       return;
     }
     const loopNow = i < 0;
-    const s = loopNow ? loopText(this.kind, this.cfg) : this.stageText(i);
+    const vt = this.viewText();
+    const s = vt ?? (loopNow ? (isEv(this.kind) ? evLoop(this.rotorKind) : loopText(this.kind, this.cfg)) : this.stageText(i));
     const head = el('div', 'mt-head');
-    head.append(el('span', 'mt-badge', loopNow ? '↻' : String(i + 1)));
+    head.append(el('span', 'mt-badge', vt ? '＋' : loopNow ? '↻' : String(i + 1)));
     const ht = el('div', 'mt-head-t');
-    ht.append(el('span', 'mt-eyebrow', loopNow ? MOTOR_NAME[this.kind] : `${MOTOR_NAME[this.kind]} · 단계 ${i + 1} / ${STAGE_SHORT[this.kind].length}`), el('h2', 'mt-title', s.title));
+    const name = this.kind === 'tesla' ? `테슬라 · ${EV_ROTOR_NAME[this.rotorKind]}` : MOTOR_NAME[this.kind];
+    ht.append(el('span', 'mt-eyebrow', vt ? `${name} · 개념 그림` : loopNow ? name : `${name} · 단계 ${i + 1} / ${STAGE_SHORT[this.kind].length}`), el('h2', 'mt-title', s.title));
     head.append(ht);
     g.append(head, el('p', 'mt-body', s.body), el('p', 'mt-point', s.key));
 
@@ -615,7 +722,9 @@ export class MotorPrinciple implements AppMode {
     const rows: [string, string][] =
       this.kind === 'dc'
         ? [['cur', '보라 띠 코일의 전류'], ['tq', '회전력'], ['l', '왼쪽 변이 받는 힘'], ['r', '오른쪽 변이 받는 힘'], ['dir', '도는 방향'], ['rpm', '빠르기']]
-        : [['s', 'S극이 된 코일'], ['n', 'N극이 된 코일'], ['dir', '도는 방향'], ['rpm', '빠르기']];
+        : this.ev
+          ? [['big', '가장 센 전류'], ['iron', '도는 까닭'], ['f', '자기장'], ['ro', '회전자']]
+          : [['s', 'S극이 된 코일'], ['n', 'N극이 된 코일'], ['dir', '도는 방향'], ['rpm', '빠르기']];
     for (const [key, label] of rows) {
       const row = el('div', 'mt-st');
       const v = el('dd', 'mt-st-v');
@@ -623,7 +732,7 @@ export class MotorPrinciple implements AppMode {
       grid.append(row);
       this.status.set(key, v);
     }
-    g.append(grid);
+    if (!vt) g.append(grid);
     if (this.kind === 'dc' && !this.cfg.commutator) g.append(el('p', 'mt-warn', NO_COMM_LINE));
 
     const nav = el('div', 'mt-nav');
@@ -633,6 +742,41 @@ export class MotorPrinciple implements AppMode {
     this.loopBtn = loop;
     nav.append(button('mt-btn', '이전 단계', () => this.step(-1)), loop, button('mt-btn is-primary', '다음 단계', () => this.step(1)));
     g.append(nav);
+  }
+
+  /** 전기차 탭에서 '전체' 가 아닌 보기의 설명 */
+  private viewText(): StageText | null {
+    if (!this.ev || this.view === 'all') return null;
+    if (this.view === 'wire' || this.view === 'body') return EV_VIEW_TEXT[this.view];
+    return this.view === 'oil' ? EV_VIEW_TEXT[this.kind === 'mobis' ? 'oilMobis' : 'oilTesla'] : null;
+  }
+
+  private evStatus(v: Record<string, [string, string]>): void {
+    const st = this.ev!.st;
+    const im = this.rotorKind === 'im';
+    const a = st.i.map(Math.abs);
+    const k = a.indexOf(Math.max(...a));
+    const slip = EV_SLIP[this.speed];
+    v.big = [`${'UVW'[k]} 갈래`, 'is-open'];
+    v.iron = [im ? '막대 전류의 힘' : this.ironOn() ? '자석 힘 + 쇠 힘' : '자석 힘', 'is-fire'];
+    const deg = (x: number): string => `${Math.round(x)}° 돎`;
+    if (this.play === 'loop') {
+      const w = EV_REV * SPEED[this.speed].loop;
+      v.f = [`1초에 ${w.toFixed(3)}바퀴`, 'is-move'];
+      v.ro = [`1초에 ${(w * (im ? 1 - slip : 1)).toFixed(3)}바퀴`, 'is-move'];
+    } else {
+      v.f = [deg(this.p), 'is-move'];
+      v.ro = [deg(im ? this.p - this.lag : this.p), 'is-move'];
+    }
+    if (this.evGap) {
+      const t = im ? `회전자가 자기장보다 ${+(slip * 100).toFixed(1)}% 늦게 돌아요(개념을 보이려고 고른 값). 지금 바늘 사이는 ${Math.round(this.lag % 360)}°예요.` : '회전자가 자기장과 똑같은 빠르기로 돌아요. 두 바늘이 늘 나란해요.';
+      if (this.evGap.textContent !== t) this.evGap.textContent = t;
+    }
+  }
+
+  /** 쇠 힘(분홍 화살표)을 보이는 때: 셋째 단계부터와 계속 돌리는 동안 */
+  private ironOn(): boolean {
+    return this.rotorKind === 'pm' && (this.play === 'loop' || this.stageAt(this.p) >= 2);
   }
 
   private refreshStatus(): void {
@@ -653,15 +797,18 @@ export class MotorPrinciple implements AppMode {
       const ft = (y: number): [string, string] => (!on || Math.abs(y) < 1e-6 ? ['없음', 'is-closed'] : y > 0 ? ['↑ 위로', 'is-fire'] : ['↓ 아래로', 'is-fire']);
       v.l = ft(aLeft ? s.fa[1] : s.fb[1]);
       v.r = ft(aLeft ? s.fb[1] : s.fa[1]);
-    } else {
+    } else if (this.ev) this.evStatus(v);
+    else {
       const poles = this.bl!.st.poles;
       v.s = on ? [`${poles.indexOf(-1) + 1}번(당김)`, 'is-move'] : ['없음', 'is-closed'];
       v.n = on ? [`${poles.indexOf(1) + 1}번(밀기)`, 'is-fire'] : ['없음', 'is-closed'];
     }
     const loop = this.play === 'loop';
-    const moving = loop ? Math.abs(this.om) > 0.05 : this.play === 'stage';
-    v.dir = moving ? [dirTxt(loop ? this.om : this.dir()), 'is-move'] : ['멈춤', 'is-closed'];
-    v.rpm = !moving ? ['—', 'is-closed'] : loop ? [`1초에 ${(Math.round((Math.abs(this.om) / (2 * Math.PI)) * 10) / 10).toFixed(1)}바퀴`, 'is-move'] : ['천천히 보는 중', 'is-move'];
+    if (!this.ev) {
+      const moving = loop ? Math.abs(this.om) > 0.05 : this.play === 'stage';
+      v.dir = moving ? [dirTxt(loop ? this.om : this.dir()), 'is-move'] : ['멈춤', 'is-closed'];
+      v.rpm = !moving ? ['—', 'is-closed'] : loop ? [`1초에 ${(Math.round((Math.abs(this.om) / (2 * Math.PI)) * 10) / 10).toFixed(1)}바퀴`, 'is-move'] : ['천천히 보는 중', 'is-move'];
+    }
     const key = JSON.stringify(v);
     if (key === this.lastStatus) return;
     this.lastStatus = key;
@@ -676,7 +823,7 @@ export class MotorPrinciple implements AppMode {
   /** 3D 위에 뜨는 짧은 알림: 죽은 점에 멈춤 / 정류자 없음 / 전압 0 */
   private updateFloat(): void {
     let key = '';
-    if (this.play === 'loop' && !this.quiz) {
+    if (this.play === 'loop' && !this.quiz && !this.ev) {
       if (this.cfg.volt <= 0) key = Math.abs(this.om) < 0.05 ? 'volt' : '';
       else if (this.kind === 'dc' && !this.cfg.commutator) key = this.stillT > 0.5 ? 'nocomm' : 'nocomm-run';
       else if (this.stillT > 0.5) key = 'dead';
@@ -721,9 +868,10 @@ export class MotorPrinciple implements AppMode {
     const head = el('div', 'mt-head');
     head.append(el('span', 'mt-badge', '?'));
     const ht = el('div', 'mt-head-t');
-    ht.append(el('span', 'mt-eyebrow', '모터의 원리'), el('h2', 'mt-title', '확인 문제'));
+    ht.append(el('span', 'mt-eyebrow', this.ev ? MOTOR_NAME[this.kind] : '모터의 원리'), el('h2', 'mt-title', '확인 문제'));
     head.append(ht);
     g.append(head);
+    const QUIZ = quizOf(this.kind);
     const q = QUIZ[this.quizIdx];
     if (!q) {
       g.append(el('p', 'mt-score', `${QUIZ.length}문제 중 ${this.quizScore}문제 맞혔어요`));
@@ -784,7 +932,16 @@ export class MotorPrinciple implements AppMode {
     if (!ctx) return;
     const dc = this.kind === 'dc';
     // [방위각, 높이각, 거리, 바라보는 점]
-    const V: Record<ViewId, [number, number, number, [number, number, number]]> = dc
+    type Shot = [number, number, number, [number, number, number]];
+    const mobis = this.kind === 'mobis';
+    const V: Partial<Record<ViewId, Shot>> = this.ev
+      ? {
+          all: mobis ? [18, 12, 10.6, [0.5, 2.15, 0]] : [18, 13, 8.8, [0.42, 1.8, 0]],
+          wire: [10, 12, 8.6, [-0.2, 1.85, 0]],
+          oil: mobis ? [14, 10, 10, [-0.1, 2.1, 0.3]] : [26, 12, 8.9, [0.35, 1.75, 0.3]],
+          body: [58, 24, 11.6, [0.5, 2.05, -0.5]]
+        }
+      : dc
       ? {
           all: this.hand ? [31, 26, 11.2, [-0.2, 1.5, 0.6]] : [20, 34, 10.2, [0, 1.0, 0.75]],
           near: [20, 24, 4.3, [0, 1.5, 1.55]],
@@ -795,7 +952,7 @@ export class MotorPrinciple implements AppMode {
           near: [8, 9, 5.2, [0, 2.0, 0.2]],
           side: [52, 20, 10, [0, 1.45, 0.6]]
         };
-    const [az, elv, dist, t] = V[this.view];
+    const [az, elv, dist, t] = V[this.view] ?? V.all!;
     const a = az * D2R;
     const e = elv * D2R;
     // 패널을 뺀 자리에 모형이 다 들어오도록 거리를 맞춘다(기준: 1440×900 에서 760×664)
@@ -846,7 +1003,7 @@ export class MotorPrinciple implements AppMode {
   // ───────────────────────── 3D 이름표 ─────────────────────────
 
   private setLabels(): void {
-    const m = this.dc ?? this.bl;
+    const m = this.dc ?? this.bl ?? this.ev;
     if (!m || !this.labels) return;
     const specs: LabelSpec[] = m.tags().map((d) => ({
       key: d.key,
@@ -867,10 +1024,12 @@ export class MotorPrinciple implements AppMode {
 
   update(dt: number): void {
     const ctx = this.ctx;
-    if (!ctx || (!this.dc && !this.bl)) return;
+    if (!ctx || (!this.dc && !this.bl && !this.ev)) return;
     const sp = SPEED[this.speed];
     const edges = STAGE_EDGES[this.kind];
     let flowDt = dt * sp.stage;
+    const thWas = this.th;
+    const moving = this.play !== 'idle';
     if (this.play === 'stage') {
       const dead = this.kind === 'dc' && this.stageIdx === 1;
       const end = edges[this.stageIdx + 1]! - 0.01;
@@ -879,6 +1038,8 @@ export class MotorPrinciple implements AppMode {
         this.th = this.dir() * end;
         this.play = 'idle';
       } else this.th = this.dir() * next;
+    } else if (this.play === 'loop' && this.ev) {
+      this.th += 360 * EV_REV * sp.loop * dt;
     } else if (this.play === 'loop') {
       flowDt = dt * sp.loop;
       const s = { th: this.th, om: this.om };
@@ -895,6 +1056,13 @@ export class MotorPrinciple implements AppMode {
       const t = ctx.sceneMgr.controls.target;
       const d = Math.hypot(c.x - t.x, c.z - t.z) || 1;
       this.dc.setCamera((c.x - t.x) / d);
+    } else if (this.ev) {
+      const slip = EV_SLIP[this.speed];
+      if (moving) this.lag = evLagStep(this.lag, this.th - thWas, slip);
+      const im = this.rotorKind === 'im';
+      const stage = this.stageAt(this.p);
+      this.ev.setMode((this.view === 'near' || this.view === 'side' ? 'all' : this.view) as EvView, this.kind === 'mobis' && stage === 3 && this.play !== 'loop', this.ironOn());
+      this.ev.update(this.th, im ? this.th - this.lag : evSyncRotor(this.th), slip, dt, moving);
     } else this.bl!.update(this.th - 90, travel);
 
     const p = this.p;
@@ -902,7 +1070,7 @@ export class MotorPrinciple implements AppMode {
     if (!this.quiz) {
       // 계속 돌리는 동안은 단계가 너무 빨리 바뀌므로 설명을 하나로 붙박아 둔다
       const loop = this.play === 'loop';
-      const sig = loop ? 'loop' : this.kind === 'dc' ? String(si) : `${si}|${blStepFor(this.th - 90, this.blReverse)}`;
+      const sig = loop ? 'loop' : this.kind !== 'bl' ? String(si) : `${si}|${blStepFor(this.th - 90, this.blReverse)}`;
       if (sig !== this.shown) {
         this.shown = sig;
         this.renderGuide(loop ? -1 : si);
@@ -920,7 +1088,7 @@ export class MotorPrinciple implements AppMode {
     });
     if (!this.dragging) this.scrub.value = String(Math.round(p));
     this.angleOut.textContent = `${Math.round(p)}°`;
-    this.revOut.textContent = this.kind === 'dc' ? '0° = 코일 면이 자기장과 나란한 자리' : '60°마다 켜는 코일을 넘긴다';
+    this.revOut.textContent = this.ev ? '자기장이 돈 각도' : this.kind === 'dc' ? '0° = 코일 면이 자기장과 나란한 자리' : '60°마다 켜는 코일을 넘긴다';
     this.graph?.set(p);
     this.updateFloat();
 
@@ -961,9 +1129,14 @@ export class MotorPrinciple implements AppMode {
       this.speedSeg.set(sp);
     }
     const view = q.get('mtview');
-    if (view === 'all' || view === 'near' || view === 'side') this.setView(view);
+    const v0 = VIEWS[this.kind].find(([id]) => id === view)?.[0];
+    if (v0) this.setView(v0);
     const stage = num('mtstage');
-    if (stage !== null && stage >= 1 && stage <= STAGE_SHORT[this.kind].length) this.playStage(Math.round(stage) - 1);
+    const keep = v0;
+    if (stage !== null && stage >= 1 && stage <= STAGE_SHORT[this.kind].length) {
+      this.playStage(Math.round(stage) - 1);
+      if (keep) this.setView(keep);
+    }
     const deg = num('mtdeg');
     if (deg !== null) {
       this.setLoop(false);
@@ -998,7 +1171,8 @@ export class MotorPrinciple implements AppMode {
         stage: this.stageAt(this.p) + 1,
         float: this.floatKey,
         dc: this.dc ? { st: this.dc.st, ...this.dc.check() } : null,
-        bl: this.bl ? { st: blState(this.th - 90, this.cfg.volt, this.blReverse), ...this.bl.check() } : null
+        bl: this.bl ? { st: blState(this.th - 90, this.cfg.volt, this.blReverse), ...this.bl.check() } : null,
+        ev: this.ev ? { st: this.ev.st, lag: this.lag, rotor: this.rotorKind, view: this.view, ...this.ev.check() } : null
       }),
       /** 한 프레임의 그리기 호출 수(그림자·후처리 포함) */
       drawCalls: async (): Promise<number> => {
