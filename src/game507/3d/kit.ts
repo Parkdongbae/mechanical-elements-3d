@@ -217,7 +217,7 @@ export class Pipe {
   private readonly skin: THREE.MeshStandardMaterial;
   show(on: boolean): void { this.dots.visible = on; }
   /** 관 빛깔을 바꾼다(지금 어느 길이 열렸는지) */
-  tint(c: number): void { this.skin.color.set(c); }
+  tint(c: number, dot?: number): void { this.skin.color.set(c); if (dot !== undefined) (this.dots.material as THREE.MeshStandardMaterial).color.set(dot); }
   set(px: number): void {
     const gap = this.L / this.n;
     for (let i = 0; i < this.n; i++) {
@@ -249,13 +249,14 @@ export function flames(n = 5, k = 1): { o: THREE.Group; set(t: number, power?: n
 
 // ───── 사람 ─────
 /** 서 있는 사람(발바닥 y=0, 키 ≈ 1.5). 얼굴은 ry 만큼 돈 쪽. hand(k, 자리) 로 손을 옮긴다(사람 좌표) */
-export function person(shirt: Mat, ry = Math.PI / 2, h = 1.5): { o: THREE.Group; hand(k: 0 | 1, x: number, y: number, z: number): void } {
+/** noLeg: 그리지 않을 다리(-1 = 오른쪽(몸 좌표 z-), 1 = 왼쪽). 그 다리는 부르는 쪽이 직접 그린다(발판을 밟는 다리처럼) */
+export function person(shirt: Mat, ry = Math.PI / 2, h = 1.5, noLeg: -1 | 0 | 1 = 0): { o: THREE.Group; hand(k: 0 | 1, x: number, y: number, z: number): void } {
   const o = grp();
   const k = h / 1.5;
   const body = grp(o);
   body.scale.setScalar(k);
   const tr = M.paint(0x3b5068);
-  body.add(C('y', 0.075, 0.6, tr, 0, 0.32, -0.09), C('y', 0.075, 0.6, tr, 0, 0.32, 0.09), B(0.24, 0.07, 0.12, M.black(), 0.05, 0.035, -0.09), B(0.24, 0.07, 0.12, M.black(), 0.05, 0.035, 0.09));
+  for (const z of [-0.09, 0.09]) if (Math.sign(z) !== noLeg) body.add(C('y', 0.075, 0.6, tr, 0, 0.32, z), B(0.24, 0.07, 0.12, M.black(), 0.05, 0.035, z));
   body.add(spun([[0, 0.55], [0.17, 0.57], [0.19, 0.9], [0.13, 1.06], [0, 1.1]], shirt, 28), S(0.17, M.skin(), 0, 1.27, 0), S(0.18, M.hair(), -0.025, 1.31, 0, 0.9));
   for (const z of [-0.06, 0.06]) body.add(S(0.018, M.black(), 0.165, 1.28, z));
   body.rotation.y = ry - Math.PI / 2; // 모형은 +x 를 본다

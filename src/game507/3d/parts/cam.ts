@@ -10,6 +10,7 @@ const sgn = (c: Ctx): 1 | -1 => (c.inSig.dir < 0 ? -1 : 1);
 const MID = 42;
 const RHO = 6;
 const STROKE = 22;
+const CAM_OUT = 152; // 나가는 포트(px). 이음쇠가 가장 들어왔을 때도 받침(107px)에 닿지 않는 거리
 
 /** 굴림대가 지나가고 남는 모양이 곧 캠의 윤곽 */
 function outline(lift: (f: number) => number, rest: (f: number) => boolean, dir: number): P2[] {
@@ -43,12 +44,12 @@ const plateCam = (start: number, lift: (f: number) => number, rest: (f: number) 
     cam.add(plate(outline(lift, rest, d), 0.16, M.red()), C('z', 0.16, 0.2, M.redD()), C('z', 0.1, 0.28, M.steelD()), C('z', 0.035, 0.02, M.yellow(), 0.24, 0, 0.09));
     const fol = grp(g);
     const roll = C('z', RHO * U, 0.18, M.steel());
-    fol.add(roll, pin(0, 0, 0, 0.03, 0.34), B(0.24, 0.06, 0.04, M.brass(), 0.09, 0, 0.14), B(0.24, 0.06, 0.04, M.brass(), 0.09, 0, -0.14), B(0.07, 0.34, 0.34, M.brass(), 0.22, 0, 0), C('x', 0.055, (120 - MID) * U - 0.2, M.steel(), (120 - MID) * U / 2 + 0.1, 0, 0));
+    fol.add(roll, pin(0, 0, 0, 0.03, 0.34), B(0.24, 0.06, 0.04, M.brass(), 0.09, 0, 0.14), B(0.24, 0.06, 0.04, M.brass(), 0.09, 0, -0.14), B(0.07, 0.34, 0.34, M.brass(), 0.22, 0, 0), C('x', 0.055, (CAM_OUT - MID) * U - 0.2, M.steel(), (CAM_OUT - MID) * U / 2 + 0.1, 0, 0));
     const sp = spring(0.11);
     g.add(sp.o);
     bushing(g, c, 107 * U);
     return {
-      group: g, out: [120 * U, 0, 0],
+      group: g, out: [CAM_OUT * U, 0, 0],
       update(_t, s) {
         const f = mod((s.in * d) / TAU + start, 1);
         const x = (MID + lift(f)) * U;
@@ -98,10 +99,13 @@ export default {
       const strap = grp(g);
       strap.add(T('z', 31.5 * U, 41 * U, 0.13, M.brass()), plate([[0.46, -0.22], [EL * U, -0.07], [EL * U, 0.07], [0.46, 0.22]], 0.09, M.brass()), B(0.1, 0.12, 0.14, M.brassD(), 0, 0.55), B(0.1, 0.12, 0.14, M.brassD(), 0, -0.55));
       const block = grp(g);
-      block.add(B(0.26, 0.32, 0.26, M.steel(), 0.04), pin(0, 0, 0, 0.05, 0.3), C('x', 0.055, (122 - EL) * U, M.steel(), (122 - EL) * U / 2));
+      // 두 갈래 머리: 띠의 막대 끝이 두 볼 사이에서 핀을 축으로 까딱인다
+      const EO = 134; // 나가는 포트(px)
+      for (const z of [-0.1, 0.1]) block.add(B(0.28, 0.3, 0.07, M.steel(), 0.05, 0, z));
+      block.add(B(0.1, 0.3, 0.27, M.steel(), 0.14), pin(0, 0, 0, 0.05, 0.3), C('x', 0.055, (EO - EL) * U - 0.14, M.steel(), ((EO - EL) * U + 0.14) / 2));
       bushing(g, c, 106 * U);
       return {
-        group: g, out: [122 * U, 0, 0],
+        group: g, out: [EO * U, 0, 0],
         update(_t, s) {
           const a = s.in + A0;
           const x = E * U * Math.cos(a);
@@ -118,14 +122,15 @@ export default {
   scotch_yoke: {
     build(c) {
       const g = grp();
+      const YO = 126; // 나가는 포트(px)
       const disc = crankDisc(42 * U, YR * U, M.red(), 0.22);
       disc.position.z = -0.24;
       const yoke = grp(g);
-      yoke.add(plate(slotted(0.17, 0.085, -YR * U - 0.05, YR * U + 0.05), 0.1, M.brass()), C('x', 0.055, 122 * U - 0.15, M.brass(), 122 * U / 2 + 0.08));
+      yoke.add(plate(slotted(0.17, 0.085, -YR * U - 0.05, YR * U + 0.05), 0.1, M.brass()), C('x', 0.055, YO * U - 0.15, M.brass(), YO * U / 2 + 0.08));
       const pn = pin(0, 0, 0, 0.078, 0.14, M.steel());
       g.add(disc, pn);
-      bushing(g, c, 72 * U); bushing(g, c, 108 * U);
-      return { group: g, out: [122 * U, 0, 0], nose: -0.17, update(_t, s) { const a = s.in + A0; yoke.position.x = YR * U * Math.cos(a); pn.position.set(YR * U * Math.cos(a), -YR * U * Math.sin(a), 0); disc.rotation.z = -a; } };
+      bushing(g, c, 0.68); bushing(g, c, 0.95); // 홈판(≤ .52)과 포트 이음쇠(≥ 1.125) 사이
+      return { group: g, out: [YO * U, 0, 0], nose: -0.17, update(_t, s) { const a = s.in + A0; yoke.position.x = YR * U * Math.cos(a); pn.position.set(YR * U * Math.cos(a), -YR * U * Math.sin(a), 0); disc.rotation.z = -a; } };
     }
   },
   quick_return: {
@@ -139,23 +144,28 @@ export default {
       const arm = grp(g, 0, PY);
       const ai = grp(arm);
       ai.scale.y = v;
-      ai.add(plate(slotted(0.16, 0.08, 36 * U, 131 * U), 0.1, M.brass()), B(0.18, 0.5, 0.1, M.brass(), 0, 0.14), plate([[0, 30 * U], [EX * U + 0.06, EY * U - 0.1], [EX * U + 0.06, EY * U + 0.1], [0, 58 * U]], 0.08, M.brass()), pin(0, 0, -0.06, 0.07, 0.3), pin(EX * U, EY * U, 0.05, 0.045, 0.2));
+      ai.add(plate(slotted(0.16, 0.08, 36 * U, 131 * U), 0.1, M.brass()), B(0.18, 0.5, 0.1, M.brass(), 0, 0.14), plate([[0.14, 34 * U], [EX * U + 0.06, EY * U - 0.1], [EX * U + 0.06, EY * U + 0.1], [0.14, 58 * U]], 0.08, M.brass()), pin(0, 0, -0.06, 0.07, 0.3), pin(EX * U, EY * U, 0.05, 0.045, 0.2));
       const slide = grp(g);
       slide.add(B(0.15, 0.24, 0.13, M.steel()), pin(0, 0, -0.08, 0.055, 0.34));
       const lk = link(QL * U, 0.12, 0.06, M.teal(), 0.1);
       const block = grp(g, 0, OY);
       block.add(B(0.26, 0.26, 0.12, M.steel(), 0.02, 0, 0), pin(0, 0, 0.06, 0.045, 0.2), C('x', 0.055, 0.5, M.steel(), 0.3));
       g.add(lk.o);
-      bushing(g, c, 1.42, OY);
-      c.stand(0, PY, -0.16, 'leg', 0.16);
+      const QO = 152; // 나가는 포트(px): 이음쇠가 받침(1.4)과 블록 사이로 들어오지 않는 거리
+      bushing(g, c, 1.4, OY);
+      if (v > 0) c.stand(0, PY, -0.16, 'leg', 0.16);
+      else { // 받침점이 위에 있으면 기둥이 크랭크 원판을 뚫고 내려가지 않게 옆으로 팔을 내어 세운다
+        g.add(B(0.92, 0.12, 0.12, M.iron(), 0.4, PY, -0.16));
+        c.stand(0.78, PY - 0.06, -0.16, 'leg', 0.16);
+      }
       let lo = 1e9; let hi = -1e9;
       for (let i = 0; i < 720; i++) { const x = rocker((i * TAU) / 720).sx; lo = Math.min(lo, x); hi = Math.max(hi, x); }
       const mid = (lo + hi) / 2;
-      const rodL = 126 - mid; // 블록 → 나가는 포트
+      const rodL = QO - mid; // 블록 → 나가는 포트
       const br = block.children[2] as THREE.Mesh;
       br.scale.x = (rodL * U) / 0.5; br.position.x = (rodL * U) / 2;
       return {
-        group: g, out: [126 * U, OY, 0], nose: -0.19,
+        group: g, out: [QO * U, OY, 0], nose: -0.19,
         update(_t, s) {
           const q = rocker(s.in * v);
           disc.rotation.z = -s.in + PI / 2;
