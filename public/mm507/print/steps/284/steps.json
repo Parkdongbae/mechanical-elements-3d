@@ -1,0 +1,195 @@
+{
+ "no": 284,
+ "steps": [
+  {
+   "img": "steps/284/step-01.webp",
+   "text": "지름 5 mm 대나무 꼬치를 45 mm 꼬치 12개, 35 mm 꼬치 1개, 20 mm 꼬치 3개, 15 mm 꼬치 2개로 잘라요. 자른 끝은 사포로 다듬어요. 2 mm 멈춤 고리 5개도 준비해요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/284/step-02.webp",
+   "text": "20 mm 꼬치 2개를 J9, Q9 구멍에 뒤판 뒷면까지 꽂아요. 수레의 긴 홈 둘을 두 꼬치에 걸고, 꼬치마다 고리를 끼워요. 수레가 좌우로 술술 가야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "수레(랙, 긴 홈 둘, 손잡이와 한 몸)",
+     "n": 1,
+     "icon": "steps/284/part-carriage.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/284/step-03.webp",
+   "text": "35 mm 꼬치 1개를 F6 구멍에 꽂아요. 피니언을 돌기가 앞으로 가게 끼워 랙에 맞물리고 고리를 끼워요. 그 앞에 톱니 바퀴를 끼워 돌기 넷이 구멍에 들어가게 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 1,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "피니언(작은 톱니바퀴, 돌기 넷)",
+     "n": 1,
+     "icon": "steps/284/part-pinion.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 1,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    },
+    {
+     "kind": "print",
+     "label": "톱니 바퀴(이 24개, 육각 돌기)",
+     "n": 1,
+     "icon": "steps/284/part-ratchet.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/284/step-04.webp",
+   "text": "45 mm 꼬치 2개를 A7, D12 구멍에 꽂아요. A7 꼬치에는 멈춤쇠를, D12 꼬치에는 벨 크랭크를 끼워요. 멈춤쇠의 코가 톱니에 얹혀야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 2,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "멈춤쇠(긴 통과 한 몸)",
+     "n": 1,
+     "icon": "steps/284/part-detent.webp"
+    },
+    {
+     "kind": "print",
+     "label": "벨 크랭크(긴 가로 팔, 짧은 세로 팔, 받침 통)",
+     "n": 1,
+     "icon": "steps/284/part-bell.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/284/step-05.webp",
+   "text": "벨 크랭크의 세로 팔 구멍에 20 mm 꼬치 1개를 앞 끝이 판과 나란하게 끼우고, 뒤로 나온 끝에 걸쇠를 걸어 톱니에 얹어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "걸쇠(미는 갈고리)",
+     "n": 1,
+     "icon": "steps/284/part-catch.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/284/step-06.webp",
+   "text": "15 mm 꼬치 2개를 벨 크랭크의 가로 팔 끝과 돌림판에 앞 끝이 판과 나란하게 끼워요. 두 핀을 연결 막대의 두 구멍에 끼우고 뒤에서 고리를 하나씩 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "돌림판(아래 크랭크, D 모양 축)",
+     "n": 1,
+     "icon": "steps/284/part-disk.webp"
+    },
+    {
+     "kind": "print",
+     "label": "긴 연결 막대",
+     "n": 1,
+     "icon": "steps/284/part-rod.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/284/step-07.webp",
+   "text": "덮개를 씌우면서 돌림판의 D 모양 축을 아래 둥근 구멍에 넣어요. 45 mm 꼬치 10개를 B2, B14, H2, H15, K2, K15, R2, R6, R12, R15 구멍에 끝까지 꽂아요. 받침점과 멈춤쇠 꼬치 끝은 덮개 구멍에 들어가요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개(좁은 창 앞판, 벽, 받침 통, 꼬치 기둥 한 몸)",
+     "n": 1,
+     "icon": "steps/284/part-cover.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "45 mm 꼬치",
+     "n": 10,
+     "len": 45,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/284/step-08.webp",
+   "text": "앞에서 바퀴 손잡이의 긴 통을 위 구멍에 넣어 육각 돌기에 눌러 끼우고, 돌림 손잡이를 D 모양 축에 끼워요. 돌림 손잡이를 반시계로 천천히 돌리며 창으로 걸쇠가 톱니를 한 칸씩 미는지 봐요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바퀴 손잡이(긴 통과 한 몸)",
+     "n": 1,
+     "icon": "steps/284/part-knob-wheel.webp"
+    },
+    {
+     "kind": "print",
+     "label": "돌림 손잡이",
+     "n": 1,
+     "icon": "steps/284/part-knob-crank.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/284/step-09.webp",
+   "text": "여덟 바퀴를 돌린 뒤에는 바퀴 손잡이를 앞으로 당겨 잡은 채 수레 손잡이를 왼쪽 끝까지 밀어요. 손잡이를 반시계 말고 시계로 조금 돌리며 눌러 다시 맞물려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
