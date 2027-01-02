@@ -61,6 +61,9 @@ function tableTop(c: Ctx, g: THREE.Group, spin: THREE.Group, y: number): { R: nu
     for (let i = 0; i < 6; i++) { const q = put(i, 6, 0.48); q.add(S(0.11, M.white(), 0, 0.61, 0, 0.6), spun([[0, 0], [0.02, 0], [0.085, 0.12], [0.06, 0.17], [0, 0.18]], M.red(), 20, 0, 0.64), C('y', 0.05, 0.02, M.green(), 0, 0.82)); }
     const k = grp(g, 0.83, y + 0.36, 0.0);
     k.add(B(0.03, 0.56, 0.14, M.chrome()), C('y', 0.045, 0.3, M.woodD(), 0.05, 0.42)); k.rotation.z = -0.08;
+    // 칼을 붙드는 팔과 기둥
+    k.add(B(0.14, 0.1, 0.14, M.steelD(), 0.05, 0.6));
+    g.add(C('z', 0.04, R + 0.25, M.steel(), 0.88, y + 0.96, -(R + 0.25) / 2), C('y', 0.06, y + 1.06, M.steelD(), 0.88, (y + 1.06) / 2, -R - 0.25)); c.stand(0.88, 0.02, -R - 0.25, 'leg', 0.14);
     return { R, tick: (t, s) => { k.position.x = 0.8 + (s.ok && s.mode === 'run' ? 0.015 * Math.sin(t * 5) : 0.03); } };
   }
   // 여덟 칸 작업대: 간헐 기어가 멈춘 동안 앞쪽 칸에서 일한다
@@ -73,7 +76,7 @@ function tableTop(c: Ctx, g: THREE.Group, spin: THREE.Group, y: number): { R: nu
   }
   // 일하는 팔: 뒤에서 넘어와 맨 앞 칸 위에
   const head = grp(g, 0, y + 0.9, 0.9);
-  g.add(C('y', 0.06, y + 1.5, M.steelD(), 0.0, (y + 1.5) / 2 - 0.0, -R - 0.25), C('z', 0.05, R + 1.2, M.steel(), 0, y + 1.45, -0.2), C('y', 0.045, 0.3, M.steel(), 0, y + 1.3, 0.9));
+  g.add(C('y', 0.06, y + 1.5, M.steelD(), 0.0, (y + 1.5) / 2 - 0.0, -R - 0.25), C('z', 0.05, R + 1.2, M.steel(), 0, y + 1.45, 0.35 - R / 2), C('y', 0.045, 0.3, M.steel(), 0, y + 1.3, 0.9));
   c.stand(0, 0.02, -R - 0.25, 'leg', 0.14);
   let stream: THREE.Mesh | null = null;
   const tip = new THREE.MeshStandardMaterial({ color: COLORS[0]!, roughness: 0.6 }); // 붓 끝: 지금 칠하는(다음에 칠할) 인형과 같은 색
@@ -113,6 +116,7 @@ export default {
       if (desk) {
         const cage = M.chrome();
         for (const z of [0.16, 0.56]) { const q = ring(R + 0.05, 0.022, cage); q.position.z = z; g.add(q); }
+        for (let i = 0; i < 12; i++) { const a = ((i + 0.5) * TAU) / 12; g.add(B(0.014, 0.014, 0.4, cage, (R + 0.05) * Math.cos(a), (R + 0.05) * Math.sin(a), 0.36)); } // 앞뒤 망을 잇는 살
         for (const [z, k] of [[0.08, -1], [0.62, 1]] as P2[]) for (let i = 0; i < 24; i++) { const h = grp(g, 0, 0, z); h.rotation.z = (i * TAU) / 24; const b = B(R - 0.1, 0.01, 0.01, cage, R / 2 + 0.06, 0, -k * 0.03); b.rotation.y = k * 0.07; h.add(b); }
         g.add(C('z', 0.14, 0.03, M.red(), 0, 0, 0.64), C('z', 0.17, 0.2, M.tealD(), 0, 0, 0.0), B(0.16, fl - 0.14, 0.12, M.teal(), 0, -(fl - 0.0) / 2 - 0.05, 0.0), C('y', 0.5, 0.1, M.tealD(), 0, -fl + 0.05, 0.1));
         for (let i = 0; i < 3; i++) g.add(C('y', 0.05, 0.05, i ? M.cream() : M.red(), -0.15 + i * 0.15, -fl + 0.12, 0.42));
@@ -217,7 +221,8 @@ export default {
       g.add(T('y', 0.08, 0.2, 0.12, M.iron(), 0, y - 0.38), B(1.7, 0.08, 0.12, M.woodD(), 0, y - 0.38, 0), B(0.12, 0.08, 1.7, M.woodD(), 0, y - 0.38, 0));
       for (const [a, b] of [[0.8, 0], [-0.8, 0], [0, 0.8], [0, -0.8]] as P2[]) c.stand(a, y - 0.36, b, 'leg', 0.11);
       if (c.look === 'pottery') { // 전시 조명
-        g.add(C('y', 0.3, 0.3, M.teal(), 0, y + 1.75, 0, 0.1), C('y', 0.27, 0.03, M.glowY(), 0, y + 1.6), C('y', 0.03, 1.95 + y, M.steelD(), -top.R - 0.12, (y + 1.95) / 2, -0.4), C('x', 0.03, top.R + 0.15, M.steelD(), -top.R / 2 - 0.05, y + 1.93, -0.2)); c.stand(-top.R - 0.12, 0.02, -0.4, 'leg', 0.1);
+        const lampArm = C('x', 0.03, Math.hypot(top.R + 0.12, 0.4) + 0.06, M.steelD(), -(top.R + 0.12) / 2, y + 1.93, -0.2); lampArm.rotation.y = -Math.atan2(0.4, top.R + 0.12); // 기둥 꼭대기(z -0.4)에서 갓 위(z 0)까지
+        g.add(C('y', 0.3, 0.3, M.teal(), 0, y + 1.75, 0, 0.1), C('y', 0.27, 0.03, M.glowY(), 0, y + 1.6), C('y', 0.03, 1.95 + y, M.steelD(), -top.R - 0.12, (y + 1.95) / 2, -0.4), lampArm); c.stand(-top.R - 0.12, 0.02, -0.4, 'leg', 0.1);
         const q = sign(tr('도자기'), 0.7, 0.28); q.position.set(0, y - 0.2, top.R + 0.06); g.add(q);
       }
       goalArrow(g, c, top.R + 0.2, 0, y - 0.05);
@@ -242,7 +247,7 @@ export default {
         // 곡식 통
         g.add(mesh(new THREE.CylinderGeometry(0.42, 0.14, 0.6, 4, 1, true).rotateY(PI / 4), new THREE.MeshStandardMaterial({ color: 0xc98d54, roughness: 0.8, side: THREE.DoubleSide })), C('y', 0.05, 2.1 + 0.2, M.woodD(), -1.25, 1.15, -0.5), B(1.4, 0.07, 0.07, M.woodD(), -0.58, y + 1.45, -0.42));
         g.children[g.children.length - 3]!.position.set(0, y + 1.22, 0);
-        g.add(C('y', 0.3, 0.06, M.paint(0xe9b949), 0, y + 1.42)); c.stand(-1.25, 0.1, -0.5, 'leg', 0.12);
+        g.add(C('y', 0.3, 0.06, M.paint(0xe9b949), 0, y + 1.42), B(0.07, 0.07, 0.18, M.woodD(), 0, y + 1.45, -0.35)); c.stand(-1.25, 0.1, -0.5, 'leg', 0.12); // 통은 가로대에 붙어 있다
         flourR = 0.98; flourY = y - 0.02; gy = y + 0.9;
         goalArrow(g, c, 1.25, 0, y + 0.05);
       } else {
@@ -251,7 +256,7 @@ export default {
         w.position.z = 0.4;
         w.add(C('z', R, 0.34, st), B(0.42, 0.42, 0.42, M.wood()), C('z', 0.11, 0.5, M.steelD()), C('z', 0.055, 0.9, M.steel()));
         for (let i = 0; i < 8; i++) { const h = grp(w); h.rotation.z = (i * TAU) / 8; h.add(B(0.07, 0.56, 0.35, i ? M.stoneD() : M.brass(), 0, 0.74)); }
-        g.add(B(3.0, 0.1, 0.8, M.wood(), 0, -1.7, 0.4), B(3.0, 0.5, 0.06, M.wood(), 0, -1.5, 0.03), B(3.0, 0.3, 0.06, M.wood(), 0, -1.6, 0.8), B(0.06, 0.5, 0.8, M.wood(), -1.5, -1.5, 0.4), B(0.06, 0.5, 0.8, M.wood(), 1.5, -1.5, 0.4));
+        g.add(B(3.0, 0.1, 0.8, M.wood(), 0, -1.7, 0.4), B(3.0, 0.5, 0.06, M.wood(), 0, -1.5, 0.03), B(3.0, 0.3, 0.06, M.wood(), 0, -1.6, 0.8), B(0.06, 0.5, 0.8, M.wood(), -1.5, -1.5, 0.4), B(0.06, 0.5, 0.8, M.wood(), 1.5, -1.5, 0.4), B(0.14, fl - 1.75, 0.86, M.woodD(), -1.2, (-1.75 - fl) / 2, 0.415), B(0.14, fl - 1.75, 0.86, M.woodD(), 1.2, (-1.75 - fl) / 2, 0.415)); // 받침통은 굄목 위에
         flourR = 0.9; flourY = -1.3; gy = 1.5;
         goalArrow(g, c, R + 0.15, 0.5);
       }
@@ -308,7 +313,7 @@ export default {
       const hole = C('y', 0.06, 0.006, M.black(), X, wy + 0.002, z1); g.add(hole);
       const chips = scatter(18, iron ? 0xdfe8ee : 0xe6b982, 2, X, wy + 0.03, z1, 0.24, 0.35, 0.3, 0.022);
       g.add(chips.o);
-      if (v) { g.add(T('y', 0.07, 0.16, 0.16, M.iron(), 0, hY - 0.34)); g.add(B(0.6, 0.1, 0.12, M.iron(), 0.36, hY - 0.34)); }
+      if (v) { g.add(T('y', 0.07, 0.16, 0.16, M.iron(), 0, hY - 0.34)); g.add(B(X - 0.29, 0.1, 0.12, M.iron(), (X - 0.17) / 2, hY - 0.34)); } // 받침 팔은 머리까지 닿는다
       goalArrow(g, c, 0.42, 0, hY + 0.3);
       g.children[g.children.length - 1]!.position.x += c.need.dir ? X : 0;
       const L = 2 * X + TAU * 0.225;

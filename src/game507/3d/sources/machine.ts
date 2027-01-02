@@ -39,17 +39,33 @@ export default {
       const tag = sign(tr('추'), 0.26, 0.24, '#4d6076', '#ffffff'); tag.position.set(0, -0.45, 0.27); w.add(tag);
       const rope = new Rope(); g.add(rope.group);
       void c;
+      const route = (y: number): THREE.Vector3[] => {
+        const pts = [V(0, 0, 0)];
+        for (let i = 0; i <= 10; i++) { const a = Math.PI / 2 + (i / 10) * (Math.PI / 2); pts.push(V(X + (R + 0.02) * Math.cos(a), Y + (R + 0.02) * Math.sin(a), 0)); }
+        pts.push(V(X - R, y, 0));
+        return pts;
+      };
+      const cumOf = (pts: THREE.Vector3[]): number[] => { const q = [0]; for (let i = 1; i < pts.length; i++) q.push(q[i - 1]! + pts[i]!.distanceTo(pts[i - 1]!)); return q; };
+      const L0 = cumOf(route((46 - 84) * U)).pop()!;
+      let pa = 0; let pk = 1; let th = 0;
       return {
         group: g, ropeOut: true, floor: fl,
         update(_t, s) {
           const d = Math.min(Math.abs(s.out), 64) * U;
           const y = (46 - 84) * U - d;
           w.position.y = y;
-          p.rotation.z = Math.abs(s.out) / 20;
-          const pts = [V(0, 0, 0)];
-          for (let i = 0; i <= 10; i++) { const a = Math.PI / 2 + (i / 10) * (Math.PI / 2); pts.push(V(X + (R + 0.02) * Math.cos(a), Y + (R + 0.02) * Math.sin(a), 0)); }
-          pts.push(V(X - R, y, 0));
-          rope.set(pts, d);
+          const pts = route(y);
+          const cum = cumOf(pts);
+          // 줄은 나가는 쪽(원점)에서 끌려 들어온 만큼 흘러오고, 추 쪽 끝은 추에 묶여 있다. 추는 바닥까지만 내려가므로
+          // 두 거리가 다를 때는 표식 간격을 줄여서 두 끝 모두 그 끝과 같이 가게 한다(추가 멈추면 추 쪽 표식도 멈춘다)
+          const a = Math.abs(s.out) * U;
+          const k = cum[cum.length - 1]! / (L0 + a);
+          rope.set(pts, a * k, k);
+          // 도르래는 그 위를 지나는 표식과 같은 쪽·같은 빠르기로 돈다(윗줄이 왼쪽으로 = 반시계 +)
+          const sk = cum[6]!;
+          th = s.mode === 'run' ? th + (sk - (sk / k - a + pa) * pk) / (R + 0.02) : 0;
+          p.rotation.z = th;
+          pa = a; pk = k;
         }
       };
     }

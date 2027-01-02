@@ -60,7 +60,7 @@ export default {
       const box = B(0.34, 0.26, 0.34, M.glass(), Xc(142), vy); box.castShadow = false;
       g.add(box, T('y', 0.09, 0.21, 0.05, M.steelD(), Xc(142), vy - 0.14), T('y', 0.1, 0.21, 0.05, M.steelD(), Xc(142), vy + 0.14));
       const flap = grp(g, Xc(133), vy - 0.1); flap.add(C('y', 0.11, 0.035, M.red(), 0.11, 0), C('z', 0.025, 0.24, M.steelD()));
-      c.stand(X(92), Y - R - 0.06, 0, 'leg', 0.16); g.add(B(0.18, 0.1, 0.4, M.iron(), X(92), Y - R - 0.07));
+      c.stand(X(92), Y - R - 0.06, 0, 'leg', 0.16); g.add(B(0.18, 0.1, 0.4, M.iron(), X(92), Y - R - 0.04)); // 받침은 실린더 밑면에 닿는다
       const k = trend();
       let suck = 0; let last: number | null = null; let sum = 0; let prevOut = 0;
       return {
@@ -187,7 +187,7 @@ export default {
       c.stand(X, Y, -0.36, 'leg', 0.14); g.add(C('z', 0.05, 0.4, M.steel(), X, Y, -0.18), B(0.14, 0.14, 0.1, M.iron(), X, Y - H, -0.36));
       const discs = Array.from({ length: n }, () => { const q = grp(g); q.add(C('y', 0.13, 0.05, M.brass()), C('y', 0.03, 0.12, M.steelD())); return q; });
       const slug = Array.from({ length: n }, () => { const o = C('y', 0.13, gap - 0.1, M.waterSolid()); o.castShadow = false; g.add(o); return o; });
-      const loop = new Rope(0.022, 70, M.steelD());
+      const loop = new Rope(0.022, 70, M.steelD(), L / 17); // 표식 간격: 한 바퀴에 딱 맞게(이음매에서 튀지 않는다)
       g.add(loop.group);
       const oy = -48 * U + Y;
       // 넘친 물을 받는 그릇 → 앞쪽 관으로
@@ -211,7 +211,7 @@ export default {
           p.set(s.out);
           const path: THREE.Vector3[] = [];
           for (let i = 0; i <= 60; i++) { const q = at((i / 60) * L); path.push(V(q.x, q.y)); }
-          loop.set(path, 0);
+          loop.set(path, s.in * R); // 표식도 둥근 판과 같이 사슬을 따라 돈다
           for (let i = 0; i < n; i++) {
             const q = at(s.in * R + i * gap);
             discs[i]!.position.set(q.x, q.y, 0); discs[i]!.rotation.z = q.a;

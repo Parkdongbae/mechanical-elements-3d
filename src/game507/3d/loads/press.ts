@@ -203,11 +203,12 @@ export default {
       const X = (x: number): number => (x - 20) * U + SH;
       g.add(B(3.7 + SH, 0.26, 1.3, M.wood(), X(186) - SH / 2, Y(244), 0)); for (const x of [X(56) - SH, X(312)]) for (const z of [-0.5, 0.5]) c.stand(x, Y(252), z, 'leg', 0.18);
       g.add(B(3.1 + SH + 0.35, 0.2, 0.5, M.steelD(), X(196) - (SH + 0.35) / 2, Y(216), 0), B(0.14, 0.24, 0.64, M.iron(), 0.32, Y(206)), T('x', 0.1, 0.22, 0.24, M.teal(), 0.5, 0), B(0.2, 0.8, 0.3, M.teal(), 0.5, -0.5));
-      g.add(plate([[X(256), Y(106)], [X(290), Y(106)], [X(306), Y(206)], [X(256), Y(206)]], 0.8, M.teal(), 0, 0, 0, 0.02), B(0.14, 0.86, 0.86, M.steelD(), X(253), Y(140)));
+      g.add(plate([[X(256), Y(106)], [X(290), Y(106)], [X(306), Y(208)], [X(256), Y(208)]], 0.8, M.teal(), 0, 0, 0, 0.02), B(0.14, 0.86, 0.86, M.steelD(), X(253), Y(140)));
       const jaw = grp(g);
-      jaw.add(plate([[-34 * U, Y(106)], [0, Y(106)], [0, Y(206)], [-48 * U, Y(206)]], 0.8, M.teal(), 0, 0, 0, 0.02), B(0.14, 0.86, 0.86, M.steelD(), 3 * U, Y(140)), C('x', 0.1, 1.5 + SH, M.chrome(), -0.9 - SH / 2, 0));
+      jaw.add(plate([[-34 * U, Y(106)], [0, Y(106)], [0, Y(208)], [-48 * U, Y(208)]], 0.8, M.teal(), 0, 0, 0, 0.02), B(0.14, 0.86, 0.86, M.steelD(), 3 * U, Y(140)), C('x', 0.1, 1.5 + SH, M.chrome(), -0.9 - SH / 2, 0));
       for (let i = 0; i < 12; i++) jaw.add(T('x', 0.09, 0.125, 0.03, M.steelD(), -0.45 - i * 0.085, 0));
       const w0 = X(246) - 0.01;
+      g.add(B(0.7, 0.84, 0.4, M.steel(), w0 - 0.57, -0.8, 0)); // 공작물을 받치는 받침: 물리기 전에도 공중에 뜨지 않는다
       const work = grp(g);
       const wb = B(1.0, 0.8, 0.6, M.woodL(), 0, 0); work.add(wb); for (const [x, y] of [[-0.1, 0.18], [0.12, -0.04], [-0.06, -0.24]] as P2[]) work.add(B(0.62, 0.02, 0.01, M.woodD(), x, y, 0.302));
       const word = sign(tr('꽉!'), 0.6, 0.38, '#fffdf7', '#d23f31'); word.position.set(X(206), Y(56), 0); g.add(word);
@@ -222,7 +223,7 @@ export default {
           const x = w0 - 1.0 - 0.1 - gap + mv;
           jaw.position.x = x;
           const drop = s.show === 'leak' && t > 1.4 && p < 0.5;
-          work.position.set(w0 - 0.57, drop ? Y(166) : 0.02, 0); work.rotation.z = drop ? 0.16 : 0;
+          work.position.set(w0 - 0.57, drop ? 0.06 : 0.02, 0); work.rotation.z = drop ? 0.16 : 0;
           const held = live(s) && p > 0.96;
           word.visible = lock.visible = held; word.position.y = Y(56) + 0.02 * Math.sin(t * 6);
 
