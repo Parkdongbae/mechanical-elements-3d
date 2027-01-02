@@ -3842,6 +3842,9 @@ window.G507 = window.G507 || {};
     return (swing(s) + 1) / 2 * (s.show === 'weak' ? 0.4 : 1);
   }
   // 입력 막대 끝이 움직이는 거리(화면 안에 머물게)
+  // 지레를 쓰는 기계: 막대가 뒤로 갈 때(또는 당길 때) 누른다. 밀기만 하는 직선 입력은 예외
+  function leverBack(c) { return !(linIn(c) && c.inSig.dir > 0); }
+  function leverDepth(c, s) { var d = depth(c, s); return linIn(c) || s.mode !== 'run' || half(s) <= 0.5 ? d : (1 - swing(s)) / 2 * (s.show === 'weak' ? 0.4 : 1); }
   function linIn(c) { return !!c.inSig && c.inSig.kind === 'lin'; }
   function push(c, s) { return c.inSig && c.inSig.kind === 'lin' ? (c.inSig.dir < 0 ? -1 : 1) * 34 * K.clamp(s.p, 0, 1) : K.clamp(s.in, -36, 36); }
   // 한 번 눌렀다 뗄 때마다 1씩 센다(성공할 때만). 반환 f(t, d, ok) → { n, at }
@@ -3862,9 +3865,11 @@ window.G507 = window.G507 || {};
     var lev = K.group(g); K.path(lev, 'M-9 -9H112V9H9V88H-9Z', C.brass); K.circle(lev, 0, 0, 8, C.paper);
     var pin = K.circle(g, 0, 0, 6, C.steel, { 'stroke-width': 2 });
     var link = K.rod(g, { w: 11, color: C.brass }), p1 = K.circle(g, 0, 0, 5, C.paper, { 'stroke-width': 2 }), p2 = K.circle(g, 0, 0, 5, C.paper, { 'stroke-width': 2 });
-    return function (x, rx, ry, sx) { // x: 지레가 받은 거리, (rx, ry): 공구 막대의 연결점, sx: 들어오는 막대 끝이 실제로 움직인 거리(생략하면 x)
+    return function (x, rx, ry, sx, back) { // back: 지레 아래 끝이 막대를 따라가는 쪽으로 기운다(당기거나 뒤로 갈 때 누른다)
+      if (back) x = -x;
+      // x: 지레가 받은 거리, (rx, ry): 공구 막대의 연결점, sx: 들어오는 막대 끝이 실제로 움직인 거리(생략하면 x). 막대는 앞 부품의 이음(20 + sx)에서 지레 끝까지 이어진다
       var a = Math.atan(x / 84), ex = PX - 84 * Math.sin(a), ey = PY + 84 * Math.cos(a), tx = PX + 108 * Math.cos(a), ty = PY + 108 * Math.sin(a);
-      K.place(lev, PX, PY, a); bar(20 + (sx === undefined ? x : sx), 150, ex, ey); // 막대는 앞 부품의 이음(20 + sx)에서 지레 끝까지 이어진다 K.set(pin, { cx: ex, cy: ey });
+      K.place(lev, PX, PY, a); bar(20 + (sx === undefined ? (back ? -x : x) : sx), 150, ex, ey); K.set(pin, { cx: ex, cy: ey });
       link(tx, ty, rx, ry); K.set(p1, { cx: tx, cy: ty }); K.set(p2, { cx: rx, cy: ry });
     };
   }
@@ -4042,8 +4047,8 @@ window.G507 = window.G507 || {};
       K.label(g, 292, 88, '힘 ' + (c.need.forceMin || 1), { 'font-size': 18 });
       var bang = burst(g, X, 238), count = counter();
       return { update: function (t, a, o, s) {
-        var d = depth(c, s), h = count(t, d, s.ok), y = d * 50;
-        lever(push(c, s), X, 66 + y, linIn(c) ? 0 : undefined); K.place(ram, 0, y);
+        var d = leverDepth(c, s), h = count(t, d, s.ok), y = d * 50;
+        lever(push(c, s), X, 66 + y, linIn(c) ? 0 : undefined, leverBack(c)); K.place(ram, 0, y);
         var since = t - h.at, lin = c.inSig && c.inSig.kind === 'lin', next = !lin && h.n > 0 && since > 0.25 && d < 0.3;
         K.place(pl, X, 0); mark.setAttribute('opacity', h.n > 0 && !next ? 1 : 0);
         if (can) { // 깡통은 한번 찌그러지면 그대로. 램 아랫면(190 + y) 아래로 납작해진다
@@ -4072,8 +4077,8 @@ window.G507 = window.G507 || {};
       var ram = K.group(g); K.rect(ram, X - 11, 40, 22, 118, C.steel, 2); K.rect(ram, X - 28, 142, 56, 34, C.red, 6); K.path(ram, 'M' + (X - 13) + ' 176H' + (X + 13) + 'V216L' + X + ' 222L' + (X - 13) + ' 216Z', C.steelD);
       var lever = bellCrank(g), bang = burst(g, X, 222), count = counter();
       return { update: function (t, a, o, s) {
-        var d = depth(c, s), h = count(t, d, s.ok), since = t - h.at;
-        lever(push(c, s), X, 66 + d * 22, linIn(c) ? 0 : undefined); K.place(ram, 0, d * 22);
+        var d = leverDepth(c, s), h = count(t, d, s.ok), since = t - h.at;
+        lever(push(c, s), X, 66 + d * 22, linIn(c) ? 0 : undefined, leverBack(c)); K.place(ram, 0, d * 22);
         var adv = h.n ? h.n - 1 + K.ease((since - 0.3) / 0.3) : 0, dx = adv * GAP;
         holes.forEach(function (q, i) { var k = Math.max(0, h.n - 8) + i; K.set(q, { cx: X - k * GAP + dx, opacity: k < h.n ? 1 : 0 }); });
         K.set(slug, { cy: 262 + Math.min(34, since * 120), opacity: h.n && since < 0.3 ? 1 : 0 });
