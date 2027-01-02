@@ -63,10 +63,11 @@ export default {
       const cx = X(246);
       const top = Y(22);
       // 지붕틀
-      for (const x of [X(178), X(314)]) g.add(B(0.13, top + fl, 0.13, M.wood(), x, (top - fl) / 2, -0.1));
-      g.add(B(X(330) - X(30), 0.15, 0.16, M.wood(), (X(330) + X(30)) / 2, top, -0.3), B(0.1, top + fl, 0.1, M.wood(), X(30), (top - fl) / 2, -0.3), B(0.3, 0.1, 0.34, M.wood(), cx, top, -0.14));
+      for (const x of [X(178), X(314)]) g.add(B(0.13, top + 0.17 + fl, 0.13, M.wood(), x, (top + 0.17 - fl) / 2, -0.1)); // 기둥은 지붕 밑면까지
+      g.add(B(X(330) - X(30), 0.15, 0.3, M.wood(), (X(330) + X(30)) / 2, top, -0.25), // 들보는 앞 기둥에 물린다
+        B(0.1, top + fl, 0.1, M.wood(), X(30), (top - fl) / 2, -0.3), B(0.3, 0.1, 0.34, M.wood(), cx, top, -0.14));
       const rf: P2[] = [[-1.05, 0], [0, 0.5], [1.05, 0], [1.05, 0.08], [0, 0.6], [-1.05, 0.08]];
-      g.add(plate(rf, 1.3, M.red(), cx, top + 0.1, -0.1));
+      g.add(plate(rf, 1.3, M.red(), cx, top + 0.07, -0.1)); // 처마가 들보 위에 얹힌다
       // 우물
       const wy = Y(208);
       const q = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.64, wy + fl, 40, 1, true, Math.PI * 0.32, Math.PI * 1.36), new THREE.MeshStandardMaterial({ color: 0xb9b4aa, roughness: 0.95, side: THREE.DoubleSide }));
@@ -80,6 +81,7 @@ export default {
       const drop = spray(9, 0x4fa8e0, 1.4, (u, k, p) => { p.set(load.position.x + (k - 0.5) * 0.35, load.position.y - 0.7 - 0.75 * u * u, 0.1 * Math.sin(k * 30)); return 0.03; });
       g.add(drop.o);
       const lift = ropeLift(g, c, { top: 46, x: 246, y0: 226, travel: 110, load });
+      g.add(B(0.07, top - Y(46) + 0.04, 0.05, M.iron(), X(lift.tops[lift.tops.length - 1]!), (top + Y(46)) / 2 - 0.02, -0.12)); // 위 도르래 축을 들보에 매단다
       return { group: g, ropeIn: lift.pull, floor: fl, update: (_t, s) => { const up = lift.set(s); drop.set(s.dt, s.mode === 'run' && up > 30); } };
     }
   },
@@ -114,6 +116,7 @@ export default {
       const dL = B(1, ch - 0.1, 0.02, M.glass(), 0, -ch / 2, 0.35); const dR = dL.clone(); dL.castShadow = dR.castShadow = false;
       const eL = B(0.03, ch - 0.1, 0.03, M.tealD(), 0, -ch / 2, 0.36); const eR = eL.clone(); car.add(dL, dR, eL, eR);
       const lift = ropeLift(g, c, { top: 36, x: 246, y0: 188, travel: 130, load, half: 43 });
+      g.add(B(0.07, top - Y(36) + 0.04, 0.05, M.iron(), X(lift.tops[lift.tops.length - 1]!), (top + Y(36)) / 2 - 0.02, -0.13)); // 위 도르래 축을 들보에 매단다
       return {
         group: g, ropeIn: lift.pull, floor: fl,
         update(t, s) {

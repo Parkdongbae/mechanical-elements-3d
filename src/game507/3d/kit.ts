@@ -157,7 +157,7 @@ export class Rope {
   constructor(private readonly r = 0.032, private readonly max = 90, m: Mat = M.rope(), private readonly gap = 0.3) {
     this.seg = new THREE.InstancedMesh(new THREE.CylinderGeometry(r, r, 1, 10), m, max);
     this.marks = new THREE.InstancedMesh(new THREE.CylinderGeometry(r * 1.3, r * 1.3, 0.05, 10), M.yellow(), 40);
-    for (const q of [this.seg, this.marks]) { q.frustumCulled = false; q.castShadow = true; this.group.add(q); }
+    for (const q of [this.seg, this.marks]) { q.frustumCulled = false; q.castShadow = true; q.count = 0; this.group.add(q); } // set() 을 부르기 전에는 아무것도 그리지 않는다
   }
   private at(q: THREE.InstancedMesh, i: number, a: THREE.Vector3, b: THREE.Vector3, L: number, mid: number, len: number): void {
     this.d.subVectors(b, a).divideScalar(L || 1);
@@ -167,10 +167,12 @@ export class Rope {
     this.o.updateMatrix();
     q.setMatrixAt(i, this.o.matrix);
   }
-  set(pts: THREE.Vector3[], moved = 0): void {
+  /** moved = 표식이 시작점에서 멀어진 거리. stretch = 표식 간격 배율(그림에서 줄 길이가 달라질 때 두 끝이 모두 묶인 것처럼 보이게) */
+  set(pts: THREE.Vector3[], moved = 0, stretch = 1): void {
     let n = 0;
     let k = 0;
-    let next = ((moved % this.gap) + this.gap) % this.gap;
+    const gap = this.gap * stretch;
+    let next = ((moved % gap) + gap) % gap;
     let sum = 0;
     for (let i = 1; i < pts.length && n < this.max; i++) {
       const a = pts[i - 1]!;
@@ -178,7 +180,7 @@ export class Rope {
       const L = a.distanceTo(b);
       if (L < 1e-5) continue;
       this.at(this.seg, n++, a, b, L, L / 2, L + this.r * 0.6);
-      while (next < sum + L && k < 40) { this.at(this.marks, k++, a, b, L, next - sum, 1); next += this.gap; }
+      while (next < sum + L && k < 40) { this.at(this.marks, k++, a, b, L, next - sum, 1); next += gap; }
       sum += L;
     }
     this.seg.count = n;

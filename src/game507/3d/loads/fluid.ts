@@ -179,7 +179,7 @@ export default {
       const top = at(0, 31).y;
       const L = at(109, 0).x; const R = at(299, 0).x;
       for (const x of [L, R]) for (const z of [-0.5, 0.5]) g.add(B(0.16, top + fl, 0.16, M.wood(), x, (top - fl) / 2, z));
-      for (const z of [-0.5, 0.5]) g.add(B(R - L + 0.4, 0.16, 0.18, M.woodD(), ax.x, top, z)); for (const x of [L, R]) g.add(B(0.16, 0.16, 1.16, M.woodD(), x, top, 0));
+      for (const z of [-0.5, 0.5]) g.add(B(R - L + 0.4, 0.16, 0.18, M.woodD(), ax.x, top, z)); for (const x of [L, R]) g.add(B(0.16, 0.16, 1.16, M.woodD(), x, top, 0), B(0.16, 0.18, 1.16, M.woodD(), x, top + 0.16, 0)); // 위 도리: 지붕이 얹힌다
       g.add(plate([[-1.6, 0], [0, 0.55], [1.6, 0], [1.6, 0.09], [0, 0.66], [-1.6, 0.09]] as P2[], 1.5, M.red(), ax.x, top + 0.1), B(R - L + 0.7, 0.1, 1.5, M.stone(), ax.x, -fl + 0.05));
       for (const z of [-0.5, 0.5]) g.add(B(R - L, 0.12, 0.12, M.woodD(), ax.x, ax.y, z), T('z', 0.06, 0.14, 0.12, M.iron(), ax.x, ax.y, z * 0.86));
       const q1 = at(54, 42); const s1 = sheave(14 * U, M.steel(), 0.12); s1.position.set(q1.x, q1.y, 0.3); g.add(s1, B(L - q1.x, 0.1, 0.1, M.woodD(), (L + q1.x) / 2, q1.y, 0.14), C('z', 0.04, 0.3, M.steelD(), q1.x, q1.y, 0.22));
@@ -203,8 +203,8 @@ export default {
             ang = on ? Math.sin(t * (3.6 + Math.min(c.inSig.speed, 4) * 0.8)) * 0.48 * cur : (x / 56) * 0.3; ring = on && cur > 0.4;
           }
           const ky = 150 - x; knob.position.y = x * U;
-          const path = new PxPath(34, 150); path.to(34, ky).to(40, 42).arc(54, 42, 14, 180, 270).to(204, 44); rope.set(path.pts, x * U);
-          s1.rotation.z = (x * U) / (14 * U);
+          const path = new PxPath(34, 150); path.to(34, ky).to(40, 42).arc(54, 42, 14, 180, 270).to(204, 44); rope.set(path.pts); // 줄은 손잡이에 묶여 있다: 표식은 손잡이와 함께 간다
+          s1.rotation.z = -x / 14; // 손잡이가 내려가면 줄이 왼쪽에서 내려가므로 반시계(+)
           swingG.rotation.z = -ang; clap.rotation.z = -(ring ? clamp(ang * 2, -0.62, 0.62) : ang);
           const hit = ring ? clamp((Math.abs(ang) - 0.2) / 0.2) : 0; const side = ang > 0 ? -1 : 1;
           waves.forEach((h, i) => { h.visible = hit > 0.3 && (i < 2 ? -1 : 1) === side; h.scale.setScalar(0.9 + 0.1 * hit); });

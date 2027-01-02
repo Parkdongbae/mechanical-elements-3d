@@ -15,7 +15,7 @@ function rail(g: THREE.Group, c: Ctx, p: PxPath, x1: number, x2: number, y: numb
 /** 높이 T 의 가로줄이 모서리 도르래 둘을 돌아 (10, y) 로 나간다 */
 const tail = (p: PxPath, T0: number, y: number, z = 0): PxPath => p.arc(26, T0 + 8, 8, -90, -180, z).arc(10, y - 8, 8, 0, 90, 0);
 function rollers(g: THREE.Group, c: Ctx, p: PxPath, T0: number, y: number): void {
-  for (const q of [p.at(26, T0 + 8), p.at(10, y - 8)]) { const s = sheave(0.07, M.steel(), 0.12); s.position.copy(q); g.add(s); }
+  for (const q of [p.at(26, T0 + 8), p.at(10, y - 8)]) { const s = sheave(0.07, M.steel(), 0.12); s.position.copy(q); g.add(s, C('z', 0.03, 0.12, M.steelD(), q.x, q.y, -0.13)); }
   const a = p.at(26, T0 + 8);
   const b = p.at(10, y - 8);
   c.stand(a.x, a.y, -0.16, 'leg', 0.09);
@@ -101,7 +101,7 @@ export default {
           const x = 42 + s.in / 2;
           const f = 84 + s.in;
           mv.position.x = p.at(x, 0).x;
-          w.rotation.z = -s.in / 2 / R;
+          w.rotation.z = s.in / 2 / R; // 윗줄은 기둥에 묶여 서 있고 바퀴가 오른쪽으로 가므로 바퀴는 반시계(+)로 구른다
           rod.position.x = s.in * U;
           rope.set(new PxPath(20, 124).to(184, 60).arc(x, Y, R, -90, -270).to(f, 104).pts);
         }
@@ -131,9 +131,10 @@ export default {
       if (d) { rollers(g, c, p, BY - 28, 104); mv.add(C('x', 0.055, 124 * U, M.steel(), 62 * U, -44 * U)); }
       else {
         lug.add(B(0.18, 0.42, 0.16, M.red(), 0, 12 * U), C('x', 0.055, 50 * U, M.steel(), -25 * U, 0));
-        for (const q of [p.at(22, 70), p.at(8, 92)]) { const s = sheave(0.07, M.steel(), 0.12); s.position.copy(q); g.add(s); }
-        const q = p.at(22, 70);
+        for (const q of [p.at(22, 70), p.at(8, 92)]) { const s = sheave(0.07, M.steel(), 0.12); s.position.copy(q); g.add(s, C('z', 0.03, 0.12, M.steelD(), q.x, q.y, -0.13)); }
+        const q = p.at(22, 70); const q2 = p.at(8, 92);
         c.stand(q.x, q.y, -0.16, 'leg', 0.1);
+        g.add(B(Math.abs(q.x - q2.x) + 0.1, 0.06, 0.05, M.iron(), (q.x + q2.x) / 2, q2.y, -0.14)); // 아래 굴림 도르래도 다리에 붙인다
       }
       g.add(rope.group, out.group);
       const sd = (path: PxPath, x: number, r: number, left: boolean, z: number): void => { for (let i = 0; i <= 10; i++) { const a = -Math.PI / 2 + (Math.PI * i) / 10; path.to(x + (left ? -1 : 1) * r * Math.cos(a), BY + (left ? 1 : -1) * k * r * Math.sin(a), z); } };
@@ -144,7 +145,7 @@ export default {
           const xm = (d ? 52 : 54) + m;
           mv.position.x = p.at(xm, 0).x;
           const q = (k * m) / 7 * (d ? 1 : -1);
-          f1.rotation.z = (4 * m) / 28 * (d ? 1 : 1); f2.rotation.z = m1.rotation.z = q; m2.rotation.z = q * 0.9;
+          f1.rotation.z = (4 * m) / 28 * (d ? 1 : 1); f2.rotation.z = m1.rotation.z = q; m2.rotation.z = q * 0.875; // 반지름 8 바퀴: 줄이 m 만큼 지나가므로 m / 8
           const path = new PxPath(o[0], o[1], !d).to(BX, BY, Z[3]);
           sd(path, xm, 8, true, Z[3]!); sd(path, BX, 14, false, Z[1]!); sd(path, xm, 21, true, Z[2]!); sd(path, BX, 28, false, Z[0]!);
           if (d) rope.set(tail(path, BY - 28, 104).pts);
@@ -173,7 +174,7 @@ export default {
       if (!d) return { group: g, out: [134 * U, DR, 0], ropeOut: true, front: back, back, update(_t, s) { drum.rotation.z = -s.in; rope.set(new PxPath(52, 124).to(186, 100).to(52, 100).pts, -s.out * U); } };
       const p = new PxPath(38, 92);
       const SX = 168; // 돌림 도르래: 물림쇠가 끝까지 와도 닿지 않는 자리
-      const w = sheave(14 * U, M.steel()); at(w, p.at(SX, 102)); g.add(w); c.stand(p.at(SX, 102).x, p.at(SX, 102).y, -0.2);
+      const w = sheave(14 * U, M.steel()); at(w, p.at(SX, 102)); g.add(w, C('z', 0.05, 0.4, M.steelD(), p.at(SX, 102).x, p.at(SX, 102).y, -0.1)); c.stand(p.at(SX, 102).x, p.at(SX, 102).y, -0.2);
       const sled = grp(g, 0, 20 * U);
       // 물림쇠 몸은 줄(88px) 바로 위까지만 내려오고, 줄 양옆의 발이 레일을 탄다
       sled.add(B(0.16, 0.32, 0.16, M.red(), 0, -0.025), C('x', 0.055, 134 * U, M.steel(), 67 * U, 0));

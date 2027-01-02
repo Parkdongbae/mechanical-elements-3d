@@ -70,22 +70,40 @@ export function ropeLift(g: THREE.Group, c: Ctx, o: { top: number; x: number; y0
   g.add(rope.group);
   let bar: THREE.Group | null = null;
   if (!pull) { bar = grp(g); bar.add(C('x', 0.055, 0.5, M.steel(), 0.25, 0), B(0.12, 0.3, 0.14, M.red(), 0.5, 0.05)); }
+  // 줄의 길(px). sin = 들어오는 막대가 움직인 거리, y = 짐이 매달린 높이
+  const route = (sin: number, y: number): THREE.Vector3[] => {
+    const path = new PxPath(20, oy);
+    if (pull) path.to(20 + (c.ropeIn ? 0 : sin), 150).arc(a0, 150 - r, r, 90, 0).arc(o.x - R, o.top, R, 180, 360).to(o.x, y);
+    else path.to(px + 14 + sin, 150).arc(px, 150 - r, r, 90, 180).arc(px, o.top, r, 180, 270).arc(o.x - r, o.top, r, 270, 360).to(o.x, y);
+    return path.pts;
+  };
+  const cumOf = (pts: THREE.Vector3[]): number[] => { const q = [0]; for (let i = 1; i < pts.length; i++) q.push(q[i - 1]! + pts[i]!.distanceTo(pts[i - 1]!)); return q; };
+  const L0 = cumOf(route(0, o.y0)).pop()!;
+  // 도르래: [바퀴, 반지름(px), 줄 길에서 감긴 호의 가운데 점 번호, 줄이 길을 따라 앞으로 갈 때 도는 쪽(+ = 반시계)]
+  const wheels: [THREE.Group, number, number, number][] = pull ? [[p1, r, 7, 1], [p3, R, 20, -1]] : [[p1, r, 7, -1], [p2!, r, 20, -1], [p3, R, 33, -1]];
+  const th = wheels.map(() => 0);
+  let pa = 0; let pk = 1;
   return {
     oy, pull, tops: pull ? [o.x - R] : [px, o.x - r],
     set(s) {
       const up = o.travel * s.p;
       const y = o.y0 - up;
-      const path = new PxPath(20, oy);
-      if (pull) {
-        const x = 20 + (c.ropeIn ? 0 : s.in);
-        path.to(x, 150).arc(a0, 150 - r, r, 90, 0).arc(o.x - R, o.top, R, 180, 360).to(o.x, y);
-      } else {
-        bar!.position.x = s.in * U;
-        path.to(px + 14 + s.in, 150).arc(px, 150 - r, r, 90, 180).arc(px, o.top, r, 180, 270).arc(o.x - r, o.top, r, 270, 360).to(o.x, y);
-      }
-      rope.set(path.pts, c.ropeIn ? -up * U : 0); // 표식은 줄과 함께 간다: 줄 시작점이 막대에 묶여 같이 움직이면 그대로, 시작점이 고정(앞 칸의 줄)이면 짐이 오를 때 시작점 쪽으로
-      const q = up / r;
-      p1.rotation.z = pull ? q : -q; p3.rotation.z = -up / R; if (p2) p2.rotation.z = -q;
+      if (bar) bar.position.x = s.in * U;
+      const pts = route(s.in, y);
+      const cum = cumOf(pts);
+      // 그림에서는 막대가 움직인 거리와 짐이 오른 거리가 달라 줄 길이가 변한다. 표식 간격을 그만큼 늘이고 줄여서
+      // 줄의 두 끝(막대·앞 칸의 줄 / 짐)에서 표식이 모두 그 끝과 같은 빠르기로 가게 한다
+      const a = (pull ? -s.in : s.in) * U; // 들어오는 쪽이 줄을 끌어간 거리
+      const k = cum[cum.length - 1]! / (c.ropeIn ? Math.max(0.5, L0 - a) : L0);
+      rope.set(pts, c.ropeIn ? -a * k : 0, k); // 줄 시작점이 막대에 묶여 같이 움직이면 표식은 시작점에 붙어 있고, 시작점이 고정(앞 칸의 줄)이면 끌려 들어간 만큼 시작점 쪽으로
+      // 도르래는 그 자리를 지나는 표식과 같은 쪽·같은 빠르기로 돈다(지난 프레임부터 표식이 지나간 거리만큼 더한다)
+      wheels.forEach(([w, rr, i, dir], j) => {
+        const sk = cum[i]!;
+        const d = c.ropeIn ? sk - (sk / k + a - pa) * pk : sk - a - ((sk / k) * pk - pa);
+        th[j] = s.mode === 'run' ? th[j]! + (dir * d) / (rr * U) : 0;
+        w.rotation.z = th[j]!;
+      });
+      pa = a; pk = k;
       const w = P.at(o.x, y); o.load.position.set(w.x, w.y, 0);
       return up;
     }
