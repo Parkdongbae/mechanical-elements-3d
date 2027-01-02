@@ -40,7 +40,6 @@ const ZB = -0.7;
 const RS = 1.55; // 고정자 바깥
 const RR = 0.94; // 회전자 바깥
 const PHASE = [COL.phaseU, COL.phaseV, COL.phaseW];
-const PHASE_NAME = ['U', 'V', 'W'];
 const DROPS = 130;
 const GEAR = { x: 1.664, y: -0.35, r1: 0.34, r2: 1.36 }; // 감속기: 작은 기어 → 큰 기어(4배)
 
@@ -48,6 +47,15 @@ const GEAR = { x: 1.664, y: -0.35, r1: 0.34, r2: 1.36 }; // 감속기: 작은 �
 const SLOT_X = [-1.75, -0.15];
 /** 홈 가운데 높이(쇠 덩이가 받침에 앉는다) */
 const WIRE_Y = 0.95 + 0.3 + SLOT_H / 2;
+
+/** 이름표를 모형 바깥에 두고 부품까지 잇는 지시선: 도는 N·S 글자를 이름표가 가리지 않게 한다 */
+interface Lead {
+  inner: (o: THREE.Vector3) => boolean;
+  outer: THREE.Vector3;
+}
+/** 지시선이 끝나는 반지름(도는 글자의 바깥 끝보다 크다) */
+const R_LEAD = 1.74;
+const MAX_LEAD = 8;
 
 interface Drop {
   /** 나타날 차례까지 남은 시간(−) 또는 나이 */
@@ -151,6 +159,13 @@ export class EvModel {
   private readonly spin = new SpinArrow(1.84, 17, 0.035);
   private readonly drops: THREE.InstancedMesh;
   private readonly dropS: Drop[] = [];
+  private readonly rotorLetters: THREE.Sprite[] = [];
+  private leads: Lead[] = [];
+  private readonly leadLine: THREE.InstancedMesh;
+  private readonly leadDot: THREE.InstancedMesh;
+  private readonly gearSpin: SpinArrow[] = [];
+  /** 이름표가 켜져 있을 때만 지시선도 보인다 */
+  labelsOn = true;
   private rotorNeedle: THREE.Object3D | null = null;
   private readonly gears: THREE.Object3D[] = [];
   private view: EvView = 'all';
@@ -284,6 +299,16 @@ export class EvModel {
     if (maker === 'mobis') this.spin.group.rotation.z = 42 * D2R; // 위에는 인버터가 있어 왼쪽 위로 비켜 둔다
     mo.add(this.spin.group);
 
+    const lead = new THREE.MeshBasicMaterial({ color: 0x1e293b, toneMapped: false });
+    this.leadLine = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0085, 0.0085, 1, 6).translate(0, 0.5, 0), lead, MAX_LEAD);
+    this.leadDot = new THREE.InstancedMesh(new THREE.SphereGeometry(0.034, 12, 10), lead, MAX_LEAD);
+    for (const x of [this.leadLine, this.leadDot]) {
+      x.userData.noAO = true;
+      x.frustumCulled = false;
+      x.count = 0;
+      mo.add(x);
+    }
+
     this.buildInverter();
     if (maker === 'mobis') this.buildBody();
     this.drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.038, 10, 8), this.mats.oil, DROPS);
@@ -386,6 +411,7 @@ export class EvModel {
       const v = dirOf(a);
       l.position.set(v[0] * 0.8, v[1] * 0.8, ZF + 0.1);
       l.renderOrder = 5;
+      this.rotorLetters.push(l);
       g.add(l);
     }
     g.add(new THREE.Mesh(extrude(s, ZF - 0.02 - ZB, 0, 72).translate(0, 0, (ZF - 0.02 + ZB) / 2), this.mats.rotor));
@@ -467,6 +493,18 @@ export class EvModel {
     bigG.position.set(GEAR.x, CY + GEAR.y, -1.36);
     const shaft = new THREE.Mesh(cylZ(0.185, -1.6, -1.1, 32), this.mats.steel);
     shaft.position.y = CY;
+    // 도는 것이 보이게 하는 보라 표시와 도는 방향 화살표(뒤쪽 면)
+    small.add(new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.1, 0.012).translate(0, 0.245, -0.157), this.mats.mark));
+    big.add(new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.95, 0.012).translate(0, 0.72, -0.127), this.mats.mark));
+    for (const [x, y, rad, half] of [
+      [0, CY, 0.52, 42],
+      [GEAR.x, CY + GEAR.y, 1.0, 24]
+    ] as const) {
+      const a = new SpinArrow(rad, half, 0.03);
+      a.group.position.set(x, y, -1.72);
+      this.gearSpin.push(a);
+      this.motor.add(a.group);
+    }
     this.gears.push(small, bigG);
     this.motor.add(small, bigG, shaft);
   }
@@ -758,13 +796,41 @@ export class EvModel {
       this.ironPush.forEach((a, p) => put(a, rotor + 30 + p * 60, this.iron ? t.iron : 0, 0.2 + 0.24 * Math.abs(t.iron)));
     }
     this.st = { i, field, rotor, torque, iron };
-    this.spin.set(torque, this.view !== 'wire' && !this.oil);
+    this.spin.set(torque, this.view !== 'wire' && this.view !== 'body' && !this.oil);
+    // 맞물린 두 기어는 서로 반대로 돈다
+    this.gearSpin.forEach((a, k) => a.set(k ? -torque : torque, this.view === 'body'));
+    this.drawLeads();
     if (this.oil) this.moveDrops(this.maker === 'tesla' && !turning ? 0 : dt, rotor);
+  }
+
+  private drawLeads(): void {
+    let n = 0;
+    const p = v3(0, 0, 0);
+    const up = v3(0, 1, 0);
+    const q = new THREE.Quaternion();
+    if (this.labelsOn)
+      for (const l of this.leads) {
+        if (n >= MAX_LEAD || !l.inner(p)) continue;
+        const d = l.outer.clone().sub(p);
+        const len = d.length();
+        q.setFromUnitVectors(up, d.divideScalar(len));
+        this.leadLine.setMatrixAt(n, this.m.compose(p, q, v3(1, len, 1)));
+        this.leadDot.setMatrixAt(n++, this.m.makeTranslation(p.x, p.y, p.z));
+      }
+    this.leadLine.count = this.leadDot.count = n;
+    this.leadLine.instanceMatrix.needsUpdate = this.leadDot.instanceMatrix.needsUpdate = true;
+  }
+
+  /** 지금 보이는 N·S 글자(검사용) */
+  letters(): THREE.Sprite[] {
+    if (!this.motor.visible || this.view === 'body') return [];
+    return [...(this.fieldG.visible ? this.statorLetters : []), ...this.rotorLetters];
   }
 
   // ───────────────────────── 이름표·검사 ─────────────────────────
 
-  tags(): TagDef[] {
+  /** small = 좁은 화면(짧은 이름) */
+  tags(small = false): TagDef[] {
     const on = (view: (v: EvView) => boolean, x: number, y: number, z: number) => (o: THREE.Vector3): boolean => {
       if (!view(this.view)) return false;
       o.set(x, y, z);
@@ -776,42 +842,36 @@ export class EvModel {
     const pol = (r: number, a: number): [number, number] => [dirOf(a)[0] * r, CY + dirOf(a)[1] * r];
     const im = this.kind === 'im';
     const top = this.maker === 'mobis';
+    this.leads = [];
+    /** 모형 바깥 각 a 에 놓고 부품까지 지시선으로 잇는 이름표 */
+    const lead = (key: string, label: string, a: number, inner: Lead['inner'], tone: TagDef['tone'] = 'accent'): TagDef => {
+      const outer = v3(...pol(R_LEAD, a), ZF);
+      this.leads.push({ inner, outer });
+      const tmp = v3(0, 0, 0);
+      return { key: `out-${key}`, label, side: a < 0 ? 'left' : 'right', priority: 1, tone, at: (o) => inner(tmp) && (o.copy(outer), true) };
+    };
     const t: TagDef[] = [
-      { key: 'stator', label: '고정자(가만히 있음)', side: 'left', priority: 1, at: on((v) => v === 'all' || v === 'body', ...pol(1.5, -80), ZF) },
-      { key: 'coil', label: '세 갈래 코일', side: 'left', priority: 1, tone: 'control', at: on(motor, ...pol(1.2, -106), ZF + 0.03) },
-      { key: 'rotor', label: '회전자(돈다)', side: top ? 'right' : 'below', priority: 1, at: on((v) => motor(v) || v === 'body', ...pol(0.42, top ? 75 : 245), im ? 0.17 : ZF) },
-      {
-        key: 'mag',
-        label: im ? '구리 막대' : 'V 자로 묻은 자석',
-        side: top ? 'below' : 'right',
-        priority: 1,
-        tone: 'power',
-        at: (o) => {
+      lead('stator', small ? '고정자' : '고정자(가만히 있음)', -46, on(motor, ...pol(1.5, -52), ZF + 0.01)),
+      lead('coil', small ? '코일' : '세 갈래 코일', top ? -72 : -126, on(motor, ...pol(1.2, top ? -76 : -124), ZF + 0.08), 'control'),
+      lead('rotor', '회전자(돈다)', 82, on(motor, ...pol(im ? 0.7 : 0.5, 86), im ? 0.45 : ZF)),
+      lead(
+        'mag',
+        im ? '구리 막대' : small ? '묻은 자석' : 'V 자로 묻은 자석',
+        61,
+        (o) => {
           if (this.view !== 'all') return false;
-          // 오른쪽 아래(모비스는 바퀴 축을 피해 왼쪽 아래)에 가장 가까운 극(막대)에 붙는다
-          const want = top ? 205 : 112;
+          // 가장 가까운 극의 자석(또는 막대)을 가리킨다
           const step = im ? 360 / EV_BARS : 60;
-          const a = this.st.rotor + Math.round((want - this.st.rotor) / step) * step;
+          const a = this.st.rotor + Math.round((61 - this.st.rotor) / step) * step;
           const p = im ? pol(0.84, a) : pol(0.72, a + 16);
-          o.set(p[0], p[1], im ? 0.4 : ZF);
+          o.set(p[0], p[1], im ? 0.43 : ZF);
           return true;
-        }
-      },
-      { key: 'shaft', label: top ? '축' : '속 빈 축', side: 'above', priority: 2, tone: 'shaft', at: on((v) => v === 'all' || v === 'oil', 0, CY + 0.16, 0.8) },
-      {
-        key: 'field',
-        label: '도는 자기장',
-        side: 'above',
-        priority: 1,
-        tone: 'ok',
-        at: (o) => {
-          if (!this.fieldG.visible || this.view !== 'all') return false;
-          const p = pol(1.08, this.st.field);
-          o.set(p[0], p[1], ZF + 0.24);
-          return true;
-        }
-      },
-      { key: 'inv', label: '인버터(직류 → 세 갈래 교류)', side: top ? 'above' : 'below', priority: 1, tone: 'control', at: top ? on((v) => v !== 'wire', 0.5, CY + RS + 0.6, 0.3) : on((v) => v === 'all', 2.25, BASE + 0.3, 0.1) },
+        },
+        'power'
+      ),
+      lead('shaft', top ? '축' : '속 빈 축', top ? -98 : 103, on((v) => v === 'all' || v === 'oil', top ? -0.1 : 0.17, CY - 0.05, 0.8), 'shaft'),
+      lead('field', '도는 자기장', 40, (o) => !this.oil && on(motor, ...pol(1.0, 40), ZF + 0.14)(o), 'ok'),
+      { key: 'inv', label: small ? '인버터' : '인버터(직류 → 세 갈래 교류)', side: top ? 'above' : 'below', priority: 1, tone: 'control', at: top ? on((v) => v !== 'wire', 0.5, CY + RS + 0.6, 0.3) : on((v) => v === 'all', 2.25, BASE + 0.3, 0.1) },
       { key: 'dc', label: '전지에서 온 직류', side: top ? 'left' : 'above', priority: 2, at: top ? on(motor, -1.95, CY - 1.25, -0.2) : on(motor, 2.25, BASE + 0.08, 1.4) },
       { key: 'w1', label: '둥근 선: 빈틈이 많다', side: 'above', priority: 1, tone: 'warn', at: on(wire, SLOT_X[0]!, WIRE_Y + SLOT_H / 2 + 0.06, 0.3) },
       { key: 'w2', label: '머리핀 선: 빈틈이 적다', side: 'above', priority: 1, tone: 'ok', at: on(wire, SLOT_X[1]!, WIRE_Y + SLOT_H / 2 + 0.06, 0.3) },
@@ -821,21 +881,26 @@ export class EvModel {
     ];
     if (top)
       t.push(
-        { key: 'gear', label: '감속기', side: 'right', priority: 1, tone: 'ok', at: on((v) => v === 'all' || v === 'body', GEAR.x + 0.95, CY + GEAR.y + 0.85, -1.1) },
-        { key: 'axle', label: '바퀴로 가는 축', side: 'right', priority: 2, tone: 'shaft', at: on((v) => v === 'all' || v === 'body', GEAR.x, CY + GEAR.y, 0.72) },
+        { key: 'gear', label: '감속기', side: 'below', priority: 1, tone: 'ok', at: on(motor, GEAR.x + 0.6, CY + GEAR.y - 1.1, -1.1) },
+        { key: 'axle', label: '바퀴로 가는 축', side: 'right', priority: 2, tone: 'shaft', at: on(motor, GEAR.x, CY + GEAR.y, 0.76) },
+        { key: 'bMotor', label: '모터', side: 'above', priority: 1, at: on((v) => v === 'body', -RS * 0.77, CY + RS * 0.64, -0.2) },
+        { key: 'bSmall', label: '작은 기어(모터 축)', side: 'below', priority: 1, tone: 'warn', at: on((v) => v === 'body', -0.12, CY - 0.27, -1.52) },
+        { key: 'bBig', label: '큰 기어(느리고 힘세게)', side: 'below', priority: 1, tone: 'ok', at: on((v) => v === 'body', GEAR.x, CY + GEAR.y - 0.9, -1.5) },
+        { key: 'bAxle', label: '바퀴로 가는 축', side: 'above', priority: 1, tone: 'shaft', at: on((v) => v === 'body', GEAR.x, CY + GEAR.y + 0.1, -1.98) },
         { key: 'pump', label: '전동 기름 펌프', side: 'left', priority: 1, tone: 'control', at: on(oil, -1.85, BASE + 0.4, 0.97) },
-        { key: 'spray', label: '코일에 바로 뿌린다', side: 'right', priority: 1, tone: 'warn', at: on(oil, ...pol(1.4, 48), 0.66) }
+        lead('spray', small ? '바로 뿌린다' : '코일에 바로 뿌린다', 40, on(oil, ...pol(1.3, 44), 0.6), 'warn')
       );
     else
       t.push(
-        { key: 'oilin', label: '축 속으로 들어가는 기름', side: 'right', priority: 1, tone: 'control', at: on(oil, 0.04, CY - 0.75, 1.0) },
-        { key: 'spray', label: '도는 힘으로 뿌려진다', side: 'right', priority: 1, tone: 'warn', at: on(oil, ...pol(0.75, 60), 0.55) }
+        { ...lead('oilin', small ? '들어가는 기름' : '축 속으로 들어가는 기름', -126, on(oil, -0.07, CY - 0.75, 1.0), 'control'), side: small ? 'below' : 'left' },
+        lead('spray', '도는 힘으로 뿌려진다', 61, on(oil, ...pol(0.62, 61), 0.58), 'warn')
       );
-    return t;
+    // 좁은 화면에서는 N·S 글자와 부딪히는 덜 중요한 이름표를 뺀다(바퀴 축은 「한 몸 구조」 보기에 있다)
+    return small ? t.filter((x) => x.key !== 'dc' && x.key !== 'axle') : t;
   }
 
-  check(): { drops: number; letters: string[] } {
-    return { drops: this.oil ? this.drops.count : 0, letters: PHASE_NAME };
+  check(): { drops: number; gear: number[] } {
+    return { drops: this.oil ? this.drops.count : 0, gear: this.gears.map((g) => g.rotation.z / D2R) };
   }
 
   dispose(): void {

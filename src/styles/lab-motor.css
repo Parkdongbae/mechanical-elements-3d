@@ -52,16 +52,15 @@
   transform: translateX(-50%);
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  grid-auto-columns: auto;
   gap: 3px;
   padding: 4px;
-  width: min(560px, calc(100% - 680px));
-  min-width: 420px;
+  width: max-content;
 }
 
 .mt-seg-b {
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 clamp(8px, 1vw, 14px);
   border: 0;
   border-radius: var(--radius-m);
   background: transparent;
@@ -907,6 +906,11 @@
 
 /* ───────── 전기차 모터 탭 ───────── */
 
+/* 모형 바깥에 둔 이름표: 부품을 가리키는 점은 3D 지시선 끝에 있다 */
+.mt-wrap .lab-tag[data-key^='out-'][data-collapsed='false'] .lab-tag-dot {
+  display: none;
+}
+
 .mt-pick {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1212,6 +1216,7 @@
   }
 
   .mt-dock > .mt-seg {
+    grid-auto-columns: 1fr;
     grid-column: 1 / -1;
     order: 2;
     padding: 3px;
@@ -1238,11 +1243,22 @@
   .mt-dock > .mt-seg {
     grid-auto-flow: row;
     grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 0;
+    background: none;
   }
 
   .mt-seg-b {
     min-height: 40px;
+    padding: 0 4px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel-solid);
     font-size: 14px;
+  }
+
+  .mt-seg-b.is-on {
+    border-color: var(--accent);
+    background: var(--accent);
   }
 }
 
