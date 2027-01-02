@@ -97,12 +97,13 @@ export function pressLever(g: THREE.Group, c: Ctx, hit: number, head: (ram: THRE
   const PY = -side * A;
   const a1 = 0.46; // 지레가 기우는 각(±)
   const lev = grp(g, X, PY);
-  lev.add(B(0.13, A + 0.14, 0.09, M.brass(), 0, (side * (A + 0.02)) / 2, 0.14), B(L2 + 0.12, 0.13, 0.09, M.brass(), L2 / 2, 0, 0.14), C('z', 0.11, 0.2, M.red(), 0, 0, 0.14), C('z', 0.05, 0.5, M.steelD(), 0, 0, 0), C('z', 0.04, 0.22, M.steelD(), L2, 0, 0.1));
+  lev.add(B(0.13, A + 0.14, 0.09, M.brass(), 0, (side * (A + 0.02)) / 2, 0.14), B(0.98, 0.13, 0.09, M.brass(), 0.43, 0, 0.14), B(0.24, 0.05, 0.012, M.black(), L2 + 0.03, 0, 0.186), C('z', 0.11, 0.2, M.red(), 0, 0, 0.14), C('z', 0.05, 0.5, M.steelD(), 0, 0, 0));
   c.stand(X, PY, -0.2);
   const ram = grp(g, X + L2, 0, 0);
-  const yPin = (a: number): number => PY - L2 * Math.sin(a);
+  // 막대는 곧게만 오르내리므로, 막대의 핀은 팔의 긴 홈을 따라 미끄러진다: 팔의 선이 막대 자리(x = X + L2)를 지나는 높이
+  const yPin = (a: number): number => PY - L2 * Math.tan(a);
   const len = yPin(a1) - hit; // 연결 핀 → 공구 밑면
-  ram.add(C('y', 0.07, len + 0.1, M.chrome(), 0, -len / 2 + 0.1), B(0.2, 0.16, 0.16, M.steelD(), 0, 0));
+  ram.add(C('y', 0.07, len + 0.1, M.chrome(), 0, -len / 2 + 0.1), B(0.2, 0.16, 0.16, M.steelD(), 0, 0), C('z', 0.04, 0.26, M.steel(), 0, 0, 0.1));
   const tool = grp(ram, 0, -len, 0);
   head(tool);
   // 지레 상자: 작은 움직임을 크게 바꾼다
