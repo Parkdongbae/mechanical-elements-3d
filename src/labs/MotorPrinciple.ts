@@ -94,6 +94,7 @@ export class MotorPrinciple implements AppMode {
   private evRotor: EvRotor = 'pm';
   /** 유도 모터 회전자가 자기장보다 뒤처진 각(°) */
   private lag = 0;
+  private smallTags = false;
   private evGap: HTMLElement | null = null;
   private kind: MotorKind = 'dc';
   private cfg: DcConfig = { ...DC_DEFAULT };
@@ -157,7 +158,16 @@ export class MotorPrinciple implements AppMode {
     e.preventDefault();
   };
 
-  private onResize = (): void => this.fly(false);
+  /** 모형이 놓이는 자리가 좁은가(휴대폰, 또는 양옆 패널 사이가 좁은 폭) — 이름표를 짧게 쓴다 */
+  private tight(): boolean {
+    const w = window.innerWidth;
+    return w < 700 || (w >= 1100 && w < 1430);
+  }
+
+  private onResize = (): void => {
+    if (this.ev && this.tight() !== this.smallTags) this.setLabels();
+    this.fly(false);
+  };
 
   // ───────────────────────── 생명주기 ─────────────────────────
 
@@ -936,10 +946,10 @@ export class MotorPrinciple implements AppMode {
     const mobis = this.kind === 'mobis';
     const V: Partial<Record<ViewId, Shot>> = this.ev
       ? {
-          all: mobis ? [18, 12, 10.6, [0.5, 2.15, 0]] : [18, 13, 8.8, [0.42, 1.8, 0]],
+          all: mobis ? [18, 12, 10.6, [0.5, 2.15, 0]] : [18, 13, 9.1, [0.34, 1.8, 0]],
           wire: [10, 12, 8.6, [-0.2, 1.85, 0]],
           oil: mobis ? [14, 10, 10, [-0.1, 2.1, 0.3]] : [26, 12, 8.9, [0.35, 1.75, 0.3]],
-          body: [58, 24, 11.6, [0.5, 2.05, -0.5]]
+          body: [166, 16, 10.6, [0.75, 2.0, -0.6]]
         }
       : dc
       ? {
@@ -962,7 +972,9 @@ export class MotorPrinciple implements AppMode {
     const b = this.bounds;
     const top = window.innerWidth < 1100 ? 84 : 70;
     const fit = Math.max((k / Math.max(120, b.y1 - top)) * (664 / 2473), (k / Math.max(160, b.x1 - b.x0)) * (760 / 2473) * 0.9);
-    const d = dist * Math.min(1.6, Math.max(0.85, fit));
+    // 전기차 탭: 좁은 자리에서는 이름표가 도는 N·S 글자 바깥에 놓이도록 조금 물러선다
+    const back = this.ev && this.tight() && (window.innerWidth >= 1100 || this.view === 'oil') ? 1.17 : 1;
+    const d = dist * Math.min(1.6, Math.max(0.85, fit)) * back;
     const pos = new THREE.Vector3(...t).add(new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(d));
     ctx.sceneMgr.flyTo({ pos: [pos.x, pos.y, pos.z], target: t }, immediate);
     this.viewKey = '';
@@ -1005,7 +1017,8 @@ export class MotorPrinciple implements AppMode {
   private setLabels(): void {
     const m = this.dc ?? this.bl ?? this.ev;
     if (!m || !this.labels) return;
-    const specs: LabelSpec[] = m.tags().map((d) => ({
+    this.smallTags = this.tight();
+    const specs: LabelSpec[] = (this.ev ? this.ev.tags(this.smallTags) : m.tags()).map((d) => ({
       key: d.key,
       text: d.label,
       side: d.side ?? 'above',
@@ -1061,6 +1074,7 @@ export class MotorPrinciple implements AppMode {
       if (moving) this.lag = evLagStep(this.lag, this.th - thWas, slip);
       const im = this.rotorKind === 'im';
       const stage = this.stageAt(this.p);
+      this.ev.labelsOn = this.labels?.visible ?? false;
       this.ev.setMode((this.view === 'near' || this.view === 'side' ? 'all' : this.view) as EvView, this.kind === 'mobis' && stage === 3 && this.play !== 'loop', this.ironOn());
       this.ev.update(this.th, im ? this.th - this.lag : evSyncRotor(this.th), slip, dt, moving);
     } else this.bl!.update(this.th - 90, travel);
@@ -1160,6 +1174,20 @@ export class MotorPrinciple implements AppMode {
     (window as unknown as Record<string, unknown>).__mt = {
       /** 장면에 남은 것(나간 뒤 찌꺼기 검사용) */
       mem: () => ({ ...sm.renderer.info.memory, kids: sm.scene.children.length, dom: document.querySelectorAll('#mode-root *').length }),
+      /** N·S 글자가 화면에서 차지하는 네모(이름표와 겹치는지 검사용) */
+      letters: () => {
+        const cam = sm.camera;
+        return (this.ev?.letters() ?? []).map((l) => {
+          const a = l.getWorldPosition(new THREE.Vector3());
+          const b = a.clone().addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion), l.scale.y * 0.47);
+          const px = (v: THREE.Vector3): [number, number] => {
+            v.project(cam);
+            return [(v.x * 0.5 + 0.5) * window.innerWidth, (-v.y * 0.5 + 0.5) * window.innerHeight];
+          };
+          const [x, y] = px(a);
+          return { x, y, r: Math.abs(px(b)[1] - y) };
+        });
+      },
       state: () => ({
         kind: this.kind,
         cfg: this.cfg,
