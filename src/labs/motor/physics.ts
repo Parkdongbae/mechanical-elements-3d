@@ -324,3 +324,155 @@ export function blSpin(s: Spin, volt: number, reverse: boolean, dt: number): Spi
 export function blHold(s: Spin, step: number, volt: number, dt: number): Spin {
   return integrate(s, dt, (psi) => blStateAt(psi, step, volt).torque);
 }
+
+// ───────────────────────── 전기차 구동 모터 ─────────────────────────
+// 세 갈래(U·V·W) 교류가 만드는 도는 자기장. 극이 여섯(극 쌍 셋)이라 전류가 한 번 되풀이되는 동안 자기장은 120° 돈다.
+// th = 자기장이 돈 각(위 0°, 시계 +), 전기 각 = 극 쌍 수 × th.
+
+export const EV_PAIRS = 3;
+export const EV_SLOTS = 36;
+export const EV_BARS = 28;
+export type Three = readonly [number, number, number];
+export type SpeedStep = 'slow' | 'mid' | 'fast';
+
+/** 유도 모터가 자기장보다 늦는 비율(개념을 보이려고 고른 값) */
+export const EV_SLIP: Record<SpeedStep, number> = { slow: 0.03, mid: 0.045, fast: 0.06 };
+
+/** 자석 묻은 모터에서 자기장이 자석 축보다 앞선 전기 각. 90°를 넘겨야 쇠 힘도 앞으로 민다 */
+export const EV_DELTA = 120;
+
+/** 세 갈래 전류(가장 클 때 1). reverse = V 와 W 의 차례를 바꿈 */
+export function evCurrents(el: number, reverse = false): Three {
+  const i = (k: number): number => Math.cos((el - 120 * k) * D2R);
+  return reverse ? [i(0), i(2), i(1)] : [i(0), i(1), i(2)];
+}
+
+/** 세 코일 축 방향 벡터에 전류를 곱해 더한 합성 자기장(전기 각 평면). 크기는 늘 1.5 */
+export function evField(i: Three): V3 {
+  let x = 0;
+  let y = 0;
+  i.forEach((c, k) => {
+    const a = dirOf(120 * k);
+    x += c * a[0];
+    y += c * a[1];
+  });
+  return [x, y, 0];
+}
+
+/** 합성 자기장에서 읽은, 자기장이 돈 각(°). near 에 가장 가까운 값으로 펼친다 */
+export function evFieldAngle(i: Three, near: number): number {
+  return near + wrap180(angleOf(evField(i)) - EV_PAIRS * near) / EV_PAIRS;
+}
+
+/** 틈의 자리 phi 에서 자기장의 바깥 방향 성분. + 이면 회전자에서 고정자로 들어가므로 고정자 안쪽 면은 S극 */
+export function evRadial(i: Three, phi: number): number {
+  let b = 0;
+  i.forEach((c, k) => (b += c * Math.cos((EV_PAIRS * phi - 120 * k) * D2R)));
+  return b;
+}
+
+export interface EvSlot {
+  /** 홈의 자리(위 0°, 시계 +) */
+  phi: number;
+  /** 0 = U, 1 = V, 2 = W */
+  phase: 0 | 1 | 2;
+  /** 그 갈래 전류가 + 일 때 앞으로 나오면 +1, 뒤로 들어가면 −1 */
+  sign: 1 | -1;
+}
+
+/** 홈마다 어느 갈래가 어느 쪽으로 감겼는지 — 바라는 자기장 모양(코사인)에서 오른손 법칙으로 정해진다 */
+export function evSlots(): EvSlot[] {
+  return Array.from({ length: EV_SLOTS }, (_, j) => {
+    const phi = ((j + 0.5) * 360) / EV_SLOTS;
+    let phase: 0 | 1 | 2 = 0;
+    let best = 0;
+    for (const k of [0, 1, 2] as const) {
+      const s = -Math.sin((EV_PAIRS * phi - 120 * k) * D2R);
+      if (Math.abs(s) > Math.abs(best) + 1e-9) {
+        best = s;
+        phase = k;
+      }
+    }
+    return { phi, phase, sign: best > 0 ? 1 : -1 };
+  });
+}
+
+/** 시계 방향 접선 */
+export function tangentOf(cw: number): V3 {
+  return [Math.cos(cw * D2R), -Math.sin(cw * D2R), 0];
+}
+
+export interface BarState {
+  /** 막대에 생긴 전류(+ 앞으로 나옴) */
+  current: number;
+  /** 막대가 받는 힘 */
+  force: V3;
+  /** 시계 방향 회전력 */
+  torque: number;
+}
+
+/** 유도 모터 막대 하나: 자기장이 막대를 앞질러 지나가면(slip) 전류가 생기고, 그 전류가 힘을 받는다 */
+export function evBar(i: Three, phi: number, slip: number): BarState {
+  const r = dirOf(phi);
+  const B = scale(r, evRadial(i, phi));
+  const v = scale(tangentOf(phi), -slip); // 자기장에서 본 막대의 빠르기(뒤로 처진다)
+  const current = cross(v, B)[2];
+  const force = cross([0, 0, current], B);
+  return { current, force, torque: -cross(r, force)[2] };
+}
+
+/** 모든 막대의 회전력 평균 — 늦는 비율에 비례하고, 늦지 않으면 0 */
+export function evInductionTorque(el: number, slip: number, rotor = 0): number {
+  const i = evCurrents(el);
+  let t = 0;
+  for (let k = 0; k < EV_BARS; k++) t += evBar(i, rotor + (360 * k) / EV_BARS, slip).torque;
+  return t / EV_BARS;
+}
+
+/** 유도 모터: 자기장이 dth 만큼 도는 동안 회전자가 더 뒤처지는 각 */
+export function evLagStep(lag: number, dth: number, slip: number): number {
+  return lag + slip * dth;
+}
+
+/** 자석 묻은 모터의 회전자 각(자석 N극 축). 자기장과 늘 같은 간격을 지킨다 */
+export function evSyncRotor(th: number): number {
+  return th - EV_DELTA / EV_PAIRS;
+}
+
+/** 자석 힘과 쇠 힘(시계 방향 +, 모양만). 쇠는 자석 축과 90° 어긋난 길이 자기장이 지나가기 쉽다 */
+export function evTorques(field: number, rotor: number): { magnet: number; iron: number } {
+  const d = EV_PAIRS * (field - rotor);
+  return { magnet: Math.sin(d * D2R), iron: 0.6 * Math.sin(2 * (d - 90) * D2R) };
+}
+
+/** 전류 = 전력 ÷ 전압 */
+export function ampere(power: number, volt: number): number {
+  return power / volt;
+}
+
+// ── 홈 하나에 선을 채운 모습(개념 그림 — 둘 다 같은 크기의 홈) ──
+
+export const SLOT_W = 0.62;
+export const SLOT_H = 1.36;
+export const WIRE_R = 0.085;
+
+/** 둥근 선의 자리(홈 가운데 기준) */
+export function roundWires(): [number, number][] {
+  const out: [number, number][] = [];
+  for (let row = 0; row < 7; row++) {
+    const n = row % 2 ? 2 : 3;
+    for (let c = 0; c < n; c++) out.push([(c - (n - 1) / 2) * 0.195, (row - 3) * 0.185]);
+  }
+  return out;
+}
+
+/** 머리핀 선: 네모 단면 넷 [가운데 y, 너비, 높이] */
+export function pinWires(): [number, number, number][] {
+  return [0, 1, 2, 3].map((k) => [(k - 1.5) * 0.33, 0.56, 0.305]);
+}
+
+/** 홈 넓이 가운데 구리가 차지하는 몫 */
+export function slotFill(kind: 'round' | 'pin'): number {
+  const a = kind === 'round' ? roundWires().length * Math.PI * WIRE_R ** 2 : pinWires().reduce((s, [, w, h]) => s + w * h, 0);
+  return a / (SLOT_W * SLOT_H);
+}

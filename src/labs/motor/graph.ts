@@ -1,7 +1,7 @@
 // 모터의 원리 — 돌아간 각도에 따른 회전력 그래프(SVG)와 그 아래 전류 띠. 모양은 physics.ts 의 계산을 그대로 그린다.
 
 import { STAGE_EDGES, type MotorKind } from './data';
-import { BL_STEPS, blState, blStepFor, dcState, type DcConfig } from './physics';
+import { BL_STEPS, EV_PAIRS, blState, blStepFor, dcState, evCurrents, type DcConfig } from './physics';
 
 const NS = 'http://www.w3.org/2000/svg';
 const W = 300;
@@ -118,6 +118,45 @@ export function buildGraph(g: GraphCase): Graph {
       cur.setAttribute('x2', xx);
       dot.setAttribute('cx', xx);
       dot.setAttribute('cy', y(f(p)).toFixed(1));
+    }
+  };
+}
+
+/** 전기차 모터: 자기장이 120° 도는 동안(전류가 한 번 되풀이되는 동안)의 세 갈래 전류 */
+export function buildEvGraph(): Graph {
+  const span = 360 / EV_PAIRS;
+  const mid = 66;
+  const amp = 42;
+  const x = (p: number): number => L + 12 + (p / span) * (W - 2 * L - 24);
+  const y = (v: number): number => mid - v * amp;
+  const root = svg('svg', { viewBox: `0 0 ${W} ${BAND_Y + 18}`, role: 'img', 'aria-label': '자기장이 도는 동안 세 갈래 전류의 변화 그래프' }, 'mt-graph');
+  root.append(svg('rect', { x: x(0), y: y(1) - 4, width: x(span) - x(0), height: 2 * amp + 8 }, 'mt-g-band is-alt'));
+  root.append(svg('line', { x1: x(0), y1: mid, x2: x(span), y2: mid }, 'mt-g-axis'));
+  const names = ['U', 'V', 'W'];
+  for (let k = 0; k < 3; k++) {
+    let d = '';
+    for (let p = 0; p <= span; p++) d += `${p ? 'L' : 'M'}${x(p).toFixed(1)},${y(evCurrents(EV_PAIRS * p)[k]!).toFixed(1)}`;
+    root.append(svg('path', { d }, `mt-g-line is-p${k}`));
+    const top = k === 0 ? span : (span / 3) * k;
+    root.append(svg('text', { x: x(top), y: y(1) - 7, 'text-anchor': 'middle' }, `mt-g-ph is-p${k}`, names[k]));
+  }
+  root.append(svg('text', { x: 2, y: mid + 3 }, 'mt-g-ax', '0'));
+  for (const a of [0, 1, 2, 3]) root.append(svg('text', { x: x((span / 3) * a), y: BAND_Y + 13, 'text-anchor': 'middle' }, 'mt-g-ax', `${(span / 3) * a}°`));
+  const cur = svg('line', { x1: 0, y1: y(1) - 4, x2: 0, y2: y(-1) + 4 }, 'mt-g-cur');
+  root.append(cur);
+  const dots = names.map((_, k) => svg('circle', { cx: 0, cy: 0, r: 4.5 }, `mt-g-dot is-p${k}`));
+  root.append(...dots);
+  return {
+    el: root,
+    set(p: number): void {
+      const xx = x(p % span).toFixed(1);
+      cur.setAttribute('x1', xx);
+      cur.setAttribute('x2', xx);
+      const i = evCurrents(EV_PAIRS * p);
+      dots.forEach((c, k) => {
+        c.setAttribute('cx', xx);
+        c.setAttribute('cy', y(i[k]!).toFixed(1));
+      });
     }
   };
 }
