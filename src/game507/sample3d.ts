@@ -308,10 +308,11 @@ async function main(G: G507Api): Promise<void> {
     changed();
     refit();
   }
+  let folded = false;
   function showResult(r: SimResult): void {
     shown = true;
     const box = $('result');
-    box.className = `panel ${r.ok ? 'good' : 'bad'}`;
+    box.className = `panel ${r.ok ? 'good' : 'bad'}${folded ? ' folded' : ''}`;
     $('resultTitle').textContent = r.ok ? (WATCH ? tr('3D로 보면 이렇게 움직여요') : tr('성공!')) : tr('앗, 아직이에요');
     $('resultText').textContent = r.ok ? level.explain : r.fail;
     $('again').textContent = r.ok ? tr('다시 해 보기') : tr('고쳐서 다시 해 보기');
@@ -470,6 +471,14 @@ async function main(G: G507Api): Promise<void> {
   }
   const step = (d: number): void => { const l = levels[levels.indexOf(level) + d]; if (l) load(l.id); };
 
+  // 결과 설명 접기: 한 번 접으면 다음 레벨에서도 접힌 채로 둔다
+  const paintFold = (): void => {
+    $('result').classList.toggle('folded', folded);
+    $('fold').textContent = folded ? tr('설명 보기 ▴') : tr('설명 숨기기 ▾');
+    $('fold').setAttribute('aria-expanded', String(!folded));
+  };
+  $('fold').onclick = () => { folded = !folded; paintFold(); refit(); };
+  paintFold();
   $('run').onclick = run;
   $('hint').onclick = hint;
   $('again').onclick = () => reset(sim?.ok ? guide() : tr('놓은 부품을 눌러 빼고, 다른 부품으로 바꿔 보세요.'));
