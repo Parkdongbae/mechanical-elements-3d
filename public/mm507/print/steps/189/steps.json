@@ -1,0 +1,189 @@
+{
+ "no": 189,
+ "steps": [
+  {
+   "img": "steps/189/step-01.webp",
+   "text": "꼬치를 35 mm 10개, 50 mm 1개, 20 mm 2개, 15 mm 3개, 10 mm 3개로 잘라 사포로 다듬고, 4 mm 고리 4개를 뽑아 둬요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/189/step-02.webp",
+   "text": "10 mm 꼬치 2개를 L6, N6 구멍에, 20 mm 꼬치 2개를 O10, O13 구멍에 끝까지 꽂아요. O10 에 뒤 받침을, O13 에 뒤 막이를 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 2,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "뒤 받침",
+     "n": 1,
+     "icon": "steps/189/part-back-low.webp"
+    },
+    {
+     "kind": "print",
+     "label": "뒤 막이",
+     "n": 1,
+     "icon": "steps/189/part-back-top.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/189/step-03.webp",
+   "text": "10 mm 꼬치를 팔 아래 구멍에 뒤 끝이 맞게 눌러 끼워 팔 핀을 만들어요. 50 mm 꼬치를 M8 구멍에 끝까지 꽂고 팔을 통이 앞으로 오게 걸어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "50 mm 꼬치",
+     "n": 1,
+     "len": 50,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "굽은 팔",
+     "n": 1,
+     "icon": "steps/189/part-arm.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 1,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/189/step-04.webp",
+   "text": "15 mm 꼬치를 당김 막대 아래 구멍에 앞면에서 2 mm 들어가게 눌러 끼우고 뒤에서 링크와 4 mm 고리를 끼워요. 다른 15 mm 꼬치를 편심 막대 오른쪽 끝에 뒤로 2 mm 나오게 끼우고, 링크 아래 눈과 4 mm 고리를 앞에서 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "당김 막대(손잡이 한 몸)",
+     "n": 1,
+     "icon": "steps/189/part-bar.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "링크",
+     "n": 1,
+     "icon": "steps/189/part-link.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "편심 막대",
+     "n": 1,
+     "icon": "steps/189/part-rod.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/189/step-05.webp",
+   "text": "덮개를 엎어 놓고 크랭크를 통이 왼쪽 큰 구멍으로 가게 넣어요. 당김 막대의 홈 두 개를 혀 두 개에 끼우고(갈고리는 선반 왼쪽) 머리는 윗벽 틈 밖으로 내요. 남은 15 mm 꼬치를 크랭크 구멍에 눌러 끼우고, 편심 막대의 왼쪽 눈과 4 mm 고리를 끼워요. 돌림 손잡이 팔은 앞에서 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "덮개(세로 창, 혀 두 개, 벽, 크랭크 통 한 몸)",
+     "n": 1,
+     "icon": "steps/189/part-cover.webp"
+    },
+    {
+     "kind": "print",
+     "label": "크랭크",
+     "n": 1,
+     "icon": "steps/189/part-crank.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    },
+    {
+     "kind": "print",
+     "label": "돌림 손잡이 팔",
+     "n": 1,
+     "icon": "steps/189/part-disc.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/189/step-06.webp",
+   "text": "덮개를 뒤판에 대면서 편심 막대의 아래로 열린 홈이 팔 핀에 얹히게 해요. 35 mm 꼬치 10개를 C1, G1, Q1, C8, Q8, C15, G15, K15, M15, Q13 구멍에 끝까지 꽂아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "35 mm 꼬치",
+     "n": 10,
+     "len": 35,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/189/step-07.webp",
+   "text": "팔 통의 육각 돌기에 바늘을 아래로 향하게 끼우고 마지막 4 mm 고리를 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "바늘(팔과 같은 굽은 모양)",
+     "n": 1,
+     "icon": "steps/189/part-needle.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/189/step-08.webp",
+   "text": "돌림 손잡이를 돌려 바늘이 흔들리는지 봐요. 당김 손잡이를 끝까지 올려 오른쪽으로 밀고 살짝 내려 걸어요. 다시 돌리면 막대만 움직여요. 풀 때는 살짝 올려 왼쪽으로 밀고 내려요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
