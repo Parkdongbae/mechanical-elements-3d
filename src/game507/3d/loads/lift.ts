@@ -17,7 +17,7 @@ export default {
       const fl = (300 - oy) * U;
       // 트러스 탑과 팔(줄 뒤쪽)
       const z = -0.5; const w = 0.17; const m = M.brass();
-      const tx = X(96); const top = Y(30);
+      const tx = X(96); const top = Y(12); // 탑은 팔(by) 밑면까지 닿는다
       const st = (a: THREE.Vector3, b: THREE.Vector3, r = 0.022): void => { const q = strut(r, m); q.set(a, b); g.add(q.o); };
       for (const dx of [-w, w]) for (const dz of [-w, w]) g.add(B(0.05, top + fl, 0.05, m, tx + dx, (top - fl) / 2, z + dz));
       const n = 8; const hh = (top + fl) / n;
