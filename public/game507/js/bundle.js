@@ -3799,6 +3799,8 @@ window.G507 = window.G507 || {};
       if (work && s.mode === 'run' && s.ok && idle > 0.05) l.forEach(function (p) { if (p.z > 0.97) { busy = true; paints[p.i].on = true; } });
       paints.forEach(function (p) { p.fill.forEach(function (n) { if (look === 'choco') n.setAttribute('opacity', p.on ? 1 : 0); else n.setAttribute('fill', p.on ? p.col : '#e8e4da'); }); });
       if (pour) pour.setAttribute('d', busy ? 'M171 114V187' : '');
+      // 붓 끝은 지금 칠하는(다음에 칠할) 인형과 같은 색
+      if (tip) { var near = l.reduce(function (m, p) { return p.z > m.z ? p : m; }); tip.setAttribute('fill', paints[near.i].col); }
       if (look === 'paint' || look === 'dolls') K.place(tool, busy ? Math.sin(t * 16) * 6 : 0, busy ? 22 : 0);
       if (look === 'cake') K.place(tool, s.mode === 'run' && s.ok ? Math.sin(t * 5) * 2 : 0, 0);
       l.sort(function (p, q) { return p.z - q.z; }).forEach(function (o, i) { var k = 0.86 + 0.14 * o.z; o.d.g.setAttribute('transform', 'translate(' + o.x.toFixed(1) + ' ' + o.y.toFixed(1) + ') scale(' + (o.d.flip && (o.z < 0) !== face ? -k : k).toFixed(3) + ' ' + k.toFixed(3) + ')'); if (layer.children[i] !== o.d.g) layer.insertBefore(o.d.g, layer.children[i]); });

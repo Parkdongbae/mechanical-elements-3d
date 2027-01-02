@@ -76,7 +76,8 @@ function tableTop(c: Ctx, g: THREE.Group, spin: THREE.Group, y: number): { R: nu
   g.add(C('y', 0.06, y + 1.5, M.steelD(), 0.0, (y + 1.5) / 2 - 0.0, -R - 0.25), C('z', 0.05, R + 1.2, M.steel(), 0, y + 1.45, -0.2), C('y', 0.045, 0.3, M.steel(), 0, y + 1.3, 0.9));
   c.stand(0, 0.02, -R - 0.25, 'leg', 0.14);
   let stream: THREE.Mesh | null = null;
-  if (look === 'choco') { head.add(spun([[0.05, -0.25], [0.09, -0.25], [0.24, 0.1], [0.27, 0.28], [0.24, 0.28], [0.05, 0]], M.brass()), C('y', 0.23, 0.02, M.paint(0x6b3f28), 0, 0.22)); stream = C('y', 0.035, 0.52, M.paint(0x6b3f28), 0, -0.52); head.add(stream); } else head.add(C('y', 0.04, 0.5, M.woodD(), 0, 0.18), C('y', 0.06, 0.1, M.steel(), 0, -0.1), C('y', 0.06, 0.2, M.red(), 0, -0.24, 0, 0.055));
+  const tip = new THREE.MeshStandardMaterial({ color: COLORS[0]!, roughness: 0.6 }); // 붓 끝: 지금 칠하는(다음에 칠할) 인형과 같은 색
+  if (look === 'choco') { head.add(spun([[0.05, -0.25], [0.09, -0.25], [0.24, 0.1], [0.27, 0.28], [0.24, 0.28], [0.05, 0]], M.brass()), C('y', 0.23, 0.02, M.paint(0x6b3f28), 0, 0.22)); stream = C('y', 0.035, 0.52, M.paint(0x6b3f28), 0, -0.52); head.add(stream); } else head.add(C('y', 0.04, 0.5, M.woodD(), 0, 0.18), C('y', 0.06, 0.1, M.steel(), 0, -0.1), C('y', 0.06, 0.2, tip, 0, -0.24, 0, 0.055));
   const on = new Array<boolean>(8).fill(false);
   let prev: number | null = null; let idle = 0;
   const base = new THREE.Color(0xe8e4da);
@@ -90,6 +91,7 @@ function tableTop(c: Ctx, g: THREE.Group, spin: THREE.Group, y: number): { R: nu
       if (s.mode === 'run' && s.ok && idle > 0.05) for (let i = 0; i < 8; i++) { const a = s.in + (i * TAU) / 8 + TAU / 16; if (Math.sin(a) > 0.97) { busy = true; on[i] = true; } }
       if (stream) stream.visible = busy;
       else { head.position.y = y + 0.94 - (busy ? 0.1 : 0); /* 붓 끝(머리 -0.34)이 인형 정수리(0.49~0.51)에 닿기만 한다 */ head.position.x = busy ? 0.07 * Math.sin(t * 16) : 0; }
+      { let near = 0; let best = -2; for (let i = 0; i < 8; i++) { const z = Math.sin(s.in + (i * TAU) / 8 + TAU / 16); if (z > best) { best = z; near = i; } } tip.color.set(COLORS[near % 6]!); }
       on.forEach((v, i) => { if (pots[i]) pots[i]!.visible = v; else fills[i]!.color.copy(v ? new THREE.Color(COLORS[i % 6]!) : base); });
     }
   };
