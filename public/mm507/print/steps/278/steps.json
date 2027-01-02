@@ -1,0 +1,170 @@
+{
+ "no": 278,
+ "steps": [
+  {
+   "img": "steps/278/step-01.webp",
+   "text": "꼬치를 15 mm 로 16개, 20 mm 로 2개, 10 mm 로 1개 잘라 끝을 사포로 다듬고, 2 mm 멈춤 고리 8개를 뽑아 둬요. 실 40 cm 를 당김 막대 위 구멍에 묶어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "실 40 cm",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/278/step-02.webp",
+   "text": "승강대를 책상에 눕혀 놓고, 뒤에서 15 mm 꼬치 4개를 가운데 막대 자리 둘과 폴 자리 둘에 꽂아요. 20 mm 꼬치 2개는 둥근 받침 통 두 곳에 꽂아요. 꼬치 끝이 뒷면과 나란하면 돼요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "승강대",
+     "n": 1,
+     "icon": "steps/278/part-platform.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 4,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/278/step-03.webp",
+   "text": "당김 막대의 긴 홈을 가운데 꼬치 둘에 걸고, 두 폴을 아래 선반 사이에 끼워 가로 홈을 폴 꼬치에 걸어요. 폴의 뾰족한 끝이 바깥을 보고, 비스듬한 면이 위예요. 네 꼬치에 고리를 하나씩 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "당김 막대(핀 b)",
+     "n": 1,
+     "icon": "steps/278/part-bar.webp"
+    },
+    {
+     "kind": "print",
+     "label": "왼쪽 폴",
+     "n": 1,
+     "icon": "steps/278/part-pawl-l.webp"
+    },
+    {
+     "kind": "print",
+     "label": "오른쪽 폴",
+     "n": 1,
+     "icon": "steps/278/part-pawl-r.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 4,
+     "t": 2.0,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/278/step-04.webp",
+   "text": "레버 둘을 받침 통 꼬치에 끼워요. 옆으로 누운 팔 끝의 작은 핀은 당김 막대의 가로 홈에, 아래로 내린 팔 끝의 핀은 폴의 둥근 구멍에 넣어요. 고리 2개로 눌러요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "왼쪽 팔꿈치 레버",
+     "n": 1,
+     "icon": "steps/278/part-lever-l.webp"
+    },
+    {
+     "kind": "print",
+     "label": "오른쪽 팔꿈치 레버",
+     "n": 1,
+     "icon": "steps/278/part-lever-r.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2.0,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/278/step-05.webp",
+   "text": "고무줄을 납작하게 접어 당김 막대의 기둥 홈과 승강대 아래 기둥 홈에 걸어요. 막대를 위로 밀었다 놓으면 저절로 내려오며 폴이 나와야 해요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "buy",
+     "label": "가는 고무줄",
+     "n": 1,
+     "icon": "steps/common/buy.svg"
+    }
+   ]
+  },
+  {
+   "img": "steps/278/step-06.webp",
+   "text": "틀을 뒤판에 대고 15 mm 꼬치 10개를 C2, C4, C8, C13, C15, S2, S4, S8, S13, S15 구멍에 앞에서 끝까지 꽂아요. 10 mm 꼬치 1개는 K7 구멍에 뒤판 뒷면과 나란할 때까지만 꽂아 앞으로 4 mm 남겨요. 실은 위 가름대의 홈에 앞에서 넣어요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "틀(톱니 기둥 둘과 위 가름대)",
+     "n": 1,
+     "icon": "steps/278/part-frame.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 10,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "10 mm 꼬치",
+     "n": 1,
+     "len": 10,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/278/step-07.webp",
+   "text": "승강대를 틀 사이에 앞에서 대고 아래 긴 홈을 남겨 둔 꼬치에 끼워요. 15 mm 꼬치 2개를 위의 긴 홈 둘을 지나 H11, N11 구멍에 끝까지 꽂고 고리를 1개씩 눌러요. 폴이 톱니 사이에 들어가게 높이를 맞춰요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 2,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 2 mm",
+     "n": 2,
+     "t": 2.0,
+     "icon": "steps/common/ring2.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/278/step-08.webp",
+   "text": "실을 손으로 잡고 천천히 위아래로 움직여 봐요. 폴이 들어가 있어 톱니에 안 닿아요. 이번에는 실을 확 놓아 보세요. 폴이 튀어나와 톱니에 걸려요. 다시 실을 당기면 폴이 들어가요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
