@@ -83,6 +83,8 @@ export interface EvMotorUnitSpec {
   caseX1: number;
   /** 차체 프레임 레일에 거는 마운트 브래킷(좌·우 레일 x, 레일 아랫면 y) — 없으면 생략 */
   mounts?: { leftX: number; rightX: number; y: number };
+  /** 고전압 단자들의 x(인버터 중심 기준). 없으면 두 개(-0.07, 0.07) */
+  portOffsets?: number[];
 }
 
 export interface HvPort {
@@ -232,7 +234,7 @@ export function buildEvMotorUnit(s: EvMotorUnitSpec): EvMotorUnit {
   const portMat = plastic(HV_ORANGE, { roughness: 0.6 });
   const collarMat = plastic(0x22262b, { roughness: 0.5 });
   const faceZ = s.motorZ + inward * invD / 2;
-  for (const dx of [-0.07, 0.07]) {
+  for (const dx of s.portOffsets ?? [-0.07, 0.07]) {
     const px = invX + dx;
     const py = invY - 0.005;
     const collar = new THREE.CylinderGeometry(0.03, 0.03, 0.02, 24);
