@@ -1,0 +1,97 @@
+{
+ "no": 213,
+ "steps": [
+  {
+   "img": "steps/213/step-01.webp",
+   "text": "꼬치를 30 mm 로 한 개, 25 mm 로 네 개 잘라 끝을 사포로 다듬고, 4 mm 멈춤 고리 5개를 뽑아 둬요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/213/step-02.webp",
+   "text": "30 mm 꼬치 1개를 K4 구멍에 끝까지 꽂고 감기 바퀴를 끼워요. 핀이 앞을 보고 아래로 가게 돌려 놓아요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "30 mm 꼬치",
+     "n": 1,
+     "len": 30,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "print",
+     "label": "감기 바퀴(핀과 한 몸)",
+     "n": 1,
+     "icon": "steps/213/part-wheel.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/213/step-03.webp",
+   "text": "홈 원판의 높은 테가 시작하는 두 곳을 빨간 사인펜으로 칠하고, 매끈한 면이 앞으로 오게 바퀴 앞에 대요. 첫 홈이 핀 가까이 아래에 오고 나머지 홈은 오른쪽으로 올라가게 해요. 가운데 큰 구멍에 앞에서 원판 통을 넣어요(넓은 턱이 앞).",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "홈 원판",
+     "n": 1,
+     "icon": "steps/213/part-disc.webp"
+    },
+    {
+     "kind": "print",
+     "label": "원판 통(원판이 도는 통)",
+     "n": 1,
+     "icon": "steps/213/part-hub.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/213/step-04.webp",
+   "text": "25 mm 꼬치 4개를 통의 구멍에 지나 J9, L9, J11, L11 구멍에 끝까지 꽂고 고리 4개를 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "25 mm 꼬치",
+     "n": 4,
+     "len": 25,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 4,
+     "t": 4.0,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/213/step-05.webp",
+   "text": "둥근 손잡이 원판의 납작한 구멍을 핀 끝에 맞춰 끝까지 눌러 끼워요. 구멍에 핀 끝이 보여요. 바퀴 축 꼬치 끝에 남은 고리 1개를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "손잡이 원판",
+     "n": 1,
+     "icon": "steps/213/part-arm.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4.0,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/213/step-06.webp",
+   "text": "손잡이를 시계 반대쪽으로 돌려 감아요. 한 바퀴에 원판이 한 칸 가요. 멈추면 거꾸로 돌려 풀어 봐요. 원판은 손으로 돌리지 말아요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
