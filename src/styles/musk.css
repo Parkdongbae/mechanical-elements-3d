@@ -1842,3 +1842,138 @@
 .mk-q-dots button[hidden] {
   display: none;
 }
+
+/* ── 자동 관람(해설 자막·단추) — src/musk/kit/tour.ts ── */
+.mk-chip-tour svg {
+  width: 19px;
+  height: 19px;
+}
+
+.mk-chip-tour {
+  border-color: var(--mk-c);
+}
+
+.mk-hud.is-tour .mk-stick,
+.mk-hud.is-tour .mk-act,
+.mk-hud.is-tour .mk-hint,
+.mk-hud.is-tour .mk-bubble {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mk-tour {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mk-tour[hidden] {
+  display: none;
+}
+
+.mk-hud.is-exp .mk-tour {
+  right: 384px;
+}
+
+.mk-tour-cap {
+  max-width: min(760px, 100%);
+  padding: 10px 18px 12px;
+  border-radius: 16px;
+  background: rgba(8, 11, 18, 0.82);
+  border: 1px solid var(--mk-line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.mk-tour-cap small {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--mk-c);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.mk-tour-cap p {
+  margin: 0;
+  color: #f4f7fb;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.mk-tour-cap.is-empty p {
+  display: none;
+}
+
+.mk-tour-ctl {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.mk-tour-ctl button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 12px;
+  background: var(--mk-glass);
+  border: 1px solid var(--mk-line);
+  color: var(--mk-text);
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.mk-tour-ctl button:hover,
+.mk-tour-ctl button.is-on {
+  border-color: var(--mk-c);
+}
+
+.mk-tour-ctl svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 760px) {
+  .mk-hud.is-exp .mk-tour {
+    right: 8px;
+  }
+  .mk-tour {
+    left: 8px;
+    right: 8px;
+    top: 118px;
+    bottom: auto;
+    flex-direction: column-reverse;
+  }
+  .mk-tour-cap {
+    padding: 8px 12px 9px;
+  }
+  .mk-tour-cap p {
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .mk-tour-ctl button {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+.mk-chip-tour[hidden] {
+  display: none;
+}
