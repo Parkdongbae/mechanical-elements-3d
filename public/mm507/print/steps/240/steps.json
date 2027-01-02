@@ -1,0 +1,145 @@
+{
+ "no": 240,
+ "steps": [
+  {
+   "img": "steps/240/step-01.webp",
+   "text": "꼬치를 20 mm 로 다섯 개, 15 mm 로 한 개 잘라 끝을 사포로 다듬고, 4 mm 멈춤 고리 5개를 뽑아 둬요. 바퀴 앞면의 홈 세 곳을 사인펜으로 칠해 눈금을 만들어요.",
+   "optional": false,
+   "parts": []
+  },
+  {
+   "img": "steps/240/step-02.webp",
+   "text": "톱니바퀴를 손잡이 테가 앞으로 오게 뒤판에 대고, 바퀴 구멍에 축 통을 넣어요(넓은 턱이 앞). 20 mm 꼬치 2개를 축 통의 두 구멍에 지나 H9, J9 구멍에 끝까지 꽂고 고리 2개를 눌러 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "톱니바퀴(둥근 테 손잡이와 한 몸)",
+     "n": 1,
+     "icon": "steps/240/part-wheel.webp"
+    },
+    {
+     "kind": "print",
+     "label": "축 통(바퀴가 도는 통)",
+     "n": 1,
+     "icon": "steps/240/part-hub.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 2,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 2,
+     "t": 4.0,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/240/step-03.webp",
+   "text": "20 mm 꼬치 1개로 곧은 걸쇠를 Q11 구멍에 걸고 끝이 바퀴 이에 얹히게 해요. 앞에 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "곧은 걸쇠",
+     "n": 1,
+     "icon": "steps/240/part-pawl1.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4.0,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/240/step-04.webp",
+   "text": "20 mm 꼬치 1개로 갈고리 걸쇠를 C8 구멍에 걸고 갈고리가 위에서 바퀴를 잡게 해요. 앞에 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "갈고리 걸쇠",
+     "n": 1,
+     "icon": "steps/240/part-pawl2.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4.0,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/240/step-05.webp",
+   "text": "15 mm 꼬치 1개를 C13 구멍에 끝까지 꽂아요. 갈고리 걸쇠를 들어도 뒤로 넘어가지 않게 막아 줘요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "skewer",
+     "label": "15 mm 꼬치",
+     "n": 1,
+     "len": 15,
+     "icon": "steps/common/skewer.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/240/step-06.webp",
+   "text": "20 mm 꼬치 1개로 추 달린 걸쇠를 E3 구멍에 걸어요. 추가 왼쪽에 있으면 걸쇠 끝이 저절로 바퀴에 올라붙어요. 앞에 고리를 끼워요.",
+   "optional": false,
+   "parts": [
+    {
+     "kind": "print",
+     "label": "추 달린 걸쇠",
+     "n": 1,
+     "icon": "steps/240/part-pawl3.webp"
+    },
+    {
+     "kind": "skewer",
+     "label": "20 mm 꼬치",
+     "n": 1,
+     "len": 20,
+     "icon": "steps/common/skewer.webp"
+    },
+    {
+     "kind": "ring",
+     "label": "멈춤 고리 4 mm",
+     "n": 1,
+     "t": 4.0,
+     "icon": "steps/common/ring4.webp"
+    }
+   ]
+  },
+  {
+   "img": "steps/240/step-07.webp",
+   "text": "손잡이 테를 잡고 시계 반대쪽으로 천천히 돌리며 딸깍 소리를 세어 봐요. 이번에는 시계 쪽으로 살짝 돌려 어느 걸쇠가 바퀴를 막는지 찾아봐요.",
+   "optional": false,
+   "parts": []
+  }
+ ]
+}
