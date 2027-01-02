@@ -89,7 +89,7 @@ function tableTop(c: Ctx, g: THREE.Group, spin: THREE.Group, y: number): { R: nu
       let busy = false;
       if (s.mode === 'run' && s.ok && idle > 0.05) for (let i = 0; i < 8; i++) { const a = s.in + (i * TAU) / 8 + TAU / 16; if (Math.sin(a) > 0.97) { busy = true; on[i] = true; } }
       if (stream) stream.visible = busy;
-      else { head.position.y = y + 0.9 - (busy ? 0.1 : 0); head.position.x = busy ? 0.07 * Math.sin(t * 16) : 0; }
+      else { head.position.y = y + 0.94 - (busy ? 0.1 : 0); /* 붓 끝(머리 -0.34)이 인형 정수리(0.49~0.51)에 닿기만 한다 */ head.position.x = busy ? 0.07 * Math.sin(t * 16) : 0; }
       on.forEach((v, i) => { if (pots[i]) pots[i]!.visible = v; else fills[i]!.color.copy(v ? new THREE.Color(COLORS[i % 6]!) : base); });
     }
   };
@@ -255,7 +255,8 @@ export default {
       }
       const grain = spray(10, 0xe9b949, 1.5, (u, k, p) => { p.set((k - 0.5) * 0.14, gy - 0.5 * u, (((k * 7) % 1) - 0.5) * 0.14 + (v ? 0 : 0.4)); return 0.028; });
       const flour = spray(34, 0xffffff, 0.9, (u, k, p) => { const a = k * TAU * 9; if (v) p.set((flourR + 0.24 * u) * Math.cos(a), flourY - 0.6 * u * u, (flourR + 0.24 * u) * Math.sin(a)); else p.set((k > 0.5 ? 1 : -1) * (0.7 + 0.3 * u), flourY - 0.3 * u * u, 0.4 + 0.3 * Math.sin(a)); return 0.03; });
-      const pile = [0, 1, 2].map((i) => { const a = v ? 0.5 + i * 1.05 : 0; const q = mesh(new THREE.ConeGeometry(0.32, 0.26, 24), M.white()); q.position.set(v ? 1.3 * Math.cos(a) : i - 1, 0, v ? 1.3 * Math.sin(a) : 0.62); g.add(q); return q; });
+      // 가루 더미는 받침통 안쪽(z 0.06~0.77)에만 쌓인다
+      const pile = [0, 1, 2].map((i) => { const a = v ? 0.5 + i * 1.05 : 0; const q = mesh(new THREE.ConeGeometry(v ? 0.32 : 0.3, 0.26, 24), M.white()); q.position.set(v ? 1.3 * Math.cos(a) : i - 1, 0, v ? 1.3 * Math.sin(a) : 0.42); g.add(q); return q; });
       g.add(grain.o, flour.o);
       return {
         group: g, floor: fl, front: 0.5, back: v ? 0.32 : 0.28,

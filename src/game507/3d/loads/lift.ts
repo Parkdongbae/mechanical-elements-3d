@@ -27,7 +27,6 @@ export default {
       const k = Math.round((x1 - x0) / 0.3);
       for (let i = 0; i < k; i++) { const a = x0 + ((x1 - x0) * i) / k; const b = x0 + ((x1 - x0) * (i + 1)) / k; const mx = (a + b) / 2; for (const s of [-w, w]) { st(V(a, by, z + s), V(mx, by + 0.24, z), 0.016); st(V(mx, by + 0.24, z), V(b, by, z + s), 0.016); } }
       g.add(B(0.3, 0.4, 0.4, M.stoneD(), x0 + 0.1, by + 0.02, z), B(0.7, 0.1, 0.7, M.iron(), tx, -fl + 0.05, z));
-      for (const px of pulls(c) ? [229] : [46, 229]) g.add(B(0.08, 0.1, 0.62, M.iron(), X(px), by - 0.08, z + 0.2), B(0.07, by - Y(46), 0.05, M.iron(), X(px), (by + Y(46)) / 2, -0.12));
       // 짐
       const load = grp(g);
       const b = grp(load);
@@ -50,7 +49,8 @@ export default {
         hN = 0.84;
       } else { const q = crate(0.92, 0.66, 0.6); q.position.y = -0.86; b.add(q); }
       const sg = forceSign(c.need.forceMin ?? 1, 0.56); sg.position.set(0, -hN, c.look === 'stone' ? 0.46 : c.look === 'piano' ? 0.065 : 0.33); b.add(sg);
-      const lift = ropeLift(g, c, { top: 46, x: 246, y0: 196, travel: 110, load });
+      const lift = ropeLift(g, c, { top: 46, x: 246, y0: 196, travel: 110, load, half: c.look === 'piano' ? 46 : c.look === 'stone' ? 44 : 40 });
+      for (const px of lift.tops) g.add(B(0.08, 0.1, 0.62, M.iron(), X(px), by - 0.08, z + 0.2), B(0.07, by - Y(46), 0.05, M.iron(), X(px), (by + Y(46)) / 2, -0.12));
       return { group: g, ropeIn: lift.pull, floor: fl, update: (_t, s) => { lift.set(s); } };
     }
   },
@@ -113,7 +113,7 @@ export default {
       else { const p = person(M.teal(), 0.4, 1.0); p.o.position.set(0, base, 0); car.add(p.o); ps = [p]; }
       const dL = B(1, ch - 0.1, 0.02, M.glass(), 0, -ch / 2, 0.35); const dR = dL.clone(); dL.castShadow = dR.castShadow = false;
       const eL = B(0.03, ch - 0.1, 0.03, M.tealD(), 0, -ch / 2, 0.36); const eR = eL.clone(); car.add(dL, dR, eL, eR);
-      const lift = ropeLift(g, c, { top: 36, x: 246, y0: 188, travel: 130, load });
+      const lift = ropeLift(g, c, { top: 36, x: 246, y0: 188, travel: 130, load, half: 43 });
       return {
         group: g, ropeIn: lift.pull, floor: fl,
         update(t, s) {

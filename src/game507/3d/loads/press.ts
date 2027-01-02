@@ -1,15 +1,16 @@
 // 내리치고 누르는 부하: 도장 망치·프레스·펀치·가위·바이스 (2D: public/game507/js/loads.js, loads2.js)
 import * as THREE from 'three';
 import { mesh } from '../../../models/parts/geom';
-import { B, C, clamp, ease, grp, M, pin, plate, type P2, S, spray, spun, strut, T, TAU, tr, U, V, sign } from '../kit';
+import { B, C, clamp, ease, grp, link, M, pin, plate, type P2, S, spray, spun, strut, T, TAU, tr, U, V, sign } from '../kit';
 import { burst, COLORS, counter, forceSign, live, pressLever, scatter, swing } from '../loadkit';
 import type { Model, ModelMap } from '../types';
 
 const star = (r: number): THREE.Shape => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5; const q = i % 2 ? r * 0.45 : r; if (i) s.lineTo(q * Math.cos(a), q * Math.sin(a)); else s.moveTo(q * Math.cos(a), q * Math.sin(a)); } s.closePath(); return s; };
 const flat = (o: THREE.Mesh, x: number, y: number, z: number): THREE.Mesh => { o.rotation.x = -Math.PI / 2; o.position.set(x, y, z); return o; };
-/** 공구를 잡아 주는 C 자 틀 */
-function frame(g: THREE.Group, x: number, top: number, fl: number, m: THREE.Material, m2: THREE.Material, guideY: number): void {
-  g.add(B(0.26, top + fl, 0.5, m, x, (top - fl) / 2, -0.72), B(0.5, 0.3, 1.1, m2, x, top, -0.42), B(0.34, 0.16, 0.6, m, x, guideY, -0.42), T('y', 0.075, 0.16, 0.2, M.steelD(), x, guideY, 0), T('y', 0.075, 0.16, 0.2, M.steelD(), x, top - 0.1, 0));
+/** 공구를 잡아 주는 C 자 틀: 뒤 기둥 + 위 머리 + 공구 막대를 곧게 잡는 안내 고리(guides = 높이들). 막대·지레는 틀 앞(z ≥ -0.1)을 지나간다 */
+function frame(g: THREE.Group, x: number, top: number, fl: number, m: THREE.Material, m2: THREE.Material, guides: number[]): void {
+  g.add(B(0.26, top + fl, 0.5, m, x, (top - fl) / 2, -0.72), B(0.5, 0.3, 0.86, m2, x, top, -0.54));
+  for (const y of guides) g.add(B(0.3, 0.14, 0.62, m, x, y, -0.45), T('y', 0.075, 0.16, 0.2, M.steelD(), x, y, 0));
 }
 
 export default {
@@ -85,11 +86,11 @@ export default {
       const can = c.look === 'can';
       const fl = 2.15; const bed = -1.78;
       const hitY = can ? bed + 0.22 : bed + 0.14;
-      const L = pressLever(g, c, hitY, (q) => { q.add(B(0.78, 0.34, 0.66, M.red(), 0, 0.25), B(0.6, 0.12, 0.52, M.steelD(), 0, 0.06)); if (!can) { const s = plate(star(0.14), 0.02, M.yellow(), 0, 0.27, 0.335); q.add(s); } });
+      const L = pressLever(g, c, hitY, 0.42, (q) => { q.add(B(0.78, 0.34, 0.66, M.red(), 0, 0.25), B(0.6, 0.12, 0.52, M.steelD(), 0, 0.06)); if (!can) { const s = plate(star(0.14), 0.02, M.yellow(), 0, 0.27, 0.335); q.add(s); } });
       const X = L.x;
-      frame(g, X, 0.75, fl, M.teal(), M.tealD(), -0.98 + (c.inSig.kind === 'lin' && c.inSig.dir < 0 ? 0.3 : 0.26));
+      frame(g, X, 0.75, fl, M.teal(), M.tealD(), L.guides);
       g.add(B(1.3, bed + fl, 1.0, M.iron(), X, (bed - fl) / 2, -0.1));
-      const q = forceSign(c.need.forceMin ?? 1, 0.5); q.position.set(X, 1.05, 0.0); g.add(q);
+      const q = forceSign(c.need.forceMin ?? 1, 0.5); q.position.set(X, 1.05, -0.5); g.add(q);
       const mark = flat(plate(star(0.2), 0.01, M.red()), X, hitY + 0.006, 0);
       const cans: THREE.Group = grp(g, X, bed);
       if (can) for (const [x, z, k] of [[-0.24, 0.12, 0], [0.02, 0.16, 1], [0.26, 0.1, 2], [-0.12, -0.14, 3], [0.14, -0.13, 4]] as number[][]) { const h = grp(cans, x, 0, z); h.add(C('y', 0.11, 0.36, M.chrome(), 0, 0.18), C('y', 0.113, 0.22, M.paint(COLORS[k!]!), 0, 0.18)); } else { g.add(B(0.9, 0.14, 0.62, c.look === 'steel' ? M.chrome() : M.brass(), X, bed + 0.07), mark); }
@@ -118,11 +119,11 @@ export default {
       const fl = 2.15; const bed = -1.72;
       const body = hide ? M.paint(0xa9643a) : M.steel();
       const top = bed + 0.1;
-      const L = pressLever(g, c, top - 0.05, (q, len) => { q.add(C('y', 0.085, 0.34, M.chrome(), 0, 0.17), B(0.36, 0.3, 0.36, M.red(), 0, Math.min(0.48, len - 0.3))); });
+      const L = pressLever(g, c, top - 0.05, 0.5, (q) => { q.add(C('y', 0.085, 0.3, M.chrome(), 0, 0.15), B(0.36, 0.26, 0.36, M.red(), 0, 0.37)); });
       const X = L.x;
-      frame(g, X, 0.75, fl, M.teal(), M.tealD(), -0.72);
+      frame(g, X, 0.75, fl, M.teal(), M.tealD(), L.guides);
       g.add(B(0.9, bed + fl, 0.9, M.iron(), X, (bed - fl) / 2, -0.1)); for (const k of [-1, 1]) { g.add(B(1.1, 0.06, 0.5, M.steelD(), X + k * 0.95, bed - 0.03)); c.stand(X + k * 1.35, bed - 0.04, 0, 'leg', 0.1); }
-      const sq = forceSign(c.need.forceMin ?? 1, 0.5); sq.position.set(X, 1.05, 0.0); g.add(sq);
+      const sq = forceSign(c.need.forceMin ?? 1, 0.5); sq.position.set(X, 1.05, -0.5); g.add(sq);
       g.add(B(3.0, 0.1, 0.42, body, X, bed + 0.05));
       if (hide) { for (const z of [-0.17, 0.17]) for (let i = 0; i < 22; i++) g.add(B(0.07, 0.006, 0.014, M.cream(), X - 1.4 + i * 0.133, top + 0.002, z)); g.add(B(0.07, 0.1, 0.6, M.brass(), X - 1.52, bed + 0.08), B(0.07, 0.1, 0.6, M.brass(), X - 1.86, bed + 0.08), B(0.4, 0.1, 0.07, M.brass(), X - 1.69, bed + 0.08, 0.28), B(0.4, 0.1, 0.07, M.brass(), X - 1.69, bed + 0.08, -0.28)); }
       const holes = Array.from({ length: 7 }, () => { const o = C('y', 0.095, 0.006, M.black(), 0, top + 0.002, 0); g.add(o); return o; });
@@ -145,26 +146,33 @@ export default {
   },
   shears: {
     build(c): Model {
-      const g = grp();
+      const root = grp();
+      const SH = 0.75; // 가위는 오른쪽으로 물려 놓는다: 들어오는 막대의 이음쇠가 오가는 자리와 지레 상자가 그 앞에 들어간다
+      const g = grp(root, SH);
       const fl = 150 * U;
       const X = 106 * U; const Y = -24 * U;
       g.add(B(0.46, fl + Y - 0.1, 0.4, M.woodD(), X, (Y - 0.1 - fl) / 2, -0.28), B(1.3, 0.12, 0.9, M.wood(), X, -fl + 0.06, -0.1), C('z', 0.13, 0.5, M.brass(), X, Y, 0));
       const mk = (m: THREE.Material, arm: THREE.Material, k: number): THREE.Group => { const q = grp(g, X, Y, k * 0.055); q.add(plate([[-0.08, -0.05 * k], [1.5, k * 0.01], [1.46, k * 0.12], [0.1, k * 0.26], [-0.08, k * 0.2]], 0.07, m)); if (k > 0) q.add(B(0.14, 0.84, 0.09, arm, 0, 0.44)); else { const a = B(0.14, 0.7, 0.09, arm, -0.22, -0.34); a.rotation.z = -0.6; q.add(a); } return q; };
       const low = mk(M.steelD(), M.tealD(), -1); const up = mk(M.chrome(), M.red(), 1);
-      const bx = grp(g, 0.2, 0, 0.02); bx.add(B(0.3, 0.34, 0.34, M.iron()), C('z', 0.07, 0.02, M.yellow(), 0, 0, 0.18)); c.stand(0.2, -0.15, 0, 'leg', 0.12);
-      const i1 = C('x', 0.05, 0.3, M.steel()); const rod = strut(0.045, M.steel()); const pn = pin(0, 0, 0.12, 0.05, 0.2); g.add(i1, rod.o, pn);
+      // 들어오는 막대 → 지레 상자(작은 움직임을 키운다) → 미는 막대 → 이음 막대(길이가 변하지 않는다) → 손잡이 끝의 핀
+      const BX0 = 0.62; const BL = 0.5; const LK = 0.5; const HL = 0.72; // 상자 왼쪽 면·길이, 이음 막대 길이, 받침점 → 손잡이 핀
+      const bx = grp(root, BX0 + BL / 2, 0, -0.03); bx.add(B(BL, 0.34, 0.4, M.iron()), B(BL - 0.1, 0.03, 0.3, M.steelD(), 0, 0.18, 0), C('z', 0.07, 0.02, M.yellow(), 0, 0, 0.205), T('x', 0.055, 0.1, 0.07, M.brass(), -BL / 2 - 0.02, 0, 0.03), T('x', 0.055, 0.1, 0.07, M.brass(), BL / 2 + 0.02, 0, 0.03)); c.stand(BX0 + BL / 2, -0.15, -0.03, 'leg', 0.12);
+      const tipX = (ang: number): number => SH + X - HL * Math.sin(ang) - Math.sqrt(LK * LK - (Y + HL * Math.cos(ang)) ** 2);
+      const LO = tipX(0.42) - BX0 - 0.05;
+      const i1 = strut(0.05, M.steel()); const out = grp(root); out.add(C('x', 0.05, LO, M.steel(), -LO / 2, 0), B(0.2, 0.16, 0.16, M.steelD()), C('z', 0.04, 0.3, M.steel(), 0, 0, 0.09));
+      const rod = link(LK, 0.1, 0.05, M.brass(), 0.16); const pn = pin(0, 0, 0.12, 0.05, 0.2); root.add(i1.o, rod.o, pn);
       // 쇠판: 벤 금을 따라 두 쪽으로 벌어진다
       const x0 = X + 0.5; const W = 1.5;
       const sheet = (k: number): THREE.Mesh => { const o = B(W, 0.03, 0.62, M.steel(), 0, 0, k * 0.31); return o; };
       const ga = grp(g, x0 + W, Y, 0); const gb = grp(g, x0 + W, Y, 0);
       const a = sheet(1); a.position.x = -W / 2; const b = sheet(-1); b.position.x = -W / 2; ga.add(a); gb.add(b);
-      g.add(B(0.2, 0.1, 1.1, M.iron(), x0 + W - 0.05, Y - 0.08, 0)); c.stand(x0 + W - 0.05, Y - 0.1, 0.4, 'leg', 0.1); c.stand(x0 + W - 0.05, Y - 0.1, -0.4, 'leg', 0.1);
+      g.add(B(0.2, 0.1, 1.1, M.iron(), x0 + W - 0.05, Y - 0.08, 0)); c.stand(SH + x0 + W - 0.05, Y - 0.1, 0.4, 'leg', 0.1); c.stand(SH + x0 + W - 0.05, Y - 0.1, -0.4, 'leg', 0.1);
       const line = B(1, 0.006, 0.02, M.black(), 0, 0.018, 0); const lg = grp(g, x0, Y + 0.002, 0); lg.add(line);
       const sp = spray(20, 0xffb020, 3, (u, k, p) => { p.set(x0 + k * 0.7 + 0.2 * u, Y + 0.4 * u * (1 - u) * 2, (((k * 9) % 1) - 0.5) * 1.1 * u); return 0.022; }); g.add(sp.o);
       const q = sign(tr('싹둑!'), 0.8, 0.36, '#fffdf7', '#d23f31'); q.position.set(x0 + 0.6, Y + 1.0, 0); g.add(q);
       const cnt = counter();
       return {
-        group: g, floor: fl,
+        group: root, floor: fl,
         update(t, s) {
           const lin = c.inSig.kind === 'lin';
           const d = s.mode !== 'run' ? 0 : ((lin ? clamp(s.p) * 2 - 1 : swing(s)) + 1) / 2 * (s.show === 'weak' ? 0.4 : 1);
@@ -172,8 +180,9 @@ export default {
           const since = t - r.at;
           const ang = 0.42 * (1 - d); // 손잡이를 오른쪽으로 밀면 윗날이 내려온다
           up.rotation.z = ang; low.rotation.z = -ang * 0.35;
-          const hx = X - 0.72 * Math.sin(ang); const hy = Y + 0.72 * Math.cos(ang);
-          i1.position.x = s.in * U; pn.position.set(hx, hy, 0.12); rod.set(V(0.24, 0, 0.1), V(hx, hy, 0.1));
+          const hx = X - HL * Math.sin(ang); const hy = Y + HL * Math.cos(ang);
+          const tx = tipX(ang);
+          i1.set(V(Math.min(s.in * U, BX0 - 0.02), 0, 0), V(BX0 + BL / 2, 0, 0)); out.position.x = tx; pn.position.set(SH + hx, hy, 0.12); rod.set([tx, 0], [SH + hx, hy]);
           const k = r.n ? (r.n - 1) % 6 : -1; // 여섯 번에 한 장
           const cut = k < 0 ? 0 : (k + 1) / 6;
           lg.visible = cut > 0 && cut < 1; line.scale.x = cut * W; line.position.x = (cut * W) / 2;
@@ -190,12 +199,13 @@ export default {
       const g = grp();
       const fl = 150 * U;
       const Y = (y: number): number => (150 - y) * U;
-      const X = (x: number): number => (x - 20) * U;
-      g.add(B(3.7, 0.26, 1.3, M.wood(), X(186), Y(244), 0)); for (const x of [X(56), X(312)]) for (const z of [-0.5, 0.5]) c.stand(x, Y(252), z, 'leg', 0.18);
-      g.add(B(3.1, 0.2, 0.5, M.steelD(), X(196), Y(216), 0), B(0.14, 0.24, 0.64, M.iron(), X(80), Y(206)), T('x', 0.1, 0.22, 0.24, M.teal(), 0.5, 0), B(0.2, 0.8, 0.3, M.teal(), 0.5, -0.5));
+      const SH = 0.45; // 바이스를 오른쪽으로 물려 놓는다: 움직이는 턱이 처음 자리에서도 나사 받침(x 0.5)을 삼키지 않게
+      const X = (x: number): number => (x - 20) * U + SH;
+      g.add(B(3.7 + SH, 0.26, 1.3, M.wood(), X(186) - SH / 2, Y(244), 0)); for (const x of [X(56) - SH, X(312)]) for (const z of [-0.5, 0.5]) c.stand(x, Y(252), z, 'leg', 0.18);
+      g.add(B(3.1 + SH + 0.35, 0.2, 0.5, M.steelD(), X(196) - (SH + 0.35) / 2, Y(216), 0), B(0.14, 0.24, 0.64, M.iron(), 0.32, Y(206)), T('x', 0.1, 0.22, 0.24, M.teal(), 0.5, 0), B(0.2, 0.8, 0.3, M.teal(), 0.5, -0.5));
       g.add(plate([[X(256), Y(106)], [X(290), Y(106)], [X(306), Y(206)], [X(256), Y(206)]], 0.8, M.teal(), 0, 0, 0, 0.02), B(0.14, 0.86, 0.86, M.steelD(), X(253), Y(140)));
       const jaw = grp(g);
-      jaw.add(plate([[-34 * U, Y(106)], [0, Y(106)], [0, Y(206)], [-48 * U, Y(206)]], 0.8, M.teal(), 0, 0, 0, 0.02), B(0.14, 0.86, 0.86, M.steelD(), 3 * U, Y(140)), C('x', 0.1, 1.5, M.chrome(), -0.9, 0));
+      jaw.add(plate([[-34 * U, Y(106)], [0, Y(106)], [0, Y(206)], [-48 * U, Y(206)]], 0.8, M.teal(), 0, 0, 0, 0.02), B(0.14, 0.86, 0.86, M.steelD(), 3 * U, Y(140)), C('x', 0.1, 1.5 + SH, M.chrome(), -0.9 - SH / 2, 0));
       for (let i = 0; i < 12; i++) jaw.add(T('x', 0.09, 0.125, 0.03, M.steelD(), -0.45 - i * 0.085, 0));
       const w0 = X(246) - 0.01;
       const work = grp(g);
