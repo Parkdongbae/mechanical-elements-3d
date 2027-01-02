@@ -1760,7 +1760,7 @@ window.G507 = window.G507 || {};
   function plan(level, assignment, sim, upto) {
     var vmax = 0, vmin = 1e9, load = G507.loads[level.load], n = level.chain.length, toLoad = upto === n, lin = false, i;
     for (i = 0; i <= upto; i++) { var s = sim.signals[i]; if (s.kind === 'lin') lin = true; if (ROTARY[s.kind] || s.kind === 'recip') { vmax = Math.max(vmax, s.speed); vmin = Math.min(vmin, s.speed); } }
-    var w = vmax ? Math.min(7 / vmax, Math.max(2.4, 0.6 / vmin)) : 2.4; w = Math.min(w, 7);
+    var w = vmax ? Math.min(5 / vmax, Math.max(2.4, 0.6 / vmin)) : 2.4; w = Math.min(w, 7);
     var d = makeDrive(level, assignment, sim, upto), r = { w: w, lin: lin, end: Infinity, lo: 0, hi: 0, limit: 0 }, lims = [];
     for (i = 0; i < upto; i++) lims.push(maxInOf(G507.parts[partAt(level, assignment, i)], sim.signals[i]));
     lims.push(toLoad ? load.travel || Infinity : Infinity);
@@ -1769,7 +1769,7 @@ window.G507 = window.G507 || {};
     if (lin) {
       var q = 0, x = d.step(0), x0 = x.map(function (v) { return v.x; }), dq = 0.02, hit = false;
       while (!hit && q < 200) { q += dq; x = d.step(dq); for (i = 0; i <= upto; i++) if (sim.signals[i].kind !== 'recip' && Math.abs(x[i].x - x0[i]) >= lims[i]) hit = true; }
-      r.w = vmax ? clamp(q / 3.4, 0.3, 11 / vmax) : clamp(q / 3.4, 0.3, 6);
+      r.w = vmax ? clamp(q / 3.4, 0.3, 5 / vmax) : clamp(q / 3.4, 0.3, 6);
       if (q / r.w > 5.5) { d.reset(); d.step(0); q = 5.5 * r.w; x = d.step(q); }
       r.end = q; r.limit = Math.abs(x[upto].x - x0[upto]) || 1;
     }
