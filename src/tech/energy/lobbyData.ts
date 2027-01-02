@@ -349,7 +349,7 @@ export const EVENTS: EnergyEvent[] = [
     year: '1978년',
     mini: 'dome',
     tag: '고리 1호기',
-    title: '고리 1호기가 전기를 만들기 시작했어요',
+    title: '고리 1호기가 상업 운전을 시작했어요',
     line: '4월 29일 고리 원자력 발전소 1호기가 상업 운전을 시작했어요.',
     did: '원자력 발전은 핵이 쪼개질 때 나는 열로 물을 끓여 터빈을 돌려요.',
     hall: 'future',
